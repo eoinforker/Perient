@@ -22,7 +22,8 @@ export const PLUGIN_MARKETPLACE_CATEGORY_LIMIT = 16
 export const OFFICIAL_PLUGIN_PUBLISHER = 'stablyai'
 const OFFICIAL_PLUGIN_PUBLISHERS: ReadonlySet<string> = new Set([
   OFFICIAL_PLUGIN_PUBLISHER,
-  'perient'
+  'perient',
+  'ceruden'
 ])
 export const OFFICIAL_PLUGIN_ID_PREFIX = 'orca-'
 export const OFFICIAL_MARKETPLACE_OWNER = 'stablyai'

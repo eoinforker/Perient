@@ -30,6 +30,7 @@
     <script>!function(){try{var t=localStorage.getItem('ceruden-site-theme');var r=t==='daylight'||t==='obsidian'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'obsidian':'daylight');document.documentElement.dataset.theme=r;}catch(e){}}();</script>
     <link rel="stylesheet" href="./styles.css" />
     <script src="./app.js" defer></script>
+    <script src="./idle-den.js" defer></script>
   </head>
   <body id="top" data-view="human">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -56,13 +57,24 @@
           <a class="nav-link" href="#workstation" data-jump-tab="studio">Studio</a>
           <a class="nav-link" href="#workstation" data-jump-tab="canvas">Canvas</a>
           <a class="nav-link" href="#workstation" data-jump-tab="harness">Harness</a>
+          <a class="nav-link" href="./plugins.html">Plugins</a>
           <a class="nav-link" href="#companions">Cerufox</a>
-          <a class="nav-link" href="#compare">Compare</a>
           <a class="nav-link" href="#install">Install</a>
           <button class="nav-link btn-ghost" type="button" id="nav-docs-machine">Docs / llms</button>
         </nav>
 
         <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle idle-den-trigger"
+            data-open-idle-den
+            title="Launch Cerufox Den pixel-art screensaver (I)"
+          >
+            <span class="idle-pill-dot" aria-hidden="true"></span>
+            <span>Idle Den</span>
+            <span class="kbd" aria-hidden="true">I</span>
+          </button>
+
           <button
             id="theme-toggle-btn"
             class="theme-toggle"
@@ -94,8 +106,8 @@
       <a class="mobile-nav-link" href="#workstation" data-jump-tab="studio"><span>Studio</span><span>01</span></a>
       <a class="mobile-nav-link" href="#workstation" data-jump-tab="canvas"><span>Blank Canvas</span><span>02</span></a>
       <a class="mobile-nav-link" href="#workstation" data-jump-tab="harness"><span>Harness HUD</span><span>03</span></a>
+      <a class="mobile-nav-link" href="./plugins.html"><span>Plugins (1,303)</span><span>↗</span></a>
       <a class="mobile-nav-link" href="#companions"><span>Cerufox Den</span><span>04</span></a>
-      <a class="mobile-nav-link" href="#compare"><span>Compare</span><span>05</span></a>
       <a class="mobile-nav-link" href="#install"><span>Install</span><span>↗</span></a>
     </div>
 
@@ -1236,6 +1248,8 @@ open -a Ceruden</pre>
             <strong>Ceruden</strong> · Mascot: <strong>Cerufox</strong> · MIT Open Source · Zero trackers, zero cookies.
           </div>
           <div class="footer-links">
+            <a href="./plugins.html">Plugins (1,303)</a>
+            <button type="button" class="footer-btn-link" data-open-idle-den>Idle Den (I)</button>
             <a href="./llms.txt">llms.txt</a>
             <a href="./index.md">index.md</a>
             <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener noreferrer">GitHub</a>

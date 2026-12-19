@@ -10,7 +10,8 @@ Ceruden (`https://ceruden.com`, deep link `ceruden://`) runs locally with zero t
 
 ## Source & Distribution
 
-- [Website](https://ceruden.com): Ceruden marketing site with Human / Machine toggle.
+- [Website](https://ceruden.eoinfr7.workers.dev): Ceruden marketing site with Human / Machine toggle and Cerufox Den pixel-art idle screensaver (`I`).
+- [Plugins Directory](./plugins.html): Searchable catalog of 1,303+ official & community plugins (Excalidraw, Ayu, Fleet Monitor, SQLite Browser, Material Icons, Translations, VM recipes) with 1-click `ceruden://plugins/<publisher.id>` install links.
 - [GitHub Repository](https://github.com/eoinforker/ceruden): Primary open-source repository and branches.
 - [GitHub Releases](https://github.com/eoinforker/ceruden/releases/latest): Desktop installers for macOS, Linux, and Windows.
 - [MIT License](https://github.com/eoinforker/ceruden/blob/main/LICENSE): License terms and attributions.

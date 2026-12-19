@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { registerOrcaProtocolClient } from './orca-protocol-registration'
 
 describe('registerOrcaProtocolClient', () => {
-  it('registers both perient and orca on packaged Windows desktop launches', () => {
+  it('registers ceruden, cerufox, perient, and orca on packaged Windows desktop launches', () => {
     const app = {
       isPackaged: true,
       isDefaultProtocolClient: vi.fn(() => false),
@@ -10,11 +10,13 @@ describe('registerOrcaProtocolClient', () => {
     }
 
     expect(registerOrcaProtocolClient(app, { platform: 'win32', desktopLaunch: true })).toBe(true)
+    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ceruden')
+    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('cerufox')
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('perient')
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('orca')
   })
 
-  it('registers only the missing scheme when one is already default', () => {
+  it('registers only the missing schemes when one is already default', () => {
     const app = {
       isPackaged: true,
       isDefaultProtocolClient: vi.fn((scheme: string) => scheme === 'orca'),
@@ -22,7 +24,9 @@ describe('registerOrcaProtocolClient', () => {
     }
 
     expect(registerOrcaProtocolClient(app, { platform: 'win32', desktopLaunch: true })).toBe(true)
-    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledTimes(1)
+    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledTimes(3)
+    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ceruden')
+    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('cerufox')
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('perient')
   })
 
@@ -32,7 +36,7 @@ describe('registerOrcaProtocolClient', () => {
       isPackaged: true,
       isDefaultProtocolClient: vi.fn(() => false),
       setAsDefaultProtocolClient: vi.fn((scheme: string) => {
-        if (scheme === 'perient') {
+        if (scheme === 'ceruden' || scheme === 'perient') {
           throw new Error('registry denied')
         }
         return true
@@ -40,6 +44,7 @@ describe('registerOrcaProtocolClient', () => {
     }
 
     expect(registerOrcaProtocolClient(app, { platform: 'win32', desktopLaunch: true })).toBe(true)
+    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('cerufox')
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('orca')
     warn.mockRestore()
   })

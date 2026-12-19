@@ -1,11 +1,12 @@
 import type { App } from 'electron'
 
-const REGISTERED_PROTOCOL_SCHEMES = ['perient', 'orca'] as const
+const REGISTERED_PROTOCOL_SCHEMES = ['ceruden', 'cerufox', 'perient', 'orca'] as const
 
 /**
- * Registers `perient://` and `orca://` with Windows, which NSIS installs leave unregistered; macOS
- * reads them from Info.plist and Linux packages from the desktop entry. Only packaged desktop
- * launches register, so dev, test and serve runs never take over the machine's handler.
+ * Registers `ceruden://`, `cerufox://`, `perient://`, and `orca://` with Windows, which NSIS
+ * installs leave unregistered; macOS reads them from Info.plist and Linux packages from the desktop
+ * entry. Only packaged desktop launches register, so dev, test and serve runs never take over the
+ * machine's handler.
  */
 export function registerOrcaProtocolClient(
   app: Pick<App, 'isPackaged' | 'isDefaultProtocolClient' | 'setAsDefaultProtocolClient'>,

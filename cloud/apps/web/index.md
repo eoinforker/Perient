@@ -94,6 +94,12 @@ pnpm dev
 
 ---
 
+## Plugins Directory (1,303+ Compatible)
+
+Browse the live [Ceruden Plugins Directory](./plugins.html) covering all **46 Official** and **1,257 Community** plugins from `stablyai/orca-plugins` and `stablyai/orca-community-plugins`—plus Ceruden's 6 built-in Signature Themes (`Daylight`, `Hazel`, `North`, `Wisteria`, `Paper`, `Moss`). Every plugin supports 1-click installation via `ceruden://plugins/<publisher.id>?catalog=<official|community>` or `ceruden plugin install <publisher.id>`.
+
+---
+
 ## Independence & Attribution
 
 Ceruden is an independent, unofficial open-source project built on `stablyai/orca` (MIT). It is not affiliated with, endorsed by, or maintained by Stably Inc., T3 Tools Inc., Google, Gui, Paradev, or Paseo. No trackers, no cookies, MIT License.
