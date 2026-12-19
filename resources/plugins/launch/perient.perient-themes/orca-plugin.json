@@ -1,0 +1,80 @@
+{
+  "manifestVersion": 2,
+  "id": "perient-themes",
+  "publisher": "perient",
+  "name": "Ceruden Themes",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "Six contrast-verified Ceruden app and terminal themes: Daylight, Hazel, North, Wisteria, Paper, and Moss.",
+  "license": "MIT AND BSD-3-Clause AND Apache-2.0",
+  "engines": {
+    "orca": ">=1.4.245"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "perient-daylight",
+        "title": "Ceruden Daylight",
+        "path": "themes/perient-daylight.json"
+      },
+      {
+        "id": "perient-hazel",
+        "title": "Ceruden Hazel",
+        "path": "themes/perient-hazel.json"
+      },
+      {
+        "id": "perient-north",
+        "title": "Ceruden North",
+        "path": "themes/perient-north.json"
+      },
+      {
+        "id": "perient-wisteria",
+        "title": "Ceruden Wisteria",
+        "path": "themes/perient-wisteria.json"
+      },
+      {
+        "id": "herdr-paper",
+        "title": "Paper",
+        "path": "themes/herdr-paper.json"
+      },
+      {
+        "id": "herdr-moss",
+        "title": "Moss",
+        "path": "themes/herdr-moss.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "perient-daylight",
+        "title": "Ceruden Daylight",
+        "path": "terminal/perient-daylight.json"
+      },
+      {
+        "id": "perient-hazel",
+        "title": "Ceruden Hazel",
+        "path": "terminal/perient-hazel.json"
+      },
+      {
+        "id": "perient-north",
+        "title": "Ceruden North",
+        "path": "terminal/perient-north.json"
+      },
+      {
+        "id": "perient-wisteria",
+        "title": "Ceruden Wisteria",
+        "path": "terminal/perient-wisteria.json"
+      },
+      {
+        "id": "herdr-paper",
+        "title": "Paper",
+        "path": "terminal/herdr-paper.json"
+      },
+      {
+        "id": "herdr-moss",
+        "title": "Moss",
+        "path": "terminal/herdr-moss.json"
+      }
+    ]
+  },
+  "capabilities": []
+}

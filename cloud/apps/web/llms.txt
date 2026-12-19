@@ -1,0 +1,33 @@
+# Ceruden
+
+> Design on your real app. Run your army of agents. Ceruden is an open-source (MIT) Design Engineering ADE built on Orca, guided by Cerufox.
+
+Ceruden (`https://ceruden.com`, deep link `ceruden://`) runs locally with zero telemetry and no account required: bring your own coding agents (Claude Code, Codex, Gemini CLI, Antigravity CLI, `omp`, OpenCode, and 30+ ACP-compatible agents), API keys, or local open-weight GPU runners.
+
+## Full Page for Agents
+
+- [Complete Site (Markdown)](./index.md): Full product overview, 5 workstation modes, Cerufox Den Companions, honest rival comparison matrix, install commands, and license attributions.
+
+## Source & Distribution
+
+- [Website](https://ceruden.com): Ceruden marketing site with Human / Machine toggle.
+- [GitHub Repository](https://github.com/eoinforker/ceruden): Primary open-source repository and branches.
+- [GitHub Releases](https://github.com/eoinforker/ceruden/releases/latest): Desktop installers for macOS, Linux, and Windows.
+- [MIT License](https://github.com/eoinforker/ceruden/blob/main/LICENSE): License terms and attributions.
+- [Upstream Orca](https://github.com/stablyai/orca): Base open-source project (MIT).
+
+## Core Capabilities
+
+- **Brand & Mascot:** **Ceruden** (`Ceruden Studio`, `Ceruden Blank Canvas`, `Ceruden Cloud`, `Ceruden Mobile`, `Ceruden Harness HUD`) with the **Cerufox** origami brand mark and 20 transparent flat-cel Cerufox Den Companions (`A1`–`T1`) with dark-mode die-cut rims.
+- **Ceruden Studio:** Live app visual inspection (36 curated CSS properties, direct CSS/Tailwind writeback, non-git snapshots), CSS-pixel rulers & draggable guides, multi-viewport auto-check (`1440 / 820 / 390` catching `off-frame`, `clipped`, and `overlap` defects), draggable Before/After comparison, live W3C DTCG & WCAG AA/AAA contrast audit, and 5-lane Critique Theater (`Designer`, `Critic`, `Brand`, `A11y`, `Copy`).
+- **Ceruden Blank Canvas:** Zero-folder multi-artboard ideation (no git repo or dev server required), side-by-side variant comparison, `1x/2x/3x` PNG/PDF export, and 1-click `Promote to Vite`.
+- **Ceruden Harness HUD:** Visual `omp` Agent Hub subagent tree (inspect, steer, revive, or kill individual workers), Advisor second-model margin notes, `Shift`-click Claude/Codex/Gemini multi-model fan-out, and staged `ast_edit` atomic codemod Accept/Reject cards.
+- **Cerufox Bots & Folders:** 20 transparent companions organized in synced desktop & mobile collapsible folders, Slack `@Ceruden` mentions, `permissionMode: ask` default, daily USD spend soft-gates, `VisualCheckGate (seenByModel)`, and `nothing_to_do` quiet-run contract.
+- **Ceruden Cloud & Mobile:** Laptop-closed cloud sandboxes speaking the exact same `libsodium` zero-knowledge E2EE protocol as desktop, Expo iPhone/Android companion with offline `Settle` / `Snooze` / 5s `Undo` triage, 1-click **Tailscale Serve**, and **Over-the-Shoulder** ephemeral session sharing (`15m` / `1h` / `4h` TTL, instant revoke).
+- **MCP & Security:** 61 curated MCP connectors + live Official MCP Registry with reverse-DNS anti-spoofing and SSRF checks, pasted API-key draft redaction guard, local 10+ format Markdown Chat Import with SHA-256 deduplication, and zero telemetry.
+- **Themes:** Daylight (`#f4f3ef` stone paper, `#0F4F78` WCAG AAA Cerulean) and Obsidian (`#0a0b0d` deep architectural dark, `#7CD0FF` WCAG AAA Sky Cerulean).
+- **Install:** `brew install --cask eoinforker/ceruden/ceruden` on macOS, or clone & run from source with Node 24 and pnpm 12.
+
+## Independence & Attribution
+
+Ceruden is an independent, unofficial open-source project built on Orca (MIT). It is not affiliated with, endorsed by, or maintained by Stably Inc. / Orca, T3 Tools Inc., Google, Gui, Paradev, or Paseo.

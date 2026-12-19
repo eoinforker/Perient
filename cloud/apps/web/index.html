@@ -1,0 +1,1325 @@
+<!doctype html>
+<html lang="en" data-theme="daylight">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ceruden — Design on your real app. Run your army of agents.</title>
+    <meta
+      name="description"
+      content="Ceruden is the open-source Design Engineering ADE built on Orca (MIT). Live Ceruden Studio inspection, Blank Canvas artboards, multi-model Harness HUD, 20 Cerufox Den Companions, and E2EE Ceruden Cloud & Mobile."
+    />
+    <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ceruden" />
+    <meta property="og:url" content="https://ceruden.com" />
+    <meta property="og:title" content="Ceruden — Design on your real app. Run your army of agents." />
+    <meta
+      property="og:description"
+      content="Live visual inspection, zero-folder Blank Canvas, multi-model Harness HUD, 20 Cerufox companions, and E2EE iPhone & Cloud sandboxes. MIT open source. Zero telemetry."
+    />
+    <meta property="og:image" content="./assets/og-perient.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ceruden — Design on your real app." />
+    <meta
+      name="twitter:description"
+      content="Open-source Design Engineering ADE with live Studio, Blank Canvas, Harness HUD, Cerufox bots, and E2EE Cloud & Mobile."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="alternate" type="text/markdown" href="./index.md" title="Ceruden (Markdown)" />
+    <script>!function(){try{var t=localStorage.getItem('ceruden-site-theme');var r=t==='daylight'||t==='obsidian'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'obsidian':'daylight');document.documentElement.dataset.theme=r;}catch(e){}}();</script>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body id="top" data-view="human">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Sticky Swiss-Editorial Single-Row Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="#top" aria-label="Ceruden home">
+          <span class="brand-mark-wrap" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <rect width="24" height="24" rx="5.5" fill="#0E3D5E" />
+              <path d="M5.4 4.2L9.6 7.3H14.4L18.6 4.2L19.4 10.4L20.6 13.5L15.8 16.1L12 20.4L8.2 16.1L3.4 13.5L4.6 10.4L5.4 4.2Z" fill="#4EA8DE" />
+              <path d="M12 7.3H14.4L18.6 4.2L19.4 10.4L20.6 13.5L15.8 16.1L12 20.4V7.3Z" fill="#2B7BB9" />
+              <path d="M6.8 6.8L6.5 9.6L8.4 8.2L6.8 6.8ZM17.2 6.8L15.6 8.2L17.5 9.6L17.2 6.8ZM4.4 13.4L8.5 15.6L10.9 17.8L10.2 14.8L4.4 13.4ZM19.6 13.4L15.5 15.6L13.1 17.8L13.8 14.8L19.6 13.4Z" fill="#F5F2EC" />
+              <path d="M7.5 11.4C8.4 10.9 9.5 11.2 10.2 12C9.2 12.2 8.2 12 7.5 11.4ZM16.5 11.4C15.6 10.9 14.5 11.2 13.8 12C14.8 12.2 15.8 12 16.5 11.4Z" fill="#0E3D5E" />
+              <path d="M10.9 15.5H13.1L12 16.8L10.9 15.5Z" fill="#0E3D5E" />
+            </svg>
+          </span>
+          <span>Ceruden</span>
+          <span class="brand-badge">MIT</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary">
+          <a class="nav-link" href="#workstation" data-jump-tab="studio">Studio</a>
+          <a class="nav-link" href="#workstation" data-jump-tab="canvas">Canvas</a>
+          <a class="nav-link" href="#workstation" data-jump-tab="harness">Harness</a>
+          <a class="nav-link" href="#companions">Cerufox</a>
+          <a class="nav-link" href="#compare">Compare</a>
+          <a class="nav-link" href="#install">Install</a>
+          <button class="nav-link btn-ghost" type="button" id="nav-docs-machine">Docs / llms</button>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            id="theme-toggle-btn"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle Daylight and Obsidian theme"
+            title="Switch Daylight / Obsidian theme (T)"
+          >
+            <span class="theme-dot" aria-hidden="true"></span>
+            <span id="theme-toggle-label">Daylight</span>
+            <span class="kbd" aria-hidden="true">T</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            Menu
+          </button>
+
+          <a class="btn btn-primary btn-sm" href="#install">Get Ceruden</a>
+        </div>
+      </div>
+    </header>
+
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <a class="mobile-nav-link" href="#workstation" data-jump-tab="studio"><span>Studio</span><span>01</span></a>
+      <a class="mobile-nav-link" href="#workstation" data-jump-tab="canvas"><span>Blank Canvas</span><span>02</span></a>
+      <a class="mobile-nav-link" href="#workstation" data-jump-tab="harness"><span>Harness HUD</span><span>03</span></a>
+      <a class="mobile-nav-link" href="#companions"><span>Cerufox Den</span><span>04</span></a>
+      <a class="mobile-nav-link" href="#compare"><span>Compare</span><span>05</span></a>
+      <a class="mobile-nav-link" href="#install"><span>Install</span><span>↗</span></a>
+    </div>
+
+    <!-- ====================================================================
+         HUMAN VIEW
+         ==================================================================== -->
+    <div id="human-view">
+      <main id="main">
+        <!-- 00 / Hero + Fluted-Glass Interactive Workstation -->
+        <section class="hero" aria-labelledby="hero-heading">
+          <div class="container">
+            <div class="hero-top">
+              <div>
+                <div class="hero-eyebrow">
+                  <span class="micro-label">00 / 05 · CERUDEN ADE</span>
+                  <span class="micro-muted">CERUDEN.COM · MIT OPEN SOURCE</span>
+                </div>
+                <h1 id="hero-heading" class="hero-title">
+                  Design on your real app.
+                  <span class="hero-title-muted">Run your army of agents.</span>
+                </h1>
+              </div>
+
+              <div class="hero-aside">
+                <p class="hero-subtitle">
+                  Ceruden brings live pixel inspection, zero-folder canvas ideation, multi-model
+                  agent swarms, Slack bot folders, and an E2EE iPhone companion into one fast local
+                  workstation—guided by Cerufox, with zero telemetry.
+                </p>
+
+                <div class="hero-ctas">
+                  <button
+                    type="button"
+                    class="brew-pill"
+                    data-copy="brew install --cask eoinforker/ceruden/ceruden"
+                    aria-label="Copy Homebrew install command"
+                  >
+                    <span class="brew-prompt" aria-hidden="true">$</span>
+                    <span>brew install --cask eoinforker/ceruden/ceruden</span>
+                    <span class="brew-copy-tag" data-copy-label>Copy</span>
+                  </button>
+                  <a class="btn btn-cerulean" href="#workstation">Explore 5 Modes</a>
+                  <button class="btn btn-secondary" type="button" id="hero-machine-btn">
+                    llms.txt View
+                  </button>
+                </div>
+
+                <div class="hero-facts">
+                  <span>30+ Coding Agents</span>
+                  <span class="fact-sep" aria-hidden="true">/</span>
+                  <span>Zero-Knowledge E2EE</span>
+                  <span class="fact-sep" aria-hidden="true">/</span>
+                  <span>20 Cerufox Companions</span>
+                  <span class="fact-sep" aria-hidden="true">/</span>
+                  <span>Zero Telemetry</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fluted-Glass Hero Stage (Desktop ADE + Floating iPhone + Cursor-Tracking Cerufox) -->
+            <div id="workstation" class="fluted-stage" aria-label="Interactive Ceruden workstation preview">
+              <div class="fluted-backdrop" aria-hidden="true">
+                <div class="fluted-ribs"></div>
+                <div class="fluted-sheen"></div>
+              </div>
+
+              <!-- Interactive Cursor-Tracking Cerufox Mascot perched atop the Desktop bezel -->
+              <div id="cerufox-peek" class="cerufox-peek" data-mood="studio">
+                <div class="cerufox-bubble" role="status" aria-live="polite">
+                  <span class="cerufox-bubble-dot" aria-hidden="true"></span>
+                  <span id="cerufox-mood-text">Cerufox · Perked ears · Inspecting 1440 / 820 / 390</span>
+                </div>
+
+                <button
+                  id="cerufox-mascot-btn"
+                  class="cerufox-svg-btn"
+                  type="button"
+                  aria-label="Cerufox companion — click to cycle workstation modes"
+                  title="Click Cerufox to step through workstation modes"
+                >
+                  <svg class="cerufox-svg" viewBox="0 0 120 102" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Harness HUD holographic glow halo (visible on Harness tab) -->
+                    <g id="fox-hud-glow">
+                      <circle cx="60" cy="54" r="46" fill="rgba(124, 208, 255, 0.28)" stroke="#7CD0FF" stroke-width="2" stroke-dasharray="5 4" />
+                      <circle cx="96" cy="24" r="10" fill="#0F4F78" stroke="#7CD0FF" stroke-width="2.2" />
+                      <path d="M92.5 24.2L95.2 26.8L100 21.5" stroke="#7CD0FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+
+                    <!-- Left Ear -->
+                    <g id="fox-ear-l">
+                      <path d="M22 48L18 14C17.6 10.4 21.8 8.3 24.8 10.6L46 27.5" fill="#1D78C2" stroke="#0E2F4A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M26 40L24 20L39 31.5" fill="#FBF6EC" stroke="#0E2F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+
+                    <!-- Right Ear -->
+                    <g id="fox-ear-r">
+                      <path d="M98 48L102 14C102.4 10.4 98.2 8.3 95.2 10.6L74 27.5" fill="#1D78C2" stroke="#0E2F4A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M94 40L96 20L81 31.5" fill="#FBF6EC" stroke="#0E2F4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+
+                    <!-- Fox Head Base -->
+                    <path d="M16 58C16 37 35 25 60 25C85 25 104 37 104 58C104 78 86 90 60 90C34 90 16 78 16 58Z" fill="#1D78C2" stroke="#0E2F4A" stroke-width="4.2" stroke-linejoin="round" />
+
+                    <!-- Fluffy Cream Cheeks & Chin -->
+                    <path d="M18 62C25 56 36 58 45 64C50 61 55 59.5 60 59.5C65 59.5 70 61 75 64C84 58 95 56 102 62C98 80 82 90 60 90C38 90 22 80 18 62Z" fill="#FBF6EC" stroke="#0E2F4A" stroke-width="3.6" stroke-linejoin="round" />
+
+                    <!-- Open Eyes (cursor-tracking pupils inside) -->
+                    <g id="fox-open-eyes">
+                      <g id="fox-eye-l-open">
+                        <circle cx="42" cy="54" r="7.5" fill="#0E2F4A" />
+                        <g class="fox-pupil-group">
+                          <circle cx="44.2" cy="51.8" r="2.6" fill="#FFFFFF" />
+                          <circle cx="40.5" cy="56.2" r="1.1" fill="#7CD0FF" />
+                        </g>
+                      </g>
+                      <g id="fox-eye-r-open">
+                        <circle cx="78" cy="54" r="7.5" fill="#0E2F4A" />
+                        <g class="fox-pupil-group">
+                          <circle cx="80.2" cy="51.8" r="2.6" fill="#FFFFFF" />
+                          <circle cx="76.5" cy="56.2" r="1.1" fill="#7CD0FF" />
+                        </g>
+                      </g>
+                    </g>
+
+                    <!-- Playful Wink Eye (Bots & Folders tab) -->
+                    <path id="fox-wink-eye" d="M71 54.5C74.5 50 81.5 50 85 54.5" stroke="#0E2F4A" stroke-width="3.8" stroke-linecap="round" />
+
+                    <!-- Cozy Sleep Eyelids + Floating zZz (Cloud & Mobile tab) -->
+                    <g id="fox-sleep-eyes">
+                      <path d="M35 55C38.5 59.5 45.5 59.5 49 55" stroke="#0E2F4A" stroke-width="3.6" stroke-linecap="round" />
+                      <path d="M71 55C74.5 59.5 81.5 59.5 85 55" stroke="#0E2F4A" stroke-width="3.6" stroke-linecap="round" />
+                    </g>
+                    <g id="fox-zzz" fill="#FFFFFF" stroke="#0E2F4A" stroke-width="1.2" font-family="Geist Mono, monospace" font-weight="700">
+                      <text x="98" y="34" font-size="13">z</text>
+                      <text x="107" y="23" font-size="16">Z</text>
+                    </g>
+
+                    <!-- Nose & Smile -->
+                    <ellipse cx="60" cy="64.5" rx="4.5" ry="3.2" fill="#0E2F4A" />
+                    <path d="M52.5 70.5C55 74 58.5 74 60 70.5C61.5 74 65 74 67.5 70.5" stroke="#0E2F4A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+                    <!-- Focus Glasses (Blank Canvas tab) -->
+                    <g id="fox-glasses">
+                      <circle cx="42" cy="54" r="12.5" fill="rgba(255,255,255,0.16)" stroke="#D9A441" stroke-width="3.4" />
+                      <circle cx="78" cy="54" r="12.5" fill="rgba(255,255,255,0.16)" stroke="#D9A441" stroke-width="3.4" />
+                      <path d="M54.5 53.5C57.5 51.5 62.5 51.5 65.5 53.5" stroke="#D9A441" stroke-width="3.4" stroke-linecap="round" />
+                      <path d="M25 51L29.5 52.5M95 51L90.5 52.5" stroke="#D9A441" stroke-width="3.2" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Peeking Paws Gripping Window Bezel -->
+                    <path d="M22 92C22 82.5 29 78 36.5 78C44 78 49 82.5 49 92C49 94.5 46.5 96 43 96H28C24.5 96 22 94.5 22 92Z" fill="#1D78C2" stroke="#0E2F4A" stroke-width="3.8" />
+                    <path d="M31 85V93M39 85V93" stroke="#0E2F4A" stroke-width="2.6" stroke-linecap="round" />
+                    <path d="M71 92C71 82.5 76 78 83.5 78C91 78 98 82.5 98 92C98 94.5 95.5 96 92 96H77C73.5 96 71 94.5 71 92Z" fill="#1D78C2" stroke="#0E2F4A" stroke-width="3.8" />
+                    <path d="M81 85V93M89 85V93" stroke="#0E2F4A" stroke-width="2.6" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="stage-composition">
+                <!-- Crisp Desktop ADE Window -->
+                <div class="desktop-window">
+                  <div class="win-titlebar">
+                    <div class="traffic-lights" aria-hidden="true">
+                      <span class="tl tl-r"></span>
+                      <span class="tl tl-y"></span>
+                      <span class="tl tl-g"></span>
+                    </div>
+
+                    <div class="win-breadcrumb" id="win-breadcrumb">
+                      <span>ceruden / acme-web</span>
+                      <span>·</span>
+                      <span>Ceruden Studio · Live Inspector</span>
+                    </div>
+
+                    <div class="win-status-chips">
+                      <span class="status-chip status-chip-ok">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>E2EE Sync</span>
+                      </span>
+                      <span class="status-chip status-chip-cerulean">
+                        <span id="win-step-badge">01 / 05</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="win-body">
+                    <!-- Left Workspace Sidebar -->
+                    <aside class="win-sidebar" aria-label="Workspace navigation">
+                      <div>
+                        <div class="side-group-title">
+                          <span>Workspaces</span>
+                          <span>5</span>
+                        </div>
+                        <div class="side-list">
+                          <button type="button" class="side-item" data-side-tab="studio" aria-current="true">
+                            <span class="side-avatar"><img src="./assets/mascots/A1.webp" alt="" /></span>
+                            <span class="side-meta">
+                              <span class="side-name">Pricing Hero Polish</span>
+                              <span class="side-sub">Studio · AAA pass</span>
+                            </span>
+                            <span class="side-dot side-dot-live" aria-hidden="true"></span>
+                          </button>
+
+                          <button type="button" class="side-item" data-side-tab="canvas" aria-current="false">
+                            <span class="side-avatar"><img src="./assets/mascots/F1.webp" alt="" /></span>
+                            <span class="side-meta">
+                              <span class="side-name">Blank Canvas · 3x</span>
+                              <span class="side-sub">Zero-folder board</span>
+                            </span>
+                            <span class="side-dot side-dot-ember" aria-hidden="true"></span>
+                          </button>
+
+                          <button type="button" class="side-item" data-side-tab="harness" aria-current="false">
+                            <span class="side-avatar"><img src="./assets/mascots/B1.webp" alt="" /></span>
+                            <span class="side-meta">
+                              <span class="side-name">omp Agent Hub</span>
+                              <span class="side-sub">4 workers · Advisor</span>
+                            </span>
+                            <span class="side-dot side-dot-ok" aria-hidden="true"></span>
+                          </button>
+
+                          <button type="button" class="side-item" data-side-tab="bots" aria-current="false">
+                            <span class="side-avatar"><img src="./assets/mascots/E1.webp" alt="" /></span>
+                            <span class="side-meta">
+                              <span class="side-name">Design Reviews</span>
+                              <span class="side-sub">Folder · 6 bots</span>
+                            </span>
+                            <span class="side-dot side-dot-live" aria-hidden="true"></span>
+                          </button>
+
+                          <button type="button" class="side-item" data-side-tab="cloud" aria-current="false">
+                            <span class="side-avatar"><img src="./assets/mascots/G1.webp" alt="" /></span>
+                            <span class="side-meta">
+                              <span class="side-name">Ceruden Cloud</span>
+                              <span class="side-sub">Overnight · 4 active</span>
+                            </span>
+                            <span class="side-dot side-dot-ok" aria-hidden="true"></span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="side-footer">
+                        <span>⌘K Command</span>
+                        <span>MIT</span>
+                      </div>
+                    </aside>
+
+                    <!-- Dynamic 5-Panel Interactive Desktop Stage -->
+                    <div class="win-stage">
+                      <!-- PANEL 01: CERUDEN STUDIO -->
+                      <div id="panel-studio" class="ws-panel is-active" role="tabpanel" aria-labelledby="tab-studio">
+                        <div class="panel-head">
+                          <div class="panel-title-group">
+                            <span class="micro-label">01 / STUDIO</span>
+                            <h2 class="panel-title">Live App Inspection &amp; Before / After</h2>
+                          </div>
+                          <div class="pill-bar" role="group" aria-label="Viewport auto-check presets">
+                            <button type="button" class="mini-pill" data-vp-btn="1440" aria-pressed="true">1440</button>
+                            <button type="button" class="mini-pill" data-vp-btn="820" aria-pressed="false">820</button>
+                            <button type="button" class="mini-pill" data-vp-btn="390" aria-pressed="false">390</button>
+                            <button type="button" class="mini-pill" id="toggle-rulers-btn" aria-pressed="true">Rulers</button>
+                          </div>
+                        </div>
+
+                        <div id="studio-viewport-shell" class="studio-viewport-shell" data-vp="1440" data-rulers="on">
+                          <div class="ruler-top" aria-hidden="true">
+                            <span>0px</span><span>360px</span><span>720px</span><span>1080px</span><span>1440px</span>
+                          </div>
+
+                          <div
+                            id="ba-stage"
+                            class="ba-stage"
+                            role="slider"
+                            tabindex="0"
+                            aria-label="Drag to compare before and after Ceruden Studio visual polish"
+                            aria-valuemin="12"
+                            aria-valuemax="88"
+                            aria-valuenow="36"
+                          >
+                            <div class="guide-line" aria-hidden="true"></div>
+
+                            <!-- BEFORE -->
+                            <div class="ba-layer ba-before">
+                              <span class="ba-before-tag">Before · Draft CSS</span>
+                              <div class="mock-card-before">
+                                <div class="mock-card-before-eyebrow">DRAFT COMPONENT · 3.1:1 CONTRAST</div>
+                                <h4>Design at 120 Hz. Ship verified.</h4>
+                                <p>Uncalibrated gray tokens, 6px cramped radius, and unchecked 390px mobile overflow.</p>
+                                <div class="mock-btn-row">
+                                  <span class="mock-btn-before">Approve &amp; Write Diff →</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            <!-- AFTER -->
+                            <div class="ba-layer ba-after" id="ba-after">
+                              <span class="ba-after-tag">After · Ceruden AAA</span>
+                              <div class="mock-card-after">
+                                <div class="mock-card-after-eyebrow">CERUDEN STUDIO · DIRECT CSS WRITEBACK</div>
+                                <h4>Design at 120 Hz. Ship verified.</h4>
+                                <p>WCAG AAA Cerulean (#0F4F78 · 8.6:1), 8px rhythm, zero clipped frames across 1440/820/390.</p>
+                                <div class="mock-btn-row">
+                                  <span class="mock-btn-after">Approve &amp; Write Diff →</span>
+                                  <span class="mock-aaa-pill">0 off-frame · 0 overlap</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div class="ba-divider" id="ba-divider" aria-hidden="true">
+                              <div class="ba-knob">↔</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="critique-strip" aria-label="5-lane Critique Theater scores">
+                          <div class="critique-pill">
+                            <span class="critique-lane">Designer</span>
+                            <span class="critique-score">96</span>
+                          </div>
+                          <div class="critique-pill">
+                            <span class="critique-lane">Critic</span>
+                            <span class="critique-score">93</span>
+                          </div>
+                          <div class="critique-pill">
+                            <span class="critique-lane">Brand</span>
+                            <span class="critique-score">98</span>
+                          </div>
+                          <div class="critique-pill">
+                            <span class="critique-lane">A11y</span>
+                            <span class="critique-score">AAA</span>
+                          </div>
+                          <div class="critique-pill">
+                            <span class="critique-lane">Copy</span>
+                            <span class="critique-score">95</span>
+                          </div>
+                        </div>
+
+                        <div class="studio-bottom-bar">
+                          <span>Auto-check: 1440 ✓ · 820 ✓ · 390 ✓ · Drag slider above</span>
+                          <span class="micro-label">seenByModel ✓</span>
+                        </div>
+                      </div>
+
+                      <!-- PANEL 02: BLANK CANVAS -->
+                      <div id="panel-canvas" class="ws-panel" role="tabpanel" aria-labelledby="tab-canvas">
+                        <div class="panel-head">
+                          <div class="panel-title-group">
+                            <span class="micro-label">02 / CANVAS</span>
+                            <h2 class="panel-title">Zero-Folder Multi-Artboard Ideation</h2>
+                          </div>
+                          <span class="status-chip status-chip-cerulean">No repo needed · Export 1x/2x/3x</span>
+                        </div>
+
+                        <div class="canvas-board dot-grid-surface" role="group" aria-label="Canvas artboards">
+                          <button type="button" class="artboard-card" data-artboard="Editorial Split" aria-pressed="false">
+                            <div class="artboard-head">
+                              <span>FRAME A</span><span>1440×900</span>
+                            </div>
+                            <div class="artboard-thumb artboard-thumb-a">
+                              <div class="thumb-line-lg"></div>
+                              <div class="thumb-line-sm"></div>
+                              <span class="thumb-pill-accent">Daylight</span>
+                            </div>
+                            <div class="artboard-foot">
+                              <span>Editorial Split</span>
+                              <span class="micro-muted">v1</span>
+                            </div>
+                          </button>
+
+                          <button type="button" class="artboard-card" data-artboard="Fluted Horizon" aria-pressed="true">
+                            <div class="artboard-head">
+                              <span>FRAME B</span><span>1440×900</span>
+                            </div>
+                            <div class="artboard-thumb artboard-thumb-b">
+                              <div class="thumb-line-lg"></div>
+                              <div class="thumb-line-sm"></div>
+                              <span class="thumb-pill-accent">Winner ★</span>
+                            </div>
+                            <div class="artboard-foot">
+                              <span>Fluted Horizon</span>
+                              <span class="micro-label">Selected</span>
+                            </div>
+                          </button>
+
+                          <button type="button" class="artboard-card" data-artboard="Obsidian Spec" aria-pressed="false">
+                            <div class="artboard-head">
+                              <span>FRAME C</span><span>1440×900</span>
+                            </div>
+                            <div class="artboard-thumb artboard-thumb-c">
+                              <div class="thumb-line-lg"></div>
+                              <div class="thumb-line-sm"></div>
+                              <span class="thumb-pill-accent">Obsidian</span>
+                            </div>
+                            <div class="artboard-foot">
+                              <span>Obsidian Spec</span>
+                              <span class="micro-muted">v3</span>
+                            </div>
+                          </button>
+                        </div>
+
+                        <div class="promote-banner">
+                          <div class="promote-status" id="canvas-promote-status">
+                            Selected: <strong>Fluted Horizon</strong> — live HTML/Tailwind frame ready to scaffold.
+                          </div>
+                          <button type="button" id="promote-vite-btn" class="btn btn-cerulean btn-sm">
+                            Promote to Vite →
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- PANEL 03: HARNESS HUD -->
+                      <div id="panel-harness" class="ws-panel" role="tabpanel" aria-labelledby="tab-harness">
+                        <div class="panel-head">
+                          <div class="panel-title-group">
+                            <span class="micro-label">03 / HARNESS HUD</span>
+                            <h2 class="panel-title">omp Agent Hub, Advisor &amp; Fan-Out</h2>
+                          </div>
+                          <button type="button" id="fanout-toggle-btn" class="btn btn-secondary btn-sm">
+                            <span class="kbd">⇧</span> Click 3-Model Fan-Out
+                          </button>
+                        </div>
+
+                        <div class="harness-grid">
+                          <div class="harness-card">
+                            <span class="micro-muted">omp Subagent Tree (⌥A)</span>
+                            <button type="button" class="tree-node" data-worker="orchestrator" aria-pressed="true">
+                              <span>● orchestrator · main</span>
+                              <span class="micro-label">running</span>
+                            </button>
+                            <button type="button" class="tree-node tree-indent" data-worker="studio-audit" aria-pressed="false">
+                              <span>├─ studio-audit · a11y</span>
+                              <span class="cell-yes mono">AAA ✓</span>
+                            </button>
+                            <button type="button" class="tree-node tree-indent" data-worker="ast-codemod" aria-pressed="false">
+                              <span>├─ ast-codemod · tokens</span>
+                              <span class="micro-label">staged</span>
+                            </button>
+                            <button type="button" class="tree-node tree-indent" data-worker="mobile-e2e" aria-pressed="false">
+                              <span>└─ mobile-e2e · folders</span>
+                              <span class="cell-yes mono">14/14</span>
+                            </button>
+                            <div class="micro-muted" id="worker-inspect-note">
+                              Inspecting orchestrator · 3 subagents coordinated · Steer live without aborting parent.
+                            </div>
+                          </div>
+
+                          <div class="harness-card">
+                            <div class="advisor-note">
+                              <div class="advisor-head">Advisor Margin Note · Second Model</div>
+                              Check focus-visible ring contrast on Obsidian dark cards before accepting the AST diff.
+                            </div>
+
+                            <div class="ast-card">
+                              <div class="panel-title-group">
+                                <span class="micro-label">ast_edit · Staged Codemod</span>
+                                <span class="micro-muted" id="ast-state-label">Ready</span>
+                              </div>
+                              <div class="ast-diff">
+                                <div class="diff-del">- border: 1px solid #d4d4d4;</div>
+                                <div class="diff-add">+ border: 1px solid var(--cerulean-border);</div>
+                                <div class="diff-add">+ outline: 2px solid var(--cerulean);</div>
+                              </div>
+                              <button type="button" id="ast-accept-btn" class="btn btn-cerulean btn-sm">
+                                Accept Atomic Patch
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="fanout-strip" id="fanout-strip" aria-label="Multi-model fan-out lanes">
+                          <div class="fanout-chip is-racing">
+                            <strong>Claude Opus</strong>
+                            <span class="micro-muted">Worktree A · Patch ready</span>
+                          </div>
+                          <div class="fanout-chip">
+                            <strong>Codex</strong>
+                            <span class="micro-muted">Worktree B · 214 tests ✓</span>
+                          </div>
+                          <div class="fanout-chip">
+                            <strong>Gemini 3 Pro</strong>
+                            <span class="micro-muted">Worktree C · Visual AAA ✓</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- PANEL 04: BOTS & FOLDERS -->
+                      <div id="panel-bots" class="ws-panel" role="tabpanel" aria-labelledby="tab-bots">
+                        <div class="panel-head">
+                          <div class="panel-title-group">
+                            <span class="micro-label">04 / BOTS &amp; FOLDERS</span>
+                            <h2 class="panel-title">20 Cerufox Companions + Guardrails</h2>
+                          </div>
+                          <span class="status-chip status-chip-ok">Synced Desktop ↔ Mobile</span>
+                        </div>
+
+                        <div class="bots-split">
+                          <div class="bot-folder-box">
+                            <span class="micro-muted">Collapsible Bot Folders</span>
+                            <div class="folder-row">
+                              <div>
+                                <strong>Design Reviews</strong>
+                                <div class="micro-muted">Slack #design-eng · ask mode</div>
+                              </div>
+                              <div class="folder-avatars">
+                                <span class="mini-mascot-tile"><img src="./assets/mascots/A1.webp" alt="Cerufox Critic" /></span>
+                                <span class="mini-mascot-tile"><img src="./assets/mascots/K2.webp" alt="Arctic Readability" /></span>
+                                <span class="mini-mascot-tile"><img src="./assets/mascots/F1.webp" alt="Cerufox Beret" /></span>
+                              </div>
+                            </div>
+
+                            <div class="folder-row">
+                              <div>
+                                <strong>Release &amp; QA</strong>
+                                <div class="micro-muted">CI auto-triage · 1440/820/390</div>
+                              </div>
+                              <div class="folder-avatars">
+                                <span class="mini-mascot-tile"><img src="./assets/mascots/B1.webp" alt="Cerufox Builder" /></span>
+                                <span class="mini-mascot-tile"><img src="./assets/mascots/D1.webp" alt="Cerufox Motion" /></span>
+                                <span class="mini-mascot-tile"><img src="./assets/mascots/P3.webp" alt="Russet Kitsune" /></span>
+                              </div>
+                            </div>
+
+                            <div class="folder-row">
+                              <div>
+                                <strong>Overnight Sweeps</strong>
+                                <div class="micro-muted">nothing_to_do quiet contract</div>
+                              </div>
+                              <div class="folder-avatars">
+                                <span class="mini-mascot-tile"><img src="./assets/mascots/I1.webp" alt="Den Owl" /></span>
+                                <span class="mini-mascot-tile"><img src="./assets/mascots/N1.webp" alt="Den Capybara" /></span>
+                                <span class="mini-mascot-tile"><img src="./assets/mascots/T1.webp" alt="Den Red Panda" /></span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="bot-folder-box">
+                            <span class="micro-muted">Live Governance Guardrails</span>
+                            <div class="guardrail-list">
+                              <div class="guardrail-item">
+                                <span>Daily Spend Soft-Gate</span>
+                                <span class="micro-label">$2.40 / $8.00</span>
+                              </div>
+                              <div class="guardrail-item">
+                                <span>Permission Default</span>
+                                <span class="cell-yes">ask (locked)</span>
+                              </div>
+                              <div class="guardrail-item">
+                                <span>VisualCheckGate</span>
+                                <span class="cell-yes">seenByModel ✓</span>
+                              </div>
+                              <div class="guardrail-item">
+                                <span>Quiet-Run Contract</span>
+                                <span class="micro-muted">nothing_to_do</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- PANEL 05: CLOUD & MOBILE -->
+                      <div id="panel-cloud" class="ws-panel" role="tabpanel" aria-labelledby="tab-cloud">
+                        <div class="panel-head">
+                          <div class="panel-title-group">
+                            <span class="micro-label">05 / CLOUD &amp; MOBILE</span>
+                            <h2 class="panel-title">Ceruden Cloud · Laptop-Closed E2EE</h2>
+                          </div>
+                          <span class="status-chip status-chip-ok">MacBook Asleep · 4 Cloud Active</span>
+                        </div>
+
+                        <div class="cloud-grid">
+                          <div class="cloud-card">
+                            <span class="micro-muted">Ceruden Cloud Sandboxes</span>
+                            <div class="cloud-metric">4 Active Runs</div>
+                            <div class="micro-muted">Same libsodium E2EE keys as desktop. Keep coding when your lid shuts.</div>
+                          </div>
+
+                          <div class="cloud-card">
+                            <span class="micro-muted">1-Click Tailscale Serve</span>
+                            <div class="cloud-metric">Zero Relay</div>
+                            <div class="micro-muted">Direct tailnet HTTPS to Ceruden Mobile with laptop &lt;22h quiet learning.</div>
+                          </div>
+                        </div>
+
+                        <div class="share-bar">
+                          <span id="share-url-label">Over-the-Shoulder · Guided ephemeral session · TTL 1h</span>
+                          <div class="pill-bar">
+                            <button type="button" class="mini-pill" data-ttl="15m" aria-pressed="false">15m</button>
+                            <button type="button" class="mini-pill" data-ttl="1h" aria-pressed="true">1h</button>
+                            <button type="button" class="mini-pill" data-ttl="4h" aria-pressed="false">4h</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Overlapping Floating iPhone Companion Card on Right Edge -->
+                <aside class="phone-float" aria-label="Ceruden Mobile iPhone companion preview">
+                  <div class="phone-screen">
+                    <div class="phone-notch-row" aria-hidden="true">
+                      <span>9:41</span>
+                      <span class="phone-island"></span>
+                      <span>5G · E2EE</span>
+                    </div>
+
+                    <div class="phone-header">
+                      <div class="phone-brand">
+                        <span class="phone-mascot">
+                          <img id="phone-mascot-img" src="./assets/mascots/A1.webp" alt="Cerufox companion avatar" />
+                        </span>
+                        <div>
+                          <div class="phone-title">Ceruden Mobile</div>
+                          <div class="phone-sub" id="phone-sync-label">Tailscale · E2EE Live</div>
+                        </div>
+                      </div>
+                      <span class="micro-label">iOS</span>
+                    </div>
+
+                    <div class="phone-body">
+                      <div class="phone-card">
+                        <div class="micro-label" id="phone-card-eyebrow">WAITING ON REVIEW</div>
+                        <div class="phone-card-title" id="phone-card-title">Pricing Hero AAA Polish</div>
+                        <div class="phone-card-meta" id="phone-card-meta">PR #492 · +42 −14 · Studio verified</div>
+                        <div class="phone-check-row" id="phone-card-checks">
+                          <span>1440 / 820 / 390</span>
+                          <span>All 10 ✓</span>
+                        </div>
+                      </div>
+
+                      <div class="phone-card">
+                        <div class="micro-muted">BOT FOLDERS · SYNCED</div>
+                        <div class="phone-card-title">Design Reviews (3) · Overnight (4)</div>
+                        <div class="phone-card-meta">Offline outbox · Laptop-quiet &lt;22h</div>
+                      </div>
+
+                      <div id="phone-toast" class="phone-toast" hidden>
+                        <span id="phone-toast-msg">Settled PR #492</span>
+                        <button type="button" id="phone-undo-btn" class="phone-undo-btn">Undo</button>
+                      </div>
+
+                      <div class="phone-actions">
+                        <button type="button" id="phone-settle-btn" class="phone-btn">Settle</button>
+                        <button type="button" id="phone-approve-btn" class="phone-btn phone-btn-primary">Approve PR</button>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+
+            <!-- Interactive 5-Tab Workstation Dock -->
+            <div class="tab-dock" role="tablist" aria-label="Ceruden workstation capabilities">
+              <button
+                id="tab-studio"
+                class="tab-btn"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-studio"
+                data-tab="studio"
+              >
+                <span class="tab-idx">01 / STUDIO</span>
+                <span class="tab-label">Ceruden Studio</span>
+                <span class="tab-desc">Rulers, 1440/820/390 check, Before/After &amp; 5-lane Critique.</span>
+              </button>
+
+              <button
+                id="tab-canvas"
+                class="tab-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-canvas"
+                data-tab="canvas"
+              >
+                <span class="tab-idx">02 / CANVAS</span>
+                <span class="tab-label">Blank Canvas</span>
+                <span class="tab-desc">Zero-folder multi-artboard ideation + 1-click Promote to Vite.</span>
+              </button>
+
+              <button
+                id="tab-harness"
+                class="tab-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-harness"
+                data-tab="harness"
+              >
+                <span class="tab-idx">03 / HARNESS</span>
+                <span class="tab-label">Harness HUD</span>
+                <span class="tab-desc">omp subagent tree, Advisor notes, ⇧-click fan-out &amp; ast_edit.</span>
+              </button>
+
+              <button
+                id="tab-bots"
+                class="tab-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-bots"
+                data-tab="bots"
+              >
+                <span class="tab-idx">04 / BOTS</span>
+                <span class="tab-label">Bots &amp; Folders</span>
+                <span class="tab-desc">20 Cerufox companions in synced folders, Slack &amp; spend caps.</span>
+              </button>
+
+              <button
+                id="tab-cloud"
+                class="tab-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-cloud"
+                data-tab="cloud"
+              >
+                <span class="tab-idx">05 / CLOUD</span>
+                <span class="tab-label">Cloud &amp; Mobile</span>
+                <span class="tab-desc">Laptop-closed sandboxes, E2EE iPhone, Tailscale &amp; Share.</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Real 1:1 Desktop App Showcase -->
+        <section id="screenshots" class="section" aria-labelledby="screens-heading">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <span class="micro-label">REAL APP · 1:1 REACT 19 WORKBENCH CAPTURES</span>
+                <h2 id="screens-heading" class="section-title">
+                  Actual Ceruden desktop &amp; mobile screens—zero mockups.
+                </h2>
+              </div>
+              <p class="section-lead">
+                Every pixel below is rendered directly from Ceruden’s shipping Electron renderer,
+                Ceruden Studio inspector, Blank Canvas, Artifacts, and omp Harness HUD.
+              </p>
+            </div>
+
+            <div class="real-screens-tabs" role="tablist" aria-label="Real Ceruden app views">
+              <button type="button" class="real-screen-tab" data-screen-tab="hero" aria-pressed="true">
+                Desktop + Mobile
+              </button>
+              <button type="button" class="real-screen-tab" data-screen-tab="studio" aria-pressed="false">
+                Ceruden Studio
+              </button>
+              <button type="button" class="real-screen-tab" data-screen-tab="canvas" aria-pressed="false">
+                Blank Canvas
+              </button>
+              <button type="button" class="real-screen-tab" data-screen-tab="artifacts" aria-pressed="false">
+                Artifacts &amp; GenUI
+              </button>
+              <button type="button" class="real-screen-tab" data-screen-tab="hud" aria-pressed="false">
+                omp Harness HUD
+              </button>
+              <button type="button" class="real-screen-tab" data-screen-tab="split" aria-pressed="false">
+                Split Atelier
+              </button>
+            </div>
+
+            <figure class="real-screen-frame">
+              <img
+                id="real-screen-img"
+                src="assets/screens/hero-daylight.webp"
+                alt="Ceruden desktop workstation running parallel agents with Cerufox bots and overlapping E2EE iPhone companion"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption id="real-screen-caption" class="real-screen-caption">
+                Ceruden Desktop + E2EE iPhone Companion — live worktree agents, Cerufox bots, and inline mobile approval (automatically adapts to Daylight / Obsidian).
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 01 / Hoplite-Style 3-Column Bento Grid -->
+        <section class="section" aria-labelledby="bento-heading">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <span class="micro-label">01 / 05 · MULTIPLAYER · SLACK · SWARMS</span>
+                <h2 id="bento-heading" class="section-title">
+                  Get days of design-engineering done in hours.
+                </h2>
+              </div>
+              <p class="section-lead">
+                Steer live sessions over-the-shoulder with your team, kick off folder-organized
+                Cerufox bots from Slack, and wake up to visually verified pull requests.
+              </p>
+            </div>
+
+            <div class="bento-grid">
+              <!-- Card 1: Live Multiplayer Cursors ("3 here") -->
+              <article class="bento-card">
+                <div class="bento-visual dot-grid-surface">
+                  <div class="presence-header">
+                    <span>Pricing Hero · Ceruden Studio</span>
+                    <span class="presence-pill">● 3 here</span>
+                  </div>
+                  <div class="chat-bubble">
+                    <strong>Ceruden</strong> · Updated CTA contrast to WCAG AAA (#0F4F78) and snapped card grid to 8px.
+                  </div>
+                  <div class="chat-bubble chat-bubble-steer">
+                    <strong>Maya · Steered</strong> · Check the 390px mobile breakpoint and tighten display tracking to -0.04em.
+                  </div>
+                  <div class="micro-muted">Odin is inspecting ruler guide at 24px…</div>
+
+                  <span class="live-cursor cursor-liam" aria-hidden="true">↗ Liam</span>
+                  <span class="live-cursor cursor-maya" aria-hidden="true">↗ Maya</span>
+                </div>
+                <div class="bento-copy">
+                  <h3>Steer together, live</h3>
+                  <p>
+                    Open an ephemeral Over-the-Shoulder session (<code>15m/1h/4h</code> TTL) so designers and
+                    engineers see the live app, rulers, and agent stream together.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 2: Slack @Ceruden Bot Folder Mentions -->
+              <article class="bento-card">
+                <div class="bento-visual">
+                  <div class="presence-header">
+                    <span>#design-eng</span>
+                    <span class="micro-label">Folder: Design Reviews</span>
+                  </div>
+                  <div class="slack-msg">
+                    <span class="slack-avatar">ER</span>
+                    <div>
+                      <strong>Elena</strong> · Checkout modal clips on iPhone SE.
+                      <span class="mention">@Ceruden</span> audit and fix?
+                    </div>
+                  </div>
+                  <div class="slack-msg">
+                    <span class="slack-avatar">
+                      <img src="./assets/mascots/A1.webp" alt="Cerufox Critic bot" />
+                    </span>
+                    <div>
+                      <strong>Cerufox · Critic</strong> · Captured 1440 / 820 / 390. Found 1 clipped
+                      sheet (<code>overflow: hidden</code>). Opened <strong>PR #498</strong> with Before/After diff.
+                    </div>
+                  </div>
+                </div>
+                <div class="bento-copy">
+                  <h3>Starts from @Ceruden in Slack</h3>
+                  <p>
+                    Mention a Cerufox companion in any Slack thread. Bots inherit folder policies,
+                    daily spend soft-gates, and mandatory <code>seenByModel</code> visual checks.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 3: 24-Agent Orchestrator Progress Bar -->
+              <article class="bento-card">
+                <div class="bento-visual">
+                  <div class="orch-progress-wrap">
+                    <div class="presence-header">
+                      <span>Ceruden Orchestrator</span>
+                      <span class="micro-label" id="orch-counter">18 of 24 agents done</span>
+                    </div>
+                    <div class="orch-bar-track" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="24-agent orchestrator progress">
+                      <div class="orch-bar-fill" id="orch-bar-fill"></div>
+                    </div>
+                  </div>
+
+                  <div class="orch-rows">
+                    <div class="orch-row">
+                      <span>01 · Migrate DTCG tokens</span>
+                      <span class="cell-yes">done ✓</span>
+                    </div>
+                    <div class="orch-row">
+                      <span>14 · ast_edit button primitives</span>
+                      <span class="cell-yes">done ✓</span>
+                    </div>
+                    <div class="orch-row">
+                      <span>19 · 1440/820/390 visual gate</span>
+                      <span class="micro-label">running ●</span>
+                    </div>
+                    <div class="orch-row">
+                      <span>24 · Open verified PR #512</span>
+                      <span class="micro-muted">queued</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bento-copy">
+                  <h3>24-agent overnight orchestration</h3>
+                  <p>
+                    Fan out migrations and UI polish across parallel worktrees or Ceruden Cloud
+                    sandboxes—wake up to green tests and verified screenshots on iPhone.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 / 20 Transparent Cerufox Den Companions (HeyClicky Character Warmth) -->
+        <section id="companions" class="section" aria-labelledby="companions-heading">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <span class="micro-label">02 / 05 · CERUFOX DEN COMPANIONS</span>
+                <h2 id="companions-heading" class="section-title">
+                  20 transparent companions, razor-sharp on Daylight &amp; Obsidian.
+                </h2>
+              </div>
+              <p class="section-lead">
+                Every bot in your desktop &amp; mobile folders wears a hand-crafted transparent
+                WebP sticker with automatic dark-mode die-cut rims. Click any companion to inspect.
+              </p>
+            </div>
+
+            <div class="companions-layout">
+              <div id="companions-grid" class="companions-grid dot-grid-surface" role="group" aria-label="20 Cerufox Den Companions"></div>
+
+              <aside class="companion-inspector" aria-live="polite">
+                <div class="mini-mac-bar">
+                  <div class="traffic-lights" aria-hidden="true">
+                    <span class="tl tl-r"></span>
+                    <span class="tl tl-y"></span>
+                    <span class="tl tl-g"></span>
+                  </div>
+                  <span id="spotlight-id">A1 · CERUFOX CRITIC</span>
+                </div>
+
+                <div class="companion-spotlight">
+                  <div class="spotlight-mascot-wrap">
+                    <img id="spotlight-rim" class="mascot-rim" src="./assets/mascots/A1-rim.webp" alt="" aria-hidden="true" />
+                    <img id="spotlight-img" src="./assets/mascots/A1.webp" alt="Selected Cerufox companion" />
+                  </div>
+                  <h3 id="spotlight-title" class="spotlight-title">Cerufox · Critic</h3>
+                  <p id="spotlight-role" class="spotlight-role">
+                    Leads 5-lane Critique Theater, catches contrast drift, and enforces AAA Cerulean tokens before merge.
+                  </p>
+                  <div class="spotlight-tags">
+                    <span class="status-chip status-chip-cerulean" id="spotlight-folder">Folder: Design Reviews</span>
+                    <span class="status-chip status-chip-ok">512px Transparent WebP</span>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 / Honest Competitive Comparison Matrix -->
+        <section id="compare" class="section" aria-labelledby="compare-heading">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <span class="micro-label">03 / 05 · HONEST COMPARISON</span>
+                <h2 id="compare-heading" class="section-title">
+                  What rivals split across seven tools, Ceruden unifies.
+                </h2>
+              </div>
+              <p class="section-lead">
+                Great tools pushed individual ideas forward. Ceruden combines live app studio craft,
+                zero-folder canvas, deep harness transparency, bot fleets, and E2EE mobile in one MIT ADE.
+              </p>
+            </div>
+
+            <div class="table-wrap">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Capability</th>
+                    <th scope="col" class="col-ceruden">Ceruden</th>
+                    <th scope="col">Orca</th>
+                    <th scope="col">T3 Code</th>
+                    <th scope="col">Antigravity</th>
+                    <th scope="col">Gui</th>
+                    <th scope="col">omp</th>
+                    <th scope="col">Paradev / Paseo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Live App Visual Studio (rulers, 1440/820/390, Before/After, Critique)</th>
+                    <td class="col-ceruden"><span class="cell-yes">Full Studio</span> · 36 CSS props, DTCG/AAA audit, rulers, Before/After</td>
+                    <td class="cell-partial">Element grab &amp; markup</td>
+                    <td class="cell-partial">Element picker &amp; SnapShots</td>
+                    <td class="cell-partial">Browser agent check</td>
+                    <td class="cell-yes">Live edit, rulers &amp; Before/After</td>
+                    <td class="cell-no">Headless eval</td>
+                    <td class="cell-no">Preview links only</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Zero-Folder Blank Canvas + Promote to Vite</th>
+                    <td class="col-ceruden"><span class="cell-yes">Included</span> · Multi-artboard grid + 1-click Vite</td>
+                    <td class="cell-no">Repo required</td>
+                    <td class="cell-partial">Scratch chat only</td>
+                    <td class="cell-partial">Artifact mockups</td>
+                    <td class="cell-yes">Blank Canvas</td>
+                    <td class="cell-no">CLI workspace</td>
+                    <td class="cell-no">Repo / task queue</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Harness HUD (omp Tree, Advisor, ⇧-Fan-Out, ast_edit)</th>
+                    <td class="col-ceruden"><span class="cell-yes">Visual HUD</span> · Tree, Advisor, 3-model fan-out, AST cards</td>
+                    <td class="cell-partial">ACP chat stream</td>
+                    <td class="cell-partial">⇧-click fan-out</td>
+                    <td class="cell-partial">Subagent checklists</td>
+                    <td class="cell-no">External bridge</td>
+                    <td class="cell-yes">Native TUI harness</td>
+                    <td class="cell-partial">Parallel workers</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Review Artifacts (Region Comments + Inline GenUI)</th>
+                    <td class="col-ceruden"><span class="cell-yes">Included</span> · Pinned region notes &amp; sandboxed GenUI</td>
+                    <td class="cell-partial">Page markup</td>
+                    <td class="cell-partial">Inline diff notes</td>
+                    <td class="cell-yes">Artifacts &amp; region pins</td>
+                    <td class="cell-partial">Frame notes</td>
+                    <td class="cell-partial">/annotate TUI</td>
+                    <td class="cell-partial">PR review view</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bots, Synced Folders, Slack &amp; Spend/Visual Guardrails</th>
+                    <td class="col-ceruden"><span class="cell-yes">20 Cerufox Bots</span> · Desktop/mobile folders, USD cap, visual gate</td>
+                    <td class="cell-yes">Bots &amp; folders</td>
+                    <td class="cell-no">No bot fleet</td>
+                    <td class="cell-partial">Scheduled triggers</td>
+                    <td class="cell-no">Single resident agent</td>
+                    <td class="cell-partial">Subagent swarms</td>
+                    <td class="cell-partial">Async cloud tasks</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Zero-Knowledge E2EE Mobile + Tailscale + Cloud Sandboxes</th>
+                    <td class="col-ceruden"><span class="cell-yes">All Three</span> · E2EE iPhone, Tailscale Serve &amp; Ceruden Cloud</td>
+                    <td class="cell-partial">E2EE mobile (local host)</td>
+                    <td class="cell-partial">Native mobile (trusted relay)</td>
+                    <td class="cell-partial">Cloud VM (no mobile app)</td>
+                    <td class="cell-no">Desktop / web</td>
+                    <td class="cell-partial">SSH / /collab web</td>
+                    <td class="cell-partial">Cloud / mobile web</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Open Source (MIT) · Bring Any Model · Zero Telemetry</th>
+                    <td class="col-ceruden"><span class="cell-yes">MIT · Zero Telemetry</span> · 30+ agents &amp; local GPUs</td>
+                    <td class="cell-yes">MIT · BYO agent</td>
+                    <td class="cell-yes">MIT · Multi-harness</td>
+                    <td class="cell-no">Proprietary</td>
+                    <td class="cell-no">Proprietary</td>
+                    <td class="cell-yes">Open source · 60+ models</td>
+                    <td class="cell-no">Hosted / proprietary</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="table-note">
+              Ceruden is an independent, unofficial open-source project built on Orca (MIT). Not
+              affiliated with or endorsed by Stably/Orca, T3 Tools, Google, Gui, Paradev, or Paseo.
+            </p>
+          </div>
+        </section>
+
+        <!-- 04 / Secure by Default 4-Up Bar -->
+        <section class="section" aria-labelledby="security-heading">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <span class="micro-label">04 / 05 · SECURE BY DEFAULT</span>
+                <h2 id="security-heading" class="section-title">
+                  Local-first privacy. Zero training on your code.
+                </h2>
+              </div>
+              <p class="section-lead">
+                Bring your own Claude, Codex, Gemini, omp, or local open-weight runners. Keys stay
+                sealed on your hardware and mobile traffic uses libsodium E2EE.
+              </p>
+            </div>
+
+            <div class="pillars-grid">
+              <div class="pillar-card">
+                <span class="micro-label">01 · E2EE</span>
+                <h3>Zero-knowledge mobile</h3>
+                <p>Desktop, Ceruden Cloud, and Ceruden Mobile pair via <code>ceruden://pair</code> with end-to-end libsodium encryption.</p>
+              </div>
+              <div class="pillar-card">
+                <span class="micro-label">02 · SECRETS</span>
+                <h3>Pasted API-key guard</h3>
+                <p>Detects provider tokens, GitHub/Slack keys, and private-key blocks in your draft with 1-click redaction.</p>
+              </div>
+              <div class="pillar-card">
+                <span class="micro-label">03 · MCP TRUST</span>
+                <h3>61 curated + Official Registry</h3>
+                <p>Reverse-DNS verification prevents badge spoofing, plus SSRF guards and explicit local CLI confirmation.</p>
+              </div>
+              <div class="pillar-card">
+                <span class="micro-label">04 · MIT OPEN</span>
+                <h3>Zero telemetry</h3>
+                <p>No Ceruden account required, no cookies on ceruden.com, and zero model training on your repositories.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 / Install & Launch CTA -->
+        <section id="install" class="section" aria-labelledby="install-heading">
+          <div class="container">
+            <div class="install-box">
+              <div>
+                <span class="micro-label">05 / 05 · INSTALL CERUDEN</span>
+                <h2 id="install-heading" class="section-title">
+                  Start designing &amp; orchestrating in 30 seconds.
+                </h2>
+                <p class="section-lead">
+                  Install the desktop app on macOS via Homebrew or GitHub Releases, pair Ceruden
+                  Mobile over Tailscale Serve, or build directly from source.
+                </p>
+              </div>
+
+              <div class="code-block-shell">
+                <div class="code-tabs" role="tablist" aria-label="Installation methods">
+                  <button type="button" class="mini-pill" data-install-tab="brew" aria-pressed="true">macOS Homebrew</button>
+                  <button type="button" class="mini-pill" data-install-tab="cli" aria-pressed="false">Ceruden CLI</button>
+                  <button type="button" class="mini-pill" data-install-tab="source" aria-pressed="false">Build from Source</button>
+                </div>
+
+                <pre id="install-code" class="code-pre">brew install --cask eoinforker/ceruden/ceruden
+open -a Ceruden</pre>
+
+                <div class="code-foot">
+                  <span id="install-hint">macOS arm64 / x64 · MIT License</span>
+                  <button type="button" id="install-copy-btn" class="btn btn-cerulean btn-sm">Copy Command</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div>
+            <strong>Ceruden</strong> · Mascot: <strong>Cerufox</strong> · MIT Open Source · Zero trackers, zero cookies.
+          </div>
+          <div class="footer-links">
+            <a href="./llms.txt">llms.txt</a>
+            <a href="./index.md">index.md</a>
+            <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ====================================================================
+         MACHINE VIEW (Ghost / Outpace llms.txt specification mode)
+         ==================================================================== -->
+    <section id="machine-view" class="machine-page" aria-label="Machine-readable Markdown specification">
+      <div class="container">
+        <div class="machine-shell">
+          <div class="machine-topbar">
+            <div>
+              <span class="micro-label">MACHINE MODE · CERUDEN.COM / LLMS.TXT</span>
+              <div class="micro-muted">Clean AI-readable product specification · Zero HTML noise</div>
+            </div>
+            <div class="header-actions">
+              <a class="btn btn-secondary btn-sm" href="./llms.txt">Raw llms.txt</a>
+              <a class="btn btn-secondary btn-sm" href="./index.md">Full index.md</a>
+              <button type="button" id="copy-machine-btn" class="btn btn-cerulean btn-sm">Copy Spec</button>
+            </div>
+          </div>
+          <pre id="machine-markdown" class="machine-pre"># Ceruden (ceruden.com)
+
+&gt; Design on your real app. Run your army of agents.
+&gt; Open-source Design Engineering ADE built on Orca (MIT). Mascot: Cerufox.
+
+- Website: https://ceruden.com
+- Deep Link Scheme: ceruden://
+- Install (macOS): brew install --cask eoinforker/ceruden/ceruden
+- License: MIT (zero telemetry, bring your own coding agents)
+- Themes: Daylight (#f4f3ef ground, #0F4F78 AAA Cerulean) &amp; Obsidian (#0a0b0d ground, #7CD0FF AAA Sky Cerulean)
+
+## 5 Workstation Pillars
+
+### 01 / Ceruden Studio
+- Live app visual inspection (36 CSS properties, direct CSS/Tailwind writeback, non-git snapshots)
+- Toggleable CSS-pixel rulers &amp; draggable alignment guides
+- Multi-viewport auto-check (1440 / 820 / 390) with off-frame / clipped / overlap defect guard
+- Interactive Before / After visual slider + W3C DTCG &amp; WCAG AA/AAA contrast audit
+- 5-lane Critique Theater (Designer, Critic, Brand, A11y, Copy)
+
+### 02 / Ceruden Blank Canvas
+- Zero-folder Figma-like multi-artboard ideation (no git repo or dev server required)
+- Side-by-side variant comparison, 1x/2x/3x PNG/PDF export, 1-click Promote to Vite
+
+### 03 / Ceruden Harness HUD
+- Visual omp Agent Hub subagent tree (inspect, steer, revive, or kill individual workers)
+- Advisor second-model inline margin notes
+- Shift-click Multi-Model Fan-Out (Claude Code + Codex + Gemini CLI in parallel worktrees)
+- Staged ast_edit atomic codemod Accept / Reject cards + 61 curated MCP + Official Registry
+
+### 04 / Cerufox Bots &amp; Folders
+- 20 transparent Cerufox Den Companions (A1-T1) with dark-mode die-cut rims
+- Desktop &amp; mobile collapsible bot folders + Slack @Ceruden mentions
+- Governance guardrails: permissionMode: ask default, daily USD soft-gates, VisualCheckGate (seenByModel), nothing_to_do quiet-run contract
+
+### 05 / Ceruden Cloud &amp; Mobile
+- Ceruden Cloud laptop-closed E2EE sandboxes speaking native libsodium transport
+- Ceruden Mobile iPhone/Android companion with offline Settle/Snooze/Undo triage
+- 1-click Tailscale Serve (zero third-party relay) + Over-the-Shoulder ephemeral sharing (15m/1h/4h TTL, instant revoke)
+
+## Quick Commands
+```bash
+brew install --cask eoinforker/ceruden/ceruden
+ceruden inspect --fail-on-problems
+```
+
+## Links
+- Agent Index: ./llms.txt
+- Full Markdown: ./index.md
+- Source: https://github.com/eoinforker/ceruden</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Bottom-Right Human / Machine Toggle Pill -->
+    <div class="hm-dock" role="group" aria-label="Switch between Human and Machine view">
+      <button type="button" id="hm-human-btn" class="hm-btn" aria-pressed="true">Human</button>
+      <button type="button" id="hm-machine-btn" class="hm-btn" aria-pressed="false">Machine</button>
+    </div>
+  </body>
+</html>
