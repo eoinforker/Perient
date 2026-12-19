@@ -1,12 +1,11 @@
 /* ==========================================================================
    Ceruden — Cerulean Pine Forest & Cerufox Den Idle Screensaver
    Pure Canvas 2D pixel art · Zero dependencies · Strict CSP compliant
-   Auto-activates after idle (45s) or on demand via the Idle Den toggle / `I`
+   Opens only on request, via a [data-open-idle-den] button or `I`
    ========================================================================== */
 (function () {
   'use strict'
 
-  const IDLE_TIMEOUT_MS = 45000
   const MANUAL_GRACE_MS = 900
 
   let overlay = null
@@ -14,16 +13,12 @@
   let ctx = null
   let active = false
   let rafId = 0
-  let idleTimer = 0
   let activatedAt = 0
   let lastFrame = 0
   let elapsed = 0
   let px = 4
   let W = 320
   let H = 180
-
-  const reducedMotion = () =>
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   // Hand-crafted pixel sprite maps ('.' = transparent)
   const PAL = {
@@ -815,15 +810,6 @@
         if (!active && overlay) overlay.hidden = true
       }, 420)
     }
-    scheduleIdle()
-  }
-
-  function scheduleIdle() {
-    clearTimeout(idleTimer)
-    if (reducedMotion()) return
-    idleTimer = window.setTimeout(() => {
-      if (!document.hidden && !active) showDen(false)
-    }, IDLE_TIMEOUT_MS)
   }
 
   function onUserActivity(ev) {
@@ -835,9 +821,7 @@
         return
       }
       hideDen()
-      return
     }
-    scheduleIdle()
   }
 
   window.addEventListener('resize', () => {
@@ -863,22 +847,11 @@
 
     const tag = (ev.target && ev.target.tagName) || ''
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || ev.metaKey || ev.ctrlKey || ev.altKey) {
-      scheduleIdle()
       return
     }
     if (ev.key === 'i' || ev.key === 'I') {
       ev.preventDefault()
       showDen(true)
-      return
-    }
-    scheduleIdle()
-  })
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      clearTimeout(idleTimer)
-    } else if (!active) {
-      scheduleIdle()
     }
   })
 
@@ -889,7 +862,6 @@
         showDen(true)
       })
     })
-    scheduleIdle()
   })
 
   window.CerudenIdleDen = { show: () => showDen(true), hide: hideDen }

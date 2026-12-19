@@ -1,6 +1,6 @@
 # Ceruden
 
-**Design on your real app. Run your army of agents.**
+**Design on your real app. Your den of agents builds it.**
 
 Ceruden (`ceruden.com`, `ceruden://`) is an open-source (MIT) Design Engineering ADE built on Orca, guided by **Cerufox**. Inspect live apps with pixel rulers and Before/After diffs, ideate on zero-folder Blank Canvas artboards, orchestrate multi-model swarms through the Harness HUD, manage 20 transparent Cerufox bot companions in synced folders, and ship from anywhere with E2EE Ceruden Cloud & Mobile.
 
@@ -49,20 +49,6 @@ Stay in flow even when your laptop lid is shut:
 
 ---
 
-## Honest Comparison
-
-| Capability | Ceruden | Orca | T3 Code | Antigravity | Gui | omp | Paradev / Paseo |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Live App Visual Studio (rulers, 1440/820/390, Before/After, Critique) | Full Studio (36 props, DTCG/AAA, rulers, Before/After) | Grab & markup | Element picker & SnapShots | Browser agent check | Live edit, rulers & Before/After | Headless eval | Preview links only |
-| Zero-Folder Blank Canvas + Promote to Vite | Included | Repo required | Scratch chat | Artifact mockups | Blank Canvas | CLI workspace | Repo / task queue |
-| Harness HUD (`omp` Tree, Advisor, `Shift`-Fan-Out, `ast_edit`) | Visual HUD | ACP chat | `Shift`-click fan-out | Subagent checklists | External bridge | Native TUI harness | Parallel workers |
-| Review Artifacts (Region Comments + Inline GenUI) | Included | Page markup | Inline diff notes | Artifacts & region pins | Frame notes | `/annotate` TUI | PR review view |
-| Bots, Synced Folders, Slack & Guardrails | 20 Cerufox Bots + folders + budgets/gates | Bots & folders | None | Scheduled triggers | Single resident agent | Subagent swarms | Async cloud tasks |
-| E2EE Mobile + Tailscale + Cloud Sandboxes | All three (E2EE) | E2EE mobile (local host) | Native mobile (broker) | Cloud VM (no mobile) | Desktop / web | SSH / `/collab` | Cloud / mobile web |
-| Open Source (MIT) · BYO Model · Zero Telemetry | MIT · Zero telemetry | MIT · BYO | MIT · Multi-harness | Proprietary | Proprietary | Open source | Hosted / proprietary |
-
----
-
 ## Atmospheres & Accessibility
 
 - **Daylight (Default):** Warm stone paper (`#f4f3ef`), crisp `#ffffff` frames, `1px` `#e5e3dc` borders, and WCAG AAA Deep Cerulean (`#0F4F78`, `8.6:1` on white) paired with Fox-Ember accents.
@@ -102,4 +88,4 @@ Browse the live [Ceruden Plugins Directory](./plugins.html) covering all **46 Of
 
 ## Independence & Attribution
 
-Ceruden is an independent, unofficial open-source project built on `stablyai/orca` (MIT). It is not affiliated with, endorsed by, or maintained by Stably Inc., T3 Tools Inc., Google, Gui, Paradev, or Paseo. No trackers, no cookies, MIT License.
+Ceruden is an independent, unofficial open-source project built on `stablyai/orca` (MIT). It is not affiliated with or endorsed by the upstream maintainers. No trackers, no cookies, MIT License.

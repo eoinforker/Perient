@@ -1,16 +1,19 @@
 # Ceruden Web (`cloud/apps/web`)
 
-Zero-dependency static marketing site for **Ceruden** (`ceruden.com`) and mascot **Cerufox** — plain HTML, CSS, and vanilla JS with self-hosted Geist fonts and all 20 transparent Cerufox Den Companion WebP mascots.
+Zero-dependency static site for **Ceruden** (`ceruden.com`) and its mascot **Cerufox**: plain HTML, CSS and vanilla JS, self-hosted Geist fonts, and the 20 transparent Cerufox companion WebPs.
 
 ## Contents
 
-- `index.html`, `styles.css`, `app.js`, `favicon.svg` — static site bundle (Daylight & Obsidian AAA Cerulean themes, interactive 5-tab workstation, cursor-tracking Cerufox mascot, sticky `Human / Machine` toggle)
-- `assets/mascots/*.webp` — 20 transparent Cerufox Den Companions (`A1`–`T1`) plus dark-mode `-rim.webp` die-cut rims
-- `assets/fonts/` — self-hosted `Geist-Variable.woff2` and `GeistMono` woff2 fonts (SIL OFL)
-- `_headers` — strict Content-Security-Policy (hash-pinned inline theme bootstrap, zero external script/style/font/connect origins) and security headers
-- `index.md`, `llms.txt` — machine-readable Markdown site specification
+- `site.css`, `site.js` — the shared shell on every page: theme tokens (Daylight and Obsidian), sticky nav with mobile menu, buttons, footer, Idle Den overlay
+- `index.html`, `home.css`, `home.js` — home page: sky hero with draggable floating companions, real app screenshots by tab, feature tiles, the den picker, install panel
+- `plugins.html`, `plugins.js`, `styles.css`, `assets/plugins-catalog.js` — searchable plugin directory
+- `idle-den.js` — pixel-art Cerufox Den screensaver; opens only from a `[data-open-idle-den]` button or the `I` key
+- `assets/screens/*.webp` — real app captures used on the home page
+- `assets/mascots/*.webp` — 20 Cerufox companions (`A1`–`T1`) plus dark-mode `-rim.webp` cut-outs
+- `_headers` — strict Content-Security-Policy and cache headers. Inline `style=""` attributes are blocked, so set per-element values with classes or from JS. If you change the inline theme bootstrap `<script>` in either page, update its `sha256` in `_headers`.
+- `index.md`, `llms.txt` — machine-readable description of the product
 
-## Local Preview
+## Local preview
 
 ```bash
 python3 -m http.server 4173 --bind 127.0.0.1 --directory cloud/apps/web
@@ -18,4 +21,4 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory cloud/apps/web
 
 ## Deployment
 
-Deploy this directory as **Cloudflare Workers Static Assets** (which applies `_headers` automatically). Keep account/project configuration and credentials outside this directory.
+Deploy this directory as **Cloudflare Workers Static Assets** (which applies `_headers` automatically). Keep account and project configuration and credentials outside this directory.

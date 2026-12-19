@@ -1,16 +1,16 @@
 # Ceruden
 
-> Design on your real app. Run your army of agents. Ceruden is an open-source (MIT) Design Engineering ADE built on Orca, guided by Cerufox.
+> Design on your real app. Your den of agents builds it. Ceruden is an open-source (MIT) Design Engineering ADE built on Orca, guided by Cerufox.
 
 Ceruden (`https://ceruden.com`, deep link `ceruden://`) runs locally with zero telemetry and no account required: bring your own coding agents (Claude Code, Codex, Gemini CLI, Antigravity CLI, `omp`, OpenCode, and 30+ ACP-compatible agents), API keys, or local open-weight GPU runners.
 
 ## Full Page for Agents
 
-- [Complete Site (Markdown)](./index.md): Full product overview, 5 workstation modes, Cerufox Den Companions, honest rival comparison matrix, install commands, and license attributions.
+- [Complete Site (Markdown)](./index.md): Full product overview, 5 workstation modes, Cerufox Den Companions, install commands, and license attributions.
 
 ## Source & Distribution
 
-- [Website](https://ceruden.eoinfr7.workers.dev): Ceruden marketing site with Human / Machine toggle and Cerufox Den pixel-art idle screensaver (`I`).
+- [Website](https://ceruden.eoinfr7.workers.dev): Ceruden marketing site, with an optional Cerufox Den pixel-art screensaver (`I`).
 - [Plugins Directory](./plugins.html): Searchable catalog of 1,303+ official & community plugins (Excalidraw, Ayu, Fleet Monitor, SQLite Browser, Material Icons, Translations, VM recipes) with 1-click `ceruden://plugins/<publisher.id>` install links.
 - [GitHub Repository](https://github.com/eoinforker/ceruden): Primary open-source repository and branches.
 - [GitHub Releases](https://github.com/eoinforker/ceruden/releases/latest): Desktop installers for macOS, Linux, and Windows.
@@ -31,4 +31,4 @@ Ceruden (`https://ceruden.com`, deep link `ceruden://`) runs locally with zero t
 
 ## Independence & Attribution
 
-Ceruden is an independent, unofficial open-source project built on Orca (MIT). It is not affiliated with, endorsed by, or maintained by Stably Inc. / Orca, T3 Tools Inc., Google, Gui, Paradev, or Paseo.
+Ceruden is an independent, unofficial open-source project built on Orca (MIT). It is not affiliated with or endorsed by the upstream maintainers.
