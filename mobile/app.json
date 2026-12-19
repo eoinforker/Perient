@@ -27,7 +27,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0E3D5E"
+      "backgroundColor": "#0b3350"
     },
     "ios": {
       "deploymentTarget": "16.4",
@@ -80,7 +80,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0E3D5E"
+        "backgroundColor": "#0b3350"
       },
       "usesCleartextTraffic": true,
       "allowBackup": false,
@@ -126,7 +126,7 @@
         "expo-splash-screen",
         {
           "image": "./assets/splash-icon.png",
-          "backgroundColor": "#0E3D5E"
+          "backgroundColor": "#0b3350"
         }
       ],
       [
