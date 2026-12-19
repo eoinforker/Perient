@@ -1,19 +1,23 @@
 /* Home page */
 
 .tone-sky {
-  --tile: var(--sky);
+  --tile: var(--ceru);
+  --tile-ink: #fff;
 }
 
 .tone-butter {
-  --tile: var(--butter);
+  --tile: var(--sun);
+  --tile-ink: #1a1400;
 }
 
 .tone-mint {
-  --tile: var(--mint);
+  --tile: var(--leaf);
+  --tile-ink: #002a17;
 }
 
 .tone-peach {
-  --tile: var(--peach);
+  --tile: var(--hot);
+  --tile-ink: #fff;
 }
 
 .eyebrow {
@@ -60,7 +64,7 @@
 
 .hero-float {
   position: absolute;
-  inset: 0 0 auto;
+  inset: var(--nav-h) 0 auto;
   height: 640px;
   z-index: -1;
   pointer-events: none;
@@ -321,7 +325,7 @@ html[data-theme="obsidian"] .cloud {
   padding: 26px 26px 22px;
   border-radius: 26px;
   background: var(--tile);
-  color: var(--tone-ink);
+  color: var(--tile-ink);
 }
 
 .stat b {
@@ -878,7 +882,7 @@ html[data-theme="obsidian"] .queue .is-done {
   height: 46px;
   border-radius: 14px;
   background: var(--tile);
-  color: var(--tone-ink);
+  color: var(--tile-ink);
 }
 
 /* Get */
@@ -1176,4 +1180,365 @@ html[data-theme="obsidian"] .queue .is-done {
   background: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+}
+
+
+/* ==== Vivid: saturated cerulean world, motion ==== */
+
+.sky {
+  height: 1180px;
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(255, 255, 255, 0.22), transparent 70%),
+    linear-gradient(180deg, #0050d8 0%, #0a8cff 38%, #39b4ff 62%, #a9ddff 80%, var(--paper) 100%);
+}
+
+html[data-theme="obsidian"] .sky {
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(124, 208, 255, 0.18), transparent 70%),
+    linear-gradient(180deg, #001a66 0%, #0046d0 40%, #0a7fe8 62%, #0d2a4a 82%, var(--paper) 100%);
+}
+
+.cloud {
+  background: #fff;
+  filter: blur(10px);
+  opacity: 0.95;
+  translate: 0 calc(var(--scroll, 0) * var(--cloud-depth, 0.2) * -1px);
+  animation: drift 50s ease-in-out infinite alternate;
+}
+
+html[data-theme="obsidian"] .cloud {
+  background: rgba(190, 230, 255, 0.22);
+}
+
+.cloud-a { --w: 420px; --cloud-depth: 0.35; top: 150px; left: -120px; }
+.cloud-b { --w: 320px; --cloud-depth: 0.55; top: 90px; right: -60px; }
+.cloud-c { --w: 520px; --cloud-depth: 0.2; top: 560px; right: 8%; opacity: 0.8; }
+
+@keyframes drift {
+  to {
+    transform: translateX(90px);
+  }
+}
+
+.hero {
+  color: #fff;
+}
+
+.hero-mark {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 22px;
+  color: #fff;
+  filter: drop-shadow(0 10px 24px rgba(0, 40, 120, 0.35));
+}
+
+.hero-mark .hm-line {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: draw 1.4s 0.15s var(--ease-out) forwards;
+}
+
+.hero-mark .hm-nose {
+  fill: var(--sun);
+  stroke: var(--sun);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 500ms 1.2s var(--ease-spring) forwards;
+}
+
+.hero-mark .hm-eyes {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fade-in 400ms 1.05s ease forwards, blink 6s 3s infinite;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-pill {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+.hero-pill:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.hero-pill-tag {
+  background: var(--sun);
+  color: #1a1400;
+}
+
+.hero-title,
+.hero-sub {
+  color: #fff;
+  text-shadow: 0 2px 30px rgba(0, 40, 140, 0.25);
+}
+
+.hero-title-soft {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero-title .accent {
+  color: var(--sun);
+}
+
+.hero-sub {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-fine {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero .btn-ink {
+  background: #fff;
+  color: #0a1f44;
+}
+
+.hero .btn-soft {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5);
+}
+
+.hero .btn-soft:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.js .rise {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: rise 900ms var(--ease-out) forwards;
+}
+
+.js .rise-1 { animation-delay: 0.35s; }
+.js .rise-2 { animation-delay: 0.5s; }
+.js .rise-3 { animation-delay: 0.65s; }
+.js .rise-4 { animation-delay: 0.8s; }
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.shot-tabs {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+.shot-tab {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.shot-tab:hover {
+  color: #fff;
+}
+
+.shot-tab[aria-selected="true"] {
+  background: #fff;
+  color: #0a1f44;
+}
+
+.shot {
+  perspective: 1600px;
+}
+
+.shot-frame {
+  background: linear-gradient(140deg, #ffffff 0%, #bfe6ff 40%, #ffd23f 100%);
+  transform: rotateX(calc((1 - var(--shot-p, 1)) * 18deg)) scale(calc(0.9 + var(--shot-p, 1) * 0.1));
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+
+html[data-theme="obsidian"] .shot-frame {
+  background: linear-gradient(140deg, #0a8cff 0%, #0050d8 55%, #ff5b1f 100%);
+}
+
+/* Tiles flood with full-strength colour */
+
+.tile:hover,
+.tile:focus-visible {
+  color: var(--tile-ink);
+}
+
+.tile:hover .tile-line,
+.tile:focus-visible .tile-line,
+.tile:hover .tile-more,
+.tile:focus-visible .tile-more {
+  color: inherit;
+}
+
+.tile:hover .tile-pet {
+  transform: translateY(-8px) rotate(-8deg) scale(1.12);
+}
+
+/* The den, in pure cerulean */
+
+.den {
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(255, 255, 255, 0.18), transparent 60%),
+    linear-gradient(160deg, #0a8cff 0%, #0050d8 100%);
+}
+
+.den .eyebrow {
+  color: var(--sun);
+}
+
+.den .section-sub,
+.den-card-role {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.den-card {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.den-pick {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.den-pick:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.den .accent {
+  color: var(--sun);
+}
+
+/* Get, vivid */
+
+.get {
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(255, 210, 63, 0.35), transparent 55%),
+    linear-gradient(135deg, #0050d8 0%, #0a8cff 70%);
+}
+
+.get .accent {
+  color: var(--sun);
+}
+
+.get-code {
+  background: rgba(0, 20, 80, 0.38);
+}
+
+.eyebrow {
+  color: var(--ceru-deep);
+}
+
+html[data-theme="obsidian"] .eyebrow {
+  color: #6cc0ff;
+}
+
+.section-title .accent {
+  color: var(--ceru);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mark .hm-line {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .hero-mark .hm-nose,
+  .hero-mark .hm-eyes {
+    opacity: 1;
+    animation: none;
+  }
+
+  .js .rise {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .shot-frame {
+    transform: none;
+  }
+}
+
+/* Sky runs under the transparent nav */
+.home .nav {
+  margin-bottom: calc(var(--nav-h) * -1);
+}
+
+.hero {
+  padding-top: calc(72px + var(--nav-h));
+}
+
+.cloud-c { top: 760px; right: -8%; }
+
+.hero .btn-soft {
+  background: rgba(0, 60, 200, 0.28);
+  backdrop-filter: blur(6px);
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: calc(112px + var(--nav-h));
+  }
+
+  .hero-mark {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+  }
+
+  .cloud-a { --w: 260px; top: 180px; }
+  .cloud-b { --w: 200px; top: 120px; }
+  .cloud-c { display: none; }
+}
+
+.den .section-title .accent,
+.get .get-title .accent {
+  color: var(--sun);
+}
+
+.trio .card:nth-child(1) .card-visual { background: #e2f1ff; }
+.trio .card:nth-child(2) .card-visual { background: #fff3c4; }
+.trio .card:nth-child(3) .card-visual { background: #d6f8e6; }
+
+html[data-theme="obsidian"] .trio .card:nth-child(1) .card-visual { background: #0b2a52; }
+html[data-theme="obsidian"] .trio .card:nth-child(2) .card-visual { background: #3a2f05; }
+html[data-theme="obsidian"] .trio .card:nth-child(3) .card-visual { background: #07331f; }
+
+.queue-bar span {
+  background: linear-gradient(90deg, var(--ceru), var(--hot));
+}
+
+.mini-phone-actions .is-go {
+  background: var(--ceru);
+  color: #fff;
+}
+
+.tag {
+  background: var(--ceru);
+  color: #fff;
 }

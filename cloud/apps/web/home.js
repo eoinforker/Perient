@@ -322,6 +322,29 @@
     paint()
   }
 
+  // Scroll-linked motion: clouds drift, the product shot tilts up and settles
+
+  const shotEl = $('.shot-frame')
+  if (!reducedMotion()) {
+    let pending = false
+    const tick = () => {
+      pending = false
+      root.style.setProperty('--scroll', String(Math.round(scrollY)))
+      if (shotEl) {
+        const r = shotEl.getBoundingClientRect()
+        const p = Math.min(1, Math.max(0, 1 - (r.top - innerHeight * 0.25) / (innerHeight * 0.6)))
+        shotEl.style.setProperty('--shot-p', p.toFixed(3))
+      }
+    }
+    addEventListener('scroll', () => {
+      if (!pending) {
+        pending = true
+        requestAnimationFrame(tick)
+      }
+    }, { passive: true })
+    tick()
+  }
+
   // Keyboard: T toggles theme
 
   addEventListener('keydown', (e) => {
