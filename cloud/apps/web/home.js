@@ -161,6 +161,7 @@
       this.scenesEl = $('.theatre-scenes', el)
       this.tabsEl = el.dataset.tabs ? $(el.dataset.tabs) : $('.theatre-tabs', el)
       this.captionEl = $('.theatre-caption', el)
+      this.titleEl = $('.theatre-title', el)
       this.addrEl = $('.theatre-addr', el)
       this.countEl = $('.theatre-count', el)
       this.toggleEl = $('[data-theatre-toggle]', el)
@@ -242,11 +243,9 @@
         tab.classList.add('is-running')
       }
       if (this.captionEl) this.captionEl.textContent = scene.dataset.caption || ''
+      if (this.titleEl) this.titleEl.textContent = scene.dataset.title || ''
       if (this.addrEl) this.addrEl.textContent = scene.dataset.addr || ''
-      if (this.countEl) {
-        const pad = (n) => String(n).padStart(2, '0')
-        this.countEl.textContent = `${pad(this.active + 1)} / ${pad(this.scenes.length)}`
-      }
+      this.el.dataset.scene = scene.dataset.scene || ''
       if (this.onChange) this.onChange(scene, this.active)
       document.dispatchEvent(
         new CustomEvent('ceruden:scene', {
@@ -351,7 +350,7 @@
       if (cardImg) cardImg.src = `assets/mascots/${id}.webp`
       if (cardName) cardName.textContent = name
       if (cardRole) cardRole.textContent = role
-      if (cardIndex) cardIndex.textContent = `${id} · ${String(i + 1).padStart(2, '0')} / ${DEN.length}`
+      if (cardIndex) cardIndex.textContent = `${id} · companion`
       if (cardImg) {
         cardImg.classList.remove('is-pop')
         void cardImg.offsetWidth

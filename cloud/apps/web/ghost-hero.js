@@ -5,8 +5,6 @@
   const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel))
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  // Dismiss announcement
-
   const nav = $('.nav.g-nav')
   const announceClose = $('#g-announce-close')
   if (nav && announceClose) {
@@ -15,7 +13,7 @@
     })
   }
 
-  // Scene-synced ghost notification cards
+  // Scene-synced Ghost notification rows
 
   const NOTES = {
     studio: [
@@ -40,28 +38,66 @@
     ]
   }
 
+  // Scene-synced supermemory review sheet
+
+  const SHEET = {
+    studio: {
+      title: 'Tune it in place.',
+      items: ['Click the button', 'Nudge the radius', 'Check every size']
+    },
+    canvas: {
+      title: 'Four ways. Pick one.',
+      items: ['Sketch four directions', 'Compare side by side', 'Promote the quiet one']
+    },
+    review: {
+      title: 'Point at the pixels.',
+      items: ['Draw a box', 'Leave a note', 'Critic opens a PR']
+    },
+    agents: {
+      title: 'Let the den run.',
+      items: ['Codex takes the tokens', 'Gemini runs the checks', 'Both still green']
+    }
+  }
+
   const notes = $('.g-notes')
-  const noteTexts = $$('.g-note-text', notes || document).slice(0, 3)
-  const noteCards = $$('.g-note', notes || document).slice(0, 3)
-  const setNotes = (scene) => {
+  const noteTexts = notes ? $$('.g-note-text', notes).slice(0, 3) : []
+  const sheetlet = $('.g-sheetlet')
+  const sheetTitle = $('[data-sheet-title]')
+  const sheetItems = $$('[data-sheet-item]').slice(0, 3)
+
+  const restart = (el, cls) => {
+    if (!el || reducedMotion()) return
+    el.classList.remove(cls)
+    void el.offsetWidth
+    el.classList.add(cls)
+  }
+
+  const setScene = (scene) => {
     const items = NOTES[scene]
-    if (!notes || !items) return
-    noteTexts.forEach((el, i) => {
-      if (items[i]) el.textContent = items[i]
-    })
-    noteCards.forEach((el, i) => el.classList.toggle('is-hot', i === noteCards.length - 1))
-    if (!reducedMotion()) {
-      notes.classList.remove('is-swap')
-      void notes.offsetWidth
-      notes.classList.add('is-swap')
+    if (notes && items) {
+      noteTexts.forEach((el, i) => {
+        if (items[i]) el.textContent = items[i]
+      })
+      restart(notes, 'is-swap')
+    }
+
+    restart($('.theatre-foot'), 'is-swap')
+
+    const sheet = SHEET[scene]
+    if (sheet) {
+      if (sheetTitle) sheetTitle.textContent = sheet.title
+      sheetItems.forEach((el, i) => {
+        if (sheet.items[i]) el.textContent = sheet.items[i]
+      })
+      restart(sheetlet, 'is-swap')
     }
   }
 
   document.addEventListener('ceruden:scene', (e) => {
-    setNotes(e.detail && e.detail.scene)
+    setScene(e.detail && e.detail.scene)
   })
 
-  // Mascots: pointer parallax, drag, boop and a wink from the fox mark
+  // Mascots: pointer parallax, drag, boop and a wink from the nav fox
 
   const hero = $('.g-hero')
   const pets = $$('.g-pet')
@@ -99,7 +135,9 @@
 
     p.addEventListener('pointerdown', (e) => {
       e.preventDefault()
-      p.setPointerCapture(e.pointerId)
+      try {
+        p.setPointerCapture(e.pointerId)
+      } catch (err) {}
       startX = e.clientX
       startY = e.clientY
       baseX = parseFloat(p.style.getPropertyValue('--px')) || 0
@@ -109,7 +147,7 @@
     })
 
     p.addEventListener('pointermove', (e) => {
-      if (!p.hasPointerCapture(e.pointerId)) return
+      if (!p.classList.contains('is-dragging')) return
       const dx = e.clientX - startX
       const dy = e.clientY - startY
       if (Math.abs(dx) + Math.abs(dy) > 4) {
@@ -121,8 +159,10 @@
     })
 
     const end = (e) => {
-      if (!p.hasPointerCapture(e.pointerId)) return
-      p.releasePointerCapture(e.pointerId)
+      if (!p.classList.contains('is-dragging')) return
+      try {
+        if (p.hasPointerCapture(e.pointerId)) p.releasePointerCapture(e.pointerId)
+      } catch (err) {}
       p.classList.remove('is-dragging')
       if (!moved) {
         p.classList.remove('is-boop')
@@ -149,7 +189,7 @@
     })
   }
 
-  // Once the hero has scrolled away, swap the dark overlay nav for a light glass bar
+  // Beyond the hero, swap the overlay nav for light paper glass
 
   const heroEl = $('.g-hero')
   if (nav && heroEl) {
