@@ -308,6 +308,29 @@
     })
   })
 
+  // Hero deck tilts with the pointer
+
+  const heroStage = $('.hero2')
+  const heroDeck = $('[data-deck]')
+  if (heroStage && heroDeck && !reducedMotion()) {
+    let tiltRaf = 0
+    heroStage.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return
+      const r = heroDeck.getBoundingClientRect()
+      const mx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2 + 140)))
+      const my = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2 + 260)))
+      cancelAnimationFrame(tiltRaf)
+      tiltRaf = requestAnimationFrame(() => {
+        heroDeck.style.setProperty('--mx', mx.toFixed(3))
+        heroDeck.style.setProperty('--my', my.toFixed(3))
+      })
+    })
+    heroStage.addEventListener('pointerleave', () => {
+      heroDeck.style.setProperty('--mx', '0')
+      heroDeck.style.setProperty('--my', '0')
+    })
+  }
+
   // Dot-matrix illustrations
 
   const DOTS = {
