@@ -61,6 +61,7 @@
           </button>
         </div>
       </div>
+      <span class="nav-progress" aria-hidden="true"></span>
       <div class="nav-sheet" id="nav-sheet" hidden>
         <a href="./#features">Features</a>
         <a href="./#den">The den</a>
@@ -92,9 +93,9 @@
             <span><span class="hero-pill-long">Browse </span>1,303 plugins, one click to install</span>
             <span aria-hidden="true">→</span>
           </a>
-          <h1 id="hero-title" class="hero-title rise rise-2">
-            Design on your <em class="accent">real</em> app.<br />
-            <span class="hero-title-soft">Your den of agents builds it.</span>
+          <h1 id="hero-title" class="hero-title">
+            <span class="line"><span class="line-in line-1">Design on your <em class="accent">real</em> app.</span></span>
+            <span class="line"><span class="line-in line-2 hero-title-soft">Your den of agents builds it.</span></span>
           </h1>
           <p class="hero-sub rise rise-3">
             Point at anything in your running app, say what should change, and a pack of coding
@@ -119,6 +120,11 @@
             <button type="button" role="tab" class="shot-tab" data-shot="agents" aria-selected="false">Agents</button>
           </div>
           <figure class="shot-frame" role="tabpanel">
+            <div class="shot-bar">
+              <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="shot-addr" id="shot-addr">ceruden.com / workspace</span>
+              <span class="shot-live" aria-hidden="true"><i></i>live</span>
+            </div>
             <img
               class="shot-img"
               id="shot-img"
@@ -143,12 +149,39 @@
             <li class="stat reveal tone-mint"><b>0</b><span>trackers, cookies or accounts</span></li>
           </ul>
         </div>
+        <p class="sr-only">The plugin directory covers 1,025 panels, 153 themes, 67 languages, 23 icon packs, 14 virtual machines, 10 translations, 5 editors and 6 games: 1,303 plugins in all.</p>
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span class="marquee-item">1,025 panels</span><span class="marquee-sep"></span>
+              <span class="marquee-item">153 themes</span><span class="marquee-sep"></span>
+              <span class="marquee-item">67 languages</span><span class="marquee-sep"></span>
+              <span class="marquee-item">23 icon packs</span><span class="marquee-sep"></span>
+              <span class="marquee-item">14 virtual machines</span><span class="marquee-sep"></span>
+              <span class="marquee-item">10 translations</span><span class="marquee-sep"></span>
+              <span class="marquee-item">5 editors</span><span class="marquee-sep"></span>
+              <span class="marquee-item">6 games</span><span class="marquee-sep"></span>
+              <span class="marquee-item">1,303 plugins, one click each</span><span class="marquee-sep"></span>
+            </div>
+            <div class="marquee-group" data-dup>
+              <span class="marquee-item">1,025 panels</span><span class="marquee-sep"></span>
+              <span class="marquee-item">153 themes</span><span class="marquee-sep"></span>
+              <span class="marquee-item">67 languages</span><span class="marquee-sep"></span>
+              <span class="marquee-item">23 icon packs</span><span class="marquee-sep"></span>
+              <span class="marquee-item">14 virtual machines</span><span class="marquee-sep"></span>
+              <span class="marquee-item">10 translations</span><span class="marquee-sep"></span>
+              <span class="marquee-item">5 editors</span><span class="marquee-sep"></span>
+              <span class="marquee-item">6 games</span><span class="marquee-sep"></span>
+              <span class="marquee-item">1,303 plugins, one click each</span><span class="marquee-sep"></span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="features" class="section" aria-labelledby="features-title">
         <div class="wrap">
           <header class="section-head reveal">
-            <p class="eyebrow">What you get</p>
+            <p class="eyebrow"><span class="eyebrow-num">01</span>What you get</p>
             <h2 id="features-title" class="section-title">Four tools. One calm window.</h2>
             <p class="section-sub">Hover around. Each one opens the real thing up top.</p>
           </header>
@@ -185,7 +218,7 @@
       <section class="section" aria-labelledby="anywhere-title">
         <div class="wrap">
           <header class="section-head reveal">
-            <p class="eyebrow">Wherever you are</p>
+            <p class="eyebrow"><span class="eyebrow-num">02</span>Wherever you are</p>
             <h2 id="anywhere-title" class="section-title">Get days of polish done <em class="accent">overnight</em>.</h2>
             <p class="section-sub">Kick work off from Slack, check in from your phone, wake up to pull requests that were looked at, not just tested.</p>
           </header>
@@ -198,7 +231,8 @@
                     <span class="chat-avatar chat-avatar-person">EL</span>
                     <p><b>Elena</b> The checkout modal clips on small phones. <span class="tag">@Ceruden</span> can you take a look?</p>
                   </div>
-                  <div class="chat-row">
+                  <div class="chat-typing" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="chat-row chat-reply">
                     <img class="chat-avatar" src="assets/mascots/A1.webp" alt="" loading="lazy" />
                     <p><b>Critic</b> Found it at 390px. Fixed the overflow and opened a pull request with before and after shots.</p>
                   </div>
@@ -212,6 +246,7 @@
               <div class="card-visual card-visual-phone">
                 <div class="mini-phone">
                   <span class="mini-phone-notch" aria-hidden="true"></span>
+                  <span class="mini-phone-toast" aria-hidden="true">PR #128 ready</span>
                   <p class="mini-phone-kicker">Waiting for you</p>
                   <p class="mini-phone-title">Pricing page polish</p>
                   <p class="mini-phone-meta">+42 −14 · checked at 3 sizes</p>
@@ -248,7 +283,7 @@
       <section id="den" class="den" aria-labelledby="den-title">
         <div class="wrap den-inner">
           <div class="den-copy reveal">
-            <p class="eyebrow">Meet the den</p>
+            <p class="eyebrow"><span class="eyebrow-num">03</span>Meet the den</p>
             <h2 id="den-title" class="section-title">Every agent gets a <em class="accent">face</em>.</h2>
             <p class="section-sub">Twenty companions, one per bot, so you can tell who's doing what at a glance. Go on, pick one.</p>
             <div class="den-card" aria-live="polite">
@@ -266,7 +301,7 @@
       <section class="section" aria-labelledby="private-title">
         <div class="wrap">
           <header class="section-head reveal">
-            <p class="eyebrow">Yours, locally</p>
+            <p class="eyebrow"><span class="eyebrow-num">04</span>Yours, locally</p>
             <h2 id="private-title" class="section-title">Your code stays on your machine.</h2>
             <p class="section-sub">Bring your own agents and keys. Nothing is collected, nothing trains on your work.</p>
           </header>
@@ -308,6 +343,7 @@
           <div class="get reveal">
             <img class="get-peek" src="assets/mascots/E1.webp" alt="" width="150" height="150" loading="lazy" />
             <div class="get-copy">
+              <p class="eyebrow"><span class="eyebrow-num">05</span>Get it</p>
               <h2 id="get-title" class="get-title">Ready when <em class="accent">you</em> are.</h2>
               <p class="get-sub">Install in about thirty seconds. Bring whichever coding agent you already use.</p>
               <div class="get-ctas">
@@ -315,6 +351,10 @@
               </div>
             </div>
             <div class="get-code">
+              <div class="get-bar" aria-hidden="true">
+                <span class="shot-dots"><i></i><i></i><i></i></span>
+                <span class="get-bar-label">zsh</span>
+              </div>
               <div class="get-tabs" role="tablist" aria-label="Ways to install">
                 <button type="button" role="tab" class="get-tab" data-install="brew" aria-selected="true">Homebrew</button>
                 <button type="button" role="tab" class="get-tab" data-install="source" aria-selected="false">From source</button>
