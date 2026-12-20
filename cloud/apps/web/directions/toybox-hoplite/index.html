@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ceruden: Toybox Hoplite</title>
+    <meta name="description" content="Ceruden is a free, open-source workstation for your den of coding agents. Design on your real app, with your desktop and phone in step." />
+    <meta name="theme-color" content="#24c0fe" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="stylesheet" href="../directions.css" />
+    <link rel="stylesheet" href="../toybox-shared.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="../directions.js" defer></script>
+    <script src="../toybox.js" defer></script>
+  </head>
+  <body class="td-page th-page">
+    <a class="d-skip" href="#main">Skip to content</a>
+    <div class="d-grain td-grain" aria-hidden="true"><i></i><i></i><i></i></div>
+    <header class="td-nav">
+      <div class="td-announce" data-announce>
+        <a href="#get"><span class="td-announce-long">ceruden is free and open source · 1,303 plugins, one click each</span><span class="td-announce-short">1,303 plugins, one click each</span> <span aria-hidden="true">→</span></a>
+        <button type="button" class="td-announce-close" data-announce-close aria-label="Dismiss announcement">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="td-nav-in">
+        <a class="td-brand" href="../../index.html" aria-label="Ceruden home">
+          <svg width="25" height="25" viewBox="-2 -2 68 68" aria-hidden="true"><path d="M27.5 19.5L18 3L6.5 31L25.5 50.5M36.5 19.5L46 3L57.5 31L38.5 50.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 56.4H35.6L32 61Z" fill="#ff7a3d" stroke="#ff7a3d" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 30.5q3.5 3 7 0M37 30.5q3.5 3 7 0" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+          <span>ceruden</span>
+        </a>
+        <nav class="td-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#den">The den</a>
+          <a href="../../plugins.html">Plugins</a>
+          <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+        </nav>
+        <div class="td-nav-actions">
+          <a class="td-nav-icon" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener" aria-label="Ceruden on GitHub"><svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+          <a class="td-wait td-wait-sm" href="#get"><span>download</span><span class="td-wait-arrow" aria-hidden="true">→</span></a>
+          <button type="button" class="td-menu-btn" data-menu-btn aria-expanded="false" aria-controls="td-menu" aria-label="Open menu">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="d-menu td-menu" id="td-menu" hidden>
+        <a href="#features">Features</a>
+        <a href="#pocket">On your desk and phone</a>
+        <a href="#den">The den</a>
+        <a href="../../plugins.html">Plugins</a>
+        <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+        <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+        <a href="#get">Download for macOS</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="th-hero" data-parallax aria-labelledby="hero-title">
+        <div class="th-sky" aria-hidden="true">
+          <span class="th-wall"><i>ceruden</i><i>ceruden</i><i>ceruden</i><i>ceruden</i><i>ceruden</i></span>
+          <span class="th-ribbons"></span>
+          <span class="th-glow"></span>
+        </div>
+
+        <div class="td-wrap th-hero-in">
+          <div class="th-copy">
+            <span class="th-pill"><i aria-hidden="true"></i>Free and open source · built for design engineers</span>
+            <h1 id="hero-title">a workstation for your <em>den of agents.</em></h1>
+            <p class="th-sub">Point at anything in your running app and say what should change. Studio tunes it, Canvas sketches it, Review pins it down and your agents build it, right on your machine.</p>
+            <div class="th-ctas">
+              <a class="td-wait td-wait-lg" href="#get"><span>download for macOS</span><span class="td-wait-arrow" aria-hidden="true">→</span></a>
+              <a class="td-ghost-pill td-ghost-pill-lg" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="th-fine">Free and open source · No account · Runs locally</p>
+          </div>
+
+          <aside class="th-note" aria-hidden="true">
+            <span class="th-note-corner c1"></span>
+            <span class="th-note-corner c2"></span>
+            <span class="th-note-corner c3"></span>
+            <span class="th-note-corner c4"></span>
+            <div class="th-note-in">
+              <div class="th-note-top">
+              <span class="th-note-kick">Review sheet</span>
+              <svg class="th-note-art" viewBox="0 0 48 40"><rect x="3" y="9" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="14" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3"/><rect x="21" y="2" width="24" height="24" fill="#0b57ee"/></svg>
+            </div>
+            <h2>Tune it in place.</h2>
+            <ul>
+              <li><span>[ ]</span> Click the button</li>
+              <li><span>[ ]</span> Nudge the radius</li>
+              <li class="is-on"><i aria-hidden="true"></i> Check every size</li>
+            </ul>
+          </div>
+          </aside>
+
+                  <div class="td-showcase" id="showcase" data-scope data-parallax>
+          <div class="td-desk">
+            <div class="td-desk-frame">
+              <div class="td-desk-bar">
+                <span class="td-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="td-desk-title">ceruden · workspace</span>
+                <span class="td-desk-live"><i aria-hidden="true"></i>live on your Mac</span>
+              </div>
+              <div class="td-desk-view">
+                <img class="td-shot is-active" data-shot-img="studio" src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio inspecting a checkout form beside the live app" fetchpriority="high" draggable="false" />
+                <img class="td-shot" data-shot-img="canvas" src="../../assets/screens/blank-canvas.webp" width="1280" height="778" alt="Ceruden Canvas showing four hero directions side by side" loading="lazy" draggable="false" />
+                <img class="td-shot" data-shot-img="review" src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="Review notes pinned to regions of a screenshot" loading="lazy" draggable="false" />
+                <img class="td-shot" data-shot-img="agents" src="../../assets/screens/harness-hud.webp" width="1440" height="875" alt="The Ceruden agents panel showing parallel workers" loading="lazy" draggable="false" />
+                <span class="td-desk-glare" aria-hidden="true"></span>
+              </div>
+              <div class="td-desk-foot">
+                <div class="td-desk-tabs" data-tabs data-auto role="group" aria-label="Ceruden demo chapters">
+                  <button type="button" class="td-dtab is-active" data-shot="studio" data-label="Studio" data-title="Click anything. Tune it by hand." data-text="Click any element in your live app and tune it by hand." aria-pressed="true">Studio</button>
+                  <button type="button" class="td-dtab" data-shot="canvas" data-label="Canvas" data-title="Four directions. Pick one." data-text="Four directions side by side, before there is a repo." aria-pressed="false">Canvas</button>
+                  <button type="button" class="td-dtab" data-shot="review" data-label="Review" data-title="Draw a box. Leave a note." data-text="Pin a note to the exact pixels that need work." aria-pressed="false">Review</button>
+                  <button type="button" class="td-dtab" data-shot="agents" data-label="Agents" data-title="Watch every agent work." data-text="See every step. Steer, pause or restart any agent." aria-pressed="false">Agents</button>
+                </div>
+                <div class="td-desk-caption">
+                  <b data-shot-title>Click anything. Tune it by hand.</b>
+                  <span data-shot-text>Click any element in your live app and tune it by hand.</span>
+                </div>
+              </div>
+            </div>
+            <img class="d-pet td-desk-pet td-desk-pet-cat" data-depth="0.6" src="../../assets/mascots/A1.webp" alt="" aria-hidden="true" draggable="false" />
+            <img class="d-pet td-desk-pet td-desk-pet-fox" data-depth="0.5" src="../../assets/mascots/F1.webp" alt="" aria-hidden="true" draggable="false" />
+          </div>
+
+          <div class="td-phone-wrap" aria-hidden="true">
+            <div class="td-phone">
+              <div class="td-phone-screen">
+                <div class="td-ph-status"><b>9:41</b><i></i><span>5G ▮</span></div>
+                <div class="td-ph-head">
+                  <span class="td-ph-back">‹</span>
+                  <div><b data-phone-title>Checkout Flow</b><span>Ceruden · MacBook</span></div>
+                  <span class="td-ph-more">⋯</span>
+                </div>
+                <div class="td-ph-msg" data-phone-msg>Rounded the checkout button to a full pill, added the lock icon, and verified contrast in Hazel.</div>
+                <div class="td-ph-file"><span class="td-ph-dot"></span><b data-phone-file>CheckoutCard.tsx</b><em data-phone-diff>+14 −6</em></div>
+                <div class="td-ph-card">
+                  <span class="td-ph-kicker" data-phone-kicker>SHIPPING ADDRESS</span>
+                  <b data-phone-card>Checkout</b>
+                  <div class="td-ph-row"><span>Berlin</span><span>10115</span></div>
+                  <div class="td-ph-row"><span>Express</span><span>$12.00</span></div>
+                  <div class="td-ph-cta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+                    <span data-phone-cta>Continue to payment</span>
+                  </div>
+                </div>
+                <div class="td-ph-checks"><span>✓ 1440</span><span>✓ 820</span><span>✓ 390</span><span>✓ AAA</span></div>
+                <div class="td-ph-approve">
+                  <span class="td-ph-av"><img src="../../assets/mascots/A1.webp" alt="" draggable="false" /></span>
+                  <div><b>Critic approved</b><span data-phone-approve>Two edits ready to merge</span></div>
+                  <button type="button" tabindex="-1">Merge</button>
+                </div>
+                <div class="td-ph-bottom">
+                  <span class="td-ph-publish">Publish</span>
+                  <span class="td-ph-reply">Reply to Ceruden…<i>↑</i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <img class="d-pet th-float th-float-penguin" data-depth="0.5" src="../../assets/mascots/N1.webp" alt="" aria-hidden="true" draggable="false" />
+        <img class="d-pet th-float th-float-frog" data-depth="0.4" src="../../assets/mascots/R3.webp" alt="" aria-hidden="true" draggable="false" />
+      </section>
+
+      
+      <section class="td-manifesto" aria-label="Why Ceruden">
+        <div class="td-wrap">
+          <div class="td-manifesto-grid">
+            <span class="td-kicker">why ceruden</span>
+            <p class="td-manifesto-text">You tweak a margin in a design tool. Someone rebuilds it in code. It drifts. You file a ticket. An agent fixes it, sort of. <em>Ceruden cuts out the middle:</em> you design on the real thing, and your den works right there beside you.</p>
+          </div>
+          <ul class="td-stats">
+            <li class="td-stat"><b>1,303</b><span>plugins, one click each</span><img src="../../assets/mascots/F1.webp" alt="" aria-hidden="true" loading="lazy" draggable="false" /></li>
+            <li class="td-stat"><b>20</b><span>companions in the den</span><img src="../../assets/mascots/A1.webp" alt="" aria-hidden="true" loading="lazy" draggable="false" /></li>
+            <li class="td-stat"><b>0</b><span>trackers, cookies or accounts</span><img src="../../assets/mascots/N1.webp" alt="" aria-hidden="true" loading="lazy" draggable="false" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="td-flow" id="loop" aria-labelledby="loop-title">
+        <div class="td-wrap">
+          <div class="td-flow-head">
+            <div>
+              <span class="td-kicker">the loop</span>
+              <h2 id="loop-title">get days of polish done <em>overnight.</em></h2>
+            </div>
+            <a class="td-flow-link" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the quickstart <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="td-flow-panel">
+            <svg class="td-flow-lines" viewBox="0 0 1180 430" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M300 148 H360 V240 H300"/>
+              <path d="M300 294 H340"/>
+              <path d="M300 398 H360 V256 H300"/>
+              <path d="M746 240 H806 V154 H746"/>
+              <path d="M746 252 H860 V364 H746"/>
+            </svg>
+            <div class="td-flow-grid">
+              <article class="td-flow-card">
+                <span class="td-flow-card-kick">Input</span>
+                <h3>Bring your existing agents</h3>
+                <div class="td-flow-pills">
+                  <span class="td-flow-pill"><i></i>Claude Code</span>
+                  <span class="td-flow-pill"><i></i>Codex</span>
+                  <span class="td-flow-pill"><i></i>Gemini CLI</span>
+                  <span class="td-flow-pill"><i></i>OpenCode</span>
+                </div>
+                <p class="td-flow-sub">Your running app and repo</p>
+                <div class="td-flow-pills">
+                  <span class="td-flow-pill alt"><i></i>Live preview</span>
+                  <span class="td-flow-pill alt"><i></i>Tailwind</span>
+                  <span class="td-flow-pill alt"><i></i>CSS</span>
+                </div>
+                <div class="td-flow-mascot">
+                  <img src="../../assets/mascots/F1.webp" alt="" aria-hidden="true" loading="lazy" draggable="false" />
+                  <div><b>One window, every agent</b><span>Bring your own keys and CLI</span></div>
+                </div>
+                <p class="td-flow-note">No new agent to learn. Ceruden plugs into the tools already on your machine.</p>
+              </article>
+
+              <article class="td-flow-card td-flow-task">
+                <div class="td-task-head">
+                  <img src="../../assets/mascots/A1.webp" alt="" aria-hidden="true" loading="lazy" draggable="false" />
+                  <div>
+                    <h3>Fix the checkout CTA</h3>
+                    <p>Studio · Critic · two running</p>
+                  </div>
+                </div>
+                <ul class="td-task-list">
+                  <li><span class="td-task-mark">✓</span><span>Find button.cta in CheckoutCard.tsx</span></li>
+                  <li><span class="td-task-mark">✓</span><span>Swap radius to a full pill</span></li>
+                  <li><span class="td-task-mark">✓</span><span>Add the lock icon</span></li>
+                  <li><span class="td-task-mark">✓</span><span>Check contrast in Hazel</span></li>
+                  <li><span class="td-task-mark">✓</span><span>Check 1440, 820 and 390</span></li>
+                  <li class="is-run"><span class="td-task-mark">●</span><span>Open a pull request</span></li>
+                  <li class="is-todo"><span class="td-task-mark">○</span><span>Ask Critic for a review</span></li>
+                </ul>
+                <div class="td-task-progress"><i></i></div>
+                <p class="td-task-count">5 of 7 steps done</p>
+                <div class="td-task-prompt"><span>Ask anything, @ to mention files, / for commands</span><i aria-hidden="true">↑</i></div>
+              </article>
+
+              <article class="td-flow-card">
+                <span class="td-flow-card-kick">Output</span>
+                <h3>Fix the checkout CTA</h3>
+                <div class="td-out-meta"><b>+42</b> <em>−14</em> · checkout-cta → main <em>#128</em></div>
+                <div class="td-out-checks"><span>✓ Tokens</span><span>✓ 1440</span><span>✓ 820</span><span>✓ 390</span></div>
+                <div class="td-mini-browser">
+                  <div class="td-mini-bar"><i></i><i></i><i></i><span>ceruden / preview</span></div>
+                  <div class="td-mini-body">
+                    <span class="k">ACME CHECKOUT</span>
+                    <b>Shipping address</b>
+                    <div class="td-mini-row"><span>Berlin</span><span>10115</span></div>
+                    <div class="td-mini-row"><span>Express</span><span>$12.00</span></div>
+                    <div class="td-mini-btn">Continue to payment</div>
+                  </div>
+                </div>
+                <div class="td-merge-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M18 17V9a3 3 0 00-3-3h-4"/></svg>Squash and merge</div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="td-sec" id="features" aria-labelledby="features-title">
+        <div class="td-wrap">
+          <div class="td-sec-head">
+            <span class="td-kicker">four tools</span>
+            <h2 id="features-title">Four tools. <em>One calm window.</em></h2>
+            <p>Each one opens the real thing, not a mockup. Click a card to see it up in the live desktop and phone demo.</p>
+          </div>
+
+          <div class="td-tools-grid">
+            <article class="td-tool td-tool-1">
+              <div class="td-tool-top">
+                <span class="td-tool-tag"><i aria-hidden="true"></i>Studio</span>
+                <span class="td-tool-corner" aria-hidden="true"></span>
+              </div>
+              <h3>studio</h3>
+              <p>Click any element in your live app. Nudge spacing, swap colors, check every screen size, then hand it to an agent.</p>
+              <button type="button" class="td-tool-go" data-jump-shot="studio">Open Studio above <span aria-hidden="true">↑</span></button>
+              <div class="td-tool-shot"><img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio inspecting a checkout form" loading="lazy" draggable="false" /></div>
+              <img class="td-tool-pet" src="../../assets/mascots/F1.webp" alt="" aria-hidden="true" loading="lazy" draggable="false" />
+            </article>
+
+            <article class="td-tool td-tool-2">
+              <div class="td-tool-top">
+                <span class="td-tool-tag"><i aria-hidden="true"></i>Canvas</span>
+                <span class="td-tool-corner" aria-hidden="true"></span>
+              </div>
+              <h3>canvas</h3>
+              <p>Sketch four directions side by side before there is a repo. Promote the winner into a real project.</p>
+              <button type="button" class="td-tool-go" data-jump-shot="canvas">Open Canvas above <span aria-hidden="true">↑</span></button>
+              <div class="td-tool-shot"><img src="../../assets/screens/blank-canvas.webp" width="1280" height="778" alt="Ceruden Canvas with four hero directions" loading="lazy" draggable="false" /></div>
+              <img class="td-tool-pet" src="../../assets/mascots/R3.webp" alt="" aria-hidden="true" loading="lazy" draggable="false" />
+            </article>
+
+            <article class="td-tool td-tool-3">
+              <div class="td-tool-top">
+                <span class="td-tool-tag"><i aria-hidden="true"></i>Review</span>
+                <span class="td-tool-corner" aria-hidden="true"></span>
+              </div>
+              <h3>review</h3>
+              <p>Draw a box on a screenshot, leave a note, and the agent knows exactly which pixels you mean.</p>
+              <button type="button" class="td-tool-go" data-jump-shot="review">Open Review above <span aria-hidden="true">↑</span></button>
+              <div class="td-tool-shot"><img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="Review notes pinned to regions of a screenshot" loading="lazy" draggable="false" /></div>
+            </article>
+
+            <article class="td-tool td-tool-4">
+              <div class="td-tool-top">
+                <span class="td-tool-tag"><i aria-hidden="true"></i>Agents</span>
+                <span class="td-tool-corner" aria-hidden="true"></span>
+              </div>
+              <h3>agents</h3>
+              <p>Run Claude Code, Codex, Gemini or your own agent in parallel. Watch every step and steer any one of them.</p>
+              <button type="button" class="td-tool-go" data-jump-shot="agents">Open Agents above <span aria-hidden="true">↑</span></button>
+              <div class="td-tool-shot"><img src="../../assets/screens/harness-hud.webp" width="1440" height="875" alt="The Ceruden agents panel showing parallel workers" loading="lazy" draggable="false" /></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="td-pocket" id="pocket" aria-labelledby="pocket-title">
+        <div class="td-wrap td-pocket-in">
+          <div class="td-pocket-grid">
+            <div>
+              <span class="td-kicker td-kicker-light"><i aria-hidden="true"></i>anywhere you are</span>
+              <h2 id="pocket-title">your desk on the Mac. <em>your den in your pocket.</em></h2>
+              <p class="td-pocket-copy">Kick work off from Slack, check in from your phone, wake up to pull requests that were looked at, not just tested.</p>
+              <div class="td-pocket-feats">
+                <div class="td-pocket-feat">
+                  <span class="td-pocket-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 01-12.4 7.6L4 21l1.4-4.5A8.5 8.5 0 1121 12z"/></svg></span>
+                  <div><b>Start from Slack</b><span>Mention a companion in any thread. It replies with a pull request.</span></div>
+                </div>
+                <div class="td-pocket-feat">
+                  <span class="td-pocket-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18h3"/></svg></span>
+                  <div><b>Approve from your phone</b><span>The mobile companion pairs end to end encrypted with your Mac.</span></div>
+                </div>
+                <div class="td-pocket-feat">
+                  <span class="td-pocket-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v5H5zM5 15h14v5H5zM9 9v6M15 9v6"/></svg></span>
+                  <div><b>Keep going while you sleep</b><span>A big job gets split up and checked at every screen size.</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="td-pocket-art" data-parallax>
+              <div class="td-pocket-slack">
+                <b>Elena · Slack</b>
+                The checkout modal clips on small phones. <strong>@Ceruden</strong> can you take a look?
+              </div>
+              <div class="td-pocket-desk">
+                <span>MacBook · live</span>
+                <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio on a MacBook beside the phone companion" loading="lazy" draggable="false" />
+              </div>
+              <div class="td-pocket-phone">
+                <div class="td-pocket-screen">
+                  <div class="td-ph-status"><b>9:41</b><i></i><span>5G ▮</span></div>
+                  <div class="td-pocket-task">
+                    <img src="../../assets/mascots/S2.webp" alt="" aria-hidden="true" loading="lazy" draggable="false" />
+                    <div><b>Pricing page polish</b><span>Waiting on your review</span></div>
+                  </div>
+                  <div class="td-pocket-diff"><span>+42 −14</span><b>checked at 3 sizes</b></div>
+                  <div class="td-pocket-approve"><span>Later</span><span>Approve</span></div>
+                  <div class="td-pocket-note"><b>Critic · 1m ago</b>Found the clipped modal at 390px. Fixed the overflow and attached before and after shots.</div>
+                  <div class="td-pocket-note"><b>Encrypted phone link</b>Paired with your Mac end to end. Nothing in the middle can read it.</div>
+                </div>
+              </div>
+              <div class="td-pocket-toast">
+                <img src="../../assets/mascots/A1.webp" alt="" aria-hidden="true" loading="lazy" draggable="false" />
+                <div><b>Approved on the train</b><span>PR #128 merged from your phone</span></div>
+              </div>
+              <img class="d-pet td-pocket-pet" data-depth="0.5" src="../../assets/mascots/F1.webp" alt="" aria-hidden="true" loading="lazy" draggable="false" />
+              <img class="d-pet td-pocket-pet td-pocket-pet-2" data-depth="0.4" src="../../assets/mascots/R3.webp" alt="" aria-hidden="true" loading="lazy" draggable="false" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="td-den" id="den" aria-labelledby="den-title">
+        <div class="td-wrap">
+          <div class="td-sec-head">
+            <span class="td-kicker">the den</span>
+            <h2 id="den-title">Every agent gets a <em>face.</em></h2>
+            <p>Twenty companions, one per bot, so you can tell who is doing what at a glance. Pick one and put it to work.</p>
+          </div>
+          <div class="td-den-grid">
+            <div class="td-den-feature">
+              <div class="td-den-top">
+                <span class="td-den-pill"><i aria-hidden="true">✦</i> Companion in the den</span>
+                <span class="td-den-id" id="td-den-id">A1 · companion</span>
+              </div>
+              <div class="td-den-stage">
+                <img id="td-den-img" src="../../assets/mascots/A1.webp" alt="Critic, a companion in the den" width="190" height="190" fetchpriority="high" draggable="false" />
+              </div>
+              <div class="td-den-name-row">
+                <b id="td-den-name">Critic</b>
+                <span>yours, locally</span>
+              </div>
+              <p class="td-den-role" id="td-den-role">Reviews every change before it merges and catches colors that drift.</p>
+              <p class="td-den-status"><i aria-hidden="true"></i><span>Pick a companion to assign it to the next task.</span></p>
+            </div>
+            <div class="td-den-picker">
+              <div class="td-den-picker-head"><span>Choose a companion</span><span>All online</span></div>
+              <div class="td-den-picks" id="td-den-grid" role="group" aria-label="Choose a companion"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="td-voices" aria-labelledby="voices-title">
+        <div class="td-voices-in">
+          <svg class="td-voices-arcs" viewBox="0 0 900 620" aria-hidden="true">
+            <path d="M470 -40 C 880 20 920 250 760 330 C 620 400 880 520 1010 500"/>
+            <path d="M670 -10 C 860 120 820 300 700 380 C 600 450 760 660 940 560"/>
+            <circle cx="700" cy="300" r="120"/>
+          </svg>
+          <header class="td-voices-head">
+            <span class="td-kicker td-kicker-light">from the den</span>
+            <h2 id="voices-title">The sharpest eyes on your app.</h2>
+            <p>Every companion has one job and does it well. They work side by side with you and never get tired.</p>
+          </header>
+          <div class="td-voice-row">
+            <article class="td-vcard">
+              <span class="td-qmark" aria-hidden="true">“</span>
+              <span class="td-vtag">Sketched from scratch</span>
+              <blockquote>I sketch four directions before there is a repo. You pick the one that feels right and I turn it into a real project.</blockquote>
+              <div class="td-vmeta">
+                <span class="td-stamp"><img src="../../assets/mascots/F1.webp" alt="F1, the companion who sketches on Canvas" loading="lazy" draggable="false" /></span>
+                <div><b>Beret</b><span>Companion F1 · Canvas</span></div>
+              </div>
+            </article>
+            <article class="td-vcard td-vcard-blue">
+              <span class="td-qmark" aria-hidden="true">“</span>
+              <span class="td-vtag">Built to stay green</span>
+              <blockquote>I keep the build green while the others race. Nobody merges a surprise on my watch.</blockquote>
+              <div class="td-vmeta">
+                <span class="td-stamp"><img src="../../assets/mascots/B1.webp" alt="B1, the companion who runs the big refactors" loading="lazy" draggable="false" /></span>
+                <div><b>Builder</b><span>Companion B1 · refactors</span></div>
+              </div>
+            </article>
+            <article class="td-vcard">
+              <span class="td-qmark" aria-hidden="true">“</span>
+              <span class="td-vtag">Sweats the details</span>
+              <blockquote>I check motion, contrast and every screen size. If it feels off at 390, I will notice.</blockquote>
+              <div class="td-vmeta">
+                <span class="td-stamp"><img src="../../assets/mascots/D1.webp" alt="D1, the companion who watches motion and contrast" loading="lazy" draggable="false" /></span>
+                <div><b>Motion</b><span>Companion D1 · motion</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="td-secure-wrap" aria-labelledby="secure-title">
+        <div class="td-wrap">
+          <div class="td-secure">
+            <svg class="td-secure-arcs" viewBox="0 0 900 520" aria-hidden="true">
+              <circle cx="660" cy="130" r="160"/>
+              <circle cx="660" cy="130" r="230"/>
+              <circle cx="660" cy="130" r="300"/>
+              <path d="M430 30 A 300 300 0 0 1 730 330"/>
+              <path d="M480 0 A 340 340 0 0 1 800 360"/>
+            </svg>
+            <span class="td-kicker td-kicker-light">yours, locally</span>
+            <h2 id="secure-title">your code stays on your machine.</h2>
+            <p class="td-secure-sub">Bring your own agents and keys. Nothing is collected, nothing trains on your work.</p>
+            <div class="td-secure-grid">
+              <div class="td-secure-item">
+                <span class="td-sec-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>
+                <h3>Encrypted phone link</h3>
+                <p>Your phone and laptop talk end to end. No one in the middle can read it.</p>
+              </div>
+              <div class="td-secure-item">
+                <span class="td-sec-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                <h3>Secret catcher</h3>
+                <p>Paste an API key by accident and Ceruden spots it before it goes anywhere.</p>
+              </div>
+              <div class="td-secure-item">
+                <span class="td-sec-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.7 9.7 0 0112 5c5 0 8.5 4.4 9.5 7-.4 1-1.3 2.4-2.5 3.6M6.4 6.9C4.3 8.2 2.8 10.2 2.5 12c1 2.6 4.5 7 9.5 7 1.5 0 2.9-.4 4.1-1"/></svg></span>
+                <h3>No telemetry</h3>
+                <p>No account, no tracking, no cookies. Not in the app, not on this site.</p>
+              </div>
+              <div class="td-secure-item">
+                <span class="td-sec-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5M13.5 4l-3 16"/></svg></span>
+                <h3>Open source</h3>
+                <p>MIT licensed. Read it, fork it, change it to suit you.</p>
+              </div>
+            </div>
+            <div class="td-secure-chips">
+              <span>Your agents, your keys</span>
+              <span>Local by default</span>
+              <span>MIT licensed</span>
+              <span>No account</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="td-close" id="get" aria-labelledby="get-title">
+        <div class="td-close-in">
+          <span class="td-kicker td-kicker-light">free and open source</span>
+          <h2 id="get-title">ready when<br />you are.</h2>
+          <p class="td-close-copy">Install in about thirty seconds. Bring whichever coding agent you already use.</p>
+          <div class="td-close-actions">
+            <a class="td-wait td-wait-lg" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener"><span>download for macOS</span><span class="td-wait-arrow" aria-hidden="true">→</span></a>
+            <a class="td-ghost-pill td-ghost-pill-lg" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="td-install">
+            <code>brew install --cask eoinforker/ceruden/ceruden</code>
+            <button type="button" class="td-copy-btn" data-copy="brew install --cask eoinforker/ceruden/ceruden"><span>Copy</span></button>
+          </div>
+          <div class="td-foot-word" aria-hidden="true">ceruden</div>
+        </div>
+      </section>
+
+      <footer class="td-footer">
+        <div class="td-footer-in">
+          <span>Made with care, and a fox called Cerufox.</span>
+          <nav class="td-footer-links" aria-label="Footer">
+            <a href="../../plugins.html">Plugins</a>
+            <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Releases</a>
+            <a href="../../llms.txt">For agents</a>
+            <a href="../index.html">All directions</a>
+          </nav>
+        </div>
+        <div class="td-footer-fine">
+          <span>© 2026 Ceruden · MIT licensed</span>
+          <span>No cookies. No analytics. No accounts.</span>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
