@@ -308,7 +308,7 @@ def main():
     parser.add_argument("--cua", required=True)
     parser.add_argument("--electron")
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--baseline", default="030c88deecf3adc212d22f57b085e4bd5c6e48e6")
+    parser.add_argument("--baseline", default="f584c834c6dbcdf9595e4f03edc99738c6e1edb9")
     parser.add_argument("--candidate", required=True)
     parser.add_argument("--n", type=int, default=3)
     parser.add_argument("--seed", type=int, default=417)
