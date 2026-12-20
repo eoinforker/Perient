@@ -7,6 +7,7 @@
   const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel))
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
+  root.dataset.theme = 'daylight'
 
   const DEN = [
     ['A1', 'Critic', 'Reviews every change before it merges and catches colors that drift.'],
@@ -30,37 +31,6 @@
     ['S2', 'Penguin', 'Keeps your phone connected to your laptop.'],
     ['T1', 'Red Panda', 'Turns repeated feedback into house rules.']
   ]
-
-  const INSTALL = {
-    brew: 'brew install --cask eoinforker/ceruden/ceruden',
-    source: 'git clone https://github.com/eoinforker/ceruden.git\ncd ceruden && pnpm install && pnpm dev'
-  }
-
-  // Theme
-
-  const themeBtn = $('#theme-toggle-btn')
-
-  function applyTheme(theme, persist) {
-    root.dataset.theme = theme
-    if (persist) {
-      try {
-        localStorage.setItem('ceruden-site-theme', theme)
-      } catch (e) {}
-    }
-    if (themeBtn) {
-      themeBtn.setAttribute('aria-label', theme === 'obsidian' ? 'Switch to light theme' : 'Switch to dark theme')
-    }
-    $$('.scene-img, .theme-shot').forEach((img) => {
-      const src = theme === 'obsidian' ? img.dataset.dark : img.dataset.light
-      if (src && img.getAttribute('src') !== src) img.src = src
-    })
-  }
-
-  function toggleTheme() {
-    applyTheme(root.dataset.theme === 'obsidian' ? 'daylight' : 'obsidian', true)
-  }
-
-  if (themeBtn) themeBtn.addEventListener('click', toggleTheme)
 
   // Theatre: chaptered product demos
 
@@ -200,236 +170,89 @@
 
   new Theatre($('[data-theatre="hero"]'))
 
-  // Desktop playfield: windows, stickers, notes and folders are draggable
+  // The den
 
-  const deskItems = $$('.desk-item[data-drag]')
-  let topZ = 12
+  const grid = $('#den-grid')
+  const cardImg = $('#den-card-img')
+  const cardName = $('#den-card-name')
+  const cardRole = $('#den-card-role')
+  const cardIndex = $('#den-card-index')
 
-  deskItems.forEach((el) => {
-    let startX = 0
-    let startY = 0
-    let baseX = 0
-    let baseY = 0
-    let lastX = 0
-    let lastY = 0
-    let lastT = 0
-    let vx = 0
-    let vy = 0
-    let moved = false
-    let glide = 0
-    let activeId = null
+  if (grid) {
+    const picks = []
+    let shown = 0
+    let userPicked = false
+    let onScreen = false
 
-    const stopGlide = () => {
-      if (glide) cancelAnimationFrame(glide)
-      glide = 0
+    const select = (i) => {
+      const [id, name, role] = DEN[i]
+      shown = i
+      picks.forEach((p, j) => p.setAttribute('aria-pressed', String(j === i)))
+      if (cardImg) cardImg.src = `assets/mascots/${id}.webp`
+      if (cardName) cardName.textContent = name
+      if (cardRole) cardRole.textContent = role
+      if (cardIndex) cardIndex.textContent = `${id} · ${String(i + 1).padStart(2, '0')} / ${DEN.length}`
+      if (cardImg) {
+        cardImg.classList.remove('is-pop')
+        void cardImg.offsetWidth
+        cardImg.classList.add('is-pop')
+      }
     }
 
-    el.addEventListener('pointerdown', (e) => {
-      if (e.button !== undefined && e.button !== 0) return
-      e.preventDefault()
-      stopGlide()
-      activeId = e.pointerId
-      el.setPointerCapture(activeId)
-      startX = lastX = e.clientX
-      startY = lastY = e.clientY
-      lastT = performance.now()
-      baseX = parseFloat(el.style.getPropertyValue('--dx')) || 0
-      baseY = parseFloat(el.style.getPropertyValue('--dy')) || 0
-      vx = 0
-      vy = 0
-      moved = false
-      el.classList.add('is-dragging')
-      el.classList.remove('is-boop')
-      el.style.zIndex = String(++topZ)
-      if (el.classList.contains('win-wrap')) {
-        const cap = $('.win-cap', el)
-        if (cap) cap.style.opacity = '0'
-      }
-    })
-
-    el.addEventListener('pointermove', (e) => {
-      if (activeId === null || e.pointerId !== activeId) return
-      const dx = e.clientX - startX
-      const dy = e.clientY - startY
-      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true
-      const now = performance.now()
-      const dt = Math.max(1, now - lastT)
-      vx = (e.clientX - lastX) / dt
-      vy = (e.clientY - lastY) / dt
-      lastX = e.clientX
-      lastY = e.clientY
-      lastT = now
-      el.style.setProperty('--dx', `${(baseX + dx).toFixed(1)}px`)
-      el.style.setProperty('--dy', `${(baseY + dy).toFixed(1)}px`)
-      el.style.setProperty('--dragrot', `${Math.max(-5, Math.min(5, vx * 2.4)).toFixed(2)}deg`)
-    })
-
-    const glideOut = () => {
-      let x = parseFloat(el.style.getPropertyValue('--dx')) || 0
-      let y = parseFloat(el.style.getPropertyValue('--dy')) || 0
-      const step = () => {
-        vx *= 0.93
-        vy *= 0.93
-        x += vx * 16
-        y += vy * 16
-        el.style.setProperty('--dx', `${x.toFixed(1)}px`)
-        el.style.setProperty('--dy', `${y.toFixed(1)}px`)
-        if (Math.abs(vx) + Math.abs(vy) > 0.02) glide = requestAnimationFrame(step)
-        else glide = 0
-      }
-      glide = requestAnimationFrame(step)
-    }
-
-    const end = (e) => {
-      if (activeId === null || e.pointerId !== activeId) return
-      try {
-        el.releasePointerCapture(activeId)
-      } catch (err) {}
-      activeId = null
-      el.classList.remove('is-dragging')
-      el.style.setProperty('--dragrot', '0deg')
-      if (el.classList.contains('win-wrap')) {
-        const cap = $('.win-cap', el)
-        if (cap) cap.style.opacity = ''
-      }
-      if (!moved) {
-        el.classList.remove('is-boop')
-        void el.offsetWidth
-        el.classList.add('is-boop')
-        return
-      }
-      if (Math.abs(vx) + Math.abs(vy) > 0.16) glideOut()
-    }
-
-    el.addEventListener('pointerup', end)
-    el.addEventListener('pointercancel', end)
-    el.addEventListener('animationend', (e) => {
-      if (e.animationName === 'boop' || e.animationName === 'desk-boop') el.classList.remove('is-boop')
-    })
-  })
-
-  // Hero deck tilts with the pointer
-
-  const heroStage = $('.hero2')
-  const heroDeck = $('[data-deck]')
-  if (heroStage && heroDeck && !reducedMotion()) {
-    let tiltRaf = 0
-    heroStage.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return
-      const r = heroDeck.getBoundingClientRect()
-      const mx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2 + 140)))
-      const my = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2 + 260)))
-      cancelAnimationFrame(tiltRaf)
-      tiltRaf = requestAnimationFrame(() => {
-        heroDeck.style.setProperty('--mx', mx.toFixed(3))
-        heroDeck.style.setProperty('--my', my.toFixed(3))
+    DEN.forEach(([id, name], i) => {
+      const b = document.createElement('button')
+      b.type = 'button'
+      b.className = 'den-pick'
+      b.style.setProperty('--i', String(i))
+      b.setAttribute('aria-pressed', String(i === 0))
+      b.setAttribute('aria-label', name)
+      const img = document.createElement('img')
+      img.src = `assets/mascots/${id}.webp`
+      img.alt = ''
+      img.loading = 'lazy'
+      img.width = 96
+      img.height = 96
+      b.appendChild(img)
+      b.addEventListener('click', () => {
+        userPicked = true
+        select(i)
       })
+      picks.push(b)
+      grid.appendChild(b)
     })
-    heroStage.addEventListener('pointerleave', () => {
-      heroDeck.style.setProperty('--mx', '0')
-      heroDeck.style.setProperty('--my', '0')
-    })
-  }
 
-  // Dot-matrix illustrations
-
-  const DOTS = {
-    laptop: [
-      '..........................',
-      '..........#########.......',
-      '.........###########......',
-      '........#############.....',
-      '........#############.....',
-      '........#############.....',
-      '........#############.....',
-      '........###.......###.....',
-      '........###.......###.....',
-      '........###.......###.....',
-      '........###.......###.....',
-      '........###.......###.....',
-      '........#############.....',
-      '........#############.....',
-      '.......###############....',
-      '.....###################..',
-      '...#######################',
-      '..########################',
-      '.#########################'
-    ],
-    phone: [
-      '....########....',
-      '..############..',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '.##############.',
-      '..############..',
-      '....########....'
-    ],
-    lock: [
-      '.......#########......',
-      '.....#############....',
-      '....###############...',
-      '...##################.',
-      '...#####.......######.',
-      '...####.........####..',
-      '...####.........####..',
-      '...####.........####..',
-      '...####.........####..',
-      '...####.........####..',
-      '...##################.',
-      '..###################.',
-      '..###################.',
-      '.#####################',
-      '.#####################',
-      '.#####################',
-      '.#####################',
-      '.#####################',
-      '.#####################',
-      '.#####################',
-      '.#####################',
-      '..###################.'
-    ]
-  }
-
-  $$('.dot-art').forEach((el) => {
-    const shape = DOTS[el.dataset.dots]
-    if (!shape) return
-    const rows = shape.length
-    const cols = Math.max(...shape.map((r) => r.length))
-    el.style.setProperty('--cols', String(cols))
-    el.style.setProperty('--rows', String(rows))
-    const frag = document.createDocumentFragment()
-    for (let y = 0; y < rows; y++) {
-      for (let x = 0; x < cols; x++) {
-        if (shape[y][x] !== '#') continue
-        const dot = document.createElement('i')
-        dot.style.gridColumn = String(x + 1)
-        dot.style.gridRow = String(y + 1)
-        frag.appendChild(dot)
-      }
+    if (cardImg) {
+      cardImg.addEventListener('animationend', (e) => {
+        if (e.animationName === 'boop') cardImg.classList.remove('is-pop')
+      })
     }
-    el.appendChild(frag)
-  })
+
+    if (reducedMotion()) {
+      grid.classList.add('is-in')
+    } else if ('IntersectionObserver' in window) {
+      const vio = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) grid.classList.add('is-in')
+            onScreen = entry.isIntersecting && !userPicked
+          })
+        },
+        { threshold: 0.2 }
+      )
+      vio.observe($('#den'))
+      grid.classList.add('is-in')
+    } else {
+      grid.classList.add('is-in')
+      onScreen = true
+    }
+
+    if (!reducedMotion()) {
+      setInterval(() => {
+        if (!onScreen || userPicked || document.hidden) return
+        select((shown + 1) % DEN.length)
+      }, 3600)
+    }
+  }
 
   // Dotted marks react to the pointer, Akai style
 
@@ -595,10 +418,10 @@
           let x = d.x * W
           let y = d.y * H
           let r = baseR
-          let cr = 196
-          let cg = 196
-          let cb = 206
-          let ca = 0.5
+          let cr = 244
+          let cg = 246
+          let cb = 255
+          let ca = 0.62
           if (energy > 0.01) {
             const dx = x - tx * W
             const dy = y - ty * H
@@ -607,10 +430,10 @@
               const f = 1 - dist / reach
               const ff = f * f * (3 - 2 * f) * energy
               r = baseR * (1 + ff * 1.3)
-              cr = Math.round(196 + (accent.r - 196) * ff)
-              cg = Math.round(196 + (accent.g - 196) * ff)
-              cb = Math.round(206 + (accent.b - 206) * ff)
-              ca = 0.5 + 0.5 * ff
+              cr = Math.round(244 + (accent.r - 244) * ff)
+              cg = Math.round(246 + (accent.g - 246) * ff)
+              cb = Math.round(255 + (accent.b - 255) * ff)
+              ca = 0.62 + 0.38 * ff
               x += (dx / (dist || 1)) * ff * W * 0.032
               y += (dy / (dist || 1)) * ff * W * 0.032
             }
@@ -655,227 +478,6 @@
         wake()
       })
       draw()
-    })
-  }
-
-  // Dot-matrix illustrations light up near the pointer
-
-  $$('.dot-art').forEach((art) => {
-    const dots = $$('i', art)
-    if (!dots.length) return
-    let rects = null
-    const reset = () => {
-      dots.forEach((d) => d.classList.remove('is-lit'))
-      rects = null
-    }
-    art.addEventListener('pointerenter', () => {
-      rects = dots.map((d) => d.getBoundingClientRect())
-    })
-    art.addEventListener('pointermove', (e) => {
-      if (reducedMotion()) return
-      if (!rects) rects = dots.map((d) => d.getBoundingClientRect())
-      dots.forEach((d, i) => {
-        const r = rects[i]
-        const dist = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY)
-        d.classList.toggle('is-lit', dist < 48)
-      })
-    })
-    art.addEventListener('pointerleave', reset)
-  })
-
-  // Ask the den: typed prompt demo
-
-  const askDemo = $('[data-ask]')
-  if (askDemo) {
-    const promptEl = $('[data-ask-text]', askDemo)
-    const ideas = $$('[data-ask-idea]', askDemo)
-    const resultEl = $('[data-ask-result]', askDemo)
-    const resultTitle = $('[data-ask-result-title]', askDemo)
-    const resultSub = $('[data-ask-result-sub]', askDemo)
-    const sendBtn = $('[data-ask-send]', askDemo)
-    const cursorEl = $('.ask-cursor', askDemo)
-    let idx = 0
-    let timer = 0
-    let typer = 0
-
-    const stopAll = () => {
-      clearTimeout(timer)
-      clearInterval(typer)
-    }
-
-    const restartCursor = () => {
-      if (!cursorEl || reducedMotion()) return
-      cursorEl.style.animation = 'none'
-      void cursorEl.offsetWidth
-      cursorEl.style.animation = ''
-    }
-
-    const showResult = (idea) => {
-      if (!idea) return
-      if (resultTitle) resultTitle.textContent = idea.dataset.title || ''
-      if (resultSub) resultSub.textContent = idea.dataset.sub || ''
-      if (resultEl) resultEl.classList.add('is-on')
-    }
-
-    const runAsk = (i, instant) => {
-      stopAll()
-      idx = (i + ideas.length) % ideas.length
-      const idea = ideas[idx]
-      ideas.forEach((b, j) => b.classList.toggle('is-active', j === idx))
-      if (!idea || !promptEl) return
-      const text = idea.dataset.text || ''
-      if (resultEl) resultEl.classList.remove('is-on')
-      if (sendBtn) sendBtn.classList.remove('is-pressed')
-      restartCursor()
-      if (instant || reducedMotion()) {
-        promptEl.textContent = text
-        showResult(idea)
-        return
-      }
-      promptEl.textContent = ''
-      let pos = 0
-      typer = setInterval(() => {
-        pos += 1
-        promptEl.textContent = text.slice(0, pos)
-        if (pos >= text.length) {
-          clearInterval(typer)
-          timer = setTimeout(() => {
-            if (sendBtn) sendBtn.classList.add('is-pressed')
-            showResult(idea)
-            timer = setTimeout(() => {
-              if (!document.hidden) runAsk(idx + 1)
-            }, 2500)
-          }, 350)
-        }
-      }, 18)
-    }
-
-    ideas.forEach((b, j) => b.addEventListener('click', () => runAsk(j)))
-    if (sendBtn) sendBtn.addEventListener('click', () => runAsk(idx))
-
-    if ('IntersectionObserver' in window && !reducedMotion()) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) runAsk(idx)
-            else stopAll()
-          })
-        },
-        { threshold: 0.3 }
-      )
-      io.observe(askDemo)
-    } else {
-      runAsk(0, true)
-    }
-  }
-
-  // The den
-
-  const grid = $('#den-grid')
-  const cardImg = $('#den-card-img')
-  const cardName = $('#den-card-name')
-  const cardRole = $('#den-card-role')
-  const cardIndex = $('#den-card-index')
-
-  if (grid) {
-    const picks = []
-    let shown = 0
-    let userPicked = false
-    let onScreen = false
-
-    const select = (i) => {
-      const [id, name, role] = DEN[i]
-      shown = i
-      picks.forEach((p, j) => p.setAttribute('aria-pressed', String(j === i)))
-      if (cardImg) cardImg.src = `assets/mascots/${id}.webp`
-      if (cardName) cardName.textContent = name
-      if (cardRole) cardRole.textContent = role
-      if (cardIndex) cardIndex.textContent = `${id} · ${String(i + 1).padStart(2, '0')} / ${DEN.length}`
-      if (cardImg) {
-        cardImg.classList.remove('is-pop')
-        void cardImg.offsetWidth
-        cardImg.classList.add('is-pop')
-      }
-    }
-
-    DEN.forEach(([id, name], i) => {
-      const b = document.createElement('button')
-      b.type = 'button'
-      b.className = 'den-pick'
-      b.style.setProperty('--i', String(i))
-      b.setAttribute('aria-pressed', String(i === 0))
-      b.setAttribute('aria-label', name)
-      const img = document.createElement('img')
-      img.src = `assets/mascots/${id}.webp`
-      img.alt = ''
-      img.loading = 'lazy'
-      img.width = 96
-      img.height = 96
-      b.appendChild(img)
-      b.addEventListener('click', () => {
-        userPicked = true
-        select(i)
-      })
-      picks.push(b)
-      grid.appendChild(b)
-    })
-
-    if (cardImg) {
-      cardImg.addEventListener('animationend', (e) => {
-        if (e.animationName === 'boop') cardImg.classList.remove('is-pop')
-      })
-    }
-
-    if (reducedMotion()) {
-      grid.classList.add('is-in')
-    } else if ('IntersectionObserver' in window) {
-      const vio = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) grid.classList.add('is-in')
-            onScreen = entry.isIntersecting && !userPicked
-          })
-        },
-        { threshold: 0.2 }
-      )
-      vio.observe($('#den'))
-      grid.classList.add('is-in')
-    } else {
-      grid.classList.add('is-in')
-      onScreen = true
-    }
-
-    if (!reducedMotion()) {
-      setInterval(() => {
-        if (!onScreen || userPicked || document.hidden) return
-        select((shown + 1) % DEN.length)
-      }, 3600)
-    }
-  }
-
-  // Install tabs + copy
-
-  const code = $('#install-code')
-  const copyBtn = $('#install-copy-btn')
-  let activeInstall = 'brew'
-
-  $$('.get-tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      activeInstall = tab.dataset.install
-      $$('.get-tab').forEach((t) => t.setAttribute('aria-pressed', String(t === tab)))
-      if (code) code.textContent = INSTALL[activeInstall]
-    })
-  })
-
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(INSTALL[activeInstall])
-        copyBtn.textContent = 'Copied'
-      } catch (e) {
-        copyBtn.textContent = 'Select and copy'
-      }
-      setTimeout(() => (copyBtn.textContent = 'Copy'), 1600)
     })
   }
 
@@ -927,13 +529,4 @@
     tick()
   }
 
-  // Keyboard: T toggles theme
-
-  addEventListener('keydown', (e) => {
-    const tag = (e.target && e.target.tagName) || ''
-    if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return
-    if (e.key === 't' || e.key === 'T') toggleTheme()
-  })
-
-  applyTheme('daylight', false)
 })()
