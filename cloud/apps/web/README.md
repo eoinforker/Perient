@@ -5,7 +5,7 @@ Zero-dependency static site for **Ceruden** (`ceruden.com`) and its mascot **Cer
 ## Contents
 
 - `site.css`, `site.js`, the shared shell on every page: theme tokens (Daylight and Obsidian), sticky nav with mobile menu, buttons, footer, Idle Den overlay
-- `index.html`, `home.css`, `home.js`, home page: dotted desktop hero with draggable app windows, stickers and sticky notes over a big wordmark, self-playing product theatre with pointer and click cues, agent wall, paper-note feature cards, framed product mocks with a harness diagram, plugin chart band, dark den bento with the 20-companion picker, dot-matrix local-first band, source cards and install card
+- `index.html`, `home.css`, `home.js`, home page: dotted desktop hero with draggable app windows, stickers and sticky notes over a big wordmark, self-playing product theatre with pointer and click cues, agent wall, typed prompt demo, paper-note feature cards on a sky band, framed product mocks with tapping cursors and a harness diagram, plugin chart band, dark den bento with the 20-companion picker, dot-matrix local-first band, source cards, FAQ, install card and a starry closing with a giant embossed wordmark
 - `plugins.html`, `plugins.js`, `styles.css`, `assets/plugins-catalog.js`, searchable plugin directory
 - `idle-den.js`, pixel-art Cerufox Den screensaver; opens only from a `[data-open-idle-den]` button or the `I` key
 - `assets/screens/*.webp`, real app captures used on the home page

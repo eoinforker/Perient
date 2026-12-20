@@ -78,6 +78,11 @@
         <div class="desk-grid" aria-hidden="true"></div>
         <div class="desk-glow desk-glow-a" aria-hidden="true"></div>
         <div class="desk-glow desk-glow-b" aria-hidden="true"></div>
+        <svg class="desk-spark sp1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 6.6 4.6 10.4 12 12-7.4 1.6-11.2 5.4-12 12-.8-6.6-4.6-10.4-12-12C7.4 10.4 11.2 6.6 12 0z" fill="currentColor"/></svg>
+        <svg class="desk-spark sp2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 6.6 4.6 10.4 12 12-7.4 1.6-11.2 5.4-12 12-.8-6.6-4.6-10.4-12-12C7.4 10.4 11.2 6.6 12 0z" fill="currentColor"/></svg>
+        <svg class="desk-spark sp3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 6.6 4.6 10.4 12 12-7.4 1.6-11.2 5.4-12 12-.8-6.6-4.6-10.4-12-12C7.4 10.4 11.2 6.6 12 0z" fill="currentColor"/></svg>
+        <svg class="desk-spark sp4" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 6.6 4.6 10.4 12 12-7.4 1.6-11.2 5.4-12 12-.8-6.6-4.6-10.4-12-12C7.4 10.4 11.2 6.6 12 0z" fill="currentColor"/></svg>
+        <svg class="desk-spark sp5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 6.6 4.6 10.4 12 12-7.4 1.6-11.2 5.4-12 12-.8-6.6-4.6-10.4-12-12C7.4 10.4 11.2 6.6 12 0z" fill="currentColor"/></svg>
 
         <div class="sm-wrap desk-stage" id="desk-stage">
           <div class="desk-item win-wrap dw1" data-drag>
@@ -165,6 +170,11 @@
               </a>
             </div>
             <p class="desk-fine"><span>free and open source</span><span>MIT licensed</span><span>no account</span></p>
+          </div>
+
+          <div class="desk-hint" aria-hidden="true">
+            <svg width="30" height="22" viewBox="0 0 30 22" fill="none"><path d="M2 18C9 16 16 12 22 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M17 4l6-1-1 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>psst. drag the windows around</span>
           </div>
         </div>
       </section>
@@ -288,10 +298,61 @@
         </div>
       </section>
 
+      <section class="ask-row" aria-labelledby="ask-title">
+        <div class="sm-wrap">
+          <div class="ask-grid">
+            <div class="ask-panel reveal">
+              <div class="ask-glow ask-glow-a" aria-hidden="true"></div>
+              <div class="ask-glow ask-glow-b" aria-hidden="true"></div>
+              <span class="sec-pill dark"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>Point and ask</span>
+              <h2 class="serif-h2 light" id="ask-title">Point at the thing.<br /><span class="ask-soft">Say what should change.</span></h2>
+              <p class="ask-copy">No tickets between you and the UI. Ask the den right beside the running app.</p>
+              <ul class="ask-points">
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Starts from the element you point at</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Picks its own agent and worktree</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Checks 1440, 820 and 390 before you look</li>
+              </ul>
+            </div>
+
+            <div class="ask-demo reveal" data-ask>
+              <div class="ask-bubble">
+                <div class="ask-typed"><span class="ask-prompt" data-ask-text>Make the checkout CTA a full pill with a lock icon and confirm contrast in Hazel.</span><i class="ask-caret" aria-hidden="true"></i></div>
+                <div class="ask-meta">
+                  <span class="ask-chip">button.cta</span>
+                  <span class="ask-chip"><i class="ask-dot"></i>Critic</span>
+                  <span class="ask-chip">Opus 5.5</span>
+                  <button type="button" class="ask-send" data-ask-send aria-label="Send prompt">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+                  </button>
+                </div>
+                <svg class="ask-cursor" width="34" height="34" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2l12.2 5.3-5.2 1.5-1.9 5.1z" fill="#fff" stroke="#0d1117" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                <span class="ask-ripple" aria-hidden="true"></span>
+              </div>
+              <div class="ask-chips" role="group" aria-label="Prompt ideas">
+                <button type="button" class="ask-idea is-active" data-ask-idea data-text="Make the checkout CTA a full pill with a lock icon and confirm contrast in Hazel." data-title="Studio applied 2 edits" data-sub="CheckoutCard.tsx · 1440 / 820 / 390 checked · contrast AAA 8.25 : 1">Studio</button>
+                <button type="button" class="ask-idea" data-ask-idea data-text="Sketch four hero directions on the canvas, then promote the quiet one to Vite." data-title="Promoted to a Vite project" data-sub="4 artboards exported 1× / 2× / 3× · Quiet Minimal is live">Canvas</button>
+                <button type="button" class="ask-idea" data-ask-idea data-text="Pin the clipped checkout modal at 390px and open a pull request with before and after shots." data-title="3 pins sent to Critic" data-sub="PR #128 opened · before and after shots attached">Review</button>
+                <button type="button" class="ask-idea" data-ask-idea data-text="Run Codex and Gemini on the token pass in parallel and keep the tests green." data-title="Codex and Gemini are racing" data-sub="2 worktrees · tests green · ready to compare">Agents</button>
+              </div>
+              <div class="ask-result" data-ask-result aria-live="polite">
+                <span class="ask-result-dot" aria-hidden="true"></span>
+                <div>
+                  <b data-ask-result-title>Studio applied 2 edits</b>
+                  <span data-ask-result-sub>CheckoutCard.tsx · 1440 / 820 / 390 checked · contrast AAA 8.25 : 1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="feat-row" id="features" aria-labelledby="features-title">
         <div class="sm-wrap">
           <div class="row-head">
-            <h2 class="serif-h2" id="features-title">Four tools.<br />One calm window.</h2>
+            <div class="row-lead">
+              <span class="sec-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M14 6l3 3"/></svg>What you get</span>
+              <h2 class="serif-h2" id="features-title">Four tools.<br />One calm window.</h2>
+            </div>
             <p class="row-side">Hover around. Each one is the real thing, not a mockup. Pick one from the desktop above to try it.</p>
           </div>
 
@@ -368,17 +429,22 @@
 
       <section class="builds-row" aria-labelledby="builds-title">
         <div class="sm-wrap">
-          <h2 class="serif-h2" id="builds-title">What you ship with Ceruden</h2>
+          <div class="row-lead">
+            <span class="sec-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>What you ship</span>
+            <h2 class="serif-h2" id="builds-title">What you ship with Ceruden</h2>
+          </div>
 
           <div class="builds-grid">
             <article class="build-card reveal">
               <div class="build-copy">
+                <span class="mini-pill pill-blue">Worktrees</span>
                 <h3 class="serif-h3">Agent worktrees</h3>
                 <p>Run Claude Code, Codex and Gemini in parallel, each in its own worktree. See every step, steer any one of them.</p>
                 <a class="build-link" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Harness HUD <span aria-hidden="true">↗</span></a>
               </div>
               <div class="build-art art-blue">
                 <span class="halftone" aria-hidden="true"></span>
+                <svg class="mock-cursor c1" width="42" height="46" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2l12.2 5.3-5.2 1.5-1.9 5.1z" fill="#fff" stroke="#0d1117" stroke-width="1.2" stroke-linejoin="round"/></svg>
                 <div class="mock mock-agents">
                   <div class="mock-top"><span class="mock-dots"><i></i><i></i><i></i></span><span>omp harness</span><em>63%</em></div>
                   <div class="mock-bar"><i></i></div>
@@ -391,12 +457,14 @@
 
             <article class="build-card reveal">
               <div class="build-copy">
+                <span class="mini-pill pill-violet">Pointer edit</span>
                 <h3 class="serif-h3">Live UI tuning</h3>
                 <p>Poke the real DOM and write changes back to CSS or Tailwind. 36 curated properties, inline text edits, no rebuilds.</p>
                 <a class="build-link" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Ceruden Studio <span aria-hidden="true">↗</span></a>
               </div>
               <div class="build-art art-blue">
                 <span class="halftone" aria-hidden="true"></span>
+                <svg class="mock-cursor c2" width="42" height="46" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2l12.2 5.3-5.2 1.5-1.9 5.1z" fill="#fff" stroke="#0d1117" stroke-width="1.2" stroke-linejoin="round"/></svg>
                 <div class="mock mock-studio">
                   <div class="mock-top"><span class="mock-dots"><i></i><i></i><i></i></span><span>CheckoutCard.tsx</span><em>1440</em></div>
                   <div class="mock-stage">
@@ -422,12 +490,14 @@
 
             <article class="build-card reveal">
               <div class="build-copy">
+                <span class="mini-pill pill-warm">Night shift</span>
                 <h3 class="serif-h3">Overnight polish</h3>
                 <p>Hand a big job to the den before you log off. It splits the work up and checks it at every screen size.</p>
                 <a class="build-link" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Slack and phone <span aria-hidden="true">↗</span></a>
               </div>
               <div class="build-art art-blue">
                 <span class="halftone" aria-hidden="true"></span>
+                <svg class="mock-cursor c3" width="42" height="46" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2l12.2 5.3-5.2 1.5-1.9 5.1z" fill="#fff" stroke="#0d1117" stroke-width="1.2" stroke-linejoin="round"/></svg>
                 <div class="mock mock-queue">
                   <div class="mock-top"><span class="mock-dots"><i></i><i></i><i></i></span><span>night shift</span><em>18 of 24</em></div>
                   <div class="mock-bar"><i></i></div>
@@ -466,6 +536,7 @@
       <section class="bench-band" aria-labelledby="bench-title">
         <div class="sm-wrap bench-grid">
           <div class="bench-left">
+            <span class="sec-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v13H4z"/><path d="M9 7V4h6v3M4 12h16"/></svg>Furnished</span>
             <h2 class="serif-h2" id="bench-title">Furnished from the first minute.</h2>
             <p class="bench-sub">One install, a whole workbench.</p>
             <ul class="bench-list">
@@ -514,6 +585,7 @@
         </svg>
         <div class="sm-wrap">
           <header class="voices-head">
+            <span class="sec-pill dark"><svg width="12" height="12" viewBox="-2 -2 68 68" fill="none" aria-hidden="true"><path d="M27.5 19.5L18 3L6.5 31L25.5 50.5M36.5 19.5L46 3L57.5 31L38.5 50.5" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>Meet the den</span>
             <h2 class="serif-h2 light" id="den-title">Every agent gets a face.</h2>
             <p>Twenty companions, one per bot, so you can tell who is doing what at a glance. Go on, pick one.</p>
           </header>
@@ -559,6 +631,7 @@
 
       <section class="band" aria-labelledby="local-title">
         <div class="sm-wrap">
+          <span class="sec-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Local first</span>
           <h2 class="serif-h2" id="local-title">Your code stays on your machine. <span class="muted">Even offline.</span></h2>
           <p class="band-sub">Bring your own agents and keys. Nothing is collected, nothing trains on your work.</p>
 
@@ -602,6 +675,7 @@
         <div class="sm-wrap">
           <div class="writing-head">
             <div>
+              <span class="sec-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>Read the source</span>
               <h2 class="serif-h2" id="writing-title">Read the source.</h2>
               <p>Docs, the plugin directory and an agent-readable index. We are a small team, in the open.</p>
             </div>
@@ -640,11 +714,48 @@
         </div>
       </section>
 
+      <section class="faq-row" aria-labelledby="faq-title">
+        <div class="sm-wrap faq-grid">
+          <div class="faq-left reveal">
+            <span class="sec-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17.2v.1"/></svg>Good questions</span>
+            <h2 class="serif-h2" id="faq-title">Good questions.</h2>
+            <p>Can't find what you are looking for? Read the docs or open an issue on GitHub. We are a small team, in the open.</p>
+          </div>
+          <div class="faq-list reveal">
+            <details class="faq-item">
+              <summary>Is Ceruden free?<span class="faq-chev" aria-hidden="true">+</span></summary>
+              <p>Yes. It is MIT licensed and free forever. Bring your own coding agent and keys, or use the ones you already pay for.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Which agents does it work with?<span class="faq-chev" aria-hidden="true">+</span></summary>
+              <p>Claude Code, Codex, Gemini CLI, OpenCode, or your own agent that runs in a shell. Each one gets its own worktree and its own companion in the den.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Do I need an account?<span class="faq-chev" aria-hidden="true">+</span></summary>
+              <p>No. There is no account, no tracking and no cookies, not in the app and not on this site.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does my code leave my machine?<span class="faq-chev" aria-hidden="true">+</span></summary>
+              <p>No, unless you send it. Your phone and laptop talk end to end encrypted, nothing is collected, and nothing trains on your work.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What can I actually do with it?<span class="faq-chev" aria-hidden="true">+</span></summary>
+              <p>Point at any element in a running app, tune it in Studio, sketch directions in Canvas, pin review notes, then let the den check every screen size and open a pull request.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What is in the den?<span class="faq-chev" aria-hidden="true">+</span></summary>
+              <p>Twenty Cerufox companions, one per bot, plus 1,303 plugins in a one-click directory: panels, themes, languages, icon packs, virtual machines and more.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <section class="cta-band" id="get" aria-labelledby="get-title">
         <div class="cta-dither" aria-hidden="true"></div>
         <div class="sm-wrap">
           <div class="cta-card reveal">
             <span class="pn-corner tl" aria-hidden="true"></span><span class="pn-corner tr" aria-hidden="true"></span><span class="pn-corner bl" aria-hidden="true"></span><span class="pn-corner br" aria-hidden="true"></span>
+            <span class="sec-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Get it</span>
             <h2 class="serif-h2" id="get-title">Design on your real app.</h2>
             <p class="cta-sub">Free, open source, and ready when you are.</p>
             <div class="cta-actions">
@@ -666,6 +777,8 @@
     </main>
 
     <footer class="footer">
+      <div class="footer-cosmos" aria-hidden="true"></div>
+      <div class="footer-word" aria-hidden="true">ceruden</div>
       <div class="sm-wrap footer-inner">
         <div class="footer-brand">
           <span class="footer-mark" aria-hidden="true">

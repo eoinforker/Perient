@@ -407,6 +407,92 @@
     el.appendChild(frag)
   })
 
+  // Ask the den: typed prompt demo
+
+  const askDemo = $('[data-ask]')
+  if (askDemo) {
+    const promptEl = $('[data-ask-text]', askDemo)
+    const ideas = $$('[data-ask-idea]', askDemo)
+    const resultEl = $('[data-ask-result]', askDemo)
+    const resultTitle = $('[data-ask-result-title]', askDemo)
+    const resultSub = $('[data-ask-result-sub]', askDemo)
+    const sendBtn = $('[data-ask-send]', askDemo)
+    const cursorEl = $('.ask-cursor', askDemo)
+    let idx = 0
+    let timer = 0
+    let typer = 0
+
+    const stopAll = () => {
+      clearTimeout(timer)
+      clearInterval(typer)
+    }
+
+    const restartCursor = () => {
+      if (!cursorEl || reducedMotion()) return
+      cursorEl.style.animation = 'none'
+      void cursorEl.offsetWidth
+      cursorEl.style.animation = ''
+    }
+
+    const showResult = (idea) => {
+      if (!idea) return
+      if (resultTitle) resultTitle.textContent = idea.dataset.title || ''
+      if (resultSub) resultSub.textContent = idea.dataset.sub || ''
+      if (resultEl) resultEl.classList.add('is-on')
+    }
+
+    const runAsk = (i, instant) => {
+      stopAll()
+      idx = (i + ideas.length) % ideas.length
+      const idea = ideas[idx]
+      ideas.forEach((b, j) => b.classList.toggle('is-active', j === idx))
+      if (!idea || !promptEl) return
+      const text = idea.dataset.text || ''
+      if (resultEl) resultEl.classList.remove('is-on')
+      if (sendBtn) sendBtn.classList.remove('is-pressed')
+      restartCursor()
+      if (instant || reducedMotion()) {
+        promptEl.textContent = text
+        showResult(idea)
+        return
+      }
+      promptEl.textContent = ''
+      let pos = 0
+      typer = setInterval(() => {
+        pos += 1
+        promptEl.textContent = text.slice(0, pos)
+        if (pos >= text.length) {
+          clearInterval(typer)
+          timer = setTimeout(() => {
+            if (sendBtn) sendBtn.classList.add('is-pressed')
+            showResult(idea)
+            timer = setTimeout(() => {
+              if (!document.hidden) runAsk(idx + 1)
+            }, 2500)
+          }, 350)
+        }
+      }, 18)
+    }
+
+    ideas.forEach((b, j) => b.addEventListener('click', () => runAsk(j)))
+    if (sendBtn) sendBtn.addEventListener('click', () => runAsk(idx))
+
+    if ('IntersectionObserver' in window && !reducedMotion()) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) runAsk(idx)
+            else stopAll()
+          })
+        },
+        { threshold: 0.3 }
+      )
+      io.observe(askDemo)
+    } else {
+      runAsk(0, true)
+    }
+  }
+
   // The den
 
   const grid = $('#den-grid')
