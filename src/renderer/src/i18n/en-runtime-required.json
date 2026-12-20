@@ -3465,7 +3465,6 @@
     "services": "Services",
     "toggleFullScreen": "Toggle Full Screen",
     "unhide": "Show All",
-    "windowTitleFormat": "{{title}} — Orca",
     "zoom": "Zoom"
   },
   "newWorkspace": {

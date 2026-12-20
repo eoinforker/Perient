@@ -59,7 +59,7 @@ export function getOrcaCloudAuthConfig(
   if (!apiBaseUrl || !clientId) {
     return {
       configured: false,
-      setupMessage: 'Perient Cloud sign-in is not configured for this build.'
+      setupMessage: 'Ceruden Cloud sign-in is not configured for this build.'
     }
   }
 

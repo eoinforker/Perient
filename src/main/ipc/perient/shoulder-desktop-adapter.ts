@@ -51,7 +51,7 @@ export function createDesktopShoulderAdapter(options: {
       {
         id: 'desktop-workspace',
         kind: 'preview',
-        label: 'Perient desktop workspace',
+        label: 'Ceruden desktop workspace',
         createdBySession: false
       }
     ]

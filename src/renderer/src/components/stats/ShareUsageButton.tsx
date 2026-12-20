@@ -113,7 +113,7 @@ export function ShareUsageButton(props: ShareUsageButtonProps): React.JSX.Elemen
       cost === null ? 'n/a' : cost < 0.01 ? `$${cost.toFixed(4)}` : `$${cost.toFixed(2)}`
 
     const lines = [
-      `My ${rangeLabel} ${providerName} usage in Perient`,
+      `My ${rangeLabel} ${providerName} usage in Ceruden`,
       '',
       `${formatTokens(totalTokens)} tokens · ${costStr} est. cost`,
       '',

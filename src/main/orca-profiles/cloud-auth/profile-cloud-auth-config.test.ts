@@ -25,13 +25,13 @@ describe('Orca cloud auth config read from the installed app environment', () =>
     expect(allowsPlaintextOrcaCloudSession(DEV_OVERRIDES)).toBe(false)
     expect(getOrcaCloudAuthConfig(DEV_OVERRIDES)).toEqual({
       configured: false,
-      setupMessage: 'Perient Cloud sign-in is not configured for this build.'
+      setupMessage: 'Ceruden Cloud sign-in is not configured for this build.'
     })
     expect(getOrcaPushGatewayUrl({ ORCA_PUSH_GATEWAY_URL: 'http://127.0.0.1:9000' })).toBe('')
     expect(getOrcaPushGatewayUrl({})).toBe('')
     expect(getOrcaCloudAuthConfig({})).toEqual({
       configured: false,
-      setupMessage: 'Perient Cloud sign-in is not configured for this build.'
+      setupMessage: 'Ceruden Cloud sign-in is not configured for this build.'
     })
     expect(
       getOrcaCloudAuthConfig({
@@ -82,7 +82,7 @@ describe('Orca cloud auth config read from the installed app environment', () =>
       )
     ).toEqual({
       configured: false,
-      setupMessage: 'Perient Cloud sign-in is not configured for this build.'
+      setupMessage: 'Ceruden Cloud sign-in is not configured for this build.'
     })
   })
 

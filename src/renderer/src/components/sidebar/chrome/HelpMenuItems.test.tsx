@@ -74,6 +74,6 @@ describe('HelpMenuItems', () => {
     ])
     expect(screen.queryByRole('button', { name: 'Discord' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'X' })).toBeNull()
-    expect(screen.getByRole('button', { name: 'Restart Perient' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Restart Ceruden' })).toBeTruthy()
   })
 })

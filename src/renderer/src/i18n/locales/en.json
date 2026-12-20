@@ -3475,7 +3475,7 @@
     "moveWorkspaceToNewWindow": "Move Workspace to New Window",
     "moveTabToNewWindow": "Move Tab to New Window",
     "moveBackToMainWindow": "Move Back to Main Window",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — Ceruden"
   },
   "tray": {
     "openOrca": "Open Orca",
@@ -5234,7 +5234,7 @@
       },
       "Landing": {
         "f9eaa9e12d": "Add project",
-        "6ca6ff404e": "PERIENT",
+        "6ca6ff404e": "Ceruden",
         "520304a067": "Ceruden logo",
         "c1cf168479": "Hide",
         "00cee697c1": "Run \"gh auth login\" in a terminal to connect your GitHub account.",
@@ -6255,7 +6255,7 @@
             "23b87ba9f7": "Open in GitHub",
             "4d2a77a119": "File feature request",
             "55de4fb57a": "{{value0}}. {{value1}} File a feature request at {{value2}}.",
-            "2edf5e7e77": "{{value0}} — Perient doesn't support {{value1}} project views yet. File a feature request at {{value2}}.",
+            "2edf5e7e77": "{{value0}} — Ceruden doesn't support {{value1}} project views yet. File a feature request at {{value2}}.",
             "7245c3d7ac": "Clear search",
             "c5bc7ec007": "View filter: {{value0}}",
             "840c268665": "Add repo",
@@ -9250,7 +9250,7 @@
           "26108d3699": "Join Discord",
           "d245c4ef6c": "GitHub issues",
           "9b33530b3d": "Other ways to reach us",
-          "a828fa4aee": "Share what's working, what's broken, or what Perient should do next.",
+          "a828fa4aee": "Share what's working, what's broken, or what Ceruden should do next.",
           "0eb643f07f": "Send Feedback",
           "60b721e857": "Failed to submit feedback. Please try again.",
           "7a46c228b8": "Thanks for the feedback.",
@@ -9323,7 +9323,7 @@
           "selectedProjects_other": "{{count}} projects"
         },
         "SidebarSettingsHelpMenu": {
-          "ad3d3ed7f1": "Restart Perient",
+          "ad3d3ed7f1": "Restart Ceruden",
           "29c56f30ee": "Check for Updates",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
@@ -11141,7 +11141,7 @@
           "5cb5475664": "Confirm before closing pinned tabs"
         },
         "GeneralSupportSection": {
-          "6922c1fa2b": "Star Perient on GitHub",
+          "6922c1fa2b": "Star Ceruden on GitHub",
           "964acc6bb4": "Star"
         },
         "GeneralUpdateSettingsSection": {
@@ -11412,14 +11412,14 @@
         },
         "MobileSettingsPane": {
           "b5a2ed83ff": "GitHub Releases",
-          "installIntro": "Install Perient Mobile from",
+          "installIntro": "Install Ceruden Mobile from",
           "installOutro": ", then pair below.",
           "androidApkLabel": "Android APK",
           "e7a3ae8c4e": "Mobile",
           "174f4a3c6d": "Control terminals and agents from your phone.",
-          "682293cadf": "Show the Perient Mobile button at the top of the left sidebar.",
-          "d4f2b65f30": "Show the Perient Mobile shortcut in the sidebar.",
-          "49089c92b3": "Show Perient Mobile button"
+          "682293cadf": "Show the Ceruden Mobile button at the top of the left sidebar.",
+          "d4f2b65f30": "Show the Ceruden Mobile shortcut in the sidebar.",
+          "49089c92b3": "Show Ceruden Mobile button"
         },
         "NotificationsPane": {
           "2772d2f257": "Skip notifications when the triggering worktree is already visible.",
@@ -28730,7 +28730,7 @@
   },
   "projectViews": {
     "empty": {
-      "repoSelection": "GitHub returned items, but none match the repositories selected in Perient."
+      "repoSelection": "GitHub returned items, but none match the repositories selected in Ceruden."
     },
     "layout": {
       "board": "Board",
@@ -28738,9 +28738,9 @@
       "table": "Table"
     },
     "unsupported": {
-      "switchLayout": "Switch to a Table, Board, or Roadmap view to work with this project in Perient.",
+      "switchLayout": "Switch to a Table, Board, or Roadmap view to work with this project in Ceruden.",
       "description": "Orca renders table, board, and roadmap project views. This view uses a layout it cannot render yet.",
-      "layoutNotSupported": "Perient doesn't support {{layout}} project views yet."
+      "layoutNotSupported": "Ceruden doesn't support {{layout}} project views yet."
     },
     "authHelp": {
       "hostSignedOut": "`gh` is not signed in to {{host}}.",
@@ -36251,13 +36251,13 @@
       }
     },
     "commandPalette": {
-      "openMcpMarketplace": "Perient: Open MCP Marketplace",
+      "openMcpMarketplace": "Ceruden: Open MCP Marketplace",
       "openMcpMarketplaceDescription": "Open MCP servers settings to browse the catalog and Official Registry.",
-      "importChats": "Perient: Import Chats",
+      "importChats": "Ceruden: Import Chats",
       "importChatsDescription": "Import conversations from ChatGPT, Claude, Gemini, Grok, Perplexity, Markdown, or JSONL.",
-      "openAiVault": "Perient: Open AI Vault",
+      "openAiVault": "Ceruden: Open AI Vault",
       "openAiVaultDescription": "Search saved and imported agent conversations in the sidebar.",
-      "switchAtmosphere": "Perient: Switch Atmosphere — {{name}}",
+      "switchAtmosphere": "Ceruden: Switch Atmosphere — {{name}}",
       "switchAtmosphereDescription": "Switch the workspace atmosphere to {{name}}."
     },
     "remoteSharing": {

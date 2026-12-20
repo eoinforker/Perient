@@ -19,15 +19,6 @@ function GithubIcon({ size = 16, color }: { size?: number; color?: string }) {
   )
 }
 
-function XIcon({ size = 16, color }: { size?: number; color?: string }) {
-  const colors = useMobileColors()
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill={color ?? colors.textSecondary}>
-      <Path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </Svg>
-  )
-}
-
 export default function AboutScreen({
   onBack,
   openExternal,
@@ -53,33 +44,29 @@ export default function AboutScreen({
     <SettingsScreen title={t('settings.aboutScreen.title', 'About')} onBack={onBack}>
       <View style={styles.brand}>
         <OrcaLogo size={28} />
-        <Text style={styles.brandName}>Orca</Text>
+        <Text style={styles.brandName}>Ceruden</Text>
         <Text style={styles.brandSub}>
-          {t('settings.aboutScreen.tagline', 'Open-source agent IDE for 100x builders')}
+          {t(
+            'settings.aboutScreen.tagline',
+            'Design on your real app. Your den of agents builds it.'
+          )}
         </Text>
       </View>
 
       <SettingsSection first separatorInset={LIST_LEADING_INSET}>
         <ListRow
           key="website"
-          title="orca.dev"
+          title="ceruden.com"
           leading={<Globe size={18} color={colors.textSecondary} />}
-          accessibilityLabel={t('settings.aboutScreen.website', 'Orca website')}
-          onPress={() => openLink('https://orca.dev')}
+          accessibilityLabel={t('settings.aboutScreen.website', 'Ceruden website')}
+          onPress={() => openLink('https://ceruden.com')}
         />
         <ListRow
           key="source"
-          title="stablyai/orca"
+          title="eoinforker/ceruden"
           leading={<GithubIcon size={18} />}
-          accessibilityLabel={t('settings.aboutScreen.sourceCode', 'Orca source code')}
-          onPress={() => openLink('https://github.com/stablyai/orca')}
-        />
-        <ListRow
-          key="social"
-          title="@orca_build"
-          leading={<XIcon size={18} />}
-          accessibilityLabel={t('settings.aboutScreen.socialProfile', 'Orca on X')}
-          onPress={() => openLink('https://x.com/orca_build')}
+          accessibilityLabel={t('settings.aboutScreen.sourceCode', 'Ceruden source code')}
+          onPress={() => openLink('https://github.com/eoinforker/ceruden')}
         />
       </SettingsSection>
 

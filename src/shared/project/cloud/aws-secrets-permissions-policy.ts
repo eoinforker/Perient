@@ -87,7 +87,7 @@ export function buildAwsOidcCliSetupScript(args: {
   })
 
   return [
-    `# 1. Ensure Perient OIDC identity provider exists (safe to re-run)`,
+    `# 1. Ensure Ceruden OIDC identity provider exists (safe to re-run)`,
     `aws iam create-open-id-connect-provider \\`,
     `  --url "${issuer || '<YOUR_OIDC_ISSUER_URL>'}" \\`,
     `  --client-id-list "${ORCA_CLOUD_OIDC_AUDIENCE}" 2>/dev/null || true`,

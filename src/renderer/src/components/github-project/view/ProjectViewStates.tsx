@@ -75,7 +75,7 @@ function ProjectViewTab({
           ? view.name
           : t(
               'auto.components.github.project.ProjectViewWrapper.2edf5e7e77',
-              "{{value0}} — Perient doesn't support {{value1}} project views yet. File a feature request at {{value2}}.",
+              "{{value0}} — Ceruden doesn't support {{value1}} project views yet. File a feature request at {{value2}}.",
               { value0: view.name, value1: layoutLabel, value2: PERIENT_FEATURE_REQUEST_URL }
             )
       }
@@ -97,7 +97,7 @@ function ProjectViewTab({
   }
   const message = t(
     'projectViews.unsupported.layoutNotSupported',
-    "Perient doesn't support {{layout}} project views yet.",
+    "Ceruden doesn't support {{layout}} project views yet.",
     { layout: layoutLabel }
   )
   return (
@@ -121,7 +121,7 @@ function ProjectViewTab({
             {message}{' '}
             {t(
               'projectViews.unsupported.switchLayout',
-              'Switch to a Table, Board, or Roadmap view to work with this project in Perient.'
+              'Switch to a Table, Board, or Roadmap view to work with this project in Ceruden.'
             )}
           </p>
           <Button
@@ -243,7 +243,7 @@ export function ProjectItemsEmptyState({
         {table.hiddenByRepoSelection
           ? t(
               'projectViews.empty.repoSelection',
-              'GitHub returned items, but none match the repositories selected in Perient.'
+              'GitHub returned items, but none match the repositories selected in Ceruden.'
             )
           : t(
               'auto.components.github.project.ProjectViewList.4f57d2e0b1',

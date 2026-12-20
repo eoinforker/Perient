@@ -23,35 +23,35 @@
   {
     "filePath": "mobile/src/browser/pane-view/MobileBrowserPageKeys.tsx",
     "kind": "object-property:label",
-    "text": "⇧Tab",
+    "text": "\u21e7Tab",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/browser/pane-view/MobileBrowserPageKeys.tsx",
     "kind": "object-property:label",
-    "text": "⌘",
+    "text": "\u2318",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/browser/pane-view/MobileBrowserPageKeys.tsx",
     "kind": "object-property:label",
-    "text": "⌥",
+    "text": "\u2325",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/browser/pane-view/MobileBrowserPageKeys.tsx",
     "kind": "object-property:label",
-    "text": "⌃",
+    "text": "\u2303",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/browser/pane-view/MobileBrowserPageKeys.tsx",
     "kind": "object-property:label",
-    "text": "⇧",
+    "text": "\u21e7",
     "dynamic": false,
     "count": 1
   },
@@ -338,28 +338,21 @@
   {
     "filePath": "mobile/src/settings/about-screen.tsx",
     "kind": "jsx-attribute:title",
-    "text": "@orca_build",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "mobile/src/settings/about-screen.tsx",
-    "kind": "jsx-attribute:title",
-    "text": "orca.dev",
+    "text": "ceruden.com",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/settings/about-screen.tsx",
     "kind": "jsx-text",
-    "text": "Orca",
+    "text": "Ceruden",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/settings/about-screen.tsx",
     "kind": "jsx-attribute:title",
-    "text": "stablyai/orca",
+    "text": "eoinforker/ceruden",
     "dynamic": false,
     "count": 1
   },
@@ -583,7 +576,7 @@
   {
     "filePath": "mobile/src/terminal/key-input/terminal-key-definitions.ts",
     "kind": "object-property:label",
-    "text": "⇧Tab",
+    "text": "\u21e7Tab",
     "dynamic": false,
     "count": 1
   },

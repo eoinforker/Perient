@@ -42,10 +42,9 @@
     },
     "aboutScreen": {
       "title": "About",
-      "tagline": "Open-source agent IDE for 100x builders",
-      "website": "Orca website",
-      "sourceCode": "Orca source code",
-      "socialProfile": "Orca on X",
+      "tagline": "Design on your real app. Your den of agents builds it.",
+      "website": "Ceruden website",
+      "sourceCode": "Ceruden source code",
       "openLinkFailed": "Could not open the link. Try again."
     },
     "appUpdateSettingsRows": {

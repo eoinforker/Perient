@@ -208,7 +208,7 @@ export function formatCommentThreadsForAgent(
     return ''
   }
   const lines: string[] = [
-    '## Perient Studio review notes',
+    '## Ceruden Studio review notes',
     `Page: ${sanitizeMdInline(pageUrl) || 'current page'}`,
     ''
   ]

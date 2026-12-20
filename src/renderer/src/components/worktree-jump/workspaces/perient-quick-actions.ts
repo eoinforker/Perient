@@ -43,7 +43,7 @@ export function buildPerientQuickActions({
     {
       id: 'perient-open-mcp-marketplace',
       kind: 'action',
-      title: t('perient.commandPalette.openMcpMarketplace', 'Perient: Open MCP Marketplace'),
+      title: t('perient.commandPalette.openMcpMarketplace', 'Ceruden: Open MCP Marketplace'),
       description: t(
         'perient.commandPalette.openMcpMarketplaceDescription',
         'Open MCP servers settings to browse the catalog and Official Registry.'
@@ -73,7 +73,7 @@ export function buildPerientQuickActions({
     actions.push({
       id: 'perient-import-chats',
       kind: 'action',
-      title: t('perient.commandPalette.importChats', 'Perient: Import Chats'),
+      title: t('perient.commandPalette.importChats', 'Ceruden: Import Chats'),
       description: t(
         'perient.commandPalette.importChatsDescription',
         'Import conversations from ChatGPT, Claude, Gemini, Grok, Perplexity, Markdown, or JSONL.'
@@ -101,7 +101,7 @@ export function buildPerientQuickActions({
   actions.push({
     id: 'perient-open-ai-vault',
     kind: 'action',
-    title: t('perient.commandPalette.openAiVault', 'Perient: Open AI Vault'),
+    title: t('perient.commandPalette.openAiVault', 'Ceruden: Open AI Vault'),
     description: t(
       'perient.commandPalette.openAiVaultDescription',
       'Search saved and imported agent conversations in the sidebar.'
@@ -127,7 +127,7 @@ export function buildPerientQuickActions({
     actions.push({
       id: `perient-atmosphere-${atmosphere.id}`,
       kind: 'action',
-      title: t('perient.commandPalette.switchAtmosphere', 'Perient: Switch Atmosphere — {{name}}', {
+      title: t('perient.commandPalette.switchAtmosphere', 'Ceruden: Switch Atmosphere — {{name}}', {
         name
       }),
       description: t(
