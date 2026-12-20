@@ -247,6 +247,7 @@
         const pad = (n) => String(n).padStart(2, '0')
         this.countEl.textContent = `${pad(this.active + 1)} / ${pad(this.scenes.length)}`
       }
+      if (this.onChange) this.onChange(scene, this.active)
       this.el.classList.toggle('is-paused', this.paused)
       if (this.toggleEl) {
         this.toggleEl.setAttribute('aria-pressed', String(this.paused))
@@ -288,7 +289,37 @@
     }
   }
 
-  new Theatre($('[data-theatre="hero"]'))
+  const heroTheatre = new Theatre($('[data-theatre="hero"]'))
+
+  const PHONE_SCENES = {
+    studio: { title: 'Checkout Flow', msg: 'Rounded the checkout button to a full pill and verified contrast in Hazel.', file: 'CheckoutCard.tsx', diff: '+14 −6', card: 'Checkout' },
+    canvas: { title: 'Blank Canvas', msg: 'Sketched four hero directions and promoted Quiet Minimal to Vite.', file: 'hero-quiet.tsx', diff: '+86 −0', card: 'Promoted to Vite' },
+    review: { title: 'Review notes', msg: 'Pinned the clipped modal at 390px and opened a pull request.', file: 'PR #128', diff: '+3 pins', card: 'Modal at 390px' },
+    agents: { title: 'Harness HUD', msg: 'Codex and Gemini are racing on the token pass. Tests stay green.', file: 'Agent tree', diff: '2 running', card: 'Token pass' }
+  }
+
+  const updatePhone = (scene) => {
+    const info = PHONE_SCENES[scene.dataset.scene]
+    const phone = $('.hp-phone')
+    if (!info || !phone) return
+    const setText = (sel, text) => {
+      const el = $(sel, phone)
+      if (el) el.textContent = text
+    }
+    setText('.ph-head b', info.title)
+    setText('.ph-msg', info.msg)
+    setText('.ph-file b', info.file)
+    setText('.ph-file em', info.diff)
+    setText('.ph-card > b', info.card)
+    phone.classList.remove('is-swap')
+    void phone.offsetWidth
+    phone.classList.add('is-swap')
+  }
+
+  if (heroTheatre) {
+    heroTheatre.onChange = (scene) => updatePhone(scene)
+    updatePhone(heroTheatre.scenes[heroTheatre.active])
+  }
 
   // The den
 
@@ -538,10 +569,10 @@
           let x = d.x * W
           let y = d.y * H
           let r = baseR
-          let cr = 244
-          let cg = 246
-          let cb = 255
-          let ca = 0.62
+          let cr = accent.r
+          let cg = accent.g
+          let cb = accent.b
+          let ca = 0.56
           if (energy > 0.01) {
             const dx = x - tx * W
             const dy = y - ty * H
@@ -549,13 +580,10 @@
             if (dist < reach) {
               const f = 1 - dist / reach
               const ff = f * f * (3 - 2 * f) * energy
-              r = baseR * (1 + ff * 1.3)
-              cr = Math.round(244 + (accent.r - 244) * ff)
-              cg = Math.round(246 + (accent.g - 246) * ff)
-              cb = Math.round(255 + (accent.b - 255) * ff)
-              ca = 0.62 + 0.38 * ff
-              x += (dx / (dist || 1)) * ff * W * 0.032
-              y += (dy / (dist || 1)) * ff * W * 0.032
+              r = baseR * (1 + ff * 1.5)
+              ca = 0.56 + 0.44 * ff
+              x += (dx / (dist || 1)) * ff * W * 0.036
+              y += (dy / (dist || 1)) * ff * W * 0.036
             }
           }
           ctx.beginPath()
@@ -599,6 +627,171 @@
       })
       draw()
     })
+  }
+
+  // Dotted hero fox: pointer-reactive halftone mark
+
+  const foxBtn = $('#fox-btn')
+  const foxCanvas = $('#fox-canvas')
+  if (foxBtn && foxCanvas) {
+    const fctx = foxCanvas.getContext('2d')
+    const FW = 840
+    const FH = 840
+    foxCanvas.width = FW
+    foxCanvas.height = FH
+
+    const off = document.createElement('canvas')
+    off.width = 160
+    off.height = 160
+    const octx = off.getContext('2d')
+    octx.scale(1.55, 1.55)
+    octx.translate(20, 20)
+    octx.lineCap = 'round'
+    octx.lineJoin = 'round'
+    octx.strokeStyle = '#fff'
+    octx.fillStyle = '#fff'
+    octx.lineWidth = 6.6
+    octx.beginPath()
+    octx.moveTo(27.5, 19.5)
+    octx.lineTo(18, 3)
+    octx.lineTo(6.5, 31)
+    octx.lineTo(25.5, 50.5)
+    octx.moveTo(36.5, 19.5)
+    octx.lineTo(46, 3)
+    octx.lineTo(57.5, 31)
+    octx.lineTo(38.5, 50.5)
+    octx.stroke()
+    octx.beginPath()
+    octx.moveTo(28.4, 56.4)
+    octx.lineTo(35.6, 56.4)
+    octx.lineTo(32, 61)
+    octx.closePath()
+    octx.fill()
+    octx.lineWidth = 4.8
+    octx.beginPath()
+    octx.moveTo(20, 30.5)
+    octx.quadraticCurveTo(23.5, 33.5, 27, 30.5)
+    octx.moveTo(37, 30.5)
+    octx.quadraticCurveTo(40.5, 33.5, 44, 30.5)
+    octx.stroke()
+
+    let fdata = null
+    try {
+      fdata = octx.getImageData(0, 0, 160, 160).data
+    } catch (err) {}
+    const foxDots = []
+    if (fdata) {
+      const step = 4
+      for (let y = 1; y < 159; y += step) {
+        for (let x = 1; x < 159; x += step) {
+          const i = (Math.floor(y) * 160 + Math.floor(x)) * 4
+          if (fdata[i + 3] > 60) foxDots.push({ x: x / 160, y: y / 160 })
+        }
+      }
+    }
+
+    const baseR = 0.0082 * FW
+    const idleC = { r: 28, g: 82, b: 255 }
+    const hotC = { r: 255, g: 90, b: 31 }
+    const pinkC = { r: 255, g: 43, b: 189 }
+    let ftx = 0.5
+    let fty = 0.5
+    let factive = false
+    let fenergy = 0
+    let fraf = 0
+
+    const drawFox = () => {
+      fctx.clearRect(0, 0, FW, FH)
+      const reach = FW * 0.34
+      for (const d of foxDots) {
+        let x = d.x * FW
+        let y = d.y * FH
+        let r = baseR
+        let cr = idleC.r
+        let cg = idleC.g
+        let cb = idleC.b
+        let ca = 0.34
+        if (fenergy > 0.01) {
+          const dx = x - ftx * FW
+          const dy = y - fty * FH
+          const dist = Math.hypot(dx, dy)
+          if (dist < reach) {
+            const f = 1 - dist / reach
+            const ff = f * f * (3 - 2 * f) * fenergy
+            const from = ff < 0.5 ? idleC : hotC
+            const to = ff < 0.5 ? hotC : pinkC
+            const k = ff < 0.5 ? ff * 2 : (ff - 0.5) * 2
+            cr = Math.round(from.r + (to.r - from.r) * k)
+            cg = Math.round(from.g + (to.g - from.g) * k)
+            cb = Math.round(from.b + (to.b - from.b) * k)
+            r = baseR * (1 + ff * 0.85)
+            ca = 0.34 + 0.6 * ff
+            x += (dx / (dist || 1)) * ff * FW * 0.024
+            y += (dy / (dist || 1)) * ff * FW * 0.024
+          }
+        }
+        fctx.beginPath()
+        fctx.arc(x, y, r, 0, Math.PI * 2)
+        fctx.fillStyle = `rgba(${cr},${cg},${cb},${ca.toFixed(3)})`
+        fctx.fill()
+      }
+    }
+
+    const foxTick = () => {
+      fraf = 0
+      const target = factive ? 1 : 0
+      fenergy += (target - fenergy) * 0.16
+      drawFox()
+      if (factive || fenergy > 0.01) fraf = requestAnimationFrame(foxTick)
+      else {
+        fenergy = 0
+        drawFox()
+      }
+    }
+    const wakeFox = () => {
+      if (!fraf) fraf = requestAnimationFrame(foxTick)
+    }
+
+    if (!reducedMotion()) {
+      foxBtn.addEventListener('pointermove', (e) => {
+        const rect = foxCanvas.getBoundingClientRect()
+        ftx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
+        fty = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
+        factive = true
+        wakeFox()
+      })
+      foxBtn.addEventListener('pointerleave', () => {
+        factive = false
+        wakeFox()
+      })
+      foxBtn.addEventListener('pointercancel', () => {
+        factive = false
+        wakeFox()
+      })
+    }
+
+    foxBtn.addEventListener('click', () => {
+      foxBtn.classList.remove('is-boop')
+      void foxBtn.offsetWidth
+      foxBtn.classList.add('is-boop')
+      const brandMark = $('.nav-brand .nav-mark')
+      if (brandMark) {
+        brandMark.classList.remove('is-wink')
+        void brandMark.offsetWidth
+        brandMark.classList.add('is-wink')
+      }
+    })
+    foxBtn.addEventListener('animationend', (e) => {
+      if (e.animationName === 'fox-boop') foxBtn.classList.remove('is-boop')
+    })
+    const brandMarkCleanup = $('.nav-brand .nav-mark')
+    if (brandMarkCleanup) {
+      brandMarkCleanup.addEventListener('animationend', (e) => {
+        if (e.animationName === 'wink') brandMarkCleanup.classList.remove('is-wink')
+      })
+    }
+
+    drawFox()
   }
 
   // Reveal on scroll
