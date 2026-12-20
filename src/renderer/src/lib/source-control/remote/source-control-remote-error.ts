@@ -156,17 +156,17 @@ function unconcludedMergeMessage(operation: PullLikeOperation): string {
   if (operation === 'rebase') {
     return translate(
       'sourceControl.remoteError.unconcludedMerge.rebase',
-      'Rebase blocked — resolve existing conflicts first.'
+      'Rebase blocked: resolve existing conflicts first.'
     )
   }
   return operation === 'sync'
     ? translate(
         'sourceControl.remoteError.unconcludedMerge.sync',
-        'Sync blocked — resolve existing merge conflicts first.'
+        'Sync blocked: resolve existing merge conflicts first.'
       )
     : translate(
         'sourceControl.remoteError.unconcludedMerge.pull',
-        'Pull blocked — resolve existing merge conflicts first.'
+        'Pull blocked: resolve existing merge conflicts first.'
       )
 }
 
@@ -251,7 +251,7 @@ export function resolveRemoteOperationErrorMessage(
   if (options?.isSync && /non-fast-forward|fetch first|updates were rejected/i.test(message)) {
     return translate(
       'sourceControl.remoteError.syncRemoteMoved',
-      'Sync failed — remote moved while syncing. Try again.'
+      'Sync failed: remote moved while syncing. Try again.'
     )
   }
 
@@ -262,7 +262,7 @@ export function resolveRemoteOperationErrorMessage(
   ) {
     return translate(
       'sourceControl.remoteError.forcePushRejected',
-      'Force push rejected — remote changed since last fetch. Fetch first, then try again.'
+      'Force push rejected: remote changed since last fetch. Fetch first, then try again.'
     )
   }
 
@@ -270,7 +270,7 @@ export function resolveRemoteOperationErrorMessage(
   if (/non-fast-forward|fetch first|updates were rejected/i.test(message)) {
     return translate(
       'sourceControl.remoteError.pushRejected',
-      'Push rejected — remote has changes. Pull first, then try again.'
+      'Push rejected: remote has changes. Pull first, then try again.'
     )
   }
 

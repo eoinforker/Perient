@@ -198,7 +198,7 @@ export function MobileDictationSetupSheet({ visible, client, onClose, onReady }:
         <Text style={styles.subtitle}>
           {t(
             'components.dictationSetupSheet.description',
-            'Download or pick a model and enable dictation on the paired computer — all from here.'
+            'Download or pick a model and enable dictation on the paired computer, all from here.'
           )}
         </Text>
 

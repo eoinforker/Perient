@@ -90,7 +90,7 @@ export function useMobileNativeChatStop(args: {
         sawUnknown
           ? translate(
               'session.useNativeChatStop.stopUnconfirmed',
-              'Stop unconfirmed — check chat before retrying'
+              'Stop unconfirmed: check chat before retrying'
             )
           : translate('session.useNativeChatStop.stopNotSent', 'Stop not sent')
       )

@@ -102,7 +102,7 @@ export function AutomationSetupDecisionField({
             <p className="pl-6 text-xs text-muted-foreground">
               {t(
                 'auto.components.automations.AutomationSetupDecisionField.874b72195b',
-                "When this automation creates a workspace, prepare it the same way creating a worktree by hand does — run the project's setup and open its terminal tabs."
+                "When this automation creates a workspace, prepare it the same way creating a worktree by hand does. Run the project's setup and open its terminal tabs."
               )}
             </p>
           </div>

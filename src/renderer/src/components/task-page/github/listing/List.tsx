@@ -167,7 +167,7 @@ export function TaskPageGitHubList({
                   <span className="font-mono">
                     {err.source.owner}/{err.source.repo}
                   </span>{' '}
-                  — {err.message}
+                  · {err.message}
                 </span>
                 <Button
                   variant="outline"
@@ -201,7 +201,7 @@ export function TaskPageGitHubList({
                 'auto.components.TaskPage.noGithubSourceDetected',
                 'No GitHub source detected for'
               )}{' '}
-              <span className="font-mono">{r.label}</span> —{' '}
+              <span className="font-mono">{r.label}</span> ·{' '}
               {t(
                 'auto.components.TaskPage.noGithubSourceDetectedHint',
                 'it may have no GitHub remote, or the source could not be resolved.'
@@ -285,7 +285,7 @@ export function TaskPageGitHubList({
                     is contradictory and misleads the user into thinking they
                     typed the wrong query. */}
         {/* Why: soft-hidden membership exits must not look like an empty
-                    query when pager/count still implies items remain — but on a
+                    query when pager/count still implies items remain · but on a
                     single page (totalPages <= 1) there's nothing else to show, so
                     surface the empty state instead of a blank panel. */}
         {!showGitHubTaskSkeletons &&

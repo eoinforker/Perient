@@ -144,9 +144,9 @@ export function TopActivityOverflowMenu({
           )}
           aria-label={
             hiddenItemStatus === 'failure'
-              ? `${moreTabsLabel} — ${t('auto.components.right.sidebar.activityBar.error', 'Error')}`
+              ? `${moreTabsLabel} · ${t('auto.components.right.sidebar.activityBar.error', 'Error')}`
               : hiddenItemStatus === 'cancelled'
-                ? `${moreTabsLabel} — ${t('auto.components.editor.CheckRunDetailsPanel.91a4c7e2b0', 'Cancelled')}`
+                ? `${moreTabsLabel} · ${t('auto.components.editor.CheckRunDetailsPanel.91a4c7e2b0', 'Cancelled')}`
                 : moreTabsLabel
           }
         >

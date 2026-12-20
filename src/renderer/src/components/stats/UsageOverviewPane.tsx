@@ -316,7 +316,7 @@ export function UsageOverviewPane(): React.JSX.Element {
                     '{{enabled}} enabled - {{withData}} with data',
                     { enabled: overview.enabledProviderCount, withData: overview.dataProviderCount }
                   )
-                : '—'}
+                : '-'}
             </p>
           </div>
           <Badge variant="outline" className="gap-1">

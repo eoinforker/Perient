@@ -84,7 +84,7 @@ ceru skills update --all --force                         # also replace copies l
 
 When an in-app install asks for a workspace target, search the picker by workspace name or by kind (**worktree** / **folder**). The agent picker separates directories Ceruden always includes from additional agent directories you can select, so you can review the exact installation targets before continuing.
 
-To remove a scanned skill, open its actions menu and choose **Delete…**. For several skills, open the page's **More actions** menu, choose **Delete skills…**, and select the eligible results. Ceruden explains why a copy cannot be deleted—for example because it is bundled, plugin-managed, read-only, or outside a removable skill folder—before you confirm. This is separate from **Manage installs**, which manages copies installed from shared links.
+To remove a scanned skill, open its actions menu and choose **Delete…**. For several skills, open the page's **More actions** menu, choose **Delete skills…**, and select the eligible results. Ceruden explains why a copy cannot be deleted, for example because it is bundled, plugin-managed, read-only, or outside a removable skill folder, before you confirm. This is separate from **Manage installs**, which manages copies installed from shared links.
 
 ## Share private skills between hosts
 
@@ -115,7 +115,7 @@ After install, load the version-matched command guide with `ceru skills get ceru
 npx skills add https://github.com/eoinforker/ceruden --skill orchestration --global
 ```
 
-Use this when an agent should coordinate other agents through Runs, tasks, supervised workers, and decision gates. See [Orchestration](/docs/cli/orchestration). Always load `ceru skills get orchestration --full` before mutating orchestration state — the legacy `orchestration run` command is retired.
+Use this when an agent should coordinate other agents through Runs, tasks, supervised workers, and decision gates. See [Orchestration](/docs/cli/orchestration). Always load `ceru skills get orchestration --full` before mutating orchestration state. The legacy `orchestration run` command is retired.
 
 <span id="computer-use" />
 

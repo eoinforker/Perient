@@ -7,7 +7,7 @@ Ceruden runs agents, not just terminals, so it knows when an agent actually fini
 
 ## Agent-finished pings
 
-When an agent transitions from working to idle, Ceruden fires a notification — system notification, sound, and a chip on the worktree. A completion sound still plays when one agent finishes right after another instead of being dropped.
+When an agent transitions from working to idle, Ceruden fires a notification, system notification, sound, and a chip on the worktree. A completion sound still plays when one agent finishes right after another instead of being dropped.
 
 For a [structured chat](/docs/agents/native-chat), a successful turn instead marks its tab and workspace unread. It does not send a system notification or play a sound. Failed or canceled turns do not add an unread mark.
 
@@ -19,7 +19,7 @@ On macOS, the same unread count is mirrored as a badge on the Dock icon, so you 
 
 ## Mark unread
 
-Right-click a notification to mark unread — useful when you've triaged something but want to come back to it later.
+Right-click a notification to mark unread, useful when you've triaged something but want to come back to it later.
 
 ## Tuning
 
@@ -31,13 +31,13 @@ Right-click a workspace and mute its notifications when you want fewer interrupt
 
 ## Per-machine
 
-Under **Settings → Notifications → Machines**, choose which machines can show notifications on this computer — this computer, SSH targets, and paired Ceruden Servers. A paired server's switch also covers the work you reach through it. Muted machines are stored as an opt-out list, so a machine you add later still notifies. These switches only affect desktop notifications on this computer; phone push is unchanged.
+Under **Settings → Notifications → Machines**, choose which machines can show notifications on this computer. This computer, SSH targets, and paired Ceruden Servers. A paired server's switch also covers the work you reach through it. Muted machines are stored as an opt-out list, so a machine you add later still notifies. These switches only affect desktop notifications on this computer; phone push is unchanged.
 
 To change the alerts a paired server itself sends, including phone pushes, select that server in the Settings host picker and open **Notifications**. You can change its overall notifications, agent completion, agent input, and terminal bell switches. Update an older server if those controls are unavailable. These server settings are separate from the per-machine switches on your desktop.
 
 ## Custom sounds
 
-Pick a custom desktop notification sound per category under [Settings → Notifications](/docs/settings) — point at any audio file on disk, or pick from Ceruden's built-in set. Useful when you want agent-finished pings to stand out from system mail and Slack.
+Pick a custom desktop notification sound per category under [Settings → Notifications](/docs/settings), point at any audio file on disk, or pick from Ceruden's built-in set. Useful when you want agent-finished pings to stand out from system mail and Slack.
 
 Supported formats: MP3, WAV, OGG, M4A, AAC, FLAC. One file applies to all delivered desktop notifications.
 

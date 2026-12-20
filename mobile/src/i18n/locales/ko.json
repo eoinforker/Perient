@@ -318,7 +318,7 @@
       "reconnect": "다시 연결"
     },
     "useBrowserCommands": {
-      "deliveryUnconfirmed": "전달 여부 미확인 — 다시 시도하기 전에 페이지를 확인하세요",
+      "deliveryUnconfirmed": "전달 여부 미확인, 다시 시도하기 전에 페이지를 확인하세요",
       "dialogAnswerFailed": "응답이 페이지에 전달되지 않았습니다.",
       "typingFailed": "입력한 내용이 페이지에 전달되지 않았습니다"
     },
@@ -974,7 +974,7 @@
     },
     "sendError": {
       "dismiss": "닫기",
-      "deliveryUnconfirmed": "전송 확인 불가 — 다시 시도하기 전에 채팅을 확인하세요",
+      "deliveryUnconfirmed": "전송 확인 불가, 다시 시도하기 전에 채팅을 확인하세요",
       "deliveryUnconfirmedRestored": "확인되지 않았습니다. 입력창으로 복원했습니다.",
       "notSentDisconnected": "메시지 전송 안 됨(연결 끊김)",
       "skillFileLimit": "메시지가 전송되지 않았습니다. 선택한 스킬 파일을 최대 {{max}}개 이하로 유지하고 다시 시도하세요."
@@ -1025,21 +1025,21 @@
       "resumeSending": "대기 중인 메시지 전송 재개",
       "sendAll": "모두 보내기",
       "alreadySent": "이 메시지는 이미 전송되었습니다.",
-      "alreadySentInComposer": "이미 전송됨 — 입력한 텍스트는 입력창에 그대로 남아 있습니다.",
+      "alreadySentInComposer": "이미 전송됨, 입력한 텍스트는 입력창에 그대로 남아 있습니다.",
       "cannotEdit": "이 메시지는 편집할 수 없습니다.",
       "editInChatBox": "편집 내용이 채팅 입력창에 있습니다.",
       "queueChangedMove": "대기열이 변경되었습니다. 메시지를 다시 이동해 보세요.",
       "reconnectToEdit": "편집하려면 다시 연결하세요.",
       "couldNotSend": "보내지 못함",
       "couldNotSendRetryAfterTurn": "보내지 못함 · 이 턴이 끝난 뒤 다시 시도",
-      "sendFailedWaitForAgent": "전송하지 못했습니다 — 에이전트가 완료되면 보내기를 탭하여 다시 시도하세요",
+      "sendFailedWaitForAgent": "전송하지 못했습니다, 에이전트가 완료되면 보내기를 탭하여 다시 시도하세요",
       "stoppedBeforeSent": "전송되기 전에 중지됨"
     },
     "offlineQueue": {
-      "failed": "보내지 못했습니다 — 보내기를 탭해 다시 시도하세요",
+      "failed": "보내지 못했습니다, 보내기를 탭해 다시 시도하세요",
       "waitingFor": "{{host}}에 다시 연결되면 보냅니다",
       "waiting": "데스크톱에 다시 연결되면 보냅니다",
-      "behind": "대기 중 — 앞의 메시지를 확인해야 합니다",
+      "behind": "대기 중, 앞의 메시지를 확인해야 합니다",
       "closed": "Ceruden가 닫히기 전에 보내지 못했습니다"
     },
     "receipt": {
@@ -1108,7 +1108,7 @@
       "signInForModels": "사용할 수 있는 모델을 보려면 로그인하세요."
     },
     "sessionOptionPickers": {
-      "dispatchUnconfirmed": "에이전트에 전송됨 — 확인되지 않음",
+      "dispatchUnconfirmed": "에이전트에 전송됨, 확인되지 않음",
       "modelFullAccessLabel": "모델, {{value}}, 전체 액세스",
       "modelLabel": "모델, {{value}}",
       "permissions": "권한",
@@ -1576,16 +1576,16 @@
     "promptSend": {
       "answerInTerminalView": "터미널 보기에서 이 질문에 답변하세요",
       "answerNotSent": "답변이 전송되지 않음",
-      "answerNotSentCheckChat": "답변이 전송되지 않음 — 다시 시도하기 전에 채팅을 확인하세요",
+      "answerNotSentCheckChat": "답변이 전송되지 않음, 다시 시도하기 전에 채팅을 확인하세요",
       "answerNotSentDisconnected": "답변이 전송되지 않음(연결 끊김)",
-      "answerPartlySent": "답변이 일부만 전송됨 — 다시 시도하기 전에 채팅을 확인하세요",
-      "answerUnconfirmed": "답변 확인 불가 — 다시 시도하기 전에 채팅을 확인하세요",
+      "answerPartlySent": "답변이 일부만 전송됨, 다시 시도하기 전에 채팅을 확인하세요",
+      "answerUnconfirmed": "답변 확인 불가, 다시 시도하기 전에 채팅을 확인하세요",
       "cancelNotSent": "취소가 전송되지 않음",
       "cancelNotSentDisconnected": "취소가 전송되지 않음(연결 끊김)",
-      "cancelUnconfirmed": "취소 확인 불가 — 다시 시도하기 전에 채팅을 확인하세요",
+      "cancelUnconfirmed": "취소 확인 불가, 다시 시도하기 전에 채팅을 확인하세요",
       "responseNotSent": "응답이 전송되지 않음",
       "responseNotSentDisconnected": "응답이 전송되지 않음(연결 끊김)",
-      "responseUnconfirmed": "응답 확인 불가 — 다시 시도하기 전에 채팅을 확인하세요"
+      "responseUnconfirmed": "응답 확인 불가, 다시 시도하기 전에 채팅을 확인하세요"
     },
     "listHeader": {
       "earlierUnavailable": "이전 메시지를 불러올 수 없습니다.",
@@ -2033,7 +2033,7 @@
       "loading": "PR 로드 중…",
       "notPermitted": "GitHub 계정이 연결되지 않아 접근이 허용되지 않습니다.",
       "retryLoading": "PR 로드 다시 시도",
-      "notPermittedGitLab": "권한 없음 — GitLab 계정이 연결되어 있지 않습니다.",
+      "notPermittedGitLab": "권한 없음, GitLab 계정이 연결되어 있지 않습니다.",
       "loadingMr": "MR 불러오는 중…",
       "retryLoadingMr": "MR 다시 불러오기"
     },
@@ -2488,7 +2488,7 @@
       "hostFallback": "호스트",
       "hostOffline": "{{host}} 오프라인",
       "hostOfflineDetail": "컴퓨터가 절전 모드가 아닌지, Ceruden가 실행 중인지, 로그인되어 있는지 확인하세요.",
-      "labelWithHint": "{{label}} — {{hint}}",
+      "labelWithHint": "{{label}}, {{hint}}",
       "pairingInvalid": "페어링이 유효하지 않습니다. 데스크톱과 다시 페어링하세요.",
       "relayAccessRefreshDetail": "{{host}}와(과) 같은 네트워크에서 한 번 연결해 Relay 액세스를 갱신하세요. 계속 거부되면 다시 페어링하세요",
       "rePairDetail": "데스크톱과 다시 페어링하세요.",
@@ -2613,7 +2613,7 @@
       "hosts": "호스트",
       "internet": "인터넷",
       "noConnection": "연결 안 됨",
-      "noPairedHosts": "없음 — QR 코드를 스캔해 페어링하세요.",
+      "noPairedHosts": "없음, QR 코드를 스캔해 페어링하세요.",
       "pairedCount": "{{count}}개 페어링됨",
       "pairedHosts": "페어링된 호스트",
       "platform": "플랫폼",
@@ -2712,7 +2712,7 @@
     },
     "hostReachability": {
       "cannotReach": "{{host}}에 연결할 수 없음",
-      "cannotReachTailscale": "{{host}}에 연결할 수 없음 — Tailscale을 확인하세요",
+      "cannotReachTailscale": "{{host}}에 연결할 수 없음, Tailscale을 확인하세요",
       "invalidEndpoint": "잘못된 엔드포인트"
     }
   },
@@ -4800,7 +4800,7 @@
     },
     "presentation": {
       "loadingTabs": "탭 로드 중",
-      "tapToRetry": "{{status}} — 탭하여 다시 시도"
+      "tapToRetry": "{{status}}, 탭하여 다시 시도"
     },
     "documentReaders": {
       "markdownFailed": "Markdown을 불러오지 못했습니다",
@@ -4931,7 +4931,7 @@
       "multilineConfirmMessage": "이 터미널은 각 줄 바꿈을 Enter로 처리하여 각 줄을 별도의 명령으로 실행할 수 있습니다.",
       "multilineTrailingBreak": "줄 바꿈으로 끝나므로 Enter가 입력될 수 있습니다.",
       "multilineConfirmAction": "그대로 보내기",
-      "unbracketedBlocked": "전송되지 않음 — 보내기 전에 여러 줄 항목을 검토하세요"
+      "unbracketedBlocked": "전송되지 않음, 보내기 전에 여러 줄 항목을 검토하세요"
     },
     "agentLaunch": {
       "reservationTaken": "에이전트를 시작할 수 없습니다. 다시 시도하세요.",
@@ -5272,7 +5272,7 @@
       "publishBranchFirstToSync": "커밋을 동기화하려면 먼저 브랜치를 게시하세요",
       "resolveConflicts": "커밋하기 전에 충돌을 해결하세요.",
       "stageFile": "커밋할 파일을 하나 이상 스테이징하세요",
-      "useCommitAndForcePush": "커밋 및 강제 푸시를 사용하세요 — 원격에는 로컬 커밋의 이전 사본만 있습니다",
+      "useCommitAndForcePush": "커밋 및 강제 푸시를 사용하세요, 원격에는 로컬 커밋의 이전 사본만 있습니다",
       "statusConflicts": "충돌",
       "statusNothingStaged": "스테이징된 항목 없음",
       "statusNeedsMessage": "메시지 필요",
@@ -5537,8 +5537,8 @@
       "forcePush": "강제 푸시",
       "linkedReviewBranchExists": "연결된 리뷰 브랜치가 이미 있습니다",
       "linkedReviewTargetUnavailable": "연결된 리뷰 브랜치 대상을 사용할 수 없습니다",
-      "nothingNewToFastForward": "fast-forward할 새 항목이 없습니다 — 원격에는 로컬 커밋의 이전 사본만 있습니다",
-      "nothingNewToPull": "풀할 새 항목이 없습니다 — 원격에는 로컬 커밋의 이전 사본만 있습니다",
+      "nothingNewToFastForward": "fast-forward할 새 항목이 없습니다, 원격에는 로컬 커밋의 이전 사본만 있습니다",
+      "nothingNewToPull": "풀할 새 항목이 없습니다, 원격에는 로컬 커밋의 이전 사본만 있습니다",
       "nothingToFastForward": "fast-forward할 항목이 없습니다",
       "nothingToForcePush": "강제 푸시할 항목이 없습니다",
       "nothingToForcePushTo": "{{upstreamName}}에 강제 푸시할 항목이 없습니다",
@@ -5567,7 +5567,7 @@
       "sync": "동기화",
       "tryFastForwardPull": "fast-forward 풀을 시도합니다. git에서 로컬 커밋을 거부할 수 있습니다",
       "tryRegularPush": "일반 푸시를 시도합니다. git에서 강제 푸시가 필요할 수 있습니다",
-      "useForcePushToSync": "강제 푸시를 사용하세요 — 원격에는 로컬 커밋의 이전 사본만 있습니다",
+      "useForcePushToSync": "강제 푸시를 사용하세요, 원격에는 로컬 커밋의 이전 사본만 있습니다",
       "statusUpToDate": "최신 상태",
       "statusSetsUpstream": "업스트림 설정",
       "statusNotPublished": "게시되지 않음",
@@ -7129,7 +7129,7 @@
           "noCredentials": "자격 증명 없음",
           "fetchAborted": "사용량 한도 가져오기가 중단되었습니다",
           "failedToLoadUsage": "사용량 데이터를 불러오지 못했습니다",
-          "ptyUsageTimeout": "PTY 시간 초과 — /usage 패널이 표시되지 않았습니다",
+          "ptyUsageTimeout": "PTY 시간 초과: /usage 패널이 표시되지 않았습니다",
           "cliExitedBeforeUsage": "/usage가 표시되기 전에 CLI가 종료되었습니다",
           "cliExitedBeforeStatus": "상태를 받기 전에 CLI가 종료되었습니다",
           "quotaFetchFailed": "할당량을 가져오지 못했습니다 ({{status}})",
@@ -7156,12 +7156,12 @@
           "codexResetFailedHttp": "Codex 초기화 실패: HTTP {{status}}",
           "codexResetUnknownOutcome": "Codex 초기화 결과를 알 수 없습니다",
           "codexResetIdempotencyRequired": "Codex 초기화에는 멱등성 키가 필요합니다",
-          "noSubscriptionApiKeyBilling": "구독 플랜 없음 — API 키 과금",
+          "noSubscriptionApiKeyBilling": "구독 플랜 없음, API 키 과금",
           "claudeWaitingCredentialRotate": "실행 중인 Claude 터미널이 자격 증명을 교체할 때까지 Claude 사용량 새로고침이 대기 중입니다.",
           "unknown": "알 수 없는 오류",
           "codexTemporarilyRateLimited": "Codex 사용량이 일시적으로 요청 제한에 걸렸습니다.",
-          "copilotNoLocalSignIn": "이 컴퓨터에서 GitHub Copilot CLI 로그인을 찾을 수 없습니다 — 터미널에서 `copilot login`을 실행하세요.",
-          "copilotNoWslSignIn": "WSL({{distro}})에서 GitHub Copilot CLI 로그인을 찾을 수 없습니다 — 해당 환경에서 `copilot login`을 실행하세요.",
+          "copilotNoLocalSignIn": "이 컴퓨터에서 GitHub Copilot CLI 로그인을 찾을 수 없습니다, 터미널에서 `copilot login`을 실행하세요.",
+          "copilotNoWslSignIn": "WSL({{distro}})에서 GitHub Copilot CLI 로그인을 찾을 수 없습니다, 해당 환경에서 `copilot login`을 실행하세요.",
           "copilotUnexpectedUsageResponse": "GitHub Copilot 사용량 API에서 예기치 않은 응답을 받았습니다.",
           "copilotCreditsNotReadYet": "Copilot CLI 로그인은 찾았지만 AI 크레딧을 아직 읽지 못했습니다. Copilot CLI 명령을 실행하거나 `gh auth login`으로 같은 계정에 로그인하세요.",
           "grokRefreshCancelled": "Grok 사용량 새로고침이 취소되었습니다.",

@@ -207,7 +207,7 @@ export function renderWorktreeSectionHeaderRow(
             // Why: a header with nothing to toggle is not a button; `group` keeps its host label nameable.
             role={canToggle ? 'button' : hostContext ? 'group' : undefined}
             tabIndex={canToggle ? 0 : undefined}
-            aria-label={hostContext ? `${label} — ${hostContext.label}` : undefined}
+            aria-label={hostContext ? `${label} · ${hostContext.label}` : undefined}
             aria-expanded={showHeaderCollapseAffordance ? !isHeaderCollapsed : undefined}
             data-root-project-header-key={rootProjectHeaderKey}
             data-root-project-header-host={rootProjectHeaderKey ? (row.hostId ?? '') : undefined}

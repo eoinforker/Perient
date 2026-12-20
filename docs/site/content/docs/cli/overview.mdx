@@ -14,7 +14,7 @@ import { Callout, ImagePlaceholder } from '@/components/docs/prose'
 
 The Ceruden CLI is the `ceruden` command-line interface for scripting a running Ceruden editor from any shell. Use it to create and inspect worktrees, drive agent terminals, open files and diffs, automate the built-in browser, run scheduled automations, share HTML/Markdown artifacts, and control Ceruden-native tools from scripts or AI agents.
 
-It ships with the desktop app; register it under [Settings → General → Ceruden CLI](/docs/settings). On Linux the command is `ceruden-ide`, because GNOME Ceruden's screen reader already owns `/usr/bin/ceruden` — see [Install → Linux](/docs/install#linux). Ceruden keeps its own `ceruden` command first on a terminal's `PATH` even when a shell startup file adds an older global install, so scripts and agents call the CLI that matches the running app.
+It ships with the desktop app; register it under [Settings → General → Ceruden CLI](/docs/settings). On Linux the command is `ceruden-ide`, because GNOME Ceruden's screen reader already owns `/usr/bin/ceruden`, see [Install → Linux](/docs/install#linux). Ceruden keeps its own `ceruden` command first on a terminal's `PATH` even when a shell startup file adds an older global install, so scripts and agents call the CLI that matches the running app.
 
 Agents can install the matching Ceruden CLI skill with:
 
@@ -28,7 +28,7 @@ See [Skills registry & MCP](/docs/cli/skills) for every installable Ceruden skil
 
 <ImagePlaceholder
   src="/docs/videos/ceruden-cli-demo.mp4"
-  caption="Ceruden CLI — drive worktrees, terminals, and the built-in browser from any shell"
+  caption="Ceruden CLI: drive worktrees, terminals, and the built-in browser from any shell"
 />
 
 ## Install & verify

@@ -9,22 +9,22 @@ This is the single most important page in the docs. By the end you'll have three
 
 <ImagePlaceholder
   src="/docs/videos/ceruden-split-screen.mp4"
-  caption="Hero walkthrough — split pane with three agents, one per worktree"
+  caption="Hero walkthrough: split pane with three agents, one per worktree"
 />
 
 ## 1. Add a repository
 
-Click **Add Repo** on the sidebar and point Ceruden at a local checkout. Ceruden reads the repo's git state and picks up your default branch as its **base ref** — the ref every new worktree branches from.
+Click **Add Repo** on the sidebar and point Ceruden at a local checkout. Ceruden reads the repo's git state and picks up your default branch as its **base ref**. The ref every new worktree branches from.
 
 You can change the base ref later under the repo's settings.
 
 ## 2. Create a worktree
 
-Click the **+** next to the repo name. Type a task name ("fix-login-race" is fine — if you leave it blank, Ceruden names it after a marine creature).
+Click the **+** next to the repo name. Type a task name ("fix-login-race" is fine, if you leave it blank, Ceruden names it after a marine creature).
 
 <ImagePlaceholder
   src="/docs/videos/default-agent-opening.mp4"
-  caption="One-click workspace launcher — pick an agent or open an empty terminal. Customize the default in Settings."
+  caption="One-click workspace launcher: pick an agent or open an empty terminal. Customize the default in Settings."
 />
 
 The launcher opens with your **default agent** preselected (configurable under [Settings → Agents](/docs/settings)) or an empty terminal if you'd rather start cold. Pinned worktrees stand out in the sidebar so the ones you actually live in stay visible.
@@ -49,15 +49,15 @@ Paste the same prompt into each. Three branches. Three diffs. Same prompt. Let t
 
 ## 5. Watch all three agents
 
-Each worktree keeps its own pane layout, so switching worktrees swaps the whole view. Watch the sidebar's [status indicators](/docs/model/agents-sessions#state-indicators) to see which agent is working, done, or waiting on you, then jump to it from the sidebar or with the [Jump Palette](/docs/model/quick-open) (`Cmd-K` on macOS or `Ctrl-K` on Windows / Linux by default). Inside a worktree, drag a tab to a pane edge to split it — see [Tabs, panes & split layouts](/docs/model/tabs-panes-splits).
+Each worktree keeps its own pane layout, so switching worktrees swaps the whole view. Watch the sidebar's [status indicators](/docs/model/agents-sessions#state-indicators) to see which agent is working, done, or waiting on you, then jump to it from the sidebar or with the [Jump Palette](/docs/model/quick-open) (`Cmd-K` on macOS or `Ctrl-K` on Windows / Linux by default). Inside a worktree, drag a tab to a pane edge to split it. See [Tabs, panes & split layouts](/docs/model/tabs-panes-splits).
 
 ## 6. Pick a winner, review the diff, ship it
 
 Once agents settle, open each worktree's diff view. Use [Annotate AI Diff](/docs/review/annotate-ai-diff) to leave inline comments and send them back to whichever agent got closest.
 
-Commit and push directly from Ceruden — see [Commit & push from Ceruden](/docs/review/commit-push). The other two worktrees can be deleted with one click; their branches go with them.
+Commit and push directly from Ceruden. See [Commit & push from Ceruden](/docs/review/commit-push). The other two worktrees can be deleted with one click; their branches go with them.
 
 <Callout title="That's it">
-  This flow — add → worktree → agent → watch → diff → ship — is the whole of Ceruden. Every other
-  page in these docs is a deeper look at one of those steps.
+  This flow: add → worktree → agent → watch → diff → ship, is the whole of Ceruden. Every other page
+  in these docs is a deeper look at one of those steps.
 </Callout>

@@ -3,7 +3,7 @@ title: Troubleshooting GitHub errors
 description: Diagnose GitHub CLI rate limits, authentication failures, missing scopes, and API errors in Ceruden PR checks, Tasks, and Source Control.
 ---
 
-Ceruden talks to GitHub through the **GitHub CLI (`gh`)** on your machine (or remote Ceruden host). When PR status, checks, issues, or Tasks fail to refresh, the cause is almost always GitHub auth, permissions, or API rate limits — not a broken PR panel by itself.
+Ceruden talks to GitHub through the **GitHub CLI (`gh`)** on your machine (or remote Ceruden host). When PR status, checks, issues, or Tasks fail to refresh, the cause is almost always GitHub auth, permissions, or API rate limits, not a broken PR panel by itself.
 
 This page covers the errors you’ll see most often and how to fix them.
 
@@ -42,7 +42,7 @@ Trust this order when they disagree:
 2. A real CLI check (below)
 3. The Settings budget numbers (useful, but probe-only)
 
-Also don’t confuse **GitHub API Budget** with **Claude / Codex / Grok usage** under Accounts — those are AI provider limits, not GitHub’s REST quota.
+Also don’t confuse **GitHub API Budget** with **Claude / Codex / Grok usage** under Accounts. Those are AI provider limits, not GitHub’s REST quota.
 
 ### Confirm a rate limit from a terminal
 
@@ -50,10 +50,10 @@ Also don’t confuse **GitHub API Budget** with **Claude / Codex / Grok usage** 
 # Probe (does not consume quota; can look healthier than reality)
 gh api rate_limit --jq '.resources | {core, graphql, search}'
 
-# Real REST call — PR refresh, check runs, PR files, and comments depend on this
+# Real REST call, PR refresh, check runs, PR files, and comments depend on this
 gh api user -i 2>&1 | head -40
 
-# Real GraphQL call — PR details, PR lists, merges, and issue close/reopen depend on this
+# Real GraphQL call, PR details, PR lists, merges, and issue close/reopen depend on this
 gh api graphql -f query='{ viewer { login } }'
 ```
 
@@ -69,7 +69,7 @@ If `gh api user` returns **403** with `API rate limit exceeded` and `X-Ratelimit
 ### What to do
 
 1. **Wait** for the hourly reset shown in the error or in `X-Ratelimit-Reset`.
-2. **Reduce concurrent GitHub clients** — quit extra Ceruden instances and pause bulk `gh` automations.
+2. **Reduce concurrent GitHub clients**, quit extra Ceruden instances and pause bulk `gh` automations.
 3. Avoid hammering refresh on the PR panel while limited; Ceruden is already backing off.
 4. Prefer batching GraphQL in scripts; don’t loop REST one-PR-at-a-time across large sets on a personal account.
 5. After reset, if PR refresh still fails, re-check auth (next section).
@@ -163,7 +163,7 @@ Open **[Settings → Git](/docs/settings)** and find **GitHub API Budget**:
 
 ## Related
 
-- [Hosted reviews, issues & Actions](/docs/review/github) — PR and Checks features that depend on GitHub
-- [Settings reference](/docs/settings) — Integrations and Git panes
-- [Usage & rate-limit tracking](/docs/agents/usage-tracking) — AI provider limits (Claude/Codex), not GitHub API
-- [Troubleshooting & FAQ](/docs/troubleshooting) — general Ceruden issues
+- [Hosted reviews, issues & Actions](/docs/review/github), PR and Checks features that depend on GitHub
+- [Settings reference](/docs/settings), Integrations and Git panes
+- [Usage & rate-limit tracking](/docs/agents/usage-tracking), AI provider limits (Claude/Codex), not GitHub API
+- [Troubleshooting & FAQ](/docs/troubleshooting), general Ceruden issues

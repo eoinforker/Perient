@@ -117,7 +117,7 @@ export function createTabsDropActions(
               ...group,
               activeTabId:
                 group.activeTabId === tabId
-                  ? // Why: same MRU-aware fallback as moveUnifiedTabToGroup — the drag keeps the user on their previously-active tab.
+                  ? // Why: same MRU-aware fallback as moveUnifiedTabToGroup · the drag keeps the user on their previously-active tab.
                     pickNextActiveTab(
                       dedupedSourceGroupOrder,
                       sourceGroup.recentTabIds,

@@ -3,7 +3,7 @@ title: Codex in Ceruden
 description: Run OpenAI Codex in Ceruden with isolated multi-account hot-swapping, per-tab servers, nested Task subagents, rate-limit tracking, and Windows WSL support.
 ---
 
-Codex is OpenAI's agentic CLI. Ceruden's Codex integration is one of the deepest in the app — usage, hot-swap, and restart all preserve account identity.
+Codex is OpenAI's agentic CLI. Ceruden's Codex integration is one of the deepest in the app, usage, hot-swap, and restart all preserve account identity.
 
 ## Setup
 
@@ -55,7 +55,7 @@ When Codex spawns Task subagents, Ceruden can show them as child rows under the 
 
 ## Hand off to another agent
 
-From an agent terminal's header or context menu, choose **Hand off to agent**. Ceruden starts a fresh agent session (same or different CLI) and injects a bounded handoff prompt from the prior transcript or captured context. The original session is left alone — this is not `codex resume`.
+From an agent terminal's header or context menu, choose **Hand off to agent**. Ceruden starts a fresh agent session (same or different CLI) and injects a bounded handoff prompt from the prior transcript or captured context. The original session is left alone. This is not `codex resume`.
 
 ## Restart chip
 
@@ -69,4 +69,4 @@ Ceruden fetches Codex usage for the active account with your existing Codex logi
 
 Windows Codex runs on the same real `~/.codex` home as macOS and Linux. The first time a Codex terminal appears after you update, Ceruden shows a one-time notice: Codex may ask again to trust folders or approve commands, and any MCP servers you added only inside Ceruden need to be added again. Codex terminals that were already open keep running on Ceruden's previous home until you reopen them.
 
-On Windows, Ceruden can run Codex either from your host install or from a WSL distro. Add a WSL-hosted Codex account from the account switcher — Ceruden creates an isolated account home inside the distro (under `~/.local/share/ceruden/codex-accounts/<id>/home`), maps it back to the host as a `\\wsl.localhost\<distro>\...` path for auth reads, and routes launches, hot-swap, and rate-limit fetches through the selected distro. If Codex isn't installed in the target distro, the **Add account** dialog fails with an actionable message telling you which distro is missing the binary.
+On Windows, Ceruden can run Codex either from your host install or from a WSL distro. Add a WSL-hosted Codex account from the account switcher, Ceruden creates an isolated account home inside the distro (under `~/.local/share/ceruden/codex-accounts/<id>/home`), maps it back to the host as a `\\wsl.localhost\<distro>\...` path for auth reads, and routes launches, hot-swap, and rate-limit fetches through the selected distro. If Codex isn't installed in the target distro, the **Add account** dialog fails with an actionable message telling you which distro is missing the binary.

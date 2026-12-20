@@ -12,7 +12,7 @@
 <h2 align="center">Design on your real app. Run your army of agents.</h2>
 
 <p align="center">
-  <strong>Ceruden</strong> (mascot: <strong>Cerufox</strong>) is an open-source, design-engineer-first agentic development environment. Inspect live pixels, explore directions on a zero-folder canvas, steer parallel multi-model agent swarms, review artifacts with region pins, and approve work from your phone over zero-knowledge E2EE—with zero telemetry.
+  <strong>Ceruden</strong> (mascot: <strong>Cerufox</strong>) is an open-source, design-engineer-first agentic development environment. Inspect live pixels, explore directions on a zero-folder canvas, steer parallel multi-model agent swarms, review artifacts with region pins, and approve work from your phone over zero-knowledge E2EE, with zero telemetry.
 </p>
 
 <h3 align="center">
@@ -95,7 +95,7 @@ Turn terminal-first power into a crisp visual HUD without sacrificing native spe
 
 ### 05 · Split Atelier &amp; 6 Switchable Atmospheres
 
-Switch atmospheres on the fly from the 4-dot status bar: warm **Daylight**, walnut-glass **Hazel**, hybrid **Split Atelier** (dark frame + bright paper sheet), **North**, **Wisteria**, **Paper**, and **Moss**—all calibrated to WCAG AAA Cerulean contrast (`#0F4F78` light / `#7CD0FF` dark) with matching terminal ANSI palettes.
+Switch atmospheres on the fly from the 4-dot status bar: warm **Daylight**, walnut-glass **Hazel**, hybrid **Split Atelier** (dark frame + bright paper sheet), **North**, **Wisteria**, **Paper**, and **Moss**, all calibrated to WCAG AAA Cerulean contrast (`#0F4F78` light / `#7CD0FF` dark) with matching terminal ANSI palettes.
 
 </td>
 <td width="56%">
@@ -143,7 +143,7 @@ Every autonomous bot and bot folder gets crisp identity without clutter: **20 tr
 
 ## Supported Agents
 
-Works with **any CLI or ACP coding agent**—if it runs in a terminal, it runs in Ceruden with Chat UI and raw terminal parity.
+Works with **any CLI or ACP coding agent**, if it runs in a terminal, it runs in Ceruden with Chat UI and raw terminal parity.
 
 <p>
   <a href="https://omp.sh"><kbd><img src="https://omp.sh/favicon.svg" alt="oh-my-pi logo" width="16" valign="middle" /> oh-my-pi</kbd></a> &nbsp;
@@ -171,7 +171,7 @@ Works with **any CLI or ACP coding agent**—if it runs in a terminal, it runs i
 
 ## Install
 
-### Desktop — macOS, Windows, Linux
+### Desktop, macOS, Windows, Linux
 
 - **Homebrew (macOS):**
   ```bash

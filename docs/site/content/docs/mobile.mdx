@@ -5,11 +5,11 @@ description: Pair the Ceruden iOS or Android mobile app with your desktop or Rem
 
 import { Callout, ImagePlaceholder } from '@/components/docs/prose'
 
-The Ceruden mobile companion is an iOS/Android app that pairs with your desktop Ceruden (or Remote Ceruden Server) and lets you monitor and control running agents — agent status, chat transcripts, recent terminal scrollback, terminal input, files, source control, and agent accounts. Pairing establishes persistent access to the selected host; the paired desktop remains the source of truth.
+The Ceruden mobile companion is an iOS/Android app that pairs with your desktop Ceruden (or Remote Ceruden Server) and lets you monitor and control running agents, agent status, chat transcripts, recent terminal scrollback, terminal input, files, source control, and agent accounts. Pairing establishes persistent access to the selected host; the paired desktop remains the source of truth.
 
 <ImagePlaceholder
   src="/docs/videos/ceruden-mobile.mp4"
-  caption="Ceruden Mobile — agent status, scrollback, and quick replies from your phone."
+  caption="Ceruden Mobile: agent status, scrollback, and quick replies from your phone."
 />
 
 <Callout title="Beta">
@@ -24,15 +24,15 @@ If you have the legacy Android app, install the new `dev.ceruden.app` separately
 ## What you can do from mobile
 
 - Use the **Agents** tab to see agents across connected desktops, mark them read, or clear them from the list. Activity status comes from each desktop.
-- See every worktree, its agent, and its current status (working / done / waiting on input). Mobile lists worktrees from every host you're connected to (local desktops and remote Ceruden servers) in a single view, so switching between them doesn't need a device change. A workspace on an SSH host shows that host's health on its row badge — the same wording the desktop uses — so a machine that dropped is visible at a glance.
+- See every worktree, its agent, and its current status (working / done / waiting on input). Mobile lists worktrees from every host you're connected to (local desktops and remote Ceruden servers) in a single view, so switching between them doesn't need a device change. A workspace on an SSH host shows that host's health on its row badge. The same wording the desktop uses. So a machine that dropped is visible at a glance.
 - See desktop project groups in the workspace list.
-- Browse the workspace's full file tree from mobile — including deeply nested paths — so you can jump into any file without waiting for the desktop. Video and music files play in previews on the phone.
+- Browse the workspace's full file tree from mobile, including deeply nested paths. So you can jump into any file without waiting for the desktop. Video and music files play in previews on the phone.
 - Open supported agent sessions in **Chat UI** (a chat-style transcript) or the raw terminal. Set the device default under Settings → Chat UI, or long-press a session tab to switch that tab only.
 - Hydrate recent terminal scrollback so you can read what an agent did or asked. After a terminal stream ends, the view accepts a fresh snapshot instead of staying stale. Markdown in chat-style views can render **Mermaid** diagrams when the message includes them, and native chat shows the same inline visuals and subagent rows as the desktop.
-- Select, copy, and paste text from the mobile terminal view — long-press to select, share-sheet to paste back into a reply.
+- Select, copy, and paste text from the mobile terminal view, long-press to select, share-sheet to paste back into a reply.
 - Use the terminal accessory row for keys that are awkward on a phone keyboard, including `Tab`, `Shift+Tab`, and Shift, Ctrl, and Alt latches. You can enable the Smart rail for agent actions, or switch to **Live** when each typed character should go straight to the active terminal.
 - Send a short reply (`continue`, `yes`, free-text) when an agent is waiting on input, attach a photo or file, or tap the microphone to dictate a response. In **Live** mode, dictated text is inserted into the active terminal without pressing Return for you. In Chat UI, attached images show as thumbnails on your message and can be sent with or without text.
-- Run **Quick Commands** in a workspace — saved terminal commands or agent prompts that sync with the desktop list.
+- Run **Quick Commands** in a workspace, saved terminal commands or agent prompts that sync with the desktop list.
 - Open the session sidebar to switch tabs, close finished tabs, or reach Source Control and Files; long-press a session tab for bulk close actions (**Close Other Tabs**, **Close Tabs to the Left**, **Close Tabs to the Right**). Unsaved markdown tabs and pinned tabs are skipped.
 - Open a browser session in **Web** or **Mobile** view when you need to check a responsive page from your phone. A browser tab you open on the phone keeps loading while the desktop is minimized or in its screen saver.
 - Open Source Control for a worktree or folder workspace to review changed files, stage or unstage, and commit from your phone.
@@ -58,12 +58,12 @@ On supported paired computers, open **New workspace** and choose **Add project�
 
 1. On desktop, open Ceruden's pairing flow from the account / status menu. Ceruden shows a pairing code. Treat it as a secret and share it only with the device you want to authorize.
 1. On mobile, open the Ceruden companion app and choose **Pair**, then paste the code. (You can also follow a deep link from the desktop directly into the mobile pairing screen.)
-1. Prefer **Ceruden Relay** for pairing when it is available — sign-in is required for Relay only. The local network address picker is optional on Relay (expand it when you want a LAN fast path); LAN pairing still needs an address.
+1. Prefer **Ceruden Relay** for pairing when it is available. Sign-in is required for Relay only. The local network address picker is optional on Relay (expand it when you want a LAN fast path); LAN pairing still needs an address.
 1. The pairing exchange establishes a device token for that phone; keep desktop reachable on the path you chose. With updated clients and desktop, the code stops working once the paired device saves its own sign-in; existing paired devices are unaffected.
 
 To pair a phone with a **Remote Ceruden Server** from desktop Settings, select the server in the Settings host picker, open **Settings → Mobile**, and choose how the phone reaches that server. **Relay** works over cellular or any Wi‑Fi but requires the server to be signed in to Ceruden; **Local only** requires the phone to share the server's network or Tailscale path. Generate the QR code there, then use **Pair** on the phone. The same screen lists paired phones and lets you revoke one.
 
-Closing the desktop app drops a direct/LAN session until you reopen it. Relay-backed pairing follows the desktop Relay connection — reopen desktop if the host goes offline.
+Closing the desktop app drops a direct/LAN session until you reopen it. Relay-backed pairing follows the desktop Relay connection, reopen desktop if the host goes offline.
 
 After pairing, the phone names the host from the desktop's machine name and shows its operating system. You can change the machine name in desktop [Settings → Remote Ceruden Servers](/docs/settings); the phone picks up the change when it reconnects.
 
@@ -84,13 +84,13 @@ The paired desktop can deliver mobile web UI and JavaScript independently of a m
 
 ## Chat UI
 
-For supported agents, mobile can open the session in **Chat UI** instead of the raw terminal — the same idea as desktop's [Chat UI](/docs/agents/native-chat): a readable transcript, composer, permissions/questions, and image attachments.
+For supported agents, mobile can open the session in **Chat UI** instead of the raw terminal. The same idea as desktop's [Chat UI](/docs/agents/native-chat): a readable transcript, composer, permissions/questions, and image attachments.
 
-- **Device default** — on first launch, mobile asks how sessions should open on this phone. Change it later under **Settings → Chat UI → Open sessions in Chat UI**. The default is terminal until you choose Chat UI.
-- **Per-session** — long-press a session tab and choose **Switch to chat view** or **Switch to terminal view**. That override sticks for that tab without changing the device default.
-- **Composer** — type a reply, `@` mention workspace files or folders, use agent-aware `/` slash commands from the shared catalog (Claude vs Codex sets, with descriptions), attach a photo, or dictate. Attached images appear as removable thumbnails and ride along on send (including image-only sends and multi-image attachments).
-- **Model and session options** — the composer shows a pill row for the current model and session options. Tap it to pick a model or option (including direct Codex model selection and provider-aware **Fast mode** when the active model supports it) without dropping into the raw terminal.
-- **Desktop still owns the agent** — Chat UI is a view over the paired desktop session, not a separate cloud agent.
+- **Device default**, on first launch, mobile asks how sessions should open on this phone. Change it later under **Settings → Chat UI → Open sessions in Chat UI**. The default is terminal until you choose Chat UI.
+- **Per-session**, long-press a session tab and choose **Switch to chat view** or **Switch to terminal view**. That override sticks for that tab without changing the device default.
+- **Composer**, type a reply, `@` mention workspace files or folders, use agent-aware `/` slash commands from the shared catalog (Claude vs Codex sets, with descriptions), attach a photo, or dictate. Attached images appear as removable thumbnails and ride along on send (including image-only sends and multi-image attachments).
+- **Model and session options**. The composer shows a pill row for the current model and session options. Tap it to pick a model or option (including direct Codex model selection and provider-aware **Fast mode** when the active model supports it) without dropping into the raw terminal.
+- **Desktop still owns the agent**, Chat UI is a view over the paired desktop session, not a separate cloud agent.
 
 With a matching mobile build, you can edit an agent's automations, manage its connectors, share it by link, or import an agent from another app. You can also read its soul, edit its memory, manage its skills and who can ask, and hand a history session to another agent. See [Bots quickstart](/docs/bots) and [Agent session history](/docs/agents/session-history).
 
@@ -104,8 +104,8 @@ Phone dictation can run on the device on Android and on iPhone with iOS 26 or la
 
 Quick Commands use the same saved list as desktop and sync both ways.
 
-- **Terminal Command** — paste or run a shell command in a new tab (optionally without pressing Enter so you can edit first).
-- **Agent Prompt** — open a chosen agent with a saved prompt body.
+- **Terminal Command**, paste or run a shell command in a new tab (optionally without pressing Enter so you can edit first).
+- **Agent Prompt**. Open a chosen agent with a saved prompt body.
 - Copy a command body to the clipboard from the row's copy control (disabled when the body is empty).
 - Scope commands globally or to the current project. Add, edit, and delete from the sheet; the desktop host enforces the shared list cap.
 
@@ -133,8 +133,8 @@ To create a folder workspace over a folder-backed project group, choose the grou
 
 On the hosts list, tap the host card's **⋯** button (or long-press the card) and choose **Edit host**.
 
-- **Name** — display name on this phone only. This overrides the desktop's machine name; clear it to use the desktop name again.
-- **Address** — IP, `host:port`, or `ws://` / `wss://`. Missing port keeps the current port (or defaults to `6768`). Address edits only change where this phone connects; they do **not** re-pair. Use this when the same desktop is reachable at a different path (for example home LAN vs Tailscale).
+- **Name**, display name on this phone only. This overrides the desktop's machine name; clear it to use the desktop name again.
+- **Address**, IP, `host:port`, or `ws://` / `wss://`. Missing port keeps the current port (or defaults to `6768`). Address edits only change where this phone connects; they do **not** re-pair. Use this when the same desktop is reachable at a different path (for example home LAN vs Tailscale).
 
 Saving an address change reconnects to the new endpoint. Pairing token stays the same.
 
@@ -166,9 +166,9 @@ In mobile **Settings**, choose **Light**, **Dark**, or **System** under Appearan
 
 The mobile terminal has a dedicated **Terminal settings** screen (Settings → Terminal):
 
-- **Text size** — a 50%–200% baseline zoom the WebView applies on top of fit-to-width. Pinch-to-zoom in the terminal snaps to the same presets and persists. The setting is per-device and doesn't change the desktop terminal.
-- **Predictive local echo** — choose Off, Auto, or Always and a predicted text style for the phone terminal. Auto predicts typing on high-latency connections; see [Predictive typing](/docs/terminal#predictive-typing-on-remote-terminals).
-- **Autocomplete & autocorrect** — off by default so the OS never rewrites commands, flags, or paths in the command bar. Turn it on for phone-style typing; the live keyboard-capture input still streams raw keystrokes either way.
+- **Text size**, a 50%–200% baseline zoom the WebView applies on top of fit-to-width. Pinch-to-zoom in the terminal snaps to the same presets and persists. The setting is per-device and doesn't change the desktop terminal.
+- **Predictive local echo**. Choose Off, Auto, or Always and a predicted text style for the phone terminal. Auto predicts typing on high-latency connections; see [Predictive typing](/docs/terminal#predictive-typing-on-remote-terminals).
+- **Autocomplete & autocorrect**, off by default so the OS never rewrites commands, flags, or paths in the command bar. Turn it on for phone-style typing; the live keyboard-capture input still streams raw keystrokes either way.
 
 The keyboard covers the page the way it does on a native screen, and the page reports its height so the composer and active field stay visible while you type.
 
@@ -191,13 +191,13 @@ For a direct LAN or Tailscale connection, allow the paired desktop's listening p
 
 ### Common issues
 
-- **Stuck spinner on a worktree** — the phone tracks a heartbeat from the desktop agent process. If the desktop says idle but the phone shows working, force-refresh the worktree row to sync state.
-- **Pairing fails** — Relay requires desktop sign-in; local-only pairing requires a reachable LAN or Tailscale endpoint. Generate a fresh code if an offer has expired, and check the connection mode and host address.
-- **Authentication failed / pairing invalid** — the desktop no longer accepts this device token (for example after desktop cleared paired devices). Try **Retry** on the banner first (transient rejections can recover without re-pairing). If it keeps failing, use **Re-pair** from desktop, or **Remove** the host and pair again.
-- **Update Ceruden Mobile / Update Ceruden on your computer** — the phone and desktop speak a versioned mobile protocol. If either side is too old, mobile blocks that host and points you at the App Store (iOS), [GitHub Releases](https://github.com/eoinforker/ceruden/releases) (Android APK or desktop), then back to hosts. After updating, refresh the connection; if the message stays, remove the host and pair again.
-- **A chat tab says Update mobile** — the session was started in desktop Chat UI, and this phone's app is too old to show it (the tab opens to an empty pane). Update the mobile app, then reconnect to the host so it sees the new app. If the app is already up to date and the tab still says Update mobile after reconnecting, report it with your mobile app version and desktop Ceruden version.
-- **Quick Commands unavailable** — update the paired desktop so it advertises the quick-commands capability.
-- **Can't reach desktop** — phone and desktop must share a network path (LAN, Tailscale, or the pairing path you used). Closing the desktop app drops the connection; reopen desktop and the phone reconnects automatically.
+- **Stuck spinner on a worktree**. The phone tracks a heartbeat from the desktop agent process. If the desktop says idle but the phone shows working, force-refresh the worktree row to sync state.
+- **Pairing fails**, Relay requires desktop sign-in; local-only pairing requires a reachable LAN or Tailscale endpoint. Generate a fresh code if an offer has expired, and check the connection mode and host address.
+- **Authentication failed / pairing invalid**. The desktop no longer accepts this device token (for example after desktop cleared paired devices). Try **Retry** on the banner first (transient rejections can recover without re-pairing). If it keeps failing, use **Re-pair** from desktop, or **Remove** the host and pair again.
+- **Update Ceruden Mobile / Update Ceruden on your computer**. The phone and desktop speak a versioned mobile protocol. If either side is too old, mobile blocks that host and points you at the App Store (iOS), [GitHub Releases](https://github.com/eoinforker/ceruden/releases) (Android APK or desktop), then back to hosts. After updating, refresh the connection; if the message stays, remove the host and pair again.
+- **A chat tab says Update mobile**. The session was started in desktop Chat UI, and this phone's app is too old to show it (the tab opens to an empty pane). Update the mobile app, then reconnect to the host so it sees the new app. If the app is already up to date and the tab still says Update mobile after reconnecting, report it with your mobile app version and desktop Ceruden version.
+- **Quick Commands unavailable**. Update the paired desktop so it advertises the quick-commands capability.
+- **Can't reach desktop**, phone and desktop must share a network path (LAN, Tailscale, or the pairing path you used). Closing the desktop app drops the connection; reopen desktop and the phone reconnects automatically.
 
 <Callout title="Next steps">
   Pair mobile notifications with [desktop notifications](/docs/notifications) so agent-finished

@@ -14,10 +14,10 @@ export function describeClientHostedBrowserRowHost(
 ): string {
   if (row.hostAbsent) {
     return row.hostDeviceName
-      ? t('browser.clientHosted.hostRowOfflineNamed', 'Offline — was hosted on {{device}}', {
+      ? t('browser.clientHosted.hostRowOfflineNamed', 'Offline: was hosted on {{device}}', {
           device: row.hostDeviceName
         })
-      : t('browser.clientHosted.hostRowOffline', 'Offline — the device hosting it quit')
+      : t('browser.clientHosted.hostRowOffline', 'Offline: the device hosting it quit')
   }
   return row.hostDeviceName
     ? t('browser.clientHosted.hostRowNamed', 'Hosted on {{device}}', {

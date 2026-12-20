@@ -36,7 +36,7 @@ export function getCodexSystemDefaultSubtitle(
     return withWsl(
       t(
         'auto.components.settings.AccountsPane.codexSystemDefaultCustomProvider',
-        'Custom provider — no usage tracked.'
+        'Custom provider: no usage tracked.'
       )
     )
   }

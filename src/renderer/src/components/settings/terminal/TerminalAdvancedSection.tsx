@@ -255,7 +255,7 @@ export function TerminalAdvancedSection({
                 <p className="text-xs text-status-warning-text">
                   {t(
                     'settings.terminal.wordSeparators.noSpaceHint',
-                    'No space included — double-click will select across spaces.'
+                    'No space included: double-click will select across spaces.'
                   )}
                 </p>
               ) : null}

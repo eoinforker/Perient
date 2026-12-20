@@ -194,7 +194,7 @@ function skillInstallMachineOptions(
       label: environment.name,
       disabled: unsupported,
       detail: unsupported
-        ? t('auto.components.skills.SkillInstallTargetFields.0785d0a503', '— update required')
+        ? t('auto.components.skills.SkillInstallTargetFields.0785d0a503', '- update required')
         : undefined
     }
   })

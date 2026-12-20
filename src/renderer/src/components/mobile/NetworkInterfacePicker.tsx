@@ -113,7 +113,7 @@ export function NetworkInterfacePicker({
         ),
         description: t(
           'auto.components.mobile.CustomNetworkAddressDialog.description',
-          'Advertise an address your phone can reach — for example a Tailscale hostname, IP address, or reverse-proxy URL.'
+          'Advertise an address your phone can reach, for example a Tailscale hostname, IP address, or reverse-proxy URL.'
         ),
         inputLabel: t('auto.components.mobile.CustomNetworkAddressDialog.label', 'Address'),
         placeholder: t(

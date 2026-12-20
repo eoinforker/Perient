@@ -35,7 +35,7 @@ export function BrowserUseExamples(): React.JSX.Element {
       <div className="flex items-center gap-2">
         <Sparkles className="size-3.5 text-muted-foreground" />
         <p className="text-sm font-medium">
-          {t('auto.components.settings.BrowserUseExamples.2a180694f7', 'Try it — example prompts')}
+          {t('auto.components.settings.BrowserUseExamples.2a180694f7', 'Try it: example prompts')}
         </p>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">

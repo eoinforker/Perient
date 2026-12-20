@@ -117,9 +117,9 @@
       }
     },
     "terminal": {
-      "optionLayoutAlt": "ABC 或 U.S. — Option 键发送 Alt/Esc 序列",
+      "optionLayoutAlt": "ABC 或 U.S., Option 键发送 Alt/Esc 序列",
       "optionLayoutCompose": "此布局使用 Option 键输入 @、€、[、] 等字符",
-      "optionLayoutUnknown": "未知布局 — Option 键输入字符（安全的默认设置）",
+      "optionLayoutUnknown": "未知布局, Option 键输入字符（安全的默认设置）",
       "optionShortcutHint": "选择“双侧”使用快捷键，选择“关闭”输入符号，或选择“左侧”或“右侧”让两个键分工。",
       "windows": {
         "administratorDialogScope": "这会更改整个应用的权限，SSH 和 WSL 保留各自的权限",
@@ -747,7 +747,7 @@
       },
       "errors": {
         "authMethodsFailed": "所有已配置的身份验证方法均失败",
-        "badPassphrase": "无法解析私钥：OpenSSH 密钥完整性检查失败——口令不正确？",
+        "badPassphrase": "无法解析私钥：OpenSSH 密钥完整性检查失败, , 口令不正确？",
         "connectionRefused": "连接被拒绝",
         "connectionTimedOut": "连接超时",
         "handshakeLost": "握手完成前连接已断开",
@@ -2299,7 +2299,7 @@
           "downloadDesc": "正在为你的电脑获取原生 Bun AOT 辅助程序二进制文件。你可以随时取消并继续使用标准运行时。"
         },
         "verifying": "正在验证校验和…",
-        "stalled": "下载停滞——已 {{seconds}} 秒未收到数据。",
+        "stalled": "下载停滞, , 已 {{seconds}} 秒未收到数据。",
         "failed": "下载失败。",
         "downloading": "正在下载…",
         "stalledHint": "下载已停止推进。你可以重试，或立即取消并继续使用标准运行时。",
@@ -2405,7 +2405,7 @@
     "moveWorkspaceToNewWindow": "将工作区移至新窗口",
     "moveTabToNewWindow": "将标签页移至新窗口",
     "moveBackToMainWindow": "移回主窗口",
-    "windowTitleFormat": "{{title}} — Ceruden"
+    "windowTitleFormat": "{{title}} - Ceruden"
   },
   "tray": {
     "openCeruden": "打开 Ceruden",
@@ -2442,7 +2442,7 @@
       "noHosts": "没有匹配的主机",
       "noProjects": "没有匹配的项目",
       "selectAllMatching": "全选匹配项 ({{value0}})",
-      "selectedCollapsed": "{{value0}} 已选 — 可通过芯片或清除移除",
+      "selectedCollapsed": "{{value0}} 已选, 可通过芯片或清除移除",
       "clearHosts": "清除主机",
       "clearProjects": "清除项目",
       "back": "返回",
@@ -2457,7 +2457,7 @@
       "createHint": "从 Linear 议题创建工作树",
       "loadingHint": "正在加载 Linear 议题..."
     },
-    "renderCapOverflow": "还有 {{value0}} 项 — 滚动或继续输入以缩小范围",
+    "renderCapOverflow": "还有 {{value0}} 项, 滚动或继续输入以缩小范围",
     "seeMore": "查看更多",
     "taskUrl": {
       "loadingHint": "正在加载 {{value0}}...",
@@ -3206,7 +3206,7 @@
             "attachPrSummary": "创建拉取或合并请求时，将其关联到 Linear 议题",
             "attachPrPrompt": "使用 {{value0}} 将此拉取或合并请求附加到关联的 Linear 议题",
             "triageFollowupsSummary": "设置负责人、优先级或预估工时，并创建带父级关联的后续议题",
-            "triageFollowupsPrompt": "使用 {{value0}} 对关联的 Linear 议题进行分类处理 — 设置优先级和预估工时 — 并为延后清理创建带父级关联的后续议题"
+            "triageFollowupsPrompt": "使用 {{value0}} 对关联的 Linear 议题进行分类处理, 设置优先级和预估工时, 并为延后清理创建带父级关联的后续议题"
           }
         },
         "issue": {
@@ -3450,7 +3450,7 @@
           "claudeWaitingCredentialRotate": "Claude 用量刷新正在等待实时 Claude 终端轮换凭据",
           "cliExitedBeforeStatus": "CLI 在状态可用前退出",
           "cliExitedBeforeUsage": "CLI 在 /usage 渲染前退出",
-          "codexCliCannotRun": "已找到 Codex CLI 但无法运行 — Node.js 可能不在 PATH 中",
+          "codexCliCannotRun": "已找到 Codex CLI 但无法运行, Node.js 可能不在 PATH 中",
           "codexCliNotFound": "未找到 Codex CLI",
           "codexHomeUnavailable": "Codex 主目录不可用",
           "codexNotSignedIn": "Codex 未登录",
@@ -3475,8 +3475,8 @@
           "grokBillingConfigMissing": "Grok 账单响应未包含配置",
           "grokBillingUsageMissing": "Grok 账单响应未包含额度用量",
           "grokBuild2UsageUnsupported": "使用 Grok Build 2.0 登录时暂时无法查看 Grok 用量",
-          "grokNotSignedIn": "未登录 Grok — 请运行 grok login",
-          "grokSignInExpired": "Grok 登录已过期 — 请在运行 Ceruden 的电脑上运行 grok，如有提示请完成登录，无需发送聊天消息",
+          "grokNotSignedIn": "未登录 Grok, 请运行 grok login",
+          "grokSignInExpired": "Grok 登录已过期: 请在运行 Ceruden 的电脑上运行 grok，如有提示请完成登录，无需发送聊天消息",
           "grokUsageFailedHttp": "Grok 用量请求失败 (HTTP {{status}})",
           "grokUsageRequestFailed": "Grok 用量请求失败",
           "grokUsageUnauthorizedHttp": "Grok 用量请求未授权 (HTTP {{status}})",
@@ -3485,13 +3485,13 @@
           "kimiCredentialsUnreadable": "无法读取 Kimi 凭据",
           "kimiNotSignedIn": "未登录 Kimi Code",
           "kimiQuotaWindowsMissing": "Kimi 用量响应未包含配额窗口",
-          "kimiSessionExpiredLocal": "Kimi 会话已过期 — 请在运行 Ceruden 的电脑上运行 kimi，然后再次查询用量",
-          "kimiSessionExpiredWsl": "Kimi 会话已过期 — 请在 WSL（{{distro}}）中运行 kimi，然后再次查询用量",
-          "kimiSessionExpiredWslDefault": "Kimi 会话已过期 — 请在默认 WSL 发行版中运行 kimi，然后再次查询用量",
+          "kimiSessionExpiredLocal": "Kimi 会话已过期: 请在运行 Ceruden 的电脑上运行 kimi，然后再次查询用量",
+          "kimiSessionExpiredWsl": "Kimi 会话已过期: 请在 WSL（{{distro}}）中运行 kimi，然后再次查询用量",
+          "kimiSessionExpiredWslDefault": "Kimi 会话已过期: 请在默认 WSL 发行版中运行 kimi，然后再次查询用量",
           "kimiUsageFailedHttp": "Kimi 用量请求失败 (HTTP {{status}})",
           "kimiUsageRequestFailed": "Kimi 用量请求失败",
           "kimiUsageUnauthorizedHttp": "Kimi 用量请求未授权 (HTTP {{status}})",
-          "minimaxAuthCookieMissing": "未找到 MiniMax 认证 Cookie — 请粘贴包含 _token 的 Cookie 请求头",
+          "minimaxAuthCookieMissing": "未找到 MiniMax 认证 Cookie, 请粘贴包含 _token 的 Cookie 请求头",
           "minimaxCookieDecryptFailed": "无法解密 MiniMax 会话 Cookie",
           "minimaxCookieNotConfigured": "未配置 MiniMax 会话 Cookie",
           "minimaxInvalidUsageResponse": "MiniMax 用量响应无效",
@@ -3501,13 +3501,13 @@
           "minimaxUnknownUsageError": "未知 MiniMax 用量错误",
           "minimaxUsageFetchFailed": "MiniMax 用量获取失败 ({{status}})",
           "noCredentials": "无凭据",
-          "noSubscriptionApiKeyBilling": "无订阅套餐 — 按 API 密钥计费",
+          "noSubscriptionApiKeyBilling": "无订阅套餐, 按 API 密钥计费",
           "opencodeInvalidWorkspaceId": "工作区 ID 格式无效",
-          "opencodeNoAuthCookie": "未找到认证 Cookie — 请从 opencode.ai DevTools 粘贴完整 Cookie 请求头",
-          "opencodeNoWorkspaceId": "未找到工作区 ID — 请在设置中填写工作区 ID 覆盖",
+          "opencodeNoAuthCookie": "未找到认证 Cookie, 请从 opencode.ai DevTools 粘贴完整 Cookie 请求头",
+          "opencodeNoWorkspaceId": "未找到工作区 ID, 请在设置中填写工作区 ID 覆盖",
           "opencodeNoWorkspaceIdShort": "未找到工作区 ID",
           "ptyTimeout": "PTY 超时",
-          "ptyUsageTimeout": "PTY 超时 — /usage 面板未渲染",
+          "ptyUsageTimeout": "PTY 超时: /usage 面板未渲染",
           "quotaFetchFailed": "配额获取失败 ({{status}})",
           "rpcFailed": "RPC 失败",
           "rpcProcessExited": "RPC 进程意外退出",
@@ -3523,8 +3523,8 @@
           "wslCodexHomeUnavailable": "WSL Codex 主目录不可用({{distro}})",
           "wslKimiHomeUnavailable": "WSL Kimi 主目录不可用({{distro}})",
           "codexTemporarilyRateLimited": "Codex 用量查询暂时受到速率限制。",
-          "copilotNoLocalSignIn": "此计算机上未找到 GitHub Copilot CLI 登录信息——请在终端中运行 `copilot login`。",
-          "copilotNoWslSignIn": "在 WSL（{{distro}}）中未找到 GitHub Copilot CLI 登录信息——请在其中运行 `copilot login`。",
+          "copilotNoLocalSignIn": "此计算机上未找到 GitHub Copilot CLI 登录信息, , 请在终端中运行 `copilot login`。",
+          "copilotNoWslSignIn": "在 WSL（{{distro}}）中未找到 GitHub Copilot CLI 登录信息, , 请在其中运行 `copilot login`。",
           "copilotUnexpectedUsageResponse": "GitHub Copilot 用量 API 返回了意外响应。",
           "copilotCreditsNotReadYet": "已找到 Copilot CLI 登录信息，但暂时无法读取 AI 额度。请运行任意 Copilot CLI 命令，或使用 `gh auth login` 登录同一账户。",
           "grokRefreshCancelled": "已取消刷新 Grok 用量。",
@@ -4972,7 +4972,7 @@
         "5b309b19f3": "更新未安装",
         "092f09fc14": "安装程序的发布者与 Ceruden 不匹配，因此我们停止了更新，请勿安装此下载，请从官方版本获取正确的版本",
         "c9ff9b9ec2": "查看官方版本",
-        "a05992a26b": "签名检查无法运行——通常是因为防病毒软件阻止了它，请重试下载，或从我们的官方版本获取安装程序",
+        "a05992a26b": "签名检查无法运行, , 通常是因为防病毒软件阻止了它，请重试下载，或从我们的官方版本获取安装程序",
         "5194358929": "隐藏详情",
         "8bc9e17d8f": "显示详情",
         "8cf17b10af": "本地构建错误",
@@ -4980,7 +4980,7 @@
         "b1e390250d": "无法完成本地构建切换",
         "d29740d175": "无法使用所选的构建",
         "37d45c9ec1": "选择其他构建",
-        "7f1a4c9e02": "Ceruden 由系统包管理器安装，请通过该包管理器更新——Ceruden 无法自行安装此版本",
+        "7f1a4c9e02": "Ceruden 由系统包管理器安装，请通过该包管理器更新: , Ceruden 无法自行安装此版本",
         "compatibilityModeFailed": "无法启用兼容模式。{{message}}",
         "moreSinceLastUpdate": "自上次更新以来另有 +{{count}} 个版本",
         "downloadingPercent": "下载中... {{percent}}%",
@@ -5170,7 +5170,7 @@
             "23b87ba9f7": "在 GitHub 中打开",
             "4d2a77a119": "提交功能请求",
             "55de4fb57a": "{{value0}}，{{value1}} 在 {{value2}} 提交功能请求",
-            "2edf5e7e77": "{{value0}} — Ceruden 尚不支持 {{value1}} 项目视图，在 {{value2}} 提交功能请求",
+            "2edf5e7e77": "{{value0}}, Ceruden 尚不支持 {{value1}} 项目视图，在 {{value2}} 提交功能请求",
             "7245c3d7ac": "清除搜索",
             "c5bc7ec007": "视图筛选条件：{{value0}}",
             "840c268665": "添加仓库",
@@ -5240,7 +5240,7 @@
             "e077c79083": "无日期"
           },
           "ProjectRoadmapBar": {
-            "cd68ccc17a": "{{value0}} — {{value1}}",
+            "cd68ccc17a": "{{value0}}, {{value1}}",
             "7d1220d979": "受限事项"
           },
           "ProjectPickerPanels": {
@@ -5595,7 +5595,7 @@
               "e4e5fed3b3": "切换追加 Enter",
               "c936c2d6d2": "立即提交，而不仅仅是插入文本",
               "5fa607d807": "追加输入",
-              "767e4be3e3": "附加回车 — 立即运行"
+              "767e4be3e3": "附加回车, 立即运行"
             },
             "TerminalQuickCommandDialog": {
               "925b8e0f6e": "高级",
@@ -5611,7 +5611,7 @@
               "f9b184fc16": "编辑快捷命令",
               "command_label": "命令",
               "agent_toolbar_hint": "支持 /goal、技能、路径",
-              "agent_footer_hint": "多行提示没问题 — 保持专注即可",
+              "agent_footer_hint": "多行提示没问题, 保持专注即可",
               "resize_hint": "拖动角落调整大小",
               "length_over_limit": "内容过长，无法保存",
               "length_count": "{{value0}} / {{value1}} 个字符",
@@ -5707,7 +5707,7 @@
             "42b283ecfc": "主机无法验证已保存的会话，因此 Ceruden 无法安全地重新连接此终端，Ceruden 未更改已保存的会话，点击“重试”立即尝试重新连接，如果仍无法连接，请打开新终端",
             "e16012e31e": "拥有该会话的终端守护程序已退出，因此该会话及其回滚无法恢复，打开新终端以继续",
             "sessionUnavailable": "Ceruden 无法重新连接到此窗格在主机上的终端会话，打开新终端以继续",
-            "sourceRestoring": "正在重新连接此终端——正在恢复其输出，会话仍在运行",
+            "sourceRestoring": "正在重新连接此终端, , 正在恢复其输出，会话仍在运行",
             "ptyAllocationLimit": "系统无法再分配 pty 设备，请在 Ceruden 或其他程序中关闭一些不用的终端，然后重试",
             "terminalProcessLimit": "系统无法再启动终端进程，请关闭不用的终端或退出不用的进程，然后重试",
             "hostTerminalCap": "主机上运行的终端数量已达到 Ceruden 允许的上限，请关闭一个不再需要的终端，然后重试",
@@ -5739,7 +5739,7 @@
             "missing": {
               "tui": {
                 "title": "此 ZCode 版本没有终端 UI",
-                "description": "Ceruden 的钩子已正确安装——但 PATH 中的 zcode 就是无法打开会话，ZCode 桌面应用打包了智能体运行时，却没有附带其终端 UI，请安装一个自带 TUI 的 zcode，然后在 Ceruden 之外运行 zcode 加以确认"
+                "description": "Ceruden 的钩子已正确安装: , 但 PATH 中的 zcode 就是无法打开会话，ZCode 桌面应用打包了智能体运行时，却没有附带其终端 UI，请安装一个自带 TUI 的 zcode，然后在 Ceruden 之外运行 zcode 加以确认"
               }
             }
           },
@@ -5864,7 +5864,7 @@
             "connectFailed": "SSH 连接失败",
             "title": "需要 SSH 连接",
             "removedTitle": "SSH 主机已移除",
-            "removedBody": "此工作区的 SSH 主机已被移除，无法再连接，请移除工作区以清理 — 远程文件不会受影响",
+            "removedBody": "此工作区的 SSH 主机已被移除，无法再连接，请移除工作区以清理, 远程文件不会受影响",
             "removeWorkspaceButton": "移除工作区"
           },
           "TerminalRemoteRuntimeReconnectBanner": {
@@ -5949,7 +5949,7 @@
             "liveCapDetail": "此主机上已有足够多的智能体在运行，你的会话已保存",
             "pressureDetail": "主机负载过高，你的会话已保存",
             "deadlineDetail": "主机正忙于恢复其他终端，你的会话已保存",
-            "title": "休眠中 — 点击恢复",
+            "title": "休眠中, 点击恢复",
             "resume": "恢复",
             "resumeAutomaticRestores": "继续自动恢复"
           },
@@ -6284,11 +6284,11 @@
             "c174bbbfed": "正在扫描工作区端口...",
             "2b84c4d11f": "{{value0}} 个工作区 · {{value1}} 个外部",
             "portsAria_other": "端口，{{count}} 个工作区端口",
-            "portsTooltipWithExternal_other": "端口 — {{count}} 个工作区端口 · {{externalCount}} 个外部端口",
-            "portsTooltip_other": "端口 — {{count}} 个工作区端口",
+            "portsTooltipWithExternal_other": "端口, {{count}} 个工作区端口 · {{externalCount}} 个外部端口",
+            "portsTooltip_other": "端口, {{count}} 个工作区端口",
             "portsAria_one": "端口，{{count}} 个工作区端口",
-            "portsTooltipWithExternal_one": "端口 — {{count}} 个工作区端口 · {{externalCount}} 个外部端口",
-            "portsTooltip_one": "端口 — {{count}} 个工作区端口"
+            "portsTooltipWithExternal_one": "端口, {{count}} 个工作区端口 · {{externalCount}} 个外部端口",
+            "portsTooltip_one": "端口, {{count}} 个工作区端口"
           },
           "ResourceUsageStatusSegment": {
             "946d9f94d0": "取消",
@@ -6476,7 +6476,7 @@
             "remoteAccounts": "账户"
           },
           "UpdateStatusSegment": {
-            "2201df6987": "更新失败 — 点击查看详情",
+            "2201df6987": "更新失败, 点击查看详情",
             "8533c12c3c": "更新失败",
             "248ee5d8ef": "Ceruden v{{value0}} 正在下载... {{value1}}%",
             "57a29c3b0e": "更新准备就绪",
@@ -6594,7 +6594,7 @@
             "94038ad2fa": "会话",
             "2c35eca8d4": "无法获取使用情况",
             "1292d4f2ee": "不可用",
-            "a9a318b7a3": "刷新失败——显示缓存数据",
+            "a9a318b7a3": "刷新失败, , 显示缓存数据",
             "7ad719c4bf": "受限",
             "e740f92596": "刷新失败",
             "8418ec448d": "{{value0}} 用量无法刷新，智能体会话可能仍处于登录状态",
@@ -6654,8 +6654,8 @@
             "remoteOwnerSignInSavedHere": "其登录信息仅保存在此电脑上",
             "claudeNoUsageFromHost": "{{server}} 无用量数据",
             "claudeUnknownOnHost": "无法从 {{server}} 获取 Claude 用量，可能未在那里登录，或使用的是 API 密钥计费",
-            "remoteOwnerUnreachable": "用量不可用——无法连接 {{server}}",
-            "remoteOwnerNoUsage": "用量不可用——{{server}} 不报告用量，请更新该主机上的 Ceruden",
+            "remoteOwnerUnreachable": "用量不可用, , 无法连接 {{server}}",
+            "remoteOwnerNoUsage": "用量不可用, , {{server}} 不报告用量，请更新该主机上的 Ceruden",
             "justNow": "刚刚",
             "minutesAgo": "{{minutes}} 分钟前",
             "hoursAgo": "{{hours}} 小时前",
@@ -6760,7 +6760,7 @@
             "runningLabel": "正在更新技能",
             "runningOne": "正在更新 {{value0}}…",
             "successLabel": "技能已更新",
-            "attentionTooltip": "已跳过部分技能更新 — 点击查看详情",
+            "attentionTooltip": "已跳过部分技能更新, 点击查看详情",
             "runningSkills_other": "正在更新 {{count}} 个技能…",
             "runningSkills_one": "正在更新 {{count}} 个技能…"
           },
@@ -7316,7 +7316,7 @@
         },
         "sourceStatus": {
           "missing": "未找到文件夹",
-          "remoteRepo": "远程仓库 — 未扫描",
+          "remoteRepo": "远程仓库, 未扫描",
           "unavailable": "未扫描"
         },
         "sources": {
@@ -7431,20 +7431,20 @@
         },
         "SkillDelete": {
           "dismissResults": "关闭",
-          "reasonBundled": "Ceruden 内置技能 — 删除后会恢复",
-          "reasonPlugin": "由插件安装 — 请改为移除插件",
-          "reasonUnowned": "此技能位于 Ceruden 技能文件夹之外 — 请在其存储位置删除",
+          "reasonBundled": "Ceruden 内置技能: 删除后会恢复",
+          "reasonPlugin": "由插件安装, 请改为移除插件",
+          "reasonUnowned": "此技能位于 Ceruden 技能文件夹之外, 请在其存储位置删除",
           "reasonMissing": "此技能已不在磁盘上",
-          "reasonStale": "此技能在列表加载后发生了变化 — 请刷新后重试",
+          "reasonStale": "此技能在列表加载后发生了变化, 请刷新后重试",
           "placementSummaryParts": "将在 {{roots}} 中删除 {{parts}}",
           "placementJoin": " 和 ",
           "retainedSource": "技能本体仍保留在 {{path}}",
           "blockedLine": "{{count}} × {{reason}}",
           "resultLine": "{{count}} × {{label}}",
           "statusSkipped": "已跳过",
-          "statusBusy": "忙碌 — 另一项技能操作正在进行",
-          "statusPartial": "部分移除 — 某些文件仍以隐藏名称保留在磁盘上",
-          "statusFailed": "失败 — 未进行任何更改",
+          "statusBusy": "忙碌, 另一项技能操作正在进行",
+          "statusPartial": "部分移除, 某些文件仍以隐藏名称保留在磁盘上",
+          "statusFailed": "失败, 未进行任何更改",
           "statusDeleted": "已删除",
           "confirmHost": "位于 {{host}}",
           "confirmPermanent": "此操作无法撤销",
@@ -7526,7 +7526,7 @@
           "a4dfd33095": "单个工作区",
           "c779621aa0": "全局技能",
           "63cc9e31fe": "目标位置",
-          "0785d0a503": "— 需要更新",
+          "0785d0a503": "- 需要更新",
           "8562dd1e6e": "此计算机",
           "b8a0b706ad": "计算机"
         },
@@ -7585,7 +7585,7 @@
           "manageLinks": "管理链接",
           "noExecutableContent": "无脚本或可执行文件",
           "newVersionDescriptionPlain": "向现有链接添加新版本",
-          "accessSummaryPlain": "非公开链接——任何拥有链接的人都可以安装",
+          "accessSummaryPlain": "非公开链接, , 任何拥有链接的人都可以安装",
           "script_other": "{{count}} 个脚本",
           "executable_other": "{{count}} 个可执行文件",
           "script_one": "{{count}} 个脚本",
@@ -7617,7 +7617,7 @@
           "agentNotInstalled": "未安装",
           "agentsNone": "未选择智能体",
           "agentsSelected": "将为以下智能体安装：{{value0}}",
-          "linkHint": "打开链接不会安装任何内容——你会先进行检查",
+          "linkHint": "打开链接不会安装任何内容, , 你会先进行检查",
           "rowNeedsDecision": "需要决定",
           "rowInstalled": "已安装",
           "rowUpdate": "更新",
@@ -7965,10 +7965,10 @@
         "CerudenYamlTrustDialog": {
           "f3e2b868fb": "运行钩子",
           "43b7bec4cd": "别跑",
-          "setupChangedTitle": "{{repo}} 的设置脚本已更改 — 运行新版本？",
-          "archiveChangedTitle": "{{repo}} 的归档脚本已更改 — 运行新版本？",
-          "issueCommandChangedTitle": "{{repo}} 的议题命令已更改 — 运行新版本？",
-          "vmRecipeChangedTitle": "{{repo}} 的 VM 配方已更改 — 运行新版本？",
+          "setupChangedTitle": "{{repo}} 的设置脚本已更改, 运行新版本？",
+          "archiveChangedTitle": "{{repo}} 的归档脚本已更改, 运行新版本？",
+          "issueCommandChangedTitle": "{{repo}} 的议题命令已更改, 运行新版本？",
+          "vmRecipeChangedTitle": "{{repo}} 的 VM 配方已更改, 运行新版本？",
           "setupRunTitle": "运行 {{repo}} 的设置脚本？",
           "archiveRunTitle": "运行 {{repo}} 的归档脚本？",
           "issueCommandRunTitle": "运行 {{repo}} 的议题命令？",
@@ -7995,9 +7995,9 @@
           "newVmRecipe": "新的 VM 配方",
           "vmRecipe": "VM 配方",
           "thisRepository": "此仓库",
-          "initializeChangedTitle": "{{repo}} 的初始化脚本已更改——是否运行新版本？",
-          "refreshChangedTitle": "{{repo}} 的刷新脚本已更改——是否运行新版本？",
-          "commandsChangedTitle": "{{repo}} 的项目命令已更改——是否运行新版本？",
+          "initializeChangedTitle": "{{repo}} 的初始化脚本已更改, , 是否运行新版本？",
+          "refreshChangedTitle": "{{repo}} 的刷新脚本已更改, , 是否运行新版本？",
+          "commandsChangedTitle": "{{repo}} 的项目命令已更改, , 是否运行新版本？",
           "initializeRunTitle": "是否运行来自 {{repo}} 的初始化脚本？",
           "refreshRunTitle": "是否运行来自 {{repo}} 的刷新脚本？",
           "commandsRunTitle": "是否运行来自 {{repo}} 的项目命令？",
@@ -8065,7 +8065,7 @@
           "4dc5b5065b": "移除",
           "d36883e046": "取消",
           "b79b39d865": "删除项目",
-          "removeDescriptionSsh": "此操作仅将 {{name}} 从 Ceruden 中移除，文件仍保留在 {{host}} 上 — 重新添加该 SSH 主机即可恢复",
+          "removeDescriptionSsh": "此操作仅将 {{name}} 从 Ceruden 中移除，文件仍保留在 {{host}} 上, 重新添加该 SSH 主机即可恢复",
           "removeDescriptionLocal": "此操作仅将 {{name}} 从 Ceruden 中移除，文件仍保留在你的磁盘上",
           "removeDescriptionVmRecipe": "这将从 Ceruden 中移除 {{name}}，其 VM 配方决定是否永久删除环境及其文件",
           "linkedWorkspaceWarning_other": "此项目中的 {{count}} 个工作区也将从 Ceruden 中移除",
@@ -9054,19 +9054,19 @@
           "bdb753c78d": "没有匹配的工作区",
           "c0cd6bdf6c": "搜索工作区",
           "3b7ea51793": "清除搜索",
-          "7f1c2e94a5": "搜索文本过长 — 看板未被筛选",
+          "7f1c2e94a5": "搜索文本过长, 看板未被筛选",
           "9a4d0f6b21": "过长",
           "workspacesMatch_other": "{{count}} 个工作区中有 {{matchCount}} 个匹配",
           "workspacesMatch_one": "{{count}} 个工作区中有 {{matchCount}} 个匹配"
         },
         "WorktreeCardSshHostControl": {
           "connectFailed": "SSH 连接失败",
-          "removedTooltip": "SSH 主机已移除 — 无法重新连接",
+          "removedTooltip": "SSH 主机已移除: 无法重新连接",
           "removedName": "SSH 主机 {{value0}} 已移除",
           "connectedTooltip": "SSH 主机上的项目",
           "connectedName": "SSH 主机 {{value0}} 上的项目",
           "connectingName": "正在连接到 SSH 主机 {{value0}}",
-          "authFailedName": "重新连接 SSH 主机 {{value0}} — 身份验证失败",
+          "authFailedName": "重新连接 SSH 主机 {{value0}}, 身份验证失败",
           "retryName": "重试连接到 SSH 主机 {{value0}}",
           "connectName": "连接到 SSH 主机 {{value0}}",
           "authFailedTooltip": "{{value0}} · 身份验证失败",
@@ -9465,11 +9465,11 @@
           "accountScopeRemoteServerUnnamed": "远程服务器",
           "remoteEmptyClaudeAccounts": "{{value0}} 使用其默认 Claude 登录。请在该服务器上添加账户。",
           "remoteEmptyCodexAccounts": "{{value0}} 使用其默认 Codex 登录。请在该服务器上添加账户。",
-          "codexSystemDefaultCustomProvider": "自定义提供商 — 不跟踪使用情况",
+          "codexSystemDefaultCustomProvider": "自定义提供商, 不跟踪使用情况",
           "codexSystemDefaultNeedsSignIn": "未找到 {{value0}} 的 Codex 登录信息",
           "codexConfigSyncMissingSource": "由于缺少 {{value0}}，Codex 仍在使用上次同步的设置，请恢复该文件以恢复同步",
           "codexConfigSyncBlankSource": "由于 {{value0}} 为空，Codex 仍在使用上次同步的设置，同步文件夹完成下载前出现这种情况是正常的",
-          "codexConfigSyncManagedHomeUnavailable": "Ceruden 暂时无法读取此账户的 Codex 文件，因此设置可能尚未同步，这通常会自行恢复——防病毒软件或备份工具可能只是短暂锁定了这些文件",
+          "codexConfigSyncManagedHomeUnavailable": "Ceruden 暂时无法读取此账户的 Codex 文件，因此设置可能尚未同步，这通常会自行恢复, , 防病毒软件或备份工具可能只是短暂锁定了这些文件",
           "codexConfigSyncUnreadableSource": "由于无法读取 {{value0}}，Codex 仍在使用上次同步的设置，请检查该文件的权限",
           "7c5d8a4e1b": "MiniMax API 密钥未保存",
           "4d2c7b9e83": "MiniMax API 密钥已保存",
@@ -10067,7 +10067,7 @@
           "f96688b6bc": "取消",
           "b7ddae600c": "完成",
           "b58d4c9051": "不支持的按键",
-          "674b5ccd6b": "无需导入新设置 — 你当前设置已经匹配",
+          "674b5ccd6b": "无需导入新设置, 你当前设置已经匹配",
           "a4c5dec640": "要更新的设置",
           "4466f4cdaa": "导入完成",
           "023a52c1f7": "正在加载预览...",
@@ -10180,7 +10180,7 @@
           "a795a9552a": "会话",
           "7c4889a724": "停止会话或重启守护进程，以恢复卡住的终端。",
           "8dbd96b463": "无法终止会话",
-          "0735b7a586": "无法终止会话——它可能已经消失了",
+          "0735b7a586": "无法终止会话, , 它可能已经消失了",
           "bfba05dccd": "终止会话",
           "c535cbdd09": "无法加载会话",
           "0e07cc838b": "管理会话"
@@ -10540,7 +10540,7 @@
           "cc1286e263": "网站图标",
           "03ca1a4e9b": "example.com",
           "381b4844fd": "上传PNG",
-          "7da623abcc": "默认使用 — GitHub 始终提供一个，即使所有者尚未设置自定义图像",
+          "7da623abcc": "默认使用, GitHub 始终提供一个，即使所有者尚未设置自定义图像",
           "c490787d24": "表情符号",
           "b2d7fd2116": "图标",
           "2d8bd302fa": "头像",
@@ -11146,7 +11146,7 @@
           "ce3aadf0b2": "{{value0}} Option键发送Alt/Esc，另一个组成特殊字符",
           "b62373091a": "两个 Option 键都发送 Alt/Esc 序列",
           "d8998bb328": "Option 键为你的键盘布局组合特殊字符",
-          "d21c493808": "自动 — 已检测：{{value0}}",
+          "d21c493808": "自动, 已检测：{{value0}}",
           "2561d3fc1b": "使用 Option 键触发 Alt/Esc 快捷键或输入特殊字符。",
           "96be03b8eb": "PowerShell 7+",
           "d26174e1dd": "Windows PowerShell",
@@ -11310,7 +11310,7 @@
           "cf37ff69f6": "根据",
           "8abdab9f7c": "立即重启",
           "907131d741": "正在重新启动...",
-          "605a35d600": "终端渲染器尚未应用此项 — xterm.js 没有粗体颜色槽位，已保存的值会被保留",
+          "605a35d600": "终端渲染器尚未应用此项, xterm.js 没有粗体颜色槽位，已保存的值会被保留",
           "color_overrides_dark_description": "覆盖深色终端主题的各个颜色",
           "color_overrides_light_description": "覆盖浅色终端主题的各个颜色",
           "reset_dark_color_overrides": "重置深色主题颜色覆盖",
@@ -13836,7 +13836,7 @@
           "e6dadc1e2b": "每月用量",
           "75e396bf42": "Grok 统一计费账户的月度已用额度",
           "b36fa2c908": "已登录，Ceruden 读取存储在磁盘上的 Grok CLI 会话",
-          "f08c41de73": "会话已过期 — 在运行 Ceruden 的计算机上运行 grok 并等待其启动，如果提示，请完成登录，然后点击刷新使用量，无需发送聊天消息",
+          "f08c41de73": "会话已过期, 在运行 Ceruden 的计算机上运行 grok 并等待其启动，如果提示，请完成登录，然后点击刷新使用量，无需发送聊天消息",
           "0bb18642b7": "用量",
           "a8f4139350": "Grok 未返回此账户的用量百分比"
         },
@@ -14022,7 +14022,7 @@
           "source": "来源",
           "sourceLabel": "来源",
           "commit": "固定提交",
-          "localCommit": "本地文件夹 — 无提交",
+          "localCommit": "本地文件夹, 无提交",
           "indexCommit": "索引提交"
         },
         "PluginDevelopmentSection": {
@@ -14618,7 +14618,7 @@
         },
         "CursorAccountsSection": {
           "dashboardLink": "Cursor 仪表盘",
-          "expired": "登录已过期 — 请在运行 Ceruden 的电脑上执行 cursor-agent login，然后点击“刷新用量”",
+          "expired": "登录已过期, 请在运行 Ceruden 的电脑上执行 cursor-agent login，然后点击“刷新用量”",
           "loading": "加载中…",
           "noAllowance": "Cursor 报告此账号没有可用额度",
           "planTotal": "套餐",
@@ -14635,7 +14635,7 @@
             "keychain": "macOS 钥匙串（cursor-agent）",
             "keyring": "Linux 密钥环（cursor-agent）"
           },
-          "staleUsage": "上次已知用量 — 最近一次刷新失败：{{reason}}",
+          "staleUsage": "上次已知用量, 最近一次刷新失败：{{reason}}",
           "subtitle": "Ceruden 从本地 Cursor 登录读取套餐用量，不会更改登录信息。",
           "title": "Cursor",
           "usageDescription": "Cursor 按两个随账单周期重置的额度池计费，用完后按需计费",
@@ -14666,7 +14666,7 @@
             "weekly": "每周",
             "mcp": "MCP 月度"
           },
-          "resetIn": " — {{value0}}后重置",
+          "resetIn": " - {{value0}}后重置",
           "keySaved": "GLM Coding Plan API 密钥已保存",
           "keySaveFailed": "GLM Coding Plan 凭据更新失败",
           "title": "GLM Coding Plan",
@@ -14711,7 +14711,7 @@
           "machinesDescription": "选择哪些机器可以在此发送通知。每个配对服务器也包含经由它进行的工作。"
         },
         "UnsealedCredentialNotice": {
-          "body": "{{credential}} 未加密存储 — 该系统没有 Ceruden 可以使用的操作系统密钥环，任何可以读取你的磁盘或其备份的人都可以读取该凭据，安装并解锁 gnome-keyring 或 kwallet，然后再次保存以密封它"
+          "body": "{{credential}} 未加密存储, 该系统没有 Ceruden 可以使用的操作系统密钥环，任何可以读取你的磁盘或其备份的人都可以读取该凭据，安装并解锁 gnome-keyring 或 kwallet，然后再次保存以密封它"
         },
         "sshManagedHostRemove": {
           "descriptionServerHost": "Ceruden 正在 {{label}} 上运行，请在“远程 Ceruden 服务器”中打开 {{label}} 的 ⋯ 菜单，选择“停止…”从该主机移除 Ceruden，若主机已不存在则选择“忘记…”，之后即可移除此 SSH 主机",
@@ -15739,7 +15739,7 @@
           "usageDescription": "状态栏显示你剩余的 AI 额度。Chat 和 Completions 会显示在用量详情中",
           "aicRemaining": "剩余 AI 额度",
           "resets": "{{when}} 重置",
-          "staleUsage": "上次已知用量 — 最近一次刷新失败：{{reason}}",
+          "staleUsage": "上次已知用量, 最近一次刷新失败：{{reason}}",
           "usageLabel": "用量",
           "noAllowance": "Copilot 报告此账户没有 AI 额度",
           "title": "GitHub Copilot",
@@ -16777,7 +16777,7 @@
                   "titlePrAlreadyMerged": "PR 已合并",
                   "titleCheckOutBranchToSync": "同步提交前请先检出分支",
                   "titlePublishBranchFirst": "请先发布分支再同步提交",
-                  "titleUseForcePush": "使用提交并强制推送 — 远程只有本地提交的旧副本",
+                  "titleUseForcePush": "使用提交并强制推送, 远程只有本地提交的旧副本",
                   "titleCommitThenPullPush": "先提交，再拉取并推送",
                   "rebaseFromBase": "从基准分支变基",
                   "rebaseChooseRemoteBase": "选择要从中变基的远程基准分支",
@@ -16815,15 +16815,15 @@
                   "titleCheckOutBranchToForcePush": "请先检出分支再强制推送提交",
                   "titleCheckOutBranchToPull": "请先检出分支再拉取提交",
                   "titlePublishBranchFirstToPull": "请先发布分支再拉取提交",
-                  "titleNothingNewToPull": "没有新内容可拉取——远程只有本地提交的旧副本",
+                  "titleNothingNewToPull": "没有新内容可拉取, , 远程只有本地提交的旧副本",
                   "titleNothingToPull": "没有要拉取的内容",
                   "fastForward": "快进",
                   "titleCheckOutBranchToFastForward": "请先检出分支再快进",
                   "titlePublishBranchFirstToFastForward": "请先发布分支再快进",
-                  "titleNothingNewToFastForward": "没有新内容可快进——远程只有本地提交的旧副本",
+                  "titleNothingNewToFastForward": "没有新内容可快进, , 远程只有本地提交的旧副本",
                   "titleNothingToFastForward": "没有可快进的内容",
                   "titleTryFastForwardPull": "尝试快进拉取；git 可能会拒绝本地提交",
-                  "titleUseForcePushToSync": "请使用强制推送——远程只有本地提交的旧副本",
+                  "titleUseForcePushToSync": "请使用强制推送, , 远程只有本地提交的旧副本",
                   "titleBranchUpToDate": "分支已是最新状态",
                   "publishPrStatus": "PR 状态",
                   "publishLinkedReview": "已关联的评审",
@@ -16905,7 +16905,7 @@
                   "a6457b46a7": "提交前解决冲突",
                   "484f45c439": "{{value0}} 正在进行中...",
                   "6f7a8b9c0d": "远程操作进行中…",
-                  "7f8a9b0c1d": "远程操作进行中——请等它完成后重试",
+                  "7f8a9b0c1d": "远程操作进行中, , 请等它完成后重试",
                   "74fc171e99": "正在强制推送…",
                   "16aee3a5c1": "正在提交…",
                   "e61b0d7a3c": "请先检出分支再发布提交",
@@ -16935,13 +16935,13 @@
                       "daa8e8e59b": "新增 {{value0}} 行，删除 {{value1}} 行",
                       "8a9b97b666": "新增 {{value0}} 行",
                       "52c366d88d": "删除 {{value0}} 行",
-                      "4c1f70ba92": "{{value0}} — 测试代码：新增 {{value1}} 行，删除 {{value2}} 行",
+                      "4c1f70ba92": "{{value0}}, 测试代码：新增 {{value1}} 行，删除 {{value2}} 行",
                       "6b2d0f14a7": "测试",
                       "9e4a3c5081": "非测试",
                       "3d7e9b1042": "非生成",
                       "a1b2c3d4e5": "代码构成",
                       "b2c3d4e5f6": "代码行数",
-                      "7f3e1a9c24": "{{value0}} — 生成代码：新增 {{value1}} 行，删除 {{value2}} 行",
+                      "7f3e1a9c24": "{{value0}}, 生成代码：新增 {{value1}} 行，删除 {{value2}} 行",
                       "c8d5b21e07": "源码",
                       "7a04c6f8b3": "已生成"
                     }
@@ -17250,7 +17250,7 @@
             "viewLog": "查看日志"
           },
           "aiVaultSessionLogOpen": {
-            "workspaceGone": "无法打开日志 — 工作区已不可用",
+            "workspaceGone": "无法打开日志, 工作区已不可用",
             "alreadyEditable": "日志已处于编辑状态"
           },
           "github": {
@@ -17795,7 +17795,7 @@
           "noRelayCode": "没有可用的配对码",
           "noPairingCode": "没有可用的配对码",
           "qrSignInRequired": "登录以创建 Relay 配对码",
-          "qrRenderFailed": "无法渲染二维码 — 请复制下方代码",
+          "qrRenderFailed": "无法渲染二维码, 请复制下方代码",
           "qrGeneratePrompt": "生成配对码以继续",
           "pairingCodeReady": "配对码已就绪",
           "pairThisMac": "配对此 Mac",
@@ -17916,7 +17916,7 @@
           "blocked-title": "Windows 可能正在阻止 Ceruden Mobile",
           "blocked-description": "现有的入站阻止规则可能会覆盖配对例外，修复将移除此 Ceruden 应用的冲突 TCP 规则，然后在专用网络上允许端口 {{port}}",
           "repair": "修复防火墙访问权限",
-          "relay-note": "配对仍可通过 Ceruden Relay 进行 — 允许后只是额外获得更快的本地连接"
+          "relay-note": "配对仍可通过 Ceruden Relay 进行, 允许后只是额外获得更快的本地连接"
         },
         "MobileRelayMintFailureNotice": {
           "retryingTitle": "正在重试 Ceruden Relay…",
@@ -18079,7 +18079,7 @@
             "7da6eed7bf": "localhost:3000",
             "0a2bd01c02": "新浏览器选项卡",
             "04096318ab": "终端 1",
-            "eb88125c6f": "✓ 已验证 — 免费试用仍然有效",
+            "eb88125c6f": "✓ 已验证, 免费试用仍然有效",
             "051c97d15a": ".pp-card[data-card=\"starter\"] .pp-cta",
             "4fa59ca545": "✓ 更新",
             "73bbb46073": "/定价",
@@ -18107,7 +18107,7 @@
             "1fb29ad710": "标题",
             "4426aab46f": "新图块落地后更新文档索引",
             "95f0c3a46f": "在新机器上对安装流程进行冒烟测试",
-            "22ae7b4d9d": "给团队的一句简短说明——在发布前汇总剩余工作",
+            "22ae7b4d9d": "给团队的一句简短说明, , 在发布前汇总剩余工作",
             "5a55c00a81": "推出计划",
             "218503f9f3": "自动保存",
             "cda56c5915": "笔记/launch-plan.md"
@@ -18416,7 +18416,7 @@
             "loadedNotes": "已从 Ceruden 加载 {{count}} 条审查批注",
             "note0Body": "如果 schema 假定新列已存在，回填必须在提交前运行。",
             "note0Summary": "提交前按 schema → 回填顺序执行",
-            "note1Body": "静默跳过了部分行——请记录跳过数量或在结果中展示。",
+            "note1Body": "静默跳过了部分行, , 请记录跳过数量或在结果中展示。",
             "note1Summary": "在结果中记录跳过的行",
             "prBody": "在回填前等待 schema 完成以保证提交顺序。重跑时跳过无等级的行。",
             "prTitle": "迁移期间按顺序执行 schema 和回填步骤"
@@ -18695,7 +18695,7 @@
           "9640d1d3db": "预览此差异的修改版本，切换到源模式以检查更改",
           "78541e254e": "二进制文件已更改",
           "c88c73a0d3": "加载差异...",
-          "b9de81ba52": "二进制文件——无法显示",
+          "b9de81ba52": "二进制文件, , 无法显示",
           "b2735221f5": "加载中...",
           "8608ce4cb1": "Markdown 预览不适用于二进制文件",
           "37a0e81fa6": "正在加载预览...",
@@ -19261,7 +19261,7 @@
           "90cc31e4d7": "左侧为磁盘版本，右侧为你的未保存编辑",
           "8fe30ab254": "正在从磁盘读取文件...",
           "e2b1cd0393": "无法从磁盘读取文件：{{value0}}",
-          "b6cf20d514": "磁盘上的文件是二进制文件 — 无法进行文本比较",
+          "b6cf20d514": "磁盘上的文件是二进制文件, 无法进行文本比较",
           "3fa2b8d417": "从磁盘重新加载",
           "a95d02c644": "保留我的编辑",
           "2c8f1e07b9": "正在加载比较..."
@@ -19916,7 +19916,7 @@
             "devToolsDockBottom": "停靠到底部",
             "devToolsUndock": "在单独窗口中打开",
             "devToolsClose": "关闭 DevTools",
-            "e852e20cea": "已复制 — 按 S 进行屏幕截图，或选择另一个元素",
+            "e852e20cea": "已复制, 按 S 进行屏幕截图，或选择另一个元素",
             "074f0ed10b": "{{value0}} 条注释已准备好，请选择另一个元素或复制所有反馈",
             "a2164a6e5a": "{{value0}} 条注释已准备好，请选择另一个元素或复制所有反馈"
           },
@@ -20378,13 +20378,13 @@
         "AutomationSetupDecisionField": {
           "5a7863909c": "为每个新工作区运行设置",
           "18f000ad4e": "高级",
-          "874b72195b": "当此自动化创建工作区时，使用与手动创建工作树相同的方式准备——运行项目的设置并打开其终端标签页"
+          "874b72195b": "当此自动化创建工作区时，使用与手动创建工作树相同的方式准备, , 运行项目的设置并打开其终端标签页"
         },
         "AutomationsPageSkeleton": {
           "55527b7bcf": "正在加载自动化"
         },
         "AutomationListSearchField": {
-          "tooLong": "搜索文本过长 — 列表未筛选",
+          "tooLong": "搜索文本过长, 列表未筛选",
           "label": "搜索自动化",
           "placeholder": "搜索...",
           "tooLongShort": "过长",
@@ -20583,7 +20583,7 @@
         },
         "usage": {
           "tokensAndCost_other": "{{tokens}} token · {{cost}}",
-          "costUnavailable": "—",
+          "costUnavailable": "",
           "spent": "已花费 {{spend}}",
           "tokens_other": "{{tokens}} token",
           "tokensAndCost_one": "{{tokens}} 个 Token · {{cost}}",
@@ -21054,7 +21054,7 @@
         "markup": {
           "cancel": "取消",
           "clear": "全部清除",
-          "copiedToast": "已复制标注 — 粘贴到你的智能体({{value0}})",
+          "copiedToast": "已复制标注, 粘贴到你的智能体({{value0}})",
           "copy": "复制标注",
           "drawButton": "在截图上绘制",
           "drawHint": "在页面上绘制，然后复制标记并粘贴到你的智能体",
@@ -21281,8 +21281,8 @@
         "activitySubagentCount_one": "{{count}} 个子智能体正在运行"
       },
       "linear-issue-attribute-filter-coverage-notice": {
-        "statusPartialTeamCoverage": "正在筛选 {{value1}} 个团队状态中的 {{value0}} 个——其余团队的议题不会包含在内",
-        "labelsPartialTeamCoverage": "正在筛选 {{value1}} 个团队标签中的 {{value0}} 个——其余团队的议题不会包含在内",
+        "statusPartialTeamCoverage": "正在筛选 {{value1}} 个团队状态中的 {{value0}} 个, , 其余团队的议题不会包含在内",
+        "labelsPartialTeamCoverage": "正在筛选 {{value1}} 个团队标签中的 {{value0}} 个, , 其余团队的议题不会包含在内",
         "statusAtIdLimit": "筛选已达到此处可承载的上限：{{value0}} 个团队状态，超出上限后选择的行将被排除",
         "labelsAtIdLimit": "筛选已达到此处可承载的上限：{{value0}} 个团队标签，超出上限后选择的行将被排除"
       },
@@ -21440,7 +21440,7 @@
       },
       "plainSshTerminal": {
         "open": "纯 SSH 终端",
-        "unmanaged": "普通 SSH — 非托管。这不是 Ceruden 工作区：此处的智能体和标签页不会被跟踪，且此终端不会恢复。关闭它会结束 SSH 会话",
+        "unmanaged": "普通 SSH, 非托管。这不是 Ceruden 工作区：此处的智能体和标签页不会被跟踪，且此终端不会恢复。关闭它会结束 SSH 会话",
         "ended": "ssh 已以代码 {{code}} 退出。阅读完毕后请关闭此窗口",
         "title": "普通 SSH · {{host}}",
         "minimize": "最小化",
@@ -21522,12 +21522,12 @@
       },
       "cmdJ": {
         "quickActionUnavailable": {
-          "workspaceLoading": "无法运行“{{action}}” — 工作区仍在加载中",
-          "noActiveWorkspace": "无法运行“{{action}}” — 没有活动的工作区",
-          "workspaceDisconnected": "无法运行“{{action}}” — 工作区已断开连接",
-          "noTabGroup": "无法运行“{{action}}” — 没有可用的标签页组",
-          "noMovableChat": "无法运行“{{action}}” — 没有活动且可移动的聊天",
-          "clientUnsupported": "无法运行“{{action}}” — 此客户端和运行时不支持该操作"
+          "workspaceLoading": "无法运行“{{action}}”, 工作区仍在加载中",
+          "noActiveWorkspace": "无法运行“{{action}}”, 没有活动的工作区",
+          "workspaceDisconnected": "无法运行“{{action}}”, 工作区已断开连接",
+          "noTabGroup": "无法运行“{{action}}”, 没有可用的标签页组",
+          "noMovableChat": "无法运行“{{action}}”, 没有活动且可移动的聊天",
+          "clientUnsupported": "无法运行“{{action}}”, 此客户端和运行时不支持该操作"
         }
       },
       "plugins": {
@@ -22195,8 +22195,8 @@
         "imageNumber": "图片 #{{number}}",
         "imageReferenceMissing": "图片已移除",
         "imagePasteFailed": "图片粘贴失败",
-        "worktreeNotReady": "工作树未就绪 — 请稍后重试",
-        "pasteUnavailable": "无法粘贴 — 此聊天当前不接受输入",
+        "worktreeNotReady": "工作树未就绪, 请稍后重试",
+        "pasteUnavailable": "无法粘贴, 此聊天当前不接受输入",
         "model": "模型",
         "effort": "推理强度",
         "fastMode": "快速模式",
@@ -22208,7 +22208,7 @@
         "noModelsMatch": "没有符合搜索条件的模型",
         "toggleOption": "切换{{value0}}",
         "pillAccessibleName": "{{value0}} {{value1}}",
-        "sentNotConfirmed": "已发送给智能体 — 尚未确认",
+        "sentNotConfirmed": "已发送给智能体, 尚未确认",
         "setWhenSessionStarts": "请在会话开始时设置",
         "availableAfterSessionStarts": "会话开始后可用",
         "optionUpdateFailed": "无法更新选项",
@@ -22285,7 +22285,7 @@
         "sessionAttachmentsStarting": "{{agent}} 聊天仍在打开中，请等待其打开后再重新附加文件",
         "moreControls": "更多聊天控件",
         "exitPlanMode": "退出计划模式",
-        "uploadStalled": "上传停滞 — 请检查网络连接后重试",
+        "uploadStalled": "上传停滞, 请检查网络连接后重试",
         "botCount_one": "{{count}} 个 bot",
         "fileCount_one": "{{count}} 个文件",
         "mcpSkillConnecting": "正在连接… 就绪后将显示其技能。",
@@ -22611,7 +22611,7 @@
         "closedChatChanged": "由于聊天已切换，预览已关闭。请打开缩略图以获取当前图片集",
         "annotateUnavailable": "这张图片已不在屏幕上。请关闭预览后重新打开再添加标注。"
       },
-      "launchPromptNotDelivered": "未送达 — 请检查终端",
+      "launchPromptNotDelivered": "未送达, 请检查终端",
       "taskList": {
         "title": "任务",
         "completed": "已完成",
@@ -24185,7 +24185,7 @@
         "removed_one": "已移除 {{count}} 条",
         "showNotes": "显示备注（{{count}}）",
         "showNotes_one": "显示备注（{{count}}）",
-        "zoomToggleLabel": "{{current}} — {{action}}"
+        "zoomToggleLabel": "{{current}}, {{action}}"
       },
       "attachment": {
         "preview": "预览附件"
@@ -25407,8 +25407,8 @@
           "mobileSignedOutShort": "已退出登录",
           "mobileExpiredShort": "登录已过期",
           "mobileUpdateFirstShort": "请先更新 Ceruden",
-          "mobileSingleSignedOut": "未登录——手机直连需要此登录状态。",
-          "mobileSingleExpired": "登录已过期——手机直连需要此登录状态。",
+          "mobileSingleSignedOut": "未登录, , 手机直连需要此登录状态。",
+          "mobileSingleExpired": "登录已过期, , 手机直连需要此登录状态。",
           "mobileSingleUpdateFirst": "需要更新 Ceruden 才能启用手机直连。",
           "mobileSingleCantSave": "无法保存登录状态：{{reason}}"
         }
@@ -25908,8 +25908,8 @@
     "terminal": {
       "focusWorktree": "打开工作树",
       "close": "关闭",
-      "remotePreviewUnavailable": "无法预览此远程会话——请打开工作区查看终端",
-      "previewUnavailable": "暂无预览——请打开工作区查看此智能体"
+      "remotePreviewUnavailable": "无法预览此远程会话, , 请打开工作区查看终端",
+      "previewUnavailable": "暂无预览, , 请打开工作区查看此智能体"
     },
     "close": "关闭仪表板",
     "settingsTooltip": "看板设置",
@@ -26035,7 +26035,7 @@
       "certificateChallengeChanged": "证书请求已更改，请重试该页面并查看新的警告",
       "certificateChallengeUnavailable": "此证书请求已不可用，请重试该页面以重新请求",
       "certificateProceedFailed": "Ceruden 无法批准此证书请求，请重试该页面后再试，",
-      "sshRoutedHint": "此页面通过工作区的 SSH 主机浏览——该主机可能已断开连接或无法访问此网站",
+      "sshRoutedHint": "此页面通过工作区的 SSH 主机浏览, , 该主机可能已断开连接或无法访问此网站",
       "recheckSshRoute": "运行连接检查",
       "notRunningTitle": "{{host}} 上还没有运行任何服务",
       "notRunningDescription": "请启动此地址的开发服务器",
@@ -26093,8 +26093,8 @@
       "hostPaneDescription": "此页面在打开它的配对桌面上渲染",
       "hostRowClose": "关闭托管页面",
       "hostRowCloseFailed": "无法关闭此页面，托管该页面的设备可能正忙，请重试",
-      "hostRowOfflineNamed": "离线——之前托管于 {{device}}",
-      "hostRowOffline": "离线——托管此页面的设备已退出",
+      "hostRowOfflineNamed": "离线, , 之前托管于 {{device}}",
+      "hostRowOffline": "离线, , 托管此页面的设备已退出",
       "hostRowNamed": "托管于 {{device}}",
       "hostRow": "托管于其他设备",
       "teammatePaneTitle": "已在 {{name}} 的电脑上打开",
@@ -26195,13 +26195,13 @@
       "showMore": "显示更多（剩余 {{count}} 条）"
     },
     "viewport": {
-      "mobile-s": "小屏手机 — 320 × 568",
-      "mobile-m": "中屏手机 — 375 × 667",
-      "mobile-l": "大屏手机 — 425 × 812",
-      "tablet": "平板电脑 — 768 × 1024",
-      "laptop": "笔记本电脑 — 1024 × 768",
-      "laptop-l": "大屏笔记本电脑 — 1440 × 900",
-      "desktop": "桌面电脑 — 1920 × 1080"
+      "mobile-s": "小屏手机, 320 × 568",
+      "mobile-m": "中屏手机, 375 × 667",
+      "mobile-l": "大屏手机, 425 × 812",
+      "tablet": "平板电脑, 768 × 1024",
+      "laptop": "笔记本电脑, 1024 × 768",
+      "laptop-l": "大屏笔记本电脑, 1440 × 900",
+      "desktop": "桌面电脑, 1920 × 1080"
     },
     "cookieImport": {
       "errors": {
@@ -27502,22 +27502,22 @@
       },
       "hookBlocked": {
         "lint": {
-          "publish": "发布分支被阻止 — 推送时 lint 失败",
-          "sync": "同步被阻止 — 推送时 lint 失败",
-          "forcePush": "强制推送被阻止 — 推送时 lint 失败",
-          "push": "推送被阻止 — 推送时 lint 失败"
+          "publish": "发布分支被阻止, 推送时 lint 失败",
+          "sync": "同步被阻止, 推送时 lint 失败",
+          "forcePush": "强制推送被阻止, 推送时 lint 失败",
+          "push": "推送被阻止, 推送时 lint 失败"
         },
         "prePush": {
-          "publish": "发布分支被阻止 — pre-push 钩子失败",
-          "sync": "同步被阻止 — pre-push 钩子失败",
-          "forcePush": "强制推送被阻止 — pre-push 钩子失败",
-          "push": "推送被阻止 — pre-push 钩子失败"
+          "publish": "发布分支被阻止, pre-push 钩子失败",
+          "sync": "同步被阻止, pre-push 钩子失败",
+          "forcePush": "强制推送被阻止, pre-push 钩子失败",
+          "push": "推送被阻止, pre-push 钩子失败"
         },
         "detail": {
-          "publish": "发布分支被阻止 — {{detail}}",
-          "sync": "同步被阻止 — {{detail}}",
-          "forcePush": "强制推送被阻止 — {{detail}}",
-          "push": "推送被阻止 — {{detail}}"
+          "publish": "发布分支被阻止, {{detail}}",
+          "sync": "同步被阻止, {{detail}}",
+          "forcePush": "强制推送被阻止, {{detail}}",
+          "push": "推送被阻止, {{detail}}"
         }
       },
       "remoteAccessWithDetail": {
@@ -27531,15 +27531,15 @@
       "forcePushFailed": "强制推送失败。请检查连接后重试",
       "pushFailed": "推送失败。请检查连接后重试",
       "localChangesBlocked": {
-        "rebase": "变基被阻止 — 请先提交本地更改或将其存入 stash",
-        "fastForward": "快进被阻止 — 请先提交本地更改或将其存入 stash",
-        "pull": "拉取被阻止 — 请先提交本地更改或将其存入 stash"
+        "rebase": "变基被阻止, 请先提交本地更改或将其存入 stash",
+        "fastForward": "快进被阻止, 请先提交本地更改或将其存入 stash",
+        "pull": "拉取被阻止, 请先提交本地更改或将其存入 stash"
       },
       "operationFailed": "远程操作失败",
       "unconcludedMerge": {
-        "rebase": "变基被阻止 — 请先解决现有冲突",
-        "sync": "同步被阻止 — 请先解决现有合并冲突",
-        "pull": "拉取被阻止 — 请先解决现有合并冲突"
+        "rebase": "变基被阻止, 请先解决现有冲突",
+        "sync": "同步被阻止, 请先解决现有合并冲突",
+        "pull": "拉取被阻止, 请先解决现有合并冲突"
       },
       "mergeConflicts": {
         "rebase": "变基因冲突而停止。请在源代码控制中解决冲突，然后继续变基",
@@ -27547,13 +27547,13 @@
         "pull": "拉取因合并冲突而停止。请在源代码控制中解决冲突，然后提交合并"
       },
       "syncRequiresReview": "同步已停止。推送前请检查已分叉的分支。",
-      "syncRemoteMoved": "同步失败 — 同步期间远程发生了更改。请重试",
-      "forcePushRejected": "强制推送被拒绝 — 远程在上次获取后发生了更改。请先获取，再重试",
-      "pushRejected": "推送被拒绝 — 远程有更改。请先拉取，再重试",
+      "syncRemoteMoved": "同步失败, 同步期间远程发生了更改。请重试",
+      "forcePushRejected": "强制推送被拒绝, 远程在上次获取后发生了更改。请先获取，再重试",
+      "pushRejected": "推送被拒绝, 远程有更改。请先拉取，再重试",
       "untrackedFilesBlocked": {
-        "rebase": "变基被阻止 — 请先移动、移除或添加未跟踪文件",
-        "fastForward": "快进被阻止 — 请先移动、移除或添加未跟踪文件",
-        "pull": "拉取被阻止 — 请先移动、移除或添加未跟踪文件"
+        "rebase": "变基被阻止, 请先移动、移除或添加未跟踪文件",
+        "fastForward": "快进被阻止, 请先移动、移除或添加未跟踪文件",
+        "pull": "拉取被阻止, 请先移动、移除或添加未跟踪文件"
       },
       "authenticationFailed": "身份验证失败。请检查远程凭据",
       "divergedTwinsPull": "{{upstream}} 上有你这次提交的另一个版本。拉取以合并两者，或强制推送以保留你的版本。",
@@ -28602,7 +28602,7 @@
   },
   "projectBoardCard": {
     "restrictedItem": "受限事项",
-    "itemLabel": "{{number}} — {{title}}"
+    "itemLabel": "{{number}}, {{title}}"
   },
   "projectViews": {
     "empty": {
@@ -28667,7 +28667,7 @@
       "commentBodyRequired": "评论内容不能为空",
       "duplicateTargetNotAllowed": "仅在以重复关闭时才能指定重复目标",
       "duplicateTargetRequired": "需要提供重复目标的议题编号",
-      "requestInvalid": "无效请求 — {{detail}}",
+      "requestInvalid": "无效请求, {{detail}}",
       "requestFailedDetail": "GitHub 请求失败：{{detail}}",
       "requestFailed": "GitHub 请求失败",
       "unexpectedRestResponse": "意外的 REST 响应：{{detail}}",
@@ -28675,7 +28675,7 @@
       "scopeMissing": "访问 GitHub 项目需要额外的权限范围。运行 `{{command}}`",
       "rateLimitNearlyExhausted": "GitHub 速率限制即将用尽（剩余 {{remaining}}/{{limit}}）。约 {{minutes}} 分钟后重置",
       "rateLimited": "已达到 GitHub 速率限制。请几分钟后重试",
-      "network": "网络错误 — 请检查你的网络连接",
+      "network": "网络错误, 请检查你的网络连接",
       "tooLargeUnknownCount": "此视图事项过多，无法在 Ceruden 中显示。请在 GitHub 上缩小视图的筛选范围",
       "schemaDriftDetail": "无法读取此项目视图：{{detail}}",
       "tooLargeCount_other": "此视图有 {{count}} 个事项，过多而无法在 Ceruden 中显示。请在 GitHub 上缩小视图的筛选范围",
@@ -30375,10 +30375,10 @@
   "codeHost": {
     "errors": {
       "titleRequired": "标题为必填项",
-      "networkError": "网络错误 — 请检查你的网络连接",
-      "invalidUpdate": "无效的更新 — {{detail}}",
-      "invalidRequest": "无效的请求 — {{detail}}",
-      "issueNotFound": "未找到议题 — 可能已被删除",
+      "networkError": "网络错误, 请检查你的网络连接",
+      "invalidUpdate": "无效的更新, {{detail}}",
+      "invalidRequest": "无效的请求, {{detail}}",
+      "issueNotFound": "未找到议题, 可能已被删除",
       "issueUpdateFailed": "更新议题失败：{{detail}}",
       "github": {
         "repoUnresolved": "无法确定此仓库的 GitHub 所有者和仓库名称",
@@ -30395,14 +30395,14 @@
         "issuePermissionDenied": "你没有权限编辑此议题。请检查 GitHub 令牌范围",
         "issuesDisabled": "此仓库已禁用议题",
         "pullRequestPermissionDenied": "你没有权限编辑此 PR。请检查 GitHub 令牌范围",
-        "pullRequestNotFound": "未找到 PR — 可能已被删除",
+        "pullRequestNotFound": "未找到 PR, 可能已被删除",
         "pullRequestUpdateFailed": "更新 PR 失败：{{detail}}",
         "autoMergeEnableFailed": "为 PR 启用自动合并失败：{{detail}}",
         "autoMergeDisableFailed": "为 PR 禁用自动合并失败：{{detail}}",
         "mergeQueueAddFailed": "将 PR 添加到合并队列失败：{{detail}}",
         "rerunPermissionDenied": "你没有权限在此仓库中重新运行检查。请检查 GitHub 令牌范围",
-        "rerunTargetNotFound": "未找到要重新运行的 GitHub 资源 — 可能已过期或被删除",
-        "rerunRejected": "无法重新运行检查 — {{detail}}",
+        "rerunTargetNotFound": "未找到要重新运行的 GitHub 资源, 可能已过期或被删除",
+        "rerunRejected": "无法重新运行检查, {{detail}}",
         "rerunFailed": "重新运行检查失败：{{detail}}"
       },
       "gitlab": {

@@ -148,7 +148,7 @@ export function nativeChatMentionTitle(
   mentions: readonly NativeChatRoomMention[] | undefined
 ): string {
   const member = mentions?.find((mention) => nativeChatMentionValue(mention) === value)
-  return member?.detail ? `${member.name} — ${member.detail}` : (member?.name ?? value)
+  return member?.detail ? `${member.name} · ${member.detail}` : (member?.name ?? value)
 }
 
 /** The `@` menu's line when nothing matches: in a room, the query no bot matched. */

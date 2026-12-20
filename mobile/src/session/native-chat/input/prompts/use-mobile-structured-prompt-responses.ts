@@ -77,7 +77,7 @@ export function useMobileStructuredPromptResponses(args: {
         onSendError(
           translate(
             'chat.promptSend.responseUnconfirmed',
-            'Response unconfirmed — check chat before retrying'
+            'Response unconfirmed: check chat before retrying'
           )
         )
         return false
@@ -162,7 +162,7 @@ export function useMobileStructuredPromptResponses(args: {
         onSendError(
           translate(
             'chat.promptSend.answerUnconfirmed',
-            'Answer unconfirmed — check chat before retrying'
+            'Answer unconfirmed: check chat before retrying'
           )
         )
         return false

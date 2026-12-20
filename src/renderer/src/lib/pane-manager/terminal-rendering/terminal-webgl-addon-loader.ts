@@ -4,7 +4,7 @@ import { createLazyXtermAddonLoader } from './terminal-lazy-addon-loader'
 // Keep the addon off boot-critical imports; prime after React root render, then attachWebgl reads its resolved constructor synchronously.
 const loader = createLazyXtermAddonLoader<new () => WebglAddon>({
   load: () => import('@xterm/addon-webgl').then((module) => module.WebglAddon),
-  failureMessage: '[terminal] WebGL addon failed to load — using DOM renderer:'
+  failureMessage: '[terminal] WebGL addon failed to load · using DOM renderer:'
 })
 
 type TerminalWebglAddonLoadHandlers = {

@@ -16,12 +16,12 @@ function shortfallMessage(
   return facet === 'status'
     ? t(
         'auto.components.linear-issue-attribute-filter-coverage-notice.statusPartialTeamCoverage',
-        'Filtering {{value0}} of {{value1}} team statuses — issues from the remaining teams are not included.',
+        'Filtering {{value0}} of {{value1}} team statuses, issues from the remaining teams are not included.',
         counts
       )
     : t(
         'auto.components.linear-issue-attribute-filter-coverage-notice.labelsPartialTeamCoverage',
-        'Filtering {{value0}} of {{value1}} team labels — issues from the remaining teams are not included.',
+        'Filtering {{value0}} of {{value1}} team labels, issues from the remaining teams are not included.',
         counts
       )
 }

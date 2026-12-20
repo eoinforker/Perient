@@ -60,7 +60,7 @@ export default function ClientHostedBrowserTabRows({
               toast.error(
                 t(
                   'browser.clientHosted.hostRowCloseFailed',
-                  "Couldn't close this page. The device hosting it may be busy — try again."
+                  "Couldn't close this page. The device hosting it may be busy. Try again."
                 )
               )
               console.error('Failed to close client-hosted browser page:', error)

@@ -91,12 +91,12 @@ export function describeUnverifiableOwner(
   return reason === 'usage-not-published'
     ? t(
         'auto.components.status.bar.tooltip.remoteOwnerNoUsage',
-        'Usage unavailable — {{server}} does not report usage. Update Ceruden on that host.',
+        'Usage unavailable: {{server}} does not report usage. Update Ceruden on that host.',
         { server: ownerLabel }
       )
     : t(
         'auto.components.status.bar.tooltip.remoteOwnerUnreachable',
-        'Usage unavailable — cannot reach {{server}}',
+        'Usage unavailable: cannot reach {{server}}',
         { server: ownerLabel }
       )
 }

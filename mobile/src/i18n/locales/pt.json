@@ -187,7 +187,7 @@
     },
     "pairScan": {
       "connecting": "Conectando…",
-      "invalidPairingCode": "Código de pareamento inválido — copie-o do seu computador e cole novamente",
+      "invalidPairingCode": "Código de pareamento inválido, copie-o do seu computador e cole novamente",
       "invalidQrCode": "Código QR do Ceruden inválido",
       "openSettings": "Abrir Configurações",
       "pairingFailed": "Falha no pareamento: {{error}}",
@@ -325,7 +325,7 @@
       "reconnect": "Reconectar"
     },
     "useBrowserCommands": {
-      "deliveryUnconfirmed": "Envio não confirmado — verifique a página antes de tentar novamente",
+      "deliveryUnconfirmed": "Envio não confirmado: verifique a página antes de tentar novamente",
       "dialogAnswerFailed": "A resposta não chegou à página.",
       "typingFailed": "A digitação não chegou à página"
     },
@@ -638,7 +638,7 @@
     },
     "sendError": {
       "dismiss": "Descartar",
-      "deliveryUnconfirmed": "Entrega não confirmada — verifique o chat antes de tentar novamente",
+      "deliveryUnconfirmed": "Entrega não confirmada: verifique o chat antes de tentar novamente",
       "deliveryUnconfirmedRestored": "Não confirmado. Restaurado na caixa de texto.",
       "notSentDisconnected": "Mensagem não enviada (desconectado)",
       "skillFileLimit": "Mensagem não enviada. Mantenha no máximo {{max}} arquivos de skill selecionados e tente novamente."
@@ -690,21 +690,21 @@
       "resumeSending": "Retomar o envio das mensagens na fila",
       "sendAll": "Enviar tudo",
       "alreadySent": "Esta mensagem já foi enviada.",
-      "alreadySentInComposer": "Já enviada — seu texto continua no campo de entrada.",
+      "alreadySentInComposer": "Já enviada: seu texto continua no campo de entrada.",
       "cannotEdit": "Esta mensagem não pode ser editada.",
       "editInChatBox": "Sua edição está na caixa de chat.",
       "queueChangedMove": "Esta fila foi alterada. Tente mover a mensagem novamente.",
       "reconnectToEdit": "Reconecte-se para editar.",
       "couldNotSend": "Não foi possível enviar",
       "couldNotSendRetryAfterTurn": "Não foi possível enviar · Tente novamente após este turno",
-      "sendFailedWaitForAgent": "Não foi possível enviar — toque em Enviar para tentar novamente quando o agente terminar",
+      "sendFailedWaitForAgent": "Não foi possível enviar, toque em Enviar para tentar novamente quando o agente terminar",
       "stoppedBeforeSent": "Interrompida antes do envio"
     },
     "offlineQueue": {
-      "failed": "Não foi possível enviar — toque em Enviar para tentar de novo",
+      "failed": "Não foi possível enviar, toque em Enviar para tentar de novo",
       "waitingFor": "Será enviada quando {{host}} voltar",
       "waiting": "Será enviada quando o computador voltar",
-      "behind": "Aguardando — uma mensagem anterior precisa de atenção",
+      "behind": "Aguardando: uma mensagem anterior precisa de atenção",
       "closed": "Não enviada antes de o Ceruden fechar"
     },
     "receipt": {
@@ -774,7 +774,7 @@
       "ultracode": "Ultracode"
     },
     "sessionOptionPickers": {
-      "dispatchUnconfirmed": "Enviado ao agente — não confirmado",
+      "dispatchUnconfirmed": "Enviado ao agente: não confirmado",
       "modelFullAccessLabel": "Modelo, {{value}}, acesso total",
       "modelLabel": "Modelo, {{value}}",
       "permissions": "Permissões",
@@ -1626,16 +1626,16 @@
     "promptSend": {
       "answerInTerminalView": "Responda a esta pergunta na visualização de terminal",
       "answerNotSent": "Resposta não enviada",
-      "answerNotSentCheckChat": "Resposta não enviada — verifique o chat antes de tentar novamente",
+      "answerNotSentCheckChat": "Resposta não enviada: verifique o chat antes de tentar novamente",
       "answerNotSentDisconnected": "Resposta não enviada (desconectado)",
-      "answerPartlySent": "Resposta parcialmente enviada — verifique o chat antes de tentar novamente",
-      "answerUnconfirmed": "Resposta não confirmada — verifique o chat antes de tentar novamente",
+      "answerPartlySent": "Resposta parcialmente enviada: verifique o chat antes de tentar novamente",
+      "answerUnconfirmed": "Resposta não confirmada: verifique o chat antes de tentar novamente",
       "cancelNotSent": "Cancelamento não enviado",
       "cancelNotSentDisconnected": "Cancelamento não enviado (desconectado)",
-      "cancelUnconfirmed": "Cancelamento não confirmado — verifique o chat antes de tentar novamente",
+      "cancelUnconfirmed": "Cancelamento não confirmado: verifique o chat antes de tentar novamente",
       "responseNotSent": "Resposta não enviada",
       "responseNotSentDisconnected": "Resposta não enviada (desconectado)",
-      "responseUnconfirmed": "Resposta não confirmada — verifique o chat antes de tentar novamente"
+      "responseUnconfirmed": "Resposta não confirmada: verifique o chat antes de tentar novamente"
     },
     "listHeader": {
       "earlierUnavailable": "Não é possível carregar mensagens anteriores.",
@@ -1864,7 +1864,7 @@
       "labelPlaceholder": "Ex.: Compilar"
     },
     "dictationSetupSheet": {
-      "description": "Baixe ou selecione um modelo e ative o ditado no computador pareado — tudo por aqui.",
+      "description": "Baixe ou selecione um modelo e ative o ditado no computador pareado, tudo por aqui.",
       "download": "Baixar",
       "hostUpdateFeature": "O ditado por voz requer uma versão mais recente.",
       "downloadFailed": "Falha no download",
@@ -2098,9 +2098,9 @@
     },
     "prSidebar": {
       "loading": "Carregando pull request…",
-      "notPermitted": "Não permitido — sua conta do GitHub não está conectada.",
+      "notPermitted": "Não permitido: sua conta do GitHub não está conectada.",
       "retryLoading": "Tentar carregar o pull request novamente",
-      "notPermittedGitLab": "Não permitido — sua conta do GitLab não está conectada.",
+      "notPermittedGitLab": "Não permitido: sua conta do GitLab não está conectada.",
       "loadingMr": "Carregando merge request…",
       "retryLoadingMr": "Tentar carregar merge request novamente"
     },
@@ -2560,8 +2560,8 @@
       "hostFallback": "Host",
       "hostOffline": "{{host}} está off-line",
       "hostOfflineDetail": "Verifique se o computador não está suspenso, se o Ceruden está em execução e se você entrou na sua conta",
-      "labelWithHint": "{{label}} — {{hint}}",
-      "pairingInvalid": "Pareamento inválido — pareie novamente com seu desktop",
+      "labelWithHint": "{{label}}, {{hint}}",
+      "pairingInvalid": "Pareamento inválido: pareie novamente com seu desktop",
       "relayAccessRefreshDetail": "Conecte-se uma vez na mesma rede que {{host}} para renovar o acesso ao Relay. Se o Relay continuar recusando, pareie novamente",
       "rePairDetail": "Pareie novamente com seu desktop",
       "reconnecting": "Reconectando…",
@@ -2650,23 +2650,23 @@
       "vpnIssue": "Outra VPN está ativada",
       "firewallIssue": "A porta {{port}} está bloqueada",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
-      "keepTailscaleOn": "Hosts com endereços como 100.x.x.x ou *.ts.net se conectam via Tailscale — mantenha-o ATIVADO.",
-      "macosFirewall": "macOS: Ajustes do Sistema → Rede → Firewall — permita o Ceruden.",
+      "keepTailscaleOn": "Hosts com endereços como 100.x.x.x ou *.ts.net se conectam via Tailscale, mantenha-o ATIVADO.",
+      "macosFirewall": "macOS: Ajustes do Sistema → Rede → Firewall, permita o Ceruden.",
       "notificationNetwork": "Tente usar os dados móveis ou outra rede Wi-Fi. Se os alertas chegarem após a troca, sua rede pode estar atrasando a entrega.",
       "openDesktop": "O Ceruden precisa estar aberto no seu desktop para aceitar conexões.",
       "pairAfterUpdate": "Após uma atualização, pode ser necessário parear novamente usando um código QR.",
       "reconnectWifi": "Tente reconectar o Wi-Fi nos dois dispositivos.",
       "restartBothApps": "Reinicie os dois apps se os erros de tempo limite persistirem.",
-      "restartDesktop": "Tente reiniciar o Ceruden — o servidor de conexão com o celular inicia junto com o app.",
+      "restartDesktop": "Tente reiniciar o Ceruden, o servidor de conexão com o celular inicia junto com o app.",
       "restartTailscale": "O iOS e o Android podem travar o túnel sem aviso: desative e reative o Tailscale no app Tailscale.",
-      "restrictedNetwork": "Redes corporativas ou escolares podem bloquear P2P — tente usar um ponto de acesso pessoal.",
+      "restrictedNetwork": "Redes corporativas ou escolares podem bloquear P2P, tente usar um ponto de acesso pessoal.",
       "retryHost": "Volte à lista de hosts e toque no seu host para tentar novamente.",
       "sameNetwork": "Os dois dispositivos devem estar na mesma LAN (a menos que estejam conectados via Tailscale).",
       "sameSubnet": "Ethernet e Wi-Fi devem estar na mesma sub-rede.",
-      "updateTailscale": "Atualize o app Tailscale — as versões recentes corrigem falhas de reconexão.",
+      "updateTailscale": "Atualize o app Tailscale, as versões recentes corrigem falhas de reconexão.",
       "vpnRouting": "VPNs diferentes do Tailscale podem rotear o tráfego local por um servidor remoto.",
       "wifiSignal": "Verifique a intensidade do sinal Wi-Fi no seu celular.",
-      "windowsFirewall": "Windows: Firewall do Windows Defender → Permitir um aplicativo — habilite o Ceruden para redes privadas."
+      "windowsFirewall": "Windows: Firewall do Windows Defender → Permitir um aplicativo, habilite o Ceruden para redes privadas."
     },
     "troubleshootView": {
       "commonIssues": "Problemas comuns",
@@ -2686,7 +2686,7 @@
       "hosts": "Hosts",
       "internet": "Internet",
       "noConnection": "Sem conexão",
-      "noPairedHosts": "Nenhum — escaneie um código QR para parear",
+      "noPairedHosts": "Nenhum: escaneie um código QR para parear",
       "pairedCount": "Pareados: {{count}}",
       "pairedHosts": "Hosts pareados",
       "platform": "Plataforma",
@@ -2785,7 +2785,7 @@
     },
     "hostReachability": {
       "cannotReach": "Não é possível alcançar {{host}}",
-      "cannotReachTailscale": "Não é possível alcançar {{host}} — verifique o Tailscale",
+      "cannotReachTailscale": "Não é possível alcançar {{host}}, verifique o Tailscale",
       "invalidEndpoint": "endpoint inválido"
     }
   },
@@ -4592,7 +4592,7 @@
       "messageNotSent": "Mensagem não enviada"
     },
     "tabStrip": {
-      "checkingCapabilities": "Verificando os recursos do desktop — tente novamente em instantes"
+      "checkingCapabilities": "Verificando os recursos do desktop, tente novamente em instantes"
     },
     "terminalActionSheetActions": {
       "clearTerminal": "Limpar Terminal",
@@ -4707,7 +4707,7 @@
     },
     "useNativeChatStop": {
       "stopNotSent": "Comando de parada não enviado",
-      "stopUnconfirmed": "Parada não confirmada — confira o chat antes de tentar novamente",
+      "stopUnconfirmed": "Parada não confirmada: confira o chat antes de tentar novamente",
       "terminalNotReady": "Comando de parada não enviado (terminal não está pronto)"
     },
     "usePanelRouteActions": {
@@ -4926,7 +4926,7 @@
     },
     "presentation": {
       "loadingTabs": "Carregando guias",
-      "tapToRetry": "{{status}} — toque para tentar novamente"
+      "tapToRetry": "{{status}}, toque para tentar novamente"
     },
     "documentReaders": {
       "markdownFailed": "Não foi possível carregar o Markdown.",
@@ -5061,7 +5061,7 @@
       "multilineConfirmMessage": "Este terminal pode tratar cada quebra de linha como Enter e executar as linhas como comandos separados.",
       "multilineTrailingBreak": "Termina com uma quebra de linha, o que pode pressionar Enter.",
       "multilineConfirmAction": "Enviar mesmo assim",
-      "unbracketedBlocked": "Não enviado — revise a entrada com várias linhas antes de enviar"
+      "unbracketedBlocked": "Não enviado: revise a entrada com várias linhas antes de enviar"
     },
     "agentLaunch": {
       "reservationTaken": "Não foi possível iniciar o agente. Tente novamente.",
@@ -5414,7 +5414,7 @@
       "publishBranchFirstToSync": "Publique a branch primeiro para sincronizar commits",
       "resolveConflicts": "Resolva os conflitos antes de fazer commit",
       "stageFile": "Coloque pelo menos um arquivo em stage para fazer commit",
-      "useCommitAndForcePush": "Use Commit e Force Push — o remoto só tem cópias antigas de commits locais"
+      "useCommitAndForcePush": "Use Commit e Force Push, o remoto só tem cópias antigas de commits locais"
     },
     "commitFailurePanel": {
       "fix": "Corrigir",
@@ -5689,8 +5689,8 @@
       "forcePush": "Force Push",
       "linkedReviewBranchExists": "A branch de review vinculada já existe",
       "linkedReviewTargetUnavailable": "O destino da branch de review vinculada não está disponível",
-      "nothingNewToFastForward": "Nada novo para fazer fast-forward — o remoto só tem cópias antigas de commits locais",
-      "nothingNewToPull": "Nada novo para fazer pull — o remoto só tem cópias antigas de commits locais",
+      "nothingNewToFastForward": "Nada novo para fazer fast-forward, o remoto só tem cópias antigas de commits locais",
+      "nothingNewToPull": "Nada novo para fazer pull, o remoto só tem cópias antigas de commits locais",
       "nothingToFastForward": "Nada para fazer fast-forward",
       "nothingToForcePush": "Nada para fazer force push",
       "nothingToForcePushTo": "Nada para fazer force push para {{upstreamName}}",
@@ -5727,7 +5727,7 @@
       "sync": "Sincronizar",
       "tryFastForwardPull": "Tente um pull com fast-forward; o git pode rejeitar commits locais",
       "tryRegularPush": "Tente um push normal; o git pode exigir force push",
-      "useForcePushToSync": "Use Force Push — o remoto só tem cópias antigas de commits locais"
+      "useForcePushToSync": "Use Force Push: o remoto só tem cópias antigas de commits locais"
     },
     "runners": {
       "actionFailed": "Falha na ação de controle de versão"
@@ -7252,8 +7252,8 @@
         "errors": {
           "opencodeInvalidWorkspaceId": "Formato de ID do espaço de trabalho inválido",
           "sessionCookieNotConfigured": "Cookie de sessão não configurado",
-          "opencodeNoAuthCookie": "Nenhum cookie de autenticação encontrado — cole o cabeçalho Cookie completo das DevTools de opencode.ai",
-          "opencodeNoWorkspaceId": "Nenhum ID do espaço de trabalho encontrado — defina uma substituição do ID do espaço de trabalho nas configurações",
+          "opencodeNoAuthCookie": "Nenhum cookie de autenticação encontrado, cole o cabeçalho Cookie completo das DevTools de opencode.ai",
+          "opencodeNoWorkspaceId": "Nenhum ID do espaço de trabalho encontrado, defina uma substituição do ID do espaço de trabalho nas configurações",
           "opencodeNoWorkspaceIdShort": "Nenhum ID do espaço de trabalho encontrado",
           "workspacesFetchFailed": "Falha ao obter os espaços de trabalho ({{status}})",
           "usagePageFetchFailed": "Falha ao obter a página de uso ({{status}})",
@@ -7261,7 +7261,7 @@
           "couldNotParseUsageAnyWorkspace": "Não foi possível interpretar os dados de uso de nenhum espaço de trabalho disponível",
           "minimaxCookieNotConfigured": "Cookie de sessão do MiniMax não configurado",
           "minimaxSessionExpired": "A sessão do MiniMax expirou. Substitua o cookie do MiniMax em Configurações.",
-          "minimaxAuthCookieMissing": "Cookie de autenticação do MiniMax não encontrado — cole um cabeçalho Cookie com _token",
+          "minimaxAuthCookieMissing": "Cookie de autenticação do MiniMax não encontrado, cole um cabeçalho Cookie com _token",
           "minimaxModelUsageMissing": "Os dados de uso do MiniMax para o modelo configurado não foram encontrados",
           "minimaxCookieDecryptFailed": "Não foi possível descriptografar o cookie de sessão do MiniMax",
           "kimiNotSignedIn": "Não conectado ao Kimi Code",
@@ -7269,15 +7269,15 @@
           "kimiCredentialsMissingToken": "O arquivo de credenciais do Kimi não tem um token de acesso",
           "kimiQuotaWindowsMissing": "A resposta de uso do Kimi não incluiu as janelas de cota",
           "wslKimiHomeUnavailable": "Diretório home do Kimi no WSL indisponível para {{distro}}",
-          "kimiSessionExpiredLocal": "A sessão do Kimi expirou — execute kimi no computador em que o Ceruden está rodando e tente consultar o uso novamente.",
-          "kimiSessionExpiredWsl": "A sessão do Kimi expirou — execute kimi dentro do WSL ({{distro}}) e tente consultar o uso novamente.",
-          "kimiSessionExpiredWslDefault": "A sessão do Kimi expirou — execute kimi na distribuição padrão do WSL e tente consultar o uso novamente.",
+          "kimiSessionExpiredLocal": "A sessão do Kimi expirou, execute kimi no computador em que o Ceruden está rodando e tente consultar o uso novamente.",
+          "kimiSessionExpiredWsl": "A sessão do Kimi expirou, execute kimi dentro do WSL ({{distro}}) e tente consultar o uso novamente.",
+          "kimiSessionExpiredWslDefault": "A sessão do Kimi expirou, execute kimi na distribuição padrão do WSL e tente consultar o uso novamente.",
           "kimiUsageUnauthorizedHttp": "Solicitação de uso do Kimi não autorizada (HTTP {{status}})",
           "kimiUsageFailedHttp": "Falha na solicitação de uso do Kimi (HTTP {{status}})",
-          "grokNotSignedIn": "Não conectado ao Grok — execute grok login",
+          "grokNotSignedIn": "Não conectado ao Grok, execute grok login",
           "grokAuthInvalid": "O arquivo de autenticação do Grok é inválido",
           "grokAuthUnreadable": "Não foi possível ler o arquivo de autenticação do Grok",
-          "grokSignInExpired": "O login do Grok expirou — execute grok no computador que está rodando o Ceruden e faça login se for solicitado. Não é preciso enviar nenhuma mensagem no chat.",
+          "grokSignInExpired": "O login do Grok expirou, execute grok no computador que está rodando o Ceruden e faça login se for solicitado. Não é preciso enviar nenhuma mensagem no chat.",
           "grokBillingConfigMissing": "A resposta de cobrança do Grok não incluiu a configuração",
           "grokBillingUsageMissing": "A resposta de cobrança do Grok não incluiu o uso de créditos",
           "grokUsageUnauthorizedHttp": "Solicitação de uso do Grok não autorizada (HTTP {{status}})",
@@ -7301,7 +7301,7 @@
           "noCredentials": "Sem credenciais",
           "fetchAborted": "Consulta dos limites de taxa interrompida",
           "failedToLoadUsage": "Falha ao carregar os dados de uso",
-          "ptyUsageTimeout": "Tempo limite do PTY esgotado — o painel /usage não foi exibido",
+          "ptyUsageTimeout": "Tempo limite do PTY esgotado, o painel /usage não foi exibido",
           "cliExitedBeforeUsage": "A CLI foi encerrada antes de exibir /usage",
           "cliExitedBeforeStatus": "A CLI foi encerrada antes de o status ficar disponível",
           "quotaFetchFailed": "Falha ao buscar cota ({{status}})",
@@ -7319,7 +7319,7 @@
           "rpcFailed": "Falha no RPC",
           "signInWithChatgpt": "Entrar com o ChatGPT",
           "codexCliNotFound": "Codex CLI não encontrada",
-          "codexCliCannotRun": "A Codex CLI foi encontrada, mas não pôde ser executada — talvez o Node.js não esteja no seu PATH",
+          "codexCliCannotRun": "A Codex CLI foi encontrada, mas não pôde ser executada, talvez o Node.js não esteja no seu PATH",
           "rpcProcessExited": "O processo RPC foi encerrado inesperadamente",
           "ptyTimeout": "Tempo limite do PTY esgotado",
           "failedToParseCliOutput": "Falha ao interpretar a saída da CLI",
@@ -7328,12 +7328,12 @@
           "codexResetFailedHttp": "Falha ao redefinir o Codex: HTTP {{status}}",
           "codexResetUnknownOutcome": "Resultado desconhecido da redefinição do Codex",
           "codexResetIdempotencyRequired": "A chave de idempotência da redefinição do Codex é obrigatória",
-          "noSubscriptionApiKeyBilling": "Sem plano de assinatura — cobrança por chave de API",
+          "noSubscriptionApiKeyBilling": "Sem plano de assinatura, cobrança por chave de API",
           "claudeWaitingCredentialRotate": "A atualização do uso do Claude está aguardando o terminal ativo do Claude renovar as credenciais.",
           "unknown": "Erro desconhecido",
           "codexTemporarilyRateLimited": "O uso do Codex está temporariamente limitado por taxa.",
-          "copilotNoLocalSignIn": "Nenhum login do GitHub Copilot CLI foi encontrado neste computador — execute `copilot login` em um terminal.",
-          "copilotNoWslSignIn": "Nenhum login do GitHub Copilot CLI foi encontrado no WSL ({{distro}}) — execute `copilot login` lá.",
+          "copilotNoLocalSignIn": "Nenhum login do GitHub Copilot CLI foi encontrado neste computador, execute `copilot login` em um terminal.",
+          "copilotNoWslSignIn": "Nenhum login do GitHub Copilot CLI foi encontrado no WSL ({{distro}}), execute `copilot login` lá.",
           "copilotUnexpectedUsageResponse": "Resposta inesperada da API de uso do GitHub Copilot.",
           "copilotCreditsNotReadYet": "Login do Copilot CLI encontrado, mas ainda não foi possível ler os créditos de IA. Execute um comando do Copilot CLI ou entre na mesma conta com `gh auth login`.",
           "grokRefreshCancelled": "A atualização de uso do Grok foi cancelada.",

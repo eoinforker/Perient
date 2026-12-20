@@ -187,7 +187,7 @@
     },
     "pairScan": {
       "connecting": "Connexion…",
-      "invalidPairingCode": "Code d'appairage invalide — copiez-le depuis votre ordinateur et collez-le à nouveau.",
+      "invalidPairingCode": "Code d'appairage invalide, copiez-le depuis votre ordinateur et collez-le à nouveau.",
       "invalidQrCode": "QR code Ceruden invalide",
       "openSettings": "Ouvrir les paramètres",
       "pairingFailed": "Échec de l'appairage : {{error}}",
@@ -325,7 +325,7 @@
       "reconnect": "Reconnecter"
     },
     "useBrowserCommands": {
-      "deliveryUnconfirmed": "Envoi non confirmé — vérifiez la page avant de réessayer",
+      "deliveryUnconfirmed": "Envoi non confirmé: vérifiez la page avant de réessayer",
       "dialogAnswerFailed": "Cette réponse n'est pas parvenue à la page.",
       "typingFailed": "La saisie n’est pas parvenue à la page"
     },
@@ -638,7 +638,7 @@
     },
     "sendError": {
       "dismiss": "Ignorer",
-      "deliveryUnconfirmed": "Envoi non confirmé — vérifiez le chat avant de réessayer",
+      "deliveryUnconfirmed": "Envoi non confirmé: vérifiez le chat avant de réessayer",
       "deliveryUnconfirmedRestored": "Non confirmé. Restauré dans le champ de saisie.",
       "notSentDisconnected": "Message non envoyé (déconnecté)",
       "skillFileLimit": "Message non envoyé. Conservez au maximum {{max}} fichiers de skill sélectionnés et réessayez."
@@ -690,21 +690,21 @@
       "resumeSending": "Reprendre l'envoi des messages en file d'attente",
       "sendAll": "Tout envoyer",
       "alreadySent": "Ce message a déjà été envoyé.",
-      "alreadySentInComposer": "Déjà envoyé — votre texte est toujours dans le champ de saisie.",
+      "alreadySentInComposer": "Déjà envoyé: votre texte est toujours dans le champ de saisie.",
       "cannotEdit": "Ce message ne peut pas être modifié.",
       "editInChatBox": "Votre modification se trouve dans la zone de chat.",
       "queueChangedMove": "Cette file d'attente a changé. Essayez de déplacer le message à nouveau.",
       "reconnectToEdit": "Reconnectez-vous pour modifier.",
       "couldNotSend": "Échec de l’envoi",
       "couldNotSendRetryAfterTurn": "Échec de l’envoi · Réessayez après ce tour",
-      "sendFailedWaitForAgent": "Envoi impossible — appuyez sur Envoyer pour réessayer une fois que l'agent aura terminé",
+      "sendFailedWaitForAgent": "Envoi impossible: appuyez sur Envoyer pour réessayer une fois que l'agent aura terminé",
       "stoppedBeforeSent": "Arrêté avant l'envoi"
     },
     "offlineQueue": {
-      "failed": "Échec de l'envoi — touchez Envoyer pour réessayer",
+      "failed": "Échec de l'envoi, touchez Envoyer pour réessayer",
       "waitingFor": "Sera envoyé au retour de {{host}}",
       "waiting": "Sera envoyé au retour de l'ordinateur",
-      "behind": "En attente — un message précédent requiert votre attention",
+      "behind": "En attente: un message précédent requiert votre attention",
       "closed": "Non envoyé avant la fermeture d'Ceruden"
     },
     "receipt": {
@@ -774,7 +774,7 @@
       "xhighShort": "Extra"
     },
     "sessionOptionPickers": {
-      "dispatchUnconfirmed": "Envoyé à l'agent — non confirmé",
+      "dispatchUnconfirmed": "Envoyé à l'agent, non confirmé",
       "modelFullAccessLabel": "Modèle, {{value}}, accès complet",
       "modelLabel": "Modèle, {{value}}",
       "permissions": "Autorisations",
@@ -1626,16 +1626,16 @@
     "promptSend": {
       "answerInTerminalView": "Répondez à cette question dans la vue terminal",
       "answerNotSent": "Réponse non envoyée",
-      "answerNotSentCheckChat": "Réponse non envoyée — vérifiez le chat avant de réessayer",
+      "answerNotSentCheckChat": "Réponse non envoyée: vérifiez le chat avant de réessayer",
       "answerNotSentDisconnected": "Réponse non envoyée (déconnecté)",
-      "answerPartlySent": "Réponse partiellement envoyée — vérifiez le chat avant de réessayer",
-      "answerUnconfirmed": "Réponse non confirmée — vérifiez le chat avant de réessayer",
+      "answerPartlySent": "Réponse partiellement envoyée: vérifiez le chat avant de réessayer",
+      "answerUnconfirmed": "Réponse non confirmée: vérifiez le chat avant de réessayer",
       "cancelNotSent": "Annulation non envoyée",
       "cancelNotSentDisconnected": "Annulation non envoyée (déconnecté)",
-      "cancelUnconfirmed": "Annulation non confirmée — vérifiez le chat avant de réessayer",
+      "cancelUnconfirmed": "Annulation non confirmée: vérifiez le chat avant de réessayer",
       "responseNotSent": "Réponse non envoyée",
       "responseNotSentDisconnected": "Réponse non envoyée (déconnecté)",
-      "responseUnconfirmed": "Réponse non confirmée — vérifiez le chat avant de réessayer"
+      "responseUnconfirmed": "Réponse non confirmée: vérifiez le chat avant de réessayer"
     },
     "listHeader": {
       "earlierUnavailable": "Impossible de charger les messages précédents.",
@@ -2098,9 +2098,9 @@
     },
     "prSidebar": {
       "loading": "Chargement de la pull request…",
-      "notPermitted": "Accès refusé — votre compte GitHub n'est pas connecté.",
+      "notPermitted": "Accès refusé: votre compte GitHub n'est pas connecté.",
       "retryLoading": "Réessayer de charger la pull request",
-      "notPermittedGitLab": "Non autorisé — votre compte GitLab n’est pas connecté.",
+      "notPermittedGitLab": "Non autorisé: votre compte GitLab n’est pas connecté.",
       "loadingMr": "Chargement de la merge request…",
       "retryLoadingMr": "Réessayer le chargement de la merge request"
     },
@@ -2560,8 +2560,8 @@
       "hostFallback": "Hôte",
       "hostOffline": "{{host}} est hors ligne",
       "hostOfflineDetail": "Vérifiez que l'ordinateur n'est pas en veille, qu'Ceruden est en cours d'exécution et que vous êtes connecté",
-      "labelWithHint": "{{label}} — {{hint}}",
-      "pairingInvalid": "Appairage invalide — refaites l'appairage avec votre ordinateur",
+      "labelWithHint": "{{label}}, {{hint}}",
+      "pairingInvalid": "Appairage invalide: refaites l'appairage avec votre ordinateur",
       "relayAccessRefreshDetail": "Connectez-vous une fois sur le même réseau que {{host}} pour renouveler l'accès Relay. Si Relay refuse encore, refaites l'appairage",
       "rePairDetail": "Refaites l'appairage avec votre ordinateur",
       "reconnecting": "Reconnexion…",
@@ -2650,23 +2650,23 @@
       "vpnIssue": "Un autre VPN est activé",
       "firewallIssue": "Le port {{port}} est bloqué",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
-      "keepTailscaleOn": "Les adresses d'hôte comme 100.x.x.x ou *.ts.net passent par Tailscale — laissez-le ACTIVÉ.",
-      "macosFirewall": "macOS : Réglages Système → Réseau → Pare-feu — autorisez Ceruden.",
+      "keepTailscaleOn": "Les adresses d'hôte comme 100.x.x.x ou *.ts.net passent par Tailscale, laissez-le ACTIVÉ.",
+      "macosFirewall": "macOS : Réglages Système → Réseau → Pare-feu, autorisez Ceruden.",
       "notificationNetwork": "Essayez les données mobiles ou un autre réseau Wi-Fi. Si les alertes arrivent après ce changement, votre réseau retarde peut-être leur réception.",
       "openDesktop": "Ceruden doit être ouvert sur votre ordinateur pour accepter les connexions.",
       "pairAfterUpdate": "Après une mise à jour, vous devrez peut-être refaire l'appairage via un QR code.",
       "reconnectWifi": "Essayez de reconnecter les deux appareils au WiFi.",
       "restartBothApps": "Redémarrez les deux applications si les dépassements de délai persistent.",
-      "restartDesktop": "Essayez de redémarrer Ceruden — le serveur compagnon démarre au lancement.",
+      "restartDesktop": "Essayez de redémarrer Ceruden, le serveur compagnon démarre au lancement.",
       "restartTailscale": "Sous iOS/Android, le tunnel peut se bloquer sans avertissement : désactivez puis réactivez Tailscale dans l'application Tailscale.",
-      "restrictedNetwork": "Les réseaux d'entreprise ou d'établissement scolaire peuvent bloquer le P2P — essayez un point d'accès personnel.",
+      "restrictedNetwork": "Les réseaux d'entreprise ou d'établissement scolaire peuvent bloquer le P2P, essayez un point d'accès personnel.",
       "retryHost": "Revenez à la liste des hôtes et touchez votre hôte pour réessayer.",
       "sameNetwork": "Les deux appareils doivent être sur le même LAN (sauf s'ils sont connectés via Tailscale).",
       "sameSubnet": "Ethernet et le WiFi doivent utiliser le même sous-réseau.",
-      "updateTailscale": "Mettez à jour l'application Tailscale — les versions récentes corrigent des bugs de reconnexion.",
+      "updateTailscale": "Mettez à jour l'application Tailscale, les versions récentes corrigent des bugs de reconnexion.",
       "vpnRouting": "Les VPN autres que Tailscale peuvent acheminer le trafic local via un serveur distant.",
       "wifiSignal": "Vérifiez la puissance du signal WiFi sur votre téléphone.",
-      "windowsFirewall": "Windows : Pare-feu Windows Defender → Autoriser une application — autorisez Ceruden sur les réseaux privés."
+      "windowsFirewall": "Windows : Pare-feu Windows Defender → Autoriser une application, autorisez Ceruden sur les réseaux privés."
     },
     "troubleshootView": {
       "commonIssues": "Problèmes courants",
@@ -2686,7 +2686,7 @@
       "hosts": "Hôtes",
       "internet": "Internet",
       "noConnection": "Aucune connexion",
-      "noPairedHosts": "Aucun — scannez un QR code pour appairer",
+      "noPairedHosts": "Aucun: scannez un QR code pour appairer",
       "pairedCount": "Appairages : {{count}}",
       "pairedHosts": "Hôtes appairés",
       "platform": "Plateforme",
@@ -2785,7 +2785,7 @@
     },
     "hostReachability": {
       "cannotReach": "Impossible de joindre {{host}}",
-      "cannotReachTailscale": "Impossible de joindre {{host}} — vérifiez Tailscale",
+      "cannotReachTailscale": "Impossible de joindre {{host}}, vérifiez Tailscale",
       "invalidEndpoint": "point de terminaison non valide"
     }
   },
@@ -4592,7 +4592,7 @@
       "messageNotSent": "Message non envoyé"
     },
     "tabStrip": {
-      "checkingCapabilities": "Vérification des fonctionnalités de l'ordinateur — réessayez dans un instant"
+      "checkingCapabilities": "Vérification des fonctionnalités de l'ordinateur, réessayez dans un instant"
     },
     "terminalActionSheetActions": {
       "clearTerminal": "Effacer le terminal",
@@ -4707,7 +4707,7 @@
     },
     "useNativeChatStop": {
       "stopNotSent": "Commande d'arrêt non envoyée",
-      "stopUnconfirmed": "Arrêt non confirmé — vérifiez le chat avant de réessayer",
+      "stopUnconfirmed": "Arrêt non confirmé: vérifiez le chat avant de réessayer",
       "terminalNotReady": "Commande d'arrêt non envoyée (terminal pas prêt)"
     },
     "usePanelRouteActions": {
@@ -4926,7 +4926,7 @@
     },
     "presentation": {
       "loadingTabs": "Chargement des onglets",
-      "tapToRetry": "{{status}} — touchez pour réessayer"
+      "tapToRetry": "{{status}}, touchez pour réessayer"
     },
     "documentReaders": {
       "markdownFailed": "Impossible de charger le Markdown",
@@ -5061,7 +5061,7 @@
       "multilineConfirmMessage": "Ce terminal peut traiter chaque saut de ligne comme Entrée et exécuter les lignes comme des commandes distinctes.",
       "multilineTrailingBreak": "Se termine par un saut de ligne, ce qui peut valider avec Entrée.",
       "multilineConfirmAction": "Envoyer quand même",
-      "unbracketedBlocked": "Non envoyé — vérifiez l’entrée multiligne avant l’envoi"
+      "unbracketedBlocked": "Non envoyé: vérifiez l’entrée multiligne avant l’envoi"
     },
     "agentLaunch": {
       "reservationTaken": "Impossible de démarrer l'agent. Réessayez.",
@@ -5414,7 +5414,7 @@
       "publishBranchFirstToSync": "Publiez d'abord la branche pour synchroniser des commits",
       "resolveConflicts": "Résolvez les conflits avant de commiter",
       "stageFile": "Indexez au moins un fichier pour commiter",
-      "useCommitAndForcePush": "Utilisez Commit & Force Push — le remote n'a que d'anciennes copies des commits locaux"
+      "useCommitAndForcePush": "Utilisez Commit & Force Push, le remote n'a que d'anciennes copies des commits locaux"
     },
     "commitFailurePanel": {
       "fix": "Corriger",
@@ -5689,8 +5689,8 @@
       "forcePush": "Force Push",
       "linkedReviewBranchExists": "La branche de revue liée existe déjà",
       "linkedReviewTargetUnavailable": "La cible de la branche de revue liée est indisponible",
-      "nothingNewToFastForward": "Rien de nouveau pour un fast-forward — le remote n'a que d'anciennes copies des commits locaux",
-      "nothingNewToPull": "Rien de nouveau à tirer — le remote n'a que d'anciennes copies des commits locaux",
+      "nothingNewToFastForward": "Rien de nouveau pour un fast-forward, le remote n'a que d'anciennes copies des commits locaux",
+      "nothingNewToPull": "Rien de nouveau à tirer, le remote n'a que d'anciennes copies des commits locaux",
       "nothingToFastForward": "Rien à avancer en fast-forward",
       "nothingToForcePush": "Rien à pousser en force",
       "nothingToForcePushTo": "Rien à pousser en force vers {{upstreamName}}",
@@ -5727,7 +5727,7 @@
       "sync": "Synchroniser",
       "tryFastForwardPull": "Tentez un pull en fast-forward ; git peut rejeter les commits locaux",
       "tryRegularPush": "Tentez un push normal ; git peut exiger un force push",
-      "useForcePushToSync": "Utilisez Force Push — le remote n'a que d'anciennes copies des commits locaux"
+      "useForcePushToSync": "Utilisez Force Push: le remote n'a que d'anciennes copies des commits locaux"
     },
     "runners": {
       "actionFailed": "Échec de l'action de contrôle de code source"
@@ -7252,8 +7252,8 @@
         "errors": {
           "opencodeInvalidWorkspaceId": "Format d'ID d'espace de travail invalide",
           "sessionCookieNotConfigured": "Cookie de session non configuré",
-          "opencodeNoAuthCookie": "Aucun cookie d'authentification trouvé — collez l'en-tête Cookie complet depuis les DevTools d'opencode.ai",
-          "opencodeNoWorkspaceId": "Aucun ID d'espace de travail trouvé — définissez un ID d'espace de travail de remplacement dans les paramètres",
+          "opencodeNoAuthCookie": "Aucun cookie d'authentification trouvé, collez l'en-tête Cookie complet depuis les DevTools d'opencode.ai",
+          "opencodeNoWorkspaceId": "Aucun ID d'espace de travail trouvé, définissez un ID d'espace de travail de remplacement dans les paramètres",
           "opencodeNoWorkspaceIdShort": "Aucun ID d'espace de travail trouvé",
           "workspacesFetchFailed": "Échec de la récupération des espaces de travail ({{status}})",
           "usagePageFetchFailed": "Échec de la récupération de la page d'utilisation ({{status}})",
@@ -7261,7 +7261,7 @@
           "couldNotParseUsageAnyWorkspace": "Impossible d'analyser les données d'utilisation des espaces de travail disponibles",
           "minimaxCookieNotConfigured": "Cookie de session MiniMax non configuré",
           "minimaxSessionExpired": "La session MiniMax a expiré. Remplacez le cookie MiniMax dans Paramètres.",
-          "minimaxAuthCookieMissing": "Cookie d'authentification MiniMax introuvable — collez un en-tête Cookie contenant _token",
+          "minimaxAuthCookieMissing": "Cookie d'authentification MiniMax introuvable, collez un en-tête Cookie contenant _token",
           "minimaxModelUsageMissing": "Données d'utilisation MiniMax introuvables pour le modèle configuré",
           "minimaxCookieDecryptFailed": "Impossible de déchiffrer le cookie de session MiniMax",
           "kimiNotSignedIn": "Non connecté à Kimi Code",
@@ -7269,15 +7269,15 @@
           "kimiCredentialsMissingToken": "Le fichier d'identifiants Kimi ne contient pas de jeton d'accès",
           "kimiQuotaWindowsMissing": "La réponse d'utilisation Kimi ne contient pas de fenêtres de quota",
           "wslKimiHomeUnavailable": "Répertoire Kimi WSL indisponible pour {{distro}}",
-          "kimiSessionExpiredLocal": "La session Kimi a expiré — exécutez kimi sur l'ordinateur où tourne Ceruden, puis actualisez les données d'utilisation.",
-          "kimiSessionExpiredWsl": "La session Kimi a expiré — exécutez kimi dans WSL ({{distro}}), puis actualisez les données d'utilisation.",
-          "kimiSessionExpiredWslDefault": "La session Kimi a expiré — exécutez kimi dans la distribution WSL par défaut, puis actualisez les données d'utilisation.",
+          "kimiSessionExpiredLocal": "La session Kimi a expiré, exécutez kimi sur l'ordinateur où tourne Ceruden, puis actualisez les données d'utilisation.",
+          "kimiSessionExpiredWsl": "La session Kimi a expiré, exécutez kimi dans WSL ({{distro}}), puis actualisez les données d'utilisation.",
+          "kimiSessionExpiredWslDefault": "La session Kimi a expiré, exécutez kimi dans la distribution WSL par défaut, puis actualisez les données d'utilisation.",
           "kimiUsageUnauthorizedHttp": "Requête d'utilisation Kimi non autorisée (HTTP {{status}})",
           "kimiUsageFailedHttp": "Échec de la requête d'utilisation Kimi (HTTP {{status}})",
-          "grokNotSignedIn": "Non connecté à Grok — exécutez grok login",
+          "grokNotSignedIn": "Non connecté à Grok, exécutez grok login",
           "grokAuthInvalid": "Le fichier d'authentification Grok est invalide",
           "grokAuthUnreadable": "Impossible de lire le fichier d'authentification Grok",
-          "grokSignInExpired": "Connexion Grok expirée — exécutez grok sur l'ordinateur qui exécute Ceruden ; connectez-vous si on vous le demande. Aucun message de chat n'est nécessaire.",
+          "grokSignInExpired": "Connexion Grok expirée: exécutez grok sur l'ordinateur qui exécute Ceruden ; connectez-vous si on vous le demande. Aucun message de chat n'est nécessaire.",
           "grokBillingConfigMissing": "La réponse de facturation Grok ne contient pas de configuration",
           "grokBillingUsageMissing": "La réponse de facturation Grok ne contient pas l'utilisation des crédits",
           "grokUsageUnauthorizedHttp": "Requête d'utilisation Grok non autorisée (HTTP {{status}})",
@@ -7301,7 +7301,7 @@
           "noCredentials": "Aucun identifiant",
           "fetchAborted": "Récupération des limites de débit interrompue",
           "failedToLoadUsage": "Impossible de charger les données d'utilisation",
-          "ptyUsageTimeout": "Délai PTY dépassé — le panneau /usage ne s'est pas affiché",
+          "ptyUsageTimeout": "Délai PTY dépassé: le panneau /usage ne s'est pas affiché",
           "cliExitedBeforeUsage": "La CLI s'est arrêtée avant l'affichage de /usage",
           "cliExitedBeforeStatus": "La CLI s'est arrêtée avant que le statut soit disponible",
           "quotaFetchFailed": "Échec de la récupération du quota ({{status}})",
@@ -7319,7 +7319,7 @@
           "rpcFailed": "Échec RPC",
           "signInWithChatgpt": "Se connecter avec ChatGPT",
           "codexCliNotFound": "CLI Codex introuvable",
-          "codexCliCannotRun": "CLI Codex trouvée mais impossible à exécuter — Node.js n'est peut-être pas dans votre PATH",
+          "codexCliCannotRun": "CLI Codex trouvée mais impossible à exécuter, Node.js n'est peut-être pas dans votre PATH",
           "rpcProcessExited": "Le processus RPC s'est arrêté de manière inattendue",
           "ptyTimeout": "Délai PTY dépassé",
           "failedToParseCliOutput": "Impossible d'analyser la sortie de la CLI",
@@ -7328,12 +7328,12 @@
           "codexResetFailedHttp": "Échec de la réinitialisation Codex : HTTP {{status}}",
           "codexResetUnknownOutcome": "Résultat de la réinitialisation Codex inconnu",
           "codexResetIdempotencyRequired": "Une clé d'idempotence est requise pour la réinitialisation Codex",
-          "noSubscriptionApiKeyBilling": "Aucun abonnement — facturation par clé API",
+          "noSubscriptionApiKeyBilling": "Aucun abonnement: facturation par clé API",
           "claudeWaitingCredentialRotate": "L'actualisation de l'utilisation de Claude attend que le terminal Claude actif renouvelle ses identifiants.",
           "unknown": "Erreur inconnue",
           "codexTemporarilyRateLimited": "L’utilisation de Codex est temporairement soumise à une limite de débit.",
-          "copilotNoLocalSignIn": "Aucune connexion GitHub Copilot CLI trouvée sur cet ordinateur — exécutez `copilot login` dans un terminal.",
-          "copilotNoWslSignIn": "Aucune connexion GitHub Copilot CLI trouvée dans WSL ({{distro}}) — exécutez-y `copilot login`.",
+          "copilotNoLocalSignIn": "Aucune connexion GitHub Copilot CLI trouvée sur cet ordinateur, exécutez `copilot login` dans un terminal.",
+          "copilotNoWslSignIn": "Aucune connexion GitHub Copilot CLI trouvée dans WSL ({{distro}}), exécutez-y `copilot login`.",
           "copilotUnexpectedUsageResponse": "Réponse inattendue de l’API d’utilisation de GitHub Copilot.",
           "copilotCreditsNotReadYet": "Connexion Copilot CLI trouvée, mais les crédits IA n’ont pas encore pu être lus. Exécutez une commande Copilot CLI ou connectez-vous au même compte avec `gh auth login`.",
           "grokRefreshCancelled": "L’actualisation de l’utilisation de Grok a été annulée.",

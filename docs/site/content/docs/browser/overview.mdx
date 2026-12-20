@@ -5,7 +5,7 @@ description: Every Ceruden worktree includes a real Chromium browser with scoped
 
 import { ImagePlaceholder } from '@/components/docs/prose'
 
-Every Ceruden worktree has its own browser. It's a real Chromium window — address bar, history, devtools — embedded in a pane. Tabs are scoped to the worktree, so the app you're building against stays out of the way of your other work.
+Every Ceruden worktree has its own browser. It's a real Chromium window, address bar, history, devtools, embedded in a pane. Tabs are scoped to the worktree, so the app you're building against stays out of the way of your other work.
 
 <ImagePlaceholder
   src="/docs/videos/ceruden-design-mode.mp4"
@@ -14,15 +14,15 @@ Every Ceruden worktree has its own browser. It's a real Chromium window — addr
 
 ## Controls
 
-- Address bar with history and fuzzy URL completion. Non-URL text searches with your [Default Search Engine](/docs/settings) — the same engine the [new-tab omnibox](/docs/model/quick-open#new-tab-omnibox) uses. Prefix a query with `?` in the **+** field to force search. Double-click a word to select it, like other browsers.
-- Back / forward / reload / stop. Hover the reload control for the normal-reload shortcut; right-click (or long-press) for **Reload** and **Hard Reload** with their shortcuts — hard reload bypasses the cache when you're iterating on local frontend assets.
-- `Cmd-F` — find in page.
+- Address bar with history and fuzzy URL completion. Non-URL text searches with your [Default Search Engine](/docs/settings). The same engine the [new-tab omnibox](/docs/model/quick-open#new-tab-omnibox) uses. Prefix a query with `?` in the **+** field to force search. Double-click a word to select it, like other browsers.
+- Back / forward / reload / stop. Hover the reload control for the normal-reload shortcut; right-click (or long-press) for **Reload** and **Hard Reload** with their shortcuts, hard reload bypasses the cache when you're iterating on local frontend assets.
+- `Cmd-F`, find in page.
 - Open **⋯ → Open browser devtools** to inspect the current page. You can dock the tools to a side of the pane, resize them, or pop them out when you need more room for the page.
 - A tab that is playing sound shows a speaker indicator; select it to mute or unmute that tab. When you hover or focus a link, Ceruden shows its destination at the bottom of the page.
 - Use **Annotate** and its arrow menu to annotate or grab a page element or draw on a screenshot. The **⋯** menu contains browser actions, including zoom, **Fit to Width**, viewport size, profiles, and extensions. **Fit to Width** scales the current site's content to the pane and stays saved for that site and browser profile; toggle it again or use the address-bar chip to stop. Non-default zoom and viewport sizes appear in the address field; select a chip to reset them. See [Design Mode](/docs/browser/design-mode).
 - Paste a local `file://` link into the new tab menu to open a file or folder in Ceruden’s browser.
-- `Cmd-T` — new tab, scoped to this worktree. On macOS, `Cmd-Option-B` opens a browser tab in a split to the right; you can change this shortcut in Settings → Keyboard.
-- `Cmd-Shift-T` — reopen last closed tab.
+- `Cmd-T`, new tab, scoped to this worktree. On macOS, `Cmd-Option-B` opens a browser tab in a split to the right; you can change this shortcut in Settings → Keyboard.
+- `Cmd-Shift-T`, reopen last closed tab.
 - Links and `window.open` follow Chrome's routing: a page link or script-opened tab that would open a new tab in Chrome opens a new Ceruden tab in a visible browser pane when available, using the opener tab's browser profile. Named or OAuth-style popups can still open in a separate window.
 - New tabs load in the background even when they are not active, so their URL, title, and navigation state are ready when you switch to them. Restored inactive tabs may still load lazily.
 - HTML previews expose their document path in the address bar. Enter a web URL to convert the preview into a browser tab in place; enter a workspace HTML path in a browser tab to convert it back to a preview. **Back** crosses the conversion when the tab has no intervening history.
@@ -35,7 +35,7 @@ Tabs are filtered per worktree. Switching worktrees restores that worktree's bro
 
 <ImagePlaceholder
   src="/docs/videos/browser-2-demo.mp4"
-  caption="Per-worktree browser tabs with persistent sessions — one click imports cookies from Chrome, Edge, or Vivaldi. Google logins are not imported; sign in to Google directly in Ceruden."
+  caption="Per-worktree browser tabs with persistent sessions, one click imports cookies from Chrome, Edge, or Vivaldi. Google logins are not imported; sign in to Google directly in Ceruden."
 />
 
 ## Memory Saver
@@ -83,7 +83,7 @@ Browser downloads appear in a shelf under the toolbar while they are active or r
 
 ## Share as artifact
 
-Local HTML files opened in the worktree browser can use **Share as artifact** in the address field to mint a public view link through your signed-in Ceruden account (same publishing gate and management surface as Markdown). Shared content is limited to **10 MiB** per file. Relative HTML assets are not uploaded — share a self-contained file or use absolute asset URLs. See [Settings → Artifacts](/docs/settings#artifacts) and [CLI reference → Artifacts](/docs/cli/reference#artifacts).
+Local HTML files opened in the worktree browser can use **Share as artifact** in the address field to mint a public view link through your signed-in Ceruden account (same publishing gate and management surface as Markdown). Shared content is limited to **10 MiB** per file. Relative HTML assets are not uploaded, share a self-contained file or use absolute asset URLs. See [Settings → Artifacts](/docs/settings#artifacts) and [CLI reference → Artifacts](/docs/cli/reference#artifacts).
 
 ## Viewport-size emulation
 
@@ -91,14 +91,14 @@ Set a custom viewport size on a browser tab to test responsive layouts without r
 
 ## Automation
 
-The browser is also scriptable by agents via the [Ceruden CLI](/docs/cli/overview) — `ceru snapshot`, `ceru click`, `ceru fill`, and so on. Same browser you interact with, same tabs.
+The browser is also scriptable by agents via the [Ceruden CLI](/docs/cli/overview), `ceru snapshot`, `ceru click`, `ceru fill`, and so on. Same browser you interact with, same tabs.
 
 <ImagePlaceholder
   src="/docs/videos/ceruden-browser-use.mp4"
-  caption="Agent driving Ceruden's built-in browser via the CLI — same tabs, same session"
+  caption="Agent driving Ceruden's built-in browser via the CLI, same tabs, same session"
 />
 
 ## Next steps
 
-- [Design Mode](/docs/browser/design-mode) — turn the browser into a pointer-to-code feedback loop.
-- [Browser-use profiles](/docs/browser/profiles) — run the browser with a specific login, cookie jar, or browser identity.
+- [Design Mode](/docs/browser/design-mode), turn the browser into a pointer-to-code feedback loop.
+- [Browser-use profiles](/docs/browser/profiles). Run the browser with a specific login, cookie jar, or browser identity.

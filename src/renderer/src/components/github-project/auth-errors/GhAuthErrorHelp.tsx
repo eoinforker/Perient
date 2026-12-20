@@ -196,7 +196,7 @@ export function buildRemediation(
     return {
       summary: t(
         'projectViews.authHelp.envTokenActive',
-        "`{{varName}}` is set in your environment, so `gh` is using that token instead of your keyring login. `gh auth refresh` cannot modify env-supplied tokens — that's why running it didn't help.",
+        "`{{varName}}` is set in your environment, so `gh` is using that token instead of your keyring login. `gh auth refresh` cannot modify env-supplied tokens, that's why running it didn't help.",
         { varName }
       ),
       detail: `${removal} ${fallback}`,

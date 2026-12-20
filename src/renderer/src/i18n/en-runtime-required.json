@@ -89,6 +89,8 @@
   },
   "aiVault": {
     "scanIssues": {
+      "cerudenJournalScanIncomplete": "Ceruden chat history scan incomplete: {{detail}}",
+      "cerudenJournalScannerUnavailable": "Ceruden chat history was skipped because its scanner could not start.",
       "invalidResultsSkipped_one": "Skipped {{count}} invalid Agent Session History result entry.",
       "invalidResultsSkipped_other": "Skipped {{count}} invalid Agent Session History result entries.",
       "issuesOmitted": "Additional scan issues were omitted.",
@@ -100,9 +102,7 @@
       "openCodeWslDatabaseUnsupported": "{{label}} sessions inside WSL can't be searched from Windows yet.",
       "openCodeWslReaderNotPrepared": "The WSL SQLite reader is not prepared. Refresh Vault to retry.",
       "openCodeWslReaderPreparing": "Preparing the WSL SQLite reader. Refresh Vault after setup finishes.",
-      "cerudenJournalScanIncomplete": "Ceruden chat history scan incomplete: {{detail}}",
-      "cerudenJournalScannerUnavailable": "Ceruden chat history was skipped because its scanner could not start.",
-      "scanTimedOut": "Session scan timed out after {{seconds}}s — the machine may be busy. Refresh to try again.",
+      "scanTimedOut": "Session scan timed out after {{seconds}}s. The machine may be busy. Refresh to try again.",
       "scanTimedOutOnSshHost": "Session scan timed out after {{seconds}}s on this SSH host. Refresh to try again.",
       "scannerBusy": "Too many session scans in flight. Wait a moment, then refresh.",
       "scannerMissing": "The session scanner is missing from this Ceruden install. Reinstalling Ceruden restores it.",
@@ -954,8 +954,8 @@
         "HostRemoveDialog": {
           "alsoRemoveWorkspaces_one": "Also remove this workspace from Ceruden",
           "alsoRemoveWorkspaces_other": "Also remove these {{count}} workspaces from Ceruden",
-          "hostKeepsWorkspaces_one": "Removes {{host}} and its credentials from this computer. Its {{count}} workspace stays in Ceruden — remote files are not touched.",
-          "hostKeepsWorkspaces_other": "Removes {{host}} and its credentials from this computer. Its {{count}} workspaces stay in Ceruden — remote files are not touched."
+          "hostKeepsWorkspaces_one": "Removes {{host}} and its credentials from this computer. Its {{count}} workspace stays in Ceruden, remote files are not touched.",
+          "hostKeepsWorkspaces_other": "Removes {{host}} and its credentials from this computer. Its {{count}} workspaces stay in Ceruden, remote files are not touched."
         },
         "HostSectionHeader": {
           "workspaceCount_one": "{{count}} workspace",
@@ -1189,10 +1189,10 @@
           "PortsStatusSegment": {
             "portsAria_one": "Ports, {{count}} workspace port",
             "portsAria_other": "Ports, {{count}} workspace ports",
-            "portsTooltipWithExternal_one": "Ports — {{count}} workspace port · {{externalCount}} external",
-            "portsTooltipWithExternal_other": "Ports — {{count}} workspace ports · {{externalCount}} external",
-            "portsTooltip_one": "Ports — {{count}} workspace port",
-            "portsTooltip_other": "Ports — {{count}} workspace ports"
+            "portsTooltipWithExternal_one": "Ports: {{count}} workspace port · {{externalCount}} external",
+            "portsTooltipWithExternal_other": "Ports: {{count}} workspace ports · {{externalCount}} external",
+            "portsTooltip_one": "Ports: {{count}} workspace port",
+            "portsTooltip_other": "Ports: {{count}} workspace ports"
           },
           "RemoteServerUpdateStatusSegment": {
             "failedCount_one": "{{count}} server update failed",
@@ -1442,7 +1442,7 @@
           "claudeWaitingCredentialRotate": "Claude usage refresh is waiting for the live Claude terminal to rotate its credentials.",
           "cliExitedBeforeStatus": "CLI exited before status was available",
           "cliExitedBeforeUsage": "CLI exited before /usage rendered",
-          "codexCliCannotRun": "Codex CLI found but could not run — Node.js may not be in your PATH",
+          "codexCliCannotRun": "Codex CLI found but could not run, Node.js may not be in your PATH",
           "codexCliNotFound": "Codex CLI not found",
           "codexHomeUnavailable": "Codex home unavailable",
           "codexNotSignedIn": "Codex not signed in",
@@ -1454,8 +1454,8 @@
           "codexSignInStatusUnavailable": "Codex sign-in status is unavailable",
           "codexTemporarilyRateLimited": "Codex usage is temporarily rate limited.",
           "copilotCreditsNotReadYet": "Copilot CLI login found, but AI credits could not be read yet. Run a Copilot CLI command or sign in to the same account with `gh auth login`.",
-          "copilotNoLocalSignIn": "No GitHub Copilot CLI sign-in found on this computer — run `copilot login` in a terminal.",
-          "copilotNoWslSignIn": "No GitHub Copilot CLI sign-in found in WSL ({{distro}}) — run `copilot login` there.",
+          "copilotNoLocalSignIn": "No GitHub Copilot CLI sign-in found on this computer. Run `copilot login` in a terminal.",
+          "copilotNoWslSignIn": "No GitHub Copilot CLI sign-in found in WSL ({{distro}}). Run `copilot login` there.",
           "copilotUnexpectedUsageResponse": "Unexpected response from GitHub Copilot usage API.",
           "couldNotParseUsageAnyWorkspace": "Could not parse usage data from any available workspace",
           "couldNotParseUsagePage": "Could not parse usage data from page",
@@ -1473,7 +1473,7 @@
           "grokBillingUsageMissing": "Grok billing response did not include credit usage",
           "grokBuild2UsageUnsupported": "Grok usage is not available yet for Grok Build 2.0 sign-ins",
           "grokCapabilityCheckFailed": "Grok CLI capability check failed",
-          "grokNotSignedIn": "Not signed in to Grok — run grok login",
+          "grokNotSignedIn": "Not signed in to Grok. Run grok login",
           "grokRefreshCancelled": "Grok usage refresh was cancelled.",
           "grokUsageFailedHttp": "Grok usage request failed (HTTP {{status}})",
           "grokUsageRequestFailed": "Grok usage request failed",
@@ -1485,13 +1485,13 @@
           "kimiCredentialsUnreadable": "Unable to read Kimi credentials",
           "kimiNotSignedIn": "Not signed in to Kimi Code",
           "kimiQuotaWindowsMissing": "Kimi usage response did not include quota windows",
-          "kimiSessionExpiredLocal": "Kimi session expired — run kimi on the computer running Ceruden, then retry usage.",
-          "kimiSessionExpiredWsl": "Kimi session expired — run kimi inside WSL ({{distro}}), then retry usage.",
-          "kimiSessionExpiredWslDefault": "Kimi session expired — run kimi in the default WSL distro, then retry usage.",
+          "kimiSessionExpiredLocal": "Kimi session expired: run kimi on the computer running Ceruden, then retry usage.",
+          "kimiSessionExpiredWsl": "Kimi session expired: run kimi inside WSL ({{distro}}), then retry usage.",
+          "kimiSessionExpiredWslDefault": "Kimi session expired: run kimi in the default WSL distro, then retry usage.",
           "kimiUsageFailedHttp": "Kimi usage request failed (HTTP {{status}})",
           "kimiUsageRequestFailed": "Kimi usage request failed",
           "kimiUsageUnauthorizedHttp": "Kimi usage request unauthorized (HTTP {{status}})",
-          "minimaxAuthCookieMissing": "MiniMax auth cookie not found — paste a Cookie header with _token",
+          "minimaxAuthCookieMissing": "MiniMax auth cookie not found, paste a Cookie header with _token",
           "minimaxCookieDecryptFailed": "MiniMax session cookie could not be decrypted",
           "minimaxCookieNotConfigured": "MiniMax session cookie not configured",
           "minimaxInvalidUsageResponse": "Invalid MiniMax usage response",
@@ -1504,7 +1504,7 @@
           "museApiKeySignIn": "Muse usage is unavailable. Muse is signed in with an API key, not a subscription.",
           "museNoAllowance": "Muse usage is unavailable. This account has no Muse subscription allowance.",
           "noCredentials": "No credentials",
-          "noSubscriptionApiKeyBilling": "No subscription plan — API key billing",
+          "noSubscriptionApiKeyBilling": "No subscription plan: API key billing",
           "opencodeConsoleSignInRejected": "OpenCode Console rejected the saved sign-in. Open OpenCode and run /connect, or add an OpenCode Go key in Settings.",
           "opencodeCredentialDatabaseUnreadable": "Could not read OpenCode's credential database, so OPENCODE_API_KEY was not used; it may be a Zen key. Add your OpenCode Go key in Settings, or retry.",
           "opencodeGoApiKeyRejected": "The OpenCode Go API key was rejected. Run /connect in OpenCode, or replace the key in Settings.",
@@ -1515,11 +1515,11 @@
           "opencodeGoNoCredentials": "No OpenCode Go API key or session cookie configured",
           "opencodeGoNoSubscription": "This OpenCode account has no OpenCode Go subscription. Subscribe at opencode.ai to see Go usage.",
           "opencodeGoUnparseable": "Could not parse OpenCode Go usage response",
-          "opencodeNoAuthCookie": "No auth cookie found — paste the full Cookie header from opencode.ai DevTools",
-          "opencodeNoWorkspaceId": "No workspace ID found — set a Workspace ID override in settings",
+          "opencodeNoAuthCookie": "No auth cookie found, paste the full Cookie header from opencode.ai DevTools",
+          "opencodeNoWorkspaceId": "No workspace ID found. Set a Workspace ID override in settings",
           "opencodeNoWorkspaceIdShort": "No workspace ID found",
           "ptyTimeout": "PTY timeout",
-          "ptyUsageTimeout": "PTY timeout — /usage panel did not render",
+          "ptyUsageTimeout": "PTY timeout: /usage panel did not render",
           "quotaFetchFailed": "Quota fetch failed ({{status}})",
           "rpcFailed": "RPC failed",
           "rpcProcessExited": "RPC process exited unexpectedly",
@@ -1679,7 +1679,7 @@
       "confirmLinear": "Update Linear issues as you",
       "confirmMaySkipApprovals": "May act without asking first",
       "confirmNoApprovals": "Acts without asking first",
-      "confirmRoleScope": "Anyone with {{roles}} in {{server}} — including people added later — can ask {{name}}.",
+      "confirmRoleScope": "Anyone with {{roles}} in {{server}}, including people added later, can ask {{name}}.",
       "confirmWarning": "They’ll act as you on {{computer}}.",
       "controlBrief": "They can act as you here.",
       "controlBriefIfAdded": "Anyone you add can act as you here.",
@@ -2247,15 +2247,15 @@
         "noFailedChecks": "No failed GitHub Actions checks to rerun.",
         "noRerunnableChecks": "No rerunnable checks found.",
         "pullRequestIdUnresolved": "Could not resolve GitHub pull request ID",
-        "pullRequestNotFound": "Pull request not found — it may have been deleted.",
+        "pullRequestNotFound": "Pull request not found. It may have been deleted.",
         "pullRequestPermissionDenied": "You don't have permission to edit this pull request. Check your GitHub token scopes.",
         "pullRequestUpdateFailed": "Failed to update pull request: {{detail}}",
         "rateLimited": "GitHub rate limit hit. Try again in a few minutes.",
         "repoUnresolved": "Could not resolve GitHub owner/repo for this repository",
         "rerunFailed": "Failed to rerun checks: {{detail}}",
         "rerunPermissionDenied": "You don't have permission to rerun checks on this repository. Check your GitHub token scopes.",
-        "rerunRejected": "Could not rerun checks — {{detail}}",
-        "rerunTargetNotFound": "GitHub resource to rerun was not found — it may have expired or been deleted.",
+        "rerunRejected": "Could not rerun checks, {{detail}}",
+        "rerunTargetNotFound": "GitHub resource to rerun was not found. It may have expired or been deleted.",
         "reviewerRequired": "Enter at least one reviewer",
         "stackAutoMergeUnsupported": "GitHub does not support auto-merge for stacked pull requests.",
         "stackMergeInvalidResponse": "GitHub returned an invalid stack merge response.",
@@ -2278,11 +2278,11 @@
         "readyTitleConflict": "Cannot update the title while marking a merge request ready",
         "unexpectedResponse": "Unexpected response from GitLab"
       },
-      "invalidRequest": "Invalid request — {{detail}}",
-      "invalidUpdate": "Invalid update — {{detail}}",
-      "issueNotFound": "Issue not found — it may have been deleted.",
+      "invalidRequest": "Invalid request: {{detail}}",
+      "invalidUpdate": "Invalid update: {{detail}}",
+      "issueNotFound": "Issue not found: it may have been deleted.",
       "issueUpdateFailed": "Failed to update issue: {{detail}}",
-      "networkError": "Network error — check your connection.",
+      "networkError": "Network error: check your connection.",
       "titleRequired": "Title is required"
     },
     "startPoint": {
@@ -2807,6 +2807,14 @@
         "accountSwitchToUnknown": "Finishing this turn on {{from}}. Your next message uses the selected account.",
         "antigravityNativeAccountChanged": "The native Antigravity account changed. Select the account again in Accounts before launching agy.",
         "antigravityOutdated": "Your Antigravity CLI is older than 1.5.15. A background subagent can be stopped when this chat goes idle, and a finished background command may not show until your next message. Run \"agy update\", then start a new chat.",
+        "cerudenStopCanContinue": "You can continue in this conversation.",
+        "cerudenStopCrash": "Ceruden on {{machine}} stopped unexpectedly while this response was in progress.",
+        "cerudenStopQuit": "Ceruden on {{machine}} was closed while this response was in progress.",
+        "cerudenStopReboot": "{{machine}} restarted while this response was in progress.",
+        "cerudenStopRebootUnnamed": "The remote server restarted while this response was in progress.",
+        "cerudenStopRemote": "Ceruden on {{machine}} stopped while this response was in progress.",
+        "cerudenStopUnnamedServer": "the remote server",
+        "cerudenStopUpdate": "Ceruden on {{machine}} restarted for an update while this response was in progress.",
         "codexModelRerouted": "Codex switched models: {{from}} → {{to}}.",
         "compaction": "Context compacted",
         "contextCleared": "Context cleared",
@@ -2819,14 +2827,6 @@
         "historyRepaired": "Part of this chat's history couldn't be loaded.",
         "idleCompaction": "Context compacted while idle",
         "modelFallback": "Claude switched models: {{from}} → {{to}}.",
-        "cerudenStopCanContinue": "You can continue in this conversation.",
-        "cerudenStopCrash": "Ceruden on {{machine}} stopped unexpectedly while this response was in progress.",
-        "cerudenStopQuit": "Ceruden on {{machine}} was closed while this response was in progress.",
-        "cerudenStopReboot": "{{machine}} restarted while this response was in progress.",
-        "cerudenStopRebootUnnamed": "The remote server restarted while this response was in progress.",
-        "cerudenStopRemote": "Ceruden on {{machine}} stopped while this response was in progress.",
-        "cerudenStopUnnamedServer": "the remote server",
-        "cerudenStopUpdate": "Ceruden on {{machine}} restarted for an update while this response was in progress.",
         "permissionNextMessage": "{{mode}} applies from your next message. Stop this reply to apply it now.",
         "permissionOwnNextMessage": "{{agent}} settings apply from your next message. Stop this reply to apply them now.",
         "plan": "Plan",
@@ -3402,6 +3402,9 @@
     "antigravityKeychainUnanswered": "The keychain didn't answer. Unlock it and try again.",
     "antigravityMultipleSignInRequests": "Antigravity started more than one Google sign-in request.",
     "antigravitySigningInSelectLater": "Antigravity is signing in. Select an account after it finishes.",
+    "cerudenAccountCertificateFailed": "Ceruden couldn’t verify the sign-in server’s certificate ({{code}}). Check your network or proxy settings.",
+    "cerudenAccountOrgNotApproved": "This device is managed by your organization. Sign in with an account belonging to an approved organization.",
+    "cerudenAccountOrgPolicyInvalid": "This device has an invalid organization policy ({{error}}). Contact your IT administrator.",
     "claudeUnrenderableContent": "Claude sent content Ceruden cannot display yet",
     "commandNotStarted": "The command has not started yet.",
     "desktopClientSteps": "In Google Cloud Console, open Credentials ({{page}}), choose Create credentials › OAuth client ID › Desktop app, then click Download JSON in the \"OAuth client created\" dialog.",
@@ -3430,9 +3433,6 @@
     "googleSignInSaveFailed": "Ceruden couldn’t save the Google account on this computer. Try again.",
     "mcpServerRemoved": "Ceruden removed this server. Your next message restarts the chat without it.",
     "noMergeInProgress": "There is no merge in progress.",
-    "cerudenAccountCertificateFailed": "Ceruden couldn’t verify the sign-in server’s certificate ({{code}}). Check your network or proxy settings.",
-    "cerudenAccountOrgNotApproved": "This device is managed by your organization. Sign in with an account belonging to an approved organization.",
-    "cerudenAccountOrgPolicyInvalid": "This device has an invalid organization policy ({{error}}). Contact your IT administrator.",
     "piDialogTooLarge": "Pi requested a dialog that was too large or exceeded the open dialog limit, so Ceruden cancelled it.",
     "rebaseStateChanged": "Rebase state changed while checking.",
     "skillSourceAntigravityPlugin": "Antigravity plugin {{plugin}}",
@@ -3474,12 +3474,6 @@
     }
   },
   "perfNotices": {
-    "hiddenTabs": {
-      "descriptionOneHour_one": "You have {{count}} tab you haven't viewed in over an hour. Turn on Memory Saver to free up its memory.",
-      "descriptionOneHour_other": "You have {{count}} tabs you haven't viewed in over an hour. Turn on Memory Saver to free up their memory.",
-      "description_one": "You have {{count}} tab you haven't viewed in over {{hours}} hours. Turn on Memory Saver to free up its memory.",
-      "description_other": "You have {{count}} tabs you haven't viewed in over {{hours}} hours. Turn on Memory Saver to free up their memory."
-    },
     "cerudenChatHistory": {
       "confirmDescription_one": "Deletes {{count, number}} chat from workspaces you've already deleted. Ceruden will also delete them automatically from now on (you can turn it off in <settingsLink>Settings > Agents</settingsLink>). Chats in your current workspaces stay.",
       "confirmDescription_other": "Deletes {{count, number}} chats from workspaces you've already deleted. Ceruden will also delete them automatically from now on (you can turn it off in <settingsLink>Settings > Agents</settingsLink>). Chats in your current workspaces stay.",
@@ -3487,6 +3481,12 @@
       "deleted_other": "Deleted {{count, number}} old chats",
       "left_one": "{{count, number}} chat wasn't deleted this time.",
       "left_other": "{{count, number}} chats weren't deleted this time."
+    },
+    "hiddenTabs": {
+      "descriptionOneHour_one": "You have {{count}} tab you haven't viewed in over an hour. Turn on Memory Saver to free up its memory.",
+      "descriptionOneHour_other": "You have {{count}} tabs you haven't viewed in over an hour. Turn on Memory Saver to free up their memory.",
+      "description_one": "You have {{count}} tab you haven't viewed in over {{hours}} hours. Turn on Memory Saver to free up its memory.",
+      "description_other": "You have {{count}} tabs you haven't viewed in over {{hours}} hours. Turn on Memory Saver to free up their memory."
     }
   },
   "perient": {
@@ -3554,8 +3554,8 @@
   },
   "projectViews": {
     "error": {
-      "tooLargeCount_one": "This view has {{count}} item — too large to render in Ceruden. Narrow the view's filter on GitHub.",
-      "tooLargeCount_other": "This view has {{count}} items — too large to render in Ceruden. Narrow the view's filter on GitHub."
+      "tooLargeCount_one": "This view has {{count}} item, too large to render in Ceruden. Narrow the view's filter on GitHub.",
+      "tooLargeCount_other": "This view has {{count}} items, too large to render in Ceruden. Narrow the view's filter on GitHub."
     }
   },
   "resourceManager": {
@@ -4023,13 +4023,13 @@
         "wsl1": "{{distro}} runs WSL 1, which Ceruden no longer supports. Convert it to WSL 2 in a Windows terminal with: {{command}}"
       },
       "statusDetails": {
+        "cerudendUnanswered": "Ceruden’s server in the distro didn’t answer.",
         "guestUnanswered": "The distro is running but didn’t answer Ceruden’s check.",
         "installLockWaitGivesUp_one": "Waiting for another Ceruden install in this distro to finish. If it doesn’t, Ceruden stops waiting in about {{count}} minute.",
         "installLockWaitGivesUp_other": "Waiting for another Ceruden install in this distro to finish. If it doesn’t, Ceruden stops waiting in about {{count}} minutes.",
         "installLockWaitHolderGone": "The other Ceruden install in this distro stopped. Ceruden takes over in a few seconds.",
         "installLockWait_one": "Waiting for another Ceruden install in this distro to finish. If it doesn’t, Ceruden takes over in about {{count}} minute.",
         "installLockWait_other": "Waiting for another Ceruden install in this distro to finish. If it doesn’t, Ceruden takes over in about {{count}} minutes.",
-        "cerudendUnanswered": "Ceruden’s server in the distro didn’t answer.",
         "peerCheckFailed": "Ceruden couldn’t ask the WSL host whether another Ceruden on this computer still uses it: {{detail}}",
         "removalUnrecorded": "Ceruden couldn’t record what this Remove left running: {{detail}}",
         "restartGaveUp_one": "Could not restart the Ceruden server in {{distro}} after {{count}} attempt",
@@ -4295,7 +4295,7 @@
       "serveRestartPrepareFailed": "Could not prepare the supervised server restart. Ceruden remains running.",
       "serveUpdateIncomplete": "The server update did not complete: {{reason}}",
       "unknownReleaseChannel": "Unknown release channel \"{{channel}}\".",
-      "unsignedDevChannel": "{{channel}} builds are unsigned, and this signed build only installs updates signed by Ceruden's publisher. Download the installer from the release page and run it once — updates work normally from there, including back to Stable.",
+      "unsignedDevChannel": "{{channel}} builds are unsigned, and this signed build only installs updates signed by Ceruden's publisher. Download the installer from the release page and run it once, updates work normally from there, including back to Stable.",
       "updateServerUnreachable": "Couldn't reach the update server. Try again in a few minutes."
     }
   },

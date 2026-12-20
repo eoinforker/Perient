@@ -77,11 +77,11 @@ export function MobilePrTabBody({
     tab.provider === 'gitlab'
       ? t(
           'components.prSidebar.notPermittedGitLab',
-          'Not permitted — your GitLab account is not connected.'
+          'Not permitted: your GitLab account is not connected.'
         )
       : t(
           'components.prSidebar.notPermitted',
-          'Not permitted — your GitHub account is not connected.'
+          'Not permitted: your GitHub account is not connected.'
         )
   if (branch === 'loading') {
     const title =

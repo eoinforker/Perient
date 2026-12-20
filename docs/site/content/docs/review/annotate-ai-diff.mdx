@@ -5,7 +5,7 @@ description: Leave inline comments on single or multi-line hunks in Ceruden's di
 
 import { ImagePlaceholder } from '@/components/docs/prose'
 
-Annotate AI Diff is Ceruden's inline review loop for agent-generated code. You leave comments on any line of any AI-generated hunk, then send them back to the agent as a single batch for revision — no copying line numbers, no context-switching.
+Annotate AI Diff is Ceruden's inline review loop for agent-generated code. You leave comments on any line of any AI-generated hunk, then send them back to the agent as a single batch for revision, no copying line numbers, no context-switching.
 
 <ImagePlaceholder
   src="/docs/videos/annotate-ai-diff.mp4"
@@ -16,7 +16,7 @@ Annotate AI Diff is Ceruden's inline review loop for agent-generated code. You l
 
 1. Hover any line in the diff. A **+** appears in the gutter. Drag across adjacent lines, or hold `Shift` while extending the selection, to comment on a multi-line range. Ceruden keeps the range inside the hunk and labels it with the selected line span.
 1. Click it (or press `c` with the cursor on the line).
-1. Type your feedback — markdown supported.
+1. Type your feedback: markdown supported.
 1. Press `Enter` or `Cmd/Ctrl-Enter` to save, `Shift-Enter` for a new line, or `Esc` to cancel.
 
 Comments pin to the exact line; Ceruden tracks them across edits so they follow the line if the diff shifts.
@@ -33,6 +33,6 @@ Sending comments one at a time causes the agent to swing back and forth. Batchin
 
 ## Reply, resolve, re-review
 
-- Comments stay pinned after the agent revises — use them to verify the fix.
+- Comments stay pinned after the agent revises. Use them to verify the fix.
 - Click **Resolve** to collapse a thread.
 - Unresolved comments are part of the next batch if you hit **Send** again.

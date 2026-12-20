@@ -6,9 +6,9 @@ import './globals.css'
 const siteUrl = 'https://ceruden.com'
 
 export const metadata: Metadata = {
-  title: 'Ceruden Docs — Agent Development Environment Documentation',
+  title: 'Ceruden Docs: Agent Development Environment Documentation',
   description:
-    'Product documentation for Ceruden — the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other AI coding agents across isolated git worktrees.',
+    'Product documentation for Ceruden. The open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other AI coding agents across isolated git worktrees.',
   metadataBase: new URL(siteUrl),
   applicationName: 'Ceruden',
   authors: [{ name: 'Ceruden', url: 'https://ceruden.com' }],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: 'Ceruden',
     title: 'Ceruden Docs',
     description:
-      'Product documentation for Ceruden — the open-source Agent Development Environment (ADE) for AI coding agents.',
+      'Product documentation for Ceruden. The open-source Agent Development Environment (ADE) for AI coding agents.',
     images: [
       {
         url: '/docs/og',
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     creator: '@ceruden_build',
     title: 'Ceruden Docs',
     description:
-      'Product documentation for Ceruden — the open-source Agent Development Environment (ADE) for AI coding agents.',
+      'Product documentation for Ceruden. The open-source Agent Development Environment (ADE) for AI coding agents.',
     images: ['/docs/og']
   },
   robots: {

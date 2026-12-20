@@ -195,7 +195,7 @@ export function DiscordTwoStepView({
                   <p className="text-xs leading-relaxed text-muted-foreground">
                     {t(
                       'bots.discord.setup.step2InviteHint',
-                      'Installs the Ceruden app only — never links anyone’s Discord account. Approve it yourself or send this one-time invite to a server admin.'
+                      'Installs the Ceruden app only, never links anyone’s Discord account. Approve it yourself or send this one-time invite to a server admin.'
                     )}
                   </p>
                   {ui.minting ? (

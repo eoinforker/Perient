@@ -176,7 +176,7 @@ export function CursorAccountsSection(): React.JSX.Element {
                       )
                   : t(
                       'auto.components.settings.CursorAccountsSection.expired',
-                      'Sign-in expired — run cursor-agent login on the computer running Ceruden, then click Refresh usage.'
+                      'Sign-in expired: run cursor-agent login on the computer running Ceruden, then click Refresh usage.'
                     )}
               </p>
             </>
@@ -254,7 +254,7 @@ export function CursorAccountsSection(): React.JSX.Element {
               <p className="text-xs text-destructive">
                 {t(
                   'auto.components.settings.CursorAccountsSection.staleUsage',
-                  'Last known usage — the latest refresh failed: {{reason}}',
+                  'Last known usage: the latest refresh failed: {{reason}}',
                   { reason: staleUsageError }
                 )}
               </p>

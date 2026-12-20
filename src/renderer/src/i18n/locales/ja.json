@@ -117,9 +117,9 @@
       "permissionsDescriptionOwnAgents": "新しいチャットは、設定 → Agent にある各 Agent の権限に従います。"
     },
     "terminal": {
-      "optionLayoutAlt": "ABCまたはU.S. — OptionはAlt/Escシーケンスを送信します",
+      "optionLayoutAlt": "ABCまたはU.S., OptionはAlt/Escシーケンスを送信します",
       "optionLayoutCompose": "この配列ではOptionで@、€、[、]などの文字を入力します",
-      "optionLayoutUnknown": "不明な配列 — Optionで文字を入力します（安全な既定値）",
+      "optionLayoutUnknown": "不明な配列, Optionで文字を入力します（安全な既定値）",
       "optionShortcutHint": "ショートカットには「両方」、記号入力には「オフ」、左右で使い分けるには「左」または「右」を選択します。",
       "windows": {
         "administratorDialogScope": "これによりアプリ全体の権限が変更されます。SSH と WSL はそれぞれ独自の権限を保持します。",
@@ -177,7 +177,7 @@
       },
       "wordSeparators": {
         "description": "ダブルクリック時に、スペースを含むこれらの文字を単語の区切りとして扱います。",
-        "noSpaceHint": "スペースが含まれていません — ダブルクリックするとスペースをまたいで選択されます。"
+        "noSpaceHint": "スペースが含まれていません, ダブルクリックするとスペースをまたいで選択されます。"
       },
       "fontSize": {
         "decrease": "フォントサイズを小さくする",
@@ -2299,7 +2299,7 @@
           "downloadDesc": "このマシン用のネイティブ Bun AOT ヘルパーバイナリを取得しています。いつでもキャンセルして標準ランタイムのまま利用できます。"
         },
         "verifying": "チェックサムを検証中…",
-        "stalled": "ダウンロードが停止しました — {{seconds}} 秒間データを受信していません。",
+        "stalled": "ダウンロードが停止しました, {{seconds}} 秒間データを受信していません。",
         "failed": "ダウンロードに失敗しました。",
         "downloading": "ダウンロード中…",
         "stalledHint": "ダウンロードの進行が止まっています。再試行するか、キャンセルして標準ランタイムを引き続き使用できます。",
@@ -2405,7 +2405,7 @@
     "moveWorkspaceToNewWindow": "ワークスペースを新規ウィンドウへ移動",
     "moveTabToNewWindow": "タブを新規ウィンドウへ移動",
     "moveBackToMainWindow": "メインウィンドウに戻す",
-    "windowTitleFormat": "{{title}} — Ceruden"
+    "windowTitleFormat": "{{title}} - Ceruden"
   },
   "tray": {
     "openCeruden": "Ceruden を開く",
@@ -2442,7 +2442,7 @@
       "noHosts": "一致するホストがありません",
       "noProjects": "一致するプロジェクトがありません",
       "selectAllMatching": "一致するものをすべて選択 ({{value0}})",
-      "selectedCollapsed": "{{value0}} 件選択中 — チップまたはクリアで解除",
+      "selectedCollapsed": "{{value0}} 件選択中, チップまたはクリアで解除",
       "clearHosts": "ホストをクリア",
       "clearProjects": "プロジェクトをクリア",
       "back": "戻る",
@@ -3506,7 +3506,7 @@
           "claudeWaitingCredentialRotate": "Claude の使用量の更新は、実行中の Claude ターミナルが認証情報をローテーションするのを待っています。",
           "cliExitedBeforeStatus": "ステータスを取得する前に CLI が終了しました",
           "cliExitedBeforeUsage": "/usage が表示される前に CLI が終了しました",
-          "codexCliCannotRun": "Codex CLI は見つかりましたが実行できませんでした — Node.js が PATH に含まれていない可能性があります",
+          "codexCliCannotRun": "Codex CLI は見つかりましたが実行できませんでした: Node.js が PATH に含まれていない可能性があります",
           "codexCliNotFound": "Codex CLI が見つかりません",
           "codexHomeUnavailable": "Codex のホームディレクトリを利用できません",
           "codexNotSignedIn": "Codex にサインインしていません",
@@ -3531,8 +3531,8 @@
           "grokBillingConfigMissing": "Grok の課金レスポンスに設定が含まれていませんでした",
           "grokBillingUsageMissing": "Grok の課金レスポンスにクレジット使用量が含まれていませんでした",
           "grokBuild2UsageUnsupported": "Grok Build 2.0 でサインインした場合、Grok の使用量はまだ表示できません",
-          "grokNotSignedIn": "Grok にサインインしていません — grok login を実行してください",
-          "grokSignInExpired": "Grok のサインインの有効期限が切れました — Ceruden を実行しているコンピュータで grok を実行し、求められたらサインインしてください。チャットメッセージを送る必要はありません。",
+          "grokNotSignedIn": "Grok にサインインしていません: grok login を実行してください",
+          "grokSignInExpired": "Grok のサインインの有効期限が切れました: Ceruden を実行しているコンピュータで grok を実行し、求められたらサインインしてください。チャットメッセージを送る必要はありません。",
           "grokUsageFailedHttp": "Grok の使用量リクエストに失敗しました（HTTP {{status}}）",
           "grokUsageRequestFailed": "Grok の使用量リクエストに失敗しました",
           "grokUsageUnauthorizedHttp": "Grok の使用量リクエストが認証されていません（HTTP {{status}}）",
@@ -3541,13 +3541,13 @@
           "kimiCredentialsUnreadable": "Kimi の認証情報を読み取れません",
           "kimiNotSignedIn": "Kimi Code にサインインしていません",
           "kimiQuotaWindowsMissing": "Kimi の使用量レスポンスにクォータの期間が含まれていませんでした",
-          "kimiSessionExpiredLocal": "Kimi のセッションの有効期限が切れました — Ceruden を実行しているコンピュータで kimi を実行してから、使用量の取得を再試行してください。",
-          "kimiSessionExpiredWsl": "Kimi のセッションの有効期限が切れました — WSL（{{distro}}）内で kimi を実行してから、使用量の取得を再試行してください。",
-          "kimiSessionExpiredWslDefault": "Kimi のセッションの有効期限が切れました — 既定の WSL ディストリビューションで kimi を実行してから、使用量の取得を再試行してください。",
+          "kimiSessionExpiredLocal": "Kimi のセッションの有効期限が切れました: Ceruden を実行しているコンピュータで kimi を実行してから、使用量の取得を再試行してください。",
+          "kimiSessionExpiredWsl": "Kimi のセッションの有効期限が切れました: WSL（{{distro}}）内で kimi を実行してから、使用量の取得を再試行してください。",
+          "kimiSessionExpiredWslDefault": "Kimi のセッションの有効期限が切れました: 既定の WSL ディストリビューションで kimi を実行してから、使用量の取得を再試行してください。",
           "kimiUsageFailedHttp": "Kimi の使用量リクエストに失敗しました（HTTP {{status}}）",
           "kimiUsageRequestFailed": "Kimi の使用量リクエストに失敗しました",
           "kimiUsageUnauthorizedHttp": "Kimi の使用量リクエストが認証されていません（HTTP {{status}}）",
-          "minimaxAuthCookieMissing": "MiniMax の認証 Cookie が見つかりません — _token を含む Cookie ヘッダーを貼り付けてください",
+          "minimaxAuthCookieMissing": "MiniMax の認証 Cookie が見つかりません, _token を含む Cookie ヘッダーを貼り付けてください",
           "minimaxCookieDecryptFailed": "MiniMax のセッション Cookie を復号できませんでした",
           "minimaxCookieNotConfigured": "MiniMax のセッション Cookie が設定されていません",
           "minimaxInvalidUsageResponse": "MiniMax の使用量レスポンスが無効です",
@@ -3557,13 +3557,13 @@
           "minimaxUnknownUsageError": "MiniMax の使用量の取得で不明なエラーが発生しました",
           "minimaxUsageFetchFailed": "MiniMax の使用量の取得に失敗しました（{{status}}）",
           "noCredentials": "認証情報がありません",
-          "noSubscriptionApiKeyBilling": "サブスクリプションプランなし — APIキーによる課金",
+          "noSubscriptionApiKeyBilling": "サブスクリプションプランなし, APIキーによる課金",
           "opencodeInvalidWorkspaceId": "ワークスペース ID の形式が無効です",
-          "opencodeNoAuthCookie": "認証 Cookie が見つかりません — opencode.ai の DevTools から Cookie ヘッダー全体を貼り付けてください",
-          "opencodeNoWorkspaceId": "ワークスペース ID が見つかりません — 設定でワークスペース ID の上書きを設定してください",
+          "opencodeNoAuthCookie": "認証 Cookie が見つかりません, opencode.ai の DevTools から Cookie ヘッダー全体を貼り付けてください",
+          "opencodeNoWorkspaceId": "ワークスペース ID が見つかりません, 設定でワークスペース ID の上書きを設定してください",
           "opencodeNoWorkspaceIdShort": "ワークスペース ID が見つかりません",
           "ptyTimeout": "PTY がタイムアウトしました",
-          "ptyUsageTimeout": "PTY がタイムアウトしました — /usage パネルが表示されませんでした",
+          "ptyUsageTimeout": "PTY がタイムアウトしました: /usage パネルが表示されませんでした",
           "quotaFetchFailed": "クォータの取得に失敗しました（{{status}}）",
           "rpcFailed": "RPC に失敗しました",
           "rpcProcessExited": "RPC プロセスが予期せず終了しました",
@@ -3579,8 +3579,8 @@
           "wslCodexHomeUnavailable": "{{distro}} の WSL Codex ホームディレクトリを利用できません",
           "wslKimiHomeUnavailable": "{{distro}} の WSL Kimi ホームディレクトリを利用できません",
           "codexTemporarilyRateLimited": "Codex の使用量取得は一時的にレート制限されています。",
-          "copilotNoLocalSignIn": "このコンピューターに GitHub Copilot CLI のサインイン情報が見つかりません — ターミナルで `copilot login` を実行してください。",
-          "copilotNoWslSignIn": "WSL ({{distro}}) に GitHub Copilot CLI のサインイン情報が見つかりません — そこで `copilot login` を実行してください。",
+          "copilotNoLocalSignIn": "このコンピューターに GitHub Copilot CLI のサインイン情報が見つかりません, ターミナルで `copilot login` を実行してください。",
+          "copilotNoWslSignIn": "WSL ({{distro}}) に GitHub Copilot CLI のサインイン情報が見つかりません, そこで `copilot login` を実行してください。",
           "copilotUnexpectedUsageResponse": "GitHub Copilot 使用量 API から予期しない応答がありました。",
           "copilotCreditsNotReadYet": "Copilot CLI のログイン情報は見つかりましたが、AI クレジットをまだ読み取れませんでした。Copilot CLI コマンドを実行するか、`gh auth login` で同じアカウントにサインインしてください。",
           "grokRefreshCancelled": "Grok の使用量更新がキャンセルされました。",
@@ -5170,7 +5170,7 @@
             "23b87ba9f7": "GitHub で開く",
             "4d2a77a119": "ファイル機能リクエスト",
             "55de4fb57a": "{{value0}}。 {{value1}} {{value2}} に機能リクエストを提出します。",
-            "2edf5e7e77": "{{value0}} — Ceruden はまだ {{value1}} プロジェクトビューをサポートしていません。 {{value2}} に機能リクエストを提出してください。",
+            "2edf5e7e77": "{{value0}}, Ceruden はまだ {{value1}} プロジェクトビューをサポートしていません。 {{value2}} に機能リクエストを提出してください。",
             "7245c3d7ac": "検索をクリア",
             "c5bc7ec007": "フィルターを表示: {{value0}}",
             "840c268665": "リポジトリを追加",
@@ -5240,7 +5240,7 @@
             "e077c79083": "日付なし"
           },
           "ProjectRoadmapBar": {
-            "cd68ccc17a": "{{value0}} — {{value1}}",
+            "cd68ccc17a": "{{value0}}, {{value1}}",
             "7d1220d979": "制限事項"
           },
           "ProjectPickerPanels": {
@@ -5595,7 +5595,7 @@
               "e4e5fed3b3": "追加を切り替え Enter",
               "c936c2d6d2": "テキストを挿入するだけでなく、すぐに送信してください。",
               "5fa607d807": "追加 Enter",
-              "767e4be3e3": "Enter を追加 — すぐに実行"
+              "767e4be3e3": "Enter を追加: すぐに実行"
             },
             "TerminalQuickCommandDialog": {
               "925b8e0f6e": "詳細設定",
@@ -5707,7 +5707,7 @@
             "42b283ecfc": "ホストが保存されたセッションを確認できなかったため、Ceruden はこのターミナルを安全に再接続できませんでした。 Ceruden は保存されたセッションを変更せずに残しました。今すぐ再接続を試みるには、「再試行」をクリックします。それでも再接続できない場合は、新規ターミナルを開きます。",
             "e16012e31e": "このセッションを所有していたターミナルデーモンが終了したため、セッションとそのスクロールバックを回復できませんでした。続行するには、新規ターミナルを開いてください。",
             "sessionUnavailable": "Ceruden はホスト上のこのペインのターミナルセッションに再接続できませんでした。続行するには、新規ターミナルを開いてください。",
-            "sourceRestoring": "このターミナルを再接続しています — その出力が再確立されています。セッションはまだ実行中です。",
+            "sourceRestoring": "このターミナルを再接続しています, その出力が再確立されています。セッションはまだ実行中です。",
             "ptyAllocationLimit": "システムはこれ以上 pty デバイスを割り当てられません。Ceruden または他のプログラムで使っていないターミナルをいくつか閉じてから、もう一度お試しください。",
             "terminalProcessLimit": "システムはこれ以上ターミナルプロセスを起動できません。使っていないターミナルを閉じるか、不要なプロセスを終了してから、もう一度お試しください。",
             "hostTerminalCap": "ホストではすでに Ceruden が許可する上限までターミナルが実行されています。不要になったターミナルを閉じてから、もう一度お試しください。",
@@ -5800,7 +5800,7 @@
             },
             "drop": {
               "handler": {
-                "0c77693641": "ワークツリーが準備できていません — しばらくしてから再試行してください。",
+                "0c77693641": "ワークツリーが準備できていません, しばらくしてから再試行してください。",
                 "ce8248b835": "ワークツリーのパスが使用できません。",
                 "internalTooManyPaths": "安全にターミナルへ貼り付けるにはドロップされたパスが多すぎます。",
                 "internalPathsTooLarge": "安全にターミナルへ貼り付けるにはパス一覧が大きすぎます。",
@@ -5864,7 +5864,7 @@
             "connectFailed": "SSH 接続に失敗しました",
             "title": "SSH 接続が必要です",
             "removedTitle": "SSH ホストが削除されました",
-            "removedBody": "このワークスペースの SSH ホストが削除されたため、接続できません。ワークスペースを削除してクリアしてください — リモートファイルはそのまま残ります。",
+            "removedBody": "このワークスペースの SSH ホストが削除されたため、接続できません。ワークスペースを削除してクリアしてください, リモートファイルはそのまま残ります。",
             "removeWorkspaceButton": "ワークスペースを削除"
           },
           "TerminalRemoteRuntimeReconnectBanner": {
@@ -5949,7 +5949,7 @@
             "liveCapDetail": "このホストではすでに十分な数の Agent が実行されています。セッションは保存されています。",
             "pressureDetail": "ホストに高い負荷がかかっています。セッションは保存されています。",
             "deadlineDetail": "ホストが他のターミナルの復元で忙しかったためです。セッションは保存されています。",
-            "title": "スリープ中 — クリックして再開",
+            "title": "スリープ中, クリックして再開",
             "resume": "再開",
             "resumeAutomaticRestores": "自動復元を再開"
           },
@@ -6284,11 +6284,11 @@
             "c174bbbfed": "ワークスペースポートをスキャンしています…",
             "2b84c4d11f": "{{value0}} ワークスペース · {{value1}} 外部",
             "portsAria_other": "ポート、ワークスペースのポート {{count}} 個",
-            "portsTooltipWithExternal_other": "ポート — ワークスペースのポート {{count}} 個 · 外部 {{externalCount}} 個",
-            "portsTooltip_other": "ポート — ワークスペースのポート {{count}} 個",
+            "portsTooltipWithExternal_other": "ポート, ワークスペースのポート {{count}} 個 · 外部 {{externalCount}} 個",
+            "portsTooltip_other": "ポート, ワークスペースのポート {{count}} 個",
             "portsAria_one": "ポート、{{count}} 個のワークスペースポート",
-            "portsTooltipWithExternal_one": "ポート — {{count}} 個のワークスペースポート · 外部 {{externalCount}} 個",
-            "portsTooltip_one": "ポート — {{count}} 個のワークスペースポート"
+            "portsTooltipWithExternal_one": "ポート, {{count}} 個のワークスペースポート · 外部 {{externalCount}} 個",
+            "portsTooltip_one": "ポート, {{count}} 個のワークスペースポート"
           },
           "ResourceUsageStatusSegment": {
             "946d9f94d0": "キャンセル",
@@ -6476,7 +6476,7 @@
             "remoteAccounts": "アカウント"
           },
           "UpdateStatusSegment": {
-            "2201df6987": "更新に失敗しました — クリックして詳細を表示します",
+            "2201df6987": "更新に失敗しました, クリックして詳細を表示します",
             "8533c12c3c": "更新に失敗しました",
             "248ee5d8ef": "Ceruden v{{value0}} ダウンロード中… {{value1}}%",
             "57a29c3b0e": "アップデートの準備ができました",
@@ -6663,8 +6663,8 @@
             "remoteOwnerSignInSavedHere": "サインイン情報はこのコンピュータにのみ保存されています。",
             "claudeNoUsageFromHost": "{{server}} から使用状況なし",
             "claudeUnknownOnHost": "{{server}} から Claude の使用状況を取得できません。そこでサインインしていないか、API キー課金を使用している可能性があります。",
-            "remoteOwnerUnreachable": "使用状況を取得できません — {{server}} に接続できません",
-            "remoteOwnerNoUsage": "使用状況を取得できません — {{server}} が使用状況を報告していません。そのホストの Ceruden を更新してください。",
+            "remoteOwnerUnreachable": "使用状況を取得できません, {{server}} に接続できません",
+            "remoteOwnerNoUsage": "使用状況を取得できません, {{server}} が使用状況を報告していません。そのホストの Ceruden を更新してください。",
             "justNow": "たった今",
             "minutesAgo": "{{minutes}} 分前",
             "hoursAgo": "{{hours}} 時間前",
@@ -6760,7 +6760,7 @@
             "runningLabel": "スキルを更新しています",
             "runningOne": "{{value0}} を更新しています…",
             "successLabel": "スキルを更新しました",
-            "attentionTooltip": "一部のスキルの更新はスキップされました — クリックして詳細を表示",
+            "attentionTooltip": "一部のスキルの更新はスキップされました, クリックして詳細を表示",
             "runningSkills_other": "{{count}} 件のスキルを更新中…",
             "runningSkills_one": "{{count}} 個のスキルを更新中…"
           },
@@ -7316,7 +7316,7 @@
         },
         "sourceStatus": {
           "missing": "フォルダーが見つかりません",
-          "remoteRepo": "リモートリポジトリ — 未スキャン",
+          "remoteRepo": "リモートリポジトリ, 未スキャン",
           "unavailable": "未スキャン"
         },
         "sources": {
@@ -7499,7 +7499,7 @@
           "a4dfd33095": "1 つのワークスペース",
           "c779621aa0": "グローバルスキル",
           "63cc9e31fe": "行き先",
-          "0785d0a503": "— アップデートが必要です",
+          "0785d0a503": "- アップデートが必要です",
           "8562dd1e6e": "このコンピュータ",
           "b8a0b706ad": "機械"
         },
@@ -7558,7 +7558,7 @@
           "manageLinks": "リンクを管理",
           "noExecutableContent": "スクリプトや実行可能ファイルはありません",
           "newVersionDescriptionPlain": "新規バージョンを既存のリンクに追加します。",
-          "accessSummaryPlain": "リストにないリンク — これを持っている人は誰でもこれをインストールできます。",
+          "accessSummaryPlain": "リストにないリンク, これを持っている人は誰でもこれをインストールできます。",
           "script_other": "{{count}} 個のスクリプト",
           "executable_other": "{{count}} 個の実行可能ファイル",
           "script_one": "{{count}} 個のスクリプト",
@@ -7995,9 +7995,9 @@
           "newVmRecipe": "新しい VM レシピ",
           "vmRecipe": "VM レシピ",
           "thisRepository": "このリポジトリ",
-          "initializeChangedTitle": "{{repo}} の初期化スクリプトが変更されました — 新しいバージョンを実行しますか？",
-          "refreshChangedTitle": "{{repo}} の更新スクリプトが変更されました — 新しいバージョンを実行しますか？",
-          "commandsChangedTitle": "{{repo}} のプロジェクトコマンドが変更されました — 新しいバージョンを実行しますか？",
+          "initializeChangedTitle": "{{repo}} の初期化スクリプトが変更されました, 新しいバージョンを実行しますか？",
+          "refreshChangedTitle": "{{repo}} の更新スクリプトが変更されました, 新しいバージョンを実行しますか？",
+          "commandsChangedTitle": "{{repo}} のプロジェクトコマンドが変更されました, 新しいバージョンを実行しますか？",
           "initializeRunTitle": "{{repo}} の初期化スクリプトを実行しますか？",
           "refreshRunTitle": "{{repo}} の更新スクリプトを実行しますか？",
           "commandsRunTitle": "{{repo}} のプロジェクトコマンドを実行しますか？",
@@ -9059,7 +9059,7 @@
           "bdb753c78d": "一致するワークスペースはありません",
           "c0cd6bdf6c": "ワークスペースの検索",
           "3b7ea51793": "検索をクリア",
-          "7f1c2e94a5": "検索テキストが長すぎます — ボードは絞り込まれていません",
+          "7f1c2e94a5": "検索テキストが長すぎます, ボードは絞り込まれていません",
           "9a4d0f6b21": "長すぎます",
           "workspacesMatch_other": "{{count}} 件のワークスペース中 {{matchCount}} 件が一致",
           "workspacesMatch_one": "{{count}} 件中 {{matchCount}} 件のワークスペースが一致"
@@ -9071,7 +9071,7 @@
           "connectedTooltip": "SSH ホスト上のプロジェクト",
           "connectedName": "SSH ホスト {{value0}} 上のプロジェクト",
           "connectingName": "SSH ホスト {{value0}} に接続しています",
-          "authFailedName": "SSH ホスト {{value0}} を再接続します — 認証が失敗しました",
+          "authFailedName": "SSH ホスト {{value0}} を再接続します, 認証が失敗しました",
           "retryName": "{{value0}} への SSH 接続を再試行します",
           "connectName": "SSH ホスト {{value0}} に接続します",
           "authFailedTooltip": "{{value0}} · 認証に失敗しました",
@@ -9465,7 +9465,7 @@
           "accountScopeRemoteServerUnnamed": "リモートサーバー",
           "remoteEmptyClaudeAccounts": "{{value0}} はデフォルトの Claude ログインを使います。アカウントはそのサーバー上で追加してください。",
           "remoteEmptyCodexAccounts": "{{value0}} はデフォルトの Codex ログインを使います。アカウントはそのサーバー上で追加してください。",
-          "codexSystemDefaultCustomProvider": "カスタムプロバイダー — 使用量は追跡されません。",
+          "codexSystemDefaultCustomProvider": "カスタムプロバイダー, 使用量は追跡されません。",
           "codexSystemDefaultNeedsSignIn": "{{value0}} の Codex サインインが見つかりません。",
           "codexConfigSyncMissingSource": "{{value0}} が見つからないため、Codex は最後に同期した設定を使い続けています。同期を再開するには、そのファイルを復元してください。",
           "codexConfigSyncBlankSource": "{{value0}} が空のため、Codex は最後に同期した設定を使い続けています。同期フォルダーのダウンロードが完了するまでは正常な状態です。",
@@ -9716,7 +9716,7 @@
           "b84807f228": "」",
           "59722f31b4": "「",
           "c5325e91f6": "これらのいずれかを、スキルがインストールされているプロジェクトの Claude Code、Codex、または別の Agent に貼り付けます。",
-          "2a180694f7": "試してみてください — プロンプトの例",
+          "2a180694f7": "試してみてください, プロンプトの例",
           "5ec620ccc4": "コピーに失敗しました。",
           "a602d43069": "{{value0}} をコピーしました。"
         },
@@ -10256,7 +10256,7 @@
           "d151e25078": "」",
           "b525ff2b12": "「",
           "4daa95f25a": "これらのいずれかを、Ceruden CLI スキルがインストールされているプロジェクトの Claude Code、Codex、または別の Agent に貼り付けます。",
-          "0820b3f84f": "試してみてください — プロンプトの例",
+          "0820b3f84f": "試してみてください, プロンプトの例",
           "1f608e7d60": "プロンプトのコピーに失敗しました。",
           "2b077b5544": "プロンプトをコピーしました。"
         },
@@ -10579,7 +10579,7 @@
           "cc1286e263": "ファビコン",
           "03ca1a4e9b": "example.com",
           "381b4844fd": "PNG をアップロードする",
-          "7da623abcc": "デフォルトで使用 — 所有者がカスタムイメージを設定していない場合でも、GitHub は常にイメージを提供します。",
+          "7da623abcc": "デフォルトで使用, 所有者がカスタムイメージを設定していない場合でも、GitHub は常にイメージを提供します。",
           "c490787d24": "絵文字",
           "b2d7fd2116": "アイコン",
           "2d8bd302fa": "アバター",
@@ -11185,7 +11185,7 @@
           "ce3aadf0b2": "{{value0}} Option キーは Alt/Esc を送信します。もう 1 つは特殊文字を構成します。",
           "b62373091a": "どちらの Option キーも Alt/Esc シーケンスを送信します。",
           "d8998bb328": "Option キーで、キーボードレイアウトに応じた特殊文字を入力します。",
-          "d21c493808": "自動 — 検出されました: {{value0}}。",
+          "d21c493808": "自動, 検出されました: {{value0}}。",
           "2561d3fc1b": "Option キーを Alt/Esc ショートカット、または特殊文字の入力に使います。",
           "96be03b8eb": "PowerShell 7+",
           "d26174e1dd": "Windows PowerShell",
@@ -13606,10 +13606,10 @@
           "followsGlobalDefault": "このプロジェクトは [設定] > [プロジェクトランタイム] の既定値に従います。"
         },
         "PrivacyDiagnosticsRows": {
-          "5a7cbe069a": "DO_NOT_TRACK=1 が設定されています — 診断ファイルの作成と送信は無効です。",
-          "63d03261d1": "CERUDEN_TELEMETRY_DISABLED=1 が設定されています — 診断ファイルの作成と送信は無効です。",
-          "d37e92a06b": "CERUDEN_DIAGNOSTICS_DISABLED=1 が設定されています — アプリ診断はオフです。",
-          "5ebb31e1fb": "CI で実行中です — 診断はオフです。",
+          "5a7cbe069a": "DO_NOT_TRACK=1 が設定されています: 診断ファイルの作成と送信は無効です。",
+          "63d03261d1": "CERUDEN_TELEMETRY_DISABLED=1 が設定されています: 診断ファイルの作成と送信は無効です。",
+          "d37e92a06b": "CERUDEN_DIAGNOSTICS_DISABLED=1 が設定されています: アプリ診断はオフです。",
+          "5ebb31e1fb": "CI で実行中です: 診断はオフです。",
           "e27c8d45bf": "環境変数により診断は無効になっています。"
         },
         "ShortcutCommandBlock": {
@@ -14022,7 +14022,7 @@
           "source": "ソース",
           "sourceLabel": "ソース",
           "commit": "固定したコミット",
-          "localCommit": "ローカルフォルダー — コミットなし",
+          "localCommit": "ローカルフォルダー, コミットなし",
           "indexCommit": "インデックスのコミット"
         },
         "PluginDevelopmentSection": {
@@ -14645,7 +14645,7 @@
         },
         "CursorAccountsSection": {
           "dashboardLink": "Cursor ダッシュボード",
-          "expired": "サインインの有効期限が切れています — Ceruden を実行しているコンピュータで cursor-agent login を実行し、「使用状況を更新」をクリックしてください。",
+          "expired": "サインインの有効期限が切れています, Ceruden を実行しているコンピュータで cursor-agent login を実行し、「使用状況を更新」をクリックしてください。",
           "loading": "読み込み中…",
           "noAllowance": "Cursor によると、このアカウントには使用量の割り当てがありません。",
           "planTotal": "プラン",
@@ -14662,7 +14662,7 @@
             "keychain": "macOS キーチェーン（cursor-agent）",
             "keyring": "Linux キーリング（cursor-agent）"
           },
-          "staleUsage": "最後に確認できた使用状況 — 最新の更新に失敗しました: {{reason}}",
+          "staleUsage": "最後に確認できた使用状況, 最新の更新に失敗しました: {{reason}}",
           "subtitle": "Ceruden はローカルの Cursor ログインを変更せず、プラン使用量を読み取ります。",
           "title": "Cursor",
           "usageDescription": "Cursor は請求サイクルとともにリセットされる 2 つのプールの利用に課金し、使い切るとオンデマンドの追加料金が発生します。",
@@ -14687,7 +14687,7 @@
             "weekly": "毎週",
             "mcp": "MCP毎月"
           },
-          "resetIn": "— {{value0}} でリセット",
+          "resetIn": "- {{value0}} でリセット",
           "keySaved": "GLM コーディングプラン API キーが保存されました。",
           "keySaveFailed": "GLM コーディングプランの認証情報の更新に失敗しました。",
           "title": "GLMコーディングプラン",
@@ -16792,15 +16792,15 @@
                   "titleCheckOutBranchToForcePush": "コミットを強制プッシュする前にブランチをチェックアウトしてください",
                   "titleCheckOutBranchToPull": "コミットをプルする前にブランチをチェックアウトしてください",
                   "titlePublishBranchFirstToPull": "コミットをプルするには、先にブランチを公開してください",
-                  "titleNothingNewToPull": "プルする新しいものはありません — リモートにはローカルコミットの古いコピーしかありません",
+                  "titleNothingNewToPull": "プルする新しいものはありません, リモートにはローカルコミットの古いコピーしかありません",
                   "titleNothingToPull": "プルするものはありません",
                   "fastForward": "Fast-forward",
                   "titleCheckOutBranchToFastForward": "fast-forward する前にブランチをチェックアウトしてください",
                   "titlePublishBranchFirstToFastForward": "fast-forward するには、先にブランチを公開してください",
-                  "titleNothingNewToFastForward": "fast-forward する新しいものはありません — リモートにはローカルコミットの古いコピーしかありません",
+                  "titleNothingNewToFastForward": "fast-forward する新しいものはありません, リモートにはローカルコミットの古いコピーしかありません",
                   "titleNothingToFastForward": "fast-forward するものはありません",
                   "titleTryFastForwardPull": "fast-forward プルを試行します。git がローカルコミットを拒否する場合があります",
-                  "titleUseForcePushToSync": "強制プッシュを使用してください — リモートにはローカルコミットの古いコピーしかありません",
+                  "titleUseForcePushToSync": "強制プッシュを使用してください, リモートにはローカルコミットの古いコピーしかありません",
                   "titleBranchUpToDate": "ブランチは最新です",
                   "publishPrStatus": "PR ステータス",
                   "publishLinkedReview": "リンク済みレビュー",
@@ -16856,7 +16856,7 @@
                   "titlePrAlreadyMerged": "PR はすでにマージされています",
                   "titleCheckOutBranchToSync": "コミットを同期する前にブランチをチェックアウトしてください",
                   "titlePublishBranchFirst": "コミットを同期するには、先にブランチを公開してください",
-                  "titleUseForcePush": "「コミットとフォースプッシュ」を使用してください — リモートにはローカルコミットの古いコピーしかありません",
+                  "titleUseForcePush": "「コミットとフォースプッシュ」を使用してください, リモートにはローカルコミットの古いコピーしかありません",
                   "titleCommitThenPullPush": "コミットしてからプルとプッシュ",
                   "rebaseFromBase": "ベースからリベース",
                   "rebaseChooseRemoteBase": "リベース元のリモートベースブランチを選択してください",
@@ -16935,13 +16935,13 @@
                       "daa8e8e59b": "{{value0}} 行追加、{{value1}} 行削除",
                       "8a9b97b666": "{{value0}} 行追加",
                       "52c366d88d": "{{value0}} 行が削除されました",
-                      "4c1f70ba92": "{{value0}} — テストコード: {{value1}} 行追加、{{value2}} 行削除",
+                      "4c1f70ba92": "{{value0}}, テストコード: {{value1}} 行追加、{{value2}} 行削除",
                       "6b2d0f14a7": "テスト",
                       "9e4a3c5081": "非テスト",
                       "3d7e9b1042": "非生成",
                       "a1b2c3d4e5": "コードの内訳",
                       "b2c3d4e5f6": "コード行",
-                      "7f3e1a9c24": "{{value0}} — 生成: {{value1}} 行追加、{{value2}} 行削除",
+                      "7f3e1a9c24": "{{value0}}, 生成: {{value1}} 行追加、{{value2}} 行削除",
                       "c8d5b21e07": "ソース",
                       "7a04c6f8b3": "生成された"
                     }
@@ -18107,7 +18107,7 @@
             "1fb29ad710": "見出し",
             "4426aab46f": "新規タイルが表示されたら、ドキュメントインデックスを更新します。",
             "95f0c3a46f": "新しいマシンでインストールフローをスモークテストします。",
-            "22ae7b4d9d": "チームへの簡単なメモ — 出荷前に残っているものをまとめます。",
+            "22ae7b4d9d": "チームへの簡単なメモ, 出荷前に残っているものをまとめます。",
             "5a55c00a81": "起動プラン",
             "218503f9f3": "自動保存された",
             "cda56c5915": "メモ / launch-plan.md"
@@ -18416,7 +18416,7 @@
             "loadedNotes": "Ceruden から {{count}} 件のレビューメモを読み込みました",
             "note0Body": "スキーマが新しいカラムを前提とする場合、コミット前にバックフィルを実行する必要があります。",
             "note0Summary": "コミット前にスキーマ → バックフィルの順で実行",
-            "note1Body": "行が暗黙的にスキップされています — 件数をログ出力するか結果に表示してください。",
+            "note1Body": "行が暗黙的にスキップされています, 件数をログ出力するか結果に表示してください。",
             "note1Summary": "スキップされた行を結果に記録",
             "prBody": "コミット順序を保つためバックフィル前にスキーマ完了を待機します。再実行時はティア未設定の行をスキップします。",
             "prTitle": "マイグレーション時にスキーマとバックフィルを順に実行"
@@ -19266,7 +19266,7 @@
           "90cc31e4d7": "左がディスクバージョン、右が未保存の編集です。",
           "8fe30ab254": "ディスクからファイルを読み込み中…",
           "e2b1cd0393": "ディスクからファイルを読み取れませんでした：{{value0}}",
-          "b6cf20d514": "ディスク上のファイルはバイナリです — テキスト比較は利用できません。",
+          "b6cf20d514": "ディスク上のファイルはバイナリです, テキスト比較は利用できません。",
           "3fa2b8d417": "ディスクから再読み込み",
           "a95d02c644": "編集内容を保持",
           "2c8f1e07b9": "比較を読み込み中…"
@@ -19916,7 +19916,7 @@
             "devToolsDockBottom": "下部にドッキング",
             "devToolsUndock": "別ウィンドウで開く",
             "devToolsClose": "DevTools を閉じる",
-            "e852e20cea": "コピー済み — S キーでスクリーンショットをコピー、または別の要素を選択",
+            "e852e20cea": "コピー済み, S キーでスクリーンショットをコピー、または別の要素を選択",
             "074f0ed10b": "注釈 {{value0}} 件。別の要素を選ぶか、すべてコピーしてください。",
             "a2164a6e5a": "注釈 {{value0}} 件。別の要素を選ぶか、すべてコピーしてください。"
           },
@@ -20384,7 +20384,7 @@
           "55527b7bcf": "自動化を読み込み中"
         },
         "AutomationListSearchField": {
-          "tooLong": "検索テキストが長すぎます — リストは未フィルターです",
+          "tooLong": "検索テキストが長すぎます, リストは未フィルターです",
           "label": "自動化を検索",
           "placeholder": "検索...",
           "tooLongShort": "長すぎます",
@@ -20583,7 +20583,7 @@
         },
         "usage": {
           "tokensAndCost_other": "{{tokens}} トークン · {{cost}}",
-          "costUnavailable": "—",
+          "costUnavailable": "",
           "spent": "{{spend}} 使用",
           "tokens_other": "{{tokens}} トークン",
           "tokensAndCost_one": "{{tokens}} トークン · {{cost}}",
@@ -21054,7 +21054,7 @@
         "markup": {
           "cancel": "キャンセル",
           "clear": "すべてクリア",
-          "copiedToast": "注釈をコピーしました — Agent に貼り付けてください（{{value0}}）",
+          "copiedToast": "注釈をコピーしました, Agent に貼り付けてください（{{value0}}）",
           "copy": "注釈をコピー",
           "drawButton": "スクリーンショットに描き込み",
           "drawHint": "ページに描き込み、マークアップをコピーして Agent に貼り付けます。",
@@ -21440,7 +21440,7 @@
       },
       "plainSshTerminal": {
         "open": "SSH端末のみ",
-        "unmanaged": "通常の SSH — 管理対象外。Ceruden ワークスペースではないため、ここでの Agent とタブは追跡されず、このターミナルは復元されません。閉じると SSH セッションが終了します。",
+        "unmanaged": "通常の SSH, 管理対象外。Ceruden ワークスペースではないため、ここでの Agent とタブは追跡されず、このターミナルは復元されません。閉じると SSH セッションが終了します。",
         "ended": "ssh はコード {{code}} で終了しました。読み終えたらこのウィンドウを閉じてください。",
         "title": "通常の SSH · {{host}}",
         "minimize": "最小化",
@@ -22289,8 +22289,8 @@
         "imageNumber": "画像 #{{number}}",
         "imageReferenceMissing": "画像は削除されました",
         "imagePasteFailed": "画像の貼り付けに失敗しました。",
-        "worktreeNotReady": "ワークツリーが準備できていません — しばらくしてから再試行してください。",
-        "pasteUnavailable": "貼り付けできません — このチャットは現在入力を受け付けていません。",
+        "worktreeNotReady": "ワークツリーが準備できていません, しばらくしてから再試行してください。",
+        "pasteUnavailable": "貼り付けできません, このチャットは現在入力を受け付けていません。",
         "model": "モデル",
         "effort": "推論レベル",
         "fastMode": "高速モード",
@@ -22304,7 +22304,7 @@
         "notSet": "未設定",
         "toggleOption": "{{value0}}を切り替える",
         "pillAccessibleName": "{{value0}} {{value1}}",
-        "sentNotConfirmed": "Agent に送信済み — 未確認",
+        "sentNotConfirmed": "Agent に送信済み: 未確認",
         "setWhenSessionStarts": "セッション開始時に設定してください。",
         "availableAfterSessionStarts": "セッション開始後に利用できます。",
         "optionUpdateFailed": "オプションを更新できませんでした",
@@ -22403,7 +22403,7 @@
         "noMatchingChats": "一致するチャットがありません",
         "noOtherChats": "ほかのチャットはありません",
         "retryChats": "再試行",
-        "uploadStalled": "アップロードが停止しました — 接続を確認して再試行してください",
+        "uploadStalled": "アップロードが停止しました, 接続を確認して再試行してください",
         "botCount_one": "{{count}} 個のボット",
         "fileCount_one": "{{count}} 個のファイル",
         "mcpSkillConnecting": "接続中… 準備ができるとスキルが表示されます。",
@@ -22713,7 +22713,7 @@
         "approveActionTitle": "このアクションを承認しますか？",
         "allowToolCallTitle": "このツール呼び出しを許可しますか？"
       },
-      "launchPromptNotDelivered": "配信されませんでした — ターミナルを確認してください",
+      "launchPromptNotDelivered": "配信されませんでした, ターミナルを確認してください",
       "taskList": {
         "title": "タスク",
         "completed": "完了",
@@ -24285,7 +24285,7 @@
         "removed_one": "{{count}} 件削除済み",
         "showNotes": "メモを表示（{{count}}）",
         "showNotes_one": "メモを表示（{{count}}）",
-        "zoomToggleLabel": "{{current}} — {{action}}"
+        "zoomToggleLabel": "{{current}}, {{action}}"
       },
       "harnessSwitch": {
         "pendingNextTurn": "次のメッセージから {{agent}} に切り替わります",
@@ -25407,8 +25407,8 @@
           "mobileSignedOutShort": "サインアウト済み",
           "mobileExpiredShort": "サインイン期限切れ",
           "mobileUpdateFirstShort": "先に Ceruden を更新",
-          "mobileSingleSignedOut": "サインインしていません — スマートフォンからの直接アクセスに必要です。",
-          "mobileSingleExpired": "サインインの有効期限が切れています — スマートフォンからの直接アクセスに必要です。",
+          "mobileSingleSignedOut": "サインインしていません, スマートフォンからの直接アクセスに必要です。",
+          "mobileSingleExpired": "サインインの有効期限が切れています, スマートフォンからの直接アクセスに必要です。",
           "mobileSingleUpdateFirst": "スマートフォンからの直接アクセスには Ceruden の更新が必要です。",
           "mobileSingleCantSave": "サインイン情報を保存できません：{{reason}}"
         }
@@ -26053,8 +26053,8 @@
       "hostPaneDescription": "このページは、それを開いたペアリングされたデスクトップ上に表示されます。",
       "hostRowClose": "ホストされているページを閉じる",
       "hostRowCloseFailed": "このページを閉じることができませんでした。ホストしているデバイスがビジー状態である可能性があります。もう一度試してください。",
-      "hostRowOfflineNamed": "オフライン — {{device}} にホストされました",
-      "hostRowOffline": "オフライン — ホストしているデバイスが終了しました",
+      "hostRowOfflineNamed": "オフライン, {{device}} にホストされました",
+      "hostRowOffline": "オフライン, ホストしているデバイスが終了しました",
       "hostRowNamed": "{{device}} でホスト中",
       "hostRow": "別のデバイスでホストされている",
       "teammatePaneTitle": "{{name}} さんのコンピューターで開いています",
@@ -26177,13 +26177,13 @@
       "openWebStoreFailed": "Chrome ウェブストアを開けませんでした。"
     },
     "viewport": {
-      "mobile-s": "モバイル S — 320 × 568",
-      "mobile-m": "モバイル M — 375 × 667",
-      "mobile-l": "モバイル L — 425 × 812",
-      "tablet": "タブレット — 768 × 1024",
-      "laptop": "ノートパソコン — 1024 × 768",
-      "laptop-l": "ノートパソコン L — 1440 × 900",
-      "desktop": "デスクトップ — 1920 × 1080"
+      "mobile-s": "モバイル S, 320 × 568",
+      "mobile-m": "モバイル M, 375 × 667",
+      "mobile-l": "モバイル L, 425 × 812",
+      "tablet": "タブレット, 768 × 1024",
+      "laptop": "ノートパソコン, 1024 × 768",
+      "laptop-l": "ノートパソコン L, 1440 × 900",
+      "desktop": "デスクトップ, 1920 × 1080"
     },
     "cookieImport": {
       "errors": {
@@ -27502,22 +27502,22 @@
       },
       "hookBlocked": {
         "lint": {
-          "publish": "ブランチの公開がブロックされました — プッシュ中に lint が失敗しました。",
-          "sync": "同期がブロックされました — プッシュ中に lint が失敗しました。",
-          "forcePush": "フォースプッシュがブロックされました — プッシュ中に lint が失敗しました。",
-          "push": "プッシュがブロックされました — プッシュ中に lint が失敗しました。"
+          "publish": "ブランチの公開がブロックされました, プッシュ中に lint が失敗しました。",
+          "sync": "同期がブロックされました, プッシュ中に lint が失敗しました。",
+          "forcePush": "フォースプッシュがブロックされました, プッシュ中に lint が失敗しました。",
+          "push": "プッシュがブロックされました, プッシュ中に lint が失敗しました。"
         },
         "prePush": {
-          "publish": "ブランチの公開がブロックされました — pre-push フックが失敗しました。",
-          "sync": "同期がブロックされました — pre-push フックが失敗しました。",
-          "forcePush": "フォースプッシュがブロックされました — pre-push フックが失敗しました。",
-          "push": "プッシュがブロックされました — pre-push フックが失敗しました。"
+          "publish": "ブランチの公開がブロックされました, pre-push フックが失敗しました。",
+          "sync": "同期がブロックされました, pre-push フックが失敗しました。",
+          "forcePush": "フォースプッシュがブロックされました, pre-push フックが失敗しました。",
+          "push": "プッシュがブロックされました, pre-push フックが失敗しました。"
         },
         "detail": {
-          "publish": "ブランチの公開がブロックされました — {{detail}}",
-          "sync": "同期がブロックされました — {{detail}}",
-          "forcePush": "フォースプッシュがブロックされました — {{detail}}",
-          "push": "プッシュがブロックされました — {{detail}}"
+          "publish": "ブランチの公開がブロックされました, {{detail}}",
+          "sync": "同期がブロックされました, {{detail}}",
+          "forcePush": "フォースプッシュがブロックされました, {{detail}}",
+          "push": "プッシュがブロックされました, {{detail}}"
         }
       },
       "remoteAccessWithDetail": {
@@ -27531,15 +27531,15 @@
       "forcePushFailed": "フォースプッシュに失敗しました。接続を確認して、もう一度お試しください。",
       "pushFailed": "プッシュに失敗しました。接続を確認して、もう一度お試しください。",
       "localChangesBlocked": {
-        "rebase": "リベースがブロックされました — 先にローカルの変更をコミットまたはスタッシュしてください。",
-        "fastForward": "Fast-forward がブロックされました — 先にローカルの変更をコミットまたはスタッシュしてください。",
-        "pull": "プルがブロックされました — 先にローカルの変更をコミットまたはスタッシュしてください。"
+        "rebase": "リベースがブロックされました, 先にローカルの変更をコミットまたはスタッシュしてください。",
+        "fastForward": "Fast-forward がブロックされました: 先にローカルの変更をコミットまたはスタッシュしてください。",
+        "pull": "プルがブロックされました, 先にローカルの変更をコミットまたはスタッシュしてください。"
       },
       "operationFailed": "リモート操作に失敗しました",
       "unconcludedMerge": {
-        "rebase": "リベースがブロックされました — 先に既存の競合を解決してください。",
-        "sync": "同期がブロックされました — 先に既存のマージ競合を解決してください。",
-        "pull": "プルがブロックされました — 先に既存のマージ競合を解決してください。"
+        "rebase": "リベースがブロックされました, 先に既存の競合を解決してください。",
+        "sync": "同期がブロックされました, 先に既存のマージ競合を解決してください。",
+        "pull": "プルがブロックされました, 先に既存のマージ競合を解決してください。"
       },
       "mergeConflicts": {
         "rebase": "リベースが競合で停止しました。ソース管理で解決してから、リベースを続行してください。",
@@ -27547,13 +27547,13 @@
         "pull": "プルがマージ競合で停止しました。ソース管理で解決してから、マージをコミットしてください。"
       },
       "syncRequiresReview": "同期を停止しました。プッシュする前に、分岐したブランチの内容を確認してください。",
-      "syncRemoteMoved": "同期に失敗しました — 同期中にリモートが変更されました。もう一度お試しください。",
-      "forcePushRejected": "フォースプッシュが拒否されました — 最後のフェッチ以降にリモートが変更されました。先にフェッチしてから、もう一度お試しください。",
-      "pushRejected": "プッシュが拒否されました — リモートに変更があります。先にプルしてから、もう一度お試しください。",
+      "syncRemoteMoved": "同期に失敗しました, 同期中にリモートが変更されました。もう一度お試しください。",
+      "forcePushRejected": "フォースプッシュが拒否されました, 最後のフェッチ以降にリモートが変更されました。先にフェッチしてから、もう一度お試しください。",
+      "pushRejected": "プッシュが拒否されました, リモートに変更があります。先にプルしてから、もう一度お試しください。",
       "untrackedFilesBlocked": {
-        "rebase": "リベースがブロックされました — 先に未追跡ファイルを移動、削除、または追加してください。",
-        "fastForward": "Fast-forward がブロックされました — 先に未追跡ファイルを移動、削除、または追加してください。",
-        "pull": "プルがブロックされました — 先に未追跡ファイルを移動、削除、または追加してください。"
+        "rebase": "リベースがブロックされました, 先に未追跡ファイルを移動、削除、または追加してください。",
+        "fastForward": "Fast-forward がブロックされました: 先に未追跡ファイルを移動、削除、または追加してください。",
+        "pull": "プルがブロックされました, 先に未追跡ファイルを移動、削除、または追加してください。"
       },
       "authenticationFailed": "認証に失敗しました。リモートの認証情報を確認してください。",
       "divergedTwinsPull": "{{upstream}} にはこのコミットの別バージョンがあります。プルして両方をマージするか、フォースプッシュして自分の版を残してください。",
@@ -28602,7 +28602,7 @@
   },
   "projectBoardCard": {
     "restrictedItem": "制限された項目",
-    "itemLabel": "{{number}} — {{title}}"
+    "itemLabel": "{{number}}, {{title}}"
   },
   "projectViews": {
     "empty": {
@@ -28667,7 +28667,7 @@
       "commentBodyRequired": "コメント本文が必要です。",
       "duplicateTargetNotAllowed": "重複先は、重複としてクローズする場合にのみ指定できます。",
       "duplicateTargetRequired": "重複先の Issue 番号が必要です。",
-      "requestInvalid": "無効なリクエスト — {{detail}}",
+      "requestInvalid": "無効なリクエスト, {{detail}}",
       "requestFailedDetail": "GitHub へのリクエストが失敗しました: {{detail}}",
       "requestFailed": "GitHub へのリクエストが失敗しました。",
       "unexpectedRestResponse": "予期しない REST レスポンス: {{detail}}",
@@ -28675,7 +28675,7 @@
       "scopeMissing": "GitHub プロジェクトへのアクセスには追加のスコープが必要です。`{{command}}` を実行します。",
       "rateLimitNearlyExhausted": "GitHub のレート制限がまもなく上限に達します（残り {{remaining}}/{{limit}}）。約 {{minutes}} 分後にリセットされます。",
       "rateLimited": "GitHub のレート制限に達しました。数分後にもう一度お試しください。",
-      "network": "ネットワークエラー — 接続を確認してください。",
+      "network": "ネットワークエラー, 接続を確認してください。",
       "tooLargeUnknownCount": "このビューはアイテムが多すぎて Ceruden で表示できません。GitHub でビューのフィルターを絞り込んでください。",
       "schemaDriftDetail": "このプロジェクトビューを読み取れませんでした: {{detail}}。",
       "tooLargeCount_other": "このビューには {{count}} 件のアイテムがあり、Ceruden で表示するには多すぎます。GitHub でビューのフィルターを絞り込んでください。",
@@ -30454,10 +30454,10 @@
   "codeHost": {
     "errors": {
       "titleRequired": "タイトルは必須です",
-      "networkError": "ネットワークエラー — 接続を確認してください。",
-      "invalidUpdate": "無効な更新 — {{detail}}",
-      "invalidRequest": "無効なリクエスト — {{detail}}",
-      "issueNotFound": "Issue が見つかりません — 削除された可能性があります。",
+      "networkError": "ネットワークエラー, 接続を確認してください。",
+      "invalidUpdate": "無効な更新, {{detail}}",
+      "invalidRequest": "無効なリクエスト, {{detail}}",
+      "issueNotFound": "Issue が見つかりません: 削除された可能性があります。",
       "issueUpdateFailed": "Issue を更新できませんでした: {{detail}}",
       "github": {
         "repoUnresolved": "このリポジトリの GitHub 所有者とリポジトリ名を特定できませんでした",
@@ -30474,14 +30474,14 @@
         "issuePermissionDenied": "この Issue を編集する権限がありません。GitHub トークンのスコープを確認してください。",
         "issuesDisabled": "このリポジトリでは Issue が無効になっています。",
         "pullRequestPermissionDenied": "この PR を編集する権限がありません。GitHub トークンのスコープを確認してください。",
-        "pullRequestNotFound": "PR が見つかりません — 削除された可能性があります。",
+        "pullRequestNotFound": "PR が見つかりません: 削除された可能性があります。",
         "pullRequestUpdateFailed": "PR を更新できませんでした: {{detail}}",
         "autoMergeEnableFailed": "PR の自動マージを有効にできませんでした: {{detail}}",
         "autoMergeDisableFailed": "PR の自動マージを無効にできませんでした: {{detail}}",
         "mergeQueueAddFailed": "PR をマージキューに追加できませんでした: {{detail}}",
         "rerunPermissionDenied": "このリポジトリでチェックを再実行する権限がありません。GitHub トークンのスコープを確認してください。",
-        "rerunTargetNotFound": "再実行対象の GitHub リソースが見つかりません — 期限切れまたは削除された可能性があります。",
-        "rerunRejected": "チェックを再実行できませんでした — {{detail}}",
+        "rerunTargetNotFound": "再実行対象の GitHub リソースが見つかりません, 期限切れまたは削除された可能性があります。",
+        "rerunRejected": "チェックを再実行できませんでした, {{detail}}",
         "rerunFailed": "チェックを再実行できませんでした: {{detail}}"
       },
       "gitlab": {

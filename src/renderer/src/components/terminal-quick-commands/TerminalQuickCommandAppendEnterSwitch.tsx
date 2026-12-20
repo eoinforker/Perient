@@ -27,7 +27,7 @@ export function TerminalQuickCommandAppendEnterSwitch({
         <span className="truncate text-[11px] text-muted-foreground">
           {t(
             'auto.components.terminal.quick.commands.TerminalQuickCommandAppendEnterSwitch.767e4be3e3',
-            'Append Enter — run immediately'
+            'Append Enter: run immediately'
           )}
         </span>
       </label>

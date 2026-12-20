@@ -32,7 +32,7 @@ export function pluginCommandKeybindingDefinition(
   const defaults = command.keybindings.map((keybinding) => keybinding.key)
   return {
     id: pluginCommandKeybindingActionId(command.pluginKey, command.id),
-    title: `${command.title} — ${command.pluginName}`,
+    title: `${command.title} · ${command.pluginName}`,
     group: translate('auto.lib.pluginCommandKeybindings.group', 'Plugins'),
     scope: 'global',
     searchKeywords: [

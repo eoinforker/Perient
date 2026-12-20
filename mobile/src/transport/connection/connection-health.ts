@@ -138,7 +138,7 @@ export function classifyConnection(
       kind: 'auth-failed',
       label: t(
         'connection.connectionHealth.pairingInvalid',
-        'Pairing invalid — re-pair with your desktop'
+        'Pairing invalid: re-pair with your desktop'
       )
     }
   }
@@ -251,7 +251,7 @@ export function isConnectionDialing(verdict: ConnectionVerdict): boolean {
 
 export function verdictDisplayLabel(verdict: ConnectionVerdict, t: Translate): string {
   if (isConnectionOutage(verdict) && verdict.hint) {
-    return t('connection.connectionHealth.labelWithHint', '{{label}} — {{hint}}', {
+    return t('connection.connectionHealth.labelWithHint', '{{label}}, {{hint}}', {
       label: verdict.label,
       hint: verdict.hint
     })

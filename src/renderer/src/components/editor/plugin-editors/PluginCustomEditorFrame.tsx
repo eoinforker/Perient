@@ -298,7 +298,7 @@ export default function PluginCustomEditorFrame({
         <div className="border-b border-border px-3 py-1.5 text-xs text-muted-foreground">
           {t(
             'auto.components.editor.PluginCustomEditorFrame.largeFile',
-            'Large file — may take a moment.'
+            'Large file: may take a moment.'
           )}
         </div>
       ) : null}

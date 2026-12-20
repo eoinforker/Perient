@@ -82,7 +82,7 @@ pnpm dev
 
 ## Plugins Directory (1,303+ Compatible)
 
-Browse the live [Ceruden Plugins Directory](./plugins.html) covering all **46 Official** and **1,257 Community** plugins from `eoinforker/ceruden-plugins` and `eoinforker/ceruden-community-plugins`—plus Ceruden's 6 built-in Signature Themes (`Daylight`, `Hazel`, `North`, `Wisteria`, `Paper`, `Moss`). Every plugin supports 1-click installation via `ceruden://plugins/<publisher.id>?catalog=<official|community>` or `ceruden plugin install <publisher.id>`.
+Browse the live [Ceruden Plugins Directory](./plugins.html) covering all **46 Official** and **1,257 Community** plugins from `eoinforker/ceruden-plugins` and `eoinforker/ceruden-community-plugins`, plus Ceruden's 6 built-in Signature Themes (`Daylight`, `Hazel`, `North`, `Wisteria`, `Paper`, `Moss`). Every plugin supports 1-click installation via `ceruden://plugins/<publisher.id>?catalog=<official|community>` or `ceruden plugin install <publisher.id>`.
 
 ---
 

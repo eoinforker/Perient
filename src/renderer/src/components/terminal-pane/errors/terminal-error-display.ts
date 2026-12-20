@@ -219,7 +219,7 @@ export function humanizeTerminalError(
   humanized = humanized.replace(SOURCE_RESTORE_REQUIRED.replaceAll, () =>
     t(
       'auto.components.terminal.pane.TerminalErrorToast.sourceRestoring',
-      'Reconnecting this terminal — its output is being re-established. The session is still running.'
+      'Reconnecting this terminal: its output is being re-established. The session is still running.'
     )
   )
   humanized = humanized.replace(OWNER_HOST_MISMATCH.replaceAll, () =>

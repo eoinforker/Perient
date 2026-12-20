@@ -151,7 +151,7 @@ export function notifyDirectWorkItemAgentStartTimeout(agent: TuiAgent, submit: b
   toast.message(
     translate(
       'auto.lib.launch.work.item.direct.agent.ceeeb509b5',
-      'Agent took too long to start. The workspace is ready — paste the {{value0}} when the agent is idle.',
+      'Agent took too long to start. The workspace is ready, paste the {{value0}} when the agent is idle.',
       { value0: submit ? 'prompt' : 'work item context' }
     )
   )

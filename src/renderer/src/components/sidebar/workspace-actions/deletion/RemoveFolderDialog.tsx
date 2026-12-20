@@ -134,7 +134,7 @@ const RemoveFolderDialog = React.memo(function RemoveFolderDialog() {
       : sshHostLabel
         ? t(
             'auto.components.sidebar.RemoveFolderDialog.removeDescriptionSsh',
-            'This only removes {{name}} from Ceruden. Its files stay on {{host}} — re-add that SSH host to recover it.',
+            'This only removes {{name}} from Ceruden. Its files stay on {{host}}, re-add that SSH host to recover it.',
             { name: NAME_TOKEN, host: sshHostLabel }
           )
         : t(

@@ -273,7 +273,7 @@ export function renderResourceUsageSummary(
   const split = ownerSplit ?? UNKNOWN_SPLIT
   const owners = visibleOwners(split)
   const { trackedBytes, hostBytes, widths } = getResourceMemoryBar(split, hostTotalMemory)
-  const trackedLabel = ownerSplit ? formatMemoryCompact(trackedBytes) : '—'
+  const trackedLabel = ownerSplit ? formatMemoryCompact(trackedBytes) : '-'
   const hostTotalLabel =
     ownerSplit && hostBytes > 0 ? formatMemoryCompact(hostBytes, 'capacity') : null
   const privateLabel = t(
@@ -330,7 +330,7 @@ export function renderResourceUsageSummary(
               </span>
             ) : (
               <span className="whitespace-nowrap text-foreground">
-                {ownerSplit ? formatMemoryCompact(split[owner]?.memory ?? 0) : '—'}
+                {ownerSplit ? formatMemoryCompact(split[owner]?.memory ?? 0) : '-'}
               </span>
             )}
           </div>

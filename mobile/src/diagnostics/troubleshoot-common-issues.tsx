@@ -61,18 +61,18 @@ export function troubleshootCommonIssues(
       steps: [
         t(
           'diagnostics.troubleshootCommonIssues.macosFirewall',
-          'macOS: System Settings → Network → Firewall — allow Ceruden.'
+          'macOS: System Settings → Network → Firewall, allow Ceruden.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.windowsFirewall',
-          'Windows: Defender Firewall → Allow app — enable Ceruden for Private networks.'
+          'Windows: Defender Firewall → Allow app, enable Ceruden for Private networks.'
         ),
         t('diagnostics.troubleshootCommonIssues.linuxFirewall', 'Linux: sudo ufw allow {{port}}', {
           port
         }),
         t(
           'diagnostics.troubleshootCommonIssues.restrictedNetwork',
-          'Corporate/school networks may block P2P — try a personal hotspot.'
+          'Corporate/school networks may block P2P. Try a personal hotspot.'
         )
       ]
     })),
@@ -89,7 +89,7 @@ export function troubleshootCommonIssues(
         ),
         t(
           'diagnostics.troubleshootCommonIssues.restartDesktop',
-          'Try restarting Ceruden — the companion server starts on launch.'
+          'Try restarting Ceruden: the companion server starts on launch.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.pairAfterUpdate',
@@ -121,7 +121,7 @@ export function troubleshootCommonIssues(
       steps: [
         t(
           'diagnostics.troubleshootCommonIssues.keepTailscaleOn',
-          'Host addresses like 100.x.x.x or *.ts.net connect through Tailscale — keep it ON.'
+          'Host addresses like 100.x.x.x or *.ts.net connect through Tailscale, keep it ON.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.restartTailscale',
@@ -133,7 +133,7 @@ export function troubleshootCommonIssues(
         ),
         t(
           'diagnostics.troubleshootCommonIssues.updateTailscale',
-          'Update the Tailscale app — recent releases fix reconnect bugs.'
+          'Update the Tailscale app, recent releases fix reconnect bugs.'
         )
       ]
     },

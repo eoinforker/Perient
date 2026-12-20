@@ -55,7 +55,7 @@ export function describeSocketDeadline(input: SocketDeadlineInput): SocketDeadli
       level: 'error',
       code: 'connect-timeout',
       title: 'WebSocket connect timeout',
-      detail: `No TCP/WS handshake within ${input.timeoutMs / 1000}s — endpoint unreachable?`,
+      detail: `No TCP/WS handshake within ${input.timeoutMs / 1000}s · endpoint unreachable?`,
       consoleMessage: '[net] connect-timeout fired (onopen never arrived)',
       consoleFields
     }

@@ -5,13 +5,13 @@ description: Edit Markdown in Ceruden with a rich WYSIWYG editor, slash menu, Gi
 
 import { ImagePlaceholder } from '@/components/docs/prose'
 
-Markdown files open in a rich editor by default — slash menu, toolbar, inline previews for images and code, internal link autocomplete. Choose your default Markdown view in Settings, or right-click the view switcher to set it. Toggle to raw Monaco whenever you want with `Cmd-Shift-M`.
+Markdown files open in a rich editor by default, slash menu, toolbar, inline previews for images and code, internal link autocomplete. Choose your default Markdown view in Settings, or right-click the view switcher to set it. Toggle to raw Monaco whenever you want with `Cmd-Shift-M`.
 
 Ceruden registers Markdown files as an available **Open With** app on macOS, Windows, and Linux without taking over your existing default editor. Choose Ceruden from your operating system's file association menu when you want to open a file in the rich editor.
 
 <ImagePlaceholder
   src="/docs/videos/ceruden-markdown-editor.mp4"
-  caption="Rich markdown editor — slash menu, inline previews, internal-link autocomplete"
+  caption="Rich markdown editor: slash menu, inline previews, internal-link autocomplete"
 />
 
 For files larger than 600 KB, Ceruden opens the raw editor first to keep typing responsive. Choose **Open anyway** in the fallback banner when you want the rich editor for that file; the choice lasts until you close its tab. Files that use Markdown constructs the rich editor cannot safely preserve still stay in the raw editor.
@@ -32,7 +32,7 @@ Type `[[` to start a wiki-style link. Ceruden autocompletes file paths within th
 
 ## Search
 
-In-editor markdown search respects rendered text, not raw markdown — so searching for "Install" finds a heading whether written as `# Install` or `<h1>Install</h1>`.
+In-editor markdown search respects rendered text, not raw markdown. So searching for "Install" finds a heading whether written as `# Install` or `<h1>Install</h1>`.
 
 ## Review annotations
 
@@ -65,4 +65,4 @@ For long documents, click the **Table of Contents** button (tree icon) in the ed
 
 ## Share as artifact
 
-From the editor header, **Share as artifact** publishes the open Markdown file as a public view link through your signed-in Ceruden account. Files up to **10 MiB** are supported. Requires **Settings → Artifacts → Allow publishing public artifact links** (on by default for new profiles). Republish updates the same link when Ceruden still has the mapping; manage or delete links from the sidebar **Artifacts** page. Agents and scripts can use `ceru artifacts share|update|list|delete` — see [CLI reference → Artifacts](/docs/cli/reference#artifacts).
+From the editor header, **Share as artifact** publishes the open Markdown file as a public view link through your signed-in Ceruden account. Files up to **10 MiB** are supported. Requires **Settings → Artifacts → Allow publishing public artifact links** (on by default for new profiles). Republish updates the same link when Ceruden still has the mapping; manage or delete links from the sidebar **Artifacts** page. Agents and scripts can use `ceru artifacts share|update|list|delete`, see [CLI reference → Artifacts](/docs/cli/reference#artifacts).

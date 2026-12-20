@@ -6,7 +6,7 @@ type TerminalLigaturesAddonConstructor = new () => TerminalLigaturesAddon
 
 const loader = createLazyXtermAddonLoader<TerminalLigaturesAddonConstructor>({
   load: () => import('./terminal-ligatures-addon').then((module) => module.TerminalLigaturesAddon),
-  failureMessage: '[terminal] ligatures addon failed to load — ligatures disabled:'
+  failureMessage: '[terminal] ligatures addon failed to load · ligatures disabled:'
 })
 
 type TerminalLigaturesAddonLoadHandlers = {

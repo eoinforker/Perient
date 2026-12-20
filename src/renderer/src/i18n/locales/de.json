@@ -432,7 +432,7 @@
       "certificateChallengeChanged": "Die Zertifikatsanfrage hat sich geändert. Die Seite erneut laden und die neue Warnung prüfen.",
       "certificateChallengeUnavailable": "Diese Zertifikatsanfrage ist nicht mehr verfügbar. Die Seite erneut laden, um eine neue anzufordern.",
       "certificateProceedFailed": "Ceruden konnte diese Zertifikatsanfrage nicht genehmigen. Die Seite neu laden und erneut versuchen.",
-      "sshRoutedHint": "Diese Seite wird über den SSH-Host des Arbeitsbereichs aufgerufen — der Host ist möglicherweise nicht verbunden oder kann diese Website nicht erreichen.",
+      "sshRoutedHint": "Diese Seite wird über den SSH-Host des Arbeitsbereichs aufgerufen, der Host ist möglicherweise nicht verbunden oder kann diese Website nicht erreichen.",
       "recheckSshRoute": "Verbindung prüfen",
       "notRunningTitle": "Auf {{host}} läuft noch nichts",
       "notRunningDescription": "Den Entwicklungsserver für diese Adresse starten.",
@@ -492,9 +492,9 @@
       "hostPaneOfflineDescription": "Diese Seite bleibt aufgelistet und kann von hier aus geschlossen werden. Sie wird wieder angezeigt, sobald das Gerät erneut verbunden ist.",
       "hostPaneDescription": "Diese Seite wird auf dem gekoppelten Desktop dargestellt, auf dem sie geöffnet wurde.",
       "hostRowClose": "Bereitgestellte Seite schließen",
-      "hostRowCloseFailed": "Diese Seite konnte nicht geschlossen werden. Das bereitstellende Gerät ist möglicherweise ausgelastet — erneut versuchen.",
-      "hostRowOfflineNamed": "Offline — wurde auf {{device}} bereitgestellt",
-      "hostRowOffline": "Offline — das bereitstellende Gerät ist nicht mehr aktiv",
+      "hostRowCloseFailed": "Diese Seite konnte nicht geschlossen werden. Das bereitstellende Gerät ist möglicherweise ausgelastet, erneut versuchen.",
+      "hostRowOfflineNamed": "Offline: wurde auf {{device}} bereitgestellt",
+      "hostRowOffline": "Offline: das bereitstellende Gerät ist nicht mehr aktiv",
       "hostRowNamed": "Auf {{device}} bereitgestellt",
       "hostRow": "Auf einem anderen Gerät bereitgestellt",
       "teammatePaneTitle": "Auf dem Computer von {{name}} geöffnet",
@@ -617,13 +617,13 @@
       "showMore": "Mehr anzeigen (noch {{count}})"
     },
     "viewport": {
-      "desktop": "Desktop — 1920 × 1080",
-      "laptop": "Laptop — 1024 × 768",
-      "laptop-l": "Laptop L — 1440 × 900",
-      "mobile-l": "Mobil L — 425 × 812",
-      "mobile-m": "Mobil M — 375 × 667",
-      "mobile-s": "Mobil S — 320 × 568",
-      "tablet": "Tablet — 768 × 1024"
+      "desktop": "Desktop: 1920 × 1080",
+      "laptop": "Laptop: 1024 × 768",
+      "laptop-l": "Laptop L: 1440 × 900",
+      "mobile-l": "Mobil L: 425 × 812",
+      "mobile-m": "Mobil M: 375 × 667",
+      "mobile-s": "Mobil S: 320 × 568",
+      "tablet": "Tablet: 768 × 1024"
     },
     "cookieImport": {
       "errors": {
@@ -1172,9 +1172,9 @@
       }
     },
     "terminal": {
-      "optionLayoutAlt": "ABC oder U.S. — Option sendet Alt/Esc-Sequenzen",
+      "optionLayoutAlt": "ABC oder U.S., Option sendet Alt/Esc-Sequenzen",
       "optionLayoutCompose": "Layout nutzt Option zur Eingabe von Zeichen wie @, €, [, ]",
-      "optionLayoutUnknown": "Unbekanntes Layout — Option dient zur Zeicheneingabe (sicherer Standard)",
+      "optionLayoutUnknown": "Unbekanntes Layout: Option dient zur Zeicheneingabe (sicherer Standard)",
       "optionShortcutHint": "Wähle „Beide“ für Tastenkürzel, „Aus“ für Symbole oder „Links“ bzw. „Rechts“, um die beiden Funktionen aufzuteilen.",
       "windows": {
         "checkingAdministrator": "Wird geprüft…",
@@ -3460,7 +3460,7 @@
     "moveWorkspaceToNewWindow": "Arbeitsbereich in neues Fenster verschieben",
     "moveTabToNewWindow": "Tab in neues Fenster verschieben",
     "moveBackToMainWindow": "Zurück ins Hauptfenster verschieben",
-    "windowTitleFormat": "{{title}} — Ceruden"
+    "windowTitleFormat": "{{title}} - Ceruden"
   },
   "tray": {
     "openCeruden": "Ceruden öffnen",
@@ -3509,7 +3509,7 @@
       "noHosts": "Keine passenden Hosts",
       "noProjects": "Keine passenden Projekte",
       "selectAllMatching": "Alle passenden auswählen ({{value0}})",
-      "selectedCollapsed": "{{value0}} ausgewählt — über Filterchips oder „Zurücksetzen“ entfernen",
+      "selectedCollapsed": "{{value0}} ausgewählt, über Filterchips oder „Zurücksetzen“ entfernen",
       "clearHosts": "Host-Auswahl zurücksetzen",
       "clearProjects": "Projektauswahl zurücksetzen",
       "back": "Zurück",
@@ -3669,7 +3669,7 @@
           "83f9b126ad": "Der Issue-Typ kann nur für Issues festgelegt werden.",
           "f963485d37": "Zeile nicht gefunden",
           "a967f23983": "Projektansicht nicht geladen",
-          "87020f6605": "Die Zeile enthält kein owner/repo/number — der zugrunde liegende Eintrag kann nicht geändert werden",
+          "87020f6605": "Die Zeile enthält kein owner/repo/number, der zugrunde liegende Eintrag kann nicht geändert werden",
           "d49ef4b944": "Einstellung für die Issue-Quelle konnte nicht gespeichert werden"
         },
         "sparse": {
@@ -4006,14 +4006,14 @@
             "new": {
               "tab": {
                 "11cce5cc77": "{{value0}} konnte nicht in einem neuen Terminal gestartet werden.",
-                "a5a1f7033f": "{{value0}} wurde nicht gesendet — einfügen, sobald der Agent bereit ist.",
+                "a5a1f7033f": "{{value0}} wurde nicht gesendet, einfügen, sobald der Agent bereit ist.",
                 "agentExited": "Der Agent wurde beendet, bevor dein Prompt gesendet wurde."
               }
             }
           },
           "background": {
             "session": {
-              "4ca0651d56": "Der Automatisierungs-Prompt wurde nicht gesendet — den Arbeitsbereich öffnen und den Prompt einfügen."
+              "4ca0651d56": "Der Automatisierungs-Prompt wurde nicht gesendet, den Arbeitsbereich öffnen und den Prompt einfügen."
             }
           }
         },
@@ -4025,7 +4025,7 @@
               "19c7683acf": "Der ausgewählte Agent ist nicht verfügbar. Prüfe die Agenteneinstellungen des Arbeitsbereichs und versuche es erneut.",
               "8bc45efdbc": "Der Pull Request konnte nicht gelesen werden. Prüfe, ob du ihn öffnen kannst, und versuche es erneut.",
               "agent": {
-                "ceeeb509b5": "Der Agent brauchte zu lange zum Starten. Der Arbeitsbereich ist bereit — {{value0}} einfügen, sobald der Agent im Leerlauf ist."
+                "ceeeb509b5": "Der Agent brauchte zu lange zum Starten. Der Arbeitsbereich ist bereit, {{value0}} einfügen, sobald der Agent im Leerlauf ist."
               }
             }
           }
@@ -4268,7 +4268,7 @@
             "attachPrSummary": "Den Pull Request oder Merge Request beim Erstellen mit dem Linear-Issue verknüpfen.",
             "attachPrPrompt": "Mit {{value0}} diesen Pull Request oder Merge Request an das verknüpfte Linear-Issue anhängen.",
             "triageFollowupsSummary": "Zuständige Person, Priorität oder Aufwandsschätzung festlegen und untergeordnete Folgetickets erstellen.",
-            "triageFollowupsPrompt": "Mit {{value0}} das verknüpfte Linear-Issue sichten — Priorität und Aufwandsschätzung festlegen — und ein untergeordnetes Folgeticket für die zurückgestellten Aufräumarbeiten erstellen."
+            "triageFollowupsPrompt": "Mit {{value0}} das verknüpfte Linear-Issue sichten, Priorität und Aufwandsschätzung festlegen, und ein untergeordnetes Folgeticket für die zurückgestellten Aufräumarbeiten erstellen."
           }
         },
         "issue": {
@@ -4315,7 +4315,7 @@
               "locationClientHosted": "Auf diesem Gerät für {{value0}} gespeichert.",
               "locationRemoteHost": "Auf {{value0}} gelesen und gespeichert.",
               "googleCookiesSkippedLocal": "Google-Cookies wurden nicht importiert. Einen Browser in Ceruden mit diesem Profil öffnen und anschließend bei Google anmelden.",
-              "googleCookiesSkippedClientHosted": "Google-Cookies wurden nicht importiert. Einen Browser-Tab im Arbeitsbereich {{value0}} mit diesem Profil öffnen — er wird auf diesem Gerät geöffnet — und anschließend bei Google anmelden.",
+              "googleCookiesSkippedClientHosted": "Google-Cookies wurden nicht importiert. Einen Browser-Tab im Arbeitsbereich {{value0}} mit diesem Profil öffnen, er wird auf diesem Gerät geöffnet, und anschließend bei Google anmelden.",
               "googleCookiesSkippedRemoteWorkspace": "Google-Cookies wurden nicht importiert. Einen Browser-Tab im Arbeitsbereich {{value0}} mit diesem Profil öffnen und anschließend bei Google anmelden."
             }
           }
@@ -4557,7 +4557,7 @@
           "claudeWaitingCredentialRotate": "Die Aktualisierung der Claude-Nutzung wartet darauf, dass das laufende Claude-Terminal seine Zugangsdaten erneuert.",
           "cliExitedBeforeStatus": "Die CLI wurde beendet, bevor der Status verfügbar war",
           "cliExitedBeforeUsage": "Die CLI wurde beendet, bevor /usage angezeigt wurde",
-          "codexCliCannotRun": "Codex CLI gefunden, konnte aber nicht ausgeführt werden — Node.js ist möglicherweise nicht in deinem PATH",
+          "codexCliCannotRun": "Codex CLI gefunden, konnte aber nicht ausgeführt werden, Node.js ist möglicherweise nicht in deinem PATH",
           "codexCliNotFound": "Codex CLI nicht gefunden",
           "codexHomeUnavailable": "Codex-Home-Verzeichnis nicht verfügbar",
           "codexNotSignedIn": "Codex nicht angemeldet",
@@ -4582,8 +4582,8 @@
           "grokBillingConfigMissing": "Die Grok-Abrechnungsantwort enthielt keine Konfiguration",
           "grokBillingUsageMissing": "Die Grok-Abrechnungsantwort enthielt keine Credit-Nutzung",
           "grokBuild2UsageUnsupported": "Grok-Nutzung ist für Anmeldungen über Grok Build 2.0 noch nicht verfügbar",
-          "grokNotSignedIn": "Nicht bei Grok angemeldet — führe grok login aus",
-          "grokSignInExpired": "Grok-Anmeldung abgelaufen — führe grok auf dem Computer aus, auf dem Ceruden läuft, und melde dich an, falls du dazu aufgefordert wirst. Eine Chatnachricht ist nicht nötig.",
+          "grokNotSignedIn": "Nicht bei Grok angemeldet, führe grok login aus",
+          "grokSignInExpired": "Grok-Anmeldung abgelaufen: führe grok auf dem Computer aus, auf dem Ceruden läuft, und melde dich an, falls du dazu aufgefordert wirst. Eine Chatnachricht ist nicht nötig.",
           "grokUsageFailedHttp": "Grok-Nutzungsanfrage fehlgeschlagen (HTTP {{status}})",
           "grokUsageRequestFailed": "Grok-Nutzungsanfrage fehlgeschlagen",
           "grokUsageUnauthorizedHttp": "Grok-Nutzungsanfrage nicht autorisiert (HTTP {{status}})",
@@ -4592,13 +4592,13 @@
           "kimiCredentialsUnreadable": "Kimi-Zugangsdaten können nicht gelesen werden",
           "kimiNotSignedIn": "Nicht bei Kimi Code angemeldet",
           "kimiQuotaWindowsMissing": "Die Kimi-Nutzungsantwort enthielt keine Kontingentfenster",
-          "kimiSessionExpiredLocal": "Kimi-Sitzung abgelaufen — führe kimi auf dem Computer aus, auf dem Ceruden läuft, und rufe dann die Nutzungsdaten erneut ab.",
-          "kimiSessionExpiredWsl": "Kimi-Sitzung abgelaufen — führe kimi in WSL ({{distro}}) aus und rufe dann die Nutzungsdaten erneut ab.",
-          "kimiSessionExpiredWslDefault": "Kimi-Sitzung abgelaufen — führe kimi in der Standard-WSL-Distribution aus und rufe dann die Nutzungsdaten erneut ab.",
+          "kimiSessionExpiredLocal": "Kimi-Sitzung abgelaufen: führe kimi auf dem Computer aus, auf dem Ceruden läuft, und rufe dann die Nutzungsdaten erneut ab.",
+          "kimiSessionExpiredWsl": "Kimi-Sitzung abgelaufen: führe kimi in WSL ({{distro}}) aus und rufe dann die Nutzungsdaten erneut ab.",
+          "kimiSessionExpiredWslDefault": "Kimi-Sitzung abgelaufen: führe kimi in der Standard-WSL-Distribution aus und rufe dann die Nutzungsdaten erneut ab.",
           "kimiUsageFailedHttp": "Kimi-Nutzungsanfrage fehlgeschlagen (HTTP {{status}})",
           "kimiUsageRequestFailed": "Kimi-Nutzungsanfrage fehlgeschlagen",
           "kimiUsageUnauthorizedHttp": "Kimi-Nutzungsanfrage nicht autorisiert (HTTP {{status}})",
-          "minimaxAuthCookieMissing": "MiniMax-Authentifizierungscookie nicht gefunden — füge einen Cookie-Header mit _token ein",
+          "minimaxAuthCookieMissing": "MiniMax-Authentifizierungscookie nicht gefunden: füge einen Cookie-Header mit _token ein",
           "minimaxCookieDecryptFailed": "MiniMax-Sitzungscookie konnte nicht entschlüsselt werden",
           "minimaxCookieNotConfigured": "MiniMax-Sitzungscookie nicht konfiguriert",
           "minimaxInvalidUsageResponse": "Ungültige MiniMax-Nutzungsantwort",
@@ -4608,13 +4608,13 @@
           "minimaxUnknownUsageError": "Unbekannter MiniMax-Nutzungsfehler",
           "minimaxUsageFetchFailed": "Abruf der MiniMax-Nutzung fehlgeschlagen ({{status}})",
           "noCredentials": "Keine Zugangsdaten",
-          "noSubscriptionApiKeyBilling": "Kein Abonnement — Abrechnung per API-Schlüssel",
+          "noSubscriptionApiKeyBilling": "Kein Abonnement: Abrechnung per API-Schlüssel",
           "opencodeInvalidWorkspaceId": "Ungültiges Format der Arbeitsbereichs-ID",
-          "opencodeNoAuthCookie": "Kein Authentifizierungscookie gefunden — füge den vollständigen Cookie-Header aus den DevTools von opencode.ai ein",
-          "opencodeNoWorkspaceId": "Keine Arbeitsbereichs-ID gefunden — lege in den Einstellungen eine überschreibende Arbeitsbereichs-ID fest",
+          "opencodeNoAuthCookie": "Kein Authentifizierungscookie gefunden: füge den vollständigen Cookie-Header aus den DevTools von opencode.ai ein",
+          "opencodeNoWorkspaceId": "Keine Arbeitsbereichs-ID gefunden: lege in den Einstellungen eine überschreibende Arbeitsbereichs-ID fest",
           "opencodeNoWorkspaceIdShort": "Keine Arbeitsbereichs-ID gefunden",
           "ptyTimeout": "PTY-Zeitüberschreitung",
-          "ptyUsageTimeout": "PTY-Zeitüberschreitung — /usage-Panel wurde nicht angezeigt",
+          "ptyUsageTimeout": "PTY-Zeitüberschreitung: /usage-Panel wurde nicht angezeigt",
           "quotaFetchFailed": "Kontingent konnte nicht abgerufen werden ({{status}})",
           "rpcFailed": "RPC fehlgeschlagen",
           "rpcProcessExited": "RPC-Prozess wurde unerwartet beendet",
@@ -5994,7 +5994,7 @@
         "a2a279b32a": "Zeitüberschreitung oder Fehler beim Speichern. Vor dem Schließen die Fehler beheben.",
         "46e08bc5c8": "Diese Datei enthält ungespeicherte Änderungen.",
         "61ed600d29": "„{{value0}}“ enthält ungespeicherte Änderungen. Vor dem Schließen speichern?",
-        "5b2c1a9e44": "Keine Agenten-CLI erkannt — eine installieren oder in den Einstellungen einen Standardagenten auswählen.",
+        "5b2c1a9e44": "Keine Agenten-CLI erkannt: eine installieren oder in den Einstellungen einen Standardagenten auswählen.",
         "quitSnapshotSaveFailed": "Beenden abgebrochen: Das Sitzungsabbild konnte nicht gespeichert werden ({{value0}}).",
         "reloadSnapshotSaveFailed": "Neuladen abgebrochen: Das Sitzungsabbild konnte nicht gespeichert werden ({{value0}}).",
         "93c2e9d845": "In Chats oder Terminals läuft noch Arbeit. Fenster trotzdem schließen?",
@@ -6042,7 +6042,7 @@
         "5b309b19f3": "Aktualisierung wurde nicht installiert",
         "092f09fc14": "Der Herausgeber des Installationsprogramms stimmt nicht mit Ceruden überein, daher wurde die Aktualisierung gestoppt. Diesen Download nicht installieren; unter den offiziellen Veröffentlichungen nach einer korrigierten Version suchen.",
         "c9ff9b9ec2": "Offizielle Veröffentlichungen prüfen",
-        "a05992a26b": "Die Signaturprüfung konnte nicht ausgeführt werden — meist, weil eine Antivirensoftware sie blockiert hat. Den Download erneut starten oder das Installationsprogramm aus unseren offiziellen Veröffentlichungen herunterladen.",
+        "a05992a26b": "Die Signaturprüfung konnte nicht ausgeführt werden, meist, weil eine Antivirensoftware sie blockiert hat. Den Download erneut starten oder das Installationsprogramm aus unseren offiziellen Veröffentlichungen herunterladen.",
         "5194358929": "Details ausblenden",
         "8bc9e17d8f": "Details anzeigen",
         "8cf17b10af": "Fehler beim lokalen Build",
@@ -6050,7 +6050,7 @@
         "b1e390250d": "Der Wechsel zum lokalen Build konnte nicht abgeschlossen werden.",
         "d29740d175": "Der ausgewählte Build konnte nicht verwendet werden.",
         "37d45c9ec1": "Anderen Build auswählen",
-        "7f1a4c9e02": "Ceruden wurde über die Paketverwaltung des Systems installiert und muss darüber aktualisiert werden — Ceruden kann diese Version nicht selbst installieren.",
+        "7f1a4c9e02": "Ceruden wurde über die Paketverwaltung des Systems installiert und muss darüber aktualisiert werden, Ceruden kann diese Version nicht selbst installieren.",
         "compatibilityModeFailed": "Kompatibilitätsmodus konnte nicht aktiviert werden. {{message}}",
         "moreSinceLastUpdate": "+{{count}} weitere seit der letzten Aktualisierung",
         "downloadingPercent": "Wird heruntergeladen… {{percent}}%",
@@ -6240,7 +6240,7 @@
             "23b87ba9f7": "In GitHub öffnen",
             "4d2a77a119": "Funktionswunsch einreichen",
             "55de4fb57a": "{{value0}}. {{value1}} Einen Funktionswunsch unter {{value2}} einreichen.",
-            "2edf5e7e77": "{{value0}} — Ceruden unterstützt Projektansichten vom Typ {{value1}} noch nicht. Einen Funktionswunsch unter {{value2}} einreichen.",
+            "2edf5e7e77": "{{value0}}, Ceruden unterstützt Projektansichten vom Typ {{value1}} noch nicht. Einen Funktionswunsch unter {{value2}} einreichen.",
             "7245c3d7ac": "Suche leeren",
             "c5bc7ec007": "Ansichtsfilter: {{value0}}",
             "840c268665": "Repo hinzufügen",
@@ -6306,7 +6306,7 @@
             "e077c79083": "Ohne Datumsangaben"
           },
           "ProjectRoadmapBar": {
-            "cd68ccc17a": "{{value0}} — {{value1}}",
+            "cd68ccc17a": "{{value0}}, {{value1}}",
             "7d1220d979": "Element mit eingeschränktem Zugriff"
           },
           "ProjectPickerPanels": {
@@ -6665,7 +6665,7 @@
               "e4e5fed3b3": "Anhängen von Enter umschalten",
               "c936c2d6d2": "Sofort absenden, statt nur Text einzufügen.",
               "5fa607d807": "Enter anhängen",
-              "767e4be3e3": "Enter anhängen — sofort ausführen"
+              "767e4be3e3": "Enter anhängen: sofort ausführen"
             },
             "TerminalQuickCommandDialog": {
               "925b8e0f6e": "Erweitert",
@@ -6681,7 +6681,7 @@
               "f9b184fc16": "Schnellbefehl bearbeiten",
               "command_label": "Befehl",
               "agent_toolbar_hint": "Unterstützt /goal, Skills, Pfade",
-              "agent_footer_hint": "Mehrzeilige Prompts sind möglich — auf das Wesentliche beschränken.",
+              "agent_footer_hint": "Mehrzeilige Prompts sind möglich, auf das Wesentliche beschränken.",
               "resize_hint": "Zum Ändern der Größe an der Ecke ziehen",
               "length_over_limit": "Zu lang zum Speichern.",
               "length_count": "{{value0}} / {{value1}} Zeichen",
@@ -6777,7 +6777,7 @@
             "e16012e31e": "Der für diese Sitzung zuständige Terminal-Daemon wurde beendet. Daher konnten die Sitzung und ihr Ausgabeverlauf nicht wiederhergestellt werden. Zum Fortfahren ein neues Terminal öffnen.",
             "sessionUnavailable": "Ceruden konnte die Verbindung zur Terminal-Sitzung dieses Bereichs auf dem Host nicht wiederherstellen. Zum Fortfahren ein neues Terminal öffnen.",
             "ownerHostMismatch": "Die gespeicherte Sitzung dieses Terminals gehört zu einer anderen Host-Verbindung. Daher kann Ceruden sie hier nicht erneut anbinden. Zum Fortfahren ein neues Terminal öffnen.",
-            "sourceRestoring": "Dieses Terminal wird erneut verbunden — seine Ausgabe wird wiederhergestellt. Die Sitzung läuft weiterhin.",
+            "sourceRestoring": "Dieses Terminal wird erneut verbunden, seine Ausgabe wird wiederhergestellt. Die Sitzung läuft weiterhin.",
             "remoteTerminalClosed": "Das entfernte Terminal wurde geschlossen.",
             "ptyAllocationLimit": "Das System kann keine weiteren pty-Geräte zuweisen. Einige ungenutzte Terminals in Ceruden oder einem anderen Programm schließen und anschließend erneut versuchen.",
             "terminalProcessLimit": "Das System kann keinen weiteren Terminal-Prozess starten. Ungenutzte Terminals schließen oder ungenutzte Prozesse beenden und anschließend erneut versuchen.",
@@ -6838,7 +6838,7 @@
             "missing": {
               "tui": {
                 "title": "Diese ZCode-Version hat keine Terminal-Oberfläche",
-                "description": "Die Ceruden-Hooks wurden korrekt installiert — zcode im PATH kann jedoch keine Sitzung öffnen. Die ZCode-Desktop-App enthält die Agenten-Laufzeitumgebung ohne Terminal-Oberfläche. Eine zcode-Version mit TUI installieren und zcode anschließend außerhalb von Ceruden ausführen, um dies zu prüfen."
+                "description": "Die Ceruden-Hooks wurden korrekt installiert, zcode im PATH kann jedoch keine Sitzung öffnen. Die ZCode-Desktop-App enthält die Agenten-Laufzeitumgebung ohne Terminal-Oberfläche. Eine zcode-Version mit TUI installieren und zcode anschließend außerhalb von Ceruden ausführen, um dies zu prüfen."
               }
             }
           },
@@ -6899,7 +6899,7 @@
             },
             "drop": {
               "handler": {
-                "0c77693641": "Worktree noch nicht bereit — in Kürze erneut versuchen.",
+                "0c77693641": "Worktree noch nicht bereit, in Kürze erneut versuchen.",
                 "ce8248b835": "Worktree-Pfad nicht verfügbar.",
                 "internalTooManyPaths": "Die abgelegten Daten enthalten zu viele Pfade, um sie sicher in das Terminal einzufügen.",
                 "internalPathsTooLarge": "Die Liste der abgelegten Pfade ist zu groß, um sie sicher in das Terminal einzufügen.",
@@ -6963,7 +6963,7 @@
             "connectFailed": "SSH-Verbindung fehlgeschlagen",
             "title": "SSH-Verbindung erforderlich",
             "removedTitle": "SSH-Host entfernt",
-            "removedBody": "Der SSH-Host dieses Arbeitsbereichs wurde entfernt. Daher kann keine Verbindung mehr hergestellt werden. Den Arbeitsbereich entfernen, um ihn zu bereinigen — entfernte Dateien bleiben unverändert.",
+            "removedBody": "Der SSH-Host dieses Arbeitsbereichs wurde entfernt. Daher kann keine Verbindung mehr hergestellt werden. Den Arbeitsbereich entfernen, um ihn zu bereinigen, entfernte Dateien bleiben unverändert.",
             "removeWorkspaceButton": "Arbeitsbereich entfernen"
           },
           "TerminalRemoteRuntimeReconnectBanner": {
@@ -7019,7 +7019,7 @@
             "liveCapDetail": "Auf diesem Host laufen bereits genug Agenten. Die Sitzung ist gespeichert.",
             "pressureDetail": "Der Host ist stark ausgelastet. Die Sitzung ist gespeichert.",
             "deadlineDetail": "Der Host war mit der Wiederherstellung anderer Terminals beschäftigt. Die Sitzung ist gespeichert.",
-            "title": "Ruhezustand — zum Fortsetzen klicken",
+            "title": "Ruhezustand: zum Fortsetzen klicken",
             "resume": "Fortsetzen",
             "resumeAutomaticRestores": "Automatische Wiederherstellung fortsetzen"
           },
@@ -7355,10 +7355,10 @@
             "2b84c4d11f": "{{value0}} im Arbeitsbereich · {{value1}} extern",
             "portsAria_one": "Ports, {{count}} Port im Arbeitsbereich",
             "portsAria_other": "Ports, {{count}} Ports im Arbeitsbereich",
-            "portsTooltipWithExternal_one": "Ports — {{count}} Port im Arbeitsbereich · {{externalCount}} extern",
-            "portsTooltipWithExternal_other": "Ports — {{count}} Ports im Arbeitsbereich · {{externalCount}} extern",
-            "portsTooltip_one": "Ports — {{count}} Port im Arbeitsbereich",
-            "portsTooltip_other": "Ports — {{count}} Ports im Arbeitsbereich"
+            "portsTooltipWithExternal_one": "Ports: {{count}} Port im Arbeitsbereich · {{externalCount}} extern",
+            "portsTooltipWithExternal_other": "Ports: {{count}} Ports im Arbeitsbereich · {{externalCount}} extern",
+            "portsTooltip_one": "Ports: {{count}} Port im Arbeitsbereich",
+            "portsTooltip_other": "Ports: {{count}} Ports im Arbeitsbereich"
           },
           "ResourceUsageStatusSegment": {
             "946d9f94d0": "Abbrechen",
@@ -7534,12 +7534,12 @@
             "runningLabel": "Skills werden aktualisiert",
             "runningOne": "{{value0}} wird aktualisiert…",
             "successLabel": "Skills aktualisiert",
-            "attentionTooltip": "Einige Skill-Updates wurden übersprungen — für Details klicken",
+            "attentionTooltip": "Einige Skill-Updates wurden übersprungen, für Details klicken",
             "runningSkills_one": "{{count}} Skill wird aktualisiert…",
             "runningSkills_other": "{{count}} Skills werden aktualisiert…"
           },
           "UpdateStatusSegment": {
-            "2201df6987": "Update fehlgeschlagen — für Details klicken",
+            "2201df6987": "Update fehlgeschlagen: für Details klicken",
             "8533c12c3c": "Aktualisierung fehlgeschlagen",
             "248ee5d8ef": "Ceruden v{{value0}} wird heruntergeladen… {{value1}}%",
             "57a29c3b0e": "Update bereit",
@@ -7670,7 +7670,7 @@
             "94038ad2fa": "Sitzung",
             "2c35eca8d4": "Nutzung konnte nicht abgerufen werden",
             "1292d4f2ee": "Nicht verfügbar",
-            "a9a318b7a3": "Aktualisierung fehlgeschlagen — zwischengespeicherte Daten werden angezeigt",
+            "a9a318b7a3": "Aktualisierung fehlgeschlagen: zwischengespeicherte Daten werden angezeigt",
             "7ad719c4bf": "Begrenzt",
             "e740f92596": "Aktualisierung fehlgeschlagen",
             "8418ec448d": "Die Nutzung von {{value0}} konnte nicht aktualisiert werden. Agentensitzungen sind möglicherweise weiterhin angemeldet.",
@@ -7683,8 +7683,8 @@
             "f8f0f9d8cc": "Netzwerkproblem",
             "bf2e739f18": "Anmeldung nicht verfügbar",
             "f8b8dbed85": "Nutzung nicht verfügbar",
-            "remoteOwnerUnreachable": "Nutzung nicht verfügbar — {{server}} nicht erreichbar",
-            "remoteOwnerNoUsage": "Nutzung nicht verfügbar — {{server}} meldet keine Nutzung. Ceruden auf diesem Host aktualisieren.",
+            "remoteOwnerUnreachable": "Nutzung nicht verfügbar: {{server}} nicht erreichbar",
+            "remoteOwnerNoUsage": "Nutzung nicht verfügbar: {{server}} meldet keine Nutzung. Ceruden auf diesem Host aktualisieren.",
             "remoteOwnerNotConfigured": "Nicht konfiguriert",
             "claudeNoUsageFromHost": "Keine Nutzungsdaten von {{server}}",
             "claudeUnknownOnHost": "Die Claude-Nutzung ist von {{server}} nicht verfügbar. Claude ist dort möglicherweise nicht angemeldet oder verwendet die Abrechnung per API-Schlüssel.",
@@ -8483,7 +8483,7 @@
           "a4dfd33095": "Ein Arbeitsbereich",
           "c779621aa0": "Globale Skills",
           "63cc9e31fe": "Ziel",
-          "0785d0a503": "— Aktualisierung erforderlich",
+          "0785d0a503": "- Aktualisierung erforderlich",
           "8562dd1e6e": "Dieser Computer",
           "b8a0b706ad": "Rechner"
         },
@@ -8554,7 +8554,7 @@
         },
         "sourceStatus": {
           "missing": "Ordner nicht gefunden",
-          "remoteRepo": "Entferntes Repo — nicht durchsucht",
+          "remoteRepo": "Entferntes Repo: nicht durchsucht",
           "unavailable": "Nicht durchsucht"
         },
         "sources": {
@@ -8608,7 +8608,7 @@
           "manageLinks": "Link verwalten",
           "noExecutableContent": "Keine Skripte oder ausführbaren Dateien",
           "newVersionDescriptionPlain": "Fügt dem bestehenden Link eine neue Version hinzu.",
-          "accessSummaryPlain": "Nicht gelisteter Link — wer ihn hat, kann dies installieren.",
+          "accessSummaryPlain": "Nicht gelisteter Link: wer ihn hat, kann dies installieren.",
           "script_one": "{{count}} Skript",
           "script_other": "{{count}} Skripte",
           "executable_one": "{{count}} ausführbare Datei",
@@ -8640,7 +8640,7 @@
           "agentNotInstalled": "Nicht installiert",
           "agentsNone": "Keine Agenten ausgewählt",
           "agentsSelected": "Installation für: {{value0}}",
-          "linkHint": "Durch das Öffnen eines Links wird nichts installiert — zuerst die Inhalte prüfen.",
+          "linkHint": "Durch das Öffnen eines Links wird nichts installiert, zuerst die Inhalte prüfen.",
           "rowNeedsDecision": "Entscheidung erforderlich",
           "rowInstalled": "Bereits installiert",
           "rowUpdate": "Aktualisierung",
@@ -8727,17 +8727,17 @@
         },
         "SkillDelete": {
           "dismissResults": "Schließen",
-          "reasonBundled": "Mit Ceruden mitgeliefert — würde wiederhergestellt werden",
-          "reasonPlugin": "Von einem Plugin installiert — stattdessen das Plugin entfernen",
-          "reasonUnowned": "Dieser Skill liegt außerhalb der Skill-Ordner von Ceruden — am Speicherort löschen",
+          "reasonBundled": "Mit Ceruden mitgeliefert: würde wiederhergestellt werden",
+          "reasonPlugin": "Von einem Plugin installiert, stattdessen das Plugin entfernen",
+          "reasonUnowned": "Dieser Skill liegt außerhalb der Skill-Ordner von Ceruden, am Speicherort löschen",
           "reasonMissing": "Dieser Skill ist nicht mehr auf dem Datenträger vorhanden",
-          "reasonStale": "Dieser Skill hat sich seit dem Laden der Liste geändert — aktualisieren und erneut versuchen",
+          "reasonStale": "Dieser Skill hat sich seit dem Laden der Liste geändert, aktualisieren und erneut versuchen",
           "blockedLine": "{{count}} × {{reason}}",
           "resultLine": "{{count}} × {{label}}",
           "statusSkipped": "Übersprungen",
-          "statusBusy": "Beschäftigt — ein anderer Skill-Vorgang läuft",
-          "statusPartial": "Teilweise entfernt — einige Dateien liegen noch unter einem versteckten Namen auf dem Datenträger",
-          "statusFailed": "Fehlgeschlagen — nichts geändert",
+          "statusBusy": "Beschäftigt: ein anderer Skill-Vorgang läuft",
+          "statusPartial": "Teilweise entfernt: einige Dateien liegen noch unter einem versteckten Namen auf dem Datenträger",
+          "statusFailed": "Fehlgeschlagen: nichts geändert",
           "statusDeleted": "Gelöscht",
           "confirmHost": "Auf {{host}}.",
           "confirmPermanent": "Dies kann nicht rückgängig gemacht werden.",
@@ -9067,10 +9067,10 @@
         "CerudenYamlTrustDialog": {
           "f3e2b868fb": "Hooks ausführen",
           "43b7bec4cd": "Nicht ausführen",
-          "setupChangedTitle": "{{repo}}: Einrichtungsskript geändert — neue Version ausführen?",
-          "archiveChangedTitle": "{{repo}}: Archivierungsskript geändert — neue Version ausführen?",
-          "issueCommandChangedTitle": "{{repo}}: Issue-Befehl geändert — neue Version ausführen?",
-          "vmRecipeChangedTitle": "{{repo}}: VM-Rezept geändert — neue Version ausführen?",
+          "setupChangedTitle": "{{repo}}: Einrichtungsskript geändert: neue Version ausführen?",
+          "archiveChangedTitle": "{{repo}}: Archivierungsskript geändert: neue Version ausführen?",
+          "issueCommandChangedTitle": "{{repo}}: Issue-Befehl geändert: neue Version ausführen?",
+          "vmRecipeChangedTitle": "{{repo}}: VM-Rezept geändert: neue Version ausführen?",
           "setupRunTitle": "Einrichtungsskript aus {{repo}} ausführen?",
           "archiveRunTitle": "Archivierungsskript aus {{repo}} ausführen?",
           "issueCommandRunTitle": "Issue-Befehl aus {{repo}} ausführen?",
@@ -9167,7 +9167,7 @@
           "4dc5b5065b": "Entfernen",
           "d36883e046": "Abbrechen",
           "b79b39d865": "Projekt entfernen",
-          "removeDescriptionSsh": "Dies entfernt {{name}} nur aus Ceruden. Die Dateien bleiben auf {{host}} — zum Wiederherstellen diesen SSH-Host erneut hinzufügen.",
+          "removeDescriptionSsh": "Dies entfernt {{name}} nur aus Ceruden. Die Dateien bleiben auf {{host}}, zum Wiederherstellen diesen SSH-Host erneut hinzufügen.",
           "removeDescriptionLocal": "Dies entfernt {{name}} nur aus Ceruden. Es bleibt auf dem Datenträger erhalten.",
           "removeDescriptionVmRecipe": "Dies entfernt {{name}} aus Ceruden. Das zugehörige VM-Rezept legt fest, ob die Umgebung und ihre Dateien dauerhaft gelöscht werden.",
           "linkedWorkspaceWarning_one": "{{count}} Arbeitsbereich in diesem Projekt wird ebenfalls aus Ceruden entfernt.",
@@ -9551,7 +9551,7 @@
           "changeParentWorkspace": "Übergeordneten Worktree ändern…",
           "setParentWorkspace": "Übergeordneten Worktree festlegen…",
           "workspaceSection": "Arbeitsbereich",
-          "primaryDeleteDisabled": "Primärer Worktree — kann nicht gelöscht werden. Stattdessen das Projekt entfernen.",
+          "primaryDeleteDisabled": "Primärer Worktree: kann nicht gelöscht werden. Stattdessen das Projekt entfernen.",
           "deleteWorktree": "Worktree löschen",
           "sleepWithDescendantsDescription": "Aktive Panels in diesem Arbeitsbereich und allen untergeordneten Arbeitsbereichen schließen, um Arbeitsspeicher und CPU-Ressourcen freizugeben.",
           "sleepThisWorkspace": "Dieser Arbeitsbereich",
@@ -9895,8 +9895,8 @@
           "advanced": "Erweitert",
           "alsoForgetLocalHint": "Entfernt sie nur aus Ceruden. Entfernte Dateien, Worktrees und Branches bleiben unberührt.",
           "wslHostEndsTerminalsUnlessShared": "Entfernt {{value0}} aus Ceruden. Sofern kein anderes auf diesem Computer geöffnetes Ceruden es verwendet, werden außerdem die offenen Terminals beendet und der Ceruden-Server in dieser Distribution gestoppt. Dateien in der Distribution bleiben unverändert.",
-          "hostKeepsWorkspaces_one": "Entfernt {{host}} und dessen Zugangsdaten von diesem Computer. Der zugehörige {{count}} Arbeitsbereich bleibt in Ceruden — entfernte Dateien bleiben unberührt.",
-          "hostKeepsWorkspaces_other": "Entfernt {{host}} und dessen Zugangsdaten von diesem Computer. Die zugehörigen {{count}} Arbeitsbereiche bleiben in Ceruden — entfernte Dateien bleiben unberührt.",
+          "hostKeepsWorkspaces_one": "Entfernt {{host}} und dessen Zugangsdaten von diesem Computer. Der zugehörige {{count}} Arbeitsbereich bleibt in Ceruden, entfernte Dateien bleiben unberührt.",
+          "hostKeepsWorkspaces_other": "Entfernt {{host}} und dessen Zugangsdaten von diesem Computer. Die zugehörigen {{count}} Arbeitsbereiche bleiben in Ceruden, entfernte Dateien bleiben unberührt.",
           "alsoRemoveWorkspaces_one": "Diesen Arbeitsbereich auch aus Ceruden entfernen",
           "alsoRemoveWorkspaces_other": "Diese {{count}} Arbeitsbereiche auch aus Ceruden entfernen"
         },
@@ -10103,19 +10103,19 @@
           "bdb753c78d": "Keine passenden Arbeitsbereiche",
           "c0cd6bdf6c": "Arbeitsbereiche durchsuchen",
           "3b7ea51793": "Suche leeren",
-          "7f1c2e94a5": "Suchtext ist zu lang — das Board ist ungefiltert",
+          "7f1c2e94a5": "Suchtext ist zu lang, das Board ist ungefiltert",
           "9a4d0f6b21": "Zu lang",
           "workspacesMatch_one": "Passende Arbeitsbereiche: {{matchCount}} von {{count}}",
           "workspacesMatch_other": "Passende Arbeitsbereiche: {{matchCount}} von {{count}}"
         },
         "WorktreeCardSshHostControl": {
           "connectFailed": "SSH-Verbindung fehlgeschlagen",
-          "removedTooltip": "SSH-Host entfernt — erneutes Verbinden nicht möglich",
+          "removedTooltip": "SSH-Host entfernt: erneutes Verbinden nicht möglich",
           "removedName": "SSH-Host {{value0}} wurde entfernt",
           "connectedTooltip": "Projekt auf SSH-Host",
           "connectedName": "Projekt auf SSH-Host {{value0}}",
           "connectingName": "Verbindung zum SSH-Host {{value0}} wird hergestellt",
-          "authFailedName": "SSH-Host {{value0}} erneut verbinden — Authentifizierung fehlgeschlagen",
+          "authFailedName": "SSH-Host {{value0}} erneut verbinden, Authentifizierung fehlgeschlagen",
           "retryName": "SSH-Verbindung zu {{value0}} erneut versuchen",
           "connectName": "Mit SSH-Host {{value0}} verbinden",
           "authFailedTooltip": "{{value0}} · Authentifizierung fehlgeschlagen",
@@ -10551,13 +10551,13 @@
           "accountScopeRemoteServerUnnamed": "Remote-Server",
           "remoteEmptyClaudeAccounts": "{{value0}} verwendet seine standardmäßige Claude-Anmeldung. Füge Konten auf diesem Server hinzu.",
           "remoteEmptyCodexAccounts": "{{value0}} verwendet seine standardmäßige Codex-Anmeldung. Füge Konten auf diesem Server hinzu.",
-          "codexSystemDefaultCustomProvider": "Benutzerdefinierter Anbieter — keine Nutzung erfasst.",
+          "codexSystemDefaultCustomProvider": "Benutzerdefinierter Anbieter: keine Nutzung erfasst.",
           "codexSystemDefaultNeedsSignIn": "Keine Codex-Anmeldung für {{value0}} gefunden.",
           "codexConfigSyncMissingSource": "Codex verwendet weiterhin die zuletzt synchronisierten Einstellungen, da {{value0}} fehlt. Diese Datei wiederherstellen, um die Synchronisierung fortzusetzen.",
           "codexConfigSyncBlankSource": "Codex verwendet weiterhin die zuletzt synchronisierten Einstellungen, da {{value0}} leer ist. Das ist normal, solange der Download eines synchronisierten Ordners noch läuft.",
-          "codexConfigSyncManagedHomeUnavailable": "Ceruden konnte die Codex-Dateien dieses Kontos gerade nicht lesen, daher werden die Einstellungen möglicherweise nicht synchronisiert. Dies behebt sich meist von selbst — ein Antiviren- oder Sicherungsprogramm sperrt die Dateien kurzzeitig.",
+          "codexConfigSyncManagedHomeUnavailable": "Ceruden konnte die Codex-Dateien dieses Kontos gerade nicht lesen, daher werden die Einstellungen möglicherweise nicht synchronisiert. Dies behebt sich meist von selbst, ein Antiviren- oder Sicherungsprogramm sperrt die Dateien kurzzeitig.",
           "codexConfigSyncUnreadableSource": "Codex verwendet weiterhin die zuletzt synchronisierten Einstellungen, da {{value0}} nicht gelesen werden konnte. Die Berechtigungen dieser Datei prüfen.",
-          "codexLoginLinkPending": "Codex hat diesen Anmeldelink im Browser geöffnet. Den Link kopieren, um die Anmeldung anderswo abzuschließen — in einem privaten Fenster oder einem anderen Profil.",
+          "codexLoginLinkPending": "Codex hat diesen Anmeldelink im Browser geöffnet. Den Link kopieren, um die Anmeldung anderswo abzuschließen, in einem privaten Fenster oder einem anderen Profil.",
           "codexLoginLinkCopied": "Kopiert",
           "codexLoginLinkCopy": "Link kopieren",
           "codexLoginLinkOpen": "Öffnen",
@@ -12441,7 +12441,7 @@
           "cf37ff69f6": "Basis",
           "8abdab9f7c": "Jetzt neu starten",
           "907131d741": "Wird neu gestartet…",
-          "605a35d600": "Wird vom Terminal-Renderer noch nicht angewendet — xterm.js hat keine Farboption für fetten Text. Ein gespeicherter Wert bleibt erhalten.",
+          "605a35d600": "Wird vom Terminal-Renderer noch nicht angewendet, xterm.js hat keine Farboption für fetten Text. Ein gespeicherter Wert bleibt erhalten.",
           "color_overrides_dark_description": "Einzelne Farben des dunklen Terminal-Themes anpassen.",
           "color_overrides_light_description": "Einzelne Farben des hellen Terminal-Themes anpassen.",
           "reset_dark_color_overrides": "Farbanpassungen des dunklen Themes zurücksetzen",
@@ -15887,7 +15887,7 @@
             "weekly": "Wöchentlich",
             "mcp": "MCP monatlich"
           },
-          "resetIn": " — Zurücksetzung in {{value0}}",
+          "resetIn": " - Zurücksetzung in {{value0}}",
           "keySaved": "API-Schlüssel für GLM Coding Plan gespeichert.",
           "keySaveFailed": "Die Zugangsdaten für GLM Coding Plan konnten nicht aktualisiert werden.",
           "title": "GLM Coding Plan",
@@ -17846,7 +17846,7 @@
                   "titlePrAlreadyMerged": "PR wurde bereits gemergt",
                   "titleCheckOutBranchToSync": "Vor dem Synchronisieren von Commits einen Branch auschecken",
                   "titlePublishBranchFirst": "Zum Synchronisieren von Commits zuerst den Branch veröffentlichen",
-                  "titleUseForcePush": "„Committen & Push erzwingen“ verwenden — das Remote enthält nur ältere Kopien lokaler Commits",
+                  "titleUseForcePush": "„Committen & Push erzwingen“ verwenden, das Remote enthält nur ältere Kopien lokaler Commits",
                   "titleCommitThenPullPush": "Committen, dann pullen und pushen",
                   "rebaseFromBase": "Auf Basis-Branch rebasen",
                   "rebaseChooseRemoteBase": "Entfernten Basis-Branch für den Rebase auswählen",
@@ -17884,15 +17884,15 @@
                   "titleCheckOutBranchToForcePush": "Vor einem erzwungenen Push von Commits einen Branch auschecken",
                   "titleCheckOutBranchToPull": "Vor dem Pullen von Commits einen Branch auschecken",
                   "titlePublishBranchFirstToPull": "Zum Pullen von Commits zuerst den Branch veröffentlichen",
-                  "titleNothingNewToPull": "Nichts Neues zu pullen — das Remote enthält nur ältere Kopien lokaler Commits",
+                  "titleNothingNewToPull": "Nichts Neues zu pullen, das Remote enthält nur ältere Kopien lokaler Commits",
                   "titleNothingToPull": "Nichts zu pullen",
                   "fastForward": "Per Fast-Forward aktualisieren",
                   "titleCheckOutBranchToFastForward": "Vor der Aktualisierung per Fast-Forward einen Branch auschecken",
                   "titlePublishBranchFirstToFastForward": "Zur Aktualisierung per Fast-Forward zuerst den Branch veröffentlichen",
-                  "titleNothingNewToFastForward": "Nichts Neues per Fast-Forward zu aktualisieren — das Remote enthält nur ältere Kopien lokaler Commits",
+                  "titleNothingNewToFastForward": "Nichts Neues per Fast-Forward zu aktualisieren, das Remote enthält nur ältere Kopien lokaler Commits",
                   "titleNothingToFastForward": "Nichts per Fast-Forward zu aktualisieren",
                   "titleTryFastForwardPull": "Pull per Fast-Forward versuchen; git lehnt lokale Commits eventuell ab",
-                  "titleUseForcePushToSync": "„Push erzwingen“ verwenden — das Remote enthält nur ältere Kopien lokaler Commits",
+                  "titleUseForcePushToSync": "„Push erzwingen“ verwenden, das Remote enthält nur ältere Kopien lokaler Commits",
                   "titleBranchUpToDate": "Branch ist aktuell",
                   "publishPrStatus": "PR-Status",
                   "publishLinkedReview": "Verknüpftes Review",
@@ -17974,7 +17974,7 @@
                   "a6457b46a7": "Vor dem Committen Konflikte lösen",
                   "484f45c439": "{{value0}} läuft…",
                   "6f7a8b9c0d": "Remote-Vorgang läuft…",
-                  "7f8a9b0c1d": "Remote-Vorgang läuft — nach Abschluss erneut versuchen",
+                  "7f8a9b0c1d": "Remote-Vorgang läuft: nach Abschluss erneut versuchen",
                   "74fc171e99": "Erzwungener Push läuft…",
                   "16aee3a5c1": "Commit läuft…",
                   "e61b0d7a3c": "Vor dem Veröffentlichen von Commits einen Branch auschecken.",
@@ -18004,13 +18004,13 @@
                       "daa8e8e59b": "{{value0}} Zeilen hinzugefügt, {{value1}} Zeilen gelöscht",
                       "8a9b97b666": "{{value0}} Zeilen hinzugefügt",
                       "52c366d88d": "{{value0}} Zeilen gelöscht",
-                      "4c1f70ba92": "{{value0}} — Testcode: {{value1}} Zeilen hinzugefügt, {{value2}} Zeilen gelöscht",
+                      "4c1f70ba92": "{{value0}}, Testcode: {{value1}} Zeilen hinzugefügt, {{value2}} Zeilen gelöscht",
                       "6b2d0f14a7": "Tests",
                       "9e4a3c5081": "Nicht-Testcode",
                       "3d7e9b1042": "Nicht generiert",
                       "a1b2c3d4e5": "Code-Aufschlüsselung",
                       "b2c3d4e5f6": "Codezeilen",
-                      "7f3e1a9c24": "{{value0}} — generiert: {{value1}} Zeilen hinzugefügt, {{value2}} Zeilen gelöscht",
+                      "7f3e1a9c24": "{{value0}}, generiert: {{value1}} Zeilen hinzugefügt, {{value2}} Zeilen gelöscht",
                       "c8d5b21e07": "Quellcode",
                       "7a04c6f8b3": "Generiert"
                     }
@@ -18319,7 +18319,7 @@
             "viewLog": "Protokoll anzeigen"
           },
           "aiVaultSessionLogOpen": {
-            "workspaceGone": "Protokoll konnte nicht geöffnet werden — der Arbeitsbereich ist nicht mehr verfügbar.",
+            "workspaceGone": "Protokoll konnte nicht geöffnet werden, der Arbeitsbereich ist nicht mehr verfügbar.",
             "alreadyEditable": "Das Protokoll ist bereits zur Bearbeitung geöffnet."
           },
           "github": {
@@ -20985,7 +20985,7 @@
             "devToolsDockBottom": "Unten andocken",
             "devToolsUndock": "In separatem Fenster öffnen",
             "devToolsClose": "DevTools schließen",
-            "e852e20cea": "Kopiert — drücke S für einen Screenshot oder wähle ein anderes Element aus",
+            "e852e20cea": "Kopiert: drücke S für einen Screenshot oder wähle ein anderes Element aus",
             "074f0ed10b": "{{value0}} Anmerkung bereit. Wähle ein weiteres Element aus oder kopiere das gesamte Feedback.",
             "a2164a6e5a": "{{value0}} Anmerkungen bereit. Wähle ein weiteres Element aus oder kopiere das gesamte Feedback."
           },
@@ -21653,7 +21653,7 @@
         "usage": {
           "tokensAndCost_one": "{{tokens}} Token · {{cost}}",
           "tokensAndCost_other": "{{tokens}} Tokens · {{cost}}",
-          "costUnavailable": "—",
+          "costUnavailable": "",
           "spent": "{{spend}} ausgegeben",
           "tokens_one": "{{tokens}} Token",
           "tokens_other": "{{tokens}} Tokens"
@@ -22106,8 +22106,8 @@
         "partialCoverageTitle": "Einige Teams werden von diesem Filter möglicherweise nicht erfasst. Für Details die Filter öffnen."
       },
       "linear-issue-attribute-filter-coverage-notice": {
-        "statusPartialTeamCoverage": "Es werden {{value0}} von {{value1}} Team-Statuswerten gefiltert — Issues der übrigen Teams sind nicht enthalten.",
-        "labelsPartialTeamCoverage": "Es werden {{value0}} von {{value1}} Team-Labels gefiltert — Issues der übrigen Teams sind nicht enthalten.",
+        "statusPartialTeamCoverage": "Es werden {{value0}} von {{value1}} Team-Statuswerten gefiltert, Issues der übrigen Teams sind nicht enthalten.",
+        "labelsPartialTeamCoverage": "Es werden {{value0}} von {{value1}} Team-Labels gefiltert, Issues der übrigen Teams sind nicht enthalten.",
         "statusAtIdLimit": "Filtergrenze erreicht: {{value0}} Team-Statuswerte. Darüber hinaus ausgewählte Zeilen werden nicht berücksichtigt.",
         "labelsAtIdLimit": "Filtergrenze erreicht: {{value0}} Team-Labels. Darüber hinaus ausgewählte Zeilen werden nicht berücksichtigt."
       },
@@ -22129,7 +22129,7 @@
         "markup": {
           "cancel": "Abbrechen",
           "clear": "Alles löschen",
-          "copiedToast": "Markierungen kopiert — beim Agenten einfügen ({{value0}})",
+          "copiedToast": "Markierungen kopiert: beim Agenten einfügen ({{value0}})",
           "copy": "Markierungen kopieren",
           "drawButton": "Auf Screenshot zeichnen",
           "drawHint": "Auf der Seite zeichnen, dann die Markierungen kopieren und beim Agenten einfügen.",
@@ -22502,7 +22502,7 @@
       },
       "plainSshTerminal": {
         "open": "Einfaches SSH-Terminal",
-        "unmanaged": "Einfaches SSH — nicht verwaltet. Kein Ceruden-Arbeitsbereich: Agenten und Tabs werden hier nicht erfasst, und dieses Terminal wird nicht wiederhergestellt. Beim Schließen endet die SSH-Sitzung.",
+        "unmanaged": "Einfaches SSH: nicht verwaltet. Kein Ceruden-Arbeitsbereich: Agenten und Tabs werden hier nicht erfasst, und dieses Terminal wird nicht wiederhergestellt. Beim Schließen endet die SSH-Sitzung.",
         "ended": "ssh wurde mit Code {{code}} beendet. Dieses Fenster nach dem Lesen schließen.",
         "title": "Einfaches SSH · {{host}}",
         "minimize": "Minimieren",
@@ -22584,12 +22584,12 @@
       },
       "cmdJ": {
         "quickActionUnavailable": {
-          "workspaceLoading": "„{{action}}“ kann nicht ausgeführt werden — der Arbeitsbereich wird noch geladen.",
-          "noActiveWorkspace": "„{{action}}“ kann nicht ausgeführt werden — kein Arbeitsbereich ist aktiv.",
-          "workspaceDisconnected": "„{{action}}“ kann nicht ausgeführt werden — der Arbeitsbereich ist nicht verbunden.",
-          "noTabGroup": "„{{action}}“ kann nicht ausgeführt werden — keine Tab-Gruppe verfügbar.",
-          "noMovableChat": "„{{action}}“ kann nicht ausgeführt werden — kein verschiebbarer Chat ist aktiv.",
-          "clientUnsupported": "„{{action}}“ kann nicht ausgeführt werden — dieser Client und diese Laufzeitumgebung unterstützen die Aktion nicht."
+          "workspaceLoading": "„{{action}}“ kann nicht ausgeführt werden, der Arbeitsbereich wird noch geladen.",
+          "noActiveWorkspace": "„{{action}}“ kann nicht ausgeführt werden, kein Arbeitsbereich ist aktiv.",
+          "workspaceDisconnected": "„{{action}}“ kann nicht ausgeführt werden, der Arbeitsbereich ist nicht verbunden.",
+          "noTabGroup": "„{{action}}“ kann nicht ausgeführt werden, keine Tab-Gruppe verfügbar.",
+          "noMovableChat": "„{{action}}“ kann nicht ausgeführt werden, kein verschiebbarer Chat ist aktiv.",
+          "clientUnsupported": "„{{action}}“ kann nicht ausgeführt werden, dieser Client und diese Laufzeitumgebung unterstützen die Aktion nicht."
         }
       },
       "plugins": {
@@ -23423,7 +23423,7 @@
         "previewSteer": "Steuern",
         "previewSteerQueued": "Wartende steuern",
         "alternateQueueHint": "{{shortcut}} zum Einreihen",
-        "noPty": "Kein aktives Terminal — zurückwechseln, um die Verbindung wiederherzustellen.",
+        "noPty": "Kein aktives Terminal: zurückwechseln, um die Verbindung wiederherzustellen.",
         "locked": "Die Eingabe wird von einem anderen Gerät gesteuert.",
         "placeholder": "Frage stellen, @ für Dateiverweise, / für Befehle",
         "loadingFiles": "Dateien werden geladen…",
@@ -23477,10 +23477,10 @@
         "imageReferenceMissing": "Bild entfernt",
         "imagePasteFailed": "Das Bild konnte nicht eingefügt werden.",
         "imageSaving": "Eingefügtes Bild wird gespeichert…",
-        "worktreeNotReady": "Worktree noch nicht bereit — in Kürze erneut versuchen.",
+        "worktreeNotReady": "Worktree noch nicht bereit, in Kürze erneut versuchen.",
         "sessionAttachmentsStarting": "Der Chat mit {{agent}} wird noch geöffnet. Warten, bis er geöffnet ist, und anschließend die Dateien erneut anhängen.",
         "sessionAttachmentsFailed": "Der Chat mit {{agent}} konnte nicht geöffnet werden. Im Chat „Erneut versuchen“ wählen und anschließend die Dateien erneut anhängen.",
-        "pasteUnavailable": "Einfügen nicht möglich — dieser Chat nimmt derzeit keine Eingaben an.",
+        "pasteUnavailable": "Einfügen nicht möglich: dieser Chat nimmt derzeit keine Eingaben an.",
         "model": "Modell",
         "effort": "Denkaufwand",
         "fastMode": "Schnellmodus",
@@ -23494,7 +23494,7 @@
         "notSet": "Nicht festgelegt",
         "toggleOption": "{{value0}} umschalten",
         "pillAccessibleName": "{{value0}} {{value1}}",
-        "sentNotConfirmed": "An den Agenten gesendet — nicht bestätigt",
+        "sentNotConfirmed": "An den Agenten gesendet, nicht bestätigt",
         "setWhenSessionStarts": "Wird beim Sitzungsstart festgelegt.",
         "availableAfterSessionStarts": "Nach dem Sitzungsstart verfügbar.",
         "optionUpdateFailed": "Option konnte nicht aktualisiert werden",
@@ -23521,7 +23521,7 @@
         "copyImageTooLarge": "Das Bild ist zu groß zum Kopieren.",
         "imageCopied": "Bild kopiert",
         "workspaceAttachmentMismatch": "Dateien können nur an ihren ursprünglichen Arbeitsbereich angehängt werden.",
-        "attachmentOwnerChanged": "Dieser Arbeitsbereich hat während des Anhängens den Host gewechselt — die Dateien erneut ablegen.",
+        "attachmentOwnerChanged": "Dieser Arbeitsbereich hat während des Anhängens den Host gewechselt, die Dateien erneut ablegen.",
         "attachmentUnreadable": "Die abgelegten Dateien konnten nicht gelesen werden.",
         "tooManyAttachments": "Höchstens {{value0}} Dateien gleichzeitig anhängen.",
         "permissions": "Berechtigungen",
@@ -23573,7 +23573,7 @@
         "noMatchingChats": "Keine passenden Chats",
         "noOtherChats": "Keine anderen Chats",
         "retryChats": "Erneut versuchen",
-        "uploadStalled": "Upload hängt — Verbindung prüfen und erneut versuchen",
+        "uploadStalled": "Upload hängt: Verbindung prüfen und erneut versuchen",
         "uploadTooLarge": "{{name}} ist zu groß (max. {{limit}})",
         "uploadMissing": "{{name}} wurde nicht gefunden",
         "uploadUnreadable": "{{name}} konnte nicht gelesen werden",
@@ -23968,7 +23968,7 @@
         "approveActionTitle": "Diese Aktion genehmigen?",
         "allowToolCallTitle": "Diesen Tool-Aufruf zulassen?"
       },
-      "launchPromptNotDelivered": "Nicht zugestellt — Terminal prüfen",
+      "launchPromptNotDelivered": "Nicht zugestellt: Terminal prüfen",
       "subagents": {
         "state": {
           "completed": "Abgeschlossen",
@@ -24207,7 +24207,7 @@
         "fromSender": "Von",
         "automationSender": "Automatisierung",
         "couldNotSendRetryAfterTurn": "Senden fehlgeschlagen · Nach diesem Durchgang erneut versuchen",
-        "pausedSendFailedWaiting": "Senden fehlgeschlagen — zum Wiederholen auf „Senden“ drücken, sobald der Agent fertig ist.",
+        "pausedSendFailedWaiting": "Senden fehlgeschlagen: zum Wiederholen auf „Senden“ drücken, sobald der Agent fertig ist.",
         "save": "Speichern",
         "editChanged": "Diese Nachricht wurde während der Bearbeitung geändert. Die bearbeitete Fassung steht im Chat-Eingabefeld.",
         "editChangedPrompt": "Diese Nachricht wurde während der Bearbeitung geändert. Die bearbeitete Fassung steht nach der Antwort an den Agenten im Chat-Eingabefeld.",
@@ -27532,22 +27532,22 @@
       },
       "hookBlocked": {
         "lint": {
-          "publish": "Veröffentlichen des Branches blockiert — lint beim Push fehlgeschlagen.",
-          "sync": "Synchronisierung blockiert — lint beim Push fehlgeschlagen.",
-          "forcePush": "Erzwungener Push blockiert — lint beim Push fehlgeschlagen.",
-          "push": "Push blockiert — lint beim Push fehlgeschlagen."
+          "publish": "Veröffentlichen des Branches blockiert, lint beim Push fehlgeschlagen.",
+          "sync": "Synchronisierung blockiert: lint beim Push fehlgeschlagen.",
+          "forcePush": "Erzwungener Push blockiert: lint beim Push fehlgeschlagen.",
+          "push": "Push blockiert: lint beim Push fehlgeschlagen."
         },
         "prePush": {
-          "publish": "Veröffentlichen des Branches blockiert — pre-push-Hook fehlgeschlagen.",
-          "sync": "Synchronisierung blockiert — pre-push-Hook fehlgeschlagen.",
-          "forcePush": "Erzwungener Push blockiert — pre-push-Hook fehlgeschlagen.",
-          "push": "Push blockiert — pre-push-Hook fehlgeschlagen."
+          "publish": "Veröffentlichen des Branches blockiert, pre-push-Hook fehlgeschlagen.",
+          "sync": "Synchronisierung blockiert: pre-push-Hook fehlgeschlagen.",
+          "forcePush": "Erzwungener Push blockiert: pre-push-Hook fehlgeschlagen.",
+          "push": "Push blockiert: pre-push-Hook fehlgeschlagen."
         },
         "detail": {
-          "publish": "Veröffentlichen des Branches blockiert — {{detail}}",
-          "sync": "Synchronisierung blockiert — {{detail}}",
-          "forcePush": "Erzwungener Push blockiert — {{detail}}",
-          "push": "Push blockiert — {{detail}}"
+          "publish": "Veröffentlichen des Branches blockiert, {{detail}}",
+          "sync": "Synchronisierung blockiert: {{detail}}",
+          "forcePush": "Erzwungener Push blockiert: {{detail}}",
+          "push": "Push blockiert: {{detail}}"
         }
       },
       "remoteAccessWithDetail": {
@@ -27561,15 +27561,15 @@
       "forcePushFailed": "Erzwungener Push fehlgeschlagen. Die Verbindung prüfen und erneut versuchen.",
       "pushFailed": "Push fehlgeschlagen. Die Verbindung prüfen und erneut versuchen.",
       "localChangesBlocked": {
-        "rebase": "Rebase blockiert — lokale Änderungen zuerst committen oder stashen.",
-        "fastForward": "Fast-Forward blockiert — lokale Änderungen zuerst committen oder stashen.",
-        "pull": "Pull blockiert — lokale Änderungen zuerst committen oder stashen."
+        "rebase": "Rebase blockiert: lokale Änderungen zuerst committen oder stashen.",
+        "fastForward": "Fast-Forward blockiert: lokale Änderungen zuerst committen oder stashen.",
+        "pull": "Pull blockiert: lokale Änderungen zuerst committen oder stashen."
       },
       "operationFailed": "Remote-Operation fehlgeschlagen",
       "unconcludedMerge": {
-        "rebase": "Rebase blockiert — zuerst bestehende Konflikte beheben.",
-        "sync": "Synchronisierung blockiert — zuerst bestehende Merge-Konflikte beheben.",
-        "pull": "Pull blockiert — zuerst bestehende Merge-Konflikte beheben."
+        "rebase": "Rebase blockiert: zuerst bestehende Konflikte beheben.",
+        "sync": "Synchronisierung blockiert: zuerst bestehende Merge-Konflikte beheben.",
+        "pull": "Pull blockiert: zuerst bestehende Merge-Konflikte beheben."
       },
       "mergeConflicts": {
         "rebase": "Rebase wegen Konflikten angehalten. Diese in der Quellcodeverwaltung beheben und dann den Rebase fortsetzen.",
@@ -27577,13 +27577,13 @@
         "pull": "Pull wegen Merge-Konflikten angehalten. Diese in der Quellcodeverwaltung beheben und dann den Merge committen."
       },
       "syncRequiresReview": "Synchronisierung angehalten. Prüfe vor dem Pushen die auseinandergelaufenen Branches.",
-      "syncRemoteMoved": "Synchronisierung fehlgeschlagen — das Remote hat sich während der Synchronisierung geändert. Erneut versuchen.",
-      "forcePushRejected": "Erzwungener Push abgelehnt — das Remote hat sich seit dem letzten Fetch geändert. Zuerst fetchen und erneut versuchen.",
-      "pushRejected": "Push abgelehnt — das Remote enthält Änderungen. Zuerst pullen und erneut versuchen.",
+      "syncRemoteMoved": "Synchronisierung fehlgeschlagen: das Remote hat sich während der Synchronisierung geändert. Erneut versuchen.",
+      "forcePushRejected": "Erzwungener Push abgelehnt: das Remote hat sich seit dem letzten Fetch geändert. Zuerst fetchen und erneut versuchen.",
+      "pushRejected": "Push abgelehnt: das Remote enthält Änderungen. Zuerst pullen und erneut versuchen.",
       "untrackedFilesBlocked": {
-        "rebase": "Rebase blockiert — nicht versionierte Dateien zuerst verschieben, entfernen oder hinzufügen.",
-        "fastForward": "Fast-Forward blockiert — nicht versionierte Dateien zuerst verschieben, entfernen oder hinzufügen.",
-        "pull": "Pull blockiert — nicht versionierte Dateien zuerst verschieben, entfernen oder hinzufügen."
+        "rebase": "Rebase blockiert: nicht versionierte Dateien zuerst verschieben, entfernen oder hinzufügen.",
+        "fastForward": "Fast-Forward blockiert: nicht versionierte Dateien zuerst verschieben, entfernen oder hinzufügen.",
+        "pull": "Pull blockiert: nicht versionierte Dateien zuerst verschieben, entfernen oder hinzufügen."
       },
       "authenticationFailed": "Authentifizierung fehlgeschlagen. Die Zugangsdaten für das Remote prüfen.",
       "divergedTwinsPull": "{{upstream}} hat eine andere Version deines Commits. Pulle, um beide zusammenzuführen, oder nutze „Push erzwingen“, um deine zu behalten.",
@@ -27830,7 +27830,7 @@
       "invalidResultsSkipped_one": "{{count}} ungültiger Ergebniseintrag aus dem Verlauf der Agentensitzungen wurde übersprungen.",
       "invalidResultsSkipped_other": "{{count}} ungültige Ergebniseinträge aus dem Verlauf der Agentensitzungen wurden übersprungen.",
       "scanTimedOutOnSshHost": "Zeitüberschreitung beim Sitzungs-Scan nach {{seconds}} s auf diesem SSH-Host. Zum Wiederholen aktualisieren.",
-      "scanTimedOut": "Zeitüberschreitung beim Sitzungs-Scan nach {{seconds}} s — der Rechner ist möglicherweise ausgelastet. Zum Wiederholen aktualisieren.",
+      "scanTimedOut": "Zeitüberschreitung beim Sitzungs-Scan nach {{seconds}} s, der Rechner ist möglicherweise ausgelastet. Zum Wiederholen aktualisieren.",
       "scannerPaused": "Das Scannen von Sitzungen wurde nach wiederholten Fehlern pausiert. Zum Wiederholen aktualisieren.",
       "scannerBusy": "Zu viele Sitzungs-Scans gleichzeitig. Kurz warten und dann aktualisieren.",
       "scannerMissing": "Der Sitzungs-Scanner fehlt in dieser Ceruden-Installation. Eine Neuinstallation von Ceruden stellt ihn wieder her.",
@@ -28652,7 +28652,7 @@
   },
   "projectBoardCard": {
     "restrictedItem": "Element mit eingeschränktem Zugriff",
-    "itemLabel": "{{number}} — {{title}}"
+    "itemLabel": "{{number}}, {{title}}"
   },
   "projectViews": {
     "empty": {
@@ -28677,7 +28677,7 @@
       "envTokenLoginAfterUnset": "Nach dem Entfernen der Variable `gh auth login` zur regulären Anmeldung ausführen und anschließend erneut versuchen.",
       "envTokenRemoveWindows": "Die Stelle finden, an der `{{varName}}` gesetzt wird (System- oder Benutzerumgebungsvariablen oder PowerShell-Profil), die Variable entfernen und Ceruden neu starten, damit die neue Umgebung übernommen wird.",
       "envTokenRemovePosix": "Die Stelle finden, an der `{{varName}}` exportiert wird (üblicherweise `~/.zshrc`, `~/.zshenv`, `~/.bashrc`, `~/.profile` oder in der Zugangsdatenverwaltung der Shell), die Variable entfernen und Ceruden neu starten, damit die neue Umgebung übernommen wird.",
-      "envTokenActive": "`{{varName}}` ist in der Umgebung gesetzt. Daher verwendet `gh` diesen Token statt der Anmeldung aus dem Schlüsselbund. `gh auth refresh` kann Token aus Umgebungsvariablen nicht ändern — deshalb hat der Befehl nicht geholfen.",
+      "envTokenActive": "`{{varName}}` ist in der Umgebung gesetzt. Daher verwendet `gh` diesen Token statt der Anmeldung aus dem Schlüsselbund. `gh auth refresh` kann Token aus Umgebungsvariablen nicht ändern, deshalb hat der Befehl nicht geholfen.",
       "envTokenInherited": "Ceruden hat `{{varName}}` aus der Shell übernommen, und `gh` verwendet diesen Token. `gh auth refresh` ist auf Token aus Umgebungsvariablen nicht anwendbar.",
       "envTokenInheritedDetailWindows": "`{{varName}}` in der Shell, die Ceruden startet, oder in den Benutzerumgebungsvariablen entfernen und anschließend Ceruden neu starten.",
       "envTokenInheritedDetailPosix": "`{{varName}}` in der Shell, die Ceruden startet, oder in der rc-Datei der Shell entfernen und anschließend Ceruden neu starten.",
@@ -28717,7 +28717,7 @@
       "commentBodyRequired": "Kommentartext erforderlich.",
       "duplicateTargetNotAllowed": "Ein Duplikatziel ist nur beim Schließen als Duplikat zulässig.",
       "duplicateTargetRequired": "Die Issue-Nummer des Duplikatziels ist erforderlich.",
-      "requestInvalid": "Ungültige Anfrage — {{detail}}",
+      "requestInvalid": "Ungültige Anfrage: {{detail}}",
       "requestFailedDetail": "GitHub-Anfrage fehlgeschlagen: {{detail}}",
       "requestFailed": "GitHub-Anfrage fehlgeschlagen.",
       "unexpectedRestResponse": "Unerwartete REST-Antwort: {{detail}}",
@@ -28725,11 +28725,11 @@
       "scopeMissing": "Der Zugriff auf GitHub-Projekte erfordert zusätzliche Berechtigungen. `{{command}}` ausführen.",
       "rateLimitNearlyExhausted": "GitHub-Ratenlimit fast ausgeschöpft ({{remaining}}/{{limit}} verbleibend). Das Limit wird in ~{{minutes}} Min. zurückgesetzt.",
       "rateLimited": "GitHub-Ratenlimit erreicht. In einigen Minuten erneut versuchen.",
-      "network": "Netzwerkfehler — Verbindung überprüfen.",
+      "network": "Netzwerkfehler: Verbindung überprüfen.",
       "tooLargeUnknownCount": "Diese Ansicht enthält zu viele Einträge, um in Ceruden dargestellt zu werden. Den Filter der Ansicht auf GitHub einschränken.",
       "schemaDriftDetail": "Diese Projektansicht konnte nicht gelesen werden: {{detail}}.",
-      "tooLargeCount_one": "Diese Ansicht enthält {{count}} Eintrag — zu groß für die Darstellung in Ceruden. Den Filter der Ansicht auf GitHub einschränken.",
-      "tooLargeCount_other": "Diese Ansicht enthält {{count}} Einträge — zu viele für die Darstellung in Ceruden. Den Filter der Ansicht auf GitHub einschränken."
+      "tooLargeCount_one": "Diese Ansicht enthält {{count}} Eintrag, zu groß für die Darstellung in Ceruden. Den Filter der Ansicht auf GitHub einschränken.",
+      "tooLargeCount_other": "Diese Ansicht enthält {{count}} Einträge, zu viele für die Darstellung in Ceruden. Den Filter der Ansicht auf GitHub einschränken."
     },
     "columns": {
       "type": "Typ"
@@ -30421,10 +30421,10 @@
   "codeHost": {
     "errors": {
       "titleRequired": "Titel ist erforderlich",
-      "networkError": "Netzwerkfehler — Verbindung überprüfen.",
-      "invalidUpdate": "Ungültige Aktualisierung — {{detail}}",
-      "invalidRequest": "Ungültige Anfrage — {{detail}}",
-      "issueNotFound": "Issue nicht gefunden — es wurde möglicherweise gelöscht.",
+      "networkError": "Netzwerkfehler: Verbindung überprüfen.",
+      "invalidUpdate": "Ungültige Aktualisierung: {{detail}}",
+      "invalidRequest": "Ungültige Anfrage: {{detail}}",
+      "issueNotFound": "Issue nicht gefunden: es wurde möglicherweise gelöscht.",
       "issueUpdateFailed": "Issue konnte nicht aktualisiert werden: {{detail}}",
       "github": {
         "repoUnresolved": "owner/repo für dieses Repository auf GitHub konnte nicht ermittelt werden",
@@ -30441,14 +30441,14 @@
         "issuePermissionDenied": "Keine Berechtigung zum Bearbeiten dieses Issues. GitHub-Token-Berechtigungen prüfen.",
         "issuesDisabled": "Issues sind für dieses Repository deaktiviert.",
         "pullRequestPermissionDenied": "Keine Berechtigung zum Bearbeiten dieses Pull Requests. GitHub-Token-Berechtigungen prüfen.",
-        "pullRequestNotFound": "Pull Request nicht gefunden — er wurde möglicherweise gelöscht.",
+        "pullRequestNotFound": "Pull Request nicht gefunden, er wurde möglicherweise gelöscht.",
         "pullRequestUpdateFailed": "Pull Request konnte nicht aktualisiert werden: {{detail}}",
         "autoMergeEnableFailed": "Automatischer Merge für den Pull Request konnte nicht aktiviert werden: {{detail}}",
         "autoMergeDisableFailed": "Automatischer Merge für den Pull Request konnte nicht deaktiviert werden: {{detail}}",
         "mergeQueueAddFailed": "Pull Request konnte nicht zur Merge-Warteschlange hinzugefügt werden: {{detail}}",
         "rerunPermissionDenied": "Keine Berechtigung zum erneuten Ausführen von Checks in diesem Repository. GitHub-Token-Berechtigungen prüfen.",
-        "rerunTargetNotFound": "GitHub-Ressource zum erneuten Ausführen nicht gefunden — sie ist möglicherweise abgelaufen oder wurde gelöscht.",
-        "rerunRejected": "Checks konnten nicht erneut ausgeführt werden — {{detail}}",
+        "rerunTargetNotFound": "GitHub-Ressource zum erneuten Ausführen nicht gefunden, sie ist möglicherweise abgelaufen oder wurde gelöscht.",
+        "rerunRejected": "Checks konnten nicht erneut ausgeführt werden, {{detail}}",
         "rerunFailed": "Checks konnten nicht erneut ausgeführt werden: {{detail}}"
       },
       "gitlab": {

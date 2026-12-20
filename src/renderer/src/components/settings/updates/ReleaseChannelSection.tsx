@@ -381,7 +381,7 @@ export function ReleaseChannelSection(): React.JSX.Element {
           <p className="mt-2 text-settings-detail text-muted-foreground">
             {t(
               'auto.components.settings.ReleaseChannelSection.manualInstallHint',
-              '{{value0}} builds are unsigned on Windows, so the in-app updater cannot install one over a signed build. Run the downloaded installer once — Windows will warn about an unknown publisher — and every later switch, including back to {{stable}}, works from here.',
+              '{{value0}} builds are unsigned on Windows, so the in-app updater cannot install one over a signed build. Run the downloaded installer once, Windows will warn about an unknown publisher, and every later switch, including back to {{stable}}, works from here.',
               {
                 value0: getReleaseChannelLabel(activeChannel, t),
                 stable: getReleaseChannelLabel('stable', t)

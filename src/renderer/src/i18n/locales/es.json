@@ -117,9 +117,9 @@
       }
     },
     "terminal": {
-      "optionLayoutAlt": "ABC o EE. UU. — Option envía secuencias Alt/Esc",
+      "optionLayoutAlt": "ABC o EE. UU., Option envía secuencias Alt/Esc",
       "optionLayoutCompose": "la distribución usa Option para escribir caracteres como @, €, [, ]",
-      "optionLayoutUnknown": "distribución desconocida — Option escribe caracteres (opción predeterminada segura)",
+      "optionLayoutUnknown": "distribución desconocida, Option escribe caracteres (opción predeterminada segura)",
       "optionShortcutHint": "Elige Ambos para atajos, Desactivado para símbolos, o Izquierda o Derecha para separar los dos usos.",
       "windows": {
         "administratorDialogScope": "Esto cambia los permisos de toda la aplicación. SSH y WSL conservan sus propios permisos.",
@@ -2458,7 +2458,7 @@
     "moveWorkspaceToNewWindow": "Mover espacio de trabajo a una ventana nueva",
     "moveTabToNewWindow": "Mover pestaña a una ventana nueva",
     "moveBackToMainWindow": "Devolver a la ventana principal",
-    "windowTitleFormat": "{{title}} — Ceruden"
+    "windowTitleFormat": "{{title}} - Ceruden"
   },
   "tray": {
     "openCeruden": "Abrir Ceruden",
@@ -3270,7 +3270,7 @@
             "attachPrSummary": "Vincula la pull request o merge request con la incidencia de Linear al abrirla.",
             "attachPrPrompt": "Usa {{value0}} para adjuntar esta pull request o merge request a la incidencia de Linear vinculada.",
             "triageFollowupsSummary": "Establece responsable, prioridad o estimación, y crea tickets de seguimiento vinculados a un ticket principal.",
-            "triageFollowupsPrompt": "Usa {{value0}} para clasificar la incidencia de Linear vinculada —establece la prioridad y la estimación— y crea un ticket de seguimiento subordinado para la limpieza aplazada."
+            "triageFollowupsPrompt": "Usa {{value0}} para clasificar la incidencia de Linear vinculada, establece la prioridad y la estimación, y crea un ticket de seguimiento subordinado para la limpieza aplazada."
           }
         },
         "issue": {
@@ -3917,7 +3917,7 @@
       },
       "plainSshTerminal": {
         "open": "Terminal SSH básico",
-        "unmanaged": "SSH normal — no administrado. No es un espacio de trabajo de Ceruden: aquí no se rastrean agentes ni pestañas, y este terminal no se restaura. Al cerrarlo finaliza la sesión SSH.",
+        "unmanaged": "SSH normal: no administrado. No es un espacio de trabajo de Ceruden: aquí no se rastrean agentes ni pestañas, y este terminal no se restaura. Al cerrarlo finaliza la sesión SSH.",
         "ended": "ssh finalizó con el código {{code}}. Cierra esta ventana cuando termines de leer.",
         "title": "SSH normal · {{host}}",
         "minimize": "Minimizar",
@@ -5066,7 +5066,7 @@
         "5b309b19f3": "La actualización no se instaló",
         "092f09fc14": "El editor del instalador no coincide con Ceruden, así que detuvimos la actualización. No instales esta descarga; consulta las versiones oficiales para una versión corregida.",
         "c9ff9b9ec2": "Verificar versiones oficiales",
-        "a05992a26b": "La verificación de firma no pudo ejecutarse — generalmente porque el software antivirus la bloqueó. Reintenta la descarga u obtén el instalador de nuestras versiones oficiales.",
+        "a05992a26b": "La verificación de firma no pudo ejecutarse, generalmente porque el software antivirus la bloqueó. Reintenta la descarga u obtén el instalador de nuestras versiones oficiales.",
         "5194358929": "Ocultar detalles",
         "8bc9e17d8f": "Mostrar detalles",
         "8cf17b10af": "Error de compilación local",
@@ -5336,7 +5336,7 @@
             "e077c79083": "Sin fechas"
           },
           "ProjectRoadmapBar": {
-            "cd68ccc17a": "{{value0}} — {{value1}}",
+            "cd68ccc17a": "{{value0}}, {{value1}}",
             "7d1220d979": "Artículo restringido"
           },
           "ProjectPickerPanels": {
@@ -5839,7 +5839,7 @@
             "missing": {
               "tui": {
                 "title": "Esta compilación de ZCode no tiene interfaz de terminal",
-                "description": "Los hooks de Ceruden se instalaron correctamente — el zcode en tu PATH simplemente no puede abrir una sesión. La aplicación de escritorio de ZCode incluye el entorno de ejecución del agente sin su interfaz de terminal. Instala un zcode que incluya la TUI y luego ejecuta zcode fuera de Ceruden para confirmarlo."
+                "description": "Los hooks de Ceruden se instalaron correctamente, el zcode en tu PATH simplemente no puede abrir una sesión. La aplicación de escritorio de ZCode incluye el entorno de ejecución del agente sin su interfaz de terminal. Instala un zcode que incluya la TUI y luego ejecuta zcode fuera de Ceruden para confirmarlo."
               }
             }
           },
@@ -5969,7 +5969,7 @@
             "connectFailed": "Error de conexión SSH",
             "title": "Se requiere conexión SSH",
             "removedTitle": "Host SSH eliminado",
-            "removedBody": "El host SSH de este espacio de trabajo fue eliminado, por lo que ya no puede conectarse. Elimina el espacio de trabajo para limpiarlo — los archivos remotos permanecen intactos.",
+            "removedBody": "El host SSH de este espacio de trabajo fue eliminado, por lo que ya no puede conectarse. Elimina el espacio de trabajo para limpiarlo, los archivos remotos permanecen intactos.",
             "removeWorkspaceButton": "Eliminar espacio de trabajo"
           },
           "TerminalRemoteRuntimeReconnectBanner": {
@@ -6054,7 +6054,7 @@
             "liveCapDetail": "Ya hay suficientes agentes en ejecución en este host. Tu sesión está guardada.",
             "pressureDetail": "El host está bajo mucha carga. Tu sesión está guardada.",
             "deadlineDetail": "El host estaba ocupado restaurando otras terminales. Tu sesión está guardada.",
-            "title": "En suspensión — haz clic para reanudar",
+            "title": "En suspensión: haz clic para reanudar",
             "resume": "Reanudar",
             "resumeAutomaticRestores": "Reanudar las restauraciones automáticas"
           },
@@ -6391,12 +6391,12 @@
             "portsAria_one": "Puertos, {{count}} puerto del espacio de trabajo",
             "portsAria_other": "Puertos, {{count}} puertos del espacio de trabajo",
             "portsAria_many": "Puertos, {{count}} puertos del espacio de trabajo",
-            "portsTooltipWithExternal_one": "Puertos — {{count}} puerto del espacio de trabajo · externos: {{externalCount}}",
-            "portsTooltipWithExternal_other": "Puertos — {{count}} puertos del espacio de trabajo · externos: {{externalCount}}",
-            "portsTooltipWithExternal_many": "Puertos — {{count}} puertos del espacio de trabajo · externos: {{externalCount}}",
-            "portsTooltip_one": "Puertos — {{count}} puerto del espacio de trabajo",
-            "portsTooltip_other": "Puertos — {{count}} puertos del espacio de trabajo",
-            "portsTooltip_many": "Puertos — {{count}} puertos del espacio de trabajo"
+            "portsTooltipWithExternal_one": "Puertos: {{count}} puerto del espacio de trabajo · externos: {{externalCount}}",
+            "portsTooltipWithExternal_other": "Puertos: {{count}} puertos del espacio de trabajo · externos: {{externalCount}}",
+            "portsTooltipWithExternal_many": "Puertos: {{count}} puertos del espacio de trabajo · externos: {{externalCount}}",
+            "portsTooltip_one": "Puertos: {{count}} puerto del espacio de trabajo",
+            "portsTooltip_other": "Puertos: {{count}} puertos del espacio de trabajo",
+            "portsTooltip_many": "Puertos: {{count}} puertos del espacio de trabajo"
           },
           "ResourceUsageStatusSegment": {
             "946d9f94d0": "Cancelar",
@@ -6598,7 +6598,7 @@
             "remoteAccounts": "Cuentas"
           },
           "UpdateStatusSegment": {
-            "2201df6987": "La actualización falló — haz clic para ver detalles",
+            "2201df6987": "La actualización falló: haz clic para ver detalles",
             "8533c12c3c": "La actualización falló",
             "248ee5d8ef": "Ceruden v{{value0}} descargando… {{value1}}%",
             "57a29c3b0e": "Actualización lista",
@@ -6719,7 +6719,7 @@
             "94038ad2fa": "Sesión",
             "2c35eca8d4": "No se pudo obtener el uso",
             "1292d4f2ee": "No disponible",
-            "a9a318b7a3": "Error al actualizar — mostrando datos en caché",
+            "a9a318b7a3": "Error al actualizar: mostrando datos en caché",
             "7ad719c4bf": "Limitado",
             "e740f92596": "Error al actualizar",
             "8418ec448d": "No se pudo actualizar el uso de {{value0}}. Es posible que las sesiones de agentes sigan iniciadas.",
@@ -6890,7 +6890,7 @@
             "runningLabel": "Actualizando skills",
             "runningOne": "Actualizando {{value0}}…",
             "successLabel": "Skills actualizadas",
-            "attentionTooltip": "Se omitieron algunas actualizaciones de skills — haz clic para ver los detalles",
+            "attentionTooltip": "Se omitieron algunas actualizaciones de skills, haz clic para ver los detalles",
             "runningSkills_one": "Actualizando {{count}} skill…",
             "runningSkills_other": "Actualizando {{count}} skills…",
             "runningSkills_many": "Actualizando {{count}} skills…"
@@ -7463,7 +7463,7 @@
         },
         "sourceStatus": {
           "missing": "Carpeta no encontrada",
-          "remoteRepo": "Repositorio remoto — sin analizar",
+          "remoteRepo": "Repositorio remoto: sin analizar",
           "unavailable": "Sin analizar"
         },
         "sources": {
@@ -7665,7 +7665,7 @@
           "a4dfd33095": "Un espacio de trabajo",
           "c779621aa0": "Habilidades globales",
           "63cc9e31fe": "Destino",
-          "0785d0a503": "— actualización requerida",
+          "0785d0a503": "- actualización requerida",
           "8562dd1e6e": "esta computadora",
           "b8a0b706ad": "Máquina"
         },
@@ -9070,9 +9070,9 @@
           "advanced": "Avanzado",
           "alsoForgetLocalHint": "Solo limpia de Ceruden. Los archivos, espacios de trabajo y ramas remotas permanecen intactos.",
           "wslHostEndsTerminalsUnlessShared": "Quita {{value0}} de Ceruden. Salvo que otro Ceruden abierto en este equipo lo esté usando, también cierra sus terminales abiertas y detiene el servidor de Ceruden en esa distro. Los archivos de la distro no se tocan.",
-          "hostKeepsWorkspaces_one": "Quita {{host}} y sus credenciales de este equipo. Su {{count}} espacio de trabajo permanece en Ceruden — los archivos remotos no se modifican.",
-          "hostKeepsWorkspaces_other": "Quita {{host}} y sus credenciales de este equipo. Sus {{count}} espacios de trabajo permanecen en Ceruden — los archivos remotos no se modifican.",
-          "hostKeepsWorkspaces_many": "Quita {{host}} y sus credenciales de este equipo. Sus {{count}} espacios de trabajo permanecen en Ceruden — los archivos remotos no se modifican.",
+          "hostKeepsWorkspaces_one": "Quita {{host}} y sus credenciales de este equipo. Su {{count}} espacio de trabajo permanece en Ceruden, los archivos remotos no se modifican.",
+          "hostKeepsWorkspaces_other": "Quita {{host}} y sus credenciales de este equipo. Sus {{count}} espacios de trabajo permanecen en Ceruden, los archivos remotos no se modifican.",
+          "hostKeepsWorkspaces_many": "Quita {{host}} y sus credenciales de este equipo. Sus {{count}} espacios de trabajo permanecen en Ceruden, los archivos remotos no se modifican.",
           "alsoRemoveWorkspaces_one": "Quitar también este espacio de trabajo de Ceruden",
           "alsoRemoveWorkspaces_other": "Quitar también estos {{count}} espacios de trabajo de Ceruden",
           "alsoRemoveWorkspaces_many": "Quitar también estos {{count}} espacios de trabajo de Ceruden"
@@ -9698,7 +9698,7 @@
           "accountScopeRemoteServerUnnamed": "Servidor remoto",
           "remoteEmptyClaudeAccounts": "{{value0}} usa su inicio de sesión predeterminado de Claude. Añade cuentas en ese servidor.",
           "remoteEmptyCodexAccounts": "{{value0}} usa su inicio de sesión predeterminado de Codex. Añade cuentas en ese servidor.",
-          "codexSystemDefaultCustomProvider": "Proveedor personalizado — no se registra el uso.",
+          "codexSystemDefaultCustomProvider": "Proveedor personalizado: no se registra el uso.",
           "codexSystemDefaultNeedsSignIn": "No se encontró ningún inicio de sesión de Codex para {{value0}}.",
           "codexConfigSyncMissingSource": "Codex todavía usa la configuración que sincronizó por última vez porque falta {{value0}}. Restaure ese archivo para reanudar la sincronización.",
           "codexConfigSyncBlankSource": "Codex todavía usa la configuración que sincronizó por última vez porque {{value0}} está vacío. Esto es de esperar mientras termina de descargarse una carpeta sincronizada.",
@@ -14612,7 +14612,7 @@
         },
         "CursorAccountsSection": {
           "dashboardLink": "Panel de Cursor",
-          "expired": "Inicio de sesión caducado — ejecuta cursor-agent login en el equipo donde se ejecuta Ceruden y haz clic en Actualizar uso.",
+          "expired": "Inicio de sesión caducado, ejecuta cursor-agent login en el equipo donde se ejecuta Ceruden y haz clic en Actualizar uso.",
           "loading": "Cargando…",
           "noAllowance": "Cursor no reportó ninguna cuota de uso para esta cuenta.",
           "planTotal": "Plan",
@@ -14629,7 +14629,7 @@
             "keychain": "Llavero de macOS (cursor-agent)",
             "keyring": "Llavero de Linux (cursor-agent)"
           },
-          "staleUsage": "Último uso conocido — falló la actualización más reciente: {{reason}}",
+          "staleUsage": "Último uso conocido: falló la actualización más reciente: {{reason}}",
           "subtitle": "Ceruden lee el uso del plan desde tu inicio de sesión local de Cursor sin modificarlo.",
           "title": "Cursor",
           "usageDescription": "Cursor factura dos cuotas que se restablecen con tu ciclo de facturación, más gasto bajo demanda cuando se agotan.",
@@ -14861,7 +14861,7 @@
             "weekly": "Semanalmente",
             "mcp": "PCM mensual"
           },
-          "resetIn": "— se reinicia en {{value0}}",
+          "resetIn": "- se reinicia en {{value0}}",
           "keySaved": "Clave API del plan de codificación GLM guardada.",
           "keySaveFailed": "Error al actualizar las credenciales del plan de codificación GLM.",
           "subtitle": "Muestra el uso del plan de codificación GLM en la barra de estado con una clave de API de Z.AI o Zhipu. No requiere ZCode CLI.",
@@ -17069,15 +17069,15 @@
                   "titleCheckOutBranchToForcePush": "Haz checkout de una rama antes de hacer force push de commits",
                   "titleCheckOutBranchToPull": "Haz checkout de una rama antes de hacer pull de commits",
                   "titlePublishBranchFirstToPull": "Publica la rama primero para hacer pull de commits",
-                  "titleNothingNewToPull": "No hay nada nuevo para hacer pull — el remoto solo tiene copias antiguas de commits locales",
+                  "titleNothingNewToPull": "No hay nada nuevo para hacer pull, el remoto solo tiene copias antiguas de commits locales",
                   "titleNothingToPull": "No hay nada para hacer pull",
                   "fastForward": "Fast-forward",
                   "titleCheckOutBranchToFastForward": "Haz checkout de una rama antes de hacer fast-forward",
                   "titlePublishBranchFirstToFastForward": "Publica la rama primero para hacer fast-forward",
-                  "titleNothingNewToFastForward": "No hay nada nuevo para hacer fast-forward — el remoto solo tiene copias antiguas de commits locales",
+                  "titleNothingNewToFastForward": "No hay nada nuevo para hacer fast-forward, el remoto solo tiene copias antiguas de commits locales",
                   "titleNothingToFastForward": "No hay nada para hacer fast-forward",
                   "titleTryFastForwardPull": "Intenta un pull con fast-forward; git puede rechazar los commits locales",
-                  "titleUseForcePushToSync": "Usa Force Push — el remoto solo tiene copias antiguas de commits locales",
+                  "titleUseForcePushToSync": "Usa Force Push: el remoto solo tiene copias antiguas de commits locales",
                   "titleBranchUpToDate": "La rama está actualizada",
                   "publishPrStatus": "Estado del PR",
                   "publishLinkedReview": "Review vinculada",
@@ -17120,7 +17120,7 @@
                   "titlePrAlreadyMerged": "El PR ya está mergeado",
                   "titleCheckOutBranchToSync": "Haz checkout de una rama antes de sincronizar commits",
                   "titlePublishBranchFirst": "Publica la rama primero para sincronizar commits",
-                  "titleUseForcePush": "Usa Commit y Force Push — el remoto solo tiene copias antiguas de commits locales",
+                  "titleUseForcePush": "Usa Commit y Force Push, el remoto solo tiene copias antiguas de commits locales",
                   "titleCommitThenPullPush": "Haz commit y luego pull y push",
                   "rebaseFromBase": "Rebase desde la base",
                   "rebaseChooseRemoteBase": "Elige una rama base remota desde la que hacer rebase",
@@ -17189,7 +17189,7 @@
                   "a6457b46a7": "Resuelve los conflictos antes de hacer commit",
                   "484f45c439": "{{value0}} en progreso…",
                   "6f7a8b9c0d": "Operación remota en curso…",
-                  "7f8a9b0c1d": "Operación remota en curso — inténtalo de nuevo cuando termine",
+                  "7f8a9b0c1d": "Operación remota en curso, inténtalo de nuevo cuando termine",
                   "74fc171e99": "Force Push en curso…",
                   "16aee3a5c1": "Commit en curso…",
                   "e61b0d7a3c": "Haz checkout de una rama antes de publicar commits.",
@@ -17226,7 +17226,7 @@
                       "3d7e9b1042": "No generado",
                       "a1b2c3d4e5": "Desglose del código",
                       "b2c3d4e5f6": "Líneas de código",
-                      "7f3e1a9c24": "{{value0}} — generado: {{value1}} líneas agregadas, {{value2}} líneas eliminadas",
+                      "7f3e1a9c24": "{{value0}}, generado: {{value1}} líneas agregadas, {{value2}} líneas eliminadas",
                       "7a04c6f8b3": "Generado"
                     }
                   }
@@ -18991,7 +18991,7 @@
           "9640d1d3db": "Vista previa de la versión modificada de este diff. Cambia al modo de código fuente para inspeccionar los cambios.",
           "78541e254e": "Archivo binario cambiado",
           "c88c73a0d3": "Cargando diff…",
-          "b9de81ba52": "Archivo binario — no se puede mostrar",
+          "b9de81ba52": "Archivo binario: no se puede mostrar",
           "b2735221f5": "Cargando…",
           "8608ce4cb1": "La vista previa de Markdown no está disponible para archivos binarios.",
           "37a0e81fa6": "Cargando vista previa…",
@@ -19567,7 +19567,7 @@
           "90cc31e4d7": "Versión del disco a la izquierda, tus ediciones sin guardar a la derecha.",
           "8fe30ab254": "Leyendo archivo desde disco...",
           "e2b1cd0393": "No se pudo leer el archivo desde el disco: {{value0}}",
-          "b6cf20d514": "El archivo en disco es binario — comparación de texto no disponible.",
+          "b6cf20d514": "El archivo en disco es binario, comparación de texto no disponible.",
           "3fa2b8d417": "Recargar desde disco",
           "a95d02c644": "Mantener mis ediciones",
           "2c8f1e07b9": "Cargando comparación..."
@@ -20694,7 +20694,7 @@
           "55527b7bcf": "Cargando automatizaciones"
         },
         "AutomationListSearchField": {
-          "tooLong": "El texto de búsqueda es demasiado largo — la lista no está filtrada",
+          "tooLong": "El texto de búsqueda es demasiado largo, la lista no está filtrada",
           "label": "Buscar automatizaciones",
           "placeholder": "Buscar...",
           "tooLongShort": "Demasiado largo",
@@ -20899,7 +20899,7 @@
           "tokensAndCost_one": "{{tokens}} token · {{cost}}",
           "tokensAndCost_other": "{{tokens}} tokens · {{cost}}",
           "tokensAndCost_many": "{{tokens}} tokens · {{cost}}",
-          "costUnavailable": "—",
+          "costUnavailable": "",
           "spent": "{{spend}} gastados",
           "tokens_one": "{{tokens}} token",
           "tokens_other": "{{tokens}} tokens",
@@ -21853,12 +21853,12 @@
       },
       "cmdJ": {
         "quickActionUnavailable": {
-          "workspaceLoading": "No se puede ejecutar «{{action}}» — el espacio de trabajo aún se está cargando.",
-          "noActiveWorkspace": "No se puede ejecutar «{{action}}» — no hay ningún espacio de trabajo activo.",
-          "workspaceDisconnected": "No se puede ejecutar «{{action}}» — el espacio de trabajo está desconectado.",
-          "noTabGroup": "No se puede ejecutar «{{action}}» — no hay ningún grupo de pestañas disponible.",
-          "noMovableChat": "No se puede ejecutar «{{action}}» — no hay ningún chat activo que se pueda mover.",
-          "clientUnsupported": "No se puede ejecutar «{{action}}» — este cliente y este entorno de ejecución no lo admiten."
+          "workspaceLoading": "No se puede ejecutar «{{action}}», el espacio de trabajo aún se está cargando.",
+          "noActiveWorkspace": "No se puede ejecutar «{{action}}», no hay ningún espacio de trabajo activo.",
+          "workspaceDisconnected": "No se puede ejecutar «{{action}}», el espacio de trabajo está desconectado.",
+          "noTabGroup": "No se puede ejecutar «{{action}}», no hay ningún grupo de pestañas disponible.",
+          "noMovableChat": "No se puede ejecutar «{{action}}», no hay ningún chat activo que se pueda mover.",
+          "clientUnsupported": "No se puede ejecutar «{{action}}», este cliente y este entorno de ejecución no lo admiten."
         }
       },
       "plugins": {
@@ -22543,8 +22543,8 @@
         "imageNumber": "Imagen #{{number}}",
         "imageReferenceMissing": "Imagen quitada",
         "imagePasteFailed": "Error al pegar imagen.",
-        "worktreeNotReady": "Worktree no está listo — intenta de nuevo en un momento.",
-        "pasteUnavailable": "No se puede pegar — este chat no acepta entradas en este momento.",
+        "worktreeNotReady": "Worktree no está listo, intenta de nuevo en un momento.",
+        "pasteUnavailable": "No se puede pegar, este chat no acepta entradas en este momento.",
         "model": "Modelo",
         "effort": "Esfuerzo",
         "fastMode": "Modo rápido",
@@ -22558,7 +22558,7 @@
         "notSet": "Sin configurar",
         "toggleOption": "Alternar {{value0}}",
         "pillAccessibleName": "{{value0}} {{value1}}",
-        "sentNotConfirmed": "Enviado al agente — sin confirmar",
+        "sentNotConfirmed": "Enviado al agente: sin confirmar",
         "setWhenSessionStarts": "Configúralo al iniciar la sesión.",
         "availableAfterSessionStarts": "Disponible después de iniciar la sesión.",
         "optionUpdateFailed": "No se pudo actualizar la opción",
@@ -22650,7 +22650,7 @@
         "noMatchingChats": "No hay chats coincidentes",
         "noOtherChats": "No hay otros chats",
         "retryChats": "Reintentar",
-        "uploadStalled": "La subida se detuvo — comprueba tu conexión e inténtalo de nuevo",
+        "uploadStalled": "La subida se detuvo, comprueba tu conexión e inténtalo de nuevo",
         "mcpSkillConnecting": "Conectando… sus habilidades aparecerán cuando esté listo.",
         "mcpSkillNeedsSignIn": "Requiere iniciar sesión. Inicia sesión desde /mcp para usar sus habilidades.",
         "mcpSkillSignInNotShared": "El chat no puede consultar las habilidades de este servidor: Claude Code gestiona su inicio de sesión.",
@@ -22981,7 +22981,7 @@
         "approveActionTitle": "¿Aprobar esta acción?",
         "allowToolCallTitle": "¿Permitir esta llamada a herramienta?"
       },
-      "launchPromptNotDelivered": "No entregado — revisa la terminal",
+      "launchPromptNotDelivered": "No entregado: revisa la terminal",
       "fileLinks": {
         "notFound": "No se encontró el archivo: {{value0}}",
         "unverifiable": "No se pudo comprobar {{value0}}: {{value1}}",
@@ -24587,7 +24587,7 @@
         "controls": "Controles de imagen",
         "removed": "{{count}} eliminadas",
         "showNotes": "Mostrar notas ({{count}})",
-        "zoomToggleLabel": "{{current}} — {{action}}"
+        "zoomToggleLabel": "{{current}}, {{action}}"
       },
       "harnessSwitch": {
         "pendingNextTurn": "Se cambiará a {{agent}} en tu próximo mensaje",
@@ -26634,13 +26634,13 @@
       "openWebStoreFailed": "No se pudo abrir Chrome Web Store."
     },
     "viewport": {
-      "mobile-s": "Móvil S — 320 × 568",
-      "mobile-m": "Móvil M — 375 × 667",
-      "mobile-l": "Móvil L — 425 × 812",
-      "tablet": "Tableta — 768 × 1024",
-      "laptop": "Portátil — 1024 × 768",
-      "laptop-l": "Portátil L — 1440 × 900",
-      "desktop": "Escritorio — 1920 × 1080"
+      "mobile-s": "Móvil S: 320 × 568",
+      "mobile-m": "Móvil M: 375 × 667",
+      "mobile-l": "Móvil L: 425 × 812",
+      "tablet": "Tableta: 768 × 1024",
+      "laptop": "Portátil: 1024 × 768",
+      "laptop-l": "Portátil L: 1440 × 900",
+      "desktop": "Escritorio: 1920 × 1080"
     },
     "cookieImport": {
       "errors": {
@@ -28789,22 +28789,22 @@
       },
       "hookBlocked": {
         "lint": {
-          "publish": "Publicación de rama bloqueada — el lint falló durante el push.",
-          "sync": "Sincronización bloqueada — el lint falló durante el push.",
-          "forcePush": "Force push bloqueado — el lint falló durante el push.",
-          "push": "Push bloqueado — el lint falló durante el push."
+          "publish": "Publicación de rama bloqueada, el lint falló durante el push.",
+          "sync": "Sincronización bloqueada: el lint falló durante el push.",
+          "forcePush": "Force push bloqueado: el lint falló durante el push.",
+          "push": "Push bloqueado: el lint falló durante el push."
         },
         "prePush": {
-          "publish": "Publicación de rama bloqueada — el hook pre-push falló.",
-          "sync": "Sincronización bloqueada — el hook pre-push falló.",
-          "forcePush": "Force push bloqueado — el hook pre-push falló.",
-          "push": "Push bloqueado — el hook pre-push falló."
+          "publish": "Publicación de rama bloqueada, el hook pre-push falló.",
+          "sync": "Sincronización bloqueada: el hook pre-push falló.",
+          "forcePush": "Force push bloqueado: el hook pre-push falló.",
+          "push": "Push bloqueado: el hook pre-push falló."
         },
         "detail": {
-          "publish": "Publicación de rama bloqueada — {{detail}}",
-          "sync": "Sincronización bloqueada — {{detail}}",
-          "forcePush": "Force push bloqueado — {{detail}}",
-          "push": "Push bloqueado — {{detail}}"
+          "publish": "Publicación de rama bloqueada, {{detail}}",
+          "sync": "Sincronización bloqueada: {{detail}}",
+          "forcePush": "Force push bloqueado: {{detail}}",
+          "push": "Push bloqueado: {{detail}}"
         }
       },
       "remoteAccessWithDetail": {
@@ -28818,15 +28818,15 @@
       "forcePushFailed": "El force push falló. Comprueba tu conexión y vuelve a intentarlo.",
       "pushFailed": "El push falló. Comprueba tu conexión y vuelve a intentarlo.",
       "localChangesBlocked": {
-        "rebase": "Rebase bloqueado — primero haz commit o stash de tus cambios locales.",
-        "fastForward": "Fast-forward bloqueado — primero haz commit o stash de tus cambios locales.",
-        "pull": "Pull bloqueado — primero haz commit o stash de tus cambios locales."
+        "rebase": "Rebase bloqueado: primero haz commit o stash de tus cambios locales.",
+        "fastForward": "Fast-forward bloqueado: primero haz commit o stash de tus cambios locales.",
+        "pull": "Pull bloqueado: primero haz commit o stash de tus cambios locales."
       },
       "operationFailed": "La operación remota falló",
       "unconcludedMerge": {
-        "rebase": "Rebase bloqueado — resuelve primero los conflictos existentes.",
-        "sync": "Sincronización bloqueada — resuelve primero los conflictos de merge existentes.",
-        "pull": "Pull bloqueado — resuelve primero los conflictos de merge existentes."
+        "rebase": "Rebase bloqueado: resuelve primero los conflictos existentes.",
+        "sync": "Sincronización bloqueada: resuelve primero los conflictos de merge existentes.",
+        "pull": "Pull bloqueado: resuelve primero los conflictos de merge existentes."
       },
       "mergeConflicts": {
         "rebase": "El rebase se detuvo por conflictos. Resuélvelos en Control de código fuente y luego continúa el rebase.",
@@ -28834,13 +28834,13 @@
         "pull": "El pull se detuvo por conflictos de merge. Resuélvelos en Control de código fuente y luego haz commit del merge."
       },
       "syncRequiresReview": "Sincronización detenida. Revisa las ramas divergentes antes de hacer push.",
-      "syncRemoteMoved": "La sincronización falló — el remoto cambió durante la sincronización. Vuelve a intentarlo.",
-      "forcePushRejected": "Force push rechazado — el remoto cambió desde el último fetch. Haz fetch primero y vuelve a intentarlo.",
-      "pushRejected": "Push rechazado — hay cambios en el remoto. Haz pull primero y vuelve a intentarlo.",
+      "syncRemoteMoved": "La sincronización falló: el remoto cambió durante la sincronización. Vuelve a intentarlo.",
+      "forcePushRejected": "Force push rechazado: el remoto cambió desde el último fetch. Haz fetch primero y vuelve a intentarlo.",
+      "pushRejected": "Push rechazado: hay cambios en el remoto. Haz pull primero y vuelve a intentarlo.",
       "untrackedFilesBlocked": {
-        "rebase": "Rebase bloqueado — mueve, elimina o añade primero los archivos sin seguimiento.",
-        "fastForward": "Fast-forward bloqueado — mueve, elimina o añade primero los archivos sin seguimiento.",
-        "pull": "Pull bloqueado — mueve, elimina o añade primero los archivos sin seguimiento."
+        "rebase": "Rebase bloqueado: mueve, elimina o añade primero los archivos sin seguimiento.",
+        "fastForward": "Fast-forward bloqueado: mueve, elimina o añade primero los archivos sin seguimiento.",
+        "pull": "Pull bloqueado: mueve, elimina o añade primero los archivos sin seguimiento."
       },
       "authenticationFailed": "Falló la autenticación. Comprueba tus credenciales del remoto.",
       "divergedTwinsPull": "{{upstream}} tiene otra versión de tu commit. Haz Pull para combinar ambas o Force Push para conservar la tuya.",
@@ -28926,7 +28926,7 @@
       "invalidResultsSkipped_other": "Se omitieron {{count}} entradas de resultado no válidas del historial de sesiones de agentes.",
       "invalidResultsSkipped_many": "Se omitieron {{count}} entradas de resultado no válidas del historial de sesiones de agentes.",
       "scanTimedOutOnSshHost": "El escaneo de sesiones agotó el tiempo de espera tras {{seconds}} s en este host SSH. Actualiza para reintentarlo.",
-      "scanTimedOut": "El escaneo de sesiones agotó el tiempo de espera tras {{seconds}} s — el equipo puede estar ocupado. Actualiza para reintentarlo.",
+      "scanTimedOut": "El escaneo de sesiones agotó el tiempo de espera tras {{seconds}} s, el equipo puede estar ocupado. Actualiza para reintentarlo.",
       "scannerPaused": "El escaneo de sesiones se pausó tras varios fallos. Actualiza para reintentarlo.",
       "scannerBusy": "Hay demasiados escaneos de sesiones en curso. Espera un momento y luego actualiza.",
       "scannerMissing": "El escáner de sesiones no está en esta instalación de Ceruden. Reinstalar Ceruden lo restaura.",
@@ -29264,7 +29264,7 @@
   },
   "projectBoardCard": {
     "restrictedItem": "Elemento restringido",
-    "itemLabel": "{{number}} — {{title}}"
+    "itemLabel": "{{number}}, {{title}}"
   },
   "projectViews": {
     "empty": {
@@ -29329,7 +29329,7 @@
       "commentBodyRequired": "El comentario no puede estar vacío.",
       "duplicateTargetNotAllowed": "El destino duplicado solo es válido al cerrar como duplicado.",
       "duplicateTargetRequired": "Se requiere el número del issue de destino duplicado.",
-      "requestInvalid": "Solicitud no válida — {{detail}}",
+      "requestInvalid": "Solicitud no válida: {{detail}}",
       "requestFailedDetail": "La solicitud a GitHub falló: {{detail}}",
       "requestFailed": "La solicitud a GitHub falló.",
       "unexpectedRestResponse": "Respuesta REST inesperada: {{detail}}",
@@ -29337,12 +29337,12 @@
       "scopeMissing": "El acceso a proyectos de GitHub necesita permisos adicionales. Ejecuta `{{command}}`.",
       "rateLimitNearlyExhausted": "El límite de velocidad de GitHub está casi agotado (quedan {{remaining}}/{{limit}}). Se restablece en unos {{minutes}} min.",
       "rateLimited": "Se alcanzó el límite de velocidad de GitHub. Inténtalo de nuevo en unos minutos.",
-      "network": "Error de red — comprueba tu conexión.",
+      "network": "Error de red: comprueba tu conexión.",
       "tooLargeUnknownCount": "Esta vista tiene demasiados elementos para mostrarla en Ceruden. Restringe el filtro de la vista en GitHub.",
       "schemaDriftDetail": "No se pudo leer esta vista del proyecto: {{detail}}.",
-      "tooLargeCount_one": "Esta vista tiene {{count}} elemento — es demasiado grande para mostrarla en Ceruden. Restringe el filtro de la vista en GitHub.",
-      "tooLargeCount_other": "Esta vista tiene {{count}} elementos — es demasiado grande para mostrarla en Ceruden. Restringe el filtro de la vista en GitHub.",
-      "tooLargeCount_many": "Esta vista tiene {{count}} elementos — es demasiado grande para mostrarla en Ceruden. Restringe el filtro de la vista en GitHub."
+      "tooLargeCount_one": "Esta vista tiene {{count}} elemento, es demasiado grande para mostrarla en Ceruden. Restringe el filtro de la vista en GitHub.",
+      "tooLargeCount_other": "Esta vista tiene {{count}} elementos, es demasiado grande para mostrarla en Ceruden. Restringe el filtro de la vista en GitHub.",
+      "tooLargeCount_many": "Esta vista tiene {{count}} elementos, es demasiado grande para mostrarla en Ceruden. Restringe el filtro de la vista en GitHub."
     },
     "columns": {
       "type": "Tipo"
@@ -31032,10 +31032,10 @@
   "codeHost": {
     "errors": {
       "titleRequired": "El título es obligatorio",
-      "networkError": "Error de red — comprueba tu conexión.",
-      "invalidUpdate": "Actualización no válida — {{detail}}",
-      "invalidRequest": "Solicitud no válida — {{detail}}",
-      "issueNotFound": "No se encontró el issue — puede que se haya eliminado.",
+      "networkError": "Error de red: comprueba tu conexión.",
+      "invalidUpdate": "Actualización no válida: {{detail}}",
+      "invalidRequest": "Solicitud no válida: {{detail}}",
+      "issueNotFound": "No se encontró el issue, puede que se haya eliminado.",
       "issueUpdateFailed": "No se pudo actualizar el issue: {{detail}}",
       "github": {
         "repoUnresolved": "No se pudo determinar el owner/repo de GitHub para este repositorio",
@@ -31052,14 +31052,14 @@
         "issuePermissionDenied": "No tienes permiso para editar este issue. Comprueba los alcances de tu token de GitHub.",
         "issuesDisabled": "Los issues están deshabilitados en este repositorio.",
         "pullRequestPermissionDenied": "No tienes permiso para editar este pull request. Comprueba los alcances de tu token de GitHub.",
-        "pullRequestNotFound": "No se encontró el pull request — puede que se haya eliminado.",
+        "pullRequestNotFound": "No se encontró el pull request, puede que se haya eliminado.",
         "pullRequestUpdateFailed": "No se pudo actualizar el pull request: {{detail}}",
         "autoMergeEnableFailed": "No se pudo habilitar auto-merge para el pull request: {{detail}}",
         "autoMergeDisableFailed": "No se pudo deshabilitar auto-merge para el pull request: {{detail}}",
         "mergeQueueAddFailed": "No se pudo añadir el pull request a la merge queue: {{detail}}",
         "rerunPermissionDenied": "No tienes permiso para volver a ejecutar checks en este repositorio. Comprueba los alcances de tu token de GitHub.",
-        "rerunTargetNotFound": "No se encontró el recurso de GitHub que se iba a volver a ejecutar — puede que haya caducado o se haya eliminado.",
-        "rerunRejected": "No se pudieron volver a ejecutar los checks — {{detail}}",
+        "rerunTargetNotFound": "No se encontró el recurso de GitHub que se iba a volver a ejecutar, puede que haya caducado o se haya eliminado.",
+        "rerunRejected": "No se pudieron volver a ejecutar los checks, {{detail}}",
         "rerunFailed": "No se pudieron volver a ejecutar los checks: {{detail}}"
       },
       "gitlab": {

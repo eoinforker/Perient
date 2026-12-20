@@ -222,37 +222,37 @@ export function getUnavailableQuickActionMessage(
     case 'loading':
       return translate(
         'auto.components.cmdJ.quickActionUnavailable.workspaceLoading',
-        'Can’t run “{{action}}” — workspace is still loading.',
+        'Can’t run “{{action}}”, workspace is still loading.',
         options
       )
     case 'no-active-workspace':
       return translate(
         'auto.components.cmdJ.quickActionUnavailable.noActiveWorkspace',
-        'Can’t run “{{action}}” — no workspace is active.',
+        'Can’t run “{{action}}”, no workspace is active.',
         options
       )
     case 'ssh-disconnected':
       return translate(
         'auto.components.cmdJ.quickActionUnavailable.workspaceDisconnected',
-        'Can’t run “{{action}}” — workspace is disconnected.',
+        'Can’t run “{{action}}”, workspace is disconnected.',
         options
       )
     case 'no-active-group':
       return translate(
         'auto.components.cmdJ.quickActionUnavailable.noTabGroup',
-        'Can’t run “{{action}}” — no tab group is available.',
+        'Can’t run “{{action}}”, no tab group is available.',
         options
       )
     case 'no-active-chat':
       return translate(
         'auto.components.cmdJ.quickActionUnavailable.noMovableChat',
-        'Can’t run “{{action}}” — no movable chat is active.',
+        'Can’t run “{{action}}”, no movable chat is active.',
         options
       )
     case 'client-action-unsupported':
       return translate(
         'auto.components.cmdJ.quickActionUnavailable.clientUnsupported',
-        'Can’t run “{{action}}” — this client and runtime do not support it.',
+        'Can’t run “{{action}}”. This client and runtime do not support it.',
         options
       )
   }

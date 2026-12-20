@@ -23,7 +23,7 @@ export function folderCreateBusyMessage(): string {
 
 /** Localized message when the host rejects a workspace create because its creation ledger is full. */
 export function hostCreateCapacityMessage(): string {
-  return translate('tasks.worktreeCreateRetry.hostBusy', 'This host is busy — try again shortly.')
+  return translate('tasks.worktreeCreateRetry.hostBusy', 'This host is busy. Try again shortly.')
 }
 
 export function connectBeforeCreateMessage(repo: string): string {

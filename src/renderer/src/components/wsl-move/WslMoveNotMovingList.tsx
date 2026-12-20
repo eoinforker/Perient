@@ -42,7 +42,7 @@ export function WslMoveNotMovingList({
         {lines.map((entry) => (
           <li key={entry.name} className="text-muted-foreground">
             <span className="text-foreground">{entry.name}</span>
-            {' — '}
+            {' · '}
             {entry.why}
             {entry.repairRepoId && onRepair && confirming !== entry.repairRepoId ? (
               <Button

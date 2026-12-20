@@ -184,7 +184,7 @@ export function ManageSessionsSection(): React.JSX.Element {
           toast.error(
             translate(
               'auto.components.settings.ManageSessionsSection.0735b7a586',
-              'Couldn’t kill session — it may already be gone.'
+              'Couldn’t kill session: it may already be gone.'
             )
           )
         }

@@ -219,7 +219,7 @@ export function formatLoadFailureDescription(
   if (sshRouted && failure.kind === 'other') {
     return t(
       'browser.loadFailure.sshRoutedHint',
-      "This page browses through the workspace's SSH host — the host may be disconnected or unable to reach this site."
+      "This page browses through the workspace's SSH host. The host may be disconnected or unable to reach this site."
     )
   }
   return formatLoadFailureNetworkText(loadError, failure).description

@@ -135,7 +135,7 @@ export function EditorAnimatedVisual(props: { reducedMotion: boolean }): JSX.Ele
         <DocBlock>
           {t(
             'auto.components.feature.wall.EditorAnimatedVisual.22ae7b4d9d',
-            "A quick note for the team — pulling together what's left before we ship."
+            "A quick note for the team, pulling together what's left before we ship."
           )}
         </DocBlock>
 

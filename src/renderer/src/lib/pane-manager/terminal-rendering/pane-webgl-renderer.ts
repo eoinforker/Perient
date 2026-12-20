@@ -267,7 +267,7 @@ export function attachWebgl(pane: ManagedPaneInternal, reservation?: 'prewarm'):
       console.warn(
         '[terminal] WebGL context lost for pane',
         pane.id,
-        '— falling back to DOM renderer'
+        '· falling back to DOM renderer'
       )
       // Context loss proves an atlas wipe rather than missed repaint. Record it with census counts because GPU death affects all panes and crash crumbs coalesce.
       const census = getLivePaneCensus()

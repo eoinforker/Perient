@@ -152,7 +152,7 @@ export default function PairScanScreen() {
         setErrorMessage(
           t(
             'app.pairScan.invalidPairingCode',
-            'Not a valid pairing code — copy it from your computer and paste again'
+            'Not a valid pairing code, copy it from your computer and paste again'
           )
         )
         processingRef.current = false

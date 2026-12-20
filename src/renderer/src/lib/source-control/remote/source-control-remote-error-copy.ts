@@ -116,22 +116,22 @@ export function pushHookBlockedMessage(operation: PushLikeOperation, summary: st
       case 'publish':
         return translate(
           'sourceControl.remoteError.hookBlocked.lint.publish',
-          'Publish Branch blocked — lint failed during push.'
+          'Publish Branch blocked: lint failed during push.'
         )
       case 'sync':
         return translate(
           'sourceControl.remoteError.hookBlocked.lint.sync',
-          'Sync blocked — lint failed during push.'
+          'Sync blocked: lint failed during push.'
         )
       case 'forcePush':
         return translate(
           'sourceControl.remoteError.hookBlocked.lint.forcePush',
-          'Force Push blocked — lint failed during push.'
+          'Force Push blocked: lint failed during push.'
         )
       case 'push':
         return translate(
           'sourceControl.remoteError.hookBlocked.lint.push',
-          'Push blocked — lint failed during push.'
+          'Push blocked: lint failed during push.'
         )
     }
   }
@@ -140,22 +140,22 @@ export function pushHookBlockedMessage(operation: PushLikeOperation, summary: st
       case 'publish':
         return translate(
           'sourceControl.remoteError.hookBlocked.prePush.publish',
-          'Publish Branch blocked — pre-push hook failed.'
+          'Publish Branch blocked: pre-push hook failed.'
         )
       case 'sync':
         return translate(
           'sourceControl.remoteError.hookBlocked.prePush.sync',
-          'Sync blocked — pre-push hook failed.'
+          'Sync blocked: pre-push hook failed.'
         )
       case 'forcePush':
         return translate(
           'sourceControl.remoteError.hookBlocked.prePush.forcePush',
-          'Force Push blocked — pre-push hook failed.'
+          'Force Push blocked: pre-push hook failed.'
         )
       case 'push':
         return translate(
           'sourceControl.remoteError.hookBlocked.prePush.push',
-          'Push blocked — pre-push hook failed.'
+          'Push blocked: pre-push hook failed.'
         )
     }
   }
@@ -165,13 +165,13 @@ export function pushHookBlockedMessage(operation: PushLikeOperation, summary: st
     case 'publish':
       return translate(
         'sourceControl.remoteError.hookBlocked.detail.publish',
-        'Publish Branch blocked — {{detail}}',
+        'Publish Branch blocked: {{detail}}',
         { detail }
       )
     case 'sync':
       return translate(
         'sourceControl.remoteError.hookBlocked.detail.sync',
-        'Sync blocked — {{detail}}',
+        'Sync blocked: {{detail}}',
         {
           detail
         }
@@ -179,13 +179,13 @@ export function pushHookBlockedMessage(operation: PushLikeOperation, summary: st
     case 'forcePush':
       return translate(
         'sourceControl.remoteError.hookBlocked.detail.forcePush',
-        'Force Push blocked — {{detail}}',
+        'Force Push blocked: {{detail}}',
         { detail }
       )
     case 'push':
       return translate(
         'sourceControl.remoteError.hookBlocked.detail.push',
-        'Push blocked — {{detail}}',
+        'Push blocked: {{detail}}',
         {
           detail
         }
@@ -255,18 +255,18 @@ export function localChangesBlockedMessage(operation: PullLikeOperation): string
   if (operation === 'rebase') {
     return translate(
       'sourceControl.remoteError.localChangesBlocked.rebase',
-      'Rebase blocked — commit or stash your local changes first.'
+      'Rebase blocked: commit or stash your local changes first.'
     )
   }
   if (operation === 'fastForward') {
     return translate(
       'sourceControl.remoteError.localChangesBlocked.fastForward',
-      'Fast-forward blocked — commit or stash your local changes first.'
+      'Fast-forward blocked: commit or stash your local changes first.'
     )
   }
   return translate(
     'sourceControl.remoteError.localChangesBlocked.pull',
-    'Pull blocked — commit or stash your local changes first.'
+    'Pull blocked: commit or stash your local changes first.'
   )
 }
 
@@ -274,18 +274,18 @@ export function untrackedFilesBlockedMessage(operation: PullLikeOperation): stri
   if (operation === 'rebase') {
     return translate(
       'sourceControl.remoteError.untrackedFilesBlocked.rebase',
-      'Rebase blocked — move, remove, or add untracked files first.'
+      'Rebase blocked: move, remove, or add untracked files first.'
     )
   }
   if (operation === 'fastForward') {
     return translate(
       'sourceControl.remoteError.untrackedFilesBlocked.fastForward',
-      'Fast-forward blocked — move, remove, or add untracked files first.'
+      'Fast-forward blocked: move, remove, or add untracked files first.'
     )
   }
   return translate(
     'sourceControl.remoteError.untrackedFilesBlocked.pull',
-    'Pull blocked — move, remove, or add untracked files first.'
+    'Pull blocked: move, remove, or add untracked files first.'
   )
 }
 

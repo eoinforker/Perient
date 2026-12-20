@@ -55,7 +55,7 @@ export async function openAiVaultSessionLogInCeruden(
       toast.error(
         translate(
           'auto.components.right.sidebar.aiVaultSessionLogOpen.workspaceGone',
-          "Couldn't open log — workspace is no longer available."
+          "Couldn't open log, workspace is no longer available."
         )
       )
     }

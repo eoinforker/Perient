@@ -34,19 +34,19 @@ export async function generateMetadata({
     return {}
   }
   const { title, description, keywords } = page.data
-  const resolvedDescription = description ?? `${title} — Ceruden documentation.`
+  const resolvedDescription = description ?? `${title}, Ceruden documentation.`
   const ogImagePath = slug && slug.length > 0 ? `/docs/og/${slug.join('/')}` : '/docs/og'
   const lastModified = getDocLastModified(page.path).toISOString()
 
   return {
-    title: `${title} — Ceruden Docs`,
+    title: `${title}, Ceruden Docs`,
     description: resolvedDescription,
     keywords,
     alternates: { canonical: `${siteUrl}${page.url}` },
     openGraph: {
       type: 'article',
       modifiedTime: lastModified,
-      title: `${title} — Ceruden Docs`,
+      title: `${title}, Ceruden Docs`,
       description: resolvedDescription,
       url: `${siteUrl}${page.url}`,
       siteName: 'Ceruden',
@@ -55,7 +55,7 @@ export async function generateMetadata({
           url: ogImagePath,
           width: 1200,
           height: 630,
-          alt: `${title} — Ceruden Docs`
+          alt: `${title}, Ceruden Docs`
         }
       ]
     },
@@ -63,7 +63,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       site: '@ceruden_build',
       creator: '@ceruden_build',
-      title: `${title} — Ceruden Docs`,
+      title: `${title}, Ceruden Docs`,
       description: resolvedDescription,
       images: [ogImagePath]
     }
@@ -155,7 +155,7 @@ export default async function DocsPage({ params }: { params: Promise<{ slug?: st
 
   const jsonLd = buildDocJsonLd({
     title: page.data.title,
-    description: page.data.description ?? `${page.data.title} — Ceruden documentation.`,
+    description: page.data.description ?? `${page.data.title}, Ceruden documentation.`,
     url: page.url,
     ogImagePath,
     dateModified: lastModified,

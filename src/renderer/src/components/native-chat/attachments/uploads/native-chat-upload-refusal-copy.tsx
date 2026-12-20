@@ -131,7 +131,7 @@ export function nativeChatUploadDeliveryNoticeView(
     return {
       text: t(
         'components.native-chat.composer.uploadStalled',
-        'Upload stalled — check your connection and retry'
+        'Upload stalled: check your connection and retry'
       )
     }
   }

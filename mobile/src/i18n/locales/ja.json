@@ -630,7 +630,7 @@
     },
     "sendError": {
       "dismiss": "閉じる",
-      "deliveryUnconfirmed": "配信を確認できませんでした — 再試行する前にチャットを確認してください",
+      "deliveryUnconfirmed": "配信を確認できませんでした, 再試行する前にチャットを確認してください",
       "deliveryUnconfirmedRestored": "送信を確認できませんでした。入力欄に復元しました。",
       "notSentDisconnected": "メッセージ未送信（切断中）",
       "skillFileLimit": "メッセージが送信されませんでした。選択するスキルファイルは最大 {{max}} 件までにして再試行してください。"
@@ -681,21 +681,21 @@
       "resumeSending": "キュー内のメッセージの送信を再開",
       "sendAll": "すべて送信",
       "alreadySent": "このメッセージはすでに送信されています。",
-      "alreadySentInComposer": "すでに送信済みです — テキストは入力欄に残っています。",
+      "alreadySentInComposer": "すでに送信済みです, テキストは入力欄に残っています。",
       "cannotEdit": "このメッセージは編集できません。",
       "editInChatBox": "編集内容はチャット入力欄にあります。",
       "queueChangedMove": "キューが変更されました。もう一度メッセージの移動を試してください。",
       "reconnectToEdit": "編集するには再接続してください。",
       "couldNotSend": "送信できませんでした",
       "couldNotSendRetryAfterTurn": "送信できませんでした · このターンの終了後に再試行してください",
-      "sendFailedWaitForAgent": "送信できませんでした — Agent の完了後に「送信」をタップして再試行してください",
+      "sendFailedWaitForAgent": "送信できませんでした, Agent の完了後に「送信」をタップして再試行してください",
       "stoppedBeforeSent": "送信前に停止されました"
     },
     "offlineQueue": {
-      "failed": "送信できませんでした — 「送信」をタップして再試行",
+      "failed": "送信できませんでした, 「送信」をタップして再試行",
       "waitingFor": "{{host}} に再接続すると送信されます",
       "waiting": "デスクトップに再接続すると送信されます",
-      "behind": "待機中 — 前のメッセージに対応が必要です",
+      "behind": "待機中, 前のメッセージに対応が必要です",
       "closed": "Ceruden が閉じる前に送信されませんでした"
     },
     "receipt": {
@@ -764,7 +764,7 @@
       "xhighShort": "最高"
     },
     "sessionOptionPickers": {
-      "dispatchUnconfirmed": "Agent に送信済み — 未確認",
+      "dispatchUnconfirmed": "Agent に送信済み: 未確認",
       "modelFullAccessLabel": "モデル、{{value}}、フルアクセス",
       "modelLabel": "モデル、{{value}}",
       "permissions": "権限",
@@ -1576,16 +1576,16 @@
     "promptSend": {
       "answerInTerminalView": "この質問にはターミナルビューで回答してください",
       "answerNotSent": "回答が送信されませんでした",
-      "answerNotSentCheckChat": "回答が送信されませんでした — 再試行する前にチャットを確認してください",
+      "answerNotSentCheckChat": "回答が送信されませんでした, 再試行する前にチャットを確認してください",
       "answerNotSentDisconnected": "回答未送信（切断中）",
-      "answerPartlySent": "回答の一部のみ送信されました — 再試行する前にチャットを確認してください",
-      "answerUnconfirmed": "回答の送信を確認できませんでした — 再試行する前にチャットを確認してください",
+      "answerPartlySent": "回答の一部のみ送信されました, 再試行する前にチャットを確認してください",
+      "answerUnconfirmed": "回答の送信を確認できませんでした, 再試行する前にチャットを確認してください",
       "cancelNotSent": "キャンセルが送信されませんでした",
       "cancelNotSentDisconnected": "キャンセル未送信（切断中）",
-      "cancelUnconfirmed": "キャンセルの送信を確認できませんでした — 再試行する前にチャットを確認してください",
+      "cancelUnconfirmed": "キャンセルの送信を確認できませんでした, 再試行する前にチャットを確認してください",
       "responseNotSent": "応答が送信されませんでした",
       "responseNotSentDisconnected": "応答未送信（切断中）",
-      "responseUnconfirmed": "応答の送信を確認できませんでした — 再試行する前にチャットを確認してください"
+      "responseUnconfirmed": "応答の送信を確認できませんでした, 再試行する前にチャットを確認してください"
     },
     "listHeader": {
       "earlierUnavailable": "以前のメッセージを読み込めません。",
@@ -2038,7 +2038,7 @@
       "loading": "PR を読み込み中…",
       "notPermitted": "GitHub アカウントが接続されていないため、アクセスできません。",
       "retryLoading": "PR の読み込みを再試行",
-      "notPermittedGitLab": "権限がありません — GitLab アカウントが接続されていません。",
+      "notPermittedGitLab": "権限がありません, GitLab アカウントが接続されていません。",
       "loadingMr": "マージリクエストを読み込み中…",
       "retryLoadingMr": "マージリクエストの読み込みを再試行"
     },
@@ -2712,7 +2712,7 @@
     },
     "hostReachability": {
       "cannotReach": "{{host}} に接続できません",
-      "cannotReachTailscale": "{{host}} に接続できません — Tailscale を確認してください",
+      "cannotReachTailscale": "{{host}} に接続できません, Tailscale を確認してください",
       "invalidEndpoint": "無効なエンドポイント"
     }
   },
@@ -4794,7 +4794,7 @@
     },
     "presentation": {
       "loadingTabs": "タブを読み込み中",
-      "tapToRetry": "{{status}} — タップして再試行"
+      "tapToRetry": "{{status}}, タップして再試行"
     },
     "documentReaders": {
       "markdownFailed": "Markdown を読み込めませんでした",
@@ -4925,7 +4925,7 @@
       "multilineConfirmMessage": "このターミナルでは各改行が Enter として扱われ、各行が個別のコマンドとして実行される場合があります。",
       "multilineTrailingBreak": "末尾に改行が含まれているため、Enter が押される場合があります。",
       "multilineConfirmAction": "そのまま送信",
-      "unbracketedBlocked": "未送信 — 送信前に複数行の項目を確認してください"
+      "unbracketedBlocked": "未送信, 送信前に複数行の項目を確認してください"
     },
     "agentLaunch": {
       "reservationTaken": "Agent を起動できませんでした。再試行してください。",
@@ -5271,7 +5271,7 @@
       "publishBranchFirstToSync": "コミットを同期するには、先にブランチを公開してください",
       "resolveConflicts": "コミットする前に競合を解決する",
       "stageFile": "コミットするには、少なくとも 1 つのファイルをステージングしてください",
-      "useCommitAndForcePush": "「コミットとフォースプッシュ」を使用してください — リモートにはローカルコミットの古いコピーしかありません"
+      "useCommitAndForcePush": "「コミットとフォースプッシュ」を使用してください, リモートにはローカルコミットの古いコピーしかありません"
     },
     "commitFailurePanel": {
       "fix": "修正",
@@ -5531,8 +5531,8 @@
       "forcePush": "フォースプッシュ",
       "linkedReviewBranchExists": "リンクされたレビューブランチは既に存在します",
       "linkedReviewTargetUnavailable": "リンクされたレビューブランチのターゲットを利用できません",
-      "nothingNewToFastForward": "fast-forward する新しいものはありません — リモートにはローカルコミットの古いコピーしかありません",
-      "nothingNewToPull": "プルする新しいものはありません — リモートにはローカルコミットの古いコピーしかありません",
+      "nothingNewToFastForward": "fast-forward する新しいものはありません, リモートにはローカルコミットの古いコピーしかありません",
+      "nothingNewToPull": "プルする新しいものはありません, リモートにはローカルコミットの古いコピーしかありません",
       "nothingToFastForward": "fast-forward するものはありません",
       "nothingToForcePush": "強制プッシュするものはありません",
       "nothingToForcePushTo": "{{upstreamName}} に強制プッシュするものはありません",
@@ -5569,7 +5569,7 @@
       "sync": "同期",
       "tryFastForwardPull": "fast-forward プルを試行します。git がローカルコミットを拒否する場合があります",
       "tryRegularPush": "通常のプッシュを試行します。git が強制プッシュを要求する場合があります",
-      "useForcePushToSync": "強制プッシュを使用してください — リモートにはローカルコミットの古いコピーしかありません"
+      "useForcePushToSync": "強制プッシュを使用してください, リモートにはローカルコミットの古いコピーしかありません"
     },
     "runners": {
       "actionFailed": "ソース管理の操作に失敗しました。"
@@ -7074,8 +7074,8 @@
         "errors": {
           "opencodeInvalidWorkspaceId": "ワークスペース ID の形式が無効です",
           "sessionCookieNotConfigured": "セッション Cookie が設定されていません",
-          "opencodeNoAuthCookie": "認証 Cookie が見つかりません — opencode.ai の DevTools から Cookie ヘッダー全体を貼り付けてください",
-          "opencodeNoWorkspaceId": "ワークスペース ID が見つかりません — 設定でワークスペース ID の上書きを設定してください",
+          "opencodeNoAuthCookie": "認証 Cookie が見つかりません, opencode.ai の DevTools から Cookie ヘッダー全体を貼り付けてください",
+          "opencodeNoWorkspaceId": "ワークスペース ID が見つかりません, 設定でワークスペース ID の上書きを設定してください",
           "opencodeNoWorkspaceIdShort": "ワークスペース ID が見つかりません",
           "workspacesFetchFailed": "ワークスペースの取得に失敗しました（{{status}}）",
           "usagePageFetchFailed": "使用量ページの取得に失敗しました（{{status}}）",
@@ -7083,7 +7083,7 @@
           "couldNotParseUsageAnyWorkspace": "利用可能ないずれのワークスペースからも使用量データを解析できませんでした",
           "minimaxCookieNotConfigured": "MiniMax のセッション Cookie が設定されていません",
           "minimaxSessionExpired": "MiniMax のセッションの有効期限が切れました。設定で MiniMax の Cookie を置き換えてください。",
-          "minimaxAuthCookieMissing": "MiniMax の認証 Cookie が見つかりません — _token を含む Cookie ヘッダーを貼り付けてください",
+          "minimaxAuthCookieMissing": "MiniMax の認証 Cookie が見つかりません, _token を含む Cookie ヘッダーを貼り付けてください",
           "minimaxModelUsageMissing": "設定されたモデルの MiniMax 使用量データが見つかりませんでした",
           "minimaxCookieDecryptFailed": "MiniMax のセッション Cookie を復号できませんでした",
           "kimiNotSignedIn": "Kimi Code にサインインしていません",
@@ -7091,15 +7091,15 @@
           "kimiCredentialsMissingToken": "Kimi の認証情報ファイルにアクセストークンがありません",
           "kimiQuotaWindowsMissing": "Kimi の使用量レスポンスにクォータの期間が含まれていませんでした",
           "wslKimiHomeUnavailable": "{{distro}} の WSL Kimi ホームディレクトリを利用できません",
-          "kimiSessionExpiredLocal": "Kimi のセッションの有効期限が切れました — Ceruden を実行しているコンピュータで kimi を実行してから、使用量の取得を再試行してください。",
-          "kimiSessionExpiredWsl": "Kimi のセッションの有効期限が切れました — WSL（{{distro}}）内で kimi を実行してから、使用量の取得を再試行してください。",
-          "kimiSessionExpiredWslDefault": "Kimi のセッションの有効期限が切れました — 既定の WSL ディストリビューションで kimi を実行してから、使用量の取得を再試行してください。",
+          "kimiSessionExpiredLocal": "Kimi のセッションの有効期限が切れました: Ceruden を実行しているコンピュータで kimi を実行してから、使用量の取得を再試行してください。",
+          "kimiSessionExpiredWsl": "Kimi のセッションの有効期限が切れました: WSL（{{distro}}）内で kimi を実行してから、使用量の取得を再試行してください。",
+          "kimiSessionExpiredWslDefault": "Kimi のセッションの有効期限が切れました: 既定の WSL ディストリビューションで kimi を実行してから、使用量の取得を再試行してください。",
           "kimiUsageUnauthorizedHttp": "Kimi の使用量リクエストが認証されていません（HTTP {{status}}）",
           "kimiUsageFailedHttp": "Kimi の使用量リクエストに失敗しました（HTTP {{status}}）",
-          "grokNotSignedIn": "Grok にサインインしていません — grok login を実行してください",
+          "grokNotSignedIn": "Grok にサインインしていません: grok login を実行してください",
           "grokAuthInvalid": "Grok の認証ファイルが無効です",
           "grokAuthUnreadable": "Grok の認証ファイルを読み取れません",
-          "grokSignInExpired": "Grok のサインインの有効期限が切れました — Ceruden を実行しているコンピュータで grok を実行し、求められたらサインインしてください。チャットメッセージを送る必要はありません。",
+          "grokSignInExpired": "Grok のサインインの有効期限が切れました: Ceruden を実行しているコンピュータで grok を実行し、求められたらサインインしてください。チャットメッセージを送る必要はありません。",
           "grokBillingConfigMissing": "Grok の課金レスポンスに設定が含まれていませんでした",
           "grokBillingUsageMissing": "Grok の課金レスポンスにクレジット使用量が含まれていませんでした",
           "grokUsageUnauthorizedHttp": "Grok の使用量リクエストが認証されていません（HTTP {{status}}）",
@@ -7123,7 +7123,7 @@
           "noCredentials": "認証情報がありません",
           "fetchAborted": "レート制限の取得が中断されました",
           "failedToLoadUsage": "使用量データの読み込みに失敗しました",
-          "ptyUsageTimeout": "PTY がタイムアウトしました — /usage パネルが表示されませんでした",
+          "ptyUsageTimeout": "PTY がタイムアウトしました: /usage パネルが表示されませんでした",
           "cliExitedBeforeUsage": "/usage が表示される前に CLI が終了しました",
           "cliExitedBeforeStatus": "ステータスを取得する前に CLI が終了しました",
           "quotaFetchFailed": "クォータの取得に失敗しました（{{status}}）",
@@ -7141,7 +7141,7 @@
           "rpcFailed": "RPC に失敗しました",
           "signInWithChatgpt": "ChatGPT でサインイン",
           "codexCliNotFound": "Codex CLI が見つかりません",
-          "codexCliCannotRun": "Codex CLI は見つかりましたが実行できませんでした — Node.js が PATH に含まれていない可能性があります",
+          "codexCliCannotRun": "Codex CLI は見つかりましたが実行できませんでした: Node.js が PATH に含まれていない可能性があります",
           "rpcProcessExited": "RPC プロセスが予期せず終了しました",
           "ptyTimeout": "PTY がタイムアウトしました",
           "failedToParseCliOutput": "CLI 出力の解析に失敗しました",
@@ -7150,12 +7150,12 @@
           "codexResetFailedHttp": "Codex のリセットに失敗しました: HTTP {{status}}",
           "codexResetUnknownOutcome": "Codex のリセット結果が不明です",
           "codexResetIdempotencyRequired": "Codex のリセットには冪等性キーが必要です",
-          "noSubscriptionApiKeyBilling": "サブスクリプションプランなし — APIキーによる課金",
+          "noSubscriptionApiKeyBilling": "サブスクリプションプランなし, APIキーによる課金",
           "claudeWaitingCredentialRotate": "Claude の使用量の更新は、実行中の Claude ターミナルが認証情報をローテーションするのを待っています。",
           "unknown": "不明なエラー",
           "codexTemporarilyRateLimited": "Codex の使用量は一時的にレート制限されています。",
-          "copilotNoLocalSignIn": "このコンピューターに GitHub Copilot CLI のサインインが見つかりません — ターミナルで `copilot login` を実行してください。",
-          "copilotNoWslSignIn": "WSL（{{distro}}）に GitHub Copilot CLI のサインインが見つかりません — そこで `copilot login` を実行してください。",
+          "copilotNoLocalSignIn": "このコンピューターに GitHub Copilot CLI のサインインが見つかりません, ターミナルで `copilot login` を実行してください。",
+          "copilotNoWslSignIn": "WSL（{{distro}}）に GitHub Copilot CLI のサインインが見つかりません, そこで `copilot login` を実行してください。",
           "copilotUnexpectedUsageResponse": "GitHub Copilot 使用量 API から予期しない応答が返されました。",
           "copilotCreditsNotReadYet": "Copilot CLI のログインは見つかりましたが、AI クレジットをまだ読み取れませんでした。Copilot CLI コマンドを実行するか、`gh auth login` で同じアカウントにサインインしてください。",
           "grokRefreshCancelled": "Grok 使用量の更新がキャンセルされました。",

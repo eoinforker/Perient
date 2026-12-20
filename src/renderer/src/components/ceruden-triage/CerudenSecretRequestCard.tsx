@@ -251,7 +251,7 @@ export function CerudenSecretRequestCard({
             <span className="text-2xs text-muted-foreground">
               {t(
                 'ceruden.secret.redactionNotice',
-                'Injected into runtime memory only — omitted from transcripts.'
+                'Injected into runtime memory only, omitted from transcripts.'
               )}
             </span>
             <div className="flex shrink-0 items-center gap-1.5">

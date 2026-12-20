@@ -39,7 +39,7 @@ export default function ProjectBoardCard({
       aria-label={
         row.content.number == null
           ? title
-          : t('projectBoardCard.itemLabel', '{{number}} — {{title}}', {
+          : t('projectBoardCard.itemLabel', '{{number}}, {{title}}', {
               number: `#${row.content.number}`,
               title
             })

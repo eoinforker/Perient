@@ -137,11 +137,11 @@ export function WslHostCerudenAccountNoticeView(
         : expired
           ? t(
               'components.settings.wslHosts.account.mobileSingleExpired',
-              'sign-in expired — needed for direct phone access.'
+              'sign-in expired, needed for direct phone access.'
             )
           : t(
               'components.settings.wslHosts.account.mobileSingleSignedOut',
-              'isn’t signed in — needed for direct phone access.'
+              'isn’t signed in, needed for direct phone access.'
             )
   const mobileGroupStatus =
     cantSaveCopy ??

@@ -110,7 +110,7 @@ export function appUpdateNotice(
     status: t('auto.components.status.bar.UpdateStatusSegment.8533c12c3c', 'Update failed'),
     tooltip: t(
       'auto.components.status.bar.UpdateStatusSegment.2201df6987',
-      'Update failed — click to see details'
+      'Update failed: click to see details'
     ),
     attention: true,
     count: 1
@@ -276,7 +276,7 @@ export function skillUpdateNotice(run: SkillUpdateRun, t: Translate): AttentionU
     status: t('auto.components.skills.skillPlanOpCopy.needsAttention', 'Needs attention'),
     tooltip: t(
       'auto.components.status.bar.SkillUpdateStatusSegment.attentionTooltip',
-      'Some skill updates were skipped — click to see details'
+      'Some skill updates were skipped, click to see details'
     ),
     attention: true,
     count: 1

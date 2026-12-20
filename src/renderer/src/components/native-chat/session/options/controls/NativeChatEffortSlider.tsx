@@ -127,7 +127,7 @@ export function NativeChatEffortSlider({
             dimmed && !off && 'opacity-50'
           )}
         >
-          {current?.label ?? (empty ? undefined : unsetText) ?? '—'}
+          {current?.label ?? (empty ? undefined : unsetText) ?? '-'}
         </span>
       </span>
       <div

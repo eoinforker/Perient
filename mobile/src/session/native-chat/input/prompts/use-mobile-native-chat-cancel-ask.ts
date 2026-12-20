@@ -48,7 +48,7 @@ export function useMobileNativeChatCancelAsk(args: {
       onSendError(
         translate(
           'chat.promptSend.cancelUnconfirmed',
-          'Cancel unconfirmed — check chat before retrying'
+          'Cancel unconfirmed: check chat before retrying'
         )
       )
     } else if (outcome === 'rejected') {

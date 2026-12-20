@@ -124,12 +124,12 @@ function engageReplayGuard(
     }
     if (reason === 'lost-completion') {
       console.error(
-        `[terminal] replay guard released for pane ${paneId} — the probe write parsed but the replay completion never arrived (lost write callback)`
+        `[terminal] replay guard released for pane ${paneId} · the probe write parsed but the replay completion never arrived (lost write callback)`
       )
       recordRendererCrashBreadcrumb('terminal_replay_guard_lost_completion', breadcrumbData)
     } else if (reason === 'wedged') {
       console.error(
-        `[terminal] replay guard released for pane ${paneId} — xterm rejected the replay write or its probe never parsed (undeliverable write pipeline; pane likely needs recovery)`
+        `[terminal] replay guard released for pane ${paneId} · xterm rejected the replay write or its probe never parsed (undeliverable write pipeline; pane likely needs recovery)`
       )
       recordRendererCrashBreadcrumb('terminal_replay_guard_wedged_release', breadcrumbData)
       // Why: a rejected replay or silent probe makes the pipeline undeliverable; recover instead of a fossil that eats input.

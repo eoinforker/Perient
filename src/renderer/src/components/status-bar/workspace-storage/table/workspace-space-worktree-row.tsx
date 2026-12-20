@@ -167,11 +167,11 @@ export function WorkspaceSpaceWorktreeRow({
       >
         {worktree.lastActivityAt > 0
           ? formatUiShortTimeAgo(worktree.lastActivityAt, intlLocale)
-          : '—'}
+          : '-'}
       </div>
 
       <div className="truncate text-right font-medium tabular-nums">
-        {worktree.status === 'ok' ? formatBytes(worktree.sizeBytes) : '—'}
+        {worktree.status === 'ok' ? formatBytes(worktree.sizeBytes) : '-'}
       </div>
 
       <div className="flex items-center justify-end gap-1">

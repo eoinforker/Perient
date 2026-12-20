@@ -19,13 +19,13 @@ If both the JSON and SQLite copies of your profile are readable but disagree, Ce
 
 ## Diff view looks wrong / stuck
 
-- Click the refresh icon on the diff toolbar — Ceruden re-reads the worktree.
+- Click the refresh icon on the diff toolbar, Ceruden re-reads the worktree.
 - External `git` operations (rebase, reset) can land between refreshes.
 
 ## Worktree creation fails
 
 - The start-from ref may not be fetched. Open a terminal in the repo and run `git fetch origin`.
-- The target directory may already have a worktree for that branch — delete it or pick a new branch name.
+- The target directory may already have a worktree for that branch, delete it or pick a new branch name.
 
 ## Ceruden CLI says "command not found"
 
@@ -61,7 +61,7 @@ No tab is open in the current worktree. Open one with `ceru tab create --url ...
 ## Performance & memory
 
 - Close worktrees you're not actively using. Each worktree keeps file watchers alive.
-- Split layouts with many browser tabs are the biggest RAM users — close browsers you don't need.
+- Split layouts with many browser tabs are the biggest RAM users. Close browsers you don't need.
 
 ## Windows: RAM disappears but no app is using it
 
@@ -98,5 +98,5 @@ Ceruden writes its logs to the `logs` folder inside its user data folder. Attach
 
 - **Send Feedback** is in the in-app **Help** (**?**) menu at the bottom of the workspace sidebar, not in the desktop menu bar. If the experimental App rail is enabled, it is in the menu opened by the **Account** or **Settings** button at the bottom of the rail instead. You can paste, drag, or select screenshots before submitting. Attach [logs](#logs) when the bug is hard to reproduce.
 - **Report Crash...** is in the **Help** menu: in the menu bar on macOS, and in the application menu (the **···** button next to the Ceruden logo in the title bar) on Windows and Linux.
-- [GitHub Issues](https://github.com/eoinforker/ceruden/issues) — bugs and feature requests.
-- [GitHub Discussions](https://github.com/eoinforker/ceruden/discussions) — real-time help.
+- [GitHub Issues](https://github.com/eoinforker/ceruden/issues), bugs and feature requests.
+- [GitHub Discussions](https://github.com/eoinforker/ceruden/discussions), real-time help.

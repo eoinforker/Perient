@@ -312,7 +312,7 @@ export function TerminalQuickCommandContentSection({
             <span className="text-[11px] text-muted-foreground">
               {t(
                 'auto.components.terminal.quick.commands.TerminalQuickCommandDialog.agent_footer_hint',
-                'Multi-line prompts are fine — keep them focused.'
+                'Multi-line prompts are fine, keep them focused.'
               )}
             </span>
           )}

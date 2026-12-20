@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ceruden Plugins Directory — Interactive Search, Filter & Deep-Link Modal
+   Ceruden Plugins Directory: Interactive Search, Filter & Deep-Link Modal
    Pure vanilla JS · Zero external fetches · Strict CSP compliant
    ========================================================================== */
 (function () {
@@ -399,7 +399,7 @@
       stats.innerHTML = ''
       const cells = [
         { k: 'Installs', v: plugin.installs ? plugin.installs.toLocaleString() : 'New' },
-        { k: 'GitHub Stars', v: plugin.stars ? `★ ${plugin.stars.toLocaleString()}` : '—' },
+        { k: 'GitHub Stars', v: plugin.stars ? `★ ${plugin.stars.toLocaleString()}` : '-' },
         { k: 'Updated', v: plugin.updated || 'Synced' },
         { k: 'Publisher', v: `@${plugin.publisher}` }
       ]

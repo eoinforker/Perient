@@ -191,7 +191,7 @@
     },
     "pairScan": {
       "connecting": "Подключение…",
-      "invalidPairingCode": "Неверный код сопряжения — скопируйте его с компьютера и вставьте ещё раз",
+      "invalidPairingCode": "Неверный код сопряжения: скопируйте его с компьютера и вставьте ещё раз",
       "invalidQrCode": "Неверный QR-код Ceruden",
       "openSettings": "Открыть настройки",
       "pairingFailed": "Не удалось выполнить сопряжение: {{error}}",
@@ -326,7 +326,7 @@
       "reconnect": "Подключиться снова"
     },
     "useBrowserCommands": {
-      "deliveryUnconfirmed": "Отправка не подтверждена — проверьте страницу перед повторной попыткой",
+      "deliveryUnconfirmed": "Отправка не подтверждена: проверьте страницу перед повторной попыткой",
       "dialogAnswerFailed": "Не удалось передать ответ странице.",
       "typingFailed": "Не удалось передать ввод странице"
     },
@@ -640,7 +640,7 @@
     },
     "sendError": {
       "dismiss": "Скрыть",
-      "deliveryUnconfirmed": "Доставка не подтверждена — проверьте чат перед повтором",
+      "deliveryUnconfirmed": "Доставка не подтверждена: проверьте чат перед повтором",
       "deliveryUnconfirmedRestored": "Не подтверждено. Текст восстановлен в поле ввода.",
       "notSentDisconnected": "Сообщение не отправлено (нет соединения)",
       "skillFileLimit": "Сообщение не отправлено. Выберите не более {{max}} файлов навыков и попробуйте снова."
@@ -693,21 +693,21 @@
       "resumeSending": "Возобновить отправку сообщений из очереди",
       "sendAll": "Отправить всё",
       "alreadySent": "Это сообщение уже отправлено.",
-      "alreadySentInComposer": "Уже отправлено — ваш текст остался в поле ввода.",
+      "alreadySentInComposer": "Уже отправлено: ваш текст остался в поле ввода.",
       "cannotEdit": "Это сообщение нельзя редактировать.",
       "editInChatBox": "Ваш текст для редактирования в поле ввода чата.",
       "queueChangedMove": "Очередь изменилась. Попробуйте переместить сообщение ещё раз.",
       "reconnectToEdit": "Переподключитесь, чтобы редактировать.",
       "couldNotSend": "Не удалось отправить",
       "couldNotSendRetryAfterTurn": "Не удалось отправить · Повторите попытку после этого хода",
-      "sendFailedWaitForAgent": "Не удалось отправить — нажмите «Отправить», чтобы повторить, когда агент закончит",
+      "sendFailedWaitForAgent": "Не удалось отправить: нажмите «Отправить», чтобы повторить, когда агент закончит",
       "stoppedBeforeSent": "Остановлено до отправки"
     },
     "offlineQueue": {
-      "failed": "Не отправлено — нажмите «Отправить», чтобы повторить",
+      "failed": "Не отправлено: нажмите «Отправить», чтобы повторить",
       "waitingFor": "Отправится, когда {{host}} снова будет на связи",
       "waiting": "Отправится, когда компьютер снова будет на связи",
-      "behind": "Ожидает — предыдущее сообщение требует внимания",
+      "behind": "Ожидает: предыдущее сообщение требует внимания",
       "closed": "Не отправлено до закрытия Ceruden"
     },
     "receipt": {
@@ -767,7 +767,7 @@
       "signInForModels": "Войдите, чтобы увидеть доступные вам модели."
     },
     "sessionOptionPickers": {
-      "dispatchUnconfirmed": "Отправлено агенту — получение не подтверждено",
+      "dispatchUnconfirmed": "Отправлено агенту: получение не подтверждено",
       "modelFullAccessLabel": "Модель: {{value}}, полный доступ",
       "modelLabel": "Модель: {{value}}",
       "permissions": "Разрешения",
@@ -1672,16 +1672,16 @@
     "promptSend": {
       "answerInTerminalView": "Ответьте на этот вопрос в режиме терминала",
       "answerNotSent": "Ответ не отправлен",
-      "answerNotSentCheckChat": "Ответ не отправлен — проверьте чат перед повтором",
+      "answerNotSentCheckChat": "Ответ не отправлен: проверьте чат перед повтором",
       "answerNotSentDisconnected": "Ответ не отправлен (нет соединения)",
-      "answerPartlySent": "Ответ отправлен частично — проверьте чат перед повтором",
-      "answerUnconfirmed": "Ответ не подтверждён — проверьте чат перед повтором",
+      "answerPartlySent": "Ответ отправлен частично: проверьте чат перед повтором",
+      "answerUnconfirmed": "Ответ не подтверждён: проверьте чат перед повтором",
       "cancelNotSent": "Отмена не отправлена",
       "cancelNotSentDisconnected": "Отмена не отправлена (нет соединения)",
-      "cancelUnconfirmed": "Отмена не подтверждена — проверьте чат перед повтором",
+      "cancelUnconfirmed": "Отмена не подтверждена: проверьте чат перед повтором",
       "responseNotSent": "Ответ не отправлен",
       "responseNotSentDisconnected": "Ответ не отправлен (нет соединения)",
-      "responseUnconfirmed": "Ответ не подтверждён — проверьте чат перед повтором"
+      "responseUnconfirmed": "Ответ не подтверждён: проверьте чат перед повтором"
     },
     "listHeader": {
       "earlierUnavailable": "Не удаётся загрузить более ранние сообщения.",
@@ -2156,9 +2156,9 @@
     },
     "prSidebar": {
       "loading": "Загрузка пул-реквеста…",
-      "notPermitted": "Доступ запрещён — ваша учётная запись GitHub не подключена.",
+      "notPermitted": "Доступ запрещён: ваша учётная запись GitHub не подключена.",
       "retryLoading": "Повторить загрузку пул-реквеста",
-      "notPermittedGitLab": "Нет доступа — ваша учётная запись GitLab не подключена.",
+      "notPermittedGitLab": "Нет доступа: ваша учётная запись GitLab не подключена.",
       "loadingMr": "Загрузка запроса на слияние…",
       "retryLoadingMr": "Повторить загрузку запроса на слияние"
     },
@@ -2628,8 +2628,8 @@
       "hostFallback": "Сервер",
       "hostOffline": "{{host}} не в сети",
       "hostOfflineDetail": "Убедитесь, что компьютер не спит, Ceruden запущена и вы вошли в учётную запись",
-      "labelWithHint": "{{label}} — {{hint}}",
-      "pairingInvalid": "Сопряжение недействительно — повторите сопряжение с компьютером",
+      "labelWithHint": "{{label}}, {{hint}}",
+      "pairingInvalid": "Сопряжение недействительно: повторите сопряжение с компьютером",
       "relayAccessRefreshDetail": "Подключитесь один раз в той же сети, что и {{host}}, чтобы обновить доступ к Relay. Если Relay по-прежнему отказывает, повторите сопряжение",
       "rePairDetail": "Повторно выполните сопряжение с компьютером",
       "reconnecting": "Повторное подключение…",
@@ -2718,23 +2718,23 @@
       "vpnIssue": "Включён другой VPN",
       "firewallIssue": "Порт {{port}} заблокирован",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
-      "keepTailscaleOn": "Адреса серверов вида 100.x.x.x или *.ts.net доступны через Tailscale — оставьте его ВКЛЮЧЁННЫМ.",
-      "macosFirewall": "macOS: Системные настройки → Сеть → Брандмауэр — разрешите подключения для Ceruden.",
+      "keepTailscaleOn": "Адреса серверов вида 100.x.x.x или *.ts.net доступны через Tailscale, оставьте его ВКЛЮЧЁННЫМ.",
+      "macosFirewall": "macOS: Системные настройки → Сеть → Брандмауэр, разрешите подключения для Ceruden.",
       "notificationNetwork": "Переключитесь на мобильную сеть или другую сеть Wi-Fi. Если уведомления начнут приходить, возможно, ваша сеть задерживает их доставку.",
       "openDesktop": "Чтобы принимать подключения, Ceruden должна быть запущена на компьютере.",
       "pairAfterUpdate": "После обновления может потребоваться повторное сопряжение по QR-коду.",
       "reconnectWifi": "Попробуйте заново подключить оба устройства к WiFi.",
       "restartBothApps": "Если время ожидания истекает снова, перезапустите оба приложения.",
-      "restartDesktop": "Попробуйте перезапустить Ceruden — сервер для мобильного приложения запускается вместе с ней.",
+      "restartDesktop": "Попробуйте перезапустить Ceruden: сервер для мобильного приложения запускается вместе с ней.",
       "restartTailscale": "В iOS/Android туннель может незаметно зависнуть: откройте приложение Tailscale, выключите подключение и снова включите его.",
-      "restrictedNetwork": "В корпоративных и учебных сетях могут блокироваться P2P-подключения — попробуйте подключиться через свою точку доступа.",
+      "restrictedNetwork": "В корпоративных и учебных сетях могут блокироваться P2P-подключения, попробуйте подключиться через свою точку доступа.",
       "retryHost": "Вернитесь к списку серверов и нажмите на свой сервер, чтобы повторить попытку.",
       "sameNetwork": "Оба устройства должны быть в одной локальной сети (LAN), если они не подключены через Tailscale.",
       "sameSubnet": "Подключения Ethernet и WiFi должны быть в одной подсети.",
-      "updateTailscale": "Обновите приложение Tailscale — в последних версиях исправлены ошибки повторного подключения.",
+      "updateTailscale": "Обновите приложение Tailscale: в последних версиях исправлены ошибки повторного подключения.",
       "vpnRouting": "VPN, кроме Tailscale, могут направлять локальный трафик через удалённый сервер.",
       "wifiSignal": "Проверьте уровень сигнала WiFi на телефоне.",
-      "windowsFirewall": "Windows: Брандмауэр Защитника Windows → Разрешение взаимодействия с приложением — разрешите Ceruden для частных сетей."
+      "windowsFirewall": "Windows: Брандмауэр Защитника Windows → Разрешение взаимодействия с приложением, разрешите Ceruden для частных сетей."
     },
     "troubleshootView": {
       "commonIssues": "Частые неполадки",
@@ -2755,7 +2755,7 @@
       "hosts": "Серверы",
       "internet": "Интернет",
       "noConnection": "Нет подключения",
-      "noPairedHosts": "Нет — отсканируйте QR-код для сопряжения",
+      "noPairedHosts": "Нет: отсканируйте QR-код для сопряжения",
       "pairedCount": "Сопряжено: {{count}}",
       "pairedHosts": "Сопряжённые серверы",
       "platform": "Платформа",
@@ -2854,7 +2854,7 @@
     },
     "hostReachability": {
       "cannotReach": "Не удаётся подключиться к {{host}}",
-      "cannotReachTailscale": "Не удаётся подключиться к {{host}} — проверьте Tailscale",
+      "cannotReachTailscale": "Не удаётся подключиться к {{host}}, проверьте Tailscale",
       "invalidEndpoint": "недопустимая конечная точка"
     }
   },
@@ -2944,7 +2944,7 @@
       "emptyState": "Файлы не найдены",
       "loadFailed": "Не удалось загрузить файлы",
       "title": "Файлы",
-      "truncatedList": "{{worktreeLabel}} — показаны первые 5000",
+      "truncatedList": "{{worktreeLabel}}, показаны первые 5000",
       "loading": "Загрузка файлов…",
       "searching": "Поиск…",
       "searchPlaceholder": "Поиск файлов",
@@ -4422,7 +4422,7 @@
       "providerRetryingQuoted": "{{agent}} повторяет попытку: {{detail}}.",
       "providerStartFailed": "{{agent}} остановился до завершения запуска.",
       "savedConversationMissing": "{{agent}} не удалось найти сохранённую беседу этого чата.",
-      "claudeBackgroundSessionOwned": "Claude уже ведёт эту беседу в фоновой сессии; чтобы продолжить здесь, найдите её с помощью `claude agents` и остановите — это прервёт её работу.",
+      "claudeBackgroundSessionOwned": "Claude уже ведёт эту беседу в фоновой сессии; чтобы продолжить здесь, найдите её с помощью `claude agents` и остановите, это прервёт её работу.",
       "queueFull": "Слишком много сообщений ожидает агента, поэтому это сообщение не отправлено.",
       "quitTerminalAgent": "Завершите работу этого агента, чтобы продолжить чат здесь.",
       "runCommandAgain": "Выполните /{{command}} снова.",
@@ -4720,7 +4720,7 @@
       "messageNotSent": "Сообщение не отправлено"
     },
     "tabStrip": {
-      "checkingCapabilities": "Проверяем возможности Ceruden на компьютере — повторите попытку чуть позже"
+      "checkingCapabilities": "Проверяем возможности Ceruden на компьютере, повторите попытку чуть позже"
     },
     "terminalActionSheetActions": {
       "clearTerminal": "Очистить терминал",
@@ -4828,14 +4828,14 @@
     },
     "useNativeChatDictation": {
       "insertFailed": "Не удалось вставить текст диктовки",
-      "insertFailedCopied": "Не удалось вставить текст диктовки — он скопирован в буфер обмена",
+      "insertFailedCopied": "Не удалось вставить текст диктовки, он скопирован в буфер обмена",
       "inserted": "Текст диктовки вставлен",
       "stoppedAtCloudLimit": "Диктовка остановлена: достигнут 10-минутный облачный лимит.",
       "stoppedAfterSilenceSeconds": "Остановлено после {{seconds}} с тишины"
     },
     "useNativeChatStop": {
       "stopNotSent": "Команда остановки не отправлена",
-      "stopUnconfirmed": "Остановка не подтверждена — проверьте чат перед повторной попыткой",
+      "stopUnconfirmed": "Остановка не подтверждена: проверьте чат перед повторной попыткой",
       "terminalNotReady": "Команда остановки не отправлена (терминал не готов)"
     },
     "usePanelRouteActions": {
@@ -5096,7 +5096,7 @@
     },
     "presentation": {
       "loadingTabs": "Загрузка вкладок",
-      "tapToRetry": "{{status}} — нажмите, чтобы повторить"
+      "tapToRetry": "{{status}}, нажмите, чтобы повторить"
     },
     "documentReaders": {
       "markdownFailed": "Не удалось загрузить markdown",
@@ -5170,7 +5170,7 @@
       "lockDirectionPad": "Закрепить положение крестовины",
       "shortcuts": "Сочетания клавиш",
       "history": "История",
-      "modifierHint": "Двойное нажатие — закрепить. Долгое нажатие — сочетания клавиш.",
+      "modifierHint": "Двойное нажатие: закрепить. Долгое нажатие: сочетания клавиш.",
       "showKeyboard": "Показать клавиатуру",
       "interrupt": "Прервать",
       "clearScreen": "Очистить экран",
@@ -5193,7 +5193,7 @@
       "multilineConfirmMessage": "Этот терминал может воспринимать каждый перенос строки как Enter и выполнить строки как отдельные команды.",
       "multilineTrailingBreak": "Заканчивается переносом строки, что может сработать как Enter.",
       "multilineConfirmAction": "Всё равно отправить",
-      "unbracketedBlocked": "Не отправлено — проверьте многострочную запись перед отправкой"
+      "unbracketedBlocked": "Не отправлено: проверьте многострочную запись перед отправкой"
     },
     "agentLaunch": {
       "reservationTaken": "Не удалось запустить агента. Попробуйте снова.",
@@ -6351,7 +6351,7 @@
       "projectMergeRequestsDescription": "Запросы на слияние и задачи по репозиториям",
       "projects": "Проекты",
       "repository": "Репозиторий",
-      "repositorySortDescription": "По репозиториям, внутри — сначала недавно обновлённые",
+      "repositorySortDescription": "По репозиториям, внутри: сначала недавно обновлённые",
       "pullRequestsKind": "Пул-реквесты",
       "reviewRequestsDescription": "Запросы на проверку, назначенные вам",
       "status": "Статус",
@@ -6618,7 +6618,7 @@
     },
     "worktreeCreateRetry": {
       "createFailed": "Не удалось создать рабочее пространство",
-      "hostBusy": "Сервер занят — повторите попытку чуть позже."
+      "hostBusy": "Сервер занят: повторите попытку чуть позже."
     },
     "filterSheet": {
       "issueSource": "Источник задач",
@@ -6855,7 +6855,7 @@
       "suspendProcess": "Приостановить процесс"
     },
     "webView": {
-      "documentStartFailed": "Не удалось запустить документ терминала — {{message}}",
+      "documentStartFailed": "Не удалось запустить документ терминала, {{message}}",
       "httpError": "Ошибка HTTP в WebView терминала",
       "loadFailed": "Не удалось загрузить WebView терминала",
       "renderProcessEnded": "Процесс отрисовки WebView терминала завершён"
@@ -6871,7 +6871,7 @@
       "unknownError": "Неизвестная ошибка терминала"
     },
     "webviewReadyWatchdog": {
-      "initializeFailed": "Не удалось инициализировать терминал — нет сигнала готовности от его интерфейса"
+      "initializeFailed": "Не удалось инициализировать терминал, нет сигнала готовности от его интерфейса"
     }
   },
   "webShell": {
@@ -7426,8 +7426,8 @@
         "errors": {
           "opencodeInvalidWorkspaceId": "Неверный формат ID рабочего пространства",
           "sessionCookieNotConfigured": "Cookie сессии не настроен",
-          "opencodeNoAuthCookie": "Не найден cookie авторизации — вставьте полный заголовок Cookie из DevTools на opencode.ai",
-          "opencodeNoWorkspaceId": "Не найден ID рабочего пространства — задайте переопределение ID рабочего пространства в настройках",
+          "opencodeNoAuthCookie": "Не найден cookie авторизации, вставьте полный заголовок Cookie из DevTools на opencode.ai",
+          "opencodeNoWorkspaceId": "Не найден ID рабочего пространства, задайте переопределение ID рабочего пространства в настройках",
           "opencodeNoWorkspaceIdShort": "Не найден ID рабочего пространства",
           "workspacesFetchFailed": "Не удалось получить рабочие пространства ({{status}})",
           "usagePageFetchFailed": "Не удалось получить страницу использования ({{status}})",
@@ -7435,7 +7435,7 @@
           "couldNotParseUsageAnyWorkspace": "Не удалось разобрать данные об использовании ни в одном из доступных рабочих пространств",
           "minimaxCookieNotConfigured": "Cookie сессии MiniMax не настроен",
           "minimaxSessionExpired": "Сессия MiniMax истекла. Замените cookie MiniMax в настройках.",
-          "minimaxAuthCookieMissing": "Не найден cookie авторизации MiniMax — вставьте заголовок Cookie с _token",
+          "minimaxAuthCookieMissing": "Не найден cookie авторизации MiniMax, вставьте заголовок Cookie с _token",
           "minimaxModelUsageMissing": "Данные об использовании MiniMax для настроенной модели не найдены",
           "minimaxCookieDecryptFailed": "Не удалось расшифровать cookie сессии MiniMax",
           "kimiNotSignedIn": "Вход в Kimi Code не выполнен",
@@ -7443,15 +7443,15 @@
           "kimiCredentialsMissingToken": "В файле учётных данных Kimi нет токена доступа",
           "kimiQuotaWindowsMissing": "В ответе об использовании Kimi нет окон квот",
           "wslKimiHomeUnavailable": "Домашняя папка Kimi в WSL недоступна для {{distro}}",
-          "kimiSessionExpiredLocal": "Сессия Kimi истекла — выполните kimi на компьютере, где работает Ceruden, затем повторите запрос данных об использовании.",
-          "kimiSessionExpiredWsl": "Сессия Kimi истекла — выполните kimi в WSL ({{distro}}), затем повторите запрос данных об использовании.",
-          "kimiSessionExpiredWslDefault": "Сессия Kimi истекла — выполните kimi в дистрибутиве WSL по умолчанию, затем повторите запрос данных об использовании.",
+          "kimiSessionExpiredLocal": "Сессия Kimi истекла: выполните kimi на компьютере, где работает Ceruden, затем повторите запрос данных об использовании.",
+          "kimiSessionExpiredWsl": "Сессия Kimi истекла: выполните kimi в WSL ({{distro}}), затем повторите запрос данных об использовании.",
+          "kimiSessionExpiredWslDefault": "Сессия Kimi истекла: выполните kimi в дистрибутиве WSL по умолчанию, затем повторите запрос данных об использовании.",
           "kimiUsageUnauthorizedHttp": "Запрос использования Kimi не авторизован (HTTP {{status}})",
           "kimiUsageFailedHttp": "Запрос использования Kimi не выполнен (HTTP {{status}})",
-          "grokNotSignedIn": "Вход в Grok не выполнен — выполните grok login",
+          "grokNotSignedIn": "Вход в Grok не выполнен, выполните grok login",
           "grokAuthInvalid": "Файл авторизации Grok повреждён",
           "grokAuthUnreadable": "Не удалось прочитать файл авторизации Grok",
-          "grokSignInExpired": "Сеанс входа в Grok истёк — выполните grok на компьютере, где запущена Ceruden, и при запросе войдите. Сообщение в чате не требуется.",
+          "grokSignInExpired": "Сеанс входа в Grok истёк, выполните grok на компьютере, где запущена Ceruden, и при запросе войдите. Сообщение в чате не требуется.",
           "grokBillingConfigMissing": "В ответе о расчётах Grok нет конфигурации",
           "grokBillingUsageMissing": "В ответе о расчётах Grok нет данных об использовании кредитов",
           "grokUsageUnauthorizedHttp": "Запрос использования Grok не авторизован (HTTP {{status}})",
@@ -7475,7 +7475,7 @@
           "noCredentials": "Нет учётных данных",
           "fetchAborted": "Получение лимитов прервано",
           "failedToLoadUsage": "Не удалось загрузить данные об использовании",
-          "ptyUsageTimeout": "Тайм-аут PTY — панель /usage не отобразилась",
+          "ptyUsageTimeout": "Тайм-аут PTY: панель /usage не отобразилась",
           "cliExitedBeforeUsage": "CLI завершился до отображения /usage",
           "cliExitedBeforeStatus": "CLI завершился до того, как стал доступен статус",
           "quotaFetchFailed": "Не удалось получить квоту ({{status}})",
@@ -7493,7 +7493,7 @@
           "rpcFailed": "Сбой RPC",
           "signInWithChatgpt": "Войти через ChatGPT",
           "codexCliNotFound": "Codex CLI не найден",
-          "codexCliCannotRun": "Codex CLI найден, но не удалось запустить — возможно, Node.js нет в PATH",
+          "codexCliCannotRun": "Codex CLI найден, но не удалось запустить, возможно, Node.js нет в PATH",
           "rpcProcessExited": "Процесс RPC неожиданно завершился",
           "ptyTimeout": "Тайм-аут PTY",
           "failedToParseCliOutput": "Не удалось разобрать вывод CLI",
@@ -7502,12 +7502,12 @@
           "codexResetFailedHttp": "Сброс Codex не выполнен: HTTP {{status}}",
           "codexResetUnknownOutcome": "Неизвестный результат сброса Codex",
           "codexResetIdempotencyRequired": "Требуется ключ идемпотентности для сброса Codex",
-          "noSubscriptionApiKeyBilling": "Нет подписки — оплата по ключу API",
+          "noSubscriptionApiKeyBilling": "Нет подписки: оплата по ключу API",
           "claudeWaitingCredentialRotate": "Обновление данных об использовании Claude ждёт, пока запущенный терминал Claude обновит свои учётные данные.",
           "unknown": "Неизвестная ошибка",
           "codexTemporarilyRateLimited": "Использование Codex временно ограничено лимитом запросов.",
-          "copilotNoLocalSignIn": "На этом компьютере не найден вход в GitHub Copilot CLI — выполните `copilot login` в терминале.",
-          "copilotNoWslSignIn": "В WSL ({{distro}}) не найден вход в GitHub Copilot CLI — выполните там `copilot login`.",
+          "copilotNoLocalSignIn": "На этом компьютере не найден вход в GitHub Copilot CLI, выполните `copilot login` в терминале.",
+          "copilotNoWslSignIn": "В WSL ({{distro}}) не найден вход в GitHub Copilot CLI, выполните там `copilot login`.",
           "copilotUnexpectedUsageResponse": "Неожиданный ответ от API использования GitHub Copilot.",
           "copilotCreditsNotReadYet": "Вход в Copilot CLI найден, но пока не удалось прочитать ИИ-кредиты. Выполните команду Copilot CLI или войдите в тот же аккаунт через `gh auth login`.",
           "grokRefreshCancelled": "Обновление данных об использовании Grok было отменено.",
@@ -7758,7 +7758,7 @@
       "removingDefault": "При удалении {{name}} режим «Ответы» меняется на «Только при упоминании».",
       "loadEarlierMessages": "Загрузить более ранние сообщения",
       "memberRemoved": "Участник удалён",
-      "composerPlaceholder": "Напишите группе, @ — упомянуть бота",
+      "composerPlaceholder": "Напишите группе, @: упомянуть бота",
       "repliesValue": "Ответы: {{value0}}",
       "whoAnswers": "Кто отвечает на ваши сообщения",
       "peerAsked": "{{from}} спросил(а) {{to}}",
@@ -7785,7 +7785,7 @@
       "remoteSending": "Отправка вопроса на {{computer}}…",
       "remoteAsked": "Вопрос задан на {{computer}}",
       "remoteMayAnswer": "Ответ ещё может прийти с {{computer}}.",
-      "remoteShortened": "Сокращено. Полный ответ — на {{computer}}.",
+      "remoteShortened": "Сокращено. Полный ответ: на {{computer}}.",
       "needsLocalBot": "В этой группе должен быть хотя бы один бот на этом компьютере.",
       "workingCount": "Работает: {{count}}",
       "moreCount": "Ещё {{count}}",
@@ -7966,7 +7966,7 @@
       "unreviewed-work": {
         "name": "Непроверенная работа агентов",
         "line": "Ежедневный список завершённой работы агентов, которую ещё никто не смотрел.",
-        "firstChat": "Перечисляет рабочие пространства, где агент закончил работу с изменениями, которые вы не проверили и не оформили в пул-реквест. Ceruden и так сообщает, когда агент ждёт вас; здесь — то, что уже готово.",
+        "firstChat": "Перечисляет рабочие пространства, где агент закончил работу с изменениями, которые вы не проверили и не оформили в пул-реквест. Ceruden и так сообщает, когда агент ждёт вас; здесь, то, что уже готово.",
         "watches": "Ваши рабочие пространства Ceruden",
         "does": "Перечисляет рабочие пространства, где агент закончил работу с изменениями, которые никто не проверил и для которых не открыт пул-реквест.",
         "reports": "Здесь, по будням в 9:00",
@@ -8003,7 +8003,7 @@
         "does": "Отличает нестабильные проверки от настоящих сбоев, объясняет каждый сбой и ведёт список нестабильных проверок.",
         "reports": "Здесь, по понедельникам в 9:00 и при сбое проверки",
         "needsSetup": "GitHub пока не умеет фильтровать сбои по ветке, поэтому bot смотрит все сбои в репозитории и пропускает неважные. Каждый стоит одного хода.",
-        "example1": "#4130 typecheck: экспорт переименован, два места вызова пропущены. Исправление — один коммит.",
+        "example1": "#4130 typecheck: экспорт переименован, два места вызова пропущены. Исправление: один коммит.",
         "example2": "Самый нестабильный на этой неделе: тест terminal-resize, 4 из 30 запусков.",
         "schedules": {
           "flaky-list": {
@@ -8208,7 +8208,7 @@
       },
       "email-digest": {
         "name": "Сводка почты",
-        "line": "Дважды в день — письма, на которые вам нужно ответить.",
+        "line": "Дважды в день: письма, на которые вам нужно ответить.",
         "firstChat": "Читает сегодняшние входящие и перечисляет письма, на которые нужен ваш ответ, сначала новые. Никогда не отправляет письма.",
         "watches": "Ваши входящие",
         "does": "Перечисляет письма, на которые нужен ваш ответ, сначала новые. Никогда не отправляет письма.",
@@ -8228,7 +8228,7 @@
       },
       "meeting-prep": {
         "name": "Подготовка к встречам",
-        "line": "Перед каждой встречей — задачи, пул-реквесты и документы, которых она касается.",
+        "line": "Перед каждой встречей: задачи, пул-реквесты и документы, которых она касается.",
         "firstChat": "Смотрит сегодняшний календарь и пишет короткую памятку к каждой встрече.",
         "watches": "Ваш календарь",
         "does": "Перед каждой встречей перечисляет задачи, пул-реквесты и документы, которых она касается.",
@@ -8763,16 +8763,16 @@
       "projectsDone": "Ваши проекты просмотрены",
       "projectsNone": "В Ceruden пока нет проектов",
       "projectsOne": "Найден 1 проект: {{names}}",
-      "projectsMany": "Найдено проектов: {{count}} — {{names}}",
+      "projectsMany": "Найдено проектов: {{count}}, {{names}}",
       "githubReading": "GitHub: читаю ваши открытые PR…",
       "githubDone": "GitHub: ваша работа просмотрена",
       "githubOne": "GitHub: 1 ваш открытый PR",
-      "githubMany": "GitHub: ваших открытых PR — {{count}}",
+      "githubMany": "GitHub: ваших открытых PR, {{count}}",
       "linearReading": "Linear: читаю ваши открытые задачи…",
       "linearDone": "Linear: ваши задачи просмотрены",
-      "linearMore": "Linear: открытых задач, назначенных вам, — {{count}}+",
+      "linearMore": "Linear: открытых задач, назначенных вам,, {{count}}+",
       "linearOne": "Linear: 1 открытая задача, назначенная вам",
-      "linearMany": "Linear: открытых задач, назначенных вам, — {{count}}",
+      "linearMany": "Linear: открытых задач, назначенных вам,, {{count}}",
       "workspacesReading": "Рабочие пространства: смотрю, чем заняты ваши агенты…",
       "workspacesDone": "Ваши рабочие пространства просмотрены",
       "workspacesNone": "Нет рабочих пространств с открытым агентом",
@@ -8782,7 +8782,7 @@
       "toolsDone": "Ваши MCP-серверы просмотрены",
       "toolsNone": "MCP-серверов пока нет",
       "toolsOne": "1 MCP-сервер: {{names}}",
-      "toolsMany": "MCP-серверов: {{count}} — {{names}}",
+      "toolsMany": "MCP-серверов: {{count}}, {{names}}",
       "startAgent": "Запустить {{agent}}"
     },
     "accessRequest": {
@@ -9653,7 +9653,7 @@
       "reachGoogleDrive": "Пользоваться файлами на вашем Диске",
       "reachGoogleDocs": "Читать и редактировать ваши Документы",
       "reachGoogleSheets": "Читать и редактировать ваши Таблицы",
-      "reachGoogleUnknown": "Ваша учётная запись Google — в тех пределах, что вы разрешили при входе",
+      "reachGoogleUnknown": "Ваша учётная запись Google, в тех пределах, что вы разрешили при входе",
       "trust": "Добавляйте только тех, кого спокойно пустили бы за свою клавиатуру.",
       "adviceHeading": "Прежде чем делиться",
       "fixOnlyMe": "Оставить {{name}} только себе",
@@ -9726,7 +9726,7 @@
         "step2": "Выберите рабочее пространство для вашего бота.",
         "step3": "Скопируйте Refresh Token и вставьте его ниже.",
         "label": "Токен обновления конфигурации",
-        "accessPasted": "Это Access Token. Скопируйте Refresh Token — тот, что рядом с ним.",
+        "accessPasted": "Это Access Token. Скопируйте Refresh Token: тот, что рядом с ним.",
         "kept": "Ceruden Cloud хранит этот токен в зашифрованном виде, чтобы ваши новые боты в этом рабочем пространстве могли использовать его повторно.",
         "step2Title": "Выберите рабочее пространство",
         "step3Title": "Вставьте Refresh Token"
@@ -10147,7 +10147,7 @@
       "incidentTimeline": "Хронология инцидента",
       "workspaceHygiene": "Порядок в рабочих пространствах",
       "lines": {
-        "pr-review-checklist": "Прочитать diff на предмет изменений поведения, недостающих тестов и рискованных правок; к каждому замечанию — ссылка на место.",
+        "pr-review-checklist": "Прочитать diff на предмет изменений поведения, недостающих тестов и рискованных правок; к каждому замечанию, ссылка на место.",
         "bug-reproduction": "Записать точные шаги, при которых проявляется ошибка, прежде чем искать её причину.",
         "ci-failure-triage": "Отличить нестабильную проверку от настоящего сбоя или сломанной инфраструктуры и найти коммит, с которого всё началось.",
         "release-readiness": "Что блокирует релиз и как это перечислить: проверки, ревью, открытые блокеры.",
@@ -10578,7 +10578,7 @@
     "googleClientFileTooLarge": "Этот файл слишком велик для файла клиента Google. {{steps}}",
     "googleClientFileNotJson": "Это не файл клиента Google (файл не в формате JSON). {{steps}}",
     "googleClientFileNotClient": "Это не файл клиента Google. {{steps}}",
-    "googleClientFileServiceAccount": "Это ключ сервисного аккаунта — с ним нельзя войти как пользователь. Выберите клиент для приложения для ПК. {{steps}}",
+    "googleClientFileServiceAccount": "Это ключ сервисного аккаунта, с ним нельзя войти как пользователь. Выберите клиент для приложения для ПК. {{steps}}",
     "googleClientFileSavedSignIn": "Это сохранённый вход Google, а не файл клиента. Не передавайте его другим; Ceruden выполнит вход самостоятельно. {{steps}}",
     "googleClientFileWebClient": "Это клиент веб-приложения. Выберите клиент для приложения для ПК. {{steps}}",
     "googleClientFileNotOAuth": "Это не файл клиента Google OAuth. {{steps}}",

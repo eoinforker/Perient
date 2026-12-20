@@ -73,7 +73,7 @@ export function BrowserGuestGrabBanner({
         : grab.state === 'confirming'
           ? t(
               'auto.components.browser.pane.BrowserPane.e852e20cea',
-              'Copied — press S to screenshot, or select another element'
+              'Copied: press S to screenshot, or select another element'
             )
           : t(
               'auto.components.browser.pane.BrowserPane.168350ae6a',

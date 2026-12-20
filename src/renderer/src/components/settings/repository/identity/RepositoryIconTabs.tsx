@@ -80,7 +80,7 @@ export function RepositoryIconTabs({
         <p className="text-xs text-muted-foreground">
           {t(
             'auto.components.settings.RepositoryIconPicker.7da623abcc',
-            "Used by default — GitHub always provides one, even when the owner hasn't set a custom image."
+            "Used by default: GitHub always provides one, even when the owner hasn't set a custom image."
           )}
         </p>
         <Button

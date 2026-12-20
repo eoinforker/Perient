@@ -630,7 +630,7 @@
     },
     "sendError": {
       "dismiss": "關閉",
-      "deliveryUnconfirmed": "無法確認是否已送達 — 重試前請先檢查聊天內容",
+      "deliveryUnconfirmed": "無法確認是否已送達, 重試前請先檢查聊天內容",
       "deliveryUnconfirmedRestored": "尚未確認送出，已還原至輸入框。",
       "notSentDisconnected": "訊息未傳送（已中斷連線）",
       "skillFileLimit": "訊息未傳送。最多只能選取 {{max}} 個技能檔案，請調整後重試。"
@@ -681,21 +681,21 @@
       "resumeSending": "繼續傳送排隊的訊息",
       "sendAll": "全部傳送",
       "alreadySent": "此訊息已傳送。",
-      "alreadySentInComposer": "訊息已傳送 — 你的文字仍保留在輸入框中。",
+      "alreadySentInComposer": "訊息已傳送, 你的文字仍保留在輸入框中。",
       "cannotEdit": "此訊息無法編輯。",
       "editInChatBox": "你編輯的內容已放入聊天輸入框。",
       "queueChangedMove": "佇列已變更。請再試一次移動訊息。",
       "reconnectToEdit": "請重新連線後再編輯。",
-      "sendFailedWaitForAgent": "無法傳送 — 請在代理程式完成後點一下「傳送」重試",
+      "sendFailedWaitForAgent": "無法傳送, 請在代理程式完成後點一下「傳送」重試",
       "stoppedBeforeSent": "在傳送前已停止",
       "couldNotSend": "無法傳送",
       "couldNotSendRetryAfterTurn": "無法傳送 · 本回合結束後可重試"
     },
     "offlineQueue": {
-      "failed": "無法傳送 — 點按「傳送」重試",
+      "failed": "無法傳送, 點按「傳送」重試",
       "waitingFor": "{{host}} 恢復連線後傳送",
       "waiting": "電腦恢復連線後傳送",
-      "behind": "等待中 — 前面的訊息需要處理",
+      "behind": "等待中, 前面的訊息需要處理",
       "closed": "Ceruden 關閉前未傳送"
     },
     "receipt": {
@@ -764,7 +764,7 @@
       "xhighShort": "極高"
     },
     "sessionOptionPickers": {
-      "dispatchUnconfirmed": "已傳送給代理程式 — 尚未確認",
+      "dispatchUnconfirmed": "已傳送給代理程式, 尚未確認",
       "modelFullAccessLabel": "模型，{{value}}，完整存取權",
       "modelLabel": "模型，{{value}}",
       "permissions": "權限",
@@ -1576,16 +1576,16 @@
     "promptSend": {
       "answerInTerminalView": "請在終端機檢視中回答此問題",
       "answerNotSent": "回答未傳送",
-      "answerNotSentCheckChat": "回答未傳送 — 重試前請先檢查聊天內容",
+      "answerNotSentCheckChat": "回答未傳送, 重試前請先檢查聊天內容",
       "answerNotSentDisconnected": "回答未傳送（已中斷連線）",
-      "answerPartlySent": "回答僅部分傳送 — 重試前請先檢查聊天內容",
-      "answerUnconfirmed": "無法確認回答是否送達 — 重試前請先檢查聊天內容",
+      "answerPartlySent": "回答僅部分傳送, 重試前請先檢查聊天內容",
+      "answerUnconfirmed": "無法確認回答是否送達, 重試前請先檢查聊天內容",
       "cancelNotSent": "取消要求未傳送",
       "cancelNotSentDisconnected": "取消要求未傳送（已中斷連線）",
-      "cancelUnconfirmed": "無法確認取消要求是否送達 — 重試前請先檢查聊天內容",
+      "cancelUnconfirmed": "無法確認取消要求是否送達, 重試前請先檢查聊天內容",
       "responseNotSent": "回應未傳送",
       "responseNotSentDisconnected": "回應未傳送（已中斷連線）",
-      "responseUnconfirmed": "無法確認回應是否送達 — 重試前請先檢查聊天內容"
+      "responseUnconfirmed": "無法確認回應是否送達, 重試前請先檢查聊天內容"
     },
     "listHeader": {
       "earlierUnavailable": "無法載入較早的訊息。",
@@ -2488,7 +2488,7 @@
       "hostFallback": "主機",
       "hostOffline": "{{host}} 已離線",
       "hostOfflineDetail": "確認電腦已喚醒、Ceruden 正在執行，且你已登入",
-      "labelWithHint": "{{label}} — {{hint}}",
+      "labelWithHint": "{{label}}, {{hint}}",
       "pairingInvalid": "配對已失效，請重新與電腦配對",
       "relayAccessRefreshDetail": "請在與 {{host}} 相同的網路上連線一次以更新 Relay 存取權，或重新配對",
       "rePairDetail": "重新與電腦配對",
@@ -4794,7 +4794,7 @@
     },
     "presentation": {
       "loadingTabs": "正在載入分頁",
-      "tapToRetry": "{{status}} — 點一下以重試"
+      "tapToRetry": "{{status}}, 點一下以重試"
     },
     "documentReaders": {
       "markdownFailed": "無法載入 Markdown",

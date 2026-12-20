@@ -154,7 +154,7 @@ export function useBranchStartPointActions(input: BranchStartPointActionsInput) 
       // Replace notes only while empty or still auto-filled; preserve user instructions.
       const identity = resolveGitHubWorkItemIdentity(item)
       if (identity.type === 'pr') {
-        const suggestedNote = `PR #${identity.number} — ${item.title}`
+        const suggestedNote = `PR #${identity.number} · ${item.title}`
         const currentNote = noteRef.current
         if (!currentNote.trim() || currentNote === lastAutoNoteRef.current) {
           setNote(suggestedNote)
@@ -200,7 +200,7 @@ export function useBranchStartPointActions(input: BranchStartPointActionsInput) 
         applyLinkedGitLabWorkItem(item)
       }
       if (item.type === 'mr') {
-        const suggestedNote = `MR !${item.number} — ${item.title}`
+        const suggestedNote = `MR !${item.number} · ${item.title}`
         const currentNote = noteRef.current
         if (!currentNote.trim() || currentNote === lastAutoNoteRef.current) {
           setNote(suggestedNote)

@@ -75,7 +75,7 @@ function ProjectViewTab({
           ? view.name
           : t(
               'auto.components.github.project.ProjectViewWrapper.2edf5e7e77',
-              "{{value0}} — Ceruden doesn't support {{value1}} project views yet. File a feature request at {{value2}}.",
+              "{{value0}}, Ceruden doesn't support {{value1}} project views yet. File a feature request at {{value2}}.",
               { value0: view.name, value1: layoutLabel, value2: PERIENT_FEATURE_REQUEST_URL }
             )
       }

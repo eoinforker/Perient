@@ -117,9 +117,9 @@
       }
     },
     "terminal": {
-      "optionLayoutAlt": "ABC 또는 U.S. — Option 키가 Alt/Esc 시퀀스를 전송합니다",
+      "optionLayoutAlt": "ABC 또는 U.S., Option 키가 Alt/Esc 시퀀스를 전송합니다",
       "optionLayoutCompose": "이 배열에서는 Option 키로 @, €, [, ] 같은 문자를 입력합니다",
-      "optionLayoutUnknown": "알 수 없는 배열 — Option 키로 문자를 입력합니다(안전한 기본값)",
+      "optionLayoutUnknown": "알 수 없는 배열, Option 키로 문자를 입력합니다(안전한 기본값)",
       "optionShortcutHint": "단축키에는 둘 다, 기호에는 끄기, 두 역할을 나누려면 왼쪽 또는 오른쪽을 선택하세요.",
       "windows": {
         "administratorDialogScope": "이 변경은 앱 전체의 권한에 적용됩니다. SSH와 WSL은 각자의 권한을 유지합니다.",
@@ -2299,7 +2299,7 @@
           "downloadDesc": "이 기기용 네이티브 Bun AOT 도우미 바이너리를 가져오는 중입니다. 언제든지 취소하고 표준 런타임을 계속 사용할 수 있습니다."
         },
         "verifying": "체크섬 확인 중…",
-        "stalled": "다운로드가 멈췄습니다 — {{seconds}}초 동안 수신된 데이터가 없습니다.",
+        "stalled": "다운로드가 멈췄습니다, {{seconds}}초 동안 수신된 데이터가 없습니다.",
         "failed": "다운로드에 실패했습니다.",
         "downloading": "다운로드 중…",
         "stalledHint": "다운로드가 더 이상 진행되지 않습니다. 다시 시도하거나 지금 취소하고 표준 런타임을 계속 사용할 수 있습니다.",
@@ -2405,7 +2405,7 @@
     "moveWorkspaceToNewWindow": "워크스페이스를 새 창으로 이동",
     "moveTabToNewWindow": "탭을 새 창으로 이동",
     "moveBackToMainWindow": "기본 창으로 되돌리기",
-    "windowTitleFormat": "{{title}} — Ceruden"
+    "windowTitleFormat": "{{title}} - Ceruden"
   },
   "tray": {
     "openCeruden": "Ceruden 열기",
@@ -2442,7 +2442,7 @@
       "noHosts": "일치하는 호스트가 없습니다",
       "noProjects": "일치하는 프로젝트가 없습니다",
       "selectAllMatching": "일치하는 항목 모두 선택 ({{value0}})",
-      "selectedCollapsed": "{{value0}}개 선택됨 — 칩 또는 지우기로 제거",
+      "selectedCollapsed": "{{value0}}개 선택됨, 칩 또는 지우기로 제거",
       "clearHosts": "호스트 지우기",
       "clearProjects": "프로젝트 지우기",
       "back": "뒤로",
@@ -3581,13 +3581,13 @@
           "minimaxUnknownUsageError": "알 수 없는 MiniMax 사용량 오류",
           "minimaxUsageFetchFailed": "MiniMax 사용량을 가져오지 못했습니다 ({{status}})",
           "noCredentials": "자격 증명 없음",
-          "noSubscriptionApiKeyBilling": "구독 플랜 없음 — API 키 과금",
+          "noSubscriptionApiKeyBilling": "구독 플랜 없음, API 키 과금",
           "opencodeInvalidWorkspaceId": "워크스페이스 ID 형식이 올바르지 않습니다",
           "opencodeNoAuthCookie": "인증 쿠키를 찾을 수 없습니다. opencode.ai DevTools에서 Cookie 헤더 전체를 붙여 넣으세요",
           "opencodeNoWorkspaceId": "워크스페이스 ID를 찾을 수 없습니다. 설정에서 워크스페이스 ID를 직접 지정하세요",
           "opencodeNoWorkspaceIdShort": "워크스페이스 ID를 찾을 수 없습니다",
           "ptyTimeout": "PTY 시간 초과",
-          "ptyUsageTimeout": "PTY 시간 초과 — /usage 패널이 표시되지 않았습니다",
+          "ptyUsageTimeout": "PTY 시간 초과: /usage 패널이 표시되지 않았습니다",
           "quotaFetchFailed": "할당량을 가져오지 못했습니다 ({{status}})",
           "rpcFailed": "RPC 실패",
           "rpcProcessExited": "RPC 프로세스가 예기치 않게 종료되었습니다",
@@ -3603,8 +3603,8 @@
           "wslCodexHomeUnavailable": "{{distro}}의 WSL Codex 홈을 사용할 수 없습니다",
           "wslKimiHomeUnavailable": "{{distro}}의 WSL Kimi 홈을 사용할 수 없습니다",
           "codexTemporarilyRateLimited": "Codex 사용량 조회가 일시적으로 속도 제한되었습니다.",
-          "copilotNoLocalSignIn": "이 컴퓨터에서 GitHub Copilot CLI 로그인 정보를 찾을 수 없습니다 — 터미널에서 `copilot login`을 실행하세요.",
-          "copilotNoWslSignIn": "WSL({{distro}})에서 GitHub Copilot CLI 로그인 정보를 찾을 수 없습니다 — 해당 환경에서 `copilot login`을 실행하세요.",
+          "copilotNoLocalSignIn": "이 컴퓨터에서 GitHub Copilot CLI 로그인 정보를 찾을 수 없습니다, 터미널에서 `copilot login`을 실행하세요.",
+          "copilotNoWslSignIn": "WSL({{distro}})에서 GitHub Copilot CLI 로그인 정보를 찾을 수 없습니다, 해당 환경에서 `copilot login`을 실행하세요.",
           "copilotUnexpectedUsageResponse": "GitHub Copilot 사용량 API에서 예기치 않은 응답을 받았습니다.",
           "copilotCreditsNotReadYet": "Copilot CLI 로그인 정보를 찾았지만 아직 AI 크레딧을 읽을 수 없습니다. Copilot CLI 명령을 실행하거나 `gh auth login`으로 같은 계정에 로그인하세요.",
           "grokRefreshCancelled": "Grok 사용량 새로고침이 취소되었습니다.",
@@ -5170,7 +5170,7 @@
             "23b87ba9f7": "GitHub에서 열기",
             "4d2a77a119": "기능 요청 제출",
             "55de4fb57a": "{{value0}}. {{value1}} {{value2}}에 기능 요청을 제출하세요.",
-            "2edf5e7e77": "{{value0}} — Ceruden는 아직 {{value1}} 프로젝트 보기를 지원하지 않습니다. {{value2}}에 기능 요청을 제출하세요.",
+            "2edf5e7e77": "{{value0}}, Ceruden는 아직 {{value1}} 프로젝트 보기를 지원하지 않습니다. {{value2}}에 기능 요청을 제출하세요.",
             "7245c3d7ac": "검색 지우기",
             "c5bc7ec007": "보기 필터: {{value0}}",
             "840c268665": "저장소 추가",
@@ -5240,7 +5240,7 @@
             "e077c79083": "날짜 없음"
           },
           "ProjectRoadmapBar": {
-            "cd68ccc17a": "{{value0}} — {{value1}}",
+            "cd68ccc17a": "{{value0}}, {{value1}}",
             "7d1220d979": "제한된 항목"
           },
           "ProjectPickerPanels": {
@@ -5595,7 +5595,7 @@
               "e4e5fed3b3": "Enter 추가 전환",
               "c936c2d6d2": "텍스트만 삽입하지 않고 즉시 제출합니다.",
               "5fa607d807": "Enter 추가",
-              "767e4be3e3": "Enter 추가 — 즉시 실행"
+              "767e4be3e3": "Enter 추가: 즉시 실행"
             },
             "TerminalQuickCommandDialog": {
               "925b8e0f6e": "고급",
@@ -5739,7 +5739,7 @@
             "missing": {
               "tui": {
                 "title": "이 ZCode 빌드에는 터미널 UI가 없습니다",
-                "description": "Ceruden 훅은 올바르게 설치되었습니다 — PATH에 있는 zcode는 세션을 열 수 없을 뿐입니다. ZCode 데스크톱 앱은 터미널 UI 없이 에이전트 런타임을 번들로 제공합니다. TUI가 포함된 zcode를 설치한 다음 Ceruden 외부에서 zcode를 실행하여 확인하세요."
+                "description": "Ceruden 훅은 올바르게 설치되었습니다, PATH에 있는 zcode는 세션을 열 수 없을 뿐입니다. ZCode 데스크톱 앱은 터미널 UI 없이 에이전트 런타임을 번들로 제공합니다. TUI가 포함된 zcode를 설치한 다음 Ceruden 외부에서 zcode를 실행하여 확인하세요."
               }
             }
           },
@@ -5864,7 +5864,7 @@
             "connectFailed": "SSH 연결 실패",
             "title": "SSH 연결 필요",
             "removedTitle": "SSH 호스트가 제거됨",
-            "removedBody": "이 워크스페이스의 SSH 호스트가 제거되어 더 이상 연결할 수 없습니다. 워크스페이스를 제거하여 정리하세요 — 원격 파일은 그대로 남아 있습니다.",
+            "removedBody": "이 워크스페이스의 SSH 호스트가 제거되어 더 이상 연결할 수 없습니다. 워크스페이스를 제거하여 정리하세요, 원격 파일은 그대로 남아 있습니다.",
             "removeWorkspaceButton": "워크스페이스 제거"
           },
           "TerminalRemoteRuntimeReconnectBanner": {
@@ -5949,7 +5949,7 @@
             "liveCapDetail": "이 호스트에서 이미 충분한 에이전트가 실행 중입니다. 세션이 저장되었습니다.",
             "pressureDetail": "호스트에 부하가 심합니다. 세션이 저장되었습니다.",
             "deadlineDetail": "호스트가 다른 터미널을 복원하느라 바빴습니다. 세션이 저장되었습니다.",
-            "title": "절전 중 — 클릭하여 재개",
+            "title": "절전 중, 클릭하여 재개",
             "resume": "재개",
             "resumeAutomaticRestores": "자동 복원 재개"
           },
@@ -6285,10 +6285,10 @@
             "2b84c4d11f": "워크스페이스 {{value0}}개 · 외부 {{value1}}개",
             "portsAria_one": "포트, 워크스페이스 포트 {{count}}개",
             "portsAria_other": "포트, 워크스페이스 포트 {{count}}개",
-            "portsTooltipWithExternal_one": "포트 — 워크스페이스 포트 {{count}}개 · 외부 {{externalCount}}개",
-            "portsTooltipWithExternal_other": "포트 — 워크스페이스 포트 {{count}}개 · 외부 {{externalCount}}개",
-            "portsTooltip_one": "포트 — 워크스페이스 포트 {{count}}개",
-            "portsTooltip_other": "포트 — 워크스페이스 포트 {{count}}개"
+            "portsTooltipWithExternal_one": "포트, 워크스페이스 포트 {{count}}개 · 외부 {{externalCount}}개",
+            "portsTooltipWithExternal_other": "포트, 워크스페이스 포트 {{count}}개 · 외부 {{externalCount}}개",
+            "portsTooltip_one": "포트, 워크스페이스 포트 {{count}}개",
+            "portsTooltip_other": "포트, 워크스페이스 포트 {{count}}개"
           },
           "ResourceUsageStatusSegment": {
             "946d9f94d0": "취소",
@@ -6663,8 +6663,8 @@
             "remoteOwnerSignInSavedHere": "로그인 정보는 이 컴퓨터에만 저장되어 있습니다.",
             "claudeNoUsageFromHost": "{{server}}에서 사용량 없음",
             "claudeUnknownOnHost": "{{server}}에서 Claude 사용량을 가져올 수 없습니다. 그곳에서 로그인하지 않았거나 API 키 결제를 사용 중일 수 있습니다.",
-            "remoteOwnerUnreachable": "사용량 확인 불가 — {{server}}에 연결할 수 없습니다",
-            "remoteOwnerNoUsage": "사용량 확인 불가 — {{server}}에서 사용량을 제공하지 않습니다. 해당 호스트의 Ceruden를 업데이트하세요.",
+            "remoteOwnerUnreachable": "사용량 확인 불가, {{server}}에 연결할 수 없습니다",
+            "remoteOwnerNoUsage": "사용량 확인 불가, {{server}}에서 사용량을 제공하지 않습니다. 해당 호스트의 Ceruden를 업데이트하세요.",
             "justNow": "방금",
             "minutesAgo": "{{minutes}}분 전",
             "hoursAgo": "{{hours}}시간 전",
@@ -6760,7 +6760,7 @@
             "runningLabel": "스킬 업데이트 중",
             "runningOne": "{{value0}} 업데이트 중…",
             "successLabel": "스킬 업데이트됨",
-            "attentionTooltip": "일부 스킬 업데이트를 건너뛰었습니다 — 클릭하여 세부 정보 보기",
+            "attentionTooltip": "일부 스킬 업데이트를 건너뛰었습니다, 클릭하여 세부 정보 보기",
             "runningSkills_one": "스킬 {{count}}개 업데이트 중…",
             "runningSkills_other": "스킬 {{count}}개 업데이트 중…"
           },
@@ -7316,7 +7316,7 @@
         },
         "sourceStatus": {
           "missing": "폴더를 찾을 수 없음",
-          "remoteRepo": "원격 저장소 — 검색 안 됨",
+          "remoteRepo": "원격 저장소, 검색 안 됨",
           "unavailable": "검색 안 됨"
         },
         "sources": {
@@ -7499,7 +7499,7 @@
           "a4dfd33095": "하나의 워크스페이스",
           "c779621aa0": "글로벌 스킬",
           "63cc9e31fe": "목적지",
-          "0785d0a503": "— 업데이트 필요",
+          "0785d0a503": "- 업데이트 필요",
           "8562dd1e6e": "이 컴퓨터",
           "b8a0b706ad": "머신"
         },
@@ -7558,7 +7558,7 @@
           "manageLinks": "링크 관리",
           "noExecutableContent": "스크립트나 실행 파일 없음",
           "newVersionDescriptionPlain": "기존 링크에 새 버전을 추가합니다.",
-          "accessSummaryPlain": "공개 목록에 표시되지 않는 링크 — 링크가 있는 사람은 누구나 설치할 수 있습니다.",
+          "accessSummaryPlain": "공개 목록에 표시되지 않는 링크, 링크가 있는 사람은 누구나 설치할 수 있습니다.",
           "script_one": "스크립트 {{count}}개",
           "script_other": "스크립트 {{count}}개",
           "executable_one": "실행 파일 {{count}}개",
@@ -7660,17 +7660,17 @@
         },
         "SkillDelete": {
           "dismissResults": "닫기",
-          "reasonBundled": "Ceruden에 기본 포함됨 — 삭제해도 복원됩니다",
-          "reasonPlugin": "플러그인으로 설치 — 대신 플러그인을 제거하세요",
+          "reasonBundled": "Ceruden에 기본 포함됨: 삭제해도 복원됩니다",
+          "reasonPlugin": "플러그인으로 설치, 대신 플러그인을 제거하세요",
           "reasonUnowned": "이 스킬은 Ceruden의 스킬 폴더 외부에 있습니다. 저장된 위치에서 삭제하세요.",
           "reasonMissing": "이 스킬은 더 이상 디스크에 없습니다.",
           "reasonStale": "목록이 로드된 이후 이 스킬이 변경되었습니다. 새로고침하고 다시 시도하세요.",
           "blockedLine": "{{count}} × {{reason}}",
           "resultLine": "{{count}} × {{label}}",
           "statusSkipped": "건너뜀",
-          "statusBusy": "사용 중 — 다른 스킬 작업이 진행 중입니다.",
-          "statusPartial": "부분적으로 제거됨 — 일부 파일이 여전히 숨겨진 이름으로 디스크에 있습니다.",
-          "statusFailed": "실패 — 변경된 사항 없음",
+          "statusBusy": "사용 중, 다른 스킬 작업이 진행 중입니다.",
+          "statusPartial": "부분적으로 제거됨, 일부 파일이 여전히 숨겨진 이름으로 디스크에 있습니다.",
+          "statusFailed": "실패, 변경된 사항 없음",
           "statusDeleted": "삭제됨",
           "confirmHost": "{{host}}에서 삭제합니다.",
           "confirmPermanent": "이 작업은 취소할 수 없습니다.",
@@ -7995,9 +7995,9 @@
           "newVmRecipe": "새 VM 레시피",
           "vmRecipe": "VM 레시피",
           "thisRepository": "이 저장소",
-          "initializeChangedTitle": "{{repo}}의 초기화 스크립트가 변경되었습니다 — 새 버전을 실행할까요?",
-          "refreshChangedTitle": "{{repo}}의 새로고침 스크립트가 변경되었습니다 — 새 버전을 실행할까요?",
-          "commandsChangedTitle": "{{repo}}의 프로젝트 명령이 변경되었습니다 — 새 버전을 실행할까요?",
+          "initializeChangedTitle": "{{repo}}의 초기화 스크립트가 변경되었습니다, 새 버전을 실행할까요?",
+          "refreshChangedTitle": "{{repo}}의 새로고침 스크립트가 변경되었습니다, 새 버전을 실행할까요?",
+          "commandsChangedTitle": "{{repo}}의 프로젝트 명령이 변경되었습니다, 새 버전을 실행할까요?",
           "initializeRunTitle": "{{repo}}의 초기화 스크립트를 실행할까요?",
           "refreshRunTitle": "{{repo}}의 새로고침 스크립트를 실행할까요?",
           "commandsRunTitle": "{{repo}}의 프로젝트 명령을 실행할까요?",
@@ -9059,7 +9059,7 @@
           "bdb753c78d": "일치하는 워크스페이스가 없습니다",
           "c0cd6bdf6c": "워크스페이스 검색",
           "3b7ea51793": "검색 지우기",
-          "7f1c2e94a5": "검색어가 너무 깁니다 — 보드가 필터링되지 않았습니다",
+          "7f1c2e94a5": "검색어가 너무 깁니다, 보드가 필터링되지 않았습니다",
           "9a4d0f6b21": "너무 김",
           "workspacesMatch_one": "워크스페이스 {{count}}개 중 {{matchCount}}개 일치",
           "workspacesMatch_other": "워크스페이스 {{count}}개 중 {{matchCount}}개 일치"
@@ -9071,7 +9071,7 @@
           "connectedTooltip": "SSH 호스트의 프로젝트",
           "connectedName": "SSH 호스트 {{value0}}의 프로젝트",
           "connectingName": "SSH 호스트 {{value0}}에 연결 중",
-          "authFailedName": "SSH 호스트 {{value0}} 다시 연결 — 인증 실패",
+          "authFailedName": "SSH 호스트 {{value0}} 다시 연결, 인증 실패",
           "retryName": "{{value0}}에 대한 SSH 연결 다시 시도",
           "connectName": "SSH 호스트 {{value0}}에 연결",
           "authFailedTooltip": "{{value0}} · 인증 실패",
@@ -9465,7 +9465,7 @@
           "accountScopeRemoteServerUnnamed": "원격 서버",
           "remoteEmptyClaudeAccounts": "{{value0}}은(는) 기본 Claude 로그인을 사용합니다. 해당 서버에서 계정을 추가하세요.",
           "remoteEmptyCodexAccounts": "{{value0}}은(는) 기본 Codex 로그인을 사용합니다. 해당 서버에서 계정을 추가하세요.",
-          "codexSystemDefaultCustomProvider": "사용자 지정 공급자 — 사용량을 추적하지 않습니다.",
+          "codexSystemDefaultCustomProvider": "사용자 지정 공급자, 사용량을 추적하지 않습니다.",
           "codexSystemDefaultNeedsSignIn": "{{value0}}에 대한 Codex 로그인을 찾을 수 없습니다.",
           "codexConfigSyncMissingSource": "{{value0}} 파일이 없어 Codex가 마지막으로 동기화된 설정을 계속 사용합니다. 동기화를 재개하려면 해당 파일을 복원하세요.",
           "codexConfigSyncBlankSource": "{{value0}}이(가) 비어 있어 Codex가 마지막으로 동기화된 설정을 계속 사용합니다. 동기화 폴더의 다운로드가 끝나는 동안에는 정상입니다.",
@@ -10540,7 +10540,7 @@
           "cc1286e263": "파비콘",
           "03ca1a4e9b": "example.com",
           "381b4844fd": "PNG 업로드",
-          "7da623abcc": "기본적으로 사용됨 — GitHub는 소유자가 사용자 지정 이미지를 설정하지 않은 경우에도 항상 하나를 제공합니다.",
+          "7da623abcc": "기본적으로 사용됨, GitHub는 소유자가 사용자 지정 이미지를 설정하지 않은 경우에도 항상 하나를 제공합니다.",
           "c490787d24": "이모지",
           "b2d7fd2116": "아이콘",
           "2d8bd302fa": "아바타",
@@ -11146,7 +11146,7 @@
           "ce3aadf0b2": "{{value0}} Option 키는 Alt/Esc를 보냅니다. 다른 하나는 특수 문자를 구성합니다.",
           "b62373091a": "두 Option 키 모두 Alt/Esc 시퀀스를 보냅니다.",
           "d8998bb328": "Option은 키보드 레이아웃에 대한 특수 문자를 구성합니다.",
-          "d21c493808": "자동 — 감지됨: {{value0}}.",
+          "d21c493808": "자동, 감지됨: {{value0}}.",
           "2561d3fc1b": "Option 키를 Alt/Esc 단축키 또는 특수 문자 입력에 사용합니다.",
           "96be03b8eb": "PowerShell 7+",
           "d26174e1dd": "Windows PowerShell",
@@ -14022,7 +14022,7 @@
           "source": "소스",
           "sourceLabel": "소스",
           "commit": "고정된 커밋",
-          "localCommit": "로컬 폴더 — 커밋 없음",
+          "localCommit": "로컬 폴더, 커밋 없음",
           "indexCommit": "인덱스 커밋"
         },
         "PluginDevelopmentSection": {
@@ -14645,7 +14645,7 @@
         },
         "CursorAccountsSection": {
           "dashboardLink": "Cursor 대시보드",
-          "expired": "로그인이 만료되었습니다 — Ceruden가 실행 중인 컴퓨터에서 cursor-agent login을 실행한 뒤 사용량 새로고침을 클릭하세요.",
+          "expired": "로그인이 만료되었습니다, Ceruden가 실행 중인 컴퓨터에서 cursor-agent login을 실행한 뒤 사용량 새로고침을 클릭하세요.",
           "loading": "로드 중…",
           "noAllowance": "Cursor에서 이 계정에 사용 한도가 없다고 보고했습니다.",
           "planTotal": "플랜",
@@ -14662,7 +14662,7 @@
             "keychain": "macOS 키체인(cursor-agent)",
             "keyring": "Linux 키링(cursor-agent)"
           },
-          "staleUsage": "마지막으로 확인된 사용량 — 최신 새로고침이 실패했습니다: {{reason}}",
+          "staleUsage": "마지막으로 확인된 사용량, 최신 새로고침이 실패했습니다: {{reason}}",
           "subtitle": "Ceruden는 로컬 Cursor 로그인 정보를 변경하지 않고 플랜 사용량을 읽습니다.",
           "title": "Cursor",
           "usageDescription": "Cursor는 요금 주기에 따라 초기화되는 두 가지 풀과, 소진 후에 발생하는 주문형 지출로 과금합니다.",
@@ -14687,7 +14687,7 @@
             "weekly": "주간",
             "mcp": "MCP 월간"
           },
-          "resetIn": " — {{value0}} 후 초기화",
+          "resetIn": " - {{value0}} 후 초기화",
           "keySaved": "GLM Coding Plan API 키를 저장했습니다.",
           "keySaveFailed": "GLM Coding Plan 자격 증명 업데이트에 실패했습니다.",
           "title": "GLM Coding Plan",
@@ -16794,15 +16794,15 @@
                   "titleCheckOutBranchToForcePush": "커밋을 강제 푸시하기 전에 브랜치를 체크아웃하세요",
                   "titleCheckOutBranchToPull": "커밋을 풀하기 전에 브랜치를 체크아웃하세요",
                   "titlePublishBranchFirstToPull": "커밋을 풀하려면 먼저 브랜치를 게시하세요",
-                  "titleNothingNewToPull": "풀할 새 항목이 없습니다 — 원격에는 로컬 커밋의 이전 사본만 있습니다",
+                  "titleNothingNewToPull": "풀할 새 항목이 없습니다, 원격에는 로컬 커밋의 이전 사본만 있습니다",
                   "titleNothingToPull": "풀할 항목이 없습니다",
                   "fastForward": "Fast-forward",
                   "titleCheckOutBranchToFastForward": "fast-forward하기 전에 브랜치를 체크아웃하세요",
                   "titlePublishBranchFirstToFastForward": "fast-forward하려면 먼저 브랜치를 게시하세요",
-                  "titleNothingNewToFastForward": "fast-forward 할 새 항목이 없습니다 — 원격에는 로컬 커밋의 이전 사본만 있습니다",
+                  "titleNothingNewToFastForward": "fast-forward 할 새 항목이 없습니다, 원격에는 로컬 커밋의 이전 사본만 있습니다",
                   "titleNothingToFastForward": "fast-forward할 항목이 없습니다",
                   "titleTryFastForwardPull": "fast-forward 풀을 시도합니다. git에서 로컬 커밋을 거부할 수 있습니다",
-                  "titleUseForcePushToSync": "강제 푸시를 사용하세요 — 원격에는 로컬 커밋의 이전 사본만 있습니다",
+                  "titleUseForcePushToSync": "강제 푸시를 사용하세요, 원격에는 로컬 커밋의 이전 사본만 있습니다",
                   "titleBranchUpToDate": "브랜치가 최신 상태입니다",
                   "publishPrStatus": "PR 상태",
                   "publishLinkedReview": "연결된 리뷰",
@@ -16859,7 +16859,7 @@
                   "titlePrAlreadyMerged": "PR이 이미 병합되었습니다",
                   "titleCheckOutBranchToSync": "커밋을 동기화하기 전에 브랜치를 체크아웃하세요",
                   "titlePublishBranchFirst": "커밋을 동기화하려면 먼저 브랜치를 게시하세요",
-                  "titleUseForcePush": "커밋 및 강제 푸시를 사용하세요 — 원격에는 로컬 커밋의 이전 사본만 있습니다",
+                  "titleUseForcePush": "커밋 및 강제 푸시를 사용하세요, 원격에는 로컬 커밋의 이전 사본만 있습니다",
                   "titleCommitThenPullPush": "커밋한 다음 풀 및 푸시",
                   "rebaseFromBase": "기준 브랜치에서 리베이스",
                   "rebaseChooseRemoteBase": "리베이스할 원격 기준 브랜치를 선택하세요",
@@ -16907,7 +16907,7 @@
                   "a6457b46a7": "커밋하기 전에 충돌을 해결하세요.",
                   "484f45c439": "{{value0}} 진행 중…",
                   "6f7a8b9c0d": "원격 작업 진행 중…",
-                  "7f8a9b0c1d": "원격 작업 진행 중 — 완료된 후 다시 시도하세요",
+                  "7f8a9b0c1d": "원격 작업 진행 중, 완료된 후 다시 시도하세요",
                   "74fc171e99": "강제 푸시 진행 중…",
                   "16aee3a5c1": "커밋 진행 중…",
                   "e61b0d7a3c": "커밋을 게시하기 전에 브랜치를 체크아웃하세요.",
@@ -16937,13 +16937,13 @@
                       "daa8e8e59b": "{{value0}}줄이 추가되고 {{value1}}줄이 삭제되었습니다.",
                       "8a9b97b666": "{{value0}} 줄이 추가되었습니다",
                       "52c366d88d": "{{value0}} 줄이 삭제되었습니다.",
-                      "4c1f70ba92": "{{value0}} — 테스트 코드: {{value1}} 줄 추가, {{value2}} 줄 삭제",
+                      "4c1f70ba92": "{{value0}}, 테스트 코드: {{value1}} 줄 추가, {{value2}} 줄 삭제",
                       "6b2d0f14a7": "테스트",
                       "9e4a3c5081": "비테스트",
                       "3d7e9b1042": "자동 생성 제외",
                       "a1b2c3d4e5": "코드 분석",
                       "b2c3d4e5f6": "코드 줄 수",
-                      "7f3e1a9c24": "{{value0}} — 자동 생성: {{value1}}줄 추가, {{value2}}줄 삭제",
+                      "7f3e1a9c24": "{{value0}}, 자동 생성: {{value1}}줄 추가, {{value2}}줄 삭제",
                       "c8d5b21e07": "소스 코드",
                       "7a04c6f8b3": "자동 생성"
                     }
@@ -17252,7 +17252,7 @@
             "viewLog": "로그 보기"
           },
           "aiVaultSessionLogOpen": {
-            "workspaceGone": "로그를 열 수 없습니다 — 워크스페이스를 더 이상 사용할 수 없습니다.",
+            "workspaceGone": "로그를 열 수 없습니다, 워크스페이스를 더 이상 사용할 수 없습니다.",
             "alreadyEditable": "로그가 이미 편집용으로 열려 있습니다."
           },
           "github": {
@@ -18081,7 +18081,7 @@
             "7da6eed7bf": "localhost:3000",
             "0a2bd01c02": "새 브라우저 탭",
             "04096318ab": "터미널 1",
-            "eb88125c6f": "✓ 검증됨 — 무료 체험판은 여전히 작동합니다.",
+            "eb88125c6f": "✓ 검증됨, 무료 체험판은 여전히 작동합니다.",
             "051c97d15a": ".pp-card[data-card=\"starter\"] .pp-cta",
             "4fa59ca545": "✓ 업데이트됨",
             "73bbb46073": "/pricing",
@@ -18418,7 +18418,7 @@
             "loadedNotes": "Ceruden에서 리뷰 노트 {{count}}개 불러옴",
             "note0Body": "스키마가 새 열을 전제로 한다면 커밋 전에 백필을 실행해야 합니다.",
             "note0Summary": "커밋 전에 스키마 → 백필 순서로 실행",
-            "note1Body": "행을 조용히 건너뛰고 있습니다 — 개수를 로그에 남기거나 결과에 표시하세요.",
+            "note1Body": "행을 조용히 건너뛰고 있습니다, 개수를 로그에 남기거나 결과에 표시하세요.",
             "note1Summary": "건너뛴 행 수를 결과에 기록",
             "prBody": "커밋 순서가 유지되도록 백필 전에 스키마를 기다립니다. 재실행 시 등급이 없는 행은 건너뜁니다.",
             "prTitle": "마이그레이션 중 스키마 + 백필을 순서대로 실행"
@@ -19263,7 +19263,7 @@
           "90cc31e4d7": "왼쪽이 디스크 버전, 오른쪽이 저장하지 않은 편집입니다.",
           "8fe30ab254": "디스크에서 파일 읽는 중...",
           "e2b1cd0393": "디스크에서 파일을 읽을 수 없습니다: {{value0}}",
-          "b6cf20d514": "디스크의 파일이 바이너리입니다 — 텍스트 비교를 사용할 수 없습니다.",
+          "b6cf20d514": "디스크의 파일이 바이너리입니다, 텍스트 비교를 사용할 수 없습니다.",
           "3fa2b8d417": "디스크에서 다시 로드",
           "a95d02c644": "편집 내용 유지",
           "2c8f1e07b9": "비교 로딩 중..."
@@ -19918,7 +19918,7 @@
             "devToolsDockBottom": "아래쪽에 도킹",
             "devToolsUndock": "별도 창에서 열기",
             "devToolsClose": "DevTools 닫기",
-            "e852e20cea": "복사했습니다 — S를 눌러 스크린샷을 찍거나 다른 요소를 선택하세요",
+            "e852e20cea": "복사했습니다, S를 눌러 스크린샷을 찍거나 다른 요소를 선택하세요",
             "074f0ed10b": "주석 {{value0}}개가 준비되었습니다. 다른 요소를 선택하거나 모든 피드백을 복사하세요.",
             "a2164a6e5a": "주석 {{value0}}개가 준비되었습니다. 다른 요소를 선택하거나 모든 피드백을 복사하세요."
           },
@@ -20380,13 +20380,13 @@
         "AutomationSetupDecisionField": {
           "5a7863909c": "새 워크스페이스마다 설정 실행",
           "18f000ad4e": "고급",
-          "874b72195b": "이 자동화가 워크스페이스를 만들 때, 워크트리를 직접 만들 때와 같은 방식으로 준비합니다 — 프로젝트 설정을 실행하고 터미널 탭을 엽니다."
+          "874b72195b": "이 자동화가 워크스페이스를 만들 때, 워크트리를 직접 만들 때와 같은 방식으로 준비합니다, 프로젝트 설정을 실행하고 터미널 탭을 엽니다."
         },
         "AutomationsPageSkeleton": {
           "55527b7bcf": "자동화 로딩 중"
         },
         "AutomationListSearchField": {
-          "tooLong": "검색 텍스트가 너무 깁니다 — 목록이 필터링되지 않음",
+          "tooLong": "검색 텍스트가 너무 깁니다, 목록이 필터링되지 않음",
           "label": "자동화 검색",
           "placeholder": "검색...",
           "tooLongShort": "너무 김",
@@ -20586,7 +20586,7 @@
         "usage": {
           "tokensAndCost_one": "토큰 {{tokens}}개 · {{cost}}",
           "tokensAndCost_other": "{{tokens}} 토큰 · {{cost}}",
-          "costUnavailable": "—",
+          "costUnavailable": "",
           "spent": "{{spend}} 사용",
           "tokens_one": "{{tokens}} 토큰",
           "tokens_other": "{{tokens}} 토큰"
@@ -21056,7 +21056,7 @@
         "markup": {
           "cancel": "취소",
           "clear": "모두 지우기",
-          "copiedToast": "마크업을 복사했습니다 — 에이전트에 붙여넣으세요 ({{value0}})",
+          "copiedToast": "마크업을 복사했습니다, 에이전트에 붙여넣으세요 ({{value0}})",
           "copy": "마크업 복사",
           "drawButton": "스크린샷에 그리기",
           "drawHint": "페이지에 그린 다음 마크업을 복사해 에이전트에 붙여넣으세요.",
@@ -21284,7 +21284,7 @@
       },
       "linear-issue-attribute-filter-coverage-notice": {
         "statusPartialTeamCoverage": "{{value1}} 팀 상태 중 {{value0}} 필터링 중 - 나머지 팀의 이슈는 포함되지 않습니다.",
-        "labelsPartialTeamCoverage": "{{value1}} 팀 라벨 중 {{value0}} 필터링 중 — 나머지 팀의 이슈는 포함되지 않습니다.",
+        "labelsPartialTeamCoverage": "{{value1}} 팀 라벨 중 {{value0}} 필터링 중, 나머지 팀의 이슈는 포함되지 않습니다.",
         "statusAtIdLimit": "이것이 수행할 수 있는 최대 필터링: {{value0}} 팀 상태. 제외된 과거에 선택된 행입니다.",
         "labelsAtIdLimit": "이것이 수행할 수 있는 최대 필터링: {{value0}} 팀 라벨. 제외된 과거에 선택된 행입니다."
       },
@@ -21450,7 +21450,7 @@
       },
       "plainSshTerminal": {
         "open": "일반 SSH 터미널",
-        "unmanaged": "일반 SSH — 관리되지 않음. Ceruden 워크스페이스가 아니므로 여기의 에이전트와 탭은 추적되지 않고 이 터미널은 복원되지 않습니다. 닫으면 SSH 세션이 종료됩니다.",
+        "unmanaged": "일반 SSH, 관리되지 않음. Ceruden 워크스페이스가 아니므로 여기의 에이전트와 탭은 추적되지 않고 이 터미널은 복원되지 않습니다. 닫으면 SSH 세션이 종료됩니다.",
         "ended": "ssh가 코드 {{code}}로 종료되었습니다. 읽은 후 이 창을 닫으세요.",
         "title": "일반 SSH · {{host}}",
         "minimize": "최소화",
@@ -21532,12 +21532,12 @@
       },
       "cmdJ": {
         "quickActionUnavailable": {
-          "workspaceLoading": "“{{action}}” 실행 불가 — 워크스페이스를 아직 로드 중입니다.",
-          "noActiveWorkspace": "“{{action}}” 실행 불가 — 활성 워크스페이스가 없습니다.",
-          "workspaceDisconnected": "“{{action}}” 실행 불가 — 워크스페이스 연결이 끊어졌습니다.",
-          "noTabGroup": "“{{action}}” 실행 불가 — 사용 가능한 탭 그룹이 없습니다.",
-          "noMovableChat": "“{{action}}” 실행 불가 — 이동 가능한 활성 채팅이 없습니다.",
-          "clientUnsupported": "“{{action}}” 실행 불가 — 이 클라이언트와 런타임에서 지원하지 않습니다."
+          "workspaceLoading": "“{{action}}” 실행 불가, 워크스페이스를 아직 로드 중입니다.",
+          "noActiveWorkspace": "“{{action}}” 실행 불가, 활성 워크스페이스가 없습니다.",
+          "workspaceDisconnected": "“{{action}}” 실행 불가, 워크스페이스 연결이 끊어졌습니다.",
+          "noTabGroup": "“{{action}}” 실행 불가, 사용 가능한 탭 그룹이 없습니다.",
+          "noMovableChat": "“{{action}}” 실행 불가, 이동 가능한 활성 채팅이 없습니다.",
+          "clientUnsupported": "“{{action}}” 실행 불가, 이 클라이언트와 런타임에서 지원하지 않습니다."
         }
       },
       "plugins": {
@@ -22301,8 +22301,8 @@
         "imageNumber": "이미지 #{{number}}",
         "imageReferenceMissing": "이미지가 제거됨",
         "imagePasteFailed": "이미지 붙여넣기 실패.",
-        "worktreeNotReady": "워크트리가 준비되지 않았습니다 — 잠시 후 다시 시도하세요.",
-        "pasteUnavailable": "붙여넣을 수 없습니다 — 이 채팅은 지금 입력을 받을 수 없습니다.",
+        "worktreeNotReady": "워크트리가 준비되지 않았습니다, 잠시 후 다시 시도하세요.",
+        "pasteUnavailable": "붙여넣을 수 없습니다, 이 채팅은 지금 입력을 받을 수 없습니다.",
         "model": "모델",
         "effort": "추론 수준",
         "fastMode": "빠른 모드",
@@ -22316,7 +22316,7 @@
         "notSet": "설정 안 됨",
         "toggleOption": "{{value0}} 전환",
         "pillAccessibleName": "{{value0}} {{value1}}",
-        "sentNotConfirmed": "에이전트에 전송됨 — 확인되지 않음",
+        "sentNotConfirmed": "에이전트에 전송됨, 확인되지 않음",
         "setWhenSessionStarts": "세션을 시작할 때 설정하세요.",
         "availableAfterSessionStarts": "세션이 시작된 후 사용할 수 있습니다.",
         "optionUpdateFailed": "옵션을 업데이트하지 못했습니다",
@@ -22415,7 +22415,7 @@
         "noMatchingChats": "일치하는 채팅 없음",
         "noOtherChats": "다른 채팅 없음",
         "retryChats": "다시 시도",
-        "uploadStalled": "업로드가 멈췄습니다 — 연결을 확인하고 다시 시도하세요",
+        "uploadStalled": "업로드가 멈췄습니다, 연결을 확인하고 다시 시도하세요",
         "mcpSkillConnecting": "연결 중… 준비되면 스킬이 표시됩니다.",
         "mcpSkillNeedsSignIn": "로그인이 필요합니다. 스킬을 사용하려면 /mcp에서 로그인하세요.",
         "mcpSkillSignInNotShared": "채팅에서 이 서버의 스킬을 확인할 수 없습니다. Claude Code가 로그인 정보를 보유하고 있습니다.",
@@ -22441,7 +22441,7 @@
         "mentionChecking": "봇의 채팅 확인 중…",
         "clearingHold": "이 채팅 지우는 중…",
         "sendingPreviousMessage": "이전 메시지 보내는 중…",
-        "sendTemporarilyBlocked": "지금은 보낼 수 없습니다 — 진행 중인 작업이 끝날 때까지 기다려 주세요",
+        "sendTemporarilyBlocked": "지금은 보낼 수 없습니다, 진행 중인 작업이 끝날 때까지 기다려 주세요",
         "uploadNotSent": "보내지 않음: {{host}}에 연결할 수 없습니다.",
         "uploadHostUnreachable": "{{host}}에 연결할 수 없습니다.",
         "uploadIncomplete": "{{name}} 업로드를 완료하지 못했습니다. {{reason}}"
@@ -22728,7 +22728,7 @@
         "approveActionTitle": "이 작업을 승인할까요?",
         "allowToolCallTitle": "이 도구 호출을 허용할까요?"
       },
-      "launchPromptNotDelivered": "전달되지 않음 — 터미널을 확인하세요",
+      "launchPromptNotDelivered": "전달되지 않음, 터미널을 확인하세요",
       "taskList": {
         "title": "작업",
         "completed": "완료됨",
@@ -24302,7 +24302,7 @@
         "removed_one": "{{count}}개 제거됨",
         "showNotes": "메모 표시 ({{count}})",
         "showNotes_one": "메모 표시 ({{count}})",
-        "zoomToggleLabel": "{{current}} — {{action}}"
+        "zoomToggleLabel": "{{current}}, {{action}}"
       },
       "harnessSwitch": {
         "pendingNextTurn": "다음 메시지부터 {{agent}}(으)로 전환됩니다",
@@ -25424,8 +25424,8 @@
           "mobileSignedOutShort": "로그아웃됨",
           "mobileExpiredShort": "로그인 만료됨",
           "mobileUpdateFirstShort": "먼저 Ceruden 업데이트",
-          "mobileSingleSignedOut": "로그인되어 있지 않음 — 휴대폰 직접 액세스에 필요합니다.",
-          "mobileSingleExpired": "로그인 만료됨 — 휴대폰 직접 액세스에 필요합니다.",
+          "mobileSingleSignedOut": "로그인되어 있지 않음, 휴대폰 직접 액세스에 필요합니다.",
+          "mobileSingleExpired": "로그인 만료됨, 휴대폰 직접 액세스에 필요합니다.",
           "mobileSingleUpdateFirst": "휴대폰 직접 액세스를 위해 Ceruden 업데이트가 필요합니다.",
           "mobileSingleCantSave": "로그인을 저장할 수 없음: {{reason}}"
         }
@@ -25923,7 +25923,7 @@
       "subagents_other": "서브에이전트 {{count}}개"
     },
     "terminal": {
-      "previewUnavailable": "미리보기를 사용할 수 없습니다 — 이 에이전트를 보려면 워크스페이스를 여세요.",
+      "previewUnavailable": "미리보기를 사용할 수 없습니다, 이 에이전트를 보려면 워크스페이스를 여세요.",
       "focusWorktree": "워크트리 열기",
       "close": "닫기",
       "remotePreviewUnavailable": "이 원격 세션에 대한 미리보기가 없습니다. 터미널을 보려면 워크스페이스를 엽니다."
@@ -26070,8 +26070,8 @@
       "hostPaneDescription": "이 페이지는 페이지를 연 페어링된 데스크톱에서 렌더링됩니다.",
       "hostRowClose": "호스팅된 페이지 닫기",
       "hostRowCloseFailed": "이 페이지를 닫을 수 없습니다. 이를 호스팅하는 기기가 사용 중일 수 있습니다. 다시 시도하세요.",
-      "hostRowOfflineNamed": "오프라인 — {{device}}에서 호스팅되었습니다.",
-      "hostRowOffline": "오프라인 — 이를 호스팅하는 기기가 종료되었습니다.",
+      "hostRowOfflineNamed": "오프라인, {{device}}에서 호스팅되었습니다.",
+      "hostRowOffline": "오프라인, 이를 호스팅하는 기기가 종료되었습니다.",
       "hostRowNamed": "{{device}}에서 호스팅됨",
       "hostRow": "다른 기기에서 호스팅됨",
       "teammatePaneTitle": "{{name}}의 컴퓨터에서 열림",
@@ -26194,13 +26194,13 @@
       "openWebStoreFailed": "Chrome 웹 스토어를 열 수 없습니다."
     },
     "viewport": {
-      "mobile-s": "소형 모바일 — 320 × 568",
-      "mobile-m": "중형 모바일 — 375 × 667",
-      "mobile-l": "대형 모바일 — 425 × 812",
-      "tablet": "태블릿 — 768 × 1024",
-      "laptop": "노트북 — 1024 × 768",
-      "laptop-l": "대형 노트북 — 1440 × 900",
-      "desktop": "데스크톱 — 1920 × 1080"
+      "mobile-s": "소형 모바일, 320 × 568",
+      "mobile-m": "중형 모바일, 375 × 667",
+      "mobile-l": "대형 모바일, 425 × 812",
+      "tablet": "태블릿, 768 × 1024",
+      "laptop": "노트북, 1024 × 768",
+      "laptop-l": "대형 노트북, 1440 × 900",
+      "desktop": "데스크톱, 1920 × 1080"
     },
     "cookieImport": {
       "errors": {
@@ -27519,22 +27519,22 @@
       },
       "hookBlocked": {
         "lint": {
-          "publish": "브랜치 게시 차단됨 — 푸시 중 lint가 실패했습니다.",
-          "sync": "동기화 차단됨 — 푸시 중 lint가 실패했습니다.",
-          "forcePush": "강제 푸시 차단됨 — 푸시 중 lint가 실패했습니다.",
-          "push": "푸시 차단됨 — 푸시 중 lint가 실패했습니다."
+          "publish": "브랜치 게시 차단됨, 푸시 중 lint가 실패했습니다.",
+          "sync": "동기화 차단됨, 푸시 중 lint가 실패했습니다.",
+          "forcePush": "강제 푸시 차단됨, 푸시 중 lint가 실패했습니다.",
+          "push": "푸시 차단됨, 푸시 중 lint가 실패했습니다."
         },
         "prePush": {
-          "publish": "브랜치 게시 차단됨 — pre-push 훅이 실패했습니다.",
-          "sync": "동기화 차단됨 — pre-push 훅이 실패했습니다.",
-          "forcePush": "강제 푸시 차단됨 — pre-push 훅이 실패했습니다.",
-          "push": "푸시 차단됨 — pre-push 훅이 실패했습니다."
+          "publish": "브랜치 게시 차단됨, pre-push 훅이 실패했습니다.",
+          "sync": "동기화 차단됨, pre-push 훅이 실패했습니다.",
+          "forcePush": "강제 푸시 차단됨, pre-push 훅이 실패했습니다.",
+          "push": "푸시 차단됨, pre-push 훅이 실패했습니다."
         },
         "detail": {
-          "publish": "브랜치 게시 차단됨 — {{detail}}",
-          "sync": "동기화 차단됨 — {{detail}}",
-          "forcePush": "강제 푸시 차단됨 — {{detail}}",
-          "push": "푸시 차단됨 — {{detail}}"
+          "publish": "브랜치 게시 차단됨, {{detail}}",
+          "sync": "동기화 차단됨, {{detail}}",
+          "forcePush": "강제 푸시 차단됨, {{detail}}",
+          "push": "푸시 차단됨, {{detail}}"
         }
       },
       "remoteAccessWithDetail": {
@@ -27548,15 +27548,15 @@
       "forcePushFailed": "강제 푸시에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
       "pushFailed": "푸시에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
       "localChangesBlocked": {
-        "rebase": "리베이스 차단됨 — 먼저 로컬 변경 사항을 커밋하거나 스태시하세요.",
-        "fastForward": "Fast-forward 차단됨 — 먼저 로컬 변경 사항을 커밋하거나 스태시하세요.",
-        "pull": "풀 차단됨 — 먼저 로컬 변경 사항을 커밋하거나 스태시하세요."
+        "rebase": "리베이스 차단됨, 먼저 로컬 변경 사항을 커밋하거나 스태시하세요.",
+        "fastForward": "Fast-forward 차단됨: 먼저 로컬 변경 사항을 커밋하거나 스태시하세요.",
+        "pull": "풀 차단됨, 먼저 로컬 변경 사항을 커밋하거나 스태시하세요."
       },
       "operationFailed": "원격 작업 실패",
       "unconcludedMerge": {
-        "rebase": "리베이스 차단됨 — 먼저 기존 충돌을 해결하세요.",
-        "sync": "동기화 차단됨 — 먼저 기존 병합 충돌을 해결하세요.",
-        "pull": "풀 차단됨 — 먼저 기존 병합 충돌을 해결하세요."
+        "rebase": "리베이스 차단됨, 먼저 기존 충돌을 해결하세요.",
+        "sync": "동기화 차단됨, 먼저 기존 병합 충돌을 해결하세요.",
+        "pull": "풀 차단됨, 먼저 기존 병합 충돌을 해결하세요."
       },
       "mergeConflicts": {
         "rebase": "리베이스가 충돌로 중단되었습니다. 소스 제어에서 충돌을 해결한 후 리베이스를 계속하세요.",
@@ -27564,13 +27564,13 @@
         "pull": "풀이 병합 충돌로 중단되었습니다. 소스 제어에서 충돌을 해결한 후 병합을 커밋하세요."
       },
       "syncRequiresReview": "동기화가 중단되었습니다. 푸시하기 전에 갈라진 브랜치를 확인하세요.",
-      "syncRemoteMoved": "동기화에 실패했습니다 — 동기화 중 원격 저장소가 변경되었습니다. 다시 시도하세요.",
-      "forcePushRejected": "강제 푸시가 거부되었습니다 — 마지막으로 가져온 이후 원격 저장소가 변경되었습니다. 먼저 가져온 후 다시 시도하세요.",
-      "pushRejected": "푸시가 거부되었습니다 — 원격 저장소에 변경 사항이 있습니다. 먼저 풀한 후 다시 시도하세요.",
+      "syncRemoteMoved": "동기화에 실패했습니다, 동기화 중 원격 저장소가 변경되었습니다. 다시 시도하세요.",
+      "forcePushRejected": "강제 푸시가 거부되었습니다, 마지막으로 가져온 이후 원격 저장소가 변경되었습니다. 먼저 가져온 후 다시 시도하세요.",
+      "pushRejected": "푸시가 거부되었습니다, 원격 저장소에 변경 사항이 있습니다. 먼저 풀한 후 다시 시도하세요.",
       "untrackedFilesBlocked": {
-        "rebase": "리베이스 차단됨 — 먼저 추적되지 않은 파일을 이동, 제거 또는 추가하세요.",
-        "fastForward": "Fast-forward 차단됨 — 먼저 추적되지 않은 파일을 이동, 제거 또는 추가하세요.",
-        "pull": "풀 차단됨 — 먼저 추적되지 않은 파일을 이동, 제거 또는 추가하세요."
+        "rebase": "리베이스 차단됨, 먼저 추적되지 않은 파일을 이동, 제거 또는 추가하세요.",
+        "fastForward": "Fast-forward 차단됨: 먼저 추적되지 않은 파일을 이동, 제거 또는 추가하세요.",
+        "pull": "풀 차단됨, 먼저 추적되지 않은 파일을 이동, 제거 또는 추가하세요."
       },
       "authenticationFailed": "인증에 실패했습니다. 원격 인증 정보를 확인하세요.",
       "divergedTwinsPull": "{{upstream}}에 이 커밋의 다른 버전이 있습니다. 풀해서 둘 다 병합하거나, 강제 푸시로 내 버전을 유지하세요.",
@@ -28621,7 +28621,7 @@
   },
   "projectBoardCard": {
     "restrictedItem": "제한된 항목",
-    "itemLabel": "{{number}} — {{title}}"
+    "itemLabel": "{{number}}, {{title}}"
   },
   "projectViews": {
     "empty": {
@@ -28686,7 +28686,7 @@
       "commentBodyRequired": "댓글 내용이 필요합니다.",
       "duplicateTargetNotAllowed": "중복 대상은 중복으로 닫을 때만 지정할 수 있습니다.",
       "duplicateTargetRequired": "중복 대상 이슈 번호가 필요합니다.",
-      "requestInvalid": "잘못된 요청 — {{detail}}",
+      "requestInvalid": "잘못된 요청, {{detail}}",
       "requestFailedDetail": "GitHub 요청 실패: {{detail}}",
       "requestFailed": "GitHub 요청에 실패했습니다.",
       "unexpectedRestResponse": "예상치 못한 REST 응답: {{detail}}",
@@ -28694,7 +28694,7 @@
       "scopeMissing": "GitHub 프로젝트에 접근하려면 추가 범위가 필요합니다. `{{command}}`을(를) 실행하세요.",
       "rateLimitNearlyExhausted": "GitHub 속도 제한이 거의 소진되었습니다({{remaining}}/{{limit}} 남음). 약 {{minutes}}분 후 초기화됩니다.",
       "rateLimited": "GitHub 속도 제한에 도달했습니다. 몇 분 후 다시 시도하세요.",
-      "network": "네트워크 오류 — 연결을 확인하세요.",
+      "network": "네트워크 오류, 연결을 확인하세요.",
       "tooLargeUnknownCount": "이 보기는 항목이 너무 많아 Ceruden에서 렌더링할 수 없습니다. GitHub에서 보기 필터를 좁히세요.",
       "schemaDriftDetail": "이 프로젝트 보기를 읽을 수 없습니다: {{detail}}.",
       "tooLargeCount_one": "이 보기에는 항목이 {{count}}개 있어 Ceruden에서 표시하기에 너무 큽니다. GitHub에서 보기의 필터를 좁히세요.",
@@ -30473,10 +30473,10 @@
   "codeHost": {
     "errors": {
       "titleRequired": "제목은 필수 항목입니다",
-      "networkError": "네트워크 오류 — 연결을 확인하세요.",
-      "invalidUpdate": "잘못된 업데이트 — {{detail}}",
-      "invalidRequest": "잘못된 요청 — {{detail}}",
-      "issueNotFound": "이슈를 찾을 수 없습니다 — 삭제되었을 수 있습니다.",
+      "networkError": "네트워크 오류, 연결을 확인하세요.",
+      "invalidUpdate": "잘못된 업데이트, {{detail}}",
+      "invalidRequest": "잘못된 요청, {{detail}}",
+      "issueNotFound": "이슈를 찾을 수 없습니다, 삭제되었을 수 있습니다.",
       "issueUpdateFailed": "이슈를 업데이트하지 못했습니다: {{detail}}",
       "github": {
         "repoUnresolved": "이 저장소의 GitHub 소유자와 저장소 이름을 확인할 수 없습니다",
@@ -30493,14 +30493,14 @@
         "issuePermissionDenied": "이 이슈를 편집할 권한이 없습니다. GitHub 토큰 범위를 확인하세요.",
         "issuesDisabled": "이 저장소에서는 이슈가 비활성화되어 있습니다.",
         "pullRequestPermissionDenied": "이 PR을 편집할 권한이 없습니다. GitHub 토큰 범위를 확인하세요.",
-        "pullRequestNotFound": "PR을 찾을 수 없습니다 — 삭제되었을 수 있습니다.",
+        "pullRequestNotFound": "PR을 찾을 수 없습니다, 삭제되었을 수 있습니다.",
         "pullRequestUpdateFailed": "PR을 업데이트하지 못했습니다: {{detail}}",
         "autoMergeEnableFailed": "PR 자동 병합을 활성화하지 못했습니다: {{detail}}",
         "autoMergeDisableFailed": "PR 자동 병합을 비활성화하지 못했습니다: {{detail}}",
         "mergeQueueAddFailed": "PR을 병합 대기열에 추가하지 못했습니다: {{detail}}",
         "rerunPermissionDenied": "이 저장소에서 체크를 다시 실행할 권한이 없습니다. GitHub 토큰 범위를 확인하세요.",
-        "rerunTargetNotFound": "다시 실행할 GitHub 리소스를 찾을 수 없습니다 — 만료되었거나 삭제되었을 수 있습니다.",
-        "rerunRejected": "체크를 다시 실행하지 못했습니다 — {{detail}}",
+        "rerunTargetNotFound": "다시 실행할 GitHub 리소스를 찾을 수 없습니다, 만료되었거나 삭제되었을 수 있습니다.",
+        "rerunRejected": "체크를 다시 실행하지 못했습니다, {{detail}}",
         "rerunFailed": "체크를 다시 실행하지 못했습니다: {{detail}}"
       },
       "gitlab": {
@@ -34486,7 +34486,7 @@
         "finishSetup": "설정 완료",
         "unlinked": "{{server}}에서 응답하려면 Discord 계정을 연결하세요.",
         "notInstalled": "{{server}}에 Ceruden가 설치되어 있지 않습니다.",
-        "keptOnOtherComputer": "{{server}} 연결 유지됨 — 다른 컴퓨터에서 아직 사용 중입니다."
+        "keptOnOtherComputer": "{{server}} 연결 유지됨, 다른 컴퓨터에서 아직 사용 중입니다."
       },
       "whoCanAsk": {
         "deletedRole": "삭제된 역할",

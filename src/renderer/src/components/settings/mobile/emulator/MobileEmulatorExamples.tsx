@@ -49,7 +49,7 @@ export function MobileEmulatorExamples({
         <p className="text-sm font-medium">
           {t(
             'auto.components.settings.MobileEmulatorExamples.0820b3f84f',
-            'Try it — example prompts'
+            'Try it: example prompts'
           )}
         </p>
       </div>

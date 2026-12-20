@@ -174,7 +174,7 @@ export function buildUpdateCardErrorModel(
       title: t('auto.components.UpdateCard.e944c2de43', 'Update Verification Blocked'),
       summary: t(
         'auto.components.UpdateCard.a05992a26b',
-        "The signature check couldn't run — usually because antivirus software blocked it. Retry the download, or get the installer from our official releases."
+        "The signature check couldn't run, usually because antivirus software blocked it. Retry the download, or get the installer from our official releases."
       ),
       detail: message,
       releaseUrl: getReleaseNotesUrlForVersion(cachedVersion),

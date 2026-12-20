@@ -35,7 +35,7 @@ export function AutomationListSearchField({
   const tooLargeMessage = isTooLarge
     ? t(
         'auto.components.automations.AutomationListSearchField.tooLong',
-        'Search text is too long — list is unfiltered'
+        'Search text is too long, list is unfiltered'
       )
     : null
 

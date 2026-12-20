@@ -5,7 +5,7 @@ description: Run coding agents and git worktrees on remote Linux, macOS, or Wind
 
 import { Callout, ImagePlaceholder } from '@/components/docs/prose'
 
-Ceruden can drive agents on remote machines over SSH — useful for long-running builds, GPU boxes, or any environment where your laptop isn't the right place to run the work.
+Ceruden can drive agents on remote machines over SSH, useful for long-running builds, GPU boxes, or any environment where your laptop isn't the right place to run the work.
 
 <Callout title="One of four run modes">
   SSH is one way to put agents on remote compute. For local, self-hosted servers, and ephemeral VMs,
@@ -14,14 +14,14 @@ Ceruden can drive agents on remote machines over SSH — useful for long-running
 
 <ImagePlaceholder
   src="/docs/videos/ssh-demo.mp4"
-  caption="SSH remote workspace — agents run on the remote host, the editor and diff stay local"
+  caption="SSH remote workspace: agents run on the remote host, the editor and diff stay local"
 />
 
 ## Add an SSH target
 
 1. Open [Settings → SSH](/docs/settings).
 1. Click **Add Target**. The host form opens in a modal (not inline under the list), so Host, Advanced, and Save stay reachable even with a long host list. Edit uses the same dialog and shows the target label plus `user@host:port`.
-1. Fill in host, user, port, and optional identity file — or open the **OpenSSH config** picker in the same dialog to search `~/.ssh/config` (including `Include`d files), pick one host, and prefill the form. Hosts already saved in Ceruden show an **In Ceruden** badge. You can still import hosts in bulk from config when that flow is available.
+1. Fill in host, user, port, and optional identity file, or open the **OpenSSH config** picker in the same dialog to search `~/.ssh/config` (including `Include`d files), pick one host, and prefill the form. Hosts already saved in Ceruden show an **In Ceruden** badge. You can still import hosts in bulk from config when that flow is available.
 1. If the key is passphrase-protected, Ceruden will prompt the first time.
 1. Click **Test** to verify connectivity, then **Save**.
 
@@ -67,7 +67,7 @@ If the built-in client and host have no compatible SSH algorithm, Ceruden retrie
 
 ## Status
 
-Remote worktrees show a chip with live SSH status — green connected, yellow reconnecting, red disconnected. While an SSH host is still connecting, Ceruden can list workspaces from **persisted local metadata** so the sidebar is not empty until the live provider comes up; those rows refresh to authoritative remote state once the connection settles. Disconnects don't kill running agents; Ceruden reconnects and re-attaches, replaying scrolling output and restoring full-screen app panes from their rendered frame instead of returning them blank or fragmented. Keystrokes you type while a restored SSH terminal reattaches are kept, not dropped. When a host drops, the affected workspace card can show an inline **Connect** / reconnect control so you can recover without opening a terminal overlay or hunting the status bar. If an SSH connection drops with a "Multiplexer disposed" style failure, Ceruden recovers automatically instead of leaving the pane stuck until you restart. Agent status (working / idle / blocked) propagates over SSH the same way it does locally, so the sidebar and [Agents feed](/docs/activity) reflect remote agents in real time.
+Remote worktrees show a chip with live SSH status, green connected, yellow reconnecting, red disconnected. While an SSH host is still connecting, Ceruden can list workspaces from **persisted local metadata** so the sidebar is not empty until the live provider comes up; those rows refresh to authoritative remote state once the connection settles. Disconnects don't kill running agents; Ceruden reconnects and re-attaches, replaying scrolling output and restoring full-screen app panes from their rendered frame instead of returning them blank or fragmented. Keystrokes you type while a restored SSH terminal reattaches are kept, not dropped. When a host drops, the affected workspace card can show an inline **Connect** / reconnect control so you can recover without opening a terminal overlay or hunting the status bar. If an SSH connection drops with a "Multiplexer disposed" style failure, Ceruden recovers automatically instead of leaving the pane stuck until you restart. Agent status (working / idle / blocked) propagates over SSH the same way it does locally, so the sidebar and [Agents feed](/docs/activity) reflect remote agents in real time.
 
 ## Sessions across app close
 
@@ -89,12 +89,12 @@ When deleting an SSH workspace that Ceruden cannot delete on the host, **Remove 
 
 Right-click in the SSH worktree file explorer:
 
-- **File** → **Download** — native save dialog; copies the file to your laptop.
-- **Folder** → **Download Folder** — recursive download into a folder you choose (desktop only).
+- **File** → **Download**, native save dialog; copies the file to your laptop.
+- **Folder** → **Download Folder**, recursive download into a folder you choose (desktop only).
 
 Ceruden uses the same SSH transfer path as the connection. Folder download appears only when the connection advertises recursive folder transfer (typically full SFTP). Connections that stay on system OpenSSH-only transfer may still download **files** but not show **Download Folder**.
 
-This is a desktop-only action — the web client doesn't expose Download because it relies on Electron's save dialog.
+This is a desktop-only action. The web client doesn't expose Download because it relies on Electron's save dialog.
 
 ## Open a remote workspace in VS Code, Cursor, or Zed
 
@@ -112,7 +112,7 @@ For SSH worktrees, the worktree menu's **Open in** list can hand the remote path
 
 If a host in OpenSSH config sets `GSSAPIAuthentication yes`, Ceruden prefers the **system OpenSSH** transport for that target (the built-in ssh2 client does not speak GSSAPI). Keep a valid Kerberos ticket (`kinit` / your org's SSO) before connecting. Manual targets can also enable GSSAPI when configured for system SSH.
 
-You do not flip a separate “Kerberos mode” switch for config-imported hosts — import/`ssh -G` carries the flag through.
+You do not flip a separate “Kerberos mode” switch for config-imported hosts, import/`ssh -G` carries the flag through.
 
 ## FIDO2 / security keys
 
@@ -120,20 +120,20 @@ Hardware-backed OpenSSH identities (`ed25519-sk`, `ecdsa-sk`, including agent-ba
 
 ## Managed Ceruden server
 
-On first connect, Ceruden sets up its own server on the host — a pinned runtime it ships and keeps up to date — so a connection no longer fails because the host has the wrong Node version or no build tools. There is no setting to turn this on.
+On first connect, Ceruden sets up its own server on the host, a pinned runtime it ships and keeps up to date. So a connection no longer fails because the host has the wrong Node version or no build tools. There is no setting to turn this on.
 
 If neither your computer nor the host can download the Node.js runtime, the connection error offers **Use a Node.js mirror…**. Review or replace the prefilled mirror, then choose **Save and retry**; Ceruden verifies each download against its pinned checksum. If the configured mirror also fails, open **Settings → Advanced → Network** to correct the mirror before reconnecting.
 
 - An empty host is set up and connects to its managed server.
 - A host that already has Ceruden projects but no open terminals moves its projects, folders, project groups, and open editor tabs onto the managed server on its next connect.
 - Terminals left running by v1.4.224 keep working in their existing tabs through the upgrade and reconnect; new terminals on that host open on the managed server.
-- A host the managed server cannot run on no longer falls back to the old SSH runtime. The connect fails with the reason, and **Settings → SSH Hosts** shows it — use an older Ceruden version to keep connecting to that host.
+- A host the managed server cannot run on no longer falls back to the old SSH runtime. The connect fails with the reason, and **Settings → SSH Hosts** shows it. Use an older Ceruden version to keep connecting to that host.
 
-Manage each server under **Settings → Ceruden on your SSH hosts**: see its version and running terminals, **Update** or **Roll back**, **Recover** an interrupted update, or **Stop…** / **Forget…** it. If terminals are running, **Update anyway** updates the server without closing them. The CLI mirrors those actions — `ceru environment status|update|rollback|recover|stop|forget` — see the [CLI reference](/docs/cli/reference#automations-environments-and-hooks).
+Manage each server under **Settings → Ceruden on your SSH hosts**: see its version and running terminals, **Update** or **Roll back**, **Recover** an interrupted update, or **Stop…** / **Forget…** it. If terminals are running, **Update anyway** updates the server without closing them. The CLI mirrors those actions, `ceru environment status|update|rollback|recover|stop|forget`, see the [CLI reference](/docs/cli/reference#automations-environments-and-hooks).
 
 ### Runtime choices
 
-The old per-host **Runtime** selector (Auto / Ceruden-managed Node / Host Node) and the relay-only lifecycle settings are gone: every SSH connection runs on the managed Ceruden server. If Ceruden cannot run the managed server on a host — an unsupported OS or CPU, a `noexec` home directory, or an SSH server that refuses port forwarding — the connect explains why in **Settings → SSH Hosts** instead of silently falling back.
+The old per-host **Runtime** selector (Auto / Ceruden-managed Node / Host Node) and the relay-only lifecycle settings are gone: every SSH connection runs on the managed Ceruden server. If Ceruden cannot run the managed server on a host, an unsupported OS or CPU, a `noexec` home directory, or an SSH server that refuses port forwarding. The connect explains why in **Settings → SSH Hosts** instead of silently falling back.
 
 ### Linux hosts needing native build tools
 
@@ -216,7 +216,7 @@ Install Git and the agent CLIs you use on the PC, and sign in to them there. Cer
 
 ## Port forwarding
 
-For remote worktrees, the right sidebar shows a **Ports** tab (toggle with `Cmd+Shift+I`). Ceruden scans the workspace's own host — the managed SSH server or paired server the worktree runs on, not your laptop — and lists listening ports under **Detected**; one click forwards them to you, and you can stop a detected port from the same panel. You can also add forwards manually, edit them, or remove them. Saved forwards return on managed hosts after a reconnect, persist across app restarts, and privileged remote ports auto-remap locally (e.g. remote 80 → local 10080). If a saved forward cannot start, its row explains why and lets you remove it. On managed SSH hosts, select **Forward** on a detected port to open the forwarding dialog. On shared Linux hosts, the detected list excludes ports owned by other login users; root and system-service ports remain visible.
+For remote worktrees, the right sidebar shows a **Ports** tab (toggle with `Cmd+Shift+I`). Ceruden scans the workspace's own host. The managed SSH server or paired server the worktree runs on, not your laptop, and lists listening ports under **Detected**; one click forwards them to you, and you can stop a detected port from the same panel. You can also add forwards manually, edit them, or remove them. Saved forwards return on managed hosts after a reconnect, persist across app restarts, and privileged remote ports auto-remap locally (e.g. remote 80 → local 10080). If a saved forward cannot start, its row explains why and lets you remove it. On managed SSH hosts, select **Forward** on a detected port to open the forwarding dialog. On shared Linux hosts, the detected list excludes ports owned by other login users; root and system-service ports remain visible.
 
 ## macOS hosts: local network access
 

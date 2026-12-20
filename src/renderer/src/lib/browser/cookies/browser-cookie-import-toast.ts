@@ -191,7 +191,7 @@ function googleCookiesSkippedMessage(execution: BrowserCookieImportExecution): s
   if (execution.executionMachine === 'client') {
     return translate(
       'auto.lib.browser.cookie.import.toast.googleCookiesSkippedClientHosted',
-      'Google cookies were not imported. Open a browser tab in the {{value0}} workspace with this profile — it opens on this device — then sign into Google.',
+      'Google cookies were not imported. Open a browser tab in the {{value0}} workspace with this profile. It opens on this device. Then sign into Google.',
       { value0: execution.executionHostLabel }
     )
   }

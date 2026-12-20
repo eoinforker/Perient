@@ -33,7 +33,7 @@ const effortLabelSizers = (stopLabels: readonly string[] = []): string[] => [
     ...KNOWN_EFFORT_LEVELS.map((value) =>
       nativeChatSessionChoiceShortLabel({ value, label: value }, say, 'effort')
     ),
-    '—',
+    '-',
     ...stopLabels
   ])
 ]

@@ -74,7 +74,7 @@ ceru automations create \
   --json
 ```
 
-`--project` takes the project id or the display name from `ceru project list`. `--host` takes `local`, `ssh:<target-id>`, `runtime:<environment-id>`, or the bare name from `ceru host list`, and it can be omitted entirely when the project is set up on only one host — Ceruden uses that one. When the project is set up on several, the error names each host and the flag to select it.
+`--project` takes the project id or the display name from `ceru project list`. `--host` takes `local`, `ssh:<target-id>`, `runtime:<environment-id>`, or the bare name from `ceru host list`, and it can be omitted entirely when the project is set up on only one host, Ceruden uses that one. When the project is set up on several, the error names each host and the flag to select it.
 
 Use `--project-host-setup <id>` when you already have a setup id. Optional `--source-context '<json>'` pins task/provider data to a host/account (pass `null` on edit to clear).
 
@@ -137,7 +137,7 @@ ceru automations show <automationId> --json
 ceru automations edit <automationId> --enabled --json
 ```
 
-In the desktop automations list, use the search field to filter by **name**, **project**, or **prompt** text when you have many schedules. External automations that live on an SSH host still appear as jobs you can manage (including delete) when that host is disconnected — you do not need an active SSH session just to remove a schedule.
+In the desktop automations list, use the search field to filter by **name**, **project**, or **prompt** text when you have many schedules. External automations that live on an SSH host still appear as jobs you can manage (including delete) when that host is disconnected. You do not need an active SSH session just to remove a schedule.
 
 Use **Filters** to narrow the list by **Host**, **Enabled** or **Paused** state, last-run outcome (**Failed**, **Succeeded**, or **Never ran**), or one or more **Agents**. Search inside the agent submenu when the list is long; active filters appear as removable pills above the table. The table shows the host, last-run result, and relative time for each automation. Click the **Name** or **Last run** column to sort; name sorts alphabetically, while last run defaults to newest first.
 
@@ -162,5 +162,5 @@ If a run fails before it opens a workspace or reconnects to its target, open tha
 
 ## Next steps
 
-- [Ceruden CLI overview](/docs/cli/overview) — see the rest of the CLI surface for worktrees, terminals, and browser control.
-- [Skills registry & MCP](/docs/cli/skills) — install the Ceruden CLI skill so agents can call the same commands.
+- [Ceruden CLI overview](/docs/cli/overview). See the rest of the CLI surface for worktrees, terminals, and browser control.
+- [Skills registry & MCP](/docs/cli/skills). Install the Ceruden CLI skill so agents can call the same commands.

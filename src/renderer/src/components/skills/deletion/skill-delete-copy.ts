@@ -15,19 +15,19 @@ export function skillDeleteBlockReasonLabel(
     case 'bundled': {
       return t(
         'auto.components.skills.SkillDelete.reasonBundled',
-        'Bundled with Ceruden — it would be restored'
+        'Bundled with Ceruden: it would be restored'
       )
     }
     case 'plugin': {
       return t(
         'auto.components.skills.SkillDelete.reasonPlugin',
-        'Installed by a plugin — remove the plugin instead'
+        'Installed by a plugin. Remove the plugin instead'
       )
     }
     case 'unowned': {
       return t(
         'auto.components.skills.SkillDelete.reasonUnowned',
-        'This skill lives outside Ceruden’s skill folders — delete it where it is stored'
+        'This skill lives outside Ceruden’s skill folders, delete it where it is stored'
       )
     }
     case 'missing': {
@@ -39,7 +39,7 @@ export function skillDeleteBlockReasonLabel(
     case 'stale': {
       return t(
         'auto.components.skills.SkillDelete.reasonStale',
-        'This skill changed since the list was loaded — refresh and try again'
+        'This skill changed since the list was loaded, refresh and try again'
       )
     }
   }
@@ -186,17 +186,17 @@ function statusLabel(skill: SkillDeleteResultEntry, t: Translate = translate): s
     case 'busy': {
       return t(
         'auto.components.skills.SkillDelete.statusBusy',
-        'Busy — another skill operation is in progress'
+        'Busy: another skill operation is in progress'
       )
     }
     case 'partial': {
       return t(
         'auto.components.skills.SkillDelete.statusPartial',
-        'Partly removed — some files are still on disk under a hidden name'
+        'Partly removed: some files are still on disk under a hidden name'
       )
     }
     case 'failed': {
-      return t('auto.components.skills.SkillDelete.statusFailed', 'Failed — nothing changed')
+      return t('auto.components.skills.SkillDelete.statusFailed', 'Failed: nothing changed')
     }
     case 'deleted': {
       return t('auto.components.skills.SkillDelete.statusDeleted', 'Deleted')

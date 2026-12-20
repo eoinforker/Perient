@@ -14,7 +14,7 @@ function statusLabel(status: SkillSourceStatus, t: Translate = translate): strin
     case 'missing':
       return t('auto.components.skills.sourceStatus.missing', 'Folder not found')
     case 'remote-repo':
-      return t('auto.components.skills.sourceStatus.remoteRepo', 'Remote repo — not scanned')
+      return t('auto.components.skills.sourceStatus.remoteRepo', 'Remote repo: not scanned')
     case 'unavailable':
       return t('auto.components.skills.sourceStatus.unavailable', 'Not scanned')
   }

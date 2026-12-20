@@ -114,12 +114,12 @@ export function MobileAgentLaptopQuietNotice(props: {
     props.names.length === 1
       ? t(
           'agents.triage.laptopQuietOne',
-          '{{desktop}} averages under {{hours}}h/day — offline alerts quieted',
+          '{{desktop}} averages under {{hours}}h/day, offline alerts quieted',
           { desktop: first, hours: OFTEN_OFFLINE_HOURS_PER_DAY }
         )
       : t(
           'agents.triage.laptopQuietOther',
-          '{{count}} computers average under {{hours}}h/day — offline alerts quieted',
+          '{{count}} computers average under {{hours}}h/day, offline alerts quieted',
           { count: props.names.length, hours: OFTEN_OFFLINE_HOURS_PER_DAY }
         )
   return (

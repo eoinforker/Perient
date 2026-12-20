@@ -106,7 +106,7 @@ export const COLOR_OVERRIDE_GROUPS: {
           // xterm has no bold color slot (#6032); explain why saved values are not rendered.
           return translate(
             'auto.components.settings.TerminalWindowSection.605a35d600',
-            'Not applied by the terminal renderer yet — xterm.js has no bold color slot. A saved value is preserved.'
+            'Not applied by the terminal renderer yet, xterm.js has no bold color slot. A saved value is preserved.'
           )
         }
       }

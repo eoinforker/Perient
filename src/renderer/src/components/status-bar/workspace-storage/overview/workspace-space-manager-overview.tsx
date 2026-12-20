@@ -66,12 +66,12 @@ export function WorkspaceSpaceManagerOverview({
         <div className="grid min-w-0 flex-1 grid-cols-4 divide-x divide-border/60">
           <Metric
             label={t('auto.components.status.bar.WorkspaceSpaceManagerPanel.09960d86bd', 'Scanned')}
-            value={analysis ? formatBytes(analysis.totalSizeBytes) : '—'}
+            value={analysis ? formatBytes(analysis.totalSizeBytes) : '-'}
           />
           <Metric
             label={t('workspaceSpace.metric.linkedWorktrees', 'Linked worktrees')}
             shortLabel={t('workspaceSpace.compact.linked', 'Linked')}
-            value={analysis ? formatBytes(analysis.reclaimableBytes) : '—'}
+            value={analysis ? formatBytes(analysis.reclaimableBytes) : '-'}
           />
           <Metric
             label={t(
@@ -83,7 +83,7 @@ export function WorkspaceSpaceManagerOverview({
                 ? analysis.unavailableWorktreeCount > 0
                   ? `${analysis.scannedWorktreeCount}/${analysis.worktreeCount}`
                   : String(analysis.scannedWorktreeCount)
-                : '—'
+                : '-'
             }
           />
           <UpdatedMetric scannedAt={analysis?.scannedAt ?? null} isScanning={isScanning} />

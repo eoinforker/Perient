@@ -211,7 +211,7 @@ export function sessionOptionHomeRow(
       }
       subtitle={
         sessionOptionDispatchUnconfirmed(descriptor)
-          ? t('chat.sessionOptionPickers.dispatchUnconfirmed', 'Sent to the agent — not confirmed')
+          ? t('chat.sessionOptionPickers.dispatchUnconfirmed', 'Sent to the agent, not confirmed')
           : undefined
       }
       disabled={disabled}

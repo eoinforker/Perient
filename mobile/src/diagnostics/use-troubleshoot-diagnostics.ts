@@ -80,7 +80,7 @@ export function useTroubleshootDiagnostics() {
               status: 'fail',
               detail: t(
                 'diagnostics.useTroubleshootDiagnostics.noPairedHosts',
-                'None — scan a QR to pair'
+                'None: scan a QR to pair'
               )
             }
       )

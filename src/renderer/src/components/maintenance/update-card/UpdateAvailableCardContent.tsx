@@ -16,7 +16,7 @@ function ExternallyManagedNote(): React.JSX.Element {
     <p className="text-xs leading-relaxed text-muted-foreground">
       {t(
         'auto.components.UpdateCard.7f1a4c9e02',
-        'Your system package manager installed Ceruden, so update it from there — Ceruden cannot install this release itself.'
+        'Your system package manager installed Ceruden, so update it from there, Ceruden cannot install this release itself.'
       )}
     </p>
   )

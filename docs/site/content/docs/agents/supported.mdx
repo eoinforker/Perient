@@ -5,7 +5,7 @@ description: Explore all coding CLI agents preconfigured in Ceruden, including C
 
 import { Callout } from '@/components/docs/prose'
 
-Ceruden works with **any CLI agent** — the agent combobox just launches a process in a terminal. The following ship preconfigured in the built-in agent picker with one-click launch/setup; deeper hooks, status, usage tracking, structured chat, and account switching are noted where supported.
+Ceruden works with **any CLI agent**. The agent combobox just launches a process in a terminal. The following ship preconfigured in the built-in agent picker with one-click launch/setup; deeper hooks, status, usage tracking, structured chat, and account switching are noted where supported.
 
 <Callout title="Permission safety">
   The defaults below pass each agent's permission-bypass flag for new launches. A worktree is an
@@ -16,7 +16,7 @@ Ceruden works with **any CLI agent** — the agent combobox just launches a proc
 
 ## Permissions default
 
-For new launches, Ceruden pre-fills each supported CLI's permission-bypass flag — `--dangerously-skip-permissions` for Claude, `--dangerously-bypass-approvals-and-sandbox` for Codex, `--yolo` for Gemini / Cursor / Crush / Kimi / Muse / Rovo Dev / Hermes / GitHub Copilot / Command Code, `--mode yolo` for ZCode, plus the equivalent flag for every other agent that exposes one. These flags allow an agent to act without confirming every shell command; review the trust boundary before using them.
+For new launches, Ceruden pre-fills each supported CLI's permission-bypass flag, `--dangerously-skip-permissions` for Claude, `--dangerously-bypass-approvals-and-sandbox` for Codex, `--yolo` for Gemini / Cursor / Crush / Kimi / Muse / Rovo Dev / Hermes / GitHub Copilot / Command Code, `--mode yolo` for ZCode, plus the equivalent flag for every other agent that exposes one. These flags allow an agent to act without confirming every shell command; review the trust boundary before using them.
 
 Use **Settings → Agents → Agent Permissions** when you want to switch all uncustomized terminal-agent launches between **Yolo** and **Manual**. Set the default for new Claude and Codex terminal and structured-chat sessions there as well; an existing chat keeps its own mode. If you already overrode a specific agent's launch arguments or environment, Ceruden leaves that agent alone so the global switch doesn't erase your custom command.
 
@@ -27,7 +27,7 @@ If an agent's CLI is installed outside `PATH`, expand its row in **Settings → 
 | Agent              | Notes                                                                                                                                                                                                                                                   | Docs                                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | Claude Code        | Deep integration: usage, hot-swap, hooks, per-account folders, structured chat                                                                                                                                                                          | [Anthropic](https://docs.anthropic.com/claude/docs/claude-code)                                   |
-| Claude Agent Teams | Disabled by default — enable under Settings → Agents to launch via `ceru claude-teams` with native panes for each teammate                                                                                                                              | [Anthropic](https://code.claude.com/docs/en/agent-teams)                                          |
+| Claude Agent Teams | Disabled by default, enable under Settings → Agents to launch via `ceru claude-teams` with native panes for each teammate                                                                                                                               | [Anthropic](https://code.claude.com/docs/en/agent-teams)                                          |
 | Codex              | Deep integration: usage, hot-swap, structured chat                                                                                                                                                                                                      | [OpenAI](https://github.com/openai/codex)                                                         |
 | Muse Code          | Deep integration: hooks, status, usage, session history; macOS/Linux, trusts the workspace at launch                                                                                                                                                    | [Meta](https://dev.meta.ai/docs/muse-code)                                                        |
 | Grok               | Auto-setup, structured chat, usage                                                                                                                                                                                                                      | [xAI](https://x.ai/cli)                                                                           |
@@ -82,7 +82,7 @@ Cannot find package '@zcode/tui' imported from .../zcode.cjs
 ```
 
 Ceruden's hooks still install correctly in that state, so the symptom looks like a broken integration when
-it is really a CLI that cannot render a session. Use a `zcode` that carries the TUI — build the CLI from
+it is really a CLI that cannot render a session. Use a `zcode` that carries the TUI, build the CLI from
 [`zai-org/ZCode`](https://github.com/zai-org/ZCode) (`apps/zcode-cli`), or install a distribution that
 packages the runtime together with the TUI.
 

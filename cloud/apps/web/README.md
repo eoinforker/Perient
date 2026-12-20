@@ -4,14 +4,14 @@ Zero-dependency static site for **Ceruden** (`ceruden.com`) and its mascot **Cer
 
 ## Contents
 
-- `site.css`, `site.js` — the shared shell on every page: theme tokens (Daylight and Obsidian), sticky nav with mobile menu, buttons, footer, Idle Den overlay
-- `index.html`, `home.css`, `home.js` — home page: sky hero with draggable floating companions, real app screenshots by tab, feature tiles, the den picker, install panel
-- `plugins.html`, `plugins.js`, `styles.css`, `assets/plugins-catalog.js` — searchable plugin directory
-- `idle-den.js` — pixel-art Cerufox Den screensaver; opens only from a `[data-open-idle-den]` button or the `I` key
-- `assets/screens/*.webp` — real app captures used on the home page
-- `assets/mascots/*.webp` — 20 Cerufox companions (`A1`–`T1`) plus dark-mode `-rim.webp` cut-outs
-- `_headers` — strict Content-Security-Policy and cache headers. Inline `style=""` attributes are blocked, so set per-element values with classes or from JS. If you change the inline theme bootstrap `<script>` in either page, update its `sha256` in `_headers`.
-- `index.md`, `llms.txt` — machine-readable description of the product
+- `site.css`, `site.js`, the shared shell on every page: theme tokens (Daylight and Obsidian), sticky nav with mobile menu, buttons, footer, Idle Den overlay
+- `index.html`, `home.css`, `home.js`, home page: sky hero with draggable floating companions, real app screenshots by tab, feature tiles, the den picker, install panel
+- `plugins.html`, `plugins.js`, `styles.css`, `assets/plugins-catalog.js`, searchable plugin directory
+- `idle-den.js`, pixel-art Cerufox Den screensaver; opens only from a `[data-open-idle-den]` button or the `I` key
+- `assets/screens/*.webp`, real app captures used on the home page
+- `assets/mascots/*.webp`, 20 Cerufox companions (`A1`–`T1`) plus dark-mode `-rim.webp` cut-outs
+- `_headers`, strict Content-Security-Policy and cache headers. Inline `style=""` attributes are blocked, so set per-element values with classes or from JS. If you change the inline theme bootstrap `<script>` in either page, update its `sha256` in `_headers`.
+- `index.md`, `llms.txt`, machine-readable description of the product
 
 ## Local preview
 

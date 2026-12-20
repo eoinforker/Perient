@@ -127,7 +127,7 @@ export function buildPerientQuickActions({
     actions.push({
       id: `perient-atmosphere-${atmosphere.id}`,
       kind: 'action',
-      title: t('perient.commandPalette.switchAtmosphere', 'Ceruden: Switch Atmosphere — {{name}}', {
+      title: t('perient.commandPalette.switchAtmosphere', 'Ceruden: Switch Atmosphere: {{name}}', {
         name
       }),
       description: t(

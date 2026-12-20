@@ -59,7 +59,7 @@ export function TerminalSleepingPaneOverlay({
             <div className="text-sm font-medium text-foreground">
               {t(
                 'auto.components.terminal.pane.TerminalSleepingPaneOverlay.title',
-                'Sleeping — click to resume'
+                'Sleeping: click to resume'
               )}
             </div>
             <div className="text-xs text-muted-foreground">{sleepingReasonDetail(reason, t)}</div>

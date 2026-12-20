@@ -67,43 +67,43 @@ export function getTitle(
       case 'setup':
         return t(
           'auto.components.sidebar.CerudenYamlTrustDialog.setupChangedTitle',
-          "{{repo}}'s setup script changed — run the new version?",
+          "{{repo}}'s setup script changed. Run the new version?",
           repo
         )
       case 'initialize':
         return t(
           'auto.components.sidebar.CerudenYamlTrustDialog.initializeChangedTitle',
-          "{{repo}}'s initialize script changed — run the new version?",
+          "{{repo}}'s initialize script changed. Run the new version?",
           repo
         )
       case 'refresh':
         return t(
           'auto.components.sidebar.CerudenYamlTrustDialog.refreshChangedTitle',
-          "{{repo}}'s refresh script changed — run the new version?",
+          "{{repo}}'s refresh script changed. Run the new version?",
           repo
         )
       case 'commands':
         return t(
           'auto.components.sidebar.CerudenYamlTrustDialog.commandsChangedTitle',
-          "{{repo}}'s project commands changed — run the new version?",
+          "{{repo}}'s project commands changed. Run the new version?",
           repo
         )
       case 'archive':
         return t(
           'auto.components.sidebar.CerudenYamlTrustDialog.archiveChangedTitle',
-          "{{repo}}'s archive script changed — run the new version?",
+          "{{repo}}'s archive script changed. Run the new version?",
           repo
         )
       case 'issueCommand':
         return t(
           'auto.components.sidebar.CerudenYamlTrustDialog.issueCommandChangedTitle',
-          "{{repo}}'s issue command changed — run the new version?",
+          "{{repo}}'s issue command changed. Run the new version?",
           repo
         )
       case 'vmRecipe':
         return t(
           'auto.components.sidebar.CerudenYamlTrustDialog.vmRecipeChangedTitle',
-          "{{repo}}'s VM recipe changed — run the new version?",
+          "{{repo}}'s VM recipe changed. Run the new version?",
           repo
         )
     }

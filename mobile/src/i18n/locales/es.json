@@ -325,7 +325,7 @@
       "reconnect": "Reconectar"
     },
     "useBrowserCommands": {
-      "deliveryUnconfirmed": "Envío sin confirmar — revisa la página antes de reintentarlo",
+      "deliveryUnconfirmed": "Envío sin confirmar: revisa la página antes de reintentarlo",
       "dialogAnswerFailed": "Esa respuesta no llegó a la página.",
       "typingFailed": "El texto no llegó a la página"
     },
@@ -757,7 +757,7 @@
       "signInForModels": "Inicia sesión para ver los modelos que puedes usar."
     },
     "sessionOptionPickers": {
-      "dispatchUnconfirmed": "Enviado al agente — sin confirmar",
+      "dispatchUnconfirmed": "Enviado al agente: sin confirmar",
       "modelFullAccessLabel": "Modelo, {{value}}, acceso total",
       "modelLabel": "Modelo, {{value}}",
       "permissions": "Permisos",
@@ -2560,8 +2560,8 @@
       "hostFallback": "Host",
       "hostOffline": "{{host}} está sin conexión",
       "hostOfflineDetail": "Comprueba que no esté en reposo, que Ceruden esté en ejecución y que hayas iniciado sesión.",
-      "labelWithHint": "{{label}} — {{hint}}",
-      "pairingInvalid": "Emparejamiento no válido — vuelve a emparejar tu escritorio",
+      "labelWithHint": "{{label}}, {{hint}}",
+      "pairingInvalid": "Emparejamiento no válido: vuelve a emparejar tu escritorio",
       "relayAccessRefreshDetail": "Conéctate una vez en la misma red que {{host}} para renovar el acceso a Relay. Si Relay sigue rechazándolo, vuelve a emparejar",
       "rePairDetail": "Vuelve a emparejar tu escritorio.",
       "reconnecting": "Reconectando…",
@@ -2650,8 +2650,8 @@
       "vpnIssue": "Hay otra VPN activada",
       "firewallIssue": "El puerto {{port}} está bloqueado",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
-      "keepTailscaleOn": "Las direcciones de host como 100.x.x.x o *.ts.net se conectan a través de Tailscale — mantenlo ACTIVADO.",
-      "macosFirewall": "macOS: Ajustes del Sistema → Red → Firewall — permite las conexiones de Ceruden.",
+      "keepTailscaleOn": "Las direcciones de host como 100.x.x.x o *.ts.net se conectan a través de Tailscale, mantenlo ACTIVADO.",
+      "macosFirewall": "macOS: Ajustes del Sistema → Red → Firewall, permite las conexiones de Ceruden.",
       "notificationNetwork": "Prueba con datos móviles u otra red Wi-Fi. Si las alertas llegan tras cambiar de red, es posible que tu red esté retrasando la entrega.",
       "openDesktop": "Ceruden debe estar abierto en tu escritorio para aceptar conexiones.",
       "pairAfterUpdate": "Tras una actualización, puede que debas volver a emparejar mediante un código QR.",
@@ -2666,7 +2666,7 @@
       "updateTailscale": "Actualiza la app de Tailscale: las versiones recientes corrigen errores de reconexión.",
       "vpnRouting": "Las VPN distintas de Tailscale pueden dirigir el tráfico local a través de un servidor remoto.",
       "wifiSignal": "Comprueba la intensidad de la señal WiFi en tu teléfono.",
-      "windowsFirewall": "Windows: Firewall de Windows Defender → Permitir una aplicación — habilita Ceruden para redes privadas."
+      "windowsFirewall": "Windows: Firewall de Windows Defender → Permitir una aplicación, habilita Ceruden para redes privadas."
     },
     "troubleshootView": {
       "commonIssues": "Problemas comunes",
@@ -2686,7 +2686,7 @@
       "hosts": "Hosts",
       "internet": "Internet",
       "noConnection": "Sin conexión",
-      "noPairedHosts": "Ninguno — escanea un QR para emparejar",
+      "noPairedHosts": "Ninguno: escanea un QR para emparejar",
       "pairedCount": "Emparejados: {{count}}",
       "pairedHosts": "Hosts emparejados",
       "platform": "Plataforma",
@@ -4707,7 +4707,7 @@
     },
     "useNativeChatStop": {
       "stopNotSent": "No se envió la orden de detener",
-      "stopUnconfirmed": "Detención no confirmada — revisa el chat antes de reintentar",
+      "stopUnconfirmed": "Detención no confirmada: revisa el chat antes de reintentar",
       "terminalNotReady": "No se envió la orden de detener (el terminal no está listo)"
     },
     "usePanelRouteActions": {
@@ -4964,7 +4964,7 @@
     },
     "presentation": {
       "loadingTabs": "Cargando pestañas",
-      "tapToRetry": "{{status}} — toca para reintentar"
+      "tapToRetry": "{{status}}, toca para reintentar"
     },
     "documentReaders": {
       "markdownFailed": "No se pudo cargar el Markdown",
@@ -5414,7 +5414,7 @@
       "publishBranchFirstToSync": "Publica la rama primero para sincronizar commits",
       "resolveConflicts": "Resuelve los conflictos antes de hacer commit",
       "stageFile": "Haz stage de al menos un archivo para crear un commit",
-      "useCommitAndForcePush": "Usa Commit y Force Push — el remoto solo tiene copias antiguas de commits locales"
+      "useCommitAndForcePush": "Usa Commit y Force Push, el remoto solo tiene copias antiguas de commits locales"
     },
     "commitFailurePanel": {
       "fix": "Arreglar",
@@ -5689,8 +5689,8 @@
       "forcePush": "Force Push",
       "linkedReviewBranchExists": "La rama de review vinculada ya existe",
       "linkedReviewTargetUnavailable": "El destino de la rama de review vinculada no está disponible",
-      "nothingNewToFastForward": "No hay nada nuevo para hacer fast-forward — el remoto solo tiene copias antiguas de commits locales",
-      "nothingNewToPull": "No hay nada nuevo para hacer pull — el remoto solo tiene copias antiguas de commits locales",
+      "nothingNewToFastForward": "No hay nada nuevo para hacer fast-forward, el remoto solo tiene copias antiguas de commits locales",
+      "nothingNewToPull": "No hay nada nuevo para hacer pull, el remoto solo tiene copias antiguas de commits locales",
       "nothingToFastForward": "No hay nada para hacer fast-forward",
       "nothingToForcePush": "No hay nada para hacer force push",
       "nothingToForcePushTo": "No hay nada para hacer force push a {{upstreamName}}",
@@ -5727,7 +5727,7 @@
       "sync": "Sincronizar",
       "tryFastForwardPull": "Intenta un pull con fast-forward; git puede rechazar los commits locales",
       "tryRegularPush": "Intenta un push normal; git puede requerir force push",
-      "useForcePushToSync": "Usa Force Push — el remoto solo tiene copias antiguas de commits locales"
+      "useForcePushToSync": "Usa Force Push: el remoto solo tiene copias antiguas de commits locales"
     },
     "runners": {
       "actionFailed": "No se pudo realizar la acción de control de código fuente"
@@ -7252,8 +7252,8 @@
         "errors": {
           "opencodeInvalidWorkspaceId": "Formato de ID de espacio de trabajo no válido",
           "sessionCookieNotConfigured": "Cookie de sesión no configurada",
-          "opencodeNoAuthCookie": "No se encontró ninguna cookie de autenticación — pega el encabezado Cookie completo desde las DevTools de opencode.ai",
-          "opencodeNoWorkspaceId": "No se encontró ningún ID de espacio de trabajo — configura un ID de espacio de trabajo personalizado en los ajustes",
+          "opencodeNoAuthCookie": "No se encontró ninguna cookie de autenticación, pega el encabezado Cookie completo desde las DevTools de opencode.ai",
+          "opencodeNoWorkspaceId": "No se encontró ningún ID de espacio de trabajo, configura un ID de espacio de trabajo personalizado en los ajustes",
           "opencodeNoWorkspaceIdShort": "No se encontró ningún ID de espacio de trabajo",
           "workspacesFetchFailed": "No se pudieron obtener los espacios de trabajo ({{status}})",
           "usagePageFetchFailed": "No se pudo obtener la página de uso ({{status}})",
@@ -7261,7 +7261,7 @@
           "couldNotParseUsageAnyWorkspace": "No se pudieron analizar los datos de uso de ningún espacio de trabajo disponible",
           "minimaxCookieNotConfigured": "Cookie de sesión de MiniMax no configurada",
           "minimaxSessionExpired": "La sesión de MiniMax expiró. Reemplaza la cookie de MiniMax en Ajustes.",
-          "minimaxAuthCookieMissing": "No se encontró la cookie de autenticación de MiniMax — pega un encabezado Cookie con _token",
+          "minimaxAuthCookieMissing": "No se encontró la cookie de autenticación de MiniMax, pega un encabezado Cookie con _token",
           "minimaxModelUsageMissing": "No se encontraron datos de uso de MiniMax para el modelo configurado",
           "minimaxCookieDecryptFailed": "No se pudo descifrar la cookie de sesión de MiniMax",
           "kimiNotSignedIn": "No has iniciado sesión en Kimi Code",
@@ -7274,10 +7274,10 @@
           "kimiSessionExpiredWslDefault": "La sesión de Kimi caducó; ejecuta kimi en la distribución predeterminada de WSL y vuelve a consultar el uso.",
           "kimiUsageUnauthorizedHttp": "Solicitud de uso de Kimi no autorizada (HTTP {{status}})",
           "kimiUsageFailedHttp": "La solicitud de uso de Kimi falló (HTTP {{status}})",
-          "grokNotSignedIn": "No has iniciado sesión en Grok — ejecuta grok login",
+          "grokNotSignedIn": "No has iniciado sesión en Grok, ejecuta grok login",
           "grokAuthInvalid": "El archivo de autenticación de Grok no es válido",
           "grokAuthUnreadable": "No se pudo leer el archivo de autenticación de Grok",
-          "grokSignInExpired": "El inicio de sesión de Grok expiró — ejecuta grok en el equipo donde se ejecuta Ceruden e inicia sesión si se te pide. No hace falta enviar ningún mensaje de chat.",
+          "grokSignInExpired": "El inicio de sesión de Grok expiró, ejecuta grok en el equipo donde se ejecuta Ceruden e inicia sesión si se te pide. No hace falta enviar ningún mensaje de chat.",
           "grokBillingConfigMissing": "La respuesta de facturación de Grok no incluyó la configuración",
           "grokBillingUsageMissing": "La respuesta de facturación de Grok no incluyó el uso de créditos",
           "grokUsageUnauthorizedHttp": "Solicitud de uso de Grok no autorizada (HTTP {{status}})",
@@ -7301,7 +7301,7 @@
           "noCredentials": "Sin credenciales",
           "fetchAborted": "Se canceló la consulta de límites de uso",
           "failedToLoadUsage": "No se pudieron cargar los datos de uso",
-          "ptyUsageTimeout": "Tiempo de espera de PTY agotado — el panel /usage no se mostró",
+          "ptyUsageTimeout": "Tiempo de espera de PTY agotado, el panel /usage no se mostró",
           "cliExitedBeforeUsage": "La CLI se cerró antes de mostrar /usage",
           "cliExitedBeforeStatus": "La CLI se cerró antes de que el estado estuviera disponible",
           "quotaFetchFailed": "No se pudo obtener la cuota ({{status}})",
@@ -7319,7 +7319,7 @@
           "rpcFailed": "Error de RPC",
           "signInWithChatgpt": "Inicia sesión con ChatGPT",
           "codexCliNotFound": "No se encontró Codex CLI",
-          "codexCliCannotRun": "Se encontró Codex CLI, pero no se pudo ejecutar — puede que Node.js no esté en tu PATH",
+          "codexCliCannotRun": "Se encontró Codex CLI, pero no se pudo ejecutar, puede que Node.js no esté en tu PATH",
           "rpcProcessExited": "El proceso RPC se cerró inesperadamente",
           "ptyTimeout": "Tiempo de espera de PTY agotado",
           "failedToParseCliOutput": "No se pudo analizar la salida de la CLI",
@@ -7328,12 +7328,12 @@
           "codexResetFailedHttp": "No se pudo restablecer Codex: HTTP {{status}}",
           "codexResetUnknownOutcome": "Resultado desconocido del restablecimiento de Codex",
           "codexResetIdempotencyRequired": "Se requiere una clave de idempotencia para restablecer Codex",
-          "noSubscriptionApiKeyBilling": "Sin plan de suscripción — facturación por clave de API",
+          "noSubscriptionApiKeyBilling": "Sin plan de suscripción, facturación por clave de API",
           "claudeWaitingCredentialRotate": "La actualización del uso de Claude está esperando a que la terminal activa de Claude rote sus credenciales.",
           "unknown": "Error desconocido",
           "codexTemporarilyRateLimited": "El uso de Codex está limitado temporalmente por límite de frecuencia.",
-          "copilotNoLocalSignIn": "No se encontró ninguna sesión de GitHub Copilot CLI en este equipo — ejecuta `copilot login` en una terminal.",
-          "copilotNoWslSignIn": "No se encontró ninguna sesión de GitHub Copilot CLI en WSL ({{distro}}) — ejecuta `copilot login` allí.",
+          "copilotNoLocalSignIn": "No se encontró ninguna sesión de GitHub Copilot CLI en este equipo, ejecuta `copilot login` en una terminal.",
+          "copilotNoWslSignIn": "No se encontró ninguna sesión de GitHub Copilot CLI en WSL ({{distro}}), ejecuta `copilot login` allí.",
           "copilotUnexpectedUsageResponse": "Respuesta inesperada de la API de uso de GitHub Copilot.",
           "copilotCreditsNotReadYet": "Se encontró el inicio de sesión de Copilot CLI, pero aún no se pudieron leer los créditos de IA. Ejecuta un comando de Copilot CLI o inicia sesión en la misma cuenta con `gh auth login`.",
           "grokRefreshCancelled": "Se canceló la actualización del uso de Grok.",

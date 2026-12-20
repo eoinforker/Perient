@@ -176,7 +176,7 @@ export function WslHostRow({
               ? wslHostDeferredUpdateLine(deferred, t)
               : `${unavailableLabel ?? getWslHostRowDetail(status, t)}${
                   !unavailableLabel && status?.detail
-                    ? ` — ${wslHostStatusDetailMessage(status)}`
+                    ? ` · ${wslHostStatusDetailMessage(status)}`
                     : ''
                 }`}
         </span>

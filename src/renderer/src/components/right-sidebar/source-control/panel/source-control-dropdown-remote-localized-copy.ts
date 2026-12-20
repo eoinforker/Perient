@@ -110,7 +110,7 @@ export function localizedRemoteCopy(t: Translate = translate): RemoteDropdownCop
     ),
     nothingNewToPull: t(
       'auto.components.right.sidebar.source.control.dropdown.items.titleNothingNewToPull',
-      'Nothing new to pull — remote only has older copies of local commits'
+      'Nothing new to pull, remote only has older copies of local commits'
     ),
     nothingToPull: t(
       'auto.components.right.sidebar.source.control.dropdown.items.titleNothingToPull',
@@ -126,7 +126,7 @@ export function localizedRemoteCopy(t: Translate = translate): RemoteDropdownCop
     ),
     nothingNewToFastForward: t(
       'auto.components.right.sidebar.source.control.dropdown.items.titleNothingNewToFastForward',
-      'Nothing new to fast-forward — remote only has older copies of local commits'
+      'Nothing new to fast-forward, remote only has older copies of local commits'
     ),
     nothingToFastForward: t(
       'auto.components.right.sidebar.source.control.dropdown.items.titleNothingToFastForward',
@@ -146,7 +146,7 @@ export function localizedRemoteCopy(t: Translate = translate): RemoteDropdownCop
     ),
     useForcePushToSync: t(
       'auto.components.right.sidebar.source.control.dropdown.items.titleUseForcePushToSync',
-      'Use Force Push — remote only has older copies of local commits'
+      'Use Force Push: remote only has older copies of local commits'
     ),
     branchUpToDate: t(
       'auto.components.right.sidebar.source.control.dropdown.items.titleBranchUpToDate',

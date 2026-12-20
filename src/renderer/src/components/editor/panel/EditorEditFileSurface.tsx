@@ -210,7 +210,7 @@ export function EditorEditFileSurface({
         <PluginEditorSourceFallbackNotice fileId={activeFile.id} filePath={activeFile.filePath} />
         <PluginFileTypeSuggestion filePath={activeFile.filePath} />
         <div className="flex flex-1 flex-col items-center justify-center gap-3 text-sm text-muted-foreground">
-          {t('auto.components.editor.EditorContent.b9de81ba52', 'Binary file — cannot display')}
+          {t('auto.components.editor.EditorContent.b9de81ba52', 'Binary file: cannot display')}
           {fileContent.byteSource && (
             <BinaryFileDefaultAppButton key={activeFile.id} source={fileContent.byteSource} />
           )}

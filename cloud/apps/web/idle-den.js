@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ceruden — Cerulean Pine Forest & Cerufox Den Idle Screensaver
+   Ceruden: Cerulean Pine Forest & Cerufox Den Idle Screensaver
    Pure Canvas 2D pixel art · Zero dependencies · Strict CSP compliant
    Opens only on request, via a [data-open-idle-den] button or `I`
    ========================================================================== */

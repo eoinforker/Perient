@@ -127,7 +127,7 @@ function localizedCommitCopy(t: Translate = translate): CommitDropdownCopy {
     ),
     useCommitAndForcePush: t(
       'auto.components.right.sidebar.source.control.dropdown.items.titleUseForcePush',
-      'Use Commit & Force Push — remote only has older copies of local commits'
+      'Use Commit & Force Push, remote only has older copies of local commits'
     ),
     commitThenPullPush: t(
       'auto.components.right.sidebar.source.control.dropdown.items.titleCommitThenPullPush',

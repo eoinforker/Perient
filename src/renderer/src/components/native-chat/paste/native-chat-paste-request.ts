@@ -27,6 +27,6 @@ export class NativeChatPasteRequest extends Event {
 export function nativeChatPasteUnavailableNotice(): string {
   return translate(
     'components.native-chat.composer.pasteUnavailable',
-    "Can't paste — this chat isn't accepting input right now."
+    "Can't paste. This chat isn't accepting input right now."
   )
 }

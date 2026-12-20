@@ -183,7 +183,7 @@
     },
     "pairScan": {
       "connecting": "Bağlanılıyor…",
-      "invalidPairingCode": "Geçerli bir eşleştirme kodu değil — bilgisayarınızdan kopyalayıp yeniden yapıştırın",
+      "invalidPairingCode": "Geçerli bir eşleştirme kodu değil, bilgisayarınızdan kopyalayıp yeniden yapıştırın",
       "invalidQrCode": "Geçerli bir Ceruden QR kodu değil",
       "openSettings": "Ayarları Aç",
       "pairingFailed": "Eşleştirme yapılamadı: {{error}}",
@@ -318,7 +318,7 @@
       "reconnect": "Yeniden bağlan"
     },
     "useBrowserCommands": {
-      "deliveryUnconfirmed": "Gönderim doğrulanamadı — yeniden denemeden önce sayfayı kontrol edin",
+      "deliveryUnconfirmed": "Gönderim doğrulanamadı: yeniden denemeden önce sayfayı kontrol edin",
       "dialogAnswerFailed": "Yanıt sayfaya ulaşmadı.",
       "typingFailed": "Yazılan metin sayfaya ulaşmadı"
     },
@@ -624,7 +624,7 @@
     },
     "sendError": {
       "dismiss": "Kapat",
-      "deliveryUnconfirmed": "Teslimat doğrulanamadı — yeniden denemeden önce sohbeti kontrol edin",
+      "deliveryUnconfirmed": "Teslimat doğrulanamadı: yeniden denemeden önce sohbeti kontrol edin",
       "deliveryUnconfirmedRestored": "Doğrulanamadı. Yazma kutusuna geri yüklendi.",
       "notSentDisconnected": "Mesaj gönderilemedi (bağlantı kesildi)",
       "skillFileLimit": "Mesaj gönderilemedi. En fazla {{max}} beceri dosyası seçili tutun ve yeniden deneyin."
@@ -675,21 +675,21 @@
       "resumeSending": "Kuyruktaki mesajları göndermeye devam et",
       "sendAll": "Tümünü gönder",
       "alreadySent": "Bu mesaj zaten gönderildi.",
-      "alreadySentInComposer": "Zaten gönderildi — metniniz hâlâ yazma kutusunda.",
+      "alreadySentInComposer": "Zaten gönderildi: metniniz hâlâ yazma kutusunda.",
       "cannotEdit": "Bu mesaj düzenlenemez.",
       "editInChatBox": "Düzenlemeniz sohbet kutusunda.",
       "queueChangedMove": "Bu kuyruk değişti. Mesajı taşımayı yeniden deneyin.",
       "reconnectToEdit": "Düzenlemek için yeniden bağlanın.",
       "couldNotSend": "Gönderilemedi",
       "couldNotSendRetryAfterTurn": "Gönderilemedi · Bu turdan sonra yeniden deneyin",
-      "sendFailedWaitForAgent": "Gönderilemedi — ajan bitirdiğinde yeniden denemek için Gönder’e dokunun",
+      "sendFailedWaitForAgent": "Gönderilemedi: ajan bitirdiğinde yeniden denemek için Gönder’e dokunun",
       "stoppedBeforeSent": "Gönderilmeden önce durduruldu"
     },
     "offlineQueue": {
-      "failed": "Gönderilemedi — yeniden denemek için Gönder'e dokunun",
+      "failed": "Gönderilemedi: yeniden denemek için Gönder'e dokunun",
       "waitingFor": "{{host}} geri geldiğinde gönderilecek",
       "waiting": "Masaüstü geri geldiğinde gönderilecek",
-      "behind": "Bekliyor — öndeki bir mesajın ilgilenilmesi gerekiyor",
+      "behind": "Bekliyor: öndeki bir mesajın ilgilenilmesi gerekiyor",
       "closed": "Ceruden kapanmadan önce gönderilmedi"
     },
     "receipt": {
@@ -1580,16 +1580,16 @@
     "promptSend": {
       "answerInTerminalView": "Bu soruyu terminal görünümünde yanıtlayın",
       "answerNotSent": "Yanıt gönderilemedi",
-      "answerNotSentCheckChat": "Yanıt gönderilemedi — yeniden denemeden önce sohbeti kontrol edin",
+      "answerNotSentCheckChat": "Yanıt gönderilemedi: yeniden denemeden önce sohbeti kontrol edin",
       "answerNotSentDisconnected": "Yanıt gönderilemedi (bağlantı kesildi)",
-      "answerPartlySent": "Yanıt kısmen gönderildi — yeniden denemeden önce sohbeti kontrol edin",
-      "answerUnconfirmed": "Yanıt doğrulanamadı — yeniden denemeden önce sohbeti kontrol edin",
+      "answerPartlySent": "Yanıt kısmen gönderildi: yeniden denemeden önce sohbeti kontrol edin",
+      "answerUnconfirmed": "Yanıt doğrulanamadı: yeniden denemeden önce sohbeti kontrol edin",
       "cancelNotSent": "İptal gönderilemedi",
       "cancelNotSentDisconnected": "İptal gönderilemedi (bağlantı kesildi)",
-      "cancelUnconfirmed": "İptal doğrulanamadı — yeniden denemeden önce sohbeti kontrol edin",
+      "cancelUnconfirmed": "İptal doğrulanamadı: yeniden denemeden önce sohbeti kontrol edin",
       "responseNotSent": "Yanıt gönderilemedi",
       "responseNotSentDisconnected": "Yanıt gönderilemedi (bağlantı kesildi)",
-      "responseUnconfirmed": "Yanıt doğrulanamadı — yeniden denemeden önce sohbeti kontrol edin"
+      "responseUnconfirmed": "Yanıt doğrulanamadı: yeniden denemeden önce sohbeti kontrol edin"
     },
     "listHeader": {
       "earlierUnavailable": "Önceki mesajlar yüklenemiyor.",
@@ -1812,7 +1812,7 @@
       "name": "Tuşta gösterilecek ad"
     },
     "dictationSetupSheet": {
-      "description": "Bir model indirin veya seçin ve eşleştirilmiş bilgisayarda sesli yazmayı etkinleştirin — tümünü buradan yapabilirsiniz.",
+      "description": "Bir model indirin veya seçin ve eşleştirilmiş bilgisayarda sesli yazmayı etkinleştirin, tümünü buradan yapabilirsiniz.",
       "download": "İndir",
       "hostUpdateFeature": "Sesli yazma daha yeni bir sürüm gerektirir.",
       "downloadFailed": "İndirme tamamlanamadı",
@@ -2040,9 +2040,9 @@
     },
     "prSidebar": {
       "loading": "Pull request yükleniyor…",
-      "notPermitted": "İzin verilmiyor — GitHub hesabınız bağlı değil.",
+      "notPermitted": "İzin verilmiyor: GitHub hesabınız bağlı değil.",
       "retryLoading": "Pull request'i yüklemeyi yeniden dene",
-      "notPermittedGitLab": "İzin verilmedi — GitLab hesabınız bağlı değil.",
+      "notPermittedGitLab": "İzin verilmedi: GitLab hesabınız bağlı değil.",
       "loadingMr": "Merge request yükleniyor…",
       "retryLoadingMr": "Merge request yüklemeyi yeniden dene"
     },
@@ -2492,8 +2492,8 @@
       "hostFallback": "Sunucu",
       "hostOffline": "{{host}} çevrimdışı",
       "hostOfflineDetail": "Bilgisayarınızın uyanık, Ceruden'nın çalışır durumda ve oturumunuzun açık olduğunu kontrol edin",
-      "labelWithHint": "{{label}} — {{hint}}",
-      "pairingInvalid": "Eşleştirme geçersiz — bilgisayarınızla yeniden eşleştirin",
+      "labelWithHint": "{{label}}, {{hint}}",
+      "pairingInvalid": "Eşleştirme geçersiz: bilgisayarınızla yeniden eşleştirin",
       "relayAccessRefreshDetail": "Relay erişimini yenilemek için {{host}} ile aynı ağda bir kez bağlanın. Relay hâlâ reddederse yeniden eşleştirin",
       "rePairDetail": "Bilgisayarınızla yeniden eşleştirin",
       "reconnecting": "Yeniden bağlanılıyor…",
@@ -2575,23 +2575,23 @@
       "checkTailnet": "Bilgisayarınızın uyku modunda olmadığını ve tailnet ağınızda bağlı göründüğünü kontrol edin.",
       "disableVpn": "Bu VPN'i devre dışı bırakın veya bölünmüş tünellemeyi / \"Allow LAN\" seçeneğini etkinleştirin.",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
-      "keepTailscaleOn": "100.x.x.x veya *.ts.net gibi sunucu adreslerine Tailscale üzerinden bağlanılır — Tailscale'i AÇIK tutun.",
-      "macosFirewall": "macOS: System Settings → Network → Firewall — Ceruden'ya izin verin.",
+      "keepTailscaleOn": "100.x.x.x veya *.ts.net gibi sunucu adreslerine Tailscale üzerinden bağlanılır, Tailscale'i AÇIK tutun.",
+      "macosFirewall": "macOS: System Settings → Network → Firewall, Ceruden'ya izin verin.",
       "notificationNetwork": "Hücresel bağlantıyı veya başka bir Wi-Fi ağını deneyin. Ağ değiştirdikten sonra bildirimler geliyorsa ağınız iletimi geciktiriyor olabilir.",
       "openDesktop": "Bağlantıları kabul edebilmesi için bilgisayarınızda Ceruden açık olmalıdır.",
       "pairAfterUpdate": "Güncellemeden sonra QR koduyla yeniden eşleştirme yapmanız gerekebilir.",
       "reconnectWifi": "Her iki cihazda da WiFi ağına yeniden bağlanmayı deneyin.",
       "restartBothApps": "Zaman aşımı devam ederse her iki uygulamayı da yeniden başlatın.",
-      "restartDesktop": "Ceruden'yı yeniden başlatmayı deneyin — mobil bağlantı sunucusu uygulama açıldığında başlar.",
+      "restartDesktop": "Ceruden'yı yeniden başlatmayı deneyin, mobil bağlantı sunucusu uygulama açıldığında başlar.",
       "restartTailscale": "iOS/Android'de tünel bağlantısı fark edilmeden takılabilir: Tailscale uygulamasında Tailscale'i kapatıp yeniden açın.",
-      "restrictedNetwork": "Kurum/okul ağları P2P bağlantılarını engelleyebilir — kişisel erişim noktasını deneyin.",
+      "restrictedNetwork": "Kurum/okul ağları P2P bağlantılarını engelleyebilir, kişisel erişim noktasını deneyin.",
       "retryHost": "Sunucu listesine dönün ve yeniden denemek için sunucunuza dokunun.",
       "sameNetwork": "Her iki cihaz da aynı LAN üzerinde olmalıdır (Tailscale üzerinden bağlı değillerse).",
       "sameSubnet": "Ethernet ve WiFi aynı alt ağda olmalıdır.",
-      "updateTailscale": "Tailscale uygulamasını güncelleyin — son sürümler yeniden bağlanma hatalarını giderir.",
+      "updateTailscale": "Tailscale uygulamasını güncelleyin: son sürümler yeniden bağlanma hatalarını giderir.",
       "vpnRouting": "Tailscale dışındaki VPN'ler yerel trafiği uzak bir sunucu üzerinden yönlendirebilir.",
       "wifiSignal": "Telefonunuzdaki WiFi sinyal gücünü kontrol edin.",
-      "windowsFirewall": "Windows: Defender Firewall → Allow app — Ceruden'yı Private ağlarda etkinleştirin.",
+      "windowsFirewall": "Windows: Defender Firewall → Allow app, Ceruden'yı Private ağlarda etkinleştirin.",
       "notificationsIssue": "Bildirimler gelmiyor",
       "wifiIssue": "Aynı Wi-Fi ağına bağlı değil",
       "desktopIssue": "Ceruden bilgisayarda çalışmıyor",
@@ -2617,7 +2617,7 @@
       "hosts": "Sunucular",
       "internet": "İnternet",
       "noConnection": "Bağlantı yok",
-      "noPairedHosts": "Yok — eşleştirmek için bir QR kodu tarayın",
+      "noPairedHosts": "Yok: eşleştirmek için bir QR kodu tarayın",
       "pairedCount": "{{count}} sunucu eşleştirildi",
       "pairedHosts": "Eşleştirilmiş sunucular",
       "platform": "Platform",
@@ -2716,7 +2716,7 @@
     },
     "hostReachability": {
       "cannotReach": "{{host}} ana bilgisayarına ulaşılamıyor",
-      "cannotReachTailscale": "{{host}} ana bilgisayarına ulaşılamıyor — Tailscale'i kontrol edin",
+      "cannotReachTailscale": "{{host}} ana bilgisayarına ulaşılamıyor, Tailscale'i kontrol edin",
       "invalidEndpoint": "geçersiz uç nokta"
     }
   },
@@ -4458,7 +4458,7 @@
       "messageNotSent": "Mesaj gönderilmedi"
     },
     "tabStrip": {
-      "checkingCapabilities": "Masaüstü özellikleri kontrol ediliyor — birazdan tekrar deneyin"
+      "checkingCapabilities": "Masaüstü özellikleri kontrol ediliyor, birazdan tekrar deneyin"
     },
     "terminalActionSheetActions": {
       "clearTerminal": "Terminali Temizle",
@@ -4579,7 +4579,7 @@
     },
     "useNativeChatStop": {
       "stopNotSent": "Durdurma isteği gönderilemedi",
-      "stopUnconfirmed": "Durdurma doğrulanamadı — tekrar denemeden önce sohbeti kontrol edin",
+      "stopUnconfirmed": "Durdurma doğrulanamadı: tekrar denemeden önce sohbeti kontrol edin",
       "terminalNotReady": "Durdurma isteği gönderilemedi (terminal hazır değil)"
     },
     "usePanelRouteActions": {
@@ -4838,7 +4838,7 @@
     },
     "presentation": {
       "loadingTabs": "Sekmeler yükleniyor",
-      "tapToRetry": "{{status}} — yeniden denemek için dokunun"
+      "tapToRetry": "{{status}}, yeniden denemek için dokunun"
     },
     "documentReaders": {
       "markdownFailed": "Markdown yüklenemedi",
@@ -4929,7 +4929,7 @@
       "multilineConfirmMessage": "Bu terminal her satır sonunu Enter olarak algılayabilir ve satırları ayrı komutlar olarak çalıştırabilir.",
       "multilineTrailingBreak": "Satır sonuyla bitiyor; bu, Enter tuşuna basabilir.",
       "multilineConfirmAction": "Yine de gönder",
-      "unbracketedBlocked": "Gönderilmedi — göndermeden önce çok satırlı kaydı inceleyin"
+      "unbracketedBlocked": "Gönderilmedi: göndermeden önce çok satırlı kaydı inceleyin"
     },
     "agentLaunch": {
       "reservationTaken": "Ajan başlatılamadı. Yeniden deneyin.",
@@ -5270,7 +5270,7 @@
       "publishBranchFirstToSync": "Commit'leri senkronize etmek için önce branch'i yayımlayın",
       "resolveConflicts": "Commit'lemeden önce conflict'leri çözün",
       "stageFile": "Commit'lemek için en az bir dosya stage edin",
-      "useCommitAndForcePush": "Commit ve force push seçeneğini kullanın — remote'da yalnızca yerel commit'lerin eski kopyaları var",
+      "useCommitAndForcePush": "Commit ve force push seçeneğini kullanın, remote'da yalnızca yerel commit'lerin eski kopyaları var",
       "statusConflicts": "Çakışmalar",
       "statusNothingStaged": "Stage edilmiş değişiklik yok",
       "statusNeedsMessage": "Mesaj gerekiyor",
@@ -5519,8 +5519,8 @@
       "forcePush": "Force Push",
       "linkedReviewBranchExists": "Bağlı incelemenin branch'i zaten var",
       "linkedReviewTargetUnavailable": "Bağlı incelemenin hedef branch'i kullanılamıyor",
-      "nothingNewToFastForward": "Fast-forward edilecek yeni bir şey yok — remote'ta yalnızca yerel commit'lerin eski kopyaları var",
-      "nothingNewToPull": "Pull edilecek yeni bir şey yok — remote'ta yalnızca yerel commit'lerin eski kopyaları var",
+      "nothingNewToFastForward": "Fast-forward edilecek yeni bir şey yok, remote'ta yalnızca yerel commit'lerin eski kopyaları var",
+      "nothingNewToPull": "Pull edilecek yeni bir şey yok, remote'ta yalnızca yerel commit'lerin eski kopyaları var",
       "nothingToFastForward": "Fast-forward edilecek bir şey yok",
       "nothingToForcePush": "Force push edilecek bir şey yok",
       "nothingToForcePushTo": "{{upstreamName}} hedefine force push edilecek bir şey yok",
@@ -5549,7 +5549,7 @@
       "sync": "Senkronize Et",
       "tryFastForwardPull": "Fast-forward pull işlemini deneyin; git yerel commit'leri reddedebilir",
       "tryRegularPush": "Normal push işlemini deneyin; git force push gerektirebilir",
-      "useForcePushToSync": "Force Push işlemini kullanın — remote'ta yalnızca yerel commit'lerin eski kopyaları var",
+      "useForcePushToSync": "Force Push işlemini kullanın, remote'ta yalnızca yerel commit'lerin eski kopyaları var",
       "statusUpToDate": "Güncel",
       "statusSetsUpstream": "Upstream ayarlar",
       "statusNotPublished": "Yayımlanmadı",
@@ -7158,8 +7158,8 @@
           "claudeWaitingCredentialRotate": "Kullanım bilgisini yenilemek için açık Claude terminalinin kimlik bilgilerini yenilemesi bekleniyor.",
           "unknown": "Bilinmeyen hata",
           "codexTemporarilyRateLimited": "Codex kullanımı geçici olarak hız sınırına takıldı.",
-          "copilotNoLocalSignIn": "Bu bilgisayarda GitHub Copilot CLI oturumu bulunamadı — bir terminalde `copilot login` çalıştırın.",
-          "copilotNoWslSignIn": "WSL ({{distro}}) içinde GitHub Copilot CLI oturumu bulunamadı — orada `copilot login` çalıştırın.",
+          "copilotNoLocalSignIn": "Bu bilgisayarda GitHub Copilot CLI oturumu bulunamadı, bir terminalde `copilot login` çalıştırın.",
+          "copilotNoWslSignIn": "WSL ({{distro}}) içinde GitHub Copilot CLI oturumu bulunamadı, orada `copilot login` çalıştırın.",
           "copilotUnexpectedUsageResponse": "GitHub Copilot kullanım API’sinden beklenmeyen yanıt alındı.",
           "copilotCreditsNotReadYet": "Copilot CLI oturumu bulundu ancak yapay zekâ kredileri henüz okunamadı. Bir Copilot CLI komutu çalıştırın veya `gh auth login` ile aynı hesapta oturum açın.",
           "grokRefreshCancelled": "Grok kullanım yenilemesi iptal edildi.",

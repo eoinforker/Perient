@@ -428,7 +428,7 @@
     },
     "pairScan": {
       "invalidQrCode": "Not a valid Ceruden QR code",
-      "invalidPairingCode": "Not a valid pairing code — copy it from your computer and paste again",
+      "invalidPairingCode": "Not a valid pairing code, copy it from your computer and paste again",
       "pairingFailed": "Pairing failed: {{error}}",
       "openSettings": "Open Settings",
       "pasteCodeTitle": "Paste pairing code",
@@ -736,19 +736,19 @@
       "sameSubnet": "Ethernet and WiFi must share the same subnet.",
       "reconnectWifi": "Try reconnecting WiFi on both devices.",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
-      "macosFirewall": "macOS: System Settings → Network → Firewall — allow Ceruden.",
-      "windowsFirewall": "Windows: Defender Firewall → Allow app — enable Ceruden for Private networks.",
-      "restrictedNetwork": "Corporate/school networks may block P2P — try a personal hotspot.",
+      "macosFirewall": "macOS: System Settings → Network → Firewall, allow Ceruden.",
+      "windowsFirewall": "Windows: Defender Firewall → Allow app, enable Ceruden for Private networks.",
+      "restrictedNetwork": "Corporate/school networks may block P2P. Try a personal hotspot.",
       "openDesktop": "Ceruden must be open on your desktop to accept connections.",
-      "restartDesktop": "Try restarting Ceruden — the companion server starts on launch.",
+      "restartDesktop": "Try restarting Ceruden: the companion server starts on launch.",
       "pairAfterUpdate": "After an update, you may need to re-pair via QR code.",
       "wifiSignal": "Check WiFi signal strength on your phone.",
       "retryHost": "Go back to the host list and tap your host to retry.",
       "restartBothApps": "Restart both apps if timeouts persist.",
-      "keepTailscaleOn": "Host addresses like 100.x.x.x or *.ts.net connect through Tailscale — keep it ON.",
+      "keepTailscaleOn": "Host addresses like 100.x.x.x or *.ts.net connect through Tailscale, keep it ON.",
       "restartTailscale": "iOS/Android can silently wedge the tunnel: toggle Tailscale off and back on in the Tailscale app.",
       "checkTailnet": "Check the desktop is awake and shows as connected in your tailnet.",
-      "updateTailscale": "Update the Tailscale app — recent releases fix reconnect bugs.",
+      "updateTailscale": "Update the Tailscale app, recent releases fix reconnect bugs.",
       "vpnRouting": "Non-Tailscale VPNs can route local traffic through a remote server.",
       "disableVpn": "Disable that VPN or enable split tunneling / \"Allow LAN\".",
       "notificationsIssue": "Notifications don’t arrive",
@@ -772,7 +772,7 @@
     "useTroubleshootDiagnostics": {
       "pairedHosts": "Paired hosts",
       "pairedCount": "{{count}} paired",
-      "noPairedHosts": "None — scan a QR to pair",
+      "noPairedHosts": "None: scan a QR to pair",
       "hostDataFailed": "Could not read host data",
       "internet": "Internet",
       "connected": "Connected",
@@ -875,7 +875,7 @@
     },
     "hostReachability": {
       "invalidEndpoint": "invalid endpoint",
-      "cannotReachTailscale": "Cannot reach {{host}} — check Tailscale",
+      "cannotReachTailscale": "Cannot reach {{host}}. Check Tailscale",
       "cannotReach": "Cannot reach {{host}}"
     }
   },
@@ -1396,7 +1396,7 @@
       "checkConnection": "Check your connection",
       "tailscaleHint": "check Tailscale",
       "hostFallback": "Host",
-      "pairingInvalid": "Pairing invalid — re-pair with your desktop",
+      "pairingInvalid": "Pairing invalid: re-pair with your desktop",
       "connected": "Connected",
       "relayConnectFailed": "Can't connect via Relay",
       "connectingViaRelay": "Connecting via Relay…",
@@ -1405,7 +1405,7 @@
       "connectFailed": "Can't connect",
       "reconnecting": "Reconnecting…",
       "connecting": "Connecting…",
-      "labelWithHint": "{{label}} — {{hint}}"
+      "labelWithHint": "{{label}}, {{hint}}"
     },
     "hostEndpoint": {
       "addressRequired": "Enter a host address.",
@@ -1569,7 +1569,7 @@
       "modelProgress": "{{details}} · {{progress}}%",
       "modelExtracting": "{{details}} · extracting…",
       "title": "Set up voice dictation",
-      "description": "Download or pick a model and enable dictation on the paired computer — all from here.",
+      "description": "Download or pick a model and enable dictation on the paired computer, all from here.",
       "enabled": "Dictation enabled",
       "recommended": "Recommended",
       "inUse": "In use",
@@ -1695,9 +1695,9 @@
     },
     "prSidebar": {
       "loading": "Loading pull request…",
-      "notPermitted": "Not permitted — your GitHub account is not connected.",
+      "notPermitted": "Not permitted: your GitHub account is not connected.",
       "retryLoading": "Retry loading pull request",
-      "notPermittedGitLab": "Not permitted — your GitLab account is not connected.",
+      "notPermittedGitLab": "Not permitted: your GitLab account is not connected.",
       "loadingMr": "Loading merge request…",
       "retryLoadingMr": "Retry loading merge request"
     },
@@ -2673,7 +2673,7 @@
       "reconnect": "Reconnect"
     },
     "useBrowserCommands": {
-      "deliveryUnconfirmed": "Delivery unconfirmed — check page before retrying",
+      "deliveryUnconfirmed": "Delivery unconfirmed: check page before retrying",
       "dialogAnswerFailed": "That answer did not reach the page.",
       "typingFailed": "Typing didn't reach the page"
     },
@@ -3123,7 +3123,7 @@
       "chatName": "Chat name"
     },
     "tabStrip": {
-      "checkingCapabilities": "Checking desktop capabilities — try again in a moment"
+      "checkingCapabilities": "Checking desktop capabilities: try again in a moment"
     },
     "quickCommandEditorForm": {
       "terminalCommand": "Terminal Command",
@@ -3447,7 +3447,7 @@
     },
     "useNativeChatStop": {
       "terminalNotReady": "Stop not sent (terminal not ready)",
-      "stopUnconfirmed": "Stop unconfirmed — check chat before retrying",
+      "stopUnconfirmed": "Stop unconfirmed: check chat before retrying",
       "stopNotSent": "Stop not sent"
     },
     "usePrAiTriage": {
@@ -3851,7 +3851,7 @@
     },
     "presentation": {
       "loadingTabs": "Loading tabs",
-      "tapToRetry": "{{status}} — tap to retry"
+      "tapToRetry": "{{status}}, tap to retry"
     },
     "documentReaders": {
       "markdownFailed": "Couldn't load markdown",
@@ -3982,7 +3982,7 @@
       "multilineConfirmMessage": "This terminal may treat each line break as Enter and run lines as separate commands.",
       "multilineTrailingBreak": "Ends with a line break, which may press Enter.",
       "multilineConfirmAction": "Send anyway",
-      "unbracketedBlocked": "Not sent — review multiline entry before sending"
+      "unbracketedBlocked": "Not sent: review multiline entry before sending"
     },
     "agentLaunch": {
       "reservationTaken": "Couldn't start the agent. Try again.",
@@ -4117,21 +4117,21 @@
       "queuedCount_other": "{{count}} queued messages",
       "foldNeedsAttention": "{{more}}, a message needs attention",
       "alreadySent": "This message was already sent.",
-      "alreadySentInComposer": "Already sent — your text is still in the composer.",
+      "alreadySentInComposer": "Already sent: your text is still in the composer.",
       "cannotEdit": "This message can't be edited.",
       "editInChatBox": "Your edit is in the chat box.",
       "queueChangedMove": "This queue changed. Try moving the message again.",
       "reconnectToEdit": "Reconnect to edit.",
       "couldNotSend": "Couldn't send",
       "couldNotSendRetryAfterTurn": "Couldn't send · retry after this turn",
-      "sendFailedWaitForAgent": "Couldn't send — tap Send to retry once the agent finishes",
+      "sendFailedWaitForAgent": "Couldn't send, tap Send to retry once the agent finishes",
       "stoppedBeforeSent": "Stopped before it was sent"
     },
     "offlineQueue": {
-      "failed": "Couldn't send — tap Send to retry",
+      "failed": "Couldn't send, tap Send to retry",
       "waitingFor": "Sends when {{host}} is back",
       "waiting": "Sends when the desktop is back",
-      "behind": "Waiting — a message ahead needs attention",
+      "behind": "Waiting: a message ahead needs attention",
       "closed": "Not sent before Ceruden closed"
     },
     "sessionOptionPickers": {
@@ -4141,7 +4141,7 @@
       "modelLabel": "Model, {{value}}",
       "permissionsLabel": "Permissions, {{value}}",
       "settingsLocked": "Model settings unlock when this turn finishes.",
-      "dispatchUnconfirmed": "Sent to the agent — not confirmed",
+      "dispatchUnconfirmed": "Sent to the agent, not confirmed",
       "permissions": "Permissions",
       "applying": "Applying…",
       "onAttach": "Applies when the chat attaches",
@@ -4401,7 +4401,7 @@
     },
     "sendError": {
       "dismiss": "Dismiss",
-      "deliveryUnconfirmed": "Delivery unconfirmed — check chat before retrying",
+      "deliveryUnconfirmed": "Delivery unconfirmed: check chat before retrying",
       "deliveryUnconfirmedRestored": "Not confirmed. Restored to the box.",
       "notSentDisconnected": "Message not sent (disconnected)",
       "skillFileLimit": "Message not sent. Keep at most {{max}} selected skill files and try again."
@@ -5191,16 +5191,16 @@
     "promptSend": {
       "answerInTerminalView": "Answer this question in terminal view",
       "answerNotSent": "Answer not sent",
-      "answerNotSentCheckChat": "Answer not sent — check chat before retrying",
+      "answerNotSentCheckChat": "Answer not sent: check chat before retrying",
       "answerNotSentDisconnected": "Answer not sent (disconnected)",
-      "answerPartlySent": "Answer partly sent — check chat before retrying",
-      "answerUnconfirmed": "Answer unconfirmed — check chat before retrying",
+      "answerPartlySent": "Answer partly sent: check chat before retrying",
+      "answerUnconfirmed": "Answer unconfirmed: check chat before retrying",
       "cancelNotSent": "Cancel not sent",
       "cancelNotSentDisconnected": "Cancel not sent (disconnected)",
-      "cancelUnconfirmed": "Cancel unconfirmed — check chat before retrying",
+      "cancelUnconfirmed": "Cancel unconfirmed: check chat before retrying",
       "responseNotSent": "Response not sent",
       "responseNotSentDisconnected": "Response not sent (disconnected)",
-      "responseUnconfirmed": "Response unconfirmed — check chat before retrying"
+      "responseUnconfirmed": "Response unconfirmed: check chat before retrying"
     },
     "listHeader": {
       "earlierUnavailable": "Earlier messages can't be loaded.",
@@ -5338,7 +5338,7 @@
       "commitAndPush": "Commit staged changes and push",
       "checkOutBranchToSync": "Check out a branch before syncing commits",
       "publishBranchFirstToSync": "Publish the branch first to sync commits",
-      "useCommitAndForcePush": "Use Commit & Force Push — remote only has older copies of local commits",
+      "useCommitAndForcePush": "Use Commit & Force Push, remote only has older copies of local commits",
       "commitThenPullPush": "Commit, then pull and push",
       "resolveConflicts": "Resolve conflicts before committing",
       "stageFile": "Stage at least one file to commit",
@@ -5402,16 +5402,16 @@
       "nothingToForcePush": "Nothing to force push",
       "checkOutBranchToPull": "Check out a branch before pulling commits",
       "publishBranchFirstToPull": "Publish the branch first to pull commits",
-      "nothingNewToPull": "Nothing new to pull — remote only has older copies of local commits",
+      "nothingNewToPull": "Nothing new to pull, remote only has older copies of local commits",
       "nothingToPull": "Nothing to pull",
       "checkOutBranchToFastForward": "Check out a branch before fast-forwarding",
       "publishBranchFirstToFastForward": "Publish the branch first to fast-forward",
-      "nothingNewToFastForward": "Nothing new to fast-forward — remote only has older copies of local commits",
+      "nothingNewToFastForward": "Nothing new to fast-forward, remote only has older copies of local commits",
       "nothingToFastForward": "Nothing to fast-forward",
       "tryFastForwardPull": "Try a fast-forward pull; git may reject local commits",
       "checkOutBranchToSync": "Check out a branch before syncing commits",
       "publishBranchFirstToSync": "Publish the branch first to sync commits",
-      "useForcePushToSync": "Use Force Push — remote only has older copies of local commits",
+      "useForcePushToSync": "Use Force Push: remote only has older copies of local commits",
       "branchUpToDate": "Branch is up to date",
       "rebaseFromBase": "Rebase from Base",
       "rebaseChooseRemoteBase": "Choose a remote base branch to rebase from",
@@ -6408,7 +6408,7 @@
     },
     "worktreeCreateRetry": {
       "createFailed": "Failed to create workspace",
-      "hostBusy": "This host is busy — try again shortly."
+      "hostBusy": "This host is busy. Try again shortly."
     },
     "hostedMerge": {
       "confirmGitHubMerge": "Merge PR #{{number}}?",
@@ -7473,7 +7473,7 @@
       "agent-tuning": {
         "name": "Agent tuning",
         "line": "Audits bot failures and proposes instruction, doc and eval fixes before code.",
-        "firstChat": "Asks which bots and eval suites to watch, groups recent failures by root cause, and proposes the smallest reversible fix—starting with instructions and tool docs before touching platform code. It edits nothing until you agree.",
+        "firstChat": "Asks which bots and eval suites to watch, groups recent failures by root cause, and proposes the smallest reversible fix, starting with instructions and tool docs before touching platform code. It edits nothing until you agree.",
         "watches": "Recent bot runs, skills and checkpoint evals in the repos you pick",
         "does": "Groups failure patterns, drafts minimal prompt, skill or eval updates from cheapest to most invasive, and waits for your sign-off before changing files.",
         "reports": "Here, Mondays at 10 AM",
@@ -9734,8 +9734,8 @@
         "errors": {
           "opencodeInvalidWorkspaceId": "Invalid workspace ID format",
           "sessionCookieNotConfigured": "Session cookie not configured",
-          "opencodeNoAuthCookie": "No auth cookie found — paste the full Cookie header from opencode.ai DevTools",
-          "opencodeNoWorkspaceId": "No workspace ID found — set a Workspace ID override in settings",
+          "opencodeNoAuthCookie": "No auth cookie found, paste the full Cookie header from opencode.ai DevTools",
+          "opencodeNoWorkspaceId": "No workspace ID found. Set a Workspace ID override in settings",
           "opencodeNoWorkspaceIdShort": "No workspace ID found",
           "workspacesFetchFailed": "Workspaces fetch failed ({{status}})",
           "usagePageFetchFailed": "Usage page fetch failed ({{status}})",
@@ -9743,7 +9743,7 @@
           "couldNotParseUsageAnyWorkspace": "Could not parse usage data from any available workspace",
           "minimaxCookieNotConfigured": "MiniMax session cookie not configured",
           "minimaxSessionExpired": "MiniMax session expired. Replace the MiniMax cookie in Settings.",
-          "minimaxAuthCookieMissing": "MiniMax auth cookie not found — paste a Cookie header with _token",
+          "minimaxAuthCookieMissing": "MiniMax auth cookie not found, paste a Cookie header with _token",
           "minimaxModelUsageMissing": "MiniMax usage data for the configured model was not found",
           "minimaxCookieDecryptFailed": "MiniMax session cookie could not be decrypted",
           "kimiNotSignedIn": "Not signed in to Kimi Code",
@@ -9751,15 +9751,15 @@
           "kimiCredentialsMissingToken": "Kimi credentials file is missing an access token",
           "kimiQuotaWindowsMissing": "Kimi usage response did not include quota windows",
           "wslKimiHomeUnavailable": "WSL Kimi home unavailable for {{distro}}",
-          "kimiSessionExpiredLocal": "Kimi session expired — run kimi on the computer running Ceruden, then retry usage.",
-          "kimiSessionExpiredWsl": "Kimi session expired — run kimi inside WSL ({{distro}}), then retry usage.",
-          "kimiSessionExpiredWslDefault": "Kimi session expired — run kimi in the default WSL distro, then retry usage.",
+          "kimiSessionExpiredLocal": "Kimi session expired: run kimi on the computer running Ceruden, then retry usage.",
+          "kimiSessionExpiredWsl": "Kimi session expired: run kimi inside WSL ({{distro}}), then retry usage.",
+          "kimiSessionExpiredWslDefault": "Kimi session expired: run kimi in the default WSL distro, then retry usage.",
           "kimiUsageUnauthorizedHttp": "Kimi usage request unauthorized (HTTP {{status}})",
           "kimiUsageFailedHttp": "Kimi usage request failed (HTTP {{status}})",
-          "grokNotSignedIn": "Not signed in to Grok — run grok login",
+          "grokNotSignedIn": "Not signed in to Grok. Run grok login",
           "grokAuthInvalid": "Grok auth file is invalid",
           "grokAuthUnreadable": "Unable to read Grok auth file",
-          "grokSignInExpired": "Grok sign-in expired — run grok on the computer running Ceruden; sign in if prompted. No chat message is needed.",
+          "grokSignInExpired": "Grok sign-in expired: run grok on the computer running Ceruden; sign in if prompted. No chat message is needed.",
           "grokBillingConfigMissing": "Grok billing response did not include config",
           "grokBillingUsageMissing": "Grok billing response did not include credit usage",
           "grokUsageUnauthorizedHttp": "Grok usage request unauthorized (HTTP {{status}})",
@@ -9783,7 +9783,7 @@
           "noCredentials": "No credentials",
           "fetchAborted": "Rate-limit fetch aborted",
           "failedToLoadUsage": "Failed to load usage data",
-          "ptyUsageTimeout": "PTY timeout — /usage panel did not render",
+          "ptyUsageTimeout": "PTY timeout: /usage panel did not render",
           "cliExitedBeforeUsage": "CLI exited before /usage rendered",
           "cliExitedBeforeStatus": "CLI exited before status was available",
           "quotaFetchFailed": "Quota fetch failed ({{status}})",
@@ -9801,7 +9801,7 @@
           "rpcFailed": "RPC failed",
           "signInWithChatgpt": "Sign in with ChatGPT",
           "codexCliNotFound": "Codex CLI not found",
-          "codexCliCannotRun": "Codex CLI found but could not run — Node.js may not be in your PATH",
+          "codexCliCannotRun": "Codex CLI found but could not run, Node.js may not be in your PATH",
           "rpcProcessExited": "RPC process exited unexpectedly",
           "ptyTimeout": "PTY timeout",
           "failedToParseCliOutput": "Failed to parse CLI output",
@@ -9810,12 +9810,12 @@
           "codexResetFailedHttp": "Codex reset failed: HTTP {{status}}",
           "codexResetUnknownOutcome": "Unknown Codex reset outcome",
           "codexResetIdempotencyRequired": "Codex reset idempotency key is required",
-          "noSubscriptionApiKeyBilling": "No subscription plan — API key billing",
+          "noSubscriptionApiKeyBilling": "No subscription plan: API key billing",
           "claudeWaitingCredentialRotate": "Claude usage refresh is waiting for the live Claude terminal to rotate its credentials.",
           "unknown": "Unknown error",
           "codexTemporarilyRateLimited": "Codex usage is temporarily rate limited.",
-          "copilotNoLocalSignIn": "No GitHub Copilot CLI sign-in found on this computer — run `copilot login` in a terminal.",
-          "copilotNoWslSignIn": "No GitHub Copilot CLI sign-in found in WSL ({{distro}}) — run `copilot login` there.",
+          "copilotNoLocalSignIn": "No GitHub Copilot CLI sign-in found on this computer. Run `copilot login` in a terminal.",
+          "copilotNoWslSignIn": "No GitHub Copilot CLI sign-in found in WSL ({{distro}}). Run `copilot login` there.",
           "copilotUnexpectedUsageResponse": "Unexpected response from GitHub Copilot usage API.",
           "copilotCreditsNotReadYet": "Copilot CLI login found, but AI credits could not be read yet. Run a Copilot CLI command or sign in to the same account with `gh auth login`.",
           "grokRefreshCancelled": "Grok usage refresh was cancelled.",
@@ -9964,8 +9964,8 @@
       "settledNamed": "Settled {{title}}",
       "settledToast": "Thread settled",
       "undo": "Undo",
-      "laptopQuietOne": "{{desktop}} averages under {{hours}}h/day — offline alerts quieted",
-      "laptopQuietOther": "{{count}} computers average under {{hours}}h/day — offline alerts quieted",
+      "laptopQuietOne": "{{desktop}} averages under {{hours}}h/day, offline alerts quieted",
+      "laptopQuietOther": "{{count}} computers average under {{hours}}h/day, offline alerts quieted",
       "snoozedShelf": "Snoozed",
       "settledShelf": "Settled"
     }

@@ -305,7 +305,7 @@ export function CopilotAccountsSection(): React.JSX.Element {
               <p className="text-xs text-destructive">
                 {t(
                   'auto.components.settings.CopilotAccountsSection.staleUsage',
-                  'Last known usage — the latest refresh failed: {{reason}}',
+                  'Last known usage: the latest refresh failed: {{reason}}',
                   { reason: staleUsageError }
                 )}
               </p>

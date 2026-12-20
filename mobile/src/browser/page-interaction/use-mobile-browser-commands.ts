@@ -185,7 +185,7 @@ export function useMobileBrowserCommands(args: MobileBrowserCommandArgs) {
         unconfirmed
           ? translate(
               'browser.useBrowserCommands.deliveryUnconfirmed',
-              'Delivery unconfirmed — check page before retrying'
+              'Delivery unconfirmed: check page before retrying'
             )
           : translate('browser.useBrowserCommands.typingFailed', "Typing didn't reach the page")
       )

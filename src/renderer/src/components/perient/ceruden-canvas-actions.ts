@@ -39,7 +39,7 @@ export async function exportBlankCanvasArtboard(
   }
   await copyStudioText(desc.standaloneHtml)
   toast.success(
-    t('ceruden.studio.canvas.exportCopied', 'Prepared {{file}} ({{w}}×{{h}}px) — HTML copied', {
+    t('ceruden.studio.canvas.exportCopied', 'Prepared {{file}} ({{w}}×{{h}}px), HTML copied', {
       file: desc.fileName,
       w: desc.widthPx,
       h: desc.heightPx

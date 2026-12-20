@@ -70,7 +70,7 @@ function reasonCopy(error: GitHubProjectViewError, t: Translate = translate): st
         'Duplicate target issue number is required.'
       )
     case 'request_invalid':
-      return t('projectViews.error.requestInvalid', 'Invalid request — {{detail}}', {
+      return t('projectViews.error.requestInvalid', 'Invalid request: {{detail}}', {
         detail
       })
     case 'request_failed':
@@ -125,7 +125,7 @@ function typeCopy(
           )
         : t('projectViews.error.rateLimited', 'GitHub rate limit hit. Try again in a few minutes.')
     case 'network_error':
-      return t('projectViews.error.network', 'Network error — check your connection.')
+      return t('projectViews.error.network', 'Network error: check your connection.')
     case 'too_large':
       return context.totalCount === undefined
         ? t(
@@ -134,11 +134,11 @@ function typeCopy(
           )
         : t(
             'projectViews.error.tooLargeCount',
-            "This view has {{count}} items — too large to render in Ceruden. Narrow the view's filter on GitHub.",
+            "This view has {{count}} items, too large to render in Ceruden. Narrow the view's filter on GitHub.",
             {
               count: context.totalCount,
               defaultValue_one:
-                "This view has {{count}} item — too large to render in Ceruden. Narrow the view's filter on GitHub."
+                "This view has {{count}} item, too large to render in Ceruden. Narrow the view's filter on GitHub."
             }
           )
     case 'unsupported_layout':

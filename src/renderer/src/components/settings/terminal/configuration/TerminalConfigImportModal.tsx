@@ -198,7 +198,7 @@ export function TerminalConfigImportModal({
                 <p className="text-xs text-muted-foreground">
                   {t(
                     'auto.components.settings.GhosttyImportModal.674b5ccd6b',
-                    'No new settings to import — your current settings already match.'
+                    'No new settings to import. Your current settings already match.'
                   )}
                 </p>
               )}

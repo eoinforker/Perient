@@ -299,7 +299,7 @@ function FilledImage({
             disabled={!imageSize || zoomPercent === 100}
             title={t('auto.components.editor.ImageViewer.actualSize', 'Actual size')}
           >
-            {imageSize ? `${zoomPercent}%` : '—'}
+            {imageSize ? `${zoomPercent}%` : '-'}
           </button>
         </div>
         <span className="min-w-0 truncate" title={filename}>

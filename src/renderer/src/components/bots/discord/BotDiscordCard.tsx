@@ -45,7 +45,7 @@ export const notifyDiscordKeptOnOtherComputer = (server: string): void => {
   toast(
     translate(
       'bots.discord.connection.keptOnOtherComputer',
-      'Kept {{server}} connected — still used on another computer.',
+      'Kept {{server}} connected, still used on another computer.',
       { server }
     )
   )

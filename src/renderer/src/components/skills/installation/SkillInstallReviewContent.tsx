@@ -61,7 +61,7 @@ export function SkillShareLinkInputForm({
       <p className="text-xs text-muted-foreground">
         {t(
           'auto.components.skills.install.linkHint',
-          'Opening a link never installs anything — you review it first.'
+          'Opening a link never installs anything. You review it first.'
         )}
       </p>
     </form>

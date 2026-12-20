@@ -127,7 +127,7 @@ export function useMobileNativeChatAnswerSend(args: {
             onSendError(
               translate(
                 'chat.promptSend.answerNotSentCheckChat',
-                'Answer not sent — check chat before retrying'
+                'Answer not sent: check chat before retrying'
               )
             )
           }
@@ -192,12 +192,12 @@ export function useMobileNativeChatAnswerSend(args: {
               sawAcceptedGroup
                 ? translate(
                     'chat.promptSend.answerPartlySent',
-                    'Answer partly sent — check chat before retrying'
+                    'Answer partly sent: check chat before retrying'
                   )
                 : sawUnknownOutcome
                   ? translate(
                       'chat.promptSend.answerUnconfirmed',
-                      'Answer unconfirmed — check chat before retrying'
+                      'Answer unconfirmed: check chat before retrying'
                     )
                   : translate('chat.promptSend.answerNotSent', 'Answer not sent')
             )

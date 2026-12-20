@@ -48,7 +48,7 @@ export function AgentSurfaceStep({
           badge={t('components.onboarding.agentSurface.chat.recommended', 'Recommended')}
           description={t(
             'components.onboarding.agentSurface.chat.description',
-            'Point at your app, chat in plain English, and preview changes live — no terminal needed.'
+            'Point at your app, chat in plain English, and preview changes live, no terminal needed.'
           )}
           note={t(
             'components.onboarding.agentSurface.chat.terminalFallback',
@@ -164,7 +164,7 @@ function SurfaceOption({
 
 // Code and CLI output, not prose: they stay untranslated, like the source and tools they mimic.
 const PREVIEW_FILE = 'api.ts'
-const TERMINAL_TITLE = 'zsh — claude'
+const TERMINAL_TITLE = 'zsh · claude'
 const TERMINAL_LINES: {
   id: string
   tone: 'prompt' | 'input' | 'step' | 'detail' | 'removed' | 'added'

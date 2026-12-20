@@ -89,9 +89,9 @@
       "minimalTitle": "Kartlarınızı özelleştirin",
       "classicBody": "Kenar çubuğunuzda canlı olarak önizleniyor. Classic ile karşılaştırın veya her kartta nelerin gösterileceğini seçin.",
       "v1Body": "PR odaklı görünümün daha sade bir hali, canlı önizlemede. Stilleri karşılaştırın veya kart ayrıntılarını özelleştirin.",
-      "minimalBodyGit": "Çalışma alanı kartlarınızda hangi ayrıntıların gösterileceğini seçin — ajan durumları, PR'lar veya branch adları gibi.",
-      "minimalBodyFolder": "Çalışma alanı kartlarınızda hangi ayrıntıların gösterileceğini seçin — ajan durumları, klasör yolları, portlar veya notlar gibi.",
-      "minimalBodyMixed": "Çalışma alanı kartlarınızda hangi ayrıntıların gösterileceğini seçin — ajan durumları, PR'lar veya yollar gibi.",
+      "minimalBodyGit": "Çalışma alanı kartlarınızda hangi ayrıntıların gösterileceğini seçin, ajan durumları, PR'lar veya branch adları gibi.",
+      "minimalBodyFolder": "Çalışma alanı kartlarınızda hangi ayrıntıların gösterileceğini seçin, ajan durumları, klasör yolları, portlar veya notlar gibi.",
+      "minimalBodyMixed": "Çalışma alanı kartlarınızda hangi ayrıntıların gösterileceğini seçin, ajan durumları, PR'lar veya yollar gibi.",
       "showOnCards": "Kartlarda göster",
       "elements": {
         "agents": "Ajan durumları",
@@ -617,13 +617,13 @@
       "showMore": "Daha fazla göster ({{count}} kaldı)"
     },
     "viewport": {
-      "desktop": "Masaüstü — 1920 × 1080",
-      "laptop": "Dizüstü — 1024 × 768",
-      "laptop-l": "Dizüstü L — 1440 × 900",
-      "mobile-l": "Mobil L — 425 × 812",
-      "mobile-m": "Mobil M — 375 × 667",
-      "mobile-s": "Mobil S — 320 × 568",
-      "tablet": "Tablet — 768 × 1024"
+      "desktop": "Masaüstü: 1920 × 1080",
+      "laptop": "Dizüstü: 1024 × 768",
+      "laptop-l": "Dizüstü L: 1440 × 900",
+      "mobile-l": "Mobil L: 425 × 812",
+      "mobile-m": "Mobil M: 375 × 667",
+      "mobile-s": "Mobil S: 320 × 568",
+      "tablet": "Tablet: 768 × 1024"
     },
     "cookieImport": {
       "errors": {
@@ -1172,9 +1172,9 @@
       }
     },
     "terminal": {
-      "optionLayoutAlt": "ABC veya U.S. — Option, Alt/Esc dizileri gönderir",
+      "optionLayoutAlt": "ABC veya U.S., Option, Alt/Esc dizileri gönderir",
       "optionLayoutCompose": "düzen, @, €, [, ] gibi karakterleri yazmak için Option tuşunu kullanır",
-      "optionLayoutUnknown": "bilinmeyen düzen — Option, karakter oluşturur (güvenli varsayılan)",
+      "optionLayoutUnknown": "bilinmeyen düzen, Option, karakter oluşturur (güvenli varsayılan)",
       "optionShortcutHint": "Kısayollar için İkisi'ni, semboller için Kapalı'yı veya iki işlevi ayırmak için Sol ya da Sağ'ı seçin.",
       "windows": {
         "checkingAdministrator": "Kontrol ediliyor…",
@@ -3354,7 +3354,7 @@
           "downloadDesc": "Makineniz için yerel Bun AOT yardımcı ikili dosyası indiriliyor. Standart çalışma zamanında kalmak için istediğiniz zaman iptal edebilirsiniz."
         },
         "verifying": "Sağlama toplamı doğrulanıyor…",
-        "stalled": "İndirme durdu — {{seconds}} sn boyunca veri alınmadı.",
+        "stalled": "İndirme durdu: {{seconds}} sn boyunca veri alınmadı.",
         "failed": "İndirilemedi.",
         "downloading": "İndiriliyor…",
         "stalledHint": "İndirme ilerlemeyi durdurdu. Şimdi yeniden deneyebilir veya iptal edip standart çalışma zamanını kullanmaya devam edebilirsiniz.",
@@ -3460,7 +3460,7 @@
     "moveWorkspaceToNewWindow": "Çalışma Alanını Yeni Pencereye Taşı",
     "moveTabToNewWindow": "Sekmeyi Yeni Pencereye Taşı",
     "moveBackToMainWindow": "Ana Pencereye Geri Taşı",
-    "windowTitleFormat": "{{title}} — Ceruden"
+    "windowTitleFormat": "{{title}} - Ceruden"
   },
   "tray": {
     "openCeruden": "Ceruden'yı Aç",
@@ -4658,8 +4658,8 @@
           "wslCodexHomeUnavailable": "{{distro}} dağıtımında Codex ana dizinine erişilemiyor",
           "wslKimiHomeUnavailable": "{{distro}} dağıtımında Kimi ana dizinine erişilemiyor",
           "codexTemporarilyRateLimited": "Codex kullanımı geçici olarak hız sınırına takıldı.",
-          "copilotNoLocalSignIn": "Bu bilgisayarda GitHub Copilot CLI oturumu bulunamadı — bir terminalde `copilot login` çalıştırın.",
-          "copilotNoWslSignIn": "WSL ({{distro}}) içinde GitHub Copilot CLI oturumu bulunamadı — orada `copilot login` çalıştırın.",
+          "copilotNoLocalSignIn": "Bu bilgisayarda GitHub Copilot CLI oturumu bulunamadı, bir terminalde `copilot login` çalıştırın.",
+          "copilotNoWslSignIn": "WSL ({{distro}}) içinde GitHub Copilot CLI oturumu bulunamadı, orada `copilot login` çalıştırın.",
           "copilotUnexpectedUsageResponse": "GitHub Copilot kullanım API'sinden beklenmeyen yanıt alındı.",
           "copilotCreditsNotReadYet": "Copilot CLI oturumu bulundu ancak yapay zeka kredileri henüz okunamadı. Bir Copilot CLI komutu çalıştırın veya `gh auth login` ile aynı hesapta oturum açın.",
           "grokRefreshCancelled": "Grok kullanım yenilemesi iptal edildi.",
@@ -6838,7 +6838,7 @@
             "missing": {
               "tui": {
                 "title": "Bu ZCode derlemesinde terminal arayüzü yok",
-                "description": "Ceruden'nın kancaları doğru yüklendi — PATH üzerindeki zcode bir oturum açamıyor. ZCode masaüstü uygulaması ajan çalışma zamanını terminal arayüzü olmadan içeriyor. TUI içeren bir zcode yükleyin, ardından doğrulamak için zcode'u Ceruden dışında çalıştırın."
+                "description": "Ceruden'nın kancaları doğru yüklendi, PATH üzerindeki zcode bir oturum açamıyor. ZCode masaüstü uygulaması ajan çalışma zamanını terminal arayüzü olmadan içeriyor. TUI içeren bir zcode yükleyin, ardından doğrulamak için zcode'u Ceruden dışında çalıştırın."
               }
             }
           },
@@ -7019,7 +7019,7 @@
             "liveCapDetail": "Bu ana makinede zaten yeterli sayıda ajan çalışıyor. Oturumunuz kayıtlı.",
             "pressureDetail": "Ana makine ağır yük altında. Oturumunuz kayıtlı.",
             "deadlineDetail": "Ana makine diğer terminalleri geri yüklemekle meşguldü. Oturumunuz kayıtlı.",
-            "title": "Uykuda — devam etmek için tıklayın",
+            "title": "Uykuda: devam etmek için tıklayın",
             "resume": "Devam et",
             "resumeAutomaticRestores": "Otomatik geri yüklemelere devam et"
           },
@@ -7355,10 +7355,10 @@
             "2b84c4d11f": "{{value0}} çalışma alanı · {{value1}} harici",
             "portsAria_other": "Portlar, {{count}} çalışma alanı portu",
             "portsAria_one": "Portlar, {{count}} çalışma alanı portu",
-            "portsTooltipWithExternal_other": "Portlar — {{count}} çalışma alanı portu · {{externalCount}} harici",
-            "portsTooltipWithExternal_one": "Portlar — {{count}} çalışma alanı portu · {{externalCount}} harici",
-            "portsTooltip_other": "Portlar — {{count}} çalışma alanı portu",
-            "portsTooltip_one": "Portlar — {{count}} çalışma alanı portu"
+            "portsTooltipWithExternal_other": "Portlar: {{count}} çalışma alanı portu · {{externalCount}} harici",
+            "portsTooltipWithExternal_one": "Portlar: {{count}} çalışma alanı portu · {{externalCount}} harici",
+            "portsTooltip_other": "Portlar: {{count}} çalışma alanı portu",
+            "portsTooltip_one": "Portlar: {{count}} çalışma alanı portu"
           },
           "ResourceUsageStatusSegment": {
             "946d9f94d0": "İptal",
@@ -7537,7 +7537,7 @@
             "runningLabel": "Beceriler güncelleniyor",
             "runningOne": "{{value0}} güncelleniyor…",
             "successLabel": "Beceriler güncellendi",
-            "attentionTooltip": "Bazı beceri güncellemeleri atlandı — ayrıntıları görmek için tıklayın",
+            "attentionTooltip": "Bazı beceri güncellemeleri atlandı, ayrıntıları görmek için tıklayın",
             "runningSkills_other": "{{count}} beceri güncelleniyor…",
             "runningSkills_one": "{{count}} beceri güncelleniyor…"
           },
@@ -7686,8 +7686,8 @@
             "f8f0f9d8cc": "Ağ sorunu",
             "bf2e739f18": "Oturum açma kullanılamıyor",
             "f8b8dbed85": "Kullanım bilgisi yok",
-            "remoteOwnerUnreachable": "Kullanım bilgisi alınamıyor — {{server}} sunucusuna ulaşılamıyor",
-            "remoteOwnerNoUsage": "Kullanım bilgisi alınamıyor — {{server}} kullanım bilgisi bildirmiyor. O ana makinedeki Ceruden'yı güncelleyin.",
+            "remoteOwnerUnreachable": "Kullanım bilgisi alınamıyor: {{server}} sunucusuna ulaşılamıyor",
+            "remoteOwnerNoUsage": "Kullanım bilgisi alınamıyor: {{server}} kullanım bilgisi bildirmiyor. O ana makinedeki Ceruden'yı güncelleyin.",
             "remoteOwnerNotConfigured": "Yapılandırılmadı",
             "claudeNoUsageFromHost": "{{server}} sunucusundan kullanım bilgisi yok",
             "claudeUnknownOnHost": "{{server}} sunucusundan Claude kullanım bilgisi alınamıyor. Orada oturum açılmamış olabilir veya API anahtarıyla faturalandırma kullanılıyor olabilir.",
@@ -9070,10 +9070,10 @@
         "CerudenYamlTrustDialog": {
           "f3e2b868fb": "Hook'ları çalıştır",
           "43b7bec4cd": "Çalıştırma",
-          "setupChangedTitle": "{{repo}} için kurulum betiği değişti — yeni sürüm çalıştırılsın mı?",
-          "archiveChangedTitle": "{{repo}} için arşiv betiği değişti — yeni sürüm çalıştırılsın mı?",
-          "issueCommandChangedTitle": "{{repo}} için sorun komutu değişti — yeni sürüm çalıştırılsın mı?",
-          "vmRecipeChangedTitle": "{{repo}} için VM tarifi değişti — yeni sürüm çalıştırılsın mı?",
+          "setupChangedTitle": "{{repo}} için kurulum betiği değişti, yeni sürüm çalıştırılsın mı?",
+          "archiveChangedTitle": "{{repo}} için arşiv betiği değişti, yeni sürüm çalıştırılsın mı?",
+          "issueCommandChangedTitle": "{{repo}} için sorun komutu değişti, yeni sürüm çalıştırılsın mı?",
+          "vmRecipeChangedTitle": "{{repo}} için VM tarifi değişti, yeni sürüm çalıştırılsın mı?",
           "setupRunTitle": "{{repo}} kaynaklı kurulum betiği çalıştırılsın mı?",
           "archiveRunTitle": "{{repo}} kaynaklı arşiv betiği çalıştırılsın mı?",
           "issueCommandRunTitle": "{{repo}} kaynaklı sorun komutu çalıştırılsın mı?",
@@ -9100,9 +9100,9 @@
           "newVmRecipe": "Yeni VM tarifi",
           "vmRecipe": "VM tarifi",
           "thisRepository": "bu repository",
-          "initializeChangedTitle": "{{repo}} reposunun başlatma betiği değişti — yeni sürüm çalıştırılsın mı?",
-          "refreshChangedTitle": "{{repo}} reposunun yenileme betiği değişti — yeni sürüm çalıştırılsın mı?",
-          "commandsChangedTitle": "{{repo}} projesinin komutları değişti — yeni sürüm çalıştırılsın mı?",
+          "initializeChangedTitle": "{{repo}} reposunun başlatma betiği değişti, yeni sürüm çalıştırılsın mı?",
+          "refreshChangedTitle": "{{repo}} reposunun yenileme betiği değişti, yeni sürüm çalıştırılsın mı?",
+          "commandsChangedTitle": "{{repo}} projesinin komutları değişti, yeni sürüm çalıştırılsın mı?",
           "initializeRunTitle": "{{repo}} reposunun başlatma betiği çalıştırılsın mı?",
           "refreshRunTitle": "{{repo}} reposunun yenileme betiği çalıştırılsın mı?",
           "commandsRunTitle": "{{repo}} projesinin komutu çalıştırılsın mı?",
@@ -9893,8 +9893,8 @@
           "advanced": "Gelişmiş",
           "alsoForgetLocalHint": "Yalnızca Ceruden'dan temizler. Uzak dosyalar, worktree'ler ve branch'ler dokunulmadan bırakılır.",
           "wslHostEndsTerminalsUnlessShared": "{{value0}} öğesini Ceruden'dan kaldırır. Bu bilgisayarda açık olan başka bir Ceruden onu kullanmıyorsa açık terminallerini de sonlandırır ve bu dağıtımdaki Ceruden sunucusunu durdurur. Dağıtımdaki dosyalar değiştirilmez.",
-          "hostKeepsWorkspaces_other": "{{host}} sunucusunu ve kimlik bilgilerini bu bilgisayardan kaldırır. Sunucudaki {{count}} çalışma alanı Ceruden'da kalır — uzak dosyalara dokunulmaz.",
-          "hostKeepsWorkspaces_one": "{{host}} sunucusunu ve kimlik bilgilerini bu bilgisayardan kaldırır. Sunucudaki {{count}} çalışma alanı Ceruden'da kalır — uzak dosyalara dokunulmaz.",
+          "hostKeepsWorkspaces_other": "{{host}} sunucusunu ve kimlik bilgilerini bu bilgisayardan kaldırır. Sunucudaki {{count}} çalışma alanı Ceruden'da kalır, uzak dosyalara dokunulmaz.",
+          "hostKeepsWorkspaces_one": "{{host}} sunucusunu ve kimlik bilgilerini bu bilgisayardan kaldırır. Sunucudaki {{count}} çalışma alanı Ceruden'da kalır, uzak dosyalara dokunulmaz.",
           "alsoRemoveWorkspaces_other": "Bu {{count}} çalışma alanını da Ceruden'dan kaldır",
           "alsoRemoveWorkspaces_one": "Bu çalışma alanını da Ceruden'dan kaldır"
         },
@@ -15677,7 +15677,7 @@
           "signedIn": "Oturum açıldı",
           "signedInFrom": "Oturum açıldı. Ceruden, {{source}} içinde saklanan oturumu okur.",
           "signedInGeneric": "Oturum açıldı. Ceruden, bu bilgisayarda saklanan Cursor oturumunu okur.",
-          "expired": "Oturumun süresi doldu — Ceruden'nın çalıştığı bilgisayarda cursor-agent login komutunu çalıştırın, ardından Kullanımı yenile'ye tıklayın.",
+          "expired": "Oturumun süresi doldu: Ceruden'nın çalıştığı bilgisayarda cursor-agent login komutunu çalıştırın, ardından Kullanımı yenile'ye tıklayın.",
           "signedOut": "Bu bilgisayarda Cursor oturumu bulunamadı",
           "signedOutHelp": "Cursor IDE ile oturum açın veya bir terminalde cursor-agent login komutunu çalıştırın, ardından burada Kullanımı yenile'ye tıklayın.",
           "refreshUsage": "Kullanımı yenile",
@@ -15687,10 +15687,10 @@
           "resets": "Sıfırlanma: {{when}}",
           "usageLabel": "Kullanım",
           "noAllowance": "Cursor bu hesap için kullanım hakkı bildirmedi.",
-          "staleUsage": "Son bilinen kullanım — en son yenileme başarısız: {{reason}}"
+          "staleUsage": "Son bilinen kullanım: en son yenileme başarısız: {{reason}}"
         },
         "UnsealedCredentialNotice": {
-          "body": "{{credential}} şifrelenmeden saklanıyor — bu sistemde Ceruden'nın kullanabileceği bir işletim sistemi anahtarlığı yok. Diskinizi veya yedeğini okuyabilen herkes bu kimlik bilgisini okuyabilir. Şifrelemek için gnome-keyring veya kwallet yükleyip kilidini açın, ardından yeniden kaydedin."
+          "body": "{{credential}} şifrelenmeden saklanıyor, bu sistemde Ceruden'nın kullanabileceği bir işletim sistemi anahtarlığı yok. Diskinizi veya yedeğini okuyabilen herkes bu kimlik bilgisini okuyabilir. Şifrelemek için gnome-keyring veya kwallet yükleyip kilidini açın, ardından yeniden kaydedin."
         },
         "sshManagedHostRemove": {
           "descriptionServerHost": "Ceruden {{label}} üzerinde çalışıyor. Uzak Ceruden sunucuları bölümünde {{label}} satırındaki ⋯ menüsünü açın ve Ceruden'yı sunucudan kaldırmak için Durdur… seçeneğini, sunucu artık yoksa Unut… seçeneğini seçin. Ardından bu SSH sunucusunu kaldırabilirsiniz.",
@@ -15893,7 +15893,7 @@
             "weekly": "Haftalık",
             "mcp": "Aylık MCP"
           },
-          "resetIn": " — {{value0}} sonra sıfırlanır",
+          "resetIn": " - {{value0}} sonra sıfırlanır",
           "keySaved": "GLM Coding Plan API anahtarı kaydedildi.",
           "keySaveFailed": "GLM Coding Plan kimlik bilgisi güncellenemedi.",
           "title": "GLM Coding Plan",
@@ -17847,7 +17847,7 @@
                   "titlePrAlreadyMerged": "PR zaten merge edilmiş",
                   "titleCheckOutBranchToSync": "Commit'leri senkronize etmeden önce bir branch'i checkout edin",
                   "titlePublishBranchFirst": "Commit'leri senkronize etmek için önce branch'i yayımlayın",
-                  "titleUseForcePush": "Commit ve force push seçeneğini kullanın — remote'da yalnızca yerel commit'lerin eski kopyaları var",
+                  "titleUseForcePush": "Commit ve force push seçeneğini kullanın, remote'da yalnızca yerel commit'lerin eski kopyaları var",
                   "titleCommitThenPullPush": "Commit'leyin, ardından pull ve push yapın",
                   "rebaseFromBase": "Temel branch'ten rebase et",
                   "rebaseChooseRemoteBase": "Rebase için remote'daki bir temel branch'i seçin",
@@ -17885,15 +17885,15 @@
                   "titleCheckOutBranchToForcePush": "Commit'leri force push etmeden önce bir branch'i checkout edin",
                   "titleCheckOutBranchToPull": "Commit'leri pull etmeden önce bir branch'i checkout edin",
                   "titlePublishBranchFirstToPull": "Commit'leri pull etmek için önce branch'i yayımlayın",
-                  "titleNothingNewToPull": "Pull edilecek yeni bir şey yok — remote'da yalnızca yerel commit'lerin eski kopyaları var",
+                  "titleNothingNewToPull": "Pull edilecek yeni bir şey yok, remote'da yalnızca yerel commit'lerin eski kopyaları var",
                   "titleNothingToPull": "Pull edilecek bir şey yok",
                   "fastForward": "Fast-forward",
                   "titleCheckOutBranchToFastForward": "Fast-forward etmeden önce bir branch'i checkout edin",
                   "titlePublishBranchFirstToFastForward": "Fast-forward etmek için önce branch'i yayımlayın",
-                  "titleNothingNewToFastForward": "Fast-forward edilecek yeni bir şey yok — remote'da yalnızca yerel commit'lerin eski kopyaları var",
+                  "titleNothingNewToFastForward": "Fast-forward edilecek yeni bir şey yok, remote'da yalnızca yerel commit'lerin eski kopyaları var",
                   "titleNothingToFastForward": "Fast-forward edilecek bir şey yok",
                   "titleTryFastForwardPull": "Fast-forward pull işlemini deneyin; git yerel commit'leri reddedebilir",
-                  "titleUseForcePushToSync": "Force push işlemini kullanın — remote'da yalnızca yerel commit'lerin eski kopyaları var",
+                  "titleUseForcePushToSync": "Force push işlemini kullanın, remote'da yalnızca yerel commit'lerin eski kopyaları var",
                   "titleBranchUpToDate": "Branch güncel",
                   "publishPrStatus": "PR durumu",
                   "publishLinkedReview": "Bağlı inceleme",
@@ -19486,7 +19486,7 @@
             "loadedNotes": "Ceruden’dan {{count}} inceleme notu yüklendi",
             "note0Body": "Şema yeni sütunları varsayıyorsa geri doldurma işlemi commit’ten önce çalışmalıdır.",
             "note0Summary": "Commit’ten önce şema → geri doldurma sırasını izle",
-            "note1Body": "Satırlar sessizce atlanıyor — sayıyı günlüğe kaydedin veya sonuçta gösterin.",
+            "note1Body": "Satırlar sessizce atlanıyor: sayıyı günlüğe kaydedin veya sonuçta gösterin.",
             "note1Summary": "Atlanan satırları sonuçta günlüğe kaydet",
             "prBody": "Commit’lerin doğru sırada kalması için geri doldurmadan önce şemayı bekler. Yeniden çalıştırmalarda katmanı olmayan satırları atlar.",
             "prTitle": "Geçiş sırasında şema + geri doldurma adımlarını sırayla çalıştır"
@@ -20501,7 +20501,7 @@
           "editTooLarge": "Bu dosya {{value0}} değişiklikleri kaydedemeyecek kadar büyük. Bunun yerine Kaynak’ı kullanın.",
           "saveBlocked": "{{value0}} kaynağındaki son değişiklikler kaydedilemedi.",
           "editsHeld": "{{value0}} değişiklikleri çok hızlı gönderiyor; Ceruden en sonuncusunu birazdan uygular.",
-          "largeFile": "Büyük dosya — biraz zaman alabilir."
+          "largeFile": "Büyük dosya: biraz zaman alabilir."
         },
         "PluginBytesCustomEditorSurface": {
           "retry": "Tekrar dene",
@@ -21654,7 +21654,7 @@
         "usage": {
           "tokensAndCost_other": "{{tokens}} token · {{cost}}",
           "tokensAndCost_one": "{{tokens}} token · {{cost}}",
-          "costUnavailable": "—",
+          "costUnavailable": "",
           "spent": "{{spend}} harcandı",
           "tokens_other": "{{tokens}} token",
           "tokens_one": "{{tokens}} token"
@@ -22495,7 +22495,7 @@
       },
       "plainSshTerminal": {
         "open": "Düz SSH terminali",
-        "unmanaged": "Yalın SSH — yönetilmiyor. Burası bir Ceruden çalışma alanı değil: buradaki ajanlar ve sekmeler izlenmez ve bu terminal geri yüklenmez. Terminali kapatmak SSH oturumunu sonlandırır.",
+        "unmanaged": "Yalın SSH: yönetilmiyor. Burası bir Ceruden çalışma alanı değil: buradaki ajanlar ve sekmeler izlenmez ve bu terminal geri yüklenmez. Terminali kapatmak SSH oturumunu sonlandırır.",
         "ended": "ssh {{code}} koduyla sonlandı. Okumayı bitirdiğinizde bu pencereyi kapatın.",
         "title": "Yalın SSH · {{host}}",
         "minimize": "Simge durumuna küçült",
@@ -22577,12 +22577,12 @@
       },
       "cmdJ": {
         "quickActionUnavailable": {
-          "workspaceLoading": "“{{action}}” çalıştırılamıyor — çalışma alanı hâlâ yükleniyor.",
-          "noActiveWorkspace": "“{{action}}” çalıştırılamıyor — etkin çalışma alanı yok.",
-          "workspaceDisconnected": "“{{action}}” çalıştırılamıyor — çalışma alanının bağlantısı kesildi.",
-          "noTabGroup": "“{{action}}” çalıştırılamıyor — kullanılabilir sekme grubu yok.",
-          "noMovableChat": "“{{action}}” çalıştırılamıyor — taşınabilir etkin sohbet yok.",
-          "clientUnsupported": "“{{action}}” çalıştırılamıyor — bu istemci ve çalışma zamanı bunu desteklemiyor."
+          "workspaceLoading": "“{{action}}” çalıştırılamıyor, çalışma alanı hâlâ yükleniyor.",
+          "noActiveWorkspace": "“{{action}}” çalıştırılamıyor, etkin çalışma alanı yok.",
+          "workspaceDisconnected": "“{{action}}” çalıştırılamıyor, çalışma alanının bağlantısı kesildi.",
+          "noTabGroup": "“{{action}}” çalıştırılamıyor, kullanılabilir sekme grubu yok.",
+          "noMovableChat": "“{{action}}” çalıştırılamıyor, taşınabilir etkin sohbet yok.",
+          "clientUnsupported": "“{{action}}” çalıştırılamıyor, bu istemci ve çalışma zamanı bunu desteklemiyor."
         }
       },
       "plugins": {
@@ -23467,7 +23467,7 @@
         "worktreeNotReady": "Worktree hazır değil, birazdan tekrar deneyin.",
         "sessionAttachmentsStarting": "{{agent}} sohbeti hâlâ açılıyor. Açılmasını bekleyin, ardından dosyaları yeniden ekleyin.",
         "sessionAttachmentsFailed": "{{agent}} sohbeti açılamadı. Sohbette Yeniden dene seçeneğini kullanın, ardından dosyaları yeniden ekleyin.",
-        "pasteUnavailable": "Yapıştırılamıyor — bu sohbet şu anda girdi kabul etmiyor.",
+        "pasteUnavailable": "Yapıştırılamıyor: bu sohbet şu anda girdi kabul etmiyor.",
         "model": "Model",
         "effort": "Çaba",
         "fastMode": "Hızlı mod",
@@ -23566,7 +23566,7 @@
         "modelAndEffort": "Model ve akıl yürütme düzeyi",
         "modelsLoading": "Modeller yükleniyor…",
         "signInForModels": "Kullanabileceğiniz modelleri görmek için oturum açın.",
-        "uploadStalled": "Yükleme takıldı — bağlantınızı kontrol edip yeniden deneyin",
+        "uploadStalled": "Yükleme takıldı: bağlantınızı kontrol edip yeniden deneyin",
         "mcpSkillConnecting": "Bağlanıyor… Hazır olduğunda becerileri görünür.",
         "mcpSkillNeedsSignIn": "Oturum açmanız gerekiyor. Becerilerini kullanmak için /mcp üzerinden oturum açın.",
         "mcpSkillSignInNotShared": "Sohbet bu sunucudaki becerileri kontrol edemiyor: oturum bilgisi Claude Code'da.",
@@ -23587,7 +23587,7 @@
         "mentionChecking": "Botun sohbeti kontrol ediliyor…",
         "clearingHold": "Bu sohbet temizleniyor…",
         "sendingPreviousMessage": "Önceki mesajınız gönderiliyor…",
-        "sendTemporarilyBlocked": "Şu anda gönderilemiyor — geçerli işlemin bitmesini bekleyin",
+        "sendTemporarilyBlocked": "Şu anda gönderilemiyor: geçerli işlemin bitmesini bekleyin",
         "uploadNotSent": "Gönderilmedi: {{host}} ile bağlantı kurulamıyor.",
         "uploadHostUnreachable": "{{host}} ile bağlantı kurulamıyor.",
         "uploadIncomplete": "{{name}} dosyasının yüklenmesi tamamlanmadı. {{reason}}"
@@ -24191,7 +24191,7 @@
         "fromSender": "Gönderen",
         "automationSender": "Otomasyon",
         "couldNotSendRetryAfterTurn": "Gönderilemedi · Bu turdan sonra yeniden deneyin",
-        "pausedSendFailedWaiting": "Gönderilemedi — ajan işi bitirdiğinde yeniden denemek için Gönder'e basın.",
+        "pausedSendFailedWaiting": "Gönderilemedi: ajan işi bitirdiğinde yeniden denemek için Gönder'e basın.",
         "save": "Kaydet",
         "editChanged": "Siz düzenlerken bu mesaj değişti. Düzenlediğiniz metin sohbet kutusunda.",
         "editChangedPrompt": "Siz düzenlerken bu mesaj değişti. Ajana yanıt verdikten sonra düzenlediğiniz metin sohbet kutusuna getirilecek.",
@@ -25351,7 +25351,7 @@
         "controls": "Görsel denetimleri",
         "removed": "{{count}} kaldırıldı",
         "showNotes": "Notları göster ({{count}})",
-        "zoomToggleLabel": "{{current}} — {{action}}"
+        "zoomToggleLabel": "{{current}}, {{action}}"
       },
       "harnessSwitch": {
         "pendingNextTurn": "Sonraki mesajınızda {{agent}} ajanına geçilecek",
@@ -26467,8 +26467,8 @@
           "mobileSignedOutShort": "Oturum kapalı",
           "mobileExpiredShort": "Oturumun süresi doldu",
           "mobileUpdateFirstShort": "Önce Ceruden'yı güncelleyin",
-          "mobileSingleSignedOut": "oturum açılmamış — doğrudan telefon erişimi için gereklidir.",
-          "mobileSingleExpired": "oturumun süresi doldu — doğrudan telefon erişimi için gereklidir.",
+          "mobileSingleSignedOut": "oturum açılmamış, doğrudan telefon erişimi için gereklidir.",
+          "mobileSingleExpired": "oturumun süresi doldu, doğrudan telefon erişimi için gereklidir.",
           "mobileSingleUpdateFirst": "doğrudan telefon erişimi için Ceruden güncellemesi gerekiyor.",
           "mobileSingleCantSave": "oturum kaydedilemiyor: {{reason}}"
         }
@@ -27518,22 +27518,22 @@
       },
       "hookBlocked": {
         "lint": {
-          "publish": "Branch yayını engellendi — push sırasında lint kontrolü geçilemedi.",
-          "sync": "Senkronizasyon engellendi — push sırasında lint kontrolü geçilemedi.",
-          "forcePush": "Force push engellendi — push sırasında lint kontrolü geçilemedi.",
-          "push": "Gönderme engellendi — push sırasında lint kontrolü geçilemedi."
+          "publish": "Branch yayını engellendi: push sırasında lint kontrolü geçilemedi.",
+          "sync": "Senkronizasyon engellendi: push sırasında lint kontrolü geçilemedi.",
+          "forcePush": "Force push engellendi: push sırasında lint kontrolü geçilemedi.",
+          "push": "Gönderme engellendi: push sırasında lint kontrolü geçilemedi."
         },
         "prePush": {
-          "publish": "Branch yayını engellendi — pre-push hook'u tamamlanamadı.",
-          "sync": "Senkronizasyon engellendi — pre-push hook'u tamamlanamadı.",
-          "forcePush": "Force push engellendi — pre-push hook'u tamamlanamadı.",
-          "push": "Gönderme engellendi — pre-push hook'u tamamlanamadı."
+          "publish": "Branch yayını engellendi: pre-push hook'u tamamlanamadı.",
+          "sync": "Senkronizasyon engellendi: pre-push hook'u tamamlanamadı.",
+          "forcePush": "Force push engellendi: pre-push hook'u tamamlanamadı.",
+          "push": "Gönderme engellendi: pre-push hook'u tamamlanamadı."
         },
         "detail": {
-          "publish": "Branch yayını engellendi — {{detail}}",
-          "sync": "Senkronizasyon engellendi — {{detail}}",
-          "forcePush": "Force push engellendi — {{detail}}",
-          "push": "Gönderme engellendi — {{detail}}"
+          "publish": "Branch yayını engellendi: {{detail}}",
+          "sync": "Senkronizasyon engellendi: {{detail}}",
+          "forcePush": "Force push engellendi: {{detail}}",
+          "push": "Gönderme engellendi: {{detail}}"
         }
       },
       "remoteAccessWithDetail": {
@@ -27547,15 +27547,15 @@
       "forcePushFailed": "Force push yapılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
       "pushFailed": "Gönderme işlemi yapılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
       "localChangesBlocked": {
-        "rebase": "Rebase engellendi — önce yerel değişikliklerinizi commit'leyin veya stash'leyin.",
-        "fastForward": "Fast-forward engellendi — önce yerel değişikliklerinizi commit'leyin veya stash'leyin.",
-        "pull": "Pull engellendi — önce yerel değişikliklerinizi commit'leyin veya stash'leyin."
+        "rebase": "Rebase engellendi: önce yerel değişikliklerinizi commit'leyin veya stash'leyin.",
+        "fastForward": "Fast-forward engellendi: önce yerel değişikliklerinizi commit'leyin veya stash'leyin.",
+        "pull": "Pull engellendi: önce yerel değişikliklerinizi commit'leyin veya stash'leyin."
       },
       "operationFailed": "Remote işlemi yapılamadı",
       "unconcludedMerge": {
-        "rebase": "Rebase engellendi — önce mevcut çakışmaları çözün.",
-        "sync": "Senkronizasyon engellendi — önce mevcut merge çakışmalarını çözün.",
-        "pull": "Pull engellendi — önce mevcut merge çakışmalarını çözün."
+        "rebase": "Rebase engellendi: önce mevcut çakışmaları çözün.",
+        "sync": "Senkronizasyon engellendi: önce mevcut merge çakışmalarını çözün.",
+        "pull": "Pull engellendi: önce mevcut merge çakışmalarını çözün."
       },
       "mergeConflicts": {
         "rebase": "Rebase çakışmalar nedeniyle durdu. Kaynak Kontrolü bölümünde çakışmaları çözün, ardından rebase'e devam edin.",
@@ -27563,13 +27563,13 @@
         "pull": "Pull merge çakışmaları nedeniyle durdu. Kaynak Kontrolü bölümünde çakışmaları çözün, ardından merge işlemini commit'leyin."
       },
       "syncRequiresReview": "Senkronizasyon durduruldu. Push yapmadan önce ayrışan dalları inceleyin.",
-      "syncRemoteMoved": "Senkronizasyon yapılamadı — senkronizasyon sırasında remote değişti. Tekrar deneyin.",
-      "forcePushRejected": "Force push reddedildi — son fetch'ten bu yana remote değişti. Önce fetch yapıp tekrar deneyin.",
-      "pushRejected": "Push reddedildi — remote'da değişiklikler var. Önce pull yapıp tekrar deneyin.",
+      "syncRemoteMoved": "Senkronizasyon yapılamadı: senkronizasyon sırasında remote değişti. Tekrar deneyin.",
+      "forcePushRejected": "Force push reddedildi: son fetch'ten bu yana remote değişti. Önce fetch yapıp tekrar deneyin.",
+      "pushRejected": "Push reddedildi: remote'da değişiklikler var. Önce pull yapıp tekrar deneyin.",
       "untrackedFilesBlocked": {
-        "rebase": "Rebase engellendi — önce izlenmeyen dosyaları taşıyın, kaldırın veya ekleyin.",
-        "fastForward": "Fast-forward engellendi — önce izlenmeyen dosyaları taşıyın, kaldırın veya ekleyin.",
-        "pull": "Pull engellendi — önce izlenmeyen dosyaları taşıyın, kaldırın veya ekleyin."
+        "rebase": "Rebase engellendi: önce izlenmeyen dosyaları taşıyın, kaldırın veya ekleyin.",
+        "fastForward": "Fast-forward engellendi: önce izlenmeyen dosyaları taşıyın, kaldırın veya ekleyin.",
+        "pull": "Pull engellendi: önce izlenmeyen dosyaları taşıyın, kaldırın veya ekleyin."
       },
       "authenticationFailed": "Kimlik doğrulanamadı. Remote kimlik bilgilerinizi kontrol edin.",
       "divergedTwinsPull": "{{upstream}} commit’inizin başka bir sürümünü içeriyor. İkisini birleştirmek için Pull, kendi sürümünüzü korumak için Force Push yapın.",
@@ -27816,7 +27816,7 @@
       "invalidResultsSkipped_one": "Ajan Oturum Geçmişi sonuçlarındaki {{count}} geçersiz girdi atlandı.",
       "invalidResultsSkipped_other": "Ajan Oturum Geçmişi sonuçlarındaki {{count}} geçersiz girdi atlandı.",
       "scanTimedOutOnSshHost": "Bu SSH sunucusundaki oturum taraması {{seconds}} saniye sonra zaman aşımına uğradı. Yeniden denemek için yenileyin.",
-      "scanTimedOut": "Oturum taraması {{seconds}} saniye sonra zaman aşımına uğradı — bilgisayar meşgul olabilir. Yeniden denemek için yenileyin.",
+      "scanTimedOut": "Oturum taraması {{seconds}} saniye sonra zaman aşımına uğradı, bilgisayar meşgul olabilir. Yeniden denemek için yenileyin.",
       "scannerPaused": "Tekrarlanan hatalardan sonra oturum taraması duraklatıldı. Yeniden denemek için yenileyin.",
       "scannerBusy": "Aynı anda çok fazla oturum taraması çalışıyor. Biraz bekleyip yenileyin.",
       "scannerMissing": "Bu Ceruden kurulumunda oturum tarayıcısı eksik. Ceruden'yı yeniden yüklemek onu geri getirir.",
@@ -28636,7 +28636,7 @@
   },
   "projectBoardCard": {
     "restrictedItem": "Kısıtlı öğe",
-    "itemLabel": "{{number}} — {{title}}"
+    "itemLabel": "{{number}}, {{title}}"
   },
   "projectViews": {
     "empty": {
@@ -28661,7 +28661,7 @@
       "envTokenLoginAfterUnset": "Değişkeni kaldırdıktan sonra normal şekilde oturum açmak için `gh auth login` komutunu çalıştırın, ardından tekrar deneyin.",
       "envTokenRemoveWindows": "`{{varName}}` değişkeninin nerede tanımlandığını bulun (System veya User ortam değişkenlerinde ya da PowerShell profilinizde), kaldırın ve yeni ortamın devreye girmesi için Ceruden'yı yeniden başlatın.",
       "envTokenRemovePosix": "`{{varName}}` değişkeninin nerede dışa aktarıldığını bulun (genellikle `~/.zshrc`, `~/.zshenv`, `~/.bashrc`, `~/.profile` veya kabuğunuzun gizli bilgi yöneticisinde), kaldırın ve yeni ortamın devreye girmesi için Ceruden'yı yeniden başlatın.",
-      "envTokenActive": "`{{varName}}` ortamınızda tanımlı olduğundan `gh`, anahtarlık oturumunuz yerine bu belirteci kullanıyor. `gh auth refresh`, ortam değişkenleriyle sağlanan belirteçleri değiştiremez — bu yüzden komutu çalıştırmak işe yaramadı.",
+      "envTokenActive": "`{{varName}}` ortamınızda tanımlı olduğundan `gh`, anahtarlık oturumunuz yerine bu belirteci kullanıyor. `gh auth refresh`, ortam değişkenleriyle sağlanan belirteçleri değiştiremez, bu yüzden komutu çalıştırmak işe yaramadı.",
       "envTokenInherited": "Ceruden, `{{varName}}` değişkenini kabuğunuzdan devraldı ve `gh` bu belirteci kullanıyor. `gh auth refresh`, ortam değişkenleriyle sağlanan belirteçler için geçerli değildir.",
       "envTokenInheritedDetailWindows": "Ceruden'yı başlatan kabukta (veya kullanıcı ortam değişkenlerinizde) `{{varName}}` değişkenini kaldırın, ardından Ceruden'yı yeniden başlatın.",
       "envTokenInheritedDetailPosix": "Ceruden'yı başlatan kabukta (veya kabuğunuzun rc dosyasında) `{{varName}}` değişkenini kaldırın, ardından Ceruden'yı yeniden başlatın.",
@@ -28701,7 +28701,7 @@
       "commentBodyRequired": "Yorum metni gerekli.",
       "duplicateTargetNotAllowed": "Hedef sorun yalnızca yinelenen olarak kapatılırken belirtilebilir.",
       "duplicateTargetRequired": "Yinelenen sorun için hedef sorun numarası gerekli.",
-      "requestInvalid": "Geçersiz istek — {{detail}}",
+      "requestInvalid": "Geçersiz istek: {{detail}}",
       "requestFailedDetail": "GitHub isteği gerçekleştirilemedi: {{detail}}",
       "requestFailed": "GitHub isteği gerçekleştirilemedi.",
       "unexpectedRestResponse": "Beklenmeyen REST yanıtı: {{detail}}",
@@ -28709,11 +28709,11 @@
       "scopeMissing": "GitHub projelerine erişim için ek izin kapsamları gerekiyor. `{{command}}` komutunu çalıştırın.",
       "rateLimitNearlyExhausted": "GitHub istek sınırı dolmak üzere ({{remaining}}/{{limit}} kaldı). ~{{minutes}} dk sonra sıfırlanır.",
       "rateLimited": "GitHub istek sınırına ulaşıldı. Birkaç dakika sonra tekrar deneyin.",
-      "network": "Ağ hatası — bağlantınızı kontrol edin.",
+      "network": "Ağ hatası: bağlantınızı kontrol edin.",
       "tooLargeUnknownCount": "Bu görünümde Ceruden'da gösterilemeyecek kadar çok öğe var. GitHub'da görünümün filtresini daraltın.",
       "schemaDriftDetail": "Bu proje görünümü okunamadı: {{detail}}.",
-      "tooLargeCount_other": "Bu görünüm {{count}} öge içeriyor — Ceruden'da gösterilemeyecek kadar büyük. GitHub'da görünümün filtresini daraltın.",
-      "tooLargeCount_one": "Bu görünüm {{count}} öge içeriyor — Ceruden'da gösterilemeyecek kadar büyük. GitHub'da görünümün filtresini daraltın."
+      "tooLargeCount_other": "Bu görünüm {{count}} öge içeriyor, Ceruden'da gösterilemeyecek kadar büyük. GitHub'da görünümün filtresini daraltın.",
+      "tooLargeCount_one": "Bu görünüm {{count}} öge içeriyor, Ceruden'da gösterilemeyecek kadar büyük. GitHub'da görünümün filtresini daraltın."
     },
     "columns": {
       "type": "Tür"
@@ -30326,10 +30326,10 @@
   "codeHost": {
     "errors": {
       "titleRequired": "Başlık zorunludur",
-      "networkError": "Ağ hatası — bağlantınızı kontrol edin.",
-      "invalidUpdate": "Geçersiz güncelleme — {{detail}}",
-      "invalidRequest": "Geçersiz istek — {{detail}}",
-      "issueNotFound": "Sorun bulunamadı — silinmiş olabilir.",
+      "networkError": "Ağ hatası: bağlantınızı kontrol edin.",
+      "invalidUpdate": "Geçersiz güncelleme: {{detail}}",
+      "invalidRequest": "Geçersiz istek: {{detail}}",
+      "issueNotFound": "Sorun bulunamadı: silinmiş olabilir.",
       "issueUpdateFailed": "Sorun güncellenemedi: {{detail}}",
       "github": {
         "repoUnresolved": "Bu repository için GitHub owner/repo bilgisi belirlenemedi",
@@ -30346,14 +30346,14 @@
         "issuePermissionDenied": "Bu sorunu düzenleme izniniz yok. GitHub belirtecinizin kapsamlarını kontrol edin.",
         "issuesDisabled": "Bu repository'de sorunlar devre dışı.",
         "pullRequestPermissionDenied": "Bu pull request'i düzenleme izniniz yok. GitHub belirtecinizin kapsamlarını kontrol edin.",
-        "pullRequestNotFound": "Pull request bulunamadı — silinmiş olabilir.",
+        "pullRequestNotFound": "Pull request bulunamadı: silinmiş olabilir.",
         "pullRequestUpdateFailed": "Pull request güncellenemedi: {{detail}}",
         "autoMergeEnableFailed": "Pull request için otomatik merge etkinleştirilemedi: {{detail}}",
         "autoMergeDisableFailed": "Pull request için otomatik merge devre dışı bırakılamadı: {{detail}}",
         "mergeQueueAddFailed": "Pull request merge queue'suna eklenemedi: {{detail}}",
         "rerunPermissionDenied": "Bu repository'de kontrolleri yeniden çalıştırma izniniz yok. GitHub belirtecinizin kapsamlarını kontrol edin.",
-        "rerunTargetNotFound": "Yeniden çalıştırılacak GitHub kaynağı bulunamadı — süresi dolmuş veya silinmiş olabilir.",
-        "rerunRejected": "Kontroller yeniden çalıştırılamadı — {{detail}}",
+        "rerunTargetNotFound": "Yeniden çalıştırılacak GitHub kaynağı bulunamadı, süresi dolmuş veya silinmiş olabilir.",
+        "rerunRejected": "Kontroller yeniden çalıştırılamadı: {{detail}}",
         "rerunFailed": "Kontroller yeniden çalıştırılamadı: {{detail}}"
       },
       "gitlab": {
@@ -34227,7 +34227,7 @@
         "step2Desc": "Ceruden uygulamasını bir sunucuya yükleyin veya bir sunucu yöneticisiyle tek kullanımlık davet paylaşın.",
         "existingServers": "Zaten yüklü olduğu sunucular",
         "addToServer": "Ekle",
-        "step2InviteHint": "Yalnızca Ceruden uygulamasını yükler — hiç kimsenin Discord hesabını bağlamaz. Kendiniz onaylayın veya bu tek kullanımlık daveti bir sunucu yöneticisine gönderin.",
+        "step2InviteHint": "Yalnızca Ceruden uygulamasını yükler, hiç kimsenin Discord hesabını bağlamaz. Kendiniz onaylayın veya bu tek kullanımlık daveti bir sunucu yöneticisine gönderin.",
         "preparingLink": "Davet bağlantısı hazırlanıyor…",
         "addToDiscord": "Discord'a ekle",
         "linkButton": "Discord'u bağla",
@@ -34248,7 +34248,7 @@
         "finishSetup": "Kurulumu tamamla",
         "unlinked": "{{server}} sunucusunda yanıt vermek için Discord hesabınızı bağlayın.",
         "notInstalled": "Ceruden, {{server}} sunucusunda yüklü değil.",
-        "keptOnOtherComputer": "{{server}} bağlı kaldı — başka bir bilgisayarda hâlâ kullanılıyor."
+        "keptOnOtherComputer": "{{server}} bağlı kaldı, başka bir bilgisayarda hâlâ kullanılıyor."
       },
       "whoCanAsk": {
         "deletedRole": "Silinmiş rol",

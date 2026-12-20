@@ -116,7 +116,7 @@ export function StudioToolbar({
     : canSendDirect === false
       ? t(
           'perient.studio.action.copyFallbackTooltip',
-          'No active agent session — copies edits and notes to clipboard'
+          'No active agent session, copies edits and notes to clipboard'
         )
       : actionLabel
 

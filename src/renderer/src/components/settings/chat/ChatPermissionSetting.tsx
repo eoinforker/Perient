@@ -86,7 +86,7 @@ export function ChatPermissionSetting({
                 label={TUI_AGENT_DISPLAY_NAMES[agent]}
                 control={
                   <span className="text-xs text-muted-foreground">
-                    {supported && permissionSettings ? label : '—'}
+                    {supported && permissionSettings ? label : '-'}
                   </span>
                 }
               />

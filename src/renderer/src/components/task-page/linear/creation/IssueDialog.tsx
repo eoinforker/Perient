@@ -81,7 +81,7 @@ export function TaskPageLinearIssueDialog({
                       className={`w-full flex items-center justify-between text-left px-2 py-1.5 text-xs rounded-sm hover:bg-muted transition-colors ${newLinearIssueTeamId === team.id ? 'bg-muted font-medium' : ''}`}
                     >
                       <span>
-                        {team.key} — {team.name}
+                        {team.key} · {team.name}
                       </span>
                       {newLinearIssueTeamId === team.id && <Check className="size-3" />}
                     </button>
@@ -90,7 +90,7 @@ export function TaskPageLinearIssueDialog({
               </Popover>
             ) : (
               <span className="text-xs font-medium text-foreground">
-                {newLinearIssueTargetTeam?.key ?? ''} — {newLinearIssueTargetTeam?.name ?? ''}
+                {newLinearIssueTargetTeam?.key ?? ''} · {newLinearIssueTargetTeam?.name ?? ''}
               </span>
             )}
           </div>

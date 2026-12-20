@@ -129,7 +129,7 @@ export function StudioRulersOverlay({
     >
       <div
         className="ceruden-ruler-corner"
-        title={t('ceruden.studio.rulers.unitsHint', 'CSS px — click rulers to drop guides')}
+        title={t('ceruden.studio.rulers.unitsHint', 'CSS px: click rulers to drop guides')}
       >
         px
       </div>

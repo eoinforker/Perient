@@ -17,7 +17,7 @@ export function useNativeChatLaunchPromptDeliveryNotice(
     }
     const text = t(
       'components.native-chat.launchPromptNotDelivered',
-      'Not delivered — check the terminal'
+      'Not delivered: check the terminal'
     )
     return new Map([[failedMessageId, { text }]])
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- translate() reads the UI language implicitly.

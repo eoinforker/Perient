@@ -72,7 +72,7 @@ export function ZcodeUsageWindowView({
         {resetLabel
           ? t(
               'auto.components.settings.ZcodePlanAccountsSection.resetIn',
-              ' — resets in {{value0}}',
+              ' - resets in {{value0}}',
               { value0: resetLabel }
             )
           : ''}

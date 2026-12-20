@@ -5,7 +5,7 @@ description: How Ceruden integrates with Claude Code and Codex hooks, worktree s
 
 import { Callout } from '@/components/docs/prose'
 
-Ceruden plays nicely with the agent hook and memory conventions Claude Code and Codex already use — it reads them, respects them, and gives you a UI for the ones that make sense in an IDE context.
+Ceruden plays nicely with the agent hook and memory conventions Claude Code and Codex already use. It reads them, respects them, and gives you a UI for the ones that make sense in an IDE context.
 
 ## Per-repo hooks
 
@@ -13,11 +13,11 @@ Ceruden reads each repo's `.claude/` and `.codex/` configuration. Hooks you alre
 
 ## Worktree setup hooks
 
-Configure commands to run automatically after a worktree is created — e.g. `pnpm install`, `direnv allow`, or a script that restores `.env` files. Set them under [Settings → Repository → Hooks](/docs/settings).
+Configure commands to run automatically after a worktree is created, e.g. `pnpm install`, `direnv allow`, or a script that restores `.env` files. Set them under [Settings → Repository → Hooks](/docs/settings).
 
 ## Memory files
 
-Claude's `CLAUDE.md` and Codex's `AGENTS.md` (at repo root or nested) are left alone — they belong to the agent. Ceruden surfaces them in the file explorer like any other file so you can edit them inline.
+Claude's `CLAUDE.md` and Codex's `AGENTS.md` (at repo root or nested) are left alone. They belong to the agent. Ceruden surfaces them in the file explorer like any other file so you can edit them inline.
 
 ## Agent status hooks
 
@@ -25,7 +25,7 @@ Claude's `CLAUDE.md` and Codex's `AGENTS.md` (at repo root or nested) are left a
 
 ## Surviving a restart
 
-Hook endpoints are written to disk (`{userData}/agent-hooks/endpoint.env` on POSIX, `endpoint.cmd` on Windows) and re-sourced on every hook invocation, so long-lived agent sessions keep reaching the live Ceruden server even after an app restart — no more dead-port POSTs from a PTY that outlived the previous session.
+Hook endpoints are written to disk (`{userData}/agent-hooks/endpoint.env` on POSIX, `endpoint.cmd` on Windows) and re-sourced on every hook invocation, so long-lived agent sessions keep reaching the live Ceruden server even after an app restart, no more dead-port POSTs from a PTY that outlived the previous session.
 
 <Callout>
   The Ceruden CLI exposes a commented worktree status field agents can update themselves. See

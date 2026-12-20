@@ -305,7 +305,7 @@ export function BotItemCommentCard({
               {notice.uploadFailureReason === 'stalled'
                 ? t(
                     'components.native-chat.composer.uploadStalled',
-                    'Upload stalled — check your connection and retry'
+                    'Upload stalled: check your connection and retry'
                   )
                 : notice.uploadFailed
                   ? t('components.native-chat.composer.uploadFailed', 'Upload failed')

@@ -5,7 +5,7 @@ description: Drive local desktop apps from an agent via accessibility trees, scr
 
 import { Callout } from '@/components/docs/prose'
 
-The `ceru computer` CLI lets an agent inspect and control native desktop apps — list running apps, read accessibility trees, click controls, set values, type text, scroll, and take screenshots. Use it when a task needs to operate the OS or a third-party app rather than a terminal or the built-in browser.
+The `ceru computer` CLI lets an agent inspect and control native desktop apps, list running apps, read accessibility trees, click controls, set values, type text, scroll, and take screenshots. Use it when a task needs to operate the OS or a third-party app rather than a terminal or the built-in browser.
 
 <Callout title="Beta">
   Computer use ships native helpers per platform and requires Accessibility (and on macOS, Screen
@@ -98,7 +98,7 @@ ceru computer drag --app <app> --from-x 100 --from-y 100 --to-x 300 --to-y 300 -
 ceru computer perform-secondary-action --app <app> --element-index <i> --action <name> --json
 ```
 
-Prefer semantic actions (`click`, `set-value`, `perform-secondary-action`) over raw `type-text` or `press-key` — they target accessibility elements directly and survive focus changes that keyboard input doesn't.
+Prefer semantic actions (`click`, `set-value`, `perform-secondary-action`) over raw `type-text` or `press-key`, they target accessibility elements directly and survive focus changes that keyboard input doesn't.
 
 `hotkey` and `press-key` refuse shortcuts that quit or close the app, log out, lock the screen, force-quit or end the session, such as `Cmd+Q`, `Shift+Cmd+Q`, `Ctrl+Cmd+Q` and `Option+Cmd+Esc` on macOS, `Alt+F4` and `Win+L` on Windows, and `Ctrl+Q`, `Alt+F4`, `Super+L` and `Ctrl+Alt+Delete` on Linux. The error code is `system_shortcut_blocked`. Pass `--allow-system-shortcut` to send one anyway.
 
@@ -150,5 +150,5 @@ The skill was previously named `computer-use`. Existing Ceruden CLI requests usi
 
 ## Next steps
 
-- [Ceruden CLI overview](/docs/cli/overview) — the rest of the CLI surface (worktrees, terminal, browser).
-- [Skills registry & MCP](/docs/cli/skills) — distributing this CLI to agents.
+- [Ceruden CLI overview](/docs/cli/overview). The rest of the CLI surface (worktrees, terminal, browser).
+- [Skills registry & MCP](/docs/cli/skills), distributing this CLI to agents.

@@ -493,8 +493,8 @@
       "hostPaneDescription": "此頁面呈現在開啟它的配對桌面上。",
       "hostRowClose": "關閉代管頁面",
       "hostRowCloseFailed": "無法關閉此頁面。承載頁面的裝置可能正忙碌，請重試。",
-      "hostRowOfflineNamed": "離線 — 先前由 {{device}} 代管",
-      "hostRowOffline": "離線 — 代管此頁面的裝置已結束執行",
+      "hostRowOfflineNamed": "離線, 先前由 {{device}} 代管",
+      "hostRowOffline": "離線, 代管此頁面的裝置已結束執行",
       "hostRowNamed": "由 {{device}} 承載",
       "hostRow": "由另一台裝置代管",
       "teammatePaneTitle": "已在 {{name}} 的電腦上開啟",
@@ -617,13 +617,13 @@
       "showMore": "顯示更多（剩餘 {{count}} 筆）"
     },
     "viewport": {
-      "desktop": "桌上型電腦 — 1920 × 1080",
-      "laptop": "筆記型電腦 — 1024 × 768",
-      "laptop-l": "筆記型電腦 L — 1440 × 900",
-      "mobile-l": "行動裝置 L — 425 × 812",
-      "mobile-m": "行動裝置 M — 375 × 667",
-      "mobile-s": "行動裝置 S — 320 × 568",
-      "tablet": "平板電腦 — 768 × 1024"
+      "desktop": "桌上型電腦, 1920 × 1080",
+      "laptop": "筆記型電腦, 1024 × 768",
+      "laptop-l": "筆記型電腦 L, 1440 × 900",
+      "mobile-l": "行動裝置 L, 425 × 812",
+      "mobile-m": "行動裝置 M, 375 × 667",
+      "mobile-s": "行動裝置 S, 320 × 568",
+      "tablet": "平板電腦, 768 × 1024"
     },
     "cookieImport": {
       "errors": {
@@ -1172,9 +1172,9 @@
       }
     },
     "terminal": {
-      "optionLayoutAlt": "ABC 或 U.S. — Option 鍵傳送 Alt/Esc 序列",
+      "optionLayoutAlt": "ABC 或 U.S., Option 鍵傳送 Alt/Esc 序列",
       "optionLayoutCompose": "此鍵盤配置使用 Option 鍵輸入 @、€、[、] 等字元",
-      "optionLayoutUnknown": "未知鍵盤配置 — Option 鍵輸入字元（安全的預設設定）",
+      "optionLayoutUnknown": "未知鍵盤配置, Option 鍵輸入字元（安全的預設設定）",
       "optionShortcutHint": "選擇「兩者」使用快速鍵、「關閉」輸入符號，或選擇「左」或「右」讓兩個按鍵各司其職。",
       "windows": {
         "checkingAdministrator": "檢查中…",
@@ -1232,7 +1232,7 @@
       },
       "wordSeparators": {
         "description": "按兩下時，以這些字元（包括空格）分隔字詞。",
-        "noSpaceHint": "未包含空格 — 按兩下會跨越空格選取。"
+        "noSpaceHint": "未包含空格, 按兩下會跨越空格選取。"
       },
       "fontSize": {
         "decrease": "減小字型大小",
@@ -3460,7 +3460,7 @@
     "moveWorkspaceToNewWindow": "將工作區移至新視窗",
     "moveTabToNewWindow": "將分頁移至新視窗",
     "moveBackToMainWindow": "移回主視窗",
-    "windowTitleFormat": "{{title}} — Ceruden"
+    "windowTitleFormat": "{{title}} - Ceruden"
   },
   "tray": {
     "openCeruden": "開啟 Ceruden",
@@ -3509,7 +3509,7 @@
       "noHosts": "沒有符合的主機",
       "noProjects": "沒有符合的專案",
       "selectAllMatching": "選擇所有符合的 ({{value0}})",
-      "selectedCollapsed": "已選取 {{value0}} 個 — 透過篩選標籤或「清除」移除",
+      "selectedCollapsed": "已選取 {{value0}} 個, 透過篩選標籤或「清除」移除",
       "clearHosts": "清除主機",
       "clearProjects": "清除專案",
       "back": "返回",
@@ -3669,7 +3669,7 @@
           "83f9b126ad": "議題類型只能在議題上設定。",
           "f963485d37": "找不到列",
           "a967f23983": "專案檢視未載入",
-          "87020f6605": "此列沒有擁有者/存放庫/編號 — 無法修補底層項目",
+          "87020f6605": "此列沒有擁有者/存放庫/編號, 無法修補底層項目",
           "d49ef4b944": "無法儲存議題來源偏好設定"
         },
         "sparse": {
@@ -4006,14 +4006,14 @@
             "new": {
               "tab": {
                 "11cce5cc77": "無法在新終端機中啟動 {{value0}}。",
-                "a5a1f7033f": "你的 {{value0}} 未傳送 — 代理程式準備好後將其貼上。",
+                "a5a1f7033f": "你的 {{value0}} 未傳送, 代理程式準備好後將其貼上。",
                 "agentExited": "代理程式在你的提示詞送出前就已結束。"
               }
             }
           },
           "background": {
             "session": {
-              "4ca0651d56": "你的自動化提示詞未傳送 — 開啟工作區並貼上它。"
+              "4ca0651d56": "你的自動化提示詞未傳送, 開啟工作區並貼上它。"
             }
           }
         },
@@ -4025,7 +4025,7 @@
               "19c7683acf": "所選代理程式無法使用。請檢查工作區的代理程式設定，然後再試一次。",
               "8bc45efdbc": "無法讀取 PR。請確認你可以開啟它，然後再試一次。",
               "agent": {
-                "ceeeb509b5": "代理程式啟動時間太長。工作區已準備就緒 — 當代理程式閒置時貼上 {{value0}}。"
+                "ceeeb509b5": "代理程式啟動時間太長。工作區已準備就緒, 當代理程式閒置時貼上 {{value0}}。"
               }
             }
           }
@@ -4268,7 +4268,7 @@
             "attachPrSummary": "建立 PR 或合併要求時，將其連結到 Linear 議題。",
             "attachPrPrompt": "使用 {{value0}} 將此 PR 或合併要求附加到關聯的 Linear 議題。",
             "triageFollowupsSummary": "設定負責人、優先順序或預估值，並建立隸屬於上層議題的後續議題。",
-            "triageFollowupsPrompt": "使用 {{value0}} 對關聯的 Linear 議題進行分類處理 — 設定優先順序和預估值 — 並針對延後的清理工作建立隸屬於上層議題的後續議題。"
+            "triageFollowupsPrompt": "使用 {{value0}} 對關聯的 Linear 議題進行分類處理, 設定優先順序和預估值, 並針對延後的清理工作建立隸屬於上層議題的後續議題。"
           }
         },
         "issue": {
@@ -4315,7 +4315,7 @@
               "locationClientHosted": "已在此裝置上為 {{value0}} 儲存。",
               "locationRemoteHost": "已在 {{value0}} 上讀取並儲存。",
               "googleCookiesSkippedLocal": "未匯入 Google Cookie。使用此設定檔在 Ceruden 中開啟瀏覽器，然後登入 Google。",
-              "googleCookiesSkippedClientHosted": "未匯入 Google Cookie。使用此設定檔在 {{value0}} 工作區中開啟瀏覽器分頁 — 它在此裝置上開啟 — 然後登入 Google。",
+              "googleCookiesSkippedClientHosted": "未匯入 Google Cookie。使用此設定檔在 {{value0}} 工作區中開啟瀏覽器分頁, 它在此裝置上開啟, 然後登入 Google。",
               "googleCookiesSkippedRemoteWorkspace": "未匯入 Google Cookie。使用此設定檔在 {{value0}} 工作區中開啟瀏覽器分頁，然後登入 Google。"
             }
           }
@@ -6042,7 +6042,7 @@
         "5b309b19f3": "更新未安裝",
         "092f09fc14": "安裝程式的發行者與 Ceruden 不相符，因此我們停止了更新。請勿安裝此下載的檔案；請從官方發行版本取得修正版。",
         "c9ff9b9ec2": "檢視官方版本",
-        "a05992a26b": "簽章檢查無法執行——通常是因為防毒軟體阻擋了它。請重試下載，或從我們的官方發行版本取得安裝程式。",
+        "a05992a26b": "簽章檢查無法執行, , 通常是因為防毒軟體阻擋了它。請重試下載，或從我們的官方發行版本取得安裝程式。",
         "5194358929": "隱藏詳情",
         "8bc9e17d8f": "顯示詳情",
         "8cf17b10af": "本機建置錯誤",
@@ -6050,7 +6050,7 @@
         "b1e390250d": "無法完成本機建置切換。",
         "d29740d175": "無法使用所選的建置。",
         "37d45c9ec1": "選擇其他建置",
-        "7f1a4c9e02": "你的系統套件管理員安裝了 Ceruden，因此請從那裡更新它 — Ceruden 本身無法安裝此版本。",
+        "7f1a4c9e02": "你的系統套件管理員安裝了 Ceruden，因此請從那裡更新它, Ceruden 本身無法安裝此版本。",
         "compatibilityModeFailed": "無法啟用相容模式。{{message}}",
         "moreSinceLastUpdate": "自上次更新以來另有 +{{count}} 個版本",
         "downloadingPercent": "下載中... {{percent}}%",
@@ -6240,7 +6240,7 @@
             "23b87ba9f7": "在 GitHub 中開啟",
             "4d2a77a119": "提交功能請求",
             "55de4fb57a": "{{value0}}。{{value1}} 在 {{value2}} 提交功能請求。",
-            "2edf5e7e77": "{{value0}} — Ceruden 尚不支援 {{value1}} 專案檢視。在 {{value2}} 提交功能請求。",
+            "2edf5e7e77": "{{value0}}, Ceruden 尚不支援 {{value1}} 專案檢視。在 {{value2}} 提交功能請求。",
             "7245c3d7ac": "清除搜尋",
             "c5bc7ec007": "檢視篩選條件：{{value0}}",
             "840c268665": "新增存放庫",
@@ -6306,7 +6306,7 @@
             "e077c79083": "沒有日期"
           },
           "ProjectRoadmapBar": {
-            "cd68ccc17a": "{{value0}} — {{value1}}",
+            "cd68ccc17a": "{{value0}}, {{value1}}",
             "7d1220d979": "受限條目"
           },
           "ProjectPickerPanels": {
@@ -6665,7 +6665,7 @@
               "e4e5fed3b3": "切換追加 Enter",
               "c936c2d6d2": "立即提交，而不僅僅是插入文字。",
               "5fa607d807": "追加 Enter",
-              "767e4be3e3": "追加 Enter — 立即執行"
+              "767e4be3e3": "追加 Enter, 立即執行"
             },
             "TerminalQuickCommandDialog": {
               "925b8e0f6e": "進階",
@@ -6681,7 +6681,7 @@
               "f9b184fc16": "編輯快速命令",
               "command_label": "命令",
               "agent_toolbar_hint": "支援 /goal、技能、路徑",
-              "agent_footer_hint": "可使用多行提示詞 — 請保持內容聚焦。",
+              "agent_footer_hint": "可使用多行提示詞, 請保持內容聚焦。",
               "resize_hint": "拖曳角點以調整大小",
               "length_over_limit": "內容過長，無法儲存。",
               "length_count": "{{value0}} / {{value1}} 個字元",
@@ -6778,7 +6778,7 @@
             "e16012e31e": "負責此工作階段的終端機常駐程式已結束，因此無法復原此工作階段及其捲動記錄。請開啟新的終端機以繼續。",
             "sessionUnavailable": "Ceruden 無法重新連線到主機上此窗格的終端機工作階段。請開啟新的終端機以繼續。",
             "ownerHostMismatch": "此終端機儲存的工作階段屬於另一個主機連線，因此 Ceruden 無法在此重新附加它。請開啟新終端機以繼續。",
-            "sourceRestoring": "重新連線該終端機 — 正在重新建立其輸出。工作階段仍在進行中。",
+            "sourceRestoring": "重新連線該終端機, 正在重新建立其輸出。工作階段仍在進行中。",
             "remoteTerminalClosed": "遠端終端機已關閉。",
             "ptyAllocationLimit": "系統無法再分配 pty 裝置。請在 Ceruden 或其他程式中關閉一些不用的終端機，然後重試。",
             "terminalProcessLimit": "系統無法再啟動終端機行程。請關閉不用的終端機或結束不用的行程，然後重試。",
@@ -6839,7 +6839,7 @@
             "missing": {
               "tui": {
                 "title": "此 ZCode 版本沒有終端機 UI",
-                "description": "Ceruden 的掛鉤已正確安裝 — 但 PATH 中的 zcode 無法開啟工作階段。ZCode 桌面應用程式內含代理程式執行環境，卻未附帶其終端機 UI。請安裝附帶 TUI 的 zcode，然後在 Ceruden 之外執行 zcode 加以確認。"
+                "description": "Ceruden 的掛鉤已正確安裝: 但 PATH 中的 zcode 無法開啟工作階段。ZCode 桌面應用程式內含代理程式執行環境，卻未附帶其終端機 UI。請安裝附帶 TUI 的 zcode，然後在 Ceruden 之外執行 zcode 加以確認。"
               }
             }
           },
@@ -6964,7 +6964,7 @@
             "connectFailed": "SSH 連線失敗",
             "title": "需要 SSH 連線",
             "removedTitle": "SSH 主機已移除",
-            "removedBody": "此工作區的 SSH 主機已被移除，無法再連線。請移除工作區以清理 — 遠端檔案不會受影響。",
+            "removedBody": "此工作區的 SSH 主機已被移除，無法再連線。請移除工作區以清理, 遠端檔案不會受影響。",
             "removeWorkspaceButton": "移除工作區"
           },
           "TerminalRemoteRuntimeReconnectBanner": {
@@ -7020,7 +7020,7 @@
             "liveCapDetail": "此主機上已有足夠多的代理程式在執行。你的工作階段已儲存。",
             "pressureDetail": "主機負載過高。你的工作階段已儲存。",
             "deadlineDetail": "主機正忙於恢復其他終端機。你的工作階段已儲存。",
-            "title": "休眠中 — 點選恢復",
+            "title": "休眠中, 點選恢復",
             "resume": "恢復",
             "resumeAutomaticRestores": "繼續自動恢復"
           },
@@ -7354,11 +7354,11 @@
             "c174bbbfed": "正在掃描工作區連接埠...",
             "2b84c4d11f": "工作區連接埠：{{value0}} · 外部連接埠：{{value1}}",
             "portsAria_other": "連接埠，{{count}} 個工作區連接埠",
-            "portsTooltipWithExternal_other": "連接埠 — {{count}} 個工作區連接埠 · {{externalCount}} 個外部連接埠",
-            "portsTooltip_other": "連接埠 — {{count}} 個工作區連接埠",
+            "portsTooltipWithExternal_other": "連接埠, {{count}} 個工作區連接埠 · {{externalCount}} 個外部連接埠",
+            "portsTooltip_other": "連接埠, {{count}} 個工作區連接埠",
             "portsAria_one": "連接埠，{{count}} 個工作區連接埠",
-            "portsTooltipWithExternal_one": "連接埠 — {{count}} 個工作區連接埠 · {{externalCount}} 個外部連接埠",
-            "portsTooltip_one": "連接埠 — {{count}} 個工作區連接埠"
+            "portsTooltipWithExternal_one": "連接埠, {{count}} 個工作區連接埠 · {{externalCount}} 個外部連接埠",
+            "portsTooltip_one": "連接埠, {{count}} 個工作區連接埠"
           },
           "ResourceUsageStatusSegment": {
             "946d9f94d0": "取消",
@@ -7542,7 +7542,7 @@
             "runningSkills_one": "正在更新 {{count}} 個技能…"
           },
           "UpdateStatusSegment": {
-            "2201df6987": "更新失敗——點選檢視詳情",
+            "2201df6987": "更新失敗, , 點選檢視詳情",
             "8533c12c3c": "更新失敗",
             "248ee5d8ef": "Ceruden v{{value0}} 正在下載… {{value1}}%",
             "57a29c3b0e": "更新準備就緒",
@@ -7673,7 +7673,7 @@
             "94038ad2fa": "工作階段",
             "2c35eca8d4": "無法取得用量",
             "1292d4f2ee": "不可用",
-            "a9a318b7a3": "重新整理失敗——顯示快取資料",
+            "a9a318b7a3": "重新整理失敗, , 顯示快取資料",
             "7ad719c4bf": "受限",
             "e740f92596": "重新整理失敗",
             "8418ec448d": "{{value0}} 用量無法重新整理。代理程式工作階段可能仍處於登入狀態。",
@@ -8486,7 +8486,7 @@
           "a4dfd33095": "一個工作區",
           "c779621aa0": "全域技能",
           "63cc9e31fe": "目的地",
-          "0785d0a503": "— 需要更新",
+          "0785d0a503": "- 需要更新",
           "8562dd1e6e": "本機",
           "b8a0b706ad": "機器"
         },
@@ -8730,17 +8730,17 @@
         },
         "SkillDelete": {
           "dismissResults": "關閉",
-          "reasonBundled": "隨 Ceruden 一併提供 — 刪除後會還原",
+          "reasonBundled": "隨 Ceruden 一併提供, 刪除後會還原",
           "reasonPlugin": "由外掛安裝，請移除外掛",
-          "reasonUnowned": "此技能位於 Ceruden 技能資料夾之外 — 請在其儲存位置刪除",
+          "reasonUnowned": "此技能位於 Ceruden 技能資料夾之外, 請在其儲存位置刪除",
           "reasonMissing": "該技能已不在磁碟上",
           "reasonStale": "自從清單載入後，此技能發生了變化 - 重新整理並重試",
           "blockedLine": "{{count}} × {{reason}}",
           "resultLine": "{{count}} × {{label}}",
           "statusSkipped": "已略過",
-          "statusBusy": "忙碌 — 另一個技能操作正在進行中",
+          "statusBusy": "忙碌, 另一個技能操作正在進行中",
           "statusPartial": "部分刪除 - 某些檔案仍以隱藏名稱存在於磁碟上",
-          "statusFailed": "失敗——沒有任何改變",
+          "statusFailed": "失敗, , 沒有任何改變",
           "statusDeleted": "已刪除",
           "confirmHost": "在 {{host}} 上。",
           "confirmPermanent": "此操作無法復原。",
@@ -9070,10 +9070,10 @@
         "CerudenYamlTrustDialog": {
           "f3e2b868fb": "執行鉤子",
           "43b7bec4cd": "不執行",
-          "setupChangedTitle": "{{repo}} 的設定指令碼已變更 — 執行新版本？",
-          "archiveChangedTitle": "{{repo}} 的封存指令碼已變更 — 執行新版本？",
-          "issueCommandChangedTitle": "{{repo}} 的議題命令已變更 — 執行新版本？",
-          "vmRecipeChangedTitle": "{{repo}} 的虛擬機器環境範本已變更 — 執行新版本？",
+          "setupChangedTitle": "{{repo}} 的設定指令碼已變更, 執行新版本？",
+          "archiveChangedTitle": "{{repo}} 的封存指令碼已變更, 執行新版本？",
+          "issueCommandChangedTitle": "{{repo}} 的議題命令已變更, 執行新版本？",
+          "vmRecipeChangedTitle": "{{repo}} 的虛擬機器環境範本已變更, 執行新版本？",
           "setupRunTitle": "執行 {{repo}} 的設定指令碼？",
           "archiveRunTitle": "執行 {{repo}} 的封存指令碼？",
           "issueCommandRunTitle": "執行 {{repo}} 的議題命令？",
@@ -9100,9 +9100,9 @@
           "newVmRecipe": "新的虛擬機器環境範本",
           "vmRecipe": "虛擬機器環境範本",
           "thisRepository": "此存放庫",
-          "initializeChangedTitle": "{{repo}} 的初始化指令碼已變更 — 執行新版本？",
-          "refreshChangedTitle": "{{repo}} 的重新整理指令碼已變更 — 執行新版本？",
-          "commandsChangedTitle": "{{repo}} 的專案指令已變更 — 執行新版本？",
+          "initializeChangedTitle": "{{repo}} 的初始化指令碼已變更, 執行新版本？",
+          "refreshChangedTitle": "{{repo}} 的重新整理指令碼已變更, 執行新版本？",
+          "commandsChangedTitle": "{{repo}} 的專案指令已變更, 執行新版本？",
           "initializeRunTitle": "執行 {{repo}} 的初始化指令碼？",
           "refreshRunTitle": "執行 {{repo}} 的重新整理指令碼？",
           "commandsRunTitle": "執行 {{repo}} 的專案指令？",
@@ -9170,7 +9170,7 @@
           "4dc5b5065b": "移除",
           "d36883e046": "取消",
           "b79b39d865": "移除專案",
-          "removeDescriptionSsh": "此操作僅將 {{name}} 從 Ceruden 中移除。檔案仍保留在 {{host}} 上 — 重新新增該 SSH 主機即可恢復。",
+          "removeDescriptionSsh": "此操作僅將 {{name}} 從 Ceruden 中移除。檔案仍保留在 {{host}} 上, 重新新增該 SSH 主機即可恢復。",
           "removeDescriptionLocal": "此操作僅將 {{name}} 從 Ceruden 中移除。檔案仍保留在你的磁碟上。",
           "removeDescriptionVmRecipe": "這會從 Ceruden 中移除 {{name}}。其虛擬機器環境範本決定是否永久刪除環境及其檔案。",
           "linkedWorkspaceWarning_other": "此專案中的 {{count}} 個工作區也會從 Ceruden 中移除。",
@@ -10106,19 +10106,19 @@
           "bdb753c78d": "沒有符合的工作區",
           "c0cd6bdf6c": "搜尋工作區",
           "3b7ea51793": "清除搜尋",
-          "7f1c2e94a5": "搜尋文字過長 — 看板未被篩選",
+          "7f1c2e94a5": "搜尋文字過長, 看板未被篩選",
           "9a4d0f6b21": "過長",
           "workspacesMatch_other": "{{count}} 個工作區中有 {{matchCount}} 個符合",
           "workspacesMatch_one": "{{count}} 個工作區中有 {{matchCount}} 個符合"
         },
         "WorktreeCardSshHostControl": {
           "connectFailed": "SSH 連線失敗",
-          "removedTooltip": "SSH 主機已移除 — 無法重新連線",
+          "removedTooltip": "SSH 主機已移除: 無法重新連線",
           "removedName": "SSH 主機 {{value0}} 已移除",
           "connectedTooltip": "SSH 主機上的專案",
           "connectedName": "SSH 主機 {{value0}} 上的專案",
           "connectingName": "連線到 SSH 主機 {{value0}}",
-          "authFailedName": "重新連線 SSH 主機 {{value0}} — 驗證失敗",
+          "authFailedName": "重新連線 SSH 主機 {{value0}}, 驗證失敗",
           "retryName": "重試 SSH 連線到 {{value0}}",
           "connectName": "連線到 SSH 主機 {{value0}}",
           "authFailedTooltip": "{{value0}} · 身分驗證失敗",
@@ -10554,11 +10554,11 @@
           "accountScopeRemoteServerUnnamed": "遠端伺服器",
           "remoteEmptyClaudeAccounts": "{{value0}} 使用預設的 Claude 登入資訊。請在該伺服器上新增帳戶。",
           "remoteEmptyCodexAccounts": "{{value0}} 使用預設的 Codex 登入資訊。請在該伺服器上新增帳戶。",
-          "codexSystemDefaultCustomProvider": "自訂供應商 — 不追蹤用量。",
+          "codexSystemDefaultCustomProvider": "自訂供應商, 不追蹤用量。",
           "codexSystemDefaultNeedsSignIn": "未找到 {{value0}} 的 Codex 登入資訊。",
           "codexConfigSyncMissingSource": "由於缺少 {{value0}}，Codex 仍在使用上次同步的設定。請恢復該檔案以恢復同步。",
           "codexConfigSyncBlankSource": "由於 {{value0}} 為空，Codex 仍在使用上次同步的設定。同步資料夾完成下載前出現這種情況是正常的。",
-          "codexConfigSyncManagedHomeUnavailable": "Ceruden 剛才無法讀取此帳戶的 Codex 檔案，因此設定可能無法同步。這種情況通常會自行恢復——防毒軟體或備份工具可能只是短暫鎖定了這些檔案。",
+          "codexConfigSyncManagedHomeUnavailable": "Ceruden 剛才無法讀取此帳戶的 Codex 檔案，因此設定可能無法同步。這種情況通常會自行恢復, , 防毒軟體或備份工具可能只是短暫鎖定了這些檔案。",
           "codexConfigSyncUnreadableSource": "由於無法讀取 {{value0}}，Codex 仍在使用上次同步的設定。請檢查該檔案的權限。",
           "codexLoginLinkPending": "Codex 在你的瀏覽器中開啟了此登入連結。複製它以在其他地方（私人視窗或其他設定檔）完成登入。",
           "codexLoginLinkCopied": "已複製",
@@ -10801,7 +10801,7 @@
           "b84807f228": "」",
           "59722f31b4": "「",
           "c5325e91f6": "在已安裝該技能的專案中，將任一範例貼到 Claude Code、Codex 或其他代理程式中。",
-          "2a180694f7": "嘗試一下 — 提示詞範例",
+          "2a180694f7": "嘗試一下, 提示詞範例",
           "5ec620ccc4": "複製失敗。",
           "a602d43069": "已複製 {{value0}}。"
         },
@@ -11152,7 +11152,7 @@
           "f96688b6bc": "取消",
           "b7ddae600c": "完成",
           "b58d4c9051": "不支援的設定鍵",
-          "674b5ccd6b": "無需匯入新設定 — 你目前設定已經符合。",
+          "674b5ccd6b": "無需匯入新設定, 你目前設定已經符合。",
           "a4c5dec640": "要更新的設定",
           "4466f4cdaa": "匯入完成",
           "023a52c1f7": "正在載入預覽…",
@@ -11304,7 +11304,7 @@
           "a795a9552a": "工作階段",
           "7c4889a724": "停止工作階段或重新啟動常駐程式，讓凍結的終端機恢復。",
           "8dbd96b463": "無法終止工作階段。",
-          "0735b7a586": "無法終止工作階段 — 它可能已經結束。",
+          "0735b7a586": "無法終止工作階段, 它可能已經結束。",
           "bfba05dccd": "已終止工作階段。",
           "c535cbdd09": "無法載入工作階段。",
           "0e07cc838b": "管理工作階段"
@@ -11341,7 +11341,7 @@
           "d151e25078": "」",
           "b525ff2b12": "「",
           "4daa95f25a": "將其中任何內容貼上到安裝了 Ceruden CLI 技能的專案中的 Claude Code、Codex 或其他代理程式中。",
-          "0820b3f84f": "嘗試一下 — 範例提示詞",
+          "0820b3f84f": "嘗試一下, 範例提示詞",
           "1f608e7d60": "複製提示詞失敗。",
           "2b077b5544": "已複製提示詞。"
         },
@@ -11670,7 +11670,7 @@
           "cc1286e263": "網站圖示",
           "03ca1a4e9b": "example.com",
           "381b4844fd": "上傳 PNG",
-          "7da623abcc": "預設使用 — GitHub 始終提供一個，即使所有者尚未設定自訂影像。",
+          "7da623abcc": "預設使用, GitHub 始終提供一個，即使所有者尚未設定自訂影像。",
           "c490787d24": "表情符號",
           "b2d7fd2116": "圖示",
           "2d8bd302fa": "頭像",
@@ -12280,7 +12280,7 @@
           "ce3aadf0b2": "{{value0}} Option 鍵傳送 Alt/Esc；另一個用於輸入特殊字元。",
           "b62373091a": "兩個 Option 鍵都傳送 Alt/Esc 序列。",
           "d8998bb328": "Option 鍵會依你的鍵盤配置輸入特殊字元。",
-          "d21c493808": "自動 — 已偵測：{{value0}}。",
+          "d21c493808": "自動, 已偵測：{{value0}}。",
           "2561d3fc1b": "使用 Option 輸入 Alt/Esc 快速鍵或特殊字元。",
           "96be03b8eb": "PowerShell 7+",
           "d26174e1dd": "Windows PowerShell",
@@ -14889,7 +14889,7 @@
           "e6dadc1e2b": "每月用量",
           "75e396bf42": "Grok 統一計費帳戶內含的每月用量。",
           "b36fa2c908": "已登入。Ceruden 讀取儲存在磁碟上的 Grok CLI 工作階段。",
-          "f08c41de73": "工作階段已過期 — 在執行 Ceruden 的電腦上執行 grok 並等待其啟動。如果出現提示，請完成登入，然後點選「重新整理用量」。無需傳送聊天訊息。",
+          "f08c41de73": "工作階段已過期, 在執行 Ceruden 的電腦上執行 grok 並等待其啟動。如果出現提示，請完成登入，然後點選「重新整理用量」。無需傳送聊天訊息。",
           "0bb18642b7": "用量",
           "a8f4139350": "Grok 未提供此帳戶的用量百分比。"
         },
@@ -15088,7 +15088,7 @@
           "source": "來源",
           "sourceLabel": "來源",
           "commit": "已固定的提交",
-          "localCommit": "本機資料夾 — 無提交",
+          "localCommit": "本機資料夾, 無提交",
           "indexCommit": "索引的提交"
         },
         "PluginDevelopmentSection": {
@@ -15393,7 +15393,7 @@
           "permissionDenied": "麥克風存取遭到封鎖。請在系統設定中允許麥克風存取，然後重試。"
         },
         "TerminalTccAttributionNotice": {
-          "body": "終端機常駐程式是由已不存在的 Ceruden 安裝副本啟動的，因此 macOS 無法將其命令歸屬於 Ceruden —「輔助使用」和「自動化」的授權會被忽略，且不會顯示提示（osascript 執行失敗，錯誤碼為 -25211）。重新啟動常駐程式即可解決此問題；正在執行的終端機工作階段將會關閉。",
+          "body": "終端機常駐程式是由已不存在的 Ceruden 安裝副本啟動的，因此 macOS 無法將其命令歸屬於 Ceruden, 「輔助使用」和「自動化」的授權會被忽略，且不會顯示提示（osascript 執行失敗，錯誤碼為 -25211）。重新啟動常駐程式即可解決此問題；正在執行的終端機工作階段將會關閉。",
           "title": "macOS 權限授權未套用至終端機",
           "63b8513f1e": "開啟管理工作階段"
         },
@@ -15654,7 +15654,7 @@
           "usageDescription": "狀態列會顯示你剩餘的 AI 額度。Chat 和 Completions 會顯示在用量詳細資訊中。",
           "aicRemaining": "剩餘 AI 額度",
           "resets": "重設時間：{{when}}",
-          "staleUsage": "上次已知用量 — 最近一次重新整理失敗：{{reason}}",
+          "staleUsage": "上次已知用量, 最近一次重新整理失敗：{{reason}}",
           "usageLabel": "用量",
           "noAllowance": "Copilot 回報此帳戶沒有 AI 額度。",
           "bucketChat": "聊天",
@@ -15674,7 +15674,7 @@
           "signedIn": "已登入",
           "signedInFrom": "已登入。Ceruden 讀取儲存在 {{source}} 中的工作階段。",
           "signedInGeneric": "已登入。Ceruden 讀取儲存在此電腦上的 Cursor 工作階段。",
-          "expired": "登入已過期 — 請在執行 Ceruden 的電腦上執行 cursor-agent login，然後點選「重新整理用量」。",
+          "expired": "登入已過期, 請在執行 Ceruden 的電腦上執行 cursor-agent login，然後點選「重新整理用量」。",
           "signedOut": "在此電腦上未找到 Cursor 登入",
           "signedOutHelp": "請使用 Cursor IDE 登入，或在終端機中執行 cursor-agent login，然後在此點選「重新整理用量」。",
           "refreshUsage": "重新整理用量",
@@ -15684,10 +15684,10 @@
           "resets": "重設日期：{{when}}",
           "usageLabel": "用量",
           "noAllowance": "Cursor 報告此帳戶沒有可用額度。",
-          "staleUsage": "上次已知用量 — 最近一次重新整理失敗：{{reason}}"
+          "staleUsage": "上次已知用量, 最近一次重新整理失敗：{{reason}}"
         },
         "UnsealedCredentialNotice": {
-          "body": "{{credential}} 未加密儲存 — 此系統沒有 Ceruden 可使用的作業系統金鑰圈。任何能讀取你的磁碟或其備份的人都能讀取此憑證。請安裝並解鎖 gnome-keyring 或 kwallet，然後再次儲存以加密保護憑證。"
+          "body": "{{credential}} 未加密儲存, 此系統沒有 Ceruden 可使用的作業系統金鑰圈。任何能讀取你的磁碟或其備份的人都能讀取此憑證。請安裝並解鎖 gnome-keyring 或 kwallet，然後再次儲存以加密保護憑證。"
         },
         "sshManagedHostRemove": {
           "descriptionServerHost": "Ceruden 正在 {{label}} 上執行。在「遠端 Ceruden 伺服器」中開啟 {{label}} 的 ⋯ 選單，選擇「停止…」以從主機移除 Ceruden；若主機已不存在，則選擇「忘記…」。完成後即可移除此 SSH 主機。",
@@ -15890,7 +15890,7 @@
             "weekly": "每週",
             "mcp": "MCP 每月"
           },
-          "resetIn": " — {{value0}} 後重設",
+          "resetIn": " - {{value0}} 後重設",
           "keySaved": "GLM Coding Plan API 金鑰已儲存。",
           "keySaveFailed": "GLM Coding Plan 憑證更新失敗。",
           "title": "GLM Coding Plan",
@@ -17977,7 +17977,7 @@
                   "a6457b46a7": "提交前解決衝突",
                   "484f45c439": "{{value0}} 正在進行中…",
                   "6f7a8b9c0d": "遠端操作進行中…",
-                  "7f8a9b0c1d": "遠端操作進行中——請等它完成後重試",
+                  "7f8a9b0c1d": "遠端操作進行中, , 請等它完成後重試",
                   "74fc171e99": "強制推送正在進行中…",
                   "16aee3a5c1": "正在提交…",
                   "e61b0d7a3c": "請先檢出分支再發布提交。",
@@ -18007,13 +18007,13 @@
                       "daa8e8e59b": "新增了 {{value0}} 行，刪除了 {{value1}} 行",
                       "8a9b97b666": "新增了 {{value0}} 行",
                       "52c366d88d": "{{value0}} 行已刪除",
-                      "4c1f70ba92": "{{value0}} — 測試程式碼：新增 {{value1}} 行，刪除 {{value2}} 行",
+                      "4c1f70ba92": "{{value0}}, 測試程式碼：新增 {{value1}} 行，刪除 {{value2}} 行",
                       "6b2d0f14a7": "測試",
                       "9e4a3c5081": "非測試",
                       "3d7e9b1042": "非自動產生",
                       "a1b2c3d4e5": "程式碼分類統計",
                       "b2c3d4e5f6": "程式碼行數",
-                      "7f3e1a9c24": "{{value0}} — 自動產生的程式碼：新增 {{value1}} 行，刪除 {{value2}} 行",
+                      "7f3e1a9c24": "{{value0}}, 自動產生的程式碼：新增 {{value1}} 行，刪除 {{value2}} 行",
                       "c8d5b21e07": "原始碼",
                       "7a04c6f8b3": "自動產生"
                     }
@@ -18322,7 +18322,7 @@
             "viewLog": "檢視日誌"
           },
           "aiVaultSessionLogOpen": {
-            "workspaceGone": "無法開啟日誌 — 工作區已不可用。",
+            "workspaceGone": "無法開啟日誌, 工作區已不可用。",
             "alreadyEditable": "日誌已處於編輯狀態。"
           },
           "github": {
@@ -18865,7 +18865,7 @@
           "noRelayCode": "沒有可用的配對碼",
           "noPairingCode": "沒有可用的配對碼",
           "qrSignInRequired": "登入以建立 Relay 配對碼",
-          "qrRenderFailed": "無法呈現 QR Code — 複製下面的配對碼",
+          "qrRenderFailed": "無法呈現 QR Code, 複製下面的配對碼",
           "qrGeneratePrompt": "產生配對碼以繼續",
           "pairingCodeReady": "配對碼已準備就緒",
           "pairThisMac": "將此 Mac 配對。",
@@ -18988,7 +18988,7 @@
           "blocked-title": "Windows 可能正在阻止 Ceruden Mobile",
           "blocked-description": "現有的連入封鎖規則可能會覆寫配對例外。修復將移除此 Ceruden 應用程式的衝突 TCP 規則，然後在私人網路上允許連接埠 {{port}}。",
           "repair": "修復防火牆存取權限",
-          "relay-note": "配對仍可透過 Ceruden Relay 進行 — 允許後只是額外獲得更快的本機連線。"
+          "relay-note": "配對仍可透過 Ceruden Relay 進行, 允許後只是額外獲得更快的本機連線。"
         },
         "MobileRelayMintFailureNotice": {
           "retryingTitle": "正在重試 Ceruden Relay…",
@@ -19151,7 +19151,7 @@
             "7da6eed7bf": "localhost:3000",
             "0a2bd01c02": "新瀏覽器分頁",
             "04096318ab": "終端機 1",
-            "eb88125c6f": "✓ 已驗證 — 免費試用仍然有效。",
+            "eb88125c6f": "✓ 已驗證, 免費試用仍然有效。",
             "051c97d15a": ".pp-card[data-card=\"starter\"] .pp-cta",
             "4fa59ca545": "✓ 更新",
             "73bbb46073": "/pricing",
@@ -19179,7 +19179,7 @@
             "1fb29ad710": "標題",
             "4426aab46f": "新圖塊落地後更新文件索引。",
             "95f0c3a46f": "在新機器上對安裝流程進行煙霧測試。",
-            "22ae7b4d9d": "給團隊的一句簡短說明——在發布前彙總剩餘工作。",
+            "22ae7b4d9d": "給團隊的一句簡短說明, , 在發布前彙總剩餘工作。",
             "5a55c00a81": "推出計畫",
             "218503f9f3": "自動儲存",
             "cda56c5915": "notes / launch-plan.md"
@@ -19767,7 +19767,7 @@
           "9640d1d3db": "預覽此差異的修改版本。切換到原始碼模式以檢查變更。",
           "78541e254e": "二進位檔案已變更",
           "c88c73a0d3": "載入差異...",
-          "b9de81ba52": "二進位檔案——無法顯示",
+          "b9de81ba52": "二進位檔案, , 無法顯示",
           "b2735221f5": "載入中...",
           "8608ce4cb1": "Markdown 預覽不適用於二進位檔案。",
           "37a0e81fa6": "正在載入預覽...",
@@ -20322,7 +20322,7 @@
           "90cc31e4d7": "左側為磁碟版本，右側為你的未儲存編輯。",
           "8fe30ab254": "正在從磁碟讀取檔案...",
           "e2b1cd0393": "無法從磁碟讀取檔案：{{value0}}",
-          "b6cf20d514": "磁碟上的檔案是二進位檔案 — 無法進行文字比較。",
+          "b6cf20d514": "磁碟上的檔案是二進位檔案, 無法進行文字比較。",
           "3fa2b8d417": "從磁碟重新載入",
           "a95d02c644": "保留我的編輯",
           "2c8f1e07b9": "正在載入比較..."
@@ -20988,7 +20988,7 @@
             "devToolsDockBottom": "停駐於底部",
             "devToolsUndock": "在獨立視窗中開啟",
             "devToolsClose": "關閉 DevTools",
-            "e852e20cea": "已複製 — 按 S 可截圖，或選取其他元素",
+            "e852e20cea": "已複製, 按 S 可截圖，或選取其他元素",
             "074f0ed10b": "{{value0}} 則註解已就緒。請選取其他元素，或複製所有回饋。",
             "a2164a6e5a": "{{value0}} 則註解已就緒。請選取其他元素，或複製所有回饋。"
           },
@@ -21431,7 +21431,7 @@
           "874b72195b": "當此自動化建立工作區時，會比照手動建立工作樹的方式準備：執行專案的設定程序，並開啟其終端機分頁。"
         },
         "AutomationListSearchField": {
-          "tooLong": "搜尋文字過長 — 清單未篩選",
+          "tooLong": "搜尋文字過長, 清單未篩選",
           "label": "搜尋自動化",
           "placeholder": "搜尋...",
           "tooLongShort": "過長",
@@ -21655,7 +21655,7 @@
         },
         "usage": {
           "tokensAndCost_other": "{{tokens}} token · {{cost}}",
-          "costUnavailable": "—",
+          "costUnavailable": "",
           "spent": "已花費 {{spend}}",
           "tokens_other": "{{tokens}} token",
           "tokensAndCost_one": "{{tokens}} token · {{cost}}",
@@ -22132,7 +22132,7 @@
         "markup": {
           "cancel": "取消",
           "clear": "全部清除",
-          "copiedToast": "已複製標註 — 貼上到你的代理程式（{{value0}}）",
+          "copiedToast": "已複製標註, 貼上到你的代理程式（{{value0}}）",
           "copy": "複製標註",
           "drawButton": "在截圖上繪製",
           "drawHint": "在頁面上繪製，然後複製標註並貼上到你的代理程式。",
@@ -22587,12 +22587,12 @@
       },
       "cmdJ": {
         "quickActionUnavailable": {
-          "workspaceLoading": "無法執行「{{action}}」— 工作區仍在載入中。",
-          "noActiveWorkspace": "無法執行「{{action}}」— 沒有作用中的工作區。",
-          "workspaceDisconnected": "無法執行「{{action}}」— 工作區已中斷連線。",
-          "noTabGroup": "無法執行「{{action}}」— 沒有可用的分頁群組。",
-          "noMovableChat": "無法執行「{{action}}」— 沒有作用中且可移動的聊天。",
-          "clientUnsupported": "無法執行「{{action}}」— 此用戶端與執行環境不支援此操作。"
+          "workspaceLoading": "無法執行「{{action}}」, 工作區仍在載入中。",
+          "noActiveWorkspace": "無法執行「{{action}}」, 沒有作用中的工作區。",
+          "workspaceDisconnected": "無法執行「{{action}}」, 工作區已中斷連線。",
+          "noTabGroup": "無法執行「{{action}}」, 沒有可用的分頁群組。",
+          "noMovableChat": "無法執行「{{action}}」, 沒有作用中且可移動的聊天。",
+          "clientUnsupported": "無法執行「{{action}}」, 此用戶端與執行環境不支援此操作。"
         }
       },
       "plugins": {
@@ -23478,10 +23478,10 @@
         "imageReferenceMissing": "圖片已移除",
         "imagePasteFailed": "圖片貼上失敗。",
         "imageSaving": "正在儲存貼上的圖片…",
-        "worktreeNotReady": "工作樹未就緒 — 請稍後重試。",
+        "worktreeNotReady": "工作樹未就緒, 請稍後重試。",
         "sessionAttachmentsStarting": "{{agent}} 聊天仍在開啟中。請等候開啟完成後，再重新附加檔案。",
         "sessionAttachmentsFailed": "{{agent}} 聊天無法開啟。請使用聊天中的「重試」，再重新附加檔案。",
-        "pasteUnavailable": "無法貼上 — 此聊天目前不接受輸入。",
+        "pasteUnavailable": "無法貼上, 此聊天目前不接受輸入。",
         "model": "模型",
         "effort": "推理強度",
         "fastMode": "快速模式",
@@ -23495,7 +23495,7 @@
         "notSet": "未設定",
         "toggleOption": "切換{{value0}}",
         "pillAccessibleName": "{{value0}} {{value1}}",
-        "sentNotConfirmed": "已傳送給代理程式 — 尚未確認",
+        "sentNotConfirmed": "已傳送給代理程式, 尚未確認",
         "setWhenSessionStarts": "將於工作階段開始時設定。",
         "availableAfterSessionStarts": "工作階段開始後可用。",
         "optionUpdateFailed": "無法更新選項",
@@ -23574,7 +23574,7 @@
         "noMatchingChats": "沒有符合的聊天",
         "noOtherChats": "沒有其他聊天",
         "retryChats": "重試",
-        "uploadStalled": "上傳停滯 — 請檢查連線後重試",
+        "uploadStalled": "上傳停滯, 請檢查連線後重試",
         "botCount_one": "{{count}} 個機器人",
         "fileCount_one": "{{count}} 個檔案",
         "mcpSkillConnecting": "連線中…就緒後將會顯示其技能。",
@@ -23971,7 +23971,7 @@
         "approveActionTitle": "要核准此動作嗎？",
         "allowToolCallTitle": "要允許此工具呼叫嗎？"
       },
-      "launchPromptNotDelivered": "未送達 — 請檢查終端機",
+      "launchPromptNotDelivered": "未送達, 請檢查終端機",
       "subagents": {
         "state": {
           "completed": "已完成",
@@ -25368,7 +25368,7 @@
         "removed_one": "已移除 {{count}} 則",
         "showNotes": "顯示備註（{{count}}）",
         "showNotes_one": "顯示備註（{{count}}）",
-        "zoomToggleLabel": "{{current}} — {{action}}"
+        "zoomToggleLabel": "{{current}}, {{action}}"
       },
       "harnessSwitch": {
         "pendingNextTurn": "下一則訊息將使用 {{agent}}",
@@ -26484,8 +26484,8 @@
           "mobileSignedOutShort": "已登出",
           "mobileExpiredShort": "登入已過期",
           "mobileUpdateFirstShort": "請先更新 Ceruden",
-          "mobileSingleSignedOut": "尚未登入 — 直接從手機存取時需要登入。",
-          "mobileSingleExpired": "登入已過期 — 直接從手機存取時需要登入。",
+          "mobileSingleSignedOut": "尚未登入, 直接從手機存取時需要登入。",
+          "mobileSingleExpired": "登入已過期, 直接從手機存取時需要登入。",
           "mobileSingleUpdateFirst": "需要更新 Ceruden 才能啟用直接從手機存取。",
           "mobileSingleCantSave": "無法儲存登入狀態：{{reason}}"
         }
@@ -27535,22 +27535,22 @@
       },
       "hookBlocked": {
         "lint": {
-          "publish": "分支發布遭阻擋 — 推送期間 lint 失敗。",
-          "sync": "同步遭阻擋 — 推送期間 lint 失敗。",
-          "forcePush": "強制推送遭阻擋 — 推送期間 lint 失敗。",
-          "push": "推送遭阻擋 — 推送期間 lint 失敗。"
+          "publish": "分支發布遭阻擋, 推送期間 lint 失敗。",
+          "sync": "同步遭阻擋, 推送期間 lint 失敗。",
+          "forcePush": "強制推送遭阻擋, 推送期間 lint 失敗。",
+          "push": "推送遭阻擋, 推送期間 lint 失敗。"
         },
         "prePush": {
-          "publish": "分支發布遭阻擋 — pre-push 鉤子失敗。",
-          "sync": "同步遭阻擋 — pre-push 鉤子失敗。",
-          "forcePush": "強制推送遭阻擋 — pre-push 鉤子失敗。",
-          "push": "推送遭阻擋 — pre-push 鉤子失敗。"
+          "publish": "分支發布遭阻擋, pre-push 鉤子失敗。",
+          "sync": "同步遭阻擋, pre-push 鉤子失敗。",
+          "forcePush": "強制推送遭阻擋, pre-push 鉤子失敗。",
+          "push": "推送遭阻擋, pre-push 鉤子失敗。"
         },
         "detail": {
-          "publish": "分支發布遭阻擋 — {{detail}}",
-          "sync": "同步遭阻擋 — {{detail}}",
-          "forcePush": "強制推送遭阻擋 — {{detail}}",
-          "push": "推送遭阻擋 — {{detail}}"
+          "publish": "分支發布遭阻擋, {{detail}}",
+          "sync": "同步遭阻擋, {{detail}}",
+          "forcePush": "強制推送遭阻擋, {{detail}}",
+          "push": "推送遭阻擋, {{detail}}"
         }
       },
       "remoteAccessWithDetail": {
@@ -27564,15 +27564,15 @@
       "forcePushFailed": "強制推送失敗。請檢查連線後再試一次。",
       "pushFailed": "推送失敗。請檢查連線後再試一次。",
       "localChangesBlocked": {
-        "rebase": "變基遭阻擋 — 請先提交或儲藏本機變更。",
-        "fastForward": "快轉遭阻擋 — 請先提交或儲藏本機變更。",
-        "pull": "拉取遭阻擋 — 請先提交或儲藏本機變更。"
+        "rebase": "變基遭阻擋, 請先提交或儲藏本機變更。",
+        "fastForward": "快轉遭阻擋, 請先提交或儲藏本機變更。",
+        "pull": "拉取遭阻擋, 請先提交或儲藏本機變更。"
       },
       "operationFailed": "遠端操作失敗",
       "unconcludedMerge": {
-        "rebase": "變基遭阻擋 — 請先解決現有衝突。",
-        "sync": "同步遭阻擋 — 請先解決現有合併衝突。",
-        "pull": "拉取遭阻擋 — 請先解決現有合併衝突。"
+        "rebase": "變基遭阻擋, 請先解決現有衝突。",
+        "sync": "同步遭阻擋, 請先解決現有合併衝突。",
+        "pull": "拉取遭阻擋, 請先解決現有合併衝突。"
       },
       "mergeConflicts": {
         "rebase": "變基因衝突而停止。請在原始碼控制中解決衝突，再繼續變基。",
@@ -27580,13 +27580,13 @@
         "pull": "拉取因合併衝突而停止。請在原始碼控制中解決衝突，再提交合併。"
       },
       "syncRequiresReview": "同步已停止。推送前請檢查已分歧的分支。",
-      "syncRemoteMoved": "同步失敗 — 同步期間遠端已變更。請再試一次。",
-      "forcePushRejected": "強制推送遭拒 — 自上次擷取以來，遠端已有變更。請先擷取後再試一次。",
-      "pushRejected": "推送遭拒 — 遠端有變更。請先拉取後再試一次。",
+      "syncRemoteMoved": "同步失敗, 同步期間遠端已變更。請再試一次。",
+      "forcePushRejected": "強制推送遭拒, 自上次擷取以來，遠端已有變更。請先擷取後再試一次。",
+      "pushRejected": "推送遭拒, 遠端有變更。請先拉取後再試一次。",
       "untrackedFilesBlocked": {
-        "rebase": "變基遭阻擋 — 請先移動、移除或新增未追蹤的檔案。",
-        "fastForward": "快轉遭阻擋 — 請先移動、移除或新增未追蹤的檔案。",
-        "pull": "拉取遭阻擋 — 請先移動、移除或新增未追蹤的檔案。"
+        "rebase": "變基遭阻擋, 請先移動、移除或新增未追蹤的檔案。",
+        "fastForward": "快轉遭阻擋, 請先移動、移除或新增未追蹤的檔案。",
+        "pull": "拉取遭阻擋, 請先移動、移除或新增未追蹤的檔案。"
       },
       "authenticationFailed": "身分驗證失敗。請檢查遠端憑證。",
       "divergedTwinsPull": "{{upstream}} 上有你這次提交的另一個版本。拉取以合併兩者，或強制推送以保留你的版本。",
@@ -28655,7 +28655,7 @@
   },
   "projectBoardCard": {
     "restrictedItem": "受限項",
-    "itemLabel": "{{number}} — {{title}}"
+    "itemLabel": "{{number}}, {{title}}"
   },
   "projectViews": {
     "empty": {
@@ -30420,9 +30420,9 @@
     "errors": {
       "titleRequired": "標題為必填欄位",
       "networkError": "網路錯誤，請檢查連線。",
-      "invalidUpdate": "無效的更新 — {{detail}}",
-      "invalidRequest": "無效的請求 — {{detail}}",
-      "issueNotFound": "找不到議題 — 可能已遭刪除。",
+      "invalidUpdate": "無效的更新, {{detail}}",
+      "invalidRequest": "無效的請求, {{detail}}",
+      "issueNotFound": "找不到議題, 可能已遭刪除。",
       "issueUpdateFailed": "無法更新議題：{{detail}}",
       "github": {
         "repoUnresolved": "無法確認此存放庫的 GitHub 擁有者和存放庫名稱",
@@ -30439,14 +30439,14 @@
         "issuePermissionDenied": "你沒有權限編輯此議題。請檢查 GitHub 權杖範圍。",
         "issuesDisabled": "此存放庫已停用議題。",
         "pullRequestPermissionDenied": "你沒有權限編輯此 PR。請檢查 GitHub 權杖範圍。",
-        "pullRequestNotFound": "找不到 PR — 可能已遭刪除。",
+        "pullRequestNotFound": "找不到 PR, 可能已遭刪除。",
         "pullRequestUpdateFailed": "無法更新 PR：{{detail}}",
         "autoMergeEnableFailed": "無法為 PR 啟用自動合併：{{detail}}",
         "autoMergeDisableFailed": "無法為 PR 停用自動合併：{{detail}}",
         "mergeQueueAddFailed": "無法將 PR 新增至合併佇列：{{detail}}",
         "rerunPermissionDenied": "你沒有權限在此存放庫重新執行檢查。請檢查 GitHub 權杖範圍。",
-        "rerunTargetNotFound": "找不到要重新執行的 GitHub 資源 — 可能已過期或遭刪除。",
-        "rerunRejected": "無法重新執行檢查 — {{detail}}",
+        "rerunTargetNotFound": "找不到要重新執行的 GitHub 資源, 可能已過期或遭刪除。",
+        "rerunRejected": "無法重新執行檢查, {{detail}}",
         "rerunFailed": "無法重新執行檢查：{{detail}}"
       },
       "gitlab": {

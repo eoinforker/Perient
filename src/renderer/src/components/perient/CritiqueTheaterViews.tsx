@@ -71,7 +71,7 @@ export function ScoreTicker({
         </span>
         <div className="flex items-center gap-2">
           <span className="font-semibold text-foreground">
-            {latest ? `${latest.composite.toFixed(1)} / ${safeScale}` : '—'}
+            {latest ? `${latest.composite.toFixed(1)} / ${safeScale}` : '-'}
           </span>
           <span className="text-muted-foreground">
             {t('perient.studio.critique.threshold', 'Target {{value}}', {
@@ -154,7 +154,7 @@ export function PanelistCard({
             ? `${view.score.toFixed(1)} / ${safeScale}`
             : active
               ? t('perient.studio.critique.scoring', 'Reviewing…')
-              : '—'}
+              : '-'}
         </span>
       </div>
 

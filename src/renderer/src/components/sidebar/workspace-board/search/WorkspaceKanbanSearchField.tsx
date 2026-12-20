@@ -71,7 +71,7 @@ export default function WorkspaceKanbanSearchField({
   const tooLargeMessage = isTooLarge
     ? t(
         'auto.components.sidebar.WorkspaceKanbanSearchField.7f1c2e94a5',
-        'Search text is too long — the board is unfiltered'
+        'Search text is too long. The board is unfiltered'
       )
     : null
   const tooLargeLabel = isTooLarge

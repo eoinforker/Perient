@@ -281,7 +281,7 @@ export function BunAotRuntimeExperimentalSetting({
                     : status.state === 'stalled'
                       ? t(
                           'settings.experimental.bunAotRuntime.stalled',
-                          'Download stalled — no data received for {{seconds}}s.',
+                          'Download stalled: no data received for {{seconds}}s.',
                           { seconds: String(status.stalledSeconds) }
                         )
                       : status.state === 'error'

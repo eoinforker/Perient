@@ -126,11 +126,11 @@ export function GrokAccountsSection(): React.JSX.Element {
                   : usageUnsupported
                     ? t(
                         'auto.lib.rateLimits.errors.grokSignInExpired',
-                        'Grok sign-in expired — run grok on the computer running Ceruden; sign in if prompted. No chat message is needed.'
+                        'Grok sign-in expired: run grok on the computer running Ceruden; sign in if prompted. No chat message is needed.'
                       )
                     : t(
                         'auto.components.settings.GrokAccountsSection.f08c41de73',
-                        'Session expired — run grok on the computer running Ceruden and wait for it to start. If prompted, complete sign-in, then click Refresh usage. No chat message is needed.'
+                        'Session expired: run grok on the computer running Ceruden and wait for it to start. If prompted, complete sign-in, then click Refresh usage. No chat message is needed.'
                       )}
               </p>
             </>

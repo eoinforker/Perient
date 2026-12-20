@@ -14,7 +14,7 @@ function appendTestSplitToLabel(
 ): string {
   return t(
     'auto.components.right.sidebar.source.control.branch.line.total.chip.4c1f70ba92',
-    '{{value0}} — test code: {{value1}} lines added, {{value2}} lines deleted',
+    '{{value0}}, test code: {{value1}} lines added, {{value2}} lines deleted',
     { value0: label, value1: testAdded, value2: testRemoved }
   )
 }
@@ -27,7 +27,7 @@ function appendGeneratedSplitToLabel(
 ): string {
   return t(
     'auto.components.right.sidebar.source.control.branch.line.total.chip.7f3e1a9c24',
-    '{{value0}} — generated: {{value1}} lines added, {{value2}} lines deleted',
+    '{{value0}}, generated: {{value1}} lines added, {{value2}} lines deleted',
     { value0: label, value1: added, value2: removed }
   )
 }

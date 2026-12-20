@@ -156,7 +156,7 @@ export function WorktreeCardSshHostControl({
         icon={<ServerOff className="size-3 text-muted-foreground" />}
         tooltip={t(
           'auto.components.sidebar.WorktreeCardSshHostControl.removedTooltip',
-          'SSH host removed — reconnect unavailable'
+          'SSH host removed: reconnect unavailable'
         )}
         accessibleName={t(
           'auto.components.sidebar.WorktreeCardSshHostControl.removedName',
@@ -184,7 +184,7 @@ export function WorktreeCardSshHostControl({
     : status === 'auth-failed'
       ? t(
           'auto.components.sidebar.WorktreeCardSshHostControl.authFailedName',
-          'Reconnect SSH host {{value0}} — authentication failed',
+          'Reconnect SSH host {{value0}}, authentication failed',
           { value0: targetLabel }
         )
       : failed

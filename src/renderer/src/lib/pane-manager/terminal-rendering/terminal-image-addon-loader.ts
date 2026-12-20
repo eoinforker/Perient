@@ -6,7 +6,7 @@ type ImageAddonConstructor = new (options?: IImageAddonOptions) => ImageAddon
 
 const loader = createLazyXtermAddonLoader<ImageAddonConstructor>({
   load: () => import('@xterm/addon-image').then((module) => module.ImageAddon),
-  failureMessage: '[terminal] image addon failed to load — inline images disabled:'
+  failureMessage: '[terminal] image addon failed to load · inline images disabled:'
 })
 
 type TerminalImageAddonLoadHandlers = {

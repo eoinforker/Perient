@@ -630,7 +630,7 @@
     },
     "sendError": {
       "dismiss": "关闭",
-      "deliveryUnconfirmed": "送达未确认——重试前请先查看聊天",
+      "deliveryUnconfirmed": "送达未确认, , 重试前请先查看聊天",
       "deliveryUnconfirmedRestored": "未确认，已恢复到输入框。",
       "notSentDisconnected": "消息未发送（已断开连接）",
       "skillFileLimit": "消息未发送。最多只能选择 {{max}} 个技能文件，请调整后重试。"
@@ -681,21 +681,21 @@
       "resumeSending": "继续发送排队的消息",
       "sendAll": "全部发送",
       "alreadySent": "此消息已发送。",
-      "alreadySentInComposer": "已发送——你的文本仍在输入框中。",
+      "alreadySentInComposer": "已发送, , 你的文本仍在输入框中。",
       "cannotEdit": "此消息无法编辑。",
       "editInChatBox": "你的修改内容已在聊天输入框中。",
       "queueChangedMove": "此队列已更改，请重新移动消息。",
       "reconnectToEdit": "重新连接后即可编辑。",
       "couldNotSend": "发送失败",
       "couldNotSendRetryAfterTurn": "发送失败 · 请在本轮结束后重试",
-      "sendFailedWaitForAgent": "未能发送——待智能体完成后轻点“发送”重试",
+      "sendFailedWaitForAgent": "未能发送, , 待智能体完成后轻点“发送”重试",
       "stoppedBeforeSent": "发送前已停止"
     },
     "offlineQueue": {
-      "failed": "无法发送 — 点按“发送”重试",
+      "failed": "无法发送, 点按“发送”重试",
       "waitingFor": "{{host}} 恢复连接后发送",
       "waiting": "桌面端恢复连接后发送",
-      "behind": "等待中 — 前面的消息需要处理",
+      "behind": "等待中, 前面的消息需要处理",
       "closed": "Ceruden 关闭前未发送"
     },
     "receipt": {
@@ -764,7 +764,7 @@
       "xhighShort": "XHigh"
     },
     "sessionOptionPickers": {
-      "dispatchUnconfirmed": "已发送给智能体 — 尚未确认",
+      "dispatchUnconfirmed": "已发送给智能体, 尚未确认",
       "modelFullAccessLabel": "模型，{{value}}，完全访问权限",
       "modelLabel": "模型，{{value}}",
       "permissions": "权限",
@@ -1576,16 +1576,16 @@
     "promptSend": {
       "answerInTerminalView": "请在终端视图中回答此问题",
       "answerNotSent": "回答未发送",
-      "answerNotSentCheckChat": "回答未发送——重试前请先查看聊天",
+      "answerNotSentCheckChat": "回答未发送, , 重试前请先查看聊天",
       "answerNotSentDisconnected": "回答未发送（已断开连接）",
-      "answerPartlySent": "回答仅部分发送——重试前请先查看聊天",
-      "answerUnconfirmed": "回答未确认——重试前请先查看聊天",
+      "answerPartlySent": "回答仅部分发送, , 重试前请先查看聊天",
+      "answerUnconfirmed": "回答未确认, , 重试前请先查看聊天",
       "cancelNotSent": "取消请求未发送",
       "cancelNotSentDisconnected": "取消请求未发送（已断开连接）",
-      "cancelUnconfirmed": "取消请求未确认——重试前请先查看聊天",
+      "cancelUnconfirmed": "取消请求未确认, , 重试前请先查看聊天",
       "responseNotSent": "回复未发送",
       "responseNotSentDisconnected": "回复未发送（已断开连接）",
-      "responseUnconfirmed": "回复未确认——重试前请先查看聊天"
+      "responseUnconfirmed": "回复未确认, , 重试前请先查看聊天"
     },
     "listHeader": {
       "earlierUnavailable": "无法加载更早的消息。",
@@ -2038,7 +2038,7 @@
       "loading": "正在加载 PR…",
       "notPermitted": "无权访问：你的 GitHub 账户尚未连接",
       "retryLoading": "重试加载 PR",
-      "notPermittedGitLab": "无权限——你的 GitLab 账户未连接。",
+      "notPermittedGitLab": "无权限, , 你的 GitLab 账户未连接。",
       "loadingMr": "正在加载合并请求…",
       "retryLoadingMr": "重试加载合并请求"
     },
@@ -2488,7 +2488,7 @@
       "hostFallback": "主机",
       "hostOffline": "{{host}} 已离线",
       "hostOfflineDetail": "请确认电脑已唤醒、Ceruden 正在运行且已登录",
-      "labelWithHint": "{{label}} — {{hint}}",
+      "labelWithHint": "{{label}}, {{hint}}",
       "pairingInvalid": "配对无效，请重新与桌面配对",
       "relayAccessRefreshDetail": "请在与 {{host}} 相同的网络上连接一次以刷新 Relay 访问权限。如果 Relay 仍然拒绝，请重新配对",
       "rePairDetail": "请重新与桌面配对",
@@ -2712,7 +2712,7 @@
     },
     "hostReachability": {
       "cannotReach": "无法连接到 {{host}}",
-      "cannotReachTailscale": "无法连接到 {{host}} — 请检查 Tailscale",
+      "cannotReachTailscale": "无法连接到 {{host}}, 请检查 Tailscale",
       "invalidEndpoint": "无效端点"
     }
   },
@@ -4794,7 +4794,7 @@
     },
     "presentation": {
       "loadingTabs": "正在加载标签页",
-      "tapToRetry": "{{status}} — 轻点重试"
+      "tapToRetry": "{{status}}, 轻点重试"
     },
     "documentReaders": {
       "markdownFailed": "无法加载 Markdown",
@@ -4925,7 +4925,7 @@
       "multilineConfirmMessage": "此终端可能会将每个换行符视为回车，并把各行当作独立命令运行。",
       "multilineTrailingBreak": "以换行符结尾，可能会触发回车。",
       "multilineConfirmAction": "仍然发送",
-      "unbracketedBlocked": "未发送——发送前请检查多行内容"
+      "unbracketedBlocked": "未发送, , 发送前请检查多行内容"
     },
     "agentLaunch": {
       "reservationTaken": "无法启动智能体，请重试。",
@@ -5271,7 +5271,7 @@
       "publishBranchFirstToSync": "请先发布分支再同步提交",
       "resolveConflicts": "提交前解决冲突",
       "stageFile": "暂存至少一个要提交的文件",
-      "useCommitAndForcePush": "使用提交并强制推送 — 远程只有本地提交的旧副本"
+      "useCommitAndForcePush": "使用提交并强制推送, 远程只有本地提交的旧副本"
     },
     "commitFailurePanel": {
       "fix": "修复",
@@ -5531,8 +5531,8 @@
       "forcePush": "强制推送",
       "linkedReviewBranchExists": "已关联的评审分支已存在",
       "linkedReviewTargetUnavailable": "已关联的评审分支目标不可用",
-      "nothingNewToFastForward": "没有新内容可快进——远程只有本地提交的旧副本",
-      "nothingNewToPull": "没有新内容可拉取——远程只有本地提交的旧副本",
+      "nothingNewToFastForward": "没有新内容可快进, , 远程只有本地提交的旧副本",
+      "nothingNewToPull": "没有新内容可拉取, , 远程只有本地提交的旧副本",
       "nothingToFastForward": "没有可快进的内容",
       "nothingToForcePush": "没有要强制推送的内容",
       "nothingToForcePushTo": "没有要强制推送到 {{upstreamName}} 的内容",
@@ -5569,7 +5569,7 @@
       "sync": "同步",
       "tryFastForwardPull": "尝试快进拉取；git 可能会拒绝本地提交",
       "tryRegularPush": "尝试常规推送；git 可能要求强制推送",
-      "useForcePushToSync": "请使用强制推送——远程只有本地提交的旧副本"
+      "useForcePushToSync": "请使用强制推送, , 远程只有本地提交的旧副本"
     },
     "runners": {
       "actionFailed": "源代码控制操作失败"
@@ -7074,8 +7074,8 @@
         "errors": {
           "opencodeInvalidWorkspaceId": "工作区 ID 格式无效",
           "sessionCookieNotConfigured": "未配置会话 Cookie",
-          "opencodeNoAuthCookie": "未找到认证 Cookie — 请从 opencode.ai DevTools 粘贴完整 Cookie 请求头",
-          "opencodeNoWorkspaceId": "未找到工作区 ID — 请在设置中填写工作区 ID 覆盖",
+          "opencodeNoAuthCookie": "未找到认证 Cookie, 请从 opencode.ai DevTools 粘贴完整 Cookie 请求头",
+          "opencodeNoWorkspaceId": "未找到工作区 ID, 请在设置中填写工作区 ID 覆盖",
           "opencodeNoWorkspaceIdShort": "未找到工作区 ID",
           "workspacesFetchFailed": "工作区列表获取失败 ({{status}})",
           "usagePageFetchFailed": "用量页面获取失败 ({{status}})",
@@ -7083,7 +7083,7 @@
           "couldNotParseUsageAnyWorkspace": "无法从任何可用工作区解析用量数据",
           "minimaxCookieNotConfigured": "未配置 MiniMax 会话 Cookie",
           "minimaxSessionExpired": "MiniMax 会话已过期，请在设置中更换 MiniMax Cookie",
-          "minimaxAuthCookieMissing": "未找到 MiniMax 认证 Cookie — 请粘贴包含 _token 的 Cookie 请求头",
+          "minimaxAuthCookieMissing": "未找到 MiniMax 认证 Cookie, 请粘贴包含 _token 的 Cookie 请求头",
           "minimaxModelUsageMissing": "未找到所选模型的 MiniMax 用量数据",
           "minimaxCookieDecryptFailed": "无法解密 MiniMax 会话 Cookie",
           "kimiNotSignedIn": "未登录 Kimi Code",
@@ -7091,15 +7091,15 @@
           "kimiCredentialsMissingToken": "Kimi 凭据文件缺少访问令牌",
           "kimiQuotaWindowsMissing": "Kimi 用量响应未包含配额窗口",
           "wslKimiHomeUnavailable": "WSL Kimi 主目录不可用({{distro}})",
-          "kimiSessionExpiredLocal": "Kimi 会话已过期 — 请在运行 Ceruden 的电脑上运行 kimi，然后再次查询用量",
-          "kimiSessionExpiredWsl": "Kimi 会话已过期 — 请在 WSL（{{distro}}）中运行 kimi，然后再次查询用量",
-          "kimiSessionExpiredWslDefault": "Kimi 会话已过期 — 请在默认 WSL 发行版中运行 kimi，然后再次查询用量",
+          "kimiSessionExpiredLocal": "Kimi 会话已过期: 请在运行 Ceruden 的电脑上运行 kimi，然后再次查询用量",
+          "kimiSessionExpiredWsl": "Kimi 会话已过期: 请在 WSL（{{distro}}）中运行 kimi，然后再次查询用量",
+          "kimiSessionExpiredWslDefault": "Kimi 会话已过期: 请在默认 WSL 发行版中运行 kimi，然后再次查询用量",
           "kimiUsageUnauthorizedHttp": "Kimi 用量请求未授权 (HTTP {{status}})",
           "kimiUsageFailedHttp": "Kimi 用量请求失败 (HTTP {{status}})",
-          "grokNotSignedIn": "未登录 Grok — 请运行 grok login",
+          "grokNotSignedIn": "未登录 Grok, 请运行 grok login",
           "grokAuthInvalid": "Grok 认证文件无效",
           "grokAuthUnreadable": "无法读取 Grok 认证文件",
-          "grokSignInExpired": "Grok 登录已过期 — 请在运行 Ceruden 的电脑上运行 grok，如有提示请完成登录，无需发送聊天消息",
+          "grokSignInExpired": "Grok 登录已过期: 请在运行 Ceruden 的电脑上运行 grok，如有提示请完成登录，无需发送聊天消息",
           "grokBillingConfigMissing": "Grok 账单响应未包含配置",
           "grokBillingUsageMissing": "Grok 账单响应未包含额度用量",
           "grokUsageUnauthorizedHttp": "Grok 用量请求未授权 (HTTP {{status}})",
@@ -7123,7 +7123,7 @@
           "noCredentials": "无凭据",
           "fetchAborted": "速率限制获取已中止",
           "failedToLoadUsage": "无法加载用量数据",
-          "ptyUsageTimeout": "PTY 超时 — /usage 面板未渲染",
+          "ptyUsageTimeout": "PTY 超时: /usage 面板未渲染",
           "cliExitedBeforeUsage": "CLI 在 /usage 渲染前退出",
           "cliExitedBeforeStatus": "CLI 在状态可用前退出",
           "quotaFetchFailed": "配额获取失败 ({{status}})",
@@ -7141,7 +7141,7 @@
           "rpcFailed": "RPC 失败",
           "signInWithChatgpt": "请使用 ChatGPT 登录",
           "codexCliNotFound": "未找到 Codex CLI",
-          "codexCliCannotRun": "已找到 Codex CLI 但无法运行 — Node.js 可能不在 PATH 中",
+          "codexCliCannotRun": "已找到 Codex CLI 但无法运行, Node.js 可能不在 PATH 中",
           "rpcProcessExited": "RPC 进程意外退出",
           "ptyTimeout": "PTY 超时",
           "failedToParseCliOutput": "解析 CLI 输出失败",
@@ -7150,12 +7150,12 @@
           "codexResetFailedHttp": "Codex 重置失败：HTTP {{status}}",
           "codexResetUnknownOutcome": "未知 Codex 重置结果",
           "codexResetIdempotencyRequired": "需要 Codex 重置幂等键",
-          "noSubscriptionApiKeyBilling": "无订阅套餐 — API key 计费",
+          "noSubscriptionApiKeyBilling": "无订阅套餐, API key 计费",
           "claudeWaitingCredentialRotate": "Claude 用量刷新正在等待实时 Claude 终端轮换凭据",
           "unknown": "未知错误",
           "codexTemporarilyRateLimited": "Codex 用量暂时受到速率限制。",
-          "copilotNoLocalSignIn": "此电脑上未找到 GitHub Copilot CLI 登录状态 — 请在终端中运行 `copilot login`。",
-          "copilotNoWslSignIn": "在 WSL（{{distro}}）中未找到 GitHub Copilot CLI 登录状态 — 请在其中运行 `copilot login`。",
+          "copilotNoLocalSignIn": "此电脑上未找到 GitHub Copilot CLI 登录状态, 请在终端中运行 `copilot login`。",
+          "copilotNoWslSignIn": "在 WSL（{{distro}}）中未找到 GitHub Copilot CLI 登录状态, 请在其中运行 `copilot login`。",
           "copilotUnexpectedUsageResponse": "GitHub Copilot 用量 API 返回了意外响应。",
           "copilotCreditsNotReadYet": "已找到 Copilot CLI 登录状态，但暂无法读取 AI 额度。请运行一条 Copilot CLI 命令，或使用 `gh auth login` 登录同一账号。",
           "grokRefreshCancelled": "已取消 Grok 用量刷新。",

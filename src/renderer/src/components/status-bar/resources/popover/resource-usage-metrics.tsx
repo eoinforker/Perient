@@ -47,7 +47,7 @@ export function ResourceRowLead({
 // Why: ps %cpu is a smoothed average, so decimals would be false precision.
 export function formatCpu(percent: number): string {
   if (!Number.isFinite(percent)) {
-    return '—'
+    return '-'
   }
   if (percent <= 0) {
     return '0%'
@@ -83,7 +83,7 @@ export function MetricPair({
         <span
           className={cn(action && 'group-hover/row:invisible group-focus-within/row:invisible')}
         >
-          {cpu === null ? '—' : formatCpu(cpu)}
+          {cpu === null ? '-' : formatCpu(cpu)}
         </span>
         {action && (
           // Why: CPU stays readable on every device; the action takes its cell only while the row is hovered or focused.
@@ -98,7 +98,7 @@ export function MetricPair({
           memory === null || secondary ? 'text-muted-foreground' : 'text-foreground'
         )}
       >
-        {memory === null ? '—' : formatMemoryCompact(memory)}
+        {memory === null ? '-' : formatMemoryCompact(memory)}
       </span>
     </div>
   )

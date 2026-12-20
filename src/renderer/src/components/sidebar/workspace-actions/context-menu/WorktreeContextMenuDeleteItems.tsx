@@ -58,7 +58,7 @@ export function WorktreeContextMenuDeleteItems({ model }: { model: WorktreeConte
           <TooltipContent side="right" sideOffset={8} className="max-w-[200px]">
             {t(
               'auto.components.sidebar.WorktreeContextMenu.primaryDeleteDisabled',
-              "Primary worktree — can't be deleted. Remove the project instead."
+              "Primary worktree: can't be deleted. Remove the project instead."
             )}
           </TooltipContent>
         </Tooltip>

@@ -22,7 +22,7 @@ export function ProviderUsageErrorMessage({
   const genericRefreshLabel = t('auto.components.status.bar.tooltip.e740f92596', 'Refresh failed')
   const staleRefreshLabel = t(
     'auto.components.status.bar.tooltip.a9a318b7a3',
-    'Refresh failed — showing cached data'
+    'Refresh failed: showing cached data'
   )
   const resolvedLabel =
     stale && (!label || label === genericRefreshLabel)

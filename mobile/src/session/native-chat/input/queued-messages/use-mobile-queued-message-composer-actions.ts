@@ -5,7 +5,7 @@ export function queuedAlreadySentMessage(inComposer: boolean): string {
   return inComposer
     ? translate(
         'chat.queuedMessages.alreadySentInComposer',
-        'Already sent — your text is still in the composer.'
+        'Already sent: your text is still in the composer.'
       )
     : translate('chat.queuedMessages.alreadySent', 'This message was already sent.')
 }

@@ -141,7 +141,7 @@ export function RuntimeHostAccessForm({
           <p>
             {t(
               'auto.components.settings.RuntimeHostAccessForm.loopbackDescription',
-              'It uses {{endpoint}}, which points back to the device opening the link—not the other computer that created it.',
+              'It uses {{endpoint}}, which points back to the device opening the link, not the other computer that created it.',
               { endpoint: parsed.value.displayEndpoint }
             )}
           </p>
