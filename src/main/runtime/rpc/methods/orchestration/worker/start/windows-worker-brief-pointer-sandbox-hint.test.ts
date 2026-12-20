@@ -70,7 +70,7 @@ describe('Windows worker brief pointer sandbox hint (STA-22777)', () => {
         return { handle, accepted: true, bytesWritten: prompt.length }
       })
       vi.spyOn(runtime, 'getTerminalOrchestrationCliTarget').mockReturnValue({
-        cliCommand: 'ceruden',
+        cliCommand: 'ceru',
         runsOnNativeWindows: true,
         runsInAntigravity: false,
         agent: 'codex'
@@ -93,7 +93,7 @@ describe('Windows worker brief pointer sandbox hint (STA-22777)', () => {
       })
       const pointer = `You are a worker started by Ceruden, the multi-agent IDE you are running in. Get your task from Ceruden by running \`ceru orchestration brief --dispatch ${dispatch.id}\`, then follow it.`
       expect(sent).toEqual([
-        hinted ? `${pointer} ${windowsSandboxCliEscalationRule('ceruden', 'worker_done')}` : pointer
+        hinted ? `${pointer} ${windowsSandboxCliEscalationRule('ceru', 'worker_done')}` : pointer
       ])
     }
   )

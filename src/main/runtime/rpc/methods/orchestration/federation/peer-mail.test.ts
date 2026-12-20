@@ -288,7 +288,7 @@ describe('agent mail between paired Ceruden servers', () => {
       mailboxHandle: CHAT_ON_B,
       dispatchId: null,
       message,
-      cliCommand: 'ceruden',
+      cliCommand: 'ceru',
       senderSnapshot: () => ({ name: null, agent: null }),
       followUp: undefined
     })

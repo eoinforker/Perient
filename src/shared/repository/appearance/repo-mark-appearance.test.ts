@@ -15,15 +15,15 @@ describe('resolveRepoMarkAppearances', () => {
   it('gives projects without an icon distinct letters and real colors, oldest first', () => {
     const marks = resolveRepoMarkAppearances([
       repo('ceruden-internal', 2),
-      repo('ceruden', 1),
+      repo('ceru', 1),
       repo('ops', 3)
     ])
-    expect(markOf(marks, 'ceruden', 1)).toEqual({
-      icon: { type: 'letters', text: 'OR' },
+    expect(markOf(marks, 'ceru', 1)).toEqual({
+      icon: { type: 'letters', text: 'CE' },
       color: '#8b5cf6'
     })
     expect(markOf(marks, 'ceruden-internal', 2)).toEqual({
-      icon: { type: 'letters', text: 'OI' },
+      icon: { type: 'letters', text: 'CI' },
       color: '#ec4899'
     })
     expect(markOf(marks, 'ops', 3)).toEqual({
@@ -34,10 +34,10 @@ describe('resolveRepoMarkAppearances', () => {
 
   it('keeps default letters off letters a project chose explicitly', () => {
     const marks = resolveRepoMarkAppearances([
-      repo('ceruden', 1),
-      repo('other', 2, { repoIcon: { type: 'letters', text: 'OR' } })
+      repo('ceru', 1),
+      repo('other', 2, { repoIcon: { type: 'letters', text: 'CE' } })
     ])
-    expect(markOf(marks, 'ceruden', 1)?.icon).toEqual({ type: 'letters', text: 'OC' })
+    expect(markOf(marks, 'ceru', 1)?.icon).toEqual({ type: 'letters', text: 'CR' })
   })
 
   it('skips colors a sibling picked explicitly, and leaves images out of color groups', () => {
@@ -60,12 +60,12 @@ describe('resolveRepoMarkAppearances', () => {
   })
 
   it('shows the letterless home project as a neutral house without using up a color', () => {
-    const marks = resolveRepoMarkAppearances([repo('~', 0), repo('ceruden', 1)])
+    const marks = resolveRepoMarkAppearances([repo('~', 0), repo('ceru', 1)])
     expect(markOf(marks, '~', 0)).toEqual({
       icon: { type: 'lucide', name: 'House' },
       color: '#737373'
     })
-    expect(markOf(marks, 'ceruden', 1)?.color).toBe('#8b5cf6')
+    expect(markOf(marks, 'ceru', 1)?.color).toBe('#8b5cf6')
 
     const remoteHome = { ...repo('~', 0), executionHostId: 'ssh:box' as const }
     const twoHomes = resolveRepoMarkAppearances([remoteHome, repo('~', 0)])

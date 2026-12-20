@@ -6,7 +6,7 @@ import { quotePosixDoubleQuotedUnlessPlain } from './shell/launch/shell-argument
 // Bot names keep spaces, quotes, backslashes and `$`; `New bot` is the default.
 const names = ['New bot', 'Ops $HOME `echo X`', '@ops', 'a\\b', "it's"]
 
-// The argv sh hands `ceruden` for a pasted command line.
+// The argv sh hands `ceru` for a pasted command line.
 function shArgv(commandLine: string): string[] {
   const out = spawnSync('/bin/sh', ['-c', `ceruden() { printf '%s\\n' "$@"; }; ${commandLine}`], {
     encoding: 'utf8'

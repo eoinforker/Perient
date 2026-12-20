@@ -31,8 +31,8 @@ function makeOrchestration(
 }
 
 describe('sidebar and tab labels for brief-pointer prompts and legacy saved prompts', () => {
-  it('recognizes brief-pointer prompts (ceruden and ceruden-dev) and matches on dispatchId', () => {
-    for (const cli of ['ceruden', 'ceruden-dev'] as const) {
+  it('recognizes brief-pointer prompts (ceru and ceruden-dev) and matches on dispatchId', () => {
+    for (const cli of ['ceru', 'ceruden-dev'] as const) {
       const pointer = buildWindowsDispatchBriefPointer('ctx_7a1e3c9b4d2f', cli)
       expect(getCerudenDispatchBriefPointerDispatchId(pointer)).toBe('ctx_7a1e3c9b4d2f')
       expect(isCerudenDispatchPrompt(pointer)).toBe(true)
@@ -81,7 +81,7 @@ describe('sidebar and tab labels for brief-pointer prompts and legacy saved prom
   })
 
   it('recognizes brief-pointer prompts carrying a same-line trailing hint for sidebar and tab titles', () => {
-    const hinted = `${buildWindowsDispatchBriefPointer('ctx_7a1e3c9b4d2f', 'ceruden')} On Windows, re-run with escalated permissions.`
+    const hinted = `${buildWindowsDispatchBriefPointer('ctx_7a1e3c9b4d2f', 'ceru')} On Windows, re-run with escalated permissions.`
     expect(getCerudenDispatchBriefPointerDispatchId(hinted)).toBe('ctx_7a1e3c9b4d2f')
     expect(isCerudenDispatchPrompt(hinted)).toBe(true)
     const compacted = compactDispatchPromptForStatus(
@@ -100,7 +100,7 @@ describe('sidebar and tab labels for brief-pointer prompts and legacy saved prom
   })
 
   it('preserves --dispatch <id> when compacting pointer prompts wrapped in pasted_content tags', () => {
-    const pointer = buildWindowsDispatchBriefPointer('ctx_7a1e3c9b4d2f', 'ceruden')
+    const pointer = buildWindowsDispatchBriefPointer('ctx_7a1e3c9b4d2f', 'ceru')
     const wrapped = `${'<pasted_content id="1"> '.repeat(6)}${pointer}</pasted_content>`
     const compacted = compactDispatchPromptForStatus(
       wrapped,

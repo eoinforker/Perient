@@ -31,7 +31,7 @@ const sheetsView = {
 // Continuation commands are quoted for the caller's shell; pin POSIX and the default CLI name.
 beforeEach(() => {
   vi.spyOn(process, 'platform', 'get').mockReturnValue('linux')
-  vi.stubEnv('CERUDEN_CLI_COMMAND', 'ceruden')
+  vi.stubEnv('CERUDEN_CLI_COMMAND', 'ceru')
 })
 afterEach(() => {
   vi.restoreAllMocks()

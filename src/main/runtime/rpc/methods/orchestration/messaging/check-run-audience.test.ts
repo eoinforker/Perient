@@ -206,7 +206,7 @@ describe('orchestration.check audience isolation on bound external conversations
         dispatchId: null,
         message,
         allowWhole: false,
-        cliCommand: 'ceruden',
+        cliCommand: 'ceru',
         senderSnapshot: runtime.orchestrationSenderNames.snapshotReader(),
         followUp: undefined,
         sessionId: SESSION

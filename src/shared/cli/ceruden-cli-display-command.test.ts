@@ -17,7 +17,7 @@ describe('cerudenCliDisplayToolInput', () => {
     [
       'env assignment and timeout',
       `FOO=1 ${launcher} a; timeout 30 ${launcher} b`,
-      'FOO=1 ceruden a; timeout 30 ceruden b'
+      'FOO=1 ceru a; timeout 30 ceru b'
     ],
     ['quoted env assignment', `FOO="a b" BAR='c' ${launcher} a`, `FOO="a b" BAR='c' ceruden a`],
     ['launcher in an assignment value', `FOO="${launcher}" ls`, `FOO="${launcher}" ls`],

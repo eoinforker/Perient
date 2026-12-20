@@ -8,7 +8,6 @@ import {
   getAppEnvironment,
   hasAppEnvironment
 } from '../../../../../shared/app-lifecycle/app-environment'
-import { skipsLinuxCerudenCliRename } from '../../../../../shared/cli/ceruden-cli-command-name'
 import type { OrchestrationDb } from '../../db/orchestration-db'
 import type { TerminalAgent } from '../../../../../shared/agent-status/identity/terminal-agent'
 import {
@@ -17,30 +16,21 @@ import {
   structuredWorkerSession
 } from '../../terminal-authority/structured-sessions/structured-worker-authority'
 
-export type OrchestrationCliCommand = 'ceruden' | 'ceruden-dev' | 'ceruden-ide'
+// WSL guests reach this app through `ceruden-ide`; everywhere else the command is `ceru`.
+export type OrchestrationCliCommand = 'ceru' | 'ceruden-dev' | 'ceruden-ide'
 
 /** Dev builds run the CLI as `ceruden-dev`; a packaged app, or a process with no app, must not advertise it. */
 export function runtimeOrchestrationCliCommand(): OrchestrationCliCommand | undefined {
   return hasAppEnvironment() && !getAppEnvironment().isPackaged() ? 'ceruden-dev' : undefined
 }
 
-function nativeHostOrchestrationCliCommand(
-  hostPlatform: NodeJS.Platform = process.platform,
-  skipLinuxRename: boolean = skipsLinuxCerudenCliRename(false)
-): 'ceruden' | 'ceruden-ide' {
-  // GNOME's screen reader installs `/usr/bin/ceruden` on Linux desktops; headless Linux servers keep `ceruden`.
-  return hostPlatform === 'linux' && !skipLinuxRename ? 'ceruden-ide' : 'ceruden'
+function nativeHostOrchestrationCliCommand(): 'ceru' {
+  return 'ceru'
 }
 
 /** What a local, non-WSL terminal is told to run; a structured session is always one. */
-export function localOrchestrationCliCommand(
-  hostPlatform: NodeJS.Platform = process.platform,
-  skipLinuxRename?: boolean
-): OrchestrationCliCommand {
-  return (
-    runtimeOrchestrationCliCommand() ??
-    nativeHostOrchestrationCliCommand(hostPlatform, skipLinuxRename)
-  )
+export function localOrchestrationCliCommand(): OrchestrationCliCommand {
+  return runtimeOrchestrationCliCommand() ?? nativeHostOrchestrationCliCommand()
 }
 
 export function resolveTerminalOrchestrationCliCommand(args: {
@@ -54,7 +44,7 @@ export function resolveTerminalOrchestrationCliCommand(args: {
   skipLinuxRename?: boolean
 }): OrchestrationCliCommand {
   if (args.connectionId) {
-    return 'ceruden'
+    return 'ceru'
   }
   if (args.runtimeCliCommand) {
     return args.runtimeCliCommand
@@ -62,7 +52,7 @@ export function resolveTerminalOrchestrationCliCommand(args: {
   if (args.isWsl === true) {
     return 'ceruden-ide'
   }
-  const hostCliCommand = nativeHostOrchestrationCliCommand(args.hostPlatform, args.skipLinuxRename)
+  const hostCliCommand = nativeHostOrchestrationCliCommand()
   if (args.isWsl !== null && args.isWsl !== undefined) {
     return hostCliCommand
   }
@@ -206,7 +196,7 @@ export function resolveRuntimeTerminalOrchestrationCliTarget(
       !pty.connectionId &&
       (cliCommand === 'ceruden-dev'
         ? resolveTerminalOrchestrationCliCommand(terminal)
-        : cliCommand) === 'ceruden',
+        : cliCommand) === 'ceru',
     ...(terminalAgent
       ? { agent: terminalAgent, runsInAntigravity: terminalAgent === 'antigravity' }
       : {})

@@ -34,8 +34,8 @@ const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
   },
   'claude-agent-teams': {
     // This launch mode uses Ceruden’s CLI wrapper rather than a separate agent binary.
-    detectCmd: 'ceruden',
-    detectCmdAliases: ['ceruden-dev', 'ceruden-ide'],
+    detectCmd: 'ceru',
+    detectCmdAliases: ['ceruden-dev', 'ceruden'],
     // Ceruden’s always-present shim alone must not report installed Agent Teams without Claude.
     detectRequiredCommands: ['claude'],
     // Windows/WSL use Claude’s in-process fallback, not this native-pane/tmux wrapper.

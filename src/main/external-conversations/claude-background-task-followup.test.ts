@@ -309,8 +309,8 @@ async function createRealHarness(options?: { botKind?: 'bot' | 'bot-chat' }) {
       clientMessageId: `msg-${turnId}`,
       sentUuid: `sent-${turnId}`,
       turnId,
-      identity: { provider: 'ceruden', clientMessageId: `row-${turnId}` },
-      resultIdentity: { provider: 'ceruden', clientMessageId: `res-${turnId}` },
+      identity: { provider: 'ceru', clientMessageId: `row-${turnId}` },
+      resultIdentity: { provider: 'ceru', clientMessageId: `res-${turnId}` },
       running: {
         kind: 'turn',
         turnId,

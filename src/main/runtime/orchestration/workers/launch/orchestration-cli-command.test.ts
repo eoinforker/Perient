@@ -101,13 +101,13 @@ describe('orchestration CLI command resolution', () => {
       isPackaged: () => true,
       getCliLauncherPath: () => null
     })
-    expect(localOrchestrationCliCommand('linux')).toBe('ceruden-ide')
+    expect(localOrchestrationCliCommand()).toBe('ceru')
 
     setAppEnvironment({
       ...baseAppEnv,
       isPackaged: () => true,
       getCliLauncherPath: () => '/usr/local/bin/ceruden'
     })
-    expect(localOrchestrationCliCommand('linux')).toBe('ceruden')
+    expect(localOrchestrationCliCommand()).toBe('ceru')
   })
 })

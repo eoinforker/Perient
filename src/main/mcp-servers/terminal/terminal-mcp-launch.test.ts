@@ -34,7 +34,7 @@ let isolatedClaudeDir = ''
 beforeEach(() => {
   const userData = tempDir('mcp-terminal-user-data-')
   isolatedClaudeDir = tempDir('mcp-terminal-claude-')
-  launcher = join(tempDir('mcp-terminal-cli-'), 'ceruden')
+  launcher = join(tempDir('mcp-terminal-cli-'), 'ceru')
   writeFileSync(launcher, '#!/bin/sh\n')
   setAppEnvironment({
     getPath: () => userData,
@@ -136,7 +136,7 @@ describe('the host list in an agent terminal', () => {
 
     const parsed = tokenizeStartupCommand(command!, 'posix')
     const tokens = parsed.ok ? parsed.tokens : []
-    expect(tokens.slice(0, 2)).toEqual(['ceruden', 'claude-teams'])
+    expect(tokens.slice(0, 2)).toEqual(['ceru', 'claude-teams'])
     expect(tokens[2]).toBe('--foo')
     expect(tokens[3]).toMatch(/^--mcp-config=/)
     expect(command).not.toContain(TOKEN)

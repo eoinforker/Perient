@@ -77,7 +77,7 @@ export async function resolveWindowsWorkerStartupPrompt(args: {
   if (!isNativeWindows) {
     return undefined
   }
-  const cli = args.devMode ? 'ceruden-dev' : localOrchestrationCliCommand(hostPlatform)
+  const cli = args.devMode ? 'ceruden-dev' : localOrchestrationCliCommand()
   return buildWindowsDispatchBriefPointer(args.dispatchId, cli)
 }
 

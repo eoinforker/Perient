@@ -82,7 +82,7 @@ describe('folded mail conversation-routing performance contract', () => {
         mailboxHandle,
         dispatchId: null,
         members: messages,
-        cliCommand: 'ceruden',
+        cliCommand: 'ceru',
         senderSnapshot: () => ({ name: 'worker', agent: null }),
         sessionId: SESSION,
         conversationPlace: boundPlace
@@ -102,7 +102,7 @@ describe('folded mail conversation-routing performance contract', () => {
         mailboxHandle,
         dispatchId: null,
         members: messages.map((message) => ({ message, followUp: undefined })),
-        cliCommand: 'ceruden',
+        cliCommand: 'ceru',
         senderSnapshot: () => ({ name: 'worker', agent: null }),
         sessionId: SESSION,
         conversationPlace: boundPlace
@@ -128,7 +128,7 @@ describe('folded mail conversation-routing performance contract', () => {
         mailboxHandle,
         dispatchId: null,
         members: messages,
-        cliCommand: 'ceruden',
+        cliCommand: 'ceru',
         senderSnapshot: () => ({ name: 'worker', agent: null }),
         sessionId: SESSION,
         conversationPlace: boundPlace
@@ -147,7 +147,7 @@ describe('folded mail conversation-routing performance contract', () => {
         mailboxHandle,
         dispatchId: null,
         members: messages,
-        cliCommand: 'ceruden',
+        cliCommand: 'ceru',
         senderSnapshot: () => ({ name: 'worker', agent: null }),
         sessionId: SESSION,
         conversationPlace: () => null
@@ -204,7 +204,7 @@ describe('folded mail conversation-routing performance contract', () => {
         mailboxHandle,
         dispatchId: null,
         members: messages,
-        cliCommand: 'ceruden',
+        cliCommand: 'ceru',
         senderSnapshot,
         sessionId: SESSION,
         conversationPlace: boundPlace
@@ -247,7 +247,7 @@ describe('folded mail conversation-routing performance contract', () => {
             getDb: () => db,
             getMessageWaiters: () => undefined,
             resolveStructuredTarget: () => ({ sessionId: SESSION, dispatchId: null }),
-            getCliCommand: () => 'ceruden',
+            getCliCommand: () => 'ceru',
             senderSnapshot,
             conversationPlace: (_sessionId, from) => boundPlace(from),
             host: {
@@ -336,7 +336,7 @@ describe('folded mail conversation-routing performance contract', () => {
             getDb: () => db,
             getMessageWaiters: () => undefined,
             resolveStructuredTarget: () => ({ sessionId: SESSION, dispatchId: null }),
-            getCliCommand: () => 'ceruden',
+            getCliCommand: () => 'ceru',
             senderSnapshot,
             conversationPlace: (_sessionId, from) => boundPlace(from),
             host: {
@@ -427,7 +427,7 @@ describe('folded mail conversation-routing performance contract', () => {
         mailboxHandle,
         dispatchId: dispatch.id,
         members: messages,
-        cliCommand: 'ceruden',
+        cliCommand: 'ceru',
         senderSnapshot,
         sessionId: SESSION,
         conversationPlace: boundPlace

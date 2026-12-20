@@ -5,8 +5,8 @@ import { posix, resolve, win32 } from 'node:path'
 import type { RequestPermissionRequest } from '../generated/acp-protocol.generated'
 import { tokenizeSimpleCommand } from './acp-simple-command-tokenizer'
 
-const BARE_CERUDEN_LAUNCHER_POSIX = /^ceruden(?:-dev|-ide)?$/
-const BARE_CERUDEN_LAUNCHER_WIN32 = /^ceruden(?:-dev|-ide)?(?:\.exe)?$/i
+const BARE_CERUDEN_LAUNCHER_POSIX = /^(?:ceru|ceruden(?:-dev|-ide)?)$/
+const BARE_CERUDEN_LAUNCHER_WIN32 = /^(?:ceru|ceruden(?:-dev|-ide)?)(?:\.exe)?$/i
 
 const COMMAND_INPUT_KEYS = ['CommandLine', 'command_line', 'commandLine', 'command'] as const
 const CWD_INPUT_KEYS = ['Cwd', 'WorkingDirectory', 'working_dir', 'workingDir', 'cwd'] as const

@@ -265,7 +265,7 @@ export function openReportContinuationStore() {
       mailboxHandle: `run:${run.id}`,
       dispatchId: null,
       message,
-      cliCommand: 'ceruden',
+      cliCommand: 'ceru',
       senderSnapshot: () => ({ name: workerHandle, agent: 'antigravity' }),
       followUp: undefined,
       sessionId: SESSION_ID,

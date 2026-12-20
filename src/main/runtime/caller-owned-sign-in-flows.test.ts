@@ -100,7 +100,7 @@ describe('CallerOwnedSignInFlows host copy failures', () => {
     await vi.waitFor(() => expect(flows.activeFlow()).toBeNull())
     return flows.wait('owner', started.flowId, 0)
   }
-  const coded = () => new HostCopyError('skillSourceRepo', { name: 'ceruden' })
+  const coded = () => new HostCopyError('skillSourceRepo', { name: 'ceru' })
 
   it("sends Ceruden's own copy with its code and params when the policy passes it through", async () => {
     const status = await failedWith(coded(), (error) => ({ error }))
@@ -108,7 +108,7 @@ describe('CallerOwnedSignInFlows host copy failures', () => {
       phase: 'failed',
       error: 'Repo ceruden',
       errorCode: 'skillSourceRepo',
-      errorParams: { name: 'ceruden' }
+      errorParams: { name: 'ceru' }
     })
   })
 

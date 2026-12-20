@@ -226,7 +226,7 @@ describe('isAllowedAntigravityWorkerOrchestrationCommand', () => {
       rawInput: { BypassSandbox: true, CommandLine: WORKER_DONE_CMD, Cwd }
     })
     await writeFile(join(workspace, 'ceruden.yaml'), 'version: 1\n')
-    await mkdir(join(workspace, 'ceruden'), { recursive: true })
+    await mkdir(join(workspace, 'ceru'), { recursive: true })
     expect(await check(WORKER_DONE_CMD, win)).toBe(true)
     // Reject UNC/network Cwd before touching the filesystem.
     for (const unc of ['\\\\attacker\\share', '//attacker/share', '\\\\?\\UNC\\attacker\\share']) {

@@ -6,7 +6,7 @@ import { tokenizeCommandLine } from '../agent-status/process/agent-command-line-
 import { cerudenCliDisplayToolInput } from './ceruden-cli-display-command'
 
 // The published launcher names per platform, plus the dev build's.
-const CERUDEN_CLI_BASENAME = /^ceruden(?:-dev|-ide)?(?:\.cmd|\.exe)?$/i
+const CERUDEN_CLI_BASENAME = /^(?:ceru|ceruden(?:-dev|-ide)?)(?:\.cmd|\.exe)?$/i
 const ENV_ASSIGNMENT = /^[A-Za-z_][A-Za-z0-9_]*=/
 const TIMEOUT_VALUE_FLAG = /^(?:-[sk]|--signal|--kill-after)$/
 

@@ -89,18 +89,18 @@ describe('orchestration mutation recovery', () => {
   it.each([
     [
       'split',
-      ['ceruden', 'orchestration', 'send', '--pairing-code', 'split-secret', '--subject', 'status'],
+      ['ceru', 'orchestration', 'send', '--pairing-code', 'split-secret', '--subject', 'status'],
       'split-secret'
     ],
     [
       'equals',
-      ['ceruden', 'orchestration', 'send', '--pairing-code=equals-secret', '--subject', 'status'],
+      ['ceru', 'orchestration', 'send', '--pairing-code=equals-secret', '--subject', 'status'],
       'equals-secret'
     ],
     [
       'dispatch split',
       [
-        'ceruden',
+        'ceru',
         'orchestration',
         'send',
         '--dispatch-capability',
@@ -113,7 +113,7 @@ describe('orchestration mutation recovery', () => {
     [
       'dispatch equals',
       [
-        'ceruden',
+        'ceru',
         'orchestration',
         'send',
         '--dispatch-capability=equals-dispatch-secret',
@@ -150,7 +150,7 @@ describe('orchestration mutation recovery', () => {
         'This mail is still being delivered on devB; nothing more was applied.',
         {
           orchestrationRequestId: 'request_slow',
-          originalCommand: ['ceruden', 'orchestration', 'send', '--on', 'devB', '--subject', 'hi']
+          originalCommand: ['ceru', 'orchestration', 'send', '--on', 'devB', '--subject', 'hi']
         }
       )
     )
@@ -161,7 +161,7 @@ describe('orchestration mutation recovery', () => {
     expect(result.data).toMatchObject({
       recovery: {
         retryCommand: [
-          'ceruden',
+          'ceru',
           'orchestration',
           'send',
           '--on',
@@ -201,7 +201,7 @@ describe('orchestration mutation recovery', () => {
   })
 
   it('renders for the active Windows shell instead of ComSpec, which every Windows shell inherits', () => {
-    const command = ['ceruden', 'send', "--note=it's 100%"]
+    const command = ['ceru', 'send', "--note=it's 100%"]
     const comSpec = { ComSpec: 'C:\\Windows\\System32\\cmd.exe' }
     const globalShell = { SHELL: 'C:\\msys64\\usr\\bin\\bash.exe' }
     const powerShell = "ceru send '--note=it''s 100%'"
@@ -225,7 +225,7 @@ describe('orchestration mutation recovery', () => {
   it('leaves PowerShell barewords unquoted unless PowerShell would reparse them', () => {
     expect(
       renderCommand(
-        ['ceruden', 'orchestration', 'worker-show', '--dispatch', 'd1', '--json'],
+        ['ceru', 'orchestration', 'worker-show', '--dispatch', 'd1', '--json'],
         'win32',
         {}
       )

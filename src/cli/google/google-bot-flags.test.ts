@@ -10,7 +10,7 @@ const OlderHostParams = z.object({ botId: z.string(), on: z.boolean() })
 
 // Hints name the invoked CLI; pin the default name.
 beforeEach(() => {
-  vi.stubEnv('CERUDEN_CLI_COMMAND', 'ceruden')
+  vi.stubEnv('CERUDEN_CLI_COMMAND', 'ceru')
 })
 afterEach(() => {
   vi.unstubAllEnvs()

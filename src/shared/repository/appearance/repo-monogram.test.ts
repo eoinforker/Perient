@@ -3,8 +3,8 @@ import { monogramFontScale, monogramWidthEm, suggestRepoMonogram } from './repo-
 
 describe('suggestRepoMonogram', () => {
   it('abbreviates names the way people do', () => {
-    expect(suggestRepoMonogram('ceruden')).toBe('OR')
-    expect(suggestRepoMonogram('ceruden-internal')).toBe('OI')
+    expect(suggestRepoMonogram('ceru')).toBe('CE')
+    expect(suggestRepoMonogram('ceruden-internal')).toBe('CI')
     expect(suggestRepoMonogram('myApp')).toBe('MA')
     expect(suggestRepoMonogram('terraform_modules')).toBe('TM')
     expect(suggestRepoMonogram('customer-onboarding-flow')).toBe('CO')
@@ -19,9 +19,9 @@ describe('suggestRepoMonogram', () => {
   })
 
   it('steps to another abbreviation when one is taken', () => {
-    expect(suggestRepoMonogram('ceruden', ['OR'])).toBe('OC')
-    expect(suggestRepoMonogram('ceruden-internal', ['OI'])).toBe('OR')
-    expect(suggestRepoMonogram('ceruden', ['or', 'OC'])).toBe('OA')
+    expect(suggestRepoMonogram('ceru', ['CE'])).toBe('CR')
+    expect(suggestRepoMonogram('ceruden-internal', ['CI'])).toBe('CE')
+    expect(suggestRepoMonogram('ceru', ['ce', 'CR'])).toBe('CD')
   })
 
   it('always uses the first character for non-Latin scripts even when taken', () => {
@@ -31,7 +31,7 @@ describe('suggestRepoMonogram', () => {
     expect(suggestRepoMonogram('数据中台', ['数'])).toBe('数')
     expect(suggestRepoMonogram('数据看板', ['数'])).toBe('数')
     expect(suggestRepoMonogram('проект', ['П'])).toBe('П')
-    expect(suggestRepoMonogram('ceruden-東京')).toBe('OR')
+    expect(suggestRepoMonogram('ceruden-東京')).toBe('CE')
   })
 
   it('keeps the full first grapheme cluster for scripts with combining marks', () => {
@@ -48,7 +48,7 @@ describe('suggestRepoMonogram', () => {
     expect(suggestRepoMonogram('ＡＢＣツール')).toBe('Ａ')
     expect(suggestRepoMonogram('ａｂｃ')).toBe('Ａ')
     expect(suggestRepoMonogram('１２３-app')).toBe('１')
-    expect(suggestRepoMonogram('ceruden-ＡＢＣ')).toBe('OR')
+    expect(suggestRepoMonogram('ceruden-ＡＢＣ')).toBe('CE')
     expect(monogramFontScale('Ａ')).toBe(0.72)
   })
 

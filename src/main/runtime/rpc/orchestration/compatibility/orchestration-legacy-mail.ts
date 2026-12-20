@@ -103,11 +103,7 @@ export async function handleLegacyCheck(args: {
               authority: formattingAuthority,
               supportedActionHints: readOnly
                 ? []
-                : supportedLegacyHints(
-                    message,
-                    principal,
-                    params.compatibilityCliCommand ?? 'ceruden'
-                  )
+                : supportedLegacyHints(message, principal, params.compatibilityCliCommand ?? 'ceru')
             })
           )
           .join('\n\n')

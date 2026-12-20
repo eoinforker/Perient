@@ -16,7 +16,7 @@ describe('resolvePackagedWindowsCompatibilityCommand', () => {
       'CERUDEN_CLI_COMMAND',
       'C:\\Users\\alice\\AppData\\Local\\Programs\\ceruden\\resources\\bin\\ceruden.exe'
     )
-    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('ceruden')
+    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('ceru')
   })
 
   it('accepts a POSIX ceruden-ide path', () => {
@@ -28,7 +28,7 @@ describe('resolvePackagedWindowsCompatibilityCommand', () => {
   it('accepts mixed-case Windows executable basenames', () => {
     vi.stubEnv('CERUDEN_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
     vi.stubEnv('CERUDEN_CLI_COMMAND', 'C:\\Program Files\\Ceruden\\resources\\bin\\Ceruden.exe')
-    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('ceruden')
+    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('ceru')
   })
 
   it('still refuses anything that is not the Ceruden launcher', () => {

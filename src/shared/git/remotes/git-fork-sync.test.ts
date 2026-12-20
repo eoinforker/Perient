@@ -71,7 +71,7 @@ describe('syncForkDefaultBranch', () => {
     })
 
     const result = await syncForkDefaultBranch(runGit, {
-      expectedUpstream: { owner: 'Ceruden', repo: 'ceruden' }
+      expectedUpstream: { owner: 'Ceruden', repo: 'ceru' }
     })
 
     expect(result).toMatchObject({ status: 'synced', branchName: 'main', behind: 3 })
@@ -90,10 +90,10 @@ describe('syncForkDefaultBranch', () => {
     const lookedUp: string[] = []
 
     const result = await syncForkDefaultBranch(runGit, {
-      expectedUpstream: { owner: 'fork-owner', repo: 'ceruden' },
+      expectedUpstream: { owner: 'fork-owner', repo: 'ceru' },
       resolveForkParent: async (originPath) => {
         lookedUp.push(originPath)
-        return { owner: 'Ceruden', repo: 'ceruden' }
+        return { owner: 'Ceruden', repo: 'ceru' }
       }
     })
 
@@ -111,8 +111,8 @@ describe('syncForkDefaultBranch', () => {
     })
 
     const result = await syncForkDefaultBranch(runGit, {
-      expectedUpstream: { owner: 'fork-owner', repo: 'ceruden' },
-      resolveForkParent: async () => ({ owner: 'eoinforker', repo: 'ceruden' })
+      expectedUpstream: { owner: 'fork-owner', repo: 'ceru' },
+      resolveForkParent: async () => ({ owner: 'eoinforker', repo: 'ceru' })
     })
 
     expect(result).toMatchObject({ status: 'blocked', reason: 'upstream-mismatch' })
@@ -126,12 +126,12 @@ describe('syncForkDefaultBranch', () => {
     })
 
     const withoutResolver = await syncForkDefaultBranch(runGit, {
-      expectedUpstream: { owner: 'fork-owner', repo: 'ceruden' }
+      expectedUpstream: { owner: 'fork-owner', repo: 'ceru' }
     })
     expect(withoutResolver).toMatchObject({ status: 'blocked', reason: 'upstream-mismatch' })
 
     const withNullParent = await syncForkDefaultBranch(runGit, {
-      expectedUpstream: { owner: 'fork-owner', repo: 'ceruden' },
+      expectedUpstream: { owner: 'fork-owner', repo: 'ceru' },
       resolveForkParent: async () => null
     })
     expect(withNullParent).toMatchObject({ status: 'blocked', reason: 'upstream-mismatch' })
@@ -147,8 +147,8 @@ describe('syncForkDefaultBranch', () => {
       })
 
       const result = await syncForkDefaultBranch(runGit, {
-        expectedUpstream: { owner: 'fork-owner', repo: 'ceruden' },
-        resolveForkParent: async () => ({ owner: 'eoinforker', repo: 'ceruden' })
+        expectedUpstream: { owner: 'fork-owner', repo: 'ceru' },
+        resolveForkParent: async () => ({ owner: 'eoinforker', repo: 'ceru' })
       })
 
       expect(result).toMatchObject({ status: 'blocked', reason: 'upstream-mismatch' })
@@ -163,7 +163,7 @@ describe('syncForkDefaultBranch', () => {
     })
 
     const result = await syncForkDefaultBranch(runGit, {
-      expectedUpstream: { owner: 'eoinforker', repo: 'ceruden' }
+      expectedUpstream: { owner: 'eoinforker', repo: 'ceru' }
     })
 
     expect(result).toMatchObject({ status: 'blocked', reason: 'upstream-mismatch' })
@@ -206,7 +206,7 @@ describe('syncForkDefaultBranch', () => {
     const { runGit, pushes } = forkRunner({ origin, upstream })
 
     const result = await syncForkDefaultBranch(runGit, {
-      expectedUpstream: { owner: 'eoinforker', repo: 'ceruden', host },
+      expectedUpstream: { owner: 'eoinforker', repo: 'ceru', host },
       resolveSshHost: sshConfig
     })
 
@@ -243,7 +243,7 @@ describe('syncForkDefaultBranch', () => {
     const { runGit, pushes } = forkRunner({ origin, upstream })
 
     const result = await syncForkDefaultBranch(runGit, {
-      expectedUpstream: { owner: 'eoinforker', repo: 'ceruden', ...saved },
+      expectedUpstream: { owner: 'eoinforker', repo: 'ceru', ...saved },
       resolveSshHost: sshConfig
     })
 
@@ -281,7 +281,7 @@ describe('syncForkDefaultBranch', () => {
       const { runGit, pushes } = forkRunner({ origin, upstream })
 
       const result = await syncForkDefaultBranch(runGit, {
-        expectedUpstream: { owner: 'eoinforker', repo: 'ceruden', ...saved },
+        expectedUpstream: { owner: 'eoinforker', repo: 'ceru', ...saved },
         resolveSshHost: sshConfig
       })
 
@@ -315,8 +315,8 @@ describe('syncForkDefaultBranch', () => {
       const { runGit, pushes } = forkRunner({ origin, upstream })
 
       const result = await syncForkDefaultBranch(runGit, {
-        expectedUpstream: { owner: 'me', repo: 'ceruden', host: 'ghes.example.test' },
-        resolveForkParent: async () => ({ owner: 'Ceruden', repo: 'ceruden', host: parentHost }),
+        expectedUpstream: { owner: 'me', repo: 'ceru', host: 'ghes.example.test' },
+        resolveForkParent: async () => ({ owner: 'Ceruden', repo: 'ceru', host: parentHost }),
         resolveSshHost: sshConfig
       })
 

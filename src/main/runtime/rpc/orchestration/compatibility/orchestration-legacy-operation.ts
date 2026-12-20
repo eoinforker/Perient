@@ -34,7 +34,7 @@ export type LegacyCheckParams = {
   timeoutMs?: number
   compatibilityAck?: string
   compatibilityQuestionAck?: string
-  compatibilityCliCommand?: 'ceruden' | 'ceruden-ide' | 'ceruden-dev'
+  compatibilityCliCommand?: 'ceru' | 'ceruden-ide' | 'ceruden-dev'
 }
 
 export type LegacyAskParams = {
@@ -45,8 +45,8 @@ export type LegacyAskParams = {
   resume?: string
   options?: string
   timeoutMs?: number
-  compatibilityCliCommand?: 'ceruden' | 'ceruden-ide' | 'ceruden-dev'
-  compatibilityWindowsCommand?: 'ceruden' | 'ceruden-ide'
+  compatibilityCliCommand?: 'ceru' | 'ceruden-ide' | 'ceruden-dev'
+  compatibilityWindowsCommand?: 'ceru' | 'ceruden-ide'
 }
 
 export type LegacyReplyParams = {
@@ -166,7 +166,7 @@ export function parseLegacyOptions(raw: string | undefined): string[] {
 export function supportedLegacyHints(
   message: MessageRow,
   principal: LegacyCompatibilityPrincipalRow,
-  cliCommand: 'ceruden' | 'ceruden-ide' | 'ceruden-dev'
+  cliCommand: 'ceru' | 'ceruden-ide' | 'ceruden-dev'
 ): string[] {
   if (
     principal.role !== 'coordinator' ||

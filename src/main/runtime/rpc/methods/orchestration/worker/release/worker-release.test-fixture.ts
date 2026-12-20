@@ -81,7 +81,7 @@ export function createWorkerReleaseFixture() {
     exitCode: null
   })
   vi.spyOn(runtime, 'getTerminalOrchestrationCliTarget').mockReturnValue({
-    cliCommand: 'ceruden',
+    cliCommand: 'ceru',
     runsOnNativeWindows: false
   })
   vi.spyOn(runtime, 'sendTerminalAgentPrompt').mockResolvedValue({

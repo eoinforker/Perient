@@ -225,7 +225,7 @@ function bridgeLines(lines: readonly string[]): string {
 
 export function getBridgePathFromCommandPath(commandPath: string): string {
   // Current and legacy command names share one bridge under ~/.local/share/ceruden.
-  return `${commandPath.replace(/\/\.local\/bin\/(?:ceruden|ceruden-ide)$/, '/.local/share/ceruden')}/ceruden-wsl-bridge.ps1`
+  return `${commandPath.replace(/\/\.local\/bin\/(?:ceru|ceruden|ceruden-ide)$/, '/.local/share/ceruden')}/ceruden-wsl-bridge.ps1`
 }
 
 export function buildSafeReplaceGuard(path: string, managedMarker: string): string {

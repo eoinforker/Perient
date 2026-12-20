@@ -210,7 +210,7 @@ export function orchestrationCheckRunFlag(mailboxHandle: string | undefined): st
 export function formatMessagePointer(
   count: number,
   mailboxHandle?: string,
-  cliCommand: OrchestrationCliCommand = 'ceruden',
+  cliCommand: OrchestrationCliCommand = 'ceru',
   heldDeliveryId?: string,
   terminalHandle?: string,
   /** Named so a check that comes back empty is still traceable to the mail it was woken for. */

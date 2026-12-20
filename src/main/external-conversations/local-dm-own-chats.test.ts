@@ -375,7 +375,7 @@ function createRealSeamHarness(bot: Bot, onFilled: () => void) {
       mailboxHandle: `run:${run.id}`,
       dispatchId: null,
       message: msg,
-      cliCommand: 'ceruden',
+      cliCommand: 'ceru',
       senderSnapshot: () => ({ name: workerHandle, agent: bot.agent }),
       followUp: undefined,
       sessionId,

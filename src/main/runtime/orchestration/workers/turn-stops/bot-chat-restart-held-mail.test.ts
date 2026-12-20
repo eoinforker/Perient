@@ -99,7 +99,7 @@ async function botChatHoldingMail(quit: Quit = 'idle') {
       getMessageWaiters: () => undefined,
       resolveStructuredTarget: (handle) =>
         handle === MAILBOX ? { sessionId: SESSION, dispatchId: null } : null,
-      getCliCommand: () => 'ceruden',
+      getCliCommand: () => 'ceru',
       senderSnapshot: () => ({ name: 'Other bot', agent: null }),
       host: createStructuredMailboxPointerHost()
     })

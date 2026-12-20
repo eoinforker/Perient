@@ -12,16 +12,16 @@ describe('registerCerudenProtocolClient', () => {
     expect(registerCerudenProtocolClient(app, { platform: 'win32', desktopLaunch: true })).toBe(
       true
     )
-    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ceruden')
+    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ceru')
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('cerufox')
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('perient')
-    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ceruden')
+    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ceru')
   })
 
   it('registers only the missing schemes when one is already default', () => {
     const app = {
       isPackaged: true,
-      isDefaultProtocolClient: vi.fn((scheme: string) => scheme === 'ceruden'),
+      isDefaultProtocolClient: vi.fn((scheme: string) => scheme === 'ceru'),
       setAsDefaultProtocolClient: vi.fn(() => true)
     }
 
@@ -29,7 +29,7 @@ describe('registerCerudenProtocolClient', () => {
       true
     )
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledTimes(3)
-    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ceruden')
+    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ceru')
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('cerufox')
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('perient')
   })
@@ -40,7 +40,7 @@ describe('registerCerudenProtocolClient', () => {
       isPackaged: true,
       isDefaultProtocolClient: vi.fn(() => false),
       setAsDefaultProtocolClient: vi.fn((scheme: string) => {
-        if (scheme === 'ceruden' || scheme === 'perient') {
+        if (scheme === 'ceru' || scheme === 'perient') {
           throw new Error('registry denied')
         }
         return true
@@ -51,7 +51,7 @@ describe('registerCerudenProtocolClient', () => {
       true
     )
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('cerufox')
-    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ceruden')
+    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ceru')
     warn.mockRestore()
   })
 

@@ -512,7 +512,7 @@ describe('sendBotItemMail same-bot sibling-chat self-echoes', () => {
       db: rig.mail,
       mailboxHandle: `ceruden_session_id:${HOME}`,
       dispatchId: null,
-      cliCommand: 'ceruden' as const,
+      cliCommand: 'ceru' as const,
       senderSnapshot: () => ({ name: 'Items', agent: null })
     }
     const deliverLatest = async () => {

@@ -139,7 +139,7 @@ function applyPublishedSessionCliEnv(
     return
   }
   for (const key of SHARED_TOOL_PROCESS_CLI_ENV) {
-    // The packaged Windows launcher owns CERUDEN_CLI_COMMAND ('ceruden' | 'ceruden-ide'); don't clobber or clear it.
+    // The packaged Windows launcher owns CERUDEN_CLI_COMMAND ('ceru' | 'ceruden-ide'); don't clobber or clear it.
     if (key === 'CERUDEN_CLI_COMMAND' && env.CERUDEN_WINDOWS_PACKAGED_CLI_LAUNCHER === '1') {
       continue
     }

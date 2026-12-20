@@ -2,7 +2,7 @@ import { isCommandToolName } from '../native-chat/tools/native-chat-tool-activit
 import { escapeRegex } from '../text/regex-escaping'
 
 /** How bot prompts launch this session's Ceruden CLI on POSIX shells; a login shell's PATH can name another install. */
-export const CERUDEN_CLI_SHELL_LAUNCHER = '"${CERUDEN_CLI_COMMAND:-ceruden}"'
+export const CERUDEN_CLI_SHELL_LAUNCHER = '"${CERUDEN_CLI_COMMAND:-ceru}"'
 
 // A run position: input start or a command separator, then any reserved word, env assignment or
 // `timeout N` before the command. Quoted strings and escaped characters are consumed whole (quotes to the
@@ -14,10 +14,10 @@ const LAUNCHER_AT_RUN_POSITION = new RegExp(
 )
 
 function plainLauncher(match: string, runPrefix: string | undefined): string {
-  return runPrefix === undefined ? match : `${runPrefix}ceruden`
+  return runPrefix === undefined ? match : `${runPrefix}ceru`
 }
 
-/** A shell tool's command as the owner reads it: the launcher reads `ceruden` where it runs, and a search for it stays as written. Display only. */
+/** A shell tool's command as the owner reads it: the launcher reads `ceru` where it runs, and a search for it stays as written. Display only. */
 export function cerudenCliDisplayToolInput(
   toolName: string | null | undefined,
   input: string

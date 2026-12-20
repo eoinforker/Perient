@@ -35,7 +35,7 @@ function psRow(
   return {
     worktreeId: `repo1::${path}`,
     repoId: 'repo1',
-    repo: 'ceruden',
+    repo: 'ceru',
     path,
     branch: 'feature',
     isArchived: false,

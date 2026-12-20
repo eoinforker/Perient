@@ -175,7 +175,7 @@ function createHarness(
     },
     unresolvedCustody: options?.unresolvedCustody,
     reportItem: options?.reportItem,
-    getCliCommand: () => 'ceruden',
+    getCliCommand: () => 'ceru',
     senderSnapshot: () => ({ name: 'Worker', agent: null }),
     host
   })

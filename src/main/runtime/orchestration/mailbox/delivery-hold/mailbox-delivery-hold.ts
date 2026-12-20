@@ -115,7 +115,7 @@ export async function readMailboxDeliveryHold(
 export function describeMailboxDeliveryHold(
   recipient: string,
   hold: MailboxDeliveryHold,
-  receiverCli: OrchestrationCliCommand = 'ceruden'
+  receiverCli: OrchestrationCliCommand = 'ceru'
 ): string {
   switch (hold.kind) {
     case 'asleep':

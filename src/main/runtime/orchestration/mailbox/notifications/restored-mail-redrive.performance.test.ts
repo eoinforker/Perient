@@ -359,7 +359,7 @@ it('bounds concurrent restored coordinator wakes when an ordinary startup repoin
       const owner = run ? currentRunCoordinatorCerudenSessionId(run) : null
       return owner ? { sessionId: owner, dispatchId: null } : null
     },
-    getCliCommand: () => 'ceruden',
+    getCliCommand: () => 'ceru',
     senderSnapshot: () => ({ name: 'Worker', agent: null }),
     host: {
       send: async () => ({ kind: 'queued' }),
