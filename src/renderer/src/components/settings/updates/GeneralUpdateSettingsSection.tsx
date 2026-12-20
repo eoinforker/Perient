@@ -153,7 +153,7 @@ export function GeneralUpdateSettingsSection({
         )}
         description={t(
           'auto.components.settings.GeneralUpdateSettingsSection.ceb579abaf',
-          'Check for app updates and install a newer Orca version.'
+          'Check for app updates and install a newer Ceruden version.'
         )}
         keywords={getCheckForUpdatesSearchEntry().keywords}
         forceVisible={showAllRows}

@@ -150,7 +150,7 @@ describe('Connect on a distro the registry shows replaced', () => {
     unchanged()
   })
 
-  it('refuses, as an Add does, a distro whose new server another Orca reaches over SSH', async () => {
+  it('refuses, as an Add does, a distro whose new server another Ceruden reaches over SSH', async () => {
     seedOldDistroHost(userDataPath)
     addEnvironmentFromPairingCode(userDataPath, {
       name: 'Build box (SSH)',

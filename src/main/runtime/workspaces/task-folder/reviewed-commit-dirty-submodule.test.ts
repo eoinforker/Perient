@@ -87,7 +87,7 @@ it('commits the reviewed files of a member whose submodule only has untracked bu
   expect(git(root, 'status', '--porcelain', '--', 'app.ts')).toBe('')
 })
 
-it('still refuses when another program stages a file while Orca stages the review', async () => {
+it('still refuses when another program stages a file while Ceruden stages the review', async () => {
   const { root, lib } = await memberWithSubmodule()
   await fs.writeFile(path.join(root, 'app.ts'), 'two\n')
   await fs.writeFile(path.join(lib, 'build.log'), 'out\n')

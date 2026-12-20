@@ -356,7 +356,7 @@ describe('a worker waiting on its own background task', () => {
 
     beforeEach(() => {
       if (!isOrcaSessionId(SESSION)) {
-        throw new Error('test session id must be an Orca session id')
+        throw new Error('test session id must be an Ceruden session id')
       }
       chatDispatch = db.createDispatchContext({
         taskId: db.createTask({ spec: 'watch CI', runId }).id,
@@ -438,7 +438,7 @@ describe('a worker waiting on its own background task', () => {
       expect(chatBackgroundExitWake('opencode')).toBe('fallback')
     })
 
-    it('lets a reactive ACP chat worker take its own turn without sending a second Orca wake', () => {
+    it('lets a reactive ACP chat worker take its own turn without sending a second Ceruden wake', () => {
       const orca = endWait('antigravity')
       expect(workerMail()).toEqual([])
       expect(

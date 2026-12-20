@@ -76,12 +76,12 @@ describe('structured mail conversation routing', () => {
     }
   )
 
-  it('keeps mail from an Orca-started Dispatch in Orca', () => {
+  it('keeps mail from an Ceruden-started Dispatch in Ceruden', () => {
     expect(deliveredAfter('failed')).toBe(false)
   })
 })
 
-it("sends the owner's answer to an item question a thread asked back to that thread, and only Orca's item mail", () => {
+it("sends the owner's answer to an item question a thread asked back to that thread, and only Ceruden's item mail", () => {
   const db = new OrchestrationDb(':memory:')
   const asker = 'orca_session_id:11111111-1111-4111-8111-111111111111'
   const other = 'orca_session_id:22222222-2222-4222-8222-222222222222'
@@ -210,7 +210,7 @@ describe('structured mail wake notes', () => {
   const threadPlace = 'Slack #release-check'
   const itemAnswer =
     "if this needs an answer, give it on the item with `orca bot item comment <n> --text '...'`, attaching any files with `--file <path>` on that comment."
-  const staysInOrca = `this mail did not come from ${threadPlace}, so your final message stays in Orca.`
+  const staysInOrca = `this mail did not come from ${threadPlace}, so your final message stays in Ceruden.`
   const threadReply = `[Orca: your final message and \`orca bot reply\` (with any files) go to ${threadPlace}.]`
 
   afterEach(() => db?.close())
@@ -333,7 +333,7 @@ describe('structured mail wake notes', () => {
     ['thread-routed peer answer mail', peerAnswer, true, true, threadReply],
     ['connector-started worker report', () => workerReport('connector'), true, true, threadReply],
     [
-      'Orca-started worker report on a bound chat',
+      'Ceruden-started worker report on a bound chat',
       () => workerReport(),
       true,
       false,

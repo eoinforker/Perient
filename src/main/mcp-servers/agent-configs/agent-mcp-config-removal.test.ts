@@ -89,7 +89,7 @@ afterEach(() => {
 })
 
 describe('agent MCP config discovery and move', () => {
-  it('lists every agent’s own servers, merged by name and URL, without Orca’s own entries', async () => {
+  it('lists every agent’s own servers, merged by name and URL, without Ceruden’s own entries', async () => {
     const found = await discoverAgentMcpServers(context(), (path) => path.startsWith('/orca-data/'))
     expect(
       found.map((row) => [
@@ -195,7 +195,7 @@ describe('agent MCP config discovery and move', () => {
     expect(read('orca-data/claude-profiles/edited/home/.claude.json')).toContain('github')
   })
 
-  it('keeps an agent’s copy when Orca stops reaching that agent while Move adds the server', async () => {
+  it('keeps an agent’s copy when Ceruden stops reaching that agent while Move adds the server', async () => {
     const reached = new Set(['cursor'])
     const host: AgentMcpImportHost = {
       context: context(),

@@ -694,7 +694,7 @@ describe('antigravity per-chat session store', () => {
     expect(new Set(await readdir(join(dataDir, 'agy-sessions')))).toEqual(beforeSlots)
   })
 
-  it('shares plugin_bin via Orca fallback when canonical is absent, then canonical once present, replacing legacy slot copies', async () => {
+  it('shares plugin_bin via Ceruden fallback when canonical is absent, then canonical once present, replacing legacy slot copies', async () => {
     const { dataDir, userHome, geminiDir, canonical } = await makeRoot('orca-agy-plugin-bin-')
     const prepare = (sessionId: string) =>
       prepareAntigravitySessionStore({

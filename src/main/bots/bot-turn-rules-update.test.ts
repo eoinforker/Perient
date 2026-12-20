@@ -11,7 +11,7 @@ const OLD_LAYOUT_RULES_BLOCK = [
   '',
   '## Rules',
   '',
-  '- When Orca notes a worker for this conversation, send follow-ups on that work to it.'
+  '- When Ceruden notes a worker for this conversation, send follow-ups on that work to it.'
 ].join('\n')
 
 describe('bot turn rules update across preamble layouts', () => {

@@ -114,7 +114,7 @@ it('sends a run prompt kept at restart once, straight from a cold start', async 
   })
 })
 
-it('never sends a kept prompt once Orca is quitting', async () => {
+it('never sends a kept prompt once Ceruden is quitting', async () => {
   const chat = await quitBeforeTheAgentGotIt()
   const quitting = new AbortController()
   quitting.abort()

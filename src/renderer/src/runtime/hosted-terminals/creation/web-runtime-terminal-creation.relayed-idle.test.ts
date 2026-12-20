@@ -215,7 +215,7 @@ describe('a terminal on a relayed WSL host its machine stopped idle', () => {
   it('opens nothing when the wake failed, and says so once', async () => {
     rpc.mockRejectedValue(new Error('unreachable'))
     const outcome = await terminal(true)
-    const failed = 'Couldn’t wake Ubuntu on hostbox. Check it in Orca on hostbox.'
+    const failed = 'Couldn’t wake Ubuntu on hostbox. Check it in Ceruden on hostbox.'
     expect(relist).not.toHaveBeenCalled()
     expect(create).not.toHaveBeenCalled()
     expect(outcome).toEqual({ status: 'failed', message: failed })

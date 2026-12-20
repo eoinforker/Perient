@@ -6,7 +6,7 @@ import { TerminalErrorToast } from './TerminalErrorToast'
 
 afterEach(cleanup)
 
-it('tells the user to quit and reopen Orca when an older daemon may hold the pane', () => {
+it('tells the user to quit and reopen Ceruden when an older daemon may hold the pane', () => {
   render(
     <TooltipProvider>
       <TerminalErrorToast
@@ -34,7 +34,7 @@ it('says it is still held, not to try again shortly, after a failed Retry', asyn
     </TooltipProvider>
   )
   await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Retry' })))
-  expect(screen.getByText('Still held. Quit and reopen Orca.')).toBeTruthy()
+  expect(screen.getByText('Still held. Quit and reopen Ceruden.')).toBeTruthy()
   expect(screen.queryByText(/Try again shortly/)).toBeNull()
 })
 

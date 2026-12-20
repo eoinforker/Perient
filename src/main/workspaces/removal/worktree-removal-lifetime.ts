@@ -16,13 +16,13 @@ class WorktreeRemovalLifetime {
 
   prepare(load: () => Promise<void>, stop: () => void, drain: () => Promise<void>): Promise<void> {
     if (this.closing) {
-      throw new Error('Orca is stopping. Reconnect or restart Orca, then retry deletion.')
+      throw new Error('Ceruden is stopping. Reconnect or restart Ceruden, then retry deletion.')
     }
     this.stop = stop
     this.drain = drain
     this.ready = load().then(() => {
       if (this.closing) {
-        throw new Error('Orca stopped while preparing workspace deletion. Restart Orca and retry.')
+        throw new Error('Ceruden stopped while preparing workspace deletion. Restart Ceruden and retry.')
       }
     })
     return this.ready
@@ -30,7 +30,7 @@ class WorktreeRemovalLifetime {
 
   acquirePreparation(): () => void {
     if (this.closing) {
-      throw new Error('Orca is stopping. Reconnect or restart Orca, then retry deletion.')
+      throw new Error('Ceruden is stopping. Reconnect or restart Ceruden, then retry deletion.')
     }
     let release!: () => void
     const preparation = new Promise<void>((resolve) => {

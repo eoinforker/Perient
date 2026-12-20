@@ -67,7 +67,7 @@ export function openRemoteRuntimePassthroughSocket(
         end(
           new RemoteRuntimeClientError(
             'runtime_timeout',
-            'Timed out connecting to the remote Orca runtime.'
+            'Timed out connecting to the remote Ceruden runtime.'
           )
         ),
       options.timeoutMs
@@ -84,7 +84,7 @@ export function openRemoteRuntimePassthroughSocket(
         end(
           new RemoteRuntimeClientError(
             'remote_runtime_unavailable',
-            'Remote Orca runtime stopped responding; the connection was reset.'
+            'Remote Ceruden runtime stopped responding; the connection was reset.'
           )
         ),
       options
@@ -117,7 +117,7 @@ export function openRemoteRuntimePassthroughSocket(
     function onBinaryFrame(frame: Uint8Array<ArrayBufferLike>): void {
       liveness.noteActivity()
       if (state !== 'ready') {
-        end(protocolError('Remote Orca runtime returned an unreadable binary frame.'))
+        end(protocolError('Remote Ceruden runtime returned an unreadable binary frame.'))
         return
       }
       const opened = openSealedFrame(handshake, frame)
@@ -158,7 +158,7 @@ export function openRemoteRuntimePassthroughSocket(
       }
       const plaintext = handshake.channel.openText(frame)
       if (plaintext === null) {
-        end(protocolError('Remote Orca runtime returned an undecryptable frame.'))
+        end(protocolError('Remote Ceruden runtime returned an undecryptable frame.'))
         return
       }
       if (state === 'ready') {
@@ -171,9 +171,9 @@ export function openRemoteRuntimePassthroughSocket(
           authenticated.kind === 'rejected' && authenticated.errorCode === 'unauthorized'
             ? new RemoteRuntimeClientError(
                 'unauthorized',
-                'Remote Orca runtime rejected the pairing token.'
+                'Remote Ceruden runtime rejected the pairing token.'
               )
-            : protocolError('Remote Orca runtime returned an invalid E2EE auth frame.')
+            : protocolError('Remote Ceruden runtime returned an invalid E2EE auth frame.')
         )
         return
       }

@@ -60,7 +60,7 @@ describe('botItemQuestionOrigin gating', () => {
 
   it('dynamically updates preamble Slack-card guidance and delivers updates to running bot chats', async () => {
     const SLACK_CARD_RULE =
-      "For an item a human started in your own Slack thread or DM, Orca posts a question card there itself (don't repeat it); other items stay in Orca even if linked to Slack."
+      "For an item a human started in your own Slack thread or DM, Ceruden posts a question card there itself (don't repeat it); other items stay in Ceruden even if linked to Slack."
     let enabled = false
     installBotItemSlackQuestionCardsReader(() => enabled)
 

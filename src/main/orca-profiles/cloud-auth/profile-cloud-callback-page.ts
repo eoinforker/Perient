@@ -173,7 +173,7 @@ export function orcaCloudCallbackOutcome(outcome: OrcaCloudCallbackOutcome): str
   if (outcome.status === 'connected') {
     return orcaCallbackOutcome({
       ok: true,
-      heading: translate('bots.cloudSignIn.signedIn', 'Signed in to Orca'),
+      heading: translate('bots.cloudSignIn.signedIn', 'Signed in to Ceruden'),
       line: translate(
         'auth.callback.closeTabReturnApp',
         'You can close this tab and return to the app.'
@@ -183,19 +183,19 @@ export function orcaCloudCallbackOutcome(outcome: OrcaCloudCallbackOutcome): str
   if (outcome.status === 'cancelled') {
     return orcaCallbackOutcome({
       ok: null,
-      heading: translate('auth.callback.orcaCancelled', 'Orca sign-in was cancelled'),
+      heading: translate('auth.callback.orcaCancelled', 'Ceruden sign-in was cancelled'),
       line: translate(
         'auth.callback.stoppedWaiting',
-        'Orca stopped waiting for this sign-in. Return to Orca to sign in again.'
+        'Ceruden stopped waiting for this sign-in. Return to Ceruden to sign in again.'
       )
     })
   }
   return orcaCallbackOutcome({
     ok: false,
-    heading: translate('auth.callback.orcaFailed', 'Orca could not finish signing in'),
+    heading: translate('auth.callback.orcaFailed', 'Ceruden could not finish signing in'),
     line: translate(
       'auth.callback.tryAgainWithError',
-      'Return to Orca and try again. ({{error}})',
+      'Return to Ceruden and try again. ({{error}})',
       { error: outcome.error }
     )
   })

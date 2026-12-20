@@ -205,7 +205,7 @@ export function isSecretUnavailableError(error: unknown): boolean {
   return (
     error.name === 'AbortError' ||
     error.message.startsWith('secrets_unavailable:') ||
-    error.message.includes('Orca disconnected') ||
+    /(Ceruden|Orca) disconnected/.test(error.message) ||
     error.message.startsWith('Too many ')
   )
 }

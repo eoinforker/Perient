@@ -91,7 +91,7 @@ describe('cuts of a turn whose turn row predates the loaded tail', () => {
     expect(latestNativeChatUsageLimitCut(items, [])).toBeNull()
   })
 
-  it('reads the Orca-stop cut from the host latestTurn', () => {
+  it('reads the Ceruden-stop cut from the host latestTurn', () => {
     expect(
       latestNativeChatOrcaStopCut(tail(orcaStopRow), [], undefined, latestTurn('interruption'))
     ).toEqual({ turnItemId: TURN, cause: 'update' })

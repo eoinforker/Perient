@@ -69,7 +69,7 @@ export function connectorFailureSentence(
         ? `${bot}’s folder is missing on ${ownersMachine}, so it can’t run.`
         : `The folder is missing on ${ownersMachine}.`
     case 'unconfirmed':
-      return `Lost track of this on ${ownersMachine}. It may still finish. Check Orca.`
+      return `Lost track of this on ${ownersMachine}. It may still finish. Check Ceruden.`
     case 'agent_error':
       return `${agent} ran into an error, so ${actor} stopped. Send again to retry.`
   }
@@ -78,6 +78,6 @@ export function connectorFailureSentence(
 /** A paused bot's notice: its owner is told to turn it back on, anyone else whom to ask. */
 export function botPausedSentence(botName: string, toOwner: boolean): string {
   return toOwner
-    ? `${botName} is paused. Turn it back on in Orca.`
+    ? `${botName} is paused. Turn it back on in Ceruden.`
     : `${botName} is paused. Ask ${OWNER} to turn it back on.`
 }

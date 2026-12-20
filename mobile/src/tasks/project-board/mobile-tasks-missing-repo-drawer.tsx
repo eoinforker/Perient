@@ -56,7 +56,7 @@ export function renderMobileTasksProjectMissingRepoDrawer(
           {addHere ? (
             <>
               <SheetHeader
-                title={t('tasks.projectDetailDrawer.notInOrca', 'Not in Orca')}
+                title={t('tasks.projectDetailDrawer.notInOrca', 'Not in Ceruden')}
                 subtitle={`${projectRepoNotInOrca.owner}/${projectRepoNotInOrca.repo}`}
               />
               <ListGroup separatorInset={LIST_LEADING_INSET}>
@@ -80,12 +80,12 @@ export function renderMobileTasksProjectMissingRepoDrawer(
           ) : (
             <View style={styles.sheetHeader}>
               <Text style={styles.sheetTitle}>
-                {t('tasks.projectDetailDrawer.repositoryNotInOrca', 'Repository not in Orca')}
+                {t('tasks.projectDetailDrawer.repositoryNotInOrca', 'Repository not in Ceruden')}
               </Text>
               <Text style={styles.sheetSubtitle}>
                 {t(
                   'tasks.projectDetailDrawer.addRepositoryFromDesktop',
-                  '{{repository}} is not added to Orca. Add this repository from the desktop app, then refresh mobile Tasks.',
+                  '{{repository}} is not added to Ceruden. Add this repository from the desktop app, then refresh mobile Tasks.',
                   { repository: `${projectRepoNotInOrca.owner}/${projectRepoNotInOrca.repo}` }
                 )}
               </Text>

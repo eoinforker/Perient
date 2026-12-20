@@ -43,7 +43,7 @@ describe('validateBotHostApprovalUrl', () => {
     )
   })
 
-  it('accepts a configured staging Orca Cloud sign-in origin and rejects mismatched origins', async () => {
+  it('accepts a configured staging Ceruden Cloud sign-in origin and rejects mismatched origins', async () => {
     const openUrl = vi.fn().mockResolvedValue(undefined)
     vi.stubGlobal('api', { shell: { openUrl } })
     useAppStore.setState({
@@ -143,7 +143,7 @@ describe('sign-in wait retry bounds', () => {
   })
 })
 
-describe('remote host Orca Cloud approval browser routing', () => {
+describe('remote host Ceruden Cloud approval browser routing', () => {
   it('opens configured cloud approval links in the desktop browser for SSH and headless hosts and blocks hostile origins', async () => {
     const openUrl = vi.fn().mockResolvedValue(undefined)
     vi.stubGlobal('api', { shell: { openUrl } })

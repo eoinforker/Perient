@@ -8,17 +8,17 @@ import { GOOGLE_HOST_COPY } from './google-host-copy'
  */
 export const HOST_COPY = {
   transcriptUnavailable: 'Transcript unavailable',
-  mcpServerRemoved: 'Orca removed this server. Your next message restarts the chat without it.',
-  claudeUnrenderableContent: 'Claude sent content Orca cannot display yet',
+  mcpServerRemoved: 'Ceruden removed this server. Your next message restarts the chat without it.',
+  claudeUnrenderableContent: 'Claude sent content Ceruden cannot display yet',
   commandNotStarted: 'The command has not started yet.',
   piDialogTooLarge:
-    'Pi requested a dialog that was too large or exceeded the open dialog limit, so Orca cancelled it.',
+    'Pi requested a dialog that was too large or exceeded the open dialog limit, so Ceruden cancelled it.',
   skillSourceRepo: 'Repo {{name}}',
   skillSourceClaudePlugin: 'Claude plugin {{plugin}}',
   skillSourceAntigravityPlugin: 'Antigravity plugin {{plugin}}',
   skillSourceClaudePlugins: 'Claude plugins',
   orcaAccountCertificateFailed:
-    'Orca couldn’t verify the sign-in server’s certificate ({{code}}). Check your network or proxy settings.',
+    'Ceruden couldn’t verify the sign-in server’s certificate ({{code}}). Check your network or proxy settings.',
   orcaAccountOrgPolicyInvalid:
     'This device has an invalid organization policy ({{error}}). Contact your IT administrator.',
   orcaAccountOrgNotApproved:

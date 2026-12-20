@@ -319,7 +319,7 @@ describe('main-cjs-entry-shim compile cache banner', () => {
 })
 
 describe('pruneStaleMacMainCompileCaches', () => {
-  it('prunes only expired versions, preserves concurrent active versions, and never deletes outside Orca cache root', async () => {
+  it('prunes only expired versions, preserves concurrent active versions, and never deletes outside Ceruden cache root', async () => {
     const root = mkdtempSync(join(tmpdir(), 'orca-mac-compile-cache-'))
     tempDirs.push(root)
     const homeDir = join(root, 'home')

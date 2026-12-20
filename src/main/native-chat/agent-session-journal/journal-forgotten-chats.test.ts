@@ -247,7 +247,7 @@ const refusals: {
     gone: { lease: { ...RELEASED_LEASE, claimStatus: 'reserved', reservedSpawnToken: 'spawn' } }
   },
   {
-    name: 'Orca has not reconciled it since launch',
+    name: 'Ceruden has not reconciled it since launch',
     gone: { lease: { ...RELEASED_LEASE, unreconciled: true } }
   },
   { name: 'it was created since the cutoff', gone: { createdAt: 20_000 } },

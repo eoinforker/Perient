@@ -204,7 +204,7 @@ const userItemIds = (items: Awaited<ReturnType<Harness['readItems']>>) =>
     item.body.kind === 'message' && item.body.role === 'user' ? [item.itemId] : []
   )
 
-it('keeps native turns whose Orca context went to agy as separate blocks', async () => {
+it('keeps native turns whose Ceruden context went to agy as separate blocks', async () => {
   const sessionId = 'session-59497-context-blocks'
   const harness = await setupAntigravityReconcileHarness(sessionId)
   const { requests, transcript, cursor } = await seedRoomTurns(harness, sessionId)
@@ -234,7 +234,7 @@ const seedTurn = (
     turnIndex
   })
 
-it('preserves pre-#60026 glued Orca context turns, strips prefixes on import, and stays aligned with raw native prompts', async () => {
+it('preserves pre-#60026 glued Ceruden context turns, strips prefixes on import, and stays aligned with raw native prompts', async () => {
   const sessionId = 'session-60491-glued-and-import-cleanup'
   const harness = await setupAntigravityReconcileHarness(sessionId)
   const idle =

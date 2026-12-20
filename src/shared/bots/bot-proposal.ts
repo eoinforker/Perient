@@ -262,7 +262,7 @@ export function botCreateOfferText(offer: BotCreateOfferRecord, botName: string)
   const runs = setup ? ` It would run on ${setup}.` : ''
   const action = destination
     ? ` Proposed computer: ${destination.label}. Accepting this offer requires remote bot creation support.`
-    : ' Create it from New bot in Orca.'
+    : ' Create it from New bot in Ceruden.'
   return `${botName} suggests a new bot, ${name}: ${purpose}${takes}${runs}${action}`
 }
 

@@ -32,11 +32,11 @@ export function describeBrowserPageAttachFailure(
       window.api.platform?.get().platform === 'linux'
         ? translate(
             'browser.guestRecovery.keyringUnavailable',
-            'Unlock your keyring and restart Orca with --password-store=gnome-libsecret for GNOME Keyring or --password-store=kwallet6 for KWallet.'
+            'Unlock your keyring and restart Ceruden with --password-store=gnome-libsecret for GNOME Keyring or --password-store=kwallet6 for KWallet.'
           )
         : translate(
             'browser.guestRecovery.keychainUnavailable',
-            'Set up and unlock your system keychain, then restart Orca from a signed-in desktop session.'
+            'Set up and unlock your system keychain, then restart Ceruden from a signed-in desktop session.'
           )
     return `${message} ${guidance}`
   }

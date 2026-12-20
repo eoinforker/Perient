@@ -120,7 +120,7 @@ afterEach(() => {
   pasted = null
 })
 
-it("keeps today's trip when Orca's browser shows the page", async () => {
+it("keeps today's trip when Ceruden's browser shows the page", async () => {
   const client = await connected([CONNECTOR_SIGN_IN_ON_PHONE_RUNTIME_CAPABILITY])
   await startLinear(client)
   await answer(client, 'browser.tabCreate', { browserPageId: 'p1' })
@@ -140,7 +140,7 @@ it("keeps today's not-routed on a host that can't take the sign-in back", async 
   expect(opened).toEqual([])
 })
 
-it("asks to update Orca Mobile for Linear and GitHub where Open Orca's link can't reach the waiting trip", async () => {
+it("asks to update Ceruden Mobile for Linear and GitHub where Open Ceruden's link can't reach the waiting trip", async () => {
   const client = await connected([CONNECTOR_SIGN_IN_ON_PHONE_RUNTIME_CAPABILITY])
   await startLinear(client)
   await answer(client, 'browser.tabCreate', null)
@@ -164,7 +164,7 @@ it("asks to update Orca Mobile for Linear and GitHub where Open Orca's link can'
   expect(opened).toEqual([])
 })
 
-it("opens the page in this phone's browser and redeems its own Open Orca link on its host", async () => {
+it("opens the page in this phone's browser and redeems its own Open Ceruden link on its host", async () => {
   publishConnectorReturnReach(true)
   const client = await connected([CONNECTOR_SIGN_IN_ON_PHONE_RUNTIME_CAPABILITY])
   await startLinear(client)
@@ -320,7 +320,7 @@ it('drops a replaced fallback start that finishes in flight without opening or c
   expect(client.requests.slice(answered)).toEqual([])
 })
 
-it('routes GitHub Open Orca links strictly to the claiming document, resists stray links, and blocks resume swap through redemption', async () => {
+it('routes GitHub Open Ceruden links strictly to the claiming document, resists stray links, and blocks resume swap through redemption', async () => {
   const previousDocument = globalThis.document
   // Minimal idle DOM stub so createPageSwapSafety answers true when no trip is active.
   const idleDoc = {

@@ -2,7 +2,7 @@ import { runCheckpointGit, type CheckpointGitTarget } from './git-checkpoint-env
 import { isValidLfsFilterName } from './git-checkpoint-lfs-filters'
 
 const CHECKPOINT_MESSAGE_PREFIX = 'orca checkpoint ref='
-const CHECKPOINT_LFS_FILTERS_TRAILER = 'Orca-Checkpoint-Lfs-Filters: '
+const CHECKPOINT_LFS_FILTERS_TRAILER = 'Ceruden-Checkpoint-Lfs-Filters: '
 const COMMIT_OID_RE = /^[0-9a-f]{40,64}$/
 const CHECK_ATTR_SENTINELS = new Set(['unspecified', 'unset', 'set'])
 

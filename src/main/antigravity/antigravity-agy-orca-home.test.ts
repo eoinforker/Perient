@@ -88,7 +88,7 @@ it.each([
   )
 })
 
-it("resumes chats Orca's retired server started on agy, where they are", () => {
+it("resumes chats Ceruden's retired server started on agy, where they are", () => {
   const server = { variable: 'GEMINI_HOME', path: '/data/antigravity-chat' }
   expect(args(server)).toEqual([
     'acp',
@@ -194,7 +194,7 @@ it("brings the user's ~/.gemini rules and skills to agy's layout in the home", a
 })
 
 it.skipIf(process.platform === 'win32')(
-  'replaces a destination symlink and never traverses a symlinked config directory outside Orca home',
+  'replaces a destination symlink and never traverses a symlinked config directory outside Ceruden home',
   async () => {
     const home = folder()
     const user = folder()

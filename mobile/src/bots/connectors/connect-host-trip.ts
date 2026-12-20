@@ -85,7 +85,7 @@ export async function beginConnect(
         }
         const { result } = waited
         return result.ok
-          ? // Null: the host had no loopback and the trip ends at "Open Orca", which only it redeems.
+          ? // Null: the host had no loopback and the trip ends at "Open Ceruden", which only it redeems.
             result.value
             ? { status: 'linked', link: result.value }
             : { status: 'failed', error: CONNECT_ON_HOST }

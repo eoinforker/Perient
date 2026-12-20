@@ -104,13 +104,13 @@ describe('watchBrowserExtensionPopupDismissal', () => {
       vi.spyOn(process, 'platform', 'get').mockReturnValue('linux')
     })
 
-    it('stays open when focus-follows-mouse hands focus to Orca without a press', () => {
+    it('stays open when focus-follows-mouse hands focus to Ceruden without a press', () => {
       const { popup, main, dismiss } = setup()
       moveFocus(popup, main)
       expect(dismiss).not.toHaveBeenCalled()
     })
 
-    it('closes on a press in Orca or one of its pages, but not on a key release', () => {
+    it('closes on a press in Ceruden or one of its pages, but not on a key release', () => {
       const { popup, main, page, dismiss } = setup()
       moveFocus(popup, main)
       main.webContents.emit('input-event', {}, { type: 'keyUp' })
@@ -162,7 +162,7 @@ describe('watchBrowserExtensionPopupDismissal', () => {
       expect(dismiss).toHaveBeenCalledTimes(1)
     })
 
-    it('closes when focus leaves Orca after the pointer crossed its window', () => {
+    it('closes when focus leaves Ceruden after the pointer crossed its window', () => {
       const { popup, main, dismiss } = setup()
       moveFocus(popup, main)
       main.focused = false

@@ -234,7 +234,7 @@ describe('the agents shared with this account', () => {
   })
 })
 
-it('offers sharing in a rig forced on with no Orca Cloud to answer, signed out', async () => {
+it('offers sharing in a rig forced on with no Ceruden Cloud to answer, signed out', async () => {
   process.env.ORCA_TEST_TEAM_SHARING = '1'
   const dir = mkdtempSync(join(tmpdir(), 'team-sharing-rig-'))
   dirs.push(dir)

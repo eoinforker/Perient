@@ -364,7 +364,7 @@ function emptyNotice(
       title: t('home.bots.offManyTitle', 'Bots are off on your computers'),
       message: t(
         'home.bots.offManyBody',
-        'To turn them on, open Orca on each computer and go to Settings › Bots › Enable bots.'
+        'To turn them on, open Ceruden on each computer and go to Settings › Bots › Enable bots.'
       )
     }
   }

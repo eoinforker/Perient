@@ -683,7 +683,7 @@ it('keeps one hourly probe for a reminder whose saves gave up, and delivers it o
   expect(worker.pendingTimers()).toBe(0)
 })
 
-it('holds a deadline that passed while Orca was down until its continue sweep had its chance', async () => {
+it('holds a deadline that passed while Ceruden was down until its continue sweep had its chance', async () => {
   const worker = await startWorker({ autoContinue: { enabled: true } })
   await worker.finishAtUsageLimit()
   expect(await worker.readReports()).toHaveLength(1)
@@ -741,11 +741,11 @@ async function leaveStopUnproven(
 
 it.each([
   [
-    'an Orca eviction',
+    'an Ceruden eviction',
     (worker: Awaited<ReturnType<typeof startWorker>>) => worker.current.host.close(SESSION, 'evict')
   ],
   [
-    'an Orca eviction that joins a workspace sleep stop',
+    'an Ceruden eviction that joins a workspace sleep stop',
     async (worker: Awaited<ReturnType<typeof startWorker>>) => {
       // Sleep's stop is left unproven, so the eviction joins its 'user-close' on the live provider.
       await leaveStopUnproven(worker, () =>
@@ -771,7 +771,7 @@ it.each([
     }
   ],
   [
-    'quitting Orca',
+    'quitting Ceruden',
     (worker: Awaited<ReturnType<typeof startWorker>>) =>
       worker.current.host.flushAllStreamedEvents({ trigger: 'quit' })
   ]

@@ -201,7 +201,7 @@ function windowsDesktop() {
   return { relay, wakes, syncs, orcaStatus }
 }
 
-describe('`orca status` on a relayed WSL host Orca stopped idle', () => {
+describe('`orca status` on a relayed WSL host Ceruden stopped idle', () => {
   it('wakes it at most once per interval, whatever the desktop syncs for the CLI', async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date('2026-12-12T22:32:00Z'))

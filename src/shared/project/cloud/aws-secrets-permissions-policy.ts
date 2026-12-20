@@ -92,7 +92,7 @@ export function buildAwsOidcCliSetupScript(args: {
     `  --url "${issuer || '<YOUR_OIDC_ISSUER_URL>'}" \\`,
     `  --client-id-list "${ORCA_CLOUD_OIDC_AUDIENCE}" 2>/dev/null || true`,
     ``,
-    `# 2. Create least-privilege IAM role scoped to this Orca project`,
+    `# 2. Create least-privilege IAM role scoped to this Ceruden project`,
     `aws iam create-role \\`,
     `  --role-name "${roleName}" \\`,
     `  --assume-role-policy-document '${trustPolicy.replace(/\n\s*/g, ' ')}' \\`,

@@ -61,7 +61,7 @@ export function WorkbenchScene({
       ? `${meta.badge} · DESKTOP + MOBILE`
       : meta.badge
   const headerSubtitle = studioMode
-    ? 'Real Orca Bots & layout + OpenDesign ManualEditPanel inspector, measurement guides, anchored comments & Critique Theater'
+    ? 'Real Ceruden Bots & layout + OpenDesign ManualEditPanel inspector, measurement guides, anchored comments & Critique Theater'
     : meta.subtitle
 
   return (

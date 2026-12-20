@@ -137,7 +137,7 @@ export function validateMarketplaceProvenance(
     }
     if (!official) {
       throw new Error(
-        `${entry.id} uses a name reserved for official Orca plugins; only Orca's official catalog may list it`
+        `${entry.id} uses a name reserved for official Ceruden plugins; only Ceruden's official catalog may list it`
       )
     }
     if (!isOfficialOrganizationGitSource(entry.source.url)) {

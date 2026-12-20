@@ -99,14 +99,14 @@ export function HostOrcaUpdateSheet(props: {
     <BottomDrawer visible={props.visible} onClose={props.onClose}>
       <View>
         <SheetHeader
-          title={t('host.updates.updateOrca', 'Update Orca')}
+          title={t('host.updates.updateOrca', 'Update Ceruden')}
           subtitle={props.hostName}
           leading={{ label: leading, onPress: props.onClose }}
         />
         {restarting ? (
           <MobileStateView
             loading
-            title={t('host.updates.restarting', 'Restarting Orca on {{host}}…', {
+            title={t('host.updates.restarting', 'Restarting Ceruden on {{host}}…', {
               host: props.hostName
             })}
           />
@@ -131,7 +131,7 @@ export function HostOrcaUpdateSheet(props: {
                 ? clientName
                   ? t('host.updates.olderThanHost', 'Older than {{host}}', { host: clientName })
                   : t('host.updates.olderThanClient', 'Older than this app')
-                : t('host.updates.alreadyCurrent', 'Orca is up to date')
+                : t('host.updates.alreadyCurrent', 'Ceruden is up to date')
             }
             message={currentVersion}
           />
@@ -171,7 +171,7 @@ export function HostOrcaUpdateSheet(props: {
             <RestartImpactList impact={impact} />
             <View style={styles.footer}>
               <SheetPrimaryButton
-                label={t('host.updates.restartOrca', 'Restart Orca')}
+                label={t('host.updates.restartOrca', 'Restart Ceruden')}
                 disabled={!props.online || impact?.state === 'loading'}
                 busy={props.update.busy}
                 onPress={props.onRestart}
@@ -233,7 +233,7 @@ function orcaUpdateFailureLine(error: string | null, t: Translate): string {
     case 'remote_update_runtime_changed':
       return t(
         'host.updates.failedRuntimeChanged',
-        'Orca restarted since it was checked. Check again before retrying.'
+        'Ceruden restarted since it was checked. Check again before retrying.'
       )
     case 'remote_update_not_available':
     case 'remote_update_status_unavailable':
@@ -267,7 +267,7 @@ function RestartImpactList(props: { impact: HostOrcaRestartImpact | null }) {
       <Text style={styles.note}>
         {t(
           'host.updates.impactUnknown',
-          'Couldn’t check what’s running there. Agents and terminals Orca runs itself will stop.'
+          'Couldn’t check what’s running there. Agents and terminals Ceruden runs itself will stop.'
         )}
       </Text>
     )

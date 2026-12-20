@@ -15,7 +15,7 @@ const DEV_OVERRIDES = {
   ORCA_CLOUD_ALLOW_PLAINTEXT_SESSION: '1'
 }
 
-describe('Orca cloud auth config read from the installed app environment', () => {
+describe('Ceruden cloud auth config read from the installed app environment', () => {
   afterEach(() => installFakeAppEnvironment())
 
   it('refuses dev auth, plaintext sessions, HTTP endpoints, and defaults to unconfigured in a packaged host', () => {

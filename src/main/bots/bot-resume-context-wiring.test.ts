@@ -335,7 +335,7 @@ const textMsg = (
   ...extra
 })
 
-it('skips unchanged SOUL.md/MEMORY.md/digest across idle eviction and Orca restart, sends edits once, and re-sends after compaction', async () => {
+it('skips unchanged SOUL.md/MEMORY.md/digest across idle eviction and Ceruden restart, sends edits once, and re-sends after compaction', async () => {
   const chat = await setupWiredBotChat()
 
   // Turn 1 (fresh start): launch preamble carried SOUL.md and MEMORY.md; turn carries digest once.
@@ -414,7 +414,7 @@ it('delivers first-run rules via launchUpdate for kickoff, takeover, card-answer
   await rig!.dispose()
   rig = undefined
   const takeover = await setupWiredBotChat({ soul: starterSoul('Pip'), firstRun: true })
-  const tookOverTurn = await takeover.deliverAndComplete('Orca handed you workspace ws-alpha.', {
+  const tookOverTurn = await takeover.deliverAndComplete('Ceruden handed you workspace ws-alpha.', {
     kind: 'took-over',
     tookOver: { workspace: 'ws-alpha', goal: 'Check CI', home: true }
   })

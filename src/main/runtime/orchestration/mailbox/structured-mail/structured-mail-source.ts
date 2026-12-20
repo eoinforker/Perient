@@ -140,7 +140,7 @@ export function withConversationNotes(
           ? ''
           : bound.answersThere
             ? ` Your final message goes to ${bound.place} with the outcome.`
-            : ` This mail did not come from ${bound.place}, so your final message stays in Orca.`
+            : ` This mail did not come from ${bound.place}, so your final message stays in Ceruden.`
       }]`
     : !bound
       ? null

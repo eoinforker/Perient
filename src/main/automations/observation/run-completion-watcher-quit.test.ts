@@ -105,7 +105,7 @@ function startOrca(history: RunHistory) {
 
 const settle = () => vi.runAllTimersAsync()
 
-describe('AutomationRunCompletionWatcher across an Orca quit', () => {
+describe('AutomationRunCompletionWatcher across an Ceruden quit', () => {
   beforeEach(() => {
     vi.useFakeTimers()
   })

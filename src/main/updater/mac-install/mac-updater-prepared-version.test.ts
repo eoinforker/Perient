@@ -99,7 +99,7 @@ afterEach(() => rmSync(root, { recursive: true, force: true }))
 async function download(version: string): Promise<void> {
   updater.httpExecutor = {
     request: async () =>
-      JSON.stringify({ version, files: [{ url: `Orca-${version}.zip`, sha512: version }] }),
+      JSON.stringify({ version, files: [{ url: `Ceruden-${version}.zip`, sha512: version }] }),
     download: async (_url: URL, destination: string) => writeFileSync(destination, version)
   }
   updater.setFeedURL({ provider: 'generic', url: 'https://example.invalid' })

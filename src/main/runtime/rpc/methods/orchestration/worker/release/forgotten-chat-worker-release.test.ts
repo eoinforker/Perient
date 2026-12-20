@@ -118,7 +118,7 @@ describe('releasing a settled chat worker whose chat record is gone', () => {
     })
   })
 
-  it('stays unresolved while an older Orca journal may still add the chat on a later launch', async () => {
+  it('stays unresolved while an older Ceruden journal may still add the chat on a later launch', async () => {
     const { db, call, dispatchId, resourceId, loadRecords } = settledChatWorkerWithoutRecord()
     loadRecords({ olderOrcaChatsUnabsorbed: true })
 

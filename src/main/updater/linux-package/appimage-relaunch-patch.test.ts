@@ -195,7 +195,7 @@ fs.appendFileSync(logFile, JSON.stringify({
   pathHasOldMount: (process.env.PATH || '').includes('/tmp/.mount_orca_old_')
 }) + '\\n')
 if (gen >= 3) process.exit(0)
-const nextInstaller = path.join(root, 'Orca-next-' + gen + '.AppImage')
+const nextInstaller = path.join(root, 'Ceruden-next-' + gen + '.AppImage')
 fs.copyFileSync(appImage, nextInstaller)
 fs.chmodSync(nextInstaller, 0o755)
 const origLoad = Module._load

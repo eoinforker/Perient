@@ -133,8 +133,8 @@ function Section({
     <SettingsSection
       id="servers"
       forceVisible
-      title="Remote Orca servers"
-      description={web ? 'Connect to a saved Orca server.' : 'Work on another machine from here.'}
+      title="Remote Ceruden servers"
+      description={web ? 'Connect to a saved Ceruden server.' : 'Work on another machine from here.'}
       fullWidthDescriptionOnNarrow
     >
       <div className="space-y-6">

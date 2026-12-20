@@ -78,7 +78,7 @@ function mobileUpdateChannelTarget(t: Translate): { label: string; url: string }
 function blockTitle(remedy: Exclude<BlockRemedy, 'update-desktop'>, t: Translate): string {
   switch (remedy) {
     case 'update-mobile':
-      return t('components.protocolBlockScreen.updateMobileTitle', 'Update Orca Mobile')
+      return t('components.protocolBlockScreen.updateMobileTitle', 'Update Ceruden Mobile')
     case 'refresh-bundle':
       return t(
         'components.protocolBlockScreen.refreshWorkspaceTitle',
@@ -103,17 +103,17 @@ function blockBody(
       case 'app-store':
         return t(
           'components.protocolBlockScreen.mobileTooOldAppStore',
-          'This host needs a newer Orca Mobile app. Update Orca Mobile from the App Store, then try this host again.'
+          'This host needs a newer Ceruden Mobile app. Update Ceruden Mobile from the App Store, then try this host again.'
         )
       case 'google-play':
         return t(
           'components.protocolBlockScreen.mobileTooOldGooglePlay',
-          'This host needs a newer Orca Mobile app. Update Orca Mobile from Google Play, then try this host again.'
+          'This host needs a newer Ceruden Mobile app. Update Ceruden Mobile from Google Play, then try this host again.'
         )
       case 'github-releases':
         return t(
           'components.protocolBlockScreen.mobileTooOldGitHubReleases',
-          'This host needs a newer Orca Mobile app. Update Orca Mobile from GitHub Releases, then try this host again.'
+          'This host needs a newer Ceruden Mobile app. Update Ceruden Mobile from GitHub Releases, then try this host again.'
         )
     }
   }
@@ -121,17 +121,17 @@ function blockBody(
     case 'app-store':
       return t(
         'components.protocolBlockScreen.workspaceNeedsUpdateAppStore',
-        "This host's mobile workspace needs a newer Orca Mobile app. Update Orca Mobile from the App Store, then try this host again."
+        "This host's mobile workspace needs a newer Ceruden Mobile app. Update Ceruden Mobile from the App Store, then try this host again."
       )
     case 'google-play':
       return t(
         'components.protocolBlockScreen.workspaceNeedsUpdateGooglePlay',
-        "This host's mobile workspace needs a newer Orca Mobile app. Update Orca Mobile from Google Play, then try this host again."
+        "This host's mobile workspace needs a newer Ceruden Mobile app. Update Ceruden Mobile from Google Play, then try this host again."
       )
     case 'github-releases':
       return t(
         'components.protocolBlockScreen.workspaceNeedsUpdateGitHubReleases',
-        "This host's mobile workspace needs a newer Orca Mobile app. Update Orca Mobile from GitHub Releases, then try this host again."
+        "This host's mobile workspace needs a newer Ceruden Mobile app. Update Ceruden Mobile from GitHub Releases, then try this host again."
       )
   }
 }
@@ -142,7 +142,7 @@ export function useMobileUpdateLink(): { label: string; url: string } {
   const mobileUpdate = useWallAppUpdate()
   return mobileUpdate
     ? {
-        label: t('components.protocolBlockScreen.getVersion', 'Get Orca {{version}}', {
+        label: t('components.protocolBlockScreen.getVersion', 'Get Ceruden {{version}}', {
           version: mobileUpdate.version
         }),
         url: mobileUpdate.url
@@ -177,7 +177,7 @@ function DesktopUpdateWall({ reachable }: { reachable: boolean }) {
         computer
         feature={t(
           'components.protocolBlockScreen.desktopUpdateFeature',
-          'This phone needs a newer Orca there. On the computer, open Orca and check for updates.'
+          'This phone needs a newer Ceruden there. On the computer, open Ceruden and check for updates.'
         )}
         {...(reachable ? { recheck: back } : { unreachable: back })}
       />

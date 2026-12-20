@@ -140,7 +140,7 @@ describe('Antigravity plugin skill discovery', () => {
   })
 
   // Orca's server and agy on Orca's home get skill folders linked in, not `~/.gemini`'s plugins.
-  it('lists none while chats run in a home Orca owns', async () => {
+  it('lists none while chats run in a home Ceruden owns', async () => {
     await writePlugin('on', ['plugin.json'])
     route.runsInOrcaHome = true
 

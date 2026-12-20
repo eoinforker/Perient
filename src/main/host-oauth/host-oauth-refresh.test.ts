@@ -177,7 +177,7 @@ describe("a provider's refusal text", () => {
     expect(refusal?.error).toBe('invalid_grant')
     expect(refusal?.subtype).toBe('2J')
     expect(refusal?.description).toBe(
-      `line one line two Orca: fake ${'x'.repeat(200 - 'line one line two Orca: fake '.length)}`
+      `line one line two Ceruden: fake ${'x'.repeat(200 - 'line one line two Ceruden: fake '.length)}`
     )
   })
 })

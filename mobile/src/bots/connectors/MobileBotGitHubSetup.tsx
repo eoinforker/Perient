@@ -174,12 +174,12 @@ export function MobileBotGitHubSetup(props: {
                 failed
                   ? undefined
                   : joinSentences([
-                      t('bots.connect.opensOnHost', 'Opens in Orca’s browser on {{host}}.', {
+                      t('bots.connect.opensOnHost', 'Opens in Ceruden’s browser on {{host}}.', {
                         host: hostName
                       }),
                       t(
                         'bots.github.connect.readsOnly',
-                        'Orca only reads your GitHub username and id.'
+                        'Ceruden only reads your GitHub username and id.'
                       )
                     ])
               }
@@ -234,21 +234,21 @@ export function MobileBotGitHubSetup(props: {
             <ListRow
               leading={<ArrowUpRight size={18} color={colors.accentBlue} />}
               accent
-              title={t('bots.github.setup.install', 'Install the Orca app')}
+              title={t('bots.github.setup.install', 'Install the Ceruden app')}
               subtitle={
                 state?.ipAllowListBlocked
                   ? t(
                       'bots.github.connect.ipAllowList',
-                      'Your organization\'s IP allow list blocks Orca. In your GitHub organization settings, under IP allow list, turn on "Enable IP allow list configuration for installed GitHub Apps".'
+                      'Your organization\'s IP allow list blocks Ceruden. In your GitHub organization settings, under IP allow list, turn on "Enable IP allow list configuration for installed GitHub Apps".'
                     )
                   : trip.status === 'linked' && trip.link?.install === 'requested'
                     ? t(
                         'bots.github.connect.requested',
-                        'An owner of the organization has been asked to approve the Orca app.'
+                        'An owner of the organization has been asked to approve the Ceruden app.'
                       )
                     : t(
                         'bots.github.connect.notInstalled',
-                        'The Orca app is not on any of your repositories yet.'
+                        'The Ceruden app is not on any of your repositories yet.'
                       )
               }
               subtitleLines={state?.ipAllowListBlocked ? 0 : 2}

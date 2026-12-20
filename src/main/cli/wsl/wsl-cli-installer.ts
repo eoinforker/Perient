@@ -85,7 +85,7 @@ export class WslCliInstaller {
         state: 'not_installed',
         currentTarget: null,
         pathConfigured: ready.pathConfigured,
-        detail: `Register ${ready.commandPath} to use Orca from WSL.`
+        detail: `Register ${ready.commandPath} to use Ceruden from WSL.`
       })
     }
 
@@ -97,7 +97,7 @@ export class WslCliInstaller {
         state: 'conflict',
         currentTarget: null,
         pathConfigured: ready.pathConfigured,
-        detail: `${ready.commandPath} exists but is not an Orca launcher script.`
+        detail: `${ready.commandPath} exists but is not an Ceruden launcher script.`
       })
     }
 
@@ -151,7 +151,7 @@ export class WslCliInstaller {
         ? `${ready.commandPath} exists but is not managed by Orca.`
         : bridgeConflict
           ? `${ready.bridgePath} exists but is not managed by Orca.`
-          : `${ready.commandPath} points to a different Orca launcher.`
+          : `${ready.commandPath} points to a different Ceruden launcher.`
     })
   }
 

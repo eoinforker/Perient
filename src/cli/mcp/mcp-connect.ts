@@ -21,9 +21,9 @@ function normalizeConnectError(error: unknown): unknown {
   if (
     error instanceof RuntimeClientError &&
     error.code === 'runtime_unavailable' &&
-    error.message.startsWith('Could not read Orca runtime metadata')
+    /^Could not read (Ceruden|Orca) runtime metadata/.test(error.message)
   ) {
-    return new RuntimeClientError('runtime_unavailable', "Orca isn't running.")
+    return new RuntimeClientError('runtime_unavailable', "Ceruden isn't running.")
   }
   return error
 }

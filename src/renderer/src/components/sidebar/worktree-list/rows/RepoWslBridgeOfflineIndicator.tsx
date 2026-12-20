@@ -22,23 +22,23 @@ export function RepoWslBridgeOfflineIndicator({
         step === 'convert'
           ? t(
               'wslMove.offline.wsl1',
-              '{{distro}} uses WSL 1, which can’t run an Orca host. Convert it with {{command}}, then move this project to its host, or remove it from Orca.',
+              '{{distro}} uses WSL 1, which can’t run an Ceruden host. Convert it with {{command}}, then move this project to its host, or remove it from Ceruden.',
               { distro, command: wslSetVersion2Command(distro) }
             )
           : step === 'turn-on'
             ? t(
                 'wslMove.offline.turnOnWhy',
-                'Orca no longer opens WSL projects from Windows. Turn on WSL hosts, then move this project to the {{distro}} host to keep using it, or remove it from Orca. Your files stay where they are.',
+                'Ceruden no longer opens WSL projects from Windows. Turn on WSL hosts, then move this project to the {{distro}} host to keep using it, or remove it from Ceruden. Your files stay where they are.',
                 { distro }
               )
             : step === 'none'
               ? t(
                   'wslMove.offline.pausedWhy',
-                  'Orca no longer opens WSL projects from Windows, and moves to WSL hosts are paused for now. You can remove this project from Orca. Your files stay where they are.'
+                  'Ceruden no longer opens WSL projects from Windows, and moves to WSL hosts are paused for now. You can remove this project from Ceruden. Your files stay where they are.'
                 )
               : t(
                   'wslMove.offline.why',
-                  'Orca no longer opens WSL projects from Windows. Move this project to the {{distro}} host to keep using it, or remove it from Orca. Your files stay where they are.',
+                  'Ceruden no longer opens WSL projects from Windows. Move this project to the {{distro}} host to keep using it, or remove it from Ceruden. Your files stay where they are.',
                   { distro }
                 )
       }

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { isOrcaAttributedPrompt } from './macos-tcc-prompt-watch'
 
 describe('isOrcaAttributedPrompt', () => {
-  it('matches Perient macOS bundle identifiers and ignores upstream Orca identifiers', () => {
+  it('matches Perient macOS bundle identifiers and ignores upstream Ceruden identifiers', () => {
     const base = {
       service: 'kTCCServiceSystemPolicyDocumentsFolder',
       accessingIdentifier: 'com.apple.Terminal'

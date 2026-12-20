@@ -235,7 +235,7 @@ async function relaunchAfter(
   }
 }
 
-it('a turn Claude finished in its transcript after Orca quit settles as finished, not cut', async () => {
+it('a turn Claude finished in its transcript after Ceruden quit settles as finished, not cut', async () => {
   const relaunched = await relaunchAfter([
     ...before,
     asked,
@@ -442,7 +442,7 @@ it('a task-notification or external follow-up prompt after a completed user turn
   expect(withWake.state).toBe('completed')
   expect(withWake.offer).toBeNull()
 
-  const followUp = prompt('u2', 'a2', 8, 'Follow-up outside Orca')
+  const followUp = prompt('u2', 'a2', 8, 'Follow-up outside Ceruden')
   const followUpReply = reply('a3', 'u2', 9, 'Follow-up answer', null)
   const withFollowUp = await relaunchAfter([
     ...before,
@@ -458,7 +458,7 @@ it('a task-notification or external follow-up prompt after a completed user turn
 })
 
 it('an external follow-up prompt that finishes does not complete an earlier interrupted user turn', async () => {
-  const followUp = prompt('u2', 'a1', 5, 'Follow-up outside Orca')
+  const followUp = prompt('u2', 'a1', 5, 'Follow-up outside Ceruden')
   const followUpReply = reply('a2', 'u2', 6, 'Follow-up answer', 'end_turn')
   const relaunched = await relaunchAfter([
     ...before,
@@ -820,7 +820,7 @@ it('interrupts the running turn when Claude resumes work after a usage-limit ref
 })
 
 it('settles a refusal when later Claude output moves its status out of the history tail', async () => {
-  const followUp = prompt('u2', 'a-limit-err', 6, 'Follow-up outside Orca')
+  const followUp = prompt('u2', 'a-limit-err', 6, 'Follow-up outside Ceruden')
   const later = Array.from({ length: 1100 }, (_, index) =>
     reply(
       `follow-up-${index}`,

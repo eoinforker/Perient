@@ -279,7 +279,7 @@ describe('the MCP servers a chat launches with', () => {
       listProjects: () => [
         {
           id: 'proj-1',
-          displayName: 'Orca Project',
+          displayName: 'Ceruden Project',
           badgeColor: '#000000',
           sourceRepoIds: ['repo-1'],
           createdAt: 0,

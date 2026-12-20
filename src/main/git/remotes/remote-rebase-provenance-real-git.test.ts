@@ -27,7 +27,7 @@ vi.mock('./orca-rebase-reflog', async (importOriginal) => {
   }
 })
 
-describe('Orca rebase provenance for hiding Pull afterwards', () => {
+describe('Ceruden rebase provenance for hiding Pull afterwards', () => {
   const tempPaths: string[] = []
 
   afterEach(() => {

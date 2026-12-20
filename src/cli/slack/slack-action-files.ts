@@ -170,7 +170,7 @@ export async function saveDownload(
   if (file.data === undefined && !link) {
     throw new RuntimeClientError(
       'cloud_lacks_direct_files',
-      "Orca Cloud didn't send a link to the file; update Orca and try again."
+      "Ceruden Cloud didn't send a link to the file; update Ceruden and try again."
     )
   }
   const { path, handle } = await openDownload(cwd, out, file)
@@ -212,7 +212,7 @@ async function streamDownload(
       }
       throw new RuntimeClientError(
         'unavailable',
-        "Orca Cloud didn't answer; nothing was saved. Try again in a moment."
+        "Ceruden Cloud didn't answer; nothing was saved. Try again in a moment."
       )
     }
     if (!response.ok || !response.body) {

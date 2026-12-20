@@ -188,7 +188,7 @@ export function SshHostAdvancedFields({
                 <p className="text-muted-foreground">
                   {t(
                     'auto.components.settings.SshTargetForm.reconnectOnLaunchHelp',
-                    'When off, Orca leaves this host, and any Orca server reached through it, disconnected at launch until you connect it.'
+                    'When off, Ceruden leaves this host, and any Ceruden server reached through it, disconnected at launch until you connect it.'
                   )}
                 </p>
               </div>

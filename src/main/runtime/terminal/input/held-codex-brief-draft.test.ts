@@ -65,7 +65,7 @@ const COMPOSER_ROWS = [
   '## 验收标准',
   '1. 如果你能够立即开始执行并创建 `repro_ack.txt`，说明本次派发成功提交；',
   '2. 如果你没有收到回车提交指令而停留在输入框等待状态，我们将抓取最后 20 行终端画面（已确认不含',
-  '任何隐私数据）提供给 Orca 维护者用于修复匹配逻辑。'
+  '任何隐私数据）提供给 Ceruden 维护者用于修复匹配逻辑。'
 ]
 const HEADER_ROWS = 3
 const SCROLL_INDICATOR_COLUMN = 97

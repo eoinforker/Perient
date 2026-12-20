@@ -56,7 +56,7 @@ describe('checkAgentLaunchModelPreferences for the Codex effort ladder', () => {
 })
 
 describe('checkAgentLaunchModelPreferences for the Grok effort ladder', () => {
-  it('accepts max for a BYOK model Orca does not seed and launches it unchanged', () => {
+  it('accepts max for a BYOK model Ceruden does not seed and launches it unchanged', () => {
     expect(
       checkAgentLaunchModelPreferences({ agent: 'grok', model: 'deepseek-flash', effort: 'max' })
     ).toEqual({ preferences: { model: 'deepseek-flash', effort: 'max' } })
@@ -68,7 +68,7 @@ describe('checkAgentLaunchModelPreferences for the Grok effort ladder', () => {
     })
   })
 
-  it('keeps max off the picker menu for models Orca does not seed', () => {
+  it('keeps max off the picker menu for models Ceruden does not seed', () => {
     const effort = getAgentSessionOptionLaunchCatalog('grok')?.unknownModelOptions?.find(
       (option) => option.id === 'effort'
     )

@@ -205,7 +205,7 @@ export class ConnectorPollClient {
       }
     }
     if (this.stopReason) {
-      console.warn(`[connector] Orca Cloud stopped this connection: ${this.stopReason}`)
+      console.warn(`[connector] Ceruden Cloud stopped this connection: ${this.stopReason}`)
     }
   }
 

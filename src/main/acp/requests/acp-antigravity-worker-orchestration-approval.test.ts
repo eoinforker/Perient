@@ -215,7 +215,7 @@ describe('isAllowedAntigravityWorkerOrchestrationCommand', () => {
     }
     // Fail closed when ORCA_CLI_COMMAND is missing or `.exe` bypasses a pinned Windows `.cmd` dev shim.
     expect(await check(WORKER_DONE_CMD, { platform: 'linux' })).toBe(false)
-    const winDev = { orcaCliCommand: 'C:\\Orca\\orca-dev.cmd', platform: 'win32' as const }
+    const winDev = { orcaCliCommand: 'C:\\Ceruden\\orca-dev.cmd', platform: 'win32' as const }
     expect(await check('orca-dev orchestration brief --dispatch d1', winDev)).toBe(true)
     expect(await check('orca-dev.exe orchestration brief --dispatch d1', winDev)).toBe(false)
   })

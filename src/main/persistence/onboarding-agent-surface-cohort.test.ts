@@ -153,13 +153,13 @@ it('keeps a fresh workspace outside a redirected projects directory', async () =
   mkdirSync(join(home, 'Orca Home'))
 
   const fresh = await start(options)
-  const path = join(home, 'Orca Home 2')
+  const path = join(home, 'Ceruden Home 2')
   expect(fresh.getRepos()[0]).toMatchObject({ kind: 'folder', path })
   expect(readdirSync(path)).toEqual([])
   expect(readdirSync(target)).toEqual([])
 })
 
-it('does not create projects inside an existing Orca checkout', async () => {
+it('does not create projects inside an existing Ceruden checkout', async () => {
   const options = { ...profile(), initializeHomeWorkspace: true }
   const home = dirname(options.dataFile)
   const checkout = join(home, 'orca')

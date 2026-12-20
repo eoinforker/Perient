@@ -198,7 +198,7 @@ it('clears a persisted key method before a Google chat on agy own home, never fo
   expect(existsSync(statePath)).toBe(false)
 })
 
-it('preserves gateway env, syncs config/config.json, and clears stale override state on existing Orca-home chats under oauth-personal, while isolating non-personal methods', async () => {
+it('preserves gateway env, syncs config/config.json, and clears stale override state on existing Ceruden-home chats under oauth-personal, while isolating non-personal methods', async () => {
   const home = folder()
   const dataDirectory = folder()
   const userConfigDir = join(home, '.gemini', 'config')

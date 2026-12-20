@@ -139,7 +139,7 @@ describe('a page’s call to a shared agent', () => {
   })
 
   heldIt(
-    'keeps reading held states while one waits, backing off while Orca Cloud does not answer',
+    'keeps reading held states while one waits, backing off while Ceruden Cloud does not answer',
     async () => {
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
       try {

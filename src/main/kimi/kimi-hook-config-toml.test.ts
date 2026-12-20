@@ -158,7 +158,7 @@ describe('TOML basic-string command ownership', () => {
   const installPosix = (configText: string): string =>
     install(configText, posixCommand, isManagedPosix)
 
-  it('counts every event in the POSIX block Orca writes', () => {
+  it('counts every event in the POSIX block Ceruden writes', () => {
     const { events } = inspectManagedKimiHooks(
       buildManagedKimiHooksBlock(posixCommand),
       isManagedPosix
