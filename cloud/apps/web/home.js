@@ -9,12 +9,9 @@
 
   root.dataset.theme = 'daylight'
 
-  // Background + motion skin preview: stripes (default), halftone, gradient
+  // Final direction: vivid halftone cerulean
 
-  const bgParam = new URLSearchParams(location.search).get('bg')
-  const bgSkin = ['stripes', 'halftone', 'gradient'].includes(bgParam) ? bgParam : 'stripes'
-  root.dataset.bg = bgSkin
-  $$('.bg-switch a').forEach((a) => a.classList.toggle('is-active', a.dataset.bgLink === bgSkin))
+  root.dataset.bg = 'halftone'
 
   // Falling particles for the stripes skin
 
