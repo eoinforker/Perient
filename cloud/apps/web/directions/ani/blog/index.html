@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Den Notes | The Ceruden journal</title>
+    <meta name="description" content="Den Notes is the Ceruden journal: notes on design engineering, agents, craft and local-first software from the team that builds Ceruden, with Ceru keeping watch." />
+    <meta name="theme-color" content="#115ef3" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="preload" href="../fonts/ani-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/ani-rounded.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../directions.css" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="./blog.css" />
+    <script src="../motion.js"></script>
+    <script src="../script.js" defer></script>
+    <script src="./blog.js" defer></script>
+  </head>
+  <body class="an-page blog-page blog-index">
+    <a class="an-skip" href="#main">Skip to content</a>
+
+    <header class="nav g-nav">
+      <div class="g-announce" id="g-announce">
+        <a href="../index.html#get">
+          <span class="g-announce-long">Ceruden launches: design on your real app</span>
+          <span class="g-announce-short">Design on your real app</span>
+          <span class="g-announce-arrow" aria-hidden="true">→</span>
+        </a>
+        <button type="button" class="g-announce-close" id="g-announce-close" aria-label="Dismiss announcement">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="g-nav-inner">
+        <nav class="g-nav-links" aria-label="Primary">
+          <a href="../index.html#features">Features</a>
+          <a href="../index.html#den">The den</a>
+          <a href="../../../plugins.html">Plugins</a>
+          <a href="./index.html" aria-current="page">Blog</a>
+          <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+        </nav>
+        <a class="g-brand" href="../index.html" aria-label="Ceruden home">
+          <svg class="nav-mark" width="27" height="27" viewBox="-2 -2 68 68" aria-hidden="true"><path d="M27.5 19.5L18 3L6.5 31L25.5 50.5M36.5 19.5L46 3L57.5 31L38.5 50.5" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="nav-nose" d="M28.4 56.4H35.6L32 61Z" stroke-width="2.2" stroke-linejoin="round"/><path class="nav-eyes" d="M20 30.5q3.5 3 7 0M37 30.5q3.5 3 7 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+          <span class="g-brand-word">ceruden</span>
+        </a>
+        <div class="g-nav-actions">
+          <a class="g-nav-download" href="../index.html#get">Download</a>
+          <a class="g-nav-icon g-nav-gh" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener" aria-label="Ceruden on GitHub">
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+          <button type="button" class="g-nav-icon nav-menu-btn" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <span class="nav-progress" aria-hidden="true"></span>
+      <div class="nav-sheet" id="nav-sheet" hidden>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#den">The den</a>
+        <a href="../../../plugins.html">Plugins</a>
+        <a href="./index.html">Blog</a>
+        <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+        <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+        <a href="../index.html#get">Download for macOS</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="blog-hero" aria-labelledby="blog-title">
+        <div class="blog-hero-bg" aria-hidden="true">
+          <div class="blog-hero-wall">
+            <span>den notes</span><span>den notes</span><span>den notes</span>
+            <span>den notes</span><span>den notes</span><span>den notes</span>
+          </div>
+          <div class="blog-pixels">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <img class="blog-hero-pet" src="../../../assets/mascots/F1.webp" width="512" height="512" alt="" draggable="false" />
+        </div>
+        <div class="an-wrap blog-hero-in">
+          <p class="blog-kicker" data-reveal><i aria-hidden="true"></i>Den Notes <span aria-hidden="true">·</span> the Ceruden journal</p>
+          <h1 class="blog-masthead" id="blog-title" data-reveal="1">Den<br>Notes</h1>
+          <p class="blog-lede" data-reveal="2">Notes on design engineering, agents and craft from the den that builds Ceruden. Written by the team, with Ceru keeping watch.</p>
+        </div>
+      </section>
+
+      <section class="blog-index an-wrap" aria-labelledby="latest-title">
+        <div class="blog-bar">
+          <h2 class="blog-bar-title" id="latest-title">Latest notes</h2>
+          <div class="blog-filters" role="group" aria-label="Filter notes by topic">
+            <button type="button" class="blog-filter is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="blog-filter blog-filter--sky" data-filter="launch" aria-pressed="false">Launch</button>
+            <button type="button" class="blog-filter blog-filter--lime" data-filter="process" aria-pressed="false">Process</button>
+            <button type="button" class="blog-filter blog-filter--electric" data-filter="agents" aria-pressed="false">Agents</button>
+            <button type="button" class="blog-filter blog-filter--pink" data-filter="craft" aria-pressed="false">Craft</button>
+            <button type="button" class="blog-filter blog-filter--ink" data-filter="releases" aria-pressed="false">Releases</button>
+          </div>
+        </div>
+
+        <div class="blog-grid" data-blog-grid>
+          <article class="blog-card blog-card--feature" data-category="launch" data-reveal>
+            <a class="blog-cover cover-launch" href="./post.html?post=design-on-your-real-app" aria-label="Read Design on your real app">
+              <span class="cover-pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="cover-word">Design on<br>your real app</span>
+              <img class="cover-shot" src="../../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="" loading="lazy" draggable="false" />
+              <img class="cover-pet" src="../../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+            </a>
+            <div class="blog-card-body">
+              <p class="blog-meta"><span>December 18, 2026</span><span aria-hidden="true">·</span><span>6 min read</span></p>
+              <h2 class="blog-title"><a href="./post.html?post=design-on-your-real-app">Design on your real app</a></h2>
+              <p class="blog-excerpt">Why the fastest way to ship a change is to point at the live element and let the den make it real.</p>
+              <div class="blog-byline">
+                <span class="blog-author"><img src="../../../assets/mascots/F1.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />Team Ceruden</span>
+                <span class="blog-badge blog-badge--sky">Launch</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card" data-category="process" data-reveal="1">
+            <a class="blog-cover cover-critic" href="./post.html?post=critic-never-blinks" aria-label="Read Critic never blinks">
+              <span class="cover-pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="cover-word">Critic<br>never<br>blinks</span>
+              <img class="cover-shot" src="../../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="" loading="lazy" draggable="false" />
+              <img class="cover-pet" src="../../../assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+            </a>
+            <div class="blog-card-body">
+              <p class="blog-meta"><span>December 11, 2026</span><span aria-hidden="true">·</span><span>4 min read</span></p>
+              <h2 class="blog-title"><a href="./post.html?post=critic-never-blinks">Critic never blinks</a></h2>
+              <p class="blog-excerpt">How one very picky companion checks every pixel, breakpoint and focus ring while you keep clicking.</p>
+              <div class="blog-byline">
+                <span class="blog-author"><img src="../../../assets/mascots/F1.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />Team Ceruden</span>
+                <span class="blog-badge blog-badge--pink">Process</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card" data-category="agents" data-reveal="2">
+            <a class="blog-cover cover-den" href="./post.html?post=the-den-is-the-product" aria-label="Read The den is the product">
+              <span class="cover-pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="cover-word">The den<br>is the<br>product</span>
+              <span class="cover-pets" aria-hidden="true">
+                <img src="../../../assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+                <img src="../../../assets/mascots/B1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+                <img src="../../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+                <img src="../../../assets/mascots/R3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+              </span>
+            </a>
+            <div class="blog-card-body">
+              <p class="blog-meta"><span>December 4, 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+              <h2 class="blog-title"><a href="./post.html?post=the-den-is-the-product">The den is the product</a></h2>
+              <p class="blog-excerpt">Twenty companions, one shared workspace. Why we gave every agent a name, a face and a point of view.</p>
+              <div class="blog-byline">
+                <span class="blog-author"><img src="../../../assets/mascots/F1.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />Team Ceruden</span>
+                <span class="blog-badge blog-badge--lime">Agents</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card" data-category="craft" data-reveal>
+            <a class="blog-cover cover-logo" href="./post.html?post=a-logo-that-barks-in-pixels" aria-label="Read A logo that barks in pixels">
+              <span class="cover-word">A logo<br>that barks<br>in pixels</span>
+              <span class="cover-mark" aria-hidden="true">
+                <svg viewBox="-2 -2 68 68"><path d="M27.5 19.5L18 3L6.5 31L25.5 50.5M36.5 19.5L46 3L57.5 31L38.5 50.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 56.4H35.6L32 61Z" fill="#ff6f2a" stroke="#ff6f2a" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 30.5q3.5 3 7 0M37 30.5q3.5 3 7 0" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+              </span>
+              <span class="cover-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </a>
+            <div class="blog-card-body">
+              <p class="blog-meta"><span>November 27, 2026</span><span aria-hidden="true">·</span><span>3 min read</span></p>
+              <h2 class="blog-title"><a href="./post.html?post=a-logo-that-barks-in-pixels">A logo that barks in pixels</a></h2>
+              <p class="blog-excerpt">Why Ceruden's new wordmark, Ceru's face and a very rounded display face finally feel like one family.</p>
+              <div class="blog-byline">
+                <span class="blog-author"><img src="../../../assets/mascots/F1.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />Team Ceruden</span>
+                <span class="blog-badge blog-badge--pink">Craft</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card" data-category="releases" data-reveal="1">
+            <a class="blog-cover cover-pocket" href="./post.html?post=the-phone-in-your-pocket" aria-label="Read The phone in your pocket">
+              <span class="cover-pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="cover-word">The phone<br>in your<br>pocket</span>
+              <img class="cover-shot" src="../../../assets/screens/hero-daylight.webp" width="1440" height="873" alt="" loading="lazy" draggable="false" />
+              <img class="cover-pet" src="../../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+            </a>
+            <div class="blog-card-body">
+              <p class="blog-meta"><span>November 20, 2026</span><span aria-hidden="true">·</span><span>4 min read</span></p>
+              <h2 class="blog-title"><a href="./post.html?post=the-phone-in-your-pocket">The phone in your pocket</a></h2>
+              <p class="blog-excerpt">How the Ceruden phone companion keeps you close to the den, end to end encrypted, without a cloud queue.</p>
+              <div class="blog-byline">
+                <span class="blog-author"><img src="../../../assets/mascots/F1.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />Team Ceruden</span>
+                <span class="blog-badge blog-badge--ink">Releases</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="blog-card" data-category="craft" data-reveal="2">
+            <a class="blog-cover cover-local" href="./post.html?post=local-first-is-a-feature" aria-label="Read Local-first is a feature">
+              <span class="cover-pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="cover-word">Local<br>first is<br>a feature</span>
+              <img class="cover-shot" src="../../../assets/screens/harness-hud.webp" width="1440" height="875" alt="" loading="lazy" draggable="false" />
+              <img class="cover-pet" src="../../../assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+            </a>
+            <div class="blog-card-body">
+              <p class="blog-meta"><span>November 13, 2026</span><span aria-hidden="true">·</span><span>4 min read</span></p>
+              <h2 class="blog-title"><a href="./post.html?post=local-first-is-a-feature">Local-first is a feature</a></h2>
+              <p class="blog-excerpt">Your code, keys and sessions stay on your Mac. Here is why that makes the whole den faster and calmer.</p>
+              <div class="blog-byline">
+                <span class="blog-author"><img src="../../../assets/mascots/F1.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />Team Ceruden</span>
+                <span class="blog-badge blog-badge--pink">Craft</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="blog-empty" data-blog-empty hidden>Nothing in this pile yet. Ceru is still digging.</p>
+      </section>
+
+      <section class="blog-cta" aria-labelledby="blog-cta-title">
+        <div class="an-wrap blog-cta-in">
+          <div class="blog-cta-copy" data-reveal>
+            <p class="blog-cta-kicker">From reading to shipping</p>
+            <h2 class="blog-cta-title" id="blog-cta-title">Try it on your<br>real app.</h2>
+          </div>
+          <div class="blog-cta-side" data-reveal="1">
+            <img class="blog-cta-pet" src="../../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+            <a class="blog-cta-btn" href="../index.html#get">
+              <span>download for macOS</span>
+              <span class="blog-cta-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="an-footer">
+      <div class="an-foot-outline" aria-hidden="true">
+        <svg viewBox="-8 -6 80 80"><path d="M27.5 19.5L18 3L6.5 31L25.5 50.5M36.5 19.5L46 3L57.5 31L38.5 50.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 56.4H35.6L32 61Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M20 30.5q3.5 3 7 0M37 30.5q3.5 3 7 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <div class="an-wrap an-foot-inner">
+        <div class="an-foot-top">
+          <div class="an-foot-brand">
+            <a class="an-foot-lock" href="../index.html" aria-label="Ceruden home">
+              <svg viewBox="-2 -2 68 68" aria-hidden="true"><path d="M27.5 19.5L18 3L6.5 31L25.5 50.5M36.5 19.5L46 3L57.5 31L38.5 50.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path class="an-foot-nose" d="M28.4 56.4H35.6L32 61Z" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 30.5q3.5 3 7 0M37 30.5q3.5 3 7 0" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+              <span class="an-brand-chip">ceruden</span>
+            </a>
+            <p>© 2026 Ceruden. MIT licensed.</p>
+          </div>
+          <nav class="an-foot-cols" aria-label="Footer">
+            <div class="an-foot-col">
+              <h2>Product</h2>
+              <ul>
+                <li><a href="../index.html#features">Studio</a></li>
+                <li><a href="../index.html#screens">Phone companion</a></li>
+                <li><a href="../index.html#den">Agents</a></li>
+                <li><a href="../index.html#get">Download</a></li>
+              </ul>
+            </div>
+            <div class="an-foot-col">
+              <h2>Resources</h2>
+              <ul>
+                <li><a href="./index.html">Blog</a></li>
+                <li><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Quickstart</a></li>
+                <li><a href="../../../plugins.html">Plugins</a></li>
+                <li><a href="../../index.html">All directions</a></li>
+              </ul>
+            </div>
+            <div class="an-foot-col">
+              <h2>Company</h2>
+              <ul>
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="https://github.com/eoinforker/ceruden/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+        <div class="an-foot-bottom">
+          <p>Built on your machine. Nothing leaves unless you send it.</p>
+          <p>Made with care, by Ceru and the den.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

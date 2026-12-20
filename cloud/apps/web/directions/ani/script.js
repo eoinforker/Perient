@@ -8,7 +8,7 @@
   // Ghost header nav: scrim on the blue hero, paper once past it
 
   const nav = $('.g-nav')
-  const hero = $('.an-hero')
+  const hero = $('.an-hero, .blog-hero')
   if (nav && hero) {
     const sync = () => {
       nav.classList.toggle('is-scrolled', scrollY > 8)
