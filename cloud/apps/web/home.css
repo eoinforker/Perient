@@ -4005,3 +4005,417 @@ body.home::after {
   background: linear-gradient(100deg, #0a8cff 0%, #0a4fff 13%, #6a2bff 31%, #ff2bbd 48%, #ff5a1f 64%, #ff2bbd 80%, #6a2bff 91%, #0a8cff 100%);
   background-size: 200% 100%;
 }
+
+/* ==== Live-site nav + interactive Ceru logo + pointer-following blobs + clean footer ==== */
+
+.home .nav,
+.home .nav:not(.is-scrolled) {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+  color: var(--ink);
+}
+
+.home .nav.is-scrolled {
+  background: rgba(251, 251, 253, 0.86);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom-color: rgba(6, 12, 30, 0.1);
+}
+
+.home .nav-inner {
+  height: 68px;
+  gap: 26px;
+}
+
+.nav-brand {
+  gap: 10px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.nav-brand:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.home .nav .nav-mark,
+.home .nav:not(.is-scrolled) .nav-mark {
+  color: var(--ink);
+  transition: transform 300ms var(--ease-spring);
+}
+
+.nav-brand:hover .nav-mark {
+  transform: rotate(-8deg) translateY(-1px);
+}
+
+.nav-eyes {
+  translate: var(--ex, 0px) var(--ey, 0px);
+}
+
+.home .nav .nav-word,
+.home .nav:not(.is-scrolled) .nav-word {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.nav-links {
+  gap: 4px;
+  margin-right: auto;
+}
+
+.home .nav .nav-links a,
+.home .nav:not(.is-scrolled) .nav-links a {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.home .nav .nav-links a:hover,
+.home .nav:not(.is-scrolled) .nav-links a:hover {
+  background: var(--paper-2);
+  box-shadow: none;
+  color: var(--ink);
+  transform: none;
+}
+
+.nav-actions {
+  gap: 4px;
+}
+
+.nav-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  color: var(--ink-2);
+}
+
+.nav-icon-btn:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.home .nav .nav-cta,
+.home .nav:not(.is-scrolled) .nav-cta {
+  height: 36px;
+  margin-left: 6px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--electric);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  box-shadow: 0 10px 20px -12px rgba(22, 72, 255, 0.75);
+  transition: transform 180ms var(--ease-spring), background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.home .nav .nav-cta:hover,
+.home .nav:not(.is-scrolled) .nav-cta:hover {
+  background: #0a5cff;
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 24px -12px rgba(22, 72, 255, 0.85);
+}
+
+.nav-menu-btn {
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.nav-menu-btn:hover {
+  background: var(--paper-2);
+}
+
+.home .nav-progress {
+  background: linear-gradient(90deg, var(--ghost-orange), var(--electric));
+}
+
+.nav-sheet:not([hidden]) {
+  background: #fbfbfd;
+}
+
+.nav-sheet a {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+/* Hero emblem, serif accent and moving blobs */
+
+.hp-hero {
+  padding-top: 42px;
+}
+
+.hp-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--electric);
+  cursor: pointer;
+  transition: transform 260ms var(--ease-spring);
+}
+
+.hp-emblem:hover {
+  transform: rotate(-5deg) translateY(-2px);
+}
+
+.hp-emblem .em-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 14px rgba(10, 70, 200, 0.2));
+}
+
+.em-nose {
+  fill: var(--ghost-orange);
+  stroke: var(--ghost-orange);
+}
+
+.em-eyes {
+  translate: var(--ex, 0px) var(--ey, 0px);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 6s 2.4s infinite;
+}
+
+.hp-emblem.is-boop {
+  animation: em-boop 560ms var(--ease-spring);
+}
+
+@keyframes em-boop {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.18, 0.84) rotate(-6deg); }
+  55% { transform: scale(0.93, 1.09) rotate(4deg); }
+  80% { transform: scale(1.04, 0.97) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.em-hint {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 4px;
+  padding: 5px 9px;
+  border-radius: 2px;
+  background: var(--ghost-orange);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 180ms ease, transform 200ms var(--ease-out);
+  pointer-events: none;
+}
+
+.hp-emblem:hover .em-hint,
+.hp-emblem.is-boop .em-hint {
+  opacity: 1;
+  transform: none;
+}
+
+.hp-h1 em {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--electric);
+  padding-right: 0.04em;
+}
+
+.hp-hero .hc1 {
+  translate: calc(var(--bx, 0) * 1px) calc(var(--by, 0) * 1px);
+  will-change: translate;
+}
+
+.hp-hero .hc2 {
+  translate: calc(var(--bx, 0) * -0.5px) calc(var(--by, 0) * -0.4px);
+}
+
+.hp-hero .hc3 {
+  translate: calc(var(--bx, 0) * 0.32px) calc(var(--by, 0) * 0.26px);
+}
+
+.hp-hero .hp-clouds::before {
+  translate: calc(var(--bx, 0) * -0.35px) calc(var(--by, 0) * -0.25px);
+}
+
+/* Clean live-style footer, no colour block or ticker */
+
+.hp-footer {
+  position: relative;
+  padding: 0 0 28px;
+  overflow: hidden;
+  background: #fbfbfd;
+  color: var(--ink);
+}
+
+.hp-footer .hp-clouds,
+.hp-footer .hp-aurora,
+.hp-footer .hp-snow,
+.hp-footer .hp-footer-sculpt,
+.hp-ticker,
+.hp-footer-wave {
+  display: none !important;
+}
+
+.hp-bigword {
+  margin: 84px 0 -0.13em;
+  padding-bottom: 0.06em;
+  font-size: clamp(96px, 25vw, 380px);
+  line-height: 0.8;
+  font-weight: 750;
+  letter-spacing: -0.075em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0050d8 0%, #0a8cff 42%, #35c8ff 56%, #ffd23f 76%, #ff5a1f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hp-footcard {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  border-radius: 28px;
+  background: #f1f0ee;
+  box-shadow: inset 0 0 0 1px rgba(6, 12, 30, 0.06);
+}
+
+.hp-footbrand b {
+  display: block;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hp-footbrand span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.hp-footlinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.hp-footlinks a,
+.hp-footlinks .footer-nap {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 14px;
+  color: var(--ink-2);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.hp-footlinks a:hover,
+.hp-footlinks .footer-nap:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.hp-footfine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 16px;
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+@media (max-width: 940px) {
+  .home .nav-inner {
+    height: 64px;
+    gap: 12px;
+  }
+
+  .hp-emblem {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+  }
+
+  .hp-bigword {
+    margin-top: 60px;
+  }
+}
+
+@media (max-width: 760px) {
+  .home .nav-inner {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 680px) {
+  .hp-footcard {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .hp-footfine {
+    margin-top: 12px;
+    padding: 0 4px;
+    font-size: 9px;
+  }
+
+  .hp-emblem {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-emblem.is-boop {
+    animation: none !important;
+  }
+
+  .hp-hero .hc1,
+  .hp-hero .hc2,
+  .hp-hero .hc3,
+  .hp-hero .hp-clouds::before {
+    translate: none !important;
+  }
+}

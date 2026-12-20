@@ -35,6 +35,100 @@
     }
   })
 
+  // Interactive Ceru logo eyes + boop, and pointer-following hero blobs
+
+  const emSvg = $('.hp-emblem .em-svg')
+  const navSvg = $('.nav-brand .nav-mark')
+  const eyeGroups = $$('.nav-eyes, .em-eyes')
+  if (eyeGroups.length && !reducedMotion()) {
+    let ex = 0
+    let ey = 0
+    let tx = 0
+    let ty = 0
+    let eyeRaf = 0
+    const applyEyes = () => {
+      eyeRaf = 0
+      ex += (tx - ex) * 0.22
+      ey += (ty - ey) * 0.22
+      eyeGroups.forEach((g) => {
+        g.style.setProperty('--ex', `${ex.toFixed(2)}px`)
+        g.style.setProperty('--ey', `${ey.toFixed(2)}px`)
+      })
+      if (Math.abs(tx - ex) > 0.04 || Math.abs(ty - ey) > 0.04) eyeRaf = requestAnimationFrame(applyEyes)
+    }
+    const wakeEyes = () => {
+      if (!eyeRaf) eyeRaf = requestAnimationFrame(applyEyes)
+    }
+    addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType === 'touch') return
+        const ref = emSvg || navSvg
+        if (!ref) return
+        const r = ref.getBoundingClientRect()
+        const dx = e.clientX - (r.left + r.width / 2)
+        const dy = e.clientY - (r.top + r.height / 2)
+        const dist = Math.hypot(dx, dy) || 1
+        const force = Math.min(1, dist / 420)
+        tx = (dx / dist) * 3.4 * force
+        ty = (dy / dist) * 2.6 * force
+        wakeEyes()
+      },
+      { passive: true }
+    )
+  }
+
+  const emblem = $('.hp-emblem')
+  if (emblem) {
+    emblem.addEventListener('click', () => {
+      emblem.classList.remove('is-boop')
+      void emblem.offsetWidth
+      emblem.classList.add('is-boop')
+    })
+    emblem.addEventListener('animationend', (e) => {
+      if (e.animationName === 'em-boop') emblem.classList.remove('is-boop')
+    })
+  }
+
+  const heroBlobStage = $('.hp-hero')
+  const pinkBlob = $('.hp-hero .hc1')
+  if (heroBlobStage && pinkBlob && !reducedMotion()) {
+    let bx = 0
+    let by = 0
+    let tbx = 0
+    let tby = 0
+    let blobRaf = 0
+    const stepBlob = () => {
+      blobRaf = 0
+      bx += (tbx - bx) * 0.085
+      by += (tby - by) * 0.085
+      heroBlobStage.style.setProperty('--bx', bx.toFixed(2))
+      heroBlobStage.style.setProperty('--by', by.toFixed(2))
+      if (Math.abs(tbx - bx) > 0.08 || Math.abs(tby - by) > 0.08) blobRaf = requestAnimationFrame(stepBlob)
+    }
+    const wakeBlob = () => {
+      if (!blobRaf) blobRaf = requestAnimationFrame(stepBlob)
+    }
+    heroBlobStage.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType === 'touch') return
+        const r = heroBlobStage.getBoundingClientRect()
+        const nx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2)
+        const ny = (e.clientY - (r.top + r.height / 2)) / (r.height / 2)
+        tbx = Math.max(-1, Math.min(1, nx)) * 105
+        tby = Math.max(-1, Math.min(1, ny)) * 58
+        wakeBlob()
+      },
+      { passive: true }
+    )
+    heroBlobStage.addEventListener('pointerleave', () => {
+      tbx = 0
+      tby = 0
+      wakeBlob()
+    })
+  }
+
   const DEN = [
     ['A1', 'Critic', 'Reviews every change before it merges and catches colors that drift.'],
     ['E1', 'Wave', 'Says hello, shows you around and handles quick questions.'],
