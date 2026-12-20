@@ -407,6 +407,258 @@
     el.appendChild(frag)
   })
 
+  // Dotted marks react to the pointer, Akai style
+
+  const byomField = $('[data-byom]')
+  if (byomField) {
+    const drawMarkShape = (ctx, key) => {
+      ctx.lineCap = 'round'
+      ctx.lineJoin = 'round'
+      if (key === 'claude') {
+        ctx.strokeStyle = '#fff'
+        ctx.lineWidth = 8
+        ctx.beginPath()
+        ctx.moveTo(50, 10)
+        ctx.lineTo(50, 90)
+        ctx.moveTo(10, 50)
+        ctx.lineTo(90, 50)
+        ctx.moveTo(22, 22)
+        ctx.lineTo(78, 78)
+        ctx.moveTo(78, 22)
+        ctx.lineTo(22, 78)
+        ctx.stroke()
+      } else if (key === 'codex') {
+        ctx.strokeStyle = '#fff'
+        ctx.lineWidth = 9
+        ctx.beginPath()
+        ctx.moveTo(20, 28)
+        ctx.lineTo(44, 50)
+        ctx.lineTo(20, 72)
+        ctx.moveTo(54, 74)
+        ctx.lineTo(82, 74)
+        ctx.stroke()
+      } else if (key === 'gemini') {
+        ctx.fillStyle = '#fff'
+        ctx.beginPath()
+        ctx.moveTo(50, 8)
+        ctx.bezierCurveTo(55, 34, 66, 45, 92, 50)
+        ctx.bezierCurveTo(66, 55, 55, 66, 50, 92)
+        ctx.bezierCurveTo(45, 66, 34, 55, 8, 50)
+        ctx.bezierCurveTo(34, 45, 45, 34, 50, 8)
+        ctx.closePath()
+        ctx.fill()
+      } else if (key === 'opencode') {
+        ctx.strokeStyle = '#fff'
+        ctx.lineWidth = 8
+        ctx.beginPath()
+        ctx.moveTo(34, 20)
+        ctx.lineTo(16, 20)
+        ctx.lineTo(16, 80)
+        ctx.lineTo(34, 80)
+        ctx.moveTo(66, 20)
+        ctx.lineTo(84, 20)
+        ctx.lineTo(84, 80)
+        ctx.lineTo(66, 80)
+        ctx.moveTo(40, 38)
+        ctx.lineTo(54, 50)
+        ctx.lineTo(40, 62)
+        ctx.moveTo(60, 38)
+        ctx.lineTo(46, 50)
+        ctx.lineTo(60, 62)
+        ctx.stroke()
+      } else if (key === 'local') {
+        ctx.strokeStyle = '#fff'
+        ctx.lineWidth = 6
+        ctx.beginPath()
+        ctx.rect(28, 28, 44, 44)
+        ctx.rect(42, 42, 16, 16)
+        for (const v of [38, 50, 62]) {
+          ctx.moveTo(v, 16)
+          ctx.lineTo(v, 28)
+          ctx.moveTo(v, 72)
+          ctx.lineTo(v, 84)
+          ctx.moveTo(16, v)
+          ctx.lineTo(28, v)
+          ctx.moveTo(72, v)
+          ctx.lineTo(84, v)
+        }
+        ctx.stroke()
+      } else if (key === 'own') {
+        ctx.save()
+        ctx.translate(18, 18)
+        ctx.strokeStyle = '#fff'
+        ctx.lineWidth = 6.5
+        ctx.beginPath()
+        ctx.moveTo(27.5, 19.5)
+        ctx.lineTo(18, 3)
+        ctx.lineTo(6.5, 31)
+        ctx.lineTo(25.5, 50.5)
+        ctx.moveTo(36.5, 19.5)
+        ctx.lineTo(46, 3)
+        ctx.lineTo(57.5, 31)
+        ctx.lineTo(38.5, 50.5)
+        ctx.stroke()
+        ctx.fillStyle = '#fff'
+        ctx.beginPath()
+        ctx.moveTo(28.4, 56.4)
+        ctx.lineTo(35.6, 56.4)
+        ctx.lineTo(32, 61)
+        ctx.closePath()
+        ctx.fill()
+        ctx.lineWidth = 4.5
+        ctx.beginPath()
+        ctx.moveTo(20, 30.5)
+        ctx.quadraticCurveTo(23.5, 33.5, 27, 30.5)
+        ctx.moveTo(37, 30.5)
+        ctx.quadraticCurveTo(40.5, 33.5, 44, 30.5)
+        ctx.stroke()
+        ctx.restore()
+      }
+    }
+
+    const parseHex = (hex) => {
+      const m = /^#?([0-9a-f]{6})$/i.exec(hex || '')
+      if (!m) return { r: 255, g: 55, b: 199 }
+      const n = parseInt(m[1], 16)
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 }
+    }
+
+    $$('.byom-mark', byomField).forEach((mark) => {
+      const canvas = $('canvas', mark)
+      if (!canvas) return
+      const ctx = canvas.getContext('2d')
+      const W = 300
+      const H = 300
+      canvas.width = W
+      canvas.height = H
+      const color = mark.dataset.color || '#ff37c7'
+      const accent = parseHex(color)
+      const tipDot = $('.byom-tip-dot', mark)
+      if (tipDot) tipDot.style.background = color
+
+      const off = document.createElement('canvas')
+      off.width = 120
+      off.height = 120
+      const octx = off.getContext('2d')
+      octx.scale(1.2, 1.2)
+      drawMarkShape(octx, mark.dataset.mark)
+      let data
+      try {
+        data = octx.getImageData(0, 0, 120, 120).data
+      } catch (err) {
+        return
+      }
+      const dots = []
+      const step = 3
+      for (let y = 1; y < 119; y += step) {
+        for (let x = 1; x < 119; x += step) {
+          const i = (Math.floor(y) * 120 + Math.floor(x)) * 4
+          if (data[i + 3] > 60) dots.push({ x: x / 120, y: y / 120 })
+        }
+      }
+
+      const baseR = 0.0105 * W
+      let tx = 0.5
+      let ty = 0.5
+      let active = false
+      let energy = 0
+      let raf = 0
+
+      const draw = () => {
+        ctx.clearRect(0, 0, W, H)
+        const reach = W * 0.34
+        for (const d of dots) {
+          let x = d.x * W
+          let y = d.y * H
+          let r = baseR
+          let cr = 196
+          let cg = 196
+          let cb = 206
+          let ca = 0.5
+          if (energy > 0.01) {
+            const dx = x - tx * W
+            const dy = y - ty * H
+            const dist = Math.hypot(dx, dy)
+            if (dist < reach) {
+              const f = 1 - dist / reach
+              const ff = f * f * (3 - 2 * f) * energy
+              r = baseR * (1 + ff * 1.3)
+              cr = Math.round(196 + (accent.r - 196) * ff)
+              cg = Math.round(196 + (accent.g - 196) * ff)
+              cb = Math.round(206 + (accent.b - 206) * ff)
+              ca = 0.5 + 0.5 * ff
+              x += (dx / (dist || 1)) * ff * W * 0.032
+              y += (dy / (dist || 1)) * ff * W * 0.032
+            }
+          }
+          ctx.beginPath()
+          ctx.arc(x, y, r, 0, Math.PI * 2)
+          ctx.fillStyle = `rgba(${cr},${cg},${cb},${ca.toFixed(3)})`
+          ctx.fill()
+        }
+      }
+
+      const tick = () => {
+        const target = active ? 1 : 0
+        energy += (target - energy) * 0.18
+        draw()
+        if (active || energy > 0.01) raf = requestAnimationFrame(tick)
+        else {
+          energy = 0
+          draw()
+          raf = 0
+        }
+      }
+
+      const wake = () => {
+        if (!raf) raf = requestAnimationFrame(tick)
+      }
+
+      mark.addEventListener('pointermove', (e) => {
+        if (reducedMotion()) return
+        const rect = canvas.getBoundingClientRect()
+        tx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
+        ty = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
+        active = true
+        wake()
+      })
+      mark.addEventListener('pointerleave', () => {
+        active = false
+        wake()
+      })
+      mark.addEventListener('pointercancel', () => {
+        active = false
+        wake()
+      })
+      draw()
+    })
+  }
+
+  // Dot-matrix illustrations light up near the pointer
+
+  $$('.dot-art').forEach((art) => {
+    const dots = $$('i', art)
+    if (!dots.length) return
+    let rects = null
+    const reset = () => {
+      dots.forEach((d) => d.classList.remove('is-lit'))
+      rects = null
+    }
+    art.addEventListener('pointerenter', () => {
+      rects = dots.map((d) => d.getBoundingClientRect())
+    })
+    art.addEventListener('pointermove', (e) => {
+      if (reducedMotion()) return
+      if (!rects) rects = dots.map((d) => d.getBoundingClientRect())
+      dots.forEach((d, i) => {
+        const r = rects[i]
+        const dist = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY)
+        d.classList.toggle('is-lit', dist < 48)
+      })
+    })
+    art.addEventListener('pointerleave', reset)
+  })
+
   // Ask the den: typed prompt demo
 
   const askDemo = $('[data-ask]')
