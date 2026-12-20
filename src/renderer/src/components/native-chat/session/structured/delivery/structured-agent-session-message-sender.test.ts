@@ -632,7 +632,7 @@ describe('a send whose fate is unknown never freezes the chat', () => {
     }).get(agentJournalSubmissionKey(stalled.clientMessageId))
     expect(stallNotice).toMatchObject({
       sending: true,
-      text: 'Upload stalled — check your connection and retry'
+      text: 'Upload stalled: check your connection and retry'
     })
     expect(stallNotice?.onRetry).toBeTypeOf('function')
     expect(stallNotice?.onDismiss).toBeTypeOf('function')

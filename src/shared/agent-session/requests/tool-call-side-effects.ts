@@ -82,6 +82,7 @@ const READ_PROGRAMS: Record<string, (args: readonly string[]) => boolean> = {
   cd: () => true,
   git: (args) => gitReads(args),
   gh: (args) => ghReads(args),
+  ceru: (args) => cerudenReads(args),
   ceruden: (args) => cerudenReads(args)
 }
 

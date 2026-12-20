@@ -35,13 +35,13 @@ const CASES: Case[] = [
   [
     COPILOT,
     'copilotNoLocalSignIn',
-    'No GitHub Copilot CLI sign-in found on this computer — run `copilot login` in a terminal.'
+    'No GitHub Copilot CLI sign-in found on this computer. Run `copilot login` in a terminal.'
   ],
   [
     'copilot/copilot-wsl-usage.ts',
     'copilotNoWslSignIn',
-    'No GitHub Copilot CLI sign-in found in WSL (Ubuntu-24.04) — run `copilot login` there.',
-    'No GitHub Copilot CLI sign-in found in ${where} — run \\`copilot login\\` there.'
+    'No GitHub Copilot CLI sign-in found in WSL (Ubuntu-24.04). Run `copilot login` there.',
+    'No GitHub Copilot CLI sign-in found in ${where}. Run \\`copilot login\\` there.'
   ],
   [COPILOT, 'copilotUnexpectedUsageResponse', 'Unexpected response from GitHub Copilot usage API.'],
   [

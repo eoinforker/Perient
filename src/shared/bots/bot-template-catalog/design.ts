@@ -36,7 +36,7 @@ export const BOT_TEMPLATES_DESIGN: readonly BotTemplate[] = [
     name: 'Agent tuning',
     line: 'Audits bot failures and proposes instruction, doc and eval fixes before code.',
     firstChat:
-      'Asks which bots and eval suites to watch, groups recent failures by root cause, and proposes the smallest reversible fix—starting with instructions and tool docs before touching platform code. It edits nothing until you agree.',
+      'Asks which bots and eval suites to watch, groups recent failures by root cause, and proposes the smallest reversible fix, starting with instructions and tool docs before touching platform code. It edits nothing until you agree.',
     mascot: 'Q1',
     watches: 'Recent bot runs, skills and checkpoint evals in the repos you pick',
     does: 'Groups failure patterns, drafts minimal prompt, skill or eval updates from cheapest to most invasive, and waits for your sign-off before changing files.',

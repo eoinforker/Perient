@@ -58,9 +58,9 @@ export const KNOWN_RATE_LIMIT_ERRORS_B: RateLimitKnownError[] = [
     fallback: 'Failed to load usage data'
   },
   {
-    test: 'PTY timeout — /usage panel did not render',
+    test: 'PTY timeout: /usage panel did not render',
     key: 'auto.lib.rateLimits.errors.ptyUsageTimeout',
-    fallback: 'PTY timeout — /usage panel did not render'
+    fallback: 'PTY timeout: /usage panel did not render'
   },
   {
     test: 'CLI exited before /usage rendered',
@@ -138,9 +138,9 @@ export const KNOWN_RATE_LIMIT_ERRORS_B: RateLimitKnownError[] = [
     fallback: 'Codex CLI not found'
   },
   {
-    test: 'Codex CLI found but could not run — Node.js may not be in your PATH',
+    test: 'Codex CLI found but could not run, Node.js may not be in your PATH',
     key: 'auto.lib.rateLimits.errors.codexCliCannotRun',
-    fallback: 'Codex CLI found but could not run — Node.js may not be in your PATH'
+    fallback: 'Codex CLI found but could not run, Node.js may not be in your PATH'
   },
   {
     test: 'RPC process exited unexpectedly',
@@ -180,9 +180,9 @@ export const KNOWN_RATE_LIMIT_ERRORS_B: RateLimitKnownError[] = [
     fallback: 'Codex reset idempotency key is required'
   },
   {
-    test: 'No subscription plan — API key billing',
+    test: 'No subscription plan: API key billing',
     key: 'auto.lib.rateLimits.errors.noSubscriptionApiKeyBilling',
-    fallback: 'No subscription plan — API key billing'
+    fallback: 'No subscription plan: API key billing'
   },
   {
     test: 'Claude usage refresh is waiting for the live Claude terminal to rotate its credentials.',

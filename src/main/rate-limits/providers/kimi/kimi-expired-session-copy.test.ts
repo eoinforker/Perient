@@ -64,19 +64,19 @@ describe('Kimi expired-session shared usage copy', () => {
     [
       'host',
       null,
-      'Kimi session expired — run kimi on the computer running Ceruden, then retry usage.'
+      'Kimi session expired: run kimi on the computer running Ceruden, then retry usage.'
     ],
     [
       'wsl',
       'Ubuntu-24.04',
-      'Kimi session expired — run kimi inside WSL (Ubuntu-24.04), then retry usage.'
+      'Kimi session expired: run kimi inside WSL (Ubuntu-24.04), then retry usage.'
     ],
     [
       'wsl',
       'Ubuntu (Work)',
-      'Kimi session expired — run kimi inside WSL (Ubuntu (Work)), then retry usage.'
+      'Kimi session expired: run kimi inside WSL (Ubuntu (Work)), then retry usage.'
     ],
-    ['wsl', null, 'Kimi session expired — run kimi in the default WSL distro, then retry usage.']
+    ['wsl', null, 'Kimi session expired: run kimi in the default WSL distro, then retry usage.']
   ] as const)(
     '%s %s: getProviderUsageErrorMessage and formatKimiSessionExpired keep the location',
     async (runtime, wslDistro, english) => {

@@ -313,7 +313,7 @@ describe('renderWorktreeSectionHeaderRow', () => {
 
     const header = container.querySelector('[data-repo-header-id]')
     expect(header?.getAttribute('role')).toBe('group')
-    expect(header?.getAttribute('aria-label')).toBe('empty-repo — Build box')
+    expect(header?.getAttribute('aria-label')).toBe('empty-repo · Build box')
     expect(header?.getAttribute('tabindex')).toBeNull()
   })
 })

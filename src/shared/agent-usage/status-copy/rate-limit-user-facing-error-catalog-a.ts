@@ -7,14 +7,14 @@ export const KNOWN_RATE_LIMIT_ERRORS_A: RateLimitKnownError[] = [
     fallback: 'Session cookie not configured'
   },
   {
-    test: 'No auth cookie found — paste the full Cookie header from opencode.ai DevTools',
+    test: 'No auth cookie found, paste the full Cookie header from opencode.ai DevTools',
     key: 'auto.lib.rateLimits.errors.opencodeNoAuthCookie',
-    fallback: 'No auth cookie found — paste the full Cookie header from opencode.ai DevTools'
+    fallback: 'No auth cookie found, paste the full Cookie header from opencode.ai DevTools'
   },
   {
-    test: 'No workspace ID found — set a Workspace ID override in settings',
+    test: 'No workspace ID found. Set a Workspace ID override in settings',
     key: 'auto.lib.rateLimits.errors.opencodeNoWorkspaceId',
-    fallback: 'No workspace ID found — set a Workspace ID override in settings'
+    fallback: 'No workspace ID found. Set a Workspace ID override in settings'
   },
   {
     test: /^No workspace ID found\b/i,
@@ -54,9 +54,9 @@ export const KNOWN_RATE_LIMIT_ERRORS_A: RateLimitKnownError[] = [
     fallback: 'MiniMax session expired. Replace the MiniMax cookie in Settings.'
   },
   {
-    test: 'MiniMax auth cookie not found — paste a Cookie header with _token',
+    test: 'MiniMax auth cookie not found, paste a Cookie header with _token',
     key: 'auto.lib.rateLimits.errors.minimaxAuthCookieMissing',
-    fallback: 'MiniMax auth cookie not found — paste a Cookie header with _token'
+    fallback: 'MiniMax auth cookie not found, paste a Cookie header with _token'
   },
   {
     test: 'MiniMax usage data for the configured model was not found',
@@ -95,20 +95,20 @@ export const KNOWN_RATE_LIMIT_ERRORS_A: RateLimitKnownError[] = [
     vars: (m) => ({ distro: m[1] ?? '' })
   },
   {
-    test: 'Kimi session expired — run kimi on the computer running Ceruden, then retry usage.',
+    test: 'Kimi session expired: run kimi on the computer running Ceruden, then retry usage.',
     key: 'auto.lib.rateLimits.errors.kimiSessionExpiredLocal',
-    fallback: 'Kimi session expired — run kimi on the computer running Ceruden, then retry usage.'
+    fallback: 'Kimi session expired: run kimi on the computer running Ceruden, then retry usage.'
   },
   {
     // The fetcher's sentinel for an unnamed distro; a distro literally named "default distro" shares this copy.
-    test: 'Kimi session expired — run kimi inside WSL (default distro), then retry usage.',
+    test: 'Kimi session expired: run kimi inside WSL (default distro), then retry usage.',
     key: 'auto.lib.rateLimits.errors.kimiSessionExpiredWslDefault',
-    fallback: 'Kimi session expired — run kimi in the default WSL distro, then retry usage.'
+    fallback: 'Kimi session expired: run kimi in the default WSL distro, then retry usage.'
   },
   {
-    test: /^Kimi session expired \u2014 run kimi inside WSL \((.+)\), then retry usage\.$/i,
+    test: /^Kimi session expired: run kimi inside WSL \((.+)\), then retry usage\.$/i,
     key: 'auto.lib.rateLimits.errors.kimiSessionExpiredWsl',
-    fallback: 'Kimi session expired — run kimi inside WSL ({{distro}}), then retry usage.',
+    fallback: 'Kimi session expired: run kimi inside WSL ({{distro}}), then retry usage.',
     vars: (m) => ({ distro: m[1] ?? '' })
   },
   {
@@ -124,9 +124,9 @@ export const KNOWN_RATE_LIMIT_ERRORS_A: RateLimitKnownError[] = [
     vars: (m) => ({ status: m[1] ?? '' })
   },
   {
-    test: 'Not signed in to Grok — run grok login',
+    test: 'Not signed in to Grok. Run grok login',
     key: 'auto.lib.rateLimits.errors.grokNotSignedIn',
-    fallback: 'Not signed in to Grok — run grok login'
+    fallback: 'Not signed in to Grok. Run grok login'
   },
   {
     test: 'Grok auth file is invalid',
@@ -139,10 +139,10 @@ export const KNOWN_RATE_LIMIT_ERRORS_A: RateLimitKnownError[] = [
     fallback: 'Unable to read Grok auth file'
   },
   {
-    test: 'Grok sign-in expired — run grok on the computer running Ceruden; sign in if prompted. No chat message is needed.',
+    test: 'Grok sign-in expired: run grok on the computer running Ceruden; sign in if prompted. No chat message is needed.',
     key: 'auto.lib.rateLimits.errors.grokSignInExpired',
     fallback:
-      'Grok sign-in expired — run grok on the computer running Ceruden; sign in if prompted. No chat message is needed.'
+      'Grok sign-in expired: run grok on the computer running Ceruden; sign in if prompted. No chat message is needed.'
   },
   {
     test: 'Grok billing response did not include config',

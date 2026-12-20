@@ -88,7 +88,7 @@ export async function fetchMiniMaxRateLimits(
   const cookie = normalizeMiniMaxCookieHeader(rawCookie)
   if (!extractMiniMaxCookieValue(cookie, '_token')) {
     return makeMiniMaxError(
-      'MiniMax auth cookie not found — paste a Cookie header with _token',
+      'MiniMax auth cookie not found, paste a Cookie header with _token',
       'missing-credentials'
     )
   }

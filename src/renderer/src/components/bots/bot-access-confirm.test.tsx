@@ -213,7 +213,7 @@ describe('bot access confirm dialog (Variant C) and shared inset list', () => {
     expect(dialog.textContent).toContain('Discord (Northstar HQ)')
     expect(dialog.textContent).toContain('Only you can approve its prompts')
     expect(dialog.textContent).toContain(
-      'Anyone with @Release Crew in Northstar HQ — including people added later — can ask Scout.'
+      'Anyone with @Release Crew in Northstar HQ, including people added later, can ask Scout.'
     )
     expect(dialog.textContent).not.toContain('Approvals still require you')
     expect(dialog.querySelector('svg.lucide-users')).not.toBeNull()

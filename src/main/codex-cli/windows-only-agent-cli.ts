@@ -22,7 +22,7 @@ export function codexSpawnEnoent(command: string): { message: string; missing: b
   return command === 'codex'
     ? { message: 'Codex CLI not found.', missing: true }
     : {
-        message: 'Codex CLI found but could not run — Node.js may not be in your PATH.',
+        message: 'Codex CLI found but could not run, Node.js may not be in your PATH.',
         missing: false
       }
 }

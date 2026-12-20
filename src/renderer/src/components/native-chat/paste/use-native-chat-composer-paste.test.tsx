@@ -677,5 +677,5 @@ it('says the chat is not ready when a paste brings text and an image, instead of
   })
 
   expect(saveClipboardImageAsTempFile).not.toHaveBeenCalled()
-  expect(composer.setNotice.mock.lastCall).toEqual(['Worktree not ready — try again in a moment.'])
+  expect(composer.setNotice.mock.lastCall).toEqual(['Worktree not ready: try again in a moment.'])
 })

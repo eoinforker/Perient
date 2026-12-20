@@ -70,17 +70,17 @@ it('places a known level as before', () => {
 
 it('does not claim the agent default while levels load or once the option is gone', () => {
   const loading = renderControl(unreported({ settable: false, disabledReason: 'models-loading' }))
-  expect(loading.shown).toBe('—')
+  expect(loading.shown).toBe('-')
   expect(loading.slider.getAttribute('aria-valuetext')).toBe('Not set')
   cleanup()
   const gone = renderControl(unreported(), true)
-  expect(gone.shown).toBe('—')
+  expect(gone.shown).toBe('-')
   expect(gone.slider.getAttribute('aria-valuetext')).toBe('No effort levels')
   expect(gone.slider.querySelectorAll('[data-effort-stop]')).toHaveLength(0)
   cleanup()
   // No levels at all: the disabled empty track, never a Default.
   const empty = renderControl(unreported({ kind: { type: 'select', choices: [] } }))
-  expect(empty.shown).toBe('—')
+  expect(empty.shown).toBe('-')
   expect(empty.slider.getAttribute('aria-valuetext')).toBe('No effort levels')
 })
 
@@ -94,7 +94,7 @@ it('still names an effort set by Arguments, without placing it on a level', () =
     }
   })
   const { slider, shown, thumbHidden } = renderControl(descriptor)
-  expect(shown).toBe('—')
+  expect(shown).toBe('-')
   expect(slider.getAttribute('aria-valuetext')).toBe('Set by Arguments')
   expect(thumbHidden).toBe(true)
 })

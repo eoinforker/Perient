@@ -9,16 +9,15 @@ export const KNOWN_RATE_LIMIT_ERRORS_C: RateLimitKnownError[] = [
     fallback: 'Codex usage is temporarily rate limited.'
   },
   {
-    test: 'No GitHub Copilot CLI sign-in found on this computer — run `copilot login` in a terminal.',
+    test: 'No GitHub Copilot CLI sign-in found on this computer. Run `copilot login` in a terminal.',
     key: 'auto.lib.rateLimits.errors.copilotNoLocalSignIn',
     fallback:
-      'No GitHub Copilot CLI sign-in found on this computer — run `copilot login` in a terminal.'
+      'No GitHub Copilot CLI sign-in found on this computer. Run `copilot login` in a terminal.'
   },
   {
-    test: /^No GitHub Copilot CLI sign-in found in WSL \((.+)\) \u2014 run `copilot login` there\.$/,
+    test: /^No GitHub Copilot CLI sign-in found in WSL \((.+)\)\. Run `copilot login` there\.$/,
     key: 'auto.lib.rateLimits.errors.copilotNoWslSignIn',
-    fallback:
-      'No GitHub Copilot CLI sign-in found in WSL ({{distro}}) — run `copilot login` there.',
+    fallback: 'No GitHub Copilot CLI sign-in found in WSL ({{distro}}). Run `copilot login` there.',
     vars: (m) => ({ distro: m[1] ?? '' })
   },
   {

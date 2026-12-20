@@ -347,18 +347,18 @@ it('judges a plugin tab against the count a built-in tab announces', () => {
 })
 
 it('judges collisions on the final announced names, status words included', () => {
-  // A failing "Jobs" tab is announced "Ops: Jobs — Error"; a healthy tab titled "Jobs — Error"
+  // A failing "Jobs" tab is announced "Ops: Jobs · Error"; a healthy tab titled "Jobs · Error"
   // is announced the same, so neither name may stand alone.
   const items = withDistinctPluginPanelNames(
     getPluginPanelActivityItems(
-      [panel('ops-a', 'Ops', 'main', 'Jobs'), panel('ops-b', 'Ops', 'main', 'Jobs — Error')],
+      [panel('ops-a', 'Ops', 'main', 'Jobs'), panel('ops-b', 'Ops', 'main', 'Jobs · Error')],
       { 'plugin:ops-a/main': true }
     )
   )
-  expect(spokenNames(items)).toEqual(['Ops: Jobs (ops-a)', 'Ops: Jobs — Error (ops-b)'])
+  expect(spokenNames(items)).toEqual(['Ops: Jobs (ops-a)', 'Ops: Jobs · Error (ops-b)'])
   const announced = items.map((item) =>
     item.statusIndicator === 'failure'
-      ? `${item.accessibleTitle} — Error`
+      ? `${item.accessibleTitle} · Error`
       : (item.accessibleTitle ?? item.title)
   )
   expect(new Set(announced).size).toBe(announced.length)
@@ -369,7 +369,7 @@ it('judges collisions on the final announced names, status words included', () =
 it('keeps a status-tagged tab distinct from a built-in tab with the same status word', () => {
   const checks: ActivityBarItem = { id: 'checks', icon: () => null, title: 'Checks', shortcut: '' }
   const [plugin] = getPluginPanelActivityItems([
-    panel('acme/checks', 'Checks', 'main', 'Checks — Error')
+    panel('acme/checks', 'Checks', 'main', 'Checks · Error')
   ])
   if (!plugin) {
     throw new Error('expected a plugin panel item')
@@ -378,7 +378,7 @@ it('keeps a status-tagged tab distinct from a built-in tab with the same status 
   const items = withDistinctPluginPanelNames([checks, plugin], (item) =>
     item.id === 'checks' ? 'failure' : item.statusIndicator
   )
-  expect(spokenNames(items)).toEqual(['Checks', 'Checks — Error (acme/checks)'])
+  expect(spokenNames(items)).toEqual(['Checks', 'Checks · Error (acme/checks)'])
 })
 
 it('names a plugin by its id when its display name is blank', () => {

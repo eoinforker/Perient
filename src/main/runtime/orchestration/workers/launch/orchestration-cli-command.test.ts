@@ -26,7 +26,7 @@ afterEach(() => {
 })
 
 describe('orchestration CLI command resolution', () => {
-  it('uses ceruden-ide on native Linux desktops and keeps ceruden on headless Linux, SSH, macOS, and native Windows', () => {
+  it('uses ceru on Linux desktops, headless Linux, SSH, macOS and native Windows', () => {
     expect(
       resolveTerminalOrchestrationCliCommand({
         connectionId: null,
@@ -35,7 +35,7 @@ describe('orchestration CLI command resolution', () => {
         hostPlatform: 'linux',
         skipLinuxRename: false
       })
-    ).toBe('ceruden-ide')
+    ).toBe('ceru')
 
     expect(
       resolveTerminalOrchestrationCliCommand({
@@ -45,7 +45,7 @@ describe('orchestration CLI command resolution', () => {
         hostPlatform: 'linux',
         skipLinuxRename: true
       })
-    ).toBe('ceruden')
+    ).toBe('ceru')
 
     expect(
       resolveTerminalOrchestrationCliCommand({
@@ -55,7 +55,7 @@ describe('orchestration CLI command resolution', () => {
         hostPlatform: 'linux',
         skipLinuxRename: false
       })
-    ).toBe('ceruden')
+    ).toBe('ceru')
 
     expect(
       resolveTerminalOrchestrationCliCommand({
@@ -75,7 +75,7 @@ describe('orchestration CLI command resolution', () => {
         worktreeId: 'repo::/Users/alice/repo',
         hostPlatform: 'darwin'
       })
-    ).toBe('ceruden')
+    ).toBe('ceru')
 
     expect(
       resolveTerminalOrchestrationCliCommand({

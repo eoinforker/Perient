@@ -191,7 +191,7 @@ describe('Ceruden desktop packaging & release hardening', () => {
     expect(workflow.jobs).toHaveProperty('build-linux')
     expect(workflow.jobs).toHaveProperty('publish-draft-release')
     expect(workflow.jobs['build-macos'].strategy.matrix.include).toEqual([
-      { arch: 'arm64', runner: 'macos-14' },
+      { arch: 'arm64', runner: 'macos-15' },
       { arch: 'x64', runner: 'macos-15-intel' }
     ])
     expect(workflow.jobs['build-windows']['runs-on']).toBe('windows-latest')

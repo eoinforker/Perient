@@ -136,7 +136,7 @@ function expiredSessionMessage(home: KimiHomeResolution): string {
     home.runtime === 'wsl'
       ? `inside WSL (${home.wslDistro ?? 'default distro'})`
       : 'on the computer running Ceruden'
-  return `Kimi session expired — run kimi ${where}, then retry usage.`
+  return `Kimi session expired: run kimi ${where}, then retry usage.`
 }
 
 function result(
