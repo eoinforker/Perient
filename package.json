@@ -5,6 +5,7 @@
   "homepage": "https://github.com/eoinforker/ceruden",
   "author": "eoinforker",
   "bin": {
+    "ceru": "./out/cli/index.js",
     "ceruden": "./out/cli/index.js",
     "orca": "./out/cli/index.js",
     "orca-dev": "./config/scripts/development/launch/orca-dev.mjs",

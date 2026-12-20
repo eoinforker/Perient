@@ -7,8 +7,10 @@ export const STACKED_REVIEW_FAILURE_COPY = {
   stack_same_parent: 'Choose a different parent branch before creating a stacked pull request.',
   stack_parent_without_review:
     'The parent branch {{base}} does not have an open pull request. Create that pull request first.',
-  stack_parent_ambiguous: 'Ceruden found multiple open pull requests for the parent branch {{base}}.',
-  stack_head_ambiguous: 'Ceruden found multiple open pull requests for the current branch {{head}}.',
+  stack_parent_ambiguous:
+    'Ceruden found multiple open pull requests for the parent branch {{base}}.',
+  stack_head_ambiguous:
+    'Ceruden found multiple open pull requests for the current branch {{head}}.',
   stack_parent_multiple_stacks: 'The selected parent pull request belongs to multiple stacks.',
   stack_parent_closed: 'The selected parent belongs to a closed stack.',
   stack_parent_not_top:

@@ -108,5 +108,8 @@ export async function verifyWslOrcadIdentity(
     ? verifyOrcadPairingIdentity(pairedRuntimeConnectionFromOffer(offer), {
         runtimeId: readiness.runtimeId || null
       })
-    : { verdict: 'foreign', detail: 'The Ceruden server in WSL published an invalid pairing offer.' }
+    : {
+        verdict: 'foreign',
+        detail: 'The Ceruden server in WSL published an invalid pairing offer.'
+      }
 }

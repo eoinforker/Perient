@@ -22,7 +22,9 @@ class WorktreeRemovalLifetime {
     this.drain = drain
     this.ready = load().then(() => {
       if (this.closing) {
-        throw new Error('Ceruden stopped while preparing workspace deletion. Restart Ceruden and retry.')
+        throw new Error(
+          'Ceruden stopped while preparing workspace deletion. Restart Ceruden and retry.'
+        )
       }
     })
     return this.ready

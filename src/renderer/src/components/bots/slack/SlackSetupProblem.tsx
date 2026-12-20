@@ -120,7 +120,9 @@ function problemWords(
       }
     case 'offline':
       return {
-        headline: t('bots.slack.problem.offline', 'Ceruden can’t reach {{host}}.', { host: hostName }),
+        headline: t('bots.slack.problem.offline', 'Ceruden can’t reach {{host}}.', {
+          host: hostName
+        }),
         next: t(
           'bots.slack.problem.offlineNext',
           'Check that Ceruden is running on {{host}}, then reconnect. Ceruden will check Slack again once {{host}} is back.',
@@ -196,9 +198,13 @@ export function SlackSetupProblemStep({
                 (reachable) => {
                   if (!reachable) {
                     toast.error(
-                      t('bots.slack.problem.reconnectFailed', 'Ceruden still can’t reach {{host}}.', {
-                        host
-                      })
+                      t(
+                        'bots.slack.problem.reconnectFailed',
+                        'Ceruden still can’t reach {{host}}.',
+                        {
+                          host
+                        }
+                      )
                     )
                   }
                   if (mountedRef.current) {

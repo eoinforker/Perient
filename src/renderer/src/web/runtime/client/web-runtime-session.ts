@@ -215,7 +215,8 @@ registerActiveWebEnvironmentReader((mode) =>
   mode === 'loaded' ? webRuntimeState.activeEnvironment : requireActiveEnvironmentOrNull()
 )
 
-const PAIRING_CHANGED_MESSAGE = 'The paired Ceruden server changed while the request was in progress.'
+const PAIRING_CHANGED_MESSAGE =
+  'The paired Ceruden server changed while the request was in progress.'
 
 export function assertActiveEnvironment(environmentId: string): void {
   if (requireActiveEnvironment().id !== environmentId) {

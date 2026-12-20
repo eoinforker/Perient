@@ -197,7 +197,9 @@ function Harness({
         id="servers"
         forceVisible
         title="Remote Ceruden servers"
-        description={web ? 'Connect to a saved Ceruden server.' : 'Work on another machine from here.'}
+        description={
+          web ? 'Connect to a saved Ceruden server.' : 'Work on another machine from here.'
+        }
         fullWidthDescriptionOnNarrow
       >
         <RuntimeEnvironmentsPane

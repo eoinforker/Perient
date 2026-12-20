@@ -110,9 +110,13 @@ export function McpServerAgentsGroup({
     const ok = await askFileConsent(
       () =>
         confirm({
-          title: t('settings.mcpServers.fileAgent.title', 'Let Ceruden edit {{agent}}’s MCP file?', {
-            agent: label
-          }),
+          title: t(
+            'settings.mcpServers.fileAgent.title',
+            'Let Ceruden edit {{agent}}’s MCP file?',
+            {
+              agent: label
+            }
+          ),
           description: t(
             'settings.mcpServers.fileAgent.line',
             'Ceruden manages its servers in {{agent}}’s settings ({{file}}) and leaves your entries intact.',

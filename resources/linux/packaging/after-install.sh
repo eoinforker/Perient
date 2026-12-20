@@ -1,9 +1,10 @@
 #!/bin/bash
-# deb/rpm must register perient and orca-ide for headless hosts where the in-app installer cannot run.
+# deb/rpm must register ceru, perient and orca-ide for headless hosts where the in-app installer cannot run.
 # The shim resolves the app relative to itself, so a symlink works; discover the install directory
 # because electron-builder sanitizes productName.
 set -e
 
+link_ceru="/usr/bin/ceru"
 link_ceruden="/usr/bin/ceruden"
 link_cerufox="/usr/bin/cerufox"
 link_perient="/usr/bin/perient"
@@ -60,7 +61,7 @@ for dir in /opt/Ceruden /opt/ceruden /opt/Cerufox /opt/cerufox /opt/Perient /opt
       [ -d "$dir/resources/bin" ] && [ ! -L "$dir/resources/bin" ] &&
       [ -f "$shim" ] && [ ! -L "$shim" ] && [ -x "$shim" ]; then
       # Only manage our own symlinks; never clobber unrelated /usr/bin binaries.
-      for link in "$link_ceruden" "$link_cerufox" "$link_perient" "$link_orca"; do
+      for link in "$link_ceru" "$link_ceruden" "$link_cerufox" "$link_perient" "$link_orca"; do
         if { [ ! -e "$link" ] && [ ! -L "$link" ]; } || is_owned_link "$link"; then
           ln -sfn -- "$shim" "$link"
         fi

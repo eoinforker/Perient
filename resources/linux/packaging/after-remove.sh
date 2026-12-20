@@ -8,7 +8,7 @@ case "${1-}" in
   *) exit 0 ;;
 esac
 
-for link in /usr/bin/ceruden /usr/bin/cerufox /usr/bin/perient /usr/bin/orca-ide; do
+for link in /usr/bin/ceru /usr/bin/ceruden /usr/bin/cerufox /usr/bin/perient /usr/bin/orca-ide; do
   if [ -L "$link" ]; then
     target="$(readlink "$link" || true)"
     case "$target" in

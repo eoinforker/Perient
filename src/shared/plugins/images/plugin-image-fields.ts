@@ -155,7 +155,9 @@ const catalogImageSchema = lazyZodSchema(() =>
       sha256: z
         .string()
         .regex(/^[0-9a-f]{64}$/, 'must be a lowercase SHA-256 hex digest')
-        .meta(pluginFieldDoc("SHA-256 of the file's bytes; Ceruden refuses bytes that differ.", NEXT)),
+        .meta(
+          pluginFieldDoc("SHA-256 of the file's bytes; Ceruden refuses bytes that differ.", NEXT)
+        ),
       width: z
         .number()
         .int()

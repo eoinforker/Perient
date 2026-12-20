@@ -49,7 +49,7 @@ export async function prepareOrcadCliLauncher(): Promise<void> {
   )
   await mkdir(binDir, { recursive: true })
   // Older clients type the Linux desktop `orca-ide claude-teams` into server terminals.
-  const names = process.platform === 'linux' ? ['orca', 'orca-ide'] : ['orca']
+  const names = process.platform === 'linux' ? ['ceru', 'orca', 'orca-ide'] : ['ceru', 'orca']
   for (const name of names) {
     const path = join(binDir, name)
     const current = await readFile(path, 'utf8').catch(() => null)
@@ -110,8 +110,15 @@ async function prepareWindowsLauncher(
   if ((await readFile(configPath, 'utf8').catch(() => null)) !== config) {
     writeFileAtomically(configPath, config)
   }
+  // `ceru` is the public command name; forward it to the native launcher.
+  const ceruPath = join(binDir, 'ceru.cmd')
+  if ((await readFile(ceruPath, 'utf8').catch(() => null)) !== CERU_CMD_SHIM) {
+    writeFileAtomically(ceruPath, CERU_CMD_SHIM)
+  }
   return path
 }
+
+const CERU_CMD_SHIM = '@echo off\r\n"%~dp0orca.exe" %*\r\nexit /b %ERRORLEVEL%\r\n'
 
 async function removeRetiredLaunchers(binDir: string): Promise<void> {
   const names = await readdir(binDir).catch(() => [])

@@ -933,6 +933,10 @@ module.exports = {
         to: 'bin/orca.cmd'
       },
       {
+        from: 'resources/win32/bin/orca.cmd',
+        to: 'bin/ceru.cmd'
+      },
+      {
         from: 'native/windows-cli-launcher/.build/orca.exe',
         to: 'bin/orca.exe'
       },
@@ -1020,6 +1024,10 @@ module.exports = {
       {
         from: 'resources/darwin/bin/orca',
         to: 'bin/orca'
+      },
+      {
+        from: 'resources/darwin/bin/orca',
+        to: 'bin/ceru'
       },
       {
         from: 'resources/darwin/bin/orca',
@@ -1216,7 +1224,7 @@ function chmodUnixCliLaunchers(resourcesDir, electronPlatformName) {
   if (electronPlatformName === 'win32') {
     return
   }
-  for (const launcherName of ['orca', 'orca-ide', 'ceruden', 'perient']) {
+  for (const launcherName of ['ceru', 'orca', 'orca-ide', 'ceruden', 'perient']) {
     const launcherPath = join(resourcesDir, 'bin', launcherName)
     if (!existsSync(launcherPath)) {
       continue

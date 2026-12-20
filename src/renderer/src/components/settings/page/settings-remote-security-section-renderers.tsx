@@ -22,7 +22,10 @@ export function renderServersSettingsSection(
         title={t('auto.components.settings.Settings.022effa46f', 'Remote Ceruden servers')}
         description={
           model.isWebClient
-            ? t('auto.components.settings.Settings.7686cb5c36', 'Connect to a saved Ceruden server.')
+            ? t(
+                'auto.components.settings.Settings.7686cb5c36',
+                'Connect to a saved Ceruden server.'
+              )
             : t(
                 'auto.components.settings.Settings.remoteServersDescription',
                 'Work on another machine from here.'

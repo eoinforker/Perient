@@ -118,7 +118,8 @@ describe('WindowOwnershipService state-change notifications (persistence#10)', (
     const titles = new WindowTitleStatusCoordinator({
       ownerOf: (ws) => h.service.ownerOf(ws),
       listFullWindowKeys: () => [...h.liveWindows],
-      getBaseTitle: (windowKey) => (windowKey === MAIN_WINDOW_KEY ? 'Orca' : `${windowKey} — Ceruden`),
+      getBaseTitle: (windowKey) =>
+        windowKey === MAIN_WINDOW_KEY ? 'Orca' : `${windowKey} — Ceruden`,
       setWindowTitle: (windowKey, title) => {
         appliedTitles.set(windowKey, title)
       }

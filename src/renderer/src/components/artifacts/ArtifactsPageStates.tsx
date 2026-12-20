@@ -42,7 +42,10 @@ export function ArtifactsPageAuthState({
       <div className="space-y-1">
         <h2 className="text-sm font-semibold">
           {needsReconnect
-            ? t('auto.components.artifacts.ArtifactsPage.reconnectHeading', 'Sign in to Ceruden again')
+            ? t(
+                'auto.components.artifacts.ArtifactsPage.reconnectHeading',
+                'Sign in to Ceruden again'
+              )
             : t(
                 'auto.components.artifacts.ArtifactsPage.shareSignInHeading',
                 'Sign in to share artifacts'

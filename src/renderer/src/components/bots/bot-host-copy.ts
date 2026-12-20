@@ -63,7 +63,9 @@ export function hostSetupErrorMessage(
       return botHostNeedsBotMessage(hostName ?? '')
     case CONNECT_UPDATE_HOST:
       return hostName
-        ? translate('bots.toolApp.updateHostShort', 'Update Ceruden on {{host}}', { host: hostName })
+        ? translate('bots.toolApp.updateHostShort', 'Update Ceruden on {{host}}', {
+            host: hostName
+          })
         : translate('bots.toolApp.updateServerShort', 'Update Ceruden on the server')
     default:
       return null

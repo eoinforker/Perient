@@ -52,7 +52,9 @@ describe('device registry saves over an externally edited file', () => {
     registry.setOnPairedDevicesChanged(notify)
     new DeviceRegistry(dir).addDevice('Remote Ceruden', 'runtime')
 
-    expect(registry.listDevices({ fresh: true }).map(({ name }) => name)).toEqual(['Remote Ceruden'])
+    expect(registry.listDevices({ fresh: true }).map(({ name }) => name)).toEqual([
+      'Remote Ceruden'
+    ])
     expect(notify).toHaveBeenCalled()
   })
 

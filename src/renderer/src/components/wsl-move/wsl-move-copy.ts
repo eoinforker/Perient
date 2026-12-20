@@ -40,7 +40,10 @@ export function wslMoveRefusalMessage(
   switch (refusal.code) {
     case 'wsl_move_unavailable':
       if (refusal.detail === 'preview-failed') {
-        return t('wslMove.refusal.previewFailed', 'Ceruden could not check these projects. Try again.')
+        return t(
+          'wslMove.refusal.previewFailed',
+          'Ceruden could not check these projects. Try again.'
+        )
       }
       if (refusal.detail === WSL_MOVE_MAPPED_DRIVE_UNVERIFIABLE_DETAIL) {
         return t(

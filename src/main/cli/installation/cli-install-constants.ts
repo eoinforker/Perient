@@ -1,4 +1,6 @@
-export const DEFAULT_MAC_COMMAND_PATH = '/usr/local/bin/orca'
+export const DEFAULT_MAC_COMMAND_PATH = '/usr/local/bin/ceru'
+// The command Ceruden registers on PATH; `orca` remains as a bundled alias for existing scripts.
+export const INSTALLED_COMMAND_NAME = 'ceru'
 export const DEV_COMMAND_NAME = 'orca-dev'
 export const LEGACY_LINUX_COMMAND_NAME = 'orca'
 export const DEV_LAUNCHER_DIR = ['cli', 'bin'] as const

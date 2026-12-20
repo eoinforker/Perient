@@ -182,7 +182,8 @@ function ensureShimForScript(userDataPath: string, script: string): string | nul
   const aliasPath = join(shimDir, LINUX_CLI_COMMAND_NAME)
   const shims: [string, string][] = [
     [join(shimDir, 'orca'), script],
-    [aliasPath, ALIAS_SCRIPT]
+    [aliasPath, ALIAS_SCRIPT],
+    [join(shimDir, 'ceru'), ALIAS_SCRIPT]
   ]
   try {
     for (const [shimPath, content] of shims) {
