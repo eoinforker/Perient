@@ -26,36 +26,42 @@
     <script>!function(){try{var t=localStorage.getItem('ceruden-site-theme');var r=t==='daylight'||t==='obsidian'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'obsidian':'daylight');document.documentElement.dataset.theme=r;}catch(e){}}();</script>
     <link rel="stylesheet" href="./site.css" />
     <link rel="stylesheet" href="./home.css" />
+    <link rel="stylesheet" href="./ghost.css" />
     <script src="./site.js" defer></script>
+    <script src="./ghost-hero.js" defer></script>
     <script src="./home.js" defer></script>
     <script src="./idle-den.js" defer></script>
   </head>
   <body class="home">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="hp-announce">
-      <a href="./plugins.html">1,303 plugins, one click each <span aria-hidden="true">→</span></a>
-    </div>
-
-    <header class="nav">
-      <div class="nav-inner hp-nav-inner">
-        <a class="nav-brand" href="./" aria-label="Ceruden home">
-          <svg class="nav-mark" width="28" height="28" viewBox="-2 -2 68 68" aria-hidden="true"><path d="M27.5 19.5L18 3L6.5 31L25.5 50.5M36.5 19.5L46 3L57.5 31L38.5 50.5" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="nav-nose" d="M28.4 56.4H35.6L32 61Z" stroke-width="2.2" stroke-linejoin="round"/><path class="nav-eyes" d="M20 30.5q3.5 3 7 0M37 30.5q3.5 3 7 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
-          <span class="nav-word">ceruden</span>
+    <header class="nav g-nav">
+      <div class="g-announce" id="g-announce">
+        <a href="./plugins.html">
+          <span class="g-announce-long">Ceruden 1.0 is live: 1,303 plugins, one click each</span>
+          <span class="g-announce-short">1,303 plugins, one click each</span>
+          <span class="g-announce-arrow" aria-hidden="true">→</span>
         </a>
-
-        <nav class="nav-links" aria-label="Primary">
+        <button type="button" class="g-announce-close" id="g-announce-close" aria-label="Dismiss announcement">×</button>
+      </div>
+      <div class="g-nav-inner">
+        <nav class="g-nav-links" aria-label="Primary">
           <a href="./#features">Features</a>
           <a href="./#den">The den</a>
           <a href="./plugins.html">Plugins</a>
           <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
         </nav>
-
-        <div class="nav-actions">
-          <a class="nav-icon-btn" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener" aria-label="Ceruden on GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
-          <a class="nav-pill nav-cta" href="./#get">Download</a>
-          <button type="button" class="nav-icon-btn nav-menu-btn" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        <a class="g-brand" href="./" aria-label="Ceruden home">
+          <svg class="nav-mark" width="24" height="24" viewBox="-2 -2 68 68" aria-hidden="true"><path d="M27.5 19.5L18 3L6.5 31L25.5 50.5M36.5 19.5L46 3L57.5 31L38.5 50.5" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="nav-nose" d="M28.4 56.4H35.6L32 61Z" stroke-width="2.2" stroke-linejoin="round"/><path class="nav-eyes" d="M20 30.5q3.5 3 7 0M37 30.5q3.5 3 7 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+          <span class="g-brand-word">ceruden</span>
+        </a>
+        <div class="g-nav-actions">
+          <a class="g-nav-download" href="./#get">Download</a>
+          <a class="g-nav-icon g-nav-gh" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener" aria-label="Ceruden on GitHub">
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+          <button type="button" class="g-nav-icon nav-menu-btn" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
           </button>
         </div>
       </div>
@@ -66,62 +72,67 @@
         <a href="./plugins.html">Plugins</a>
         <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
         <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
-        <a class="hp-btn hp-btn-dark" href="./#get">Download Ceruden</a>
+        <a href="./#get">Download for macOS</a>
       </div>
     </header>
 
     <main id="main">
-      <section class="hp-hero" aria-labelledby="hero-title">
-        <div class="hp-wrap hp-hero-inner">
-          <div class="hp-hero-top">
-            <div class="hp-hero-copy">
-              <a class="hp-pill" href="./plugins.html">
-                <span class="hp-pill-tag">New</span>
-                <span>Browse 1,303 plugins, one click to install</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <h1 id="hero-title" class="hp-h1">Design on your real app.<span>Your den of agents builds it.</span></h1>
-              <p class="hp-hero-sub">Point at anything in your running app and say what should change. Your agents make it real, side by side, on your machine.</p>
-              <div class="hp-hero-ctas">
-                <a class="hp-btn hp-btn-dark" href="./#get">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.38-3.69zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.75-.96 2.79 1.02.08 2.05-.52 2.68-1.27z"/></svg>
-                  Download for macOS
-                </a>
-                <a class="hp-btn hp-btn-light" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">View on GitHub</a>
-              </div>
-              <p class="hp-hero-mono">No account · MIT · Local first</p>
-            </div>
-            <div class="hp-foxbox">
-              <button type="button" class="hp-foxdots" id="fox-btn" aria-label="Boop Ceru the fox">
-                <canvas id="fox-canvas" width="840" height="840" aria-hidden="true"></canvas>
-                <span class="fox-hint" aria-hidden="true">boop</span>
-              </button>
-            </div>
+      <section class="g-hero" aria-labelledby="hero-title">
+        <div class="g-sky" aria-hidden="true">
+          <span class="g-clouds"></span>
+          <span class="g-glow"></span>
+          <span class="g-giant">CERUDEN</span>
+          <span class="g-vignette"></span>
+        </div>
+
+        <div class="g-hero-copy">
+          <h1 id="hero-title" class="g-h1">
+            <span>Design on your <em>real</em> app.</span>
+            <span class="g-h1-soft">Your den of agents builds it.</span>
+          </h1>
+          <p class="g-sub">Point at anything in your running app and say what should change. Your agents make it real, side by side, on your machine.</p>
+        </div>
+
+        <div class="g-notes" aria-hidden="true">
+          <span class="g-notes-time">9:41 AM</span>
+          <div class="g-note">
+            <span class="g-note-ico"><svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor"><path d="M3 2l12.2 5.3-5.2 1.5-1.9 5.1z"/></svg></span>
+            <span class="g-note-text">Click any element in your app.</span>
           </div>
+          <div class="g-note">
+            <span class="g-note-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>
+            <span class="g-note-text">Nudge spacing to 12px.</span>
+          </div>
+          <div class="g-note">
+            <span class="g-note-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+            <span class="g-note-text">Contrast checked in Hazel.</span>
+          </div>
+        </div>
 
-          <div class="hp-hero-shot" id="product">
-          <div class="theatre" id="hero-theatre" data-theatre="hero" data-auto data-duration="7200">
-                        <div class="theatre-frame">
-                          <div class="theatre-bar">
-                            <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                            <div class="theatre-tabs" role="group" aria-label="Ceruden demo chapters">
-                              
-                              <button type="button" class="theatre-tab is-active" data-scene="studio" aria-pressed="true"><span class="tt-num">01</span><span class="tt-label">Studio</span><span class="tt-progress" aria-hidden="true"></span></button>
-                              <button type="button" class="theatre-tab" data-scene="canvas" aria-pressed="false"><span class="tt-num">02</span><span class="tt-label">Canvas</span><span class="tt-progress" aria-hidden="true"></span></button>
-                              <button type="button" class="theatre-tab" data-scene="review" aria-pressed="false"><span class="tt-num">03</span><span class="tt-label">Review</span><span class="tt-progress" aria-hidden="true"></span></button>
-                              <button type="button" class="theatre-tab" data-scene="agents" aria-pressed="false"><span class="tt-num">04</span><span class="tt-label">Agents</span><span class="tt-progress" aria-hidden="true"></span></button>
-                            </div>
-                            <span class="theatre-tail">
-                              <span class="theatre-live" aria-hidden="true"><i></i>live</span>
-                              <button type="button" class="theatre-toggle" data-theatre-toggle aria-label="Pause demo" aria-pressed="false">
-                                <svg class="tt-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg>
-                                <svg class="tt-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19.5 12z"/></svg>
-                              </button>
-                            </span>
-                          </div>
+        <div class="g-stage" id="product">
+          <span class="g-corner g-corner-1" aria-hidden="true"></span>
+          <span class="g-corner g-corner-2" aria-hidden="true"></span>
+          <span class="g-corner g-corner-3" aria-hidden="true"></span>
+          <span class="g-corner g-corner-4" aria-hidden="true"></span>
+          <img class="g-pet gm-1" data-depth="0.8" src="./assets/mascots/A1.webp" alt="" draggable="false" />
+          <img class="g-pet gm-2" data-depth="0.6" src="./assets/mascots/F1.webp" alt="" draggable="false" />
+          <img class="g-pet gm-3" data-depth="0.5" src="./assets/mascots/N1.webp" alt="" draggable="false" />
+          <img class="g-pet gm-4" data-depth="0.4" src="./assets/mascots/R3.webp" alt="" draggable="false" />
 
-                          <div class="theatre-viewport">
-                            <div class="theatre-scenes">
+          <div class="theatre g-theatre" id="hero-theatre" data-theatre="hero" data-tabs="#g-chips" data-auto data-duration="7200">
+            <div class="theatre-frame">
+              <div class="theatre-bar">
+                <span class="g-win-id"><i aria-hidden="true"></i><span class="theatre-addr" data-addr>ceruden / studio</span></span>
+                <span class="theatre-tail">
+                  <span class="theatre-live" aria-hidden="true"><i></i>live</span>
+                  <button type="button" class="theatre-toggle" data-theatre-toggle aria-label="Pause demo" aria-pressed="false">
+                    <svg class="tt-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg>
+                    <svg class="tt-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19.5 12z"/></svg>
+                  </button>
+                </span>
+              </div>
+              <div class="theatre-viewport">
+                <div class="theatre-scenes">
                                                             <div class="scene is-active" data-scene="studio" data-addr="ceruden / studio" data-caption="Click any element in your live app and tune it by hand.">
                                 <div class="scene-cam">
                                   <img class="scene-img" src="./assets/screens/studio-daylight.webp" data-light="./assets/screens/studio-daylight.webp" data-dark="./assets/screens/studio-obsidian.webp" width="1440" height="873" alt="Ceruden Studio inspecting a checkout form, with spacing and color controls beside the live app" loading="lazy" draggable="false" />
@@ -164,36 +175,33 @@
                                 </div>
                               </div>
                             </div>
-                            <span class="theatre-glare" aria-hidden="true"></span>
-                          </div>
-
-                          <div class="theatre-foot">
-                            <span class="theatre-count" data-count>01 / 04</span>
-                            <p class="theatre-caption" data-caption>Click any element in your live app and tune it by hand.</p>
-                            <span class="theatre-addr" data-addr>ceruden / studio</span>
-                          </div>
-                        </div>
-                      </div>
-            <div class="hp-phone" aria-hidden="true">
-              <div class="hp-phone-screen">
-                <div class="ph-status"><b>9:41</b><i></i><span>5G ▮</span></div>
-                <div class="ph-head"><span class="ph-back">‹</span><div><b>Checkout Flow</b><span>Ceruden · MacBook</span></div></div>
-                <div class="ph-msg">Rounded the checkout button to a full pill, added the lock icon, and verified contrast in Hazel.</div>
-                <div class="ph-file"><span class="ph-dot"></span><b>CheckoutCard.tsx</b><em>+14 −6</em></div>
-                <div class="ph-card">
-                  <span class="ph-kicker">SHIPPING ADDRESS</span>
-                  <b>Checkout</b>
-                  <div class="ph-row"><span>Berlin</span><span>10115</span></div>
-                  <div class="ph-row"><span>Express</span><span>$12.00</span></div>
-                  <div class="ph-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Continue to payment</div>
-                </div>
-                <div class="ph-checks"><span>✓ 1440</span><span>✓ 820</span><span>✓ 390</span><span>✓ AAA</span></div>
-                <div class="ph-bottom"><span class="ph-publish">Publish</span><span class="ph-reply">Reply to Ceruden…<i>↑</i></span></div>
+                <span class="theatre-glare" aria-hidden="true"></span>
+              </div>
+              <div class="theatre-foot">
+                <span class="theatre-count" data-count>01 / 04</span>
+                <p class="theatre-caption" data-caption>Click any element in your live app and tune it by hand.</p>
               </div>
             </div>
-            <img class="hp-sit" src="assets/mascots/A1.webp" alt="" width="70" height="70" draggable="false" />
           </div>
         </div>
+
+        <div class="g-bottom">
+          <div class="theatre-tabs g-chips" id="g-chips" role="group" aria-label="Ceruden demo chapters">
+            <button type="button" class="theatre-tab is-active" data-scene="studio" aria-pressed="true"><span class="tt-num">01</span><span class="tt-label">Studio</span><span class="tt-progress" aria-hidden="true"></span></button>
+            <button type="button" class="theatre-tab" data-scene="canvas" aria-pressed="false"><span class="tt-num">02</span><span class="tt-label">Canvas</span><span class="tt-progress" aria-hidden="true"></span></button>
+            <button type="button" class="theatre-tab" data-scene="review" aria-pressed="false"><span class="tt-num">03</span><span class="tt-label">Review</span><span class="tt-progress" aria-hidden="true"></span></button>
+            <button type="button" class="theatre-tab" data-scene="agents" aria-pressed="false"><span class="tt-num">04</span><span class="tt-label">Agents</span><span class="tt-progress" aria-hidden="true"></span></button>
+          </div>
+          <div class="g-ctas">
+            <a class="g-btn g-btn-ghost" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="g-btn g-btn-blue" href="./#get">
+              <span class="g-btn-square" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.38-3.69zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.75-.96 2.79 1.02.08 2.05-.52 2.68-1.27z"/></svg></span>
+              <span>Download for macOS</span>
+            </a>
+          </div>
+        </div>
+
+        <span class="g-grain" aria-hidden="true"></span>
       </section>
 
       <section class="hp-section hp-flow-section" aria-labelledby="flow-title">
@@ -316,7 +324,7 @@
               <div class="tool-copy">
                 <span class="tool-num">01</span>
                 <h3>Studio</h3>
-                <p>Click any element in your live app. Nudge spacing, swap colors, check every screen size, then hand it to an agent.</p>
+                <p>Click any element in your app. Nudge spacing, swap colors, check every screen size, then hand it to an agent.</p>
               </div>
               <div class="tool-shot"><img src="./assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio inspecting a checkout form beside the live app" loading="lazy" draggable="false" /></div>
             </article>

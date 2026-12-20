@@ -159,7 +159,7 @@
       if (!el) return
       this.el = el
       this.scenesEl = $('.theatre-scenes', el)
-      this.tabsEl = $('.theatre-tabs', el)
+      this.tabsEl = el.dataset.tabs ? $(el.dataset.tabs) : $('.theatre-tabs', el)
       this.captionEl = $('.theatre-caption', el)
       this.addrEl = $('.theatre-addr', el)
       this.countEl = $('.theatre-count', el)
@@ -248,6 +248,15 @@
         this.countEl.textContent = `${pad(this.active + 1)} / ${pad(this.scenes.length)}`
       }
       if (this.onChange) this.onChange(scene, this.active)
+      document.dispatchEvent(
+        new CustomEvent('ceruden:scene', {
+          detail: {
+            scene: scene.dataset.scene || '',
+            index: this.active,
+            caption: scene.dataset.caption || ''
+          }
+        })
+      )
       this.el.classList.toggle('is-paused', this.paused)
       if (this.toggleEl) {
         this.toggleEl.setAttribute('aria-pressed', String(this.paused))

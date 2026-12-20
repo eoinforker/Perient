@@ -25,6 +25,12 @@
 /home.js
   Cache-Control: public, max-age=3600, must-revalidate
 
+/ghost.css
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/ghost-hero.js
+  Cache-Control: public, max-age=3600, must-revalidate
+
 /plugins.js
   Cache-Control: public, max-age=3600, must-revalidate
 
