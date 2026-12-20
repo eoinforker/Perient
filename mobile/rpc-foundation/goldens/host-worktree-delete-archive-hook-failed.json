@@ -31,6 +31,54 @@
       "ordinal": 24,
       "json": "{\"id\":\"frame-7\",\"deviceToken\":\"recording-device\",\"method\":\"worktree.rm\",\"params\":{\"worktree\":\"id:wt-1\",\"force\":true,\"runHooks\":true,\"allowFailedArchiveHook\":true}}"
     },
+    "04072d22bcfb": {
+      "name": "repo.hooks#2",
+      "ordinal": 17,
+      "args": [
+        {
+          "name": "method",
+          "value": "repo.hooks"
+        },
+        {
+          "name": "params",
+          "value": {
+            "repo": "id:repo-1"
+          }
+        },
+        {
+          "name": "options",
+          "value": {
+            "$rpc": "absent"
+          }
+        }
+      ],
+      "settlement": {
+        "status": "fulfilled",
+        "startedAt": 0,
+        "settledAt": 0,
+        "value": {
+          "id": "frame-5",
+          "ok": true,
+          "result": {
+            "archiveTrust": {
+              "contentHash": "archive-hash-1",
+              "scriptContent": "make clean"
+            },
+            "hasHooksFile": true,
+            "hooks": {
+              "scripts": {
+                "archive": "make clean"
+              }
+            },
+            "setupConfig": {
+              "$rpc": "null"
+            },
+            "setupRunPolicy": "run-by-default",
+            "source": "ceruden.yaml"
+          }
+        }
+      }
+    },
     "0445e7ee3c77": {
       "name": "lastKnownWorktrees",
       "ordinal": 14,
@@ -57,6 +105,42 @@
       "name": "lastKnownWorktrees",
       "ordinal": 10,
       "value": []
+    },
+    "06a8c35aeb34": {
+      "name": "ui.get#1",
+      "ordinal": 5,
+      "args": [
+        {
+          "name": "method",
+          "value": "ui.get"
+        },
+        {
+          "name": "params",
+          "value": {
+            "$rpc": "absent"
+          }
+        },
+        {
+          "name": "options",
+          "value": {
+            "$rpc": "absent"
+          }
+        }
+      ],
+      "settlement": {
+        "status": "fulfilled",
+        "startedAt": 0,
+        "settledAt": 0,
+        "value": {
+          "id": "frame-2",
+          "ok": true,
+          "result": {
+            "ui": {
+              "trustedCerudenHooks": {}
+            }
+          }
+        }
+      }
     },
     "089c78b99e86": {
       "name": "lastKnownWorktrees",
@@ -94,11 +178,6 @@
       },
       "worktrees": []
     },
-    "13a502482107": {
-      "name": "ui.set#1",
-      "ordinal": 8,
-      "json": "{\"id\":\"frame-3\",\"deviceToken\":\"recording-device\",\"method\":\"ui.set\",\"params\":{\"trustedCerudenHooks\":{\"repo-1\":{\"all\":{\"approvedAt\":1767225600000}}}}}"
-    },
     "2a9143a299b9": {
       "actionError": "",
       "archiveHookFailure": "Archive hook failed for worktree: /repos/marlin/wt-1 — exited 1.",
@@ -122,98 +201,15 @@
       },
       "worktrees": []
     },
-    "3af2ae4281c6": {
-      "name": "repo.hooks#1",
-      "ordinal": 3,
-      "args": [
-        {
-          "name": "method",
-          "value": "repo.hooks"
-        },
-        {
-          "name": "params",
-          "value": {
-            "repo": "id:repo-1"
-          }
-        },
-        {
-          "name": "options",
-          "value": {
-            "$rpc": "absent"
-          }
-        }
-      ],
-      "settlement": {
-        "status": "fulfilled",
-        "startedAt": 0,
-        "settledAt": 0,
-        "value": {
-          "id": "frame-1",
-          "ok": true,
-          "result": {
-            "archiveTrust": {
-              "contentHash": "archive-hash-1",
-              "scriptContent": "make clean"
-            },
-            "hasHooksFile": true,
-            "hooks": {
-              "scripts": {
-                "archive": "make clean"
-              }
-            },
-            "setupConfig": {
-              "$rpc": "null"
-            },
-            "setupRunPolicy": "run-by-default",
-            "source": "ceruden.yaml"
-          }
-        }
-      }
-    },
     "6435e22319c4": {
       "name": "ui.get#1",
       "ordinal": 6,
       "json": "{\"id\":\"frame-2\",\"deviceToken\":\"recording-device\",\"method\":\"ui.get\"}"
     },
-    "6ffa838b96e1": {
+    "68ac005c6646": {
       "name": "ui.set#1",
-      "ordinal": 7,
-      "args": [
-        {
-          "name": "method",
-          "value": "ui.set"
-        },
-        {
-          "name": "params",
-          "value": {
-            "trustedCerudenHooks": {
-              "repo-1": {
-                "all": {
-                  "approvedAt": 1767225600000
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "options",
-          "value": {
-            "$rpc": "absent"
-          }
-        }
-      ],
-      "settlement": {
-        "status": "fulfilled",
-        "startedAt": 0,
-        "settledAt": 0,
-        "value": {
-          "id": "frame-3",
-          "ok": true,
-          "result": {
-            "ok": true
-          }
-        }
-      }
+      "ordinal": 8,
+      "json": "{\"id\":\"frame-3\",\"deviceToken\":\"recording-device\",\"method\":\"ui.set\",\"params\":{\"trustedCerudenHooks\":{\"repo-1\":{\"all\":{\"approvedAt\":1767225600000}}}}}"
     },
     "7191a219a297": {
       "name": "worktree.rm#2",
@@ -272,18 +268,28 @@
       "ordinal": 1,
       "value": []
     },
-    "913f9743405f": {
-      "name": "ui.get#1",
-      "ordinal": 5,
+    "9270aeb7d9c6": {
+      "status": "pending",
+      "startedAt": 0
+    },
+    "9461da9e52e8": {
+      "name": "ui.set#1",
+      "ordinal": 7,
       "args": [
         {
           "name": "method",
-          "value": "ui.get"
+          "value": "ui.set"
         },
         {
           "name": "params",
           "value": {
-            "$rpc": "absent"
+            "trustedCerudenHooks": {
+              "repo-1": {
+                "all": {
+                  "approvedAt": 1767225600000
+                }
+              }
+            }
           }
         },
         {
@@ -298,19 +304,13 @@
         "startedAt": 0,
         "settledAt": 0,
         "value": {
-          "id": "frame-2",
+          "id": "frame-3",
           "ok": true,
           "result": {
-            "ui": {
-              "trustedCerudenHooks": {}
-            }
+            "ok": true
           }
         }
       }
-    },
-    "9270aeb7d9c6": {
-      "status": "pending",
-      "startedAt": 0
     },
     "989153283864": {
       "name": "worktrees",
@@ -321,48 +321,6 @@
       "name": "worktrees",
       "ordinal": 15,
       "value": []
-    },
-    "b2d2926a39cd": {
-      "name": "ui.get#2",
-      "ordinal": 19,
-      "args": [
-        {
-          "name": "method",
-          "value": "ui.get"
-        },
-        {
-          "name": "params",
-          "value": {
-            "$rpc": "absent"
-          }
-        },
-        {
-          "name": "options",
-          "value": {
-            "$rpc": "absent"
-          }
-        }
-      ],
-      "settlement": {
-        "status": "fulfilled",
-        "startedAt": 0,
-        "settledAt": 0,
-        "value": {
-          "id": "frame-6",
-          "ok": true,
-          "result": {
-            "ui": {
-              "trustedCerudenHooks": {
-                "repo-1": {
-                  "all": {
-                    "approvedAt": 1767225600000
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
     },
     "bbc069d0d206": {
       "actionError": "",
@@ -415,6 +373,48 @@
       "settlement": {
         "status": "pending",
         "startedAt": 0
+      }
+    },
+    "d83f0a5c5342": {
+      "name": "ui.get#2",
+      "ordinal": 19,
+      "args": [
+        {
+          "name": "method",
+          "value": "ui.get"
+        },
+        {
+          "name": "params",
+          "value": {
+            "$rpc": "absent"
+          }
+        },
+        {
+          "name": "options",
+          "value": {
+            "$rpc": "absent"
+          }
+        }
+      ],
+      "settlement": {
+        "status": "fulfilled",
+        "startedAt": 0,
+        "settledAt": 0,
+        "value": {
+          "id": "frame-6",
+          "ok": true,
+          "result": {
+            "ui": {
+              "trustedCerudenHooks": {
+                "repo-1": {
+                  "all": {
+                    "approvedAt": 1767225600000
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "dedcdd1158b8": {
@@ -517,22 +517,9 @@
         }
       ]
     },
-    "eb79a9b3682a": {
-      "status": "fulfilled",
-      "startedAt": 0,
-      "settledAt": 0,
-      "value": {
-        "$rpc": "undefined"
-      }
-    },
-    "ee5d67be04db": {
-      "name": "ui.get#2",
-      "ordinal": 20,
-      "json": "{\"id\":\"frame-6\",\"deviceToken\":\"recording-device\",\"method\":\"ui.get\"}"
-    },
-    "ef6b8dcfe0df": {
-      "name": "repo.hooks#2",
-      "ordinal": 17,
+    "e1fa52966928": {
+      "name": "repo.hooks#1",
+      "ordinal": 3,
       "args": [
         {
           "name": "method",
@@ -556,7 +543,7 @@
         "startedAt": 0,
         "settledAt": 0,
         "value": {
-          "id": "frame-5",
+          "id": "frame-1",
           "ok": true,
           "result": {
             "archiveTrust": {
@@ -577,6 +564,19 @@
           }
         }
       }
+    },
+    "eb79a9b3682a": {
+      "status": "fulfilled",
+      "startedAt": 0,
+      "settledAt": 0,
+      "value": {
+        "$rpc": "undefined"
+      }
+    },
+    "ee5d67be04db": {
+      "name": "ui.get#2",
+      "ordinal": 20,
+      "json": "{\"id\":\"frame-6\",\"deviceToken\":\"recording-device\",\"method\":\"ui.get\"}"
     },
     "f24655e1fe9c": {
       "name": "repo.hooks#2",
@@ -600,7 +600,7 @@
       {
         "id": "trust-prompt",
         "observation": {
-          "sender": ["3af2ae4281c6", "913f9743405f"],
+          "sender": ["e1fa52966928", "06a8c35aeb34"],
           "payloads": ["f95f2f51091a", "6435e22319c4"],
           "settlements": {
             "mount": "eb79a9b3682a",
@@ -613,8 +613,8 @@
       {
         "id": "delete-optimistic",
         "observation": {
-          "sender": ["3af2ae4281c6", "913f9743405f", "6ffa838b96e1", "c31afa96f962"],
-          "payloads": ["f95f2f51091a", "6435e22319c4", "13a502482107", "ff0fa4e25091"],
+          "sender": ["e1fa52966928", "06a8c35aeb34", "9461da9e52e8", "c31afa96f962"],
+          "payloads": ["f95f2f51091a", "6435e22319c4", "68ac005c6646", "ff0fa4e25091"],
           "settlements": {
             "mount": "eb79a9b3682a",
             "delete": "eb79a9b3682a",
@@ -627,8 +627,8 @@
       {
         "id": "archive-hook-failed",
         "observation": {
-          "sender": ["3af2ae4281c6", "913f9743405f", "6ffa838b96e1", "dedcdd1158b8"],
-          "payloads": ["f95f2f51091a", "6435e22319c4", "13a502482107", "ff0fa4e25091"],
+          "sender": ["e1fa52966928", "06a8c35aeb34", "9461da9e52e8", "dedcdd1158b8"],
+          "payloads": ["f95f2f51091a", "6435e22319c4", "68ac005c6646", "ff0fa4e25091"],
           "settlements": {
             "mount": "eb79a9b3682a",
             "delete": "eb79a9b3682a",
@@ -649,18 +649,18 @@
         "id": "settled",
         "observation": {
           "sender": [
-            "3af2ae4281c6",
-            "913f9743405f",
-            "6ffa838b96e1",
+            "e1fa52966928",
+            "06a8c35aeb34",
+            "9461da9e52e8",
             "dedcdd1158b8",
-            "ef6b8dcfe0df",
-            "b2d2926a39cd",
+            "04072d22bcfb",
+            "d83f0a5c5342",
             "7191a219a297"
           ],
           "payloads": [
             "f95f2f51091a",
             "6435e22319c4",
-            "13a502482107",
+            "68ac005c6646",
             "ff0fa4e25091",
             "f24655e1fe9c",
             "ee5d67be04db",

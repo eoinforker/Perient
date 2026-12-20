@@ -189,7 +189,7 @@ describe('orchestration.dispatch Antigravity sandbox bypass preamble', () => {
     expect(bypassSection).toContain('with the terminal sandbox bypassed (`BypassSandbox: true`)')
     expect(bypassSection).not.toContain('such as')
     expect(bypassSection).not.toContain('Run `ceruden-dev` commands')
-    expect(bypassSection).not.toContain('Run `ceru` commands')
+    expect(bypassSection).not.toContain('Run `ceruden` commands')
   })
 
   it('omits the sandbox bypass when live foreground codex overrides stale cached antigravity PTY fields, without an extra foreground read', async () => {
@@ -327,9 +327,9 @@ describe('orchestration.dispatch Antigravity sandbox bypass preamble', () => {
     expect(receiptB.preamble).toContain('BypassSandbox: true')
   })
 
-  it('does not let the shared process basename `ceru` override cached antigravity', async () => {
+  it('does not let the shared process basename `ceruden` override cached antigravity', async () => {
     const { db, ctx, activeRunId } = setupReusedTerminal({
-      foregroundProcess: 'ceru',
+      foregroundProcess: 'ceruden',
       cachedLaunchAgent: 'antigravity'
     })
     const task = db.createTask({ spec: 'Reply with hello', runId: activeRunId })
@@ -490,7 +490,7 @@ describe('orchestration.dispatch Antigravity sandbox bypass preamble', () => {
       'Run only these `ceru orchestration` commands (`check`, `ask`, `send`, `task-update`, `reply`)'
     )
     expect(bypassSection).not.toContain('such as')
-    expect(bypassSection).not.toContain('Run `ceru` commands')
+    expect(bypassSection).not.toContain('Run `ceruden` commands')
     expect(bypassSection).not.toContain('worker-start')
     expect(bypassSection).not.toContain('plugin')
 

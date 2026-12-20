@@ -71,17 +71,6 @@
         }
       }
     },
-    "573943fdb37d": {
-      "assets": {
-        "assets/app.js": "ceruden.boot()",
-        "index.html": "<!doctype html><p>ceruden</p>"
-      },
-      "outcome": {
-        "assetCount": 2,
-        "buildId": "973c008f6baf56072d8d3d41f451e005257b59026401473543ce96e81c5aa177",
-        "totalBytes": 37
-      }
-    },
     "775bfa42070b": {
       "name": "mobileWeb.bundle.manifest#1",
       "ordinal": 2,
@@ -231,6 +220,17 @@
         }
       }
     },
+    "b5435a7bf326": {
+      "assets": {
+        "assets/app.js": "ceruden.boot()",
+        "index.html": "<!doctype html><p>ceruden</p>"
+      },
+      "outcome": {
+        "assetCount": 2,
+        "buildId": "973c008f6baf56072d8d3d41f451e005257b59026401473543ce96e81c5aa177",
+        "totalBytes": 37
+      }
+    },
     "c319ae866f13": {
       "status": "fulfilled",
       "startedAt": 0,
@@ -267,7 +267,7 @@
           "settlements": {
             "fetch": "c319ae866f13"
           },
-          "state": "573943fdb37d",
+          "state": "b5435a7bf326",
           "effects": ["a8fc2e3f9314", "c37e890da8f5", "823559d1d4b0"]
         }
       }

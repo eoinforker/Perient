@@ -4,7 +4,48 @@
   "family": "settings-best-effort",
   "namedDeltas": [],
   "values": {
-    "7f7c951583d9": {
+    "2b02e82744be": {
+      "name": "ui.set#2",
+      "ordinal": 3,
+      "args": [
+        {
+          "name": "method",
+          "value": "ui.set"
+        },
+        {
+          "name": "params",
+          "value": {
+            "trustedCerudenHooks": {
+              "repo-1": {
+                "all": {
+                  "approvedAt": 1767225600000
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "options",
+          "value": {
+            "$rpc": "absent"
+          }
+        }
+      ],
+      "settlement": {
+        "status": "fulfilled",
+        "startedAt": 0,
+        "settledAt": 0,
+        "value": {
+          "error": {
+            "code": "forbidden",
+            "message": ""
+          },
+          "id": "frame-2",
+          "ok": false
+        }
+      }
+    },
+    "77de2e026af7": {
       "name": "ui.set#2",
       "ordinal": 4,
       "json": "{\"id\":\"frame-2\",\"deviceToken\":\"recording-device\",\"method\":\"ui.set\",\"params\":{\"trustedCerudenHooks\":{\"repo-1\":{\"all\":{\"approvedAt\":1767225600000}}}}}"
@@ -54,47 +95,6 @@
       "ordinal": 2,
       "json": "{\"id\":\"frame-1\",\"deviceToken\":\"recording-device\",\"method\":\"ui.set\",\"params\":{\"taskResumeState\":{\"githubItemsPreset\":\"issues\"}}}"
     },
-    "d62d1ac21b8d": {
-      "name": "ui.set#2",
-      "ordinal": 3,
-      "args": [
-        {
-          "name": "method",
-          "value": "ui.set"
-        },
-        {
-          "name": "params",
-          "value": {
-            "trustedCerudenHooks": {
-              "repo-1": {
-                "all": {
-                  "approvedAt": 1767225600000
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "options",
-          "value": {
-            "$rpc": "absent"
-          }
-        }
-      ],
-      "settlement": {
-        "status": "fulfilled",
-        "startedAt": 0,
-        "settledAt": 0,
-        "value": {
-          "error": {
-            "code": "forbidden",
-            "message": ""
-          },
-          "id": "frame-2",
-          "ok": false
-        }
-      }
-    },
     "eb79a9b3682a": {
       "status": "fulfilled",
       "startedAt": 0,
@@ -133,8 +133,8 @@
       {
         "id": "awaited-trust-write-refused",
         "observation": {
-          "sender": ["8eac7ca88434", "d62d1ac21b8d"],
-          "payloads": ["b59e9062cf46", "7f7c951583d9"],
+          "sender": ["8eac7ca88434", "2b02e82744be"],
+          "payloads": ["b59e9062cf46", "77de2e026af7"],
           "settlements": {
             "mount": "eb79a9b3682a",
             "resume": "eb79a9b3682a",

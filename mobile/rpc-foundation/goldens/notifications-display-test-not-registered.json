@@ -67,6 +67,20 @@
         }
       }
     },
+    "7563c05d1cf2": {
+      "name": "notification.schedule",
+      "ordinal": 3,
+      "value": {
+        "content": {
+          "body": "Local notification test from this phone.",
+          "sound": "default",
+          "title": "Test notification"
+        },
+        "trigger": {
+          "channelId": "ceruden-desktop"
+        }
+      }
+    },
     "8a172d4948a9": {
       "crash": {
         "$rpc": "null"
@@ -123,20 +137,6 @@
         "Test push delivery, or a local notification when push is unavailable."
       ]
     },
-    "b23af609a818": {
-      "name": "notification.schedule",
-      "ordinal": 3,
-      "value": {
-        "content": {
-          "body": "Local notification test from this phone.",
-          "sound": "default",
-          "title": "Test notification"
-        },
-        "trigger": {
-          "channelId": "ceruden-desktop"
-        }
-      }
-    },
     "eb79a9b3682a": {
       "status": "fulfilled",
       "startedAt": 0,
@@ -189,7 +189,7 @@
             "press": "eb79a9b3682a"
           },
           "state": "933633d0fbce",
-          "effects": ["b23af609a818"]
+          "effects": ["7563c05d1cf2"]
         }
       }
     ]
