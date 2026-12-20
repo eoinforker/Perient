@@ -62,7 +62,7 @@ describe('sessionStatusLine', () => {
 
   it('shows a refused pairing during a raw reconnect, with no retry offer', () => {
     expect(line({ pairingRejected: true }, 'reconnecting', true)).toEqual({
-      label: 'Pairing invalid — re-pair with your desktop',
+      label: 'Pairing invalid: re-pair with your desktop',
       withRetrySuffix: false
     })
   })
@@ -74,7 +74,7 @@ describe('sessionStatusLine', () => {
       withRetrySuffix: false
     })
     expect(line({ pairingRejected: true }, 'connected')?.label).toBe(
-      'Pairing invalid — re-pair with your desktop'
+      'Pairing invalid: re-pair with your desktop'
     )
   })
 

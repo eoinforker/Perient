@@ -101,7 +101,7 @@ describe('connection diagnostics localization', () => {
     expect(formatEndpoint('not-a-url')).toBe('invalid endpoint')
     await activateMobileUiLocale('en')
     expect(unreachableHostDetail('wss://100.64.0.1:443')).toBe(
-      'Cannot reach 100.64.0.1 — check Tailscale'
+      'Cannot reach 100.64.0.1. Check Tailscale'
     )
     expect(unreachableHostDetail('not-a-url')).toBe('Cannot reach invalid endpoint')
   })

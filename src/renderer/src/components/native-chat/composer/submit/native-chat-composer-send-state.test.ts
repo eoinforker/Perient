@@ -144,7 +144,7 @@ describe('dispatchNativeChatStructuredComposerText', () => {
 
     const withFallback = await dispatchNativeChatStructuredComposerText(fallbackTransport, 'hello')
     expect(withFallback.accepted).toBe(false)
-    expect(withFallback.error).toBe("Can't send right now — wait for the current action to finish")
+    expect(withFallback.error).toBe("Can't send right now. Wait for the current action to finish")
 
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: dispatch reads only dispatchCommand, send, and sessionPendingNotice.
     const startingTransport = {
