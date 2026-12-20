@@ -12,14 +12,14 @@ describe('cerudenCliDisplayToolInput', () => {
     [
       'chain',
       `cd ~/home; ${launcher} a && ${launcher} b\nif ${launcher} c; then { ${launcher} d; }; fi`,
-      'cd ~/home; ceruden a && ceruden b\nif ceruden c; then { ceruden d; }; fi'
+      'cd ~/home; ceru a && ceru b\nif ceru c; then { ceru d; }; fi'
     ],
     [
       'env assignment and timeout',
       `FOO=1 ${launcher} a; timeout 30 ${launcher} b`,
       'FOO=1 ceru a; timeout 30 ceru b'
     ],
-    ['quoted env assignment', `FOO="a b" BAR='c' ${launcher} a`, `FOO="a b" BAR='c' ceruden a`],
+    ['quoted env assignment', `FOO="a b" BAR='c' ${launcher} a`, `FOO="a b" BAR='c' ceru a`],
     ['launcher in an assignment value', `FOO="${launcher}" ls`, `FOO="${launcher}" ls`],
     ['escaped separator', `echo \\; ${launcher} bot`, `echo \\; ${launcher} bot`],
     [

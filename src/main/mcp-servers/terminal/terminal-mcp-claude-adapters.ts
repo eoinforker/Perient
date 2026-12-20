@@ -202,7 +202,7 @@ export const claude: TerminalMcpAdapter = {
  *  teammate's command line; the relay env reaches teammates through the team's env. */
 export const claudeAgentTeams: TerminalMcpAdapter = {
   agent: 'claude',
-  executables: ['ceruden', 'ceruden-dev', 'ceruden-ide'],
+  executables: ['ceru', 'ceruden', 'ceruden-dev', 'ceruden-ide'],
   launcher: { subcommand: 'claude-teams', runs: 'claude' },
   // Agent Teams runs in neither WSL nor Windows (tui-agent-config.ts).
   wsl: false,

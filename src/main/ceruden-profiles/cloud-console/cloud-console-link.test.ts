@@ -45,6 +45,7 @@ describe('acceptedTicketUrl', () => {
 describe('openCerudenCloudConsole', () => {
   afterEach(() => {
     setMainHttpClient(null)
+    vi.unstubAllEnvs()
     installFakeAppEnvironment()
   })
 
@@ -54,6 +55,7 @@ describe('openCerudenCloudConsole', () => {
       return new Response(JSON.stringify({ url: ticketUrl }))
     })
     installFakeAppEnvironment({ isPackaged: () => true })
+    vi.stubEnv('CERUDEN_CLOUD_API_URL', 'https://login.ceruden.com')
     setMainHttpClient({ fetch: sessionFetch, proxySession: () => null })
     const openBrowser = vi.fn(async () => undefined)
     await expect(openCerudenCloudConsole('/tmp/ceruden', 'home', openBrowser)).resolves.toEqual({

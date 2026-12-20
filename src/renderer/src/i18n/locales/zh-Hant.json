@@ -9231,8 +9231,6 @@
           "5b120b9634": "匿名送出",
           "c9e5ea0791": "GitHub：",
           "d46ddd66fc": "我們可以改進什麼？",
-          "3460258a54": "追蹤 X",
-          "26108d3699": "加入 Discord",
           "d245c4ef6c": "GitHub 議題",
           "9b33530b3d": "其他聯絡我們的方式",
           "a828fa4aee": "分享什麼是有效的、什麼是有問題的，或者 Ceruden 接下來應該做什麼。",
@@ -9310,7 +9308,6 @@
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "重新啟動 Ceruden",
           "29c56f30ee": "檢查更新",
-          "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "變更日誌",
           "cdc87f897e": "文件",
@@ -9321,8 +9318,7 @@
           "4e8f5710d3": "無法重新啟動 Ceruden。",
           "5161eef55d": "正在重新啟動 Ceruden…",
           "f8a2c91d4e": "里程碑",
-          "b7e4d2a19c": "入門引導",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "入門引導"
         },
         "SidebarToolbar": {
           "87d0064026": "工作區看板已移到底部列",
@@ -11399,7 +11395,6 @@
           "b5a2ed83ff": "App Store",
           "installIntro": "安裝 Ceruden Mobile，請前往",
           "installOutro": "，然後在下方配對。",
-          "androidApkLabel": "Android APK",
           "e7a3ae8c4e": "行動版",
           "174f4a3c6d": "透過手機控制終端機和代理程式。",
           "682293cadf": "在左側邊欄頂部顯示 Ceruden Mobile 按鈕。",

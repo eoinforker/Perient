@@ -87,9 +87,9 @@ function parseStat(stat: string): LinuxProcess {
   }
 }
 
-// Linux keeps 15 characters of a process name, so `ceruden-provider-exec` reads `ceruden-provider-e`.
+// Linux keeps 15 characters of a process name, so `ceruden-provider-exec` reads `ceruden-provide`.
 const isLauncherName = (name: string | undefined): boolean =>
-  (name ?? '').startsWith('ceruden-provider-e')
+  (name ?? '').startsWith('ceruden-provide')
 
 /** Own-user processes with their parent and name, from one `ps` child so Electron main parses one
  *  table instead of walking /proc; the walk is the fallback where ps can't run. */

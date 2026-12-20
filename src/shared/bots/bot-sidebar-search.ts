@@ -20,7 +20,11 @@ const WHITESPACE = /\s+/u
 
 function foldCluster(cluster: string): string {
   // Per code point, so no letter's case depends on its neighbours; final sigma folds as sigma.
-  return cluster.normalize('NFD').replace(COMBINING_MARKS, '').toLowerCase().replace(/ς/g, 'σ')
+  return cluster
+    .normalize('NFD')
+    .replace(COMBINING_MARKS, '')
+    .toLowerCase()
+    .replace(/\u03c2/g, 'σ')
 }
 
 /** Folds case and accents one character (with its combining marks) at a time, keeping where each came from. */

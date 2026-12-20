@@ -71,7 +71,7 @@ describe('syncForkDefaultBranch', () => {
     })
 
     const result = await syncForkDefaultBranch(runGit, {
-      expectedUpstream: { owner: 'Ceruden', repo: 'ceruden' }
+      expectedUpstream: { owner: 'EoinForker', repo: 'ceruden' }
     })
 
     expect(result).toMatchObject({ status: 'synced', branchName: 'main', behind: 3 })
@@ -93,7 +93,7 @@ describe('syncForkDefaultBranch', () => {
       expectedUpstream: { owner: 'fork-owner', repo: 'ceruden' },
       resolveForkParent: async (originPath) => {
         lookedUp.push(originPath)
-        return { owner: 'Ceruden', repo: 'ceruden' }
+        return { owner: 'EoinForker', repo: 'ceruden' }
       }
     })
 
@@ -179,7 +179,7 @@ describe('syncForkDefaultBranch', () => {
     // gh records the API port while SSH remotes omit it.
     [
       'https://ghes.example.test/me/ceruden',
-      'git@ghes.example.test:Ceruden/ceruden',
+      'git@ghes.example.test:EoinForker/ceruden',
       'ghes.example.test:8443'
     ],
     [
@@ -316,7 +316,7 @@ describe('syncForkDefaultBranch', () => {
 
       const result = await syncForkDefaultBranch(runGit, {
         expectedUpstream: { owner: 'me', repo: 'ceruden', host: 'ghes.example.test' },
-        resolveForkParent: async () => ({ owner: 'Ceruden', repo: 'ceruden', host: parentHost }),
+        resolveForkParent: async () => ({ owner: 'EoinForker', repo: 'ceruden', host: parentHost }),
         resolveSshHost: sshConfig
       })
 

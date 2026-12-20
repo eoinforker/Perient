@@ -6,8 +6,8 @@ describe('normalizePrivilegedExternalUrl', () => {
     expect(normalizePrivilegedExternalUrl('mailto:help@ceruden.com')).toBe(
       'mailto:help@ceruden.com'
     )
-    expect(normalizePrivilegedExternalUrl('  MAILTO:Help@Ceruden.ai  ')).toBe(
-      'MAILTO:Help@Ceruden.ai'
+    expect(normalizePrivilegedExternalUrl('  MAILTO:Help@Ceruden.com  ')).toBe(
+      'MAILTO:Help@Ceruden.com'
     )
     expect(normalizePrivilegedExternalUrl('https://console.ceruden.com')).toBe(
       'https://console.ceruden.com/'

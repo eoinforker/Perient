@@ -13,6 +13,6 @@ export function prefixFitsDocumentPreview(preview: FilePreview, prefix: Uint8Arr
   if (preview.kind === 'pdf') {
     return isPdf
   }
-  const isMarkup = /^(?:ï»¿)?\s*</.test(head)
+  const isMarkup = /^(?:\u00ef\u00bb\u00bf)?\s*</.test(head)
   return preview.mimeType === 'image/svg+xml' ? isMarkup : !isPdf && !isMarkup
 }

@@ -58,7 +58,11 @@ export type StagedWebStoreExtension = {
 function parseManifest(data: Uint8Array): Record<string, unknown> {
   let parsed: unknown
   try {
-    parsed = JSON.parse(Buffer.from(data).toString('utf8').replace(/^﻿/, ''))
+    parsed = JSON.parse(
+      Buffer.from(data)
+        .toString('utf8')
+        .replace(/^\ufeff/, '')
+    )
   } catch {
     throw new Error('Extension package has an unreadable manifest')
   }

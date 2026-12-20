@@ -8,7 +8,7 @@ const names = ['New bot', 'Ops $HOME `echo X`', '@ops', 'a\\b', "it's"]
 
 // The argv sh hands `ceru` for a pasted command line.
 function shArgv(commandLine: string): string[] {
-  const out = spawnSync('/bin/sh', ['-c', `ceruden() { printf '%s\\n' "$@"; }; ${commandLine}`], {
+  const out = spawnSync('/bin/sh', ['-c', `ceru() { printf '%s\\n' "$@"; }; ${commandLine}`], {
     encoding: 'utf8'
   })
   return out.stdout.split('\n').slice(0, -1)
@@ -18,7 +18,7 @@ describe.skipIf(process.platform === 'win32')('bot names in pasted commands', ()
   it.each(names)('keeps %s one literal argument', (name) => {
     expect(shArgv(`ceru --bot ${quotePosixDoubleQuotedUnlessPlain(name)}`)).toEqual(['--bot', name])
     expect(shArgv(`ceru --to ${botAddressArgument(name)}`)).toEqual(['--to', `bot:${name}`])
-    expect(shArgv(`ceruden ${botSendTarget('bot:x', { name, on: name })}`)).toEqual([
+    expect(shArgv(`ceru ${botSendTarget('bot:x', { name, on: name })}`)).toEqual([
       '--on',
       name,
       '--to',

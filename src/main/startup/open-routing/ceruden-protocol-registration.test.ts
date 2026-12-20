@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { registerCerudenProtocolClient } from './ceruden-protocol-registration'
 
 describe('registerCerudenProtocolClient', () => {
-  it('registers ceruden, cerufox, perient, and ceruden on packaged Windows desktop launches', () => {
+  it('registers ceruden, cerufox and perient on packaged Windows desktop launches', () => {
     const app = {
       isPackaged: true,
       isDefaultProtocolClient: vi.fn(() => false),
@@ -14,8 +14,8 @@ describe('registerCerudenProtocolClient', () => {
     )
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ceruden')
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('cerufox')
+    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledTimes(3)
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('perient')
-    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ceruden')
   })
 
   it('registers only the missing schemes when one is already default', () => {
@@ -28,8 +28,8 @@ describe('registerCerudenProtocolClient', () => {
     expect(registerCerudenProtocolClient(app, { platform: 'win32', desktopLaunch: true })).toBe(
       true
     )
-    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledTimes(3)
-    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ceruden')
+    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledTimes(2)
+    expect(app.setAsDefaultProtocolClient).not.toHaveBeenCalledWith('ceruden')
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('cerufox')
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('perient')
   })
@@ -51,7 +51,7 @@ describe('registerCerudenProtocolClient', () => {
       true
     )
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('cerufox')
-    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('ceruden')
+    expect(app.setAsDefaultProtocolClient).toHaveBeenCalledTimes(3)
     warn.mockRestore()
   })
 

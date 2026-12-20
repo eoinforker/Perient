@@ -8,7 +8,7 @@ it('keeps the parentheses that belong to a link address', () => {
     )
   ).toMatchObject({
     text: 'See Ceruden first.',
-    spans: [{ start: 4, end: 8, link: 'https://en.wikipedia.org/wiki/Ceruden_(disambiguation)' }]
+    spans: [{ start: 4, end: 11, link: 'https://en.wikipedia.org/wiki/Ceruden_(disambiguation)' }]
   })
 })
 

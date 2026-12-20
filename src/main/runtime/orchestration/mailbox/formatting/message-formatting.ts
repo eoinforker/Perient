@@ -171,18 +171,18 @@ export function formatMessageBannerWithContent(
   const payload = msg.payload ? appendField(msg.payload, '[Payload: ', ']') : undefined
 
   if (authority === 'current' && options.followUp) {
-    lines.push(`[${formatReportFollowUpLine(options.followUp, options.cliCommand ?? 'ceruden')}]`)
+    lines.push(`[${formatReportFollowUpLine(options.followUp, options.cliCommand ?? 'ceru')}]`)
   } else if (authority === 'current' && offersReplyHint(msg.from_handle)) {
     const explicitFrom =
       msg.to_handle.startsWith('run:') || msg.to_handle.startsWith('dispatch:')
         ? ''
         : ` --from ${msg.to_handle}`
     lines.push(
-      `[Reply: ${options.cliCommand ?? 'ceruden'} orchestration reply --id ${msg.id}${explicitFrom} --body '...']`
+      `[Reply: ${options.cliCommand ?? 'ceru'} orchestration reply --id ${msg.id}${explicitFrom} --body '...']`
     )
   }
   if (authority === 'current' && options.reportItem) {
-    lines.push(`[${formatBotItemReportHint(options.reportItem, options.cliCommand ?? 'ceruden')}]`)
+    lines.push(`[${formatBotItemReportHint(options.reportItem, options.cliCommand ?? 'ceru')}]`)
   }
   lines.push(SEPARATOR)
 

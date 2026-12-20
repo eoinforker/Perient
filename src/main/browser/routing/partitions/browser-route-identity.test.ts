@@ -52,8 +52,8 @@ describe('browser route partition identity', () => {
   it('pins the derived partition and fingerprint against silent relocation', () => {
     expect(deriveBrowserRoutePartition(pinnedIdentity)).toEqual({
       partition:
-        'persist:ceruden-browser-v1-955a5db671b210d053d64d1e557d8cdf1e60e1e6cb710a033f1b5cd1b61e6586',
-      bindingFingerprint: 'fe69d9d83ab889b68eeb185f12821e4e0e77dcc91fc4cb7672c88e7818a4ded7'
+        'persist:ceruden-browser-v1-3fe09b5f35022b578a4d53675545f3d87d395f07ab7692cc2bb0b61c17544843',
+      bindingFingerprint: 'b71d9a54d1c72cdbc2962fce99f74836349a68d7b0f391db4c4b0b72fa215344'
     })
   })
 
@@ -63,7 +63,7 @@ describe('browser route partition identity', () => {
       environmentId: 'environment-a'
     })
 
-    expect(scope).toBe('2821c92c85c9724ddb6136aeeec266a84fc5a9ea00f61faacef8db89bea79fb4')
+    expect(scope).toBe('65d407f25b2d0e02832fd16a9a2c01e6b76b4be24f8af97799e6d5a77c0b7e9c')
     expect(
       deriveBrowserRoutePartitionStorageScope({
         cerudenProfileId: 'ceruden/profile:alpha',

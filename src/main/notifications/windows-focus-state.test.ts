@@ -15,12 +15,12 @@ vi.mock('../windows/windows-native-registry', () => ({
   })
 }))
 
-// Data values Windows 11 25H2 wrote when com.eoinforker.ceruden was added to, then removed from, the
-// Priority only list through the shell's QuietHours service.
+// Data values Windows 11 25H2 wrote when an app was added to, then removed from, the
+// Priority only list through the shell's QuietHours service, with the AUMID swapped for com.ceruden.app.
 const LISTS_CERUDEN =
-  '43 42 01 00 0A 02 01 00 2A 06 FB 8A 91 D9 06 2A 2B 0E 3E 43 42 01 00 C2 0A 01 CD 14 06 02 05 ' +
-  '00 01 01 01 02 01 03 01 04 00 CC 28 12 01 11 63 00 6F 00 6D 00 2E 00 73 00 74 00 61 00 62 00 ' +
-  '6C 00 79 00 61 00 69 00 2E 00 6F 00 72 00 63 00 61 00 00 00 00 00'
+  '43 42 01 00 0A 02 01 00 2A 06 FB 8A 91 D9 06 2A 2B 0E 3E 43 42 01 00 C2 0A 01 CD 14 06 02 05 00 ' +
+  '01 01 01 02 01 03 01 04 00 CC 28 12 01 0F 63 00 6F 00 6D 00 2E 00 63 00 65 00 72 00 75 00 64 00 ' +
+  '65 00 6E 00 2E 00 61 00 70 00 70 00 00 00 00 00'
 const LISTS_NO_APPS =
   '43 42 01 00 0A 02 01 00 2A 06 AC 8B 91 D9 06 2A 2B 0E 17 43 42 01 00 C2 0A 01 CD 14 06 02 05 ' +
   '00 01 01 01 02 01 03 01 04 00 00 00 00 00'

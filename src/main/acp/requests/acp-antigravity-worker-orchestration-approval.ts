@@ -121,8 +121,13 @@ function matchesPinnedBareStem(
   if (stem === pinnedStem) {
     return true
   }
+  // `ceru` and `ceruden` name the same packaged launcher; prompts say `ceru` while the pin is `ceruden`.
+  const publicName = (name: string): boolean => name === 'ceru' || name === 'ceruden'
+  if (publicName(stem) && publicName(pinnedStem)) {
+    return true
+  }
   // Packaged Linux desktops pin CERUDEN_CLI_COMMAND to `<shim>/ceruden` while worker prompts run `ceruden-ide`.
-  return platform === 'linux' && pinnedStem === 'ceruden' && stem === 'ceruden-ide'
+  return platform === 'linux' && publicName(pinnedStem) && stem === 'ceruden-ide'
 }
 
 function matchCerudenLauncher(

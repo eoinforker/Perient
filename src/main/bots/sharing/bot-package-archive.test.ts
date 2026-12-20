@@ -682,7 +682,7 @@ describe('the bot transport digest', () => {
           identitySha256: 'a1af8e8f451990ae82d10f2792bc39fceb1f78bac7712e2da44f6b3363091472'
         }
       ])
-    ).toBe('fd68e847c6e36d4d82b19e37f745b76b349ead260de0cd56fd65562b21f2c26e')
+    ).toBe('93582bea6b4710ea32769be9e50baa755da22acbf53a28677cd775e138b6274d')
     expect(
       describeObservedSkillFile('SOUL.md', Buffer.from('# Crafted\r\nShips on Fridays.\r\n'), false)
         .identitySha256

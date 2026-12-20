@@ -39,9 +39,9 @@ export function createMobileE2EEV2Fixture(): {
 }
 
 export const MOBILE_E2EE_V2_VECTOR = {
-  transcriptLength: 1347,
-  transcriptHashHex: 'ca6385f8bbf64a223fdd59587bfb67e2373891ce9e6d85ab41df8b7a20a168e3',
-  mobileToDesktopKeyHex: 'df17ff534df77fd3a30999f4e6200c8fcedefbb15d369301ca62c3cdfea9559a',
-  desktopToMobileKeyHex: '71365fcf8212a6d63caf909ee28de3c8f689682ef298a374136055e0ab1cde4a',
-  sessionIdHex: '339ae1f2bdff63481857d2813c2f19dd1f5aa4824705d5e5daeb25dae7b9196e'
+  transcriptLength: 1356,
+  transcriptHashHex: 'f1c143ed2a0559e6cf37cf2923dc83304a5b65ba675f6e3e875c05583983ecdb',
+  mobileToDesktopKeyHex: '20973f54ada515b6d1863953f6dfa6a1b0d5fceb9889126c374936f773f6bc48',
+  desktopToMobileKeyHex: 'e2220191fe924d2377072af157a0520606b0f08087187cda72a46f90ccc2748f',
+  sessionIdHex: 'c67a588072a0fd18d7807dad846ea40dc24a0506c870b19eacd01e90df0e4194'
 } as const

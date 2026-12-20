@@ -754,9 +754,6 @@
           "detectedServers_one": "{{detected}} detected · {{count}} server",
           "detectedServers_other": "{{detected}} detected · {{count}} servers"
         },
-        "MobileSettingsPane": {
-          "androidApkLabel": "Android APK"
-        },
         "OrchestrationSkillAgentCoverage": {
           "fullCoverage_one": "All 1 detected agent has the skill.",
           "fullCoverage_other": "All {{value0}} detected agents have the skill."
@@ -995,17 +992,9 @@
           "showMore_one": "Show {{count}} more line",
           "showMore_other": "Show {{count}} more lines"
         },
-        "SidebarFeedbackDialog": {
-          "26108d3699": "Join Discord",
-          "3460258a54": "Follow on X"
-        },
         "SidebarRepositoryFilterSection": {
           "selectedProjects_one": "{{count}} project",
           "selectedProjects_other": "{{count}} projects"
-        },
-        "SidebarSettingsHelpMenu": {
-          "c4f8e1b72a": "X",
-          "eb9884e55b": "Discord"
         },
         "SidebarWorkspaceOptionsMenu": {
           "optionsActiveFilters_one": "Workspace options ({{count}} filter active)",
@@ -3491,21 +3480,10 @@
   },
   "perient": {
     "studio": {
-      "action": {
-        "close": "Close Studio"
-      },
       "closeGuard": {
         "descriptionEdits_one": "You have 1 unsent edit that will be discarded. Posted comments stay saved.",
         "descriptionEdits_other": "You have {{count}} unsent edits that will be discarded. Posted comments stay saved."
-      },
-      "critique": {
-        "briefTemplate": "Review {{url}} across Designer (0%), Critic (40%), Brand (20%), Accessibility (20%), and Copy (20%) with a 0-10 score per panelist and concrete must-fixes.",
-        "idleBody": "Five panelists (Designer, Critic, Brand, Accessibility, Copy) score the page across iterative rounds.",
-        "sentDetail": "Follow scored results in the agent thread. Live score streaming is not wired yet, so panelist scores stay empty here until replies stream."
-      },
-      "drawerAria": "Ceruden Studio inspector",
-      "toolbarAria": "Ceruden Studio toolbar",
-      "webUnavailableBody": "Ceruden Studio inspects an embedded desktop browser view and is unavailable on paired web."
+      }
     }
   },
   "pet": {

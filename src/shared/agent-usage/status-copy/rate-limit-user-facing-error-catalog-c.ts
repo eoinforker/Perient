@@ -15,7 +15,7 @@ export const KNOWN_RATE_LIMIT_ERRORS_C: RateLimitKnownError[] = [
       'No GitHub Copilot CLI sign-in found on this computer — run `copilot login` in a terminal.'
   },
   {
-    test: /^No GitHub Copilot CLI sign-in found in WSL \((.+)\) — run `copilot login` there\.$/,
+    test: /^No GitHub Copilot CLI sign-in found in WSL \((.+)\) \u2014 run `copilot login` there\.$/,
     key: 'auto.lib.rateLimits.errors.copilotNoWslSignIn',
     fallback:
       'No GitHub Copilot CLI sign-in found in WSL ({{distro}}) — run `copilot login` there.',

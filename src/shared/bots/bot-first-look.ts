@@ -35,7 +35,7 @@ function areaOfCommand(command: string): FirstLookArea | null {
     if ((first === 'claude' || first === 'codex') && second === 'mcp') {
       return 'tools'
     }
-    if (first && /ceruden/i.test(first)) {
+    if (first && /ceru/i.test(first)) {
       if (second === 'repo' && third === 'list') {
         return 'projects'
       }

@@ -3,7 +3,7 @@ import { monogramFontScale, monogramWidthEm, suggestRepoMonogram } from './repo-
 
 describe('suggestRepoMonogram', () => {
   it('abbreviates names the way people do', () => {
-    expect(suggestRepoMonogram('ceru')).toBe('CE')
+    expect(suggestRepoMonogram('ceruden')).toBe('CE')
     expect(suggestRepoMonogram('ceruden-internal')).toBe('CI')
     expect(suggestRepoMonogram('myApp')).toBe('MA')
     expect(suggestRepoMonogram('terraform_modules')).toBe('TM')
@@ -19,9 +19,9 @@ describe('suggestRepoMonogram', () => {
   })
 
   it('steps to another abbreviation when one is taken', () => {
-    expect(suggestRepoMonogram('ceru', ['CE'])).toBe('CR')
+    expect(suggestRepoMonogram('ceruden', ['CE'])).toBe('CR')
     expect(suggestRepoMonogram('ceruden-internal', ['CI'])).toBe('CE')
-    expect(suggestRepoMonogram('ceru', ['ce', 'CR'])).toBe('CD')
+    expect(suggestRepoMonogram('ceruden', ['ce', 'CR'])).toBe('CD')
   })
 
   it('always uses the first character for non-Latin scripts even when taken', () => {

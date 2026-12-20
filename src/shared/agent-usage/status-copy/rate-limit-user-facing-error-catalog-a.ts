@@ -106,7 +106,7 @@ export const KNOWN_RATE_LIMIT_ERRORS_A: RateLimitKnownError[] = [
     fallback: 'Kimi session expired — run kimi in the default WSL distro, then retry usage.'
   },
   {
-    test: /^Kimi session expired — run kimi inside WSL \((.+)\), then retry usage\.$/i,
+    test: /^Kimi session expired \u2014 run kimi inside WSL \((.+)\), then retry usage\.$/i,
     key: 'auto.lib.rateLimits.errors.kimiSessionExpiredWsl',
     fallback: 'Kimi session expired — run kimi inside WSL ({{distro}}), then retry usage.',
     vars: (m) => ({ distro: m[1] ?? '' })

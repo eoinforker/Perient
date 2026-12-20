@@ -51,6 +51,7 @@ describe('account-deletion-service', () => {
     vi.useFakeTimers()
     vi.setSystemTime(FIXED_NOW_MS)
     installFakeAppEnvironment({ isPackaged: () => true })
+    vi.stubEnv('CERUDEN_CLOUD_API_URL', 'https://login.ceruden.com')
     state.profile = {
       id: 'local-default',
       name: 'Personal',
@@ -77,6 +78,7 @@ describe('account-deletion-service', () => {
 
   afterEach(() => {
     vi.useRealTimers()
+    vi.unstubAllEnvs()
     installFakeAppEnvironment()
     setMainHttpClient(null)
   })

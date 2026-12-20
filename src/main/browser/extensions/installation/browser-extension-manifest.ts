@@ -70,7 +70,7 @@ export function resolveInsideExtensionDirectory(
 }
 
 async function readJson(path: string): Promise<unknown> {
-  return JSON.parse((await readFile(path, 'utf8')).replace(/^﻿/, ''))
+  return JSON.parse((await readFile(path, 'utf8')).replace(/^\ufeff/, ''))
 }
 
 /** Why: store manifests name themselves `__MSG_key__`; Settings must show the real name even when unloaded. */
