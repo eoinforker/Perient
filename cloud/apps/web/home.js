@@ -7,6 +7,13 @@
   const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel))
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
+  // Direction preview: night (default), paper, cobalt
+
+  const dirParam = new URLSearchParams(location.search).get('dir')
+  const dir = ['night', 'paper', 'cobalt'].includes(dirParam) ? dirParam : 'night'
+  root.dataset.dir = dir
+  $$('.dir-switch a').forEach((a) => a.classList.toggle('is-active', a.dataset.dirLink === dir))
+
   const DEN = [
     ['A1', 'Critic', 'Reviews every change before it merges and catches colors that drift.'],
     ['E1', 'Wave', 'Says hello, shows you around and handles quick questions.'],
