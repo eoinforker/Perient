@@ -123,13 +123,15 @@ body.blog-page {
   align-items: center;
   gap: 10px;
   margin: 0 0 clamp(14px, 1.8vw, 24px);
-  padding: 8px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 8px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
-  background: rgba(7, 26, 49, 0.32);
+  background: rgba(7, 26, 49, 0.34);
   color: #fff;
-  font-family: var(--an-round);
-  font-size: clamp(13.5px, 1vw, 16px);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(12.5px, 0.8rem, 14px);
+  letter-spacing: 0.01em;
   line-height: 1;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -148,20 +150,21 @@ body.blog-page {
   margin: 0;
   font-family: var(--an-display);
   font-weight: 400;
-  font-size: clamp(40px, 11.2vw, 162px);
-  line-height: 1.02;
+  font-size: clamp(24px, 7.3vw, 104px);
+  line-height: 1;
   letter-spacing: 0;
   color: #fff;
+  white-space: nowrap;
   text-shadow: 0 3px 0 rgba(2, 20, 80, 0.12);
 }
 
 .blog-lede {
-  max-width: 600px;
-  margin: clamp(18px, 1.8vw, 28px) 0 0;
-  font-family: var(--an-round);
-  font-size: clamp(16.5px, 1.28vw, 21px);
+  max-width: 560px;
+  margin: clamp(16px, 1.5vw, 24px) 0 0;
+  font-family: var(--font-sans);
+  font-size: clamp(15.5px, 1.02rem, 19px);
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.95);
+  color: rgba(255, 255, 255, 0.92);
   text-shadow: 0 0 0.3em rgba(0, 0, 0, 0.14);
 }
 
@@ -185,10 +188,11 @@ body.blog-page {
 
 .blog-bar-title {
   margin: 0;
-  font-family: var(--an-round);
-  font-weight: 400;
-  font-size: clamp(22px, 2vw, 32px);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(20px, 1.75vw, 28px);
   line-height: 1.1;
+  letter-spacing: -0.03em;
   color: var(--an-ink);
 }
 
@@ -200,14 +204,16 @@ body.blog-page {
 
 .blog-filter {
   appearance: none;
-  height: clamp(34px, 2.5vw, 42px);
-  padding: 0 clamp(12px, 1vw, 17px);
+  height: clamp(32px, 2.3vw, 38px);
+  padding: 0 clamp(11px, 0.85rem, 16px);
   border: 1.5px solid transparent;
-  border-radius: 0.62rem;
+  border-radius: 0.55rem;
   background: var(--an-ink);
   color: #fff;
-  font-family: var(--an-round);
-  font-size: clamp(13px, 0.92vw, 15.5px);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(12px, 0.72rem, 13.5px);
+  letter-spacing: 0.01em;
   line-height: 1;
   cursor: pointer;
   transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease, filter 0.2s ease;
@@ -427,16 +433,16 @@ body.blog-page {
 }
 
 .cover-critic .cover-shot {
-  right: -13%;
-  bottom: -19%;
-  width: 56%;
+  right: -10%;
+  bottom: -16%;
+  width: 72%;
   transform: rotate(4deg);
 }
 
 .cover-critic .cover-pet {
-  left: 8%;
+  left: 7%;
   bottom: 8%;
-  width: clamp(46px, 4.2vw, 72px);
+  width: clamp(56px, 5.2vw, 92px);
   rotate: 5deg;
 }
 
@@ -459,16 +465,16 @@ body.blog-page {
 
 .cover-pets {
   position: absolute;
-  right: 3%;
-  bottom: 4%;
+  right: 2%;
+  bottom: 0;
   z-index: 2;
   display: flex;
   align-items: flex-end;
-  width: 60%;
+  width: 88%;
 }
 
 .cover-pets img {
-  width: 29%;
+  width: 31%;
   height: auto;
   margin-left: -5%;
   filter: drop-shadow(0 10px 12px rgba(40, 60, 0, 0.26));
@@ -495,10 +501,11 @@ body.blog-page {
 .cover-logo .cover-mark {
   position: absolute;
   top: 12%;
-  right: 5%;
+  left: 50%;
   z-index: 2;
-  width: 29%;
+  width: 34%;
   color: var(--an-blue);
+  transform: translateX(-50%);
   filter: drop-shadow(0 14px 20px rgba(2, 10, 40, 0.45));
 }
 
@@ -510,11 +517,12 @@ body.blog-page {
 
 .cover-swatches {
   position: absolute;
-  left: 7%;
-  bottom: 8%;
+  left: 50%;
+  bottom: 9%;
   z-index: 2;
   display: flex;
   gap: 7px;
+  transform: translateX(-50%);
 }
 
 .cover-swatches i {
@@ -549,16 +557,16 @@ body.blog-page {
 }
 
 .cover-pocket .cover-shot {
-  right: -7%;
+  right: -8%;
   bottom: -14%;
-  width: 52%;
-  transform: rotate(3deg);
+  width: 72%;
+  transform: rotate(-3deg);
 }
 
 .cover-pocket .cover-pet {
-  left: 7%;
-  bottom: 7%;
-  width: clamp(46px, 4.2vw, 74px);
+  left: 8%;
+  bottom: 8%;
+  width: clamp(54px, 5vw, 90px);
   rotate: -5deg;
 }
 
@@ -571,16 +579,16 @@ body.blog-page {
 }
 
 .cover-local .cover-shot {
-  right: -9%;
+  right: -8%;
   bottom: -15%;
-  width: 55%;
-  transform: rotate(4deg);
+  width: 74%;
+  transform: rotate(3deg);
 }
 
 .cover-local .cover-pet {
   left: 8%;
-  bottom: 6%;
-  width: clamp(44px, 4vw, 70px);
+  bottom: 7%;
+  width: clamp(52px, 4.8vw, 86px);
   rotate: 4deg;
 }
 
@@ -604,7 +612,7 @@ body.blog-page {
   flex-wrap: wrap;
   gap: 6px;
   margin: 0;
-  font-family: var(--an-round);
+  font-family: var(--font-sans);
   font-size: clamp(12px, 0.88vw, 14px);
   line-height: 1.3;
   color: var(--an-blue-deep);
@@ -612,11 +620,11 @@ body.blog-page {
 
 .blog-title {
   margin: 0;
-  font-family: var(--an-round);
-  font-weight: 400;
-  font-size: clamp(20px, 1.72vw, 28px);
-  line-height: 1.16;
-  letter-spacing: -0.005em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(18px, 1.35rem, 25px);
+  line-height: 1.2;
+  letter-spacing: -0.028em;
   color: var(--an-ink);
   text-wrap: balance;
 }
@@ -631,22 +639,23 @@ body.blog-page {
 }
 
 .blog-card--feature .blog-title {
-  max-width: 18ch;
-  font-size: clamp(28px, 2.8vw, 46px);
-  line-height: 1.08;
+  max-width: 16ch;
+  font-size: clamp(28px, 2.5vw, 40px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
 
 .blog-excerpt {
   margin: 0;
-  font-family: var(--an-round);
-  font-size: clamp(14.5px, 1.06vw, 17px);
+  font-family: var(--font-sans);
+  font-size: clamp(13.5px, 0.86rem, 16.5px);
   line-height: 1.55;
-  color: #4d6a86;
+  color: #47647f;
 }
 
 .blog-card--feature .blog-excerpt {
-  max-width: 48ch;
-  font-size: clamp(16px, 1.2vw, 19px);
+  max-width: 44ch;
+  font-size: clamp(15.5px, 1.02rem, 19px);
 }
 
 .blog-byline {
@@ -663,7 +672,7 @@ body.blog-page {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--an-round);
+  font-family: var(--font-sans);
   font-size: clamp(12.5px, 0.92vw, 14.5px);
   color: var(--an-ink);
 }
@@ -703,7 +712,7 @@ body.blog-page {
   border-radius: 1rem;
   background: #fff;
   color: var(--an-ink);
-  font-family: var(--an-round);
+  font-family: var(--font-sans);
   font-size: 18px;
   text-align: center;
 }
@@ -766,10 +775,11 @@ body.blog-page {
 
 .blog-cta-title {
   margin: 0;
-  font-family: var(--an-display);
-  font-weight: 400;
-  font-size: clamp(42px, 5vw, 86px);
-  line-height: 1.02;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(32px, 3.9vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   color: #fff;
 }
 
@@ -796,7 +806,7 @@ body.blog-page {
   border-radius: 999px;
   background: var(--an-lime);
   color: var(--an-ink);
-  font-family: var(--an-round);
+  font-family: var(--font-sans);
   font-size: clamp(15px, 1.1vw, 18px);
   white-space: nowrap;
   transition: transform 0.2s var(--ease-out);
@@ -857,7 +867,7 @@ body.blog-page {
   border-radius: 999px;
   background: rgba(7, 26, 49, 0.28);
   color: #fff;
-  font-family: var(--an-round);
+  font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1;
   transition: background-color 0.2s ease, transform 0.2s ease;
@@ -885,24 +895,24 @@ body.blog-page {
 }
 
 .blog-article-title {
-  max-width: 18ch;
+  max-width: 17ch;
   margin: 0;
-  font-family: var(--an-round);
-  font-weight: 400;
-  font-size: clamp(36px, 5.2vw, 84px);
-  line-height: 1.04;
-  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(34px, 4.4vw, 70px);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
   color: #fff;
   text-wrap: balance;
 }
 
 .blog-article-excerpt {
-  max-width: 620px;
-  margin: clamp(16px, 1.6vw, 24px) 0 0;
-  font-family: var(--an-round);
-  font-size: clamp(17px, 1.32vw, 22px);
+  max-width: 56ch;
+  margin: clamp(14px, 1.4vw, 20px) 0 0;
+  font-family: var(--font-sans);
+  font-size: clamp(16px, 1.08rem, 20px);
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.95);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .blog-article-byline {
@@ -911,7 +921,7 @@ body.blog-page {
   align-items: center;
   gap: 10px 16px;
   margin-top: clamp(18px, 2vw, 28px);
-  font-family: var(--an-round);
+  font-family: var(--font-sans);
   font-size: clamp(14px, 1vw, 16px);
   color: #fff;
 }
@@ -957,7 +967,7 @@ body.blog-page {
 }
 
 .blog-article-cover .blog-cover .cover-shot {
-  width: 46%;
+  width: 54%;
 }
 
 .blog-article-cover .blog-cover .cover-pets {
@@ -965,12 +975,12 @@ body.blog-page {
 }
 
 .blog-article-body {
-  max-width: 720px;
+  max-width: 700px;
   margin: 0 auto;
-  font-family: var(--an-round);
-  font-size: clamp(17px, 1.25vw, 21px);
-  line-height: 1.62;
-  color: #213b56;
+  font-family: var(--font-sans);
+  font-size: clamp(16px, 1.06rem, 19.5px);
+  line-height: 1.65;
+  color: #2b4a65;
 }
 
 .blog-article-body p {
@@ -978,18 +988,20 @@ body.blog-page {
 }
 
 .blog-article-body .blog-lead {
-  font-size: clamp(20px, 1.55vw, 26px);
+  font-size: clamp(19px, 1.38vw, 24px);
   line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   color: var(--an-ink);
 }
 
 .blog-article-body h2 {
-  margin: 1.9em 0 0.5em;
-  font-family: var(--an-round);
-  font-weight: 400;
-  font-size: clamp(26px, 2.4vw, 38px);
-  line-height: 1.12;
-  letter-spacing: -0.008em;
+  margin: 1.8em 0 0.5em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(23px, 1.85vw, 32px);
+  line-height: 1.14;
+  letter-spacing: -0.032em;
   color: var(--an-ink);
 }
 
@@ -1020,12 +1032,14 @@ body.blog-page {
 
 .blog-article-body blockquote {
   margin: 1.6em 0;
-  padding: clamp(20px, 2.4vw, 34px);
+  padding: clamp(20px, 2.2vw, 30px);
   border-radius: 1rem;
   background: var(--an-electric);
   color: #fff;
-  font-size: clamp(20px, 1.7vw, 28px);
-  line-height: 1.32;
+  font-size: clamp(18px, 1.45vw, 25px);
+  font-weight: 500;
+  line-height: 1.36;
+  letter-spacing: -0.02em;
 }
 
 .blog-article-body blockquote p {
@@ -1034,12 +1048,14 @@ body.blog-page {
 
 .blog-article-body .blog-callout {
   margin: 1.6em 0;
-  padding: clamp(20px, 2.4vw, 34px);
+  padding: clamp(18px, 2vw, 28px);
   border-radius: 1rem;
   background: var(--an-lime);
   color: var(--an-ink);
-  font-size: clamp(18px, 1.4vw, 22px);
+  font-size: clamp(16px, 1.2vw, 20px);
+  font-weight: 500;
   line-height: 1.45;
+  letter-spacing: -0.01em;
 }
 
 .blog-article-body .blog-callout p {
@@ -1101,7 +1117,7 @@ body.blog-page {
   border-radius: 999px;
   background: var(--an-lime);
   color: var(--an-ink);
-  font-family: var(--an-round);
+  font-family: var(--font-sans);
   font-size: clamp(15px, 1.05vw, 18px);
   line-height: 1;
   transition: transform 0.2s var(--ease-out);
@@ -1122,9 +1138,10 @@ body.blog-page {
 
 .blog-post-more h2 {
   margin: 0 0 clamp(18px, 2vw, 28px);
-  font-family: var(--an-round);
-  font-weight: 400;
-  font-size: clamp(24px, 2.2vw, 34px);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(22px, 1.9vw, 30px);
+  letter-spacing: -0.03em;
   color: var(--an-ink);
 }
 

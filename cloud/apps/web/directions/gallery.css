@@ -17,26 +17,34 @@
   gap: 18px;
 }
 
+@font-face {
+  font-family: "Ani Display";
+  src: url("./ani/fonts/ani-display.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 .gal-brand {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: #0b57ee;
-  font-family: var(--font-round);
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1;
+  color: var(--navy);
+  font-family: "Ani Display", "Arial Rounded MT Bold", Arial, sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.88;
 }
 
 .gal-mark {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: #0b57ee;
-  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 0;
+  background: transparent;
+  color: #24c0fe;
 }
 
 .gal-brand em {
@@ -302,5 +310,26 @@
     height: 34px;
     padding: 0 12px;
     font-size: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .gal-brand {
+    gap: 7px;
+    font-size: 23px;
+  }
+
+  .gal-mark {
+    width: 25px;
+    height: 25px;
+  }
+
+  .gal-mark svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .gal-brand em {
+    display: none;
   }
 }

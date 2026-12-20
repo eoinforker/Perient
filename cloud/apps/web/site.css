@@ -17,14 +17,28 @@
   unicode-range: U+0000-00FF, U+2000-206F, U+2190-2193, U+2212;
 }
 
+@font-face {
+  font-family: "Ani Display";
+  src: url("./assets/fonts/AniDisplay.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --ceru: #0a8cff;
   --ceru-deep: #0050d8;
   --sun: #ffd23f;
   --hot: #ff5b1f;
   --leaf: #18d18b;
+  --brand-blue: #24c0fe;
+  --brand-electric: #115ef3;
+  --brand-lime: #adff00;
+  --brand-pink: #ff4d8d;
+  --brand-orange: #ff6f2a;
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-brand: "Ani Display", "Arial Rounded MT Bold", Arial, sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
   --wrap: 1180px;
@@ -475,7 +489,7 @@ html[data-theme="obsidian"] .icon-moon {
 /* Brand */
 
 .nav-mark {
-  color: var(--cerulean);
+  color: var(--brand-blue);
   transition: transform 300ms var(--ease-spring);
 }
 
@@ -484,17 +498,47 @@ html[data-theme="obsidian"] .icon-moon {
 }
 
 .nav-word {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.055em;
+  font-family: var(--font-brand);
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.88;
+}
+
+.brand-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-lock .brand-mark {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: var(--brand-blue);
+}
+
+.brand-lock .brand-word {
+  font-family: var(--font-brand);
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.88;
+  color: var(--ink);
+}
+
+.brand-nose {
+  fill: var(--brand-orange);
+  stroke: var(--brand-orange);
 }
 
 .bigword {
-  margin: 80px 0 -0.16em;
-  font-size: clamp(96px, 25vw, 380px);
-  line-height: 0.8;
-  font-weight: 750;
-  letter-spacing: -0.075em;
+  margin: 64px 0 -0.05em;
+  font-family: var(--font-brand);
+  font-size: clamp(64px, 9.4vw, 168px);
+  line-height: 0.9;
+  font-weight: 400;
+  letter-spacing: 0;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -510,8 +554,8 @@ html[data-theme="obsidian"] .bigword {
 }
 
 .nav-nose {
-  fill: var(--ember);
-  stroke: var(--ember);
+  fill: var(--brand-orange);
+  stroke: var(--brand-orange);
   stroke-width: 2.2;
   stroke-linejoin: round;
 }

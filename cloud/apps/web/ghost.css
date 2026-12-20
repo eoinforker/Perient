@@ -1,7 +1,7 @@
 /* Ghost-style cinematic nav and hero, with supermemory paper motifs */
 
 .home {
-  --g-orange: #ff5517;
+  --g-orange: #ff6f2a;
   --g-orange-soft: #ff8a54;
   --g-peach: #fbc499;
   --g-blue: #006ddf;
@@ -246,8 +246,8 @@
 }
 
 .home .nav.g-nav .g-brand .nav-mark {
-  width: 25px;
-  height: 25px;
+  width: 28px;
+  height: 28px;
   color: #fff;
   transition: transform 300ms var(--ease-spring);
 }
@@ -257,15 +257,16 @@
 }
 
 .home .nav.g-nav .g-brand .nav-nose {
-  fill: var(--g-orange);
-  stroke: var(--g-orange);
+  fill: var(--brand-orange, #ff6f2a);
+  stroke: var(--brand-orange, #ff6f2a);
 }
 
 .g-brand-word {
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  font-family: var(--font-brand);
+  font-size: 27px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.88;
   color: #fff;
 }
 
@@ -284,13 +285,12 @@
   font-weight: 500;
   letter-spacing: 0.035em;
   text-transform: uppercase;
-  color: var(--g-orange);
-  transition: opacity 160ms ease;
+  color: #fff;
+  transition: color 160ms ease, opacity 160ms ease;
 }
 
 .g-nav-download:hover {
-  color: var(--g-orange);
-  opacity: 0.65;
+  color: #adff00;
 }
 
 .home .nav.g-nav .g-nav-icon {
@@ -359,13 +359,16 @@
   color: var(--ink);
 }
 
-.home .nav.g-nav.is-past .g-brand,
+.home .nav.g-nav.is-past .g-brand {
+  color: var(--ink);
+}
+
 .home .nav.g-nav.is-past .g-brand-word {
   color: var(--ink);
 }
 
 .home .nav.g-nav.is-past .g-brand .nav-mark {
-  color: var(--ink);
+  color: var(--brand-blue, #24c0fe);
 }
 
 .home .nav.g-nav.is-past .g-nav-icon {
@@ -378,12 +381,12 @@
 }
 
 .home .nav.g-nav.is-past .g-nav-download {
-  color: #e0480f;
+  color: #115ef3;
 }
 
 .g-nav :focus-visible,
 .g-hero :focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid #115ef3;
   outline-offset: 3px;
 }
 
@@ -1442,12 +1445,12 @@
   }
 
   .g-brand-word {
-    font-size: 18px;
+    font-size: 21px;
   }
 
   .home .nav.g-nav .g-brand .nav-mark {
-    width: 22px;
-    height: 22px;
+    width: 23px;
+    height: 23px;
   }
 
   .g-hero {

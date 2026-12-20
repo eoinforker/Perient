@@ -18,12 +18,13 @@
       property="og:description"
       content="Point at your running app, say what should change, and a den of coding agents builds it. Free, open source, local-first."
     />
-    <meta property="og:image" content="./assets/og-perient.png" />
+    <meta property="og:image" content="./assets/og-ceruden.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="alternate" type="text/markdown" href="./index.md" title="Ceruden (Markdown)" />
     <link rel="preload" href="./assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <script>!function(){try{var t=localStorage.getItem('ceruden-site-theme');var r=t==='daylight'||t==='obsidian'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'obsidian':'daylight');document.documentElement.dataset.theme=r;}catch(e){}}();</script>
+    <link rel="preload" href="./assets/fonts/AniDisplay.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="./assets/theme-init.js"></script>
     <link rel="stylesheet" href="./site.css" />
     <link rel="stylesheet" href="./home.css" />
     <link rel="stylesheet" href="./ghost.css" />
@@ -56,7 +57,7 @@
           <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
         </nav>
         <a class="g-brand" href="./" aria-label="Ceruden home">
-          <svg class="nav-mark" width="25" height="25" viewBox="-2 -2 68 68" aria-hidden="true"><path d="M27.5 19.5L18 3L6.5 31L25.5 50.5M36.5 19.5L46 3L57.5 31L38.5 50.5" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="nav-nose" d="M28.4 56.4H35.6L32 61Z" stroke-width="2.2" stroke-linejoin="round"/><path class="nav-eyes" d="M20 30.5q3.5 3 7 0M37 30.5q3.5 3 7 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+          <svg class="nav-mark" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="nav-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
           <span class="g-brand-word">ceruden</span>
         </a>
         <div class="g-nav-actions">
@@ -526,8 +527,11 @@
       <div class="hp-bigword" aria-hidden="true">ceruden</div>
       <div class="hp-wrap hp-footcard">
         <div class="hp-footbrand">
-          <b>ceruden</b>
-          <span>Made with care, and a fox called Cerufox.</span>
+          <div class="brand-lock">
+            <svg class="brand-mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="brand-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
+            <b class="brand-word">ceruden</b>
+          </div>
+          <span>Made with care, by Ceru and the den.</span>
         </div>
         <nav class="hp-footlinks" aria-label="Footer">
           <a href="./plugins.html">Plugins</a>

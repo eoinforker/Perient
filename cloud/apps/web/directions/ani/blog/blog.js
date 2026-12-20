@@ -35,17 +35,16 @@
       more: ['critic-never-blinks', 'the-den-is-the-product', 'a-logo-that-barks-in-pixels']
     },
     'critic-never-blinks': {
-      title: 'Critic never blinks',
+      title: 'How Critic reviews a change',
       category: 'Process',
       badge: 'pink',
       date: 'December 11, 2026',
       read: '4 min read',
       byline: 'Team Ceruden',
-      excerpt: 'How one very picky companion checks every pixel, breakpoint and focus ring while you keep clicking.',
+      excerpt: 'Inside the picky companion that checks each pixel, breakpoint and focus ring before you see the change.',
       coverClass: 'cover-critic',
       coverInner:
         '<span class="cover-pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
-        '<span class="cover-word">Critic<br>never<br>blinks</span>' +
         '<img class="cover-shot" src="' + A + '/screens/artifacts-genui.webp" width="1280" height="778" alt="" draggable="false" />' +
         '<img class="cover-pet" src="' + A + '/mascots/A1.webp" width="512" height="512" alt="" draggable="false" />',
       body:
@@ -62,17 +61,16 @@
       more: ['design-on-your-real-app', 'the-den-is-the-product', 'local-first-is-a-feature']
     },
     'the-den-is-the-product': {
-      title: 'The den is the product',
+      title: 'Meet the den',
       category: 'Agents',
       badge: 'lime',
       date: 'December 4, 2026',
       read: '5 min read',
       byline: 'Team Ceruden',
-      excerpt: 'Twenty companions, one shared workspace. Why we gave every agent a name, a face and a point of view.',
+      excerpt: 'Twenty companions, one workspace. Why every agent has a name, a face and a job.',
       coverClass: 'cover-den',
       coverInner:
         '<span class="cover-pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' +
-        '<span class="cover-word">The den<br>is the<br>product</span>' +
         '<span class="cover-pets" aria-hidden="true"><img src="' + A + '/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="' + A + '/mascots/B1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="' + A + '/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="' + A + '/mascots/R3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>',
       body:
         '<p class="blog-lead">A single chat box is a lonely way to build software. Ceruden gives you a den.</p>' +
@@ -87,16 +85,15 @@
       more: ['design-on-your-real-app', 'critic-never-blinks', 'local-first-is-a-feature']
     },
     'a-logo-that-barks-in-pixels': {
-      title: 'A logo that barks in pixels',
+      title: 'A mark built from pixels',
       category: 'Craft',
       badge: 'pink',
       date: 'November 27, 2026',
       read: '3 min read',
       byline: 'Team Ceruden',
-      excerpt: 'Why Ceruden\'s new wordmark, Ceru\'s face and a very rounded display face finally feel like one family.',
+      excerpt: 'How a pixel-block wordmark and Ceru\'s new face became one family.',
       coverClass: 'cover-logo',
       coverInner:
-        '<span class="cover-word">A logo<br>that barks<br>in pixels</span>' +
         '<span class="cover-mark" aria-hidden="true"><svg viewBox="-2 -2 68 68"><path d="M27.5 19.5L18 3L6.5 31L25.5 50.5M36.5 19.5L46 3L57.5 31L38.5 50.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 56.4H35.6L32 61Z" fill="#ff6f2a" stroke="#ff6f2a" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 30.5q3.5 3 7 0M37 30.5q3.5 3 7 0" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></span>' +
         '<span class="cover-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>',
       body:
@@ -111,17 +108,16 @@
       more: ['design-on-your-real-app', 'the-phone-in-your-pocket', 'the-den-is-the-product']
     },
     'the-phone-in-your-pocket': {
-      title: 'The phone in your pocket',
+      title: 'Ceruden in your pocket',
       category: 'Releases',
       badge: 'ink',
       date: 'November 20, 2026',
       read: '4 min read',
       byline: 'Team Ceruden',
-      excerpt: 'How the Ceruden phone companion keeps you close to the den, end to end encrypted, without a cloud queue.',
+      excerpt: 'The phone companion keeps you close to the den, end to end encrypted, with no cloud queue.',
       coverClass: 'cover-pocket',
       coverInner:
         '<span class="cover-pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
-        '<span class="cover-word">The phone<br>in your<br>pocket</span>' +
         '<img class="cover-shot" src="' + A + '/screens/hero-daylight.webp" width="1440" height="873" alt="" draggable="false" />' +
         '<img class="cover-pet" src="' + A + '/mascots/F1.webp" width="512" height="512" alt="" draggable="false" />',
       body:
@@ -136,17 +132,16 @@
       more: ['design-on-your-real-app', 'local-first-is-a-feature', 'critic-never-blinks']
     },
     'local-first-is-a-feature': {
-      title: 'Local-first is a feature',
+      title: 'Local-first by default',
       category: 'Craft',
       badge: 'pink',
       date: 'November 13, 2026',
       read: '4 min read',
       byline: 'Team Ceruden',
-      excerpt: 'Your code, keys and sessions stay on your Mac. Here is why that makes the whole den faster and calmer.',
+      excerpt: 'Your code, keys and sessions stay on your Mac. That makes the den faster and calmer.',
       coverClass: 'cover-local',
       coverInner:
         '<span class="cover-pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' +
-        '<span class="cover-word">Local<br>first is<br>a feature</span>' +
         '<img class="cover-shot" src="' + A + '/screens/harness-hud.webp" width="1440" height="875" alt="" draggable="false" />' +
         '<img class="cover-pet" src="' + A + '/mascots/A1.webp" width="512" height="512" alt="" draggable="false" />',
       body:

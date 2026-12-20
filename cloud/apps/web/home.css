@@ -4282,12 +4282,13 @@ body.home::after {
 }
 
 .hp-bigword {
-  margin: 84px 0 -0.13em;
-  padding-bottom: 0.06em;
-  font-size: clamp(96px, 25vw, 380px);
-  line-height: 0.8;
-  font-weight: 750;
-  letter-spacing: -0.075em;
+  margin: 56px 0 -0.04em;
+  padding-bottom: 0.03em;
+  font-family: var(--font-brand);
+  font-size: clamp(64px, 9.4vw, 168px);
+  line-height: 0.9;
+  font-weight: 400;
+  letter-spacing: 0;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -4315,15 +4316,25 @@ body.home::after {
 
 .hp-footbrand b {
   display: block;
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hp-footbrand .brand-lock {
+  gap: 9px;
+}
+
+.hp-footbrand .brand-lock .brand-word {
+  font-family: var(--font-brand);
+  font-size: 31px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.88;
   color: var(--ink);
 }
 
 .hp-footbrand span {
   display: block;
-  margin-top: 2px;
+  margin-top: 4px;
   font-size: 13px;
   color: var(--ink-3);
 }
