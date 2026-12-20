@@ -7798,3 +7798,327 @@ html[data-theme="obsidian"] .cta-band {
     display: none !important;
   }
 }
+
+/* ==== Hero: flat cobalt editorial billboard with the real product window ==== */
+
+.hero3 {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: calc(var(--nav-h) + 54px) 0 58px;
+  border-radius: 0 0 36px 36px;
+  color: #fff;
+  background: #1b3df5;
+}
+
+.hero3-gridlines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 88px 88px;
+  background-position: center top;
+  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+}
+
+.hero3-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+}
+
+.hero3-copy {
+  max-width: 520px;
+}
+
+.hero3-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 26px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero3-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 4px rgba(255, 210, 63, 0.22);
+}
+
+.hero3-title {
+  margin: 0;
+  font-size: clamp(44px, 5.1vw, 78px);
+  line-height: 0.95;
+  letter-spacing: -0.052em;
+  font-weight: 650;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.hero3-title em {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--sun);
+  padding-right: 0.04em;
+}
+
+.hero3-soft {
+  display: block;
+  margin-top: 0.14em;
+  font-size: 0.55em;
+  font-weight: 550;
+  letter-spacing: -0.036em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.hero3-sub {
+  max-width: 430px;
+  margin: 22px 0 0;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+  text-wrap: pretty;
+}
+
+.hero3-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.hero3-fine {
+  max-width: 400px;
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero3-visual {
+  position: relative;
+  min-width: 0;
+}
+
+.hero3-visual .theatre-frame {
+  border-radius: 14px;
+  box-shadow: 0 46px 90px -40px rgba(3, 6, 80, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.42);
+}
+
+.hero3-sit {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 16px rgba(3, 6, 80, 0.4));
+  animation: desk-bob 6.4s ease-in-out infinite alternate;
+}
+
+.hero3-sit.sit1 {
+  top: -46px;
+  right: 30px;
+  width: 78px;
+  rotate: 8deg;
+}
+
+.hero3-sit.sit2 {
+  bottom: -26px;
+  left: -22px;
+  width: 64px;
+  rotate: -8deg;
+  animation-delay: -2.4s;
+}
+
+.pill-ghost {
+  color: #fff;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.62);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transition: transform 160ms var(--ease-spring), background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.pill-ghost:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #14103a;
+}
+
+.js .hero3-eyebrow,
+.js .hero3-title,
+.js .hero3-sub,
+.js .hero3-ctas,
+.js .hero3-fine {
+  animation: desk-rise 800ms var(--ease-out) both;
+}
+
+.js .hero3-eyebrow { animation-delay: 60ms; }
+.js .hero3-title { animation-delay: 140ms; }
+.js .hero3-sub { animation-delay: 230ms; }
+.js .hero3-ctas { animation-delay: 310ms; }
+.js .hero3-fine { animation-delay: 380ms; }
+
+.js .hero3-visual {
+  animation: hero3-in 900ms var(--ease-out) 180ms both;
+}
+
+@keyframes hero3-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.975);
+  }
+}
+
+@media (max-width: 1080px) {
+  .hero3-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+  }
+
+  .hero3-copy {
+    max-width: 640px;
+  }
+
+  .hero3-title {
+    font-size: clamp(40px, 8.2vw, 64px);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero3 {
+    padding: calc(var(--nav-h) + 34px) 0 42px;
+    border-radius: 0 0 28px 28px;
+  }
+
+  .hero3-sit.sit1 {
+    top: -34px;
+    right: 16px;
+    width: 58px;
+  }
+
+  .hero3-sit.sit2 {
+    bottom: -18px;
+    left: -8px;
+    width: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero3-title {
+    font-size: clamp(38px, 11vw, 52px);
+  }
+
+  .hero3-soft {
+    font-size: 0.58em;
+  }
+
+  .hero3-sub {
+    font-size: 15px;
+  }
+
+  .hero3-fine {
+    font-size: 11.5px;
+  }
+
+  .hero3-visual .theatre-frame {
+    border-radius: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero3-sit,
+  .js .hero3-eyebrow,
+  .js .hero3-title,
+  .js .hero3-sub,
+  .js .hero3-ctas,
+  .js .hero3-fine,
+  .js .hero3-visual {
+    animation: none !important;
+  }
+}
+
+/* Quiet running heads instead of capsule badges, and flat editorial hero fixes */
+
+.sec-pill,
+.sec-pill.dark,
+.feat-row .sec-pill,
+.bench-band .sec-pill,
+.cta-card .sec-pill,
+.colour-row .row-lead .sec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.sec-pill svg,
+.sec-pill.dark svg {
+  width: 12px;
+  height: 12px;
+  color: var(--pink);
+  opacity: 0.85;
+}
+
+.colour-row .row-lead .sec-pill,
+.sec-pill.dark {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.sec-pill::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  margin-left: 2px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.qmark {
+  display: none;
+}
+
+.den-quote {
+  gap: 14px;
+}
+
+.den-quote p {
+  font-size: 20px;
+}
+
+.feat-row .sec-pill,
+.colour-row .row-lead .sec-pill,
+.bench-band .sec-pill,
+.band > .sm-wrap > .sec-pill,
+.cta-card .sec-pill {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+  .hero3-sit {
+    display: none;
+  }
+}
