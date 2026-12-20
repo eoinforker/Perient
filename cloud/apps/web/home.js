@@ -9,6 +9,35 @@
 
   root.dataset.theme = 'daylight'
 
+  // Background + motion skin preview: stripes (default), halftone, gradient
+
+  const bgParam = new URLSearchParams(location.search).get('bg')
+  const bgSkin = ['stripes', 'halftone', 'gradient'].includes(bgParam) ? bgParam : 'stripes'
+  root.dataset.bg = bgSkin
+  $$('.bg-switch a').forEach((a) => a.classList.toggle('is-active', a.dataset.bgLink === bgSkin))
+
+  // Falling particles for the stripes skin
+
+  $$('[data-snow]').forEach((box) => {
+    const count = Number(box.dataset.snow) || 16
+    for (let i = 0; i < count; i += 1) {
+      const flake = document.createElement('i')
+      flake.className = 'snowflake'
+      const x = (i * 53 + 11) % 100
+      const dur = 6 + ((i * 7) % 9) * 0.9
+      const delay = -((i * 11) % 15)
+      const drift = (i % 2 ? 1 : -1) * (30 + ((i * 19) % 60))
+      const size = 3 + (i % 4) * 1.5
+      flake.style.left = `${x}%`
+      flake.style.width = `${size}px`
+      flake.style.height = `${size}px`
+      flake.style.setProperty('--dur', `${dur.toFixed(1)}s`)
+      flake.style.setProperty('--delay', `${delay.toFixed(1)}s`)
+      flake.style.setProperty('--drift', `${drift}px`)
+      box.appendChild(flake)
+    }
+  })
+
   const DEN = [
     ['A1', 'Critic', 'Reviews every change before it merges and catches colors that drift.'],
     ['E1', 'Wave', 'Says hello, shows you around and handles quick questions.'],
