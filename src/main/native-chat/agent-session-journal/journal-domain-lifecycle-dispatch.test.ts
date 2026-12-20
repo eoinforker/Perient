@@ -21,7 +21,7 @@ const target = { sessionId: 'chat-1', epoch: 'e' }
 let dir = ''
 let db: Database
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-failed-start-'))
+  dir = mkdtempSync(join(tmpdir(), 'ceruden-failed-start-'))
   db = new Database(join(dir, 'journal.db'))
   migrateJournalDomainSchema(db)
   ensureAgentSessionAttachmentClaimTables(db)

@@ -1,4 +1,4 @@
-import { childProcessHasExited } from '@orca/process-host/process-tree-termination'
+import { childProcessHasExited } from '@ceruden/process-host/process-tree-termination'
 import {
   sameEndpointIdentity,
   type DaemonPidOwner

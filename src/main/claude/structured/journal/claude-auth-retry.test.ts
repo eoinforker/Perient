@@ -29,7 +29,7 @@ function claudeChat(options?: { externalAuth?: () => boolean }) {
   const send = (message: Record<string, unknown>, startsTurn?: true) =>
     journal.handle({
       type: 'message',
-      sessionId: 'orca',
+      sessionId: 'ceruden',
       observedAt: 1_000,
       message: { session_id: SESSION, parent_tool_use_id: null, ...message },
       ...(startsTurn ? { startsTurn } : {})
@@ -55,7 +55,7 @@ const retry = (status: number, attempt = 3) => ({
   error: 'authentication_failed'
 })
 
-// The result Claude ends a turn with once Orca interrupts it.
+// The result Claude ends a turn with once Ceruden interrupts it.
 const interrupted = {
   type: 'result',
   subtype: 'error_during_execution',

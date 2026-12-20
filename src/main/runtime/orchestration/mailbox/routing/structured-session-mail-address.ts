@@ -1,10 +1,10 @@
 /**
- * A structured agent session as a mail address: `orca_session_id:<id>`, the Orca-minted id every agent is
+ * A structured agent session as a mail address: `ceruden_session_id:<id>`, the Ceruden-minted id every agent is
  * told is its public address. Recipient routing and pointer delivery both read these rules off the
  * durable session record, so the two can never disagree about which sessions mail can reach.
  *
  * The address names a conversation, not one session of it: any session of a `/clear` lineage names
- * the lineage root's address (`canonicalOrcaSessionId`), and mail reaches the lineage's live session.
+ * the lineage root's address (`canonicalCerudenSessionId`), and mail reaches the lineage's live session.
  *
  * A released lease does not end a session: the host stops an idle chat's agent, and the send that
  * points its mail starts it again. For mail, a conversation has ended only when its chat was closed.
@@ -13,13 +13,13 @@
 import type { SessionPartyReader } from '../../addressing/session-party-reader'
 import type { AgentSessionConversationView } from '../../../../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
 import {
-  isOrcaSessionId,
-  type OrcaSessionId
-} from '../../../../../shared/agent-session/identity/orca-session-address'
+  isCerudenSessionId,
+  type CerudenSessionId
+} from '../../../../../shared/agent-session/identity/ceruden-session-address'
 import { ORCHESTRATION_SESSION_CALLER_ERROR_CODES as CODES } from '../../../../../shared/orchestration/orchestration-session-caller-codes'
 import { OrchestrationError } from '../../orchestration-error'
 import {
-  resolveOrcaSessionParty,
+  resolveCerudenSessionParty,
   type OrchestrationSessionParty
 } from '../../addressing/orchestration-party'
 import {
@@ -29,16 +29,16 @@ import {
   type AgentSessionRecordReader
 } from '../../addressing/session-lineage/structured-session-lineage'
 
-export type OrcaAgentSessionLookup =
+export type CerudenAgentSessionLookup =
   | { kind: 'found'; record: AgentSessionConversationView }
-  /** The id is a provider's own session id, which rotates on `/clear`; this names the Orca id. */
-  | { kind: 'provider-id'; orcaSessionId: string }
+  /** The id is a provider's own session id, which rotates on `/clear`; this names the Ceruden id. */
+  | { kind: 'provider-id'; cerudenSessionId: string }
   | { kind: 'unknown' }
 
-export function lookupOrcaAgentSession(
+export function lookupCerudenAgentSession(
   store: AgentSessionRecordReader,
   id: string
-): OrcaAgentSessionLookup {
+): CerudenAgentSessionLookup {
   const record = store.getRecord(id)
   if (record) {
     return { kind: 'found', record }
@@ -51,7 +51,7 @@ export function lookupOrcaAgentSession(
         .find((candidate) =>
           candidate.providerHandleChain.some(({ handle }) => handle.nativeId === id)
         )?.sessionId ?? null)
-  return owner ? { kind: 'provider-id', orcaSessionId: owner } : { kind: 'unknown' }
+  return owner ? { kind: 'provider-id', cerudenSessionId: owner } : { kind: 'unknown' }
 }
 
 export type StructuredSessionMailReach =
@@ -67,7 +67,7 @@ export function structuredSessionMailReach(
   store: AgentSessionRecordReader,
   record: AgentSessionConversationView,
   db: SessionPartyReader | null | undefined,
-  canonicalStore?: Parameters<typeof resolveOrcaSessionParty>[2]
+  canonicalStore?: Parameters<typeof resolveCerudenSessionParty>[2]
 ): StructuredSessionMailReach {
   return deriveStructuredSessionMailReach(
     resolveLineageRunningSession(store, record.sessionId),
@@ -114,7 +114,7 @@ function sessionTabVisibility(
  *  chats. It holds no rows and is dropped with the pass; nothing it answers outlives an await. */
 export type StructuredSessionReachContext = {
   running: (sessionId: string) => LineageRunningSession
-  addressable: (id: OrcaSessionId) => boolean
+  addressable: (id: CerudenSessionId) => boolean
 }
 
 export function createStructuredSessionReachContext(
@@ -153,7 +153,7 @@ export function structuredSessionMailReachWith(
 /** Read-only target admission, shared with consumers holding committed source facts. */
 export function deriveStructuredSessionMailReach(
   running: LineageRunningSession,
-  addressable: (id: OrcaSessionId) => boolean,
+  addressable: (id: CerudenSessionId) => boolean,
   visibility: () => { present: boolean; isListed: (id: string) => boolean } | undefined
 ): StructuredSessionMailReach {
   if (running.kind === 'unverifiable') {
@@ -163,7 +163,7 @@ export function deriveStructuredSessionMailReach(
     return { kind: 'other-host' }
   }
   const live = running.record
-  if (isOrcaSessionId(live.sessionId) && !addressable(live.sessionId)) {
+  if (isCerudenSessionId(live.sessionId) && !addressable(live.sessionId)) {
     // Lost worker identity cannot act through the caller resolver and therefore cannot read mail.
     return { kind: 'ended', reason: 'worker-identity-lost' }
   }
@@ -177,12 +177,12 @@ export function deriveStructuredSessionMailReach(
 
 /** Exclude only proven lost worker identity, which the party resolver refuses in every role. */
 export function addressableSessionParty(
-  sessionId: OrcaSessionId,
+  sessionId: CerudenSessionId,
   db: SessionPartyReader | null | undefined,
-  store?: Parameters<typeof resolveOrcaSessionParty>[2]
+  store?: Parameters<typeof resolveCerudenSessionParty>[2]
 ): OrchestrationSessionParty | null {
   try {
-    return resolveOrcaSessionParty(sessionId, db, store)
+    return resolveCerudenSessionParty(sessionId, db, store)
   } catch (error) {
     if (error instanceof OrchestrationError && error.code === CODES.notLive) {
       return null

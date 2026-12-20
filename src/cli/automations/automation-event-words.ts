@@ -68,14 +68,14 @@ export const SOURCE_NOTES: Partial<Record<AutomationEventSource, string>> = {
     'Only workspaces where the Ceruden Linear app is installed. Your own changes and comments start nothing (the bot can work as you); a comment that @-mentions Ceruden asks the bot directly instead.'
 }
 
-/** How a bot waits on a GitHub Actions run it started, where its Orca Cloud sends workflow_finished. */
-export const WORKFLOW_WAIT_RECIPE = workflowWaitRecipe('orca')
+/** How a bot waits on a GitHub Actions run it started, where its Ceruden Cloud sends workflow_finished. */
+export const WORKFLOW_WAIT_RECIPE = workflowWaitRecipe('ceruden')
 
 export const PLACE_WORDS: Record<ConnectorEventSource, string> = {
   slack: 'Slack channels: a #name, a pasted channel link, a channel id (C0123ABCD) or a ref',
   github: 'repos: owner/name, a link or a ref',
   linear:
-    'Linear teams or whole workspaces: a team key (ENG), a team or workspace name, or a ref from `orca bot connectors`'
+    'Linear teams or whole workspaces: a team key (ENG), a team or workspace name, or a ref from `ceru bot connectors`'
 }
 
 export const SUBJECT_WORDS: Record<ConnectorEventSource, string> = {

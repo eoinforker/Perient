@@ -8,13 +8,13 @@ import type {
 } from '../storage/browser-extension-storage-sync'
 
 /**
- * Content scripts run in Chromium's per-extension isolated world, which no Orca preload reaches,
- * so their chrome.storage.sync is Electron's disabled one. Orca's content script sends those calls
+ * Content scripts run in Chromium's per-extension isolated world, which no Ceruden preload reaches,
+ * so their chrome.storage.sync is Electron's disabled one. Ceruden's content script sends those calls
  * as runtime messages to the extension's own worker, which makes them through main, and the worker
- * sends every sync change back to its tabs the same way. The messages carry this key; Orca hides
+ * sends every sync change back to its tabs the same way. The messages carry this key; Ceruden hides
  * them from the extension's own onMessage listeners.
  */
-export const CONTENT_SCRIPT_RELAY_KEY = 'orcaContentScriptRelay'
+export const CONTENT_SCRIPT_RELAY_KEY = 'cerudenContentScriptRelay'
 
 type ApiObject = Record<string, unknown>
 type ExtensionCallable = (...args: unknown[]) => unknown
@@ -29,8 +29,8 @@ const isApiObject = (value: unknown): value is ApiObject =>
  * Self-contained for the same reason as installBrowserExtensionApis: pages serialize it.
  */
 export function installContentScriptRelayFilter(answer?: BrowserExtensionStorageSyncRelay): void {
-  const key = 'orcaContentScriptRelay'
-  const probeKey = 'orcaDocumentTargetProbe'
+  const key = 'cerudenContentScriptRelay'
+  const probeKey = 'cerudenDocumentTargetProbe'
   const isObject = (value: unknown): value is ApiObject =>
     value !== null && typeof value === 'object'
   const isCallable = (value: unknown): value is ExtensionCallable => typeof value === 'function'
@@ -169,7 +169,7 @@ export function createContentScriptRelayBridge(
       sender.id === extensionId
     ) {
       for (const handler of handlers) {
-        handler('orcaStorageSync', 'onChanged', [relayed.changes])
+        handler('cerudenStorageSync', 'onChanged', [relayed.changes])
       }
     }
     return undefined
@@ -202,7 +202,7 @@ export function createContentScriptRelayBridge(
 /**
  * In the worker: sends each sync change to the extension's content scripts in every tab, except
  * the one that made it. Null when the extension has no manifest content scripts (the only ones
- * Orca's content script runs with).
+ * Ceruden's content script runs with).
  */
 export function createContentScriptSyncForward(): BrowserExtensionStorageSyncForward | null {
   const root: { chrome?: unknown } = globalThis

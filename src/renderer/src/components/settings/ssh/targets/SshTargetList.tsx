@@ -37,7 +37,7 @@ type SshTargetListProps = {
 
 function groupTitle(group: SshTargetGroup, t: Translate = translate): React.JSX.Element {
   if (group.id === 'manual') {
-    return <>{t('auto.components.settings.SshTargetList.addedInOrca', 'Added in Ceruden')}</>
+    return <>{t('auto.components.settings.SshTargetList.addedInCeruden', 'Added in Ceruden')}</>
   }
   return <>{t('auto.components.settings.SshTargetList.fromConfig', 'From ~/.ssh/config')}</>
 }

@@ -1,7 +1,7 @@
 import type React from 'react'
 import { DndContext } from '@dnd-kit/core'
 import { Search } from 'lucide-react'
-import orcaLogo from '../../../../../../resources/logo.svg'
+import cerudenLogo from '../../../../../../resources/logo.svg'
 import { AppRail } from '../../app-rail/AppRail'
 import { ConfirmationDialogProvider } from '../../dismiss/confirmation/confirmation-dialog'
 import { SidebarToggleIcon } from '../../icons/SidebarToggleIcon'
@@ -102,7 +102,7 @@ export function WorkbenchScene({
         <div className="relative w-full">
           <div className="perient-stage-window">
             <div className="flex min-h-0 flex-1 flex-col bg-worktree-sidebar text-worktree-sidebar-foreground">
-              {/* Real Orca AppWorkspaceShell [data-shell-card] */}
+              {/* Real Ceruden AppWorkspaceShell [data-shell-card] */}
               <div
                 className="app-shell-frame perient-shell-root flex min-h-0 flex-1 flex-row overflow-hidden"
                 data-shell-card=""
@@ -124,7 +124,7 @@ export function WorkbenchScene({
                       <div className="flex items-center gap-1.5 pl-1">
                         {isBaseline ? (
                           <img
-                            src={orcaLogo}
+                            src={cerudenLogo}
                             alt=""
                             className="h-3.5 w-auto"
                             style={{ filter: isDarkFrame ? 'none' : 'invert(1)' }}
@@ -133,7 +133,7 @@ export function WorkbenchScene({
                           <PerientMark className="size-4 text-worktree-sidebar-foreground" />
                         )}
                         <span className="text-xs font-semibold tracking-tight text-worktree-sidebar-foreground">
-                          {isBaseline ? 'Orca' : 'Ceruden'}
+                          {isBaseline ? 'Ceruden' : 'Ceruden'}
                         </span>
                       </div>
                     </div>
@@ -184,7 +184,7 @@ export function WorkbenchScene({
                   </div>
                 </div>
 
-                {/* Real Orca floating workspace content card */}
+                {/* Real Ceruden floating workspace content card */}
                 <div
                   data-workspace-shell-content=""
                   className={`flex min-h-0 min-w-0 flex-1 flex-row overflow-hidden${
@@ -312,9 +312,9 @@ export function WorkbenchScene({
                 </div>
               </div>
 
-              {/* Real Orca bottom status bar */}
+              {/* Real Ceruden bottom status bar */}
               <div
-                data-orca-status-bar=""
+                data-ceruden-status-bar=""
                 className="flex h-7 shrink-0 items-center justify-between px-3 text-2xs text-muted-foreground"
                 style={{
                   backgroundColor: meta.themed ? 'transparent' : 'var(--shell-frame)'

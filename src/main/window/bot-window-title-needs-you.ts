@@ -1,28 +1,28 @@
 import { LOCAL_EXECUTION_HOST_ID } from '../../shared/execution-host/execution-host'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/orca-profiles/orca-cloud-team-policy'
+import { CERUDEN_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/ceruden-profiles/ceruden-cloud-team-policy'
 import {
   MAIN_WINDOW_KEY,
   claimedBotHomesOf,
   workspaceIdentityOf
 } from '../../shared/window-ownership/window-claims'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
-import { onTeamFeatureBlockChanged } from '../orca-profiles/cloud-auth/active-team-capabilities'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { onTeamFeatureBlockChanged } from '../ceruden-profiles/cloud-auth/active-team-capabilities'
+import type { CerudenRuntimeService } from '../runtime/ceruden-runtime'
 import type { WindowTitleStatusCoordinator } from './window-title-status'
 
 const BOT_NEEDS_YOU_PREFIX = 'bot-needs-you/'
 
 export type BotWindowTitleNeedsYouRuntime = Pick<
-  OrcaRuntimeService,
+  CerudenRuntimeService,
   'onBotsWritten' | 'onClientEvent'
 > & {
   readonly bots: {
     enabled(): boolean
     list(): readonly { readonly id: string; readonly folderWorkspaceId: string }[]
   }
-  readonly botItems: Pick<OrcaRuntimeService['botItems'], 'needsYouCounts'>
+  readonly botItems: Pick<CerudenRuntimeService['botItems'], 'needsYouCounts'>
   readonly windowOwnership: Pick<
-    OrcaRuntimeService['windowOwnership'],
+    CerudenRuntimeService['windowOwnership'],
     'claimsSnapshot' | 'ownerOf' | 'hasSecondaryClaims'
   >
 }
@@ -146,7 +146,7 @@ export function installBotWindowTitleNeedsYouSync(
   )
 
   const unsubscribeTeamPolicy = onTeamFeatureBlockChanged(
-    ORCA_CLOUD_TEAM_POLICY_FLAGS.bots,
+    CERUDEN_CLOUD_TEAM_POLICY_FLAGS.bots,
     (blocked) => {
       if (blocked) {
         clearAll()

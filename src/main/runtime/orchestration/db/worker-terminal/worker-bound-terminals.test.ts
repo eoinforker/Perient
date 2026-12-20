@@ -9,9 +9,9 @@ import '../messages/mailbox-routing-page'
 import '../dispatch-row-writer'
 import '../attempt-outcome-projection'
 import {
-  createOrcaSessionId,
-  type OrcaSessionId
-} from '../../../../../shared/agent-session/identity/orca-session-address'
+  createCerudenSessionId,
+  type CerudenSessionId
+} from '../../../../../shared/agent-session/identity/ceruden-session-address'
 import { bindWorkerTerminal, keepPaneOpen, paneAutoCloseState } from './worker-bound-terminals'
 import {
   closeRetriedFailedSetup,
@@ -33,8 +33,8 @@ describe('terminals bound to a worker', () => {
   let directory: string
   let db: OrchestrationDb
   let runId: string
-  const botChat = createOrcaSessionId(randomUUID)
-  const personChat = createOrcaSessionId(randomUUID)
+  const botChat = createCerudenSessionId(randomUUID)
+  const personChat = createCerudenSessionId(randomUUID)
   const isBotChat = (sessionId: string) => sessionId === botChat
   // Setup terminals the runtime sees still running; empty after a restart.
   const runningSetups = new Set<string>()
@@ -42,7 +42,7 @@ describe('terminals bound to a worker', () => {
 
   beforeEach(() => {
     runningSetups.clear()
-    directory = mkdtempSync(join(tmpdir(), 'orca-worker-bound-terminals-'))
+    directory = mkdtempSync(join(tmpdir(), 'ceruden-worker-bound-terminals-'))
     db = new OrchestrationDb(join(directory, 'orchestration.db'))
     runId = db.createRun({
       objective: 'bound',
@@ -56,14 +56,14 @@ describe('terminals bound to a worker', () => {
   })
 
   function startWorker(
-    creatorChat: OrcaSessionId,
+    creatorChat: CerudenSessionId,
     setupState = 'succeeded',
     creatorDispatchId?: string,
     chat = false
   ) {
     const task = db.createTask({ runId, spec: 'work' })
     const { dispatch } = db.createStartingWorkerDispatch({
-      creator: { kind: 'session', orcaSessionId: creatorChat },
+      creator: { kind: 'session', cerudenSessionId: creatorChat },
       maxDepth: Number.MAX_SAFE_INTEGER,
       taskId: task.id,
       startOptions: {},
@@ -75,7 +75,7 @@ describe('terminals bound to a worker', () => {
         .run(creatorDispatchId, dispatch.id)
     }
     // A chat worker runs as a structured session, not in a terminal.
-    const session = createOrcaSessionId(randomUUID)
+    const session = createCerudenSessionId(randomUUID)
     const agentHandle = chat ? mintStructuredWorkerHandle() : `term_agent_${dispatch.id}`
     const agentPaneKey = chat
       ? mintStructuredWorkerPaneKey(session)
@@ -124,7 +124,7 @@ describe('terminals bound to a worker', () => {
     const closed: string[] = []
     return {
       closed,
-      // An Orca restart mints a new handle for the same pane.
+      // An Ceruden restart mints a new handle for the same pane.
       remint: (handle: string, next: string) => {
         panes.set(next, panes.get(handle)!)
         panes.delete(handle)
@@ -225,7 +225,7 @@ describe('terminals bound to a worker', () => {
   })
 
   it('a setup still recorded running that the runtime no longer sees running closes with its worker', async () => {
-    // Orca restarted, or setup finished while nothing watched it: the stored state never moved on.
+    // Ceruden restarted, or setup finished while nothing watched it: the stored state never moved on.
     const worker = startWorker(botChat, 'running')
     expect(paneAutoCloseState(db, setupTerminals, worker.setup.paneKey)).toMatchObject({
       boundTo: { paneKey: worker.agentPaneKey }
@@ -256,15 +256,15 @@ describe('terminals bound to a worker', () => {
   })
 
   it("decides a paired server's worker from this host's coordinator", () => {
-    const party = (orcaSessionId: string | null, creatorDispatchId: string | null = null) => ({
-      orcaSessionId,
+    const party = (cerudenSessionId: string | null, creatorDispatchId: string | null = null) => ({
+      cerudenSessionId,
       creatorDispatchId
     })
     expect(coordinatorKeepOpenByDefault(db, 'new-child', party(botChat), isBotChat)).toBe(false)
     expect(coordinatorKeepOpenByDefault(db, 'new-child', party(personChat), isBotChat)).toBe(true)
     // A chat worker a bot started, starting a helper of its own there: its chat is no bot's, but
     // its recorded Dispatch leads back to one.
-    const workerChat = createOrcaSessionId(randomUUID)
+    const workerChat = createCerudenSessionId(randomUUID)
     const botsWorker = startWorker(botChat)
     expect(
       coordinatorKeepOpenByDefault(
@@ -395,7 +395,7 @@ describe('terminals bound to a worker', () => {
   it('a worker whose shell outlived an Ceruden restart still owns what it opens', async () => {
     const worker = startWorker(botChat)
     const { runtime, closed, remint } = host(worker)
-    // The shell keeps its pre-restart handle; Orca knows the pane by a new one.
+    // The shell keeps its pre-restart handle; Ceruden knows the pane by a new one.
     remint(worker.agentHandle, 'term_agent_after_restart')
     const evidence = { terminalHandle: worker.agentHandle, paneKey: worker.agentPaneKey }
     bindTerminalToCallingWorker(

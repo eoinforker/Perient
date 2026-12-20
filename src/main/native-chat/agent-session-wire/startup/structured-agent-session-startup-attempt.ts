@@ -189,21 +189,21 @@ export class StructuredAgentSessionStartupAttempts {
     return this.tracking(sessionId, child)?.rootExit.promise ?? new Promise(() => {})
   }
 
-  /** Orca ending the child decides the start: a failure Orca recorded is final, any other close
+  /** Ceruden ending the child decides the start: a failure Ceruden recorded is final, any other close
    *  cancels it. An exit of its own leaves an open still settling the start, and its clock, until
    *  that open gives the outcome. */
   childEnded(
     sessionId: string,
     child: StructuredAgentSessionProviderChildIdentity,
-    ended: { byOrca: boolean; failure?: SubmissionRejectionFact; reason?: string | null } = {
-      byOrca: false
+    ended: { byCeruden: boolean; failure?: SubmissionRejectionFact; reason?: string | null } = {
+      byCeruden: false
     }
   ): void {
     const tracked = this.tracking(sessionId, child)
     if (ended.failure) {
       const cause = new Error(ended.reason ?? 'Ceruden stopped the agent while it started')
       this.failed(sessionId, child, new AgentSessionStartFailure(cause, 'never', ended.failure))
-    } else if (tracked && (ended.byOrca || !this.ownsOpen(sessionId, child))) {
+    } else if (tracked && (ended.byCeruden || !this.ownsOpen(sessionId, child))) {
       this.settle(sessionId, tracked, 'ended')
     }
   }

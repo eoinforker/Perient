@@ -1,5 +1,5 @@
 // Google's sign-in as a page inside the bot's settings, the trip Linear and GitHub use: Google's page opens
-// in Orca's browser on the host, whose own loopback takes the return, and shows here in the sign-in sheet.
+// in Ceruden's browser on the host, whose own loopback takes the return, and shows here in the sign-in sheet.
 // Where nothing can show it there, it opens in this phone's browser and its address is pasted back, as a tool's is.
 import { useEffect, useRef, type ReactNode } from 'react'
 import { ArrowUpRight } from 'lucide-react-native'

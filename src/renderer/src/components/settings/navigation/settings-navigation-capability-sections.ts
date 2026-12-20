@@ -7,9 +7,9 @@ import { getIntegrationsPaneSearchEntries } from '@/components/settings/integrat
 import { getLinearAgentSkillPaneSearchEntries } from '@/components/settings/skills/linear/linear-agent-skill-search'
 import { getMcpServersPaneSearchEntries } from '@/components/settings/mcp-servers/mcp-servers-search'
 import { getMobileSettingsPaneSearchEntries } from '@/components/settings/mobile/mobile-settings-search'
-import { getOrcaAccountSettingsSearchEntries } from '@/components/settings/accounts/orca/orca-account-settings-search'
+import { getCerudenAccountSettingsSearchEntries } from '@/components/settings/accounts/ceruden/ceruden-account-settings-search'
 import { GeneralHomeIcon } from '@/components/settings/page/general-home-icon'
-import { OrcaLogoSettingsIcon } from '@/components/settings/page/orca-logo-settings-icon'
+import { CerudenLogoSettingsIcon } from '@/components/settings/page/ceruden-logo-settings-icon'
 import { getOrchestrationPaneSearchEntries } from '@/components/settings/orchestration/orchestration-search'
 import { getVoicePaneSearchEntries } from '@/components/settings/voice/voice-pane-search'
 import { getWorkspaceCleanupSettingsSearchEntries } from '@/components/settings/workspace-cleanup/workspace-cleanup-settings-search'
@@ -161,14 +161,14 @@ export function buildSetupSettingsSections(
     ...(showDesktopOnlySettings
       ? [
           {
-            id: 'orca-account',
-            title: t('auto.components.settings.orcaAccount.title', 'Ceruden Account'),
+            id: 'ceruden-account',
+            title: t('auto.components.settings.cerudenAccount.title', 'Ceruden Account'),
             description: t(
-              'auto.components.settings.orcaAccount.description',
+              'auto.components.settings.cerudenAccount.description',
               'Share work instantly and reach your desktop from Ceruden Mobile wherever you are.'
             ),
             icon: CircleUserRound,
-            searchEntries: getOrcaAccountSettingsSearchEntries(),
+            searchEntries: getCerudenAccountSettingsSearchEntries(),
             group: 'setup'
           }
         ]
@@ -180,7 +180,7 @@ export function buildSetupSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.5f32ac08f3',
         'Finish the onboarding checklist for core Ceruden workflows.'
       ),
-      icon: OrcaLogoSettingsIcon,
+      icon: CerudenLogoSettingsIcon,
       searchEntries: [
         {
           title: t('auto.hooks.useSettingsNavigationMetadata.ded9e9032f', 'Onboarding checklist'),

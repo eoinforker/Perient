@@ -1,6 +1,6 @@
 import { Platform, StyleSheet } from 'react-native'
 
-// Orca Mobile foundations, copied from the Paper file "Orca Mobile" (Foundations page).
+// Ceruden Mobile foundations, copied from the Paper file "Ceruden Mobile" (Foundations page).
 // Values are Paper's as drawn; the board each group comes from is named above it.
 
 // Color: semantic tokens aligned with Perient Daylight (light) and Perient Hazel (dark).

@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type * as WslTranscriptFsAccess from '../../../native-chat/transcript-filesystem/wsl-transcript-fs-access'
-import type * as OrcaJournalWorker from '../orca-journal/session-scanner-orca-journal-worker'
+import type * as CerudenJournalWorker from '../ceruden-journal/session-scanner-ceruden-journal-worker'
 
 const counts = vi.hoisted(() => ({
   slotReaddirs: 0,
@@ -29,22 +29,22 @@ vi.mock('../../../native-chat/transcript-filesystem/wsl-transcript-fs-access', a
   return { ...actual, wslGatedReaddir }
 })
 
-vi.mock('../orca-journal/session-scanner-orca-journal-worker', async (importOriginal) => {
-  const actual = await importOriginal<typeof OrcaJournalWorker>()
-  const { handleOrcaJournalSqliteRequest } =
-    await import('../orca-journal/session-scanner-orca-journal-sqlite-dispatch')
+vi.mock('../ceruden-journal/session-scanner-ceruden-journal-worker', async (importOriginal) => {
+  const actual = await importOriginal<typeof CerudenJournalWorker>()
+  const { handleCerudenJournalSqliteRequest } =
+    await import('../ceruden-journal/session-scanner-ceruden-journal-sqlite-dispatch')
   const { inProcessWorker } = await import('../../../worker-threads/in-process-worker.test-fixture')
-  const client = new actual.OrcaJournalSqliteWorkerClient({
-    workerFactory: inProcessWorker(handleOrcaJournalSqliteRequest).factory
+  const client = new actual.CerudenJournalSqliteWorkerClient({
+    workerFactory: inProcessWorker(handleCerudenJournalSqliteRequest).factory
   })
   return {
     ...actual,
-    getOrcaJournalSqliteClient: async () => client,
-    discoverOrcaJournalRowsViaWorker: (args: Parameters<typeof client.discover>[0]) =>
+    getCerudenJournalSqliteClient: async () => client,
+    discoverCerudenJournalRowsViaWorker: (args: Parameters<typeof client.discover>[0]) =>
       client.discover(args),
-    parseOrcaJournalSessionViaWorker: (args: Parameters<typeof client.parse>[0]) =>
+    parseCerudenJournalSessionViaWorker: (args: Parameters<typeof client.parse>[0]) =>
       client.parse(args),
-    captureOrcaJournalSessionViaWorker: (args: Parameters<typeof client.capture>[0]) =>
+    captureCerudenJournalSessionViaWorker: (args: Parameters<typeof client.capture>[0]) =>
       client.capture(args)
   }
 })
@@ -82,7 +82,7 @@ import {
   acpHandle,
   makeRecord,
   seedJournalDb
-} from '../orca-journal/session-scanner-orca-journal-seed.test-fixture'
+} from '../ceruden-journal/session-scanner-ceruden-journal-seed.test-fixture'
 
 // Fixed quiet timestamps far in the past so directory/DB mtime granularity guards pass without wall-clock calls.
 const BASE_TIME = 1_750_000_000_000
@@ -148,7 +148,7 @@ describe('isolated Antigravity slot scan perf contract (STA-28387)', () => {
   let root: string
 
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-agy-slot-perf-'))
+    root = await mkdtemp(join(tmpdir(), 'ceruden-agy-slot-perf-'))
     resetSessionParseCacheForTests()
   })
 
@@ -212,7 +212,7 @@ describe('isolated Antigravity slot scan perf contract (STA-28387)', () => {
         })
       })
     )
-    seedJournalDb(journalRoots.orcaJournalDbPath, journalSeeds)
+    seedJournalDb(journalRoots.cerudenJournalDbPath, journalSeeds)
 
     // Cold uncached scan: skips `<slot>/` and `.system_generated/` listings and avoids workspace SQLite queries for active journal slots.
     resetCounts(journalSlotsRoot)

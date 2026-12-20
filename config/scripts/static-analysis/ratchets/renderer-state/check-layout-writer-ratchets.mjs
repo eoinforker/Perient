@@ -102,7 +102,7 @@ export const RATCHETS = [
       'removeWorkspaceSessionOwnerInPartition',
       'removeRepoFromWorkspaceSession',
       'removeRepoFromHostWorkspaceSessions',
-      'applyPreparedOrcadMigrationWorkspaceSession',
+      'applyPreparedCerudendMigrationWorkspaceSession',
       'applyPayloadToTarget',
       'removeSourceRepo',
       'clearSshRemotePtyBindingsForTarget',

@@ -12,7 +12,7 @@ import type { ConversationChatHost } from './external-conversation-chat'
 import { resumeRefusal } from './external-conversation-resume'
 
 // Resume from a thread continues a chat only while its newest turn is the failed one: a stale or
-// repeated press, after the chat was resumed in Orca or ran again, must not send a second continue.
+// repeated press, after the chat was resumed in Ceruden or ran again, must not send a second continue.
 const OWNED = { probeOwner: async () => ({ outcome: 'pid-absent' as const }) }
 let rig: QueuedMessageTestRig | null = null
 afterEach(async () => {
@@ -38,7 +38,7 @@ async function failedTurn(chat: QueuedMessageTestRig): Promise<void> {
     .providerEvents()
     .appendItem(
       { provider: 'codex', threadId: THREAD, turnId, ordinal: 1 },
-      { kind: 'turn', turnId, state: 'completed', outcome: 'failure', userItemId: `orca:${id}` },
+      { kind: 'turn', turnId, state: 'completed', outcome: 'failure', userItemId: `ceruden:${id}` },
       { turnScope: { kind: 'thread' } }
     )
   chat.providerEvents().publish()
@@ -78,7 +78,7 @@ describe('resumeRefusal', () => {
       .providerEvents()
       .appendItem(
         { provider: 'codex', threadId: THREAD, turnId, ordinal: 1 },
-        { kind: 'turn', turnId, state: 'running', userItemId: `orca:${id}` },
+        { kind: 'turn', turnId, state: 'running', userItemId: `ceruden:${id}` },
         { turnScope: { kind: 'thread' } }
       )
     rig.providerEvents().publish()

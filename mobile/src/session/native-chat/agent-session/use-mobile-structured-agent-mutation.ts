@@ -37,7 +37,7 @@ export function useMobileStructuredAgentMutate(args: {
   agentName?: string
 }): MobileStructuredAgentMutate {
   const { agentName, client, enabled, onSendError, sessionId, stateRef } = args
-  // A refusal only a newer Orca fixes names the chat's computer.
+  // A refusal only a newer Ceruden fixes names the chat's computer.
   const hostUpdate = useHostUpdateToast().message
   return useCallback(
     async <TValue>(

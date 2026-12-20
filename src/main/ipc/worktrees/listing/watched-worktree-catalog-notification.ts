@@ -2,12 +2,12 @@ import {
   broadcastToFullWindowsOrFallback,
   type BroadcastableWindow
 } from '../../../host/full-window-broadcast-port'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { CerudenRuntimeService } from '../../../runtime/ceruden-runtime'
 import { notifyWorktreesChanged } from '../worktree-change-notifications'
 import { runWorktreeChangeInvalidators } from './worktree-change-invalidators'
 
 type WorktreeCatalogRemoteClientNotifier = Pick<
-  OrcaRuntimeService,
+  CerudenRuntimeService,
   | 'notifyWorktreeCatalogChangedForRemoteClients'
   | 'notifyWorktreeHeadsPatchedForRemoteClients'
   | 'notifyGitStatusChangedForRemoteClients'

@@ -10,7 +10,7 @@ import {
 let configDir: string
 
 beforeEach(() => {
-  configDir = mkdtempSync(join(tmpdir(), 'orca-claude-diff-panel-'))
+  configDir = mkdtempSync(join(tmpdir(), 'ceruden-claude-diff-panel-'))
 })
 
 afterEach(() => {

@@ -13,7 +13,7 @@ import {
 } from './database/journal-legacy-source-receipt'
 import {
   journalLegacySourcePending,
-  readOlderOrcaChatsPending
+  readOlderCerudenChatsPending
 } from './journal-legacy-chats-pending'
 
 const copied: JournalLegacySourceReceipt = {
@@ -71,7 +71,7 @@ afterEach(async () => {
   }
 })
 
-/** This build's launch: absorbs what the older Orca wrote, then reads through its reader pool. */
+/** This build's launch: absorbs what the older Ceruden wrote, then reads through its reader pool. */
 async function launch(stateDirectory: string) {
   const filename = await initializeJournalDomainDatabase(stateDirectory)
   const readers = new JournalSqlReaderPool(
@@ -84,12 +84,12 @@ async function launch(stateDirectory: string) {
 }
 
 it('reads older Ceruden chats as pending only until a launch absorbs what that build wrote', async () => {
-  const stateDirectory = mkdtempSync(join(tmpdir(), 'orca-legacy-chats-pending-'))
+  const stateDirectory = mkdtempSync(join(tmpdir(), 'ceruden-legacy-chats-pending-'))
   cleanup.push(() => rmSync(stateDirectory, { recursive: true, force: true }))
   const { db: original } = openJournalDatabase(journalDatabasePath(stateDirectory))
   cleanup.push(() => original.close())
 
-  expect(await readOlderOrcaChatsPending(await launch(stateDirectory))).toBe(false)
+  expect(await readOlderCerudenChatsPending(await launch(stateDirectory))).toBe(false)
 
   // A downgrade writes the original again; until a launch absorbs it, a missing chat may arrive.
   original
@@ -97,12 +97,12 @@ it('reads older Ceruden chats as pending only until a launch absorbs what that b
     .run('older', JSON.stringify({ sessionId: 'older', lease: { sessionId: 'older' } }))
   original.pragma('wal_checkpoint(TRUNCATE)')
   const current = await launch(stateDirectory)
-  expect(await readOlderOrcaChatsPending(current)).toBe(false)
+  expect(await readOlderCerudenChatsPending(current)).toBe(false)
   original
     .prepare('INSERT INTO agent_session_records VALUES(?,?)')
     .run('later', JSON.stringify({ sessionId: 'later', lease: { sessionId: 'later' } }))
   original.pragma('wal_checkpoint(TRUNCATE)')
-  expect(await readOlderOrcaChatsPending(current)).toBe(true)
+  expect(await readOlderCerudenChatsPending(current)).toBe(true)
 
-  expect(await readOlderOrcaChatsPending(await launch(stateDirectory))).toBe(false)
+  expect(await readOlderCerudenChatsPending(await launch(stateDirectory))).toBe(false)
 })

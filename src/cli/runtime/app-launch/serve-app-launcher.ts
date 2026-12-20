@@ -5,23 +5,23 @@ import { appImageEphemeralRootOf } from '../../../shared/desktop-distribution/ap
 import { isRunnableCommand } from '../../../shared/shell/command-resolution/cli-fs-reads'
 
 /** A remote server’s Node-based CLI cannot start a local app server. */
-export function canStartOrcaServer(env: NodeJS.ProcessEnv): boolean {
-  const override = env.ORCA_APP_EXECUTABLE
+export function canStartCerudenServer(env: NodeJS.ProcessEnv): boolean {
+  const override = env.CERUDEN_APP_EXECUTABLE
   return (
     (typeof override === 'string' && override.trim().length > 0) || env.ELECTRON_RUN_AS_NODE === '1'
   )
 }
 
-/** Linux installs the app's CLI as `orca-ide`: a bare `orca` there is often the screen reader. */
+/** Linux installs the app's CLI as `ceruden-ide`: a bare `ceruden` there is often the screen reader. */
 export function appCliName(platform: NodeJS.Platform): string {
-  return platform === 'linux' ? 'orca-ide' : 'orca'
+  return platform === 'linux' ? 'ceruden-ide' : 'ceruden'
 }
 
 const NOT_AN_APP_CLI =
-  "This `orca` command isn't running from an installed Ceruden app. On a host Ceruden reaches over SSH, it belongs to that connection's server and can't start one of its own."
+  "This `ceruden` command isn't running from an installed Ceruden app. On a host Ceruden reaches over SSH, it belongs to that connection's server and can't start one of its own."
 
 export function serverOnlyServeMessage(platform: NodeJS.Platform): string {
-  return `${NOT_AN_APP_CLI} Install the Ceruden app on this machine and run \`${appCliName(platform)} serve\` from a plain login shell, or set ORCA_APP_EXECUTABLE to the Ceruden app executable.`
+  return `${NOT_AN_APP_CLI} Install the Ceruden app on this machine and run \`${appCliName(platform)} serve\` from a plain login shell, or set CERUDEN_APP_EXECUTABLE to the Ceruden app executable.`
 }
 
 function serverOnlyServiceInstallMessage(platform: NodeJS.Platform): string {
@@ -34,12 +34,12 @@ function isVersionScopedDir(dir: string, userData: string): boolean {
   return (
     inside === '' ||
     (!inside.startsWith('..') && !isAbsolute(inside)) ||
-    dir.includes('orcad-artifacts') ||
+    dir.includes('cerudend-artifacts') ||
     appImageEphemeralRootOf(dir) !== null
   )
 }
 
-/** PATH for a persisted service: entries tied to one Orca version or AppImage launch are gone by its next start. */
+/** PATH for a persisted service: entries tied to one Ceruden version or AppImage launch are gone by its next start. */
 export function resolveServicePath(env: NodeJS.ProcessEnv): string {
   const userData = resolveLaunchUserDataPath(env)
   const durable = (env.PATH ?? '')
@@ -79,7 +79,7 @@ export function resolveServiceCommand(
   }
   throw new RuntimeClientError(
     'cli_not_found',
-    canStartOrcaServer(deps.env)
+    canStartCerudenServer(deps.env)
       ? `Could not find the \`${name}\` command on PATH. Install it from Ceruden Settings, or pass --command <absolute path>.`
       : serverOnlyServiceInstallMessage(deps.platform)
   )

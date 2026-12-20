@@ -2,7 +2,7 @@
 
 import type * as http from 'node:http'
 import { isIP } from 'node:net'
-import { isLoopbackBindHost } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-bind-address'
+import { isLoopbackBindHost } from '../../../shared/remote-runtime/cerudend-lifecycle/cerudend-bind-address'
 import { decodeSegment } from './http-codec'
 
 const IPV6_HOST_RE = /^\[([0-9a-fA-F:]+)\](?::(\d{1,5}))?$/

@@ -47,7 +47,7 @@ async function modelWorkspace({ flags, client, cwd }: HandlerContext) {
         'To list models in WSL, query an Ceruden runtime running inside that distro.'
       )
     }
-    if (process.env.ORCA_CLI_CWD && !host) {
+    if (process.env.CERUDEN_CLI_CWD && !host) {
       throw new RuntimeClientError(
         'worktree_execution_host_unresolved',
         'This forwarded shell did not identify its execution host. Pass --worktree with an exact workspace selector.'
@@ -75,7 +75,7 @@ async function modelWorkspace({ flags, client, cwd }: HandlerContext) {
   ) {
     throw new RuntimeClientError(
       'worktree_execution_host_unresolved',
-      'Ceruden could not verify the execution host for this workspace. Check its address with orca worktree show.'
+      'Ceruden could not verify the execution host for this workspace. Check its address with ceru worktree show.'
     )
   }
   return response

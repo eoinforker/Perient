@@ -93,7 +93,7 @@ export function useBotSkillScan(
   return scan
 }
 
-/** How many sources the Skills row counts, as the desktop's: its own skills, then each project still in Orca. */
+/** How many sources the Skills row counts, as the desktop's: its own skills, then each project still in Ceruden. */
 export function botSkillSourceCount(scan: PhoneSkillScan | null): number | null {
   if (!scan) {
     return null

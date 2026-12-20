@@ -4,10 +4,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import WebSocket from 'ws'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { CerudenRuntimeService } from '../../ceruden-runtime'
 import { STATUS_METHODS } from '../methods/host-management/status'
 import { readRuntimeMetadata } from './runtime-metadata'
-import { OrcaRuntimeRpcServer } from './runtime-rpc'
+import { CerudenRuntimeRpcServer } from './runtime-rpc'
 import { createRuntimeTransportMetadata } from './runtime-rpc-socket-metadata'
 import { sendRequest } from './runtime-rpc-test-harness'
 
@@ -24,9 +24,9 @@ function connects(endpoint: string): Promise<boolean> {
 
 describe('update candidate admission fence', () => {
   it('names no runtime and accepts no client until the cutover commits', async () => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-candidate-fence-'))
-    const runtime = new OrcaRuntimeService()
-    const server = new OrcaRuntimeRpcServer({
+    const userDataPath = mkdtempSync(join(tmpdir(), 'ceruden-candidate-fence-'))
+    const runtime = new CerudenRuntimeService()
+    const server = new CerudenRuntimeRpcServer({
       runtime,
       methods: STATUS_METHODS,
       userDataPath,

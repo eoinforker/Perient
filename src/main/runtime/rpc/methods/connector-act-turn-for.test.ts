@@ -15,7 +15,7 @@ const { postConnectorAction, journal } = vi.hoisted(() => {
 vi.mock('../../../bots/bot-session-tabs', () => ({
   botOfSession: () => ({ id: 'bot-1', name: 'Scout' })
 }))
-// The chat's journal as Orca stored it; whom the turn acts for is read from it by the real reader.
+// The chat's journal as Ceruden stored it; whom the turn acts for is read from it by the real reader.
 vi.mock('../../../bots/bot-chat-session', () => ({
   requireStructuredHost: async () => ({
     journalReads: async () => ({
@@ -122,10 +122,10 @@ function context(callerSessionId?: string) {
     ...(callerSessionId
       ? {
           orchestrationCaller: {
-            address: `orca_session_id:${callerSessionId}`,
+            address: `ceruden_session_id:${callerSessionId}`,
             terminalHandle: null,
             paneKey: null,
-            orcaSessionId: callerSessionId,
+            cerudenSessionId: callerSessionId,
             sessionId: callerSessionId,
             workspaceId: 'w'
           }

@@ -195,7 +195,7 @@ function pushCommentBody(lines: string[], prefix: string, body: string, indent: 
   lines.push(`${indent}${fence}`)
 }
 
-/** Format open anchored comment threads into a clean Markdown handoff for an Orca agent thread. */
+/** Format open anchored comment threads into a clean Markdown handoff for an Ceruden agent thread. */
 export function formatCommentThreadsForAgent(
   threads: readonly CommentThread[],
   pageUrl: string,

@@ -1,5 +1,5 @@
 // Compare the server’s authoritative workspace layout to the tree its paired desktop actually draws (H5b, H5c).
-import type { Page } from '@stablyai/playwright-test'
+import type { Page } from '@playwright/test'
 import { pairedRuntimeConnectionFromOffer } from '../../../src/shared/remote-runtime/pairing/paired-runtime-connection'
 import { decodePairingOffer } from '../../../src/shared/remote-runtime/pairing/pairing'
 import '../../../src/shared/remote-runtime/requests/remote-runtime-request-socket'
@@ -7,7 +7,7 @@ import { subscribeRemoteRuntimeTransport } from '../../../src/shared/remote-runt
 import { toWebTerminalSurfaceTabId } from '../../../src/shared/workspace-layout/terminal-surface-id'
 import type { PublishedWorkspaceLayout } from '../../../src/shared/workspace-layout/published-layout/workspace-layout-published'
 import { readWorkspaceLayoutStreamFrame } from '../../../src/shared/workspace-layout/published-layout/workspace-layout-stream-frames'
-import { expect } from './orca-app'
+import { expect } from './ceruden-app'
 import type { HeadlessPairedRuntimeHost } from './headless-paired-runtime-host'
 import type { PairedElectronClient } from './paired-electron-client'
 import { leafIdsInOrder } from './workspace-layout-oracle-model'

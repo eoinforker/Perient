@@ -15,11 +15,11 @@ const scopeA: ArtifactShareScope = {
   cloudUserId: 'user-a',
   cloudProfileId: 'cloud-a',
   cloudOrganizationId: 'org-a',
-  apiOrigin: 'https://share.onorca.dev'
+  apiOrigin: 'https://share.ceruden.com'
 }
 
 async function userDataPath(): Promise<string> {
-  const path = await mkdtemp(join(tmpdir(), 'orca-artifact-records-'))
+  const path = await mkdtemp(join(tmpdir(), 'ceruden-artifact-records-'))
   createdPaths.push(path)
   return path
 }
@@ -46,7 +46,7 @@ describe('artifact share record store', () => {
           ...scopeA,
           slug: 'new-artifact',
           editToken: 'new-secret',
-          shareUrl: 'https://share.onorca.dev/a/new-artifact',
+          shareUrl: 'https://share.ceruden.com/a/new-artifact',
           expiresAt: '2099-01-01T00:00:00.000Z'
         },
         () => {}

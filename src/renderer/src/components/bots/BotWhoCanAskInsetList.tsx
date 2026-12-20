@@ -15,7 +15,7 @@ import { BotAccessControlLine } from './BotAccessReach'
 import type { BotWhoCanAskService } from './BotWhoCanAskList'
 import { requestLine, useBotWhoCanAsk } from './use-bot-who-can-ask'
 import { BotWhoCanAskPicker } from './BotWhoCanAskPicker'
-import { OrcaCloudSignInLine } from './orca-cloud-sign-in'
+import { CerudenCloudSignInLine } from './ceruden-cloud-sign-in'
 import { refreshAccessRequests } from '@/lib/bot-access-requests'
 import { SettingsInsetGroup } from './settings-view/BotSettingsRows'
 import { useBotConnectorPaged } from './bot-connector-page'
@@ -40,7 +40,7 @@ export function BotWhoCanAskInsetList({
   return (
     <AskSection>
       {list.requestsWaitOnSignIn ? (
-        <OrcaCloudSignInLine
+        <CerudenCloudSignInLine
           className="mb-2"
           text={t('bots.cloudSignIn.accessRequests', 'Access requests need Ceruden sign-in.')}
           onSignedIn={refreshAccessRequests}

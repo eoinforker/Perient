@@ -33,7 +33,7 @@ import { AgentSessionContextCopyMenuItem } from '../clipboard/AgentSessionContex
 import { ClearPaneTitleMenuItem } from '../titles/ClearPaneTitleMenuItem'
 import { TerminalQuickCommandsSubmenu } from '../quick-commands/TerminalQuickCommandsSubmenu'
 import { AddToChatSubmenu } from '../../native-chat/selection-quotes/AddToChatMenu'
-import { CopyOrcaIdMenuItem } from '../../native-chat/pane/actions/NativeChatCopyOrcaSessionIdMenuItem'
+import { CopyCerudenIdMenuItem } from '../../native-chat/pane/actions/NativeChatCopyCerudenSessionIdMenuItem'
 
 // Build menu rows only when Radix mounts the open content, after terminal activation.
 export function TerminalContextMenuItems({
@@ -221,24 +221,24 @@ export function TerminalContextMenuItems({
         </DropdownMenuItem>
       ) : null}
       {agentIdCopy ? (
-        <CopyOrcaIdMenuItem
-          resolveOrcaSessionId={agentIdCopy.resolve}
+        <CopyCerudenIdMenuItem
+          resolveCerudenSessionId={agentIdCopy.resolve}
           onSettled={agentIdCopy.focusPane}
           copy={{
             label: t(
-              'components.terminalPane.TerminalContextMenu.copyOrcaSessionId',
+              'components.terminalPane.TerminalContextMenu.copyCerudenSessionId',
               'Copy Ceruden Session ID'
             ),
             tooltip: t(
-              'components.terminalPane.TerminalContextMenu.orcaSessionIdTooltip',
+              'components.terminalPane.TerminalContextMenu.cerudenSessionIdTooltip',
               "Ceruden's ID for this agent, separate from the agent CLI's own session ID. Agents use it to refer to each other through Ceruden."
             ),
             copied: t(
-              'components.terminalPane.TerminalContextMenu.orcaSessionIdCopied',
+              'components.terminalPane.TerminalContextMenu.cerudenSessionIdCopied',
               'Ceruden session ID copied'
             ),
             failed: t(
-              'components.terminalPane.TerminalContextMenu.orcaSessionIdCopyFailed',
+              'components.terminalPane.TerminalContextMenu.cerudenSessionIdCopyFailed',
               'Unable to copy Ceruden session ID'
             )
           }}

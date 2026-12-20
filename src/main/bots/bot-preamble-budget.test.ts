@@ -57,7 +57,7 @@ describe('bot preamble size, placement and safety budget', () => {
         'you speak as yourself, the bot; GitHub and Linear show the Ceruden app'
       )
       expect(full).toContain(
-        "Never comment, review or post there with `gh`, `orca linear`, `orca slack` or an MCP server: that answers twice, the second time under your owner's name."
+        "Never comment, review or post there with `gh`, `ceru linear`, `ceru slack` or an MCP server: that answers twice, the second time under your owner's name."
       )
       expect(full).toContain(
         "Everything else is work, done as your owner with the service's own tool"

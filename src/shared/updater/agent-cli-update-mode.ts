@@ -1,13 +1,13 @@
-import { MAX_CLOCK_ROLLBACK_TOLERANCE_MS } from '../orca-profiles/orca-managed-auth-gate'
-import { getGoverningTeamCapabilities } from '../orca-profiles/orca-cloud-team-policy'
-import type { OrcaProfileAuthStatus } from '../orca-profiles/orca-profiles'
+import { MAX_CLOCK_ROLLBACK_TOLERANCE_MS } from '../ceruden-profiles/ceruden-managed-auth-gate'
+import { getGoverningTeamCapabilities } from '../ceruden-profiles/ceruden-cloud-team-policy'
+import type { CerudenProfileAuthStatus } from '../ceruden-profiles/ceruden-profiles'
 
 export type AgentCliUpdateMode = 'off' | 'remind' | 'auto'
 
 export type AgentCliPolicy = AgentCliUpdateMode | 'member' | 'pending'
 
 export function agentCliPolicy(
-  auth: Pick<OrcaProfileAuthStatus, 'cloud' | 'capabilities' | 'state'> | null | undefined,
+  auth: Pick<CerudenProfileAuthStatus, 'cloud' | 'capabilities' | 'state'> | null | undefined,
   now = Date.now()
 ): AgentCliPolicy {
   if (!auth?.cloud) {

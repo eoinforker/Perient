@@ -10,19 +10,19 @@ import type { BotHostConnectorStatus } from '@/lib/bot-catalog-snapshot'
 import {
   cancelBotHostSignIn,
   startBotHostSignIn,
-  useBotHostOrcaAccount,
-  useBotHostOrcaAccountSettled,
+  useBotHostCerudenAccount,
+  useBotHostCerudenAccountSettled,
   useBotHostSignIn,
   type BotHostSignInView
-} from '@/lib/bot-host-orca-account'
+} from '@/lib/bot-host-ceruden-account'
 import { useBotHostHas, useBotHostVerified } from '@/lib/bot-host-status'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { BOTS_CONNECTORS_RUNTIME_CAPABILITY } from '../../../../shared/bot-runtime-capabilities'
 import { botHasConnector, type Bot } from '../../../../shared/bot-types'
 import { botLinkOwners } from '../../../../shared/bot-link-owners'
-import { orcaCloudNeedsSignIn } from '../../../../shared/bots/host-orca-sign-in'
+import { cerudenCloudNeedsSignIn } from '../../../../shared/bots/host-ceruden-sign-in'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
-import type { OrcaAccountServerStatus } from '../../../../shared/orca-account-server-sign-in'
+import type { CerudenAccountServerStatus } from '../../../../shared/ceruden-account-server-sign-in'
 import { joinSentences } from '../../../../shared/text/sentence-joining'
 import { useBotHostLabel } from './use-bot-host-label'
 import { BotHostSignInBlocked, useBotHostSignInFromHere } from './bot-host-sign-in-from-here'
@@ -39,13 +39,13 @@ export type BotHostNoticeState =
   | { kind: 'update-needed' }
   /** Its link waits on its sign-in, but its account couldn't be read: Try again reads it. */
   | { kind: 'unread' }
-  /** A build without Orca Cloud sign-in, for links that need one. */
+  /** A build without Ceruden Cloud sign-in, for links that need one. */
   | { kind: 'unconfigured' }
   | null
 
-/** The notice for a server bot, from its host's own account, its connector and its Orca's version. */
+/** The notice for a server bot, from its host's own account, its connector and its Ceruden's version. */
 export function botHostNoticeState(input: {
-  account: OrcaAccountServerStatus | null
+  account: CerudenAccountServerStatus | null
   connector: BotHostConnectorStatus | undefined
   /** null until the host's status is verified. */
   hasConnectorSetup: boolean | null
@@ -64,11 +64,11 @@ export function botHostNoticeState(input: {
   }
   if (!account) {
     // Still reading says nothing; a failed read says so only where the link waits on a sign-in.
-    return input.settled && orcaCloudNeedsSignIn(connector) ? { kind: 'unread' } : null
+    return input.settled && cerudenCloudNeedsSignIn(connector) ? { kind: 'unread' } : null
   }
   if (account.state === 'unconfigured') {
     // Only where a sign-in would matter: the bot has links, or the link itself asks for one.
-    return connector !== 'ok' && (input.linkOwners.length > 0 || orcaCloudNeedsSignIn(connector))
+    return connector !== 'ok' && (input.linkOwners.length > 0 || cerudenCloudNeedsSignIn(connector))
       ? { kind: 'unconfigured' }
       : null
   }
@@ -214,17 +214,17 @@ export function useServerNoticeState(
   bot: Bot | null
 ): {
   state: BotHostNoticeState
-  account: OrcaAccountServerStatus | null
+  account: CerudenAccountServerStatus | null
   connector: BotHostConnectorStatus | undefined
 } {
-  const account = useBotHostOrcaAccount(hostId)
-  const settled = useBotHostOrcaAccountSettled(hostId)
+  const account = useBotHostCerudenAccount(hostId)
+  const settled = useBotHostCerudenAccountSettled(hostId)
   const connector = useBotHostConnectorStatus(hostId)
   const hasSetup = useBotHostHas(hostId, BOTS_CONNECTORS_RUNTIME_CAPABILITY)
   const hasConnectorSetup = useBotHostVerified(hostId) ? hasSetup : null
   const ownCloud = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.cloud ?? null
+    'cerudenProfileAuthStatus',
+    (cerudenProfileAuthStatus) => cerudenProfileAuthStatus?.cloud ?? null
   )
   const own = ownCloud ? { userId: ownCloud.userId, email: ownCloud.email } : null
   const state = botHostNoticeState({

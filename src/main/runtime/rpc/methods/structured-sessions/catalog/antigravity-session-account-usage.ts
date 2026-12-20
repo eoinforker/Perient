@@ -23,7 +23,7 @@ import {
   getAntigravityAccountService,
   getAntigravityAccountVaultPath
 } from '../../../../../antigravity/native-account-host'
-import { isWslHostOrcadProcessAsync } from '../../../../../wsl/filesystem/wsl-guest-windows-drive-path'
+import { isWslHostCerudendProcessAsync } from '../../../../../wsl/filesystem/wsl-guest-windows-drive-path'
 import type { SessionAccountUsageReader } from './structured-agent-session-account-usage'
 
 function unavailable(account: AgentSessionUsageAccount, error: string | null = null) {
@@ -126,7 +126,7 @@ export const readAntigravityAccountUsage: SessionAccountUsageReader = async ({
         : { kind: 'unknown', reason: 'unreadable' }
     )
   }
-  const guest = await isWslHostOrcadProcessAsync()
+  const guest = await isWslHostCerudendProcessAsync()
   if (signal.aborted) {
     return { status: 'failed' }
   }

@@ -1,6 +1,6 @@
-import type { Page } from '@stablyai/playwright-test'
-import { test } from '../../desktop/electron-fixtures/orca-app'
-import { expect } from '@stablyai/playwright-test'
+import type { Page } from '@playwright/test'
+import { test } from '../../desktop/electron-fixtures/ceruden-app'
+import { expect } from '@playwright/test'
 import {
   ensureTerminalVisible,
   waitForActiveWorktree,
@@ -177,26 +177,26 @@ async function expectLandingAndTabOrder(page: Page, groupId: string, landing: st
 
 for (const how of ['Save', 'Cancel', 'Escape'] as const) {
   test(`Add Quick Command from a narrow split pane's ⋯ returns focus to ⋯ after ${how}`, async ({
-    orcaPage
+    cerudenPage
   }) => {
-    const groupId = await seedOwnerPane(orcaPage)
-    await narrowOwnerPane(orcaPage, groupId)
-    await openAddFromPaneActions(orcaPage, groupId)
-    await closeAddDialog(orcaPage, how)
-    await expectLandingAndTabOrder(orcaPage, groupId, 'owner-pane-actions')
+    const groupId = await seedOwnerPane(cerudenPage)
+    await narrowOwnerPane(cerudenPage, groupId)
+    await openAddFromPaneActions(cerudenPage, groupId)
+    await closeAddDialog(cerudenPage, how)
+    await expectLandingAndTabOrder(cerudenPage, groupId, 'owner-pane-actions')
   })
 
   test(`Add Quick Command in a split pane that widens under the draft returns focus after ${how}`, async ({
-    orcaPage
+    cerudenPage
   }) => {
-    const groupId = await seedOwnerPane(orcaPage)
-    await narrowOwnerPane(orcaPage, groupId)
-    await openAddFromPaneActions(orcaPage, groupId)
-    await widenOwnerPane(orcaPage, groupId)
-    await expect(addDialog(orcaPage).getByPlaceholder('Start dev server')).toHaveValue(
+    const groupId = await seedOwnerPane(cerudenPage)
+    await narrowOwnerPane(cerudenPage, groupId)
+    await openAddFromPaneActions(cerudenPage, groupId)
+    await widenOwnerPane(cerudenPage, groupId)
+    await expect(addDialog(cerudenPage).getByPlaceholder('Start dev server')).toHaveValue(
       'Lint the repo'
     )
-    await closeAddDialog(orcaPage, how)
-    await expectLandingAndTabOrder(orcaPage, groupId, 'owner-pane-actions')
+    await closeAddDialog(cerudenPage, how)
+    await expectLandingAndTabOrder(cerudenPage, groupId, 'owner-pane-actions')
   })
 }

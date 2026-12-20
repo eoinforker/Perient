@@ -23,7 +23,7 @@ export function resolveFencedRuntimeSource(
   platformDefaultPath: string | null,
   platform: NodeJS.Platform = process.platform
 ): RuntimeSourceStamp | null {
-  // A Windows-stamped pane's WSL child cannot reach that runtime from a guest CLI; its own Orca is another one.
+  // A Windows-stamped pane's WSL child cannot reach that runtime from a guest CLI; its own Ceruden is another one.
   if (stamp?.profilePath && platform !== 'win32' && isWindowsAbsolutePathLike(stamp.profilePath)) {
     return null
   }
@@ -138,7 +138,7 @@ export function dropForeignTerminalHandle(
   resolveUserDataPath: () => string = getDefaultUserDataPath,
   platform: NodeJS.Platform = process.platform
 ): void {
-  if (!env.ORCA_TERMINAL_HANDLE) {
+  if (!env.CERUDEN_TERMINAL_HANDLE) {
     return
   }
   let userDataPath: string
@@ -149,7 +149,7 @@ export function dropForeignTerminalHandle(
     return
   }
   if (isLaunchedByAnotherRuntime(env, userDataPath, platform)) {
-    delete env.ORCA_TERMINAL_HANDLE
+    delete env.CERUDEN_TERMINAL_HANDLE
     foreignTerminalHandleDropped = true
   }
 }

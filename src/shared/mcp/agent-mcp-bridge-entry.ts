@@ -1,12 +1,12 @@
-// Inspects raw agent MCP config entries for tool restrictions and Orca-owned stdio bridges,
-// including entries carrying user-added flags or filters that Orca intentionally refuses to import.
+// Inspects raw agent MCP config entries for tool restrictions and Ceruden-owned stdio bridges,
+// including entries carrying user-added flags or filters that Ceruden intentionally refuses to import.
 import {
   agentMcpConfigEntryDisabled,
-  hasOrcaBridgeWords,
+  hasCerudenBridgeWords,
   type AgentMcpConfigDialect
 } from './agent-mcp-config-entry'
 
-export type RawOrcaBridgeEntry = {
+export type RawCerudenBridgeEntry = {
   env?: Record<string, string>
   disabled: boolean
   restricted: boolean
@@ -53,13 +53,13 @@ function stringEntries(value: unknown): Record<string, string> | undefined {
 }
 
 /**
- * Recognizes an Orca-owned stdio bridge entry even when the user added fields Orca won't import
+ * Recognizes an Ceruden-owned stdio bridge entry even when the user added fields Ceruden won't import
  * (such as `disabledTools` or `enabledTools`), so delivery can keep its disable/filter intact.
  */
-export function rawOrcaBridgeEntry(
+export function rawCerudenBridgeEntry(
   raw: unknown,
   dialect: AgentMcpConfigDialect
-): RawOrcaBridgeEntry | null {
+): RawCerudenBridgeEntry | null {
   const entry = record(raw)
   if (!entry) {
     return null
@@ -91,7 +91,7 @@ export function rawOrcaBridgeEntry(
     words = [entry.command, ...args]
     env = stringEntries(entry.env)
   }
-  if (env?.ORCA_USER_DATA_PATH === undefined && !hasOrcaBridgeWords(words)) {
+  if (env?.CERUDEN_USER_DATA_PATH === undefined && !hasCerudenBridgeWords(words)) {
     return null
   }
   return {

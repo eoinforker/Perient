@@ -3,13 +3,16 @@ import type { GlobalSettings } from '../../../../../shared/settings/global-setti
 import { Button } from '@/components/ui/button'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
-import { useOrcaProfileAuthStatusRefresh } from '@/components/orca-profiles/use-orca-profile-auth-status-refresh'
+import { useCerudenProfileAuthStatusRefresh } from '@/components/ceruden-profiles/use-ceruden-profile-auth-status-refresh'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useTranslate } from '@/i18n/use-translate'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../../orca-profiles/OrcaSignInProgress'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import {
+  CerudenSignInButton,
+  CerudenSignInWaitNotice
+} from '../../ceruden-profiles/CerudenSignInProgress'
+import { useCerudenTeamFeatureBlocked } from '@/lib/ceruden-team-policy'
+import { CERUDEN_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/ceruden-profiles/ceruden-cloud-team-policy'
 import type { SettingsHostScope } from '../host-scope/settings-host-scope'
 import {
   getHostSettingUnsupportedNote,
@@ -46,10 +49,12 @@ export function ArtifactsSettingsPane({
 }): React.JSX.Element {
   const t = useTranslate()
   const openArtifactsPage = appStoreActions.openArtifactsPage
-  const authStatus = useAppStoreKey('orcaProfileAuthStatus')
+  const authStatus = useAppStoreKey('cerudenProfileAuthStatus')
   const signedIn = authStatus?.state === 'connected'
   const isWebClient = isWebClientLocation()
-  const localTeamBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.artifactSharing)
+  const localTeamBlocked = useCerudenTeamFeatureBlocked(
+    CERUDEN_CLOUD_TEAM_POLICY_FLAGS.artifactSharing
+  )
   const environmentId = runtimeTargetEnvironmentId(hostScope.target)
   const hostLabel = useSettingsHostLabel(hostScope.target)
   const { setting, update } = useServerSettingValue({
@@ -67,7 +72,7 @@ export function ArtifactsSettingsPane({
   const canChangeSharing = !isWebClient && hostScope.available && sharing?.blockedByTeam === false
   const showEnableInstructions = !sharingEnabled && (canChangeSharing || isWebClient)
 
-  useOrcaProfileAuthStatusRefresh()
+  useCerudenProfileAuthStatusRefresh()
 
   function publishingDescription(): string {
     if (teamBlocked) {
@@ -195,12 +200,12 @@ export function ArtifactsSettingsPane({
                 )}
               </p>
             </div>
-            <OrcaSignInButton size="sm" disabled={authStatus?.configured !== true}>
+            <CerudenSignInButton size="sm" disabled={authStatus?.configured !== true}>
               {authStatus?.state === 'reconnect-required'
                 ? t('auto.components.settings.artifacts.signInAgain', 'Sign in again')
                 : t('auto.components.settings.artifacts.signIn', 'Sign in to Ceruden')}
-            </OrcaSignInButton>
-            <OrcaSignInWaitNotice className="basis-full" />
+            </CerudenSignInButton>
+            <CerudenSignInWaitNotice className="basis-full" />
           </section>
         ) : null}
       </SettingsGroup>

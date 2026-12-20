@@ -1,4 +1,4 @@
-// What `orca bot reply` prints for each thing it did.
+// What `ceru bot reply` prints for each thing it did.
 import type { ActionResult } from '../slack/slack-action-format'
 
 // Each says what was true and what to do instead; a Home chat or automation run is the common case.
@@ -12,7 +12,7 @@ export const REPLY_REFUSALS: Readonly<Record<string, string>> = {
   reply_not_saved: 'Nothing was posted: the reply could not be saved.'
 }
 
-// notices: why the reply can't wake an Orca bot it mentions.
+// notices: why the reply can't wake an Ceruden bot it mentions.
 // local: queued on this host for a Telegram, Feishu / Lark or iMessage chat.
 export type ConnectorReply = {
   status: 'posted' | 'queued'

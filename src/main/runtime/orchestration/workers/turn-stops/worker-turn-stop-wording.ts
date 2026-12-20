@@ -1,7 +1,7 @@
 import { redactString } from '../../../../../shared/observability/redactor'
 import { sliceTailAtCodeUnitLimit } from '../../../../../shared/text/surrogate-safe-text-slice'
 import { replaceWrappedDispatchCapabilities } from '../../terminal-authority/views/worker-terminal-redaction'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/orca-session-address-prefix'
+import { CERUDEN_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/ceruden-session-address-prefix'
 import { modelUnavailableCliWarningLines, stopWarningLines } from './chat-worker-error-words'
 import { describeApprovalNextStep } from './worker-approval-text'
 import type { WorkerTurnStop, WorkerTurnStopReason } from './worker-turn-stop-report'
@@ -129,7 +129,7 @@ export function describeStop(stop: WorkerTurnStop, context: StopContext): string
   if (stop.requestError) {
     const stalled = stop.requestError.usageLimit?.stalledSince !== undefined
     // A settled Dispatch no longer holds the chat: the next step is a retry, whatever ran it.
-    const chat = stop.from.startsWith(ORCA_SESSION_ADDRESS_PREFIX) && !stop.settled
+    const chat = stop.from.startsWith(CERUDEN_SESSION_ADDRESS_PREFIX) && !stop.settled
     return [
       stalled
         ? `Worker ${stop.from} is still stopped on its usage limit, on task ${context.task}.`
@@ -244,7 +244,7 @@ function describeNextStep(
     ]
   }
   if (stop.settled === 'failed') {
-    // A Task Orca put back to ready starts afresh; --retry-of also takes a local attempt's, keeping its retry chain.
+    // A Task Ceruden put back to ready starts afresh; --retry-of also takes a local attempt's, keeping its retry chain.
     const start = `orchestration worker-start --task ${taskId}${taskReady ? '' : ` --retry-of ${dispatchId}`}`
     if (stop.reason === 'never-ready') {
       return [

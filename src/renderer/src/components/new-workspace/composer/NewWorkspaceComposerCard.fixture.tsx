@@ -3,8 +3,8 @@ import { defineFixture } from '../../../component-fixtures/component-fixture'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { Worktree } from '../../../../../shared/worktree/types'
 import type { SparsePreset } from '../../../../../shared/worktree/create-types'
-import type { SetupConfig } from '../../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
-import type { SetupAgentStartupPolicy } from '../../../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { SetupConfig } from '../../../../../shared/workspace-setup/hooks/ceruden-hook-setup-config'
+import type { SetupAgentStartupPolicy } from '../../../../../shared/workspace-setup/ceruden-yaml-hook-types'
 import NewWorkspaceComposerCard from './NewWorkspaceComposerCard'
 import type { ComposerSetupFailure } from './new-workspace-composer-card-props'
 import {
@@ -13,15 +13,15 @@ import {
 } from '../../../lib/workspace/creation/workspace-create-error-format'
 
 const REPO: Repo = {
-  id: 'orca-fixture-repo',
-  path: '/src/orca',
-  displayName: 'orca',
+  id: 'ceruden-fixture-repo',
+  path: '/src/ceruden',
+  displayName: 'ceruden',
   badgeColor: 'var(--muted-foreground)',
   addedAt: 0
 }
 
 const LONG_REPO: Repo = {
-  id: 'orca-fixture-repo-long',
+  id: 'ceruden-fixture-repo-long',
   path: '/src/platform-monorepo-workspace-orchestration-service',
   displayName: 'platform-monorepo-workspace-orchestration-service',
   badgeColor: 'var(--muted-foreground)',
@@ -74,7 +74,7 @@ const SETUP_CONFIG: SetupConfig = {
   kind: 'setup',
   source: 'yaml',
   command:
-    'pnpm install --frozen-lockfile --prefer-offline\npnpm --filter @orca/shared build --mode=production'
+    'pnpm install --frozen-lockfile --prefer-offline\npnpm --filter @ceruden/shared build --mode=production'
 }
 
 const SETUP_FAILURE: ComposerSetupFailure = {

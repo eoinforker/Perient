@@ -24,12 +24,12 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
       // Why: Copilot consumes stdout for some hooks, so answer before any guard can exit.
       'echo {}',
       // Why: the direct registration passes the event as %1; the encoded fallback sets the env var.
-      'if not "%~1"=="" set "ORCA_COPILOT_HOOK_EVENT=%~1"',
-      // Why: refresh endpoint coordinates for PTYs surviving an Orca restart.
+      'if not "%~1"=="" set "CERUDEN_COPILOT_HOOK_EVENT=%~1"',
+      // Why: refresh endpoint coordinates for PTYs surviving an Ceruden restart.
       WINDOWS_HOOK_ENDPOINT_LOAD_COMMAND,
       ...buildWindowsHookEnvironmentGuardLines(),
       buildWindowsAgentHookPostCommand('copilot', [
-        '  --data-urlencode "hookEventName=%ORCA_COPILOT_HOOK_EVENT%" ^'
+        '  --data-urlencode "hookEventName=%CERUDEN_COPILOT_HOOK_EVENT%" ^'
       ]),
       'exit /b 0',
       ''
@@ -42,10 +42,10 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
     ...buildPosixHookPayloadCapture(),
     ...buildPosixHookSpoolLines('copilot'),
     // Answer Copilot before endpoint refresh, stdin parsing or posting can fail.
-    'if [ -n "$ORCA_AGENT_HOOK_ENDPOINT" ] && [ -r "$ORCA_AGENT_HOOK_ENDPOINT" ]; then',
-    '  . "$ORCA_AGENT_HOOK_ENDPOINT" 2>/dev/null || :',
+    'if [ -n "$CERUDEN_AGENT_HOOK_ENDPOINT" ] && [ -r "$CERUDEN_AGENT_HOOK_ENDPOINT" ]; then',
+    '  . "$CERUDEN_AGENT_HOOK_ENDPOINT" 2>/dev/null || :',
     'fi',
-    'if [ -z "$ORCA_AGENT_HOOK_PORT" ] || [ -z "$ORCA_AGENT_HOOK_TOKEN" ] || [ -z "$ORCA_PANE_KEY" ]; then',
+    'if [ -z "$CERUDEN_AGENT_HOOK_PORT" ] || [ -z "$CERUDEN_AGENT_HOOK_TOKEN" ] || [ -z "$CERUDEN_PANE_KEY" ]; then',
     '  spool_hook_event',
     '  exit 0',
     'fi',
@@ -54,12 +54,12 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
       pathname: '/hook/copilot',
       includeLaunchToken: true,
       dataUrlencodeFields: [
-        'paneKey=${ORCA_PANE_KEY}',
-        'tabId=${ORCA_TAB_ID}',
-        'worktreeId=${ORCA_WORKTREE_ID}',
-        'hookEventName=${ORCA_COPILOT_HOOK_EVENT}',
-        'env=${ORCA_AGENT_HOOK_ENV}',
-        'version=${ORCA_AGENT_HOOK_VERSION}'
+        'paneKey=${CERUDEN_PANE_KEY}',
+        'tabId=${CERUDEN_TAB_ID}',
+        'worktreeId=${CERUDEN_WORKTREE_ID}',
+        'hookEventName=${CERUDEN_COPILOT_HOOK_EVENT}',
+        'env=${CERUDEN_AGENT_HOOK_ENV}',
+        'version=${CERUDEN_AGENT_HOOK_VERSION}'
       ],
       suffix: ' >/dev/null 2>&1 || spool_hook_event'
     }),

@@ -5,9 +5,9 @@ import type { CommandHandler } from '../../dispatch/dispatch'
 import { formatCliStatus, formatCliStatus as formatStatus } from '../status/cli-status-format'
 import { printResult } from '../../output/command-result-output'
 import { RuntimeClientError } from '../connection/types'
-import { serveOrcaApp } from '../launch'
+import { serveCerudenApp } from '../launch'
 import { getOptionalServeBind } from './serve-bind-flag'
-import { stripElectronRunAsNode } from '../orca-app-executable'
+import { stripElectronRunAsNode } from '../ceruden-app-executable'
 import { resolveCliStatusCaller } from '../status/status-caller'
 import { getServeSuperviseValidationError } from '../serve/supervision/serve-supervised-service'
 import { getOptionalServePort } from './serve-port-flag'
@@ -60,7 +60,7 @@ export const CORE_HANDLERS: Record<string, CommandHandler> = {
         'Claude Agent Teams native panes are not supported on Windows.'
       )
     }
-    const paneKey = process.env.ORCA_PANE_KEY
+    const paneKey = process.env.CERUDEN_PANE_KEY
     if (!paneKey) {
       throw new RuntimeClientError(
         'invalid_environment',
@@ -98,16 +98,16 @@ export const CORE_HANDLERS: Record<string, CommandHandler> = {
       if (hasTarget) {
         throw new RuntimeClientError(
           'invalid_argument',
-          'Pass --new-window to open a project, workspace, or bot in a new window. Usage: orca open --new-window [<project|workspace> | --bot <bot>]'
+          'Pass --new-window to open a project, workspace, or bot in a new window. Usage: ceru open --new-window [<project|workspace> | --bot <bot>]'
         )
       }
-      const result = await client.openOrca()
+      const result = await client.openCeruden()
       printResult(result, json, formatCliStatus)
       return
     }
     const status = await client.getCliStatus()
     if (!status.result.runtime.reachable) {
-      await client.openOrca()
+      await client.openCeruden()
     }
     const { claim, label } = await resolveOpenNewWindowClaim({ flags, client, cwd })
     const claimed = await client.call<ClaimResult>('window.claim', {
@@ -148,15 +148,15 @@ export const CORE_HANDLERS: Record<string, CommandHandler> = {
           `--data-root expects a directory. Usage: ${resolveInvokedCliCommand()} serve --reclaim-stale-lock [--data-root <dir>] [--yes] [--json]`
         )
       }
-      // Why lazy: only this mode needs orcad's lock code, and every other command skips loading it.
-      const { printOrcadStaleLockReclaimResult, reclaimStaleOrcadInstanceLock } =
-        await import('../../../main/orcad/instance-lock/orcad-stale-lock-reclaim.js')
-      const result = await reclaimStaleOrcadInstanceLock(
+      // Why lazy: only this mode needs cerudend's lock code, and every other command skips loading it.
+      const { printCerudendStaleLockReclaimResult, reclaimStaleCerudendInstanceLock } =
+        await import('../../../main/cerudend/instance-lock/cerudend-stale-lock-reclaim.js')
+      const result = await reclaimStaleCerudendInstanceLock(
         typeof dataRoot === 'string' ? resolve(dataRoot) : resolveLaunchUserDataPath(),
-        // This CLI's own binary is no command to give a user; `orca serve` is.
+        // This CLI's own binary is no command to give a user; `ceru serve` is.
         { yes: flags.get('yes') === true, hintRuntime: null }
       )
-      printOrcadStaleLockReclaimResult(result, json)
+      printCerudendStaleLockReclaimResult(result, json)
       process.exitCode = result.exitCode
       return
     }
@@ -191,7 +191,7 @@ export const CORE_HANDLERS: Record<string, CommandHandler> = {
     const port = getOptionalServePort(flags)
     const pairingAddressValue = flags.get('pairing-address')
     reenterPackagedElectron()
-    const exitCode = await serveOrcaApp({
+    const exitCode = await serveCerudenApp({
       json,
       port,
       bind,

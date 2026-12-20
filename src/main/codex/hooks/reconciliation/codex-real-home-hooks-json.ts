@@ -54,7 +54,7 @@ export function readRealHomeHooksFileProblem(): string | null {
     : `Ceruden cannot add its hook to ${hooksJsonPath}, so Ceruden shows no status for ~/.codex`
 }
 
-// Reject shapes Codex skips so adding Orca hooks cannot clobber unsupported user data.
+// Reject shapes Codex skips so adding Ceruden hooks cannot clobber unsupported user data.
 export function isAddableHooksFile(config: HooksConfig | null): config is HooksConfig {
   return (
     config !== null &&
@@ -83,7 +83,7 @@ export function backupRealHomeHooksJsonOnce(
     return
   }
   const backupDir = getRealHomeHookStateDir(userDataPath)
-  const backupPath = join(backupDir, 'hooks.json.pre-orca')
+  const backupPath = join(backupDir, 'hooks.json.pre-ceruden')
   if (existsSync(backupPath)) {
     return
   }

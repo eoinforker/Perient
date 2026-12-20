@@ -17,7 +17,7 @@ describe.skipIf(process.platform !== 'win32')('buildWindowsGrokHookScript (win32
   })
 
   function writeScript(): string {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-grok-hook-'))
+    const dir = mkdtempSync(join(tmpdir(), 'ceruden-grok-hook-'))
     dirs.push(dir)
     const scriptPath = join(dir, 'grok-hook.cmd')
     writeFileSync(scriptPath, buildWindowsGrokHookScript())
@@ -64,12 +64,14 @@ describe.skipIf(process.platform !== 'win32')('buildWindowsGrokHookScript (win32
         const address = server.address()
         const env: NodeJS.ProcessEnv = {
           ...process.env,
-          ORCA_AGENT_HOOK_PORT: String(typeof address === 'object' && address ? address.port : 0),
-          ORCA_AGENT_HOOK_TOKEN: 'test-token',
-          ORCA_PANE_KEY: PANE_KEY,
-          ORCA_WORKTREE_ID: WORKTREE_ID
+          CERUDEN_AGENT_HOOK_PORT: String(
+            typeof address === 'object' && address ? address.port : 0
+          ),
+          CERUDEN_AGENT_HOOK_TOKEN: 'test-token',
+          CERUDEN_PANE_KEY: PANE_KEY,
+          CERUDEN_WORKTREE_ID: WORKTREE_ID
         }
-        delete env.ORCA_AGENT_HOOK_ENDPOINT
+        delete env.CERUDEN_AGENT_HOOK_ENDPOINT
         delete env.GROK_HOME
         if (grokHome !== undefined) {
           env.GROK_HOME = grokHome

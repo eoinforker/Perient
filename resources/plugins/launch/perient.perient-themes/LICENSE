@@ -66,7 +66,7 @@ herdr-app (https://github.com/herdrdev/herdr-app) — Apache-2.0
 Notice of modification (Apache-2.0 section 4(b)):
 themes/herdr-paper.json, themes/herdr-moss.json, terminal/herdr-paper.json, and
 terminal/herdr-moss.json adapt the paper and moss built-in presets from
-herdrdev/herdr-app (mapped to Orca plugin theme tokens with opaque surface/border
+herdrdev/herdr-app (mapped to Ceruden plugin theme tokens with opaque surface/border
 values and WCAG AA contrast adjustments).
 
 Apache License

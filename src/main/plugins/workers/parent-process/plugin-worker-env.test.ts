@@ -102,13 +102,15 @@ describe('buildPluginWorkerEnv', () => {
     expect(env.PROGRAMDATA).toBe('D:\\System data')
   })
 
-  it("points a worker's orca CLI at the profile Ceruden runs from", () => {
-    expect(buildPluginWorkerEnv(sessionEnv, 'linux', '/home/ada/.config/orca-dev')).toMatchObject({
-      ORCA_USER_DATA_PATH: '/home/ada/.config/orca-dev'
+  it("points a worker's ceruden CLI at the profile Ceruden runs from", () => {
+    expect(
+      buildPluginWorkerEnv(sessionEnv, 'linux', '/home/ada/.config/ceruden-dev')
+    ).toMatchObject({
+      CERUDEN_USER_DATA_PATH: '/home/ada/.config/ceruden-dev'
     })
     expect(
-      buildPluginWorkerEnv({ ...sessionEnv, ORCA_USER_DATA_PATH: '/tmp/profile' }, 'linux')
-        .ORCA_USER_DATA_PATH
+      buildPluginWorkerEnv({ ...sessionEnv, CERUDEN_USER_DATA_PATH: '/tmp/profile' }, 'linux')
+        .CERUDEN_USER_DATA_PATH
     ).toBe('/tmp/profile')
   })
 })

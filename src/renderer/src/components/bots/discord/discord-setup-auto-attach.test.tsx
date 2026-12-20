@@ -24,7 +24,7 @@ import type {
   ConnectorDiscordState
 } from '../../../../../shared/connector-bot-discord-contract'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/ceruden-profiles/constants'
 import { folderWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
 import { DiscordSetupMount, useOwnedDiscordSetup } from './DiscordSetupMount'
 
@@ -361,10 +361,10 @@ describe('Discord setup auto-attach paths', () => {
     fireEvent.click(openInTrigger)
     await flush()
 
-    const orcaBrowserOption = screen.getByRole('menuitem', {
-      name: /Orca browser on this computer/
+    const cerudenBrowserOption = screen.getByRole('menuitem', {
+      name: /Ceruden browser on this computer/
     })
-    fireEvent.click(orcaBrowserOption)
+    fireEvent.click(cerudenBrowserOption)
     await flush(12)
 
     const afterOpen = useAppStore.getState()

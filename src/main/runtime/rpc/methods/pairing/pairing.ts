@@ -1,8 +1,8 @@
 import { SHARE_SELF } from '../../../../../shared/bots/bot-share-rpc-methods'
 import { defineMethod } from '../../core'
 import {
-  DECLARE_ORCA_ACCOUNT_METHOD,
-  DeclareOrcaAccountParamsSchema
+  DECLARE_CERUDEN_ACCOUNT_METHOD,
+  DeclareCerudenAccountParamsSchema
 } from '../../../../../shared/remote-runtime/pairing/paired-desktop-account-contract'
 import {
   pairedCreatorInstanceOfTerminal,
@@ -24,11 +24,11 @@ import {
   PairedDesktopRevokeMobileParamsSchema
 } from '../../../../../shared/remote-runtime/pairing/paired-desktop-mobile-offer-contract'
 import {
-  ORCAD_DECLARE_CLIENT_METHOD,
-  ORCAD_PEER_DESKTOPS_METHOD,
-  OrcadDeclareClientParamsSchema,
-  OrcadPeerDesktopsParamsSchema
-} from '../../../../../shared/remote-runtime/orcad-lifecycle/orcad-peer-desktops-contract'
+  CERUDEND_DECLARE_CLIENT_METHOD,
+  CERUDEND_PEER_DESKTOPS_METHOD,
+  CerudendDeclareClientParamsSchema,
+  CerudendPeerDesktopsParamsSchema
+} from '../../../../../shared/remote-runtime/cerudend-lifecycle/cerudend-peer-desktops-contract'
 import { RegisterDeviceKeyParamsSchema } from '../../../../../shared/remote-runtime/pairing/device-key-registration-contract'
 import { REGISTER_DEVICE_KEY_METHOD } from '../../../../../shared/remote-runtime/pairing/device-key-capability'
 import { EXCHANGE_PAIRING_TICKET_METHOD } from '../../../../../shared/remote-runtime/pairing/ticket-exchange-capability'
@@ -143,12 +143,12 @@ export const PAIRING_METHODS = [
     }
   }),
   defineMethod({
-    name: DECLARE_ORCA_ACCOUNT_METHOD,
+    name: DECLARE_CERUDEN_ACCOUNT_METHOD,
     permission: 'device-self',
     share: 'not-shared',
-    params: DeclareOrcaAccountParamsSchema,
+    params: DeclareCerudenAccountParamsSchema,
     handler: (params, ctx) => {
-      ctx.deviceSelf?.declareOrcaAccount(params.account, params.clientInstanceId)
+      ctx.deviceSelf?.declareCerudenAccount(params.account, params.clientInstanceId)
       return {}
     }
   }),
@@ -165,11 +165,11 @@ export const PAIRING_METHODS = [
     }
   }),
   defineMethod({
-    name: ORCAD_PEER_DESKTOPS_METHOD,
+    name: CERUDEND_PEER_DESKTOPS_METHOD,
     // Paired desktops lack pairing-admin; they learn only other desktops' names, never credentials.
     permission: 'workspace',
     share: 'not-shared',
-    params: OrcadPeerDesktopsParamsSchema,
+    params: CerudendPeerDesktopsParamsSchema,
     handler: (params, ctx) => {
       if (!ctx.peerDesktops) {
         throw new Error('runtime_device_required')
@@ -178,10 +178,10 @@ export const PAIRING_METHODS = [
     }
   }),
   defineMethod({
-    name: ORCAD_DECLARE_CLIENT_METHOD,
+    name: CERUDEND_DECLARE_CLIENT_METHOD,
     permission: 'workspace',
     share: 'not-shared',
-    params: OrcadDeclareClientParamsSchema,
+    params: CerudendDeclareClientParamsSchema,
     handler: (params, ctx) => {
       if (!ctx.peerDesktops) {
         throw new Error('runtime_device_required')

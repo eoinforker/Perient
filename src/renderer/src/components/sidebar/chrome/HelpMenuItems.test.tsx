@@ -49,13 +49,13 @@ describe('HelpMenuItems', () => {
     openHelpLink.mockReset()
   })
 
-  it('links to Perient resources and omits Stably Discord and @orca_build links', () => {
+  it('links to Perient resources and omits Ceruden Discord and @ceruden_build links', () => {
     render(
       <HelpMenuItems
         milestones={null}
         dividers="default"
-        isRestartingOrca={false}
-        onRestartOrca={vi.fn()}
+        isRestartingCeruden={false}
+        onRestartCeruden={vi.fn()}
         onOpenFeedback={vi.fn()}
         lastShowOnboardingAtRef={{ current: 0 }}
       />

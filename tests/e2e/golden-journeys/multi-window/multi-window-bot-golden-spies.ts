@@ -1,4 +1,4 @@
-import { expect, type ElectronApplication } from '@stablyai/playwright-test'
+import { expect, type ElectronApplication } from '@playwright/test'
 
 export type RecordedNotificationDispatch = {
   readonly senderWebContentsId: number

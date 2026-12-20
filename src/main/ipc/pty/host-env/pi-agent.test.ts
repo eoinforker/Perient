@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { getInheritedAgentSessionStampEnvKeysToDelete } from './pi-agent'
 
 const EXPECTED_HOST_CREDENTIAL_KEYS = [
-  'ORCA_AZURE_DEVOPS_TOKEN',
-  'ORCA_AZURE_DEVOPS_PAT',
-  'ORCA_AZURE_DEVOPS_ACCESS_TOKEN',
-  'ORCA_GITEA_TOKEN',
-  'ORCA_BITBUCKET_ACCESS_TOKEN',
-  'ORCA_BITBUCKET_API_TOKEN'
+  'CERUDEN_AZURE_DEVOPS_TOKEN',
+  'CERUDEN_AZURE_DEVOPS_PAT',
+  'CERUDEN_AZURE_DEVOPS_ACCESS_TOKEN',
+  'CERUDEN_GITEA_TOKEN',
+  'CERUDEN_BITBUCKET_ACCESS_TOKEN',
+  'CERUDEN_BITBUCKET_API_TOKEN'
 ] as const
 
 describe('getInheritedAgentSessionStampEnvKeysToDelete', () => {
@@ -18,10 +18,10 @@ describe('getInheritedAgentSessionStampEnvKeysToDelete', () => {
     }
 
     const withOverride = getInheritedAgentSessionStampEnvKeysToDelete({
-      ORCA_AZURE_DEVOPS_TOKEN: 'explicit-value'
+      CERUDEN_AZURE_DEVOPS_TOKEN: 'explicit-value'
     })
-    expect(withOverride).not.toContain('ORCA_AZURE_DEVOPS_TOKEN')
-    expect(withOverride).toContain('ORCA_AZURE_DEVOPS_PAT')
-    expect(withOverride).toContain('ORCA_GITEA_TOKEN')
+    expect(withOverride).not.toContain('CERUDEN_AZURE_DEVOPS_TOKEN')
+    expect(withOverride).toContain('CERUDEN_AZURE_DEVOPS_PAT')
+    expect(withOverride).toContain('CERUDEN_GITEA_TOKEN')
   })
 })

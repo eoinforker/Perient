@@ -30,7 +30,7 @@ describe('materializeServeSimRuntime', () => {
   }
 
   it('keys materialized copies by version and architecture so same-version arch swaps do not reuse wrong-arch binaries', () => {
-    rootDir = mkdtempSync(join(tmpdir(), 'orca-serve-sim-mat-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'ceruden-serve-sim-mat-'))
     const targetRootDir = join(rootDir, 'serve-sim-runtime')
     const bundleDir = join(rootDir, 'bundle')
     const bundledPackageDir = createBundledServeSim(bundleDir, 'x64-slice')
@@ -67,7 +67,7 @@ describe('materializeServeSimRuntime', () => {
   })
 
   it('recopies when the bundled serve-sim changes under the same Ceruden version', () => {
-    rootDir = mkdtempSync(join(tmpdir(), 'orca-serve-sim-mat-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'ceruden-serve-sim-mat-'))
     const targetRootDir = join(rootDir, 'serve-sim-runtime')
     const bundledPackageDir = createBundledServeSim(join(rootDir, 'bundle'), 'old-helper')
     const options = { bundledPackageDir, targetRootDir, version: '1.2.3', arch: 'arm64' }

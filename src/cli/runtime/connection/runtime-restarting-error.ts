@@ -5,14 +5,14 @@ import {
 import { resolveInvokedCliCommand } from '../../orchestration/recovery/runtime-compatibility'
 import { RuntimeClientError } from './types'
 
-// Agents read this; it must not send them to `orca open` or make them abandon the CLI.
+// Agents read this; it must not send them to `ceru open` or make them abandon the CLI.
 export function runtimeRestartingError(
   restart: RuntimeRestartMarker,
   now = Date.now()
 ): RuntimeClientError {
   const command = resolveInvokedCliCommand()
   if (isRuntimeRestartOverdue(restart, now)) {
-    // A restart this late may have failed; the user decides whether to reopen Orca.
+    // A restart this late may have failed; the user decides whether to reopen Ceruden.
     const seconds = Math.round((now - restart.writtenAt) / 1000)
     return new RuntimeClientError(
       'runtime_unavailable',
@@ -37,7 +37,7 @@ export function runtimeRestartingError(
   )
 }
 
-/** The `restarting` field of errors and `orca status`; `overdue` means Orca may be down. */
+/** The `restarting` field of errors and `ceru status`; `overdue` means Ceruden may be down. */
 export function runtimeRestartingData(
   restart: RuntimeRestartMarker,
   now: number
@@ -60,7 +60,7 @@ export function runtimeRestartedSincePreflightError(): RuntimeClientError {
   )
 }
 
-/** No nextSteps, so the CLI adds its plain "Orca isn't running right now" guidance. */
+/** No nextSteps, so the CLI adds its plain "Ceruden isn't running right now" guidance. */
 export function runtimeNotRunningError(): RuntimeClientError {
   return new RuntimeClientError(
     'runtime_unavailable',

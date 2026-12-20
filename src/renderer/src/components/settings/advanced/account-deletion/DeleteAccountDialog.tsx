@@ -3,8 +3,8 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { Trans } from 'react-i18next'
 import { toast } from 'sonner'
-import type { AccountDeletionPreview } from '../../../../../../shared/orca-profiles/account-deletion'
-import { openCloudConsoleHome } from '@/components/settings/accounts/orca/OrcaConsoleRow'
+import type { AccountDeletionPreview } from '../../../../../../shared/ceruden-profiles/account-deletion'
+import { openCloudConsoleHome } from '@/components/settings/accounts/ceruden/CerudenConsoleRow'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -72,8 +72,8 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
   const t = useTranslate()
   const mountedRef = useMountedRef()
   const emailInputId = useId()
-  const authStatus = useAppStoreKey('orcaProfileAuthStatus')
-  const signOutCurrentOrcaProfile = appStoreActions.signOutCurrentOrcaProfile
+  const authStatus = useAppStoreKey('cerudenProfileAuthStatus')
+  const signOutCurrentCerudenProfile = appStoreActions.signOutCurrentCerudenProfile
   const fallbackEmail = authStatus?.cloud?.email ?? ''
   const consoleOrigin = authStatus?.capabilities?.consoleOrigin
 
@@ -91,8 +91,8 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
       return
     }
     signOutOnDismissRef.current = false
-    void signOutCurrentOrcaProfile({ suppressSuccessToast: true })
-  }, [signOutCurrentOrcaProfile])
+    void signOutCurrentCerudenProfile({ suppressSuccessToast: true })
+  }, [signOutCurrentCerudenProfile])
 
   useEffect(() => () => finishPendingSignOut(), [finishPendingSignOut])
 
@@ -101,7 +101,7 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
     setPhase({ kind: 'loading' })
     setSubmitFailure(null)
     try {
-      const result = await window.api.orcaProfiles.accountDeletionPreview()
+      const result = await window.api.cerudenProfiles.accountDeletionPreview()
       if (!mountedRef.current || requestId !== previewRequestIdRef.current) {
         return
       }
@@ -175,12 +175,12 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
     setSubmitting(true)
     setSubmitFailure(null)
     try {
-      const result = await window.api.orcaProfiles.accountDeletionStart({
+      const result = await window.api.cerudenProfiles.accountDeletionStart({
         email: typedEmail.trim()
       })
       // Handle terminal outcomes even if the dialog unmounted mid-POST (e.g. session invalidation).
       if (result.status === 'deleting') {
-        const signOutResult = await signOutCurrentOrcaProfile({ suppressSuccessToast: true })
+        const signOutResult = await signOutCurrentCerudenProfile({ suppressSuccessToast: true })
         if (mountedRef.current) {
           setSubmitting(false)
           onClose()
@@ -202,7 +202,7 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
           setSubmitFailure('after-freeze')
           signOutOnDismissRef.current = true
         } else {
-          void signOutCurrentOrcaProfile({ suppressSuccessToast: true })
+          void signOutCurrentCerudenProfile({ suppressSuccessToast: true })
           toast.error(
             t(
               'settings.deleteAccount.error.afterFreezeTitle',
@@ -211,7 +211,7 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
             {
               description: t(
                 'settings.deleteAccount.error.afterFreezeToast',
-                'We’ve been notified. Contact help@stably.ai if you need help.'
+                'We’ve been notified. Contact help@ceruden.com if you need help.'
               )
             }
           )
@@ -299,7 +299,7 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
 
         {phase.kind === 'ready' ? (
           <form
-            id="orca-delete-account-form"
+            id="ceruden-delete-account-form"
             className="space-y-3.5"
             onSubmit={(event) => {
               event.preventDefault()
@@ -359,7 +359,7 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
           {phase.kind === 'ready' ? (
             <Button
               type="submit"
-              form="orca-delete-account-form"
+              form="ceruden-delete-account-form"
               variant="destructive"
               size="sm"
               disabled={!canDelete}

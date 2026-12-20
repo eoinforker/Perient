@@ -1,7 +1,7 @@
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import { normalizeComputerAwakeMode } from '../../../../../../shared/app-lifecycle/computer-awake-mode'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/orca-profiles/orca-cloud-team-policy'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
+import { CERUDEN_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/ceruden-profiles/ceruden-cloud-team-policy'
+import { useCerudenTeamFeatureBlocked } from '@/lib/ceruden-team-policy'
 import { useTranslate } from '../../../../i18n/use-translate'
 import { SettingsSwitchRow } from '../../form-controls/SettingsFormControls'
 import { SearchableSetting } from '../../section-layout/SearchableSetting'
@@ -22,7 +22,7 @@ export function KeepScreenOnSetting({
   updateSettings
 }: KeepScreenOnSettingProps): React.JSX.Element {
   const t = useTranslate()
-  const blocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.keepAwake)
+  const blocked = useCerudenTeamFeatureBlocked(CERUDEN_CLOUD_TEAM_POLICY_FLAGS.keepAwake)
   const needsScreenOn = useComputerNeedsScreenOn()
   const awakeOff =
     blocked ||

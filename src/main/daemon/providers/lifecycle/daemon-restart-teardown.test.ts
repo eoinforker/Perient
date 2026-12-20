@@ -61,7 +61,7 @@ function cleanupRelocatedSocketDir(dir: string): void {
 }
 
 it('tracks freshest raw hello through disconnect for restart teardown and propagates ESRCH absence in preflight', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-raw-hello-m1-'))
+  const dir = await mkdtemp(join(tmpdir(), 'ceruden-raw-hello-m1-'))
   const socketPath = getDaemonSocketPath(dir)
   ensureDaemonSocketDir(socketPath)
   const makeServer = (launchNonce: string) =>
@@ -220,7 +220,7 @@ it('tracks freshest raw hello through disconnect for restart teardown and propag
 })
 
 it('distinguishes unverified/skewed start time from exit, handles missing/torn expected records, and preserves PID claims on unknown/logging errors', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-stale-r34-'))
+  const dir = await mkdtemp(join(tmpdir(), 'ceruden-stale-r34-'))
   const socketPath = getDaemonSocketPath(dir)
   const tokenPath = getDaemonTokenPath(dir)
   const pidPath = getDaemonPidPath(dir)
@@ -230,7 +230,7 @@ it('distinguishes unverified/skewed start time from exit, handles missing/torn e
     // and never trigger onOwnerConfirmedAbsent.
     const liveOwner = { pid: 2_147_483_647, startedAtMs: 10_000, launchNonce: 'r34-unverified' }
     publishDaemonPidFile(pidPath, liveOwner)
-    const liveCmdLine = `orca-terminal-host --socket ${socketPath} --token ${tokenPath} --launch-nonce ${liveOwner.launchNonce}`
+    const liveCmdLine = `ceruden-terminal-host --socket ${socketPath} --token ${tokenPath} --launch-nonce ${liveOwner.launchNonce}`
     const killLiveSpy = vi.spyOn(process, 'kill').mockImplementation(() => true)
     try {
       for (const actualStart of [null, liveOwner.startedAtMs - 3_500] as const) {
@@ -472,7 +472,7 @@ it('distinguishes unverified/skewed start time from exit, handles missing/torn e
     await rm(pidPath, { force: true })
     publishDaemonPidFile(pidPath, ownerH1)
     const psH1 = vi.spyOn(processIdentityQuery, 'getPsProcessIdentityAsync').mockResolvedValue({
-      commandLine: `orca-terminal-host --socket ${socketPath} --token ${tokenPath} --launch-nonce h1-nonce-B`,
+      commandLine: `ceruden-terminal-host --socket ${socketPath} --token ${tokenPath} --launch-nonce h1-nonce-B`,
       startedAtMs: ownerH1.startedAtMs
     })
     const signalsH1: (string | number | undefined)[] = []
@@ -593,7 +593,7 @@ it('distinguishes unverified/skewed start time from exit, handles missing/torn e
 })
 
 it('preserves eligible uncertain predecessor across restart or throttle and flushes only on abnormal exit', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-uncertain-restart-'))
+  const dir = await mkdtemp(join(tmpdir(), 'ceruden-uncertain-restart-'))
   const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
   const trackSpy = vi.spyOn(daemonLifecycleEvent, 'trackDaemonRetired').mockImplementation(() => {})
   try {

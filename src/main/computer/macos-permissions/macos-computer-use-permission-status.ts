@@ -1,4 +1,4 @@
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@ceruden/process-host'
 import type {
   ComputerUsePermissionId,
   ComputerUsePermissionStatus,
@@ -70,7 +70,7 @@ export function resolveComputerUseHelperUnavailableReason(): string | null {
     return 'Ceruden Computer Use.app was not found'
   }
   if (!resolveMacOSComputerUseExecutablePath()) {
-    return `${helperAppPath}/Contents/MacOS/orca-computer-use-macos was not found`
+    return `${helperAppPath}/Contents/MacOS/ceruden-computer-use-macos was not found`
   }
   return null
 }
@@ -94,7 +94,7 @@ async function readPermissionStatusFromHelper(
   executablePath: string,
   onHelperSpawn: () => void
 ): Promise<HelperPermissionStatus> {
-  // A direct child, so a timeout stops this probe by PID; the helper disclaims Orca so TCC checks its own grant.
+  // A direct child, so a timeout stops this probe by PID; the helper disclaims Ceruden so TCC checks its own grant.
   const probe = runProcess({
     program: executablePath,
     args: ['--permission-status'],

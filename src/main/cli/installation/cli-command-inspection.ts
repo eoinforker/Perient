@@ -15,7 +15,7 @@ import { isPathInsideOrEqual, samePathEntry } from '../command-paths/cli-install
 import { extractLegacyAppImageCliWrapperTarget } from '../appimage/legacy-appimage-cli-wrapper'
 
 // Match after-install.sh's electron-builder name variants when reclaiming packaged launchers.
-const PACKAGED_LINUX_LAUNCHER_DIRECTORIES = ['/opt/Orca', '/opt/orca-ide', '/opt/orca']
+const PACKAGED_LINUX_LAUNCHER_DIRECTORIES = ['/opt/Ceruden', '/opt/ceruden-ide', '/opt/ceruden']
 
 export class CliCommandInspection extends CliInstallLocation {
   protected async inspectSymlink(
@@ -96,7 +96,7 @@ export class CliCommandInspection extends CliInstallLocation {
           ? `Registered at ${commandPath}.`
           : isManagedStaleTarget
             ? `${commandPath} points to an older Ceruden launcher.`
-            : `${commandPath} points to a non-Orca launcher.`
+            : `${commandPath} points to a non-Ceruden launcher.`
       })
     } catch (error) {
       if (isMissingError(error)) {
@@ -130,7 +130,7 @@ export class CliCommandInspection extends CliInstallLocation {
     }
 
     if (this.platform === 'darwin') {
-      // Why: reclaim symlinks to an older Orca.app launcher, but never replace arbitrary user-owned symlinks.
+      // Why: reclaim symlinks to an older Ceruden.app launcher, but never replace arbitrary user-owned symlinks.
       return /(?:^|[/\\])[^/\\]+\.app[/\\]Contents[/\\]Resources[/\\]bin[/\\][^/\\]+$/.test(
         resolvedTarget
       )
@@ -167,7 +167,7 @@ export class CliCommandInspection extends CliInstallLocation {
     const siblingDevUserDataPath = `${packagedUserDataPath}-dev`
     const siblingDevLauncherDir = resolve(siblingDevUserDataPath, ...DEV_LAUNCHER_DIR)
 
-    // Why: dev builds generate launchers under the sibling `*-dev` profile; packaged Orca must reclaim that command.
+    // Why: dev builds generate launchers under the sibling `*-dev` profile; packaged Ceruden must reclaim that command.
     return (
       basename(siblingDevUserDataPath) === `${basename(packagedUserDataPath)}-dev` &&
       isPathInsideOrEqual(siblingDevLauncherDir, resolvedTarget)

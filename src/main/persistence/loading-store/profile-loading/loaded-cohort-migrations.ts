@@ -4,7 +4,7 @@ import {
   parseOnboardingAgentSurfaceCohort,
   type OnboardingAgentSurfaceCohort
 } from '../../../../shared/telemetry/telemetry-settings-types'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/ceruden-profiles/persisted-state-types'
 import {
   NEW_PROFILE_CHAT_UI_LAUNCH_TIP_AUDIENCE,
   parseChatUiLaunchTipAudience,
@@ -206,14 +206,17 @@ export class LoadedCohortMigrationOperations {
     return { ...state, settings: { ...state.settings, showMobileButton: true } }
   }
 
-  /** Orca chats follow a deleted workspace on new profiles; saved ones keep the older combined switch's choice. */
-  seedDeleteOrcaChatsWithWorkspace(state: PersistedState, savedProfile: unknown): PersistedState {
+  /** Ceruden chats follow a deleted workspace on new profiles; saved ones keep the older combined switch's choice. */
+  seedDeleteCerudenChatsWithWorkspace(
+    state: PersistedState,
+    savedProfile: unknown
+  ): PersistedState {
     const saved =
       isRecord(savedProfile) && isRecord(savedProfile.settings) ? savedProfile.settings : undefined
     const combined = saved?.deleteChatHistoryWithWorkspace === true
-    if (typeof saved?.deleteOrcaChatsWithWorkspace === 'boolean') {
+    if (typeof saved?.deleteCerudenChatsWithWorkspace === 'boolean') {
       const both =
-        saved.deleteOrcaChatsWithWorkspace && saved.deleteAgentTranscriptsWithWorkspace === true
+        saved.deleteCerudenChatsWithWorkspace && saved.deleteAgentTranscriptsWithWorkspace === true
       // A combined switch that no longer says "both on" was changed by an older build since.
       if (combined === both) {
         return state
@@ -223,7 +226,7 @@ export class LoadedCohortMigrationOperations {
         ...state,
         settings: {
           ...state.settings,
-          deleteOrcaChatsWithWorkspace: combined,
+          deleteCerudenChatsWithWorkspace: combined,
           deleteAgentTranscriptsWithWorkspace: combined
         }
       }
@@ -234,7 +237,7 @@ export class LoadedCohortMigrationOperations {
       ...state,
       settings: {
         ...state.settings,
-        deleteOrcaChatsWithWorkspace: fresh || combined,
+        deleteCerudenChatsWithWorkspace: fresh || combined,
         deleteAgentTranscriptsWithWorkspace: combined,
         deleteChatHistoryWithWorkspace: combined
       }

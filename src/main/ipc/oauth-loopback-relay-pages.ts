@@ -1,9 +1,9 @@
 import type { OauthLoopbackOutcome } from '../../shared/oauth-loopback-ipc'
 import { translateMain } from '../i18n/main-i18n'
-import { orcaCallbackOutcome } from '../orca-profiles/cloud-auth/profile-cloud-callback-page'
+import { cerudenCallbackOutcome } from '../ceruden-profiles/cloud-auth/profile-cloud-callback-page'
 
 export const oauthLoopbackOutcomeHtml = ({ ok, heading, line }: OauthLoopbackOutcome): string =>
-  orcaCallbackOutcome({
+  cerudenCallbackOutcome({
     ok,
     heading:
       heading ??
@@ -14,18 +14,18 @@ export const oauthLoopbackOutcomeHtml = ({ ok, heading, line }: OauthLoopbackOut
       line ??
       (ok
         ? translateMain(
-            'auth.callback.closeTabReturnOrca',
+            'auth.callback.closeTabReturnCeruden',
             'You can close this tab and return to Ceruden.'
           )
         : translateMain('auth.callback.returnAndTryAgain', 'Return to Ceruden and try again.'))
   })
 
 export const oauthLoopbackHoldPendingHtml = (): string =>
-  orcaCallbackOutcome({
+  cerudenCallbackOutcome({
     ok: null,
-    heading: translateMain('auth.callback.finishingInOrca', 'Finishing in Ceruden'),
+    heading: translateMain('auth.callback.finishingInCeruden', 'Finishing in Ceruden'),
     line: translateMain(
-      'auth.callback.checkInOrca',
+      'auth.callback.checkInCeruden',
       'Return to Ceruden to check whether sign-in completed.'
     )
   })

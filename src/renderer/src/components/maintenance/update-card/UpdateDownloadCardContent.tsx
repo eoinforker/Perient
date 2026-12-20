@@ -112,14 +112,14 @@ export function UpdateDownloadingContent({
 export function UpdateReadyToInstallContent({
   version,
   requiredByTeam,
-  requiredByOrca,
+  requiredByCeruden,
   automaticInstallHeld,
   onRestart,
   onClose
 }: {
   version: string
   requiredByTeam?: boolean
-  requiredByOrca?: boolean
+  requiredByCeruden?: boolean
   automaticInstallHeld?: boolean
   onRestart: () => void
   onClose: () => void
@@ -144,7 +144,7 @@ export function UpdateReadyToInstallContent({
         )}
       </div>
       <p className="text-sm text-muted-foreground">
-        {requiredByOrca
+        {requiredByCeruden
           ? t(
               'updates.emergencyRequired.summary',
               'Ceruden {{version}} is required. Restart to update.',

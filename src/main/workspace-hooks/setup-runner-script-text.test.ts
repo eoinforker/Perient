@@ -5,14 +5,14 @@ import { buildPosixRunnerScript, buildWindowsRunnerScript } from './setup-runner
 
 const HEADER =
   '@echo off\r\nsetlocal EnableExtensions DisableDelayedExpansion\r\n' +
-  'if not defined ORCA_MSYS_RESTORE goto :orca_msys_restored\r\n' +
-  'set "MSYS_NO_PATHCONV=%ORCA_ORIG_MSYS_NO_PATHCONV%"\r\n' +
-  'set "MSYS2_ARG_CONV_EXCL=%ORCA_ORIG_MSYS2_ARG_CONV_EXCL%"\r\n' +
-  'set "ORCA_MSYS_RESTORE="\r\n' +
-  'set "ORCA_ORIG_MSYS_NO_PATHCONV="\r\n' +
-  'set "ORCA_ORIG_MSYS2_ARG_CONV_EXCL="\r\n' +
-  ':orca_msys_restored\r\n' +
-  'call :orca_setup_script\r\nexit /b %errorlevel%\r\n:orca_setup_script\r\n'
+  'if not defined CERUDEN_MSYS_RESTORE goto :ceruden_msys_restored\r\n' +
+  'set "MSYS_NO_PATHCONV=%CERUDEN_ORIG_MSYS_NO_PATHCONV%"\r\n' +
+  'set "MSYS2_ARG_CONV_EXCL=%CERUDEN_ORIG_MSYS2_ARG_CONV_EXCL%"\r\n' +
+  'set "CERUDEN_MSYS_RESTORE="\r\n' +
+  'set "CERUDEN_ORIG_MSYS_NO_PATHCONV="\r\n' +
+  'set "CERUDEN_ORIG_MSYS2_ARG_CONV_EXCL="\r\n' +
+  ':ceruden_msys_restored\r\n' +
+  'call :ceruden_setup_script\r\nexit /b %errorlevel%\r\n:ceruden_setup_script\r\n'
 const CHECK = 'if errorlevel 1 (exit /b) else if not errorlevel 0 exit /b'
 
 function runnerBody(script: string): string[] {
@@ -391,17 +391,17 @@ describe('buildWindowsRunnerScript', () => {
   it('reads a non-ASCII script as UTF-8 and restores the caller code page', () => {
     expect(buildWindowsRunnerScript('cd "C:\\Users\\J\u00f6rg"')).toBe(
       '@echo off\r\nsetlocal EnableExtensions DisableDelayedExpansion\r\n' +
-        'if not defined ORCA_MSYS_RESTORE goto :orca_msys_restored\r\n' +
-        'set "MSYS_NO_PATHCONV=%ORCA_ORIG_MSYS_NO_PATHCONV%"\r\n' +
-        'set "MSYS2_ARG_CONV_EXCL=%ORCA_ORIG_MSYS2_ARG_CONV_EXCL%"\r\n' +
-        'set "ORCA_MSYS_RESTORE="\r\n' +
-        'set "ORCA_ORIG_MSYS_NO_PATHCONV="\r\n' +
-        'set "ORCA_ORIG_MSYS2_ARG_CONV_EXCL="\r\n' +
-        ':orca_msys_restored\r\n' +
-        'for /f "tokens=2 delims=:." %%c in (\'chcp\') do set /a orca_code_page=%%c\r\n' +
-        'if defined orca_code_page chcp 65001 >nul\r\n' +
-        'call :orca_setup_script\r\nchcp %orca_code_page% >nul & exit /b %errorlevel%\r\n' +
-        ':orca_setup_script\r\ncd "C:\\Users\\J\u00f6rg"\r\n' +
+        'if not defined CERUDEN_MSYS_RESTORE goto :ceruden_msys_restored\r\n' +
+        'set "MSYS_NO_PATHCONV=%CERUDEN_ORIG_MSYS_NO_PATHCONV%"\r\n' +
+        'set "MSYS2_ARG_CONV_EXCL=%CERUDEN_ORIG_MSYS2_ARG_CONV_EXCL%"\r\n' +
+        'set "CERUDEN_MSYS_RESTORE="\r\n' +
+        'set "CERUDEN_ORIG_MSYS_NO_PATHCONV="\r\n' +
+        'set "CERUDEN_ORIG_MSYS2_ARG_CONV_EXCL="\r\n' +
+        ':ceruden_msys_restored\r\n' +
+        'for /f "tokens=2 delims=:." %%c in (\'chcp\') do set /a ceruden_code_page=%%c\r\n' +
+        'if defined ceruden_code_page chcp 65001 >nul\r\n' +
+        'call :ceruden_setup_script\r\nchcp %ceruden_code_page% >nul & exit /b %errorlevel%\r\n' +
+        ':ceruden_setup_script\r\ncd "C:\\Users\\J\u00f6rg"\r\n' +
         'if errorlevel 1 (exit /b) else if not errorlevel 0 exit /b\r\n'
     )
   })
@@ -420,10 +420,10 @@ describe.skipIf(process.platform === 'win32')('buildPosixRunnerScript', () => {
     ['#!/bin/bash -t', 'echo first\nexit 7 | cat\nexit 8', 8],
     ['#!/bin/bash -o onecmd', 'echo first\nexit 7 | cat\nexit 8', 8],
     ['#!/bin/bash -eno pipefail', 'exit 7 | cat\nexit 8', 7],
-    ['#!/bin/bash -nu', 'echo "$ORCA_UNSET_SHEBANG_TEST_VAR"\nexit 0', 1],
-    ['#!/bin/bash -euo noexec', 'echo "$ORCA_UNSET_SHEBANG_TEST_VAR"\nexit 0', 1],
-    ['#!/bin/bash -uto onecmd', 'echo "$ORCA_UNSET_SHEBANG_TEST_VAR"\nexit 0', 1],
-    ['#!/usr/bin/env python3 -u', 'echo "$ORCA_UNSET_SHEBANG_TEST_VAR"\nexit 0', 0]
+    ['#!/bin/bash -nu', 'echo "$CERUDEN_UNSET_SHEBANG_TEST_VAR"\nexit 0', 1],
+    ['#!/bin/bash -euo noexec', 'echo "$CERUDEN_UNSET_SHEBANG_TEST_VAR"\nexit 0', 1],
+    ['#!/bin/bash -uto onecmd', 'echo "$CERUDEN_UNSET_SHEBANG_TEST_VAR"\nexit 0', 1],
+    ['#!/usr/bin/env python3 -u', 'echo "$CERUDEN_UNSET_SHEBANG_TEST_VAR"\nexit 0', 0]
   ])('replays safe shebang options for %s', (shebang, body, expectedStatus) => {
     const runner = buildPosixRunnerScript(`${shebang}\n${body}`)
     expect(spawnSync('bash', ['-s'], { input: runner }).status).toBe(expectedStatus)

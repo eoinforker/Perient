@@ -1,5 +1,5 @@
-import { test } from '../desktop/electron-fixtures/orca-app'
-import { expect } from '@stablyai/playwright-test'
+import { test } from '../desktop/electron-fixtures/ceruden-app'
+import { expect } from '@playwright/test'
 import {
   configureGoldenStubAgent,
   getGoldenStubAgentLaunchEnv,
@@ -27,34 +27,34 @@ function buildSplitMarkerEcho(prefix: string, suffix: string): { command: string
   return { command, marker: `${prefix}${suffix}` }
 }
 
-test('opens a clean live shell after an agent exits', async ({ orcaPage }) => {
-  await waitForSessionReady(orcaPage)
-  await waitForActiveWorktree(orcaPage)
-  await ensureTerminalVisible(orcaPage)
-  await configureGoldenStubAgent(orcaPage)
-  await launchGoldenStubAgentFromNewTab(orcaPage)
+test('opens a clean live shell after an agent exits', async ({ cerudenPage }) => {
+  await waitForSessionReady(cerudenPage)
+  await waitForActiveWorktree(cerudenPage)
+  await ensureTerminalVisible(cerudenPage)
+  await configureGoldenStubAgent(cerudenPage)
+  await launchGoldenStubAgentFromNewTab(cerudenPage)
 
-  await orcaPage.keyboard.type('exit')
-  await orcaPage.keyboard.press('Enter')
-  await waitForTerminalOutput(orcaPage, GOLDEN_STUB_EXIT_MARKER, 15_000)
+  await cerudenPage.keyboard.type('exit')
+  await cerudenPage.keyboard.press('Enter')
+  await waitForTerminalOutput(cerudenPage, GOLDEN_STUB_EXIT_MARKER, 15_000)
 
-  const tabsBeforeShell = await orcaPage.locator('[data-testid="sortable-tab"]').count()
-  await createTerminalTabFromMenu(orcaPage)
-  await expect(orcaPage.locator('[data-testid="sortable-tab"]')).toHaveCount(tabsBeforeShell + 1)
-  const shellPtyId = await waitForActivePanePtyId(orcaPage)
+  const tabsBeforeShell = await cerudenPage.locator('[data-testid="sortable-tab"]').count()
+  await createTerminalTabFromMenu(cerudenPage)
+  await expect(cerudenPage.locator('[data-testid="sortable-tab"]')).toHaveCount(tabsBeforeShell + 1)
+  const shellPtyId = await waitForActivePanePtyId(cerudenPage)
   // A bound pane can precede transport readiness; wait or marker keystrokes may be dropped.
-  expect(await waitForRestoredTerminalInputReady(orcaPage, shellPtyId)).toBe(true)
+  expect(await waitForRestoredTerminalInputReady(cerudenPage, shellPtyId)).toBe(true)
 
   const afterAgent = buildSplitMarkerEcho('after-', 'agent')
-  await focusActiveTerminalInput(orcaPage)
-  await orcaPage.keyboard.type(afterAgent.command)
-  await orcaPage.keyboard.press('Enter')
-  await waitForTerminalOutput(orcaPage, afterAgent.marker, 15_000)
+  await focusActiveTerminalInput(cerudenPage)
+  await cerudenPage.keyboard.type(afterAgent.command)
+  await cerudenPage.keyboard.press('Enter')
+  await waitForTerminalOutput(cerudenPage, afterAgent.marker, 15_000)
 
   const afterShiftEnter = buildSplitMarkerEcho('after-shift-', 'enter')
-  await orcaPage.keyboard.press('Shift+Enter')
-  await orcaPage.keyboard.type(afterShiftEnter.command)
-  await orcaPage.keyboard.press('Enter')
-  await waitForTerminalOutput(orcaPage, afterShiftEnter.marker, 15_000)
-  await expect(orcaPage.locator('[data-testid="sortable-tab"]')).toHaveCount(tabsBeforeShell + 1)
+  await cerudenPage.keyboard.press('Shift+Enter')
+  await cerudenPage.keyboard.type(afterShiftEnter.command)
+  await cerudenPage.keyboard.press('Enter')
+  await waitForTerminalOutput(cerudenPage, afterShiftEnter.marker, 15_000)
+  await expect(cerudenPage.locator('[data-testid="sortable-tab"]')).toHaveCount(tabsBeforeShell + 1)
 })

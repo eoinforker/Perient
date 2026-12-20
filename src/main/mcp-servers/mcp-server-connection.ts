@@ -1,4 +1,4 @@
-// What `orca mcp connect` bridges an agent to, decided on the host for the session that started it.
+// What `ceru mcp connect` bridges an agent to, decided on the host for the session that started it.
 // Only this host's own agents ask (the bridge always runs beside them), and never a Look around or a
 // bot that hasn't opted in to the host list: those sessions get no host servers at launch either.
 import {
@@ -159,7 +159,7 @@ export async function mcpServerConnection(
     }
   }
   if (!('url' in server)) {
-    // A command Orca runs once for every agent is reached through the relay, as chats reach it.
+    // A command Ceruden runs once for every agent is reached through the relay, as chats reach it.
     return (await sharedMcpProcessServer(caller.id, folder))?.name === server.name
       ? viaRelay((origin) => relayProcessUrl(origin, caller.id))
       : { on: true, command: server.command, args: server.args, env: server.env ?? {} }

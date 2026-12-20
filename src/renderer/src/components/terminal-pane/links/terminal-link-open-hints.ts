@@ -1,5 +1,5 @@
 import {
-  canSourceOwnerOpenInOrca,
+  canSourceOwnerOpenInCeruden,
   type HttpLinkActionDestinations
 } from '@/lib/browser/navigation/http-link-destinations'
 import type { HttpLinkSourceOwner } from '@/lib/browser/navigation/http-link-routing'
@@ -32,25 +32,25 @@ export function getTerminalFileOpenHint(showActions = true): string {
       )
 }
 
-export function getTerminalOrcaFileOpenHint(showActions = true): string {
+export function getTerminalCerudenFileOpenHint(showActions = true): string {
   if (isMacPlatform()) {
     return showActions
       ? translate(
-          'auto.components.terminal.pane.linkOpenHints.orcaFileMacActions',
+          'auto.components.terminal.pane.linkOpenHints.cerudenFileMacActions',
           'Click for actions or ⌘+click to open in Ceruden'
         )
       : translate(
-          'auto.components.terminal.pane.linkOpenHints.orcaFileMac',
+          'auto.components.terminal.pane.linkOpenHints.cerudenFileMac',
           '⌘+click to open in Ceruden'
         )
   }
   return showActions
     ? translate(
-        'auto.components.terminal.pane.linkOpenHints.orcaFileOtherActions',
+        'auto.components.terminal.pane.linkOpenHints.cerudenFileOtherActions',
         'Click for actions or Ctrl+click to open in Ceruden'
       )
     : translate(
-        'auto.components.terminal.pane.linkOpenHints.orcaFileOther',
+        'auto.components.terminal.pane.linkOpenHints.cerudenFileOther',
         'Ctrl+click to open in Ceruden'
       )
 }
@@ -61,7 +61,7 @@ export function getTerminalHtmlFileOpenHint(
   showActions = true
 ): string {
   return getTerminalUrlOpenHint({
-    openLinksInApp: destinations.primary === 'orca',
+    openLinksInApp: destinations.primary === 'ceruden',
     modifierInverts: true,
     showActions
   })
@@ -73,7 +73,7 @@ export type TerminalUrlOpenHintOptions = {
   showActions?: boolean
 }
 
-// Why: remote owners advertise Orca only when their existing browser route is eligible.
+// Why: remote owners advertise Ceruden only when their existing browser route is eligible.
 export function terminalUrlOpenHintOptionsFor(
   settings:
     | {
@@ -86,38 +86,38 @@ export function terminalUrlOpenHintOptionsFor(
   sourceOwner?: HttpLinkSourceOwner,
   canOpenOwnedBrowser = false
 ): TerminalUrlOpenHintOptions {
-  const sourceCanOpenInOrca = sourceOwner
-    ? canSourceOwnerOpenInOrca(sourceOwner, canOpenOwnedBrowser)
+  const sourceCanOpenInCeruden = sourceOwner
+    ? canSourceOwnerOpenInCeruden(sourceOwner, canOpenOwnedBrowser)
     : !settings?.activeRuntimeEnvironmentId?.trim()
   return {
     openLinksInApp: settings?.openLinksInApp === true,
-    modifierInverts: settings?.openLinksInAppModifierInverts === true && sourceCanOpenInOrca
+    modifierInverts: settings?.openLinksInAppModifierInverts === true && sourceCanOpenInCeruden
   }
 }
 
 // With inversion, Shift means the other destination; name the resolved one instead of always promising the system browser.
 export function getTerminalUrlOpenHint(options: TerminalUrlOpenHintOptions = {}): string {
-  const invertsToOrca = options.modifierInverts === true && options.openLinksInApp !== true
+  const invertsToCeruden = options.modifierInverts === true && options.openLinksInApp !== true
   const showActions = options.showActions !== false
-  if (invertsToOrca) {
+  if (invertsToCeruden) {
     if (isMacPlatform()) {
       return showActions
         ? translate(
-            'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaMacActions',
+            'auto.components.terminal.pane.linkOpenHints.urlInvertCerudenMacActions',
             'Click for actions, ⌘+click to open, or ⇧⌘+click to open in Ceruden'
           )
         : translate(
-            'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaMac',
+            'auto.components.terminal.pane.linkOpenHints.urlInvertCerudenMac',
             '⌘+click to open, or ⇧⌘+click to open in Ceruden'
           )
     }
     return showActions
       ? translate(
-          'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaOtherActions',
+          'auto.components.terminal.pane.linkOpenHints.urlInvertCerudenOtherActions',
           'Click for actions, Ctrl+click to open, or Shift+Ctrl+click to open in Ceruden'
         )
       : translate(
-          'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaOther',
+          'auto.components.terminal.pane.linkOpenHints.urlInvertCerudenOther',
           'Ctrl+click to open, or Shift+Ctrl+click to open in Ceruden'
         )
   }
@@ -156,14 +156,14 @@ export function getTerminalUrlSystemBrowserHint(): string {
 }
 
 // Invert the hint too when plain click already opens the system browser.
-export function getTerminalUrlOrcaBrowserHint(): string {
+export function getTerminalUrlCerudenBrowserHint(): string {
   return isMacPlatform()
     ? translate(
-        'auto.components.terminal.pane.linkOpenHints.urlOrcaOnlyMac',
+        'auto.components.terminal.pane.linkOpenHints.urlCerudenOnlyMac',
         '⇧⌘+click to open in Ceruden'
       )
     : translate(
-        'auto.components.terminal.pane.linkOpenHints.urlOrcaOnlyOther',
+        'auto.components.terminal.pane.linkOpenHints.urlCerudenOnlyOther',
         'Shift+Ctrl+click to open in Ceruden'
       )
 }

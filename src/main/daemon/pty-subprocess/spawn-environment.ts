@@ -3,7 +3,7 @@ import { getLegacyOpenCodeEnvKeysToDelete } from '../../opencode/status-hooks/le
 import { restoreManagedDataAccountEnvironment } from '../../../shared/agent-launch/environment/managed-data-account-environment'
 import { restoreOrStripOverlayEnv } from '../../../shared/agent-launch/startup/agent-overlay-env'
 import { delimiter } from 'node:path'
-import { dropInheritedOrcaFishHistory } from '../../pty/history/fish-history-session'
+import { dropInheritedCerudenFishHistory } from '../../pty/history/fish-history-session'
 import { removeAppImageRuntimeEnv } from '../../pty/shell-startup/appimage-terminal-env'
 import { removeChromiumDisabledSessionBus } from '../../pty/shell-startup/chromium-session-bus-env'
 import { removeChromiumCrashpadPipeName } from '../../pty/shell-startup/chromium-crashpad-pipe-env'
@@ -14,13 +14,13 @@ import { stripLegacyTerminalShimEnv } from '../../pty/shell-startup/legacy-termi
 import { removeInheritedNoColor } from '../../pty/shell-startup/terminal-color-env'
 import { stampInheritedTmuxEnv } from '../../pty/shell-startup/inherited-tmux-env'
 import { resolvePathEnvKey } from '../../pty/environment/windows-path-segment-merge'
-import { dropInheritedOrcaHistFile } from '../../pty/history/worktree-history-file-path'
+import { dropInheritedCerudenHistFile } from '../../pty/history/worktree-history-file-path'
 import {
   gitCredentialPromptGuardEnv,
   mergeGitConfigEnvProtocol
 } from '../../../shared/git/commands/git-credential-prompt-env'
 import { TERMINAL_GIT_CREDENTIAL_GUARD_POLICY_ENV } from '../../../shared/shell/launch/terminal-git-credential-guard'
-import { ORCA_IMAGE_PROTOCOL_ENV } from '../../../shared/terminal/images/terminal-image-protocol'
+import { CERUDEN_IMAGE_PROTOCOL_ENV } from '../../../shared/terminal/images/terminal-image-protocol'
 import {
   expandWindowsEnvironmentVariables,
   expandWindowsPathEnvironmentVariables
@@ -30,22 +30,22 @@ import type { TuiAgent } from '../../../shared/agent-launch/catalog/tui-agent'
 import type { PtySubprocessOptions } from './pty-subprocess'
 import { FIGTERM_SESSION_ENV_KEYS } from '../../pty/shell-startup/figterm-session-env'
 import { REMOTE_VIEWER_CLIPBOARD_ENV } from '../../../shared/clipboard/remote-viewer-clipboard-env'
-import { ORCAD_SERVER_LAUNCH_ENV_KEYS } from '../../../shared/remote-runtime/serve-supervisor/orcad-server-launch-env'
+import { CERUDEND_SERVER_LAUNCH_ENV_KEYS } from '../../../shared/remote-runtime/serve-supervisor/cerudend-server-launch-env'
 import { stripInheritedAgentSessionEnv } from '../../../shared/agent-launch/startup/parent-agent-session-env'
 
 const PANE_IDENTITY_ENV_KEYS = [
-  'ORCA_PANE_KEY',
-  'ORCA_TAB_ID',
-  'ORCA_WORKTREE_ID',
-  'ORCA_AGENT_LAUNCH_TOKEN',
+  'CERUDEN_PANE_KEY',
+  'CERUDEN_TAB_ID',
+  'CERUDEN_WORKTREE_ID',
+  'CERUDEN_AGENT_LAUNCH_TOKEN',
   // Not identity but equally per-spawn: an inherited copy names another launch's CLI.
-  'ORCA_WSL_CLI_DIR',
+  'CERUDEN_WSL_CLI_DIR',
   'JCODE_RUNTIME_DIR',
   ...FIGTERM_SESSION_ENV_KEYS,
-  // Per-viewer: an Orca started from a remote viewer's pane must not mark its own local panes.
+  // Per-viewer: an Ceruden started from a remote viewer's pane must not mark its own local panes.
   REMOTE_VIEWER_CLIPBOARD_ENV,
-  // A server's own launch env; a user's `orcad` in this shell is not that server.
-  ...ORCAD_SERVER_LAUNCH_ENV_KEYS
+  // A server's own launch env; a user's `cerudend` in this shell is not that server.
+  ...CERUDEND_SERVER_LAUNCH_ENV_KEYS
 ] as const
 const WINDOWS_PATH_ENV_KEY_RE = /^path$/i
 
@@ -67,29 +67,29 @@ function deleteRequestedDaemonEnvKeys(
   env: Record<string, string>,
   keys: readonly string[] | undefined
 ): void {
-  const userDataPath = process.env.ORCA_USER_DATA_PATH
+  const userDataPath = process.env.CERUDEN_USER_DATA_PATH
   if (userDataPath) {
     for (const key of getLegacyOpenCodeEnvKeysToDelete(env, userDataPath, {})) {
       delete env[key]
     }
   }
-  // Persistent daemon state may differ from Electron; remove CODEX_HOME only if its Orca overlay owns it.
-  const deleteOrcaOwnedCodexHome =
-    keys?.includes('ORCA_CODEX_HOME') === true &&
-    env.ORCA_CODEX_HOME !== undefined &&
-    env.CODEX_HOME === env.ORCA_CODEX_HOME
+  // Persistent daemon state may differ from Electron; remove CODEX_HOME only if its Ceruden overlay owns it.
+  const deleteCerudenOwnedCodexHome =
+    keys?.includes('CERUDEN_CODEX_HOME') === true &&
+    env.CERUDEN_CODEX_HOME !== undefined &&
+    env.CODEX_HOME === env.CERUDEN_CODEX_HOME
   // A merged caller config can supersede the daemon's recorded overlay source.
   if (
-    keys?.includes('ORCA_OPENCODE_CONFIG_DIR') &&
+    keys?.includes('CERUDEN_OPENCODE_CONFIG_DIR') &&
     (env.OPENCODE_CONFIG_DIR === undefined ||
-      env.OPENCODE_CONFIG_DIR === env.ORCA_OPENCODE_CONFIG_DIR)
+      env.OPENCODE_CONFIG_DIR === env.CERUDEN_OPENCODE_CONFIG_DIR)
   ) {
     restoreOrStripOverlayEnv(
       env,
       {
         primary: 'OPENCODE_CONFIG_DIR',
-        overlay: 'ORCA_OPENCODE_CONFIG_DIR',
-        source: 'ORCA_OPENCODE_SOURCE_CONFIG_DIR'
+        overlay: 'CERUDEN_OPENCODE_CONFIG_DIR',
+        source: 'CERUDEN_OPENCODE_SOURCE_CONFIG_DIR'
       },
       {}
     )
@@ -97,7 +97,7 @@ function deleteRequestedDaemonEnvKeys(
   for (const key of keys ?? []) {
     delete env[key]
   }
-  if (deleteOrcaOwnedCodexHome) {
+  if (deleteCerudenOwnedCodexHome) {
     delete env.CODEX_HOME
   }
 }
@@ -147,7 +147,7 @@ function promoteAgentTeamsShimPath(
   env: Record<string, string>,
   requestedPath: string | undefined
 ): void {
-  if (!env.ORCA_AGENT_TEAMS_TEAM_ID || !requestedPath) {
+  if (!env.CERUDEN_AGENT_TEAMS_TEAM_ID || !requestedPath) {
     return
   }
   const normalizedRequestedPath =
@@ -169,9 +169,12 @@ function removeInheritedDevAgentHookEndpoint(
   env: Record<string, string>,
   explicitEnv: Record<string, string> | undefined
 ): void {
-  if (explicitEnv?.ORCA_AGENT_HOOK_ENV === 'development' && !explicitEnv.ORCA_AGENT_HOOK_ENDPOINT) {
+  if (
+    explicitEnv?.CERUDEN_AGENT_HOOK_ENV === 'development' &&
+    !explicitEnv.CERUDEN_AGENT_HOOK_ENDPOINT
+  ) {
     // Preserve explicit endpoints used by hooks that scrub token-like environment variables.
-    delete env.ORCA_AGENT_HOOK_ENDPOINT
+    delete env.CERUDEN_AGENT_HOOK_ENDPOINT
   }
 }
 
@@ -184,12 +187,12 @@ export function createDaemonPtyEnvironment(opts: PtySubprocessOptions): Record<s
     ...mergeGitConfigEnvProtocol(inheritedEnv, opts.env),
     TERM: 'xterm-256color',
     COLORTERM: 'truecolor',
-    TERM_PROGRAM: 'Orca',
-    TERM_PROGRAM_VERSION: process.env.ORCA_APP_VERSION ?? '0.0.0-dev',
+    TERM_PROGRAM: 'Ceruden',
+    TERM_PROGRAM_VERSION: process.env.CERUDEN_APP_VERSION ?? '0.0.0-dev',
     FORCE_HYPERLINK: '1'
   } satisfies Record<string, string>
-  if (opts.env?.[ORCA_IMAGE_PROTOCOL_ENV] === undefined) {
-    delete env[ORCA_IMAGE_PROTOCOL_ENV]
+  if (opts.env?.[CERUDEN_IMAGE_PROTOCOL_ENV] === undefined) {
+    delete env[CERUDEN_IMAGE_PROTOCOL_ENV]
   }
   stripLegacyTerminalShimEnv(env, process.platform)
   stripInheritedAgentSessionEnv(env, { launchEnv: opts.env, envToDelete: opts.envToDelete })
@@ -202,13 +205,13 @@ export function createDaemonPtyEnvironment(opts: PtySubprocessOptions): Record<s
   stampInheritedTmuxEnv(env, opts.env)
   stripPiProcessOwnerEnv(env)
   if (opts.env?.fish_history === undefined) {
-    dropInheritedOrcaFishHistory(env)
+    dropInheritedCerudenFishHistory(env)
   }
   if (opts.env?.HISTFILE === undefined) {
-    dropInheritedOrcaHistFile(env)
+    dropInheritedCerudenHistFile(env)
   }
-  if (opts.env?.ORCA_HISTFILE === undefined) {
-    delete env.ORCA_HISTFILE
+  if (opts.env?.CERUDEN_HISTFILE === undefined) {
+    delete env.CERUDEN_HISTFILE
   }
   removeInheritedDevAgentHookEndpoint(env, opts.env)
   delete env.ELECTRON_RUN_AS_NODE
@@ -253,15 +256,15 @@ export function finalizeDaemonPtyEnvironment(
   for (const key of Object.keys(env)) {
     const upper = key.toUpperCase()
     if (
-      upper === 'ORCA_AGENT_HOOK_NODE' ||
-      upper === 'ORCA_TERMINAL_HOST_BIN' ||
-      upper === 'ORCA_APP_RESOURCES_PATH'
+      upper === 'CERUDEN_AGENT_HOOK_NODE' ||
+      upper === 'CERUDEN_TERMINAL_HOST_BIN' ||
+      upper === 'CERUDEN_APP_RESOURCES_PATH'
     ) {
       delete env[key]
     }
   }
   // A Bun AOT binary cannot run arbitrary .cjs hook scripts; let hook scripts use their Electron/Node path.
   if (process.platform === 'win32' && !isBunAotExecutable()) {
-    env.ORCA_AGENT_HOOK_NODE = process.execPath
+    env.CERUDEN_AGENT_HOOK_NODE = process.execPath
   }
 }

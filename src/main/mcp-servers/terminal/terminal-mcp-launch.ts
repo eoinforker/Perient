@@ -73,7 +73,7 @@ type Deps = {
 
 type OfferedTools = { tools: SessionMcpTools; bridged: readonly BotToolServer[] }
 
-/** Of what the pane runs: its servers as delivered, and the definitions behind its `orca mcp exec`
+/** Of what the pane runs: its servers as delivered, and the definitions behind its `ceru mcp exec`
  *  bridges, whose command or saved env can change while the bridge entry stays the same. */
 function fingerprintOf({ tools, bridged }: OfferedTools): string {
   return createHash('sha256')
@@ -115,7 +115,7 @@ export async function currentTerminalMcpFingerprints<Pane extends FingerprintedP
     return answers
   }
   const hostFolder = deps.hostFolder ?? mcpHostListFolder()
-  // Fresh for each count: an edit made outside Orca moves no epoch, and a restart stops agents on it.
+  // Fresh for each count: an edit made outside Ceruden moves no epoch, and a restart stops agents on it.
   const snapshot = await readBotToolsSnapshot(hostFolder).catch(() => null)
   const bySettings = new Map<string, Promise<string | null>>()
   for (const pane of panes) {
@@ -202,7 +202,7 @@ export async function withTerminalMcpServers(
   if (offered.tools.servers.length === 0) {
     return { command: input.command, pane: pane(fingerprintOf(offered)) }
   }
-  // Clear Orca's managed-home markers so codexSourceHome() and readUserClaudeConfigDir() read
+  // Clear Ceruden's managed-home markers so codexSourceHome() and readUserClaudeConfigDir() read
   // the actual home/config dir this terminal launches with rather than falling back to defaults.
   const ownEnv: NodeJS.ProcessEnv = {
     ...effectiveLaunchEnv({
@@ -212,7 +212,7 @@ export async function withTerminalMcpServers(
       shell: input.shell
     }),
     ...(input.codexHome ? { CODEX_HOME: input.codexHome } : {}),
-    ORCA_CODEX_HOME: undefined,
+    CERUDEN_CODEX_HOME: undefined,
     [CLAUDE_INJECTED_CONFIG_DIR_ENV]: undefined,
     [CLAUDE_USER_CONFIG_DIR_ENV]: undefined
   }
@@ -308,7 +308,7 @@ export async function withTerminalMcpServers(
 
 /**
  * What the relay needs in the CLI's env: loopback past any proxy (both spellings, the user's own
- * entries kept), and the token for a CLI that reads it from `ORCA_MCP_TOKEN`.
+ * entries kept), and the token for a CLI that reads it from `CERUDEN_MCP_TOKEN`.
  */
 function relayEnv(
   env: Readonly<Record<string, string>>,

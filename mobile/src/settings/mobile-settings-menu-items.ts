@@ -102,7 +102,7 @@ export function mobileSettingsMenuGroups({
         label: t('settings.menuScreen.privacyPolicy', 'Privacy policy'),
         icon: Shield,
         external: true,
-        onPress: () => openExternal('https://orca.dev/privacy')
+        onPress: () => openExternal('https://ceruden.com/privacy')
       },
       {
         id: 'support',

@@ -203,7 +203,7 @@ export function RemoteServerFields({
     >
       <div className="space-y-1.5">
         <Label htmlFor="add-server-name">
-          {t('auto.components.sidebar.AddRemoteHostDialog.nameInOrca', 'Name in Ceruden')}
+          {t('auto.components.sidebar.AddRemoteHostDialog.nameInCeruden', 'Name in Ceruden')}
         </Label>
         <Input
           id="add-server-name"
@@ -232,7 +232,7 @@ export function RemoteServerFields({
           onChange={(event) => onPairingCodeChange(event.target.value)}
           placeholder={t(
             'auto.components.sidebar.AddRemoteHostDialog.pairingCodePlaceholder',
-            'orca://pair?code=...'
+            'ceruden://pair?code=...'
           )}
           className="font-mono"
         />

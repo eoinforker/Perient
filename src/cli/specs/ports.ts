@@ -5,7 +5,7 @@ export const PORTS_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['ports'],
     summary: 'List the listening ports Ceruden detected for a workspace',
-    usage: 'orca ports [--worktree <selector>] [--all] [--json]',
+    usage: 'ceru ports [--worktree <selector>] [--all] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'worktree', 'all'],
     notes: [
       'Defaults to the Ceruden workspace that contains the current directory.',
@@ -14,10 +14,10 @@ export const PORTS_COMMAND_SPECS: CommandSpec[] = [
       'url is the address the dev server printed in an Ceruden terminal; it is missing when Ceruden did not see one.'
     ],
     examples: [
-      'orca ports',
-      'orca ports --worktree branch:feature/login --json',
-      'orca ports --all',
-      "orca ports --json | jq -r '.result.ports[0].advertisedUrl'"
+      'ceru ports',
+      'ceru ports --worktree branch:feature/login --json',
+      'ceru ports --all',
+      "ceru ports --json | jq -r '.result.ports[0].advertisedUrl'"
     ]
   }
 ]

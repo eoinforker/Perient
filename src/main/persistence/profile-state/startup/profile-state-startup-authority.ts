@@ -3,7 +3,7 @@ import {
   parseOnboardingAgentSurfaceCohort,
   type OnboardingAgentSurfaceCohort
 } from '../../../../shared/telemetry/telemetry-settings-types'
-import { ORCA_DESKTOP_CORE_OWNER_IS_BACKEND } from '../../../../shared/backend/desktop-core-owner-switch'
+import { CERUDEN_DESKTOP_CORE_OWNER_IS_BACKEND } from '../../../../shared/backend/desktop-core-owner-switch'
 import { getMainE2EConfig } from '../../../startup/testing/e2e-config'
 import type { AutomationStorageAuthority } from '../../scheduling-automations/automation-owner-projection'
 import '../database/profile-state-database'
@@ -18,7 +18,7 @@ import { createLiveProfileStateStore } from './profile-state-live-store-factory'
 export const DESKTOP_PROFILE_WRITER_IDLE_STOP_MS = 20_000
 export const DESKTOP_PROFILE_WRITER_IDLE_STOP_MAX_MS = 120_000
 
-export type ProfileStateStartupRuntime = 'desktop' | 'orcad'
+export type ProfileStateStartupRuntime = 'desktop' | 'cerudend'
 
 export type ProfileStateStartupAuthorityOptions = Omit<
   ProfileStateStoreFactoryOptions,
@@ -37,30 +37,30 @@ export type ProfileStateStartupAuthorityOptions = Omit<
 }
 
 export class ProfileStateStartupAuthorityError extends Error {
-  readonly code = 'orcad-sqlite-authority-unsupported' as const
+  readonly code = 'cerudend-sqlite-authority-unsupported' as const
 
   constructor() {
     super(
-      'orcad requires SQLite database and backup support. Launch it through its pinned Node runtime.'
+      'cerudend requires SQLite database and backup support. Launch it through its pinned Node runtime.'
     )
     this.name = 'ProfileStateStartupAuthorityError'
   }
 }
 
-/** Desktop and orcad share the validated authority boundary. */
+/** Desktop and cerudend share the validated authority boundary. */
 export async function createProfileStateStoreForStartup(
   options: ProfileStateStartupAuthorityOptions
 ): Promise<ProfileStateStoreFactoryResult> {
   if (
     options.runtime === 'desktop' &&
     options.storageAuthority === 'desktop' &&
-    ORCA_DESKTOP_CORE_OWNER_IS_BACKEND
+    CERUDEN_DESKTOP_CORE_OWNER_IS_BACKEND
   ) {
     throw new Error(
-      'Desktop main must not open the profile Store when ORCA_DESKTOP_CORE_OWNER=backend'
+      'Desktop main must not open the profile Store when CERUDEN_DESKTOP_CORE_OWNER=backend'
     )
   }
-  if (options.runtime === 'orcad' && !isProfileStateSqliteAvailable()) {
+  if (options.runtime === 'cerudend' && !isProfileStateSqliteAvailable()) {
     throw new ProfileStateStartupAuthorityError()
   }
   // Serve mode uses runtime storage authority even when the Electron desktop binary hosts it.
@@ -111,7 +111,7 @@ function getOnboardingAgentSurfaceAssignment(
     return undefined
   }
   const forced = getMainE2EConfig().enabled
-    ? parseOnboardingAgentSurfaceCohort(process.env.ORCA_E2E_ONBOARDING_AGENT_SURFACE_ARM)
+    ? parseOnboardingAgentSurfaceCohort(process.env.CERUDEN_E2E_ONBOARDING_AGENT_SURFACE_ARM)
     : undefined
   if (forced) {
     return () => forced

@@ -101,9 +101,9 @@ export function RemoteServerUpdateStatus({
   )
 }
 
-export function isOldOrcadManualUpdate(entry: RemoteServerUpdateEntry): boolean {
+export function isOldCerudendManualUpdate(entry: RemoteServerUpdateEntry): boolean {
   return (
-    entry.isLinuxOrcad === true &&
+    entry.isLinuxCerudend === true &&
     entry.support?.installMode === 'unsupported-headless-serve' &&
     entry.support.reason === 'updater-unavailable' &&
     entry.support.manualOnly !== true
@@ -123,16 +123,16 @@ export function getRemoteServerManualUpdateHelp(
   const support = entry.support
   const headless = support?.installMode === 'unsupported-headless-serve'
   if (support?.reason === 'updater-unavailable') {
-    if (isOldOrcadManualUpdate(entry)) {
+    if (isOldCerudendManualUpdate(entry)) {
       return t(
-        'auto.components.settings.RemoteServerUpdateStatus.oldOrcadUpdateHelp',
+        'auto.components.settings.RemoteServerUpdateStatus.oldCerudendUpdateHelp',
         "This server is on an older version that doesn't support cross-machine updates. Update it once on the server itself, then you can update it from here."
       )
     }
     return headless
       ? t(
           'auto.components.settings.RemoteServerUpdateStatus.nodeServerHelp',
-          'Install the newer Ceruden release on the server, then restart orca serve.'
+          'Install the newer Ceruden release on the server, then restart ceru serve.'
         )
       : t(
           'auto.components.settings.RemoteServerUpdateStatus.updaterNotStartedHelp',
@@ -143,7 +143,7 @@ export function getRemoteServerManualUpdateHelp(
     return headless
       ? t(
           'auto.components.settings.RemoteServerUpdateStatus.headlessServeHelp',
-          'This server runs orca serve without an update supervisor. Update Ceruden on the server, then restart its service.'
+          'This server runs ceru serve without an update supervisor. Update Ceruden on the server, then restart its service.'
         )
       : t(
           'auto.components.settings.RemoteServerUpdateStatus.systemPackageHelp',

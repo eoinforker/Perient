@@ -6,7 +6,7 @@ import { classifyRuntimeEnvironmentHost } from '../../../../shared/remote-runtim
 import type { KnownRuntimeEnvironment } from '../../../../shared/remote-runtime/host-catalog/runtime-environments'
 
 export function withRuntimeUnreachableHint(
-  environment: Pick<KnownRuntimeEnvironment, 'orcadDeployment' | 'sshAccess'>,
+  environment: Pick<KnownRuntimeEnvironment, 'cerudendDeployment' | 'sshAccess'>,
   message: string,
   endpoint: string | null | undefined
 ): string {

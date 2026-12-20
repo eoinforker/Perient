@@ -1,4 +1,4 @@
-// Connect for a tool Orca signs in to: Orca's own page on 127.0.0.1 waits for the browser, one
+// Connect for a tool Ceruden signs in to: Ceruden's own page on 127.0.0.1 waits for the browser, one
 // attempt per bot and tool at a time, and says "Signed in" only once the tokens are stored.
 import { resolve } from 'node:path'
 import type {
@@ -8,11 +8,11 @@ import type {
 } from '../../../shared/bot-tool-sign-in'
 import { commitBotToolOAuth, readBotToolOAuth } from '../bot-tool-credentials'
 import { onBotToolCredentialEnded } from '../bot-tool-credential-ended'
-import { serveLoopbackCallback } from '../../orca-profiles/cloud-auth/loopback-callback'
+import { serveLoopbackCallback } from '../../ceruden-profiles/cloud-auth/loopback-callback'
 import {
-  orcaCallbackOutcome,
-  orcaCallbackReceivedPage
-} from '../../orca-profiles/cloud-auth/profile-cloud-callback-page'
+  cerudenCallbackOutcome,
+  cerudenCallbackReceivedPage
+} from '../../ceruden-profiles/cloud-auth/profile-cloud-callback-page'
 import {
   ATTEMPT_TTL_MS,
   BotToolSignInError,
@@ -123,16 +123,16 @@ export async function completeFlowSignIn(
 function outcomePage(failure: BotToolSignInFailure | null): string {
   const translate = getRuntimeDesktopSurface().translateNotification ?? englishTranslate
   return failure
-    ? orcaCallbackOutcome({
+    ? cerudenCallbackOutcome({
         ok: false,
         heading: translate('auth.callback.couldNotSignIn', 'Couldn’t sign in'),
         line: failedLine(failure)
       })
-    : orcaCallbackOutcome({
+    : cerudenCallbackOutcome({
         ok: true,
         heading: translate('bots.toolApp.signedIn', 'Signed in'),
         line: translate(
-          'auth.callback.closeTabReturnOrca',
+          'auth.callback.closeTabReturnCeruden',
           'You can close this tab and return to Ceruden.'
         )
       })
@@ -216,7 +216,7 @@ export const endedBy = (signal: AbortSignal): BotToolSignInFailure =>
 /**
  * Serves `flow`'s return on this host's 127.0.0.1 and begins its attempt for that address; answers
  * once the page is ready to open. The listener holds its page until `finish` settles, closes at the
- * deadline or when the flow ends, and never reserves its port as Orca's, so a page Orca's browser
+ * deadline or when the flow ends, and never reserves its port as Ceruden's, so a page Ceruden's browser
  * routes to this host from another device reaches it. Throws `BotToolSignInError`.
  */
 export async function serveFlowSignIn(
@@ -251,7 +251,7 @@ export async function serveFlowSignIn(
           }
     },
     successPage: {
-      received: orcaCallbackReceivedPage(),
+      received: cerudenCallbackReceivedPage(),
       finish: async (query) => outcomePage(await finish(attempt!, query))
     },
     onListening: async (port) => {
@@ -303,7 +303,7 @@ export async function connectBotToolSignIn(
   return { attemptId: attempt.id, authorizationOrigin: new URL(attempt.authorizationUrl).origin }
 }
 
-/** How the tool's latest Connect stands; idle when none ran since Orca started. */
+/** How the tool's latest Connect stands; idle when none ran since Ceruden started. */
 export function botToolSignInProgress(key: BotToolOAuthKey): BotToolSignInProgress {
   return flows.get(flowKey(key))?.progress ?? { state: 'idle' }
 }

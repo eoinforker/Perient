@@ -74,7 +74,7 @@ it('reconciles a rewound cancelled turn and post-rewind turns while preserving e
   const sessionId = 'session-57551-rewind-continue'
   const harness = await setupHarness(sessionId)
 
-  // Step 1-2: Native Orca chat had a completed turn with a tool call, then a cancelled prompt.
+  // Step 1-2: Native Ceruden chat had a completed turn with a tool call, then a cancelled prompt.
   const live = await harness.openForWrite()
   const turn1 = await seedCompletedNativeTurn(live, {
     sessionId,
@@ -497,7 +497,7 @@ it('skips reconciliation while a pending Ceruden submission exists and protects 
     'assistant:External reply'
   ])
 
-  // With a pending Orca submission in the journal, external transcript changes must not mutate it.
+  // With a pending Ceruden submission in the journal, external transcript changes must not mutate it.
   await reopened.journal.appendSubmission({
     clientMessageId: 'msg-pending',
     fence: 1,
@@ -528,7 +528,7 @@ it('protects prior-provider history across a harness switch when reconciling Ant
 
   const live = await harness.openForWrite()
   const claudeUser = await live.appendItem(
-    { provider: 'orca', clientMessageId: 'claude-msg-1' },
+    { provider: 'ceruden', clientMessageId: 'claude-msg-1' },
     { kind: 'message', role: 'user', blocks: [{ type: 'text', text: 'Claude prompt' }] },
     { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
   )
@@ -741,7 +741,7 @@ it('protects prior minted Antigravity turns after handle replacement and prefers
   const live = await harness.openForWrite()
   // Earlier Antigravity conversation had a minted turn before the native handle was replaced.
   const oldUser = await live.appendItem(
-    { provider: 'orca', clientMessageId: 'old-mint-1' },
+    { provider: 'ceruden', clientMessageId: 'old-mint-1' },
     { kind: 'message', role: 'user', blocks: [{ type: 'text', text: 'Old conversation prompt' }] },
     { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
   )

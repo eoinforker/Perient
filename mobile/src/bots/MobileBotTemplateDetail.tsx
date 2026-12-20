@@ -30,7 +30,7 @@ export function MobileBotTemplateDetail(props: {
     <View style={styles.page}>
       <SheetHeader
         title={botTemplateWord(template, 'name', t)}
-        subtitle={t('bots.templates.byOrca', '{{category}} · by Ceruden', {
+        subtitle={t('bots.templates.byCeruden', '{{category}} · by Ceruden', {
           category: label(template.category)
         })}
         onBack={{

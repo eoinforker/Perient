@@ -17,7 +17,7 @@ import { RuntimeClientError } from '../runtime/connection/types'
 import { attachCliErrorData } from '../workspaces/worktree-setup-decision-recovery'
 import { resolveHostFlagTarget } from '../hosts/execution-host-flag'
 
-/** `inherit` clears the pick; anything else must name a profile on the repo's Orca host. */
+/** `inherit` clears the pick; anything else must name a profile on the repo's Ceruden host. */
 async function resolveBrowserProfileFlag(
   client: HandlerContext['client'],
   value: string
@@ -29,7 +29,7 @@ async function resolveBrowserProfileFlag(
   if (!profiles.some((profile) => profile.id === value)) {
     throw new RuntimeClientError(
       'invalid_argument',
-      `Browser profile ${value} was not found. Run \`orca tab profile list\` to see profile ids.`
+      `Browser profile ${value} was not found. Run \`ceru tab profile list\` to see profile ids.`
     )
   }
   return value

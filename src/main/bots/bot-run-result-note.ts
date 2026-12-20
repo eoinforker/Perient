@@ -2,10 +2,10 @@
 
 import type { AgentMessageSource } from '../../shared/agent-session/journal/agent-session-message-source'
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId
-} from '../../shared/agent-session/identity/orca-session-address'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+  formatCerudenSessionAddress,
+  isCerudenSessionId
+} from '../../shared/agent-session/identity/ceruden-session-address'
+import type { CerudenRuntimeService } from '../runtime/ceruden-runtime'
 import type { AutomationBotTarget } from '../../shared/automations/automation-definition'
 import { hasAutomationSchedule } from '../../shared/automation-event-triggers'
 import {
@@ -14,7 +14,7 @@ import {
   makeAutomationResultNote,
   type AutomationResultNote
 } from '../../shared/bots/bot-automation-result-note'
-import { writeStructuredAgentSessionOrcaNote } from '../native-chat/agent-session-wire/structured-agent-session-orca-note'
+import { writeStructuredAgentSessionCerudenNote } from '../native-chat/agent-session-wire/structured-agent-session-ceruden-note'
 import { requireStructuredHost, type runtimeBotChats } from './bot-chat-session'
 import type { Bot } from '../../shared/bot-types'
 import type { BotRunResult } from './bot-run-results'
@@ -28,8 +28,8 @@ import { ANSWERED_TOGETHER_NOTICE } from '../../shared/automations/history/autom
 import {
   hostNotSignedIn,
   serverSignInSteps,
-  type OrcaSignInServer
-} from '../../shared/bots/host-orca-sign-in'
+  type CerudenSignInServer
+} from '../../shared/bots/host-ceruden-sign-in'
 import type { BotRunUnavailable } from './bot-run-turn-watch'
 import type { ConversationKey } from '../external-conversations/external-conversation-types'
 import { localReplyAccount } from '../external-conversations/local-connector-replies'
@@ -40,7 +40,7 @@ export const BOT_RUN_RESULT_COPY = {
   emptyResult: "The bot's turn ended with no message to deliver.",
   chatResult: (automation: string, message: string) => `Result of "${automation}":\n\n${message}`,
   cloudOff: "Ceruden Cloud isn't connected, so the result wasn't posted.",
-  signedOut: (place: string, server: OrcaSignInServer, botName: string) => {
+  signedOut: (place: string, server: CerudenSignInServer, botName: string) => {
     const steps = serverSignInSteps(server, botName, 'owner')
     return steps
       ? `Not posted to ${place}. ${hostNotSignedIn(server)}. ${steps}`
@@ -64,7 +64,7 @@ export const BOT_RUN_RESULT_COPY = {
 }
 
 export type BotRunNoteDependencies = {
-  /** An Orca note in that person's Home Chat: the agent reads it only with their next message. */
+  /** An Ceruden note in that person's Home Chat: the agent reads it only with their next message. */
   noteToChat(bot: Bot, home: BotHomeOf, note: AutomationResultNote): Promise<unknown>
   /** Whose Home an automation's results use. */
   homeOf(bot: Bot, target: AutomationBotTarget | undefined): BotHomeOf
@@ -123,11 +123,11 @@ function botRunResultNote(
 }
 
 export function runtimeNoteToChat(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   chats: ReturnType<typeof runtimeBotChats>
 ): BotRunNoteDependencies['noteToChat'] {
   return async (bot, home, note) =>
-    writeStructuredAgentSessionOrcaNote(
+    writeStructuredAgentSessionCerudenNote(
       await requireStructuredHost(runtime),
       await chats.ensure(bot.id, home),
       automationResultNoteClientMessageId(note.runId),
@@ -136,7 +136,7 @@ export function runtimeNoteToChat(
 }
 
 export function runtimeReplyInThread(
-  runtime: OrcaRuntimeService
+  runtime: CerudenRuntimeService
 ): (
   conversation: ConversationKey,
   replyId: string,
@@ -168,13 +168,13 @@ export function runtimeReplyInThread(
 export function runSender(sessionId: string, name: string): AgentMessageSource {
   return {
     kind: 'agent',
-    senders: isOrcaSessionId(sessionId)
+    senders: isCerudenSessionId(sessionId)
       ? [
           {
             party: {
-              address: formatOrcaSessionAddress(sessionId),
+              address: formatCerudenSessionAddress(sessionId),
               terminalHandle: null,
-              orcaSessionId: sessionId
+              cerudenSessionId: sessionId
             },
             name
           }
@@ -184,7 +184,7 @@ export function runSender(sessionId: string, name: string): AgentMessageSource {
   }
 }
 
-/** Why the result can't wake an Orca bot it mentions, said in the run where it shows. */
+/** Why the result can't wake an Ceruden bot it mentions, said in the run where it shows. */
 export async function noteNotices(
   noteToRun: (sessionId: string, noteId: string, text: string) => Promise<unknown>,
   result: Pick<BotRunResult, 'sessionId' | 'run'>,

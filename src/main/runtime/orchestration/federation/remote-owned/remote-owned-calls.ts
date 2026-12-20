@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { CerudenRuntimeService } from '../../../ceruden-runtime'
 import { OrchestrationError } from '../../orchestration-error'
 import { environmentStoreWriteCount } from '../../../../../shared/remote-runtime/host-store/runtime-environment-store-worker-client'
 import type { RuntimeRequestGuard } from '../../../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
@@ -14,7 +14,7 @@ import {
 import { pairedRuntimeConnectionIdentity } from '../../../../../shared/remote-runtime/pairing/paired-runtime-connection'
 
 export type RemoteOwnedRuntime = Pick<
-  OrcaRuntimeService,
+  CerudenRuntimeService,
   | 'getOrchestrationDb'
   | 'resolveOrchestrationWorkerServer'
   | 'callOrchestrationWorkerServer'
@@ -22,10 +22,10 @@ export type RemoteOwnedRuntime = Pick<
   | 'getRuntimeId'
   | 'notifyMessageArrived'
 > &
-  Partial<Pick<OrcaRuntimeService, 'coordinatorApprovalsEnabled'>>
+  Partial<Pick<CerudenRuntimeService, 'coordinatorApprovalsEnabled'>>
 
 /**
- * Every call this Orca makes about a Run it coordinates on a paired server: as that Run's
+ * Every call this Ceruden makes about a Run it coordinates on a paired server: as that Run's
  * coordinator, only under the pairing the link was made with, and only while the link is still in
  * one of `whileLink` when the request reaches the socket, so nothing leaves after a reset.
  */

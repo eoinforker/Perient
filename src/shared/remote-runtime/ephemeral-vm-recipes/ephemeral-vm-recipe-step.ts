@@ -1,7 +1,7 @@
 import type {
-  OrcaVmRecipe,
-  OrcaVmRecipeLifecycleMode
-} from '../../workspace-setup/orca-yaml-hook-types'
+  CerudenVmRecipe,
+  CerudenVmRecipeLifecycleMode
+} from '../../workspace-setup/ceruden-yaml-hook-types'
 import type {
   EphemeralVmRecipeContext,
   EphemeralVmRecipeStartArgs
@@ -30,7 +30,7 @@ type RecipeStepArgs = Pick<
 
 export function runRecipeStep(
   args: RecipeStepArgs,
-  mode: OrcaVmRecipeLifecycleMode,
+  mode: CerudenVmRecipeLifecycleMode,
   command: string,
   context: EphemeralVmRecipeContext,
   stdin?: string
@@ -55,7 +55,7 @@ export function runRecipeStep(
 }
 
 export function getRecipeStepFailure(
-  recipe: OrcaVmRecipe,
+  recipe: CerudenVmRecipe,
   mode: 'create' | 'suspend' | 'resume',
   result: ProcessRunResult
 ): EphemeralVmFailure | null {

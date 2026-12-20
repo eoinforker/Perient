@@ -31,7 +31,7 @@ import {
 
 const tempDirs: string[] = []
 async function makeTempDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-onehop-test-'))
+  const dir = await mkdtemp(join(tmpdir(), 'ceruden-onehop-test-'))
   tempDirs.push(dir)
   return dir
 }
@@ -50,7 +50,7 @@ function makeEligibilityInput(
   overrides: Partial<OneHopEligibilityInput> = {}
 ): OneHopEligibilityInput {
   return {
-    isOrcadSidecar: false,
+    isCerudendSidecar: false,
     currentVersion: '1.4.307',
     originVersion: '1.4.306',
     automaticUpdateMode: 'notify',
@@ -89,7 +89,9 @@ class FakeAutoUpdater extends EventEmitter implements OneHopAutoUpdater<FakeToke
   }
   checkForUpdatesImpl: () => ReturnType<OneHopAutoUpdater<FakeToken>['checkForUpdates']> =
     async () => null
-  downloadUpdateImpl: (token?: FakeToken) => Promise<string[]> = async () => ['C:\\tmp\\orca.exe']
+  downloadUpdateImpl: (token?: FakeToken) => Promise<string[]> = async () => [
+    'C:\\tmp\\ceruden.exe'
+  ]
   quitAndInstallImpl: (isSilent?: boolean, isForceRunAfter?: boolean) => void = () => {}
 
   checkForUpdates(): ReturnType<OneHopAutoUpdater<FakeToken>['checkForUpdates']> {
@@ -148,7 +150,7 @@ function makeRunnerHarness(overrides: Partial<OneHopRunnerDeps<FakeToken>> = {})
 
   const deps: OneHopRunnerDeps<FakeToken> = {
     arch: 'x64',
-    isOrcadSidecar: false,
+    isCerudendSidecar: false,
     currentVersion: '1.4.307',
     originVersion: '1.4.306',
     automaticUpdateMode: 'notify',
@@ -160,7 +162,7 @@ function makeRunnerHarness(overrides: Partial<OneHopRunnerDeps<FakeToken>> = {})
     prepareProxy: async () => {},
     resolveFeed: async () => ({
       kind: 'ready',
-      url: 'https://github.com/stablyai/orca/releases/download/v1.4.308',
+      url: 'https://github.com/eoinforker/ceruden/releases/download/v1.4.308',
       tags: ['v1.4.308'],
       includePrerelease: false,
       delayedUpdate: null,
@@ -242,7 +244,7 @@ describe('evaluateOneHopEligibility', () => {
     })
 
     const cases: [Partial<OneHopEligibilityInput>, string][] = [
-      [{ isOrcadSidecar: true }, 'non-desktop'],
+      [{ isCerudendSidecar: true }, 'non-desktop'],
       [{ currentVersion: '1.4.307-hourly.202612121200' }, 'dev-channel-build'],
       [{ currentVersion: '1.4.307-perf.1' }, 'dev-channel-build'],
       [{ currentVersion: '1.4.306', originVersion: '1.4.305' }, 'below-bridge-floor'],
@@ -330,7 +332,7 @@ describe('runWindowsBridgeOneHop', () => {
       h.updater.downloadUpdateImpl = async () => {
         h.updater.emit('download-progress', { percent: 0, total: 0 })
         h.updater.emit('download-progress', { percent: 42.4, total: 100_000 })
-        return ['C:\\tmp\\orca.exe']
+        return ['C:\\tmp\\ceruden.exe']
       }
       const result = await runWindowsBridgeOneHop(h.deps)
       expect(result).toEqual({ action: 'installing', targetVersion: '1.4.308' })
@@ -406,7 +408,7 @@ describe('runWindowsBridgeOneHop', () => {
       })
     }
     expect(slowSteady.token.cancel).not.toHaveBeenCalled()
-    slowDownload.resolve(['C:\\tmp\\orca.exe'])
+    slowDownload.resolve(['C:\\tmp\\ceruden.exe'])
     expect(await slowPromise).toEqual({ action: 'installing', targetVersion: '1.4.308' })
     expect(slowSteady.updater.quitAndInstallCalls).toEqual([[false, true]])
 
@@ -483,7 +485,7 @@ describe('runWindowsBridgeOneHop', () => {
       })
     }
     expect(fallback.token.cancel).not.toHaveBeenCalled()
-    fallbackDownload.resolve(['C:\\tmp\\orca.exe'])
+    fallbackDownload.resolve(['C:\\tmp\\ceruden.exe'])
     expect(await fallbackPromise).toEqual({ action: 'installing', targetVersion: '1.4.308' })
 
     // 6. Replay real electron-updater bug: differential _flush() emits percent=100 / total=0, then
@@ -546,7 +548,7 @@ describe('runWindowsBridgeOneHop', () => {
     })
     await vi.advanceTimersByTimeAsync(90_000)
     expect(slowVerify.token.cancel).not.toHaveBeenCalled()
-    slowVerifyDownload.resolve(['C:\\tmp\\orca.exe'])
+    slowVerifyDownload.resolve(['C:\\tmp\\ceruden.exe'])
     expect(await slowVerifyPromise).toEqual({ action: 'installing', targetVersion: '1.4.308' })
 
     const hungVerify = makeRunnerHarness({
@@ -607,7 +609,10 @@ describe('runWindowsBridgeOneHop', () => {
 
 describe('NSIS installer hook contract', () => {
   it('deletes stale origin file unconditionally before writing on --updated installs', async () => {
-    const nshPath = resolve(import.meta.dirname, '../../../../config/nsis/orca-installer-hooks.nsh')
+    const nshPath = resolve(
+      import.meta.dirname,
+      '../../../../config/nsis/ceruden-installer-hooks.nsh'
+    )
     const nsh = await readFile(nshPath, 'utf8')
     expect(nsh).toContain('!macro customInit')
     expect(nsh).toContain('"DisplayVersion"')

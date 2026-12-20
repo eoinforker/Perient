@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 import { safePluginDisplayText } from '../manifest/plugin-display-text'
 import { pluginCatalogReleaseSchema, type PluginCatalogRelease } from './plugin-catalog-release'
-import { satisfiesOrcaEngineRange } from '../manifest/plugin-manifest-engine-range'
+import { satisfiesCerudenEngineRange } from '../manifest/plugin-manifest-engine-range'
 import {
   catalogV2GitSourceSchema,
   marketplaceCategorySchema,
@@ -18,13 +18,13 @@ import {
 } from '../manifest/plugin-schema-field-docs'
 
 /**
- * The plugin catalog (`orca-catalog.json`). The name never changes; `catalogVersion` does, and
+ * The plugin catalog (`ceruden-catalog.json`). The name never changes; `catalogVersion` does, and
  * only for a change older clients cannot ignore. Everything below is tolerant by design: a
  * catalog only lists, and installing re-checks the exact bytes, so an older client keeps
  * whatever it can understand instead of losing the whole catalog. CI and `validate` are the
  * strict checks.
  */
-export const PLUGIN_CATALOG_FILENAME = 'orca-catalog.json'
+export const PLUGIN_CATALOG_FILENAME = 'ceruden-catalog.json'
 export const PLUGIN_CATALOG_VERSION = 2
 export const PLUGIN_CATALOG_RELEASE_LIMIT = 32
 
@@ -86,7 +86,7 @@ export const pluginCatalogEntrySchema = lazyZodSchema(() =>
         )
         .meta({
           ...pluginFieldDoc(
-            `Installable releases, newest first. Ceruden installs the first one whose \`minimumOrca\` it meets, so keep older releases listed when you raise \`engines.orca\`. At most ${PLUGIN_CATALOG_RELEASE_LIMIT}.`,
+            `Installable releases, newest first. Ceruden installs the first one whose \`minimumCeruden\` it meets, so keep older releases listed when you raise \`engines.ceruden\`. At most ${PLUGIN_CATALOG_RELEASE_LIMIT}.`,
             NEXT
           ),
           minItems: 1,
@@ -152,7 +152,7 @@ export const pluginCatalogSchema = lazyZodSchema(() =>
           return []
         }
         seen.add(id)
-        // Why dropped: listings are cached in a strict shape that older Orca reads back after a downgrade.
+        // Why dropped: listings are cached in a strict shape that older Ceruden reads back after a downgrade.
         const { ownerId: _ownerId, ...entry } = parsed.data
         return [entry]
       })
@@ -173,18 +173,18 @@ export function pluginCatalogVersionError(raw: unknown): string | null {
 }
 
 /** The release this host should offer: the first (newest) it can install, else the one needing
- *  the least newer Orca, so the listing can say "Needs Orca X" with the smallest X. */
+ *  the least newer Ceruden, so the listing can say "Needs Ceruden X" with the smallest X. */
 export function selectPluginCatalogRelease(
   releases: readonly PluginCatalogRelease[],
   hostVersion: string
 ): PluginCatalogRelease | undefined {
   const installable = releases.find((release) =>
-    satisfiesOrcaEngineRange(hostVersion, `>=${release.minimumOrca}`)
+    satisfiesCerudenEngineRange(hostVersion, `>=${release.minimumCeruden}`)
   )
   if (installable) {
     return installable
   }
   return [...releases].sort((a, b) =>
-    satisfiesOrcaEngineRange(a.minimumOrca, `>=${b.minimumOrca}`) ? 1 : -1
+    satisfiesCerudenEngineRange(a.minimumCeruden, `>=${b.minimumCeruden}`) ? 1 : -1
   )[0]
 }

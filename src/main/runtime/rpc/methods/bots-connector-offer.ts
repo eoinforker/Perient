@@ -1,4 +1,4 @@
-// `orca bot connectors --offer`: a bot that needs Slack, Linear, GitHub or Google asks Orca to put a
+// `ceru bot connectors --offer`: a bot that needs Slack, Linear, GitHub or Google asks Ceruden to put a
 // Connect card in its chat, instead of telling its owner where to click.
 import { noWindowAnswersGoogleCards } from '../../../google/google-card-reach'
 import { randomUUID } from 'node:crypto'
@@ -16,9 +16,9 @@ import { botOfSession } from '../../../bots/bot-session-tabs'
 import { LOOK_AROUND_REFUSAL } from '../../../bots/bot-look-around-policy'
 import { refuseBotGroupRoomCard } from '../../../bots/bot-group-session-access'
 import { getStructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { CerudenRuntimeService } from '../../ceruden-runtime'
 import { defineMethod, InvalidArgumentError } from '../core'
-import { orcaSignInServer } from '../../../bots/orca-sign-in-server'
+import { cerudenSignInServer } from '../../../bots/ceruden-sign-in-server'
 import {
   connectorOfferThreadNote,
   type ConnectorOfferCardKind
@@ -29,7 +29,7 @@ import { CONNECTOR_OFFER_NO_DIRECTIONS } from '../../../../shared/bots/connector
 
 /** The bot whose own chat on this host asks; never one a paired device or a Look around names. */
 function offeringBot(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   callerSessionId: string,
   pairedDeviceId: string | undefined
 ): Bot {
@@ -49,7 +49,7 @@ export async function postConnectorOffer(
   callerSessionId: string,
   bot: Pick<Bot, 'name'>,
   offer: ConnectorOffer,
-  runtime: Pick<OrcaRuntimeService, 'servesWithoutWindow'>
+  runtime: Pick<CerudenRuntimeService, 'servesWithoutWindow'>
 ): Promise<boolean> {
   refuseBotGroupRoomCard(callerSessionId)
   const host = getStructuredAgentSessionHost()
@@ -61,7 +61,7 @@ export async function postConnectorOffer(
   return host.appendAgentStart(
     destination,
     {
-      body: connectorOfferBody(offer, bot.name, orcaSignInServer(runtime)),
+      body: connectorOfferBody(offer, bot.name, cerudenSignInServer(runtime)),
       messageId: `connector-offer:${randomUUID()}`
     },
     Date.now()
@@ -73,11 +73,11 @@ export const CONNECTOR_OFFER_NOT_SHOWN =
 
 /**
  * Posts the card and answers for it: when its chat answers a Slack, Linear or GitHub thread, the
- * answer says the card is only in Orca and gives the line that sends the owner to it.
+ * answer says the card is only in Ceruden and gives the line that sends the owner to it.
  */
 export async function offerConnectorCard(
   runtime: Pick<
-    OrcaRuntimeService,
+    CerudenRuntimeService,
     | 'servesWithoutWindow'
     | 'requireStore'
     | 'getExternalConversationSeam'
@@ -104,10 +104,10 @@ export async function offerConnectorCard(
   }
 }
 
-/** The bot's thread this turn answers, as its workers' reports go there; null for a turn in Orca. */
+/** The bot's thread this turn answers, as its workers' reports go there; null for a turn in Ceruden. */
 function answeredThread(
   runtime: Pick<
-    OrcaRuntimeService,
+    CerudenRuntimeService,
     'requireStore' | 'getExternalConversationSeam' | 'ensureStructuredAgentSessionHost'
   >,
   sessionId: string,
@@ -141,7 +141,7 @@ export const BOT_CONNECTOR_OFFER_METHOD = defineMethod({
       bot,
       source,
       runtime.getConnectorCloud()?.status(),
-      orcaSignInServer(runtime)
+      cerudenSignInServer(runtime)
     )
     if (signIn) {
       if (signIn.offered) {

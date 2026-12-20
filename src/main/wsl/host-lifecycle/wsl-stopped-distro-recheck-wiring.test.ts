@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@ceruden/process-host'
 import type { WslHostDeploymentRecord } from '../../../shared/remote-runtime/host-store/wsl-host-deployment-store'
 import {
   deferUntilWslDistroRunning,
@@ -40,11 +40,11 @@ vi.mock(
   async (original) => ({
     ...(await original<object>()),
     resolveEnvironment: vi.fn(async (_userDataPath: string, environmentId: string) => ({
-      orcadDeployment: { kind: 'wsl', distro: environmentId.replace(/^env-/, '') }
+      cerudendDeployment: { kind: 'wsl', distro: environmentId.replace(/^env-/, '') }
     }))
   })
 )
-vi.mock('@orca/process-host', () => ({ runProcess: vi.fn(), runProcessSync: vi.fn() }))
+vi.mock('@ceruden/process-host', () => ({ runProcess: vi.fn(), runProcessSync: vi.fn() }))
 vi.mock('../discovery/wsl-installation', () => ({
   peekWslInstallation: vi.fn(() => 'present'),
   peekWslInstallationAndRefreshIfDue: vi.fn(() => 'present'),
@@ -152,7 +152,7 @@ it('reads on focus only while a stop awaits a start, never for a switched-off pa
   }
   expect(runningReads).toBe(before)
   const verify = vi.fn()
-  deferUntilWslDistroRunning('Alpine', 'wsl-orcad-liveness:alpine', verify)
+  deferUntilWslDistroRunning('Alpine', 'wsl-cerudend-liveness:alpine', verify)
   running = ['Alpine']
   clock += WSL_STOPPED_DISTRO_RECHECK_MS
   app.focus()

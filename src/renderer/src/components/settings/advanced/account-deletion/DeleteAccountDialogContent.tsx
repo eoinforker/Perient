@@ -1,6 +1,6 @@
 import type React from 'react'
 import { ExternalLink, Loader2, Mail, Users } from 'lucide-react'
-import type { AccountDeletionTeamBlocker } from '../../../../../../shared/orca-profiles/account-deletion'
+import type { AccountDeletionTeamBlocker } from '../../../../../../shared/ceruden-profiles/account-deletion'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { ACCOUNT_DELETION_SUPPORT_MAILTO } from './DeleteAccountErrorNotices'
@@ -38,7 +38,7 @@ export function AccountDeletionBlockersBox({
           </p>
           <Button asChild variant="outline" size="xs" className="shrink-0">
             <a href={ACCOUNT_DELETION_SUPPORT_MAILTO}>
-              {t('settings.deleteAccount.blocker.emailSupport', 'Email help@stably.ai')}
+              {t('settings.deleteAccount.blocker.emailSupport', 'Email help@ceruden.com')}
             </a>
           </Button>
         </div>

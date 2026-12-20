@@ -7,7 +7,7 @@ import {
   normalizeExecutionHostId,
   parseExecutionHostId
 } from '../../../shared/execution-host/execution-host'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { CerudenRuntimeService } from '../../runtime/ceruden-runtime'
 import {
   scheduleMissingRepoGitRemoteIdentityEnrichment,
   scheduleRepoGitUsernameEnrichment
@@ -20,7 +20,7 @@ import { ProjectUpdateIpcArgs, parseProjectGroupIpcArgs } from './repo-ipc-arg-s
 import {
   visibleProjectHostSetups,
   visibleRepos
-} from '../../persistence/migrating-orcad-catalog/source/catalog/orcad-source-visibility'
+} from '../../persistence/migrating-cerudend-catalog/source/catalog/cerudend-source-visibility'
 import {
   assertWslMoveProjectWritable,
   assertWslMoveReposWritable,
@@ -39,7 +39,7 @@ import { trackProjectMembersUpdate } from '../../telemetry/multi-repo-project-te
 export function registerRepoCatalogHandlers(
   mainWindow: BrowserWindow | null,
   store: Store,
-  runtime: Pick<OrcaRuntimeService, 'removeProject'>,
+  runtime: Pick<CerudenRuntimeService, 'removeProject'>,
   ipc: IpcHandleRegistrar
 ): void {
   // Enrichment deduplicates by callback identity; per-call closures accumulate broadcasts during slow sweeps.

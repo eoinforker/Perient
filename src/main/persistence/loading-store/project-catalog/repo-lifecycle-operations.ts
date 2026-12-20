@@ -7,7 +7,7 @@ import type { RepoHostTarget } from '../../../../shared/repository/repo-host-ide
 import {
   removeRepoFromHostWorkspaceSessions,
   removeRepoFromWorkspaceSession
-} from '../../../orca-profiles/project-transfer/profile-project-session-state'
+} from '../../../ceruden-profiles/project-transfer/profile-project-session-state'
 import {
   getRepoExecutionHostId,
   parseExecutionHostId,
@@ -30,7 +30,7 @@ import { type WriteSchedulingOperations, scheduleSave } from '../profile-writing
 import { pruneDeregisteredRepoUiResidue } from './repo-lifecycle-ui-residue'
 import { isRecordedWslMovedRepo } from '../../moving-wsl-projects/desktop-state/wsl-moved-chat-record-lookup'
 import { isWslMoveProjectSessionFrozen } from '../../moving-wsl-projects/quiescence/wsl-move-scope-guard'
-import { dropOrcadTerminalRestoreHintsForWorktrees } from '../../migrating-orcad-catalog/terminal-history/orcad-terminal-restore-hint-store'
+import { dropCerudendTerminalRestoreHintsForWorktrees } from '../../migrating-cerudend-catalog/terminal-history/cerudend-terminal-restore-hint-store'
 import { getRepoIdFromWorktreeId } from '../../../../shared/worktree/id'
 import {
   applyNewWindowsDriveProjectDefault,
@@ -233,8 +233,8 @@ export class RepoLifecycleOperations {
 }
 
 function dropRepoRestoreHints(owner: RepoLifecycleOperations, repoId: string): void {
-  dropOrcadTerminalRestoreHintsForWorktrees(
-    owner[repoLifecycleOperationsContext].runtime.orcadTerminalRestoreHints,
+  dropCerudendTerminalRestoreHintsForWorktrees(
+    owner[repoLifecycleOperationsContext].runtime.cerudendTerminalRestoreHints,
     (worktreeId) => getRepoIdFromWorktreeId(worktreeId) === repoId
   )
 }

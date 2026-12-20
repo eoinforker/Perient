@@ -80,15 +80,17 @@ export function buildBrowserImportSourceOptions(
   return options
 }
 
-export function resolveActiveOrcaProfileAccountEmail(state: {
-  orcaProfileAuthStatus: { cloud?: { email?: string | null } } | null
-  activeOrcaProfileId: string | null
-  orcaProfiles: readonly { id: string; cloud?: { email?: string | null } }[]
+export function resolveActiveCerudenProfileAccountEmail(state: {
+  cerudenProfileAuthStatus: { cloud?: { email?: string | null } } | null
+  activeCerudenProfileId: string | null
+  cerudenProfiles: readonly { id: string; cloud?: { email?: string | null } }[]
 }): string | null {
-  if (state.orcaProfileAuthStatus) {
-    return state.orcaProfileAuthStatus.cloud?.email ?? null
+  if (state.cerudenProfileAuthStatus) {
+    return state.cerudenProfileAuthStatus.cloud?.email ?? null
   }
-  return state.orcaProfiles.find((p) => p.id === state.activeOrcaProfileId)?.cloud?.email ?? null
+  return (
+    state.cerudenProfiles.find((p) => p.id === state.activeCerudenProfileId)?.cloud?.email ?? null
+  )
 }
 
 function normalizeAccountEmail(value: string | null | undefined): string | null {

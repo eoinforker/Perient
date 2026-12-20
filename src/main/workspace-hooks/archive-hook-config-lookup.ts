@@ -3,71 +3,78 @@ import { stat } from 'node:fs/promises'
 import { readNodeFileWithinLimit } from '../../shared/file-content/node-bounded-file-reader'
 import { resolveHookCommandSourcePolicy } from '../../shared/workspace-setup/hooks/hook-command-source-policy'
 import type { WorkspaceHookOwner } from '../../shared/workspace-setup/hooks/workspace-hook-owner'
-import { parseOrcaYaml } from '../../shared/workspace-setup/orca-yaml'
-import { MAX_ORCA_YAML_BYTES } from '../../shared/workspace-setup/orca-yaml-file-limit'
-import type { OrcaHooks } from '../../shared/workspace-setup/orca-yaml-hook-types'
+import { parseCerudenYaml } from '../../shared/workspace-setup/ceruden-yaml'
+import { MAX_CERUDEN_YAML_BYTES } from '../../shared/workspace-setup/ceruden-yaml-file-limit'
+import type { CerudenHooks } from '../../shared/workspace-setup/ceruden-yaml-hook-types'
 import { getEffectiveHooksFromConfig } from './effective-hook-config'
-import { orcaYamlPath } from './orca-yaml-path'
+import { cerudenYamlPath } from './ceruden-yaml-path'
 
-const MAX_CACHED_ORCA_YAML_ENTRIES = 128
+const MAX_CACHED_CERUDEN_YAML_ENTRIES = 128
 
-const cachedOrcaYamlHooks = new Map<string, { fingerprint: string; hooks: OrcaHooks | null }>()
-const inFlightOrcaYamlLoads = new Map<string, Promise<OrcaHooks | null>>()
+const cachedCerudenYamlHooks = new Map<
+  string,
+  { fingerprint: string; hooks: CerudenHooks | null }
+>()
+const inFlightCerudenYamlLoads = new Map<string, Promise<CerudenHooks | null>>()
 
 const statFingerprint = (s: Stats): string => `${s.mtimeMs}:${s.ctimeMs}:${s.size}:${s.ino}`
 
-function rememberOrcaYamlHooks(path: string, fingerprint: string, hooks: OrcaHooks | null): void {
-  cachedOrcaYamlHooks.delete(path)
-  cachedOrcaYamlHooks.set(path, { fingerprint, hooks })
-  if (cachedOrcaYamlHooks.size > MAX_CACHED_ORCA_YAML_ENTRIES) {
-    const oldest = cachedOrcaYamlHooks.keys().next().value
+function rememberCerudenYamlHooks(
+  path: string,
+  fingerprint: string,
+  hooks: CerudenHooks | null
+): void {
+  cachedCerudenYamlHooks.delete(path)
+  cachedCerudenYamlHooks.set(path, { fingerprint, hooks })
+  if (cachedCerudenYamlHooks.size > MAX_CACHED_CERUDEN_YAML_ENTRIES) {
+    const oldest = cachedCerudenYamlHooks.keys().next().value
     if (oldest !== undefined) {
-      cachedOrcaYamlHooks.delete(oldest)
+      cachedCerudenYamlHooks.delete(oldest)
     }
   }
 }
 
-export async function loadHooksAsync(repoPath: string): Promise<OrcaHooks | null> {
-  const yamlPath = orcaYamlPath(repoPath)
+export async function loadHooksAsync(repoPath: string): Promise<CerudenHooks | null> {
+  const yamlPath = cerudenYamlPath(repoPath)
   let fileStats: Stats
   try {
     fileStats = await stat(yamlPath)
   } catch {
-    cachedOrcaYamlHooks.delete(yamlPath)
+    cachedCerudenYamlHooks.delete(yamlPath)
     return null
   }
-  if (!fileStats.isFile() || fileStats.size > MAX_ORCA_YAML_BYTES) {
-    cachedOrcaYamlHooks.delete(yamlPath)
+  if (!fileStats.isFile() || fileStats.size > MAX_CERUDEN_YAML_BYTES) {
+    cachedCerudenYamlHooks.delete(yamlPath)
     return null
   }
   const fingerprint = statFingerprint(fileStats)
-  const cached = cachedOrcaYamlHooks.get(yamlPath)
+  const cached = cachedCerudenYamlHooks.get(yamlPath)
   if (cached?.fingerprint === fingerprint) {
-    rememberOrcaYamlHooks(yamlPath, cached.fingerprint, cached.hooks)
+    rememberCerudenYamlHooks(yamlPath, cached.fingerprint, cached.hooks)
     return cached.hooks
   }
   // Key pending loads by path + stat fingerprint so edits during an in-flight read never serve stale hooks.
   const loadKey = `${yamlPath}\0${fingerprint}`
-  const pending = inFlightOrcaYamlLoads.get(loadKey)
+  const pending = inFlightCerudenYamlLoads.get(loadKey)
   if (pending) {
     return pending
   }
-  const load = readNodeFileWithinLimit(yamlPath, MAX_ORCA_YAML_BYTES, { regularFileOnly: true })
+  const load = readNodeFileWithinLimit(yamlPath, MAX_CERUDEN_YAML_BYTES, { regularFileOnly: true })
     .then(({ buffer, stats: readStats }) => {
-      const hooks = parseOrcaYaml(buffer.toString('utf-8'))
-      rememberOrcaYamlHooks(yamlPath, statFingerprint(readStats), hooks)
+      const hooks = parseCerudenYaml(buffer.toString('utf-8'))
+      rememberCerudenYamlHooks(yamlPath, statFingerprint(readStats), hooks)
       return hooks
     })
     .catch(() => {
-      cachedOrcaYamlHooks.delete(yamlPath)
+      cachedCerudenYamlHooks.delete(yamlPath)
       return null
     })
     .finally(() => {
-      if (inFlightOrcaYamlLoads.get(loadKey) === load) {
-        inFlightOrcaYamlLoads.delete(loadKey)
+      if (inFlightCerudenYamlLoads.get(loadKey) === load) {
+        inFlightCerudenYamlLoads.delete(loadKey)
       }
     })
-  inFlightOrcaYamlLoads.set(loadKey, load)
+  inFlightCerudenYamlLoads.set(loadKey, load)
   return load
 }
 

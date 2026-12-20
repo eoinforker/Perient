@@ -11,8 +11,8 @@ const dbFor = (fromBotId: string | null) => ({
   getMessageById: () => ({
     id: 'msg_1',
     thread_id: null,
-    from_handle: 'orca://session/sender',
-    to_handle: 'orca://session/receiver'
+    from_handle: 'ceruden://session/sender',
+    to_handle: 'ceruden://session/receiver'
   }),
   getThreadMessagesFor: () => [
     { id: 'msg_2', body: 'Done.', payload: JSON.stringify({ botAnswer: true, requestId: 'msg_1' }) }
@@ -79,7 +79,13 @@ describe('bots.request.outcome', () => {
         purpose: 'handoff',
         depth: 1,
         record: '{}',
-        message: { id: 'msg_1', from: 'orca://session/sender', to: 'bot', subject: 's', body: 'b' }
+        message: {
+          id: 'msg_1',
+          from: 'ceruden://session/sender',
+          to: 'bot',
+          subject: 's',
+          body: 'b'
+        }
       })
       db.recordBotRequestOutcome('msg_1', 'answered')
       db.resetMessages()
@@ -133,7 +139,7 @@ describe('bots.request.outcome', () => {
         message: {
           id: 'msg_delivered',
           from: 'builder on dev-linux',
-          to: 'orca_session_id:chat-design',
+          to: 'ceruden_session_id:chat-design',
           subject: 'Empty state',
           body: 'Thoughts?'
         }

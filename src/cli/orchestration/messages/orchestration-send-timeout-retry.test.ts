@@ -30,7 +30,7 @@ type Step = (attempt: SentAttempt) => unknown
 
 /** The command line a worker ran, as RuntimeClient records it for recovery. */
 const ORIGINAL_ARGV = [
-  '/usr/local/bin/orca',
+  '/usr/local/bin/ceruden',
   'orchestration',
   'send',
   '--from',
@@ -176,7 +176,7 @@ function callerNotLive({ requestId }: SentAttempt): never {
   keyed(
     new RuntimeClientError(
       'session_caller_not_live',
-      'Agent session orca_session_id:worker is changing owners on this host. Retry when that finishes. No effects were applied.'
+      'Agent session ceruden_session_id:worker is changing owners on this host. Retry when that finishes. No effects were applied.'
     ),
     requestId
   )
@@ -248,7 +248,7 @@ async function expectTimeoutGuidance(
       recovery: {
         disposition: 'outcome_unknown',
         queryCommand: [
-          '/usr/local/bin/orca',
+          '/usr/local/bin/ceruden',
           'orchestration',
           'request-show',
           '--request',
@@ -465,7 +465,7 @@ it('keeps a pairing code out of the guidance and withholds the default-target qu
   const runtime = scriptedRuntime([sentTimeout, notReplayable])
 
   const error = await settleAfter(
-    send(runtime.call, 'worker_done', [['pairing-code', 'orca://pair?code=secret']]),
+    send(runtime.call, 'worker_done', [['pairing-code', 'ceruden://pair?code=secret']]),
     30_000
   )
 

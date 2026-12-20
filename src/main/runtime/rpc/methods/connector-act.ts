@@ -29,7 +29,7 @@ import {
   observeSlackAction,
   slackActionAcknowledgement
 } from '../../../external-conversations/connector-acknowledgement'
-import { orcaSignInServer } from '../../../bots/orca-sign-in-server'
+import { cerudenSignInServer } from '../../../bots/ceruden-sign-in-server'
 import {
   ConnectorActError,
   localConnectorTextOnly,
@@ -38,10 +38,10 @@ import {
 } from './connector-act-error'
 import {
   hostNotSignedIn,
-  orcaCloudNeedsSignIn,
+  cerudenCloudNeedsSignIn,
   serverSignInSteps,
-  type OrcaSignInServer
-} from '../../../../shared/bots/host-orca-sign-in'
+  type CerudenSignInServer
+} from '../../../../shared/bots/host-ceruden-sign-in'
 
 export { ConnectorActError } from './connector-act-error'
 
@@ -53,14 +53,14 @@ function searchedWorkspace(target: ReplyTarget | null | undefined): string {
   if (!workspace) {
     throw new ConnectorActError(
       'connector_invalid_request',
-      "Name the Slack workspace to search: `orca slack find --search '<words>' --workspace <name>` (`orca bot connectors` lists them)."
+      "Name the Slack workspace to search: `ceru slack find --search '<words>' --workspace <name>` (`ceru bot connectors` lists them)."
     )
   }
   return `slack:${workspace}:workspace`
 }
 
-/** The host signed out of Orca, for the bot to relay: a headless server names itself and how it signs in. */
-function signedOutError(host: { server: OrcaSignInServer; botName: string }): ConnectorActError {
+/** The host signed out of Ceruden, for the bot to relay: a headless server names itself and how it signs in. */
+function signedOutError(host: { server: CerudenSignInServer; botName: string }): ConnectorActError {
   const steps = serverSignInSteps(host.server, host.botName, 'bot')
   return new ConnectorActError(
     'connector_not_connected',
@@ -75,7 +75,7 @@ export function actFailure(
   verb: string,
   ref: string | undefined,
   failure: { status: number | null; error: string | null; sessionRefused?: true },
-  host: { server: OrcaSignInServer; botName: string }
+  host: { server: CerudenSignInServer; botName: string }
 ): ConnectorActError {
   // Signed out, or a sign-in the connector-token route still refused after the session refresh.
   if (failure.sessionRefused || (failure.status === 401 && failure.error === 'signed_out')) {
@@ -154,16 +154,16 @@ export async function actAsBot(
   const cloud = runtime.getConnectorCloud()
   const features = cloud?.cloudFeatures()
   const cloudStatus = cloud?.status()
-  // Signed out, or a sign-in Orca Cloud refused after its hello (features stay cached): say so, and
+  // Signed out, or a sign-in Ceruden Cloud refused after its hello (features stay cached): say so, and
   // on a headless server how it signs in, before calling a cloud that would refuse it.
-  if (orcaCloudNeedsSignIn(cloudStatus)) {
-    throw signedOutError({ server: orcaSignInServer(runtime), botName: bot.name })
+  if (cerudenCloudNeedsSignIn(cloudStatus)) {
+    throw signedOutError({ server: cerudenSignInServer(runtime), botName: bot.name })
   }
   if (!cloud || !features) {
     throw new ConnectorActError(
       'connector_not_connected',
       cloudStatus === 'ok' && cloud?.isIdle()
-        ? 'No bot on this host is connected to Slack, Linear, or GitHub yet. Run `orca bot connectors --offer <slack|linear|github>` to link one.'
+        ? 'No bot on this host is connected to Slack, Linear, or GitHub yet. Run `ceru bot connectors --offer <slack|linear|github>` to link one.'
         : "Ceruden isn't connected to Ceruden Cloud: sign in to Ceruden Cloud and connect a bot to Slack, Linear or GitHub, then try again."
     )
   }
@@ -176,7 +176,7 @@ export async function actAsBot(
   if (verb === 'places' && !features.has('places' satisfies ConnectorCloudFeature)) {
     throw new ConnectorActError(
       'cloud_lacks_places',
-      "Ceruden Cloud can't list the bot's workspaces yet. Update Ceruden, and find Slack channels with `orca slack find <name|link>`."
+      "Ceruden Cloud can't list the bot's workspaces yet. Update Ceruden, and find Slack channels with `ceru slack find <name|link>`."
     )
   }
   // A titled post is an issue; a canvas or a list is titled too, and needs only Slack's verbs.
@@ -195,7 +195,7 @@ export async function actAsBot(
   if (args.search && !features.has('find.search' satisfies ConnectorCloudFeature)) {
     throw new ConnectorActError(
       'cloud_lacks_search',
-      "Ceruden Cloud can't search yet. Find a channel by its name or link with `orca slack find`."
+      "Ceruden Cloud can't search yet. Find a channel by its name or link with `ceru slack find`."
     )
   }
   if (
@@ -247,7 +247,7 @@ export async function actAsBot(
     { verifiedSessionId: sessionCallerOf(context.orchestrationCaller)?.sessionId },
     turn
   )
-  // A post (its words, or a file and its comment) shows another Orca bot whom its turn acts for.
+  // A post (its words, or a file and its comment) shows another Ceruden bot whom its turn acts for.
   // Any other verb says only owner: the cloud believes a host's other answer over its own record.
   const turnFor =
     verb === 'post' || verb === 'reply' || verb === 'attach' || actsFor === 'owner'
@@ -302,7 +302,7 @@ export async function actAsBot(
   }
   if (!answer.ok) {
     throw actFailure(verb, ref, answer, {
-      server: orcaSignInServer(runtime),
+      server: cerudenSignInServer(runtime),
       botName: bot.name
     })
   }
@@ -312,13 +312,13 @@ export async function actAsBot(
       console.warn('[bots] could not note a post for a bot request', error)
     )
   }
-  // A reply lands in the conversation that woke the run, which the bot names as Orca does.
+  // A reply lands in the conversation that woke the run, which the bot names as Ceruden does.
   return verb === 'reply' && answer.value.ok && target
     ? { ...answer.value, result: { ...answer.value.result, place: target.place } }
     : answer.value
 }
 
-// `orca slack ...`, `orca bot connectors` and `orca bot reply --react`: the calling chat names its bot; the cloud acts as it.
+// `ceru slack ...`, `ceru bot connectors` and `ceru bot reply --react`: the calling chat names its bot; the cloud acts as it.
 export const CONNECTOR_ACT_METHOD = defineMethod({
   name: 'connector.act',
   permission: 'workspace',

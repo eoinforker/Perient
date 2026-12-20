@@ -55,7 +55,7 @@ function tokenPattern(source: string): { match: RegExp; replaceAll: RegExp } {
 const TERMINAL_HOST_GONE = tokenPattern('(^|[^a-z0-9_])terminal_host_gone(?=$|[^a-z0-9_])')
 
 const LEGACY_TERMINAL_HOST_GONE_PATTERN =
-  /(^|[^a-z])connect (?:ENOENT|ECONNREFUSED) [^\r\n]*orca-terminal-host-v[^\r\n]*/i
+  /(^|[^a-z])connect (?:ENOENT|ECONNREFUSED) [^\r\n]*ceruden-terminal-host-v[^\r\n]*/i
 
 // Session-absence responses from SSH, relay and older daemons prove only that this pane lost its session, not that the shell died.
 const UNREATTACHABLE_SESSIONS = [
@@ -136,7 +136,7 @@ export function isPaneOwnerUnverifiedError(error: string): boolean {
   return lines.length > 0 && lines.every((line) => line.includes(PANE_OWNER_UNVERIFIED_MARKER))
 }
 
-/** Held while a daemon this host never asked may still run the pane; quitting Orca releases it. */
+/** Held while a daemon this host never asked may still run the pane; quitting Ceruden releases it. */
 export function isPaneOwnerUnaskedDaemonError(error: string): boolean {
   return error.includes(PANE_OWNER_UNASKED_DAEMON_ERROR)
 }

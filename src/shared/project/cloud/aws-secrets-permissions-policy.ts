@@ -1,5 +1,5 @@
 import {
-  ORCA_CLOUD_OIDC_AUDIENCE,
+  CERUDEN_CLOUD_OIDC_AUDIENCE,
   buildAwsOidcTrustPolicyJson,
   resolveProjectCloudOidcIssuer
 } from './project-cloud-oidc-contract'
@@ -73,7 +73,7 @@ export function buildAwsOidcCliSetupScript(args: {
   includeKmsDecrypt?: boolean
 }): string {
   const issuer = args.issuer?.trim() || resolveProjectCloudOidcIssuer()
-  const roleName = args.roleName?.trim() || 'orca-secrets-reader'
+  const roleName = args.roleName?.trim() || 'ceruden-secrets-reader'
   const trustPolicy = buildAwsOidcTrustPolicyJson({
     projectId: args.projectId,
     awsAccountId: args.awsAccountId,
@@ -90,7 +90,7 @@ export function buildAwsOidcCliSetupScript(args: {
     `# 1. Ensure Ceruden OIDC identity provider exists (safe to re-run)`,
     `aws iam create-open-id-connect-provider \\`,
     `  --url "${issuer || '<YOUR_OIDC_ISSUER_URL>'}" \\`,
-    `  --client-id-list "${ORCA_CLOUD_OIDC_AUDIENCE}" 2>/dev/null || true`,
+    `  --client-id-list "${CERUDEN_CLOUD_OIDC_AUDIENCE}" 2>/dev/null || true`,
     ``,
     `# 2. Create least-privilege IAM role scoped to this Ceruden project`,
     `aws iam create-role \\`,
@@ -101,7 +101,7 @@ export function buildAwsOidcCliSetupScript(args: {
     `# 3. Attach Secrets Manager read permission`,
     `aws iam put-role-policy \\`,
     `  --role-name "${roleName}" \\`,
-    `  --policy-name "OrcaReadProjectSecrets" \\`,
+    `  --policy-name "CerudenReadProjectSecrets" \\`,
     `  --policy-document '${permissionsPolicy.replace(/\n\s*/g, ' ')}'`
   ].join('\n')
 }

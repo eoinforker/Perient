@@ -5,14 +5,14 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createDefaultLocalOrcaProfile } from '../../../shared/orca-profiles/orca-profiles'
-import { ORCA_CLOUD_TEAM_SHARING_FLAG } from '../../../shared/orca-profiles/orca-cloud-capabilities'
+import { createDefaultLocalCerudenProfile } from '../../../shared/ceruden-profiles/ceruden-profiles'
+import { CERUDEN_CLOUD_TEAM_SHARING_FLAG } from '../../../shared/ceruden-profiles/ceruden-cloud-capabilities'
 import type { SharedBotHostsState } from '../../../shared/bots/shared-bot-hosts'
 import type { BotShare } from '../../../shared/bots/bot-team-shares'
 import {
   initializeActiveTeamProfile,
   observeActiveTeamSession
-} from '../../orca-profiles/cloud-auth/active-team-capabilities'
+} from '../../ceruden-profiles/cloud-auth/active-team-capabilities'
 import type { ConnectorCloud } from '../../connector-cloud/connector-cloud'
 import { hostNeedsConnector } from '../../connector-cloud/connector-connection-need'
 import { connectorBots } from '../../connector-cloud/connector-places'
@@ -46,22 +46,22 @@ const identity = {
   email: 'a@example.test',
   linkedAt: 1
 }
-const profile = { ...createDefaultLocalOrcaProfile(1), cloud: identity }
+const profile = { ...createDefaultLocalCerudenProfile(1), cloud: identity }
 
-/** The signed-in session as Orca Cloud last gave it, with the sharing flag `on`. */
+/** The signed-in session as Ceruden Cloud last gave it, with the sharing flag `on`. */
 function session(on: boolean) {
   return {
     accessToken: 'access',
     refreshToken: 'refresh',
     expiresAt: 2,
     identity,
-    capabilities: { flags: { [ORCA_CLOUD_TEAM_SHARING_FLAG]: on }, refreshedAt: 1 }
+    capabilities: { flags: { [CERUDEN_CLOUD_TEAM_SHARING_FLAG]: on }, refreshedAt: 1 }
   }
 }
 
 /** Sets the flag as a refreshed session does, and lets its listeners hear it. */
 async function flag(on: boolean | null): Promise<void> {
-  observeActiveTeamSession('/orca', profile.id, on === null ? undefined : session(on))
+  observeActiveTeamSession('/ceruden', profile.id, on === null ? undefined : session(on))
   await Promise.resolve()
 }
 
@@ -78,14 +78,14 @@ const share: BotShare = {
 let testSwitch: string | undefined
 const dirs: string[] = []
 beforeEach(() => {
-  testSwitch = process.env.ORCA_TEST_TEAM_SHARING
-  delete process.env.ORCA_TEST_TEAM_SHARING
-  initializeActiveTeamProfile('/orca', profile)
+  testSwitch = process.env.CERUDEN_TEST_TEAM_SHARING
+  delete process.env.CERUDEN_TEST_TEAM_SHARING
+  initializeActiveTeamProfile('/ceruden', profile)
 })
 afterEach(async () => {
   await flag(null)
   if (testSwitch !== undefined) {
-    process.env.ORCA_TEST_TEAM_SHARING = testSwitch
+    process.env.CERUDEN_TEST_TEAM_SHARING = testSwitch
   }
   for (const dir of dirs.splice(0)) {
     rmSync(dir, { recursive: true, force: true })
@@ -104,9 +104,9 @@ it('is off before sign-in loads, signed in without the flag, and signed out', as
 
 it('is never on by the test switch in a packaged build', () => {
   // The environment slot as it was, put back after: a test process may have none installed.
-  const slot = Symbol.for('orca.host.appEnvironment')
+  const slot = Symbol.for('ceruden.host.appEnvironment')
   const before = Object.getOwnPropertyDescriptor(globalThis, slot)
-  process.env.ORCA_TEST_TEAM_SHARING = '1'
+  process.env.CERUDEN_TEST_TEAM_SHARING = '1'
   try {
     expect(teamSharingOn()).toBe(true)
     setAppEnvironment({
@@ -125,7 +125,7 @@ it('is never on by the test switch in a packaged build', () => {
       slot,
       before ?? { value: undefined, writable: true, configurable: true }
     )
-    delete process.env.ORCA_TEST_TEAM_SHARING
+    delete process.env.CERUDEN_TEST_TEAM_SHARING
   }
 })
 
@@ -235,7 +235,7 @@ describe('the agents shared with this account', () => {
 })
 
 it('offers sharing in a rig forced on with no Ceruden Cloud to answer, signed out', async () => {
-  process.env.ORCA_TEST_TEAM_SHARING = '1'
+  process.env.CERUDEN_TEST_TEAM_SHARING = '1'
   const dir = mkdtempSync(join(tmpdir(), 'team-sharing-rig-'))
   dirs.push(dir)
   const { registerSharedBotHostsHandlers } = await import('../../ipc/shared-bot-hosts')
@@ -250,7 +250,7 @@ it('offers sharing in a rig forced on with no Ceruden Cloud to answer, signed ou
     await hosts.refresh()
     expect(await handlers.get('sharedBotHosts:list')!({})).toMatchObject({ sharing: true })
   } finally {
-    delete process.env.ORCA_TEST_TEAM_SHARING
+    delete process.env.CERUDEN_TEST_TEAM_SHARING
     hosts.stop()
     await hosts.flushed()
   }
@@ -306,7 +306,7 @@ describe('the agents this computer shares', () => {
       kind: 'share_resolved',
       deliveryId: 'd1',
       expiresAt: 1_800_000_060_000,
-      conversation: { source: 'orca', externalId: 'share-carol' },
+      conversation: { source: 'ceruden', externalId: 'share-carol' },
       shareId: 'share-carol',
       botId: 'bot-1',
       email: 'carol@example.com',

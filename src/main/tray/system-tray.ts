@@ -61,7 +61,7 @@ let nativeThemeUpdatedListener: (() => void) | null = null
 // Per-worktree tooltips distinguish concurrent dev instances.
 function baseTooltip(): string {
   if (!devIndicator) {
-    return 'Orca'
+    return 'Ceruden'
   }
   return devIndicator.label ? `Ceruden DEV (${devIndicator.label})` : 'Ceruden DEV'
 }

@@ -131,7 +131,7 @@ export function installMainWindowCloseLifecycle(args: {
     if (nativeSettings && nativeSettings.getUI().trayMinimizeNoticeShown !== true) {
       try {
         new Notification({
-          title: 'Orca',
+          title: 'Ceruden',
           body: translateMain(
             'tray.minimizeNotice.body',
             'Ceruden is still running in the system tray'

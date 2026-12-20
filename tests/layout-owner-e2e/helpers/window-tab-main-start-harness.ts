@@ -1,5 +1,5 @@
 // IPC delay helper for main-owned window-tab start E2E specs.
-import type { ElectronApplication } from '@stablyai/playwright-test'
+import type { ElectronApplication } from '@playwright/test'
 
 export async function delayWindowTabTerminalCreate(
   app: ElectronApplication,

@@ -16,9 +16,9 @@ import {
   type BrowserScreencastLaneController
 } from './browser-screencast-lane'
 import {
-  attachOrcaPageSession,
-  detachOrcaPageSession,
-  releaseOrcaPageSession
+  attachCerudenPageSession,
+  detachCerudenPageSession,
+  releaseCerudenPageSession
 } from '../input/guest-frame-input-sessions'
 import { sendGuestCdpCommand } from '../debugger/guest-cdp-command'
 import {
@@ -122,7 +122,7 @@ export async function startBrowserScreencast(
       onStopped: () => {
         lanes.delete(lane)
         if (cdpSessionId !== undefined) {
-          releaseOrcaPageSession(webContents, cdpSessionId)
+          releaseCerudenPageSession(webContents, cdpSessionId)
         }
       }
     })
@@ -150,12 +150,12 @@ export async function startBrowserScreencast(
       }
       const cdpSessionId = rootLaneIsFree()
         ? undefined
-        : await attachOrcaPageSession(webContents, (method, params, sessionId) =>
+        : await attachCerudenPageSession(webContents, (method, params, sessionId) =>
             sendGuestCdpCommand(webContents, method, params, sessionId)
           )
       if (cdpSessionId !== undefined && (closed || stopping)) {
         // Stop already ended the lanes it knew of; this session would outlive the stream.
-        await detachOrcaPageSession(webContents, sendPageCommand, cdpSessionId)
+        await detachCerudenPageSession(webContents, sendPageCommand, cdpSessionId)
         throw new BrowserError('browser_error', 'Browser stream ended.')
       }
       const opened = createLane(cdpSessionId, budget, viewers)

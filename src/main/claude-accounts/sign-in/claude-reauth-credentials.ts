@@ -74,7 +74,7 @@ const readFileIfPresent = (filePath: string) =>
   })
 
 export async function writeSecretFileAtomically(filePath: string, contents: Buffer): Promise<void> {
-  const tmpPath = `${filePath}.orca-reauth-${randomUUID()}.tmp`
+  const tmpPath = `${filePath}.ceruden-reauth-${randomUUID()}.tmp`
   try {
     await writeFile(tmpPath, contents, { flag: 'wx', mode: 0o600 })
     if (process.platform !== 'win32') {
@@ -99,7 +99,7 @@ const restoreSecretFile = (filePath: string, previous: Buffer | null) =>
 export const writeGuestSecretFile = (distro: string, linuxPath: string, contents: string) =>
   runWslClaudeStagingScript(
     distro,
-    'umask 077 && tmp=$(mktemp -- "$1.orca-reauth.XXXXXX") && { cat > "$tmp" && chmod 600 -- "$tmp" && mv -f -- "$tmp" "$1" || { rm -f -- "$tmp"; exit 1; }; }',
+    'umask 077 && tmp=$(mktemp -- "$1.ceruden-reauth.XXXXXX") && { cat > "$tmp" && chmod 600 -- "$tmp" && mv -f -- "$tmp" "$1" || { rm -f -- "$tmp"; exit 1; }; }',
     [linuxPath],
     contents
   )

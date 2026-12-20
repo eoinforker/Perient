@@ -63,7 +63,7 @@ export function localizeMobileStructuredSlashCommands(
       continue
     }
     const hostOwned =
-      command.orcaOwned ||
+      command.cerudenOwned ||
       STRUCTURED_AGENT_SESSION_SLASH_COMMANDS.some(({ name }) => name === command.name) ||
       (isAgentSessionConversationCommand(command.name) &&
         conversationCommands?.includes(command.name) === true)

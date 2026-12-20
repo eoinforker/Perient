@@ -45,10 +45,10 @@ export const AGENT_SESSION_WRITE_NOTICE_COPY = {
   diskFull: 'The disk on the computer running this chat is full.',
   freeDiskSpace: 'Free up space on that disk, then try again.',
   savedInOtherFolder: 'This conversation was saved in another folder.',
-  savedByNewerOrca: 'Chats were saved by a newer Ceruden.',
-  updateOrcaToKeepUsing: 'Update Ceruden to keep using them.',
-  chatSavedByNewerOrca: 'This chat was saved by a newer Ceruden.',
-  updateOrcaToOpenChat: 'Update Ceruden to open it.',
+  savedByNewerCeruden: 'Chats were saved by a newer Ceruden.',
+  updateCerudenToKeepUsing: 'Update Ceruden to keep using them.',
+  chatSavedByNewerCeruden: 'This chat was saved by a newer Ceruden.',
+  updateCerudenToOpenChat: 'Update Ceruden to open it.',
   unsupported:
     'This needs a newer Ceruden on the computer running this chat. Update Ceruden there, then try again.',
   notAvailable: "This isn't available in this chat.",
@@ -131,6 +131,6 @@ export const AGENT_SESSION_HISTORY_UNREAD_CAUSES: ReadonlySet<AgentSessionWriteN
     'historyUnusable',
     'historyUnavailable',
     'historyUnreadable',
-    'savedByNewerOrca',
-    'chatSavedByNewerOrca'
+    'savedByNewerCeruden',
+    'chatSavedByNewerCeruden'
   ])

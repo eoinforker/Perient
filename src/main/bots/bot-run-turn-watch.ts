@@ -49,7 +49,7 @@ export type BotTurnEnd =
       refused?: true
       /** Run-owned background work outlasted the awake-time wait cap; settled with latest prose. */
       backgroundTimedOut?: true
-      /** Its turn was cut before recording an outcome, as when its agent exits with Orca. */
+      /** Its turn was cut before recording an outcome, as when its agent exits with Ceruden. */
       interrupted?: true
     }
   | { unavailable: BotRunUnavailable }

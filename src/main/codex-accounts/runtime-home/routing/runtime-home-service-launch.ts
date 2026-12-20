@@ -2,9 +2,9 @@ import { resolveHostCodexSessionSourceHome } from '../../../codex/history/rollou
 import { startSystemCodexSessionBridgeInBackground } from '../../../codex/history/bridges/codex-session-bridge'
 import { isCodexHistorySharedAcrossAccounts } from './codex-history-sharing'
 import {
-  getOrcaManagedCodexHomePath,
+  getCerudenManagedCodexHomePath,
   getSystemCodexHomePath,
-  resolveOrcaManagedCodexHomePath,
+  resolveCerudenManagedCodexHomePath,
   syncSystemCodexResourcesIntoManagedHome
 } from '../../../codex/configuration/homes/codex-home-paths'
 import { syncSystemConfigIntoManagedCodexHome } from '../../../codex/configuration/settings/codex-config-mirror'
@@ -73,7 +73,7 @@ export abstract class CodexRuntimeHomeLaunch extends CodexRuntimeHomeRouting {
     syncSystemCodexResourcesIntoManagedHome()
     if (options?.deferConfigSync) {
       options.deferConfigSync({
-        runtimeHomePath: getOrcaManagedCodexHomePath(),
+        runtimeHomePath: getCerudenManagedCodexHomePath(),
         systemHomePath: getSystemCodexHomePath()
       })
     } else {
@@ -107,12 +107,12 @@ export abstract class CodexRuntimeHomeLaunch extends CodexRuntimeHomeRouting {
       // Predict launch's route after deselection while leaving the selection untouched.
       return !hasCustomCodexHomeOverrideForLaunch(launchEnv)
         ? null
-        : resolveOrcaManagedCodexHomePath()
+        : resolveCerudenManagedCodexHomePath()
     }
     // Avoid getRuntimeHomePath(), which creates the mirror directory.
     return this.isHostSystemDefaultRealHomeSelected(launchEnv)
       ? null
-      : resolveOrcaManagedCodexHomePath()
+      : resolveCerudenManagedCodexHomePath()
   }
 
   async prepareForCodexLaunchAsync(

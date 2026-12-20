@@ -944,8 +944,8 @@
       "failure": {
         "installerStartFailed": "Could not start the update installer. Ceruden remains open.",
         "restartToInstallFailedMac": "Could not restart to install the update. Quit and reopen Ceruden, then try again.",
-        "runningInstancesCheckFailed": "Could not check for other running Ceruden instances. Ceruden remains open. Try again. If the check keeps failing, close the other Ceruden instances and background orca serve servers, then quit Ceruden to let the update install on exit. Reopen Ceruden afterwards.",
-        "serveNotSupervised": "This orca serve process was not started by an update-capable supervisor. Keep it running and update Ceruden through its service manager.",
+        "runningInstancesCheckFailed": "Could not check for other running Ceruden instances. Ceruden remains open. Try again. If the check keeps failing, close the other Ceruden instances and background ceru serve servers, then quit Ceruden to let the update install on exit. Reopen Ceruden afterwards.",
+        "serveNotSupervised": "This ceru serve process was not started by an update-capable supervisor. Keep it running and update Ceruden through its service manager.",
         "serveRestartPrepareFailed": "Could not prepare the supervised server restart. Ceruden remains running.",
         "serveUpdateIncomplete": "The server update did not complete: {{reason}}"
       },
@@ -987,8 +987,8 @@
     "googleSignInSaveFailed": "Ceruden couldn’t save the Google account on this computer. Try again.",
     "mcpServerRemoved": "Ceruden removed this server. Your next message restarts the chat without it.",
     "noMergeInProgress": "There is no merge in progress.",
-    "orcaAccountOrgNotApproved": "This device is managed by your organization. Sign in with an account belonging to an approved organization.",
-    "orcaAccountOrgPolicyInvalid": "This device has an invalid organization policy ({{error}}). Contact your IT administrator.",
+    "cerudenAccountOrgNotApproved": "This device is managed by your organization. Sign in with an account belonging to an approved organization.",
+    "cerudenAccountOrgPolicyInvalid": "This device has an invalid organization policy ({{error}}). Contact your IT administrator.",
     "piDialogTooLarge": "Pi requested a dialog that was too large or exceeded the open dialog limit, so Ceruden cancelled it.",
     "transcriptUnavailable": "Transcript unavailable"
   },

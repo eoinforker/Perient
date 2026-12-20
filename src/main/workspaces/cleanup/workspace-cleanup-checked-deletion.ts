@@ -1,6 +1,6 @@
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { CerudenRuntimeService } from '../../runtime/ceruden-runtime'
 import type { RuntimeStore } from '../../runtime/construction/runtime-store-contract'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../ceruden-profiles/profile-storage-paths'
 import {
   deleteLostContact,
   observeTerminals,
@@ -102,7 +102,7 @@ function assertCleanupRunning(signal: AbortSignal | undefined): void {
 }
 
 export async function deleteCheckedWorkspace(args: {
-  runtime: OrcaRuntimeService
+  runtime: CerudenRuntimeService
   store: RuntimeStore
   workspace: WorkspaceCleanupWorkspace
   recheck: Extract<WorkspaceCleanupEvaluation, { action: 'delete' | 'archive' }>

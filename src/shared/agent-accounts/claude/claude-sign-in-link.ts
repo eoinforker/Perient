@@ -6,7 +6,7 @@ export const CLAUDE_ACCOUNT_NEEDS_SIGN_IN_MESSAGE =
 export const CLAUDE_CLI_NOT_FOUND_MESSAGE =
   'Claude Code CLI not found. Install Claude Code and make sure `claude` is on your PATH (restart Ceruden if you just installed it), then try again.'
 
-/** Whether Orca can catch the sign-in link: Claude's own host runs a POSIX shell for BROWSER. */
+/** Whether Ceruden can catch the sign-in link: Claude's own host runs a POSIX shell for BROWSER. */
 export function canCopyClaudeSignInLink(
   hostIsWindows: boolean,
   runtime: 'host' | 'wsl' | undefined

@@ -44,15 +44,15 @@ export function AppRailAccountMenuContent({
 }: AppRailAccountMenuContentProps): React.JSX.Element {
   const t = useTranslate()
   const canSignIn = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.configured === true
+    'cerudenProfileAuthStatus',
+    (cerudenProfileAuthStatus) => cerudenProfileAuthStatus?.configured === true
   )
   const reconnect = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.state === 'reconnect-required'
+    'cerudenProfileAuthStatus',
+    (cerudenProfileAuthStatus) => cerudenProfileAuthStatus?.state === 'reconnect-required'
   )
-  const signingIn = useAppStoreKey('orcaProfileSignInProgress', (orcaProfileSignInProgress) =>
-    Boolean(orcaProfileSignInProgress)
+  const signingIn = useAppStoreKey('cerudenProfileSignInProgress', (cerudenProfileSignInProgress) =>
+    Boolean(cerudenProfileSignInProgress)
   )
   const settingsShortcut = useOptionalShortcutLabel('app.settings')
   const refocusTrigger = useAppRailTriggerFocus(triggerRef)
@@ -98,7 +98,7 @@ export function AppRailAccountMenuContent({
       ) : canSignIn ? (
         <DropdownMenuItem
           disabled={signingIn}
-          onSelect={() => void useAppStore.getState().connectCurrentOrcaProfile()}
+          onSelect={() => void useAppStore.getState().connectCurrentCerudenProfile()}
         >
           {signingIn ? (
             <Loader2 className="size-3.5 animate-spin" />
@@ -106,9 +106,9 @@ export function AppRailAccountMenuContent({
             <LogIn className="size-3.5" />
           )}
           {signingIn
-            ? t('auto.components.OrcaSignInProgress.signingIn', 'Signing in…')
+            ? t('auto.components.CerudenSignInProgress.signingIn', 'Signing in…')
             : reconnect
-              ? t('auto.components.settings.orcaAccount.signInAgain', 'Sign in again')
+              ? t('auto.components.settings.cerudenAccount.signInAgain', 'Sign in again')
               : t('appRail.signIn', 'Sign in')}
         </DropdownMenuItem>
       ) : null}
@@ -129,7 +129,7 @@ export function AppRailAccountMenuContent({
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={onRequestSignOut}>
             <LogOut className="size-3.5" />
-            {t('auto.components.settings.orcaAccount.signOut', 'Sign out')}
+            {t('auto.components.settings.cerudenAccount.signOut', 'Sign out')}
           </DropdownMenuItem>
         </>
       ) : null}

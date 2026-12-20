@@ -12,27 +12,27 @@ import {
   groupSettingsCheckoutsByHost
 } from './settings-checkout-list'
 
-const upstream = { owner: 'example', repo: 'orca' }
+const upstream = { owner: 'example', repo: 'ceruden' }
 const local: Repo = {
-  id: 'orca',
-  path: '/code/orca',
-  displayName: 'orca',
+  id: 'ceruden',
+  path: '/code/ceruden',
+  displayName: 'ceruden',
   badgeColor: '',
   addedAt: 0,
   upstream
 }
-const clone = { ...local, id: 'orca-2', path: 'C:/Code/orca-2' }
-const ssh = { ...local, id: 'remote', path: '/home/dev/orca', connectionId: 'devbox' }
+const clone = { ...local, id: 'ceruden-2', path: 'C:/Code/ceruden-2' }
+const ssh = { ...local, id: 'remote', path: '/home/dev/ceruden', connectionId: 'devbox' }
 const server: Repo = {
   ...local,
   id: 'server',
-  path: '/srv/orca',
+  path: '/srv/ceruden',
   executionHostId: 'runtime:server'
 }
 const other = {
   ...local,
   id: 'other',
-  path: '/other/orca',
+  path: '/other/ceruden',
   upstream: { ...upstream, repo: 'other' }
 }
 const folder = {
@@ -50,25 +50,25 @@ describe('Settings project grouping', () => {
     const [notes, project, unrelated] = buildSettingsProjectList(repos, {
       projects: projection.projects,
       projectHostSetups: projection.setups.map((setup) =>
-        setup.repoId === clone.id ? { ...setup, id: 'catalog-orca-2' } : setup
+        setup.repoId === clone.id ? { ...setup, id: 'catalog-ceruden-2' } : setup
       )
     })
-    expect(project.selectionKey).toBe('github:example/orca')
+    expect(project.selectionKey).toBe('github:example/ceruden')
     expect(
       groupSettingsCheckoutsByHost(project.setups).map((group) =>
         group.map((setup) => setup.repoId)
       )
-    ).toEqual([['orca', 'orca-2'], ['remote'], ['server']])
-    expect(project.project.displayName).toBe('orca')
+    ).toEqual([['ceruden', 'ceruden-2'], ['remote'], ['server']])
+    expect(project.project.displayName).toBe('ceruden')
     expect(notes.setups.map((setup) => setup.repoId)).toEqual(['notes'])
     expect(unrelated.setups.map((setup) => setup.repoId)).toEqual(['other'])
-    const previousKey = 'github:example/orca::setup:orca-2'
+    const previousKey = 'github:example/ceruden::setup:ceruden-2'
     const selected = getSettingsEntryHostSelection(
       project,
       { [previousKey]: 'local' },
-      { [previousKey]: 'orca-2' }
+      { [previousKey]: 'ceruden-2' }
     )
-    expect(selected).toEqual({ hostId: 'local', setupId: 'catalog-orca-2' })
+    expect(selected).toEqual({ hostId: 'local', setupId: 'catalog-ceruden-2' })
     expect(getSettingsProjectHostRepo(project, repos, selected.hostId, selected.setupId)).toBe(
       clone
     )
@@ -81,15 +81,15 @@ describe('Settings project grouping', () => {
         getSettingsProjectNameSuffixes(
           setups.map((setup) => ({
             id: setup.repoId,
-            title: 'orca',
+            title: 'ceruden',
             setup,
             host: setup.hostId === 'local' ? 'Local Linux' : 'devbox'
           }))
         )
       )
     ).toEqual({
-      orca: '/code/orca',
-      'orca-2': 'orca-2',
+      ceruden: '/code/ceruden',
+      'ceruden-2': 'ceruden-2',
       remote: 'devbox',
       notes: 'notes'
     })

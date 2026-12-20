@@ -68,7 +68,7 @@ export const getAdvancedSearchEntry = createLocalizedCatalog(
         title: translate('settings.uninstall.title', 'Uninstall Ceruden'),
         description: translate(
           'settings.uninstall.searchDescription',
-          'Remove agent hooks, the orca command, the orca serve server and hooks on SSH hosts.'
+          'Remove agent hooks, the ceru command, the ceru serve server and hooks on SSH hosts.'
         ),
         keywords: [
           ...translateSearchKeyword('settings.uninstall.keywords.uninstall', 'uninstall'),

@@ -22,7 +22,7 @@ const ALL = {
 }
 
 describe('assertCloudTakesTriggers: github.ci_finished', () => {
-  const subject = 'stablyai/orca#482'
+  const subject = 'eoinforker/ceruden#482'
   const ciFinished: AutomationEventTrigger = {
     id: 'r1',
     source: 'github',
@@ -140,7 +140,7 @@ describe('a person every linked Slack workspace lists', () => {
     event: 'mentioned',
     from: ['@Sam']
   }
-  // Orca Cloud's merged lists, workspace by workspace: an Enterprise Grid user keeps one id in each.
+  // Ceruden Cloud's merged lists, workspace by workspace: an Enterprise Grid user keeps one id in each.
   const listing =
     (...people: { id: string; name: string }[]): TriggerPeopleSearch =>
     async () =>

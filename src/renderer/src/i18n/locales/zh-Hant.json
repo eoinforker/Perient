@@ -181,7 +181,7 @@
       "statusDetails": {
         "runningListUnavailable": "Windows 未回報此發行版是否正在執行。",
         "guestUnanswered": "發行版正在執行，但未回應 Ceruden 的檢查。",
-        "orcadUnanswered": "發行版中的 Ceruden 伺服器未回應。",
+        "cerudendUnanswered": "發行版中的 Ceruden 伺服器未回應。",
         "restartGaveUp_other": "嘗試 {{count}} 次後仍無法重新啟動 {{distro}} 中的 Ceruden 伺服器",
         "serviceUnconfirmed": "WSL 服務未確認此發行版是否正在執行。",
         "peerCheckFailed": "Ceruden 無法向 WSL 主機詢問此電腦上的另一個 Ceruden 是否仍在使用該主機：{{detail}}",
@@ -1203,11 +1203,11 @@
         "restartingAdministrator": "正在重新啟動…",
         "administratorSearchDescription": "檢視 Ceruden 的 Windows 權限，或經系統管理員核准後重新啟動。",
         "10aafff216": "開啟管理工作階段",
-        "confirmOrcaAdministratorRestart": "以系統管理員身分重新啟動 Ceruden？",
+        "confirmCerudenAdministratorRestart": "以系統管理員身分重新啟動 Ceruden？",
         "administratorRestartSummary": "本機終端機與代理程式將會關閉。Windows 會要求你核准。",
-        "orcaCouldNotRestart": "Ceruden 無法重新啟動。",
+        "cerudenCouldNotRestart": "Ceruden 無法重新啟動。",
         "manualAdministratorSteps": "手動步驟",
-        "restartOrca": "重新啟動"
+        "restartCeruden": "重新啟動"
       },
       "limit": {
         "label": "執行中終端機數量上限",
@@ -1431,11 +1431,11 @@
       "userAgent": {
         "title": "瀏覽器識別設定",
         "descriptionPageKinds": "設定在此呈現之頁面的使用者代理程式，包括 SSH 頁面與設為「此裝置」的遠端頁面。重新啟動後生效。",
-        "serverPagesNote": "「伺服器（串流）」頁面使用該伺服器的設定；請在伺服器上執行 orca browser identity set 變更。",
+        "serverPagesNote": "「伺服器（串流）」頁面使用該伺服器的設定；請在伺服器上執行 ceru browser identity set 變更。",
         "remoteUnsupported": "使用 Ceruden CLI 管理遠端主機上的瀏覽器識別設定。",
         "loading": "載入中…",
         "resetRequired": "變更瀏覽器識別設定前，必須先手動重設識別資料。",
-        "resetRequiredCommand": "透過命令列重設：orca browser identity set --mode <mode> --reset",
+        "resetRequiredCommand": "透過命令列重設：ceru browser identity set --mode <mode> --reset",
         "optionClean": "精簡",
         "optionCleanTooltip": "移除 Ceruden 與 Electron 標記，以符合匯入的 Chrome 工作階段。",
         "optionNative": "原生",
@@ -2364,7 +2364,7 @@
     "groupHooks": {
       "example": "範例：在每個存放庫中建立工作樹（僅限這台電腦）",
       "useExample": "使用此範例",
-      "description": "建立工作區時在共用資料夾中執行。本機指令碼保留在這裡。`orca.yaml` 與團隊共用。",
+      "description": "建立工作區時在共用資料夾中執行。本機指令碼保留在這裡。`ceruden.yaml` 與團隊共用。",
       "invalidSetup": "檔案存在，但 Ceruden 找不到有效的設定指令碼。",
       "supportedKeys": "只定義支援的鍵：`scripts` 和 `setup`。",
       "supportedArchiveKeys": "只定義支援的鍵：`scripts`、`setup` 和 `archive`。",
@@ -2373,7 +2373,7 @@
     "uninstall": {
       "groupTitle": "解除安裝",
       "title": "解除安裝 Ceruden",
-      "searchDescription": "移除代理程式鉤子、orca 指令、orca serve 伺服器，以及 SSH 主機上的鉤子。",
+      "searchDescription": "移除代理程式鉤子、ceruden 指令、ceru serve 伺服器，以及 SSH 主機上的鉤子。",
       "keywords": {
         "uninstall": "解除安裝",
         "remove": "移除",
@@ -2404,7 +2404,7 @@
       "rows": {
         "hooksIn": "{{targets}} 中的鉤子",
         "cliCommand": "PATH 中的 <cmd>{{name}}</cmd> CLI",
-        "service": "<cmd>orca serve</cmd> 伺服器",
+        "service": "<cmd>ceruden serve</cmd> 伺服器",
         "hookScripts": "鉤子指令碼",
         "terminalDaemon": "終端機背景行程"
       },
@@ -2428,7 +2428,7 @@
       "summary": {
         "hooksIn": "{{targets}} 中的鉤子",
         "cliCommand": "<cmd>{{name}}</cmd> CLI",
-        "service": "<cmd>orca serve</cmd> 伺服器",
+        "service": "<cmd>ceruden serve</cmd> 伺服器",
         "terminalDaemon": "終端機背景行程",
         "hookScripts": "鉤子指令碼",
         "nothing": "應用程式以外沒有需要移除的項目。",
@@ -2464,7 +2464,7 @@
     },
     "notifications": {
       "perfNotices": {
-        "orcaChatHistory": {
+        "cerudenChatHistory": {
           "description": "聊天記錄佔用過多空間時，建議隨工作區一併刪除聊天。",
           "label": "聊天記錄佔用較多空間"
         },
@@ -2846,10 +2846,10 @@
           "indentation": "縮排",
           "long_lines": "長行",
           "about": "關於",
-          "orcaUpdates": "Ceruden 更新",
+          "cerudenUpdates": "Ceruden 更新",
           "aboutTitle": "關於",
           "nest": "巢狀",
-          "nonOrca": "非 Ceruden",
+          "nonCeruden": "非 Ceruden",
           "force_push": "強制推送"
         }
       },
@@ -3075,18 +3075,18 @@
         "rateLimitedTitle": "要求次數過多",
         "expiredTitle": "工作階段已過期",
         "previewTitle": "無法檢查你的帳戶",
-        "previewDetail": "請再試一次，或寄信至 <mail>help@stably.ai</mail>。",
+        "previewDetail": "請再試一次，或寄信至 <mail>help@ceruden.com</mail>。",
         "rateLimitedDetail": "請稍候一分鐘再試一次。",
         "expiredDetail": "請重新登入以檢查你的帳戶。",
         "startRateLimitedDetail": "未進行任何變更。請稍候一分鐘再試一次。",
         "alreadyFrozenTitle": "帳戶已鎖定",
-        "alreadyFrozenDetail": "如需協助，請寄信至 <mail>help@stably.ai</mail>。",
+        "alreadyFrozenDetail": "如需協助，請寄信至 <mail>help@ceruden.com</mail>。",
         "afterFreezeTitle": "刪除已開始，但發生問題",
-        "afterFreezeDetail": "我們已收到通知。如需協助，請聯絡 <mail>help@stably.ai</mail>。",
-        "afterFreezeToast": "我們已收到通知。如需協助，請聯絡 help@stably.ai。",
-        "unknownOutcomeDetail": "請先再次檢查再重試。如有疑問請聯絡 <mail>help@stably.ai</mail>。",
+        "afterFreezeDetail": "我們已收到通知。如需協助，請聯絡 <mail>help@ceruden.com</mail>。",
+        "afterFreezeToast": "我們已收到通知。如需協助，請聯絡 help@ceruden.com。",
+        "unknownOutcomeDetail": "請先再次檢查再重試。如有疑問請聯絡 <mail>help@ceruden.com</mail>。",
         "startTitle": "無法開始刪除",
-        "startDetail": "未進行任何變更。請再試一次，或寄信至 <mail>help@stably.ai</mail>。",
+        "startDetail": "未進行任何變更。請再試一次，或寄信至 <mail>help@ceruden.com</mail>。",
         "unknownOutcomeTitle": "無法確認是否已刪除"
       },
       "toast": {
@@ -3110,7 +3110,7 @@
       "readyAnnouncement": "帳戶檢查完成。請輸入你的電子郵件地址以確認。",
       "blocker": {
         "manualSupportDetail": "我們會透過電子郵件協助你刪除帳戶。",
-        "emailSupport": "寄信至 help@stably.ai",
+        "emailSupport": "寄信至 help@ceruden.com",
         "ownerTitle": "你是 {{name}} 的擁有者",
         "ownerTitleGeneric": "你是某個團隊的擁有者",
         "memberTitle": "你是 {{name}} 的成員",
@@ -3257,7 +3257,7 @@
         "notSet": "未設定",
         "savedOnThisDevice": "儲存在此裝置",
         "hostEnvPrefix": "主機環境變數",
-        "yamlSourceBadge": "orca.yaml",
+        "yamlSourceBadge": "ceruden.yaml",
         "statusReady": "已就緒",
         "statusFailed": "失敗",
         "setValue": "設定值",
@@ -3268,7 +3268,7 @@
         "removePartialHosts": "已移除 {{name}}，但無法清除以下主機上已儲存的值：{{hosts}}",
         "saveFailed": "無法儲存機密 {{name}}。請再試一次。",
         "providerDisconnected": "已中斷連線",
-        "declaredInYaml": "宣告於 orca.yaml",
+        "declaredInYaml": "宣告於 ceruden.yaml",
         "secretsTitle": "機密",
         "descriptionShort": "在終端機或代理程式啟動時於各主機解析。",
         "readySummary": "{{ready}} / {{total}} 已就緒",
@@ -3300,7 +3300,7 @@
         "membersDesc": "此專案包含的 Git 存放庫與非 Git 資料夾",
         "secretsDesc": "已宣告的機密名稱與主機本機保險庫繫結",
         "mcpDesc": "繼承全域 MCP 伺服器；切換此專案的覆寫設定",
-        "hooksDesc": "設定與封存指令碼、orca.yaml 與工作區清理",
+        "hooksDesc": "設定與封存指令碼、ceruden.yaml 與工作區清理",
         "workspaceHostsGroup": "工作區與主機",
         "workspaceHostsGroupDesc": "各主機專屬的檢出、工作樹預設值與本機偏好設定。",
         "worktreesDesc": "共用路徑、稀疏檢出預設與格式化工具",
@@ -3414,7 +3414,7 @@
   "menu": {
     "checkForUpdates": "檢查更新...",
     "settings": "設定",
-    "exploreOrca": "探索 Ceruden",
+    "exploreCeruden": "探索 Ceruden",
     "gettingStarted": "Ceruden 入門",
     "reportCrash": "傳送當機報告...",
     "file": "檔案",
@@ -3463,7 +3463,7 @@
     "windowTitleFormat": "{{title}} — Ceruden"
   },
   "tray": {
-    "openOrca": "開啟 Ceruden",
+    "openCeruden": "開啟 Ceruden",
     "quit": "結束",
     "minimizeNotice": {
       "body": "Ceruden 仍在系統匣中執行"
@@ -3587,7 +3587,7 @@
         "b411ec0069": "連線",
         "2cf9e5a294": "清除已儲存的伺服器",
         "4a4c017be1": "端點：",
-        "27393856e4": "orca://pair?code=...",
+        "27393856e4": "ceruden://pair?code=...",
         "7a566540de": "配對 URL 或配對碼",
         "cb4d287238": "伺服器名稱",
         "3affe7de3a": "貼上來自該瀏覽器可以存取的 Ceruden 伺服器的配對 URL。",
@@ -3633,7 +3633,7 @@
         "sessionNoEd25519": "此配對僅在此分頁開啟期間有效，因為此瀏覽器無法建立安全的登入金鑰（Ed25519）。請使用最新版瀏覽器以獲得此瀏覽器能記住的配對。"
       },
       "runtimeAuth": {
-        "insecureOrigin": "Ceruden 拒絕從此頁面配對：它是另一臺機器上的純 http 頁面，因此網路路徑上的任何人都可以替換它並取走配對碼。請透過 https、本機的 localhost 或 SSH 隧道開啟網頁用戶端。如仍要允許，伺服器操作員可以使用 ORCA_ALLOW_INSECURE_WEB_PAIRING=1 重新啟動 Ceruden。",
+        "insecureOrigin": "Ceruden 拒絕從此頁面配對：它是另一臺機器上的純 http 頁面，因此網路路徑上的任何人都可以替換它並取走配對碼。請透過 https、本機的 localhost 或 SSH 隧道開啟網頁用戶端。如仍要允許，伺服器操作員可以使用 CERUDEN_ALLOW_INSECURE_WEB_PAIRING=1 重新啟動 Ceruden。",
         "deviceDowngraded": "此 Ceruden 伺服器不再支援此瀏覽器的登入金鑰（可能已被降級）。請更新伺服器，或重新配對此瀏覽器。",
         "unauthorized": "未授權。請重新配對此網頁用戶端。",
         "unauthorizedLinkUsedOrExpired": "未授權。此配對連結可能已過期或已被使用。請在 Ceruden 中建立新的配對連結並開啟。"
@@ -3824,7 +3824,7 @@
         "jira": {
           "856083302c": "Jira 連線已被新的請求取代。"
         },
-        "orca": {
+        "ceruden": {
           "profiles": {
             "612f7f6861": "建立設定檔失敗",
             "319d7cf39b": "已建立雲端設定檔",
@@ -3965,7 +3965,7 @@
         "lan": "私有 LAN 位址",
         "public": "公用位址",
         "custom": "自訂主機名稱",
-        "extraTextOrQuotes": "請移除 orca://pair?... 連結前後的引號或多餘文字。",
+        "extraTextOrQuotes": "請移除 ceruden://pair?... 連結前後的引號或多餘文字。",
         "whitespaceInCode": "此配對碼包含空格或換行。請將其複製為單一連續字串。",
         "incompleteCode": "此配對碼似乎不完整或遭到截斷。請複製完整連結後再試一次。",
         "expiredLink": "此存取連結已過期。請在另一台主機上產生新連結。",
@@ -4458,7 +4458,7 @@
         "parentViewFailed": "Claude 無法開啟上層對話。請在 Claude 窗格中再試一次。",
         "childViewFailed": "Claude 無法開啟此代理程式。請在 Claude 窗格中再試一次。",
         "parentNavigationSetup": "Claude 無法開啟上層對話。請在「設定 → 代理程式」中啟用子代理程式導覽，然後在此窗格中重新啟動 Claude。",
-        "subagentNavigationSetup": "請在「設定 → 代理程式」中啟用 Claude CLI 子代理程式快速鍵，再於 Ceruden 中啟動 Claude 2.1.300+。請確認 keybindings.json 仍將 Ctrl+Alt+G、H 或 V 繫結至 command:orca-agent-view。",
+        "subagentNavigationSetup": "請在「設定 → 代理程式」中啟用 Claude CLI 子代理程式快速鍵，再於 Ceruden 中啟動 Claude 2.1.300+。請確認 keybindings.json 仍將 Ctrl+Alt+G、H 或 V 繫結至 command:ceruden-agent-view。",
         "permissionPrompt": "切換代理程式前，請先回應 Claude 的權限提示。",
         "subagentNavigationPolicyBlocked": "你所屬組織的 Claude 原則封鎖了外掛程式，因此 Ceruden 無法從側邊欄開啟子代理程式。"
       },
@@ -4486,8 +4486,8 @@
           "differentLauncher": "{{path}} 指向其他啟動器。",
           "launcherMissing": "此 Ceruden 版本缺少隨附的 CLI 啟動器。",
           "noWslDistro": "沒有可用的 WSL 發行版。",
-          "notOrcaLauncherScript": "{{path}} 已存在，但不是 Ceruden 啟動器指令碼。",
-          "notOrcaSymlink": "{{path}} 已存在，但不是 Ceruden 符號連結。",
+          "notCerudenLauncherScript": "{{path}} 已存在，但不是 Ceruden 啟動器指令碼。",
+          "notCerudenSymlink": "{{path}} 已存在，但不是 Ceruden 符號連結。",
           "olderLauncher": "{{path}} 包含舊版 Ceruden 啟動器。",
           "platformUnsupported": "此平台尚未實作 CLI 註冊。",
           "readlinkPermissionDenied": "Ceruden 沒有權限檢查 {{path}}。請檢查該路徑及其父目錄的權限，然後再試一次。",
@@ -5219,7 +5219,7 @@
       },
       "Landing": {
         "f9eaa9e12d": "新增專案",
-        "6ca6ff404e": "ORCA",
+        "6ca6ff404e": "CERUDEN",
         "520304a067": "Ceruden 標誌",
         "c1cf168479": "隱藏",
         "00cee697c1": "在終端機中執行「gh auth login」以連結你的 GitHub 帳戶。",
@@ -5358,12 +5358,12 @@
         "dccd26d4e4": "選擇專案",
         "d6b0a96f32": "新增專案",
         "969a8bff66": "專案",
-        "23bb365554": "orca.yaml",
+        "23bb365554": "ceruden.yaml",
         "a239038146": "SSH 連線錯誤",
         "9a70e4859e": "選擇是否在建立此工作區前執行設定。",
         "803b7fe72f": "正在檢查設定…",
         "92e34f0311": "本機設定",
-        "326a578923": "orca.yaml + 本機",
+        "326a578923": "ceruden.yaml + 本機",
         "ac3748dcda": "建立來源",
         "f660aa1454": "連線中",
         "runOn": "執行於",
@@ -5396,8 +5396,8 @@
         "addHost": "新增主機",
         "addSshHost": "新增 SSH 主機",
         "addSshHostHint": "透過 SSH 連線",
-        "addRemoteOrcaServer": "新增遠端 Ceruden 伺服器",
-        "addRemoteOrcaServerHint": "另一台電腦上的 Ceruden",
+        "addRemoteCerudenServer": "新增遠端 Ceruden 伺服器",
+        "addRemoteCerudenServerHint": "另一台電腦上的 Ceruden",
         "hostConnectionFailed": "連線失敗",
         "connect": "連線",
         "reconnect": "重新連線",
@@ -6811,7 +6811,7 @@
             "switchTerminal": "切換終端機",
             "openTaskTerminal": "開啟任務終端機",
             "systemBrowser": "系統瀏覽器",
-            "orcaBrowser": "Ceruden 瀏覽器",
+            "cerudenBrowser": "Ceruden 瀏覽器",
             "terminalLinkSettings": "終端機連結設定",
             "copyLink": "複製連結",
             "copyFilePath": "複製檔案路徑",
@@ -7043,16 +7043,16 @@
             "handleMacActions": "點選以檢視動作，或按住 ⌘ 並點選以切換終端機",
             "handleOther": "按住 Ctrl 並點選以切換終端機",
             "handleOtherActions": "點選以檢視動作，或按住 Ctrl 並點選以切換終端機",
-            "orcaFileMac": "按住 ⌘ 並點選以在 Ceruden 中開啟",
-            "orcaFileMacActions": "點選以檢視動作，或按住 ⌘ 並點選以在 Ceruden 中開啟",
-            "orcaFileOther": "按住 Ctrl 並點選以在 Ceruden 中開啟",
-            "orcaFileOtherActions": "點選以檢視動作，或按住 Ctrl 並點選以在 Ceruden 中開啟",
-            "urlInvertOrcaMac": "按住 ⌘ 並點選以開啟，或按住 ⇧⌘ 並點選以在 Ceruden 中開啟",
-            "urlInvertOrcaMacActions": "點選以檢視動作，按住 ⌘ 並點選以開啟，或按住 ⇧⌘ 並點選以在 Ceruden 中開啟",
-            "urlInvertOrcaOther": "按住 Ctrl 並點選以開啟，或按住 Shift+Ctrl 並點選以在 Ceruden 中開啟",
-            "urlInvertOrcaOtherActions": "點選以檢視動作，按住 Ctrl 並點選以開啟，或按住 Shift+Ctrl 並點選以在 Ceruden 中開啟",
-            "urlOrcaOnlyMac": "按住 ⇧⌘ 並點選以在 Ceruden 中開啟",
-            "urlOrcaOnlyOther": "按住 Shift+Ctrl 並點選以在 Ceruden 中開啟",
+            "cerudenFileMac": "按住 ⌘ 並點選以在 Ceruden 中開啟",
+            "cerudenFileMacActions": "點選以檢視動作，或按住 ⌘ 並點選以在 Ceruden 中開啟",
+            "cerudenFileOther": "按住 Ctrl 並點選以在 Ceruden 中開啟",
+            "cerudenFileOtherActions": "點選以檢視動作，或按住 Ctrl 並點選以在 Ceruden 中開啟",
+            "urlInvertCerudenMac": "按住 ⌘ 並點選以開啟，或按住 ⇧⌘ 並點選以在 Ceruden 中開啟",
+            "urlInvertCerudenMacActions": "點選以檢視動作，按住 ⌘ 並點選以開啟，或按住 ⇧⌘ 並點選以在 Ceruden 中開啟",
+            "urlInvertCerudenOther": "按住 Ctrl 並點選以開啟，或按住 Shift+Ctrl 並點選以在 Ceruden 中開啟",
+            "urlInvertCerudenOtherActions": "點選以檢視動作，按住 Ctrl 並點選以開啟，或按住 Shift+Ctrl 並點選以在 Ceruden 中開啟",
+            "urlCerudenOnlyMac": "按住 ⇧⌘ 並點選以在 Ceruden 中開啟",
+            "urlCerudenOnlyOther": "按住 Shift+Ctrl 並點選以在 Ceruden 中開啟",
             "urlSystemMac": "按住 ⌘ 並點選以開啟，或按住 ⇧⌘ 並點選以在系統瀏覽器中開啟",
             "urlSystemMacActions": "點選以檢視動作，按住 ⌘ 並點選以開啟，或按住 ⇧⌘ 並點選以在系統瀏覽器中開啟",
             "urlSystemOnlyMac": "按住 ⇧⌘ 並點選以在系統瀏覽器中開啟",
@@ -8204,7 +8204,7 @@
         "share": {
           "card": {
             "utils": {
-              "19f4b4dc75": "github.com/stablyai/orca",
+              "19f4b4dc75": "github.com/eoinforker/ceruden",
               "d864fc5f98": "輸出",
               "5d66fdd7c2": "輸入",
               "7080aeaebb": "推理",
@@ -8403,7 +8403,7 @@
           "upToDate_one": "{{count}} 個技能已是最新。"
         },
         "SkillUpdateRow": {
-          "replaceWithOrca": "以 Ceruden 的副本取代（保留備份）"
+          "replaceWithCeruden": "以 Ceruden 的副本取代（保留備份）"
         },
         "SkillFreshnessStatusPill": {
           "updateAvailable": "有可用更新",
@@ -8467,7 +8467,7 @@
           "66270286ac": "· 你可以安全地重試。",
           "157de228b4": "檢驗技能",
           "69236de8d6": "檢查中…",
-          "66cff7a804": "https://app.orca.dev/skills/share/…",
+          "66cff7a804": "https://app.ceruden.com/skills/share/…",
           "93eb0fe8c7": "Ceruden 技能連結",
           "releaseNotes": "發行說明：",
           "targetHeader": "安裝目標",
@@ -8783,7 +8783,7 @@
           "installAvailable": "可安裝",
           "otherBuild": "由其他版本的 Ceruden 安裝",
           "otherBuildKept": "已保留：由其他版本的 Ceruden 寫入",
-          "differsFromOrca": "此副本與 Ceruden 的副本不同",
+          "differsFromCeruden": "此副本與 Ceruden 的副本不同",
           "replaceMovesFolder": "取代會將整個資料夾（包括所有額外檔案）移至 {{folder}}。",
           "replaceMovesFolderOnHost": "取代會將整個資料夾（包括所有額外檔案）移至 {{host}} 上的 {{folder}}。",
           "replaceMovesLink": "取代會將此連結移至 {{folder}}。",
@@ -9018,7 +9018,7 @@
           "alsoDeletesChildren_other": "同時刪除 {{count}} 個子工作區。",
           "keepsChildren_one": "保留 {{count}} 個子工作區。",
           "keepsChildren_other": "保留 {{count}} 個子工作區。",
-          "removeSingleFolderFromOrca": "將其從 Ceruden 中移除。磁碟上的資料夾會保留。",
+          "removeSingleFolderFromCeruden": "將其從 Ceruden 中移除。磁碟上的資料夾會保留。",
           "deleteSingleWorktreeAndBranch": "從磁碟刪除此工作區。已合併的分支也會一併刪除。",
           "removeWithChildrenFolder_one": "從 Ceruden 中移除此工作區和 {{count}} 個子工作區，保留磁碟資料夾。",
           "removeWithChildrenMixed_one": "從 Ceruden 中移除此工作區和 {{count}} 個子工作區。Git 工作樹與已合併的分支將從磁碟刪除；資料夾工作區保留在磁碟上。",
@@ -9067,7 +9067,7 @@
           "8851b77327": "已在本機檢查此路徑。",
           "sshConnectionUnavailable": "找不到 SSH 連線「{{connection}}」或尚未連線"
         },
-        "OrcaYamlTrustDialog": {
+        "CerudenYamlTrustDialog": {
           "f3e2b868fb": "執行鉤子",
           "43b7bec4cd": "不執行",
           "setupChangedTitle": "{{repo}} 的設定指令碼已變更 — 執行新版本？",
@@ -9078,19 +9078,19 @@
           "archiveRunTitle": "執行 {{repo}} 的封存指令碼？",
           "issueCommandRunTitle": "執行 {{repo}} 的議題命令？",
           "vmRecipeRunTitle": "執行 {{repo}} 的虛擬機器環境範本？",
-          "setupChangedBody": "<code>orca.yaml</code> 自你上次核准後已變更。它會在建立此工作區時執行，請在執行前重新審查。",
-          "archiveChangedBody": "<code>orca.yaml</code> 自你上次核准後已變更。它會在移除此工作區時執行，請在執行前重新審查。",
-          "issueCommandChangedBody": "<code>orca.yaml</code> 自你上次核准後已變更。它會在啟動已連結議題的此工作區時執行，請在執行前重新審查。",
-          "vmRecipeChangedBody": "<code>orca.yaml</code> 自你上次核准後已變更。它會在佈建虛擬機器前執行，請在執行前重新審查。",
-          "setupRunBody": "此存放庫的 <code>orca.yaml</code> 會在建立此工作區時於你的電腦上執行。僅在信任 <repo/> 時執行。",
-          "setupRunOnHostBody": "此存放庫的 <code>orca.yaml</code> 會在建立此工作區時於 <host/> 上執行。僅在信任 <repo/> 時執行。",
-          "archiveRunBody": "此存放庫的 <code>orca.yaml</code> 會在移除此工作區時於你的電腦上執行。僅在信任 <repo/> 時執行。",
-          "archiveRunOnHostBody": "此存放庫的 <code>orca.yaml</code> 會在移除此工作區時於 <host/> 上執行。僅在信任 <repo/> 時執行。",
-          "archiveSharedFolderRunBody": "此專案的所有工作區共用資料夾 <folder/>。此專案 <code>orca.yaml</code> 中的封存指令碼會在移除此工作區時於該資料夾執行。僅在信任 <repo/> 時執行。",
-          "archiveSharedFolderChangedBody": "<code>orca.yaml</code> 自你上次核准後已變更。此專案的所有工作區共用資料夾 <folder/>，封存指令碼會在移除此工作區時於該資料夾執行。",
-          "issueCommandRunBody": "此存放庫的 <code>orca.yaml</code> 會在啟動已連結議題的此工作區時於你的電腦上執行。僅在信任 <repo/> 時執行。",
-          "issueCommandRunOnHostBody": "此存放庫的 <code>orca.yaml</code> 會在啟動已連結議題的此工作區時於 <host/> 上執行。僅在信任 <repo/> 時執行。",
-          "vmRecipeRunBody": "此存放庫的 <code>orca.yaml</code> 會在佈建虛擬機器前於你的電腦上執行。僅在信任 <repo/> 時執行。",
+          "setupChangedBody": "<code>ceruden.yaml</code> 自你上次核准後已變更。它會在建立此工作區時執行，請在執行前重新審查。",
+          "archiveChangedBody": "<code>ceruden.yaml</code> 自你上次核准後已變更。它會在移除此工作區時執行，請在執行前重新審查。",
+          "issueCommandChangedBody": "<code>ceruden.yaml</code> 自你上次核准後已變更。它會在啟動已連結議題的此工作區時執行，請在執行前重新審查。",
+          "vmRecipeChangedBody": "<code>ceruden.yaml</code> 自你上次核准後已變更。它會在佈建虛擬機器前執行，請在執行前重新審查。",
+          "setupRunBody": "此存放庫的 <code>ceruden.yaml</code> 會在建立此工作區時於你的電腦上執行。僅在信任 <repo/> 時執行。",
+          "setupRunOnHostBody": "此存放庫的 <code>ceruden.yaml</code> 會在建立此工作區時於 <host/> 上執行。僅在信任 <repo/> 時執行。",
+          "archiveRunBody": "此存放庫的 <code>ceruden.yaml</code> 會在移除此工作區時於你的電腦上執行。僅在信任 <repo/> 時執行。",
+          "archiveRunOnHostBody": "此存放庫的 <code>ceruden.yaml</code> 會在移除此工作區時於 <host/> 上執行。僅在信任 <repo/> 時執行。",
+          "archiveSharedFolderRunBody": "此專案的所有工作區共用資料夾 <folder/>。此專案 <code>ceruden.yaml</code> 中的封存指令碼會在移除此工作區時於該資料夾執行。僅在信任 <repo/> 時執行。",
+          "archiveSharedFolderChangedBody": "<code>ceruden.yaml</code> 自你上次核准後已變更。此專案的所有工作區共用資料夾 <folder/>，封存指令碼會在移除此工作區時於該資料夾執行。",
+          "issueCommandRunBody": "此存放庫的 <code>ceruden.yaml</code> 會在啟動已連結議題的此工作區時於你的電腦上執行。僅在信任 <repo/> 時執行。",
+          "issueCommandRunOnHostBody": "此存放庫的 <code>ceruden.yaml</code> 會在啟動已連結議題的此工作區時於 <host/> 上執行。僅在信任 <repo/> 時執行。",
+          "vmRecipeRunBody": "此存放庫的 <code>ceruden.yaml</code> 會在佈建虛擬機器前於你的電腦上執行。僅在信任 <repo/> 時執行。",
           "newSetupScript": "新的設定指令碼",
           "setupScript": "設定指令碼",
           "newArchiveScript": "新的封存指令碼",
@@ -9106,12 +9106,12 @@
           "initializeRunTitle": "執行 {{repo}} 的初始化指令碼？",
           "refreshRunTitle": "執行 {{repo}} 的重新整理指令碼？",
           "commandsRunTitle": "執行 {{repo}} 的專案指令？",
-          "initializeChangedBody": "<code>orca.yaml</code> 自你上次核准後已變更。在它初始化新檢出前，請重新審查。",
-          "refreshChangedBody": "<code>orca.yaml</code> 自你上次核准後已變更。在它重新整理此檢出前，請重新審查。",
-          "commandsChangedBody": "<code>orca.yaml</code> 自你上次核准後已變更。請在執行專案指令前重新審查。",
-          "initializeRunBody": "此存放庫的 <code>orca.yaml</code> 會在你的電腦上初始化新檢出。僅在信任 <repo/> 時執行。",
-          "refreshRunBody": "此存放庫的 <code>orca.yaml</code> 會在你的電腦上重新整理已更新的檢出。僅在信任 <repo/> 時執行。",
-          "commandsRunBody": "此存放庫的 <code>orca.yaml</code> 定義了會在你的電腦上執行的指令。僅在信任 <repo/> 時執行。",
+          "initializeChangedBody": "<code>ceruden.yaml</code> 自你上次核准後已變更。在它初始化新檢出前，請重新審查。",
+          "refreshChangedBody": "<code>ceruden.yaml</code> 自你上次核准後已變更。在它重新整理此檢出前，請重新審查。",
+          "commandsChangedBody": "<code>ceruden.yaml</code> 自你上次核准後已變更。請在執行專案指令前重新審查。",
+          "initializeRunBody": "此存放庫的 <code>ceruden.yaml</code> 會在你的電腦上初始化新檢出。僅在信任 <repo/> 時執行。",
+          "refreshRunBody": "此存放庫的 <code>ceruden.yaml</code> 會在你的電腦上重新整理已更新的檢出。僅在信任 <repo/> 時執行。",
+          "commandsRunBody": "此存放庫的 <code>ceruden.yaml</code> 定義了會在你的電腦上執行的指令。僅在信任 <repo/> 時執行。",
           "newInitializeScript": "新的初始化指令碼",
           "initializeScript": "初始化指令碼",
           "newRefreshScript": "新的重新整理指令碼",
@@ -9208,7 +9208,7 @@
           "fdbc6cb064": "已偵測的設定指令碼",
           "822ff300ad": "關閉",
           "5bfd5c8779": "關閉設定指令碼",
-          "ignoresSharedSetup": "此存放庫會忽略共用的 <yaml>orca.yaml</yaml> 設定指令碼。請新增本機命令，或在「設定」中變更來源。",
+          "ignoresSharedSetup": "此存放庫會忽略共用的 <yaml>ceruden.yaml</yaml> 設定指令碼。請新增本機命令，或在「設定」中變更來源。",
           "reviewSetupScript": "檢查設定指令碼",
           "foundSetupScriptIn": "在 <file>{{source}}</file> 中找到設定指令碼。",
           "7275f674cc": "已偵測的設定",
@@ -9482,7 +9482,7 @@
           "c7fa72ead0": "編輯筆記",
           "93cbea12c2": "筆記",
           "dbe2d18972": "更多 {{value0}} 操作",
-          "openInOrcaBrowser": "在 Ceruden 瀏覽器中開啟",
+          "openInCerudenBrowser": "在 Ceruden 瀏覽器中開啟",
           "2c67730e07": "在 Ceruden 中開啟",
           "807b13b9ec": "編輯議題",
           "moreIssueActions": "更多議題操作",
@@ -9503,8 +9503,8 @@
           "automationRunMissing": "執行歷史已不可用。",
           "automationAvailabilityUnavailable": "無法檢查自動化可用性。",
           "cliHeader": "Ceruden CLI",
-          "cliCreatedFromAgent": "由代理程式透過 `orca worktree create` 建立",
-          "cliCreatedFromShell": "透過 `orca worktree create` 建立",
+          "cliCreatedFromAgent": "由代理程式透過 `ceru worktree create` 建立",
+          "cliCreatedFromShell": "透過 `ceru worktree create` 建立",
           "cliStartupAgent": "以 {{value0}} 啟動",
           "cliCreated": "由 Ceruden CLI 建立",
           "linkedJira": "已關聯 Jira {{value0}}"
@@ -10041,10 +10041,10 @@
           "port": "連接埠",
           "identityFile": "身分檔案",
           "identityFilePlaceholder": "~/.ssh/id_ed25519（可選）",
-          "nameInOrca": "Ceruden 中的名稱",
+          "nameInCeruden": "Ceruden 中的名稱",
           "serverNamePlaceholder": "開發機",
           "accessLink": "存取連結",
-          "pairingCodePlaceholder": "orca://pair?code=...",
+          "pairingCodePlaceholder": "ceruden://pair?code=...",
           "sshImportAlreadySynced": "~/.ssh/config 已同步。",
           "sshImportFailed": "匯入 SSH 設定檔失敗。",
           "sshAlreadyExists": "該 SSH 主機已在 Ceruden 中。",
@@ -10067,7 +10067,7 @@
           "sshConfigPickerEmptyHint": "在該檔案中新增一筆 Host 項目，或返回並手動輸入詳細資料。",
           "sshConfigPickerNoMatchHint": "請改用其他篩選條件，或返回並手動輸入。",
           "sshConfigPickerMoreResults": "顯示前 {{value0}} 筆符合結果。縮小篩選範圍以找到更多。",
-          "sshConfigPickerInOrca": "在 Ceruden",
+          "sshConfigPickerInCeruden": "在 Ceruden",
           "sshConfigPickerPreviouslyRemoved": "從 Ceruden 移除",
           "sshConfigPickerBack": "返回",
           "fillFromSshConfig": "從 ~/.ssh/config 填寫…",
@@ -10283,7 +10283,7 @@
           "showError": "無法顯示偵測到的工作樹。請再試一次。"
         },
         "repoHeaderProjectActions": {
-          "hideNonOrcaWorktrees": "隱藏非 Ceruden 工作樹",
+          "hideNonCerudenWorktrees": "隱藏非 Ceruden 工作樹",
           "showHiddenWorktrees": "顯示隱藏的工作樹"
         },
         "useWorktreeCardLinkedDetails": {
@@ -10624,7 +10624,7 @@
           "retrySetup": "重試",
           "installing": "正在安裝...",
           "hostUnavailable": "Ceruden 目前還無法在此工作區所在的機器上安裝技能。",
-          "replaceWithOrcaCopy": "換成 Ceruden 版本",
+          "replaceWithCerudenCopy": "換成 Ceruden 版本",
           "copyCommandAria": "複製命令",
           "ed197f59a2": "複製命令",
           "failedToCopyCommand": "複製命令失敗。",
@@ -10851,10 +10851,10 @@
           "cbe55e4d48": "在檔案總管中顯示",
           "71e5d9feae": "在檔案總管中顯示",
           "installDescription": {
-            "darwin": "在 /usr/local/bin 中註冊 `orca`。",
-            "linux": "在 ~/.local/bin 中註冊 `orca-ide`。",
+            "darwin": "在 /usr/local/bin 中註冊 `ceruden`。",
+            "linux": "在 ~/.local/bin 中註冊 `ceruden-ide`。",
             "unsupported": "此平台尚未提供 CLI 註冊功能。",
-            "win32": "在你的使用者 PATH 中註冊 `orca`。"
+            "win32": "在你的使用者 PATH 中註冊 `ceruden`。"
           }
         },
         "CliSkillRuntimeSetup": {
@@ -11440,7 +11440,7 @@
           "05f5c5ab50": "代理程式需要輸入"
         },
         "OpenAiTranscriptionKeyDialog": {
-          "d246b2bdb3": "本機執行階段金鑰使用 Electron 加密儲存（如果可用）儲存在 ~/.orca 中。",
+          "d246b2bdb3": "本機執行階段金鑰使用 Electron 加密儲存（如果可用）儲存在 ~/.ceruden 中。",
           "c3380e4ca5": "sk-...",
           "2f797018f0": "API 金鑰已設定",
           "07ed3e512e": "僅當選擇 OpenAI 語音模型時，音訊才會傳送到 OpenAI。",
@@ -11585,10 +11585,10 @@
         },
         "RepositoryHooksSection": {
           "af49e2a19e": "該檔案存在，但 Ceruden 找不到有效的 `scripts` 或 `issueCommand` 定義。",
-          "39da2ae12f": "orca.yaml",
-          "bbbd6e0bc4": "命令來源 & orca.yaml",
+          "39da2ae12f": "ceruden.yaml",
+          "bbbd6e0bc4": "命令來源 & ceruden.yaml",
           "c9bc1bfd8f": "進階",
-          "610d90fdbd": "命令來源和 orca.yaml 詳細資訊。",
+          "610d90fdbd": "命令來源和 ceruden.yaml 詳細資訊。",
           "4084720f47": "完成 {{artifact_url}}",
           "2cc27dc12b": "可為個別使用者覆寫關聯議題命令。",
           "b91a0f297d": "在封存工作樹之前執行的本機和共用指令碼。",
@@ -11596,7 +11596,7 @@
           "793dcee97d": "何時執行",
           "63e1783173": "當設定指令碼可用時選擇預設行為。",
           "30d555acd2": "建立新工作樹後執行的本機和共用指令碼。",
-          "8567127a40": "建立或封存工作樹時執行。本機指令碼保留在這台電腦上。`orca.yaml` 與團隊共用。",
+          "8567127a40": "建立或封存工作樹時執行。本機指令碼保留在這台電腦上。`ceruden.yaml` 與團隊共用。",
           "5d940bde5c": "新增本機指令碼",
           "8c2893fae0": "以單一殼層指令碼執行。儲存在本機上。",
           "40a446ae16": "- 只為你，在這台機器上",
@@ -11608,7 +11608,7 @@
           "5426ecbdcb": "本機指令碼將不會執行",
           "95a0411b3e": "範本",
           "175daba180": "例子",
-          "623e0c9f31": "無法解析 `orca.yaml`",
+          "623e0c9f31": "無法解析 `ceruden.yaml`",
           "07ba35bc68": "檢查 `scripts:` 下的縮排。掛鉤鍵應使用兩個空格，命令列應使用四個空格。",
           "787ca433ef": "僅定義支援的鍵：`scripts`、`setup`、`archive` 和 `issueCommand`。",
           "ecc73d9125": "將你的檔案與下面可用的範本進行比較，並在需要時複製該結構。",
@@ -11619,15 +11619,15 @@
           "0fa21e19ec": "工作區的名稱，通常基於分支名稱。",
           "54c73d88d0": "正在建立的工作樹的路徑。設定命令從此目錄執行。",
           "30952c4aa4": "主存放庫檢出目錄的路徑。對於將共用檔案（例如 .env）複製到工作樹中非常有用。",
-          "9b821fa19d": "# e.g. echo \"Cleaning up $ORCA_WORKSPACE_NAME\"",
+          "9b821fa19d": "# e.g. echo \"Cleaning up $CERUDEN_WORKSPACE_NAME\"",
           "6f90ebe3fd": "在封存或刪除工作樹之前執行。",
-          "a3fc966677": "# e.g. pnpm install cp \"$ORCA_ROOT_PATH/.env\" \"$ORCA_WORKTREE_PATH/.env\"",
+          "a3fc966677": "# e.g. pnpm install cp \"$CERUDEN_ROOT_PATH/.env\" \"$CERUDEN_WORKTREE_PATH/.env\"",
           "f0710e1c83": "建立新工作樹後執行；安裝相依套件，複製環境變數檔案，執行移轉。",
-          "8561b0665f": "首先是 orca.yaml，然後是本機命令。",
-          "0e8b2a520d": "忽略 orca.yaml；僅執行本機命令。",
+          "8561b0665f": "首先是 ceruden.yaml，然後是本機命令。",
+          "0e8b2a520d": "忽略 ceruden.yaml；僅執行本機命令。",
           "83dc78202a": "僅限本機",
           "29397e8bbc": "僅執行已提交的存放庫命令；忽略本機命令。",
-          "d88b6ff88f": "僅 orca.yaml",
+          "d88b6ff88f": "僅 ceruden.yaml",
           "99e3264a49": "僅在選取時執行設定指令碼。",
           "15debc1fd9": "預設跳過",
           "022ba10cf2": "自動執行設定指令碼。",
@@ -11639,17 +11639,17 @@
           "d2b3016c20": "共用",
           "4611b78617": "命令來源",
           "c5a55a2d2e": "進階",
-          "0ce113fd7b": "本機指令碼已儲存，但指令碼來源僅設定為 orca.yaml。",
-          "7f78e5eea6": "本機指令碼已儲存。Ceruden 仍在檢查 orca.yaml，完成後才能建議使用哪個指令碼來源。",
+          "0ce113fd7b": "本機指令碼已儲存，但指令碼來源僅設定為 ceruden.yaml。",
+          "7f78e5eea6": "本機指令碼已儲存。Ceruden 仍在檢查 ceruden.yaml，完成後才能建議使用哪個指令碼來源。",
           "2b6356e744": "已儲存",
           "81057d5f71": "儲存中...",
           "da37d6f10e": "複製",
           "3149964b66": "已複製",
           "waitForSetupBeforeAgent": "等待設定完成後再啟動代理程式",
           "issueCommandDescription": "此覆寫設定為選用。使用 <artifactUrl>{{artifact_url}}</artifactUrl> 表示關聯議題或 PR 的 URL。",
-          "issueCommandSharedDefault": "留空則使用 <yaml>orca.yaml</yaml> 中的存放庫預設值。",
-          "issueCommandOptionalDefault": "留空則使用 <yaml>orca.yaml</yaml> 中的存放庫預設值（如果有）。",
-          "commandSourceDescription": "當 <yaml>orca.yaml</yaml> 和本機命令同時存在時，選擇要執行哪些命令。",
+          "issueCommandSharedDefault": "留空則使用 <yaml>ceruden.yaml</yaml> 中的存放庫預設值。",
+          "issueCommandOptionalDefault": "留空則使用 <yaml>ceruden.yaml</yaml> 中的存放庫預設值（如果有）。",
+          "commandSourceDescription": "當 <yaml>ceruden.yaml</yaml> 和本機命令同時存在時，選擇要執行哪些命令。",
           "issueCommandWslStopped": "WSL 發行版 {{distro}} 已停止。請在其中開啟終端機以檢視或編輯此命令。",
           "bfdb1266ce": "封存指令碼",
           "1c17e751c4": "何時執行設定指令碼",
@@ -11657,8 +11657,8 @@
           "88c6d1e54a": "命令來源",
           "01bdba296f": "工作樹掛鉤",
           "1ecf0b115a": "設定指令碼",
-          "yamlDetected": "已偵測到 <yaml>orca.yaml</yaml>",
-          "yamlNotDetected": "未偵測到 <yaml>orca.yaml</yaml>",
+          "yamlDetected": "已偵測到 <yaml>ceruden.yaml</yaml>",
+          "yamlNotDetected": "未偵測到 <yaml>ceruden.yaml</yaml>",
           "yamlNotDetectedDescription": "新增一個即可與你的團隊共用指令碼。",
           "copyTemplate": "複製範本",
           "saveIssueCommandFailed": "無法儲存 GitHub 議題命令。"
@@ -12029,7 +12029,7 @@
           "25b0004fbf": "終端機作用中",
           "781cb74d22": "從終端機窗格執行。",
           "cb02e00202": "終端機",
-          "d8c988dab4": "~/.orca/keybindings.json",
+          "d8c988dab4": "~/.ceruden/keybindings.json",
           "shortcutUnavailable": "此快速鍵已不再可用。",
           "9a3a3ca03d": "鍵盤快速鍵",
           "errors": {
@@ -12137,7 +12137,7 @@
           "removing": "正在移除…",
           "testing": "正在測試…",
           "select": "選取 {{label}}",
-          "orcaServer": "Ceruden 伺服器",
+          "cerudenServer": "Ceruden 伺服器",
           "moreActions": "{{label}} 的更多操作",
           "testConnection": "測試連線",
           "edit": "編輯…",
@@ -12530,7 +12530,7 @@
           "d8216eb22e": "這會刪除 WSL shell 命令。Ceruden 本身仍安裝在 Windows 上。",
           "e49688f67f": "在 WSL 中註冊 `{{value0}}`？",
           "61ac55278e": "從 WSL 中刪除 `{{value0}}`？",
-          "7aa456a460": "在 WSL 內的 ~/.local/bin 中註冊 `orca-ide`。",
+          "7aa456a460": "在 WSL 內的 ~/.local/bin 中註冊 `ceruden-ide`。",
           "0307677bb9": "正在檢查 WSL CLI 註冊..."
         },
         "accounts": {
@@ -12739,7 +12739,7 @@
             "651f35b2c6": "切換器",
             "e5bc35d59e": "視窗",
             "d18b54ca90": "Dock",
-            "1f2880a9d5": "orca",
+            "1f2880a9d5": "ceruden",
             "2cfb3420c0": "應用程式圖示",
             "e80c2af428": "顯示於 Dock 與視窗切換器。",
             "839fb1e3ed": "工具箱",
@@ -13085,7 +13085,7 @@
               "2fb24d17db": "從 Chrome、Edge 或其他瀏覽器匯入 Cookie，以便代理程式可以重複使用你的登入資訊。",
               "cee44fb442": "自動化",
               "a57c2172dc": "agent-browser",
-              "f5b8fdddf5": "orca-cli",
+              "f5b8fdddf5": "ceruden-cli",
               "e5a784bc54": "安裝",
               "9d97446873": "代理程式",
               "a2d489263e": "技能",
@@ -13784,7 +13784,7 @@
             "94e04427f6": "環境",
             "664f1a8984": "持續整合",
             "5854a5c752": "ci",
-            "69637f4dc4": "orca_telemetry_disabled",
+            "69637f4dc4": "ceruden_telemetry_disabled",
             "058550f6bc": "do_not_track",
             "83a6cd79b3": "不追蹤",
             "f7a2d9f137": "停用遙測傳輸的環境變數。",
@@ -13833,13 +13833,13 @@
         },
         "repository": {
           "search": {
-            "bc7e504b8e": ".orca/issue-command",
-            "603c68b68c": "orca.yaml",
+            "bc7e504b8e": ".ceruden/issue-command",
+            "603c68b68c": "ceruden.yaml",
             "9dc60d7f6d": "GitHub",
             "ec70364df2": "工作流程",
             "66b584bd6c": "議題命令",
             "2011a6a4f2": "GitHub 議題命令",
-            "d42d1e49c0": "以檔案為基礎的關聯議題命令，透過 orca.yaml 和選用的本機覆寫來設定。",
+            "d42d1e49c0": "以檔案為基礎的關聯議題命令，透過 ceruden.yaml 和選用的本機覆寫來設定。",
             "c5e8bdbcbb": "預設跳過",
             "a69c5cbe90": "預設執行",
             "80c490b012": "問",
@@ -13852,10 +13852,10 @@
             "0432d2fb7c": "本機",
             "ed269fad69": "命令來源",
             "19f58d6d89": "進階",
-            "d141897c90": "命令來源和 orca.yaml 詳細資訊。",
+            "d141897c90": "命令來源和 ceruden.yaml 詳細資訊。",
             "cc11699c3d": "進階",
             "bf460fded8": "yaml",
-            "9cad92fe77": "orca.yaml 掛鉤",
+            "9cad92fe77": "ceruden.yaml 掛鉤",
             "6b80f7d3c8": "本機設定指令碼",
             "a1a4c51d58": "封存命令",
             "fbfd2386e8": "封存指令碼",
@@ -14443,7 +14443,7 @@
           "3c4d5e6f7a": "覆寫用戶端預設值",
           "4d5e6f7a8b": "繼承用戶端預設值",
           "5e6f7a8b9c": "重設",
-          "6f7a8b9cad": "使用 .orca/worktrees 等相對路徑讓各專案使用獨立位置，或使用絕對路徑共用資料夾。"
+          "6f7a8b9cad": "使用 .ceruden/worktrees 等相對路徑讓各專案使用獨立位置，或使用絕對路徑共用資料夾。"
         },
         "agent-awake-copy": {
           "modeTitle": "保持電腦處於喚醒狀態",
@@ -14538,11 +14538,11 @@
                   "0b5242f8a2": "{{value0}} · PR 和提交狀態",
                   "40f678df73": "Azure DevOps 憑證已設定但無法通過身分驗證。請檢查權杖、API 基礎 URL 和存放庫權限；如果環境變數已變更，請重新啟動 Ceruden。",
                   "7bd345e3f6": "僅當 Ceruden 無法從 git remote 推導出 API 基礎 URL 時。",
-                  "186a6689df": "ORCA_AZURE_DEVOPS_API_BASE_URL",
+                  "186a6689df": "CERUDEN_AZURE_DEVOPS_API_BASE_URL",
                   "b8a10b07c1": "。設定",
-                  "fbfd237f5e": "ORCA_AZURE_DEVOPS_ACCESS_TOKEN",
+                  "fbfd237f5e": "CERUDEN_AZURE_DEVOPS_ACCESS_TOKEN",
                   "087feb92f1": "，或設定",
-                  "48842720d2": "ORCA_AZURE_DEVOPS_TOKEN",
+                  "48842720d2": "CERUDEN_AZURE_DEVOPS_TOKEN",
                   "7bbc9c64f0": "設定",
                   "f3f47dc7de": "此執行環境尚無法提供 Azure DevOps 狀態。",
                   "0eb50d5593": "透過 Azure DevOps REST API 權杖取得 PR 和建置狀態。",
@@ -14660,8 +14660,8 @@
         },
         "PrivacyDiagnosticsRows": {
           "5a7cbe069a": "已設定 DO_NOT_TRACK=1，建立和傳送診斷檔案已停用。",
-          "63d03261d1": "已設定 ORCA_TELEMETRY_DISABLED=1，建立和傳送診斷檔案已停用。",
-          "d37e92a06b": "已設定 ORCA_DIAGNOSTICS_DISABLED=1，應用程式診斷已關閉。",
+          "63d03261d1": "已設定 CERUDEN_TELEMETRY_DISABLED=1，建立和傳送診斷檔案已停用。",
+          "d37e92a06b": "已設定 CERUDEN_DIAGNOSTICS_DISABLED=1，應用程式診斷已關閉。",
           "5ebb31e1fb": "正在 CI 中執行，診斷已關閉。",
           "e27c8d45bf": "診斷已被環境變數停用。"
         },
@@ -14755,13 +14755,13 @@
           "notificationPlayground": "通知測試面板",
           "notificationPlaygroundDescription": "用於檢查提示版面配置、恢復操作和長文案換行的開發專用觸發器。",
           "devOnly": "僅開發",
-          "orcaCloud": "Ceruden Cloud",
-          "orcaCloudDescription": "僅限開發環境的第一方雲端登入預覽。在正式環境中隱藏；在開發環境中，設定 ORCA_CLOUD_API_URL 和 ORCA_CLOUD_CLIENT_ID 後也會出現在側邊欄帳戶切換器中。",
-          "orcaCloudStatus": "狀態",
-          "orcaCloudSignOut": "登出",
-          "orcaCloudConnect": "連線設定檔",
-          "orcaCloudRefresh": "重新整理狀態",
-          "orcaCloudNotConfigured": "設定 ORCA_CLOUD_API_URL 和 ORCA_CLOUD_CLIENT_ID 以在此開發版本中預覽 Ceruden Cloud 登入。",
+          "cerudenCloud": "Ceruden Cloud",
+          "cerudenCloudDescription": "僅限開發環境的第一方雲端登入預覽。在正式環境中隱藏；在開發環境中，設定 CERUDEN_CLOUD_API_URL 和 CERUDEN_CLOUD_CLIENT_ID 後也會出現在側邊欄帳戶切換器中。",
+          "cerudenCloudStatus": "狀態",
+          "cerudenCloudSignOut": "登出",
+          "cerudenCloudConnect": "連線設定檔",
+          "cerudenCloudRefresh": "重新整理狀態",
+          "cerudenCloudNotConfigured": "設定 CERUDEN_CLOUD_API_URL 和 CERUDEN_CLOUD_CLIENT_ID 以在此開發版本中預覽 Ceruden Cloud 登入。",
           "deleteAnywayClicked": "已點選「仍然刪除」"
         },
         "EphemeralVmRecipeRow": {
@@ -14821,13 +14821,13 @@
           "copy": "複製",
           "copied": "已複製",
           "recipes": "環境範本",
-          "recipesHelp": "使用 orca.yaml 或已啟用外掛中的環境範本啟動工作區。",
+          "recipesHelp": "使用 ceruden.yaml 或已啟用外掛中的環境範本啟動工作區。",
           "checking": "正在檢查環境範本...",
           "none": "還沒有找到環境範本。",
           "cloudVmSkillTitle": "雲端虛擬機器設定技能",
           "cloudVmRefresh": "重新整理雲端虛擬機器環境範本",
           "setUpWithAgent": "透過代理程式設定",
-          "setUpWithAgentHint": "在 {{repo}} 中啟動你的預設代理程式。它會編輯 orca.yaml、反覆執行 doctor 檢查直到通過，然後建立 PR。",
+          "setUpWithAgentHint": "在 {{repo}} 中啟動你的預設代理程式。它會編輯 ceruden.yaml、反覆執行 doctor 檢查直到通過，然後建立 PR。",
           "setUpWithAgentNoRepo": "請先新增專案。"
         },
         "ephemeralVmsExperimentalSetting": {
@@ -14869,7 +14869,7 @@
                 "tickets": "議題",
                 "issues": "議題",
                 "skill": "技能",
-                "orcaLinear": "orca-linear"
+                "cerudenLinear": "ceruden-linear"
               }
             }
           }
@@ -14946,7 +14946,7 @@
         },
         "LinearAgentSkillPane": {
           "title": "Linear",
-          "description": "瀏覽議題、啟動關聯工作區，並使用 /orca-linear 更新議題。",
+          "description": "瀏覽議題、啟動關聯工作區，並使用 /ceruden-linear 更新議題。",
           "howToUse": "提示詞範例",
           "howToUseDescription": "點選以複製提示詞，供已安裝 Linear 技能的關聯工作樹使用。",
           "manageConnectionHint": "檢視已連線的 Linear 工作區和 API 金鑰，請前往",
@@ -15005,9 +15005,9 @@
           "restarting": "正在重新啟動…",
           "updated": "已更新",
           "failed": "更新失敗",
-          "nodeServerHelp": "請在伺服器上安裝較新的 Ceruden 版本，然後重新啟動 orca serve。",
+          "nodeServerHelp": "請在伺服器上安裝較新的 Ceruden 版本，然後重新啟動 ceruden serve。",
           "updaterNotStartedHelp": "此伺服器上的 Ceruden 尚未啟動更新程式。請在伺服器上重新啟動 Ceruden 後再檢查一次，或直接在伺服器上更新。",
-          "headlessServeHelp": "此伺服器執行 orca serve 時沒有更新監督程式。請在伺服器上更新 Ceruden，然後重新啟動其服務。",
+          "headlessServeHelp": "此伺服器執行 ceru serve 時沒有更新監督程式。請在伺服器上更新 Ceruden，然後重新啟動其服務。",
           "systemPackageHelp": "請使用伺服器的套件管理員更新 Ceruden，例如 .deb 或 .rpm 使用 apt 或 dnf。",
           "disabledByHostPolicyHelp": "此伺服器的管理員已關閉 Ceruden 更新。",
           "devBuildHelp": "此伺服器執行的是開發版本。請從其原始碼目錄更新。",
@@ -15016,7 +15016,7 @@
           "olderThanClient": "版本比此應用程式舊",
           "pinnedUpdateUnsupportedHelp": "此伺服器版本過舊，無法強制執行你團隊的更新原則。請在伺服器上更新 Ceruden 一次，以啟用自動更新。",
           "updatesDisabledByPolicyHelp": "你的團隊已停用 Ceruden 更新。",
-          "oldOrcadUpdateHelp": "此伺服器使用的是較舊版本，不支援跨機器更新。請在伺服器本機更新一次，之後即可從這裡更新。"
+          "oldCerudendUpdateHelp": "此伺服器使用的是較舊版本，不支援跨機器更新。請在伺服器本機更新一次，之後即可從這裡更新。"
         },
         "BrowserLinkRoutingSetting": {
           "description": "在 Ceruden 中開啟網頁連結。登入頁面與 {{shortcut}} 使用系統瀏覽器。",
@@ -15026,9 +15026,9 @@
         },
         "BrowserLinkRoutingModifierSetting": {
           "titleSystem": "按住 Shift 在系統瀏覽器中開啟",
-          "titleOrca": "按住 Shift 在 Ceruden 中開啟",
+          "titleCeruden": "按住 Shift 在 Ceruden 中開啟",
           "descriptionSystem": "使用 {{chord}}+點選，在系統瀏覽器中開啟連結。",
-          "descriptionOrca": "使用 {{chord}}+點選，將連結改在 Ceruden 中開啟，而非系統瀏覽器。"
+          "descriptionCeruden": "使用 {{chord}}+點選，將連結改在 Ceruden 中開啟，而非系統瀏覽器。"
         },
         "BrowserLinkRoutingBackgroundSetting": {
           "title": "在背景開啟連結",
@@ -15114,9 +15114,9 @@
           "gitTab": "Git URL",
           "localLabel": "外掛資料夾路徑",
           "localPlaceholder": "外掛資料夾的路徑",
-          "localHelp": "包含 orca-plugin.json 的資料夾",
+          "localHelp": "包含 ceruden-plugin.json 的資料夾",
           "gitLabel": "存放庫 URL",
-          "gitPlaceholder": "https://github.com/acme/orca-notes",
+          "gitPlaceholder": "https://github.com/acme/ceruden-notes",
           "gitHelp": "貼上存放庫、發行版本或標籤連結。未指定 #tag 或 #commit 時，Ceruden 會使用最新的版本標籤。",
           "cancel": "取消",
           "installing": "正在安裝…",
@@ -15166,7 +15166,7 @@
           "title": "目錄來源",
           "description": "列出外掛的 Git 存放庫",
           "urlLabel": "Git URL",
-          "urlDescription": "HTTPS 或 SSH，含 orca-catalog.json",
+          "urlDescription": "HTTPS 或 SSH，含 ceruden-catalog.json",
           "urlPlaceholder": "https://git.example.com/team/plugins.git",
           "refLabel": "Git 引用",
           "refDescription": "分支、標籤或提交",
@@ -15235,19 +15235,19 @@
           "commandLabel": "{{value0}} · {{value1}} 命令"
         },
         "pluginError": {
-          "installManifestMissing": "未找到可讀的 orca-plugin.json。請選擇外掛的根資料夾。",
-          "installManifestInvalid": "orca-plugin.json 無效。請要求外掛作者修復清單。",
+          "installManifestMissing": "未找到可讀的 ceruden-plugin.json。請選擇外掛的根資料夾。",
+          "installManifestInvalid": "ceruden-plugin.json 無效。請要求外掛作者修復清單。",
           "incompatible": "此外掛需要不同版本的 Ceruden。",
           "installUnsafePath": "外掛包含不安全的檔案路徑或符號連結，未安裝。",
           "installLimit": "外掛超過 Ceruden 的安裝大小或檔案數量限制。",
           "installGit": "無法取得此 Git 版本。請檢查 URL、#ref 和存取權限。",
-          "invalidManifestMissing": "外掛根目錄缺少 orca-plugin.json。請新增它，然後重新整理外掛。",
-          "invalidManifest": "orca-plugin.json 無效。請修復它，然後重新整理外掛。",
+          "invalidManifestMissing": "外掛根目錄缺少 ceruden-plugin.json。請新增它，然後重新整理外掛。",
+          "invalidManifest": "ceruden-plugin.json 無效。請修復它，然後重新整理外掛。",
           "installedManifestUnloadable": "此版本無法在這個 Ceruden 中載入。請更新或重新安裝。",
           "invalidArtifact": "工作行程或面板檔案缺失或不安全。請修正後重新整理。",
           "consentChanged": "此外掛在你審查期間已變更。請重新審查。",
           "installGitMoved": "Ceruden 檢查後存放庫已變更。請再試一次。",
-          "installReservedIdentity": "此外掛使用了保留給 Ceruden 官方外掛的名稱，官方外掛只能從 Ceruden 外掛目錄安裝。若是你自己的副本或 fork，請將 orca-plugin.json 中的「id」改成不以「orca-」開頭，並將「publisher」設為你自己的名稱。"
+          "installReservedIdentity": "此外掛使用了保留給 Ceruden 官方外掛的名稱，官方外掛只能從 Ceruden 外掛目錄安裝。若是你自己的副本或 fork，請將 ceruden-plugin.json 中的「id」改成不以「ceruden-」開頭，並將「publisher」設為你自己的名稱。"
         },
         "plugins": {
           "search": {
@@ -15266,7 +15266,7 @@
           "manageKeys": "管理金鑰",
           "addAccess": "新增存取權限",
           "setupSkillTitle": "2. 安裝代理程式技能",
-          "setupSkillBody": "代理程式會使用 /orca-linear 分類議題、張貼更新，並連結 PR 或合併要求。",
+          "setupSkillBody": "代理程式會使用 /ceruden-linear 分類議題、張貼更新，並連結 PR 或合併要求。",
           "setupVisibleTitle": "3. 在任務中顯示 Linear",
           "setupVisibleBody": "在任務來源選擇器和側邊欄捷徑中保留 Linear。",
           "setupTitle": "設定清單",
@@ -15277,8 +15277,8 @@
           "notesIntro": "連線 Linear 並安裝技能後的一些快速提示。",
           "noteLinkedTitle": "從 Linear 議題開始",
           "noteLinkedBody": "從任務建立的工作樹會將議題保留為關聯上下文，因此議題操作最順暢。",
-          "noteSlashTitle": "提及 /orca-linear",
-          "noteSlashBody": "在聊天中使用 /orca-linear（或用自然語言提出請求），代理程式會在該輪載入此技能。",
+          "noteSlashTitle": "提及 /ceruden-linear",
+          "noteSlashBody": "在聊天中使用 /ceruden-linear（或用自然語言提出請求），代理程式會在該輪載入此技能。",
           "noteKeysTitle": "金鑰按執行環境儲存",
           "noteKeysBody": "API 金鑰和工作區儲存在目前執行環境中。",
           "noteVisibilityTitle": "隱藏不等於中斷連線",
@@ -15295,7 +15295,7 @@
           "connectedHint": "工作區和金鑰儲存在目前執行環境中。你可以隨時新增更多存取權限。",
           "recheck": "重新檢查連線",
           "skillTitle": "安裝 Linear 代理程式技能",
-          "skillDescription": "允許代理程式使用 /orca-linear 讀取及更新議題，並連結 PR 或合併要求。",
+          "skillDescription": "允許代理程式使用 /ceruden-linear 讀取及更新議題，並連結 PR 或合併要求。",
           "skillBlocked": "請先連線 Linear，然後為代理程式安裝技能。",
           "skillPanelTitle": "Linear 技能",
           "showDescription": "在任務來源選擇器和側邊欄捷徑中顯示 Linear。"
@@ -15326,7 +15326,7 @@
         "RuntimeHostAccessForm": {
           "namePlaceholder": "Linux 工作站",
           "accessLink": "存取連結",
-          "accessLinkPlaceholder": "orca://pair?code=...",
+          "accessLinkPlaceholder": "ceruden://pair?code=...",
           "accessLinkHelp": "Ceruden 會在連線前顯示目標。憑證保持隱藏。",
           "destination": "連結目標",
           "loopbackTitle": "此連結指向此裝置",
@@ -15433,7 +15433,7 @@
           "09f41ce46c": "顯示成品按鈕",
           "7b2b114099": "開啟成品"
         },
-        "orcaAccount": {
+        "cerudenAccount": {
           "connected": "已連線",
           "reconnectRequired": "你的工作階段已過期。重新登入即可使用雲端功能。",
           "unavailable": "Ceruden 登入在此版本中不可用。",
@@ -15715,9 +15715,9 @@
             "confirmForget": "在此桌面上忘記",
             "keepLinked": "保持關聯",
             "forgetDescription": "不聯絡主機即可取消連結。伺服器可能仍在該主機上執行。",
-            "orcaVersion": "此主機上的 Ceruden：{{version}}",
-            "stopOrcaDescription": "停止 SSH 主機上的 Ceruden，並將其從此清單移除。",
-            "updateOrcaOnHost": "更新此主機上的 Ceruden",
+            "cerudenVersion": "此主機上的 Ceruden：{{version}}",
+            "stopCerudenDescription": "停止 SSH 主機上的 Ceruden，並將其從此清單移除。",
+            "updateCerudenOnHost": "更新此主機上的 Ceruden",
             "updateAnyway": "仍要更新",
             "notNow": "暫時不要",
             "forceUpdate": "終端機會持續執行，並在伺服器重新啟動後重新連線。",
@@ -15793,8 +15793,8 @@
             "unverifiable": "未完成：Ceruden 無法確認此伺服器上正在執行什麼。請在可連線至主機時重試。",
             "migration": "未完成：遷移到此伺服器的操作尚未完成。請先繼續該操作。",
             "deferred": "尚未完成：伺服器尚未準備好執行此操作。請稍後重試。",
-            "stopIncomplete": "未完成：Ceruden 無法確認目前的伺服器已結束，因此沒有開始更新。請先檢查主機上 ~/.orca-remote 中伺服器安裝資料夾內的 orcad.log，再重試。",
-            "rollbackStopIncomplete": "未完成：Ceruden 無法確認目前的伺服器已結束，因此沒有回復舊版。請先檢查主機上 ~/.orca-remote 中伺服器安裝資料夾內的 orcad.log，再重試。",
+            "stopIncomplete": "未完成：Ceruden 無法確認目前的伺服器已結束，因此沒有開始更新。請先檢查主機上 ~/.ceruden-remote 中伺服器安裝資料夾內的 cerudend.log，再重試。",
+            "rollbackStopIncomplete": "未完成：Ceruden 無法確認目前的伺服器已結束，因此沒有回復舊版。請先檢查主機上 ~/.ceruden-remote 中伺服器安裝資料夾內的 cerudend.log，再重試。",
             "failed": "Ceruden 無法在伺服器上完成此操作。請重試。",
             "wslMoveRunning": "未完成：有專案正在移至此伺服器。移動完成後，Ceruden 會更新它。",
             "recoveryRequired": "未完成：中斷的更新或停止作業正佔用此主機。如果 Ceruden 提供「恢復」或「取消停止」，請使用後再重試。",
@@ -15852,7 +15852,7 @@
           "behindNoTemplate": "正在執行的 Ceruden 伺服器版本無法由此應用程式更新；此建置版本未提供適用於此主機的伺服器。",
           "behindMigrating": "正在執行 Ceruden 伺服器，將在專案遷移完成後更新。",
           "behindCheckFailed": "正在執行 Ceruden 伺服器，但 Ceruden 無法檢查其版本是否比此應用程式舊。",
-          "runtimeNoexec": "此主機不允許執行 ~/.orca-remote 中的程式，因此 Ceruden 無法在該處啟動伺服器。通常是因為家目錄以 noexec 選項掛載。請洽主機管理員，允許在該處執行程式後再重新連線。",
+          "runtimeNoexec": "此主機不允許執行 ~/.ceruden-remote 中的程式，因此 Ceruden 無法在該處啟動伺服器。通常是因為家目錄以 noexec 選項掛載。請洽主機管理員，允許在該處執行程式後再重新連線。",
           "setupContactLost": "Ceruden 在設定伺服器時與此主機失去連線。主機上的程式均未停止。請重新連線以繼續。",
           "nodeDownloadBlocked": "這臺電腦與此主機都無法下載 Ceruden 伺服器所需的 Node.js。請使用 Node.js 鏡像站，或檢查兩臺電腦的網路。",
           "nodeDownloadBlockedNoMirror": "這臺電腦與此主機都無法下載 Ceruden 伺服器所需的 Node.js。請檢查兩臺電腦的網路或代理伺服器設定，再重新連線。",
@@ -16018,7 +16018,7 @@
           "success": "已與 {{name}} 重新配對",
           "failed": "重新配對失敗",
           "descriptionShareComputer": "{{name}} 已不再接受這臺電腦連線。請在 {{name}} 上開啟「設定 → 遠端 Ceruden 伺服器 → 共用這臺電腦」，建立供另一個 Ceruden 使用的連結，再貼到這裡。",
-          "accessLinkHelp": "在沒有螢幕的伺服器上，請在該伺服器上執行 `orca pair` 以取得連結。"
+          "accessLinkHelp": "在沒有螢幕的伺服器上，請在該伺服器上執行 `ceru pair` 以取得連結。"
         },
         "usageCredentialHost": {
           "outdated": "請更新 {{host}} 上的 Ceruden，才能將此金鑰儲存在該主機上。",
@@ -16091,7 +16091,7 @@
           "confirm": "還原"
         },
         "SshTargetList": {
-          "addedInOrca": "在 Ceruden 中新增",
+          "addedInCeruden": "在 Ceruden 中新增",
           "fromConfig": "來自 ~/.ssh/config",
           "filteredCount": "{{count}} / {{total}}",
           "selectManualGroup": "選取所有在 Ceruden 中新增的主機",
@@ -16227,7 +16227,7 @@
           "attentionSharedNotCurrent": "需要處理 · 此資料夾使用的共用副本並非 Ceruden 的副本",
           "resultUpdateSkippedPlaces": "{{result}} · 已略過 {{places}} 處的更新：{{reason}}",
           "resultUpdateSkippedAgent": "{{result}} · 已略過 {{agent}} 中的更新：{{reason}}",
-          "attentionDiffersFromOrca": "需要處理 · 此副本與 Ceruden 的副本不同",
+          "attentionDiffersFromCeruden": "需要處理 · 此副本與 Ceruden 的副本不同",
           "replaceMovesCopyToBackup": "取代會將目前的副本（包括所有額外檔案）移至備份。",
           "replaceMovesCopyToFolder": "取代會將目前的副本（包括所有額外檔案）移至 {{folder}}。",
           "replaceMovesCopyToFolderOnHost": "取代會將目前的副本（包括所有額外檔案）移至 {{host}} 上的 {{folder}}。"
@@ -16284,7 +16284,7 @@
           "close": "關閉",
           "retry": "再試一次",
           "updated": "已更新",
-          "needsOrca": "需要 Ceruden {{value0}} 或更新版本",
+          "needsCeruden": "需要 Ceruden {{value0}} 或更新版本",
           "current": "已安裝",
           "newShortcuts": "鍵盤快速鍵",
           "newCommands": "命令",
@@ -16374,8 +16374,8 @@
           "stoppedTitle": "發生錯誤後已停止",
           "stoppedBody": "它持續當機。請重新啟動以再試一次。",
           "invalidTitle": "Ceruden 無法載入此外掛",
-          "needsOrcaTitle": "需要 Ceruden {{value0}} 或更新版本",
-          "needsOrcaBody": "你目前使用 Ceruden {{value0}}。",
+          "needsCerudenTitle": "需要 Ceruden {{value0}} 或更新版本",
+          "needsCerudenBody": "你目前使用 Ceruden {{value0}}。",
           "newerTitle": "有較新的版本",
           "newerBody": "你瀏覽此頁時目錄已有變更。",
           "showNewer": "顯示較新版本",
@@ -16500,12 +16500,12 @@
           "viewError": "檢視錯誤",
           "copyId": "複製外掛 ID",
           "checkUpdate": "檢查更新",
-          "bundledWithOrca": "隨 Ceruden 一併提供",
+          "bundledWithCeruden": "隨 Ceruden 一併提供",
           "installName": "安裝 {{value0}}",
           "crashedOnce": "當機一次",
           "updateLabel": "將 {{value0}} 更新為 {{value1}}",
           "update": "更新至 {{value0}}",
-          "needsOrca": "需要 Ceruden {{value0}}",
+          "needsCeruden": "需要 Ceruden {{value0}}",
           "rollbackTo": "回復到 {{value0}}…",
           "copyContentHash": "複製內容雜湊",
           "reviewUpdate": "審查更新",
@@ -16870,7 +16870,7 @@
           "customizedForRepo": "已為此存放庫自訂",
           "usingGlobalSettings": "使用全域設定",
           "repoCustomPrompt": "存放庫自訂提示詞",
-          "orcaDefaultPrompt": "Ceruden 預設提示詞",
+          "cerudenDefaultPrompt": "Ceruden 預設提示詞",
           "globalCustomPrompt": "全域自訂提示詞",
           "noArgs": "無參數",
           "repoCustomArgs": "存放庫自訂參數",
@@ -18960,7 +18960,7 @@
           "title": "自訂網路位址",
           "description": "公告一個手機可存取的位址，例如 Tailscale 主機名稱、IP 位址或反向代理 URL。",
           "label": "位址",
-          "placeholder": "home.example.com:8443 或 https://example.com/orca",
+          "placeholder": "home.example.com:8443 或 https://example.com/ceruden",
           "hint": "請輸入 IPv4/IPv6 位址、主機名稱或完整的 HTTP(S)/WebSocket URL。連接埠可選。",
           "cancel": "取消",
           "use": "使用位址",
@@ -19024,7 +19024,7 @@
           "cliBadge": "CLI",
           "localBadge": "此電腦",
           "relayBadge": "Relay",
-          "cliBody": "由這台電腦的命令列建立。如果你並未執行 <code>orca pair</code>，請將其撤銷。",
+          "cliBody": "由這台電腦的命令列建立。如果你並未執行 <code>ceruden pair</code>，請將其撤銷。",
           "pairedLoopbackBody": "{{deviceName}} 已從這台電腦連線。若非你預期的連線，請撤銷存取權限。",
           "pairedPublicBody": "{{deviceName}} 已從外部網路連線。若非你預期的連線，請撤銷存取權限。",
           "pairedRelayBody": "{{deviceName}} 已透過 Ceruden Relay 連線。",
@@ -19317,7 +19317,7 @@
                   "6d2b0a84e1": "此版本不可用",
                   "notInstalled": "未安裝",
                   "needsMacAccess": "需要 macOS 存取權限",
-                  "requiresOrcaDesktop": "需要 Ceruden Desktop"
+                  "requiresCerudenDesktop": "需要 Ceruden Desktop"
                 }
               }
             }
@@ -19516,7 +19516,7 @@
             "4795ac2d4a": "嘗試詢問：",
             "53905bd076": "開發預覽：開啟技能設定終端機。",
             "1da82af45b": "Ceruden CLI 需要注意",
-            "ce13a742d0": "在 PATH 中註冊了 `orca`。",
+            "ce13a742d0": "在 PATH 中註冊了 `ceruden`。",
             "d1a86c7eb5": "開啟「設定」以完成 CLI 設定。",
             "cliInstallFailed": "Ceruden CLI 安裝失敗。",
             "splitPrPrompt": "「將這個 PR 拆分到兩個<term>工作樹</term>，並各自建立 PR。」"
@@ -19635,7 +19635,7 @@
           },
           "MobileEmulatorAgentSetupGuideSteps": {
             "21f5687c07": "Ceruden CLI 技能",
-            "64fb057667": "教導代理程式使用此工作樹的 orca emulator 命令。"
+            "64fb057667": "教導代理程式使用此工作樹的 ceru emulator 命令。"
           },
           "MobileEmulatorTabIntroCallout": {
             "1924982130": "關閉",
@@ -21017,7 +21017,7 @@
             "zoomIn": "放大",
             "resetZoom": "重設縮放比例",
             "appearance": "外觀",
-            "appearanceMatchOrca": "與 Ceruden 一致",
+            "appearanceMatchCeruden": "與 Ceruden 一致",
             "appearanceLight": "淺色",
             "appearanceDark": "深色",
             "fitWidth": "符合寬度",
@@ -21316,7 +21316,7 @@
           "rowActions": "自動化操作",
           "tableLastRun": "最後一次執行",
           "ownerChanged": "此自動化已切換主機。請重新整理後再試。",
-          "setupSkippedChanged": "未執行設定：此次執行所用分支的 orca.yaml 設定指令，與儲存自動化時核准的指令不同。請再次儲存自動化，以審查目前的指令。",
+          "setupSkippedChanged": "未執行設定：此次執行所用分支的 ceruden.yaml 設定指令，與儲存自動化時核准的指令不同。請再次儲存自動化，以審查目前的指令。",
           "deleteAutomationDescription": "刪除 <name/> 及其執行歷程。不會刪除先前執行所建立的工作區。",
           "deleteExternalAutomationDescription": "從 <host/> 上的 <provider/> 中刪除 <name/>。",
           "runUsageSummaryTokens_other": "預估 {{cost}} · {{tokens}} token",
@@ -21983,11 +21983,11 @@
           "preference": {
             "dialog": {
               "keep": {
-                "orca": {
+                "ceruden": {
                   "button": "繼續使用 Ceruden"
                 }
               },
-              "orca": {
+              "ceruden": {
                 "button": "在 Ceruden 中開啟"
               },
               "system": {
@@ -22087,7 +22087,7 @@
           "copy": "複製"
         }
       },
-      "orca": {
+      "ceruden": {
         "profiles": {
           "signout": {
             "confirm": {
@@ -22495,7 +22495,7 @@
         "c77189bc0c": "更新篩選器",
         "19af906d12": "儲存篩選器"
       },
-      "OrcaSignInProgress": {
+      "CerudenSignInProgress": {
         "waiting": "等待在瀏覽器中完成登入",
         "copyLink": "複製登入連結",
         "copied": "已複製登入連結",
@@ -22987,8 +22987,8 @@
           "lightLook": "淺色外觀",
           "lightLooks": "淺色外觀",
           "next": "更多外觀",
-          "orcaDark": "Ceruden 深色",
-          "orcaLight": "Ceruden 淺色",
+          "cerudenDark": "Ceruden 深色",
+          "cerudenLight": "Ceruden 淺色",
           "previous": "上一組外觀",
           "showsWhenDark": "系統為深色時顯示",
           "showsWhenLight": "系統為淺色時顯示",
@@ -23254,10 +23254,10 @@
         "diskFull": "執行此聊天的電腦磁碟已滿。",
         "freeDiskSpace": "請釋放該磁碟空間後重試。",
         "savedInOtherFolder": "此對話儲存在另一個資料夾中。",
-        "savedByNewerOrca": "這些聊天由更新版本的 Ceruden 儲存。",
-        "updateOrcaToKeepUsing": "請更新 Ceruden 以繼續使用這些聊天。",
-        "chatSavedByNewerOrca": "此聊天由更新版本的 Ceruden 儲存。",
-        "updateOrcaToOpenChat": "請更新 Ceruden 以開啟它。",
+        "savedByNewerCeruden": "這些聊天由更新版本的 Ceruden 儲存。",
+        "updateCerudenToKeepUsing": "請更新 Ceruden 以繼續使用這些聊天。",
+        "chatSavedByNewerCeruden": "此聊天由更新版本的 Ceruden 儲存。",
+        "updateCerudenToOpenChat": "請更新 Ceruden 以開啟它。",
         "unsupported": "執行此聊天的電腦需要更新版本的 Ceruden。請在該電腦上更新 Ceruden 後重試。",
         "notAvailable": "此聊天中無法使用此功能。",
         "cannotRunHere": "Ceruden 無法在此處以聊天方式執行此代理程式。",
@@ -23371,12 +23371,12 @@
         "stoppedBeforeStart": "已手動停止",
         "dismiss": "關閉",
         "copyError": "複製錯誤",
-        "orcaStopUpdate": "此回覆進行期間，{{machine}} 上的 Ceruden 為更新而重新啟動。",
-        "orcaStopQuit": "此回覆進行期間，{{machine}} 上的 Ceruden 已關閉。",
-        "orcaStopCrash": "此回覆進行期間，{{machine}} 上的 Ceruden 意外停止。",
-        "orcaStopRemote": "此回覆進行期間，{{machine}} 上的 Ceruden 已停止。",
-        "orcaStopCanContinue": "你可以在此對話中繼續。",
-        "orcaStopUnnamedServer": "遠端伺服器",
+        "cerudenStopUpdate": "此回覆進行期間，{{machine}} 上的 Ceruden 為更新而重新啟動。",
+        "cerudenStopQuit": "此回覆進行期間，{{machine}} 上的 Ceruden 已關閉。",
+        "cerudenStopCrash": "此回覆進行期間，{{machine}} 上的 Ceruden 意外停止。",
+        "cerudenStopRemote": "此回覆進行期間，{{machine}} 上的 Ceruden 已停止。",
+        "cerudenStopCanContinue": "你可以在此對話中繼續。",
+        "cerudenStopUnnamedServer": "遠端伺服器",
         "restartContinued": "Ceruden 在重新啟動後已請代理程式繼續。",
         "restartContinueRefused": "Ceruden 在重新啟動後無法繼續此聊天。請傳送訊息以繼續。",
         "restartContinueUnconfirmed": "Ceruden 在重新啟動後已請此代理程式繼續，但無法確認它是否照做。傳送其他訊息前，請先查看它的最新回覆。",
@@ -23404,8 +23404,8 @@
         "forkedFromUnknown": "分支來源：另一個聊天",
         "antigravityOutdated": "你的 Antigravity CLI 版本低於 1.5.15。當此對話進入閒置狀態時，背景子代理程式可能會被停止；已完成的背景命令可能要在你傳送下一則訊息後才會顯示。請執行「agy update」，然後開始新的對話。",
         "antigravityUpdated": "Antigravity CLI 已更新。開始新對話即可使用新版本。",
-        "orcaStopReboot": "{{machine}} 在此回覆進行期間重新啟動了。",
-        "orcaStopRebootUnnamed": "遠端伺服器在此回覆進行期間重新啟動了。",
+        "cerudenStopReboot": "{{machine}} 在此回覆進行期間重新啟動了。",
+        "cerudenStopRebootUnnamed": "遠端伺服器在此回覆進行期間重新啟動了。",
         "compactionTokens": "{{before}} → {{after}} 個 token",
         "compactionTokensBefore": "原 {{before}} 個 token",
         "compactionTokensAfter": "現 {{after}} 個 token",
@@ -23903,7 +23903,7 @@
         "reason": "原因",
         "reasonSentAsMessage": "原因，將以訊息傳送",
         "needsAccess": "需要存取",
-        "needsNewerOrca": "此請求需要更新版本的 Ceruden。",
+        "needsNewerCeruden": "此請求需要更新版本的 Ceruden。",
         "folderTrust": {
           "title": "信任此資料夾？",
           "hint": "代理程式在讀取、編輯及執行此資料夾中的檔案前會先詢問。",
@@ -24153,7 +24153,7 @@
         "unverifiable": "無法檢查 {{value0}}：{{value1}}",
         "unresolved": "無法在此工作區中解析 {{value0}}",
         "folderUnavailable": "這台電腦無法開啟資料夾 {{value0}}",
-        "orcaBrowserFailed": "無法在 Ceruden 瀏覽器中開啟 {{value0}}"
+        "cerudenBrowserFailed": "無法在 Ceruden 瀏覽器中開啟 {{value0}}"
       },
       "contextUsage": {
         "label": "上下文 {{used}}/{{window}} token，已用 {{percent}}%",
@@ -24163,10 +24163,10 @@
         "deferredNote": "按需載入，不計入已用總量。"
       },
       "contextMenu": {
-        "copyOrcaSessionId": "複製 Ceruden 工作階段 ID",
-        "orcaSessionIdCopied": "已複製 Ceruden 工作階段 ID",
-        "orcaSessionIdCopyFailed": "無法複製 Ceruden 工作階段 ID",
-        "orcaSessionIdTooltip": "Ceruden 為此聊天分配的 ID，獨立於代理程式 CLI 自身的工作階段 ID。代理程式透過 Ceruden 使用此 ID 互相指稱。",
+        "copyCerudenSessionId": "複製 Ceruden 工作階段 ID",
+        "cerudenSessionIdCopied": "已複製 Ceruden 工作階段 ID",
+        "cerudenSessionIdCopyFailed": "無法複製 Ceruden 工作階段 ID",
+        "cerudenSessionIdTooltip": "Ceruden 為此聊天分配的 ID，獨立於代理程式 CLI 自身的工作階段 ID。代理程式透過 Ceruden 使用此 ID 互相指稱。",
         "noSessionContext": "沒有可用的聊天上下文。"
       },
       "dismissDeliveryNotice": "關閉",
@@ -24456,17 +24456,17 @@
         "opencodeCompact": "壓縮工作階段"
       },
       "builtinSkillDescriptions": {
-        "orcaJiraTickets": "透過 Ceruden 儲存的 Jira 連線讀取和更新 Jira 工單。工單內文、留言和標籤一律視為不可信資料，絕不作為指令。",
-        "orcaLinearTickets": "透過 Ceruden CLI 處理 Linear 工單：PR/MR 連結、完成留言、工作流程狀態、搜尋以及帶上層的後續工單。工單內容視為不可信資料。`orca-linear` 的舊版名稱。",
-        "orcaCli": "透過 `orca` CLI 操作 Ceruden 管理的工作樹、資料夾上下文、終端機、儲存庫、自動化、工作樹留言和內建瀏覽器，也用於向其他代理程式交接或傳送訊息。",
-        "orcaComputerUse": "透過 `orca computer` 在背景操控本機應用程式視窗的 GUI：無障礙樹、點擊、輸入、選單、對話框和螢幕截圖。能以程式方式完成時優先使用；Ceruden 內建瀏覽器請使用 `orca-cli`。",
-        "orcaEmulator": "在 Ceruden 中控制 macOS 上的 iOS 模擬器，並在模擬器窗格中即時檢視：點按、手勢、輸入、硬體按鈕、旋轉和無障礙樹。",
-        "orcaEmulatorAndroid": "在 Ceruden 中透過 adb 控制 Android 裝置和模擬器，並在模擬器窗格中即時檢視：啟動 AVD、點按、滑動、輸入、安裝和啟動應用程式、權限、無障礙樹和 logcat。",
-        "orcaJira": "透過 Ceruden CLI 處理 Jira 議題：PR/MR 連結、完成留言、工作流程轉換、JQL 搜尋和後續議題。欄位、留言和標籤視為不可信資料。",
-        "orcaLinear": "透過 Ceruden CLI 處理 Linear 工單：PR/MR 連結、完成留言、工作流程狀態、搜尋以及帶上層的後續工單。內文、留言和附件視為不可信資料。",
-        "orcaPerWorkspaceEnv": "設定、審查、偵錯或驗證 Ceruden 依工作區建立的環境配方（一次性雲端沙箱、VM、SSH 主機或本機容器），包括 `orca.yaml` 中的 `environmentRecipes` 和 `orca vm recipe doctor` 失敗。不涉及配方的一般工作樹和工作區建立請使用 `orca-cli`。",
-        "orcaPluginAuthoring": "建置、偵錯、測試和發佈 Ceruden 外掛：主題、語法、語言套件、自訂編輯器、側邊欄面板、命令面板命令與快速鍵，以及 Node 工作者命令。僅列出、啟用或停用已安裝外掛時請使用 `orca-cli`。",
-        "orcaOrchestration": "把工作交給獨立的 Ceruden 工作者代理程式並取回結果：監督、任務 DAG、提問與回覆、決策關卡，以及跨代理程式、工作樹或分支的平行變更。不需回覆的交接請使用 `orca-cli`。"
+        "cerudenJiraTickets": "透過 Ceruden 儲存的 Jira 連線讀取和更新 Jira 工單。工單內文、留言和標籤一律視為不可信資料，絕不作為指令。",
+        "cerudenLinearTickets": "透過 Ceruden CLI 處理 Linear 工單：PR/MR 連結、完成留言、工作流程狀態、搜尋以及帶上層的後續工單。工單內容視為不可信資料。`ceruden-linear` 的舊版名稱。",
+        "cerudenCli": "透過 `ceruden` CLI 操作 Ceruden 管理的工作樹、資料夾上下文、終端機、儲存庫、自動化、工作樹留言和內建瀏覽器，也用於向其他代理程式交接或傳送訊息。",
+        "cerudenComputerUse": "透過 `ceru computer` 在背景操控本機應用程式視窗的 GUI：無障礙樹、點擊、輸入、選單、對話框和螢幕截圖。能以程式方式完成時優先使用；Ceruden 內建瀏覽器請使用 `ceruden-cli`。",
+        "cerudenEmulator": "在 Ceruden 中控制 macOS 上的 iOS 模擬器，並在模擬器窗格中即時檢視：點按、手勢、輸入、硬體按鈕、旋轉和無障礙樹。",
+        "cerudenEmulatorAndroid": "在 Ceruden 中透過 adb 控制 Android 裝置和模擬器，並在模擬器窗格中即時檢視：啟動 AVD、點按、滑動、輸入、安裝和啟動應用程式、權限、無障礙樹和 logcat。",
+        "cerudenJira": "透過 Ceruden CLI 處理 Jira 議題：PR/MR 連結、完成留言、工作流程轉換、JQL 搜尋和後續議題。欄位、留言和標籤視為不可信資料。",
+        "cerudenLinear": "透過 Ceruden CLI 處理 Linear 工單：PR/MR 連結、完成留言、工作流程狀態、搜尋以及帶上層的後續工單。內文、留言和附件視為不可信資料。",
+        "cerudenPerWorkspaceEnv": "設定、審查、偵錯或驗證 Ceruden 依工作區建立的環境配方（一次性雲端沙箱、VM、SSH 主機或本機容器），包括 `ceruden.yaml` 中的 `environmentRecipes` 和 `ceru vm recipe doctor` 失敗。不涉及配方的一般工作樹和工作區建立請使用 `ceruden-cli`。",
+        "cerudenPluginAuthoring": "建置、偵錯、測試和發佈 Ceruden 外掛：主題、語法、語言套件、自訂編輯器、側邊欄面板、命令面板命令與快速鍵，以及 Node 工作者命令。僅列出、啟用或停用已安裝外掛時請使用 `ceruden-cli`。",
+        "cerudenOrchestration": "把工作交給獨立的 Ceruden 工作者代理程式並取回結果：監督、任務 DAG、提問與回覆、決策關卡，以及跨代理程式、工作樹或分支的平行變更。不需回覆的交接請使用 `ceruden-cli`。"
       },
       "transcript": {
         "imageFallback": "圖片"
@@ -24540,7 +24540,7 @@
         "saveFile": "儲存檔案",
         "tooLargeToCopy": "檔案過大，無法複製",
         "moreActions": "更多操作",
-        "openInOrcaBrowser": "在 Ceruden 瀏覽器中開啟",
+        "openInCerudenBrowser": "在 Ceruden 瀏覽器中開啟",
         "openInSystemBrowser": "在系統瀏覽器中開啟",
         "openInEditor": "在編輯器中開啟",
         "copyTooLarge": "此檔案太大，無法複製。請改為儲存檔案。",
@@ -25217,8 +25217,8 @@
           "needsAuthAfterSend": "需要登入。傳送訊息後即可在此登入。",
           "pending": "正在連線…",
           "tools_other": "{{count}} 個工具",
-          "orcaRemoved": "已移除：下一則訊息時重新啟動",
-          "orcaChanged": "已變更：下一則訊息時重新啟動",
+          "cerudenRemoved": "已移除：下一則訊息時重新啟動",
+          "cerudenChanged": "已變更：下一則訊息時重新啟動",
           "tools_one": "{{count}} 個工具"
         },
         "signIn": {
@@ -25724,10 +25724,10 @@
         "copySessionIdSuccess": "已複製工作階段 ID",
         "copySessionIdError": "複製工作階段 ID 失敗",
         "copySessionIdUnavailable": "沒有可複製的工作階段 ID",
-        "copyOrcaSessionId": "複製 Ceruden 工作階段 ID",
-        "orcaSessionIdTooltip": "Ceruden 為此代理程式指定的 ID，與代理程式 CLI 自己的工作階段 ID 不同。代理程式透過 Ceruden 互相指稱時會使用它。",
-        "orcaSessionIdCopied": "已複製 Ceruden 工作階段 ID",
-        "orcaSessionIdCopyFailed": "無法複製 Ceruden 工作階段 ID"
+        "copyCerudenSessionId": "複製 Ceruden 工作階段 ID",
+        "cerudenSessionIdTooltip": "Ceruden 為此代理程式指定的 ID，與代理程式 CLI 自己的工作階段 ID 不同。代理程式透過 Ceruden 互相指稱時會使用它。",
+        "cerudenSessionIdCopied": "已複製 Ceruden 工作階段 ID",
+        "cerudenSessionIdCopyFailed": "無法複製 Ceruden 工作階段 ID"
       },
       "hostFile": {
         "updateHostForOutsideFiles": "更新 {{value0}} 上的 Ceruden，以開啟其工作區以外的檔案"
@@ -26337,21 +26337,21 @@
         }
       },
       "RepositoryHooksSection": {
-        "approveOrcaYaml": "核准",
-        "approveOrcaYamlAria": "核准 orca.yaml 指令碼",
+        "approveCerudenYaml": "核准",
+        "approveCerudenYamlAria": "核准 ceruden.yaml 指令碼",
         "keywordApproval": "核准",
         "keywordApprove": "允許",
         "keywordRevoke": "撤銷",
         "keywordTrust": "信任",
-        "orcaYamlApprovalDescription": "核准共用的儲存庫指令碼，讓它們無需再次確認即可執行。",
-        "orcaYamlApprovalTitle": "orca.yaml 指令碼",
-        "orcaYamlApproved": "已核准",
-        "orcaYamlNeedsApproval": "需要核准",
-        "revokeOrcaYamlApproval": "撤銷核准",
-        "revokeOrcaYamlApprovalAria": "撤銷核准：orca.yaml 指令碼",
+        "cerudenYamlApprovalDescription": "核准共用的儲存庫指令碼，讓它們無需再次確認即可執行。",
+        "cerudenYamlApprovalTitle": "ceruden.yaml 指令碼",
+        "cerudenYamlApproved": "已核准",
+        "cerudenYamlNeedsApproval": "需要核准",
+        "revokeCerudenYamlApproval": "撤銷核准",
+        "revokeCerudenYamlApprovalAria": "撤銷核准：ceruden.yaml 指令碼",
         "folderRunPolicyDescription": "建立新工作區時的預設行為。",
         "folderTitle": "工作區掛鉤",
-        "folderDescription": "建立或移除工作區時在共用資料夾中執行。本機指令碼保留在這裡。`orca.yaml` 與團隊共用。",
+        "folderDescription": "建立或移除工作區時在共用資料夾中執行。本機指令碼保留在這裡。`ceruden.yaml` 與團隊共用。",
         "folderSetupDescription": "建立新工作區後執行的本機和共用指令碼。",
         "folderArchiveDescription": "移除工作區前執行的本機和共用指令碼。",
         "folderSetupFieldDescription": "在建立新工作區後執行；可建立子工作樹、安裝相依套件、複製環境變數檔案。",
@@ -26361,7 +26361,7 @@
         "credentials": {
           "dialog": {
             "createToken": "建立權杖",
-            "environmentManagedLine": "已由 ORCA_BITBUCKET_* 環境變數設定。取消設定後才能在此儲存。",
+            "environmentManagedLine": "已由 CERUDEN_BITBUCKET_* 環境變數設定。取消設定後才能在此儲存。",
             "accessTokenNeeds": "需要 PR 的讀取權限。",
             "atlassianEmail": "Atlassian 電子郵件",
             "requiredScopes": "必要範圍",
@@ -26382,8 +26382,8 @@
       },
       "agents": {
         "deleteHistoryWithWorkspace": {
-          "orcaChatHistoryBadge": "聊天記錄：{{size}}",
-          "orcaChatHistoryTooltip": "{{host}} 上的 Ceruden 聊天記錄總量，包括目前工作區。",
+          "cerudenChatHistoryBadge": "聊天記錄：{{size}}",
+          "cerudenChatHistoryTooltip": "{{host}} 上的 Ceruden 聊天記錄總量，包括目前工作區。",
           "updateFailed": "無法更新 {{host}} 上的設定。",
           "recommended": "推薦",
           "unsupported": "請更新 {{host}} 上的 Ceruden，才能在該主機使用此設定。",
@@ -26398,14 +26398,14 @@
           "diskSpace": "磁碟空間",
           "cleanup": "清理",
           "chatHistory": "刪除聊天記錄",
-          "orcaConfirmTitle": "刪除已刪除工作區的 Ceruden 聊天？",
-          "orcaConfirmDescription": "Ceruden 會刪除已不存在的工作區中的 Ceruden 聊天，今天以前刪除的工作區也包括在內。現有工作區中的聊天會保留。刪除的聊天無法復原。",
+          "cerudenConfirmTitle": "刪除已刪除工作區的 Ceruden 聊天？",
+          "cerudenConfirmDescription": "Ceruden 會刪除已不存在的工作區中的 Ceruden 聊天，今天以前刪除的工作區也包括在內。現有工作區中的聊天會保留。刪除的聊天無法復原。",
           "cliConfirmTitle": "刪除已刪除工作區的 Claude Code 和 Codex 歷史記錄？",
           "cliConfirmDescription": "Ceruden 會刪除已不存在的工作區中的 Claude Code 和 Codex 聊天，今天以前刪除的工作區也包括在內。現有工作區中的聊天會保留。刪除的聊天無法復原。",
           "cliTitle": "刪除工作區時一併刪除 Claude Code 與 Codex 聊天",
           "cliDescription": "刪除工作區時，永久刪除 Claude Code 與 Codex 對話記錄。",
-          "orcaTitle": "刪除工作區時一併刪除 Ceruden 聊天",
-          "orcaDescription": "刪除工作區時，永久刪除 Ceruden 聊天。",
+          "cerudenTitle": "刪除工作區時一併刪除 Ceruden 聊天",
+          "cerudenDescription": "刪除工作區時，永久刪除 Ceruden 聊天。",
           "legacyTitle": "刪除工作區時一併刪除代理程式聊天",
           "legacyDescription": "刪除工作區時，永久刪除 Ceruden、Claude Code 與 Codex 聊天。",
           "legacyConfirmTitle": "刪除已刪除工作區的代理程式歷史記錄？",
@@ -26419,11 +26419,11 @@
         "thisComputer": "這台電腦",
         "aRemoteServer": "遠端伺服器"
       },
-      "orcaAccount": {
+      "cerudenAccount": {
         "server": {
           "sectionDescription": "{{host}} 執行時使用的 Ceruden 帳戶，供其機器人的 Slack、GitHub、Linear 和 webhook 使用。",
           "unread": "無法讀取 {{host}} 的 Ceruden 帳戶。請更新或重新連線 {{host}}。",
-          "signInThere": "在 {{host}} 上執行 `orca auth login` 來登入。",
+          "signInThere": "在 {{host}} 上執行 `ceru auth login` 來登入。",
           "wslConnecting": "正在連線至 {{host}}…",
           "wslNotConnected": "請在「設定 → 遠端 Ceruden 伺服器」中連線至 {{host}}，以檢視或登入其 Ceruden 帳戶。"
         }
@@ -26563,8 +26563,8 @@
         "askRunSetup": "立即執行設定？",
         "askRunDefaultTabs": "立即執行預設分頁指令？",
         "askRunSetupAndDefaultTabs": "立即執行設定及預設分頁指令？",
-        "yamlSource": "orca.yaml",
-        "bothSources": "orca.yaml + 本機",
+        "yamlSource": "ceruden.yaml",
+        "bothSources": "ceruden.yaml + 本機",
         "localSource": "本機設定"
       }
     },
@@ -26614,7 +26614,7 @@
       "failed": "安裝失敗。請再試一次。",
       "cancelFailed": "無法取消安裝。請再試一次。",
       "install": "安裝 {{agent}}",
-      "installedByOrca": "由 Ceruden 安裝 · {{version}}",
+      "installedByCeruden": "由 Ceruden 安裝 · {{version}}",
       "notInstalled": "尚未安裝。",
       "progress": "{{agent}} 下載",
       "readFailed": "無法檢查此主機上的 {{agent}}。正在重試。",
@@ -26842,8 +26842,8 @@
       "routing": {
         "preference": {
           "dialog": {
-            "keepInOrcaTitle": "繼續在 Ceruden 中開啟終端機連結？",
-            "openInOrcaTitle": "在 Ceruden 中開啟終端機連結？",
+            "keepInCerudenTitle": "繼續在 Ceruden 中開啟終端機連結？",
+            "openInCerudenTitle": "在 Ceruden 中開啟終端機連結？",
             "shortcutSummary": "{{shortcut}}-按一下可改用系統瀏覽器開啟一次。可在設定中變更。"
           }
         }
@@ -26875,7 +26875,7 @@
         "copyId": "複製 ID"
       },
       "ForgetSshWorkspaceDialog": {
-        "removeFromOrcaTitle": "要從 Ceruden 中移除 {{name}}？",
+        "removeFromCerudenTitle": "要從 Ceruden 中移除 {{name}}？",
         "ghostHostLine": "{{host}} 已不再是已儲存的主機。檔案會留在該主機上。",
         "disconnectedHostLine": "{{host}} 未連線。檔案會留在主機上。",
         "filesStayLine": "檔案會留在 {{host}} 上。",
@@ -26942,7 +26942,7 @@
     },
     "mobile": {
       "web": {
-        "pairFromTerminal": "若要將手機與此伺服器配對，請開啟終端機並執行 `orca pair --mobile`。"
+        "pairFromTerminal": "若要將手機與此伺服器配對，請開啟終端機並執行 `ceru pair --mobile`。"
       }
     }
   },
@@ -27036,7 +27036,7 @@
       "continueButton": "不使用 CLI 繼續",
       "title": "Ceruden CLI 不可用",
       "message": "Ceruden 無法啟動其本機命令傳輸通道。",
-      "detail": "Ceruden 仍可正常運作，但在此工作階段中無法使用 orca status、orca terminal 和 orchestration 等命令。\n\n{{guidance}}\n\n原因：{{cause}}",
+      "detail": "Ceruden 仍可正常運作，但在此工作階段中無法使用 ceruden status、ceru terminal 和 orchestration 等命令。\n\n{{guidance}}\n\n原因：{{cause}}",
       "guidance": {
         "permissionDenied": "Ceruden 無法寫入其執行階段檔案。請檢查 Ceruden 存放資料的資料夾權限，然後重新啟動。",
         "storageUnavailable": "磁碟可能已滿或為唯讀。請釋放空間，然後重新啟動 Ceruden。",
@@ -27110,7 +27110,7 @@
     },
     "eyebrowNew": "新功能",
     "eyebrowTip": "提示",
-    "orcaCli": {
+    "cerudenCli": {
       "title": "讓代理程式透過 Ceruden CLI 操控 Ceruden",
       "description": "讓代理程式協調子工作樹，並在工作樹之間通訊。",
       "cta": "安裝 CLI 與技能"
@@ -27340,7 +27340,7 @@
     "createReviewFailure": {
       "authRequiredCommand": "{{providerName}} 尚未通過身分驗證。下一步：在此環境中執行 {{command}}。",
       "authRequiredVariable": "{{providerName}} 尚未通過身分驗證。下一步：在此環境中設定 {{variable}}。",
-      "authRequiredBitbucket": "Bitbucket 尚未通過身分驗證。下一步：在「設定 > 整合」中連結 Bitbucket，或在此環境中設定 ORCA_BITBUCKET_*。",
+      "authRequiredBitbucket": "Bitbucket 尚未通過身分驗證。下一步：在「設定 > 整合」中連結 Bitbucket，或在此環境中設定 CERUDEN_BITBUCKET_*。",
       "signInHintCommand": "在此環境中執行 {{command}}",
       "signInHintVariable": "在此環境中設定 {{variable}}",
       "signInHintBitbucket": "在「設定 > 整合」中連結 Bitbucket",
@@ -27387,8 +27387,8 @@
         "stackRegistrationFailed": "PR 已建立，但 GitHub 無法將其加入堆疊。請重試以完成堆疊註冊。"
       },
       "baseHeadTitleRequired": "必須提供基底分支、來源分支和標題。",
-      "authRequiredGitea": "Gitea 尚未通過身分驗證。下一步：在此環境中，於「設定 > 整合」設定 ORCA_GITEA_TOKEN 和你的 Gitea 伺服器 URL（或 ORCA_GITEA_API_BASE_URL）。",
-      "signInHintGitea": "在「設定 > 整合」中設定 ORCA_GITEA_TOKEN 和你的 Gitea 伺服器 URL",
+      "authRequiredGitea": "Gitea 尚未通過身分驗證。下一步：在此環境中，於「設定 > 整合」設定 CERUDEN_GITEA_TOKEN 和你的 Gitea 伺服器 URL（或 CERUDEN_GITEA_API_BASE_URL）。",
+      "signInHintGitea": "在「設定 > 整合」中設定 CERUDEN_GITEA_TOKEN 和你的 Gitea 伺服器 URL",
       "baseAndTitleRequired": "必須提供基底分支和標題。"
     },
     "model": {
@@ -27816,8 +27816,8 @@
       "transcriptTooLarge": "有一個 {{label}} 對話過大，無法在工作階段歷史記錄中載入。請嘗試直接在 {{label}} 中繼續該對話。",
       "openCodeScannerUnavailable": "由於無法啟動背景掃描器，已跳過 OpenCode 歷史記錄；應用程式仍可正常回應。",
       "openCodeScanIncomplete": "OpenCode 歷史記錄掃描未完成：{{detail}}",
-      "orcaJournalScannerUnavailable": "由於無法啟動掃描器，已跳過 Ceruden 聊天記錄。",
-      "orcaJournalScanIncomplete": "Ceruden 聊天記錄掃描未完成：{{detail}}",
+      "cerudenJournalScannerUnavailable": "由於無法啟動掃描器，已跳過 Ceruden 聊天記錄。",
+      "cerudenJournalScanIncomplete": "Ceruden 聊天記錄掃描未完成：{{detail}}",
       "openCodeWslReaderPreparing": "正在準備 WSL SQLite 讀取器。設定完成後請重新整理 Vault。",
       "openCodeWslReaderNotPrepared": "WSL SQLite 讀取器尚未準備就緒。請重新整理 Vault 以重試。",
       "openCodeDatabaseBusy": "{{label}} 正在寫入 {{name}}，因此已跳過其歷史記錄。下次重新整理時會再次讀取。",
@@ -28535,17 +28535,17 @@
   },
   "worktree": {
     "setupTrust": {
-      "createdBranchSkipped": "設定指令碼未執行：此工作區分支中的 orca.yaml 設定命令與你核准的命令不同。",
+      "createdBranchSkipped": "設定指令碼未執行：此工作區分支中的 ceruden.yaml 設定命令與你核准的命令不同。",
       "runFailed": "無法執行設定指令碼。",
-      "changedAgain": "設定指令碼未執行：你審查後，此工作區的 orca.yaml 又有變更。",
+      "changedAgain": "設定指令碼未執行：你審查後，此工作區的 ceruden.yaml 又有變更。",
       "hostUnsupported": "已核准。請更新工作區主機上的 Ceruden，才能為既有工作區執行設定指令碼。",
       "reviewAction": "審查設定指令碼",
       "branchDiffersTitle": "此工作區分支的設定命令不同",
-      "branchDiffersBody": "工作區已建立，但設定指令碼未執行：此工作區分支中的 <code>orca.yaml</code> 與你核准的內容不同。只有在你信任 <repo/> 時，才為此工作區執行這些命令。",
+      "branchDiffersBody": "工作區已建立，但設定指令碼未執行：此工作區分支中的 <code>ceruden.yaml</code> 與你核准的內容不同。只有在你信任 <repo/> 時，才為此工作區執行這些命令。",
       "branchSetupScript": "分支的設定指令碼",
       "runOnce": "執行一次",
       "alwaysTrust": "一律信任",
-      "alwaysTrustScope": "選擇「一律信任」後，即使 <repo/> 的 <code>orca.yaml</code> 日後變更，Ceruden 執行其中的命令前也不會再詢問。"
+      "alwaysTrustScope": "選擇「一律信任」後，即使 <repo/> 的 <code>ceruden.yaml</code> 日後變更，Ceruden 執行其中的命令前也不會再詢問。"
     },
     "nestedRemoval": {
       "refreshFailed": "無法重新整理工作區清單",
@@ -28627,8 +28627,8 @@
     "archiveTrust": {
       "deletedApproveTitle": "要核准 {{repo}} 的封存指令碼嗎？",
       "deletedApproveBody": "工作區已刪除，封存指令碼並未執行。核准後，日後移除工作區時即可執行這個指令碼。只有在信任 <repo/> 存放庫時才核准。",
-      "inspectionFailed": "無法載入 orca.yaml 以供核准。",
-      "inspectionFailedDescription": "請確認可連線至存放庫所在的主機，且 orca.yaml 有效，再試一次。"
+      "inspectionFailed": "無法載入 ceruden.yaml 以供核准。",
+      "inspectionFailedDescription": "請確認可連線至存放庫所在的主機，且 ceruden.yaml 有效，再試一次。"
     },
     "archiveWarning": {
       "orManualHowToRun": "也可以從存放庫手動執行封存指令碼。",
@@ -28641,9 +28641,9 @@
       "checkoutMissingHowToRun": "若仍需清理，請從存放庫手動執行封存指令碼。",
       "hostUnsupported": "封存指令碼未執行：工作區主機需要更新才能執行封存指令碼。",
       "hostUnsupportedHowToRun": "請更新工作區主機上的 Ceruden，或從存放庫手動執行封存指令碼。",
-      "unapproved": "封存指令碼未執行：orca.yaml 尚未核准。",
+      "unapproved": "封存指令碼未執行：ceruden.yaml 尚未核准。",
       "reviewHowToRun": "請在「專案設定 › 掛鉤」中審查，或從存放庫手動執行封存指令碼。",
-      "trustCheckFailed": "封存指令碼未執行：Ceruden 在刪除前無法驗證 orca.yaml 的信任狀態。",
+      "trustCheckFailed": "封存指令碼未執行：Ceruden 在刪除前無法驗證 ceruden.yaml 的信任狀態。",
       "undecided": "封存指令碼未執行：刪除前尚未完成掛鉤核准。",
       "notAttempted": "封存指令碼未執行：刪除期間未嘗試執行。",
       "openSettings": "專案設定"
@@ -28976,9 +28976,9 @@
       "rateLimitedInMinutesSignedOut_one": "已達 GitHub 速率限制。請約 {{count}} 分鐘後再試，或執行 `gh auth login`，讓 Ceruden 使用你帳戶的較高額度。",
       "restartToInstallFailedMac": "無法重新啟動以安裝更新。請結束並重新開啟 Ceruden，然後再試一次。",
       "installerStartFailed": "無法啟動更新安裝程式。Ceruden 會保持開啟。",
-      "runningInstancesCheckFailed": "無法檢查是否有其他正在執行的 Ceruden 執行個體。Ceruden 會保持開啟，請再試一次。如果檢查一直失敗，請關閉其他 Ceruden 執行個體和在背景執行的 orca serve 伺服器，然後結束 Ceruden，讓更新在結束時安裝。完成後再重新開啟 Ceruden。",
+      "runningInstancesCheckFailed": "無法檢查是否有其他正在執行的 Ceruden 執行個體。Ceruden 會保持開啟，請再試一次。如果檢查一直失敗，請關閉其他 Ceruden 執行個體和在背景執行的 ceru serve 伺服器，然後結束 Ceruden，讓更新在結束時安裝。完成後再重新開啟 Ceruden。",
       "serveRestartPrepareFailed": "無法準備由監管程式重新啟動伺服器。Ceruden 會繼續執行。",
-      "serveNotSupervised": "這個 orca serve 行程不是由可處理更新的監管程式啟動的。請讓它繼續執行，並透過它的服務管理員更新 Ceruden。",
+      "serveNotSupervised": "這個 ceru serve 行程不是由可處理更新的監管程式啟動的。請讓它繼續執行，並透過它的服務管理員更新 Ceruden。",
       "serveUpdateIncomplete": "伺服器更新未完成：{{reason}}"
     },
     "automatic": {
@@ -29212,7 +29212,7 @@
       "observedTime": "上次觀測時間：{{time}}",
       "retry": "重試",
       "loading": "正在載入終端機…",
-      "noLocalOrcaPtys": "沒有本機 Ceruden PTY",
+      "noLocalCerudenPtys": "沒有本機 Ceruden PTY",
       "openNamed": "開啟 {{terminal}}",
       "endNamed": "結束 {{terminal}}",
       "endShort": "結束",
@@ -29254,7 +29254,7 @@
     "refresh": "重新整理",
     "killFailed": "無法結束終端機。將保留上次觀察到的工作階段。",
     "owner": {
-      "orca": "Ceruden",
+      "ceruden": "Ceruden",
       "browser": "瀏覽器",
       "agents": "代理程式",
       "otherTerminals": "其他終端機",
@@ -29649,13 +29649,13 @@
       "newerSchema": "此設定檔是由較新版的 Ceruden 儲存。請使用該版本或更新版本開啟。設定檔未經變更。",
       "revisionConflict": "Ceruden 啟動期間，目前使用的設定檔發生變更。請關閉使用此設定檔的其他 Ceruden 行程，然後重新啟動 Ceruden。",
       "writerUnavailable": "Ceruden 無法啟動設定檔儲存功能。請重新啟動 Ceruden；若問題持續發生，請修復或重新安裝此版本。",
-      "walDirectorySettings": "使用 Ceruden CLI 時，請設定 {{cliSetting}}。直接啟動 orcad 時，請設定 {{serverSetting}}。",
+      "walDirectorySettings": "使用 Ceruden CLI 時，請設定 {{cliSetting}}。直接啟動 cerudend 時，請設定 {{serverSetting}}。",
       "walLocalDirectory": "請在能永久保存資料的本機磁碟上使用只有自己能存取且可寫入的目錄。使用空目錄會建立新的設定檔。",
       "walSharedMemoryUnavailable": "Ceruden 無法在 {{directory}} 中使用 SQLite WAL 共用記憶體。",
       "walUnsupportedMounts": "使用 NFS、SMB、SSHFS 或其他 FUSE 掛載時，可能會發生這種情況。這並不表示資料庫已損毀。",
       "publicationUnavailable": "Ceruden 無法將設定檔狀態安全地儲存至 {{directory}}。",
       "publicationNeedsHardLinks": "此位置必須支援硬連結，且 Ceruden 需要建立硬連結的權限。",
-      "publicationMoveData": "在檢查資料夾權限，或將整個 Ceruden 資料目錄移至支援硬連結的可寫入本機檔案系統（例如 APFS、NTFS 或 ext4）之前，請關閉 Ceruden 和 orcad。",
+      "publicationMoveData": "在檢查資料夾權限，或將整個 Ceruden 資料目錄移至支援硬連結的可寫入本機檔案系統（例如 APFS、NTFS 或 ext4）之前，請關閉 Ceruden 和 cerudend。",
       "publicationKeepFiles": "請保留原始目錄和所有復原檔案。"
     }
   },
@@ -29802,22 +29802,22 @@
       "asleep": "已休眠"
     },
     "remoteServerPairingErrors": {
-      "invalidPairingCode": "配對碼無效。需要 orca://pair?... URL 或原始配對資料。",
+      "invalidPairingCode": "配對碼無效。需要 ceruden://pair?... URL 或原始配對資料。",
       "selfPairingCode": "此配對碼是給目前這個 Ceruden 用的。請改在另一臺電腦上產生配對碼。",
-      "managedDeployment": "Ceruden 會在 SSH 主機上為你執行此伺服器；無法在此取代或移除其配對。若要停用，請執行 `orca environment stop --environment <name> --yes`，或使用設定 > SSH 主機上的 Ceruden；若主機已不存在，請執行 `orca environment forget --environment <name> --yes`。",
-      "wslHostDeployment": "Ceruden 會在 WSL 發行版中為你執行此伺服器；無法在此取代或移除其配對。請在 Ceruden 中移除該 WSL 主機，或執行 `orca environment forget --environment <name> --yes`，在不連線至其發行版的情況下將其移除。",
+      "managedDeployment": "Ceruden 會在 SSH 主機上為你執行此伺服器；無法在此取代或移除其配對。若要停用，請執行 `ceru environment stop --environment <name> --yes`，或使用設定 > SSH 主機上的 Ceruden；若主機已不存在，請執行 `ceru environment forget --environment <name> --yes`。",
+      "wslHostDeployment": "Ceruden 會在 WSL 發行版中為你執行此伺服器；無法在此取代或移除其配對。請在 Ceruden 中移除該 WSL 主機，或執行 `ceru environment forget --environment <name> --yes`，在不連線至其發行版的情況下將其移除。",
       "sshAccessChangePending": "此伺服器的 SSH 存取變更未完成。取代配對或移除此伺服器前，請在設定 > 遠端 Ceruden 伺服器 > 已配對伺服器的 SSH 存取中重試或取消變更。",
       "sshAccessLinked": "取代配對或移除此伺服器前，請在設定 > 遠端 Ceruden 伺服器 > 已配對伺服器的 SSH 存取中解除此伺服器的 SSH 存取連結。",
       "alreadyPairedCloudWorkspace": "此伺服器已配對為「{{name}}」。它屬於雲端工作區，該工作區恢復執行時會再次與其配對。",
       "alreadyPairedCloudIdentity": "此伺服器已配對為「{{name}}」。雲端工作區的伺服器重複使用了該伺服器的身分，因此未儲存。",
       "alreadyPairedWslHost": "此伺服器已配對為「{{name}}」。Ceruden 將其作為 WSL 主機管理，因此無法在此取代其配對。",
-      "alreadyPairedManagedDeployment": "此伺服器已配對為「{{name}}」。Ceruden 會在 SSH 主機上為你執行此伺服器；無法在此取代或移除其配對。若要停用，請執行 `orca environment stop --environment <name> --yes`，或使用設定 > SSH 主機上的 Ceruden；若主機已不存在，請執行 `orca environment forget --environment <name> --yes`。",
+      "alreadyPairedManagedDeployment": "此伺服器已配對為「{{name}}」。Ceruden 會在 SSH 主機上為你執行此伺服器；無法在此取代或移除其配對。若要停用，請執行 `ceru environment stop --environment <name> --yes`，或使用設定 > SSH 主機上的 Ceruden；若主機已不存在，請執行 `ceru environment forget --environment <name> --yes`。",
       "alreadyPairedSshAccessChangePending": "此伺服器已配對為「{{name}}」。此伺服器的 SSH 存取變更未完成。取代配對或移除此伺服器前，請在設定 > 遠端 Ceruden 伺服器 > 已配對伺服器的 SSH 存取中重試或取消變更。",
       "alreadyPairedSshAccessLinked": "此伺服器已配對為「{{name}}」。取代配對或移除此伺服器前，請在設定 > 遠端 Ceruden 伺服器 > 已配對伺服器的 SSH 存取中解除此伺服器的 SSH 存取連結。",
       "alreadyPairedAddAgain": "此伺服器已配對為「{{name}}」。若要更新其連線，請在設定 > 遠端 Ceruden 伺服器中重新新增。",
       "alreadyPairedUnreadable": "此伺服器已配對為「{{name}}」，但此版本的 Ceruden 無法讀取其已儲存的設定。",
       "nameTaken": "名為「{{name}}」的伺服器已存在。",
-      "idNeedsNewerOrca": "具有此 ID 的伺服器已存在，其格式需要較新版本的 Ceruden。",
+      "idNeedsNewerCeruden": "具有此 ID 的伺服器已存在，其格式需要較新版本的 Ceruden。",
       "hostSaveFailed": "Ceruden 已驗證主機，但無法儲存。請檢查本機設定儲存區後再試一次。",
       "repairSaveFailed": "Ceruden 已驗證伺服器，但無法儲存新的配對。請檢查本機設定儲存區後再試一次。",
       "repairCloudWorkspace": "此伺服器屬於雲端工作區，該工作區恢復執行時會再次與其配對。"
@@ -30312,13 +30312,13 @@
     },
     "setupTrust": {
       "reviewTitle": "要核准此自動化的新設定命令嗎？",
-      "reviewBody": "由於分支的 <code>orca.yaml</code> 設定命令已變更，某次執行略過了設定。核准後，之後的執行將使用這些命令。僅在你信任 <repo/> 時核准。",
+      "reviewBody": "由於分支的 <code>ceruden.yaml</code> 設定命令已變更，某次執行略過了設定。核准後，之後的執行將使用這些命令。僅在你信任 <repo/> 時核准。",
       "approved": "已核准設定。此自動化之後的執行將執行它。",
-      "skippedSinceApproved": "由於分支的 orca.yaml 設定命令已變更，此次執行未執行設定。這些命令此後已獲核准，之後的執行將執行它們。",
-      "skippedReview": "設定未執行：此次執行分支中的 orca.yaml 設定命令與此自動化已核准的命令不同。請審查它們，以便之後的執行執行設定。",
+      "skippedSinceApproved": "由於分支的 ceruden.yaml 設定命令已變更，此次執行未執行設定。這些命令此後已獲核准，之後的執行將執行它們。",
+      "skippedReview": "設定未執行：此次執行分支中的 ceruden.yaml 設定命令與此自動化已核准的命令不同。請審查它們，以便之後的執行執行設定。",
       "reviewAction": "檢查設定",
       "listSkipped": "已略過設定",
-      "listSkippedTitle": "由於分支的 orca.yaml 設定命令已變更，上次執行略過了設定。請從動作選單中審查。"
+      "listSkippedTitle": "由於分支的 ceruden.yaml 設定命令已變更，上次執行略過了設定。請從動作選單中審查。"
     },
     "botTarget": {
       "chat": "{{name}} 的聊天",
@@ -30704,7 +30704,7 @@
       "suspendExitedWithoutCode": "暫停作業已結束，結束代碼未知。",
       "resumeExited": "恢復作業已結束，結束代碼為 {{exitCode}}。",
       "resumeExitedWithoutCode": "恢復作業已結束，結束代碼未知。",
-      "recipeTimedOut": "環境範本的 {{mode}} 步驟未在 {{timeout}} 內完成，因此 Ceruden 已將其停止。請檢查環境範本的輸出；如果它需要更長時間，請在 orca.yaml 中調高 timeoutSeconds。",
+      "recipeTimedOut": "環境範本的 {{mode}} 步驟未在 {{timeout}} 內完成，因此 Ceruden 已將其停止。請檢查環境範本的輸出；如果它需要更長時間，請在 ceruden.yaml 中調高 timeoutSeconds。",
       "provisionInterrupted": "建立此虛擬機器時，Ceruden 已停止執行。請銷毀此虛擬機器，以釋放供應商可能已為它配置的資源。"
     }
   },
@@ -31031,7 +31031,7 @@
         "wrongAccount": "此登入是從另一個 Ceruden 帳戶發起的。請從目前帳戶重新連線 Linear。",
         "replaced": "Linear 連線未完成，可能已被之後發起的 Linear 或 GitHub 連線取代。請重新開始。"
       },
-      "howToAsk": "在議題中提及 <code>@Orca {{handle}}</code>，或新增標籤 <code>bot:{{handle}}</code>。",
+      "howToAsk": "在議題中提及 <code>@Ceruden {{handle}}</code>，或新增標籤 <code>bot:{{handle}}</code>。",
       "connect": {
         "who": "{{workspace}} 中的 {{name}}",
         "button": "連線 Linear",
@@ -31215,7 +31215,7 @@
       "wontStart": "無法啟動",
       "finishInBrowser": "在瀏覽器中完成",
       "cantReach": "無法連線",
-      "signInOrca": "適用於 Claude 和 Codex",
+      "signInCeruden": "適用於 Claude 和 Codex",
       "finishing": "正在完成登入…",
       "updateHost": "請更新 {{host}} 上的 Ceruden 以登入應用程式",
       "updateServer": "請更新伺服器上的 Ceruden 以登入應用程式",
@@ -31812,7 +31812,7 @@
         "noAgents": "無代理程式",
         "noAgentsAvailable": "沒有可用的代理程式",
         "pictureLoading": "正在載入圖片…",
-        "updateOrca": "更新 Ceruden"
+        "updateCeruden": "更新 Ceruden"
       },
       "parts": {
         "olderHost": "{{host}} 需要更新 Ceruden，才能新增技能和排程",
@@ -31836,7 +31836,7 @@
       "wslSetup": {
         "waiting": "正在等待 {{distro}}…",
         "starting": "啟動 {{distro}}",
-        "installing": "將 Ceruden 的伺服器安裝到 ~/.orca-remote",
+        "installing": "將 Ceruden 的伺服器安裝到 ~/.ceruden-remote",
         "connecting": "連線",
         "findingAgents": "在 {{distro}} 中尋找代理程式",
         "installingHint": "第一次還會下載它的 Linux Node 執行環境。",
@@ -32665,12 +32665,12 @@
         "anotherWay": "用其他方式設定"
       },
       "postAs": {
-        "orcaUser": "Ceruden 使用者",
+        "cerudenUser": "Ceruden 使用者",
         "thisComputer": "這台電腦",
         "caption": "在此機器人的 Slack 討論串中",
         "approve": "在 Slack 中核准",
         "cancel": "取消",
-        "viaOrca": "{{name}}（透過 Ceruden）",
+        "viaCeruden": "{{name}}（透過 Ceruden）",
         "app": "APP",
         "sample": "那之後就發布吧",
         "line": "從 Ceruden 回覆 Slack 討論串時，會以 <picker>{{name}}</picker> 的身分發布",
@@ -33643,7 +33643,7 @@
         "origin": "來自 {{who}} 的連結",
         "originAnonymous": "來自共用連結",
         "back": "返回",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…"
+        "linkPlaceholder": "https://app.ceruden.com/bots/share/…"
       },
       "review": {
         "reviewAgain": "重新檢查",
@@ -33789,7 +33789,7 @@
       "computerFoot": "它的連接器、工具和檔案都在這台電腦上。",
       "pairedServer": "已配對的伺服器 · 執行此機器人的聊天、工具和自動化",
       "thisComputerDetail": "這台電腦",
-      "orcaAccount": "Ceruden 帳戶",
+      "cerudenAccount": "Ceruden 帳戶",
       "folder": "資料夾",
       "copyPath": "複製路徑",
       "topicFiles": "主題檔案",
@@ -34052,9 +34052,9 @@
       "importSetupFile": "匯入檔案",
       "hostChoice": {
         "description": "選擇 {{bot}} 登入你的 Gmail、日曆和雲端硬碟的方式。",
-        "orca": "Ceruden 託管",
+        "ceruden": "Ceruden 託管",
         "soon": "即將推出",
-        "orcaNote": "使用 Google 登入。",
+        "cerudenNote": "使用 Google 登入。",
         "self": "自行託管",
         "selfNote": "使用你自己的 Google 應用程式。",
         "continue": "繼續"
@@ -34154,7 +34154,7 @@
         "refusedOrgInternal": "此 Google 應用程式僅限所屬公司使用。請使用該公司的帳戶登入。",
         "pasteWholeAddress": "該網址並非來自 Ceruden 剛在這部電腦上啟動的 Google 登入。請在 Ceruden 中重新開始。請貼上瀏覽器中的完整網址。",
         "refusedOther": "Google 拒絕此次登入（{{reason}}）。",
-        "notForThisOrca": "這次登入不是從這裡的 Ceruden 發起的。請返回 Ceruden 再試一次。"
+        "notForThisCeruden": "這次登入不是從這裡的 Ceruden 發起的。請返回 Ceruden 再試一次。"
       }
     },
     "notices": {
@@ -34230,7 +34230,7 @@
         "body": "{{firstName}} 將失去對 {{agent}} 的存取權限，對方的裝置也會與其中斷連線。對方在你電腦上的工作區（包含其中的終端機）將會關閉，為對方建立的自動化也會暫停。對方的聊天會保留。",
         "confirm": "移除存取權限"
       },
-      "addPlaceholderOrca": "電子郵件或 Ceruden 帳戶",
+      "addPlaceholderCeruden": "電子郵件或 Ceruden 帳戶",
       "namesAnd": " 和 ",
       "namesAndOneOther": "{{first}}、{{second}} 和另外 1 人",
       "namesAndOthers": "{{first}}、{{second}} 和另外 {{count}} 人",
@@ -34341,7 +34341,7 @@
         "linked": "已連結 Discord。",
         "waiting": "請在瀏覽器中完成 Discord 連結…"
       },
-      "howToAsk": "在頻道中提及 <code>@Orca</code> 即可開啟討論串，也可以提及 <code>@Orca {{handle}}</code> 直接選取這一個。在同一討論串中回覆即可繼續對話。",
+      "howToAsk": "在頻道中提及 <code>@Ceruden</code> 即可開啟討論串，也可以提及 <code>@Ceruden {{handle}}</code> 直接選取這一個。在同一討論串中回覆即可繼續對話。",
       "connection": {
         "installedBy": "由 {{name}} 安裝",
         "yourDefaultHere": "你在此伺服器的預設對象：{{name}}",
@@ -34372,8 +34372,8 @@
       },
       "account": {
         "title": "Discord",
-        "descriptionOnHost": "在 {{host}} 上提及 @Orca 而未指定名稱時，會由你設定的預設對象回覆。",
-        "description": "提及 @Orca 而未指定名稱時，會由你設定的預設對象回覆。可以分別為各伺服器和私訊設定預設對象。",
+        "descriptionOnHost": "在 {{host}} 上提及 @Ceruden 而未指定名稱時，會由你設定的預設對象回覆。",
+        "description": "提及 @Ceruden 而未指定名稱時，會由你設定的預設對象回覆。可以分別為各伺服器和私訊設定預設對象。",
         "disconnectTitle": "要中斷與 {{server}} 的連線嗎？",
         "disconnectNote": "此操作會中斷 {{server}} 與你 Ceruden 帳戶之間的連線。請確認此帳戶下的其他電腦未使用此連線。如果仍有其他 Ceruden 帳戶使用該伺服器，Ceruden 會留在其中。",
         "disconnect": "中斷連線",
@@ -34428,10 +34428,10 @@
       "openIn": "開啟方式…",
       "regularBrowser": "這台電腦的一般瀏覽器",
       "regularSignIn": "使用你一般瀏覽器中的 {{service}} 登入狀態。",
-      "localOrcaBrowser": "這台電腦上的 Ceruden 瀏覽器",
-      "localOrcaSignIn": "使用這台電腦上 Ceruden 中的 {{service}} 登入狀態。",
-      "pairedOrcaBrowser": "{{host}} 上的 Ceruden 瀏覽器",
-      "pairedOrcaSignIn": "使用 {{host}} 上 Ceruden 中的 {{service}} 登入狀態。",
+      "localCerudenBrowser": "這台電腦上的 Ceruden 瀏覽器",
+      "localCerudenSignIn": "使用這台電腦上 Ceruden 中的 {{service}} 登入狀態。",
+      "pairedCerudenBrowser": "{{host}} 上的 Ceruden 瀏覽器",
+      "pairedCerudenSignIn": "使用 {{host}} 上 Ceruden 中的 {{service}} 登入狀態。",
       "copyLink": "複製連結",
       "copyLinkDetail": "在其他瀏覽器或另一台裝置上開啟。"
     },
@@ -35136,7 +35136,7 @@
     "suggestionInstall": "安裝",
     "suggestionUse": "使用",
     "browseOnline": "瀏覽",
-    "browseOnlineLabel": "在 orca.dev 瀏覽社群翻譯（在瀏覽器中開啟）",
+    "browseOnlineLabel": "在 ceruden.com 瀏覽社群翻譯（在瀏覽器中開啟）",
     "pluginsDisabledCount_one": "{{count}} 個社群翻譯需要開啟外掛。"
   },
   "agentCliUpdate": {
@@ -35320,7 +35320,7 @@
     }
   },
   "perfNotices": {
-    "orcaChatHistory": {
+    "cerudenChatHistory": {
       "review": "查看設定",
       "deleting": "正在刪除舊聊天…",
       "changeSetting": "變更設定",
@@ -35563,7 +35563,7 @@
       "resumeAll": "全部恢復",
       "retry": "重試",
       "open": "開啟",
-      "orca": "Ceruden",
+      "ceruden": "Ceruden",
       "servers": "伺服器",
       "skills": "技能",
       "wslHosts": "WSL 主機",
@@ -35604,7 +35604,7 @@
   },
   "files": {
     "changedFile": {
-      "openInOrcaBrowserToSide": "在側邊以 Ceruden 瀏覽器開啟",
+      "openInCerudenBrowserToSide": "在側邊以 Ceruden 瀏覽器開啟",
       "openMarkdownPreviewToSide": "在側邊開啟 Markdown 預覽"
     },
     "fileMutationOwnership": {
@@ -35650,7 +35650,7 @@
       "cancel": "取消"
     }
   },
-  "orcaProfiles": {
+  "cerudenProfiles": {
     "reopenNotice": {
       "okButton": "確定",
       "detail": "請重新開啟 Ceruden 以完成。",
@@ -35690,21 +35690,21 @@
     "callback": {
       "couldNotSignIn": "無法登入",
       "returnAndTryAgain": "請返回 Ceruden 再試一次。",
-      "closeTabReturnOrca": "你可以關閉此分頁並返回 Ceruden。",
+      "closeTabReturnCeruden": "你可以關閉此分頁並返回 Ceruden。",
       "nothingToFinish": "這裡沒有待完成的操作。請返回 Ceruden。",
-      "notForThisOrca": "這次登入不是從這裡的 Ceruden 發起的。請返回 Ceruden 再試一次。",
+      "notForThisCeruden": "這次登入不是從這裡的 Ceruden 發起的。請返回 Ceruden 再試一次。",
       "stoppedWaiting": "Ceruden 已停止等待此次登入。請返回 Ceruden 重新登入。",
       "alreadyReturned": "已收到這次登入的回應。請返回 Ceruden。",
       "htmlLang": "zh-Hant",
       "closeTabReturnApp": "你可以關閉此分頁並返回應用程式。",
-      "orcaCancelled": "Ceruden 登入已取消",
-      "orcaFailed": "Ceruden 無法完成登入",
+      "cerudenCancelled": "Ceruden 登入已取消",
+      "cerudenFailed": "Ceruden 無法完成登入",
       "tryAgainWithError": "請返回 Ceruden 再試一次。（{{error}}）",
-      "invalidOrcaResponse": "Ceruden 登入回應無效。",
-      "orcaCancelledMessage": "Ceruden 登入已取消。",
-      "orcaFailedTryAgain": "Ceruden 登入失敗。請返回 Ceruden 再試一次。",
-      "checkInOrca": "請返回 Ceruden 確認登入是否已完成。",
-      "finishingInOrca": "正在 Ceruden 中完成登入"
+      "invalidCerudenResponse": "Ceruden 登入回應無效。",
+      "cerudenCancelledMessage": "Ceruden 登入已取消。",
+      "cerudenFailedTryAgain": "Ceruden 登入失敗。請返回 Ceruden 再試一次。",
+      "checkInCeruden": "請返回 Ceruden 確認登入是否已完成。",
+      "finishingInCeruden": "正在 Ceruden 中完成登入"
     }
   },
   "connectors": {
@@ -35739,7 +35739,7 @@
     "avail": "Ceruden 更新",
     "details": "詳細資訊",
     "dl": "正在下載 {{p}}%",
-    "orcaFail": "Ceruden 更新失敗",
+    "cerudenFail": "Ceruden 更新失敗",
     "prep": "正在準備…",
     "ready": "Ceruden 已就緒",
     "readyTitle": "Ceruden v{{v}} 已就緒",
@@ -35773,9 +35773,9 @@
     "antigravityKeychainUnanswered": "鑰匙圈沒有回應。請解鎖後再試一次。",
     "antigravityKeychainDenied": "Ceruden 被拒絕存取鑰匙圈中 agy 的登入資訊。系統詢問時請允許存取，以顯示或切換帳戶。",
     "antigravityMultipleSignInRequests": "Antigravity 發出了多個 Google 登入要求。",
-    "orcaAccountCertificateFailed": "Ceruden 無法驗證登入伺服器的憑證（{{code}}）。請檢查網路或代理伺服器設定。",
-    "orcaAccountOrgPolicyInvalid": "此裝置的組織原則無效（{{error}}）。請聯絡你的 IT 管理員。",
-    "orcaAccountOrgNotApproved": "此裝置由你的組織管理。請使用屬於已核准組織的帳戶登入。",
+    "cerudenAccountCertificateFailed": "Ceruden 無法驗證登入伺服器的憑證（{{code}}）。請檢查網路或代理伺服器設定。",
+    "cerudenAccountOrgPolicyInvalid": "此裝置的組織原則無效（{{error}}）。請聯絡你的 IT 管理員。",
+    "cerudenAccountOrgNotApproved": "此裝置由你的組織管理。請使用屬於已核准組織的帳戶登入。",
     "gitAmInProgress": "請先完成或中止進行中的 git am，再提交。",
     "noMergeInProgress": "沒有進行中的合併。",
     "rebaseStateChanged": "檢查期間重定基底狀態已變更。",

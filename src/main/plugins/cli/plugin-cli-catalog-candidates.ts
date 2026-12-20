@@ -69,8 +69,8 @@ export function matchesCatalogSelector(
 
 function catalogNextSteps(): string[] {
   return [
-    '`orca plugin catalog list` shows the catalogs on this Ceruden host.',
-    'Install straight from the repository instead: `orca plugin install <owner>/<repo>`.'
+    '`ceru plugin catalog list` shows the catalogs on this Ceruden host.',
+    'Install straight from the repository instead: `ceru plugin install <owner>/<repo>`.'
   ]
 }
 
@@ -90,7 +90,7 @@ async function findListing(
       {
         catalog: selector,
         nextSteps: [
-          '`orca plugin catalog list` shows the catalogs; `orca plugin catalog add <url>` adds one.'
+          '`ceru plugin catalog list` shows the catalogs; `ceru plugin catalog add <url>` adds one.'
         ]
       }
     )

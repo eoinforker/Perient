@@ -1,13 +1,13 @@
 import type {
-  OrcaHooks,
+  CerudenHooks,
   RepoHookSettings,
   SetupRunPolicy
-} from '../../workspace-setup/orca-yaml-hook-types'
-import type { SetupConfig } from '../../workspace-setup/hooks/orca-hook-setup-config'
+} from '../../workspace-setup/ceruden-yaml-hook-types'
+import type { SetupConfig } from '../../workspace-setup/hooks/ceruden-hook-setup-config'
 export type GroupHookCheckResult = {
   status?: 'ok' | 'error'
   hasHooks: boolean
-  hooks: OrcaHooks | null
+  hooks: CerudenHooks | null
   mayNeedUpdate: boolean
   unavailable?: 'wsl-distro-stopped' | 'wsl-distro-unverifiable'
   hookSettings?: RepoHookSettings

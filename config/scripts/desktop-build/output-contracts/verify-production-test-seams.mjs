@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Guard that verifies shipped production JS (out/main, out/preload, out/renderer, and the orcad
+// Guard that verifies shipped production JS (out/main, out/preload, out/renderer, and the cerudend
 // server bundle) contains none of the test-only seam symbols from production-test-seam-symbols.mjs.
 
 import { execFileSync } from 'node:child_process'
@@ -131,12 +131,12 @@ function runNodeScript(root, scriptRelativePath, env = process.env) {
   })
 }
 
-function verifyAllTargets(root, orcadPath) {
+function verifyAllTargets(root, cerudendPath) {
   const targets = [
     { path: join(root, 'out', 'main'), label: 'out/main' },
     { path: join(root, 'out', 'preload'), label: 'out/preload', checkPreloadFold: true },
     { path: join(root, 'out', 'renderer'), label: 'out/renderer' },
-    { path: orcadPath, label: 'orcad server bundle' }
+    { path: cerudendPath, label: 'cerudend server bundle' }
   ]
   const failures = []
   for (const target of targets) {
@@ -156,7 +156,7 @@ function verifyAllTargets(root, orcadPath) {
 
 async function buildAndVerifyAll(root) {
   const cleanEnv = { ...process.env }
-  delete cleanEnv.ORCA_E2E_BUILD
+  delete cleanEnv.CERUDEN_E2E_BUILD
   delete cleanEnv.VITE_EXPOSE_STORE
 
   runNodeScript(
@@ -170,11 +170,11 @@ async function buildAndVerifyAll(root) {
     cleanEnv
   )
 
-  const tempOrcadDir = mkdtempSync(join(tmpdir(), 'orca-prod-seams-orcad-'))
+  const tempCerudendDir = mkdtempSync(join(tmpdir(), 'ceruden-prod-seams-cerudend-'))
   try {
-    const orcadOutfile = join(tempOrcadDir, 'orcad.js')
-    const orcadBuildModule = pathToFileURL(
-      join(root, 'config/scripts/orcad-distribution/server-bundle/orcad-entry-build.mjs')
+    const cerudendOutfile = join(tempCerudendDir, 'cerudend.js')
+    const cerudendBuildModule = pathToFileURL(
+      join(root, 'config/scripts/cerudend-distribution/server-bundle/cerudend-entry-build.mjs')
     ).href
     execFileSync(
       process.execPath,
@@ -182,13 +182,13 @@ async function buildAndVerifyAll(root) {
         '--disable-warning=MODULE_TYPELESS_PACKAGE_JSON',
         '--input-type=module',
         '-e',
-        `const { buildOrcadEntry } = await import(${JSON.stringify(orcadBuildModule)}); await buildOrcadEntry(${JSON.stringify(orcadOutfile)});`
+        `const { buildCerudendEntry } = await import(${JSON.stringify(cerudendBuildModule)}); await buildCerudendEntry(${JSON.stringify(cerudendOutfile)});`
       ],
       { cwd: root, stdio: 'inherit', env: cleanEnv }
     )
-    verifyAllTargets(root, orcadOutfile)
+    verifyAllTargets(root, cerudendOutfile)
   } finally {
-    rmSync(tempOrcadDir, { recursive: true, force: true })
+    rmSync(tempCerudendDir, { recursive: true, force: true })
   }
 }
 
@@ -204,8 +204,9 @@ async function main() {
     await buildAndVerifyAll(root)
     return
   }
-  const orcadPath = argumentValue(argv, '--orcad') ?? join(root, 'out', 'orcad', 'orcad.js')
-  verifyAllTargets(root, resolve(root, orcadPath))
+  const cerudendPath =
+    argumentValue(argv, '--cerudend') ?? join(root, 'out', 'cerudend', 'cerudend.js')
+  verifyAllTargets(root, resolve(root, cerudendPath))
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {

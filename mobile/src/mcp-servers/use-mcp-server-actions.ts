@@ -128,7 +128,7 @@ export function useMcpServerActions(args: {
     [applyAgentFiles, applyServer, client, sayApplies, showToast]
   )
 
-  /** Turns agents on or off; a file-based agent Orca hasn't been let into asks first. */
+  /** Turns agents on or off; a file-based agent Ceruden hasn't been let into asks first. */
   const setAgents = useCallback(
     (server: PhoneMcpServer, agents: readonly string[], enabled: boolean) => {
       if (agentsLocked.current || !client) {

@@ -30,11 +30,11 @@ function AnnouncedProjects() {
         className="w-full justify-start"
         data-fixture-project=""
         onClick={() => {
-          useAppStore.getState().toggleCollapsedGroup('repo:orca')
-          announceProjectCollapse('repo:orca')
+          useAppStore.getState().toggleCollapsedGroup('repo:ceruden')
+          announceProjectCollapse('repo:ceruden')
         }}
       >
-        Orca
+        Ceruden
       </Button>
       <ContextualTourOverlay />
     </div>

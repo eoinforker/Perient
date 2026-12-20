@@ -1,4 +1,4 @@
-import { expect, type Page } from '@stablyai/playwright-test'
+import { expect, type Page } from '@playwright/test'
 import { waitForActivePanePtyId } from '../../terminal/input/terminal'
 import { splitMarkerEchoCommand } from '../../terminal/input/terminal-marker-echo-command'
 import {

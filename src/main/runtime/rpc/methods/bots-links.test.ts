@@ -11,7 +11,7 @@ import { withTeamSharingOn } from '../../../bots/team-share/team-sharing-switch.
 
 type Context = Parameters<typeof list.handler>[1]
 
-/** The host's connector cloud over a fake Orca Cloud, through the real request and schema parsing. */
+/** The host's connector cloud over a fake Ceruden Cloud, through the real request and schema parsing. */
 function host(answer: (method: string, path: string) => Response) {
   const calls: { method: string; path: string }[] = []
   const cloud = {

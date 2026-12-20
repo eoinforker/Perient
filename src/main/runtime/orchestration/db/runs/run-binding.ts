@@ -3,7 +3,7 @@ import { OrchestrationError } from '../../orchestration-error'
 import { LEGACY_CONTRACT_VERSION } from '../contract-constants'
 import { isEquivalentPaneKey } from '../pane-key-match'
 import type { OrchestrationDb } from '../orchestration-db'
-import type { OrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address'
+import type { CerudenSessionId } from '../../../../../shared/agent-session/identity/ceruden-session-address'
 import { findCallerWorkerDispatches, workerRunBindingRefusal } from './worker-run-binding'
 import { repointUnreadRunMail } from './run-coordinator-handover'
 import { noteRunQuestionTakers } from '../questions/run-question-takers'
@@ -19,8 +19,8 @@ export function bindRun(
     runId: string
     coordinatorHandle: string | null
     coordinatorPaneKey: string | null
-    /** The coordinator's bare Orca session id when it is a structured session; see orca-session-address. */
-    coordinatorOrcaSessionId?: OrcaSessionId | null
+    /** The coordinator's bare Ceruden session id when it is a structured session; see ceruden-session-address. */
+    coordinatorCerudenSessionId?: CerudenSessionId | null
     takeoverLegacy?: boolean
     legacyCoordinatorAuthority?: {
       runId: string
@@ -34,7 +34,7 @@ export function bindRun(
   const coordinator = {
     terminalHandle: params.coordinatorHandle,
     paneKey: params.coordinatorPaneKey,
-    orcaSessionId: params.coordinatorOrcaSessionId ?? null
+    cerudenSessionId: params.coordinatorCerudenSessionId ?? null
   }
   // Why: the mailboxes this call actually changed; a call that changed none notifies no one.
   const changed = new Set<string>()
@@ -42,7 +42,7 @@ export function bindRun(
   let coordinatorBound = false
   let rebound = false
   // Chats whose Other chats rows count workers on the Runs this call rebinds or unbinds.
-  const coordinatorSources = new Set<OrcaSessionId>()
+  const coordinatorSources = new Set<CerudenSessionId>()
   const runMailbox = `run:${params.runId}`
   this.db.exec('BEGIN IMMEDIATE')
   try {
@@ -53,8 +53,8 @@ export function bindRun(
     }
     const sameBinding = runBoundToCoordinator(run, coordinator)
     const previous = runCoordinatorKey(run)
-    if (previous.orcaSessionId !== coordinator.orcaSessionId) {
-      for (const source of [previous.orcaSessionId, coordinator.orcaSessionId]) {
+    if (previous.cerudenSessionId !== coordinator.cerudenSessionId) {
+      for (const source of [previous.cerudenSessionId, coordinator.cerudenSessionId]) {
         if (source !== null) {
           coordinatorSources.add(source)
         }
@@ -62,7 +62,7 @@ export function bindRun(
     }
     const peerRun = this.getPeerRun(params.runId)
     if (peerRun && !sameBinding) {
-      // A paired Orca's Run has that Orca as its only consumer; it never binds anything here.
+      // A paired Ceruden's Run has that Ceruden as its only consumer; it never binds anything here.
       throw new OrchestrationError(
         'consumer_fenced',
         `Run ${params.runId} is coordinated from ${peerRun.home_label}, which stays its only coordinator. No effects were applied.`,
@@ -162,7 +162,7 @@ export function bindRun(
         'This adopted Run still has live legacy work. Its attested coordinator may rebind it, or a current coordinator may explicitly use run-use --takeover-legacy.',
         {
           effectsApplied: false,
-          recoveryCommand: `orca orchestration run-use --id ${params.runId} --takeover-legacy`
+          recoveryCommand: `ceru orchestration run-use --id ${params.runId} --takeover-legacy`
         }
       )
     }
@@ -170,8 +170,8 @@ export function bindRun(
     for (const address of unbound) {
       changed.add(address)
     }
-    if (unbound.length > 0 && coordinator.orcaSessionId !== null) {
-      coordinatorSources.add(coordinator.orcaSessionId)
+    if (unbound.length > 0 && coordinator.cerudenSessionId !== null) {
+      coordinatorSources.add(coordinator.cerudenSessionId)
     }
     for (const address of new Set([mailboxAddressOf(previous), mailboxAddressOf(coordinator)])) {
       if (address === null) {
@@ -201,8 +201,8 @@ export function bindRun(
       this.db
         .prepare(
           `UPDATE runs
-           SET coordinator_handle = ?, coordinator_pane_key = ?, coordinator_orca_session_id = ?,
-               coordinator_orca_session_id_generation = consumer_generation + 1,
+           SET coordinator_handle = ?, coordinator_pane_key = ?, coordinator_ceruden_session_id = ?,
+               coordinator_ceruden_session_id_generation = consumer_generation + 1,
                consumer_generation = consumer_generation + 1,
                updated_at = datetime('now')
            WHERE id = ?`
@@ -210,7 +210,7 @@ export function bindRun(
         .run(
           coordinator.terminalHandle,
           coordinator.paneKey,
-          coordinator.orcaSessionId,
+          coordinator.cerudenSessionId,
           params.runId
         )
       changed.add(runMailbox)
@@ -218,10 +218,10 @@ export function bindRun(
       coordinatorBound =
         coordinator.terminalHandle !== null ||
         coordinator.paneKey !== null ||
-        coordinator.orcaSessionId !== null
+        coordinator.cerudenSessionId !== null
       this.fenceUnacknowledgedMailboxDeliveries(`run:${params.runId}`)
       if (
-        previous.orcaSessionId !== coordinator.orcaSessionId ||
+        previous.cerudenSessionId !== coordinator.cerudenSessionId ||
         previous.terminalHandle !== coordinator.terminalHandle
       ) {
         // A pointer the old coordinator was handed points the new one at nothing.
@@ -231,17 +231,17 @@ export function bindRun(
         this.promoteLegacyCoordinatorMailForTakeover(params.runId, retainedCoordinatorHandle)
         movedLegacyMail = true
       }
-    } else if (previous.orcaSessionId !== coordinator.orcaSessionId) {
+    } else if (previous.cerudenSessionId !== coordinator.cerudenSessionId) {
       // Same consumer: backfill the session id omitted by an older writer.
       changed.add(runMailbox)
-      coordinatorBound = coordinator.orcaSessionId !== null
+      coordinatorBound = coordinator.cerudenSessionId !== null
       this.db
         .prepare(
-          `UPDATE runs SET coordinator_orca_session_id = ?,
-             coordinator_orca_session_id_generation = consumer_generation
+          `UPDATE runs SET coordinator_ceruden_session_id = ?,
+             coordinator_ceruden_session_id_generation = consumer_generation
            WHERE id = ?`
         )
-        .run(coordinator.orcaSessionId, params.runId)
+        .run(coordinator.cerudenSessionId, params.runId)
     }
     this.db.exec('COMMIT')
   } catch (error) {

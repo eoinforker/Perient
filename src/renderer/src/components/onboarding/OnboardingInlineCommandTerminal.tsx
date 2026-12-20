@@ -1,4 +1,4 @@
-// COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+// COMPAT(wsl-bridge): removed when WSL runs as an cerudend host.
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Loader2 } from 'lucide-react'
 import TerminalPane from '@/components/terminal-pane/TerminalPane'
@@ -6,7 +6,7 @@ import { primeTerminalWebglAddon } from '@/lib/pane-manager/terminal-rendering/t
 import { PASTE_TERMINAL_TEXT_EVENT, type PasteTerminalTextDetail } from '@/constants/terminal'
 import { focusTerminalTabSurface } from '@/components/terminal-pane/input/focus/focus-terminal-tab-surface'
 import {
-  ORCA_TERMINAL_COMMAND_FINISHED_EVENT,
+  CERUDEN_TERMINAL_COMMAND_FINISHED_EVENT,
   type TerminalCommandFinishedEventDetail
 } from '@/lib/terminal/output/terminal-command-finished-event'
 import { useTranslate } from '@/i18n/use-translate'
@@ -102,9 +102,9 @@ export function OnboardingInlineCommandTerminal({
       }
       onCommandFinished(detail.exitCode)
     }
-    window.addEventListener(ORCA_TERMINAL_COMMAND_FINISHED_EVENT, handleCommandFinished)
+    window.addEventListener(CERUDEN_TERMINAL_COMMAND_FINISHED_EVENT, handleCommandFinished)
     return () => {
-      window.removeEventListener(ORCA_TERMINAL_COMMAND_FINISHED_EVENT, handleCommandFinished)
+      window.removeEventListener(CERUDEN_TERMINAL_COMMAND_FINISHED_EVENT, handleCommandFinished)
     }
   }, [onCommandFinished, worktreeId])
 

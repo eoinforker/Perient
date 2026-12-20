@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { cleanupE2ECrashpad } from './electron-crashpad-cleanup'
 import { recordElectronShutdownTiming } from './electron-shutdown-timing'
-import type { ElectronApplication } from '@stablyai/playwright-test'
+import type { ElectronApplication } from '@playwright/test'
 import { getElectronProcessForE2E } from './electron-process-handle'
 
 const GRACEFUL_CLOSE_TIMEOUT_MS = 10_000
@@ -219,7 +219,7 @@ export async function stopServeElectronAppForE2E(app: ElectronApplication): Prom
     proc.kill('SIGTERM')
   }
   if (!(await waitForExit(proc, GRACEFUL_CLOSE_TIMEOUT_MS))) {
-    throw new Error(`orca serve ${proc.pid} did not exit after SIGTERM`)
+    throw new Error(`ceru serve ${proc.pid} did not exit after SIGTERM`)
   }
   releaseExitedProcessPipes(proc)
   // Playwright close can remain pending after the process exits on its own.

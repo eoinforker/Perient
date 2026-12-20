@@ -34,7 +34,7 @@ export function GeneralSupportStarAction(): React.JSX.Element | null {
 
   useEffect(() => {
     let cancelled = false
-    void window.api.gh.checkOrcaStarred().then((result) => {
+    void window.api.gh.checkCerudenStarred().then((result) => {
       if (cancelled) {
         return
       }
@@ -62,7 +62,7 @@ export function GeneralSupportStarAction(): React.JSX.Element | null {
       return
     }
     setStarState('starring')
-    const ok = await window.api.gh.starOrca('settings')
+    const ok = await window.api.gh.starCeruden('settings')
     if (!ok) {
       if (mountedRef.current) {
         setStarState('web-fallback')

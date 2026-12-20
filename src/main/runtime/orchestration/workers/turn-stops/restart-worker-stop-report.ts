@@ -1,4 +1,4 @@
-// A worker whose turn ended while Orca was down, or whose chat the run that just ended cut and Orca did
+// A worker whose turn ended while Ceruden was down, or whose chat the run that just ended cut and Ceruden did
 // not continue, raised no live edge. One pass at startup observes each as a live edge would: a terminal
 // as its live stop, so a rest already reported is not reported again, and a chat as the restart left it.
 // Other chats are not opened.
@@ -65,7 +65,7 @@ export function openDispatchIds(db: OrchestrationDb): string[] {
     .flatMap((row) => (typeof row.id === 'string' ? [row.id] : []))
 }
 
-/** A chat worker Orca did not continue: reported as the restart left it, never as an idle finish. */
+/** A chat worker Ceruden did not continue: reported as the restart left it, never as an idle finish. */
 async function reportCutChat(
   deps: RestartWorkerStopReportDeps,
   chats: NonNullable<RestartWorkerStopReportDeps['chats']>,
@@ -237,7 +237,7 @@ export async function reportWorkerStopsAcrossRestart(
     if (isWorkerStartOrStopUndecided(state) || deps.resuming?.(dispatchId)) {
       continue
     }
-    const sessionId = dispatch.assignee_orca_session_id
+    const sessionId = dispatch.assignee_ceruden_session_id
     const paneKey = dispatch.assignee_pane_key
     if (!sessionId) {
       if (paneKey) {
@@ -268,7 +268,7 @@ export async function reportWorkerStopsAcrossRestart(
       recordUndecidedGoneWorker(db, dispatchId)
     }
     deps.armBackgroundWait?.(dispatchId)
-    const session = db.getDispatchContextById(dispatchId)?.assignee_orca_session_id
+    const session = db.getDispatchContextById(dispatchId)?.assignee_ceruden_session_id
     if (!session || (awaitingDecision && !awaitingDecision.has(session))) {
       visit(dispatchId, () => {
         // An escalation that goes out only now promises a continue too.

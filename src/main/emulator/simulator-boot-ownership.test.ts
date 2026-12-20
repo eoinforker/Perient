@@ -77,7 +77,7 @@ describe('SimulatorBootOwnership', () => {
     const attached = ownership.boot(UDID)
     await vi.runAllTimersAsync()
     await attached
-    await ownership.shutdown(UDID, { onlyIfBootedByOrca: true })
+    await ownership.shutdown(UDID, { onlyIfBootedByCeruden: true })
 
     expect(simctl.commands).not.toContain('shutdown')
   })
@@ -91,7 +91,7 @@ describe('SimulatorBootOwnership', () => {
     const second = ownership.boot(UDID)
     await vi.runAllTimersAsync()
     await Promise.all([first, second])
-    await ownership.shutdown(UDID, { onlyIfBootedByOrca: true })
+    await ownership.shutdown(UDID, { onlyIfBootedByCeruden: true })
 
     expect(simctl.commands).toContain('shutdown')
   })

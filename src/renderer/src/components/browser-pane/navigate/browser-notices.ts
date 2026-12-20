@@ -104,7 +104,7 @@ export function formatPopupNotice(
   event: BrowserPopupEvent,
   t: Translate = translate
 ): string | null {
-  if (event.action === 'opened-in-orca') {
+  if (event.action === 'opened-in-ceruden') {
     return null
   }
   if (event.action === 'opened-external') {

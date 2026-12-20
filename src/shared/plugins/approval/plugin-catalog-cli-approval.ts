@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { pluginRepositoryOrigin } from '../catalog/plugin-repository-link'
 import { PLUGIN_APPROVAL_REQUIRED_CODE, PLUGIN_APPROVAL_STALE_CODE } from './plugin-cli-approval'
 
-/** Adding a catalog widens what Orca installs by name and auto-updates, so it needs `--approve` too. */
+/** Adding a catalog widens what Ceruden installs by name and auto-updates, so it needs `--approve` too. */
 
 export type PluginCatalogApprovalRequest = {
   kind: 'catalog'
@@ -16,7 +16,7 @@ export type PluginCatalogApprovalRequest = {
 
 /** Bound to the exact URL and branch added, so approving one catalog never adds another. */
 export function pluginCatalogApprovalFingerprint(source: { url: string; ref: string }): string {
-  const canonical = JSON.stringify(['orca-plugin-catalog-approval-v1', source.url, source.ref])
+  const canonical = JSON.stringify(['ceruden-plugin-catalog-approval-v1', source.url, source.ref])
   return `cat1-${createHash('sha256').update(canonical).digest('hex').slice(0, 32)}`
 }
 
@@ -33,7 +33,7 @@ export function buildPluginCatalogApprovalRequest(source: {
     catalog: { url: source.url, ref: source.ref, owner, repository: origin?.repository ?? null },
     approvalFingerprint,
     grants: [
-      `Ceruden lists this catalog's plugins in Settings → Plugins, and \`orca plugin install <publisher.id>\` installs them by name.`,
+      `Ceruden lists this catalog's plugins in Settings → Plugins, and \`ceru plugin install <publisher.id>\` installs them by name.`,
       'With plugin auto-update on, Ceruden installs new versions of plugins you installed from it without asking, as long as they ask for no new access.',
       'Adding it installs and enables nothing by itself; each plugin that runs code still needs its own approval.'
     ],

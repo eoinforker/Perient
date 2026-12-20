@@ -2,7 +2,7 @@
 // persisted terminal panes must not remain stuck in `status: 'starting'` on either old
 // (released) or new (current) desktops. Every pane must become startable — clicking/typing
 // starts a fresh terminal on the server and renders output with no endless spinner.
-import type { Page } from '@stablyai/playwright-test'
+import type { Page } from '@playwright/test'
 import type {
   RuntimeTerminalListResult,
   RuntimeTerminalRead
@@ -12,7 +12,7 @@ import {
   HOST_TERMINAL_SURFACE_SEPARATOR,
   toWebTerminalSurfaceTabId
 } from '../../src/shared/workspace-layout/terminal-surface-id'
-import { expect, test } from './helpers/orca-app'
+import { expect, test } from './helpers/ceruden-app'
 import {
   cliClient,
   startHeadlessOracleHost,
@@ -24,7 +24,7 @@ import {
   packagedExecutable,
   packagedExecutableMissing,
   PACKAGED_EXECUTABLE_ENV
-} from './helpers/packaged-old-orca'
+} from './helpers/packaged-old-ceruden'
 import {
   launchPairedElectronClient,
   type PairedElectronClient
@@ -231,7 +231,10 @@ test.describe('cold server reboot with dead PTYs: every pane becomes startable',
   test('old desktop on new server: reboot with dead PTYs lets every split pane start a fresh terminal', async ({
     testRepoPath
   }, testInfo) => {
-    test.skip(packagedExecutableMissing, `${PACKAGED_EXECUTABLE_ENV} must point at a released Orca`)
+    test.skip(
+      packagedExecutableMissing,
+      `${PACKAGED_EXECUTABLE_ENV} must point at a released Ceruden`
+    )
     test.setTimeout(360_000)
 
     const host = await startHeadlessOracleHost('electron')

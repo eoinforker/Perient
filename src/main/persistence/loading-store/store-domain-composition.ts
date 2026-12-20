@@ -30,12 +30,12 @@ import { LayoutCommandPersistence } from '../terminal-topology/layout-command-pe
 import { SshProfileOperations } from './ssh-state/ssh-profile-operations'
 import { RetiredWorktreeNamePersistence } from './project-catalog/retired-worktree-name-persistence'
 import { SshLeaseRecoveryOperations } from './ssh-state/ssh-lease-recovery-operations'
-import { OrcadSourceExportPersistence } from '../migrating-orcad-catalog/source/catalog/orcad-source-export'
-import { OrcadCatalogImportPersistence } from '../migrating-orcad-catalog/orcad-catalog-import'
+import { CerudendSourceExportPersistence } from '../migrating-cerudend-catalog/source/catalog/cerudend-source-export'
+import { CerudendCatalogImportPersistence } from '../migrating-cerudend-catalog/cerudend-catalog-import'
 import { areHostBotsEnabled } from '../../bots/bot-team-policy'
 import { botOfHomeWorkspace } from '../../../shared/bots/bot-homes'
 import { botHome } from '../../../shared/bots/bot-home-of'
-import { OrcadMigrationBlobInstallPersistence } from '../migrating-orcad-catalog/blob-transfer/orcad-migration-blob-install-persistence'
+import { CerudendMigrationBlobInstallPersistence } from '../migrating-cerudend-catalog/blob-transfer/cerudend-migration-blob-install-persistence'
 
 export type StoreDomainOperations = WriteSchedulingOperations &
   PrimaryStateWriteOperations &
@@ -60,9 +60,9 @@ export type StoreDomainOperations = WriteSchedulingOperations &
   SshProfileOperations &
   RetiredWorktreeNamePersistence &
   SshLeaseRecoveryOperations &
-  OrcadSourceExportPersistence &
-  OrcadCatalogImportPersistence &
-  OrcadMigrationBlobInstallPersistence &
+  CerudendSourceExportPersistence &
+  CerudendCatalogImportPersistence &
+  CerudendMigrationBlobInstallPersistence &
   WriteFlushBarrierOperations
 
 export type StoreDomains = {
@@ -95,9 +95,9 @@ export type StoreDomains = {
   sshProfiles: SshProfileOperations
   retiredWorktreeNames: RetiredWorktreeNamePersistence
   sshLeases: SshLeaseRecoveryOperations
-  orcadSourceExport: OrcadSourceExportPersistence
-  orcadCatalogImports: OrcadCatalogImportPersistence
-  orcadMigrationBlobInstalls: OrcadMigrationBlobInstallPersistence
+  cerudendSourceExport: CerudendSourceExportPersistence
+  cerudendCatalogImports: CerudendCatalogImportPersistence
+  cerudendMigrationBlobInstalls: CerudendMigrationBlobInstallPersistence
 }
 
 export const STORE_DOMAIN_OPERATION_CLASSES = [
@@ -124,9 +124,9 @@ export const STORE_DOMAIN_OPERATION_CLASSES = [
   SshProfileOperations,
   RetiredWorktreeNamePersistence,
   SshLeaseRecoveryOperations,
-  OrcadSourceExportPersistence,
-  OrcadCatalogImportPersistence,
-  OrcadMigrationBlobInstallPersistence,
+  CerudendSourceExportPersistence,
+  CerudendCatalogImportPersistence,
+  CerudendMigrationBlobInstallPersistence,
   WriteFlushBarrierOperations
 ] as const
 
@@ -175,7 +175,7 @@ export function createStoreDomains(runtime: StoreRuntimeState): StoreDomains {
     bindingRecovery,
     scheduling
   )
-  const orcadCatalogImports = new OrcadCatalogImportPersistence(runtime, repos, scheduling)
+  const cerudendCatalogImports = new CerudendCatalogImportPersistence(runtime, repos, scheduling)
   const bots = new BotPersistence(runtime, scheduling)
   return {
     adaptation,
@@ -219,8 +219,8 @@ export function createStoreDomains(runtime: StoreRuntimeState): StoreDomains {
     sshProfiles,
     retiredWorktreeNames,
     sshLeases,
-    orcadSourceExport: new OrcadSourceExportPersistence(runtime),
-    orcadCatalogImports,
-    orcadMigrationBlobInstalls: new OrcadMigrationBlobInstallPersistence(runtime)
+    cerudendSourceExport: new CerudendSourceExportPersistence(runtime),
+    cerudendCatalogImports,
+    cerudendMigrationBlobInstalls: new CerudendMigrationBlobInstallPersistence(runtime)
   }
 }

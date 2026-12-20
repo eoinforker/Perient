@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { mkdtemp, readFile, rm, stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, sep } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@ceruden/process-host'
 import { errorMessage } from '../../../shared/errors/error-message'
 import { UNTRANSLATED_GIT_OUTPUT_ENV } from '../../../shared/git/commands/git-output-locale'
 import { parseGitRepositoryIdentity } from '../../../shared/plugins/catalog/plugin-marketplace'
@@ -45,7 +45,7 @@ export type PluginCatalogReleaseReport = {
   /** Git failed for a reason other than a missing repository or commit, so the CLI asks the
    *  author to fix Git rather than commit. */
   gitError?: string
-  /** The `origin` owner Orca lists the plugin under differs from the declared publisher. */
+  /** The `origin` owner Ceruden lists the plugin under differs from the declared publisher. */
   ownerWarning?: string
 }
 
@@ -98,7 +98,7 @@ async function committedReleaseEntry(
   commit: string,
   sourcePath: string | undefined
 ): Promise<{ entry: PluginCatalogRelease } | { note: string }> {
-  const tree = await mkdtemp(join(tmpdir(), 'orca-plugin-release-'))
+  const tree = await mkdtemp(join(tmpdir(), 'ceruden-plugin-release-'))
   try {
     try {
       await materializePluginGitTree({
@@ -118,7 +118,7 @@ async function committedReleaseEntry(
     let rawManifest: unknown
     let encodingErrors: string[]
     try {
-      // Why strict: catalog CI and older Orca reject a BOM the tolerant runtime reader strips.
+      // Why strict: catalog CI and older Ceruden reject a BOM the tolerant runtime reader strips.
       ;({ raw: rawManifest, errors: encodingErrors } = parsePluginFileText(
         await readPluginManifestFileText(tree)
       ))
@@ -186,7 +186,7 @@ async function committedReleaseEntry(
   }
 }
 
-// Why a warning: Orca derives the publisher from the owner; older Orca refuses a declared one that differs.
+// Why a warning: Ceruden derives the publisher from the owner; older Ceruden refuses a declared one that differs.
 async function publisherOwnerWarning(pluginDir: string): Promise<string | undefined> {
   const remote = await gitText(pluginDir, ['remote', 'get-url', 'origin']).catch(() => '')
   const owner = parseGitRepositoryIdentity(remote)?.owner?.toLowerCase()

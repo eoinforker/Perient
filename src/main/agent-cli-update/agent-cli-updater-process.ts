@@ -1,6 +1,6 @@
 // Runs an agent CLI's own updater, stopping one that can never finish without cutting off one that is slow.
 
-import { runProcess, spawnProcess } from '@orca/process-host'
+import { runProcess, spawnProcess } from '@ceruden/process-host'
 
 // Going quiet is how a download looks, so only this limit stops an updater; it leaves a slow link room.
 const UPDATER_MAX_MS = 30 * 60_000
@@ -13,7 +13,7 @@ const UNANSWERABLE_PROMPT = /Install anyways\?/
 const PROMPT_CARRY_CHARS = 32
 
 export type UpdaterRun = Awaited<ReturnType<typeof runProcess>> & {
-  /** Why Orca stopped it, in the words the failure dialog shows; null when it ended on its own. */
+  /** Why Ceruden stopped it, in the words the failure dialog shows; null when it ended on its own. */
   stoppedBecause: string | null
 }
 

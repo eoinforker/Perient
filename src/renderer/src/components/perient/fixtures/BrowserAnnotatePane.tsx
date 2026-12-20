@@ -106,7 +106,7 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
         />
       </div>
 
-      {/* Simulated live target web app inside Orca's browser pane */}
+      {/* Simulated live target web app inside Ceruden's browser pane */}
       <div
         ref={boundsRef}
         className="relative flex min-h-0 flex-1 flex-col overflow-hidden"
@@ -213,7 +213,7 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
               <span className="font-mono font-medium">−€24.00</span>
             </div>
 
-            {/* Active Design-Mode element pick highlight using Orca's real accent tokens */}
+            {/* Active Design-Mode element pick highlight using Ceruden's real accent tokens */}
             <div className="relative mt-7">
               <div
                 className="rounded-lg border-2 border-theme-accent-fill bg-theme-accent-fill/12 p-1"
@@ -276,7 +276,7 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
           </div>
         </div>
 
-        {/* Real Orca floating Annotate tool palette */}
+        {/* Real Ceruden floating Annotate tool palette */}
         <BrowserAnnotateToolPalette
           boundsRef={boundsRef}
           pageId={null}

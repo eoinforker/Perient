@@ -218,14 +218,14 @@ export function DiffCommentDraftCard({
   return (
     <div
       ref={cardRef}
-      className="orca-diff-comment-popover orca-diff-comment-draft-card"
+      className="ceruden-diff-comment-popover ceruden-diff-comment-draft-card"
       role="region"
       aria-labelledby={labelId}
       onMouseDown={(ev) => ev.stopPropagation()}
       onClick={(ev) => ev.stopPropagation()}
     >
-      <div className="orca-diff-comment-content-col gap-2">
-        <div id={labelId} className="orca-diff-comment-popover-label">
+      <div className="ceruden-diff-comment-content-col gap-2">
+        <div id={labelId} className="ceruden-diff-comment-popover-label">
           {headerLabel}
         </div>
 
@@ -233,7 +233,7 @@ export function DiffCommentDraftCard({
         <ImeTextarea
           ref={setTextareaRef}
           readOnly={submitting}
-          className="orca-diff-comment-popover-textarea"
+          className="ceruden-diff-comment-popover-textarea"
           placeholder={
             placeholder ??
             t('auto.components.diff.comments.DiffCommentPopover.f6c449191e', 'Add note for the AI')
@@ -252,7 +252,7 @@ export function DiffCommentDraftCard({
         />
 
         {/* Footer */}
-        <div className="orca-diff-comment-popover-footer">
+        <div className="ceruden-diff-comment-popover-footer">
           <Button type="button" variant="ghost" size="sm" onClick={onCancel} disabled={submitting}>
             {t('auto.components.diff.comments.DiffCommentPopover.2b3ce6d394', 'Cancel')}
           </Button>

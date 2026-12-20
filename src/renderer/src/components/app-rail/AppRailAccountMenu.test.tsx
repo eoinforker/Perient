@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import type { OrcaProfileCloudSummary } from '../../../../shared/orca-profiles/orca-profiles'
+import type { CerudenProfileCloudSummary } from '../../../../shared/ceruden-profiles/ceruden-profiles'
 import { appRailAccount } from './AppRailAccountMenu'
 
-const CLOUD: OrcaProfileCloudSummary = {
+const CLOUD: CerudenProfileCloudSummary = {
   cloudProfileId: 'c1',
   userId: 'u1',
   email: 'alex@example.com',

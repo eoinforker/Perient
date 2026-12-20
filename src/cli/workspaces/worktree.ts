@@ -116,7 +116,7 @@ export const WORKTREE_HANDLERS: Record<string, CommandHandler> = {
     const branchNameOverride = getPresentStringFlag(flags, 'branch')
     const baseBranch = getPresentNonBlankStringFlag(flags, 'base-branch')
     const reviewLinks = getReviewTargetLinkFlags(flags)
-    const callerTerminalHandle = process.env.ORCA_TERMINAL_HANDLE || undefined
+    const callerTerminalHandle = process.env.CERUDEN_TERMINAL_HANDLE || undefined
     const explicitParent = await resolveCreateParentSelector(flags, cwd, client)
     const explicitParentWorktree = explicitParent.parentWorktree
     const explicitParentWorkspace = explicitParent.parentWorkspace
@@ -134,7 +134,7 @@ export const WORKTREE_HANDLERS: Record<string, CommandHandler> = {
     const needsCwdRepoInference = !flags.has('repo') && !hasWorkspaceProjectTarget(flags)
     if (inferParent || needsCwdRepoInference) {
       try {
-        // Cwd preserves parent/repo inference when agent shells lose ORCA_TERMINAL_HANDLE.
+        // Cwd preserves parent/repo inference when agent shells lose CERUDEN_TERMINAL_HANDLE.
         cwdContext = await resolveWorktreeCreateCwdContext(
           cwd,
           client,
@@ -249,7 +249,7 @@ export const WORKTREE_HANDLERS: Record<string, CommandHandler> = {
       parentSelector
         ? [
             `Ceruden could not find the worktree selector "${worktree}" or the parent selector "${parentSelector}". The server did not identify which selector failed.`,
-            'Check both selectors with orca worktree show --worktree <selector> --json.'
+            'Check both selectors with ceru worktree show --worktree <selector> --json.'
           ]
         : []
     )

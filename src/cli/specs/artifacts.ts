@@ -7,15 +7,15 @@ export const ARTIFACT_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['artifacts', 'share'],
     summary: 'Share an HTML or Markdown file with your Ceruden account',
-    usage: 'orca artifacts share <file> [--api-url <url>] [--json]',
+    usage: 'ceru artifacts share <file> [--api-url <url>] [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS, ...CLOUD_FLAGS, 'file'],
     positionalArgs: ['file'],
-    examples: ['orca artifacts share ./report.html', 'orca artifacts share ./notes.md --json']
+    examples: ['ceru artifacts share ./report.html', 'ceru artifacts share ./notes.md --json']
   },
   {
     path: ['artifacts', 'update'],
     summary: 'Update a file previously shared from this Ceruden profile',
-    usage: 'orca artifacts update <file> [--api-url <url>] [--json]',
+    usage: 'ceru artifacts update <file> [--api-url <url>] [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS, ...CLOUD_FLAGS, 'file'],
     positionalArgs: ['file']
   },
@@ -23,14 +23,14 @@ export const ARTIFACT_COMMAND_SPECS: CommandSpec[] = [
     path: ['artifacts', 'unshare'],
     destructive: true,
     summary: 'Delete the artifact associated with a previously shared file',
-    usage: 'orca artifacts unshare <file> [--api-url <url>] [--json]',
+    usage: 'ceru artifacts unshare <file> [--api-url <url>] [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS, ...CLOUD_FLAGS, 'file'],
     positionalArgs: ['file']
   },
   {
     path: ['artifacts', 'list'],
     summary: 'List artifacts owned by the signed-in Ceruden account',
-    usage: 'orca artifacts list [--cursor <cursor>] [--api-url <url>] [--json]',
+    usage: 'ceru artifacts list [--cursor <cursor>] [--api-url <url>] [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS, ...CLOUD_FLAGS, 'cursor']
   },
   {
@@ -38,7 +38,7 @@ export const ARTIFACT_COMMAND_SPECS: CommandSpec[] = [
     aliases: [['artifacts', 'rm']],
     destructive: true,
     summary: 'Delete an artifact owned by the signed-in Ceruden account',
-    usage: 'orca artifacts delete <id> [--api-url <url>] [--json]',
+    usage: 'ceru artifacts delete <id> [--api-url <url>] [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS, ...CLOUD_FLAGS, 'id'],
     positionalArgs: ['id']
   }

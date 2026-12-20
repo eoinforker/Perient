@@ -15,9 +15,9 @@ import { BACKGROUND_WAKE_SENDER } from '../../../../../shared/orchestration/mail
 import { ACP_LAUNCH_SPECS } from '../../../../acp/launch/acp-launch-registry'
 import { observeWorker, reconsiderWorkerRest } from './worker-presence-report'
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId
-} from '../../../../../shared/agent-session/identity/orca-session-address'
+  formatCerudenSessionAddress,
+  isCerudenSessionId
+} from '../../../../../shared/agent-session/identity/ceruden-session-address'
 import {
   chatPaneKey,
   structuredAgentSessionTabId
@@ -94,8 +94,8 @@ describe('a worker waiting on its own background task', () => {
     vi.useRealTimers()
   })
 
-  // One Orca process: a restart is a new one over the same database.
-  function startOrca(incarnation = 'incarnation_1'): WorkerBackgroundWaits {
+  // One Ceruden process: a restart is a new one over the same database.
+  function startCeruden(incarnation = 'incarnation_1'): WorkerBackgroundWaits {
     return new WorkerBackgroundWaits({
       getDb: () => db,
       isWaitingForMail: () => false,
@@ -141,9 +141,9 @@ describe('a worker waiting on its own background task', () => {
   }
 
   it('records passive background-wait presence and view activity without waking the coordinator while the child task runs', () => {
-    const orca = startOrca()
+    const ceruden = startCeruden()
     row = heldRow(TURN_END)
-    orca.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 0 })
+    ceruden.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 0 })
 
     const initialPresence = readWorkerPresence(db, dispatchId)
     expect(initialPresence).toMatchObject({
@@ -183,7 +183,7 @@ describe('a worker waiting on its own background task', () => {
     advanceTo(TURN_END + 20 * MINUTE)
     expect(escalations()).toEqual([])
 
-    const restarted = startOrca('incarnation_after_restart')
+    const restarted = startCeruden('incarnation_after_restart')
     restarted.observe({
       kind: 'seeded',
       paneKey: PANE,
@@ -246,7 +246,7 @@ describe('a worker waiting on its own background task', () => {
 
   it('clears the recorded wait across a restart when the row already moved to a new turn', () => {
     row = heldRow(TURN_END)
-    startOrca().observe({
+    startCeruden().observe({
       kind: 'observed',
       paneKey: PANE,
       workspace: null,
@@ -255,15 +255,15 @@ describe('a worker waiting on its own background task', () => {
     })
     row = leadWorkingRow(TURN_END + 10 * MINUTE)
     advanceTo(TURN_END + 90 * MINUTE)
-    startOrca('incarnation_after_restart').arm(db, dispatchId)
+    startCeruden('incarnation_after_restart').arm(db, dispatchId)
     expect(readWorkerPresence(db, dispatchId)?.report).toBeNull()
     expect(escalations()).toEqual([])
   })
 
   it('escalates immediately when the worker process exits during a background wait', () => {
-    const orca = startOrca()
+    const ceruden = startCeruden()
     row = heldRow(TURN_END)
-    orca.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 0 })
+    ceruden.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 0 })
     expect(escalations()).toEqual([])
 
     observeWorker(
@@ -286,9 +286,9 @@ describe('a worker waiting on its own background task', () => {
       escalations()
         .filter((m) => m.subject === 'Worker stopped on an error without reporting')
         .map((m) => m.body)
-    const orca = startOrca()
+    const ceruden = startCeruden()
     row = heldRow(TURN_END)
-    orca.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 0 })
+    ceruden.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 0 })
     const failedAt = TURN_END + 10 * MINUTE
     // The task's notification woke the lead and its request failed; another task keeps the pane working.
     row = {
@@ -296,14 +296,14 @@ describe('a worker waiting on its own background task', () => {
       lastAssistantMessage: 'API Error: 503 All accounts are temporarily unavailable.',
       mainAgent: { state: 'done', outcome: 'failure', stateStartedAt: failedAt }
     }
-    orca.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 1 })
+    ceruden.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 1 })
     expect(errors()).toHaveLength(1)
     expect(errors()[0]).toContain(`Worker ${HANDLE} ended its turn on an error without sending`)
     expect(errors()[0]).toContain('API Error: 503')
 
-    orca.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 2 })
+    ceruden.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 2 })
     // A restart remints the process id and its sweep reads the same restored row.
-    const restarted = startOrca('incarnation_after_restart')
+    const restarted = startCeruden('incarnation_after_restart')
     restarted.observe({
       kind: 'seeded',
       paneKey: PANE,
@@ -355,12 +355,12 @@ describe('a worker waiting on its own background task', () => {
     let chatDispatch: string
 
     beforeEach(() => {
-      if (!isOrcaSessionId(SESSION)) {
+      if (!isCerudenSessionId(SESSION)) {
         throw new Error('test session id must be an Ceruden session id')
       }
       chatDispatch = db.createDispatchContext({
         taskId: db.createTask({ spec: 'watch CI', runId }).id,
-        assigneeHandle: formatOrcaSessionAddress(SESSION),
+        assigneeHandle: formatCerudenSessionAddress(SESSION),
         creator: { kind: 'system' },
         maxDepth: Number.MAX_SAFE_INTEGER
       }).id
@@ -385,9 +385,9 @@ describe('a worker waiting on its own background task', () => {
 
     /** The wait is seen, then its tasks end with the chat idle on `ended`. */
     function endWait(agentType: string, ended = chatRow('done', agentType)): WorkerBackgroundWaits {
-      const orca = startOrca()
+      const ceruden = startCeruden()
       row = chatRow('working', agentType)
-      orca.observe({
+      ceruden.observe({
         kind: 'observed',
         paneKey: CHAT_PANE,
         workspace: null,
@@ -396,7 +396,7 @@ describe('a worker waiting on its own background task', () => {
       })
       row = ended
       const workspace = { worktreeId: 'repo::/w', sshHostId: null }
-      orca.observe({
+      ceruden.observe({
         kind: 'moved',
         paneKey: CHAT_PANE,
         workspace,
@@ -405,8 +405,14 @@ describe('a worker waiting on its own background task', () => {
         at: 1,
         transition: null
       })
-      orca.observe({ kind: 'observed', paneKey: CHAT_PANE, workspace: null, phase: 'done', at: 2 })
-      return orca
+      ceruden.observe({
+        kind: 'observed',
+        paneKey: CHAT_PANE,
+        workspace: null,
+        phase: 'done',
+        at: 2
+      })
+      return ceruden
     }
 
     const workerMail = () =>
@@ -439,13 +445,13 @@ describe('a worker waiting on its own background task', () => {
     })
 
     it('lets a reactive ACP chat worker take its own turn without sending a second Ceruden wake', () => {
-      const orca = endWait('antigravity')
+      const ceruden = endWait('antigravity')
       expect(workerMail()).toEqual([])
       expect(
         chatWaitsOnBackground(
           { getStatusSnapshotForPane: () => (row ? [row] : []) },
           SESSION,
-          (p) => orca.hasPendingFallback(p)
+          (p) => ceruden.hasPendingFallback(p)
         )
       ).toBe(true)
 
@@ -456,7 +462,7 @@ describe('a worker waiting on its own background task', () => {
         backgroundCommands: undefined,
         mainAgent: { state: 'working', stateStartedAt: TURN_END + 2_000 }
       }
-      orca.observe({
+      ceruden.observe({
         kind: 'moved',
         paneKey: CHAT_PANE,
         workspace: { worktreeId: 'repo::/w', sshHostId: null },
@@ -466,21 +472,21 @@ describe('a worker waiting on its own background task', () => {
         transition: null
       })
 
-      expect(orca.hasPendingFallback(CHAT_PANE)).toBe(false)
+      expect(ceruden.hasPendingFallback(CHAT_PANE)).toBe(false)
       advanceTo(TURN_END + SELF_WAKE_FALLBACK_MS + 5_000)
       expect(workerMail()).toEqual([])
     })
 
     it('clears the pending fallback when a short self-wake publishes only its newer done turn', () => {
-      const orca = endWait('antigravity')
-      expect(orca.hasPendingFallback(CHAT_PANE)).toBe(true)
+      const ceruden = endWait('antigravity')
+      expect(ceruden.hasPendingFallback(CHAT_PANE)).toBe(true)
 
       // The agent woke and finished quickly, so only a newer done row is observed without working.
       row = {
         ...chatRow('done', 'antigravity'),
         mainAgent: { state: 'done', outcome: 'success', stateStartedAt: TURN_END + 500 }
       }
-      orca.observe({
+      ceruden.observe({
         kind: 'observed',
         paneKey: CHAT_PANE,
         workspace: null,
@@ -488,12 +494,12 @@ describe('a worker waiting on its own background task', () => {
         at: 3
       })
 
-      expect(orca.hasPendingFallback(CHAT_PANE)).toBe(false)
+      expect(ceruden.hasPendingFallback(CHAT_PANE)).toBe(false)
       expect(
         chatWaitsOnBackground(
           { getStatusSnapshotForPane: () => (row ? [row] : []) },
           SESSION,
-          (p) => orca.hasPendingFallback(p)
+          (p) => ceruden.hasPendingFallback(p)
         )
       ).toBe(false)
       advanceTo(TURN_END + SELF_WAKE_FALLBACK_MS + 5_000)
@@ -501,7 +507,7 @@ describe('a worker waiting on its own background task', () => {
 
       // A cold restart after the cancelled fallback also sees no persisted fallbackPending.
       row = null
-      const restarted = startOrca('incarnation_after_restart')
+      const restarted = startCeruden('incarnation_after_restart')
       restarted.arm(db, chatDispatch)
       advanceTo(TURN_END + 2 * SELF_WAKE_FALLBACK_MS + 5_000)
       expect(workerMail()).toEqual([])
@@ -524,8 +530,8 @@ describe('a worker waiting on its own background task', () => {
       endWait('antigravity')
       expect(workerMail()).toEqual([])
 
-      // Orca restarts while the chat is still idle on the same turn end; arm() re-arms the timer.
-      const restarted = startOrca('incarnation_after_restart')
+      // Ceruden restarts while the chat is still idle on the same turn end; arm() re-arms the timer.
+      const restarted = startCeruden('incarnation_after_restart')
       restarted.arm(db, chatDispatch)
       expect(workerMail()).toEqual([])
 
@@ -540,7 +546,7 @@ describe('a worker waiting on its own background task', () => {
       expect(workerMail()).toEqual([])
 
       row = null
-      const restarted = startOrca('incarnation_after_restart')
+      const restarted = startCeruden('incarnation_after_restart')
       restarted.arm(db, chatDispatch)
       expect(workerMail()).toEqual([])
 
@@ -566,7 +572,7 @@ describe('a worker waiting on its own background task', () => {
       expect(workerMail()).toEqual([])
 
       row = null
-      const restarted = startOrca('incarnation_after_restart')
+      const restarted = startCeruden('incarnation_after_restart')
       restarted.arm(db, chatDispatch)
       expect(workerMail()).toEqual([])
 
@@ -577,9 +583,9 @@ describe('a worker waiting on its own background task', () => {
     })
 
     it('does not wake an interrupted background task on restart even when a done row is seeded', () => {
-      const orca = startOrca()
+      const ceruden = startCeruden()
       row = chatRow('working', 'codex')
-      orca.observe({
+      ceruden.observe({
         kind: 'observed',
         paneKey: CHAT_PANE,
         workspace: null,
@@ -587,17 +593,17 @@ describe('a worker waiting on its own background task', () => {
         at: 0
       })
 
-      // Orca quit interrupted the task; on restart the saved row shows the old done lead without fallbackPending.
+      // Ceruden quit interrupted the task; on restart the saved row shows the old done lead without fallbackPending.
       row = chatRow('done', 'codex')
-      const restarted = startOrca('incarnation_after_restart')
+      const restarted = startCeruden('incarnation_after_restart')
       restarted.arm(db, chatDispatch)
       expect(workerMail()).toEqual([])
     })
 
     it('does not wake a still-running background task on restart when no status row is seeded yet', () => {
-      const orca = startOrca()
+      const ceruden = startCeruden()
       row = chatRow('working', 'antigravity')
-      orca.observe({
+      ceruden.observe({
         kind: 'observed',
         paneKey: CHAT_PANE,
         workspace: null,
@@ -607,7 +613,7 @@ describe('a worker waiting on its own background task', () => {
 
       // Restart before the task ends (kept agent not yet reattached, so no row is seeded).
       row = null
-      const restarted = startOrca('incarnation_after_restart')
+      const restarted = startCeruden('incarnation_after_restart')
       restarted.arm(db, chatDispatch)
       advanceTo(TURN_END + 2 * SELF_WAKE_FALLBACK_MS + 5_000)
       expect(workerMail()).toEqual([])
@@ -625,7 +631,7 @@ describe('a worker waiting on its own background task', () => {
       expect(workerMail()).toEqual([])
 
       row = null
-      const restarted = startOrca('incarnation_after_restart')
+      const restarted = startCeruden('incarnation_after_restart')
       restarted.arm(db, chatDispatch)
       advanceTo(TURN_END + 2 * SELF_WAKE_FALLBACK_MS + 5_000)
       expect(workerMail()).toEqual([])
@@ -638,25 +644,25 @@ describe('a worker waiting on its own background task', () => {
 
       // In-memory stop suppression resets on restart, but the settled wait prevents a wake.
       stopRequestedSince = () => false
-      const restarted = startOrca('incarnation_after_restart')
+      const restarted = startCeruden('incarnation_after_restart')
       restarted.arm(db, chatDispatch)
       advanceTo(TURN_END + 2 * SELF_WAKE_FALLBACK_MS + 5_000)
       expect(workerMail()).toEqual([])
     })
 
     it('durably settles a pending fallback when a delayed Stop arrives during the fallback window', () => {
-      const orca = endWait('antigravity')
-      expect(orca.hasPendingFallback(CHAT_PANE)).toBe(true)
+      const ceruden = endWait('antigravity')
+      expect(ceruden.hasPendingFallback(CHAT_PANE)).toBe(true)
 
       stopRequestedSince = (sessionId, since) => sessionId === SESSION && since === TURN_END
       for (const listener of stopListeners) {
         listener(SESSION)
       }
-      expect(orca.hasPendingFallback(CHAT_PANE)).toBe(false)
+      expect(ceruden.hasPendingFallback(CHAT_PANE)).toBe(false)
 
       // Restart forgets in-memory stop suppression, but the settled fallback prevents a wake.
       stopRequestedSince = () => false
-      const restarted = startOrca('incarnation_after_restart')
+      const restarted = startCeruden('incarnation_after_restart')
       restarted.arm(db, chatDispatch)
       advanceTo(TURN_END + 2 * SELF_WAKE_FALLBACK_MS + 5_000)
       expect(workerMail()).toEqual([])
@@ -679,13 +685,13 @@ describe('a worker waiting on its own background task', () => {
 
     it('adds nothing when mail already waiting will wake the worker', () => {
       db.insertMessage({
-        from: 'orca-bg-wake',
+        from: 'ceruden-bg-wake',
         to: `dispatch:${chatDispatch}`,
         subject: 'WAKE',
         runId
       })
       endWait('codex')
-      expect(workerMail().map((m) => m.from)).toEqual(['orca-bg-wake'])
+      expect(workerMail().map((m) => m.from)).toEqual(['ceruden-bg-wake'])
     })
 
     it('does not wake a worker whose background task a person stopped', () => {

@@ -1,6 +1,6 @@
 import {
   claimHostMallocTunables,
-  dropInheritedOrcaIdentityEnv,
+  dropInheritedCerudenIdentityEnv,
   withHostProcessBootstrap
 } from '../ipc/pty/host-env/host-process-bootstrap'
 import { leaseAppImageGenerationForCurrentProcess } from '../cli/appimage/appimage-generation-lease'
@@ -31,17 +31,17 @@ function canHostProviderSpawn(): boolean {
   if (
     process.platform !== 'darwin' ||
     process.ppid !== 1 ||
-    process.env.ORCA_PROVIDER_HOST !== '1'
+    process.env.CERUDEN_PROVIDER_HOST !== '1'
   ) {
     return false
   }
-  return process.execPath.endsWith('/Orca Agents.app/Contents/MacOS/Orca Agents')
+  return process.execPath.endsWith('/Ceruden Agents.app/Contents/MacOS/Ceruden Agents')
 }
 
 export async function runRelayDaemonEntry(argv = process.argv.slice(2)): Promise<void> {
   withHostProcessBootstrap('daemon-relay-entry', (host) => {
     claimHostMallocTunables(host)
-    dropInheritedOrcaIdentityEnv(host)
+    dropInheritedCerudenIdentityEnv(host)
   })
   process.stderr.on('error', () => {})
   setDaemonProcessName()
@@ -177,11 +177,11 @@ export async function runRelayDaemonEntry(argv = process.argv.slice(2)): Promise
   reportDaemonReady(readyIdentity, daemonLog)
 }
 
-// Tests and build-orcad.mjs load checks import this module without starting a daemon.
+// Tests and build-cerudend.mjs load checks import this module without starting a daemon.
 const isDirectExecution =
   !process.env.VITEST &&
-  !process.env.ORCA_DAEMON_ENTRY_LOAD_CHECK &&
-  process.env.ORCA_RELAY_ENTRY_NO_AUTOSTART !== '1'
+  !process.env.CERUDEN_DAEMON_ENTRY_LOAD_CHECK &&
+  process.env.CERUDEN_RELAY_ENTRY_NO_AUTOSTART !== '1'
 if (isDirectExecution) {
   runRelayDaemonEntry().catch((error: unknown) => {
     if (error instanceof DaemonEndpointUnavailableError && error.reason === 'occupied') {

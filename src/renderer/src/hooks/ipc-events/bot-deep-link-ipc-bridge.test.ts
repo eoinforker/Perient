@@ -29,7 +29,7 @@ import './bot-deep-link-open'
 
 let uninstallCatalog: (() => void) | null = null
 
-/** Opens one `orca://<source>/link` "Open Orca" fallback through the bridge. */
+/** Opens one `ceruden://<source>/link` "Open Ceruden" fallback through the bridge. */
 async function openConnectorLink(source: string, sharing: boolean | null = true): Promise<void> {
   const pending = [{ kind: 'connector-link', source, token: 't' }]
   vi.stubGlobal('window', {
@@ -66,7 +66,7 @@ describe('the "Open Ceruden" fallback of Sign in with Slack', () => {
     await openConnectorLink('slack')
     expect(mocks.redeem).toHaveBeenCalledWith('slack', 't')
     expect(mocks.success).toHaveBeenCalledWith('Slack linked.')
-    expect(mocks.openSettingsTarget).toHaveBeenCalledWith({ pane: 'orca-account', repoId: null })
+    expect(mocks.openSettingsTarget).toHaveBeenCalledWith({ pane: 'ceruden-account', repoId: null })
   })
 
   it("explains Slack's own failure, never GitHub's", async () => {

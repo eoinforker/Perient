@@ -154,7 +154,7 @@ export function PerientLogo(): React.JSX.Element {
   )
 }
 
-export const OrcaLogo = PerientLogo
+export const CerudenLogo = PerientLogo
 
 export function BackgroundGlows(): React.JSX.Element {
   return (

@@ -18,7 +18,7 @@ describe('claude terminal sideload gates', () => {
   const temps: string[] = []
 
   async function makeTempDir(): Promise<string> {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-sideload-gate-'))
+    const dir = await mkdtemp(join(tmpdir(), 'ceruden-sideload-gate-'))
     temps.push(dir)
     return dir
   }
@@ -29,10 +29,10 @@ describe('claude terminal sideload gates', () => {
   })
 
   it('skips P1/P2 plugin injection when claudeSideloadRefused is true while preserving user plugin dirs', () => {
-    const userDataPath = '/tmp/orca-test-userdata'
+    const userDataPath = '/tmp/ceruden-test-userdata'
     const fakeService = getClaudeAgentViewService(userDataPath)
     vi.spyOn(fakeService, 'read').mockReturnValue({
-      pluginDir: '/orca/agent-view-plugin',
+      pluginDir: '/ceruden/agent-view-plugin',
       configDir: '/users/dev/.claude'
     })
 
@@ -46,17 +46,17 @@ describe('claude terminal sideload gates', () => {
     }
 
     const env: Record<string, string> = {
-      CLAUDE_CODE_PLUGIN_DIRS: `/user/custom-plugin${delimiter}/old/orca-plugin`,
-      ORCA_CLAUDE_AGENT_VIEW_PLUGIN_DIR: '/old/orca-plugin'
+      CLAUDE_CODE_PLUGIN_DIRS: `/user/custom-plugin${delimiter}/old/ceruden-plugin`,
+      CERUDEN_CLAUDE_AGENT_VIEW_PLUGIN_DIR: '/old/ceruden-plugin'
     }
     applyClaudeAgentViewEnv(env, baseOpts)
 
     expect(env.CLAUDE_CODE_PLUGIN_DIRS).toBe('/user/custom-plugin')
-    expect(env.ORCA_CLAUDE_AGENT_VIEW_PLUGIN_DIR).toBeUndefined()
-    expect(env.ORCA_CLAUDE_CONFIG_DIR).toBeUndefined()
+    expect(env.CERUDEN_CLAUDE_AGENT_VIEW_PLUGIN_DIR).toBeUndefined()
+    expect(env.CERUDEN_CLAUDE_CONFIG_DIR).toBeUndefined()
   })
 
-  it('omits P3 ORCA_CLAUDE_HOOK_PLUGIN_DIR and WSL agent-view env when claudeSideloadRefused is true', async () => {
+  it('omits P3 CERUDEN_CLAUDE_HOOK_PLUGIN_DIR and WSL agent-view env when claudeSideloadRefused is true', async () => {
     const root = await makeTempDir()
     const envBlocked: Record<string, string> = {}
     await buildPtyHostEnv('pty-blocked', envBlocked, {
@@ -88,7 +88,7 @@ describe('claude terminal sideload gates', () => {
     await writeFile(join(managedDir, 'managed-settings.json'), '{"disableSideloadFlags":true}')
 
     const materialize = vi.fn(() => ({
-      pluginDir: '/guest/orca-agent-view',
+      pluginDir: '/guest/ceruden-agent-view',
       configDir: '/home/dev/.claude'
     }))
     const overlay: Pick<
@@ -168,7 +168,7 @@ describe('claude terminal sideload gates', () => {
         terminal: 'term-1',
         sessionId: 'sess-1',
         agentId: 'sub-1',
-        client: { id: 'orca-desktop', type: 'desktop' }
+        client: { id: 'ceruden-desktop', type: 'desktop' }
       },
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test context provides only the runtime methods called by terminal.viewClaudeAgent.
       { runtime: fakeRuntime, signal: new AbortController().signal } as unknown as Parameters<

@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest'
 import {
-  isAntigravityOrcaContextPrefix,
-  stripAntigravityOrcaContextPrefix
-} from '../../shared/agent-session/view/messages/antigravity-orca-context-prefix'
+  isAntigravityCerudenContextPrefix,
+  stripAntigravityCerudenContextPrefix
+} from '../../shared/agent-session/view/messages/antigravity-ceruden-context-prefix'
 import { botMemoryKnown, botMemoryUpdateText } from './bot-turn-memory-update'
 
 const header =
@@ -30,6 +30,6 @@ it('writes a diff notice with its not-loaded line that Antigravity transcripts s
   const long = memory(201)
   const notice = botMemoryUpdateText(botMemoryKnown(null, long), `${added}\n${long}`) ?? ''
   expect(notice).toBe(`${diff}\n\n(1 more line in MEMORY.md not loaded)`)
-  expect(isAntigravityOrcaContextPrefix(notice)).toBe(true)
-  expect(stripAntigravityOrcaContextPrefix(`${notice}\n\nPlease ship`)).toBe('Please ship')
+  expect(isAntigravityCerudenContextPrefix(notice)).toBe(true)
+  expect(stripAntigravityCerudenContextPrefix(`${notice}\n\nPlease ship`)).toBe('Please ship')
 })

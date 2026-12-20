@@ -1,7 +1,7 @@
 {
   "brand": {
-    "name": "Orca",
-    "siteOrigin": "https://orca.dev"
+    "name": "Ceruden",
+    "siteOrigin": "https://ceruden.com"
   },
   "header": {
     "nav": [
@@ -11,14 +11,14 @@
       { "label": "Enterprise", "path": "/enterprise", "responsiveClass": "hidden lg:inline-flex" }
     ],
     "social": {
-      "discord": "https://discord.gg/fzjDKHxv8Q",
-      "x": "https://x.com/orca_build",
-      "github": "https://github.com/stablyai/orca"
+      "discord": "https://github.com/eoinforker/ceruden/discussions",
+      "x": "https://github.com/eoinforker/ceruden",
+      "github": "https://github.com/eoinforker/ceruden"
     }
   },
   "footer": {
     "tagline": "The agent development environment. Free and open source for macOS, Windows, and Linux.",
-    "copyrightOwner": "Lovecast Inc. d/b/a Stably AI",
+    "copyrightOwner": "Ceruden",
     "subline": "Backed by Y Combinator. Built in San Francisco.",
     "columns": [
       {
@@ -34,15 +34,18 @@
       {
         "title": "Community",
         "links": [
-          { "label": "GitHub", "href": "https://github.com/stablyai/orca", "external": true },
-          { "label": "Discord", "href": "https://discord.gg/fzjDKHxv8Q", "external": true },
-          { "label": "X", "href": "https://x.com/orca_build", "external": true }
+          { "label": "GitHub", "href": "https://github.com/eoinforker/ceruden", "external": true },
+          {
+            "label": "Discussions",
+            "href": "https://github.com/eoinforker/ceruden/discussions",
+            "external": true
+          }
         ]
       },
       {
         "title": "Company",
         "links": [
-          { "label": "Stably", "href": "https://stably.ai", "external": true },
+          { "label": "Ceruden", "href": "https://ceruden.com", "external": true },
           { "label": "Privacy", "path": "/privacy" },
           { "label": "Terms", "path": "/terms" }
         ]

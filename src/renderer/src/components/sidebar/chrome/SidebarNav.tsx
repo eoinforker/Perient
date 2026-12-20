@@ -102,7 +102,7 @@ const SidebarNav = React.memo(function SidebarNav({
     shouldShowSkillsButton(settings)
   )
   const automationsActive = activeView === 'automations'
-  // With the experimental rail on, Tasks, Automations, Artifacts, Skills and Orca Mobile live on the rail instead.
+  // With the experimental rail on, Tasks, Automations, Artifacts, Skills and Ceruden Mobile live on the rail instead.
   const appRailVisible = useAppStore(selectAppRailVisible)
   const mobileActive = activeView === 'mobile'
   const artifactsActive = activeView === 'artifacts'

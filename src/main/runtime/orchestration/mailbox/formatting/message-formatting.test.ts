@@ -8,14 +8,14 @@ import {
   type MessageFormattingOptions
 } from './message-formatting'
 
-const PAIRED_LABEL = 'orca_session_id:f2d72b85-0000-4000-8000-000000000000 on MacBook Pro (7)'
+const PAIRED_LABEL = 'ceruden_session_id:f2d72b85-0000-4000-8000-000000000000 on MacBook Pro (7)'
 
 function message(overrides: Partial<MessageRow> = {}): MessageRow {
   return {
     id: 'msg_1',
     run_id: 'run_1',
     from_handle: 'term_abc',
-    to_handle: 'orca_session_id:11111111-1111-4111-8111-111111111111',
+    to_handle: 'ceruden_session_id:11111111-1111-4111-8111-111111111111',
     subject: 'Review the sidebar change',
     body: 'Please look at the diff.',
     type: 'handoff',
@@ -36,21 +36,21 @@ const header = (row: MessageRow, options: MessageFormattingOptions = {}) =>
   formatMessageBanner(row, options).split('\n')[0]
 
 describe('mail reply guidance', () => {
-  const orcaItemMail = message({
+  const cerudenItemMail = message({
     id: 'msg_item_reply_fixture',
     delivery_contract: 'current_delivery',
     type: 'status',
-    from_handle: 'orca:items'
+    from_handle: 'ceruden:items'
   })
   const botItemMail = {
-    ...orcaItemMail,
-    from_handle: 'orca_session_id:22222222-2222-4222-8222-222222222222'
+    ...cerudenItemMail,
+    from_handle: 'ceruden_session_id:22222222-2222-4222-8222-222222222222'
   }
   const replyAction = /^\[Reply:\s+\S+\s+orchestration reply --id msg_item_reply_fixture\b/m
 
   it('omits the banner reply action for Ceruden item mail only', () => {
     expect(formatMessageBanner(botItemMail)).toMatch(replyAction)
-    expect(formatMessageBanner(orcaItemMail)).not.toMatch(replyAction)
+    expect(formatMessageBanner(cerudenItemMail)).not.toMatch(replyAction)
   })
 })
 

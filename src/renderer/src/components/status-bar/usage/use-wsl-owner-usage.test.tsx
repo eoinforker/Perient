@@ -32,8 +32,8 @@ const mocks = vi.hoisted(() => {
 vi.mock('@/runtime/provider-accounts/ownership/use-active-account-owner', () => ({
   useActiveAccountOwner: () => ({ target: { kind: 'local' }, wslHostDistro: mocks.distro })
 }))
-vi.mock('@/attention/orca-window-foreground-focus', () => ({
-  isOrcaWindowForegroundFocused: () => mocks.focused
+vi.mock('@/attention/ceruden-window-foreground-focus', () => ({
+  isCerudenWindowForegroundFocused: () => mocks.focused
 }))
 vi.mock('../../../store/index', async () => ({
   useAppStore: (await import('zustand')).create(() => ({

@@ -130,7 +130,7 @@ Every autonomous bot and bot folder gets crisp identity without clutter: **20 tr
 
 ### Also in the Box
 
-- **1,303+ Compatible Plugins &amp; 1-Click `ceruden://` Installs:** Native compatibility with all **46 official** and **1,257 community** Orca catalog plugins (Excalidraw, Ayu, Fleet Monitor, SQLite Browser, Image Markup, Material Icons, Translations, VM recipes) via the live [Ceruden Plugins Directory](https://ceruden.eoinfr7.workers.dev/plugins.html) and `ceruden://plugins/<publisher.id>` deep links.
+- **1,303+ Compatible Plugins &amp; 1-Click `ceruden://` Installs:** Native compatibility with all **46 official** and **1,257 community** Ceruden catalog plugins (Excalidraw, Ayu, Fleet Monitor, SQLite Browser, Image Markup, Material Icons, Translations, VM recipes) via the live [Ceruden Plugins Directory](https://ceruden.eoinfr7.workers.dev/plugins.html) and `ceruden://plugins/<publisher.id>` deep links.
 - **Governed Autonomous Bots &amp; Folders:** Trigger bots from Slack, Linear, GitHub, webhooks, or schedules, organize them into desktop &amp; mobile folders, and enforce concurrency caps (`TurnSlotPool`), daily USD spend caps (`DailySpendLedger`), quiet-hours suppression, memory corroboration, and visual check gates before opening PRs.
 - **Open-Weight &amp; Colab L4 Runners:** Probe loopback local runtimes (`Ollama`, `LM Studio`, `vLLM`, `llama.cpp`), export clean `models.yaml` configs, or launch private Google Colab L4 notebooks bridged over LM Link.
 - **Security Hygiene &amp; Secret Flows:** Read-only, zero-network SARIF 2.1.0 scanner, brand/IP hygiene checks, and native `request_secret` cards with 1Password (`op://`) resolution and automatic output redaction.

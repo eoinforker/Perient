@@ -52,7 +52,7 @@ describe('Telegram delivery privacy by chat', () => {
         promptId: 'p1',
         tool: 'bash',
         summary: 'SECRET_CMD',
-        raisedBy: 'orca',
+        raisedBy: 'ceruden',
         options: [{ id: 'allow', label: 'Approve' }]
       })
       await deliverTelegramAnswer({

@@ -23,7 +23,7 @@ export const getTerminalShortcutPolicySearchEntry = createLocalizedCatalog(
       ...translateSearchKeyword('auto.components.settings.shortcuts.search.0ecfc47434', 'conflict'),
       ...translateSearchKeyword(
         'auto.components.settings.shortcuts.search.afda131738',
-        'orca first'
+        'ceru first'
       ),
       ...translateSearchKeyword(
         'auto.components.settings.shortcuts.search.4811a8264a',

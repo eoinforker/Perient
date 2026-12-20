@@ -33,8 +33,8 @@ import type {
 
 export { resolveSnoozeUntil }
 
-export const DEFAULT_TRIAGE_STATE_KEY = 'orca:threadTriageState:v1'
-export const DEFAULT_TRIAGE_OUTBOX_KEY = 'orca:threadTriageOutbox:v1'
+export const DEFAULT_TRIAGE_STATE_KEY = 'ceruden:threadTriageState:v1'
+export const DEFAULT_TRIAGE_OUTBOX_KEY = 'ceruden:threadTriageOutbox:v1'
 export const DEFAULT_MAX_UNDO = 20
 
 const MAX_ACKED_OP_IDS = 1_000

@@ -40,7 +40,7 @@ const requireFromProject = createRequire(join(projectDir, 'package.json'))
 
 const PACKAGED_RUNTIME_PACKAGE_ROOTS = [
   '@anthropic-ai/claude-agent-sdk',
-  '@orca/process-host',
+  '@ceruden/process-host',
   '@parcel/watcher',
   'i18next',
   'jsonc-parser',
@@ -57,17 +57,17 @@ const PACKAGED_RUNTIME_PACKAGE_ROOTS = [
 const DARWIN_PACKAGED_RUNTIME_PACKAGE_ROOTS = ['serve-sim']
 /** The compiled binary each workspace Windows addon loads, relative to its package. */
 const WORKSPACE_WINDOWS_ADDON_BINARIES = [
-  ['@orca/windows-notifications', 'build/Release/orca_windows_notifications.node'],
-  ['@orca/windows-power', 'build/Release/orca_windows_power.node'],
-  ['@orca/windows-registry', 'build/Release/orca_windows_registry.node'],
-  ['@orca/windows-security', 'build/Release/orca_windows_security.node']
+  ['@ceruden/windows-notifications', 'build/Release/ceruden_windows_notifications.node'],
+  ['@ceruden/windows-power', 'build/Release/ceruden_windows_power.node'],
+  ['@ceruden/windows-registry', 'build/Release/ceruden_windows_registry.node'],
+  ['@ceruden/windows-security', 'build/Release/ceruden_windows_security.node']
 ]
 const WINDOWS_PACKAGED_RUNTIME_PACKAGE_ROOTS = [
   '@vscode/windows-process-tree',
-  '@orca/windows-notifications',
-  '@orca/windows-power',
-  '@orca/windows-registry',
-  '@orca/windows-security'
+  '@ceruden/windows-notifications',
+  '@ceruden/windows-power',
+  '@ceruden/windows-registry',
+  '@ceruden/windows-security'
 ]
 
 const NODE_PTY_PREBUILD_PREFIX_BY_PLATFORM = {
@@ -245,7 +245,7 @@ function collectPackagedRuntimePackages(electronPlatformName = process.platform)
 function createPackagedRuntimeNodeModuleResources(electronPlatformName = process.platform) {
   return collectPackagedRuntimePackages(electronPlatformName).map(([packageName, packageDir]) => {
     const filter = [
-      ...(packageName === '@orca/process-host' ? ['package.json', 'dist/**/*'] : []),
+      ...(packageName === '@ceruden/process-host' ? ['package.json', 'dist/**/*'] : []),
       // Why: another worktree can rename these away mid-copy, failing the walk with ENOENT.
       ...(NATIVE_BUILD_PACKAGES[packageName] ? TRANSIENT_NATIVE_BUILD_ENTRY_FILTER : []),
       ...runtimePackageExcludeFilter(packageName, electronPlatformName)
@@ -276,7 +276,9 @@ function listProcessHostModules(directory, extension, prefix = '') {
 }
 
 // Resource filters copy dist as-is; assert complete/current process-host emission matching package tsconfig.
-function assertProcessHostOutputBuilt(packageDir = readPackage('@orca/process-host').packageDir) {
+function assertProcessHostOutputBuilt(
+  packageDir = readPackage('@ceruden/process-host').packageDir
+) {
   const manifest = JSON.parse(readFileSync(join(packageDir, 'package.json'), 'utf8'))
   const publicTargets = [
     manifest.main,
@@ -294,7 +296,7 @@ function assertProcessHostOutputBuilt(packageDir = readPackage('@orca/process-ho
     .map((module) => `./dist/${module}.js`)
   if (missing.length > 0 || stale.length > 0) {
     throw new Error(
-      `@orca/process-host output in ${packageDir} does not match its source ` +
+      `@ceruden/process-host output in ${packageDir} does not match its source ` +
         `(missing: ${missing.join(', ') || 'none'}; stale: ${stale.join(', ') || 'none'}). ` +
         'Run `pnpm build:packages` before packaging.'
     )
@@ -802,12 +804,12 @@ function assertPackagedNativeVariantsInstalled(electronPlatformName, electronArc
   }
 
   // Why one package: @vscode/windows-process-tree is the only os: win32 npm addon;
-  // the @orca/windows-* addons are workspace links present on every host, so their presence proves nothing.
+  // the @ceruden/windows-* addons are workspace links present on every host, so their presence proves nothing.
   const missingWindowsAddons = []
   if (electronPlatformName === 'win32' && !isInstalled('@vscode/windows-process-tree')) {
     missingWindowsAddons.push('@vscode/windows-process-tree')
   }
-  // Check actual target binary, not universal workspace link, or packaged secure-file/orcad failures appear only at runtime.
+  // Check actual target binary, not universal workspace link, or packaged secure-file/cerudend failures appear only at runtime.
   if (electronPlatformName === 'win32') {
     for (const [name, binary] of WORKSPACE_WINDOWS_ADDON_BINARIES) {
       const addon = join(nodeModulesDir, name, binary)

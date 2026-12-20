@@ -6,10 +6,10 @@ import {
   remoteDirname,
   type RemoteHostPlatform
 } from '../../ssh/remote-host/ssh-remote-platform'
-import { ORCAD_INSTALL_MODEL, remoteInstallVersionDirRegex } from './remote-install-model'
+import { CERUDEND_INSTALL_MODEL, remoteInstallVersionDirRegex } from './remote-install-model'
 import { posixWriteBootIdentity } from './remote-install-lock-boot-identity'
 import type { InstallLockOwnerFile } from './remote-install-lock-commands'
-import { ORCAD_FENCE_OWNER_FILENAME } from '../activation/orcad-activation-fence-scope'
+import { CERUDEND_FENCE_OWNER_FILENAME } from '../activation/cerudend-activation-fence-scope'
 
 export const LOCAL_INSTALL_OWNER_PREFIX = 'local-install-'
 export const LOCAL_INSTALL_GATE_FILENAME = '.local-install-fence'
@@ -79,7 +79,7 @@ export function localInstallGateStatement(
     return ''
   }
   const slot = remoteDirname(lock, host)
-  if (!remoteInstallVersionDirRegex(ORCAD_INSTALL_MODEL).test(slot.split('/').at(-1) ?? '')) {
+  if (!remoteInstallVersionDirRegex(CERUDEND_INSTALL_MODEL).test(slot.split('/').at(-1) ?? '')) {
     return ''
   }
   const gate = localInstallGateFile(host, slot)
@@ -87,7 +87,7 @@ export function localInstallGateStatement(
   if (required) {
     return `if [ -f ${gate} ]; then ${acquire} ${afterLock} fi;`
   }
-  const owner = quotePosixShell(joinRemotePath(host, lock, ORCAD_FENCE_OWNER_FILENAME))
+  const owner = quotePosixShell(joinRemotePath(host, lock, CERUDEND_FENCE_OWNER_FILENAME))
   // A leftover gate alone does not opt a shared home in. Without flock, leave a local owner alone.
   return [
     `if [ -f ${gate} ] && [ -f ${owner} ]; then`,

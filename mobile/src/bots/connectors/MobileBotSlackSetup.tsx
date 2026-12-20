@@ -1,5 +1,5 @@
 // Connect Slack as a page inside the bot's settings: the desktop's BotSlackSetupDialog and SlackConfigTokenForm,
-// for a phone. No hand-off (it needs the desktop's own Orca account) and no clipboard read on return: Paste
+// for a phone. No hand-off (it needs the desktop's own Ceruden account) and no clipboard read on return: Paste
 // stands in for it.
 import { useState, type ReactNode } from 'react'
 import { ActivityIndicator } from 'react-native'

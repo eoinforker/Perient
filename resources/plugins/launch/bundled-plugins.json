@@ -7,13 +7,13 @@
       "contentHash": "e45dfd82af006b052c5359410026bbae8bdcce21ad0152f484171c9941d1c46d"
     },
     {
-      "pluginKey": "stablyai.orca-github-vscode-theme",
-      "path": "stablyai.orca-github-vscode-theme",
+      "pluginKey": "eoinforker.ceruden-github-vscode-theme",
+      "path": "eoinforker.ceruden-github-vscode-theme",
       "contentHash": "7e17af8557dd0163ee0bc74aca3a6eb227f00bdd4b2ca04a68d78d891a24afb3"
     },
     {
-      "pluginKey": "stablyai.orca-vscode-default-themes",
-      "path": "stablyai.orca-vscode-default-themes",
+      "pluginKey": "eoinforker.ceruden-vscode-default-themes",
+      "path": "eoinforker.ceruden-vscode-default-themes",
       "contentHash": "ce11b29f4c21bedeaa3613e7ce9c4a6863f800e6945754ad1e36d04e24991139"
     }
   ]

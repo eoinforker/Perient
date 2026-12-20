@@ -5,7 +5,7 @@ import type { PushSendNotification } from './push-gateway-client'
 export type MobilePushDeliveryMode = 'full' | 'redacted' | 'disabled'
 
 export function readMobilePushDeliveryMode(): MobilePushDeliveryMode {
-  const value = process.env.ORCA_MOBILE_PUSH_MODE?.trim().toLowerCase()
+  const value = process.env.CERUDEN_MOBILE_PUSH_MODE?.trim().toLowerCase()
   if (!value || value === 'full') {
     return 'full'
   }
@@ -15,7 +15,7 @@ export function readMobilePushDeliveryMode(): MobilePushDeliveryMode {
   if (value === 'disabled') {
     return 'disabled'
   }
-  console.warn('[push] Invalid ORCA_MOBILE_PUSH_MODE; push delivery disabled')
+  console.warn('[push] Invalid CERUDEN_MOBILE_PUSH_MODE; push delivery disabled')
   return 'disabled'
 }
 
@@ -60,7 +60,7 @@ export function buildMobilePushNotificationPayload(
       ...(event.notificationId
         ? { notificationId: redactedMobilePushNotificationId(event.notificationId) }
         : {}),
-      title: 'Orca',
+      title: 'Ceruden',
       body: redactedMobilePushBody(content)
     }
   }

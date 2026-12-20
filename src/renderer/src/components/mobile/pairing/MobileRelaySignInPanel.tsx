@@ -1,6 +1,9 @@
 import { useTranslate } from '../../../i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../../orca-profiles/OrcaSignInProgress'
+import {
+  CerudenSignInButton,
+  CerudenSignInWaitNotice
+} from '../../ceruden-profiles/CerudenSignInProgress'
 
 export function MobileRelaySignInPanel({
   reconnectRequired
@@ -8,8 +11,9 @@ export function MobileRelaySignInPanel({
   reconnectRequired: boolean
 }): React.JSX.Element {
   const t = useTranslate()
-  const browserWaiting = useAppStoreKey('orcaProfileSignInProgress', (orcaProfileSignInProgress) =>
-    Boolean(orcaProfileSignInProgress?.link)
+  const browserWaiting = useAppStoreKey(
+    'cerudenProfileSignInProgress',
+    (cerudenProfileSignInProgress) => Boolean(cerudenProfileSignInProgress?.link)
   )
 
   return (
@@ -25,7 +29,7 @@ export function MobileRelaySignInPanel({
       data-testid="anywhere-sign-in-panel"
     >
       {browserWaiting ? (
-        <OrcaSignInWaitNotice className="min-w-0 flex-1" />
+        <CerudenSignInWaitNotice className="min-w-0 flex-1" />
       ) : (
         <p className="min-w-0 flex-1 text-xs text-muted-foreground">
           {t(
@@ -34,7 +38,7 @@ export function MobileRelaySignInPanel({
           )}
         </p>
       )}
-      <OrcaSignInButton size="sm" className="shrink-0">
+      <CerudenSignInButton size="sm" className="shrink-0">
         {reconnectRequired
           ? t(
               'auto.components.settings.MobilePairingConnectionOptions.signInAgain',
@@ -44,7 +48,7 @@ export function MobileRelaySignInPanel({
               'auto.components.settings.MobilePairingConnectionOptions.signIn',
               'Sign in for Relay'
             )}
-      </OrcaSignInButton>
+      </CerudenSignInButton>
     </div>
   )
 }

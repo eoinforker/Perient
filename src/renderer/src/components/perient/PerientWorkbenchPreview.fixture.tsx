@@ -2,7 +2,7 @@ import { defineFixture } from '../../component-fixtures/component-fixture'
 import { stubBots } from '../../component-fixtures/fixture-bots'
 import { useAppStore } from '@/store'
 import { makeFolderWorkspace } from '@/store/folder-workspaces/folder-workspace.test-fixture'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/ceruden-profiles/constants'
 import * as agentExpansion from '../sidebar/workspace-card/activity/worktree-card-agents-expansion-state'
 import { seedWorkspaces } from '../sidebar/worktree-card-slot-fixture-seeds'
 import { setAnnotatePalettePosition } from '../browser-pane/annotate/palette/annotate-palette-position-store'
@@ -52,7 +52,7 @@ function setupWorkbench(): void {
         id: owner.folderWorkspaceId,
         projectGroupId: 'bots',
         name: owner.name,
-        folderPath: `/home/me/.orca/bots/${owner.folder}`
+        folderPath: `/home/me/.ceruden/bots/${owner.folder}`
       })
     ),
     repos: REPOS,

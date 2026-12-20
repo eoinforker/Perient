@@ -1,7 +1,7 @@
-import type { OrcaBridge, OrcaDisposable } from './declarative-runtime-types'
+import type { CerudenBridge, CerudenDisposable } from './declarative-runtime-types'
 
-/** `plugin`, `storage`, `settings` and `secrets` from `orca`: the frame shell's facades, typed in
- *  orca.d.ts. Calls before the panel's guest offers them reject with `unavailable`. */
+/** `plugin`, `storage`, `settings` and `secrets` from `ceruden`: the frame shell's facades, typed in
+ *  ceruden.d.ts. Calls before the panel's guest offers them reject with `unavailable`. */
 
 function unavailable(what: string): Promise<never> {
   return Promise.reject(
@@ -12,14 +12,14 @@ function unavailable(what: string): Promise<never> {
   )
 }
 
-const NOTHING: OrcaDisposable = { dispose: () => undefined }
+const NOTHING: CerudenDisposable = { dispose: () => undefined }
 
-export function createOrcaDataSdk(bridge: () => OrcaBridge | null) {
+export function createCerudenDataSdk(bridge: () => CerudenBridge | null) {
   const plugin = Object.freeze({
     request(name: string, input?: unknown, options?: { signal?: AbortSignal; timeoutMs?: number }) {
       return bridge()?.plugin?.request(name, input, options) ?? unavailable('plugin.request')
     },
-    on(event: string, handler: (payload: unknown) => void): OrcaDisposable {
+    on(event: string, handler: (payload: unknown) => void): CerudenDisposable {
       return bridge()?.plugin?.on(event, handler) ?? NOTHING
     }
   })
@@ -29,14 +29,14 @@ export function createOrcaDataSdk(bridge: () => OrcaBridge | null) {
       bridge()?.storage?.set(key, value) ?? unavailable('storage'),
     delete: (key: string) => bridge()?.storage?.delete(key) ?? unavailable('storage'),
     keys: () => bridge()?.storage?.keys() ?? unavailable('storage'),
-    onDidChange: (handler: (change: { key: string }) => void): OrcaDisposable =>
+    onDidChange: (handler: (change: { key: string }) => void): CerudenDisposable =>
       bridge()?.storage?.onDidChange(handler) ?? NOTHING
   })
   const settings = Object.freeze({
     get: (key?: string) => bridge()?.settings?.get(key) ?? unavailable('settings'),
     set: (key: string, value: unknown) =>
       bridge()?.settings?.set(key, value) ?? unavailable('settings'),
-    onDidChange: (handler: (change: { key: string }) => void): OrcaDisposable =>
+    onDidChange: (handler: (change: { key: string }) => void): CerudenDisposable =>
       bridge()?.settings?.onDidChange(handler) ?? NOTHING
   })
   const secrets = Object.freeze({

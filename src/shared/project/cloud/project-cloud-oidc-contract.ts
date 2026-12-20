@@ -1,14 +1,14 @@
 import { cleanCloudServiceUrl } from '../../network/cloud-service-url'
 
-// Perient does not default to an upstream OIDC issuer; set PERIENT_CLOUD_OIDC_ISSUER (or ORCA_CLOUD_OIDC_ISSUER) to self-host.
-export const ORCA_CLOUD_OIDC_ISSUER = ''
-export const ORCA_CLOUD_OIDC_AUDIENCE = 'sts.amazonaws.com'
-export const ORCA_CLOUD_OIDC_TTL_SECONDS = 300
+// Perient does not default to an upstream OIDC issuer; set PERIENT_CLOUD_OIDC_ISSUER (or CERUDEN_CLOUD_OIDC_ISSUER) to self-host.
+export const CERUDEN_CLOUD_OIDC_ISSUER = ''
+export const CERUDEN_CLOUD_OIDC_AUDIENCE = 'sts.amazonaws.com'
+export const CERUDEN_CLOUD_OIDC_TTL_SECONDS = 300
 
 export function resolveProjectCloudOidcIssuer(env?: Record<string, string | undefined>): string {
   const source = env ?? (typeof process !== 'undefined' ? process.env : undefined)
   const configured =
-    source?.PERIENT_CLOUD_OIDC_ISSUER?.trim() || source?.ORCA_CLOUD_OIDC_ISSUER?.trim()
+    source?.PERIENT_CLOUD_OIDC_ISSUER?.trim() || source?.CERUDEN_CLOUD_OIDC_ISSUER?.trim()
   return cleanCloudServiceUrl(configured, false) ?? ''
 }
 
@@ -46,10 +46,10 @@ export function buildProjectOidcClaims(args: {
   audience?: string
 }): ProjectOidcClaims {
   const iat = Math.floor(args.nowSeconds ?? Date.now() / 1000)
-  const ttl = Math.max(60, Math.min(900, args.ttlSeconds ?? ORCA_CLOUD_OIDC_TTL_SECONDS))
+  const ttl = Math.max(60, Math.min(900, args.ttlSeconds ?? CERUDEN_CLOUD_OIDC_TTL_SECONDS))
   return {
     iss: args.issuer?.trim() || resolveProjectCloudOidcIssuer(),
-    aud: args.audience ?? ORCA_CLOUD_OIDC_AUDIENCE,
+    aud: args.audience ?? CERUDEN_CLOUD_OIDC_AUDIENCE,
     sub: buildProjectOidcSubject(args),
     org_id: args.orgId,
     project_id: args.projectId,
@@ -60,7 +60,7 @@ export function buildProjectOidcClaims(args: {
   }
 }
 
-/** Generates a least-privilege AWS IAM OIDC trust policy scoped to a single Orca Project. */
+/** Generates a least-privilege AWS IAM OIDC trust policy scoped to a single Ceruden Project. */
 export function buildAwsOidcTrustPolicyJson(args: {
   projectId: string
   orgId?: string
@@ -72,13 +72,13 @@ export function buildAwsOidcTrustPolicyJson(args: {
   const issuerHost = issuer
     ? issuer.replace(/^https?:\/\//, '').replace(/\/+$/, '')
     : '<YOUR_OIDC_ISSUER_HOST>'
-  const audience = args.audience ?? ORCA_CLOUD_OIDC_AUDIENCE
+  const audience = args.audience ?? CERUDEN_CLOUD_OIDC_AUDIENCE
   const accountId = args.awsAccountId?.trim() || '<YOUR_AWS_ACCOUNT_ID>'
   const rawOrg = args.orgId?.trim()
   if (rawOrg === '*') {
     throw new Error('Wildcard orgId is not permitted in an AWS OIDC trust policy')
   }
-  const orgSegment = rawOrg || '<YOUR_ORCA_ORG_ID>'
+  const orgSegment = rawOrg || '<YOUR_CERUDEN_ORG_ID>'
   const policy = {
     Version: '2012-10-17',
     Statement: [

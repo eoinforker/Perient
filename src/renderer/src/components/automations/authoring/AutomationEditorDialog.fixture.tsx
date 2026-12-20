@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/ceruden-profiles/constants'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { Worktree } from '../../../../../shared/worktree/types'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
@@ -10,8 +10,8 @@ import { AutomationEditorDialog, type AutomationDraft } from './AutomationEditor
 
 const REPO: Repo = {
   id: 'repo-1',
-  path: '/Users/me/orca',
-  displayName: 'orca',
+  path: '/Users/me/ceruden',
+  displayName: 'ceruden',
   badgeColor: '',
   addedAt: 1
 }

@@ -1,8 +1,8 @@
 import { getRepoHostIdentityForParts } from '../../../shared/repository/repo-host-identity'
 import { createRepoRowExecutionHostLookup } from '../../../shared/execution-host/worktree-execution-host-resolution'
 import type { RuntimeWorkspaceCatalog } from './catalog/workspace-catalog'
-import type { OrcaRuntimeWithListManagedWorktrees } from './managed-workspace-operations'
-import type { OrcaRuntimeWithTransitionGraphReloadToTerminalState } from '../session-graph/session-graph-authority'
+import type { CerudenRuntimeWithListManagedWorktrees } from './managed-workspace-operations'
+import type { CerudenRuntimeWithTransitionGraphReloadToTerminalState } from '../session-graph/session-graph-authority'
 import {
   getConnectionExecutionHostId,
   LOCAL_EXECUTION_HOST_ID,
@@ -18,27 +18,29 @@ type FileTargetRequest =
   | { workspaceId: string; relativePath: string }
   | { absolutePath: string; executionHostId: ExecutionHostId; alias?: string }
 
-export abstract class OrcaRuntimeWithResolveKnownWorkspaceFileTarget extends RuntimePreallocatedTerminalHandles {
+export abstract class CerudenRuntimeWithResolveKnownWorkspaceFileTarget extends RuntimePreallocatedTerminalHandles {
   protected abstract listResolvedWorktrees(
     ...args: Parameters<RuntimeWorkspaceCatalog['listResolvedWorktrees']>
   ): ReturnType<RuntimeWorkspaceCatalog['listResolvedWorktrees']>
 
   protected abstract buildRuntimeVisibilitySourceMatchersByRepoId(
     ...args: Parameters<
-      OrcaRuntimeWithListManagedWorktrees['buildRuntimeVisibilitySourceMatchersByRepoId']
+      CerudenRuntimeWithListManagedWorktrees['buildRuntimeVisibilitySourceMatchersByRepoId']
     >
-  ): ReturnType<OrcaRuntimeWithListManagedWorktrees['buildRuntimeVisibilitySourceMatchersByRepoId']>
+  ): ReturnType<
+    CerudenRuntimeWithListManagedWorktrees['buildRuntimeVisibilitySourceMatchersByRepoId']
+  >
 
   protected abstract isRuntimeWorktreeVisible(
-    ...args: Parameters<OrcaRuntimeWithListManagedWorktrees['isRuntimeWorktreeVisible']>
-  ): ReturnType<OrcaRuntimeWithListManagedWorktrees['isRuntimeWorktreeVisible']>
+    ...args: Parameters<CerudenRuntimeWithListManagedWorktrees['isRuntimeWorktreeVisible']>
+  ): ReturnType<CerudenRuntimeWithListManagedWorktrees['isRuntimeWorktreeVisible']>
 
   protected abstract resolveFolderWorkspaceConnectionId(
     ...args: Parameters<
-      OrcaRuntimeWithTransitionGraphReloadToTerminalState['resolveFolderWorkspaceConnectionId']
+      CerudenRuntimeWithTransitionGraphReloadToTerminalState['resolveFolderWorkspaceConnectionId']
     >
   ): ReturnType<
-    OrcaRuntimeWithTransitionGraphReloadToTerminalState['resolveFolderWorkspaceConnectionId']
+    CerudenRuntimeWithTransitionGraphReloadToTerminalState['resolveFolderWorkspaceConnectionId']
   >
 
   protected async resolveKnownWorkspaceFileTarget(

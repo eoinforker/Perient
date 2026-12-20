@@ -1,4 +1,4 @@
-// `orca bot google-setup …`: the bot moves its Google setup run; Orca draws the cards from it.
+// `ceru bot google-setup …`: the bot moves its Google setup run; Ceruden draws the cards from it.
 import {
   readInjectedAgentSessionId,
   readInjectedBotToken
@@ -110,7 +110,7 @@ function list(raw: string | undefined): string[] | undefined {
   return values?.length ? values : undefined
 }
 
-/** A start Orca answered with a Connect card or a line instead of a setup, since Google's app is here. */
+/** A start Ceruden answered with a Connect card or a line instead of a setup, since Google's app is here. */
 type StartRouted = { routed: 'offer' | 'on' | 'server'; message: string }
 
 export function formatGoogleSetupWrite(result: SetupRead | StartRouted): string {

@@ -9,9 +9,9 @@ import type {
 import { RuntimeRpcCallError, unwrapRuntimeRpcResult } from '@/runtime/rpc/calls/runtime-rpc-result'
 import { isRuntimeEnvironmentPairingChangedError } from '@/runtime/rpc/environment-revisions/runtime-environment-pairing-refresh'
 import { remoteServerUpdateErrorMessage } from '@/runtime/hosts/updates/remote-server-update-errors'
-import { getManagedOrcadApi } from '@/runtime/hosts/installation/managed-orcad-api-availability'
+import { getManagedCerudendApi } from '@/runtime/hosts/installation/managed-cerudend-api-availability'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
-import { orcadUpdateAnywayConfirmation } from '../../../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+import { cerudendUpdateAnywayConfirmation } from '../../../../../shared/remote-runtime/cerudend-lifecycle/cerudend-managed-runtime'
 import {
   forceUpdateMessage,
   managedServerOutcomeLabel
@@ -63,7 +63,7 @@ export function createTransport(
       throw error
     }
   }
-  const managedOrcad = getManagedOrcadApi()
+  const managedCerudend = getManagedCerudendApi()
   const managed = async <TResult>(call: () => Promise<TResult>): Promise<TResult> => {
     host()
     try {
@@ -94,15 +94,15 @@ export function createTransport(
     wait: (milliseconds) => new Promise((resolve) => window.setTimeout(resolve, milliseconds)),
     describeError: remoteServerUpdateErrorMessage,
     fencesRuntimeId: Boolean(expectedRuntimeId),
-    ...(managedOrcad
+    ...(managedCerudend
       ? {
           getManagedStatus: (environmentId: string) =>
             managed(() =>
-              managedOrcad.getStatus({ selector: environmentId, terminalCensus: false })
+              managedCerudend.getStatus({ selector: environmentId, terminalCensus: false })
             ),
           updateManaged: (environmentId, pastLiveTerminals) =>
             managed(() =>
-              managedOrcad.update({
+              managedCerudend.update({
                 selector: environmentId,
                 ...(pastLiveTerminals ? { pastLiveTerminals } : {})
               })
@@ -111,7 +111,7 @@ export function createTransport(
             held
               ? forceUpdateMessage(
                   undefined,
-                  orcadUpdateAnywayConfirmation(result) === 'uncounted'
+                  cerudendUpdateAnywayConfirmation(result) === 'uncounted'
                     ? { uncounted: true }
                     : { liveTerminals: result.liveTerminals }
                 )

@@ -1,7 +1,7 @@
 import { posix } from 'node:path'
 import { throwIfSignalAborted } from '../../../shared/concurrency/abort-signal-reason'
-import { runProcess } from '@orca/process-host'
-import { windowsSystem32Binary } from '@orca/process-host/windows-system-binary'
+import { runProcess } from '@ceruden/process-host'
+import { windowsSystem32Binary } from '@ceruden/process-host/windows-system-binary'
 import { lstat, stat, readFile, realpath } from 'node:fs/promises'
 import { wslDistroForCommand } from '../../../shared/file-access/wsl-paths'
 import { parseGitdirMarkerPayload } from '../../../shared/git/metadata/gitdir-marker-payload'
@@ -238,7 +238,7 @@ export async function readWslCheckoutMarkerState(
     guestCommand(
       targetPath,
       (target) =>
-        `orca_git=${target}/.git; orca_meta=$(LC_ALL=C stat -c '%F#%d:%i#%i' -- "$orca_git") && case "$orca_meta" in 'regular file#'*|'regular empty file#'*) orca_rest=\${orca_meta#*#}; orca_id=\${orca_rest%#*}; orca_ino=\${orca_rest#*#}; orca_line=$(LC_ALL=C head -n 1 "$orca_git") && orca_after=$(LC_ALL=C stat -c '%F#%d:%i' -- "$orca_git") && case "$orca_after" in 'regular file#'*|'regular empty file#'*) [ "\${orca_after#*#}" = "$orca_id" ] && printf 'file:%s\\n%s\\n' "$orca_ino" "$orca_line" || printf 'other\\n' ;; *) printf 'other\\n' ;; esac ;; *) printf 'other\\n' ;; esac`
+        `ceruden_git=${target}/.git; ceruden_meta=$(LC_ALL=C stat -c '%F#%d:%i#%i' -- "$ceruden_git") && case "$ceruden_meta" in 'regular file#'*|'regular empty file#'*) ceruden_rest=\${ceruden_meta#*#}; ceruden_id=\${ceruden_rest%#*}; ceruden_ino=\${ceruden_rest#*#}; ceruden_line=$(LC_ALL=C head -n 1 "$ceruden_git") && ceruden_after=$(LC_ALL=C stat -c '%F#%d:%i' -- "$ceruden_git") && case "$ceruden_after" in 'regular file#'*|'regular empty file#'*) [ "\${ceruden_after#*#}" = "$ceruden_id" ] && printf 'file:%s\\n%s\\n' "$ceruden_ino" "$ceruden_line" || printf 'other\\n' ;; *) printf 'other\\n' ;; esac ;; *) printf 'other\\n' ;; esac`
     )
   ).catch((error: unknown) => {
     if (isWslMissingPathError(error)) {

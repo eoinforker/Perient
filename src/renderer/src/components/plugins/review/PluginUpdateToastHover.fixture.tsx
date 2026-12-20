@@ -15,14 +15,14 @@ import { defineFixture } from '../../../component-fixtures/component-fixture'
 function manifest(version: string, extensions: string[][]): PluginManifest {
   return pluginManifestSchema.parse({
     manifestVersion: 2,
-    id: 'orca-excalidraw',
-    publisher: 'stablyai',
+    id: 'ceruden-excalidraw',
+    publisher: 'eoinforker',
     name: 'Excalidraw',
     version,
     execution: 'sandboxed-ui',
     description: 'Draw and edit .excalidraw diagrams.',
     license: 'MIT',
-    engines: { orca: '>=1.4.248' },
+    engines: { ceruden: '>=1.4.248' },
     capabilities: [],
     contributes: {
       customEditors: extensions.map((ext, index) => ({
@@ -38,9 +38,9 @@ function manifest(version: string, extensions: string[][]): PluginManifest {
 }
 
 const installed: PluginHostListEntry = {
-  pluginKey: 'stablyai.orca-excalidraw',
+  pluginKey: 'eoinforker.ceruden-excalidraw',
   name: 'Excalidraw',
-  publisher: 'stablyai',
+  publisher: 'eoinforker',
   version: '2.1.0',
   status: 'idle',
   execution: 'sandboxed-ui',
@@ -62,11 +62,15 @@ function hoverSetup(): void {
     manifest('2.1.0', [['.excalidraw', '.excalidraw.json']])
   window.api.plugins.previewMarketplaceUpdate = async () => ({
     marketplaceSourceId: 'official',
-    marketplaceName: 'Orca Plugins',
-    marketplaceOwner: 'stablyai',
+    marketplaceName: 'Ceruden Plugins',
+    marketplaceOwner: 'eoinforker',
     marketplaceCommit: 'c',
     pluginKey: installed.pluginKey,
-    source: { kind: 'git', url: 'https://github.com/stablyai/orca-excalidraw.git', ref: 'v2.3.1' },
+    source: {
+      kind: 'git',
+      url: 'https://github.com/eoinforker/ceruden-excalidraw.git',
+      ref: 'v2.3.1'
+    },
     resolvedCommit: 'd'.repeat(40),
     contentHash: 'e'.repeat(64),
     consentFingerprint: 'next',

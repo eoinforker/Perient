@@ -4,8 +4,8 @@ const { basename } = require('node:path')
 const EXPECTED_ARCHITECTURE_BY_FILENAME = new Map([
   ['perient-linux.AppImage', 'x64'],
   ['perient-linux-arm64.AppImage', 'arm64'],
-  ['orca-linux.AppImage', 'x64'],
-  ['orca-linux-arm64.AppImage', 'arm64']
+  ['ceruden-linux.AppImage', 'x64'],
+  ['ceruden-linux-arm64.AppImage', 'arm64']
 ])
 const APPIMAGE_MAGIC = Buffer.from([0x41, 0x49, 0x02])
 const RUNTIME_SOURCE = Buffer.from('https://github.com/AppImage/type2-runtime')

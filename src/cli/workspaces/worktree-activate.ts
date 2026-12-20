@@ -15,7 +15,7 @@ function formatWorktreeActivate(
   remote: boolean,
   environment: string | null
 ): string {
-  // An empty ORCA_ENVIRONMENT beside a pairing code names no computer.
+  // An empty CERUDEN_ENVIRONMENT beside a pairing code names no computer.
   const name = environment || null
   const computer = remote ? (name ?? 'the paired computer') : 'this computer'
   if (hostWindow === 'none') {
@@ -34,7 +34,7 @@ function formatWorktreeActivate(
 export const WORKTREE_ACTIVATE_HANDLERS: Record<string, CommandHandler> = {
   // Opening a workspace is the request that wakes a sleeping recipe VM behind it (#36923).
   'worktree activate': async ({ flags, client, cwd, json }) => {
-    refuseRelayedWslWindowCommand(client, '`orca worktree activate`')
+    refuseRelayedWslWindowCommand(client, '`ceru worktree activate`')
     const worktree = await getRequiredWorktreeSelector(flags, 'worktree', cwd, client)
     const folderId = folderIdOfSelector(worktree)
     if (folderId !== undefined) {

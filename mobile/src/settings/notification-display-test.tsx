@@ -277,7 +277,7 @@ export function NotificationDisplayTest({ onTroubleshoot }: { onTroubleshoot: ()
           hostId={hostId}
           variant="row"
           feature={t(
-            'settings.notificationDisplayTest.needsNewerOrca',
+            'settings.notificationDisplayTest.needsNewerCeruden',
             'Push notifications need a newer version.'
           )}
         />

@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@ceruden/process-host'
 import { assertTeamAllowsComputerUse } from '../computer-team-policy'
 import { RuntimeClientError } from '../runtime-client-error'
 import {
@@ -18,7 +18,7 @@ import type {
   ComputerUsePermissionStatusResult
 } from '../../../shared/computer/computer-use-permissions-types'
 
-const DEFAULT_COMPUTER_USE_BUNDLE_ID = 'com.stablyai.orca.computer-use'
+const DEFAULT_COMPUTER_USE_BUNDLE_ID = 'com.eoinforker.ceruden.computer-use'
 
 // One setup-helper spawn per 5s across every permission, on the monotonic clock; claimed synchronously.
 const SETUP_HELPER_LAUNCH_WINDOW_MS = 5_000
@@ -35,7 +35,7 @@ let setupGeneration = 0
 // Opens that arrive mid-reset wait for it, so reset's helper cleanup can't kill what they open.
 let resetInProgress: Promise<ComputerUsePermissionResetResult> | null = null
 
-/** `locale` comes from the desktop caller; orcad and CLI opens leave the helper on its default copy. */
+/** `locale` comes from the desktop caller; cerudend and CLI opens leave the helper on its default copy. */
 export function openComputerUsePermissions(
   permissionId?: ComputerUsePermissionId,
   options: { locale?: string; skipGranted?: boolean } = {}
@@ -307,8 +307,8 @@ async function resetComputerUsePermissionsAsync(): Promise<ComputerUsePermission
 async function closeExistingPermissionHelpers(): Promise<void> {
   // Preserve concurrent status probes when replacing permission-setup helpers.
   const setupHelperPatterns = [
-    'orca-computer-use-macos[[:space:]]+--permission([[:space:]]|$)',
-    'orca-computer-use-macos[[:space:]]+--permissions([[:space:]]|$)'
+    'ceruden-computer-use-macos[[:space:]]+--permission([[:space:]]|$)',
+    'ceruden-computer-use-macos[[:space:]]+--permissions([[:space:]]|$)'
   ]
   for (const pattern of setupHelperPatterns) {
     // Only actual completion permits a later launch; a timeout can settle before child exit.

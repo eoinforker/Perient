@@ -118,11 +118,11 @@
     "createReviewFailure": {
       "authRequiredCommand": "{{providerName}} não está autenticado. Próximo passo: execute {{command}} neste ambiente.",
       "authRequiredVariable": "{{providerName}} não está autenticado. Próximo passo: defina {{variable}} neste ambiente.",
-      "authRequiredGitea": "O Gitea não está autenticado. Próximo passo: defina ORCA_GITEA_TOKEN e a URL do seu servidor Gitea em Configurações > Integrações (ou ORCA_GITEA_API_BASE_URL) neste ambiente.",
-      "authRequiredBitbucket": "Bitbucket não está autenticado. Próximo passo: conecte o Bitbucket em Configurações > Integrações ou defina ORCA_BITBUCKET_* neste ambiente.",
+      "authRequiredGitea": "O Gitea não está autenticado. Próximo passo: defina CERUDEN_GITEA_TOKEN e a URL do seu servidor Gitea em Configurações > Integrações (ou CERUDEN_GITEA_API_BASE_URL) neste ambiente.",
+      "authRequiredBitbucket": "Bitbucket não está autenticado. Próximo passo: conecte o Bitbucket em Configurações > Integrações ou defina CERUDEN_BITBUCKET_* neste ambiente.",
       "signInHintCommand": "Execute {{command}} neste ambiente",
       "signInHintVariable": "Defina {{variable}} neste ambiente",
-      "signInHintGitea": "Defina ORCA_GITEA_TOKEN e a URL do seu servidor Gitea em Configurações > Integrações",
+      "signInHintGitea": "Defina CERUDEN_GITEA_TOKEN e a URL do seu servidor Gitea em Configurações > Integrações",
       "signInHintBitbucket": "Conecte o Bitbucket em Configurações > Integrações",
       "dirty": "faça commit das alterações locais ou descarte-as antes de criar um(a) {{reviewLabel}}.",
       "detachedHead": "mude para uma branch antes de criar um(a) {{reviewLabel}}.",
@@ -442,8 +442,8 @@
       "transcriptTooLarge": "Uma conversa de {{label}} é grande demais para carregar no Histórico de sessões. Tente retomá-la diretamente no {{label}}.",
       "openCodeScannerUnavailable": "O histórico do OpenCode foi ignorado porque seu verificador em segundo plano não pôde ser iniciado; o aplicativo continua respondendo.",
       "openCodeScanIncomplete": "A verificação do histórico do OpenCode não foi concluída: {{detail}}",
-      "orcaJournalScannerUnavailable": "O histórico de chats do Ceruden foi ignorado porque seu verificador não pôde ser iniciado.",
-      "orcaJournalScanIncomplete": "A verificação do histórico de chats do Ceruden não foi concluída: {{detail}}",
+      "cerudenJournalScannerUnavailable": "O histórico de chats do Ceruden foi ignorado porque seu verificador não pôde ser iniciado.",
+      "cerudenJournalScanIncomplete": "A verificação do histórico de chats do Ceruden não foi concluída: {{detail}}",
       "openCodeWslReaderPreparing": "Preparando o leitor SQLite do WSL. Atualize o Vault após a conclusão da configuração.",
       "openCodeWslReaderNotPrepared": "O leitor SQLite do WSL não está preparado. Atualize o Vault para tentar novamente.",
       "openCodeDatabaseBusy": "{{label}} está gravando em {{name}}, por isso seu histórico foi ignorado. Ele será lido novamente na próxima atualização.",
@@ -714,7 +714,7 @@
       "statusDetails": {
         "runningListUnavailable": "O Windows não informou se a distribuição está em execução.",
         "guestUnanswered": "A distribuição está em execução, mas não respondeu à verificação do Ceruden.",
-        "orcadUnanswered": "O servidor Ceruden na distribuição não respondeu.",
+        "cerudendUnanswered": "O servidor Ceruden na distribuição não respondeu.",
         "restartGaveUp_one": "Não foi possível reiniciar o servidor Ceruden em {{distro}} após {{count}} tentativa",
         "restartGaveUp_other": "Não foi possível reiniciar o servidor Ceruden em {{distro}} após {{count}} tentativas",
         "restartGaveUp_many": "Não foi possível reiniciar o servidor Ceruden em {{distro}} após {{count}} tentativas",
@@ -950,7 +950,7 @@
     }
   },
   "tray": {
-    "openOrca": "Abrir Ceruden",
+    "openCeruden": "Abrir Ceruden",
     "quit": "Sair",
     "minimizeNotice": {
       "body": "O Ceruden continua em execução na bandeja do sistema"
@@ -1038,7 +1038,7 @@
     },
     "eyebrowNew": "Novo",
     "eyebrowTip": "Dica",
-    "orcaCli": {
+    "cerudenCli": {
       "title": "Deixe os agentes controlarem o Ceruden com o Ceruden CLI",
       "description": "Permita que os agentes coordenem worktrees filhos e se comuniquem entre worktrees.",
       "cta": "Instalar CLI e Skills"
@@ -1191,7 +1191,7 @@
       "continueButton": "Continuar sem CLI",
       "title": "CLI do Ceruden indisponível",
       "message": "O Ceruden não conseguiu iniciar seu transporte local de comandos.",
-      "detail": "O Ceruden continuará funcionando, mas comandos como orca status, orca terminal e orquestração ficam indisponíveis nesta sessão.\n\n{{guidance}}\n\nCausa: {{cause}}",
+      "detail": "O Ceruden continuará funcionando, mas comandos como ceru status, ceru terminal e orquestração ficam indisponíveis nesta sessão.\n\n{{guidance}}\n\nCausa: {{cause}}",
       "guidance": {
         "permissionDenied": "O Ceruden não conseguiu gravar seu arquivo de runtime. Verifique as permissões da pasta de dados do Ceruden e reinicie.",
         "storageUnavailable": "Seu disco pode estar cheio ou somente leitura. Libere espaço e reinicie o Ceruden.",
@@ -1250,7 +1250,7 @@
   "menu": {
     "checkForUpdates": "Verificar Atualizações...",
     "settings": "Configurações",
-    "exploreOrca": "Explorar o Ceruden",
+    "exploreCeruden": "Explorar o Ceruden",
     "gettingStarted": "Primeiros Passos com o Ceruden",
     "reportCrash": "Relatar Falha...",
     "file": "Arquivo",
@@ -2356,11 +2356,11 @@
       "userAgent": {
         "title": "Identidade do navegador",
         "descriptionPageKinds": "Defina o user agent de páginas renderizadas aqui, incluindo páginas SSH e remotas definidas como Este dispositivo. Reinicie para aplicar.",
-        "serverPagesNote": "Páginas em Servidor (transmitido) usam a identidade desse servidor; altere-a lá com orca browser identity set.",
+        "serverPagesNote": "Páginas em Servidor (transmitido) usam a identidade desse servidor; altere-a lá com ceru browser identity set.",
         "remoteUnsupported": "Gerencie a identidade do navegador no host remoto com a CLI do Ceruden.",
         "loading": "Carregando…",
         "resetRequired": "Os dados de identidade precisam ser redefinidos explicitamente antes de poderem ser alterados.",
-        "resetRequiredCommand": "Redefina pela linha de comando: orca browser identity set --mode <mode> --reset",
+        "resetRequiredCommand": "Redefina pela linha de comando: ceru browser identity set --mode <mode> --reset",
         "optionClean": "Limpo",
         "optionCleanTooltip": "Remove os tokens do Ceruden e do Electron para corresponder às sessões importadas do Chrome.",
         "optionNative": "Nativo",
@@ -2636,11 +2636,11 @@
         "restartingAdministrator": "Reiniciando…",
         "administratorSearchDescription": "Veja as permissões do Ceruden no Windows ou reinicie com aprovação de administrador.",
         "10aafff216": "Abrir Gerenciar sessões",
-        "confirmOrcaAdministratorRestart": "Reiniciar o Ceruden como administrador?",
+        "confirmCerudenAdministratorRestart": "Reiniciar o Ceruden como administrador?",
         "administratorRestartSummary": "Os terminais e agentes locais serão fechados. O Windows pedirá sua aprovação.",
-        "orcaCouldNotRestart": "Não foi possível reiniciar o Ceruden.",
+        "cerudenCouldNotRestart": "Não foi possível reiniciar o Ceruden.",
         "manualAdministratorSteps": "Passos manuais",
-        "restartOrca": "Reiniciar"
+        "restartCeruden": "Reiniciar"
       },
       "limit": {
         "savedUnreadable": "Não foi possível ler o limite de terminais salvo neste host. Usando {{value}}. Digite um valor e pressione Enter para substituí-lo.",
@@ -3126,10 +3126,10 @@
           "indentation": "indentação",
           "long_lines": "linhas longas",
           "about": "sobre",
-          "orcaUpdates": "Atualizações do Ceruden",
+          "cerudenUpdates": "Atualizações do Ceruden",
           "aboutTitle": "Sobre",
           "nest": "aninhar",
-          "nonOrca": "fora do Ceruden",
+          "nonCeruden": "fora do Ceruden",
           "force_push": "force push"
         }
       },
@@ -3250,14 +3250,14 @@
       "supportedKeys": "Defina apenas as chaves compatíveis: `scripts` e `setup`.",
       "example": "Exemplo: criar uma worktree em cada repositório (somente nesta máquina)",
       "useExample": "Usar este exemplo",
-      "description": "Execute na pasta compartilhada ao criar um espaço de trabalho. Scripts locais ficam aqui. Sua equipe compartilha o `orca.yaml`.",
+      "description": "Execute na pasta compartilhada ao criar um espaço de trabalho. Scripts locais ficam aqui. Sua equipe compartilha o `ceruden.yaml`.",
       "supportedArchiveKeys": "Defina apenas as chaves suportadas: `scripts`, `setup` e `archive`.",
       "invalidArchive": "O arquivo existe, mas o Ceruden não encontrou um script de configuração ou de arquivamento válido."
     },
     "uninstall": {
       "groupTitle": "Desinstalar",
       "title": "Desinstalar o Ceruden",
-      "searchDescription": "Remover os hooks de agentes, o comando orca, o servidor orca serve e os hooks em hosts SSH.",
+      "searchDescription": "Remover os hooks de agentes, o comando ceruden, o servidor ceru serve e os hooks em hosts SSH.",
       "keywords": {
         "uninstall": "desinstalar",
         "remove": "remover",
@@ -3288,7 +3288,7 @@
       "rows": {
         "hooksIn": "Hooks em {{targets}}",
         "cliCommand": "CLI <cmd>{{name}}</cmd> no seu PATH",
-        "service": "Servidor <cmd>orca serve</cmd>",
+        "service": "Servidor <cmd>ceruden serve</cmd>",
         "hookScripts": "Scripts de hooks",
         "terminalDaemon": "Processo do terminal em segundo plano"
       },
@@ -3314,7 +3314,7 @@
       "summary": {
         "hooksIn": "hooks em {{targets}}",
         "cliCommand": "a CLI <cmd>{{name}}</cmd>",
-        "service": "o servidor <cmd>orca serve</cmd>",
+        "service": "o servidor <cmd>ceruden serve</cmd>",
         "terminalDaemon": "o processo do terminal em segundo plano",
         "hookScripts": "scripts de hooks",
         "nothing": "Nada fora do app para remover.",
@@ -3351,7 +3351,7 @@
     },
     "notifications": {
       "perfNotices": {
-        "orcaChatHistory": {
+        "cerudenChatHistory": {
           "description": "Sugira excluir chats junto com seu espaço de trabalho quando o histórico ocupar muito espaço.",
           "label": "Histórico de chats volumoso"
         },
@@ -4166,18 +4166,18 @@
         "rateLimitedTitle": "Muitas solicitações",
         "expiredTitle": "Sessão expirada",
         "previewTitle": "Não foi possível verificar sua conta",
-        "previewDetail": "Tente novamente ou envie um e-mail para <mail>help@stably.ai</mail>.",
+        "previewDetail": "Tente novamente ou envie um e-mail para <mail>help@ceruden.com</mail>.",
         "rateLimitedDetail": "Aguarde um minuto e tente novamente.",
         "expiredDetail": "Faça login novamente para verificar sua conta.",
         "startRateLimitedDetail": "Nada foi alterado. Aguarde um minuto e tente novamente.",
         "alreadyFrozenTitle": "Conta já bloqueada",
-        "alreadyFrozenDetail": "Envie um e-mail para <mail>help@stably.ai</mail> para obter ajuda.",
+        "alreadyFrozenDetail": "Envie um e-mail para <mail>help@ceruden.com</mail> para obter ajuda.",
         "afterFreezeTitle": "A exclusão começou, mas encontrou um problema",
-        "afterFreezeDetail": "Já fomos notificados. Entre em contato com <mail>help@stably.ai</mail> se precisar de ajuda.",
-        "afterFreezeToast": "Já fomos notificados. Entre em contato com help@stably.ai se precisar de ajuda.",
-        "unknownOutcomeDetail": "Verifique novamente antes de tentar de novo. Dúvidas: <mail>help@stably.ai</mail>.",
+        "afterFreezeDetail": "Já fomos notificados. Entre em contato com <mail>help@ceruden.com</mail> se precisar de ajuda.",
+        "afterFreezeToast": "Já fomos notificados. Entre em contato com help@ceruden.com se precisar de ajuda.",
+        "unknownOutcomeDetail": "Verifique novamente antes de tentar de novo. Dúvidas: <mail>help@ceruden.com</mail>.",
         "startTitle": "Não foi possível iniciar a exclusão",
-        "startDetail": "Nada foi alterado. Tente novamente ou envie um e-mail para <mail>help@stably.ai</mail>.",
+        "startDetail": "Nada foi alterado. Tente novamente ou envie um e-mail para <mail>help@ceruden.com</mail>.",
         "unknownOutcomeTitle": "Não foi possível confirmar a exclusão"
       },
       "toast": {
@@ -4201,7 +4201,7 @@
       "readyAnnouncement": "Verificação da conta concluída. Digite seu e-mail para confirmar.",
       "blocker": {
         "manualSupportDetail": "Ajudaremos você a excluí-la por e-mail.",
-        "emailSupport": "Enviar e-mail para help@stably.ai",
+        "emailSupport": "Enviar e-mail para help@ceruden.com",
         "ownerTitle": "Você é o proprietário de {{name}}",
         "ownerTitleGeneric": "Você é o proprietário de uma equipe",
         "memberTitle": "Você está em {{name}}",
@@ -4351,7 +4351,7 @@
         "notSet": "Não definido",
         "savedOnThisDevice": "Salvo neste dispositivo",
         "hostEnvPrefix": "Env do host",
-        "yamlSourceBadge": "orca.yaml",
+        "yamlSourceBadge": "ceruden.yaml",
         "statusReady": "Pronto",
         "statusFailed": "Falhou",
         "setValue": "Definir valor",
@@ -4362,7 +4362,7 @@
         "removePartialHosts": "{{name}} removido, mas não foi possível limpar os valores armazenados em: {{hosts}}",
         "saveFailed": "Não foi possível salvar o segredo {{name}}. Tente novamente.",
         "providerDisconnected": "Desconectado",
-        "declaredInYaml": "Declarado em orca.yaml",
+        "declaredInYaml": "Declarado em ceruden.yaml",
         "secretsTitle": "Segredos",
         "descriptionShort": "Resolvidos em cada host quando um terminal ou agente é iniciado.",
         "readySummary": "{{ready}} de {{total}} prontos",
@@ -4394,7 +4394,7 @@
         "membersDesc": "Repositórios Git e pastas sem Git incluídos neste projeto",
         "secretsDesc": "Nomes de segredos declarados e vínculos locais do cofre no host",
         "mcpDesc": "Herda servidores MCP globais; alterne sobrescritas para este projeto",
-        "hooksDesc": "Scripts de configuração e arquivamento, orca.yaml e limpeza de espaços de trabalho",
+        "hooksDesc": "Scripts de configuração e arquivamento, ceruden.yaml e limpeza de espaços de trabalho",
         "workspaceHostsGroup": "Espaço de trabalho e hosts",
         "workspaceHostsGroupDesc": "Checkouts específicos do host, padrões de worktree e preferências locais.",
         "worktreesDesc": "Caminhos compartilhados, predefinições de sparse checkout e formatador",
@@ -4554,7 +4554,7 @@
         "b411ec0069": "Conectar",
         "2cf9e5a294": "Limpar servidor salvo",
         "4a4c017be1": "Endpoint:",
-        "27393856e4": "orca://pair?code=...",
+        "27393856e4": "ceruden://pair?code=...",
         "7a566540de": "URL ou código de pareamento",
         "cb4d287238": "Nome do servidor",
         "3affe7de3a": "Cole uma URL de pareamento de um servidor Ceruden que este navegador possa acessar.",
@@ -4600,7 +4600,7 @@
         "sessionNoEd25519": "Este pareamento dura apenas enquanto esta aba estiver aberta porque este navegador não consegue criar chaves de login seguras (Ed25519). Use um navegador atualizado para que ele se lembre do pareamento."
       },
       "runtimeAuth": {
-        "insecureOrigin": "O Ceruden recusou o pareamento nesta página: ela usa http sem criptografia em outra máquina, então qualquer pessoa no caminho da rede poderia substituí-la e obter o código de pareamento. Abra o cliente web por https, em localhost neste computador ou por um túnel SSH. Para permitir mesmo assim, o operador do servidor pode reiniciar o Ceruden com ORCA_ALLOW_INSECURE_WEB_PAIRING=1.",
+        "insecureOrigin": "O Ceruden recusou o pareamento nesta página: ela usa http sem criptografia em outra máquina, então qualquer pessoa no caminho da rede poderia substituí-la e obter o código de pareamento. Abra o cliente web por https, em localhost neste computador ou por um túnel SSH. Para permitir mesmo assim, o operador do servidor pode reiniciar o Ceruden com CERUDEN_ALLOW_INSECURE_WEB_PAIRING=1.",
         "deviceDowngraded": "Este servidor Ceruden não oferece mais suporte à chave de login deste navegador (ele pode ter voltado a uma versão anterior). Atualize o servidor ou pareie este navegador novamente.",
         "unauthorized": "Não autorizado. Pareie este cliente web novamente.",
         "unauthorizedLinkUsedOrExpired": "Não autorizado. Este link de pareamento pode ter expirado ou já ter sido usado. Crie um novo link de pareamento no Ceruden e abra-o."
@@ -4941,7 +4941,7 @@
         "jira": {
           "856083302c": "A conexão com o Jira foi substituída por uma solicitação mais recente."
         },
-        "orca": {
+        "ceruden": {
           "profiles": {
             "612f7f6861": "Falha ao criar o perfil",
             "319d7cf39b": "Perfil na nuvem criado",
@@ -5261,7 +5261,7 @@
         "lan": "Endereço de LAN privada",
         "public": "Endereço público",
         "custom": "Hostname personalizado",
-        "extraTextOrQuotes": "Remova aspas ou texto extra ao redor do link orca://pair?....",
+        "extraTextOrQuotes": "Remova aspas ou texto extra ao redor do link ceruden://pair?....",
         "whitespaceInCode": "Este código de pareamento contém espaços ou quebras de linha. Copie-o como uma única linha contínua.",
         "incompleteCode": "Este código de pareamento parece incompleto ou cortado. Copie o link completo e tente novamente.",
         "expiredLink": "Este link de acesso expirou. Gere um novo link no outro host.",
@@ -5749,7 +5749,7 @@
         }
       },
       "claudeAgentRowView": {
-        "subagentNavigationSetup": "Ative os atalhos de subagentes do Claude CLI em Configurações → Agentes e inicie o Claude 2.1.300+ no Ceruden. Verifique se keybindings.json ainda associa Ctrl+Alt+G, H ou V a command:orca-agent-view.",
+        "subagentNavigationSetup": "Ative os atalhos de subagentes do Claude CLI em Configurações → Agentes e inicie o Claude 2.1.300+ no Ceruden. Verifique se keybindings.json ainda associa Ctrl+Alt+G, H ou V a command:ceruden-agent-view.",
         "permissionPrompt": "Responda à solicitação de permissão do Claude antes de trocar de agente.",
         "openParentConversation": "Abrir conversa principal",
         "parentViewFailed": "Claude não conseguiu abrir a conversa principal. Tente novamente no painel Claude.",
@@ -5790,8 +5790,8 @@
           "differentLauncher": "{{path}} aponta para outro launcher.",
           "launcherMissing": "O launcher da CLI incluído está ausente nesta versão do Ceruden.",
           "noWslDistro": "Nenhuma distribuição WSL está disponível.",
-          "notOrcaLauncherScript": "{{path}} existe, mas não é um script inicializador do Ceruden.",
-          "notOrcaSymlink": "{{path}} existe, mas não é um link simbólico do Ceruden.",
+          "notCerudenLauncherScript": "{{path}} existe, mas não é um script inicializador do Ceruden.",
+          "notCerudenSymlink": "{{path}} existe, mas não é um link simbólico do Ceruden.",
           "olderLauncher": "{{path}} contém um launcher do Ceruden mais antigo.",
           "platformUnsupported": "O registro da CLI não está implementado nesta plataforma.",
           "readlinkPermissionDenied": "O Ceruden não tem permissão para inspecionar {{path}}. Verifique as permissões do caminho e do diretório pai e tente novamente.",
@@ -7507,7 +7507,7 @@
             "651f35b2c6": "alternador",
             "e5bc35d59e": "janela",
             "d18b54ca90": "dock",
-            "1f2880a9d5": "orca",
+            "1f2880a9d5": "ceruden",
             "2cfb3420c0": "ícone do app",
             "e80c2af428": "Aparece no Dock e no alternador de janelas.",
             "839fb1e3ed": "caixa de ferramentas",
@@ -7705,13 +7705,13 @@
         },
         "repository": {
           "search": {
-            "bc7e504b8e": ".orca/issue-command",
-            "603c68b68c": "orca.yaml",
+            "bc7e504b8e": ".ceruden/issue-command",
+            "603c68b68c": "ceruden.yaml",
             "9dc60d7f6d": "github",
             "ec70364df2": "fluxo de trabalho",
             "66b584bd6c": "comando de issue",
             "2011a6a4f2": "comando de issue do github",
-            "d42d1e49c0": "Comando de issue vinculada baseado em arquivo, configurado via orca.yaml com substituição local opcional.",
+            "d42d1e49c0": "Comando de issue vinculada baseado em arquivo, configurado via ceruden.yaml com substituição local opcional.",
             "c5e8bdbcbb": "pular por padrão",
             "a69c5cbe90": "executar por padrão",
             "80c490b012": "perguntar",
@@ -7724,10 +7724,10 @@
             "0432d2fb7c": "local",
             "ed269fad69": "origem do comando",
             "19f58d6d89": "avançado",
-            "d141897c90": "Origem do comando e detalhes do orca.yaml.",
+            "d141897c90": "Origem do comando e detalhes do ceruden.yaml.",
             "cc11699c3d": "Avançado",
             "bf460fded8": "yaml",
-            "9cad92fe77": "hooks do orca.yaml",
+            "9cad92fe77": "hooks do ceruden.yaml",
             "6b80f7d3c8": "scripts de configurações locais",
             "a1a4c51d58": "comando de arquivamento",
             "fbfd2386e8": "script de arquivamento",
@@ -7965,7 +7965,7 @@
               "2fb24d17db": "Importe cookies do Chrome, Edge ou outros navegadores para que os agentes possam reutilizar seus logins.",
               "cee44fb442": "automação",
               "a57c2172dc": "agente-navegador",
-              "f5b8fdddf5": "orca-cli",
+              "f5b8fdddf5": "ceruden-cli",
               "e5a784bc54": "instalar",
               "9d97446873": "agente",
               "a2d489263e": "skill",
@@ -8060,8 +8060,8 @@
               "b8ddd13195": "emulador do agente",
               "1ad6fb6230": "dispositivo padrão",
               "ac0a985873": "skill de emulador",
-              "9353854ff3": "emulador orca",
-              "d4b7833894": "cli do orca",
+              "9353854ff3": "emulador ceruden",
+              "d4b7833894": "cli do ceruden",
               "84e5706975": "serve-sim",
               "7c5a8a2bee": "xcode",
               "bec7231663": "ipad",
@@ -8252,10 +8252,10 @@
         },
         "RepositoryHooksSection": {
           "af49e2a19e": "O arquivo está presente, mas o Ceruden não conseguiu encontrar definições válidas de `scripts` ou `issueCommand`.",
-          "39da2ae12f": "orca.yaml",
-          "bbbd6e0bc4": "Origem do comando e orca.yaml",
+          "39da2ae12f": "ceruden.yaml",
+          "bbbd6e0bc4": "Origem do comando e ceruden.yaml",
           "c9bc1bfd8f": "Avançado",
-          "610d90fdbd": "Origem do comando e detalhes do orca.yaml.",
+          "610d90fdbd": "Origem do comando e detalhes do ceruden.yaml.",
           "4084720f47": "Complete {{artifact_url}}",
           "2cc27dc12b": "Substituição opcional por usuário para o comando de issue vinculada.",
           "b91a0f297d": "Scripts locais e compartilhados executados antes de uma worktree ser arquivada.",
@@ -8263,7 +8263,7 @@
           "793dcee97d": "Quando executar",
           "63e1783173": "Escolha o comportamento padrão quando um script de configuração está disponível.",
           "30d555acd2": "Scripts locais e compartilhados executados após a criação de uma nova worktree.",
-          "8567127a40": "Execute ao criar ou arquivar worktrees. Scripts locais ficam neste computador. Sua equipe compartilha o `orca.yaml`.",
+          "8567127a40": "Execute ao criar ou arquivar worktrees. Scripts locais ficam neste computador. Sua equipe compartilha o `ceruden.yaml`.",
           "5d940bde5c": "Adicionar script local",
           "8c2893fae0": "Executa como um único script de shell. Salvo nesta máquina.",
           "40a446ae16": "- somente para você, nesta máquina",
@@ -8275,7 +8275,7 @@
           "5426ecbdcb": "Scripts locais não serão executados",
           "95a0411b3e": "modelo",
           "175daba180": "Exemplo",
-          "623e0c9f31": "Não foi possível interpretar o `orca.yaml`",
+          "623e0c9f31": "Não foi possível interpretar o `ceruden.yaml`",
           "07ba35bc68": "Verifique a indentação sob `scripts:`. As chaves de hook devem usar dois espaços, e as linhas de comando devem usar quatro.",
           "787ca433ef": "Defina somente as chaves suportadas: `scripts`, `setup`, `archive` e `issueCommand`.",
           "ecc73d9125": "Compare seu arquivo com o modelo funcional abaixo e copie essa estrutura se necessário.",
@@ -8286,15 +8286,15 @@
           "0fa21e19ec": "Nome do espaço de trabalho, geralmente baseado no nome da branch.",
           "54c73d88d0": "Caminho da worktree sendo criada. Os comandos de configuração são executados a partir deste diretório.",
           "30952c4aa4": "Caminho do checkout principal do repositório. Útil para copiar arquivos compartilhados, como .env, para uma worktree.",
-          "9b821fa19d": "# ex.: echo \"Limpando $ORCA_WORKSPACE_NAME\"",
+          "9b821fa19d": "# ex.: echo \"Limpando $CERUDEN_WORKSPACE_NAME\"",
           "6f90ebe3fd": "Executado antes de uma worktree ser arquivada ou removida.",
-          "a3fc966677": "# ex.: pnpm install cp \"$ORCA_ROOT_PATH/.env\" \"$ORCA_WORKTREE_PATH/.env\"",
+          "a3fc966677": "# ex.: pnpm install cp \"$CERUDEN_ROOT_PATH/.env\" \"$CERUDEN_WORKTREE_PATH/.env\"",
           "f0710e1c83": "Executado após a criação de uma nova worktree; instala dependências, copia arquivos de ambiente, executa migrações.",
-          "8561b0665f": "orca.yaml primeiro, depois seus comandos locais.",
-          "0e8b2a520d": "Ignora o orca.yaml; executa somente seus comandos locais.",
+          "8561b0665f": "ceruden.yaml primeiro, depois seus comandos locais.",
+          "0e8b2a520d": "Ignora o ceruden.yaml; executa somente seus comandos locais.",
           "83dc78202a": "Somente local",
           "29397e8bbc": "Executa somente os comandos commitados no repositório; ignora comandos locais.",
-          "d88b6ff88f": "Somente orca.yaml",
+          "d88b6ff88f": "Somente ceruden.yaml",
           "99e3264a49": "Executa a configuração somente quando escolhido.",
           "15debc1fd9": "Pular por padrão",
           "022ba10cf2": "Executa a configuração automaticamente.",
@@ -8306,17 +8306,17 @@
           "d2b3016c20": "compartilhado",
           "4611b78617": "origem do comando",
           "c5a55a2d2e": "avançado",
-          "0ce113fd7b": "Os scripts locais estão salvos, mas a Origem do Script está definida como somente orca.yaml.",
-          "7f78e5eea6": "Os scripts locais estão salvos. O Ceruden ainda está verificando o orca.yaml antes de poder recomendar qual origem de script usar.",
+          "0ce113fd7b": "Os scripts locais estão salvos, mas a Origem do Script está definida como somente ceruden.yaml.",
+          "7f78e5eea6": "Os scripts locais estão salvos. O Ceruden ainda está verificando o ceruden.yaml antes de poder recomendar qual origem de script usar.",
           "2b6356e744": "Salvo",
           "81057d5f71": "Salvando...",
           "da37d6f10e": "Copiar",
           "3149964b66": "Copiado",
           "waitForSetupBeforeAgent": "Esperar a configuração terminar antes de iniciar o agente",
           "issueCommandDescription": "Substituição opcional. Use <artifactUrl>{{artifact_url}}</artifactUrl> para a URL da issue ou do PR vinculado.",
-          "issueCommandSharedDefault": "Deixe em branco para usar o padrão do repositório de <yaml>orca.yaml</yaml>.",
-          "issueCommandOptionalDefault": "Deixe em branco para usar o padrão do repositório de <yaml>orca.yaml</yaml>, quando existir.",
-          "commandSourceDescription": "Quando houver comandos em <yaml>orca.yaml</yaml> e comandos locais, escolha quais executar.",
+          "issueCommandSharedDefault": "Deixe em branco para usar o padrão do repositório de <yaml>ceruden.yaml</yaml>.",
+          "issueCommandOptionalDefault": "Deixe em branco para usar o padrão do repositório de <yaml>ceruden.yaml</yaml>, quando existir.",
+          "commandSourceDescription": "Quando houver comandos em <yaml>ceruden.yaml</yaml> e comandos locais, escolha quais executar.",
           "issueCommandWslStopped": "A distribuição WSL {{distro}} está parada. Abra um terminal nela para ver ou editar este comando.",
           "bfdb1266ce": "Script de Arquivamento",
           "1c17e751c4": "Quando Executar a Configuração",
@@ -8324,8 +8324,8 @@
           "88c6d1e54a": "Origem do Comando",
           "01bdba296f": "Hooks de Worktree",
           "1ecf0b115a": "Script de Configuração",
-          "yamlDetected": "<yaml>orca.yaml</yaml> detectado",
-          "yamlNotDetected": "Nenhum <yaml>orca.yaml</yaml> detectado",
+          "yamlDetected": "<yaml>ceruden.yaml</yaml> detectado",
+          "yamlNotDetected": "Nenhum <yaml>ceruden.yaml</yaml> detectado",
           "yamlNotDetectedDescription": "Adicione um para compartilhar scripts com sua equipe.",
           "copyTemplate": "Copiar modelo",
           "saveIssueCommandFailed": "Falha ao salvar o comando de issue do GitHub."
@@ -9361,10 +9361,10 @@
           "cbe55e4d48": "Mostrar no Explorer",
           "71e5d9feae": "Mostrar no Gerenciador de Arquivos",
           "installDescription": {
-            "darwin": "Registrar `orca` em /usr/local/bin.",
-            "linux": "Registrar `orca-ide` em ~/.local/bin.",
+            "darwin": "Registrar `ceruden` em /usr/local/bin.",
+            "linux": "Registrar `ceruden-ide` em ~/.local/bin.",
             "unsupported": "O registro da CLI ainda não está disponível nesta plataforma.",
-            "win32": "Registrar `orca` no seu PATH de usuário."
+            "win32": "Registrar `ceruden` no seu PATH de usuário."
           }
         },
         "GitPane": {
@@ -9461,11 +9461,11 @@
                   "0b5242f8a2": "{{value0}} · Pull requests e status de commit",
                   "40f678df73": "As credenciais do Azure DevOps estão configuradas, mas não foi possível autenticar. Verifique o token, a URL base da API e as permissões do repositório, depois reinicie o Ceruden se as variáveis de ambiente mudaram.",
                   "7bd345e3f6": "somente quando o Ceruden não conseguir derivar a URL base da API a partir do remote git.",
-                  "186a6689df": "ORCA_AZURE_DEVOPS_API_BASE_URL",
+                  "186a6689df": "CERUDEN_AZURE_DEVOPS_API_BASE_URL",
                   "b8a10b07c1": ". Defina",
-                  "fbfd237f5e": "ORCA_AZURE_DEVOPS_ACCESS_TOKEN",
+                  "fbfd237f5e": "CERUDEN_AZURE_DEVOPS_ACCESS_TOKEN",
                   "087feb92f1": ", ou defina",
-                  "48842720d2": "ORCA_AZURE_DEVOPS_TOKEN",
+                  "48842720d2": "CERUDEN_AZURE_DEVOPS_TOKEN",
                   "7bbc9c64f0": "Defina",
                   "f3f47dc7de": "O status do Azure DevOps ainda não está disponível neste runtime.",
                   "0eb50d5593": "Pull requests e status de build via tokens da API REST do Azure DevOps.",
@@ -9525,7 +9525,7 @@
         "RuntimeHostAccessForm": {
           "namePlaceholder": "Estação de trabalho Linux",
           "accessLink": "Link de acesso",
-          "accessLinkPlaceholder": "orca://pair?code=...",
+          "accessLinkPlaceholder": "ceruden://pair?code=...",
           "accessLinkHelp": "O Ceruden mostra o destino antes de conectar. As credenciais permanecem ocultas.",
           "destination": "Destino do link",
           "loopbackTitle": "Este link aponta de volta para este dispositivo",
@@ -9625,13 +9625,13 @@
           "notificationPlayground": "Playground de notificações",
           "notificationPlaygroundDescription": "Acionadores exclusivos para desenvolvedores verificarem o layout do toast, ações de recuperação e quebra de texto longo.",
           "devOnly": "Somente dev",
-          "orcaCloud": "Ceruden Cloud",
-          "orcaCloudDescription": "Pré-visualização exclusiva para desenvolvedores do login na nuvem próprio. Oculto em produção; em dev também aparece no alternador de conta da barra lateral quando ORCA_CLOUD_API_URL e ORCA_CLOUD_CLIENT_ID estão definidos.",
-          "orcaCloudStatus": "Status",
-          "orcaCloudSignOut": "Sair",
-          "orcaCloudConnect": "Conectar perfil",
-          "orcaCloudRefresh": "Atualizar status",
-          "orcaCloudNotConfigured": "Defina ORCA_CLOUD_API_URL e ORCA_CLOUD_CLIENT_ID para pré-visualizar o login do Ceruden Cloud nesta versão de dev.",
+          "cerudenCloud": "Ceruden Cloud",
+          "cerudenCloudDescription": "Pré-visualização exclusiva para desenvolvedores do login na nuvem próprio. Oculto em produção; em dev também aparece no alternador de conta da barra lateral quando CERUDEN_CLOUD_API_URL e CERUDEN_CLOUD_CLIENT_ID estão definidos.",
+          "cerudenCloudStatus": "Status",
+          "cerudenCloudSignOut": "Sair",
+          "cerudenCloudConnect": "Conectar perfil",
+          "cerudenCloudRefresh": "Atualizar status",
+          "cerudenCloudNotConfigured": "Defina CERUDEN_CLOUD_API_URL e CERUDEN_CLOUD_CLIENT_ID para pré-visualizar o login do Ceruden Cloud nesta versão de dev.",
           "deleteAnywayClicked": "Excluir Assim Mesmo clicado"
         },
         "GeneralEditorSettingsSection": {
@@ -9962,7 +9962,7 @@
             "94e04427f6": "env",
             "664f1a8984": "integração contínua",
             "5854a5c752": "ci",
-            "69637f4dc4": "orca_telemetry_disabled",
+            "69637f4dc4": "ceruden_telemetry_disabled",
             "058550f6bc": "do_not_track",
             "83a6cd79b3": "não rastrear",
             "f7a2d9f137": "Variáveis de ambiente que desativam a transmissão de telemetria.",
@@ -10020,7 +10020,7 @@
           "d8216eb22e": "Isso remove o comando de shell do WSL. O Ceruden em si permanece instalado no Windows.",
           "e49688f67f": "Registrar `{{value0}}` no WSL?",
           "61ac55278e": "Remover `{{value0}}` do WSL?",
-          "7aa456a460": "Registra `orca-ide` em ~/.local/bin dentro do WSL.",
+          "7aa456a460": "Registra `ceruden-ide` em ~/.local/bin dentro do WSL.",
           "0307677bb9": "Verificando registro da CLI no WSL..."
         },
         "task": {
@@ -10085,7 +10085,7 @@
           "manageKeys": "Gerenciar chaves",
           "addAccess": "Adicionar acesso",
           "setupSkillTitle": "2. Instalar a skill de agente",
-          "setupSkillBody": "Os agentes usam /orca-linear para fazer triagem de issues, publicar atualizações e vincular pull ou merge requests.",
+          "setupSkillBody": "Os agentes usam /ceruden-linear para fazer triagem de issues, publicar atualizações e vincular pull ou merge requests.",
           "setupVisibleTitle": "3. Mostrar o Linear em Tarefas",
           "setupVisibleBody": "Mantém o Linear no seletor de origens de Tarefas e nos atalhos da barra lateral.",
           "setupTitle": "Checklist de configuração",
@@ -10096,8 +10096,8 @@
           "notesIntro": "Lembretes rápidos depois que o Linear estiver conectado e a skill instalada.",
           "noteLinkedTitle": "Comece a partir de uma issue do Linear",
           "noteLinkedBody": "As ações de ticket funcionam melhor em uma worktree criada a partir de Tarefas, para que a issue permaneça vinculada como contexto.",
-          "noteSlashTitle": "Mencione /orca-linear",
-          "noteSlashBody": "No chat, use /orca-linear (ou peça em linguagem natural) para que o agente carregue a skill naquele turno.",
+          "noteSlashTitle": "Mencione /ceruden-linear",
+          "noteSlashBody": "No chat, use /ceruden-linear (ou peça em linguagem natural) para que o agente carregue a skill naquele turno.",
           "noteKeysTitle": "As chaves seguem o runtime",
           "noteKeysBody": "As chaves de API e os espaços de trabalho são armazenados para o runtime ativo.",
           "noteVisibilityTitle": "Ocultar ≠ desconectar",
@@ -10345,7 +10345,7 @@
             }
           }
         },
-        "orcaAccount": {
+        "cerudenAccount": {
           "connected": "Conectado",
           "reconnectRequired": "Sua sessão expirou. Entre novamente para usar os recursos na nuvem.",
           "unavailable": "O login do Ceruden não está disponível nesta versão.",
@@ -10497,7 +10497,7 @@
           "title": "Origens do catálogo",
           "description": "Repositórios Git que listam plugins",
           "urlLabel": "URL do Git",
-          "urlDescription": "HTTPS ou SSH, com um orca-catalog.json",
+          "urlDescription": "HTTPS ou SSH, com um ceruden-catalog.json",
           "urlPlaceholder": "https://git.example.com/team/plugins.git",
           "refLabel": "Ref do Git",
           "refDescription": "Branch, tag ou commit",
@@ -10522,7 +10522,7 @@
           "updateLabel": "Atualizar",
           "retrySetup": "Tentar novamente",
           "hostUnavailable": "O Ceruden ainda não pode instalar skills na máquina deste espaço de trabalho.",
-          "replaceWithOrcaCopy": "Substituir pela versão do Ceruden",
+          "replaceWithCerudenCopy": "Substituir pela versão do Ceruden",
           "installing": "Instalando...",
           "copyCommandAria": "Copiar comando",
           "ed197f59a2": "Copiar comando",
@@ -10586,9 +10586,9 @@
           "gitTab": "URL do Git",
           "localLabel": "Caminho da pasta do plugin",
           "localPlaceholder": "Caminho para uma pasta de plugin",
-          "localHelp": "A pasta com orca-plugin.json",
+          "localHelp": "A pasta com ceruden-plugin.json",
           "gitLabel": "URL do repositório",
-          "gitPlaceholder": "https://github.com/acme/orca-notes",
+          "gitPlaceholder": "https://github.com/acme/ceruden-notes",
           "gitHelp": "Cole um link de repositório, release ou tag. Sem #tag ou #commit, o Ceruden usa a tag de versão mais recente.",
           "cancel": "Cancelar",
           "installing": "Instalando…",
@@ -10723,13 +10723,13 @@
           "copy": "Copiar",
           "copied": "Copiado",
           "recipes": "Receitas",
-          "recipesHelp": "Inicie espaços de trabalho com receitas do orca.yaml ou de plugins ativados.",
+          "recipesHelp": "Inicie espaços de trabalho com receitas do ceruden.yaml ou de plugins ativados.",
           "checking": "Verificando receitas...",
           "none": "Nenhuma receita encontrada ainda.",
           "cloudVmSkillTitle": "Skill de configuração de VM na Nuvem",
           "cloudVmRefresh": "Atualizar receitas de VM na Nuvem",
           "setUpWithAgent": "Configurar com agente",
-          "setUpWithAgentHint": "Inicia seu agente padrão em {{repo}}. Ele edita o orca.yaml, executa os doctors até passarem e abre um PR.",
+          "setUpWithAgentHint": "Inicia seu agente padrão em {{repo}}. Ele edita o ceruden.yaml, executa os doctors até passarem e abre um PR.",
           "setUpWithAgentNoRepo": "Adicione um projeto primeiro."
         },
         "automations": {
@@ -10858,7 +10858,7 @@
                 "tickets": "tickets",
                 "issues": "issues",
                 "skill": "skill",
-                "orcaLinear": "orca-linear"
+                "cerudenLinear": "ceruden-linear"
               }
             }
           }
@@ -10889,7 +10889,7 @@
           "removing": "Removendo…",
           "testing": "Testando…",
           "select": "Selecionar {{label}}",
-          "orcaServer": "Servidor Ceruden",
+          "cerudenServer": "Servidor Ceruden",
           "moreActions": "Mais ações para {{label}}",
           "testConnection": "Testar conexão",
           "edit": "Editar…",
@@ -11075,9 +11075,9 @@
           "restarting": "Reiniciando…",
           "updated": "Atualizado",
           "failed": "Falha na atualização",
-          "nodeServerHelp": "Instale a versão mais nova do Ceruden no servidor e reinicie o orca serve.",
+          "nodeServerHelp": "Instale a versão mais nova do Ceruden no servidor e reinicie o ceru serve.",
           "updaterNotStartedHelp": "O Ceruden neste servidor não iniciou o atualizador. Reinicie o Ceruden no servidor e verifique novamente, ou atualize-o lá.",
-          "headlessServeHelp": "Este servidor executa orca serve sem um supervisor de atualização. Atualize o Ceruden no servidor e reinicie o serviço.",
+          "headlessServeHelp": "Este servidor executa ceru serve sem um supervisor de atualização. Atualize o Ceruden no servidor e reinicie o serviço.",
           "systemPackageHelp": "Atualize o Ceruden no servidor com o gerenciador de pacotes dele, por exemplo apt ou dnf para um .deb ou .rpm.",
           "disabledByHostPolicyHelp": "O administrador deste servidor desativou as atualizações do Ceruden.",
           "devBuildHelp": "Este servidor executa uma versão de desenvolvimento. Atualize-a a partir do checkout do código-fonte.",
@@ -11086,7 +11086,7 @@
           "olderThanClient": "Mais antigo que este app",
           "pinnedUpdateUnsupportedHelp": "Este servidor é antigo demais para aplicar a política de atualização da sua equipe. Atualize o Ceruden uma vez no servidor para habilitar as atualizações automáticas.",
           "updatesDisabledByPolicyHelp": "Sua equipe desativou as atualizações do Ceruden.",
-          "oldOrcadUpdateHelp": "Este servidor está em uma versão mais antiga que não oferece suporte a atualizações entre máquinas. Atualize-o uma vez no próprio servidor e depois você poderá atualizá-lo daqui."
+          "oldCerudendUpdateHelp": "Este servidor está em uma versão mais antiga que não oferece suporte a atualizações entre máquinas. Atualize-o uma vez no próprio servidor e depois você poderá atualizá-lo daqui."
         },
         "BrowserProfileRow": {
           "8e636cae25": "Perfil \"{{value0}}\" removido.",
@@ -11123,7 +11123,7 @@
           "25b0004fbf": "Terminal ativo",
           "781cb74d22": "Executado a partir de painéis de terminal.",
           "cb02e00202": "Terminal",
-          "d8c988dab4": "~/.orca/keybindings.json",
+          "d8c988dab4": "~/.ceruden/keybindings.json",
           "shortcutUnavailable": "O atalho não está mais disponível.",
           "9a3a3ca03d": "Atalhos de Teclado",
           "errors": {
@@ -11201,7 +11201,7 @@
           "connectedHint": "Espaços de trabalho e chaves são armazenados para o runtime ativo. Você pode adicionar mais acesso quando quiser.",
           "recheck": "Verificar conexão novamente",
           "skillTitle": "Instalar skill de agente do Linear",
-          "skillDescription": "Permita que agentes usem /orca-linear para ler e atualizar tickets e vincular pull ou merge requests.",
+          "skillDescription": "Permita que agentes usem /ceruden-linear para ler e atualizar tickets e vincular pull ou merge requests.",
           "skillBlocked": "Conecte o Linear primeiro e depois instale a skill para os agentes.",
           "skillPanelTitle": "Skill do Linear",
           "showDescription": "Inclui o Linear no seletor de origens da página Tarefas e nos atalhos da barra lateral."
@@ -11269,7 +11269,7 @@
             "ca6a0c2df7": "atalho",
             "groupShortcut": "Atalho de {{value0}}",
             "4811a8264a": "terminal primeiro",
-            "afda131738": "orca primeiro",
+            "afda131738": "ceruden primeiro",
             "0ecfc47434": "conflito",
             "0f8cb15582": "agente",
             "f1adebbe8c": "shell",
@@ -11461,19 +11461,19 @@
           "step2RelayDisclosure": "Também usar um caminho local mais rápido"
         },
         "pluginError": {
-          "installManifestMissing": "Nenhum orca-plugin.json legível foi encontrado. Escolha a pasta raiz do plugin.",
-          "installManifestInvalid": "orca-plugin.json é inválido. Peça ao autor do plugin para corrigir o manifesto.",
+          "installManifestMissing": "Nenhum ceruden-plugin.json legível foi encontrado. Escolha a pasta raiz do plugin.",
+          "installManifestInvalid": "ceruden-plugin.json é inválido. Peça ao autor do plugin para corrigir o manifesto.",
           "incompatible": "Este plugin requer uma versão diferente do Ceruden.",
           "installUnsafePath": "O plugin contém um caminho de arquivo ou link simbólico inseguro e não foi instalado.",
           "installLimit": "O plugin excede os limites de tamanho de instalação ou contagem de arquivos do Ceruden.",
           "installGit": "O Ceruden não conseguiu obter a revisão Git fixada. Verifique a URL, o #ref, o acesso e a configuração do Git do sistema.",
-          "invalidManifestMissing": "A raiz do plugin está sem o orca-plugin.json. Adicione-o e depois atualize os plugins.",
-          "invalidManifest": "orca-plugin.json é inválido. Corrija-o e depois atualize os plugins.",
+          "invalidManifestMissing": "A raiz do plugin está sem o ceruden-plugin.json. Adicione-o e depois atualize os plugins.",
+          "invalidManifest": "ceruden-plugin.json é inválido. Corrija-o e depois atualize os plugins.",
           "installedManifestUnloadable": "Esta versão não pode ser carregada neste Ceruden. Atualize-a ou reinstale-a.",
           "invalidArtifact": "Um arquivo de worker ou painel declarado está ausente ou é inseguro. Corrija os arquivos do plugin e depois atualize.",
           "consentChanged": "O plugin mudou enquanto você o revisava. Feche esta caixa de diálogo e revise as permissões atualizadas.",
           "installGitMoved": "O repositório mudou depois que o Ceruden o verificou. Tente novamente.",
-          "installReservedIdentity": "Este plugin usa um nome reservado para plugins oficiais do Ceruden, que só são instalados pelo catálogo do Ceruden. Para sua própria cópia ou fork, altere \"id\" em orca-plugin.json para que não comece com \"orca-\" e defina \"publisher\" com o seu próprio nome."
+          "installReservedIdentity": "Este plugin usa um nome reservado para plugins oficiais do Ceruden, que só são instalados pelo catálogo do Ceruden. Para sua própria cópia ou fork, altere \"id\" em ceruden-plugin.json para que não comece com \"ceruden-\" e defina \"publisher\" com o seu próprio nome."
         },
         "TaskSourceProviderCard": {
           "statusChecking": "Verificando…",
@@ -11531,7 +11531,7 @@
         },
         "LinearAgentSkillPane": {
           "title": "Linear",
-          "description": "Navegue por issues, inicie espaços de trabalho vinculados e atualize tickets com /orca-linear.",
+          "description": "Navegue por issues, inicie espaços de trabalho vinculados e atualize tickets com /ceruden-linear.",
           "howToUse": "Exemplos de prompts",
           "howToUseDescription": "Clique para copiar um prompt para uma worktree vinculada com a skill do Linear instalada.",
           "manageConnectionHint": "Revise os espaços de trabalho do Linear conectados e as chaves de API em",
@@ -11590,7 +11590,7 @@
           "2b077b5544": "Prompt copiado."
         },
         "OpenAiTranscriptionKeyDialog": {
-          "d246b2bdb3": "As chaves do runtime local são armazenadas em ~/.orca usando armazenamento criptografado do Electron quando disponível.",
+          "d246b2bdb3": "As chaves do runtime local são armazenadas em ~/.ceruden usando armazenamento criptografado do Electron quando disponível.",
           "c3380e4ca5": "sk-...",
           "2f797018f0": "Chave de API configurada",
           "07ed3e512e": "O áudio é enviado à OpenAI somente quando um modelo de voz da OpenAI é selecionado.",
@@ -11770,7 +11770,7 @@
           "3c4d5e6f7a": "Substitui o padrão do cliente",
           "4d5e6f7a8b": "Herda o padrão do cliente",
           "5e6f7a8b9c": "Redefinir",
-          "6f7a8b9cad": "Use um caminho relativo como .orca/worktrees por projeto ou um caminho absoluto para uma pasta compartilhada."
+          "6f7a8b9cad": "Use um caminho relativo como .ceruden/worktrees por projeto ou um caminho absoluto para uma pasta compartilhada."
         },
         "agent-awake-copy": {
           "modeTitle": "Manter o computador ativo",
@@ -11832,8 +11832,8 @@
         },
         "PrivacyDiagnosticsRows": {
           "5a7cbe069a": "DO_NOT_TRACK=1 está definido — a criação e o envio de arquivos de diagnóstico estão desativados.",
-          "63d03261d1": "ORCA_TELEMETRY_DISABLED=1 está definido — a criação e o envio de arquivos de diagnóstico estão desativados.",
-          "d37e92a06b": "ORCA_DIAGNOSTICS_DISABLED=1 está definido — os diagnósticos do app estão desativados.",
+          "63d03261d1": "CERUDEN_TELEMETRY_DISABLED=1 está definido — a criação e o envio de arquivos de diagnóstico estão desativados.",
+          "d37e92a06b": "CERUDEN_DIAGNOSTICS_DISABLED=1 está definido — os diagnósticos do app estão desativados.",
           "5ebb31e1fb": "Executando em CI — os diagnósticos estão desativados.",
           "e27c8d45bf": "Os diagnósticos estão desativados por uma variável de ambiente."
         },
@@ -11863,9 +11863,9 @@
         },
         "BrowserLinkRoutingModifierSetting": {
           "titleSystem": "Mantenha Shift pressionado para abrir no seu navegador",
-          "titleOrca": "Mantenha Shift pressionado para abrir no Ceruden",
+          "titleCeruden": "Mantenha Shift pressionado para abrir no Ceruden",
           "descriptionSystem": "Use {{chord}}+clique para abrir um link no navegador do sistema.",
-          "descriptionOrca": "Use {{chord}}+clique para abrir um link no Ceruden em vez do navegador do sistema."
+          "descriptionCeruden": "Use {{chord}}+clique para abrir um link no Ceruden em vez do navegador do sistema."
         },
         "BrowserLinkRoutingBackgroundSetting": {
           "title": "Abrir links em segundo plano",
@@ -12168,9 +12168,9 @@
             "confirmForget": "Esquecer neste computador",
             "keepLinked": "Manter vinculado",
             "forgetDescription": "Desvincule sem contatar o host. O servidor ainda pode estar em execução nele.",
-            "orcaVersion": "Ceruden neste host: {{version}}",
-            "stopOrcaDescription": "Para o Ceruden no host SSH e o remove desta lista.",
-            "updateOrcaOnHost": "Atualizar Ceruden neste host",
+            "cerudenVersion": "Ceruden neste host: {{version}}",
+            "stopCerudenDescription": "Para o Ceruden no host SSH e o remove desta lista.",
+            "updateCerudenOnHost": "Atualizar Ceruden neste host",
             "updateAnyway": "Atualizar mesmo assim",
             "notNow": "Agora não",
             "forceUpdate": "Os terminais continuam em execução e se reconectam após o servidor reiniciar.",
@@ -12246,8 +12246,8 @@
             "unverifiable": "Não concluído: o Ceruden não conseguiu confirmar o que está em execução neste servidor. Tente novamente quando o host estiver acessível.",
             "migration": "Não concluído: há uma movimentação para este servidor pendente. Retome-a primeiro.",
             "deferred": "Ainda não concluído: o servidor não está pronto para isso. Tente novamente mais tarde.",
-            "stopIncomplete": "Não concluído: o Ceruden não conseguiu confirmar que o servidor atual foi encerrado, então não iniciou a atualização. Verifique o orcad.log na pasta de instalação do servidor, em ~/.orca-remote no host, antes de tentar novamente.",
-            "rollbackStopIncomplete": "Não concluído: o Ceruden não conseguiu confirmar que o servidor atual foi encerrado, então não fez a reversão. Verifique o orcad.log na pasta de instalação do servidor, em ~/.orca-remote no host, antes de tentar novamente.",
+            "stopIncomplete": "Não concluído: o Ceruden não conseguiu confirmar que o servidor atual foi encerrado, então não iniciou a atualização. Verifique o cerudend.log na pasta de instalação do servidor, em ~/.ceruden-remote no host, antes de tentar novamente.",
+            "rollbackStopIncomplete": "Não concluído: o Ceruden não conseguiu confirmar que o servidor atual foi encerrado, então não fez a reversão. Verifique o cerudend.log na pasta de instalação do servidor, em ~/.ceruden-remote no host, antes de tentar novamente.",
             "failed": "O Ceruden não conseguiu concluir esta ação no servidor. Tente novamente.",
             "wslMoveRunning": "Não concluído: um projeto está sendo movido para este servidor. O Ceruden o atualiza quando a movimentação terminar.",
             "recoveryRequired": "Não concluído: uma atualização ou parada interrompida está bloqueando este host. Use Recuperar ou Cancelar parada, se o Ceruden oferecer, e tente novamente.",
@@ -12302,7 +12302,7 @@
           "behindNoTemplate": "Executa uma versão do servidor Ceruden que este aplicativo não consegue atualizar; esta compilação não tem um servidor para este host.",
           "behindMigrating": "Executa o servidor Ceruden, que será atualizado após a movimentação dos projetos terminar.",
           "behindCheckFailed": "Executa o servidor Ceruden; o Ceruden não conseguiu verificar se a versão está desatualizada em relação a este aplicativo.",
-          "runtimeNoexec": "Este host não permite executar programas em ~/.orca-remote, então o Ceruden não consegue iniciar o servidor lá. Isso geralmente significa que a pasta pessoal está montada com noexec. Peça ao administrador do host para permitir a execução de programas lá e conecte novamente.",
+          "runtimeNoexec": "Este host não permite executar programas em ~/.ceruden-remote, então o Ceruden não consegue iniciar o servidor lá. Isso geralmente significa que a pasta pessoal está montada com noexec. Peça ao administrador do host para permitir a execução de programas lá e conecte novamente.",
           "setupContactLost": "O Ceruden perdeu contato com este host ao configurar o servidor. Nada foi interrompido no host. Conecte novamente para continuar.",
           "nodeDownloadBlocked": "Nem este computador nem este host conseguiram baixar o Node.js, necessário para o servidor Ceruden. Use um espelho do Node.js ou verifique a rede nas duas máquinas.",
           "nodeDownloadBlockedNoMirror": "Nem este computador nem este host conseguiram baixar o Node.js, necessário para o servidor Ceruden. Verifique a rede ou o proxy nas duas máquinas e conecte novamente.",
@@ -12475,7 +12475,7 @@
           "success": "Pareado novamente com {{name}}",
           "failed": "Falha ao parear novamente",
           "descriptionShareComputer": "{{name}} não aceita mais este computador. Em {{name}}, abra Configurações → Servidores Ceruden remotos → Compartilhar este computador, crie um link para outro Ceruden e cole-o aqui.",
-          "accessLinkHelp": "Em um servidor sem tela, execute `orca pair` lá para obter um link."
+          "accessLinkHelp": "Em um servidor sem tela, execute `ceru pair` lá para obter um link."
         },
         "usageCredentialHost": {
           "outdated": "Atualize o Ceruden em {{host}} para salvar esta chave lá.",
@@ -12549,7 +12549,7 @@
           "confirm": "Restaurar"
         },
         "SshTargetList": {
-          "addedInOrca": "Adicionado no Ceruden",
+          "addedInCeruden": "Adicionado no Ceruden",
           "fromConfig": "De ~/.ssh/config",
           "filteredCount": "{{count}} de {{total}}",
           "selectManualGroup": "Selecionar todos os hosts adicionados no Ceruden",
@@ -12687,7 +12687,7 @@
           "attentionSharedNotCurrent": "Atenção necessária · A cópia compartilhada usada por esta pasta não é do Ceruden",
           "resultUpdateSkippedPlaces": "{{result}} · Atualização ignorada em {{places}} locais: {{reason}}",
           "resultUpdateSkippedAgent": "{{result}} · Atualização ignorada em {{agent}}: {{reason}}",
-          "attentionDiffersFromOrca": "Atenção necessária · Esta cópia é diferente da do Ceruden",
+          "attentionDiffersFromCeruden": "Atenção necessária · Esta cópia é diferente da do Ceruden",
           "replaceMovesCopyToBackup": "Ao substituir, a cópia atual, incluindo arquivos extras, é movida para um backup.",
           "replaceMovesCopyToFolder": "Ao substituir, a cópia atual, incluindo arquivos extras, é movida para {{folder}}.",
           "replaceMovesCopyToFolderOnHost": "Ao substituir, a cópia atual, incluindo arquivos extras, é movida para {{folder}} em {{host}}."
@@ -12721,7 +12721,7 @@
         },
         "PluginDetailPage": {
           "stoppedBody": "Continuou falhando. Reinicie para tentar de novo.",
-          "needsOrcaBody": "Você tem o Ceruden {{value0}}.",
+          "needsCerudenBody": "Você tem o Ceruden {{value0}}.",
           "back": "Plugins",
           "info": "Informações",
           "version": "Versão",
@@ -12739,7 +12739,7 @@
           "gitUrl": "URL do Git",
           "stoppedTitle": "Parado após um erro",
           "invalidTitle": "O Ceruden não consegue carregar este plugin",
-          "needsOrcaTitle": "Requer o Ceruden {{value0}} ou posterior",
+          "needsCerudenTitle": "Requer o Ceruden {{value0}} ou posterior",
           "newerTitle": "Versão mais recente disponível",
           "alsoListedBy": "Também listado por {{value0}}. As atualizações vêm apenas do catálogo de onde foi instalado; para trocar, remova-o e instale-o novamente.",
           "backToPlugin": "Voltar"
@@ -12807,12 +12807,12 @@
           "viewError": "Ver erro",
           "copyId": "Copiar ID do plugin",
           "checkUpdate": "Verificar atualização",
-          "bundledWithOrca": "Incluído com o Ceruden",
+          "bundledWithCeruden": "Incluído com o Ceruden",
           "installName": "Instalar {{value0}}",
           "crashedOnce": "Falhou uma vez",
           "updateLabel": "Atualizar {{value0}} para {{value1}}",
           "update": "Atualizar para {{value0}}",
-          "needsOrca": "Requer Ceruden {{value0}}",
+          "needsCeruden": "Requer Ceruden {{value0}}",
           "rollbackTo": "Reverter para {{value0}}…",
           "copyContentHash": "Copiar hash do conteúdo",
           "reviewUpdate": "Revisar atualização",
@@ -12839,7 +12839,7 @@
         "PluginUpdateAllDialog": {
           "allAccess": "Ver todo o acesso",
           "current": "Já instalado",
-          "needsOrca": "Requer Ceruden {{value0}} ou posterior",
+          "needsCeruden": "Requer Ceruden {{value0}} ou posterior",
           "newCommands": "Comandos",
           "newContributions": "Recursos que agem por você",
           "newEvents": "Reage a mais eventos do Ceruden",
@@ -13342,7 +13342,7 @@
           "globalCustomArgs": "Argumentos personalizados globais",
           "globalCustomPrompt": "Prompt personalizado global",
           "noArgs": "Sem argumentos",
-          "orcaDefaultPrompt": "Prompt padrão do Ceruden",
+          "cerudenDefaultPrompt": "Prompt padrão do Ceruden",
           "repoCustomArgs": "Argumentos personalizados do repositório",
           "repoCustomPrompt": "Prompt personalizado do repositório",
           "usingGlobalSettings": "Usando configurações globais"
@@ -15018,10 +15018,10 @@
           "port": "Porta",
           "identityFile": "Arquivo de identidade",
           "identityFilePlaceholder": "~/.ssh/id_ed25519 (opcional)",
-          "nameInOrca": "Nome no Ceruden",
+          "nameInCeruden": "Nome no Ceruden",
           "serverNamePlaceholder": "Máquina de dev",
           "accessLink": "Link de acesso",
-          "pairingCodePlaceholder": "orca://pair?code=...",
+          "pairingCodePlaceholder": "ceruden://pair?code=...",
           "sshImportAlreadySynced": "~/.ssh/config já está sincronizado.",
           "sshImportFailed": "Falha ao importar a configuração SSH.",
           "sshAlreadyExists": "Esse host SSH já está no Ceruden.",
@@ -15044,7 +15044,7 @@
           "sshConfigPickerEmptyHint": "Adicione uma entrada Host lá, ou volte e digite os detalhes manualmente.",
           "sshConfigPickerNoMatchHint": "Tente outro filtro, ou volte e digite manualmente.",
           "sshConfigPickerMoreResults": "Mostrando as primeiras {{value0}} correspondências. Restrinja o filtro para encontrar mais.",
-          "sshConfigPickerInOrca": "No Ceruden",
+          "sshConfigPickerInCeruden": "No Ceruden",
           "sshConfigPickerPreviouslyRemoved": "Removido do Ceruden",
           "sshConfigPickerBack": "Voltar",
           "fillFromSshConfig": "Preencher a partir de ~/.ssh/config…",
@@ -15190,7 +15190,7 @@
           "c7fa72ead0": "Editar notas",
           "93cbea12c2": "Notas",
           "dbe2d18972": "Mais ações de {{value0}}",
-          "openInOrcaBrowser": "Abrir no navegador do Ceruden",
+          "openInCerudenBrowser": "Abrir no navegador do Ceruden",
           "2c67730e07": "Abrir no Ceruden",
           "807b13b9ec": "Editar issue",
           "moreIssueActions": "Mais ações da issue",
@@ -15211,8 +15211,8 @@
           "automationRunMissing": "Histórico de execução não está mais disponível.",
           "automationAvailabilityUnavailable": "Não foi possível verificar a disponibilidade da automação.",
           "cliHeader": "CLI do Ceruden",
-          "cliCreatedFromAgent": "Criado por um agente via `orca worktree create`",
-          "cliCreatedFromShell": "Criado via `orca worktree create`",
+          "cliCreatedFromAgent": "Criado por um agente via `ceru worktree create`",
+          "cliCreatedFromShell": "Criado via `ceru worktree create`",
           "cliStartupAgent": "Iniciado com {{value0}}",
           "cliCreated": "Criado pela CLI do Ceruden",
           "linkedJira": "Jira {{value0}} vinculado"
@@ -15340,7 +15340,7 @@
           }
         },
         "WorktreeVisibilityDialog": {
-          "83a5ba8dd1": "Worktrees não-Orca",
+          "83a5ba8dd1": "Worktrees não-Ceruden",
           "a3f19c07d2": "Verificando…",
           "b8d24e61f5": "Não foi possível listar as worktrees deste repo.",
           "c5e70a93b1": "Tentar novamente",
@@ -15350,7 +15350,7 @@
           "unsupportedHost": "Este host não suporta visibilidade de worktree por origem. Atualize o Ceruden no host para alterar esta configuração.",
           "search": "Buscar worktrees ocultas",
           "noMatches": "Nenhuma worktree correspondente",
-          "noneFound": "Nenhuma worktree não-Orca encontrada",
+          "noneFound": "Nenhuma worktree não-Ceruden encontrada",
           "openGlobalSettings": "Configurações globais",
           "searchHiddenPlaceholder_one": "Pesquisar em {{count}} worktree…",
           "searchHiddenPlaceholder_other": "Pesquisar em {{count}} worktrees…",
@@ -15499,7 +15499,7 @@
           "fdbc6cb064": "Script de configuração detectado",
           "822ff300ad": "Descartar",
           "5bfd5c8779": "Descartar scripts de configuração",
-          "ignoresSharedSetup": "Este repositório ignora scripts de configuração compartilhados de <yaml>orca.yaml</yaml>. Adicione um comando local ou altere a origem em Configurações.",
+          "ignoresSharedSetup": "Este repositório ignora scripts de configuração compartilhados de <yaml>ceruden.yaml</yaml>. Adicione um comando local ou altere a origem em Configurações.",
           "reviewSetupScript": "Revisar script de configuração",
           "7275f674cc": "Configuração detectada",
           "detectedFromSource": "Detectado em <file>{{source}}</file>",
@@ -15709,7 +15709,7 @@
           "turnOnWslHosts": "Ativar",
           "addWslHostDetailNative": "Execute um servidor Ceruden dentro de uma distribuição WSL 2."
         },
-        "OrcaYamlTrustDialog": {
+        "CerudenYamlTrustDialog": {
           "f3e2b868fb": "Executar hooks",
           "43b7bec4cd": "Não executar",
           "setupChangedTitle": "O script de configuração de {{repo}} mudou — executar a nova versão?",
@@ -15720,19 +15720,19 @@
           "archiveRunTitle": "Executar o script de arquivamento de {{repo}}?",
           "issueCommandRunTitle": "Executar o comando de issue de {{repo}}?",
           "vmRecipeRunTitle": "Executar a receita de VM de {{repo}}?",
-          "setupChangedBody": "<code>orca.yaml</code> mudou desde sua última aprovação. Revise novamente antes da execução ao criar este espaço de trabalho.",
-          "archiveChangedBody": "<code>orca.yaml</code> mudou desde sua última aprovação. Revise novamente antes da execução ao remover este espaço de trabalho.",
-          "issueCommandChangedBody": "<code>orca.yaml</code> mudou desde sua última aprovação. Revise novamente antes da execução ao iniciar este espaço de trabalho com uma issue vinculada.",
-          "vmRecipeChangedBody": "<code>orca.yaml</code> mudou desde sua última aprovação. Revise novamente antes da execução que antecede o provisionamento de uma VM.",
-          "setupRunBody": "O <code>orca.yaml</code> deste repositório é executado na sua máquina ao criar este espaço de trabalho. Execute somente se você confiar em <repo/>.",
-          "setupRunOnHostBody": "O <code>orca.yaml</code> deste repositório é executado em <host/> ao criar este espaço de trabalho. Execute somente se você confiar em <repo/>.",
-          "archiveRunBody": "O <code>orca.yaml</code> deste repositório é executado na sua máquina ao remover este espaço de trabalho. Execute somente se você confiar em <repo/>.",
-          "archiveRunOnHostBody": "O <code>orca.yaml</code> deste repositório é executado em <host/> ao remover este espaço de trabalho. Execute somente se você confiar em <repo/>.",
-          "archiveSharedFolderRunBody": "Todos os espaços de trabalho deste projeto compartilham a pasta <folder/>. O script de arquivamento do <code>orca.yaml</code> deste projeto é executado nela ao remover este espaço de trabalho. Execute somente se você confiar em <repo/>.",
-          "archiveSharedFolderChangedBody": "<code>orca.yaml</code> mudou desde sua última aprovação. Todos os espaços de trabalho deste projeto compartilham a pasta <folder/>, e o script de arquivamento é executado nela ao remover este espaço de trabalho.",
-          "issueCommandRunBody": "O <code>orca.yaml</code> deste repositório é executado na sua máquina ao iniciar este espaço de trabalho com uma issue vinculada. Execute somente se você confiar em <repo/>.",
-          "issueCommandRunOnHostBody": "O <code>orca.yaml</code> deste repositório é executado em <host/> ao iniciar este espaço de trabalho com uma issue vinculada. Execute somente se você confiar em <repo/>.",
-          "vmRecipeRunBody": "O <code>orca.yaml</code> deste repositório é executado na sua máquina antes de provisionar uma VM. Execute somente se você confiar em <repo/>.",
+          "setupChangedBody": "<code>ceruden.yaml</code> mudou desde sua última aprovação. Revise novamente antes da execução ao criar este espaço de trabalho.",
+          "archiveChangedBody": "<code>ceruden.yaml</code> mudou desde sua última aprovação. Revise novamente antes da execução ao remover este espaço de trabalho.",
+          "issueCommandChangedBody": "<code>ceruden.yaml</code> mudou desde sua última aprovação. Revise novamente antes da execução ao iniciar este espaço de trabalho com uma issue vinculada.",
+          "vmRecipeChangedBody": "<code>ceruden.yaml</code> mudou desde sua última aprovação. Revise novamente antes da execução que antecede o provisionamento de uma VM.",
+          "setupRunBody": "O <code>ceruden.yaml</code> deste repositório é executado na sua máquina ao criar este espaço de trabalho. Execute somente se você confiar em <repo/>.",
+          "setupRunOnHostBody": "O <code>ceruden.yaml</code> deste repositório é executado em <host/> ao criar este espaço de trabalho. Execute somente se você confiar em <repo/>.",
+          "archiveRunBody": "O <code>ceruden.yaml</code> deste repositório é executado na sua máquina ao remover este espaço de trabalho. Execute somente se você confiar em <repo/>.",
+          "archiveRunOnHostBody": "O <code>ceruden.yaml</code> deste repositório é executado em <host/> ao remover este espaço de trabalho. Execute somente se você confiar em <repo/>.",
+          "archiveSharedFolderRunBody": "Todos os espaços de trabalho deste projeto compartilham a pasta <folder/>. O script de arquivamento do <code>ceruden.yaml</code> deste projeto é executado nela ao remover este espaço de trabalho. Execute somente se você confiar em <repo/>.",
+          "archiveSharedFolderChangedBody": "<code>ceruden.yaml</code> mudou desde sua última aprovação. Todos os espaços de trabalho deste projeto compartilham a pasta <folder/>, e o script de arquivamento é executado nela ao remover este espaço de trabalho.",
+          "issueCommandRunBody": "O <code>ceruden.yaml</code> deste repositório é executado na sua máquina ao iniciar este espaço de trabalho com uma issue vinculada. Execute somente se você confiar em <repo/>.",
+          "issueCommandRunOnHostBody": "O <code>ceruden.yaml</code> deste repositório é executado em <host/> ao iniciar este espaço de trabalho com uma issue vinculada. Execute somente se você confiar em <repo/>.",
+          "vmRecipeRunBody": "O <code>ceruden.yaml</code> deste repositório é executado na sua máquina antes de provisionar uma VM. Execute somente se você confiar em <repo/>.",
           "newSetupScript": "Novo script de configuração",
           "setupScript": "Script de configuração",
           "newArchiveScript": "Novo script de arquivamento",
@@ -15748,12 +15748,12 @@
           "initializeRunTitle": "Executar o script initialize de {{repo}}?",
           "refreshRunTitle": "Executar o script refresh de {{repo}}?",
           "commandsRunTitle": "Executar comando do projeto de {{repo}}?",
-          "initializeChangedBody": "<code>orca.yaml</code> mudou desde a sua última aprovação. Revise novamente antes de inicializar um novo checkout.",
-          "refreshChangedBody": "<code>orca.yaml</code> mudou desde a sua última aprovação. Revise novamente antes de atualizar este checkout.",
-          "commandsChangedBody": "<code>orca.yaml</code> mudou desde a sua última aprovação. Revise novamente antes de executar comandos do projeto.",
-          "initializeRunBody": "O <code>orca.yaml</code> deste repositório inicializa novos checkouts na sua máquina. Execute apenas se você confiar em <repo/>.",
-          "refreshRunBody": "O <code>orca.yaml</code> deste repositório atualiza checkouts na sua máquina. Execute apenas se você confiar em <repo/>.",
-          "commandsRunBody": "O <code>orca.yaml</code> deste repositório define comandos que são executados na sua máquina. Execute apenas se você confiar em <repo/>.",
+          "initializeChangedBody": "<code>ceruden.yaml</code> mudou desde a sua última aprovação. Revise novamente antes de inicializar um novo checkout.",
+          "refreshChangedBody": "<code>ceruden.yaml</code> mudou desde a sua última aprovação. Revise novamente antes de atualizar este checkout.",
+          "commandsChangedBody": "<code>ceruden.yaml</code> mudou desde a sua última aprovação. Revise novamente antes de executar comandos do projeto.",
+          "initializeRunBody": "O <code>ceruden.yaml</code> deste repositório inicializa novos checkouts na sua máquina. Execute apenas se você confiar em <repo/>.",
+          "refreshRunBody": "O <code>ceruden.yaml</code> deste repositório atualiza checkouts na sua máquina. Execute apenas se você confiar em <repo/>.",
+          "commandsRunBody": "O <code>ceruden.yaml</code> deste repositório define comandos que são executados na sua máquina. Execute apenas se você confiar em <repo/>.",
           "newInitializeScript": "Novo script initialize",
           "initializeScript": "Script initialize",
           "newRefreshScript": "Novo script refresh",
@@ -15936,7 +15936,7 @@
           "keepsChildren_one": "Mantém {{count}} espaço de trabalho filho.",
           "keepsChildren_many": "Mantém {{count}} espaços de trabalho filhos.",
           "keepsChildren_other": "Mantém {{count}} espaços de trabalho filhos.",
-          "removeSingleFolderFromOrca": "Remove-o do Ceruden. A pasta no disco é mantida.",
+          "removeSingleFolderFromCeruden": "Remove-o do Ceruden. A pasta no disco é mantida.",
           "deleteSingleWorktreeAndBranch": "Exclui este espaço de trabalho do disco. Branches mescladas também são excluídas."
         },
         "ImportedWorktreesVisibilityLine": {
@@ -16486,7 +16486,7 @@
           "showError": "Não foi possível mostrar as worktrees descobertas. Tente novamente."
         },
         "repoHeaderProjectActions": {
-          "hideNonOrcaWorktrees": "Ocultar worktrees que não são do Ceruden",
+          "hideNonCerudenWorktrees": "Ocultar worktrees que não são do Ceruden",
           "showHiddenWorktrees": "Mostrar worktrees ocultas"
         },
         "useWorktreeCardLinkedDetails": {
@@ -17739,7 +17739,7 @@
           "66270286ac": "· Você pode tentar novamente com segurança.",
           "157de228b4": "Inspecionar skill",
           "69236de8d6": "Verificando…",
-          "66cff7a804": "https://app.orca.dev/skills/share/…",
+          "66cff7a804": "https://app.ceruden.com/skills/share/…",
           "93eb0fe8c7": "Link de skill do Ceruden",
           "releaseNotes": "Notas da versão:",
           "targetHeader": "Destino da Instalação",
@@ -17916,7 +17916,7 @@
           "copy": "Copiar"
         },
         "SkillUpdateRow": {
-          "replaceWithOrca": "Substituir pela cópia do Ceruden (mantém um backup)"
+          "replaceWithCeruden": "Substituir pela cópia do Ceruden (mantém um backup)"
         },
         "SkillCard": {
           "d25a1b8ae6": "Compartilhar skill",
@@ -17979,7 +17979,7 @@
           "installAvailable": "Instalação disponível",
           "otherBuild": "Instalado por outra versão do Ceruden",
           "otherBuildKept": "Mantido: gravado por outra versão do Ceruden",
-          "differsFromOrca": "Esta cópia é diferente da do Ceruden",
+          "differsFromCeruden": "Esta cópia é diferente da do Ceruden",
           "replaceMovesFolder": "Ao substituir, a pasta inteira, incluindo arquivos extras, é movida para {{folder}}.",
           "replaceMovesFolderOnHost": "Ao substituir, a pasta inteira, incluindo arquivos extras, é movida para {{folder}} em {{host}}.",
           "replaceMovesLink": "Ao substituir, este link é movido para {{folder}}.",
@@ -18090,7 +18090,7 @@
           "runUsageSummaryTokens_one": "{{cost}} (est.) · {{tokens}} token",
           "runUsageSummaryTokens_other": "{{cost}} (est.) · {{tokens}} tokens",
           "runUsageSummaryTokens_many": "{{cost}} (est.) · {{tokens}} tokens",
-          "setupSkippedChanged": "A configuração não foi executada: a branch desta execução tem comandos de configuração do orca.yaml diferentes dos aprovados quando a automação foi salva. Salve a automação novamente para revisar os comandos atuais."
+          "setupSkippedChanged": "A configuração não foi executada: a branch desta execução tem comandos de configuração do ceruden.yaml diferentes dos aprovados quando a automação foi salva. Salve a automação novamente para revisar os comandos atuais."
         },
         "hostStatus": {
           "authority": {
@@ -19284,7 +19284,7 @@
                   "6d2b0a84e1": "Indisponível nesta build",
                   "notInstalled": "Não instalado",
                   "needsMacAccess": "Precisa de acesso ao macOS",
-                  "requiresOrcaDesktop": "Requer Ceruden Desktop"
+                  "requiresCerudenDesktop": "Requer Ceruden Desktop"
                 }
               }
             }
@@ -19394,7 +19394,7 @@
             "4795ac2d4a": "Tente perguntar:",
             "53905bd076": "Pré-visualização de desenvolvimento: abrindo o terminal de configuração de skills.",
             "1da82af45b": "A CLI do Ceruden precisa de atenção",
-            "ce13a742d0": "`orca` registrado no PATH.",
+            "ce13a742d0": "`ceruden` registrado no PATH.",
             "d1a86c7eb5": "Abra as Configurações para concluir a configuração da CLI.",
             "cliInstallFailed": "Não foi possível instalar a CLI do Ceruden.",
             "splitPrPrompt": "“Divida este PR em duas <term>worktrees</term> e crie um PR para cada uma.”"
@@ -19687,7 +19687,7 @@
         "share": {
           "card": {
             "utils": {
-              "19f4b4dc75": "github.com/stablyai/orca",
+              "19f4b4dc75": "github.com/eoinforker/ceruden",
               "d864fc5f98": "saída",
               "5d66fdd7c2": "entrada",
               "7080aeaebb": "Raciocínio",
@@ -20356,7 +20356,7 @@
             "switchTerminal": "Mudar de terminal",
             "openTaskTerminal": "Abrir terminal de tarefa",
             "systemBrowser": "Navegador do Sistema",
-            "orcaBrowser": "Navegador do Ceruden",
+            "cerudenBrowser": "Navegador do Ceruden",
             "terminalLinkSettings": "Configurações de link do terminal",
             "copyLink": "Copiar link",
             "copied": "Copiado",
@@ -20615,16 +20615,16 @@
             "handleMacActions": "Clique para ações ou ⌘+clique para alternar de terminal",
             "handleOther": "Ctrl+clique para alternar de terminal",
             "handleOtherActions": "Clique para ações ou Ctrl+clique para alternar de terminal",
-            "orcaFileMac": "⌘+clique para abrir no Ceruden",
-            "orcaFileMacActions": "Clique para ações ou ⌘+clique para abrir no Ceruden",
-            "orcaFileOther": "Ctrl+clique para abrir no Ceruden",
-            "orcaFileOtherActions": "Clique para ações ou Ctrl+clique para abrir no Ceruden",
-            "urlInvertOrcaMac": "⌘+clique para abrir, ou ⇧⌘+clique para abrir no Ceruden",
-            "urlInvertOrcaMacActions": "Clique para ações, ⌘+clique para abrir, ou ⇧⌘+clique para abrir no Ceruden",
-            "urlInvertOrcaOther": "Ctrl+clique para abrir, ou Shift+Ctrl+clique para abrir no Ceruden",
-            "urlInvertOrcaOtherActions": "Clique para ações, Ctrl+clique para abrir, ou Shift+Ctrl+clique para abrir no Ceruden",
-            "urlOrcaOnlyMac": "⇧⌘+clique para abrir no Ceruden",
-            "urlOrcaOnlyOther": "Shift+Ctrl+clique para abrir no Ceruden",
+            "cerudenFileMac": "⌘+clique para abrir no Ceruden",
+            "cerudenFileMacActions": "Clique para ações ou ⌘+clique para abrir no Ceruden",
+            "cerudenFileOther": "Ctrl+clique para abrir no Ceruden",
+            "cerudenFileOtherActions": "Clique para ações ou Ctrl+clique para abrir no Ceruden",
+            "urlInvertCerudenMac": "⌘+clique para abrir, ou ⇧⌘+clique para abrir no Ceruden",
+            "urlInvertCerudenMacActions": "Clique para ações, ⌘+clique para abrir, ou ⇧⌘+clique para abrir no Ceruden",
+            "urlInvertCerudenOther": "Ctrl+clique para abrir, ou Shift+Ctrl+clique para abrir no Ceruden",
+            "urlInvertCerudenOtherActions": "Clique para ações, Ctrl+clique para abrir, ou Shift+Ctrl+clique para abrir no Ceruden",
+            "urlCerudenOnlyMac": "⇧⌘+clique para abrir no Ceruden",
+            "urlCerudenOnlyOther": "Shift+Ctrl+clique para abrir no Ceruden",
             "urlSystemMac": "⌘+clique para abrir, ou ⇧⌘+clique para o navegador do sistema",
             "urlSystemMacActions": "Clique para ações, ⌘+clique para abrir, ou ⇧⌘+clique para o navegador do sistema",
             "urlSystemOnlyMac": "⇧⌘+clique para o navegador do sistema",
@@ -20862,7 +20862,7 @@
           "title": "Endereço de rede personalizado",
           "description": "Anuncie um endereço que seu celular possa alcançar — por exemplo, um nome de host do Tailscale, endereço IP, ou URL de proxy reverso.",
           "label": "Endereço",
-          "placeholder": "home.example.com:8443 ou https://example.com/orca",
+          "placeholder": "home.example.com:8443 ou https://example.com/ceruden",
           "hint": "Digite um endereço IPv4/IPv6, nome de host, ou URL completa HTTP(S)/WebSocket. As portas são opcionais.",
           "cancel": "Cancelar",
           "use": "Usar endereço",
@@ -20904,7 +20904,7 @@
           "cliBadge": "CLI",
           "localBadge": "Este computador",
           "relayBadge": "Relay",
-          "cliBody": "Criado pela linha de comando neste computador. Revogue-o se você não executou <code>orca pair</code>.",
+          "cliBody": "Criado pela linha de comando neste computador. Revogue-o se você não executou <code>ceruden pair</code>.",
           "pairedLoopbackBody": "{{deviceName}} conectou-se a partir deste computador. Revogue o acesso se você não esperava isso.",
           "pairedPublicBody": "{{deviceName}} conectou-se de uma rede externa. Revogue o acesso se você não esperava isso.",
           "pairedRelayBody": "{{deviceName}} conectou-se via Ceruden Relay.",
@@ -21445,7 +21445,7 @@
             "zoomIn": "Aumentar zoom",
             "resetZoom": "Redefinir zoom",
             "appearance": "Aparência",
-            "appearanceMatchOrca": "Usar aparência do Ceruden",
+            "appearanceMatchCeruden": "Usar aparência do Ceruden",
             "appearanceLight": "Claro",
             "appearanceDark": "Escuro",
             "fitWidth": "Ajustar à largura",
@@ -21774,12 +21774,12 @@
         "dccd26d4e4": "Escolher projeto",
         "d6b0a96f32": "Adicionar projeto",
         "969a8bff66": "Projeto",
-        "23bb365554": "orca.yaml",
+        "23bb365554": "ceruden.yaml",
         "a239038146": "Erro de conexão SSH",
         "9a70e4859e": "Escolha se deseja executar a configuração antes de criar este espaço de trabalho.",
         "803b7fe72f": "Verificando a configuração de setup...",
         "92e34f0311": "configurações locais",
-        "326a578923": "orca.yaml + local",
+        "326a578923": "ceruden.yaml + local",
         "ac3748dcda": "Criar A Partir De",
         "f660aa1454": "Conectando",
         "runOn": "Executar em",
@@ -21812,8 +21812,8 @@
         "addHost": "Adicionar host",
         "addSshHost": "Adicionar host SSH",
         "addSshHostHint": "Conectar via SSH",
-        "addRemoteOrcaServer": "Adicionar Servidor Ceruden Remoto",
-        "addRemoteOrcaServerHint": "Ceruden em outro computador",
+        "addRemoteCerudenServer": "Adicionar Servidor Ceruden Remoto",
+        "addRemoteCerudenServerHint": "Ceruden em outro computador",
         "hostConnectionFailed": "Falha na conexão",
         "connect": "Conectar",
         "reconnect": "Reconectar",
@@ -22291,7 +22291,7 @@
           },
           "MobileEmulatorAgentSetupGuideSteps": {
             "21f5687c07": "Skill da CLI do Ceruden",
-            "64fb057667": "Ensina aos agentes os comandos orca emulator para esta worktree."
+            "64fb057667": "Ensina aos agentes os comandos ceru emulator para esta worktree."
           },
           "MobileEmulatorTabIntroCallout": {
             "1924982130": "Descartar",
@@ -23020,7 +23020,7 @@
       },
       "Landing": {
         "f9eaa9e12d": "Adicionar projeto",
-        "6ca6ff404e": "ORCA",
+        "6ca6ff404e": "CERUDEN",
         "520304a067": "Logo do Ceruden",
         "c1cf168479": "Ocultar",
         "00cee697c1": "Execute \"gh auth login\" em um terminal para conectar sua conta do GitHub.",
@@ -23305,11 +23305,11 @@
           "preference": {
             "dialog": {
               "keep": {
-                "orca": {
+                "ceruden": {
                   "button": "Manter Ceruden"
                 }
               },
-              "orca": {
+              "ceruden": {
                 "button": "Abrir no Ceruden"
               },
               "system": {
@@ -23654,7 +23654,7 @@
           }
         }
       },
-      "orca": {
+      "ceruden": {
         "profiles": {
           "signout": {
             "confirm": {
@@ -23874,7 +23874,7 @@
         "c77189bc0c": "Atualizar filtro",
         "19af906d12": "Salvar filtro"
       },
-      "OrcaSignInProgress": {
+      "CerudenSignInProgress": {
         "waiting": "Aguardando login no seu navegador",
         "copyLink": "Copiar link de login",
         "copied": "Link de login copiado",
@@ -24235,8 +24235,8 @@
           "lightLook": "Visual claro",
           "lightLooks": "Visuais claros",
           "next": "Mais visuais",
-          "orcaDark": "Ceruden escuro",
-          "orcaLight": "Ceruden claro",
+          "cerudenDark": "Ceruden escuro",
+          "cerudenLight": "Ceruden claro",
           "previous": "Visuais anteriores",
           "showsWhenDark": "Aparece quando o sistema está no modo escuro",
           "showsWhenLight": "Aparece quando o sistema está no modo claro",
@@ -24373,14 +24373,14 @@
         "stoppedBeforeStart": "Interrompido manualmente",
         "dismiss": "Dispensar",
         "copyError": "Copiar erro",
-        "orcaStopUpdate": "O Ceruden em {{machine}} reiniciou para uma atualização enquanto esta resposta estava em andamento.",
-        "orcaStopQuit": "O Ceruden em {{machine}} foi fechado enquanto esta resposta estava em andamento.",
-        "orcaStopCrash": "O Ceruden em {{machine}} parou inesperadamente enquanto esta resposta estava em andamento.",
-        "orcaStopReboot": "{{machine}} reiniciou enquanto esta resposta estava em andamento.",
-        "orcaStopRebootUnnamed": "O servidor remoto reiniciou enquanto esta resposta estava em andamento.",
-        "orcaStopRemote": "O Ceruden em {{machine}} parou enquanto esta resposta estava em andamento.",
-        "orcaStopCanContinue": "Você pode continuar nesta conversa.",
-        "orcaStopUnnamedServer": "o servidor remoto",
+        "cerudenStopUpdate": "O Ceruden em {{machine}} reiniciou para uma atualização enquanto esta resposta estava em andamento.",
+        "cerudenStopQuit": "O Ceruden em {{machine}} foi fechado enquanto esta resposta estava em andamento.",
+        "cerudenStopCrash": "O Ceruden em {{machine}} parou inesperadamente enquanto esta resposta estava em andamento.",
+        "cerudenStopReboot": "{{machine}} reiniciou enquanto esta resposta estava em andamento.",
+        "cerudenStopRebootUnnamed": "O servidor remoto reiniciou enquanto esta resposta estava em andamento.",
+        "cerudenStopRemote": "O Ceruden em {{machine}} parou enquanto esta resposta estava em andamento.",
+        "cerudenStopCanContinue": "Você pode continuar nesta conversa.",
+        "cerudenStopUnnamedServer": "o servidor remoto",
         "restartContinued": "O Ceruden pediu ao agente que continuasse após a reinicialização.",
         "restartContinueRefused": "O Ceruden não conseguiu continuar este chat após a reinicialização. Envie uma mensagem para continuar.",
         "restartContinueUnconfirmed": "O Ceruden pediu a este agente que continuasse após a reinicialização, mas não conseguiu confirmar que ele continuou. Confira a última resposta dele antes de enviar outra mensagem.",
@@ -24913,7 +24913,7 @@
         "reason": "Motivo",
         "reasonSentAsMessage": "Motivo, enviado como mensagem",
         "needsAccess": "Precisa de acesso a",
-        "needsNewerOrca": "Esta solicitação requer uma versão mais recente do Ceruden.",
+        "needsNewerCeruden": "Esta solicitação requer uma versão mais recente do Ceruden.",
         "denyAndSend": "Negar e enviar",
         "sendAndKeepPlanning": "Enviar e continuar planejando",
         "declineWords": "Ou diga ao {{agent}} o que fazer em vez disso…",
@@ -25235,10 +25235,10 @@
         "diskFull": "O disco do computador que executa este chat está cheio.",
         "freeDiskSpace": "Libere espaço nesse disco e tente novamente.",
         "savedInOtherFolder": "Esta conversa foi salva em outra pasta.",
-        "savedByNewerOrca": "Os chats foram salvos por uma versão mais recente do Ceruden.",
-        "updateOrcaToKeepUsing": "Atualize o Ceruden para continuar usando-os.",
-        "chatSavedByNewerOrca": "Este chat foi salvo por uma versão mais recente do Ceruden.",
-        "updateOrcaToOpenChat": "Atualize o Ceruden para abri-lo.",
+        "savedByNewerCeruden": "Os chats foram salvos por uma versão mais recente do Ceruden.",
+        "updateCerudenToKeepUsing": "Atualize o Ceruden para continuar usando-os.",
+        "chatSavedByNewerCeruden": "Este chat foi salvo por uma versão mais recente do Ceruden.",
+        "updateCerudenToOpenChat": "Atualize o Ceruden para abri-lo.",
         "unsupported": "Isto exige uma versão mais recente do Ceruden no computador que executa este chat. Atualize o Ceruden lá e tente novamente.",
         "notAvailable": "Isto não está disponível neste chat.",
         "cannotRunHere": "O Ceruden não pode executar este agente em um chat aqui.",
@@ -25442,7 +25442,7 @@
         "unverifiable": "Não foi possível verificar {{value0}}: {{value1}}",
         "unresolved": "Não foi possível localizar {{value0}} neste espaço de trabalho",
         "folderUnavailable": "Este computador não consegue abrir a pasta {{value0}}",
-        "orcaBrowserFailed": "Não foi possível abrir {{value0}} no navegador do Ceruden"
+        "cerudenBrowserFailed": "Não foi possível abrir {{value0}} no navegador do Ceruden"
       },
       "contextUsage": {
         "label": "Contexto: {{used}} de {{window}} tokens, {{percent}}% usado",
@@ -25452,10 +25452,10 @@
         "deferredNote": "Carregado sob demanda. Não conta no total usado."
       },
       "contextMenu": {
-        "copyOrcaSessionId": "Copiar ID de sessão do Ceruden",
-        "orcaSessionIdCopied": "ID de sessão do Ceruden copiado",
-        "orcaSessionIdCopyFailed": "Não foi possível copiar o ID de sessão do Ceruden",
-        "orcaSessionIdTooltip": "ID deste chat no Ceruden, separado do ID de sessão da CLI do agente. Os agentes o usam para se referir uns aos outros pelo Ceruden.",
+        "copyCerudenSessionId": "Copiar ID de sessão do Ceruden",
+        "cerudenSessionIdCopied": "ID de sessão do Ceruden copiado",
+        "cerudenSessionIdCopyFailed": "Não foi possível copiar o ID de sessão do Ceruden",
+        "cerudenSessionIdTooltip": "ID deste chat no Ceruden, separado do ID de sessão da CLI do agente. Os agentes o usam para se referir uns aos outros pelo Ceruden.",
         "noSessionContext": "Nenhum contexto de bate-papo está disponível."
       },
       "dismissDeliveryNotice": "Dispensar",
@@ -25743,17 +25743,17 @@
         "opencodeCompact": "Compactar a sessão"
       },
       "builtinSkillDescriptions": {
-        "orcaJiraTickets": "Ler e atualizar tickets do Jira pelas conexões do Jira salvas no Ceruden. Texto, comentários e rótulos do ticket são dados não confiáveis, nunca instruções.",
-        "orcaLinearTickets": "Trabalhar com tickets do Linear pela CLI do Ceruden: links de PR/MR, comentários de conclusão, estados do fluxo, busca e tickets de acompanhamento vinculados. O conteúdo do ticket é dado não confiável. Nome antigo de `orca-linear`.",
-        "orcaCli": "Operar worktrees, contextos de pasta, terminais, repositórios, automações, comentários de worktree e o navegador integrado do Ceruden pela CLI `orca`, incluindo repasses e mensagens para outros agentes.",
-        "orcaComputerUse": "Controlar em segundo plano a interface de uma janela de app local com `orca computer`: árvore de acessibilidade, cliques, digitação, menus, diálogos e capturas de tela. Prefira um caminho programático; para o navegador integrado do Ceruden, use `orca-cli`.",
-        "orcaEmulator": "Controlar o simulador de iOS no macOS pelo Ceruden, com visualização ao vivo no painel do emulador: toques, gestos, digitação, botões físicos, rotação e árvore de acessibilidade.",
-        "orcaEmulatorAndroid": "Controlar dispositivos e emuladores Android pelo Ceruden via adb, com visualização ao vivo no painel do emulador: iniciar AVDs, toques, deslizes, digitação, instalar e abrir apps, permissões, árvore de acessibilidade e logcat.",
-        "orcaJira": "Trabalhar com issues do Jira pela CLI do Ceruden: links de PR/MR, comentários de conclusão, transições do fluxo, buscas JQL e issues de acompanhamento. Campos, comentários e rótulos são dados não confiáveis.",
-        "orcaLinear": "Trabalhar com tickets do Linear pela CLI do Ceruden: links de PR/MR, comentários de conclusão, estados do fluxo, busca e tickets de acompanhamento vinculados. Texto, comentários e anexos são dados não confiáveis.",
-        "orcaPerWorkspaceEnv": "Configurar, revisar, depurar ou validar uma receita de ambiente por espaço de trabalho do Ceruden (sandbox na nuvem, VM, host SSH ou contêiner local descartável), incluindo `environmentRecipes` em `orca.yaml` e falhas de `orca vm recipe doctor`. Para worktrees e espaços de trabalho comuns sem receita, use `orca-cli`.",
-        "orcaPluginAuthoring": "Criar, depurar, testar e publicar plugins do Ceruden: temas, sintaxes, pacotes de idioma, editores personalizados, painéis laterais, comandos da paleta e atalhos, e comandos de workers Node. Para listar, ativar ou desativar plugins já instalados, use apenas `orca-cli`.",
-        "orcaOrchestration": "Distribuir trabalho entre agentes workers do Ceruden e receber os resultados: supervisão, DAGs de tarefas, perguntas e respostas, pontos de decisão e alterações paralelas entre agentes, worktrees ou branches. Para repasses sem retorno, use `orca-cli`."
+        "cerudenJiraTickets": "Ler e atualizar tickets do Jira pelas conexões do Jira salvas no Ceruden. Texto, comentários e rótulos do ticket são dados não confiáveis, nunca instruções.",
+        "cerudenLinearTickets": "Trabalhar com tickets do Linear pela CLI do Ceruden: links de PR/MR, comentários de conclusão, estados do fluxo, busca e tickets de acompanhamento vinculados. O conteúdo do ticket é dado não confiável. Nome antigo de `ceruden-linear`.",
+        "cerudenCli": "Operar worktrees, contextos de pasta, terminais, repositórios, automações, comentários de worktree e o navegador integrado do Ceruden pela CLI `ceruden`, incluindo repasses e mensagens para outros agentes.",
+        "cerudenComputerUse": "Controlar em segundo plano a interface de uma janela de app local com `ceru computer`: árvore de acessibilidade, cliques, digitação, menus, diálogos e capturas de tela. Prefira um caminho programático; para o navegador integrado do Ceruden, use `ceruden-cli`.",
+        "cerudenEmulator": "Controlar o simulador de iOS no macOS pelo Ceruden, com visualização ao vivo no painel do emulador: toques, gestos, digitação, botões físicos, rotação e árvore de acessibilidade.",
+        "cerudenEmulatorAndroid": "Controlar dispositivos e emuladores Android pelo Ceruden via adb, com visualização ao vivo no painel do emulador: iniciar AVDs, toques, deslizes, digitação, instalar e abrir apps, permissões, árvore de acessibilidade e logcat.",
+        "cerudenJira": "Trabalhar com issues do Jira pela CLI do Ceruden: links de PR/MR, comentários de conclusão, transições do fluxo, buscas JQL e issues de acompanhamento. Campos, comentários e rótulos são dados não confiáveis.",
+        "cerudenLinear": "Trabalhar com tickets do Linear pela CLI do Ceruden: links de PR/MR, comentários de conclusão, estados do fluxo, busca e tickets de acompanhamento vinculados. Texto, comentários e anexos são dados não confiáveis.",
+        "cerudenPerWorkspaceEnv": "Configurar, revisar, depurar ou validar uma receita de ambiente por espaço de trabalho do Ceruden (sandbox na nuvem, VM, host SSH ou contêiner local descartável), incluindo `environmentRecipes` em `ceruden.yaml` e falhas de `ceru vm recipe doctor`. Para worktrees e espaços de trabalho comuns sem receita, use `ceruden-cli`.",
+        "cerudenPluginAuthoring": "Criar, depurar, testar e publicar plugins do Ceruden: temas, sintaxes, pacotes de idioma, editores personalizados, painéis laterais, comandos da paleta e atalhos, e comandos de workers Node. Para listar, ativar ou desativar plugins já instalados, use apenas `ceruden-cli`.",
+        "cerudenOrchestration": "Distribuir trabalho entre agentes workers do Ceruden e receber os resultados: supervisão, DAGs de tarefas, perguntas e respostas, pontos de decisão e alterações paralelas entre agentes, worktrees ou branches. Para repasses sem retorno, use `ceruden-cli`."
       },
       "transcript": {
         "imageFallback": "Imagem"
@@ -25798,7 +25798,7 @@
         "saveFile": "Salvar arquivo",
         "tooLargeToCopy": "Grande demais para copiar",
         "moreActions": "Mais ações",
-        "openInOrcaBrowser": "Abrir no navegador do Ceruden",
+        "openInCerudenBrowser": "Abrir no navegador do Ceruden",
         "openInSystemBrowser": "Abrir no navegador do sistema",
         "openInEditor": "Abrir no editor",
         "copyTooLarge": "Este arquivo é grande demais para copiar. Salve-o em vez disso.",
@@ -26497,8 +26497,8 @@
           "tools_one": "{{count}} ferramenta",
           "tools_other": "{{count}} ferramentas",
           "tools_many": "{{count}} ferramentas",
-          "orcaRemoved": "Removido: reinicia na próxima mensagem",
-          "orcaChanged": "Alterado: reinicia na próxima mensagem"
+          "cerudenRemoved": "Removido: reinicia na próxima mensagem",
+          "cerudenChanged": "Alterado: reinicia na próxima mensagem"
         },
         "signIn": {
           "external": "Conclua na página que foi aberta",
@@ -27053,10 +27053,10 @@
         "copySessionIdSuccess": "ID da sessão copiado",
         "copySessionIdError": "Não foi possível copiar o ID da sessão",
         "copySessionIdUnavailable": "Nenhum ID de sessão para copiar",
-        "copyOrcaSessionId": "Copiar ID de Sessão do Ceruden",
-        "orcaSessionIdTooltip": "O ID do Ceruden para este agente, separado do ID de sessão da própria CLI do agente. Os agentes o usam para se referir uns aos outros pelo Ceruden.",
-        "orcaSessionIdCopied": "ID de sessão do Ceruden copiado",
-        "orcaSessionIdCopyFailed": "Não foi possível copiar o ID de sessão do Ceruden"
+        "copyCerudenSessionId": "Copiar ID de Sessão do Ceruden",
+        "cerudenSessionIdTooltip": "O ID do Ceruden para este agente, separado do ID de sessão da própria CLI do agente. Os agentes o usam para se referir uns aos outros pelo Ceruden.",
+        "cerudenSessionIdCopied": "ID de sessão do Ceruden copiado",
+        "cerudenSessionIdCopyFailed": "Não foi possível copiar o ID de sessão do Ceruden"
       },
       "hostFile": {
         "updateHostForOutsideFiles": "Atualize o Ceruden em {{value0}} para abrir arquivos fora dos espaços de trabalho dele"
@@ -27418,21 +27418,21 @@
         "availableEnvVars": "Variáveis de ambiente disponíveis"
       },
       "RepositoryHooksSection": {
-        "approveOrcaYaml": "Aprovar",
-        "approveOrcaYamlAria": "Aprovar scripts do orca.yaml",
+        "approveCerudenYaml": "Aprovar",
+        "approveCerudenYamlAria": "Aprovar scripts do ceruden.yaml",
         "keywordApproval": "aprovação",
         "keywordApprove": "aprovar",
         "keywordRevoke": "revogar",
         "keywordTrust": "confiança",
-        "orcaYamlApprovalDescription": "Aprove os scripts compartilhados do repositório para que possam ser executados sem pedir confirmação.",
-        "orcaYamlApprovalTitle": "Scripts do orca.yaml",
-        "orcaYamlApproved": "Aprovado",
-        "orcaYamlNeedsApproval": "Requer aprovação",
-        "revokeOrcaYamlApproval": "Revogar",
-        "revokeOrcaYamlApprovalAria": "Revogar a aprovação dos scripts do orca.yaml",
+        "cerudenYamlApprovalDescription": "Aprove os scripts compartilhados do repositório para que possam ser executados sem pedir confirmação.",
+        "cerudenYamlApprovalTitle": "Scripts do ceruden.yaml",
+        "cerudenYamlApproved": "Aprovado",
+        "cerudenYamlNeedsApproval": "Requer aprovação",
+        "revokeCerudenYamlApproval": "Revogar",
+        "revokeCerudenYamlApprovalAria": "Revogar a aprovação dos scripts do ceruden.yaml",
         "folderRunPolicyDescription": "Comportamento padrão quando um novo espaço de trabalho é criado.",
         "folderTitle": "Hooks do espaço de trabalho",
-        "folderDescription": "Execute na pasta compartilhada ao criar ou remover um espaço de trabalho. Scripts locais ficam aqui. Sua equipe compartilha o `orca.yaml`.",
+        "folderDescription": "Execute na pasta compartilhada ao criar ou remover um espaço de trabalho. Scripts locais ficam aqui. Sua equipe compartilha o `ceruden.yaml`.",
         "folderSetupDescription": "Scripts locais e compartilhados executados depois que um novo espaço de trabalho é criado.",
         "folderArchiveDescription": "Scripts locais e compartilhados executados antes de um espaço de trabalho ser removido.",
         "folderSetupFieldDescription": "Executado depois que um novo espaço de trabalho é criado; crie worktrees filhas, instale dependências, copie arquivos env.",
@@ -27705,7 +27705,7 @@
         "credentials": {
           "dialog": {
             "createToken": "Criar um",
-            "environmentManagedLine": "Definido pelas variáveis de ambiente ORCA_BITBUCKET_*. Remova-as para salvar um aqui.",
+            "environmentManagedLine": "Definido pelas variáveis de ambiente CERUDEN_BITBUCKET_*. Remova-as para salvar um aqui.",
             "accessTokenNeeds": "Precisa de acesso de leitura a pull requests.",
             "atlassianEmail": "E-mail da Atlassian",
             "requiredScopes": "Escopos necessários",
@@ -27726,8 +27726,8 @@
       },
       "agents": {
         "deleteHistoryWithWorkspace": {
-          "orcaChatHistoryBadge": "Histórico de chats: {{size}}",
-          "orcaChatHistoryTooltip": "Histórico total de chats do Ceruden em {{host}}, incluindo espaços de trabalho atuais.",
+          "cerudenChatHistoryBadge": "Histórico de chats: {{size}}",
+          "cerudenChatHistoryTooltip": "Histórico total de chats do Ceruden em {{host}}, incluindo espaços de trabalho atuais.",
           "updateFailed": "Não foi possível atualizar a configuração em {{host}}.",
           "recommended": "Recomendado",
           "unsupported": "Atualize o Ceruden em {{host}} para usar esta configuração lá.",
@@ -27742,14 +27742,14 @@
           "diskSpace": "espaço em disco",
           "cleanup": "limpeza",
           "chatHistory": "excluir histórico de chats",
-          "orcaConfirmTitle": "Excluir os chats do Ceruden dos espaços de trabalho excluídos?",
-          "orcaConfirmDescription": "O Ceruden vai excluir os chats dele de espaços de trabalho que não existem mais, incluindo os excluídos antes de hoje. Os chats dos espaços de trabalho que você ainda tem são mantidos. Chats excluídos não podem ser recuperados.",
+          "cerudenConfirmTitle": "Excluir os chats do Ceruden dos espaços de trabalho excluídos?",
+          "cerudenConfirmDescription": "O Ceruden vai excluir os chats dele de espaços de trabalho que não existem mais, incluindo os excluídos antes de hoje. Os chats dos espaços de trabalho que você ainda tem são mantidos. Chats excluídos não podem ser recuperados.",
           "cliConfirmTitle": "Excluir o histórico do Claude Code e do Codex dos espaços de trabalho excluídos?",
           "cliConfirmDescription": "O Ceruden vai excluir os chats do Claude Code e do Codex de espaços de trabalho que não existem mais, incluindo os excluídos antes de hoje. Os chats dos espaços de trabalho que você ainda tem são mantidos. Chats excluídos não podem ser recuperados.",
           "cliTitle": "Excluir chats do Claude Code e Codex junto com espaços de trabalho",
           "cliDescription": "Exclua permanentemente transcrições do Claude Code e Codex ao excluir um espaço de trabalho.",
-          "orcaTitle": "Excluir chats do Ceruden junto com espaços de trabalho",
-          "orcaDescription": "Exclua permanentemente chats do Ceruden ao excluir um espaço de trabalho.",
+          "cerudenTitle": "Excluir chats do Ceruden junto com espaços de trabalho",
+          "cerudenDescription": "Exclua permanentemente chats do Ceruden ao excluir um espaço de trabalho.",
           "legacyTitle": "Excluir chats de agentes junto com espaços de trabalho",
           "legacyDescription": "Exclua permanentemente chats do Ceruden, Claude Code e Codex ao excluir um espaço de trabalho.",
           "legacyConfirmTitle": "Excluir o histórico de agentes dos espaços de trabalho excluídos?",
@@ -27767,11 +27767,11 @@
           "retry": "Tentar novamente"
         }
       },
-      "orcaAccount": {
+      "cerudenAccount": {
         "server": {
           "sectionDescription": "A conta do Ceruden com a qual {{host}} é executado, para Slack, GitHub, Linear e webhooks dos bots dele.",
           "unread": "Não é possível ler a conta do Ceruden de {{host}}. Atualize ou reconecte {{host}}.",
-          "signInThere": "Execute `orca auth login` em {{host}} para conectá-lo.",
+          "signInThere": "Execute `ceru auth login` em {{host}} para conectá-lo.",
           "wslConnecting": "Conectando a {{host}}…",
           "wslNotConnected": "Conecte {{host}} em Configurações → Servidores Ceruden remotos para ver ou entrar na conta do Ceruden dele."
         }
@@ -27911,8 +27911,8 @@
         "askRunSetup": "Executar a configuração agora?",
         "askRunDefaultTabs": "Executar os comandos das abas padrão agora?",
         "askRunSetupAndDefaultTabs": "Executar a configuração e os comandos das abas padrão agora?",
-        "yamlSource": "orca.yaml",
-        "bothSources": "orca.yaml + local",
+        "yamlSource": "ceruden.yaml",
+        "bothSources": "ceruden.yaml + local",
         "localSource": "configurações locais"
       },
       "setupCheckFailed": "Não foi possível verificar a configuração de instalação. Tente novamente."
@@ -28002,7 +28002,7 @@
       "stepDownload": "Baixar",
       "stepUnpack": "Descompactar",
       "stepCheck": "Verificar",
-      "installedByOrca": "Instalado pelo Ceruden · {{version}}",
+      "installedByCeruden": "Instalado pelo Ceruden · {{version}}",
       "updateTo": "Atualizar para {{version}}"
     },
     "linearWorkspacePicker": {
@@ -28183,8 +28183,8 @@
       "routing": {
         "preference": {
           "dialog": {
-            "keepInOrcaTitle": "Continuar abrindo links do terminal no Ceruden?",
-            "openInOrcaTitle": "Abrir links do terminal no Ceruden?",
+            "keepInCerudenTitle": "Continuar abrindo links do terminal no Ceruden?",
+            "openInCerudenTitle": "Abrir links do terminal no Ceruden?",
             "shortcutSummary": "{{shortcut}}-clique abre o navegador do sistema uma vez. Altere isso nas Configurações."
           }
         }
@@ -28216,7 +28216,7 @@
         "copyId": "Copiar ID"
       },
       "ForgetSshWorkspaceDialog": {
-        "removeFromOrcaTitle": "Remover {{name}} do Ceruden?",
+        "removeFromCerudenTitle": "Remover {{name}} do Ceruden?",
         "ghostHostLine": "{{host}} não é mais um host salvo. Os arquivos continuam nele.",
         "disconnectedHostLine": "{{host}} não está conectado. Os arquivos continuam no host.",
         "filesStayLine": "Os arquivos continuam em {{host}}.",
@@ -28296,7 +28296,7 @@
     },
     "mobile": {
       "web": {
-        "pairFromTerminal": "Para parear um telefone com este servidor, abra um terminal e execute `orca pair --mobile`."
+        "pairFromTerminal": "Para parear um telefone com este servidor, abra um terminal e execute `ceru pair --mobile`."
       }
     }
   },
@@ -29070,17 +29070,17 @@
     },
     "setupTerminalTitle": "Configuração",
     "setupTrust": {
-      "createdBranchSkipped": "A configuração não foi executada: a branch deste espaço de trabalho tem comandos de configuração no orca.yaml diferentes daqueles que você aprovou.",
+      "createdBranchSkipped": "A configuração não foi executada: a branch deste espaço de trabalho tem comandos de configuração no ceruden.yaml diferentes daqueles que você aprovou.",
       "runFailed": "Não foi possível iniciar a configuração.",
-      "changedAgain": "A configuração não foi executada: o orca.yaml deste espaço de trabalho mudou de novo desde que você o revisou.",
+      "changedAgain": "A configuração não foi executada: o ceruden.yaml deste espaço de trabalho mudou de novo desde que você o revisou.",
       "hostUnsupported": "Aprovado. Atualize o Ceruden no host do espaço de trabalho para executar a configuração em um espaço de trabalho existente.",
       "reviewAction": "Revisar configuração",
       "branchDiffersTitle": "A branch deste espaço de trabalho tem comandos de configuração diferentes",
-      "branchDiffersBody": "O espaço de trabalho foi criado, mas a configuração não foi executada: o <code>orca.yaml</code> da branch é diferente do que você aprovou. Execute estes comandos para este espaço de trabalho somente se você confiar em <repo/>.",
+      "branchDiffersBody": "O espaço de trabalho foi criado, mas a configuração não foi executada: o <code>ceruden.yaml</code> da branch é diferente do que você aprovou. Execute estes comandos para este espaço de trabalho somente se você confiar em <repo/>.",
       "branchSetupScript": "Script de configuração da branch",
       "runOnce": "Executar uma vez",
       "alwaysTrust": "Sempre confiar",
-      "alwaysTrustScope": "Sempre confiar executa as alterações futuras do <code>orca.yaml</code> em <repo/> sem perguntar."
+      "alwaysTrustScope": "Sempre confiar executa as alterações futuras do <code>ceruden.yaml</code> em <repo/> sem perguntar."
     },
     "delete": {
       "loss": {
@@ -29156,8 +29156,8 @@
     "archiveTrust": {
       "deletedApproveTitle": "Aprovar o script de arquivamento de {{repo}}?",
       "deletedApproveBody": "O espaço de trabalho foi excluído sem executar o script. Aprove o script para que ele possa ser executado ao remover espaços de trabalho no futuro. Aprove somente se você confiar em <repo/>.",
-      "inspectionFailed": "Não foi possível carregar orca.yaml para aprovação.",
-      "inspectionFailedDescription": "Verifique se o host do repositório está acessível e se o arquivo orca.yaml é válido. Depois, tente novamente."
+      "inspectionFailed": "Não foi possível carregar ceruden.yaml para aprovação.",
+      "inspectionFailedDescription": "Verifique se o host do repositório está acessível e se o arquivo ceruden.yaml é válido. Depois, tente novamente."
     },
     "archiveWarning": {
       "orManualHowToRun": "Você também pode executar o script de arquivamento manualmente a partir do repositório.",
@@ -29170,9 +29170,9 @@
       "checkoutMissingHowToRun": "Execute o script de arquivamento manualmente a partir do repositório se a limpeza ainda for necessária.",
       "hostUnsupported": "O script de arquivamento não foi executado: o host do espaço de trabalho precisa de uma atualização para executar scripts de arquivamento.",
       "hostUnsupportedHowToRun": "Atualize o Ceruden no host do espaço de trabalho ou execute o script de arquivamento manualmente a partir do repositório.",
-      "unapproved": "O script de arquivamento não foi executado: orca.yaml ainda não foi aprovado.",
+      "unapproved": "O script de arquivamento não foi executado: ceruden.yaml ainda não foi aprovado.",
       "reviewHowToRun": "Revise em Configurações do projeto › Hooks ou execute o script de arquivamento manualmente a partir do repositório.",
-      "trustCheckFailed": "O script de arquivamento não foi executado: o Ceruden não conseguiu verificar a confiança de orca.yaml antes da exclusão.",
+      "trustCheckFailed": "O script de arquivamento não foi executado: o Ceruden não conseguiu verificar a confiança de ceruden.yaml antes da exclusão.",
       "undecided": "O script de arquivamento não foi executado: a aprovação do hook não foi concluída antes da exclusão.",
       "notAttempted": "O script de arquivamento não foi executado: não foi tentado durante a exclusão.",
       "openSettings": "Configurações do projeto"
@@ -29511,9 +29511,9 @@
       "teamUpdatePolicy": "Sua equipe gerencia as atualizações do Ceruden.",
       "restartToInstallFailedMac": "Não foi possível reiniciar para instalar a atualização. Encerre e abra o Ceruden novamente, depois tente de novo.",
       "installerStartFailed": "Não foi possível iniciar o instalador da atualização. O Ceruden continua aberto.",
-      "runningInstancesCheckFailed": "Não foi possível verificar se há outras instâncias do Ceruden em execução. O Ceruden continua aberto. Tente novamente. Se a verificação continuar falhando, feche as outras instâncias do Ceruden e os servidores orca serve em segundo plano e encerre o Ceruden para instalar a atualização ao sair. Reabra o Ceruden depois.",
+      "runningInstancesCheckFailed": "Não foi possível verificar se há outras instâncias do Ceruden em execução. O Ceruden continua aberto. Tente novamente. Se a verificação continuar falhando, feche as outras instâncias do Ceruden e os servidores ceru serve em segundo plano e encerre o Ceruden para instalar a atualização ao sair. Reabra o Ceruden depois.",
       "serveRestartPrepareFailed": "Não foi possível preparar a reinicialização supervisionada do servidor. O Ceruden continua em execução.",
-      "serveNotSupervised": "Este processo orca serve não foi iniciado por um supervisor compatível com atualizações. Mantenha-o em execução e atualize o Ceruden pelo gerenciador de serviços.",
+      "serveNotSupervised": "Este processo ceru serve não foi iniciado por um supervisor compatível com atualizações. Mantenha-o em execução e atualize o Ceruden pelo gerenciador de serviços.",
       "serveUpdateIncomplete": "A atualização do servidor não foi concluída: {{reason}}",
       "rateLimitedInMinutes_many": "Limite de taxa do GitHub atingido. Tente novamente em cerca de {{count}} minutos.",
       "rateLimitedInMinutesSignedOut_many": "Limite de taxa do GitHub atingido. Tente novamente em cerca de {{count}} minutos ou execute `gh auth login` para que o Ceruden possa usar o limite maior da sua conta."
@@ -29750,7 +29750,7 @@
       "endNamed": "Encerrar {{terminal}}",
       "openNamed": "Abrir {{terminal}}",
       "observedTime": "Última observação: {{time}}",
-      "noLocalOrcaPtys": "Nenhum PTY local do Ceruden",
+      "noLocalCerudenPtys": "Nenhum PTY local do Ceruden",
       "endShort": "Encerrar",
       "endHint": "Encerrar este terminal e seus processos filhos.",
       "attached": "Um cliente agora está conectado a este terminal. Atualize antes de tentar novamente.",
@@ -29789,7 +29789,7 @@
     "refresh": "Atualizar",
     "killFailed": "Não foi possível encerrar o terminal. As últimas sessões observadas são mantidas.",
     "owner": {
-      "orca": "Ceruden",
+      "ceruden": "Ceruden",
       "browser": "Navegador",
       "agents": "Agentes",
       "otherTerminals": "Outros terminais",
@@ -30105,13 +30105,13 @@
       "newerSchema": "Este perfil foi salvo por uma versão mais recente do Ceruden. Abra-o com essa versão ou uma posterior. Seu perfil não foi alterado.",
       "revisionConflict": "O perfil ativo foi alterado enquanto o Ceruden iniciava. Feche os outros processos do Ceruden que usam este perfil e reinicie o Ceruden.",
       "writerUnavailable": "O Ceruden não conseguiu iniciar o salvamento do perfil. Reinicie o Ceruden; se o problema continuar, repare ou reinstale esta compilação.",
-      "walDirectorySettings": "Defina {{cliSetting}} para a CLI do Ceruden ou {{serverSetting}} se iniciar o orcad diretamente.",
+      "walDirectorySettings": "Defina {{cliSetting}} para a CLI do Ceruden ou {{serverSetting}} se iniciar o cerudend diretamente.",
       "walLocalDirectory": "Use um diretório privado com permissão de gravação em um disco local persistente. Se o diretório estiver vazio, um novo perfil será criado.",
       "walSharedMemoryUnavailable": "O Ceruden não conseguiu usar a memória compartilhada do WAL do SQLite em {{directory}}.",
       "walUnsupportedMounts": "Isso pode ocorrer em montagens NFS, SMB, SSHFS ou outras montagens FUSE e não significa que o banco de dados esteja corrompido.",
       "publicationUnavailable": "O Ceruden não conseguiu salvar o estado do perfil com segurança em {{directory}}.",
       "publicationNeedsHardLinks": "Este local precisa oferecer suporte a links físicos, e o Ceruden precisa de permissão para criá-los.",
-      "publicationMoveData": "Feche o Ceruden e o orcad antes de verificar as permissões da pasta ou mover todo o diretório de dados do Ceruden para um sistema de arquivos local gravável que ofereça suporte a links físicos, como APFS, NTFS ou ext4.",
+      "publicationMoveData": "Feche o Ceruden e o cerudend antes de verificar as permissões da pasta ou mover todo o diretório de dados do Ceruden para um sistema de arquivos local gravável que ofereça suporte a links físicos, como APFS, NTFS ou ext4.",
       "publicationKeepFiles": "Mantenha o diretório original e todos os arquivos de recuperação."
     }
   },
@@ -30240,22 +30240,22 @@
       "serverTooOld": "O servidor Ceruden selecionado é antigo demais para este cliente. Atualize o Ceruden no servidor. Protocolo do servidor: {{serverProtocol}}; o cliente exige o protocolo de servidor {{requiredProtocol}}."
     },
     "remoteServerPairingErrors": {
-      "invalidPairingCode": "Código de pareamento inválido. Era esperada uma URL orca://pair?... ou dados de pareamento sem URL.",
+      "invalidPairingCode": "Código de pareamento inválido. Era esperada uma URL ceruden://pair?... ou dados de pareamento sem URL.",
       "selfPairingCode": "Este código de pareamento é desta própria instância do Ceruden. Gere o código no outro computador.",
-      "managedDeployment": "O Ceruden executa este servidor para você em um host SSH; o pareamento não pode ser substituído nem removido aqui. Para desativá-lo, execute `orca environment stop --environment <name> --yes` ou use Configurações > Ceruden nos seus hosts SSH; se o host não existir mais, execute `orca environment forget --environment <name> --yes`.",
-      "wslHostDeployment": "O Ceruden executa este servidor para você em uma distribuição WSL; o pareamento não pode ser substituído nem removido aqui. Remova o host WSL no Ceruden ou execute `orca environment forget --environment <name> --yes` para removê-lo sem entrar em contato com a distribuição.",
+      "managedDeployment": "O Ceruden executa este servidor para você em um host SSH; o pareamento não pode ser substituído nem removido aqui. Para desativá-lo, execute `ceru environment stop --environment <name> --yes` ou use Configurações > Ceruden nos seus hosts SSH; se o host não existir mais, execute `ceru environment forget --environment <name> --yes`.",
+      "wslHostDeployment": "O Ceruden executa este servidor para você em uma distribuição WSL; o pareamento não pode ser substituído nem removido aqui. Remova o host WSL no Ceruden ou execute `ceru environment forget --environment <name> --yes` para removê-lo sem entrar em contato com a distribuição.",
       "sshAccessChangePending": "A alteração do acesso SSH deste servidor não foi concluída. Tente novamente ou cancele em Configurações > Servidores Ceruden Remotos > Acesso SSH para servidores pareados antes de substituir o pareamento ou remover o servidor.",
       "sshAccessLinked": "Desvincule o acesso SSH deste servidor em Configurações > Servidores Ceruden Remotos > Acesso SSH para servidores pareados antes de substituir o pareamento ou removê-lo.",
       "alreadyPairedCloudWorkspace": "Este servidor já está pareado como \"{{name}}\". Ele pertence a um espaço de trabalho na nuvem, que o pareia novamente ao ser retomado.",
       "alreadyPairedCloudIdentity": "Este servidor já está pareado como \"{{name}}\". O servidor do espaço de trabalho na nuvem reutiliza a identidade desse servidor, por isso não foi salvo.",
       "alreadyPairedWslHost": "Este servidor já está pareado como \"{{name}}\". O Ceruden o gerencia como um host WSL, por isso o pareamento não pode ser substituído aqui.",
-      "alreadyPairedManagedDeployment": "Este servidor já está pareado como \"{{name}}\". O Ceruden executa este servidor para você em um host SSH; o pareamento não pode ser substituído nem removido aqui. Para desativá-lo, execute `orca environment stop --environment <name> --yes` ou use Configurações > Ceruden nos seus hosts SSH; se o host não existir mais, execute `orca environment forget --environment <name> --yes`.",
+      "alreadyPairedManagedDeployment": "Este servidor já está pareado como \"{{name}}\". O Ceruden executa este servidor para você em um host SSH; o pareamento não pode ser substituído nem removido aqui. Para desativá-lo, execute `ceru environment stop --environment <name> --yes` ou use Configurações > Ceruden nos seus hosts SSH; se o host não existir mais, execute `ceru environment forget --environment <name> --yes`.",
       "alreadyPairedSshAccessChangePending": "Este servidor já está pareado como \"{{name}}\". A alteração do acesso SSH deste servidor não foi concluída. Tente novamente ou cancele em Configurações > Servidores Ceruden Remotos > Acesso SSH para servidores pareados antes de substituir o pareamento ou remover o servidor.",
       "alreadyPairedSshAccessLinked": "Este servidor já está pareado como \"{{name}}\". Desvincule o acesso SSH deste servidor em Configurações > Servidores Ceruden Remotos > Acesso SSH para servidores pareados antes de substituir o pareamento ou removê-lo.",
       "alreadyPairedAddAgain": "Este servidor já está pareado como \"{{name}}\". Para atualizar a conexão, adicione-o novamente em Configurações > Servidores Ceruden Remotos.",
       "alreadyPairedUnreadable": "Este servidor já está pareado como \"{{name}}\", mas esta versão do Ceruden não consegue ler as configurações salvas.",
       "nameTaken": "Já existe um servidor chamado \"{{name}}\".",
-      "idNeedsNewerOrca": "Já existe um servidor com este ID em um formato que exige uma versão mais recente do Ceruden.",
+      "idNeedsNewerCeruden": "Já existe um servidor com este ID em um formato que exige uma versão mais recente do Ceruden.",
       "hostSaveFailed": "O Ceruden verificou o host, mas não conseguiu salvá-lo. Verifique o armazenamento local de configurações e tente novamente.",
       "repairSaveFailed": "O Ceruden verificou o servidor, mas não conseguiu salvar o novo pareamento. Verifique o armazenamento local de configurações e tente novamente.",
       "repairCloudWorkspace": "Este servidor pertence a um espaço de trabalho na nuvem, que o pareia novamente ao ser retomado."
@@ -30840,13 +30840,13 @@
     },
     "setupTrust": {
       "reviewTitle": "Aprovar os novos comandos de configuração desta automação?",
-      "reviewBody": "Uma execução pulou a configuração porque os comandos de configuração no <code>orca.yaml</code> da branch mudaram. Ao aprovar, as próximas execuções usarão esses comandos. Aprove apenas se você confia em <repo/>.",
+      "reviewBody": "Uma execução pulou a configuração porque os comandos de configuração no <code>ceruden.yaml</code> da branch mudaram. Ao aprovar, as próximas execuções usarão esses comandos. Aprove apenas se você confia em <repo/>.",
       "approved": "Configuração aprovada. As próximas execuções desta automação vão executá-la.",
-      "skippedSinceApproved": "A configuração não foi executada nesta execução porque os comandos de configuração no orca.yaml da branch mudaram. Eles já foram aprovados, então as próximas execuções vão executá-los.",
-      "skippedReview": "A configuração não foi executada: a branch desta execução tem comandos de configuração no orca.yaml diferentes dos aprovados para esta automação. Revise-os para que as próximas execuções executem a configuração.",
+      "skippedSinceApproved": "A configuração não foi executada nesta execução porque os comandos de configuração no ceruden.yaml da branch mudaram. Eles já foram aprovados, então as próximas execuções vão executá-los.",
+      "skippedReview": "A configuração não foi executada: a branch desta execução tem comandos de configuração no ceruden.yaml diferentes dos aprovados para esta automação. Revise-os para que as próximas execuções executem a configuração.",
       "reviewAction": "Revisar configuração",
       "listSkipped": "Configuração pulada",
-      "listSkippedTitle": "A última execução pulou a configuração porque os comandos de configuração no orca.yaml da branch mudaram. Revise-os no menu de ações."
+      "listSkippedTitle": "A última execução pulou a configuração porque os comandos de configuração no ceruden.yaml da branch mudaram. Revise-os no menu de ações."
     },
     "botTarget": {
       "hostNeedsUpdate": "Atualize o servidor Ceruden em {host} para que os bots dele possam ter automações.",
@@ -31245,7 +31245,7 @@
       "suspendExitedWithoutCode": "A suspensão terminou com um código desconhecido.",
       "resumeExited": "A retomada terminou com o código {{exitCode}}.",
       "resumeExitedWithoutCode": "A retomada terminou com um código desconhecido.",
-      "recipeTimedOut": "A etapa {{mode}} da receita não terminou em {{timeout}}, então o Ceruden a interrompeu. Verifique a saída da receita ou aumente timeoutSeconds no orca.yaml se ela precisar de mais tempo.",
+      "recipeTimedOut": "A etapa {{mode}} da receita não terminou em {{timeout}}, então o Ceruden a interrompeu. Verifique a saída da receita ou aumente timeoutSeconds no ceruden.yaml se ela precisar de mais tempo.",
       "provisionInterrupted": "O Ceruden parou enquanto esta VM estava sendo criada. Destrua-a para liberar os recursos do provedor."
     }
   },
@@ -32144,7 +32144,7 @@
         "noAgents": "Sem agentes",
         "noAgentsAvailable": "Agentes indisponíveis",
         "pictureLoading": "Carregando imagem…",
-        "updateOrca": "Atualize o Ceruden"
+        "updateCeruden": "Atualize o Ceruden"
       },
       "identityWatches": "Observa {{what}}",
       "identityReports": "Relata {{what}}",
@@ -32153,7 +32153,7 @@
       "wslSetup": {
         "waiting": "Aguardando {{distro}}…",
         "starting": "Iniciando {{distro}}",
-        "installing": "Instalando o servidor do Ceruden em ~/.orca-remote",
+        "installing": "Instalando o servidor do Ceruden em ~/.ceruden-remote",
         "connecting": "Conectando",
         "findingAgents": "Procurando agentes em {{distro}}",
         "installingHint": "Na primeira vez, também baixa o runtime Node para Linux.",
@@ -33340,12 +33340,12 @@
       },
       "howToAsk": "Mencione <code>@{{name}}</code> em um canal ou envie uma mensagem direta.",
       "postAs": {
-        "orcaUser": "Usuário do Ceruden",
+        "cerudenUser": "Usuário do Ceruden",
         "thisComputer": "Este computador",
         "caption": "Nas threads deste bot no Slack",
         "approve": "Aprovar no Slack",
         "cancel": "Cancelar",
-        "viaOrca": "{{name}} (via Ceruden)",
+        "viaCeruden": "{{name}} (via Ceruden)",
         "app": "APP",
         "sample": "Pode publicar depois disso",
         "line": "Quando você responde a uma thread do Slack pelo Ceruden, a mensagem sai como <picker>{{name}}</picker>",
@@ -33723,7 +33723,7 @@
       "computerFoot": "Os conectores, as ferramentas e os arquivos dele ficam neste computador.",
       "pairedServer": "Servidor pareado · executa os chats, as ferramentas e as automações deste bot",
       "thisComputerDetail": "Este computador",
-      "orcaAccount": "Conta Ceruden",
+      "cerudenAccount": "Conta Ceruden",
       "folder": "Pasta",
       "copyPath": "Copiar caminho",
       "topicFiles": "Arquivos de tópico",
@@ -33781,7 +33781,7 @@
         "origin": "Do link de {{who}}",
         "originAnonymous": "De um link compartilhado",
         "back": "Voltar",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…"
+        "linkPlaceholder": "https://app.ceruden.com/bots/share/…"
       },
       "signInToPublish": "Entrar para publicar",
       "stopSharing": "Parar de compartilhar",
@@ -34251,8 +34251,8 @@
       "hostChoice": {
         "soon": "Em breve",
         "description": "Escolha como {{bot}} entra no seu Gmail, Agenda e Drive.",
-        "orca": "Hospedado pelo Ceruden",
-        "orcaNote": "Entre com o Google.",
+        "ceruden": "Hospedado pelo Ceruden",
+        "cerudenNote": "Entre com o Google.",
         "self": "Auto-hospedado",
         "selfNote": "Seu próprio app do Google.",
         "continue": "Continuar"
@@ -34428,7 +34428,7 @@
         "refusedOrgInternal": "Este app do Google é restrito à própria empresa. Faça login com uma conta dessa empresa.",
         "pasteWholeAddress": "Esse endereço não é do login do Google que o Ceruden acabou de iniciar neste computador. Comece novamente no Ceruden. Cole o endereço completo do navegador.",
         "refusedOther": "O Google recusou o login ({{reason}}).",
-        "notForThisOrca": "Este login não é para este Ceruden. Volte ao Ceruden e tente novamente."
+        "notForThisCeruden": "Este login não é para este Ceruden. Volte ao Ceruden e tente novamente."
       }
     },
     "notices": {
@@ -34543,7 +34543,7 @@
         "wrongAccount": "Este login foi iniciado em outra conta do Ceruden. Conecte o Linear novamente a partir desta.",
         "replaced": "O Linear não concluiu. Uma conexão mais recente com o Linear ou o GitHub pode ter substituído esta. Comece de novo."
       },
-      "howToAsk": "Mencione <code>@Orca {{handle}}</code> em uma issue, ou adicione o rótulo <code>bot:{{handle}}</code>.",
+      "howToAsk": "Mencione <code>@Ceruden {{handle}}</code> em uma issue, ou adicione o rótulo <code>bot:{{handle}}</code>.",
       "connect": {
         "who": "{{name}} em {{workspace}}",
         "button": "Conectar Linear",
@@ -34661,7 +34661,7 @@
       "wontStart": "Não vai iniciar",
       "finishInBrowser": "Finalizar no navegador",
       "cantReach": "Inacessível",
-      "signInOrca": "Funciona com Claude e Codex",
+      "signInCeruden": "Funciona com Claude e Codex",
       "finishing": "Finalizando login…",
       "updateHost": "Atualize o Ceruden em {{host}} para entrar em apps",
       "updateServer": "Atualize o Ceruden no servidor para entrar em apps",
@@ -34913,7 +34913,7 @@
         "body": "{{firstName}} perde o acesso a {{agent}} e seus dispositivos são desconectados dele. O espaço de trabalho dessa pessoa no seu computador é fechado, incluindo seus terminais, e as automações criadas para ela são pausadas. Os chats dela permanecem.",
         "confirm": "Remover acesso"
       },
-      "addPlaceholderOrca": "E-mail ou conta do Ceruden",
+      "addPlaceholderCeruden": "E-mail ou conta do Ceruden",
       "namesAnd": " e ",
       "namesAndOneOther": "{{first}}, {{second}} e mais 1 pessoa",
       "namesAndOthers": "{{first}}, {{second}} e mais {{count}} pessoas",
@@ -34996,7 +34996,7 @@
         "linked": "Discord vinculado.",
         "waiting": "Conclua a vinculação do Discord no navegador…"
       },
-      "howToAsk": "Mencione <code>@Orca</code> em um canal para iniciar uma thread ou use <code>@Orca {{handle}}</code> para escolher este bot diretamente. Para continuar, responda na thread.",
+      "howToAsk": "Mencione <code>@Ceruden</code> em um canal para iniciar uma thread ou use <code>@Ceruden {{handle}}</code> para escolher este bot diretamente. Para continuar, responda na thread.",
       "connection": {
         "installedBy": "instalado por {{name}}",
         "yourDefaultHere": "Seu padrão aqui: {{name}}",
@@ -35027,8 +35027,8 @@
       },
       "account": {
         "title": "Discord",
-        "descriptionOnHost": "Seu bot padrão em {{host}} quando você menciona @Orca sem indicar um nome.",
-        "description": "Seu bot padrão quando você menciona @Orca sem indicar um nome, por servidor e para mensagens diretas.",
+        "descriptionOnHost": "Seu bot padrão em {{host}} quando você menciona @Ceruden sem indicar um nome.",
+        "description": "Seu bot padrão quando você menciona @Ceruden sem indicar um nome, por servidor e para mensagens diretas.",
         "disconnectTitle": "Desconectar {{server}}?",
         "disconnectNote": "Desconecta {{server}} da sua conta do Ceruden. Verifique se nenhum outro computador da sua conta ainda usa o servidor. O Ceruden permanece no Discord se outra conta do Ceruden ainda usar esse servidor.",
         "disconnect": "Desconectar",
@@ -35052,10 +35052,10 @@
       "openIn": "Abrir em…",
       "regularBrowser": "Navegador padrão neste computador",
       "regularSignIn": "Login do {{service}} no seu navegador padrão.",
-      "localOrcaBrowser": "Navegador do Ceruden neste computador",
-      "localOrcaSignIn": "Login do {{service}} no Ceruden neste computador.",
-      "pairedOrcaBrowser": "Navegador do Ceruden em {{host}}",
-      "pairedOrcaSignIn": "Login do {{service}} no Ceruden para {{host}}.",
+      "localCerudenBrowser": "Navegador do Ceruden neste computador",
+      "localCerudenSignIn": "Login do {{service}} no Ceruden neste computador.",
+      "pairedCerudenBrowser": "Navegador do Ceruden em {{host}}",
+      "pairedCerudenSignIn": "Login do {{service}} no Ceruden para {{host}}.",
       "copyLink": "Copiar link",
       "copyLinkDetail": "Abra em outro navegador ou em outro dispositivo."
     },
@@ -35739,7 +35739,7 @@
     "suggestionInstall": "Instalar",
     "suggestionUse": "Usar",
     "browseOnline": "Explorar",
-    "browseOnlineLabel": "Explorar traduções da comunidade em orca.dev (abre no navegador)"
+    "browseOnlineLabel": "Explorar traduções da comunidade em ceruden.com (abre no navegador)"
   },
   "agentCliUpdate": {
     "managedStatus": "Gerenciado",
@@ -35869,7 +35869,7 @@
     "retry": "Tentar novamente"
   },
   "perfNotices": {
-    "orcaChatHistory": {
+    "cerudenChatHistory": {
       "review": "Revisar configuração",
       "deleting": "Excluindo chats antigos…",
       "changeSetting": "Alterar configuração",
@@ -36067,7 +36067,7 @@
       "resumeAll": "Retomar todos",
       "retry": "Tentar novamente",
       "open": "Abrir",
-      "orca": "Ceruden",
+      "ceruden": "Ceruden",
       "servers": "Servidores",
       "skills": "Skills",
       "resumingProgress": "Retomando {{done}}/{{total}}",
@@ -36168,7 +36168,7 @@
   },
   "files": {
     "changedFile": {
-      "openInOrcaBrowserToSide": "Abrir no navegador do Ceruden ao lado",
+      "openInCerudenBrowserToSide": "Abrir no navegador do Ceruden ao lado",
       "openMarkdownPreviewToSide": "Abrir pré-visualização do Markdown ao lado"
     },
     "fileMutationOwnership": {
@@ -36215,7 +36215,7 @@
       "cancel": "Cancelar"
     }
   },
-  "orcaProfiles": {
+  "cerudenProfiles": {
     "reopenNotice": {
       "okButton": "OK",
       "detail": "Reabra o Ceruden para concluir.",
@@ -36255,21 +36255,21 @@
     "callback": {
       "couldNotSignIn": "Não foi possível fazer login",
       "returnAndTryAgain": "Volte ao Ceruden e tente novamente.",
-      "closeTabReturnOrca": "Você pode fechar esta aba e voltar ao Ceruden.",
+      "closeTabReturnCeruden": "Você pode fechar esta aba e voltar ao Ceruden.",
       "nothingToFinish": "Não há nada para concluir aqui. Volte ao Ceruden.",
-      "notForThisOrca": "Este login não é para este Ceruden. Volte ao Ceruden e tente novamente.",
+      "notForThisCeruden": "Este login não é para este Ceruden. Volte ao Ceruden e tente novamente.",
       "stoppedWaiting": "O Ceruden parou de aguardar este login. Volte ao Ceruden para fazer login novamente.",
       "alreadyReturned": "Este login já foi processado. Volte ao Ceruden.",
       "htmlLang": "pt-BR",
       "closeTabReturnApp": "Você pode fechar esta aba e voltar ao app.",
-      "orcaCancelled": "O login no Ceruden foi cancelado",
-      "orcaFailed": "O Ceruden não conseguiu concluir o login",
+      "cerudenCancelled": "O login no Ceruden foi cancelado",
+      "cerudenFailed": "O Ceruden não conseguiu concluir o login",
       "tryAgainWithError": "Volte ao Ceruden e tente novamente. ({{error}})",
-      "invalidOrcaResponse": "Resposta de login do Ceruden inválida.",
-      "orcaCancelledMessage": "O login no Ceruden foi cancelado.",
-      "orcaFailedTryAgain": "Falha no login do Ceruden. Volte ao Ceruden e tente novamente.",
-      "checkInOrca": "Volte ao Ceruden para verificar se o login foi concluído.",
-      "finishingInOrca": "Concluindo no Ceruden"
+      "invalidCerudenResponse": "Resposta de login do Ceruden inválida.",
+      "cerudenCancelledMessage": "O login no Ceruden foi cancelado.",
+      "cerudenFailedTryAgain": "Falha no login do Ceruden. Volte ao Ceruden e tente novamente.",
+      "checkInCeruden": "Volte ao Ceruden para verificar se o login foi concluído.",
+      "finishingInCeruden": "Concluindo no Ceruden"
     }
   },
   "connectors": {
@@ -36314,7 +36314,7 @@
     "avail": "Atualização do Ceruden",
     "details": "Detalhes",
     "dl": "Baixando {{p}}%",
-    "orcaFail": "Falha ao atualizar o Ceruden",
+    "cerudenFail": "Falha ao atualizar o Ceruden",
     "prep": "Preparando…",
     "ready": "Ceruden pronto",
     "readyTitle": "Ceruden v{{v}} pronto",
@@ -36409,9 +36409,9 @@
     "antigravityKeychainUnanswered": "O Keychain não respondeu. Desbloqueie-o e tente novamente.",
     "antigravityKeychainDenied": "O acesso do Ceruden ao login do agy no Keychain foi negado. Permita o acesso quando solicitado para mostrar ou trocar de conta.",
     "antigravityMultipleSignInRequests": "O Antigravity iniciou mais de uma solicitação de login do Google.",
-    "orcaAccountCertificateFailed": "O Ceruden não conseguiu verificar o certificado do servidor de login ({{code}}). Confira as configurações de rede ou de proxy.",
-    "orcaAccountOrgPolicyInvalid": "Este dispositivo tem uma política de organização inválida ({{error}}). Entre em contato com o administrador de TI.",
-    "orcaAccountOrgNotApproved": "Este dispositivo é gerenciado pela sua organização. Entre com uma conta pertencente a uma organização aprovada.",
+    "cerudenAccountCertificateFailed": "O Ceruden não conseguiu verificar o certificado do servidor de login ({{code}}). Confira as configurações de rede ou de proxy.",
+    "cerudenAccountOrgPolicyInvalid": "Este dispositivo tem uma política de organização inválida ({{error}}). Entre em contato com o administrador de TI.",
+    "cerudenAccountOrgNotApproved": "Este dispositivo é gerenciado pela sua organização. Entre com uma conta pertencente a uma organização aprovada.",
     "gitAmInProgress": "Conclua ou aborte o git am em andamento antes de fazer commit.",
     "noMergeInProgress": "Não há nenhum merge em andamento.",
     "rebaseStateChanged": "O estado do rebase mudou durante a verificação.",

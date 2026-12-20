@@ -31,7 +31,7 @@ let workerPath: string
 const roots: string[] = []
 
 beforeAll(async () => {
-  bundleRoot = mkdtempSync(join(tmpdir(), 'orca-live-store-bundle-'))
+  bundleRoot = mkdtempSync(join(tmpdir(), 'ceruden-live-store-bundle-'))
   workerPath = join(bundleRoot, 'profile-state-writer-worker-entry.js')
   await build({
     entryPoints: [
@@ -59,10 +59,10 @@ function profileFixture(
     schemaVersion?: number
   } = {}
 ) {
-  const root = mkdtempSync(join(tmpdir(), 'orca-live-corrupt-'))
+  const root = mkdtempSync(join(tmpdir(), 'ceruden-live-corrupt-'))
   roots.push(root)
   const databaseFile = join(root, 'profile-state.db')
-  const dataFile = join(root, 'orca-data.json')
+  const dataFile = join(root, 'ceruden-data.json')
   const profileId = 'live-corrupt-test'
   const opened = openProfileStateDatabase(databaseFile, profileId)
   let pageSize: number

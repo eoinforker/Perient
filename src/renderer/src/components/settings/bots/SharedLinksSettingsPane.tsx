@@ -3,8 +3,8 @@ import { BotSharedLinksList } from '../../bots/sharing/BotSharedLinksList'
 import { SkillSharedLinksView } from '../../skills/sharing/SkillSharedLinksView'
 import { useOwnedSkillShares } from '../../skills/sharing/use-owned-skill-shares'
 import { useBotsEnabled } from '@/lib/bot-catalog'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useCerudenTeamFeatureBlocked } from '@/lib/ceruden-team-policy'
+import { CERUDEN_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/ceruden-profiles/ceruden-cloud-team-policy'
 import { appStoreActions } from '@/store/actions'
 import { Button } from '../../ui/button'
 
@@ -13,7 +13,7 @@ export function SharedLinksSettingsPane(): React.JSX.Element {
   const t = useTranslate()
   const skillShares = useOwnedSkillShares()
   const botsEnabled = useBotsEnabled()
-  const teamBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.bots)
+  const teamBlocked = useCerudenTeamFeatureBlocked(CERUDEN_CLOUD_TEAM_POLICY_FLAGS.bots)
   return (
     <div className="space-y-6">
       <section className="space-y-2">

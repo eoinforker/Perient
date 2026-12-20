@@ -1,34 +1,36 @@
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { CerudenRuntimeService } from '../../runtime/ceruden-runtime'
 import type { WorkspaceCleanupRunner } from './workspace-cleanup-runner'
 
-// Keyed by runtime: desktop main and orcad each own one runner for their own repos.
-const runners = new WeakMap<OrcaRuntimeService, WorkspaceCleanupRunner>()
+// Keyed by runtime: desktop main and cerudend each own one runner for their own repos.
+const runners = new WeakMap<CerudenRuntimeService, WorkspaceCleanupRunner>()
 const runnerLoaders = new WeakMap<
-  OrcaRuntimeService,
+  CerudenRuntimeService,
   () => Promise<WorkspaceCleanupRunner | null>
 >()
 
 export function setWorkspaceCleanupRunner(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   runner: WorkspaceCleanupRunner
 ): void {
   runners.set(runtime, runner)
 }
 
 export function registerWorkspaceCleanupRunnerLoader(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   loader: () => Promise<WorkspaceCleanupRunner | null>
 ): void {
   runnerLoaders.set(runtime, loader)
 }
 
 export function getWorkspaceCleanupRunner(
-  runtime: OrcaRuntimeService
+  runtime: CerudenRuntimeService
 ): WorkspaceCleanupRunner | undefined {
   return runners.get(runtime)
 }
 
-export function requireWorkspaceCleanupRunner(runtime: OrcaRuntimeService): WorkspaceCleanupRunner {
+export function requireWorkspaceCleanupRunner(
+  runtime: CerudenRuntimeService
+): WorkspaceCleanupRunner {
   const runner = runners.get(runtime)
   if (!runner) {
     throw new Error('Workspace cleanup is not running on this host.')
@@ -37,7 +39,7 @@ export function requireWorkspaceCleanupRunner(runtime: OrcaRuntimeService): Work
 }
 
 export async function ensureWorkspaceCleanupRunner(
-  runtime: OrcaRuntimeService
+  runtime: CerudenRuntimeService
 ): Promise<WorkspaceCleanupRunner> {
   const existing = runners.get(runtime)
   if (existing) {

@@ -1,5 +1,5 @@
 // The servers "Add an MCP server" lists on desktop and phone: the vendors' MCP apps bots use, plus
-// the two that bots reach through Orca's own connectors instead (GitHub, Linear), followed by
+// the two that bots reach through Ceruden's own connectors instead (GitHub, Linear), followed by
 // curated first-party marketplace entries kept apart from BOT_MCP_APPS.
 import { BOT_MCP_APPS, botMcpAppUrlPlace, type BotMcpApp } from '../bots/bot-mcp-apps'
 import {

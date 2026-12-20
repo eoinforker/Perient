@@ -239,8 +239,8 @@ describe('botItemLinkSearchWords fallback titles and automation status', () => {
     {
       kind: 'automation',
       ref: 'watch',
-      name: 'PR stablyai/orca#48061',
-      on: [{ source: 'github', event: 'ci_finished', subject: 'stablyai/orca#48061' }],
+      name: 'PR eoinforker/ceruden#48061',
+      on: [{ source: 'github', event: 'ci_finished', subject: 'eoinforker/ceruden#48061' }],
       active: true
     },
     workerLink('empty', ''),

@@ -8,10 +8,10 @@ import {
   type PlainShellDisambiguationTab
 } from './tab-title-resolution'
 
-const ORCA_WORKTREE = 'repo-1::/Users/dev/code/orca'
+const CERUDEN_WORKTREE = 'repo-1::/Users/dev/code/ceruden'
 const FOLDER_WORKSPACE =
   'repo-1::/Users/dev/demo/web::workspace:11111111-1111-4111-8111-111111111111'
-const WINDOWS_WORKTREE = 'repo-1::C:\\Users\\dev\\orca'
+const WINDOWS_WORKTREE = 'repo-1::C:\\Users\\dev\\ceruden'
 
 describe('tab-title-resolution', () => {
   it('matches the focused pane header folder name for plain shell tabs', () => {
@@ -19,46 +19,51 @@ describe('tab-title-resolution', () => {
       {
         title: 'Terminal 2',
         defaultTitle: 'Terminal 2',
-        folder: '/Users/dev/code/orca',
-        expected: 'orca'
+        folder: '/Users/dev/code/ceruden',
+        expected: 'ceruden'
       },
       {
         title: 'Terminal 1',
         defaultTitle: 'Terminal 1',
-        folder: '/Users/dev/code/orca',
-        expected: 'orca'
+        folder: '/Users/dev/code/ceruden',
+        expected: 'ceruden'
       },
       {
         title: 'zsh',
         defaultTitle: 'Terminal 2',
-        folder: '/Users/dev/code/orca',
-        expected: 'orca'
+        folder: '/Users/dev/code/ceruden',
+        expected: 'ceruden'
       },
       {
         title: '-zsh',
         defaultTitle: 'Terminal 2',
-        folder: '/Users/dev/code/orca',
-        expected: 'orca'
+        folder: '/Users/dev/code/ceruden',
+        expected: 'ceruden'
       },
       {
         title: '/bin/bash',
         defaultTitle: 'Terminal 2',
-        folder: '/Users/dev/code/orca',
-        expected: 'orca'
+        folder: '/Users/dev/code/ceruden',
+        expected: 'ceruden'
       },
       {
         title: 'pwsh.exe',
         defaultTitle: 'Terminal 2',
-        folder: '/Users/dev/code/orca',
-        expected: 'orca'
+        folder: '/Users/dev/code/ceruden',
+        expected: 'ceruden'
       },
       {
-        title: 'MINGW64:/c/Users/dev/orca',
+        title: 'MINGW64:/c/Users/dev/ceruden',
         defaultTitle: 'Terminal 2',
-        folder: '/Users/dev/code/orca',
-        expected: 'orca'
+        folder: '/Users/dev/code/ceruden',
+        expected: 'ceruden'
       },
-      { title: '', defaultTitle: 'Terminal 2', folder: '/Users/dev/code/orca', expected: 'orca' }
+      {
+        title: '',
+        defaultTitle: 'Terminal 2',
+        folder: '/Users/dev/code/ceruden',
+        expected: 'ceruden'
+      }
     ]
 
     for (const c of cases) {
@@ -71,7 +76,7 @@ describe('tab-title-resolution', () => {
         {
           title: c.title,
           defaultTitle: c.defaultTitle,
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         true,
         c.defaultTitle
@@ -87,8 +92,8 @@ describe('tab-title-resolution', () => {
         {
           title: 'Terminal 2',
           defaultTitle: 'Terminal 2',
-          worktreeId: ORCA_WORKTREE,
-          startupCwd: '/Users/dev/code/orca/apps/desktop'
+          worktreeId: CERUDEN_WORKTREE,
+          startupCwd: '/Users/dev/code/ceruden/apps/desktop'
         },
         true
       )
@@ -114,7 +119,7 @@ describe('tab-title-resolution', () => {
         },
         true
       )
-    ).toBe('orca')
+    ).toBe('ceruden')
   })
 
   it('keeps user renames, quick commands, agent titles, and meaningful shell titles winning', () => {
@@ -132,7 +137,7 @@ describe('tab-title-resolution', () => {
             sessionId: 'sess-1'
           },
           generatedTitle: 'Generated Name',
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         true
       )
@@ -145,7 +150,7 @@ describe('tab-title-resolution', () => {
           title: 'Terminal 2',
           defaultTitle: 'Terminal 2',
           customTitle: 'Terminal 2',
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         true
       )
@@ -157,7 +162,7 @@ describe('tab-title-resolution', () => {
           title: 'Terminal 2',
           defaultTitle: 'Terminal 2',
           quickCommandLabel: 'Dev Server',
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         true
       )
@@ -175,7 +180,7 @@ describe('tab-title-resolution', () => {
             sessionId: 'sess-2'
           },
           quickCommandLabel: 'Dev Server',
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         true
       )
@@ -187,7 +192,7 @@ describe('tab-title-resolution', () => {
           title: 'Terminal 2',
           defaultTitle: 'Terminal 2',
           generatedTitle: 'Investigate CI failure',
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         true
       )
@@ -200,11 +205,11 @@ describe('tab-title-resolution', () => {
           title: 'Terminal 2',
           defaultTitle: 'Terminal 2',
           generatedTitle: 'Investigate CI failure',
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         false
       )
-    ).toBe('orca')
+    ).toBe('ceruden')
 
     // Meaningful shell title wins over folder name.
     expect(
@@ -212,7 +217,7 @@ describe('tab-title-resolution', () => {
         {
           title: 'pnpm dev',
           defaultTitle: 'Terminal 2',
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         true
       )
@@ -224,7 +229,7 @@ describe('tab-title-resolution', () => {
         {
           title: '⠂ Fix git fetch maintenance lock',
           defaultTitle: 'Terminal 1',
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         true
       )
@@ -236,7 +241,7 @@ describe('tab-title-resolution', () => {
         {
           title: '✳',
           defaultTitle: 'Terminal 1',
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         true
       )
@@ -249,7 +254,7 @@ describe('tab-title-resolution', () => {
           title: 'Terminal 1',
           defaultTitle: 'Terminal 1',
           launchAgent: 'claude',
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         true
       )
@@ -263,11 +268,11 @@ describe('tab-title-resolution', () => {
           title: 'Terminal 2',
           defaultTitle: 'Terminal 2',
           customTitle: null,
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         false
       )
-    ).toBe('orca')
+    ).toBe('ceruden')
 
     expect(
       resolveTerminalTabTitle(
@@ -275,7 +280,7 @@ describe('tab-title-resolution', () => {
           title: 'pnpm dev',
           defaultTitle: 'Terminal 2',
           customTitle: null,
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         false
       )
@@ -287,7 +292,7 @@ describe('tab-title-resolution', () => {
           title: 'Terminal 2',
           defaultTitle: 'Terminal 2',
           customTitle: 'Logs',
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         false
       )
@@ -326,11 +331,11 @@ describe('tab-title-resolution', () => {
           contentType: 'terminal',
           label: 'Terminal 2',
           customLabel: null,
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         true
       )
-    ).toBe('orca')
+    ).toBe('ceruden')
 
     expect(
       resolveUnifiedTabLabel(
@@ -338,7 +343,7 @@ describe('tab-title-resolution', () => {
           contentType: 'editor',
           label: 'zsh',
           customLabel: null,
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         true
       )
@@ -350,7 +355,7 @@ describe('tab-title-resolution', () => {
           contentType: 'browser',
           label: 'Terminal 1',
           customLabel: null,
-          worktreeId: ORCA_WORKTREE
+          worktreeId: CERUDEN_WORKTREE
         },
         true
       )
@@ -368,7 +373,7 @@ describe('tab-title-resolution', () => {
       title: extra.defaultTitle ?? 'Terminal 1',
       defaultTitle: 'Terminal 1',
       customTitle: null,
-      worktreeId: ORCA_WORKTREE,
+      worktreeId: CERUDEN_WORKTREE,
       ...extra
     })
 
@@ -383,48 +388,48 @@ describe('tab-title-resolution', () => {
     it('adds no suffix when only one plain-shell tab uses a folder title', () => {
       const onlyOne = [
         shellTab('t1', 100, { defaultTitle: 'Terminal 2' }),
-        // A user rename or agent tab sharing the word "orca" is not a plain-shell fallback.
-        shellTab('t2', 200, { defaultTitle: 'Terminal 3', customTitle: 'orca' }),
+        // A user rename or agent tab sharing the word "ceruden" is not a plain-shell fallback.
+        shellTab('t2', 200, { defaultTitle: 'Terminal 3', customTitle: 'ceruden' }),
         shellTab('t3', 300, { defaultTitle: 'Terminal 4', title: 'pnpm dev' })
       ]
       expect(disambiguatePlainShellTabTitles(onlyOne, true).size).toBe(0)
     })
 
-    it('numbers colliding plain-shell tabs stably across reorder, close, and sibling commands', () => {
+    it('numbers colliding plain-shell tabs ceruden across reorder, close, and sibling commands', () => {
       const t1 = shellTab('t1', 100, { defaultTitle: 'Terminal 1' })
       const t2 = shellTab('t2', 200, { defaultTitle: 'Terminal 2' })
       const t3 = shellTab('t3', 300, { defaultTitle: 'Terminal 3' })
 
       expect(labelsOf([t1, t2, t3])).toEqual({
-        t1: 'orca',
-        t2: 'orca · 2',
-        t3: 'orca · 3'
+        t1: 'ceruden',
+        t2: 'ceruden · 2',
+        t3: 'ceruden · 3'
       })
 
       // Reordering tabs in the strip keeps every label unchanged.
       expect(labelsOf([t3, t1, t2])).toEqual({
-        t1: 'orca',
-        t2: 'orca · 2',
-        t3: 'orca · 3'
+        t1: 'ceruden',
+        t2: 'ceruden · 2',
+        t3: 'ceruden · 3'
       })
 
       // Closing the middle tab does not renumber t3.
       expect(labelsOf([t1, t3])).toEqual({
-        t1: 'orca',
-        t3: 'orca · 3'
+        t1: 'ceruden',
+        t3: 'ceruden · 3'
       })
 
       // Closing the first tab does not renumber t2 or t3.
       expect(labelsOf([t2, t3])).toEqual({
-        t2: 'orca · 2',
-        t3: 'orca · 3'
+        t2: 'ceruden · 2',
+        t3: 'ceruden · 3'
       })
 
       // Running a command in t2 leaves t1 and t3 untouched.
       const t2Running = { ...t2, title: 'pnpm dev' }
       expect(labelsOf([t1, t2Running, t3])).toEqual({
-        t1: 'orca',
-        t3: 'orca · 3'
+        t1: 'ceruden',
+        t3: 'ceruden · 3'
       })
 
       // Closing down to a single plain-shell tab drops the suffix completely.
@@ -432,17 +437,17 @@ describe('tab-title-resolution', () => {
     })
 
     it('keeps different folders separate and falls back to creation order when defaultTitle is absent', () => {
-      const orca1 = shellTab('a', 100, { defaultTitle: undefined, title: 'zsh' })
-      const orca2 = shellTab('b', 200, { defaultTitle: undefined, title: 'zsh' })
+      const ceruden1 = shellTab('a', 100, { defaultTitle: undefined, title: 'zsh' })
+      const ceruden2 = shellTab('b', 200, { defaultTitle: undefined, title: 'zsh' })
       const webOnly = shellTab('c', 300, {
         defaultTitle: 'Terminal 3',
-        startupCwd: '/Users/dev/code/orca/apps/web'
+        startupCwd: '/Users/dev/code/ceruden/apps/web'
       })
 
       // Even when passed out of creation order, createdAt decides 1 vs 2.
-      expect(labelsOf([orca2, webOnly, orca1])).toEqual({
-        a: 'orca',
-        b: 'orca · 2'
+      expect(labelsOf([ceruden2, webOnly, ceruden1])).toEqual({
+        a: 'ceruden',
+        b: 'ceruden · 2'
       })
     })
 
@@ -450,12 +455,12 @@ describe('tab-title-resolution', () => {
       const t1 = shellTab('t1', 100, { defaultTitle: 'Terminal 1' })
       const t2 = shellTab('t2', 200, { defaultTitle: 'Terminal 2' })
       const disambiguated = disambiguatePlainShellTabTitles([t1, t2], true).get('t2')
-      expect(disambiguated).toEqual({ label: 'orca · 2', baseTitle: 'orca' })
+      expect(disambiguated).toEqual({ label: 'ceruden · 2', baseTitle: 'ceruden' })
 
-      for (const liveTitle of ['zsh', '-bash', 'pwsh.exe', 'MINGW64:/c/Users/dev/orca', '']) {
+      for (const liveTitle of ['zsh', '-bash', 'pwsh.exe', 'MINGW64:/c/Users/dev/ceruden', '']) {
         expect(
           applyPlainShellDisambiguation({ ...t2, title: liveTitle }, true, disambiguated)
-        ).toBe('orca · 2')
+        ).toBe('ceruden · 2')
       }
 
       // Meaningful command overrides the suffix; returning to a bare shell restores it.
@@ -463,7 +468,7 @@ describe('tab-title-resolution', () => {
         'pnpm dev'
       )
       expect(applyPlainShellDisambiguation({ ...t2, title: 'zsh' }, true, disambiguated)).toBe(
-        'orca · 2'
+        'ceruden · 2'
       )
 
       // Custom rename or agent title wins over disambiguation.

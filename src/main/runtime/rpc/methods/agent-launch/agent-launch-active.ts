@@ -1,6 +1,6 @@
 // The replay-safe launches running on each runtime, so a retry with the same operation joins them.
 import type { AgentLaunchResult } from '../../../../../shared/agent-launch/contracts/agent-launch-intent'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { CerudenRuntimeService } from '../../../ceruden-runtime'
 
 type ActiveAgentLaunch = {
   fingerprint: string
@@ -8,12 +8,12 @@ type ActiveAgentLaunch = {
 }
 
 const activeAgentLaunchesByRuntime = new WeakMap<
-  OrcaRuntimeService,
+  CerudenRuntimeService,
   Map<string, ActiveAgentLaunch>
 >()
 
 export function activeAgentLaunchesFor(
-  runtime: OrcaRuntimeService
+  runtime: CerudenRuntimeService
 ): Map<string, ActiveAgentLaunch> {
   let active = activeAgentLaunchesByRuntime.get(runtime)
   if (!active) {

@@ -200,7 +200,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
         )
       }
     }
-    // The pane key, not ORCA_TAB_ID: a pane dragged to another tab keeps only its leaf id.
+    // The pane key, not CERUDEN_TAB_ID: a pane dragged to another tab keeps only its leaf id.
     const callerPaneKey = readCallerPaneKey(process.env)
     const result = await client.call<{ terminal: RuntimeTerminalCreate }>(
       'terminal.create',
@@ -222,7 +222,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
     if (typeof handle !== 'string' || !handle.trim()) {
       throw new RuntimeClientError(
         'invalid_runtime_response',
-        'The host returned no usable terminal handle. The terminal may exist. Check `orca terminal list` on the same host before retrying.'
+        'The host returned no usable terminal handle. The terminal may exist. Check `ceru terminal list` on the same host before retrying.'
       )
     }
     printResult(result, json, formatTerminalCreate)
@@ -262,7 +262,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
       ) {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'This Ceruden host does not support --retry-split and would split again. Nothing was split; check `orca terminal list --json` for the pane instead.'
+          'This Ceruden host does not support --retry-split and would split again. Nothing was split; check `ceru terminal list --json` for the pane instead.'
         )
       }
     }

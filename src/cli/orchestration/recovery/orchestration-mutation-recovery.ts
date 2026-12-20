@@ -4,7 +4,7 @@ import {
   recoverableOrchestrationArgs,
   resolveOrchestrationCliExecutable
 } from './orchestration-recovery-command'
-import { quoteWindowsCmdArgument } from '@orca/process-host/windows-command-line'
+import { quoteWindowsCmdArgument } from '@ceruden/process-host/windows-command-line'
 import {
   escapePowerShellNativeArgQuotesExpression,
   quotePowerShellLiteral,
@@ -41,7 +41,7 @@ export function orchestrationMutationRecoveryError(
     ? [...originalCommand, '--retry-request', requestId]
     : undefined
   const executable = originalCommand?.[0] ?? resolveOrchestrationCliExecutable()
-  // A command forwarded to a paired server keeps its receipt there; else ask the Orca it chose.
+  // A command forwarded to a paired server keeps its receipt there; else ask the Ceruden it chose.
   const target = recoveryTargetArgs(flags)
   const receiptTarget = typeof data?.server === 'string' ? [...target, '--on', data.server] : target
   // Without a dispatch id, query by request id to inspect the outcome before retrying a mutation.
@@ -56,7 +56,7 @@ export function orchestrationMutationRecoveryError(
         ...receiptTarget,
         '--json'
       ]
-  // Without the pairing code it would ask a different Orca, whose answer would mislead.
+  // Without the pairing code it would ask a different Ceruden, whose answer would mislead.
   const queryCommand = typeof flags?.get('pairing-code') === 'string' ? undefined : query
   const recovery = {
     orchestrationRequestId: requestId,
@@ -127,7 +127,7 @@ export function orchestrationMutationRecoveryError(
 }
 
 function recoveryTargetArgs(flags?: ReadonlyMap<string, string | boolean>): string[] {
-  // An outer --on send goes through the caller's Orca, suppressing any ambient pairing.
+  // An outer --on send goes through the caller's Ceruden, suppressing any ambient pairing.
   if (flags?.has('on')) {
     return ['--environment', 'local']
   }
@@ -235,7 +235,7 @@ export function renderResolvedOrchestrationCommand(
   env: NodeJS.ProcessEnv = process.env
 ): string {
   const parts = parseCommandLine(command)
-  if (parts?.[0] !== 'orca') {
+  if (parts?.[0] !== 'ceruden') {
     return command
   }
   return renderCommand([executable, ...parts.slice(1)], platform, env)
@@ -297,12 +297,11 @@ function shellQuote(value: string): string {
 function stripUnsafeRetryAdvice(message: string, requestId: string): string {
   return message
     .replace(' Restart Ceruden and try again.', '')
-    .replace(' Restart Orca and try again.', '')
     .replace(' Retry the command.', '')
     .replace(` Orchestration mutation request ID: ${requestId}.`, '')
 }
 
-/** Receipts name recovery commands as `orca …`; resolve them for this install before any output, JSON included. */
+/** Receipts name recovery commands as `ceruden …`; resolve them for this install before any output, JSON included. */
 export function withResolvedNextCommands<T extends { nextCommands?: string[] }>(receipt: T): T {
   return receipt.nextCommands
     ? {

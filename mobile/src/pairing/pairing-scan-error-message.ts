@@ -1,23 +1,20 @@
 import type { Translate } from '../i18n/mobile-i18n'
 
-function isOrcaInstallUrl(data: string): boolean {
+function isCerudenInstallUrl(data: string): boolean {
   try {
     const url = new URL(data.trim())
     const path = url.pathname.replace(/\/$/, '')
     switch (url.origin) {
       case 'https://apps.apple.com':
         return /^\/(?:[a-z]{2}\/)?app\/(?:[^/]+\/)?id6766130217$/.test(path)
-      // onorca.dev: desktops released before the move to orca.dev show the old host.
-      case 'https://orca.dev':
-      case 'https://www.orca.dev':
-      case 'https://www.onorca.dev':
-      case 'https://onorca.dev':
+      case 'https://ceruden.com':
+      case 'https://www.ceruden.com':
         return path === '/download/android'
       // Older desktops offered TestFlight and versioned APK downloads.
       case 'https://testflight.apple.com':
         return path === '/join/YjeGMQBA'
       case 'https://github.com':
-        return /^\/stablyai\/orca\/releases\/download\/mobile-android-v[^/]+\/app-release\.apk$/.test(
+        return /^\/eoinforker\/ceruden\/releases\/download\/mobile-android-v[^/]+\/app-release\.apk$/.test(
           path
         )
       default:
@@ -29,7 +26,7 @@ function isOrcaInstallUrl(data: string): boolean {
 }
 
 export function getPairingScanErrorMessage(data: string, t: Translate): string {
-  return isOrcaInstallUrl(data)
+  return isCerudenInstallUrl(data)
     ? t(
         'app.pairScan.downloadCodeScanned',
         'That’s the download code. Scan the pairing code in Settings → Mobile on your computer.'

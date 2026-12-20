@@ -1,7 +1,7 @@
 // Check every live frame for model-rule breaches and changed identities, including transient breaches.
 // Settled steps also compare disk rules/roundtrip, drawn/client/expected/restarted layouts, marker echo and unexpected remounts.
 
-import type { Page } from '@stablyai/playwright-test'
+import type { Page } from '@playwright/test'
 import type { RuntimeClient } from '../../../src/cli/runtime/client'
 import type { WorkspaceLayoutModel } from '../../../src/shared/workspace-layout/workspace-layout-model'
 import {
@@ -56,7 +56,7 @@ export type OracleTarget = {
 
 export type { ExpectedLayout }
 
-const SETTLE_TIMEOUT_MS = Number(process.env.ORCA_LAYOUT_ORACLE_SETTLE_MS ?? 12_000)
+const SETTLE_TIMEOUT_MS = Number(process.env.CERUDEN_LAYOUT_ORACLE_SETTLE_MS ?? 12_000)
 // Views emit no convergence event; re-read after runtime frames until they agree.
 const VIEW_CONVERGENCE_POLL_MS = 300
 // Today's quiet window (three reads, ~600 ms): no frame across this many gaps between reads.

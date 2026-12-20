@@ -33,7 +33,7 @@ const SENT_ENGLISH: [UpdaterFailureCode, string][] = [
   ['installerStartFailed', 'Could not start the update installer. Ceruden remains open.'],
   [
     'runningInstancesCheckFailed',
-    'Could not check for other running Ceruden instances. Ceruden remains open. Try again. If the check keeps failing, close the other Ceruden instances and background orca serve servers, then quit Ceruden to let the update install on exit. Reopen Ceruden afterwards.'
+    'Could not check for other running Ceruden instances. Ceruden remains open. Try again. If the check keeps failing, close the other Ceruden instances and background ceru serve servers, then quit Ceruden to let the update install on exit. Reopen Ceruden afterwards.'
   ],
   [
     'serveRestartPrepareFailed',
@@ -41,7 +41,7 @@ const SENT_ENGLISH: [UpdaterFailureCode, string][] = [
   ],
   [
     'serveNotSupervised',
-    'This orca serve process was not started by an update-capable supervisor. Keep it running and update Ceruden through its service manager.'
+    'This ceru serve process was not started by an update-capable supervisor. Keep it running and update Ceruden through its service manager.'
   ],
   [
     'serveUpdateIncomplete',

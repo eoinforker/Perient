@@ -303,7 +303,7 @@ export async function cleanupLinkedRootEntriesAndEmptyParents(
   }
 }
 
-/** Remove the manifest and empty directories only. Users can store their own files in .orca. */
+/** Remove the manifest and empty directories only. Users can store their own files in .ceruden. */
 export async function finalizeTaskFolderRootRemoval(
   identity: TaskFolderRootIdentity | null,
   taskFolderRoot: string,
@@ -312,10 +312,10 @@ export async function finalizeTaskFolderRootRemoval(
   if (!identity || !(await verifyTaskFolderRootIdentity(identity))) {
     return
   }
-  const orcaDir = path.join(taskFolderRoot, '.orca')
-  const orcaDirStat = await fs.lstat(orcaDir).catch(() => null)
-  if (orcaDirStat && !orcaDirStat.isSymbolicLink() && orcaDirStat.isDirectory()) {
-    await fs.rmdir(orcaDir).catch(() => undefined)
+  const cerudenDir = path.join(taskFolderRoot, '.ceruden')
+  const cerudenDirStat = await fs.lstat(cerudenDir).catch(() => null)
+  if (cerudenDirStat && !cerudenDirStat.isSymbolicLink() && cerudenDirStat.isDirectory()) {
+    await fs.rmdir(cerudenDir).catch(() => undefined)
   }
   const manifestStat = await fs.lstat(manifestPath).catch(() => null)
   if (manifestStat && !manifestStat.isSymbolicLink() && manifestStat.isFile()) {

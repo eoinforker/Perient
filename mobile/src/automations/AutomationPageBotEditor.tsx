@@ -67,7 +67,10 @@ export function AutomationPageBotEditor(props: {
             <ListGroup>
               <HostUpdateNotice
                 variant="row"
-                feature={t('automations.mobile.needsNewerOrca', 'Needed to run automations here')}
+                feature={t(
+                  'automations.mobile.needsNewerCeruden',
+                  'Needed to run automations here'
+                )}
               />
               {/* Once the computer is updated, this reads it again. */}
               <ListRow

@@ -6,11 +6,11 @@ describe('ThemeLookCarousel plugin directory link', () => {
     vi.unstubAllGlobals()
   })
 
-  it('points theme plugin browsing at Perient docs instead of orca.dev', () => {
+  it('points theme plugin browsing at Perient docs instead of ceruden.com', () => {
     expect(THEME_PLUGINS_URL).toBe(
       'https://github.com/eoinforker/ceruden/blob/main/docs/PERIENT.md#switchable-atmospheres--themes'
     )
-    expect(THEME_PLUGINS_URL).not.toContain('orca.dev')
+    expect(THEME_PLUGINS_URL).not.toContain('ceruden.com')
 
     const openUrl = vi.fn()
     vi.stubGlobal('window', { api: { shell: { openUrl } } })

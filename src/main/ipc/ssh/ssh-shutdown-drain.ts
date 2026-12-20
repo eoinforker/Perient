@@ -4,7 +4,7 @@ import {
   testConnectionProbes
 } from './ssh-connect-attempt-registry'
 import { connectionManager, portForwardManager } from './ssh-ipc-context'
-import { loadedManagedOrcadTunnels } from '../../managed-server/lifecycle/orcad-managed-loaded-state'
+import { loadedManagedCerudendTunnels } from '../../managed-server/lifecycle/cerudend-managed-loaded-state'
 import { closeAllPlainSshTerminals } from '../../ssh/plain-ssh-terminal/plain-ssh-terminal-sessions'
 
 // One absolute deadline bounds all phases, including connects stuck before their next cancellation checkpoint.
@@ -68,11 +68,11 @@ function sshShutdownTasks(): SshShutdownTask[] {
       targetId: '*forwards',
       promise: Promise.all([
         portForwardManager?.closeAll(),
-        loadedManagedOrcadTunnels()?.shutdown()
+        loadedManagedCerudendTunnels()?.shutdown()
       ])
     },
     {
-      // Plain SSH terminals have no restoration owner and must end with Orca.
+      // Plain SSH terminals have no restoration owner and must end with Ceruden.
       targetId: '*plain-ssh',
       promise: closeAllPlainSshTerminals()
     }

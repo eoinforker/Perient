@@ -1,10 +1,10 @@
-import type { OrcaRuntimeService } from '../orca-runtime'
+import type { CerudenRuntimeService } from '../ceruden-runtime'
 
 const resumes = new WeakMap<WeakKey, PromiseWithResolvers<void>>()
 
 /** One signal per runtime and freeze, including installer staging before Electron starts quitting. */
 export function pendingWindowOwnershipResume(
-  runtime: OrcaRuntimeService
+  runtime: CerudenRuntimeService
 ): Promise<void> | undefined {
   if (!runtime.windowOwnership?.isFrozenForQuit()) {
     return undefined

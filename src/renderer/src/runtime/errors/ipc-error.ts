@@ -71,7 +71,6 @@ export function unwrapIpcErrorMessage(
         'The destination was added, but the source link could not be confirmed. Reconnect the source and retry this setup.'
       )
     case 'Update Ceruden on this host to link folder projects.':
-    case 'Update Orca on this host to link folder projects.':
       return t(
         'projectSetup.folderLinkUpdateRequired',
         'Update Ceruden on this host to link folder projects.'

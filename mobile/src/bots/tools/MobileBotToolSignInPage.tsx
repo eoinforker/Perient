@@ -1,4 +1,4 @@
-// Signing a tool in from the phone, set up before Orca opens the browser, so the page that won't
+// Signing a tool in from the phone, set up before Ceruden opens the browser, so the page that won't
 // load at the end isn't a surprise; the address it lands on is pasted back here.
 import { useState, type ReactNode } from 'react'
 import { Text, View } from 'react-native'
@@ -107,7 +107,7 @@ export function MobileBotToolSignInPage(props: {
             variant="row"
             hostName={props.hostName}
             feature={t(
-              'bots.tools.signInNeedsNewerOrca',
+              'bots.tools.signInNeedsNewerCeruden',
               'Signing in to apps needs a newer version.'
             )}
           />

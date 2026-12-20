@@ -11,7 +11,7 @@ export function createTerminalRevealWarning(handle: string, error?: unknown): st
       : `Ceruden could not make it discoverable.${reason}`
   return [
     `Terminal ${handle} is running, but ${status}`,
-    `Run \`orca terminal switch --terminal ${handle}\` to ask Ceruden to show it.`
+    `Run \`ceru terminal switch --terminal ${handle}\` to ask Ceruden to show it.`
   ].join(' ')
 }
 

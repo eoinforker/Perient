@@ -97,15 +97,15 @@ export function MilestonesMenuItemContent({
 export function HelpMenuItems({
   milestones,
   dividers,
-  isRestartingOrca,
-  onRestartOrca,
+  isRestartingCeruden,
+  onRestartCeruden,
   onOpenFeedback,
   lastShowOnboardingAtRef
 }: {
   milestones: SetupMilestones | null
   dividers: HelpMenuDividers
-  isRestartingOrca: boolean
-  onRestartOrca: () => void
+  isRestartingCeruden: boolean
+  onRestartCeruden: () => void
   onOpenFeedback: () => void
   lastShowOnboardingAtRef: React.RefObject<number>
 }): React.JSX.Element {
@@ -204,7 +204,7 @@ export function HelpMenuItems({
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.29c56f30ee', 'Check for Updates')}
       </DropdownMenuItem>
       {innerSeparator}
-      <DropdownMenuItem onSelect={onRestartOrca} disabled={isRestartingOrca}>
+      <DropdownMenuItem onSelect={onRestartCeruden} disabled={isRestartingCeruden}>
         <RotateCw className="size-3.5" />
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.ad3d3ed7f1', 'Restart Ceruden')}
       </DropdownMenuItem>

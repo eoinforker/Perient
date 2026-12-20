@@ -168,7 +168,7 @@ function RuntimeRepairForm({
           }}
           placeholder={t(
             'auto.components.settings.RuntimeHostAccessForm.accessLinkPlaceholder',
-            'orca://pair?code=...'
+            'ceruden://pair?code=...'
           )}
           className="min-w-0 font-mono"
         />
@@ -180,7 +180,7 @@ function RuntimeRepairForm({
         <p id="runtime-repair-access-link-help" className="text-xs text-muted-foreground">
           {t(
             'auto.components.settings.RuntimeRepairDialog.accessLinkHelp',
-            'On a server with no screen, run `orca pair` there to get a link.'
+            'On a server with no screen, run `ceru pair` there to get a link.'
           )}
         </p>
       </div>

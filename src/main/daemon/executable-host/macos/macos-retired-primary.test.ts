@@ -1,4 +1,4 @@
-import * as processHost from '@orca/process-host'
+import * as processHost from '@ceruden/process-host'
 import { expect, it, vi } from 'vitest'
 import { getAppEnvironment } from '../../../../shared/app-lifecycle/app-environment'
 import * as processIdentity from '../../endpoint/identity/daemon-process-identity-query'
@@ -16,7 +16,7 @@ import {
   RetiredMacPrimaryBlockedError
 } from './macos-retired-primary'
 
-vi.mock('@orca/process-host', async (importOriginal) => ({
+vi.mock('@ceruden/process-host', async (importOriginal) => ({
   ...(await importOriginal<typeof processHost>()),
   runProcess: vi.fn()
 }))

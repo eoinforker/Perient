@@ -23,8 +23,8 @@ import { branchBlockerState, safetyBlockerState } from './checks-panel-blocker-c
 import type { GitUpstreamStatus } from '../../../../../../shared/git/status/git-status-types'
 import type { GitPushTarget } from '../../../../../../shared/worktree/types'
 import { hasUpstreamPatchIdCollision } from '../../../../../../shared/git/remotes/git-upstream-status'
-import type { OrcaRebaseMarker } from '../../source-control/panel/worktree-operation-store'
-import { orcaRebaseMarkerMatchesCollisionHead } from '../../source-control/sync/orca-rebase-marker'
+import type { CerudenRebaseMarker } from '../../source-control/panel/worktree-operation-store'
+import { cerudenRebaseMarkerMatchesCollisionHead } from '../../source-control/sync/ceruden-rebase-marker'
 
 /** Decide copy/actions/composer together so uncertainty never reads as no review; see docs/design/pr-panel-refresh-guidance.md. */
 export function getChecksPanelReviewState(
@@ -278,10 +278,10 @@ export function checksPanelOperationLabel(
   }
 }
 
-/** Twins need Pull (merge both) or Force Push; only Orca's own matching rebase makes Force Push the one step. */
+/** Twins need Pull (merge both) or Force Push; only Ceruden's own matching rebase makes Force Push the one step. */
 export function checksPanelDivergedTwins(
   remoteStatus: GitUpstreamStatus | undefined,
-  orcaRebase: OrcaRebaseMarker | null,
+  cerudenRebase: CerudenRebaseMarker | null,
   branch: string,
   pushTarget?: GitPushTarget
 ): ChecksPanelReviewStateInput['divergedTwins'] {
@@ -294,7 +294,8 @@ export function checksPanelDivergedTwins(
     : remoteStatus.pushesToUpstream === true
   return {
     action:
-      pushesToUpstream && orcaRebaseMarkerMatchesCollisionHead(orcaRebase, branch, remoteStatus)
+      pushesToUpstream &&
+      cerudenRebaseMarkerMatchesCollisionHead(cerudenRebase, branch, remoteStatus)
         ? 'force_push'
         : 'pull',
     upstream: remoteStatus.upstreamName

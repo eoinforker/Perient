@@ -1,21 +1,21 @@
 /** Keep local WSL move journals outside the profile store so SSH-only builds never read them (mover design §4.4). */
 import { z } from 'zod'
 import { lazyZodSchema } from '../schema/lazy-zod-schema'
-import { parseOrcadMigrationManifest } from '../orcad-migration/orcad-migration-manifest-validation'
+import { parseCerudendMigrationManifest } from '../cerudend-migration/cerudend-migration-manifest-validation'
 import type {
-  OrcadMigrationLocalWslManifestSource,
-  OrcadMigrationManifest
-} from '../orcad-migration/orcad-migration-manifest'
-import { isOrcadMigrationLocalWslSource } from '../orcad-migration/orcad-migration-source-kind'
+  CerudendMigrationLocalWslManifestSource,
+  CerudendMigrationManifest
+} from '../cerudend-migration/cerudend-migration-manifest'
+import { isCerudendMigrationLocalWslSource } from '../cerudend-migration/cerudend-migration-source-kind'
 import { WslMoveBrowserCookieCopySchema } from './wsl-move-browser-cookie-copy'
 import { WslMappedDrivesSchema } from './wsl-mapped-drive-paths'
 import { isWorkspaceKey } from '../workspace/identity/workspace-scope'
 import { parseExecutionHostId, type ExecutionHostId } from '../execution-host/execution-host'
 import {
-  MAX_ORCAD_MIGRATION_TERMINAL_RESTORE_HINTS,
-  isOrcadMigrationTerminalRestoreHintCwd,
-  isOrcadMigrationTerminalRestoreHintPaneKey
-} from '../orcad-migration/orcad-migration-terminal-restore-hints'
+  MAX_CERUDEND_MIGRATION_TERMINAL_RESTORE_HINTS,
+  isCerudendMigrationTerminalRestoreHintCwd,
+  isCerudendMigrationTerminalRestoreHintPaneKey
+} from '../cerudend-migration/cerudend-migration-terminal-restore-hints'
 
 const isExecutionHostId = (value: string): value is ExecutionHostId =>
   parseExecutionHostId(value) !== null
@@ -75,11 +75,11 @@ const WslMoveCutoverSchema = lazyZodSchema(() =>
     terminalRestoreHints: z
       .array(
         z.object({
-          paneKey: z.string().refine(isOrcadMigrationTerminalRestoreHintPaneKey),
-          cwd: z.string().refine(isOrcadMigrationTerminalRestoreHintCwd)
+          paneKey: z.string().refine(isCerudendMigrationTerminalRestoreHintPaneKey),
+          cwd: z.string().refine(isCerudendMigrationTerminalRestoreHintCwd)
         })
       )
-      .max(MAX_ORCAD_MIGRATION_TERMINAL_RESTORE_HINTS)
+      .max(MAX_CERUDEND_MIGRATION_TERMINAL_RESTORE_HINTS)
       .optional()
       .catch(undefined),
     // Automations the manifest carries disabled (the wire only takes disabled ones) that were on
@@ -129,7 +129,7 @@ const WslMoveCutoverSchema = lazyZodSchema(() =>
 )
 
 export type WslMoveCutover = Omit<z.infer<typeof WslMoveCutoverSchema>, 'manifest'> & {
-  manifest: OrcadMigrationManifest & { source: OrcadMigrationLocalWslManifestSource }
+  manifest: CerudendMigrationManifest & { source: CerudendMigrationLocalWslManifestSource }
 }
 
 /** The local session's focus a move journals before its pause clears it. */
@@ -154,10 +154,10 @@ export function parseWslMoveCutover(value: unknown): WslMoveCutover {
   if (record.version !== wslMoveCutoverVersionFor(record.mappedDrives)) {
     throw new Error('wsl_move_cutover_version_mismatch')
   }
-  const manifest = parseOrcadMigrationManifest(record.manifest)
+  const manifest = parseCerudendMigrationManifest(record.manifest)
   const { source } = manifest
   if (
-    !isOrcadMigrationLocalWslSource(source) ||
+    !isCerudendMigrationLocalWslSource(source) ||
     manifest.migrationId !== record.migrationId ||
     manifest.manifestSha256 !== record.manifestSha256 ||
     manifest.destinationEnvironmentId !== record.destinationEnvironmentId ||

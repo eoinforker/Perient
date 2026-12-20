@@ -14,7 +14,7 @@ import type { LinkRoutingPreferenceDialogOptions } from './link-routing-preferen
 export type LinkRoutingPreferenceDialogRequest = {
   id: number
   options: LinkRoutingPreferenceDialogOptions
-  resolve: (openInOrca: boolean) => void
+  resolve: (openInCeruden: boolean) => void
 }
 
 export function LinkRoutingPreferenceDialogSurface({
@@ -22,7 +22,7 @@ export function LinkRoutingPreferenceDialogSurface({
   onSettle
 }: {
   activeRequest: LinkRoutingPreferenceDialogRequest | null
-  onSettle: (request: LinkRoutingPreferenceDialogRequest, openInOrca: boolean) => void
+  onSettle: (request: LinkRoutingPreferenceDialogRequest, openInCeruden: boolean) => void
 }): React.JSX.Element {
   const t = useTranslate()
   const [lastDisplayedRequest, setLastDisplayedRequest] =
@@ -36,9 +36,9 @@ export function LinkRoutingPreferenceDialogSurface({
   const isMac = navigator.userAgent.includes('Mac')
   const systemBrowserShortcut = isMac ? '⇧⌘' : '⇧+Ctrl'
 
-  const settle = (openInOrca: boolean): void => {
+  const settle = (openInCeruden: boolean): void => {
     if (activeRequest) {
-      onSettle(activeRequest, openInOrca)
+      onSettle(activeRequest, openInCeruden)
     }
   }
 
@@ -49,11 +49,11 @@ export function LinkRoutingPreferenceDialogSurface({
           <DialogTitle>
             {openLinksInAppDefault
               ? t(
-                  'components.link.routing.preference.dialog.keepInOrcaTitle',
+                  'components.link.routing.preference.dialog.keepInCerudenTitle',
                   'Keep terminal links in Ceruden?'
                 )
               : t(
-                  'components.link.routing.preference.dialog.openInOrcaTitle',
+                  'components.link.routing.preference.dialog.openInCerudenTitle',
                   'Open terminal links in Ceruden?'
                 )}
           </DialogTitle>
@@ -74,8 +74,14 @@ export function LinkRoutingPreferenceDialogSurface({
           </Button>
           <Button size="sm" autoFocus onClick={() => settle(true)}>
             {openLinksInAppDefault
-              ? t('auto.components.link.routing.preference.dialog.keep.orca.button', 'Keep Ceruden')
-              : t('auto.components.link.routing.preference.dialog.orca.button', 'Open in Ceruden')}
+              ? t(
+                  'auto.components.link.routing.preference.dialog.keep.ceruden.button',
+                  'Keep Ceruden'
+                )
+              : t(
+                  'auto.components.link.routing.preference.dialog.ceruden.button',
+                  'Open in Ceruden'
+                )}
           </Button>
         </DialogFooter>
       </DialogContent>

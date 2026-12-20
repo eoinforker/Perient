@@ -10,10 +10,10 @@ const BOT_ITEM_FORCE_HELP =
   '--force                Close the item even if an open or draft PR, live worker or active wait is linked'
 
 const AGENT_ID_FLAG_HELP =
-  "--id <id>              The agent's orca_session_id: ID; also accepted positionally"
+  "--id <id>              The agent's ceruden_session_id: ID; also accepted positionally"
 
 const SKILLS_FORCE_FLAG_HELP =
-  '--force                Replace skipped copies where possible, moving each to ~/.agents/.orca-skill-backups first.'
+  '--force                Replace skipped copies where possible, moving each to ~/.agents/.ceruden-skill-backups first.'
 
 const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
   'bot item add': {
@@ -48,7 +48,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
       '--retry-request <id>   Replay the send with this request ID; never sends twice'
   },
   'agent wait': {
-    'request-id': '--request-id <id>      The request ID `orca agent send` printed',
+    'request-id': '--request-id <id>      The request ID `ceru agent send` printed',
     timeout: '--timeout <seconds>    How long to wait (default 60, at most 600)'
   },
   'emulator gesture': {
@@ -61,7 +61,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
   },
   'reference add': {
     url: '--url <url-or-jira-key> Full review/issue URL or Jira key; use positionals or repeated --url',
-    'reference-site': '--reference-site <id> Jira site for bare keys; see orca jira connection'
+    'reference-site': '--reference-site <id> Jira site for bare keys; see ceru jira connection'
   },
   'reference remove': {
     url: '--url <url>            Full review or issue URL; pass all URLs positionally or all as repeated --url',
@@ -94,7 +94,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
     branch: '--branch <name>        Git branch name to use instead of the prefixed default',
     reference:
       '--reference <url-or-jira-key> Attach an issue/review URL or Jira key; repeat for several',
-    'reference-site': '--reference-site <id> Jira site for bare keys; see orca jira connection',
+    'reference-site': '--reference-site <id> Jira site for bare keys; see ceru jira connection',
     pr: '--pr <number>          Linked GitHub pull request number',
     'gitlab-issue': '--gitlab-issue <number|url> Linked GitLab issue in the source project',
     'gitlab-mr': '--gitlab-mr <number|url> Linked GitLab merge request in the source project',
@@ -102,7 +102,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
       '--project <id-or-name> Create on a ready host setup of this project instead of naming --repo',
     host: '--host <host>          Host for --project or --project-host-setup when it is set up on more than one host',
     'project-host-setup':
-      '--project-host-setup <id> Create on this project host setup (see orca project setups)',
+      '--project-host-setup <id> Create on this project host setup (see ceru project setups)',
     'run-hooks':
       '--run-hooks            Legacy alias for --setup run that also reveals the worktree'
   },
@@ -178,7 +178,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
     format: '--format               Also render the returned rows as local text'
   },
   'orchestration send': {
-    to: '--to <address>         Recipient: run:<id>, dispatch:<id>, bot:<name>, @group, term_..., or orca_session_id:... (workers default to coordinator)',
+    to: '--to <address>         Recipient: run:<id>, dispatch:<id>, bot:<name>, @group, term_..., or ceruden_session_id:... (workers default to coordinator)',
     chat: '--chat <id|new>        With --to bot:<name>, land in that chat, or new to start one, which needs --type handoff or --type question (default: Home Chat)',
     item: '--item <n>             With --to bot:<name>, target the chat owning item <n>; with a finished dispatch, start a follow-up for it',
     for: '--for <message_id>     With --to dispatch:<id>, link the worker to a question you are directing it to answer',
@@ -217,7 +217,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
       '--force                Remove anyway: discards uncommitted and untracked files and unpushed submodule work, deletes a folder Git no longer tracks, and continues even if Ceruden cannot prove that stopped terminals and agent sessions exited; does not force branch deletion',
     'delete-branch':
       '--delete-branch        Also delete the local branch, only when Ceruden proves it is merged',
-    'run-hooks': "--run-hooks            Run the repo's orca.yaml archive hook before removing",
+    'run-hooks': "--run-hooks            Run the repo's ceruden.yaml archive hook before removing",
     'allow-failed-archive-hook':
       '--allow-failed-archive-hook Remove anyway after the archive hook failed (requires --run-hooks)'
   },

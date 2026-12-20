@@ -73,10 +73,10 @@ export function useWorktreeCardSecondaryDetails({
   const metaAutomationProvenance = showAutomation ? worktree.automationProvenance : null
   const metaCliProvenance = showCli ? worktree.cliProvenance : null
   const showBotOwner = useAppStoreFields(
-    ['settings', 'orcaProfileAuthStatus', 'hideBotCreatedWorkspaces'],
-    ({ settings: currentSettings, orcaProfileAuthStatus, hideBotCreatedWorkspaces }) =>
+    ['settings', 'cerudenProfileAuthStatus', 'hideBotCreatedWorkspaces'],
+    ({ settings: currentSettings, cerudenProfileAuthStatus, hideBotCreatedWorkspaces }) =>
       hideBotCreatedWorkspaces === false &&
-      selectBotsEnabled({ settings: currentSettings, orcaProfileAuthStatus })
+      selectBotsEnabled({ settings: currentSettings, cerudenProfileAuthStatus })
   )
   const metaBot = useWorktreeBot(
     worktree,
@@ -108,7 +108,7 @@ export function useWorktreeCardSecondaryDetails({
     inlineAgentRows.length > 0 &&
     !foldedInNewStyle
   const showAggregateCacheTimer = !compactCards && !inlineAgentRowsVisible
-  const handleOpenGitHubIssueInOrca = useCallback(
+  const handleOpenGitHubIssueInCeruden = useCallback(
     (e: React.MouseEvent) => {
       e.stopPropagation()
       const issueUrl = hoverIssue && 'url' in hoverIssue ? hoverIssue.url : undefined
@@ -131,7 +131,7 @@ export function useWorktreeCardSecondaryDetails({
     },
     [hoverIssue, openTaskPage, repo]
   )
-  const handleOpenReviewInOrca = useCallback(
+  const handleOpenReviewInCeruden = useCallback(
     (e: React.MouseEvent, review: WorktreeCardPrDisplay | null = hoverReview) => {
       e.stopPropagation()
       if (!repo || !review?.url || review.provider !== 'github') {
@@ -220,7 +220,7 @@ export function useWorktreeCardSecondaryDetails({
     },
     [hoverReview, updateWorktreeMeta, worktree]
   )
-  const handleOpenLinearIssueInOrca = useCallback(
+  const handleOpenLinearIssueInCeruden = useCallback(
     (e: React.MouseEvent) => {
       e.stopPropagation()
       if (!linearIssue) {
@@ -270,14 +270,14 @@ export function useWorktreeCardSecondaryDetails({
     metaComment,
     showInlineAgentList,
     inlineAgentRows,
-    handleOpenGitHubIssueInOrca,
+    handleOpenGitHubIssueInCeruden,
     handleOpenIssueInBrowser,
-    handleOpenReviewInOrca,
+    handleOpenReviewInCeruden,
     canUnlinkReview,
     handleOpenReviewInBrowser,
     hasExplicitLinkedReview,
     handleUnlinkReview,
-    handleOpenLinearIssueInOrca,
+    handleOpenLinearIssueInCeruden,
     reviewInStatusLane,
     hasDetails,
     hasPorts,

@@ -40,7 +40,7 @@ export class CliCommandInstallation extends CliCommandInspection {
     const inspected = await this.inspectStableSymlink(commandPath, launcherPath)
     if (inspected.status.state === 'conflict') {
       throw new Error(
-        `Refusing to replace non-Orca command at ${commandPath}. Remove it and register again if it is no longer needed.`
+        `Refusing to replace non-Ceruden command at ${commandPath}. Remove it and register again if it is no longer needed.`
       )
     }
     if (inspected.status.state === 'installed') {
@@ -60,7 +60,7 @@ export class CliCommandInstallation extends CliCommandInspection {
     if (!(await capturedExpectedEntry(quarantine, inspected))) {
       await this.restoreQuarantinedCommand(quarantine, commandPath)
       throw new Error(
-        `Refusing to replace non-Orca command at ${commandPath}. Remove it and register again if it is no longer needed.`
+        `Refusing to replace non-Ceruden command at ${commandPath}. Remove it and register again if it is no longer needed.`
       )
     }
 
@@ -83,7 +83,7 @@ export class CliCommandInstallation extends CliCommandInspection {
       return
     }
     if (inspected.status.state === 'conflict') {
-      throw new Error(`Refusing to remove non-Orca command at ${commandPath}.`)
+      throw new Error(`Refusing to remove non-Ceruden command at ${commandPath}.`)
     }
 
     const quarantine = await this.quarantineUnlessPrivileged(commandPath)
@@ -93,7 +93,7 @@ export class CliCommandInstallation extends CliCommandInspection {
     }
     if (!(await capturedExpectedEntry(quarantine, inspected))) {
       await this.restoreQuarantinedCommand(quarantine, commandPath)
-      throw new Error(`Refusing to remove non-Orca command at ${commandPath}.`)
+      throw new Error(`Refusing to remove non-Ceruden command at ${commandPath}.`)
     }
     await this.discardQuarantinedCommand(quarantine)
   }

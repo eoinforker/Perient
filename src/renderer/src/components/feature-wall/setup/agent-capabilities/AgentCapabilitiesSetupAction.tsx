@@ -12,8 +12,8 @@ import { Check, Download, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useCerudenTeamFeatureBlocked } from '@/lib/ceruden-team-policy'
+import { CERUDEN_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/ceruden-profiles/ceruden-cloud-team-policy'
 import { ComputerUseAccessButton } from './ComputerUseAccessButton'
 import { AgentCapabilityStatus } from './AgentCapabilityStatusBadges'
 import {
@@ -65,8 +65,10 @@ function AgentCapabilitiesSetupForRuntime(
   }
 ): React.JSX.Element {
   const { onBrowserUseSkillInstalledChange, onOrchestrationSkillInstalledChange } = props
-  const computerUseBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.computerUse)
-  const browserUseBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.browserUse)
+  const computerUseBlocked = useCerudenTeamFeatureBlocked(
+    CERUDEN_CLOUD_TEAM_POLICY_FLAGS.computerUse
+  )
+  const browserUseBlocked = useCerudenTeamFeatureBlocked(CERUDEN_CLOUD_TEAM_POLICY_FLAGS.browserUse)
   const { readiness, installStatus } = useAgentCapabilitySetupStatus(
     computerUseBlocked,
     browserUseBlocked
@@ -156,7 +158,7 @@ function AgentCapabilitiesSetupForRuntime(
           { description: firstWarning.message }
         )
       }
-      // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+      // COMPAT(wsl-bridge): removed when WSL runs as an cerudend host.
       if (legacyWsl) {
         const command = await copyWslCapabilitySkillCommand(
           result.skillNames,
@@ -208,7 +210,7 @@ function AgentCapabilitiesSetupForRuntime(
 
   return (
     <div className="space-y-5">
-      {/* COMPAT(wsl-bridge): removed when WSL runs as an orcad host. */}
+      {/* COMPAT(wsl-bridge): removed when WSL runs as an cerudend host. */}
       {wslSetup ? (
         <FeatureSetupInlineTerminal
           command={wslSetup.command}
@@ -312,7 +314,7 @@ function AgentCapabilitySetupControls(props: {
               {props.setupBusyLabel ??
                 (buttonAction?.kind === 'replace'
                   ? t(
-                      'auto.components.settings.AgentSkillSetupPanel.replaceWithOrcaCopy',
+                      'auto.components.settings.AgentSkillSetupPanel.replaceWithCerudenCopy',
                       'Replace with Ceruden’s'
                     )
                   : buttonAction?.kind === 'run' && buttonAction.changes

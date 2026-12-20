@@ -48,7 +48,7 @@ describe('Remaining settings search keywords and gates across locales', () => {
       'verschachteln'
     )
     expect(getGeneralWorkspaceSettingKeywords(GENERAL_SETTING_ANCHORS.worktrees)).toContain(
-      'Nicht-Orca'
+      'Nicht-Ceruden'
     )
     expect(getGeneralWorkspaceSettingKeywords(GENERAL_SETTING_ANCHORS.worktrees)).toContain(
       'Anzeigen'
@@ -241,7 +241,7 @@ describe('Remaining settings search keywords and gates across locales', () => {
       [
         {
           id: 'wsl-ubuntu',
-          orcadDeployment: {
+          cerudendDeployment: {
             kind: 'wsl',
             distro: 'Ubuntu',
             localPort: 45123,
@@ -250,7 +250,7 @@ describe('Remaining settings search keywords and gates across locales', () => {
         },
         {
           id: 'remote-ssh',
-          orcadDeployment: {
+          cerudendDeployment: {
             kind: 'ssh',
             sshTargetId: 'ssh-target-1',
             sshTargetGeneration: 1,

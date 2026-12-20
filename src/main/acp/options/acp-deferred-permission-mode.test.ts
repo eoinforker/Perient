@@ -705,7 +705,7 @@ describe('Hermes mid-turn reopen end-to-end through AcpStructuredSessionAdapter'
     )
     agent.close()
 
-    // Reopen while Hermes gateway is mid-turn under `initialNativeMode` and Orca wants `wantedMode`.
+    // Reopen while Hermes gateway is mid-turn under `initialNativeMode` and Ceruden wants `wantedMode`.
     agent = new AcpScriptedAgent()
     bindAgent(agent)
     currentMode = initialNativeMode

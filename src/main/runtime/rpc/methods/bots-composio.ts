@@ -1,6 +1,6 @@
 import { botShareScopedView } from '../../../bots/team-share/bot-share-scoped-view'
-// `bots.composio.*`: a bot's Composio apps. Orca reads the app list and the bot's sign-ins with the
-// owner's key on the bot's host; the key itself is set only from a person's Orca (the owner's or a
+// `bots.composio.*`: a bot's Composio apps. Ceruden reads the app list and the bot's sign-ins with the
+// owner's key on the bot's host; the key itself is set only from a person's Ceruden (the owner's or a
 // teammate's on a shared bot), never by a bot.
 import { randomUUID } from 'node:crypto'
 import { composioSetupCardBody } from '../../../../shared/composio/composio-setup-card'
@@ -34,7 +34,7 @@ import {
   requireSetupCaller,
   startComposioSetupHome
 } from './bots-setup-home'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { CerudenRuntimeService } from '../../ceruden-runtime'
 import {
   InvalidArgumentError,
   notShared,
@@ -46,12 +46,12 @@ import { ownerOnly } from './bots-caller-gates'
 import { botToolsHome } from './bots-tools'
 
 const instances = new WeakMap<
-  OrcaRuntimeService,
+  CerudenRuntimeService,
   { bots: ComposioBots; setup: ComposioSetup; events: ComposioEvents }
 >()
 
 /** This runtime's Composio pieces, made on first use. */
-export function instanceOf(runtime: OrcaRuntimeService) {
+export function instanceOf(runtime: CerudenRuntimeService) {
   let instance = instances.get(runtime)
   if (!instance) {
     const bots: ComposioBots = new ComposioBots({
@@ -106,11 +106,11 @@ export function instanceOf(runtime: OrcaRuntimeService) {
 }
 
 /** This runtime's Composio apps, made on first use. */
-export function composioBotsOf(runtime: OrcaRuntimeService): ComposioBots {
+export function composioBotsOf(runtime: CerudenRuntimeService): ComposioBots {
   return instanceOf(runtime).bots
 }
 
-function botOf(runtime: OrcaRuntimeService, botId: string) {
+function botOf(runtime: CerudenRuntimeService, botId: string) {
   const bot = runtime.bots.list().find((entry) => entry.id === botId)
   if (!bot) {
     throw new InvalidArgumentError('bot_not_found')

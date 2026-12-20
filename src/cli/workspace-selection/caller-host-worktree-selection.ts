@@ -21,11 +21,11 @@ function isFolderRow(row: CatalogRow): boolean {
   return parseWorkspaceKey(row.id)?.type === 'folder'
 }
 
-/** The workspace this Orca terminal belongs to: a repo-backed id or a folder key. */
+/** The workspace this Ceruden terminal belongs to: a repo-backed id or a folder key. */
 export function getCallerWorkspaceIds(
   env: Readonly<Record<string, string | undefined>> = process.env
 ): string[] {
-  return [env.ORCA_WORKTREE_ID, env.ORCA_WORKSPACE_ID].flatMap((id) => id?.trim() || [])
+  return [env.CERUDEN_WORKTREE_ID, env.CERUDEN_WORKSPACE_ID].flatMap((id) => id?.trim() || [])
 }
 
 type CallerWorkspace = string | readonly string[] | undefined
@@ -181,10 +181,10 @@ export function selectEnclosingWorktreeSelectionOnHost(
           purpose === 'orchestration-caller'
             ? [
                 'This command needs your own caller identity; selecting a target workspace cannot supply it.',
-                'Run the command in your own live Ceruden terminal with ORCA_TERMINAL_HANDLE preserved.'
+                'Run the command in your own live Ceruden terminal with CERUDEN_TERMINAL_HANDLE preserved.'
               ]
             : [
-                'Inspect a chosen workspace with `orca worktree show --worktree <selector> --json`.',
+                'Inspect a chosen workspace with `ceru worktree show --worktree <selector> --json`.',
                 purpose === 'current'
                   ? 'Use the intended action’s target flag to select that workspace; current has no replacement target flag.'
                   : `Pass ${flag} <selector> on your original invocation${purpose === 'ports' ? '; native folders require --all for a host-wide scan' : ''}.`,
@@ -234,7 +234,7 @@ export function selectEnclosingRepoOnHost(
       {
         projects,
         nextSteps: [
-          'Run `orca repo list --json` or `orca project list --json`, then pass the intended --repo or --project selector.'
+          'Run `ceru repo list --json` or `ceru project list --json`, then pass the intended --repo or --project selector.'
         ]
       }
     )
@@ -250,7 +250,7 @@ export function selectWorktreeCreateCwdContext(
 ): { parentWorktree?: HostScopedWorktreeSelection; parentAmbiguous?: true; repoId?: string } {
   const hostId = getCallerExecutionHostId()
   const repoId = inferRepo
-    ? selectEnclosingRepoOnHost(catalog, cwd, hostId, process.env.ORCA_WORKTREE_ID)
+    ? selectEnclosingRepoOnHost(catalog, cwd, hostId, process.env.CERUDEN_WORKTREE_ID)
     : undefined
   const owners = inferParent
     ? enclosingWorkspaceOwners(catalog, cwd, hostId, getCallerWorkspaceIds())
@@ -281,12 +281,12 @@ export function selectWorktreeIdOnHost(
   return match ? worktreeSelections([match], catalog)[0]!.selector : undefined
 }
 
-/** The workspace this Orca terminal names; native folders and the floating terminal have no catalog row. */
+/** The workspace this Ceruden terminal names; native folders and the floating terminal have no catalog row. */
 export function selectCallerTerminalWorkspace(
   catalog: readonly CatalogRow[],
   hostId: ExecutionHostId
 ): string | undefined {
-  const worktreeId = process.env.ORCA_WORKTREE_ID
+  const worktreeId = process.env.CERUDEN_WORKTREE_ID
   const trimmed = worktreeId?.trim()
   if (isFloatingWorkspaceId(worktreeId)) {
     return undefined
@@ -301,7 +301,7 @@ export function selectCallerTerminalWorkspace(
     }
     return scoped
   }
-  return [trimmed, process.env.ORCA_WORKSPACE_ID?.trim()].find((id) => id?.startsWith('folder:'))
+  return [trimmed, process.env.CERUDEN_WORKSPACE_ID?.trim()].find((id) => id?.startsWith('folder:'))
 }
 
 export async function resolveCallerPaneWorktreeSelector(

@@ -157,7 +157,7 @@ export const isAllMcpWorkspaces = (
 export const isMcpWorkspaceOn = (workspaces: PhoneMcpWorkspaces, key: string): boolean =>
   workspaces.on.includes(key) || (workspaces.later && !workspaces.off.includes(key))
 
-/** "All", "All but orca-docs", "orca" or "None"; `names` maps known workspace keys to names (null while loading). */
+/** "All", "All but ceruden-docs", "ceruden" or "None"; `names` maps known workspace keys to names (null while loading). */
 export function mcpWorkspacesValue(
   workspaces: PhoneMcpWorkspaces,
   names: ReadonlyMap<string, string> | null,

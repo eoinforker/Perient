@@ -6,7 +6,7 @@ import type { AgentSessionLatestTurn } from '../../../agent-session/agent-sessio
 import type { AgentJournalCardSubmission } from '../../../agent-session/requests/agent-session-queued-submission'
 import { structuredAgentSessionCommandTurn } from '../../../agent-session/view/structured-agent-session-command-turn-identity'
 import { AGENT_SESSION_HARNESS_SWITCHED_PRESENTATION } from '../../../agent-session/lifecycle/provider-switch/agent-session-provider-switch'
-import { latestNativeChatOrcaStopCut } from './native-chat-orca-stop-cut'
+import { latestNativeChatCerudenStopCut } from './native-chat-ceruden-stop-cut'
 import {
   latestNativeChatTurnItemIdSinceSend,
   latestNativeChatUsageLimitCut,
@@ -16,7 +16,7 @@ import {
 // A long turn's own turn row sits below the hydrated tail; only the host's latestTurn names it.
 const TURN = 'turn-long'
 
-/** A usage-limited turn completes with a failure; an Orca stop interrupts it with no verdict. */
+/** A usage-limited turn completes with a failure; an Ceruden stop interrupts it with no verdict. */
 function latestTurn(
   end: 'failure' | 'interruption',
   turnId: string = TURN
@@ -61,13 +61,13 @@ const usageLimitRow: AgentJournalRenderItem = {
   }
 }
 
-const orcaStopRow: AgentJournalRenderItem = {
-  itemId: 'orca-stop',
+const cerudenStopRow: AgentJournalRenderItem = {
+  itemId: 'ceruden-stop',
   revision: 1,
   sequence: 200,
   observedAt: 1500,
   turnScope: { kind: 'turn', turnItemId: TURN },
-  body: { kind: 'status', tone: 'neutral', text: 'Stopped', orcaStop: { cause: 'update' } }
+  body: { kind: 'status', tone: 'neutral', text: 'Stopped', cerudenStop: { cause: 'update' } }
 }
 
 const tail = (last: AgentJournalRenderItem) => [toolRow(198), toolRow(199), last]
@@ -93,7 +93,12 @@ describe('cuts of a turn whose turn row predates the loaded tail', () => {
 
   it('reads the Ceruden-stop cut from the host latestTurn', () => {
     expect(
-      latestNativeChatOrcaStopCut(tail(orcaStopRow), [], undefined, latestTurn('interruption'))
+      latestNativeChatCerudenStopCut(
+        tail(cerudenStopRow),
+        [],
+        undefined,
+        latestTurn('interruption')
+      )
     ).toEqual({ turnItemId: TURN, cause: 'update' })
   })
 
@@ -116,8 +121,8 @@ describe('cuts of a turn whose turn row predates the loaded tail', () => {
       latestUnresolvedNativeChatUsageLimitCut(tail(usageLimitRow), [], undefined, limited)
     ).toBeNull()
     expect(
-      latestNativeChatOrcaStopCut(
-        tail(orcaStopRow),
+      latestNativeChatCerudenStopCut(
+        tail(cerudenStopRow),
         [],
         undefined,
         latestTurn('interruption', turnId)
@@ -164,8 +169,8 @@ describe('cuts of a turn whose turn row predates the loaded tail', () => {
       )
     ).toBeNull()
     expect(
-      latestNativeChatOrcaStopCut(
-        [...tail(orcaStopRow), switchedRow],
+      latestNativeChatCerudenStopCut(
+        [...tail(cerudenStopRow), switchedRow],
         [],
         undefined,
         latestTurn('interruption')

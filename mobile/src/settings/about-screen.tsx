@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { View, Text } from 'react-native'
 import { Globe } from 'lucide-react-native'
 import Svg, { Path } from 'react-native-svg'
-import { OrcaLogo } from '../components/icons/OrcaLogo'
+import { CerudenLogo } from '../components/icons/CerudenLogo'
 import { LIST_LEADING_INSET, ListRow } from '../components/list/ListGroup'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { spacing, type, typography } from '../theme/mobile-theme'
@@ -43,7 +43,7 @@ export default function AboutScreen({
   return (
     <SettingsScreen title={t('settings.aboutScreen.title', 'About')} onBack={onBack}>
       <View style={styles.brand}>
-        <OrcaLogo size={28} />
+        <CerudenLogo size={28} />
         <Text style={styles.brandName}>Ceruden</Text>
         <Text style={styles.brandSub}>
           {t(

@@ -1,8 +1,11 @@
-// Where the bot runs, read-only: its computer, the Orca account that computer runs as, and its folder.
+// Where the bot runs, read-only: its computer, the Ceruden account that computer runs as, and its folder.
 import { Copy, Folder, Laptop, Server, UserRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
-import { useBotHostOrcaAccount, useBotHostOrcaAccountSettled } from '@/lib/bot-host-orca-account'
+import {
+  useBotHostCerudenAccount,
+  useBotHostCerudenAccountSettled
+} from '@/lib/bot-host-ceruden-account'
 import { useBotHostOffline } from '@/lib/bot-host-views'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { copyPathText } from '@/lib/clipboard/copy-path-text'
@@ -31,9 +34,9 @@ export function BotComputerPage({
   const t = useTranslate()
   const host = useBotHostLabel(bot.hostId)
   const name = useBotComputerName(bot)
-  const serverAccount = useBotHostOrcaAccount(bot.hostId)
-  const serverAccountSettled = useBotHostOrcaAccountSettled(bot.hostId)
-  const ownAccount = useAppStoreKey('orcaProfileAuthStatus')
+  const serverAccount = useBotHostCerudenAccount(bot.hostId)
+  const serverAccountSettled = useBotHostCerudenAccountSettled(bot.hostId)
+  const ownAccount = useAppStoreKey('cerudenProfileAuthStatus')
   const offline = useBotHostOffline(bot.hostId)
   // Checking… until the sign-in is read; nothing when it can't be (offline, an older server).
   const accountLine = (): string | undefined => {
@@ -83,7 +86,7 @@ export function BotComputerPage({
       />
       <SettingsInsetRow
         icon={<UserRound />}
-        title={t('bots.settingsView.orcaAccount', 'Ceruden account')}
+        title={t('bots.settingsView.cerudenAccount', 'Ceruden account')}
         detail={accountLine()}
       />
       <SettingsInsetRow

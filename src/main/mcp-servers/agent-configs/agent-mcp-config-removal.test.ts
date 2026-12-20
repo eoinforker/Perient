@@ -27,10 +27,10 @@ const CLAUDE_JSON = `{
     "playwright": { "type": "stdio", "command": "npx", "args": ["@playwright/mcp"] }
   },
   "projects": {
-    "/work/orca": { "mcpServers": { "db": { "command": "pg-mcp", "args": [] } }, "disabledMcpServers": ["db"] },
+    "/work/ceruden": { "mcpServers": { "db": { "command": "pg-mcp", "args": [] } }, "disabledMcpServers": ["db"] },
     "/work/docs": { "mcpServers": { "db": { "command": "pg-mcp", "args": [] } } },
     "/elsewhere": { "mcpServers": { "lost": { "command": "lost-mcp" } } },
-    "/orca-data/bot-tool-sign-in/b1": { "mcpServers": { "bot": { "type": "http", "url": "https://bot.dev/mcp" } } }
+    "/ceruden-data/bot-tool-sign-in/b1": { "mcpServers": { "bot": { "type": "http", "url": "https://bot.dev/mcp" } } }
   }
 }
 `
@@ -46,7 +46,7 @@ url = "https://mcp.linear.app/mcp"
 `
 
 beforeEach(() => {
-  home = mkdtempSync(join(tmpdir(), 'orca-mcp-import-'))
+  home = mkdtempSync(join(tmpdir(), 'ceruden-mcp-import-'))
   write('.claude.json', CLAUDE_JSON)
   write('.codex/config.toml', CODEX_TOML)
   write(
@@ -75,7 +75,7 @@ beforeEach(() => {
   )
   write(
     '.cursor/mcp.json',
-    '{ "mcpServers": { "cur": { "url": "https://cur.dev/mcp" }, "orca-linear": { "command": "/Applications/Orca.app/Contents/Resources/bin/orca", "args": ["mcp", "connect", "linear"] } } }'
+    '{ "mcpServers": { "cur": { "url": "https://cur.dev/mcp" }, "ceruden-linear": { "command": "/Applications/Ceruden.app/Contents/Resources/bin/ceruden", "args": ["mcp", "connect", "linear"] } } }'
   )
   write(
     '.factory/mcp.json',
@@ -90,7 +90,9 @@ afterEach(() => {
 
 describe('agent MCP config discovery and move', () => {
   it('lists every agent’s own servers, merged by name and URL, without Ceruden’s own entries', async () => {
-    const found = await discoverAgentMcpServers(context(), (path) => path.startsWith('/orca-data/'))
+    const found = await discoverAgentMcpServers(context(), (path) =>
+      path.startsWith('/ceruden-data/')
+    )
     expect(
       found.map((row) => [
         row.server.name,
@@ -124,23 +126,23 @@ describe('agent MCP config discovery and move', () => {
   it('moves a server: removes exactly its entries, keeps formatting, and backs each file up', async () => {
     const profile = (id: string, auth: string) =>
       write(
-        `orca-data/claude-profiles/${id}/home/.claude.json`,
+        `ceruden-data/claude-profiles/${id}/home/.claude.json`,
         `{\n  "mcpServers": {\n    "github": { "type": "http", "url": "${GITHUB}"${auth} },\n    "own": { "command": "own" }\n  }\n}\n`
       )
     profile('same', '')
     profile('edited', ', "headers": { "Authorization": "Bearer mine" }')
-    // Orca never launches Gemini CLI with its list, so Gemini keeps its copy.
+    // Ceruden never launches Gemini CLI with its list, so Gemini keeps its copy.
     const gemini = `{ "mcpServers": { "github": { "httpUrl": "${GITHUB}" } } }`
     write('.gemini/settings.json', gemini)
     const host: AgentMcpImportHost = {
       context: context(),
-      userDataPath: join(home, 'orca-data'),
+      userDataPath: join(home, 'ceruden-data'),
       workspaceFor: async () => (path) =>
         ({
-          '/work/orca': { key: 'repo-1', name: 'orca' },
+          '/work/ceruden': { key: 'repo-1', name: 'ceruden' },
           '/work/docs': { key: 'repo-2', name: 'docs' }
         })[path] ?? null,
-      isOrcaProject: (path) => path.startsWith('/orca-data/'),
+      isCerudenProject: (path) => path.startsWith('/ceruden-data/'),
       listReaches: async () => (agent) => agent !== 'gemini'
     }
     const rows = await listAgentMcpServers(host)
@@ -163,7 +165,7 @@ describe('agent MCP config discovery and move', () => {
       [{ name: 'github', url: GITHUB }, { workspaces: null, agentsOff: [] }, false],
       [
         { name: 'db', command: 'pg-mcp', args: [] },
-        // Off in orca and in Droid, on in docs: only docs gets it, and Droid stays off.
+        // Off in ceruden and in Droid, on in docs: only docs gets it, and Droid stays off.
         { workspaces: { later: false, on: ['repo-2'], off: [] }, agentsOff: ['droid'] },
         false
       ],
@@ -178,8 +180,8 @@ describe('agent MCP config discovery and move', () => {
     expect(read('.claude.json')).toBe(
       CLAUDE_JSON.replace(`\n    "github": { "type": "http", "url": "${GITHUB}" },`, '')
         .replace(
-          `\n    "/work/orca": { "mcpServers": { "db": { "command": "pg-mcp", "args": [] } }, "disabledMcpServers": ["db"] },`,
-          `\n    "/work/orca": { "mcpServers": { }, "disabledMcpServers": ["db"] },`
+          `\n    "/work/ceruden": { "mcpServers": { "db": { "command": "pg-mcp", "args": [] } }, "disabledMcpServers": ["db"] },`,
+          `\n    "/work/ceruden": { "mcpServers": { }, "disabledMcpServers": ["db"] },`
         )
         .replace(
           `\n    "/work/docs": { "mcpServers": { "db": { "command": "pg-mcp", "args": [] } } },`,
@@ -191,24 +193,24 @@ describe('agent MCP config discovery and move', () => {
     )
     expect(read('.codex/config.toml.bak')).toBe(CODEX_TOML)
     expect(read('.gemini/settings.json')).toBe(gemini)
-    expect(read('orca-data/claude-profiles/same/home/.claude.json')).not.toContain('github')
-    expect(read('orca-data/claude-profiles/edited/home/.claude.json')).toContain('github')
+    expect(read('ceruden-data/claude-profiles/same/home/.claude.json')).not.toContain('github')
+    expect(read('ceruden-data/claude-profiles/edited/home/.claude.json')).toContain('github')
   })
 
   it('keeps an agent’s copy when Ceruden stops reaching that agent while Move adds the server', async () => {
     const reached = new Set(['cursor'])
     const host: AgentMcpImportHost = {
       context: context(),
-      userDataPath: join(home, 'orca-data'),
+      userDataPath: join(home, 'ceruden-data'),
       workspaceFor: async () => () => null,
-      isOrcaProject: () => false,
+      isCerudenProject: () => false,
       listReaches: async () => (agent) => reached.has(agent)
     }
     const cursor = read('.cursor/mcp.json')
     const row = (await listAgentMcpServers(host)).find((found) => found.name === 'cur')!
     expect(row.removesFrom).toEqual(['cursor'])
 
-    // The user withdraws Orca from Cursor's file while the add is saving.
+    // The user withdraws Ceruden from Cursor's file while the add is saving.
     await moveAgentMcpServer(host, row.key, async () => reached.delete('cursor'))
 
     expect(read('.cursor/mcp.json')).toBe(cursor)
@@ -217,9 +219,9 @@ describe('agent MCP config discovery and move', () => {
   it('takes a server out of only the agents its confirm named', async () => {
     const host: AgentMcpImportHost = {
       context: context(),
-      userDataPath: join(home, 'orca-data'),
+      userDataPath: join(home, 'ceruden-data'),
       workspaceFor: async () => () => null,
-      isOrcaProject: () => false,
+      isCerudenProject: () => false,
       // Claude's delivery problem cleared after the confirm named Codex alone.
       listReaches: async () => () => true
     }

@@ -5,7 +5,7 @@ import '../messages/mailbox-routing-page'
 import '../dispatch-row-writer'
 import '../attempt-outcome-projection'
 import type { DispatchCreator } from '../dispatch-depth'
-import { isOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address'
+import { isCerudenSessionId } from '../../../../../shared/agent-session/identity/ceruden-session-address'
 import type { MessageRow } from '../orchestration-records'
 import type { OrchestrationWorkerServer } from '../../federation/environment-transport'
 import { importRemoteOwnedItem } from './remote-owned-import'
@@ -39,15 +39,15 @@ const THREAD_TURN: DispatchCreator = {
   handle: COORDINATOR,
   turnSource: 'connector'
 }
-const ORCA_TURN: DispatchCreator = { kind: 'terminal', handle: COORDINATOR }
+const CERUDEN_TURN: DispatchCreator = { kind: 'terminal', handle: COORDINATOR }
 const BOT_SESSION = '7d3c1e52-9a4b-4f0e-8c21-5b6a7f8e9d01'
-if (!isOrcaSessionId(BOT_SESSION)) {
+if (!isCerudenSessionId(BOT_SESSION)) {
   throw new Error('fixture needs an Ceruden session id')
 }
 /** A bot's chat: a session coordinator, woken by its thread. */
 const BOT_THREAD_TURN: DispatchCreator = {
   kind: 'session',
-  orcaSessionId: BOT_SESSION,
+  cerudenSessionId: BOT_SESSION,
   turnSource: 'connector'
 }
 
@@ -57,7 +57,9 @@ function createRun(db: OrchestrationDb, creator?: DispatchCreator) {
     objective: 'o',
     coordinatorHandle: creator?.kind === 'session' ? null : COORDINATOR,
     coordinatorPaneKey: null,
-    ...(creator?.kind === 'session' ? { coordinatorOrcaSessionId: creator.orcaSessionId } : {})
+    ...(creator?.kind === 'session'
+      ? { coordinatorCerudenSessionId: creator.cerudenSessionId }
+      : {})
   })
 }
 
@@ -125,10 +127,10 @@ function openTerminal(db: OrchestrationDb, dispatchId: string, bound: boolean): 
   }
 }
 
-/** Where the worker's terminal runs, relative to the Orca that starts it. */
+/** Where the worker's terminal runs, relative to the Ceruden that starts it. */
 type Host = 'this-computer' | 'ssh'
 
-/** The real report each failure's edge sends, on whichever Orca runs the worker: a start that fails
+/** The real report each failure's edge sends, on whichever Ceruden runs the worker: a start that fails
  *  outright has no terminal; a never-ready one in a terminal binds it before reporting; a blocked one
  *  reports from its still-unbound terminal. */
 function fail(db: OrchestrationDb, dispatchId: string, failure: Failure, host: Host): void {
@@ -185,7 +187,7 @@ function failLocally(creator: DispatchCreator, failure: Failure, host: Host = 't
   return answersThread(db, run.id)
 }
 
-/** This Orca's Run placed on a paired server, and that server, with the real start records and queue. */
+/** This Ceruden's Run placed on a paired server, and that server, with the real start records and queue. */
 function pairedRun(coordinator?: DispatchCreator) {
   const home = newDb()
   const server = newDb()
@@ -220,7 +222,7 @@ function pairedRun(coordinator?: DispatchCreator) {
         startOptions: {}
       }).dispatch.id
     },
-    /** The server's answer to this Orca's start under `requestKey` names the Dispatch it began. */
+    /** The server's answer to this Ceruden's start under `requestKey` names the Dispatch it began. */
     receive(dispatchId: string, requestKey = KEY) {
       recordRemoteStart(home, {
         conversationId: link.conversation_id,
@@ -233,7 +235,7 @@ function pairedRun(coordinator?: DispatchCreator) {
     fail(dispatchId: string, failure: Failure, host: Host = 'this-computer') {
       fail(server, dispatchId, failure, host)
     },
-    /** Orca's never-ready report as a server without the start-outcome id writes it. */
+    /** Ceruden's never-ready report as a server without the start-outcome id writes it. */
     olderServerNeverReady(dispatchId: string) {
       server.insertMessage({
         id: presenceReportId(dispatchId, 1),
@@ -248,7 +250,7 @@ function pairedRun(coordinator?: DispatchCreator) {
         senderDispatchId: dispatchId
       })
     },
-    /** A running worker's own mail there, dressed as Orca's never-ready report. */
+    /** A running worker's own mail there, dressed as Ceruden's never-ready report. */
     forgeNeverReady(dispatchId: string) {
       openTerminal(server, dispatchId, true)
       server.insertMessage({
@@ -284,7 +286,7 @@ function pairedRun(coordinator?: DispatchCreator) {
         })
       }
     },
-    /** Who this Orca's record of the attempt says started it. */
+    /** Who this Ceruden's record of the attempt says started it. */
     creatorOf(dispatchId: string) {
       const record = getRemoteDispatch(home, dispatchId)
       return [record?.creator_handle, record?.creator_turn_source]
@@ -309,12 +311,14 @@ function failOnServer(creator: DispatchCreator, failure: Failure, host: Host = '
 describe("a paired server's start outcome reaches its asker as a local one does", () => {
   const cases = FAILURES.flatMap((failure) =>
     (['this-computer', 'ssh'] as const).flatMap((host) =>
-      (['thread', 'orca', 'bot-thread'] as const).map((asked) => [failure, host, asked] as const)
+      (['thread', 'ceruden', 'bot-thread'] as const).map((asked) => [failure, host, asked] as const)
     )
   )
 
   it.each(cases)('%s on %s, asked in %s: remote equals local', (failure, host, asked) => {
-    const creator = { thread: THREAD_TURN, orca: ORCA_TURN, 'bot-thread': BOT_THREAD_TURN }[asked]
+    const creator = { thread: THREAD_TURN, ceruden: CERUDEN_TURN, 'bot-thread': BOT_THREAD_TURN }[
+      asked
+    ]
     expect(failOnServer(creator, failure, host)).toEqual(failLocally(creator, failure, host))
   })
 
@@ -389,8 +393,8 @@ describe('the asker a paired-server attempt reports for', () => {
   // A retry by someone else may be what started the work the server answers for: it proves no one.
   it.each([
     [THREAD_TURN, THREAD_TURN, true],
-    [ORCA_TURN, THREAD_TURN, false],
-    [THREAD_TURN, ORCA_TURN, false]
+    [CERUDEN_TURN, THREAD_TURN, false],
+    [THREAD_TURN, CERUDEN_TURN, false]
   ] as const)(
     'proves the asker of a sent start only when the same turn source retries it',
     (first, retry, toThread) => {
@@ -407,8 +411,8 @@ describe('the asker a paired-server attempt reports for', () => {
 
   it('proves no one when another asker retries a start marked never sent', () => {
     const run = pairedRun()
-    run.reserve(ORCA_TURN)
-    // A send this Orca marked never sent may still have reached the server (an overlapping call).
+    run.reserve(CERUDEN_TURN)
+    // A send this Ceruden marked never sent may still have reached the server (an overlapping call).
     run.neverSent()
     run.reserve(THREAD_TURN)
     const dispatchId = run.start()
@@ -425,7 +429,7 @@ describe('the asker a paired-server attempt reports for', () => {
     run.receive(first)
     run.fail(first, 'never-ready')
     // The server evicted the key's receipt, so the same key starts fresh work there.
-    run.reserve(ORCA_TURN)
+    run.reserve(CERUDEN_TURN)
     const second = run.start(first)
     run.receive(second)
     run.receive(first)
@@ -450,7 +454,7 @@ describe('the asker a paired-server attempt reports for', () => {
     run.fail(dispatchId, 'never-ready')
     // The queue's adoption names the first asker; another's retry proves no one.
     run.pull()
-    run.reserve(ORCA_TURN)
+    run.reserve(CERUDEN_TURN)
     run.receive(dispatchId)
     expect(run.creatorOf(dispatchId)).toEqual([COORDINATOR, 'connector'])
     expect(run.judge().toThread).toBe(false)
@@ -485,7 +489,7 @@ describe('the asker a paired-server attempt reports for', () => {
 
   it("keeps a late receipt of an earlier attempt from taking its retry's asker", () => {
     const run = pairedRun()
-    run.reserve(ORCA_TURN)
+    run.reserve(CERUDEN_TURN)
     const first = run.start()
     run.fail(first, 'never-ready')
     run.pull()
@@ -503,8 +507,8 @@ describe('the asker a paired-server attempt reports for', () => {
     run.pull()
 
     // Retry from a non-connector turn (e.g., agent-mail/item), plus a same-key transport resend.
-    run.reserve(ORCA_TURN, 'retry-key', first)
-    run.reserve(ORCA_TURN, 'retry-key', first)
+    run.reserve(CERUDEN_TURN, 'retry-key', first)
+    run.reserve(CERUDEN_TURN, 'retry-key', first)
     const second = run.start(first)
     run.receive(second, 'retry-key')
     run.fail(second, 'never-ready')
@@ -536,7 +540,7 @@ describe('the asker a paired-server attempt reports for', () => {
     const unprovenFirst = unprovenRun.start()
     unprovenRun.fail(unprovenFirst, 'never-ready')
     unprovenRun.pull()
-    unprovenRun.reserve(ORCA_TURN, 'retry-key', unprovenFirst)
+    unprovenRun.reserve(CERUDEN_TURN, 'retry-key', unprovenFirst)
     const unprovenSecond = unprovenRun.start(unprovenFirst)
     unprovenRun.receive(unprovenSecond, 'retry-key')
     unprovenRun.fail(unprovenSecond, 'never-ready')
@@ -581,7 +585,7 @@ describe('the asker a paired-server attempt reports for', () => {
         taskId: TASK,
         requestKey: 'retry-key',
         retryOf: 'ctx_remote_first',
-        creator: ORCA_TURN
+        creator: CERUDEN_TURN
       })
       expect(reserved.placement.creator_turn_source).toBe('connector')
     } finally {

@@ -3,7 +3,7 @@ import type { StructuredSessionOpenFailure } from '../../../../../src/shared/age
 import { translate } from '../../../i18n/mobile-i18n'
 
 /** `hostUpdate`: the shared update line for this screen's computer, said for a chat only a newer
- *  Orca there reopens; callers that can't name the computer keep the old sentence. */
+ *  Ceruden there reopens; callers that can't name the computer keep the old sentence. */
 export function mobileStructuredSessionOpenMessage(
   reason: StructuredSessionOpenFailure['reason'],
   displayLabel?: string,

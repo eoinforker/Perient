@@ -1,4 +1,4 @@
-// What `orca webhooks calls --call` and `orca webhooks check` read of a hook's calls in the cloud.
+// What `ceru webhooks calls --call` and `ceru webhooks check` read of a hook's calls in the cloud.
 import {
   matchesWebhookCall,
   type WebhookFilters

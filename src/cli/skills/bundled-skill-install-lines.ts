@@ -1,4 +1,4 @@
-// Text for `orca skills install|update` plans and results.
+// Text for `ceru skills install|update` plans and results.
 import type {
   BundledSkillOp,
   BundledSkillOpOutcome,

@@ -2,14 +2,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createOrchestrationRpcHarness } from '../rpc-test-harness'
 import { readWorkerDock } from '../../../../orchestration/dock/worker-dock-read'
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId
-} from '../../../../../../shared/agent-session/identity/orca-session-address'
+  formatCerudenSessionAddress,
+  isCerudenSessionId
+} from '../../../../../../shared/agent-session/identity/ceruden-session-address'
 import { peerCoordinatorCaller } from '../../../../orchestration/addressing/orchestration-caller-identity'
 
 const CREATOR_SESSION = '11111111-1111-4111-8111-111111111111'
 const WORKER_SESSION = '22222222-2222-4222-8222-222222222222'
-const CREATOR_PARTY = `orca_session_id:${CREATOR_SESSION}`
+const CREATOR_PARTY = `ceruden_session_id:${CREATOR_SESSION}`
 const WORKER_HANDLE = 'term_worker'
 const WORKER_PANE = 'tab_worker:bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
 const OTHER_WORKER_HANDLE = 'term_other'
@@ -31,12 +31,12 @@ describe('orchestration.taskUpdate passive --note and self-dispatch invariants',
     paneKey = WORKER_PANE,
     spec = 'Implement passive task notes'
   ) {
-    if (!isOrcaSessionId(CREATOR_SESSION)) {
+    if (!isCerudenSessionId(CREATOR_SESSION)) {
       throw new Error('Expected valid creator session UUID')
     }
     const task = state.db.createTask({ spec })
     const { dispatch } = state.db.createStartingWorkerDispatch({
-      creator: { kind: 'session', orcaSessionId: CREATOR_SESSION },
+      creator: { kind: 'session', cerudenSessionId: CREATOR_SESSION },
       maxDepth: 10,
       taskId: task.id,
       startOptions: { agent: 'codex' }
@@ -745,10 +745,10 @@ describe('orchestration.taskUpdate passive --note and self-dispatch invariants',
         'surviving PTY progress'
       )
 
-      if (!isOrcaSessionId(WORKER_SESSION)) {
+      if (!isCerudenSessionId(WORKER_SESSION)) {
         throw new Error('Expected valid worker session UUID')
       }
-      const sessionAddress = formatOrcaSessionAddress(WORKER_SESSION)
+      const sessionAddress = formatCerudenSessionAddress(WORKER_SESSION)
       const sessionTask = state.db.createTask({ spec: 'Session worker task' })
       const sessionDispatch = state.db.createDispatchContext({
         taskId: sessionTask.id,
@@ -765,7 +765,7 @@ describe('orchestration.taskUpdate passive --note and self-dispatch invariants',
             address: sessionAddress,
             terminalHandle: null,
             paneKey: null,
-            orcaSessionId: WORKER_SESSION,
+            cerudenSessionId: WORKER_SESSION,
             sessionId: WORKER_SESSION,
             workspaceId: 'repo_1::/tmp/wt'
           }

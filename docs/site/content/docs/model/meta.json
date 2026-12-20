@@ -1,10 +1,10 @@
 {
-  "title": "The Orca Model",
+  "title": "The Ceruden Model",
   "defaultOpen": true,
   "pages": [
     "worktrees",
     "multi-repo-projects",
-    "orca-yaml",
+    "ceruden-yaml",
     "secrets-and-environment",
     "tabs-panes-splits",
     "agents-sessions",

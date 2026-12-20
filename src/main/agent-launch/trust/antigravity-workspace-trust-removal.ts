@@ -5,11 +5,14 @@ import { writeFileAtomically } from '../../filesystem/atomic-file-publication'
 import { createAgentTrustOwnershipLedger } from './agent-trust-ownership-ledger'
 
 /**
- * Worker-only: removes the `trustedWorkspaces` entries Orca appended for `workspacePath`, keeping
+ * Worker-only: removes the `trustedWorkspaces` entries Ceruden appended for `workspacePath`, keeping
  * any the user had or changed. Runs on the Codex project trust worker so its reads and Windows
  * rename retries stay off Electron main. Never throws.
  */
-export function removeOrcaCreatedAntigravityTrust(ledgerPath: string, workspacePath: string): void {
+export function removeCerudenCreatedAntigravityTrust(
+  ledgerPath: string,
+  workspacePath: string
+): void {
   // Why resolve, not realpath: removal runs after the worktree directory is gone.
   const ownership = createAgentTrustOwnershipLedger(
     () => ledgerPath,

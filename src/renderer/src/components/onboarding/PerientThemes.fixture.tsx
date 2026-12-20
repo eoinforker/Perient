@@ -4,7 +4,7 @@ import {
   usePluginTerminalThemeStore,
   usePluginThemeStore
 } from '@/store/plugins/appearance/plugin-themes'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/ceruden-profiles/constants'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { PluginThemeRegistration } from '../../../../shared/plugins/artifacts/plugin-theme-artifact'
 import type { PluginTerminalThemeRegistration } from '../../../../shared/plugins/artifacts/plugin-terminal-theme-artifact'
@@ -30,7 +30,7 @@ const PLUGIN_ROOT = '../../../../../resources/plugins/launch/perient.perient-the
 
 // Load the real bundled artifacts so the gallery reflects the exact shipped Perient themes.
 const manifestModules = import.meta.glob<ThemeManifest>(
-  '../../../../../resources/plugins/launch/perient.perient-themes/orca-plugin.json',
+  '../../../../../resources/plugins/launch/perient.perient-themes/ceruden-plugin.json',
   { eager: true, import: 'default' }
 )
 const appThemeFiles = import.meta.glob<AppThemeFile>(

@@ -21,7 +21,7 @@ import { larkConversationExternalId } from './lark-message-text'
 import { LarkStateStore } from './lark-state-store'
 
 const APP_SCOUT = 'cli_a1b2c3d4e5f60001'
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('ceruden.host.secretStore')
 
 function makePromptSeam() {
   const listeners = new Set<ConversationWatchListener>()
@@ -222,19 +222,19 @@ describe('Lark prompt lifecycle', () => {
       ).toBe(true)
     )
 
-    // Group prompt raised in Orca is masked without leaking tool/summary/options.
+    // Group prompt raised in Ceruden is masked without leaking tool/summary/options.
     fake.emit({
       kind: 'prompt',
       conversation: { source: 'lark', externalId: groupExternalId },
       worktreeId: 'folder:scout',
       paneKey: 'pane:grp',
       prompt: {
-        promptId: 'prompt_orca_group',
+        promptId: 'prompt_ceruden_group',
         kind: 'approval',
         tool: 'Bash',
         summary: 'SECRET_CMD_VALUE',
         options: [{ id: 'allow', label: 'PRIVATE_OPT' }],
-        raisedBy: 'orca'
+        raisedBy: 'ceruden'
       }
     })
     await vi.waitFor(() =>
@@ -267,9 +267,9 @@ describe('Lark prompt lifecycle', () => {
       paneKey: 'pane:dm'
     }
 
-    // 1) Answered in Orca (approval with option label).
+    // 1) Answered in Ceruden (approval with option label).
     const approval: ConnectorPrompt = {
-      promptId: 'prompt_orca_ans',
+      promptId: 'prompt_ceruden_ans',
       kind: 'approval',
       tool: 'Bash',
       summary: '`pnpm test`',

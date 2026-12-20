@@ -20,14 +20,14 @@
   ]
 
   const FEATURED_IDS = [
-    'stablyai.orca-excalidraw',
-    'stablyai.orca-ayu-theme',
-    'alexpavlenko.orca-fleet-monitor',
-    'stablyai.orca-sqlite-browser',
-    'stablyai.orca-image-markup',
-    'stablyai.orca-material-icons',
-    'stablyai.orca-docx',
-    'stablyai.orca-spreadsheet'
+    'eoinforker.ceruden-excalidraw',
+    'eoinforker.ceruden-ayu-theme',
+    'alexpavlenko.ceruden-fleet-monitor',
+    'eoinforker.ceruden-sqlite-browser',
+    'eoinforker.ceruden-image-markup',
+    'eoinforker.ceruden-material-icons',
+    'eoinforker.ceruden-docx',
+    'eoinforker.ceruden-spreadsheet'
   ]
 
   const catalog = window.CERUDEN_PLUGINS_CATALOG || {
@@ -50,8 +50,8 @@
     updated: t[7] || '',
     updatedTs: t[7] ? Date.parse(t[7]) || 0 : 0,
     version: t[8] || '1.0.0',
-    minOrca: t[9] || '1.4.245',
-    repo: t[10] || 'https://github.com/stablyai/orca-community-plugins',
+    minCeruden: t[9] || '1.4.245',
+    repo: t[10] || 'https://github.com/eoinforker/ceruden-community-plugins',
     desc: t[11] || '',
     haystack: `${t[1]} ${t[0]} ${t[2]} ${t[4]} ${t[11]}`.toLowerCase()
   }))
@@ -167,7 +167,7 @@
 
     const desc = document.createElement('p')
     desc.className = 'plugin-desc'
-    desc.textContent = plugin.desc || 'Installable plugin from the Ceruden / Orca catalog.'
+    desc.textContent = plugin.desc || 'Installable plugin from the Ceruden / Ceruden catalog.'
 
     const foot = document.createElement('div')
     foot.className = 'plugin-card-foot'
@@ -388,11 +388,11 @@
 
     const meta = $('pm-meta')
     if (meta) {
-      meta.textContent = `${plugin.id} · v${plugin.version} · Requires host API >=${plugin.minOrca}`
+      meta.textContent = `${plugin.id} · v${plugin.version} · Requires host API >=${plugin.minCeruden}`
     }
 
     const desc = $('pm-desc')
-    if (desc) desc.textContent = plugin.desc || 'Installable plugin from the Ceruden / Orca catalog.'
+    if (desc) desc.textContent = plugin.desc || 'Installable plugin from the Ceruden / Ceruden catalog.'
 
     const stats = $('pm-stats')
     if (stats) {
@@ -421,8 +421,8 @@
     const openCeruden = $('pm-open-ceruden')
     if (openCeruden) openCeruden.href = deepLink(plugin, 'ceruden')
 
-    const openOrca = $('pm-open-orca')
-    if (openOrca) openOrca.href = deepLink(plugin, 'orca')
+    const openCeruden = $('pm-open-ceruden')
+    if (openCeruden) openCeruden.href = deepLink(plugin, 'ceruden')
 
     const gh = $('pm-github')
     if (gh) gh.href = plugin.repo

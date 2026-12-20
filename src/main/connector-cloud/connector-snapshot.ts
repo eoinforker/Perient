@@ -27,7 +27,7 @@ export const wirePrompt = (prompt: ConnectorPrompt): ConnectorPrompt => {
       }
 }
 
-/** A prompt too large to carry, offered as one only Orca can answer. Who raised it stays: without it
+/** A prompt too large to carry, offered as one only Ceruden can answer. Who raised it stays: without it
  *  the cloud would read it as its conversation's. */
 export const unsupported = ({
   promptId,
@@ -84,7 +84,8 @@ export function connectorSnapshot(
       working,
       prompt:
         !prompt ||
-        (prompt.raisedBy === 'orca' && !cloudFeatures.has(CONNECTOR_CLOUD_PROMPTS_AUDIENCE_FEATURE))
+        (prompt.raisedBy === 'ceruden' &&
+          !cloudFeatures.has(CONNECTOR_CLOUD_PROMPTS_AUDIENCE_FEATURE))
           ? null
           : wirePrompt(prompt),
       ...(turnId === null ? {} : { turnId }),

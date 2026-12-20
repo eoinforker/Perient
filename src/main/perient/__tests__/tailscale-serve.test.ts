@@ -1,7 +1,7 @@
 // Tests for Perient Tailscale Serve helper (adapted from pingdotgg/t3code packages/tailscale, MIT, see resources/licenses/t3code/LICENSE — unofficial, not affiliated with T3 Tools Inc.).
 
 import { describe, expect, it, vi } from 'vitest'
-import type { ProcessResult, ProcessSpec } from '@orca/process-host/process-spec'
+import type { ProcessResult, ProcessSpec } from '@ceruden/process-host/process-spec'
 import {
   buildTailscaleHttpsBaseUrl,
   checkTailscaleServeRootHolder,

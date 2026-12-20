@@ -26,8 +26,8 @@ async function waitFor<T>(read: () => T | null, label: string): Promise<T> {
   }
 }
 
-/** The card's issue menu > Open in Orca browser fails; the toast names why, never the link. */
-export const openInOrcaBrowserRefused = defineFixture({
+/** The card's issue menu > Open in Ceruden browser fails; the toast names why, never the link. */
+export const openInCerudenBrowserRefused = defineFixture({
   width: 400,
   setup: () =>
     useAppStore.setState((state) => ({

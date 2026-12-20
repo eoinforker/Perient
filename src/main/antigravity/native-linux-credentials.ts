@@ -1,4 +1,4 @@
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@ceruden/process-host'
 import { secretServiceProcessEnvironment } from '../linux-secret-service/session-bus-environment'
 import {
   decodeAntigravityKeychainValue,
@@ -29,7 +29,7 @@ function requireLinux(): void {
   }
 }
 
-/** gdbus or secret-tool, which Orca reads the keyring with, isn't installed; agy talks to the
+/** gdbus or secret-tool, which Ceruden reads the keyring with, isn't installed; agy talks to the
  *  Secret Service itself, so this says nothing about agy's own store. */
 export class AntigravityKeyringToolMissingError extends Error {
   constructor(

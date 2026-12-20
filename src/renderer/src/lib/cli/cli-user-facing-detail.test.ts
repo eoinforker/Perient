@@ -17,9 +17,9 @@ describe('formatCliUserFacingDetail', () => {
     ).toBe('CLI 註冊由 Ceruden 伺服器管理，而非在網頁瀏覽器中進行。')
     expect(
       formatCliUserFacingDetail(
-        '/usr/local/bin/orca does not point to the current Ceruden AppImage payload.'
+        '/usr/local/bin/ceruden does not point to the current Ceruden AppImage payload.'
       )
-    ).toBe('/usr/local/bin/orca 未指向目前的 Ceruden AppImage 內容。')
+    ).toBe('/usr/local/bin/ceruden 未指向目前的 Ceruden AppImage 內容。')
     expect(
       formatCliUserFacingDetail(
         'Ubuntu is no longer an installed WSL distro, so nothing is registered in it.'

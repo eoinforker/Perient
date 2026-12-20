@@ -30,7 +30,7 @@ import {
   setupChatOf,
   tellSetupHome
 } from './bots-setup-home'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { CerudenRuntimeService } from '../../ceruden-runtime'
 import { googleSetupKeyRefusedLine } from '../../../google/google-setup-key-download'
 import { noWindowAnswersGoogleCards } from '../../../google/google-card-reach'
 import { defineMethod, InvalidArgumentError, type RpcContext } from '../core'
@@ -54,10 +54,10 @@ export function googleSetupAnswerLine(card: GoogleSetupCard, values: readonly st
   return `Card google-setup/${card} answered: ${values.join(', ')}`
 }
 
-/** The line the bot reads when its owner starts a setup from Orca. */
+/** The line the bot reads when its owner starts a setup from Ceruden. */
 export function googleSetupStartLine(from: string, newApp?: true): string {
   const what = newApp ? 'Setup of a new Google app' : 'Google setup'
-  return `${what} started by your owner (from ${from}). Run \`orca bot google-setup show\` and carry on from there.`
+  return `${what} started by your owner (from ${from}). Run \`ceru bot google-setup show\` and carry on from there.`
 }
 
 /** The run's bot, named by its run's token, and who is asking. A bot reaches only its own; anything a
@@ -91,7 +91,7 @@ export function whose(
   return { botId: params.botId, actor: isAgentRpcCaller(context.caller) ? 'bot' : 'owner' }
 }
 
-const chatOf = (runtime: OrcaRuntimeService, botId: string): string | undefined =>
+const chatOf = (runtime: CerudenRuntimeService, botId: string): string | undefined =>
   setupChatOf(runtime, 'google', botId)
 
 /** A start, stamped with the caller's Home (an agent's, the chat it ran from: from outside its chats
@@ -116,7 +116,7 @@ async function startedIn(
 
 /** A card answer: the run changes, the cards follow, and the bot reads it as its next turn. */
 export async function answerGoogleSetupCard(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   botId: string,
   actor: GoogleSetupActor,
   card: GoogleSetupCard,
@@ -151,9 +151,9 @@ export async function withBlocker(context: RpcContext, botId: string, read: Goog
   return { run, blocker, keyMissing: open && keyMissing(run, google) }
 }
 
-/** Orca's reading that the key didn't arrive: the owner's card offers recovery, and the bot hears why. */
+/** Ceruden's reading that the key didn't arrive: the owner's card offers recovery, and the bot hears why. */
 export async function recordGoogleSetupKeyMissed(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   botId: string,
   reason: string
 ): Promise<void> {
@@ -263,7 +263,7 @@ export const GOOGLE_SETUP_METHODS = [
     share: SHARE_BY_BOT,
     params: GoogleSetupAnswer,
     handler: async ({ botId, card, values }, context) => {
-      // Card buttons run in the owner's Orca; an agent's CLI never answers for them.
+      // Card buttons run in the owner's Ceruden; an agent's CLI never answers for them.
       if (isAgentRpcCaller(context.caller)) {
         throw new InvalidArgumentError('Only your owner answers setup cards, in Ceruden.')
       }
@@ -280,7 +280,7 @@ export const GOOGLE_SETUP_METHODS = [
     share: SHARE_BY_BOT,
     params: GoogleSetupStart,
     handler: async ({ botId, from, newApp }, context) => {
-      // Set up Google is a button in the owner's Orca; a bot starts its own run with the CLI.
+      // Set up Google is a button in the owner's Ceruden; a bot starts its own run with the CLI.
       if (isAgentRpcCaller(context.caller)) {
         throw new InvalidArgumentError('Only your owner starts Google setup from Ceruden.')
       }

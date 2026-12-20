@@ -35,15 +35,15 @@ export function encodePairingOffer(offer: PairingOffer): string {
     throw new Error('Pairing offer exceeds safe size')
   }
   // Android camera intents and Expo Router retain custom-scheme query parameters more reliably than fragments.
-  return `orca://pair?code=${base64url}`
+  return `ceruden://pair?code=${base64url}`
 }
 
-const PAIRING_URL_PROTOCOLS = new Set(['ceruden:', 'cerufox:', 'perient:', 'orca:'])
+const PAIRING_URL_PROTOCOLS = new Set(['ceruden:', 'cerufox:', 'perient:', 'ceruden:'])
 const PAIRING_URL_PREFIXES = [
   'ceruden://pair',
   'cerufox://pair',
   'perient://pair',
-  'orca://pair'
+  'ceruden://pair'
 ] as const
 
 function isPairingSchemeUrl(value: string): boolean {
@@ -52,7 +52,7 @@ function isPairingSchemeUrl(value: string): boolean {
     lower.startsWith('ceruden://') ||
     lower.startsWith('cerufox://') ||
     lower.startsWith('perient://') ||
-    lower.startsWith('orca://')
+    lower.startsWith('ceruden://')
   )
 }
 
@@ -63,7 +63,7 @@ export function decodePairingOffer(url: string): PairingOffer {
   const code = extractPairingCodeFromUrl(url)
   if (!code) {
     throw new Error(
-      'Invalid pairing URL: must start with ceruden://pair, cerufox://pair, perient://pair, or orca://pair and include a pairing code'
+      'Invalid pairing URL: must start with ceruden://pair, cerufox://pair, perient://pair, or ceruden://pair and include a pairing code'
     )
   }
   return decodePairingBase64(code)
@@ -76,7 +76,7 @@ function extractPairingCodeFromUrl(url: string): string | null {
   } catch {
     return null
   }
-  // Exact pairing host prevents prefix matches such as orca://pairing from carrying runtime credentials.
+  // Exact pairing host prevents prefix matches such as ceruden://pairing from carrying runtime credentials.
   if (!PAIRING_URL_PROTOCOLS.has(parsed.protocol) || parsed.hostname !== 'pair') {
     return null
   }

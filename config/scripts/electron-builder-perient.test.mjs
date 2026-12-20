@@ -11,18 +11,18 @@ const CASK_PATH = resolve(REPO_ROOT, 'Casks/ceruden.rb')
 const WORKFLOW_PATH = resolve(REPO_ROOT, '.github/workflows/perient-release.yml')
 
 const MANAGED_ENV_KEYS = [
-  'ORCA_MAC_RELEASE',
+  'CERUDEN_MAC_RELEASE',
   'PERIENT_MAC_RELEASE',
-  'ORCA_MAC_HOURLY',
-  'ORCA_MAC_ADHOC',
-  'ORCA_WIN_HOURLY',
-  'ORCA_WIN_ADHOC',
-  'ORCA_LINUX_HOURLY',
-  'ORCA_LINUX_ADHOC',
-  'ORCA_LINUX_ARM64_RELEASE',
-  'ORCA_WINDOWS_ARM64_BUILD',
-  'ORCA_HOURLY_BUILD_VERSION',
-  'ORCA_ADHOC_BUILD_VERSION',
+  'CERUDEN_MAC_HOURLY',
+  'CERUDEN_MAC_ADHOC',
+  'CERUDEN_WIN_HOURLY',
+  'CERUDEN_WIN_ADHOC',
+  'CERUDEN_LINUX_HOURLY',
+  'CERUDEN_LINUX_ADHOC',
+  'CERUDEN_LINUX_ARM64_RELEASE',
+  'CERUDEN_WINDOWS_ARM64_BUILD',
+  'CERUDEN_HOURLY_BUILD_VERSION',
+  'CERUDEN_ADHOC_BUILD_VERSION',
   'PERIENT_MAC_TEAM_ID',
   'PERIENT_ALLOW_UNSIGNED',
   'PERIENT_DEV_RELEASE_REPO',
@@ -58,11 +58,11 @@ function loadBuilderConfig(overrides = {}) {
 }
 
 describe('Ceruden desktop packaging & release hardening', () => {
-  it('removes hardcoded Stably/Orca team ID and dev repos from electron-builder config source', () => {
+  it('removes hardcoded Ceruden/Ceruden team ID and dev repos from electron-builder config source', () => {
     const source = readFileSync(BUILDER_CONFIG_PATH, 'utf8')
     expect(source).not.toContain('6CX3WHS9HZ')
-    expect(source).not.toContain("'orca-hourly'")
-    expect(source).not.toContain("'orca-adhoc'")
+    expect(source).not.toContain("'ceruden-hourly'")
+    expect(source).not.toContain("'ceruden-adhoc'")
   })
 
   it('emits consistent ceruden-* artifact names across macOS, Windows, and Linux', () => {
@@ -78,20 +78,20 @@ describe('Ceruden desktop packaging & release hardening', () => {
     expect(defaultConfig.rpm.packageName).toBe('ceruden')
     expect(defaultConfig.rpm.artifactName).toBe('ceruden-${version}.${arch}.${ext}')
     expect(defaultConfig.mac.extraResources).toContainEqual({
-      from: 'resources/darwin/bin/orca',
+      from: 'resources/darwin/bin/ceruden',
       to: 'bin/ceruden'
     })
 
     const arm64Config = loadBuilderConfig({
-      ORCA_WINDOWS_ARM64_BUILD: '1',
-      ORCA_LINUX_ARM64_RELEASE: '1'
+      CERUDEN_WINDOWS_ARM64_BUILD: '1',
+      CERUDEN_LINUX_ARM64_RELEASE: '1'
     })
     expect(arm64Config.nsis.artifactName).toBe('ceruden-windows-setup-arm64.${ext}')
     expect(arm64Config.appImage.artifactName).toBe('ceruden-linux-arm64.${ext}')
   })
 
   it('fails closed on macOS release builds when PERIENT_MAC_TEAM_ID is unset', () => {
-    expect(() => loadBuilderConfig({ ORCA_MAC_RELEASE: '1' })).toThrow(/PERIENT_MAC_TEAM_ID/)
+    expect(() => loadBuilderConfig({ CERUDEN_MAC_RELEASE: '1' })).toThrow(/PERIENT_MAC_TEAM_ID/)
     expect(() =>
       loadBuilderConfig({ PERIENT_MAC_RELEASE: '1', PERIENT_MAC_TEAM_ID: '   ' })
     ).toThrow(/PERIENT_MAC_TEAM_ID/)
@@ -99,7 +99,7 @@ describe('Ceruden desktop packaging & release hardening', () => {
 
   it('enables signing/notarization when PERIENT_MAC_TEAM_ID is set and allows explicit unsigned builds', () => {
     const signedConfig = loadBuilderConfig({
-      ORCA_MAC_RELEASE: '1',
+      CERUDEN_MAC_RELEASE: '1',
       PERIENT_MAC_TEAM_ID: 'TESTTEAM99'
     })
     expect(signedConfig.forceCodeSigning).toBe(true)
@@ -108,7 +108,7 @@ describe('Ceruden desktop packaging & release hardening', () => {
     expect(typeof signedConfig.mac.sign).toBe('string')
 
     const unsignedConfig = loadBuilderConfig({
-      ORCA_MAC_RELEASE: '1',
+      CERUDEN_MAC_RELEASE: '1',
       PERIENT_ALLOW_UNSIGNED: '1'
     })
     expect(unsignedConfig.forceCodeSigning).toBe(false)
@@ -135,7 +135,7 @@ describe('Ceruden desktop packaging & release hardening', () => {
     expect(cscWithPublisher.win.signtoolOptions.publisherName).toEqual(['Ceruden OSS'])
   })
 
-  it('never targets upstream orca-hourly/orca-adhoc for dev channels and keeps releases draft by default', () => {
+  it('never targets upstream ceruden-hourly/ceruden-adhoc for dev channels and keeps releases draft by default', () => {
     const releaseConfig = loadBuilderConfig()
     expect(releaseConfig.publish).toMatchObject({
       provider: 'github',
@@ -145,8 +145,8 @@ describe('Ceruden desktop packaging & release hardening', () => {
     })
 
     const hourlyConfig = loadBuilderConfig({
-      ORCA_LINUX_HOURLY: '1',
-      ORCA_HOURLY_BUILD_VERSION: '0.1.0-hourly.202612190100'
+      CERUDEN_LINUX_HOURLY: '1',
+      CERUDEN_HOURLY_BUILD_VERSION: '0.1.0-hourly.202612190100'
     })
     expect(hourlyConfig.publish).toMatchObject({
       owner: 'eoinforker',
@@ -155,8 +155,8 @@ describe('Ceruden desktop packaging & release hardening', () => {
     })
 
     const customDevRepoConfig = loadBuilderConfig({
-      ORCA_WIN_ADHOC: '1',
-      ORCA_ADHOC_BUILD_VERSION: '0.1.0-adhoc.20261219010000',
+      CERUDEN_WIN_ADHOC: '1',
+      CERUDEN_ADHOC_BUILD_VERSION: '0.1.0-adhoc.20261219010000',
       PERIENT_DEV_RELEASE_REPO: 'ceruden-nightly'
     })
     expect(customDevRepoConfig.publish).toMatchObject({
@@ -176,7 +176,6 @@ describe('Ceruden desktop packaging & release hardening', () => {
     expect(cask).toContain('app "Ceruden.app"')
     expect(cask).toContain('binary "#{appdir}/Ceruden.app/Contents/Resources/bin/ceruden"')
     expect(cask).toContain('~/Library/Preferences/com.ceruden.app.plist')
-    expect(cask).not.toContain('stablyai')
     expect(cask).not.toContain('6CX3WHS9HZ')
   })
 

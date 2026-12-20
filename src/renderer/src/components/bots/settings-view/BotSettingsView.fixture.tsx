@@ -41,7 +41,7 @@ const builder: Bot = {
   linear: null,
   github: {},
   google: true,
-  skillProjects: ['orca', 'website'],
+  skillProjects: ['ceruden', 'website'],
   chatSessionId: null,
   createdAt: 1,
   updatedAt: 1
@@ -121,12 +121,12 @@ function stub(bot: Bot = builder): void {
       ...(params.botId
         ? {
             own: {
-              skillsDir: '/Users/owner/.orca/bots/release-notes/skills',
+              skillsDir: '/Users/owner/.ceruden/bots/release-notes/skills',
               skills: [
                 {
                   name: 'release-notes-style',
                   description: 'House style for release notes',
-                  folder: '/Users/owner/.orca/bots/release-notes/skills/release-notes-style',
+                  folder: '/Users/owner/.ceruden/bots/release-notes/skills/release-notes-style',
                   loadedBy: ['claude', 'agents']
                 }
               ],
@@ -188,12 +188,12 @@ const payments: Project = {
 
 const store = {
   projects: [payments],
-  repos: [repo('orca'), repo('website')],
+  repos: [repo('ceruden'), repo('website')],
   folderWorkspaces: [
     makeFolderWorkspace({
       id: 'fw-builder',
       name: 'Bot builder',
-      folderPath: '/Users/owner/.orca/bots/bot-builder'
+      folderPath: '/Users/owner/.ceruden/bots/bot-builder'
     })
   ]
 }
@@ -277,7 +277,7 @@ export const skills = at('panel', 'skills')
 export const sharing = at('panel', 'sharing')
 export const sharingNarrow = at('panel', 'sharing', 260)
 
-/** The bot's live link, as Orca Cloud lists it. */
+/** The bot's live link, as Ceruden Cloud lists it. */
 function sharedLink(): void {
   const runtime = window.api.runtime
   Reflect.set(window.api, 'runtime', {
@@ -291,7 +291,7 @@ function sharedLink(): void {
               value: [
                 {
                   id: 'k7Qm2xR9vTb4',
-                  url: 'https://app.onorca.dev/bots/share/k7Qm2xR9vTb4',
+                  url: 'https://app.ceruden.com/bots/share/k7Qm2xR9vTb4',
                   packageId: 'package-1',
                   name: botPackageName(builder.id),
                   createdAt: '2026-10-30T15:00:00.000Z',

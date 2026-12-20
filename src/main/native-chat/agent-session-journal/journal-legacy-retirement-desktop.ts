@@ -1,10 +1,10 @@
-import type { OrcadInstanceLock } from '../../orcad/instance-lock/orcad-instance-lock-hold'
+import type { CerudendInstanceLock } from '../../cerudend/instance-lock/cerudend-instance-lock-hold'
 
 // Only Electron preflight can nominate its acquired lock. Other hosts still run the proof.
-let desktop: OrcadInstanceLock | undefined
+let desktop: CerudendInstanceLock | undefined
 
 export async function setJournalRetirementDesktop(
-  lock: OrcadInstanceLock,
+  lock: CerudendInstanceLock,
   packaged: boolean,
   serveMode: boolean
 ): Promise<void> {
@@ -22,6 +22,6 @@ export async function setJournalRetirementDesktop(
   desktop = lock
 }
 
-export function journalRetirementDesktop(): OrcadInstanceLock | undefined {
+export function journalRetirementDesktop(): CerudendInstanceLock | undefined {
   return desktop
 }

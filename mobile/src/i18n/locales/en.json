@@ -116,7 +116,7 @@
       "loadFailed": "Could not load delivery settings. Reopen this screen to retry.",
       "saveFailed": "Could not save delivery settings. Try again.",
       "updateDesktopHint": "Pair an updated host to receive notifications on this phone.",
-      "needsNewerOrca": "Notifications on this phone need a newer version."
+      "needsNewerCeruden": "Notifications on this phone need a newer version."
     },
     "notificationDisplayTest": {
       "loadFailed": "Could not load paired desktops.",
@@ -142,7 +142,7 @@
       "noToken": "No push token is available on this phone.",
       "registrationPending": "Push registration is not ready on this desktop. Try again shortly.",
       "liveFallbackScheduled": "{{reason}} Local test scheduled. Check for the notification. Live alerts are available while Ceruden is running and connected.",
-      "needsNewerOrca": "Push notifications need a newer version."
+      "needsNewerCeruden": "Push notifications need a newer version."
     },
     "notificationSettingsScreen": {
       "loadFailed": "Could not load notification settings. Try again.",
@@ -311,7 +311,7 @@
       "updateStepsSourceCheckout": "Update it from its source checkout.",
       "updateStepsServer": "Update Ceruden on the server, then restart it.",
       "updateStepsServerOld": "This server is on an older version that doesn't support cross-machine updates. Update it once on the server itself, then you can update it from here.",
-      "orcaVersion": "Ceruden version",
+      "cerudenVersion": "Ceruden version",
       "computerNotFound": "This computer isn’t on this phone.",
       "computerRemoved": "This computer was removed.",
       "couldNotLoad": "Couldn’t load this computer.",
@@ -340,17 +340,17 @@
       "title": "Updates",
       "updateAll": "Update all",
       "doneNote": "Updated rows leave the list next time you open this screen.",
-      "orca": "Ceruden",
+      "ceruden": "Ceruden",
       "updatingTo": "Updating to {{version}}…",
       "hide": "Hide",
       "version": "Version",
-      "updateOrca": "Update Ceruden",
+      "updateCeruden": "Update Ceruden",
       "restarting": "Restarting Ceruden on {{host}}…",
       "notBack": "{{host}} hasn’t come back",
       "mayStillInstall": "It may still be installing.",
       "checkAgain": "Check again",
       "couldntUpdate": "Couldn’t update",
-      "restartOrca": "Restart Ceruden",
+      "restartCeruden": "Restart Ceruden",
       "downloading": "Downloading",
       "percent": "{{percent}}%",
       "download": "Download",
@@ -386,9 +386,9 @@
       "failure": {
         "restartToInstallFailedMac": "Could not restart to install the update. Quit and reopen Ceruden, then try again.",
         "installerStartFailed": "Could not start the update installer. Ceruden remains open.",
-        "runningInstancesCheckFailed": "Could not check for other running Ceruden instances. Ceruden remains open. Try again. If the check keeps failing, close the other Ceruden instances and background orca serve servers, then quit Ceruden to let the update install on exit. Reopen Ceruden afterwards.",
+        "runningInstancesCheckFailed": "Could not check for other running Ceruden instances. Ceruden remains open. Try again. If the check keeps failing, close the other Ceruden instances and background ceru serve servers, then quit Ceruden to let the update install on exit. Reopen Ceruden afterwards.",
         "serveRestartPrepareFailed": "Could not prepare the supervised server restart. Ceruden remains running.",
-        "serveNotSupervised": "This orca serve process was not started by an update-capable supervisor. Keep it running and update Ceruden through its service manager.",
+        "serveNotSupervised": "This ceru serve process was not started by an update-capable supervisor. Keep it running and update Ceruden through its service manager.",
         "serveUpdateIncomplete": "The server update did not complete: {{reason}}"
       }
     },
@@ -435,7 +435,7 @@
       "pasteCodeMessage": "Copy the code shown under the QR on your computer.",
       "pasteCodePlaceholder": "ceruden://pair?code=... or paste the code",
       "connecting": "Connecting…",
-      "runtimeAccessLink": "This link is for another Ceruden app. Scan the code in Settings → Mobile on your computer, or run orca pair --mobile on your server.",
+      "runtimeAccessLink": "This link is for another Ceruden app. Scan the code in Settings → Mobile on your computer, or run ceru pair --mobile on your server.",
       "couldNotPair": "Couldn’t pair",
       "pasteCode": "Paste code",
       "retry": "Try again",
@@ -632,7 +632,7 @@
       "showDetails": "Show details",
       "loading": "Loading agent sessions…",
       "showAllAgents": "Show all agents",
-      "needsNewerOrca": "Agent history needs a newer version."
+      "needsNewerCeruden": "Agent history needs a newer version."
     },
     "resumeTarget": {
       "runtimeUnavailable": "Resume from history is not available in runtime-hosted workspaces.",
@@ -1002,7 +1002,7 @@
       "scheduled": "Scheduled",
       "toggleFailed": "Couldn’t update {{name}}",
       "pairComputer": "Pair a computer to view and run automations.",
-      "needsNewerOrca": "Automations need a newer version.",
+      "needsNewerCeruden": "Automations need a newer version.",
       "loading": "Loading automations…"
     },
     "tabs": {
@@ -1051,7 +1051,7 @@
         "items_other": "{{count}} items"
       },
       "pairComputer": "Pair a computer to see its bots here.",
-      "needsNewerOrca": "Bots need a newer version.",
+      "needsNewerCeruden": "Bots need a newer version.",
       "search": "Search bots",
       "filterNeedsYou": "Needs you only",
       "filterPaused": "Paused",
@@ -1510,7 +1510,7 @@
       "repair": "Re-pair"
     },
     "desktopLinkPairing": {
-      "message": "This phone was paired with a link for another Ceruden app, so its chats are hidden. Pair again with the code in Settings → Mobile on your computer, or run orca pair --mobile on your server.",
+      "message": "This phone was paired with a link for another Ceruden app, so its chats are hidden. Pair again with the code in Settings → Mobile on your computer, or run ceru pair --mobile on your server.",
       "repair": "Pair again",
       "title": "Chats are hidden on this phone"
     },
@@ -1558,7 +1558,7 @@
       "connectTitle": "Connect your Jira account",
       "connectMessage": "Browse and start work on your assigned Jira issues directly from Tasks.",
       "connect": "Connect Jira",
-      "needsNewerOrca": "Jira needs a newer version."
+      "needsNewerCeruden": "Jira needs a newer version."
     },
     "dictationSetupSheet": {
       "loadFailed": "Failed to load",
@@ -1760,7 +1760,7 @@
       "loadingProjects": "Loading projects…",
       "newWorkspace": "New workspace",
       "create": "Create",
-      "branchChoiceNeedsNewerOrca": "Choosing a branch needs a newer version.",
+      "branchChoiceNeedsNewerCeruden": "Choosing a branch needs a newer version.",
       "noProjectsYet": "No projects yet"
     },
     "newWorktreeModal": {
@@ -1803,23 +1803,23 @@
     "setupHookTrustDrawer": {
       "scriptChangedTitle": "{{repoName}}'s setup script changed",
       "runSetupTitle": "Run setup from {{repoName}}?",
-      "description": "This repository's orca.yaml runs before the workspace starts. Only run it if you trust this repository.",
+      "description": "This repository's ceruden.yaml runs before the workspace starts. Only run it if you trust this repository.",
       "newScriptLabel": "New setup script",
       "scriptLabel": "Setup script",
       "runHooks": "Run hooks",
       "dontRun": "Don't run",
       "runArchiveTitle": "Run archive script from {{repoName}}?",
       "archiveScriptChangedTitle": "{{repoName}}'s archive script changed",
-      "archiveDescription": "This repository's orca.yaml runs before the workspace is deleted. Only run it if you trust this repository.",
-      "archiveSharedFolderDescription": "Every workspace in this project shares the folder {{folder}}. This project's orca.yaml archive script runs there before the workspace is deleted. Only run it if you trust this project.",
-      "archiveSharedFolderUnnamedDescription": "Every workspace in this project shares one folder. This project's orca.yaml archive script runs there before the workspace is deleted. Only run it if you trust this project.",
+      "archiveDescription": "This repository's ceruden.yaml runs before the workspace is deleted. Only run it if you trust this repository.",
+      "archiveSharedFolderDescription": "Every workspace in this project shares the folder {{folder}}. This project's ceruden.yaml archive script runs there before the workspace is deleted. Only run it if you trust this project.",
+      "archiveSharedFolderUnnamedDescription": "Every workspace in this project shares one folder. This project's ceruden.yaml archive script runs there before the workspace is deleted. Only run it if you trust this project.",
       "archiveScriptLabel": "Archive script",
       "newArchiveScriptLabel": "New archive script",
       "runOnce": "Run once",
       "alwaysTrust": "Always trust",
-      "alwaysTrustScope": "Always trust runs future orca.yaml changes in {{repoName}} without asking.",
+      "alwaysTrustScope": "Always trust runs future ceruden.yaml changes in {{repoName}} without asking.",
       "branchDiffersTitle": "This workspace's branch has different setup commands",
-      "branchDiffersDescription": "The workspace was created, but its setup didn't run: its branch's orca.yaml differs from what you approved. Run it in this workspace only if you trust this repository.",
+      "branchDiffersDescription": "The workspace was created, but its setup didn't run: its branch's ceruden.yaml differs from what you approved. Run it in this workspace only if you trust this repository.",
       "branchSetupLabel": "Branch's setup script"
     },
     "smartWorkspaceAdvancedFields": {
@@ -2773,7 +2773,7 @@
       "loadFailed": "Unable to load media",
       "downloading": "Downloading {{bytes}} of {{total}}",
       "loading": "Loading media...",
-      "needsNewerOrca": "Previewing media needs a newer version.",
+      "needsNewerCeruden": "Previewing media needs a newer version.",
       "updateRequired": "Update Ceruden Mobile to play media in this workspace",
       "unsupportedCodec": "Unable to play this media file. Its codec may not be supported on this device.",
       "changed": "File changed during download. Retry the preview"
@@ -2837,7 +2837,7 @@
       "updateRequired": "Update Ceruden Mobile to open PDFs",
       "opening": "Opening PDF...",
       "open": "Open PDF",
-      "needsNewerOrca": "Opening PDFs needs a newer version.",
+      "needsNewerCeruden": "Opening PDFs needs a newer version.",
       "noViewer": "No app on this phone can open PDFs"
     },
     "documentPreview": {
@@ -2845,7 +2845,7 @@
       "updateRequired": "Update Ceruden Mobile to open Office documents",
       "opening": "Opening document...",
       "open": "Open document",
-      "needsNewerOrca": "Opening Office documents needs a newer version.",
+      "needsNewerCeruden": "Opening Office documents needs a newer version.",
       "noViewer": "No app on this phone can open this document",
       "tooLarge": "Files larger than 256 MB can’t be opened on the phone",
       "attachmentNeedsUpdate": "Update Ceruden Mobile to open chat attachments in another app."
@@ -3037,7 +3037,7 @@
     },
     "contentRow": {
       "dismissCreationWarning": "Dismiss workspace creation warning",
-      "setupNeedsNewerOrca": "Setup was approved. Running it here needs a newer version.",
+      "setupNeedsNewerCeruden": "Setup was approved. Running it here needs a newer version.",
       "dismissSetupUpdateNotice": "Dismiss update notice"
     },
     "diffLineRow": {
@@ -3145,7 +3145,7 @@
       "appendEnterDescription": "Submit immediately instead of only inserting text.",
       "globalScope": "Global",
       "projectScope": "Project",
-      "longerPromptsNeedNewerOrca": "Too long for this computer. Longer prompts need a newer version."
+      "longerPromptsNeedNewerCeruden": "Too long for this computer. Longer prompts need a newer version."
     },
     "quickCommandRow": {
       "copyFailed": "Couldn't copy",
@@ -3281,7 +3281,7 @@
       "committedDiffUnavailable": "Committed diff is unavailable",
       "commitLoadFailed": "Unable to load this commit",
       "commitDiffUnavailable": "Commit diff is unavailable",
-      "needsNewerOrca": "Review needs a newer version."
+      "needsNewerCeruden": "Review needs a newer version."
     },
     "diffReviewQueue": {
       "staged": "Staged",
@@ -3716,10 +3716,10 @@
       "diskFull": "The disk on the computer running this chat is full.",
       "freeDiskSpace": "Free up space on that disk, then try again.",
       "savedInOtherFolder": "This conversation was saved in another folder.",
-      "savedByNewerOrca": "Chats were saved by a newer Ceruden.",
-      "updateOrcaToKeepUsing": "Update Ceruden to keep using them.",
-      "chatSavedByNewerOrca": "This chat was saved by a newer Ceruden.",
-      "updateOrcaToOpenChat": "Update Ceruden to open it.",
+      "savedByNewerCeruden": "Chats were saved by a newer Ceruden.",
+      "updateCerudenToKeepUsing": "Update Ceruden to keep using them.",
+      "chatSavedByNewerCeruden": "This chat was saved by a newer Ceruden.",
+      "updateCerudenToOpenChat": "Update Ceruden to open it.",
       "unsupported": "This needs a newer Ceruden on the computer running this chat. Update Ceruden there, then try again.",
       "notAvailable": "This isn't available in this chat.",
       "cannotRunHere": "Ceruden can't run this agent in a chat here.",
@@ -3860,7 +3860,7 @@
       "outsideWorkspace": "This file is outside the workspace. Open it on desktop to view it."
     },
     "linkActionSheet": {
-      "openInOrca": "Open in Ceruden browser",
+      "openInCeruden": "Open in Ceruden browser",
       "openInBrowser": "Open in system browser",
       "copyLink": "Copy link"
     },
@@ -3923,7 +3923,7 @@
       "default": "Default",
       "workspaceDefault": "Workspace default"
     },
-    "orcaCommands": {
+    "cerudenCommands": {
       "desktopOnly": "Available in the desktop app"
     },
     "terminalInputActions": {
@@ -4157,7 +4157,7 @@
       "moreModels": "More models",
       "fewerModels": "Fewer models",
       "legacyTag": "Legacy",
-      "permissionModesNeedNewerOrca": "Every chat here uses the same permissions. Choosing a mode per chat needs a newer version."
+      "permissionModesNeedNewerCeruden": "Every chat here uses the same permissions. Choosing a mode per chat needs a newer version."
     },
     "stopButton": {
       "stoppingState": "Stopping…",
@@ -4379,7 +4379,7 @@
       "antigravityOutdated": "Your Antigravity CLI is older than 1.5.15. A background subagent can be stopped when this chat goes idle, and a finished background command may not show until your next message. Run \"agy update\", then start a new chat.",
       "antigravityUpdated": "Antigravity CLI updated. Start a new chat to use the new version."
     },
-    "orcaStop": {
+    "cerudenStop": {
       "update": "Ceruden on {{machine}} restarted for an update while this response was in progress.",
       "quit": "Ceruden on {{machine}} was closed while this response was in progress.",
       "crash": "Ceruden on {{machine}} stopped unexpectedly while this response was in progress.",
@@ -4745,8 +4745,8 @@
         "notStarted": "Not started",
         "commandNotFound": "Command not found",
         "unreachable": "Can’t reach {{host}}",
-        "orcaRemoved": "Removed: restarts on next message",
-        "orcaChanged": "Changed: restarts on next message"
+        "cerudenRemoved": "Removed: restarts on next message",
+        "cerudenChanged": "Changed: restarts on next message"
       },
       "title": "MCP servers",
       "notRunning": "MCP servers connect when you send your next message.",
@@ -4777,7 +4777,7 @@
       "pasteHint": "When the browser lands on a page that won't load, copy its address and paste it here.",
       "manage": "Manage MCP servers",
       "stillFailing": "Still failing after reconnecting.",
-      "needsNewerOrca": "Update Ceruden on {{host}} to manage MCP servers here.",
+      "needsNewerCeruden": "Update Ceruden on {{host}} to manage MCP servers here.",
       "pasteHintCopyLink": "The browser couldn't open automatically. Tap Copy link, open it in your browser, then paste the final address back here."
     },
     "selectionQuote": {
@@ -5526,7 +5526,7 @@
       "generateMessage": "Generate commit message with AI",
       "reconnectingToComputer": "Reconnecting…",
       "noChanges": "No changes",
-      "stageAllNeedsNewerOrca": "Staging all changes needs a newer version. Nothing was staged."
+      "stageAllNeedsNewerCeruden": "Staging all changes needs a newer version. Nothing was staged."
     },
     "fileRows": {
       "bothModified": "Both modified",
@@ -5695,7 +5695,7 @@
     },
     "loaders": {
       "loadFailed": "Unable to load source control",
-      "needsNewerOrca": "Source control needs a newer version."
+      "needsNewerCeruden": "Source control needs a newer version."
     },
     "runners": {
       "actionFailed": "Source control action failed"
@@ -5900,7 +5900,7 @@
     },
     "createdSetupReview": {
       "hostUnsupported": "Approved. Update Ceruden on the workspace host to run setup for an existing workspace.",
-      "changedAgain": "Setup didn't run: this workspace's orca.yaml changed again since you reviewed it.",
+      "changedAgain": "Setup didn't run: this workspace's ceruden.yaml changed again since you reviewed it.",
       "runFailed": "Could not start setup."
     },
     "groupProjects_one": "Group · {{count}} project",
@@ -6130,7 +6130,7 @@
       "connectLinearTitle": "Connect your Linear account",
       "connectLinearMessage": "Browse and start work on your assigned Linear issues directly from Tasks.",
       "connectLinearButton": "Connect Linear",
-      "needsNewerOrca": "Tasks needs a newer version."
+      "needsNewerCeruden": "Tasks needs a newer version."
     },
     "options": {
       "githubDescription": "Issues and pull requests",
@@ -6200,7 +6200,7 @@
       "reply": "Reply"
     },
     "projectDetailDrawer": {
-      "repositoryNotInOrca": "Repository not in Ceruden",
+      "repositoryNotInCeruden": "Repository not in Ceruden",
       "addRepositoryFromDesktop": "{{repository}} is not added to Ceruden. Add this repository from the desktop app, then refresh mobile Tasks.",
       "openInGitHub": "Open in GitHub",
       "copyRepository": "Copy repository",
@@ -6223,7 +6223,7 @@
       "closeItem": "Close item",
       "mergePullRequest": "Merge pull request",
       "mergeRepositoryRequirement": "Merge requires this repository in Ceruden.",
-      "notInOrca": "Not in Ceruden",
+      "notInCeruden": "Not in Ceruden",
       "cloneTo": "Clone to {{host}}",
       "chooseItsFolder": "Choose its folder…"
     },
@@ -6518,7 +6518,7 @@
       "updateHost": "Update Ceruden on this host to browse Jira on mobile."
     },
     "github": {
-      "needsNewerOrca": "Editing GitHub items needs a newer version.",
+      "needsNewerCeruden": "Editing GitHub items needs a newer version.",
       "repositoryServer": "the server running this repository"
     },
     "trackerAccount": {
@@ -6679,7 +6679,7 @@
       "notSent": "Not sent; try again."
     },
     "link": {
-      "updateOrca": "Update Ceruden",
+      "updateCeruden": "Update Ceruden",
       "openRequestFailed": "Couldn’t open request",
       "botNotFound": "Bot not found",
       "openOn": "Open {{name}} On",
@@ -6703,7 +6703,7 @@
       "unreachableSingle": "Couldn’t reach {{name}}. Make sure Ceruden is running there, then try again.",
       "workspaceUnavailable": "This chat’s workspace is no longer available on {{name}}.",
       "workspaceUnavailableUnnamed": "This chat’s workspace is no longer available on your computer.",
-      "needsNewerOrca": "Opening this link needs a newer version.",
+      "needsNewerCeruden": "Opening this link needs a newer version.",
       "itemNotOpened": "Can’t open this",
       "itemNotOwner": "This work is tracked in its owner’s Ceruden. Only the agent’s owner can open it.",
       "itemMissing": "That item isn’t on this computer."
@@ -6771,7 +6771,7 @@
       "signedOut": "Signed out of Ceruden",
       "computerFoot": "Its connectors, tools and files live on {{host}}.",
       "computerDetail": "Runs this bot’s chats, tools and automations",
-      "orcaAccount": "Ceruden account",
+      "cerudenAccount": "Ceruden account",
       "folder": "Folder",
       "copyPath": "Copy path",
       "pathCopied": "Path copied",
@@ -6911,7 +6911,7 @@
       "botsOffOn": "Bots are off on {{host}}",
       "updateDesktopFirst": "Update Ceruden on {{host}} first",
       "checking": "Checking…",
-      "longerPurposeNeedsNewerOrca": "What it’s for is over 200 characters. Shorten it, or update for longer ones.",
+      "longerPurposeNeedsNewerCeruden": "What it’s for is over 200 characters. Shorten it, or update for longer ones.",
       "agentAsked": "{{bot}} asked for {{agent}}.",
       "agentAskedUnavailableOn": "{{bot}} asked for {{agent}}, which {{computer}} can’t run."
     },
@@ -7028,7 +7028,7 @@
       "starting": "Starting…",
       "peerReadReplyFrom": "{{reader}} read the reply from {{peer}}",
       "stopValue": "Stop {{value0}}",
-      "peerNeedsNewerOrca": "Adding its bots to a group needs a newer version.",
+      "peerNeedsNewerCeruden": "Adding its bots to a group needs a newer version.",
       "stoppedBeforeReply": "Stopped before replying",
       "noReply": "Ended without a reply",
       "continuedInNextMessage": "Continued with your next message",
@@ -7041,7 +7041,7 @@
       "title": "Bot templates",
       "blank": "Blank bot",
       "blankLine": "Tell it what it’s for in its first chat.",
-      "byOrca": "{{category}} · by Ceruden",
+      "byCeruden": "{{category}} · by Ceruden",
       "useTemplate": "Use template…",
       "backToTemplates": "Back to templates",
       "firstChat": "What it does first",
@@ -7533,7 +7533,7 @@
       "showPausedAction": "Show paused"
     },
     "list": {
-      "updateOrcaOn": "Update Ceruden on {{host}}",
+      "updateCerudenOn": "Update Ceruden on {{host}}",
       "cantReach": "Can’t reach {{host}}. Its bots show when it’s back.",
       "waitingFor": "Waiting for {{host}}…",
       "notConnected": "{{host}} isn’t connected. Check it on your computer.",
@@ -8205,7 +8205,7 @@
         "unverifiableDetail": "{{bot}}’s computer can’t be reached"
       },
       "copiedKey": "Key copied",
-      "needsNewerOrca": "Webhooks need a newer version."
+      "needsNewerCeruden": "Webhooks need a newer version."
     },
     "errors": {
       "generic": "Something went wrong. Try again."
@@ -8409,7 +8409,7 @@
       "valueNew": "New value",
       "valueSaved": "Saved",
       "hostMcpServers": "Your MCP servers",
-      "signInNeedsNewerOrca": "Signing in to apps needs a newer version.",
+      "signInNeedsNewerCeruden": "Signing in to apps needs a newer version.",
       "lostLogin": "Saved sign-in or key is missing"
     },
     "handToBot": {
@@ -8465,7 +8465,7 @@
       "nudgeMany": "We found {{count}} bots in {{app}}.",
       "more": "More actions",
       "makeNew": "Make a new bot instead",
-      "needsNewerOrca": "Importing bots needs a newer version."
+      "needsNewerCeruden": "Importing bots needs a newer version."
     },
     "host": {
       "errors": {
@@ -8535,8 +8535,8 @@
       "postAs": {
         "title": "Post as",
         "changeOn": "Change it on {{host}}",
-        "orcaUser": "Ceruden user",
-        "viaOrca": "{{name}} (via Ceruden)",
+        "cerudenUser": "Ceruden user",
+        "viaCeruden": "{{name}} (via Ceruden)",
         "sample": "Ship it after that",
         "linePlain": "When you reply to a Slack thread from Ceruden, it posts as {{name}}.",
         "approve": "Approve in Slack",
@@ -8729,7 +8729,7 @@
         "originAnonymous": "From a shared link",
         "back": "Back",
         "continue": "Continue",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…",
+        "linkPlaceholder": "https://app.ceruden.com/bots/share/…",
         "link": "Link",
         "paste": "Paste",
         "have": "You already have this bot",
@@ -8989,7 +8989,7 @@
         "removeConfirm": "Remove",
         "finishSetup": "Finish setup"
       },
-      "howToAskPlain": "Mention @Orca {{handle}} on an issue, or add the label bot:{{handle}}.",
+      "howToAskPlain": "Mention @Ceruden {{handle}} on an issue, or add the label bot:{{handle}}.",
       "setup": {
         "isOn": "{{name}} is on Linear",
         "checking": "Checking Linear…",
@@ -9114,8 +9114,8 @@
         "description": "Choose how {{bot}} signs in to your Gmail, Calendar and Drive.",
         "self": "Self hosted",
         "selfNote": "Your own Google app.",
-        "orca": "Ceruden hosted",
-        "orcaNote": "Sign in with Google.",
+        "ceruden": "Ceruden hosted",
+        "cerudenNote": "Sign in with Google.",
         "soon": "Soon"
       },
       "importFromTeam": "Import a setup file from your team",
@@ -9473,8 +9473,8 @@
       "reset": "Reset",
       "done": "Done",
       "noMatchingRuns": "No matching runs",
-      "needsNewerOrca": "Needed to run automations here",
-      "agentVerificationNeedsNewerOrca": "Checking this project’s agents needs a newer version."
+      "needsNewerCeruden": "Needed to run automations here",
+      "agentVerificationNeedsNewerCeruden": "Checking this project’s agents needs a newer version."
     },
     "orphanIssues": {
       "hostReselection": "Edit this automation and reselect its host before running it.",
@@ -10035,8 +10035,8 @@
     "signIn": "Sign in",
     "projectsOnly": "{{projects}} only",
     "moreFor": "More for {{name}}",
-    "moveToOrca": "Move to Ceruden",
-    "copyToOrca": "Copy to Ceruden",
+    "moveToCeruden": "Move to Ceruden",
+    "copyToCeruden": "Copy to Ceruden",
     "signInAgain": "Sign in again",
     "signOut": "Sign out",
     "workspaces": "Workspaces",
@@ -10209,8 +10209,8 @@
     "antigravityKeychainUnanswered": "The keychain didn't answer. Unlock it and try again.",
     "antigravityKeychainDenied": "Ceruden was denied access to agy's login in the keychain. Allow it when asked to show or switch accounts.",
     "antigravityMultipleSignInRequests": "Antigravity started more than one Google sign-in request.",
-    "orcaAccountOrgPolicyInvalid": "This device has an invalid organization policy ({{error}}). Contact your IT administrator.",
-    "orcaAccountOrgNotApproved": "This device is managed by your organization. Sign in with an account belonging to an approved organization.",
+    "cerudenAccountOrgPolicyInvalid": "This device has an invalid organization policy ({{error}}). Contact your IT administrator.",
+    "cerudenAccountOrgNotApproved": "This device is managed by your organization. Sign in with an account belonging to an approved organization.",
     "gitAmInProgress": "Finish or abort the git am in progress before committing.",
     "noMergeInProgress": "There is no merge in progress.",
     "googleSignInNetwork": "Ceruden couldn’t reach Google from this computer. Check your VPN, proxy or HTTPS inspection, then try again.",

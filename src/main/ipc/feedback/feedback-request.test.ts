@@ -19,7 +19,7 @@ describe('postFeedback', () => {
     setMainHttpClient(null)
   })
 
-  it('does not default FEEDBACK_API_URL to upstream orca.dev and rejects blank URLs without fetching', async () => {
+  it('does not default FEEDBACK_API_URL to upstream ceruden.com and rejects blank URLs without fetching', async () => {
     const calls: string[] = []
     setMainHttpClient({
       proxySession: () => null,

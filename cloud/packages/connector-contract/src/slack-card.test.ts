@@ -60,7 +60,7 @@ describe('validateSlackCard', () => {
         },
         {
           type: 'image',
-          url: 'https://assets.stably.ai/chart.png',
+          url: 'https://assets.ceruden.com/chart.png',
           alt: 'Release architecture diagram'
         },
         { type: 'divider' },
@@ -404,14 +404,14 @@ describe('validateSlackCard', () => {
     [
       'image with https URL and 2000-char alt',
       minimalCard({
-        blocks: [{ type: 'image', url: 'https://assets.stably.ai/a.png', alt: 'a'.repeat(2_000) }]
+        blocks: [{ type: 'image', url: 'https://assets.ceruden.com/a.png', alt: 'a'.repeat(2_000) }]
       }),
       true
     ],
     [
       'image with 2001-char alt rejected',
       minimalCard({
-        blocks: [{ type: 'image', url: 'https://assets.stably.ai/a.png', alt: 'a'.repeat(2_001) }]
+        blocks: [{ type: 'image', url: 'https://assets.ceruden.com/a.png', alt: 'a'.repeat(2_001) }]
       }),
       false
     ],
@@ -537,7 +537,7 @@ describe('validateSlackCard', () => {
 
   it('rejects non-public and reserved image URLs', () => {
     for (const url of [
-      'http://assets.stably.ai/a.png',
+      'http://assets.ceruden.com/a.png',
       'https://127.0.0.1/a.png',
       'https://localhost/a.png',
       'https://localhost./a.png',

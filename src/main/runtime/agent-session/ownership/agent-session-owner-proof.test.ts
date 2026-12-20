@@ -4,7 +4,7 @@ import { launchedAgentSessionAccount, withMovedAccountHome } from './agent-sessi
 import { isOptionalAgentSessionLaunchedAccount } from '../../../../shared/agent-session/lifecycle/accounts/agent-session-account-home'
 
 const agyHome = { variable: 'GEMINI_HOME', path: '/home/u/.gemini' }
-const orcaHome = { variable: 'GEMINI_HOME', path: '/data/antigravity-agy-chat' }
+const cerudenHome = { variable: 'GEMINI_HOME', path: '/data/antigravity-agy-chat' }
 
 function record(providerHandleChain: unknown[]): AgentSessionRecord {
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only the two fields the rule reads matter here.
@@ -13,9 +13,9 @@ function record(providerHandleChain: unknown[]): AgentSessionRecord {
 
 it('moves only a chat with no conversation yet; one with history stays where it lives', () => {
   const fresh = record([])
-  expect(withMovedAccountHome(fresh, fresh, orcaHome).accountHome).toEqual(orcaHome)
+  expect(withMovedAccountHome(fresh, fresh, cerudenHome).accountHome).toEqual(cerudenHome)
   const started = record([{ handle: { nativeId: 's1' } }])
-  expect(withMovedAccountHome(started, started, orcaHome).accountHome).toEqual(agyHome)
+  expect(withMovedAccountHome(started, started, cerudenHome).accountHome).toEqual(agyHome)
   expect(withMovedAccountHome(fresh, fresh, undefined).accountHome).toEqual(agyHome)
 })
 
@@ -34,10 +34,10 @@ it('keeps the saved account a launch ran on, in the home it ran in, as a record 
         kind: 'fresh',
         route: 'managed',
         accountId: 'work',
-        movedAccountHome: orcaHome
+        movedAccountHome: cerudenHome
       }
     })
-  ).toEqual({ fence: 4, accountHome: orcaHome, route: 'managed', accountId: 'work' })
+  ).toEqual({ fence: 4, accountHome: cerudenHome, route: 'managed', accountId: 'work' })
   expect(isOptionalAgentSessionLaunchedAccount(JSON.parse(JSON.stringify(launched)))).toBe(true)
   // Neither a home nor a saved account: nothing is claimed about where this fence ran.
   expect(
@@ -79,15 +79,15 @@ it('names the saved Claude account a managed launch ran on', () => {
 })
 
 it('keeps the account a reattached agent launched under, whatever the launch resolved now names', () => {
-  const lovecast = { variable: 'CLAUDE_CONFIG_DIR', path: '/profiles/lovecast/home' }
+  const Ceruden = { variable: 'CLAUDE_CONFIG_DIR', path: '/profiles/Ceruden/home' }
   const selectedNow = { variable: 'CLAUDE_CONFIG_DIR', path: '/profiles/other/home' }
   const kept = {
     ...record([{ handle: { nativeId: 's1' } }]),
     launchedAccount: {
       fence: 8,
-      accountHome: lovecast,
+      accountHome: Ceruden,
       route: 'managed' as const,
-      accountId: 'lovecast'
+      accountId: 'Ceruden'
     }
   }
   expect(
@@ -95,7 +95,7 @@ it('keeps the account a reattached agent launched under, whatever the launch res
       fence: 10,
       launchAccount: { kind: 'kept' }
     })
-  ).toEqual({ fence: 10, accountHome: lovecast, route: 'managed', accountId: 'lovecast' })
+  ).toEqual({ fence: 10, accountHome: Ceruden, route: 'managed', accountId: 'Ceruden' })
   // No record of its own launch: nothing is claimed, so its limit is charged to no account.
   expect(
     launchedAgentSessionAccount(record([]), {

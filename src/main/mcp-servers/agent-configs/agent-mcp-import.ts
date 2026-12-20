@@ -1,6 +1,6 @@
 // "In your agents": list the servers agents keep in their own configs, and Move or Copy one into
-// Orca's host list. Move adds first, then takes the entries out of the agents' files, so a failed
-// removal never loses the server. It takes them only from agents whose sessions get Orca's list on
+// Ceruden's host list. Move adds first, then takes the entries out of the agents' files, so a failed
+// removal never loses the server. It takes them only from agents whose sessions get Ceruden's list on
 // this host: any other agent would lose a working server, so it keeps its copy.
 import { homedir } from 'node:os'
 import { basename } from 'node:path'
@@ -17,8 +17,8 @@ import {
 } from '../../../shared/file-access/cross-platform-path'
 import { folderWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
 import { listClaudeProfileHomesAsync } from '../../claude-accounts/profiles/claude-profile-homes'
-import { getOrcaUserDataPath } from '../../codex/configuration/homes/codex-home-paths'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
+import { getCerudenUserDataPath } from '../../codex/configuration/homes/codex-home-paths'
+import { getProfileUserDataPath } from '../../ceruden-profiles/profile-storage-paths'
 import { claudeGlobalConfigFile, type AgentMcpConfigContext } from './agent-mcp-config-locations'
 import {
   discoverAgentMcpServers,
@@ -32,20 +32,20 @@ export type AgentMcpServerRow = DiscoveredMcpServer
 /** Only these workspaces; null keeps a server on everywhere. */
 export type AgentMcpServerWorkspaces = McpServerWorkspaces | null
 
-/** The host's workspace key and name for a project folder, or null when Orca doesn't know it. */
+/** The host's workspace key and name for a project folder, or null when Ceruden doesn't know it. */
 export type WorkspaceForPath = (projectPath: string) => { key: string; name: string } | null
 
 export type ImportedMcpServerScope = {
   workspaces: AgentMcpServerWorkspaces
-  /** Agents whose own copy was switched off: the server stays off for them in Orca. */
+  /** Agents whose own copy was switched off: the server stays off for them in Ceruden. */
   agentsOff: string[]
 }
 
 export type AddImportedMcpServer<T> = (
   server: BotToolServer,
   scope: ImportedMcpServerScope,
-  /** No agent copy is taken out (a Copy, or a Move whose agents Orca's list doesn't reach), so
-   *  a server Orca already has with this definition serves as is. */
+  /** No agent copy is taken out (a Copy, or a Move whose agents Ceruden's list doesn't reach), so
+   *  a server Ceruden already has with this definition serves as is. */
   keepsCopies: boolean
 ) => Promise<T>
 
@@ -62,13 +62,13 @@ export class AgentMcpServerImportError extends Error {
 
 export type AgentMcpImportHost = {
   context: AgentMcpConfigContext
-  /** Orca's data folder, which holds the managed Claude account profiles. */
+  /** Ceruden's data folder, which holds the managed Claude account profiles. */
   userDataPath: string
   /** Read only when a server is limited to project folders: it lists every workspace on the host. */
   workspaceFor: () => Promise<WorkspaceForPath>
-  /** Claude projects Orca made itself (bots' sign-in folders), never the user's. */
-  isOrcaProject: (projectPath: string) => boolean
-  /** Whether each agent's new sessions on this host get Orca's list, so Move may take its copy. */
+  /** Claude projects Ceruden made itself (bots' sign-in folders), never the user's. */
+  isCerudenProject: (projectPath: string) => boolean
+  /** Whether each agent's new sessions on this host get Ceruden's list, so Move may take its copy. */
   listReaches: (agents: readonly string[]) => Promise<AgentMcpReach>
 }
 
@@ -83,21 +83,21 @@ export function localAgentMcpImportHost(
     context: { homeDir: homedir(), env: process.env, platform: process.platform },
     userDataPath,
     workspaceFor,
-    isOrcaProject: isOrcaDataProject,
+    isCerudenProject: isCerudenDataProject,
     listReaches
   }
 }
 
-// Bots' sign-in folders under Orca's data hold Orca's own mirrors of bot tools.
-function isOrcaDataProject(projectPath: string): boolean {
-  return [getProfileUserDataPath(), getOrcaUserDataPath()].some((root) =>
+// Bots' sign-in folders under Ceruden's data hold Ceruden's own mirrors of bot tools.
+function isCerudenDataProject(projectPath: string): boolean {
+  return [getProfileUserDataPath(), getCerudenUserDataPath()].some((root) =>
     isPathInsideOrEqual(root, projectPath)
   )
 }
 
 type ImportRow = {
   found: DiscoveredAgentMcpServer
-  /** The copies Move takes out: those of agents Orca's list reaches. */
+  /** The copies Move takes out: those of agents Ceruden's list reaches. */
   removing: AgentMcpConfigSource[]
   row: AgentMcpServerRow
   scope: ImportedMcpServerScope
@@ -187,7 +187,7 @@ async function importRows(
 }
 
 const discover = (host: AgentMcpImportHost): Promise<DiscoveredAgentMcpServer[]> =>
-  discoverAgentMcpServers(host.context, host.isOrcaProject)
+  discoverAgentMcpServers(host.context, host.isCerudenProject)
 
 export async function listAgentMcpServers(host: AgentMcpImportHost): Promise<AgentMcpServerRow[]> {
   return (await importRows(host, await discover(host))).map(({ row }) => row)
@@ -216,7 +216,7 @@ async function movableRow(
   return found
 }
 
-/** Copy to Orca: the agents keep their entries. */
+/** Copy to Ceruden: the agents keep their entries. */
 export async function copyAgentMcpServer<T>(
   host: AgentMcpImportHost,
   key: string,
@@ -228,7 +228,7 @@ export async function copyAgentMcpServer<T>(
   })
 }
 
-// Orca's managed Claude accounts copy ~/.claude.json's servers forward and never drop one.
+// Ceruden's managed Claude accounts copy ~/.claude.json's servers forward and never drop one.
 async function claudeProfileCopies(
   host: AgentMcpImportHost,
   sources: readonly AgentMcpConfigSource[]
@@ -243,8 +243,8 @@ async function claudeProfileCopies(
 }
 
 /**
- * Move to Orca: adds it (limited to the workspaces a project-scoped copy was for), then removes it
- * from the files of the agents Orca's list reaches and from Orca's Claude account profiles, keeping
+ * Move to Ceruden: adds it (limited to the workspaces a project-scoped copy was for), then removes it
+ * from the files of the agents Ceruden's list reaches and from Ceruden's Claude account profiles, keeping
  * a backup of each. With no such agent it is a Copy. `confirmed`: the agents the user was shown it
  * leaves (absent from older clients); no other agent ever loses its copy.
  */

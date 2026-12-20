@@ -3,12 +3,12 @@
 import { HOST_ACCOUNT_SIGN_IN_FAILURE_COPY } from '../../shared/agent-accounts/host-account-sign-in-types'
 import { sliceAtCodeUnitLimit } from '../../shared/text/surrogate-safe-text-slice'
 import type { GoogleSignInPrompt } from '../../shared/google/google-connect-types'
-import type { LoopbackCallbackHold } from '../orca-profiles/cloud-auth/loopback-callback'
+import type { LoopbackCallbackHold } from '../ceruden-profiles/cloud-auth/loopback-callback'
 import type { SignInFlowStop } from '../runtime/caller-owned-sign-in-contract'
 import {
-  orcaCallbackOutcome,
-  orcaCallbackReceivedPage
-} from '../orca-profiles/cloud-auth/profile-cloud-callback-page'
+  cerudenCallbackOutcome,
+  cerudenCallbackReceivedPage
+} from '../ceruden-profiles/cloud-auth/profile-cloud-callback-page'
 import { englishTranslate } from '../../shared/i18n/english-translate'
 import { getRuntimeDesktopSurface } from '../runtime/construction/runtime-desktop-surface'
 
@@ -24,19 +24,19 @@ export function googleRedirectUri(port: number): string {
 export const GOOGLE_RETURN_PAGES = {
   get signedIn(): string {
     const translate = returnTranslate()
-    return orcaCallbackOutcome({
+    return cerudenCallbackOutcome({
       ok: true,
       heading: translate('bots.google.callback.signedIn', 'Signed in to Google'),
       line: translate(
-        'auth.callback.closeTabReturnOrca',
+        'auth.callback.closeTabReturnCeruden',
         'You can close this tab and return to Ceruden.'
       )
     })
   },
-  /** Says why, in the same words Orca and the CLI show. */
+  /** Says why, in the same words Ceruden and the CLI show. */
   notSignedIn: (reason: string): string => {
     const translate = returnTranslate()
-    return orcaCallbackOutcome({
+    return cerudenCallbackOutcome({
       ok: false,
       heading: translate('bots.google.callback.failed', 'Couldn’t sign in to Google'),
       line: reason
@@ -45,7 +45,7 @@ export const GOOGLE_RETURN_PAGES = {
   // An ended sign-in, so the cross the other ends show; `ok: null` is a page still waiting and has no icon.
   get cancelled(): string {
     const translate = returnTranslate()
-    return orcaCallbackOutcome({
+    return cerudenCallbackOutcome({
       ok: false,
       heading: translate('bots.google.callback.cancelled', 'Google sign-in was cancelled'),
       line: translate(
@@ -55,7 +55,7 @@ export const GOOGLE_RETURN_PAGES = {
     })
   }
 } as const
-/** A tab whose sign-in ended without an account says what Orca and the CLI say: a silent stop wins over the step that failed. */
+/** A tab whose sign-in ended without an account says what Ceruden and the CLI say: a silent stop wins over the step that failed. */
 export function googleFailedReturnPage(stopped: SignInFlowStop | null, error: unknown): string {
   if (stopped === 'cancelled') {
     return GOOGLE_RETURN_PAGES.cancelled
@@ -73,8 +73,8 @@ export function googleFailedReturnPage(stopped: SignInFlowStop | null, error: un
 export function googleReturnHold(): LoopbackCallbackHold {
   const translate = returnTranslate()
   return {
-    received: orcaCallbackReceivedPage(),
-    pending: orcaCallbackOutcome({
+    received: cerudenCallbackReceivedPage(),
+    pending: cerudenCallbackOutcome({
       ok: null,
       heading: translate('bots.toolApp.finishing', 'Finishing sign-in…'),
       line: translate('bots.google.callback.returnToFinish', 'Return to Ceruden to finish.')

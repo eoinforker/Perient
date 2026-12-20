@@ -21,12 +21,12 @@ function communityListing(
   return {
     marketplaceSourceId: 'community',
     marketplaceName: 'Ceruden Community Plugins',
-    marketplaceOwner: 'stablyai',
+    marketplaceOwner: 'eoinforker',
     marketplaceCommit: 'c',
     pluginKey: `octocat.${id}`,
     source: {
       kind: 'git',
-      url: 'https://github.com/stablyai/orca-community-plugins.git',
+      url: 'https://github.com/eoinforker/ceruden-community-plugins.git',
       ref: 'main'
     },
     description,
@@ -40,7 +40,7 @@ function communityListing(
       commit: 'd'.repeat(40),
       contentHash: 'e'.repeat(64),
       execution: 'data',
-      minimumOrca: '1.4.245',
+      minimumCeruden: '1.4.245',
       types,
       repository: `https://github.com/octocat/${id}.git`
     }
@@ -52,7 +52,7 @@ function entryFor(listing: PluginMarketplaceHostListing): PluginListEntry {
     ...pluginListEntryFromListing(
       listing,
       [listing.marketplaceSourceId],
-      'https://github.com/stablyai/orca-community-plugins.git'
+      'https://github.com/eoinforker/ceruden-community-plugins.git'
     ),
     installCountEligible: true
   }
@@ -77,7 +77,7 @@ const others = [
 function render(
   entries: readonly PluginListEntry[],
   entry = main,
-  orcaVersion = '1.4.250',
+  cerudenVersion = '1.4.250',
   fetchPreview: () => Promise<PluginPagePreview> = () => new Promise(() => undefined)
 ): React.JSX.Element {
   return (
@@ -85,7 +85,7 @@ function render(
       <PluginDetailPage
         entry={entry}
         busy={false}
-        orcaVersion={orcaVersion}
+        cerudenVersion={cerudenVersion}
         logsState={undefined}
         handlers={{
           onOpen: () => undefined,
@@ -144,14 +144,14 @@ const installedMirror = pluginListEntryFromInstalled(
     source: {
       kind: 'marketplace',
       reference:
-        'https://github.com/stablyai/orca-community-plugins.git (plugins/monospace-themes)',
-      url: 'https://github.com/stablyai/orca-community-plugins.git',
+        'https://github.com/eoinforker/ceruden-community-plugins.git (plugins/monospace-themes)',
+      url: 'https://github.com/eoinforker/ceruden-community-plugins.git',
       path: 'plugins/monospace-themes',
       authorRepository: 'https://github.com/octocat/monospace-themes.git',
       resolvedCommit: 'd'.repeat(40),
       contentHash: 'e'.repeat(64),
       marketplace: {
-        reference: 'https://github.com/stablyai/orca-community-plugins.git',
+        reference: 'https://github.com/eoinforker/ceruden-community-plugins.git',
         ref: 'main',
         resolvedCommit: 'c'
       }
@@ -199,7 +199,7 @@ const ticketBoardListing: PluginMarketplaceHostListing = {
     ...communityListing('ticket-board', '', ['worker', 'editor']).release!,
     version: '0.1.1',
     execution: 'trusted-worker',
-    minimumOrca: '1.9.0',
+    minimumCeruden: '1.9.0',
     capabilities: [...ticketBoardCapabilities],
     repository: 'https://github.com/dixitram/ticket-board.git'
   }
@@ -212,7 +212,7 @@ const ticketBoardManifest = parsePluginManifest({
   name: 'Ticket Board',
   publisher: 'dixitram',
   version: '0.1.1',
-  engines: { orca: '>=1.9.0' },
+  engines: { ceruden: '>=1.9.0' },
   pluginApi: 1,
   main: 'dist/main.js',
   contributes: {

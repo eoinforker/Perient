@@ -12,11 +12,11 @@ import {
   callRuntimeEnvironment
 } from '../requests/runtime-environment-transport-routing'
 import { rendererOrchestrationEnvelope } from '../connections/runtime-environment-shared-control-envelope'
-import { withWslOrcadAccountEnv } from '../../../wsl/orcad/wsl-orcad-account-env'
+import { withWslCerudendAccountEnv } from '../../../wsl/cerudend/wsl-cerudend-account-env'
 import {
-  observeWslOrcadHostResponse,
-  wslOrcadHostSupports
-} from '../../../wsl/orcad/wsl-orcad-host-environments'
+  observeWslCerudendHostResponse,
+  wslCerudendHostSupports
+} from '../../../wsl/cerudend/wsl-cerudend-host-environments'
 import {
   isHostSpawnFencedForWslMoveUndo,
   wslMoveUndoSpawnFencedResponse
@@ -105,12 +105,12 @@ export async function callFromWindow(
     callParams
   )
   // Every renderer request to a paired host passes this account environment boundary.
-  const accounts = await withWslOrcadAccountEnv({
+  const accounts = await withWslCerudendAccountEnv({
     environmentId: environment.id,
     method: args.method,
     params: callParams,
     hostSupports: (capability) =>
-      wslOrcadHostSupports(environment.id, capability, () =>
+      wslCerudendHostSupports(environment.id, capability, () =>
         callRuntimeEnvironment(
           getUserDataPath(),
           environment.id,
@@ -161,7 +161,7 @@ export async function callFromWindow(
     }
     throw error
   }
-  observeWslOrcadHostResponse(environment.id, args.method, response)
+  observeWslCerudendHostResponse(environment.id, args.method, response)
   recordAnswer?.(environment, args.method, response)
   return isRuntimeEnvironmentManuallyDisconnected(environment.id)
     ? manuallyDisconnectedResponse(environment)

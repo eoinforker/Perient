@@ -29,7 +29,7 @@ import { AgentConversationRefusal } from './agent-conversation-refusal'
 
 type SendRequest = { id: string; text: string; now?: boolean }
 
-/** `orca agent send`: one message into the chat an Orca session ID names, on this host, answered
+/** `ceru agent send`: one message into the chat an Ceruden session ID names, on this host, answered
  *  at admission with a receipt `agent wait` judges. Terminals are refused before any wake or write. */
 export async function sendToAgentConversation(
   ctx: RpcContext,
@@ -115,7 +115,7 @@ export function agentSendCallerKey(callerFingerprint: string): string {
 function unknownOutcome(requestId: string): OrchestrationError {
   return new OrchestrationError(
     'operation_unknown',
-    `Agent send ${requestId} may already have reached the chat; it was not sent again. Retry with the same request ID, or check the chat with \`orca agent read\`.`,
+    `Agent send ${requestId} may already have reached the chat; it was not sent again. Retry with the same request ID, or check the chat with \`ceru agent read\`.`,
     { requestId }
   )
 }
@@ -152,23 +152,23 @@ async function admitTarget(
   if (resolved.kind === 'terminal') {
     throw new AgentConversationRefusal(
       CODES.terminalUnsupported,
-      `Agent ${resolved.orcaSessionId} is a terminal agent. This Ceruden host can't send to terminal agents by ID yet; message it with \`orca orchestration send\` to its terminal handle, which \`orca agent show\` lists. Nothing was sent.`
+      `Agent ${resolved.cerudenSessionId} is a terminal agent. This Ceruden host can't send to terminal agents by ID yet; message it with \`ceru orchestration send\` to its terminal handle, which \`ceru agent show\` lists. Nothing was sent.`
     )
   }
-  const { record, store, orcaSessionId } = resolved
+  const { record, store, cerudenSessionId } = resolved
   requireStructuredAgentAudience(ctx, record.provider)
   // The session that continues the conversation now; the receipt names it, never a later one.
   const running = resolveLineageRunningSession(store, record.sessionId)
   if (running.kind === 'other-host') {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Agent ${orcaSessionId} runs on another host. Send to it there, or add \`--environment <host>\`. Nothing was sent.`
+      `Agent ${cerudenSessionId} runs on another host. Send to it there, or add \`--environment <host>\`. Nothing was sent.`
     )
   }
   if (running.kind === 'unverifiable') {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Ceruden can't verify agent ${orcaSessionId}'s current conversation after /clear. Open the agent in Ceruden and try again. Nothing was sent.`
+      `Ceruden can't verify agent ${cerudenSessionId}'s current conversation after /clear. Open the agent in Ceruden and try again. Nothing was sent.`
     )
   }
   const { sessionId } = running
@@ -176,7 +176,7 @@ async function admitTarget(
     // As the chat's own send refuses: a group member speaks through its room, for its audience.
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Agent ${orcaSessionId} belongs to a bot group. Send through the group's conversation instead. Nothing was sent.`
+      `Agent ${cerudenSessionId} belongs to a bot group. Send through the group's conversation instead. Nothing was sent.`
     )
   }
   const host = await requireInstalledStructuredHost(ctx, sessionId)
@@ -185,7 +185,7 @@ async function admitTarget(
     const command = request.text.trimEnd().toLowerCase()
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `\`orca agent send\` can't run ${command} on a chat. Clear the conversation in Ceruden instead. Nothing was sent.`
+      `\`ceru agent send\` can't run ${command} on a chat. Clear the conversation in Ceruden instead. Nothing was sent.`
     )
   }
   // Minted here on this host's clock: the chat admits only its own `<ms>-<hex>` operation shape.
@@ -199,7 +199,7 @@ async function admitTarget(
     target: {
       v: 1,
       kind: 'chat',
-      orcaSessionId,
+      cerudenSessionId,
       chat: {
         sessionId,
         operationId,
@@ -221,7 +221,7 @@ function receiptOf(
   return {
     v: 1,
     kind: 'chat',
-    orcaSessionId: target.orcaSessionId,
+    cerudenSessionId: target.cerudenSessionId,
     requestId,
     delivery,
     chat: { ...target.chat, commandFingerprint }

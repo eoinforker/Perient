@@ -223,7 +223,7 @@ export async function markReplacementCaughtUp(
       }
       await journal
         .appendItem(
-          { provider: 'orca', clientMessageId: `history-catch-up-skipped:${catchUp.linkId}` },
+          { provider: 'ceruden', clientMessageId: `history-catch-up-skipped:${catchUp.linkId}` },
           warning,
           { fence, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
         )
@@ -242,8 +242,12 @@ export async function markReplacementCaughtUp(
           readWith
         }
       : { kind: 'status', text: '', presentation: 'history-catch-up', readWith }
-  await journal.appendItem({ provider: 'orca', clientMessageId: catchUp.clientMessageId }, body, {
-    fence,
-    turnScope: AGENT_JOURNAL_THREAD_SCOPE
-  })
+  await journal.appendItem(
+    { provider: 'ceruden', clientMessageId: catchUp.clientMessageId },
+    body,
+    {
+      fence,
+      turnScope: AGENT_JOURNAL_THREAD_SCOPE
+    }
+  )
 }

@@ -8,7 +8,7 @@ import {
   pluginSourceHistoryUrl
 } from './plugin-repository-link'
 
-const MIRROR_URL = 'https://github.com/stablyai/orca-community-mirror.git'
+const MIRROR_URL = 'https://github.com/eoinforker/ceruden-community-mirror.git'
 const COMMIT = '87d2b2227e4aeb3816864d8d96b03ae276342da2'
 
 describe('pluginInstallTrustee', () => {
@@ -17,7 +17,7 @@ describe('pluginInstallTrustee', () => {
       pluginInstallTrustee({
         url: MIRROR_URL,
         publisher: 'harsh97',
-        catalogUrl: 'https://github.com/stablyai/orca-community-plugins.git'
+        catalogUrl: 'https://github.com/eoinforker/ceruden-community-plugins.git'
       })
     ).toBe('harsh97')
   })
@@ -27,9 +27,9 @@ describe('pluginInstallTrustee', () => {
       pluginInstallTrustee({
         url: MIRROR_URL,
         publisher: 'harsh97',
-        catalogUrl: 'https://github.com/mallory/orca-catalog.git'
+        catalogUrl: 'https://github.com/mallory/ceruden-catalog.git'
       })
-    ).toBe('stablyai')
+    ).toBe('eoinforker')
   })
 
   it('names the repository owner elsewhere, whatever publisher a catalog claims', () => {
@@ -37,7 +37,7 @@ describe('pluginInstallTrustee', () => {
       pluginInstallTrustee({
         url: 'git@github.com:mallory/plugin.git',
         publisher: 'harsh97',
-        catalogUrl: 'https://github.com/stablyai/orca-community-plugins.git'
+        catalogUrl: 'https://github.com/eoinforker/ceruden-community-plugins.git'
       })
     ).toBe('mallory')
   })
@@ -88,7 +88,7 @@ describe('pluginSourceHistoryUrl', () => {
 
   it('keeps the fetch source when the release names another owner', () => {
     expect(mirroredUpdateHistory('https://github.com/mallory/demo')).toBe(
-      `https://github.com/stablyai/orca-community-mirror/commits/${COMMIT}/plugins/demo`
+      `https://github.com/eoinforker/ceruden-community-mirror/commits/${COMMIT}/plugins/demo`
     )
   })
 })

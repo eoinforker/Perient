@@ -17,7 +17,7 @@ it('tells the user to quit and reopen Ceruden when an older daemon may hold the 
     </TooltipProvider>
   )
   expect(screen.getByText(/older terminal service may still be running/)).toBeTruthy()
-  expect(screen.getByText(/Quit and reopen Orca/)).toBeTruthy()
+  expect(screen.getByText(/Quit and reopen Ceruden/)).toBeTruthy()
   expect(screen.queryByText(/open a new terminal/)).toBeNull()
   expect(screen.queryByText(/unasked_daemon/)).toBeNull()
   expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy()
@@ -51,5 +51,5 @@ it('says the session runs in another tab when Retry skipped a duplicate resume',
   await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Retry' })))
   expect(screen.getByText('This agent session is already running in another tab.')).toBeTruthy()
   expect(screen.queryByText(/Still held/)).toBeNull()
-  expect(screen.queryByText(/Quit and reopen Orca/)).toBeNull()
+  expect(screen.queryByText(/Quit and reopen Ceruden/)).toBeNull()
 })

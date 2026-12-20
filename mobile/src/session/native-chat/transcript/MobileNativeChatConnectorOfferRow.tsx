@@ -119,7 +119,7 @@ export function MobileNativeChatConnectorOfferRow({
   const answer = useMobileBotOfferAnswer(offer.botId, cardId)
   const name = CONNECTOR_OFFER_NAMES[offer.source]
   const connected = connectorOfferConnected(bot, offer)
-  // The offer is in the bot's own chat, so the chat's host runs it. Google events don't go through Orca Cloud.
+  // The offer is in the bot's own chat, so the chat's host runs it. Google events don't go through Ceruden Cloud.
   const host = useMobileBotCardHost()
   const cloudStatus = useHostBotsEntry(host?.hostKey ?? null)?.connectorStatus
   const paused = connected && offer.source !== 'google' && cloudStatus === 'signed-out'

@@ -45,7 +45,7 @@ export class RendererSplitLedger {
 }
 
 const LIST_BEFORE_SPLITTING =
-  'Before splitting again, check `orca terminal list --json` for a pane with this leafId: its command may already be running.'
+  'Before splitting again, check `ceru terminal list --json` for a pane with this leafId: its command may already be running.'
 
 export function splitPanePendingError(tabId: string, leafId: string): TerminalSplitOutcomeError {
   return new TerminalSplitOutcomeError(
@@ -55,7 +55,7 @@ export function splitPanePendingError(tabId: string, leafId: string): TerminalSp
       tabId,
       splitMayStillComplete: true,
       nextSteps: [
-        `Do not split again. With an orca CLI that has --retry-split, re-run the same command with --retry-split ${leafId} to wait for this pane and get its handle.`,
+        `Do not split again. With an ceruden CLI that has --retry-split, re-run the same command with --retry-split ${leafId} to wait for this pane and get its handle.`,
         LIST_BEFORE_SPLITTING
       ]
     }

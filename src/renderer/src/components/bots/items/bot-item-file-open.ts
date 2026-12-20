@@ -1,4 +1,4 @@
-// An item's file link uses Orca's standard file-link action popover, confined to its bot's folder:
+// An item's file link uses Ceruden's standard file-link action popover, confined to its bot's folder:
 // a bot wrote the path, so unlike a chat link a click is no grant to read elsewhere or open a folder.
 // In a group's panel it opens beside the room, as the room's chat links do, not in the bot's own chat.
 import type { MouseEvent as ReactMouseEvent } from 'react'
@@ -258,8 +258,8 @@ export function openRoutedBotItemFile(
   const destination: Partial<TerminalFileOpenDeps> =
     target.destination === 'editor'
       ? { explicitDestination: 'editor' }
-      : target.destination === 'orca-browser'
-        ? { browserDestination: 'orca' }
+      : target.destination === 'ceruden-browser'
+        ? { browserDestination: 'ceruden' }
         : {}
   if (!target.confined) {
     const link = resolveNativeChatFileLink(

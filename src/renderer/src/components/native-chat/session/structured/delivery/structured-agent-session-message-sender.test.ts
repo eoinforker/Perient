@@ -769,7 +769,8 @@ describe('a send whose fate is unknown never freezes the chat', () => {
     let finishUpload!: () => void
     const prepareAttachments = <T extends { text: string }>(input: T) =>
       new Promise<T>((resolve) => {
-        finishUpload = () => resolve({ ...input, text: 'review @/host/.orca/uploads/report.pdf' })
+        finishUpload = () =>
+          resolve({ ...input, text: 'review @/host/.ceruden/uploads/report.pdf' })
       })
 
     const second = send('review @/local/report.pdf', { prepareAttachments })

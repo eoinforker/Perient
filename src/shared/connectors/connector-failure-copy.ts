@@ -1,5 +1,5 @@
-// Ported word for word from orca-cloud's connector-copy.ts (failed, botPaused) for the connectors
-// Orca runs itself. They can't mention people, so the owner reads as the cloud's fallback.
+// Ported word for word from ceruden-cloud's connector-copy.ts (failed, botPaused) for the connectors
+// Ceruden runs itself. They can't mention people, so the owner reads as the cloud's fallback.
 import type { ConnectorFailure } from './connector-failure-contract'
 
 const OWNER = 'the bot’s owner'
@@ -39,7 +39,7 @@ export function connectorFailureSentence(
   const { botName: bot } = party
   const named = failure.agentName
   const agent = named ?? 'The agent'
-  const actor = bot ?? 'Orca'
+  const actor = bot ?? 'Ceruden'
   switch (failure.category) {
     case 'signed_out':
       return `${actor} can’t use ${named ?? 'its agent'} until ${OWNER} signs in again.`

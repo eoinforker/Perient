@@ -2,7 +2,7 @@
 import { act, createElement } from 'react'
 import { create, type ReactTestRenderer } from 'react-test-renderer'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createOrcaSessionId } from '../../../../../../src/shared/agent-session/identity/orca-session-address'
+import { createCerudenSessionId } from '../../../../../../src/shared/agent-session/identity/ceruden-session-address'
 import type { AgentMessageSender } from '../../../../../../src/shared/agent-session/journal/agent-session-message-source'
 import { workerMailFixture } from '../../../../../../src/shared/agent-session/orchestration-mail.test-fixture'
 import type { AgentSenderPublication } from '../../../../../../src/shared/orchestration/mailbox/agent-sender-associations'
@@ -51,8 +51,8 @@ vi.mock('../../../../components/icons/MobileAgentIcon', () => ({
     createElement('mock-agent-icon', { testID: 'mock-agent-icon', ...props })
 }))
 
-const SESSION_HOME = createOrcaSessionId(() => '11111111-1111-4111-8111-111111111111')
-const SESSION_SIDE = createOrcaSessionId(() => '22222222-2222-4222-8222-222222222222')
+const SESSION_HOME = createCerudenSessionId(() => '11111111-1111-4111-8111-111111111111')
+const SESSION_SIDE = createCerudenSessionId(() => '22222222-2222-4222-8222-222222222222')
 
 const makeBot = (
   id: string,
@@ -72,9 +72,9 @@ const sessionSender = (
   extra?: Partial<AgentMessageSender>
 ): AgentMessageSender => ({
   party: {
-    address: `orca_session_id:${sessionId}`,
+    address: `ceruden_session_id:${sessionId}`,
     terminalHandle: null,
-    orcaSessionId: sessionId
+    cerudenSessionId: sessionId
   },
   name,
   agent: 'claude',
@@ -123,7 +123,7 @@ function publish(
   })
 }
 const chat = (sessionId: string, worktreeId: string) => ({
-  identity: `orca_session_id:${sessionId}`,
+  identity: `ceruden_session_id:${sessionId}`,
   paneKey: `chat:${sessionId}`,
   worktreeId,
   sessionId
@@ -191,7 +191,7 @@ describe('MobileAgentMessageBotAvatar', () => {
     const local = sessionSender(SESSION_SIDE, 'Reviewer')
     const peer = {
       ...local,
-      party: { ...local.party, orcaSessionId: null },
+      party: { ...local.party, cerudenSessionId: null },
       bot: true,
       botAvatar: 'mascot:A1'
     } as const
@@ -212,7 +212,7 @@ describe('MobileAgentMessageBotAvatar', () => {
     })
     const source = makeSource(host, worktree, store)
     const terminal = {
-      party: { address: 'term', terminalHandle: 'term', orcaSessionId: null },
+      party: { address: 'term', terminalHandle: 'term', cerudenSessionId: null },
       name: 'Tool',
       agent: 'codex'
     } as const

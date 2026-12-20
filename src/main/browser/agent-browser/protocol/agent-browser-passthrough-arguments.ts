@@ -49,7 +49,7 @@ export function splitAgentBrowserCommandLine(
 }
 
 // agent-browser's global options (0.39 through 0.43). It reads them anywhere in argv, even after
-// a command, and they choose the browser, session and launch, which Orca owns.
+// a command, and they choose the browser, session and launch, which Ceruden owns.
 const GLOBAL_OPTIONS = new Set([
   '--action-policy',
   '--allow-file-access',
@@ -123,10 +123,10 @@ const TAB_HINT = 'Use the typed tab commands (tab list, tab create, tab switch, 
 const VIEWPORT_HINT = 'Use the typed viewport or set device command.'
 const NOT_THE_PAGE = 'It acts outside the selected Ceruden page.'
 const COOKIE_CLEAR_HINT =
-  "It clears every site's cookies and signs the user out everywhere. Use `orca cookie delete --name <name> --domain <domain>`."
+  "It clears every site's cookies and signs the user out everywhere. Use `ceru cookie delete --name <name> --domain <domain>`."
 
-// Commands that leave Orca's page: connect/tab/window/close retarget or create targets behind
-// Orca's tab model; inspect opens the system browser; stream serves an unguarded command relay;
+// Commands that leave Ceruden's page: connect/tab/window/close retarget or create targets behind
+// Ceruden's tab model; inspect opens the system browser; stream serves an unguarded command relay;
 // auth types agent-browser's saved logins into any URL; the rest act on the machine.
 const REFUSED_COMMANDS = new Map<string, string>([
   ['connect', NOT_THE_PAGE],
@@ -155,7 +155,7 @@ function refuse(what: string, hint: string): never {
   throw new BrowserError('invalid_argument', `exec does not run ${what}. ${hint}`)
 }
 
-/** Refuses raw agent-browser lines that would move the helper off Orca's selected page. */
+/** Refuses raw agent-browser lines that would move the helper off Ceruden's selected page. */
 export function assertAgentBrowserPassthroughStaysOnPage(
   args: readonly string[],
   options?: { blockCookies?: boolean }

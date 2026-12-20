@@ -2,7 +2,7 @@
 
 import * as http from 'node:http'
 import type { AddressInfo } from 'node:net'
-import { isLoopbackBindHost } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-bind-address'
+import { isLoopbackBindHost } from '../../../shared/remote-runtime/cerudend-lifecycle/cerudend-bind-address'
 import { closeTargetSafely, formatBaseUrl, sendJson } from './http-codec'
 import { dispatchShoulderRequest } from './http-routes'
 import { createHostAllowlist, hasControlChars } from './request-guards'

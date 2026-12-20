@@ -22,7 +22,7 @@ import {
 } from '../../../../../../shared/orchestration/orchestration-timing-budgets'
 import { buildOrchestrationTaskDisplayMetadata } from '../../../../../../shared/orchestration/orchestration-task-display'
 import { assertWorkerStartTaskSpecWithinPromptBudget } from './start/admission/worker-start-prompt-budget'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../../shared/agent-session/identity/orca-session-address-prefix'
+import { CERUDEN_SESSION_ADDRESS_PREFIX } from '../../../../../../shared/agent-session/identity/ceruden-session-address-prefix'
 import { ORCHESTRATION_SESSION_CALLER_ERROR_CODES as SESSION_CODES } from '../../../../../../shared/orchestration/orchestration-session-caller-codes'
 import { resolveDispatchCreator } from '../runs/dispatch-creator'
 import { checkedWorkerOrigin, withCheckedWorkerOrigin } from '../../bots-items-worker-origin'
@@ -162,8 +162,8 @@ export async function prepareWorkerStart(
       '--timeout-ms is too large for worker-start transport grace; the derived timeout must fit within the timer limit.'
     )
   }
-  if (params.on && params.terminal?.startsWith(ORCA_SESSION_ADDRESS_PREFIX)) {
-    // Refused here, before any remote call: an Orca session ID names a chat only on its own host.
+  if (params.on && params.terminal?.startsWith(CERUDEN_SESSION_ADDRESS_PREFIX)) {
+    // Refused here, before any remote call: an Ceruden session ID names a chat only on its own host.
     throw new OrchestrationError(
       SESSION_CODES.hostBoundary,
       `${params.terminal} names a chat by its Ceruden session ID, which identifies it only on the host that runs it. Run worker-start on that host. No effects were applied.`,
@@ -195,7 +195,7 @@ export async function prepareWorkerStart(
       { effectsApplied: false }
     )
   }
-  // A paired Orca's new-child nests under its own workspace, named by the parent it sends.
+  // A paired Ceruden's new-child nests under its own workspace, named by the parent it sends.
   // A retry without --worktree may inherit the retried Dispatch's workspace below.
   if (params.worktree !== undefined || !params.retryOf) {
     assertPeerWorkerPlacement(orchestrationCaller, followUp, params, placement)

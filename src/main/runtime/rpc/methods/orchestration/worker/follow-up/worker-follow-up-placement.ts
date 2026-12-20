@@ -1,6 +1,6 @@
 import { resolveResumeLaunchRecipe } from '../../../../../../../shared/agent-launch/choices/resume-launch-recipe'
 import type { AgentLaunchPreferences } from '../../../../../../../shared/agent-session/lifecycle/operations/agent-session-host-authority'
-import type { OrcaRuntimeService } from '../../../../../orca-runtime'
+import type { CerudenRuntimeService } from '../../../../../ceruden-runtime'
 import type { OrchestrationDb } from '../../../../../orchestration/db/orchestration-db'
 import { OrchestrationError } from '../../../../../orchestration/orchestration-error'
 import type { OrchestrationPartyIdentity as OrchestrationParty } from '../../../../../../../shared/orchestration/mailbox/orchestration-party-identity'
@@ -46,7 +46,7 @@ export type WorkerFollowUp = {
   earlierWork?: string
 }
 
-/** `userOpened`: the user's own tab, which stays theirs and is never closed by Orca. */
+/** `userOpened`: the user's own tab, which stays theirs and is never closed by Ceruden. */
 export type ReopenedWorker = {
   handle: string
   chat: boolean
@@ -59,7 +59,7 @@ export type ReopenedWorker = {
 
 /** Resume a closed terminal worker's conversation in a new background tab; never a shell. Null: start a fresh agent. */
 export async function reopenWorkerTerminal(
-  runtime: Pick<OrcaRuntimeService, 'resumeAgentSessionInWorkspace'>,
+  runtime: Pick<CerudenRuntimeService, 'resumeAgentSessionInWorkspace'>,
   worktreeId: string,
   session: WorkerResumeSession,
   dispatchId: string,
@@ -134,7 +134,7 @@ export function placedWorkerParty(
  *  Its custody identity comes from the worker when its row was released or stays external. */
 export async function reopenWorkerChat(
   runtime: Pick<
-    OrcaRuntimeService,
+    CerudenRuntimeService,
     'ensureStructuredAgentSessionHost' | 'publishStructuredAgentSessionTab' | 'chatTabPersonOf'
   >,
   db: OrchestrationDb,
@@ -153,7 +153,7 @@ export async function reopenWorkerChat(
   // A `/clear` moved the conversation on; reopen the session that runs it now.
   const running = structuredWorkerSession(identity)
   const sessionId = running.kind === 'here' ? running.sessionId : identity.sessionId
-  // A chat Orca's release left asleep stays Orca's; an external chat or a tab the user brought back stays theirs.
+  // A chat Ceruden's release left asleep stays Ceruden's; an external chat or a tab the user brought back stays theirs.
   const userOpened =
     externalCustody ||
     (host.isSessionTabVisible(sessionId) &&
@@ -174,7 +174,7 @@ export async function reopenWorkerChat(
 
 /** Recheck the exact chat and its placement just before claiming the follow-up. */
 export function prepareRetainedWorkerChat(
-  runtime: Pick<OrcaRuntimeService, 'publishStructuredAgentSessionTab' | 'chatTabPersonOf'>,
+  runtime: Pick<CerudenRuntimeService, 'publishStructuredAgentSessionTab' | 'chatTabPersonOf'>,
   db: OrchestrationDb,
   selected: RetainedWorkerTerminal,
   worktreeId: string | undefined,

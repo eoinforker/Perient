@@ -19,7 +19,7 @@ export function translateHostAccessLinkError(
     case 'extra-text-or-quotes':
       return t(
         'auto.lib.remotePairingCopy.extraTextOrQuotes',
-        'Remove surrounding quotes or extra text around the orca://pair?... link.'
+        'Remove surrounding quotes or extra text around the ceruden://pair?... link.'
       )
     case 'whitespace-in-code':
       return t(
@@ -99,7 +99,7 @@ export function translateRemotePairingFailureDescription(
       return t(
         'auto.components.settings.RuntimeHostAccessForm.identityMismatchHelp',
         'Ceruden reached {{endpoint}}, but that host does not match this link. Generate a new link on the other host.',
-        { endpoint: endpoint ?? 'Orca' }
+        { endpoint: endpoint ?? 'Ceruden' }
       )
     case 'access-link-invalid':
       return t(
@@ -130,7 +130,7 @@ export function translateRemotePairingFailureDescription(
       return t(
         'auto.components.settings.RuntimeHostAccessForm.unavailableHelp',
         'Make sure Ceruden is running on the other host and that the network or SSH tunnel can reach {{endpoint}}.',
-        { endpoint: endpoint ?? 'Orca' }
+        { endpoint: endpoint ?? 'Ceruden' }
       )
   }
 }

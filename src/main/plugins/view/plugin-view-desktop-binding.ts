@@ -1,7 +1,7 @@
 import { app, nativeImage, type BrowserWindow } from 'electron'
 import { posix, win32 } from 'node:path'
 import { relativePathInsideRoot } from '../../../shared/file-access/cross-platform-path'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { CerudenRuntimeService } from '../../runtime/ceruden-runtime'
 import { appWindowByKey, isAppWindowRendererCrashed } from '../../window/app-window-registry'
 import { safelyRevealWindow } from '../../window/activation/focus-existing-window'
 import { MAIN_WINDOW_KEY } from '../../../shared/window-ownership/window-claims'
@@ -23,7 +23,7 @@ export function bindPluginDesktopViews(
   serveMode: boolean,
   service: PluginService,
   getMainWindow: () => BrowserWindow | null,
-  runtime: OrcaRuntimeService
+  runtime: CerudenRuntimeService
 ): void {
   setPluginFrameGuestLogSink((pluginKey) => service.captureLog(pluginKey))
   if (serveMode) {

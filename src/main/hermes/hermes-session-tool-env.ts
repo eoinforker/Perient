@@ -1,5 +1,5 @@
-// Hermes runs every chat's tools in one gateway per profile. Orca's plugin there hands each tool the
-// environment Orca wrote for its session (Hermes' per-session env hook, 0.23.1+), read at each spawn.
+// Hermes runs every chat's tools in one gateway per profile. Ceruden's plugin there hands each tool the
+// environment Ceruden wrote for its session (Hermes' per-session env hook, 0.23.1+), read at each spawn.
 import { randomBytes } from 'node:crypto'
 import { access, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -40,7 +40,7 @@ export const publishHermesSessionToolEnv: PublishSharedToolProcessSessionEnv = a
     )
   }
   const home = await chatProfileHome(env)
-  // Without Orca's plugin loaded in this profile nothing reads the file; its tools keep no identity.
+  // Without Ceruden's plugin loaded in this profile nothing reads the file; its tools keep no identity.
   const installed = home !== null && (await pluginEnabled(home))
   if (mustReach) {
     assertBotToolsCanBeReached(installed, agentVersion)
@@ -80,7 +80,7 @@ export const publishHermesSessionToolEnv: PublishSharedToolProcessSessionEnv = a
     })
 }
 
-/** What keeps a Hermes chat launched with `env` from running Orca commands as itself, or null. */
+/** What keeps a Hermes chat launched with `env` from running Ceruden commands as itself, or null. */
 export const hermesSessionEnvGap: SharedToolProcessSessionEnvGap = async ({
   env,
   agentVersion
@@ -115,7 +115,7 @@ async function writeStaged(file: string, values: Readonly<Record<string, string 
   await rename(staged, file)
 }
 
-/** A bot's tools carry its limits only through Orca's plugin, on a Hermes with per-session env,
+/** A bot's tools carry its limits only through Ceruden's plugin, on a Hermes with per-session env,
  *  in a gateway that loaded this build's plugin (reloaded in place when it predates it). */
 function assertBotToolsCanBeReached(installed: boolean, version: string | undefined): void {
   if (!installed) {

@@ -7,7 +7,7 @@ import { TAKEN } from './bot-turn-rules.test-fixture'
 const OLD_LAYOUT_RULES_BLOCK = [
   '## Tools',
   '',
-  '- List projects with `orca repo list`.',
+  '- List projects with `ceru repo list`.',
   '',
   '## Rules',
   '',

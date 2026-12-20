@@ -1,6 +1,6 @@
 /*
  * Dev-only preview stylesheet scoping Perient's candidate theme blends onto
- * Orca's real CSS custom properties and real component DOM selectors.
+ * Ceruden's real CSS custom properties and real component DOM selectors.
  *
  * Adapted from:
  * - raphaelsalaja/pond (MIT): oklch contact shadows, inset dark hairlines,
@@ -10,7 +10,7 @@
  *   fading top-edge hairline gradient.
  *
  * Intentionally contains zero :has() rules and zero universal sibling selectors
- * to match Orca's check-has-restyle-scope.mjs rules.
+ * to match Ceruden's check-has-restyle-scope.mjs rules.
  */
 
 /* Shared Pond motion & elevation primitives */
@@ -374,7 +374,7 @@
 
 /* ============================================================================
  * MIX 3 — SPLIT ATELIER (Literal 1 + 2: Hazel walnut frame + Daylight sheet)
- * Uses Orca's native .nc-l variant on [data-workspace-shell-content]!
+ * Uses Ceruden's native .nc-l variant on [data-workspace-shell-content]!
  * ============================================================================ */
 [data-perient-preview='split'] {
   --shell-card-radius: 13px;
@@ -645,7 +645,7 @@
   z-index: 50;
 }
 
-/* Tactile Pond contact shadow on real Orca composer card */
+/* Tactile Pond contact shadow on real Ceruden composer card */
 [data-perient-themed='true'] .native-chat-composer-card {
   box-shadow: var(--perient-composer-shadow);
   border-radius: 13px;
@@ -654,13 +654,13 @@
     border-color var(--perient-duration-snap) var(--perient-easing-snap);
 }
 
-/* Subtle Pond --ds-gloss on real Orca primary send buttons */
+/* Subtle Pond --ds-gloss on real Ceruden primary send buttons */
 [data-perient-themed='true'] button[aria-label='Send'] {
   background-image: var(--perient-gloss);
   box-shadow: var(--perient-send-shadow);
 }
 
-/* Real Orca floating BrowserAnnotateToolPalette — Pond glass + Butterfly fading hairline */
+/* Real Ceruden floating BrowserAnnotateToolPalette — Pond glass + Butterfly fading hairline */
 [data-perient-themed='true'] [data-browser-annotate-palette] {
   border-radius: 13px;
   background-color: var(--floating-surface);
@@ -681,7 +681,7 @@
   background-color: transparent;
 }
 
-/* Re-evaluate Orca's chat canvas & ink cleanly inside scoped preview roots */
+/* Re-evaluate Ceruden's chat canvas & ink cleanly inside scoped preview roots */
 [data-perient-preview='daylight'] .native-chat-appearance,
 [data-perient-preview='hazel'] .native-chat-appearance,
 [data-perient-preview='north'] .native-chat-appearance {
@@ -760,7 +760,7 @@
   color: #16140f;
 }
 
-[data-perient-preview='split'] .perient-split-toolbar [data-orca-browser-address-bar='true'] {
+[data-perient-preview='split'] .perient-split-toolbar [data-ceruden-browser-address-bar='true'] {
   color: #16140f;
 }
 

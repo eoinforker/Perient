@@ -25,9 +25,9 @@ import { getStudioPreviewPalette, type PreviewVariantId } from './studio-preview
 const noop = (): void => {}
 
 /**
- * Orca browser pane upgraded with OpenDesign's direct-manipulation UX/UI editor
+ * Ceruden browser pane upgraded with OpenDesign's direct-manipulation UX/UI editor
  * (ManualEditPanel + measurement guides + anchored comment thread, Apache-2.0)
- * alongside Orca's real floating BrowserAnnotateToolPalette.
+ * alongside Ceruden's real floating BrowserAnnotateToolPalette.
  */
 export function StudioDesignPane({ variant }: { variant: PreviewVariantId }): React.JSX.Element {
   const boundsRef = useRef<HTMLDivElement>(null)
@@ -37,7 +37,7 @@ export function StudioDesignPane({ variant }: { variant: PreviewVariantId }): Re
 
   return (
     <div className="flex min-w-0 flex-[1.34] flex-col bg-background text-foreground">
-      {/* Real Orca TabBar */}
+      {/* Real Ceruden TabBar */}
       <div className="@container/tab-strip flex h-(--workspace-tab-row-height) shrink-0 items-center justify-between border-b border-strip-border bg-tab-bar pr-2">
         <div className="min-w-0 flex-1">
           <DndContext>
@@ -199,7 +199,7 @@ export function StudioDesignPane({ variant }: { variant: PreviewVariantId }): Re
           }}
         >
           <StudioCanvasPreview palette={palette} />
-          {/* Real Orca floating Annotate tool palette */}
+          {/* Real Ceruden floating Annotate tool palette */}
           <BrowserAnnotateToolPalette
             boundsRef={boundsRef}
             pageId={null}

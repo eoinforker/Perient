@@ -65,7 +65,7 @@ export const ORCHESTRATION_WORKER_LAUNCH_HANDLER: Record<string, CommandHandler>
     const item = getOptionalStringFlag(flags, 'item')
     const forQuestion = getOptionalStringFlag(flags, 'for')
     const on = getPresentStringFlag(flags, 'on')
-    // With --on the terminal lives on that server, so this Orca's tabs cannot name it.
+    // With --on the terminal lives on that server, so this Ceruden's tabs cannot name it.
     const terminal = terminalFlag
       ? await resolveRecipientReference(client, terminalFlag, {
           remote: Boolean(on),

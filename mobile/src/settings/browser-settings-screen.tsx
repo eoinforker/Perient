@@ -21,7 +21,7 @@ function linkModeOptions(
       subtitle: t('settings.browserSettingsScreen.askHint', 'Pick a browser or copy the link')
     },
     {
-      value: 'orca-browser',
+      value: 'ceruden-browser',
       label: t('settings.browserSettingsScreen.desktopBrowser', 'Ceruden browser on desktop'),
       subtitle: t('settings.browserSettingsScreen.desktopHint', 'Streamed from your computer')
     },

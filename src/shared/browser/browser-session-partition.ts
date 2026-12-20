@@ -1,1 +1,1 @@
-export const ORCA_BROWSER_PARTITION = 'persist:orca-browser'
+export const CERUDEN_BROWSER_PARTITION = 'persist:ceruden-browser'

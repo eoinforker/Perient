@@ -19,7 +19,8 @@ import {
   isWslHostDistroDown
 } from '@/lib/workspace/wsl-host-windows-drive-watch'
 
-export const ORCA_EDITOR_REQUEST_RELOAD_FROM_DISK_EVENT = 'orca:editor-request-reload-from-disk'
+export const CERUDEN_EDITOR_REQUEST_RELOAD_FROM_DISK_EVENT =
+  'ceruden:editor-request-reload-from-disk'
 
 export type EditorRequestReloadFromDiskDetail = { fileId: string; claim: () => void }
 
@@ -71,14 +72,17 @@ function isReloadRequestDetail(value: unknown): value is EditorRequestReloadFrom
 export function requestEditorReloadFromDisk(fileId: string): void {
   let claimed = false
   window.dispatchEvent(
-    new CustomEvent<EditorRequestReloadFromDiskDetail>(ORCA_EDITOR_REQUEST_RELOAD_FROM_DISK_EVENT, {
-      detail: {
-        fileId,
-        claim: () => {
-          claimed = true
+    new CustomEvent<EditorRequestReloadFromDiskDetail>(
+      CERUDEN_EDITOR_REQUEST_RELOAD_FROM_DISK_EVENT,
+      {
+        detail: {
+          fileId,
+          claim: () => {
+            claimed = true
+          }
         }
       }
-    })
+    )
   )
   if (!claimed) {
     void runEditorReloadFromDisk(fileId, () => undefined)
@@ -135,8 +139,8 @@ export function useEditorPanelReloadFromDisk({
       detail.claim()
       reloadFromDisk()
     }
-    window.addEventListener(ORCA_EDITOR_REQUEST_RELOAD_FROM_DISK_EVENT, handler)
-    return () => window.removeEventListener(ORCA_EDITOR_REQUEST_RELOAD_FROM_DISK_EVENT, handler)
+    window.addEventListener(CERUDEN_EDITOR_REQUEST_RELOAD_FROM_DISK_EVENT, handler)
+    return () => window.removeEventListener(CERUDEN_EDITOR_REQUEST_RELOAD_FROM_DISK_EVENT, handler)
   }, [activeFileId, eligible, isVisible, reloadFromDisk])
 
   const paused = useEditorFileWatchPaused(eligible ? activeFile : null)

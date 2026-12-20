@@ -87,7 +87,7 @@ describe('phone task formatters', () => {
           updatedAt: '',
           author: null,
           repoId: 'r1',
-          repoName: 'orca',
+          repoName: 'ceruden',
           additions: 10,
           deletions: 2,
           changedFiles: 1
@@ -100,7 +100,7 @@ describe('phone task formatters', () => {
       key: 'gh:1',
       provider: 'github' as const,
       title: 'PR',
-      subtitle: 'orca #7',
+      subtitle: 'ceruden #7',
       status: 'Open',
       updatedAt: '',
       source: {
@@ -114,7 +114,7 @@ describe('phone task formatters', () => {
         updatedAt: '',
         author: null,
         repoId: 'r1',
-        repoName: 'orca'
+        repoName: 'ceruden'
       }
     }
     expect(hostedBranchSummary(githubPr, enT)).toEqual({ head: 'unknown head', base: 'base' })
@@ -144,7 +144,7 @@ describe('phone task formatters', () => {
     expect(buildPartialRepositoryNotice(2, 5, enT)).toBe('2 of 5 repositories failed to load.')
     expect(buildPartialRepositoryNotice(2, 5, zhT)).toBe('共 5 個存放庫，其中 2 個載入失敗。')
 
-    expect(setupSourceLabel('orca.yaml', zhT)).toBe('orca.yaml')
+    expect(setupSourceLabel('ceruden.yaml', zhT)).toBe('ceruden.yaml')
     expect(setupSourceLabel('legacy', enT)).toBe('local hooks')
     expect(setupSourceLabel('legacy', zhT)).toBe('本機鉤子')
     expect(setupSourceLabel('repo', zhT)).toBe('存放庫鉤子')

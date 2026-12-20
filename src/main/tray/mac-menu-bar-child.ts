@@ -1,6 +1,6 @@
 import type { ChildProcessWithoutNullStreams } from 'node:child_process'
 import { dirname, join } from 'node:path'
-import { spawnProcess } from '@orca/process-host'
+import { spawnProcess } from '@ceruden/process-host'
 
 export function spawnMenuBarChild(
   spawn = spawnProcess,
@@ -17,7 +17,7 @@ export function spawnMenuBarChild(
         'Ceruden Menu Bar.app',
         'Contents',
         'MacOS',
-        'orca-menu-bar'
+        'ceruden-menu-bar'
       ),
     args: qa ? ['--qa'] : [],
     stdio: 'pipe'

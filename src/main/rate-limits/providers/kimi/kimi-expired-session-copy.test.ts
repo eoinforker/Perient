@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { KimiHomeResolution } from '../../../kimi/kimi-runtime-home'
-import { createOrcaI18n, type OrcaI18n } from '../../../../shared/i18n/orca-i18n-instance'
+import { createCerudenI18n, type CerudenI18n } from '../../../../shared/i18n/ceruden-i18n-instance'
 import { formatRateLimitUserFacingError } from '../../../../shared/agent-usage/status-copy/rate-limit-user-facing-error'
 import {
   formatKimiSessionExpired,
@@ -26,22 +26,22 @@ function readCatalog(locale: string): Record<string, unknown> {
 async function translatorFor(
   englishResources: Record<string, unknown>,
   locale?: string
-): Promise<OrcaI18n['translate']> {
-  const orca = createOrcaI18n({
+): Promise<CerudenI18n['translate']> {
+  const ceruden = createCerudenI18n({
     englishResources,
     loadCatalog: (language) =>
       language === locale ? Promise.resolve(readCatalog(language)) : undefined
   })
   if (locale) {
-    await orca.i18n.changeLanguage(locale)
+    await ceruden.i18n.changeLanguage(locale)
   }
-  return orca.translate
+  return ceruden.translate
 }
 
 let kimiHome: string
 
 beforeEach(() => {
-  kimiHome = mkdtempSync(join(tmpdir(), 'orca-kimi-expired-'))
+  kimiHome = mkdtempSync(join(tmpdir(), 'ceruden-kimi-expired-'))
   mkdirSync(join(kimiHome, 'credentials'))
   // Expired token: the fetcher must stop before any usage request.
   writeFileSync(
@@ -95,7 +95,7 @@ describe('Kimi expired-session shared usage copy', () => {
       }
       const localized = getProviderUsageErrorMessage(result, zh)
       expect(localized).toBe(formatKimiSessionExpired(result, zh))
-      expect(localized).not.toMatch(/running Orca|inside WSL|default distro|retry usage/)
+      expect(localized).not.toMatch(/running Ceruden|inside WSL|default distro|retry usage/)
       if (wslDistro) {
         expect(localized).toContain(wslDistro)
       }

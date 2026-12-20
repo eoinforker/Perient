@@ -2,10 +2,10 @@ import { acceptedAnswerSender } from '../../../../orchestration/mailbox/senders/
 import { resolveTerminalAgentRecipient, type TerminalAgentRecipient } from './session-recipient'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import type { MessageRow } from '../../../../orchestration/db/orchestration-records'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { CerudenRuntimeService } from '../../../../ceruden-runtime'
 import { resolveBareOrchestrationRecipient } from './recipient-routing'
-import { isOrcaSessionId } from '../../../../../../shared/agent-session/identity/orca-session-address'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../../shared/agent-session/identity/orca-session-address-prefix'
+import { isCerudenSessionId } from '../../../../../../shared/agent-session/identity/ceruden-session-address'
+import { CERUDEN_SESSION_ADDRESS_PREFIX } from '../../../../../../shared/agent-session/identity/ceruden-session-address-prefix'
 import { answerSenderRelayReport } from '../../../../orchestration/mailbox/senders/answer-sender-relay-report'
 import { defineOrchestrationMethod } from '../access/orchestration-method-access'
 import { deliverQuestionAnswer } from '../../../../orchestration/mailbox/questions/question-answer-delivery'
@@ -258,16 +258,16 @@ function refuseFinishedSenderOnUnreachable<T>(
   }
 }
 
-// The answer turn awaited: a bare sender may have taken another Orca's Task meanwhile, wherever it routed.
+// The answer turn awaited: a bare sender may have taken another Ceruden's Task meanwhile, wherever it routed.
 function refuseNewlyLegacyAttachedSender(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   db: OrchestrationDb,
   original: MessageRow,
   terminalRecipient: TerminalAgentRecipient
 ): void {
   const from = original.from_handle
   // Cheap first for a terminal handle; a session address names its terminal only through the resolver.
-  const session = from.startsWith(ORCA_SESSION_ADDRESS_PREFIX) || isOrcaSessionId(from)
+  const session = from.startsWith(CERUDEN_SESSION_ADDRESS_PREFIX) || isCerudenSessionId(from)
   if (!session && !legacyAttachmentRefusal(db, from, runtime.getLiveTerminalPaneKey(from))) {
     return
   }

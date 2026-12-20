@@ -18,34 +18,39 @@ const { createUpdateInfoTasks, writeUpdateInfoFiles } = requireFromLib(
   './out/publish/updateInfoBuilder'
 )
 
-const workDir = mkdtempSync(join(tmpdir(), 'orca-update-manifest-'))
+const workDir = mkdtempSync(join(tmpdir(), 'ceruden-update-manifest-'))
 afterAll(() => rmSync(workDir, { recursive: true, force: true }))
 
 const LEGS = [
   {
     platform: Platform.MAC,
     arch: Arch.arm64,
-    file: 'Orca-1.0.0-arm64-mac.zip',
+    file: 'Ceruden-1.0.0-arm64-mac.zip',
     yml: 'latest-mac.yml'
   },
-  { platform: Platform.WINDOWS, arch: Arch.x64, file: 'orca-windows-setup.exe', yml: 'latest.yml' },
+  {
+    platform: Platform.WINDOWS,
+    arch: Arch.x64,
+    file: 'ceruden-windows-setup.exe',
+    yml: 'latest.yml'
+  },
   {
     platform: Platform.WINDOWS,
     arch: Arch.arm64,
-    file: 'orca-windows-setup-arm64.exe',
+    file: 'ceruden-windows-setup-arm64.exe',
     yml: 'latest-arm64.yml',
     channel: 'latest-arm64'
   },
   {
     platform: Platform.LINUX,
     arch: Arch.x64,
-    file: 'orca-linux.AppImage',
+    file: 'ceruden-linux.AppImage',
     yml: 'latest-linux.yml'
   },
   {
     platform: Platform.LINUX,
     arch: Arch.arm64,
-    file: 'orca-linux-arm64.AppImage',
+    file: 'ceruden-linux-arm64.AppImage',
     yml: 'latest-linux-arm64.yml'
   }
 ]

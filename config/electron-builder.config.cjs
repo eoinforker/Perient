@@ -93,13 +93,13 @@ const {
   assertPackagedWindowsRegistryAddon
 } = require('./scripts/native-build/windows/windows-registry-contract.cjs')
 const {
-  assertOrcadTemplateBuilt,
-  finalizePackagedOrcadTemplate,
-  orcadTemplateExtraResource,
-  orcadTemplateNodeModulesExtraResource,
-  orcadTemplateMacEntitlements,
-  orcadTemplateMacSignIgnore
-} = require('./scripts/orcad-distribution/template/packaged-orcad-template.cjs')
+  assertCerudendTemplateBuilt,
+  finalizePackagedCerudendTemplate,
+  cerudendTemplateExtraResource,
+  cerudendTemplateNodeModulesExtraResource,
+  cerudendTemplateMacEntitlements,
+  cerudendTemplateMacSignIgnore
+} = require('./scripts/cerudend-distribution/template/packaged-cerudend-template.cjs')
 const {
   verifySkillsCliRuntime
 } = require('./scripts/runtime-verification/skills-cli/verify-skills-cli-runtime.cjs')
@@ -149,22 +149,22 @@ const {
 const { generateNodeCompileCache } = require('./scripts/generate-node-compile-cache.cjs')
 
 // Accept both the current SignPath certificate and Azure Artifact Signing so every release is a valid bridge.
-const WINDOWS_RELEASE_PUBLISHER_NAMES = ['SignPath Foundation', 'Lovecast Inc. d/b/a Stably AI']
+const WINDOWS_RELEASE_PUBLISHER_NAMES = ['SignPath Foundation', 'Ceruden']
 
 // Dev channels need release bundle ID/signature/notarization so Squirrel.Mac accepts updates and macOS retains app identity.
-const isMacHourly = process.env.ORCA_MAC_HOURLY === '1'
-const isMacAdhoc = process.env.ORCA_MAC_ADHOC === '1'
+const isMacHourly = process.env.CERUDEN_MAC_HOURLY === '1'
+const isMacAdhoc = process.env.CERUDEN_MAC_ADHOC === '1'
 // Keep Windows/Linux dev flags separate: mac flags enable hardened runtime/notarization/global signing, which would demand an unavailable cert.
-const isWinHourly = process.env.ORCA_WIN_HOURLY === '1'
-const isWinAdhoc = process.env.ORCA_WIN_ADHOC === '1'
+const isWinHourly = process.env.CERUDEN_WIN_HOURLY === '1'
+const isWinAdhoc = process.env.CERUDEN_WIN_ADHOC === '1'
 const isWinDevChannel = isWinHourly || isWinAdhoc
-const isLinuxHourly = process.env.ORCA_LINUX_HOURLY === '1'
-const isLinuxAdhoc = process.env.ORCA_LINUX_ADHOC === '1'
+const isLinuxHourly = process.env.CERUDEN_LINUX_HOURLY === '1'
+const isLinuxAdhoc = process.env.CERUDEN_LINUX_ADHOC === '1'
 const isLinuxDevChannel = isLinuxHourly || isLinuxAdhoc
 const allowUnsignedRelease = process.env.PERIENT_ALLOW_UNSIGNED === '1'
 const isMacRelease =
   process.env.PERIENT_MAC_RELEASE === '1' ||
-  process.env.ORCA_MAC_RELEASE === '1' ||
+  process.env.CERUDEN_MAC_RELEASE === '1' ||
   isMacHourly ||
   isMacAdhoc
 const isMacSignedRelease = isMacRelease && !allowUnsignedRelease
@@ -177,18 +177,18 @@ const windowsReleasePublisherNames = process.env.PERIENT_WIN_PUBLISHER_NAME?.tri
   : hasWindowsCscSigning
     ? undefined
     : WINDOWS_RELEASE_PUBLISHER_NAMES
-const isLinuxArm64Release = process.env.ORCA_LINUX_ARM64_RELEASE === '1'
+const isLinuxArm64Release = process.env.CERUDEN_LINUX_ARM64_RELEASE === '1'
 const localBuildVersion =
   isMacRelease || isWinDevChannel || isLinuxDevChannel
     ? undefined
-    : process.env.ORCA_LOCAL_BUILD_VERSION
+    : process.env.CERUDEN_LOCAL_BUILD_VERSION
 const isHourlyChannel = isMacHourly || isWinHourly || isLinuxHourly
 const isAdhocChannel = isMacAdhoc || isWinAdhoc || isLinuxAdhoc
 const isDevChannel = isHourlyChannel || isAdhocChannel
 const devChannelBuildVersion = isHourlyChannel
-  ? process.env.ORCA_HOURLY_BUILD_VERSION
+  ? process.env.CERUDEN_HOURLY_BUILD_VERSION
   : isAdhocChannel
-    ? process.env.ORCA_ADHOC_BUILD_VERSION
+    ? process.env.CERUDEN_ADHOC_BUILD_VERSION
     : undefined
 const rootPackageVersion = JSON.parse(
   readFileSync(join(__dirname, '..', 'package.json'), 'utf8')
@@ -198,7 +198,7 @@ const extraMetadata = buildElectronBuilderExtraMetadata({
   versionOverride: devChannelBuildVersion ?? localBuildVersion,
   packageVersion: rootPackageVersion,
   isWindowsBuild,
-  windowsSigningProvider: process.env.ORCA_WINDOWS_SIGNING_PROVIDER
+  windowsSigningProvider: process.env.CERUDEN_WINDOWS_SIGNING_PROVIDER
 })
 // Dev/prerelease builds target an explicit Ceruden dev repo override or ceruden itself, never legacy upstream dev repos.
 const devChannelRepo = isDevChannel
@@ -234,7 +234,7 @@ const bundledPluginResources = {
   from: 'resources/plugins/launch',
   to: 'plugins/launch'
 }
-// electron-builder always drops `*.d.ts` from app files, so `orca plugin types` reads these copies.
+// electron-builder always drops `*.d.ts` from app files, so `ceru plugin types` reads these copies.
 const pluginAuthorTypingsResources = {
   from: 'resources/plugins',
   to: 'plugins',
@@ -249,25 +249,25 @@ const emojiShortcodeDatasetResource = {
 // The native dependency rebuild runs after beforePack and replaces node-pty/build.
 const journalFileLockBuildDir = 'native/journal-file-lock/.build'
 const worktreeCowCloneBuildDir = 'native/worktree-cow-clone/.build'
-const orcaSidecarBuildDir = 'native/orca-sidecar/.build'
-const orcaTerminalHostBuildDir = 'native/orca-terminal-host/.build'
+const cerudenSidecarBuildDir = 'native/ceruden-sidecar/.build'
+const cerudenTerminalHostBuildDir = 'native/ceruden-terminal-host/.build'
 const worktreeCowCloneExtraResource = {
   from: `${worktreeCowCloneBuildDir}/\${arch}`,
   to: 'bin',
-  filter: ['orca-worktree-cow-clone']
+  filter: ['ceruden-worktree-cow-clone']
 }
 function createPlatformRustHelperResources(platform) {
   const exe = platform === 'win32' ? '.exe' : ''
   return [
     {
-      from: `${orcaSidecarBuildDir}/${platform}-\${arch}`,
+      from: `${cerudenSidecarBuildDir}/${platform}-\${arch}`,
       to: 'bin',
-      filter: [`orca-sidecar${exe}`]
+      filter: [`ceruden-sidecar${exe}`]
     },
     {
-      from: `${orcaTerminalHostBuildDir}/${platform}-\${arch}`,
+      from: `${cerudenTerminalHostBuildDir}/${platform}-\${arch}`,
       to: 'bin',
-      filter: [`orca-terminal-host${exe}`]
+      filter: [`ceruden-terminal-host${exe}`]
     }
   ]
 }
@@ -278,8 +278,8 @@ const commonExtraResources = [
     filter: ['journal-file-lock', 'journal-file-lock.exe']
   },
   relayExtraResource,
-  orcadTemplateExtraResource,
-  orcadTemplateNodeModulesExtraResource,
+  cerudendTemplateExtraResource,
+  cerudendTemplateNodeModulesExtraResource,
   ...bundledRipgrepExtraResources,
   bundledPluginResources,
   pluginAuthorTypingsResources,
@@ -289,7 +289,7 @@ const commonExtraResources = [
   emojiShortcodeDatasetResource
 ]
 // electron-builder replaces these defaults when `depends` is configured; retain
-// Electron's loader requirements alongside Orca's headless-host dependencies.
+// Electron's loader requirements alongside Ceruden's headless-host dependencies.
 const debElectronRuntimeDependencies = [
   'libgtk-3-0',
   'libnotify4',
@@ -375,11 +375,11 @@ if (isMacRelease && !allowUnsignedRelease && !PERIENT_MAC_TEAM_ID) {
 module.exports = {
   appId,
   productName: 'Ceruden',
-  protocols: [{ name: 'Ceruden', schemes: ['ceruden', 'cerufox', 'perient', 'orca'] }],
+  protocols: [{ name: 'Ceruden', schemes: ['ceruden', 'cerufox', 'perient', 'ceruden'] }],
   releaseInfo: createUpdateManifestReleaseInfo(),
   toolsets: { appimage: '1.0.3' },
-  // Temporary while on SignPath quota: omit the INTEGRITY/ELECTRONASAR resource from Orca.exe
-  // so Orca.exe stays byte-identical across patch releases and hits the signed PE cache.
+  // Temporary while on SignPath quota: omit the INTEGRITY/ELECTRONASAR resource from Ceruden.exe
+  // so Ceruden.exe stays byte-identical across patch releases and hits the signed PE cache.
   // Re-enable once Windows signing moves to Azure Artifact Signing.
   // electron-builder only accepts disableAsarIntegrity at top level, so scope it to Windows builds.
   ...(isWindowsBuild ? { disableAsarIntegrity: true } : {}),
@@ -391,11 +391,11 @@ module.exports = {
     '!**/.vscode/*',
     // Repo inputs already bundled/copied through extraResources would bloat app.asar.
     '!src{,/**/*}',
-    '!out/orcad{,/**/*}',
-    // Never in app.asar: the template ships via orcadTemplateExtraResource; prebuilds are build inputs.
-    '!out/orcad-*{,/**/*}',
-    '!out/.orcad-*{,/**/*}',
-    // Why: the pinned Node a local orcad build references (~120 MB) and its download cache.
+    '!out/cerudend{,/**/*}',
+    // Never in app.asar: the template ships via cerudendTemplateExtraResource; prebuilds are build inputs.
+    '!out/cerudend-*{,/**/*}',
+    '!out/.cerudend-*{,/**/*}',
+    // Why: the pinned Node a local cerudend build references (~120 MB) and its download cache.
     '!out/runtimes{,/**/*}',
     '!out/node-runtime-cache{,/**/*}',
     '!config{,/**/*}',
@@ -440,7 +440,7 @@ module.exports = {
     // extraResources already ships relay; duplicating it in asar added 14MB and let script-heuristic quarantine gut the whole archive (#20966/#20972).
     '!out/relay{,/**/*}',
     '!electron.vite.config.{js,ts,mjs,cjs}',
-    '!{.oxlintrc.json,.oxfmtrc.json,components.json,opencode.json,orca.yaml,pnpm-workspace.yaml}',
+    '!{.oxlintrc.json,.oxfmtrc.json,components.json,opencode.json,ceruden.yaml,pnpm-workspace.yaml}',
     '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,CHANGELOG.md,README.md}',
     '!{.env,.env.*,.npmrc,pnpm-lock.yaml}',
     '!tsconfig.json',
@@ -452,7 +452,7 @@ module.exports = {
     '!resources/plugins/launch/**',
     // extraResources/afterPack copy pruned runtime deps to resources/node_modules; exclude node_modules from app.asar so CI does not duplicate unpruned deps.
     '!node_modules{,/**/*}',
-    // CLI shim belongs beside resources/bin/orca.exe; unpacking source creates a second .cmd without its executable (#7351).
+    // CLI shim belongs beside resources/bin/ceruden.exe; unpacking source creates a second .cmd without its executable (#7351).
     '!resources/win32{,/**/*}',
     // Platform CLI launchers/scripts and ripgrep licenses ship via extraResources, not app.asar.
     '!resources/darwin{,/**/*}',
@@ -487,7 +487,7 @@ module.exports = {
     'out/main/hermes/**',
     'out/main/filesystem/asar-transparent-fs.js',
     'out/main/filesystem/macos-tree-clone.js',
-    'out/main/orca-profiles/profile-index-store.js',
+    'out/main/ceruden-profiles/profile-index-store.js',
     'out/main/persistence/profile-state/**',
     'out/main/plugins/artifacts/plugin-artifact-validation.js',
     'out/main/plugins/artifacts/plugin-content-hash.js',
@@ -495,12 +495,12 @@ module.exports = {
     'out/main/plugins/catalog/plugin-catalog-release-entry.js',
     'out/main/environment-doctor/environment-doctor.js',
     'out/main/environment-doctor/environment-doctor-host.js',
-    // `orca plugin test` and `orca plugin check` load the runtime, kit and hooks in Node.
+    // `ceru plugin test` and `ceru plugin check` load the runtime, kit and hooks in Node.
     'resources/plugins/declarative/*.mjs',
     'out/main/skills/bundled-skill-install/bundled-skill-local-host.js',
     'out/main/skills/bundled-skill-install/bundled-skill-installation.js',
     'out/main/startup/network-compatibility/http1-compatibility-marker.js',
-    // `orca agent hooks` gives main hook code an app environment in the CLI process.
+    // `ceru agent hooks` gives main hook code an app environment in the CLI process.
     'out/main/backend/node-service-environment.js',
     'out/main/mcp-servers/agent-files/mcp-connect-bridge.js',
     'out/main/daemon-entry.js',
@@ -519,10 +519,10 @@ module.exports = {
     'out/main/browser-extension-native-host-supervisor-entry.js',
     'out/main/computer-sidecar.js',
     'out/main/parcel-watcher-process-entry.js',
-    'out/main/orcad/orcad-local-serve-selection-entry.js',
-    'out/main/orcad/instance-lock/orcad-stale-lock-reclaim.js',
-    'out/main/orcad/profile-state/orcad-host-identity-reset.js',
-    'out/main/managed-server/orcad-serve-update-runtime.js',
+    'out/main/cerudend/cerudend-local-serve-selection-entry.js',
+    'out/main/cerudend/instance-lock/cerudend-stale-lock-reclaim.js',
+    'out/main/cerudend/profile-state/cerudend-host-identity-reset.js',
+    'out/main/managed-server/cerudend-serve-update-runtime.js',
     // Unpack plain-Node/CLI/daemon shared chunks and non-JS ?asset&asarUnpack assets; desktop main JS chunks stay inside app.asar.
     'out/main/chunks/node-*.js',
     'out/main/chunks/!(*.js)',
@@ -544,15 +544,19 @@ module.exports = {
     context,
     mobileWebBundleDir = MOBILE_WEB_BUNDLE_DIR,
     ensureWaylandClipboard = ensureBundledWaylandClipboard,
-    orcadTemplateDir = join(__dirname, '..', orcadTemplateExtraResource.from),
+    cerudendTemplateDir = join(__dirname, '..', cerudendTemplateExtraResource.from),
     ensureProviderExec = ensureBundledProviderExec
   ) => {
     // The template is the server every SSH host gets, so a dark test template must never ship.
-    assertNotDarkBuild([join(__dirname, '..', 'out', 'main'), mobileWebBundleDir, orcadTemplateDir])
+    assertNotDarkBuild([
+      join(__dirname, '..', 'out', 'main'),
+      mobileWebBundleDir,
+      cerudendTemplateDir
+    ])
     assertPackagedNativeVariantsInstalled(context.electronPlatformName, context.arch)
     assertBundledRipgrepInstalled()
     assertProcessHostOutputBuilt()
-    assertOrcadTemplateBuilt()
+    assertCerudendTemplateBuilt()
     assertMobileWebBundleBuilt(mobileWebBundleDir)
     if (context.electronPlatformName === 'linux') {
       ensureWaylandClipboard(context.arch)
@@ -581,7 +585,13 @@ module.exports = {
               ({ buildWorktreeCowClone }) => {
                 const arch = normalizeElectronArchitecture(context.arch)
                 buildWorktreeCowClone(
-                  join(__dirname, '..', worktreeCowCloneBuildDir, arch, 'orca-worktree-cow-clone'),
+                  join(
+                    __dirname,
+                    '..',
+                    worktreeCowCloneBuildDir,
+                    arch,
+                    'ceruden-worktree-cow-clone'
+                  ),
                   arch,
                   {
                     glibcFloor: context.electronPlatformName === 'linux' ? 'desktop' : false
@@ -591,15 +601,15 @@ module.exports = {
             )
           ]
         : []),
-      import('./scripts/native-build/build-orca-sidecar.mjs').then(({ buildOrcaSidecar }) => {
+      import('./scripts/native-build/build-ceruden-sidecar.mjs').then(({ buildCerudenSidecar }) => {
         const sidecarName =
-          context.electronPlatformName === 'win32' ? 'orca-sidecar.exe' : 'orca-sidecar'
+          context.electronPlatformName === 'win32' ? 'ceruden-sidecar.exe' : 'ceruden-sidecar'
         const arch = normalizeElectronArchitecture(context.arch)
-        buildOrcaSidecar(
+        buildCerudenSidecar(
           join(
             __dirname,
             '..',
-            orcaSidecarBuildDir,
+            cerudenSidecarBuildDir,
             `${context.electronPlatformName}-${arch}`,
             sidecarName
           ),
@@ -610,18 +620,18 @@ module.exports = {
           }
         )
       }),
-      import('./scripts/native-build/build-orca-terminal-host.mjs').then(
-        ({ buildOrcaTerminalHost }) => {
+      import('./scripts/native-build/build-ceruden-terminal-host.mjs').then(
+        ({ buildCerudenTerminalHost }) => {
           const binName =
             context.electronPlatformName === 'win32'
-              ? 'orca-terminal-host.exe'
-              : 'orca-terminal-host'
+              ? 'ceruden-terminal-host.exe'
+              : 'ceruden-terminal-host'
           const arch = normalizeElectronArchitecture(context.arch)
-          buildOrcaTerminalHost(
+          buildCerudenTerminalHost(
             join(
               __dirname,
               '..',
-              orcaTerminalHostBuildDir,
+              cerudenTerminalHostBuildDir,
               `${context.electronPlatformName}-${arch}`,
               binName
             ),
@@ -679,14 +689,14 @@ module.exports = {
         resourcesDir,
         architecture,
         'macos-menu-dead-key',
-        'orca_menu_dead_key.node'
+        'ceruden_menu_dead_key.node'
       )
       await signMacStandaloneHelper(menuDeadKeyAddon, 'Menu dead-key guard', context.packager)
       const historySwipeAddon = buildMacNativeAddon(
         resourcesDir,
         architecture,
         'macos-history-swipe',
-        'orca_history_swipe.node'
+        'ceruden_history_swipe.node'
       )
       await signMacStandaloneHelper(
         historySwipeAddon,
@@ -694,7 +704,7 @@ module.exports = {
         context.packager
       )
       const version = context.packager.appInfo.version
-      let commit = process.env.ORCA_BUILD_COMMIT || process.env.GITHUB_SHA || 'unknown'
+      let commit = process.env.CERUDEN_BUILD_COMMIT || process.env.GITHUB_SHA || 'unknown'
       if (commit === 'unknown') {
         try {
           commit = execFileSync('git', ['rev-parse', '--short=12', 'HEAD'], {
@@ -720,13 +730,13 @@ module.exports = {
     // Platform-specific app icons: macOS uses -mac variants; Windows/Linux use the standard tile.
     if (context.electronPlatformName === 'darwin') {
       rmSync(
-        join(resourcesDir, 'app.asar.unpacked', 'resources', 'app-icons/orca-watercolor.png'),
+        join(resourcesDir, 'app.asar.unpacked', 'resources', 'app-icons/ceruden-watercolor.png'),
         {
           force: true
         }
       )
     } else {
-      for (const macIcon of ['app-icons/orca-watercolor-mac.png', 'icon-dev-mac.png']) {
+      for (const macIcon of ['app-icons/ceruden-watercolor-mac.png', 'icon-dev-mac.png']) {
         rmSync(join(resourcesDir, 'app.asar.unpacked', 'resources', macIcon), { force: true })
       }
     }
@@ -792,7 +802,7 @@ module.exports = {
     for (const filename of agentBrowserDrivers) {
       // Upstream executable bits vary (notably darwin-x64); restore them so packaged execFile works.
       chmodSync(join(resourcesDir, filename), 0o755)
-      // The orcad template hashes this exact file next, so app signing must not rewrite it later.
+      // The cerudend template hashes this exact file next, so app signing must not rewrite it later.
       if (context.electronPlatformName === 'darwin') {
         await signMacStandaloneHelper(
           join(resourcesDir, filename),
@@ -802,20 +812,20 @@ module.exports = {
         )
       }
     }
-    const { signedDarwinRipgrep } = await finalizePackagedOrcadTemplate(resourcesDir, {
+    const { signedDarwinRipgrep } = await finalizePackagedCerudendTemplate(resourcesDir, {
       platform: context.electronPlatformName,
       signMacBinary: (path) =>
         signMacStandaloneHelper(
           path,
-          'orcad template binary',
+          'cerudend template binary',
           context.packager,
-          orcadTemplateMacEntitlements(
+          cerudendTemplateMacEntitlements(
             path,
             resolve(__dirname, '../resources/build/entitlements.mac.plist')
           )
         )
     })
-    // Local builds without an orcad template still need signed darwin ripgrep (ignored by outer app signIgnore).
+    // Local builds without an cerudend template still need signed darwin ripgrep (ignored by outer app signIgnore).
     if (context.electronPlatformName === 'darwin' && !signedDarwinRipgrep) {
       for (const rgArch of ['darwin-x64', 'darwin-arm64']) {
         const rgPath = join(resourcesDir, 'ripgrep', rgArch, 'rg')
@@ -828,7 +838,9 @@ module.exports = {
     const packagedTerminalHostBin = join(
       resourcesDir,
       'bin',
-      context.electronPlatformName === 'win32' ? 'orca-terminal-host.exe' : 'orca-terminal-host'
+      context.electronPlatformName === 'win32'
+        ? 'ceruden-terminal-host.exe'
+        : 'ceruden-terminal-host'
     )
     if (!existsSync(packagedTerminalHostBin)) {
       throw new Error(`Missing required packaged binary: ${packagedTerminalHostBin}`)
@@ -840,51 +852,54 @@ module.exports = {
         context.packager
       )
       await signMacStandaloneHelper(
-        join(resourcesDir, 'bin', 'orca-worktree-cow-clone'),
+        join(resourcesDir, 'bin', 'ceruden-worktree-cow-clone'),
         'worktree cow clone',
         context.packager
       )
-      const orcaSidecarBin = join(resourcesDir, 'bin', 'orca-sidecar')
-      if (existsSync(orcaSidecarBin)) {
-        await signMacStandaloneHelper(orcaSidecarBin, 'orca sidecar', context.packager)
+      const cerudenSidecarBin = join(resourcesDir, 'bin', 'ceruden-sidecar')
+      if (existsSync(cerudenSidecarBin)) {
+        await signMacStandaloneHelper(cerudenSidecarBin, 'ceruden sidecar', context.packager)
       }
-      await signMacStandaloneHelper(packagedTerminalHostBin, 'orca terminal host', context.packager)
+      await signMacStandaloneHelper(packagedTerminalHostBin, 'ceru terminal host', context.packager)
       // Strip unreachable foreign CPU slices from host-macOS fat binaries before signing.
       thinMacFatResourceBinaries(resourcesDir, macSliceArch(context.arch, 'macOS binary thinning'))
-      await signMacComputerUseHelper(join(resourcesDir, 'Orca Computer Use.app'), context.packager)
-      const menuBarApp = join(resourcesDir, 'Orca Menu Bar.app')
-      if (!existsSync(join(menuBarApp, 'Contents', 'MacOS', 'orca-menu-bar'))) {
-        throw new Error('Missing Orca Menu Bar helper app')
+      await signMacComputerUseHelper(
+        join(resourcesDir, 'Ceruden Computer Use.app'),
+        context.packager
+      )
+      const menuBarApp = join(resourcesDir, 'Ceruden Menu Bar.app')
+      if (!existsSync(join(menuBarApp, 'Contents', 'MacOS', 'ceruden-menu-bar'))) {
+        throw new Error('Missing Ceruden Menu Bar helper app')
       }
       await signMacStandaloneHelper(
-        join(menuBarApp, 'Contents', 'MacOS', 'orca-menu-bar'),
-        'orca-menu-bar',
+        join(menuBarApp, 'Contents', 'MacOS', 'ceruden-menu-bar'),
+        'ceruden-menu-bar',
         context.packager
       )
-      await signMacStandaloneHelper(menuBarApp, 'Orca Menu Bar app', context.packager)
+      await signMacStandaloneHelper(menuBarApp, 'Ceruden Menu Bar app', context.packager)
       await signMacStandaloneHelper(
-        join(resourcesDir, '..', 'MacOS', 'orca-notification-status'),
-        'orca-notification-status',
-        context.packager
-      )
-      await signMacStandaloneHelper(
-        join(resourcesDir, '..', 'MacOS', 'orca-keyboard-layout'),
-        'orca-keyboard-layout',
+        join(resourcesDir, '..', 'MacOS', 'ceruden-notification-status'),
+        'ceruden-notification-status',
         context.packager
       )
       await signMacStandaloneHelper(
-        join(resourcesDir, '..', 'MacOS', 'orca-process-footprint'),
-        'orca-process-footprint',
+        join(resourcesDir, '..', 'MacOS', 'ceruden-keyboard-layout'),
+        'ceruden-keyboard-layout',
         context.packager
       )
       await signMacStandaloneHelper(
-        join(resourcesDir, '..', 'MacOS', 'orca-socket-owner'),
-        'orca-socket-owner',
+        join(resourcesDir, '..', 'MacOS', 'ceruden-process-footprint'),
+        'ceruden-process-footprint',
+        context.packager
+      )
+      await signMacStandaloneHelper(
+        join(resourcesDir, '..', 'MacOS', 'ceruden-socket-owner'),
+        'ceruden-socket-owner',
         context.packager
       )
       await signMacStandaloneHelper(
         finalizePackagedProviderExec(resourcesDir, 'darwin'),
-        'orca-provider-exec',
+        'ceruden-provider-exec',
         context.packager
       )
       await packageMacTerminalHost(join(resourcesDir, '..', '..'), context)
@@ -929,26 +944,26 @@ module.exports = {
       ...createPlatformRustHelperResources('win32'),
       ...windowsRuntimeResources,
       {
-        from: 'resources/win32/bin/orca.cmd',
-        to: 'bin/orca.cmd'
+        from: 'resources/win32/bin/ceruden.cmd',
+        to: 'bin/ceruden.cmd'
       },
       {
-        from: 'resources/win32/bin/orca.cmd',
+        from: 'resources/win32/bin/ceruden.cmd',
         to: 'bin/ceru.cmd'
       },
       {
-        from: 'native/windows-cli-launcher/.build/orca.exe',
-        to: 'bin/orca.exe'
+        from: 'native/windows-cli-launcher/.build/ceruden.exe',
+        to: 'bin/ceruden.exe'
       },
       {
-        from: 'native/windows-cli-launcher/.build/orca-administrator-restart.exe',
-        to: 'bin/orca-administrator-restart.exe'
+        from: 'native/windows-cli-launcher/.build/ceruden-administrator-restart.exe',
+        to: 'bin/ceruden-administrator-restart.exe'
       },
       // Why resources/bin: SignPath signs every unsigned PE under win-unpacked, and the hook
-      // installer copies this signed file into ~/.orca/agent-hooks (#20913).
+      // installer copies this signed file into ~/.ceruden/agent-hooks (#20913).
       {
-        from: 'native/windows-agent-hook/.build/orca-agent-hook.exe',
-        to: 'bin/orca-agent-hook.exe'
+        from: 'native/windows-agent-hook/.build/ceruden-agent-hook.exe',
+        to: 'bin/ceruden-agent-hook.exe'
       },
       {
         from: 'node_modules/@agent-browser/cli-win32-x64-msvc/bin/agent-browser.exe',
@@ -968,7 +983,7 @@ module.exports = {
     createDesktopShortcut: 'always',
     // One NSIS include hosts update-guarded daemon cleanup and additive markdown Open With registration.
     // Avoid fileAssociations: it would steal default .md ownership; see the include’s header.
-    include: resolve(__dirname, 'nsis', 'orca-installer-hooks.nsh')
+    include: resolve(__dirname, 'nsis', 'ceruden-installer-hooks.nsh')
   },
   mac: {
     artifactName: 'ceruden-macos-${arch}.${ext}',
@@ -1001,14 +1016,14 @@ module.exports = {
     ...(allowUnsignedRelease ? { identity: null } : {}),
     signIgnore: [
       ...bundledRipgrepMacSignIgnore,
-      ...orcadTemplateMacSignIgnore,
-      // afterPack signs it before the orcad template hashes it.
+      ...cerudendTemplateMacSignIgnore,
+      // afterPack signs it before the cerudend template hashes it.
       '/Contents/Resources/agent-browser-darwin-[^/]+$',
       // afterPack signs this permission-free nested app before sealing the outer bundle.
-      '/Contents/Resources/Orca Menu Bar\\.app(?:/|$)',
+      '/Contents/Resources/Ceruden Menu Bar\\.app(?:/|$)',
       // afterPack signs these with their own entitlements; osx-sign would replace them with entitlementsInherit (#27320).
-      '/Contents/Resources/Orca Computer Use\\.app(?:/|$)',
-      '/Contents/MacOS/orca-(notification-status|keyboard-layout|process-footprint|socket-owner|provider-exec)$',
+      '/Contents/Resources/Ceruden Computer Use\\.app(?:/|$)',
+      '/Contents/MacOS/ceruden-(notification-status|keyboard-layout|process-footprint|socket-owner|provider-exec)$',
       ...macTerminalHostSignIgnore
     ],
     extendInfo: macUsageDescriptions,
@@ -1022,19 +1037,15 @@ module.exports = {
       ...createPlatformRustHelperResources('darwin'),
       ...createPackagedRuntimeNodeModuleResources('darwin'),
       {
-        from: 'resources/darwin/bin/orca',
-        to: 'bin/orca'
-      },
-      {
-        from: 'resources/darwin/bin/orca',
-        to: 'bin/ceru'
-      },
-      {
-        from: 'resources/darwin/bin/orca',
+        from: 'resources/darwin/bin/ceruden',
         to: 'bin/ceruden'
       },
       {
-        from: 'resources/darwin/bin/orca',
+        from: 'resources/darwin/bin/ceruden',
+        to: 'bin/ceru'
+      },
+      {
+        from: 'resources/darwin/bin/ceruden',
         to: 'bin/perient'
       },
       {
@@ -1042,37 +1053,37 @@ module.exports = {
         to: 'agent-browser-darwin-${arch}'
       },
       {
-        from: 'native/computer-use-macos/.build/release/Orca Computer Use.app',
-        to: 'Orca Computer Use.app'
+        from: 'native/computer-use-macos/.build/release/Ceruden Computer Use.app',
+        to: 'Ceruden Computer Use.app'
       },
       {
-        from: 'native/menu-bar-macos/.build/release/Orca Menu Bar.app',
-        to: 'Orca Menu Bar.app'
+        from: 'native/menu-bar-macos/.build/release/Ceruden Menu Bar.app',
+        to: 'Ceruden Menu Bar.app'
       },
       featureWallResources
     ],
     // macOS 26 UNUserNotificationCenter aborts helpers launched from Resources; execute from Contents/MacOS (#7929).
     extraFiles: [
       {
-        from: 'native/notification-status-macos/.build/release/orca-notification-status',
-        to: 'MacOS/orca-notification-status'
+        from: 'native/notification-status-macos/.build/release/ceruden-notification-status',
+        to: 'MacOS/ceruden-notification-status'
       },
       {
-        from: 'native/keyboard-layout-macos/.build/release/orca-keyboard-layout',
-        to: 'MacOS/orca-keyboard-layout'
+        from: 'native/keyboard-layout-macos/.build/release/ceruden-keyboard-layout',
+        to: 'MacOS/ceruden-keyboard-layout'
       },
       {
-        from: 'native/process-footprint-macos/.build/release/orca-process-footprint',
-        to: 'MacOS/orca-process-footprint'
+        from: 'native/process-footprint-macos/.build/release/ceruden-process-footprint',
+        to: 'MacOS/ceruden-process-footprint'
       },
       {
-        from: 'native/socket-owner-macos/.build/release/orca-socket-owner',
-        to: 'MacOS/orca-socket-owner'
+        from: 'native/socket-owner-macos/.build/release/ceruden-socket-owner',
+        to: 'MacOS/ceruden-socket-owner'
       },
       // Nested executables belong in Contents/MacOS, where afterPack signs them before the app.
       {
-        from: 'native/provider-exec/.build/darwin-${arch}/orca-provider-exec',
-        to: 'MacOS/orca-provider-exec'
+        from: 'native/provider-exec/.build/darwin-${arch}/ceruden-provider-exec',
+        to: 'MacOS/ceruden-provider-exec'
       }
     ],
     target: [
@@ -1096,17 +1107,17 @@ module.exports = {
   },
   linux: {
     // No document MIME types: registering a handler for a subtype no other app claims (like text/markdown on stock GNOME)
-    // makes Orca the double-click default because GLib picks the first registered handler before parent-type defaults (#33916).
-    // The orca:// scheme still registers via `protocols`.
-    // Avoid GNOME Orca’s orca package and /usr/bin/orca names.
-    executableName: 'orca-ide',
+    // makes Ceruden the double-click default because GLib picks the first registered handler before parent-type defaults (#33916).
+    // The ceruden:// scheme still registers via `protocols`.
+    // Avoid GNOME Ceruden’s ceruden package and /usr/bin/ceruden names.
+    executableName: 'ceruden-ide',
     // Keep the desktop filename aligned with Electron's Wayland app_id and X11 WM_CLASS (#29171).
     syncDesktopName: true,
     // Use icns to generate hicolor sizes; some Linux docks ignore a lone 1024px PNG.
     icon: 'resources/build/icon.icns',
     desktop: {
       entry: {
-        // Why: without GenericName/Keywords, searches like "coding" or "agent" miss Orca,
+        // Why: without GenericName/Keywords, searches like "coding" or "agent" miss Ceruden,
         // and the bare name collides with the GNOME screen reader.
         GenericName: 'IDE',
         Keywords: 'IDE;agent;agents;AI;coding;terminal;git;worktree;'
@@ -1118,16 +1129,16 @@ module.exports = {
       ...createPlatformRustHelperResources('linux'),
       ...createPackagedRuntimeNodeModuleResources('linux'),
       {
-        from: 'native/wayland-clipboard/.build/${arch}/orca-wayland-clipboard',
-        to: 'bin/orca-wayland-clipboard'
+        from: 'native/wayland-clipboard/.build/${arch}/ceruden-wayland-clipboard',
+        to: 'bin/ceruden-wayland-clipboard'
       },
       {
-        from: 'native/provider-exec/.build/linux-${arch}/orca-provider-exec',
-        to: 'bin/orca-provider-exec'
+        from: 'native/provider-exec/.build/linux-${arch}/ceruden-provider-exec',
+        to: 'bin/ceruden-provider-exec'
       },
       {
-        from: 'resources/linux/bin/orca-ide',
-        to: 'bin/orca-ide'
+        from: 'resources/linux/bin/ceruden-ide',
+        to: 'bin/ceruden-ide'
       },
       {
         from: 'node_modules/@agent-browser/cli-linux-${arch}-gnu/bin/agent-browser',
@@ -1154,7 +1165,7 @@ module.exports = {
   deb: {
     packageName: 'ceruden',
     artifactName: 'ceruden_${version}_${arch}.${ext}',
-    // Headless Chromium still needs display service; orca serve starts packaged Xvfb when available (ensure-virtual-display.ts).
+    // Headless Chromium still needs display service; ceru serve starts packaged Xvfb when available (ensure-virtual-display.ts).
     depends: [
       ...debElectronRuntimeDependencies,
       'python3',
@@ -1224,7 +1235,7 @@ function chmodUnixCliLaunchers(resourcesDir, electronPlatformName) {
   if (electronPlatformName === 'win32') {
     return
   }
-  for (const launcherName of ['ceru', 'orca', 'orca-ide', 'ceruden', 'perient']) {
+  for (const launcherName of ['ceru', 'ceruden', 'ceruden-ide', 'perient']) {
     const launcherPath = join(resourcesDir, 'bin', launcherName)
     if (!existsSync(launcherPath)) {
       continue
@@ -1257,7 +1268,7 @@ function stripGroupWorldWritePermissions(rootDir) {
 async function signMacComputerUseHelper(helperAppPath, packager) {
   if (!existsSync(helperAppPath)) {
     if (isMacRelease) {
-      throw new Error(`Missing Orca Computer Use helper app at ${helperAppPath}`)
+      throw new Error(`Missing Ceruden Computer Use helper app at ${helperAppPath}`)
     }
     return
   }
@@ -1266,12 +1277,12 @@ async function signMacComputerUseHelper(helperAppPath, packager) {
       ? await packager.codeSigningInfo.value
       : null
   const identity =
-    process.env.ORCA_COMPUTER_MACOS_SIGN_IDENTITY ??
+    process.env.CERUDEN_COMPUTER_MACOS_SIGN_IDENTITY ??
     process.env.CSC_NAME ??
     findInstalledMacSigningIdentity(codeSigningInfo?.keychainFile) ??
     (isMacSignedRelease ? null : '-')
   if (!identity) {
-    throw new Error('Missing signing identity for Orca Computer Use helper app')
+    throw new Error('Missing signing identity for Ceruden Computer Use helper app')
   }
   // Why: TCC grants attach to this nested app's code identity. Sign it before
   // the outer Perient.app is sealed so production builds preserve that identity.

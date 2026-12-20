@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { PersistedState } from '../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../shared/ceruden-profiles/persisted-state-types'
 import type { PRInfo } from '../../shared/github/pull-requests/pull-request-types'
 import { BotItemsStore } from './bot-items-store'
 import { BotItemLinkJoin } from './bot-items-link-join'
@@ -48,7 +48,7 @@ function prInfo(
     data: {
       number,
       title,
-      url: `https://github.com/stablyai/orca/pull/${number}`,
+      url: `https://github.com/eoinforker/ceruden/pull/${number}`,
       state,
       checksStatus: 'success',
       updatedAt: '2026-12-01T00:00:00Z',
@@ -187,13 +187,13 @@ describe('bot item close guard', () => {
       refreshPr: async (ref) => ({
         ref,
         number: 54340,
-        url: 'https://github.com/stablyai/orca/pull/54340',
+        url: 'https://github.com/eoinforker/ceruden/pull/54340',
         state: 'draft',
         title: 'Open PR'
       })
     })
     const item = h.addItem('Ship guard', [
-      { kind: 'pr', ref: 'stablyai/orca#54340' },
+      { kind: 'pr', ref: 'eoinforker/ceruden#54340' },
       { kind: 'dispatch', ref: liveWorker },
       { kind: 'automation', ref: 'auto_1' }
     ])
@@ -203,7 +203,7 @@ describe('bot item close guard', () => {
     ).rejects.toMatchObject({
       code: 'item_has_open_work',
       message: expect.stringMatching(
-        /stablyai\/orca#54340 \(draft\)[\s\S]*Live worker: dispatch:[\s\S]*Active wait: automation:auto_1[\s\S]*--force --reason/
+        /eoinforker\/ceruden#54340 \(draft\)[\s\S]*Live worker: dispatch:[\s\S]*Active wait: automation:auto_1[\s\S]*--force --reason/
       )
     })
     expect(store.getStatus(item.uid)).toBe('working')
@@ -228,12 +228,12 @@ describe('bot item close guard', () => {
       refreshPr: async (ref) => ({
         ref,
         number: 53870,
-        url: 'https://github.com/stablyai/orca/pull/53870',
+        url: 'https://github.com/eoinforker/ceruden/pull/53870',
         state: 'merged',
         title: 'Already merged'
       })
     })
-    const item = h.addItem('Landed PR', [{ kind: 'pr', ref: 'stablyai/orca#53870' }])
+    const item = h.addItem('Landed PR', [{ kind: 'pr', ref: 'eoinforker/ceruden#53870' }])
 
     await doneMethod.handler({ item: String(item.number), note: 'Merged on main' }, h.context)
     expect(h.refreshPr).toHaveBeenCalledTimes(1)
@@ -245,17 +245,17 @@ describe('bot item close guard', () => {
       refreshPr: async (ref) => ({
         ref,
         number: 99999,
-        url: 'https://github.com/stablyai/orca/pull/99999',
+        url: 'https://github.com/eoinforker/ceruden/pull/99999',
         state: 'open',
         title: 'Remote PR'
       })
     })
-    const item = h.addItem('Remote PR item', [{ kind: 'pr', ref: 'stablyai/orca#99999' }])
+    const item = h.addItem('Remote PR item', [{ kind: 'pr', ref: 'eoinforker/ceruden#99999' }])
 
     await expect(
       doneMethod.handler({ item: String(item.number) }, h.context)
     ).rejects.toMatchObject({ code: 'item_has_open_work' })
-    expect(h.refreshPr).toHaveBeenCalledWith('stablyai/orca#99999')
+    expect(h.refreshPr).toHaveBeenCalledWith('eoinforker/ceruden#99999')
   })
 
   it('skips GitHub refresh for already-merged PRs and allows override with --force --reason', async () => {
@@ -265,12 +265,14 @@ describe('bot item close guard', () => {
         'repo#other': prInfo(202, 'open', 'External PR')
       }
     })
-    const mergedItem = h.addItem('Merged already', [{ kind: 'pr', ref: 'stablyai/orca#101' }])
+    const mergedItem = h.addItem('Merged already', [{ kind: 'pr', ref: 'eoinforker/ceruden#101' }])
     await doneMethod.handler({ item: String(mergedItem.number) }, h.context)
     expect(h.refreshPr).not.toHaveBeenCalled()
     expect(store.getStatus(mergedItem.uid)).toBe('done')
 
-    const auditItem = h.addItem('Review-only audit', [{ kind: 'pr', ref: 'stablyai/orca#202' }])
+    const auditItem = h.addItem('Review-only audit', [
+      { kind: 'pr', ref: 'eoinforker/ceruden#202' }
+    ])
     await expect(
       doneMethod.handler({ item: String(auditItem.number), force: true }, h.context)
     ).rejects.toMatchObject({ code: 'invalid_argument' })
@@ -296,15 +298,15 @@ describe('bot item close guard', () => {
         return {
           ref,
           number: 800,
-          url: 'https://github.com/stablyai/orca/pull/800',
+          url: 'https://github.com/eoinforker/ceruden/pull/800',
           state: 'merged',
           title: 'Merged'
         }
       }
     })
-    const item = h.addItem('Race item', [{ kind: 'pr', ref: 'stablyai/orca#800' }])
+    const item = h.addItem('Race item', [{ kind: 'pr', ref: 'eoinforker/ceruden#800' }])
     injectConcurrentLink = () => {
-      store.link(item.uid, [{ kind: 'pr', ref: 'stablyai/orca#801' }], BOT)
+      store.link(item.uid, [{ kind: 'pr', ref: 'eoinforker/ceruden#801' }], BOT)
     }
 
     await expect(
@@ -318,7 +320,7 @@ describe('bot item close guard', () => {
       prCache: { 'repo#private': prInfo(777, 'open', 'Private PR') },
       refreshPr: async () => null
     })
-    const item = h.addItem('Private PR item', [{ kind: 'pr', ref: 'stablyai/orca#777' }])
+    const item = h.addItem('Private PR item', [{ kind: 'pr', ref: 'eoinforker/ceruden#777' }])
 
     await expect(
       doneMethod.handler({ item: String(item.number) }, h.context)
@@ -330,7 +332,7 @@ describe('bot item close guard', () => {
   it('coalesces concurrent PR refreshes across callers and caps aggregate concurrency at 3 during slot handoff', async () => {
     const links = Array.from({ length: 10 }, (_, i) => ({
       kind: 'pr' as const,
-      ref: `stablyai/orca#${1000 + i}`,
+      ref: `eoinforker/ceruden#${1000 + i}`,
       pr: null
     }))
     let calls = 0
@@ -347,7 +349,7 @@ describe('bot item close guard', () => {
       return {
         ref,
         number: num,
-        url: `https://github.com/stablyai/orca/pull/${num}`,
+        url: `https://github.com/eoinforker/ceruden/pull/${num}`,
         state: 'merged',
         title: `PR ${num}`
       }
@@ -360,7 +362,7 @@ describe('bot item close guard', () => {
     // direct slot handoff keeps aggregate concurrency <= 3 instead of letting both run.
     pending.shift()!()
     const racingCaller = inspectBotItemCloseGuard(
-      [{ kind: 'pr', ref: 'stablyai/orca#2000', pr: null }],
+      [{ kind: 'pr', ref: 'eoinforker/ceruden#2000', pr: null }],
       sharedRefresher
     )
     while (pending.length > 0) {
@@ -385,15 +387,15 @@ describe('bot item close guard', () => {
       return Promise.resolve({
         ref,
         number: 2,
-        url: 'https://github.com/stablyai/orca/pull/2',
+        url: 'https://github.com/eoinforker/ceruden/pull/2',
         state: 'merged',
         title: 'PR 2'
       })
     }
     const res = await inspectBotItemCloseGuard(
       [
-        { kind: 'pr', ref: 'stablyai/orca#1', pr: null },
-        { kind: 'pr', ref: 'stablyai/orca#2', pr: null }
+        { kind: 'pr', ref: 'eoinforker/ceruden#1', pr: null },
+        { kind: 'pr', ref: 'eoinforker/ceruden#2', pr: null }
       ],
       flakyRefresher
     )
@@ -460,7 +462,7 @@ describe('bot item close guard', () => {
               : {
                   ref,
                   number: num,
-                  url: `https://github.com/stablyai/orca/pull/${num}`,
+                  url: `https://github.com/eoinforker/ceruden/pull/${num}`,
                   state: 'merged',
                   title: `PR ${num}`
                 }
@@ -475,7 +477,7 @@ describe('bot item close guard', () => {
       inspectBotItemCloseGuard(
         Array.from({ length: 10 }, (_, i) => ({
           kind: 'pr' as const,
-          ref: `stablyai/orca#${3000 + c * 10 + i}`,
+          ref: `eoinforker/ceruden#${3000 + c * 10 + i}`,
           pr: null
         })),
         refresher,
@@ -487,7 +489,7 @@ describe('bot item close guard', () => {
 
     // Share one queued PR with a live survivor, then abort all 4 initial callers: queued entries drop except the survivor.
     const survivor = inspectBotItemCloseGuard(
-      [{ kind: 'pr', ref: 'stablyai/orca#3003', pr: null }],
+      [{ kind: 'pr', ref: 'eoinforker/ceruden#3003', pr: null }],
       refresher
     )
     for (const ac of acs) {
@@ -496,10 +498,10 @@ describe('bot item close guard', () => {
     await Promise.all(callers)
     // All 3 initially active slots saw abort, so #3003 (the sole survivor) starts immediately next!
     expect(started.map((s) => s.ref)).toEqual([
-      'stablyai/orca#3000',
-      'stablyai/orca#3001',
-      'stablyai/orca#3002',
-      'stablyai/orca#3003'
+      'eoinforker/ceruden#3000',
+      'eoinforker/ceruden#3001',
+      'eoinforker/ceruden#3002',
+      'eoinforker/ceruden#3003'
     ])
     started[3]!.resolve()
     const survivorResult = await survivor
@@ -510,7 +512,7 @@ describe('bot item close guard', () => {
     const disposeRun = inspectBotItemCloseGuard(
       Array.from({ length: 6 }, (_, i) => ({
         kind: 'pr' as const,
-        ref: `stablyai/orca#${4000 + i}`,
+        ref: `eoinforker/ceruden#${4000 + i}`,
         pr: null
       })),
       refresher
@@ -530,7 +532,7 @@ describe('bot item close guard', () => {
         return null
       }
     })
-    const item = h.addItem('Aborted close', [{ kind: 'pr', ref: 'stablyai/orca#5555' }])
+    const item = h.addItem('Aborted close', [{ kind: 'pr', ref: 'eoinforker/ceruden#5555' }])
     const ctxWithSignal = { ...h.context, signal: ac.signal }
     await expect(doneMethod.handler({ item: String(item.number) }, ctxWithSignal)).rejects.toThrow()
     expect(store.getStatus(item.uid)).toBe('working')

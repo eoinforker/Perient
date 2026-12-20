@@ -101,12 +101,12 @@ export function DiscordAccountSettings(p: {
           hostName
             ? t(
                 'bots.discord.account.descriptionOnHost',
-                'Your personal default when you mention @Orca without naming one on {{host}}.',
+                'Your personal default when you mention @Ceruden without naming one on {{host}}.',
                 { host: hostName }
               )
             : t(
                 'bots.discord.account.description',
-                'Your personal default when you mention @Orca without naming one, per server and for direct messages.'
+                'Your personal default when you mention @Ceruden without naming one, per server and for direct messages.'
               )
         }
       />

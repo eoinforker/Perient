@@ -4,14 +4,14 @@ import { networkInterfaces, type NetworkInterfaceInfo } from 'node:os'
 
 /** Host-side escape hatch: `1` restores the unrestricted pre-policy behavior. */
 export const BROWSER_TUNNEL_ALLOW_ALL_DESTINATIONS_ENV =
-  'ORCA_BROWSER_TUNNEL_ALLOW_ALL_DESTINATIONS'
+  'CERUDEN_BROWSER_TUNNEL_ALLOW_ALL_DESTINATIONS'
 export const BROWSER_TUNNEL_DESTINATION_BLOCKED = 'destination_blocked'
 
 // not_loopback: a paired port forward named a host off the server's own loopback.
 /** `not_shared`: a host port a workspace teammate's forward does not reach (teammate-emulator-forwards.ts). */
 export type BrowserTunnelDestinationBlockReason =
   | 'link_local'
-  | 'orca_listener'
+  | 'ceruden_listener'
   | 'not_loopback'
   | 'not_shared'
 
@@ -75,7 +75,7 @@ export function inetAtonIPv4(host: string): string | null {
   return [24, 16, 8, 0].map((shift) => Math.floor(packed / 2 ** shift) % 256).join('.')
 }
 
-// Unspecified addresses (and 0.0.0.0/8 on Linux) dial the host itself, so they count as self for Orca's own listeners.
+// Unspecified addresses (and 0.0.0.0/8 on Linux) dial the host itself, so they count as self for Ceruden's own listeners.
 const SELF_RULES: readonly BlockRule[] = [
   ['127.0.0.0', 8, 'ipv4'],
   ['::ffff:127.0.0.0', 104, 'ipv6'],
@@ -140,22 +140,22 @@ function ownAddressList(interfaces: NodeJS.Dict<NetworkInterfaceInfo[]>): BlockL
   return list
 }
 
-const orcaListenerPorts = new Map<number, number>()
+const cerudenListenerPorts = new Map<number, number>()
 
-/** Marks a host port as an Orca control/proxy listener that paired browser tunnels must not reach. */
-export function reserveBrowserTunnelOrcaListenerPort(port: number): () => void {
-  orcaListenerPorts.set(port, (orcaListenerPorts.get(port) ?? 0) + 1)
+/** Marks a host port as an Ceruden control/proxy listener that paired browser tunnels must not reach. */
+export function reserveBrowserTunnelCerudenListenerPort(port: number): () => void {
+  cerudenListenerPorts.set(port, (cerudenListenerPorts.get(port) ?? 0) + 1)
   let released = false
   return () => {
     if (released) {
       return
     }
     released = true
-    const count = (orcaListenerPorts.get(port) ?? 1) - 1
+    const count = (cerudenListenerPorts.get(port) ?? 1) - 1
     if (count <= 0) {
-      orcaListenerPorts.delete(port)
+      cerudenListenerPorts.delete(port)
     } else {
-      orcaListenerPorts.set(port, count)
+      cerudenListenerPorts.set(port, count)
     }
   }
 }
@@ -177,8 +177,8 @@ export function browserTunnelAddressBlockReason(
   if ((linkLocalAddresses ??= buildBlockList(LINK_LOCAL_RULES)).check(bare, type)) {
     return 'link_local'
   }
-  if (orcaListenerPorts.has(port) && isHostOwnAddress(bare, type)) {
-    return 'orca_listener'
+  if (cerudenListenerPorts.has(port) && isHostOwnAddress(bare, type)) {
+    return 'ceruden_listener'
   }
   return null
 }
@@ -213,10 +213,10 @@ export function browserTunnelTargetBlockReason(
     return 'link_local'
   }
   if (
-    orcaListenerPorts.has(port) &&
+    cerudenListenerPorts.has(port) &&
     (normalized === 'localhost' || normalized.endsWith('.localhost'))
   ) {
-    return 'orca_listener'
+    return 'ceruden_listener'
   }
   const bare = bareAddressLiteral(host)
   return browserTunnelAddressBlockReason(

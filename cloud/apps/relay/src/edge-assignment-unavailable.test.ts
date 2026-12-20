@@ -77,26 +77,26 @@ async function createDirectorHarness(options: {
     purpose: 'host-control'
   })
     .setProtectedHeader({ alg: 'ES256', kid: 'test-k1' })
-    .setIssuer('https://auth.orca.test')
+    .setIssuer('https://auth.ceruden.test')
     .setSubject(USER_ID)
-    .setAudience('orca-relay')
+    .setAudience('ceruden-relay')
     .setExpirationTime('5m')
     .sign(pair.privateKey)
 
   const config = loadRelayConfig({
-    ORCA_RELAY_ROLE: 'director',
-    ORCA_RELAY_CELL_ID: 'director',
-    ORCA_RELAY_CELL_URL: 'https://relay.orca.test',
-    ORCA_RELAY_PUBLIC_URL: 'https://relay.orca.test',
-    ORCA_RELAY_AUTH_ISSUER: 'https://auth.orca.test',
-    ORCA_RELAY_JWKS_URL: 'https://auth.orca.test/.well-known/jwks.json',
-    ORCA_RELAY_ADMIN_AUDIENCE: 'https://relay.orca.test/admin',
-    ORCA_RELAY_DEPLOY_SERVICE_ACCOUNT: 'deploy@orca.test.iam.gserviceaccount.com',
-    ORCA_RELAY_CELLS_JSON: JSON.stringify([
-      { id: 'cell-1', url: 'https://cell-1.orca.test', region: 'us-central1', capacityRequests: 100 }
+    CERUDEN_RELAY_ROLE: 'director',
+    CERUDEN_RELAY_CELL_ID: 'director',
+    CERUDEN_RELAY_CELL_URL: 'https://relay.ceruden.test',
+    CERUDEN_RELAY_PUBLIC_URL: 'https://relay.ceruden.test',
+    CERUDEN_RELAY_AUTH_ISSUER: 'https://auth.ceruden.test',
+    CERUDEN_RELAY_JWKS_URL: 'https://auth.ceruden.test/.well-known/jwks.json',
+    CERUDEN_RELAY_ADMIN_AUDIENCE: 'https://relay.ceruden.test/admin',
+    CERUDEN_RELAY_DEPLOY_SERVICE_ACCOUNT: 'deploy@ceruden.test.iam.gserviceaccount.com',
+    CERUDEN_RELAY_CELLS_JSON: JSON.stringify([
+      { id: 'cell-1', url: 'https://cell-1.ceruden.test', region: 'us-central1', capacityRequests: 100 }
     ]),
-    ORCA_RELAY_ASSIGNMENT_SIGNING_KEY: 's'.repeat(40),
-    ORCA_RELAY_PUBLIC_ASSIGNMENTS_ENABLED: 'true'
+    CERUDEN_RELAY_ASSIGNMENT_SIGNING_KEY: 's'.repeat(40),
+    CERUDEN_RELAY_PUBLIC_ASSIGNMENTS_ENABLED: 'true'
   })
 
   const flushed: Record<string, unknown>[] = []
@@ -109,7 +109,7 @@ async function createDirectorHarness(options: {
     ready: true,
     pushes: true,
     config: {
-      cellUrl: 'https://edge.orca.test',
+      cellUrl: 'https://edge.ceruden.test',
       rolloutPercent: options.inCohort ? 100 : 0,
       allowHosts: new Set<string>(),
       denyHosts: new Set<string>(),
@@ -189,7 +189,7 @@ describe('EdgeAssignments busy detail tags', () => {
       transaction: async <T>(op: (tx: RelayDatabase) => Promise<T>) => await op(lockDb)
     } as unknown as RelayDatabase
     const edgeLock = new EdgeAssignments(lockDb, {
-      cellUrl: 'https://edge.orca.test',
+      cellUrl: 'https://edge.ceruden.test',
       rolloutPercent: 100,
       allowHosts: new Set<string>(),
       denyHosts: new Set<string>(),
@@ -212,7 +212,7 @@ describe('EdgeAssignments busy detail tags', () => {
     const edgeExportBusy = new EdgeAssignments(
       onEdgeDb,
       {
-        cellUrl: 'https://edge.orca.test',
+        cellUrl: 'https://edge.ceruden.test',
         rolloutPercent: 0,
         allowHosts: new Set<string>(),
         denyHosts: new Set<string>(),
@@ -234,7 +234,7 @@ describe('EdgeAssignments busy detail tags', () => {
     const edgeExportUnavail = new EdgeAssignments(
       onEdgeDb,
       {
-        cellUrl: 'https://edge.orca.test',
+        cellUrl: 'https://edge.ceruden.test',
         rolloutPercent: 0,
         allowHosts: new Set<string>(),
         denyHosts: new Set<string>(),
@@ -300,7 +300,7 @@ describe('director /v1/assign pre-admission edge 503 accounting and structured l
           edgeError: error
         })
 
-        const response = await app.request('https://relay.orca.test/v1/assign', {
+        const response = await app.request('https://relay.ceruden.test/v1/assign', {
           method: 'POST',
           headers: {
             authorization: `Bearer ${token}`,
@@ -328,11 +328,11 @@ describe('director /v1/assign pre-admission edge 503 accounting and structured l
           .map(([line]) => String(line))
           .filter((line) => line.startsWith('{'))
           .map((line) => ({ raw: line, parsed: JSON.parse(line) as Record<string, unknown> }))
-          .filter(({ parsed }) => parsed.event === 'orca_relay_edge_assignment_rejected')
+          .filter(({ parsed }) => parsed.event === 'ceruden_relay_edge_assignment_rejected')
 
         expect(structuredLogs).toHaveLength(1)
         expect(structuredLogs[0]?.parsed).toEqual({
-          event: 'orca_relay_edge_assignment_rejected',
+          event: 'ceruden_relay_edge_assignment_rejected',
           direction,
           cause: testCase.cause,
           ...(testCase.expectedBusyDetail ? { busyDetail: testCase.expectedBusyDetail } : {}),

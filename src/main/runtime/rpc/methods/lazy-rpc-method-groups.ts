@@ -1,4 +1,4 @@
-import { ORCAD_TERMINAL_CENSUS_METHOD } from '../../../../shared/remote-runtime/orcad-lifecycle/orcad-terminal-census'
+import { CERUDEND_TERMINAL_CENSUS_METHOD } from '../../../../shared/remote-runtime/cerudend-lifecycle/cerudend-terminal-census'
 import { ACCOUNT_STREAMING_METHOD_NAMES } from './accounts/account-streaming-method-names'
 import { AUTO_NAME_RPC_METHODS } from '../../../../shared/worktree/branch-auto-rename-attempt'
 import { AGENT_SESSION_AGENTS_METHOD } from '../../../../shared/agent-session/agent-discovery/agent-session-registered-agents'
@@ -114,9 +114,13 @@ export const DEFAULT_LAZY_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] = [
     },
     { streamingNames: ACCOUNT_STREAMING_METHOD_NAMES }
   ),
-  group(['orcaAccount.'], async () => (await import('./orca-account')).ORCA_ACCOUNT_METHODS, {
-    streamingNames: ['orcaAccount.subscribe']
-  }),
+  group(
+    ['cerudenAccount.'],
+    async () => (await import('./ceruden-account')).CERUDEN_ACCOUNT_METHODS,
+    {
+      streamingNames: ['cerudenAccount.subscribe']
+    }
+  ),
   group(['github.'], async () => (await import('./source-control/github/github')).GITHUB_METHODS),
   group(['stats.'], async () => (await import('./host-management/stats')).STATS_METHODS),
   group(
@@ -137,8 +141,8 @@ export const DEFAULT_LAZY_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] = [
     { exactNames: ['worktree.archive', 'worktree.restore'] }
   ),
   group(
-    ['orcad.migration.'],
-    async () => (await import('./orcad/orcad-migration')).ORCAD_MIGRATION_METHODS
+    ['cerudend.migration.'],
+    async () => (await import('./cerudend/cerudend-migration')).CERUDEND_MIGRATION_METHODS
   ),
   group(['files.'], async () => (await import('./files/files')).FILE_METHODS, {
     streamingNames: ['files.watch']
@@ -175,8 +179,9 @@ export const DEFAULT_LAZY_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] = [
   ),
   group(
     [],
-    async () => (await import('./orcad/orcad-terminal-census')).ORCAD_TERMINAL_CENSUS_METHODS,
-    { exactNames: [ORCAD_TERMINAL_CENSUS_METHOD] }
+    async () =>
+      (await import('./cerudend/cerudend-terminal-census')).CERUDEND_TERMINAL_CENSUS_METHODS,
+    { exactNames: [CERUDEND_TERMINAL_CENSUS_METHOD] }
   ),
   group(
     [],

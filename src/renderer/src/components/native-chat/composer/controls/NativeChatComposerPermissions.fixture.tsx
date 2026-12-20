@@ -1,5 +1,5 @@
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/ceruden-profiles/constants'
 import type { UiLanguage } from '../../../../../../shared/i18n/ui-language'
 import type {
   SessionOptionDescriptor,
@@ -36,7 +36,7 @@ const STATES = {
     icon: 'settings-2',
     hint: 'Uses your Claude Code permission settings.'
   },
-  // Own settings with a reported mode Orca has no name for.
+  // Own settings with a reported mode Ceruden has no name for.
   unnamed: {
     current: 'own',
     reported: 'read-only',

@@ -52,7 +52,7 @@ const MAIL_OPENER: AgentJournalRenderItem = {
       kind: 'agent',
       senders: [
         {
-          party: { address: 'agent:layout-owner', terminalHandle: null, orcaSessionId: null },
+          party: { address: 'agent:layout-owner', terminalHandle: null, cerudenSessionId: null },
           name: 'Layout owner',
           relation: 'none'
         }
@@ -142,7 +142,7 @@ function rig(pendingAtStart = false) {
       workLinks: async () => []
     }
   }
-  // No Orca Cloud connection: nothing says the cloud routes prompts by who raised them.
+  // No Ceruden Cloud connection: nothing says the cloud routes prompts by who raised them.
   const seam = new ExternalConversationSeam({
     store,
     receipts: new DeliveryReceipts(() => db),
@@ -207,7 +207,7 @@ describe('prompts of a worker-woken turn with no Ceruden Cloud connection', () =
       expect.objectContaining({ kind: 'turn-started', adopted: true }),
       expect.objectContaining({
         kind: 'prompt',
-        prompt: expect.objectContaining({ promptId: 'approval-1', raisedBy: 'orca' })
+        prompt: expect.objectContaining({ promptId: 'approval-1', raisedBy: 'ceruden' })
       })
     ])
   })

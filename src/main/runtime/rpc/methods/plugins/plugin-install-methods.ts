@@ -138,8 +138,8 @@ export const PLUGIN_INSTALL_METHODS = [
           {
             pluginKey: params.pluginKey,
             nextSteps: [
-              'Plugins bundled with Ceruden cannot be removed; disable them with `orca plugin disable`.',
-              'Remove a development folder with `orca plugin dev unload`.'
+              'Plugins bundled with Ceruden cannot be removed; disable them with `ceru plugin disable`.',
+              'Remove a development folder with `ceru plugin dev unload`.'
             ]
           }
         )

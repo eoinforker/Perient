@@ -16,10 +16,10 @@ export function envValue(name: string): string | null {
 
 export function getEnvAuthConfig(): BitbucketAuthConfig {
   return {
-    baseUrl: envValue('ORCA_BITBUCKET_API_BASE_URL') ?? DEFAULT_API_BASE_URL,
-    accessToken: envValue('ORCA_BITBUCKET_ACCESS_TOKEN'),
-    email: envValue('ORCA_BITBUCKET_EMAIL'),
-    apiToken: envValue('ORCA_BITBUCKET_API_TOKEN')
+    baseUrl: envValue('CERUDEN_BITBUCKET_API_BASE_URL') ?? DEFAULT_API_BASE_URL,
+    accessToken: envValue('CERUDEN_BITBUCKET_ACCESS_TOKEN'),
+    email: envValue('CERUDEN_BITBUCKET_EMAIL'),
+    apiToken: envValue('CERUDEN_BITBUCKET_API_TOKEN')
   }
 }
 

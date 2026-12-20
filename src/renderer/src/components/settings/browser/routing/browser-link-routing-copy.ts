@@ -42,12 +42,12 @@ export function getLinkRoutingModifierTitle(
         'Hold Shift to open in your web browser'
       )
     : t(
-        'auto.components.settings.BrowserLinkRoutingModifierSetting.titleOrca',
+        'auto.components.settings.BrowserLinkRoutingModifierSetting.titleCeruden',
         'Hold Shift to open in Ceruden'
       )
 }
 
-// Orca describes enabled inversion; while disabled the chord still opens the system browser.
+// Ceruden describes enabled inversion; while disabled the chord still opens the system browser.
 export function getLinkRoutingModifierDescription(
   {
     openLinksInApp,
@@ -66,7 +66,7 @@ export function getLinkRoutingModifierDescription(
         { chord }
       )
     : t(
-        'auto.components.settings.BrowserLinkRoutingModifierSetting.descriptionOrca',
+        'auto.components.settings.BrowserLinkRoutingModifierSetting.descriptionCeruden',
         'Use {{chord}}+click to open a link in Ceruden instead of your system browser.',
         { chord }
       )

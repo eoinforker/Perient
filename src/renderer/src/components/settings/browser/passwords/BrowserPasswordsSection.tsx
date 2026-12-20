@@ -6,8 +6,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { useTranslate } from '@/i18n/use-translate'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useCerudenTeamFeatureBlocked } from '@/lib/ceruden-team-policy'
+import { CERUDEN_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/ceruden-profiles/ceruden-cloud-team-policy'
 import type {
   BrowserPasswordEntrySummary,
   BrowserPasswordImportResult,
@@ -214,8 +214,8 @@ function BrowserPasswordsProfile({
     }
   }
 
-  const passwordImportBlocked = useOrcaTeamFeatureBlocked(
-    ORCA_CLOUD_TEAM_POLICY_FLAGS.browserPasswordImport
+  const passwordImportBlocked = useCerudenTeamFeatureBlocked(
+    CERUDEN_CLOUD_TEAM_POLICY_FLAGS.browserPasswordImport
   )
   const unavailableReason =
     view.status && !view.status.availability.available ? view.status.availability.reason : null

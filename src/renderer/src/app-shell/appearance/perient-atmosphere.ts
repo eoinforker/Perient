@@ -57,7 +57,7 @@ function defineAtmosphere(
   }
 }
 
-// Daylight and Hazel leave the app-theme slot null so Orca keeps frosted floating/dialog surfaces;
+// Daylight and Hazel leave the app-theme slot null so Ceruden keeps frosted floating/dialog surfaces;
 // terminal themes still sync by plugin ID (not display title) across all six bundled themes.
 export const PERIENT_ATMOSPHERES: readonly PerientAtmosphereOption[] = [
   defineAtmosphere('daylight', 'light', PERIENT_DAYLIGHT_THEME_ID, {

@@ -1,4 +1,4 @@
-// `orca gmail draft|send|archive|label|mark-read`, `orca calendar create|update|delete|respond|
+// `ceru gmail draft|send|archive|label|mark-read`, `ceru calendar create|update|delete|respond|
 // suggest-time`: Google changes the host makes as a connected account; this prints them.
 import type {
   CalendarSuggestView,

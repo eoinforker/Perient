@@ -26,9 +26,9 @@ import type { RuntimeTerminalTitleEvidence } from './runtime-worktree-ps-activit
 import type { RuntimeWorktreeAgentSource } from './runtime-worktree-agent-source'
 import { structuredAgentSessionIdFromTabId } from '../../../../shared/agent-session/view/structured-agent-session-tab-id'
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId
-} from '../../../../shared/agent-session/identity/orca-session-address'
+  formatCerudenSessionAddress,
+  isCerudenSessionId
+} from '../../../../shared/agent-session/identity/ceruden-session-address'
 
 type OrchestrationDisplay = {
   taskTitle?: string | null
@@ -36,14 +36,16 @@ type OrchestrationDisplay = {
   parentPaneKey?: string | null
 }
 
-/** A terminal agent by its handle; a chat by its Orca session address. */
+/** A terminal agent by its handle; a chat by its Ceruden session address. */
 function agentAddress(source: RuntimeWorktreeAgentSource): string | undefined {
   if (source.terminalHandle) {
     return source.terminalHandle
   }
   const sessionId =
     source.structuredHost && source.tabId ? structuredAgentSessionIdFromTabId(source.tabId) : null
-  return sessionId && isOrcaSessionId(sessionId) ? formatOrcaSessionAddress(sessionId) : undefined
+  return sessionId && isCerudenSessionId(sessionId)
+    ? formatCerudenSessionAddress(sessionId)
+    : undefined
 }
 
 const UNLISTED: AgentListVerdict = { listed: false }
@@ -139,7 +141,7 @@ export function attachRuntimeWorktreeAgentRows(args: {
     const row: RuntimeWorktreeAgentRow = {
       paneKey: source.paneKey,
       ...(address ? { address } : {}),
-      ...(source.orcaSessionId ? { orcaSessionId: source.orcaSessionId } : {}),
+      ...(source.cerudenSessionId ? { cerudenSessionId: source.cerudenSessionId } : {}),
       parentPaneKey,
       state: source.state,
       ...(source.workingMode ? { workingMode: source.workingMode } : {}),

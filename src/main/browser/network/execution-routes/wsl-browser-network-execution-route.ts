@@ -1,5 +1,5 @@
-import { spawnProcess } from '@orca/process-host'
-import { windowsSystem32Binary } from '@orca/process-host/windows-system-binary'
+import { spawnProcess } from '@ceruden/process-host'
+import { windowsSystem32Binary } from '@ceruden/process-host/windows-system-binary'
 import {
   launchBrowserNetworkRelay,
   type BrowserNetworkRelayChild,

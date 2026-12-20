@@ -1,5 +1,5 @@
-// `orca bot connectors`: per service, the tool a bot uses, who it acts as, whether it is signed in on
-// this computer, and whether Orca Cloud wakes it there; with the workspaces it is in, as refs.
+// `ceru bot connectors`: per service, the tool a bot uses, who it acts as, whether it is signed in on
+// this computer, and whether Ceruden Cloud wakes it there; with the workspaces it is in, as refs.
 import { botLinearWorkspaces, botSlackApps, type Bot } from '../bot-types'
 import { CONNECTOR_OFFER_NAMES, type ConnectorOfferSource } from './bot-connector-offer'
 import type { GoogleAccountView, GoogleServiceReadiness } from '../google/google-connect-types'
@@ -21,7 +21,7 @@ export type BotConnectorService = {
   connectionUnknown?: true
   /** The one line to tell the owner when it isn't signed in. */
   gap?: string
-  /** Connected to Orca Cloud, which wakes the bot there. */
+  /** Connected to Ceruden Cloud, which wakes the bot there. */
   wakes: boolean
   /** A link the owner opens to approve what the bot's app newly needs. */
   approveUrl?: string
@@ -40,7 +40,7 @@ export type BotConnectorsView = {
   workspacesNote?: string
 }
 
-/** The GitHub line while gh is signed out: on a headless Orca server, by its name (orcaSignInServer). */
+/** The GitHub line while gh is signed out: on a headless Ceruden server, by its name (cerudenSignInServer). */
 export function ghSignedOutGap(server: string | null): string {
   return server
     ? `gh is signed out on ${server}. Ask your owner to run \`gh auth login\` on ${server}.`
@@ -57,7 +57,7 @@ export const LINEAR_NO_KEY =
 // googleApp: whether this computer has a Google app (client) to sign in with.
 // googleDefault: this computer's default as the host reads it: an account, none, or unreadable.
 // gh: absent when gh's sign-in couldn't be read (a timeout, a locked keyring), so it isn't called signed out.
-// server: this host's name when it is a headless Orca server; null on a computer with Orca's window.
+// server: this host's name when it is a headless Ceruden server; null on a computer with Ceruden's window.
 export type LocalSignIns = {
   gh?: 'signed-in' | 'signed-out' | 'missing'
   server?: string | null
@@ -68,7 +68,7 @@ export type LocalSignIns = {
   googleDefault?: GoogleDefaultRead
 }
 
-const OFFER_GOOGLE = '`orca bot connectors --offer google`'
+const OFFER_GOOGLE = '`ceru bot connectors --offer google`'
 const GOOGLE_HOST_GAPS: Record<Exclude<GoogleHostConnect, 'connected'>, string> = {
   'no-app': `Google isn't set up on this computer; ${OFFER_GOOGLE} asks your owner to set it up.`,
   'signed-out': `Nobody is signed in to Google on this computer; ${OFFER_GOOGLE} asks your owner to sign in.`,
@@ -128,7 +128,7 @@ function googleService(
   ].join('; ')
   return {
     source: 'google',
-    tool: 'orca gmail|calendar|contacts',
+    tool: 'ceruden gmail|calendar|contacts',
     actsAs: 'owner',
     signedIn: gap === undefined,
     ...(gap ? { gap } : {}),
@@ -137,15 +137,15 @@ function googleService(
   }
 }
 
-const SLACK_NO_APP = 'Run `orca bot connectors --offer slack` to show your owner a Connect card.'
+const SLACK_NO_APP = 'Run `ceru bot connectors --offer slack` to show your owner a Connect card.'
 const SLACK_NOT_INSTALLED =
   "Your Slack app isn't installed. Ask your owner to finish its setup, or remove it, under Slack on your page in Ceruden."
 
-/** What Orca Cloud says a bot can act through; Slack is listed once its app is installed. */
+/** What Ceruden Cloud says a bot can act through; Slack is listed once its app is installed. */
 export type CloudSource = { source: string; approveUrl?: string }
 
 /**
- * Each service's row, from the bot's links and what this computer is signed in to. `cloud`: Orca
+ * Each service's row, from the bot's links and what this computer is signed in to. `cloud`: Ceruden
  * Cloud's sources, when it answered; a local app record alone does not confirm an install.
  */
 export function botConnectorServices(
@@ -181,7 +181,7 @@ export function botConnectorServices(
     },
     {
       source: 'linear',
-      tool: 'orca linear',
+      tool: 'ceru linear',
       actsAs: 'owner',
       signedIn: local.linear,
       ...(local.linear ? {} : { gap: LINEAR_NO_KEY }),
@@ -189,7 +189,7 @@ export function botConnectorServices(
     },
     {
       source: 'slack',
-      tool: 'orca slack',
+      tool: 'ceru slack',
       actsAs: 'bot',
       signedIn: slack,
       ...(slackUnknown ? { connectionUnknown: true as const } : {}),
@@ -236,7 +236,7 @@ function serviceLines(service: BotConnectorService, botName: string): string[] {
       ? null
       : service.wakes
         ? `  Connected: Ceruden wakes ${botName} on @mentions and watched events here.`
-        : `  Not connected for wakes: \`orca bot connectors --offer ${service.source}\` to be @mentioned or to watch.`
+        : `  Not connected for wakes: \`ceru bot connectors --offer ${service.source}\` to be @mentioned or to watch.`
   return [
     `${name}: \`${service.tool}\`, ${as}. ${state}`,
     ...(service.detail ? [`  ${service.detail}`] : []),

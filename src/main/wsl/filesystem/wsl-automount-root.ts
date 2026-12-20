@@ -3,10 +3,10 @@
  * so a worktree link WSL Git wrote as `<root>c/src/app/.git/worktrees/x` maps back to `C:\…`.
  * Read only from a distro confirmed running after any stop settled, never waking a stopped one,
  * and read again after it stops, since `wsl.conf` changes take effect on the next start. A stop and
- * restart between two probes goes unseen, so Orca's own wake also allows one re-read; a restart
- * outside Orca with no wake after it keeps the old root until the next noticed stop or wake.
+ * restart between two probes goes unseen, so Ceruden's own wake also allows one re-read; a restart
+ * outside Ceruden with no wake after it keeps the old root until the next noticed stop or wake.
  */
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@ceruden/process-host'
 import { waitForPromiseWithSignal } from '../../../shared/concurrency/abort-signal-reason'
 import { buildPosixStdoutFence } from '../../../shared/shell/launch/posix-stdout-fence'
 import { buildWslExecArgs } from '../../../shared/shell/wsl/wsl-login-shell-command'

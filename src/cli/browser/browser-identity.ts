@@ -21,7 +21,7 @@ async function assertBrowserIdentitySupported({ client }: HandlerContext): Promi
   if (capabilities.includes(BROWSER_IDENTITY_RUNTIME_CAPABILITY)) {
     return
   }
-  // Only a host's Orca server serves the desktop bridge, and it has no identity setting of its own.
+  // Only a host's Ceruden server serves the desktop bridge, and it has no identity setting of its own.
   if (capabilities.includes(DESKTOP_BROWSER_BRIDGE_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(
       DESKTOP_BROWSER_BRIDGE_NOT_FORWARDED_CODE,
@@ -70,7 +70,7 @@ export const BROWSER_IDENTITY_HANDLERS: Record<string, CommandHandler> = {
     if (!result.result.ok) {
       throw new RuntimeClientError(result.result.error.code, result.result.error.message)
     }
-    // A remote host's mode applies when that host's Orca restarts, not this machine's.
+    // A remote host's mode applies when that host's Ceruden restarts, not this machine's.
     const restart = context.client.isRemote ? 'restart Ceruden on that host' : 'restart Ceruden'
     printResult(result, context.json, (value) =>
       withClientHostedPagesNote(

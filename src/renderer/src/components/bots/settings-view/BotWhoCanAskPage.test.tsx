@@ -113,7 +113,7 @@ function Harness({ showCards }: { showCards?: boolean }): React.JSX.Element {
 
 describe('BotWhoCanAskPage with Feishu/Lark and Telegram', () => {
   const originalApi = window.api
-  const originalAuth = useAppStore.getState().orcaProfileAuthStatus
+  const originalAuth = useAppStore.getState().cerudenProfileAuthStatus
   let currentBot: Bot
   let liveLarkApp: ConnectorLarkAppStatus
   let liveTelegramBot: ConnectorTelegramBotStatus
@@ -134,7 +134,7 @@ describe('BotWhoCanAskPage with Feishu/Lark and Telegram', () => {
       canReadAllGroupMessages: true
     }
     useAppStore.setState({
-      orcaProfileAuthStatus: {
+      cerudenProfileAuthStatus: {
         activeProfileId: 'local',
         configured: true,
         state: 'local',
@@ -202,7 +202,7 @@ describe('BotWhoCanAskPage with Feishu/Lark and Telegram', () => {
   afterEach(() => {
     cleanup()
     publishBots([])
-    useAppStore.setState({ orcaProfileAuthStatus: originalAuth })
+    useAppStore.setState({ cerudenProfileAuthStatus: originalAuth })
     Reflect.set(window, 'api', originalApi)
   })
 
@@ -223,7 +223,7 @@ describe('BotWhoCanAskPage with Feishu/Lark and Telegram', () => {
     expect(within(page).getByText('Jordan Lee')).toBeTruthy()
     expect(within(telegramCard).getByText('Jordan Lee')).toBeTruthy()
 
-    // Signed-out Orca Cloud must not show a false sign-in banner on local connectors.
+    // Signed-out Ceruden Cloud must not show a false sign-in banner on local connectors.
     expect(screen.queryByText('Access requests need Ceruden sign-in.')).toBeNull()
   })
 

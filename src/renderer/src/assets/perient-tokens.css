@@ -459,7 +459,7 @@
 }
 
 /* Production Split Atelier: Daylight workspace sheet inside the Hazel dark frame.
-   Paired with Orca's native .nc-l variant on [data-workspace-shell-content]. */
+   Paired with Ceruden's native .nc-l variant on [data-workspace-shell-content]. */
 [data-workspace-shell-content][data-perient-split-sheet='true'] {
   color-scheme: light;
   --background: #ffffff;

@@ -47,7 +47,7 @@ export type WhoCanAskFound = {
 export type WhoCanAskConnector = {
   key: string
   kind: BotAccessConnector
-  /** "Slack · Stably", over its list and the picker. */
+  /** "Slack · Ceruden", over its list and the picker. */
   title: string
   /** For the access confirm: e.g. "Slack" and its workspace. */
   workspace: string | null
@@ -276,7 +276,7 @@ export function whoCanAskConnectors({
       })
     }
   }
-  // Someone no list shows (their workspace or org left outside Orca) can still be removed.
+  // Someone no list shows (their workspace or org left outside Ceruden) can still be removed.
   const shown = new Set(connectors.flatMap((connector) => connector.listed))
   for (const kind of ['slack', 'linear', 'github'] as const) {
     const left = botMembersFrom(bot.members, kind).filter((member) => !shown.has(member))

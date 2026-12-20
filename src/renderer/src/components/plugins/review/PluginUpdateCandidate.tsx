@@ -26,8 +26,8 @@ export type UpdateCandidate = {
   entry: PluginListEntry
   preview: PluginMarketplaceHostInstallPreview | null
   error: boolean
-  /** Oldest Orca the update runs on, when this Orca is older. */
-  needsOrca: string | null
+  /** Oldest Ceruden the update runs on, when this Ceruden is older. */
+  needsCeruden: string | null
   /** Read with the preview, so a review's lines are complete before it can be approved. */
   installedManifest: PluginManifest | null
 }
@@ -178,7 +178,7 @@ export function updateChanges(
       ? editorGrowthLines(installedManifest, preview.manifest, t)
       : [contributionGrowthLabel(point, t)]
   )
-  // Why named: "Commands" alone would hide that one takes over an Orca action.
+  // Why named: "Commands" alone would hide that one takes over an Ceruden action.
   const replacements = growth?.contributions.includes('commands')
     ? preview.manifest.contributes.commands.flatMap((command) =>
         command.replaces &&
@@ -273,7 +273,7 @@ export function CandidateRow({
   onCheckedChange: (checked: boolean) => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const { entry, preview, error, needsOrca } = candidate
+  const { entry, preview, error, needsCeruden } = candidate
   const checkboxId = `plugin-update-${entry.pluginKey}`
   let note: React.ReactNode = null
   if (done) {
@@ -302,13 +302,13 @@ export function CandidateRow({
         {t('auto.components.settings.PluginUpdateAllDialog.current', 'Already installed')}
       </p>
     )
-  } else if (needsOrca) {
+  } else if (needsCeruden) {
     note = (
       <p className="text-xs text-status-warning-text">
         {t(
-          'auto.components.settings.PluginUpdateAllDialog.needsOrca',
+          'auto.components.settings.PluginUpdateAllDialog.needsCeruden',
           'Needs Ceruden {{value0}} or later',
-          { value0: needsOrca }
+          { value0: needsCeruden }
         )}
       </p>
     )

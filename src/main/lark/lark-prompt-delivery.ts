@@ -24,8 +24,8 @@ export async function postLarkPromptCard(
   if (prompt.kind === 'unsupported') {
     return null
   }
-  // Outside a DM an Orca-raised prompt shows neither its text nor its option labels.
-  if (prompt.raisedBy === 'orca' && target.isGroup) {
+  // Outside a DM an Ceruden-raised prompt shows neither its text nor its option labels.
+  if (prompt.raisedBy === 'ceruden' && target.isGroup) {
     await deliverLarkMessage(
       client,
       target,
@@ -119,7 +119,7 @@ export async function patchResolvedLarkPromptCard(
   })
 }
 
-/** Prompts answered in Orca, superseded, or whose turn ended lose their buttons and say so. */
+/** Prompts answered in Ceruden, superseded, or whose turn ended lose their buttons and say so. */
 export async function retireLarkPrompts(
   client: LarkRestClient | null | undefined,
   prompts: readonly LarkPendingPrompt[],

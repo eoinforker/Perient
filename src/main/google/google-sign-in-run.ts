@@ -14,8 +14,8 @@ import type { CallerOwnedSignInChannel } from '../runtime/caller-owned-sign-in-c
 import {
   serveHeldLoopbackCallback,
   type HeldLoopbackReturn
-} from '../orca-profiles/cloud-auth/loopback-callback'
-import { createOrcaCloudPkceSecrets } from '../orca-profiles/cloud-auth/profile-cloud-pkce'
+} from '../ceruden-profiles/cloud-auth/loopback-callback'
+import { createCerudenCloudPkceSecrets } from '../ceruden-profiles/cloud-auth/profile-cloud-pkce'
 import { checkGoogleClientKey } from './google-client-check'
 import { exchangeFailureCategory, signInFailure } from './google-sign-in-failures'
 import { checkGoogleServices } from './google-readiness'
@@ -53,7 +53,7 @@ export type GoogleSignInDeps = {
   http: GoogleHttp
   now: () => number
   client: () => GoogleClientConfig | null | Promise<GoogleClientConfig | null>
-  /** Absent on a host with no browser of its own (orca serve). */
+  /** Absent on a host with no browser of its own (ceru serve). */
   openBrowser?: (url: string) => Promise<void>
 }
 
@@ -138,7 +138,7 @@ export async function runGoogleSignIn(
     throw new Error(NO_GOOGLE_CLIENT)
   }
   channel.signal.throwIfAborted()
-  const { codeVerifier, codeChallenge, state } = createOrcaCloudPkceSecrets()
+  const { codeVerifier, codeChallenge, state } = createCerudenCloudPkceSecrets()
   const expiresAt = deps.now() + GOOGLE_SIGN_IN_TTL_MS
   const expected: { current: GoogleSignInExpectation | null } = { current: null }
 
@@ -203,7 +203,7 @@ export async function runGoogleSignIn(
             return {
               kind: 'stray',
               message: translate(
-                'bots.google.callback.notForThisOrca',
+                'bots.google.callback.notForThisCeruden',
                 'This sign-in isn’t for this Ceruden. Return to Ceruden and try again.'
               )
             }

@@ -42,9 +42,9 @@ function refuse(code: string, message: string, nextSteps: string[] = []): Runtim
   return new RuntimeClientError(code, message, nextSteps.length > 0 ? { nextSteps } : undefined)
 }
 
-/** Why local only: the scenario runs the plugin's code here, then Orca on this machine draws it. */
+/** Why local only: the scenario runs the plugin's code here, then Ceruden on this machine draws it. */
 function requireLocal(ctx: HandlerContext): void {
-  if (process.env.ORCA_CLI_CWD || ctx.client.isRemote) {
+  if (process.env.CERUDEN_CLI_CWD || ctx.client.isRemote) {
     throw refuse(
       'invalid_environment',
       "shot --scenario runs the plugin's code on this machine and shows it in the Ceruden on this machine, so it does not reach another host. Run it where Ceruden and the plugin folder are, without --environment."
@@ -55,17 +55,17 @@ function requireLocal(ctx: HandlerContext): void {
 async function readManifest(dir: string): Promise<PluginManifest> {
   let raw: unknown
   try {
-    raw = parseJsonWithoutByteOrderMark(await readFile(join(dir, 'orca-plugin.json'), 'utf8'))
+    raw = parseJsonWithoutByteOrderMark(await readFile(join(dir, 'ceruden-plugin.json'), 'utf8'))
   } catch (error) {
     throw refuse(
       'invalid_argument',
-      `${dir} has no readable orca-plugin.json: ${error instanceof Error ? error.message : String(error)}`
+      `${dir} has no readable ceruden-plugin.json: ${error instanceof Error ? error.message : String(error)}`
     )
   }
   const parsed = parsePluginManifest(raw)
   if (!parsed.ok) {
     throw refuse('plugin_invalid', `${dir}: ${parsed.error}`, [
-      `\`orca plugin validate ${quoteCliCommandArgument(dir)}\` lists every problem.`
+      `\`ceru plugin validate ${quoteCliCommandArgument(dir)}\` lists every problem.`
     ])
   }
   return parsed.manifest
@@ -97,14 +97,14 @@ async function resolveFolder(
   const entry = plugins.find((plugin) => plugin.pluginKey === target)
   if (!entry) {
     throw refuse('plugin_not_found', `Ceruden has no plugin ${target}.`, [
-      'Pass the plugin folder instead: `orca plugin shot <dir> --scenario <name>`.'
+      'Pass the plugin folder instead: `ceru plugin shot <dir> --scenario <name>`.'
     ])
   }
   if (!entry.isDev) {
     throw refuse(
       'invalid_argument',
       `${target} is installed, not a development folder; --scenario renders a plugin's own source folder.`,
-      ['Pass the plugin folder: `orca plugin shot <dir> --scenario <name>`.']
+      ['Pass the plugin folder: `ceru plugin shot <dir> --scenario <name>`.']
     )
   }
   const enclosing = enclosingPluginFolder(ctx.cwd)
@@ -113,7 +113,7 @@ async function resolveFolder(
     throw refuse(
       'invalid_argument',
       `Run this inside ${target}'s folder, or pass the folder; Ceruden does not share where a development folder is.`,
-      [`orca plugin shot <dir> --scenario <name>`]
+      [`ceru plugin shot <dir> --scenario <name>`]
     )
   }
   return { dir: enclosing, manifest, pluginKey: target }
@@ -152,9 +152,9 @@ export function pluginScenarioFileStem(scenario: string): string {
 }
 
 /**
- * `orca plugin shot --scenario`: renders the panel in the named `.check.ts` scenario on this
- * machine (as `orca plugin check` does, against a stand-in host and the plugin's worker mounted
- * here), then has Orca draw that tree apart from the plugin and capture it.
+ * `ceru plugin shot --scenario`: renders the panel in the named `.check.ts` scenario on this
+ * machine (as `ceru plugin check` does, against a stand-in host and the plugin's worker mounted
+ * here), then has Ceruden draw that tree apart from the plugin and capture it.
  */
 export async function takePluginScenarioShot(
   ctx: HandlerContext,
@@ -217,7 +217,7 @@ export async function takePluginScenarioShot(
     request.out ??
     join(
       dir,
-      '.orca',
+      '.ceruden',
       'shots',
       `${pluginKey}-${panel.id}.${pluginScenarioFileStem(request.scenario)}.png`
     )

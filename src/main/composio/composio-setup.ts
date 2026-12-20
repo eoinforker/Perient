@@ -1,5 +1,5 @@
 // Composio setup in a bot's chat. The owner starts it from Add connector; the bot explains and asks
-// Orca for the card it needs; the owner's clicks reach the bot as hidden card answers, never bubbles.
+// Ceruden for the card it needs; the owner's clicks reach the bot as hidden card answers, never bubbles.
 import {
   composioUserOfBot,
   type ComposioAppSignIn,
@@ -25,7 +25,7 @@ export type ComposioSetupChat = {
   tellBot: (botId: string, line: string) => Promise<{ sessionId: string }>
   /** The bot's chat, if it has one. */
   chatOf: (botId: string) => string | undefined
-  /** An Orca status line, or a setup card, in a chat. */
+  /** An Ceruden status line, or a setup card, in a chat. */
   write: (sessionId: string | undefined, item: ComposioSetupCardRef | string) => void
 }
 
@@ -55,8 +55,8 @@ export function composioSetupStartLine(
 ): string {
   const what = app ? `for ${appLabel(app)}` : 'with no app picked'
   const next = app
-    ? `Run \`orca skills get orca-cli --reference composio\`, then set it up as it says, with \`orca bot composio setup --app ${app.slug}\`.`
-    : 'Run `orca skills get orca-cli --reference composio`, then set it up as it says; ask which app first.'
+    ? `Run \`ceru skills get ceruden-cli --reference composio\`, then set it up as it says, with \`ceru bot composio setup --app ${app.slug}\`.`
+    : 'Run `ceru skills get ceruden-cli --reference composio`, then set it up as it says; ask which app first.'
   return `Composio setup started by your owner from ${FROM_LABEL[from]}, ${what}. ${next}`
 }
 
@@ -207,7 +207,7 @@ export class ComposioSetup {
     botId: string,
     hookId: string,
     trigger: NonNullable<ComposioSetupCardRef['trigger']>,
-    /** The where= Orca just added to the hook's automation, so it takes only this bot's events. */
+    /** The where= Ceruden just added to the hook's automation, so it takes only this bot's events. */
     addedFilter?: string
   ): { message: string } {
     const added = addedFilter

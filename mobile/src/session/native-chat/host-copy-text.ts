@@ -43,14 +43,14 @@ export function hostCopyCodeText(
         'hostCopy.antigravityMultipleSignInRequests',
         HOST_COPY.antigravityMultipleSignInRequests
       )
-    case 'orcaAccountOrgPolicyInvalid':
+    case 'cerudenAccountOrgPolicyInvalid':
       return typeof params?.error === 'string'
-        ? t('hostCopy.orcaAccountOrgPolicyInvalid', HOST_COPY.orcaAccountOrgPolicyInvalid, {
+        ? t('hostCopy.cerudenAccountOrgPolicyInvalid', HOST_COPY.cerudenAccountOrgPolicyInvalid, {
             error: params.error
           })
         : null
-    case 'orcaAccountOrgNotApproved':
-      return t('hostCopy.orcaAccountOrgNotApproved', HOST_COPY.orcaAccountOrgNotApproved)
+    case 'cerudenAccountOrgNotApproved':
+      return t('hostCopy.cerudenAccountOrgNotApproved', HOST_COPY.cerudenAccountOrgNotApproved)
     default:
       return googleHostCopyText(code, t)
   }

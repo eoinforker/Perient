@@ -1,6 +1,6 @@
 # Ceruden
 
-> Design on your real app. Your den of agents builds it. Ceruden is an open-source (MIT) Design Engineering ADE built on Orca, guided by Cerufox.
+> Design on your real app. Your den of agents builds it. Ceruden is an open-source (MIT) Design Engineering ADE built on Ceruden, guided by Cerufox.
 
 Ceruden (`https://ceruden.com`, deep link `ceruden://`) runs locally with zero telemetry and no account required: bring your own coding agents (Claude Code, Codex, Gemini CLI, Antigravity CLI, `omp`, OpenCode, and 30+ ACP-compatible agents), API keys, or local open-weight GPU runners.
 
@@ -15,7 +15,7 @@ Ceruden (`https://ceruden.com`, deep link `ceruden://`) runs locally with zero t
 - [GitHub Repository](https://github.com/eoinforker/ceruden): Primary open-source repository and branches.
 - [GitHub Releases](https://github.com/eoinforker/ceruden/releases/latest): Desktop installers for macOS, Linux, and Windows.
 - [MIT License](https://github.com/eoinforker/ceruden/blob/main/LICENSE): License terms and attributions.
-- [Upstream Orca](https://github.com/stablyai/orca): Base open-source project (MIT).
+- [Upstream Ceruden](https://github.com/eoinforker/ceruden): Base open-source project (MIT).
 
 ## Core Capabilities
 
@@ -31,4 +31,4 @@ Ceruden (`https://ceruden.com`, deep link `ceruden://`) runs locally with zero t
 
 ## Independence & Attribution
 
-Ceruden is an independent, unofficial open-source project built on Orca (MIT). It is not affiliated with or endorsed by the upstream maintainers.
+Ceruden is an independent, unofficial open-source project built on Ceruden (MIT). It is not affiliated with or endorsed by the upstream maintainers.

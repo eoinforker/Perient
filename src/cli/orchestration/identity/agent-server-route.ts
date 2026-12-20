@@ -21,13 +21,13 @@ function serverSelector(
   if (typeof explicit === 'string') {
     return { name: explicit, route: `--environment ${explicit}` }
   }
-  const inherited = process.env.ORCA_ENVIRONMENT?.trim()
-  return inherited ? { name: inherited, route: `ORCA_ENVIRONMENT=${inherited}` } : undefined
+  const inherited = process.env.CERUDEN_ENVIRONMENT?.trim()
+  return inherited ? { name: inherited, route: `CERUDEN_ENVIRONMENT=${inherited}` } : undefined
 }
 
-/** Only an agent its own Orca verifies counts; a person's shell keeps --environment = run it there. */
-async function isOrcaVerifiedAgent(): Promise<boolean> {
-  if (!readInjectedAgentSessionId() && !process.env.ORCA_AGENT_LAUNCH_TOKEN?.trim()) {
+/** Only an agent its own Ceruden verifies counts; a person's shell keeps --environment = run it there. */
+async function isCerudenVerifiedAgent(): Promise<boolean> {
+  if (!readInjectedAgentSessionId() && !process.env.CERUDEN_AGENT_LAUNCH_TOKEN?.trim()) {
     return false
   }
   try {
@@ -59,7 +59,7 @@ function withOn(rawArgs: readonly string[] | undefined, server: string): string 
   return renderOrchestrationArgv(kept) ?? ''
 }
 
-/** An agent's mail and workers live on its own Orca; pointing them at another server reaches nobody. */
+/** An agent's mail and workers live on its own Ceruden; pointing them at another server reaches nobody. */
 export async function refuseAgentServerRoute(
   command: AgentServerRoutedCommand,
   ctx: HandlerContext
@@ -68,7 +68,7 @@ export async function refuseAgentServerRoute(
     return
   }
   const server = serverSelector(ctx.flags)
-  if (!server || !(await isOrcaVerifiedAgent())) {
+  if (!server || !(await isCerudenVerifiedAgent())) {
     return
   }
   const { name, route } = server
@@ -92,7 +92,7 @@ export async function refuseAgentServerRoute(
   )
 }
 
-/** An older Orca would drop --on and send the mail to an agent here, so it must carry mail between servers first. */
+/** An older Ceruden would drop --on and send the mail to an agent here, so it must carry mail between servers first. */
 export async function requirePeerMailCarrier(ctx: HandlerContext): Promise<void> {
   const onClient = ctx.flags.has('on-client')
   if (!ctx.flags.has('on') && !onClient) {
@@ -105,7 +105,7 @@ export async function requirePeerMailCarrier(ctx: HandlerContext): Promise<void>
       'The Ceruden running here is too old to carry mail to another server. Update or restart Ceruden here, then send again. Nothing was sent.'
     )
   }
-  // An Orca without it would drop the unknown field and deliver the mail here instead.
+  // An Ceruden without it would drop the unknown field and deliver the mail here instead.
   if (
     onClient &&
     !result.capabilities?.includes(ORCHESTRATION_CLIENT_AGENT_ASKS_RUNTIME_CAPABILITY)

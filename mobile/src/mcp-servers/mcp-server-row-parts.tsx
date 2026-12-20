@@ -41,7 +41,7 @@ export function McpAppLogo({
   const colors = useMobileColors()
   const styles = useThemedStyles(stylesSheet)
   const [failedSlug, setFailedSlug] = useState<string | null>(null)
-  // Orca's own marks follow the theme; Composio's GitHub logo is black on the dark page.
+  // Ceruden's own marks follow the theme; Composio's GitHub logo is black on the dark page.
   if (slug === 'github' || slug === 'linear') {
     return <MobileConnectorLogo source={slug} size={LOGO} />
   }
@@ -101,7 +101,7 @@ export function McpDetailRow({
   )
 }
 
-/** How a server Orca doesn't sign in to runs: its command or address, with secrets as names only. */
+/** How a server Ceruden doesn't sign in to runs: its command or address, with secrets as names only. */
 export function mcpDetailRows(details: BotToolDetails, t: Translate) {
   const { server } = details
   if ('url' in server) {

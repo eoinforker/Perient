@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useCerudenTeamFeatureBlocked } from '@/lib/ceruden-team-policy'
+import { CERUDEN_CLOUD_TEAM_POLICY_FLAGS } from '../../../../shared/ceruden-profiles/ceruden-cloud-team-policy'
 import {
   nextMobilePairingConnectionMode,
   resolveMobilePairingConnectionMode,
@@ -18,10 +18,10 @@ export function useMobilePairingConnectionMode(): [
     (settings) => settings?.mobilePairingConnectionMode
   )
   const signedIn = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.state === 'connected'
+    'cerudenProfileAuthStatus',
+    (cerudenProfileAuthStatus) => cerudenProfileAuthStatus?.state === 'connected'
   )
-  const relayBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.mobileRelay)
+  const relayBlocked = useCerudenTeamFeatureBlocked(CERUDEN_CLOUD_TEAM_POLICY_FLAGS.mobileRelay)
   const [connectionMode, setConnectionMode] = useState<MobilePairingConnectionMode>(() =>
     resolveMobilePairingConnectionMode(savedConnectionMode, { signedIn })
   )

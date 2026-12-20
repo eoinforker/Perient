@@ -19,7 +19,7 @@ import type { ConversationKey } from '../external-conversations/external-convers
 import { missedItsThread, type AutomationLaunch } from '../automations/launch/automation-launch'
 import { automationRunOperationId } from '../automations/launch/automation-run-operation'
 import type { BotRunResults } from '../automations/bot-automation-launch'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { CerudenRuntimeService } from '../runtime/ceruden-runtime'
 import {
   alertBotCouldNotStart,
   BOT_COULD_NOT_FINISH_COPY,
@@ -39,7 +39,7 @@ import * as resultNote from './bot-run-result-note'
 import { BOT_RUN_RESULT_COPY as COPY } from './bot-run-result-note'
 import type { BotHomeOf } from '../../shared/bots/bot-home-of'
 import { automationHome } from './bot-conversation-acts-for'
-import { writeStructuredAgentSessionOrcaNote } from '../native-chat/agent-session-wire/structured-agent-session-orca-note'
+import { writeStructuredAgentSessionCerudenNote } from '../native-chat/agent-session-wire/structured-agent-session-ceruden-note'
 import { resultPlaceValue } from '../automations/bot-automation-place-refs'
 import { botTurnFailureFields } from './bot-turn-failure-fields'
 import { automationRunProviderDetail } from '../../shared/automations/history/automation-run-failure-copy'
@@ -49,8 +49,11 @@ import {
   type PostToOwnerInput,
   type PostToOwnerResult
 } from '../local-connectors/post-to-owner'
-import { orcaSignInServer } from './orca-sign-in-server'
-import { orcaCloudNeedsSignIn, type OrcaSignInServer } from '../../shared/bots/host-orca-sign-in'
+import { cerudenSignInServer } from './ceruden-sign-in-server'
+import {
+  cerudenCloudNeedsSignIn,
+  type CerudenSignInServer
+} from '../../shared/bots/host-ceruden-sign-in'
 
 export type BotRunCompletion = Awaited<NonNullable<AutomationLaunch['completion']>>
 
@@ -63,19 +66,19 @@ export type BotRunDeliveryDependencies = BotOwnerNoticeDeps &
       from: AgentMessageSource,
       messageId: string
     ): Promise<unknown>
-    /** Null when Orca Cloud is not connected. */
+    /** Null when Ceruden Cloud is not connected. */
     postAsBot(
       bot: Bot,
       body: ConnectorBotPostBody
     ): Promise<ConnectorResult<ConnectorBotPostAnswer>> | null
-    /** This host is signed out of Orca, so nothing posts through Orca Cloud. */
+    /** This host is signed out of Ceruden, so nothing posts through Ceruden Cloud. */
     cloudSignedOut(): boolean
     /** This host's name when it is a headless server, whose signed-out note says how it signs in. */
-    signInServer?(): OrcaSignInServer
-    /** An Orca note in the run's own conversation, where its result shows. */
+    signInServer?(): CerudenSignInServer
+    /** An Ceruden note in the run's own conversation, where its result shows. */
     noteToRun(sessionId: string, noteId: string, text: string): Promise<unknown>
     /** The bot's words in an event's thread through the run's own cloud conversation, linking no
-     *  chat; null when Orca Cloud is not connected. */
+     *  chat; null when Ceruden Cloud is not connected. */
     replyInThread(
       conversation: ConversationKey,
       replyId: string,
@@ -269,7 +272,7 @@ export async function deliverBotRunResult(
   return completed
 }
 
-export function runtimeBotRunResults(runtime: OrcaRuntimeService): BotRunResults {
+export function runtimeBotRunResults(runtime: CerudenRuntimeService): BotRunResults {
   const chats = runtimeBotChats(runtime)
   return {
     watch: async () =>
@@ -294,10 +297,10 @@ export function runtimeBotRunResults(runtime: OrcaRuntimeService): BotRunResults
           noteToChat: resultNote.runtimeNoteToChat(runtime, chats),
           homeOf: (bot, target) => automationHome(runtime, bot, target),
           postAsBot: (bot, body) => runtime.getConnectorCloud()?.postAsBot(bot.id, body) ?? null,
-          cloudSignedOut: () => orcaCloudNeedsSignIn(runtime.getConnectorCloud()?.status()),
-          signInServer: () => orcaSignInServer(runtime),
+          cloudSignedOut: () => cerudenCloudNeedsSignIn(runtime.getConnectorCloud()?.status()),
+          signInServer: () => cerudenSignInServer(runtime),
           noteToRun: async (sessionId, noteId, text) =>
-            writeStructuredAgentSessionOrcaNote(
+            writeStructuredAgentSessionCerudenNote(
               await requireStructuredHost(runtime),
               sessionId,
               noteId,

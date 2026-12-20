@@ -93,7 +93,7 @@ export const keychainDidNotAnswer = defineFixture({
   render: () => rows(null, { error: "The keychain didn't answer. Unlock it and try again." })
 })
 
-// A WSL distro, where Orca can't run agy's sign-in.
+// A WSL distro, where Ceruden can't run agy's sign-in.
 export const notSignedInTerminal = defineFixture({
   width,
   render: () =>

@@ -30,11 +30,11 @@ export function WorktreeCardCliDetailSection({
           {provenance.callerTerminalHandle
             ? t(
                 'auto.components.sidebar.WorktreeCardMeta.cliCreatedFromAgent',
-                'Created by an agent via `orca worktree create`'
+                'Created by an agent via `ceru worktree create`'
               )
             : t(
                 'auto.components.sidebar.WorktreeCardMeta.cliCreatedFromShell',
-                'Created via `orca worktree create`'
+                'Created via `ceru worktree create`'
               )}
         </div>
         {agentLabel ? (

@@ -4,7 +4,7 @@ import {
   formatDateRange,
   getDailySegments,
   getDailyTotal,
-  OrcaLogo,
+  CerudenLogo,
   PerientLogo
 } from './share-card-utils'
 
@@ -48,8 +48,8 @@ describe('getDailySegments', () => {
 })
 
 describe('PerientLogo', () => {
-  it('renders PerientMark with a dark cutout and preserves the OrcaLogo alias', () => {
-    expect(OrcaLogo).toBe(PerientLogo)
+  it('renders PerientMark with a dark cutout and preserves the CerudenLogo alias', () => {
+    expect(CerudenLogo).toBe(PerientLogo)
     const markup = renderToStaticMarkup(PerientLogo())
     expect(markup).toContain('viewBox="0 0 24 24"')
     expect(markup).toContain('--perient-mark-cutout:#111111')

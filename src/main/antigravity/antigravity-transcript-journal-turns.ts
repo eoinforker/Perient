@@ -42,7 +42,7 @@ export type CompactRootJournalItem =
       scopedTurnId?: string
       ownLegacyStep: boolean
       foreignLegacyItem: boolean
-      orcaClientMessageId?: string
+      cerudenClientMessageId?: string
     }
   | {
       kind: 'signal'

@@ -77,7 +77,12 @@ function gitShow(root, spec) {
 }
 
 function resolveMergeBase(root, requested) {
-  for (const candidate of [requested, process.env.ORCA_CODE_QUALITY_BASE, 'origin/main', 'main']) {
+  for (const candidate of [
+    requested,
+    process.env.CERUDEN_CODE_QUALITY_BASE,
+    'origin/main',
+    'main'
+  ]) {
     if (!candidate) {
       continue
     }
@@ -195,7 +200,7 @@ function selectDirectTests(root, related, mobileOnly) {
   return { files: [...direct], error: null }
 }
 
-// Why before importing @orca/process-host: its dist is what this builds, and a cache hit skips both.
+// Why before importing @ceruden/process-host: its dist is what this builds, and a cache hit skips both.
 function buildWorkspacePackages(root, env) {
   const pnpm = resolvePnpmCliInvocation()
   const result = spawnSync(pnpm.command, [...pnpm.prefixArgs, 'run', 'build:packages'], {
@@ -470,9 +475,9 @@ export async function main(root, argv) {
   })
   const env = {
     ...process.env,
-    ORCA_BACKGROUND_LAUNCH: '1',
+    CERUDEN_BACKGROUND_LAUNCH: '1',
     // Why: spawned gates that read the base themselves (flaky-test ratchet) must use --base too.
-    ORCA_CODE_QUALITY_BASE: mergeBase,
+    CERUDEN_CODE_QUALITY_BASE: mergeBase,
     ...(process.stdout.isTTY ? { FORCE_COLOR: '1' } : {})
   }
   if (process.stdout.isTTY) {
@@ -484,7 +489,7 @@ export async function main(root, argv) {
   ) {
     buildWorkspacePackages(root, env)
   }
-  const { runProcess, runProcessSync } = await import('@orca/process-host')
+  const { runProcess, runProcessSync } = await import('@ceruden/process-host')
   const { resolvePinnedBunExecutable } =
     await import('../../tool-invocation/pinned-bun-executable.mjs')
   let resolvedBun

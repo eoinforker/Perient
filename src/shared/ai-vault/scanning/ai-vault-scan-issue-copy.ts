@@ -1,4 +1,4 @@
-// One English table for Orca-authored Agent Session History scan copy: main builds the wire `message`, the renderer translates by code.
+// One English table for Ceruden-authored Agent Session History scan copy: main builds the wire `message`, the renderer translates by code.
 export const AI_VAULT_SCAN_ISSUE_COPY = {
   issuesOmitted: 'Additional scan issues were omitted.',
   sessionMetadataUnreadable: 'Session metadata could not be read this scan.',
@@ -7,9 +7,9 @@ export const AI_VAULT_SCAN_ISSUE_COPY = {
   openCodeScannerUnavailable:
     'OpenCode history was skipped because its background scanner could not start; the app remains responsive.',
   openCodeScanIncomplete: 'OpenCode history scan did not complete: {{detail}}',
-  orcaJournalScannerUnavailable:
+  cerudenJournalScannerUnavailable:
     'Ceruden chat history was skipped because its scanner could not start.',
-  orcaJournalScanIncomplete: 'Ceruden chat history scan incomplete: {{detail}}',
+  cerudenJournalScanIncomplete: 'Ceruden chat history scan incomplete: {{detail}}',
   openCodeWslReaderPreparing:
     'Preparing the WSL SQLite reader. Refresh Vault after setup finishes.',
   openCodeWslReaderNotPrepared: 'The WSL SQLite reader is not prepared. Refresh Vault to retry.',

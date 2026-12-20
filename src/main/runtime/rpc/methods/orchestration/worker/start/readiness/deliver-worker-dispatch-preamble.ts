@@ -1,13 +1,13 @@
 import type { RuntimeTerminalSend } from '../../../../../../../../shared/terminal/runtime/runtime-terminal-send-contract'
-import type { OrcaRuntimeService } from '../../../../../../orca-runtime'
+import type { CerudenRuntimeService } from '../../../../../../ceruden-runtime'
 import type { OrchestrationDb } from '../../../../../../orchestration/db/orchestration-db'
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId
-} from '../../../../../../../../shared/agent-session/identity/orca-session-address'
-import { canonicalOrcaSessionId } from '../../../../../../orchestration/addressing/session-lineage/canonical-orca-session-id'
+  formatCerudenSessionAddress,
+  isCerudenSessionId
+} from '../../../../../../../../shared/agent-session/identity/ceruden-session-address'
+import { canonicalCerudenSessionId } from '../../../../../../orchestration/addressing/session-lineage/canonical-ceruden-session-id'
 import {
-  orcaSessionIdOrHandle,
+  cerudenSessionIdOrHandle,
   resolveDispatchAssigneeParty
 } from '../../../../../../orchestration/addressing/orchestration-party'
 import {
@@ -37,7 +37,7 @@ type StructuredSession = Awaited<ReturnType<typeof createStructuredWorkerSession
  * PTY writes return queued/accepted; structured turns may stay held while agents start. Unobserved starts remain unknown, never torn down.
  * Busy chat tasks queue as cards, like input waiting in busy terminals. */
 export async function deliverWorkerDispatchPreamble(args: {
-  runtime: OrcaRuntimeService
+  runtime: CerudenRuntimeService
   db: OrchestrationDb
   structuredSession: StructuredSession
   terminalHandle: string
@@ -59,7 +59,7 @@ export async function deliverWorkerDispatchPreamble(args: {
   structuredTurnStart?: WorkerTurnStartObservation
 }> {
   const { runtime, structuredSession, terminalHandle } = args
-  // A reused structured worker is a chat too, though its handle is not an Orca session ID.
+  // A reused structured worker is a chat too, though its handle is not an Ceruden session ID.
   const chat = structuredSession
     ? null
     : chatAssigneeOf(resolveDispatchAssigneeParty(terminalHandle, args.db))
@@ -74,14 +74,16 @@ export async function deliverWorkerDispatchPreamble(args: {
     taskId: args.taskId,
     dispatchId: args.dispatchId,
     taskSpec: args.taskSpec,
-    coordinatorHandle: orcaSessionIdOrHandle(args.coordinatorHandle, args.db),
+    coordinatorHandle: cerudenSessionIdOrHandle(args.coordinatorHandle, args.db),
     coordinatedFrom: args.db.getPeerRun(args.runId)?.home_label,
-    // Its mailbox stays keyed by the handle; its commands name its Orca session ID, which binds to it.
+    // Its mailbox stays keyed by the handle; its commands name its Ceruden session ID, which binds to it.
     workerHandle:
-      structuredSession && isOrcaSessionId(structuredSession.identity.sessionId)
-        ? formatOrcaSessionAddress(canonicalOrcaSessionId(structuredSession.identity.sessionId))
+      structuredSession && isCerudenSessionId(structuredSession.identity.sessionId)
+        ? formatCerudenSessionAddress(
+            canonicalCerudenSessionId(structuredSession.identity.sessionId)
+          )
         : chat
-          ? formatOrcaSessionAddress(chat)
+          ? formatCerudenSessionAddress(chat)
           : terminalHandle,
     devMode: args.devMode,
     ...cliTarget,
@@ -188,7 +190,7 @@ export async function deliverWorkerDispatchPreamble(args: {
   }
 }
 
-/** The startup ceiling after which Orca fails a structured agent's start, as a person reads it. */
+/** The startup ceiling after which Ceruden fails a structured agent's start, as a person reads it. */
 export function agentStartCeilingText(): string {
   const minutes = STRUCTURED_AGENT_SESSION_STARTUP_CEILING_MS / 60_000
   return Number.isInteger(minutes)
@@ -221,7 +223,7 @@ function chatTaskTurnStart(delivery: ChatTaskDelivery): WorkerTurnStartObservati
 
 /** Who the task is from, for a worker whose chat shows the sender. */
 function workerTaskSource(args: {
-  runtime: OrcaRuntimeService
+  runtime: CerudenRuntimeService
   db: OrchestrationDb
   dispatchId: string
   runId: string

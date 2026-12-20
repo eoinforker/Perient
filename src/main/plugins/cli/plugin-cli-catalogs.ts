@@ -86,7 +86,7 @@ export async function addPluginCatalogFromCli(
   return { added: true, catalog: pluginCliCatalogEntry(added) }
 }
 
-/** Removing a catalog only takes trust away, so it needs no approval. Orca's own cannot be removed. */
+/** Removing a catalog only takes trust away, so it needs no approval. Ceruden's own cannot be removed. */
 export async function removePluginCatalogFromCli(
   deps: CatalogDeps,
   selector: string
@@ -101,7 +101,7 @@ export async function removePluginCatalogFromCli(
       matches.length === 0
         ? `No catalog on this Ceruden host matches ${selector}.`
         : `${selector} matches more than one catalog; pass its id.`,
-      { nextSteps: ['`orca plugin catalog list` shows each catalog id.'] }
+      { nextSteps: ['`ceru plugin catalog list` shows each catalog id.'] }
     )
   }
   const [state] = matches

@@ -38,7 +38,7 @@ function formatHelp(specs: CommandSpec[], commandPath: string[]): string {
 }
 
 export function formatCommandHelp(spec: CommandSpec): string {
-  const lines = [`orca ${spec.path.join(' ')}`, '', `Usage: ${spec.usage}`, '', spec.summary]
+  const lines = [`ceruden ${spec.path.join(' ')}`, '', `Usage: ${spec.usage}`, '', spec.summary]
   const displayedFlags =
     spec.argumentMode === 'passthrough'
       ? []
@@ -72,7 +72,13 @@ export function formatCommandHelp(spec: CommandSpec): string {
 
 export function formatGroupHelp(specs: CommandSpec[], groupPath: string[]): string {
   const group = groupPath.join(' ')
-  const lines = [`orca ${group}`, '', `Usage: orca ${group} <command> [options]`, '', 'Commands:']
+  const lines = [
+    `ceruden ${group}`,
+    '',
+    `Usage: ceruden ${group} <command> [options]`,
+    '',
+    'Commands:'
+  ]
   const members = specs.filter(
     (spec) =>
       spec.path.length > groupPath.length &&
@@ -83,7 +89,7 @@ export function formatGroupHelp(specs: CommandSpec[], groupPath: string[]): stri
   for (const spec of visible.length > 0 ? visible : members) {
     lines.push(`  ${spec.path.slice(groupPath.length).join(' ').padEnd(18)} ${spec.summary}`)
   }
-  lines.push('', `Run \`orca ${group} <command> --help\` for command-specific usage.`)
+  lines.push('', `Run \`ceruden ${group} <command> --help\` for command-specific usage.`)
   return lines.join('\n')
 }
 
@@ -139,7 +145,7 @@ function formatCommandFlagHelp(flag: string, commandPath: string[]): string {
     return '--full                 Print the full record Ceruden returned instead of the concise view'
   }
   if (command.startsWith('orchestration ') && flag === 'from') {
-    return '--from <handle>        Caller handle (optional; defaults to the current chat session or ORCA_TERMINAL_HANDLE)'
+    return '--from <handle>        Caller handle (optional; defaults to the current chat session or CERUDEN_TERMINAL_HANDLE)'
   }
   if (command === 'skills get' && flag === 'full') {
     return '--full                 Print the full guide with bundled references'
@@ -217,7 +223,7 @@ function formatCommandFlagHelp(flag: string, commandPath: string[]): string {
     return '--agent <id>           Account provider: claude, codex, opencode, or devin (default claude)'
   }
   if (command === 'agent models' && flag === 'agent') {
-    return '--agent <id>           Agent ID from orca agent installed (omit to list all installed agents)'
+    return '--agent <id>           Agent ID from ceru agent installed (omit to list all installed agents)'
   }
   if (command.startsWith('account ') && flag === 'agent') {
     return '--agent <id>           Account provider: claude, codex, opencode, devin, or antigravity'

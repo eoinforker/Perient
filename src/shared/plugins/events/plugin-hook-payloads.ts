@@ -4,12 +4,12 @@ import { TERMINAL_INPUT_MAX_BYTES } from '../../terminal/input/terminal-input'
 import type { PluginHookName } from '../contributions/plugin-hook-contribution'
 import { PLUGIN_TERMINAL_ID_MAX_LENGTH } from '../workers/plugin-host-api'
 
-/** How long Orca waits on one plugin's hook before it carries on as if the plugin passed. */
+/** How long Ceruden waits on one plugin's hook before it carries on as if the plugin passed. */
 export const PLUGIN_HOOK_DEFAULT_DEADLINE_MS = 2_000
 
 const denyResultSchema = lazyZodSchema(() =>
   z.strictObject({
-    /** Why Orca refused; shown to whoever asked for the action. */
+    /** Why Ceruden refused; shown to whoever asked for the action. */
     deny: z.string().min(1).max(500)
   })
 )
@@ -31,7 +31,7 @@ export const terminalSendHookPayloadSchema = lazyZodSchema(() =>
     text: z.string().max(TERMINAL_INPUT_MAX_BYTES),
     /** Whether Enter follows the text. */
     enter: z.boolean(),
-    /** `driving`: the CLI or a plugin sending on someone's behalf; `orchestration`: Orca's own
+    /** `driving`: the CLI or a plugin sending on someone's behalf; `orchestration`: Ceruden's own
      *  dispatches and relayed messages; `launch`: startup commands and drafts. */
     inputKind: z.enum(['driving', 'orchestration', 'launch'])
   })
@@ -43,7 +43,7 @@ export const workspaceCreateBeforeHookPayloadSchema = lazyZodSchema(() =>
     /** The project the workspace is created in. */
     projectId: z.string().min(1).max(2048),
     name: z.string().min(1).max(1024),
-    /** Branch to create or open; absent when Orca derives it from `name`. Worktrees only. */
+    /** Branch to create or open; absent when Ceruden derives it from `name`. Worktrees only. */
     branch: z.string().min(1).max(1024).optional(),
     /** Ref the new branch starts from; absent for the project's default. Worktrees only. */
     base: z.string().min(1).max(1024).optional()
@@ -63,7 +63,7 @@ export const workspaceCreateAfterHookPayloadSchema = lazyZodSchema(() =>
   })
 )
 
-/** Variables a hook may add or override; Orca's own (`ORCA_*`) stay Orca's. */
+/** Variables a hook may add or override; Ceruden's own (`CERUDEN_*`) stay Ceruden's. */
 export const pluginHookEnvSchema = lazyZodSchema(() =>
   z
     .record(
@@ -71,7 +71,10 @@ export const pluginHookEnvSchema = lazyZodSchema(() =>
         .string()
         .regex(/^[A-Za-z_][A-Za-z0-9_]*$/)
         .max(256)
-        .refine((key) => !key.toUpperCase().startsWith('ORCA_'), 'ORCA_* variables are reserved'),
+        .refine(
+          (key) => !key.toUpperCase().startsWith('CERUDEN_'),
+          'CERUDEN_* variables are reserved'
+        ),
       z.string().max(32 * 1024)
     )
     .refine((env) => Object.keys(env).length <= 64, 'at most 64 variables')
@@ -86,18 +89,18 @@ export const agentLaunchBeforeHookPayloadSchema = lazyZodSchema(() =>
     /** Null for a terminal outside any workspace. */
     workspaceId: z.string().min(1).max(2048).nullable(),
     workspaceKind: workspaceKindSchema.nullable(),
-    /** As `terminal.sendText` names it, when Orca has one before the process starts. */
+    /** As `terminal.sendText` names it, when Ceruden has one before the process starts. */
     terminalId: z.string().min(1).max(PLUGIN_TERMINAL_ID_MAX_LENGTH).optional(),
-    /** The command line Orca runs in the terminal's shell; a prompt given at launch is part of it. */
+    /** The command line Ceruden runs in the terminal's shell; a prompt given at launch is part of it. */
     command: z.string().min(1).max(TERMINAL_INPUT_MAX_BYTES),
-    /** Starts empty: variables to add or override. Orca never shows the agent's environment. */
+    /** Starts empty: variables to add or override. Ceruden never shows the agent's environment. */
     env: pluginHookEnvSchema
   })
 )
 
 export const agentPromptBeforeHookPayloadSchema = lazyZodSchema(() =>
   z.object({
-    /** The agent running in the terminal, when Orca knows it. */
+    /** The agent running in the terminal, when Ceruden knows it. */
     agent: z.string().min(1).max(64).nullable(),
     terminalId: z.string().min(1).max(PLUGIN_TERMINAL_ID_MAX_LENGTH),
     prompt: z.string().max(TERMINAL_INPUT_MAX_BYTES),
@@ -183,7 +186,7 @@ export const PLUGIN_HOOK_SPECS = {
     mutable: ['prompt'],
     deadlineMs: PLUGIN_HOOK_DEFAULT_DEADLINE_MS,
     summary:
-      'Ceruden is about to submit a prompt to an agent in a terminal: a launch prompt, an orchestration dispatch, an issue or task prompt, or a prompt sent with `orca terminal send`. A prompt a person submits is never hooked, and writes to one terminal stay in order while it decides. Rewrite `prompt` with `next`, or return `{ deny }` to refuse it.'
+      'Ceruden is about to submit a prompt to an agent in a terminal: a launch prompt, an orchestration dispatch, an issue or task prompt, or a prompt sent with `ceru terminal send`. A prompt a person submits is never hooked, and writes to one terminal stay in order while it decides. Rewrite `prompt` with `next`, or return `{ deny }` to refuse it.'
   },
   'agent.tool.before': {
     payload: agentToolBeforeHookPayloadSchema,

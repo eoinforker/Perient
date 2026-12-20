@@ -1,5 +1,5 @@
 {
-  "name": "orca",
+  "name": "ceruden",
   "version": "1.4.214",
   "description": "Ceruden — design-engineer-first agentic development environment with Cerufox mascot, Ceruden Studio, Blank Canvas, Artifacts, and visual omp Harness HUD.",
   "homepage": "https://github.com/eoinforker/ceruden",
@@ -7,8 +7,7 @@
   "bin": {
     "ceru": "./out/cli/index.js",
     "ceruden": "./out/cli/index.js",
-    "orca": "./out/cli/index.js",
-    "orca-dev": "./config/scripts/development/launch/orca-dev.mjs",
+    "ceruden-dev": "./config/scripts/development/launch/ceruden-dev.mjs",
     "perient": "./out/cli/index.js"
   },
   "main": "./out/main/index.js",
@@ -91,14 +90,14 @@
     "check:node-runtime-pin": "node config/scripts/node-runtime/pin-policy/check-node-runtime-pin.mjs",
     "check:test-file-runners": "node config/scripts/ci/unit-selection/check-test-file-runners.mjs",
     "check:mobile-shared-dependency-versions": "node config/scripts/package-manager/lockfile-contracts/check-mobile-shared-dependency-versions.mjs",
-    "build:orcad": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/orcad-distribution/prebuilds/build-orcad-node.mjs",
-    "build:orcad:bun": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/orcad-distribution/server-bundle/build-orcad-bun.mjs",
-    "build:orcad:bun-aot": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/orcad-distribution/server-bundle/build-orcad-bun.mjs --aot",
+    "build:cerudend": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/cerudend-distribution/prebuilds/build-cerudend-node.mjs",
+    "build:cerudend:bun": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/cerudend-distribution/server-bundle/build-cerudend-bun.mjs",
+    "build:cerudend:bun-aot": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/cerudend-distribution/server-bundle/build-cerudend-bun.mjs --aot",
     "build:cli:bun-aot": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/cli-distribution/build-cli-bun-aot.mjs",
     "build:desktop:bun-aot": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/desktop-build/build-desktop-bun-aot-runtime.mjs",
-    "build:orcad-template": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/orcad-distribution/template/build-orcad-template.mjs",
-    "build:orcad-prebuilds": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/orcad-distribution/prebuilds/build-orcad-prebuilds.mjs",
-    "smoke:orcad-terminal": "node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=node && pnpm run build:orcad && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/runtime-verification/daemon-lifecycle/runtime-serve-terminal-smoke.mjs --target orcad",
+    "build:cerudend-template": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/cerudend-distribution/template/build-cerudend-template.mjs",
+    "build:cerudend-prebuilds": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/cerudend-distribution/prebuilds/build-cerudend-prebuilds.mjs",
+    "smoke:cerudend-terminal": "node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=node && pnpm run build:cerudend && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/runtime-verification/daemon-lifecycle/runtime-serve-terminal-smoke.mjs --target cerudend",
     "smoke:serve-terminal": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/runtime-verification/daemon-lifecycle/runtime-serve-terminal-smoke.mjs",
     "check:feature-wall-assets": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/assets/feature-wall/check-feature-wall-assets.mjs",
     "generate:plugin-declarative-runtime": "node config/scripts/plugin-build/declarative-runtime/build-plugin-declarative-runtime.mjs",
@@ -168,7 +167,7 @@
     "audit:translate-helpers": "node config/scripts/localization/reactive-translate/report-translate-helpers.mjs",
     "build:cli": "pnpm run build:packages && node config/scripts/cli-build/build-cli.mjs && pnpm run prepare:cli-output",
     "prepare:cli-output": "node config/scripts/cli-build/verify-cli-bin.mjs --fix-executable --fix-package-json && node config/scripts/development/setup/install-dev-cli.mjs",
-    "test:linux-cli-contract": "node config/scripts/runtime-verification/desktop-transport/run-linux-cli-launch-contract-docker.mjs --appimage dist/orca-linux.AppImage",
+    "test:linux-cli-contract": "node config/scripts/runtime-verification/desktop-transport/run-linux-cli-launch-contract-docker.mjs --appimage dist/ceruden-linux.AppImage",
     "test:repro:skills-cli-runtime": "pnpm run build:cli && pnpm run build:electron-vite && pnpm run verify:built-skills-cli",
     "build:electron-vite": "pnpm run build:packages && node config/scripts/desktop-build/execution/run-electron-vite-build.mjs",
     "build:electron-vite:parallel": "pnpm run build:packages && node config/scripts/development/launch/run-electron-vite-targets-in-parallel.mjs",
@@ -196,7 +195,7 @@
     "build:win:arm64": "pnpm run build:desktop && pnpm run ensure:electron-runtime && node config/scripts/build-windows-arm64.mjs",
     "build:icons": "bash resources/icon-source/generate.sh",
     "build:mac": "pnpm run build:desktop && pnpm run build:native && pnpm run ensure:electron-runtime && node config/scripts/desktop-distribution/macos/build-mac-local.mjs",
-    "build:mac:release": "node config/scripts/desktop-distribution/macos/verify-macos-release-env.mjs && ORCA_MAC_RELEASE=1 pnpm run build:desktop && ORCA_MAC_RELEASE=1 pnpm run build:native && pnpm run ensure:electron-runtime && ORCA_MAC_RELEASE=1 electron-builder --config config/electron-builder.config.cjs --mac",
+    "build:mac:release": "node config/scripts/desktop-distribution/macos/verify-macos-release-env.mjs && CERUDEN_MAC_RELEASE=1 pnpm run build:desktop && CERUDEN_MAC_RELEASE=1 pnpm run build:native && pnpm run ensure:electron-runtime && CERUDEN_MAC_RELEASE=1 electron-builder --config config/electron-builder.config.cjs --mac",
     "build:linux": "pnpm run build:desktop && pnpm run ensure:electron-runtime && node config/scripts/desktop-distribution/linux/build-linux-local.mjs",
     "test:e2e": "pnpm run ensure:electron-runtime && npx playwright test --config tests/playwright.config.ts --project=electron-headless",
     "test:e2e:workspace-session-golden": "pnpm run ensure:electron-runtime && npx playwright test tests/e2e/golden-journeys/golden-worktree-create-switch.spec.ts --config tests/playwright.config.ts --project electron-headless --workers=1",
@@ -243,7 +242,7 @@
   },
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "0.3.346",
-    "@orca/process-host": "workspace:*",
+    "@ceruden/process-host": "workspace:*",
     "@parcel/watcher": "^2.6.0",
     "i18next": "^26.7.2",
     "jsonc-parser": "^3.3.1",
@@ -273,7 +272,6 @@
     "@pierre/highlights": "0.7.0",
     "@playwright/test": "^1.66.0",
     "@shadcn/lint": "~0.2.5",
-    "@stablyai/playwright-test": "^2.1.16",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-virtual": "^3.14.34",
     "@testing-library/jest-dom": "^6.9.1",
@@ -401,10 +399,10 @@
     "zustand": "^5.1.0"
   },
   "optionalDependencies": {
-    "@orca/windows-notifications": "workspace:*",
-    "@orca/windows-power": "workspace:*",
-    "@orca/windows-registry": "workspace:*",
-    "@orca/windows-security": "workspace:*",
+    "@ceruden/windows-notifications": "workspace:*",
+    "@ceruden/windows-power": "workspace:*",
+    "@ceruden/windows-registry": "workspace:*",
+    "@ceruden/windows-security": "workspace:*",
     "@transcribe-cpp/darwin-arm64-metal": "0.6.0",
     "@transcribe-cpp/darwin-x64-cpu": "0.6.0",
     "@transcribe-cpp/linux-arm64-cpu-vulkan": "0.6.0",
@@ -429,7 +427,7 @@
     "node": "24"
   },
   "packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3",
-  "desktopName": "orca-ide.desktop",
+  "desktopName": "ceruden-ide.desktop",
   "reactDoctor": {
     "ignore": {
       "overrides": [

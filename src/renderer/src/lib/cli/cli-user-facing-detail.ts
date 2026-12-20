@@ -88,7 +88,7 @@ const KNOWN_CLI_DETAILS: {
     key: 'auto.lib.cli.detail.readlinkPermissionDenied',
     fallback:
       'Ceruden does not have permission to inspect {{path}}. Check the path and its parent directory permissions, then try again.',
-    vars: (match) => ({ path: match?.[1] ?? 'orca' })
+    vars: (match) => ({ path: match?.[1] ?? 'ceruden' })
   },
   {
     test: /Registered at (.+)\.?$/,
@@ -106,14 +106,14 @@ const KNOWN_CLI_DETAILS: {
     })
   },
   {
-    test: /(.+) exists but is not an Orca launcher script\.?$/,
-    key: 'auto.lib.cli.detail.notOrcaLauncherScript',
+    test: /(.+) exists but is not an Ceruden launcher script\.?$/,
+    key: 'auto.lib.cli.detail.notCerudenLauncherScript',
     fallback: '{{path}} exists but is not an Ceruden launcher script.',
     vars: (match) => ({ path: match?.[1] ?? '' })
   },
   {
-    test: /(.+) exists but is not an Orca symlink\.?$/,
-    key: 'auto.lib.cli.detail.notOrcaSymlink',
+    test: /(.+) exists but is not an Ceruden symlink\.?$/,
+    key: 'auto.lib.cli.detail.notCerudenSymlink',
     fallback: '{{path}} exists but is not an Ceruden symlink.',
     vars: (match) => ({ path: match?.[1] ?? '' })
   },
@@ -124,7 +124,7 @@ const KNOWN_CLI_DETAILS: {
     vars: (match) => ({ path: match?.[1] ?? '' })
   },
   {
-    test: /(.+) contains an older Orca launcher\.?$/,
+    test: /(.+) contains an older Ceruden launcher\.?$/,
     key: 'auto.lib.cli.detail.olderLauncher',
     fallback: '{{path}} contains an older Ceruden launcher.',
     vars: (match) => ({ path: match?.[1] ?? '' })
@@ -133,13 +133,13 @@ const KNOWN_CLI_DETAILS: {
     test: /^(.+) cannot be read\. Register again to repair it\.?$/i,
     key: 'auto.lib.cli.detail.unreadableSymlink',
     fallback: '{{path}} cannot be read. Register again to repair it.',
-    vars: (match) => ({ path: match?.[1] ?? 'orca' })
+    vars: (match) => ({ path: match?.[1] ?? 'ceruden' })
   },
   {
-    test: /^(.+) does not point to the current Orca AppImage payload\.?$/,
+    test: /^(.+) does not point to the current Ceruden AppImage payload\.?$/,
     key: 'auto.lib.cli.detail.appImagePayloadStale',
     fallback: '{{commandPath}} does not point to the current Ceruden AppImage payload.',
-    vars: (match) => ({ commandPath: match?.[1] ?? 'orca' })
+    vars: (match) => ({ commandPath: match?.[1] ?? 'ceruden' })
   },
   {
     test: /^(.+) is no longer an installed WSL distro, so nothing is registered in it\.?$/,
@@ -170,12 +170,12 @@ function stripElectronInvokePrefix(raw: string): string {
 /** Path may be blank when status is still resolving — keep a usable command token. */
 function registerPathToken(raw: string | undefined): string {
   const trimmed = raw?.trim() ?? ''
-  return trimmed.length > 0 ? trimmed : 'orca'
+  return trimmed.length > 0 ? trimmed : 'ceruden'
 }
 
-/** Map stable English "Register … to use Orca from …" status details. */
+/** Map stable English "Register … to use Ceruden from …" status details. */
 function formatRegisterCliDetail(normalized: string): string | null {
-  const wsl = normalized.match(/^Register\s*(.*?)\s+to use Orca from WSL\.?$/i)
+  const wsl = normalized.match(/^Register\s*(.*?)\s+to use Ceruden from WSL\.?$/i)
   if (wsl) {
     return translate(
       'auto.lib.cli.detail.registerForWsl',
@@ -183,7 +183,7 @@ function formatRegisterCliDetail(normalized: string): string | null {
       { path: registerPathToken(wsl[1]) }
     )
   }
-  const terminal = normalized.match(/^Register\s*(.*?)\s+to use Orca from the terminal\.?$/i)
+  const terminal = normalized.match(/^Register\s*(.*?)\s+to use Ceruden from the terminal\.?$/i)
   if (terminal) {
     return translate(
       'auto.lib.cli.detail.registerForTerminal',
@@ -192,7 +192,7 @@ function formatRegisterCliDetail(normalized: string): string | null {
     )
   }
   const windowsShell = normalized.match(
-    /^Register\s*(.*?)\s+to use Orca from Command Prompt or PowerShell\.?$/i
+    /^Register\s*(.*?)\s+to use Ceruden from Command Prompt or PowerShell\.?$/i
   )
   if (windowsShell) {
     return translate(

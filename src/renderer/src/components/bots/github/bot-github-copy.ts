@@ -95,7 +95,7 @@ export function gitHubMention(bot: Pick<Bot, 'folder'>): string {
   return `${GITHUB_BOT_MENTION} ${bot.folder}`
 }
 
-/** What the install step says before Orca is installed on a repository. */
+/** What the install step says before Ceruden is installed on a repository. */
 export function gitHubInstallMessage(step: {
   requested: boolean
   ipAllowListBlocked: boolean
@@ -114,7 +114,7 @@ export function gitHubInstallMessage(step: {
       )
 }
 
-/** Shown instead of "not installed" when GitHub refuses Orca due to an org IP allow list. */
+/** Shown instead of "not installed" when GitHub refuses Ceruden due to an org IP allow list. */
 export function gitHubIpAllowListMessage(): string {
   return translate(
     'bots.github.connect.ipAllowList',
@@ -122,7 +122,7 @@ export function gitHubIpAllowListMessage(): string {
   )
 }
 
-/** One line for the installs, e.g. "3 repositories in stablyai"; the full list is gitHubInstallationLabel. */
+/** One line for the installs, e.g. "3 repositories in eoinforker"; the full list is gitHubInstallationLabel. */
 export function gitHubInstallationsSummary(
   installations: readonly ConnectorGitHubInstallation[]
 ): string {

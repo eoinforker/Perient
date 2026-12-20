@@ -133,7 +133,7 @@ const context = {
 let dir: string
 let runs: GoogleSetupRuns
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-google-setup-start-'))
+  dir = mkdtempSync(join(tmpdir(), 'ceruden-google-setup-start-'))
   runs = new GoogleSetupRuns(() => join(dir, 'runs.json'))
   state.runs = runs
   state.offers = 0
@@ -224,7 +224,7 @@ describe('bots.googleSetup.start from Ceruden with newApp', () => {
       kind: 'no-key'
     })
     expect(state.lines).toEqual([
-      'Setup of a new Google app started by your owner (from settings). Run `orca bot google-setup show` and carry on from there.'
+      'Setup of a new Google app started by your owner (from settings). Run `ceru bot google-setup show` and carry on from there.'
     ])
   })
 
@@ -509,7 +509,7 @@ describe('a step handed to the owner that they finished outside its card', () =>
   })
 
   it("puts the missed key's recovery at the bottom when the bot marks the owner's key step done", async () => {
-    // Guide me in my browser: the key step is the owner's, and this new app's key never reached Orca.
+    // Guide me in my browser: the key step is the owner's, and this new app's key never reached Ceruden.
     saveStuckRun(
       {
         publish: { status: 'done', by: 'user', at: 3 },

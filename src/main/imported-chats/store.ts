@@ -12,7 +12,7 @@ import {
   type ImportedChatSummary,
   type ListImportedChatsArgs
 } from '../../shared/imported-chats'
-import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../ceruden-profiles/profile-storage-paths'
 import type { ArchiveReadLimits } from './archive'
 import {
   createIngestBatchState,

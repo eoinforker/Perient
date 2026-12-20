@@ -30,9 +30,9 @@ function manifestYaml(version: string, protocol: number | null): string {
   return [
     `version: ${version}`,
     'files:',
-    '  - url: orca-installer.bin',
+    '  - url: ceruden-installer.bin',
     '    sha512: test',
-    'path: orca-installer.bin',
+    'path: ceruden-installer.bin',
     ...(protocol === null ? [] : ['vendor:', `  daemonProtocolVersion: ${protocol}`])
   ].join('\n')
 }

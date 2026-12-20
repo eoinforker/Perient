@@ -24,7 +24,6 @@ export function formatAttachmentPreviewError(message: string, t: Translate = tra
         'Unable to open attachment. Try again.'
       )
     case 'This host cannot open text attachments yet. Update Ceruden on that host, then retry.':
-    case 'This host cannot open text attachments yet. Update Orca on that host, then retry.':
       return t(
         'components.native-chat.textAttachmentPreview.hostUpdate',
         'This host cannot open text attachments yet. Update Ceruden on that host, then retry.'

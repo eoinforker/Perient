@@ -12,14 +12,14 @@ import {
 import { discoverSkills } from './skill-native-discovery'
 
 const paths = vi.hoisted(() => ({ userData: '' }))
-vi.mock('../../orca-profiles/profile-storage-paths', () => ({
+vi.mock('../../ceruden-profiles/profile-storage-paths', () => ({
   getProfileUserDataPath: () => paths.userData
 }))
 
 let directory: string
 
 beforeEach(async () => {
-  directory = await mkdtemp(join(tmpdir(), 'orca-bot-linked-skills-'))
+  directory = await mkdtemp(join(tmpdir(), 'ceruden-bot-linked-skills-'))
   paths.userData = join(directory, 'user-data')
   vi.stubEnv('CLAUDE_CONFIG_DIR', '')
 })

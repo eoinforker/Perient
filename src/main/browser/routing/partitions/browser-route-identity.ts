@@ -2,10 +2,10 @@ import { createHash } from 'node:crypto'
 
 const MAX_IDENTITY_LENGTH = 512
 const PARTITION_IDENTITY_VERSION = 1
-const BROWSER_ROUTE_PARTITION_RE = /^persist:orca-browser-v1-[a-f0-9]{64}$/
+const BROWSER_ROUTE_PARTITION_RE = /^persist:ceruden-browser-v1-[a-f0-9]{64}$/
 
 export type BrowserRoutePartitionIdentity = Readonly<{
-  orcaProfileId: string
+  cerudenProfileId: string
   browserProfileId: string
   authorityConnectionIdentity: string
   executionHostIdentity: string
@@ -20,7 +20,7 @@ export function deriveBrowserRoutePartition(
   identity: BrowserRoutePartitionIdentity
 ): DerivedBrowserRoutePartition {
   const components = [
-    ['orca-profile', identity.orcaProfileId],
+    ['ceruden-profile', identity.cerudenProfileId],
     ['browser-profile', identity.browserProfileId],
     ['authority-connection', identity.authorityConnectionIdentity],
     ['execution-host', identity.executionHostIdentity]
@@ -36,13 +36,13 @@ export function deriveBrowserRoutePartition(
   }
 
   return {
-    partition: `persist:orca-browser-v${PARTITION_IDENTITY_VERSION}-${digest([
-      'orca-browser-route-partition',
+    partition: `persist:ceruden-browser-v${PARTITION_IDENTITY_VERSION}-${digest([
+      'ceruden-browser-route-partition',
       PARTITION_IDENTITY_VERSION,
       ...components
     ])}`,
     bindingFingerprint: digest([
-      'orca-browser-route-partition-binding',
+      'ceruden-browser-route-partition-binding',
       PARTITION_IDENTITY_VERSION,
       ...components
     ])
@@ -51,26 +51,26 @@ export function deriveBrowserRoutePartition(
 
 // Lifecycle ownership must remain derivable without a live connection.
 export function deriveBrowserRoutePartitionStorageScope(scope: {
-  orcaProfileId: string
+  cerudenProfileId: string
   environmentId: string
 }): string {
   return digest([
-    'orca-browser-route-partition-scope',
+    'ceruden-browser-route-partition-scope',
     PARTITION_IDENTITY_VERSION,
-    ['orca-profile', scope.orcaProfileId],
+    ['ceruden-profile', scope.cerudenProfileId],
     ['environment', scope.environmentId]
   ])
 }
 
 // Use a distinct digest domain for direct SSH ownership, independent of paired environments.
 export function deriveLocalSshBrowserRoutePartitionStorageScope(scope: {
-  orcaProfileId: string
+  cerudenProfileId: string
   targetId: string
 }): string {
   return digest([
-    'orca-browser-route-partition-scope',
+    'ceruden-browser-route-partition-scope',
     PARTITION_IDENTITY_VERSION,
-    ['orca-profile', scope.orcaProfileId],
+    ['ceruden-profile', scope.cerudenProfileId],
     ['local-ssh-target', scope.targetId]
   ])
 }

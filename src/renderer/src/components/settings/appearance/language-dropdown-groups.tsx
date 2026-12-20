@@ -93,7 +93,7 @@ export function languageDropdownGroups({
               label: t('languages.browseOnline', 'Browse'),
               ariaLabel: t(
                 'languages.browseOnlineLabel',
-                'Browse community translations on orca.dev (opens in your browser)'
+                'Browse community translations on ceruden.com (opens in your browser)'
               ),
               icon: <ExternalLink className="size-3" />,
               onSelect: () => openAppHttpLink(COMMUNITY_TRANSLATIONS_URL, { destination: 'system' })

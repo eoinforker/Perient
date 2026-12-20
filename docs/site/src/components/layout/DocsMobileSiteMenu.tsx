@@ -8,8 +8,8 @@ import { DiscordIcon, GithubIcon, XIcon } from '@/components/icons/BrandIcons'
 import { cn } from '@/lib/class-names'
 import pluginsLinkStyles from './plugins-link.module.css'
 
-const SITE_ORIGIN = 'https://orca.dev'
-const GITHUB_URL = 'https://github.com/stablyai/orca'
+const SITE_ORIGIN = 'https://ceruden.com'
+const GITHUB_URL = 'https://github.com/eoinforker/ceruden'
 
 const primaryLinks = [
   { href: `${SITE_ORIGIN}/bots`, label: 'Bots', internal: false },
@@ -19,8 +19,12 @@ const primaryLinks = [
 ] as const
 
 const socials = [
-  { href: 'https://discord.gg/fzjDKHxv8Q', label: 'Discord', Icon: DiscordIcon },
-  { href: 'https://x.com/orca_build', label: 'Follow on X', Icon: XIcon },
+  {
+    href: 'https://github.com/eoinforker/ceruden/discussions',
+    label: 'Discord',
+    Icon: DiscordIcon
+  },
+  { href: 'https://github.com/eoinforker/ceruden', label: 'Follow on X', Icon: XIcon },
   { href: GITHUB_URL, label: 'Star on GitHub', Icon: GithubIcon }
 ] as const
 

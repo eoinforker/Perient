@@ -18,10 +18,10 @@ let home: string
 
 beforeEach(async () => {
   installed.version = '0.23.1'
-  home = await mkdtemp(join(tmpdir(), 'orca-create-support-identity-'))
-  await mkdir(join(home, 'plugins', 'orca-status'), { recursive: true })
-  await writeFile(join(home, 'plugins', 'orca-status', '__init__.py'), getPluginInitSource())
-  await writeFile(join(home, 'config.yaml'), 'plugins:\n  enabled: [orca-status]\n')
+  home = await mkdtemp(join(tmpdir(), 'ceruden-create-support-identity-'))
+  await mkdir(join(home, 'plugins', 'ceruden-status'), { recursive: true })
+  await writeFile(join(home, 'plugins', 'ceruden-status', '__init__.py'), getPluginInitSource())
+  await writeFile(join(home, 'config.yaml'), 'plugins:\n  enabled: [ceruden-status]\n')
 })
 
 afterEach(async () => {
@@ -71,7 +71,7 @@ describe('a chat that must run Ceruden commands as itself', () => {
 
   it('refuses a Hermes chat whose gateway runs an older Ceruden plugin it did not reload', async () => {
     // This test process stands in for a live gateway with no current plugin mark. Without a
-    // plugin.yaml Orca doesn't own the plugin, so it never reloads it.
+    // plugin.yaml Ceruden doesn't own the plugin, so it never reloads it.
     await writeFile(join(home, 'gateway.pid'), JSON.stringify({ pid: process.pid }))
     await expect(supportFor('hermes', true).support).resolves.toEqual({
       supported: false,

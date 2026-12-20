@@ -3,21 +3,21 @@ import { printResult } from '../output/command-result-output'
 import { RuntimeClientError } from '../runtime/connection/types'
 import { rejectRemoteSelectionFlags } from '../dispatch/remote-selection-flag-rejection'
 import {
-  ORCA_ACCOUNT_APPROVE_IN_BROWSER_RUNTIME_CAPABILITY,
-  ORCA_ACCOUNT_SERVER_SIGN_IN_RUNTIME_CAPABILITY
-} from '../../shared/orca-account-runtime-capabilities'
+  CERUDEN_ACCOUNT_APPROVE_IN_BROWSER_RUNTIME_CAPABILITY,
+  CERUDEN_ACCOUNT_SERVER_SIGN_IN_RUNTIME_CAPABILITY
+} from '../../shared/ceruden-account-runtime-capabilities'
 import {
-  isOrcaAccountApprovalPrompt,
-  type OrcaAccountServerStatus,
-  type OrcaAccountSignInStatus
-} from '../../shared/orca-account-server-sign-in'
+  isCerudenAccountApprovalPrompt,
+  type CerudenAccountServerStatus,
+  type CerudenAccountSignInStatus
+} from '../../shared/ceruden-account-server-sign-in'
 import { type AuthInterruptSource, processInterrupts } from './auth-interrupts'
 import { assertHostCapability, driveHostSignIn } from './host-sign-in-driver'
 import { resolveInvokedCliCommand } from '../orchestration/recovery/runtime-compatibility'
 
 function assertHostSupportsSignIn(
   ctx: HandlerContext,
-  capability: string = ORCA_ACCOUNT_SERVER_SIGN_IN_RUNTIME_CAPABILITY
+  capability: string = CERUDEN_ACCOUNT_SERVER_SIGN_IN_RUNTIME_CAPABILITY
 ): Promise<void> {
   return assertHostCapability(
     ctx,
@@ -33,11 +33,11 @@ function rejectRemoteFlags(ctx: HandlerContext, command: string): void {
   )
 }
 
-function describeStorageWarning(status: OrcaAccountServerStatus): string | null {
+function describeStorageWarning(status: CerudenAccountServerStatus): string | null {
   return status.storage.kind === 'host-key' ? `Note: ${status.storage.warning}` : null
 }
 
-function formatStatus(status: OrcaAccountServerStatus): string {
+function formatStatus(status: CerudenAccountServerStatus): string {
   const lines: string[] = []
   if (status.state === 'signed-in') {
     const org = status.orgName ? ` · ${status.orgName}` : ''
@@ -67,7 +67,7 @@ function formatStatus(status: OrcaAccountServerStatus): string {
 }
 
 /** Picks an org by id or exact name, case-insensitively. */
-function findOrg(status: OrcaAccountServerStatus, wanted: string): string {
+function findOrg(status: CerudenAccountServerStatus, wanted: string): string {
   const needle = wanted.trim().toLowerCase()
   const match = status.organizations?.find(
     (org) => org.orgId.toLowerCase() === needle || org.name.toLowerCase() === needle
@@ -86,28 +86,29 @@ export async function runAuthLogin(
   ctx: HandlerContext,
   interrupts: AuthInterruptSource = processInterrupts
 ): Promise<void> {
-  rejectRemoteFlags(ctx, 'orca auth login')
+  rejectRemoteFlags(ctx, 'ceru auth login')
   const orgFlag = ctx.flags.get('org')
   if (orgFlag === true) {
     throw new RuntimeClientError('invalid_argument', 'Missing a value for --org.')
   }
   // Hosts from before approve-in-browser would show a paste prompt this command no longer reads.
-  await assertHostSupportsSignIn(ctx, ORCA_ACCOUNT_APPROVE_IN_BROWSER_RUNTIME_CAPABILITY)
-  const started = await ctx.client.call<OrcaAccountSignInStatus>('orcaAccount.signIn.start', {
+  await assertHostSupportsSignIn(ctx, CERUDEN_ACCOUNT_APPROVE_IN_BROWSER_RUNTIME_CAPABILITY)
+  const started = await ctx.client.call<CerudenAccountSignInStatus>('cerudenAccount.signIn.start', {
     switchAccount: ctx.flags.get('switch') === true,
     approveInBrowser: true
   })
   const done = await driveHostSignIn(ctx, {
     flow: started.result,
-    methods: { wait: 'orcaAccount.signIn.wait', cancel: 'orcaAccount.signIn.cancel' },
+    methods: { wait: 'cerudenAccount.signIn.wait', cancel: 'cerudenAccount.signIn.cancel' },
     interrupts,
-    accepts: (waiting) => isOrcaAccountApprovalPrompt(waiting.prompt),
+    accepts: (waiting) => isCerudenAccountApprovalPrompt(waiting.prompt),
     onWaiting: async (waiting) => {
       const prompt = waiting.prompt
-      if (!isOrcaAccountApprovalPrompt(prompt)) {
+      if (!isCerudenAccountApprovalPrompt(prompt)) {
         return
       }
-      const before = (await ctx.client.call<OrcaAccountServerStatus>('orcaAccount.status')).result
+      const before = (await ctx.client.call<CerudenAccountServerStatus>('cerudenAccount.status'))
+        .result
       const warning = describeStorageWarning(before)
       process.stderr.write(
         [
@@ -140,7 +141,7 @@ export async function runAuthLogin(
   let account = done.account
   if (typeof orgFlag === 'string') {
     account = (
-      await ctx.client.call<OrcaAccountServerStatus>('orcaAccount.selectOrg', {
+      await ctx.client.call<CerudenAccountServerStatus>('cerudenAccount.selectOrg', {
         orgId: findOrg(account, orgFlag)
       })
     ).result
@@ -159,18 +160,18 @@ export async function runAuthLogin(
 export const AUTH_HANDLERS: Record<string, CommandHandler> = {
   'auth login': (ctx) => runAuthLogin(ctx),
   'auth status': async (ctx) => {
-    rejectRemoteFlags(ctx, 'orca auth status')
+    rejectRemoteFlags(ctx, 'ceru auth status')
     await assertHostSupportsSignIn(ctx)
-    const status = await ctx.client.call<OrcaAccountServerStatus>('orcaAccount.status')
+    const status = await ctx.client.call<CerudenAccountServerStatus>('cerudenAccount.status')
     printResult(status, ctx.json, formatStatus)
     if (status.result.state !== 'signed-in') {
       process.exitCode = 1
     }
   },
   'auth logout': async (ctx) => {
-    rejectRemoteFlags(ctx, 'orca auth logout')
+    rejectRemoteFlags(ctx, 'ceru auth logout')
     await assertHostSupportsSignIn(ctx)
-    const status = await ctx.client.call<OrcaAccountServerStatus>('orcaAccount.signOut')
+    const status = await ctx.client.call<CerudenAccountServerStatus>('cerudenAccount.signOut')
     printResult(status, ctx.json, formatStatus)
   }
 }

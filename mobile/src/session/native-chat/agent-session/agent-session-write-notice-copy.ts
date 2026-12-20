@@ -8,19 +8,19 @@ import { joinSentences, sentenceStop } from '../../../../../src/shared/text/sent
 import type { Translate } from '../../../i18n/mobile-i18n'
 import { mobileAgentSessionFailureSay } from './agent-session-failure-copy'
 
-// The one list of sentences saying the chat's computer needs a newer Orca: with its shared update line
-// ("Needs a newer Orca on <computer>") they name it, and a notice holding one offers its Update.
+// The one list of sentences saying the chat's computer needs a newer Ceruden: with its shared update line
+// ("Needs a newer Ceruden on <computer>") they name it, and a notice holding one offers its Update.
 const HOST_UPDATE_SENTENCES: Partial<
   Record<AgentSessionWriteNoticeSentence, (t: Translate, update: string) => string>
 > = {
   capacity: (t, update) =>
     joinSentences([t('session.writeNotice.requestLimit', 'Ceruden hit a request limit.'), update]),
   unsupported: (_t, update) => update,
-  updateOrcaToKeepUsing: (_t, update) => update,
-  updateOrcaToOpenChat: (_t, update) => update
+  updateCerudenToKeepUsing: (_t, update) => update,
+  updateCerudenToOpenChat: (_t, update) => update
 }
 
-/** A notice only a newer Orca on the chat's computer fixes, so it offers the shared notice's Update. */
+/** A notice only a newer Ceruden on the chat's computer fixes, so it offers the shared notice's Update. */
 export function agentSessionWriteNoticeNeedsHostUpdate(
   parts: readonly AgentSessionWriteNoticePart[]
 ): boolean {
@@ -125,14 +125,14 @@ function baseWriteNoticeSentences(
       t('session.writeNotice.freeDiskSpace', 'Free up space on that disk, then try again.'),
     savedInOtherFolder: () =>
       t('session.writeNotice.savedInOtherFolder', 'This conversation was saved in another folder.'),
-    savedByNewerOrca: () =>
-      t('session.writeNotice.savedByNewerOrca', 'Chats were saved by a newer Ceruden.'),
-    updateOrcaToKeepUsing: () =>
-      t('session.writeNotice.updateOrcaToKeepUsing', 'Update Ceruden to keep using them.'),
-    chatSavedByNewerOrca: () =>
-      t('session.writeNotice.chatSavedByNewerOrca', 'This chat was saved by a newer Ceruden.'),
-    updateOrcaToOpenChat: () =>
-      t('session.writeNotice.updateOrcaToOpenChat', 'Update Ceruden to open it.'),
+    savedByNewerCeruden: () =>
+      t('session.writeNotice.savedByNewerCeruden', 'Chats were saved by a newer Ceruden.'),
+    updateCerudenToKeepUsing: () =>
+      t('session.writeNotice.updateCerudenToKeepUsing', 'Update Ceruden to keep using them.'),
+    chatSavedByNewerCeruden: () =>
+      t('session.writeNotice.chatSavedByNewerCeruden', 'This chat was saved by a newer Ceruden.'),
+    updateCerudenToOpenChat: () =>
+      t('session.writeNotice.updateCerudenToOpenChat', 'Update Ceruden to open it.'),
     unsupported: () =>
       t(
         'session.writeNotice.unsupported',

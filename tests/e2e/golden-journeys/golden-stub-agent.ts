@@ -1,6 +1,6 @@
 import path from 'node:path'
-import type { Page } from '@stablyai/playwright-test'
-import { expect } from '@stablyai/playwright-test'
+import type { Page } from '@playwright/test'
+import { expect } from '@playwright/test'
 import { focusActiveTerminalInput } from '../terminal/input/terminal'
 import { waitForTerminalOutput } from '../terminal/layout/terminal-pane-operations'
 import { openNewTabMenu } from '../terminal/layout/terminal-tab-menu'
@@ -38,7 +38,7 @@ export async function configureGoldenStubAgent(
     async ({ agent, agentArgs, windowsShell }) => {
       const store = window.__store
       if (!store) {
-        throw new Error('Orca store is unavailable')
+        throw new Error('Ceruden store is unavailable')
       }
       await store.getState().updateSettings({
         defaultTuiAgent: agent,

@@ -1,8 +1,8 @@
 import { ArrowUpCircle, RefreshCw, RotateCcw, ServerOff, Trash2, Wrench } from 'lucide-react'
 import {
-  orcadManagedStatusOffersUpdate,
-  type OrcadManagedRuntimeStatus
-} from '../../../../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+  cerudendManagedStatusOffersUpdate,
+  type CerudendManagedRuntimeStatus
+} from '../../../../../../shared/remote-runtime/cerudend-lifecycle/cerudend-managed-runtime'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { LoadingSpinner } from '../../../ui/LoadingSpinner'
@@ -19,7 +19,7 @@ import type { ManagedServerLifecycle } from './use-managed-server-lifecycle'
 
 // Unloaded status means unknown; only loaded evidence can claim Not running.
 export function managedServerVersionLabel(
-  status: OrcadManagedRuntimeStatus | null,
+  status: CerudendManagedRuntimeStatus | null,
   statusError: string | null,
   t: Translate = translate
 ): string {
@@ -69,7 +69,7 @@ export function ManagedServerDetailLines({
     <div className="space-y-0.5 text-xs text-muted-foreground">
       <p>
         {t(
-          'auto.components.settings.managedServers.row.orcaVersion',
+          'auto.components.settings.managedServers.row.cerudenVersion',
           'Ceruden on this host: {{version}}',
           {
             version: managedServerVersionLabel(status, statusError, t)
@@ -112,7 +112,7 @@ export function managedServerHasPrimaryAction(lifecycle: ManagedServerLifecycle)
   )
 }
 
-// The updates dialog offers the same Update through orcadManagedStatusOffersUpdate.
+// The updates dialog offers the same Update through cerudendManagedStatusOffersUpdate.
 export function managedServerHasUpdateAction(lifecycle: ManagedServerLifecycle): boolean {
   const { status, statusError } = lifecycle
   return (
@@ -122,7 +122,7 @@ export function managedServerHasUpdateAction(lifecycle: ManagedServerLifecycle):
     !lifecycle.confirmingStop &&
     !lifecycle.confirmingForget &&
     !lifecycle.confirmingRestore &&
-    orcadManagedStatusOffersUpdate(status)
+    cerudendManagedStatusOffersUpdate(status)
   )
 }
 
@@ -264,7 +264,7 @@ export function ManagedServerConfirmations({
     return (
       <ConfirmStrip
         message={t(
-          'auto.components.settings.managedServers.row.stopOrcaDescription',
+          'auto.components.settings.managedServers.row.stopCerudenDescription',
           'Stops Ceruden on the SSH host and removes it from this list.'
         )}
         confirmLabel={t(
@@ -343,7 +343,7 @@ export function ManagedServerMenuItems({
       <DropdownMenuItem disabled={disabled} onSelect={() => void run('update')}>
         <ArrowUpCircle />
         {t(
-          'auto.components.settings.managedServers.row.updateOrcaOnHost',
+          'auto.components.settings.managedServers.row.updateCerudenOnHost',
           'Update Ceruden on this host'
         )}
       </DropdownMenuItem>

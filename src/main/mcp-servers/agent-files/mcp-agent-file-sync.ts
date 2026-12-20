@@ -1,7 +1,7 @@
 // Grok's, Cursor's and Droid's terminal CLIs read MCP servers only from their own file, so once the
-// user allows it per agent, Orca keeps one `orca mcp connect` entry per server there (on for that
+// user allows it per agent, Ceruden keeps one `ceru mcp connect` entry per server there (on for that
 // agent), and takes them back out when the server goes, is turned off for the agent, or the consent
-// is withdrawn. Entries another Orca or the user owns are never touched.
+// is withdrawn. Entries another Ceruden or the user owns are never touched.
 import { mkdir } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -11,7 +11,7 @@ import {
   isCrashBlankedFileContent
 } from '../../../shared/file-content/blank-file-content'
 import { MCP_FILE_AGENTS, type McpFileAgent } from '../../../shared/mcp-servers/mcp-servers'
-import { thisAppOrcaCliLauncher } from '../../cli/launchers/this-app-orca-cli-launcher'
+import { thisAppCerudenCliLauncher } from '../../cli/launchers/this-app-ceruden-cli-launcher'
 import {
   createAgentConfig,
   readAgentConfigBackupText,
@@ -45,9 +45,9 @@ import {
   isEmptyMcpAgentFile,
   mcpAgentFileServerNames,
   mcpAgentFileValue,
-  otherOrcasServerNames,
-  withOrcaEntries,
-  withoutOrcaEntries,
+  otherCerudensServerNames,
+  withCerudenEntries,
+  withoutCerudenEntries,
   type McpAgentFileEdit
 } from './mcp-agent-file-text'
 
@@ -106,7 +106,7 @@ async function syncAgentFile(
     format: location.format,
     markers: mcpAgentFileMarkers(deps.userDataPath)
   }
-  // A file Orca wrote where GROK_HOME (or the others) used to point loses its entries too.
+  // A file Ceruden wrote where GROK_HOME (or the others) used to point loses its entries too.
   const { files } = await deps.ledger.read()
   const retired = Object.entries(files)
     .filter(([path, record]) => record.agent === agent && path !== location.path)
@@ -134,7 +134,7 @@ async function syncFile(
   deps.log(`[mcp-servers] ${path} kept changing; it syncs again on the next change`)
 }
 
-/** Unrecorded files already proven to have no orphaned entries for this Orca this run. */
+/** Unrecorded files already proven to have no orphaned entries for this Ceruden this run. */
 const checkedUnrecordedClean = new Set<string>()
 const MAX_CHECKED_CLEAN = 64
 
@@ -154,7 +154,7 @@ function editBase(
   if (current === null || !isBlankFileContent(current)) {
     return current
   }
-  // A crash can leave a file holding only NULs (#18766): Orca's last write keeps the user's text
+  // A crash can leave a file holding only NULs (#18766): Ceruden's last write keeps the user's text
   // in its `before`; without one it is as if there were no file (empty text for TOML).
   if (current.includes('\0')) {
     return lastWritten ?? (edit.format === 'toml' ? '' : null)
@@ -198,7 +198,7 @@ async function syncFileOnce(
     (base === null ||
       (edit.format === 'toml'
         ? !base.includes(edit.markers.startMarker)
-        : !base.includes('ORCA_USER_DATA_PATH') ||
+        : !base.includes('CERUDEN_USER_DATA_PATH') ||
           !hasOwnAgentFileEntries(edit, base, deps.userDataPath)))
   ) {
     markUnrecordedClean(cleanKey)
@@ -210,14 +210,14 @@ async function syncFileOnce(
   }
   const entryValues = (entries: ReadonlyMap<string, McpAgentFileEntry>) =>
     [...entries].map(([name, entry]) => [name, mcpAgentFileValue(edit.agent, entry)] as const)
-  // Untouched since Orca's last write, the file goes back to exactly what it was; edited since,
-  // only Orca's own entries come out and the user's edits stay.
+  // Untouched since Ceruden's last write, the file goes back to exactly what it was; edited since,
+  // only Ceruden's own entries come out and the user's edits stay.
   const before =
     record && base === record.written
       ? record.before
       : base === null
         ? null
-        : withoutOrcaEntries(
+        : withoutCerudenEntries(
             edit,
             base,
             record?.entries ?? {},
@@ -227,19 +227,19 @@ async function syncFileOnce(
           )
   const created = base === null || (record?.created ?? false)
   const taken = before === null ? new Set<string>() : mcpAgentFileServerNames(edit, before)
-  // A name the user (or another Orca) already uses stays theirs, and so does a server name the user
-  // keeps in the agent itself: that server runs from there, not twice. Another Orca's bridge entry
-  // under the bare name (an older build) doesn't count as the user's; a copy of this Orca's own entry
+  // A name the user (or another Ceruden) already uses stays theirs, and so does a server name the user
+  // keeps in the agent itself: that server runs from there, not twice. Another Ceruden's bridge entry
+  // under the bare name (an older build) doesn't count as the user's; a copy of this Ceruden's own entry
   // the user renamed does.
-  const orcaNames =
-    before === null ? new Set<string>() : otherOrcasServerNames(edit, before, deps.userDataPath)
+  const cerudenNames =
+    before === null ? new Set<string>() : otherCerudensServerNames(edit, before, deps.userDataPath)
   const adding = new Map(
     [...wanted].filter(([name, entry]) => {
       const serverName = mcpHostServerNameOfEntry(name, entry.env, deps.userDataPath) ?? name
-      return !taken?.has(name) && !(taken?.has(serverName) && !orcaNames.has(serverName))
+      return !taken?.has(name) && !(taken?.has(serverName) && !cerudenNames.has(serverName))
     })
   )
-  const added = adding.size > 0 ? withOrcaEntries(edit, before, adding) : before
+  const added = adding.size > 0 ? withCerudenEntries(edit, before, adding) : before
   if (taken === null || (added !== null && mcpAgentFileServerNames(edit, added) === null)) {
     deps.log(`[mcp-servers] Ceruden's entries wouldn't fit ${path}, so it's left as it is`)
     return true
@@ -248,7 +248,7 @@ async function syncFileOnce(
     deps.log(`[mcp-servers] ${path} has no object to hold Ceruden's entries, so it's left as it is`)
     return true
   }
-  // A file Orca made goes once nothing of the user's is in it.
+  // A file Ceruden made goes once nothing of the user's is in it.
   const next =
     added !== null && adding.size === 0 && created && isEmptyMcpAgentFile(edit, added)
       ? null
@@ -304,14 +304,14 @@ async function publish(
 export function startMcpAgentFileSync(): () => void {
   const folder = mcpHostListFolder()
   const userDataPath = getAppEnvironment().getPath('userData')
-  // Once: this run of Orca's launcher doesn't move.
-  const launcher = thisAppOrcaCliLauncher(userDataPath)
+  // Once: this run of Ceruden's launcher doesn't move.
+  const launcher = thisAppCerudenCliLauncher(userDataPath)
   const deps = (): McpAgentFileSyncDeps => ({
     folder,
     userDataPath,
     launcher,
     context: { homeDir: homedir(), env: process.env, platform: process.platform },
-    ledger: new McpAgentFileLedger(join(folder, '.orca', 'agent-files-ledger.json')),
+    ledger: new McpAgentFileLedger(join(folder, '.ceruden', 'agent-files-ledger.json')),
     log: (message) => console.warn(message)
   })
   let running = false

@@ -117,12 +117,12 @@ docs/**
 !docs/connectors/
 !docs/connectors/**
 
-.stably/*
-!.stably/docs/
+.ceruden/*
+!.ceruden/docs/
 .playwright-cli
 .validate-ui-screenshots/
 validation-screenshots/
-.stably-browser
+.ceruden-browser
 
 # Local scratch notes and PR evidence screenshots (not part of the product).
 /notes/

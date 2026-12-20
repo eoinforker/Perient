@@ -77,7 +77,7 @@
       "showDetails": "显示详情",
       "loading": "正在加载智能体会话…",
       "showAllAgents": "显示所有智能体",
-      "needsNewerOrca": "智能体历史记录需要较新的版本",
+      "needsNewerCeruden": "智能体历史记录需要较新的版本",
       "missingResumeId": "此会话缺少恢复 ID",
       "noSearchResults": "没有符合搜索条件的会话",
       "noSessions": "暂无智能体会话",
@@ -188,9 +188,9 @@
       "openSettings": "打开设置",
       "pairingFailed": "配对失败：{{error}}",
       "pasteCodeMessage": "复制电脑上二维码下方显示的配对码",
-      "pasteCodePlaceholder": "orca://pair?code=... 或粘贴配对码",
+      "pasteCodePlaceholder": "ceruden://pair?code=... 或粘贴配对码",
       "pasteCodeTitle": "粘贴配对码",
-      "runtimeAccessLink": "此链接适用于其他 Ceruden 应用。请扫描电脑上“设置” → “移动端”中的二维码，或在服务器上运行 orca pair --mobile",
+      "runtimeAccessLink": "此链接适用于其他 Ceruden 应用。请扫描电脑上“设置” → “移动端”中的二维码，或在服务器上运行 ceru pair --mobile",
       "couldNotPair": "无法配对",
       "pasteCode": "粘贴配对码",
       "retry": "重试",
@@ -608,7 +608,7 @@
       "greenLead": "CI 通过:",
       "at": "提交"
     },
-    "orcaStop": {
+    "cerudenStop": {
       "canContinue": "你可以在此对话中继续",
       "crash": "此回复进行期间，{{machine}} 上的 Ceruden 意外停止",
       "quit": "此回复进行期间，{{machine}} 上的 Ceruden 已关闭",
@@ -785,7 +785,7 @@
       "notReportedMarker": "未上报",
       "moreModels": "更多模型",
       "fewerModels": "较少模型",
-      "permissionModesNeedNewerOrca": "这里的所有聊天使用相同的权限。按聊天选择模式需要更新的版本。",
+      "permissionModesNeedNewerCeruden": "这里的所有聊天使用相同的权限。按聊天选择模式需要更新的版本。",
       "legacyTag": "旧版"
     },
     "stopButton": {
@@ -1118,8 +1118,8 @@
         "notStarted": "尚未启动",
         "commandNotFound": "找不到命令",
         "unreachable": "无法连接 {{host}}",
-        "orcaRemoved": "已移除：下一条消息时重新启动",
-        "orcaChanged": "已更改：下一条消息时重新启动"
+        "cerudenRemoved": "已移除：下一条消息时重新启动",
+        "cerudenChanged": "已更改：下一条消息时重新启动"
       },
       "title": "MCP 服务器",
       "notRunning": "MCP 服务器会在你发送下一条消息时连接",
@@ -1150,7 +1150,7 @@
       "pasteHint": "当浏览器跳转到一个无法加载的页面时，复制它的地址并粘贴到这里",
       "manage": "管理 MCP 服务器",
       "stillFailing": "重新连接后仍然失败。",
-      "needsNewerOrca": "请更新 {{host}} 上的 Ceruden，以便在这里管理 MCP 服务器",
+      "needsNewerCeruden": "请更新 {{host}} 上的 Ceruden，以便在这里管理 MCP 服务器",
       "pasteHintCopyLink": "浏览器无法自动打开。请轻按「复制链接」，在浏览器中打开它，然后将最终地址粘贴回这里。"
     },
     "fork": {
@@ -1755,7 +1755,7 @@
       "repair": "重新配对"
     },
     "desktopLinkPairing": {
-      "message": "此手机使用了适用于其他 Ceruden 应用的链接进行配对，因此其聊天已隐藏。请使用电脑上“设置” → “移动端”中的二维码重新配对，或在服务器上运行 orca pair --mobile。",
+      "message": "此手机使用了适用于其他 Ceruden 应用的链接进行配对，因此其聊天已隐藏。请使用电脑上“设置” → “移动端”中的二维码重新配对，或在服务器上运行 ceru pair --mobile。",
       "repair": "重新配对",
       "title": "此手机上的聊天已隐藏"
     },
@@ -1960,7 +1960,7 @@
       "connectTitle": "连接你的 Jira 账户",
       "connectMessage": "直接在“任务”中浏览分配给你的 Jira 问题并开始工作。",
       "connect": "连接 Jira",
-      "needsNewerOrca": "Jira 需要较新的版本"
+      "needsNewerCeruden": "Jira 需要较新的版本"
     },
     "markdownBlocks": {
       "copyCode": "复制代码",
@@ -2013,7 +2013,7 @@
       "workspaceName": "工作区名称",
       "newWorkspace": "新建工作区",
       "create": "创建",
-      "branchChoiceNeedsNewerOrca": "选择分支需要更新的版本。",
+      "branchChoiceNeedsNewerCeruden": "选择分支需要更新的版本。",
       "noProjectsYet": "还没有项目"
     },
     "newWorktreeModal": {
@@ -2084,20 +2084,20 @@
       "clearSearch": "清除搜索"
     },
     "setupHookTrustDrawer": {
-      "description": "此仓库的 orca.yaml 会在工作区启动前运行。请仅在信任此仓库时运行",
+      "description": "此仓库的 ceruden.yaml 会在工作区启动前运行。请仅在信任此仓库时运行",
       "dontRun": "不运行",
       "runArchiveTitle": "运行 {{repoName}} 的归档脚本？",
       "archiveScriptChangedTitle": "{{repoName}} 的归档脚本已更改",
-      "archiveDescription": "此仓库的 orca.yaml 会在删除工作区之前运行，请仅在信任此仓库时运行",
-      "archiveSharedFolderDescription": "此项目的所有工作区共享文件夹 {{folder}}。此项目 orca.yaml 中的归档脚本会在删除工作区之前在该文件夹中运行，请仅在信任此项目时运行",
-      "archiveSharedFolderUnnamedDescription": "此项目的所有工作区共享一个文件夹。此项目 orca.yaml 中的归档脚本会在删除工作区之前在该文件夹中运行，请仅在信任此项目时运行",
+      "archiveDescription": "此仓库的 ceruden.yaml 会在删除工作区之前运行，请仅在信任此仓库时运行",
+      "archiveSharedFolderDescription": "此项目的所有工作区共享文件夹 {{folder}}。此项目 ceruden.yaml 中的归档脚本会在删除工作区之前在该文件夹中运行，请仅在信任此项目时运行",
+      "archiveSharedFolderUnnamedDescription": "此项目的所有工作区共享一个文件夹。此项目 ceruden.yaml 中的归档脚本会在删除工作区之前在该文件夹中运行，请仅在信任此项目时运行",
       "archiveScriptLabel": "归档脚本",
       "newArchiveScriptLabel": "新归档脚本",
       "runOnce": "运行一次",
       "alwaysTrust": "始终信任",
-      "alwaysTrustScope": "选择“始终信任”后，{{repoName}} 中 orca.yaml 的后续更改将直接运行，不再询问",
+      "alwaysTrustScope": "选择“始终信任”后，{{repoName}} 中 ceruden.yaml 的后续更改将直接运行，不再询问",
       "branchDiffersTitle": "此工作区的分支包含不同的设置命令",
-      "branchDiffersDescription": "工作区已创建，但设置脚本未运行：其分支中的 orca.yaml 与你批准的内容不同。请仅在信任此仓库时在此工作区中运行",
+      "branchDiffersDescription": "工作区已创建，但设置脚本未运行：其分支中的 ceruden.yaml 与你批准的内容不同。请仅在信任此仓库时在此工作区中运行",
       "branchSetupLabel": "分支的设置脚本",
       "newScriptLabel": "新设置脚本",
       "runHooks": "运行钩子",
@@ -2884,7 +2884,7 @@
       "downloading": "正在下载：{{bytes}} / {{total}}",
       "loadFailed": "无法加载媒体",
       "loading": "正在加载媒体…",
-      "needsNewerOrca": "预览媒体需要更新的版本。",
+      "needsNewerCeruden": "预览媒体需要更新的版本。",
       "updateRequired": "更新 Ceruden Mobile 以在此工作区中播放媒体",
       "unsupportedCodec": "无法播放此媒体文件。此设备可能不支持其编解码器。",
       "changed": "文件在下载过程中已更改。请重试预览"
@@ -2960,7 +2960,7 @@
       "openFailed": "无法打开此 PDF",
       "opening": "正在打开 PDF…",
       "updateRequired": "更新 Ceruden Mobile 才能打开 PDF",
-      "needsNewerOrca": "打开 PDF 需要更新的版本。",
+      "needsNewerCeruden": "打开 PDF 需要更新的版本。",
       "noViewer": "此手机上没有能打开 PDF 的应用"
     },
     "documentPreview": {
@@ -2968,7 +2968,7 @@
       "updateRequired": "更新 Ceruden Mobile 才能打开 Office 文档",
       "opening": "正在打开文档…",
       "open": "打开文档",
-      "needsNewerOrca": "打开 Office 文档需要更新的版本。",
+      "needsNewerCeruden": "打开 Office 文档需要更新的版本。",
       "noViewer": "此手机上没有能打开此文档的应用",
       "tooLarge": "大于 256 MB 的文件无法在手机上打开",
       "attachmentNeedsUpdate": "更新 Ceruden Mobile 以在其他应用中打开聊天附件。"
@@ -3015,7 +3015,7 @@
       "showFor": "选择要显示自动化的桌面",
       "toggleFailed": "无法更新 {{name}}",
       "pairComputer": "请先配对一台电脑，才能查看和运行自动化",
-      "needsNewerOrca": "自动化需要较新的版本",
+      "needsNewerCeruden": "自动化需要较新的版本",
       "loading": "正在加载自动化…"
     },
     "listFooter": {
@@ -3093,7 +3093,7 @@
         "items_one": "{{count}} 个事项"
       },
       "pairComputer": "配对一台电脑，即可在这里查看它的 bots",
-      "needsNewerOrca": "Bots 需要较新的版本",
+      "needsNewerCeruden": "Bots 需要较新的版本",
       "search": "搜索 bots",
       "filterNeedsYou": "仅看需要你",
       "filterPaused": "已暂停",
@@ -3153,7 +3153,7 @@
       "updateStepsServiceManager": "请使用其包管理器或服务管理器进行更新",
       "updateStepsSourceCheckout": "请在其源码目录中更新",
       "updateStepsServer": "请更新服务器上的 Ceruden，然后重新启动",
-      "orcaVersion": "Ceruden 版本",
+      "cerudenVersion": "Ceruden 版本",
       "computerNotFound": "此手机上没有这台电脑",
       "goBack": "返回",
       "name": "名称",
@@ -3185,17 +3185,17 @@
       "title": "更新",
       "updateAll": "全部更新",
       "doneNote": "已更新的项会在下次打开此页面时从列表中移除",
-      "orca": "Ceruden",
+      "ceruden": "Ceruden",
       "updatingTo": "正在更新到 {{version}}…",
       "hide": "隐藏",
       "version": "版本",
-      "updateOrca": "更新 Ceruden",
+      "updateCeruden": "更新 Ceruden",
       "restarting": "正在重启 {{host}} 上的 Ceruden…",
       "notBack": "{{host}} 尚未恢复连接",
       "mayStillInstall": "可能仍在安装中",
       "checkAgain": "再次检查",
       "couldntUpdate": "无法更新",
-      "restartOrca": "重启 Ceruden",
+      "restartCeruden": "重启 Ceruden",
       "downloading": "正在下载",
       "percent": "{{percent}}%",
       "download": "下载",
@@ -3231,9 +3231,9 @@
       "failure": {
         "restartToInstallFailedMac": "无法重启以安装更新。请退出并重新打开 Ceruden，然后再试一次。",
         "installerStartFailed": "无法启动更新安装程序。Ceruden 将保持打开状态。",
-        "runningInstancesCheckFailed": "无法检查是否有其他正在运行的 Ceruden 实例。Ceruden 将保持打开状态。请重试。如果检查持续失败，请关闭其他 Ceruden 实例和后台的 orca serve 服务器，然后退出 Ceruden 以在退出时安装更新。完成后再重新打开 Ceruden。",
+        "runningInstancesCheckFailed": "无法检查是否有其他正在运行的 Ceruden 实例。Ceruden 将保持打开状态。请重试。如果检查持续失败，请关闭其他 Ceruden 实例和后台的 ceru serve 服务器，然后退出 Ceruden 以在退出时安装更新。完成后再重新打开 Ceruden。",
         "serveRestartPrepareFailed": "无法准备受托管服务器的重启。Ceruden 将继续运行。",
-        "serveNotSupervised": "此 orca serve 进程并非由支持更新的监控程序启动。请保持其运行，并通过对应的服务管理器更新 Ceruden。",
+        "serveNotSupervised": "此 ceru serve 进程并非由支持更新的监控程序启动。请保持其运行，并通过对应的服务管理器更新 Ceruden。",
         "serveUpdateIncomplete": "服务器更新未完成：{{reason}}"
       }
     },
@@ -3450,7 +3450,7 @@
     },
     "createdSetupReview": {
       "hostUnsupported": "已批准，请更新工作区主机上的 Ceruden，以便为现有工作区运行设置脚本",
-      "changedAgain": "设置脚本未运行：在你审查之后，此工作区的 orca.yaml 再次发生了更改",
+      "changedAgain": "设置脚本未运行：在你审查之后，此工作区的 ceruden.yaml 再次发生了更改",
       "runFailed": "无法启动设置脚本"
     },
     "groupProjects_one": "分组 · {{count}} 个项目",
@@ -4022,7 +4022,7 @@
     },
     "contentRow": {
       "dismissCreationWarning": "关闭工作区创建警告",
-      "setupNeedsNewerOrca": "已批准设置。在此运行它需要更新的版本。",
+      "setupNeedsNewerCeruden": "已批准设置。在此运行它需要更新的版本。",
       "dismissSetupUpdateNotice": "关闭更新提示"
     },
     "diffLineRow": {
@@ -4039,7 +4039,7 @@
       "committedDiffUnavailable": "已提交的差异不可用",
       "commitLoadFailed": "无法加载此提交",
       "commitDiffUnavailable": "提交差异不可用",
-      "needsNewerOrca": "评审需要较新的版本",
+      "needsNewerCeruden": "评审需要较新的版本",
       "diffLoadFailed": "无法加载差异",
       "reviewNotesLoadFailed": "无法加载评审笔记"
     },
@@ -4361,7 +4361,7 @@
       "promptSizeKilobytes": "{{used}} KB / {{max}} KB",
       "promptTooLong": "内容过长，无法保存",
       "terminalCommand": "终端命令",
-      "longerPromptsNeedNewerOrca": "对这台电脑来说太长。更长的提示词需要更新的版本。"
+      "longerPromptsNeedNewerCeruden": "对这台电脑来说太长。更长的提示词需要更新的版本。"
     },
     "quickCommandLaunch": {
       "defaultLabel": "快捷命令",
@@ -4644,7 +4644,7 @@
       "cannotRunHere": "Ceruden 无法在此处以聊天方式运行此智能体",
       "capacity": "运行此聊天的计算机上的 Ceruden 已达到请求上限。请在那台计算机上更新 Ceruden，然后重试",
       "chatNotFound": "Ceruden 找不到此聊天",
-      "chatSavedByNewerOrca": "此聊天由更新版本的 Ceruden 保存",
+      "chatSavedByNewerCeruden": "此聊天由更新版本的 Ceruden 保存",
       "clearAfterAnswer": "请先回答智能体的问题或审批，然后再运行 /clear",
       "clearAfterRetry": "请先重试你之前的消息，然后再运行 /clear",
       "clearAfterSending": "你之前的消息仍在发送中。发送完成后再运行 /clear",
@@ -4696,7 +4696,7 @@
       "restartFailed": "智能体无法重新启动",
       "runClearWhenDone": "完成后再运行 /clear",
       "runCompactWhenDone": "完成后再运行 /compact",
-      "savedByNewerOrca": "这些聊天由更新版本的 Ceruden 保存",
+      "savedByNewerCeruden": "这些聊天由更新版本的 Ceruden 保存",
       "sendOutcomeLost": "Ceruden 无法确认你的消息已送达智能体。请查看聊天，如有需要请重新发送",
       "settleEarlierMessage": "请等待之前的消息送达，或重试该消息",
       "shortenMessage": "请缩短或拆分后再发送",
@@ -4708,8 +4708,8 @@
       "turnActive": "智能体仍在回复",
       "unreachable": "Ceruden 无法连接到智能体",
       "unsupported": "运行此聊天的计算机需要更新版本的 Ceruden。请在该计算机上更新 Ceruden 后重试",
-      "updateOrcaToKeepUsing": "请更新 Ceruden 以继续使用这些聊天",
-      "updateOrcaToOpenChat": "请更新 Ceruden 以打开它",
+      "updateCerudenToKeepUsing": "请更新 Ceruden 以继续使用这些聊天",
+      "updateCerudenToOpenChat": "请更新 Ceruden 以打开它",
       "waitForBackgroundTasks": "请等待后台任务完成",
       "waitForCommand": "请等待 /compact 或 /clear 完成",
       "waitForStart": "请等待智能体完成启动",
@@ -4803,7 +4803,7 @@
       "outsideWorkspace": "此文件位于工作区之外，请在桌面上打开查看"
     },
     "linkActionSheet": {
-      "openInOrca": "在 Ceruden 浏览器中打开",
+      "openInCeruden": "在 Ceruden 浏览器中打开",
       "openInBrowser": "在系统浏览器中打开",
       "copyLink": "复制链接"
     },
@@ -4866,7 +4866,7 @@
       "default": "默认",
       "workspaceDefault": "工作区默认"
     },
-    "orcaCommands": {
+    "cerudenCommands": {
       "desktopOnly": "可在桌面端使用"
     },
     "terminalInputActions": {
@@ -5058,7 +5058,7 @@
       "loadFailed": "无法加载通知投递设置。请重新打开此页面重试",
       "saveFailed": "无法保存通知投递设置。请重试",
       "updateDesktopHint": "配对已更新的主机，即可在此手机上接收通知",
-      "needsNewerOrca": "在此手机上接收通知需要更新的版本。"
+      "needsNewerCeruden": "在此手机上接收通知需要更新的版本。"
     },
     "notificationDisplayTest": {
       "accepted": "Ceruden 推送服务已接受请求。请查看通知",
@@ -5084,7 +5084,7 @@
       "noToken": "此手机上没有可用的推送令牌。",
       "registrationPending": "此桌面端的推送注册尚未就绪。请稍后重试。",
       "liveFallbackScheduled": "{{reason}} 已安排本地测试。请检查通知。Ceruden 运行且保持连接时，可接收实时提醒",
-      "needsNewerOrca": "推送通知需要更新的版本。"
+      "needsNewerCeruden": "推送通知需要更新的版本。"
     },
     "notificationSettingsScreen": {
       "description": "智能体需要你提供输入或已完成任务时，在此设备上接收通知",
@@ -5305,7 +5305,7 @@
       "reconnectingToComputer": "正在重新连接…",
       "noChanges": "没有更改",
       "regenerateHint": "清除消息以重新生成",
-      "stageAllNeedsNewerOrca": "暂存全部更改需要更新的版本。未暂存任何内容。"
+      "stageAllNeedsNewerCeruden": "暂存全部更改需要更新的版本。未暂存任何内容。"
     },
     "createPrAction": {
       "checkingStatus": "正在检查评审状态…",
@@ -5444,7 +5444,7 @@
     },
     "loaders": {
       "loadFailed": "无法加载源代码控制",
-      "needsNewerOrca": "源代码管理需要较新的版本"
+      "needsNewerCeruden": "源代码管理需要较新的版本"
     },
     "modals": {
       "discardButton": "放弃",
@@ -5968,7 +5968,7 @@
     },
     "listSurface": {
       "connectLinearButton": "连接 Linear",
-      "needsNewerOrca": "任务需要较新的版本",
+      "needsNewerCeruden": "任务需要较新的版本",
       "connectLinearMessage": "直接在“任务”中浏览并开始处理分配给你的 Linear 议题",
       "connectLinearTitle": "连接你的 Linear 账户",
       "jiraStatusFailed": "读取 Jira 状态失败"
@@ -6175,11 +6175,11 @@
       "projectSubtitle": "GitHub 项目 · {{repository}}{{itemNumber}}",
       "pullRequest": "PR",
       "reopenItem": "重新打开事项",
-      "repositoryNotInOrca": "仓库不在 Ceruden 中",
+      "repositoryNotInCeruden": "仓库不在 Ceruden 中",
       "status": "状态",
       "type": "类型",
       "workspaceCreationRequirement": "只能从 GitHub 议题和 PR 创建工作区",
-      "notInOrca": "不在 Ceruden 中",
+      "notInCeruden": "不在 Ceruden 中",
       "cloneTo": "克隆到 {{host}}",
       "chooseItsFolder": "选择其文件夹…"
     },
@@ -6378,7 +6378,7 @@
       "updateHost": "请更新此主机上的 Ceruden，以便在移动端浏览 Jira。"
     },
     "github": {
-      "needsNewerOrca": "编辑 GitHub 项目需要更新的版本。",
+      "needsNewerCeruden": "编辑 GitHub 项目需要更新的版本。",
       "repositoryServer": "运行此仓库的服务器"
     },
     "trackerAccount": {
@@ -6811,8 +6811,8 @@
       "reset": "重置",
       "done": "完成",
       "noMatchingRuns": "没有匹配的运行记录",
-      "needsNewerOrca": "在这里运行自动化需要此更新",
-      "agentVerificationNeedsNewerOrca": "检查此项目的智能体需要更新的版本。",
+      "needsNewerCeruden": "在这里运行自动化需要此更新",
+      "agentVerificationNeedsNewerCeruden": "检查此项目的智能体需要更新的版本。",
       "outputTruncated": "输出已被主机截断",
       "once": "一次"
     },
@@ -7204,7 +7204,7 @@
   },
   "bots": {
     "link": {
-      "updateOrca": "更新 Ceruden",
+      "updateCeruden": "更新 Ceruden",
       "openRequestFailed": "无法打开请求",
       "botNotFound": "找不到 bot",
       "openOn": "在以下电脑上打开 {{name}}",
@@ -7228,7 +7228,7 @@
       "unreachableSingle": "无法连接到 {{name}}。请确认该电脑正在运行 Ceruden，然后重试",
       "workspaceUnavailable": "此聊天的工作区在 {{name}} 上已不可用",
       "workspaceUnavailableUnnamed": "此聊天的工作区在你的电脑上已不可用",
-      "needsNewerOrca": "打开此链接需要更新的版本。",
+      "needsNewerCeruden": "打开此链接需要更新的版本。",
       "itemNotOpened": "无法打开",
       "itemNotOwner": "此工作记录在其所有者的 Ceruden 中。只有该智能体的所有者才能打开。",
       "itemMissing": "该事项不在此电脑上。"
@@ -7284,7 +7284,7 @@
       "deleteBot": "删除 bot…",
       "accountChecking": "检查中…",
       "signedOut": "已从 Ceruden 退出登录",
-      "orcaAccount": "Ceruden 账户",
+      "cerudenAccount": "Ceruden 账户",
       "folder": "文件夹",
       "copyPath": "复制路径",
       "pathCopied": "路径已复制",
@@ -7390,7 +7390,7 @@
       "botsOffOn": "{{host}} 上的 Bots 已关闭",
       "updateDesktopFirst": "请先更新 {{host}} 上的 Ceruden",
       "checking": "检查中…",
-      "longerPurposeNeedsNewerOrca": "用途超过 200 个字符。请缩短，或更新以支持更长的内容。",
+      "longerPurposeNeedsNewerCeruden": "用途超过 200 个字符。请缩短，或更新以支持更长的内容。",
       "agentAsked": "{{bot}} 要求使用 {{agent}}。",
       "agentAskedUnavailableOn": "{{bot}} 要求使用 {{agent}}，但 {{computer}} 无法运行它。"
     },
@@ -7506,7 +7506,7 @@
       "membersHere": "{{names}} 都在这里",
       "starting": "正在启动…",
       "peerReadReplyFrom": "{{reader}} 已读取 {{peer}} 的回复",
-      "peerNeedsNewerOrca": "将其机器人加入群组需要更新的版本。",
+      "peerNeedsNewerCeruden": "将其机器人加入群组需要更新的版本。",
       "memberAgents_one": "{{count}} 个智能体",
       "stoppedBeforeReply": "回复前已停止",
       "noReply": "已结束，没有回复",
@@ -7520,7 +7520,7 @@
       "title": "Bot 模板",
       "blank": "空白 bot",
       "blankLine": "在第一次聊天中告诉它要做什么",
-      "byOrca": "{{category}} · 由 Ceruden 提供",
+      "byCeruden": "{{category}} · 由 Ceruden 提供",
       "useTemplate": "使用模板…",
       "firstChat": "它首先会做什么",
       "needsSetup": "需要设置",
@@ -7980,7 +7980,7 @@
       "showPausedAction": "显示已暂停的"
     },
     "list": {
-      "updateOrcaOn": "更新 {{host}} 上的 Ceruden",
+      "updateCerudenOn": "更新 {{host}} 上的 Ceruden",
       "cantReach": "无法连接到 {{host}}。它恢复连接后会显示其 bots",
       "waitingFor": "正在等待 {{host}}…",
       "notConnected": "{{host}} 未连接。请在电脑上检查。",
@@ -8574,7 +8574,7 @@
       },
       "copiedKey": "已复制密钥",
       "back": "返回 Webhook",
-      "needsNewerOrca": "Webhook 需要更新的版本。",
+      "needsNewerCeruden": "Webhook 需要更新的版本。",
       "startsAutomation": "“{{automation}}” · {{results}}"
     },
     "errors": {
@@ -8779,7 +8779,7 @@
       "valueNew": "新值",
       "valueSaved": "已保存",
       "hostMcpServers": "你的 MCP 服务器",
-      "signInNeedsNewerOrca": "登录应用需要更新的版本。",
+      "signInNeedsNewerCeruden": "登录应用需要更新的版本。",
       "lostLogin": "已保存的登录信息或密钥缺失"
     },
     "handToBot": {
@@ -8835,7 +8835,7 @@
       "chooseFolderRow": "选择文件夹…",
       "more": "更多操作",
       "makeNew": "改为新建 bot",
-      "needsNewerOrca": "导入机器人需要更新的版本。"
+      "needsNewerCeruden": "导入机器人需要更新的版本。"
     },
     "host": {
       "errors": {
@@ -8905,8 +8905,8 @@
       "postAs": {
         "title": "发布身份",
         "changeOn": "在 {{host}} 上更改",
-        "orcaUser": "Ceruden 用户",
-        "viaOrca": "{{name}}（通过 Ceruden）",
+        "cerudenUser": "Ceruden 用户",
+        "viaCeruden": "{{name}}（通过 Ceruden）",
         "sample": "那之后就发布吧",
         "linePlain": "你从 Ceruden 回复 Slack 话题时，会以 {{name}} 的身份发布",
         "approve": "在 Slack 中批准",
@@ -9196,7 +9196,7 @@
         "originAnonymous": "来自分享链接",
         "back": "返回",
         "continue": "继续",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…",
+        "linkPlaceholder": "https://app.ceruden.com/bots/share/…",
         "link": "链接",
         "paste": "粘贴",
         "have": "你已拥有此 bot",
@@ -9456,7 +9456,7 @@
         "removeConfirm": "移除",
         "finishSetup": "完成设置"
       },
-      "howToAskPlain": "在议题中提及 @Orca {{handle}}，或添加标签 bot:{{handle}}",
+      "howToAskPlain": "在议题中提及 @Ceruden {{handle}}，或添加标签 bot:{{handle}}",
       "setup": {
         "isOn": "{{name}} 已接入 Linear",
         "checking": "正在检查 Linear…",
@@ -9581,8 +9581,8 @@
         "description": "选择 {{bot}} 登录你的 Gmail、日历和云端硬盘的方式",
         "self": "自行托管",
         "selfNote": "使用你自己的 Google 应用",
-        "orca": "Ceruden 托管",
-        "orcaNote": "使用 Google 登录",
+        "ceruden": "Ceruden 托管",
+        "cerudenNote": "使用 Google 登录",
         "soon": "即将推出"
       },
       "importFromTeam": "导入团队提供的配置文件",
@@ -9942,8 +9942,8 @@
     "signIn": "登录",
     "projectsOnly": "仅限 {{projects}}",
     "moreFor": "{{name}} 的更多操作",
-    "moveToOrca": "移至 Ceruden",
-    "copyToOrca": "复制到 Ceruden",
+    "moveToCeruden": "移至 Ceruden",
+    "copyToCeruden": "复制到 Ceruden",
     "signInAgain": "重新登录",
     "signOut": "退出登录",
     "workspaces": "工作区",
@@ -10128,8 +10128,8 @@
     "antigravityKeychainUnanswered": "钥匙串未响应。请解锁后再试一次。",
     "antigravityKeychainDenied": "Ceruden 访问钥匙串中 agy 登录信息的请求被拒绝。请在提示时允许访问，以便查看或切换账号。",
     "antigravityMultipleSignInRequests": "Antigravity 发起了多个 Google 登录请求。",
-    "orcaAccountOrgPolicyInvalid": "此设备的组织策略无效（{{error}}）。请联系你的 IT 管理员。",
-    "orcaAccountOrgNotApproved": "此设备由你的组织管理。请使用属于已批准组织的账号登录。",
+    "cerudenAccountOrgPolicyInvalid": "此设备的组织策略无效（{{error}}）。请联系你的 IT 管理员。",
+    "cerudenAccountOrgNotApproved": "此设备由你的组织管理。请使用属于已批准组织的账号登录。",
     "gitAmInProgress": "请先完成或中止正在进行的 git am，然后再提交。",
     "noMergeInProgress": "当前没有正在进行的合并。",
     "googleSignInNetwork": "Ceruden 无法从此电脑连接到 Google。请检查你的 VPN、代理或 HTTPS 检查设置，然后再试一次。",

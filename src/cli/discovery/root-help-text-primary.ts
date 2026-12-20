@@ -1,7 +1,7 @@
 export const ROOT_HELP_TEXT_PRIMARY = [
-  'orca',
+  'ceruden',
   '',
-  'Usage: orca <command> [options]',
+  'Usage: ceru <command> [options]',
   '',
   'Startup:',
   '  open                      Launch Ceruden and wait for the runtime to be reachable',
@@ -126,7 +126,7 @@ export const ROOT_HELP_TEXT_PRIMARY = [
   '  repo list                 List repos registered in Ceruden',
   '  repo add                  Add a project to Ceruden by filesystem path',
   '  repo show                 Show one registered repo',
-  "  repo set                  Set a repo's non-Orca worktree visibility or browser profile",
+  "  repo set                  Set a repo's non-Ceruden worktree visibility or browser profile",
   "  repo hide                 Hide a project from Ceruden's sidebar",
   "  repo unhide               Show a hidden project in Ceruden's sidebar again",
   "  repo set-base-ref         Set the repo's default base ref for future worktrees",

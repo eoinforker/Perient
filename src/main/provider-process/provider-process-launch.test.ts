@@ -6,30 +6,30 @@ describe('resolveProviderChildEnv', () => {
     vi.restoreAllMocks()
   })
 
-  // zsh honors exported ARGV0, so agent tool shells ran host commands as `orca-ide` (#49649).
+  // zsh honors exported ARGV0, so agent tool shells ran host commands as `ceruden-ide` (#49649).
   it('keeps the AppImage runtime out of Linux provider children', () => {
     vi.spyOn(process, 'platform', 'get').mockReturnValue('linux')
     const env = resolveProviderChildEnv(
       {
         env: {
-          PATH: '/home/u/.config/orca/linux-orca-cli-shim:/tmp/.mount_orcaX/usr/bin:/usr/bin',
-          ORCA_CLI_COMMAND: '/home/u/.config/orca/linux-orca-cli-shim/orca'
+          PATH: '/home/u/.config/ceruden/linux-ceruden-cli-shim:/tmp/.mount_cerudenX/usr/bin:/usr/bin',
+          CERUDEN_CLI_COMMAND: '/home/u/.config/ceruden/linux-ceruden-cli-shim/ceruden'
         }
       },
       {
-        APPIMAGE: '/home/u/Orca.AppImage',
-        APPDIR: '/tmp/.mount_orcaX',
-        ARGV0: 'orca-ide',
+        APPIMAGE: '/home/u/Ceruden.AppImage',
+        APPDIR: '/tmp/.mount_cerudenX',
+        ARGV0: 'ceruden-ide',
         OWD: '/home/u',
-        LD_LIBRARY_PATH: '/tmp/.mount_orcaX/usr/lib',
+        LD_LIBRARY_PATH: '/tmp/.mount_cerudenX/usr/lib',
         PATH: '/usr/bin',
         HOME: '/home/u'
       }
     )
 
     expect(env).toEqual({
-      PATH: '/home/u/.config/orca/linux-orca-cli-shim:/usr/bin',
-      ORCA_CLI_COMMAND: '/home/u/.config/orca/linux-orca-cli-shim/orca',
+      PATH: '/home/u/.config/ceruden/linux-ceruden-cli-shim:/usr/bin',
+      CERUDEN_CLI_COMMAND: '/home/u/.config/ceruden/linux-ceruden-cli-shim/ceruden',
       HOME: '/home/u'
     })
   })
@@ -42,12 +42,12 @@ describe('resolveProviderChildEnv', () => {
           Path: 'C:\\Users\\u\\AppData\\Roaming\\Ceruden\\cli;C:\\Windows\\System32',
           AGY_CLI_DISABLE_AUTO_UPDATE: 'true'
         },
-        envToDelete: ['ORCA_PANE_KEY', 'agy_cli_disable_auto_update']
+        envToDelete: ['CERUDEN_PANE_KEY', 'agy_cli_disable_auto_update']
       },
       {
         PATH: 'C:\\minimal\\bin',
         SYSTEMROOT: 'C:\\Windows',
-        orca_pane_key: 'stale',
+        ceruden_pane_key: 'stale',
         agy_cli_disable_auto_update: 'false'
       }
     )

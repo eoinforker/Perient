@@ -19,8 +19,8 @@ export function decodePairingUrl(url: string): PairingOffer | null {
   }
 }
 
-const PAIRING_URL_SCHEME_RE = /^(?:ceruden|cerufox|perient|orca):\/\//i
-const PAIRING_URL_RE = /^(?:ceruden|cerufox|perient|orca):\/\/([^/?#]*)([^?#]*)?/i
+const PAIRING_URL_SCHEME_RE = /^(?:ceruden|cerufox|perient|ceruden):\/\//i
+const PAIRING_URL_RE = /^(?:ceruden|cerufox|perient|ceruden):\/\/([^/?#]*)([^?#]*)?/i
 
 // Share custom-scheme extraction across camera, paste and external deep-link pairing.
 export function extractPairingCodeFromUrl(url: string): string | null {

@@ -3,21 +3,17 @@
 import { randomUUID } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
-import {
-  _electron as electron,
-  type ElectronApplication,
-  type Page
-} from '@stablyai/playwright-test'
-import { test, expect } from './helpers/orca-app'
+import { _electron as electron, type ElectronApplication, type Page } from '@playwright/test'
+import { test, expect } from './helpers/ceruden-app'
 import { TEST_REPO_PATH_FILE } from './global-setup'
-import { attachRepoAndOpenTerminal, createRestartSession } from './helpers/orca-restart'
+import { attachRepoAndOpenTerminal, createRestartSession } from './helpers/ceruden-restart'
 import { closeElectronAppForE2E } from './helpers/electron-process-shutdown'
 import { createElectronHomeIsolation } from './helpers/electron-home-isolation'
 import {
   cleanPackagedInheritedEnv,
   packagedExecutable,
   packagedExecutableMissing
-} from './helpers/packaged-old-orca'
+} from './helpers/packaged-old-ceruden'
 import {
   countVisibleTerminalPanes,
   splitActiveTerminalPane,
@@ -102,7 +98,7 @@ test('a switch-on profile opens in the last release, and survives alternating bu
 {}, testInfo) => {
   test.skip(
     packagedExecutableMissing,
-    'ORCA_CROSS_VERSION_PACKAGED_EXECUTABLE must point at a released Orca'
+    'CERUDEN_CROSS_VERSION_PACKAGED_EXECUTABLE must point at a released Ceruden'
   )
   test.setTimeout(600_000)
   const repoPath = readFileSync(TEST_REPO_PATH_FILE, 'utf8').trim()
@@ -124,8 +120,8 @@ test('a switch-on profile opens in the last release, and survives alternating bu
       env: {
         ...releaseIsolation.env,
         NODE_ENV: 'production',
-        ORCA_BYPASS_SINGLE_INSTANCE_LOCK: '1',
-        ORCA_E2E_HEADLESS: '1'
+        CERUDEN_BYPASS_SINGLE_INSTANCE_LOCK: '1',
+        CERUDEN_E2E_HEADLESS: '1'
       }
     })
   const log: Record<string, Shape | ReleaseTabs> = {}

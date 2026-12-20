@@ -62,7 +62,7 @@ let updater: MacUpdater
 
 // vi.mock cannot reach the installed library's own require('electron'), so swap Node's cache entry while it constructs.
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-mac-updater-'))
+  root = mkdtempSync(join(tmpdir(), 'ceruden-mac-updater-'))
   squirrel = new FakeSquirrel()
   const previous = requireHere.cache[electronId]
   requireHere.cache[electronId] = Object.assign(new Module(electronId), {
@@ -74,7 +74,7 @@ beforeEach(() => {
     writeFileSync(appUpdateConfigPath, 'updaterCacheDirName: cache\n')
     updater = new library.MacUpdater(undefined, {
       version: '1.0.0',
-      name: 'Orca',
+      name: 'Ceruden',
       isPackaged: true,
       appUpdateConfigPath,
       userDataPath: root,

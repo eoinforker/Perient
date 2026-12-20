@@ -62,7 +62,7 @@ export function validatePluginFile(
 export const PLUGIN_FILE_BYTE_ORDER_MARK_ERROR =
   'file starts with a UTF-8 BOM: save as UTF-8 without BOM; older Ceruden releases cannot read it'
 
-/** Parses orca-plugin.json or orca-catalog.json text the way Orca loads it; throws on invalid JSON. */
+/** Parses ceruden-plugin.json or ceruden-catalog.json text the way Ceruden loads it; throws on invalid JSON. */
 export function parsePluginFileText(text: string): { raw: unknown; errors: string[] } {
   const json = withoutByteOrderMark(text)
   const errors = json === text ? [] : [PLUGIN_FILE_BYTE_ORDER_MARK_ERROR]
@@ -82,11 +82,11 @@ export function pluginManifestWarnings(raw: unknown): string[] {
   }
   return [
     ...warnings,
-    `publisher is deprecated and ignored: Ceruden derives it from the repository owner, like a Go module path. Remove it once engines.orca is at least >=${PLUGIN_DERIVED_PUBLISHER_SINCE}; until then it must equal the repository owner`
+    `publisher is deprecated and ignored: Ceruden derives it from the repository owner, like a Go module path. Remove it once engines.ceruden is at least >=${PLUGIN_DERIVED_PUBLISHER_SINCE}; until then it must equal the repository owner`
   ]
 }
 
-// Why stablyai passes: install alone knows the catalog, and only the official one may use it.
+// Why eoinforker passes: install alone knows the catalog, and only the official one may use it.
 function reservedPublisherError(publisher: string): string | null {
   return isReservedPluginPublisher(publisher) && publisher !== OFFICIAL_PLUGIN_PUBLISHER
     ? `"${publisher}" is reserved for official Ceruden plugins; use your own name`

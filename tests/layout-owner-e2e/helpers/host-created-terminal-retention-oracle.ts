@@ -3,7 +3,7 @@
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { expect, type Page } from '@stablyai/playwright-test'
+import { expect, type Page } from '@playwright/test'
 import { quotePosixShell } from '../../../src/shared/shell/launch/shell-argument-quoting'
 import { isServeMintedPtySessionId } from '../../../src/shared/terminal/pty/lifecycle/pty-session-id-format'
 
@@ -47,7 +47,7 @@ function isDaemonPtyIdForm(ptyId: string, worktreeId: string): boolean {
 }
 
 export function createRetentionFixtureDirectory(): string {
-  return mkdtempSync(path.join(os.tmpdir(), 'orca-host-terminal-retention-'))
+  return mkdtempSync(path.join(os.tmpdir(), 'ceruden-host-terminal-retention-'))
 }
 
 // Keep the agent alive so PTY death cannot explain a pruned tab.

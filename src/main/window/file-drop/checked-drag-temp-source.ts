@@ -12,7 +12,7 @@ import type {
 } from './dragged-temp-file-copy'
 import { ensureOwnedTempStagingRoot } from '../../filesystem/owned-temp-staging-root'
 
-const COPY_DIR_PREFIX = 'orca-drop-'
+const COPY_DIR_PREFIX = 'ceruden-drop-'
 const COPY_HIGH_WATER_MARK = 1024 * 1024
 
 /** A checked drag-temp file: the handle reads the dropped bytes even after the provider removes
@@ -97,7 +97,7 @@ export function isDragTempSourceChanged(error: unknown): boolean {
   return error instanceof DropCopyError && error.reason === 'changed'
 }
 
-/** A private 0600 copy in Orca's temp storage, for consumers that need a path. */
+/** A private 0600 copy in Ceruden's temp storage, for consumers that need a path. */
 export async function copyCheckedDragTempSource(
   source: CheckedDragTempSource,
   env: DragTempCopyEnvironment,

@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest'
 import type { ConnectorOffer } from './bot-connector-offer'
 import { connectorOfferOpenLine, connectorOfferThreadNote } from './bot-connector-offer-thread-note'
 
-// Orca Cloud's test for a Slack answer that gets the thread's "Open this thread in Orca" link under
-// it (orca-cloud connector thread-posts.ts, linkedInstruction). Kept in step by hand.
-const CLOUD_LINKED_INSTRUCTION = /\b(?:open|answer|check)[^\n]{0,80}\bOrca\b/i
+// Ceruden Cloud's test for a Slack answer that gets the thread's "Open this thread in Ceruden" link under
+// it (ceruden-cloud connector thread-posts.ts, linkedInstruction). Kept in step by hand.
+const CLOUD_LINKED_INSTRUCTION = /\b(?:open|answer|check)[^\n]{0,80}\bCeruden\b/i
 
 const SLACK = {
   source: 'slack' as const,
   bot: { kind: 'bot' as const, botId: 'bot-1' },
-  place: '#orca'
+  place: '#ceruden'
 }
 const CONNECT: ConnectorOffer = { botId: 'bot-1', source: 'github' }
 
@@ -55,14 +55,14 @@ describe('connectorOfferOpenLine', () => {
 describe('connectorOfferThreadNote', () => {
   it('tells the bot the card is only in Ceruden and how to end its Slack answer', () => {
     const note = connectorOfferThreadNote('bot-1', SLACK, CONNECT)
-    expect(note).toContain("not in the Slack thread in #orca, so don't say it is there")
+    expect(note).toContain("not in the Slack thread in #ceruden, so don't say it is there")
     expect(note).toContain(
       'End it with this line, word for word and in English even if the rest is in another language, and put no table in that message: "Open Ceruden to connect GitHub."'
     )
     expect(note).toContain(
       "Ceruden then adds a link to this chat under it, so don't write one yourself."
     )
-    expect(note).not.toContain('orca://')
+    expect(note).not.toContain('ceruden://')
   })
 
   it("covers the bot's Chat answering a DM", () => {

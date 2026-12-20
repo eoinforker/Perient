@@ -10,7 +10,7 @@ import { refusedCredentialNextStep, relayDialFailure } from './connection-diagno
 export type ConnectionDiagnosis = {
   likelyCause: string
   nextStep: string
-  reportability: 'none' | 'orca-relay'
+  reportability: 'none' | 'ceruden-relay'
 }
 
 function makeDiagnosis(
@@ -132,7 +132,7 @@ function diagnoseFailure(
         'diagnostics.analysis.livenessTimeoutNextStep',
         'Ceruden closed the stale session and started recovery.'
       ),
-      relayLiveness ? 'orca-relay' : 'none'
+      relayLiveness ? 'ceruden-relay' : 'none'
     )
   }
 
@@ -143,7 +143,9 @@ function diagnoseFailure(
         'diagnostics.analysis.relaySessionFailedNextStep',
         'Ceruden started Relay recovery; the event history includes the cell close reason.'
       ),
-      failure?.code === 'relay-session-failed' && failure.path === 'relay' ? 'orca-relay' : 'none'
+      failure?.code === 'relay-session-failed' && failure.path === 'relay'
+        ? 'ceruden-relay'
+        : 'none'
     )
   }
 
@@ -229,7 +231,7 @@ export function getReportableConnectionIncidentId(args: DiagnoseConnectionArgs):
     return null
   }
   return diagnoseFailure(args, selected.entry, diagnosticEvidence(selected.entry), noopTranslate)
-    .reportability === 'orca-relay'
+    .reportability === 'ceruden-relay'
     ? selected.entry.id
     : null
 }

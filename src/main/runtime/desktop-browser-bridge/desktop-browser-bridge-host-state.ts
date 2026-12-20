@@ -1,6 +1,6 @@
 import type { DesktopBrowserBridgeUnroutedReason } from '../../../shared/browser/client-hosting/desktop-browser-bridge-protocol'
-import { ORCAD_MANAGED_ACTIVATION_ROOT_ENV } from '../../../shared/remote-runtime/serve-supervisor/orcad-managed-launch-env'
-import { ORCAD_WSL_HOST_ENV } from '../../../shared/remote-runtime/serve-supervisor/orcad-server-launch-env'
+import { CERUDEND_MANAGED_ACTIVATION_ROOT_ENV } from '../../../shared/remote-runtime/serve-supervisor/cerudend-managed-launch-env'
+import { CERUDEND_WSL_HOST_ENV } from '../../../shared/remote-runtime/serve-supervisor/cerudend-server-launch-env'
 
 let hostEnabled = false
 
@@ -8,7 +8,7 @@ let hostEnabled = false
 export function isManagedDesktopBrowserBridgeHostEnv(
   env: NodeJS.ProcessEnv = process.env
 ): boolean {
-  return Boolean(env[ORCAD_MANAGED_ACTIVATION_ROOT_ENV]) && env[ORCAD_WSL_HOST_ENV] !== '1'
+  return Boolean(env[CERUDEND_MANAGED_ACTIVATION_ROOT_ENV]) && env[CERUDEND_WSL_HOST_ENV] !== '1'
 }
 
 export function setDesktopBrowserBridgeHostEnabled(enabled: boolean): void {

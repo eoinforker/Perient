@@ -6,12 +6,12 @@ import { parseWorkspaceKey } from '../../workspace/identity/workspace-scope'
 import { spec, WORKER_ONLY } from './plugin-host-method-spec'
 
 /**
- * Orca state and actions a full-access worker cannot reach from Node: its workspaces, terminals
- * and agents. Each runs the runtime method the `orca` CLI runs, on the host that owns the
- * workspace (local, WSL or SSH), so a mod acts exactly as `orca terminal create` would.
+ * Ceruden state and actions a full-access worker cannot reach from Node: its workspaces, terminals
+ * and agents. Each runs the runtime method the `ceruden` CLI runs, on the host that owns the
+ * workspace (local, WSL or SSH), so a mod acts exactly as `ceru terminal create` would.
  */
 
-/** Provisional release floor for host API 1.7, for plugins that require it in `engines.orca`
+/** Provisional release floor for host API 1.7, for plugins that require it in `engines.ceruden`
  *  instead of checking `host.has`; not a stock-release claim. */
 export const PLUGIN_HOST_API_1_7_SINCE = '1.4.259'
 
@@ -86,7 +86,7 @@ const workspaceListResult = lazyZodSchema(() =>
            *  null when it records none (older rows on this machine). A project-group folder gives
            *  its folder's recorded host, null for this machine. */
           hostId: pluginHostIdSchema,
-          /** Present only with `includeStatus`, for workspaces Orca has a status for. */
+          /** Present only with `includeStatus`, for workspaces Ceruden has a status for. */
           status: workspaceStatus.optional()
         })
       )
@@ -94,7 +94,7 @@ const workspaceListResult = lazyZodSchema(() =>
     /** More workspaces exist than the list holds, or some were left out for an over-long id or
      *  path. */
     truncated: z.boolean(),
-    /** With `includeStatus`: Orca's status listing stopped short, so some rows lack a status they
+    /** With `includeStatus`: Ceruden's status listing stopped short, so some rows lack a status they
      *  may have. Absent without `includeStatus` and before host API 1.7. */
     statusTruncated: z.boolean().optional()
   })
@@ -115,7 +115,7 @@ const projectListResult = lazyZodSchema(() =>
           hostId: pluginHostIdSchema,
           /** The path on the host that owns it, which may be WSL or an SSH machine. */
           path: z.string().max(ID_MAX),
-          /** Hidden from Orca's sidebar on this host (`project.setHidden`); its workspaces still
+          /** Hidden from Ceruden's sidebar on this host (`project.setHidden`); its workspaces still
            *  run. Absent before host API 1.9. */
           hidden: z.boolean().optional()
         })
@@ -161,7 +161,7 @@ const isHiddenOrControl = (char: string): boolean => {
 export function isPluginPlainLine(text: string): boolean {
   return ![...text].some(isHiddenOrControl)
 }
-/** A name Orca shows as a label: it could otherwise read as another item's name. */
+/** A name Ceruden shows as a label: it could otherwise read as another item's name. */
 export const pluginLabelNameSchema = lazyZodSchema(() =>
   z
     .string()
@@ -204,7 +204,7 @@ const terminalReadResult = lazyZodSchema(() =>
   })
 )
 
-/** An agent Orca knows: `claude`, `codex`, `antigravity`, ... */
+/** An agent Ceruden knows: `claude`, `codex`, `antigravity`, ... */
 export const pluginAgentSchema = lazyZodSchema(() =>
   z.string().min(1).max(64).refine(isTuiAgent, 'unknown agent')
 )

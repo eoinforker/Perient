@@ -15,7 +15,7 @@ import type {
 } from '../../../../../../shared/worktree/types'
 import {
   getHiddenImportableExternalWorktrees,
-  getVisibleNonOrcaWorktrees
+  getVisibleNonCerudenWorktrees
 } from '../../../../../../shared/worktree/visibility/external-worktree-inbox'
 import type { WorktreeVisibilitySourceRow } from '../sources/worktree-visibility-source-rows'
 import {
@@ -95,13 +95,16 @@ export function WorktreeVisibilityDialogBody({
   const searching = query.trim().length > 0
   const noMatches = searching && !items.some((item) => item.kind === 'worktree')
   const noneFound =
-    listState === 'ready' && hidden.length + getVisibleNonOrcaWorktrees(detected).length === 0
+    listState === 'ready' && hidden.length + getVisibleNonCerudenWorktrees(detected).length === 0
 
   return (
     <>
       <div className="flex min-w-0 items-baseline gap-2 px-5 pt-4 pr-12">
         <DialogTitle className="shrink-0">
-          {t('auto.components.sidebar.WorktreeVisibilityDialog.83a5ba8dd1', 'Non-Orca worktrees')}
+          {t(
+            'auto.components.sidebar.WorktreeVisibilityDialog.83a5ba8dd1',
+            'Non-Ceruden worktrees'
+          )}
         </DialogTitle>
         <DialogDescription className="min-w-0">
           <span className="block truncate">
@@ -177,7 +180,7 @@ export function WorktreeVisibilityDialogBody({
                 )
               : t(
                   'auto.components.sidebar.WorktreeVisibilityDialog.noneFound',
-                  'No non-Orca worktrees found'
+                  'No non-Ceruden worktrees found'
                 )}
           </p>
         ) : null}

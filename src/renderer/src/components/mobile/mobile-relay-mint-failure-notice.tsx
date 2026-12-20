@@ -5,7 +5,10 @@ import { useTranslate } from '@/i18n/use-translate'
 import type { MobileRelayMintFailure } from '../../../../shared/remote-runtime/relay/mobile-relay-mint-failure'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../orca-profiles/OrcaSignInProgress'
+import {
+  CerudenSignInButton,
+  CerudenSignInWaitNotice
+} from '../ceruden-profiles/CerudenSignInProgress'
 import { relayClockSkewMessage } from './relay-clock-skew-message'
 import { relaySignInPrompt } from './relay-sign-in-prompt'
 
@@ -27,9 +30,10 @@ export function MobileRelayMintFailureNotice({
   busy?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
-  const authStatus = useAppStoreKey('orcaProfileAuthStatus')
-  const browserWaiting = useAppStoreKey('orcaProfileSignInProgress', (orcaProfileSignInProgress) =>
-    Boolean(orcaProfileSignInProgress?.link)
+  const authStatus = useAppStoreKey('cerudenProfileAuthStatus')
+  const browserWaiting = useAppStoreKey(
+    'cerudenProfileSignInProgress',
+    (cerudenProfileSignInProgress) => Boolean(cerudenProfileSignInProgress?.link)
   )
   const providerMissing = failure.stage === 'provider_missing'
   // Why: a signed-out Relay fails every mint; "retry or use LAN" hides the one action that works.
@@ -144,7 +148,7 @@ export function MobileRelayMintFailureNotice({
         </p>
         <div className="flex flex-wrap gap-2">
           {canSignIn ? (
-            <OrcaSignInButton size={compact ? 'xs' : 'sm'} onConnected={onRetry} disabled={busy}>
+            <CerudenSignInButton size={compact ? 'xs' : 'sm'} onConnected={onRetry} disabled={busy}>
               {signInPrompt === 'expired'
                 ? t(
                     'auto.components.settings.MobilePairingConnectionOptions.signInAgain',
@@ -154,7 +158,7 @@ export function MobileRelayMintFailureNotice({
                     'auto.components.settings.MobilePairingConnectionOptions.signIn',
                     'Sign in for Relay'
                   )}
-            </OrcaSignInButton>
+            </CerudenSignInButton>
           ) : null}
           <Button
             type="button"
@@ -191,7 +195,7 @@ export function MobileRelayMintFailureNotice({
             )}
           </Button>
         </div>
-        {canSignIn && browserWaiting ? <OrcaSignInWaitNotice /> : null}
+        {canSignIn && browserWaiting ? <CerudenSignInWaitNotice /> : null}
       </div>
     </div>
   )

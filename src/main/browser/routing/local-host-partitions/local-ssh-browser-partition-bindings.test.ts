@@ -18,11 +18,11 @@ vi.mock('../../sessions/profiles/browser-session-registry', () => ({
 }))
 
 beforeEach(async () => {
-  directory.path = mkdtempSync(join(tmpdir(), 'orca-ssh-jar-'))
-  const { configureBrowserRoutePartitionBindingsForOrcaProfile } =
+  directory.path = mkdtempSync(join(tmpdir(), 'ceruden-ssh-jar-'))
+  const { configureBrowserRoutePartitionBindingsForCerudenProfile } =
     await import('../partitions/browser-route-partition-binding-runtime')
-  configureBrowserRoutePartitionBindingsForOrcaProfile({
-    orcaProfileId: 'local',
+  configureBrowserRoutePartitionBindingsForCerudenProfile({
+    cerudenProfileId: 'local',
     profileDirectory: directory.path
   })
 })

@@ -185,7 +185,7 @@ async function openOnBotHost(bot: BotRef, url: string, signal: AbortSignal): Pro
       linkContext: { ...connectorLinkContext(signal), foreground: true },
       onBrowserOpenComplete: ({ pageId }) => finish(Boolean(pageId))
     })
-    if (destination !== 'orca-browser') {
+    if (destination !== 'ceruden-browser') {
       finish(false)
     }
   })
@@ -199,13 +199,13 @@ export async function openConnectorPageIn(
   {
     keepView,
     keepViewForForeignHome = false,
-    onOpenedInOrca,
+    onOpenedInCeruden,
     onBeforeWorkspaceReveal
   }: {
     /** Some setup dialogs belong to the current view and must survive opening the local browser. */
     keepView?: boolean
     keepViewForForeignHome?: boolean
-    onOpenedInOrca?: (localPage?: BrowserOpenResult) => void
+    onOpenedInCeruden?: (localPage?: BrowserOpenResult) => void
     onBeforeWorkspaceReveal?: () => void
   } = {}
 ): Promise<boolean> {
@@ -240,7 +240,7 @@ export async function openConnectorPageIn(
       }
       const opened = await openOnBotHost(bot, parsed.href, signal)
       if (opened && !signal.aborted) {
-        onOpenedInOrca?.()
+        onOpenedInCeruden?.()
         return true
       }
       return false
@@ -261,7 +261,7 @@ export async function openConnectorPageIn(
       showBrowserOpenFailure(null)
       return false
     }
-    onOpenedInOrca?.(localPage)
+    onOpenedInCeruden?.(localPage)
     return true
   } catch (error) {
     if (!signal.aborted) {

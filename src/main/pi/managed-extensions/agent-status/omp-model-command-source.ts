@@ -2,7 +2,7 @@ export function getOmpModelCommandSourceLines(): string[] {
   return [
     "  if (isOmpRuntime() && typeof pi.registerCommand === 'function' && typeof pi.setModel === 'function') {",
     '    let latestModelRequest = 0',
-    "    pi.registerCommand('orca-model', {",
+    "    pi.registerCommand('ceruden-model', {",
     "      description: 'Switch the model selected in Ceruden',",
     '      handler: async (selector, ctx) => {',
     '        const request = ++latestModelRequest',

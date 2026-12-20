@@ -69,7 +69,7 @@ export class PluginMarketplaceInstaller {
     if (incompatible) {
       throw new Error(incompatible)
     }
-    const stagingDirectory = await mkdtemp(join(tmpdir(), 'orca-plugin-marketplace-preview-'))
+    const stagingDirectory = await mkdtemp(join(tmpdir(), 'ceruden-plugin-marketplace-preview-'))
     try {
       const [
         { checkoutPluginGitSource },
@@ -129,7 +129,7 @@ export class PluginMarketplaceInstaller {
         ...(images ? { images } : {}),
         ...(vmRecipeIdentities !== undefined ? { vmRecipeIdentities } : {}),
         ...(moved ? { repositoryMoved: true as const } : {}),
-        // Why: the update review links history there; Orca's community mirror has no branches.
+        // Why: the update review links history there; Ceruden's community mirror has no branches.
         ...(authorRepository ? { authorRepository } : {})
       }
     } finally {

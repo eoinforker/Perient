@@ -10,7 +10,7 @@ import {
 } from './claude-transcript-item-reader'
 import { parseJournalHistoryMutations } from '../../native-chat/agent-session-journal/writing/journal-writer-step'
 
-const SESSION = 'orca-chat'
+const SESSION = 'ceruden-chat'
 const PROVIDER = '2abbdce5-4589-40ed-b849-0cec8fcfda83'
 const at = (second: number) => `2026-11-25T10:00:${String(second).padStart(2, '0')}.000Z`
 
@@ -163,7 +163,7 @@ describe('Claude compaction rows on transcript catch-up', () => {
     )
     expect(beforeSaved.keys).not.toContain(liveKey)
 
-    // Orca's /compact wrote its own row live, which catch-up cannot see before the command row.
+    // Ceruden's /compact wrote its own row live, which catch-up cannot see before the command row.
     const manual = await catchUp([prompt('u1', null, 1), ...manualCompact('u1')], [])
     expect(manual.compactions).toEqual([])
   })

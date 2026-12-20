@@ -167,7 +167,7 @@
       })
     }
 
-    // Swaying fern fronds clustered along left, center-left, and right (echoing Orca kelp)
+    // Swaying fern fronds clustered along left, center-left, and right (echoing Ceruden kelp)
     const ferns = [
       { x: 10, h: 42, phase: 0.2 },
       { x: 18, h: 32, phase: 1.4 },
@@ -488,7 +488,7 @@
     ctx.fillStyle = 'rgba(124, 208, 255, 0.22)'
     ctx.fillRect(dx + 11, fy - 8, 4, 4)
 
-    // Miniature stone fox shrine / watchtower (like Orca's little sandcastle!)
+    // Miniature stone fox shrine / watchtower (like Ceruden's little sandcastle!)
     const shx = world.shrineX
     ctx.fillStyle = '#4d6175'
     ctx.fillRect(shx - 5, fy - 4, 11, 4)
@@ -634,7 +634,7 @@
       ctx.fillRect(fx, fiy, 1, 1)
     }
 
-    // Floating Kitsune Spirit Wisps (bobbing gracefully like Orca jellyfish)
+    // Floating Kitsune Spirit Wisps (bobbing gracefully like Ceruden jellyfish)
     for (let i = 0; i < world.wisps.length; i++) {
       const wp = world.wisps[i]
       wp.x += wp.vx * dt

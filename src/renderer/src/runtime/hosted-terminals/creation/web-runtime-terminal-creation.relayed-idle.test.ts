@@ -158,7 +158,7 @@ describe('a terminal on a relayed WSL host its machine stopped idle', () => {
     expect(relist).toHaveBeenCalledOnce()
     expect(outcome).toMatchObject({
       status: 'failed',
-      message: expect.stringMatching(/Orca on hostbox isn’t connected/)
+      message: expect.stringMatching(/Ceruden on hostbox isn’t connected/)
     })
   })
 
@@ -230,7 +230,7 @@ describe('a terminal on a relayed WSL host its machine stopped idle', () => {
     expect(create).not.toHaveBeenCalled()
     expect(outcome).toMatchObject({
       status: 'failed',
-      message: expect.stringMatching(/Orca on hostbox isn’t connected/)
+      message: expect.stringMatching(/Ceruden on hostbox isn’t connected/)
     })
   })
 
@@ -241,7 +241,7 @@ describe('a terminal on a relayed WSL host its machine stopped idle', () => {
     expect(create).not.toHaveBeenCalled()
     expect(outcome).toMatchObject({
       status: 'failed',
-      message: expect.stringMatching(/Update Orca/)
+      message: expect.stringMatching(/Update Ceruden/)
     })
   })
 })

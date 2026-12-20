@@ -1,4 +1,4 @@
-// The checks a Google setup write passes before it applies: the key is in Orca, Google answers for
+// The checks a Google setup write passes before it applies: the key is in Ceruden, Google answers for
 // every chosen service, and the run is still the one the checks read.
 import {
   googleSetupRunActive,
@@ -19,7 +19,7 @@ import {
   type GoogleSetupChange
 } from '../../../google/google-setup-runs'
 import { rewriteGoogleSetupWaitingCard } from '../../../google/google-setup-chat-cards'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { CerudenRuntimeService } from '../../ceruden-runtime'
 import { InvalidArgumentError } from '../core'
 import { setupChatOf } from './bots-setup-home'
 
@@ -29,7 +29,7 @@ export class OwnerCardRefusedError extends InvalidArgumentError {}
 /** A bot's change refused for want of the owner (`isOwnerRefusal`): their card goes back to the
  *  bottom of the chat. */
 export async function ownerCardOnRefusal<T>(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   botId: string,
   act: () => T | Promise<T>,
   isOwnerRefusal: (error: unknown) => boolean = () => true
@@ -82,7 +82,7 @@ export async function hostGoogle(): Promise<Pick<
   }
 }
 
-/** Whether the setup's key isn't in Orca; no Google here means no key. */
+/** Whether the setup's key isn't in Ceruden; no Google here means no key. */
 export function keyMissing(
   run: GoogleSetupRun,
   google: Awaited<ReturnType<typeof hostGoogle>>
@@ -90,7 +90,7 @@ export function keyMissing(
   return !google || googleSetupKeyBlocker(run, google) !== null
 }
 
-/** The bot marks client done only once the key reached Orca, so a missed download shows at once. */
+/** The bot marks client done only once the key reached Ceruden, so a missed download shows at once. */
 export async function refuseClientDoneWithoutKey(
   botId: string,
   run: GoogleSetupRun | null,
@@ -121,7 +121,7 @@ export async function refuseClientDoneWithoutKey(
 export function requireUnchangedRun(botId: string, checked: GoogleSetupRun | null): void {
   if (checked && googleSetupRuns().get(botId)?.id !== checked.id) {
     throw new InvalidArgumentError(
-      'This Google setup changed while Ceruden checked it. Run `orca bot google-setup show` and carry on from there.'
+      'This Google setup changed while Ceruden checked it. Run `ceru bot google-setup show` and carry on from there.'
     )
   }
 }

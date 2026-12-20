@@ -114,12 +114,12 @@ async function resolvePortsTarget(
   if (!options.needsWorktreePath) {
     return { selector, worktreePath: null }
   }
-  // Why refuse: Orca ties listeners only to repo-backed workspaces, and host-wide rows would hand
+  // Why refuse: Ceruden ties listeners only to repo-backed workspaces, and host-wide rows would hand
   // scripts another workspace's dev server.
   if (isNativeFolderSelector(selector)) {
     throw new RuntimeClientError(
       'invalid_argument',
-      'Ceruden does not tie ports to native folder workspaces yet. Run `orca ports --all` to list every listener on the host.'
+      'Ceruden does not tie ports to native folder workspaces yet. Run `ceru ports --all` to list every listener on the host.'
     )
   }
   const shown = await client.call<{ worktree: RuntimeWorktreeRecord }>('worktree.show', {

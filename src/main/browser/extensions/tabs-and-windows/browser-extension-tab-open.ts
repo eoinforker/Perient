@@ -1,6 +1,6 @@
 import { webContents } from 'electron'
-import '../../../../shared/orca-profiles/constants'
-import { ORCA_BROWSER_BLANK_URL } from '../../../../shared/browser/browser-blank-page'
+import '../../../../shared/ceruden-profiles/constants'
+import { CERUDEN_BROWSER_BLANK_URL } from '../../../../shared/browser/browser-blank-page'
 import { parseChromeExtensionUrl } from '../../../../shared/browser/extensions/browser-extension-url'
 import { browserManager } from '../../guest-lifecycle/manager/browser-manager'
 import { closeBrowserTabInRenderer } from '../../../runtime/browser/tabs/browser-tab-renderer-close'
@@ -18,7 +18,7 @@ import {
   resolveSessionSourcePageId
 } from './browser-extension-tab-target'
 
-/** How long an extension's new tab waits for Orca's window and its restored workspaces. */
+/** How long an extension's new tab waits for Ceruden's window and its restored workspaces. */
 const MAIN_WINDOW_WAIT_MS = 30_000
 
 export type BrowserExtensionTabOpenPlacement = {
@@ -77,14 +77,14 @@ export function resolveClientHostedSourcePageIdForBrowserProfile(
   return resolveSessionSourcePageId(sess, candidates, liveGuestForPage)
 }
 
-/** Opens a tab through Orca's renderer-owned tab path, in the caller's browser profile. */
+/** Opens a tab through Ceruden's renderer-owned tab path, in the caller's browser profile. */
 export async function openBrowserExtensionTab(
   browserProfileId: string,
   url: string,
   placement: BrowserExtensionTabOpenPlacement
 ): Promise<number> {
   const profile = getBrowserExtensionProfile(browserProfileId)
-  // Why wait: extensions open tabs as they load (onInstalled), before Orca's window can take them.
+  // Why wait: extensions open tabs as they load (onInstalled), before Ceruden's window can take them.
   const mainWindow = profile ? await whenBrowserMainWindowReady(MAIN_WINDOW_WAIT_MS) : null
   if (!mainWindow || !profile) {
     throw new BrowserExtensionApiError('Ceruden has no window to open a tab in')
@@ -137,7 +137,7 @@ async function openClientHostedExtensionTab(
   if (extensionUrl && !sess.extensions.getExtension(extensionUrl.extensionId)) {
     throw new BrowserExtensionApiError(`Cannot open URL: ${url}`)
   }
-  const serverUrl = extensionUrl || url === ORCA_BROWSER_BLANK_URL ? 'about:blank' : url
+  const serverUrl = extensionUrl || url === CERUDEN_BROWSER_BLANK_URL ? 'about:blank' : url
   const { browserPageId } = await createBrowserTabInRenderer(
     { getAuthoritativeWindowId: () => mainWindowId },
     serverUrl,

@@ -224,7 +224,7 @@ it.each(['resume', 'relay'])(
     expect((await rig.submission(withdrawn))?.rejection).toMatchObject({ neverReachedAgent: true })
     const first = hostTestOperationId()
     const pending = relay(first, run)
-    expect(await received(first)).toMatch(/Orca sent this automation run[\s\S]*check/)
+    expect(await received(first)).toMatch(/Ceruden sent this automation run[\s\S]*check/)
     expect(await rig.queuePause()).toEqual({ reason: 'stopped' })
     await rig.settleAccepted(first, 'daily')
     await pending
@@ -242,7 +242,7 @@ it.each(['resume', 'relay'])(
       expect(await publishedCards()).toMatchObject([{ messageId: followUp, hold: 'queue-paused' }])
     } else {
       await journal().appendItem(
-        { provider: 'orca', clientMessageId: automationResultNoteClientMessageId('previous') },
+        { provider: 'ceruden', clientMessageId: automationResultNoteClientMessageId('previous') },
         automationResultNoteBody({
           automationId: 'daily',
           automationName: 'Daily',

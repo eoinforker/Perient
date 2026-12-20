@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/ceruden-profiles/constants'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import { HERMES_PLUGIN_NAME } from '../../../hermes/hermes-managed-plugin-source'
 import { getManagedAgentHookTarget } from '../../../../shared/agent-hook-listener/configuration/managed-agent-hook-targets'
@@ -36,7 +36,7 @@ describe('saving Hermes Arguments', () => {
 
   /** A Hermes home with an empty `work` profile, and a store holding default settings. */
   function setup() {
-    root = mkdtempSync(join(tmpdir(), 'orca-hermes-arguments-'))
+    root = mkdtempSync(join(tmpdir(), 'ceruden-hermes-arguments-'))
     process.env.HERMES_HOME = root
     const work = join(root, 'profiles', 'work')
     mkdirSync(work, { recursive: true })

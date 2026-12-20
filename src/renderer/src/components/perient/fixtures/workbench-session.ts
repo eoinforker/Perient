@@ -215,14 +215,14 @@ export const VARIANT_META: Record<
 > = {
   'baseline-dark': {
     badge: 'BEFORE · UPSTREAM',
-    title: 'stablyai/orca (Dark)',
+    title: 'eoinforker/ceruden (Dark)',
     subtitle: 'Untouched Ceruden components & main.css tokens at commit 9a6aaddd',
     themed: false,
     isLightStage: false
   },
   'baseline-light': {
     badge: 'BEFORE · UPSTREAM',
-    title: 'stablyai/orca (Light)',
+    title: 'eoinforker/ceruden (Light)',
     subtitle: 'Untouched Ceruden components & main.css tokens at commit 9a6aaddd',
     themed: false,
     isLightStage: true

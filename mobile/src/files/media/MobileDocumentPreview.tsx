@@ -24,7 +24,7 @@ type State =
 
 type Copy = {
   updateRequired: string
-  needsNewerOrca: string
+  needsNewerCeruden: string
   opening: string
   open: string
 }
@@ -34,7 +34,10 @@ function useDocumentCopy(kind: DocumentKind): Copy {
   return kind === 'pdf'
     ? {
         updateRequired: t('files.pdfPreview.updateRequired', 'Update Ceruden Mobile to open PDFs'),
-        needsNewerOrca: t('files.pdfPreview.needsNewerOrca', 'Opening PDFs needs a newer version.'),
+        needsNewerCeruden: t(
+          'files.pdfPreview.needsNewerCeruden',
+          'Opening PDFs needs a newer version.'
+        ),
         opening: t('files.pdfPreview.opening', 'Opening PDF...'),
         open: t('files.pdfPreview.open', 'Open PDF')
       }
@@ -43,8 +46,8 @@ function useDocumentCopy(kind: DocumentKind): Copy {
           'files.documentPreview.updateRequired',
           'Update Ceruden Mobile to open Office documents'
         ),
-        needsNewerOrca: t(
-          'files.documentPreview.needsNewerOrca',
+        needsNewerCeruden: t(
+          'files.documentPreview.needsNewerCeruden',
           'Opening Office documents needs a newer version.'
         ),
         opening: t('files.documentPreview.opening', 'Opening document...'),
@@ -121,7 +124,7 @@ export function MobileDocumentPreview({
     )
   }
   if (state.status === 'failed' && state.hostOutdated) {
-    return <HostUpdateNotice variant="screen" feature={copy.needsNewerOrca} />
+    return <HostUpdateNotice variant="screen" feature={copy.needsNewerCeruden} />
   }
   if (state.status === 'failed') {
     return <MobileLoadErrorState error={state.message} onRetry={state.retryable ? open : null} />

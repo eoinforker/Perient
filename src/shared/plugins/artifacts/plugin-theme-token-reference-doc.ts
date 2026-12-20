@@ -121,7 +121,7 @@ const OMITTED_DESCRIPTIONS: Partial<Record<PluginAppThemeToken, string>> = {
 }
 
 /** What an omitted token becomes, read back from the real derivation with every other token
- *  standing in as `var(<name>)`, so the table cannot drift from what Orca applies. */
+ *  standing in as `var(<name>)`, so the table cannot drift from what Ceruden applies. */
 function omittedValueFor(token: PluginAppThemeToken, base: 'light' | 'dark'): string {
   const described = OMITTED_DESCRIPTIONS[token]
   if (described) {
@@ -168,10 +168,10 @@ const FRAME_ONLY_ROLES: Record<string, string> = {
   '--font-mono': 'Monospace font stack for code'
 }
 
-/** The `--orca-*` CSS variables panel and editor frames get, with what each paints. */
+/** The `--ceruden-*` CSS variables panel and editor frames get, with what each paints. */
 export function pluginFrameThemeVariables(): { variable: string; token: string; paints: string }[] {
   return PANEL_DESIGN_TOKEN_ALLOWLIST.map((token) => ({
-    variable: `--orca-${token.slice(2)}`,
+    variable: `--ceruden-${token.slice(2)}`,
     token,
     paints: isAppThemeToken(token) ? TOKEN_ROLES[token] : (FRAME_ONLY_ROLES[token] ?? '')
   }))

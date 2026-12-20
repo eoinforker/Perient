@@ -9,13 +9,13 @@ import { resolveBuildSourceCommit } from '../build-identity/build-source-commit.
 // Packager restamps channel version after compilation; compiled CLI’s commit pins official skill installs.
 function buildOutPackageJson(version, commit) {
   return `${JSON.stringify(
-    { name: 'orca-compiled-output', type: 'commonjs', private: true, version, commit },
+    { name: 'ceruden-compiled-output', type: 'commonjs', private: true, version, commit },
     null,
     2
   )}\n`
 }
 
-const REQUIRED_CLI_BINS = ['orca', 'perient']
+const REQUIRED_CLI_BINS = ['ceruden', 'perient']
 
 export function verifyPackageCliBin({
   projectDir = path.resolve(import.meta.dirname, '../..', '..'),

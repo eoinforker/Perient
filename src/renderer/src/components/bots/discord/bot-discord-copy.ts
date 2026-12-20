@@ -79,12 +79,12 @@ export function botDiscordErrorMessage(code: string, hostName: string | null): s
 export function discordHowToAsk(bot: Pick<Bot, 'folder'>): string {
   return translate(
     'bots.discord.howToAsk',
-    'Mention <code>@Orca</code> in a channel to start a thread, or <code>@Orca {{handle}}</code> to pick this one directly. Follow up inside the thread to continue.',
+    'Mention <code>@Ceruden</code> in a channel to start a thread, or <code>@Ceruden {{handle}}</code> to pick this one directly. Follow up inside the thread to continue.',
     { handle: bot.folder, ...HOW_TO_ASK_ESCAPED }
   )
 }
 
 /** Example named mention for Discord. */
 export function discordMention(bot: Pick<Bot, 'folder'>): string {
-  return `@Orca ${bot.folder}`
+  return `@Ceruden ${bot.folder}`
 }

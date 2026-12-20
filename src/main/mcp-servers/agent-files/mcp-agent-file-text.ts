@@ -1,12 +1,12 @@
-// Orca's entries in an agent's own MCP file, edited as text so every other byte stays as written.
-// Grok's TOML holds them in one marker block per Orca; the other agents' JSON can't carry a marker,
-// so an entry there is Orca's only while it still holds exactly what Orca wrote (the ledger's copy).
+// Ceruden's entries in an agent's own MCP file, edited as text so every other byte stays as written.
+// Grok's TOML holds them in one marker block per Ceruden; the other agents' JSON can't carry a marker,
+// so an entry there is Ceruden's only while it still holds exactly what Ceruden wrote (the ledger's copy).
 import { isDeepStrictEqual } from 'node:util'
 import type { McpFileAgent } from '../../../shared/mcp-servers/mcp-servers'
 import {
   agentMcpConfigEntry,
-  hasOrcaBridgeCommand,
-  isOrcaOwnedAgentMcpServer
+  hasCerudenBridgeCommand,
+  isCerudenOwnedAgentMcpServer
 } from '../../../shared/mcp/agent-mcp-config-entry'
 import {
   findManagedTomlBlocks,
@@ -61,8 +61,8 @@ export function mcpAgentFileServerNames(edit: McpAgentFileEdit, text: string): S
   )
 }
 
-/** The file's names that hold another Orca's bridge entry (one pinned to another data folder). */
-export function otherOrcasServerNames(
+/** The file's names that hold another Ceruden's bridge entry (one pinned to another data folder). */
+export function otherCerudensServerNames(
   edit: McpAgentFileEdit,
   text: string,
   userDataPath: string
@@ -78,9 +78,9 @@ export function otherOrcasServerNames(
       const entry = agentMcpConfigEntry(name, raw, dialect)
       const server = entry?.server
       return server &&
-        isOrcaOwnedAgentMcpServer(server) &&
+        isCerudenOwnedAgentMcpServer(server) &&
         !('url' in server) &&
-        server.env?.ORCA_USER_DATA_PATH !== userDataPath
+        server.env?.CERUDEN_USER_DATA_PATH !== userDataPath
         ? [name]
         : []
     })
@@ -97,7 +97,7 @@ function isOwnBridge(
   const server = entry?.server
   return Boolean(
     server &&
-    hasOrcaBridgeCommand(server) &&
+    hasCerudenBridgeCommand(server) &&
     !('url' in server) &&
     mcpHostServerNameOfEntry(name, server.env, userDataPath) !== null
   )
@@ -119,12 +119,12 @@ export function hasOwnAgentFileEntries(
 }
 
 /**
- * `text` without this Orca's entries: its marker block in TOML; in JSON each entry that still holds
- * what the ledger says Orca wrote (`owned`) or what it would write now (`recognized`), or when no
- * ledger exists (`unrecordedUserDataPath`) entries identifiable as this Orca's, then the servers'
- * table when Orca added it (`addedTable`) and nothing else, not even a comment, is left in it.
+ * `text` without this Ceruden's entries: its marker block in TOML; in JSON each entry that still holds
+ * what the ledger says Ceruden wrote (`owned`) or what it would write now (`recognized`), or when no
+ * ledger exists (`unrecordedUserDataPath`) entries identifiable as this Ceruden's, then the servers'
+ * table when Ceruden added it (`addedTable`) and nothing else, not even a comment, is left in it.
  */
-export function withoutOrcaEntries(
+export function withoutCerudenEntries(
   edit: McpAgentFileEdit,
   text: string,
   owned: Readonly<Record<string, unknown>>,
@@ -173,7 +173,7 @@ function tomlTable(name: string, entry: McpAgentFileEntry, eol: string): string 
  * `base` (null: no file) with `entries` added, by name; entry names are TOML bare keys. Null when the
  * JSON has no object to add them to.
  */
-export function withOrcaEntries(
+export function withCerudenEntries(
   edit: McpAgentFileEdit,
   base: string | null,
   entries: ReadonlyMap<string, McpAgentFileEntry>
@@ -214,7 +214,7 @@ export function hasIncompleteMcpAgentBlock(
   )
 }
 
-/** Whether the file already has a servers' table (Orca's TOML block never adds one). */
+/** Whether the file already has a servers' table (Ceruden's TOML block never adds one). */
 export function hasMcpServersTable(edit: McpAgentFileEdit, text: string): boolean {
   const parsed = parseAgentMcpConfigText(text, edit.format)
   return (
@@ -222,7 +222,7 @@ export function hasMcpServersTable(edit: McpAgentFileEdit, text: string): boolea
   )
 }
 
-/** Nothing of the user's is in it, not even a comment: the file Orca made can go. */
+/** Nothing of the user's is in it, not even a comment: the file Ceruden made can go. */
 export function isEmptyMcpAgentFile(edit: McpAgentFileEdit, text: string): boolean {
   return edit.format === 'toml' ? text.trim() === '' : /^\s*\{\s*\}\s*$/.test(text)
 }

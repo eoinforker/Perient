@@ -7,7 +7,7 @@ import {
   kiroListHookRunsManagedCommand
 } from './hook-settings'
 
-const KIRO_STANDALONE_HOOKS_FILE_NAME = 'orca-agent-status.json'
+const KIRO_STANDALONE_HOOKS_FILE_NAME = 'ceruden-agent-status.json'
 
 /** V3 triggers (kiro-cli 2.27+); the docs' `PromptSubmit`/`AgentStop` spellings are dropped on load. */
 export const KIRO_STANDALONE_HOOK_TRIGGERS = [
@@ -67,7 +67,7 @@ export function readManagedKiroStandaloneTriggers(
   return present
 }
 
-/** Why `file` is not Orca's to rewrite, or null when every field and hook is Orca's. */
+/** Why `file` is not Ceruden's to rewrite, or null when every field and hook is Ceruden's. */
 export function getKiroStandaloneHooksFileConflict(file: Record<string, unknown>): string | null {
   const otherField = Object.keys(file).find((key) => key !== 'version' && key !== 'hooks')
   if (otherField !== undefined) {

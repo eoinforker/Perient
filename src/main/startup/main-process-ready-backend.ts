@@ -24,7 +24,7 @@ import { createBackendJiraImageReader } from '../jira/attachments/backend-image-
 import { handleElectronProxyLogin } from '../network/electron-proxy-credentials'
 import { installElectronProxyRequestGuard } from '../network/electron-proxy-request-guard'
 import { applyElectronProxySettings } from '../network/proxy-settings'
-import { ensureActiveOrcaProfile } from '../orca-profiles/profile-index-store'
+import { ensureActiveCerudenProfile } from '../ceruden-profiles/profile-index-store'
 import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data-path'
 import { registerSystemResumeBroadcast } from '../power/system-resume-broadcast'
 import * as activation from '../window/activation/foreground-activation-policy'
@@ -41,7 +41,7 @@ import type { MainProcessRuntimeLaunchOptions } from './runtime-startup/main-pro
 import { getWindowsNotificationAppUserModelId } from '../notifications/windows-notification-app-user-model-id'
 
 /**
- * Starts desktop main when `ORCA_DESKTOP_CORE_OWNER=backend`: skips main's Store and runtime,
+ * Starts desktop main when `CERUDEN_DESKTOP_CORE_OWNER=backend`: skips main's Store and runtime,
  * boots the runtime backend supervisor, forwards runtime RPC, and opens the window without waiting.
  */
 export async function initializeBackendOwnedMainProcessReady(
@@ -101,8 +101,8 @@ export async function initializeBackendOwnedMainProcessReady(
     app.dock?.setBadge('')
   }
   updateGpuAccelerationAboutPanel()
-  const profile = ensureActiveOrcaProfile()
-  state.activeOrcaProfile = profile
+  const profile = ensureActiveCerudenProfile()
+  state.activeCerudenProfile = profile
   initializeBrowserClientHostId(profile.profileDirectory)
   const nativeSettings = createDetachedNativeSettingsProjection(app.getPath('home'))
   state.nativeSettings = nativeSettings
@@ -115,7 +115,7 @@ export async function initializeBackendOwnedMainProcessReady(
   setBrowserNetworkProxySettingsResolver(() => nativeSettings.getSettings())
   registerLazyDocPreviewGrantHandlers()
   configureBrowserHubStartup({
-    orcaProfileId: profile.profile.id,
+    cerudenProfileId: profile.profile.id,
     start: async (hub) => {
       hub.browserSiteDisplayController.followZoomSettings(nativeSettings)
       hub.browserManager.setSiteDisplayController(hub.browserSiteDisplayController)

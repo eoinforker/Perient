@@ -5,7 +5,7 @@ import { ensureWslHostForRuntimeCall, type WslHostRuntimeCallPort } from './wsl-
 import {
   WslDistroConfirmedStoppedError,
   WslDistroNotRunningError
-} from '../orcad/wsl-orcad-connection-errors'
+} from '../cerudend/wsl-cerudend-connection-errors'
 
 const ENVIRONMENT_ID = 'wsl:ubuntu-72824'
 

@@ -1,4 +1,4 @@
-// `orca bot create --offer`: a bot proposes a new bot, and Orca puts a card in its chat. Nothing is
+// `ceru bot create --offer`: a bot proposes a new bot, and Ceruden puts a card in its chat. Nothing is
 // created until the owner presses Create bot on it.
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
@@ -35,7 +35,7 @@ import {
   boundPayload,
   PROVIDER_FRAME_PAYLOAD_LIMITS
 } from '../../../native-chat/agent-session-journal/item-lifecycle/journal-payload-bounds'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { CerudenRuntimeService } from '../../ceruden-runtime'
 import type { OrchestrationWorkerServer } from '../../orchestration/federation/environment-transport'
 import { defineMethod, InvalidArgumentError } from '../core'
 
@@ -55,7 +55,7 @@ const OfferDestinationAgents = lazyZodSchema(() =>
   })
 )
 
-async function resolveOfferServer(runtime: OrcaRuntimeService, selector: string) {
+async function resolveOfferServer(runtime: CerudenRuntimeService, selector: string) {
   try {
     return await runtime.resolveOrchestrationWorkerServer(selector)
   } catch (error) {
@@ -67,7 +67,7 @@ async function resolveOfferServer(runtime: OrcaRuntimeService, selector: string)
 }
 
 async function checkBotOfferDestination(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   selector: string,
   name: string,
   agent: BotAgent
@@ -112,7 +112,7 @@ async function checkBotOfferDestination(
 }
 
 async function readBotOfferDestination(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   server: OrchestrationWorkerServer,
   selector: string,
   name: string,
@@ -201,7 +201,7 @@ function remoteBotOfferBody(
     kind: 'status',
     text: botCreateOfferText(offer, botName),
     presentation: AGENT_SESSION_TURN_NOTICE_PRESENTATION,
-    providerFrame: { provider: 'orca', kind: BOT_CREATE_OFFER_DESTINATION_FRAME_KIND, payload }
+    providerFrame: { provider: 'ceruden', kind: BOT_CREATE_OFFER_DESTINATION_FRAME_KIND, payload }
   }
 }
 

@@ -18,7 +18,7 @@ export function describeBrowserPageAttachFailure(
     reason === 'cookies_incomplete'
       ? translate('auto.App.12e77cf12b', 'Session restore failed')
       : translate('browser.cookieImport.errors.readFailed', 'Could not read {{browser}} cookies.', {
-          browser: 'Orca'
+          browser: 'Ceruden'
         })
   if (reason === 'keychain_locked') {
     const unlock = translate(

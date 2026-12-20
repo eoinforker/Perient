@@ -5,7 +5,7 @@ import {
   toSshExecutionHostId,
   type ExecutionHostId
 } from '../../../../../../shared/execution-host/execution-host'
-import { getManagedOrcadSshTargetId } from '../../../../../../shared/execution-host/managed-orcad-execution-host'
+import { getManagedCerudendSshTargetId } from '../../../../../../shared/execution-host/managed-cerudend-execution-host'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type {
   PredictiveEchoMode,
@@ -129,7 +129,7 @@ export function readPanePredictiveEchoConfig(params: {
   if (params.runtimeEnvironmentId) {
     push(toRuntimeExecutionHostId(params.runtimeEnvironmentId))
     const env = state.runtimeEnvironments.find((entry) => entry.id === params.runtimeEnvironmentId)
-    const managedSshTargetId = env ? getManagedOrcadSshTargetId(env) : null
+    const managedSshTargetId = env ? getManagedCerudendSshTargetId(env) : null
     if (managedSshTargetId) {
       push(toSshExecutionHostId(managedSshTargetId))
     }

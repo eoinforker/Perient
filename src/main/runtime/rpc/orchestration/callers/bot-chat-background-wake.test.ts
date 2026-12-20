@@ -93,13 +93,13 @@ describe("a background job's exit wake to the bot chat that started it", () => {
   }
 
   it('wakes the chat once, as ordinary mail, when sent as that chat', async () => {
-    const id = await delivered(wake({ from: 'orca:background-tasks' }, SESSION_X))
-    expect(h.db.getMessageById(id)?.from_handle).toBe('orca:background-tasks')
+    const id = await delivered(wake({ from: 'ceruden:background-tasks' }, SESSION_X))
+    expect(h.db.getMessageById(id)?.from_handle).toBe('ceruden:background-tasks')
   })
 
   it('wakes the chat once, as ordinary mail, from a helper with no identity', async () => {
-    const id = await delivered(wake({ from: 'orca-bg-wake' }))
-    expect(h.db.getMessageById(id)?.from_handle).toBe('orca:background-tasks')
+    const id = await delivered(wake({ from: 'ceruden-bg-wake' }))
+    expect(h.db.getMessageById(id)?.from_handle).toBe('ceruden:background-tasks')
   })
 
   it("never lends the wake sender to a chat's mail for anyone else", async () => {
@@ -111,12 +111,14 @@ describe("a background job's exit wake to the bot chat that started it", () => {
       )
     )
     const other = h.db.listRuns().runs.find((entry) => `run:${entry.id}` !== run && !entry.legacy)
-    expect(await wake({ from: 'orca-bg-wake', to: `run:${other?.id}` }, SESSION_X)).toMatchObject({
+    expect(
+      await wake({ from: 'ceruden-bg-wake', to: `run:${other?.id}` }, SESSION_X)
+    ).toMatchObject({
       ok: false,
       error: { message: expect.stringContaining('cannot act as') }
     })
     // Nor to hand its own chat new work.
-    expect(await wake({ from: 'orca-bg-wake', type: 'handoff' }, SESSION_X)).toMatchObject({
+    expect(await wake({ from: 'ceruden-bg-wake', type: 'handoff' }, SESSION_X)).toMatchObject({
       ok: false
     })
     expect(wakes).toEqual([])
@@ -128,7 +130,7 @@ describe("a background job's exit wake to the bot chat that started it", () => {
         to: run,
         type: 'question',
         subject: 'WAKE: CI (exit 0)',
-        from: 'orca-bg-wake'
+        from: 'ceruden-bg-wake'
       }),
       'device-1'
     )
@@ -139,7 +141,7 @@ describe("a background job's exit wake to the bot chat that started it", () => {
     vi.spyOn(h.runtime.bots, 'list').mockReturnValue([
       makeTestBot({ id: 'docs', name: 'Docs', paused: true })
     ])
-    expect(await wake({ from: 'orca-bg-wake' })).toMatchObject({ ok: false })
+    expect(await wake({ from: 'ceruden-bg-wake' })).toMatchObject({ ok: false })
     expect(wakes).toEqual([])
   })
 

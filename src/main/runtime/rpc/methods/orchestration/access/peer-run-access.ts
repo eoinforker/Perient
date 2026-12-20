@@ -4,7 +4,7 @@ import {
   type OrchestrationPeerCaller
 } from '../../../../orchestration/addressing/orchestration-caller-identity'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
-import { parseOrcaSessionAddress } from '../../../../../../shared/agent-session/identity/orca-session-address'
+import { parseCerudenSessionAddress } from '../../../../../../shared/agent-session/identity/ceruden-session-address'
 import type { RpcContext } from '../../../core'
 import { resolveDispatchCreator } from '../runs/dispatch-creator'
 import type {
@@ -14,7 +14,7 @@ import type {
 
 const NO_EFFECTS = { effectsApplied: false } as const
 
-/** Kinds named by an ID: one this Orca does not have is in no Run, and the method answers it as
+/** Kinds named by an ID: one this Ceruden does not have is in no Run, and the method answers it as
  *  not found. Addresses also name terminals and sessions that work in no Run, so they must resolve. */
 const ID_KINDS: ReadonlySet<OrchestrationSubjectKind> = new Set([
   'dispatch',
@@ -24,10 +24,10 @@ const ID_KINDS: ReadonlySet<OrchestrationSubjectKind> = new Set([
 ])
 
 /**
- * A paired Orca changes only the Run it coordinates here: every subject a write names must be in
- * that Run. Reads are not fenced, since the pairing already reads all of this Orca; a collection
- * that names no Run reads the paired Orca's own, as a coordinator's does. Calls that act on this
- * Orca as a whole are this Orca's own. Returns the params the method runs with.
+ * A paired Ceruden changes only the Run it coordinates here: every subject a write names must be in
+ * that Run. Reads are not fenced, since the pairing already reads all of this Ceruden; a collection
+ * that names no Run reads the paired Ceruden's own, as a coordinator's does. Calls that act on this
+ * Ceruden as a whole are this Ceruden's own. Returns the params the method runs with.
  */
 export function checkPeerAccess<P>(
   access: OrchestrationMethodAccessDeclaration,
@@ -60,7 +60,7 @@ export function checkPeerAccess<P>(
   const runField = access.collection
     ? Object.entries(access.targets).find(([, kind]) => kind === 'run')?.[0]
     : undefined
-  // The paired Orca's forwarded lists drop its own Run ID, which names nothing here.
+  // The paired Ceruden's forwarded lists drop its own Run ID, which names nothing here.
   if (runField && values[runField] === undefined) {
     values[runField] = runId
   }
@@ -93,7 +93,7 @@ function subjectsOf(value: unknown): string[] {
   return typeof dispatchId === 'string' ? [dispatchId] : []
 }
 
-/** The Run a subject belongs to on this Orca, or undefined when it names nothing here. */
+/** The Run a subject belongs to on this Ceruden, or undefined when it names nothing here. */
 export function resolveSubjectRunId(
   db: OrchestrationDb,
   kind: OrchestrationSubjectKind,
@@ -112,7 +112,7 @@ export function resolveSubjectRunId(
     case 'gate':
       return db.getGate(subject)?.run_id
     case 'request':
-      // Receipts are keyed by the pairing, so they are its own; the same paired Orca may read another of its Runs' receipts.
+      // Receipts are keyed by the pairing, so they are its own; the same paired Ceruden may read another of its Runs' receipts.
       return peer.peerRun.run_id
     case 'worker':
     case 'session':
@@ -144,19 +144,19 @@ function partyRunId(
 
 /** The Run of the newest Dispatch a terminal, pane or session was given. */
 function assigneeRunId(db: OrchestrationDb, subject: string): string | undefined {
-  const session = parseOrcaSessionAddress(subject) ?? subject
+  const session = parseCerudenSessionAddress(subject) ?? subject
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: SELECT of one column returns exactly that column.
   const row = db.db
     .prepare(
       `SELECT run_id FROM dispatch_contexts
-       WHERE assignee_handle = ?1 OR assignee_pane_key = ?1 OR assignee_orca_session_id = ?2
+       WHERE assignee_handle = ?1 OR assignee_pane_key = ?1 OR assignee_ceruden_session_id = ?2
        ORDER BY rowid DESC LIMIT 1`
     )
     .get(subject, session) as { run_id: string } | undefined
   return row?.run_id
 }
 
-/** Only a paired Orca's own frames speak as it: its address is predictable, so no other caller may
+/** Only a paired Ceruden's own frames speak as it: its address is predictable, so no other caller may
  *  declare it as its handle or pane and read or bind its Run's mail. */
 export function refusePeerAddressClaim(declared: string | undefined): void {
   if (isPeerCoordinatorAddress(declared)) {
@@ -168,15 +168,15 @@ export function refusePeerAddressClaim(declared: string | undefined): void {
   }
 }
 
-/** Pairing is one-way: work running in a paired Orca's Run, its helpers' included, never calls on
- *  to another server, and neither does that Orca through this one. */
+/** Pairing is one-way: work running in a paired Ceruden's Run, its helpers' included, never calls on
+ *  to another server, and neither does that Ceruden through this one. */
 export function refuseServerCallFromPeerRun(
   ctx: RpcContext,
   callerHandle: string | undefined
 ): void {
   const db = ctx.runtime.getOrchestrationDb()
   const caller = ctx.orchestrationCaller
-  // Most servers coordinate no paired Orca's Run, and then the creator lookup (which can refuse) is skipped.
+  // Most servers coordinate no paired Ceruden's Run, and then the creator lookup (which can refuse) is skipped.
   const peerRun =
     caller?.kind === 'peer'
       ? caller.peerRun

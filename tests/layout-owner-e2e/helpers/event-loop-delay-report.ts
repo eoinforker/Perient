@@ -1,8 +1,8 @@
-// Summarize main/orcad event-loop delay windows from the E2E profile’s diagnostic log.
+// Summarize main/cerudend event-loop delay windows from the E2E profile’s diagnostic log.
 
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
-import { expect } from '@stablyai/playwright-test'
+import { expect } from '@playwright/test'
 import {
   EVENT_LOOP_DELAY_REPORT_FILE,
   type EventLoopDelayWindow
@@ -33,7 +33,7 @@ function parseWindow(line: string): ReadWindow | null {
     typeof value.windowMs !== 'number' ||
     typeof value.p99 !== 'number' ||
     typeof value.max !== 'number' ||
-    (value.process !== 'main' && value.process !== 'orcad')
+    (value.process !== 'main' && value.process !== 'cerudend')
   ) {
     return null
   }

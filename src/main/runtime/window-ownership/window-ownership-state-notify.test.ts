@@ -119,7 +119,7 @@ describe('WindowOwnershipService state-change notifications (persistence#10)', (
       ownerOf: (ws) => h.service.ownerOf(ws),
       listFullWindowKeys: () => [...h.liveWindows],
       getBaseTitle: (windowKey) =>
-        windowKey === MAIN_WINDOW_KEY ? 'Orca' : `${windowKey} — Ceruden`,
+        windowKey === MAIN_WINDOW_KEY ? 'Ceruden' : `${windowKey} — Ceruden`,
       setWindowTitle: (windowKey, title) => {
         appliedTitles.set(windowKey, title)
       }
@@ -144,7 +144,7 @@ describe('WindowOwnershipService state-change notifications (persistence#10)', (
     }
 
     expect(observedOwners).toEqual([claimed.windowKey])
-    expect(appliedTitles.get(MAIN_WINDOW_KEY)).toBe('Orca')
+    expect(appliedTitles.get(MAIN_WINDOW_KEY)).toBe('Ceruden')
     expect(appliedTitles.get(claimed.windowKey)).toBe(`◌ ${claimed.windowKey} — Ceruden`)
 
     // Rollback must keep provisional state private: no state-change or has-claims notification fires.

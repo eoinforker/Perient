@@ -1,7 +1,7 @@
 export const PERF_NOTICE_IDS = [
   'disk-almost-full',
   'hidden-browser-tabs',
-  'orca-chat-history'
+  'ceruden-chat-history'
 ] as const
 export type PerfNoticeId = (typeof PERF_NOTICE_IDS)[number]
 
@@ -10,19 +10,19 @@ export type PerfNoticeGlobalSettings = {
    *  Ids this build doesn't know are kept, so a newer build's opt-outs survive a downgrade. */
   perfNoticesOff?: string[]
   /** Frozen on first load: true only for profiles that existed before this notice shipped. */
-  orcaChatHistoryNoticeEligible?: boolean
+  cerudenChatHistoryNoticeEligible?: boolean
 }
 
 /** Only existing profiles whose workspace chat-deletion switch is still off see the large-history tip. */
-export function isOrcaChatHistoryNoticeEligible(
+export function isCerudenChatHistoryNoticeEligible(
   settings:
-    | (PerfNoticeGlobalSettings & { deleteOrcaChatsWithWorkspace?: boolean })
+    | (PerfNoticeGlobalSettings & { deleteCerudenChatsWithWorkspace?: boolean })
     | null
     | undefined
 ): boolean {
   return (
-    settings?.orcaChatHistoryNoticeEligible === true &&
-    settings.deleteOrcaChatsWithWorkspace !== true
+    settings?.cerudenChatHistoryNoticeEligible === true &&
+    settings.deleteCerudenChatsWithWorkspace !== true
   )
 }
 

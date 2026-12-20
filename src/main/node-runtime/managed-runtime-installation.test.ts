@@ -46,7 +46,7 @@ let data: string
 let root: string
 
 beforeEach(async () => {
-  data = await mkdtemp(join(tmpdir(), 'orca-runtime-autoupdate-'))
+  data = await mkdtemp(join(tmpdir(), 'ceruden-runtime-autoupdate-'))
   root = join(data, 'agent-runtimes', 'server')
   await seedRestartedBaseline()
 })
@@ -56,7 +56,7 @@ afterEach(async () => {
   await rm(data, { recursive: true, force: true })
 })
 
-// Recording began in an earlier boot, so no older Orca's processes remain.
+// Recording began in an earlier boot, so no older Ceruden's processes remain.
 async function seedRestartedBaseline() {
   await mkdir(join(data, 'agent-runtimes'), { recursive: true })
   await writeFile(
@@ -65,7 +65,7 @@ async function seedRestartedBaseline() {
   )
 }
 
-/** An Orca-published release, as an earlier build's Install left it. */
+/** An Ceruden-published release, as an earlier build's Install left it. */
 async function seedRelease({ pin, bytes }: { pin: ManagedRuntimePin; bytes: Buffer }) {
   const folder = join(root, pin.version)
   await mkdir(folder, { recursive: true })
@@ -175,7 +175,7 @@ it('keeps the release running chats use until Ceruden next starts', async () => 
   const chat = spawn(process.execPath, ['-e', ''])
   await once(chat, 'exit')
   await noteRuntimeReleaseUser([join(root, '1.5.0', 'server')], chat.pid)
-  expect(await readdir(join(root, '1.5.0', '.orca-users'))).toEqual([String(chat.pid)])
+  expect(await readdir(join(root, '1.5.0', '.ceruden-users'))).toEqual([String(chat.pid)])
   installation(serve())
   // Reclaim also scans running processes before it deletes.
   await vi.waitFor(async () => expect(await readdir(root)).toEqual(['1.5.2']), { timeout: 20_000 })
@@ -312,7 +312,7 @@ it('keeps its backoff across host restarts, so a failing update is not fetched o
   const first = installation(fetcher)
   await first.updateIfBehind()
   expect((await settled(first)).operation?.phase).toBe('failed')
-  // orcad idle-exits and a client reconnects: each start is a new installation.
+  // cerudend idle-exits and a client reconnects: each start is a new installation.
   for (let start = 0; start < 3; start += 1) {
     vi.setSystemTime(Date.now() + 10 * 60_000)
     await installation(fetcher).updateIfBehind()
@@ -604,7 +604,7 @@ describe('limits on automatic attempts', () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     await seedRelease(OLD)
     const fetcher = refuse()
-    // An orcad that restarts every hour, each start running its check.
+    // An cerudend that restarts every hour, each start running its check.
     for (let hour = 0; hour < 30 * 24; hour += 1) {
       const host = installation(fetcher)
       await host.updateIfBehind()

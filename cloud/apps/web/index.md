@@ -2,7 +2,7 @@
 
 **Design on your real app. Your den of agents builds it.**
 
-Ceruden (`ceruden.com`, `ceruden://`) is an open-source (MIT) Design Engineering ADE built on Orca, guided by **Cerufox**. Inspect live apps with pixel rulers and Before/After diffs, ideate on zero-folder Blank Canvas artboards, orchestrate multi-model swarms through the Harness HUD, manage 20 transparent Cerufox bot companions in synced folders, and ship from anywhere with E2EE Ceruden Cloud & Mobile.
+Ceruden (`ceruden.com`, `ceruden://`) is an open-source (MIT) Design Engineering ADE built on Ceruden, guided by **Cerufox**. Inspect live apps with pixel rulers and Before/After diffs, ideate on zero-folder Blank Canvas artboards, orchestrate multi-model swarms through the Harness HUD, manage 20 transparent Cerufox bot companions in synced folders, and ship from anywhere with E2EE Ceruden Cloud & Mobile.
 
 - MIT open source · Bring any coding agent · Desktop, Cloud & Mobile · Zero telemetry
 - Website: https://ceruden.com
@@ -82,10 +82,10 @@ pnpm dev
 
 ## Plugins Directory (1,303+ Compatible)
 
-Browse the live [Ceruden Plugins Directory](./plugins.html) covering all **46 Official** and **1,257 Community** plugins from `stablyai/orca-plugins` and `stablyai/orca-community-plugins`—plus Ceruden's 6 built-in Signature Themes (`Daylight`, `Hazel`, `North`, `Wisteria`, `Paper`, `Moss`). Every plugin supports 1-click installation via `ceruden://plugins/<publisher.id>?catalog=<official|community>` or `ceruden plugin install <publisher.id>`.
+Browse the live [Ceruden Plugins Directory](./plugins.html) covering all **46 Official** and **1,257 Community** plugins from `eoinforker/ceruden-plugins` and `eoinforker/ceruden-community-plugins`—plus Ceruden's 6 built-in Signature Themes (`Daylight`, `Hazel`, `North`, `Wisteria`, `Paper`, `Moss`). Every plugin supports 1-click installation via `ceruden://plugins/<publisher.id>?catalog=<official|community>` or `ceruden plugin install <publisher.id>`.
 
 ---
 
 ## Independence & Attribution
 
-Ceruden is an independent, unofficial open-source project built on `stablyai/orca` (MIT). It is not affiliated with or endorsed by the upstream maintainers. No trackers, no cookies, MIT License.
+Ceruden is an independent, unofficial open-source project built on `eoinforker/ceruden` (MIT). It is not affiliated with or endorsed by the upstream maintainers. No trackers, no cookies, MIT License.

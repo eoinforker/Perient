@@ -1,16 +1,16 @@
 import { errorMessage } from '../../../shared/errors/error-message'
 import { RemoteRuntimeClientError } from '../../../shared/remote-runtime/remote-runtime-client-error'
-import { OrcadHostUnsupportedError } from '../../orcad/diagnostics/orcad-host-unavailable'
+import { CerudendHostUnsupportedError } from '../../cerudend/diagnostics/cerudend-host-unavailable'
 import {
   WslDistroNotRunningError,
-  WslOrcadLaunchDeferredError
-} from '../orcad/wsl-orcad-connection-errors'
+  WslCerudendLaunchDeferredError
+} from '../cerudend/wsl-cerudend-connection-errors'
 import {
-  OrcadManagedIdentityError,
-  OrcadManagedPairingRejectedError
-} from '../../managed-server/lifecycle/orcad-managed-tunnel-identity'
-import { OrcadManagedPairingRepairFailedError } from '../../managed-server/lifecycle/orcad-managed-pairing-repair-failure'
-import { orcadLaunchBlockedCause } from '../../managed-server/activation/orcad-launch-blocked'
+  CerudendManagedIdentityError,
+  CerudendManagedPairingRejectedError
+} from '../../managed-server/lifecycle/cerudend-managed-tunnel-identity'
+import { CerudendManagedPairingRepairFailedError } from '../../managed-server/lifecycle/cerudend-managed-pairing-repair-failure'
+import { cerudendLaunchBlockedCause } from '../../managed-server/activation/cerudend-launch-blocked'
 
 /**
  * Liveness keeps reconnecting a running host whose connect failed, so a call that met the failure
@@ -19,16 +19,16 @@ import { orcadLaunchBlockedCause } from '../../managed-server/activation/orcad-l
  */
 export function retryableConnectFailure(distro: string, error: unknown): unknown {
   if (
-    error instanceof WslOrcadLaunchDeferredError ||
-    error instanceof OrcadHostUnsupportedError ||
+    error instanceof WslCerudendLaunchDeferredError ||
+    error instanceof CerudendHostUnsupportedError ||
     error instanceof WslDistroNotRunningError ||
     // A foreign or unpaired server, or a failed re-pair, needs the user (as on the SSH tunnel path);
     // retrying would run a full deploy per pane until the deadline.
-    error instanceof OrcadManagedIdentityError ||
-    error instanceof OrcadManagedPairingRejectedError ||
-    error instanceof OrcadManagedPairingRepairFailedError ||
+    error instanceof CerudendManagedIdentityError ||
+    error instanceof CerudendManagedPairingRejectedError ||
+    error instanceof CerudendManagedPairingRepairFailedError ||
     // A launch check that won't clear by itself (or repeated past the limit) needs the user too.
-    orcadLaunchBlockedCause(error)?.retry === false
+    cerudendLaunchBlockedCause(error)?.retry === false
   ) {
     return error
   }

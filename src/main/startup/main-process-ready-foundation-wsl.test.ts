@@ -3,7 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 // Stops the foundation right after the mapped drive load, so nothing past it runs.
 const STOP = new Error('stop after the mapped drive load')
 const fixture = vi.hoisted(() => ({
-  state: { isServeMode: false, devInstanceIdentity: { appName: 'Orca', appUserModelId: 'orca' } },
+  state: {
+    isServeMode: false,
+    devInstanceIdentity: { appName: 'Ceruden', appUserModelId: 'ceruden' }
+  },
   loadWslMappedDriveStartup: vi.fn()
 }))
 
@@ -27,13 +30,13 @@ vi.mock('../wsl/host-lifecycle/wsl-host-gate', () => ({
   wslHostsGateOpen: () => false,
   wslHostsServing: () => false
 }))
-vi.mock('../orca-profiles/profile-index-store', () => ({
-  ensureActiveOrcaProfile: () => ({ profile: { id: 'profile' }, profileDirectory: '/profile' })
+vi.mock('../ceruden-profiles/profile-index-store', () => ({
+  ensureActiveCerudenProfile: () => ({ profile: { id: 'profile' }, profileDirectory: '/profile' })
 }))
-vi.mock('../orca-profiles/cloud-auth/initialize-team-capabilities', () => ({
+vi.mock('../ceruden-profiles/cloud-auth/initialize-team-capabilities', () => ({
   initializeTeamCapabilities: async () => {}
 }))
-vi.mock('../orca-profiles/profile-storage-paths', () => ({
+vi.mock('../ceruden-profiles/profile-storage-paths', () => ({
   getProfileUserDataPath: () => '/profile-data'
 }))
 vi.mock('../browser/client-hosts/lifecycle/browser-client-host-id', () => ({
@@ -73,7 +76,7 @@ describe('the ready foundation’s WSL mapped drive load', () => {
   })
 
   // The bridge offline rollout is decided there only for a desktop main that isn't serving; a
-  // missing flag reads as a backend or orcad core, which never decides it.
+  // missing flag reads as a backend or cerudend core, which never decides it.
   it.each([false, true])('tells it whether this launch serves (serve: %s)', async (serve) => {
     fixture.state.isServeMode = serve
     await expect(initializeReadyFoundation()).rejects.toBe(STOP)

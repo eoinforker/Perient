@@ -6,7 +6,10 @@ import { Button } from '../ui/button'
 import { Card } from '../ui/card'
 import { NoticeCloseButton } from '../ui/notice-close-button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../orca-profiles/OrcaSignInProgress'
+import {
+  CerudenSignInButton,
+  CerudenSignInWaitNotice
+} from '../ceruden-profiles/CerudenSignInProgress'
 
 function FeatureRow({
   icon: Icon,
@@ -117,11 +120,16 @@ export function UnexpectedSignoutCardBody({
           </Collapsible>
 
           <div className="mt-0.5 flex gap-2">
-            <OrcaSignInButton variant="default" size="sm" className="flex-1" disabled={!canConnect}>
+            <CerudenSignInButton
+              variant="default"
+              size="sm"
+              className="flex-1"
+              disabled={!canConnect}
+            >
               {t('auto.components.UnexpectedSignoutCard.c5b3e8a17d', 'Sign in to Ceruden')}
-            </OrcaSignInButton>
+            </CerudenSignInButton>
           </div>
-          <OrcaSignInWaitNotice />
+          <CerudenSignInWaitNotice />
         </div>
       </Card>
     </div>

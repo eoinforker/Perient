@@ -1,4 +1,4 @@
-// `orca webhooks`: a bot's hooks, their calls, and what their filters match. None prints a key.
+// `ceru webhooks`: a bot's hooks, their calls, and what their filters match. None prints a key.
 import {
   automationWebhookTrigger,
   isWebhookTrigger,
@@ -22,7 +22,7 @@ import { getEventTriggersFlag } from '../automations/automation-event-triggers-c
 import { findBot } from '../bots/bot'
 
 /** What --json shows of a hook: no URL, which alone is half a credential; the owner copies the
- *  whole URL from the automation's card in Orca. */
+ *  whole URL from the automation's card in Ceruden. */
 function hookJson(hook: WebhookSummary): Omit<WebhookSummary, 'url'> {
   const { url: _url, ...shown } = hook
   return shown

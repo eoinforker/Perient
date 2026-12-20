@@ -85,7 +85,7 @@ async function runCodexLoginProcess(
       ? {
           command: dependencies.wslCommand,
           args: buildWslCodexLoginArgs(wslInfo.distro, wslInfo.linuxPath, {
-            orcaOpensSignInLink: dependencies.copyLink || openAuthUrl !== null
+            cerudenOpensSignInLink: dependencies.copyLink || openAuthUrl !== null
           }),
           env: process.env,
           codexCommand: 'codex',

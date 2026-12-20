@@ -14,13 +14,13 @@ import {
   KnownRuntimeEnvironmentSchema,
   type KnownRuntimeEnvironment
 } from '../host-catalog/runtime-environments'
-import { OrcadWslDeploymentLinkSchema } from '../host-catalog/wsl-host-deployment-link'
+import { CerudendWslDeploymentLinkSchema } from '../host-catalog/wsl-host-deployment-link'
 
 // Isolate WSL records so older builds cannot reject the entire pairing store.
-const WSL_HOST_DEPLOYMENTS_FILE = 'orca-wsl-host-deployments.json'
+const WSL_HOST_DEPLOYMENTS_FILE = 'ceruden-wsl-host-deployments.json'
 export const MAX_WSL_HOST_DEPLOYMENTS_FILE_BYTES = 256 * 1024
 
-/** A managed orcad in a WSL distro. The environment's name is its label; runtime state lives elsewhere. */
+/** A managed cerudend in a WSL distro. The environment's name is its label; runtime state lives elsewhere. */
 /** A Remove that could not prove the host's server stopped (E11); the host stays until one does. */
 export const WslHostPendingStopSchema = lazyZodSchema(() =>
   z.object({
@@ -50,17 +50,17 @@ export function pinnableWslLinuxUser(name: string | null | undefined): string | 
 }
 
 export const WslHostDeploymentRecordSchema = lazyZodSchema(() =>
-  OrcadWslDeploymentLinkSchema.extend({
+  CerudendWslDeploymentLinkSchema.extend({
     environmentId: z.string().min(1),
     createdAt: z.number().finite(),
     /**
-     * The paired orcad's host key, so a stale record cannot claim a server re-paired under the same
+     * The paired cerudend's host key, so a stale record cannot claim a server re-paired under the same
      * id and bridge port. Optional: records written before it are bound by port only until refreshed.
      */
     pairingPublicKeyB64: z.string().min(1).optional(),
     /** The key a refresh replaced, accepted until the pairing write that follows it lands. */
     previousPairingPublicKeyB64: z.string().min(1).optional(),
-    /** orcad's pinned Linux account (`wsl -u`); older records are pinned on their next verified connect. */
+    /** cerudend's pinned Linux account (`wsl -u`); older records are pinned on their next verified connect. */
     linuxUser: WslLinuxUserNameSchema.optional(),
     pendingStop: WslHostPendingStopSchema.optional(),
     /**
@@ -217,7 +217,7 @@ export function writeWslHostDeployment(
 
 export function hasNonWslOwner(environment: KnownRuntimeEnvironment): boolean {
   return Boolean(
-    environment.orcadDeployment ||
+    environment.cerudendDeployment ||
     environment.sshAccess ||
     environment.pendingSshAccessOperation ||
     environment.connectionDependency
@@ -272,7 +272,7 @@ export function overlayWslHostDeployments(
       }
       const overlaid = hasNonWslOwner(environment)
         ? null
-        : KnownRuntimeEnvironmentSchema.safeParse({ ...environment, orcadDeployment: link })
+        : KnownRuntimeEnvironmentSchema.safeParse({ ...environment, cerudendDeployment: link })
       if (!overlaid?.success) {
         warnUnreadableEnvironmentState(
           `Ignoring the WSL deployment for server ${environment.id}; it conflicts with the server's pairing or SSH link.`

@@ -1,4 +1,4 @@
-/** Pairing offers requested by this host's owner: the desktop's Settings and `orca pair` mint the same offers. */
+/** Pairing offers requested by this host's owner: the desktop's Settings and `ceru pair` mint the same offers. */
 import type { MobilePairingConnectionMode } from '../../../../../shared/remote-runtime/pairing/mobile-pairing-connection-mode'
 import type { MobileRelayMintFailure } from '../../../../../shared/remote-runtime/relay/mobile-relay-mint-failure'
 import type { PairingAdminRpcContext } from '../../core'
@@ -86,7 +86,7 @@ export async function requestMobilePairingOffer(
     connectionMode?: MobilePairingConnectionMode
     localPath?: boolean
     rotate?: boolean
-    // Unset leaves the offer without an expiry, as headless serve/orcad mint today.
+    // Unset leaves the offer without an expiry, as headless serve/cerudend mint today.
     offerTtlMs?: number
     createdByDeviceId?: string
   },
@@ -172,13 +172,13 @@ function ownerRelayGuidance(
     return null
   }
   if (failure.code === 'relay_signed_out') {
-    return 'Ceruden Relay needs this host signed in to Ceruden. Run `orca auth login` here, then retry.'
+    return 'Ceruden Relay needs this host signed in to Ceruden. Run `ceru auth login` here, then retry.'
   }
   if (failure.code === 'relay_not_entitled') {
     return 'Ceruden Relay isn’t included with the Ceruden account this host is signed in to.'
   }
   if (failure.stage === 'provider_missing') {
-    return 'Ceruden Relay isn’t running on this host yet. Retry in a moment; `orca auth status` shows whether this host is signed in.'
+    return 'Ceruden Relay isn’t running on this host yet. Retry in a moment; `ceru auth status` shows whether this host is signed in.'
   }
   return loopbackPinned ? 'Ceruden Relay could not create a pairing invite. Retry.' : null
 }

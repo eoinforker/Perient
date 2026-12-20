@@ -122,7 +122,7 @@ export function ConnectorPageBrowserPicker({
             request.revealing = true
             beforeWorkspaceReveal?.()
           },
-          onOpenedInOrca: (page) => {
+          onOpenedInCeruden: (page) => {
             localPage = page
           }
         })
@@ -182,9 +182,9 @@ export function ConnectorPageBrowserPicker({
       Icon: Globe
     },
     local: {
-      label: t('bots.connectorBrowser.localOrcaBrowser', 'Ceruden browser on this computer'),
+      label: t('bots.connectorBrowser.localCerudenBrowser', 'Ceruden browser on this computer'),
       description: t(
-        'bots.connectorBrowser.localOrcaSignIn',
+        'bots.connectorBrowser.localCerudenSignIn',
         '{{service}} sign-in in Ceruden on this computer.',
         {
           service
@@ -193,9 +193,11 @@ export function ConnectorPageBrowserPicker({
       Icon: Monitor
     },
     paired: {
-      label: t('bots.connectorBrowser.pairedOrcaBrowser', 'Ceruden browser on {{host}}', { host }),
+      label: t('bots.connectorBrowser.pairedCerudenBrowser', 'Ceruden browser on {{host}}', {
+        host
+      }),
       description: t(
-        'bots.connectorBrowser.pairedOrcaSignIn',
+        'bots.connectorBrowser.pairedCerudenSignIn',
         '{{service}} sign-in in Ceruden for {{host}}.',
         {
           service,

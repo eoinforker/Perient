@@ -174,7 +174,7 @@
       "statusDetails": {
         "runningListUnavailable": "Windows, dağıtımın çalışıp çalışmadığını bildirmedi.",
         "guestUnanswered": "Dağıtım çalışıyor ancak Ceruden'nın kontrolüne yanıt vermedi.",
-        "orcadUnanswered": "Dağıtım içindeki Ceruden sunucusu yanıt vermedi.",
+        "cerudendUnanswered": "Dağıtım içindeki Ceruden sunucusu yanıt vermedi.",
         "restartGaveUp_one": "{{count}} denemeden sonra {{distro}} içindeki Ceruden sunucusu yeniden başlatılamadı",
         "restartGaveUp_other": "{{count}} denemeden sonra {{distro}} içindeki Ceruden sunucusu yeniden başlatılamadı",
         "serviceUnconfirmed": "WSL hizmeti dağıtımın çalışıp çalışmadığını doğrulamadı.",
@@ -1203,11 +1203,11 @@
         "restartingAdministrator": "Yeniden başlatılıyor…",
         "administratorSearchDescription": "Ceruden'nın Windows izinlerini görüntüleyin veya yönetici onayıyla yeniden başlatın.",
         "10aafff216": "Oturumları Yönet'i aç",
-        "confirmOrcaAdministratorRestart": "Ceruden yönetici olarak yeniden başlatılsın mı?",
+        "confirmCerudenAdministratorRestart": "Ceruden yönetici olarak yeniden başlatılsın mı?",
         "administratorRestartSummary": "Yerel terminaller ve ajanlar kapanır. Windows onayınızı ister.",
-        "orcaCouldNotRestart": "Ceruden yeniden başlatılamadı.",
+        "cerudenCouldNotRestart": "Ceruden yeniden başlatılamadı.",
         "manualAdministratorSteps": "Elle yapılacak adımlar",
-        "restartOrca": "Yeniden başlat"
+        "restartCeruden": "Yeniden başlat"
       },
       "limit": {
         "label": "Aynı anda çalışabilecek terminal sayısı",
@@ -1431,11 +1431,11 @@
       "userAgent": {
         "title": "Tarayıcı kimliği",
         "descriptionPageKinds": "SSH sayfaları ve Bu cihaz olarak ayarlanmış uzak sayfalar dahil, burada görüntülenen sayfaların kullanıcı aracısını ayarlayın. Uygulamak için yeniden başlatın.",
-        "serverPagesNote": "Sunucu (akış) sayfaları o sunucunun kimliğini kullanır; orada orca browser identity set ile değiştirin.",
+        "serverPagesNote": "Sunucu (akış) sayfaları o sunucunun kimliğini kullanır; orada ceru browser identity set ile değiştirin.",
         "remoteUnsupported": "Uzak sunucudaki tarayıcı kimliğini Ceruden CLI ile yönetin.",
         "loading": "Yükleniyor…",
         "resetRequired": "Değiştirilmeden önce kimlik verileri açıkça sıfırlanmalıdır.",
-        "resetRequiredCommand": "Komut satırından sıfırlayın: orca browser identity set --mode <mode> --reset",
+        "resetRequiredCommand": "Komut satırından sıfırlayın: ceru browser identity set --mode <mode> --reset",
         "optionClean": "Temizlenmiş",
         "optionCleanTooltip": "İçe aktarılan Chrome oturumlarıyla eşleşmesi için Ceruden ve Electron token'larını kaldırır.",
         "optionNative": "Yerel",
@@ -1964,7 +1964,7 @@
     "groupHooks": {
       "example": "Örnek: Her repoda bir worktree oluştur (yalnızca bu bilgisayarda)",
       "useExample": "Bu örneği kullan",
-      "description": "Çalışma alanı oluştururken paylaşılan klasörde çalıştırın. Yerel betikler burada kalır. Ekibiniz `orca.yaml` dosyasını paylaşır.",
+      "description": "Çalışma alanı oluştururken paylaşılan klasörde çalıştırın. Yerel betikler burada kalır. Ekibiniz `ceruden.yaml` dosyasını paylaşır.",
       "invalidSetup": "Dosya mevcut, ancak Ceruden geçerli bir kurulum betiği bulamadı.",
       "supportedKeys": "Yalnızca desteklenen anahtarları tanımlayın: `scripts` ve `setup`.",
       "supportedArchiveKeys": "Yalnızca desteklenen anahtarları tanımlayın: `scripts`, `setup` ve `archive`.",
@@ -1973,7 +1973,7 @@
     "uninstall": {
       "groupTitle": "Kaldır",
       "title": "Ceruden’yı kaldır",
-      "searchDescription": "Ajan kancalarını, orca komutunu, orca serve sunucusunu ve SSH cihazlarındaki kancaları kaldırır.",
+      "searchDescription": "Ajan kancalarını, ceruden komutunu, ceru serve sunucusunu ve SSH cihazlarındaki kancaları kaldırır.",
       "keywords": {
         "uninstall": "kaldırma",
         "remove": "kaldır",
@@ -2004,7 +2004,7 @@
       "rows": {
         "hooksIn": "{{targets}} üzerindeki kancalar",
         "cliCommand": "PATH üzerindeki <cmd>{{name}}</cmd> CLI",
-        "service": "<cmd>orca serve</cmd> sunucusu",
+        "service": "<cmd>ceruden serve</cmd> sunucusu",
         "hookScripts": "Kanca betikleri",
         "terminalDaemon": "Terminal arka plan işlemi"
       },
@@ -2028,7 +2028,7 @@
       "summary": {
         "hooksIn": "{{targets}} üzerindeki kancalar",
         "cliCommand": "<cmd>{{name}}</cmd> CLI",
-        "service": "<cmd>orca serve</cmd> sunucusu",
+        "service": "<cmd>ceruden serve</cmd> sunucusu",
         "terminalDaemon": "terminal arka plan işlemi",
         "hookScripts": "kanca betikleri",
         "nothing": "Uygulama dışında kaldırılacak bir şey yok.",
@@ -2064,7 +2064,7 @@
     },
     "notifications": {
       "perfNotices": {
-        "orcaChatHistory": {
+        "cerudenChatHistory": {
           "description": "Geçmiş çok yer kapladığında sohbetleri çalışma alanlarıyla birlikte silmeyi önerin.",
           "label": "Çok yer kaplayan sohbet geçmişi"
         },
@@ -2144,7 +2144,7 @@
           "tab_characters": "sekme karakterleri",
           "command_line": "komut satırı",
           "about": "hakkında",
-          "orcaUpdates": "Ceruden Güncellemeleri",
+          "cerudenUpdates": "Ceruden Güncellemeleri",
           "aboutTitle": "Hakkında",
           "update": "güncelleme",
           "version": "sürüm",
@@ -2165,7 +2165,7 @@
           "long_lines": "uzun satırlar",
           "auto_save": "otomatik kaydetme",
           "nest": "iç içe yerleştir",
-          "nonOrca": "Ceruden dışı",
+          "nonCeruden": "Ceruden dışı",
           "force_push": "force push"
         }
       },
@@ -3075,18 +3075,18 @@
         "rateLimitedTitle": "Çok fazla istek",
         "expiredTitle": "Oturumun süresi doldu",
         "previewTitle": "Hesabınız kontrol edilemedi",
-        "previewDetail": "Yeniden deneyin veya <mail>help@stably.ai</mail> adresine e-posta gönderin.",
+        "previewDetail": "Yeniden deneyin veya <mail>help@ceruden.com</mail> adresine e-posta gönderin.",
         "rateLimitedDetail": "Bir dakika bekleyip yeniden deneyin.",
         "expiredDetail": "Hesabınızı kontrol etmek için yeniden oturum açın.",
         "startRateLimitedDetail": "Hiçbir şey değiştirilmedi. Bir dakika bekleyip yeniden deneyin.",
         "alreadyFrozenTitle": "Hesap zaten kilitli",
-        "alreadyFrozenDetail": "Yardım için <mail>help@stably.ai</mail> adresine e-posta gönderin.",
+        "alreadyFrozenDetail": "Yardım için <mail>help@ceruden.com</mail> adresine e-posta gönderin.",
         "afterFreezeTitle": "Silme işlemi başladı ancak bir sorun oluştu",
-        "afterFreezeDetail": "Bize bildirim gönderildi. Yardıma ihtiyacınız varsa <mail>help@stably.ai</mail> adresinden iletişime geçin.",
-        "afterFreezeToast": "Bize bildirim gönderildi. Yardıma ihtiyacınız varsa help@stably.ai adresinden iletişime geçin.",
-        "unknownOutcomeDetail": "Yeniden denemeden önce tekrar kontrol edin. Sorularınız için: <mail>help@stably.ai</mail>.",
+        "afterFreezeDetail": "Bize bildirim gönderildi. Yardıma ihtiyacınız varsa <mail>help@ceruden.com</mail> adresinden iletişime geçin.",
+        "afterFreezeToast": "Bize bildirim gönderildi. Yardıma ihtiyacınız varsa help@ceruden.com adresinden iletişime geçin.",
+        "unknownOutcomeDetail": "Yeniden denemeden önce tekrar kontrol edin. Sorularınız için: <mail>help@ceruden.com</mail>.",
         "startTitle": "Silme işlemi başlatılamadı",
-        "startDetail": "Hiçbir şey değiştirilmedi. Yeniden deneyin veya <mail>help@stably.ai</mail> adresine e-posta gönderin.",
+        "startDetail": "Hiçbir şey değiştirilmedi. Yeniden deneyin veya <mail>help@ceruden.com</mail> adresine e-posta gönderin.",
         "unknownOutcomeTitle": "Silme işlemi doğrulanamadı"
       },
       "toast": {
@@ -3110,7 +3110,7 @@
       "readyAnnouncement": "Hesap kontrolü tamamlandı. Onaylamak için e-posta adresinizi yazın.",
       "blocker": {
         "manualSupportDetail": "Hesabınızı silmenize e-postayla yardımcı olacağız.",
-        "emailSupport": "help@stably.ai adresine e-posta gönder",
+        "emailSupport": "help@ceruden.com adresine e-posta gönder",
         "ownerTitle": "{{name}} ekibinin sahibisiniz",
         "ownerTitleGeneric": "Bir ekibin sahibisiniz",
         "memberTitle": "{{name}} ekibindesiniz",
@@ -3257,7 +3257,7 @@
         "notSet": "Ayarlanmamış",
         "savedOnThisDevice": "Bu cihaza kaydedildi",
         "hostEnvPrefix": "Ana makine ortamı",
-        "yamlSourceBadge": "orca.yaml",
+        "yamlSourceBadge": "ceruden.yaml",
         "statusReady": "Hazır",
         "statusFailed": "Başarısız",
         "setValue": "Değeri ayarla",
@@ -3268,7 +3268,7 @@
         "removePartialHosts": "{{name}} kaldırıldı ancak şu ana makinelerdeki kayıtlı değerler temizlenemedi: {{hosts}}",
         "saveFailed": "{{name}} gizli bilgisi kaydedilemedi. Yeniden deneyin.",
         "providerDisconnected": "Bağlantı kesildi",
-        "declaredInYaml": "orca.yaml içinde tanımlı",
+        "declaredInYaml": "ceruden.yaml içinde tanımlı",
         "secretsTitle": "Gizli bilgiler",
         "descriptionShort": "Bir terminal veya ajan başlatıldığında her ana makinede çözümlenir.",
         "readySummary": "{{total}} öğeden {{ready}} tanesi hazır",
@@ -3300,7 +3300,7 @@
         "membersDesc": "Bu projeye dahil edilen Git repository'leri ve Git dışı klasörler",
         "secretsDesc": "Tanımlı gizli bilgi adları ve ana makineye özel kasa bağlamaları",
         "mcpDesc": "Genel MCP sunucularını devralır; bu proje için geçersiz kılmaları açıp kapatın",
-        "hooksDesc": "Kurulum ve arşivleme betikleri, orca.yaml ve çalışma alanı temizleme",
+        "hooksDesc": "Kurulum ve arşivleme betikleri, ceruden.yaml ve çalışma alanı temizleme",
         "workspaceHostsGroup": "Çalışma alanı ve ana makineler",
         "workspaceHostsGroupDesc": "Ana makineye özel checkout'lar, worktree varsayılanları ve yerel tercihler.",
         "worktreesDesc": "Paylaşılan yollar, sparse checkout ön ayarları ve biçimlendirici",
@@ -3414,7 +3414,7 @@
   "menu": {
     "checkForUpdates": "Güncellemeleri Kontrol Et...",
     "settings": "Ayarlar",
-    "exploreOrca": "Ceruden'yı Keşfet",
+    "exploreCeruden": "Ceruden'yı Keşfet",
     "gettingStarted": "Ceruden ile Başlarken",
     "reportCrash": "Çökme Bildir...",
     "file": "Dosya",
@@ -3463,7 +3463,7 @@
     "windowTitleFormat": "{{title}} — Ceruden"
   },
   "tray": {
-    "openOrca": "Ceruden'yı Aç",
+    "openCeruden": "Ceruden'yı Aç",
     "quit": "Çıkış",
     "minimizeNotice": {
       "body": "Ceruden sistem tepsisinde çalışmaya devam ediyor"
@@ -3587,7 +3587,7 @@
         "b411ec0069": "Bağlan",
         "2cf9e5a294": "Kayıtlı sunucuyu temizle",
         "4a4c017be1": "Uç nokta:",
-        "27393856e4": "orca://pair?code=...",
+        "27393856e4": "ceruden://pair?code=...",
         "7a566540de": "Eşleştirme URL'si veya kodu",
         "cb4d287238": "Sunucu adı",
         "3affe7de3a": "Bu tarayıcının ulaşabildiği bir Ceruden sunucusundan eşleştirme URL'si yapıştırın.",
@@ -3633,7 +3633,7 @@
         "sessionNoEd25519": "Bu tarayıcı güvenli oturum açma anahtarları (Ed25519) oluşturamadığından bu eşleştirme yalnızca bu sekme açıkken geçerlidir. Eşleştirmenin hatırlanması için güncel bir tarayıcı kullanın."
       },
       "runtimeAuth": {
-        "insecureOrigin": "Ceruden bu sayfadan eşleştirmeyi reddetti: sayfa başka bir makinede şifrelenmemiş http kullanıyor, dolayısıyla ağ yolu üzerindeki herhangi biri sayfayı değiştirebilir ve eşleştirme kodunu ele geçirebilir. Web istemcisini https üzerinden, bu bilgisayarda localhost üzerinden veya bir SSH tüneli aracılığıyla açın. Yine de izin vermek için sunucu yöneticisi Ceruden'yı ORCA_ALLOW_INSECURE_WEB_PAIRING=1 ile yeniden başlatabilir.",
+        "insecureOrigin": "Ceruden bu sayfadan eşleştirmeyi reddetti: sayfa başka bir makinede şifrelenmemiş http kullanıyor, dolayısıyla ağ yolu üzerindeki herhangi biri sayfayı değiştirebilir ve eşleştirme kodunu ele geçirebilir. Web istemcisini https üzerinden, bu bilgisayarda localhost üzerinden veya bir SSH tüneli aracılığıyla açın. Yine de izin vermek için sunucu yöneticisi Ceruden'yı CERUDEN_ALLOW_INSECURE_WEB_PAIRING=1 ile yeniden başlatabilir.",
         "deviceDowngraded": "Bu Ceruden sunucusu artık bu tarayıcının oturum açma anahtarını desteklemiyor (sunucunun sürümü düşürülmüş olabilir). Sunucuyu güncelleyin veya bu tarayıcıyı tekrar eşleştirin.",
         "unauthorized": "Yetkisiz erişim. Bu web istemcisini tekrar eşleştirin.",
         "unauthorizedLinkUsedOrExpired": "Yetkisiz erişim. Bu eşleştirme bağlantısının süresi dolmuş veya bağlantı zaten kullanılmış olabilir. Ceruden'da yeni bir eşleştirme bağlantısı oluşturup açın."
@@ -3824,7 +3824,7 @@
         "jira": {
           "856083302c": "Jira bağlantısının yerini daha yeni bir istek aldı."
         },
-        "orca": {
+        "ceruden": {
           "profiles": {
             "612f7f6861": "Profil oluşturulamadı",
             "319d7cf39b": "Bulut profili oluşturuldu",
@@ -3965,7 +3965,7 @@
         "lan": "Özel LAN adresi",
         "public": "Genel adres",
         "custom": "Özel ana bilgisayar adı",
-        "extraTextOrQuotes": "orca://pair?... bağlantısının etrafındaki tırnak işaretlerini veya fazla metni kaldırın.",
+        "extraTextOrQuotes": "ceruden://pair?... bağlantısının etrafındaki tırnak işaretlerini veya fazla metni kaldırın.",
         "whitespaceInCode": "Bu eşleştirme kodu boşluklar veya satır sonları içeriyor. Tek bir kesintisiz satır olarak kopyalayın.",
         "incompleteCode": "Bu eşleştirme kodu eksik veya kesilmiş görünüyor. Tam bağlantıyı kopyalayıp yeniden deneyin.",
         "expiredLink": "Bu erişim bağlantısının süresi doldu. Diğer ana makinede yeni bir bağlantı oluşturun.",
@@ -4454,7 +4454,7 @@
         }
       },
       "claudeAgentRowView": {
-        "subagentNavigationSetup": "Ayarlar → Ajanlar bölümünde Claude CLI alt ajan kısayollarını açın, ardından Ceruden'da Claude 2.1.300+ başlatın. keybindings.json dosyasında Ctrl+Alt+G, H veya V tuşlarının hâlâ command:orca-agent-view komutuna atandığını kontrol edin.",
+        "subagentNavigationSetup": "Ayarlar → Ajanlar bölümünde Claude CLI alt ajan kısayollarını açın, ardından Ceruden'da Claude 2.1.300+ başlatın. keybindings.json dosyasında Ctrl+Alt+G, H veya V tuşlarının hâlâ command:ceruden-agent-view komutuna atandığını kontrol edin.",
         "permissionPrompt": "Ajanlar arasında geçiş yapmadan önce Claude'un izin istemini yanıtlayın.",
         "openParentConversation": "Üst konuşmayı aç",
         "parentViewFailed": "Claude, üst konuşmayı açamadı. Claude bölmesinde yeniden deneyin.",
@@ -4477,8 +4477,8 @@
           "differentLauncher": "{{path}} farklı bir başlatıcıyı gösteriyor.",
           "launcherMissing": "Bu Ceruden derlemesinde paketlenmiş CLI başlatıcısı eksik.",
           "noWslDistro": "Kullanılabilir WSL dağıtımı yok.",
-          "notOrcaLauncherScript": "{{path}} mevcut ancak bir Ceruden başlatıcı betiği değil.",
-          "notOrcaSymlink": "{{path}} mevcut ancak bir Ceruden sembolik bağlantısı değil.",
+          "notCerudenLauncherScript": "{{path}} mevcut ancak bir Ceruden başlatıcı betiği değil.",
+          "notCerudenSymlink": "{{path}} mevcut ancak bir Ceruden sembolik bağlantısı değil.",
           "olderLauncher": "{{path}} eski bir Ceruden başlatıcısı içeriyor.",
           "platformUnsupported": "CLI kaydı bu platformda uygulanmamış.",
           "readlinkPermissionDenied": "Ceruden’nın {{path}} öğesini denetleme izni yok. Yolun ve üst dizininin izinlerini kontrol edip yeniden deneyin.",
@@ -5219,7 +5219,7 @@
       },
       "Landing": {
         "f9eaa9e12d": "Proje ekle",
-        "6ca6ff404e": "ORCA",
+        "6ca6ff404e": "CERUDEN",
         "520304a067": "Ceruden logosu",
         "c1cf168479": "Gizle",
         "00cee697c1": "GitHub hesabınızı bağlamak için bir terminalde \"gh auth login\" komutunu çalıştırın.",
@@ -5358,12 +5358,12 @@
         "dccd26d4e4": "Proje seçin",
         "d6b0a96f32": "Proje ekle",
         "969a8bff66": "Proje",
-        "23bb365554": "orca.yaml",
+        "23bb365554": "ceruden.yaml",
         "a239038146": "SSH bağlantı hatası",
         "9a70e4859e": "Bu çalışma alanını oluşturmadan önce kurulum çalıştırılıp çalıştırılmayacağını seçin.",
         "803b7fe72f": "Kurulum yapılandırması kontrol ediliyor...",
         "92e34f0311": "yerel ayarlar",
-        "326a578923": "orca.yaml + yerel",
+        "326a578923": "ceruden.yaml + yerel",
         "ac3748dcda": "Şuradan Oluştur",
         "f660aa1454": "Bağlanıyor",
         "runOn": "Şurada çalıştır",
@@ -5396,8 +5396,8 @@
         "addHost": "Sunucu ekle",
         "addSshHost": "SSH sunucusu ekle",
         "addSshHostHint": "SSH ile bağlan",
-        "addRemoteOrcaServer": "Uzak Ceruden Sunucusu Ekle",
-        "addRemoteOrcaServerHint": "Başka bilgisayardaki Ceruden",
+        "addRemoteCerudenServer": "Uzak Ceruden Sunucusu Ekle",
+        "addRemoteCerudenServerHint": "Başka bilgisayardaki Ceruden",
         "hostConnectionFailed": "Bağlantı başarısız oldu",
         "connect": "Bağlan",
         "reconnect": "Yeniden bağlan",
@@ -6810,7 +6810,7 @@
             "switchTerminal": "Terminali değiştir",
             "openTaskTerminal": "Görev terminalini aç",
             "systemBrowser": "Sistem Tarayıcısı",
-            "orcaBrowser": "Ceruden Tarayıcı",
+            "cerudenBrowser": "Ceruden Tarayıcı",
             "terminalLinkSettings": "Terminal bağlantı ayarları",
             "copyLink": "Bağlantıyı kopyala",
             "copied": "Kopyalandı",
@@ -7042,16 +7042,16 @@
             "handleMacActions": "İşlemler için tıkla veya terminale geçmek için ⌘+tıkla",
             "handleOther": "Terminale geçmek için Ctrl+tıkla",
             "handleOtherActions": "İşlemler için tıkla veya terminale geçmek için Ctrl+tıkla",
-            "orcaFileMac": "Ceruden’da açmak için ⌘+tıkla",
-            "orcaFileMacActions": "İşlemler için tıkla veya Ceruden’da açmak için ⌘+tıkla",
-            "orcaFileOther": "Ceruden’da açmak için Ctrl+tıkla",
-            "orcaFileOtherActions": "İşlemler için tıkla veya Ceruden’da açmak için Ctrl+tıkla",
-            "urlInvertOrcaMac": "Açmak için ⌘+tıkla veya Ceruden’da açmak için ⇧⌘+tıkla",
-            "urlInvertOrcaMacActions": "İşlemler için tıkla, açmak için ⌘+tıkla veya Ceruden’da açmak için ⇧⌘+tıkla",
-            "urlInvertOrcaOther": "Açmak için Ctrl+tıkla veya Ceruden’da açmak için Shift+Ctrl+tıkla",
-            "urlInvertOrcaOtherActions": "İşlemler için tıkla, açmak için Ctrl+tıkla veya Ceruden’da açmak için Shift+Ctrl+tıkla",
-            "urlOrcaOnlyMac": "Ceruden’da açmak için ⇧⌘+tıkla",
-            "urlOrcaOnlyOther": "Ceruden’da açmak için Shift+Ctrl+tıkla",
+            "cerudenFileMac": "Ceruden’da açmak için ⌘+tıkla",
+            "cerudenFileMacActions": "İşlemler için tıkla veya Ceruden’da açmak için ⌘+tıkla",
+            "cerudenFileOther": "Ceruden’da açmak için Ctrl+tıkla",
+            "cerudenFileOtherActions": "İşlemler için tıkla veya Ceruden’da açmak için Ctrl+tıkla",
+            "urlInvertCerudenMac": "Açmak için ⌘+tıkla veya Ceruden’da açmak için ⇧⌘+tıkla",
+            "urlInvertCerudenMacActions": "İşlemler için tıkla, açmak için ⌘+tıkla veya Ceruden’da açmak için ⇧⌘+tıkla",
+            "urlInvertCerudenOther": "Açmak için Ctrl+tıkla veya Ceruden’da açmak için Shift+Ctrl+tıkla",
+            "urlInvertCerudenOtherActions": "İşlemler için tıkla, açmak için Ctrl+tıkla veya Ceruden’da açmak için Shift+Ctrl+tıkla",
+            "urlCerudenOnlyMac": "Ceruden’da açmak için ⇧⌘+tıkla",
+            "urlCerudenOnlyOther": "Ceruden’da açmak için Shift+Ctrl+tıkla",
             "urlSystemMac": "Açmak için ⌘+tıkla veya sistem tarayıcısı için ⇧⌘+tıkla",
             "urlSystemMacActions": "İşlemler için tıkla, açmak için ⌘+tıkla veya sistem tarayıcısı için ⇧⌘+tıkla",
             "urlSystemOnlyMac": "Sistem tarayıcısı için ⇧⌘+tıkla",
@@ -8204,7 +8204,7 @@
         "share": {
           "card": {
             "utils": {
-              "19f4b4dc75": "github.com/stablyai/orca",
+              "19f4b4dc75": "github.com/eoinforker/ceruden",
               "d864fc5f98": "çıktı",
               "5d66fdd7c2": "girdi",
               "7080aeaebb": "Akıl yürütme",
@@ -8403,7 +8403,7 @@
           "updateAction_one": "{{count}} beceriyi güncelle"
         },
         "SkillUpdateRow": {
-          "replaceWithOrca": "Ceruden'nın kopyasıyla değiştir (yedek saklanır)"
+          "replaceWithCeruden": "Ceruden'nın kopyasıyla değiştir (yedek saklanır)"
         },
         "SkillFreshnessStatusPill": {
           "updateAvailable": "Güncelleme mevcut",
@@ -8467,7 +8467,7 @@
           "66270286ac": "· Güvenle yeniden deneyebilirsiniz.",
           "157de228b4": "Beceriyi incele",
           "69236de8d6": "Kontrol ediliyor…",
-          "66cff7a804": "https://app.orca.dev/skills/share/…",
+          "66cff7a804": "https://app.ceruden.com/skills/share/…",
           "93eb0fe8c7": "Ceruden beceri bağlantısı",
           "releaseNotes": "Sürüm notları:",
           "targetHeader": "Yükleme Hedefi",
@@ -8783,7 +8783,7 @@
           "installAvailable": "Yüklenebilir",
           "otherBuild": "Ceruden'nın başka bir sürümü tarafından yüklendi",
           "otherBuildKept": "Korundu: Ceruden'nın başka bir sürümü tarafından yazıldı",
-          "differsFromOrca": "Bu kopya Ceruden'nın kopyasından farklı",
+          "differsFromCeruden": "Bu kopya Ceruden'nın kopyasından farklı",
           "replaceMovesFolder": "Değiştirme işlemi, ek dosyalar dahil tüm klasörü {{folder}} konumuna taşır.",
           "replaceMovesFolderOnHost": "Değiştirme işlemi, ek dosyalar dahil tüm klasörü {{host}} üzerindeki {{folder}} konumuna taşır.",
           "replaceMovesLink": "Değiştirme işlemi bu bağlantıyı {{folder}} konumuna taşır.",
@@ -9023,7 +9023,7 @@
           "alsoDeletesChildren_other": "{{count}} alt çalışma alanını da siler.",
           "keepsChildren_one": "{{count}} alt çalışma alanını korur.",
           "keepsChildren_other": "{{count}} alt çalışma alanını korur.",
-          "removeSingleFolderFromOrca": "Ceruden'dan kaldırır. Diskteki klasör korunur.",
+          "removeSingleFolderFromCeruden": "Ceruden'dan kaldırır. Diskteki klasör korunur.",
           "deleteSingleWorktreeAndBranch": "Bu çalışma alanını diskten siler. Birleştirilmiş dallar da silinir."
         },
         "DeleteWorktreeDirtyChangeHint": {
@@ -9067,7 +9067,7 @@
           "8851b77327": "Bu yol yerel olarak kontrol edildi.",
           "sshConnectionUnavailable": "\"{{connection}}\" SSH bağlantısı bulunamadı veya bağlı değil"
         },
-        "OrcaYamlTrustDialog": {
+        "CerudenYamlTrustDialog": {
           "f3e2b868fb": "Hook'ları çalıştır",
           "43b7bec4cd": "Çalıştırma",
           "setupChangedTitle": "{{repo}} için kurulum betiği değişti — yeni sürüm çalıştırılsın mı?",
@@ -9078,19 +9078,19 @@
           "archiveRunTitle": "{{repo}} kaynaklı arşiv betiği çalıştırılsın mı?",
           "issueCommandRunTitle": "{{repo}} kaynaklı sorun komutu çalıştırılsın mı?",
           "vmRecipeRunTitle": "{{repo}} kaynaklı VM tarifi çalıştırılsın mı?",
-          "setupChangedBody": "<code>orca.yaml</code> son onayınızdan bu yana değişti. Bu çalışma alanı oluşturulurken çalıştırılmadan önce yeniden inceleyin.",
-          "archiveChangedBody": "<code>orca.yaml</code> son onayınızdan bu yana değişti. Bu çalışma alanı kaldırılırken çalıştırılmadan önce yeniden inceleyin.",
-          "issueCommandChangedBody": "<code>orca.yaml</code> son onayınızdan bu yana değişti. Bu çalışma alanı bağlantılı bir sorunla başlatılırken çalıştırılmadan önce yeniden inceleyin.",
-          "vmRecipeChangedBody": "<code>orca.yaml</code> son onayınızdan bu yana değişti. VM sağlanmasından önce çalıştırılacağı için çalıştırılmadan önce yeniden inceleyin.",
-          "setupRunBody": "Bu repository'nin <code>orca.yaml</code> dosyası, bu çalışma alanı oluşturulurken makinenizde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
-          "setupRunOnHostBody": "Bu repository'nin <code>orca.yaml</code> dosyası, bu çalışma alanı oluşturulurken <host/> üzerinde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
-          "archiveRunBody": "Bu repository'nin <code>orca.yaml</code> dosyası, bu çalışma alanı kaldırılırken makinenizde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
-          "archiveRunOnHostBody": "Bu repository'nin <code>orca.yaml</code> dosyası, bu çalışma alanı kaldırılırken <host/> üzerinde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
-          "archiveSharedFolderRunBody": "Bu projedeki tüm çalışma alanları <folder/> klasörünü paylaşır. Bu projenin <code>orca.yaml</code> arşiv betiği, bu çalışma alanı kaldırılırken orada çalışır. Yalnızca <repo/> projesine güveniyorsanız çalıştırın.",
-          "archiveSharedFolderChangedBody": "<code>orca.yaml</code> son onayınızdan bu yana değişti. Bu projedeki tüm çalışma alanları <folder/> klasörünü paylaşır ve arşiv betiği bu çalışma alanı kaldırılırken orada çalışır.",
-          "issueCommandRunBody": "Bu repository'nin <code>orca.yaml</code> dosyası, bu çalışma alanı bağlantılı bir sorunla başlatılırken makinenizde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
-          "issueCommandRunOnHostBody": "Bu repository'nin <code>orca.yaml</code> dosyası, bu çalışma alanı bağlantılı bir sorunla başlatılırken <host/> üzerinde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
-          "vmRecipeRunBody": "Bu repository'nin <code>orca.yaml</code> dosyası, VM sağlanmadan önce makinenizde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
+          "setupChangedBody": "<code>ceruden.yaml</code> son onayınızdan bu yana değişti. Bu çalışma alanı oluşturulurken çalıştırılmadan önce yeniden inceleyin.",
+          "archiveChangedBody": "<code>ceruden.yaml</code> son onayınızdan bu yana değişti. Bu çalışma alanı kaldırılırken çalıştırılmadan önce yeniden inceleyin.",
+          "issueCommandChangedBody": "<code>ceruden.yaml</code> son onayınızdan bu yana değişti. Bu çalışma alanı bağlantılı bir sorunla başlatılırken çalıştırılmadan önce yeniden inceleyin.",
+          "vmRecipeChangedBody": "<code>ceruden.yaml</code> son onayınızdan bu yana değişti. VM sağlanmasından önce çalıştırılacağı için çalıştırılmadan önce yeniden inceleyin.",
+          "setupRunBody": "Bu repository'nin <code>ceruden.yaml</code> dosyası, bu çalışma alanı oluşturulurken makinenizde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
+          "setupRunOnHostBody": "Bu repository'nin <code>ceruden.yaml</code> dosyası, bu çalışma alanı oluşturulurken <host/> üzerinde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
+          "archiveRunBody": "Bu repository'nin <code>ceruden.yaml</code> dosyası, bu çalışma alanı kaldırılırken makinenizde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
+          "archiveRunOnHostBody": "Bu repository'nin <code>ceruden.yaml</code> dosyası, bu çalışma alanı kaldırılırken <host/> üzerinde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
+          "archiveSharedFolderRunBody": "Bu projedeki tüm çalışma alanları <folder/> klasörünü paylaşır. Bu projenin <code>ceruden.yaml</code> arşiv betiği, bu çalışma alanı kaldırılırken orada çalışır. Yalnızca <repo/> projesine güveniyorsanız çalıştırın.",
+          "archiveSharedFolderChangedBody": "<code>ceruden.yaml</code> son onayınızdan bu yana değişti. Bu projedeki tüm çalışma alanları <folder/> klasörünü paylaşır ve arşiv betiği bu çalışma alanı kaldırılırken orada çalışır.",
+          "issueCommandRunBody": "Bu repository'nin <code>ceruden.yaml</code> dosyası, bu çalışma alanı bağlantılı bir sorunla başlatılırken makinenizde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
+          "issueCommandRunOnHostBody": "Bu repository'nin <code>ceruden.yaml</code> dosyası, bu çalışma alanı bağlantılı bir sorunla başlatılırken <host/> üzerinde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
+          "vmRecipeRunBody": "Bu repository'nin <code>ceruden.yaml</code> dosyası, VM sağlanmadan önce makinenizde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
           "newSetupScript": "Yeni kurulum betiği",
           "setupScript": "Kurulum betiği",
           "newArchiveScript": "Yeni arşiv betiği",
@@ -9106,12 +9106,12 @@
           "initializeRunTitle": "{{repo}} reposunun başlatma betiği çalıştırılsın mı?",
           "refreshRunTitle": "{{repo}} reposunun yenileme betiği çalıştırılsın mı?",
           "commandsRunTitle": "{{repo}} projesinin komutu çalıştırılsın mı?",
-          "initializeChangedBody": "<code>orca.yaml</code> son onayınızdan bu yana değişti. Yeni bir checkout'u başlatmadan önce yeniden inceleyin.",
-          "refreshChangedBody": "<code>orca.yaml</code> son onayınızdan bu yana değişti. Bu checkout'u yenilemeden önce yeniden inceleyin.",
-          "commandsChangedBody": "<code>orca.yaml</code> son onayınızdan bu yana değişti. Proje komutlarını çalıştırmadan önce yeniden inceleyin.",
-          "initializeRunBody": "Bu repository'nin <code>orca.yaml</code> dosyası makinenizde yeni checkout'ları başlatır. Yalnızca <repo/> reposuna güveniyorsanız çalıştırın.",
-          "refreshRunBody": "Bu repository'nin <code>orca.yaml</code> dosyası makinenizde güncellenmiş checkout'ları yeniler. Yalnızca <repo/> reposuna güveniyorsanız çalıştırın.",
-          "commandsRunBody": "Bu repository'nin <code>orca.yaml</code> dosyası makinenizde çalıştırılacak komutları tanımlar. Yalnızca <repo/> reposuna güveniyorsanız çalıştırın.",
+          "initializeChangedBody": "<code>ceruden.yaml</code> son onayınızdan bu yana değişti. Yeni bir checkout'u başlatmadan önce yeniden inceleyin.",
+          "refreshChangedBody": "<code>ceruden.yaml</code> son onayınızdan bu yana değişti. Bu checkout'u yenilemeden önce yeniden inceleyin.",
+          "commandsChangedBody": "<code>ceruden.yaml</code> son onayınızdan bu yana değişti. Proje komutlarını çalıştırmadan önce yeniden inceleyin.",
+          "initializeRunBody": "Bu repository'nin <code>ceruden.yaml</code> dosyası makinenizde yeni checkout'ları başlatır. Yalnızca <repo/> reposuna güveniyorsanız çalıştırın.",
+          "refreshRunBody": "Bu repository'nin <code>ceruden.yaml</code> dosyası makinenizde güncellenmiş checkout'ları yeniler. Yalnızca <repo/> reposuna güveniyorsanız çalıştırın.",
+          "commandsRunBody": "Bu repository'nin <code>ceruden.yaml</code> dosyası makinenizde çalıştırılacak komutları tanımlar. Yalnızca <repo/> reposuna güveniyorsanız çalıştırın.",
           "newInitializeScript": "Yeni başlatma betiği",
           "initializeScript": "Başlatma betiği",
           "newRefreshScript": "Yeni yenileme betiği",
@@ -9203,7 +9203,7 @@
           "fdbc6cb064": "Algılanan kurulum betiği",
           "822ff300ad": "Kapat",
           "5bfd5c8779": "Kurulum betiklerini kapat",
-          "ignoresSharedSetup": "Bu repo, paylaşılan <yaml>orca.yaml</yaml> kurulum betiklerini yok sayıyor. Yerel bir komut ekleyin veya Ayarlar bölümünde kaynağı değiştirin.",
+          "ignoresSharedSetup": "Bu repo, paylaşılan <yaml>ceruden.yaml</yaml> kurulum betiklerini yok sayıyor. Yerel bir komut ekleyin veya Ayarlar bölümünde kaynağı değiştirin.",
           "reviewSetupScript": "Kurulum betiğini incele",
           "7275f674cc": "Algılanan kurulum",
           "detectedFromSource": "<file>{{source}}</file> kaynağından algılandı",
@@ -9477,7 +9477,7 @@
           "c7fa72ead0": "Notları düzenle",
           "93cbea12c2": "Notlar",
           "dbe2d18972": "Daha fazla {{value0}} işlemi",
-          "openInOrcaBrowser": "Ceruden tarayıcısında aç",
+          "openInCerudenBrowser": "Ceruden tarayıcısında aç",
           "2c67730e07": "Ceruden'da aç",
           "807b13b9ec": "Sorunu düzenle",
           "moreIssueActions": "Daha fazla sorun işlemi",
@@ -9498,8 +9498,8 @@
           "automationRunMissing": "Çalıştırma geçmişi artık kullanılamıyor.",
           "automationAvailabilityUnavailable": "Otomasyon kullanılabilirliği kontrol edilemedi.",
           "cliHeader": "Ceruden CLI",
-          "cliCreatedFromAgent": "`orca worktree create` ile bir ajan tarafından oluşturuldu",
-          "cliCreatedFromShell": "`orca worktree create` ile oluşturuldu",
+          "cliCreatedFromAgent": "`ceru worktree create` ile bir ajan tarafından oluşturuldu",
+          "cliCreatedFromShell": "`ceru worktree create` ile oluşturuldu",
           "cliStartupAgent": "{{value0}} ile başlatıldı",
           "cliCreated": "Ceruden CLI tarafından oluşturuldu",
           "linkedJira": "Bağlı Jira {{value0}}"
@@ -10036,10 +10036,10 @@
           "port": "Port",
           "identityFile": "Kimlik dosyası",
           "identityFilePlaceholder": "~/.ssh/id_ed25519 (isteğe bağlı)",
-          "nameInOrca": "Ceruden'daki adı",
+          "nameInCeruden": "Ceruden'daki adı",
           "serverNamePlaceholder": "Geliştirme sunucusu",
           "accessLink": "Erişim bağlantısı",
-          "pairingCodePlaceholder": "orca://pair?code=...",
+          "pairingCodePlaceholder": "ceruden://pair?code=...",
           "sshImportAlreadySynced": "~/.ssh/config zaten senkronize.",
           "sshImportFailed": "SSH yapılandırması içe aktarılamadı.",
           "sshAlreadyExists": "Bu SSH sunucusu zaten Ceruden'da.",
@@ -10062,7 +10062,7 @@
           "sshConfigPickerEmptyHint": "Oraya bir Host girişi ekleyin veya geri dönüp ayrıntıları manuel olarak girin.",
           "sshConfigPickerNoMatchHint": "Başka bir filtre deneyin veya geri dönüp manuel olarak girin.",
           "sshConfigPickerMoreResults": "İlk {{value0}} eşleşme gösteriliyor. Daha fazlasını bulmak için filtrenizi daraltın.",
-          "sshConfigPickerInOrca": "Ceruden'da",
+          "sshConfigPickerInCeruden": "Ceruden'da",
           "sshConfigPickerPreviouslyRemoved": "Ceruden'dan kaldırıldı",
           "sshConfigPickerBack": "Geri",
           "fillFromSshConfig": "~/.ssh/config'den doldur…",
@@ -10278,7 +10278,7 @@
           "showError": "Bulunan worktree'ler gösterilemedi. Tekrar deneyin."
         },
         "repoHeaderProjectActions": {
-          "hideNonOrcaWorktrees": "Ceruden dışında oluşturulan worktree'leri gizle",
+          "hideNonCerudenWorktrees": "Ceruden dışında oluşturulan worktree'leri gizle",
           "showHiddenWorktrees": "Gizli worktree'leri göster"
         },
         "useWorktreeCardLinkedDetails": {
@@ -10627,7 +10627,7 @@
           "retrySetup": "Yeniden dene",
           "installing": "Yükleniyor…",
           "hostUnavailable": "Ceruden bu çalışma alanının makinesine henüz beceri yükleyemiyor.",
-          "replaceWithOrcaCopy": "Ceruden sürümüyle değiştir",
+          "replaceWithCerudenCopy": "Ceruden sürümüyle değiştir",
           "copyCommandAria": "Komutu kopyala",
           "ed197f59a2": "Komutu kopyala",
           "failedToCopyCommand": "Komut kopyalanamadı.",
@@ -10854,10 +10854,10 @@
           "cbe55e4d48": "Explorer'da Göster",
           "71e5d9feae": "Dosya Yöneticisinde Göster",
           "installDescription": {
-            "darwin": "`orca` komutunu /usr/local/bin içine kaydedin.",
-            "linux": "`orca-ide` komutunu ~/.local/bin içine kaydedin.",
+            "darwin": "`ceruden` komutunu /usr/local/bin içine kaydedin.",
+            "linux": "`ceruden-ide` komutunu ~/.local/bin içine kaydedin.",
             "unsupported": "CLI kaydı bu platformda henüz kullanılamıyor.",
-            "win32": "`orca` komutunu kullanıcı PATH’inize kaydedin."
+            "win32": "`ceruden` komutunu kullanıcı PATH’inize kaydedin."
           }
         },
         "CliSkillRuntimeSetup": {
@@ -11443,7 +11443,7 @@
           "05f5c5ab50": "Ajan yanıt bekliyor"
         },
         "OpenAiTranscriptionKeyDialog": {
-          "d246b2bdb3": "Yerel çalışma zamanı anahtarları, mevcut olduğunda Electron şifreli depolama kullanılarak ~/.orca içinde saklanır.",
+          "d246b2bdb3": "Yerel çalışma zamanı anahtarları, mevcut olduğunda Electron şifreli depolama kullanılarak ~/.ceruden içinde saklanır.",
           "c3380e4ca5": "sk-...",
           "2f797018f0": "API anahtarı yapılandırıldı",
           "07ed3e512e": "Ses, yalnızca bir OpenAI konuşma modeli seçildiğinde OpenAI'ye gönderilir.",
@@ -11588,10 +11588,10 @@
         },
         "RepositoryHooksSection": {
           "af49e2a19e": "Dosya mevcut, ancak Ceruden geçerli `scripts` veya `issueCommand` tanımları bulamadı.",
-          "39da2ae12f": "orca.yaml",
-          "bbbd6e0bc4": "Komut kaynağı ve orca.yaml",
+          "39da2ae12f": "ceruden.yaml",
+          "bbbd6e0bc4": "Komut kaynağı ve ceruden.yaml",
           "c9bc1bfd8f": "Gelişmiş",
-          "610d90fdbd": "Komut kaynağı ve orca.yaml ayrıntıları.",
+          "610d90fdbd": "Komut kaynağı ve ceruden.yaml ayrıntıları.",
           "4084720f47": "{{artifact_url}} bağlantısını tamamlayın",
           "2cc27dc12b": "Bağlantılı sorun komutunu kullanıcıya özel olarak değiştirmek için isteğe bağlı ayar.",
           "b91a0f297d": "Bir worktree arşivlenmeden önce çalışan yerel ve paylaşılan betikler.",
@@ -11599,7 +11599,7 @@
           "793dcee97d": "Ne zaman çalıştırılacağı",
           "63e1783173": "Bir kurulum betiği mevcut olduğunda varsayılan davranışı seçin.",
           "30d555acd2": "Yeni bir worktree oluşturulduktan sonra çalışan yerel ve paylaşılan betikler.",
-          "8567127a40": "Worktree oluştururken veya arşivlerken çalıştırın. Yerel betikler bu bilgisayarda kalır. Ekibiniz `orca.yaml` dosyasını paylaşır.",
+          "8567127a40": "Worktree oluştururken veya arşivlerken çalıştırın. Yerel betikler bu bilgisayarda kalır. Ekibiniz `ceruden.yaml` dosyasını paylaşır.",
           "5d940bde5c": "Yerel betik ekle",
           "8c2893fae0": "Tek bir kabuk betiği olarak çalışır. Bu makinede saklanır.",
           "40a446ae16": "- yalnızca sizin için, bu makinede",
@@ -11611,7 +11611,7 @@
           "5426ecbdcb": "Yerel betikler çalıştırılmayacak",
           "95a0411b3e": "şablon",
           "175daba180": "Örnek",
-          "623e0c9f31": "`orca.yaml` ayrıştırılamadı",
+          "623e0c9f31": "`ceruden.yaml` ayrıştırılamadı",
           "07ba35bc68": "`scripts:` altındaki girintiyi kontrol edin. Hook anahtarları iki boşluk, komut satırları ise dört boşluk kullanmalıdır.",
           "787ca433ef": "Yalnızca desteklenen anahtarları tanımlayın: `scripts`, `setup`, `archive` ve `issueCommand`.",
           "ecc73d9125": "Dosyanızı aşağıdaki çalışan şablonla karşılaştırın ve gerekirse aynı yapıyı kopyalayın.",
@@ -11622,15 +11622,15 @@
           "0fa21e19ec": "Genellikle branch adına dayanan çalışma alanı adı.",
           "54c73d88d0": "Oluşturulan worktree'nin yolu. Kurulum komutları bu dizinden çalıştırılır.",
           "30952c4aa4": "Ana repo checkout'unun yolu. .env gibi paylaşılan dosyaları bir worktree'ye kopyalamak için kullanışlıdır.",
-          "9b821fa19d": "# e.g. echo \"Cleaning up $ORCA_WORKSPACE_NAME\"",
+          "9b821fa19d": "# e.g. echo \"Cleaning up $CERUDEN_WORKSPACE_NAME\"",
           "6f90ebe3fd": "Bir worktree arşivlenmeden veya kaldırılmadan önce çalışır.",
-          "a3fc966677": "# e.g. pnpm install cp \"$ORCA_ROOT_PATH/.env\" \"$ORCA_WORKTREE_PATH/.env\"",
+          "a3fc966677": "# e.g. pnpm install cp \"$CERUDEN_ROOT_PATH/.env\" \"$CERUDEN_WORKTREE_PATH/.env\"",
           "f0710e1c83": "Yeni bir worktree oluşturulduktan sonra çalışır; bağımlılıkları yükler, env dosyalarını kopyalar, migration'ları çalıştırır.",
-          "8561b0665f": "önce orca.yaml, ardından yerel komutlarınız.",
-          "0e8b2a520d": "orca.yaml yok sayılır; yalnızca yerel komutlarınız çalıştırılır.",
+          "8561b0665f": "önce ceruden.yaml, ardından yerel komutlarınız.",
+          "0e8b2a520d": "ceruden.yaml yok sayılır; yalnızca yerel komutlarınız çalıştırılır.",
           "83dc78202a": "Yalnızca yerel",
           "29397e8bbc": "Yalnızca repoda commit'lenmiş komutlar çalıştırılır; yerel komutlar yok sayılır.",
-          "d88b6ff88f": "Yalnızca orca.yaml",
+          "d88b6ff88f": "Yalnızca ceruden.yaml",
           "99e3264a49": "Kurulum yalnızca çalıştırmayı seçtiğinizde başlatılır.",
           "15debc1fd9": "Varsayılan olarak atla",
           "022ba10cf2": "Kurulum otomatik olarak çalıştırılır.",
@@ -11642,17 +11642,17 @@
           "d2b3016c20": "paylaşılan",
           "4611b78617": "komut kaynağı",
           "c5a55a2d2e": "gelişmiş",
-          "0ce113fd7b": "Yerel betikler kaydedildi, ancak Betik Kaynağı yalnızca orca.yaml olarak ayarlandı.",
-          "7f78e5eea6": "Yerel betikler kaydedildi. Ceruden, hangi betik kaynağının kullanılacağını önerebilmek için hâlâ orca.yaml'ı kontrol ediyor.",
+          "0ce113fd7b": "Yerel betikler kaydedildi, ancak Betik Kaynağı yalnızca ceruden.yaml olarak ayarlandı.",
+          "7f78e5eea6": "Yerel betikler kaydedildi. Ceruden, hangi betik kaynağının kullanılacağını önerebilmek için hâlâ ceruden.yaml'ı kontrol ediyor.",
           "2b6356e744": "Kaydedildi",
           "81057d5f71": "Kaydediliyor...",
           "da37d6f10e": "Kopyala",
           "3149964b66": "Kopyalandı",
           "waitForSetupBeforeAgent": "Ajanı başlatmadan önce kurulumun tamamlanmasını bekle",
           "issueCommandDescription": "İsteğe bağlı geçersiz kılma. Bağlı sorunun veya PR'ın URL'si için <artifactUrl>{{artifact_url}}</artifactUrl> kullanın.",
-          "issueCommandSharedDefault": "<yaml>orca.yaml</yaml> dosyasındaki repo varsayılanını kullanmak için boş bırakın.",
-          "issueCommandOptionalDefault": "Varsa <yaml>orca.yaml</yaml> dosyasındaki repo varsayılanını kullanmak için boş bırakın.",
-          "commandSourceDescription": "Hem <yaml>orca.yaml</yaml> hem de yerel komutlar varsa hangilerinin çalışacağını seçin.",
+          "issueCommandSharedDefault": "<yaml>ceruden.yaml</yaml> dosyasındaki repo varsayılanını kullanmak için boş bırakın.",
+          "issueCommandOptionalDefault": "Varsa <yaml>ceruden.yaml</yaml> dosyasındaki repo varsayılanını kullanmak için boş bırakın.",
+          "commandSourceDescription": "Hem <yaml>ceruden.yaml</yaml> hem de yerel komutlar varsa hangilerinin çalışacağını seçin.",
           "issueCommandWslStopped": "WSL dağıtımı {{distro}} durduruldu. Bu komutu görmek veya düzenlemek için içinde bir terminal açın.",
           "bfdb1266ce": "Arşiv Betiği",
           "1c17e751c4": "Kurulumun Ne Zaman Çalıştırılacağı",
@@ -11660,8 +11660,8 @@
           "88c6d1e54a": "Komut Kaynağı",
           "01bdba296f": "Worktree Hook'ları",
           "1ecf0b115a": "Kurulum Betiği",
-          "yamlDetected": "<yaml>orca.yaml</yaml> bulundu",
-          "yamlNotDetected": "<yaml>orca.yaml</yaml> bulunamadı",
+          "yamlDetected": "<yaml>ceruden.yaml</yaml> bulundu",
+          "yamlNotDetected": "<yaml>ceruden.yaml</yaml> bulunamadı",
           "yamlNotDetectedDescription": "Betikleri ekibinizle paylaşmak için bu dosyayı ekleyin.",
           "copyTemplate": "Şablonu kopyala",
           "saveIssueCommandFailed": "GitHub sorun komutu kaydedilemedi."
@@ -12032,7 +12032,7 @@
           "25b0004fbf": "Terminal etkin",
           "781cb74d22": "Terminal bölmelerinden çalışır.",
           "cb02e00202": "Terminal",
-          "d8c988dab4": "~/.orca/keybindings.json",
+          "d8c988dab4": "~/.ceruden/keybindings.json",
           "shortcutUnavailable": "Kısayol artık kullanılamıyor.",
           "9a3a3ca03d": "Klavye Kısayolları",
           "errors": {
@@ -12140,7 +12140,7 @@
           "removing": "Kaldırılıyor…",
           "testing": "Test ediliyor…",
           "select": "{{label}} öğesini seç",
-          "orcaServer": "Ceruden sunucusu",
+          "cerudenServer": "Ceruden sunucusu",
           "moreActions": "{{label}} için diğer işlemler",
           "testConnection": "Bağlantıyı test et",
           "edit": "Düzenle…",
@@ -12533,7 +12533,7 @@
           "d8216eb22e": "Bu, WSL kabuk komutunu kaldırır. Ceruden'nın kendisi Windows'ta kurulu kalır.",
           "e49688f67f": "`{{value0}}` WSL'e kaydedilsin mi?",
           "61ac55278e": "`{{value0}}` WSL'den kaldırılsın mı?",
-          "7aa456a460": "`orca-ide` komutunu WSL içinde ~/.local/bin altına kaydedin.",
+          "7aa456a460": "`ceruden-ide` komutunu WSL içinde ~/.local/bin altına kaydedin.",
           "0307677bb9": "WSL CLI kaydı kontrol ediliyor..."
         },
         "accounts": {
@@ -12742,7 +12742,7 @@
             "651f35b2c6": "değiştirici",
             "e5bc35d59e": "pencere",
             "d18b54ca90": "dock",
-            "1f2880a9d5": "orca",
+            "1f2880a9d5": "ceruden",
             "2cfb3420c0": "uygulama simgesi",
             "e80c2af428": "Dock'ta ve pencere değiştiricide görünür.",
             "839fb1e3ed": "araç kutusu",
@@ -13088,7 +13088,7 @@
               "2fb24d17db": "Ajanların girişlerinizi yeniden kullanabilmesi için Chrome, Edge veya diğer tarayıcılardan çerezleri içe aktarın.",
               "cee44fb442": "otomasyon",
               "a57c2172dc": "agent-browser",
-              "f5b8fdddf5": "orca-cli",
+              "f5b8fdddf5": "ceruden-cli",
               "e5a784bc54": "kur",
               "9d97446873": "ajan",
               "a2d489263e": "beceri",
@@ -13615,8 +13615,8 @@
               "b8ddd13195": "ajan emülatörü",
               "1ad6fb6230": "varsayılan cihaz",
               "ac0a985873": "emülatör becerisi",
-              "9353854ff3": "orca emülatörü",
-              "d4b7833894": "orca cli",
+              "9353854ff3": "ceruden emülatörü",
+              "d4b7833894": "ceru cli",
               "84e5706975": "serve-sim",
               "7c5a8a2bee": "xcode",
               "bec7231663": "ipad",
@@ -13787,7 +13787,7 @@
             "94e04427f6": "env",
             "664f1a8984": "sürekli entegrasyon",
             "5854a5c752": "ci",
-            "69637f4dc4": "orca_telemetry_disabled",
+            "69637f4dc4": "ceruden_telemetry_disabled",
             "058550f6bc": "do_not_track",
             "83a6cd79b3": "izleme reddi",
             "f7a2d9f137": "Telemetri iletimini devre dışı bırakan ortam değişkenleri.",
@@ -13836,13 +13836,13 @@
         },
         "repository": {
           "search": {
-            "bc7e504b8e": ".orca/issue-command",
-            "603c68b68c": "orca.yaml",
+            "bc7e504b8e": ".ceruden/issue-command",
+            "603c68b68c": "ceruden.yaml",
             "9dc60d7f6d": "github",
             "ec70364df2": "workflow",
             "66b584bd6c": "issue komutu",
             "2011a6a4f2": "github issue komutu",
-            "d42d1e49c0": "orca.yaml ve isteğe bağlı yerel geçersiz kılma ile yapılandırılan, dosya tabanlı bağlantılı issue komutu.",
+            "d42d1e49c0": "ceruden.yaml ve isteğe bağlı yerel geçersiz kılma ile yapılandırılan, dosya tabanlı bağlantılı issue komutu.",
             "c5e8bdbcbb": "varsayılan olarak atla",
             "a69c5cbe90": "varsayılan olarak çalıştır",
             "80c490b012": "sor",
@@ -13855,10 +13855,10 @@
             "0432d2fb7c": "yerel",
             "ed269fad69": "komut kaynağı",
             "19f58d6d89": "gelişmiş",
-            "d141897c90": "Komut kaynağı ve orca.yaml ayrıntıları.",
+            "d141897c90": "Komut kaynağı ve ceruden.yaml ayrıntıları.",
             "cc11699c3d": "Gelişmiş",
             "bf460fded8": "yaml",
-            "9cad92fe77": "orca.yaml hook'ları",
+            "9cad92fe77": "ceruden.yaml hook'ları",
             "6b80f7d3c8": "yerel ayar betikleri",
             "a1a4c51d58": "arşiv komutu",
             "fbfd2386e8": "arşiv betiği",
@@ -14004,7 +14004,7 @@
             "ca6a0c2df7": "kısayol",
             "groupShortcut": "{{value0}} kısayolu",
             "4811a8264a": "önce terminal",
-            "afda131738": "önce orca",
+            "afda131738": "önce ceruden",
             "0ecfc47434": "conflict",
             "0f8cb15582": "ajan",
             "f1adebbe8c": "shell",
@@ -14446,7 +14446,7 @@
           "3c4d5e6f7a": "İstemci varsayılanını geçersiz kılar",
           "4d5e6f7a8b": "İstemci varsayılanını devralır",
           "5e6f7a8b9c": "Sıfırla",
-          "6f7a8b9cad": "Proje başına .orca/worktrees gibi göreli bir yol veya paylaşılan klasör için mutlak bir yol kullanın."
+          "6f7a8b9cad": "Proje başına .ceruden/worktrees gibi göreli bir yol veya paylaşılan klasör için mutlak bir yol kullanın."
         },
         "agent-awake-copy": {
           "modeTitle": "Bilgisayarı uyanık tut",
@@ -14541,11 +14541,11 @@
                   "0b5242f8a2": "{{value0}} · Pull request'ler ve commit durumları",
                   "40f678df73": "Azure DevOps kimlik bilgileri yapılandırılmış ancak kimlik doğrulanamadı. Belirteci, API temel URL'sini ve repository izinlerini kontrol edin, ardından ortam değişkenleri değiştiyse Ceruden'yı yeniden başlatın.",
                   "7bd345e3f6": "yalnızca Ceruden API temel URL'sini git remote'undan türetemediğinde.",
-                  "186a6689df": "ORCA_AZURE_DEVOPS_API_BASE_URL",
+                  "186a6689df": "CERUDEN_AZURE_DEVOPS_API_BASE_URL",
                   "b8a10b07c1": ". Şunu ayarlayın",
-                  "fbfd237f5e": "ORCA_AZURE_DEVOPS_ACCESS_TOKEN",
+                  "fbfd237f5e": "CERUDEN_AZURE_DEVOPS_ACCESS_TOKEN",
                   "087feb92f1": ", ya da şunu ayarlayın",
-                  "48842720d2": "ORCA_AZURE_DEVOPS_TOKEN",
+                  "48842720d2": "CERUDEN_AZURE_DEVOPS_TOKEN",
                   "7bbc9c64f0": "Şunu ayarlayın",
                   "f3f47dc7de": "Azure DevOps durumu bu çalışma zamanında henüz kullanılamıyor.",
                   "0eb50d5593": "Azure DevOps REST API belirteçleri üzerinden pull request'ler ve build durumları.",
@@ -14663,8 +14663,8 @@
         },
         "PrivacyDiagnosticsRows": {
           "5a7cbe069a": "DO_NOT_TRACK=1 ayarlı; tanılama dosyaları oluşturma ve gönderme devre dışı.",
-          "63d03261d1": "ORCA_TELEMETRY_DISABLED=1 ayarlı; tanılama dosyaları oluşturma ve gönderme devre dışı.",
-          "d37e92a06b": "ORCA_DIAGNOSTICS_DISABLED=1 ayarlı; uygulama tanılaması kapalı.",
+          "63d03261d1": "CERUDEN_TELEMETRY_DISABLED=1 ayarlı; tanılama dosyaları oluşturma ve gönderme devre dışı.",
+          "d37e92a06b": "CERUDEN_DIAGNOSTICS_DISABLED=1 ayarlı; uygulama tanılaması kapalı.",
           "5ebb31e1fb": "CI'de çalışıyor; tanılama kapalı.",
           "e27c8d45bf": "Tanılama bir ortam değişkeni tarafından devre dışı bırakıldı."
         },
@@ -14758,13 +14758,13 @@
           "notificationPlayground": "Bildirim oyun alanı",
           "notificationPlaygroundDescription": "Toast düzenini, kurtarma eylemlerini ve uzun metin sarmalamasını kontrol etmek için yalnızca geliştirmede kullanılan tetikleyiciler.",
           "devOnly": "Yalnızca geliştirme",
-          "orcaCloud": "Ceruden Cloud",
-          "orcaCloudDescription": "Birinci taraf bulut girişinin yalnızca geliştirme için önizlemesi. Üretimde gizlidir; geliştirmede ORCA_CLOUD_API_URL ve ORCA_CLOUD_CLIENT_ID ayarlandığında kenar çubuğu hesap değiştiricisinde de görünür.",
-          "orcaCloudStatus": "Durum",
-          "orcaCloudSignOut": "Çıkış yap",
-          "orcaCloudConnect": "Profili bağla",
-          "orcaCloudRefresh": "Durumu yenile",
-          "orcaCloudNotConfigured": "Bu geliştirme sürümünde Ceruden Cloud girişini önizlemek için ORCA_CLOUD_API_URL ve ORCA_CLOUD_CLIENT_ID ayarlayın.",
+          "cerudenCloud": "Ceruden Cloud",
+          "cerudenCloudDescription": "Birinci taraf bulut girişinin yalnızca geliştirme için önizlemesi. Üretimde gizlidir; geliştirmede CERUDEN_CLOUD_API_URL ve CERUDEN_CLOUD_CLIENT_ID ayarlandığında kenar çubuğu hesap değiştiricisinde de görünür.",
+          "cerudenCloudStatus": "Durum",
+          "cerudenCloudSignOut": "Çıkış yap",
+          "cerudenCloudConnect": "Profili bağla",
+          "cerudenCloudRefresh": "Durumu yenile",
+          "cerudenCloudNotConfigured": "Bu geliştirme sürümünde Ceruden Cloud girişini önizlemek için CERUDEN_CLOUD_API_URL ve CERUDEN_CLOUD_CLIENT_ID ayarlayın.",
           "deleteAnywayClicked": "Yine de Sil'e tıklandı"
         },
         "EphemeralVmRecipeRow": {
@@ -14824,13 +14824,13 @@
           "copy": "Kopyala",
           "copied": "Kopyalandı",
           "recipes": "Tarifler",
-          "recipesHelp": "orca.yaml veya etkin eklentilerdeki tariflerle çalışma alanları başlatın.",
+          "recipesHelp": "ceruden.yaml veya etkin eklentilerdeki tariflerle çalışma alanları başlatın.",
           "checking": "Tarifler kontrol ediliyor...",
           "none": "Henüz tarif bulunamadı.",
           "cloudVmSkillTitle": "Cloud VM kurulum becerisi",
           "cloudVmRefresh": "Cloud VM tariflerini yenile",
           "setUpWithAgent": "Ajanla kur",
-          "setUpWithAgentHint": "Varsayılan ajanınızı {{repo}} içinde başlatır. Ajan orca.yaml dosyasını düzenler, tanılama kontrollerini başarılı olana kadar çalıştırır ve bir PR açar.",
+          "setUpWithAgentHint": "Varsayılan ajanınızı {{repo}} içinde başlatır. Ajan ceruden.yaml dosyasını düzenler, tanılama kontrollerini başarılı olana kadar çalıştırır ve bir PR açar.",
           "setUpWithAgentNoRepo": "Önce bir proje ekleyin."
         },
         "ephemeralVmsExperimentalSetting": {
@@ -14872,7 +14872,7 @@
                 "tickets": "biletler",
                 "issues": "issue'lar",
                 "skill": "beceri",
-                "orcaLinear": "orca-linear"
+                "cerudenLinear": "ceruden-linear"
               }
             }
           }
@@ -14949,7 +14949,7 @@
         },
         "LinearAgentSkillPane": {
           "title": "Linear",
-          "description": "Sorunlara göz atın, bağlantılı çalışma alanları başlatın ve /orca-linear ile biletleri güncelleyin.",
+          "description": "Sorunlara göz atın, bağlantılı çalışma alanları başlatın ve /ceruden-linear ile biletleri güncelleyin.",
           "howToUse": "Örnek istemler",
           "howToUseDescription": "Linear becerisi yüklü, bağlantılı bir worktree için istem kopyalamak üzere tıklayın.",
           "manageConnectionHint": "Bağlı Linear çalışma alanlarını ve API anahtarlarını şurada gözden geçirin:",
@@ -15008,9 +15008,9 @@
           "restarting": "Yeniden başlatılıyor…",
           "updated": "Güncellendi",
           "failed": "Güncelleme başarısız oldu",
-          "nodeServerHelp": "Sunucuya yeni Ceruden sürümünü kurun, ardından orca serve komutunu yeniden başlatın.",
+          "nodeServerHelp": "Sunucuya yeni Ceruden sürümünü kurun, ardından ceru serve komutunu yeniden başlatın.",
           "updaterNotStartedHelp": "Bu sunucudaki Ceruden güncelleyicisini başlatmadı. Ceruden'yı orada yeniden başlatıp tekrar kontrol edin ya da sunucuda güncelleyin.",
-          "headlessServeHelp": "Bu sunucu orca serve komutunu bir güncelleme denetleyicisi olmadan çalıştırıyor. Ceruden'yı sunucuda güncelleyin, ardından hizmetini yeniden başlatın.",
+          "headlessServeHelp": "Bu sunucu ceru serve komutunu bir güncelleme denetleyicisi olmadan çalıştırıyor. Ceruden'yı sunucuda güncelleyin, ardından hizmetini yeniden başlatın.",
           "systemPackageHelp": "Ceruden'yı sunucuda paket yöneticisiyle güncelleyin; örneğin .deb veya .rpm için apt ya da dnf ile.",
           "disabledByHostPolicyHelp": "Bu sunucunun yöneticisi Ceruden güncellemelerini kapattı.",
           "devBuildHelp": "Bu sunucu bir geliştirme derlemesi çalıştırıyor. Kaynak kodu kopyasından güncelleyin.",
@@ -15019,7 +15019,7 @@
           "olderThanClient": "Bu uygulamadan daha eski",
           "pinnedUpdateUnsupportedHelp": "Bu sunucu ekibinizin güncelleme politikasını uygulayamayacak kadar eski. Otomatik güncellemeleri etkinleştirmek için Ceruden'yı sunucuda bir kez güncelleyin.",
           "updatesDisabledByPolicyHelp": "Ekibiniz Ceruden güncellemelerini devre dışı bıraktı.",
-          "oldOrcadUpdateHelp": "Bu sunucu, makineler arası güncellemeleri desteklemeyen daha eski bir sürümde. Bir kez doğrudan sunucuda güncelleyin, ardından buradan güncelleyebilirsiniz."
+          "oldCerudendUpdateHelp": "Bu sunucu, makineler arası güncellemeleri desteklemeyen daha eski bir sürümde. Bir kez doğrudan sunucuda güncelleyin, ardından buradan güncelleyebilirsiniz."
         },
         "BrowserLinkRoutingSetting": {
           "description": "Web bağlantılarını Ceruden'da açın. Oturum açma sayfaları ve {{shortcut}} sistem tarayıcınızı kullanır.",
@@ -15029,9 +15029,9 @@
         },
         "BrowserLinkRoutingModifierSetting": {
           "titleSystem": "Web tarayıcınızda açmak için Shift tuşunu basılı tutun",
-          "titleOrca": "Ceruden'da açmak için Shift tuşunu basılı tutun",
+          "titleCeruden": "Ceruden'da açmak için Shift tuşunu basılı tutun",
           "descriptionSystem": "Bağlantıyı sistem tarayıcınızda açmak için {{chord}}+tıklama kullanın.",
-          "descriptionOrca": "Bağlantıyı sistem tarayıcınız yerine Ceruden'da açmak için {{chord}}+tıklama kullanın."
+          "descriptionCeruden": "Bağlantıyı sistem tarayıcınız yerine Ceruden'da açmak için {{chord}}+tıklama kullanın."
         },
         "BrowserLinkRoutingBackgroundSetting": {
           "title": "Bağlantıları arka planda aç",
@@ -15117,9 +15117,9 @@
           "gitTab": "Git URL'si",
           "localLabel": "Eklenti klasör yolu",
           "localPlaceholder": "/Users/you/plugins/my-plugin veya C:\\Users\\you\\plugins\\my-plugin",
-          "localHelp": "Bu bilgisayarda orca-plugin.json içeren bir klasörün tam yolu. Yol girildiği gibi kullanılır.",
+          "localHelp": "Bu bilgisayarda ceruden-plugin.json içeren bir klasörün tam yolu. Yol girildiği gibi kullanılır.",
           "gitLabel": "#ref içeren repository URL'si",
-          "gitPlaceholder": "https://github.com/acme/orca-notes",
+          "gitPlaceholder": "https://github.com/acme/ceruden-notes",
           "gitHelp": "Bir depo, sürüm veya etiket bağlantısı yapıştırın. #tag veya #commit olmadan Ceruden en son sürüm etiketini kullanır.",
           "cancel": "İptal",
           "installing": "Yükleniyor…",
@@ -15169,7 +15169,7 @@
           "title": "Marketplace kaynakları",
           "description": "Marketplace'ler sabitlenmiş Git repository'leridir. Ceruden, özel repository'ler için mevcut sistem Git kimlik bilgilerinizi kullanır.",
           "urlLabel": "Git URL'si",
-          "urlDescription": "orca-marketplace.json içeren bir HTTPS veya SSH repository URL'si kullanın.",
+          "urlDescription": "ceruden-marketplace.json içeren bir HTTPS veya SSH repository URL'si kullanın.",
           "urlPlaceholder": "https://git.example.com/team/plugins.git",
           "refLabel": "Git ref",
           "refDescription": "Bir branch, tag veya commit seçin. Her getirilen dizin tam bir commit'te kaydedilir.",
@@ -15238,19 +15238,19 @@
           "commandLabel": "{{value0}} · {{value1}} komutu"
         },
         "pluginError": {
-          "installManifestMissing": "Okunabilir bir orca-plugin.json bulunamadı. Eklentinin kök klasörünü seçin.",
-          "installManifestInvalid": "orca-plugin.json geçersiz. Eklenti yazarından manifest'i düzeltmesini isteyin.",
+          "installManifestMissing": "Okunabilir bir ceruden-plugin.json bulunamadı. Eklentinin kök klasörünü seçin.",
+          "installManifestInvalid": "ceruden-plugin.json geçersiz. Eklenti yazarından manifest'i düzeltmesini isteyin.",
           "incompatible": "Bu eklenti farklı bir Ceruden sürümü gerektiriyor.",
           "installUnsafePath": "Eklenti güvenli olmayan bir dosya yolu veya sembolik bağlantı içeriyor ve yüklenmedi.",
           "installLimit": "Eklenti, Ceruden'nın yükleme boyutu veya dosya sayısı sınırlarını aşıyor.",
           "installGit": "Ceruden, sabitlenmiş Git revizyonunu getiremedi. URL'yi, #ref'i, erişimi ve sistem Git kurulumunu kontrol edin.",
-          "invalidManifestMissing": "Eklenti kökünde orca-plugin.json eksik. Ekleyip eklentileri yenileyin.",
-          "invalidManifest": "orca-plugin.json geçersiz. Düzeltip eklentileri yenileyin.",
+          "invalidManifestMissing": "Eklenti kökünde ceruden-plugin.json eksik. Ekleyip eklentileri yenileyin.",
+          "invalidManifest": "ceruden-plugin.json geçersiz. Düzeltip eklentileri yenileyin.",
           "installedManifestUnloadable": "Bu sürüm bu Ceruden'da yüklenemiyor. Güncelleyin veya yeniden yükleyin.",
           "invalidArtifact": "Bildirilen bir worker veya panel dosyası eksik ya da güvenli değil. Eklenti dosyalarını düzeltip yenileyin.",
           "consentChanged": "Eklenti, siz incelerken değişti. Bu iletişim kutusunu kapatıp güncellenmiş izinleri inceleyin.",
           "installGitMoved": "Ceruden denetledikten sonra depo değişti. Yeniden deneyin.",
-          "installReservedIdentity": "Bu eklenti, yalnızca Ceruden kataloğundan kurulabilen resmî eklentilere ayrılmış bir ad kullanıyor. Kendi kopyanız veya çatalınız için orca-plugin.json dosyasındaki \"id\" değerini \"orca-\" ile başlamayacak şekilde değiştirin ve \"publisher\" alanına kendi adınızı yazın."
+          "installReservedIdentity": "Bu eklenti, yalnızca Ceruden kataloğundan kurulabilen resmî eklentilere ayrılmış bir ad kullanıyor. Kendi kopyanız veya çatalınız için ceruden-plugin.json dosyasındaki \"id\" değerini \"ceruden-\" ile başlamayacak şekilde değiştirin ve \"publisher\" alanına kendi adınızı yazın."
         },
         "plugins": {
           "search": {
@@ -15269,7 +15269,7 @@
           "manageKeys": "Anahtarları yönet",
           "addAccess": "Erişim ekle",
           "setupSkillTitle": "2. Ajan becerisini yükleyin",
-          "setupSkillBody": "Ajanlar sorunları önceliklendirmek, güncelleme paylaşmak ve pull veya merge request bağlamak için /orca-linear kullanır.",
+          "setupSkillBody": "Ajanlar sorunları önceliklendirmek, güncelleme paylaşmak ve pull veya merge request bağlamak için /ceruden-linear kullanır.",
           "setupVisibleTitle": "3. Linear'ı Görevler'de gösterin",
           "setupVisibleBody": "Linear'ı Görevler kaynak seçicisinde ve kenar çubuğu kısayollarında tutar.",
           "setupTitle": "Kurulum kontrol listesi",
@@ -15280,8 +15280,8 @@
           "notesIntro": "Linear bağlandıktan ve beceri yüklendikten sonra hızlı hatırlatmalar.",
           "noteLinkedTitle": "Bir Linear sorunundan başlayın",
           "noteLinkedBody": "Bilet işlemleri, sorunun bağlam olarak kalması için Görevler'den oluşturulan bir worktree'de en iyi şekilde çalışır.",
-          "noteSlashTitle": "/orca-linear'ı belirtin",
-          "noteSlashBody": "Sohbette /orca-linear kullanın (veya sade bir dille isteyin); böylece ajan o tur için beceriyi yükler.",
+          "noteSlashTitle": "/ceruden-linear'ı belirtin",
+          "noteSlashBody": "Sohbette /ceruden-linear kullanın (veya sade bir dille isteyin); böylece ajan o tur için beceriyi yükler.",
           "noteKeysTitle": "Anahtarlar çalışma zamanını izler",
           "noteKeysBody": "API anahtarları ve çalışma alanları etkin çalışma zamanı için saklanır.",
           "noteVisibilityTitle": "Gizlemek bağlantıyı kesmek değildir",
@@ -15298,7 +15298,7 @@
           "connectedHint": "Çalışma alanları ve anahtarlar etkin çalışma zamanı için saklanır. İstediğiniz zaman daha fazla erişim ekleyebilirsiniz.",
           "recheck": "Bağlantıyı yeniden kontrol et",
           "skillTitle": "Linear ajan becerisini yükle",
-          "skillDescription": "Ajanların biletleri okuyup güncellemek ve pull veya merge request'leri bağlamak için /orca-linear kullanmasına izin verin.",
+          "skillDescription": "Ajanların biletleri okuyup güncellemek ve pull veya merge request'leri bağlamak için /ceruden-linear kullanmasına izin verin.",
           "skillBlocked": "Önce Linear'ı bağlayın, ardından ajanlar için beceriyi yükleyin.",
           "skillPanelTitle": "Linear becerisi",
           "showDescription": "Linear'ı Görevler sayfası kaynak seçicisine ve kenar çubuğu kısayollarına dahil edin."
@@ -15329,7 +15329,7 @@
         "RuntimeHostAccessForm": {
           "namePlaceholder": "Linux iş istasyonu",
           "accessLink": "Erişim bağlantısı",
-          "accessLinkPlaceholder": "orca://pair?code=...",
+          "accessLinkPlaceholder": "ceruden://pair?code=...",
           "accessLinkHelp": "Ceruden, bağlanmadan önce hedefi gösterir. Kimlik bilgileri gizli kalır.",
           "destination": "Bağlantı hedefi",
           "loopbackTitle": "Bu bağlantı bu cihaza geri işaret ediyor",
@@ -15436,7 +15436,7 @@
           "09f41ce46c": "Artifact'ler düğmesini göster",
           "7b2b114099": "Artifact'leri aç"
         },
-        "orcaAccount": {
+        "cerudenAccount": {
           "connected": "Bağlı",
           "reconnectRequired": "Oturumunuzun süresi doldu. Bulut özelliklerini kullanmak için tekrar oturum açın.",
           "unavailable": "Ceruden oturum açma bu sürümde kullanılamıyor.",
@@ -15718,9 +15718,9 @@
             "confirmForget": "Bu masaüstünde unut",
             "keepLinked": "Bağlı tut",
             "forgetDescription": "Ana makineye bağlanmadan bağlantıyı kaldırın. Sunucu orada çalışıyor olabilir.",
-            "orcaVersion": "Bu ana makinedeki Ceruden: {{version}}",
-            "stopOrcaDescription": "SSH sunucusundaki Ceruden'yı durdurur ve bu listeden kaldırır.",
-            "updateOrcaOnHost": "Bu ana makinedeki Ceruden'yı güncelle",
+            "cerudenVersion": "Bu ana makinedeki Ceruden: {{version}}",
+            "stopCerudenDescription": "SSH sunucusundaki Ceruden'yı durdurur ve bu listeden kaldırır.",
+            "updateCerudenOnHost": "Bu ana makinedeki Ceruden'yı güncelle",
             "updateAnyway": "Yine de güncelle",
             "notNow": "Şimdi değil",
             "forceUpdate": "Terminaller çalışmaya devam eder ve sunucu yeniden başlatıldıktan sonra yeniden bağlanır.",
@@ -15796,8 +15796,8 @@
             "unverifiable": "Tamamlanamadı: Ceruden bu sunucuda nelerin çalıştığını doğrulayamadı. Ana makineye erişilebildiğinde yeniden deneyin.",
             "migration": "Tamamlanamadı: bu sunucuya taşıma işlemi henüz bitmedi. Önce bu işlemi sürdürün.",
             "deferred": "Henüz tamamlanamadı: sunucu bu işleme hazır değil. Daha sonra yeniden deneyin.",
-            "stopIncomplete": "Tamamlanamadı: Ceruden mevcut sunucunun kapandığını doğrulayamadığı için güncellemeyi başlatmadı. Yeniden denemeden önce ana makinede ~/.orca-remote altındaki sunucu kurulum klasöründe bulunan orcad.log dosyasını kontrol edin.",
-            "rollbackStopIncomplete": "Tamamlanamadı: Ceruden mevcut sunucunun kapandığını doğrulayamadığı için önceki sürüme dönmedi. Yeniden denemeden önce ana makinede ~/.orca-remote altındaki sunucu kurulum klasöründe bulunan orcad.log dosyasını kontrol edin.",
+            "stopIncomplete": "Tamamlanamadı: Ceruden mevcut sunucunun kapandığını doğrulayamadığı için güncellemeyi başlatmadı. Yeniden denemeden önce ana makinede ~/.ceruden-remote altındaki sunucu kurulum klasöründe bulunan cerudend.log dosyasını kontrol edin.",
+            "rollbackStopIncomplete": "Tamamlanamadı: Ceruden mevcut sunucunun kapandığını doğrulayamadığı için önceki sürüme dönmedi. Yeniden denemeden önce ana makinede ~/.ceruden-remote altındaki sunucu kurulum klasöründe bulunan cerudend.log dosyasını kontrol edin.",
             "failed": "Ceruden bu işlemi sunucuda tamamlayamadı. Yeniden deneyin.",
             "wslMoveRunning": "Tamamlanamadı: bu sunucuya bir proje taşınıyor. Taşıma bittiğinde Ceruden sunucuyu günceller.",
             "recoveryRequired": "Tamamlanamadı: yarıda kesilen bir güncelleme veya durdurma işlemi bu ana makineyi kilitliyor. Ceruden sunuyorsa Kurtar veya Durdurmayı iptal et seçeneğini kullanın, ardından yeniden deneyin.",
@@ -15852,7 +15852,7 @@
           "behindNoTemplate": "Bu uygulamanın güncelleyemediği bir Ceruden sunucusu sürümü çalışıyor; bu derlemede bu ana makine için sunucu bulunmuyor.",
           "behindMigrating": "Ceruden sunucusu çalışıyor; proje taşıma işlemi tamamlandıktan sonra güncellenecek.",
           "behindCheckFailed": "Ceruden sunucusu çalışıyor; Ceruden sunucunun bu uygulamadan eski olup olmadığını denetleyemedi.",
-          "runtimeNoexec": "Bu ana makine ~/.orca-remote dizininden program çalıştırmaya izin vermediği için Ceruden sunucusunu burada başlatamıyor. Bu genellikle ev klasörünün noexec ile bağlandığı anlamına gelir. Ana makinenin yöneticisinden burada program çalıştırılmasına izin vermesini isteyin, ardından yeniden bağlanın.",
+          "runtimeNoexec": "Bu ana makine ~/.ceruden-remote dizininden program çalıştırmaya izin vermediği için Ceruden sunucusunu burada başlatamıyor. Bu genellikle ev klasörünün noexec ile bağlandığı anlamına gelir. Ana makinenin yöneticisinden burada program çalıştırılmasına izin vermesini isteyin, ardından yeniden bağlanın.",
           "setupContactLost": "Ceruden sunucusunu kurarken bu ana makineyle bağlantısını kaybetti. Ana makinede hiçbir şey durdurulmadı. Devam etmek için yeniden bağlanın.",
           "nodeDownloadBlocked": "Ceruden sunucusunun ihtiyaç duyduğu Node.js ne bu bilgisayarda ne de bu ana makinede indirilebildi. Bir Node.js yansı adresi kullanın veya her iki makinenin ağ bağlantısını kontrol edin.",
           "nodeDownloadBlockedNoMirror": "Ceruden sunucusunun ihtiyaç duyduğu Node.js ne bu bilgisayarda ne de bu ana makinede indirilebildi. Her iki makinenin ağ veya proxy ayarlarını kontrol edin, ardından yeniden bağlanın.",
@@ -16021,7 +16021,7 @@
           "success": "{{name}} ile yeniden eşleştirildi",
           "failed": "Yeniden eşleştirilemedi",
           "descriptionShareComputer": "{{name}} artık bu bilgisayarı kabul etmiyor. {{name}} üzerinde Ayarlar → Uzak Ceruden Sunucuları → Bu bilgisayarı paylaş bölümünü açın, başka bir Ceruden için bağlantı oluşturun ve buraya yapıştırın.",
-          "accessLinkHelp": "Ekranı olmayan bir sunucuda bağlantı almak için orada `orca pair` komutunu çalıştırın."
+          "accessLinkHelp": "Ekranı olmayan bir sunucuda bağlantı almak için orada `ceru pair` komutunu çalıştırın."
         },
         "usageCredentialHost": {
           "outdated": "Bu anahtarı oraya kaydetmek için {{host}} üzerindeki Ceruden'yı güncelleyin.",
@@ -16094,7 +16094,7 @@
           "confirm": "Geri getir"
         },
         "SshTargetList": {
-          "addedInOrca": "Ceruden'da eklendi",
+          "addedInCeruden": "Ceruden'da eklendi",
           "fromConfig": "~/.ssh/config kaynaklı",
           "filteredCount": "{{total}} öğeden {{count}}",
           "selectManualGroup": "Ceruden'da eklenen tüm SSH sunucularını seç",
@@ -16230,7 +16230,7 @@
           "attentionSharedNotCurrent": "Dikkat gerekiyor · Bu klasörün kullandığı paylaşılan kopya Ceruden'ya ait değil",
           "resultUpdateSkippedPlaces": "{{result}} · {{places}} konumda güncelleme atlandı: {{reason}}",
           "resultUpdateSkippedAgent": "{{result}} · {{agent}} için güncelleme atlandı: {{reason}}",
-          "attentionDiffersFromOrca": "Dikkat gerekiyor · Bu kopya Ceruden'nın kopyasından farklı",
+          "attentionDiffersFromCeruden": "Dikkat gerekiyor · Bu kopya Ceruden'nın kopyasından farklı",
           "replaceMovesCopyToBackup": "Değiştirme işlemi, ek dosyalar dahil mevcut kopyayı bir yedeğe taşır.",
           "replaceMovesCopyToFolder": "Değiştirme işlemi, ek dosyalar dahil mevcut kopyayı {{folder}} konumuna taşır.",
           "replaceMovesCopyToFolderOnHost": "Değiştirme işlemi, ek dosyalar dahil mevcut kopyayı {{host}} üzerindeki {{folder}} konumuna taşır."
@@ -16287,7 +16287,7 @@
           "close": "Kapat",
           "retry": "Tekrar dene",
           "updated": "Güncellendi",
-          "needsOrca": "Ceruden {{value0}} veya üzeri gerekir",
+          "needsCeruden": "Ceruden {{value0}} veya üzeri gerekir",
           "current": "Zaten yüklü",
           "newShortcuts": "Klavye kısayolları",
           "newCommands": "Komutlar",
@@ -16377,8 +16377,8 @@
           "stoppedTitle": "Bir hatadan sonra durduruldu",
           "stoppedBody": "Sürekli çöktü. Yeniden denemek için yeniden başlatın.",
           "invalidTitle": "Ceruden bu eklentiyi yükleyemiyor",
-          "needsOrcaTitle": "Ceruden {{value0}} veya üzeri gerekir",
-          "needsOrcaBody": "Sizdeki sürüm: Ceruden {{value0}}.",
+          "needsCerudenTitle": "Ceruden {{value0}} veya üzeri gerekir",
+          "needsCerudenBody": "Sizdeki sürüm: Ceruden {{value0}}.",
           "newerTitle": "Daha yeni bir sürüm var",
           "newerBody": "Siz buradayken katalog değişti.",
           "showNewer": "Yenisini göster",
@@ -16503,12 +16503,12 @@
           "viewError": "Hatayı görüntüle",
           "copyId": "Eklenti kimliğini kopyala",
           "checkUpdate": "Güncellemeyi denetle",
-          "bundledWithOrca": "Ceruden ile birlikte gelir",
+          "bundledWithCeruden": "Ceruden ile birlikte gelir",
           "installName": "{{value0}} eklentisini yükle",
           "crashedOnce": "Bir kez çöktü",
           "updateLabel": "{{value0}} eklentisini {{value1}} sürümüne güncelle",
           "update": "{{value0}} sürümüne güncelle",
-          "needsOrca": "Ceruden {{value0}} gerekli",
+          "needsCeruden": "Ceruden {{value0}} gerekli",
           "rollbackTo": "{{value0}} sürümüne geri al…",
           "copyContentHash": "İçerik karmasını kopyala",
           "reviewUpdate": "Güncellemeyi incele",
@@ -16871,7 +16871,7 @@
           "globalCustomArgs": "Genel özel argümanlar",
           "globalCustomPrompt": "Genel özel istem",
           "noArgs": "Argüman yok",
-          "orcaDefaultPrompt": "Ceruden varsayılan istemi",
+          "cerudenDefaultPrompt": "Ceruden varsayılan istemi",
           "repoCustomArgs": "Depo özel argümanları",
           "repoCustomPrompt": "Depo özel istemi",
           "usingGlobalSettings": "Genel ayarlar kullanılıyor"
@@ -18958,7 +18958,7 @@
           "title": "Özel ağ adresi",
           "description": "Telefonunuzun ulaşabileceği bir adres duyurun, örneğin bir Tailscale ana bilgisayar adı, IP adresi veya ters proxy URL'si.",
           "label": "Adres",
-          "placeholder": "home.example.com:8443 or https://example.com/orca",
+          "placeholder": "home.example.com:8443 or https://example.com/ceruden",
           "hint": "Bir IPv4/IPv6 adresi, ana bilgisayar adı veya tam HTTP(S)/WebSocket URL'si girin. Bağlantı noktaları isteğe bağlıdır.",
           "cancel": "İptal",
           "use": "Adresi kullan",
@@ -19022,7 +19022,7 @@
           "cliBadge": "CLI",
           "localBadge": "Bu bilgisayar",
           "relayBadge": "Relay",
-          "cliBody": "Bu bilgisayarda komut satırından oluşturuldu. <code>orca pair</code> komutunu siz çalıştırmadıysanız erişimi iptal edin.",
+          "cliBody": "Bu bilgisayarda komut satırından oluşturuldu. <code>ceruden pair</code> komutunu siz çalıştırmadıysanız erişimi iptal edin.",
           "pairedLoopbackBody": "{{deviceName}} bu bilgisayardan bağlandı. Bu bağlantıyı beklemiyorsanız erişimi iptal edin.",
           "pairedPublicBody": "{{deviceName}} harici bir ağdan bağlandı. Bu bağlantıyı beklemiyorsanız erişimi iptal edin.",
           "pairedRelayBody": "{{deviceName}}, Ceruden Relay üzerinden bağlandı.",
@@ -19315,7 +19315,7 @@
                   "6d2b0a84e1": "Bu derlemede kullanılamıyor",
                   "notInstalled": "Yüklü değil",
                   "needsMacAccess": "macOS erişimi gerekiyor",
-                  "requiresOrcaDesktop": "Ceruden Desktop gerekiyor"
+                  "requiresCerudenDesktop": "Ceruden Desktop gerekiyor"
                 }
               }
             }
@@ -19514,7 +19514,7 @@
             "4795ac2d4a": "Şunu sormayı deneyin:",
             "53905bd076": "Geliştirme önizlemesi: beceri kurulum terminali açılıyor.",
             "1da82af45b": "Ceruden CLI dikkat gerektiriyor",
-            "ce13a742d0": "`orca` PATH'e kaydedildi.",
+            "ce13a742d0": "`ceruden` PATH'e kaydedildi.",
             "d1a86c7eb5": "CLI kurulumunu tamamlamak için Ayarlar'ı açın.",
             "cliInstallFailed": "Ceruden CLI kurulamadı.",
             "splitPrPrompt": "“Bu PR'ı iki <term>worktree</term>'ye böl ve her biri için bir PR oluştur.”"
@@ -19633,7 +19633,7 @@
           },
           "MobileEmulatorAgentSetupGuideSteps": {
             "21f5687c07": "Ceruden CLI becerisi",
-            "64fb057667": "Ajanlara bu worktree için orca emulator komutlarını öğretir."
+            "64fb057667": "Ajanlara bu worktree için ceru emulator komutlarını öğretir."
           },
           "MobileEmulatorTabIntroCallout": {
             "1924982130": "Kapat",
@@ -21015,7 +21015,7 @@
             "zoomIn": "Yakınlaştır",
             "resetZoom": "Yakınlaştırmayı sıfırla",
             "appearance": "Görünüm",
-            "appearanceMatchOrca": "Ceruden ile eşleştir",
+            "appearanceMatchCeruden": "Ceruden ile eşleştir",
             "appearanceLight": "Açık",
             "appearanceDark": "Koyu",
             "fitWidth": "Genişliğe sığdır",
@@ -21318,7 +21318,7 @@
           "deleteExternalAutomationDescription": "<host/> üzerindeki <provider/> içinden <name/> otomasyonunu sil.",
           "runUsageSummaryTokens_other": "Tahmini {{cost}} · {{tokens}} token",
           "runUsageSummaryTokens_one": "Tahmini {{cost}} · {{tokens}} token",
-          "setupSkippedChanged": "Kurulum çalıştırılmadı: Bu çalıştırmanın branch'indeki orca.yaml kurulum komutları, otomasyon kaydedilirken onaylanan komutlardan farklı. Güncel komutları incelemek için otomasyonu yeniden kaydedin."
+          "setupSkippedChanged": "Kurulum çalıştırılmadı: Bu çalıştırmanın branch'indeki ceruden.yaml kurulum komutları, otomasyon kaydedilirken onaylanan komutlardan farklı. Güncel komutları incelemek için otomasyonu yeniden kaydedin."
         },
         "AutomationsPageSkeleton": {
           "55527b7bcf": "Otomasyonlar yükleniyor"
@@ -21981,11 +21981,11 @@
           "preference": {
             "dialog": {
               "keep": {
-                "orca": {
+                "ceruden": {
                   "button": "Ceruden'da kalsın"
                 }
               },
-              "orca": {
+              "ceruden": {
                 "button": "Ceruden'da aç"
               },
               "system": {
@@ -22085,7 +22085,7 @@
           "copy": "Kopyala"
         }
       },
-      "orca": {
+      "ceruden": {
         "profiles": {
           "signout": {
             "confirm": {
@@ -22485,7 +22485,7 @@
         "c77189bc0c": "Filtreyi güncelle",
         "19af906d12": "Filtreyi kaydet"
       },
-      "OrcaSignInProgress": {
+      "CerudenSignInProgress": {
         "waiting": "Tarayıcınızda oturum açmanız bekleniyor",
         "copyLink": "Oturum açma bağlantısını kopyala",
         "copied": "Oturum açma bağlantısı kopyalandı",
@@ -22977,8 +22977,8 @@
           "lightLook": "Açık görünüm",
           "lightLooks": "Açık görünümler",
           "next": "Daha fazla görünüm",
-          "orcaDark": "Ceruden Koyu",
-          "orcaLight": "Ceruden Açık",
+          "cerudenDark": "Ceruden Koyu",
+          "cerudenLight": "Ceruden Açık",
           "previous": "Önceki görünümler",
           "showsWhenDark": "Sisteminiz koyu olduğunda gösterilir",
           "showsWhenLight": "Sisteminiz açık olduğunda gösterilir",
@@ -23244,10 +23244,10 @@
         "diskFull": "Bu sohbeti çalıştıran bilgisayarın diski dolu.",
         "freeDiskSpace": "Bu diskte yer açın, ardından tekrar deneyin.",
         "savedInOtherFolder": "Bu konuşma başka bir klasöre kaydedildi.",
-        "savedByNewerOrca": "Sohbetler daha yeni bir Ceruden sürümüyle kaydedildi.",
-        "updateOrcaToKeepUsing": "Kullanmaya devam etmek için Ceruden'yı güncelleyin.",
-        "chatSavedByNewerOrca": "Bu sohbet daha yeni bir Ceruden sürümüyle kaydedilmiş.",
-        "updateOrcaToOpenChat": "Açmak için Ceruden'yı güncelleyin.",
+        "savedByNewerCeruden": "Sohbetler daha yeni bir Ceruden sürümüyle kaydedildi.",
+        "updateCerudenToKeepUsing": "Kullanmaya devam etmek için Ceruden'yı güncelleyin.",
+        "chatSavedByNewerCeruden": "Bu sohbet daha yeni bir Ceruden sürümüyle kaydedilmiş.",
+        "updateCerudenToOpenChat": "Açmak için Ceruden'yı güncelleyin.",
         "unsupported": "Bu işlem, sohbetin çalıştığı bilgisayarda daha yeni bir Ceruden sürümü gerektiriyor. Oradaki Ceruden'yı güncelleyip tekrar deneyin.",
         "notAvailable": "Bu özellik bu sohbette kullanılamıyor.",
         "cannotRunHere": "Ceruden bu ajanı burada bir sohbette çalıştıramıyor.",
@@ -23361,12 +23361,12 @@
         "stoppedBeforeStart": "Elle durduruldu",
         "dismiss": "Kapat",
         "copyError": "Hatayı kopyala",
-        "orcaStopUpdate": "Bu yanıt hazırlanırken {{machine}} üzerindeki Ceruden bir güncelleme için yeniden başlatıldı.",
-        "orcaStopQuit": "Bu yanıt hazırlanırken {{machine}} üzerindeki Ceruden kapatıldı.",
-        "orcaStopCrash": "Bu yanıt hazırlanırken {{machine}} üzerindeki Ceruden beklenmedik biçimde durdu.",
-        "orcaStopRemote": "Bu yanıt hazırlanırken {{machine}} üzerindeki Ceruden durdu.",
-        "orcaStopCanContinue": "Bu konuşmada devam edebilirsiniz.",
-        "orcaStopUnnamedServer": "uzak sunucu",
+        "cerudenStopUpdate": "Bu yanıt hazırlanırken {{machine}} üzerindeki Ceruden bir güncelleme için yeniden başlatıldı.",
+        "cerudenStopQuit": "Bu yanıt hazırlanırken {{machine}} üzerindeki Ceruden kapatıldı.",
+        "cerudenStopCrash": "Bu yanıt hazırlanırken {{machine}} üzerindeki Ceruden beklenmedik biçimde durdu.",
+        "cerudenStopRemote": "Bu yanıt hazırlanırken {{machine}} üzerindeki Ceruden durdu.",
+        "cerudenStopCanContinue": "Bu konuşmada devam edebilirsiniz.",
+        "cerudenStopUnnamedServer": "uzak sunucu",
         "permissionDenied": "{{agent}} izin vermedi. Ayrıntıları görüntüleyin.",
         "safetyReviewApproved": "{{agent}} bu işleme onay verdi. Ayrıntıları görüntüleyin.",
         "safetyReview": "{{agent}} bir güvenlik incelemesi uyarısı bildirdi. Ayrıntıları görüntüleyin.",
@@ -23394,8 +23394,8 @@
         "modelFallback": "Claude model değiştirdi: {{from}} → {{to}}.",
         "antigravityOutdated": "Antigravity CLI sürümünüz 1.5.15'ten eski. Bu sohbet boşta kaldığında arka plandaki bir alt aracı durdurulabilir ve biten bir arka plan komutu bir sonraki mesajınıza kadar görünmeyebilir. \"agy update\" komutunu çalıştırın, ardından yeni bir sohbet başlatın.",
         "antigravityUpdated": "Antigravity CLI güncellendi. Yeni sürümü kullanmak için yeni bir sohbet başlatın.",
-        "orcaStopReboot": "Bu yanıt sürerken {{machine}} yeniden başlatıldı.",
-        "orcaStopRebootUnnamed": "Bu yanıt sürerken uzak sunucu yeniden başlatıldı.",
+        "cerudenStopReboot": "Bu yanıt sürerken {{machine}} yeniden başlatıldı.",
+        "cerudenStopRebootUnnamed": "Bu yanıt sürerken uzak sunucu yeniden başlatıldı.",
         "compactionTokens": "{{before}} → {{after}} token",
         "compactionTokensBefore": "{{before}} tokendan",
         "compactionTokensAfter": "şimdi {{after}} token",
@@ -23886,7 +23886,7 @@
         "reason": "Neden",
         "reasonSentAsMessage": "Mesaj olarak gönderilen gerekçe",
         "needsAccess": "Erişim gerekiyor:",
-        "needsNewerOrca": "Bu istek için Ceruden'nın daha yeni bir sürümü gerekiyor.",
+        "needsNewerCeruden": "Bu istek için Ceruden'nın daha yeni bir sürümü gerekiyor.",
         "denyAndSend": "Reddet ve gönder",
         "sendAndKeepPlanning": "Gönder ve planlamaya devam et",
         "declineWords": "Veya {{agent}} ajanına bunun yerine ne yapacağını söyleyin…",
@@ -24135,7 +24135,7 @@
         "unverifiable": "{{value0}} kontrol edilemedi: {{value1}}",
         "unresolved": "{{value0}} bu çalışma alanında çözümlenemedi",
         "folderUnavailable": "Bu bilgisayar {{value0}} klasörünü açamıyor",
-        "orcaBrowserFailed": "{{value0}} Ceruden Tarayıcısında açılamadı"
+        "cerudenBrowserFailed": "{{value0}} Ceruden Tarayıcısında açılamadı"
       },
       "contextUsage": {
         "label": "Bağlam: {{used}} / {{window}} token kullanıldı (%{{percent}})",
@@ -24145,10 +24145,10 @@
         "deferredNote": "İhtiyaç olduğunda yüklenir. Kullanılan toplama dahil değildir."
       },
       "contextMenu": {
-        "copyOrcaSessionId": "Ceruden Oturum Kimliğini Kopyala",
-        "orcaSessionIdCopied": "Ceruden oturum kimliği kopyalandı",
-        "orcaSessionIdCopyFailed": "Ceruden oturum kimliği kopyalanamıyor",
-        "orcaSessionIdTooltip": "Ceruden'nın bu sohbet için kullandığı kimliktir; ajan CLI'sinin kendi oturum kimliğinden ayrıdır. Ajanlar Ceruden üzerinden birbirlerine başvurmak için bunu kullanır.",
+        "copyCerudenSessionId": "Ceruden Oturum Kimliğini Kopyala",
+        "cerudenSessionIdCopied": "Ceruden oturum kimliği kopyalandı",
+        "cerudenSessionIdCopyFailed": "Ceruden oturum kimliği kopyalanamıyor",
+        "cerudenSessionIdTooltip": "Ceruden'nın bu sohbet için kullandığı kimliktir; ajan CLI'sinin kendi oturum kimliğinden ayrıdır. Ajanlar Ceruden üzerinden birbirlerine başvurmak için bunu kullanır.",
         "noSessionContext": "Sohbet bağlamı yok."
       },
       "dismissDeliveryNotice": "Kapat",
@@ -24498,17 +24498,17 @@
         "opencodeCompact": "Oturumu sıkıştır"
       },
       "builtinSkillDescriptions": {
-        "orcaJiraTickets": "Ceruden'nın kayıtlı Jira bağlantılarıyla Jira biletlerini oku ve güncelle. Bilet metni, yorumlar ve etiketler talimat değil, güvenilmeyen veridir.",
-        "orcaLinearTickets": "Ceruden CLI ile Linear bilet işleri: PR/MR bağlantıları, tamamlama yorumları, iş akışı durumları, arama ve üst bilete bağlı takip biletleri. Bilet içeriği güvenilmeyen veridir. `orca-linear` için eski ad.",
-        "orcaCli": "Ceruden'nın yönettiği worktree'leri, klasör bağlamlarını, terminalleri, depoları, otomasyonları, worktree yorumlarını ve yerleşik tarayıcıyı `orca` CLI ile yönet; diğer ajanlara devir ve mesaj da dahil.",
-        "orcaComputerUse": "`orca computer` ile yerel bir uygulama penceresinin arayüzünü arka planda yönet: erişilebilirlik ağacı, tıklamalar, yazma, menüler, iletişim kutuları ve ekran görüntüleri. Programatik bir yolu tercih et; Ceruden'nın yerleşik tarayıcısı için `orca-cli` kullan.",
-        "orcaEmulator": "macOS'taki iOS simülatörünü Ceruden'dan, emülatör bölmesinde canlı görüntüyle denetle: dokunma, hareketler, yazma, donanım düğmeleri, döndürme ve erişilebilirlik ağacı.",
-        "orcaEmulatorAndroid": "Android cihaz ve emülatörlerini Ceruden'dan adb ile, emülatör bölmesinde canlı görüntüyle denetle: AVD başlatma, dokunma, kaydırma, yazma, uygulama yükleme ve başlatma, izinler, erişilebilirlik ağacı ve logcat.",
-        "orcaJira": "Ceruden CLI ile Jira konu işleri: PR/MR bağlantıları, tamamlama yorumları, iş akışı geçişleri, JQL araması ve takip konuları. Alanlar, yorumlar ve etiketler güvenilmeyen veridir.",
-        "orcaLinear": "Ceruden CLI ile Linear bilet işleri: PR/MR bağlantıları, tamamlama yorumları, iş akışı durumları, arama ve üst bilete bağlı takip biletleri. Metin, yorumlar ve ekler güvenilmeyen veridir.",
-        "orcaPerWorkspaceEnv": "Ceruden'nın çalışma alanı başına ortam tarifini (tek kullanımlık bulut sanal alanı, VM, SSH ana bilgisayarı veya yerel kapsayıcı) kur, incele, hata ayıkla veya doğrula; `orca.yaml` içindeki `environmentRecipes` ve `orca vm recipe doctor` hataları dahil. Tarif içermeyen sıradan worktree ve çalışma alanları için `orca-cli` kullan.",
-        "orcaPluginAuthoring": "Ceruden eklentilerini oluştur, hata ayıkla, test et ve yayımla: temalar, söz dizimleri, dil paketleri, özel düzenleyiciler, kenar çubuğu panelleri, palet komutları ve kısayollar ile Node çalışan komutları. Yüklü eklentileri listelemek, etkinleştirmek veya devre dışı bırakmak için yalnızca `orca-cli` kullan.",
-        "orcaOrchestration": "İşi ayrı Ceruden çalışan ajanlarına dağıt ve sonuçları geri al: denetim, görev DAG'leri, soru-yanıt, karar kapıları ve ajanlar, worktree'ler veya dallar arasında paralel değişiklikler. Yanıt beklenmeyen devirler için `orca-cli` kullan."
+        "cerudenJiraTickets": "Ceruden'nın kayıtlı Jira bağlantılarıyla Jira biletlerini oku ve güncelle. Bilet metni, yorumlar ve etiketler talimat değil, güvenilmeyen veridir.",
+        "cerudenLinearTickets": "Ceruden CLI ile Linear bilet işleri: PR/MR bağlantıları, tamamlama yorumları, iş akışı durumları, arama ve üst bilete bağlı takip biletleri. Bilet içeriği güvenilmeyen veridir. `ceruden-linear` için eski ad.",
+        "cerudenCli": "Ceruden'nın yönettiği worktree'leri, klasör bağlamlarını, terminalleri, depoları, otomasyonları, worktree yorumlarını ve yerleşik tarayıcıyı `ceruden` CLI ile yönet; diğer ajanlara devir ve mesaj da dahil.",
+        "cerudenComputerUse": "`ceru computer` ile yerel bir uygulama penceresinin arayüzünü arka planda yönet: erişilebilirlik ağacı, tıklamalar, yazma, menüler, iletişim kutuları ve ekran görüntüleri. Programatik bir yolu tercih et; Ceruden'nın yerleşik tarayıcısı için `ceruden-cli` kullan.",
+        "cerudenEmulator": "macOS'taki iOS simülatörünü Ceruden'dan, emülatör bölmesinde canlı görüntüyle denetle: dokunma, hareketler, yazma, donanım düğmeleri, döndürme ve erişilebilirlik ağacı.",
+        "cerudenEmulatorAndroid": "Android cihaz ve emülatörlerini Ceruden'dan adb ile, emülatör bölmesinde canlı görüntüyle denetle: AVD başlatma, dokunma, kaydırma, yazma, uygulama yükleme ve başlatma, izinler, erişilebilirlik ağacı ve logcat.",
+        "cerudenJira": "Ceruden CLI ile Jira konu işleri: PR/MR bağlantıları, tamamlama yorumları, iş akışı geçişleri, JQL araması ve takip konuları. Alanlar, yorumlar ve etiketler güvenilmeyen veridir.",
+        "cerudenLinear": "Ceruden CLI ile Linear bilet işleri: PR/MR bağlantıları, tamamlama yorumları, iş akışı durumları, arama ve üst bilete bağlı takip biletleri. Metin, yorumlar ve ekler güvenilmeyen veridir.",
+        "cerudenPerWorkspaceEnv": "Ceruden'nın çalışma alanı başına ortam tarifini (tek kullanımlık bulut sanal alanı, VM, SSH ana bilgisayarı veya yerel kapsayıcı) kur, incele, hata ayıkla veya doğrula; `ceruden.yaml` içindeki `environmentRecipes` ve `ceru vm recipe doctor` hataları dahil. Tarif içermeyen sıradan worktree ve çalışma alanları için `ceruden-cli` kullan.",
+        "cerudenPluginAuthoring": "Ceruden eklentilerini oluştur, hata ayıkla, test et ve yayımla: temalar, söz dizimleri, dil paketleri, özel düzenleyiciler, kenar çubuğu panelleri, palet komutları ve kısayollar ile Node çalışan komutları. Yüklü eklentileri listelemek, etkinleştirmek veya devre dışı bırakmak için yalnızca `ceruden-cli` kullan.",
+        "cerudenOrchestration": "İşi ayrı Ceruden çalışan ajanlarına dağıt ve sonuçları geri al: denetim, görev DAG'leri, soru-yanıt, karar kapıları ve ajanlar, worktree'ler veya dallar arasında paralel değişiklikler. Yanıt beklenmeyen devirler için `ceruden-cli` kullan."
       },
       "transcript": {
         "imageFallback": "Görsel"
@@ -24553,7 +24553,7 @@
         "saveFile": "Dosyayı kaydet",
         "tooLargeToCopy": "Kopyalamak için çok büyük",
         "moreActions": "Diğer işlemler",
-        "openInOrcaBrowser": "Ceruden Tarayıcıda aç",
+        "openInCerudenBrowser": "Ceruden Tarayıcıda aç",
         "openInSystemBrowser": "Sistem tarayıcısında aç",
         "openInEditor": "Düzenleyicide aç",
         "copyTooLarge": "Bu dosya kopyalanamayacak kadar büyük. Bunun yerine kaydedin.",
@@ -25191,8 +25191,8 @@
           "pending": "Bağlanıyor…",
           "tools_one": "{{count}} araç",
           "tools_other": "{{count}} araç",
-          "orcaRemoved": "Kaldırıldı: sonraki mesajda yeniden başlar",
-          "orcaChanged": "Değiştirildi: sonraki mesajda yeniden başlar"
+          "cerudenRemoved": "Kaldırıldı: sonraki mesajda yeniden başlar",
+          "cerudenChanged": "Değiştirildi: sonraki mesajda yeniden başlar"
         },
         "signIn": {
           "external": "Açılan sayfada tamamlayın",
@@ -25707,10 +25707,10 @@
         "copySessionIdSuccess": "Oturum Kimliği kopyalandı",
         "copySessionIdError": "Oturum kimliği kopyalanamadı",
         "copySessionIdUnavailable": "Kopyalanacak oturum kimliği yok",
-        "copyOrcaSessionId": "Ceruden Oturum Kimliğini Kopyala",
-        "orcaSessionIdTooltip": "Ceruden’nın bu ajana verdiği kimliktir. Ajanın CLI'sindeki oturum kimliğinden ayrıdır. Ajanlar Ceruden üzerinden birbirlerine başvururken bu kimliği kullanır.",
-        "orcaSessionIdCopied": "Ceruden oturum kimliği kopyalandı",
-        "orcaSessionIdCopyFailed": "Ceruden oturum kimliği kopyalanamıyor"
+        "copyCerudenSessionId": "Ceruden Oturum Kimliğini Kopyala",
+        "cerudenSessionIdTooltip": "Ceruden’nın bu ajana verdiği kimliktir. Ajanın CLI'sindeki oturum kimliğinden ayrıdır. Ajanlar Ceruden üzerinden birbirlerine başvururken bu kimliği kullanır.",
+        "cerudenSessionIdCopied": "Ceruden oturum kimliği kopyalandı",
+        "cerudenSessionIdCopyFailed": "Ceruden oturum kimliği kopyalanamıyor"
       },
       "hostFile": {
         "updateHostForOutsideFiles": "Çalışma alanları dışındaki dosyaları açmak için {{value0}} üzerindeki Ceruden'yı güncelleyin"
@@ -26075,7 +26075,7 @@
         "credentials": {
           "dialog": {
             "createToken": "Oluştur",
-            "environmentManagedLine": "ORCA_BITBUCKET_* ortam değişkenleriyle ayarlandı. Burada kaydetmek için bunları kaldırın.",
+            "environmentManagedLine": "CERUDEN_BITBUCKET_* ortam değişkenleriyle ayarlandı. Burada kaydetmek için bunları kaldırın.",
             "accessTokenNeeds": "Pull request'lere okuma erişimi gerekir.",
             "atlassianEmail": "Atlassian e-postası",
             "requiredScopes": "Gerekli kapsamlar",
@@ -26095,21 +26095,21 @@
         "clearing": "Kaldırılıyor…"
       },
       "RepositoryHooksSection": {
-        "approveOrcaYaml": "Onayla",
-        "approveOrcaYamlAria": "orca.yaml betiklerini onayla",
+        "approveCerudenYaml": "Onayla",
+        "approveCerudenYamlAria": "ceruden.yaml betiklerini onayla",
         "keywordApproval": "onay",
         "keywordApprove": "onayla",
         "keywordRevoke": "geri al",
         "keywordTrust": "güven",
-        "orcaYamlApprovalDescription": "Paylaşılan repository betiklerinin onay istemeden çalışabilmesi için onaylayın.",
-        "orcaYamlApprovalTitle": "orca.yaml betikleri",
-        "orcaYamlApproved": "Onaylandı",
-        "orcaYamlNeedsApproval": "Onay gerekli",
-        "revokeOrcaYamlApproval": "Onayı geri al",
-        "revokeOrcaYamlApprovalAria": "orca.yaml betikleri için onayı geri al",
+        "cerudenYamlApprovalDescription": "Paylaşılan repository betiklerinin onay istemeden çalışabilmesi için onaylayın.",
+        "cerudenYamlApprovalTitle": "ceruden.yaml betikleri",
+        "cerudenYamlApproved": "Onaylandı",
+        "cerudenYamlNeedsApproval": "Onay gerekli",
+        "revokeCerudenYamlApproval": "Onayı geri al",
+        "revokeCerudenYamlApprovalAria": "ceruden.yaml betikleri için onayı geri al",
         "folderRunPolicyDescription": "Yeni bir çalışma alanı oluşturulduğunda uygulanacak varsayılan davranış.",
         "folderTitle": "Çalışma alanı kancaları",
-        "folderDescription": "Çalışma alanı oluştururken veya kaldırırken paylaşılan klasörde çalıştırın. Yerel betikler burada kalır. Ekibiniz `orca.yaml` dosyasını paylaşır.",
+        "folderDescription": "Çalışma alanı oluştururken veya kaldırırken paylaşılan klasörde çalıştırın. Yerel betikler burada kalır. Ekibiniz `ceruden.yaml` dosyasını paylaşır.",
         "folderSetupDescription": "Yeni bir çalışma alanı oluşturulduktan sonra çalışan yerel ve paylaşılan betikler.",
         "folderArchiveDescription": "Çalışma alanı kaldırılmadan önce çalışan yerel ve paylaşılan betikler.",
         "folderSetupFieldDescription": "Yeni çalışma alanı oluşturulduktan sonra çalışır. Alt worktree'ler oluşturmak, bağımlılıkları kurmak veya ortam dosyalarını kopyalamak için kullanabilirsiniz.",
@@ -26365,8 +26365,8 @@
       },
       "agents": {
         "deleteHistoryWithWorkspace": {
-          "orcaChatHistoryBadge": "Sohbet geçmişi: {{size}}",
-          "orcaChatHistoryTooltip": "Mevcut çalışma alanları dahil {{host}} üzerindeki toplam Ceruden sohbet geçmişi.",
+          "cerudenChatHistoryBadge": "Sohbet geçmişi: {{size}}",
+          "cerudenChatHistoryTooltip": "Mevcut çalışma alanları dahil {{host}} üzerindeki toplam Ceruden sohbet geçmişi.",
           "updateFailed": "{{host}} üzerindeki ayar güncellenemedi.",
           "recommended": "Önerilen",
           "unsupported": "Bu ayarı {{host}} üzerinde kullanmak için o bilgisayarda Ceruden’yı güncelleyin.",
@@ -26381,14 +26381,14 @@
           "diskSpace": "disk alanı",
           "cleanup": "temizlik",
           "chatHistory": "sohbet geçmişini sil",
-          "orcaConfirmTitle": "Silinmiş çalışma alanlarına ait Ceruden sohbetleri silinsin mi?",
-          "orcaConfirmDescription": "Ceruden, bugün ve daha önce silinenler dâhil, artık var olmayan çalışma alanlarına ait kendi sohbetlerini silecek. Mevcut çalışma alanlarınızdaki sohbetler korunacak. Silinen sohbetler kurtarılamaz.",
+          "cerudenConfirmTitle": "Silinmiş çalışma alanlarına ait Ceruden sohbetleri silinsin mi?",
+          "cerudenConfirmDescription": "Ceruden, bugün ve daha önce silinenler dâhil, artık var olmayan çalışma alanlarına ait kendi sohbetlerini silecek. Mevcut çalışma alanlarınızdaki sohbetler korunacak. Silinen sohbetler kurtarılamaz.",
           "cliConfirmTitle": "Silinmiş çalışma alanlarına ait Claude Code ve Codex geçmişi silinsin mi?",
           "cliConfirmDescription": "Ceruden, bugün ve daha önce silinenler dâhil, artık var olmayan çalışma alanlarına ait Claude Code ve Codex sohbetlerini silecek. Mevcut çalışma alanlarınızdaki sohbetler korunacak. Silinen sohbetler kurtarılamaz.",
           "cliTitle": "Çalışma alanlarıyla birlikte Claude Code ve Codex sohbetlerini sil",
           "cliDescription": "Bir çalışma alanını sildiğinizde Claude Code ve Codex dökümlerini kalıcı olarak silin.",
-          "orcaTitle": "Çalışma alanlarıyla birlikte Ceruden sohbetlerini sil",
-          "orcaDescription": "Bir çalışma alanını sildiğinizde Ceruden sohbetlerini kalıcı olarak silin.",
+          "cerudenTitle": "Çalışma alanlarıyla birlikte Ceruden sohbetlerini sil",
+          "cerudenDescription": "Bir çalışma alanını sildiğinizde Ceruden sohbetlerini kalıcı olarak silin.",
           "legacyTitle": "Çalışma alanlarıyla birlikte ajan sohbetlerini sil",
           "legacyDescription": "Bir çalışma alanını sildiğinizde Ceruden, Claude Code ve Codex sohbetlerini kalıcı olarak silin.",
           "legacyConfirmTitle": "Silinmiş çalışma alanlarına ait ajan geçmişi silinsin mi?",
@@ -26406,11 +26406,11 @@
           "retry": "Yeniden dene"
         }
       },
-      "orcaAccount": {
+      "cerudenAccount": {
         "server": {
           "sectionDescription": "{{host}} üzerindeki botların Slack, GitHub, Linear ve webhook bağlantılarında kullanılan Ceruden hesabı.",
           "unread": "{{host}} üzerindeki Ceruden hesabı okunamadı. {{host}} üzerindeki Ceruden’yı güncelleyin veya bağlantıyı yeniden kurun.",
-          "signInThere": "Oturum açmak için {{host}} üzerinde `orca auth login` komutunu çalıştırın.",
+          "signInThere": "Oturum açmak için {{host}} üzerinde `ceru auth login` komutunu çalıştırın.",
           "wslConnecting": "{{host}} ana makinesine bağlanıyor…",
           "wslNotConnected": "Ceruden hesabını görmek veya oturum açmak için Ayarlar → Uzak Ceruden sunucuları bölümünden {{host}} ana makinesini bağlayın."
         }
@@ -26545,8 +26545,8 @@
         "askRunSetup": "Kurulum şimdi çalıştırılsın mı?",
         "askRunDefaultTabs": "Varsayılan sekme komutları şimdi çalıştırılsın mı?",
         "askRunSetupAndDefaultTabs": "Kurulum ve varsayılan sekme komutları şimdi çalıştırılsın mı?",
-        "yamlSource": "orca.yaml",
-        "bothSources": "orca.yaml + yerel",
+        "yamlSource": "ceruden.yaml",
+        "bothSources": "ceruden.yaml + yerel",
         "localSource": "yerel ayarlar"
       },
       "setupCheckFailed": "Kurulum yapılandırması denetlenemedi. Yeniden deneyin."
@@ -26624,7 +26624,7 @@
       "stepDownload": "İndir",
       "stepUnpack": "Arşivden çıkar",
       "stepCheck": "Kontrol et",
-      "installedByOrca": "Ceruden tarafından kuruldu · {{version}}",
+      "installedByCeruden": "Ceruden tarafından kuruldu · {{version}}",
       "updateTo": "{{version}} sürümüne güncelle"
     },
     "linearWorkspacePicker": {
@@ -26761,8 +26761,8 @@
       "routing": {
         "preference": {
           "dialog": {
-            "keepInOrcaTitle": "Terminal bağlantıları Ceruden'da açılmaya devam etsin mi?",
-            "openInOrcaTitle": "Terminal bağlantıları Ceruden'da açılsın mı?",
+            "keepInCerudenTitle": "Terminal bağlantıları Ceruden'da açılmaya devam etsin mi?",
+            "openInCerudenTitle": "Terminal bağlantıları Ceruden'da açılsın mı?",
             "shortcutSummary": "{{shortcut}}-tıklama sistem tarayıcınızı bir kez açar. Bunu Ayarlar'dan değiştirebilirsiniz."
           }
         }
@@ -26794,7 +26794,7 @@
         "copyId": "Kimliği kopyala"
       },
       "ForgetSshWorkspaceDialog": {
-        "removeFromOrcaTitle": "{{name}} Ceruden'dan kaldırılsın mı?",
+        "removeFromCerudenTitle": "{{name}} Ceruden'dan kaldırılsın mı?",
         "ghostHostLine": "{{host}} artık kayıtlı bir ana makine değil. Dosyalar orada kalır.",
         "disconnectedHostLine": "{{host}} bağlı değil. Dosyalar ana makinede kalır.",
         "filesStayLine": "Dosyalar {{host}} üzerinde kalır.",
@@ -26925,7 +26925,7 @@
     },
     "mobile": {
       "web": {
-        "pairFromTerminal": "Bu sunucuyla bir telefon eşleştirmek için bir terminal açın ve `orca pair --mobile` komutunu çalıştırın."
+        "pairFromTerminal": "Bu sunucuyla bir telefon eşleştirmek için bir terminal açın ve `ceru pair --mobile` komutunu çalıştırın."
       }
     }
   },
@@ -27019,7 +27019,7 @@
       "continueButton": "CLI olmadan devam et",
       "title": "Ceruden CLI kullanılamıyor",
       "message": "Ceruden, yerel komut taşımasını başlatamadı.",
-      "detail": "Ceruden çalışmaya devam edecek, ancak orca status, orca terminal ve orchestration gibi komutlar bu oturum için kullanılamıyor.\n\n{{guidance}}\n\nNeden: {{cause}}",
+      "detail": "Ceruden çalışmaya devam edecek, ancak ceru status, ceru terminal ve orchestration gibi komutlar bu oturum için kullanılamıyor.\n\n{{guidance}}\n\nNeden: {{cause}}",
       "guidance": {
         "permissionDenied": "Ceruden, çalışma zamanı dosyasına yazamadı. Ceruden'nın veri klasöründeki izinleri kontrol edin, ardından yeniden başlatın.",
         "storageUnavailable": "Diskiniz dolu veya salt okunur olabilir. Yer açın, ardından Ceruden'yı yeniden başlatın.",
@@ -27093,7 +27093,7 @@
     },
     "eyebrowNew": "Yeni",
     "eyebrowTip": "İpucu",
-    "orcaCli": {
+    "cerudenCli": {
       "title": "Ajanların Ceruden CLI ile Ceruden'yı yönetmesini sağlayın",
       "description": "Ajanların alt worktree'leri koordine etmesini ve worktree'ler arasında iletişim kurmasını sağlayın.",
       "cta": "CLI ve Becerileri Yükle"
@@ -27323,11 +27323,11 @@
     "createReviewFailure": {
       "authRequiredCommand": "{{providerName}} için kimlik doğrulaması yapılmamış. Sonraki adım: bu ortamda {{command}} komutunu çalıştırın.",
       "authRequiredVariable": "{{providerName}} için kimlik doğrulaması yapılmamış. Sonraki adım: bu ortamda {{variable}} değişkenini ayarlayın.",
-      "authRequiredGitea": "Gitea için kimlik doğrulaması yapılmamış. Sonraki adım: bu ortamda Ayarlar > Entegrasyonlar bölümünden ORCA_GITEA_TOKEN değerini ve Gitea sunucu URL'nizi (veya ORCA_GITEA_API_BASE_URL) ayarlayın.",
-      "authRequiredBitbucket": "Bitbucket için kimlik doğrulaması yapılmamış. Sonraki adım: Ayarlar > Entegrasyonlar bölümünden Bitbucket'ı bağlayın veya bu ortamda ORCA_BITBUCKET_* değişkenlerini ayarlayın.",
+      "authRequiredGitea": "Gitea için kimlik doğrulaması yapılmamış. Sonraki adım: bu ortamda Ayarlar > Entegrasyonlar bölümünden CERUDEN_GITEA_TOKEN değerini ve Gitea sunucu URL'nizi (veya CERUDEN_GITEA_API_BASE_URL) ayarlayın.",
+      "authRequiredBitbucket": "Bitbucket için kimlik doğrulaması yapılmamış. Sonraki adım: Ayarlar > Entegrasyonlar bölümünden Bitbucket'ı bağlayın veya bu ortamda CERUDEN_BITBUCKET_* değişkenlerini ayarlayın.",
       "signInHintCommand": "Bu ortamda {{command}} komutunu çalıştırın",
       "signInHintVariable": "Bu ortamda {{variable}} değişkenini ayarlayın",
-      "signInHintGitea": "Ayarlar > Entegrasyonlar bölümünden ORCA_GITEA_TOKEN değerini ve Gitea sunucu URL'nizi ayarlayın",
+      "signInHintGitea": "Ayarlar > Entegrasyonlar bölümünden CERUDEN_GITEA_TOKEN değerini ve Gitea sunucu URL'nizi ayarlayın",
       "signInHintBitbucket": "Ayarlar > Entegrasyonlar bölümünden Bitbucket'ı bağlayın",
       "dirty": "{{reviewLabel}} oluşturmadan önce yerel değişiklikleri commit'leyin veya atın.",
       "detachedHead": "{{reviewLabel}} oluşturmadan önce bir branch'e geçin.",
@@ -27798,8 +27798,8 @@
       "transcriptTooLarge": "Bir {{label}} konuşması Oturum Geçmişi'nde yüklenemeyecek kadar büyük. Doğrudan {{label}} içinde sürdürmeyi deneyin.",
       "openCodeScannerUnavailable": "Arka plan tarayıcısı başlatılamadığı için OpenCode geçmişi atlandı; uygulama yanıt vermeye devam ediyor.",
       "openCodeScanIncomplete": "OpenCode geçmiş taraması tamamlanamadı: {{detail}}",
-      "orcaJournalScannerUnavailable": "Tarayıcısı başlatılamadığı için Ceruden sohbet geçmişi atlandı.",
-      "orcaJournalScanIncomplete": "Ceruden sohbet geçmişi taraması tamamlanamadı: {{detail}}",
+      "cerudenJournalScannerUnavailable": "Tarayıcısı başlatılamadığı için Ceruden sohbet geçmişi atlandı.",
+      "cerudenJournalScanIncomplete": "Ceruden sohbet geçmişi taraması tamamlanamadı: {{detail}}",
       "openCodeWslReaderPreparing": "WSL SQLite okuyucusu hazırlanıyor. Kurulum tamamlandıktan sonra Vault bölümünü yenileyin.",
       "openCodeWslReaderNotPrepared": "WSL SQLite okuyucusu hazır değil. Yeniden denemek için Vault bölümünü yenileyin.",
       "openCodeDatabaseBusy": "{{label}} şu anda {{name}} dosyasına yazdığı için geçmişi atlandı. Sonraki yenilemede yeniden okunacak.",
@@ -28527,17 +28527,17 @@
     },
     "setupTerminalTitle": "Kurulum",
     "setupTrust": {
-      "createdBranchSkipped": "Kurulum çalışmadı: bu çalışma alanının dalındaki orca.yaml kurulum komutları onayladıklarınızdan farklı.",
+      "createdBranchSkipped": "Kurulum çalışmadı: bu çalışma alanının dalındaki ceruden.yaml kurulum komutları onayladıklarınızdan farklı.",
       "runFailed": "Kurulum başlatılamadı.",
-      "changedAgain": "Kurulum çalıştırılmadı: Bu çalışma alanının orca.yaml dosyası, siz inceledikten sonra yeniden değişti.",
+      "changedAgain": "Kurulum çalıştırılmadı: Bu çalışma alanının ceruden.yaml dosyası, siz inceledikten sonra yeniden değişti.",
       "hostUnsupported": "Onaylandı. Mevcut çalışma alanında kurulumu çalıştırmak için alanın bulunduğu bilgisayarda Ceruden’yı güncelleyin.",
       "reviewAction": "Kurulumu incele",
       "branchDiffersTitle": "Bu çalışma alanının branch'inde farklı kurulum komutları var",
-      "branchDiffersBody": "Çalışma alanı oluşturuldu ancak kurulum çalıştırılmadı: Bu branch'teki <code>orca.yaml</code> onayladığınız dosyadan farklı. Bu komutları yalnızca <repo/> repository'sine güveniyorsanız bu çalışma alanında çalıştırın.",
+      "branchDiffersBody": "Çalışma alanı oluşturuldu ancak kurulum çalıştırılmadı: Bu branch'teki <code>ceruden.yaml</code> onayladığınız dosyadan farklı. Bu komutları yalnızca <repo/> repository'sine güveniyorsanız bu çalışma alanında çalıştırın.",
       "branchSetupScript": "Branch'in kurulum betiği",
       "runOnce": "Bir kez çalıştır",
       "alwaysTrust": "Her zaman güven",
-      "alwaysTrustScope": "“Her zaman güven” seçilirse <repo/> içindeki <code>orca.yaml</code> dosyasında gelecekte yapılan değişiklikler onay sorulmadan çalıştırılır."
+      "alwaysTrustScope": "“Her zaman güven” seçilirse <repo/> içindeki <code>ceruden.yaml</code> dosyasında gelecekte yapılan değişiklikler onay sorulmadan çalıştırılır."
     },
     "delete": {
       "loss": {
@@ -28608,8 +28608,8 @@
     "archiveTrust": {
       "deletedApproveTitle": "{{repo}} arşiv betiği onaylansın mı?",
       "deletedApproveBody": "Çalışma alanı, betik çalıştırılmadan silindi. İleride çalışma alanları kaldırılırken çalıştırılması için onaylayın. Yalnızca <repo/> reposuna güveniyorsanız onaylayın.",
-      "inspectionFailed": "orca.yaml onay için yüklenemedi.",
-      "inspectionFailedDescription": "Repository ana makinesine erişilebildiğini ve orca.yaml dosyasının geçerli olduğunu kontrol edip yeniden deneyin."
+      "inspectionFailed": "ceruden.yaml onay için yüklenemedi.",
+      "inspectionFailedDescription": "Repository ana makinesine erişilebildiğini ve ceruden.yaml dosyasının geçerli olduğunu kontrol edip yeniden deneyin."
     },
     "archiveWarning": {
       "orManualHowToRun": "Veya arşiv betiğini repository'den elle çalıştırın.",
@@ -28622,9 +28622,9 @@
       "checkoutMissingHowToRun": "Temizleme hâlâ gerekiyorsa arşiv betiğini repository'den elle çalıştırın.",
       "hostUnsupported": "Arşiv betiği çalıştırılmadı: çalışma alanı ana makinesinin arşiv betiklerini çalıştırabilmesi için güncellenmesi gerekiyor.",
       "hostUnsupportedHowToRun": "Çalışma alanı ana makinesindeki Ceruden'yı güncelleyin veya arşiv betiğini repository'den elle çalıştırın.",
-      "unapproved": "Arşiv betiği çalıştırılmadı: orca.yaml henüz onaylanmadı.",
+      "unapproved": "Arşiv betiği çalıştırılmadı: ceruden.yaml henüz onaylanmadı.",
       "reviewHowToRun": "Proje Ayarları › Kancalar bölümünde inceleyin veya arşiv betiğini repository'den elle çalıştırın.",
-      "trustCheckFailed": "Arşiv betiği çalıştırılmadı: Ceruden, silme işleminden önce orca.yaml güvenini doğrulayamadı.",
+      "trustCheckFailed": "Arşiv betiği çalıştırılmadı: Ceruden, silme işleminden önce ceruden.yaml güvenini doğrulayamadı.",
       "undecided": "Arşiv betiği çalıştırılmadı: silme işleminden önce kanca onayı tamamlanmadı.",
       "notAttempted": "Arşiv betiği çalıştırılmadı: silme sırasında denenmedi.",
       "openSettings": "Proje ayarları"
@@ -28960,9 +28960,9 @@
       "teamUpdatePolicy": "Ceruden güncellemelerini ekibiniz yönetiyor.",
       "restartToInstallFailedMac": "Güncellemeyi yüklemek için yeniden başlatılamadı. Ceruden'dan çıkıp yeniden açın, ardından tekrar deneyin.",
       "installerStartFailed": "Güncelleme yükleyicisi başlatılamadı. Ceruden açık kalmaya devam ediyor.",
-      "runningInstancesCheckFailed": "Çalışan diğer Ceruden örnekleri denetlenemedi. Ceruden açık kalmaya devam ediyor. Tekrar deneyin. Denetim başarısız olmaya devam ederse diğer Ceruden örneklerini ve arka plandaki orca serve sunucularını kapatın, ardından güncellemenin çıkışta yüklenmesi için Ceruden'dan çıkın. Sonrasında Ceruden'yı yeniden açın.",
+      "runningInstancesCheckFailed": "Çalışan diğer Ceruden örnekleri denetlenemedi. Ceruden açık kalmaya devam ediyor. Tekrar deneyin. Denetim başarısız olmaya devam ederse diğer Ceruden örneklerini ve arka plandaki ceru serve sunucularını kapatın, ardından güncellemenin çıkışta yüklenmesi için Ceruden'dan çıkın. Sonrasında Ceruden'yı yeniden açın.",
       "serveRestartPrepareFailed": "Denetimli sunucu yeniden başlatması hazırlanamadı. Ceruden çalışmaya devam ediyor.",
-      "serveNotSupervised": "Bu orca serve işlemi güncelleme destekli bir denetleyici tarafından başlatılmadı. Çalışır durumda bırakın ve Ceruden'yı hizmet yöneticisi üzerinden güncelleyin.",
+      "serveNotSupervised": "Bu ceru serve işlemi güncelleme destekli bir denetleyici tarafından başlatılmadı. Çalışır durumda bırakın ve Ceruden'yı hizmet yöneticisi üzerinden güncelleyin.",
       "serveUpdateIncomplete": "Sunucu güncellemesi tamamlanmadı: {{reason}}"
     },
     "automatic": {
@@ -29193,7 +29193,7 @@
       "observedTime": "Son gözlem: {{time}}",
       "retry": "Yeniden dene",
       "loading": "Terminaller yükleniyor…",
-      "noLocalOrcaPtys": "Yerel Ceruden PTY'si yok",
+      "noLocalCerudenPtys": "Yerel Ceruden PTY'si yok",
       "openNamed": "{{terminal}} terminalini aç",
       "endNamed": "{{terminal}} terminalini sonlandır",
       "endShort": "Sonlandır",
@@ -29235,7 +29235,7 @@
     "refresh": "Yenile",
     "killFailed": "Terminal sonlandırılamadı. Son gözlemlenen oturumlar korunur.",
     "owner": {
-      "orca": "Ceruden",
+      "ceruden": "Ceruden",
       "browser": "Tarayıcı",
       "agents": "Ajanlar",
       "otherTerminals": "Diğer terminaller",
@@ -29630,13 +29630,13 @@
       "newerSchema": "Bu profil Ceruden'nın daha yeni bir sürümünde kaydedilmiş. O sürümle veya daha yeni bir sürümle açın. Profiliniz değiştirilmedi.",
       "revisionConflict": "Ceruden başlatılırken etkin profil değişti. Bu profili kullanan diğer Ceruden işlemlerini kapatın, ardından Ceruden'yı yeniden başlatın.",
       "writerUnavailable": "Ceruden'da profil kaydı başlatılamadı. Ceruden'yı yeniden başlatın; sorun devam ederse bu derlemeyi onarın veya yeniden yükleyin.",
-      "walDirectorySettings": "Ceruden CLI için {{cliSetting}} değişkenini, orcad uygulamasını doğrudan başlatıyorsanız {{serverSetting}} değişkenini ayarlayın.",
+      "walDirectorySettings": "Ceruden CLI için {{cliSetting}} değişkenini, cerudend uygulamasını doğrudan başlatıyorsanız {{serverSetting}} değişkenini ayarlayın.",
       "walLocalDirectory": "Verilerin kalıcı olarak saklandığı yerel bir diskte, yalnızca sizin erişebildiğiniz ve yazabildiğiniz bir dizin kullanın. Boş bir dizin kullanırsanız yeni bir profil oluşturulur.",
       "walSharedMemoryUnavailable": "Ceruden, {{directory}} dizininde SQLite WAL paylaşımlı belleğini kullanamadı.",
       "walUnsupportedMounts": "Bu durum NFS, SMB, SSHFS veya diğer FUSE bağlama noktalarında görülebilir ve veritabanının bozuk olduğu anlamına gelmez.",
       "publicationUnavailable": "Profil durumu Ceruden tarafından {{directory}} konumuna güvenli bir şekilde kaydedilemedi.",
       "publicationNeedsHardLinks": "Bu konum sabit bağlantıları desteklemeli ve Ceruden'nın bunları oluşturma izni olmalıdır.",
-      "publicationMoveData": "Klasör izinlerini kontrol etmeden veya Ceruden veri dizininin tamamını APFS, NTFS ya da ext4 gibi sabit bağlantıları destekleyen yazılabilir bir yerel dosya sistemine taşımadan önce Ceruden ve orcad uygulamalarını kapatın.",
+      "publicationMoveData": "Klasör izinlerini kontrol etmeden veya Ceruden veri dizininin tamamını APFS, NTFS ya da ext4 gibi sabit bağlantıları destekleyen yazılabilir bir yerel dosya sistemine taşımadan önce Ceruden ve cerudend uygulamalarını kapatın.",
       "publicationKeepFiles": "Özgün dizini ve tüm kurtarma dosyalarını saklayın."
     }
   },
@@ -29709,22 +29709,22 @@
       "asleep": "Uykuda"
     },
     "remoteServerPairingErrors": {
-      "invalidPairingCode": "Geçersiz eşleştirme kodu. orca://pair?... biçiminde bir URL veya salt eşleştirme verisi bekleniyor.",
+      "invalidPairingCode": "Geçersiz eşleştirme kodu. ceruden://pair?... biçiminde bir URL veya salt eşleştirme verisi bekleniyor.",
       "selfPairingCode": "Bu eşleştirme kodu bu Ceruden örneğinin kendisi içindir. Kodu diğer bilgisayarda oluşturun.",
-      "managedDeployment": "Ceruden bu sunucuyu sizin için bir SSH sunucusunda çalıştırır; eşleştirmesi burada değiştirilemez veya kaldırılamaz. Hizmetten çıkarmak için `orca environment stop --environment <name> --yes` komutunu çalıştırın ya da Ayarlar > SSH sunucularınızda Ceruden bölümünü kullanın; SSH sunucusu artık yoksa `orca environment forget --environment <name> --yes` komutunu çalıştırın.",
-      "wslHostDeployment": "Ceruden bu sunucuyu sizin için bir WSL dağıtımında çalıştırır; eşleştirmesi burada değiştirilemez veya kaldırılamaz. WSL ana makinesini Ceruden'da kaldırın ya da dağıtımıyla iletişim kurmadan kaldırmak için `orca environment forget --environment <name> --yes` komutunu çalıştırın.",
+      "managedDeployment": "Ceruden bu sunucuyu sizin için bir SSH sunucusunda çalıştırır; eşleştirmesi burada değiştirilemez veya kaldırılamaz. Hizmetten çıkarmak için `ceru environment stop --environment <name> --yes` komutunu çalıştırın ya da Ayarlar > SSH sunucularınızda Ceruden bölümünü kullanın; SSH sunucusu artık yoksa `ceru environment forget --environment <name> --yes` komutunu çalıştırın.",
+      "wslHostDeployment": "Ceruden bu sunucuyu sizin için bir WSL dağıtımında çalıştırır; eşleştirmesi burada değiştirilemez veya kaldırılamaz. WSL ana makinesini Ceruden'da kaldırın ya da dağıtımıyla iletişim kurmadan kaldırmak için `ceru environment forget --environment <name> --yes` komutunu çalıştırın.",
       "sshAccessChangePending": "Bu sunucunun SSH erişimi değişikliği tamamlanamadı. Eşleştirmesini değiştirmeden veya sunucuyu kaldırmadan önce Ayarlar > Uzak Ceruden Sunucuları > Eşleştirilmiş sunucular için SSH erişimi bölümünden yeniden deneyin veya iptal edin.",
       "sshAccessLinked": "Eşleştirmesini değiştirmeden veya sunucuyu kaldırmadan önce Ayarlar > Uzak Ceruden Sunucuları > Eşleştirilmiş sunucular için SSH erişimi bölümünden bu sunucunun SSH erişimi bağlantısını kaldırın.",
       "alreadyPairedCloudWorkspace": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş. Devam ettirildiğinde sunucuyu yeniden eşleştiren bir bulut çalışma alanına ait.",
       "alreadyPairedCloudIdentity": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş. Bulut çalışma alanının sunucusu bu sunucunun kimliğini yeniden kullandığı için kaydedilmedi.",
       "alreadyPairedWslHost": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş. Ceruden bu sunucuyu bir WSL ana makinesi olarak yönetir; bu nedenle eşleştirmesi burada değiştirilemez.",
-      "alreadyPairedManagedDeployment": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş. Ceruden bu sunucuyu sizin için bir SSH sunucusunda çalıştırır; eşleştirmesi burada değiştirilemez veya kaldırılamaz. Hizmetten çıkarmak için `orca environment stop --environment <name> --yes` komutunu çalıştırın ya da Ayarlar > SSH sunucularınızda Ceruden bölümünü kullanın; SSH sunucusu artık yoksa `orca environment forget --environment <name> --yes` komutunu çalıştırın.",
+      "alreadyPairedManagedDeployment": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş. Ceruden bu sunucuyu sizin için bir SSH sunucusunda çalıştırır; eşleştirmesi burada değiştirilemez veya kaldırılamaz. Hizmetten çıkarmak için `ceru environment stop --environment <name> --yes` komutunu çalıştırın ya da Ayarlar > SSH sunucularınızda Ceruden bölümünü kullanın; SSH sunucusu artık yoksa `ceru environment forget --environment <name> --yes` komutunu çalıştırın.",
       "alreadyPairedSshAccessChangePending": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş. Bu sunucunun SSH erişimi değişikliği tamamlanamadı. Eşleştirmesini değiştirmeden veya sunucuyu kaldırmadan önce Ayarlar > Uzak Ceruden Sunucuları > Eşleştirilmiş sunucular için SSH erişimi bölümünden yeniden deneyin veya iptal edin.",
       "alreadyPairedSshAccessLinked": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş. Eşleştirmesini değiştirmeden veya sunucuyu kaldırmadan önce Ayarlar > Uzak Ceruden Sunucuları > Eşleştirilmiş sunucular için SSH erişimi bölümünden bu sunucunun SSH erişimi bağlantısını kaldırın.",
       "alreadyPairedAddAgain": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş. Bağlantısını güncellemek için Ayarlar > Uzak Ceruden Sunucuları bölümünden yeniden ekleyin.",
       "alreadyPairedUnreadable": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş, ancak sunucunun kayıtlı ayarları Ceruden'nın bu sürümünde okunamıyor.",
       "nameTaken": "\"{{name}}\" adlı bir sunucu zaten var.",
-      "idNeedsNewerOrca": "Bu kimliğe sahip bir sunucu, Ceruden'nın daha yeni bir sürümünü gerektiren bir biçimde zaten var.",
+      "idNeedsNewerCeruden": "Bu kimliğe sahip bir sunucu, Ceruden'nın daha yeni bir sürümünü gerektiren bir biçimde zaten var.",
       "hostSaveFailed": "Ceruden sunucuyu doğruladı ancak sunucu kaydedilemedi. Yerel ayar depolamasını kontrol edip yeniden deneyin.",
       "repairSaveFailed": "Ceruden sunucuyu doğruladı ancak yeni eşleştirme kaydedilemedi. Yerel ayar depolamasını kontrol edip yeniden deneyin.",
       "repairCloudWorkspace": "Bu sunucu, devam ettirildiğinde onu yeniden eşleştiren bir bulut çalışma alanına ait."
@@ -30215,13 +30215,13 @@
     },
     "setupTrust": {
       "reviewTitle": "Bu otomasyonun yeni kurulum komutları onaylansın mı?",
-      "reviewBody": "Dalının <code>orca.yaml</code> kurulum komutları değiştiği için bir çalıştırma kurulumu atladı. Onaylarsanız sonraki çalıştırmalar bu komutları kullanır. Yalnızca <repo/> deposuna güveniyorsanız onaylayın.",
+      "reviewBody": "Dalının <code>ceruden.yaml</code> kurulum komutları değiştiği için bir çalıştırma kurulumu atladı. Onaylarsanız sonraki çalıştırmalar bu komutları kullanır. Yalnızca <repo/> deposuna güveniyorsanız onaylayın.",
       "approved": "Kurulum onaylandı. Bu otomasyonun sonraki çalıştırmaları onu çalıştıracak.",
-      "skippedSinceApproved": "Dalının orca.yaml kurulum komutları değiştiği için bu çalıştırmada kurulum çalışmadı. Komutlar o zamandan beri onaylandı; sonraki çalıştırmalar onları çalıştıracak.",
-      "skippedReview": "Kurulum çalışmadı: bu çalıştırmanın dalındaki orca.yaml kurulum komutları bu otomasyon için onaylananlardan farklı. Sonraki çalıştırmalarda kurulumun çalışması için onları inceleyin.",
+      "skippedSinceApproved": "Dalının ceruden.yaml kurulum komutları değiştiği için bu çalıştırmada kurulum çalışmadı. Komutlar o zamandan beri onaylandı; sonraki çalıştırmalar onları çalıştıracak.",
+      "skippedReview": "Kurulum çalışmadı: bu çalıştırmanın dalındaki ceruden.yaml kurulum komutları bu otomasyon için onaylananlardan farklı. Sonraki çalıştırmalarda kurulumun çalışması için onları inceleyin.",
       "reviewAction": "Kurulumu incele",
       "listSkipped": "Kurulum atlandı",
-      "listSkippedTitle": "Dalının orca.yaml kurulum komutları değiştiği için son çalıştırma kurulumu atladı. Eylemler menüsünden inceleyin."
+      "listSkippedTitle": "Dalının ceruden.yaml kurulum komutları değiştiği için son çalıştırma kurulumu atladı. Eylemler menüsünden inceleyin."
     },
     "botTarget": {
       "hostNeedsUpdate": "Botlarının otomasyon kullanabilmesi için {host} üzerindeki Ceruden sunucusunu güncelleyin.",
@@ -30611,7 +30611,7 @@
       "suspendExitedWithoutCode": "Askıya alma işlemi sona erdi. Çıkış kodu bilinmiyor.",
       "resumeExited": "Sürdürme işlemi {{exitCode}} çıkış koduyla sona erdi.",
       "resumeExitedWithoutCode": "Sürdürme işlemi sona erdi. Çıkış kodu bilinmiyor.",
-      "recipeTimedOut": "Kurulum tarifinin {{mode}} adımı {{timeout}} içinde tamamlanmadığı için Ceruden adımı durdurdu. Tarifin çıktısını kontrol edin. Daha fazla süre gerekiyorsa orca.yaml dosyasında timeoutSeconds değerini artırın.",
+      "recipeTimedOut": "Kurulum tarifinin {{mode}} adımı {{timeout}} içinde tamamlanmadığı için Ceruden adımı durdurdu. Tarifin çıktısını kontrol edin. Daha fazla süre gerekiyorsa ceruden.yaml dosyasında timeoutSeconds değerini artırın.",
       "provisionInterrupted": "Sanal makine oluşturulurken Ceruden durdu. Sağlayıcıda ayrılmış olabilecek kaynakları serbest bırakmak için sanal makineyi silin."
     }
   },
@@ -31233,7 +31233,7 @@
         "noAgents": "Ajan yok",
         "noAgentsAvailable": "Kullanılabilir ajan yok",
         "pictureLoading": "Görsel yükleniyor…",
-        "updateOrca": "Ceruden’yı güncelleyin"
+        "updateCeruden": "Ceruden’yı güncelleyin"
       },
       "agentClaude": "Claude Code",
       "hostUnreachable": "{{host}} adresine ulaşılamıyor",
@@ -31296,7 +31296,7 @@
       "wslSetup": {
         "waiting": "{{distro}} bekleniyor…",
         "starting": "{{distro}} başlatılıyor",
-        "installing": "Ceruden'nın sunucusu ~/.orca-remote konumuna yükleniyor",
+        "installing": "Ceruden'nın sunucusu ~/.ceruden-remote konumuna yükleniyor",
         "connecting": "Bağlanıyor",
         "findingAgents": "{{distro}} içinde ajanlar aranıyor",
         "installingHint": "İlk seferde Linux Node çalışma zamanı da indirilir.",
@@ -32491,7 +32491,7 @@
       "computerFoot": "Bağlayıcıları, araçları ve dosyaları bu bilgisayarda bulunur.",
       "pairedServer": "Eşleştirilmiş sunucu · Bu botun sohbetlerini, araçlarını ve otomasyonlarını çalıştırır",
       "thisComputerDetail": "Bu bilgisayar",
-      "orcaAccount": "Ceruden hesabı",
+      "cerudenAccount": "Ceruden hesabı",
       "folder": "Klasör",
       "copyPath": "Yolu kopyala",
       "topicFiles": "Konu dosyaları",
@@ -32543,7 +32543,7 @@
         "origin": "{{who}} tarafından paylaşılan bağlantıdan",
         "originAnonymous": "Paylaşılan bağlantıdan",
         "back": "Geri",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…"
+        "linkPlaceholder": "https://app.ceruden.com/bots/share/…"
       },
       "signInToPublish": "Yayımlamak için oturum aç",
       "stopSharing": "Paylaşımı durdur",
@@ -33105,9 +33105,9 @@
       "importSetupFile": "Dosyayı içe aktar",
       "hostChoice": {
         "description": "{{bot}} botunun Gmail, Takvim ve Drive hesaplarınıza nasıl giriş yapacağını seçin.",
-        "orca": "Ceruden’da barındırılıyor",
+        "ceruden": "Ceruden’da barındırılıyor",
         "soon": "Yakında",
-        "orcaNote": "Google ile oturum açın.",
+        "cerudenNote": "Google ile oturum açın.",
         "self": "Kendi sunucunuzda",
         "selfNote": "Kendi Google uygulamanız.",
         "continue": "Devam et"
@@ -33186,7 +33186,7 @@
         "refusedOrgInternal": "Bu Google uygulaması yalnızca kendi şirketiyle sınırlıdır. O şirkete ait bir hesapla oturum açın.",
         "pasteWholeAddress": "Bu adres, Ceruden’nın az önce bu bilgisayarda başlattığı Google oturum açma işlemine ait değil. Ceruden’da yeniden başlatın. Tarayıcıdaki adresin tamamını yapıştırın.",
         "refusedOther": "Google oturum açma işlemini reddetti ({{reason}}).",
-        "notForThisOrca": "Bu oturum açma işlemi bu Ceruden örneği için değil. Ceruden’ya dönüp yeniden deneyin."
+        "notForThisCeruden": "Bu oturum açma işlemi bu Ceruden örneği için değil. Ceruden’ya dönüp yeniden deneyin."
       }
     },
     "notices": {
@@ -33343,12 +33343,12 @@
         "anotherWay": "Başka bir yolla kur"
       },
       "postAs": {
-        "orcaUser": "Ceruden kullanıcısı",
+        "cerudenUser": "Ceruden kullanıcısı",
         "thisComputer": "Bu bilgisayar",
         "caption": "Bu botun Slack yazışmalarında",
         "approve": "Slack’te onayla",
         "cancel": "İptal",
-        "viaOrca": "{{name}} (Ceruden aracılığıyla)",
+        "viaCeruden": "{{name}} (Ceruden aracılığıyla)",
         "app": "UYGULAMA",
         "sample": "Ondan sonra yayımla",
         "line": "Ceruden’dan bir Slack yazışmasına verdiğiniz yanıt <picker>{{name}}</picker> adına gönderilir",
@@ -33601,7 +33601,7 @@
         "wrongAccount": "Oturum açma işlemi başka bir Ceruden hesabından başlatılmış. Linear’ı bu hesaptan yeniden bağlayın.",
         "replaced": "Linear bağlantısı tamamlanmadı. Sonradan başlatılan bir Linear veya GitHub bağlantısı bu işlemin yerini almış olabilir. Baştan başlayın."
       },
-      "howToAsk": "Bir sorunda <code>@Orca {{handle}}</code> yazarak bottan bahsedin veya <code>bot:{{handle}}</code> etiketini ekleyin.",
+      "howToAsk": "Bir sorunda <code>@Ceruden {{handle}}</code> yazarak bottan bahsedin veya <code>bot:{{handle}}</code> etiketini ekleyin.",
       "connect": {
         "who": "{{workspace}} çalışma alanında {{name}}",
         "button": "Linear'ı bağla",
@@ -34005,7 +34005,7 @@
       "wontStart": "Başlamaz",
       "finishInBrowser": "Tarayıcıda tamamla",
       "cantReach": "Ulaşılamıyor",
-      "signInOrca": "Claude ve Codex ile çalışır",
+      "signInCeruden": "Claude ve Codex ile çalışır",
       "finishing": "Oturum açma tamamlanıyor…",
       "updateHost": "Uygulamalarda oturum açmak için {{host}} üzerindeki Ceruden'yı güncelleyin",
       "updateServer": "Uygulamalarda oturum açmak için sunucudaki Ceruden'yı güncelleyin",
@@ -34154,7 +34154,7 @@
         "body": "{{firstName}} artık {{agent}} ajanına erişemeyecek ve cihazlarının bağlantısı kesilecek. Bilgisayarınızdaki çalışma alanı terminalleriyle birlikte kapanacak ve bu kişi için oluşturulan otomasyonlar duraklatılacak. Sohbetleri kalacak.",
         "confirm": "Erişimi kaldır"
       },
-      "addPlaceholderOrca": "E-posta veya Ceruden hesabı",
+      "addPlaceholderCeruden": "E-posta veya Ceruden hesabı",
       "namesAnd": " ve ",
       "namesAndOneOther": "{{first}}, {{second}} ve 1 kişi daha",
       "namesAndOthers": "{{first}}, {{second}} ve {{count}} kişi daha",
@@ -34237,7 +34237,7 @@
         "linked": "Discord bağlandı.",
         "waiting": "Discord hesabını bağlama işlemini tarayıcınızda tamamlayın…"
       },
-      "howToAsk": "Bir ileti dizisi başlatmak için kanalda <code>@Orca</code> etiketini kullanın veya doğrudan bu botu seçmek için <code>@Orca {{handle}}</code> yazın. Devam etmek için ileti dizisinde yanıt verin.",
+      "howToAsk": "Bir ileti dizisi başlatmak için kanalda <code>@Ceruden</code> etiketini kullanın veya doğrudan bu botu seçmek için <code>@Ceruden {{handle}}</code> yazın. Devam etmek için ileti dizisinde yanıt verin.",
       "connection": {
         "installedBy": "yükleyen: {{name}}",
         "yourDefaultHere": "Buradaki varsayılanınız: {{name}}",
@@ -34268,8 +34268,8 @@
       },
       "account": {
         "title": "Discord",
-        "descriptionOnHost": "{{host}} üzerinde ad belirtmeden @Orca etiketini kullandığınızda seçilecek kişisel varsayılanınız.",
-        "description": "Her sunucu ve doğrudan mesajlar için, ad belirtmeden @Orca etiketini kullandığınızda seçilecek kişisel varsayılanınız.",
+        "descriptionOnHost": "{{host}} üzerinde ad belirtmeden @Ceruden etiketini kullandığınızda seçilecek kişisel varsayılanınız.",
+        "description": "Her sunucu ve doğrudan mesajlar için, ad belirtmeden @Ceruden etiketini kullandığınızda seçilecek kişisel varsayılanınız.",
         "disconnectTitle": "{{server}} sunucusunun bağlantısı kesilsin mi?",
         "disconnectNote": "{{server}} sunucusunun Ceruden hesabınızla bağlantısını keser. Hesabınızdaki başka bir bilgisayarın bu sunucuyu hâlâ kullanmadığından emin olun. Başka bir Ceruden hesabı hâlâ kullanıyorsa Ceruden Discord'da kalır.",
         "disconnect": "Bağlantıyı kes",
@@ -34293,10 +34293,10 @@
       "openIn": "Şurada aç…",
       "regularBrowser": "Bu bilgisayardaki normal tarayıcı",
       "regularSignIn": "Normal tarayıcınızda {{service}} oturumu açma.",
-      "localOrcaBrowser": "Bu bilgisayardaki Ceruden tarayıcısı",
-      "localOrcaSignIn": "Bu bilgisayardaki Ceruden'da {{service}} oturumu açma.",
-      "pairedOrcaBrowser": "{{host}} üzerindeki Ceruden tarayıcısı",
-      "pairedOrcaSignIn": "{{host}} için Ceruden'da {{service}} oturumu açma.",
+      "localCerudenBrowser": "Bu bilgisayardaki Ceruden tarayıcısı",
+      "localCerudenSignIn": "Bu bilgisayardaki Ceruden'da {{service}} oturumu açma.",
+      "pairedCerudenBrowser": "{{host}} üzerindeki Ceruden tarayıcısı",
+      "pairedCerudenSignIn": "{{host}} için Ceruden'da {{service}} oturumu açma.",
       "copyLink": "Bağlantıyı kopyala",
       "copyLinkDetail": "Başka bir tarayıcıda veya cihazda açın."
     },
@@ -35014,7 +35014,7 @@
     "suggestionInstall": "Yükle",
     "suggestionUse": "Kullan",
     "browseOnline": "Gözat",
-    "browseOnlineLabel": "orca.dev üzerinde topluluk çevirilerine göz atın (tarayıcınızda açılır)"
+    "browseOnlineLabel": "ceruden.com üzerinde topluluk çevirilerine göz atın (tarayıcınızda açılır)"
   },
   "backgroundWorkerPaused": {
     "title": "Bazı arka plan işleri art arda çöktüğü için duraklatıldı",
@@ -35022,7 +35022,7 @@
     "retry": "Yeniden dene"
   },
   "perfNotices": {
-    "orcaChatHistory": {
+    "cerudenChatHistory": {
       "review": "Ayarı incele",
       "deleting": "Eski sohbetler siliniyor…",
       "changeSetting": "Ayarı değiştir",
@@ -35427,7 +35427,7 @@
       "resumeAll": "Tümünü sürdür",
       "retry": "Yeniden dene",
       "open": "Aç",
-      "orca": "Ceruden",
+      "ceruden": "Ceruden",
       "servers": "Sunucular",
       "skills": "Beceriler",
       "resumingProgress": "Sürdürülüyor {{done}}/{{total}}",
@@ -35515,7 +35515,7 @@
   },
   "files": {
     "changedFile": {
-      "openInOrcaBrowserToSide": "Ceruden Tarayıcısında Yanda Aç",
+      "openInCerudenBrowserToSide": "Ceruden Tarayıcısında Yanda Aç",
       "openMarkdownPreviewToSide": "Markdown Önizlemesini Yanda Aç"
     },
     "fileMutationOwnership": {
@@ -35561,7 +35561,7 @@
       "cancel": "İptal"
     }
   },
-  "orcaProfiles": {
+  "cerudenProfiles": {
     "reopenNotice": {
       "okButton": "Tamam",
       "detail": "Tamamlamak için Ceruden'yı yeniden açın.",
@@ -35601,21 +35601,21 @@
     "callback": {
       "couldNotSignIn": "Oturum açılamadı",
       "returnAndTryAgain": "Ceruden’ya dönüp yeniden deneyin.",
-      "closeTabReturnOrca": "Bu sekmeyi kapatıp Ceruden’ya dönebilirsiniz.",
+      "closeTabReturnCeruden": "Bu sekmeyi kapatıp Ceruden’ya dönebilirsiniz.",
       "nothingToFinish": "Burada tamamlanacak bir işlem yok. Ceruden’ya dönün.",
-      "notForThisOrca": "Bu oturum açma işlemi bu Ceruden örneği için değil. Ceruden’ya dönüp yeniden deneyin.",
+      "notForThisCeruden": "Bu oturum açma işlemi bu Ceruden örneği için değil. Ceruden’ya dönüp yeniden deneyin.",
       "stoppedWaiting": "Ceruden bu oturum açma işlemini beklemeyi durdurdu. Yeniden oturum açmak için Ceruden’ya dönün.",
       "alreadyReturned": "Bu oturum açma işlemi zaten tamamlanıp geri döndü. Ceruden’ya dönün.",
       "htmlLang": "tr",
       "closeTabReturnApp": "Bu sekmeyi kapatıp uygulamaya dönebilirsiniz.",
-      "orcaCancelled": "Ceruden oturum açma işlemi iptal edildi",
-      "orcaFailed": "Ceruden oturum açma işlemini tamamlayamadı",
+      "cerudenCancelled": "Ceruden oturum açma işlemi iptal edildi",
+      "cerudenFailed": "Ceruden oturum açma işlemini tamamlayamadı",
       "tryAgainWithError": "Ceruden’ya dönüp yeniden deneyin. ({{error}})",
-      "invalidOrcaResponse": "Geçersiz Ceruden oturum açma yanıtı.",
-      "orcaCancelledMessage": "Ceruden oturum açma işlemi iptal edildi.",
-      "orcaFailedTryAgain": "Ceruden oturum açma işlemi başarısız oldu. Ceruden’ya dönüp yeniden deneyin.",
-      "checkInOrca": "Oturum açma işleminin tamamlanıp tamamlanmadığını kontrol etmek için Ceruden’ya dönün.",
-      "finishingInOrca": "Ceruden’da tamamlanıyor"
+      "invalidCerudenResponse": "Geçersiz Ceruden oturum açma yanıtı.",
+      "cerudenCancelledMessage": "Ceruden oturum açma işlemi iptal edildi.",
+      "cerudenFailedTryAgain": "Ceruden oturum açma işlemi başarısız oldu. Ceruden’ya dönüp yeniden deneyin.",
+      "checkInCeruden": "Oturum açma işleminin tamamlanıp tamamlanmadığını kontrol etmek için Ceruden’ya dönün.",
+      "finishingInCeruden": "Ceruden’da tamamlanıyor"
     }
   },
   "connectors": {
@@ -35660,7 +35660,7 @@
     "avail": "Ceruden güncellemesi",
     "details": "Ayrıntılar",
     "dl": "İndiriliyor %{{p}}",
-    "orcaFail": "Ceruden güncellenemedi",
+    "cerudenFail": "Ceruden güncellenemedi",
     "prep": "Hazırlanıyor…",
     "ready": "Ceruden hazır",
     "readyTitle": "Ceruden v{{v}} hazır",
@@ -35754,9 +35754,9 @@
     "antigravityKeychainUnanswered": "Anahtar Zinciri yanıt vermedi. Kilidini açıp tekrar deneyin.",
     "antigravityKeychainDenied": "Ceruden'nın Anahtar Zinciri'ndeki agy oturumuna erişimi reddedildi. Hesapları göstermek veya değiştirmek için sorulduğunda izin verin.",
     "antigravityMultipleSignInRequests": "Antigravity birden fazla Google oturum açma isteği başlattı.",
-    "orcaAccountCertificateFailed": "Ceruden oturum açma sunucusunun sertifikasını doğrulayamadı ({{code}}). Ağ veya proxy ayarlarınızı kontrol edin.",
-    "orcaAccountOrgPolicyInvalid": "Bu cihazda geçersiz bir kuruluş ilkesi var ({{error}}). BT yöneticinizle iletişime geçin.",
-    "orcaAccountOrgNotApproved": "Bu cihaz kuruluşunuz tarafından yönetiliyor. Onaylı bir kuruluşa ait bir hesapla oturum açın.",
+    "cerudenAccountCertificateFailed": "Ceruden oturum açma sunucusunun sertifikasını doğrulayamadı ({{code}}). Ağ veya proxy ayarlarınızı kontrol edin.",
+    "cerudenAccountOrgPolicyInvalid": "Bu cihazda geçersiz bir kuruluş ilkesi var ({{error}}). BT yöneticinizle iletişime geçin.",
+    "cerudenAccountOrgNotApproved": "Bu cihaz kuruluşunuz tarafından yönetiliyor. Onaylı bir kuruluşa ait bir hesapla oturum açın.",
     "gitAmInProgress": "Commit yapmadan önce devam eden git am işlemini tamamlayın veya iptal edin.",
     "noMergeInProgress": "Devam eden bir birleştirme yok.",
     "rebaseStateChanged": "Denetim sırasında rebase durumu değişti.",

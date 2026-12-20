@@ -85,12 +85,12 @@ export async function callPlugins<T>(
   }
 }
 
-/** Development folders are paths on the Orca host, which may not be this machine. */
+/** Development folders are paths on the Ceruden host, which may not be this machine. */
 export function resolveHostPluginPath(ctx: HandlerContext, value: string): string {
-  if (process.env.ORCA_CLI_CWD) {
+  if (process.env.CERUDEN_CLI_CWD) {
     throw new RuntimeClientError(
       'invalid_environment',
-      'This shell forwards orca to an Ceruden host on another machine, which cannot read this folder. Run the command on the machine that runs Ceruden, or pass --environment for an Ceruden server that has the folder.'
+      'This shell forwards ceruden to an Ceruden host on another machine, which cannot read this folder. Run the command on the machine that runs Ceruden, or pass --environment for an Ceruden server that has the folder.'
     )
   }
   if (isAbsolute(value)) {
@@ -131,7 +131,7 @@ function formatDevLoad(result: DevLoadResult): string {
   return [
     `${result.added ? 'Loaded' : 'Reloaded'} ${result.pluginKey} from ${result.path} (${how}).`,
     result.plugin ? formatPluginRow(result.plugin) : '',
-    'Ceruden reloads it (and restarts its worker) when its files change; `orca plugin logs` shows what it printed.'
+    'Ceruden reloads it (and restarts its worker) when its files change; `ceru plugin logs` shows what it printed.'
   ]
     .filter(Boolean)
     .join('\n')
@@ -171,7 +171,7 @@ export function requirePluginKey(ctx: HandlerContext): string {
   if (!key || !isQualifiedPluginKey(key)) {
     throw new RuntimeClientError(
       'invalid_argument',
-      'Pass a plugin key such as acme.dusk; `orca plugin list` shows them.'
+      'Pass a plugin key such as acme.dusk; `ceru plugin list` shows them.'
     )
   }
   return key

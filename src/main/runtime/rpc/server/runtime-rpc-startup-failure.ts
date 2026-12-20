@@ -1,4 +1,4 @@
-// @protected-copy: this copy fills the native "Orca CLI unavailable" message box.
+// @protected-copy: this copy fills the native "Ceruden CLI unavailable" message box.
 import type { RuntimeRpcStartErrorClass } from '../../../../shared/telemetry/schemas/telemetry-daemon-event-schemas'
 import { translateMain } from '../../../i18n/main-i18n'
 import { track } from '../../../telemetry/client'
@@ -119,7 +119,7 @@ export function createRuntimeRpcStartupFailureDialogOptions(
     ),
     detail: translateMain(
       'runtimeRpc.startupFailure.detail',
-      'Ceruden will continue to work, but commands such as orca status, orca terminal, and orchestration are unavailable for this session.\n\n{{guidance}}\n\nCause: {{cause}}',
+      'Ceruden will continue to work, but commands such as ceru status, ceru terminal, and orchestration are unavailable for this session.\n\n{{guidance}}\n\nCause: {{cause}}',
       { cause, guidance: translateMain(key, fallback) }
     )
   }

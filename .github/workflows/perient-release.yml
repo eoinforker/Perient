@@ -115,7 +115,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      CERUDEN_BACKGROUND_LAUNCH: '1'
       NODE_OPTIONS: --max-old-space-size=4096
       ALLOW_UNSIGNED: ${{ needs.preflight.outputs.allow_unsigned }}
     steps:
@@ -187,13 +187,13 @@ jobs:
           TARGET_ARCH: ${{ matrix.arch }}
         run: |
           set -euo pipefail
-          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs "darwin-${TARGET_ARCH}"
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/cerudend-distribution/prebuilds/pinned-node-downloads.mjs "darwin-${TARGET_ARCH}"
           node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
 
       - name: Package macOS installers
         shell: bash
         env:
-          ORCA_MAC_RELEASE: '1'
+          CERUDEN_MAC_RELEASE: '1'
           PERIENT_MAC_RELEASE: '1'
           PERIENT_ALLOW_UNSIGNED: ${{ needs.preflight.outputs.allow_unsigned == 'true' && '1' || '0' }}
           CSC_IDENTITY_AUTO_DISCOVERY: ${{ needs.preflight.outputs.allow_unsigned == 'true' && 'false' || 'true' }}
@@ -260,7 +260,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 90
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      CERUDEN_BACKGROUND_LAUNCH: '1'
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - name: Checkout repository
@@ -334,7 +334,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      CERUDEN_BACKGROUND_LAUNCH: '1'
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - name: Checkout repository

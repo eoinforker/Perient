@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { CerudenRuntimeService } from '../../../../ceruden-runtime'
 import type { OrchestrationEntryCaller } from '../../../../orchestration/addressing/orchestration-caller-identity'
 import type { PeerMailMessageRow } from '../../../../orchestration/db/federation/peer-mail-store'
 import type { MessageRow } from '../../../../orchestration/db/orchestration-records'
@@ -28,9 +28,9 @@ import { replySubject } from '../../../../../../shared/orchestration/mailbox/rep
 
 const NOTHING_SENT = { effectsApplied: false } as const
 
-/** A reply to mail that came from another Orca goes back over that mail's conversation. */
+/** A reply to mail that came from another Ceruden goes back over that mail's conversation. */
 export async function replyOverPeerMail(args: {
-  runtime: OrcaRuntimeService
+  runtime: CerudenRuntimeService
   original: MessageRow
   route: PeerMailMessageRow
   params: { body: string; from?: string; on?: string }

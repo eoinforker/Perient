@@ -1,9 +1,9 @@
-// A terminal working another Orca's Task reads only that Task's mail, so mail addressed to its
+// A terminal working another Ceruden's Task reads only that Task's mail, so mail addressed to its
 // handle on this server is refused before any row is written, never stored where nothing reads it.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { RpcContext } from '../../../core'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { CerudenRuntimeService } from '../../../../ceruden-runtime'
 import { createOrchestrationRpcHarness } from '../rpc-test-harness'
 import { createRootDispatch } from '../../../../orchestration/db/root-dispatch-test-fixture'
 
@@ -19,7 +19,7 @@ const REFUSED = { effectsApplied: false }
 describe('mail to a terminal working another Ceruden Task', () => {
   const harness = createOrchestrationRpcHarness()
   let db: OrchestrationDb
-  let runtime: OrcaRuntimeService
+  let runtime: CerudenRuntimeService
   let ctx: RpcContext
   let livePanes: Record<string, string>
 
@@ -105,7 +105,7 @@ describe('mail to a terminal working another Ceruden Task', () => {
   it('keeps other group deliveries, reports the refused member, and refuses an all-refused group', async () => {
     setup()
     attachLegacy()
-    type TerminalList = Awaited<ReturnType<OrcaRuntimeService['listTerminals']>>
+    type TerminalList = Awaited<ReturnType<CerudenRuntimeService['listTerminals']>>
     const listed = (handles: string[]) => {
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: group addressing reads only handle and worktreeId.
       const list = {

@@ -6,7 +6,7 @@ import type { RuntimeClient } from '../runtime/client'
 import { AUTOMATION_HANDLERS } from './automations'
 
 const NOW = Date.parse('2030-01-01T12:00:00.000Z')
-const PR = 'stablyai/orca#482'
+const PR = 'eoinforker/ceruden#482'
 const OTHER_RULES = [
   'pr_conflicted',
   'pr_merged',
@@ -26,8 +26,8 @@ afterEach(() => {
 
 type Host = { github?: unknown; ciFinished?: boolean }
 
-/** The `automation.create` params `orca automations watch-pr <argv>` sends a host whose bot has
- *  GitHub, on an Orca Cloud that sends github.ci_finished unless the host says otherwise. */
+/** The `automation.create` params `ceru automations watch-pr <argv>` sends a host whose bot has
+ *  GitHub, on an Ceruden Cloud that sends github.ci_finished unless the host says otherwise. */
 async function watchPr(argv: string[], host: Host = {}): Promise<Record<string, unknown>> {
   vi.useFakeTimers({ now: NOW, toFake: ['Date'] })
   const paths = COMMAND_SPECS.flatMap((spec) => specPaths(spec))
@@ -63,7 +63,11 @@ async function watchPr(argv: string[], host: Host = {}): Promise<Record<string, 
 
 describe('automations watch-pr', () => {
   it('creates one wait on ci_finished and every other next-step event, due in 2 hours', async () => {
-    const params = await watchPr(['https://github.com/stablyai/orca/pull/482', '--bot', 'ranger'])
+    const params = await watchPr([
+      'https://github.com/eoinforker/ceruden/pull/482',
+      '--bot',
+      'ranger'
+    ])
     expect(params.on).toMatchObject(rules(['ci_finished', ...OTHER_RULES]))
     expect(params.on).toHaveLength(7)
     expect(params.once).toEqual({ by: Date.parse('2030-01-01T14:00:00.000Z') })
@@ -93,7 +97,7 @@ describe('automations watch-pr', () => {
 
   it('takes a pull request tab link, --for or --by, and the caller name and prompt', async () => {
     const forty = await watchPr([
-      'http://www.github.com/stablyai/orca/pull/482/checks?x=1',
+      'http://www.github.com/eoinforker/ceruden/pull/482/checks?x=1',
       '--bot',
       'ranger',
       '--for',
@@ -107,13 +111,13 @@ describe('automations watch-pr', () => {
     expect(forty.once).toEqual({ by: Date.parse('2030-01-01T13:30:00.000Z') })
     expect(forty.name).toBe('Watch')
     expect(forty.prompt).toMatch(
-      /^Fix attempt 1 of 2\n\n.*deadline came first.*read stablyai\/orca#482 fresh/
+      /^Fix attempt 1 of 2\n\n.*deadline came first.*read eoinforker\/ceruden#482 fresh/
     )
     const by = await watchPr([PR, '--bot', 'ranger', '--by', '2030-01-02T00:00:00Z'])
     expect(by.once).toEqual({ by: Date.parse('2030-01-02T00:00:00Z') })
     for (const tab of ['changes', 'commits/0a1b2c3']) {
       const link = await watchPr([
-        `https://github.com/stablyai/orca/pull/482/${tab}`,
+        `https://github.com/eoinforker/ceruden/pull/482/${tab}`,
         '--bot',
         'ranger'
       ])
@@ -127,7 +131,7 @@ describe('automations watch-pr', () => {
     )
     await expect(watchPr([PR])).rejects.toThrow(/^watch-pr needs --bot <name>$/)
     const refused = (argv: string[]) => watchPr(['--bot', 'ranger', ...argv])
-    for (const pr of ['stablyai/orca', 'a/b#0', 'https://github.com/a/b/issues/1']) {
+    for (const pr of ['eoinforker/ceruden', 'a/b#0', 'https://github.com/a/b/issues/1']) {
       await expect(refused([pr])).rejects.toThrow(/one pull request/)
     }
     for (const length of ['2d', '0m', '9000h', `${'9'.repeat(400)}h`]) {

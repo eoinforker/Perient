@@ -21,8 +21,8 @@ import { isTuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent
 import { isWslUncPath } from '../../../../../shared/file-access/wsl-paths'
 import { callStructuredAgentSession } from '@/runtime/native-chat/requests/structured-agent-session-call'
 import { executionHostIdForStructuredTarget } from '@/runtime/native-chat/session-ownership/structured-agent-session-owner'
-import { NativeChatOrcaStopContext } from '@/components/native-chat/messages/notices/native-chat-orca-stop-context'
-import type { NativeChatOrcaStopView } from '@/components/native-chat/messages/notices/native-chat-orca-stop-context'
+import { NativeChatCerudenStopContext } from '@/components/native-chat/messages/notices/native-chat-ceruden-stop-context'
+import type { NativeChatCerudenStopView } from '@/components/native-chat/messages/notices/native-chat-ceruden-stop-context'
 import { resolveNativeChatSessionContext } from '@/components/native-chat/pane/routing/native-chat-session-context'
 import type { AgentSessionOptionsResult } from '../../../../../shared/agent-session/options/protocol/agent-session-options-result'
 import type { NativeChatMessage } from '../../../../../shared/native-chat/native-chat-types'
@@ -64,7 +64,7 @@ export function NativeChatUsageLimitActionsProvider({
 }: {
   pane: Omit<NativeChatStructuredViewProps, 'mode'>
   directory: NativeChatFileLinkContext | null
-  view: NativeChatOrcaStopView
+  view: NativeChatCerudenStopView
   recovery: {
     readCurrent: boolean
     canSwitchAccount: boolean | undefined
@@ -333,7 +333,7 @@ export function NativeChatUsageLimitActionsProvider({
   )
   return (
     <UsageLimitActionsContext.Provider value={actions}>
-      <NativeChatOrcaStopContext.Provider value={stopView}>
+      <NativeChatCerudenStopContext.Provider value={stopView}>
         <NativeChatDock
           shown={dock.shown}
           active={pane.isVisible}
@@ -350,7 +350,7 @@ export function NativeChatUsageLimitActionsProvider({
             {children}
           </NativeChatUsageLimitDock>
         </NativeChatDock>
-      </NativeChatOrcaStopContext.Provider>
+      </NativeChatCerudenStopContext.Provider>
       {request ? (
         <AgentSessionContinuationDialog
           open

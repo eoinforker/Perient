@@ -173,7 +173,7 @@ function TerminalTextSizeRow({
   )
 }
 
-/** The terminal font sheet: system fonts first, then the ones Orca ships. Picking closes it. */
+/** The terminal font sheet: system fonts first, then the ones Ceruden ships. Picking closes it. */
 export function TerminalFontPicker({
   visible,
   settings,

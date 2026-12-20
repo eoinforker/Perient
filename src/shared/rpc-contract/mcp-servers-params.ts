@@ -68,7 +68,7 @@ export const McpServerProblemsCancel = lazyZodSchema(() =>
   z.object({ requestId: ProblemsRequestId.optional() })
 )
 
-// Orca's own sign-in, run on the host for the calling device. `routed`: the host's listener takes the
+// Ceruden's own sign-in, run on the host for the calling device. `routed`: the host's listener takes the
 // browser's return (the desktop on this computer, or a page routed to it); `paste`: the device sends
 // back the query of the address its browser ended on (or catches it on `callerLoopbackPort`).
 export const McpServerSignInStart = lazyZodSchema(() =>
@@ -118,7 +118,7 @@ export const McpServerMove = lazyZodSchema(() =>
   })
 )
 
-// The agents whose own MCP file Orca keeps its servers in, with the user's consent.
+// The agents whose own MCP file Ceruden keeps its servers in, with the user's consent.
 export const McpServerAgentFilesAllow = lazyZodSchema(() =>
   z.object({
     agent: z.enum(MCP_FILE_AGENTS),
@@ -126,7 +126,7 @@ export const McpServerAgentFilesAllow = lazyZodSchema(() =>
   })
 )
 
-// `orca mcp connect` in an agent's own MCP file: the workspace its session runs in (null for none),
+// `ceru mcp connect` in an agent's own MCP file: the workspace its session runs in (null for none),
 // its folder (whose own MCP files may name the server too), and who is calling, so a Look around or a
 // bot that hasn't opted in gets nothing.
 export const McpServerConnect = lazyZodSchema(() =>
@@ -162,7 +162,7 @@ export const McpServerSetSharedProcess = lazyZodSchema(() =>
   z.object({ id: ServerId, enabled: z.boolean() })
 )
 
-// Sessions still on an older list: how many, and how many Orca can restart in place.
+// Sessions still on an older list: how many, and how many Ceruden can restart in place.
 export const McpServerSessions = lazyZodSchema(() => z.object({}))
 
 export type McpServerAddParams = z.infer<typeof McpServerAdd>
