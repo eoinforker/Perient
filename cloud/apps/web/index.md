@@ -4,7 +4,7 @@
 
 Ceruden (`ceruden.com`, `ceruden://`) is an open-source (MIT) Design Engineering ADE built on Ceruden, guided by **Cerufox**. Inspect live apps with pixel rulers and Before/After diffs, ideate on zero-folder Blank Canvas artboards, orchestrate multi-model swarms through the Harness HUD, manage 20 transparent Cerufox bot companions in synced folders, and ship from anywhere with E2EE Ceruden Cloud & Mobile.
 
-- MIT open source · Bring any coding agent · Desktop, Cloud & Mobile · Zero telemetry
+- MIT open source · Bring any coding agent · Desktop, Cloud & Mobile
 - Website: https://ceruden.com
 - Agent index: [llms.txt](./llms.txt)
 - Source: https://github.com/eoinforker/ceruden
@@ -88,4 +88,4 @@ Browse the live [Ceruden Plugins Directory](./plugins.html) covering all **46 Of
 
 ## Independence & Attribution
 
-Ceruden is an independent, unofficial open-source project built on `eoinforker/ceruden` (MIT). It is not affiliated with or endorsed by the upstream maintainers. No trackers, no cookies, MIT License.
+Ceruden is an independent, unofficial open-source project built on `eoinforker/ceruden` (MIT). It is not affiliated with or endorsed by the upstream maintainers. MIT License.

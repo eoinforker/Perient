@@ -1,0 +1,233 @@
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/GeistMono-Latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --navy: #071a31;
+  --navy-2: #1c3350;
+  --ink: #0b0d12;
+  --cream: #fcfbf8;
+  --paper: #f4f2ec;
+  --cyan: #24c0fe;
+  --ceru: #1648ff;
+  --blue-deep: #0055d8;
+  --sky: #bfe6ff;
+  --ice: #eff9fb;
+  --lime: #c9db32;
+  --lime-deep: #a9bd1f;
+  --orange: #ff7a3d;
+  --peach: #ffe0d0;
+  --pink: #ff9ac2;
+  --line: rgba(7, 26, 49, 0.1);
+  --line-strong: rgba(7, 26, 49, 0.18);
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-round: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Nunito", "Arial Rounded MT Bold", var(--font-sans);
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ceru);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--ceru);
+  color: #fff;
+}
+
+.d-skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 2000;
+  padding: 10px 14px;
+  background: #fff;
+  color: var(--navy);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.d-skip:focus {
+  top: 12px;
+}
+
+/* Shared film grain */
+
+.d-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: var(--grain, 0.24);
+}
+
+.d-grain i {
+  position: absolute;
+  inset: -20%;
+  display: block;
+  animation: d-grain-shift 1.8s steps(1, end) infinite;
+}
+
+.d-grain i:nth-child(1) {
+  background: #686868;
+  opacity: 0.06;
+}
+
+.d-grain i:nth-child(2) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 -0.5'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23d)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.3;
+}
+
+.d-grain i:nth-child(3) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -1 0 0 0 0.5'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23l)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.3;
+}
+
+.d-grain i:nth-child(2) { animation-delay: -0.6s; }
+.d-grain i:nth-child(3) { animation-delay: -1.2s; }
+
+@keyframes d-grain-shift {
+  0% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(8px, -6px, 0); }
+  40% { transform: translate3d(-7px, 5px, 0); }
+  60% { transform: translate3d(5px, 7px, 0); }
+  80% { transform: translate3d(-6px, -7px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Shared nav menu sheet */
+
+.d-menu[hidden] {
+  display: none;
+}
+
+/* Shared mascot motion */
+
+@keyframes d-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2.4deg); }
+}
+
+@keyframes d-boop {
+  0% { transform: scale(1) rotate(0); }
+  30% { transform: scale(1.2, 0.86) rotate(-6deg); }
+  60% { transform: scale(0.94, 1.08) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.d-pet {
+  position: absolute;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  cursor: pointer;
+  translate: var(--px, 0px) var(--py, 0px);
+  animation: d-bob 7s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  transition: scale 220ms var(--spring), filter 220ms ease;
+  filter: drop-shadow(0 16px 20px rgba(3, 22, 48, 0.26));
+}
+
+.d-pet:hover {
+  scale: 1.08;
+}
+
+.d-pet.is-boop {
+  animation: d-boop 520ms var(--spring);
+}
+
+/* Shared tabs content transition */
+
+.d-swap-out {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.d-fade {
+  transition: opacity 260ms ease, transform 260ms var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .d-grain i,
+  .d-pet {
+    animation: none !important;
+  }
+}

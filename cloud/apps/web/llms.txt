@@ -2,7 +2,7 @@
 
 > Design on your real app. Your den of agents builds it. Ceruden is an open-source (MIT) Design Engineering ADE built on Ceruden, guided by Cerufox.
 
-Ceruden (`https://ceruden.com`, deep link `ceruden://`) runs locally with zero telemetry and no account required: bring your own coding agents (Claude Code, Codex, Gemini CLI, Antigravity CLI, `omp`, OpenCode, and 30+ ACP-compatible agents), API keys, or local open-weight GPU runners.
+Ceruden (`https://ceruden.com`, deep link `ceruden://`) runs locally with no account required: bring your own coding agents (Claude Code, Codex, Gemini CLI, Antigravity CLI, `omp`, OpenCode, and 30+ ACP-compatible agents), API keys, or local open-weight GPU runners.
 
 ## Full Page for Agents
 

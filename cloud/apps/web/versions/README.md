@@ -2,8 +2,9 @@
 
 Static copies of every home page direction, kept in the repo so Claude or a designer can open and compare them side by side.
 
-- `../index.html` (site root) is the current working version: Hoplite structure, vivid cerulean halftone hero, TypeSafe-style type and blocks, Ghost.ai polish, interactive Ceru fox and pointer-following hero clouds, live-style clean nav and footer.
-- `live/index.html` (commit `149e07ed0`): the version deployed at https://ceruden.eoinfr7.workers.dev. Keep this as the baseline for "clean nav" and the live feel.
+- `../index.html` (site root) is the current home page and the live site: the lit wordmark wall, with `../den.css` and `../den.js`. The blog and brand kit live at `../blog/` and `../brand/`.
+- `ghost/index.html` (commit `6ac7178a`): the previous home page, halftone hero with film grain.
+- `live/index.html` (commit `149e07ed0`): the first version deployed at https://ceruden.eoinfr7.workers.dev. Keep this as the baseline for "clean nav" and the live feel.
 - `heyclicky-supermemory/index.html` (commit `b1d7cf3db`): Heyclicky dotted desktop hero with draggable app windows over a Supermemory-style editorial body.
 - `saturated-editorial/index.html` (commit `08bdb3410`): the Uniswap colour boxes / Akai dotted field / Gamma personality pass.
 - `hoplite/index.html` (commit `bf80d80dc`): Hoplite.com structure with Remote-level saturation.

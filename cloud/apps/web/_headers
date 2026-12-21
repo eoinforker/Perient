@@ -13,22 +13,19 @@
 /styles.css
   Cache-Control: public, max-age=3600, must-revalidate
 
+/den.css
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/den.js
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/ani/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
 /site.css
   Cache-Control: public, max-age=3600, must-revalidate
 
-/home.css
-  Cache-Control: public, max-age=3600, must-revalidate
-
 /site.js
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/home.js
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/ghost.css
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/ghost-hero.js
   Cache-Control: public, max-age=3600, must-revalidate
 
 /plugins.js

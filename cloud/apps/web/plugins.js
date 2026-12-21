@@ -421,8 +421,6 @@
     const openCeruden = $('pm-open-ceruden')
     if (openCeruden) openCeruden.href = deepLink(plugin, 'ceruden')
 
-    const openCeruden = $('pm-open-ceruden')
-    if (openCeruden) openCeruden.href = deepLink(plugin, 'ceruden')
 
     const gh = $('pm-github')
     if (gh) gh.href = plugin.repo

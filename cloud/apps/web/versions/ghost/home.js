@@ -347,7 +347,7 @@
       const [id, name, role] = DEN[i]
       shown = i
       picks.forEach((p, j) => p.setAttribute('aria-pressed', String(j === i)))
-      if (cardImg) cardImg.src = `assets/mascots/${id}.webp`
+      if (cardImg) cardImg.src = `../../assets/mascots/${id}.webp`
       if (cardName) cardName.textContent = name
       if (cardRole) cardRole.textContent = role
       if (cardIndex) cardIndex.textContent = `${id} · companion`
@@ -366,7 +366,7 @@
       b.setAttribute('aria-pressed', String(i === 0))
       b.setAttribute('aria-label', name)
       const img = document.createElement('img')
-      img.src = `assets/mascots/${id}.webp`
+      img.src = `../../assets/mascots/${id}.webp`
       img.alt = ''
       img.loading = 'lazy'
       img.width = 96
