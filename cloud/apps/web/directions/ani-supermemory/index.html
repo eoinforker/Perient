@@ -3,393 +3,177 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ceruden: AI design teammates for your real app</title>
-    <meta name="description" content="Ceruden is a free, local-first design workspace for Mac. Point at any element in your running app, describe the change, and your den of agents edits the real code." />
-    <meta name="theme-color" content="#0d0d0d" />
+    <title>Ceruden: design on your real app</title>
+    <meta name="description" content="Ceruden is a free, local-first design workspace for Mac. Point at anything in your running app, say what should change, and a den of agents edits the real code." />
+    <meta name="theme-color" content="#0a547c" />
     <link rel="icon" type="image/svg+xml" href="../ani/favicon.svg" />
+    <link rel="preload" href="../../assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../../assets/fonts/AniDisplay.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./style.css" />
     <script src="./script.js" defer></script>
   </head>
-  <body class="sm-page" id="top">
-    <a class="sm-skip" href="#main">Skip to content</a>
-
-    <header class="sm-nav" data-sm-nav>
-      <div class="sm-nav-in">
-        <a class="sm-brand" href="#top" aria-label="Ceruden home">
-          <svg class="sm-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="sm-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
-          <span class="sm-word">ceruden</span>
-        </a>
-        <nav class="sm-links" aria-label="Primary">
-          <a href="#features">Product</a>
-          <a href="#workflow">The den</a>
-          <a href="#review">Review</a>
-          <a href="#local">Local</a>
-          <a href="../ani/blog/index.html">Blog</a>
-          <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
-        </nav>
-        <div class="sm-actions">
-          <a class="sm-signin" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
-          <a class="sm-pill sm-pill--white" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download</a>
-          <button type="button" class="sm-menu" aria-expanded="false" aria-controls="sm-sheet" aria-label="Open menu" data-sm-menu>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-          </button>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav" data-nav>
+      <div class="nav-in">
+        <a class="brand" href="#top" aria-label="Ceruden home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg><span>ceruden</span></a>
+        <nav class="nav-links" aria-label="Primary"><a href="#den">The den</a><a href="#run">How it works</a><a href="#work">What it does</a><a href="../ani/blog/index.html">Blog</a><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a></nav>
+        <div class="nav-end">
+          <a class="nav-gh" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-cream btn-sm" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download</a>
+          <button type="button" class="menu" aria-expanded="false" aria-controls="sheet" aria-label="Open menu" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
         </div>
       </div>
-      <div class="sm-sheet" id="sm-sheet" hidden>
-        <a href="#features">Product</a>
-        <a href="#workflow">The den</a>
-        <a href="#review">Review</a>
-        <a href="#local">Local</a>
-        <a href="../ani/blog/index.html">Blog</a>
-        <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
-        <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
-      </div>
+      <nav class="sheet" id="sheet" aria-label="Mobile" hidden><a href="#den">The den</a><a href="#run">How it works</a><a href="#work">What it does</a><a href="../ani/blog/index.html">Blog</a><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></nav>
     </header>
 
     <main id="main">
-      <section class="sm-hero" id="intro" aria-labelledby="sm-title">
-        <div class="sm-wrap">
-          <p class="sm-eyebrow" data-reveal>
-            <svg class="sm-eyebrow-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8" fill="currentColor"/></g></svg>
-            <b>CERUDEN</b><i aria-hidden="true"></i><span>A den of agents for your real app</span>
-          </p>
-          <div class="sm-hero-top">
-            <h1 id="sm-title" data-reveal="1">AI design teammates<br />for your real app.</h1>
-            <div class="sm-hero-side" data-reveal="2">
-              <p>Point at any element in your running app, describe the change, and your den of agents edits the real code.</p>
-              <p>Free and local-first. Bring Claude Code, Codex, Gemini CLI or OpenCode.</p>
-            </div>
-          </div>
-          <div class="sm-hero-cta" data-reveal="3">
-            <a class="sm-pill sm-pill--white sm-pill--lg" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
-            <a class="sm-pill sm-pill--ghost sm-pill--lg" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the docs</a>
-          </div>
-
-          <div class="sm-hero-window" data-reveal="3" data-sm-tilt>
-            <div class="sm-win-bar">
-              <span class="sm-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="sm-url"><i aria-hidden="true"></i>localhost:3000/checkout · Ceruden Studio</span>
-              <span class="sm-win-meta">Local · 1440 × 900</span>
-            </div>
-            <div class="sm-hero-stage">
-              <div class="sm-an-wall" aria-hidden="true"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-              <figure class="sm-shot">
-                <img src="../../assets/screens/hero-daylight.webp" width="1440" height="900" alt="Ceruden Studio beside the phone companion, with Critic and Review notes in step" fetchpriority="high" draggable="false" />
-              </figure>
-              <span class="sm-spark sm-spark--a" aria-hidden="true">+</span>
-              <span class="sm-spark sm-spark--b" aria-hidden="true">+</span>
-              <span class="sm-stage-chip" aria-hidden="true"><i></i>All 5 checks pass. Ready for review.</span>
-              <img class="sm-stage-fox" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false" />
-              <span class="sm-glare" aria-hidden="true"></span>
-            </div>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="relief" data-relief aria-hidden="true"></div>
+        <div class="wrap hero-copy">
+          <h1 id="hero-title"><span class="line"><span>Design on your real app.</span></span><span class="line"><span>Your den builds it.</span></span></h1>
+          <p>Point at anything in your running app and say what should change. A den of agents edits the real code.</p>
+          <div class="btns">
+            <a class="btn btn-cream" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
+            <a class="btn btn-glass" href="#run">See how it works</a>
           </div>
         </div>
-      </section>
 
-      <section class="sm-wrap sm-team-sec" aria-labelledby="sm-team-title">
-        <div class="sm-rule"></div>
-        <div class="sm-two-col">
-          <h2 id="sm-team-title" data-reveal>Twenty teammates.<br />One den.</h2>
-          <div class="sm-two-copy" data-reveal="1">
-            <p>Every agent gets a name, a face and one job it is good at, so you always know who is touching what.</p>
-            <p>They work in parallel, each in its own copy of your repo. You review the result and merge what you like.</p>
-          </div>
-        </div>
-        <div class="sm-mascots" role="group" aria-label="Meet the den" data-reveal="2" data-sm-crew>
-          <button type="button" class="sm-mascot sm-mascot--1" aria-pressed="false" aria-label="Meet Otter" data-name="Otter" data-role="Keeps dependencies fresh and pull requests tidy."><img src="../../assets/mascots/J1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button>
-          <button type="button" class="sm-mascot sm-mascot--2" aria-pressed="false" aria-label="Meet Kitsune" data-name="Kitsune" data-role="Races several models on one task and picks the best."><img src="../../assets/mascots/P3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button>
-          <button type="button" class="sm-mascot sm-mascot--3" aria-pressed="false" aria-label="Meet Shiba" data-name="Shiba" data-role="Keeps review notes pinned to the right place."><img src="../../assets/mascots/O1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button>
-          <button type="button" class="sm-mascot sm-mascot--4" aria-pressed="false" aria-label="Meet Capybara" data-name="Capybara" data-role="Calms flaky tests and keeps spending in check."><img src="../../assets/mascots/N1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button>
-          <button type="button" class="sm-mascot sm-mascot--5" aria-pressed="false" aria-label="Meet Frog" data-name="Frog" data-role="Spots anything clipped, overlapping or off the edge."><img src="../../assets/mascots/R3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button>
-          <button type="button" class="sm-mascot sm-mascot--6" aria-pressed="false" aria-label="Meet Penguin" data-name="Penguin" data-role="Keeps your phone connected to your laptop."><img src="../../assets/mascots/S2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button>
-          <button type="button" class="sm-mascot sm-mascot--7 is-on" aria-pressed="true" aria-label="Meet Critic" data-name="Critic" data-role="Reviews every change and catches colors that drift."><img src="../../assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button>
-          <button type="button" class="sm-mascot sm-mascot--8" aria-pressed="false" aria-label="Meet Panda" data-name="Panda" data-role="Brings your old AI chats in, without duplicates."><img src="../../assets/mascots/Q1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button>
-        </div>
-        <p class="sm-crew-line" aria-live="polite" data-sm-crew-line><b>Critic</b><span>Reviews every change and catches colors that drift.</span></p>
-      </section>
-
-      <section class="sm-wrap sm-cap-sec" id="features" aria-labelledby="sm-cap-title">
-        <p class="sm-kicker" data-reveal>What the den can do</p>
-        <h2 id="sm-cap-title" data-reveal>Point at it. Say it. <em>Watch it change.</em></h2>
-        <p class="sm-cap-sub" data-reveal="1">No tickets, no redlines, no rebuilding a mockup by hand. You work on the running app and the den works on the code behind it.</p>
-
-        <div class="sm-cap-grid">
-          <article class="sm-capcard" data-reveal>
-            <h3>Click the thing you want to change</h3>
-            <p>Pick any element in your live app and describe the change in plain words. The edit lands in your real code.</p>
-            <div class="sm-visual sm-visual--sky" aria-hidden="true">
-              <div class="sm-visual-wall" aria-hidden="true"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-              <div class="sm-select-card">
-                <span class="sm-mini-tag">Studio</span>
-                <p>Design on your <span class="sm-sel">real app<em>span 130 × 49</em></span></p>
-                <svg class="sm-cursor" viewBox="0 0 24 24" width="20" height="20"><path d="M5 2.5v16.2l4.2-4.1 2.7 6.3 2.9-1.2-2.7-6.2h5.9z" fill="#071a31" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <div class="wrap stage">
+          <img class="peeker" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" draggable="false" />
+          <div class="app s1 s2 s3 s4 s5 s6 s7 s8" data-app role="img" aria-label="Ceruden Studio: a checkout button is selected, the request Make this a full pill with a lock icon is sent, an agent edits the code, Critic checks three screen sizes and the change is merged.">
+            <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>acme-web</span><em>localhost:3000/checkout</em></div>
+            <div class="app-body" aria-hidden="true">
+              <div class="thread">
+                <p class="thread-top">Checkout</p>
+                <div class="msg msg-old"><img src="../../assets/mascots/R3.webp" width="512" height="512" alt="" /><div><b>Frog</b><span>Fixed the clipped city field at 390</span></div><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg></div>
+                <div class="msg msg-you">Make this a full pill with a lock icon.</div>
+                <div class="msg msg-work"><img src="../../assets/mascots/B1.webp" width="512" height="512" alt="" /><div><b>Builder</b><span class="doing">Editing CheckoutCard.tsx</span><span class="did">Edited CheckoutCard.tsx</span></div><code>+6 −2</code></div>
+                <div class="msg msg-critic"><img src="../../assets/mascots/A1.webp" width="512" height="512" alt="" /><div><b>Critic</b><ul><li><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>1440</li><li><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>820</li><li><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>390</li></ul></div></div>
+                <div class="msg msg-pr"><div><b>Ready for you</b><span>checkout-button → main</span></div><span class="merge" data-t="merge"><span>Merge</span><span>Merged</span></span></div>
               </div>
-              <img class="sm-visual-fox" src="../../assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
-              <span class="sm-visual-plus">+</span>
-            </div>
-          </article>
-
-          <article class="sm-capcard" data-reveal="1">
-            <h3>Bring your own agents</h3>
-            <p>Claude Code, Codex, Gemini CLI and OpenCode share one workspace, one thread and one set of notes.</p>
-            <div class="sm-visual sm-visual--peach" aria-hidden="true">
-              <div class="sm-visual-wall" aria-hidden="true"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-              <div class="sm-agent-stack">
-                <span class="sm-agent-pill"><i class="sm-tile sm-tile--c">✳</i>Claude Code<em>read · edit</em></span>
-                <span class="sm-agent-pill"><i class="sm-tile sm-tile--x">&gt;_</i>Codex<em>plan · patch</em></span>
-                <span class="sm-agent-pill"><i class="sm-tile sm-tile--g">✦</i>Gemini CLI<em>fan-out</em></span>
-                <span class="sm-agent-pill"><i class="sm-tile sm-tile--o">{ }</i>OpenCode<em>local</em></span>
-              </div>
-              <div class="sm-composer"><span>Ask for a change…</span><b>↑</b></div>
-            </div>
-          </article>
-
-          <article class="sm-capcard" data-reveal="2">
-            <h3>Critic checks every pixel</h3>
-            <p>Every change is checked at 1440, 820 and 390 for clipped modals, weak contrast and missing focus rings.</p>
-            <div class="sm-visual sm-visual--mint" aria-hidden="true">
-              <div class="sm-visual-wall" aria-hidden="true"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-              <div class="sm-critic-card">
-                <div class="sm-critic-head"><span>Critic · round 2</span><em>Passed</em></div>
-                <div class="sm-critic-score">5 of 5<small>checks passing</small></div>
-                <ul>
-                  <li><i>✓</i>Tokens<em>passed</em></li>
-                  <li><i>✓</i>1440 · 820 · 390<em>passed</em></li>
-                  <li><i>✓</i>Contrast in Hazel<em>passed</em></li>
-                </ul>
-              </div>
-              <img class="sm-visual-fox sm-visual-fox--b" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
-            </div>
-          </article>
-
-          <article class="sm-capcard" data-reveal="3">
-            <h3>It all runs on your own Mac</h3>
-            <p>Agents run locally and leave reviewed pull requests behind. No account and no cloud queue.</p>
-            <div class="sm-visual sm-visual--night" aria-hidden="true">
-              <div class="sm-visual-wall" aria-hidden="true"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-              <figure class="sm-visual-shot"><span class="sm-shot-bar"><span><i></i><i></i><i></i></span><b>Harness · local</b></span><img src="../../assets/screens/harness-hud.webp" width="1440" height="875" alt="" loading="lazy" draggable="false" /></figure>
-              <span class="sm-visual-badge"><i></i>local · on device</span>
-              <span class="sm-visual-plus sm-visual-plus--b">+</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="sm-wrap sm-flow-sec" id="workflow" aria-labelledby="sm-flow-title">
-        <span class="sm-anchor" id="den" aria-hidden="true"></span>
-        <p class="sm-kicker" data-reveal>In the workflow</p>
-        <h2 id="sm-flow-title" data-reveal>From one click to a reviewed pull request.</h2>
-        <p class="sm-flow-sub" data-reveal="1">Here is one change going through the den, start to finish. You make the first click and the last one.</p>
-
-        <div class="sm-hop" data-reveal="2">
-          <div class="sm-hop-panel" data-sm-hop>
-            <button type="button" class="sm-hop-replay" data-sm-replay hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1M4.5 3.5V7H8"/></svg>Replay</button>
-            <div class="sm-hop-tint" aria-hidden="true"></div>
-            <svg class="sm-hop-lines" aria-hidden="true"></svg>
-            <div class="sm-hop-grid">
-              <div class="sm-hop-col sm-hop-col--left">
-                <article class="sm-hop-card">
-                  <span class="sm-hop-tab" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="4" y="4.5" width="12" height="11" rx="2.5"/><path d="M8 4.5V3.5h4v1"/></svg></span>
-                  <h3>Bring your existing agents</h3>
-                  <div class="sm-hop-tiles">
-                    <span class="sm-hop-tile sm-hop-tile--c" aria-hidden="true">✳</span>
-                    <span class="sm-hop-tile sm-hop-tile--x" aria-hidden="true">&gt;_</span>
-                    <span class="sm-hop-tile sm-hop-tile--g" aria-hidden="true">✦</span>
-                    <span class="sm-hop-tile sm-hop-tile--o" aria-hidden="true">{ }</span>
-                  </div>
-                </article>
-                <article class="sm-hop-card">
-                  <span class="sm-hop-tab" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 3h7l3 3v11H5z"/><path d="M12 3v3h3"/></svg></span>
-                  <h3>Repos, skills and MCP servers</h3>
-                  <div class="sm-hop-chips">
-                    <span><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M8 16v-3.2c0-.9.7-1.3.7-1.3M12 16v-3.2c0-.9-.7-1.3-.7-1.3"/></svg>GitHub<i></i></span>
-                    <span><svg viewBox="0 0 20 20"><path d="M7 4v12M12.5 4v12M4 7h12M4 12.5h12"/></svg>Slack<i></i></span>
-                    <span><svg viewBox="0 0 20 20"><path d="M4 12l8-8M6.5 15l8-8M10 17l6-6"/></svg>Linear<i></i></span>
-                    <span><svg viewBox="0 0 20 20"><path d="M10 4l6 11H4z"/><circle cx="10" cy="11" r="1.4"/></svg>Sentry<i></i></span>
-                    <span><svg viewBox="0 0 20 20"><rect x="4.5" y="3" width="11" height="14" rx="2"/><path d="M7.5 8h5M7.5 11h4"/></svg>Skills<i></i></span>
-                    <span><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="4" rx="1"/><rect x="4" y="11" width="12" height="4" rx="1"/><path d="M6.5 6h.01M6.5 13h.01"/></svg>MCP servers<i></i></span>
-                  </div>
-                </article>
-                <article class="sm-hop-card">
-                  <span class="sm-hop-tab" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 15V5M6 9l4-4 4 4"/></svg></span>
-                  <h3>Describe it anywhere</h3>
-                  <div class="sm-hop-input"><span data-sm-type>Make the checkout button a full pill.</span><i aria-hidden="true">↑</i></div>
-                </article>
-              </div>
-              <div class="sm-hop-rail" aria-hidden="true"></div>
-              <article class="sm-hop-card sm-hop-card--center">
-                <span class="sm-hop-tab" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3"/><path d="M10 3v3M10 14v3M3 10h3M14 10h3M5.5 5.5l2 2M12.5 12.5l2 2M14.5 5.5l-2 2M7.5 12.5l-2 2"/></svg></span>
-                <div class="sm-hop-orch">
-                  <span class="sm-hop-orch-badge" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="2.6"/><path d="M28.3 42.5 H35.7 L32 48.3 Z" fill="currentColor" stroke="currentColor" stroke-width="1.8"/></g></svg></span>
-                  <div><h3>Polish the checkout CTA</h3><p data-sm-status>4 agents · finished</p></div>
+              <div class="canvas">
+                <div class="shop">
+                  <p class="shop-k">Acme checkout</p>
+                  <p class="shop-h">Shipping address</p>
+                  <div class="shop-f"><span><small>City</small>Berlin</span><span><small>Postal code</small>10115</span></div>
+                  <p class="shop-t"><span>Total</span><b>€84.00</b></p>
+                  <div class="pick" data-t="cta"><span class="pick-tag">button</span><span class="pay"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.3 7V5a2.7 2.7 0 0 1 5.4 0v2"/></svg><span>Continue to payment</span></span></div>
                 </div>
-                <ul class="sm-hop-tasks">
-                  <li><i>✓</i><span>Read the checkout DOM</span><em>Claude</em></li>
-                  <li><i>✓</i><span>Pin Critic notes at 390</span><em>Critic</em></li>
-                  <li><i>✓</i><span>Edit CheckoutCard.tsx</span><em>Codex</em></li>
-                  <li><i>✓</i><span>Update the CTA token</span><em>Codex</em></li>
-                  <li><i>✓</i><span>Re-run 1440 · 820 · 390</span><em>Critic</em></li>
-                  <li><i>✓</i><span>Review the diff</span><em>Gemini</em></li>
-                  <li><i>✓</i><span>Open the pull request</span><em>Claude</em></li>
-                </ul>
-                <div class="sm-hop-progress" aria-hidden="true"><i></i></div>
-                <p class="sm-hop-done" data-sm-count>7 of 7 steps done</p>
-              </article>
-              <div class="sm-hop-rail" aria-hidden="true"></div>
-              <div class="sm-hop-col sm-hop-col--right">
-                <article class="sm-hop-card">
-                  <span class="sm-hop-tab" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="6" cy="5" r="1.8"/><circle cx="6" cy="15" r="1.8"/><circle cx="14" cy="10" r="1.8"/><path d="M6 6.8v6.4M6 8.5c4 0 5.5 1.5 6.4 1.5"/></svg></span>
-                  <h3>A green pull request</h3>
-                  <div class="sm-hop-pr">
-                    <span class="sm-hop-branch" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="6" cy="5" r="1.8"/><circle cx="6" cy="15" r="1.8"/><circle cx="14" cy="10" r="1.8"/><path d="M6 6.8v6.4M6 8.5c4 0 5.5 1.5 6.4 1.5"/></svg></span>
-                    <b>Polish the checkout CTA</b>
-                    <em>#491</em>
-                  </div>
-                  <p class="sm-hop-pr-meta"><b>+42</b> −14 · <span>checkout-cta → main</span></p>
-                  <div class="sm-hop-checks">
-                    <span><i>✓</i>Tests</span>
-                    <span><i>✓</i>Browser</span>
-                    <span><i>✓</i>CI</span>
-                  </div>
-                  <div class="sm-hop-merge"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15V8M5 8l4-4 4 4M5 8c1.5 0 3 1 3 3.5V12a3 3 0 003 3h2"/><circle cx="13" cy="15" r="1.6"/></svg>Squash and merge</div>
-                </article>
-                <article class="sm-hop-card">
-                  <span class="sm-hop-tab" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 8h14"/></svg></span>
-                  <h3>A preview of every change</h3>
-                  <div class="sm-hop-browser">
-                    <div class="sm-hop-browser-bar"><span aria-hidden="true"><i></i><i></i><i></i></span><b>localhost:3000/checkout</b></div>
-                    <div class="sm-hop-preview">
-                      <h4>Checkout</h4>
-                      <div class="sm-hop-prev-row"><b>Payment CTA</b><span>390</span><span>+42 −14</span><em class="is-ok">Passed</em></div>
-                      <div class="sm-hop-prev-row"><b>Shipping &amp; VAT</b><span>820</span><span>Clipped</span><em class="is-ok">Fixed</em></div>
-                      <div class="sm-hop-prev-row"><b>Focus ring</b><span>1440</span><span>Tokens</span><em>Checked</em></div>
-                    </div>
-                  </div>
-                </article>
+                <div class="ask"><span data-type>Make this a full pill with a lock icon.</span><b data-t="send"><svg viewBox="0 0 16 16"><path d="M8 13V3.5M4 7.3l4-4 4 4"/></svg></b></div>
               </div>
+              <div class="inspect">
+                <p>button.cta</p>
+                <dl><div><dt>Width</dt><dd>296</dd></div><div><dt>Height</dt><dd>46</dd></div><div class="chg"><dt>Radius</dt><dd data-radius>999</dd></div><div class="chg"><dt>Icon</dt><dd><span>None</span><span>Lock</span></dd></div><div><dt>Fill</dt><dd><i></i>primary</dd></div><div><dt>Contrast</dt><dd>8.2 AAA</dd></div></dl>
+              </div>
+              <svg class="cursor" data-cursor viewBox="0 0 24 24"><path d="M5 2.5v16.2l4.2-4.1 2.7 6.3 2.9-1.2-2.7-6.2h5.9z"/></svg>
             </div>
           </div>
+          <button type="button" class="pause" data-pause hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5.5 4v8M10.5 4v8"/><path class="i-play" d="M5.5 3.5v9l7-4.5z"/></svg><span>Pause</span></button>
         </div>
-
-        <article class="sm-flowcard" id="review" data-reveal>
-          <div class="sm-flow-copy">
-            <p class="sm-flow-tag"><span class="sm-flow-ico sm-flow-ico--pink">1</span><span class="sm-flow-ico sm-flow-ico--blue">2</span>Critic · Review</p>
-            <h3>Critic checks every change.</h3>
-            <p>Critic scans your running app, pins notes to the exact element at every breakpoint, and sends them to the den as one structured task.</p>
-            <div class="sm-flow-metrics">
-              <div><span>Before</span><b>Notes scattered across screenshots</b></div>
-              <div><span>After</span><b>One task for the den</b></div>
-            </div>
-          </div>
-          <div class="sm-flow-ui" aria-hidden="true">
-            <div class="sm-flow-panel">
-              <p class="sm-flow-panel-head">Review · checkout</p>
-              <div class="sm-flow-row">
-                <span class="sm-flow-num">1</span>
-                <div><b>Shipping &amp; VAT summary</b><small>Clipped at 390 · 1440 · 820</small></div>
-                <em>open</em>
-              </div>
-              <div class="sm-flow-row">
-                <span class="sm-flow-num">2</span>
-                <div><b>Continue to payment</b><small>Focus ring missing on button.cta</small></div>
-                <em>open</em>
-              </div>
-              <div class="sm-flow-row sm-flow-row--ok">
-                <span class="sm-flow-num">✓</span>
-                <div><b>Contrast in Hazel</b><small>Tokens checked · 8.25:1 AAA</small></div>
-                <em>passed</em>
-              </div>
-              <div class="sm-flow-panel-foot"><span>2 open pins queued for agent</span><b>Send all pins to agent <i>→</i></b></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="sm-flowcard sm-flowcard--phone" data-reveal="1">
-          <span class="sm-anchor" id="phone" aria-hidden="true"></span>
-          <span class="sm-anchor" id="screens" aria-hidden="true"></span>
-          <div class="sm-flow-copy">
-            <p class="sm-flow-tag"><span class="sm-flow-ico sm-flow-ico--lime">✓</span><span class="sm-flow-ico sm-flow-ico--violet">⌁</span>Phone companion</p>
-            <h3>Approve from your phone.</h3>
-            <p>The companion stays in step with your Mac over an encrypted local link. Read Critic's notes, approve a fix and keep moving.</p>
-            <div class="sm-flow-metrics">
-              <div><span>Before</span><b>Walk back to your desk</b></div>
-              <div><span>After</span><b>Approve from the queue</b></div>
-            </div>
-          </div>
-          <div class="sm-flow-ui" aria-hidden="true">
-            <div class="sm-flow-panel sm-flow-panel--queue">
-              <p class="sm-flow-panel-head"><span><i></i>Den status</span><em>Local Mac</em></p>
-              <div class="sm-queue-row sm-queue-row--run"><i></i><div><b>Polish the checkout CTA</b><small>Critic reviewing · 2m</small></div><em>working</em></div>
-              <div class="sm-queue-row sm-queue-row--done"><i>✓</i><div><b>Pricing page layout</b><small>PR ready · +86 −0</small></div><em>done</em></div>
-              <div class="sm-queue-row sm-queue-row--wait"><i></i><div><b>Review notes on mobile</b><small>Waiting on you</small></div><em>approve</em></div>
-              <div class="sm-flow-panel-foot"><span>Encrypted, device to device</span><b class="sm-flow-cta-lime">Approve fix <i>→</i></b></div>
-            </div>
-          </div>
-        </article>
       </section>
 
-      <section class="sm-wrap sm-close-sec" aria-labelledby="sm-close-title">
-        <span class="sm-anchor" id="local" aria-hidden="true"></span>
-        <span class="sm-anchor" id="get" aria-hidden="true"></span>
-        <div class="sm-close" data-reveal>
-          <div class="sm-an-wall" aria-hidden="true"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-          <div class="sm-close-copy">
-            <h2 id="sm-close-title">Your den <em>is waiting.</em></h2>
-            <p>Free and open source. Bring the agents you already use and start on the app you already have.</p>
-            <div class="sm-hero-cta">
-              <a class="sm-pill sm-pill--white sm-pill--lg" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
-              <a class="sm-pill sm-pill--glass sm-pill--lg" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">View on GitHub</a>
-            </div>
+      <section class="den" id="den" aria-labelledby="den-title">
+        <div class="wrap">
+          <div class="head" data-in>
+            <h2 id="den-title">Twenty teammates. One den.</h2>
+            <p>Each one has a face, a name and a single job, so you always know who touched what.</p>
           </div>
-          <div class="sm-close-den" aria-hidden="true">
-            <img src="../../assets/mascots/O1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
-            <img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
-            <img src="../../assets/mascots/S2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+          <div class="shelves" role="group" aria-label="Meet the den" data-den data-in>
+          <div class="shelf"><button type="button" class="peep" aria-pressed="false" aria-label="Meet Builder" data-name="Builder" data-role="Runs the big refactors and keeps the tests green."><img src="../../assets/mascots/B1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Shiba" data-name="Shiba" data-role="Keeps review notes pinned to the right place."><img src="../../assets/mascots/O1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Motion" data-name="Motion" data-role="Makes sure animations feel smooth and respect reduced motion."><img src="../../assets/mascots/D1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Panda" data-name="Panda" data-role="Brings your old AI chats in, without duplicates."><img src="../../assets/mascots/Q1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep is-on" aria-pressed="true" aria-label="Meet Critic" data-name="Critic" data-role="Reviews every change and catches colors that drift."><img src="../../assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Frog" data-name="Frog" data-role="Spots anything clipped, overlapping or off the edge."><img src="../../assets/mascots/R3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Arctic" data-name="Arctic" data-role="Checks text is easy to read and buttons are easy to hit."><img src="../../assets/mascots/K2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Kitsune" data-name="Kitsune" data-role="Races several models on one task and picks the best."><img src="../../assets/mascots/P3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Coffee" data-name="Coffee" data-role="Works the night shift and briefs you in the morning."><img src="../../assets/mascots/G1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Penguin" data-name="Penguin" data-role="Keeps your phone connected to your laptop."><img src="../../assets/mascots/S2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button></div>
+          <div class="shelf"><button type="button" class="peep" aria-pressed="false" aria-label="Meet Otter" data-name="Otter" data-role="Keeps dependencies fresh and pull requests tidy."><img src="../../assets/mascots/J1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Wave" data-name="Wave" data-role="Says hello, shows you around and handles quick questions."><img src="../../assets/mascots/E1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Bunny" data-name="Bunny" data-role="Tries your layout on phones and tablets."><img src="../../assets/mascots/L2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Beret" data-name="Beret" data-role="Sketches new directions on the canvas."><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Capybara" data-name="Capybara" data-role="Calms flaky tests and keeps spending in check."><img src="../../assets/mascots/N1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Explorer" data-name="Explorer" data-role="Finds the right tools and connectors for the job."><img src="../../assets/mascots/H1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Cat" data-name="Cat" data-role="Watches for leaked secrets and odd licenses."><img src="../../assets/mascots/M1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Red Panda" data-name="Red Panda" data-role="Turns repeated feedback into house rules."><img src="../../assets/mascots/T1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Owl" data-name="Owl" data-role="Runs scheduled checks and only wakes you when it matters."><img src="../../assets/mascots/I1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Beanie" data-name="Beanie" data-role="Looks after models running on your own machine."><img src="../../assets/mascots/H2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button></div>
+          </div>
+          <p class="who" aria-live="polite" data-who><b>Critic</b><span>Reviews every change and catches colors that drift.</span></p>
+        </div>
+      </section>
+
+      <section class="run" id="run" aria-labelledby="run-title">
+        <div class="wrap">
+          <div class="head" data-in>
+            <h2 id="run-title">You ask once. They split up, and come back with one pull request.</h2>
+            <p>Every agent works in its own copy of your repo, so nobody trips over anybody. Critic checks the lot before it reaches you.</p>
+          </div>
+          <div class="tracks is-done" data-tracks data-in>
+            <svg aria-hidden="true"></svg>
+            <div class="stop stop-ask"><small>You</small><b>“Launch the new checkout”</b></div>
+            <div class="stop stop-pr"><small>For you</small><b>One pull request</b><span>14 files, all checks passed</span></div>
+            <button type="button" class="again" data-again hidden>Play again</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <div class="head" data-in>
+            <h2 id="work-title">From first idea to final pixel.</h2>
+            <p>Four tools share one window, and they all work on the app you already have.</p>
+          </div>
+          <div class="cards">
+            <article class="card" data-in>
+              <div class="art art-sky" aria-hidden="true">
+                <div class="boards"><div class="bd bd1"><i></i><i></i><i></i></div><div class="bd bd2"><i></i><i></i><i></i></div><div class="bd bd3"><i></i><i></i><i></i><em>Use this one</em></div><div class="bd bd4"><i></i><i></i><i></i></div></div>
+              </div>
+              <h3>Sketch it four ways</h3>
+              <p>Canvas lays out four directions side by side. Pick one and it becomes a real project.</p>
+            </article>
+            <article class="card" data-in>
+              <div class="art art-ember" aria-hidden="true">
+                <div class="race"><p>Same task, three agents</p><div class="lane l1"><b>Claude Code</b><span><i></i></span></div><div class="lane l2"><b>Codex</b><span><i></i></span><em>Picked</em></div><div class="lane l3"><b>Gemini CLI</b><span><i></i></span></div></div>
+              </div>
+              <h3>Bring the agents you use</h3>
+              <p>Claude Code, Codex, Gemini CLI and OpenCode run side by side. Race them on a task and keep the best answer.</p>
+            </article>
+            <article class="card" data-in>
+              <div class="art art-pine" aria-hidden="true">
+                <div class="frame"><div class="frame-w"></div><div class="fx"><i></i><i></i><i></i></div><div class="fbtn"></div><div class="scan"></div></div>
+                <img src="../../assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+              </div>
+              <h3>Critic checks every size</h3>
+              <p>Clipped modals, weak contrast and missing focus rings get caught at desktop, tablet and phone width.</p>
+            </article>
+            <article class="card" data-in>
+              <div class="art art-dusk" aria-hidden="true">
+                <div class="phone"><div class="isle"></div><p>Waiting for you</p><div class="note"><b>Checkout button</b><span>All checks passed</span><div class="ok"><span>Approve</span><span>Approved</span></div></div></div>
+              </div>
+              <h3>Approve from the sofa</h3>
+              <p>Your phone stays in step with your Mac over an encrypted link. Read the notes, tap once, done.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="local" id="local" aria-labelledby="local-title">
+        <div class="wrap local-in" data-in>
+          <h2 id="local-title">Your code stays on your Mac.</h2>
+          <dl>
+            <div><dt>Your agents, your keys</dt><dd>Ceruden runs the tools you already pay for. There is no extra subscription.</dd></div>
+            <div><dt>No account needed</dt><dd>Download it, open a repo and start.</dd></div>
+            <div><dt>Open source</dt><dd>MIT licensed. Read it, fork it, change it to suit you.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="end" id="get" aria-labelledby="end-title">
+        <div class="wrap">
+          <div class="end-in" data-in>
+            <div class="relief" data-relief aria-hidden="true"></div>
+            <h2 id="end-title">Your den is waiting.</h2>
+            <div class="btns">
+              <a class="btn btn-cream" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
+              <a class="btn btn-glass" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">View on GitHub</a>
+            </div>
+            <div class="crowd" aria-hidden="true"><img src="../../assets/mascots/L2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="../../assets/mascots/O1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="../../assets/mascots/R3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="../../assets/mascots/Q1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="../../assets/mascots/S2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="../../assets/mascots/T1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="sm-footer" id="journal">
-      <div class="sm-wrap">
-        <div class="sm-foot-grid">
-          <div class="sm-foot-brand">
-            <a class="sm-brand" href="#top" aria-label="Ceruden home">
-              <svg class="sm-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="sm-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
-              <span class="sm-word">ceruden</span>
-            </a>
-            <p>Design on your real app. Your den builds it.</p>
-          </div>
-          <div class="sm-foot-col">
-            <h3>Product</h3>
-            <a href="#features">Studio</a>
-            <a href="#features">Canvas</a>
-            <a href="#review">Review</a>
-            <a href="#workflow">Agents</a>
-            <a href="#local">Local-first</a>
-          </div>
-          <div class="sm-foot-col">
-            <h3>Resources</h3>
-            <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
-            <a href="../ani/blog/index.html">Den Notes</a>
-            <a href="../ani/brand/index.html">Brand kit</a>
-            <a href="../../plugins.html">Plugins</a>
-          </div>
-          <div class="sm-foot-col">
-            <h3>Ceruden</h3>
-            <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://github.com/eoinforker/ceruden/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>
-            <a href="https://github.com/eoinforker/ceruden/releases" target="_blank" rel="noopener">Releases</a>
-            <a href="../../llms.txt">For agents</a>
-          </div>
-        </div>
-        <div class="sm-mega" aria-hidden="true">ceruden</div>
-        <div class="sm-foot-bottom">
-          <p>© 2026 Ceruden. MIT licensed.</p>
-          <p>Made with care, by Ceru and the den.</p>
-        </div>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <a class="brand" href="#top" aria-label="Ceruden home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg><span>ceruden</span></a>
+        <nav aria-label="Footer"><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a><a href="../../plugins.html">Plugins</a><a href="../ani/blog/index.html">Blog</a><a href="../ani/brand/index.html">Brand</a><a href="https://github.com/eoinforker/ceruden/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></nav>
+        <p>© 2026 Ceruden. MIT licensed.</p>
       </div>
     </footer>
   </body>
