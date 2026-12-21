@@ -129,6 +129,54 @@ export function getOrcaCloudAuthConfig(
   }
 }
 
+/**
+ * The Ceruden relay's director origin, used when no account sign-in is configured. Empty until the
+ * relay is deployed; set it to the deployed director origin (for example
+ * https://relay-director.celes.dev) so packaged builds pair phones over the relay out of the box.
+ */
+export const DEFAULT_HOST_KEY_RELAY_URL = ''
+
+export type HostKeyRelayConfig = { relayOrigin: string; authConfig: OrcaCloudAuthConfig }
+
+/**
+ * Account-free relay: the host proves its own key to the relay (no sign-in). Used only when account
+ * cloud auth is not configured. PERIENT_RELAY_URL overrides the built-in default, for self-hosting.
+ */
+export function getHostKeyRelayConfig(
+  env: NodeJS.ProcessEnv = process.env,
+  packaged: boolean = isPackagedOrcaBuild(),
+  managed: boolean = isDeviceManaged()
+): HostKeyRelayConfig | null {
+  // Managed packaged builds ignore env overrides here too, as getOrcaCloudAuthConfig does.
+  const effectiveEnv: NodeJS.ProcessEnv = packaged && managed ? {} : env
+  const relayOrigin = cleanOrigin(
+    effectiveEnv.PERIENT_RELAY_URL?.trim() || DEFAULT_HOST_KEY_RELAY_URL || undefined,
+    !packaged
+  )
+  if (!relayOrigin) {
+    return null
+  }
+  const at = (path: string): string => endpoint(relayOrigin, path)
+  return {
+    relayOrigin,
+    authConfig: {
+      apiBaseUrl: relayOrigin,
+      authorizeEndpoint: at('/v1/host/challenge'),
+      sessionEndpoint: at('/v1/host/session'),
+      refreshEndpoint: at('/v1/host/session'),
+      capabilitiesEndpoint: '',
+      profileEndpoint: '',
+      orgEndpoint: '',
+      logoutEndpoint: '',
+      relayTokenEndpoint: at('/v1/desktop/auth/relay-token'),
+      connectorTokenEndpoint: '',
+      relayDirectorUrl: relayOrigin,
+      clientId: 'ceruden-host',
+      scope: ''
+    }
+  }
+}
+
 /** Host-key authentication keeps phone push available without a signed-in account. */
 export function getOrcaPushGatewayUrl(
   env: NodeJS.ProcessEnv = process.env,

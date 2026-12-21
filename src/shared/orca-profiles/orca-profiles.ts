@@ -65,6 +65,8 @@ export type OrcaProfileAuthStatus = {
   managedGate?: OrcaManagedAuthGateState
   credentialError?: string
   setupMessage?: string
+  /** The account-free relay is set up: phones can pair over Relay without signing in. */
+  relayWithoutSignIn?: boolean
 }
 
 export type OrcaProfileSummary = {

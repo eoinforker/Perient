@@ -1,0 +1,57 @@
+// Ceruden relay: one Worker, no external database, no accounts.
+//
+// Two hostnames route to this Worker:
+//   RELAY_DIRECTOR_HOST  desktops ask it for relay tokens and their assignment
+//   RELAY_EDGE_HOST      hosts' control sockets and phones' data sockets
+// They must differ: the edge-native director answers every path on its own hostname.
+//
+// Before the first deploy, set the secrets:
+//   HOST_TOKEN_SECRET        any random string of 32+ chars (openssl rand -base64 48)
+//   RELAY_TOKEN_SIGNING_JWK  an ES256 private JWK, e.g.
+//     node -e "console.log(JSON.stringify(require('crypto').generateKeyPairSync('ec',{namedCurve:'P-256'}).privateKey.export({format:'jwk'})))"
+//   ADMIN_SIGNING_KEY        any random string of 32+ chars
+// with: wrangler secret put <NAME> -c wrangler.ceruden.jsonc
+// then: wrangler deploy -c wrangler.ceruden.jsonc
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ceruden-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "alias": {
+    "@orca-cloud/relay-contract": "../../packages/relay-contract/src/index.ts",
+    "@orca-cloud/relay-contract/persistence-invariants": "../../packages/relay-contract/src/persistence-invariants.ts",
+    "@orca-cloud/relay-contract/protocol-limits": "../../packages/relay-contract/src/protocol-limits.ts"
+  },
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "relay-director.celes.dev", "custom_domain": true },
+    { "pattern": "relay.celes.dev", "custom_domain": true }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "HOST_RELAY", "class_name": "HostRelay" },
+      { "name": "SPLICE_RELAY", "class_name": "SpliceRelay" },
+      { "name": "USER_HOSTS", "class_name": "UserHosts" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["HostRelay"] },
+    { "tag": "v2", "new_sqlite_classes": ["SpliceRelay"] },
+    { "tag": "v3", "new_sqlite_classes": ["UserHosts"] }
+  ],
+  // Create with: wrangler ratelimit create (or the dashboard), then set namespace_id.
+  "ratelimits": [{ "name": "PREAUTH_LIMITER", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }],
+  "vars": {
+    "EDGE_BACKEND": "object",
+    "EDGE_CELL_ID": "edge",
+    "RELAY_JWT_AUDIENCE": "orca-relay",
+    "RELAY_AUTH_ISSUER": "ceruden-relay",
+    "ADMIN_ISSUER": "https://relay-director.celes.dev",
+    "DIRECTOR_HOSTNAME": "relay-director.celes.dev",
+    "DIRECTOR_EDGE_URL": "https://relay.celes.dev",
+    "PING_INTERVAL_MS": "30000",
+    "SILENCE_TIMEOUT_MS": "75000",
+    "ORPHAN_GRACE_MS": "30000"
+  }
+}

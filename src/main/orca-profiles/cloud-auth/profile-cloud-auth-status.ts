@@ -4,7 +4,11 @@ import { getRuntimeDesktopSurface } from '../../runtime/construction/runtime-des
 import { evaluateManagedAuthGate } from '../../../shared/orca-profiles/orca-managed-auth-gate'
 import type { ActiveOrcaProfileState } from '../profile-index-store'
 import { getManagedPolicyState } from '../managed-policy/managed-policy-state'
-import { getOrcaCloudAuthConfig, isOrcaCloudDevAuthEnabled } from './profile-cloud-auth-config'
+import {
+  getHostKeyRelayConfig,
+  getOrcaCloudAuthConfig,
+  isOrcaCloudDevAuthEnabled
+} from './profile-cloud-auth-config'
 import { readCloudSession } from '../cloud-session/profile-cloud-session-owner'
 import { sessionBelongsToProfile } from '../cloud-session/profile-cloud-session-identity'
 
@@ -28,6 +32,11 @@ export function getOrcaProfileAuthStatusFromProfile(
   const devAuthEnabled = isOrcaCloudDevAuthEnabled()
   const configured = configState.configured || devAuthEnabled
   const cloud = active.profile.cloud
+  // Without account sign-in, the account-free relay still lets phones pair over Relay.
+  const hostKeyRelay =
+    !configState.configured && getHostKeyRelayConfig() !== null
+      ? { relayWithoutSignIn: true }
+      : {}
   if (!cloud) {
     return withManagedGate(
       {
@@ -35,7 +44,8 @@ export function getOrcaProfileAuthStatusFromProfile(
         configured,
         state: configured ? 'local' : 'unconfigured',
         persistence: 'none',
-        setupMessage: configured ? undefined : configState.setupMessage
+        setupMessage: configured ? undefined : configState.setupMessage,
+        ...hostKeyRelay
       },
       signInOrigin
     )
@@ -53,7 +63,8 @@ export function getOrcaProfileAuthStatusFromProfile(
         session.status === 'decrypt-failed' || session.status === 'unreadable'
           ? session.error
           : undefined,
-      setupMessage: configState.setupMessage
+      setupMessage: configState.setupMessage,
+      ...hostKeyRelay
     })
   }
   if (session.status === 'found' && !sessionBelongsToProfile(session.session, cloud)) {

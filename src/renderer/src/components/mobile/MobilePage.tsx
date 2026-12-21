@@ -45,9 +45,12 @@ export default function MobilePage(): React.JSX.Element {
   const [pairingQrError, setPairingQrError] = useState(false)
   const [relayMintFailure, setRelayMintFailure] = useState<MobileRelayMintFailure | null>(null)
   const [pairLoading, setPairLoading] = useState(false)
+  // "Signed in" for Relay purposes: an account session, or the account-free relay.
   const signedIn = useAppStoreFields(
     ['orcaProfileAuthStatus'],
-    (state) => state.orcaProfileAuthStatus?.state === 'connected'
+    (state) =>
+      state.orcaProfileAuthStatus?.state === 'connected' ||
+      state.orcaProfileAuthStatus?.relayWithoutSignIn === true
   )
   const refreshAuthStatus = appStoreActions.fetchOrcaProfileAuthStatus
   const [connectionMode, setConnectionMode] = useMobilePairingConnectionMode()

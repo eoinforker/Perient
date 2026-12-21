@@ -25,6 +25,12 @@ export type Env = {
   RELAY_JWKS?: string
   RELAY_AUTH_ISSUER?: string
   RELAY_JWT_AUDIENCE: string
+  // Account-free host tokens (host-token.ts). HOST_TOKEN_SECRET (>= 32 chars) seals challenge state
+  // and signs host sessions; RELAY_TOKEN_SIGNING_JWK is the ES256 private JWK relay tokens are signed
+  // with. Both secrets. With them set and no RELAY_JWKS_URL / RELAY_JWKS, jwt.ts verifies relay
+  // tokens against this key alone.
+  HOST_TOKEN_SECRET?: string
+  RELAY_TOKEN_SIGNING_JWK?: string
   PING_INTERVAL_MS: string
   SILENCE_TIMEOUT_MS: string
   ORPHAN_GRACE_MS: string

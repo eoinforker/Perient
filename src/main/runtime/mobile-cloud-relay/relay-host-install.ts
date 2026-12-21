@@ -1,5 +1,8 @@
 // The cloud relay on any host: the desktop app, Electron `orca serve` and orcad.
-import { getOrcaCloudAuthConfig } from '../../orca-profiles/cloud-auth/profile-cloud-auth-config'
+import {
+  getHostKeyRelayConfig,
+  getOrcaCloudAuthConfig
+} from '../../orca-profiles/cloud-auth/profile-cloud-auth-config'
 import { onTeamFeatureBlockChanged } from '../../orca-profiles/cloud-auth/active-team-capabilities'
 import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../shared/orca-profiles/orca-cloud-team-policy'
 import type { OrcaRuntimeRpcServer } from '../rpc/server/runtime-rpc'
@@ -43,12 +46,18 @@ export function installRelayHost(options: RelayHostOptions): RelayHost {
     isFenced: options.isFenced,
     create: async () => {
       const cloudAuth = getOrcaCloudAuthConfig()
-      if (!cloudAuth.configured || !cloudAuth.config.relayDirectorUrl) {
+      const accountRelay =
+        cloudAuth.configured && cloudAuth.config.relayDirectorUrl ? cloudAuth.config : null
+      // No account sign-in configured: fall back to the account-free relay, if one is set.
+      const hostKeyRelay = accountRelay ? null : getHostKeyRelayConfig()
+      const authConfig = accountRelay ?? hostKeyRelay?.authConfig
+      if (!authConfig) {
         return null
       }
       const { DesktopRelayService } = await import('./desktop-relay-service')
       return new DesktopRelayService({
-        authConfig: cloudAuth.config,
+        authConfig,
+        hostKeyRelayOrigin: hostKeyRelay?.relayOrigin,
         userDataPath: options.userDataPath,
         appVersion: options.appVersion,
         runtimeRpc: options.runtimeRpc,

@@ -10,6 +10,7 @@ import type {
 import type { RelayHostCloseReason } from '../../../shared/remote-runtime/relay/relay-host-close-reason'
 import { isBackgroundRefreshSuspended } from '../../power/system-power-lifecycle'
 import { readRelayAuthContext } from './authentication/relay-auth-context'
+import { createHostKeyRelayAuthReader } from './authentication/relay-host-key-context'
 import { relayIdentityKey } from './authentication/relay-auth-identity'
 import { RelayAuthCoordinator } from './authentication/relay-auth-coordinator'
 import { RelayUnavailableError } from './authentication/relay-readiness'
@@ -29,6 +30,8 @@ import { createRelayNetworkRoutes } from './relay-network-routes'
 
 type DesktopRelayServiceOptions = {
   authConfig: OrcaCloudAuthConfig
+  /** Set for the account-free relay: the host signs in to this origin with its own key. */
+  hostKeyRelayOrigin?: string
   userDataPath: string
   appVersion: string
   runtimeRpc: OrcaRuntimeRpcServer
@@ -66,7 +69,9 @@ export class DesktopRelayService {
     })
     const regionPreference = createRelayRegionPreferenceReader(options)
     this.coordinator = new RelayAuthCoordinator({
-      readContext: () => readRelayAuthContext(options.authConfig, options.userDataPath),
+      readContext: options.hostKeyRelayOrigin
+        ? createHostKeyRelayAuthReader({ relayOrigin: options.hostKeyRelayOrigin, keypair })
+        : () => readRelayAuthContext(options.authConfig, options.userDataPath),
       hasDemand: ({ identity }) => this.demandLedger.hasDemand(relayIdentityKey(identity)),
       openBroker: async ({ context, isCurrent, refreshAccessToken }) => {
         const broker = await RelaySessionBroker.connect({
