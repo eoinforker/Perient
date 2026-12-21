@@ -195,20 +195,17 @@
       </section>
 
       <section class="an-sec an-sec--portable" id="screens" aria-labelledby="portable-title">
-        <div class="an-wrap">
-          <h2 class="an-title" id="portable-title" data-reveal>Pocket-sized</h2>
-        </div>
-        <div class="an-carousel-wrap" data-reveal="1">
-          <ul class="an-carousel" data-carousel aria-label="Ceruden desktop and phone companion">
-            <li class="an-slide an-slide--cream">
-              <span class="an-slide-tag">Studio</span>
-              <figure class="an-slide-art tilt-left"><img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio workspace" loading="lazy" draggable="false" /></figure>
-              <img class="an-slide-pet" src="../../assets/mascots/A1.webp" width="512" height="512" alt="" aria-hidden="true" loading="lazy" draggable="false" />
-              <p class="an-slide-note">The whole workspace in one calm window.</p>
-            </li>
-            <li class="an-slide an-slide--blue">
-              <span class="an-slide-tag an-slide-tag--white">Phone</span>
-              <div class="an-slide-phone" aria-hidden="true">
+        <div class="an-wrap an-portable">
+          <div class="an-portable-head">
+            <div>
+              <p class="an-portable-kicker">Phone companion</p>
+              <h2 class="an-title" id="portable-title">Pocket-sized.</h2>
+            </div>
+            <p class="an-portable-lede">The phone companion stays in step with your Mac over an encrypted link. Read Critic's notes, approve a fix and keep moving.</p>
+          </div>
+          <div class="an-portable-grid">
+            <article class="an-portable-card an-portable-card--phone">
+              <div class="an-portable-visual an-portable-visual--phone" aria-hidden="true">
                 <div class="an-phone">
                   <div class="an-phone-screen">
                     <div class="an-ph-status"><b>9:41</b><i></i><span>5G</span></div>
@@ -229,45 +226,42 @@
                   </div>
                 </div>
               </div>
-              <img class="an-slide-pet pet-b" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" aria-hidden="true" loading="lazy" draggable="false" />
-              <p class="an-slide-note an-slide-note--white">Approve from the queue.</p>
-            </li>
-            <li class="an-slide an-slide--lime">
-              <span class="an-slide-tag">Canvas</span>
-              <figure class="an-slide-art tilt-right"><img src="../../assets/screens/blank-canvas.webp" width="1280" height="778" alt="Ceruden Blank Canvas with four generated directions" loading="lazy" draggable="false" /></figure>
-              <img class="an-slide-pet" src="../../assets/mascots/B1.webp" width="512" height="512" alt="" aria-hidden="true" loading="lazy" draggable="false" />
-              <p class="an-slide-note an-slide-note--white">Four directions before lunch.</p>
-            </li>
-            <li class="an-slide an-slide--pink">
-              <span class="an-slide-tag">Review</span>
-              <figure class="an-slide-art tilt-left"><img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="Ceruden review pins queued for a coding agent" loading="lazy" draggable="false" /></figure>
-              <img class="an-slide-pet" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" aria-hidden="true" loading="lazy" draggable="false" />
-              <p class="an-slide-note an-slide-note--white">Pins that turn into pull requests.</p>
-            </li>
-            <li class="an-slide an-slide--ink">
-              <span class="an-slide-tag an-slide-tag--white">Agents</span>
-              <figure class="an-slide-art tilt-right"><img src="../../assets/screens/harness-hud.webp" width="1440" height="875" alt="The Ceruden Harness HUD with parallel agents" loading="lazy" draggable="false" /></figure>
-              <img class="an-slide-pet" src="../../assets/mascots/R3.webp" width="512" height="512" alt="" aria-hidden="true" loading="lazy" draggable="false" />
-              <p class="an-slide-note an-slide-note--white">Every worker in one calm HUD.</p>
-            </li>
-          </ul>
-        </div>
-        <div class="an-wrap an-portable-foot">
-          <div class="an-desc" data-reveal>
-            <p class="an-bigp">Small enough to carry.</p>
-            <p class="an-bigp">Never far from the den.</p>
-            <p>The phone companion stays in step with your Mac over an encrypted link. Read Critic's notes, approve a fix and keep moving.</p>
-            <p>Nothing queues in the cloud. Your laptop and phone talk directly.</p>
-            <p class="an-fine">Real captures of the Ceruden workspace.</p>
+              <div class="an-portable-meta">
+                <span class="an-portable-tag">Phone</span>
+                <h3>Approve from the queue.</h3>
+                <p>Read Critic's notes, approve a fix and keep moving.</p>
+              </div>
+            </article>
+
+            <article class="an-portable-card">
+              <div class="an-portable-visual" aria-hidden="true">
+                <figure class="an-portable-window">
+                  <div class="an-portable-bar"><span class="an-portable-dots"><i></i><i></i><i></i></span><b>Studio</b><em>real capture</em></div>
+                  <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="" loading="lazy" draggable="false" />
+                </figure>
+              </div>
+              <div class="an-portable-meta">
+                <span class="an-portable-tag">Studio</span>
+                <h3>The whole workspace in one calm window.</h3>
+                <p>Point at any element and the den edits the real code beside your preview.</p>
+              </div>
+            </article>
+
+            <article class="an-portable-card">
+              <div class="an-portable-visual" aria-hidden="true">
+                <figure class="an-portable-window">
+                  <div class="an-portable-bar"><span class="an-portable-dots"><i></i><i></i><i></i></span><b>Review</b><em>real capture</em></div>
+                  <img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="" loading="lazy" draggable="false" />
+                </figure>
+              </div>
+              <div class="an-portable-meta">
+                <span class="an-portable-tag">Review</span>
+                <h3>Pins that turn into pull requests.</h3>
+                <p>Leave notes on the pixel and send them as one structured task.</p>
+              </div>
+            </article>
           </div>
-          <div class="an-car-nav" data-reveal="1">
-            <button type="button" class="an-car-btn" data-car-prev aria-label="Previous slide">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-            </button>
-            <button type="button" class="an-car-btn" data-car-next aria-label="Next slide">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-            </button>
-          </div>
+          <p class="an-portable-fine">Nothing queues in the cloud. Your laptop and phone talk directly. Real captures of the Ceruden workspace.</p>
         </div>
       </section>
 
