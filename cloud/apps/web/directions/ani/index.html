@@ -61,14 +61,15 @@
       <section class="cd-hero" id="intro" aria-labelledby="hero-title">
         <div class="cd-wrap">
           <div class="cd-hero-copy">
-            <h1 id="hero-title" data-reveal>Design on your<br />real app.</h1>
-            <p class="cd-hero-lede" data-reveal="1">A local-first design workspace for
+            <div class="cd-ani-label cd-ani-label--hero" data-reveal><span class="cd-label-long">the den ships the change</span><span class="cd-label-short" aria-hidden="true">the den ships it</span></div>
+            <h1 id="hero-title" data-reveal="1">Design on your<br />real app.</h1>
+            <p class="cd-hero-lede" data-reveal="2">A local-first design workspace for
               <span class="cd-inline"><i class="cd-ico cd-ico--claude" aria-hidden="true">✳</i>Claude Code</span>,
               <span class="cd-inline"><i class="cd-ico cd-ico--codex" aria-hidden="true">&gt;_</i>Codex</span>,
               <span class="cd-inline"><i class="cd-ico cd-ico--gemini" aria-hidden="true">✦</i>Gemini CLI</span> and
               <span class="cd-inline"><i class="cd-ico cd-ico--opencode" aria-hidden="true">{ }</i>OpenCode</span>.
               Point at any element in your running app and the den edits the real code beside you.</p>
-            <div class="cd-hero-actions" data-reveal="2">
+            <div class="cd-hero-actions" data-reveal="3">
               <a class="cd-pill cd-pill--white" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
               <button type="button" class="cd-pill cd-pill--outline cd-copy-prompt" data-cd-copy="Read https://github.com/eoinforker/ceruden#readme and help me install Ceruden locally.">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
@@ -84,6 +85,7 @@
           <span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span>
         </div>
+        <img class="cd-hero-fox" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" aria-hidden="true" loading="lazy" draggable="false" />
 
         <div class="cd-hero-bottom">
           <div class="cd-wrap cd-hero-bottom-in">
@@ -112,6 +114,11 @@
       </section>
 
       <section class="cd-meet" aria-labelledby="meet-title">
+        <div class="cd-meet-wall" aria-hidden="true">
+          <div><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+          <div><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+          <div><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+        </div>
         <div class="cd-wrap cd-meet-in">
           <h2 id="meet-title" data-reveal>Meet Ceruden.</h2>
           <p data-reveal="1">Ceruden is a local-first design workspace for design engineers. Click any element in your running app, describe the change, and a den of agents edits the real code beside you. Critic checks every pixel. Builder writes the fix. Ceru keeps watch while tests run on your Mac.</p>
@@ -126,6 +133,7 @@
         <div class="cd-wrap">
           <div class="cd-show-panel" data-reveal>
             <div class="cd-show-left">
+              <div class="cd-ani-label">click-to-ship</div>
               <h2 id="showcase-title">Studio</h2>
               <p class="cd-show-lede">Send, receive, and take action inside your real app. Point at any element, describe the change, and watch the den edit the code beside your live preview.</p>
               <pre class="cd-code" aria-label="Example Ceruden Studio session"><code><span class="cd-c">// Open Studio against your running app</span>
@@ -222,6 +230,7 @@ critic.<span class="cd-f">on</span>(<span class="cd-s">"checkpoint"</span>, ({ s
         <span class="cd-anchor" id="den" aria-hidden="true"></span>
         <div class="cd-wrap">
           <div class="cd-tour-head" data-reveal>
+            <div class="cd-ani-label cd-ani-label--lime cd-ani-label--center">point at it · say it · ship it</div>
             <h2 id="workflow-title">The whole workspace, in one calm window.</h2>
             <p>Four views of one change. Pick a view and follow it from click to reviewed pull request, all on your Mac.</p>
           </div>
@@ -281,6 +290,7 @@ critic.<span class="cd-f">on</span>(<span class="cd-s">"checkpoint"</span>, ({ s
         <span class="cd-anchor" id="review" aria-hidden="true"></span>
         <div class="cd-wrap">
           <div class="cd-center-head" data-reveal>
+            <div class="cd-ani-label cd-ani-label--pink cd-ani-label--center">critic's got notes</div>
             <h2 id="features-title">First-class for the real app.</h2>
             <p>Ceruden delivers a calm, fast design loop, built to scale with real code and real teams.</p>
           </div>
@@ -342,8 +352,8 @@ critic.<span class="cd-f">on</span>(<span class="cd-s">"checkpoint"</span>, ({ s
         <div class="cd-wrap">
           <div class="cd-phone-panel" data-reveal>
             <div class="cd-phone-copy">
-              <p class="cd-mono">// Phone companion</p>
-              <h2 id="phone-title">Pocket-sized. Never far from the den.</h2>
+              <div class="cd-ani-label cd-ani-label--lime">pocket-sized.</div>
+              <h2 id="phone-title">Never far from the den.</h2>
               <p>The phone stays in step with your Mac over an encrypted local link. Read Critic's notes, approve a fix and keep moving.</p>
               <ul class="cd-phone-points">
                 <li><i aria-hidden="true">✓</i><div><b>Live from your Mac</b><span>Queue, review and merge without opening your laptop.</span></div></li>
@@ -394,6 +404,7 @@ critic.<span class="cd-f">on</span>(<span class="cd-s">"checkpoint"</span>, ({ s
       <section class="cd-local" id="local" aria-labelledby="local-title">
         <div class="cd-wrap">
           <div class="cd-center-head" data-reveal>
+            <div class="cd-ani-label cd-ani-label--sky cd-ani-label--center">independent</div>
             <h2 id="local-title">We keep everything local.</h2>
           </div>
           <div class="cd-rows">
@@ -442,6 +453,7 @@ critic.<span class="cd-f">on</span>(<span class="cd-s">"checkpoint"</span>, ({ s
       <section class="cd-journal" id="journal" aria-labelledby="journal-title">
         <div class="cd-wrap">
           <div class="cd-center-head" data-reveal>
+            <div class="cd-ani-label cd-ani-label--center">den notes</div>
             <h2 id="journal-title">Notes from the den.</h2>
             <p>Design engineering, agents and craft from the team behind Ceruden.</p>
             <div class="cd-journal-actions">
@@ -487,6 +499,7 @@ critic.<span class="cd-f">on</span>(<span class="cd-s">"checkpoint"</span>, ({ s
       <section class="cd-stack" aria-labelledby="stack-title">
         <div class="cd-wrap">
           <div class="cd-center-head" data-reveal>
+            <div class="cd-ani-label cd-ani-label--lime cd-ani-label--center">bring your own agents</div>
             <h2 id="stack-title">Works with your stack.</h2>
             <p>Bring the agent CLIs and tools you already use. Ceruden stays local and keeps one shared workspace.</p>
           </div>
@@ -527,6 +540,7 @@ critic.<span class="cd-f">on</span>(<span class="cd-s">"checkpoint"</span>, ({ s
 
       <section class="cd-manifesto" aria-labelledby="manifesto-title">
         <div class="cd-wrap">
+          <div class="cd-ani-label cd-ani-label--sky cd-ani-label--center" data-reveal>ceru keeps watch</div>
           <h2 id="manifesto-title" data-reveal>Manifesto</h2>
           <p data-reveal="1">Ceruden sits on your real app, not a static mockup. Design tools should work where the code lives, run on the machine you own, and leave reviewed pull requests behind. No cloud queue. No account. No telemetry. Just craft, shipped.</p>
           <div class="cd-manifesto-actions" data-reveal="2">
@@ -535,11 +549,15 @@ critic.<span class="cd-f">on</span>(<span class="cd-s">"checkpoint"</span>, ({ s
         </div>
         <div class="cd-manifesto-art" data-reveal="1">
           <img src="../../assets/mascots/F1.webp" width="512" height="512" alt="Ceru, the Ceruden fox wearing a beret" loading="lazy" draggable="false" />
+          <span class="cd-ceru-tag" aria-hidden="true">ceru</span>
+          <span class="cd-art-plus cd-art-plus--a" aria-hidden="true">+</span>
+          <span class="cd-art-plus cd-art-plus--b" aria-hidden="true">+</span>
         </div>
       </section>
 
       <section class="cd-cta" id="get" aria-labelledby="cta-title">
         <div class="cd-wrap cd-cta-in">
+          <div class="cd-ani-label cd-ani-label--ink cd-ani-label--center" data-reveal>free &amp; open source · macos</div>
           <h2 id="cta-title" data-reveal>Start designing on your real app today.</h2>
           <div class="cd-cta-actions" data-reveal="1">
             <a class="cd-pill cd-pill--dark" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
@@ -609,6 +627,7 @@ critic.<span class="cd-f">on</span>(<span class="cd-s">"checkpoint"</span>, ({ s
           <span>No cloud queue. No telemetry. Your code stays yours.</span>
         </div>
       </div>
+      <div class="cd-foot-word" aria-hidden="true">ceruden</div>
     </footer>
   </body>
 </html>

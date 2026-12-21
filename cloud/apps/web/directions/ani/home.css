@@ -3503,3 +3503,252 @@ body.cd-page {
     height: 30px;
   }
 }
+
+/* Ani identity layer */
+
+.cd-ani-label {
+  display: block;
+  margin: 0 0 12px;
+  font-family: var(--cd-display);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0;
+  color: var(--cd-cerulean);
+  text-transform: lowercase;
+}
+
+.cd-ani-label--center {
+  text-align: center;
+}
+
+.cd-ani-label--sky { color: var(--cd-sky); }
+.cd-ani-label--lime { color: var(--cd-lime); }
+.cd-ani-label--pink { color: #ff9fc0; }
+.cd-ani-label--ink { color: #0a0a0a; }
+
+.cd-hero-copy .cd-ani-label--hero {
+  margin-bottom: 14px;
+  font-size: 15px;
+  color: var(--cd-sky);
+}
+
+.cd-show-left .cd-ani-label {
+  margin-bottom: 10px;
+}
+
+.cd-center-head .cd-ani-label {
+  margin-bottom: 12px;
+}
+
+.cd-phone-copy .cd-ani-label {
+  margin-bottom: 12px;
+}
+
+.cd-cta .cd-ani-label {
+  margin-bottom: 14px;
+}
+
+/* Ceru perched on the stepped deck */
+
+.cd-hero-fox {
+  position: absolute;
+  top: calc(31.62% - clamp(72px, 6.4vw, 96px) + 6px);
+  left: 69%;
+  z-index: 2;
+  width: clamp(72px, 6.4vw, 96px);
+  height: auto;
+  rotate: 3deg;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.5));
+  animation: cd-float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Pixel wall in the blue banner */
+
+.cd-meet-wall {
+  position: absolute;
+  inset: -18% -8% auto -8%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: none;
+  transform: rotate(-4deg);
+}
+
+.cd-meet-wall div {
+  display: flex;
+  gap: 0.14em;
+  font-family: var(--cd-display);
+  font-size: clamp(92px, 11vw, 158px);
+  line-height: 0.92;
+  color: rgba(255, 255, 255, 0.07);
+  white-space: nowrap;
+}
+
+.cd-meet-wall div:nth-child(even) {
+  transform: translateX(-8%);
+}
+
+.cd-meet-wall div:nth-child(odd) {
+  transform: translateX(2%);
+}
+
+/* Ceru tag and sparks in Manifesto */
+
+.cd-ceru-tag {
+  position: absolute;
+  bottom: 10%;
+  left: 10%;
+  z-index: 3;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #fff;
+  color: #071a31;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.5);
+}
+
+.cd-art-plus {
+  position: absolute;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  animation: cd-pulse 4s ease-in-out infinite;
+}
+
+.cd-art-plus--a {
+  top: 18%;
+  right: 6%;
+  color: var(--cd-lime);
+}
+
+.cd-art-plus--b {
+  bottom: 26%;
+  right: 2%;
+  font-size: 13px;
+  color: #ff9fc0;
+  animation-delay: -2s;
+}
+
+/* Fitted Ani Display footer wordmark */
+
+.cd-foot-word {
+  display: block;
+  width: 100%;
+  margin-top: 28px;
+  padding-bottom: 2px;
+  overflow: hidden;
+  font-family: var(--cd-display);
+  font-size: clamp(30px, 9.55vw, 192px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(90deg, rgba(36, 192, 254, 0.78), rgba(173, 255, 0, 0.66) 46%, rgba(255, 77, 141, 0.76));
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (max-width: 1400px) {
+  .cd-hero-lede {
+    max-width: 700px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .cd-hero-lede {
+    max-width: 660px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .cd-hero-fox {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .cd-ani-label {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .cd-hero-copy .cd-ani-label--hero {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .cd-hero-lede {
+    max-width: 100%;
+  }
+
+  .cd-meet-wall div {
+    font-size: 92px;
+  }
+
+  .cd-ceru-tag {
+    bottom: 8%;
+    left: 8%;
+  }
+
+  .cd-foot-word {
+    margin-top: 22px;
+  }
+}
+
+.cd-label-short {
+  display: none;
+}
+
+.cd-foot-word {
+  font-size: clamp(26px, 9.2vw, 186px);
+}
+
+@media (max-width: 1080px) {
+  .cd-hero .cd-hero-fox {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .cd-ani-label {
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .cd-hero-copy .cd-ani-label--hero {
+    font-size: 13px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .cd-hero-copy .cd-ani-label--hero .cd-label-long {
+    display: none;
+  }
+
+  .cd-hero-copy .cd-ani-label--hero .cd-label-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 360px) {
+  .cd-hero-copy .cd-ani-label--hero {
+    font-size: 12px;
+  }
+}
