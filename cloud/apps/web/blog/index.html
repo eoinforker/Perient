@@ -16,8 +16,10 @@
     <link rel="preload" href="../assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../den.css" />
+    <link rel="stylesheet" href="../foot.css" />
     <link rel="stylesheet" href="./blog.css" />
     <script src="../base.js" defer></script>
+    <script src="../dots.js" defer></script>
     <script src="./blog.js" defer></script>
   </head>
   <body id="top">
@@ -104,10 +106,17 @@
     </main>
 
     <footer class="foot">
-      <div class="wrap foot-in">
-        <a class="brand" href="../" aria-label="Ceruden home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg><span>ceruden</span></a>
-        <nav aria-label="Footer"><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a><a href="../plugins.html">Plugins</a><a href="../blog/">Blog</a><a href="../brand/">Brand</a><a href="https://github.com/eoinforker/ceruden/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></nav>
-        <p>© 2026 Ceruden. MIT licensed.</p>
+      <div class="wrap">
+        <div class="foot-in">
+          <div class="foot-id"><a class="brand" href="../" aria-label="Ceruden home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg><span>ceruden</span></a><p>All your coding agents, working at once.</p></div>
+          <nav class="foot-nav" aria-label="Footer">
+            <div><b>Product</b><a href="../#run">Agents</a><a href="../#den">Bots</a><a href="../#work">Features</a><a href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download</a></div>
+            <div><b>Learn</b><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a><a href="../blog/">Blog</a><a href="../plugins.html">Plugins</a><a href="https://github.com/eoinforker/ceruden/releases" target="_blank" rel="noopener">Releases</a></div>
+            <div><b>Project</b><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/eoinforker/ceruden/issues" target="_blank" rel="noopener">Report a bug</a><a href="../brand/">Brand</a><a href="https://github.com/eoinforker/ceruden/blob/main/LICENSE" target="_blank" rel="noopener">License</a></div>
+          </nav>
+        </div>
+        <p class="legal">© 2026 Ceruden. MIT licensed.</p>
+        <canvas class="foot-word" data-dots="word" aria-hidden="true"></canvas>
       </div>
     </footer>
   </body>

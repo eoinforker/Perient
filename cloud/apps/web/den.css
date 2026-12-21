@@ -93,8 +93,6 @@ h2 { font: 420 clamp(38px, 5vw, 68px)/1.02 var(--serif); letter-spacing: -0.03em
 
 /* Agents by name */
 .names h2 { max-width: 720px; }
-.names ul { display: flex; flex-wrap: wrap; gap: 4px 30px; margin-top: 36px; font: 420 clamp(22px, 2.5vw, 32px)/1.45 var(--serif); letter-spacing: -0.015em; color: #d9d4c7; }
-.names .any { color: #59c4f5; }
 
 /* The den */
 .calls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 44px; }

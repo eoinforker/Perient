@@ -71,3 +71,15 @@
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=300, must-revalidate
+
+/tour.css
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/tour.js
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/dots.js
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/foot.css
+  Cache-Control: public, max-age=3600, must-revalidate
