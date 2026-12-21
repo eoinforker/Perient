@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ceruden: design on your real app | Cursor direction</title>
+    <meta name="description" content="Ani, led by Cursor: a quiet monochrome product page for Ceruden with a painterly desktop stage, workflow tabs and a precise bento grid." />
+    <meta name="theme-color" content="#f4f2ed" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="preload" href="../../assets/fonts/AniDisplay.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="../../assets/screens/studio-daylight.webp" />
+    <link rel="stylesheet" href="../directions.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body class="cur-page">
+    <a class="cur-skip" href="#main">Skip to content</a>
+
+    <header class="cur-nav" id="top">
+      <div class="cur-wrap cur-nav-inner">
+        <a class="cur-brand" href="#top" aria-label="Ceruden home">
+          <svg class="cur-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="cur-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
+          <span>ceruden</span>
+        </a>
+        <nav class="cur-nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#workflows">Workflows</a>
+          <a href="#studio">Studio</a>
+          <a href="../../plugins.html">Plugins</a>
+          <a href="../ani/blog/index.html">Blog</a>
+          <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+        </nav>
+        <div class="cur-nav-actions">
+          <a class="cur-nav-gh" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+          <a class="cur-btn cur-btn--dark cur-btn--sm" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download</a>
+          <button type="button" class="cur-menu-btn" aria-expanded="false" aria-controls="cur-menu" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="cur-menu" id="cur-menu" hidden>
+        <a href="#features">Features</a>
+        <a href="#workflows">Workflows</a>
+        <a href="#studio">Studio</a>
+        <a href="../../plugins.html">Plugins</a>
+        <a href="../ani/blog/index.html">Blog</a>
+        <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+        <a href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="cur-hero" aria-labelledby="cur-title">
+        <div class="cur-wrap">
+          <div class="cur-hero-copy" data-reveal>
+            <p class="cur-eyebrow"><i aria-hidden="true"></i>Design engineering workspace</p>
+            <h1 id="cur-title">Ceruden is the best way to design <span>on your real app.</span></h1>
+            <p class="cur-lede">Point at any element in your running app, say what should change, and a den of agents edits the real code beside you. Local-first and free on macOS.</p>
+            <div class="cur-actions">
+              <a class="cur-btn cur-btn--dark" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener"><span>Download for macOS</span><i aria-hidden="true">↓</i></a>
+              <a class="cur-btn cur-btn--ghost" href="#workflows"><span>See how it works</span><i aria-hidden="true">→</i></a>
+            </div>
+            <p class="cur-meta">Free &amp; open source · MIT licensed · Bring Claude Code, Codex, Gemini CLI or OpenCode</p>
+          </div>
+
+          <div class="cur-stage" data-reveal="1">
+            <div class="cur-stage-paint" aria-hidden="true"></div>
+            <div class="cur-window">
+              <div class="cur-window-bar">
+                <span class="cur-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <b>Ceruden Desktop</b>
+                <em>1440 × 900</em>
+              </div>
+              <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="The Ceruden desktop workspace with Critic reviewing a checkout CTA beside the live app" fetchpriority="high" draggable="false" />
+            </div>
+            <div class="cur-terminal" aria-hidden="true">
+              <div class="cur-terminal-top"><span></span><b>ceruden agent</b><em>local</em></div>
+              <p class="cur-term-line"><i>◆</i>Reading <b>CheckoutCard.tsx</b></p>
+              <p class="cur-term-line"><i>◆</i>Critic reviewed 1440 · 820 · 390</p>
+              <div class="cur-term-row"><span>Tokens</span><b>passed</b></div>
+              <div class="cur-term-row"><span>Builder</span><b>ready</b></div>
+              <div class="cur-term-prompt"><span>›</span>Make the CTA a full pill</div>
+            </div>
+            <div class="cur-tag" aria-hidden="true"><i></i>button.cta · 268 × 38</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cur-features" id="features" aria-label="Highlights">
+        <div class="cur-wrap cur-feature-grid">
+          <article class="cur-feature" data-reveal>
+            <span class="cur-feature-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 6.5-6 2.2L10.8 19z"/></svg></span>
+            <h2>Point, don't describe.</h2>
+            <p>Click any element and frame it. The layer tree, tokens, code and breakpoint come along.</p>
+          </article>
+          <article class="cur-feature" data-reveal="1">
+            <span class="cur-feature-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>
+            <h2>Critic checks every pass.</h2>
+            <p>Spacing, contrast, focus rings and every breakpoint you care about, checked again after the fix.</p>
+          </article>
+          <article class="cur-feature" data-reveal="2">
+            <span class="cur-feature-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg></span>
+            <h2>Your agents, in parallel.</h2>
+            <p>Bring Claude Code, Codex, Gemini CLI or OpenCode. One workspace, one thread, one set of notes.</p>
+          </article>
+          <article class="cur-feature" data-reveal="3">
+            <span class="cur-feature-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V8a4 4 0 018 0v2"/></svg></span>
+            <h2>Local by default.</h2>
+            <p>MIT licensed. Your code, keys and sessions stay on your Mac. Nothing leaves unless you send it.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cur-workflows" id="workflows" aria-labelledby="workflows-title">
+        <div class="cur-wrap">
+          <div class="cur-workflows-head" data-reveal>
+            <p class="cur-kicker">Studio workflows</p>
+            <h2 id="workflows-title">From a click to a reviewed pull request.</h2>
+            <p>Four views of one workspace. Pick a view and see the real product.</p>
+          </div>
+          <div class="cur-demo" data-cur-demo data-reveal="1">
+            <div class="cur-demo-list" role="tablist" aria-label="Choose a Ceruden view">
+              <button type="button" class="cur-demo-btn is-active" id="cur-tab-1" role="tab" aria-selected="true" data-cur-key="studio" data-cur-label="Studio" data-cur-src="../../assets/screens/studio-daylight.webp" data-cur-alt="Ceruden Studio with Critic reviewing a checkout CTA beside the live app">
+                <span class="cur-demo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 6.5-6 2.2L10.8 19z"/></svg></span>
+                <span class="cur-demo-copy"><b>Studio</b><em>Point at any element and get real edits in place.</em></span>
+                <i class="cur-demo-arrow" aria-hidden="true">→</i>
+              </button>
+              <button type="button" class="cur-demo-btn" id="cur-tab-2" role="tab" aria-selected="false" data-cur-key="canvas" data-cur-label="Canvas" data-cur-src="../../assets/screens/blank-canvas.webp" data-cur-alt="Ceruden Blank Canvas showing four generated homepage directions side by side">
+                <span class="cur-demo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="16" rx="1.5"/><rect x="13" y="4" width="7" height="9" rx="1.5"/></svg></span>
+                <span class="cur-demo-copy"><b>Canvas</b><em>Four live directions before there is a repo.</em></span>
+                <i class="cur-demo-arrow" aria-hidden="true">→</i>
+              </button>
+              <button type="button" class="cur-demo-btn" id="cur-tab-3" role="tab" aria-selected="false" data-cur-key="review" data-cur-label="Review" data-cur-src="../../assets/screens/artifacts-genui.webp" data-cur-alt="Two review pins queued for an agent on a checkout mockup">
+                <span class="cur-demo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg></span>
+                <span class="cur-demo-copy"><b>Review</b><em>Pins on the pixel become one structured task.</em></span>
+                <i class="cur-demo-arrow" aria-hidden="true">→</i>
+              </button>
+              <button type="button" class="cur-demo-btn" id="cur-tab-4" role="tab" aria-selected="false" data-cur-key="agents" data-cur-label="Agents" data-cur-src="../../assets/screens/harness-hud.webp" data-cur-alt="The Ceruden Harness HUD with parallel agents and advisor concerns">
+                <span class="cur-demo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/></svg></span>
+                <span class="cur-demo-copy"><b>Agents</b><em>Every worker in one calm HUD, on your Mac.</em></span>
+                <i class="cur-demo-arrow" aria-hidden="true">→</i>
+              </button>
+            </div>
+            <div class="cur-demo-stage">
+              <div class="cur-demo-bar">
+                <span class="cur-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <b data-cur-title>Studio</b>
+                <em>real capture · local</em>
+              </div>
+              <figure class="cur-demo-frame">
+                <img data-cur-shot src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio with Critic reviewing a checkout CTA beside the live app" loading="lazy" draggable="false" />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cur-bento" id="studio" aria-labelledby="bento-title">
+        <div class="cur-wrap">
+          <div class="cur-bento-head" data-reveal>
+            <p class="cur-kicker">One workspace</p>
+            <h2 id="bento-title">A den of agents, beside your code.</h2>
+            <p>Critic checks every pixel. Builder writes the fix. Ceru keeps watch while tests run on your Mac.</p>
+          </div>
+          <div class="cur-bento-grid">
+            <article class="cur-cell cur-cell--studio" data-reveal>
+              <div class="cur-cell-copy">
+                <span class="cur-cell-label">Studio</span>
+                <h3>The whole workspace in one calm window.</h3>
+                <p>Point at an element, read the note and watch the real code change beside your preview.</p>
+              </div>
+              <figure class="cur-cell-shot" aria-hidden="true">
+                <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="" loading="lazy" draggable="false" />
+              </figure>
+            </article>
+
+            <article class="cur-cell cur-cell--agents cur-cell--dark" data-reveal="1">
+              <span class="cur-cell-label">Agents</span>
+              <h3>Bring your own agents.</h3>
+              <p>One workspace, one thread, one set of notes. Pick a model for every worker.</p>
+              <ul class="cur-agents" aria-label="Supported agents">
+                <li><i aria-hidden="true"></i><b>Claude Code</b><span>read · edit</span></li>
+                <li><i aria-hidden="true"></i><b>Codex</b><span>plan · patch</span></li>
+                <li><i aria-hidden="true"></i><b>Gemini CLI</b><span>fan-out</span></li>
+                <li><i aria-hidden="true"></i><b>OpenCode</b><span>local</span></li>
+              </ul>
+            </article>
+
+            <article class="cur-cell cur-cell--phone" data-reveal>
+              <div class="cur-cell-copy">
+                <span class="cur-cell-label">Phone companion</span>
+                <h3>Approve from the queue.</h3>
+                <p>The phone stays in step with your Mac over an encrypted link. Read notes, approve a fix and keep moving.</p>
+              </div>
+              <div class="cur-phone" aria-hidden="true">
+                <div class="cur-phone-top"><span>9:41</span><i></i><span>5G</span></div>
+                <b>Den status</b>
+                <p class="cur-phone-sub"><i></i>Local Mac <em>3 running</em></p>
+                <ul>
+                  <li><span class="is-run"></span><div><b>Polish the checkout CTA</b><em>working · 2m</em></div></li>
+                  <li><span class="is-done">✓</span><div><b>Pricing page layout</b><em>PR ready</em></div></li>
+                  <li><span class="is-wait"></span><div><b>Review notes on mobile</b><em>waiting on you</em></div></li>
+                </ul>
+                <span class="cur-phone-btn">Open the den</span>
+              </div>
+            </article>
+
+            <article class="cur-cell cur-cell--critic" data-reveal="1">
+              <div class="cur-cell-copy">
+                <span class="cur-cell-label">Critic</span>
+                <h3>Notes land on the pixel.</h3>
+                <p>Critic catches clipped modals, weak contrast and missing focus rings, then pins a precise note to the element.</p>
+              </div>
+              <figure class="cur-cell-shot cur-cell-shot--critic" aria-hidden="true">
+                <img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="" loading="lazy" draggable="false" />
+              </figure>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cur-cta" id="get" aria-labelledby="cur-cta-title">
+        <div class="cur-wrap">
+          <p class="cur-kicker" data-reveal>Get started</p>
+          <h2 id="cur-cta-title" data-reveal="1">Start designing on your real app.</h2>
+          <p data-reveal="2">Free and open source. Download from GitHub Releases.</p>
+          <div class="cur-actions cur-actions--center" data-reveal="3">
+            <a class="cur-btn cur-btn--dark" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener"><span>Download for macOS</span><i aria-hidden="true">↓</i></a>
+            <a class="cur-btn cur-btn--ghost" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener"><span>Read the docs</span><i aria-hidden="true">↗</i></a>
+          </div>
+          <p class="cur-meta" data-reveal="3">Free forever · MIT licensed · No account</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="cur-footer">
+      <div class="cur-wrap">
+        <div class="cur-foot-top">
+          <div class="cur-foot-brand">
+            <a class="cur-brand cur-brand--foot" href="#top" aria-label="Ceruden home">
+              <svg class="cur-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="cur-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
+              <span>ceruden</span>
+            </a>
+            <p>A den of agents for your real app.</p>
+          </div>
+          <nav class="cur-foot-cols" aria-label="Footer">
+            <div>
+              <h2>Product</h2>
+              <ul>
+                <li><a href="#features">Studio</a></li>
+                <li><a href="#workflows">Workflows</a></li>
+                <li><a href="#studio">Phone companion</a></li>
+                <li><a href="#get">Download</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2>Resources</h2>
+              <ul>
+                <li><a href="../ani/blog/index.html">Blog</a></li>
+                <li><a href="../ani/brand/index.html">Brand kit</a></li>
+                <li><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Quickstart</a></li>
+                <li><a href="../../plugins.html">Plugins</a></li>
+                <li><a href="../index.html">All directions</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2>Company</h2>
+              <ul>
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="https://github.com/eoinforker/ceruden/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+        <div class="cur-foot-bottom">
+          <span>© 2026 Ceruden. MIT licensed.</span>
+          <span>Built on your machine. Nothing leaves unless you send it.</span>
+        </div>
+      </div>
+      <div class="cur-foot-word" aria-hidden="true">ceruden</div>
+    </footer>
+  </body>
+</html>
