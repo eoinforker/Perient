@@ -3,22 +3,22 @@
 </h1>
 
 <p align="center">
-  <a href="https://github.com/eoinforker/ceruden"><img src="https://img.shields.io/github/stars/eoinforker/ceruden?style=flat&amp;label=%E2%98%85&amp;color=0A8CFF" alt="GitHub stars" /></a>
-  <a href="https://github.com/eoinforker/ceruden/releases"><img src="https://img.shields.io/github/v/release/eoinforker/ceruden?include_prereleases&amp;style=flat&amp;color=0A8CFF&amp;label=release" alt="Latest release" /></a>
-  <img src="https://img.shields.io/badge/license-MIT-0A8CFF?style=flat" alt="License: MIT" />
-  <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS%20%7C%20Android-0050D8?style=flat" alt="Supported platforms: macOS, Windows, Linux, iOS and Android" />
+  <a href="https://github.com/eoinforker/ceruden"><img src="https://img.shields.io/github/stars/eoinforker/ceruden?style=flat&amp;label=%E2%98%85&amp;color=17A0DF" alt="GitHub stars" /></a>
+  <a href="https://github.com/eoinforker/ceruden/releases"><img src="https://img.shields.io/github/v/release/eoinforker/ceruden?include_prereleases&amp;style=flat&amp;color=17A0DF&amp;label=release" alt="Latest release" /></a>
+  <img src="https://img.shields.io/badge/license-MIT-17A0DF?style=flat" alt="License: MIT" />
+  <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS%20%7C%20Android-0A547C?style=flat" alt="Supported platforms: macOS, Windows, Linux, iOS and Android" />
 </p>
 
-<h2 align="center">Design on your <em>real</em> app. Your den of agents builds it.</h2>
+<h2 align="center">All your coding agents, working at once.</h2>
 
 <p align="center">
-  Ceruden is a free, open-source workspace for design engineers. Point at anything in your running app, say what should change, and a pack of coding agents makes it real, side by side, on your own machine.
+  Run Claude Code, Codex, Cursor CLI and 30 more side by side, each in its own copy of your repo. Compare the results, review the diff and ship it, all from one window on your own machine.
 </p>
 
 <p align="center">
-  <a href="https://ceruden.eoinfr7.workers.dev"><b>Website</b></a>
+  <a href="https://ceruden.eoinfr7.workers.dev"><b>Website and live demo</b></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/eoinforker/ceruden/releases/latest"><b>Download</b></a>
+  <a href="#install"><b>Install</b></a>
   &nbsp;·&nbsp;
   <a href="https://ceruden.eoinfr7.workers.dev/plugins.html"><b>Plugins</b></a>
   &nbsp;·&nbsp;
@@ -27,108 +27,75 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/ceruden-hero-obsidian.png" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/ceruden-hero-daylight.png" />
-    <img src="docs/assets/ceruden-hero-daylight.png" alt="The Ceruden workspace with several agents working in parallel and a phone companion" width="960" />
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/agents-dark.webp" />
+    <img src="docs/assets/readme/agents.webp" alt="Ceruden with three tasks running in the sidebar and a finished Claude Code chat open in the middle" width="100%" />
   </picture>
 </p>
 
-## Four tools, one calm window
+## Run agents side by side
 
-<table>
-<tr>
-<td width="44%" valign="middle">
+Every task gets its own git worktree, so agents can work on the same repo without overwriting each other. Give one bug to three agents and keep the best fix, or split a big job between them. The sidebar shows who is working, who is done and who needs you.
 
-### Studio
+Use a clean chat, or the agent's own terminal. It is the same session either way.
 
-Click any element in your live app. Nudge spacing, swap colors and check every screen size, with a before and after for each change. When it looks right, hand it to an agent to write into your source.
-
-</td>
-<td width="56%">
+<p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-features/ceruden-studio-dark.png" />
-    <img src="docs/assets/readme-features/ceruden-studio.png" alt="Ceruden Studio inspecting a live app with spacing and color controls" width="100%" />
+    <img src="docs/assets/readme/terminal.webp" alt="A terminal in Ceruden next to the list of changed files" width="100%" />
   </picture>
-</td>
-</tr>
-<tr>
-<td width="44%" valign="middle">
+</p>
 
-### Canvas
+## Review it like a colleague's work
 
-Sketch four directions side by side before there is a repo, a folder or a dev server. Compare them at real screen sizes, then promote the winner into a real project.
+Leave notes on any line of the diff and send them all back to the agent in one go. Then stage, commit and open the pull request without leaving the window. Works with GitHub, GitLab, Linear and Jira.
 
-</td>
-<td width="56%">
-  <img src="docs/assets/readme-features/ceruden-blank-canvas.png" alt="Ceruden Canvas showing four layout directions side by side" width="100%" />
-</td>
-</tr>
-<tr>
-<td width="44%" valign="middle">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/review-dark.webp" />
+    <img src="docs/assets/readme/review.webp" alt="A diff in Ceruden with changed lines highlighted and source control on the right" width="100%" />
+  </picture>
+</p>
 
-### Review
+## Point at your real app
 
-Draw a box on a screenshot, a diff or a plan and leave a note. The agent gets exactly the pixels you mean, so feedback lands the first time.
+Open your app in the built-in browser, click the thing that looks wrong and say what should change. The agent gets the exact element, not a screenshot and a guess.
 
-</td>
-<td width="56%">
-  <img src="docs/assets/readme-features/ceruden-artifacts-genui.png" alt="A screenshot with numbered review notes pinned to regions" width="100%" />
-</td>
-</tr>
-<tr>
-<td width="44%" valign="middle">
+<p align="center">
+  <picture>
+    <img src="docs/assets/readme/annotate.webp" alt="A checkout page in the Ceruden browser with a button selected and a note asking for it to be green" width="100%" />
+  </picture>
+</p>
 
-### Agents
+## Give the repeat work to a bot
 
-Run several coding agents in parallel, each in its own worktree. See every step, steer any one of them, and send the same brief to more than one to compare results.
+A bot has a name, a memory and a job. Message it in the app, put it on a schedule, or reach it from Slack, Discord, Telegram, GitHub or Linear. Bots run on your computer.
 
-</td>
-<td width="56%">
-  <img src="docs/assets/readme-features/ceruden-harness-hud.png" alt="The agents panel with a tree of workers, a reviewer note and an accept or reject change card" width="100%" />
-</td>
-</tr>
-</table>
-
-## Wherever you are
-
-- **Start from Slack.** Mention a companion in any thread. It reads the conversation and replies with a pull request.
-- **Approve from your phone.** The mobile app pairs end to end encrypted with your laptop, so you can review on the train and merge from the couch.
-- **Keep going while you sleep.** Hand a big job to the den before you log off. It splits the work up and checks the result at every screen size.
-
-## Meet the den
-
-Every agent gets a face. Twenty companions, one per bot, so you can tell who is doing what at a glance, on desktop and on your phone.
+<p align="center">
+  <picture>
+    <img src="docs/assets/readme/bots.webp" alt="A bot called Bug triage reporting three new bugs and asking whether to ship a fix" width="100%" />
+  </picture>
+</p>
 
 <p align="center">
   <img src="docs/assets/readme-features/ceruden-den-companions.png" alt="The twenty Ceruden companions" width="720" />
 </p>
 
-## Yours, locally
+## And the rest
 
-- **Your code stays on your machine.** Bring your own agents and keys. Nothing is collected, and nothing trains on your work.
-- **Encrypted phone link.** Your phone and laptop talk end to end, so no one in the middle can read it.
-- **Secret catcher.** Paste an API key by accident and Ceruden spots it before it goes anywhere.
-- **No telemetry.** No account, no tracking and no cookies, in the app or on the website.
+- **Any machine.** Add a box over SSH, run `ceru serve` on a server that stays on, or use a cloud VM you own. They share one sidebar.
+- **Your phone.** The mobile app (beta) pairs with your computer over an end to end encrypted link, so you can answer an agent from the sofa.
+- **Canvas.** Lay out a few directions side by side before there is a repo, then turn one into a project.
+- **Automations and the `ceru` command.** Script workspaces, agents and schedules. Your agents can use it too.
+- **Plugins.** Themes, editors, panels and languages.
 
-Ceruden works with any coding agent that runs in a terminal or speaks ACP, including models you run yourself.
+## What stays on your machine
+
+Your repos, chats and terminals live on your computer, and agents use the logins you already have. You do not need an account to start.
+
+Agents talk to the AI company that makes them, as they do in your terminal. Connecting a bot to a service such as Slack or GitHub needs a sign-in, and those messages pass through our servers. Release builds can send anonymous usage data, which you can turn off in Settings under Privacy.
 
 ## Install
 
-**Homebrew (macOS)**
-
-```bash
-brew install --cask eoinforker/ceruden/ceruden
-```
-
-**Direct download**
-
-[macOS Apple Silicon](https://github.com/eoinforker/ceruden/releases/latest/download/ceruden-macos-arm64.dmg) · [macOS Intel](https://github.com/eoinforker/ceruden/releases/latest/download/ceruden-macos-x64.dmg) · [Windows](https://github.com/eoinforker/ceruden/releases/latest/download/ceruden-windows-setup.exe) · [Linux AppImage](https://github.com/eoinforker/ceruden/releases/latest/download/ceruden-linux.AppImage)
-
-Once installed, the `ceru` command drives Ceruden from any terminal. Run `ceru --help` to see what it can do.
-
-**Build from source**
-
-Requires Node.js 24 and pnpm 12.
+There is no packaged release yet. When there is, downloads for macOS, Windows and Linux will be on the [releases page](https://github.com/eoinforker/ceruden/releases). Until then, build it from source with Node.js 24 and pnpm 12:
 
 ```bash
 git clone https://github.com/eoinforker/ceruden.git
