@@ -29,7 +29,7 @@ function ask(
 }
 
 const CERUDEN_READ = {
-  command: '"${CERUDEN_CLI_COMMAND:-ceruden}" bot list',
+  command: '"${CERUDEN_CLI_COMMAND:-ceru}" bot list',
   dangerouslyDisableSandbox: true
 }
 

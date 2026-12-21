@@ -95,7 +95,7 @@ it('is a disabled full-length track with no stops when the model has no levels',
   expect(slider.getAttribute('aria-valuetext')).toBe('No effort levels')
   expect(slider.querySelectorAll('[data-effort-stop]')).toHaveLength(0)
   expect(slider.className).toContain('flex-1')
-  expect(screen.getByText('—')).toBeTruthy()
+  expect(screen.getByText('-')).toBeTruthy()
   fireEvent.keyDown(slider, { key: 'End' })
   fireEvent.pointerDown(slider, { clientX: 100, button: 0, pointerId: 1 })
   fireEvent.pointerUp(slider, { clientX: 100, pointerId: 1 })
@@ -142,7 +142,7 @@ it('claims no level for a value outside the stops, and keeps Arguments out of th
   ).toEqual(['low', 'high'])
   const { slider, onValueChange } = renderSlider({ value: undefined, unsetLabel: 'Unknown' })
   expect(slider.getAttribute('aria-valuetext')).toBe('Unknown')
-  expect(screen.getByText('—')).toBeTruthy()
+  expect(screen.getByText('-')).toBeTruthy()
   // No thumb or fill sits on the first stop, which would read as that level chosen.
   expect(thumbOf(slider).className).toContain('invisible')
   expect(fillOf(slider).className).toContain('invisible')
