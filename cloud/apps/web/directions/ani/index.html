@@ -4,49 +4,47 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ceruden: Design on your real app</title>
-    <meta name="description" content="Ceruden is a free, open-source, local-first design workspace for design engineers. Click an element in your running app, describe the change, and a den of agents edits the real code beside you." />
-    <meta name="theme-color" content="#115ef3" />
+    <meta name="description" content="Ceruden is a free, open-source, local-first design workspace for design engineers. Point at any element in your running app, describe the change, and a den of agents edits the real code beside you." />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Ceruden: Design on your real app" />
-    <meta property="og:description" content="Point at anything. The den ships the change. A local-first design workspace for design engineers." />
+    <meta property="og:description" content="A local-first design workspace for design engineers. Point at anything. The den ships the change." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preload" href="./fonts/ani-display.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" as="image" href="../../assets/screens/studio-daylight.webp" />
     <link rel="stylesheet" href="../directions.css" />
     <link rel="stylesheet" href="./home.css" />
     <script src="./home.js"></script>
   </head>
-  <body class="ha-page">
-    <a class="ha-skip" href="#main">Skip to content</a>
+  <body class="cd-page">
+    <a class="cd-skip" href="#main">Skip to content</a>
 
-    <header class="ha-nav" id="top">
-      <div class="ha-wrap ha-nav-in">
-        <a class="ha-brand" href="#intro" aria-label="Ceruden home">
-          <svg class="ha-mark" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="ha-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
+    <header class="cd-nav" id="top">
+      <div class="cd-wrap cd-nav-in">
+        <a class="cd-brand" href="#intro" aria-label="Ceruden home">
+          <svg class="cd-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="cd-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
           <span>ceruden</span>
         </a>
-        <nav class="ha-nav-links" aria-label="Primary">
+        <nav class="cd-nav-links" aria-label="Primary">
           <a href="#workflow">Workflow</a>
           <a href="#features">Features</a>
           <a href="#review">Review</a>
           <a href="#phone">Phone</a>
           <a href="#journal">Journal</a>
-          <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
         </nav>
-        <div class="ha-nav-actions">
-          <a class="ha-gh" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener" aria-label="Ceruden on GitHub">
+        <div class="cd-nav-actions">
+          <a class="cd-nav-icon" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener" aria-label="Ceruden on GitHub">
             <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           </a>
-          <a class="ha-btn ha-btn--lime ha-btn--sm" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download <i aria-hidden="true">↓</i></a>
-          <button type="button" class="ha-menu-btn" aria-expanded="false" aria-controls="ha-menu" aria-label="Open menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="ha-menu-open" d="M4 8h16M4 16h16"/><path class="ha-menu-close" d="M6 6l12 12M18 6L6 18"/></svg>
+          <a class="cd-pill cd-pill--outline cd-pill--sm cd-nav-docs" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+          <a class="cd-pill cd-pill--blue cd-pill--sm" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download</a>
+          <button type="button" class="cd-menu-btn" aria-expanded="false" aria-controls="cd-mobile" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="cd-menu-open" d="M4 8h16M4 16h16"/><path class="cd-menu-close" d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
         </div>
       </div>
-      <span class="ha-progress" aria-hidden="true"></span>
-      <div class="ha-menu" id="ha-menu" hidden>
-        <div class="ha-wrap ha-menu-in">
+      <div class="cd-mobile" id="cd-mobile" hidden>
+        <div class="cd-wrap cd-mobile-in">
           <a href="#workflow">Workflow</a>
           <a href="#features">Features</a>
           <a href="#review">Review</a>
@@ -60,211 +58,218 @@
     </header>
 
     <main id="main">
-      <section class="ha-hero" id="intro" aria-labelledby="hero-title">
-        <div class="ha-wrap">
-          <div class="ha-hero-panel" data-ha-parallax>
-            <div class="ha-hero-wall" aria-hidden="true">
-              <div class="ha-hero-wall-track">
-                <div class="ha-hero-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-                <div class="ha-hero-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-                <div class="ha-hero-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-                <div class="ha-hero-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-              </div>
+      <section class="cd-hero" id="intro" aria-labelledby="hero-title">
+        <div class="cd-wrap">
+          <div class="cd-hero-copy">
+            <h1 id="hero-title" data-reveal>Design on your<br />real app.</h1>
+            <p class="cd-hero-lede" data-reveal="1">A local-first design workspace for
+              <span class="cd-inline"><i class="cd-ico cd-ico--claude" aria-hidden="true">✳</i>Claude Code</span>,
+              <span class="cd-inline"><i class="cd-ico cd-ico--codex" aria-hidden="true">&gt;_</i>Codex</span>,
+              <span class="cd-inline"><i class="cd-ico cd-ico--gemini" aria-hidden="true">✦</i>Gemini CLI</span> and
+              <span class="cd-inline"><i class="cd-ico cd-ico--opencode" aria-hidden="true">{ }</i>OpenCode</span>.
+              Point at any element in your running app and the den edits the real code beside you.</p>
+            <div class="cd-hero-actions" data-reveal="2">
+              <a class="cd-pill cd-pill--white" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
+              <button type="button" class="cd-pill cd-pill--outline cd-copy-prompt" data-cd-copy="Read https://github.com/eoinforker/ceruden#readme and help me install Ceruden locally.">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+                <span>Copy install prompt</span>
+              </button>
             </div>
-            <span class="ha-hero-glow ha-hero-glow--a" aria-hidden="true"></span>
-            <span class="ha-hero-glow ha-hero-glow--b" aria-hidden="true"></span>
-            <span class="ha-hero-grid-dots" aria-hidden="true"></span>
+            <p class="cd-copy-status" data-cd-copy-status role="status" aria-live="polite"></p>
+          </div>
+        </div>
 
-            <div class="ha-hero-grid">
-              <div class="ha-hero-copy">
-                <a class="ha-badge" href="#workflow" data-reveal><span>New</span>Ceruden launches on macOS <i aria-hidden="true">→</i></a>
-                <h1 id="hero-title" data-reveal="1">Design on your<br /><span>real app.</span></h1>
-                <p class="ha-hero-lede" data-reveal="2">Ceruden is a local-first design workspace for design engineers. Click any element in your running app, describe the change, and a den of agents edits the real code beside you.</p>
-                <div class="ha-actions" data-reveal="3">
-                  <a class="ha-btn ha-btn--white" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS <i aria-hidden="true">↓</i></a>
-                  <a class="ha-btn ha-btn--glass" href="#workflow">Explore the workflow <i aria-hidden="true">→</i></a>
-                </div>
-                <ul class="ha-hero-proof" data-reveal="3">
-                  <li><i aria-hidden="true">✓</i>Free &amp; open source</li>
-                  <li><i aria-hidden="true">✓</i>MIT licensed</li>
-                  <li><i aria-hidden="true">✓</i>macOS</li>
-                </ul>
+        <div class="cd-fan" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="cd-hero-bottom">
+          <div class="cd-wrap cd-hero-bottom-in">
+            <ul class="cd-hero-logos">
+              <li>Claude Code</li>
+              <li>Codex</li>
+              <li>Gemini CLI</li>
+              <li>OpenCode</li>
+              <li>macOS</li>
+              <li>GitHub</li>
+              <li>MIT</li>
+            </ul>
+            <div class="cd-trust-badge">
+              <i class="cd-live-dot" aria-hidden="true"></i>
+              <div>
+                <b>100% local by default</b>
+                <span>No cloud queue · MIT licensed</span>
               </div>
-
-              <div class="ha-hero-stage" data-reveal="2">
-                <div class="ha-fan" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                </div>
-
-                <div class="ha-window ha-tilt" data-ha-tilt>
-                  <div class="ha-window-bar">
-                    <span class="ha-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <b>Ceruden Studio</b>
-                    <em>Acme Checkout</em>
-                    <span class="ha-window-live"><i aria-hidden="true"></i>Local</span>
-                    <span class="ha-window-trc" aria-hidden="true"><i>Share</i><b>Export</b></span>
-                  </div>
-                  <div class="ha-window-shot">
-                    <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio with Critic reviewing a checkout CTA beside the live app" fetchpriority="high" draggable="false" />
-                    <span class="ha-select" aria-hidden="true"><i></i><i></i><i></i><i></i><em>button.cta · 268 × 38</em></span>
-                    <span class="ha-cursor" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.4 1.4L9.8 19z" fill="#fff" stroke="#071a31" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
-                  </div>
-                </div>
-
-                <span class="ha-live-chip" aria-hidden="true"><span>live preview</span><b>1440</b></span>
-                <img class="ha-fox" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" aria-hidden="true" loading="lazy" draggable="false" />
-
-                <div class="ha-phone ha-phone--hero" aria-hidden="true">
-                  <div class="ha-phone-frame">
-                    <div class="ha-phone-screen">
-                      <div class="ha-ph-status"><b>9:41</b><i class="ha-ph-island"></i><span>5G</span></div>
-                      <div class="ha-ph-eyebrow"><span>Checkout</span><em>Critic approved</em></div>
-                      <div class="ha-ph-title">Fix the checkout CTA</div>
-                      <div class="ha-ph-sub"><span class="ha-ph-dot"></span>CheckoutCard.tsx <em>+42 −14</em></div>
-                      <div class="ha-ph-card">
-                        <span>ACME CHECKOUT</span>
-                        <b>Shipping address</b>
-                        <div class="ha-ph-row"><i>Berlin</i><i>10115</i></div>
-                        <div class="ha-ph-row"><i>Express</i><i>$12.00</i></div>
-                        <div class="ha-ph-btn">Continue to payment</div>
-                      </div>
-                      <div class="ha-ph-checks">
-                        <span><i>✓</i> Checks <b>5 of 5</b></span>
-                        <span><i>✓</i> Reviews <b>Critic approved</b></span>
-                      </div>
-                      <div class="ha-ph-critic">
-                        <div class="ha-ph-critic-head"><span>Critic · round 2</span><em>9.3</em></div>
-                        <div class="ha-ph-critic-row"><i>!</i><div><b>Focus ring on button.cta</b><span>Missing at 390</span></div><em>open</em></div>
-                        <div class="ha-ph-critic-row"><i>✓</i><div><b>Contrast in Hazel</b><span>Passed 9.3 to 7.1</span></div><em>fixed</em></div>
-                        <div class="ha-ph-critic-row"><i>↗</i><div><b>Modal clips at 820</b><span>Builder pinned the fix</span></div><em>fixed</em></div>
-                      </div>
-                      <div class="ha-ph-merge">Squash and merge</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="ha-activity" aria-hidden="true">
-                  <div class="ha-activity-head"><span class="ha-activity-dot"></span><b>Den activity</b><em>local</em></div>
-                  <div class="ha-activity-rows">
-                    <div class="ha-act-row is-on" data-ha-status="0"><i></i><div><b>Critic</b><span>reviewing 1440 · 820 · 390</span></div><em>9.3</em></div>
-                    <div class="ha-act-row" data-ha-status="1"><i></i><div><b>Builder</b><span>patched CheckoutCard.tsx</span></div><em>+42 −14</em></div>
-                    <div class="ha-act-row" data-ha-status="2"><i></i><div><b>Checks</b><span>5 of 5 passing</span></div><em>ready</em></div>
-                  </div>
-                  <div class="ha-activity-progress"><span></span></div>
-                </div>
+              <div class="cd-badges" aria-hidden="true">
+                <span class="cd-badge cd-badge--mit">MIT</span>
+                <span class="cd-badge cd-badge--mac">MAC</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="ha-trust" aria-label="Works with">
-        <div class="ha-wrap ha-trust-in">
-          <p class="ha-trust-label" data-reveal>Works with the tools you already use</p>
-          <ul class="ha-tools" data-reveal="1">
-            <li>Claude Code</li>
-            <li>Codex</li>
-            <li>Gemini CLI</li>
-            <li>OpenCode</li>
-            <li>macOS</li>
-            <li>GitHub</li>
-            <li>MIT</li>
-          </ul>
+      <section class="cd-meet" aria-labelledby="meet-title">
+        <div class="cd-wrap cd-meet-in">
+          <h2 id="meet-title" data-reveal>Meet Ceruden.</h2>
+          <p data-reveal="1">Ceruden is a local-first design workspace for design engineers. Click any element in your running app, describe the change, and a den of agents edits the real code beside you. Critic checks every pixel. Builder writes the fix. Ceru keeps watch while tests run on your Mac.</p>
+          <div class="cd-meet-actions" data-reveal="2">
+            <a class="cd-pill cd-pill--outline-light" href="#workflow">See the workflow</a>
+            <a class="cd-text-link cd-text-link--light" href="./blog/index.html">Read Den Notes <i aria-hidden="true">›</i></a>
+          </div>
         </div>
       </section>
 
-      <section class="ha-statement" id="features" aria-labelledby="statement-title">
-        <div class="ha-wrap ha-statement-grid">
-          <div class="ha-statement-copy">
-            <p class="ha-kicker" data-reveal>The design layer for real code</p>
-            <h2 id="statement-title" data-reveal="1">Point at anything.<br /><span>The den ships the change.</span></h2>
-            <p class="ha-statement-lede" data-reveal="2">Ceruden sits on your running app, not a static mockup. Click the element that needs work, describe the change, and review the diff beside the live preview.</p>
-            <p class="ha-statement-body" data-reveal="2">Critic checks every pixel. Builder writes the fix. Ceru keeps watch while tests run on your Mac.</p>
-            <p class="ha-statement-body" data-reveal="3">Bring Claude Code, Codex, Gemini CLI or OpenCode. One workspace, one thread, one set of notes.</p>
-            <div class="ha-statement-actions" data-reveal="3">
-              <a class="ha-btn ha-btn--ink" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS <i aria-hidden="true">↓</i></a>
-              <span class="ha-fine">Free and open source. MIT licensed.</span>
+      <section class="cd-showcase" aria-labelledby="showcase-title">
+        <div class="cd-wrap">
+          <div class="cd-show-panel" data-reveal>
+            <div class="cd-show-left">
+              <h2 id="showcase-title">Studio</h2>
+              <p class="cd-show-lede">Send, receive, and take action inside your real app. Point at any element, describe the change, and watch the den edit the code beside your live preview.</p>
+              <pre class="cd-code" aria-label="Example Ceruden Studio session"><code><span class="cd-c">// Open Studio against your running app</span>
+<span class="cd-k">const</span> studio = <span class="cd-k">await</span> ceruden.<span class="cd-f">open</span>({ app: <span class="cd-s">"http://localhost:3000"</span> })
+
+<span class="cd-c">// Point at the element that needs work</span>
+<span class="cd-k">await</span> studio.<span class="cd-f">select</span>(<span class="cd-s">"button.cta"</span>)
+<span class="cd-k">await</span> studio.<span class="cd-f">edit</span>(<span class="cd-s">"Make the CTA a full pill with a lock icon"</span>)
+
+<span class="cd-c">// Inspect the element before it changes</span>
+studio.<span class="cd-f">on</span>(<span class="cd-s">"select"</span>, (node) =&gt; {
+  console.<span class="cd-f">log</span>(node.selector, node.box)
+})
+
+<span class="cd-c">// Critic checks every breakpoint</span>
+critic.<span class="cd-f">on</span>(<span class="cd-s">"checkpoint"</span>, ({ score, findings }) =&gt; {
+  <span class="cd-k">if</span> (score &lt; <span class="cd-n">9.5</span>) builder.<span class="cd-f">patch</span>(findings)
+})
+
+<span class="cd-c">// Ship a reviewed pull request</span>
+<span class="cd-k">await</span> den.<span class="cd-f">ship</span>({ branch: <span class="cd-s">"fix/checkout-cta"</span> })</code></pre>
+              <div class="cd-show-actions">
+                <button type="button" class="cd-icon-btn" data-cd-copy-code="const studio = await ceruden.open({ app: &quot;http://localhost:3000&quot; })" aria-label="Copy example code">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+                </button>
+                <a class="cd-pill cd-pill--outline cd-pill--sm" href="#workflow">See it in action</a>
+                <a class="cd-pill cd-pill--white cd-pill--sm" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download</a>
+              </div>
+            </div>
+
+            <div class="cd-show-right">
+              <div class="cd-show-head">
+                <b>Native Studio tools</b>
+                <span>for design-engineer speed</span>
+              </div>
+              <div class="cd-mini-grid">
+                <article class="cd-mini">
+                  <div class="cd-mini-art cd-mini-art--select" aria-hidden="true">
+                    <span class="cd-art-select">button.cta</span>
+                    <span class="cd-art-cursor"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.4 1.4L9.8 19z" fill="#fff" stroke="#071a31" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+                  </div>
+                  <h3>Point at anything</h3>
+                  <p>Click an element in the live preview to start.</p>
+                </article>
+                <article class="cd-mini">
+                  <div class="cd-mini-art cd-mini-art--critic" aria-hidden="true">
+                    <span class="cd-art-score">9.3</span>
+                    <span class="cd-art-pill">Critic · round 2</span>
+                  </div>
+                  <h3>Critic checks every pixel</h3>
+                  <p>Clipped modals, contrast, focus rings.</p>
+                </article>
+                <article class="cd-mini">
+                  <div class="cd-mini-art cd-mini-art--agents" aria-hidden="true">
+                    <span class="cd-agent-tile cd-agent-tile--c">✳</span>
+                    <span class="cd-agent-tile cd-agent-tile--x">&gt;_</span>
+                    <span class="cd-agent-tile cd-agent-tile--g">✦</span>
+                    <span class="cd-agent-tile cd-agent-tile--o">{ }</span>
+                  </div>
+                  <h3>Bring your own agents</h3>
+                  <p>Claude Code, Codex, Gemini CLI, OpenCode.</p>
+                </article>
+                <article class="cd-mini">
+                  <div class="cd-mini-art cd-mini-art--canvas" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <h3>Canvas in one click</h3>
+                  <p>Four live directions before there is a repo.</p>
+                </article>
+                <article class="cd-mini">
+                  <div class="cd-mini-art cd-mini-art--phone" aria-hidden="true">
+                    <span class="cd-art-phone">
+                      <i></i><i></i><i></i>
+                    </span>
+                  </div>
+                  <h3>Pocket companion</h3>
+                  <p>Approve fixes from your phone.</p>
+                </article>
+                <article class="cd-mini">
+                  <div class="cd-mini-art cd-mini-art--local" aria-hidden="true">
+                    <span class="cd-art-term"><i>✓</i> 5 of 5 passing</span>
+                    <span class="cd-art-term cd-art-term--dim">keys on this Mac</span>
+                  </div>
+                  <h3>Local by default</h3>
+                  <p>Your keys, code and sessions stay on your Mac.</p>
+                </article>
+              </div>
             </div>
           </div>
-
-          <aside class="ha-ceru-card" aria-label="Ceru, the Ceruden fox" data-reveal="1">
-            <div class="ha-ceru-dots" aria-hidden="true"></div>
-            <span class="ha-ceru-spark ha-ceru-spark--a" aria-hidden="true">+</span>
-            <span class="ha-ceru-spark ha-ceru-spark--b" aria-hidden="true">+</span>
-            <span class="ha-ceru-spark ha-ceru-spark--c" aria-hidden="true">+</span>
-            <img class="ha-ceru-img" src="../../assets/mascots/F1.webp" width="512" height="512" alt="Ceru, the Ceruden fox wearing a beret" loading="lazy" draggable="false" />
-            <span class="ha-ceru-tag"><i aria-hidden="true"></i>Ceru keeps watch</span>
-            <div class="ha-ceru-note">
-              <span class="ha-ceru-note-ic" aria-hidden="true">✓</span>
-              <div><b>Tests running locally</b><span>5 of 5 checks passed</span></div>
-              <em>Mac</em>
-            </div>
-          </aside>
-        </div>
-
-        <div class="ha-wrap ha-stat-row" data-reveal>
-          <div><b>100%</b><span>local by default</span></div>
-          <div><b>0</b><span>telemetry or accounts</span></div>
-          <div><b>4</b><span>agent CLIs supported</span></div>
-          <div><b>MIT</b><span>open source forever</span></div>
         </div>
       </section>
 
-      <section class="ha-workflow" id="workflow" aria-labelledby="workflow-title">
-        <span class="ha-anchor" id="den" aria-hidden="true"></span>
-        <div class="ha-wrap">
-          <div class="ha-sec-head" data-reveal>
-            <div>
-              <p class="ha-kicker">Click-to-ship</p>
-              <h2 id="workflow-title">From click to reviewed pull request.</h2>
-            </div>
-            <p>Four views of one workspace. Pick a view and follow the change from a click in your app to a reviewed pull request, all on your Mac.</p>
+      <section class="cd-tour-sec" id="workflow" aria-labelledby="workflow-title">
+        <span class="cd-anchor" id="den" aria-hidden="true"></span>
+        <div class="cd-wrap">
+          <div class="cd-tour-head" data-reveal>
+            <h2 id="workflow-title">The whole workspace, in one calm window.</h2>
+            <p>Four views of one change. Pick a view and follow it from click to reviewed pull request, all on your Mac.</p>
           </div>
 
-          <div class="ha-tour" data-ha-tour data-reveal="1">
-            <div class="ha-tour-tabs" role="tablist" aria-label="Ceruden views">
-              <button type="button" class="ha-tab is-active" id="ha-tab-1" role="tab" aria-selected="true" aria-controls="ha-tour-panel" tabindex="0" data-ha-tab="studio" data-ha-src="../../assets/screens/studio-daylight.webp" data-ha-alt="Ceruden Studio with Critic reviewing a checkout CTA beside the live app" data-ha-chip="button.cta" data-ha-meta="268 × 38" data-ha-caption="Critic reads the layer tree. Point at any element and get real edits in place.">
-                <span class="ha-tab-icon ha-tab-icon--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 6.5-6 2.2L10.8 19z"/></svg></span>
-                <span class="ha-tab-copy"><b>Studio</b><em>Point at any element. Get real edits in place.</em></span>
-                <span class="ha-tab-progress" aria-hidden="true"><i></i></span>
+          <div class="cd-tour" data-cd-tour data-reveal="1">
+            <div class="cd-tour-tabs" role="tablist" aria-label="Ceruden views">
+              <button type="button" class="cd-tab is-active" id="cd-tab-1" role="tab" aria-selected="true" aria-controls="cd-tour-panel" tabindex="0" data-cd-tab="studio" data-cd-src="../../assets/screens/studio-daylight.webp" data-cd-alt="Ceruden Studio with Critic reviewing a checkout CTA beside the live app" data-cd-chip="button.cta" data-cd-meta="268 × 38" data-cd-caption="Critic reads the layer tree. Point at any element and get real edits in place.">
+                <span class="cd-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 6.5-6 2.2L10.8 19z"/></svg></span>
+                <span>Studio</span>
+                <span class="cd-tab-progress" aria-hidden="true"><i></i></span>
               </button>
-              <button type="button" class="ha-tab" id="ha-tab-2" role="tab" aria-selected="false" aria-controls="ha-tour-panel" tabindex="-1" data-ha-tab="canvas" data-ha-src="../../assets/screens/blank-canvas.webp" data-ha-alt="Ceruden Blank Canvas showing four generated directions for a pricing hero" data-ha-chip="4 directions" data-ha-meta="560 × 360" data-ha-caption="Generate four live directions before there is a repo. Pick one and keep moving.">
-                <span class="ha-tab-icon ha-tab-icon--lime" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="16" rx="1.5"/><rect x="13" y="4" width="7" height="9" rx="1.5"/></svg></span>
-                <span class="ha-tab-copy"><b>Canvas</b><em>Four live directions before there is a repo.</em></span>
-                <span class="ha-tab-progress" aria-hidden="true"><i></i></span>
+              <button type="button" class="cd-tab" id="cd-tab-2" role="tab" aria-selected="false" aria-controls="cd-tour-panel" tabindex="-1" data-cd-tab="canvas" data-cd-src="../../assets/screens/blank-canvas.webp" data-cd-alt="Ceruden Blank Canvas showing four generated directions for a pricing hero" data-cd-chip="4 directions" data-cd-meta="560 × 360" data-cd-caption="Generate four live directions before there is a repo. Pick one and keep moving.">
+                <span class="cd-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="16" rx="1.5"/><rect x="13" y="4" width="7" height="9" rx="1.5"/></svg></span>
+                <span>Canvas</span>
+                <span class="cd-tab-progress" aria-hidden="true"><i></i></span>
               </button>
-              <button type="button" class="ha-tab" id="ha-tab-3" role="tab" aria-selected="false" aria-controls="ha-tour-panel" tabindex="-1" data-ha-tab="review" data-ha-src="../../assets/screens/artifacts-genui.webp" data-ha-alt="Ceruden Review showing two pinned notes on a checkout screen with an accessibility audit panel" data-ha-chip="2 open pins" data-ha-meta="1440 · 820 · 390" data-ha-caption="Pins land on the pixel, then go to the den as one structured task.">
-                <span class="ha-tab-icon ha-tab-icon--pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg></span>
-                <span class="ha-tab-copy"><b>Review</b><em>Pins on the pixel become one structured task.</em></span>
-                <span class="ha-tab-progress" aria-hidden="true"><i></i></span>
+              <button type="button" class="cd-tab" id="cd-tab-3" role="tab" aria-selected="false" aria-controls="cd-tour-panel" tabindex="-1" data-cd-tab="review" data-cd-src="../../assets/screens/artifacts-genui.webp" data-cd-alt="Ceruden Review showing two pinned notes on a checkout screen with an accessibility audit panel" data-cd-chip="2 open pins" data-cd-meta="1440 · 820 · 390" data-cd-caption="Pins land on the pixel, then go to the den as one structured task.">
+                <span class="cd-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg></span>
+                <span>Review</span>
+                <span class="cd-tab-progress" aria-hidden="true"><i></i></span>
               </button>
-              <button type="button" class="ha-tab" id="ha-tab-4" role="tab" aria-selected="false" aria-controls="ha-tour-panel" tabindex="-1" data-ha-tab="agents" data-ha-src="../../assets/screens/harness-hud.webp" data-ha-alt="Ceruden Agent Hub HUD with coordinator and multi-model fan-out running locally" data-ha-chip="Agent Hub" data-ha-meta="2 of 3 live" data-ha-caption="Every worker in one calm HUD. Pick a model per worker and steer anyone mid-task.">
-                <span class="ha-tab-icon ha-tab-icon--orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/></svg></span>
-                <span class="ha-tab-copy"><b>Agents</b><em>Every worker in one calm HUD, on your Mac.</em></span>
-                <span class="ha-tab-progress" aria-hidden="true"><i></i></span>
+              <button type="button" class="cd-tab" id="cd-tab-4" role="tab" aria-selected="false" aria-controls="cd-tour-panel" tabindex="-1" data-cd-tab="agents" data-cd-src="../../assets/screens/harness-hud.webp" data-cd-alt="Ceruden Agent Hub HUD with coordinator and multi-model fan-out running locally" data-cd-chip="Agent Hub" data-cd-meta="2 of 3 live" data-cd-caption="Every worker in one calm HUD. Pick a model per worker and steer anyone mid-task.">
+                <span class="cd-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/></svg></span>
+                <span>Agents</span>
+                <span class="cd-tab-progress" aria-hidden="true"><i></i></span>
               </button>
             </div>
 
-            <div class="ha-tour-view">
-              <div class="ha-tour-stage" id="ha-tour-panel" role="tabpanel" aria-labelledby="ha-tab-1" tabindex="0" data-ha-tour-stage data-mode="studio">
-                <div class="ha-tour-window">
-                  <div class="ha-tour-chrome">
-                    <span class="ha-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <b data-ha-tour-label>Studio</b>
+            <div class="cd-tour-view">
+              <div class="cd-tour-stage" id="cd-tour-panel" role="tabpanel" aria-labelledby="cd-tab-1" tabindex="0" data-cd-tour-stage data-mode="studio">
+                <div class="cd-tour-window">
+                  <div class="cd-tour-chrome">
+                    <span class="cd-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <b data-cd-tour-label>Studio</b>
                     <em>real capture · local</em>
-                    <span class="ha-chrome-pill">macOS</span>
+                    <span class="cd-chrome-pill">macOS</span>
                   </div>
-                  <figure class="ha-tour-frame">
-                    <img data-ha-tour-img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio with Critic reviewing a checkout CTA beside the live app" loading="lazy" draggable="false" />
+                  <figure class="cd-tour-frame">
+                    <img data-cd-tour-img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio with Critic reviewing a checkout CTA beside the live app" loading="lazy" draggable="false" />
                   </figure>
                 </div>
-                <div class="ha-tour-chip" aria-hidden="true"><i></i><b data-ha-tour-chip>button.cta</b><em data-ha-tour-meta>268 × 38</em></div>
+                <div class="cd-tour-chip" aria-hidden="true"><i></i><b data-cd-tour-chip>button.cta</b><em data-cd-tour-meta>268 × 38</em></div>
               </div>
-              <div class="ha-tour-foot">
-                <p class="ha-tour-caption" data-ha-tour-caption>Critic reads the layer tree. Point at any element and get real edits in place.</p>
-                <button type="button" class="ha-tour-toggle" data-ha-tour-toggle aria-pressed="false">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ha-icon-pause" d="M9 7v10M15 7v10"/><path class="ha-icon-play" d="M9 7l8 5-8 5z"/></svg>
-                  <span data-ha-tour-toggle-label>Pause auto-play</span>
+              <div class="cd-tour-foot">
+                <p class="cd-tour-caption" data-cd-tour-caption>Critic reads the layer tree. Point at any element and get real edits in place.</p>
+                <button type="button" class="cd-pill cd-pill--outline cd-pill--sm cd-tour-toggle" data-cd-tour-toggle aria-pressed="false">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="cd-icon-pause" d="M9 7v10M15 7v10"/><path class="cd-icon-play" d="M9 7l8 5-8 5z"/></svg>
+                  <span data-cd-tour-toggle-label>Pause auto-play</span>
                 </button>
               </div>
             </div>
@@ -272,232 +277,294 @@
         </div>
       </section>
 
-      <section class="ha-review" id="review" aria-labelledby="review-title">
-        <div class="ha-wrap">
-          <div class="ha-review-panel" data-reveal>
-            <div class="ha-review-copy">
-              <p class="ha-kicker ha-kicker--pink"><i aria-hidden="true"></i>Review</p>
-              <h2 id="review-title">Critic's got notes.</h2>
-              <p class="ha-panel-lede">Critic checks every pixel against your breakpoints. It catches clipped modals, weak contrast and missing focus rings, then pins a precise note to the exact element.</p>
-              <ul class="ha-review-list">
-                <li><span class="ha-review-ic ha-review-ic--ok" aria-hidden="true">✓</span><div><b>Contrast in Hazel</b><span>Passed 9.3 to 7.1</span></div><em>fixed</em></li>
-                <li><span class="ha-review-ic ha-review-ic--warn" aria-hidden="true">!</span><div><b>Focus ring on button.cta</b><span>Missing at 390</span></div><em>open</em></li>
-                <li><span class="ha-review-ic ha-review-ic--fix" aria-hidden="true">↗</span><div><b>Modal clips at 820</b><span>Builder pinned the fix</span></div><em>fixed</em></li>
-              </ul>
-              <div class="ha-review-score">
-                <div class="ha-review-score-main"><b>9.3</b><span>Critic score</span></div>
-                <div class="ha-review-score-side"><span><i aria-hidden="true"></i>5 of 5 checks passing</span><em>Round 2</em></div>
-              </div>
-            </div>
+      <section class="cd-features" id="features" aria-labelledby="features-title">
+        <span class="cd-anchor" id="review" aria-hidden="true"></span>
+        <div class="cd-wrap">
+          <div class="cd-center-head" data-reveal>
+            <h2 id="features-title">First-class for the real app.</h2>
+            <p>Ceruden delivers a calm, fast design loop, built to scale with real code and real teams.</p>
+          </div>
 
-            <div class="ha-review-stage">
-              <span class="ha-review-blob" aria-hidden="true"></span>
-              <div class="ha-review-window ha-tilt" data-ha-tilt>
-                <div class="ha-window-bar ha-window-bar--dark">
-                  <span class="ha-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <b>Review</b>
-                  <em>Checkout_Desktop_1440.png</em>
-                  <span class="ha-pin-count"><i aria-hidden="true"></i>2 open pins</span>
+          <div class="cd-feature-grid">
+            <article class="cd-feature" data-reveal>
+              <div class="cd-feature-art cd-feature-art--blue" aria-hidden="true">
+                <div class="cd-glass cd-glass--select">
+                  <span class="cd-glass-kicker">Selected element</span>
+                  <b>button.cta</b>
+                  <span class="cd-glass-meta">268 × 38 · CheckoutCard.tsx</span>
+                  <span class="cd-glass-btn">Continue to payment</span>
                 </div>
-                <figure class="ha-review-frame">
-                  <img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="Ceruden Review with two pinned notes on a checkout screen and an accessibility audit panel" loading="lazy" draggable="false" />
-                </figure>
+                <span class="cd-art-cursor cd-art-cursor--lg"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.4 1.4L9.8 19z" fill="#fff" stroke="#071a31" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
               </div>
-              <div class="ha-review-float" aria-hidden="true">
-                <span><i></i>Send all pins to agent</span>
-                <b>2 pins → 1 task</b>
+              <p><b>Click-to-ship.</b> Point at any element in your running app and get real edits in place, without leaving the preview.</p>
+            </article>
+
+            <article class="cd-feature" data-reveal="1">
+              <div class="cd-feature-art cd-feature-art--pink" aria-hidden="true">
+                <div class="cd-glass cd-glass--review">
+                  <div class="cd-glass-row"><span class="cd-glass-ic">!</span><div><b>Focus ring on button.cta</b><em>Missing at 390</em></div><span class="cd-glass-pill">open</span></div>
+                  <div class="cd-glass-row"><span class="cd-glass-ic cd-glass-ic--ok">✓</span><div><b>Contrast in Hazel</b><em>Passed 9.3 to 7.1</em></div><span class="cd-glass-pill cd-glass-pill--ok">fixed</span></div>
+                  <div class="cd-glass-score"><b>9.3</b><span>Critic score</span></div>
+                </div>
               </div>
-              <span class="ha-review-spark ha-review-spark--a" aria-hidden="true">+</span>
-              <span class="ha-review-spark ha-review-spark--b" aria-hidden="true">+</span>
-            </div>
+              <p><b>Critic's got notes.</b> Critic checks every breakpoint, catches clipped modals, weak contrast and missing focus rings, then pins the exact element.</p>
+            </article>
+
+            <article class="cd-feature" data-reveal>
+              <div class="cd-feature-art cd-feature-art--lime" aria-hidden="true">
+                <div class="cd-directions">
+                  <span><i>A</i><b>Editorial</b></span>
+                  <span><i>B</i><b>Bold</b></span>
+                  <span><i>C</i><b>Bento</b></span>
+                  <span><i>D</i><b>Minimal</b></span>
+                </div>
+              </div>
+              <p><b>Four directions, zero setup.</b> Canvas generates live directions before there is a repo. Pick one and keep moving.</p>
+            </article>
+
+            <article class="cd-feature" data-reveal="1">
+              <div class="cd-feature-art cd-feature-art--violet" aria-hidden="true">
+                <div class="cd-glass cd-glass--agents">
+                  <div class="cd-glass-head"><span>Agent Hub</span><em><i></i>2 of 3 live</em></div>
+                  <div class="cd-glass-agent"><span class="cd-agent-tile cd-agent-tile--c">✳</span><b>Claude Code</b><em>read · edit</em></div>
+                  <div class="cd-glass-agent"><span class="cd-agent-tile cd-agent-tile--x">&gt;_</span><b>Codex</b><em>plan · patch</em></div>
+                  <div class="cd-glass-agent"><span class="cd-agent-tile cd-agent-tile--g">✦</span><b>Gemini CLI</b><em>fan-out</em></div>
+                </div>
+              </div>
+              <p><b>Bring your own agents.</b> Claude Code, Codex, Gemini CLI or OpenCode. One workspace, one thread, one set of notes.</p>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="ha-phone-sec" id="phone" aria-labelledby="phone-title">
-        <span class="ha-anchor" id="screens" aria-hidden="true"></span>
-        <div class="ha-wrap">
-          <div class="ha-phone-panel" data-reveal>
-            <span class="ha-phone-glow" aria-hidden="true"></span>
-            <div class="ha-phone-grid">
-              <div class="ha-phone-copy">
-                <p class="ha-kicker ha-kicker--dark"><i aria-hidden="true"></i>Phone companion</p>
-                <h2 id="phone-title">Pocket-sized. Never far from the den.</h2>
-                <p class="ha-panel-lede ha-panel-lede--light">The phone stays in step with your Mac over an encrypted local link. Read Critic's notes, approve a fix and keep moving.</p>
-                <ul class="ha-phone-points">
-                  <li><i aria-hidden="true">✓</i><div><b>Live from your Mac</b><span>Queue, review and merge without opening your laptop.</span></div></li>
-                  <li><i aria-hidden="true">✓</i><div><b>Approve with context</b><span>Critic's notes arrive with the exact element and breakpoint.</span></div></li>
-                  <li><i aria-hidden="true">✓</i><div><b>Nothing in the cloud</b><span>An encrypted device to device link. No account to manage.</span></div></li>
-                </ul>
-                <div class="ha-phone-actions">
-                  <a class="ha-btn ha-btn--white" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS <i aria-hidden="true">↓</i></a>
-                  <a class="ha-text-link ha-text-link--light" href="./blog/post.html?post=the-phone-in-your-pocket">Read the note <i aria-hidden="true">→</i></a>
-                </div>
-              </div>
+      <section class="cd-phone-sec" id="phone" aria-labelledby="phone-title">
+        <span class="cd-anchor" id="screens" aria-hidden="true"></span>
+        <div class="cd-wrap">
+          <div class="cd-phone-panel" data-reveal>
+            <div class="cd-phone-copy">
+              <p class="cd-mono">// Phone companion</p>
+              <h2 id="phone-title">Pocket-sized. Never far from the den.</h2>
+              <p>The phone stays in step with your Mac over an encrypted local link. Read Critic's notes, approve a fix and keep moving.</p>
+              <ul class="cd-phone-points">
+                <li><i aria-hidden="true">✓</i><div><b>Live from your Mac</b><span>Queue, review and merge without opening your laptop.</span></div></li>
+                <li><i aria-hidden="true">✓</i><div><b>Approve with context</b><span>Critic's notes arrive with the exact element and breakpoint.</span></div></li>
+                <li><i aria-hidden="true">✓</i><div><b>Nothing in the cloud</b><span>An encrypted device to device link. No account to manage.</span></div></li>
+              </ul>
+              <a class="cd-pill cd-pill--outline cd-pill--sm" href="./blog/post.html?post=the-phone-in-your-pocket">Read the note <i aria-hidden="true">→</i></a>
+            </div>
 
-              <div class="ha-phone-stage" aria-hidden="true">
-                <span class="ha-phone-ring ha-phone-ring--a"></span>
-                <span class="ha-phone-ring ha-phone-ring--b"></span>
-                <div class="ha-phone ha-phone--queue">
-                  <div class="ha-phone-frame">
-                    <div class="ha-phone-screen">
-                      <div class="ha-ph-status"><b>9:41</b><i class="ha-ph-island"></i><span>5G</span></div>
-                      <div class="ha-ph-head"><span>Den status</span><em><i></i>Local Mac</em></div>
-                      <div class="ha-ph-queue-title">3 workers running</div>
-                      <ul class="ha-queue">
-                        <li class="is-run"><i></i><div><b>Polish the checkout CTA</b><span>Critic reviewing · 2m</span></div><em>working</em></li>
-                        <li class="is-done"><i>✓</i><div><b>Pricing page layout</b><span>PR ready · +86 −0</span></div><em>done</em></li>
-                        <li class="is-wait"><i></i><div><b>Review notes on mobile</b><span>Waiting on you</span></div><em>approve</em></li>
-                        <li class="is-queue"><i></i><div><b>Token audit on Hazel</b><span>Queued on this Mac</span></div><em>queued</em></li>
-                        <li class="is-queue"><i></i><div><b>Search empty state</b><span>Queued on this Mac</span></div><em>queued</em></li>
-                        <li class="is-done"><i>✓</i><div><b>Mobile nav contrast</b><span>Fixed by Builder · 6m</span></div><em>done</em></li>
-                      </ul>
-                      <div class="ha-ph-review">
-                        <span>Critic · 390</span>
-                        <b>Focus ring missing on button.cta</b>
-                        <em>Approve fix →</em>
-                      </div>
-                      <div class="ha-ph-merge">Open the den</div>
+            <div class="cd-phone-stage" aria-hidden="true">
+              <span class="cd-phone-ring"></span>
+              <span class="cd-phone-ring cd-phone-ring--two"></span>
+              <div class="cd-sync-card">
+                <span class="cd-sync-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span>
+                <div><b>Local link</b><span>Encrypted, device to device</span></div>
+                <i class="cd-sync-dot"></i>
+              </div>
+              <div class="cd-phone">
+                <div class="cd-phone-frame">
+                  <div class="cd-phone-screen">
+                    <div class="cd-ph-status"><b>9:41</b><i class="cd-ph-island"></i><span>5G</span></div>
+                    <div class="cd-ph-head"><span>Den status</span><em><i></i>Local Mac</em></div>
+                    <div class="cd-ph-queue-title">3 workers running</div>
+                    <ul class="cd-queue">
+                      <li class="is-run"><i></i><div><b>Polish the checkout CTA</b><span>Critic reviewing · 2m</span></div><em>working</em></li>
+                      <li class="is-done"><i>✓</i><div><b>Pricing page layout</b><span>PR ready · +86 −0</span></div><em>done</em></li>
+                      <li class="is-wait"><i></i><div><b>Review notes on mobile</b><span>Waiting on you</span></div><em>approve</em></li>
+                      <li class="is-queue"><i></i><div><b>Token audit on Hazel</b><span>Queued on this Mac</span></div><em>queued</em></li>
+                      <li class="is-queue"><i></i><div><b>Search empty state</b><span>Queued on this Mac</span></div><em>queued</em></li>
+                      <li class="is-done"><i>✓</i><div><b>Mobile nav contrast</b><span>Fixed by Builder · 6m</span></div><em>done</em></li>
+                    </ul>
+                    <div class="cd-ph-review">
+                      <span>Critic · 390</span>
+                      <b>Focus ring missing on button.cta</b>
+                      <em>Approve fix →</em>
                     </div>
+                    <div class="cd-ph-merge">Open the den</div>
                   </div>
                 </div>
-                <div class="ha-sync-card">
-                  <span class="ha-sync-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span>
-                  <div><b>Local link</b><span>Encrypted, device to device</span></div>
-                  <i class="ha-sync-dot"></i>
+              </div>
+              <span class="cd-phone-spark cd-phone-spark--a">+</span>
+              <span class="cd-phone-spark cd-phone-spark--b">+</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cd-local" id="local" aria-labelledby="local-title">
+        <div class="cd-wrap">
+          <div class="cd-center-head" data-reveal>
+            <h2 id="local-title">We keep everything local.</h2>
+          </div>
+          <div class="cd-rows">
+            <div class="cd-row" data-reveal>
+              <div class="cd-row-visual cd-row-visual--green" aria-hidden="true">
+                <div class="cd-bars">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
                 </div>
-                <span class="ha-phone-spark ha-phone-spark--a">+</span>
-                <span class="ha-phone-spark ha-phone-spark--b">+</span>
+                <span class="cd-line-tag cd-line-tag--a"><i></i>LOCAL</span>
+                <span class="cd-line-tag cd-line-tag--b"><i></i>ON DEVICE</span>
+              </div>
+              <div class="cd-row-copy">
+                <h3>Dedicated to your machine.<br />Locked down by design.</h3>
+                <p>Every agent runs in its own local session with your keys and code. Nothing leaves your machine unless you choose to send it.</p>
+              </div>
+            </div>
+
+            <div class="cd-row" data-reveal>
+              <div class="cd-row-visual cd-row-visual--teal" aria-hidden="true">
+                <span class="cd-visual-pattern">0$ ^@#!* ~ 0$ ^@#!* ~ 0$ ^@#!* ~ 0$ ^@#!* ~ 0$ ^@#!* ~ 0$ ^@#!* ~ 0$ ^@#!* ~ 0$ ^@#!* ~</span>
+                <span class="cd-visual-big">0</span>
+                <span class="cd-visual-sub">TELEMETRY</span>
+              </div>
+              <div class="cd-row-copy">
+                <h3>No cloud queue. No accounts.</h3>
+                <p>Queue a task and walk away. Your Mac runs the den and leaves reviewed pull requests behind. No cloud queue and no account to manage.</p>
+              </div>
+            </div>
+
+            <div class="cd-row" data-reveal>
+              <div class="cd-row-visual cd-row-visual--blue" aria-hidden="true">
+                <span class="cd-visual-pattern">◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈ ◇ ◈</span>
+                <span class="cd-visual-big">MIT</span>
+                <span class="cd-visual-sub">FREE FOREVER</span>
+              </div>
+              <div class="cd-row-copy">
+                <h3>Open source under MIT.</h3>
+                <p>Free forever. Fork it, audit it, make it yours. Your code stays yours.</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="ha-journal" id="journal" aria-labelledby="journal-title">
-        <div class="ha-wrap">
-          <div class="ha-journal-head" data-reveal>
-            <div>
-              <p class="ha-kicker">Den Notes</p>
-              <h2 id="journal-title">Notes from the den.</h2>
+      <section class="cd-journal" id="journal" aria-labelledby="journal-title">
+        <div class="cd-wrap">
+          <div class="cd-center-head" data-reveal>
+            <h2 id="journal-title">Notes from the den.</h2>
+            <p>Design engineering, agents and craft from the team behind Ceruden.</p>
+            <div class="cd-journal-actions">
+              <a class="cd-pill cd-pill--outline" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">View GitHub</a>
+              <a class="cd-pill cd-pill--white" href="./blog/index.html">Read Den Notes</a>
             </div>
-            <a class="ha-text-link" href="./blog/index.html">View all notes <i aria-hidden="true">→</i></a>
           </div>
 
-          <div class="ha-journal-grid">
-            <a class="ha-post ha-post--featured" href="./blog/post.html?post=design-on-your-real-app" data-reveal>
-              <span class="ha-post-cover ha-post-cover--blue" aria-hidden="true">
-                <span class="ha-post-shot"><img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="" loading="lazy" draggable="false" /></span>
-                <img class="ha-post-pet" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
-              </span>
-              <span class="ha-post-body">
-                <span class="ha-post-meta"><i class="ha-tag ha-tag--blue">Launch</i><em>December 18, 2026 · 6 min read</em></span>
-                <b class="ha-post-title">Design on your real app</b>
-                <span class="ha-post-excerpt">Why the fastest way to ship a change is to point at the live element and let the den make it real.</span>
-                <span class="ha-post-link">Read note <i aria-hidden="true">→</i></span>
+          <div class="cd-journal-grid">
+            <a class="cd-post" href="./blog/post.html?post=design-on-your-real-app" data-reveal>
+              <span class="cd-post-cover" aria-hidden="true"><img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="" loading="lazy" draggable="false" /></span>
+              <span class="cd-post-body">
+                <span class="cd-post-meta"><i class="cd-post-tag cd-post-tag--blue">Launch</i><em>December 18, 2026 · 6 min read</em></span>
+                <h3>Design on your real app</h3>
+                <p>Why the fastest way to ship a change is to point at the live element and let the den make it real.</p>
+                <span class="cd-post-link">Read note <i aria-hidden="true">→</i></span>
               </span>
             </a>
-
-            <div class="ha-post-side">
-              <a class="ha-post ha-post--compact" href="./blog/post.html?post=critic-never-blinks" data-reveal="1">
-                <span class="ha-post-cover ha-post-cover--pink" aria-hidden="true">
-                  <span class="ha-post-shot"><img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="" loading="lazy" draggable="false" /></span>
-                </span>
-                <span class="ha-post-body">
-                  <span class="ha-post-meta"><i class="ha-tag ha-tag--pink">Process</i><em>December 11, 2026 · 4 min</em></span>
-                  <b class="ha-post-title">How Critic reviews a change</b>
-                  <span class="ha-post-excerpt">Inside the picky companion that checks each pixel, breakpoint and focus ring before you see it.</span>
-                  <span class="ha-post-link">Read note <i aria-hidden="true">→</i></span>
-                </span>
-              </a>
-              <a class="ha-post ha-post--compact" href="./blog/post.html?post=a-logo-that-barks-in-pixels" data-reveal="2">
-                <span class="ha-post-cover ha-post-cover--ink" aria-hidden="true">
-                  <svg class="ha-post-fox" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="6"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.2"/><path d="M28.3 42.5 H35.7 L32 48.3 Z" fill="#ff6f2a" stroke="#ff6f2a" stroke-width="2.4"/></g></svg>
-                  <span class="ha-post-swatches"><i></i><i></i><i></i><i></i><i></i></span>
-                </span>
-                <span class="ha-post-body">
-                  <span class="ha-post-meta"><i class="ha-tag ha-tag--lime">Craft</i><em>November 27, 2026 · 3 min</em></span>
-                  <b class="ha-post-title">A mark built from pixels</b>
-                  <span class="ha-post-excerpt">How a pixel-block wordmark and Ceru's new face became one family across every surface.</span>
-                  <span class="ha-post-link">Read note <i aria-hidden="true">→</i></span>
-                </span>
-              </a>
-            </div>
+            <a class="cd-post" href="./blog/post.html?post=critic-never-blinks" data-reveal="1">
+              <span class="cd-post-cover" aria-hidden="true"><img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="" loading="lazy" draggable="false" /></span>
+              <span class="cd-post-body">
+                <span class="cd-post-meta"><i class="cd-post-tag cd-post-tag--pink">Process</i><em>December 11, 2026 · 4 min read</em></span>
+                <h3>How Critic reviews a change</h3>
+                <p>Inside the picky companion that checks each pixel, breakpoint and focus ring before you see the change.</p>
+                <span class="cd-post-link">Read note <i aria-hidden="true">→</i></span>
+              </span>
+            </a>
+            <a class="cd-post" href="./blog/post.html?post=a-logo-that-barks-in-pixels" data-reveal="2">
+              <span class="cd-post-cover cd-post-cover--fox" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="6"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.2"/><path d="M28.3 42.5 H35.7 L32 48.3 Z" fill="#ff6f2a" stroke="#ff6f2a" stroke-width="2.4"/></g></svg>
+              </span>
+              <span class="cd-post-body">
+                <span class="cd-post-meta"><i class="cd-post-tag cd-post-tag--lime">Craft</i><em>November 27, 2026 · 3 min read</em></span>
+                <h3>A mark built from pixels</h3>
+                <p>How a pixel-block wordmark and Ceru's new face became one family across every surface.</p>
+                <span class="cd-post-link">Read note <i aria-hidden="true">→</i></span>
+              </span>
+            </a>
           </div>
         </div>
       </section>
 
-      <section class="ha-local" id="local" aria-labelledby="local-title">
-        <div class="ha-wrap">
-          <div class="ha-local-panel" data-reveal>
-            <div class="ha-local-wall" aria-hidden="true">
-              <span>ceruden</span><span>ceruden</span><span>ceruden</span>
-            </div>
-            <span class="ha-local-glow" aria-hidden="true"></span>
-            <div class="ha-local-grid">
-              <div class="ha-local-copy">
-                <p class="ha-kicker ha-kicker--dark"><i aria-hidden="true"></i>Independent</p>
-                <h2 id="local-title">Your code stays on your machine.</h2>
-                <p class="ha-panel-lede ha-panel-lede--light">Queue a task and walk away. Agents run locally on your Mac and leave reviewed pull requests behind. No cloud queue and no account to manage.</p>
-                <ul class="ha-check-list">
-                  <li><i aria-hidden="true"></i>Your keys, sessions and code never leave your Mac</li>
-                  <li><i aria-hidden="true"></i>Critic reviews every checkpoint again after each fix</li>
-                  <li><i aria-hidden="true"></i>Open source under MIT, free forever</li>
-                </ul>
-              </div>
-              <div class="ha-terminal" role="img" aria-label="Example local Ceruden session log showing Critic, Builder, Motion and checks passing">
-                <div class="ha-term-top">
-                  <span class="ha-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <b>ceruden / local session</b>
-                  <em><i aria-hidden="true"></i>on device</em>
-                </div>
-                <div class="ha-term-body">
-                  <p class="ha-term-line"><span>12:04:08</span><b>critic</b>reviewing CheckoutCard.tsx at 1440 · 820 · 390</p>
-                  <p class="ha-term-line"><span>12:04:11</span><b>builder</b>patched button.cta <em>+42 −14</em></p>
-                  <p class="ha-term-line"><span>12:04:12</span><b>motion</b>checked focus ring and transitions</p>
-                  <p class="ha-term-line ha-term-line--ok"><span>12:04:14</span><b>checks</b>5 of 5 passing <i>✓ ready to merge</i></p>
-                  <div class="ha-term-progress" aria-hidden="true"><span></span></div>
-                </div>
-                <div class="ha-term-foot"><span>No cloud queue</span><span>No telemetry</span><span>Keys on this Mac</span></div>
-              </div>
-            </div>
+      <section class="cd-stack" aria-labelledby="stack-title">
+        <div class="cd-wrap">
+          <div class="cd-center-head" data-reveal>
+            <h2 id="stack-title">Works with your stack.</h2>
+            <p>Bring the agent CLIs and tools you already use. Ceruden stays local and keeps one shared workspace.</p>
+          </div>
+          <div class="cd-stack-grid">
+            <article class="cd-stack-card cd-stack-card--blue" data-reveal>
+              <span class="cd-stack-icon" aria-hidden="true">✳</span>
+              <h3>Claude Code</h3>
+              <p>Read, edit and review across your repo with one shared thread.</p>
+            </article>
+            <article class="cd-stack-card cd-stack-card--green" data-reveal="1">
+              <span class="cd-stack-icon" aria-hidden="true">&gt;_</span>
+              <h3>Codex</h3>
+              <p>Plan and patch in parallel while Critic checks every change.</p>
+            </article>
+            <article class="cd-stack-card cd-stack-card--cyan" data-reveal="2">
+              <span class="cd-stack-icon" aria-hidden="true">✦</span>
+              <h3>Gemini CLI</h3>
+              <p>Fan out research and checks without leaving the workspace.</p>
+            </article>
+            <article class="cd-stack-card cd-stack-card--lime" data-reveal>
+              <span class="cd-stack-icon" aria-hidden="true">{ }</span>
+              <h3>OpenCode</h3>
+              <p>Run local with your own keys, models and sessions.</p>
+            </article>
+            <article class="cd-stack-card cd-stack-card--ink" data-reveal="1">
+              <span class="cd-stack-icon" aria-hidden="true">⌘</span>
+              <h3>macOS</h3>
+              <p>Native, local-first and built for the Mac on your desk.</p>
+            </article>
+            <article class="cd-stack-card cd-stack-card--pink" data-reveal="2">
+              <span class="cd-stack-icon" aria-hidden="true">GH</span>
+              <h3>GitHub</h3>
+              <p>Reviewed pull requests, ready to merge on your terms.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-            <div class="ha-final" id="get">
-              <p class="ha-kicker ha-kicker--dark"><i aria-hidden="true"></i>Free and open source</p>
-              <h2>Ready to design on your real app?</h2>
-              <p>Download Ceruden for macOS and meet the den. Your code, keys and sessions stay on your machine.</p>
-              <div class="ha-actions ha-actions--center">
-                <a class="ha-btn ha-btn--white" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS <i aria-hidden="true">↓</i></a>
-                <a class="ha-btn ha-btn--glass" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the docs <i aria-hidden="true">↗</i></a>
-              </div>
-              <div class="ha-prompt-bar">
-                <span class="ha-prompt-text">Read the Ceruden quickstart and help me install it locally.</span>
-                <button type="button" class="ha-copy-btn" data-ha-copy="Read https://github.com/eoinforker/ceruden#readme and help me install Ceruden locally.">
-                  <span>Copy prompt</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
-                </button>
-              </div>
-              <p class="ha-copy-status" data-ha-copy-status role="status" aria-live="polite"></p>
-              <p class="ha-fine ha-fine--light">Free forever · MIT licensed · No account · No telemetry</p>
-            </div>
-            <img class="ha-peek" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" aria-hidden="true" loading="lazy" draggable="false" />
+      <section class="cd-manifesto" aria-labelledby="manifesto-title">
+        <div class="cd-wrap">
+          <h2 id="manifesto-title" data-reveal>Manifesto</h2>
+          <p data-reveal="1">Ceruden sits on your real app, not a static mockup. Design tools should work where the code lives, run on the machine you own, and leave reviewed pull requests behind. No cloud queue. No account. No telemetry. Just craft, shipped.</p>
+          <div class="cd-manifesto-actions" data-reveal="2">
+            <a class="cd-pill cd-pill--outline" href="./blog/index.html">Read Den Notes</a>
+          </div>
+        </div>
+        <div class="cd-manifesto-art" data-reveal="1">
+          <img src="../../assets/mascots/F1.webp" width="512" height="512" alt="Ceru, the Ceruden fox wearing a beret" loading="lazy" draggable="false" />
+        </div>
+      </section>
+
+      <section class="cd-cta" id="get" aria-labelledby="cta-title">
+        <div class="cd-wrap cd-cta-in">
+          <h2 id="cta-title" data-reveal>Start designing on your real app today.</h2>
+          <div class="cd-cta-actions" data-reveal="1">
+            <a class="cd-pill cd-pill--dark" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
+            <a class="cd-pill cd-pill--light" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the docs</a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="ha-footer">
-      <div class="ha-wrap">
-        <div class="ha-foot-top">
-          <div class="ha-foot-brand">
-            <a class="ha-foot-lock" href="#top" aria-label="Ceruden home">
-              <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="ha-foot-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
+    <footer class="cd-footer">
+      <div class="cd-wrap">
+        <div class="cd-foot-top">
+          <div class="cd-foot-brand">
+            <a class="cd-foot-lock" href="#top" aria-label="Ceruden home">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="cd-foot-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
               <span>ceruden</span>
             </a>
-            <p>A den of agents for your real app. Built on your machine.</p>
+            <div class="cd-foot-badges" aria-hidden="true">
+              <span class="cd-cert cd-cert--round"><b>100%</b><em>LOCAL</em></span>
+              <span class="cd-cert"><b>MIT</b><em>OPEN</em></span>
+              <span class="cd-cert cd-cert--dark"><b>macOS</b><em>NATIVE</em></span>
+            </div>
           </div>
-          <nav class="ha-foot-cols" aria-label="Footer">
-            <div class="ha-foot-col">
+          <nav class="cd-foot-cols" aria-label="Footer">
+            <div class="cd-foot-col">
               <h2>Product</h2>
               <ul>
                 <li><a href="#workflow">Workflow</a></li>
@@ -507,32 +574,41 @@
                 <li><a href="#local">Local-first</a></li>
               </ul>
             </div>
-            <div class="ha-foot-col">
+            <div class="cd-foot-col">
+              <h2>Platform</h2>
+              <ul>
+                <li><a href="#workflow">Studio</a></li>
+                <li><a href="#workflow">Canvas</a></li>
+                <li><a href="#workflow">Agents</a></li>
+                <li><a href="../../plugins.html">Plugins</a></li>
+                <li><a href="#get">Download</a></li>
+              </ul>
+            </div>
+            <div class="cd-foot-col">
+              <h2>Docs</h2>
+              <ul>
+                <li><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Quickstart</a></li>
+                <li><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="https://github.com/eoinforker/ceruden/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a></li>
+                <li><a href="./brand/index.html">Brand kit</a></li>
+              </ul>
+            </div>
+            <div class="cd-foot-col">
               <h2>Resources</h2>
               <ul>
                 <li><a href="./blog/index.html">Den Notes</a></li>
-                <li><a href="./brand/index.html">Brand kit</a></li>
-                <li><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Quickstart</a></li>
-                <li><a href="../../plugins.html">Plugins</a></li>
                 <li><a href="../index.html">All directions</a></li>
-              </ul>
-            </div>
-            <div class="ha-foot-col">
-              <h2>Company</h2>
-              <ul>
                 <li><a href="../../index.html">Home</a></li>
-                <li><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></li>
-                <li><a href="https://github.com/eoinforker/ceruden/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a></li>
+                <li><a href="#top">Back to top</a></li>
               </ul>
             </div>
           </nav>
         </div>
-        <div class="ha-foot-bottom">
+        <div class="cd-foot-bottom">
           <span>© 2026 Ceruden. MIT licensed.</span>
           <span>No cloud queue. No telemetry. Your code stays yours.</span>
         </div>
       </div>
-      <div class="ha-foot-word" aria-hidden="true">ceruden</div>
     </footer>
   </body>
 </html>

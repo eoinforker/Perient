@@ -1,5 +1,5 @@
 (() => {
-  document.documentElement.classList.add("ha-js");
+  document.documentElement.classList.add("cd-js");
 
   const root = document.documentElement;
   const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -60,56 +60,28 @@
   };
 
   const initNav = () => {
-    const nav = document.querySelector(".ha-nav");
+    const nav = document.querySelector(".cd-nav");
     if (!nav) return;
+    const menuButton = document.querySelector(".cd-menu-btn");
+    const menu = document.getElementById("cd-mobile");
 
-    const menuButton = document.querySelector(".ha-menu-btn");
-    const menu = document.getElementById("ha-menu");
-    const links = Array.from(document.querySelectorAll('.ha-nav-links a[href^="#"]'));
-    const targets = links
-      .map((link) => {
-        const hash = link.getAttribute("href");
-        const target = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
-        return target ? { link, target } : null;
-      })
-      .filter(Boolean);
-
-    const updateScrollUi = () => {
-      const scrollTop = window.scrollY || root.scrollTop || 0;
-      nav.classList.toggle("is-scrolled", scrollTop > 12);
-
-      const maxScroll = Math.max(0, root.scrollHeight - window.innerHeight);
-      const progress = maxScroll > 0 ? clamp(scrollTop / maxScroll, 0, 1) : 0;
-      root.style.setProperty("--ha-p", progress.toFixed(4));
-
-      if (!targets.length) return;
-      const marker = window.innerHeight * 0.38;
-      let activeId = null;
-      targets.forEach(({ target }) => {
-        const rect = target.getBoundingClientRect();
-        if (rect.top <= marker && rect.bottom > marker) activeId = target.id;
-      });
-      targets.forEach(({ link, target }) => {
-        const isActive = target.id === activeId;
-        link.classList.toggle("is-active", isActive);
-        if (isActive) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
+    const syncScroll = () => {
+      nav.classList.toggle("is-scrolled", (window.scrollY || root.scrollTop || 0) > 12);
     };
 
-    let tick = false;
-    const requestScrollUpdate = () => {
-      if (tick) return;
-      tick = true;
+    let ticking = false;
+    const requestSync = () => {
+      if (ticking) return;
+      ticking = true;
       window.requestAnimationFrame(() => {
-        tick = false;
-        updateScrollUi();
+        ticking = false;
+        syncScroll();
       });
     };
 
-    window.addEventListener("scroll", requestScrollUpdate, { passive: true });
-    window.addEventListener("resize", requestScrollUpdate, { passive: true });
-    updateScrollUi();
+    window.addEventListener("scroll", requestSync, { passive: true });
+    window.addEventListener("resize", requestSync, { passive: true });
+    syncScroll();
 
     if (!menuButton || !menu) return;
 
@@ -145,113 +117,15 @@
     window.addEventListener(
       "resize",
       () => {
-        if (window.innerWidth > 960 && !menu.hidden) setMenu(false);
+        if (window.innerWidth > 1020 && !menu.hidden) setMenu(false);
       },
       { passive: true },
     );
   };
 
   const initHero = () => {
-    const hero = document.querySelector(".ha-hero");
-    const panel = document.querySelector(".ha-hero-panel");
-    const stage = document.querySelector(".ha-hero-stage");
-    if (!hero || !panel) return;
-
-    const tiltTargets = Array.from(panel.querySelectorAll("[data-ha-tilt]"));
-    let frame = null;
-    let nextX = 0;
-    let nextY = 0;
-
-    const applyParallax = () => {
-      frame = null;
-      panel.style.setProperty("--hx", nextX.toFixed(3));
-      panel.style.setProperty("--hy", nextY.toFixed(3));
-      tiltTargets.forEach((target) => {
-        target.style.setProperty("--tx", nextX.toFixed(3));
-        target.style.setProperty("--ty", nextY.toFixed(3));
-      });
-    };
-
-    const handlePointerMove = (event) => {
-      if (reduceMotion || event.pointerType === "touch") return;
-      const rect = panel.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      nextX = clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
-      nextY = clamp(((event.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
-      if (frame === null) frame = window.requestAnimationFrame(applyParallax);
-    };
-
-    const resetParallax = () => {
-      nextX = 0;
-      nextY = 0;
-      if (frame !== null) {
-        window.cancelAnimationFrame(frame);
-        frame = null;
-      }
-      applyParallax();
-    };
-
-    if (finePointerQuery.matches) {
-      panel.addEventListener("pointermove", handlePointerMove, { passive: true });
-      panel.addEventListener("pointerleave", resetParallax);
-      window.addEventListener("blur", resetParallax);
-      onMotionChange((reduced) => {
-        if (reduced) resetParallax();
-      });
-    }
-
-    const rows = Array.from(document.querySelectorAll("[data-ha-status]"));
-    if (!rows.length) return;
-
-    let index = 0;
-    let stageHovered = false;
-    let stageVisible = true;
-
-    const setStatus = (next) => {
-      index = ((next % rows.length) + rows.length) % rows.length;
-      rows.forEach((row, rowIndex) => {
-        row.classList.toggle("is-on", rowIndex === index);
-      });
-    };
-
-    setStatus(0);
-
-    if ("IntersectionObserver" in window && stage) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            stageVisible = entry.isIntersecting;
-          });
-        },
-        { threshold: 0.2 },
-      );
-      observer.observe(stage);
-    }
-
-    if (stage) {
-      stage.addEventListener("pointerenter", (event) => {
-        if (event.pointerType !== "touch") stageHovered = true;
-      });
-      stage.addEventListener("pointerleave", () => {
-        stageHovered = false;
-      });
-    }
-
-    window.setInterval(() => {
-      if (reduceMotion || document.hidden || stageHovered || !stageVisible) return;
-      setStatus(index + 1);
-    }, 2600);
-
-    onMotionChange((reduced) => {
-      if (reduced) setStatus(0);
-    });
-  };
-
-  const initReviewTilt = () => {
-    if (!finePointerQuery.matches) return;
-    const stage = document.querySelector(".ha-review-stage");
-    const target = stage && stage.querySelector("[data-ha-tilt]");
-    if (!stage || !target) return;
+    const hero = document.querySelector(".cd-hero");
+    if (!hero || !finePointerQuery.matches) return;
 
     let frame = null;
     let x = 0;
@@ -259,13 +133,13 @@
 
     const apply = () => {
       frame = null;
-      target.style.setProperty("--tx", x.toFixed(3));
-      target.style.setProperty("--ty", y.toFixed(3));
+      hero.style.setProperty("--hx", x.toFixed(3));
+      hero.style.setProperty("--hy", y.toFixed(3));
     };
 
     const handleMove = (event) => {
       if (reduceMotion || event.pointerType === "touch") return;
-      const rect = stage.getBoundingClientRect();
+      const rect = hero.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       x = clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
       y = clamp(((event.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
@@ -282,8 +156,8 @@
       apply();
     };
 
-    stage.addEventListener("pointermove", handleMove, { passive: true });
-    stage.addEventListener("pointerleave", reset);
+    hero.addEventListener("pointermove", handleMove, { passive: true });
+    hero.addEventListener("pointerleave", reset);
     window.addEventListener("blur", reset);
     onMotionChange((reduced) => {
       if (reduced) reset();
@@ -291,18 +165,18 @@
   };
 
   const initTour = () => {
-    const tour = document.querySelector("[data-ha-tour]");
+    const tour = document.querySelector("[data-cd-tour]");
     if (!tour) return;
 
-    const tabs = Array.from(tour.querySelectorAll("[data-ha-tab]"));
-    const panel = tour.querySelector("[data-ha-tour-stage]");
-    const image = tour.querySelector("[data-ha-tour-img]");
-    const label = tour.querySelector("[data-ha-tour-label]");
-    const chip = tour.querySelector("[data-ha-tour-chip]");
-    const meta = tour.querySelector("[data-ha-tour-meta]");
-    const caption = tour.querySelector("[data-ha-tour-caption]");
-    const toggle = tour.querySelector("[data-ha-tour-toggle]");
-    const toggleLabel = tour.querySelector("[data-ha-tour-toggle-label]");
+    const tabs = Array.from(tour.querySelectorAll("[data-cd-tab]"));
+    const panel = tour.querySelector("[data-cd-tour-stage]");
+    const image = tour.querySelector("[data-cd-tour-img]");
+    const label = tour.querySelector("[data-cd-tour-label]");
+    const chip = tour.querySelector("[data-cd-tour-chip]");
+    const meta = tour.querySelector("[data-cd-tour-meta]");
+    const caption = tour.querySelector("[data-cd-tour-caption]");
+    const toggle = tour.querySelector("[data-cd-tour-toggle]");
+    const toggleLabel = tour.querySelector("[data-cd-tour-toggle-label]");
     if (!tabs.length || !panel || !image) return;
 
     const DURATION = 6500;
@@ -322,7 +196,7 @@
 
     const preloaded = new Set();
     tabs.forEach((tab) => {
-      const src = tab.dataset.haSrc;
+      const src = tab.dataset.cdSrc;
       if (!src || preloaded.has(src)) return;
       preloaded.add(src);
       const img = new Image();
@@ -415,16 +289,16 @@
 
       if (focusTab) tab.focus();
 
-      panel.dataset.mode = tab.dataset.haTab || "";
+      panel.dataset.mode = tab.dataset.cdTab || "";
       panel.setAttribute("aria-labelledby", tab.id);
       if (label) {
-        const title = tab.querySelector(".ha-tab-copy b");
+        const title = tab.querySelector("span:nth-of-type(2)");
         label.textContent = title ? title.textContent.trim() : "";
       }
-      if (chip) chip.textContent = tab.dataset.haChip || "";
-      if (meta) meta.textContent = tab.dataset.haMeta || "";
-      if (caption) caption.textContent = tab.dataset.haCaption || "";
-      swapImage(tab.dataset.haSrc, tab.dataset.haAlt);
+      if (chip) chip.textContent = tab.dataset.cdChip || "";
+      if (meta) meta.textContent = tab.dataset.cdMeta || "";
+      if (caption) caption.textContent = tab.dataset.cdCaption || "";
+      swapImage(tab.dataset.cdSrc, tab.dataset.cdAlt);
       restartTour();
     };
 
@@ -521,45 +395,7 @@
     selectTab(activeIndex, false);
   };
 
-  const initTerminal = () => {
-    const terminal = document.querySelector(".ha-terminal");
-    if (!terminal) return;
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      terminal.classList.add("is-live");
-      onMotionChange((reduced) => {
-        if (reduced) terminal.classList.add("is-live");
-      });
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          terminal.classList.add("is-live");
-          observer.unobserve(terminal);
-        });
-      },
-      { threshold: 0.35 },
-    );
-    observer.observe(terminal);
-    onMotionChange((reduced) => {
-      if (!reduced) return;
-      observer.disconnect();
-      terminal.classList.add("is-live");
-    });
-  };
-
-  const initCopyPrompt = () => {
-    const button = document.querySelector("[data-ha-copy]");
-    if (!button) return;
-    const label = button.querySelector("span");
-    const status = document.querySelector("[data-ha-copy-status]");
-    const originalLabel = label ? label.textContent : "";
-    let resetTimer = null;
-    let statusTimer = null;
-
+  const initCopy = () => {
     const writeClipboard = async (text) => {
       if (navigator.clipboard && window.isSecureContext) {
         try {
@@ -582,49 +418,83 @@
       if (!copied) throw new Error("Copy command failed");
     };
 
-    const setStatus = (message, isError = false) => {
-      if (!status) return;
-      if (statusTimer) window.clearTimeout(statusTimer);
-      status.textContent = message;
-      status.classList.toggle("is-on", Boolean(message));
-      status.classList.toggle("is-error", isError);
-      if (message) {
-        statusTimer = window.setTimeout(() => {
-          status.classList.remove("is-on");
-          status.textContent = "";
-        }, 2600);
-      }
-    };
+    const promptButton = document.querySelector("[data-cd-copy]");
+    const status = document.querySelector("[data-cd-copy-status]");
+    if (promptButton) {
+      const label = promptButton.querySelector("span");
+      const originalLabel = label ? label.textContent : "";
+      let resetTimer = null;
+      let statusTimer = null;
 
-    button.addEventListener("click", async () => {
-      const text = button.dataset.haCopy || "";
-      if (!text) return;
-      if (resetTimer) window.clearTimeout(resetTimer);
-      try {
-        await writeClipboard(text);
-        button.classList.add("is-copied");
-        if (label) label.textContent = "Copied";
-        setStatus("Prompt copied to clipboard");
-        resetTimer = window.setTimeout(() => {
-          button.classList.remove("is-copied");
+      const setStatus = (message, isError = false) => {
+        if (!status) return;
+        if (statusTimer) window.clearTimeout(statusTimer);
+        status.textContent = message;
+        status.classList.toggle("is-on", Boolean(message));
+        status.classList.toggle("is-error", isError);
+        if (message) {
+          statusTimer = window.setTimeout(() => {
+            status.classList.remove("is-on");
+            status.textContent = "";
+          }, 2600);
+        }
+      };
+
+      promptButton.addEventListener("click", async () => {
+        const text = promptButton.dataset.cdCopy || "";
+        if (!text) return;
+        if (resetTimer) window.clearTimeout(resetTimer);
+        try {
+          await writeClipboard(text);
+          promptButton.classList.add("is-copied");
+          if (label) label.textContent = "Copied";
+          setStatus("Install prompt copied to clipboard");
+          resetTimer = window.setTimeout(() => {
+            promptButton.classList.remove("is-copied");
+            if (label) label.textContent = originalLabel;
+          }, 2400);
+        } catch (error) {
+          promptButton.classList.remove("is-copied");
           if (label) label.textContent = originalLabel;
-        }, 2400);
-      } catch (error) {
-        button.classList.remove("is-copied");
-        if (label) label.textContent = originalLabel;
-        setStatus("Copy failed. Select the prompt text to copy it.", true);
-      }
-    });
+          setStatus("Copy failed. Select the prompt text to copy it.", true);
+        }
+      });
+    }
+
+    const codeButton = document.querySelector("[data-cd-copy-code]");
+    const codeBlock = document.querySelector(".cd-code code");
+    if (codeButton) {
+      let codeTimer = null;
+      const originalLabel = codeButton.getAttribute("aria-label") || "Copy example code";
+      codeButton.addEventListener("click", async () => {
+        const text = (codeBlock ? codeBlock.textContent : codeButton.dataset.cdCopyCode) || "";
+        if (!text) return;
+        if (codeTimer) window.clearTimeout(codeTimer);
+        try {
+          await writeClipboard(text);
+          codeButton.classList.add("is-copied");
+          codeButton.setAttribute("aria-label", "Example code copied");
+          codeTimer = window.setTimeout(() => {
+            codeButton.classList.remove("is-copied");
+            codeButton.setAttribute("aria-label", originalLabel);
+          }, 2000);
+        } catch (error) {
+          codeButton.classList.remove("is-copied");
+          codeButton.setAttribute("aria-label", "Copy failed");
+          codeTimer = window.setTimeout(() => {
+            codeButton.setAttribute("aria-label", originalLabel);
+          }, 2000);
+        }
+      });
+    }
   };
 
   const init = () => {
     initReveals();
     initNav();
     initHero();
-    initReviewTilt();
     initTour();
-    initTerminal();
-    initCopyPrompt();
+    initCopy();
   };
 
   if (document.readyState === "loading") {
