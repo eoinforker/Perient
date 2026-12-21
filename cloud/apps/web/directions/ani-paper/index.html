@@ -18,7 +18,8 @@
     <div class="pp-canvas-bg" aria-hidden="true">
       <span class="pp-guide pp-guide--l"></span>
       <span class="pp-guide pp-guide--r"></span>
-      <span class="pp-ruler"></span>
+      <span class="pp-ruler pp-ruler--r"></span>
+      <span class="pp-ruler pp-ruler--l"></span>
       <span class="pp-diag pp-diag--a"></span>
       <span class="pp-diag pp-diag--b"></span>
     </div>
@@ -56,74 +57,128 @@
       </div>
     </header>
 
-    <main id="main" class="pp-wrap">
+    <main id="main" class="pp-main">
       <section class="pp-hero" id="intro" aria-labelledby="pp-title">
-        <p class="pp-eyebrow" data-reveal><span class="pp-pix" aria-hidden="true"></span> ceruden <i>·</i> local-first design canvas</p>
-        <h1 id="pp-title" data-reveal="1">
+        <h1 id="pp-title" data-reveal>
           <span>design on your real app</span><br />
           <em>the local-first canvas for</em><br />
           <em>teams shipping with agents</em>
         </h1>
-        <p class="pp-hero-sub" data-reveal="2">Ceruden connects your real app, your den of agents, and your code on one local-first canvas, so nothing gets lost in translation.</p>
-        <div class="pp-hero-cta" data-reveal="3">
+        <p class="pp-hero-sub" data-reveal="1">Ceruden connects your real app, your den of agents, and your code on a single local-first canvas, so nothing gets lost in translation.</p>
+        <div class="pp-hero-cta" data-reveal="2">
           <a class="pp-btn" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">download for macOS</a>
           <a class="pp-textlink" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">open the docs <span aria-hidden="true">→</span></a>
         </div>
 
-        <figure class="pp-window pp-window--hero" data-reveal="3" data-pp-tilt>
+        <figure class="pp-window pp-window--hero" data-reveal="2" data-pp-tilt>
           <div class="pp-win-tabs">
             <span class="pp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="pp-tab">Dashboard</span>
-            <span class="pp-tab">Canvas</span>
-            <span class="pp-tab is-active">Studio <i>×</i></span>
-            <span class="pp-tab">Review</span>
-            <span class="pp-tab">Agents</span>
-            <span class="pp-zoom">71% <i>⌄</i></span>
+            <span class="pp-tab"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>Dashboard</span>
+            <span class="pp-tab"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7l3 3v8H3z"/><path d="M10 2.5v3h3"/></svg>Studio</span>
+            <span class="pp-tab is-active"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/></svg>Checkout<i>×</i></span>
+            <span class="pp-tab"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7l3 3v8H3z"/></svg>Brand</span>
+            <span class="pp-tab"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7l3 3v8H3z"/></svg>Mobile</span>
           </div>
           <div class="pp-app">
             <aside class="pp-side" aria-hidden="true">
-              <p class="pp-side-title"><span class="pp-side-ic"></span>Home · Desktop</p>
-              <div class="pp-side-pills"><span class="is-on">Design</span><span>Components</span><span>Theme</span></div>
-              <p class="pp-side-label">Pages</p>
+              <div class="pp-side-head">
+                <span class="pp-side-ic"></span><b>Checkout</b>
+                <svg class="pp-side-toggle" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M9 2.5v11"/></svg>
+              </div>
+              <div class="pp-seg"><span class="is-on">Design</span><span>Components</span><span>Theme</span></div>
+              <div class="pp-side-row"><span class="pp-side-label"><svg viewBox="0 0 12 12"><path d="M2.5 4.5l3.5 3 3.5-3"/></svg>Pages</span><span class="pp-plus">+</span></div>
               <ul class="pp-side-list">
-                <li class="is-on">Home</li>
-                <li>Checkout</li>
-                <li>Brand</li>
-                <li>Mobile</li>
-                <li>Marketing</li>
+                <li><svg viewBox="0 0 15 15"><path d="M3 2h7l2.5 2.5V13H3z"/></svg>Home</li>
+                <li class="is-on"><svg viewBox="0 0 15 15"><path d="M3 2h7l2.5 2.5V13H3z"/></svg>Checkout<i class="pp-check">✓</i></li>
+                <li><svg viewBox="0 0 15 15"><path d="M3 2h7l2.5 2.5V13H3z"/></svg>Brand</li>
+                <li><svg viewBox="0 0 15 15"><path d="M3 2h7l2.5 2.5V13H3z"/></svg>Mobile</li>
+                <li><svg viewBox="0 0 15 15"><path d="M3 2h7l2.5 2.5V13H3z"/></svg>Marketing</li>
               </ul>
-              <p class="pp-side-label">Layers</p>
+              <div class="pp-side-row"><span class="pp-side-label"><svg viewBox="0 0 12 12"><path d="M2.5 4.5l3.5 3 3.5-3"/></svg>Layers</span><span class="pp-plus">+</span></div>
               <ul class="pp-side-list pp-side-list--layers">
-                <li>Frame · 1440 × 900</li>
-                <li>Hero</li>
-                <li>Button <em>span</em></li>
-                <li>Phone preview</li>
+                <li><svg viewBox="0 0 15 15"><rect x="2.5" y="3" width="10" height="9" rx="1.5"/></svg>Frame · 1440 × 900</li>
+                <li><svg viewBox="0 0 15 15"><path d="M4 4h7v7H4z"/></svg>Hero</li>
+                <li><svg viewBox="0 0 15 15"><path d="M5 6h5v3H5z"/></svg>Button <em>span</em></li>
+                <li><svg viewBox="0 0 15 15"><rect x="4.5" y="2" width="6" height="11" rx="1.5"/></svg>Phone preview</li>
               </ul>
-              <p class="pp-side-foot">What's new · Feedback</p>
+              <div class="pp-side-foot">What's new <span>·</span> Feedback</div>
             </aside>
+            <div class="pp-tools" aria-hidden="true">
+              <span class="is-on"><svg viewBox="0 0 20 20"><path d="M5 3.5l11 6.2-4.9 1.3-1.8 4.9z"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><path d="M7 10V5.5a1.2 1.2 0 012.4 0V9m0-1V4.8a1.2 1.2 0 012.4 0V9m0-.7V5.6a1.2 1.2 0 012.4 0v5.8c0 3-2.1 5.1-5 5.1-2.4 0-3.8-1-5.1-3.2l-1.3-2.4a1.25 1.25 0 012.1-1.3L7 11.2"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><path d="M3.5 6V3.5H6M14 3.5h2.5V6M16.5 14v2.5H14M6 16.5H3.5V14"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="1.5"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><path d="M5 15l2-4 6-6 2 2-6 6zM12 3.5l4.5 4.5"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><path d="M3.5 4.5h13v8h-2.5L10 16v-3.5H3.5z"/></svg></span>
+            </div>
             <div class="pp-canvas">
               <div class="pp-artboard-label">Checkout · Desktop</div>
               <div class="pp-artboard pp-artboard--sky">
-                <img src="../../assets/screens/hero-daylight.webp" width="1440" height="900" alt="Ceruden Studio beside the phone companion, with Critic and Review notes in step" fetchpriority="high" draggable="false" />
-                <span class="pp-artboard-glow" aria-hidden="true"></span>
-              </div>
-              <span class="pp-sel pp-sel--art" aria-hidden="true"><i></i><i></i><i></i><i></i><em>1440 × 900</em></span>
-              <div class="pp-foxsel" aria-hidden="true">
-                <img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" draggable="false" />
-                <span class="pp-foxsel-ring"></span>
-                <em>ceru · 512 × 512</em>
+                <div class="pp-wall" aria-hidden="true">
+                  <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                  <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                  <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                  <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                </div>
+                <figure class="pp-desk">
+                  <img src="../../assets/screens/hero-daylight.webp" width="1440" height="900" alt="Ceruden Studio beside the phone companion, with Critic and Review notes in step" fetchpriority="high" draggable="false" />
+                </figure>
+                <span class="pp-spark pp-spark--a" aria-hidden="true">+</span>
+                <span class="pp-spark pp-spark--b" aria-hidden="true">+</span>
+                <div class="pp-foxsel" aria-hidden="true">
+                  <img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" draggable="false" />
+                  <span class="pp-foxsel-ring"></span>
+                  <em>ceru · 512 × 512</em>
+                </div>
+                <span class="pp-sel" aria-hidden="true">Frame · 1440 × 900</span>
               </div>
               <div class="pp-dock" aria-hidden="true">
-                <span class="pp-dock-tile pp-dt--fox"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" draggable="false" /></span>
-                <span class="pp-dock-tile pp-dt--c">✳</span>
-                <span class="pp-dock-tile pp-dt--x">&gt;_</span>
-                <span class="pp-dock-tile pp-dt--g">✦</span>
-                <span class="pp-dock-tile pp-dt--o">{ }</span>
-                <span class="pp-dock-tile pp-dt--gh">GH</span>
+                <span class="pp-dock-tile pp-dt--ceru"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" draggable="false" /></span>
+                <span class="pp-dock-tile pp-dt--claude">✳</span>
+                <span class="pp-dock-tile pp-dt--term">$_</span>
+                <span class="pp-dock-tile pp-dt--canvas"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span>
+                <span class="pp-dock-tile pp-dt--code">&lt;/&gt;</span>
+              </div>
+            </div>
+            <aside class="pp-inspector" aria-hidden="true">
+              <div class="pp-insp-top">
+                <span class="pp-avatars"><i>F</i><i>A</i></span>
+                <span class="pp-insp-zoom">71% ⌄</span>
+                <span class="pp-share">Share</span>
+              </div>
+              <div class="pp-insp-sec">
+                <p class="pp-insp-title">Layout <span>⌄</span></p>
+                <div class="pp-insp-grid"><span><i>X</i>500</span><span><i>Y</i>471</span><span><i>W</i>1075</span><span><i>H</i>649</span></div>
+              </div>
+              <div class="pp-insp-sec">
+                <p class="pp-insp-title">Flex</p>
+                <div class="pp-flex">
+                  <div class="pp-flex-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="pp-flex-ctl"><span>↓</span><span>→</span><b>0</b><b>0</b></div>
+                </div>
+                <label class="pp-check"><i></i> Clip content <em>⌥C</em></label>
+              </div>
+              <div class="pp-insp-sec">
+                <p class="pp-insp-title">Radius</p>
+                <div class="pp-radius"><i></i></div>
+              </div>
+              <div class="pp-insp-sec">
+                <p class="pp-insp-title">Blending</p>
+                <div class="pp-blend"><span>100%</span><span>Normal ⌄</span></div>
+              </div>
+              <div class="pp-insp-sec">
+                <p class="pp-insp-title">Fill <span class="pp-plus">+</span></p>
+                <div class="pp-fill"><i></i><i></i><i></i><em>● −</em></div>
+              </div>
+            </aside>
+            <div class="pp-terminal" aria-hidden="true">
+              <div class="pp-term-bar"><span class="pp-dots"><i></i><i></i><i></i></span><b>~/GitHub/ceruden-checkout</b></div>
+              <div class="pp-term-body">
+                <p><span class="pp-term-prompt">❯</span> build my checkout CTA with Critic</p>
+                <p class="pp-term-out">Critic scanned 3 breakpoints · 5 of 5 checks passing</p>
               </div>
             </div>
           </div>
-          <span class="pp-glare" aria-hidden="true"></span>
         </figure>
       </section>
 
@@ -136,15 +191,14 @@
           <span>gemini cli</span>
           <span>opencode</span>
         </div>
-        <h2 id="pp-intro-title" class="pp-center-h" data-reveal>introducing ceruden<br /><em>a fully connected canvas,</em><br /><em>from real app to shipped code</em></h2>
-        <p class="pp-center-p" data-reveal="1">Ceruden unlocks a new design workflow that connects your visual work with the running app, your agents and your repo—all from one local canvas.</p>
+        <h2 id="pp-intro-title" class="pp-center-h" data-reveal>Introducing Ceruden Desktop<br /><em>a fully connected canvas,</em><br /><em>a whole new workflow</em></h2>
+        <p class="pp-center-p" data-reveal="1">Ceruden unlocks a new design workflow that connects your visual work with your running app, your agents and your repo—all from one local canvas.</p>
         <div class="pp-dock pp-dock--standalone" data-reveal="2" aria-hidden="true">
-          <span class="pp-dock-tile pp-dt--fox"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
-          <span class="pp-dock-tile pp-dt--c">✳</span>
-          <span class="pp-dock-tile pp-dt--x">&gt;_</span>
-          <span class="pp-dock-tile pp-dt--g">✦</span>
-          <span class="pp-dock-tile pp-dt--o">{ }</span>
-          <span class="pp-dock-tile pp-dt--gh">GH</span>
+          <span class="pp-dock-tile pp-dt--ceru"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+          <span class="pp-dock-tile pp-dt--claude">✳</span>
+          <span class="pp-dock-tile pp-dt--term">$_</span>
+          <span class="pp-dock-tile pp-dt--canvas"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span>
+          <span class="pp-dock-tile pp-dt--code">&lt;/&gt;</span>
         </div>
       </section>
 
@@ -154,52 +208,78 @@
         <div class="pp-loop-head" data-reveal>
           <p class="pp-small">design to code and back</p>
           <h2 id="pp-loop-title">finally a continuous loop,<br /><em>from your real app to code and back</em></h2>
-          <p>Your agents sync changes, checks and context between your running app and your codebase—one source of truth, always current.</p>
+          <p>your agents sync changes, checks and context between your running app and your codebase—one source of truth, always current.</p>
         </div>
         <div class="pp-loop-stage">
-          <svg class="pp-arc" viewBox="0 0 1000 560" aria-hidden="true"><path d="M40 560 A460 460 0 0 1 960 560" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1"/></svg>
+          <svg class="pp-arc" viewBox="0 0 1080 560" aria-hidden="true"><path d="M0 560 A540 540 0 0 1 1080 560" fill="none" stroke="currentColor" stroke-width="1"/></svg>
           <figure class="pp-window pp-window--loop" data-reveal="1" data-pp-tilt>
             <div class="pp-win-tabs">
               <span class="pp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="pp-tab">Dashboard</span>
+              <span class="pp-tab"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>Dashboard</span>
               <span class="pp-tab">Studio</span>
-              <span class="pp-tab is-active">Review <i>×</i></span>
+              <span class="pp-tab is-active"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/></svg>Review<i>×</i></span>
               <span class="pp-tab">Canvas</span>
               <span class="pp-tab">Brand</span>
-              <span class="pp-zoom">64% <i>⌄</i></span>
             </div>
             <div class="pp-app">
               <aside class="pp-side" aria-hidden="true">
-                <p class="pp-side-title"><span class="pp-side-ic"></span>Review · Checkout</p>
-                <div class="pp-side-pills"><span class="is-on">Design</span><span>Components</span><span>Theme</span></div>
-                <p class="pp-side-label">Pages</p>
-                <ul class="pp-side-list"><li>Home</li><li class="is-on">Checkout</li><li>Brand</li><li>Mobile</li></ul>
-                <p class="pp-side-label">Pins</p>
-                <ul class="pp-side-list pp-side-list--layers">
-                  <li>1 · Shipping &amp; VAT</li>
-                  <li>2 · Continue to payment</li>
-                  <li>Contrast · Hazel</li>
+                <div class="pp-side-head"><span class="pp-side-ic"></span><b>Review · Checkout</b><svg class="pp-side-toggle" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M9 2.5v11"/></svg></div>
+                <div class="pp-seg"><span class="is-on">Design</span><span>Components</span><span>Theme</span></div>
+                <div class="pp-side-row"><span class="pp-side-label"><svg viewBox="0 0 12 12"><path d="M2.5 4.5l3.5 3 3.5-3"/></svg>Pages</span><span class="pp-plus">+</span></div>
+                <ul class="pp-side-list">
+                  <li><svg viewBox="0 0 15 15"><path d="M3 2h7l2.5 2.5V13H3z"/></svg>Home</li>
+                  <li class="is-on"><svg viewBox="0 0 15 15"><path d="M3 2h7l2.5 2.5V13H3z"/></svg>Checkout<i class="pp-check">✓</i></li>
+                  <li><svg viewBox="0 0 15 15"><path d="M3 2h7l2.5 2.5V13H3z"/></svg>Brand</li>
+                  <li><svg viewBox="0 0 15 15"><path d="M3 2h7l2.5 2.5V13H3z"/></svg>Mobile</li>
                 </ul>
-                <p class="pp-side-foot">Critic · round 2 · 9.3</p>
+                <div class="pp-side-row"><span class="pp-side-label"><svg viewBox="0 0 12 12"><path d="M2.5 4.5l3.5 3 3.5-3"/></svg>Pins</span><span class="pp-plus">+</span></div>
+                <ul class="pp-side-list pp-side-list--layers">
+                  <li><svg viewBox="0 0 15 15"><path d="M4 4h7v7H4z"/></svg>1 · Shipping &amp; VAT</li>
+                  <li><svg viewBox="0 0 15 15"><path d="M4 4h7v7H4z"/></svg>2 · Continue to payment</li>
+                  <li><svg viewBox="0 0 15 15"><path d="M4 4h7v7H4z"/></svg>Contrast · Hazel</li>
+                </ul>
+                <div class="pp-side-foot">Critic · round 2 · 9.3</div>
               </aside>
+              <div class="pp-tools" aria-hidden="true">
+                <span class="is-on"><svg viewBox="0 0 20 20"><path d="M5 3.5l11 6.2-4.9 1.3-1.8 4.9z"/></svg></span>
+                <span><svg viewBox="0 0 20 20"><path d="M7 10V5.5a1.2 1.2 0 012.4 0V9m0-1V4.8a1.2 1.2 0 012.4 0V9m0-.7V5.6a1.2 1.2 0 012.4 0v5.8c0 3-2.1 5.1-5 5.1-2.4 0-3.8-1-5.1-3.2l-1.3-2.4a1.25 1.25 0 012.1-1.3L7 11.2"/></svg></span>
+                <span><svg viewBox="0 0 20 20"><path d="M3.5 6V3.5H6M14 3.5h2.5V6M16.5 14v2.5H14M6 16.5H3.5V14"/></svg></span>
+                <span><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="1.5"/></svg></span>
+                <span><svg viewBox="0 0 20 20"><path d="M5 15l2-4 6-6 2 2-6 6zM12 3.5l4.5 4.5"/></svg></span>
+                <span><svg viewBox="0 0 20 20"><path d="M3.5 4.5h13v8h-2.5L10 16v-3.5H3.5z"/></svg></span>
+              </div>
               <div class="pp-canvas">
                 <div class="pp-artboard-label">Review · 2 open pins</div>
                 <div class="pp-artboard pp-artboard--pink">
-                  <img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="Ceruden Review with two pinned notes and an accessibility audit panel" loading="lazy" draggable="false" />
-                  <span class="pp-artboard-glow" aria-hidden="true"></span>
+                  <div class="pp-wall" aria-hidden="true">
+                    <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                    <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                    <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                    <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                  </div>
+                  <figure class="pp-desk">
+                    <img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="Ceruden Review with two pinned notes and an accessibility audit panel" loading="lazy" draggable="false" />
+                  </figure>
+                  <span class="pp-spark pp-spark--a" aria-hidden="true">+</span>
+                  <span class="pp-sel" aria-hidden="true">2 open pins</span>
                 </div>
-                <span class="pp-sel pp-sel--review" aria-hidden="true"><i></i><i></i><i></i><i></i><em>2 open pins</em></span>
                 <div class="pp-dock" aria-hidden="true">
-                  <span class="pp-dock-tile pp-dt--fox"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
-                  <span class="pp-dock-tile pp-dt--c">✳</span>
-                  <span class="pp-dock-tile pp-dt--x">&gt;_</span>
-                  <span class="pp-dock-tile pp-dt--g">✦</span>
-                  <span class="pp-dock-tile pp-dt--o">{ }</span>
-                  <span class="pp-dock-tile pp-dt--gh">GH</span>
+                  <span class="pp-dock-tile pp-dt--ceru"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+                  <span class="pp-dock-tile pp-dt--claude">✳</span>
+                  <span class="pp-dock-tile pp-dt--term">$_</span>
+                  <span class="pp-dock-tile pp-dt--canvas"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span>
+                  <span class="pp-dock-tile pp-dt--code">&lt;/&gt;</span>
                 </div>
               </div>
+              <aside class="pp-inspector" aria-hidden="true">
+                <div class="pp-insp-top"><span class="pp-avatars"><i>F</i><i>A</i></span><span class="pp-insp-zoom">64% ⌄</span><span class="pp-share">Share</span></div>
+                <div class="pp-insp-sec"><p class="pp-insp-title">Layout <span>⌄</span></p><div class="pp-insp-grid"><span><i>X</i>240</span><span><i>Y</i>160</span><span><i>W</i>1280</span><span><i>H</i>778</span></div></div>
+                <div class="pp-insp-sec"><p class="pp-insp-title">Flex</p><div class="pp-flex"><div class="pp-flex-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pp-flex-ctl"><span>↓</span><span>→</span><b>0</b><b>0</b></div></div><label class="pp-check"><i></i> Clip content <em>⌥C</em></label></div>
+                <div class="pp-insp-sec"><p class="pp-insp-title">Radius</p><div class="pp-radius"><i></i></div></div>
+                <div class="pp-insp-sec"><p class="pp-insp-title">Blending</p><div class="pp-blend"><span>100%</span><span>Normal ⌄</span></div></div>
+                <div class="pp-insp-sec"><p class="pp-insp-title">Fill <span class="pp-plus">+</span></p><div class="pp-fill"><i></i><i></i><i></i><em>● −</em></div></div>
+              </aside>
             </div>
-            <span class="pp-glare" aria-hidden="true"></span>
           </figure>
         </div>
         <div class="pp-cols">
@@ -225,44 +305,77 @@
         <figure class="pp-window pp-window--connect" data-reveal="1" data-pp-tilt>
           <div class="pp-win-tabs">
             <span class="pp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pp-tab"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>Dashboard</span>
             <span class="pp-tab">Studio</span>
-            <span class="pp-tab is-active">Canvas <i>×</i></span>
             <span class="pp-tab">Review</span>
+            <span class="pp-tab is-active"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/></svg>Canvas<i>×</i></span>
             <span class="pp-tab">Agents</span>
-            <span class="pp-zoom">58% <i>⌄</i></span>
           </div>
           <div class="pp-app">
             <aside class="pp-side" aria-hidden="true">
-              <p class="pp-side-title"><span class="pp-side-ic"></span>Canvas · 4 directions</p>
-              <div class="pp-side-pills"><span class="is-on">Design</span><span>Components</span><span>Theme</span></div>
-              <p class="pp-side-label">Artboards</p>
-              <ul class="pp-side-list"><li class="is-on">A · Split</li><li>B · Centered</li><li>C · Bento</li><li>D · Minimal</li></ul>
-              <p class="pp-side-label">Agents</p>
-              <ul class="pp-side-list pp-side-list--layers"><li>Claude Code</li><li>Codex</li><li>Gemini CLI</li><li>OpenCode</li></ul>
-              <p class="pp-side-foot">Local Mac · 4 artboards</p>
+              <div class="pp-side-head"><span class="pp-side-ic"></span><b>Canvas · 4 directions</b><svg class="pp-side-toggle" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M9 2.5v11"/></svg></div>
+              <div class="pp-seg"><span class="is-on">Design</span><span>Components</span><span>Theme</span></div>
+              <div class="pp-side-row"><span class="pp-side-label"><svg viewBox="0 0 12 12"><path d="M2.5 4.5l3.5 3 3.5-3"/></svg>Artboards</span><span class="pp-plus">+</span></div>
+              <ul class="pp-side-list">
+                <li class="is-on"><svg viewBox="0 0 15 15"><rect x="2.5" y="3" width="10" height="9" rx="1.5"/></svg>A · Split<i class="pp-check">✓</i></li>
+                <li><svg viewBox="0 0 15 15"><rect x="2.5" y="3" width="10" height="9" rx="1.5"/></svg>B · Centered</li>
+                <li><svg viewBox="0 0 15 15"><rect x="2.5" y="3" width="10" height="9" rx="1.5"/></svg>C · Bento</li>
+                <li><svg viewBox="0 0 15 15"><rect x="2.5" y="3" width="10" height="9" rx="1.5"/></svg>D · Minimal</li>
+              </ul>
+              <div class="pp-side-row"><span class="pp-side-label"><svg viewBox="0 0 12 12"><path d="M2.5 4.5l3.5 3 3.5-3"/></svg>Agents</span><span class="pp-plus">+</span></div>
+              <ul class="pp-side-list pp-side-list--layers">
+                <li><svg viewBox="0 0 15 15"><path d="M4 4h7v7H4z"/></svg>Claude Code</li>
+                <li><svg viewBox="0 0 15 15"><path d="M4 4h7v7H4z"/></svg>Codex</li>
+                <li><svg viewBox="0 0 15 15"><path d="M4 4h7v7H4z"/></svg>Gemini CLI</li>
+                <li><svg viewBox="0 0 15 15"><path d="M4 4h7v7H4z"/></svg>OpenCode</li>
+              </ul>
+              <div class="pp-side-foot">Local Mac · 4 artboards</div>
             </aside>
+            <div class="pp-tools" aria-hidden="true">
+              <span class="is-on"><svg viewBox="0 0 20 20"><path d="M5 3.5l11 6.2-4.9 1.3-1.8 4.9z"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><path d="M7 10V5.5a1.2 1.2 0 012.4 0V9m0-1V4.8a1.2 1.2 0 012.4 0V9m0-.7V5.6a1.2 1.2 0 012.4 0v5.8c0 3-2.1 5.1-5 5.1-2.4 0-3.8-1-5.1-3.2l-1.3-2.4a1.25 1.25 0 012.1-1.3L7 11.2"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><path d="M3.5 6V3.5H6M14 3.5h2.5V6M16.5 14v2.5H14M6 16.5H3.5V14"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="1.5"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><path d="M5 15l2-4 6-6 2 2-6 6zM12 3.5l4.5 4.5"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><path d="M3.5 4.5h13v8h-2.5L10 16v-3.5H3.5z"/></svg></span>
+            </div>
             <div class="pp-canvas">
               <div class="pp-artboard-label">Canvas · four live directions</div>
-              <div class="pp-artboard pp-artboard--peach">
-                <img src="../../assets/screens/blank-canvas.webp" width="1280" height="778" alt="Ceruden Blank Canvas showing four generated directions" loading="lazy" draggable="false" />
-                <span class="pp-artboard-glow" aria-hidden="true"></span>
+              <div class="pp-artboard pp-artboard--ink">
+                <div class="pp-wall" aria-hidden="true">
+                  <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                  <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                  <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                  <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                </div>
+                <figure class="pp-desk">
+                  <img src="../../assets/screens/blank-canvas.webp" width="1280" height="778" alt="Ceruden Blank Canvas showing four generated directions" loading="lazy" draggable="false" />
+                </figure>
+                <span class="pp-spark pp-spark--a" aria-hidden="true">+</span>
+                <span class="pp-spark pp-spark--b" aria-hidden="true">+</span>
+                <span class="pp-sel" aria-hidden="true">4 artboards</span>
               </div>
-              <span class="pp-sel pp-sel--canvas" aria-hidden="true"><i></i><i></i><i></i><i></i><em>4 artboards</em></span>
               <div class="pp-dock" aria-hidden="true">
-                <span class="pp-dock-tile pp-dt--fox"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
-                <span class="pp-dock-tile pp-dt--c">✳</span>
-                <span class="pp-dock-tile pp-dt--x">&gt;_</span>
-                <span class="pp-dock-tile pp-dt--g">✦</span>
-                <span class="pp-dock-tile pp-dt--o">{ }</span>
-                <span class="pp-dock-tile pp-dt--gh">GH</span>
+                <span class="pp-dock-tile pp-dt--ceru"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+                <span class="pp-dock-tile pp-dt--claude">✳</span>
+                <span class="pp-dock-tile pp-dt--term">$_</span>
+                <span class="pp-dock-tile pp-dt--canvas"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span>
+                <span class="pp-dock-tile pp-dt--code">&lt;/&gt;</span>
               </div>
             </div>
+            <aside class="pp-inspector" aria-hidden="true">
+              <div class="pp-insp-top"><span class="pp-avatars"><i>F</i><i>A</i></span><span class="pp-insp-zoom">58% ⌄</span><span class="pp-share">Share</span></div>
+              <div class="pp-insp-sec"><p class="pp-insp-title">Layout <span>⌄</span></p><div class="pp-insp-grid"><span><i>X</i>0</span><span><i>Y</i>0</span><span><i>W</i>1280</span><span><i>H</i>778</span></div></div>
+              <div class="pp-insp-sec"><p class="pp-insp-title">Flex</p><div class="pp-flex"><div class="pp-flex-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pp-flex-ctl"><span>↓</span><span>→</span><b>0</b><b>0</b></div></div><label class="pp-check"><i></i> Clip content <em>⌥C</em></label></div>
+              <div class="pp-insp-sec"><p class="pp-insp-title">Radius</p><div class="pp-radius"><i></i></div></div>
+              <div class="pp-insp-sec"><p class="pp-insp-title">Blending</p><div class="pp-blend"><span>100%</span><span>Normal ⌄</span></div></div>
+              <div class="pp-insp-sec"><p class="pp-insp-title">Fill <span class="pp-plus">+</span></p><div class="pp-fill"><i></i><i></i><i></i><em>● −</em></div></div>
+            </aside>
           </div>
-          <span class="pp-glare" aria-hidden="true"></span>
         </figure>
         <div class="pp-cols">
           <div class="pp-col" data-reveal>
-            <h3>prompt to get changes anywhere</h3>
+            <h3>prompt to get data from anywhere</h3>
             <p>Point at any element or drop in a note from Critic. The canvas pulls the context and sends one structured task to the den.</p>
           </div>
           <div class="pp-col" data-reveal="1">
@@ -284,51 +397,84 @@
         <figure class="pp-window pp-window--anti" data-reveal="1" data-pp-tilt>
           <div class="pp-win-tabs">
             <span class="pp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pp-tab"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>Dashboard</span>
             <span class="pp-tab">Canvas</span>
             <span class="pp-tab">Review</span>
-            <span class="pp-tab is-active">Studio <i>×</i></span>
+            <span class="pp-tab is-active"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/></svg>Studio<i>×</i></span>
             <span class="pp-tab">Agents</span>
-            <span class="pp-zoom">67% <i>⌄</i></span>
           </div>
           <div class="pp-app">
             <aside class="pp-side" aria-hidden="true">
-              <p class="pp-side-title"><span class="pp-side-ic"></span>Studio · Local</p>
-              <div class="pp-side-pills"><span class="is-on">Design</span><span>Components</span><span>Theme</span></div>
-              <p class="pp-side-label">Pages</p>
-              <ul class="pp-side-list"><li class="is-on">Checkout</li><li>Home</li><li>Mobile</li><li>Brand</li></ul>
-              <p class="pp-side-label">Den</p>
-              <ul class="pp-side-list pp-side-list--layers"><li>Critic · 5 of 5</li><li>Builder · +42 −14</li><li>Keys · on this Mac</li></ul>
-              <p class="pp-side-foot">No cloud queue · No telemetry</p>
+              <div class="pp-side-head"><span class="pp-side-ic"></span><b>Studio · Local</b><svg class="pp-side-toggle" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M9 2.5v11"/></svg></div>
+              <div class="pp-seg"><span class="is-on">Design</span><span>Components</span><span>Theme</span></div>
+              <div class="pp-side-row"><span class="pp-side-label"><svg viewBox="0 0 12 12"><path d="M2.5 4.5l3.5 3 3.5-3"/></svg>Pages</span><span class="pp-plus">+</span></div>
+              <ul class="pp-side-list">
+                <li class="is-on"><svg viewBox="0 0 15 15"><path d="M3 2h7l2.5 2.5V13H3z"/></svg>Checkout<i class="pp-check">✓</i></li>
+                <li><svg viewBox="0 0 15 15"><path d="M3 2h7l2.5 2.5V13H3z"/></svg>Home</li>
+                <li><svg viewBox="0 0 15 15"><path d="M3 2h7l2.5 2.5V13H3z"/></svg>Mobile</li>
+                <li><svg viewBox="0 0 15 15"><path d="M3 2h7l2.5 2.5V13H3z"/></svg>Brand</li>
+              </ul>
+              <div class="pp-side-row"><span class="pp-side-label"><svg viewBox="0 0 12 12"><path d="M2.5 4.5l3.5 3 3.5-3"/></svg>Den</span><span class="pp-plus">+</span></div>
+              <ul class="pp-side-list pp-side-list--layers">
+                <li><svg viewBox="0 0 15 15"><path d="M4 4h7v7H4z"/></svg>Critic · 5 of 5</li>
+                <li><svg viewBox="0 0 15 15"><path d="M4 4h7v7H4z"/></svg>Builder · +42 −14</li>
+                <li><svg viewBox="0 0 15 15"><path d="M4 4h7v7H4z"/></svg>Keys · on this Mac</li>
+              </ul>
+              <div class="pp-side-foot">No cloud queue · No telemetry</div>
             </aside>
+            <div class="pp-tools" aria-hidden="true">
+              <span class="is-on"><svg viewBox="0 0 20 20"><path d="M5 3.5l11 6.2-4.9 1.3-1.8 4.9z"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><path d="M7 10V5.5a1.2 1.2 0 012.4 0V9m0-1V4.8a1.2 1.2 0 012.4 0V9m0-.7V5.6a1.2 1.2 0 012.4 0v5.8c0 3-2.1 5.1-5 5.1-2.4 0-3.8-1-5.1-3.2l-1.3-2.4a1.25 1.25 0 012.1-1.3L7 11.2"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><path d="M3.5 6V3.5H6M14 3.5h2.5V6M16.5 14v2.5H14M6 16.5H3.5V14"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="1.5"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><path d="M5 15l2-4 6-6 2 2-6 6zM12 3.5l4.5 4.5"/></svg></span>
+              <span><svg viewBox="0 0 20 20"><path d="M3.5 4.5h13v8h-2.5L10 16v-3.5H3.5z"/></svg></span>
+            </div>
             <div class="pp-canvas">
               <div class="pp-artboard-label">Studio · local preview</div>
-              <div class="pp-artboard pp-artboard--mint">
-                <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio with Critic reviewing a checkout CTA beside the live app" loading="lazy" draggable="false" />
-                <span class="pp-artboard-glow" aria-hidden="true"></span>
+              <div class="pp-artboard pp-artboard--lime">
+                <div class="pp-wall" aria-hidden="true">
+                  <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                  <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                  <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                  <div class="pp-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
+                </div>
+                <figure class="pp-desk">
+                  <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio with Critic reviewing a checkout CTA beside the live app" loading="lazy" draggable="false" />
+                </figure>
+                <span class="pp-spark pp-spark--a" aria-hidden="true">+</span>
+                <span class="pp-sel" aria-hidden="true">5 of 5 checks</span>
               </div>
-              <span class="pp-sel pp-sel--studio" aria-hidden="true"><i></i><i></i><i></i><i></i><em>5 of 5 checks</em></span>
               <div class="pp-dock" aria-hidden="true">
-                <span class="pp-dock-tile pp-dt--fox"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
-                <span class="pp-dock-tile pp-dt--c">✳</span>
-                <span class="pp-dock-tile pp-dt--x">&gt;_</span>
-                <span class="pp-dock-tile pp-dt--g">✦</span>
-                <span class="pp-dock-tile pp-dt--o">{ }</span>
-                <span class="pp-dock-tile pp-dt--gh">GH</span>
+                <span class="pp-dock-tile pp-dt--ceru"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+                <span class="pp-dock-tile pp-dt--claude">✳</span>
+                <span class="pp-dock-tile pp-dt--term">$_</span>
+                <span class="pp-dock-tile pp-dt--canvas"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span>
+                <span class="pp-dock-tile pp-dt--code">&lt;/&gt;</span>
               </div>
             </div>
+            <aside class="pp-inspector" aria-hidden="true">
+              <div class="pp-insp-top"><span class="pp-avatars"><i>F</i><i>A</i></span><span class="pp-insp-zoom">67% ⌄</span><span class="pp-share">Share</span></div>
+              <div class="pp-insp-sec"><p class="pp-insp-title">Layout <span>⌄</span></p><div class="pp-insp-grid"><span><i>X</i>120</span><span><i>Y</i>80</span><span><i>W</i>1440</span><span><i>H</i>873</span></div></div>
+              <div class="pp-insp-sec"><p class="pp-insp-title">Flex</p><div class="pp-flex"><div class="pp-flex-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pp-flex-ctl"><span>↓</span><span>→</span><b>0</b><b>0</b></div></div><label class="pp-check"><i></i> Clip content <em>⌥C</em></label></div>
+              <div class="pp-insp-sec"><p class="pp-insp-title">Radius</p><div class="pp-radius"><i></i></div></div>
+              <div class="pp-insp-sec"><p class="pp-insp-title">Blending</p><div class="pp-blend"><span>100%</span><span>Normal ⌄</span></div></div>
+              <div class="pp-insp-sec"><p class="pp-insp-title">Fill <span class="pp-plus">+</span></p><div class="pp-fill"><i></i><i></i><i></i><em>● −</em></div></div>
+            </aside>
           </div>
-          <span class="pp-glare" aria-hidden="true"></span>
         </figure>
-        <div class="pp-closing" data-reveal>
-          <div>
-            <p class="pp-small">local-first by default</p>
-            <h3>start designing on your real app</h3>
-            <p>Free and open source under MIT. Bring your own agents, or start with Canvas.</p>
-          </div>
-          <div class="pp-closing-actions">
+        <div class="pp-close" data-reveal>
+          <svg class="pp-arc pp-arc--close" viewBox="0 0 1080 560" aria-hidden="true"><path d="M0 0 A540 540 0 0 0 1080 0" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+          <div class="pp-close-in">
+            <p class="pp-small">close the gap</p>
+            <h3>the full-circle, anti-slop workflow<br />for humans and agents</h3>
+            <p>a new way to design, from canvas to code and back—connected, fluid,<br />built on the foundations of the web</p>
             <span class="pp-anchor" id="get" aria-hidden="true"></span>
-            <a class="pp-btn" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">download for macOS</a>
-            <a class="pp-textlink" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">read the docs <span aria-hidden="true">→</span></a>
+            <a class="pp-btn pp-btn--apple" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6c-1.1 0-2.2.7-2.8 1.7-1.2 2.1-.3 5.1.9 6.8.6.8 1.3 1.8 2.2 1.7.9 0 1.2-.6 2.3-.6s1.4.6 2.3.6c1 0 1.6-.9 2.2-1.7.7-1 1-2 1-2.1 0 0-1.9-.8-2.4-2.7zM9.6 3.8c.5-.6.8-1.4.7-2.3-.7 0-1.6.5-2.1 1.1-.5.5-.9 1.4-.8 2.2.8.1 1.6-.4 2.2-1z" fill="currentColor"/></svg>
+              download for macOS
+            </a>
+            <a class="pp-textlink" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">open the docs <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
