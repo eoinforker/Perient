@@ -95,7 +95,10 @@
           const s = Math.sign(dy);
           paths.push(`M${c.r} ${c.cy} H${rBus - 10} Q${rBus} ${c.cy} ${rBus} ${c.cy + s * 10} V${r.cy - s * 10} Q${rBus} ${r.cy} ${rBus + 10} ${r.cy} H${r.l}`);
         });
-        svg.innerHTML = paths.map((d) => `<path d="${d}"/>`).join("");
+        const split = ls.length;
+        svg.innerHTML =
+          paths.map((d) => `<path d="${d}"/>`).join("") +
+          paths.map((d, i) => `<path class="sm-hop-pulse ${i < split ? "is-in" : "is-out"}" pathLength="100" d="${d}"/>`).join("");
       });
     };
     let hopRaf = 0;
@@ -107,6 +110,94 @@
     window.addEventListener("load", queueHop);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueHop);
     drawHop();
+  }
+
+  // Meet the den: hover, focus or tap a teammate to read what they do.
+  const crew = document.querySelector("[data-sm-crew]");
+  const crewLine = document.querySelector("[data-sm-crew-line]");
+  if (crew && crewLine) {
+    const people = Array.from(crew.querySelectorAll("button"));
+    const meet = (person) => {
+      if (person.classList.contains("is-on")) return;
+      people.forEach((other) => {
+        const on = other === person;
+        other.classList.toggle("is-on", on);
+        other.setAttribute("aria-pressed", String(on));
+      });
+      crewLine.querySelector("b").textContent = person.dataset.name;
+      crewLine.querySelector("span").textContent = person.dataset.role;
+      if (!reduced) {
+        crewLine.classList.remove("is-new");
+        void crewLine.offsetWidth;
+        crewLine.classList.add("is-new");
+      }
+    };
+    people.forEach((person) => {
+      person.addEventListener("click", () => meet(person));
+      person.addEventListener("focus", () => meet(person));
+      if (fine) person.addEventListener("pointerenter", () => meet(person));
+    });
+  }
+
+  // The flow diagram plays one change from request to pull request. The markup is the finished state.
+  const hop = document.querySelector("[data-sm-hop]");
+  if (hop && !reduced && "IntersectionObserver" in window) {
+    const ask = hop.querySelector("[data-sm-type]");
+    const status = hop.querySelector("[data-sm-status]");
+    const count = hop.querySelector("[data-sm-count]");
+    const bar = hop.querySelector(".sm-hop-progress i");
+    const replay = hop.querySelector("[data-sm-replay]");
+    const tasks = Array.from(hop.querySelectorAll(".sm-hop-tasks li"));
+    const checks = Array.from(hop.querySelectorAll(".sm-hop-checks span"));
+    const rows = Array.from(hop.querySelectorAll(".sm-hop-prev-row"));
+    const askText = ask.textContent;
+    let timers = [];
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const setStep = (done) => {
+      tasks.forEach((task, i) => {
+        task.classList.toggle("is-wait", i > done);
+        task.classList.toggle("is-run", i === done);
+      });
+      count.textContent = `${done} of ${tasks.length} steps done`;
+      bar.style.setProperty("transform", `scaleX(${done / tasks.length})`);
+    };
+    const reset = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      hop.classList.remove("is-asking", "is-shipping");
+      hop.classList.add("is-live");
+      ask.textContent = "";
+      status.textContent = "4 agents · ready";
+      setStep(-1);
+      tasks.forEach((task) => task.classList.add("is-wait"));
+      count.textContent = `0 of ${tasks.length} steps done`;
+      bar.style.setProperty("transform", "scaleX(0)");
+      checks.concat(rows).forEach((el) => el.classList.add("is-wait"));
+      replay.hidden = true;
+    };
+    const play = () => {
+      reset();
+      const typed = 300 + askText.length * 32;
+      for (let i = 1; i <= askText.length; i += 1) at(300 + i * 32, () => { ask.textContent = askText.slice(0, i); });
+      at(typed + 200, () => { hop.classList.add("is-asking"); status.textContent = "4 agents · working"; });
+      const first = typed + 900;
+      const beat = 520;
+      for (let i = 0; i <= tasks.length; i += 1) at(first + i * beat, () => setStep(i));
+      // The preview updates as Critic re-checks each width, the last three steps before review.
+      rows.forEach((row, i) => at(first + (4 + i * 0.5) * beat, () => row.classList.remove("is-wait")));
+      const shipped = first + tasks.length * beat;
+      at(shipped, () => { hop.classList.add("is-shipping"); status.textContent = "4 agents · finished"; });
+      checks.forEach((check, i) => at(shipped + 350 + i * 260, () => check.classList.remove("is-wait")));
+      at(shipped + 350 + checks.length * 260, () => { hop.classList.remove("is-live"); replay.hidden = false; });
+    };
+    replay.addEventListener("click", play);
+    reset();
+    const start = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      start.disconnect();
+      play();
+    }, { threshold: window.innerWidth > 900 ? 0.45 : 0.12 });
+    start.observe(hop);
   }
 
   const items = Array.from(document.querySelectorAll("[data-reveal]"));
