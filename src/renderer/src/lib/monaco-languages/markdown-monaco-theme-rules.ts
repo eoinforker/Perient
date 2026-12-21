@@ -246,6 +246,30 @@ export async function monacoThemeDataWithMarkdown(
   }
 }
 
+// Monaco takes hex only: these mirror --editor-surface and the --diff-* tokens in main.css.
+const STOCK_THEME_COLORS: Readonly<Record<ThemeBase, Record<string, string>>> = {
+  light: {
+    'editor.background': '#fdfcfa',
+    'diffEditor.insertedLineBackground': '#587c0c21',
+    'diffEditor.insertedTextBackground': '#587c0c26',
+    'diffEditor.removedLineBackground': '#ad07071c',
+    'diffEditor.removedTextBackground': '#ad070726',
+    'scrollbarSlider.background': '#26201414',
+    'scrollbarSlider.hoverBackground': '#26201429',
+    'scrollbarSlider.activeBackground': '#2620143d'
+  },
+  dark: {
+    'editor.background': '#16130d',
+    'diffEditor.insertedLineBackground': '#81b88b29',
+    'diffEditor.insertedTextBackground': '#81b88b33',
+    'diffEditor.removedLineBackground': '#c74e392e',
+    'diffEditor.removedTextBackground': '#c74e3933',
+    'scrollbarSlider.background': '#ffefb714',
+    'scrollbarSlider.hoverBackground': '#ffefb729',
+    'scrollbarSlider.activeBackground': '#ffefb73d'
+  }
+}
+
 let stockThemes: Promise<void> | undefined
 
 export function ensurePierreThemes(monaco: {
@@ -257,7 +281,12 @@ export function ensurePierreThemes(monaco: {
         ['vs-dark', dark],
         ['vs', light]
       ] as const) {
-        monaco.editor.defineTheme(base, { base, inherit: true, rules: theme.rules, colors: {} })
+        monaco.editor.defineTheme(base, {
+          base,
+          inherit: true,
+          rules: theme.rules,
+          colors: STOCK_THEME_COLORS[base === 'vs' ? 'light' : 'dark']
+        })
       }
     })
     .catch((error: unknown) => {

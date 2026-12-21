@@ -28,16 +28,16 @@ export type CodeEditorTheme = {
   override: CodeEditorThemeOverride | null
 }
 
-// Why Monaco's own vs / vs-dark colors: Ceruden's code surfaces must match what Monaco paints.
+// Why the stock theme colors (markdown-monaco-theme-rules.ts): Ceruden's code surfaces must match what Monaco paints.
 const BUILT_IN_COLORS: Record<ThemeBase, CodeEditorColors> = {
   light: {
-    background: '#fffffe',
+    background: '#fdfcfa',
     foreground: '#000000',
     mutedForeground: '#237893',
     border: '#c8c8c8'
   },
   dark: {
-    background: '#1e1e1e',
+    background: '#16130d',
     foreground: '#d4d4d4',
     mutedForeground: '#858585',
     border: '#454545'
