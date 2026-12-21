@@ -47,3 +47,11 @@ condition = "AND"
 regexTarget = "secret"
 paths = ['''^cloud/apps/connector/src/webhook-call-envelope\.test\.ts$''']
 regexes = ['''^(cerudenwh_Ab3-_xYz)(0123456789abcdefghijklmnopqrstuvwxy)$''']
+
+# Catalog rows put a plugin title beside its author's username, which two rules read as a key.
+[[allowlists]]
+description = "Plugin author usernames in the website catalog"
+condition = "AND"
+regexTarget = "secret"
+paths = ['''^cloud/apps/web/assets/plugins-catalog\.js$''']
+regexes = ['''^(woshiniudun6084-jpg|taplioofficial)$''']
