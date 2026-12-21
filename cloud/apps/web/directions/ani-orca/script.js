@@ -1,12 +1,28 @@
 (() => {
   document.documentElement.classList.add("oc-js");
 
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const nav = document.querySelector("[data-oc-nav]");
+  const progress = document.querySelector("[data-oc-progress]");
   const onScroll = () => {
     if (nav) nav.classList.toggle("is-scrolled", window.scrollY > 8);
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progress.style.setProperty("--oc-progress", p.toFixed(4));
+    }
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+
+  const ready = () => document.documentElement.classList.add("oc-ready");
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ready, { once: true });
+  } else {
+    ready();
+  }
 
   const menu = document.querySelector("[data-oc-menu]");
   const sheet = document.getElementById("oc-sheet");
@@ -31,7 +47,37 @@
     });
   }
 
+  // Pointer tilt + glare on the hero window
+  const tiltZone = document.querySelector("[data-oc-tilt]");
+  if (tiltZone && !reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const win = tiltZone.querySelector(".oc-window--hero");
+    const onMove = (event) => {
+      const r = tiltZone.getBoundingClientRect();
+      const x = (event.clientX - r.left) / r.width;
+      const y = (event.clientY - r.top) / r.height;
+      const ry = (x - 0.5) * 5.2;
+      const rx = (0.5 - y) * 3.6;
+      tiltZone.style.setProperty("--oc-rx", rx.toFixed(2) + "deg");
+      tiltZone.style.setProperty("--oc-ry", ry.toFixed(2) + "deg");
+      tiltZone.style.setProperty("--oc-gx", (x * 100).toFixed(1) + "%");
+      tiltZone.style.setProperty("--oc-gy", (y * 100).toFixed(1) + "%");
+      if (win) win.style.setProperty("--oc-rx", rx.toFixed(2) + "deg");
+      if (win) win.style.setProperty("--oc-ry", ry.toFixed(2) + "deg");
+    };
+    const reset = () => {
+      for (const key of ["--oc-rx", "--oc-ry"]) {
+        tiltZone.style.setProperty(key, "0deg");
+        if (win) win.style.setProperty(key, "0deg");
+      }
+      tiltZone.style.setProperty("--oc-gx", "50%");
+      tiltZone.style.setProperty("--oc-gy", "30%");
+    };
+    tiltZone.addEventListener("pointermove", onMove);
+    tiltZone.addEventListener("pointerleave", reset);
+  }
+
   const tabs = Array.from(document.querySelectorAll("[data-oc-tab]"));
+  const tabWrap = document.querySelector("[data-oc-tabs]");
   const panel = document.getElementById("oc-tour-panel");
   if (tabs.length && panel) {
     const copy = {
@@ -41,6 +87,7 @@
         link: "Meet Studio",
         url: "localhost:3000/checkout",
         meta: "1440 × 900",
+        glow: "rgba(36, 192, 254, 0.55)",
       },
       canvas: {
         title: "Four directions before a repo.",
@@ -48,6 +95,7 @@
         link: "See Canvas",
         url: "localhost:3000/canvas",
         meta: "4 directions",
+        glow: "rgba(173, 255, 0, 0.38)",
       },
       review: {
         title: "Critic checks every pixel.",
@@ -55,6 +103,7 @@
         link: "Meet Critic",
         url: "localhost:3000/review",
         meta: "2 open pins",
+        glow: "rgba(255, 77, 141, 0.55)",
       },
       agents: {
         title: "Every worker in one calm HUD.",
@@ -62,6 +111,7 @@
         link: "Meet the den",
         url: "localhost:3000/den",
         meta: "local",
+        glow: "rgba(0, 102, 255, 0.6)",
       },
     };
     const title = panel.querySelector("[data-oc-title]");
@@ -69,8 +119,22 @@
     const link = panel.querySelector("[data-oc-link]");
     const url = panel.querySelector("[data-oc-url]");
     const meta = panel.querySelector("[data-oc-meta]");
+    const tourCopy = panel.querySelector(".oc-tour-copy");
+    const tourWin = panel.querySelector(".oc-window--tour");
     const shots = Array.from(panel.querySelectorAll("[data-oc-shot]"));
+    const pill = tabWrap ? tabWrap.querySelector(".oc-tab-pill") : null;
 
+    const movePill = () => {
+      if (!pill || !tabWrap) return;
+      const active = tabWrap.querySelector(".oc-tab.is-active");
+      if (!active) return;
+      tabWrap.classList.add("is-ready");
+      pill.style.width = active.offsetWidth + "px";
+      pill.style.height = active.offsetHeight + "px";
+      pill.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+    };
+
+    let current = 0;
     const select = (index, focus = false) => {
       const next = ((index % tabs.length) + tabs.length) % tabs.length;
       const tab = tabs[next];
@@ -96,7 +160,15 @@
       if (link) link.firstChild.textContent = info.link + " ";
       if (url) url.textContent = info.url;
       if (meta) meta.textContent = info.meta;
+      if (tourWin) tourWin.style.setProperty("--oc-glow", info.glow);
+      if (tourCopy && current !== next && !reduced) {
+        tourCopy.classList.remove("is-anim");
+        void tourCopy.offsetWidth;
+        tourCopy.classList.add("is-anim");
+      }
+      current = next;
       panel.setAttribute("aria-labelledby", tab.id);
+      requestAnimationFrame(movePill);
       if (focus) tab.focus();
     };
 
@@ -113,10 +185,14 @@
         select(next, true);
       });
     });
+
+    if (tourWin) tourWin.style.setProperty("--oc-glow", copy.studio.glow);
+    requestAnimationFrame(movePill);
+    window.addEventListener("resize", movePill);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
   }
 
   const items = Array.from(document.querySelectorAll("[data-reveal]"));
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!items.length) return;
   if (reduced || !("IntersectionObserver" in window)) {
     items.forEach((item) => item.classList.add("is-in"));

@@ -14,6 +14,7 @@
   </head>
   <body class="ln-page" id="top">
     <a class="ln-skip" href="#main">Skip to content</a>
+    <div class="ln-progress" data-ln-progress aria-hidden="true"></div>
 
     <div class="ln-announce">
       <div class="ln-announce-in">
@@ -67,7 +68,7 @@
           </div>
         </div>
 
-        <div class="ln-hero-stage" data-reveal="2">
+        <div class="ln-hero-stage" data-reveal="2" data-ln-tilt>
           <div class="ln-hero-glow" aria-hidden="true"></div>
           <div class="ln-hero-frame">
             <div class="ln-winbar">
@@ -78,6 +79,15 @@
             <div class="ln-hero-shot">
               <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio with Critic reviewing a checkout CTA beside the live app" fetchpriority="high" draggable="false" />
             </div>
+            <span class="ln-glare" aria-hidden="true"></span>
+          </div>
+          <div class="ln-float ln-float--a" aria-hidden="true">
+            <i class="ln-float-dot"></i>
+            <span><b>Critic · round 2</b><em>9.3 · 5 of 5 checks passing</em></span>
+          </div>
+          <div class="ln-float ln-float--b" aria-hidden="true">
+            <i class="ln-float-code">+3 −1</i>
+            <span><b>CheckoutCard.tsx</b><em>edited locally · 1440 · 820 · 390</em></span>
           </div>
         </div>
       </section>
@@ -140,14 +150,14 @@
 
           <div class="ln-grid ln-grid--two">
             <a class="ln-card ln-card--wide" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener" data-reveal>
-              <div class="ln-card-art ln-card-art--tall"><img src="../../assets/screens/hero-daylight.webp" width="1440" height="900" alt="Ceruden Studio beside the phone companion, with Critic and Review notes in step" loading="lazy" draggable="false" /></div>
+              <div class="ln-card-art ln-card-art--tall"><img src="../../assets/screens/hero-daylight.webp" width="1440" height="900" alt="Ceruden Studio beside the phone companion, with Critic and Review notes in step" loading="lazy" draggable="false" /><span class="ln-art-chip"><i></i>Critic · 5 of 5 checks passing</span></div>
               <div class="ln-card-body">
                 <p><b>Workbench.</b> Your real app, your den and your phone companion in one focused workspace. Click, describe, approve, done.</p>
                 <span class="ln-arrow" aria-hidden="true">→</span>
               </div>
             </a>
             <a class="ln-card ln-card--wide" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener" data-reveal="1">
-              <div class="ln-card-art ln-card-art--tall ln-card-art--dark"><img src="../../assets/screens/harness-hud.webp" width="1440" height="875" alt="Ceruden Harness HUD with Agent Hub and multi-model fan-out running locally" loading="lazy" draggable="false" /></div>
+              <div class="ln-card-art ln-card-art--tall ln-card-art--dark"><img src="../../assets/screens/harness-hud.webp" width="1440" height="875" alt="Ceruden Harness HUD with Agent Hub and multi-model fan-out running locally" loading="lazy" draggable="false" /><span class="ln-art-chip ln-art-chip--lime"><i></i>local · on device</span></div>
               <div class="ln-card-body">
                 <p><b>The den.</b> Claude Code, Codex, Gemini CLI and OpenCode share one thread. Work runs locally on your Mac and leaves reviewed pull requests behind.</p>
                 <span class="ln-arrow" aria-hidden="true">→</span>
@@ -182,6 +192,7 @@
           </div>
           <div class="ln-final-art" aria-hidden="true" data-reveal="1">
             <div class="ln-final-orb"></div>
+            <span class="ln-final-ring"></span>
             <img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
             <div class="ln-final-chipline">
               <span>4 agent CLIs</span><span>Local Mac</span><span>MIT licensed</span>
@@ -222,6 +233,7 @@
             <a href="../index.html">All directions</a>
           </nav>
         </div>
+        <div class="ln-mega" aria-hidden="true">ceruden</div>
         <div class="ln-foot-bottom">
           <p>© 2026 Ceruden. MIT licensed. No cloud queue. No telemetry.</p>
           <p>Your code stays yours.</p>

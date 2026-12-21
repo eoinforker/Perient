@@ -14,6 +14,7 @@
   </head>
   <body class="nt-page" id="top">
     <a class="nt-skip" href="#main">Skip to content</a>
+    <div class="nt-progress" data-nt-progress aria-hidden="true"></div>
 
     <header class="nt-nav" data-nt-nav>
       <div class="nt-nav-in">
@@ -50,6 +51,15 @@
 
     <main id="main">
       <section class="nt-hero" id="intro" aria-labelledby="nt-title">
+        <div class="nt-shapes" aria-hidden="true">
+          <span class="nt-shape nt-shape--1"></span>
+          <span class="nt-shape nt-shape--2"></span>
+          <span class="nt-shape nt-shape--3"></span>
+          <span class="nt-shape nt-shape--4"></span>
+          <span class="nt-shape nt-shape--5"></span>
+          <span class="nt-shape nt-shape--6"></span>
+          <span class="nt-shape nt-shape--7"></span>
+        </div>
         <div class="nt-hero-in">
           <div class="nt-hero-copy">
             <p class="nt-eyebrow" data-reveal>Ceruden for Mac</p>
@@ -60,12 +70,14 @@
               <a class="nt-pill nt-pill--outline nt-pill--lg" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the docs</a>
             </div>
           </div>
-          <div class="nt-hero-visual" data-reveal="1">
+          <div class="nt-hero-visual" data-reveal="1" data-nt-tilt>
             <figure class="nt-hero-shot">
               <img src="../../assets/screens/hero-daylight.webp" width="1440" height="900" alt="Ceruden Studio with the phone companion showing a live checkout preview and approved CTA change" fetchpriority="high" draggable="false" />
+              <span class="nt-hero-glare" aria-hidden="true"></span>
             </figure>
             <img class="nt-hero-fox" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false" />
             <span class="nt-hero-tag">Local Mac · 4 agent CLIs</span>
+            <span class="nt-hero-chip" aria-hidden="true"><i></i>Critic · 5 of 5 checks passing</span>
           </div>
         </div>
       </section>
@@ -84,6 +96,7 @@
           <span class="nt-anchor" id="workflow" aria-hidden="true"></span>
           <div class="nt-visual" data-reveal>
             <div class="nt-slab nt-slab--blue">
+              <span class="nt-slab-chip">span 130 × 49</span>
               <div class="nt-slab-window">
                 <div class="nt-winbar"><span class="nt-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Ceruden Studio · localhost:3000/checkout</span></div>
                 <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio with Critic reviewing a checkout CTA next to the live app" loading="lazy" draggable="false" />
@@ -108,6 +121,7 @@
           <span class="nt-anchor" id="review" aria-hidden="true"></span>
           <div class="nt-visual" data-reveal>
             <div class="nt-slab nt-slab--pink">
+              <span class="nt-slab-chip nt-slab-chip--pink">2 open pins</span>
               <div class="nt-slab-window">
                 <div class="nt-winbar"><span class="nt-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Ceruden Review · 2 open pins</span></div>
                 <img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="Ceruden Review with two pinned notes on a checkout screen and an accessibility audit panel" loading="lazy" draggable="false" />
@@ -134,6 +148,7 @@
           <span class="nt-anchor" id="screens" aria-hidden="true"></span>
           <div class="nt-visual" data-reveal>
             <div class="nt-slab nt-slab--night">
+              <span class="nt-slab-chip nt-slab-chip--lime">local · 5 of 5 checks passing</span>
               <div class="nt-slab-window nt-slab-window--dark">
                 <div class="nt-winbar nt-winbar--dark"><span class="nt-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Ceruden Harness · on device</span></div>
                 <img src="../../assets/screens/harness-hud.webp" width="1440" height="875" alt="Ceruden Harness HUD with Agent Hub, Critic concern and multi-model fan-out running locally" loading="lazy" draggable="false" />
@@ -202,6 +217,7 @@
           <a href="../index.html">All directions</a>
         </nav>
       </div>
+      <div class="nt-mega" aria-hidden="true">ceruden</div>
       <div class="nt-foot-bottom">
         <p>© 2026 Ceruden. MIT licensed. No cloud queue. No telemetry.</p>
         <p>Your code stays yours.</p>
