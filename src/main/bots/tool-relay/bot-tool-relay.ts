@@ -9,19 +9,27 @@ import { readComposioKey } from '../../composio/composio-key-store'
 import * as sharedProcesses from '../../mcp-servers/shared-process/shared-mcp-processes'
 import { onBotToolCredentialEnded, type BotToolCredentialEnded } from '../bot-tool-credential-ended'
 import * as credentials from '../tool-oauth/bot-tool-credential-source'
+import {
+  agentPolicyService,
+  type ToolCallCheck,
+  type ToolCallVerdict
+} from '../../agent-policy/agent-policy-service'
 import { RelayAdmission, type RelayCall } from './bot-tool-relay-admission'
 import { composioHeaderSource } from './bot-tool-relay-composio'
 import * as grants from './bot-tool-relay-grants'
 import { KeptRelayGrants, type RelayGrantAnswer } from './bot-tool-relay-kept-grants'
 import type { ToolRelayKeep } from './bot-tool-relay-fronts'
+import {
+  AGENT_LEFT,
+  CREDENTIAL_ENDED,
+  failRelayCall,
+  SESSION_ENDED
+} from './bot-tool-relay-failure'
+import { gateRelayToolCalls } from './bot-tool-relay-policy-gate'
 import { header, readBody, RelayRefusal } from './bot-tool-relay-requests'
 import * as answers from './bot-tool-relay-sign-in-answer'
 import { streamRelayUpstreamResponse } from './bot-tool-relay-tools-list-response'
 import * as upstreamClient from './bot-tool-relay-upstream'
-
-/** Why a call was aborted: the agent hung up, or the tool, its sign-in or the bot went. */
-const AGENT_LEFT = Symbol('agent left')
-const CREDENTIAL_ENDED = Symbol('credential ended')
 
 type Forwarded = {
   owner: string
@@ -31,7 +39,6 @@ type Forwarded = {
   normalizeForAntigravity: boolean
 }
 const credentialKey = (folder: string, credentialId: string) => `${folder}\0${credentialId}`
-const SESSION_ENDED = 'This tool’s session ended. Start a new one.'
 
 export { MCP_HOST_LIST_RELAY_OWNER, relayToolUrl, type RelayFolders } from './bot-tool-relay-grants'
 
@@ -52,7 +59,10 @@ export class BotToolRelay {
     private readonly fetchUpstream: upstreamClient.RelayFetch,
     private readonly source: credentials.BotToolCredentialSource = credentials.botToolCredentialSource(),
     /** Read when used: the host list's processes import modules that import this one. */
-    private readonly processes: () => sharedProcesses.RelayProcesses | null = () => null
+    private readonly processes: () => sharedProcesses.RelayProcesses | null = () => null,
+    /** The owner's approval policy, asked before any tool call leaves the app. */
+    private readonly checkToolCall: (call: ToolCallCheck) => Promise<ToolCallVerdict> = (call) =>
+      agentPolicyService().checkToolCall(call)
   ) {}
 
   /** Current host-MCP revocation generation for `owner`; pass to `grant` to guard async reads. */
@@ -225,41 +235,20 @@ export class BotToolRelay {
       }
       const body = method === 'POST' ? await readBody(req) : undefined
       const { process: serverId, normalizeForAntigravity } = match
+      const gateTarget = { agentId: grant.owner, integration: serverId }
+      if (await gateRelayToolCalls(body, res, gateTarget, this.checkToolCall)) {
+        return
+      }
       const { signal } = abort
       const opts = { folder, serverId, req, res, body, signal, normalizeForAntigravity }
       await processes.handle(opts)
     } catch (error) {
-      this.fail(res, call?.abort.signal, error, label)
+      failRelayCall(res, call?.abort.signal, error, label)
     } finally {
       if (call) {
         this.admission.release(call)
       }
     }
-  }
-
-  private fail(
-    res: ServerResponse,
-    signal: AbortSignal | undefined,
-    error: unknown,
-    label: string
-  ) {
-    const reason: unknown = signal?.aborted ? signal.reason : null
-    if (reason === AGENT_LEFT || res.headersSent) {
-      // A stream that started is cut, never replayed: the call may already have run.
-      res.destroy()
-      return
-    }
-    const refusal =
-      reason === CREDENTIAL_ENDED
-        ? new RelayRefusal(404, SESSION_ENDED)
-        : error instanceof RelayRefusal
-          ? error
-          : new RelayRefusal(502, 'Ceruden couldn’t reach this tool’s server.')
-    if (refusal.status >= 500 && label) {
-      console.warn(`[bot-tool-relay] ${label} failed: ${refusal.message}`)
-    }
-    res.writeHead(refusal.status, { 'content-type': 'application/json' })
-    res.end(JSON.stringify({ error: refusal.message }))
   }
 
   private async forward(
@@ -269,6 +258,10 @@ export class BotToolRelay {
     signal: AbortSignal
   ): Promise<void> {
     const body = req.method === 'POST' ? await readBody(req) : undefined
+    const gateTarget = { agentId: owner, integration: credentialId }
+    if (await gateRelayToolCalls(body, res, gateTarget, this.checkToolCall)) {
+      return
+    }
     const key = credentialKey(folder, credentialId)
     const ask = async (
       refusal: { rejected?: string; refusedFresh?: string } = {}
