@@ -72,14 +72,10 @@
         const y = (event.clientY - r.top) / r.height;
         card.style.setProperty("--ac-rx", ((0.5 - y) * 3.4).toFixed(2) + "deg");
         card.style.setProperty("--ac-ry", ((x - 0.5) * 4.4).toFixed(2) + "deg");
-        card.style.setProperty("--ac-px", (x - 0.5).toFixed(2));
-        card.style.setProperty("--ac-py", (y - 0.5).toFixed(2));
       });
       zone.addEventListener("pointerleave", () => {
         card.style.setProperty("--ac-rx", "0deg");
         card.style.setProperty("--ac-ry", "0deg");
-        card.style.setProperty("--ac-px", "0");
-        card.style.setProperty("--ac-py", "0");
       });
     });
   }

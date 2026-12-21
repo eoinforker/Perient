@@ -6,36 +6,12 @@
   document.querySelectorAll(".sm-card").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      card.style.setProperty("--sm-mx", (x * 100).toFixed(1) + "%");
-      card.style.setProperty("--sm-my", (y * 100).toFixed(1) + "%");
-      card.style.setProperty("--sm-ry", ((x - 0.5) * 4.2).toFixed(2) + "deg");
-      card.style.setProperty("--sm-rx", ((0.5 - y) * 3.2).toFixed(2) + "deg");
+      card.style.setProperty("--sm-mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+      card.style.setProperty("--sm-my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
     });
     card.addEventListener("pointerleave", () => {
       card.style.setProperty("--sm-mx", "50%");
       card.style.setProperty("--sm-my", "0%");
-      card.style.setProperty("--sm-rx", "0deg");
-      card.style.setProperty("--sm-ry", "0deg");
-    });
-  });
-
-  document.querySelectorAll(".sm-use").forEach((use) => {
-    const art = use.querySelector(".sm-use-art");
-    if (!art) return;
-    use.addEventListener("pointermove", (e) => {
-      const r = art.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      art.style.setProperty("--sm-ux", ((0.5 - y) * 4.4).toFixed(2) + "deg");
-      art.style.setProperty("--sm-uy", ((x - 0.5) * 5.6).toFixed(2) + "deg");
-      art.style.setProperty("--sm-gx", (x * 100).toFixed(1) + "%");
-    });
-    use.addEventListener("pointerleave", () => {
-      art.style.setProperty("--sm-ux", "0deg");
-      art.style.setProperty("--sm-uy", "0deg");
-      art.style.setProperty("--sm-gx", "50%");
     });
   });
 
