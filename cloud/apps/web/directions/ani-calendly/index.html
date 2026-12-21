@@ -52,6 +52,8 @@
     <main id="main">
       <section class="ac-hero" id="intro" aria-labelledby="ac-title">
         <div class="ac-hero-glow" aria-hidden="true"></div>
+        <span class="ac-hero-pix ac-hero-pix--l" aria-hidden="true"></span>
+        <span class="ac-hero-pix ac-hero-pix--r" aria-hidden="true"></span>
         <div class="ac-wrap">
           <div class="ac-hero-head">
             <p class="ac-eyebrow" data-reveal><i aria-hidden="true"></i>Ceruden for Mac · free &amp; open source</p>
@@ -73,6 +75,7 @@
               <div class="ac-card-art ac-art--canvas" aria-hidden="true">
                 <span class="ac-arc"></span>
                 <span class="ac-arc ac-arc--b"></span>
+                <img class="ac-card-fox ac-card-fox--b" src="../../assets/mascots/B1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
               </div>
             </article>
 
@@ -92,6 +95,7 @@
                   <p>Design on your <b>real app</b></p>
                   <div class="ac-mini-input"><span>Ask for a change…</span><i>↑</i></div>
                 </div>
+                <span class="ac-mini-float"><i>✓</i><b>5 of 5</b><small>checks passing</small></span>
                 <img class="ac-fox" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
               </div>
             </article>
@@ -105,6 +109,7 @@
                 <span class="ac-arc ac-arc--c"></span>
                 <span class="ac-pin">1</span>
                 <span class="ac-pin ac-pin--b">2</span>
+                <img class="ac-card-fox ac-card-fox--c" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
               </div>
             </article>
 
@@ -121,6 +126,13 @@
               </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section class="ac-marquee" aria-hidden="true">
+        <div class="ac-marquee-track">
+          <span>POINT AT ANYTHING <i>✦</i> TELL THE DEN <i>✦</i> SHIP THE CHANGE <i>✦</i> REAL EDITS, REAL RESULTS <i>✦</i> </span>
+          <span>POINT AT ANYTHING <i>✦</i> TELL THE DEN <i>✦</i> SHIP THE CHANGE <i>✦</i> REAL EDITS, REAL RESULTS <i>✦</i> </span>
         </div>
       </section>
 
@@ -240,6 +252,9 @@
       <section class="ac-results" aria-labelledby="ac-results-title">
         <span class="ac-anchor" id="local" aria-hidden="true"></span>
         <div class="ac-results-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="ac-results-words" aria-hidden="true">
+          <div class="ac-wordtrack"><span>REAL EDITS <i>✦</i> REAL RESULTS <i>✦</i> &nbsp;</span><span>REAL EDITS <i>✦</i> REAL RESULTS <i>✦</i> &nbsp;</span><span>REAL EDITS <i>✦</i> REAL RESULTS <i>✦</i> &nbsp;</span><span>REAL EDITS <i>✦</i> REAL RESULTS <i>✦</i> &nbsp;</span></div>
+        </div>
         <div class="ac-wrap">
           <div class="ac-results-head" data-reveal>
             <h2 id="ac-results-title">Real edits. Real results.</h2>
@@ -281,10 +296,10 @@
             <a class="ac-tool" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener" data-reveal="1"><i class="ac-tool-ic ac-tool-ic--x">&gt;_</i><span>Codex</span></a>
             <a class="ac-tool" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener" data-reveal="2"><i class="ac-tool-ic ac-tool-ic--g">✦</i><span>Gemini CLI</span></a>
             <a class="ac-tool" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener" data-reveal="3"><i class="ac-tool-ic ac-tool-ic--o">{ }</i><span>OpenCode</span></a>
-            <a class="ac-tool" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener" data-reveal><i class="ac-tool-ic ac-tool-ic--gh"></i><span>GitHub</span></a>
-            <a class="ac-tool" href="../../plugins.html" data-reveal="1"><i class="ac-tool-ic ac-tool-ic--pl"></i><span>Plugins</span></a>
-            <a class="ac-tool" href="../ani/brand/index.html" data-reveal="2"><i class="ac-tool-ic ac-tool-ic--br"></i><span>Brand kit</span></a>
-            <a class="ac-tool" href="../ani/blog/index.html" data-reveal="3"><i class="ac-tool-ic ac-tool-ic--bl"></i><span>Den Notes</span></a>
+            <a class="ac-tool" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener" data-reveal><i class="ac-tool-ic ac-tool-ic--gh"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></i><span>GitHub</span></a>
+            <a class="ac-tool" href="../../plugins.html" data-reveal="1"><i class="ac-tool-ic ac-tool-ic--pl"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="2" width="4.5" height="4.5" rx="1"/><rect x="9.5" y="2" width="4.5" height="4.5" rx="1"/><rect x="2" y="9.5" width="4.5" height="4.5" rx="1"/><rect x="9.5" y="9.5" width="4.5" height="4.5" rx="1"/></svg></i><span>Plugins</span></a>
+            <a class="ac-tool" href="../ani/brand/index.html" data-reveal="2"><i class="ac-tool-ic ac-tool-ic--br"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg></i><span>Brand kit</span></a>
+            <a class="ac-tool" href="../ani/blog/index.html" data-reveal="3"><i class="ac-tool-ic ac-tool-ic--bl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.5-1 9.6-9.6-3.5-3.5L5 15.5 4 20z"/><path d="M13.5 7l3.5 3.5"/></svg></i><span>Den Notes</span></a>
           </div>
         </div>
       </section>

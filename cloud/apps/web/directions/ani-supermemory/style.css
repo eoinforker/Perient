@@ -1199,3 +1199,272 @@ body.sm-page { background: #fff; }
 .sm-card-art { height: 360px; }
 @media (max-width: 860px) { .sm-card-art { height: 330px; } }
 @media (max-width: 560px) { .sm-card-art { height: 300px; } }
+
+/* ===== Anidachi-grade polish pass ===== */
+
+/* 1. Lime Ani Display marquee band */
+.sm-marquee {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding: 20px 0 18px;
+  background: linear-gradient(180deg, #c9ff3a 0%, #adff00 52%, #9df000 100%);
+  border-top: 1px solid rgba(7, 26, 49, 0.08);
+  border-bottom: 1px solid rgba(7, 26, 49, 0.08);
+  isolation: isolate;
+}
+.sm-marquee::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image: var(--grain);
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.sm-marquee::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.32) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: smMarqueeShine 7.5s var(--sm-ease) infinite;
+  pointer-events: none;
+}
+@keyframes smMarqueeShine {
+  0%, 62% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+.sm-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: smMarquee 30s linear infinite;
+  will-change: transform;
+}
+.sm-marquee-track span {
+  flex: none;
+  padding-right: 0.45em;
+  font-family: var(--an-display);
+  font-size: clamp(27px, 3.9vw, 56px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(7, 26, 49, 0.16);
+  white-space: nowrap;
+}
+.sm-marquee-track i {
+  display: inline-block;
+  padding: 0 0.28em;
+  font-style: normal;
+  font-size: 0.58em;
+  color: #fff;
+  opacity: 0.86;
+  transform: translateY(-0.2em);
+}
+@keyframes smMarquee {
+  to { transform: translateX(-50%); }
+}
+
+/* 2. Richer card art: moving glow + tilt */
+.sm-card {
+  transform: perspective(1000px) rotateX(var(--sm-rx, 0deg)) rotateY(var(--sm-ry, 0deg));
+  will-change: transform;
+}
+.sm-card:hover {
+  transform: perspective(1000px) rotateX(var(--sm-rx, 0deg)) rotateY(var(--sm-ry, 0deg)) translateY(-6px);
+}
+.sm-card-art::before {
+  content: "";
+  position: absolute;
+  top: -26%;
+  right: -18%;
+  z-index: 1;
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.2) 58%, transparent 76%);
+  filter: blur(8px);
+  animation: smArtGlow 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.sm-art--peach::before { right: auto; left: -18%; top: -20%; animation-delay: -3s; }
+.sm-art--mint::before { top: auto; bottom: -28%; right: -12%; animation-delay: -5s; }
+@keyframes smArtGlow {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.8; }
+  100% { transform: translate3d(-12%, 10%, 0) scale(1.12); opacity: 0.55; }
+}
+
+/* 3. Build cards: tilt, glare, hovering fox */
+.sm-use-art {
+  transform: perspective(1100px) rotateX(var(--sm-ux, 0deg)) rotateY(var(--sm-uy, 0deg));
+  will-change: transform;
+}
+.sm-use:hover .sm-use-art {
+  transform: perspective(1100px) rotateX(var(--sm-ux, 0deg)) rotateY(var(--sm-uy, 0deg)) translateY(-6px);
+}
+.sm-use-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  background: radial-gradient(360px circle at var(--sm-gx, 50%) 16%, rgba(255, 255, 255, 0.4), transparent 62%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.sm-use:hover .sm-use-art::after { opacity: 1; }
+.sm-use-fox { animation: smBob 6.5s ease-in-out infinite; }
+
+/* 4. Dark band: giant pixel word + brighter media card */
+.sm-dark { background: #05112e; }
+.sm-dark::before {
+  content: "THE DEN";
+  position: absolute;
+  left: -2%;
+  bottom: -7%;
+  z-index: 0;
+  font-family: var(--an-display);
+  font-size: clamp(96px, 17vw, 268px);
+  line-height: 0.8;
+  color: rgba(255, 255, 255, 0.032);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: smDarkWord 18s ease-in-out infinite alternate;
+}
+@keyframes smDarkWord {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(4%, -2%, 0); }
+}
+.sm-quote--media {
+  background:
+    radial-gradient(60% 80% at 72% 16%, rgba(36, 192, 254, 0.16), transparent 70%),
+    linear-gradient(160deg, #0d2047 0%, #0a193a 100%);
+}
+.sm-quote-shot {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.7);
+}
+.sm-quote-shot img { object-position: left top; }
+.sm-quote--hero {
+  background:
+    radial-gradient(70% 70% at 88% 6%, rgba(173, 255, 0, 0.35), transparent 60%),
+    linear-gradient(150deg, #0066ff 0%, #0b7bff 48%, #24c0fe 100%);
+}
+.sm-quote--blue {
+  background:
+    radial-gradient(70% 70% at 10% 10%, rgba(36, 192, 254, 0.4), transparent 60%),
+    linear-gradient(150deg, #0049c7 0%, #0066ff 55%, #2ea4ff 100%);
+}
+.sm-quote { transition: transform 0.45s var(--sm-ease), border-color 0.3s ease, box-shadow 0.4s ease; }
+.sm-quote:hover { box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.8); }
+
+/* 5. Cloud band: animated Ani Display word wall + stronger Ani sky */
+.sm-cloud {
+  min-height: 650px;
+  background:
+    linear-gradient(180deg, #27c3ff 0%, #86e2ff 18%, #d9f4ff 36%, #ffe3f1 58%, #f4ffd4 80%, #b8ff3c 100%);
+}
+.sm-cloud::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(36% 46% at 12% 12%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(32% 40% at 88% 22%, rgba(255, 255, 255, 0.35), transparent 70%),
+    radial-gradient(40% 44% at 52% 100%, rgba(173, 255, 0, 0.3), transparent 72%);
+  pointer-events: none;
+}
+.sm-cloud-bg { z-index: 1; filter: blur(58px); opacity: 0.9; }
+.sm-cloud-words {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 26px 0;
+  pointer-events: none;
+}
+.sm-cloud-row { overflow: hidden; white-space: nowrap; }
+.sm-cloud-row--a { transform: rotate(-2deg) scale(1.03); }
+.sm-cloud-row--b { transform: rotate(1.8deg) scale(1.03); opacity: 0.66; }
+.sm-cloud-track {
+  display: flex;
+  width: max-content;
+  animation: smCloudTrack 44s linear infinite;
+  will-change: transform;
+}
+.sm-cloud-row--b .sm-cloud-track { animation-duration: 52s; animation-direction: reverse; }
+.sm-cloud-track span {
+  flex: none;
+  padding-right: 0.45em;
+  font-family: var(--an-display);
+  font-size: clamp(50px, 8.4vw, 138px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.84);
+  text-shadow: 0 2px 0 rgba(7, 26, 49, 0.07);
+  white-space: nowrap;
+}
+.sm-cloud-track i {
+  display: inline-block;
+  padding: 0 0.28em;
+  font-style: normal;
+  font-size: 0.46em;
+  vertical-align: middle;
+  opacity: 0.8;
+  transform: translateY(-0.25em);
+}
+.sm-cloud-row--b .sm-cloud-track span { color: rgba(255, 255, 255, 0.62); }
+@keyframes smCloudTrack {
+  to { transform: translateX(-50%); }
+}
+.sm-pixels { z-index: 3; opacity: 0.85; }
+.sm-statement-card {
+  z-index: 4;
+  border-top: 3px solid rgba(0, 102, 255, 0.85);
+  box-shadow: 0 44px 100px -44px rgba(2, 30, 86, 0.55), 0 4px 12px rgba(2, 30, 86, 0.08);
+}
+.sm-statement-card h2 { letter-spacing: -0.03em; }
+
+/* 6. Local + writing micro polish */
+.sm-iso-laptop, .sm-iso-phone, .sm-iso-repo { filter: drop-shadow(0 16px 22px rgba(0, 102, 255, 0.24)); }
+.sm-write-art { border: 1px solid rgba(7, 26, 49, 0.08); }
+.sm-write-art { position: relative; }
+.sm-write-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.28) 50%, transparent 68%);
+  transform: translateX(-130%);
+  transition: transform 0.85s var(--sm-ease);
+  pointer-events: none;
+}
+.sm-write:hover .sm-write-art::after { transform: translateX(130%); }
+
+@media (max-width: 860px) {
+  .sm-marquee { padding: 15px 0 13px; }
+  .sm-cloud { min-height: 0; }
+  .sm-cloud-words { padding: 18px 0; }
+  .sm-cloud-track span { font-size: clamp(40px, 11.5vw, 72px); }
+}
+
+@media (max-width: 560px) {
+  .sm-cloud-track span { font-size: 42px; }
+  .sm-cloud-row--b { opacity: 0.55; }
+  .sm-marquee-track span { font-size: 27px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-marquee-track, .sm-marquee::after, .sm-cloud-track,
+  .sm-card-art::before, .sm-dark::before, .sm-use-fox { animation: none !important; }
+  .sm-card, .sm-use-art { transform: none !important; }
+  .sm-use:hover .sm-card, .sm-use:hover .sm-use-art, .sm-card:hover { transform: none !important; }
+}
