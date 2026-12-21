@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ceruden: A better way to design on your real app</title>
+    <meta name="description" content="Ceruden is a free, local-first design workspace for Mac. Point at any element in your running app, describe the change, and your den of agents edits the real code." />
+    <meta name="theme-color" content="#fbfaf7" />
+    <link rel="icon" type="image/svg+xml" href="../ani/favicon.svg" />
+    <link rel="preload" href="../../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/AniDisplay.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body class="ac-page" id="top">
+    <a class="ac-skip" href="#main">Skip to content</a>
+    <div class="ac-progress" data-ac-progress aria-hidden="true"></div>
+
+    <header class="ac-nav" data-ac-nav>
+      <div class="ac-nav-in">
+        <a class="ac-brand" href="#top" aria-label="Ceruden home">
+          <svg class="ac-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="ac-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
+          <span class="ac-word">ceruden</span>
+        </a>
+        <nav class="ac-links" aria-label="Primary">
+          <a href="#features">Product</a>
+          <a href="#workflow">The den</a>
+          <a href="#review">Review</a>
+          <a href="#local">Local</a>
+          <a href="../ani/blog/index.html">Blog</a>
+          <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+        </nav>
+        <div class="ac-actions">
+          <a class="ac-login" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+          <a class="ac-pill ac-pill--dark" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener"><span class="ac-lbl-long">Download for macOS</span><span class="ac-lbl-short" aria-hidden="true">Download</span></a>
+          <button type="button" class="ac-menu" aria-expanded="false" aria-controls="ac-sheet" aria-label="Open menu" data-ac-menu>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="ac-sheet" id="ac-sheet" hidden>
+        <a href="#features">Product</a>
+        <a href="#workflow">The den</a>
+        <a href="#review">Review</a>
+        <a href="#local">Local</a>
+        <a href="../ani/blog/index.html">Blog</a>
+        <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+        <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="ac-hero" id="intro" aria-labelledby="ac-title">
+        <div class="ac-hero-glow" aria-hidden="true"></div>
+        <div class="ac-wrap">
+          <div class="ac-hero-head">
+            <p class="ac-eyebrow" data-reveal><i aria-hidden="true"></i>Ceruden for Mac · free &amp; open source</p>
+            <h1 id="ac-title" data-reveal="1">A better way to design<br />on your <em>real app.</em></h1>
+            <p class="ac-hero-sub" data-reveal="2">Point at any element in your running app, describe the change, and your den of agents edits the real code. No cloud queue, no account, no telemetry.</p>
+            <div class="ac-hero-cta" data-reveal="3">
+              <a class="ac-pill ac-pill--primary ac-pill--lg" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
+              <a class="ac-pill ac-pill--outline ac-pill--lg" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the docs</a>
+            </div>
+          </div>
+
+          <div class="ac-cards" role="list" aria-label="Ceruden workflow">
+            <span class="ac-anchor" id="workflow" aria-hidden="true"></span>
+            <article class="ac-card" role="listitem" data-reveal>
+              <div class="ac-card-top">
+                <h2>Canvas</h2>
+                <p>Four directions before there is a repo. Compare them, pick a winner and promote it.</p>
+              </div>
+              <div class="ac-card-art ac-art--canvas" aria-hidden="true">
+                <span class="ac-arc"></span>
+                <span class="ac-arc ac-arc--b"></span>
+              </div>
+            </article>
+
+            <article class="ac-card is-active" role="listitem" data-reveal="1">
+              <div class="ac-card-top">
+                <h2>Studio</h2>
+                <p>Point at any element in your real app. Describe the change.</p>
+                <ul class="ac-checks">
+                  <li><i>✦</i>Click or drag to select</li>
+                  <li><i>✦</i>Critic checks every breakpoint</li>
+                  <li><i>✦</i>The den edits the real code</li>
+                </ul>
+              </div>
+              <div class="ac-card-art ac-art--studio" aria-hidden="true">
+                <div class="ac-mini-ui">
+                  <span class="ac-mini-tag">Studio</span>
+                  <p>Design on your <b>real app</b></p>
+                  <div class="ac-mini-input"><span>Ask for a change…</span><i>↑</i></div>
+                </div>
+                <img class="ac-fox" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+              </div>
+            </article>
+
+            <article class="ac-card" role="listitem" data-reveal="2">
+              <div class="ac-card-top">
+                <h2>Review</h2>
+                <p>Critic pins notes to the exact pixel and sends the den one structured task.</p>
+              </div>
+              <div class="ac-card-art ac-art--review" aria-hidden="true">
+                <span class="ac-arc ac-arc--c"></span>
+                <span class="ac-pin">1</span>
+                <span class="ac-pin ac-pin--b">2</span>
+              </div>
+            </article>
+
+            <article class="ac-card" role="listitem" data-reveal="3">
+              <div class="ac-card-top">
+                <h2>Agents</h2>
+                <p>Claude Code, Codex, Gemini CLI and OpenCode share one thread.</p>
+              </div>
+              <div class="ac-card-art ac-art--agents" aria-hidden="true">
+                <span class="ac-agent-tile ac-agent-tile--c">✳</span>
+                <span class="ac-agent-tile ac-agent-tile--x">&gt;_</span>
+                <span class="ac-agent-tile ac-agent-tile--g">✦</span>
+                <span class="ac-agent-tile ac-agent-tile--o">{ }</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div id="features">
+        <section class="ac-feature ac-feature--one" id="review" aria-labelledby="ac-f1-title">
+          <div class="ac-wrap ac-feature-grid">
+            <div class="ac-feature-copy" data-reveal>
+              <p class="ac-tag"><i class="ac-tag-dot ac-tag-dot--blue" aria-hidden="true"></i>Review <span>New</span></p>
+              <h2 id="ac-f1-title">Critic checks every pixel.</h2>
+              <p class="ac-feature-sub">Critic scans your running app at every breakpoint, catches clipped modals, weak contrast and missing focus rings, then pins a note to the exact element.</p>
+              <div class="ac-acc" data-ac-acc>
+                <div class="ac-acc-item is-open">
+                  <button type="button" class="ac-acc-btn" aria-expanded="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4V5z"/></svg>
+                    Pinned notes
+                  </button>
+                  <div class="ac-acc-panel"><div><p>“Focus ring missing on button.cta.” Pinned to the exact element at 390 and sent to the den as one task.</p><a href="#workflow" aria-label="See pinned notes">↗</a></div></div>
+                </div>
+                <div class="ac-acc-item">
+                  <button type="button" class="ac-acc-btn" aria-expanded="false">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>
+                    Clipped modals
+                  </button>
+                  <div class="ac-acc-panel"><div><p>Critic checks 1440, 820 and 390 for containers that clip, overlap or hide their actions.</p><a href="#workflow" aria-label="See modal checks">↗</a></div></div>
+                </div>
+                <div class="ac-acc-item">
+                  <button type="button" class="ac-acc-btn" aria-expanded="false">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+                    Weak contrast
+                  </button>
+                  <div class="ac-acc-panel"><div><p>Tokens are checked against AA contrast, including Hazel dark tiles, and flagged with the exact token pair.</p><a href="#workflow" aria-label="See contrast checks">↗</a></div></div>
+                </div>
+                <div class="ac-acc-item">
+                  <button type="button" class="ac-acc-btn" aria-expanded="false">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+                    Missing focus rings
+                  </button>
+                  <div class="ac-acc-panel"><div><p>Every interactive element is tabbed. Missing focus-visible rings are pinned with the selector and a suggested fix.</p><a href="#workflow" aria-label="See focus checks">↗</a></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-viz" data-reveal="1" data-ac-tilt>
+              <div class="ac-grad ac-grad--blue">
+                <div class="ac-grad-lines" aria-hidden="true"></div>
+                <div class="ac-viz-card">
+                  <div class="ac-viz-card-head">
+                    <span class="ac-avatar"><img src="../../assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+                    <div><small>Critic · 390</small><b>Focus ring missing on button.cta</b></div>
+                  </div>
+                  <div class="ac-viz-rows"><span><i>1</i>Pinned to the exact element</span><span><i>2</i>Sent to the den as one task</span></div>
+                </div>
+                <div class="ac-toggle-card">
+                  <span><b>Auto-fix</b><small>Critic checks 5 of 5 passing</small></span>
+                  <i class="ac-switch" aria-hidden="true"></i>
+                </div>
+                <img class="ac-viz-fox" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ac-feature ac-feature--two" id="workflow-detail" aria-labelledby="ac-f2-title">
+          <span class="ac-anchor" id="den" aria-hidden="true"></span>
+          <span class="ac-anchor" id="phone" aria-hidden="true"></span>
+          <span class="ac-anchor" id="screens" aria-hidden="true"></span>
+          <div class="ac-wrap ac-feature-grid ac-feature-grid--flip">
+            <div class="ac-viz" data-reveal data-ac-tilt>
+              <div class="ac-grad ac-grad--sunset">
+                <div class="ac-grad-lines" aria-hidden="true"></div>
+                <div class="ac-viz-card ac-viz-card--queue">
+                  <div class="ac-queue-head"><span><i></i>Den status</span><em>Local Mac</em></div>
+                  <div class="ac-queue-row is-run"><i></i><div><b>Polish the checkout CTA</b><span>Critic reviewing · 2m</span></div><em>working</em></div>
+                  <div class="ac-queue-row is-done"><i>✓</i><div><b>Pricing page layout</b><span>PR ready · +86 −0</span></div><em>done</em></div>
+                  <div class="ac-queue-row is-wait"><i></i><div><b>Review notes on mobile</b><span>Waiting on you</span></div><em>approve</em></div>
+                </div>
+                <div class="ac-toggle-card ac-toggle-card--left">
+                  <span><b>Phone companion</b><small>Encrypted, device to device</small></span>
+                  <i class="ac-switch ac-switch--on" aria-hidden="true"></i>
+                </div>
+                <img class="ac-viz-fox ac-viz-fox--b" src="../../assets/mascots/B1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+              </div>
+            </div>
+
+            <div class="ac-feature-copy" data-reveal="1">
+              <p class="ac-tag"><i class="ac-tag-dot ac-tag-dot--pink" aria-hidden="true"></i>Agents <span>Local</span></p>
+              <h2 id="ac-f2-title">One thread for your whole den.</h2>
+              <p class="ac-feature-sub">Claude Code, Codex, Gemini CLI and OpenCode share one workspace, one thread and one set of notes. Queue a task and walk away.</p>
+              <div class="ac-acc" data-ac-acc>
+                <div class="ac-acc-item is-open">
+                  <button type="button" class="ac-acc-btn" aria-expanded="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>
+                    Bring your own agents
+                  </button>
+                  <div class="ac-acc-panel"><div><p>Plug in the agent CLIs you already use. The den runs locally on your Mac and leaves reviewed pull requests behind.</p><a href="#local" aria-label="See supported agents">↗</a></div></div>
+                </div>
+                <div class="ac-acc-item">
+                  <button type="button" class="ac-acc-btn" aria-expanded="false">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+                    Studio edits the real code
+                  </button>
+                  <div class="ac-acc-panel"><div><p>Click an element, describe the change and compare before and after. Keep it, undo it, or follow up.</p><a href="#workflow" aria-label="See Studio">↗</a></div></div>
+                </div>
+                <div class="ac-acc-item">
+                  <button type="button" class="ac-acc-btn" aria-expanded="false">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+                    Approve from your phone
+                  </button>
+                  <div class="ac-acc-panel"><div><p>The phone companion stays in step with your Mac over an encrypted local link. Read Critic's notes and approve a fix.</p><a href="#local" aria-label="See phone companion">↗</a></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="ac-results" aria-labelledby="ac-results-title">
+        <span class="ac-anchor" id="local" aria-hidden="true"></span>
+        <div class="ac-results-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="ac-wrap">
+          <div class="ac-results-head" data-reveal>
+            <h2 id="ac-results-title">Real edits. Real results.</h2>
+            <p>From a clicked element to a reviewed pull request, on your Mac.</p>
+          </div>
+        </div>
+        <div class="ac-results-track" data-reveal="1">
+          <article class="ac-result ac-result--left">
+            <div class="ac-result-window">
+              <div class="ac-result-bar"><i></i><i></i><i></i></div>
+              <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio editing a checkout CTA" loading="lazy" draggable="false" />
+            </div>
+          </article>
+          <article class="ac-result ac-result--mid">
+            <div class="ac-result-window">
+              <div class="ac-result-bar"><i></i><i></i><i></i></div>
+              <img src="../../assets/screens/hero-daylight.webp" width="1440" height="900" alt="Ceruden Studio with the phone companion in step" loading="lazy" draggable="false" />
+            </div>
+            <span class="ac-result-pill"><i aria-hidden="true">✦</i>Review <em>·</em> Scheduled</span>
+          </article>
+          <article class="ac-result ac-result--right">
+            <div class="ac-result-window">
+              <div class="ac-result-bar"><i></i><i></i><i></i></div>
+              <img src="../../assets/screens/blank-canvas.webp" width="1280" height="778" alt="Ceruden Blank Canvas with four live directions" loading="lazy" draggable="false" />
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="ac-tools" id="local-tools" aria-labelledby="ac-tools-title">
+        <div class="ac-wrap">
+          <div class="ac-tools-head" data-reveal>
+            <h2 id="ac-tools-title">Connect Ceruden with<br />your favorite tools</h2>
+            <p>Bring the agent CLIs you already use. Ceruden runs locally on macOS.</p>
+            <a href="../../plugins.html">View all plugins <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="ac-tools-grid">
+            <a class="ac-tool" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener" data-reveal><i class="ac-tool-ic ac-tool-ic--c">✳</i><span>Claude Code</span></a>
+            <a class="ac-tool" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener" data-reveal="1"><i class="ac-tool-ic ac-tool-ic--x">&gt;_</i><span>Codex</span></a>
+            <a class="ac-tool" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener" data-reveal="2"><i class="ac-tool-ic ac-tool-ic--g">✦</i><span>Gemini CLI</span></a>
+            <a class="ac-tool" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener" data-reveal="3"><i class="ac-tool-ic ac-tool-ic--o">{ }</i><span>OpenCode</span></a>
+            <a class="ac-tool" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener" data-reveal><i class="ac-tool-ic ac-tool-ic--gh"></i><span>GitHub</span></a>
+            <a class="ac-tool" href="../../plugins.html" data-reveal="1"><i class="ac-tool-ic ac-tool-ic--pl"></i><span>Plugins</span></a>
+            <a class="ac-tool" href="../ani/brand/index.html" data-reveal="2"><i class="ac-tool-ic ac-tool-ic--br"></i><span>Brand kit</span></a>
+            <a class="ac-tool" href="../ani/blog/index.html" data-reveal="3"><i class="ac-tool-ic ac-tool-ic--bl"></i><span>Den Notes</span></a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="ac-footer" id="journal">
+        <span class="ac-anchor" id="get" aria-hidden="true"></span>
+        <div class="ac-footer-main">
+          <div class="ac-footer-cta" data-reveal>
+            <p class="ac-footer-kicker">Ceruden for macOS</p>
+            <h2>Make space for<br />what matters.</h2>
+            <p>Point at your real app, describe the change and let the den ship it. Free and open source under MIT.</p>
+            <div class="ac-footer-buttons">
+              <a class="ac-pill ac-pill--white ac-pill--lg" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
+              <a class="ac-pill ac-pill--glass ac-pill--lg" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the docs</a>
+            </div>
+          </div>
+          <nav class="ac-foot-cols" aria-label="Footer">
+            <div class="ac-foot-col">
+              <h3>Product</h3>
+              <a href="#features">Studio</a>
+              <a href="#features">Canvas</a>
+              <a href="#review">Review</a>
+              <a href="#workflow">Agents</a>
+              <a href="#local">Local-first</a>
+            </div>
+            <div class="ac-foot-col">
+              <h3>Resources</h3>
+              <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+              <a href="../ani/blog/index.html">Den Notes</a>
+              <a href="../ani/brand/index.html">Brand kit</a>
+              <a href="../../plugins.html">Plugins</a>
+            </div>
+            <div class="ac-foot-col">
+              <h3>Ceruden</h3>
+              <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://github.com/eoinforker/ceruden/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>
+              <a href="../../index.html">Home</a>
+              <a href="../index.html">All directions</a>
+            </div>
+          </nav>
+        </div>
+        <div class="ac-footer-mega" aria-hidden="true">ceruden</div>
+        <div class="ac-footer-bottom">
+          <a class="ac-brand ac-brand--foot" href="#top" aria-label="Ceruden home">
+            <svg class="ac-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="ac-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
+            <span class="ac-word">ceruden</span>
+          </a>
+          <p>© 2026 Ceruden. MIT licensed. No cloud queue. No telemetry. Your code stays yours.</p>
+          <img class="ac-foot-fox" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
