@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ceruden: design on your real app</title>
-    <meta name="description" content="Ceruden is a free, local-first design workspace for Mac. Point at anything in your running app, say what should change, and a den of agents edits the real code." />
+    <title>Ceruden: run all your coding agents side by side</title>
+    <meta name="description" content="Run Claude Code, Codex, Cursor and 30 more coding agents in parallel, each in its own copy of your repo. Review and ship from one free, open source app." />
     <meta name="theme-color" content="#0a547c" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ceruden" />
-    <meta property="og:title" content="Ceruden: design on your real app" />
-    <meta property="og:description" content="Point at anything in your running app, say what should change, and a den of agents edits the real code." />
-    <meta property="og:image" content="https://ceruden.eoinfr7.workers.dev/assets/og-den.jpg" />
+    <meta property="og:title" content="Ceruden: run all your coding agents side by side" />
+    <meta property="og:description" content="Run Claude Code, Codex, Cursor and 30 more coding agents in parallel, each in its own copy of your repo. Review and ship from one free, open source app." />
+    <meta property="og:image" content="https://ceruden.eoinfr7.workers.dev/assets/og-agents.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -20,6 +20,9 @@
     <link rel="preload" href="./assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/fonts/AniDisplay.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./den.css" />
+    <link rel="stylesheet" href="./demo.css" />
+    <script src="./base.js" defer></script>
+    <script src="./demo.js" defer></script>
     <script src="./den.js" defer></script>
   </head>
   <body id="top">
@@ -27,81 +30,53 @@
     <header class="nav" data-nav>
       <div class="nav-in">
         <a class="brand" href="#top" aria-label="Ceruden home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg><span>ceruden</span></a>
-        <nav class="nav-links" aria-label="Primary"><a href="#den">The den</a><a href="#run">How it works</a><a href="#work">What it does</a><a href="./blog/">Blog</a><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a></nav>
+        <nav class="nav-links" aria-label="Primary"><a href="#run">Agents</a><a href="#den">Bots</a><a href="#work">Features</a><a href="./blog/">Blog</a><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a></nav>
         <div class="nav-end">
           <a class="nav-gh" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
           <a class="btn btn-cream btn-sm" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download</a>
           <button type="button" class="menu" aria-expanded="false" aria-controls="sheet" aria-label="Open menu" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
         </div>
       </div>
-      <nav class="sheet" id="sheet" aria-label="Mobile" hidden><a href="#den">The den</a><a href="#run">How it works</a><a href="#work">What it does</a><a href="./blog/">Blog</a><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></nav>
+      <nav class="sheet" id="sheet" aria-label="Mobile" hidden><a href="#run">Agents</a><a href="#den">Bots</a><a href="#work">Features</a><a href="./blog/">Blog</a><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></nav>
     </header>
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="relief" data-relief aria-hidden="true"></div>
+        <div class="relief" data-relief data-protect aria-hidden="true"></div>
         <div class="wrap hero-copy">
-          <h1 id="hero-title"><span class="line"><span>Design on your real app.</span></span><span class="line"><span>Your den builds it.</span></span></h1>
-          <p>Point at anything in your running app and say what should change. A den of agents edits the real code.</p>
+          <h1 id="hero-title"><span class="line"><span>All your coding agents,</span></span><span class="line"><span>working at once.</span></span></h1>
+          <p>Run Claude Code, Codex, Cursor and 30 more side by side, each in its own copy of your repo. Compare the results, review the diff and ship it.</p>
           <div class="btns">
-            <a class="btn btn-cream" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
-            <a class="btn btn-glass" href="#run">See how it works</a>
+            <a class="btn btn-cream" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download free</a>
+            <a class="btn btn-glass" href="#demo">Try the live demo</a>
           </div>
         </div>
 
-        <div class="wrap stage">
-          <img class="peeker" src="./assets/mascots/F1.webp" width="512" height="512" alt="" draggable="false" />
-          <div class="app s1 s2 s3 s4 s5 s6 s7 s8" data-app role="img" aria-label="Ceruden Studio: a checkout button is selected, the request Make this a full pill with a lock icon is sent, an agent edits the code, Critic checks three screen sizes and the change is merged.">
-            <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>acme-web</span><em>localhost:3000/checkout</em></div>
-            <div class="app-body" aria-hidden="true">
-              <div class="thread">
-                <p class="thread-top">Checkout</p>
-                <div class="msg msg-old"><img src="./assets/mascots/R3.webp" width="512" height="512" alt="" /><div><b>Frog</b><span>Fixed the clipped city field at 390</span></div><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg></div>
-                <div class="msg msg-you">Make this a full pill with a lock icon.</div>
-                <div class="msg msg-work"><img src="./assets/mascots/B1.webp" width="512" height="512" alt="" /><div><b>Builder</b><span class="doing">Editing CheckoutCard.tsx</span><span class="did">Edited CheckoutCard.tsx</span></div><code>+6 −2</code></div>
-                <div class="msg msg-critic"><img src="./assets/mascots/A1.webp" width="512" height="512" alt="" /><div><b>Critic</b><ul><li><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>1440</li><li><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>820</li><li><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>390</li></ul></div></div>
-                <div class="msg msg-pr"><div><b>Ready for you</b><span>checkout-button → main</span></div><span class="merge" data-t="merge"><span>Merge</span><span>Merged</span></span></div>
-              </div>
-              <div class="canvas">
-                <div class="shop">
-                  <p class="shop-k">Acme checkout</p>
-                  <p class="shop-h">Shipping address</p>
-                  <div class="shop-f"><span><small>City</small>Berlin</span><span><small>Postal code</small>10115</span></div>
-                  <p class="shop-t"><span>Total</span><b>€84.00</b></p>
-                  <div class="pick" data-t="cta"><span class="pick-tag">button</span><span class="pay"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.3 7V5a2.7 2.7 0 0 1 5.4 0v2"/></svg><span>Continue to payment</span></span></div>
-                </div>
-                <div class="ask"><span data-type>Make this a full pill with a lock icon.</span><b data-t="send"><svg viewBox="0 0 16 16"><path d="M8 13V3.5M4 7.3l4-4 4 4"/></svg></b></div>
-              </div>
-              <div class="inspect">
-                <p>button.cta</p>
-                <dl><div><dt>Width</dt><dd>296</dd></div><div><dt>Height</dt><dd>46</dd></div><div class="chg"><dt>Radius</dt><dd data-radius>999</dd></div><div class="chg"><dt>Icon</dt><dd><span>None</span><span>Lock</span></dd></div><div><dt>Fill</dt><dd><i></i>primary</dd></div><div><dt>Contrast</dt><dd>8.2 AAA</dd></div></dl>
-              </div>
-              <svg class="cursor" data-cursor viewBox="0 0 24 24"><path d="M5 2.5v16.2l4.2-4.1 2.7 6.3 2.9-1.2-2.7-6.2h5.9z"/></svg>
-            </div>
+        <div class="wrap stage" id="demo">
+          <div class="tour" role="tablist" aria-label="What to see in the demo" data-tour>
+            <button type="button" role="tab" id="tour-0" aria-controls="demo-app" aria-selected="true">Run agents together<i></i></button>
+            <button type="button" role="tab" id="tour-1" aria-controls="demo-app" aria-selected="false" tabindex="-1">Chat or terminal<i></i></button>
+            <button type="button" role="tab" id="tour-2" aria-controls="demo-app" aria-selected="false" tabindex="-1">Review the diff<i></i></button>
+            <button type="button" role="tab" id="tour-3" aria-controls="demo-app" aria-selected="false" tabindex="-1">Point at your app<i></i></button>
+            <button type="button" role="tab" id="tour-4" aria-controls="demo-app" aria-selected="false" tabindex="-1">Put bots to work<i></i></button>
           </div>
-          <button type="button" class="pause" data-pause hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5.5 4v8M10.5 4v8"/><path class="i-play" d="M5.5 3.5v9l7-4.5z"/></svg><span>Pause</span></button>
+          <div class="app" id="demo-app" data-app role="tabpanel" aria-label="A working demo of the Ceruden app"><img src="./assets/screens/app-agents.webp" width="1440" height="900" alt="The Ceruden app: bots and workspaces on the left, a chat with Claude Code in the middle, the project files on the right." /></div>
+          <p class="stage-note"><span>Go on, click around. It is the real layout, with made-up work inside.</span><button type="button" class="pause" data-pause hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5.5 4v8M10.5 4v8"/><path class="i-play" d="M5.5 3.5v9l7-4.5z"/></svg><span>Pause</span></button></p>
         </div>
       </section>
 
-      <section class="den" id="den" aria-labelledby="den-title">
-        <div class="wrap">
-          <div class="head" data-in>
-            <h2 id="den-title">Twenty teammates. One den.</h2>
-            <p>Each one has a face, a name and a single job, so you always know who touched what.</p>
-          </div>
-          <div class="shelves" role="group" aria-label="Meet the den" data-den data-in>
-          <div class="shelf"><button type="button" class="peep" aria-pressed="false" aria-label="Meet Builder" data-name="Builder" data-role="Runs the big refactors and keeps the tests green."><img src="./assets/mascots/B1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Shiba" data-name="Shiba" data-role="Keeps review notes pinned to the right place."><img src="./assets/mascots/O1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Motion" data-name="Motion" data-role="Makes sure animations feel smooth and respect reduced motion."><img src="./assets/mascots/D1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Panda" data-name="Panda" data-role="Brings your old AI chats in, without duplicates."><img src="./assets/mascots/Q1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep is-on" aria-pressed="true" aria-label="Meet Critic" data-name="Critic" data-role="Reviews every change and catches colors that drift."><img src="./assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Frog" data-name="Frog" data-role="Spots anything clipped, overlapping or off the edge."><img src="./assets/mascots/R3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Arctic" data-name="Arctic" data-role="Checks text is easy to read and buttons are easy to hit."><img src="./assets/mascots/K2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Kitsune" data-name="Kitsune" data-role="Races several models on one task and picks the best."><img src="./assets/mascots/P3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Coffee" data-name="Coffee" data-role="Works the night shift and briefs you in the morning."><img src="./assets/mascots/G1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Penguin" data-name="Penguin" data-role="Keeps your phone connected to your laptop."><img src="./assets/mascots/S2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button></div>
-          <div class="shelf"><button type="button" class="peep" aria-pressed="false" aria-label="Meet Otter" data-name="Otter" data-role="Keeps dependencies fresh and pull requests tidy."><img src="./assets/mascots/J1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Wave" data-name="Wave" data-role="Says hello, shows you around and handles quick questions."><img src="./assets/mascots/E1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Bunny" data-name="Bunny" data-role="Tries your layout on phones and tablets."><img src="./assets/mascots/L2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Beret" data-name="Beret" data-role="Sketches new directions on the canvas."><img src="./assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Capybara" data-name="Capybara" data-role="Calms flaky tests and keeps spending in check."><img src="./assets/mascots/N1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Explorer" data-name="Explorer" data-role="Finds the right tools and connectors for the job."><img src="./assets/mascots/H1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Cat" data-name="Cat" data-role="Watches for leaked secrets and odd licenses."><img src="./assets/mascots/M1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Red Panda" data-name="Red Panda" data-role="Turns repeated feedback into house rules."><img src="./assets/mascots/T1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Owl" data-name="Owl" data-role="Runs scheduled checks and only wakes you when it matters."><img src="./assets/mascots/I1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Beanie" data-name="Beanie" data-role="Looks after models running on your own machine."><img src="./assets/mascots/H2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button></div>
-          </div>
-          <p class="who" aria-live="polite" data-who><b>Critic</b><span>Reviews every change and catches colors that drift.</span></p>
+      <section class="names" aria-labelledby="names-title">
+        <div class="wrap" data-in>
+          <h2 id="names-title">Bring the agents you already pay for.</h2>
+          <ul><li>Claude Code</li><li>Codex</li><li>Cursor CLI</li><li>Gemini CLI</li><li>OpenCode</li><li>GitHub Copilot CLI</li><li>Grok</li><li>Antigravity</li><li>Amp</li><li>Goose</li><li>Kimi</li><li>Qwen Code</li><li>Devin</li><li>Droid</li><li>Cline</li><li>Aider</li><li>Mistral Vibe</li><li>Kiro</li><li class="any">and anything else that runs in a terminal</li></ul>
         </div>
       </section>
 
       <section class="run" id="run" aria-labelledby="run-title">
         <div class="wrap">
           <div class="head" data-in>
-            <h2 id="run-title">You ask once. They split up, and come back with one pull request.</h2>
-            <p>Every agent works in its own copy of your repo, so nobody trips over anybody. Critic checks the lot before it reaches you.</p>
+            <h2 id="run-title">Race them on one task, or split a big one between them.</h2>
+            <p>Every agent gets its own git worktree, so nobody overwrites anybody. The pieces come back to you as one pull request.</p>
           </div>
           <div class="tracks is-done" data-tracks data-in>
             <svg aria-hidden="true"></svg>
@@ -112,42 +87,75 @@
         </div>
       </section>
 
+      <section class="den" id="den" aria-labelledby="den-title">
+        <div class="wrap">
+          <div class="head" data-in>
+            <h2 id="den-title">Hand the repeat work to a bot.</h2>
+            <p>A bot has a name, a memory and a job. Message it like a teammate, or put it on a schedule. It works on your computer and asks when it needs a decision.</p>
+          </div>
+          <div class="shelves" role="group" aria-label="Meet the den" data-den data-in>
+          <div class="shelf"><button type="button" class="peep" aria-pressed="false" aria-label="Meet Builder" data-name="Builder" data-role="Runs the big refactors and keeps the tests green."><img src="./assets/mascots/B1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Shiba" data-name="Shiba" data-role="Keeps review notes pinned to the right place."><img src="./assets/mascots/O1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Motion" data-name="Motion" data-role="Makes sure animations feel smooth and respect reduced motion."><img src="./assets/mascots/D1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Panda" data-name="Panda" data-role="Brings your old AI chats in, without duplicates."><img src="./assets/mascots/Q1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep is-on" aria-pressed="true" aria-label="Meet Critic" data-name="Critic" data-role="Reviews every change and catches colors that drift."><img src="./assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Frog" data-name="Frog" data-role="Spots anything clipped, overlapping or off the edge."><img src="./assets/mascots/R3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Arctic" data-name="Arctic" data-role="Checks text is easy to read and buttons are easy to hit."><img src="./assets/mascots/K2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Kitsune" data-name="Kitsune" data-role="Races several models on one task and picks the best."><img src="./assets/mascots/P3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Coffee" data-name="Coffee" data-role="Works the night shift and briefs you in the morning."><img src="./assets/mascots/G1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Penguin" data-name="Penguin" data-role="Keeps your phone connected to your laptop."><img src="./assets/mascots/S2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button></div>
+          <div class="shelf"><button type="button" class="peep" aria-pressed="false" aria-label="Meet Otter" data-name="Otter" data-role="Keeps dependencies fresh and pull requests tidy."><img src="./assets/mascots/J1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Wave" data-name="Wave" data-role="Says hello, shows you around and handles quick questions."><img src="./assets/mascots/E1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Bunny" data-name="Bunny" data-role="Tries your layout on phones and tablets."><img src="./assets/mascots/L2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Beret" data-name="Beret" data-role="Sketches new directions on the canvas."><img src="./assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Capybara" data-name="Capybara" data-role="Calms flaky tests and keeps spending in check."><img src="./assets/mascots/N1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Explorer" data-name="Explorer" data-role="Finds the right tools and connectors for the job."><img src="./assets/mascots/H1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Cat" data-name="Cat" data-role="Watches for leaked secrets and odd licenses."><img src="./assets/mascots/M1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Red Panda" data-name="Red Panda" data-role="Turns repeated feedback into house rules."><img src="./assets/mascots/T1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Owl" data-name="Owl" data-role="Runs scheduled checks and only wakes you when it matters."><img src="./assets/mascots/I1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button><button type="button" class="peep" aria-pressed="false" aria-label="Meet Beanie" data-name="Beanie" data-role="Looks after models running on your own machine."><img src="./assets/mascots/H2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></button></div>
+          </div>
+          <p class="who" aria-live="polite" data-who><b>Critic</b><span>Reviews every change and catches colors that drift.</span></p>
+          <ul class="calls" data-in>
+            <li><small>Slack</small><b>“@Scout checkout breaks on Safari”</b></li>
+            <li><small>GitHub</small><b>CI failed on main</b></li>
+            <li><small>Linear</small><b>ENG-482 labelled bot:scout</b></li>
+            <li><small>Schedule</small><b>Weekdays at 9:00</b></li>
+          </ul>
+        </div>
+      </section>
+
       <section class="work" id="work" aria-labelledby="work-title">
         <span id="features"></span><span id="screens"></span>
         <div class="wrap">
           <div class="head" data-in>
-            <h2 id="work-title">From first idea to final pixel.</h2>
-            <p>Four tools share one window, and they all work on the app you already have.</p>
+            <h2 id="work-title">Everything between the ask and the merge.</h2>
+            <p>Terminals, browser, editor, diff and pull request share one window, so you stop hopping between six.</p>
           </div>
           <div class="cards">
             <article class="card" data-in>
-              <div class="art art-sky" aria-hidden="true">
-                <div class="boards"><div class="bd bd1"><i></i><i></i><i></i></div><div class="bd bd2"><i></i><i></i><i></i></div><div class="bd bd3"><i></i><i></i><i></i><em>Use this one</em></div><div class="bd bd4"><i></i><i></i><i></i></div></div>
+              <div class="art art-ember" aria-hidden="true">
+                <div class="diff"><p>auth/session.ts</p><code class="rem">− await fetch(url)</code><code class="add">+ await fetch(url, { signal })</code><div class="remark"><img src="./assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><span>Clear the timer when this resolves.</span></div><code class="add add2">+ clearTimeout(timer)</code></div>
               </div>
-              <h3>Sketch it four ways</h3>
-              <p>Canvas lays out four directions side by side. Pick one and it becomes a real project.</p>
+              <h3>Review it like a colleague’s work</h3>
+              <p>Comment on any line of the diff and send your notes back to the agent. Commit, push and open the pull request without leaving.</p>
             </article>
             <article class="card" data-in>
-              <div class="art art-ember" aria-hidden="true">
-                <div class="race"><p>Same task, three agents</p><div class="lane l1"><b>Claude Code</b><span><i></i></span></div><div class="lane l2"><b>Codex</b><span><i></i></span><em>Picked</em></div><div class="lane l3"><b>Gemini CLI</b><span><i></i></span></div></div>
+              <div class="art art-sky" aria-hidden="true">
+                <div class="point"><div class="pt-card"><p>Total <b>€84.00</b></p><div class="pt-btn">Continue to payment</div></div><div class="pt-ask">Make this a full pill</div></div>
               </div>
-              <h3>Bring the agents you use</h3>
-              <p>Claude Code, Codex, Gemini CLI and OpenCode run side by side. Race them on a task and keep the best answer.</p>
+              <h3>Point at your real app</h3>
+              <p>Click any element in the built-in browser and say what should change. The agent gets the exact element, not a screenshot and a guess.</p>
             </article>
             <article class="card" data-in>
               <div class="art art-pine" aria-hidden="true">
-                <div class="frame"><div class="frame-w"></div><div class="fx"><i></i><i></i><i></i></div><div class="fbtn"></div><div class="scan"></div></div>
-                <img src="./assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+                <div class="hosts"><div><b>This Mac</b><span>4 agents</span></div><div><b>gpu-box</b><span>SSH, 2 agents</span></div><div><b>office-mini</b><span>Always on, 3 bots</span></div><div><b>review-812</b><span>Your cloud, 1 agent</span></div></div>
               </div>
-              <h3>Critic checks every size</h3>
-              <p>Clipped modals, weak contrast and missing focus rings get caught at desktop, tablet and phone width.</p>
+              <h3>Run it on any machine</h3>
+              <p>Your laptop, a box over SSH, an always-on server or a cloud VM you own. They all show up in the same sidebar.</p>
             </article>
             <article class="card" data-in>
               <div class="art art-dusk" aria-hidden="true">
                 <div class="phone"><div class="isle"></div><p>Waiting for you</p><div class="note"><b>Checkout button</b><span>All checks passed</span><div class="ok"><span>Approve</span><span>Approved</span></div></div></div>
               </div>
-              <h3>Approve from the sofa</h3>
-              <p>Your phone stays in step with your Mac over an encrypted link. Read the notes, tap once, done.</p>
+              <h3>Answer from your phone</h3>
+              <p>See every agent, reply when one is stuck and approve the change. The link to your computer is encrypted end to end.</p>
+            </article>
+            <article class="card" data-in>
+              <div class="art art-rose" aria-hidden="true">
+                <div class="boards"><div class="bd bd1"><i></i><i></i><i></i></div><div class="bd bd2"><i></i><i></i><i></i></div><div class="bd bd3"><i></i><i></i><i></i><em>Use this one</em></div><div class="bd bd4"><i></i><i></i><i></i></div></div>
+              </div>
+              <h3>Sketch before there is a repo</h3>
+              <p>Lay out four directions side by side on the canvas. Pick one and it becomes a real project.</p>
+            </article>
+            <article class="card" data-in>
+              <div class="art art-night" aria-hidden="true">
+                <div class="term"><code><i>$</i> ceru worktree create --name fix-bug</code><code class="out">Created fix-bug from main</code><code><i>$</i> ceru automations create \</code><code>&nbsp;&nbsp;--name "Weekday triage" \</code><code>&nbsp;&nbsp;--trigger weekdays --time 09:00</code><code class="out">Next run Monday at 9:00</code></div>
+              </div>
+              <h3>Script all of it</h3>
+              <p>The <code>ceru</code> command creates workspaces, starts agents and schedules jobs. Your agents can use it too.</p>
             </article>
           </div>
         </div>
@@ -155,11 +163,11 @@
 
       <section class="local" id="local" aria-labelledby="local-title">
         <div class="wrap local-in" data-in>
-          <h2 id="local-title">Your code stays on your Mac.</h2>
+          <h2 id="local-title">It runs on your machines, not ours.</h2>
           <dl>
-            <div><dt>Your agents, your keys</dt><dd>Ceruden runs the tools you already pay for. There is no extra subscription.</dd></div>
-            <div><dt>No account needed</dt><dd>Download it, open a repo and start.</dd></div>
-            <div><dt>Open source</dt><dd>MIT licensed. Read it, fork it, change it to suit you.</dd></div>
+            <div><dt>Your agents, your plans</dt><dd>Ceruden runs the tools you already pay for. There is no extra subscription.</dd></div>
+            <div><dt>No account to start</dt><dd>Open a repo and go. You only sign in to connect bots to Slack, GitHub or Linear.</dd></div>
+            <div><dt>Open source</dt><dd>MIT licensed, for Mac, Windows and Linux. Read it, fork it, change it.</dd></div>
           </dl>
         </div>
       </section>
@@ -168,9 +176,9 @@
         <div class="wrap">
           <div class="end-in" data-in>
             <div class="relief" data-relief aria-hidden="true"></div>
-            <h2 id="end-title">Your den is waiting.</h2>
+            <h2 id="end-title">Put the whole den to work.</h2>
             <div class="btns">
-              <a class="btn btn-cream" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
+              <a class="btn btn-cream" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download free</a>
               <a class="btn btn-glass" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">View on GitHub</a>
             </div>
             <div class="crowd" aria-hidden="true"><img src="./assets/mascots/L2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="./assets/mascots/O1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="./assets/mascots/R3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="./assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="./assets/mascots/Q1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="./assets/mascots/S2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /><img src="./assets/mascots/T1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></div>

@@ -1,28 +1,36 @@
-;(function () {
-  'use strict'
+(() => {
+  const { $, $$, walls } = window.ceruden;
 
-  const toast = document.createElement('div')
-  toast.className = 'bk-toast'
-  toast.setAttribute('role', 'status')
-  toast.setAttribute('aria-live', 'polite')
-  document.body.appendChild(toast)
+  // Wall maker
+  const box = $("[data-maker-wall]");
+  const wall = walls.get(box);
+  const word = $("#wall-word");
+  let wait = 0;
+  word.addEventListener("input", () => {
+    clearTimeout(wait);
+    wait = setTimeout(() => wall?.set({ text: word.value.trim().toLowerCase() || "ceruden" }), 90);
+  });
+  $$("[data-tone-pick]").forEach((b) => b.addEventListener("click", () => {
+    $$("[data-tone-pick]").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    wall?.set({ tone: b.dataset.tonePick });
+  }));
+  const save = $("[data-maker-save]");
+  if (!wall) save.hidden = true;
+  save.addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = wall.png();
+    a.download = `${word.value.trim().toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "") || "ceruden"}-wall.png`;
+    a.click();
+  });
 
-  let timer = 0
-  const show = (message) => {
-    toast.textContent = message
-    toast.classList.add('is-on')
-    clearTimeout(timer)
-    timer = setTimeout(() => toast.classList.remove('is-on'), 1800)
-  }
-
-  document.querySelectorAll('.bk-swatch').forEach((swatch) => {
-    swatch.addEventListener('click', () => {
-      const hex = swatch.dataset.hex || ''
-      if (!hex) return
-      show(hex + ' copied')
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(hex).catch(() => {})
-      }
-    })
-  })
-})()
+  // Copy a color
+  const said = $("[data-copied]");
+  $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(b.dataset.copy);
+      said.textContent = `${b.dataset.copy} copied`;
+    } catch {
+      said.textContent = `Copy ${b.dataset.copy} by hand. Your browser blocked it.`;
+    }
+  }));
+})();

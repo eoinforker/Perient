@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>It runs on your machine | Ceruden blog</title>
+    <meta name="description" content="What stays on your computer, what does not, and why we built it that way." />
+    <meta name="theme-color" content="#0f2436" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Ceruden" />
+    <meta property="og:title" content="It runs on your machine | Ceruden blog" />
+    <meta property="og:description" content="What stays on your computer, what does not, and why we built it that way." />
+    <meta property="og:image" content="https://ceruden.eoinfr7.workers.dev/assets/walls/night.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="preload" href="../assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../den.css" />
+    <link rel="stylesheet" href="./blog.css" />
+    <script src="../base.js" defer></script>
+    <script src="./blog.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav" data-nav>
+      <div class="nav-in">
+        <a class="brand" href="../" aria-label="Ceruden home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg><span>ceruden</span></a>
+        <nav class="nav-links" aria-label="Primary"><a href="../#run">Agents</a><a href="../#den">Bots</a><a href="../#work">Features</a><a href="./" aria-current="page">Blog</a><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a></nav>
+        <div class="nav-end">
+          <a class="nav-gh" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-cream btn-sm" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download</a>
+          <button type="button" class="menu" aria-expanded="false" aria-controls="sheet" aria-label="Open menu" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+        </div>
+      </div>
+      <nav class="sheet" id="sheet" aria-label="Mobile" hidden><a href="../#run">Agents</a><a href="../#den">Bots</a><a href="../#work">Features</a><a href="./" aria-current="page">Blog</a><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></nav>
+    </header>
+
+
+    <main id="main">
+      <article>
+        <header class="a-head t-night">
+          <div class="relief" data-relief data-tone="night" aria-hidden="true"></div>
+          <div class="a-in">
+            <p class="a-meta"><a href="./">Blog</a><span>Product</span><span>Nov 13, 2026</span><span>3 min read</span></p>
+            <h1><span class="line"><span>It runs on your machine</span></span></h1>
+            <p class="a-sub">What stays on your computer, what does not, and why we built it that way.</p>
+          </div>
+          <img class="a-pet" src="../assets/mascots/H2.webp" width="512" height="512" alt="" draggable="false" />
+        </header>
+        <div class="paper">
+          <div class="prose">
+            <p class="lead">Ceruden is an app on your computer. It is not a website with your code behind it.</p><h2>What stays with you</h2><p>Your repos, worktrees, terminals and chats live on your machine. Agents run there too, with the logins you already have. You do not need an account to open a repo and start.</p><h2>What does not</h2><p>The agents talk to whichever AI company makes them, just as they do in your terminal. If you connect a bot to Slack, GitHub or Linear, you sign in and those messages pass through our servers to reach you. Release builds can also send anonymous usage numbers, and you can turn that off in Settings.</p><h2>Need more than a laptop?</h2><p>Add a machine over SSH, run a small Ceruden server on a box that never sleeps, or use a cloud VM that you own. They show up in the same sidebar.</p><figure><img src="../assets/screens/app-terminal.webp" width="2880" height="1800" alt="A terminal in Ceruden showing a one line git diff for a tax fix" loading="lazy" /><figcaption>Underneath it all, it is still your terminal.</figcaption></figure><p>The whole thing is open source under the MIT licence, so you can check any of this yourself.</p>
+            <p class="by">Written by the Ceruden team</p>
+          </div>
+        </div>
+      </article>
+      <section class="b-all b-more" aria-labelledby="more-title">
+        <div class="wrap">
+          <h2 id="more-title">Keep reading</h2>
+          <div class="posts">
+            <a class="post t-rose" href="./every-agent-one-window.html" data-cat="Product">
+              <img class="post-wall" src="../assets/walls/rose.webp" width="1600" height="1000" alt="" loading="lazy" />
+              <span class="post-meta"><span>Product</span><span>Dec 21, 2026</span></span>
+              <strong>Every agent, one window</strong>
+              <em>Why we stopped picking one coding agent and started running all of them.</em>
+              <img class="post-pet" src="../assets/mascots/B1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+            </a>
+            <a class="post t-sky" href="./design-on-your-real-app.html" data-cat="Product">
+              <img class="post-wall" src="../assets/walls/sky.webp" width="1600" height="1000" alt="" loading="lazy" />
+              <span class="post-meta"><span>Product</span><span>Dec 18, 2026</span></span>
+              <strong>Point at your real app</strong>
+              <em>Click the thing that looks wrong and say what should change.</em>
+              <img class="post-pet" src="../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+            </a>
+            <a class="post t-ember" href="./critic-never-blinks.html" data-cat="Agents">
+              <img class="post-wall" src="../assets/walls/ember.webp" width="1600" height="1000" alt="" loading="lazy" />
+              <span class="post-meta"><span>Agents</span><span>Dec 11, 2026</span></span>
+              <strong>Reviewing code you did not write</strong>
+              <em>How to review agent work like a colleague’s work, line by line.</em>
+              <img class="post-pet" src="../assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <a class="brand" href="../" aria-label="Ceruden home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg><span>ceruden</span></a>
+        <nav aria-label="Footer"><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a><a href="../plugins.html">Plugins</a><a href="../blog/">Blog</a><a href="../brand/">Brand</a><a href="https://github.com/eoinforker/ceruden/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></nav>
+        <p>© 2026 Ceruden. MIT licensed.</p>
+      </div>
+    </footer>
+  </body>
+</html>

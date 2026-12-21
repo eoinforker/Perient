@@ -19,7 +19,25 @@
 /den.js
   Cache-Control: public, max-age=3600, must-revalidate
 
-/ani/*
+/base.js
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/demo.css
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/demo.js
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/blog/blog.css
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/blog/blog.js
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/brand/brand.css
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/brand/brand.js
   Cache-Control: public, max-age=3600, must-revalidate
 
 /site.css
