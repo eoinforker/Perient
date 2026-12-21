@@ -1631,3 +1631,43 @@ body.sk-page {
     animation: none !important;
   }
 }
+
+/* Shared Ani consistency pass */
+
+.sk-wrap {
+  width: min(1240px, calc(100% - 48px));
+  max-width: 1240px;
+}
+
+.sk-marquee {
+  padding: 20px 0;
+  background: linear-gradient(100deg, #115ef3 0%, #24c0fe 54%, #115ef3 100%);
+}
+
+.sk-marquee span {
+  gap: 0.3em;
+  padding-right: 0.3em;
+  font-size: clamp(38px, 5.2vw, 76px);
+  line-height: 0.9;
+  color: #fff;
+}
+
+.sk-marquee i:nth-of-type(2) { color: #fff; }
+.sk-marquee i:nth-of-type(3) { color: #ff4d8d; }
+.sk-marquee i:nth-of-type(4) { color: #ff6f2a; }
+
+.sk-foot-word {
+  background: linear-gradient(90deg, rgba(36, 192, 254, 0.4), rgba(173, 255, 0, 0.3) 46%, rgba(255, 77, 141, 0.36));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@media (max-width: 760px) {
+  .sk-wrap {
+    width: calc(100% - 32px);
+  }
+
+  .sk-foot-word {
+    font-size: clamp(42px, 12vw, 76px);
+  }
+}
