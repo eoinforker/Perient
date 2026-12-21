@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ceruden: Design on your real app</title>
+    <meta name="description" content="Ceruden is a free, local-first design workspace for Mac. Point at any element in your running app, describe the change, and your den of agents edits the real code." />
+    <meta name="theme-color" content="#08090a" />
+    <link rel="icon" type="image/svg+xml" href="../ani/favicon.svg" />
+    <link rel="preload" href="../../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/AniDisplay.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body class="ln-page" id="top">
+    <a class="ln-skip" href="#main">Skip to content</a>
+
+    <div class="ln-announce">
+      <div class="ln-announce-in">
+        <p><b>Ceruden is open source</b> <span>Design on your real app.</span></p>
+        <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">See the code <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <header class="ln-nav" data-ln-nav>
+      <div class="ln-nav-in">
+        <a class="ln-brand" href="#top" aria-label="Ceruden home">
+          <svg class="ln-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="ln-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
+          <span class="ln-word">ceruden</span>
+        </a>
+        <nav class="ln-links" aria-label="Primary">
+          <a href="#features">Product</a>
+          <a href="#workflow">The den</a>
+          <a href="#review">Review</a>
+          <a href="#local">Local</a>
+          <a href="../ani/blog/index.html">Blog</a>
+          <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+        </nav>
+        <div class="ln-actions">
+          <a class="ln-gh" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener" aria-label="Ceruden on GitHub">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+          <a class="ln-pill ln-pill--white" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download</a>
+          <button type="button" class="ln-menu" aria-expanded="false" aria-controls="ln-sheet" aria-label="Open menu" data-ln-menu>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="ln-sheet" id="ln-sheet" hidden>
+        <a href="#features">Product</a>
+        <a href="#workflow">The den</a>
+        <a href="#review">Review</a>
+        <a href="#local">Local</a>
+        <a href="../ani/blog/index.html">Blog</a>
+        <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="ln-hero" id="intro" aria-labelledby="ln-title">
+        <div class="ln-wrap">
+          <h1 id="ln-title" data-reveal>Design on your real app.<br />Tell your den what to change.</h1>
+          <p class="ln-hero-sub" data-reveal="1">Ceruden is a free, local-first design workspace for Mac. Point at any element in your running app, describe the change, and your den of agents makes the edit where it lives.</p>
+          <div class="ln-cta" data-reveal="2">
+            <a class="ln-pill ln-pill--white ln-pill--lg" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
+            <a class="ln-pill ln-pill--dark ln-pill--lg" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the docs</a>
+          </div>
+        </div>
+
+        <div class="ln-hero-stage" data-reveal="2">
+          <div class="ln-hero-glow" aria-hidden="true"></div>
+          <div class="ln-hero-frame">
+            <div class="ln-winbar">
+              <span class="ln-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ln-win-title">Ceruden Studio · localhost:3000/checkout</span>
+              <span class="ln-win-meta">1440 × 900</span>
+            </div>
+            <div class="ln-hero-shot">
+              <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio with Critic reviewing a checkout CTA beside the live app" fetchpriority="high" draggable="false" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ln-logos" aria-label="Supported agent CLIs">
+        <div class="ln-wrap">
+          <p class="ln-logos-label" data-reveal>Works with the CLI agents you already use</p>
+          <div class="ln-logos-row" data-reveal="1">
+            <span>Claude Code</span>
+            <span>Codex</span>
+            <span>Gemini CLI</span>
+            <span>OpenCode</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="ln-foundation" id="features" aria-labelledby="ln-foundation-title">
+        <span class="ln-anchor" id="review" aria-hidden="true"></span>
+        <div class="ln-wrap">
+          <div class="ln-sec-head" data-reveal>
+            <h2 id="ln-foundation-title">Everything in one thread.</h2>
+            <p>From first click to reviewed pull request.</p>
+          </div>
+
+          <div class="ln-grid ln-grid--three">
+            <a class="ln-card" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener" data-reveal>
+              <div class="ln-card-art"><img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio point-and-edit workspace" loading="lazy" draggable="false" /></div>
+              <div class="ln-card-body">
+                <p><b>Studio.</b> Point at any element. The den edits the real code.</p>
+                <span class="ln-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+            <a class="ln-card" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener" data-reveal="1">
+              <div class="ln-card-art ln-card-art--canvas"><img src="../../assets/screens/blank-canvas.webp" width="1280" height="778" alt="Ceruden Blank Canvas with four generated directions" loading="lazy" draggable="false" /></div>
+              <div class="ln-card-body">
+                <p><b>Canvas.</b> Four live directions before there is a repo. Compare, pick a winner, promote it.</p>
+                <span class="ln-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+            <a class="ln-card" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener" data-reveal="2">
+              <div class="ln-card-art ln-card-art--review"><img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="Ceruden Review pins notes on the pixel and sends them as one task" loading="lazy" draggable="false" /></div>
+              <div class="ln-card-body">
+                <p><b>Review.</b> Pins land on the pixel and become one structured task for the den.</p>
+                <span class="ln-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ln-ai" id="workflow" aria-labelledby="ln-ai-title">
+        <span class="ln-anchor" id="den" aria-hidden="true"></span>
+        <span class="ln-anchor" id="phone" aria-hidden="true"></span>
+        <span class="ln-anchor" id="screens" aria-hidden="true"></span>
+        <div class="ln-wrap">
+          <div class="ln-sec-head" data-reveal>
+            <h2 id="ln-ai-title">The best place to ship with AI.</h2>
+            <p>Start, steer, and review agent work.</p>
+          </div>
+
+          <div class="ln-grid ln-grid--two">
+            <a class="ln-card ln-card--wide" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener" data-reveal>
+              <div class="ln-card-art ln-card-art--tall"><img src="../../assets/screens/hero-daylight.webp" width="1440" height="900" alt="Ceruden Studio beside the phone companion, with Critic and Review notes in step" loading="lazy" draggable="false" /></div>
+              <div class="ln-card-body">
+                <p><b>Workbench.</b> Your real app, your den and your phone companion in one focused workspace. Click, describe, approve, done.</p>
+                <span class="ln-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+            <a class="ln-card ln-card--wide" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener" data-reveal="1">
+              <div class="ln-card-art ln-card-art--tall ln-card-art--dark"><img src="../../assets/screens/harness-hud.webp" width="1440" height="875" alt="Ceruden Harness HUD with Agent Hub and multi-model fan-out running locally" loading="lazy" draggable="false" /></div>
+              <div class="ln-card-body">
+                <p><b>The den.</b> Claude Code, Codex, Gemini CLI and OpenCode share one thread. Work runs locally on your Mac and leaves reviewed pull requests behind.</p>
+                <span class="ln-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ln-local" id="local" aria-labelledby="ln-local-title">
+        <div class="ln-wrap">
+          <p class="ln-kicker" data-reveal>Local-first foundation</p>
+          <h2 id="ln-local-title" data-reveal>Built for the future. Available today.</h2>
+          <p class="ln-local-sub" data-reveal="1">Free and open source under MIT. Your keys, sessions and code never leave your Mac. No cloud queue, no account, no telemetry.</p>
+          <div class="ln-cta ln-cta--center" data-reveal="2">
+            <a class="ln-pill ln-pill--white ln-pill--lg" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
+            <a class="ln-pill ln-pill--dark ln-pill--lg" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ln-final" id="get" aria-labelledby="ln-final-title">
+        <div class="ln-wrap ln-final-in">
+          <div data-reveal>
+            <p class="ln-kicker">Ceruden for macOS</p>
+            <h2 id="ln-final-title">Start designing on your real app.</h2>
+            <p class="ln-final-sub">Open a canvas or a project. Select an element, describe the change, and your den ships it as a reviewed pull request.</p>
+            <div class="ln-cta">
+              <a class="ln-pill ln-pill--white ln-pill--lg" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
+              <a class="ln-pill ln-pill--dark ln-pill--lg" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the docs</a>
+            </div>
+          </div>
+          <div class="ln-final-art" aria-hidden="true" data-reveal="1">
+            <div class="ln-final-orb"></div>
+            <img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+            <div class="ln-final-chipline">
+              <span>4 agent CLIs</span><span>Local Mac</span><span>MIT licensed</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ln-footer" id="journal">
+      <div class="ln-wrap">
+        <div class="ln-foot-grid">
+          <div class="ln-foot-brand">
+            <a class="ln-brand" href="#top" aria-label="Ceruden home">
+              <svg class="ln-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="ln-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
+              <span class="ln-word">ceruden</span>
+            </a>
+            <p>A den of agents for your real app. Local-first, free and open source under MIT.</p>
+          </div>
+          <nav class="ln-foot-col" aria-label="Product">
+            <h2>Product</h2>
+            <a href="#features">Studio</a>
+            <a href="#features">Canvas</a>
+            <a href="#workflow">Review</a>
+            <a href="#local">Local-first</a>
+          </nav>
+          <nav class="ln-foot-col" aria-label="Resources">
+            <h2>Resources</h2>
+            <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+            <a href="../ani/blog/index.html">Den Notes</a>
+            <a href="../ani/brand/index.html">Brand assets</a>
+            <a href="../../plugins.html">Plugins</a>
+          </nav>
+          <nav class="ln-foot-col" aria-label="Company">
+            <h2>Ceruden</h2>
+            <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+            <a href="../../index.html">Home</a>
+            <a href="../index.html">All directions</a>
+          </nav>
+        </div>
+        <div class="ln-foot-bottom">
+          <p>© 2026 Ceruden. MIT licensed. No cloud queue. No telemetry.</p>
+          <p>Your code stays yours.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
