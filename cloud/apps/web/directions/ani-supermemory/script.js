@@ -1,34 +1,67 @@
 (() => {
+  document.documentElement.classList.add("sm-js");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (reduced || !fine) return;
 
-  document.querySelectorAll(".sm-card").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--sm-mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
-      card.style.setProperty("--sm-my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
-    });
-    card.addEventListener("pointerleave", () => {
-      card.style.setProperty("--sm-mx", "50%");
-      card.style.setProperty("--sm-my", "0%");
-    });
-  });
+  const nav = document.querySelector("[data-sm-nav]");
+  const onScroll = () => {
+    if (nav) nav.classList.toggle("is-scrolled", window.scrollY > 6);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 
-  const card = document.querySelector(".sm-statement-card");
-  const zone = document.querySelector(".sm-cloud");
-  if (card && zone) {
-    zone.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      if (x < -0.2 || x > 1.2 || y < -0.2 || y > 1.2) return;
-      card.style.setProperty("--sm-rx", ((0.5 - y) * 2.4).toFixed(2) + "deg");
-      card.style.setProperty("--sm-ry", ((x - 0.5) * 3).toFixed(2) + "deg");
+  const menu = document.querySelector("[data-sm-menu]");
+  const sheet = document.getElementById("sm-sheet");
+  if (menu && sheet) {
+    const setOpen = (open) => {
+      menu.setAttribute("aria-expanded", String(open));
+      sheet.hidden = !open;
+      menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    menu.addEventListener("click", () => setOpen(sheet.hidden));
+    sheet.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setOpen(false);
     });
-    zone.addEventListener("pointerleave", () => {
-      card.style.setProperty("--sm-rx", "0deg");
-      card.style.setProperty("--sm-ry", "0deg");
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !sheet.hidden) {
+        setOpen(false);
+        menu.focus();
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900 && !sheet.hidden) setOpen(false);
     });
   }
+
+  const tilt = document.querySelector("[data-sm-tilt]");
+  if (tilt && !reduced && fine) {
+    tilt.addEventListener("pointermove", (event) => {
+      const r = tilt.getBoundingClientRect();
+      const x = (event.clientX - r.left) / r.width;
+      const y = (event.clientY - r.top) / r.height;
+      tilt.style.setProperty("--sm-rx", ((0.5 - y) * 2.2).toFixed(2) + "deg");
+      tilt.style.setProperty("--sm-ry", ((x - 0.5) * 2.8).toFixed(2) + "deg");
+      tilt.style.setProperty("--sm-gx", (x * 100).toFixed(1) + "%");
+    });
+    tilt.addEventListener("pointerleave", () => {
+      tilt.style.setProperty("--sm-rx", "0deg");
+      tilt.style.setProperty("--sm-ry", "0deg");
+      tilt.style.setProperty("--sm-gx", "50%");
+    });
+  }
+
+  const items = Array.from(document.querySelectorAll("[data-reveal]"));
+  if (!items.length) return;
+  if (reduced || !("IntersectionObserver" in window)) {
+    items.forEach((item) => item.classList.add("is-in"));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -5% 0px" });
+  items.forEach((item) => observer.observe(item));
 })();

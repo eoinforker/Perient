@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ceruden: design on your real app</title>
+    <meta name="description" content="Ceruden is a local-first design canvas for teams shipping with agents. Point at any element in your running app, describe the change, and your den edits the real code." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="../ani/favicon.svg" />
+    <link rel="preload" href="../../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/AniDisplay.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body class="pp-page" id="top">
+    <a class="pp-skip" href="#main">Skip to content</a>
+
+    <div class="pp-canvas-bg" aria-hidden="true">
+      <span class="pp-guide pp-guide--l"></span>
+      <span class="pp-guide pp-guide--r"></span>
+      <span class="pp-ruler"></span>
+      <span class="pp-diag pp-diag--a"></span>
+      <span class="pp-diag pp-diag--b"></span>
+    </div>
+
+    <header class="pp-nav" data-pp-nav>
+      <div class="pp-nav-in">
+        <a class="pp-brand" href="#top" aria-label="Ceruden home">
+          <svg class="pp-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="pp-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
+          <span class="pp-word">ceruden</span>
+        </a>
+        <nav class="pp-links" aria-label="Primary">
+          <a href="#features">product</a>
+          <a href="#workflow">canvas</a>
+          <a href="#review">review</a>
+          <a href="#local">local</a>
+          <a href="../ani/blog/index.html">blog</a>
+          <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">docs</a>
+        </nav>
+        <div class="pp-actions">
+          <a class="pp-signin" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+          <a class="pp-download" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">download</a>
+          <button type="button" class="pp-menu" aria-expanded="false" aria-controls="pp-sheet" aria-label="Open menu" data-pp-menu>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="pp-sheet" id="pp-sheet" hidden>
+        <a href="#features">product</a>
+        <a href="#workflow">canvas</a>
+        <a href="#review">review</a>
+        <a href="#local">local</a>
+        <a href="../ani/blog/index.html">blog</a>
+        <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">docs</a>
+        <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <main id="main" class="pp-wrap">
+      <section class="pp-hero" id="intro" aria-labelledby="pp-title">
+        <p class="pp-eyebrow" data-reveal><span class="pp-pix" aria-hidden="true"></span> ceruden <i>·</i> local-first design canvas</p>
+        <h1 id="pp-title" data-reveal="1">
+          <span>design on your real app</span><br />
+          <em>the local-first canvas for</em><br />
+          <em>teams shipping with agents</em>
+        </h1>
+        <p class="pp-hero-sub" data-reveal="2">Ceruden connects your real app, your den of agents, and your code on one local-first canvas, so nothing gets lost in translation.</p>
+        <div class="pp-hero-cta" data-reveal="3">
+          <a class="pp-btn" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">download for macOS</a>
+          <a class="pp-textlink" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">open the docs <span aria-hidden="true">→</span></a>
+        </div>
+
+        <figure class="pp-window pp-window--hero" data-reveal="3" data-pp-tilt>
+          <div class="pp-win-tabs">
+            <span class="pp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pp-tab">Dashboard</span>
+            <span class="pp-tab">Canvas</span>
+            <span class="pp-tab is-active">Studio <i>×</i></span>
+            <span class="pp-tab">Review</span>
+            <span class="pp-tab">Agents</span>
+            <span class="pp-zoom">71% <i>⌄</i></span>
+          </div>
+          <div class="pp-app">
+            <aside class="pp-side" aria-hidden="true">
+              <p class="pp-side-title"><span class="pp-side-ic"></span>Home · Desktop</p>
+              <div class="pp-side-pills"><span class="is-on">Design</span><span>Components</span><span>Theme</span></div>
+              <p class="pp-side-label">Pages</p>
+              <ul class="pp-side-list">
+                <li class="is-on">Home</li>
+                <li>Checkout</li>
+                <li>Brand</li>
+                <li>Mobile</li>
+                <li>Marketing</li>
+              </ul>
+              <p class="pp-side-label">Layers</p>
+              <ul class="pp-side-list pp-side-list--layers">
+                <li>Frame · 1440 × 900</li>
+                <li>Hero</li>
+                <li>Button <em>span</em></li>
+                <li>Phone preview</li>
+              </ul>
+              <p class="pp-side-foot">What's new · Feedback</p>
+            </aside>
+            <div class="pp-canvas">
+              <div class="pp-artboard-label">Checkout · Desktop</div>
+              <div class="pp-artboard pp-artboard--sky">
+                <img src="../../assets/screens/hero-daylight.webp" width="1440" height="900" alt="Ceruden Studio beside the phone companion, with Critic and Review notes in step" fetchpriority="high" draggable="false" />
+                <span class="pp-artboard-glow" aria-hidden="true"></span>
+              </div>
+              <span class="pp-sel pp-sel--art" aria-hidden="true"><i></i><i></i><i></i><i></i><em>1440 × 900</em></span>
+              <div class="pp-foxsel" aria-hidden="true">
+                <img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" draggable="false" />
+                <span class="pp-foxsel-ring"></span>
+                <em>ceru · 512 × 512</em>
+              </div>
+              <div class="pp-dock" aria-hidden="true">
+                <span class="pp-dock-tile pp-dt--fox"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" draggable="false" /></span>
+                <span class="pp-dock-tile pp-dt--c">✳</span>
+                <span class="pp-dock-tile pp-dt--x">&gt;_</span>
+                <span class="pp-dock-tile pp-dt--g">✦</span>
+                <span class="pp-dock-tile pp-dt--o">{ }</span>
+                <span class="pp-dock-tile pp-dt--gh">GH</span>
+              </div>
+            </div>
+          </div>
+          <span class="pp-glare" aria-hidden="true"></span>
+        </figure>
+      </section>
+
+      <section class="pp-sec pp-intro" aria-labelledby="pp-intro-title">
+        <i class="pp-h pp-h--tl"></i><i class="pp-h pp-h--tm"></i><i class="pp-h pp-h--tr"></i><i class="pp-h pp-h--bl"></i><i class="pp-h pp-h--bm"></i><i class="pp-h pp-h--br"></i>
+        <p class="pp-small" data-reveal>works with the agents you already use</p>
+        <div class="pp-logos" data-reveal="1" aria-label="Supported agent CLIs">
+          <span>claude code</span>
+          <span>codex</span>
+          <span>gemini cli</span>
+          <span>opencode</span>
+        </div>
+        <h2 id="pp-intro-title" class="pp-center-h" data-reveal>introducing ceruden<br /><em>a fully connected canvas,</em><br /><em>from real app to shipped code</em></h2>
+        <p class="pp-center-p" data-reveal="1">Ceruden unlocks a new design workflow that connects your visual work with the running app, your agents and your repo—all from one local canvas.</p>
+        <div class="pp-dock pp-dock--standalone" data-reveal="2" aria-hidden="true">
+          <span class="pp-dock-tile pp-dt--fox"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+          <span class="pp-dock-tile pp-dt--c">✳</span>
+          <span class="pp-dock-tile pp-dt--x">&gt;_</span>
+          <span class="pp-dock-tile pp-dt--g">✦</span>
+          <span class="pp-dock-tile pp-dt--o">{ }</span>
+          <span class="pp-dock-tile pp-dt--gh">GH</span>
+        </div>
+      </section>
+
+      <section class="pp-sec pp-loop" id="features" aria-labelledby="pp-loop-title">
+        <span class="pp-anchor" id="workflow" aria-hidden="true"></span>
+        <i class="pp-h pp-h--tl"></i><i class="pp-h pp-h--tm"></i><i class="pp-h pp-h--tr"></i><i class="pp-h pp-h--bl"></i><i class="pp-h pp-h--bm"></i><i class="pp-h pp-h--br"></i>
+        <div class="pp-loop-head" data-reveal>
+          <p class="pp-small">design to code and back</p>
+          <h2 id="pp-loop-title">finally a continuous loop,<br /><em>from your real app to code and back</em></h2>
+          <p>Your agents sync changes, checks and context between your running app and your codebase—one source of truth, always current.</p>
+        </div>
+        <div class="pp-loop-stage">
+          <svg class="pp-arc" viewBox="0 0 1000 560" aria-hidden="true"><path d="M40 560 A460 460 0 0 1 960 560" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1"/></svg>
+          <figure class="pp-window pp-window--loop" data-reveal="1" data-pp-tilt>
+            <div class="pp-win-tabs">
+              <span class="pp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pp-tab">Dashboard</span>
+              <span class="pp-tab">Studio</span>
+              <span class="pp-tab is-active">Review <i>×</i></span>
+              <span class="pp-tab">Canvas</span>
+              <span class="pp-tab">Brand</span>
+              <span class="pp-zoom">64% <i>⌄</i></span>
+            </div>
+            <div class="pp-app">
+              <aside class="pp-side" aria-hidden="true">
+                <p class="pp-side-title"><span class="pp-side-ic"></span>Review · Checkout</p>
+                <div class="pp-side-pills"><span class="is-on">Design</span><span>Components</span><span>Theme</span></div>
+                <p class="pp-side-label">Pages</p>
+                <ul class="pp-side-list"><li>Home</li><li class="is-on">Checkout</li><li>Brand</li><li>Mobile</li></ul>
+                <p class="pp-side-label">Pins</p>
+                <ul class="pp-side-list pp-side-list--layers">
+                  <li>1 · Shipping &amp; VAT</li>
+                  <li>2 · Continue to payment</li>
+                  <li>Contrast · Hazel</li>
+                </ul>
+                <p class="pp-side-foot">Critic · round 2 · 9.3</p>
+              </aside>
+              <div class="pp-canvas">
+                <div class="pp-artboard-label">Review · 2 open pins</div>
+                <div class="pp-artboard pp-artboard--pink">
+                  <img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="Ceruden Review with two pinned notes and an accessibility audit panel" loading="lazy" draggable="false" />
+                  <span class="pp-artboard-glow" aria-hidden="true"></span>
+                </div>
+                <span class="pp-sel pp-sel--review" aria-hidden="true"><i></i><i></i><i></i><i></i><em>2 open pins</em></span>
+                <div class="pp-dock" aria-hidden="true">
+                  <span class="pp-dock-tile pp-dt--fox"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+                  <span class="pp-dock-tile pp-dt--c">✳</span>
+                  <span class="pp-dock-tile pp-dt--x">&gt;_</span>
+                  <span class="pp-dock-tile pp-dt--g">✦</span>
+                  <span class="pp-dock-tile pp-dt--o">{ }</span>
+                  <span class="pp-dock-tile pp-dt--gh">GH</span>
+                </div>
+              </div>
+            </div>
+            <span class="pp-glare" aria-hidden="true"></span>
+          </figure>
+        </div>
+        <div class="pp-cols">
+          <div class="pp-col" data-reveal>
+            <h3>connect any agent to your canvas</h3>
+            <p>Connect any agent CLI and start working in a shared layer that goes from real app to code and back.</p>
+          </div>
+          <div class="pp-col" data-reveal="1">
+            <h3>design and code, one language</h3>
+            <p>Ceruden reads the live DOM and your tokens, then edits the real code. Nothing gets lost in translation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pp-sec pp-connect" id="review" aria-labelledby="pp-connect-title">
+        <span class="pp-anchor" id="den" aria-hidden="true"></span>
+        <i class="pp-h pp-h--tl"></i><i class="pp-h pp-h--tm"></i><i class="pp-h pp-h--tr"></i><i class="pp-h pp-h--bl"></i><i class="pp-h pp-h--bm"></i><i class="pp-h pp-h--br"></i>
+        <div class="pp-sec-head" data-reveal>
+          <p class="pp-small">good bye guesswork</p>
+          <h2 id="pp-connect-title">connected to real content,<br /><em>real code, from anywhere</em></h2>
+          <p>bring the live app, your design tokens and Critic notes onto one local canvas—design with the real thing.</p>
+        </div>
+        <figure class="pp-window pp-window--connect" data-reveal="1" data-pp-tilt>
+          <div class="pp-win-tabs">
+            <span class="pp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pp-tab">Studio</span>
+            <span class="pp-tab is-active">Canvas <i>×</i></span>
+            <span class="pp-tab">Review</span>
+            <span class="pp-tab">Agents</span>
+            <span class="pp-zoom">58% <i>⌄</i></span>
+          </div>
+          <div class="pp-app">
+            <aside class="pp-side" aria-hidden="true">
+              <p class="pp-side-title"><span class="pp-side-ic"></span>Canvas · 4 directions</p>
+              <div class="pp-side-pills"><span class="is-on">Design</span><span>Components</span><span>Theme</span></div>
+              <p class="pp-side-label">Artboards</p>
+              <ul class="pp-side-list"><li class="is-on">A · Split</li><li>B · Centered</li><li>C · Bento</li><li>D · Minimal</li></ul>
+              <p class="pp-side-label">Agents</p>
+              <ul class="pp-side-list pp-side-list--layers"><li>Claude Code</li><li>Codex</li><li>Gemini CLI</li><li>OpenCode</li></ul>
+              <p class="pp-side-foot">Local Mac · 4 artboards</p>
+            </aside>
+            <div class="pp-canvas">
+              <div class="pp-artboard-label">Canvas · four live directions</div>
+              <div class="pp-artboard pp-artboard--peach">
+                <img src="../../assets/screens/blank-canvas.webp" width="1280" height="778" alt="Ceruden Blank Canvas showing four generated directions" loading="lazy" draggable="false" />
+                <span class="pp-artboard-glow" aria-hidden="true"></span>
+              </div>
+              <span class="pp-sel pp-sel--canvas" aria-hidden="true"><i></i><i></i><i></i><i></i><em>4 artboards</em></span>
+              <div class="pp-dock" aria-hidden="true">
+                <span class="pp-dock-tile pp-dt--fox"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+                <span class="pp-dock-tile pp-dt--c">✳</span>
+                <span class="pp-dock-tile pp-dt--x">&gt;_</span>
+                <span class="pp-dock-tile pp-dt--g">✦</span>
+                <span class="pp-dock-tile pp-dt--o">{ }</span>
+                <span class="pp-dock-tile pp-dt--gh">GH</span>
+              </div>
+            </div>
+          </div>
+          <span class="pp-glare" aria-hidden="true"></span>
+        </figure>
+        <div class="pp-cols">
+          <div class="pp-col" data-reveal>
+            <h3>prompt to get changes anywhere</h3>
+            <p>Point at any element or drop in a note from Critic. The canvas pulls the context and sends one structured task to the den.</p>
+          </div>
+          <div class="pp-col" data-reveal="1">
+            <h3>update the real code from your canvas</h3>
+            <p>Iterate on the live preview with your team, then let the den write the change back into your repo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pp-sec pp-antislop" id="local" aria-labelledby="pp-anti-title">
+        <span class="pp-anchor" id="phone" aria-hidden="true"></span>
+        <span class="pp-anchor" id="screens" aria-hidden="true"></span>
+        <i class="pp-h pp-h--tl"></i><i class="pp-h pp-h--tm"></i><i class="pp-h pp-h--tr"></i><i class="pp-h pp-h--bl"></i><i class="pp-h pp-h--bm"></i><i class="pp-h pp-h--br"></i>
+        <div class="pp-sec-head" data-reveal>
+          <p class="pp-small">anti-slop</p>
+          <h2 id="pp-anti-title">hand off boilerplate work,<br /><em>focus on the human touch</em></h2>
+          <p>Leverage agents to handle breakpoints, tokens and repetitive edits, while you keep the taste and judgement in the loop.</p>
+        </div>
+        <figure class="pp-window pp-window--anti" data-reveal="1" data-pp-tilt>
+          <div class="pp-win-tabs">
+            <span class="pp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pp-tab">Canvas</span>
+            <span class="pp-tab">Review</span>
+            <span class="pp-tab is-active">Studio <i>×</i></span>
+            <span class="pp-tab">Agents</span>
+            <span class="pp-zoom">67% <i>⌄</i></span>
+          </div>
+          <div class="pp-app">
+            <aside class="pp-side" aria-hidden="true">
+              <p class="pp-side-title"><span class="pp-side-ic"></span>Studio · Local</p>
+              <div class="pp-side-pills"><span class="is-on">Design</span><span>Components</span><span>Theme</span></div>
+              <p class="pp-side-label">Pages</p>
+              <ul class="pp-side-list"><li class="is-on">Checkout</li><li>Home</li><li>Mobile</li><li>Brand</li></ul>
+              <p class="pp-side-label">Den</p>
+              <ul class="pp-side-list pp-side-list--layers"><li>Critic · 5 of 5</li><li>Builder · +42 −14</li><li>Keys · on this Mac</li></ul>
+              <p class="pp-side-foot">No cloud queue · No telemetry</p>
+            </aside>
+            <div class="pp-canvas">
+              <div class="pp-artboard-label">Studio · local preview</div>
+              <div class="pp-artboard pp-artboard--mint">
+                <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio with Critic reviewing a checkout CTA beside the live app" loading="lazy" draggable="false" />
+                <span class="pp-artboard-glow" aria-hidden="true"></span>
+              </div>
+              <span class="pp-sel pp-sel--studio" aria-hidden="true"><i></i><i></i><i></i><i></i><em>5 of 5 checks</em></span>
+              <div class="pp-dock" aria-hidden="true">
+                <span class="pp-dock-tile pp-dt--fox"><img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+                <span class="pp-dock-tile pp-dt--c">✳</span>
+                <span class="pp-dock-tile pp-dt--x">&gt;_</span>
+                <span class="pp-dock-tile pp-dt--g">✦</span>
+                <span class="pp-dock-tile pp-dt--o">{ }</span>
+                <span class="pp-dock-tile pp-dt--gh">GH</span>
+              </div>
+            </div>
+          </div>
+          <span class="pp-glare" aria-hidden="true"></span>
+        </figure>
+        <div class="pp-closing" data-reveal>
+          <div>
+            <p class="pp-small">local-first by default</p>
+            <h3>start designing on your real app</h3>
+            <p>Free and open source under MIT. Bring your own agents, or start with Canvas.</p>
+          </div>
+          <div class="pp-closing-actions">
+            <span class="pp-anchor" id="get" aria-hidden="true"></span>
+            <a class="pp-btn" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">download for macOS</a>
+            <a class="pp-textlink" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">read the docs <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pp-footer" id="journal">
+      <div class="pp-wrap">
+        <div class="pp-foot-top">
+          <div class="pp-foot-brand">
+            <a class="pp-brand" href="#top" aria-label="Ceruden home">
+              <svg class="pp-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="pp-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
+              <span class="pp-word">ceruden</span>
+            </a>
+            <p>a den of agents for your real app.</p>
+          </div>
+          <div class="pp-foot-col">
+            <h3>product</h3>
+            <a href="#features">Studio</a>
+            <a href="#features">Canvas</a>
+            <a href="#review">Review</a>
+            <a href="#local">Agents</a>
+            <a href="#local">Local-first</a>
+          </div>
+          <div class="pp-foot-col">
+            <h3>resources</h3>
+            <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+            <a href="../ani/blog/index.html">Den Notes</a>
+            <a href="../ani/brand/index.html">Brand kit</a>
+            <a href="../../plugins.html">Plugins</a>
+          </div>
+          <div class="pp-foot-col">
+            <h3>company</h3>
+            <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/eoinforker/ceruden/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>
+            <a href="../../index.html">Home</a>
+            <a href="../index.html">All directions</a>
+          </div>
+        </div>
+        <div class="pp-mega" aria-hidden="true">ceruden</div>
+        <div class="pp-foot-bottom">
+          <p>© 2026 Ceruden. MIT licensed. No cloud queue. No telemetry.</p>
+          <p>Made with care, by Ceru and the den.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -4,449 +4,285 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ceruden: Design on your real app</title>
-    <meta name="description" content="Ceruden is a free, open-source, local-first studio for design engineers. Point at anything in your running app, say what should change, and your den of agents builds it." />
-    <meta name="theme-color" content="#24c0fe" />
+    <meta name="description" content="Ceruden is a free, local-first design workspace for Mac. Point at any element in your running app, describe the change, and your den of agents edits the real code." />
+    <meta name="theme-color" content="#0d0d0d" />
     <link rel="icon" type="image/svg+xml" href="../ani/favicon.svg" />
-    <link rel="preload" href="../ani/fonts/ani-display.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" as="image" href="../../assets/screens/studio-daylight.webp" />
-    <link rel="stylesheet" href="../directions.css" />
-    <link rel="stylesheet" href="../ani/style.css" />
+    <link rel="preload" href="../../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/AniDisplay.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./style.css" />
-    <script src="../ani/motion.js"></script>
-    <script src="../ani/script.js" defer></script>
     <script src="./script.js" defer></script>
   </head>
-  <body class="an-page sm-page" id="top">
-    <a class="an-skip" href="#main">Skip to content</a>
+  <body class="sm-page" id="top">
+    <a class="sm-skip" href="#main">Skip to content</a>
 
-    <header class="nav g-nav">
-      <div class="g-announce" id="g-announce">
-        <a href="#get">
-          <span class="g-announce-long">Ceruden launches: design on your real app</span>
-          <span class="g-announce-short">Design on your real app</span>
-          <span class="g-announce-arrow" aria-hidden="true">→</span>
+    <header class="sm-nav" data-sm-nav>
+      <div class="sm-nav-in">
+        <a class="sm-brand" href="#top" aria-label="Ceruden home">
+          <svg class="sm-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="sm-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
+          <span class="sm-word">ceruden</span>
         </a>
-        <button type="button" class="g-announce-close" id="g-announce-close" aria-label="Dismiss announcement">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-      <div class="g-nav-inner">
-        <nav class="g-nav-links" aria-label="Primary">
-          <a href="#features">Features</a>
-          <a href="#den">The den</a>
-          <a href="../../plugins.html">Plugins</a>
+        <nav class="sm-links" aria-label="Primary">
+          <a href="#features">Product</a>
+          <a href="#workflow">The den</a>
+          <a href="#review">Review</a>
+          <a href="#local">Local</a>
           <a href="../ani/blog/index.html">Blog</a>
           <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
         </nav>
-        <a class="g-brand" href="#intro" aria-label="Ceruden home">
-          <svg class="nav-mark" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="nav-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
-          <span class="g-brand-word">ceruden</span>
-        </a>
-        <div class="g-nav-actions">
-          <a class="g-nav-download" href="#get">Download</a>
-          <a class="g-nav-icon g-nav-gh" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener" aria-label="Ceruden on GitHub">
-            <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-          <button type="button" class="g-nav-icon nav-menu-btn" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        <div class="sm-actions">
+          <a class="sm-signin" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+          <a class="sm-pill sm-pill--white" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download</a>
+          <button type="button" class="sm-menu" aria-expanded="false" aria-controls="sm-sheet" aria-label="Open menu" data-sm-menu>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
           </button>
         </div>
       </div>
-      <span class="nav-progress" aria-hidden="true"></span>
-      <div class="nav-sheet" id="nav-sheet" hidden>
-        <a href="#features">Features</a>
-        <a href="#den">The den</a>
-        <a href="../../plugins.html">Plugins</a>
+      <div class="sm-sheet" id="sm-sheet" hidden>
+        <a href="#features">Product</a>
+        <a href="#workflow">The den</a>
+        <a href="#review">Review</a>
+        <a href="#local">Local</a>
         <a href="../ani/blog/index.html">Blog</a>
         <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
         <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
-        <a href="#get">Download for macOS</a>
       </div>
     </header>
 
     <main id="main">
-      <section class="an-hero" id="intro" aria-label="Ceruden workspace">
-        <div class="an-wall" aria-hidden="true">
-          <div class="an-wall-track">
-            <div class="an-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-            <div class="an-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-            <div class="an-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-            <div class="an-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-            <div class="an-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-            <div class="an-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-            <div class="an-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-            <div class="an-wall-row"><span>ceruden</span><span>ceruden</span><span>ceruden</span><span>ceruden</span></div>
-          </div>
-        </div>
-
-        <div class="an-wrap an-hero-in">
-          <div class="an-rig">
-            <figure class="an-desk">
-              <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="The Ceruden desktop workspace with Critic reviewing a checkout CTA beside the live app" fetchpriority="high" draggable="false" />
-            </figure>
-
-            <div class="an-phone an-hero-phone" aria-hidden="true">
-              <div class="an-phone-screen">
-                <div class="an-ph-status"><b>9:41</b><i></i><span>5G</span></div>
-                <div class="an-ph-title">Fix the checkout CTA</div>
-                <div class="an-ph-sub"><span class="an-ph-dot"></span>CheckoutCard.tsx <em>+42 −14</em></div>
-                <div class="an-ph-card">
-                  <span>ACME CHECKOUT</span>
-                  <b>Shipping address</b>
-                  <div class="an-ph-row"><i>Berlin</i><i>10115</i></div>
-                  <div class="an-ph-row"><i>Express</i><i>$12.00</i></div>
-                  <div class="an-ph-btn">Continue to payment</div>
-                </div>
-                <div class="an-ph-checks">
-                  <span><i>✓</i> Checks <b>5 of 5</b></span>
-                  <span><i>✓</i> Reviews <b>Critic approved</b></span>
-                </div>
-                <div class="an-ph-merge">Squash and merge</div>
-              </div>
+      <section class="sm-hero" id="intro" aria-labelledby="sm-title">
+        <div class="sm-wrap">
+          <p class="sm-eyebrow" data-reveal>
+            <svg class="sm-eyebrow-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8" fill="currentColor"/></g></svg>
+            <b>CERUDEN</b><i aria-hidden="true"></i><span>A den of agents for your real app</span>
+          </p>
+          <div class="sm-hero-top">
+            <h1 id="sm-title" data-reveal="1">Design on your real app.<br />Tell your den what to change.</h1>
+            <div class="sm-hero-side" data-reveal="2">
+              <p>Point at any element in your running app, describe the change, and your den of agents edits the real code.</p>
+              <p>Free and local-first. Bring Claude Code, Codex, Gemini CLI or OpenCode.</p>
             </div>
-
-            <img class="an-hero-pet pet-a" src="../../assets/mascots/A1.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false" />
-            <img class="an-hero-pet pet-b" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false" />
-            <span class="an-hero-spark sp-a" aria-hidden="true">+</span>
-            <span class="an-hero-spark sp-b" aria-hidden="true">+</span>
-            <span class="an-hero-spark sp-c" aria-hidden="true">+</span>
           </div>
-        </div>
-      </section>
-
-      <section class="an-headline" aria-labelledby="an-title">
-        <div class="an-wrap">
-          <h1 class="an-h1" id="an-title">
-            <span class="an-h1-logo" data-reveal>
-              <svg class="an-h1-fox" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="an-h1-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
-              <span class="an-h1-word">ceruden</span>
-            </span>
-            <span class="an-h1-tag" data-reveal="1">is a den of agents for your real app.</span>
-          </h1>
-        </div>
-      </section>
-
-      
-      <!-- Supermemory-style body sections, rebuilt in Ani's identity -->
-      <section class="sm-section sm-cards" id="features" aria-labelledby="sm-cards-title">
-        <span class="an-anchor" id="den" aria-hidden="true"></span>
-        <div class="sm-wrap">
-          <div class="sm-cards-grid">
-            <article class="sm-card" data-reveal>
-              <div class="sm-card-art sm-art--sky" aria-hidden="true">
-                <div class="sm-select-card">
-                  <span class="sm-mini-tag">Studio</span>
-                  <p>Design on your <span class="sm-sel">real app<em>span 130 × 49</em></span></p>
-                  <svg class="sm-cursor" viewBox="0 0 24 24" width="22" height="22"><path d="M5 2.5v16.2l4.2-4.1 2.7 6.3 2.9-1.2-2.7-6.2h5.9z" fill="#071a31" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                </div>
-                <img class="sm-art-fox" src="../../assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
-                <span class="sm-art-plus sm-art-plus--a">+</span>
-                <span class="sm-art-plus sm-art-plus--b">+</span>
-              </div>
-              <h2 id="sm-cards-title">Point at real code.</h2>
-              <p>Click any element in your running app and describe the change in your own words. The den edits the real code beside your live preview.</p>
-            </article>
-
-            <article class="sm-card" data-reveal="1">
-              <div class="sm-card-art sm-art--peach" aria-hidden="true">
-                <div class="sm-agent-stack">
-                  <span class="sm-agent-pill"><i class="sm-tile sm-tile--c">✳</i>Claude Code<em>read · edit</em></span>
-                  <span class="sm-agent-pill"><i class="sm-tile sm-tile--x">&gt;_</i>Codex<em>plan · patch</em></span>
-                  <span class="sm-agent-pill"><i class="sm-tile sm-tile--g">✦</i>Gemini CLI<em>fan-out</em></span>
-                  <span class="sm-agent-pill"><i class="sm-tile sm-tile--o">{ }</i>OpenCode<em>local</em></span>
-                </div>
-                <div class="sm-composer">
-                  <span>Ask for a change…</span>
-                  <b>↑</b>
-                </div>
-              </div>
-              <h2>Batteries included.</h2>
-              <p>Claude Code, Codex, Gemini CLI and OpenCode share one workspace, one thread and one set of notes.</p>
-            </article>
-
-            <article class="sm-card" data-reveal="2">
-              <div class="sm-card-art sm-art--mint" aria-hidden="true">
-                <div class="sm-critic-card">
-                  <div class="sm-critic-head"><span>Critic · round 2</span><em>5 of 5</em></div>
-                  <div class="sm-critic-score">9.3<small>checks passing</small></div>
-                  <ul>
-                    <li><i>✓</i>Tokens<em>passed</em></li>
-                    <li><i>✓</i>1440 · 820 · 390<em>passed</em></li>
-                    <li><i>✓</i>Contrast in Hazel<em>passed</em></li>
-                  </ul>
-                </div>
-                <img class="sm-art-fox sm-art-fox--b" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
-              </div>
-              <h2>Critic built in.</h2>
-              <p>Every change is checked at 1440, 820 and 390 for clipped modals, weak contrast and missing focus rings.</p>
-            </article>
+          <div class="sm-hero-cta" data-reveal="3">
+            <a class="sm-pill sm-pill--white sm-pill--lg" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
+            <a class="sm-pill sm-pill--ghost sm-pill--lg" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the docs</a>
           </div>
-        </div>
-      </section>
 
-      <section class="sm-section sm-build" id="workflow" aria-labelledby="sm-build-title">
-        <div class="sm-wrap">
-          <div class="sm-sec-head" data-reveal>
-            <h2 id="sm-build-title">What people build with Ceruden</h2>
-            <a class="sm-see" href="../index.html">See all directions <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="sm-build-grid">
-            <a class="sm-use" href="../index.html" data-reveal>
-              <div class="sm-use-art sm-use-art--teal">
-                <div class="sm-shot sm-shot--browser">
-                  <div class="sm-shot-bar"><span><i></i><i></i><i></i></span><b>localhost:3000/checkout</b></div>
-                  <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio with a checkout CTA being edited" loading="lazy" draggable="false" />
-                </div>
-              </div>
-              <h3>Your real app</h3>
-              <p>Select any element and tell the den what to change.</p>
-            </a>
-            <a class="sm-use" href="../ani-cursor/index.html" data-reveal="1">
-              <div class="sm-use-art sm-use-art--peach">
-                <div class="sm-shot sm-shot--browser">
-                  <div class="sm-shot-bar"><span><i></i><i></i><i></i></span><b>Blank Canvas · 4 directions</b></div>
-                  <img src="../../assets/screens/blank-canvas.webp" width="1280" height="778" alt="Ceruden Blank Canvas showing four generated directions" loading="lazy" draggable="false" />
-                </div>
-                <img class="sm-use-fox" src="../../assets/mascots/B1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
-              </div>
-              <h3>Four directions, one board</h3>
-              <p>Compare live previews before there is a repo, then promote the winner.</p>
-            </a>
-            <a class="sm-use" href="../ani-linear/index.html" data-reveal="2">
-              <div class="sm-use-art sm-use-art--indigo">
-                <div class="sm-shot sm-shot--browser">
-                  <div class="sm-shot-bar"><span><i></i><i></i><i></i></span><b>Review · 2 open pins</b></div>
-                  <img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="Ceruden Review with pinned notes and an accessibility audit" loading="lazy" draggable="false" />
-                </div>
-                <img class="sm-use-fox" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
-              </div>
-              <h3>Reviewed pull requests</h3>
-              <p>Critic pins notes to the pixel and the den ships the fix.</p>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="sm-dark" id="review" aria-labelledby="sm-dark-title">
-        <div class="sm-dark-bg" aria-hidden="true"></div>
-        <div class="sm-wrap">
-          <div class="sm-dark-head" data-reveal>
-            <p class="sm-kicker">The den</p>
-            <h2 id="sm-dark-title">The agents you already use.</h2>
-            <p>Bring Claude Code, Codex, Gemini CLI or OpenCode. One workspace, one thread, one set of notes.</p>
-          </div>
-          <div class="sm-logos" data-reveal="1" aria-label="Supported agent CLIs">
-            <span>Claude Code</span>
-            <span>Codex</span>
-            <span>Gemini CLI</span>
-            <span>OpenCode</span>
-          </div>
-          <div class="sm-bento">
-            <article class="sm-quote sm-quote--media" data-reveal>
-              <figure class="sm-quote-shot">
-                <img src="../../assets/screens/harness-hud.webp" width="1440" height="875" alt="Ceruden Harness HUD with Agent Hub, Critic concern and multi-model fan-out" loading="lazy" draggable="false" />
+          <div class="sm-hero-window" data-reveal="3" data-sm-tilt>
+            <div class="sm-win-bar">
+              <span class="sm-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="sm-url"><i aria-hidden="true"></i>localhost:3000/checkout · Ceruden Studio</span>
+              <span class="sm-win-meta">Local · 1440 × 900</span>
+            </div>
+            <div class="sm-hero-stage">
+              <div class="sm-stage-glow" aria-hidden="true"></div>
+              <figure class="sm-shot">
+                <img src="../../assets/screens/hero-daylight.webp" width="1440" height="900" alt="Ceruden Studio beside the phone companion, with Critic and Review notes in step" fetchpriority="high" draggable="false" />
               </figure>
-              <div class="sm-quote-body">
-                <blockquote>“One calm HUD for the whole den.”</blockquote>
-                <div class="sm-quote-meta">
-                  <img src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
-                  <div><b>Ceruden Harness</b><span>Local Mac · 4 agent CLIs</span></div>
-                </div>
-                <div class="sm-stats">
-                  <div><b>4</b><span>agent CLIs</span></div>
-                  <div><b>0</b><span>cloud queue</span></div>
-                  <div><b>100%</b><span>on your Mac</span></div>
-                </div>
-              </div>
-            </article>
-
-            <article class="sm-quote sm-quote--hero" data-reveal="1">
-              <span class="sm-qmark" aria-hidden="true">“</span>
-              <blockquote>Critic checks every pixel, catches the focus ring and hands the den one structured task.</blockquote>
-              <div class="sm-quote-meta">
-                <img src="../../assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
-                <div><b>Critic · round 2</b><span>Review at 1440 · 820 · 390</span></div>
-              </div>
-              <div class="sm-stats">
-                <div><b>9.3</b><span>score</span></div>
-                <div><b>5 / 5</b><span>checks passing</span></div>
-                <div><b>2</b><span>open pins</span></div>
-              </div>
-            </article>
-
-            <article class="sm-quote sm-quote--small sm-quote--blue" data-reveal>
-              <span class="sm-qmark" aria-hidden="true">“</span>
-              <blockquote>+42 −14 on CheckoutCard.tsx. One file changed, one live preview.</blockquote>
-              <div class="sm-quote-meta">
-                <img src="../../assets/mascots/B1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
-                <div><b>Builder</b><span>Local edit · CheckoutCard.tsx</span></div>
-              </div>
-            </article>
-
-            <article class="sm-quote sm-quote--small" data-reveal="1">
-              <span class="sm-qmark" aria-hidden="true">“</span>
-              <blockquote>No account. No cloud queue. No telemetry. Keys and code stay on your Mac.</blockquote>
-              <div class="sm-quote-meta">
-                <img src="../../assets/mascots/R3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
-                <div><b>Ceruden</b><span>MIT licensed · local-first</span></div>
-              </div>
-            </article>
-
-            <article class="sm-quote sm-quote--small" data-reveal="2">
-              <span class="sm-qmark" aria-hidden="true">“</span>
-              <blockquote>The phone stays in step with your Mac. Approve a fix and keep moving.</blockquote>
-              <div class="sm-quote-meta">
-                <img src="../../assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
-                <div><b>Phone companion</b><span>Encrypted local link</span></div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="sm-cloud" id="screens" aria-labelledby="sm-cloud-title">
-        <span class="an-anchor" id="phone" aria-hidden="true"></span>
-        <div class="sm-cloud-bg" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="sm-pixels sm-pixels--l" aria-hidden="true"></div>
-        <div class="sm-pixels sm-pixels--r" aria-hidden="true"></div>
-        <div class="sm-statement-card" data-reveal>
-          <h2 id="sm-cloud-title">Design without the real app<br />is just guessing.</h2>
-          <p>Ceruden points at the real code, sends the change to your den and ships a reviewed pull request. Free, local-first and open source.</p>
-          <div class="sm-cta-row">
-            <span class="an-anchor" id="get" aria-hidden="true"></span>
-            <a class="sm-btn sm-btn--primary" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS <span aria-hidden="true">→</span></a>
-            <a class="sm-btn sm-btn--ghost" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the docs</a>
-          </div>
-          <img class="sm-statement-fox" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" aria-hidden="true" loading="lazy" draggable="false" />
-        </div>
-      </section>
-
-      <section class="sm-section sm-local" id="local" aria-labelledby="sm-local-title">
-        <div class="sm-wrap">
-          <div class="sm-local-head" data-reveal>
-            <p class="sm-kicker sm-kicker--ink">Local-first</p>
-            <h2 id="sm-local-title">Runs on your Mac, your phone,<br />or offline.</h2>
-            <p>Your keys, sessions and code never leave your machine.</p>
-          </div>
-          <div class="sm-run-grid">
-            <article class="sm-run" data-reveal>
-              <div class="sm-iso" aria-hidden="true"><span class="sm-iso-laptop"><i></i></span></div>
-              <h3>On your Mac</h3>
-              <p>Agents run locally and leave reviewed pull requests behind.</p>
-              <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the quickstart <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="sm-run" data-reveal="1">
-              <div class="sm-iso" aria-hidden="true"><span class="sm-iso-phone"><i></i></span></div>
-              <h3>On your phone</h3>
-              <p>The companion stays in step over an encrypted local link.</p>
-              <a href="#phone">See the phone companion <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="sm-run" data-reveal="2">
-              <div class="sm-iso" aria-hidden="true"><span class="sm-iso-repo"><i></i></span></div>
-              <h3>In your repo</h3>
-              <p>Real edits, real tests and one reviewed pull request where it lives.</p>
-              <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">Start locally <span aria-hidden="true">↗</span></a>
-            </article>
-          </div>
-          <div class="sm-trust" data-reveal>
-            <div class="sm-badges" aria-hidden="true">
-              <span><i>MIT</i><b>Open source</b></span>
-              <span><i>LOCAL</i><b>On device</b></span>
-              <span><i>0</i><b>Telemetry</b></span>
-            </div>
-            <p>Ceruden is free and open source under MIT. No cloud queue, no account, no telemetry. Agents run on your Mac and your code never leaves.</p>
-            <div class="sm-trust-links">
-              <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the docs <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">Self-host on GitHub <span aria-hidden="true">↗</span></a>
+              <span class="sm-stage-chip"><i></i>Critic · 5 of 5 checks passing</span>
+              <img class="sm-stage-fox" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false" />
+              <span class="sm-glare" aria-hidden="true"></span>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="sm-section sm-writing" id="notes" aria-labelledby="sm-writing-title">
-        <div class="sm-wrap">
-          <div class="sm-sec-head" data-reveal>
-            <div>
-              <h2 id="sm-writing-title">From Den Notes</h2>
-              <p>Engineering notes, releases and launches from the den. Read every issue in the journal.</p>
-            </div>
-            <a class="sm-see" href="../ani/blog/index.html">See all writing <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="sm-writing-grid">
-            <a class="sm-write" href="../ani/blog/post.html?post=design-on-your-real-app" data-reveal>
-              <div class="sm-write-art">
-                <span class="sm-wa-cream"><b class="sm-wa-word">ceruden</b><i class="sm-wa-fox">🦊</i></span>
-                <span class="sm-wa-blue"><i class="sm-wa-mark">{ }</i></span>
-              </div>
-              <p class="sm-write-meta"><span>Launch</span><time>2026</time></p>
-              <h3>Design on your real app</h3>
-            </a>
-            <a class="sm-write" href="../ani/blog/post.html?post=critic-never-blinks" data-reveal="1">
-              <div class="sm-write-art">
-                <span class="sm-wa-cream"><img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="" loading="lazy" draggable="false" /></span>
-                <span class="sm-wa-blue"><i class="sm-wa-mark">✓</i></span>
-              </div>
-              <p class="sm-write-meta"><span>Process</span><time>2026</time></p>
-              <h3>How Critic reviews a change</h3>
-            </a>
-            <a class="sm-write" href="../ani/blog/post.html?post=local-first-is-a-feature" data-reveal="2">
-              <div class="sm-write-art">
-                <span class="sm-wa-cream"><img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="" loading="lazy" draggable="false" /></span>
-                <span class="sm-wa-blue"><i class="sm-wa-mark sm-wa-mark--fox">▲</i></span>
-              </div>
-              <p class="sm-write-meta"><span>Craft</span><time>2026</time></p>
-              <h3>Local-first by default</h3>
-            </a>
+      <section class="sm-wrap sm-team-sec" aria-labelledby="sm-team-title">
+        <div class="sm-rule"></div>
+        <div class="sm-two-col">
+          <h2 id="sm-team-title" data-reveal>Work with agents<br />like teammates.</h2>
+          <div class="sm-two-copy" data-reveal="1">
+            <p>Your den works right inside your real app, like any teammate. Ask questions, hand off a change, or loop agents into a thread.</p>
+            <p>They take a task from click to reviewed pull request, learn how your project works, and check in when your approval is needed.</p>
           </div>
         </div>
+        <div class="sm-mascots" aria-hidden="true" data-reveal="2">
+          <span class="sm-mascot sm-mascot--1"><img src="../../assets/mascots/J1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+          <span class="sm-mascot sm-mascot--2"><img src="../../assets/mascots/P3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+          <span class="sm-mascot sm-mascot--3"><img src="../../assets/mascots/O1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+          <span class="sm-mascot sm-mascot--4"><img src="../../assets/mascots/N1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+          <span class="sm-mascot sm-mascot--5"><img src="../../assets/mascots/R3.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+          <span class="sm-mascot sm-mascot--6"><img src="../../assets/mascots/S2.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+          <span class="sm-mascot sm-mascot--7"><img src="../../assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+          <span class="sm-mascot sm-mascot--8"><img src="../../assets/mascots/Q1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" /></span>
+        </div>
+      </section>
+
+      <section class="sm-wrap sm-cap-sec" id="features" aria-labelledby="sm-cap-title">
+        <p class="sm-kicker" data-reveal>What the den can do</p>
+        <h2 id="sm-cap-title" data-reveal>Everything you'd want<br />from a design den.</h2>
+        <p class="sm-cap-sub" data-reveal="1">Give each agent its own job, or hand the whole change to the den. They work in parallel, check each other, and keep going on your Mac.</p>
+
+        <div class="sm-cap-grid">
+          <article class="sm-capcard" data-reveal>
+            <h3>Agents take initiative and get work done</h3>
+            <p>Click any element, describe the change in your own words, and the den makes the edit in the real code.</p>
+            <div class="sm-visual sm-visual--sky" aria-hidden="true">
+              <div class="sm-select-card">
+                <span class="sm-mini-tag">Studio</span>
+                <p>Design on your <span class="sm-sel">real app<em>span 130 × 49</em></span></p>
+                <svg class="sm-cursor" viewBox="0 0 24 24" width="20" height="20"><path d="M5 2.5v16.2l4.2-4.1 2.7 6.3 2.9-1.2-2.7-6.2h5.9z" fill="#071a31" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              </div>
+              <img class="sm-visual-fox" src="../../assets/mascots/A1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+              <span class="sm-visual-plus">+</span>
+            </div>
+          </article>
+
+          <article class="sm-capcard" data-reveal="1">
+            <h3>Bring your own agents</h3>
+            <p>Claude Code, Codex, Gemini CLI and OpenCode share one workspace, one thread and one set of notes.</p>
+            <div class="sm-visual sm-visual--peach" aria-hidden="true">
+              <div class="sm-agent-stack">
+                <span class="sm-agent-pill"><i class="sm-tile sm-tile--c">✳</i>Claude Code<em>read · edit</em></span>
+                <span class="sm-agent-pill"><i class="sm-tile sm-tile--x">&gt;_</i>Codex<em>plan · patch</em></span>
+                <span class="sm-agent-pill"><i class="sm-tile sm-tile--g">✦</i>Gemini CLI<em>fan-out</em></span>
+                <span class="sm-agent-pill"><i class="sm-tile sm-tile--o">{ }</i>OpenCode<em>local</em></span>
+              </div>
+              <div class="sm-composer"><span>Ask for a change…</span><b>↑</b></div>
+            </div>
+          </article>
+
+          <article class="sm-capcard" data-reveal="2">
+            <h3>Critic checks every pixel</h3>
+            <p>Every change is checked at 1440, 820 and 390 for clipped modals, weak contrast and missing focus rings.</p>
+            <div class="sm-visual sm-visual--mint" aria-hidden="true">
+              <div class="sm-critic-card">
+                <div class="sm-critic-head"><span>Critic · round 2</span><em>5 of 5</em></div>
+                <div class="sm-critic-score">9.3<small>checks passing</small></div>
+                <ul>
+                  <li><i>✓</i>Tokens<em>passed</em></li>
+                  <li><i>✓</i>1440 · 820 · 390<em>passed</em></li>
+                  <li><i>✓</i>Contrast in Hazel<em>passed</em></li>
+                </ul>
+              </div>
+              <img class="sm-visual-fox sm-visual-fox--b" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+            </div>
+          </article>
+
+          <article class="sm-capcard" data-reveal="3">
+            <h3>Every worker on your own Mac</h3>
+            <p>Agents run locally and leave reviewed pull requests behind. No account, no cloud queue, no telemetry.</p>
+            <div class="sm-visual sm-visual--night" aria-hidden="true">
+              <figure class="sm-visual-shot"><img src="../../assets/screens/harness-hud.webp" width="1440" height="875" alt="" loading="lazy" draggable="false" /></figure>
+              <span class="sm-visual-badge"><i></i>local · on device</span>
+              <span class="sm-visual-plus sm-visual-plus--b">+</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="sm-wrap sm-flow-sec" id="workflow" aria-labelledby="sm-flow-title">
+        <span class="sm-anchor" id="den" aria-hidden="true"></span>
+        <p class="sm-kicker" data-reveal>In the workflow</p>
+        <h2 id="sm-flow-title" data-reveal>Hand off work from click<br />to reviewed pull request.</h2>
+        <p class="sm-flow-sub" data-reveal="1">Start where the work piles up. Here is how the den takes a change from a pin on the pixel to a merged PR.</p>
+
+        <article class="sm-flowcard" id="review" data-reveal>
+          <div class="sm-flow-copy">
+            <p class="sm-flow-tag"><span class="sm-flow-ico sm-flow-ico--pink">1</span><span class="sm-flow-ico sm-flow-ico--blue">2</span>Critic · Review</p>
+            <h3>Critic checks every change.</h3>
+            <p>Critic scans your running app, pins notes to the exact element at every breakpoint, and sends them to the den as one structured task.</p>
+            <div class="sm-flow-metrics">
+              <div><span>Before</span><b>Notes scattered across screenshots</b></div>
+              <div><span>After</span><b>One task for the den</b></div>
+            </div>
+          </div>
+          <div class="sm-flow-ui" aria-hidden="true">
+            <div class="sm-flow-panel">
+              <p class="sm-flow-panel-head">Review · checkout</p>
+              <div class="sm-flow-row">
+                <span class="sm-flow-num">1</span>
+                <div><b>Shipping &amp; VAT summary</b><small>Clipped at 390 · 1440 · 820</small></div>
+                <em>open</em>
+              </div>
+              <div class="sm-flow-row">
+                <span class="sm-flow-num">2</span>
+                <div><b>Continue to payment</b><small>Focus ring missing on button.cta</small></div>
+                <em>open</em>
+              </div>
+              <div class="sm-flow-row sm-flow-row--ok">
+                <span class="sm-flow-num">✓</span>
+                <div><b>Contrast in Hazel</b><small>Tokens checked · 8.25:1 AAA</small></div>
+                <em>passed</em>
+              </div>
+              <div class="sm-flow-panel-foot"><span>2 open pins queued for agent</span><b>Send all pins to agent <i>→</i></b></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="sm-flowcard sm-flowcard--phone" data-reveal="1">
+          <span class="sm-anchor" id="phone" aria-hidden="true"></span>
+          <span class="sm-anchor" id="screens" aria-hidden="true"></span>
+          <div class="sm-flow-copy">
+            <p class="sm-flow-tag"><span class="sm-flow-ico sm-flow-ico--lime">✓</span><span class="sm-flow-ico sm-flow-ico--violet">⌁</span>Phone companion</p>
+            <h3>Approve from your phone.</h3>
+            <p>The companion stays in step with your Mac over an encrypted local link. Read Critic's notes, approve a fix and keep moving.</p>
+            <div class="sm-flow-metrics">
+              <div><span>Before</span><b>Walk back to your desk</b></div>
+              <div><span>After</span><b>Approve from the queue</b></div>
+            </div>
+          </div>
+          <div class="sm-flow-ui" aria-hidden="true">
+            <div class="sm-flow-panel sm-flow-panel--queue">
+              <p class="sm-flow-panel-head"><span><i></i>Den status</span><em>Local Mac</em></p>
+              <div class="sm-queue-row sm-queue-row--run"><i></i><div><b>Polish the checkout CTA</b><small>Critic reviewing · 2m</small></div><em>working</em></div>
+              <div class="sm-queue-row sm-queue-row--done"><i>✓</i><div><b>Pricing page layout</b><small>PR ready · +86 −0</small></div><em>done</em></div>
+              <div class="sm-queue-row sm-queue-row--wait"><i></i><div><b>Review notes on mobile</b><small>Waiting on you</small></div><em>approve</em></div>
+              <div class="sm-flow-panel-foot"><span>Encrypted, device to device</span><b class="sm-flow-cta-lime">Approve fix <i>→</i></b></div>
+            </div>
+          </div>
+        </article>
       </section>
     </main>
-    <span class="an-anchor" id="journal" aria-hidden="true"></span>
-    <footer class="an-footer">
-      <div class="an-foot-outline" aria-hidden="true">
-        <svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="4.4"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="2.2"/><path d="M28.3 42.5 H35.7 L32 48.3 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></g></svg>
-      </div>
-      <div class="an-wrap an-foot-inner">
-        <div class="an-foot-top">
-          <div class="an-foot-brand">
-            <a class="an-foot-lock" href="#intro" aria-label="Ceruden home">
-              <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="an-foot-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
-              <span class="an-foot-word">ceruden</span>
-            </a>
-            <p>© 2026 Ceruden. MIT licensed.</p>
+
+    <footer class="sm-footer" id="journal">
+      <span class="sm-anchor" id="local" aria-hidden="true"></span>
+      <span class="sm-anchor" id="get" aria-hidden="true"></span>
+      <div class="sm-wrap">
+        <div class="sm-foot-cta">
+          <div>
+            <p class="sm-kicker">Local-first</p>
+            <h2>Start designing on your real app.</h2>
+            <p>Free and open source under MIT. Bring your own agents, or start with Canvas.</p>
           </div>
-          <nav class="an-foot-cols" aria-label="Footer">
-            <div class="an-foot-col">
-              <h2>Product</h2>
-              <ul>
-                <li><a href="#features">Studio</a></li>
-                <li><a href="#screens">Phone companion</a></li>
-                <li><a href="#den">Agents</a></li>
-                <li><a href="#get">Download</a></li>
-              </ul>
-            </div>
-            <div class="an-foot-col">
-              <h2>Resources</h2>
-              <ul>
-                <li><a href="../ani/blog/index.html">Blog</a></li>
-                <li><a href="../ani/brand/index.html">Brand kit</a></li>
-                <li><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Quickstart</a></li>
-                <li><a href="../../plugins.html">Plugins</a></li>
-                <li><a href="../index.html">All directions</a></li>
-              </ul>
-            </div>
-            <div class="an-foot-col">
-              <h2>Company</h2>
-              <ul>
-                <li><a href="../../index.html">Home</a></li>
-                <li><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></li>
-                <li><a href="https://github.com/eoinforker/ceruden/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a></li>
-              </ul>
-            </div>
-          </nav>
+          <div class="sm-foot-buttons">
+            <a class="sm-pill sm-pill--white sm-pill--lg" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download for macOS</a>
+            <a class="sm-pill sm-pill--ghost sm-pill--lg" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the docs</a>
+          </div>
         </div>
-        <div class="an-foot-bottom">
-          <p>Built on your machine. Nothing leaves unless you send it.</p>
+        <div class="sm-foot-grid">
+          <div class="sm-foot-brand">
+            <a class="sm-brand" href="#top" aria-label="Ceruden home">
+              <svg class="sm-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="sm-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
+              <span class="sm-word">ceruden</span>
+            </a>
+            <p>Memory and a workbench for agents. Built for your real app.</p>
+          </div>
+          <div class="sm-foot-col">
+            <h3>Product</h3>
+            <a href="#features">Studio</a>
+            <a href="#features">Canvas</a>
+            <a href="#review">Review</a>
+            <a href="#workflow">Agents</a>
+            <a href="#local">Local-first</a>
+          </div>
+          <div class="sm-foot-col">
+            <h3>Resources</h3>
+            <a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a>
+            <a href="../ani/blog/index.html">Den Notes</a>
+            <a href="../ani/brand/index.html">Brand kit</a>
+            <a href="../../plugins.html">Plugins</a>
+          </div>
+          <div class="sm-foot-col">
+            <h3>Ceruden</h3>
+            <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/eoinforker/ceruden/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>
+            <a href="../../index.html">Home</a>
+            <a href="../index.html">All directions</a>
+          </div>
+        </div>
+        <div class="sm-mega" aria-hidden="true">ceruden</div>
+        <div class="sm-foot-bottom">
+          <p>© 2026 Ceruden. MIT licensed. No cloud queue. No telemetry.</p>
           <p>Made with care, by Ceru and the den.</p>
         </div>
       </div>
