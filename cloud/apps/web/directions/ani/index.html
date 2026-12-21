@@ -8,11 +8,13 @@
     <meta name="theme-color" content="#24c0fe" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preload" href="./fonts/ani-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="../../assets/screens/studio-daylight.webp" />
     <link rel="stylesheet" href="../directions.css" />
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./home.css" />
     <script src="./motion.js"></script>
+    <script src="./home.js" defer></script>
     <script src="./script.js" defer></script>
   </head>
   <body class="an-page an-home">
@@ -115,6 +117,7 @@
 
       <section class="an-headline" aria-labelledby="an-title">
         <div class="an-wrap">
+          <p class="an-headline-kicker" data-reveal>Design engineering workspace</p>
           <h1 class="an-h1" id="an-title">
             <span class="an-h1-logo" data-reveal>
               <svg class="an-h1-fox" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="an-h1-nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg>
@@ -122,13 +125,14 @@
             </span>
             <span class="an-h1-tag" data-reveal="1">is a den of agents for your real app.</span>
           </h1>
+          <p class="an-headline-sub" data-reveal="2">Point at anything in your running app. The den reads the code, tokens and breakpoints and ships the change beside you.</p>
         </div>
       </section>
 
       <section class="an-info" id="features" aria-labelledby="info-title">
         <div class="an-wrap an-info-grid">
           <div class="an-info-copy">
-            <p class="an-kicker" data-reveal>Studio</p>
+            <p class="an-kicker an-kicker--chip" data-reveal><span class="an-chip an-chip--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 6.5-6 2.2L10.8 19z"/></svg></span>Studio</p>
             <h2 class="an-info-title" id="info-title" data-reveal>From a click to a reviewed pull request.</h2>
             <p data-reveal="1">Ceruden is a free, local-first design workspace. Click any element in your running app, say what should change, and the den edits the real code beside you.</p>
             <p data-reveal="1">Critic checks every pixel. Builder writes the fix. Ceru keeps watch while the tests run on your Mac.</p>
@@ -136,32 +140,43 @@
             <p data-reveal="2">MIT licensed. Your code, keys and sessions never leave your machine.</p>
             <div class="an-cta-row" data-reveal="3">
               <p class="an-cta-line">Get Ceruden for macOS.</p>
-              <a class="an-pill" id="get" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">
-                <span>Download for macOS</span>
-                <span class="an-pill-arrow" aria-hidden="true">→</span>
-              </a>
+              <div class="an-btn-row">
+                <a class="an-btn an-btn--blue" id="get" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">
+                  <span class="an-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg></span>
+                  <span class="an-btn-text">Download for macOS</span>
+                </a>
+                <a class="an-btn an-btn--ghost" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">
+                  <span class="an-btn-text">Read the docs</span>
+                  <span class="an-btn-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
               <p class="an-fine an-fine--blue">Free and open source. Download from GitHub Releases.</p>
             </div>
           </div>
           <div class="an-info-art" aria-hidden="true" data-reveal="1">
-            <div class="an-info-card">
-              <div class="an-info-card-top">
-                <span class="an-info-dots"><i></i><i></i><i></i></span>
-                <b>CheckoutCard.tsx</b>
-                <em>local</em>
+            <div class="an-info-scene">
+              <span class="an-corner an-corner--tl"></span><span class="an-corner an-corner--tr"></span><span class="an-corner an-corner--bl"></span><span class="an-corner an-corner--br"></span>
+              <div class="an-info-floating an-info-floating--a"><span>Critic</span><b>9.3</b></div>
+              <div class="an-info-card">
+                <div class="an-info-card-top">
+                  <span class="an-info-dots"><i></i><i></i><i></i></span>
+                  <b>CheckoutCard.tsx</b>
+                  <em>local</em>
+                </div>
+                <div class="an-info-task">
+                  <span>Note</span>
+                  <p>Make the checkout CTA a full pill with a lock icon and stronger contrast.</p>
+                </div>
+                <ul class="an-info-checks">
+                  <li><i>✓</i><b>Tokens</b><span>passed</span></li>
+                  <li><i>✓</i><b>Desktop 1440 · 820 · 390</b><span>passed</span></li>
+                  <li><i>✓</i><b>Contrast in Hazel</b><span>passed</span></li>
+                </ul>
+                <div class="an-info-agents">
+                  <span>Claude Code</span><span>Codex</span><span>Gemini CLI</span><span>OpenCode</span>
+                </div>
               </div>
-              <div class="an-info-task">
-                <span>Note</span>
-                <p>Make the checkout CTA a full pill with a lock icon and stronger contrast.</p>
-              </div>
-              <ul class="an-info-checks">
-                <li><i>✓</i><b>Tokens</b><span>passed</span></li>
-                <li><i>✓</i><b>Desktop 1440 · 820 · 390</b><span>passed</span></li>
-                <li><i>✓</i><b>Contrast in Hazel</b><span>passed</span></li>
-              </ul>
-              <div class="an-info-agents">
-                <span>Claude Code</span><span>Codex</span><span>Gemini CLI</span><span>OpenCode</span>
-              </div>
+              <div class="an-info-floating an-info-floating--b"><i></i>local session</div>
             </div>
             <img class="an-info-pet" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" draggable="false" loading="lazy" />
           </div>
@@ -170,33 +185,84 @@
 
       <section class="an-sec an-sec--den" id="den" aria-labelledby="den-title">
         <div class="an-wrap">
-          <p class="an-kicker an-kicker--light" data-reveal>Click-to-ship</p>
-          <h2 class="an-title" id="den-title" data-reveal>Change your app by pointing at it.</h2>
-          <div class="an-shift">
-            <div class="an-shift-visual">
-              <figure class="an-shift-frame" data-reveal>
-                <img data-shift-img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="The Ceruden studio with Critic reviewing a checkout CTA beside the live app" draggable="false" />
-              </figure>
-              <div class="an-shift-tiles" role="group" aria-label="Choose a view of Ceruden" data-reveal="1">
-                <button type="button" class="an-tile is-active" data-shift="studio" data-src="../../assets/screens/studio-daylight.webp" data-alt="The Ceruden studio with Critic reviewing a checkout CTA beside the live app" aria-pressed="true">
-                  <span>Studio</span>
-                </button>
-                <button type="button" class="an-tile" data-shift="canvas" data-src="../../assets/screens/blank-canvas.webp" data-alt="Ceruden Blank Canvas showing four generated homepage directions side by side" aria-pressed="false">
-                  <span>Canvas</span>
-                </button>
-                <button type="button" class="an-tile" data-shift="review" data-src="../../assets/screens/artifacts-genui.webp" data-alt="Ceruden review pins queued for agents on a checkout mockup" aria-pressed="false">
-                  <span>Review</span>
-                </button>
-                <button type="button" class="an-tile" data-shift="agents" data-src="../../assets/screens/harness-hud.webp" data-alt="The Ceruden Harness HUD with an agent hub, advisor concerns and multi-model fan-out" aria-pressed="false">
-                  <span>Agents</span>
-                </button>
+          <div class="an-sec-head">
+            <p class="an-kicker an-kicker--chip" data-reveal><span class="an-chip an-chip--ink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 17h6M17 14v6"/></svg></span>Click-to-ship</p>
+            <h2 class="an-title" id="den-title" data-reveal>Change your app by pointing at it.</h2>
+            <p class="an-sec-lede" data-reveal="1">Four views of one workspace. Open a card to see how the den works.</p>
+          </div>
+          <div class="an-steps" data-steps data-reveal="1">
+            <article class="an-step is-active" data-step>
+              <button type="button" class="an-step-head" aria-expanded="true" aria-controls="step-body-1">
+                <span class="an-step-icon an-step-icon--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 6.5-6 2.2L10.8 19z"/></svg></span>
+                <span class="an-step-title"><b>Studio</b><em>Point. Say it. Shipped.</em></span>
+                <span class="an-step-toggle" aria-hidden="true">+</span>
+              </button>
+              <div class="an-step-body" id="step-body-1">
+                <p>Click an element and say what should change. The den reads the region, the tokens and the code, then makes the edit where it lives.</p>
+                <ul class="an-step-list">
+                  <li><i aria-hidden="true">✓</i>Reads the live DOM, tokens and styles</li>
+                  <li><i aria-hidden="true">✓</i>Critic checks every breakpoint</li>
+                  <li><i aria-hidden="true">✓</i>You approve in the preview</li>
+                </ul>
+                <div class="an-step-shot an-step-shot--blue">
+                  <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio with Critic reviewing a checkout CTA beside the live app" loading="lazy" draggable="false" />
+                </div>
               </div>
-            </div>
-            <div class="an-shift-copy" data-reveal="1">
-              <p class="an-bigp">Real edits, right in place.</p>
-              <p>Click an element and say what should change. The den reads the region, the tokens and the code, then makes the edit where it lives.</p>
-              <p>Critic checks every pass against your breakpoints. Builder writes the fix. You approve the result in the preview.</p>
-            </div>
+            </article>
+            <article class="an-step" data-step>
+              <button type="button" class="an-step-head" aria-expanded="false" aria-controls="step-body-2">
+                <span class="an-step-icon an-step-icon--green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="16" rx="1.5"/><rect x="13" y="4" width="7" height="9" rx="1.5"/></svg></span>
+                <span class="an-step-title"><b>Canvas</b><em>Four directions before lunch.</em></span>
+                <span class="an-step-toggle" aria-hidden="true">+</span>
+              </button>
+              <div class="an-step-body" id="step-body-2">
+                <p>Sketch four directions side by side before there is a repo. Compare them, pick a winner and promote it into a real project.</p>
+                <ul class="an-step-list">
+                  <li><i aria-hidden="true">✓</i>Four generated directions side by side</li>
+                  <li><i aria-hidden="true">✓</i>Live preview surface on every artboard</li>
+                  <li><i aria-hidden="true">✓</i>Promote the winner into a real project</li>
+                </ul>
+                <div class="an-step-shot an-step-shot--green">
+                  <img src="../../assets/screens/blank-canvas.webp" width="1280" height="778" alt="Ceruden Blank Canvas showing four generated homepage directions side by side" loading="lazy" draggable="false" />
+                </div>
+              </div>
+            </article>
+            <article class="an-step" data-step>
+              <button type="button" class="an-step-head" aria-expanded="false" aria-controls="step-body-3">
+                <span class="an-step-icon an-step-icon--pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg></span>
+                <span class="an-step-title"><b>Review</b><em>Pins that turn into pull requests.</em></span>
+                <span class="an-step-toggle" aria-hidden="true">+</span>
+              </button>
+              <div class="an-step-body" id="step-body-3">
+                <p>Drop a box on any screenshot, leave a note and send every pin to the den as one structured task. Builder and Motion pick it up from there.</p>
+                <ul class="an-step-list">
+                  <li><i aria-hidden="true">✓</i>Pin notes to the exact pixel</li>
+                  <li><i aria-hidden="true">✓</i>Send notes as one structured task</li>
+                  <li><i aria-hidden="true">✓</i>Critic reviews the result before you see it</li>
+                </ul>
+                <div class="an-step-shot an-step-shot--pink">
+                  <img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="Ceruden review pins queued for agents on a checkout mockup" loading="lazy" draggable="false" />
+                </div>
+              </div>
+            </article>
+            <article class="an-step" data-step>
+              <button type="button" class="an-step-head" aria-expanded="false" aria-controls="step-body-4">
+                <span class="an-step-icon an-step-icon--violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/></svg></span>
+                <span class="an-step-title"><b>Agents</b><em>Every worker in one calm HUD.</em></span>
+                <span class="an-step-toggle" aria-hidden="true">+</span>
+              </button>
+              <div class="an-step-body" id="step-body-4">
+                <p>Bring Claude Code, Codex, Gemini CLI or OpenCode. See who is working, what they are checking and when one of them needs a decision.</p>
+                <ul class="an-step-list">
+                  <li><i aria-hidden="true">✓</i>Claude Code, Codex, Gemini CLI or OpenCode</li>
+                  <li><i aria-hidden="true">✓</i>Advisor concerns and multi-model fan-out</li>
+                  <li><i aria-hidden="true">✓</i>Tests rerun locally as they go</li>
+                </ul>
+                <div class="an-step-shot an-step-shot--violet">
+                  <img src="../../assets/screens/harness-hud.webp" width="1440" height="875" alt="The Ceruden Harness HUD with an agent hub, advisor concerns and multi-model fan-out" loading="lazy" draggable="false" />
+                </div>
+              </div>
+            </article>
           </div>
         </div>
         <div class="an-ticker" aria-hidden="true">
@@ -209,153 +275,182 @@
 
       <section class="an-sec an-sec--portable" id="screens" aria-labelledby="portable-title">
         <div class="an-wrap">
-          <p class="an-kicker" data-reveal>Phone companion</p>
-          <h2 class="an-title" id="portable-title" data-reveal>Pocket-sized.</h2>
-        </div>
-        <div class="an-carousel-wrap" data-reveal="1">
-          <ul class="an-carousel" data-carousel aria-label="Ceruden desktop and phone companion">
-            <li class="an-slide an-slide--cream">
-              <span class="an-slide-tag">Studio</span>
-              <figure class="an-slide-art tilt-left"><img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Ceruden Studio workspace" loading="lazy" draggable="false" /></figure>
-              <p class="an-slide-note">The whole workspace in one calm window.</p>
-            </li>
-            <li class="an-slide an-slide--blue">
-              <span class="an-slide-tag an-slide-tag--white">Phone</span>
-              <div class="an-slide-phone" aria-hidden="true">
-                <div class="an-phone">
-                  <div class="an-phone-screen">
-                    <div class="an-ph-status"><b>9:41</b><i></i><span>5G</span></div>
-                    <div class="an-ph-title">Fix the checkout CTA</div>
-                    <div class="an-ph-sub"><span class="an-ph-dot"></span>CheckoutCard.tsx <em>+42 −14</em></div>
-                    <div class="an-ph-card">
-                      <span>ACME CHECKOUT</span>
-                      <b>Shipping address</b>
-                      <div class="an-ph-row"><i>Berlin</i><i>10115</i></div>
-                      <div class="an-ph-row"><i>Express</i><i>$12.00</i></div>
-                      <div class="an-ph-btn">Continue to payment</div>
+          <div class="an-portable-head">
+            <div>
+              <p class="an-kicker an-kicker--chip" data-reveal><span class="an-chip an-chip--sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span>Phone companion</p>
+              <h2 class="an-title" id="portable-title" data-reveal>Small enough to carry.</h2>
+            </div>
+            <div class="an-portable-side" data-reveal="1">
+              <p>The phone companion stays in step with your Mac over an encrypted link. Read Critic's notes, approve a fix and keep moving.</p>
+              <span class="an-mono-tag">Real captures of the workspace</span>
+            </div>
+          </div>
+          <div class="an-cards" data-reveal="1">
+            <article class="an-card an-card--sky">
+              <div class="an-card-scene an-card-scene--one" aria-hidden="true">
+                <span class="an-scene-chip">studio.tsx</span>
+                <div class="an-card-window">
+                  <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="" loading="lazy" draggable="false" />
+                </div>
+              </div>
+              <div class="an-card-body">
+                <span class="an-card-label"><i aria-hidden="true"></i>Studio</span>
+                <h3>The whole workspace in one calm window.</h3>
+                <p>Point at an element, read the note and watch Critic, Builder and Motion edit the real code beside your preview.</p>
+                <ul class="an-pixel-list">
+                  <li><i aria-hidden="true"></i>Live DOM, tokens and breakpoints</li>
+                  <li><i aria-hidden="true"></i>Checks at 1440, 820 and 390</li>
+                </ul>
+              </div>
+            </article>
+            <article class="an-card an-card--cream">
+              <div class="an-card-scene an-card-scene--two" aria-hidden="true">
+                <span class="an-scene-chip">local · encrypted</span>
+                <div class="an-card-phone">
+                  <div class="an-phone">
+                    <div class="an-phone-screen">
+                      <div class="an-ph-status"><b>9:41</b><i></i><span>5G</span></div>
+                      <div class="an-ph-title">Den status</div>
+                      <div class="an-ph-sub"><span class="an-ph-dot"></span>Local Mac <em>3 running</em></div>
+                      <ul class="an-ph-list">
+                        <li><i class="is-run"></i><b>Polish the checkout CTA</b><span>working · 2m</span></li>
+                        <li><i class="is-done">✓</i><b>Pricing page layout</b><span>PR ready · +86 −0</span></li>
+                        <li><i class="is-wait"></i><b>Review notes on mobile</b><span>waiting on you</span></li>
+                        <li><i class="is-queue"></i><b>Search empty state</b><span>queued</span></li>
+                      </ul>
+                      <div class="an-ph-merge">Open the den</div>
                     </div>
-                    <div class="an-ph-checks">
-                      <span><i>✓</i> Checks <b>5 of 5</b></span>
-                      <span><i>✓</i> Reviews <b>Critic approved</b></span>
-                    </div>
-                    <div class="an-ph-merge">Squash and merge</div>
                   </div>
                 </div>
               </div>
-              <p class="an-slide-note an-slide-note--white">Approve from the queue.</p>
-            </li>
-            <li class="an-slide an-slide--lime">
-              <span class="an-slide-tag">Canvas</span>
-              <figure class="an-slide-art tilt-right"><img src="../../assets/screens/blank-canvas.webp" width="1280" height="778" alt="Ceruden Blank Canvas with four generated directions" loading="lazy" draggable="false" /></figure>
-              <p class="an-slide-note an-slide-note--white">Four directions before lunch.</p>
-            </li>
-            <li class="an-slide an-slide--pink">
-              <span class="an-slide-tag">Review</span>
-              <figure class="an-slide-art tilt-left"><img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="Ceruden review pins queued for a coding agent" loading="lazy" draggable="false" /></figure>
-              <p class="an-slide-note an-slide-note--white">Pins that turn into pull requests.</p>
-            </li>
-            <li class="an-slide an-slide--ink">
-              <span class="an-slide-tag an-slide-tag--white">Agents</span>
-              <figure class="an-slide-art tilt-right"><img src="../../assets/screens/harness-hud.webp" width="1440" height="875" alt="The Ceruden Harness HUD with parallel agents" loading="lazy" draggable="false" /></figure>
-              <p class="an-slide-note an-slide-note--white">Every worker in one calm HUD.</p>
-            </li>
-          </ul>
-        </div>
-        <div class="an-wrap an-portable-foot">
-          <div class="an-desc" data-reveal>
-            <p class="an-bigp">Small enough to carry.</p>
-            <p>The phone companion stays in step with your Mac over an encrypted link. Read Critic's notes, approve a fix and keep moving.</p>
-            <p>Nothing queues in the cloud. Your laptop and phone talk directly.</p>
-            <p class="an-fine">Real captures of the Ceruden workspace.</p>
-          </div>
-          <div class="an-car-nav" data-reveal="1">
-            <button type="button" class="an-car-btn" data-car-prev aria-label="Previous slide">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-            </button>
-            <button type="button" class="an-car-btn" data-car-next aria-label="Next slide">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-            </button>
+              <div class="an-card-body">
+                <span class="an-card-label"><i aria-hidden="true"></i>Phone</span>
+                <h3>Approve from the queue.</h3>
+                <p>The phone companion stays in step over an encrypted link. Read notes, approve a fix and keep moving.</p>
+                <ul class="an-pixel-list">
+                  <li><i aria-hidden="true"></i>Direct link, no cloud queue</li>
+                  <li><i aria-hidden="true"></i>Den status in your pocket</li>
+                </ul>
+              </div>
+            </article>
+            <article class="an-card an-card--lilac">
+              <div class="an-card-scene an-card-scene--three" aria-hidden="true">
+                <span class="an-scene-chip">canvas · four directions</span>
+                <div class="an-card-window">
+                  <img src="../../assets/screens/blank-canvas.webp" width="1280" height="778" alt="" loading="lazy" draggable="false" />
+                </div>
+              </div>
+              <div class="an-card-body">
+                <span class="an-card-label"><i aria-hidden="true"></i>Canvas</span>
+                <h3>Four directions before lunch.</h3>
+                <p>Sketch four directions side by side before there is a repo. Pick a winner and promote it into a real project.</p>
+                <ul class="an-pixel-list">
+                  <li><i aria-hidden="true"></i>Four live artboards at once</li>
+                  <li><i aria-hidden="true"></i>Promote the winner in one click</li>
+                </ul>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
       <section class="an-sec an-sec--notes" id="notes" aria-labelledby="notes-title">
         <div class="an-wrap">
-          <p class="an-kicker an-kicker--pink" data-reveal>Review</p>
-          <h2 class="an-title" id="notes-title" data-reveal>Critic's got notes.</h2>
-          <div class="an-reel" data-reel data-reveal="1">
-            <div class="an-reel-stage">
-              <figure class="an-reel-slide is-active" data-reel-slide>
-                <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Critic reviewing a checkout button beside the live app" loading="lazy" draggable="false" />
-                <figcaption><b>Critic reads the layer tree.</b><span>Pinned to the exact element, with file and viewport.</span></figcaption>
-              </figure>
-              <figure class="an-reel-slide" data-reel-slide>
-                <img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="Two review pins queued for an agent on a checkout mockup" loading="lazy" draggable="false" />
-                <figcaption><b>Notes land on the pixel.</b><span>Two open pins go straight to the den as one task.</span></figcaption>
-              </figure>
-              <figure class="an-reel-slide" data-reel-slide>
-                <img src="../../assets/screens/harness-hud.webp" width="1440" height="875" alt="Parallel agents and an advisor concern in the Harness HUD" loading="lazy" draggable="false" />
-                <figcaption><b>The den fans out.</b><span>Builder and Motion run in parallel. Tests rerun as they go.</span></figcaption>
-              </figure>
-              <figure class="an-reel-slide" data-reel-slide>
-                <img src="../../assets/screens/hero-daylight.webp" width="1440" height="873" alt="A reviewed checkout flow with the phone preview in step" loading="lazy" draggable="false" />
-                <figcaption><b>One reviewed pull request.</b><span>Check every breakpoint, then merge on your terms.</span></figcaption>
-              </figure>
-              <span class="an-reel-live" aria-hidden="true"><i></i>den reel</span>
-              <button type="button" class="an-reel-big" data-reel-toggle aria-label="Play the Ceruden reel">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
-              </button>
-            </div>
-            <div class="an-reel-bar">
-              <button type="button" class="an-reel-play" data-reel-toggle aria-label="Play the Ceruden reel" aria-pressed="false">
-                <svg class="ico-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
-                <svg class="ico-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-              </button>
-              <span class="an-reel-time" data-reel-time>0:00</span>
-              <span class="an-reel-track" aria-hidden="true"><i class="an-reel-fill" data-reel-fill></i></span>
-              <span class="an-reel-time">0:13</span>
-              <span class="an-reel-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            </div>
+          <div class="an-sec-head">
+            <p class="an-kicker an-kicker--chip" data-reveal><span class="an-chip an-chip--pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg></span>Review</p>
+            <h2 class="an-title" id="notes-title" data-reveal>Critic's got notes.</h2>
+            <p class="an-sec-lede" data-reveal="1">Every note is measured. Every fix is checked again.</p>
           </div>
-          <div class="an-desc an-notes-desc" data-reveal>
-            <p class="an-bigp">Casual agents. Serious craft.</p>
-            <p>Critic catches clipped modals, weak contrast and missing focus rings, then pins a precise note to the element.</p>
-            <p>Builder and Motion make the fix while tests rerun on every change, on your machine, as you watch.</p>
-            <p class="an-fine">Real screens from Ceruden. Your app stays yours.</p>
+          <div class="an-critic-grid" data-reveal="1">
+            <div class="an-reel" data-reel>
+              <div class="an-reel-stage">
+                <figure class="an-reel-slide is-active" data-reel-slide>
+                  <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="Critic reviewing a checkout button beside the live app" loading="lazy" draggable="false" />
+                  <figcaption><b>Critic reads the layer tree.</b><span>Pinned to the exact element, with file and viewport.</span></figcaption>
+                </figure>
+                <figure class="an-reel-slide" data-reel-slide>
+                  <img src="../../assets/screens/artifacts-genui.webp" width="1280" height="778" alt="Two review pins queued for an agent on a checkout mockup" loading="lazy" draggable="false" />
+                  <figcaption><b>Notes land on the pixel.</b><span>Two open pins go straight to the den as one task.</span></figcaption>
+                </figure>
+                <figure class="an-reel-slide" data-reel-slide>
+                  <img src="../../assets/screens/harness-hud.webp" width="1440" height="875" alt="Parallel agents and an advisor concern in the Harness HUD" loading="lazy" draggable="false" />
+                  <figcaption><b>The den fans out.</b><span>Builder and Motion run in parallel. Tests rerun as they go.</span></figcaption>
+                </figure>
+                <figure class="an-reel-slide" data-reel-slide>
+                  <img src="../../assets/screens/hero-daylight.webp" width="1440" height="873" alt="A reviewed checkout flow with the phone preview in step" loading="lazy" draggable="false" />
+                  <figcaption><b>One reviewed pull request.</b><span>Check every breakpoint, then merge on your terms.</span></figcaption>
+                </figure>
+                <span class="an-reel-live" aria-hidden="true"><i></i>den reel</span>
+                <button type="button" class="an-reel-big" data-reel-toggle aria-label="Play the Ceruden reel">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
+                </button>
+              </div>
+              <div class="an-reel-bar">
+                <button type="button" class="an-reel-play" data-reel-toggle aria-label="Play the Ceruden reel" aria-pressed="false">
+                  <svg class="ico-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
+                  <svg class="ico-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                </button>
+                <span class="an-reel-time" data-reel-time>0:00</span>
+                <span class="an-reel-track" aria-hidden="true"><i class="an-reel-fill" data-reel-fill></i></span>
+                <span class="an-reel-time">0:13</span>
+                <span class="an-reel-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              </div>
+            </div>
+            <aside class="an-review-panel" aria-label="Sample Critic review">
+              <div class="an-review-top">
+                <span class="an-info-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <b>Critic · round 2</b>
+                <em>9.3</em>
+              </div>
+              <ul class="an-review-rows">
+                <li><span class="an-review-ic an-review-ic--ok" aria-hidden="true">✓</span><div><b>Contrast in Hazel</b><span>Passed 9.3 to 7.1</span></div><em>fixed</em></li>
+                <li><span class="an-review-ic an-review-ic--warn" aria-hidden="true">!</span><div><b>Focus ring on button.cta</b><span>Missing at 390</span></div><em>open</em></li>
+                <li><span class="an-review-ic an-review-ic--fix" aria-hidden="true">↗</span><div><b>Modal clips at 820</b><span>Builder pinned the fix</span></div><em>fixed</em></li>
+              </ul>
+              <div class="an-review-foot"><span>5 of 5 checks passing</span><i aria-hidden="true"></i></div>
+            </aside>
+          </div>
+          <div class="an-notes-quote" data-reveal>
+            <p class="an-quote">Casual agents. Serious craft.</p>
+            <div class="an-notes-copy">
+              <p>Critic catches clipped modals, weak contrast and missing focus rings, then pins a precise note to the element.</p>
+              <p>Builder and Motion make the fix while tests rerun on every change, on your machine, as you watch.</p>
+              <p class="an-fine">Real screens from Ceruden. Your app stays yours.</p>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="an-sec an-sec--local" id="local" aria-labelledby="local-title">
+        <div class="an-local-bg" aria-hidden="true"></div>
         <div class="an-wrap">
-          <p class="an-kicker an-kicker--light" data-reveal>Local-first</p>
-          <h2 class="an-title" id="local-title" data-reveal>Independent by default.</h2>
-          <div class="an-local-stage">
-            <figure class="an-local-desk" data-reveal>
-              <img src="../../assets/screens/hero-daylight.webp" width="1440" height="873" alt="The Ceruden desktop workspace with a live checkout preview and the phone companion beside it" loading="lazy" draggable="false" />
-            </figure>
-            <div class="an-phone an-local-phone" aria-hidden="true" data-reveal="1">
-              <div class="an-phone-screen">
-                <div class="an-ph-status"><b>9:41</b><i></i><span>5G</span></div>
-                <div class="an-ph-title">Den status</div>
-                <div class="an-ph-sub"><span class="an-ph-dot"></span>Local Mac <em>3 running</em></div>
-                <ul class="an-ph-list">
-                  <li><i class="is-run"></i><b>Polish the checkout CTA</b><span>working · 2m</span></li>
-                  <li><i class="is-done">✓</i><b>Pricing page layout</b><span>PR ready · +86 −0</span></li>
-                  <li><i class="is-wait"></i><b>Review notes on mobile</b><span>waiting on you</span></li>
-                  <li><i class="is-queue"></i><b>Search empty state</b><span>queued</span></li>
-                </ul>
-                <div class="an-ph-merge">Open the den</div>
+          <div class="an-cta-card" data-reveal>
+            <span class="an-corner an-corner--tl"></span><span class="an-corner an-corner--tr"></span><span class="an-corner an-corner--bl"></span><span class="an-corner an-corner--br"></span>
+            <div class="an-cta-pixels an-cta-pixels--left" aria-hidden="true"></div>
+            <div class="an-cta-pixels an-cta-pixels--right" aria-hidden="true"></div>
+            <div class="an-cta-inner">
+              <p class="an-kicker an-kicker--chip"><span class="an-chip an-chip--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V8a4 4 0 018 0v2"/></svg></span>Local-first</p>
+              <h2 class="an-title" id="local-title">Your den stays on your machine.</h2>
+              <p class="an-cta-lede">Queue a task and walk away. Agents run locally on your Mac and leave reviewed pull requests behind.</p>
+              <div class="an-btn-row an-btn-row--center">
+                <a class="an-btn an-btn--blue" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">
+                  <span class="an-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg></span>
+                  <span class="an-btn-text">Download for macOS</span>
+                </a>
+                <a class="an-btn an-btn--ghost" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">
+                  <span class="an-btn-text">Read the docs</span>
+                  <span class="an-btn-arrow" aria-hidden="true">↗</span>
+                </a>
               </div>
+              <div class="an-prompt-bar" aria-label="License and privacy">
+                <span>MIT licensed · Free forever · No account</span>
+                <i aria-hidden="true">✓</i>
+              </div>
+              <p class="an-cta-note">No cloud queue. No telemetry. Your code, keys and sessions never leave your machine.</p>
             </div>
-          </div>
-          <div class="an-local-copy" data-reveal>
-            <p class="an-bigp">Your den keeps working.</p>
-            <p>Queue a task and walk away. Agents run locally on your Mac and leave reviewed pull requests behind.</p>
-            <p>No account. No cloud queue. No telemetry. MIT licensed, yours to fork.</p>
+            <img class="an-cta-pet" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
           </div>
         </div>
-        <img class="an-peek" src="../../assets/mascots/F1.webp" width="512" height="512" alt="" aria-hidden="true" loading="lazy" draggable="false" />
       </section>
     </main>
 
@@ -407,6 +502,7 @@
           <p>Made with care, by Ceru and the den.</p>
         </div>
       </div>
+      <div class="an-foot-pixels" aria-hidden="true">ceruden</div>
     </footer>
   </body>
 </html>
