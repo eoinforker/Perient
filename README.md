@@ -20,7 +20,7 @@
   &nbsp;·&nbsp;
   <a href="#install"><b>Install</b></a>
   &nbsp;·&nbsp;
-  <a href="https://ceruden.com/plugins.html"><b>Plugins</b></a>
+  <a href="https://ceruden.com/plugins/"><b>Plugins</b></a>
   &nbsp;·&nbsp;
   <a href="docs/PERIENT.md"><b>Docs</b></a>
 </p>

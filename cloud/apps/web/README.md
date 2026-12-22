@@ -12,10 +12,12 @@ Static site for Ceruden: plain HTML, CSS and JavaScript with no dependencies and
 - `tour.js`, `tour.css`, the four steps, feature rows, places and notes on the home page
 - `scenes.css`, the six app scenes beside the feature lists
 - `dots.js`, `foot.css`, pictures made of dots (`[data-dots]`) and the footer shared by the home page, blog and brand kit
-- `plugins.html`, `plugins.js`, `site.css`, `site.js`, `styles.css`, `idle-den.js`, `assets/plugins-catalog.js`, searchable plugin directory
+- `source/`, the text of the docs and privacy pages. `node source/build.mjs` turns it into `docs/`, `plugins/`, `download.html`, `privacy.html`, `404.html`, `sitemap.xml` and `robots.txt`, reusing the header and footer of `index.html`. Run it after changing `source/`, `index.html` or a plugin in `/plugins`, and commit the result
+- `docs/docs.css`, `docs/docs.js`, `plugins/plugins.css`, `plugins/plugins.js`, written by hand
+- `assets/plugins/`, pictures of each plugin running
 - `assets/screens/app-*.webp`, captures of the real app with demo data
 - `assets/mascots/*.webp`, the twenty companions
-- `_headers`, strict Content-Security-Policy and cache headers. Inline `style=""` is blocked, so set per-element values with classes or from JS. If you change the inline theme script in `plugins.html`, update its `sha256` in `_headers`. Files in `assets/` are cached for a year, so give changed files a new name
+- `_headers`, strict Content-Security-Policy and cache headers. Inline `style=""` is blocked, so set per-element values with classes or from JS. Files in `assets/` are cached for a year, so give changed files a new name
 - `index.md`, `llms.txt`, plain text descriptions of the product
 
 ## Local preview

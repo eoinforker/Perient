@@ -107,8 +107,17 @@ h2 { font: 420 clamp(38px, 5vw, 68px)/1.02 var(--serif); letter-spacing: -0.03em
 .peep img { width: 100%; transform: translateY(26%); transition: transform 0.5s var(--pop), filter 0.3s; filter: saturate(0.75) brightness(0.72); }
 .peep.is-on img { transform: translateY(1.5%) scale(1.04); filter: none; transform-origin: bottom; }
 .js .shelves:not(.is-in) .peep img { transform: translateY(105%); }
-.who { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; min-height: 34px; margin-top: 34px; font-size: 21px; color: var(--mist); text-align: center; }
-.who b { font: 400 21px var(--display); color: var(--cream); }
+.who { display: grid; gap: 10px; width: min(620px, 100%); min-height: 292px; margin: 34px auto 0; align-content: start; font-size: 17.5px; line-height: 1.45; }
+.who b { display: block; font: 400 21px var(--display); color: var(--cream); }
+.w-name { margin-bottom: 14px; text-align: center; color: var(--mist); }
+.w-name span { display: block; margin-top: 4px; }
+.w-ask, .w-reply { max-width: 84%; padding: 13px 18px; border-radius: 20px; text-wrap: pretty; animation: say 0.45s var(--out) both; }
+.w-ask { justify-self: end; background: var(--sky); color: #fff; }
+.w-reply { justify-self: start; background: var(--night-2); animation-delay: 0.16s; }
+.w-left { justify-self: start; display: flex; align-items: center; gap: 9px; padding: 4px 18px; color: var(--mist); font-size: 16px; animation: say 0.45s var(--out) 0.32s both; }
+.w-left::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #58b98a; }
+@keyframes say { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .who > * { animation: none; } }
 
 /* The run */
 .run .head { max-width: 900px; }
@@ -234,7 +243,7 @@ h2 { font: 420 clamp(38px, 5vw, 68px)/1.02 var(--serif); letter-spacing: -0.03em
   .hero-copy > p { font-size: 18px; margin: 22px auto 26px; }
   .stage { margin-top: 92px; }
   .head p { font-size: 17px; }
-  .who { flex-direction: column; align-items: center; min-height: 92px; font-size: 18px; }
+  .who { min-height: 330px; font-size: 17px; }
   .art { height: 330px; }
   .boards { zoom: 0.62; }
   .card h3 { font-size: 26px; }

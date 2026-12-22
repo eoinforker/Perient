@@ -186,6 +186,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .reel-row { animation: reel 72s linear infinite; }
   .reel-row + .reel-row { animation-direction: reverse; animation-duration: 84s; }
+  .reel-row:nth-child(3) { animation-direction: normal; animation-duration: 78s; }
   .reel:hover .reel-row { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) {

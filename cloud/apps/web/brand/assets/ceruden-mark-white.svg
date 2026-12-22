@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ceru the fox">
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke="#ffffff" stroke-width="7.5"/>
-    <path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke="#ffffff" stroke-width="3.8"/>
-    <path d="M28.3 42.5 H35.7 L32 48.3 Z" fill="#e2703a" stroke="#e2703a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M24 22 L16 10 L8 26.8 V30 L32 54 L56 30 V26.8 L48 10 L40 22" stroke="#ffffff" stroke-width="8"/>
+    <path d="M18.8 29.6 q3.2 3 6.4 0 M38.8 29.6 q3.2 3 6.4 0" stroke="#ffffff" stroke-width="4"/>
+    <path d="M28.8 40.8 H35.2 L32 45 Z" fill="#e2703a" stroke="#e2703a" stroke-width="3" stroke-linejoin="round"/>
   </g>
 </svg>

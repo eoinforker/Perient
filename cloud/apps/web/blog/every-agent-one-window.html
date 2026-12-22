@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Every agent, one window | Ceruden blog</title>
     <meta name="description" content="Why we stopped picking one coding agent and started running all of them." />
+    <link rel="canonical" href="https://ceruden.com/blog/every-agent-one-window.html" />
     <meta name="theme-color" content="#8a2550" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Ceruden" />
@@ -26,15 +27,15 @@
     <a class="skip" href="#main">Skip to content</a>
     <header class="nav" data-nav>
       <div class="nav-in">
-        <a class="brand" href="../" aria-label="Ceruden home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg><span>ceruden</span></a>
-        <nav class="nav-links" aria-label="Primary"><a href="../#run">Agents</a><a href="../#den">Bots</a><a href="../#work">Features</a><a href="./" aria-current="page">Blog</a><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a></nav>
+        <a class="brand" href="../" aria-label="Ceruden home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 22 L16 10 L8 26.8 V30 L32 54 L56 30 V26.8 L48 10 L40 22" stroke-width="8"/><path d="M18.8 29.6 q3.2 3 6.4 0 M38.8 29.6 q3.2 3 6.4 0" stroke-width="4"/><path class="nose" d="M28.8 40.8 H35.2 L32 45 Z" stroke-width="2.8"/></g></svg><span>ceruden</span></a>
+        <nav class="nav-links" aria-label="Primary"><a href="../#run">Agents</a><a href="../#den">Bots</a><a href="/plugins/">Plugins</a><a href="/pricing">Pricing</a><a href="./" aria-current="page">Blog</a><a href="/docs/">Docs</a></nav>
         <div class="nav-end">
           <a class="nav-gh" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn-cream btn-sm" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download</a>
+          <a class="btn btn-cream btn-sm" href="/download">Download</a>
           <button type="button" class="menu" aria-expanded="false" aria-controls="sheet" aria-label="Open menu" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
         </div>
       </div>
-      <nav class="sheet" id="sheet" aria-label="Mobile" hidden><a href="../#run">Agents</a><a href="../#den">Bots</a><a href="../#work">Features</a><a href="./" aria-current="page">Blog</a><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></nav>
+      <nav class="sheet" id="sheet" aria-label="Mobile" hidden><a href="../#run">Agents</a><a href="../#den">Bots</a><a href="/plugins/">Plugins</a><a href="/pricing">Pricing</a><a href="./" aria-current="page">Blog</a><a href="/docs/">Docs</a><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></nav>
     </header>
 
 
@@ -51,7 +52,7 @@
         </header>
         <div class="paper">
           <div class="prose">
-            <p class="lead">For a while we argued about which coding agent was best. Then we noticed we all had four terminals open anyway.</p><p>One was good at tricky refactors. One was fast. One was already paid for. So the real question was never which one to use. It was how to keep track of them all without losing your place.</p><h2>One copy of the repo each</h2><p>Ceruden gives every task its own git worktree. That is a separate folder on its own branch, sharing the same history. Three agents can edit the same file at the same time and nobody overwrites anybody.</p><figure><img src="../assets/screens/app-agents.webp" width="2880" height="1800" alt="The Ceruden window with three workspaces and three bots in the sidebar and a finished Claude Code chat in the middle" loading="lazy" /><figcaption>Three tasks, three agents. The bell means one is ready for you.</figcaption></figure><p>The sidebar tells you what matters: who is working, who is done, and who needs an answer. You go where the bell is.</p><h2>Race them, or split the job</h2><p>Sometimes you want three attempts at the same bug, so you can keep the best one. Sometimes you want one big job cut into pieces. Both work, because a workspace is cheap to make and easy to throw away.</p><h2>Bring what you have</h2><p>Claude Code, Codex, Cursor CLI, Gemini CLI, OpenCode, Grok and more than twenty others are set up out of the box. If yours is not on the list but runs in a terminal, it will run in Ceruden. You keep your own plans and logins. We do not sell you tokens.</p><p>Then you read the diff, leave notes on the lines you do not like, and open the pull request. That part is still yours. We think it should be.</p>
+            <p class="lead">For a while we argued about which coding agent was best. Then we noticed we all had four terminals open anyway.</p><p>One was good at tricky refactors. One was fast. One was already paid for. So the real question was never which one to use. It was how to keep track of them all without losing your place.</p><h2>One copy of the repo each</h2><p>Ceruden gives every task its own git worktree. That is a separate folder on its own branch, sharing the same history. Three agents can edit the same file at the same time and nobody overwrites anybody.</p><figure><img src="../assets/screens/app-agents.webp" width="2880" height="1800" alt="The Ceruden window with three workspaces and three bots in the sidebar and a finished Claude Code chat in the middle" loading="lazy" /><figcaption>Three tasks, three agents. The bell means one is ready for you.</figcaption></figure><p>The sidebar tells you what matters: who is working, who is done, and who needs an answer. You go where the bell is.</p><h2>Race them, or split the job</h2><p>Sometimes you want three attempts at the same bug, so you can keep the best one. Sometimes you want one big job cut into pieces. Both work, because a workspace is cheap to make and easy to throw away.</p><h2>Bring what you have</h2><p>Claude Code, Codex, Cursor CLI, Gemini CLI, OpenCode, Grok and more than thirty others are set up out of the box. If yours is not on the list but runs in a terminal, it will run in Ceruden. You keep your own plans and logins. We do not sell you tokens.</p><p>Then you read the diff, leave notes on the lines you do not like, and open the pull request. That part is still yours. We think it should be.</p>
             <p class="by">Written by the Ceruden team</p>
           </div>
         </div>
@@ -89,11 +90,11 @@
     <footer class="foot">
       <div class="wrap">
         <div class="foot-in">
-          <div class="foot-id"><a class="brand" href="../" aria-label="Ceruden home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20" stroke-width="7.5"/><path d="M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0" stroke-width="3.8"/><path class="nose" d="M28.3 42.5 H35.7 L32 48.3 Z" stroke-width="2.8"/></g></svg><span>ceruden</span></a><p>All your coding agents, working at once.</p></div>
+          <div class="foot-id"><a class="brand" href="../" aria-label="Ceruden home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 22 L16 10 L8 26.8 V30 L32 54 L56 30 V26.8 L48 10 L40 22" stroke-width="8"/><path d="M18.8 29.6 q3.2 3 6.4 0 M38.8 29.6 q3.2 3 6.4 0" stroke-width="4"/><path class="nose" d="M28.8 40.8 H35.2 L32 45 Z" stroke-width="2.8"/></g></svg><span>ceruden</span></a><p>All your coding agents, working at once.</p></div>
           <nav class="foot-nav" aria-label="Footer">
-            <div><b>Product</b><a href="../#run">Agents</a><a href="../#den">Bots</a><a href="../#work">Features</a><a href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Download</a></div>
-            <div><b>Learn</b><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a><a href="../blog/">Blog</a><a href="../plugins.html">Plugins</a><a href="https://github.com/eoinforker/ceruden/releases" target="_blank" rel="noopener">Releases</a></div>
-            <div><b>Project</b><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/eoinforker/ceruden/issues" target="_blank" rel="noopener">Report a bug</a><a href="../brand/">Brand</a><a href="https://github.com/eoinforker/ceruden/blob/main/LICENSE" target="_blank" rel="noopener">License</a></div>
+            <div><b>Product</b><a href="../#run">Agents</a><a href="../#den">Bots</a><a href="../#work">Features</a><a href="/plugins/">Plugins</a><a href="/pricing">Pricing</a><a href="/download">Download</a></div>
+            <div><b>Learn</b><a href="/docs/">Docs</a><a href="/docs/first-session">First session</a><a href="/docs/commands">Command line</a><a href="/blog/">Blog</a></div>
+            <div><b>Project</b><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/eoinforker/ceruden/issues" target="_blank" rel="noopener">Report a bug</a><a href="../brand/">Brand</a><a href="/privacy">Privacy</a><a href="https://github.com/eoinforker/ceruden/blob/main/LICENSE" target="_blank" rel="noopener">License</a></div>
           </nav>
         </div>
         <p class="legal">© 2026 Ceruden. MIT licensed.</p>

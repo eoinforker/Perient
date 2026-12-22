@@ -1,0 +1,343 @@
+// Builds the docs, plugin directory, download, privacy, 404 and sitemap pages: node source/build.mjs
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { Marked } from 'marked'
+import { createHighlighter } from 'shiki'
+
+const HERE = dirname(fileURLToPath(import.meta.url))
+const WEB = join(HERE, '..')
+const PLUGINS = join(WEB, '../../../plugins')
+const SITE = 'https://ceruden.com'
+const REPO = 'https://github.com/eoinforker/ceruden'
+const esc = (s) =>
+  String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+const slugOf = (s) =>
+  s.toLowerCase().replace(/<[^>]+>|&\w+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const plain = (html) =>
+  html.replace(/<[^>]+>/g, ' ').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"')
+    .replaceAll('&#39;', "'").replaceAll('&amp;', '&').replace(/\s+/g, ' ').trim()
+const write = (path, text) => {
+  mkdirSync(dirname(join(WEB, path)), { recursive: true })
+  writeFileSync(join(WEB, path), text)
+}
+
+const home = readFileSync(join(WEB, 'index.html'), 'utf8')
+const between = (from, to) => home.slice(home.indexOf(from), home.indexOf(to))
+const absolute = (s) =>
+  s.replaceAll('href="./', 'href="/').replaceAll('src="./', 'src="/').replace(/href="#(run|den|work)"/g, 'href="/#$1"')
+    .replaceAll('href="#top"', 'href="/"')
+const NAV = absolute(between('    <a class="skip"', '    <main'))
+const FOOT = absolute(between('    <footer', '  </body>'))
+const version = (file) => home.match(new RegExp(`${file.replace('.', '\\.')}\\?v=(\\d+)`))?.[1]
+const asset = (file, v = version(file)) => `/${file}${v ? `?v=${v}` : ''}`
+
+function page({ title, description, path, body, css = [], js = [], og = 'og-agents.jpg', current, foot = true, index = true }) {
+  const nav = current ? NAV.replaceAll(`<a href="${current}">`, `<a href="${current}" aria-current="page">`) : NAV
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${esc(title)}</title>
+    <meta name="description" content="${esc(description)}" />
+    ${index ? `<link rel="canonical" href="${SITE}${path}" />` : '<meta name="robots" content="noindex" />'}
+    <meta name="theme-color" content="#0b0f13" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ceruden" />
+    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:url" content="${SITE}${path}" />
+    <meta property="og:image" content="${SITE}/assets/${og}?v=2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="${asset('den.css')}" />
+    <link rel="stylesheet" href="${asset('foot.css')}" />
+${css.map((f) => `    <link rel="stylesheet" href="/${f}" />\n`).join('')}    <script src="${asset('base.js')}" defer></script>
+${foot ? `    <script src="${asset('dots.js')}" defer></script>\n` : ''}${js.map((f) => `    <script src="/${f}" defer></script>\n`).join('')}  </head>
+  <body id="top">
+${nav}${body}
+${foot ? FOOT : ''}  </body>
+</html>
+`
+}
+
+/* Code colours: the site forbids inline styles, so each colour becomes a class. */
+const INK = { c1: ['comment'], c2: ['keyword', 'storage'], c3: ['string'], c4: ['constant.numeric', 'constant.language'], c5: ['entity.name.function', 'support.function'], c6: ['entity.name.tag', 'support.type.property-name', 'variable.other.readwrite.alias'] }
+const code = await createHighlighter({
+  langs: ['bash', 'yaml', 'json'],
+  themes: [{ name: 'ink', type: 'dark', fg: '#ffffff', bg: '#000000', settings: [{ settings: { foreground: '#ffffff' } }, ...Object.entries(INK).map(([k, scope]) => ({ scope, settings: { foreground: `#00000${k[1]}` } }))] }]
+})
+const COPY = '<button type="button" class="copy" data-copy aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg></button>'
+function block(text, lang) {
+  const known = ['bash', 'yaml', 'json'].includes(lang)
+  const inner = known
+    ? code.codeToTokensBase(text, { lang, theme: 'ink' }).map((line) => line.map((t) => {
+        const k = /^#00000([1-6])$/.exec(t.color ?? '')?.[1]
+        return k ? `<i class="c${k}">${esc(t.content)}</i>` : esc(t.content)
+      }).join('')).join('\n')
+    : esc(text)
+  return `<div class="code"><pre tabindex="0"><code>${inner}</code></pre>${COPY}</div>`
+}
+
+/* Keys read as Ctrl by default; docs.js swaps in the Mac symbols. */
+const MAC = { Mod: '⌘', Shift: '⇧', Alt: '⌥', Enter: '↩', Ctrl: '⌃' }
+const mac = (k) => k.split('+').map((x) => MAC[x] ?? x).join('')
+const win = (k) => k.replace('Mod', 'Ctrl')
+const key = (k) => `<kbd data-mac="${mac(k)}">${win(k)}</kbd>`
+const KEYS = [
+  ['Find your way', [['Search everything', 'Mod+K'], ['Go to a file', 'Mod+P'], ['Search in files', 'Mod+Shift+F'], ['Show or hide the left sidebar', 'Mod+B'], ['Show or hide the right sidebar', 'Mod+L'], ['File explorer', 'Mod+Shift+E'], ['Source control', 'Mod+Shift+G']]],
+  ['Start something', [['New workspace', 'Mod+N'], ['New terminal', 'Mod+T'], ['New browser tab', 'Mod+Shift+B'], ['Dictate', 'Mod+E']]],
+  ['Tabs and panes', [['Split right', 'Mod+D', 'Mod+Shift+D'], ['Split down', 'Mod+Shift+D', 'Alt+Shift+D'], ['Fill the window with one pane', 'Mod+Shift+Enter'], ['Close a tab', 'Mod+W'], ['Reopen a closed tab', 'Mod+Shift+T']]],
+  ['Review', [['Next change', 'F7'], ['Previous change', 'Shift+F7'], ['Leave a comment', 'Mod+Shift+A'], ['Annotate a page', 'Mod+Shift+C', 'Alt+Shift+N']]]
+]
+const keysTable = () => KEYS.map(([name, rows]) => `<h2>${name}</h2>\n<div class="table"><table><thead><tr><th>What it does</th><th>Mac</th><th>Windows and Linux</th></tr></thead><tbody>${rows.map(([what, m, w]) => `<tr><td>${what}</td><td><kbd>${mac(m)}</kbd></td><td><kbd>${win(w ?? m)}</kbd></td></tr>`).join('')}</tbody></table></div>`).join('\n')
+
+const agents = [...new Map([...home.matchAll(/<li><img src="\.\/(assets\/agents\/[^"]+)"[^>]*>([^<]+)<\/li>/g)].map(([, src, name]) => ({ src: `/${src}`, name })).map((a) => [a.name, a])).values()]
+const agentGrid = () => `<ul class="agent-grid">${agents.map((a) => `<li><img src="${a.src}" width="28" height="28" alt="" loading="lazy" />${a.name}</li>`).join('')}</ul>`
+
+const GROUPS = [
+  ['Workspaces and projects', ['open', 'status', 'worktree', 'workspace', 'repo', 'project', 'file', 'search', 'reference', 'window']],
+  ['Agents and terminals', ['terminal', 'agent', 'agent-context', 'chat', 'claude-teams', 'orchestration', 'mcp', 'skills', 'account', 'terminal-daemon']],
+  ['Bots and schedules', ['bot', 'automations', 'google', 'gmail', 'calendar', 'contacts', 'drive', 'docs', 'sheets']],
+  ['Browser', null],
+  ['Issues', ['linear', 'jira']],
+  ['Computer and phone', ['computer', 'emulator', 'speech']],
+  ['Servers and other computers', ['serve', 'host', 'environment', 'pair', 'vm', 'ports', 'profile', 'diagnostics']],
+  ['Plugins', ['plugin']]
+]
+const HOSTED = new Set(['auth', 'slack', 'artifacts'])
+function commandList() {
+  const all = JSON.parse(readFileSync(join(HERE, 'commands.json'), 'utf8')).filter((c) => !HOSTED.has(c.p.split(' ')[0]) && !(c.p === 'skills share'))
+  const named = new Set(GROUPS.flatMap(([, list]) => list ?? []))
+  return GROUPS.map(([name, list]) => {
+    const rows = all.filter((c) => (list ? list.includes(c.p.split(' ')[0]) : !named.has(c.p.split(' ')[0])))
+    return `<h3>${name}</h3>\n<div class="cmds">${rows.map((c) => `<details><summary><code>${esc(c.p)}</code><span>${esc(c.s.replace(/\ban Ceruden\b/g, 'a Ceruden'))}</span></summary><div class="code"><pre tabindex="0"><code>${esc([c.u, ...(c.e?.length ? ['', ...c.e] : [])].join('\n'))}</code></pre></div></details>`).join('')}</div>`
+  }).join('\n')
+}
+
+const SHOTS = { 'app-agents': [2880, 1800] }
+const marked = new Marked({
+  renderer: {
+    heading({ tokens, depth, text }) {
+      const custom = /\s*\{#([\w-]+)\}$/.exec(text)
+      const inner = this.parser.parseInline(tokens).replace(/\s*\{#[\w-]+\}$/, '')
+      return `<h${depth} id="${custom?.[1] ?? slugOf(inner)}">${inner}</h${depth}>\n`
+    },
+    code: ({ text, lang }) => `${block(text, lang)}\n`,
+    link({ href, tokens }) {
+      const inner = this.parser.parseInline(tokens)
+      if (/^https?:/.test(href)) { return `<a href="${href}" target="_blank" rel="noopener">${inner}</a>` }
+      if (href.startsWith('/')) { return `<a href="${href}">${inner}</a>` }
+      const [to, hash] = href.split('#')
+      links.push([current, to, hash])
+      return `<a href="/docs/${to === 'index' ? '' : to}${hash ? `#${hash}` : ''}">${inner}</a>`
+    },
+    image: ({ href, text }) => `<figure><img src="/assets/screens/${href}.webp?v=2" width="${(SHOTS[href] ?? [2880])[0]}" height="1800" alt="${esc(text)}" loading="lazy" /></figure>`,
+    blockquote({ tokens }) { return `<aside class="note">${this.parser.parse(tokens)}</aside>\n` },
+    table(token) {
+      const cell = (c, tag) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`
+      return `<div class="table"><table><thead><tr>${token.header.map((c) => cell(c, 'th')).join('')}</tr></thead><tbody>${token.rows.map((r) => `<tr>${r.map((c) => cell(c, 'td')).join('')}</tr>`).join('')}</tbody></table></div>\n`
+    }
+  }
+})
+const links = []
+let current = ''
+function md(text) {
+  let html = marked.parse(text.replace(/\{([A-Z]\w*(?:\+\w+)*)\}/g, (_, k) => key(k)))
+  return html.replace(/<p><figure>/g, '<figure>').replace(/<\/figure><\/p>/g, '</figure>')
+}
+function render(text) {
+  const out = []
+  const re = /^@(?:(cards|tabs)\n([\s\S]*?)^@end|(agents|commands|keys))$/gm
+  let at = 0
+  for (const m of text.matchAll(re)) {
+    out.push(md(text.slice(at, m.index)))
+    at = m.index + m[0].length
+    if (m[3] === 'agents') { out.push(agentGrid()) }
+    if (m[3] === 'commands') { out.push(commandList()) }
+    if (m[3] === 'keys') { out.push(keysTable()) }
+    if (m[1] === 'cards') {
+      out.push(`<div class="cards">${[...m[2].matchAll(/^- \[(.+?)\]\((.+?)\) (.+)$/gm)].map(([, t, u, d]) => { links.push([current, u]); return `<a href="/docs/${u}"><b>${esc(t)}</b><span>${esc(d)}</span></a>` }).join('')}</div>`)
+    }
+    if (m[1] === 'tabs') {
+      const parts = m[2].split(/^-- (.+)$/m).slice(1)
+      const names = parts.filter((_, i) => i % 2 === 0)
+      const id = `t${out.length}-${slugOf(names[0])}`
+      out.push(`<div class="tabs" data-tabs><div class="tab-list" role="tablist">${names.map((n, i) => `<button type="button" role="tab" id="${id}-${i}" aria-controls="${id}-p${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''} data-os="${slugOf(n)}">${n}</button>`).join('')}</div>${names.map((_, i) => `<div class="tab" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-${i}"${i ? ' hidden' : ''}>${md(parts[i * 2 + 1])}</div>`).join('')}</div>`)
+    }
+  }
+  out.push(md(text.slice(at)))
+  return out.join('\n').replace(/<(h[23])>([^<]+)<\/\1>/g, (_, h, t) => `<${h} id="${slugOf(t)}">${t}</${h}>`)
+}
+
+/* Docs */
+const TREE = [
+  ['Get started', ['index', 'install', 'first-session', 'workspaces', 'switching']],
+  ['Agents', ['agents', 'chat', 'sessions', 'mcp', 'usage']],
+  ['Review and ship', ['review', 'ship', 'issues', 'browser']],
+  ['Bots', ['bots', 'connectors', 'schedules', 'bot-safety']],
+  ['Run anywhere', ['remote', 'ssh', 'server', 'phone']],
+  ['Reference', ['commands', 'ceruden-yaml', 'secrets', 'shortcuts', 'terminal', 'plugins']],
+  ['Help', ['privacy', 'troubleshooting']]
+]
+const docs = {}
+for (const file of readdirSync(HERE).filter((f) => /^docs-\d+\.md$/.test(f)).sort()) {
+  for (const part of readFileSync(join(HERE, file), 'utf8').split(/^=== /m).filter(Boolean)) {
+    const [head, ...rest] = part.split('\n')
+    const [slug, title] = head.split(' | ')
+    current = slug
+    const [lead, ...body] = rest.join('\n').trim().split('\n\n')
+    const html = render(body.join('\n\n'))
+    docs[slug] = { slug, title, lead, html, leadHtml: md(lead), toc: [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, t]) => [id, t]) }
+  }
+}
+const order = TREE.flatMap(([, list]) => list)
+for (const slug of Object.keys(docs)) { if (!order.includes(slug)) { throw new Error(`${slug} is not in the docs menu`) } }
+const url = (slug) => `/docs/${slug === 'index' ? '' : slug}`
+const SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>'
+const tree = (here) => TREE.map(([name, list]) => `<div><b>${name}</b>${list.map((s) => `<a href="${url(s)}"${s === here ? ' aria-current="page"' : ''}>${docs[s].title}</a>`).join('')}</div>`).join('')
+for (const slug of order) {
+  const d = docs[slug]
+  const i = order.indexOf(slug)
+  const step = (s, label, cls) => (s ? `<a class="${cls}" href="${url(s)}"><span>${label}</span><b>${docs[s].title}</b></a>` : '<span></span>')
+  const group = TREE.find(([, list]) => list.includes(slug))[0]
+  write(`docs/${slug}.html`, page({
+    title: slug === 'index' ? 'Ceruden docs' : `${d.title} | Ceruden docs`, description: plain(d.leadHtml).slice(0, 170), path: url(slug), current: '/docs/',
+    css: ['docs/docs.css'], js: ['docs/docs.js'], foot: false,
+    body: `    <div class="docs">
+      <aside class="side">
+        <button type="button" class="find" data-find>${SEARCH}<span>Search</span><kbd>/</kbd></button>
+        <button type="button" class="where" aria-expanded="false" aria-controls="tree" data-tree><span>${group}</span><b>${d.title}</b></button>
+        <nav class="tree" id="tree" aria-label="Docs">${tree(slug)}</nav>
+      </aside>
+      <main id="main">
+        <article>
+          <h1>${d.title === 'Overview' ? 'Ceruden docs' : d.title}</h1>
+          <div class="lead">${d.leadHtml}</div>
+${d.html}
+          <nav class="steps" aria-label="More pages">${step(order[i - 1], 'Back', 'prev')}${step(order[i + 1], 'Next', 'next')}</nav>
+          <p class="edit"><a href="${REPO}/edit/main/cloud/apps/web/source" target="_blank" rel="noopener">Suggest a change</a><a href="${REPO}/issues" target="_blank" rel="noopener">Report a problem</a></p>
+        </article>
+      </main>
+      ${d.toc.length > 1 ? `<nav class="toc" aria-label="On this page"><b>On this page</b>${d.toc.map(([id, t]) => `<a href="#${id}">${plain(t)}</a>`).join('')}</nav>` : ''}
+    </div>
+    <dialog class="search" data-search aria-label="Search the docs"><form method="dialog"><label>${SEARCH}<input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" /></label><button value="close">Esc</button></form><div class="hits" role="listbox" aria-label="Results"></div></dialog>
+`
+  }))
+}
+for (const [from, to, hash] of links) {
+  if (!docs[to]) { throw new Error(`${from} links to a missing page: ${to}`) }
+  if (hash && !docs[to].html.includes(`id="${hash}"`)) { throw new Error(`${from} links to a missing heading: ${to}#${hash}`) }
+}
+const sections = order.flatMap((slug) => {
+  const d = docs[slug]
+  const chunks = d.html.replace(/<div class="cmds">/g, '<div>').split(/(?=<h[23] id=")/)
+  return chunks.map((chunk, i) => {
+    const h = /^<h[23] id="([^"]+)">([\s\S]*?)<\/h[23]>/.exec(chunk)
+    return { u: url(slug) + (h ? `#${h[1]}` : ''), p: d.title, h: h ? plain(h[2]) : '', x: `${i ? '' : `${plain(d.leadHtml)} `}${plain(chunk.replace(/^<h[23][\s\S]*?<\/h[23]>/, ''))}`.slice(0, 9000) }
+  }).filter((s) => s.x || s.h)
+})
+write('docs/index.js', `window.cerudenDocs = ${JSON.stringify(sections)}\n`)
+
+/* Plugins */
+const KIND = { panels: 'Panels', themes: 'Themes', more: 'Icons and languages' }
+const ORDER = ['toolbox', 'scratchpad', 'agent-board', 'system-monitor', 'den-run', 'cerulean', 'catppuccin', 'tokyo-night', 'rose-pine', 'gruvbox', 'nord', 'dracula', 'ayu', 'one-dark-pro', 'kanagawa', 'everforest', 'ember-icons', 'more-languages']
+const plugins = ORDER.map((id) => {
+  const m = JSON.parse(readFileSync(join(PLUGINS, id, 'ceruden-plugin.json'), 'utf8'))
+  const c = m.contributes
+  return { id, ...m, kind: c.themes ? 'themes' : c.panels ? 'panels' : 'more', worker: Boolean(m.worker ?? m.main ?? c.workers), languages: (c.syntaxes ?? []).map((l) => l.title) }
+})
+const picture = (p, s, big) => `<img src="/assets/plugins/${p.id}/${s.path.split('/').pop().replace(/\.webp$/, big ? '.webp' : '-s.webp')}" width="${big ? 1600 : 800}" height="${big ? 1000 : 500}" alt="${esc(s.alt)}"${big ? '' : ' loading="lazy"'} />`
+const mark = (p, size) => `<img class="p-icon" src="/assets/plugins/${p.id}/icon.webp" width="${size}" height="${size}" alt="" />`
+const card = (p) => `<a class="p-card" href="/plugins/${p.id}/">${picture(p, p.screenshots[0])}<span class="p-id">${mark(p, 48)}<span><b>${esc(p.name)}</b><em>${esc(p.description)}</em></span></span></a>`
+write('plugins/index.html', page({
+  title: 'Plugins | Ceruden', description: 'A short list of plugins for Ceruden, each one made or tuned by us and tested in the app.', path: '/plugins/', current: '/plugins/', css: ['plugins/plugins.css'],
+  body: `    <main id="main" class="wrap p-list">
+      <header class="p-top"><h1><span class="line"><span>Plugins worth</span></span> <span class="line"><span>installing.</span></span></h1><p>We make a few and keep the list short. Every picture here is the plugin running in Ceruden.</p></header>
+${Object.entries(KIND).map(([k, name]) => `      <section aria-labelledby="${k}"><h2 id="${k}">${name}</h2><div class="p-grid p-${k}">${plugins.filter((p) => p.kind === k).map(card).join('\n')}</div></section>`).join('\n')}
+      <section class="p-make"><h2>Make your own.</h2><p>A theme is one small file. A panel is a page of code that sits in the sidebar.</p><a class="btn btn-cream" href="/docs/plugins">Read how</a></section>
+    </main>
+`
+}))
+const ACCESS = {
+  data: ['Only data', 'It has no code. It can’t read your files or use the network.'],
+  panel: ['Runs in a sandbox', 'It can’t read your files or use the network.'],
+  worker: ['Runs code on your computer', 'It needs this to see your running agents or how busy your computer is. Ceruden asks you before it starts.']
+}
+const WHERE = { themes: 'Choose it in <b>Settings → Appearance</b>.', panels: 'Open it from the right sidebar.', 'ember-icons': 'Choose it in <b>Settings → Appearance</b>.', 'more-languages': 'Open a matching file and it’s highlighted.' }
+for (const p of plugins) {
+  const address = `${REPO}/tree/main/plugins/${p.id}`
+  const [access, detail] = ACCESS[p.kind !== 'panels' ? 'data' : p.worker ? 'worker' : 'panel']
+  const own = p.author?.name ?? p.author
+  const next = plugins[(ORDER.indexOf(p.id) + 1) % plugins.length]
+  write(`plugins/${p.id}/index.html`, page({
+    title: `${p.name} | Ceruden plugins`, description: p.description, path: `/plugins/${p.id}/`, current: '/plugins/', css: ['plugins/plugins.css'], js: ['plugins/plugins.js'],
+    body: `    <main id="main" class="wrap p-one">
+      <a class="p-back" href="/plugins/">All plugins</a>
+      <header>${mark(p, 104)}<div><h1>${esc(p.name)}</h1><p>${esc(p.description)}</p></div></header>
+      <div class="p-shots" data-shots><div class="p-stage">${p.screenshots.map((s, i) => `<figure${i ? ' hidden' : ''}>${picture(p, s, true)}</figure>`).join('')}</div>${p.screenshots.length > 1 ? `<div class="p-tabs" role="group" aria-label="Versions">${p.screenshots.map((s, i) => `<button type="button" aria-pressed="${i === 0}">${esc(s.caption ?? s.alt)}</button>`).join('')}</div>` : ''}</div>
+      <div class="p-info">
+        <section><h2>Install</h2><ol><li>Copy this address.</li><li>In Ceruden, open <b>Settings → Plugins → Add plugin → From a Git URL</b> and paste it.</li><li>${WHERE[p.id] ?? WHERE[p.kind]}</li></ol><div class="p-url"><code>${address}</code><button type="button" class="btn btn-cream btn-sm" data-copy-url="${address}">Copy</button></div></section>
+        <dl><div><dt>Access</dt><dd><b>${access}</b>${detail}</dd></div>${p.languages.length ? `<div><dt>Languages</dt><dd>${esc(p.languages.join(', '))}</dd></div>` : ''}${typeof own === 'string' && own ? `<div><dt>Made by</dt><dd>${esc(own)}</dd></div>` : ''}<div><dt>Version</dt><dd>${p.version}</dd></div><div><dt>License</dt><dd>${esc(p.license.replaceAll(' AND ', ', '))}</dd></div><div><dt>Source</dt><dd><a href="${address}" target="_blank" rel="noopener">View on GitHub</a></dd></div></dl>
+      </div>
+      <a class="p-next" href="/plugins/${next.id}/"><span>Next</span>${mark(next, 40)}<b>${esc(next.name)}</b></a>
+    </main>
+`
+  }))
+}
+
+/* Download, privacy, 404 */
+write('download.html', page({
+  title: 'Download Ceruden', description: 'Ceruden is free and open source. Build it for macOS, Windows or Linux with four commands.', path: '/download', css: ['plugins/plugins.css', 'docs/docs.css'], js: ['docs/docs.js'],
+  body: `    <main id="main" class="wrap get">
+      <header class="p-top"><h1><span class="line"><span>Get Ceruden.</span></span></h1><p>Free and open source, for macOS, Windows and Linux. Installers aren’t ready yet, so for now you build it yourself. Four commands, a few minutes.</p></header>
+      <div class="get-in">
+        <div class="get-steps">
+${[['Get the code', 'git clone https://github.com/eoinforker/ceruden.git'], ['Go into it', 'cd ceruden'], ['Install what it needs', 'pnpm install'], ['Start it', 'pnpm dev']].map(([t, c], i) => `          <section><h2><span>${i + 1}</span>${t}</h2>${block(c, 'bash')}</section>`).join('\n')}
+        </div>
+        <aside class="get-need"><h2>You’ll need</h2><ul><li>git</li><li>Node 24 and pnpm 12</li><li>macOS 13.4 or later, Windows, or Linux</li><li>A coding agent, such as Claude Code or Codex</li></ul><p><a href="/docs/install">Full steps for your system</a></p><p><a href="${REPO}/releases" target="_blank" rel="noopener">Watch for installers on GitHub</a></p></aside>
+      </div>
+      <img class="get-shot" src="/assets/screens/app-agents.webp?v=2" width="2880" height="1800" alt="Ceruden with three agents at work in one project" />
+    </main>
+`
+}))
+write('pricing.html', page({
+  title: 'Pricing | Ceruden', description: 'Ceruden is free on your computer and free on your own server. No seats, no account, no limit on agents.', path: '/pricing', current: '/pricing', css: ['plugins/plugins.css'],
+  body: `    <main id="main" class="wrap cost">
+      <header class="p-top"><h1><span class="line"><span>Free. The whole thing.</span></span></h1><p>No seats, no account, no limit on agents. You keep paying for the agents you already use, and nothing on top.</p></header>
+      <div class="plans">
+        <section class="plan plan-here"><h2>On your computer</h2><strong>$0</strong><p>Mac, Windows or Linux.</p><ul><li>As many agents and workspaces as your computer can run</li><li>Bots, memory and schedules</li><li>Diff review, browser and pull requests</li><li>The phone app, in beta</li><li>Every plugin</li></ul><a class="btn btn-cream" href="/download">Get Ceruden</a></section>
+        <section class="plan"><h2>On your own server</h2><strong>$0</strong><p>Close the laptop and the work carries on. You only pay whoever rents you the server.</p><ul><li>Everything in the app</li><li>Bots that run day and night</li><li>No charge per person</li><li>Reach it from your desktop or your phone</li></ul><a class="btn btn-glass" href="/docs/server">Set up a server</a></section>
+      </div>
+      <section class="asks"><h2>Fair questions.</h2>
+        <div><h3>What do I still pay for?</h3><p>Your agents. Claude Code, Codex and the rest use the plan or key you already have. We don’t resell them or add a fee.</p></div>
+        <div><h3>What does it cost a team?</h3><p>Nothing. We don’t charge per person.</p></div>
+        <div><h3>Can you take it away later?</h3><p>No. It’s <a href="${REPO}/blob/main/LICENSE" target="_blank" rel="noopener">MIT licensed</a>, so the version you have is yours to keep, change and share.</p></div>
+        <div><h3>How will you make money?</h3><p>We plan to rent out computers for people who don’t want to run a server. That isn’t open yet, and you won’t need it to use Ceruden.</p></div>
+      </section>
+    </main>
+`
+}))
+current = 'privacy-page'
+const policy = readFileSync(join(HERE, 'privacy.md'), 'utf8').split('\n').slice(2).join('\n')
+write('privacy.html', page({
+  title: 'Privacy | Ceruden', description: 'What Ceruden keeps on your computer, what it sends elsewhere, and how to turn it off.', path: '/privacy', css: ['docs/docs.css'],
+  body: `    <main id="main" class="legal-page"><article><h1>Privacy</h1>${md(policy)}</article></main>
+`
+}))
+write('404.html', page({
+  title: 'Page not found | Ceruden', description: 'That page is not here.', path: '/404', css: ['plugins/plugins.css'], index: false,
+  body: `    <main id="main" class="lost wrap"><img src="/assets/mascots/F1.webp" width="512" height="512" alt="" /><h1>Nothing in this den.</h1><p>The page moved, or it was never here.</p><div class="btns"><a class="btn btn-cream" href="/">Go home</a><a class="btn btn-glass" href="/docs/">Read the docs</a></div></main>
+`
+}))
+
+/* Plugin pictures, sitemap, robots, llms */
+for (const p of plugins) { for (const s of p.screenshots) { if (!existsSync(join(PLUGINS, p.id, s.path))) { throw new Error(`${p.id} is missing ${s.path}`) } } }
+const posts = readdirSync(join(WEB, 'blog')).filter((f) => f.endsWith('.html') && !['index.html', 'post.html'].includes(f)).map((f) => `/blog/${f}`)
+const all = ['/', '/pricing', '/download', ...order.map(url), '/plugins/', ...ORDER.map((id) => `/plugins/${id}/`), '/blog/', ...posts, '/brand/', '/privacy']
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
+console.log(`${order.length} docs, ${plugins.length} plugins, ${all.length} pages in the sitemap`)

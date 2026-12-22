@@ -53,7 +53,7 @@
     lpanel: ["0 0 16 16", "<rect x=\"1.5\" y=\"3.5\" width=\"13\" height=\"9\" rx=\"2.2\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M3.7 3.5H6V12.5H3.7A2.2 2.2 0 0 1 1.5 10.3V5.7A2.2 2.2 0 0 1 3.7 3.5Z\" fill=\"currentColor\"/>"],
     agents: ["0 0 24 24", "<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/><path d=\"M14 4h6v6h-6z\"/><path d=\"M4 14h6v6h-6z\"/><path d=\"M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/><path d=\"M7 7m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/>"],
     term: ["0 0 24 24", "<rect x=\"1.5\" y=\"3\" width=\"21\" height=\"18\" rx=\"2.5\" fill=\"#000000\"/><path d=\"M6 7.5 L11.5 12 L6 16.5\" stroke=\"#ffffff\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M12.5 16.5 L18 16.5\" stroke=\"#ffffff\" stroke-width=\"2.6\" stroke-linecap=\"round\" fill=\"none\"/>"],
-    fox: ["0 0 64 64", "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 20 L17 7 L8 29 L19 40 L32 57 L45 40 L56 29 L47 7 L40 20\" stroke-width=\"7.5\"/><path d=\"M21.5 28 q4.2 3.6 8.4 0 M34.1 28 q4.2 3.6 8.4 0\" stroke-width=\"3.8\"/><path fill=\"currentColor\" d=\"M28.3 42.5 H35.7 L32 48.3 Z\" stroke-width=\"2.8\"/></g>"],
+    fox: ["0 0 64 64", "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 22 L16 10 L8 26.8 V30 L32 54 L56 30 V26.8 L48 10 L40 22\" stroke-width=\"8\"/><path d=\"M18.8 29.6 q3.2 3 6.4 0 M38.8 29.6 q3.2 3 6.4 0\" stroke-width=\"4\"/><path fill=\"currentColor\" d=\"M28.8 40.8 H35.2 L32 45 Z\" stroke-width=\"2.8\"/></g>"],
   };
   const sprite = document.createElement("div");
   sprite.hidden = true;

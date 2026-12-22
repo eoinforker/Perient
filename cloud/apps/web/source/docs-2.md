@@ -1,0 +1,354 @@
+=== review | Read the changes
+Agents write quickly. Reading is the part that keeps your project good, so Ceruden gives it the most room.
+
+![A diff with added and removed lines](app-diff)
+
+## Open a diff
+
+Open **Source Control** in the right sidebar and select a file, or select **View all** to read every change in one scroll. The diff compares against where the branch started. You can switch to any other branch or commit.
+
+- {F7} and {Shift+F7} jump between changes.
+- The **⋯** menu has word wrap, whitespace, and folding for unchanged code.
+- Images show side by side, with a swipe or on top of each other.
+
+## Comment on lines
+
+1. Hover a line and press **+**, or drag across several lines.
+2. Write what should change, then press {Enter}.
+3. Carry on through the diff. Nothing is sent yet.
+4. Select **Send to agent** when you're done.
+
+The agent gets every comment together with the code it points at. One round of clear feedback works better than ten small ones.
+
+Comments stay on the diff after the agent's next pass, so you can check each one. Select **Resolve** when it's right.
+
+## See who wrote what
+
+Lines an agent wrote have a small marker beside the line number. Edit one yourself and the marker goes away. This stays on your computer and is never committed.
+
+=== ship | Commit and open a pull request
+Stage, commit, push and open the pull request without leaving the workspace.
+
+## Commit
+
+Choose files in **Source Control**, write a message and press {Mod+Enter}. **Generate with AI** drafts the message from your staged changes.
+
+Your repository's own hooks run as usual. If one fails, its output appears right there, and **Fix with AI** hands the problem to an agent.
+
+## Push
+
+**Push** sends the branch to `origin`. Ceruden never force-pushes behind your back. If you rewrote history, **Force Push** shows up as its own button.
+
+## Open the pull request
+
+Select **Create PR**, check the title, description and target branch, then submit. It works with:
+
+- GitHub
+- GitLab
+- Bitbucket Cloud
+- Azure DevOps
+- Gitea
+
+## Follow it to the end
+
+The **Checks** panel shows test results, reviews and comments. You can reply in place, open the log of a failed job, or select **Fix broken checks** to send the failures to an agent.
+
+On GitHub you can also turn on auto-merge, and stack one pull request on top of another.
+
+=== issues | GitHub, Linear and Jira
+Start work from an issue and the task, branch name and link are filled in for you.
+
+## GitHub and GitLab
+
+Ceruden uses the GitHub CLI and GitLab CLI you already have. Sign in once in a terminal:
+
+```bash
+gh auth login
+```
+
+Then open **Settings → Integrations** and check that it says connected.
+
+## Linear
+
+1. Create a key in Linear under **Settings → Security & access → Personal API keys**.
+2. Paste it into **Settings → Integrations → Linear**.
+3. Pick the teams you want to see.
+
+## Jira
+
+1. Open **Tasks**, choose **Jira**, then select **Connect Jira**.
+2. Enter your site address and email.
+3. Paste an [Atlassian API token](https://id.atlassian.com/manage-profile/security/api-tokens).
+
+Jira Cloud and self-hosted Jira both work.
+
+## Work from an issue
+
+Open **Tasks** to browse issues from every service in one list. Select one to read it, edit it or start a workspace. If the issue has screenshots, the agent gets those too.
+
+=== browser | Browser
+Every workspace has its own browser, so you can see your app next to the agent that's changing it.
+
+![The built-in browser with the annotate tools](app-browser)
+
+## Point at what's wrong
+
+1. Open your app in a browser tab with {Mod+Shift+B}.
+2. Select **Annotate** in the toolbar.
+3. Click the thing that looks wrong and write what should change.
+4. Add more notes if you like, then select **Send**.
+
+The agent gets your note with a picture of the element, its HTML and its styles. If your development build has source maps, it gets the file and line too.
+
+You can also draw on a screenshot from the arrow next to **Annotate**.
+
+## Let the agent look
+
+Agents can use the same browser: open pages, click, type and take screenshots. That way they can check their own work before they tell you it's done. The commands are in the [command reference](commands#browser).
+
+## Stay signed in
+
+Use browser profiles, under **Settings → Browser**, to keep separate sign-ins, for example an admin and an ordinary customer.
+
+=== bots | Bots
+A bot is an agent with a name, a job and a memory. Give it the work you'd otherwise have to remember.
+
+![A bot and its home panel](app-bots)
+
+## Make one
+
+1. Press **+** next to **Bots** in the sidebar, then choose **New bot**.
+2. Start from scratch, or pick a template.
+3. Give it a name and a picture, and say in a sentence what it's for.
+4. Check which computer and agent it will use, then select **Create**.
+
+It introduces itself and asks for its first job. Give it something real:
+
+```text
+Every weekday at 9, look at yesterday's changes in acme-web
+and tell me what needs my review.
+```
+
+## How it works
+
+- **It remembers.** What a bot learns goes in its memory, so you don't explain things twice.
+- **It hands off code.** When something needs changing, it starts an agent in a new workspace and brings the result back to you.
+- **It asks.** Questions and approvals wait under **Needs you** on the bot's home page until you answer.
+- **It lives in a folder.** Its purpose, memory and skills are plain files on your computer that you can read and edit.
+
+## Bring one into a chat
+
+Type `@` and its name in any chat. Put several bots in a group and they can work on something together.
+
+## Next
+
+- [Put a bot on a schedule](schedules)
+- [Connect Google, Telegram and more](connectors)
+- [Keep bots safe](bot-safety)
+
+=== connectors | Connect a bot
+Connectors let people message a bot from another app, and let the bot work in yours.
+
+Open the bot, go to **Connectors** and select **Add a connector**.
+
+## What works today
+
+| Service | What it's for | Where it connects |
+| --- | --- | --- |
+| Telegram | Message the bot, alone or in a group | From your computer |
+| Feishu and Lark | Message the bot, alone or in a group | From your computer |
+| iMessage | Message the bot through Messages on a Mac | From that Mac |
+| Google | Let it use Gmail, Calendar, Drive, Docs and Sheets | From your computer to Google |
+
+## Not available yet
+
+You'll see Slack, Discord, GitHub, Linear and webhooks in the app. They need a Ceruden service that isn't running yet, so they won't connect. Bots can still work with GitHub and Linear through the [accounts on your computer](issues). They just can't be messaged from there.
+
+## Telegram
+
+1. Choose **Telegram** and scan the code.
+2. Create the bot when Telegram asks.
+3. Send it a message.
+
+Only you can use it at first. Add other people under **Who can ask**.
+
+## Google
+
+Google asks you to use your own Google Cloud app, and the setup walks you through making one. Your sign-in stays on your computer. Turn on only the services the bot needs.
+
+=== schedules | Schedules
+Have a prompt run every morning, every hour or every Friday, without opening anything.
+
+## Ask a bot
+
+Tell it when. "Every weekday at 9" is enough. It sets up the schedule and shows it on its home page, where you can pause it.
+
+## Set one up yourself
+
+Open **Automations** and choose a prompt, an agent, a project and a time. Or use the command line:
+
+```bash
+ceru automations create \
+  --name "Weekday triage" \
+  --trigger weekdays \
+  --time 09:00 \
+  --prompt "Triage new issues and list what's blocked" \
+  --provider codex \
+  --repo my-repo \
+  --disabled
+```
+
+`--disabled` saves it without starting it, so you can try it by hand first. `--trigger` takes `hourly`, `daily`, `weekdays`, `weekly` or a cron expression.
+
+## When your computer is asleep
+
+Schedules run on the computer that owns them. If it's off, nothing runs. For work that has to happen every night, use [a computer that stays on](server).
+
+=== bot-safety | Keep bots safe
+A bot acts as you, with your files and accounts. Read this before you let other people message one, or let it read mail from strangers.
+
+## The main thing to know
+
+New bots start with **Full access**. They run commands and edit files without asking. That's fine for a bot only you talk to.
+
+If other people can message it, or it reads email, issues or messages from outside, open its settings and choose **Ask for approval**. Text from strangers can contain instructions, and an agent may follow them.
+
+## Limits worth setting
+
+- Add only the connectors the bot needs, and only the Google services it uses.
+- Keep **Who can ask** short.
+- Leave **Your MCP servers** off unless the job needs them.
+- For risky work, run it on a separate computer or user account that can't reach anything private.
+
+## Approvals
+
+When a bot asks for approval, whoever asked it for the work can approve. Some agents have no approval modes and always run with full access. If you need approvals, use Claude Code or Codex.
+
+## Where its data lives
+
+On the computer it runs on. Its memory is a folder of plain files. What it reads is sent to the company behind its agent, such as Anthropic or OpenAI, as with any session.
+
+=== remote | Ways to run
+Your agents can run on this computer, or on one that's faster or never sleeps.
+
+| | Best for | You need |
+| --- | --- | --- |
+| **This computer** | Everyday work | Nothing extra |
+| **SSH** | A server or a strong machine you already log in to | An SSH login |
+| **Ceruden on another computer** | Work that has to carry on when your laptop is closed | Ceruden on both |
+
+## Which one to choose
+
+Start with this computer. If builds are slow or your laptop gets hot, add a machine over [SSH](ssh). If you want your phone and your laptop to see the same agents all day, run [Ceruden as a server](server).
+
+You can mix them. Each workspace runs where you put it, and they all show up in the same sidebar.
+
+## What runs where
+
+Files, git and agents live on the machine that does the work. Agents have to be installed and signed in there. The window, the diffs and your clicks stay on your computer.
+
+=== ssh | SSH
+Use any machine you can log in to over SSH. You see the files, diffs and terminals as if they were local.
+
+## Add a machine
+
+1. Open **Settings → SSH** and add a host.
+2. Fill in the host and user, or pick one from your SSH config.
+3. Select **Test**, then **Save**.
+
+The first time you connect, Ceruden installs a small helper on that machine. Your code stays there.
+
+## Use it
+
+Choose the machine under **Run on** when you create a workspace. Agents, git and terminals then run there. Install and sign in to your agents on that machine first.
+
+## If the connection drops
+
+Agents keep running. Ceruden reconnects by itself and shows what you missed. A coloured dot on the workspace tells you the state: green, yellow while it reconnects, red when it's down.
+
+## Keys and codes
+
+- Ceruden uses your existing `known_hosts` and refuses a machine whose key has changed.
+- A key's passphrase is asked for once and kept in memory until you quit.
+- One-time codes work. You're asked when the server wants one.
+
+=== server | Ceruden as a server
+Leave agents running on a computer that's always on, and connect to it from your laptop or phone.
+
+> This is in beta. Keep it on a private network, such as your home network or [Tailscale](https://tailscale.com). Don't put it on the open internet.
+
+## With the app on both computers
+
+1. On the computer that will do the work, open **Settings → Remote Ceruden Servers**.
+2. Select **Share**, then **Another device**.
+3. Pick its Tailscale or home network address and select **Create link**.
+4. On your laptop, open the same page, select **Add server** and paste the link.
+
+Treat the link like a password. Anyone who has it can use that computer through Ceruden.
+
+## On a machine without a screen {#install-only-the-server-on-linux}
+
+```bash
+ceru serve --bind 100.64.0.10 --pairing-address 100.64.0.10
+```
+
+Use the machine's own private address. It prints a link to paste into the app on your laptop. To start it with the machine, install it as a service:
+
+```bash
+ceru serve service install
+```
+
+## Sign in to your agents there
+
+Your laptop's sign-ins don't carry over. Add accounts on the server:
+
+```bash
+ceru account add --agent claude
+```
+
+=== phone | Phone
+See which agents are done, answer the ones that are waiting, and start new work from your phone.
+
+> The phone app isn't in the App Store or on Google Play yet. You can build it from the [mobile folder](https://github.com/eoinforker/ceruden/tree/main/mobile) in the repository.
+
+## What it does
+
+- Lists your workspaces and shows who's working, done or waiting.
+- Opens the chat or the terminal, and lets you reply or dictate.
+- Shows changed files, and lets you stage and commit.
+- Runs your saved **Quick Commands**.
+- Starts new workspaces.
+
+## Build and install it {#android}
+
+You need the [Expo tools](https://docs.expo.dev/get-started/set-up-your-environment/) for your phone's system: Xcode for iPhone, Android Studio for Android.
+
+```bash
+cd mobile
+```
+
+```bash
+pnpm install
+```
+
+@tabs
+-- Android
+Turn on USB debugging, plug in your phone and run:
+```bash
+pnpm expo run:android --device
+```
+-- iPhone
+Plug in your phone and run:
+```bash
+pnpm expo run:ios --device
+```
+@end
+
+## Pair it
+
+1. On your computer, open **Settings → Mobile** and show the pairing code.
+2. In the phone app, choose **Pair** and scan it.
+
+Your phone and computer need to be on the same Wi-Fi, or both on Tailscale. The hosted relay that would remove that need isn't running yet.
+
+Keep the pairing code private. You can remove a phone at any time on the same page.
