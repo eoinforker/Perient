@@ -6,7 +6,7 @@
   <a href="https://github.com/eoinforker/ceruden"><img src="https://img.shields.io/github/stars/eoinforker/ceruden?style=flat&amp;label=%E2%98%85&amp;color=17A0DF" alt="GitHub stars" /></a>
   <a href="https://github.com/eoinforker/ceruden/releases"><img src="https://img.shields.io/github/v/release/eoinforker/ceruden?include_prereleases&amp;style=flat&amp;color=17A0DF&amp;label=release" alt="Latest release" /></a>
   <img src="https://img.shields.io/badge/license-MIT-17A0DF?style=flat" alt="License: MIT" />
-  <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS%20%7C%20Android-0A547C?style=flat" alt="Supported platforms: macOS, Windows, Linux, iOS and Android" />
+  <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-0A547C?style=flat" alt="Supported platforms: macOS, Windows and Linux" />
 </p>
 
 <h2 align="center">All your coding agents, working at once.</h2>
@@ -16,13 +16,13 @@
 </p>
 
 <p align="center">
-  <a href="https://ceruden.com"><b>Website and live demo</b></a>
+  <a href="https://ceruden.com/download"><b>Download</b></a>
   &nbsp;·&nbsp;
-  <a href="#install"><b>Install</b></a>
+  <a href="https://ceruden.com"><b>Website and live demo</b></a>
   &nbsp;·&nbsp;
   <a href="https://ceruden.com/plugins/"><b>Plugins</b></a>
   &nbsp;·&nbsp;
-  <a href="docs/PERIENT.md"><b>Docs</b></a>
+  <a href="https://ceruden.com/docs/"><b>Docs</b></a>
 </p>
 
 <p align="center">
@@ -59,6 +59,8 @@ Leave notes on any line of the diff and send them all back to the agent in one g
 
 Open your app in the built-in browser, click the thing that looks wrong and say what should change. The agent gets the exact element, not a screenshot and a guess.
 
+Or record yourself. **Show and tell** listens while you click around and talk, then hands the agent your words, your clicks and a picture of each one.
+
 <p align="center">
   <picture>
     <img src="docs/assets/readme/annotate.webp" alt="A checkout page in the Ceruden browser with a button selected and a note asking for it to be green" width="100%" />
@@ -67,7 +69,7 @@ Open your app in the built-in browser, click the thing that looks wrong and say 
 
 ## Give the repeat work to a bot
 
-A bot has a name, a memory and a job. Message it in the app, put it on a schedule, or reach it from Slack, Discord, Telegram, GitHub or Linear. Bots run on your computer.
+A bot has a name, a memory and a job. Message it in the app, put it on a schedule, or reach it from Telegram. Bots run on your computer.
 
 <p align="center">
   <picture>
@@ -82,7 +84,7 @@ A bot has a name, a memory and a job. Message it in the app, put it on a schedul
 ## And the rest
 
 - **Any machine.** Add a box over SSH, run `ceru serve` on a server that stays on, or use a cloud VM you own. They share one sidebar.
-- **Your phone.** The mobile app (beta) pairs with your computer over an end to end encrypted link, so you can answer an agent from the sofa.
+- **Your phone.** The mobile app (beta) pairs with your computer over an end to end encrypted link. It is not in the app stores yet, so you [build it yourself](https://ceruden.com/docs/phone), and it needs the same Wi-Fi or Tailscale.
 - **Canvas.** Lay out a few directions side by side before there is a repo, then turn one into a project.
 - **Automations and the `ceru` command.** Script workspaces, agents and schedules. Your agents can use it too.
 - **Plugins.** Themes, editors, panels and languages.
@@ -91,11 +93,20 @@ A bot has a name, a memory and a job. Message it in the app, put it on a schedul
 
 Your repos, chats and terminals live on your computer, and agents use the logins you already have. You do not need an account to start.
 
-Agents talk to the AI company that makes them, as they do in your terminal. Connecting a bot to a service such as Slack or GitHub needs a sign-in, and those messages pass through our servers. Release builds can send anonymous usage data, which you can turn off in Settings under Privacy.
+Agents talk to the AI company that makes them, as they do in your terminal. The app checks GitHub for updates. This release sends no usage data.
 
 ## Install
 
-There is no packaged release yet. When there is, downloads for macOS, Windows and Linux will be on the [releases page](https://github.com/eoinforker/ceruden/releases). Until then, build it from source with Node.js 24 and pnpm 12:
+|                        |                                                                                                                                                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Mac, Apple silicon** | [ceruden-macos-arm64.dmg](https://github.com/eoinforker/ceruden/releases/latest/download/ceruden-macos-arm64.dmg)                                                                                                  |
+| **Mac, Intel**         | [ceruden-macos-x64.dmg](https://github.com/eoinforker/ceruden/releases/latest/download/ceruden-macos-x64.dmg)                                                                                                      |
+| **Windows**            | [ceruden-windows-setup.exe](https://github.com/eoinforker/ceruden/releases/latest/download/ceruden-windows-setup.exe)                                                                                              |
+| **Linux**              | [ceruden-linux.AppImage](https://github.com/eoinforker/ceruden/releases/latest/download/ceruden-linux.AppImage), or a .deb or .rpm from the [releases page](https://github.com/eoinforker/ceruden/releases/latest) |
+
+These first builds are not signed with Apple or Microsoft yet, so your computer warns you once. [How to open it](https://ceruden.com/download).
+
+To build it yourself, you need Node.js 24 and pnpm 12:
 
 ```bash
 git clone https://github.com/eoinforker/ceruden.git
