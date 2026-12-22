@@ -206,6 +206,10 @@ jobs:
           TARGET_ARCH: ${{ matrix.arch }}
         run: |
           set -euo pipefail
+          if [[ "$PERIENT_ALLOW_UNSIGNED" == "1" ]]; then
+            # An empty CSC_LINK is read as a path to a certificate.
+            unset CSC_LINK CSC_KEY_PASSWORD
+          fi
           pnpm exec electron-builder \
             --config config/electron-builder.config.cjs \
             --mac dmg zip \
