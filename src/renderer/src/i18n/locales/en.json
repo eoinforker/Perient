@@ -1427,7 +1427,8 @@
           "tooBig": "Image must be at most {{max}}×{{max}} pixels.",
           "undecodable": "Could not decode the selected image.",
           "saveFailed": "Could not save the custom icon."
-        }
+        },
+        "nightKeyword": "night"
       },
       "uiZoom": {
         "zoomOut": "Zoom out",
@@ -12832,7 +12833,6 @@
         "appearance": {
           "search": {
             "4d5b9427b5": "Close the window to keep Ceruden running in the tray. On Linux without a detected tray, Ceruden minimizes.",
-            "468448bba4": "watercolor",
             "f586abfa35": "blue",
             "651f35b2c6": "switcher",
             "e5bc35d59e": "window",

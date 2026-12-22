@@ -52,8 +52,8 @@ function page({ title, description, path, body, css = [], js = [], og = 'og-agen
     <meta property="og:url" content="${SITE}${path}" />
     <meta property="og:image" content="${SITE}/assets/${og}?v=2" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="preload" href="/assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="${asset('den.css')}" />
@@ -138,7 +138,7 @@ const marked = new Marked({
       links.push([current, to, hash])
       return `<a href="/docs/${to === 'index' ? '' : to}${hash ? `#${hash}` : ''}">${inner}</a>`
     },
-    image: ({ href, text }) => `<figure><img src="/assets/screens/${href}.webp?v=2" width="${(SHOTS[href] ?? [2880])[0]}" height="1800" alt="${esc(text)}" loading="lazy" /></figure>`,
+    image: ({ href, text }) => `<figure><img src="/assets/screens/${href}.webp?v=3" width="${(SHOTS[href] ?? [2880])[0]}" height="1800" alt="${esc(text)}" loading="lazy" /></figure>`,
     blockquote({ tokens }) { return `<aside class="note">${this.parser.parse(tokens)}</aside>\n` },
     table(token) {
       const cell = (c, tag) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`

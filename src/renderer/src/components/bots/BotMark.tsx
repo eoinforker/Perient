@@ -4,6 +4,9 @@ import type { BotMascotId } from '../../../../shared/bot-avatar'
 import { BOT_MARK_ART } from './bot-mark-art'
 
 const CREAM = '#fdf4e3'
+// Mask luminance, not visible colors.
+const KEEP = 'white'
+const CUT = 'black'
 
 /** A mascot drawn the way the logo is: heavy cream strokes on a deep shade of its tile. */
 export function BotMark({ id, tile }: { id: BotMascotId; tile: string }): React.JSX.Element {
@@ -20,9 +23,9 @@ export function BotMark({ id, tile }: { id: BotMascotId; tile: string }): React.
     >
       {cut ? (
         <mask id={maskId} maskUnits="userSpaceOnUse" x="-9" y="-9" width="82" height="82">
-          <path d="M-9-9h82v82h-82z" fill="white" />
-          <g stroke="black" strokeLinecap="round" strokeLinejoin="round">
-            {art.hat ? <path d={art.hat} fill="black" strokeWidth="9" /> : null}
+          <path d="M-9-9h82v82h-82z" fill={KEEP} />
+          <g stroke={CUT} strokeLinecap="round" strokeLinejoin="round">
+            {art.hat ? <path d={art.hat} fill={CUT} strokeWidth="9" /> : null}
             {art.gap ? <path d={art.gap.d} fill="none" strokeWidth={art.gap.width} /> : null}
           </g>
         </mask>

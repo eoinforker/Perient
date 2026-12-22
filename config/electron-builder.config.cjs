@@ -731,14 +731,11 @@ module.exports = {
     prunePackagedUnusedSharedFiles(resourcesDir)
     // Platform-specific app icons: macOS uses -mac variants; Windows/Linux use the standard tile.
     if (context.electronPlatformName === 'darwin') {
-      rmSync(
-        join(resourcesDir, 'app.asar.unpacked', 'resources', 'app-icons/ceruden-watercolor.png'),
-        {
-          force: true
-        }
-      )
+      rmSync(join(resourcesDir, 'app.asar.unpacked', 'resources', 'app-icons/ceruden-night.png'), {
+        force: true
+      })
     } else {
-      for (const macIcon of ['app-icons/ceruden-watercolor-mac.png', 'icon-dev-mac.png']) {
+      for (const macIcon of ['app-icons/ceruden-night-mac.png', 'icon-dev-mac.png']) {
         rmSync(join(resourcesDir, 'app.asar.unpacked', 'resources', macIcon), { force: true })
       }
     }

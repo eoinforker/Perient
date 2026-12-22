@@ -23,10 +23,7 @@ export const getAppIconEntries = createLocalizedCatalog((): SettingsSearchEntry[
         'switcher'
       ),
       ...translateSearchKeyword('auto.components.settings.appearance.search.f586abfa35', 'blue'),
-      ...translateSearchKeyword(
-        'auto.components.settings.appearance.search.468448bba4',
-        'watercolor'
-      ),
+      ...translateSearchKeyword('settings.appearance.appIcon.nightKeyword', 'night'),
       ...translateSearchKeyword('settings.appearance.appIcon.customKeyword', 'custom'),
       ...translateSearchKeyword('settings.appearance.appIcon.importKeyword', 'import')
     ]

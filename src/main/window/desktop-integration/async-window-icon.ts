@@ -3,9 +3,9 @@ import { app, type BrowserWindow } from 'electron'
 import classicIcon from '../../../../resources/icon.png?asset'
 import classicDevIcon from '../../../../resources/icon-dev.png?asset'
 import classicDevMacIcon from '../../../../resources/icon-dev-mac.png?asset'
-import watercolorIcon from '../../../../resources/app-icons/ceruden-watercolor.png?asset'
-import watercolorMacIcon from '../../../../resources/app-icons/ceruden-watercolor-mac.png?asset'
-import blueIcon from '../../../../resources/app-icons/ceruden-blue.png?asset'
+import nightIcon from '../../../../resources/app-icons/ceruden-night.png?asset'
+import nightMacIcon from '../../../../resources/app-icons/ceruden-night-mac.png?asset'
+import deepIcon from '../../../../resources/app-icons/ceruden-deep.png?asset'
 import {
   CUSTOM_APP_ICON_ID,
   normalizeAppIconId,
@@ -18,8 +18,8 @@ const isMac = process.platform === 'darwin'
 function builtinIconPath(iconId: BuiltInAppIconId): string {
   const paths: Record<BuiltInAppIconId, string> = {
     classic: app?.isPackaged ? classicIcon : isMac ? classicDevMacIcon : classicDevIcon,
-    watercolor: isMac ? watercolorMacIcon : watercolorIcon,
-    blue: blueIcon
+    night: isMac ? nightMacIcon : nightIcon,
+    deep: deepIcon
   }
   return paths[iconId]
 }

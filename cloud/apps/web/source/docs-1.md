@@ -266,6 +266,18 @@ Open **Settings → Agents**. Each installed agent has a **Chat | CLI** switch. 
 - Right-click a tab and choose **Move to New Window** to give it its own window.
 - Press {Mod+Shift+Enter} to fill the window with one pane, and again to go back.
 
+- Hide **Threads**, **Projects** or **Bots** from the list if you don't use them.
+
+## Make it yours
+
+![A new chat with the faces drawn as marks](app-faces)
+
+Open **Settings → Appearance**.
+
+- **Faces** draws every workspace and bot as an animal, or as a mark in the style of our logo. Each one keeps who it is when you switch.
+- **App icon** comes in Sky, Deep and Night. Choose **Custom** to use your own picture.
+- **Theme** follows your computer, or stays light or dark.
+
 ## Dictate
 
 Press {Mod+E} and talk. The words land where your cursor is. You choose which speech model to use in Settings.

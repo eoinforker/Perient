@@ -102,6 +102,8 @@ The agent gets your note with a picture of the element, its HTML and its styles.
 
 You can also draw on a screenshot from the arrow next to **Annotate**.
 
+To send words instead, highlight any text on the page, right-click and choose **Add to chat**. Pick the agent and it waits in the message box until you send it.
+
 ## Let the agent look
 
 Agents can use the same browser: open pages, click, type and take screenshots. That way they can check their own work before they tell you it's done. The commands are in the [command reference](commands#browser).

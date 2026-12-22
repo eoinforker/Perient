@@ -57,7 +57,7 @@ Leave notes on any line of the diff and send them all back to the agent in one g
 
 ## Point at your real app
 
-Open your app in the built-in browser, click the thing that looks wrong and say what should change. The agent gets the exact element, not a screenshot and a guess. Highlight text on any page to add it to a chat.
+Open your app in the built-in browser, click the thing that looks wrong and say what should change. The agent gets the exact element, not a screenshot and a guess. Or highlight text on any page, right-click and add it to a chat.
 
 Or record yourself. **Show and tell** listens while you click around and talk, then hands the agent your words, your clicks and a picture of each one.
 
@@ -77,14 +77,36 @@ A bot has a name, a memory and a job. Message it in the app, put it on a schedul
   </picture>
 </p>
 
+## Make it yours
+
+Every task and bot gets its own face. Pick the animals, or the same crew drawn like our logo.
+
 <p align="center">
-  <img src="docs/assets/readme-features/ceruden-den-companions.png" alt="The twenty Ceruden companions" width="720" />
+  <img src="docs/assets/readme-features/ceruden-den-companions.png" alt="The twenty Ceruden companions as animals" width="720" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/readme/faces.webp" alt="The same twenty companions drawn as marks in the style of the Ceruden logo" width="720" />
+</p>
+
+<p align="center">
+  <picture>
+    <img src="docs/assets/readme/make-it-yours.webp" alt="A new chat in Ceruden with every workspace and bot shown as a mark" width="100%" />
+  </picture>
+</p>
+
+The app icon comes in Sky, Deep and Night, or you can use your own picture.
+
+<p align="center">
+  <img src="docs/assets/readme/app-icons.webp" alt="The Sky, Deep and Night app icons" width="320" />
 </p>
 
 ## And the rest
 
 - **Any machine.** Add a box over SSH, run `ceru serve` on a server that stays on, or start a cloud computer with your own Boat key and put it to sleep when you are done. They share one sidebar.
 - **Your phone.** The mobile app (beta) pairs with your computer over an end to end encrypted link. It is not in the app stores yet, so you [build it yourself](https://ceruden.com/docs/phone), and it needs the same Wi-Fi or Tailscale.
+- **Usage.** See how much of each plan you have used, at the bottom of the window.
+- **Approvals.** Choose what an agent can do alone and what has to ask you first. Full access is off until you turn it on.
 - **Canvas.** Lay out a few directions side by side before there is a repo, then turn one into a project.
 - **Automations and the `ceru` command.** Script workspaces, agents and schedules. Your agents can use it too.
 - **Plugins.** Themes, editors, panels and languages.

@@ -74,3 +74,9 @@
 
 /den.js
   Cache-Control: public, max-age=3600, must-revalidate
+
+/yours.css
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/yours.js
+  Cache-Control: public, max-age=3600, must-revalidate
