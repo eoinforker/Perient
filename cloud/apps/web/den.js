@@ -40,7 +40,7 @@
     who.replaceChildren(head, line("p", "w-ask", ask), line("p", "w-reply", reply), line("p", "w-left", left));
   };
   const meet = (peep) => {
-    if (peep.classList.contains("is-on")) return;
+    if (peep.classList.contains("is-on")) { return; }
     peeps.forEach((p) => {
       p.classList.toggle("is-on", p === peep);
       p.setAttribute("aria-pressed", String(p === peep));
@@ -54,7 +54,7 @@
     peep.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && meet(peep));
     // Heads pop up in a loose wave the first time only.
     const img = $("img", peep);
-    if (still) return;
+    if (still) { return; }
     img.style.transitionDelay = `${(i % 10) * 55 + (i > 9 ? 180 : 0)}ms`;
     img.addEventListener("transitionend", () => { img.style.transitionDelay = "0ms"; }, { once: true });
   });
@@ -122,7 +122,7 @@
     });
     paint();
   };
-  const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+  const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
   const paint = () => {
     geo.lit.forEach(({ p, len }, i) => {
       // Riders leave together, work at their own pace and regroup before the last stretch.
@@ -150,13 +150,13 @@
     const roll = (now) => {
       t = Math.min(1, (now - start) / 6200);
       paint();
-      if (t < 1) requestAnimationFrame(roll); else again.hidden = false;
+      if (t < 1) { requestAnimationFrame(roll); } else { again.hidden = false; }
     };
     const go = () => { again.hidden = true; start = performance.now(); requestAnimationFrame(roll); };
     t = 0;
     paint();
     const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
+      if (!entries.some((e) => e.isIntersecting)) { return; }
       io.disconnect();
       go();
     }, { threshold: tall.matches ? 0.25 : 0.5 });

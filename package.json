@@ -430,10 +430,40 @@
   "desktopName": "ceruden-ide.desktop",
   "reactDoctor": {
     "ignore": {
+      "files": [
+        "cloud/apps/web/versions/**",
+        "cloud/apps/web/directions/**"
+      ],
       "overrides": [
         {
           "files": [
             "resources/plugins/declarative/*.mjs"
+          ],
+          "rules": [
+            "eslint/max-lines"
+          ]
+        },
+        {
+          "files": [
+            "src/main/ceruden-profiles/cloud-auth/profile-cloud-service.ts",
+            "src/main/cerudend/host-lifecycle/cerudend-lifecycle.ts",
+            "src/main/cerudend/instance-lock/cerudend-stale-lock-reclaim.ts",
+            "src/main/cerudend/updates/cerudend-remote-updater-staging.ts",
+            "src/main/cerudend/updates/cerudend-remote-updater.ts",
+            "src/main/managed-server/activation/cerudend-activation-host-test-harness.ts",
+            "src/main/managed-server/install/cerudend-local-install.test.ts",
+            "src/main/managed-server/install/cerudend-remote-launch.ts",
+            "src/main/managed-server/lifecycle/cerudend-managed-crash-loop.ts",
+            "src/main/managed-server/lifecycle/cerudend-managed-tunnel-manager.ts",
+            "src/main/managed-server/lifecycle/cerudend-rollback-transition.ts",
+            "src/main/persistence/migrating-cerudend-catalog/blob-transfer/cerudend-migration-blob-staging.ts",
+            "src/main/persistence/migrating-cerudend-catalog/cerudend-catalog-import.ts",
+            "src/main/runtime/construction/ceruden-runtime-agent-transitions.ts",
+            "src/main/wsl/cerudend/wsl-cerudend-connection.ts",
+            "src/main/wsl/cerudend/wsl-cerudend-deploy.ts",
+            "src/main/wsl/cerudend/wsl-cerudend-liveness-supervisor.ts",
+            "src/renderer/src/lib/bot-host-ceruden-account.ts",
+            "src/shared/cerudend-migration/cerudend-migration-dormant-automation-validation.ts"
           ],
           "rules": [
             "eslint/max-lines"

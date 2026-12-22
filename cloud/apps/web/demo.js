@@ -2,7 +2,7 @@
   const { $, $$, still, seen } = window.ceruden;
   const app = $("[data-app]");
   const tour = $("[data-tour]");
-  if (!app || !tour) return;
+  if (!app || !tour) { return; }
 
   // The icons, sizes and colours below come straight from the desktop app.
   const ICONS = {
@@ -178,20 +178,20 @@
 
   const drawSide = () => {
     put("[data-bots]", Object.entries(BOTS).map(([id, b]) => `<button type="button" class="a-bot ${at.id === id ? "is-on" : ""}" data-go="${id}">${face(b.face)}<span><b>${b.name}</b><small>${esc(b.snip)}</small></span></button>`).join(""));
-    put("[data-spaces]", `<p class="a-ws a-ws-main"><span>${dot("idle")}main<em>primary</em></span></p>` + Object.entries(SPACES).map(([id, w]) => `<button type="button" class="a-ws ${at.id === id ? "is-on" : ""} ${status[id] === "new" ? "is-new" : ""}" data-go="${id}"><span>${dot(status[id])}${w.name}${w.web ? ic("plug", "a-port") : ""}</span>${w.ask ? `<small>${status[id] === "busy" ? '<i class="a-spin"></i>' : ic("check")}${ic(w.agent, `ag ${w.agent}`)}<span>${esc(w.ask)}</span></small>` : ""}</button>`).join(""));
+    put("[data-spaces]", `<p class="a-ws a-ws-main"><span>${dot("idle")}main<em>primary</em></span></p>${Object.entries(SPACES).map(([id, w]) => `<button type="button" class="a-ws ${at.id === id ? "is-on" : ""} ${status[id] === "new" ? "is-new" : ""}" data-go="${id}"><span>${dot(status[id])}${w.name}${w.web ? ic("plug", "a-port") : ""}</span>${w.ask ? `<small>${status[id] === "busy" ? '<i class="a-spin"></i>' : ic("check")}${ic(w.agent, `ag ${w.agent}`)}<span>${esc(w.ask)}</span></small>` : ""}</button>`).join("")}`);
   };
 
   const drawTabs = () => {
-    if (isBot(at.id)) return put("[data-tabs]", `<button type="button" class="is-on">${face(BOTS[at.id].face)}Home</button>${ic("plus")}<span class="a-gap"></span>${ic("more")}`);
+    if (isBot(at.id)) { return put("[data-tabs]", `<button type="button" class="is-on">${face(BOTS[at.id].face)}Home</button>${ic("plus")}<span class="a-gap"></span>${ic("more")}`); }
     const w = SPACES[at.id];
     const tab = (id, icon, label) => `<button type="button" class="${at.tab === id ? "is-on" : ""}" data-tab="${id}">${icon}<span>${label}</span></button>`;
-    put("[data-tabs]", tab("term", ic("term", "ag"), "Terminal") + (w.web ? tab("web", ic("globe"), "Acme checkout") : tab("chat", ic(w.agent, `ag ${w.agent}`), esc(w.ask)) + tab("diff", ic("diff"), `${w.file} (diff)`)) + `${ic("plus")}<span class="a-gap"></span>${ic("more")}`);
+    put("[data-tabs]", `${tab("term", ic("term", "ag"), "Terminal") + (w.web ? tab("web", ic("globe"), "Acme checkout") : tab("chat", ic(w.agent, `ag ${w.agent}`), esc(w.ask)) + tab("diff", ic("diff"), `${w.file} (diff)`))  }${ic("plus")}<span class="a-gap"></span>${ic("more")}`);
   };
 
   const bubble = (m) => {
-    if (m.me) return `<p class="m-me">${esc(m.me)}</p>`;
-    if (m.tool) return `<p class="m-tool">${ic(m.tool[0], m.tool[0] === "term" ? "ag" : "")}<span>${esc(m.tool[1])}</span>${m.busy ? "" : m.tool[2] ? `<em>${m.tool[2]}</em>` : ic("check")}</p>`;
-    if (m.files) return `<div class="m-files"><p>${m.files.length} changed file${m.files.length > 1 ? "s" : ""}</p>${m.files.map(([n, d, a, r]) => `<button type="button" data-tab="diff">${ic("filecode")}<code>${n}</code><small>${d}</small>${count(a, r)}${ic("right")}</button>`).join("")}</div>`;
+    if (m.me) { return `<p class="m-me">${esc(m.me)}</p>`; }
+    if (m.tool) { return `<p class="m-tool">${ic(m.tool[0], m.tool[0] === "term" ? "ag" : "")}<span>${esc(m.tool[1])}</span>${m.busy ? "" : m.tool[2] ? `<em>${m.tool[2]}</em>` : ic("check")}</p>`; }
+    if (m.files) { return `<div class="m-files"><p>${m.files.length} changed file${m.files.length > 1 ? "s" : ""}</p>${m.files.map(([n, d, a, r]) => `<button type="button" data-tab="diff">${ic("filecode")}<code>${n}</code><small>${d}</small>${count(a, r)}${ic("right")}</button>`).join("")}</div>`; }
     const tag = m.ordered ? "ol" : "ul";
     return `<div class="m-say"><p data-words>${esc(m.say)}</p>${m.list ? `<${tag}>${m.list.map((l) => `<li>${l}</li>`).join("")}</${tag}>` : ""}${m.end ? `<p>${esc(m.end)}</p>` : ""}</div>`;
   };
@@ -213,7 +213,7 @@
     const w = SPACES[at.id];
     let n = 0;
     const lines = w.code.map(([s, l], i) => {
-      if (s !== "-") n += 1;
+      if (s !== "-") { n += 1; }
       const note = notes[at.id].find((x) => x.i === i);
       return `<div class="d-line ${s === "+" ? "is-add" : s === "-" ? "is-del" : ""}"><button type="button" data-line="${i}" aria-label="Add a note on line ${n}">${ic("plus")}</button><i>${s === "-" ? "" : n}</i><code>${paint(l) || " "}</code></div>${note ? `<div class="d-note">${note.text === null ? `<form data-note="${i}"><input type="text" name="q" autocomplete="off" placeholder="Add a note for the AI" aria-label="Note for the AI" /><button type="submit">Add note</button></form>` : `<p>${ic("note")}${esc(note.text)}</p>`}</div>` : ""}`;
     }).join("");
@@ -235,7 +235,7 @@
     const w = SPACES[at.id];
     const sc = at.tab === "diff" || at.tab === "term";
     const tabs = `<div class="r-tabs r-icons"><span class="${sc ? "" : "is-on"}">${ic("files")}</span>${ic("agents")}<span class="${sc ? "is-on" : ""}">${ic("branch")}</span>${ic("checks")}</div>`;
-    if (!sc) return put("[data-right]", `${tabs}<p class="r-head"><b>acme-web</b>${ic("search")}${ic("refresh")}${ic("more")}</p>${["public", "src", "tests"].map((f) => `<p class="r-file ${f === "src" ? "is-mod" : ""}">${ic("right")}${ic("folder")}${f}${f === "src" ? "<em>M</em>" : ""}</p>`).join("")}${[["filebox", "package.json"], ["filetext", "README.md"], ["filecode", "server.mjs"]].map(([i, f]) => `<p class="r-file r-leaf">${ic(i)}${f}</p>`).join("")}`);
+    if (!sc) { return put("[data-right]", `${tabs}<p class="r-head"><b>acme-web</b>${ic("search")}${ic("refresh")}${ic("more")}</p>${["public", "src", "tests"].map((f) => `<p class="r-file ${f === "src" ? "is-mod" : ""}">${ic("right")}${ic("folder")}${f}${f === "src" ? "<em>M</em>" : ""}</p>`).join("")}${[["filebox", "package.json"], ["filetext", "README.md"], ["filecode", "server.mjs"]].map(([i, f]) => `<p class="r-file r-leaf">${ic(i)}${f}</p>`).join("")}`); }
     const s = staged[at.id];
     put("[data-right]", `${tabs}<p class="r-branch">${ic("branch")}<code>${w.name}</code></p><div class="r-msg ${s ? "has" : ""}">${s ? "Stop login hanging on slow networks" : "Message"}</div><button type="button" class="r-stage" data-do="stage" ${s === 2 ? "disabled" : ""}>${s === 2 ? `${ic("check")}Pull request open` : s ? "Commit and open pull request" : `${ic("plus")}Stage All`}</button><p class="r-label">${s ? "Staged" : "Changes"} ${w.changes.length}</p>${w.changes.map(([n, d, a, r, k]) => `<p class="r-file r-leaf ${n === w.file && at.tab === "diff" ? "is-on" : ""}">${ic("filecode", k === "U" ? "is-new" : "is-mod")}${n}<small>${d}</small>${count(a, r)}<em class="${k === "U" ? "is-new" : ""}">${k}</em></p>`).join("")}`);
   };
@@ -243,14 +243,14 @@
   const drawView = () => {
     view.innerHTML = isBot(at.id) || at.tab === "chat" ? chatView() : at.tab === "term" ? termView() : at.tab === "diff" ? diffView() : webView();
     const log = $("[data-log]", view);
-    if (log) log.scrollTop = log.scrollHeight;
+    if (log) { log.scrollTop = log.scrollHeight; }
     const note = $(".d-note:last-of-type", view) || $(".d-note", view);
     const code = note && $(".d-code", view);
-    if (code) code.scrollTop = Math.max(0, note.offsetTop - code.clientHeight + 130);
+    if (code) { code.scrollTop = Math.max(0, note.offsetTop - code.clientHeight + 130); }
   };
   const draw = () => { drawSide(); drawTabs(); drawView(); drawRight(); };
   const go = (id, tab) => {
-    if (status[id] === "new") status[id] = "done";
+    if (status[id] === "new") { status[id] = "done"; }
     pop = 0;
     at = { id, tab: tab || (SPACES[id]?.web ? "web" : "chat") };
     draw();
@@ -265,11 +265,11 @@
   const waiter = (mine) => (ms) => new Promise((done, stop) => {
     let last = performance.now();
     const tick = (now) => {
-      if (mine !== run) return stop(STOP);
+      if (mine !== run) { return stop(STOP); }
       const dt = Math.min(now - last, 60);
       last = now;
       if (visible && !held) { ms -= dt; spent += dt; meter(); }
-      if (ms <= 0) done(); else requestAnimationFrame(tick);
+      if (ms <= 0) { done(); } else { requestAnimationFrame(tick); }
     };
     requestAnimationFrame(tick);
   });
@@ -282,18 +282,18 @@
       await say(m, id, wait);
       await wait((m.me ? 350 : 260) * quick);
     }
-    if (list.some((m) => m.busy)) $("[data-log]", view)?.insertAdjacentHTML("beforeend", working);
+    if (list.some((m) => m.busy)) { $("[data-log]", view)?.insertAdjacentHTML("beforeend", working); }
   };
   const say = async (m, id, wait) => {
     threads[id].push(m);
     const log = $("[data-log]", view);
-    if (!log) return;
+    if (!log) { return; }
     log.insertAdjacentHTML("beforeend", bubble(m));
     const el = log.lastElementChild;
     el.classList.add("is-in");
     log.scrollTop = log.scrollHeight;
     const words = m.say && $("[data-words]", el);
-    if (!words) return;
+    if (!words) { return; }
     const rest = [...el.children].filter((c) => c !== words).flatMap((c) => c.matches("ul,ol") ? [...c.children] : [c]);
     rest.forEach((r) => r.classList.add("is-wait"));
     const all = m.say.split(" ");
@@ -314,7 +314,7 @@
     return el;
   };
   const type = async (el, text, wait) => {
-    if (!el) return;
+    if (!el) { return; }
     for (let i = 1; i <= text.length; i += 1) { el.value === undefined ? (el.textContent = text.slice(0, i)) : (el.value = text.slice(0, i)); await wait(30); }
   };
 
@@ -413,7 +413,7 @@
   const answer = async (text, wait, reply) => {
     const id = at.id;
     const box = $("[data-form] input", view);
-    if (box) box.value = "";
+    if (box) { box.value = ""; }
     await say({ me: text }, id, wait);
     $("[data-log]", view)?.insertAdjacentHTML("beforeend", working);
     await wait(900);
@@ -431,7 +431,7 @@
     $("[data-work]", view)?.remove();
     await say({ say: "Done. I changed that line and ran the tests again." }, id, wait);
     await wait(900);
-    if (at.id === id) go(id, "diff");
+    if (at.id === id) { go(id, "diff"); }
   };
   const repaint = async (text, wait) => {
     pop = 0; drawView();
@@ -447,16 +447,16 @@
   const pause = $("[data-pause]");
   let now = 0;
   let playing = false;
-  const meter = () => { if (!playing) return; const b = $("i", tabs[now]); if (b) b.style.transform = `scaleX(${Math.min(1, spent / LENGTH[now])})`; };
+  const meter = () => { if (!playing) { return; } const b = $("i", tabs[now]); if (b) { b.style.transform = `scaleX(${Math.min(1, spent / LENGTH[now])})`; } };
   const mark = (i) => {
     now = i;
     tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; $("i", t).style.transform = "scaleX(0)"; });
     const t = tabs[i];
-    if (tour.scrollWidth > tour.clientWidth) tour.scrollTo({ left: t.offsetLeft - (tour.clientWidth - t.offsetWidth) / 2, behavior: still ? "auto" : "smooth" });
+    if (tour.scrollWidth > tour.clientWidth) { tour.scrollTo({ left: t.offsetLeft - (tour.clientWidth - t.offsetWidth) / 2, behavior: still ? "auto" : "smooth" }); }
   };
   const label = () => { $("span", pause).textContent = playing && !held ? "Pause" : "Play"; pause.classList.toggle("is-paused", !playing || held); };
   const settle = () => {
-    for (const [k, v] of Object.entries({ ...SPACES, ...BOTS })) if (v.ask && threads[k].length < v.chat.length + 1) threads[k] = full(v);
+    for (const [k, v] of Object.entries({ ...SPACES, ...BOTS })) { if (v.ask && threads[k].length < v.chat.length + 1) { threads[k] = full(v); }}
     Object.assign(status, { login: "done", tax: "done", search: "busy" });
     cursor.classList.remove("is-on");
   };
@@ -468,26 +468,26 @@
     app.classList.remove("is-mine");
     try {
       await SCENES[i](waiter(mine));
-      if (mine === run) start((i + 1) % SCENES.length);
-    } catch (e) { if (e !== STOP) throw e; }
+      if (mine === run) { start((i + 1) % SCENES.length); }
+    } catch (e) { if (e !== STOP) { throw e; } }
   };
   // The visitor takes the wheel: the tour stops and the app is theirs.
   const take = () => {
-    if (!playing) return;
+    if (!playing) { return; }
     run += 1; playing = false; held = false;
     const typed = $("input", view)?.value;
     settle(); draw();
-    if (typed && $("input", view)) $("input", view).value = typed;
+    if (typed && $("input", view)) { $("input", view).value = typed; }
     app.classList.add("is-mine");
     label();
   };
   const STILLS = [["login", "chat"], ["tax", "term"], ["login", "diff"], ["checkout", "web"], ["bugs", "chat"]];
-  const show = (i) => { if (still) { mark(i); go(...STILLS[i]); } else start(i); };
+  const show = (i) => { if (still) { mark(i); go(...STILLS[i]); } else { start(i); } };
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => show(i));
     t.addEventListener("keydown", (e) => {
       const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!d) return;
+      if (!d) { return; }
       e.preventDefault();
       const n = (i + d + tabs.length) % tabs.length;
       show(n);
@@ -497,25 +497,25 @@
 
   // Everything a visitor can press
   const free = () => { run += 1; return waiter(run); };
-  const safe = (p) => p.catch((e) => { if (e !== STOP) throw e; });
+  const safe = (p) => p.catch((e) => { if (e !== STOP) { throw e; } });
   app.addEventListener("click", (e) => {
     const b = e.target.closest("button");
-    if (!b || !app.contains(b) || b.type === "submit") return;
+    if (!b || !app.contains(b) || b.type === "submit") { return; }
     const { go: to, tab, line, do: act } = b.dataset;
     if (act === "light" || act === "dark") {
       app.classList.toggle("is-dark", act === "dark");
       $$(".a-dots button", app).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       return;
     }
-    if (!e.isTrusted) return;
+    if (!e.isTrusted) { return; }
     take();
-    if (to) go(to);
-    else if (tab) go(at.id, tab);
+    if (to) { go(to); }
+    else if (tab) { go(at.id, tab); }
     else if (line) {
       notes[at.id] = [...notes[at.id].filter((n) => n.text !== null && n.i !== Number(line)), { i: Number(line), text: null }];
       drawView();
       $("[data-note] input", view)?.focus();
-    } else if (act === "send") safe(sendNotes(free()));
+    } else if (act === "send") { safe(sendNotes(free())); }
     else if (act === "stage") { staged[at.id] = (staged[at.id] || 0) + 1; drawRight(); }
     else if (act === "pick") { pop = 2; drawView(); $("[data-pop] input", view)?.focus(); }
     else if (act === "unpick") { pop = 0; drawView(); }
@@ -526,13 +526,13 @@
     e.preventDefault();
     const form = e.target;
     const text = $("input", form).value.trim();
-    if (!text) return;
+    if (!text) { return; }
     take();
     if (form.dataset.note) {
       notes[at.id] = notes[at.id].map((n) => n.i === Number(form.dataset.note) ? { ...n, text } : n);
       drawView();
       $('[data-do="send"]', view)?.focus();
-    } else if (form.matches("[data-pop]")) safe(repaint(text, free()));
+    } else if (form.matches("[data-pop]")) { safe(repaint(text, free())); }
     else {
       const where = isBot(at.id) ? BOTS[at.id].name : `a real ${SPACES[at.id].name}`;
       safe(answer(text, free(), isBot(at.id) && /^(yes|ok|sure|ship|please|go)/i.test(text) ? BOTS[at.id].reply : `This is only the demo, so nothing ran. Download Ceruden and ${where} would be working on that now.`));
@@ -541,13 +541,13 @@
 
   pause.hidden = still;
   pause.addEventListener("click", () => {
-    if (playing) held = !held; else return start(now);
+    if (playing) { held = !held; } else { return start(now); }
     label();
   });
   draw();
   mark(0);
   seen(app, (on) => { visible = on; }, { threshold: 0.15 });
-  if (still) return;
+  if (still) { return; }
   let begun = false;
   seen(app, (on) => { if (on && !begun) { begun = true; start(0); } }, { threshold: 0.25 });
 })();

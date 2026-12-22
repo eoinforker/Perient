@@ -63,12 +63,12 @@ jobs:
           for required in \
             latest-linux.yml \
             ceruden-linux.AppImage \
-            "ceruden-ide_${VERSION}_amd64.deb" \
-            "ceruden-ide-${VERSION}.x86_64.rpm" \
+            "ceruden_${VERSION}_amd64.deb" \
+            "ceruden-${VERSION}.x86_64.rpm" \
             latest-linux-arm64.yml \
             ceruden-linux-arm64.AppImage \
-            "ceruden-ide_${VERSION}_arm64.deb" \
-            "ceruden-ide-${VERSION}.aarch64.rpm"; do
+            "ceruden_${VERSION}_arm64.deb" \
+            "ceruden-${VERSION}.aarch64.rpm"; do
             if [[ ! -s "staged-linux/$required" ]]; then
               echo "::error::Missing or empty staged Linux artifact: $required"
               exit 1
@@ -127,12 +127,12 @@ jobs:
             gh release upload "$TAG"
             staged-linux/latest-linux.yml
             staged-linux/ceruden-linux.AppImage
-            "staged-linux/ceruden-ide_${VERSION}_amd64.deb"
-            "staged-linux/ceruden-ide-${VERSION}.x86_64.rpm"
+            "staged-linux/ceruden_${VERSION}_amd64.deb"
+            "staged-linux/ceruden-${VERSION}.x86_64.rpm"
             staged-linux/latest-linux-arm64.yml
             staged-linux/ceruden-linux-arm64.AppImage
-            "staged-linux/ceruden-ide_${VERSION}_arm64.deb"
-            "staged-linux/ceruden-ide-${VERSION}.aarch64.rpm"
+            "staged-linux/ceruden_${VERSION}_arm64.deb"
+            "staged-linux/ceruden-${VERSION}.aarch64.rpm"
             --clobber --repo "eoinforker/ceruden-$CHANNEL"
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
@@ -160,12 +160,12 @@ jobs:
           for required in \
             latest-linux.yml \
             ceruden-linux.AppImage \
-            "ceruden-ide_${VERSION}_amd64.deb" \
-            "ceruden-ide-${VERSION}.x86_64.rpm" \
+            "ceruden_${VERSION}_amd64.deb" \
+            "ceruden-${VERSION}.x86_64.rpm" \
             latest-linux-arm64.yml \
             ceruden-linux-arm64.AppImage \
-            "ceruden-ide_${VERSION}_arm64.deb" \
-            "ceruden-ide-${VERSION}.aarch64.rpm"; do
+            "ceruden_${VERSION}_arm64.deb" \
+            "ceruden-${VERSION}.aarch64.rpm"; do
             if ! grep -qx "$required" <<<"$assets"; then
               echo "::error::$TAG is missing $required; Linux could not install this build."
               exit 1

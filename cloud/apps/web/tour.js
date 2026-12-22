@@ -24,7 +24,7 @@
       left = beat;
     };
     const stop = () => {
-      if (!timer) return;
+      if (!timer) { return; }
       clearTimeout(timer);
       timer = 0;
       left -= performance.now() - from;
@@ -32,7 +32,7 @@
     };
     const run = () => {
       stop();
-      if (!auto || held || !shown) return;
+      if (!auto || held || !shown) { return; }
       group.classList.add("is-running");
       from = performance.now();
       timer = setTimeout(() => { timer = 0; open((at + 1) % steps.length); run(); }, Math.max(300, left));
@@ -43,7 +43,7 @@
         auto = false;
         stop();
         group.classList.remove("is-auto");
-        if (i !== at) open(i);
+        if (i !== at) { open(i); }
       };
       (step.matches(".leg") ? step : $("button", step)).addEventListener("click", pick);
     });
@@ -55,7 +55,7 @@
     group.classList.add("is-waiting");
     seen(group, (v) => {
       shown = v;
-      if (v) group.classList.remove("is-waiting");
+      if (v) { group.classList.remove("is-waiting"); }
       run();
     }, { threshold: 0.35 });
   });

@@ -1,11 +1,10 @@
 // Builds the docs, plugin directory, download, privacy, 404 and sitemap pages: node source/build.mjs
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { Marked } from 'marked'
 import { createHighlighter } from 'shiki'
 
-const HERE = dirname(fileURLToPath(import.meta.url))
+const HERE = import.meta.dirname
 const WEB = join(HERE, '..')
 const PLUGINS = join(WEB, '../../../resources/plugins/directory')
 const SITE = 'https://ceruden.com'

@@ -10,7 +10,7 @@
   }
 
   const list = $("[data-posts]");
-  if (!list) return;
+  if (!list) { return; }
   const show = (cat) => {
     $$("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === cat)));
     $$(".post", list).forEach((p) => {
@@ -18,7 +18,7 @@
     });
   };
   $$("[data-filter]").forEach((b) => b.addEventListener("click", () => {
-    if (document.startViewTransition && !window.ceruden.still) document.startViewTransition(() => show(b.dataset.filter));
-    else show(b.dataset.filter);
+    if (document.startViewTransition && !window.ceruden.still) { document.startViewTransition(() => show(b.dataset.filter)); }
+    else { show(b.dataset.filter); }
   }));
 })();

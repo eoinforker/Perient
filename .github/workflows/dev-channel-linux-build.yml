@@ -380,8 +380,8 @@ jobs:
           for required in \
             "$LINUX_MANIFEST" \
             "$LINUX_APPIMAGE" \
-            "ceruden-ide_${VERSION}_${LINUX_DEB_ARCH}.deb" \
-            "ceruden-ide-${VERSION}.${LINUX_RPM_ARCH}.rpm"; do
+            "ceruden_${VERSION}_${LINUX_DEB_ARCH}.deb" \
+            "ceruden-${VERSION}.${LINUX_RPM_ARCH}.rpm"; do
             if ! grep -qx "$required" <<<"$assets"; then
               echo "::error::$TAG is missing $required; Linux ($LINUX_ARCH) could not install this build."
               exit 1
@@ -424,8 +424,8 @@ jobs:
           for required in \
             "$LINUX_MANIFEST" \
             "$LINUX_APPIMAGE" \
-            "ceruden-ide_${VERSION}_${LINUX_DEB_ARCH}.deb" \
-            "ceruden-ide-${VERSION}.${LINUX_RPM_ARCH}.rpm"; do
+            "ceruden_${VERSION}_${LINUX_DEB_ARCH}.deb" \
+            "ceruden-${VERSION}.${LINUX_RPM_ARCH}.rpm"; do
             if [[ ! -s "dist/$required" ]]; then
               echo "::error::Missing or empty staged Linux ($LINUX_ARCH) artifact: $required"
               exit 1
@@ -451,8 +451,8 @@ jobs:
           path: |
             dist/${{ matrix.manifest_name }}
             dist/${{ matrix.appimage_name }}
-            dist/ceruden-ide_${{ inputs.version }}_${{ matrix.deb_arch }}.deb
-            dist/ceruden-ide-${{ inputs.version }}.${{ matrix.rpm_arch }}.rpm
+            dist/ceruden_${{ inputs.version }}_${{ matrix.deb_arch }}.deb
+            dist/ceruden-${{ inputs.version }}.${{ matrix.rpm_arch }}.rpm
             dist/ceruden-runtime-*
           if-no-files-found: error
           retention-days: 3

@@ -81,14 +81,14 @@
         fade.addColorStop(1, "#4b4b4b");
         x.fillStyle = fade;
         x.fillText("ceruden", 0, x.measureText("ceruden").actualBoundingBoxAscent);
-      } else SHAPES[kind](x);
+      } else { SHAPES[kind](x); }
       const px = x.getImageData(0, 0, cols, rows).data;
       const left = (W - cols * gap) / 2;
       cells = [];
       for (let j = 0; j < rows; j += 1) {
         for (let i = 0; i < cols; i += 1) {
           const a = px[(j * cols + i) * 4 + 3];
-          if (a < 110) continue;
+          if (a < 110) { continue; }
           cells.push([left + (i + 0.5) * gap, (j + 0.5) * gap, px[(j * cols + i) * 4] / 255, ((i * 37 + j * 91) % 61) / 61]);
         }
       }
@@ -116,18 +116,18 @@
           c.fillRect(x - size / 2, y - size / 2, size, size);
         }
       }
-      if (live && !still) raf = requestAnimationFrame(paint);
+      if (live && !still) { raf = requestAnimationFrame(paint); }
     };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    const kick = () => { if (!raf) { raf = requestAnimationFrame(paint); } };
     const start = () => {
       plot();
       kick();
       let wait = 0;
       new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(() => { plot(); last = 0; kick(); }, 100); }).observe(canvas);
-      seen(canvas, (v) => { live = v; if (v) kick(); });
+      seen(canvas, (v) => { live = v; if (v) { kick(); } });
     };
     document.fonts.load('100px "Ani Display"').then(start, start);
-    if (still) return;
+    if (still) { return; }
     canvas.addEventListener("pointermove", (e) => {
       const b = canvas.getBoundingClientRect();
       lamp.x = e.clientX - b.left;

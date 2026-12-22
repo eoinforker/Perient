@@ -15,7 +15,7 @@
     wall?.set({ tone: b.dataset.tonePick });
   }));
   const save = $("[data-maker-save]");
-  if (!wall) save.hidden = true;
+  if (!wall) { save.hidden = true; }
   save.addEventListener("click", () => {
     const a = document.createElement("a");
     a.href = wall.png();

@@ -4,7 +4,7 @@
   const $ = (q, el = document) => el.querySelector(q);
   const $$ = (q, el = document) => Array.from(el.querySelectorAll(q));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const seen = (el, fn, options) => new IntersectionObserver((entries) => fn(entries[entries.length - 1].isIntersecting), options).observe(el);
+  const seen = (el, fn, options) => new IntersectionObserver((entries) => fn(entries.at(-1).isIntersecting), options).observe(el);
 
   // Nav
   const nav = $("[data-nav]");
@@ -28,9 +28,9 @@
 
   // Entrances, once
   $$("[data-in]").forEach((el) => {
-    if (still) return el.classList.add("is-in");
+    if (still) { return el.classList.add("is-in"); }
     const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
+      if (!entries.some((e) => e.isIntersecting)) { return; }
       io.disconnect();
       el.classList.add("is-in");
     }, { threshold: el.matches(".card, .end-in") ? 0.35 : 0.15 });
@@ -73,7 +73,7 @@ gl_FragColor=vec4(c,1.);}`;
     const protect = "protect" in box.dataset;
     const canvas = document.createElement("canvas");
     const gl = canvas.getContext("webgl", { antialias: false, alpha: false });
-    if (!gl) return;
+    if (!gl) { return; }
     const prog = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
       const s = gl.createShader(type);
@@ -82,7 +82,7 @@ gl_FragColor=vec4(c,1.);}`;
       gl.attachShader(prog, s);
     }
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { return; }
     gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -91,7 +91,7 @@ gl_FragColor=vec4(c,1.);}`;
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const u = Object.fromEntries(["r", "l", "w", "q", "lo", "mid", "hi"].map((k) => [k, gl.getUniformLocation(prog, k)]));
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    for (const [k, val] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, val);
+    for (const [k, val] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) { gl.texParameteri(gl.TEXTURE_2D, k, val); }
 
     const wall = () => {
       const W = box.clientWidth;
@@ -113,14 +113,14 @@ gl_FragColor=vec4(c,1.);}`;
       x.lineJoin = "round";
       const rows = (paint) => {
         for (let row = 0; row * size * 0.96 < c.height + size; row += 1) {
-          for (let left = -((row * 0.37) % 1) * word; left < c.width; left += word) paint(left, (row + 0.72) * size * 0.96);
+          for (let left = -((row * 0.37) % 1) * word; left < c.width; left += word) { paint(left, (row + 0.72) * size * 0.96); }
         }
       };
       for (let i = 6; i >= 0; i -= 1) {
         const shade = Math.round(255 * (1 - i / 7));
         x.strokeStyle = x.fillStyle = `rgb(${shade},${shade},${shade})`;
         x.lineWidth = i * 1.5 * k;
-        rows((a, b) => { if (i) x.strokeText(text, a, b); else x.fillText(text, a, b); });
+        rows((a, b) => { if (i) { x.strokeText(text, a, b); } else { x.fillText(text, a, b); } });
       }
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, c);
@@ -144,9 +144,9 @@ gl_FragColor=vec4(c,1.);}`;
       gl.uniform1f(u.q, protect ? 1 : 0.35);
       ["lo", "mid", "hi"].forEach((k, i) => gl.uniform3f(u[k], ...tone[i]));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (on && !still) raf = requestAnimationFrame(draw);
+      if (on && !still) { raf = requestAnimationFrame(draw); }
     };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    const kick = () => { if (!raf) { raf = requestAnimationFrame(draw); } };
     document.fonts.load('100px "Ani Display"').then(() => {
       wall();
       box.append(canvas);
@@ -154,11 +154,11 @@ gl_FragColor=vec4(c,1.);}`;
       requestAnimationFrame(() => canvas.classList.add("is-on"));
       let wait = 0;
       new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(() => { wall(); kick(); }, 120); }).observe(box);
-      seen(box, (v) => { on = v; if (v) kick(); });
+      seen(box, (v) => { on = v; if (v) { kick(); } });
     });
     if (!still) {
       box.parentElement.addEventListener("pointermove", (e) => {
-        if (e.pointerType === "touch") return;
+        if (e.pointerType === "touch") { return; }
         const b = box.getBoundingClientRect();
         lamp.tx = (e.clientX - b.left) / b.width;
         lamp.ty = (e.clientY - b.top) / b.height;
@@ -167,8 +167,8 @@ gl_FragColor=vec4(c,1.);}`;
     }
     return {
       set(next) {
-        if (next.tone) tone = TONES[next.tone];
-        if (next.text) text = next.text;
+        if (next.tone) { tone = TONES[next.tone]; }
+        if (next.text) { text = next.text; }
         wall();
         kick();
       },

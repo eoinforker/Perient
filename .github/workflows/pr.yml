@@ -1066,8 +1066,8 @@ jobs:
         run: |
           set -euo pipefail
           version="$(node -p "require('./package.json').version")"
-          deb="dist/ceruden-ide_${version}_amd64.deb"
-          rpm="dist/ceruden-ide-${version}.x86_64.rpm"
+          deb="dist/ceruden_${version}_amd64.deb"
+          rpm="dist/ceruden-${version}.x86_64.rpm"
           test -s "$deb"
           test -s "$rpm"
           deb_marker="$(dpkg-deb --fsys-tarfile "$deb" | tar -xOf - ./opt/Ceruden/resources/package-type)"
