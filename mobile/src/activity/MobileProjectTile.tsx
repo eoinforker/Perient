@@ -3,6 +3,7 @@ import { softMarkColors } from '../../../src/shared/repository/appearance/repo-b
 import { monogramFontScale } from '../../../src/shared/repository/appearance/repo-monogram'
 import { MobileRepoIcon } from '../components/icons/MobileRepoIcon'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
+import { systemColorScheme } from '../theme/mobile-theme'
 import { useMobileColorScheme } from '../theme/use-mobile-color-scheme'
 import type { ActivityProject } from './use-activity-projects'
 
@@ -13,7 +14,7 @@ const GLYPH_SCALE = 0.55
 /** A project's mark at avatar size, on the same tile shape as a bot's picture. */
 export function MobileProjectTile(props: { project: ActivityProject; size: number }) {
   const styles = useThemedStyles(stylesSheet)
-  const scheme = useMobileColorScheme()
+  const scheme = systemColorScheme(useMobileColorScheme())
   const { size } = props
   const { icon, color } = props.project
   const soft = softMarkColors(color, scheme)

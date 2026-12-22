@@ -1,7 +1,7 @@
 import { StyleSheet, type ImageStyle, type TextStyle, type ViewStyle } from 'react-native'
 import { getMobileColorScheme, type MobileColorScheme } from '../../theme/mobile-theme'
 import { useMobileColorScheme } from '../../theme/use-mobile-color-scheme'
-import { borderWidth, darkColors, lightColors, type UiColors } from './tokens'
+import { borderWidth, darkColors, hazelColors, lightColors, type UiColors } from './tokens'
 
 // Elevation: Geist layered shadows, each surface ringed with a 1 pt separator.
 export const MENU_SHADOW =
@@ -25,11 +25,11 @@ export type UiTheme = {
 }
 
 function createTheme(scheme: MobileColorScheme): UiTheme {
-  const colors = scheme === 'dark' ? darkColors : lightColors
+  const colors = { dark: darkColors, hazel: hazelColors, light: lightColors }[scheme]
   const ring: ViewStyle = { borderWidth: borderWidth.input, borderColor: colors.separator }
   // Dark mode drops shadows and keeps the ring.
   const shadow = (boxShadow: string): ViewStyle =>
-    scheme === 'dark' ? ring : { ...ring, boxShadow }
+    scheme !== 'light' ? ring : { ...ring, boxShadow }
   return Object.freeze({
     scheme,
     colors: Object.freeze({ ...colors }),
@@ -43,7 +43,8 @@ function createTheme(scheme: MobileColorScheme): UiTheme {
 
 const themes: Readonly<Record<MobileColorScheme, UiTheme>> = {
   light: createTheme('light'),
-  dark: createTheme('dark')
+  dark: createTheme('dark'),
+  hazel: createTheme('hazel')
 }
 
 // The app's appearance store owns the scheme; the theme follows it.

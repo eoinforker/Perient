@@ -176,7 +176,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     alignItems: 'center'
   },
   primaryButton: {
-    backgroundColor: colors.textPrimary
+    backgroundColor: colors.surfaceBright
   },
   destructiveButton: {
     backgroundColor: colors.statusRed

@@ -181,7 +181,7 @@ const ROW_RADIUS = radii.control
 export const SIDEBAR_MARK_SIZE = 20
 
 export const sidebarRowStylesSheet = themedStyleSheet((colors, scheme) => {
-  const ground = scheme === 'dark' ? colors.bgPanel : colors.bgRaised
+  const ground = scheme === 'light' ? colors.bgRaised : colors.bgPanel
   return {
     row: {
       minHeight: 44,

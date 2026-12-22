@@ -4959,7 +4959,7 @@
     "aboutScreen": {
       "openLinkFailed": "Der Link konnte nicht geöffnet werden. Erneut versuchen.",
       "sourceCode": "Ceruden-Quellcode",
-      "tagline": "Open-Source-Agenten-IDE für 100-mal produktivere Entwickler",
+      "tagline": "Alle deine Coding-Agenten arbeiten gleichzeitig.",
       "title": "Über Ceruden",
       "website": "Ceruden-Website"
     },
@@ -4999,6 +4999,7 @@
       "theme": {
         "dark": "Dunkel",
         "description": "„System“ übernimmt den hellen oder dunklen Modus des Geräts.",
+        "hazel": "Hazel",
         "heading": "Design",
         "light": "Hell",
         "system": "System"

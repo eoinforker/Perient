@@ -4955,7 +4955,7 @@
     "aboutScreen": {
       "openLinkFailed": "无法打开链接。请重试",
       "sourceCode": "Ceruden 源代码",
-      "tagline": "助力开发者百倍提效的开源智能体 IDE",
+      "tagline": "所有编程智能体，同时工作。",
       "title": "关于",
       "website": "Ceruden 网站"
     },
@@ -4995,6 +4995,7 @@
       "theme": {
         "dark": "深色",
         "description": "选择“系统”时，将跟随此设备的浅色或深色设置",
+        "hazel": "Hazel",
         "heading": "主题",
         "light": "浅色",
         "system": "系统"

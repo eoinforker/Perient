@@ -361,7 +361,7 @@ const stylesSheet = themedStyleSheet((colors, scheme) => ({
   },
   // A white inner edge lit from above over the menu tier's lift; dark keeps the rim, drops the shadow.
   prominent:
-    scheme === 'dark'
+    scheme !== 'light'
       ? {
           borderColor: 'rgba(255, 255, 255, 0.16)',
           boxShadow: 'inset 0px 1px 0px rgba(255, 255, 255, 0.14)'

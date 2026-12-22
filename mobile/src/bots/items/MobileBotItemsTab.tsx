@@ -407,7 +407,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     width: 6,
     height: 6,
     borderRadius: radii.pill,
-    backgroundColor: colors.textPrimary
+    backgroundColor: colors.accentBlue
   },
   fresh: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   freshText: { fontSize: typography.metaSize, color: colors.textPrimary },

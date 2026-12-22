@@ -157,7 +157,7 @@ export const mobileTasksComposerActionStylesSheet = themedStyleSheet((colors) =>
     justifyContent: 'center',
     gap: spacing.xs,
     borderRadius: radii.control,
-    backgroundColor: colors.textPrimary,
+    backgroundColor: colors.surfaceBright,
     paddingVertical: spacing.sm
   },
   primaryActionText: {
@@ -172,7 +172,7 @@ export const mobileTasksComposerActionStylesSheet = themedStyleSheet((colors) =>
   },
   createButton: {
     marginTop: spacing.sm,
-    backgroundColor: colors.textPrimary,
+    backgroundColor: colors.surfaceBright,
     borderRadius: radii.control,
     paddingVertical: spacing.sm + 2,
     alignItems: 'center'

@@ -26,7 +26,8 @@ export function appearanceOptions(
   return [
     { value: 'system', label: t('settings.appearance.theme.system', 'System') },
     { value: 'light', label: t('settings.appearance.theme.light', 'Light') },
-    { value: 'dark', label: t('settings.appearance.theme.dark', 'Dark') }
+    { value: 'dark', label: t('settings.appearance.theme.dark', 'Dark') },
+    { value: 'hazel', label: t('settings.appearance.theme.hazel', 'Hazel') }
   ]
 }
 

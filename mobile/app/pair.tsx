@@ -83,7 +83,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   primaryButton: {
     alignItems: 'center',
-    backgroundColor: colors.textPrimary,
+    backgroundColor: colors.surfaceBright,
     borderRadius: radii.control,
     paddingHorizontal: spacing.xl,
     paddingVertical: spacing.sm + 2

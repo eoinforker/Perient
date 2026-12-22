@@ -1,11 +1,16 @@
 import type { NativeChatVisualTheme } from '../../../../../src/shared/native-chat/visuals/native-chat-visual-shell'
-import { paletteForScheme, radii, type MobileColorScheme } from '../../../theme/mobile-theme'
+import {
+  paletteForScheme,
+  radii,
+  systemColorScheme,
+  type MobileColorScheme
+} from '../../../theme/mobile-theme'
 
 // Match desktop’s chart tokens; initialize visual styles before author content runs.
 export function mobileNativeChatVisualTheme(colorScheme: MobileColorScheme): NativeChatVisualTheme {
   const colors = paletteForScheme(colorScheme)
   return {
-    colorScheme,
+    colorScheme: systemColorScheme(colorScheme),
     tokens: {
       '--background': colors.bgBase,
       '--foreground': colors.textPrimary,

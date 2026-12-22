@@ -9,7 +9,8 @@ import {
   applyMobileColorScheme,
   getMobileColorScheme,
   getMobilePalette,
-  subscribeMobileColorScheme
+  subscribeMobileColorScheme,
+  systemColorScheme
 } from '../src/theme/mobile-theme'
 import type { BridgeRpcClient } from '../src/mobile-web-shell/bridge/client-state/bridge-rpc-client-contract'
 import {
@@ -178,7 +179,7 @@ function paintDocumentScheme(): void {
   const colors = getMobilePalette()
   target.style.setProperty('--muted-foreground', colors.textMuted)
   target.style.setProperty('--foreground', colors.textPrimary)
-  target.style.colorScheme = getMobileColorScheme()
+  target.style.colorScheme = systemColorScheme(getMobileColorScheme())
 }
 paintDocumentScheme()
 subscribeMobileColorScheme(paintDocumentScheme)

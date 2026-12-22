@@ -247,7 +247,7 @@ export default function RootLayout() {
       <CerudenQueryProvider>
         <NotificationViewingTracker />
         <View style={styles.root} onLayout={onNavigatorLayout}>
-          <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
+          <StatusBar style={colorScheme === 'light' ? 'dark' : 'light'} />
           <NativeScreenErrorBoundary>
             <ThemeProvider value={navigationThemeForScheme(colorScheme)}>
               <SideRailProvider>

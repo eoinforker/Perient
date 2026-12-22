@@ -1,6 +1,6 @@
 import { CheckCheck, Ellipsis, SquareTerminal, Trash2 } from 'lucide-react-native'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react'
-import { RefreshControl, View, type HostInstance } from 'react-native'
+import { View, type HostInstance } from 'react-native'
 import {
   agentListRowsIn,
   buildAgentList,
@@ -21,6 +21,9 @@ import {
 } from '../../agents/MobileAgentSectionList'
 import type { ActionSheetAction } from '../../components/sheets/ActionSheetModal'
 import { MobileStateView } from '../../components/feedback/MobileStateView'
+import { BrandRefreshControl } from '../../components/refresh/BrandRefreshControl'
+import { FoxRefreshStage } from '../../components/refresh/FoxRefreshStage'
+import { useFoxRefresh } from '../../components/refresh/use-fox-refresh'
 import { NavBarButton } from '../../components/nav-bar/NavBarButton'
 import { hostPickerOptions } from '../../host-catalog/selection/use-connected-host-picker'
 import { PullDownMenu } from '../../components/nav-bar/PullDownMenu'
@@ -34,7 +37,6 @@ import type { HomeSessionsSegment } from './use-home-sessions-segment'
 import { useSerializedStoredState } from '../../storage/use-serialized-stored-state'
 import { spacing } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
-import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import { useHostDisplay } from '../../host-descriptors/use-host-display'
 import {
   getDisclosureChoice,
@@ -67,7 +69,6 @@ export function MobileHomeAgentsTab(props: {
   onSegmentChange: (segment: HomeSessionsSegment) => void
 }) {
   const t = useMobileTranslation()
-  const colors = useMobileColors()
   const styles = useThemedStyles(stylesSheet)
   const { isWideLayout, contentMaxWidth } = useResponsiveLayout()
   const { data } = props
@@ -273,6 +274,8 @@ export function MobileHomeAgentsTab(props: {
   }
 
   const tabTitle = useMobileHomeTabTitle()
+  const foxRefresh = useFoxRefresh(tabTitle.scrollProps, refreshing)
+  const listTitle = { ...tabTitle, scrollProps: foxRefresh.scrollProps }
   const title = t('home.tabs.sessions', 'Sessions')
   const segments = [
     { value: 'sessions' as const, label: t('home.tabs.sessions', 'Sessions') },
@@ -287,11 +290,10 @@ export function MobileHomeAgentsTab(props: {
     }
   ]
   const refreshControl = (
-    <RefreshControl
-      refreshing={refreshing}
+    <BrandRefreshControl
+      refreshing={foxRefresh.refreshing}
       onRefresh={pullToRefresh}
-      tintColor={colors.textSecondary}
-      colors={[colors.textSecondary]}
+      spinnerHidden={foxRefresh.shown}
     />
   )
   const allComputers = t('agents.filterSheet.allComputers', 'All computers')
@@ -344,37 +346,41 @@ export function MobileHomeAgentsTab(props: {
           testIDPrefix="sessions-segment-"
         />
       </View>
-      {segment === 'workspaces' && !workspaceView.ready ? (
-        <MobileStateView loading title={t('homeWorkspaces.loading', 'Loading workspaces…')} />
-      ) : segment === 'workspaces' ? (
-        <MobileHomeWorkspaces
-          data={data}
-          active={props.active}
-          query={query}
-          search={filterQuery}
-          onQueryChange={onQueryChange}
-          workspaceView={workspaceView}
-          tabTitle={tabTitle}
-          refreshControl={refreshControl}
-          contentContainerStyle={listContentStyle}
-          onCoveredHeightChange={onBarHeight}
-          onNewWorkspace={props.onNewWorkspace}
-        />
-      ) : (
-        <MobileAgentSectionList
-          window={listWindow}
-          groupBy={view.groupBy}
-          hosts={hosts}
-          nameDesktop={nameDesktops}
-          handlers={props.handlers}
-          actions={sectionActions}
-          onClearDone={clearDone}
-          tabTitle={tabTitle}
-          empty={data.hostCatalogLoaded ? <View style={styles.content}>{emptyState()}</View> : null}
-          contentContainerStyle={listContentStyle}
-          refreshControl={refreshControl}
-        />
-      )}
+      <FoxRefreshStage fox={foxRefresh}>
+        {segment === 'workspaces' && !workspaceView.ready ? (
+          <MobileStateView loading title={t('homeWorkspaces.loading', 'Loading workspaces…')} />
+        ) : segment === 'workspaces' ? (
+          <MobileHomeWorkspaces
+            data={data}
+            active={props.active}
+            query={query}
+            search={filterQuery}
+            onQueryChange={onQueryChange}
+            workspaceView={workspaceView}
+            tabTitle={listTitle}
+            refreshControl={refreshControl}
+            contentContainerStyle={listContentStyle}
+            onCoveredHeightChange={onBarHeight}
+            onNewWorkspace={props.onNewWorkspace}
+          />
+        ) : (
+          <MobileAgentSectionList
+            window={listWindow}
+            groupBy={view.groupBy}
+            hosts={hosts}
+            nameDesktop={nameDesktops}
+            handlers={props.handlers}
+            actions={sectionActions}
+            onClearDone={clearDone}
+            tabTitle={listTitle}
+            empty={
+              data.hostCatalogLoaded ? <View style={styles.content}>{emptyState()}</View> : null
+            }
+            contentContainerStyle={listContentStyle}
+            refreshControl={refreshControl}
+          />
+        )}
+      </FoxRefreshStage>
       {props.active && segment === 'sessions' ? (
         <MobileHomeAgentsBottomBar
           query={query}

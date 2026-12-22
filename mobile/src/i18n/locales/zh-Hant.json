@@ -4955,7 +4955,7 @@
     "aboutScreen": {
       "openLinkFailed": "無法開啟連結，請再試一次。",
       "sourceCode": "Ceruden 原始碼",
-      "tagline": "助開發者發揮 100 倍效率的開源代理程式 IDE",
+      "tagline": "所有程式開發代理程式，同時運作。",
       "title": "關於",
       "website": "Ceruden 網站"
     },
@@ -4990,6 +4990,7 @@
       "theme": {
         "dark": "深色",
         "description": "「系統」會使用此裝置的淺色或深色設定。",
+        "hazel": "Hazel",
         "heading": "主題",
         "light": "淺色",
         "system": "系統"

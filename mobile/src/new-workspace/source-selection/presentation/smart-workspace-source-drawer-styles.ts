@@ -130,7 +130,7 @@ export const smartWorkspaceSourceDrawerStylesSheet = themedStyleSheet((colors) =
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs + 2,
     borderRadius: radii.control,
-    backgroundColor: colors.textPrimary
+    backgroundColor: colors.surfaceBright
   },
   crossRepoSwitchText: {
     fontSize: 13,

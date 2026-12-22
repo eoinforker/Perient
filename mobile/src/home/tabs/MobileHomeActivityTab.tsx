@@ -1,7 +1,10 @@
 import { Bell, CheckCheck, Ellipsis, Trash2 } from 'lucide-react-native'
 import { useCallback, useMemo, useRef, useState, type ReactElement } from 'react'
-import { Animated, RefreshControl, StyleSheet, View, type HostInstance } from 'react-native'
+import { Animated, StyleSheet, View, type HostInstance } from 'react-native'
 import { botItemPaneKey } from '../../../../src/shared/bots/bot-notification-pane-keys'
+import { BrandRefreshControl } from '../../components/refresh/BrandRefreshControl'
+import { FoxRefreshStage } from '../../components/refresh/FoxRefreshStage'
+import { useFoxRefresh } from '../../components/refresh/use-fox-refresh'
 import {
   activityEntryNeedsYou,
   activityEntryUnread,
@@ -35,7 +38,7 @@ import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { useResponsiveLayout } from '../../layout/responsive-layout'
 import { spacing } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
-import { useMobileColors, useMobileColorScheme } from '../../theme/use-mobile-color-scheme'
+import { useMobileColorScheme } from '../../theme/use-mobile-color-scheme'
 import type { MobileHomeData } from '../use-mobile-home-data'
 import { MobileHomeTabEmpty } from './MobileHomeTabEmpty'
 import { useHomeTabComputer } from './MobileHomeTabComputer'
@@ -54,7 +57,6 @@ export function MobileHomeActivityTab(props: {
   active: boolean
 }) {
   const t = useMobileTranslation()
-  const colors = useMobileColors()
   const colorScheme = useMobileColorScheme()
   const styles = useThemedStyles(stylesSheet)
   const { isWideLayout, contentMaxWidth } = useResponsiveLayout()
@@ -67,6 +69,7 @@ export function MobileHomeActivityTab(props: {
   const [refreshing, setRefreshing] = useState(false)
   const moreRef = useRef<HostInstance>(null)
   const tabTitle = useMobileHomeTabTitle()
+  const foxRefresh = useFoxRefresh(tabTitle.scrollProps, refreshing)
   const hostFilter = hosts.some((host) => host.id === pickedHost) ? pickedHost : null
 
   const {
@@ -283,37 +286,38 @@ export function MobileHomeActivityTab(props: {
         }
       />
       <View style={styles.list}>
-        <Animated.FlatList<ActivityEntry>
-          {...tabTitle.scrollProps}
-          data={entries}
-          extraData={colorScheme}
-          keyExtractor={(entry) => entry.key}
-          ItemSeparatorComponent={ActivitySeparator}
-          renderItem={renderItem}
-          ListFooterComponent={itemStatus ?? undefined}
-          ListEmptyComponent={
-            data.hostCatalogLoaded && !itemStatus ? (
-              <View style={styles.inset}>{emptyState()}</View>
-            ) : undefined
-          }
-          initialNumToRender={12}
-          maxToRenderPerBatch={10}
-          windowSize={5}
-          // Avoid Android blanking clipped subviews inside a display:none tab pane on re-show.
-          removeClippedSubviews={false}
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={pullToRefresh}
-              tintColor={colors.textSecondary}
-              colors={[colors.textSecondary]}
-            />
-          }
-          contentContainerStyle={[
-            styles.content,
-            isWideLayout && { maxWidth: contentMaxWidth, width: '100%', alignSelf: 'center' }
-          ]}
-        />
+        <FoxRefreshStage fox={foxRefresh}>
+          <Animated.FlatList<ActivityEntry>
+            {...foxRefresh.scrollProps}
+            data={entries}
+            extraData={colorScheme}
+            keyExtractor={(entry) => entry.key}
+            ItemSeparatorComponent={ActivitySeparator}
+            renderItem={renderItem}
+            ListFooterComponent={itemStatus ?? undefined}
+            ListEmptyComponent={
+              data.hostCatalogLoaded && !itemStatus ? (
+                <View style={styles.inset}>{emptyState()}</View>
+              ) : undefined
+            }
+            initialNumToRender={12}
+            maxToRenderPerBatch={10}
+            windowSize={5}
+            // Avoid Android blanking clipped subviews inside a display:none tab pane on re-show.
+            removeClippedSubviews={false}
+            refreshControl={
+              <BrandRefreshControl
+                refreshing={foxRefresh.refreshing}
+                onRefresh={pullToRefresh}
+                spinnerHidden={foxRefresh.shown}
+              />
+            }
+            contentContainerStyle={[
+              styles.content,
+              isWideLayout && { maxWidth: contentMaxWidth, width: '100%', alignSelf: 'center' }
+            ]}
+          />
+        </FoxRefreshStage>
         {list.entries.length > 0 || unreadOnly ? (
           <MobileActivityUnreadToggle on={unreadOnly} onChange={setUnreadOnly} />
         ) : null}

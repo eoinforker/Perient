@@ -5091,7 +5091,7 @@
     "aboutScreen": {
       "openLinkFailed": "Não foi possível abrir o link. Tente novamente.",
       "sourceCode": "Código-fonte do Ceruden",
-      "tagline": "IDE de código aberto com agentes para quem cria 100x mais",
+      "tagline": "Todos os seus agentes de código, trabalhando ao mesmo tempo.",
       "title": "Sobre",
       "website": "Site do Ceruden"
     },
@@ -5134,6 +5134,7 @@
       "theme": {
         "dark": "Escuro",
         "description": "A opção Sistema segue a configuração de tema claro ou escuro deste dispositivo.",
+        "hazel": "Hazel",
         "heading": "Tema",
         "light": "Claro",
         "system": "Sistema"

@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react'
-import { Platform, RefreshControl, SectionList, View } from 'react-native'
+import { Platform, SectionList, View } from 'react-native'
 import { isBotsListRow, useMobileBotsListParts } from '../../bots/use-mobile-bots-list-parts'
 import type { MobileBotGroupEditor } from '../../bots/use-mobile-bot-group-editor'
+import { BrandRefreshControl } from '../../components/refresh/BrandRefreshControl'
 import { useOptionalHostProtocolGates } from '../../components/host-connection/host-protocol-gates-context'
 import { isConnectionOutage } from '../../transport/connection/connection-health'
 import { WorktreeListRow } from '../../worktree/row-presentation/WorktreeListRow'
 import { worktreeListRowStylesSheet as rowStylesSheet } from '../../worktree/row-presentation/worktree-list-row-styles'
 import { spacing } from '../../theme/mobile-theme'
-import { useMobileColorScheme, useMobileColors } from '../../theme/use-mobile-color-scheme'
+import { useMobileColorScheme } from '../../theme/use-mobile-color-scheme'
 import { getWorktreeRowIdentity } from '../../worktree/row-presentation/worktree-host-row-identity'
 import {
   HostWorkspaceListReopen,
@@ -50,7 +51,6 @@ export function HostWorkspaceList({
 }) {
   const styles = useThemedStyles(stylesSheet)
   const rowStyles = useThemedStyles(rowStylesSheet)
-  const colors = useMobileColors()
   const colorScheme = useMobileColorScheme()
   const {
     actions,
@@ -320,12 +320,7 @@ export function HostWorkspaceList({
           ItemSeparatorComponent={ListSeparator}
           // Why (#8498): manual pull-to-refresh forces a fresh snapshot after a stale-cache reconnect.
           refreshControl={
-            <RefreshControl
-              refreshing={catalog.refreshing}
-              onRefresh={catalog.onRefresh}
-              tintColor={colors.textSecondary}
-              colors={[colors.textSecondary]}
-            />
+            <BrandRefreshControl refreshing={catalog.refreshing} onRefresh={catalog.onRefresh} />
           }
           renderItem={renderItem}
         />

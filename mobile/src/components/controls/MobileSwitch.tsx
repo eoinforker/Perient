@@ -31,7 +31,7 @@ const TOGGLE_MS = 260
 // Reaches a 44 pt target without making the row taller than its siblings.
 const HIT_SLOP = { top: (44 - TRACK_HEIGHT) / 2, bottom: (44 - TRACK_HEIGHT) / 2 } as const
 
-/** The shared switch pairs the theme's foreground track with its canvas thumb. */
+/** The shared switch pairs the accent track with the theme's canvas thumb. */
 export function MobileSwitch({
   value,
   onValueChange,
@@ -45,8 +45,8 @@ export function MobileSwitch({
   const reducedMotion = useReduceMotion()
   const progress = useSharedValue(value ? 1 : 0)
   const offColor = colors.translucentFill
-  const onColor = colors.textPrimary
-  const thumbOff = scheme === 'dark' ? colors.textPrimary : colors.bgBase
+  const onColor = colors.accentBlue
+  const thumbOff = scheme === 'light' ? colors.bgBase : colors.textPrimary
   const thumbOn = colors.bgBase
 
   useEffect(() => {

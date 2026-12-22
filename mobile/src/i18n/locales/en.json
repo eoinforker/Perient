@@ -19,6 +19,7 @@
         "system": "System",
         "light": "Light",
         "dark": "Dark",
+        "hazel": "Hazel",
         "heading": "Theme",
         "description": "System follows this device’s light or dark setting."
       },
@@ -42,7 +43,7 @@
     },
     "aboutScreen": {
       "title": "About",
-      "tagline": "Design on your real app. Your den of agents builds it.",
+      "tagline": "All your coding agents, working at once.",
       "website": "Ceruden website",
       "sourceCode": "Ceruden source code",
       "openLinkFailed": "Could not open the link. Try again."

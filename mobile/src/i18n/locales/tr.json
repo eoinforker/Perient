@@ -4959,7 +4959,7 @@
     "aboutScreen": {
       "openLinkFailed": "Bağlantı açılamadı. Yeniden deneyin.",
       "sourceCode": "Ceruden kaynak kodu",
-      "tagline": "100 kat daha üretken geliştiriciler için açık kaynaklı ajan IDE'si",
+      "tagline": "Tüm kodlama ajanların aynı anda çalışır.",
       "title": "Hakkında",
       "website": "Ceruden web sitesi"
     },
@@ -4988,6 +4988,7 @@
       "theme": {
         "dark": "Koyu",
         "description": "Sistem seçeneği bu cihazın açık veya koyu tema ayarını kullanır.",
+        "hazel": "Hazel",
         "heading": "Tema",
         "light": "Açık",
         "system": "Sistem"

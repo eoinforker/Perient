@@ -65,7 +65,7 @@ const stylesThemedSheet = themedStyleSheet((colors) => ({
     alignItems: 'center',
     gap: spacing.xs
   },
-  primary: { backgroundColor: colors.textPrimary, borderColor: colors.textPrimary },
+  primary: { backgroundColor: colors.surfaceBright, borderColor: colors.surfaceBright },
   primaryLabel: { color: colors.bgBase },
   disabled: { opacity: 0.4 }
 }))

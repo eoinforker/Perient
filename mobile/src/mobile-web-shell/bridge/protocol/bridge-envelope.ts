@@ -79,7 +79,7 @@ export const BridgeInitHostSchema = z.object({
 export type BridgeInitHost = z.infer<typeof BridgeInitHostSchema>
 
 // The app's resolved light/dark scheme, so the page paints the same palette as the native chrome around it.
-export const BridgeColorSchemeSchema = z.enum(['light', 'dark'])
+export const BridgeColorSchemeSchema = z.enum(['light', 'dark', 'hazel'])
 
 export type BridgeColorScheme = z.infer<typeof BridgeColorSchemeSchema>
 

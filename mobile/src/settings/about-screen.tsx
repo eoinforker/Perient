@@ -46,10 +46,7 @@ export default function AboutScreen({
         <CerudenLogo size={28} />
         <Text style={styles.brandName}>Ceruden</Text>
         <Text style={styles.brandSub}>
-          {t(
-            'settings.aboutScreen.tagline',
-            'Design on your real app. Your den of agents builds it.'
-          )}
+          {t('settings.aboutScreen.tagline', 'All your coding agents, working at once.')}
         </Text>
       </View>
 

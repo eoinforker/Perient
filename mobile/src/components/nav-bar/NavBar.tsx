@@ -27,6 +27,8 @@ export type NavBarScrollProps = {
   ref: (node: unknown) => void
   onScroll: ReturnType<typeof Animated.event>
   scrollEventThrottle: number
+  onScrollBeginDrag?: () => void
+  onScrollEndDrag?: () => void
 }
 
 /** Scroll-only bottom hairline state shared by a sticky header and its scrollable list. */

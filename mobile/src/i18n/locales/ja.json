@@ -4955,7 +4955,7 @@
     "aboutScreen": {
       "openLinkFailed": "リンクを開けませんでした。再試行してください。",
       "sourceCode": "Ceruden のソースコード",
-      "tagline": "100 倍の生産性を目指す開発者向けのオープンソース Agent IDE",
+      "tagline": "すべてのコーディング Agent が、同時に動く。",
       "title": "Ceruden について",
       "website": "Ceruden のウェブサイト"
     },
@@ -4995,6 +4995,7 @@
       "theme": {
         "dark": "ダーク",
         "description": "「システム」はこのデバイスのライト／ダーク設定に従います。",
+        "hazel": "Hazel",
         "heading": "テーマ",
         "light": "ライト",
         "system": "システム"

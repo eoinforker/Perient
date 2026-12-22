@@ -1,10 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useSyncExternalStore } from 'react'
 import { AppState, Appearance } from 'react-native'
-import { applyMobileColorScheme } from './mobile-theme'
+import { applyMobileColorScheme, systemColorScheme, type MobileColorScheme } from './mobile-theme'
 
-// Same choices as desktop's theme setting; System follows the phone.
-export type MobileAppearancePreference = 'system' | 'light' | 'dark'
+// Same choices as desktop's theme setting; System follows the phone, and Dark is Night.
+export type MobileAppearancePreference = 'system' | MobileColorScheme
 
 export const APPEARANCE_STORAGE_KEY = 'ceruden:appearance'
 
@@ -15,7 +15,7 @@ let started: Promise<void> | null = null
 const preferenceListeners = new Set<() => void>()
 
 function isAppearancePreference(value: unknown): value is MobileAppearancePreference {
-  return value === 'system' || value === 'light' || value === 'dark'
+  return value === 'system' || value === 'light' || value === 'dark' || value === 'hazel'
 }
 
 // Appearance carries the override too, so native alerts, pickers, the keyboard and WebViews match the app.
@@ -24,12 +24,16 @@ function applyAppearance(): void {
   if (AppState.currentState === 'background') {
     return
   }
+  if (preference === 'hazel') {
+    applyMobileColorScheme('hazel')
+    return
+  }
   applyMobileColorScheme(Appearance.getColorScheme() === 'light' ? 'light' : 'dark')
 }
 
 function adoptPreference(next: MobileAppearancePreference): void {
   preference = next
-  Appearance.setColorScheme(next === 'system' ? 'unspecified' : next)
+  Appearance.setColorScheme(next === 'system' ? 'unspecified' : systemColorScheme(next))
   applyAppearance()
   for (const listener of preferenceListeners) {
     listener()

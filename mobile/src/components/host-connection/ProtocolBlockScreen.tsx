@@ -276,7 +276,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     marginBottom: spacing.lg
   },
   primaryButton: {
-    backgroundColor: colors.textPrimary,
+    backgroundColor: colors.surfaceBright,
     paddingVertical: spacing.sm + 2,
     borderRadius: radii.control,
     alignItems: 'center',

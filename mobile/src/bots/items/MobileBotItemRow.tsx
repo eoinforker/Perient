@@ -286,7 +286,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     minHeight: 32,
     justifyContent: 'center',
     borderRadius: radii.pill,
-    backgroundColor: colors.textPrimary
+    backgroundColor: colors.surfaceBright
   },
   barMoveText: { fontSize: typography.bodySize, fontWeight: '600', color: colors.bgBase },
   barClear: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
@@ -295,6 +295,6 @@ const stylesSheet = themedStyleSheet((colors) => ({
     width: 6,
     height: 6,
     borderRadius: radii.pill,
-    backgroundColor: colors.textPrimary
+    backgroundColor: colors.accentBlue
   }
 }))
