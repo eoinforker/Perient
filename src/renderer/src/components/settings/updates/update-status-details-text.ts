@@ -1,3 +1,4 @@
+import { isMacUserAgent } from '@/app-shell/platform/user-agent-platform'
 import type { Translate } from '@/i18n/use-translate'
 import { updaterMessageText } from '@/app-shell/updates/updater-message-copy'
 import { getUpdateInstallBlockGuidance } from '../../maintenance/update-card/update-install-block-guidance'
@@ -57,6 +58,13 @@ export function detailsText(
           )
         : null
     case 'externally-managed':
+      if (status.state === 'available' && isMacUserAgent()) {
+        return t(
+          'auto.components.settings.GeneralUpdateSettingsSection.macManualVersionAvailable',
+          'Version {{version}} is available. Download it from the release notes and replace Ceruden in Applications.',
+          { version: status.version }
+        )
+      }
       return status.state === 'available'
         ? t(
             'auto.components.settings.GeneralUpdateSettingsSection.externallyManagedVersionAvailable',

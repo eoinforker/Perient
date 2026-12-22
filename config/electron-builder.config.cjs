@@ -957,6 +957,11 @@ module.exports = {
         from: 'native/windows-cli-launcher/.build/ceruden.exe',
         to: 'bin/ceruden.exe'
       },
+      // PATHEXT prefers .exe, so `ceru` skips the .cmd that can't forward message bodies.
+      {
+        from: 'native/windows-cli-launcher/.build/ceruden.exe',
+        to: 'bin/ceru.exe'
+      },
       {
         from: 'native/windows-cli-launcher/.build/ceruden-administrator-restart.exe',
         to: 'bin/ceruden-administrator-restart.exe'
@@ -1038,6 +1043,9 @@ module.exports = {
       ...commonExtraResources,
       worktreeCowCloneExtraResource,
       ...createPlatformRustHelperResources('darwin'),
+      ...(allowUnsignedRelease
+        ? [{ from: 'resources/darwin/unsigned-build', to: 'unsigned-build' }]
+        : []),
       ...createPackagedRuntimeNodeModuleResources('darwin'),
       {
         from: 'resources/darwin/bin/ceruden',
@@ -1120,8 +1128,7 @@ module.exports = {
     icon: 'resources/build/icon.icns',
     desktop: {
       entry: {
-        // Why: without GenericName/Keywords, searches like "coding" or "agent" miss Ceruden,
-        // and the bare name collides with the GNOME screen reader.
+        // Why: without GenericName/Keywords, searches like "coding" or "agent" miss Ceruden.
         GenericName: 'IDE',
         Keywords: 'IDE;agent;agents;AI;coding;terminal;git;worktree;'
       }
