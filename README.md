@@ -34,13 +34,13 @@
 
 ## Run agents side by side
 
-Every task gets its own git worktree, so agents can work on the same repo without overwriting each other. Give one bug to three agents and keep the best fix, or split a big job between them. The sidebar shows who is working, who is done and who needs you.
+Every task gets its own git worktree, so agents can work on the same repo without overwriting each other. Give one bug to three agents and keep the best fix, or split a big job between them. Each one gets a face in the sidebar, so you can see who is working, who is done and who needs you.
 
-Use a clean chat, or the agent's own terminal. It is the same session either way.
+Use a clean chat, or the agent's own terminal. It is the same session either way. **Threads** puts every conversation in one list, with the ones waiting on you first.
 
 <p align="center">
   <picture>
-    <img src="docs/assets/readme/terminal.webp" alt="A terminal in Ceruden next to the list of changed files" width="100%" />
+    <img src="docs/assets/readme/terminal.webp" alt="The Threads list next to a terminal showing a one line tax fix" width="100%" />
   </picture>
 </p>
 
@@ -57,7 +57,7 @@ Leave notes on any line of the diff and send them all back to the agent in one g
 
 ## Point at your real app
 
-Open your app in the built-in browser, click the thing that looks wrong and say what should change. The agent gets the exact element, not a screenshot and a guess.
+Open your app in the built-in browser, click the thing that looks wrong and say what should change. The agent gets the exact element, not a screenshot and a guess. Highlight text on any page to add it to a chat.
 
 Or record yourself. **Show and tell** listens while you click around and talk, then hands the agent your words, your clicks and a picture of each one.
 
@@ -83,7 +83,7 @@ A bot has a name, a memory and a job. Message it in the app, put it on a schedul
 
 ## And the rest
 
-- **Any machine.** Add a box over SSH, run `ceru serve` on a server that stays on, or use a cloud VM you own. They share one sidebar.
+- **Any machine.** Add a box over SSH, run `ceru serve` on a server that stays on, or start a cloud computer with your own Boat key and put it to sleep when you are done. They share one sidebar.
 - **Your phone.** The mobile app (beta) pairs with your computer over an end to end encrypted link. It is not in the app stores yet, so you [build it yourself](https://ceruden.com/docs/phone), and it needs the same Wi-Fi or Tailscale.
 - **Canvas.** Lay out a few directions side by side before there is a repo, then turn one into a project.
 - **Automations and the `ceru` command.** Script workspaces, agents and schedules. Your agents can use it too.

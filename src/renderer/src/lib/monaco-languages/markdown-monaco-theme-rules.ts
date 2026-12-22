@@ -259,14 +259,14 @@ const STOCK_THEME_COLORS: Readonly<Record<ThemeBase, Record<string, string>>> = 
     'scrollbarSlider.activeBackground': '#2620143d'
   },
   dark: {
-    'editor.background': '#16130d',
+    'editor.background': '#0e1419',
     'diffEditor.insertedLineBackground': '#81b88b29',
     'diffEditor.insertedTextBackground': '#81b88b33',
     'diffEditor.removedLineBackground': '#c74e392e',
     'diffEditor.removedTextBackground': '#c74e3933',
-    'scrollbarSlider.background': '#ffefb714',
-    'scrollbarSlider.hoverBackground': '#ffefb729',
-    'scrollbarSlider.activeBackground': '#ffefb73d'
+    'scrollbarSlider.background': '#a7cee814',
+    'scrollbarSlider.hoverBackground': '#a7cee829',
+    'scrollbarSlider.activeBackground': '#a7cee83d'
   }
 }
 

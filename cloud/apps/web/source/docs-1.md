@@ -242,7 +242,7 @@ Your `CLAUDE.md`, `AGENTS.md` and agent hooks work as they do outside Ceruden. T
 === chat | Chat and terminal
 Most agents can run two ways: as a chat, or in their own terminal. The agent is the same. Choose the one you like to read.
 
-![An agent running in its own terminal](app-terminal)
+![The Threads list beside an open terminal](app-terminal)
 
 ## Chat
 

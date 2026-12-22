@@ -222,6 +222,7 @@ const ACTION_KEY_LIST = [
   'setSettingsProjectHostSelection setSettingsSearchQuery setSetupGuideSidebarDismissed',
   'setShowActiveOnly setShowAgentModels setShowDotfilesForWorktree setShowSleepingWorkspaces',
   'setSidebarBody setSidebarBotsHeight setSidebarOpen setSidebarProjectsFirst setSidebarWidth',
+  'setSidebarSectionsChooserOpen setSidebarBotsHeight setSidebarOpen setSidebarProjectsFirst setSidebarWidth',
   'setSortBy setSshConnectionState setSshTargetLabels setSshTargetsMetadata setStatsHost',
   'setStatusBarUsageFormat setStatusBarUsageMode setStatusBarVisible',
   'setSyncTaskStatusFromWorkspaceBoard setTabAgentLaunchPane setTabBarOrder setTabCanExpandPane',
