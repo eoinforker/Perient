@@ -1,4 +1,5 @@
 import { translate } from '@/i18n/i18n'
+import { noRemoteMessage } from './source-control-no-remote-message'
 import {
   classifySubmodulePushFailure,
   formatSubmodulePushFailureSentence
@@ -199,6 +200,10 @@ export function remoteAccessFailedMessage(
 ): string {
   // Why: the copy ends the detail with its own period; Git lines like "Could not read from remote repository." have one.
   const detail = rawDetail?.replace(/(?<!\.)\.$/, '')
+  const noRemote = noRemoteMessage(rawDetail)
+  if (noRemote) {
+    return noRemote
+  }
   if (detail) {
     switch (operation) {
       case 'publish':

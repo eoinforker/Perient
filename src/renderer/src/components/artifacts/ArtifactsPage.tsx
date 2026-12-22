@@ -54,10 +54,6 @@ export default function ArtifactsPage(): React.JSX.Element {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null)
   const signedIn = authStatus?.state === 'connected'
   const needsReconnect = authStatus?.state === 'reconnect-required'
-  const openAccountSettings = (): void => {
-    openSettingsTarget({ pane: 'ceruden-account', repoId: null })
-    openSettingsPage()
-  }
   const {
     accountIdentity,
     artifacts,
@@ -160,8 +156,7 @@ export default function ArtifactsPage(): React.JSX.Element {
           {errorNotice}
           <ArtifactsPageAuthState
             needsReconnect={needsReconnect}
-            configured={authStatus?.configured === true}
-            onOpenAccountSettings={openAccountSettings}
+            configured={authStatus?.state !== 'unconfigured'}
           />
         </>
       ) : loading && artifacts.length === 0 ? (

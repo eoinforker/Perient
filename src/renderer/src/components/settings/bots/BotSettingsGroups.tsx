@@ -1,13 +1,9 @@
 // Settings › Bots below the switches: each Ceruden account's Slack, Linear and GitHub once, then each
 // computer's own group (its Enable switch, connectors, Google and Composio key).
 import React, { useSyncExternalStore } from 'react'
+import { useCerudenCloudOffered } from '../../bots/ceruden-cloud-signed-out'
 import { ChevronRight, Laptop, Server, UserRound } from 'lucide-react'
-import {
-  ACCOUNT_CONNECTORS,
-  type BotConnector,
-  botsLinkSummary,
-  useBotConnectorAvailable
-} from '@/components/bots/bot-connectors'
+import { ACCOUNT_CONNECTORS, useBotConnectorAvailable } from '@/components/bots/bot-connectors'
 import { BotHostSignInNotice } from '@/components/bots/BotConnectorsHostNotice'
 import { ComposioKeyControl } from '@/components/bots/composio/ComposioKeyControl'
 import { useComposioEventsHolder } from '@/components/bots/composio/composio-key-client'
@@ -17,13 +13,9 @@ import { GitHubAccountSettings } from '@/components/bots/github/GitHubAccountSet
 import { GoogleAccountSettings } from '@/components/bots/google/GoogleAccountSettings'
 import { useGoogleHost } from '@/components/bots/google/google-connect-client'
 import { LinearAccountSettings } from '@/components/bots/linear/LinearAccountSettings'
-import {
-  slackWorkspaces,
-  SlackWorkspacesSettings
-} from '@/components/bots/slack/SlackWorkspacesSettings'
+import { SlackWorkspacesSettings } from '@/components/bots/slack/SlackWorkspacesSettings'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
-import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { useHostBots } from '@/lib/bot-catalog'
 import { useBotHostCerudenAccount } from '@/lib/bot-host-ceruden-account'
@@ -32,7 +24,6 @@ import { botHostNeedsBotMessage } from '@/components/bots/bot-host-copy'
 import { botHostTarget } from '@/lib/bot-hosts'
 import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import type { Bot } from '../../../../../shared/bot-types'
 import {
   toRuntimeExecutionHostId,
   type ExecutionHostId
@@ -44,6 +35,7 @@ import {
 import { useSharedBotHosts } from '@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog'
 import { wakeRelayedWslHost } from '@/runtime/hosts/relayed-wsl-hosts/relayed-wsl-host-wake'
 import { SettingsSubsectionHeader, SettingsSwitchRow } from '../form-controls/SettingsFormControls'
+import { connectorSummary } from './bot-connector-summary'
 import type { BotSettingsAccount, BotSettingsComputer } from './bot-settings-computers'
 import { useServerBotsEnabled } from './use-server-bots-enabled'
 import { useBotSettingsServerDetail } from './bot-settings-server-detail'
@@ -105,8 +97,16 @@ function BotHostGroup({
 }
 
 /** An Ceruden account's Slack workspaces, Linear and GitHub, answered by one computer on it. */
-export function BotAccountGroup({ account }: { account: BotSettingsAccount }): React.JSX.Element {
+export function BotAccountGroup({
+  account
+}: {
+  account: BotSettingsAccount
+}): React.JSX.Element | null {
   const t = useTranslate()
+  const cloudOffered = useCerudenCloudOffered()
+  if (!account.email && !cloudOffered) {
+    return null
+  }
   const computers = account.computers.join(', ')
   return (
     <BotHostGroup
@@ -136,39 +136,13 @@ export function BotAccountGroup({ account }: { account: BotSettingsAccount }): R
   )
 }
 
-function connectorSummary(
-  id: BotConnector['id'],
-  bots: readonly Bot[],
-  googleConnected: boolean
-): string {
-  if (id === 'discord' || id === 'telegram' || id === 'lark') {
-    return botsLinkSummary(bots, id)
-  }
-  const connected =
-    id === 'linear'
-      ? bots.some((bot) => bot.linear)
-      : id === 'github'
-        ? bots.some((bot) => bot.github)
-        : id === 'google'
-          ? googleConnected
-          : slackWorkspaces(bots).length > 0
-  if (connected) {
-    return translate('settings.bots.slackConnected', 'Connected')
-  }
-  const empty: Partial<Record<BotConnector['id'], string>> = {
-    linear: translate('settings.bots.noLinearBots', 'No bots on Linear yet'),
-    github: translate('settings.bots.noGitHubBots', 'No bots on GitHub yet'),
-    google: translate('settings.bots.googleNotConnected', 'Not connected yet')
-  }
-  return empty[id] ?? translate('settings.bots.noSlackWorkspaces', 'No Slack workspaces yet')
-}
-
 /** Where people can reach one computer's bots, and why not when its server isn't signed in. */
 function ComputerConnectors({ computer }: { computer: BotSettingsComputer }): React.JSX.Element {
   const t = useTranslate()
   const bots = useHostBots(computer.hostId)
   const available = useBotConnectorAvailable(computer.hostId)
   const google = useGoogleHost(botHostTarget(computer.hostId))
+  const cloudOffered = useCerudenCloudOffered()
   const googleConnected = google.status === 'ready' && google.google.accounts.length > 0
   return (
     <section className={SETTINGS_GROUP_BLOCK_CLASS}>
@@ -198,7 +172,7 @@ function ComputerConnectors({ computer }: { computer: BotSettingsComputer }): Re
             <span className="min-w-0 grow shrink-0 basis-20 wrap-anywhere">{connector.label}</span>
             <span className="min-w-0 text-right text-settings-detail wrap-anywhere text-muted-foreground">
               {available(connector)
-                ? connectorSummary(connector.id, bots, googleConnected)
+                ? connectorSummary(connector.id, bots, googleConnected, cloudOffered)
                 : t('settings.bots.comingSoon', 'Coming soon')}
             </span>
           </li>

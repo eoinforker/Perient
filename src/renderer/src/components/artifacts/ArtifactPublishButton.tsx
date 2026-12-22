@@ -42,7 +42,7 @@ export function ArtifactPublishButton({
       open: boolean
       onOpenChange: (open: boolean) => void
     }
-)): React.JSX.Element {
+)): React.JSX.Element | null {
   const t = useTranslate()
   const [ownOpen, setOwnOpen] = useState(false)
   const open = controlledOpen ?? ownOpen
@@ -164,6 +164,9 @@ export function ArtifactPublishButton({
     openSettingsPage()
   }
 
+  if (authStatus?.state === 'unconfigured') {
+    return null
+  }
   const label = t('auto.components.artifacts.ArtifactPublishButton.a4a49da6af', 'Share as artifact')
   return (
     <Popover

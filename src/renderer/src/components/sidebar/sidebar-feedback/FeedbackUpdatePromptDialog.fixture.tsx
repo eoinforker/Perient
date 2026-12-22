@@ -12,8 +12,7 @@ export const overFeedback = defineFixture({
   store: {
     updateStatus: { state: 'available', version: '1.4.246', changelog: null },
     feedbackDraft: {
-      feedback: 'Terminal tabs flicker after waking from sleep.',
-      submitAnonymously: false
+      feedback: 'Terminal tabs flicker after waking from sleep.'
     }
   },
   render: () => (
@@ -22,7 +21,9 @@ export const overFeedback = defineFixture({
     </div>
   ),
   interact: async () => {
-    const send = [...document.querySelectorAll('button')].find((b) => b.textContent === 'Send')
+    const send = [...document.querySelectorAll('button')].find(
+      (b) => b.textContent === 'Continue on GitHub'
+    )
     send?.click()
     await new Promise((resolve) => setTimeout(resolve, 300))
   }
@@ -34,18 +35,18 @@ export const downloading = defineFixture({
   store: { updateStatus: { state: 'downloading', version: '1.4.246', percent: 42 } },
   render: () => (
     <div className="h-[260px]">
-      <FeedbackUpdatePromptDialog hasImages={false} onSendAnyway={noop} onClose={noop} />
+      <FeedbackUpdatePromptDialog onSendAnyway={noop} onClose={noop} />
     </div>
   )
 })
 
-export const readyWithScreenshots = defineFixture({
+export const readyToRestart = defineFixture({
   width: 480,
   setup: seedSavedText,
   store: { updateStatus: { state: 'downloaded', version: '1.4.246' } },
   render: () => (
     <div className="h-[260px]">
-      <FeedbackUpdatePromptDialog hasImages onSendAnyway={noop} onClose={noop} />
+      <FeedbackUpdatePromptDialog onSendAnyway={noop} onClose={noop} />
     </div>
   )
 })
@@ -55,7 +56,7 @@ export const updateStopped = defineFixture({
   store: { updateStatus: { state: 'downloading', version: '1.4.246', percent: 42 } },
   render: () => (
     <div className="h-[260px]">
-      <FeedbackUpdatePromptDialog hasImages={false} onSendAnyway={noop} onClose={noop} />
+      <FeedbackUpdatePromptDialog onSendAnyway={noop} onClose={noop} />
     </div>
   ),
   interact: async () => {

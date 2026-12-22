@@ -13,7 +13,7 @@ import type { PageRouteRefusalVerdict } from '../../mobile-web-shell/routing/pag
 import { HostUpdateNotice } from '../../host-update-notice/HostUpdateNotice'
 
 const RELEASES_URL = 'https://github.com/eoinforker/ceruden/releases'
-const IOS_APP_STORE_URL = 'itms-apps://apps.apple.com/app/ceruden-ide/id6766130217'
+const IOS_APP_STORE_URL = 'https://ceruden.com/docs/phone'
 const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=dev.ceruden.app'
 
 // Protocol/bundle/page-route walls are terminal: no native workspace fallback; update the relevant app or bundle.

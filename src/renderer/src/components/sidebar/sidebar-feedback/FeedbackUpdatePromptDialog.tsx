@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog'
-import { DialogCancel, DialogError, DialogWarning } from '@/components/ui/dialog-parts'
+import { DialogCancel, DialogError } from '@/components/ui/dialog-parts'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -19,13 +19,11 @@ import {
 } from './feedback-update-prompt'
 
 type FeedbackUpdatePromptDialogProps = {
-  hasImages: boolean
   onSendAnyway: () => void
   onClose: () => void
 }
 
 export function FeedbackUpdatePromptDialog({
-  hasImages,
   onSendAnyway,
   onClose
 }: FeedbackUpdatePromptDialogProps): React.JSX.Element {
@@ -118,14 +116,6 @@ export function FeedbackUpdatePromptDialog({
               'Your text will be back the next time you send feedback.'
             )}
           </p>
-        ) : null}
-        {restartAhead && hasImages ? (
-          <DialogWarning>
-            {t(
-              'auto.components.sidebar.SidebarFeedbackDialog.updateFirstScreenshotsLost',
-              "Screenshots won't be kept after the restart."
-            )}
-          </DialogWarning>
         ) : null}
         <DialogFooter
           start={

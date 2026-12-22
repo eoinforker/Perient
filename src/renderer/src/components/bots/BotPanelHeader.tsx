@@ -30,6 +30,7 @@ import { setBotSettingsPlace } from './settings-view/bot-settings-place'
 import { BotPictureButton } from './BotPictureButton'
 import { BotPanelHostLine } from './BotPanelHostLine'
 import { BotRowLineText, useBotRowLine } from './BotRowActivityLine'
+import { useCerudenCloudOffered } from './ceruden-cloud-signed-out'
 import { BotShareFlow } from './sharing/BotShareFlow'
 import { BotTeamShareDialogHost } from './team-share/BotTeamShareDialogHost'
 import { useBotPanelSharing } from './team-share/use-bot-panel-sharing'
@@ -256,6 +257,7 @@ function BotPanelHeaderActions({
   const t = useTranslate()
   const moreLabel = t('bots.panel.more', 'More')
   const { sharing, setSharing, sharingOffered } = useBotPanelSharing()
+  const cloudOffered = useCerudenCloudOffered()
   return (
     <>
       <Tooltip>
@@ -305,12 +307,14 @@ function BotPanelHeaderActions({
               {bot.paused ? <Play /> : <Pause />}
               {bot.paused ? t('bots.row.resume', 'Resume bot') : t('bots.row.pause', 'Pause bot')}
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => setSharing('copy')}>
-              <Share2 />
-              {sharingOffered
-                ? t('bots.share.shareCopy', 'Send a copy…')
-                : t('bots.share.shareBot', 'Share bot…')}
-            </DropdownMenuItem>
+            {cloudOffered ? (
+              <DropdownMenuItem onSelect={() => setSharing('copy')}>
+                <Share2 />
+                {sharingOffered
+                  ? t('bots.share.shareCopy', 'Send a copy…')
+                  : t('bots.share.shareBot', 'Share bot…')}
+              </DropdownMenuItem>
+            ) : null}
             {folderPath ? (
               <>
                 <DropdownMenuSeparator />

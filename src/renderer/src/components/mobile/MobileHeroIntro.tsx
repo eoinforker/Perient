@@ -24,9 +24,7 @@ export function HeroIntro({ onStart }: { onStart: () => void }): React.JSX.Eleme
         className="mp-platform-badges"
         aria-label={t('auto.components.mobile.MobileHero.ec0607bf66', 'Supported mobile platforms')}
       >
-        <span className="mp-platform-label">
-          {t('auto.components.mobile.MobileHero.da1d5e5ed0', 'Available on')}
-        </span>
+        <span className="mp-platform-label">{t('mobile.install.worksOn', 'In beta for')}</span>
         <span className="mp-platform-badge">
           <IosBrandIcon />
           {t('auto.components.mobile.MobileHero.711e6f4b47', 'iOS')}

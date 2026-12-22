@@ -10,7 +10,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
-import { useCerudenCloudSignedOut } from './ceruden-cloud-signed-out'
+import { useCerudenCloudOffered, useCerudenCloudSignedOut } from './ceruden-cloud-signed-out'
 import { appStoreActions } from '@/store/actions'
 
 /** Runs `work` with `busy` set true until it settles, however it ends. */
@@ -55,6 +55,13 @@ function SignInButton({
   onClick: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  if (!useCerudenCloudOffered()) {
+    return (
+      <Button {...props} type="button" disabled>
+        {t('bots.cloudSignIn.notAvailable', 'Not available yet')}
+      </Button>
+    )
+  }
   return (
     <Button {...props} type="button" disabled={busy || disabled} onClick={onClick}>
       {busy ? (
@@ -126,6 +133,7 @@ export function CerudenCloudSignInDialogBody({
 }): React.JSX.Element {
   const t = useTranslate()
   const { start, busy } = useSignInThen(onSignedIn, onSignInStart)
+  const offered = useCerudenCloudOffered()
   return (
     <>
       <DialogHeader>
@@ -137,7 +145,14 @@ export function CerudenCloudSignInDialogBody({
         ) : (
           <DialogTitle>{title}</DialogTitle>
         )}
-        <DialogDescription>{reason}</DialogDescription>
+        <DialogDescription>
+          {offered
+            ? reason
+            : t(
+                'bots.cloudSignIn.notOpenYet',
+                "This needs Ceruden Cloud, which isn't open yet. Everything on this computer works without it."
+              )}
+        </DialogDescription>
       </DialogHeader>
       <CerudenSignInWaitNotice />
       <DialogFooter>

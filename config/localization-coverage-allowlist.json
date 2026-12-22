@@ -470,46 +470,6 @@
     "reason": "Shape of a Telegram bot token, not prose."
   },
   {
-    "filePath": "src/renderer/src/components/settings/CerudenCloudSettingsPanel.tsx",
-    "kind": "object-property:label",
-    "text": "Cloudflare",
-    "dynamic": false,
-    "count": 1,
-    "reason": "Provider names, never translated."
-  },
-  {
-    "filePath": "src/renderer/src/components/settings/CerudenCloudSettingsPanel.tsx",
-    "kind": "object-property:label",
-    "text": "Fly",
-    "dynamic": false,
-    "count": 1,
-    "reason": "Provider names, never translated."
-  },
-  {
-    "filePath": "src/renderer/src/components/settings/CerudenCloudSettingsPanel.tsx",
-    "kind": "object-property:label",
-    "text": "BYO-SSH",
-    "dynamic": false,
-    "count": 1,
-    "reason": "Provider names, never translated."
-  },
-  {
-    "filePath": "src/renderer/src/components/settings/CerudenCloudSettingsPanel.tsx",
-    "kind": "object-property:label",
-    "text": "Tailscale",
-    "dynamic": false,
-    "count": 1,
-    "reason": "Provider names, never translated."
-  },
-  {
-    "filePath": "src/renderer/src/components/settings/CerudenCloudSettingsPanel.tsx",
-    "kind": "jsx-attribute:placeholder",
-    "text": "lhr",
-    "dynamic": false,
-    "count": 1,
-    "reason": "Region code, not prose."
-  },
-  {
     "filePath": "src/renderer/src/components/perient/StudioRulersOverlay.tsx",
     "kind": "jsx-text",
     "text": "px",

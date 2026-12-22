@@ -2,24 +2,18 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Copy } from 'lucide-react'
 import { cn } from '../../lib/class-names'
 import type { PairingNetworkInterface } from '../../../../shared/remote-runtime/pairing/pairing-address-auto-selection'
-import { AndroidLogo, IosBrandIcon } from './MobileBrandIcons'
 import type { InstallCopy } from './mobile-platform-copy'
 import type { MobilePairingConnectionMode } from '../../../../shared/remote-runtime/pairing/mobile-pairing-connection-mode'
 import type { MobileRelayMintFailure } from '../../../../shared/remote-runtime/relay/mobile-relay-mint-failure'
 import { MobileHeroPairingStep } from './MobileHeroPairingStep'
-import { MobileAndroidInstallHelp } from './MobileAndroidInstallHelp'
 import { useTranslate } from '@/i18n/use-translate'
 
-export type Platform = 'ios' | 'android'
 export type StepIndex = 0 | 1
 
 type HeroFlowProps = {
   stepIdx: StepIndex
-  platform: Platform
-  onPlatformChange: (next: Platform) => void
   installQrUrl: string | null
   installCopy: InstallCopy
-  onOpenAndroidInstallGuide: () => void
   onOpenInstallUrl: () => void
   onCopyInstallUrl: () => void
   pairQrDataUrl: string | null
@@ -54,11 +48,8 @@ type HeroFlowProps = {
 
 export function HeroFlow({
   stepIdx,
-  platform,
-  onPlatformChange,
   installQrUrl,
   installCopy,
-  onOpenAndroidInstallGuide,
   onOpenInstallUrl,
   onCopyInstallUrl,
   pairQrDataUrl,
@@ -134,35 +125,13 @@ export function HeroFlow({
                   {t('auto.components.mobile.MobileHero.92ddfdfa1f', 'Step 1 of 2')}
                 </span>
               </div>
-              <h2 className="mp-h2">
-                {t('auto.components.mobile.MobileHero.0d9b33299e', 'Download the app.')}
-              </h2>
+              <h2 className="mp-h2">{t('mobile.install.title', 'Get the phone app.')}</h2>
               <p className="mp-lead-sm">
                 {t(
-                  'auto.components.mobile.MobileHero.e75647ace0',
-                  "Scan this download QR with your phone's camera. Already have Ceruden Mobile? Continue to step 2 for the pairing QR."
+                  'mobile.install.notInStores',
+                  "It isn't in the app stores yet. The guide shows how to build it for your phone. Already have it? Continue to step 2 for the pairing QR."
                 )}
               </p>
-              <div className="mp-tab-toggle">
-                <button
-                  type="button"
-                  className={cn(platform === 'ios' && 'is-active')}
-                  aria-pressed={platform === 'ios'}
-                  onClick={() => onPlatformChange('ios')}
-                >
-                  <IosBrandIcon />
-                  {t('auto.components.mobile.MobileHero.711e6f4b47', 'iOS')}
-                </button>
-                <button
-                  type="button"
-                  className={cn(platform === 'android' && 'is-active')}
-                  aria-pressed={platform === 'android'}
-                  onClick={() => onPlatformChange('android')}
-                >
-                  <AndroidLogo />
-                  {t('auto.components.mobile.MobileHero.ac1eb64952', 'Android')}
-                </button>
-              </div>
               <div className="mp-inline-actions">
                 <button type="button" className="mp-ghost-action" onClick={onOpenInstallUrl}>
                   {installCopy.ctaLabel}
@@ -172,9 +141,6 @@ export function HeroFlow({
                   {t('auto.components.mobile.MobileHero.aa97420ba4', 'Copy install link')}
                 </button>
               </div>
-              {platform === 'android' ? (
-                <MobileAndroidInstallHelp onOpenGuide={onOpenAndroidInstallGuide} />
-              ) : null}
             </div>
             <div className="mp-qr mp-qr-large">
               {installQrUrl ? (

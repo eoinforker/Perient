@@ -1,10 +1,9 @@
 import type { StateCreator } from 'zustand'
 import type { AppState } from '../../types'
 
-/** Keep text feedback in session memory across sidebar/dialog unmount and failed submits (#22466); clear on delivery/restart. Images remain dialog-owned because unmount must revoke object URLs/blob buffers. */
+/** Keep text feedback in session memory across sidebar/dialog unmount and failed submits (#22466); clear on delivery/restart. */
 export type FeedbackDraft = {
   feedback: string
-  submitAnonymously: boolean
 }
 
 export type FeedbackDraftSlice = {
@@ -14,7 +13,7 @@ export type FeedbackDraftSlice = {
 }
 
 // All fields are primitives, so sharing defaults cannot mutate another draft.
-const EMPTY_FEEDBACK_DRAFT: FeedbackDraft = { feedback: '', submitAnonymously: false }
+const EMPTY_FEEDBACK_DRAFT: FeedbackDraft = { feedback: '' }
 
 export const createFeedbackDraftSlice: StateCreator<AppState, [], [], FeedbackDraftSlice> = (
   set

@@ -2,28 +2,22 @@ import { useCallback } from 'react'
 import { toast } from 'sonner'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { translate } from '@/i18n/i18n'
-import type { Platform } from './MobileHero'
-import { ANDROID_INSTALL_GUIDE_URL, getInstallCopy } from './mobile-platform-copy'
+import { getInstallCopy } from './mobile-platform-copy'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 
-export function useMobileInstallActions(platform: Platform): {
+export function useMobileInstallActions(): {
   copyInstallUrl: () => Promise<void>
-  openAndroidInstallGuide: () => void
   openInstallUrl: () => void
 } {
   const mountedRef = useMountedRef()
 
   const openInstallUrl = useCallback((): void => {
-    openAppHttpLink(getInstallCopy(platform).url)
-  }, [platform])
-
-  const openAndroidInstallGuide = useCallback((): void => {
-    openAppHttpLink(ANDROID_INSTALL_GUIDE_URL)
+    openAppHttpLink(getInstallCopy().url)
   }, [])
 
   const copyInstallUrl = useCallback(async (): Promise<void> => {
     try {
-      await window.api.ui.writeClipboardText(getInstallCopy(platform).url)
+      await window.api.ui.writeClipboardText(getInstallCopy().url)
       if (mountedRef.current) {
         toast.success(
           translate('auto.components.mobile.MobilePage.fad833de8d', 'Install link copied')
@@ -37,7 +31,7 @@ export function useMobileInstallActions(platform: Platform): {
         )
       }
     }
-  }, [mountedRef, platform])
+  }, [mountedRef])
 
-  return { copyInstallUrl, openAndroidInstallGuide, openInstallUrl }
+  return { copyInstallUrl, openInstallUrl }
 }

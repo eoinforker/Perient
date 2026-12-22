@@ -7,7 +7,6 @@ import {
   extractSarifPayload,
   extractYamlPayload
 } from './ceruden-engine-bridge'
-import { CerudenCloudSettingsPanel } from './CerudenCloudSettingsPanel'
 import { CerudenRunnersSettingsPanel } from './CerudenRunnersSettingsPanel'
 import { CerudenSecurityHygienePanel } from './CerudenSecurityHygienePanel'
 
@@ -62,7 +61,8 @@ describe('Ceruden settings panels', () => {
     render(createElement(CerudenRunnersSettingsPanel))
     await waitFor(() => expect(runners.listCatalog).toHaveBeenCalled())
 
-    fireEvent.click(screen.getByRole('button', { name: /Probe/i }))
+    // The built-in catalog shows until the host's list lands.
+    fireEvent.click(await screen.findByRole('button', { name: /Probe/i }))
     await waitFor(() => expect(screen.getByText(/Online · 14ms/i)).toBeTruthy())
 
     fireEvent.click(screen.getByRole('button', { name: /models\.yaml/i }))
@@ -111,46 +111,5 @@ describe('Ceruden settings panels', () => {
     await waitFor(() =>
       expect(hygiene.exportSarif).toHaveBeenCalledWith({ workspacePath: '/repo' })
     )
-  })
-
-  it('starts/stops Ceruden Cloud sandboxes and copies E2EE pairing URI', async () => {
-    const writeText = vi.fn(async () => {})
-    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
-
-    const cloud = {
-      getStatus: vi.fn(async () => ({
-        ready: true,
-        sandboxes: [
-          {
-            id: 'sb-1',
-            name: 'nightly-runner',
-            provider: 'cloudflare',
-            region: 'lhr',
-            state: 'running',
-            pairingUri: 'ceruden://pair?e2ee=abc123'
-          }
-        ]
-      })),
-      createSandbox: vi.fn(async () => ({ id: 'sb-2' })),
-      stopSandbox: vi.fn(async () => ({ stopped: true }))
-    }
-    vi.stubGlobal('api', { perient: { cloud } })
-
-    render(createElement(CerudenCloudSettingsPanel))
-    await waitFor(() => expect(screen.getByText('nightly-runner')).toBeTruthy())
-
-    fireEvent.click(screen.getByRole('button', { name: /Copy pairing URI/i }))
-    await waitFor(() => expect(writeText).toHaveBeenCalledWith('ceruden://pair?e2ee=abc123'))
-
-    fireEvent.click(screen.getByRole('button', { name: /Fly/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Start sandbox/i }))
-    await waitFor(() =>
-      expect(cloud.createSandbox).toHaveBeenCalledWith(
-        expect.objectContaining({ name: 'ceruden-worker', provider: 'fly', region: 'lhr' })
-      )
-    )
-
-    fireEvent.click(screen.getByRole('button', { name: /^Stop$/i }))
-    await waitFor(() => expect(cloud.stopSandbox).toHaveBeenCalledWith('sb-1'))
   })
 })

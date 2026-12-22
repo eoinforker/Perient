@@ -2522,7 +2522,8 @@
       "keywordSkills": "skills",
       "keywordShare": "share",
       "botsOff": "Turn on bots to see the bot links you’ve published.",
-      "openBots": "Open Bots"
+      "openBots": "Open Bots",
+      "notOpenYet": "Sharing isn't open yet. Public links need a Ceruden account, and accounts are coming later."
     },
     "breadcrumb": {
       "back": "Back to {{label}}",
@@ -3495,6 +3496,13 @@
       "keyboardShortcuts": "Keyboard shortcuts",
       "privacySecurity": "Privacy & security",
       "usageAccounts": "Usage & accounts"
+    },
+    "cli": {
+      "installDescription": {
+        "darwin": "Register `ceru` in /usr/local/bin.",
+        "linux": "Register `ceru` in ~/.local/bin.",
+        "win32": "Register `ceru` in your user PATH."
+      }
     }
   },
   "menu": {
@@ -6155,7 +6163,9 @@
           "statusDownloaded": "Update ready to install",
           "statusError": "Update error"
         },
-        "2d6c3703a9": "Your terminal sessions and most chats won't be interrupted during the update."
+        "2d6c3703a9": "Your terminal sessions and most chats won't be interrupted during the update.",
+        "macManualUpdate": "Download it and replace Ceruden in Applications. Your settings and sessions stay.",
+        "macManualDownload": "Download"
       },
       "WorktreeJumpPalette": {
         "ac037cfac2": "Move",
@@ -9335,7 +9345,12 @@
           "updateFirstScreenshotsLost": "Screenshots won't be kept after the restart.",
           "sendAnyway": "Send anyway",
           "updateFirstStopped": "The update didn't finish.",
-          "updateFirstTextKept": "Your text will be back the next time you send feedback."
+          "updateFirstTextKept": "Your text will be back the next time you send feedback.",
+          "issueCopied": "Your text was too long for a link, so it is on your clipboard. Paste it into the issue.",
+          "issueOpenFailed": "Could not open GitHub. Your text is still here.",
+          "issueDescription": "Tell us what's broken or what to build next. It opens as a public GitHub issue you can check, add screenshots to and post.",
+          "browseIssues": "Browse issues",
+          "continueOnGitHub": "Continue on GitHub"
         },
         "SidebarFilter": {
           "e3b3898218": "Add project",
@@ -11215,7 +11230,8 @@
           "02dc082e70": "Could not start the update download.",
           "ceb579abaf": "Check for app updates and install a newer Ceruden version.",
           "6d27bd46e3": "Check for updates",
-          "externallyManagedVersionAvailable": "Version {{version}} is available. Update Ceruden through your system package manager, Ceruden cannot install this release itself."
+          "externallyManagedVersionAvailable": "Version {{version}} is available. Update Ceruden through your system package manager, Ceruden cannot install this release itself.",
+          "macManualVersionAvailable": "Version {{version}} is available. Download it from the release notes and replace Ceruden in Applications."
         },
         "GeneralWorkspaceSettingsSection": {
           "3d538a98f7": "Choose apps for the workspace’s Open in menu.",
@@ -27663,7 +27679,8 @@
       },
       "authenticationFailed": "Authentication failed. Check your remote credentials.",
       "divergedTwinsPull": "{{upstream}} has another version of your commit. Pull to merge both, or Force Push to keep yours.",
-      "divergedTwinsForcePush": "Force Push to update {{upstream}} after rebasing."
+      "divergedTwinsForcePush": "Force Push to update {{upstream}} after rebasing.",
+      "noRemote": "This project isn't connected to a remote yet. Create an empty repository on your Git host, then run `git remote add origin <url>` in the terminal and try again."
     },
     "submodule": {
       "worktreeOnlyLabel": "Stage inside submodule",
@@ -33887,7 +33904,9 @@
       "webhooksHostChat": "Webhooks need {{host}} signed in to Ceruden Cloud. I’ll make it once it is.",
       "eventsHostChat": "{{source}} events need {{host}} signed in to Ceruden Cloud. I’ll save this rule once it is.",
       "webhooksNotReaching": "Ceruden Cloud isn’t reaching {{name}}, so it can’t make webhooks yet.",
-      "discord": "Discord connects through Ceruden Cloud. Sign in to Ceruden to continue."
+      "discord": "Discord connects through Ceruden Cloud. Sign in to Ceruden to continue.",
+      "notAvailable": "Not available yet",
+      "notOpenYet": "This needs Ceruden Cloud, which isn't open yet. Everything on this computer works without it."
     },
     "tabs": {
       "homeDetail": "Home: the bot's main chat. Its memory, automations and requests from others land here.",
@@ -35370,7 +35389,9 @@
     "suggestionInstall": "Install",
     "suggestionUse": "Use",
     "browseOnline": "Browse",
-    "browseOnlineLabel": "Browse community translations on ceruden.com (opens in your browser)"
+    "browseOnlineLabel": "Browse community translations on ceruden.com (opens in your browser)",
+    "requestOpened": "Your request is open on GitHub. Post it there to send it.",
+    "requestOpenFailed": "Could not open GitHub. Try again."
   },
   "agentCliUpdate": {
     "managedStatus": "Managed",
@@ -36695,6 +36716,27 @@
         "agent": "An agent",
         "body": "{{action}} in {{app}}. Settings, MCP servers."
       }
+    }
+  },
+  "mobile": {
+    "install": {
+      "title": "Get the phone app.",
+      "notInStores": "It isn't in the app stores yet. The guide shows how to build it for your phone. Already have it? Continue to step 2 for the pairing QR.",
+      "setupGuide": "Open setup guide",
+      "worksOn": "In beta for"
+    }
+  },
+  "artifacts": {
+    "notOpenYet": {
+      "title": "Sharing isn't open yet",
+      "description": "Public links need a Ceruden account, and accounts are coming later. Your files stay on this computer."
+    }
+  },
+  "taskPage": {
+    "empty": {
+      "noProjectsTitle": "No projects to show tasks from",
+      "noProjectsDescription": "Pick a project above. Only projects with a GitHub or GitLab remote are listed.",
+      "noRemoteProjects": "None of your projects has a GitHub or GitLab remote yet."
     }
   }
 }

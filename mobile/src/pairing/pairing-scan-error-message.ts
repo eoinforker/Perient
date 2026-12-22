@@ -5,14 +5,9 @@ function isCerudenInstallUrl(data: string): boolean {
     const url = new URL(data.trim())
     const path = url.pathname.replace(/\/$/, '')
     switch (url.origin) {
-      case 'https://apps.apple.com':
-        return /^\/(?:[a-z]{2}\/)?app\/(?:[^/]+\/)?id6766130217$/.test(path)
       case 'https://ceruden.com':
       case 'https://www.ceruden.com':
-        return path === '/download/android'
-      // Older desktops offered TestFlight and versioned APK downloads.
-      case 'https://testflight.apple.com':
-        return path === '/join/YjeGMQBA'
+        return path === '/download/android' || path === '/docs/phone'
       case 'https://github.com':
         return /^\/eoinforker\/ceruden\/releases\/download\/mobile-android-v[^/]+\/app-release\.apk$/.test(
           path

@@ -10,7 +10,19 @@ import {
 } from '../../../../shared/execution-host/execution-host'
 
 function signedOut(status: CerudenProfileAuthStatus | null): boolean {
-  return status?.state === 'local' || status?.state === 'reconnect-required'
+  return (
+    status?.state === 'local' ||
+    status?.state === 'reconnect-required' ||
+    status?.state === 'unconfigured'
+  )
+}
+
+/** False only once this build is known to have no Ceruden Cloud to sign in to. */
+export function useCerudenCloudOffered(): boolean {
+  return useAppStoreKey(
+    'cerudenProfileAuthStatus',
+    (cerudenProfileAuthStatus) => cerudenProfileAuthStatus?.state !== 'unconfigured'
+  )
 }
 
 /** `useCerudenCloudSignedOut` for code outside React. */
