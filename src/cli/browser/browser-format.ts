@@ -68,7 +68,7 @@ export type SavedBrowserScreenshot = Omit<BrowserScreenshotResult, 'data'> & {
   expiresAt?: string
 }
 
-const BROWSER_SCREENSHOT_TEMP_DIR = {
+export const BROWSER_SCREENSHOT_TEMP_DIR = {
   envVar: 'CERUDEN_BROWSER_SCREENSHOT_TMPDIR',
   dirName: 'ceruden-browser-screenshots'
 }

@@ -22,7 +22,7 @@ Before taking captures, state in one or two sentences who uses the view, what ta
 
 Every image you attach remains in subsequent multimodal requests and counts toward request-size and token budgets. Full-page PNGs bloat context quickly.
 
-1. **Measure with numbers first.** Run \`ceru inspect --fail-on-problems\` (plus accessibility checks) for a computed design summary and candidate \`off-frame\`, \`clipped\`, and \`overlap\` defects—alongside contrast ratios, target spacing, and overflow—before capturing a screenshot; treat flagged layout items as candidates to confirm visually.
+1. **Measure with numbers first.** Run \`ceru inspect --fail-on-problems\` (plus accessibility checks) for a computed design summary and candidate \`off-frame\`, \`clipped\`, and \`overlap\` defects—alongside contrast ratios, target spacing, and overflow—before capturing a screenshot; treat flagged layout items as candidates to confirm visually. For motion, run \`ceru frames --reload\` (or \`--click\`/\`--hover <css>\`) and read the steps.
 2. **Crop tightly.** Capture a single viewport or the specific region in question rather than an entire tall page.
 3. **Prefer JPEG for inspection.** Use compressed JPEG instead of large lossless PNG unless pixel-exact aliasing is the issue under investigation.
 4. **Drop redundant captures.** Do not hoard duplicate shots of unchanged screens or states.

@@ -122,6 +122,7 @@ export const DESKTOP_BROWSER_BRIDGE_METHODS: ReadonlySet<string> = new Set([
   'browser.snapshot',
   'browser.screenshot',
   'browser.inspect',
+  'browser.frames',
   'browser.fullScreenshot',
   'browser.get',
   'browser.is',

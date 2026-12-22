@@ -66,6 +66,7 @@ const BROWSER_COMMAND_NAMES = [
   'browserSetAudioMuted',
   'browserScreenshot',
   'browserInspect',
+  'browserFrames',
   'browserScreencast',
   'browserEval',
   'browserTabList',

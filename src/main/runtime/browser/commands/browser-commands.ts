@@ -64,6 +64,7 @@ export class RuntimeBrowserCommands {
   readonly browserDropFiles: RuntimeBrowserPointerInput['browserDropFiles']
   readonly browserScreenshot: RuntimeBrowserCapture['browserScreenshot']
   readonly browserInspect: RuntimeBrowserCapture['browserInspect']
+  readonly browserFrames: RuntimeBrowserCapture['browserFrames']
   readonly browserPdf: RuntimeBrowserCapture['browserPdf']
   readonly browserFullScreenshot: RuntimeBrowserCapture['browserFullScreenshot']
   readonly browserCaptureStart: RuntimeBrowserCapture['browserCaptureStart']
@@ -216,6 +217,7 @@ export class RuntimeBrowserCommands {
     this.browserDropFiles = pointer.browserDropFiles.bind(pointer)
     this.browserScreenshot = capture.browserScreenshot.bind(capture)
     this.browserInspect = capture.browserInspect.bind(capture)
+    this.browserFrames = capture.browserFrames.bind(capture)
     this.browserPdf = capture.browserPdf.bind(capture)
     this.browserFullScreenshot = capture.browserFullScreenshot.bind(capture)
     this.browserCaptureStart = capture.browserCaptureStart.bind(capture)

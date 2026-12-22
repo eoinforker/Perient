@@ -1,9 +1,11 @@
 import type {
   BrowserCaptureHygieneOptions,
+  BrowserFramesOptions,
   BrowserInspectOptions,
   BrowserScreenshotOptions
 } from '../../../../shared/rpc-contract/browser/browser-observation-params'
 import type {
+  BrowserFramesResult,
   BrowserInspectResult,
   BrowserScreenshotResult,
   BrowserCaptureStartResult,
@@ -39,6 +41,15 @@ export class RuntimeBrowserCapture {
     return this.targets
       .requireAgentBrowserBridge()
       .inspect(params, target.worktreeId, target.browserPageId)
+  }
+
+  async browserFrames(
+    params: BrowserFramesOptions & BrowserCommandTargetParams
+  ): Promise<BrowserFramesResult> {
+    const target = await this.targets.resolveBrowserCommandTarget(params)
+    return this.targets
+      .requireAgentBrowserBridge()
+      .frames(params, target.worktreeId, target.browserPageId)
   }
 
   async browserPdf(params: BrowserCommandTargetParams): Promise<BrowserPdfResult> {

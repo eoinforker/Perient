@@ -9,6 +9,7 @@ export const CERUDEN_BROWSER_CLI_COMMAND_KEYS = {
     'snapshot',
     'screenshot',
     'inspect',
+    'frames',
     'goto',
     'back',
     'reload',

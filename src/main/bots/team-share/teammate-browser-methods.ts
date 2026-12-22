@@ -59,6 +59,7 @@ export const TEAMMATE_BROWSER_METHODS = {
     'browser.findInPage',
     'browser.focus',
     'browser.forward',
+    'browser.frames',
     'browser.fullScreenshot',
     'browser.geolocation',
     'browser.get',

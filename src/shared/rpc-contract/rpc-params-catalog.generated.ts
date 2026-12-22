@@ -394,7 +394,7 @@ import {
   Upload,
   Wait
 } from './browser/browser-interaction-params'
-import { Inspect, Screenshot, Snapshot } from './browser/browser-observation-params'
+import { Frames, Inspect, Screenshot, Snapshot } from './browser/browser-observation-params'
 import {
   ClipboardWrite,
   CookieDelete,
@@ -1730,6 +1730,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'browser.findInPage': FindInPage,
   'browser.focus': Element,
   'browser.forward': ExpectUrlBrowserTarget,
+  'browser.frames': Frames,
   'browser.fullScreenshot': FullScreenshot,
   'browser.geolocation': Geolocation,
   'browser.get': Get,

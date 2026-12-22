@@ -39,6 +39,7 @@ export const CLI_COMMAND_NAMES = [
   'find',
   'focus',
   'forward',
+  'frames',
   'full-screenshot',
   'geolocation',
   'get',

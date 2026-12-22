@@ -1,6 +1,7 @@
 import { redactKagiSessionToken } from '../../../../shared/browser/navigation/browser-url'
 import type {
   BrowserCaptureHygieneOptions,
+  BrowserFramesOptions,
   BrowserInspectOptions,
   BrowserScreenshotOptions
 } from '../../../../shared/rpc-contract/browser/browser-observation-params'
@@ -8,6 +9,7 @@ import { z } from 'zod'
 import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
 import { app, nativeImage, type WebContents } from 'electron'
 import type {
+  BrowserFramesResult,
   BrowserInspectResult,
   BrowserScreenshotResult,
   BrowserEvalResult
@@ -18,7 +20,12 @@ import {
   settleWebContentsForCapture
 } from '../../cdp/commands/cdp-capture-settle'
 import { inspectLayout } from '../../cdp/commands/cdp-inspect-layout'
-import { SCREENSHOT_TIMEOUT_MS, withTimeout } from '../../cdp/commands/cdp-screenshot'
+import { captureFramesWithCdp } from '../../cdp/commands/cdp-capture-frames'
+import {
+  captureUntilDrawn,
+  SCREENSHOT_TIMEOUT_MS,
+  withTimeout
+} from '../../cdp/commands/cdp-screenshot'
 import { captureFullPageScreenshot } from '../../cdp/commands/cdp-full-page-screenshot'
 import {
   agentBrowserScreenshotArgs,
@@ -113,6 +120,43 @@ export abstract class AgentBrowserBridgeCaptureCommands extends AgentBrowserBrid
           )
         } finally {
           releaseDebugger()
+        }
+      },
+      { ensureSession: false }
+    )
+  }
+
+  async frames(
+    options: BrowserFramesOptions,
+    worktreeId?: string,
+    browserPageId?: string
+  ): Promise<BrowserFramesResult> {
+    return this.enqueueTargetedCommand(
+      worktreeId,
+      browserPageId,
+      async (_sessionName, target) => {
+        const wc = this.requireTargetWebContents(target)
+        const holdPaint = (): (() => void) =>
+          this.browserManager.holdPaintForCapture(target.webContentsId)
+        const lease = acquireElectronDebugger(wc)
+        const releasePaint = holdPaint()
+        try {
+          return await captureFramesWithCdp(
+            (method, params) => sendGuestCdpCommand(wc, method, params),
+            (params) => captureUntilDrawn(wc, params, holdPaint),
+            () => wc.getURL(),
+            options
+          )
+        } catch (error) {
+          throw error instanceof BrowserError
+            ? error
+            : new BrowserError(
+                'browser_error',
+                `Failed to read the page's motion: ${error instanceof Error ? error.message : String(error)}`
+              )
+        } finally {
+          releasePaint()
+          lease.release()
         }
       },
       { ensureSession: false }

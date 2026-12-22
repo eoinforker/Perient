@@ -18,13 +18,12 @@ import {
 import type { ExternalChromiumPageRecord as PageRecord } from './external-chromium-tab-projection'
 import { ExternalChromiumTabRegistry } from './external-chromium-tab-registry'
 import { withExternalChromiumPageCdp } from './external-chromium-page-cdp'
-import { Inspect } from '../../../../shared/rpc-contract/browser/browser-observation-params'
-import { inspectLayoutWithCdp } from '../../../browser/cdp/commands/cdp-inspect-layout'
 import { runExternalChromiumPageInput, type PageInputSession } from './external-chromium-page-input'
 import {
   runExternalChromiumCommandTrackingFrame,
   runExternalChromiumHistoryOrReload
 } from './external-chromium-frame-scope'
+import { readExternalChromiumPage } from './external-chromium-page-reading'
 import { captureExternalChromiumSnapshot } from './external-chromium-snapshot-fallback'
 import {
   createRecheckingPageSession,
@@ -218,9 +217,9 @@ export class ExternalChromiumBrowserProcess {
     if (method === 'browserFullScreenshot') {
       return this.session.screenshot(params, true)
     }
-    if (method === 'browserInspect') {
+    if (method === 'browserInspect' || method === 'browserFrames') {
       return withExternalChromiumPageCdp(session, this.session, page.agentPageId, (send, tab) =>
-        inspectLayoutWithCdp(send, tab.url, Inspect.parse(params))
+        readExternalChromiumPage(method, send, tab.url, params)
       )
     }
     if (method === 'browserPdf') {
