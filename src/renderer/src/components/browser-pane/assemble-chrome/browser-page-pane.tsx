@@ -264,7 +264,7 @@ export function BrowserPagePane({
     workspaceId,
     chromeShortcutScope
   })
-  const studio = useBrowserPaneStudio({ isBlankTab, toolSwitch })
+  const studio = useBrowserPaneStudio({ isActive, isBlankTab, toolSwitch })
   useBrowserPageWebviewShortcuts({
     browserTabId: browserTab.id,
     workspaceId,
