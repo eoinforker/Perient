@@ -156,10 +156,10 @@ export function computerUseErrorRecoveryData(
         'If the message mentions the payload cap, target a smaller/current window or use `--no-screenshot`.'
       )
     case 'accessibility_error':
-      // Why: an Ceruden server installed before it bundled computer use reports only this exit (#31777).
+      // Why: a Ceruden server installed before it bundled computer use reports only this exit (#31777).
       if (message?.startsWith('computer sidecar exited with code')) {
         return recoverWith(
-          'If this targets an Ceruden server (`ceru serve`, SSH or WSL), its install may not include computer use: update or reprovision the server, then retry.',
+          'If this targets a Ceruden server (`ceru serve`, SSH or WSL), its install may not include computer use: update or reprovision the server, then retry.',
           'Run `ceru computer capabilities --json` to confirm the provider is available before retrying.'
         )
       }

@@ -29,7 +29,7 @@ import { AgentConversationRefusal } from './agent-conversation-refusal'
 
 type SendRequest = { id: string; text: string; now?: boolean }
 
-/** `ceru agent send`: one message into the chat an Ceruden session ID names, on this host, answered
+/** `ceru agent send`: one message into the chat a Ceruden session ID names, on this host, answered
  *  at admission with a receipt `agent wait` judges. Terminals are refused before any wake or write. */
 export async function sendToAgentConversation(
   ctx: RpcContext,

@@ -21,7 +21,7 @@ export function sshHostSetupRemedyText(
     case 'stop-unmanaged-runtime':
       return t(
         'auto.components.settings.sshHostServer.setupStopUnmanagedRuntime',
-        'An Ceruden server this app didn’t start still appears to be using this host’s Ceruden data. Stop it on the host, then connect again. This host’s Details, in Settings > SSH Hosts, names its process.'
+        'A Ceruden server this app didn’t start still appears to be using this host’s Ceruden data. Stop it on the host, then connect again. This host’s Details, in Settings > SSH Hosts, names its process.'
       )
     case 'see-details':
       return t(

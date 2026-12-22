@@ -315,7 +315,7 @@ function ServerNotice({
         return (
           <>
             {line(
-              t('bots.host.notice.cantSave', '{{host}} can’t save an Ceruden sign-in: {{reason}}', {
+              t('bots.host.notice.cantSave', '{{host}} can’t save a Ceruden sign-in: {{reason}}', {
                 host,
                 reason: state.reason
               })

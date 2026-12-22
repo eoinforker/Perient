@@ -16,7 +16,7 @@ import {
 // A long turn's own turn row sits below the hydrated tail; only the host's latestTurn names it.
 const TURN = 'turn-long'
 
-/** A usage-limited turn completes with a failure; an Ceruden stop interrupts it with no verdict. */
+/** A usage-limited turn completes with a failure; a Ceruden stop interrupts it with no verdict. */
 function latestTurn(
   end: 'failure' | 'interruption',
   turnId: string = TURN

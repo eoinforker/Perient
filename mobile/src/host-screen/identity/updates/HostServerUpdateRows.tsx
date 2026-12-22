@@ -303,7 +303,7 @@ function updateAnywayMessage(t: Translate, uncounted: true | undefined): string 
 }
 
 /**
- * The servers this computer reaches that have an Ceruden update, as rows for the Updates group, and
+ * The servers this computer reaches that have a Ceruden update, as rows for the Updates group, and
  * the update sheet a self-updating server opens (the computer's own sheet, through its connection).
  */
 export function useHostServerUpdates(props: {

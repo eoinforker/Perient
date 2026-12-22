@@ -75,7 +75,7 @@ export type BotRunDeliveryDependencies = BotOwnerNoticeDeps &
     cloudSignedOut(): boolean
     /** This host's name when it is a headless server, whose signed-out note says how it signs in. */
     signInServer?(): CerudenSignInServer
-    /** An Ceruden note in the run's own conversation, where its result shows. */
+    /** A Ceruden note in the run's own conversation, where its result shows. */
     noteToRun(sessionId: string, noteId: string, text: string): Promise<unknown>
     /** The bot's words in an event's thread through the run's own cloud conversation, linking no
      *  chat; null when Ceruden Cloud is not connected. */

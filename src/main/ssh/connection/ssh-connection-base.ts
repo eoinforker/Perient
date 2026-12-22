@@ -39,7 +39,7 @@ export abstract class SshConnectionBase {
     generation: number
     sources: Promise<HostKeyTrustSources>
   } | null = null
-  /** Generation whose ssh2 attempt found an Ceruden-stored key for this endpoint. */
+  /** Generation whose ssh2 attempt found a Ceruden-stored key for this endpoint. */
   protected cerudenStorePinnedGeneration: number | null = null
   protected systemSshControlMasterDisabledForSession = false
   protected systemSshGssapiOnlyForSession = false

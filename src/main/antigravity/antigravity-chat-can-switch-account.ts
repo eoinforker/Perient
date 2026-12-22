@@ -13,7 +13,7 @@ export type AntigravitySavedAccounts = {
 }
 
 export type AntigravityChatSwitchSources = {
-  /** The host's saved chat sign-in method, which an Ceruden-home chat's next start uses. */
+  /** The host's saved chat sign-in method, which a Ceruden-home chat's next start uses. */
   savedChatAuth: unknown
   /** True while an in-app agy sign-in may hold a login Ceruden hasn't saved yet. */
   signInRunning: () => boolean

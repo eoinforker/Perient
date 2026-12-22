@@ -312,7 +312,7 @@ const pending = new Map<string, Promise<PreparedBrowserExtensionDirectory>>()
 const preparedThisRun = new Map<string, PreparedBrowserExtensionDirectory>()
 
 /**
- * A folder is prepared once per run (an Ceruden update, which brings a new shim, is a new run), so a
+ * A folder is prepared once per run (a Ceruden update, which brings a new shim, is a new run), so a
  * profile reopening later, or a second profile, reuses it. An unpacked copy is never rewritten
  * under a profile running it; `refresh` (Settings › Reload) prepares it again.
  */

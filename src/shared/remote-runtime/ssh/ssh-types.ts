@@ -164,7 +164,7 @@ export type SshConfigHostSummary = {
   identityFile?: string
   proxyCommand?: string
   jumpHost?: string
-  /** True when an Ceruden SSH target already uses this config alias. */
+  /** True when a Ceruden SSH target already uses this config alias. */
   alreadyInCeruden: boolean
   /** Deleted alias remains explicitly selectable; passive/Add all import excludes it until re-adoption or save. */
   previouslyRemoved?: boolean

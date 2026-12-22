@@ -154,7 +154,7 @@ function mapPairingCodeFailure(reason: PairingCodeParseFailureReason): ParseHost
       return {
         ok: false,
         kind: 'invalid-input',
-        message: 'Enter an Ceruden access link or bare pairing code.'
+        message: 'Enter a Ceruden access link or bare pairing code.'
       }
   }
 }

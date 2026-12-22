@@ -130,7 +130,7 @@ function failListingBoundary(purpose: 'chat' | 'listing', error: unknown): never
   throw error
 }
 
-/** An Ceruden home's binding: before every start or listing, settings.json for the saved method and
+/** A Ceruden home's binding: before every start or listing, settings.json for the saved method and
  *  that method's credential. A key chat without a key is refused: agy would fall back to its own
  *  saved login. A Google method uses agy's login; gcloud's ADC is agy's to find. */
 function cerudenHomeAccount(

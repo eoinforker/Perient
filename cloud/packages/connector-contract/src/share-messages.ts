@@ -60,7 +60,7 @@ export const AgentCardSchema = z
   .catch(undefined)
 export type AgentCard = NonNullable<z.infer<typeof AgentCardSchema>>
 
-// One person a bot is shared with, in its hello: an Ceruden account, or an email not yet resolved to one.
+// One person a bot is shared with, in its hello: a Ceruden account, or an email not yet resolved to one.
 export const ConnectorBotShareSchema = z.union([
   z.object({ shareId: ShareIdSchema, accountId: OpaqueIdSchema }),
   z.object({ shareId: ShareIdSchema, email: ShareEmailSchema })

@@ -148,7 +148,7 @@ export async function removeCerudenCreatedProjectTrustEntries(projectPath: strin
         }))
       } catch (error) {
         console.warn(
-          '[codex-config] Failed to remove an Ceruden-created project trust entry:',
+          '[codex-config] Failed to remove a Ceruden-created project trust entry:',
           error
         )
       }
@@ -166,7 +166,7 @@ export function removeCerudenCreatedAntigravityTrustOffMain(workspacePath: strin
     try {
       await request((id) => ({ id, kind: 'removeAntigravityOwned', workspacePath, ledgerPath }))
     } catch (error) {
-      console.warn('[antigravity-trust] Failed to remove an Ceruden-created trust entry:', error)
+      console.warn('[antigravity-trust] Failed to remove a Ceruden-created trust entry:', error)
     }
   })
 }

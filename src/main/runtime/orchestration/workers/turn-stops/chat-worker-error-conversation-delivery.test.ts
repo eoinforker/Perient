@@ -183,8 +183,8 @@ it.each([
 )
 
 it.each([
-  // Started from an Ceruden-only chat: no conversation asked for it.
-  ['an Ceruden-started worker', BOT, undefined],
+  // Started from a Ceruden-only chat: no conversation asked for it.
+  ['a Ceruden-started worker', BOT, undefined],
   // Another coordinator started it: the Run's coordinator can't prove the worker is its own.
   ["another coordinator's worker", OTHER_BOT, 'connector' as const]
 ])("keeps the bot's final words in Ceruden after %s errors", async (_, creator, turnSource) => {

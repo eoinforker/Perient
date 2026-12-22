@@ -35,7 +35,7 @@ export class BrowserSiteDisplayController {
   private readonly guests = new Map<number, TrackedGuest>()
   private defaultZoomLevel = DEFAULT_BROWSER_PAGE_ZOOM_LEVEL
 
-  /** Restore page zoom when Electron propagates an Ceruden UI zoom change to webviews. */
+  /** Restore page zoom when Electron propagates a Ceruden UI zoom change to webviews. */
   followZoomSettings(ui: {
     getUI: () => PersistedUIState
     onUIChanged: (listener: (ui: PersistedUIState) => void) => () => void

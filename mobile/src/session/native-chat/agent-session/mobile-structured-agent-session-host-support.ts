@@ -97,7 +97,7 @@ export type StructuredAgentSessionHostSupport = {
   /** The host says whether it recorded a send; older hosts answer only through loaded pages. */
   sendRecorded?: boolean
   phoneAttachments: boolean
-  /** Older hosts lack Continue on an Ceruden-stopped turn or refuse it from a phone; the phone sends an ordinary message there. */
+  /** Older hosts lack Continue on a Ceruden-stopped turn or refuse it from a phone; the phone sends an ordinary message there. */
   continueInterrupted?: boolean
   /** Older hosts report goals but refuse the phone's goal changes. */
   phoneThreadGoal?: boolean

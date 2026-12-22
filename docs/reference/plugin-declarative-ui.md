@@ -506,7 +506,7 @@ render.
 Import only the components your minimum supported Ceruden exports. `ceruden` is a real ES module, so a named
 import it lacks (`import { Carousel } from 'ceruden'` on an older Ceruden) is a link error: the whole panel
 module fails to load, rather than getting `undefined`. For a component newer than your minimum, check
-`ui.has()` and create it by name with `h`; an Ceruden that does not know it draws the placeholder:
+`ui.has()` and create it by name with `h`; a Ceruden that does not know it draws the placeholder:
 
 ```tsx
 import { h, ui, Text } from 'ceruden'

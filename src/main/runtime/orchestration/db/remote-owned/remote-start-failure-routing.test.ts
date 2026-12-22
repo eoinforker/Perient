@@ -42,7 +42,7 @@ const THREAD_TURN: DispatchCreator = {
 const CERUDEN_TURN: DispatchCreator = { kind: 'terminal', handle: COORDINATOR }
 const BOT_SESSION = '7d3c1e52-9a4b-4f0e-8c21-5b6a7f8e9d01'
 if (!isCerudenSessionId(BOT_SESSION)) {
-  throw new Error('fixture needs an Ceruden session id')
+  throw new Error('fixture needs a Ceruden session id')
 }
 /** A bot's chat: a session coordinator, woken by its thread. */
 const BOT_THREAD_TURN: DispatchCreator = {

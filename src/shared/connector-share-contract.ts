@@ -11,7 +11,7 @@ const Name = lazyZodSchema(() => z.string().min(1).max(200))
 // Canonical padded base64 of 32 bytes (the contract's CANONICAL_KEY_B64).
 const PublicKey = lazyZodSchema(() => z.string().regex(/^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=$/))
 
-/** One person in a bot's hello sharedWith: an Ceruden account, or an email not yet resolved to one. */
+/** One person in a bot's hello sharedWith: a Ceruden account, or an email not yet resolved to one. */
 export const ConnectorBotShareSchema = lazyZodSchema(() =>
   z.union([
     z.object({ shareId: BotShareIdSchema, accountId: Id }),

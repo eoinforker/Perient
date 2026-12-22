@@ -67,7 +67,7 @@ Pick the profile that matches the base/update pair under test (e.g. `--expect su
 This harness installs, overwrites, and can uninstall a real app. These guards
 protect a developer's machine; a clean CI/VM is unaffected by them:
 
-- **Pre-existing app process → hard refusal.** If an Ceruden _app_ process (not a
+- **Pre-existing app process → hard refusal.** If a Ceruden _app_ process (not a
   daemon) is already running, the run aborts and prints the offending PIDs. The
   harness never kills a process it did not start.
 - **Pre-existing install → refusal unless `--allow-existing-install`.** If an

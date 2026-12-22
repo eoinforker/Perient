@@ -47,7 +47,7 @@ function revokePendingRead(environmentId: string, retire = false): void {
   }
 }
 
-// Hosts that answered `settings.get` without the setting: an Ceruden that predates it. Such a host
+// Hosts that answered `settings.get` without the setting: a Ceruden that predates it. Such a host
 // polls at Default and rejects a write of the key, so the control must say so instead of waiting
 // for an answer that never comes. Kept apart from "not answered yet".
 const hostsLackingSetting = new Set<string>()

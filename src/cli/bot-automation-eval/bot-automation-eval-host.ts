@@ -196,7 +196,7 @@ export async function prepareStandIn(): Promise<{ dir: string; dispose: () => Pr
   return { dir, dispose: () => rm(dir, { recursive: true, force: true }) }
 }
 
-// The parent may be an Ceruden agent: its pane and hook variables would reach the live app.
+// The parent may be a Ceruden agent: its pane and hook variables would reach the live app.
 export function childEnv(standIn: string, home: string): Record<string, string> {
   const env: Record<string, string> = {}
   for (const [key, value] of Object.entries(process.env)) {

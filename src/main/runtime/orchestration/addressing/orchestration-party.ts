@@ -18,7 +18,7 @@ import { mailboxAddressOf } from './orchestration-caller-identity'
 import type { OrchestrationPartyIdentity as OrchestrationParty } from '../../../../shared/orchestration/mailbox/orchestration-party-identity'
 import { OrchestrationError } from '../orchestration-error'
 
-/** A party named by an Ceruden session id: a structured worker, or a chat. */
+/** A party named by a Ceruden session id: a structured worker, or a chat. */
 export type OrchestrationSessionParty = OrchestrationParty &
   Readonly<{ cerudenSessionId: CerudenSessionId }>
 
@@ -38,7 +38,7 @@ export const ORCHESTRATION_TARGET_PARAM: Readonly<
   'orchestration.workerStart': 'terminal'
 }
 
-/** The party an Ceruden session id names. Throws when it is a worker this host lost the identity of. */
+/** The party a Ceruden session id names. Throws when it is a worker this host lost the identity of. */
 export function resolveCerudenSessionParty(
   cerudenSessionId: CerudenSessionId,
   db: SessionPartyReader | null | undefined,

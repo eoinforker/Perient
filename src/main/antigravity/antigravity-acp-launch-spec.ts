@@ -222,7 +222,7 @@ const ANTIGRAVITY_AGY_LAUNCH_SPEC = {
   conversationBackend: AGY_CONVERSATION_BACKEND,
   launchGate: ANTIGRAVITY_LAUNCH_GATE,
   // Saved accounts swap agy's one login, which Ceruden's homes share too, so the home can't tell them
-  // apart; an Ceruden home on a key or gcloud runs on no saved account.
+  // apart; a Ceruden home on a key or gcloud runs on no saved account.
   launchAccount: {
     atLaunch: async () => {
       const selected = await AGY_HOST_SELECTION.atLaunch()

@@ -158,7 +158,7 @@ async function inferCallerCrossStoreParent(
   try {
     const status = (await client.call<RuntimeStatus>('status.get')).result
     if (!supportsCrossStoreLineage(status.capabilities)) {
-      return notNested(`${serverLabel(client)} needs an Ceruden update to nest across machines.`)
+      return notNested(`${serverLabel(client)} needs a Ceruden update to nest across machines.`)
     }
     const resolved = (
       await local.call<

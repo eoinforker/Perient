@@ -19,7 +19,7 @@ export type ManagedCommandPredicate = ((command: string | undefined) => boolean)
 }
 
 // Match only commands whose ownership by Ceruden is established, so user-maintained or composite
-// commands that merely reference an Ceruden hook are never removed.
+// commands that merely reference a Ceruden hook are never removed.
 export function createManagedCommandMatcher(scriptFileName: string): ManagedCommandPredicate {
   const scriptStem = scriptFileName.replace(/\.(?:cmd|ps1|sh)$/, '')
   // Sweep every platform suffix after a platform switch.

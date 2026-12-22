@@ -48,7 +48,7 @@ export function getAmpPluginSource(): string {
     '}',
     '',
     'function resolveHookCoords(): HookCoords {',
-    '  // Re-read endpoints per event because Amp sessions can outlive an Ceruden restart.',
+    '  // Re-read endpoints per event because Amp sessions can outlive a Ceruden restart.',
     '  const fileEnv = readEndpointFile() ?? {}',
     '  return {',
     '    port: fileEnv.port || process.env.CERUDEN_AGENT_HOOK_PORT,',

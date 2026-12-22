@@ -38,7 +38,7 @@ function operationError(status: string): string {
       )
     : translate(
         'auto.components.skills.SkillShareDialog.unconfigured',
-        'Connect an Ceruden Cloud account before sharing.'
+        'Connect a Ceruden Cloud account before sharing.'
       )
 }
 

@@ -1,4 +1,4 @@
-# Writing an Ceruden plugin
+# Writing a Ceruden plugin
 
 From an empty folder to a plugin anyone can install from a catalog. The field-by-field rules
 live in the generated references: [manifest](plugin-manifest.md), [catalog](plugin-catalog.md),
@@ -139,7 +139,7 @@ persist per plugin. The network is closed: anything not in your plugin folder, `
 `blob:` fails to load, whatever your own CSP says, and the frame makes no connections, requests or
 DNS lookups of its own. Links to other pages in your folder navigate the frame; for anything else
 use `ceruden.shell.openExternal`, which needs a click and, for a web host your plugin has not opened
-before, the person's OK in an Ceruden prompt that shows the URL (they can always allow that host). A file that is a custom editor's
+before, the person's OK in a Ceruden prompt that shows the URL (they can always allow that host). A file that is a custom editor's
 `entry` gets the editor API; every other HTML page gets the panel API.
 
 With isolated frames, scripts may be TypeScript or JSX with no build step: `<script type="module"
@@ -425,7 +425,7 @@ itself (locally, over SSH or from a paired host) and the document's `content` is
 `fileType`. An edit is the whole new file the same way: `content: { kind: 'bytes', bytes }`.
 Ceruden marks the tab dirty and saves the bytes with the tab's normal save, replacing the file
 atomically; a save is refused if the file changed on disk since the document's version, and the
-banner offers Reload or Overwrite. Saving to a remote host needs an Ceruden server new enough to
+banner offers Reload or Overwrite. Saving to a remote host needs a Ceruden server new enough to
 replace binary files. Source shows the binary placeholder, unsaved bytes are not kept across
 restarts, and bytes tabs don't autosave.
 
@@ -680,7 +680,7 @@ as `[frame] blocked font-src https://unpkg.com (x48): plugin frames have no netw
 
 ```sh
 pnpm validate:plugin path/to/plugin
-# or, without an Ceruden checkout:
+# or, without a Ceruden checkout:
 ceru plugin validate path/to/plugin
 ```
 
@@ -732,7 +732,7 @@ for. Plugins in Ceruden's official and community catalogs must follow the
 [plugin listing policy](plugin-listing-policy.md), starting with being free to install and use.
 
 1. Commit the plugin and run `ceru plugin release-entry .` in its directory (or
-   `pnpm validate:plugin path/to/plugin` from an Ceruden checkout). It prints the
+   `pnpm validate:plugin path/to/plugin` from a Ceruden checkout). It prints the
    release entry for `HEAD`: version, full commit SHA, `contentHash`, execution profile, minimum
    Ceruden, contribution summary, capabilities and file types, plus the `source.path` when the plugin
    is a subdirectory of its repository. Every field must match

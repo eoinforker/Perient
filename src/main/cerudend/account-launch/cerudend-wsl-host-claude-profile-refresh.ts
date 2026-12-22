@@ -44,7 +44,7 @@ export function createWslHostClaudeProfileRefresh(
     try {
       profile = wslClaudeProfile(userHome, launchEnv.wslDistro, accountId).profile
     } catch {
-      // Not an Ceruden account folder (its id does not parse): nothing of ours to refresh.
+      // Not a Ceruden account folder (its id does not parse): nothing of ours to refresh.
       return
     }
     // Why both: only Ceruden's own folder for this account is rewritten, and only one the desktop

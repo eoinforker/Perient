@@ -134,7 +134,7 @@ export async function reuseSavedCloneTarget(
     return null
   }
   throw new Error(
-    `"${saved.displayName}" is already an Ceruden project at ${saved.path}, and Ceruden couldn't confirm that folder is a clone of this URL: ${
+    `"${saved.displayName}" is already a Ceruden project at ${saved.path}, and Ceruden couldn't confirm that folder is a clone of this URL: ${
       storedOrigin
         ? 'Ceruden has that project recorded as a different repository'
         : 'Ceruden has no record of which repository that project holds, so it cannot tell whether the folder is missing or holds something else'

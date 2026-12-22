@@ -1,4 +1,4 @@
-// Continue an Ceruden-stopped turn: which cut is offered, and when a failed attempt still shows.
+// Continue a Ceruden-stopped turn: which cut is offered, and when a failed attempt still shows.
 
 import type { StructuredAgentSessionHostCapabilityState } from '../../../agent-session/capabilities/structured-agent-session-host-capability'
 import type { NativeChatCerudenStopCut } from './native-chat-ceruden-stop-cut'

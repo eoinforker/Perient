@@ -132,7 +132,7 @@ export function botCreateHostBlockedHint(
   if (host.blocked === 'needs-server') {
     return t(
       'bots.new.hostNeedsServerHint',
-      'Set up an Ceruden server on {{host}} in Settings → Remote Ceruden Servers to run bots.',
+      'Set up a Ceruden server on {{host}} in Settings → Remote Ceruden Servers to run bots.',
       {
         host: host.label
       }

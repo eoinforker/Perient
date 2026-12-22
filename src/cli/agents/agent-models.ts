@@ -44,7 +44,7 @@ async function modelWorkspace({ flags, client, cwd }: HandlerContext) {
     if (getWslCallerDistro(cwd) || host?.kind === 'wsl') {
       throw new RuntimeClientError(
         'capability_unsupported',
-        'To list models in WSL, query an Ceruden runtime running inside that distro.'
+        'To list models in WSL, query a Ceruden runtime running inside that distro.'
       )
     }
     if (process.env.CERUDEN_CLI_CWD && !host) {

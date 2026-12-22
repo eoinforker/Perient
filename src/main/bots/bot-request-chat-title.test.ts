@@ -93,7 +93,7 @@ describe('paired senders saved before one field named them', () => {
     expect(botRequestSenderName({ fromBotName: 'Docs' }, 'qa-gate')).toBe('Docs')
   })
 
-  it('marks a sender that named itself, never an Ceruden agent, with a command icon', () => {
+  it('marks a sender that named itself, never a Ceruden agent, with a command icon', () => {
     const marked = (address: string) =>
       agentMessageSenderIsSelfNamed({
         party: { address, terminalHandle: null, cerudenSessionId: null }

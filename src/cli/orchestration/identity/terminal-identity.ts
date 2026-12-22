@@ -229,8 +229,8 @@ export function throwNoActiveSenderTerminal(flagName: 'from' | 'terminal' = 'fro
     throw new RuntimeClientError(
       'no_active_sender_terminal',
       'Codex ran this orchestration command without CERUDEN_TERMINAL_HANDLE. If Codex was started in ' +
-        'an Ceruden terminal, its shell_environment_policy removed it, and relaunching the same way ' +
-        'will not restore it. Start Codex by typing `codex` in an Ceruden terminal, or set ' +
+        'a Ceruden terminal, its shell_environment_policy removed it, and relaunching the same way ' +
+        'will not restore it. Start Codex by typing `codex` in a Ceruden terminal, or set ' +
         'inherit = "all" with include_only listing the variables to keep plus "CERUDEN_*". ' +
         `Pass --${flagName} only with your own terminal's handle — another pane's handle would act on ` +
         'its mailbox.'

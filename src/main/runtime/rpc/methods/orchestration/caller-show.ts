@@ -93,7 +93,7 @@ export const ORCHESTRATION_CALLER_METHODS = [
               live: true
             }
           : null,
-      // An Ceruden-launched agent's own pane and launch secret prove it is one; no hook needs to have fired.
+      // A Ceruden-launched agent's own pane and launch secret prove it is one; no hook needs to have fired.
       terminal:
         !orchestrationCaller &&
         runtime.verifyOrchestrationCompatibilityCaller(orchestrationCompatibilityEvidence, {
@@ -112,7 +112,7 @@ export const ORCHESTRATION_CALLER_METHODS = [
       if (!isCerudenSessionId(params.sessionId)) {
         throw new OrchestrationError(
           CODES.unknown,
-          `${params.sessionId} is not an Ceruden session ID.`,
+          `${params.sessionId} is not a Ceruden session ID.`,
           { effectsApplied: false }
         )
       }

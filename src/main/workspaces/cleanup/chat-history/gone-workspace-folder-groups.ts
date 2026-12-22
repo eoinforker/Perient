@@ -68,7 +68,7 @@ export async function groupChatsByGoneFolder<T>(
       goneByPath.set(path, pending)
     }
     const folder = await pending
-    // Deleted means: the first missing folder sits directly in an Ceruden workspace parent, and Ceruden no
+    // Deleted means: the first missing folder sits directly in a Ceruden workspace parent, and Ceruden no
     // longer lists it or anything inside it. A missing parent (unmounted volume) never qualifies.
     if (!folder) {
       if (scope.kept) {

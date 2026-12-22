@@ -59,7 +59,7 @@ export async function deliverWorkerDispatchPreamble(args: {
   structuredTurnStart?: WorkerTurnStartObservation
 }> {
   const { runtime, structuredSession, terminalHandle } = args
-  // A reused structured worker is a chat too, though its handle is not an Ceruden session ID.
+  // A reused structured worker is a chat too, though its handle is not a Ceruden session ID.
   const chat = structuredSession
     ? null
     : chatAssigneeOf(resolveDispatchAssigneeParty(terminalHandle, args.db))

@@ -6515,7 +6515,7 @@
       "storageHint": "Your token is stored on this host, encrypted where its OS supports it.",
       "createToken": "Create an API token",
       "failed": "Connection failed",
-      "serverNeedsUpdate": "This server needs an Ceruden update first. Connect Jira in Ceruden desktop instead.",
+      "serverNeedsUpdate": "This server needs a Ceruden update first. Connect Jira in Ceruden desktop instead.",
       "updateHost": "Update Ceruden on this host to browse Jira on mobile."
     },
     "github": {

@@ -142,7 +142,7 @@ function ownAddressList(interfaces: NodeJS.Dict<NetworkInterfaceInfo[]>): BlockL
 
 const cerudenListenerPorts = new Map<number, number>()
 
-/** Marks a host port as an Ceruden control/proxy listener that paired browser tunnels must not reach. */
+/** Marks a host port as a Ceruden control/proxy listener that paired browser tunnels must not reach. */
 export function reserveBrowserTunnelCerudenListenerPort(port: number): () => void {
   cerudenListenerPorts.set(port, (cerudenListenerPorts.get(port) ?? 0) + 1)
   let released = false

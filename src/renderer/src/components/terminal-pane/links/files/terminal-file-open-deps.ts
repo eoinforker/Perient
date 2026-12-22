@@ -66,7 +66,7 @@ type OwnerWindowFileOpen = {
   destination?: ExplicitFileOpenDestination
 }
 
-/** Hands an Ceruden-surface open to deps.openInOwnerWindow, keeping where it would have opened here. */
+/** Hands a Ceruden-surface open to deps.openInOwnerWindow, keeping where it would have opened here. */
 export function routeFileOpenToOwnerWindow(
   deps: TerminalFileOpenDeps,
   open: Omit<OwnerWindowFileOpen, 'destination'> & {

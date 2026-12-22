@@ -58,7 +58,7 @@ describe('resetServeHostIdentity', () => {
     }
   })
 
-  it('refuses while an Ceruden holds the profile lock and changes nothing', async () => {
+  it('refuses while a Ceruden holds the profile lock and changes nothing', async () => {
     const before = pairedProfile()
     const lock = acquireCerudendInstanceLock(before.dir)
     try {

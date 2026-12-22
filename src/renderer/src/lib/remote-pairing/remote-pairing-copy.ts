@@ -14,7 +14,7 @@ export function translateHostAccessLinkError(
     case 'invalid-input':
       return t(
         'auto.lib.remotePairingCopy.invalidInput',
-        'Enter an Ceruden access link or bare pairing code.'
+        'Enter a Ceruden access link or bare pairing code.'
       )
     case 'extra-text-or-quotes':
       return t(

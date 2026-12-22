@@ -124,7 +124,7 @@ describe('terminals bound to a worker', () => {
     const closed: string[] = []
     return {
       closed,
-      // An Ceruden restart mints a new handle for the same pane.
+      // A Ceruden restart mints a new handle for the same pane.
       remint: (handle: string, next: string) => {
         panes.set(next, panes.get(handle)!)
         panes.delete(handle)
@@ -392,7 +392,7 @@ describe('terminals bound to a worker', () => {
     expect(closed).toContain('term_opened')
   })
 
-  it('a worker whose shell outlived an Ceruden restart still owns what it opens', async () => {
+  it('a worker whose shell outlived a Ceruden restart still owns what it opens', async () => {
     const worker = startWorker(botChat)
     const { runtime, closed, remint } = host(worker)
     // The shell keeps its pre-restart handle; Ceruden knows the pane by a new one.

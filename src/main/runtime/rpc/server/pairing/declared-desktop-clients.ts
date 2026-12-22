@@ -3,7 +3,7 @@ import { sanitizeDeviceLabel } from '../../../../../shared/remote-runtime/pairin
 import type { DeviceEntry, DeviceCerudenAccount } from './device-entry'
 
 const UNNAMED_DESKTOP = 'another Ceruden'
-// Lost contact isn't proof an Ceruden left: a closed control socket still counts while it reconnects.
+// Lost contact isn't proof a Ceruden left: a closed control socket still counts while it reconnects.
 export const DECLARED_CLIENT_RECONNECT_GRACE_MS = 60_000
 
 type Declaration = { clientInstanceId: string; deviceId: string }

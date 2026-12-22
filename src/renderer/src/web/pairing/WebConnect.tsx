@@ -145,7 +145,7 @@ export default function WebConnect({
             <p className="mt-1 text-sm leading-5 text-muted-foreground">
               {t(
                 'auto.web.WebConnect.3affe7de3a',
-                'Paste a pairing URL from an Ceruden server that this browser can reach.'
+                'Paste a pairing URL from a Ceruden server that this browser can reach.'
               )}
             </p>
           </div>

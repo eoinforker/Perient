@@ -97,7 +97,7 @@ export class WslCliInstaller {
         state: 'conflict',
         currentTarget: null,
         pathConfigured: ready.pathConfigured,
-        detail: `${ready.commandPath} exists but is not an Ceruden launcher script.`
+        detail: `${ready.commandPath} exists but is not a Ceruden launcher script.`
       })
     }
 

@@ -24,7 +24,7 @@ export async function postLarkPromptCard(
   if (prompt.kind === 'unsupported') {
     return null
   }
-  // Outside a DM an Ceruden-raised prompt shows neither its text nor its option labels.
+  // Outside a DM a Ceruden-raised prompt shows neither its text nor its option labels.
   if (prompt.raisedBy === 'ceruden' && target.isGroup) {
     await deliverLarkMessage(
       client,

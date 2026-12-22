@@ -37,7 +37,7 @@ import {
 import { buildPosixFormHookPostCommand } from '../agent-hooks/installation/scripts/hook-post-command'
 import { geminiConfigDir } from './gemini-config-dir'
 
-// Gemini has no permission-prompt hook, so approvals cannot produce an Ceruden waiting state.
+// Gemini has no permission-prompt hook, so approvals cannot produce a Ceruden waiting state.
 // Gemini uses BeforeTool; remove stale Claude-style PreToolUse registrations below.
 const GEMINI_EVENTS = ['BeforeAgent', 'AfterAgent', 'AfterTool', 'BeforeTool'] as const
 
@@ -72,7 +72,7 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
       'setlocal DisableDelayedExpansion',
       // Reply before guards can exit so Gemini always receives valid hook JSON.
       'echo {}',
-      // Refresh endpoint credentials for PTYs that outlive an Ceruden restart.
+      // Refresh endpoint credentials for PTYs that outlive a Ceruden restart.
       WINDOWS_HOOK_ENDPOINT_LOAD_COMMAND,
       ...buildWindowsHookEnvironmentGuardLines(),
       buildWindowsAgentHookPostCommand('gemini'),
@@ -87,7 +87,7 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
     'printf "{}\\n"',
     ...buildPosixHookPayloadCapture(),
     ...buildPosixHookSpoolLines('gemini'),
-    // Refresh endpoint credentials for PTYs that outlive an Ceruden restart.
+    // Refresh endpoint credentials for PTYs that outlive a Ceruden restart.
     'if [ -n "$CERUDEN_AGENT_HOOK_ENDPOINT" ] && [ -r "$CERUDEN_AGENT_HOOK_ENDPOINT" ]; then',
     '  . "$CERUDEN_AGENT_HOOK_ENDPOINT" 2>/dev/null || :',
     'fi',

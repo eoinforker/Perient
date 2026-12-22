@@ -271,7 +271,7 @@ export async function writeBoundedUserBytes(
   }
 }
 
-/** Syncs a bounded user config file into an Ceruden-owned agy home; removes a stale copy when absent. */
+/** Syncs a bounded user config file into a Ceruden-owned agy home; removes a stale copy when absent. */
 export async function syncBoundedUserFile(
   home: string,
   subDir: string,

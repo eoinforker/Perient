@@ -9,7 +9,7 @@ export type ChatStatusLineHost = Pick<
   'captureAgentStartDestination' | 'appendAgentStart'
 >
 
-/** An Ceruden status line in a chat; a failed write is logged, never thrown. */
+/** A Ceruden status line in a chat; a failed write is logged, never thrown. */
 export function noteInChat(sessionId: string | undefined, text: string): void {
   writeInChat(sessionId, { kind: 'status', text }, 'look-around')
 }

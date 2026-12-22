@@ -21,7 +21,7 @@ function botNamesFor(list: readonly Pick<Bot, 'id' | 'name'>[]): Map<string, str
   return names
 }
 
-/** Read the owning bot persisted on an Ceruden-authored item-mail row; returns null for legacy rows. */
+/** Read the owning bot persisted on a Ceruden-authored item-mail row; returns null for legacy rows. */
 export function botItemOwnerOfMail(
   bots: () => readonly Pick<Bot, 'id' | 'name'>[]
 ): StructuredMailItemOwner {

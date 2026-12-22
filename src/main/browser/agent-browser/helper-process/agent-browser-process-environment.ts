@@ -11,7 +11,7 @@ export const AGENT_BROWSER_IDLE_TIMEOUT_MS = 10 * 60 * 1000
 
 export type AgentBrowserProcessEnvironment = {
   env: NodeJS.ProcessEnv
-  /** Only an Ceruden-derived directory proves sessions belong to this profile; inherited paths may be shared. */
+  /** Only a Ceruden-derived directory proves sessions belong to this profile; inherited paths may be shared. */
   ownsSocketDirectory: boolean
 }
 

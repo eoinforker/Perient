@@ -115,7 +115,7 @@ One thing the release adds to Ceruden.
 ## Versions and compatibility
 
 - **What only lists is tolerant.** A catalog never decides what runs (installing re-checks the exact bytes), so Ceruden keeps whatever it can read: unknown keys are ignored at every level, an entry it cannot read is skipped, an invalid display-only field is dropped, a list over its limit is trimmed, and a repeated `id` keeps the first entry. Validation in CI is where these become errors.
-- **The file name never changes.** `catalogVersion` (now 2) rises only for a change older clients cannot ignore; an Ceruden that sees a higher number refuses the catalog with "update Ceruden to browse this catalog" rather than misreading it.
+- **The file name never changes.** `catalogVersion` (now 2) rises only for a change older clients cannot ignore; a Ceruden that sees a higher number refuses the catalog with "update Ceruden to browse this catalog" rather than misreading it.
 - **Releases are a list, newest first.** Ceruden offers the first release whose `minimumCeruden` it meets, so keep the previous release listed when a new one raises `engines.ceruden`; Ceruden shows "Needs Ceruden X" only when none fits.
 
 ## Publisher names and trust

@@ -147,7 +147,7 @@ it.each(['person', 'mail'] as const)(
     expect(await chat.turn()).toEqual({ soulSent: true, named: [] })
     expect(await chat.turn()).toEqual({ soulSent: false, named: [] })
 
-    // An Ceruden restart with persisted keys skips unchanged files.
+    // A Ceruden restart with persisted keys skips unchanged files.
     const { instructionsKey, botContextKeys } = chat.recorded()
     const restarted = bot(
       'Be brief. And kind.',

@@ -109,8 +109,8 @@ export function relayedGrantOf(
   if (grants.kind === 'update-needed' || (runtimeClient && !grants.runtimeDevices)) {
     throw unavailable(
       runtimeClient
-        ? 'The WSL host needs an Ceruden update to open its workspaces from another computer.'
-        : 'The server needs an Ceruden update to open its workspaces from a phone.'
+        ? 'The WSL host needs a Ceruden update to open its workspaces from another computer.'
+        : 'The server needs a Ceruden update to open its workspaces from a phone.'
     )
   }
   const key = relayedPhoneKey(phone)

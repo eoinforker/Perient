@@ -211,7 +211,7 @@ export function registerShellHandlers(
     'shell:openFileUri',
     async (_event, rawUri: string, ownerHostId: unknown): Promise<ShellOpenFileResult> => {
       const filePath = localFileUriPath(rawUri)
-      // Callers of this channel show `open-in-editor` results in an Ceruden editor tab.
+      // Callers of this channel show `open-in-editor` results in a Ceruden editor tab.
       return filePath === null
         ? 'failed'
         : openWithSystemDefault(store, filePath, ownerHostId, true)

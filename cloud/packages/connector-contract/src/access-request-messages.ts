@@ -43,7 +43,7 @@ export const ConnectorAccessRequestSchema = z.object({
 })
 
 // GET `${accessRequests}`: the account's pending requests, newest first. granted holds recent grants
-// whose bot has not yet listed the person, so an Ceruden whose add failed can finish it.
+// whose bot has not yet listed the person, so a Ceruden whose add failed can finish it.
 export const ConnectorAccessRequestListSchema = z.object({
   requests: z.array(ConnectorAccessRequestSchema),
   granted: z.array(ConnectorAccessRequestSchema).optional()

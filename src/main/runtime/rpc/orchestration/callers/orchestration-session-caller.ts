@@ -126,12 +126,12 @@ export async function resolveOrchestrationSessionCaller(
   const claimed: unknown = evidence?.agentSessionId
   if (route?.pairedDeviceId !== undefined) {
     throw hostBoundary(
-      'This request reached Ceruden from a paired client, and an Ceruden session ID identifies a caller only on the host that runs that session.'
+      'This request reached Ceruden from a paired client, and a Ceruden session ID identifies a caller only on the host that runs that session.'
     )
   }
   if (evidence?.host) {
     throw hostBoundary(
-      `This command ran in ${evidence.host.kind === 'ssh' ? 'an SSH' : 'a WSL'} environment, and an Ceruden session ID identifies a caller only on the host that runs that session.`
+      `This command ran in ${evidence.host.kind === 'ssh' ? 'an SSH' : 'a WSL'} environment, and a Ceruden session ID identifies a caller only on the host that runs that session.`
     )
   }
   const { sessionId, record } = await readActingSessionRecord(runtime, claimed, request.method)
@@ -161,7 +161,7 @@ export async function readActingSessionRecord(
   if (typeof claimed !== 'string' || !isCerudenSessionId(claimed)) {
     throw new OrchestrationError(
       CODES.unknown,
-      'The caller named an ID that is not an Ceruden session ID. No effects were applied.',
+      'The caller named an ID that is not a Ceruden session ID. No effects were applied.',
       NO_EFFECTS
     )
   }
@@ -218,7 +218,7 @@ async function readSessionRecord(
 function assertSessionCanAct(sessionId: string, record: AgentSessionRecord, method: string): void {
   if (!structuredWorkerHostScope(record.location)) {
     throw hostBoundary(
-      `Agent session ${sessionId} runs on another host, and an Ceruden session ID identifies a caller only on the host that runs that session.`
+      `Agent session ${sessionId} runs on another host, and a Ceruden session ID identifies a caller only on the host that runs that session.`
     )
   }
   const { lease } = record

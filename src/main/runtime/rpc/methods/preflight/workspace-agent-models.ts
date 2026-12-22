@@ -21,7 +21,7 @@ export function readWorkspaceAgentModels(
       if (host.kind !== 'local' || getPreflightWslTarget(host.context)) {
         throw new OrchestrationError(
           'capability_unsupported',
-          'This workspace runs agents outside the native Ceruden host. Query an Ceruden runtime running on its execution host.'
+          'This workspace runs agents outside the native Ceruden host. Query a Ceruden runtime running on its execution host.'
         )
       }
       // A catalog read with an unresolved folder can return the host account's models.

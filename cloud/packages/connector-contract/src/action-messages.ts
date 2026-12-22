@@ -355,7 +355,7 @@ export const ConnectorActionResultSchema = z.looseObject({
   queued: z.literal(true).optional(),
   // A post that has gone: the message's web link, where the source has one.
   url: z.string().url().optional(),
-  // A post's: why it can't wake an Ceruden bot it mentions.
+  // A post's: why it can't wake a Ceruden bot it mentions.
   notices: ConnectorPostNoticesSchema.optional(),
   // A post that made a new issue; target is the issue.
   created: z.literal(true).optional(),

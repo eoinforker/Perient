@@ -2,7 +2,7 @@
 
 These rules apply to every plugin listed in Ceruden's official and community catalogs and on the
 [plugin directory](https://ceruden.com/plugins). For how to write and publish a plugin, see
-[Writing an Ceruden plugin](plugin-authoring.md).
+[Writing a Ceruden plugin](plugin-authoring.md).
 
 ## Free to install and use
 

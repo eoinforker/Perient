@@ -229,7 +229,7 @@ it('hashes only Ceruden-delivered servers when cerudenMcpServerNames excludes fo
     })
   ).toBeUndefined()
 
-  // Recording with a forwarded own server alongside an Ceruden server hashes only Ceruden's.
+  // Recording with a forwarded own server alongside a Ceruden server hashes only Ceruden's.
   const recorded = AGY_CONVERSATION_BACKEND.record(
     {
       mcpServers: [cerudenServer, httpServer('figma')],

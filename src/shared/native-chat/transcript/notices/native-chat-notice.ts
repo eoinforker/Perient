@@ -111,7 +111,7 @@ export function nativeChatNoticeBlock(
   )
 }
 
-/** `messageId` is the row's journal item id; an Ceruden automatic-switch move reads from it. */
+/** `messageId` is the row's journal item id; a Ceruden automatic-switch move reads from it. */
 export function nativeChatNoticeLook(
   block: NativeChatTextBlock,
   messageId?: string

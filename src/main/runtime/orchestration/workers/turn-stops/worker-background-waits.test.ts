@@ -356,7 +356,7 @@ describe('a worker waiting on its own background task', () => {
 
     beforeEach(() => {
       if (!isCerudenSessionId(SESSION)) {
-        throw new Error('test session id must be an Ceruden session id')
+        throw new Error('test session id must be a Ceruden session id')
       }
       chatDispatch = db.createDispatchContext({
         taskId: db.createTask({ spec: 'watch CI', runId }).id,

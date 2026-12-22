@@ -127,7 +127,7 @@ describe('whether this account’s Ceruden Cloud takes shares', () => {
     }
   })
 
-  it('says no without an Ceruden Cloud', async () => {
+  it('says no without a Ceruden Cloud', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'shared-bot-sharing-'))
     dirs.push(dir)
     const published: SharedBotHostsState[] = []

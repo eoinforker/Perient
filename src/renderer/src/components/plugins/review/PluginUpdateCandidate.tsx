@@ -178,7 +178,7 @@ export function updateChanges(
       ? editorGrowthLines(installedManifest, preview.manifest, t)
       : [contributionGrowthLabel(point, t)]
   )
-  // Why named: "Commands" alone would hide that one takes over an Ceruden action.
+  // Why named: "Commands" alone would hide that one takes over a Ceruden action.
   const replacements = growth?.contributions.includes('commands')
     ? preview.manifest.contributes.commands.flatMap((command) =>
         command.replaces &&

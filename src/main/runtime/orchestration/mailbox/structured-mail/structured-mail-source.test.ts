@@ -76,7 +76,7 @@ describe('structured mail conversation routing', () => {
     }
   )
 
-  it('keeps mail from an Ceruden-started Dispatch in Ceruden', () => {
+  it('keeps mail from a Ceruden-started Dispatch in Ceruden', () => {
     expect(deliveredAfter('failed')).toBe(false)
   })
 })

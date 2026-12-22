@@ -65,7 +65,7 @@ async function seedRestartedBaseline() {
   )
 }
 
-/** An Ceruden-published release, as an earlier build's Install left it. */
+/** A Ceruden-published release, as an earlier build's Install left it. */
 async function seedRelease({ pin, bytes }: { pin: ManagedRuntimePin; bytes: Buffer }) {
   const folder = join(root, pin.version)
   await mkdir(folder, { recursive: true })

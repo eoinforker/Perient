@@ -179,7 +179,7 @@ const FAILURES = [
   'desktop-only'
 ] as const
 
-// BotToolSignInAttemptView: an Ceruden-owned sign-in the host runs for this phone.
+// BotToolSignInAttemptView: a Ceruden-owned sign-in the host runs for this phone.
 export const AttemptSchema = z.union([
   z.looseObject({
     flowId: z.string(),
@@ -236,7 +236,7 @@ export const botToolSignInCancel = bindDeferredRpcOperation(
   })
 )
 
-/** The host's side of an Ceruden-owned sign-in, bound to one bot tool or MCP server. */
+/** The host's side of a Ceruden-owned sign-in, bound to one bot tool or MCP server. */
 export type PhoneOwnedSignInOps = {
   start: (client: RpcClient) => Promise<PhoneSignInAttempt>
   wait: (client: RpcClient, flowId: string, afterRevision: number) => Promise<PhoneSignInAttempt>

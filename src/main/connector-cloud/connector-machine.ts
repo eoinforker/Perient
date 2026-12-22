@@ -49,7 +49,7 @@ export type ConnectorMachine = {
   ) => Promise<boolean>
   /** Holds the event for the wake of the bot whose worker owns the pull request, if one here does. */
   prEvent?: (delivery: Extract<ConnectorDelivery, { kind: 'pr_event' }>) => Promise<void>
-  /** An invite on a bot's share list signed in as an Ceruden account; false once the share isn't that email's. */
+  /** An invite on a bot's share list signed in as a Ceruden account; false once the share isn't that email's. */
   shareResolved?: (
     delivery: Extract<ConnectorDelivery, { kind: 'share_resolved' }>
   ) => Promise<boolean>

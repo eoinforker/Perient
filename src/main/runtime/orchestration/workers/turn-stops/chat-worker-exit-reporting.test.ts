@@ -741,11 +741,11 @@ async function leaveStopUnproven(
 
 it.each([
   [
-    'an Ceruden eviction',
+    'a Ceruden eviction',
     (worker: Awaited<ReturnType<typeof startWorker>>) => worker.current.host.close(SESSION, 'evict')
   ],
   [
-    'an Ceruden eviction that joins a workspace sleep stop',
+    'a Ceruden eviction that joins a workspace sleep stop',
     async (worker: Awaited<ReturnType<typeof startWorker>>) => {
       // Sleep's stop is left unproven, so the eviction joins its 'user-close' on the live provider.
       await leaveStopUnproven(worker, () =>

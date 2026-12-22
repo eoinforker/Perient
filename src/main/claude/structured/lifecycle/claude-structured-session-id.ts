@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 
-/** A stable UUID (v4 layout) for the Claude conversation behind an Ceruden chat. */
+/** A stable UUID (v4 layout) for the Claude conversation behind a Ceruden chat. */
 export function claudeSessionIdForCerudenSession(
   sessionId: string,
   clearOperationId?: string

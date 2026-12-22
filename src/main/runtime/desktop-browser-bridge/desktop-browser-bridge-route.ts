@@ -102,7 +102,7 @@ export async function routeDesktopBrowserBridgeRpc(options: {
   if (forwardedMethod === 'browser.tabCreate' && params.placement !== undefined) {
     throw new BrowserError(
       'invalid_argument',
-      'tab create --headless is not available while an Ceruden desktop shares its browser with this host; browser commands go to that desktop. Drop --headless.'
+      'tab create --headless is not available while a Ceruden desktop shares its browser with this host; browser commands go to that desktop. Drop --headless.'
     )
   }
   if (method === 'browser.openUrl') {

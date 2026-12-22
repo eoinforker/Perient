@@ -76,7 +76,7 @@ export async function resolveAgentConversation(
       )
     }
   }
-  // A provider's own id (a bare UUID can also pass as an Ceruden ID) gets the ID to use instead.
+  // A provider's own id (a bare UUID can also pass as a Ceruden ID) gets the ID to use instead.
   const linked = text ? await agentHookServer.terminalAgentIdsOfProviderSession(text) : []
   if (linked === undefined) {
     throw new AgentConversationRefusal(
@@ -102,7 +102,7 @@ export async function resolveAgentConversation(
       )
     : new AgentConversationRefusal(
         CODES.invalidId,
-        `${text || 'That'} is not an Ceruden session ID. Find agents' IDs with \`ceru agent list\`, or copy one with Copy Ceruden Session ID.`
+        `${text || 'That'} is not a Ceruden session ID. Find agents' IDs with \`ceru agent list\`, or copy one with Copy Ceruden Session ID.`
       )
 }
 

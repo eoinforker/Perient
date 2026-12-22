@@ -248,7 +248,7 @@ export function configureCerudenUserDataPathEnv(): void {
   }
   // Canonicalize stale inherited profile overrides before CLI modules derive runtime-home paths.
   process.env.CERUDEN_USER_DATA_PATH = userDataPath
-  // An Ceruden launched from another Ceruden terminal must own its CLI children.
+  // A Ceruden launched from another Ceruden terminal must own its CLI children.
   stampRuntimeSourceEnv(process.env, null)
 }
 

@@ -167,7 +167,7 @@ export function cerudenCloudCallbackOutcomeOf(
   return { status: result.auth.state === 'connected' ? 'connected' : 'cancelled' }
 }
 
-/** How an Ceruden sign-in tab ends once the app has exchanged (or failed to exchange) its code. */
+/** How a Ceruden sign-in tab ends once the app has exchanged (or failed to exchange) its code. */
 export function cerudenCloudCallbackOutcome(outcome: CerudenCloudCallbackOutcome): string {
   const translate = callbackTranslate()
   if (outcome.status === 'connected') {

@@ -20,6 +20,6 @@ export type MobileNativeChatStructuredComposer = {
   mcpPanel?: MobileStructuredMcpPanel | null
   /** Null unless the host shows this chat's account usage; `/usage` opens it. */
   accountUsage?: MobileStructuredAccountUsage | null
-  /** Why an Ceruden command (`/fork`, `/resume`) did not run, shown beside the composer. */
+  /** Why a Ceruden command (`/fork`, `/resume`) did not run, shown beside the composer. */
   onCommandNotice?: (message: string) => void
 }

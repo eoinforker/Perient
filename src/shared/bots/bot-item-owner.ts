@@ -43,7 +43,7 @@ export function isBotItemMailSource(from: AgentMessageSource | undefined): boole
   )
 }
 
-/** True when every entry on an Ceruden item-mail notice carries the host's owner-only stamp. */
+/** True when every entry on a Ceruden item-mail notice carries the host's owner-only stamp. */
 export function isOwnerSourcedBotItemMail(from: AgentMessageSource | undefined): boolean {
   return (
     isBotItemMailSource(from) &&
@@ -52,7 +52,7 @@ export function isOwnerSourcedBotItemMail(from: AgentMessageSource | undefined):
   )
 }
 
-/** The single owning bot recorded on an Ceruden-authored item-mail notice, if known. */
+/** The single owning bot recorded on a Ceruden-authored item-mail notice, if known. */
 export function botItemMailOwner(from: AgentMessageSource | undefined): BotItemOwner | null {
   if (!isBotItemMailSource(from) || from?.orchestration?.message !== 'mail-notice') {
     return null

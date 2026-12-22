@@ -209,7 +209,7 @@ export function MobileNativeChatComposer({
     if (
       !canSend ||
       delivery.inFlight() ||
-      // Before goal mode too, so an Ceruden command never becomes an objective.
+      // Before goal mode too, so a Ceruden command never becomes an objective.
       ceruden.consume(value) ||
       goal.consumeBareGoal(value, () => onChangeText(''))
     ) {

@@ -224,7 +224,7 @@ export class TerminalRunFactsRegister {
     return this.typedInputRevisionByPtyId.get(ptyId) ?? 0
   }
 
-  /** When a composer draft no recorded input explains was first seen, e.g. one typed before an Ceruden
+  /** When a composer draft no recorded input explains was first seen, e.g. one typed before a Ceruden
    *  restart into a process main later attached to; null, and forgotten, while there is none. */
   noteUnattributedDraft(ptyId: string, present: boolean, now = Date.now()): number | null {
     if (!present) {

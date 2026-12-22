@@ -231,7 +231,7 @@ export function AddRepoHostSelector({
                         <FilePathCursorTooltip
                           path={t(
                             'auto.components.sidebar.AddRepoHostSelector.addWslHostDetailNative',
-                            'Run an Ceruden server inside a WSL 2 distro.'
+                            'Run a Ceruden server inside a WSL 2 distro.'
                           )}
                         >
                           <button

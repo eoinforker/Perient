@@ -440,11 +440,7 @@ function renderCli({ cli, cliView }) {
         .join(' '),
       ''
     ],
-    [
-      specs.map(
-        (spec) => `- ${code(spec.usage.replace(/^ceruden /u, 'CERUDEN '))}: ${spec.summary}`
-      )
-    ]
+    [specs.map((spec) => `- ${code(spec.usage.replace(/^ceru /u, 'CERUDEN '))}: ${spec.summary}`)]
   )
 }
 

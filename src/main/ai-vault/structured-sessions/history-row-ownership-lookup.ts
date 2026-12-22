@@ -74,7 +74,7 @@ export function historyRowOwnershipLookup():
     if (matched || row.filePath) {
       return matched
     }
-    // Redacted search rows without a filePath may carry an Ceruden sessionId when no provider handle exists yet.
+    // Redacted search rows without a filePath may carry a Ceruden sessionId when no provider handle exists yet.
     const direct = store.getConversation(row.sessionId)
     return direct &&
       direct.location.executionHostId === LOCAL_EXECUTION_HOST_ID &&

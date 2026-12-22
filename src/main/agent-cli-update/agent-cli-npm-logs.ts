@@ -158,7 +158,7 @@ async function readNpmLoggingPolicy(
 }
 
 /**
- * Env for Ceruden's own read-only npm probes. Always points `npm_config_logs_dir` to an Ceruden-owned
+ * Env for Ceruden's own read-only npm probes. Always points `npm_config_logs_dir` to a Ceruden-owned
  * empty folder so npm's `#cleanLogs` at `logs-max=0` never deletes files from `~/.npm/_logs` or a
  * user's configured `logs-dir`.
  */

@@ -16,7 +16,7 @@ const PANE_IDENTITY_ENV_KEYS = [
   'CERUDEN_AGENT_LAUNCH_TOKEN',
   'JCODE_RUNTIME_DIR',
   ...FIGTERM_SESSION_ENV_KEYS,
-  // Per-viewer: an Ceruden started from a remote viewer's pane must not mark its own local panes.
+  // Per-viewer: a Ceruden started from a remote viewer's pane must not mark its own local panes.
   REMOTE_VIEWER_CLIPBOARD_ENV,
   // A server's own launch env; a user's `cerudend` in this shell is not that server.
   ...CERUDEND_SERVER_LAUNCH_ENV_KEYS

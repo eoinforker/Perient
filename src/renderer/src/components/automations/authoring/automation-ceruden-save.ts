@@ -36,7 +36,7 @@ import {
 import type { AutomationSaveContext } from './automation-save-context'
 import { completeAutomationSave } from './automation-save-completion'
 
-/** Saves an Ceruden automation, including destination validation and host moves. */
+/** Saves a Ceruden automation, including destination validation and host moves. */
 export async function saveCerudenAutomation(
   context: AutomationSaveContext,
   time: { hour: number; minute: number; now: number; surface: 'chat' | 'terminal' }

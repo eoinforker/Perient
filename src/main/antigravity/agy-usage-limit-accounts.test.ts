@@ -178,7 +178,7 @@ it('releases a host-home quota hold when agy switches accounts directly with no 
   expect(holds.ready('chat-2', nextCut, SWITCHED + 50_000)).toBe(false)
 })
 
-it('preserves a persisted direct-login hold across an Ceruden restart and releases it without collision on the next switch', async () => {
+it('preserves a persisted direct-login hold across a Ceruden restart and releases it without collision on the next switch', async () => {
   AGY_HOST_SELECTION.note({ selectedAccountId: null, accounts: [] })
   resetAgyDirectLoginRevisionForTesting('boot-1')
   const auth: AntigravityChatAuthConfig = { method: 'oauth-personal' }
@@ -298,7 +298,7 @@ it('watches agy login changes only while Antigravity is blocked on agy direct lo
   notifyAntigravityChatAuthChanged()
   expect(release).toHaveBeenCalledTimes(1)
 
-  // Switching back to Google re-attaches; selecting an Ceruden saved account tears it down again.
+  // Switching back to Google re-attaches; selecting a Ceruden saved account tears it down again.
   auth = { method: 'oauth-personal' }
   notifyAntigravityChatAuthChanged()
   expect(followLoginChanges).toHaveBeenCalledTimes(2)

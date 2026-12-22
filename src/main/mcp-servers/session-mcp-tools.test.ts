@@ -65,7 +65,7 @@ describe('a launch bound to this run of Ceruden', () => {
         transport: 'http',
         headers: { authorization: 'Bearer token' }
       },
-      // Remote HTTP servers without an Ceruden credential stay direct so agent-managed sign-in works.
+      // Remote HTTP servers without a Ceruden credential stay direct so agent-managed sign-in works.
       publicHttp,
       {
         name: 'git',

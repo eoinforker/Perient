@@ -80,7 +80,7 @@ it.each([
     'a pending agent send its cut may have rolled back',
     { pending: [{ origin: 'host', source: { kind: 'agent' } }] }
   ],
-  ['an Ceruden stop cut', { cut: { turnItemId: 'cut-turn' } }],
+  ['a Ceruden stop cut', { cut: { turnItemId: 'cut-turn' } }],
   ['a person Stop', { pauses: ['stopped', 'restarted'] }],
   ['a /clear', { pauses: ['cleared', 'restarted'] }],
   ['a failed turn', { pauses: ['failed', 'restarted'] }],

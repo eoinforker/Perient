@@ -8,7 +8,7 @@ import { prependCerudenCliDirToChildPath } from '../cli/launchers/ceruden-cli-ch
 import { getManagedWslCliDir, getWslCliCommandName } from '../cli/wsl/wsl-managed-cli'
 import { WSL_MANAGED_CLI_PATH_RESTORE } from '../wsl/execution/wsl-managed-cli-path-restore'
 
-// A hook isn't a pane: an Ceruden started from an Ceruden terminal must not lend that pane's identity.
+// A hook isn't a pane: a Ceruden started from a Ceruden terminal must not lend that pane's identity.
 const INHERITED_PANE_IDENTITY_KEYS = [
   'CERUDEN_TERMINAL_HANDLE',
   'CERUDEN_PANE_KEY',

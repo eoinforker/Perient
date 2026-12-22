@@ -42,7 +42,7 @@ export type AgentMcpConfigName = AgentMcpEntryState & {
   projectPath?: string
 }
 
-/** An Ceruden-owned bridge entry found in an agent's file, even with user-added flags or tool filters. */
+/** A Ceruden-owned bridge entry found in an agent's file, even with user-added flags or tool filters. */
 export type AgentMcpBridgeEntry = {
   configName: string
   env?: Record<string, string>

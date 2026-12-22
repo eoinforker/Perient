@@ -18,7 +18,7 @@ export function assertMachineRelays(
   if (!status.result.capabilities?.includes(RUNTIME_CLIENT_RELAY_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(
       'remote_runtime_unavailable',
-      `${machineName} needs an Ceruden update to open its WSL hosts from here. Nothing was sent.`,
+      `${machineName} needs a Ceruden update to open its WSL hosts from here. Nothing was sent.`,
       {
         reason: MACHINE_DOES_NOT_RELAY,
         nextSteps: [`Update Ceruden on ${machineName}, then try again.`]

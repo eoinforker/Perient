@@ -73,7 +73,7 @@ function AccountBenefit({
   )
 }
 
-/** An Ceruden account's row: who it is, its status line, then the row's actions. */
+/** A Ceruden account's row: who it is, its status line, then the row's actions. */
 export function CerudenAccountHeader({
   name,
   line,

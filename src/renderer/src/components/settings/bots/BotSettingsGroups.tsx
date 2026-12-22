@@ -96,7 +96,7 @@ function BotHostGroup({
   )
 }
 
-/** An Ceruden account's Slack workspaces, Linear and GitHub, answered by one computer on it. */
+/** A Ceruden account's Slack workspaces, Linear and GitHub, answered by one computer on it. */
 export function BotAccountGroup({
   account
 }: {

@@ -88,7 +88,7 @@ export function SkillInstallDialog({
       setError(
         translate(
           'auto.components.skills.install.enterShareLink',
-          'Enter an Ceruden skill share link.'
+          'Enter a Ceruden skill share link.'
         )
       )
       return

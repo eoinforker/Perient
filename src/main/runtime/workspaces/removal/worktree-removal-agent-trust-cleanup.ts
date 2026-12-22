@@ -28,7 +28,7 @@ export function dropCerudenCreatedAgentTrustForRemovedWorktree(worktreeId: strin
   return Promise.all([
     removeCerudenCreatedAntigravityTrustOffMain(worktreePath),
     removeCerudenCreatedProjectTrustEntries(worktreePath).catch((error) => {
-      console.warn('[codex-config] Failed to drop an Ceruden-created project trust entry:', error)
+      console.warn('[codex-config] Failed to drop a Ceruden-created project trust entry:', error)
     })
   ]).then(() => undefined)
 }

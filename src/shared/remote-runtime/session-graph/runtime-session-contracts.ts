@@ -140,7 +140,7 @@ export type CliStatusResult = {
   graph: {
     state: RuntimeGraphStatus | 'not_running' | 'starting'
   }
-  /** This process's Ceruden session ID when it runs as an Ceruden session; see `CliStatusCaller`. */
+  /** This process's Ceruden session ID when it runs as a Ceruden session; see `CliStatusCaller`. */
   caller?: CliStatusCaller
 }
 

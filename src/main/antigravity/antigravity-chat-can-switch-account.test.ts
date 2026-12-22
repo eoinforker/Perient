@@ -92,7 +92,7 @@ it('offers a switch only for a host chat on agy’s Google login with another sa
   }
 })
 
-it('offers a switch for an Ceruden-home chat only while its saved method uses agy’s Google login', async () => {
+it('offers a switch for a Ceruden-home chat only while its saved method uses agy’s Google login', async () => {
   const cerudenHome = chat({ accountHome: antigravityAgyCerudenAccountHome('/data/ceruden') })
   const method = async (savedChatAuth: unknown) =>
     antigravityChatCanSwitchAccount(cerudenHome, sources(twoAccounts, savedChatAuth).sources)

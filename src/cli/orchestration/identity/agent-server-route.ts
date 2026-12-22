@@ -105,7 +105,7 @@ export async function requirePeerMailCarrier(ctx: HandlerContext): Promise<void>
       'The Ceruden running here is too old to carry mail to another server. Update or restart Ceruden here, then send again. Nothing was sent.'
     )
   }
-  // An Ceruden without it would drop the unknown field and deliver the mail here instead.
+  // A Ceruden without it would drop the unknown field and deliver the mail here instead.
   if (
     onClient &&
     !result.capabilities?.includes(ORCHESTRATION_CLIENT_AGENT_ASKS_RUNTIME_CAPABILITY)

@@ -66,7 +66,7 @@ export function createCrewPartyRegistry({
         heads[0],
         [...component].sort().map((id) => {
           if (!isCerudenSessionId(id)) {
-            throw new Error(`Not an Ceruden session id: ${id}`)
+            throw new Error(`Not a Ceruden session id: ${id}`)
           }
           return formatCerudenSessionAddress(id)
         })

@@ -108,7 +108,7 @@ async function userFiles(agent: McpConfigAgent, context: AgentMcpConfigContext):
     case 'amp':
       return [join(xdgConfigHome(context), 'amp', 'settings.json')]
     case 'antigravity': {
-      // Only an Ceruden-owned chat home (`--gemini-dir`) relocates the file; agy ignores GEMINI_HOME.
+      // Only a Ceruden-owned chat home (`--gemini-dir`) relocates the file; agy ignores GEMINI_HOME.
       const geminiHome = context.forLaunch ? envDir(env, 'GEMINI_HOME') : undefined
       const chatHome =
         geminiHome && antigravityCerudenHomeFolder({ variable: 'GEMINI_HOME', path: geminiHome })

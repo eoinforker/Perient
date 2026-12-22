@@ -40,7 +40,7 @@ function forkNotice(outcome: 'pending' | 'working' | 'none', agent: string | nul
 export function useMobileNativeChatCerudenCommands(input: {
   structured: MobileNativeChatStructuredComposer | null
   agent: string | null
-  /** Where a picked skill's origin is recorded, so a skill named like an Ceruden command still reaches the agent. */
+  /** Where a picked skill's origin is recorded, so a skill named like a Ceruden command still reaches the agent. */
   sendSurfaceId: string
   /** A queued message's edit runs no commands. */
   editing: boolean
@@ -71,7 +71,7 @@ export function useMobileNativeChatCerudenCommands(input: {
   const isPickedSkill = (token: string): boolean =>
     readMobileNativeChatSkillOrigin(sendSurfaceId) === token
 
-  /** True when the draft was an Ceruden command; the draft clears only when it ran. */
+  /** True when the draft was a Ceruden command; the draft clears only when it ran. */
   const consume = (draft: string): boolean => {
     if (editing || !catalog) {
       return false

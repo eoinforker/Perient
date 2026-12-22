@@ -57,7 +57,7 @@ export function getCerudenManagedCodexHomePath(): string {
   return managedHomePath
 }
 
-/** Config files an Ceruden-launched local Codex reads trust from, in the hook installer's lock order. */
+/** Config files a Ceruden-launched local Codex reads trust from, in the hook installer's lock order. */
 export function getLocalCodexTrustConfigFiles(
   agentHome: string,
   launchCodexHome?: string | null

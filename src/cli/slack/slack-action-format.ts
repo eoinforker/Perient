@@ -8,7 +8,7 @@ type MessageFile = { id: string; name: string; type?: string; size?: number }
 
 export type ActionResult = {
   target?: RefView
-  // A post's: why it can't wake an Ceruden bot it mentions.
+  // A post's: why it can't wake a Ceruden bot it mentions.
   notices?: string[]
   // A post Ceruden Cloud took and sends shortly; target is then its place.
   queued?: true

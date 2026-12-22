@@ -4861,7 +4861,7 @@
       },
       "useMacTccAttributionSeveredNotice": {
         "title": "macOS izinleri Ceruden terminallerine ulaşmayabilir",
-        "description": "Çalışan Ceruden terminalleri, önceki bir Ceruden kurulumu tarafından başlatılan bir arka plan hizmeti (daemon) tarafından barındırılıyor. macOS, Ceruden'nın Erişilebilirlik, Otomasyon veya korumalı dosya izinlerini bunlara uygulamayabilir. Erişimi geri yüklemek için Oturumları Yönet'ten arka plan hizmetini yeniden başlatın. Bu, çalışan tüm Ceruden terminallerini kapatacaktır.",
+        "description": "Çalışa Ceruden terminalleri, önceki bir Ceruden kurulumu tarafından başlatılan bir arka plan hizmeti (daemon) tarafından barındırılıyor. macOS, Ceruden'nın Erişilebilirlik, Otomasyon veya korumalı dosya izinlerini bunlara uygulamayabilir. Erişimi geri yüklemek için Oturumları Yönet'ten arka plan hizmetini yeniden başlatın. Bu, çalışan tüm Ceruden terminallerini kapatacaktır.",
         "openManageSessions": "Oturumları Yönet'i Aç",
         "dismiss": "Kapat",
         "folderAccessTitle": "Terminaller {{folder}} klasörünüzü okuyamıyor",
@@ -28817,7 +28817,7 @@
       "instanceLabel": "Diğer Ceruden örneği",
       "processId": "PID {{pid}}",
       "preparingTitle": "Güncellemeniz hazırlanıyor",
-      "preparingSummary": "Yeniden başlatmadan önce çalışan Ceruden örnekleri kontrol ediliyor.",
+      "preparingSummary": "Yeniden başlatmadan önce çalışa Ceruden örnekleri kontrol ediliyor.",
       "later": "Daha sonra",
       "retainedDownload": "Ceruden açık kalır. Yeniden indirmeniz gerekmez.",
       "retryInstallation": "Kurulumu yeniden dene",

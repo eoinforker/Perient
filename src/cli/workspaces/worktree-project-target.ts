@@ -191,6 +191,6 @@ export async function getCreateRepoTarget(
   }
   throw new RuntimeClientError(
     'invalid_argument',
-    'Missing repo selector. Pass --repo or run from inside an Ceruden-managed worktree.'
+    'Missing repo selector. Pass --repo or run from inside a Ceruden-managed worktree.'
   )
 }

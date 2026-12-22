@@ -89,7 +89,7 @@ export async function sendPeerMail(args: {
     localPaneKey: caller.paneKey
   })
   const id = peerMailMessageId(args.orchestrationMutation)
-  // An Ceruden from before files keeps the words and drops the files, so they go only where they're taken.
+  // A Ceruden from before files keeps the words and drops the files, so they go only where they're taken.
   const files = server.takesFiles ? params.files : undefined
   const attachments = await uploadPeerMailFiles(runtime, server, { ...params, files })
   const warnings: SendRecipientWarning[] =

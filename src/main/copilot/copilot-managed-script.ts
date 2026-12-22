@@ -25,7 +25,7 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
       'echo {}',
       // Why: the direct registration passes the event as %1; the encoded fallback sets the env var.
       'if not "%~1"=="" set "CERUDEN_COPILOT_HOOK_EVENT=%~1"',
-      // Why: refresh endpoint coordinates for PTYs surviving an Ceruden restart.
+      // Why: refresh endpoint coordinates for PTYs surviving a Ceruden restart.
       WINDOWS_HOOK_ENDPOINT_LOAD_COMMAND,
       ...buildWindowsHookEnvironmentGuardLines(),
       buildWindowsAgentHookPostCommand('copilot', [

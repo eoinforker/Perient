@@ -110,7 +110,7 @@ export function botToolSignInMessage(code: BotToolSignInFailure): string {
   return botToolSignInFailureWords(code, hostname())
 }
 
-/** What an Ceruden from before `bots.tools.signIn.*` is told for a tool Ceruden signs in to: no CLI sign-in instead. */
+/** What a Ceruden from before `bots.tools.signIn.*` is told for a tool Ceruden signs in to: no CLI sign-in instead. */
 export const BOT_TOOL_SIGN_IN_NEEDS_UPDATE = 'Update Ceruden on this device to sign in to this app.'
 
 /**

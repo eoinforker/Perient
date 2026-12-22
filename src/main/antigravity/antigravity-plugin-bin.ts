@@ -80,7 +80,7 @@ export async function isCanonicalPluginBinAliasedInSlot(
   }
 }
 
-/** Shares canonical `plugin_bin` (or an Ceruden-owned fallback outside `agy-sessions` when canonical
+/** Shares canonical `plugin_bin` (or a Ceruden-owned fallback outside `agy-sessions` when canonical
  *  is absent) without creating a missing canonical home; swaps legacy slot copies atomically. */
 export async function linkAntigravitySlotPluginBin(input: {
   slotDir: string

@@ -143,7 +143,7 @@ it('passes back a helper under that worker whose stop C could not confirm', asyn
   })
 })
 
-// C runs an Ceruden too old to stop helpers: the worker's stop still counts, and the receipt says the
+// C runs a Ceruden too old to stop helpers: the worker's stop still counts, and the receipt says the
 // helpers stay running in its own field, never in the warning a context-only stop also uses.
 it("keeps an older C's helpers-still-running words apart from the stop's proof", async () => {
   cStops({}, [ORCHESTRATION_WORKER_STOP_VERDICT_RUNTIME_CAPABILITY])

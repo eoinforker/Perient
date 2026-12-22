@@ -1,4 +1,4 @@
-// Who an Ceruden child is: its terminal, pane, chat session, launch, hook channel, bot, agent team, host
+// Who a Ceruden child is: its terminal, pane, chat session, launch, hook channel, bot, agent team, host
 // stamp and remote target. Each child gets these from the Ceruden that starts it. A host process (the
 // desktop app, Electron serve, cerudend, the terminal daemon) is never such a child itself, so any copy it
 // inherited names a terminal or agent of whichever Ceruden launched it, and a child holding it could pass

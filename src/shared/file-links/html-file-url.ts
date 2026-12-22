@@ -6,7 +6,7 @@ export type LocalFileUrl = {
   hash?: string
 }
 
-/** File authorities name this machine, never an Ceruden SSH target. */
+/** File authorities name this machine, never a Ceruden SSH target. */
 export function parseLocalFileUrl(input: string): LocalFileUrl | null {
   if (!/^file:\/\//i.test(input) || /\p{Cc}/u.test(input)) {
     return null

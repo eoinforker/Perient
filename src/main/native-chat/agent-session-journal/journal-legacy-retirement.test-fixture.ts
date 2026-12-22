@@ -106,7 +106,7 @@ export function continueInOlderCeruden(filename: string, sessionId: string): voi
   db.close()
 }
 
-/** A profile an Ceruden at `copiedBy` copied, holding one unconverted chat with history. */
+/** A profile a Ceruden at `copiedBy` copied, holding one unconverted chat with history. */
 export async function profile(
   options: {
     copiedBy?: string

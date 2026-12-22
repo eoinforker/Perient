@@ -146,7 +146,7 @@ export async function runServerSignIn(
   return { account: publish() }
 }
 
-/** Starts an Ceruden Cloud sign-in request and waits for the person to approve it in a browser. */
+/** Starts a Ceruden Cloud sign-in request and waits for the person to approve it in a browser. */
 async function awaitApproval(
   deps: CerudenServerSignInDeps,
   config: CerudenCloudAuthConfig,

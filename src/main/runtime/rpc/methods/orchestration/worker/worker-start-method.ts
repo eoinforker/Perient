@@ -163,7 +163,7 @@ export async function prepareWorkerStart(
     )
   }
   if (params.on && params.terminal?.startsWith(CERUDEN_SESSION_ADDRESS_PREFIX)) {
-    // Refused here, before any remote call: an Ceruden session ID names a chat only on its own host.
+    // Refused here, before any remote call: a Ceruden session ID names a chat only on its own host.
     throw new OrchestrationError(
       SESSION_CODES.hostBoundary,
       `${params.terminal} names a chat by its Ceruden session ID, which identifies it only on the host that runs it. Run worker-start on that host. No effects were applied.`,

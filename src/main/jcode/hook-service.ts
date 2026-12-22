@@ -45,7 +45,7 @@ function getManagedScript(target: 'local' | 'posix' = 'local'): string {
     return [
       '@echo off',
       'setlocal DisableDelayedExpansion',
-      // Refresh endpoint credentials for PTYs surviving an Ceruden restart.
+      // Refresh endpoint credentials for PTYs surviving a Ceruden restart.
       WINDOWS_HOOK_ENDPOINT_LOAD_COMMAND,
       // Guard before reading: abandoned Windows stdin can hang forever outside Ceruden (#11549).
       ...buildWindowsHookEnvironmentGuardLines(),

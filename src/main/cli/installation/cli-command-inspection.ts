@@ -56,7 +56,7 @@ export class CliCommandInspection extends CliInstallLocation {
           supported: true,
           state: 'conflict',
           currentTarget: null,
-          detail: `${commandPath} exists but is not an Ceruden symlink.`
+          detail: `${commandPath} exists but is not a Ceruden symlink.`
         })
       }
 
@@ -205,7 +205,7 @@ export class CliCommandInspection extends CliInstallLocation {
           supported: true,
           state: 'conflict',
           currentTarget: null,
-          detail: `${commandPath} exists but is not an Ceruden launcher script.`
+          detail: `${commandPath} exists but is not a Ceruden launcher script.`
         })
       }
 

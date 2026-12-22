@@ -60,9 +60,9 @@ export function getManagedScript(
       ...(skipExternal ? buildWindowsClaudeVSCodeHookGuardLines() : []),
       // CLAUDE_CODE_SUBPROCESS_ENV_SCRUB drops CERUDEN_PANE_KEY; restore it before any guard reads it.
       ...buildWindowsScrubSafeEnvRestoreLines(),
-      // Refresh endpoint coordinates for PTYs surviving an Ceruden restart.
+      // Refresh endpoint coordinates for PTYs surviving a Ceruden restart.
       WINDOWS_HOOK_ENDPOINT_LOAD_COMMAND,
-      // Outside an Ceruden pane the caller may abandon stdin; exit before owning it (#11549).
+      // Outside a Ceruden pane the caller may abandon stdin; exit before owning it (#11549).
       ...buildWindowsHookEnvironmentGuardLines(),
       WINDOWS_CLAUDE_BACKGROUND_JOB_GUARD,
       ...(skipExternal

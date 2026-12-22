@@ -62,7 +62,7 @@ function replyCaller(): ReplyCaller {
   }
   throw new RuntimeClientError(
     'invalid_argument',
-    'Run this from an agent a Slack, GitHub or Linear message woke; this is not an Ceruden agent pane or chat.'
+    'Run this from an agent a Slack, GitHub or Linear message woke; this is not a Ceruden agent pane or chat.'
   )
 }
 

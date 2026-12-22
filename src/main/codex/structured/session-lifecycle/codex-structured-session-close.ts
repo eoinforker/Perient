@@ -23,7 +23,7 @@ export function handleCodexSessionExit(input: {
   sessionId: string
   connection: CodexAppServerConnection | null
   error: Error
-  /** Includes root exits reported during or after an Ceruden close attempt. */
+  /** Includes root exits reported during or after a Ceruden close attempt. */
   closedByCeruden?: true
   prompts?: CodexSession['prompts']
   onEvent?: (event: CodexStructuredSessionEvent) => void

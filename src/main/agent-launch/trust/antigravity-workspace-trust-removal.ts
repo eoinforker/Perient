@@ -27,7 +27,7 @@ export function removeCerudenCreatedAntigravityTrust(
       ownership.forget(settingsPath, workspacePath)
     } catch (error) {
       // Why: keep the record so a later removal can retry an unreadable settings file.
-      console.warn('[antigravity-trust] Failed to remove an Ceruden-created trust entry:', error)
+      console.warn('[antigravity-trust] Failed to remove a Ceruden-created trust entry:', error)
     }
   }
 }

@@ -84,7 +84,7 @@ async function findPastSession(
 /**
  * A session no pane runs, readied as Ceruden's own terminal Resume from Agent Session History
  * readies it (the same request and answer handling): an older Codex home's transcript moved
- * where `codex resume` finds it, a session repinned to the selected account, a session an Ceruden
+ * where `codex resume` finds it, a session repinned to the selected account, a session a Ceruden
  * chat owns refused. Answers the transcript to resume from, or undefined when this computer's
  * history does not list the session: the agent then resumes it by id.
  */

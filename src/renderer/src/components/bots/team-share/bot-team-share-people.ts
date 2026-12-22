@@ -7,7 +7,7 @@ import {
   type BotShare
 } from '../../../../../shared/bots/bot-team-shares'
 
-/** An Ceruden account's answer to the share: not yet, Accept, or Decline. */
+/** A Ceruden account's answer to the share: not yet, Accept, or Decline. */
 export type TeamShareAnswer = 'pending' | 'accepted' | 'declined'
 
 export type TeamSharePerson =

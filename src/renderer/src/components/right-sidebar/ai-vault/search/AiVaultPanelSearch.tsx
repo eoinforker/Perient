@@ -125,7 +125,7 @@ export function AiVaultPanelSearch({
   } else if (unavailable === 'no-service') {
     message = t(
       'sessionSearch.panel.noService',
-      'Search is unavailable on this computer. It may need an Ceruden update or a runtime with search support.'
+      'Search is unavailable on this computer. It may need a Ceruden update or a runtime with search support.'
     )
   } else if (unavailable === 'unsupported-agent') {
     message = t(

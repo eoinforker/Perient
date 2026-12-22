@@ -30,7 +30,7 @@ function paneStatusMemory(ctx) {
 
 async function setupOpenCode2Tui(ctx) {
   const noop = async () => {};
-  // Outside an Ceruden pane, post has no pane identity to report.
+  // Outside a Ceruden pane, post has no pane identity to report.
   if (!process.env.CERUDEN_PANE_KEY) return noop;
   if (process.env.CERUDEN_OPENCODE_AGENT && process.env.CERUDEN_OPENCODE_AGENT !== CERUDEN_STATUS_AGENT) return noop;
   if (/^1\./.test(String(ctx.app?.version || "")) && !ctx.legacyOpenCodeTui) return noop;

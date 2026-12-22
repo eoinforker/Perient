@@ -32,7 +32,7 @@ async function copyCerudenId(
   }
 }
 
-/** Copies an Ceruden id the host resolves at click, `ceruden_session_id:<id>`; null resolves as a failure. */
+/** Copies a Ceruden id the host resolves at click, `ceruden_session_id:<id>`; null resolves as a failure. */
 export function CopyCerudenIdMenuItem({
   resolveCerudenSessionId,
   copy,

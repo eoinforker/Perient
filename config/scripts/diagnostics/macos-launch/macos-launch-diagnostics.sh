@@ -134,7 +134,7 @@ ensure_no_existing_ceruden() {
   fi
 
   {
-    echo "An Ceruden process is already running. Close Ceruden and run this script again."
+    echo "A Ceruden process is already running. Close Ceruden and run this script again."
     echo
     ps -p "$(printf '%s' "$existing" | paste -sd, -)" -o pid=,ppid=,command= || true
   } | tee "$OUT_DIR/existing-ceruden-process.txt" >&2

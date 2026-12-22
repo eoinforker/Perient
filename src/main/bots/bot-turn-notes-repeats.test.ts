@@ -345,7 +345,7 @@ it('persists the idle-item note across a simulated Ceruden restart without repea
   ).not.toContain('Item 1 is In progress')
 })
 
-it('preserves the unanswered-question person-turn count across an Ceruden restart and fires on the 5th person turn', async () => {
+it('preserves the unanswered-question person-turn count across a Ceruden restart and fires on the 5th person turn', async () => {
   const chat = await setupWiredChat()
   for (let i = 1; i <= 4; i += 1) {
     expect(await chat.sendAndComplete(personMsg(`Person ${i}`))).not.toContain(

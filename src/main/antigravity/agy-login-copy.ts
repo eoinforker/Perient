@@ -1,6 +1,6 @@
 // Where agy keeps its login in a file (SSH, WSL, containers, Linux without a session bus), it reads
 // it from the app data folder it runs with: `<home>/antigravity-acp/antigravity-oauth-token[-unified]`
-// on an Ceruden home, never agy's own `~/.gemini/antigravity-cli/…`. A copy of the slot agy reads, with
+// on a Ceruden home, never agy's own `~/.gemini/antigravity-cli/…`. A copy of the slot agy reads, with
 // its unified session flag, refreshed at each chat start, lets the login agy signs in with serve
 // Ceruden's homes too. Not a link: agy rewrites the file in place on refresh, and through a link a
 // running chat would write its login back into `~/.gemini`, undoing a logout or an account switch.
@@ -104,7 +104,7 @@ async function settleCopiedSlot(
   )
 }
 
-/** Keeps an Ceruden home holding a private copy of agy's own login files for a Google method, and none
+/** Keeps a Ceruden home holding a private copy of agy's own login files for a Google method, and none
  *  for a key or gcloud, which mustn't find one, nor once agy has no login (signed out). Ceruden's
  *  server never wrote these files, so whatever is there is Ceruden's copy. False when the home may not
  *  hold agy's current login; 'pending' when a switch or a stale copy must block the launch. */

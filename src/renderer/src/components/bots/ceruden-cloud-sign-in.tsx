@@ -1,4 +1,4 @@
-// The one way a bot surface asks for Ceruden sign-in before an Ceruden Cloud feature: a reason, Sign in that
+// The one way a bot surface asks for Ceruden sign-in before a Ceruden Cloud feature: a reason, Sign in that
 // opens the browser right away, then the action the owner started carries on in the same place.
 import React, { useState } from 'react'
 import { Loader2 } from 'lucide-react'

@@ -13,7 +13,7 @@ export function normalizePrivilegedExternalUrl(rawUrl: string): string | null {
   return normalizeExternalBrowserUrl(rawUrl)
 }
 
-/** Keep remote documents from inheriting an Ceruden window's privileged preload. */
+/** Keep remote documents from inheriting a Ceruden window's privileged preload. */
 export function installPrivilegedWindowNavigationPolicy(contents: WebContents): void {
   contents.setWindowOpenHandler(({ url }) => {
     const externalUrl = normalizePrivilegedExternalUrl(url)

@@ -90,7 +90,7 @@ export function resolveHostPluginPath(ctx: HandlerContext, value: string): strin
   if (process.env.CERUDEN_CLI_CWD) {
     throw new RuntimeClientError(
       'invalid_environment',
-      'This shell forwards ceruden to an Ceruden host on another machine, which cannot read this folder. Run the command on the machine that runs Ceruden, or pass --environment for an Ceruden server that has the folder.'
+      'This shell forwards ceruden to a Ceruden host on another machine, which cannot read this folder. Run the command on the machine that runs Ceruden, or pass --environment for a Ceruden server that has the folder.'
     )
   }
   if (isAbsolute(value)) {

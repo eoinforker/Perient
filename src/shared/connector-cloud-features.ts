@@ -1,4 +1,4 @@
-// What an Ceruden Cloud takes beyond the contract version, from its hello answer; this Ceruden sends those
+// What a Ceruden Cloud takes beyond the contract version, from its hello answer; this Ceruden sends those
 // only to a cloud that lists them.
 export const CONNECTOR_CLOUD_FEATURES = [
   'review',

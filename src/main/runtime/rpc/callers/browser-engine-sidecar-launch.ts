@@ -1,4 +1,4 @@
-// An cerudend's browser engine is an Ceruden app it starts without pairing; cerudend is the caller on its socket.
+// An cerudend's browser engine is a Ceruden app it starts without pairing; cerudend is the caller on its socket.
 let launchedAsBrowserEngineSidecar = false
 
 export function markBrowserEngineSidecarLaunch(): void {

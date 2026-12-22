@@ -100,7 +100,7 @@ describe('server sign-in requests', () => {
     })
   })
 
-  it('reads a missing endpoint as an Ceruden Cloud without server sign-in', async () => {
+  it('reads a missing endpoint as a Ceruden Cloud without server sign-in', async () => {
     vi.stubGlobal('fetch', answer(404, {}))
 
     await expect(startServerSignInRequest(CONFIG, BODY, signal())).rejects.toBeInstanceOf(

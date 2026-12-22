@@ -89,7 +89,7 @@ export async function postTelegramPrompt(
   }
   const token = randomBytes(4).toString('hex')
   const isApproval = prompt.kind === 'approval'
-  // Outside a private chat an Ceruden-raised prompt shows neither its text nor its option labels.
+  // Outside a private chat a Ceruden-raised prompt shows neither its text nor its option labels.
   const masked = prompt.raisedBy === 'ceruden' && !isPrivateTelegramChatId(target.chatId)
   const text = masked
     ? 'Needs attention in Ceruden.'

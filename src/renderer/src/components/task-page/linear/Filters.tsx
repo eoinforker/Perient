@@ -82,7 +82,7 @@ export function TaskPageLinearFilters({
           mode.id === 'in-ceruden'
             ? t(
                 'auto.components.TaskPage.linearModeHasWorktreeTooltip',
-                'Linear tickets linked to an Ceruden workspace'
+                'Linear tickets linked to a Ceruden workspace'
               )
             : undefined
       }))}
@@ -174,7 +174,7 @@ export function TaskPageLinearFilters({
             linearMode === 'in-ceruden'
               ? t(
                   'auto.components.TaskPage.linearHasWorktreeSearchPlaceholder',
-                  'Filter issues linked to an Ceruden workspace...'
+                  'Filter issues linked to a Ceruden workspace...'
                 )
               : t('auto.components.TaskPage.eec0c5c079', 'Search...')
           }

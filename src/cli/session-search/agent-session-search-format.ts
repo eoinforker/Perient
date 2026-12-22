@@ -88,7 +88,7 @@ function formatUnavailable(
   }
   return [
     'This host runs no session search service.',
-    'An Ceruden host older than session search answers the same way; update it and try again.'
+    'A Ceruden host older than session search answers the same way; update it and try again.'
   ].join('\n')
 }
 

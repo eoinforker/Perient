@@ -94,7 +94,7 @@ export type StructuredMailReportItem = (
   message: MessageRow
 ) => Promise<BotItemReportFact | null>
 
-/** The owning bot of an Ceruden-authored item-mail message, read synchronously from persisted payload metadata; null when absent. */
+/** The owning bot of a Ceruden-authored item-mail message, read synchronously from persisted payload metadata; null when absent. */
 export type StructuredMailItemOwner = (message: MessageRow) => BotItemOwner | null
 
 export type StructuredPointerDeliveryDependencies<TWaiter extends OrchestrationMessageWaiter> = {

@@ -4,7 +4,7 @@ import { sameAgentIdentity } from '../../../../shared/agent-status/title/agent-t
 import type { PtyIncarnationId } from '../../../../shared/terminal/pty/lifecycle/pty-incarnation'
 import type { DaemonLaunchNote } from '../../../daemon/protocol/daemon-launch-note-protocol'
 
-/** Main's word on whether a PTY's process still runs an Ceruden launch. Always replaced whole, so its
+/** Main's word on whether a PTY's process still runs a Ceruden launch. Always replaced whole, so its
  *  identity fences an async check; never persisted, so a main restart starts unknown. */
 export type LaunchEvidence =
   | { readonly kind: 'unknown' }

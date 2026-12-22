@@ -25,7 +25,7 @@ export type ComposioSetupChat = {
   tellBot: (botId: string, line: string) => Promise<{ sessionId: string }>
   /** The bot's chat, if it has one. */
   chatOf: (botId: string) => string | undefined
-  /** An Ceruden status line, or a setup card, in a chat. */
+  /** A Ceruden status line, or a setup card, in a chat. */
   write: (sessionId: string | undefined, item: ComposioSetupCardRef | string) => void
 }
 

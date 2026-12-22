@@ -6,7 +6,7 @@ import { BOT_TOOL_LOST_LOGIN } from '../tool-oauth/bot-tool-lost-login'
 
 /** The JSON-RPC error code MCP clients read as "this server needs authorization". */
 const SIGN_IN_NEEDED_CODE = -32001
-/** Also how the tray knows an Ceruden server failed only for want of Ceruden's sign-in. */
+/** Also how the tray knows a Ceruden server failed only for want of Ceruden's sign-in. */
 export const SIGN_IN_NEEDED = 'Sign in to this app in Ceruden to use it.'
 /** A JSON-RPC server error: the call didn't reach the tool, and may work if tried again. */
 const UNAVAILABLE_CODE = -32000

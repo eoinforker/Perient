@@ -2544,7 +2544,7 @@
         "reconnecting": "Wird erneut verbunden",
         "authFailed": "Erneute Kopplung erforderlich"
       },
-      "sendReport": "Bericht an Ceruden senden",
+      "sendReport": "Bericht a Ceruden senden",
       "sendHint": "Bereinigt: niemals Terminalinhalte oder Zugangsdaten.",
       "connectionLog": "Verbindungsprotokoll",
       "pickComputer": "Verbindungsprotokoll für {{name}}, Computer auswählen",

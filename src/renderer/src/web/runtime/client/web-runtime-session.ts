@@ -199,7 +199,7 @@ export function requireActiveEnvironment(): StoredWebRuntimeEnvironment {
     webRuntimeState.activeEnvironment ?? readStoredWebRuntimeEnvironment()
   if (!webRuntimeState.activeEnvironment) {
     throw new Error(
-      translate('web.runtime.pairServerFirst', 'Pair this web client with an Ceruden server first.')
+      translate('web.runtime.pairServerFirst', 'Pair this web client with a Ceruden server first.')
     )
   }
   return webRuntimeState.activeEnvironment

@@ -165,7 +165,7 @@ export function withBotSharesEmailed(
 }
 
 /**
- * An invite signed in as an Ceruden account, applied to the list as the host has it now: null when
+ * An invite signed in as a Ceruden account, applied to the list as the host has it now: null when
  * the share is gone or no longer that email's (removed while the cloud resolved it). An account
  * already on the list keeps its own share, and the invite goes. A repeat for the account share, by
  * its account, gives it the name it carries. The same list back: nothing to write.

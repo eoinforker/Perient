@@ -37,7 +37,7 @@ function setupFakeCheckout(dir, checkoutLabel) {
   return path.join(dir, launcherFile)
 }
 
-// Inside an Ceruden session CERUDEN_CLI_COMMAND names the session's own (possibly real) app; ceruden-dev must never run it.
+// Inside a Ceruden session CERUDEN_CLI_COMMAND names the session's own (possibly real) app; ceruden-dev must never run it.
 describe.skipIf(process.platform === 'win32')(
   'ceruden-dev inside a session',
   { timeout: 60_000 },

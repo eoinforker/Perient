@@ -100,7 +100,7 @@ describe('a call under a relayed WSL host selector', () => {
     for (const method of ['status.get', 'repo.list']) {
       await expect(runtime.call(method)).rejects.toMatchObject({
         code: 'remote_runtime_unavailable',
-        message: expect.stringMatching(/Windows needs an Ceruden update/)
+        message: expect.stringMatching(/Windows needs a Ceruden update/)
       })
     }
     expect(sent).toEqual([])

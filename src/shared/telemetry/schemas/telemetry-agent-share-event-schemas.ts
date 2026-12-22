@@ -4,7 +4,7 @@ import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 // Where sharing an agent failed, in closed enums only: no share, account or device ids, no names,
 // emails, URLs, error text or message content.
 
-/** An Ceruden Cloud answer that wasn't the one asked for. */
+/** A Ceruden Cloud answer that wasn't the one asked for. */
 export const AGENT_SHARE_CLOUD_REASONS = [
   'unknown_share',
   'host_not_sharing',

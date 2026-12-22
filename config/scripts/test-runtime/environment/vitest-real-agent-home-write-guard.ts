@@ -27,7 +27,7 @@ const INHERITED_STATE_ENV = [
   'CERUDEN_CODEX_HOME',
   'CLAUDE_CONFIG_DIR'
 ]
-// Why: an Ceruden terminal points this at the live app's CLI, which a test's child shell would run.
+// Why: a Ceruden terminal points this at the live app's CLI, which a test's child shell would run.
 const INHERITED_LIVE_CLI_ENV = ['CERUDEN_CODEX_LAUNCH_PREFLIGHT']
 // Real-agent opt-in suites intentionally use their own home and explicit switch.
 const REAL_AGENT_SUITE_SWITCHES = [

@@ -8,7 +8,7 @@
 
 ### Prerequisites
 
-- An Ceruden desktop or paired server build with local Feishu / Lark support (on by default; no Ceruden Cloud sign-in required).
+- A Ceruden desktop or paired server build with local Feishu / Lark support (on by default; no Ceruden Cloud sign-in required).
 - A **Feishu (中国大陆)** account with the mobile app installed for QR scanning, or a **Lark (International)** account that can create a Custom App in the Lark Developer Console.
 - At least one group chat (for `@mention` and thread tests) and optionally a teammate to verify `Who can ask`.
 

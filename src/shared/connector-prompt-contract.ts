@@ -4,7 +4,7 @@ import type { PendingPrompt } from './agent-status/contracts/agent-pending-promp
 
 /** Who raised a bot link's prompt, sent only to a cloud that lists prompts.audience. 'conversation':
  *  the turn its conversation asked for; 'ceruden': anything else, which that cloud masks in a shared
- *  place. wokenBy: with 'ceruden', who woke the turn. open: the chat, and its item, an Ceruden link opens. */
+ *  place. wokenBy: with 'ceruden', who woke the turn. open: the chat, and its item, a Ceruden link opens. */
 export type ConnectorPromptAudience = {
   raisedBy?: 'conversation' | 'ceruden'
   wokenBy?: string

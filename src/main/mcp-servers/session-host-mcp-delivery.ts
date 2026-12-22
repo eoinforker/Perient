@@ -136,7 +136,7 @@ export function withCerudenMcpChanges(
   }
 }
 
-/** A reconnect to an Ceruden server the list no longer has would only fail again: say why instead. */
+/** A reconnect to a Ceruden server the list no longer has would only fail again: say why instead. */
 export function refuseRemovedCerudenReconnect(
   sessionId: string,
   server: string,

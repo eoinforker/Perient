@@ -11,7 +11,7 @@ export function MobileLinkActionSheet(props: {
   url: string
   // Called once the sheet has slid away; the URL stays on screen until then.
   onClose: () => void
-  // Absent where an Ceruden browser tab cannot open (a host without streaming, or an older one in the Floating Workspace).
+  // Absent where a Ceruden browser tab cannot open (a host without streaming, or an older one in the Floating Workspace).
   openInCeruden?: (url: string) => void
 }): React.JSX.Element {
   const { url, onClose, openInCeruden } = props

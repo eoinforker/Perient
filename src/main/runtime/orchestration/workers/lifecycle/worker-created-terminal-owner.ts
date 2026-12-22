@@ -38,7 +38,7 @@ export function bindTerminalToCallingWorker(
   const workerHandle = evidence.agentSessionId
     ? resolveStructuredWorkerIdentityForSession(evidence.agentSessionId, db)?.handle
     : evidence.terminalHandle
-  // A shell that outlived an Ceruden restart keeps its old handle; its pane still names the worker.
+  // A shell that outlived a Ceruden restart keeps its old handle; its pane still names the worker.
   const resource =
     (workerHandle ? db.getWorkerTerminalResourceByHandle(workerHandle) : undefined) ??
     (evidence.agentSessionId || !evidence.paneKey

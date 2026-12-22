@@ -121,7 +121,7 @@ export function preflight({ baselinePath, allowExistingInstall = false, installD
         ? `Refusing to run: an install already exists in the isolated target dir ` +
             `${existingInstall}. Pass --allow-existing-install to overwrite it, or point ` +
             `--install-dir at an empty dir.`
-        : `Refusing to run: an Ceruden install already exists at ${existingInstall}. ` +
+        : `Refusing to run: a Ceruden install already exists at ${existingInstall}. ` +
             `This run would silently OVERWRITE it with the --from/--to versions and ` +
             `leave the --to version installed — destroying a real Ceruden install on a ` +
             `developer machine. Pass --allow-existing-install to proceed anyway ` +

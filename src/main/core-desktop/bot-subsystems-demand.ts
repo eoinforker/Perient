@@ -107,7 +107,7 @@ function demandBotSubsystems(): void {
   })
 }
 
-/** An Ceruden sign-in brings the connector its conversations. */
+/** A Ceruden sign-in brings the connector its conversations. */
 export function demandBotSubsystemsIfSignedIn(): void {
   if (!loadedBotSubsystems() && signedInToCerudenCloud()) {
     demandBotSubsystems()

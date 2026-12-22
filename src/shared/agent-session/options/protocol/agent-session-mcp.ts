@@ -26,7 +26,7 @@ export type AgentSessionMcpServer = {
   /** A server from the host's own list while its chat is at rest, which Ceruden checks and (when
    *  `signsIn`) signs in to itself; `url` is null for a command. Older hosts send none. */
   ceruden?: AgentSessionMcpCerudenServer
-  /** An Ceruden server this running chat got that Ceruden has since removed or changed: the chat keeps
+  /** A Ceruden server this running chat got that Ceruden has since removed or changed: the chat keeps
    *  its launch copy until the next message restarts it. Absent from older hosts. */
   cerudenChange?: 'removed' | 'changed'
 }

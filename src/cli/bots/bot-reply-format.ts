@@ -12,7 +12,7 @@ export const REPLY_REFUSALS: Readonly<Record<string, string>> = {
   reply_not_saved: 'Nothing was posted: the reply could not be saved.'
 }
 
-// notices: why the reply can't wake an Ceruden bot it mentions.
+// notices: why the reply can't wake a Ceruden bot it mentions.
 // local: queued on this host for a Telegram, Feishu / Lark or iMessage chat.
 export type ConnectorReply = {
   status: 'posted' | 'queued'

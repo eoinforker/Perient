@@ -1,4 +1,4 @@
-# Snapshot of an Ceruden install folder for the update scenarios. Prints one JSON object.
+# Snapshot of a Ceruden install folder for the update scenarios. Prints one JSON object.
 param([Parameter(Mandatory = $true)][string]$InstallDir)
 
 $exe = Join-Path $InstallDir 'Ceruden.exe'

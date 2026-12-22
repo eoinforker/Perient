@@ -71,7 +71,7 @@ export async function setProjectHidden(
       hidden
         ? translate(
             'sidebar.hiddenProjects.hideFailed',
-            "Couldn't hide {{name}}. Its host may need an Ceruden update.",
+            "Couldn't hide {{name}}. Its host may need a Ceruden update.",
             { name }
           )
         : translate('sidebar.hiddenProjects.showFailed', "Couldn't show {{name}} again.", { name })

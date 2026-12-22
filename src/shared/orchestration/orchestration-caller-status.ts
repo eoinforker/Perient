@@ -14,7 +14,7 @@ export type OrchestrationCallerRefusal = {
 /** Absent for non-session callers, unreachable runtimes or hosts predating orchestration.callerShow. */
 export type CliStatusCaller = OrchestrationCallerSession | OrchestrationCallerRefusal
 
-/** `null`: the caller is not an Ceruden session. */
+/** `null`: the caller is not a Ceruden session. */
 export type OrchestrationCallerShowResult = {
   caller: OrchestrationCallerSession | null
   /** True when this Ceruden verified the calling terminal agent's launch. Absent from older Cerudens. */

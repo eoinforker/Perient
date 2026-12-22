@@ -103,7 +103,7 @@ export type StubOptions = {
   /** The tool the host answers an add with; Vercel, signed out, by default. */
   added?: BotOwnTool
   /** A web or phone window, whose bots run on its paired server: `paste` signs in there by paste;
-   *  `finishing` has the pasted address being exchanged; `old-host` runs an Ceruden that can't. */
+   *  `finishing` has the pasted address being exchanged; `old-host` runs a Ceruden that can't. */
   host?: 'paste' | 'finishing' | 'old-host'
   /** A Google setup run the host still has open for every bot. */
   googleSetupRunning?: boolean

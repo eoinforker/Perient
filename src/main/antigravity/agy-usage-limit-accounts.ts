@@ -168,7 +168,7 @@ export function agyUsageLimitAccounts(
   }
   const syncLoginWatch = (): void => {
     // Only watch agy's login stores while a host Antigravity chat is actively blocked on agy's
-    // own Google login (not API key / Agent Platform and not an Ceruden-selected saved account).
+    // own Google login (not API key / Agent Platform and not a Ceruden-selected saved account).
     const shouldWatch =
       hasLimitedAntigravity &&
       !savedChatAuthOverridesAgyHost(readChatAuth()) &&

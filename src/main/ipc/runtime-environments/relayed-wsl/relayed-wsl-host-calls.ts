@@ -74,7 +74,7 @@ export function relayedWslHostRefusal(
     message: verified
       ? translate(
           'relayedWsl.errors.computerNeedsUpdate',
-          'The computer this WSL host runs on needs an Ceruden update to open it from here.'
+          'The computer this WSL host runs on needs a Ceruden update to open it from here.'
         )
       : translate(
           'relayedWsl.errors.computerNotConnected',

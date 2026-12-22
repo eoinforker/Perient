@@ -83,7 +83,7 @@ describe('bot share list', () => {
   })
 })
 
-// An agent's file as an Ceruden before per-person Homes wrote it: no Home pointer on any share.
+// An agent's file as a Ceruden before per-person Homes wrote it: no Home pointer on any share.
 const OLD_BOT_FILE = {
   id: 'bot-1',
   name: 'Reviewer',

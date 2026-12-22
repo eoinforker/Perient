@@ -23,7 +23,7 @@ export const ConnectorHelloResponse = lazyZodSchema(() =>
   })
 )
 
-/** Where an Ceruden Cloud conversation comes from. */
+/** Where a Ceruden Cloud conversation comes from. */
 export const CONNECTOR_CLOUD_SOURCES = ['slack', 'discord', 'linear', 'github', 'webhook'] as const
 
 /** A thread; a webhook has none, only its calls' trigger deliveries. */
@@ -188,7 +188,7 @@ export const ConnectorPollResponse = lazyZodSchema(() =>
   })
 )
 
-// notices: why the reply can't wake an Ceruden bot it mentions.
+// notices: why the reply can't wake a Ceruden bot it mentions.
 const PostNotices = lazyZodSchema(() => z.array(z.string()).optional().catch(undefined))
 export const ConnectorReplyResponse = lazyZodSchema(() =>
   z.discriminatedUnion('status', [

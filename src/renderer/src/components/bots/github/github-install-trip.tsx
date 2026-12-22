@@ -91,7 +91,7 @@ export function useGitHubInstallDismiss(record: GitHubInstallRecord): {
     void attempt.then(clear, clear)
   }
   const dismiss = (): void => {
-    // An Ceruden sign-in started by this setup still needs its continuation in the pill.
+    // A Ceruden sign-in started by this setup still needs its continuation in the pill.
     if (waiting || connecting || signInOwner.current?.bot === bot) {
       minimizeGitHubInstall()
     } else {

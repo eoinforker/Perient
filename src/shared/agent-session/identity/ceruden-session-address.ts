@@ -23,7 +23,7 @@ export function createCerudenSessionId(randomUuid: () => string): CerudenSession
   const id = randomUuid()
   // Always true for a UUID; the check brands the id without a type assertion.
   if (!isCerudenSessionId(id)) {
-    throw new Error(`Not an Ceruden session id: ${id}`)
+    throw new Error(`Not a Ceruden session id: ${id}`)
   }
   return id
 }
@@ -34,7 +34,7 @@ export function formatCerudenSessionAddress(
   const address = `${CERUDEN_SESSION_ADDRESS_PREFIX}${cerudenSessionId}`
   // Always true for a checked id; the check brands the address without a type assertion.
   if (!isCerudenSessionAddress(address)) {
-    throw new Error(`Not an Ceruden session id: ${cerudenSessionId}`)
+    throw new Error(`Not a Ceruden session id: ${cerudenSessionId}`)
   }
   return address
 }

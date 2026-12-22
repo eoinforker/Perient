@@ -26,7 +26,7 @@ const longProposal: BotProposal = {
   purpose:
     'I build Ceruden bots for Carol, and every bot I recruit follows ~/.ceruden/bots/company_guide.md.',
   watches:
-    'Requests to create, revise, or retire an Ceruden bot, plus the roster in ~/.ceruden/bots so a new bot never duplicates one that already exists, and any change to ~/.ceruden/bots/company_guide.md.',
+    'Requests to create, revise, or retire a Ceruden bot, plus the roster in ~/.ceruden/bots so a new bot never duplicates one that already exists, and any change to ~/.ceruden/bots/company_guide.md.',
   does: "Checks the roster so it does not duplicate a bot, drafts the new bot's purpose and SOUL.md, and proposes it as a card. Every bot it recruits has to follow ~/.ceruden/bots/company_guide.md: GitHub comments and pull requests only as carol-gh, and community pull requests get credit to their original author in the description.",
   reports:
     'A Create-bot card for Carol to accept, then which bot was made, what it watches, and anything in the company guide it could not follow.'

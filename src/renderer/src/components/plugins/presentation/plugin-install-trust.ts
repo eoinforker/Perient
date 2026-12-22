@@ -27,7 +27,7 @@ export type PluginInstallTrustKind =
 export type PluginInstallTrustPrompt = {
   kind: PluginInstallTrustKind
   /** Who the reader must trust: the repository owner Ceruden parsed, else the derived publisher;
-   *  the publisher for an Ceruden-hosted mirror in Ceruden's community catalog. */
+   *  the publisher for a Ceruden-hosted mirror in Ceruden's community catalog. */
   trustee: string
   /** The publisher Ceruden derives from where it installs from, never the manifest's claim. */
   publisher: string | null

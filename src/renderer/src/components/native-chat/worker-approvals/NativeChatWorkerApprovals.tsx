@@ -358,7 +358,7 @@ function useSecondClock(active: boolean): number {
   return now
 }
 
-/** The chat's address its workers report to, when it can coordinate: an Ceruden session on its host. */
+/** The chat's address its workers report to, when it can coordinate: a Ceruden session on its host. */
 export function nativeChatWorkerApprovalParty(pane: { sessionId: string }): string | null {
   return isCerudenSessionId(pane.sessionId) ? formatCerudenSessionAddress(pane.sessionId) : null
 }

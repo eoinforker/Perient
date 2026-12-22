@@ -37,7 +37,7 @@ export function pairedSenderName(sender: PairedSender, from: string): string {
 }
 
 /** The computer a paired Ceruden's mail label names. Every Ceruden labels its mail `<address> on <computer>`,
- *  and an address has no spaces, so an Ceruden from before it sent a sender still says where it is from. */
+ *  and an address has no spaces, so a Ceruden from before it sent a sender still says where it is from. */
 export function pairedLabelComputer(label: string): string | null {
   const at = label.indexOf(' on ')
   if (at <= 0 || label.slice(0, at).includes(' ')) {

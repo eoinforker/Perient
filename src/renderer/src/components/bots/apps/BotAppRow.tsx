@@ -75,7 +75,7 @@ export function BotAppLogo({
   /** A Composio app's logo, by its slug or Composio's own URL. */
   slug?: string
   logo?: string | null
-  /** An Ceruden connector's own icon. */
+  /** A Ceruden connector's own icon. */
   icon?: React.ReactNode
   /** A muted tile for a generic icon (Add by URL). */
   plain?: boolean

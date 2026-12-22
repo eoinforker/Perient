@@ -85,7 +85,7 @@ async function fetchRegistryPin(
   const minimum = agentCliMinimumVersion(version, managed.minimumVersions)
   const member = releaseMember(target.cmd)
   const format = archiveFormat(target.archive)
-  // Launches find Ceruden's copy at a fixed path, so a moved command waits for an Ceruden update.
+  // Launches find Ceruden's copy at a fixed path, so a moved command waits for a Ceruden update.
   if (
     (minimum !== null && compareAppVersions(version, minimum) < 0) ||
     !member ||

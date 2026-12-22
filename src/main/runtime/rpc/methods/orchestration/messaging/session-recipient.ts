@@ -100,7 +100,7 @@ export function readSessionRecipient(
       ? { sessionId, address: formatCerudenSessionAddress(sessionId) }
       : {
           code: CODES.unknown,
-          message: `${recipient} does not name an Ceruden session ID. No message was sent.`
+          message: `${recipient} does not name a Ceruden session ID. No message was sent.`
         }
   }
   const sessionId = isCerudenSessionId(recipient) ? recipient : null

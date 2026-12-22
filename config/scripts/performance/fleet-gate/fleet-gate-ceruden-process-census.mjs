@@ -178,7 +178,7 @@ export class LinuxCerudenCensus {
 
 /**
  * One sample: listed processes plus the census, each read for memory and then checked to be the same process
- * (start time) as when it was found, so a pid freed and reused mid-sample can't stand in for an Ceruden process.
+ * (start time) as when it was found, so a pid freed and reused mid-sample can't stand in for a Ceruden process.
  * Null with a reason when the sample can't be trusted.
  */
 export function measureSample({ proc = linuxProc, census, mainPid, providerExe, home, metrics }) {

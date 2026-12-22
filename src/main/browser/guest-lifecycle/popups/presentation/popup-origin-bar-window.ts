@@ -106,7 +106,7 @@ export function discardPopupChildWindow(
   return openPopupWithOriginBar(options, url, () => false).contentWebContents
 }
 
-// Native child windows lack an address bar; untrusted popups need an Ceruden-controlled origin display.
+// Native child windows lack an address bar; untrusted popups need a Ceruden-controlled origin display.
 export function openPopupWithOriginBar(
   options: PopupChildWindowOptions,
   initialUrl: string,

@@ -69,7 +69,7 @@ export function MobileRelayMintFailureNotice({
         : signInPrompt === 'sign-in'
           ? t(
               'auto.components.mobile.MobileRelayMintFailureNotice.signInTitle',
-              'Ceruden Relay needs an Ceruden account.'
+              'Ceruden Relay needs a Ceruden account.'
             )
           : notEntitled
             ? t(

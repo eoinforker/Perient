@@ -105,5 +105,5 @@ export async function withWorktreeSelectorRecovery<T>(
 }
 
 export const parentCwdNextSteps = (selector?: string): string[] => [
-  `The parent selector "${selector}" could not be resolved. Run from an Ceruden-managed worktree or pass an explicit parent selector.`
+  `The parent selector "${selector}" could not be resolved. Run from a Ceruden-managed worktree or pass an explicit parent selector.`
 ]

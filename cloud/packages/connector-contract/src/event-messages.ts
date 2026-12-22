@@ -23,7 +23,7 @@ const utf8Bytes = (text: string) => textEncoder.encode(text).byteLength
 // 'conversation': the turn its conversation asked for; 'ceruden': anything else (mail from another bot,
 // a turn typed in Ceruden, a conversation the chat no longer answers). Absent (an older machine) reads
 // 'conversation', as before; a value this cloud can't read reads 'ceruden', the most restrictive.
-// wokenBy: with 'ceruden', who woke the turn. open: the chat (and its item) an Ceruden link opens.
+// wokenBy: with 'ceruden', who woke the turn. open: the chat (and its item) a Ceruden link opens.
 // byReply: exactly one option-less free-text question, so the owner's reply can answer it.
 const PromptAudience = {
   raisedBy: z.enum(['conversation', 'ceruden']).optional().catch('ceruden'),
@@ -332,7 +332,7 @@ export const ConnectorReplyRequestSchema = z.object({
     .optional()
 })
 
-// notices: why the reply can't wake an Ceruden bot it mentions; an older machine drops them.
+// notices: why the reply can't wake a Ceruden bot it mentions; an older machine drops them.
 export const ConnectorReplyResponseSchema = z.discriminatedUnion('status', [
   z.object({
     status: z.literal('posted'),

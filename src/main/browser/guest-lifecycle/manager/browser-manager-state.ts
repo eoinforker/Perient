@@ -31,7 +31,7 @@ export type BrowserManagerSettings = {
   floatingWorkspaceShortcutsActive?: boolean
 }
 
-/** A link a headless serve page asked to open as an Ceruden tab beside it. */
+/** A link a headless serve page asked to open as a Ceruden tab beside it. */
 export type OffscreenBrowserTabOpenRequest = {
   worktreeId: string
   profileId: string | null

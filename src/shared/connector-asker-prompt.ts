@@ -152,7 +152,7 @@ function contextPart(
   }
 }
 
-// What may go on an Ceruden line from a bare mention's request: anything else is left out, never escaped.
+// What may go on a Ceruden line from a bare mention's request: anything else is left out, never escaped.
 const SLACK_MESSAGE_REF = /^slack:[A-Z0-9]+:[A-Z0-9]+:\d+\.\d+:\d+\.\d+$/
 const FILE_ID = /^[A-Za-z0-9_-]{1,64}$/
 const FILE_TYPE = /^[a-z0-9.+-]{1,64}\/[a-z0-9.+-]{1,64}$/i

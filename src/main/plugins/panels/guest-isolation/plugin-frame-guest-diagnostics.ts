@@ -69,7 +69,7 @@ export function shortenPluginFrameUrls(text: string, frameKey: string): string {
   })
 }
 
-/** Plugin-relative `file:line`; null outside this plugin's origin or in an Ceruden-shipped file,
+/** Plugin-relative `file:line`; null outside this plugin's origin or in a Ceruden-shipped file,
  *  whose message carries the author's stack instead. */
 export function pluginFrameSourceLocation(
   sourceId: string,

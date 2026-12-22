@@ -160,11 +160,11 @@ export function RuntimeInstallServerDialog({
               {emptyTargets.length === 0
                 ? t(
                     'auto.components.settings.serverList.installNoHosts',
-                    'No SSH hosts without an Ceruden server.'
+                    'No SSH hosts without a Ceruden server.'
                   )
                 : t(
                     'auto.components.settings.serverList.installHostHelp',
-                    'Only hosts without an Ceruden server.'
+                    'Only hosts without a Ceruden server.'
                   )}{' '}
               <button
                 type="button"

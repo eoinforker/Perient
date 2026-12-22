@@ -132,7 +132,7 @@ export function WslHostCerudenAccountNoticeView(
       : p.updateRequired
         ? t(
             'components.settings.wslHosts.account.mobileSingleUpdateFirst',
-            'needs an Ceruden update for direct phone access.'
+            'needs a Ceruden update for direct phone access.'
           )
         : expired
           ? t(

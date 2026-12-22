@@ -259,7 +259,7 @@ describe('orchestration.check audience isolation on bound external conversations
     expect(db.getMessageById(cerudenMsg.id)?.read).toBe(1)
   })
 
-  it('keeps unread connector-audience sibling out of an Ceruden-only turn check --run (ceruden then connector)', async () => {
+  it('keeps unread connector-audience sibling out of a Ceruden-only turn check --run (ceruden then connector)', async () => {
     const { db, ctx, run, addRunMessage, pointerOpenerFor } = setupBoundEnv()
     const cerudenMsg = addRunMessage('ceruden', 0, {
       alreadyOffered: true,

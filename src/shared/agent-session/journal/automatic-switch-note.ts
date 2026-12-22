@@ -18,7 +18,7 @@ export type AutomaticSwitchMove = { from?: string; to: string }
 
 const ONWARD_MOVED = /^(.+) isn't signed in\. Switched to (.+)\.$/
 
-/** The move an Ceruden automatic-switch note reports; its notes on why a chat stayed are not moves. */
+/** The move a Ceruden automatic-switch note reports; its notes on why a chat stayed are not moves. */
 export function readAutomaticSwitchMove(
   itemId: string | undefined,
   text: string

@@ -152,7 +152,7 @@ export function TaskPageLinearIssueBoard({
                 }
                 return t(
                   'auto.components.TaskPage.linearEmptyHasWorktree',
-                  'No Linear tickets are linked to an Ceruden workspace yet. Start work from a Linear issue to see it here.'
+                  'No Linear tickets are linked to a Ceruden workspace yet. Start work from a Linear issue to see it here.'
                 )
               }
               const emptyKind = resolveLinearIssueEmptyKind({

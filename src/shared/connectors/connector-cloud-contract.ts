@@ -40,7 +40,7 @@ export { CONNECTOR_PATHS } from './connector-cloud-paths'
  *  cloud contract; checked by connector-mirrored-constants.test.ts). */
 export { CONNECTOR_CONNECT_SOURCES, type ConnectorConnectSource } from './connector-return-link-url'
 
-/** An operation fenced to an Ceruden account that is no longer active. */
+/** An operation fenced to a Ceruden account that is no longer active. */
 export const CONNECT_ACCOUNT_CHANGED = 'account_changed'
 
 export const CONNECTOR_FEATURES = [
@@ -180,7 +180,7 @@ export type ConnectorEvent =
       failure?: ConnectorFailure
       /** Its conversation's bot work's pull requests; a cloud that doesn't read them drops them. */
       links?: ConnectorWorkLink[]
-      /** An Ceruden-typed turn of a chat posting to Slack: its reply posts too (`slack.mirror`). */
+      /** A Ceruden-typed turn of a chat posting to Slack: its reply posts too (`slack.mirror`). */
       mirror?: true
       /** Whom the turn acts for when no delivery started it; an older cloud ignores it. */
       turnFor?: ConnectorTurnFor

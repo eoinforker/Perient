@@ -47,7 +47,7 @@ export type ConversationEvent =
       failure?: ConnectorFailure
       /** Pull requests the conversation's bot work opened. */
       links?: ConnectorWorkLink[]
-      /** An Ceruden-typed turn whose owner's words posted to the Slack thread: its reply posts too. */
+      /** A Ceruden-typed turn whose owner's words posted to the Slack thread: its reply posts too. */
       mirror?: true
       /** The thread's turn state only: its answer goes through the reply outbox. */
       stateOnly?: true

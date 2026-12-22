@@ -45,7 +45,7 @@ export async function openLocalCeruden(
 
   throw new RuntimeClientError(
     'runtime_open_timeout',
-    'Timed out waiting for an Ceruden desktop window. The runtime may still be running headlessly.'
+    'Timed out waiting for a Ceruden desktop window. The runtime may still be running headlessly.'
   )
 }
 

@@ -41,7 +41,7 @@ export async function firePluginDevHook(input: {
   const { service, event } = input
   assertPluginSystemEnabled(service)
   if (!isPluginHookName(event)) {
-    throw refuse(`${event} is not an Ceruden plugin hook.`, [
+    throw refuse(`${event} is not a Ceruden plugin hook.`, [
       `Pass one of: ${PLUGIN_HOOK_NAMES.join(', ')}.`
     ])
   }

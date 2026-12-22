@@ -102,13 +102,13 @@ export function useTaskPageLinearInCerudenEffects(model: TaskPageLinearListEffec
                   loaded === 0
                     ? translate(
                         'auto.components.TaskPage.linearHasWorktreeLoadFailed',
-                        'Unable to load Linear issues linked to an Ceruden workspace.'
+                        'Unable to load Linear issues linked to a Ceruden workspace.'
                       )
                     : loaded === results?.length
                       ? null
                       : translate(
                           'auto.components.TaskPage.linearHasWorktreePartialLoadFailed',
-                          'Some Linear issues linked to an Ceruden workspace could not be loaded. Refresh to try again.'
+                          'Some Linear issues linked to a Ceruden workspace could not be loaded. Refresh to try again.'
                         )
               }
             : {}),

@@ -81,7 +81,7 @@ export function sessionCallerOf(
   return caller?.kind === 'peer' ? undefined : caller
 }
 
-/** A caller with neither a pane nor an Ceruden session id can never be bound to a Run. */
+/** A caller with neither a pane nor a Ceruden session id can never be bound to a Run. */
 export function hasRunBindingKey(caller: OrchestrationCoordinatorKey): boolean {
   return caller.paneKey !== null || caller.cerudenSessionId !== null
 }
@@ -99,7 +99,7 @@ export function mailboxAddressOf(
     : formatCerudenSessionAddress(party.cerudenSessionId)
 }
 
-/** Who a Run's binding names now; an Ceruden session id an older binding left behind is not part of it. */
+/** Who a Run's binding names now; a Ceruden session id an older binding left behind is not part of it. */
 export function runCoordinatorKey(run: RunRow): OrchestrationCoordinatorKey {
   return {
     terminalHandle: run.coordinator_handle,

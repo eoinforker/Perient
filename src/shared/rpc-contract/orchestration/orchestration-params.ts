@@ -155,7 +155,7 @@ export const DispatchParams = lazyZodSchema(() =>
   })
 )
 
-/** An Ceruden agent session id; the answer is its conversation's Ceruden session ID. */
+/** A Ceruden agent session id; the answer is its conversation's Ceruden session ID. */
 export const SessionAddressParams = lazyZodSchema(() =>
   z.object({
     sessionId: requiredString('Missing sessionId')

@@ -136,7 +136,7 @@ export function cerudendServeProcessSpec(
     // The desktop's profile: its instance lock makes the two refuse each other.
     CERUDEN_USER_DATA: userDataPath,
     CERUDEN_VERSION: selection.version,
-    // Always set: a value inherited from an Ceruden terminal would name another install's copy.
+    // Always set: a value inherited from a Ceruden terminal would name another install's copy.
     [SPEECH_RECOGNIZER_DIR_ENV]: speechRecognizerDir ?? '',
     [CERUDEN_SERVE_APPIMAGE_ENV]: appImagePath ?? '',
     // A service manager restarts this server, so it must not run terminals that die with it.

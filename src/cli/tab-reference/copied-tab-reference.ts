@@ -3,7 +3,7 @@ import { RuntimeClientError } from '../runtime/connection/types'
 import { CERUDEN_SESSION_ADDRESS_PREFIX } from '../../shared/agent-session/identity/ceruden-session-address-prefix'
 
 // Copy Tab ID copies the workspace tab id (`cerudenTabId`), while `--terminal`/`--to` expect a
-// terminal handle and `agent show`/`read`/`send` expect an Ceruden session id.
+// terminal handle and `agent show`/`read`/`send` expect a Ceruden session id.
 
 type InventoryTab =
   | {

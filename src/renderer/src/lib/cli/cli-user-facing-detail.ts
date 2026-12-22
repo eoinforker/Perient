@@ -106,15 +106,15 @@ const KNOWN_CLI_DETAILS: {
     })
   },
   {
-    test: /(.+) exists but is not an Ceruden launcher script\.?$/,
+    test: /(.+) exists but is not a Ceruden launcher script\.?$/,
     key: 'auto.lib.cli.detail.notCerudenLauncherScript',
-    fallback: '{{path}} exists but is not an Ceruden launcher script.',
+    fallback: '{{path}} exists but is not a Ceruden launcher script.',
     vars: (match) => ({ path: match?.[1] ?? '' })
   },
   {
-    test: /(.+) exists but is not an Ceruden symlink\.?$/,
+    test: /(.+) exists but is not a Ceruden symlink\.?$/,
     key: 'auto.lib.cli.detail.notCerudenSymlink',
-    fallback: '{{path}} exists but is not an Ceruden symlink.',
+    fallback: '{{path}} exists but is not a Ceruden symlink.',
     vars: (match) => ({ path: match?.[1] ?? '' })
   },
   {

@@ -134,7 +134,7 @@ function insertDivider(
   )
 }
 
-describe('an Ceruden chat cleared with /new', () => {
+describe('a Ceruden chat cleared with /new', () => {
   let root: string
 
   beforeEach(async () => {

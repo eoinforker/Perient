@@ -57,5 +57,5 @@ export type ConnectorActsFor = z.infer<typeof ConnectorActsForSchema>
 export const ConnectorTurnForSchema = z.enum(['owner', 'someone_else', 'none'])
 export type ConnectorTurnFor = z.infer<typeof ConnectorTurnForSchema>
 
-// Why a bot's post can't wake an Ceruden bot it mentions, for the posting turn to read.
+// Why a bot's post can't wake a Ceruden bot it mentions, for the posting turn to read.
 export const ConnectorPostNoticesSchema = z.array(z.string().min(1).max(500)).max(10)

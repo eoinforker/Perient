@@ -79,7 +79,7 @@ const connect: CommandHandler = async ({ flags, client, cwd }) => {
   try {
     process.exitCode = await bridgeMcpServer(
       () => {
-        // Reconnects after an Ceruden restart use a fresh local client so ambient remote selectors don't redirect them.
+        // Reconnects after a Ceruden restart use a fresh local client so ambient remote selectors don't redirect them.
         const current =
           initial || client.isRemote
             ? client

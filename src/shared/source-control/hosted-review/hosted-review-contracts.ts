@@ -152,7 +152,7 @@ export type CreateHostedReviewErrorCode =
   | 'push_failed'
   | 'unknown'
 
-/** An Ceruden-authored create failure that clients can show in their own language. */
+/** A Ceruden-authored create failure that clients can show in their own language. */
 export type CreateHostedReviewFailureReason =
   | NonNullable<HostedReviewCreationBlockedReason>
   | 'branch_changed'

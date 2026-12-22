@@ -63,7 +63,7 @@ export function useMobileNativeChatComposerMenu(input: {
   onSlashMenuDemand?: (open: boolean) => void
   /** A picked skill; a send carries its file while its token stays, and treats a leading one as chat. */
   onPickSkill?: (skill: Extract<ComposerMenuRow, { kind: 'skill' }>, atCommand: boolean) => void
-  /** An Ceruden command row was picked; it outranks an earlier skill pick of the same token. */
+  /** A Ceruden command row was picked; it outranks an earlier skill pick of the same token. */
   onPickCerudenCommand?: (token: string) => void
   editing?: boolean
   interactionModeSupported?: boolean

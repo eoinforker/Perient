@@ -9,7 +9,7 @@ import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/h
 
 /**
  * A chat's Ceruden session ID: its `/clear` root's, which the host derives from the session records.
- * Null for an id that is not an Ceruden session id.
+ * Null for an id that is not a Ceruden session id.
  */
 export async function resolveStructuredSessionCerudenSessionId(
   target: RuntimeClientTarget,

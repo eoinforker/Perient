@@ -86,7 +86,7 @@ export class ConnectorCloud {
   /** The poll answered (after its own outage or not), or a sign-in: a bot picture owed may go again. */
   readonly onBack: ConnectorReach['onBack'] = (listener) => this.reach.onBack(listener)
 
-  /** From now on, hold the poll whenever an Ceruden account is signed in and the machine wants the connection. */
+  /** From now on, hold the poll whenever a Ceruden account is signed in and the machine wants the connection. */
   connect(): void {
     if (this.connected) {
       return

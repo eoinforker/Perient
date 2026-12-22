@@ -34,7 +34,7 @@ export type RelayedWslListDeps = {
   ) => Promise<RuntimeRpcResponse<TResult>>
 }
 
-/** Only an Ceruden desktop relays its WSL hosts: a recipe VM or a server Ceruden deployed (over SSH or into
+/** Only a Ceruden desktop relays its WSL hosts: a recipe VM or a server Ceruden deployed (over SSH or into
  *  WSL) never does, so it is not asked, and its being offline says nothing about WSL hosts. */
 export function couldRelayWslHosts(environment: {
   source?: string

@@ -160,7 +160,7 @@ describe('Task Folder Source Control on the workspace host', () => {
     expect(mocks.callRuntimeRpc).toHaveBeenCalledTimes(1)
   })
 
-  it("asks for an Ceruden update when the host doesn't know the Task Folder RPCs", async () => {
+  it("asks for a Ceruden update when the host doesn't know the Task Folder RPCs", async () => {
     mocks.callRuntimeRpc.mockRejectedValue(
       Object.assign(new Error('Unknown method: git.taskFolderStatus'), { code: 'method_not_found' })
     )

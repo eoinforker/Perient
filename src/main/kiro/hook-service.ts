@@ -69,7 +69,7 @@ function getManagedScript(target: 'local' | 'posix' = 'local'): string {
     '#!/bin/sh',
     ...buildPosixHookPayloadCapture(),
     ...buildPosixHookSpoolLines('kiro'),
-    // Refresh endpoint credentials for PTYs surviving an Ceruden restart.
+    // Refresh endpoint credentials for PTYs surviving a Ceruden restart.
     'if [ -n "$CERUDEN_AGENT_HOOK_ENDPOINT" ] && [ -r "$CERUDEN_AGENT_HOOK_ENDPOINT" ]; then',
     '  . "$CERUDEN_AGENT_HOOK_ENDPOINT" 2>/dev/null || :',
     'fi',

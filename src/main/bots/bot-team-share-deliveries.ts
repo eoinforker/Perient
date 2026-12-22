@@ -1,4 +1,4 @@
-// A shared bot's deliveries on its host: an invite that signed in as an Ceruden account, and a
+// A shared bot's deliveries on its host: an invite that signed in as a Ceruden account, and a
 // teammate's device asking to reach the bot. Each is done only once handled, so the share's next
 // delivery waits for it.
 import {

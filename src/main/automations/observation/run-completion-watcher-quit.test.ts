@@ -105,7 +105,7 @@ function startCeruden(history: RunHistory) {
 
 const settle = () => vi.runAllTimersAsync()
 
-describe('AutomationRunCompletionWatcher across an Ceruden quit', () => {
+describe('AutomationRunCompletionWatcher across a Ceruden quit', () => {
   beforeEach(() => {
     vi.useFakeTimers()
   })

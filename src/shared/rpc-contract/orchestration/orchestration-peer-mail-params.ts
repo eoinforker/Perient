@@ -129,7 +129,7 @@ export const PeerMailRelayPayload = lazyZodSchema(() =>
     subject: z.string(),
     body: z.string(),
     threadId: z.string().nullable(),
-    /** The message this answers. Every reply an Ceruden sends names it; an older Ceruden omits it. */
+    /** The message this answers. Every reply a Ceruden sends names it; an older Ceruden omits it. */
     replyTo: LINE.optional(),
     sender: PeerMailSender.optional(),
     /** A bot's answer to a request the opening Ceruden sent, and what the asker does with it. */

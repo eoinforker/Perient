@@ -209,7 +209,7 @@ describe('readLinuxOomKillCounters', () => {
 })
 
 describe('buildLinuxOomKillDetails', () => {
-  it('attributes an Ceruden cgroup memcg-limit kill with pre-gone host and cgroup PSI', () => {
+  it('attributes a Ceruden cgroup memcg-limit kill with pre-gone host and cgroup PSI', () => {
     const details = buildLinuxOomKillDetails(
       {
         vmstatOomKill: 5,

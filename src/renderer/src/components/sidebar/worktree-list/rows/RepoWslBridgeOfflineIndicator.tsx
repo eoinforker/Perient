@@ -22,7 +22,7 @@ export function RepoWslBridgeOfflineIndicator({
         step === 'convert'
           ? t(
               'wslMove.offline.wsl1',
-              '{{distro}} uses WSL 1, which can’t run an Ceruden host. Convert it with {{command}}, then move this project to its host, or remove it from Ceruden.',
+              '{{distro}} uses WSL 1, which can’t run a Ceruden host. Convert it with {{command}}, then move this project to its host, or remove it from Ceruden.',
               { distro, command: wslSetVersion2Command(distro) }
             )
           : step === 'turn-on'
