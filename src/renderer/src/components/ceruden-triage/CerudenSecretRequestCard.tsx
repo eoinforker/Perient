@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 
 export type CerudenSecretSourceMode = 'direct' | 'onepassword'
 
@@ -76,28 +77,33 @@ export function CerudenSecretRequestCard({
     }
     setVerifying(true)
     setVerifyResult(null)
-    try {
-      const res = onVerify
-        ? await onVerify(buildPayload())
-        : {
-            ok: true,
+    await runWithCleanup(
+      async () => {
+        try {
+          const res = onVerify
+            ? await onVerify(buildPayload())
+            : {
+                ok: true,
+                message:
+                  mode === 'onepassword'
+                    ? t('ceruden.secret.opFormatValid', 'Valid 1Password reference format.')
+                    : t('ceruden.secret.readyToInject', 'Ready to inject into secure runtime env.')
+              }
+          setVerifyResult(res)
+        } catch (err) {
+          setVerifyResult({
+            ok: false,
             message:
-              mode === 'onepassword'
-                ? t('ceruden.secret.opFormatValid', 'Valid 1Password reference format.')
-                : t('ceruden.secret.readyToInject', 'Ready to inject into secure runtime env.')
-          }
-      setVerifyResult(res)
-    } catch (err) {
-      setVerifyResult({
-        ok: false,
-        message:
-          err instanceof Error && err.message.trim()
-            ? err.message
-            : t('ceruden.secret.verifyFailed', 'Secret verification failed.')
-      })
-    } finally {
-      setVerifying(false)
-    }
+              err instanceof Error && err.message.trim()
+                ? err.message
+                : t('ceruden.secret.verifyFailed', 'Secret verification failed.')
+          })
+        }
+      },
+      () => {
+        setVerifying(false)
+      }
+    )
   }
 
   const handleSubmit = async (): Promise<void> => {
@@ -105,13 +111,16 @@ export function CerudenSecretRequestCard({
       return
     }
     setSubmitting(true)
-    try {
-      await onSubmit?.(buildPayload())
-      setDirectValue('')
-      setShowSecret(false)
-    } finally {
-      setSubmitting(false)
-    }
+    await runWithCleanup(
+      async () => {
+        await onSubmit?.(buildPayload())
+        setDirectValue('')
+        setShowSecret(false)
+      },
+      () => {
+        setSubmitting(false)
+      }
+    )
   }
 
   return (

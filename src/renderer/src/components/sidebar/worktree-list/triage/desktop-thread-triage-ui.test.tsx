@@ -249,7 +249,9 @@ describe('desktop thread triage UI & partitioning', () => {
   it('shows Settle action on non-working rows and hides it while a row is working', () => {
     const onSettle = vi.fn()
     let currentStatus: 'done' | 'working' | 'monitoring' = 'done'
-    vi.spyOn(activityStatus, 'selectWorktreeActivityStatus').mockImplementation(() => currentStatus)
+    vi.spyOn(activityStatus, 'useWorktreeActivityStatus').mockImplementation(() =>
+      useAppStore(() => currentStatus)
+    )
 
     const { container } = render(
       <DesktopWorktreeSettleButton

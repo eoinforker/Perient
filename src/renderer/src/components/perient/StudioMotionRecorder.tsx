@@ -4,6 +4,7 @@ import { Circle, Flag, Mic, Send, Square, Video } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import {
   extractKeyframes,
   formatMotionBriefForAgent,
@@ -127,11 +128,14 @@ export function StudioMotionRecorder({
       return
     }
     setSending(true)
-    try {
-      await onSendMotionBrief(brief)
-    } finally {
-      setSending(false)
-    }
+    await runWithCleanup(
+      async () => {
+        await onSendMotionBrief(brief)
+      },
+      () => {
+        setSending(false)
+      }
+    )
   }
 
   return (

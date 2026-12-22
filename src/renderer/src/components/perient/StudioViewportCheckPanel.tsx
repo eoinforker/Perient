@@ -4,6 +4,7 @@ import { CheckCircle2, Eye, Loader2, MonitorSmartphone, Send, ShieldAlert } from
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import {
   buildLayoutDefectDetectorScript,
   formatLayoutDefectsForAgent,
@@ -77,16 +78,19 @@ export function StudioViewportCheckPanel({
     }
     setSweeping(true)
     const previousViewport = currentViewport
-    try {
-      let nextState = verificationState
-      for (const target of MULTI_VIEWPORT_TARGETS) {
-        nextState = await scanViewport(target.preset, nextState)
-        onVerificationChange(nextState)
+    await runWithCleanup(
+      async () => {
+        let nextState = verificationState
+        for (const target of MULTI_VIEWPORT_TARGETS) {
+          nextState = await scanViewport(target.preset, nextState)
+          onVerificationChange(nextState)
+        }
+      },
+      () => {
+        onSelectViewport(previousViewport)
+        setSweeping(false)
       }
-    } finally {
-      onSelectViewport(previousViewport)
-      setSweeping(false)
-    }
+    )
   }
 
   const handleSendAndMarkSeen = async (): Promise<void> => {
@@ -97,19 +101,22 @@ export function StudioViewportCheckPanel({
       return
     }
     setSending(true)
-    try {
-      const md = formatLayoutDefectsForAgent(reports, pageUrl)
-      if (onSendReportToAgent) {
-        const ok = await onSendReportToAgent(md)
-        if (ok) {
+    await runWithCleanup(
+      async () => {
+        const md = formatLayoutDefectsForAgent(reports, pageUrl)
+        if (onSendReportToAgent) {
+          const ok = await onSendReportToAgent(md)
+          if (ok) {
+            onVerificationChange(markVisualVerificationSeenByModel(verificationState))
+          }
+        } else {
           onVerificationChange(markVisualVerificationSeenByModel(verificationState))
         }
-      } else {
-        onVerificationChange(markVisualVerificationSeenByModel(verificationState))
+      },
+      () => {
+        setSending(false)
       }
-    } finally {
-      setSending(false)
-    }
+    )
   }
 
   const statusVariant =

@@ -468,5 +468,89 @@
     "dynamic": false,
     "count": 1,
     "reason": "Shape of a Telegram bot token, not prose."
+  },
+  {
+    "filePath": "src/renderer/src/components/settings/CerudenCloudSettingsPanel.tsx",
+    "kind": "object-property:label",
+    "text": "Cloudflare",
+    "dynamic": false,
+    "count": 1,
+    "reason": "Provider names, never translated."
+  },
+  {
+    "filePath": "src/renderer/src/components/settings/CerudenCloudSettingsPanel.tsx",
+    "kind": "object-property:label",
+    "text": "Fly",
+    "dynamic": false,
+    "count": 1,
+    "reason": "Provider names, never translated."
+  },
+  {
+    "filePath": "src/renderer/src/components/settings/CerudenCloudSettingsPanel.tsx",
+    "kind": "object-property:label",
+    "text": "BYO-SSH",
+    "dynamic": false,
+    "count": 1,
+    "reason": "Provider names, never translated."
+  },
+  {
+    "filePath": "src/renderer/src/components/settings/CerudenCloudSettingsPanel.tsx",
+    "kind": "object-property:label",
+    "text": "Tailscale",
+    "dynamic": false,
+    "count": 1,
+    "reason": "Provider names, never translated."
+  },
+  {
+    "filePath": "src/renderer/src/components/settings/CerudenCloudSettingsPanel.tsx",
+    "kind": "jsx-attribute:placeholder",
+    "text": "lhr",
+    "dynamic": false,
+    "count": 1,
+    "reason": "Region code, not prose."
+  },
+  {
+    "filePath": "src/renderer/src/components/perient/StudioRulersOverlay.tsx",
+    "kind": "jsx-text",
+    "text": "px",
+    "dynamic": false,
+    "count": 1,
+    "reason": "CSS unit."
+  },
+  {
+    "filePath": "src/renderer/src/components/perient/StudioRulersOverlay.tsx",
+    "kind": "jsx-expression",
+    "text": "px",
+    "dynamic": true,
+    "count": 1,
+    "reason": "CSS unit."
+  },
+  {
+    "filePath": "src/renderer/src/components/ceruden-triage/CerudenCommandActions.ts",
+    "reason": "Prototype shown only in a component fixture; localize it when the app renders it."
+  },
+  {
+    "filePath": "src/renderer/src/components/ceruden-triage/CerudenMultiModelFanout.tsx",
+    "reason": "Prototype shown only in a component fixture; localize it when the app renders it."
+  },
+  {
+    "filePath": "src/renderer/src/components/ceruden-triage/ceruden-desktop-triage-store.ts",
+    "reason": "Prototype shown only in a component fixture; localize it when the app renders it."
+  },
+  {
+    "filePath": "src/renderer/src/components/ceruden-triage/CerudenDesktopTriageShelf.tsx",
+    "reason": "Prototype shown only in a component fixture; localize it when the app renders it."
+  },
+  {
+    "filePath": "src/renderer/src/components/native-chat/ceruden-hud/CerudenAgentHubDrawer.tsx",
+    "reason": "Prototype shown only in a component fixture; localize it when the app renders it."
+  },
+  {
+    "filePath": "src/renderer/src/components/native-chat/ceruden-hud/CerudenCodemodAcceptCard.tsx",
+    "reason": "Prototype shown only in a component fixture; localize it when the app renders it."
+  },
+  {
+    "filePath": "src/renderer/src/components/native-chat/ceruden-hud/CerudenPlanVerifyBar.tsx",
+    "reason": "Prototype shown only in a component fixture; localize it when the app renders it."
   }
 ]

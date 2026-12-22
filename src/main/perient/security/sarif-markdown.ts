@@ -34,7 +34,7 @@ export function summarizeSecurityFindings(
       case 'low':
         low += 1
         break
-      default:
+      case 'info':
         info += 1
         break
     }
@@ -45,7 +45,7 @@ export function summarizeSecurityFindings(
       case 'hypothesis':
         hypothesis += 1
         break
-      default:
+      case 'open':
         open += 1
         break
     }

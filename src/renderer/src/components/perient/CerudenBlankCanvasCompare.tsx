@@ -32,7 +32,9 @@ export function CerudenBlankCanvasCompare({
           <div key={ab.id} className="flex flex-col gap-1">
             <span className="text-2xs font-medium text-foreground">{ab.title}</span>
             <iframe
-              title={`Compare ${ab.title}`}
+              title={t('ceruden.studio.canvas.compareNamed', 'Compare {{title}}', {
+                title: ab.title
+              })}
               sandbox=""
               srcDoc={buildStandaloneArtboardHtml(ab)}
               className="h-56 w-full rounded-md border border-border bg-background"

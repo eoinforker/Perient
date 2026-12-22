@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useActiveWorktree } from '@/store/workspaces/selection/use-selected-worktree'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import {
   approveDesignMemoryProposal,
   distillDesignMemoryProposals,
@@ -62,42 +63,45 @@ export function StudioDesignMemoryCard({
       return
     }
     setBusyId(proposal.id)
-    try {
-      const updated = approveDesignMemoryProposal([proposal], proposal.id)
-      const markdown = formatApprovedRulesMarkdown(updated, proposal.targetFile)
-      const studioApi = getCerudenStudioApi()
+    await runWithCleanup(
+      async () => {
+        const updated = approveDesignMemoryProposal([proposal], proposal.id)
+        const markdown = formatApprovedRulesMarkdown(updated, proposal.targetFile)
+        const studioApi = getCerudenStudioApi()
 
-      if (studioApi?.saveDesignRules && activeWorktree?.path) {
-        const res = await studioApi.saveDesignRules({
-          workspacePath: activeWorktree.path,
-          rulesMarkdown: markdown
-        })
-        if (res.bytesWritten > 0) {
-          setApprovedIds((prev) => [...prev, proposal.id])
-          toast.success(
-            t('ceruden.studio.memory.written', 'Approved to {{file}}', {
-              file: proposal.targetFile
-            }),
-            { description: res.path }
-          )
-          return
+        if (studioApi?.saveDesignRules && activeWorktree?.path) {
+          const res = await studioApi.saveDesignRules({
+            workspacePath: activeWorktree.path,
+            rulesMarkdown: markdown
+          })
+          if (res.bytesWritten > 0) {
+            setApprovedIds((prev) => [...prev, proposal.id])
+            toast.success(
+              t('ceruden.studio.memory.written', 'Approved to {{file}}', {
+                file: proposal.targetFile
+              }),
+              { description: res.path }
+            )
+            return
+          }
         }
-      }
 
-      const copied = await copyStudioText(markdown)
-      setApprovedIds((prev) => [...prev, proposal.id])
-      toast.success(
-        copied
-          ? t('ceruden.studio.memory.copiedRule', 'Rule approved & copied for {{file}}', {
-              file: proposal.targetFile
-            })
-          : t('ceruden.studio.memory.approvedLocal', 'Rule approved for {{file}}', {
-              file: proposal.targetFile
-            })
-      )
-    } finally {
-      setBusyId(null)
-    }
+        const copied = await copyStudioText(markdown)
+        setApprovedIds((prev) => [...prev, proposal.id])
+        toast.success(
+          copied
+            ? t('ceruden.studio.memory.copiedRule', 'Rule approved & copied for {{file}}', {
+                file: proposal.targetFile
+              })
+            : t('ceruden.studio.memory.approvedLocal', 'Rule approved for {{file}}', {
+                file: proposal.targetFile
+              })
+        )
+      },
+      () => {
+        setBusyId(null)
+      }
+    )
   }
 
   return (

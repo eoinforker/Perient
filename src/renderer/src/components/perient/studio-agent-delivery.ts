@@ -30,7 +30,7 @@ export type StudioTargetSelectionContext = {
   activeGroupId?: string | null
   groups?: readonly Pick<TabGroup, 'id' | 'activeTabId' | 'recentTabIds'>[]
   unifiedTabs?: readonly Pick<Tab, 'id' | 'entityId' | 'contentType'>[]
-  activeTabId?: string | null
+  focusedTabId?: string | null
   worktreeActiveTabId?: string | null
 }
 
@@ -97,7 +97,7 @@ export function pickPreferredStudioAgentTarget(
   }
 
   const focusedHit =
-    findTargetForTabId(eligible, tabsById, context.activeTabId) ??
+    findTargetForTabId(eligible, tabsById, context.focusedTabId) ??
     findTargetForTabId(eligible, tabsById, context.worktreeActiveTabId)
   if (focusedHit) {
     return focusedHit
@@ -137,7 +137,7 @@ export function resolveStudioAgentTarget(
     activeGroupId,
     groups: state.groupsByWorktree[worktreeId],
     unifiedTabs: state.unifiedTabsByWorktree[worktreeId],
-    activeTabId: state.activeWorktreeId === worktreeId ? state.activeTabId : null,
+    focusedTabId: state.activeWorktreeId === worktreeId ? state.activeTabId : null,
     worktreeActiveTabId: state.activeTabIdByWorktree[worktreeId]
   })
 }

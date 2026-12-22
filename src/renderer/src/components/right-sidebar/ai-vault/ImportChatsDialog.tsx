@@ -22,6 +22,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import {
   IMPORTED_CHAT_SOURCE_OPTIONS,
   isImportedChatSourceOption,
@@ -132,18 +133,23 @@ export function ImportChatsDialog({
     setBusy(true)
     setError(null)
     setResult(null)
-    try {
-      const outcome = await pick({ source })
-      finishImport(outcome)
-    } catch (caught) {
-      setError(
-        caught instanceof Error
-          ? caught.message
-          : t('perient.import.genericError', 'Could not import chats. Try again.')
-      )
-    } finally {
-      setBusy(false)
-    }
+    await runWithCleanup(
+      async () => {
+        try {
+          const outcome = await pick({ source })
+          finishImport(outcome)
+        } catch (caught) {
+          setError(
+            caught instanceof Error
+              ? caught.message
+              : t('perient.import.genericError', 'Could not import chats. Try again.')
+          )
+        }
+      },
+      () => {
+        setBusy(false)
+      }
+    )
   }
 
   async function handleImportPaste(): Promise<void> {
@@ -164,21 +170,26 @@ export function ImportChatsDialog({
     setBusy(true)
     setError(null)
     setResult(null)
-    try {
-      const outcome = await importText({ text: pasteText, source })
-      finishImport(outcome)
-      if (outcome.importedCount > 0) {
-        setPasteText('')
+    await runWithCleanup(
+      async () => {
+        try {
+          const outcome = await importText({ text: pasteText, source })
+          finishImport(outcome)
+          if (outcome.importedCount > 0) {
+            setPasteText('')
+          }
+        } catch (caught) {
+          setError(
+            caught instanceof Error
+              ? caught.message
+              : t('perient.import.genericError', 'Could not import chats. Try again.')
+          )
+        }
+      },
+      () => {
+        setBusy(false)
       }
-    } catch (caught) {
-      setError(
-        caught instanceof Error
-          ? caught.message
-          : t('perient.import.genericError', 'Could not import chats. Try again.')
-      )
-    } finally {
-      setBusy(false)
-    }
+    )
   }
 
   return (

@@ -16,6 +16,7 @@ import {
 } from '../../../../shared/perient'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import type { CritiqueDispatchNotice } from './CritiqueTheaterBanners'
 import { deliverStudioPrompt, type StudioAnnotationSender } from './studio-agent-delivery'
 import {
@@ -95,51 +96,54 @@ export function useStudioCritiqueActions({
     sendingRef.current = true
     setIsStartingCritique(true)
     setCritiqueNotice(null)
-    try {
-      const outcome = await deliverStudioPrompt({
-        worktreeId,
-        annotationSend,
-        webview: webviewRef.current,
-        prompt: buildCritiqueBrief(),
-        screenshotFileName: 'ceruden-studio-critique.png'
-      })
-      if (!mountedRef.current) {
-        return
-      }
-      if (outcome.kind === 'sent') {
-        dispatchCritique({
-          type: 'run_started',
-          runId: createNonSecureContextUuid(),
-          cast: [...CRITIQUE_PANELIST_ROLES],
-          maxRounds: STUDIO_CRITIQUE_MAX_ROUNDS,
-          threshold: STUDIO_CRITIQUE_THRESHOLD,
-          scale: STUDIO_CRITIQUE_SCALE
+    await runWithCleanup(
+      async () => {
+        const outcome = await deliverStudioPrompt({
+          worktreeId,
+          annotationSend,
+          webview: webviewRef.current,
+          prompt: buildCritiqueBrief(),
+          screenshotFileName: 'ceruden-studio-critique.png'
         })
-        setCritiqueNotice({
-          status: 'sent',
-          targetLabel: outcome.targetLabel,
-          withScreenshot: outcome.withScreenshot
-        })
-        toast.success(t('perient.studio.action.sentToAgent', 'Sent to agent'), {
-          description: outcome.targetLabel
-        })
-        return
+        if (!mountedRef.current) {
+          return
+        }
+        if (outcome.kind === 'sent') {
+          dispatchCritique({
+            type: 'run_started',
+            runId: createNonSecureContextUuid(),
+            cast: [...CRITIQUE_PANELIST_ROLES],
+            maxRounds: STUDIO_CRITIQUE_MAX_ROUNDS,
+            threshold: STUDIO_CRITIQUE_THRESHOLD,
+            scale: STUDIO_CRITIQUE_SCALE
+          })
+          setCritiqueNotice({
+            status: 'sent',
+            targetLabel: outcome.targetLabel,
+            withScreenshot: outcome.withScreenshot
+          })
+          toast.success(t('perient.studio.action.sentToAgent', 'Sent to agent'), {
+            description: outcome.targetLabel
+          })
+          return
+        }
+        if (outcome.kind === 'copied') {
+          setCritiqueNotice({ status: 'copied' })
+          toast.success(t('perient.studio.action.copiedToClipboard', 'Copied to clipboard'))
+          return
+        }
+        if (outcome.kind === 'unconfirmed' || outcome.kind === 'failed') {
+          setCritiqueNotice({ status: 'failed', message: outcome.message })
+          toast.info(outcome.message)
+        }
+      },
+      () => {
+        sendingRef.current = false
+        if (mountedRef.current) {
+          setIsStartingCritique(false)
+        }
       }
-      if (outcome.kind === 'copied') {
-        setCritiqueNotice({ status: 'copied' })
-        toast.success(t('perient.studio.action.copiedToClipboard', 'Copied to clipboard'))
-        return
-      }
-      if (outcome.kind === 'unconfirmed' || outcome.kind === 'failed') {
-        setCritiqueNotice({ status: 'failed', message: outcome.message })
-        toast.info(outcome.message)
-      }
-    } finally {
-      sendingRef.current = false
-      if (mountedRef.current) {
-        setIsStartingCritique(false)
-      }
-    }
+    )
   }, [
     annotationSend,
     buildCritiqueBrief,
@@ -184,7 +188,16 @@ export function useStudioCritiqueActions({
       toast.success(
         t('ceruden.studio.critique.appliedScores', 'Applied 5-lane critique scores'),
         parsed.composite !== null
-          ? { description: `Composite ${parsed.composite.toFixed(1)} / ${STUDIO_CRITIQUE_SCALE}` }
+          ? {
+              description: t(
+                'ceruden.studio.critique.composite',
+                'Composite {{score}} / {{scale}}',
+                {
+                  score: parsed.composite.toFixed(1),
+                  scale: STUDIO_CRITIQUE_SCALE
+                }
+              )
+            }
           : undefined
       )
       return { applied: true, roundsParsed: parsed.roundsParsed, composite: parsed.composite }

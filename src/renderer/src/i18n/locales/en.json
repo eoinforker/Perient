@@ -36447,7 +36447,10 @@
         "exported": "Exported {{file}}",
         "exportCopied": "Prepared {{file}} ({{w}}×{{h}}px), HTML copied",
         "promoted": "Promoted to Vite project",
-        "promoteScaffoldReady": "Vite scaffold ready ({{count}} files copied)"
+        "promoteScaffoldReady": "Vite scaffold ready ({{count}} files copied)",
+        "exportScale": "Export scale",
+        "exportFormat": "Export format",
+        "compareNamed": "Compare {{title}}"
       },
       "critique": {
         "sentDetail": "Paste or apply the agent reply below to populate live 5-lane scores, must-fix items, and consensus verdicts.",
@@ -36458,7 +36461,8 @@
         "pasteReplyBtn": "Paste reply",
         "pasteReplyShort": "Apply reply",
         "parseEmpty": "No 5-lane scores found in reply. Include lane scores (e.g. Designer: 8.5/10) or a JSON block.",
-        "appliedScores": "Applied 5-lane critique scores"
+        "appliedScores": "Applied 5-lane critique scores",
+        "composite": "Composite {{score}} / {{scale}}"
       },
       "subtab": {
         "inspect": "Inspect",
@@ -36485,7 +36489,8 @@
         "splitSliderAria": "Before and after split handle",
         "empty": "Edit any element styles or copy to preview deterministic CSS/Tailwind source patches.",
         "appliedBtn": "Applied to source",
-        "applyBtn": "Apply directly to source"
+        "applyBtn": "Apply directly to source",
+        "savedEdits": "{{count}} saved edits"
       },
       "memory": {
         "written": "Approved to {{file}}",

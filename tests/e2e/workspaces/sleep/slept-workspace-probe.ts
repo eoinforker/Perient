@@ -111,7 +111,8 @@ export async function sleepWorkspaceViaSidebar(page: Page, worktreeId: string): 
   await dismissSetupScriptPrompts(page)
   const scope = row.locator('[data-worktree-context-menu-scope="worktree"]').first()
   const target = (await scope.count()) > 0 ? scope : row
-  await target.click({ button: 'right' })
+  // Aim at the name: an agent line below it has its own menu.
+  await target.click({ button: 'right', position: { x: 48, y: 14 } })
   const sleepItem = page.getByRole('menuitem', { name: 'Sleep', exact: true }).first()
   await expect(sleepItem).toBeVisible()
   await sleepItem.click()

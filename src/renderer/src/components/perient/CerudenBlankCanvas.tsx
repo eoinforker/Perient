@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { useTranslate } from '@/i18n/use-translate'
 import { useActiveWorktree } from '@/store/workspaces/selection/use-selected-worktree'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import {
   createArtboard,
   createBlankCanvasBoard,
@@ -76,11 +77,14 @@ export function CerudenBlankCanvas({
       return
     }
     setPromoting(true)
-    try {
-      await promoteBlankCanvasToVite(board, t, activeWorktree?.path)
-    } finally {
-      setPromoting(false)
-    }
+    await runWithCleanup(
+      async () => {
+        await promoteBlankCanvasToVite(board, t, activeWorktree?.path)
+      },
+      () => {
+        setPromoting(false)
+      }
+    )
   }
 
   const comparedPair = board.compareArtboardIds
@@ -115,7 +119,11 @@ export function CerudenBlankCanvas({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <div className="perient-studio-segment" role="group" aria-label="Export scale">
+          <div
+            className="perient-studio-segment"
+            role="group"
+            aria-label={t('ceruden.studio.canvas.exportScale', 'Export scale')}
+          >
             {([1, 2, 3] as const).map((scale) => (
               <button
                 key={scale}
@@ -128,7 +136,11 @@ export function CerudenBlankCanvas({
               </button>
             ))}
           </div>
-          <div className="perient-studio-segment" role="group" aria-label="Export format">
+          <div
+            className="perient-studio-segment"
+            role="group"
+            aria-label={t('ceruden.studio.canvas.exportFormat', 'Export format')}
+          >
             {(['png', 'pdf'] as const).map((fmt) => (
               <button
                 key={fmt}

@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 import { encodePairingQrDataUrl } from '@/lib/remote-pairing/pairing-qr-data-url'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import {
   copyClipboardText,
   formatBridgeError,
@@ -101,18 +102,23 @@ export function CerudenCloudSettingsPanel(): React.JSX.Element | null {
       }
       setBusy(true)
       setError(null)
-      try {
-        await task()
-        await refreshStatus()
-      } catch (err) {
-        if (mountedRef.current) {
-          setError(formatBridgeError(err, fallbackError))
+      await runWithCleanup(
+        async () => {
+          try {
+            await task()
+            await refreshStatus()
+          } catch (err) {
+            if (mountedRef.current) {
+              setError(formatBridgeError(err, fallbackError))
+            }
+          }
+        },
+        () => {
+          if (mountedRef.current) {
+            setBusy(false)
+          }
         }
-      } finally {
-        if (mountedRef.current) {
-          setBusy(false)
-        }
-      }
+      )
     },
     [busy, cloudApi, mountedRef, refreshStatus]
   )

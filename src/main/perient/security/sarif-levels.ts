@@ -68,6 +68,7 @@ export function mapSeverity(
       return 'medium'
     case 'note':
       return 'low'
+    case undefined:
     default:
       return 'info'
   }
@@ -156,7 +157,7 @@ export function toSarifLevel(
       return 'warning'
     case 'low':
       return 'note'
-    default:
+    case 'info':
       return 'none'
   }
 }

@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import { SettingsSegmentedControl } from './form-controls/SettingsFormControls'
 import { SettingsGroupSubsection } from './section-layout/SettingsGroup'
 
@@ -77,18 +78,23 @@ export function PerientShoulderSharePanel({
     async (task: () => Promise<void>, fallback: string): Promise<void> => {
       setBusy(true)
       setError(null)
-      try {
-        await task()
-        await refresh()
-      } catch (err) {
-        if (mountedRef.current) {
-          setError(err instanceof Error && err.message.trim() ? err.message : fallback)
+      await runWithCleanup(
+        async () => {
+          try {
+            await task()
+            await refresh()
+          } catch (err) {
+            if (mountedRef.current) {
+              setError(err instanceof Error && err.message.trim() ? err.message : fallback)
+            }
+          }
+        },
+        () => {
+          if (mountedRef.current) {
+            setBusy(false)
+          }
         }
-      } finally {
-        if (mountedRef.current) {
-          setBusy(false)
-        }
-      }
+      )
     },
     [mountedRef, refresh]
   )

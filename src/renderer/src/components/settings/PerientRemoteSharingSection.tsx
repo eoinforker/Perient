@@ -4,6 +4,7 @@ import type { PerientTailscaleStatus } from '../../../../preload/api/perient/per
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import { SettingsRow } from './form-controls/SettingsFormControls'
 import { PerientShoulderSharePanel } from './PerientShoulderSharePanel'
 import { SettingsGroup } from './section-layout/SettingsGroup'
@@ -93,22 +94,27 @@ export function PerientRemoteSharingSection(): React.JSX.Element | null {
     async (task: () => Promise<PerientTailscaleStatus>, fallback: string): Promise<void> => {
       setTailscaleBusy(true)
       setTailscaleError(null)
-      try {
-        const next = await task()
-        if (mountedRef.current) {
-          setTailscaleStatus(next)
+      await runWithCleanup(
+        async () => {
+          try {
+            const next = await task()
+            if (mountedRef.current) {
+              setTailscaleStatus(next)
+            }
+          } catch (error) {
+            if (mountedRef.current) {
+              setTailscaleError(
+                error instanceof Error && error.message.trim() ? error.message : fallback
+              )
+            }
+          }
+        },
+        () => {
+          if (mountedRef.current) {
+            setTailscaleBusy(false)
+          }
         }
-      } catch (error) {
-        if (mountedRef.current) {
-          setTailscaleError(
-            error instanceof Error && error.message.trim() ? error.message : fallback
-          )
-        }
-      } finally {
-        if (mountedRef.current) {
-          setTailscaleBusy(false)
-        }
-      }
+      )
     },
     []
   )

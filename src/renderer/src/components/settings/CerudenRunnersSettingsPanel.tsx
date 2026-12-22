@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import {
   copyClipboardText,
   extractNotebookPayload,
@@ -75,28 +76,33 @@ export function CerudenRunnersSettingsPanel(): React.JSX.Element | null {
       }
       setProbingId(entry.id)
       setError(null)
-      try {
-        const result = await runnersApi.probe({
-          id: entry.id,
-          baseUrl: baseUrls[entry.id] ?? entry.defaultBaseUrl
-        })
-        if (mountedRef.current) {
-          setProbes((curr) => ({ ...curr, [entry.id]: result }))
+      await runWithCleanup(
+        async () => {
+          try {
+            const result = await runnersApi.probe({
+              id: entry.id,
+              baseUrl: baseUrls[entry.id] ?? entry.defaultBaseUrl
+            })
+            if (mountedRef.current) {
+              setProbes((curr) => ({ ...curr, [entry.id]: result }))
+            }
+          } catch (err) {
+            if (mountedRef.current) {
+              setError(
+                formatBridgeError(
+                  err,
+                  t('ceruden.settings.runners.probeError', 'Could not probe local runner.')
+                )
+              )
+            }
+          }
+        },
+        () => {
+          if (mountedRef.current) {
+            setProbingId(null)
+          }
         }
-      } catch (err) {
-        if (mountedRef.current) {
-          setError(
-            formatBridgeError(
-              err,
-              t('ceruden.settings.runners.probeError', 'Could not probe local runner.')
-            )
-          )
-        }
-      } finally {
-        if (mountedRef.current) {
-          setProbingId(null)
-        }
-      }
+      )
     },
     [baseUrls, mountedRef, runnersApi, t]
   )
@@ -143,34 +149,39 @@ export function CerudenRunnersSettingsPanel(): React.JSX.Element | null {
     }
     setExporting(true)
     setError(null)
-    try {
-      const result = await runnersApi.generateColabNotebook({
-        modelId: colabModelId.trim(),
-        quantization
-      })
-      const payload = extractNotebookPayload(result, colabModelId.trim())
-      triggerJsonDownload(payload.filename, payload.json)
-      if (mountedRef.current) {
-        setStatusNotice(
-          t('ceruden.settings.runners.colabReady', 'Exported Colab L4 notebook: {{file}}', {
-            file: payload.filename
+    await runWithCleanup(
+      async () => {
+        try {
+          const result = await runnersApi.generateColabNotebook({
+            modelId: colabModelId.trim(),
+            quantization
           })
-        )
+          const payload = extractNotebookPayload(result, colabModelId.trim())
+          triggerJsonDownload(payload.filename, payload.json)
+          if (mountedRef.current) {
+            setStatusNotice(
+              t('ceruden.settings.runners.colabReady', 'Exported Colab L4 notebook: {{file}}', {
+                file: payload.filename
+              })
+            )
+          }
+        } catch (err) {
+          if (mountedRef.current) {
+            setError(
+              formatBridgeError(
+                err,
+                t('ceruden.settings.runners.colabError', 'Could not export Colab notebook.')
+              )
+            )
+          }
+        }
+      },
+      () => {
+        if (mountedRef.current) {
+          setExporting(false)
+        }
       }
-    } catch (err) {
-      if (mountedRef.current) {
-        setError(
-          formatBridgeError(
-            err,
-            t('ceruden.settings.runners.colabError', 'Could not export Colab notebook.')
-          )
-        )
-      }
-    } finally {
-      if (mountedRef.current) {
-        setExporting(false)
-      }
-    }
+    )
   }, [colabModelId, exporting, mountedRef, quantization, runnersApi, t])
 
   if (!bridgeAvailable) {
