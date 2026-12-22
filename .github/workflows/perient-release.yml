@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: perient-release-${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
@@ -101,9 +102,20 @@ jobs:
           pnpm run build:cli
           pnpm run verify:cli-bin
 
+  # SSH hosts and cloud computers run this server; an app packaged without it cannot reach either.
+  cerudend-template:
+    name: Server template
+    needs: preflight
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/qualified-cerudend-template.yml
+    with:
+      ref: ${{ github.sha }}
+
   build-macos:
     name: Build macOS (${{ matrix.arch }})
-    needs: preflight
+    needs: [preflight, cerudend-template]
     strategy:
       fail-fast: false
       matrix:
@@ -116,6 +128,7 @@ jobs:
     timeout-minutes: 90
     env:
       CERUDEN_BACKGROUND_LAUNCH: '1'
+      CERUDEN_REQUIRE_CERUDEND_TEMPLATE: '1'
       NODE_OPTIONS: --max-old-space-size=4096
       ALLOW_UNSIGNED: ${{ needs.preflight.outputs.allow_unsigned }}
     steps:
@@ -182,6 +195,13 @@ jobs:
 
       - name: Verify CLI binaries
         run: pnpm run verify:cli-bin
+
+      # After the bundle build, so nothing that cleans out/ can drop it.
+      - name: Download the server template
+        uses: actions/download-artifact@v8
+        with:
+          name: cerudend-template
+          path: out/cerudend-template
 
       - name: Prepare Electron native runtime and pinned Node
         shell: bash
@@ -275,11 +295,12 @@ jobs:
 
   build-windows:
     name: Build Windows (x64)
-    needs: preflight
+    needs: [preflight, cerudend-template]
     runs-on: windows-latest
     timeout-minutes: 90
     env:
       CERUDEN_BACKGROUND_LAUNCH: '1'
+      CERUDEN_REQUIRE_CERUDEND_TEMPLATE: '1'
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - name: Checkout repository
@@ -323,6 +344,13 @@ jobs:
       - name: Verify CLI binaries
         run: pnpm run verify:cli-bin
 
+      # After the bundle build, so nothing that cleans out/ can drop it.
+      - name: Download the server template
+        uses: actions/download-artifact@v8
+        with:
+          name: cerudend-template
+          path: out/cerudend-template
+
       - name: Prepare Electron native runtime
         run: node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
 
@@ -349,11 +377,12 @@ jobs:
 
   build-linux:
     name: Build Linux (x64)
-    needs: preflight
+    needs: [preflight, cerudend-template]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
       CERUDEN_BACKGROUND_LAUNCH: '1'
+      CERUDEN_REQUIRE_CERUDEND_TEMPLATE: '1'
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - name: Checkout repository
@@ -385,6 +414,13 @@ jobs:
 
       - name: Verify CLI binaries
         run: pnpm run verify:cli-bin
+
+      # After the bundle build, so nothing that cleans out/ can drop it.
+      - name: Download the server template
+        uses: actions/download-artifact@v8
+        with:
+          name: cerudend-template
+          path: out/cerudend-template
 
       - name: Prepare Electron native runtime
         run: node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
