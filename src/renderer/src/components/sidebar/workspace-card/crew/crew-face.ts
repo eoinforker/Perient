@@ -3,8 +3,8 @@ import { getWorktreeHostIdentity } from '../../../../../../shared/worktree/host-
 import { WORKSPACE_GLYPHS, type WorkspaceGlyphId } from './workspace-glyph-art'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 
-// SAFETY: Object.keys of a const record are exactly its keys.
-const CREW_FACES = Object.keys(WORKSPACE_GLYPHS) as WorkspaceGlyphId[]
+const isGlyphId = (id: string): id is WorkspaceGlyphId => Object.hasOwn(WORKSPACE_GLYPHS, id)
+const CREW_FACES = Object.keys(WORKSPACE_GLYPHS).filter(isGlyphId)
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i
 
