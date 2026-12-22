@@ -4324,23 +4324,6 @@
       "pluginCommandKeybindings": {
         "group": "Eklentiler"
       },
-      "feedback": {
-        "image": {
-          "attachments": {
-            "fallbackName": "Görsel eki",
-            "unsupportedType": "{{fileName}} desteklenen bir görsel türü değil.",
-            "empty": "{{fileName}} boş.",
-            "tooLarge": "{{fileName}}, {{maxSize}} boyutundan büyük.",
-            "tooMany": "En fazla {{maxCount}} görsel ekleyebilirsiniz.",
-            "totalTooLarge": "{{fileName}}, eklerin toplam boyutunun {{maxSize}} sınırını aşmasına neden olur.",
-            "dimensionsTooLarge": "{{fileName}}, güvenli önizleme için boyutları çok büyük.",
-            "invalidImage": "{{fileName}} geçerli, desteklenen bir görsel değil.",
-            "additionalErrors_one": "{{count}} ek görsel eklenemedi.",
-            "additionalErrors_other": "{{count}} ek görsel eklenemedi.",
-            "compressed": "{{fileName}}, ek boyutu sınırına uyması için {{originalSize}} boyutundan {{size}} boyutuna sıkıştırıldı."
-          }
-        }
-      },
       "activateAiVaultStructuredSession": {
         "gone": "Bu sohbet artık bu sunucuda değil, bu yüzden burada yeniden açılamıyor.",
         "hostCannotOpen": "Ceruden güncellenene kadar bu sohbet yeniden açılamaz.",
@@ -9221,27 +9204,11 @@
         },
         "SidebarFeedbackDialog": {
           "8bf619e4cf": "İptal",
-          "8de03e23c5": "Yalnızca yazdığınız geri bildirimle gönderin veya GitHub kimliğinizi eklemek için `gh` bağlayın.",
-          "d20439c560": "GitHub kimliği kontrol ediliyor…",
-          "5b120b9634": "Anonim olarak gönder",
-          "c9e5ea0791": "GitHub:",
           "d46ddd66fc": "Neyi geliştirebiliriz?",
           "d245c4ef6c": "GitHub issue'ları",
-          "9b33530b3d": "Bize ulaşmanın diğer yolları",
-          "a828fa4aee": "Neyin işe yaradığını, neyin bozuk olduğunu veya Ceruden'nın bundan sonra ne yapması gerektiğini paylaşın.",
           "0eb643f07f": "Geri Bildirim Gönder",
-          "60b721e857": "Geri bildirim gönderilemedi. Lütfen tekrar deneyin.",
-          "7a46c228b8": "Geri bildiriminiz için teşekkürler.",
-          "f2e42e1307": "Gönder",
-          "69969ba364": "Gönderiliyor…",
-          "imageReadFailed": "Eklenen görseller okunamadı. Tekrar eklemeyi deneyin.",
-          "attachWhileSending": "Daha fazla görsel eklemeden önce mevcut geri bildirimin gönderilmesinin tamamlanmasını bekleyin.",
-          "imagesNotDelivered": "Geri bildirim gönderildi, ancak görsellerin iletildiği doğrulanamadı.",
-          "imagesRejected": "Geri bildirim gönderildi. Ekran görüntüleriniz yüklenemeyecek kadar büyük olduğundan eklenmedi.",
-          "imagesNotIncluded": "Geri bildirim gönderildi. Ekran görüntüleriniz yüklenemediği için eklenmedi.",
           "updateFirstTitle": "Önce Ceruden güncellensin mi?",
           "updateFirstDescription": "Yeni sürüm {{version}} çıktı ve bu sorunu zaten düzeltmiş olabilir.",
-          "updateFirstScreenshotsLost": "Ekran görüntüleri yeniden başlatmadan sonra korunmaz.",
           "sendAnyway": "Yine de gönder",
           "updateFirstStopped": "Güncelleme tamamlanamadı.",
           "updateFirstTextKept": "Bir sonraki geri bildiriminizde metniniz yerinde olacak."
@@ -10087,12 +10054,6 @@
           "developer": "Geliştirici",
           "parkTerminal": "Terminali park et"
         },
-        "SidebarFeedbackImageAttachments": {
-          "screenshotsHint": "En fazla {{count}} ekran görüntüsü ekleyin; toplam {{maxSize}}",
-          "attachImages": "Ekle",
-          "preparing": "Ekler hazırlanıyor…",
-          "removeImage": "{{fileName}} kaldır"
-        },
         "WorkspaceKanbanSearchField": {
           "bdb753c78d": "Eşleşen çalışma alanı yok",
           "c0cd6bdf6c": "Çalışma alanlarında ara",
@@ -10850,10 +10811,7 @@
           "cbe55e4d48": "Explorer'da Göster",
           "71e5d9feae": "Dosya Yöneticisinde Göster",
           "installDescription": {
-            "darwin": "`ceruden` komutunu /usr/local/bin içine kaydedin.",
-            "linux": "`ceruden-ide` komutunu ~/.local/bin içine kaydedin.",
-            "unsupported": "CLI kaydı bu platformda henüz kullanılamıyor.",
-            "win32": "`ceruden` komutunu kullanıcı PATH’inize kaydedin."
+            "unsupported": "CLI kaydı bu platformda henüz kullanılamıyor."
           }
         },
         "CliSkillRuntimeSetup": {
@@ -18836,8 +18794,6 @@
           "aa97420ba4": "Kurulum bağlantısını kopyala",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "Bu indirme QR kodunu telefonunuzun kamerasıyla tarayın. Ceruden Mobile zaten yüklü mü? Eşleştirme QR kodu için 2. adıma geçin.",
-          "0d9b33299e": "Uygulamayı indirin.",
           "92ddfdfa1f": "Adım 1/2",
           "ff48d9d520": "Başka bir cihaz eşleştir",
           "f9cbf4bb53": "Cihazı iptal et",
@@ -18846,7 +18802,6 @@
           "266c18c105": "Kaldığınız yerden devam etmek için Ceruden Mobile'ı açın veya başka bir cihaz eşleştirin.",
           "5410d55d79": "Ceruden Mobile",
           "10d27b4cba": "Başlayın",
-          "da1d5e5ed0": "Şunlarda kullanılabilir",
           "ec0607bf66": "Desteklenen mobil platformlar",
           "b4ccce5cb7": "Ceruden'yı telefonunuzdan kontrol edin. Masanızdan uzaktayken ajanlarınızı kontrol edin, değişiklikleri inceleyin ve görevler başlatın.",
           "cd4e5e816f": "Çalışma alanlarınız, cebinizde.",
@@ -18866,9 +18821,6 @@
           "pairThisComputer": "Bu bilgisayarı eşleştirin.",
           "directAddressDisclosure": "Yerel bağlantı",
           "directAddressHint": "Wi-Fi veya Tailscale üzerinden daha hızlı bir yakın bağlantı seçin. Uzaktayken Relay çalışmaya devam eder.",
-          "androidHelp": {
-            "guide": "Kurulum kılavuzu"
-          },
           "openAppAndScan": "Ceruden Mobile'ı açın, <strong>Masaüstünü Eşleştir</strong> seçeneğine dokunun ve kodu tarayın."
         },
         "MobilePage": {
@@ -18895,14 +18847,6 @@
           "96d651cb87": "Terminal oturumu",
           "93217b41c1": "Worktree listesi",
           "89c7713645": "Ceruden Mobile ana ekranı"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "APK indir",
-              "openAppStore": "App Store'u aç"
-            }
-          }
         },
         "slides": {
           "HomeSlide": {
@@ -22024,8 +21968,6 @@
         }
       },
       "taskPageEmptyState": {
-        "noProjectSourcesTitle": "Proje kaynağı seçilmedi",
-        "noProjectSourcesDescription": "Ceruden'nın görevleri hangi sunucudan/hesaptan alacağını bilmesi için en az bir proje kaynağı seçin.",
         "noMatchingGitHubWorkTitle": "Eşleşen GitHub işi yok",
         "changeQueryDescription": "Sorguyu değiştirin veya temizleyin.",
         "noGitLabIssuesTitle": "GitLab sorunu yok",
@@ -22173,8 +22115,7 @@
         },
         "PluginListRow": {
           "official": "Resmi"
-        },
-        "PluginListGroup": {}
+        }
       },
       "terminalPane": {
         "useManualTerminalWorktreeParking": {
@@ -22233,8 +22174,6 @@
           "reconnectHeading": "Ceruden'da yeniden oturum açın",
           "reconnectCopy": "Hesabınız üzerinden paylaşılan artifact'leri görüntülemek ve yönetmek için yeniden oturum açın.",
           "signInAgainAction": "Yeniden oturum aç",
-          "unconfiguredCopy": "Ceruden hesap girişi bu makinede henüz yapılandırılmadı.",
-          "openAccountSettings": "Hesap ayarlarını aç",
           "deleteManyDescription_one": "{{count}} artifact'e artık herkese açık bağlantısı üzerinden erişilemeyecek.",
           "deleteManyDescription_other": "{{count}} artifact'e artık herkese açık bağlantıları üzerinden erişilemeyecek.",
           "deleteNamedFailed": "“{{name}}” silinemedi.",
@@ -29151,7 +29090,6 @@
     "language": {
       "back": "Diller",
       "requestPrompt": "Ceruden'nın hangi dili desteklemesini istersiniz?",
-      "requestError": "İsteğiniz kaydedilemedi. Tekrar deneyin.",
       "retry": "Yeniden dene",
       "requestAction": "Dil iste",
       "title": "Görüntüleme dili",
@@ -34974,7 +34912,6 @@
     "description": "Yerleşik diller ve topluluk çevirileri. Çevrilmemiş metinler İngilizce gösterilir.",
     "continue": "Devam et",
     "done": "Tamam",
-    "requestRecorded": "Dil isteği kaydedildi.",
     "nowUsing": "Artık {{language}} kullanılıyor",
     "switchBack": "Geri dön",
     "changeFailed": "Dil değiştirilemedi. Yeniden deneyin.",

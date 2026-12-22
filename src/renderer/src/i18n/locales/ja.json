@@ -3269,23 +3269,6 @@
       "pluginCommandKeybindings": {
         "group": "プラグイン"
       },
-      "feedback": {
-        "image": {
-          "attachments": {
-            "fallbackName": "画像の添付",
-            "unsupportedType": "{{fileName}} は対応していない画像形式です。",
-            "empty": "{{fileName}} は空です。",
-            "tooLarge": "{{fileName}} は {{maxSize}} を超えています。",
-            "tooMany": "画像は最大 {{maxCount}} 件まで添付できます。",
-            "dimensionsTooLarge": "{{fileName}} は画像サイズが大きすぎるため、安全にプレビューできません。",
-            "invalidImage": "{{fileName}} は有効な画像として読み取れません。",
-            "additionalErrors_other": "ほかに {{count}} 件の画像を添付できませんでした。",
-            "totalTooLarge": "{{fileName}} を追加すると添付ファイルの合計が {{maxSize}} を超えます。",
-            "compressed": "{{fileName}} を添付ファイルの上限に収めるため、{{originalSize}} から {{size}} に圧縮しました。",
-            "additionalErrors_one": "追加の {{count}} 枚の画像を添付できませんでした。"
-          }
-        }
-      },
       "activateAiVaultStructuredSession": {
         "gone": "このチャットはこのホスト上に存在しないため、ここで再度開くことはできません。",
         "hostCannotOpen": "Ceruden が更新されるまで、このチャットを再度開くことはできません。",
@@ -8121,27 +8104,11 @@
         },
         "SidebarFeedbackDialog": {
           "8bf619e4cf": "キャンセル",
-          "8de03e23c5": "入力したフィードバックのみを送信するか、「gh」に接続して GitHub ID を含めます。",
-          "d20439c560": "GitHub ID を確認しています…",
-          "5b120b9634": "匿名で送信",
-          "c9e5ea0791": "GitHub:",
           "d46ddd66fc": "何を改善できるでしょうか?",
           "d245c4ef6c": "GitHub Issue",
-          "9b33530b3d": "その他の連絡方法",
-          "a828fa4aee": "何が機能しているのか、何が壊れているのか、Ceruden が次に何をすべきかを共有します。",
           "0eb643f07f": "フィードバックを送信する",
-          "60b721e857": "フィードバックの送信に失敗しました。もう一度試す。",
-          "7a46c228b8": "フィードバックありがとうございます。",
-          "f2e42e1307": "送信",
-          "69969ba364": "送信中…",
-          "imageReadFailed": "添付された画像を読み取れませんでした。もう一度添付してください。",
-          "attachWhileSending": "現在のフィードバックの送信が完了してから、画像を追加してください。",
-          "imagesNotDelivered": "フィードバックを送信しましたが、画像が届いたかどうかは確認できませんでした。",
-          "imagesNotIncluded": "フィードバックを送信しました。スクリーンショットをアップロードできなかったため、含まれていません。",
-          "imagesRejected": "フィードバックを送信しました。スクリーンショットが大きすぎてアップロードできなかったため、含まれていません。",
           "updateFirstTitle": "先に Ceruden をアップデートしますか？",
           "updateFirstDescription": "新しいバージョン {{version}} が公開されており、すでに修正されている可能性があります。",
-          "updateFirstScreenshotsLost": "再起動するとスクリーンショットは保持されません。",
           "sendAnyway": "このまま送信",
           "updateFirstStopped": "アップデートが完了しませんでした。",
           "updateFirstTextKept": "次にフィードバックを送信するときに、入力したテキストが戻ります。"
@@ -9045,12 +9012,6 @@
           "developer": "開発者",
           "parkTerminal": "ターミナルを退避"
         },
-        "SidebarFeedbackImageAttachments": {
-          "preparing": "添付ファイルを準備しています…",
-          "attachImages": "Attach",
-          "removeImage": "{{fileName}} を削除",
-          "screenshotsHint": "スクリーンショットを最大 {{count}} 件、合計 {{maxSize}} まで添付できます"
-        },
         "WorkspaceKanbanSearchField": {
           "bdb753c78d": "一致するワークスペースはありません",
           "c0cd6bdf6c": "ワークスペースの検索",
@@ -9762,10 +9723,7 @@
           "installFailureConflictRemedy": "{{value0}} を削除して、不要になった場合は再度登録してください。",
           "71e5d9feae": "ファイルマネージャーで表示",
           "installDescription": {
-            "darwin": "`ceruden` を /usr/local/bin に登録します。",
-            "linux": "`ceruden-ide` を ~/.local/bin に登録します。",
-            "unsupported": "CLI 登録はこのプラットフォームではまだ利用できません。",
-            "win32": "`ceruden` をユーザーの PATH に登録します。"
+            "unsupported": "CLI 登録はこのプラットフォームではまだ利用できません。"
           }
         },
         "CliSkillRuntimeSetup": {
@@ -17766,8 +17724,6 @@
           "aa97420ba4": "インストールリンクをコピーする",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "スマートフォンのカメラでこのダウンロード用QRコードをスキャンしてください。すでにCeruden Mobileをお持ちですか？ステップ2に進むとペアリング用QRコードが表示されます。",
-          "0d9b33299e": "アプリをダウンロード。",
           "92ddfdfa1f": "ステップ 1/2",
           "ff48d9d520": "別のデバイスをペアリングする",
           "f9cbf4bb53": "デバイスを取り消します",
@@ -17776,7 +17732,6 @@
           "266c18c105": "Ceruden Mobile を開いて中断したところから再開するか、別のデバイスをペアリングします。",
           "5410d55d79": "Ceruden モバイル",
           "10d27b4cba": "始めましょう",
-          "da1d5e5ed0": "で利用可能",
           "ec0607bf66": "サポートされているモバイルプラットフォーム",
           "b4ccce5cb7": "スマートフォンから Ceruden をコントロールします。デスクから離れていても、Agent の状況を確認し、変更を確認し、タスクを開始できます。",
           "cd4e5e816f": "ワークスペースをポケットに。",
@@ -17796,9 +17751,6 @@
           "pairThisMac": "この Mac をペアリングします。",
           "pairThisPc": "この PC をペアリングします。",
           "pairThisComputer": "このコンピュータをペアリングします。",
-          "androidHelp": {
-            "guide": "インストールガイド"
-          },
           "openAppAndScan": "Ceruden Mobile を開き、<strong>デスクトップのペアリング</strong>をタップしてコードをスキャンしてください。"
         },
         "MobilePage": {
@@ -17825,14 +17777,6 @@
           "96d651cb87": "ターミナルセッション",
           "93217b41c1": "ワークツリーリスト",
           "89c7713645": "Ceruden モバイルのホーム画面"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "APK をダウンロード",
-              "openAppStore": "App Store を開く"
-            }
-          }
         },
         "slides": {
           "HomeSlide": {
@@ -20954,8 +20898,6 @@
         }
       },
       "taskPageEmptyState": {
-        "noProjectSourcesTitle": "プロジェクトのソースが選択されていません",
-        "noProjectSourcesDescription": "タスクの取得元となるホストとアカウントを Ceruden が判断できるように、プロジェクトのソースを 1 つ以上選択してください。",
         "noMatchingGitHubWorkTitle": "一致する GitHub の作業はありません",
         "changeQueryDescription": "検索条件を変更するか、クリアしてください。",
         "noGitLabIssuesTitle": "GitLab の Issue はありません",
@@ -21095,7 +21037,6 @@
           "clearSearch": "検索をクリア",
           "notInstalled": "未インストール"
         },
-        "PluginListGroup": {},
         "PluginListRow": {
           "official": "公式"
         }
@@ -21139,8 +21080,6 @@
           "reconnectHeading": "Ceruden に再度サインインします",
           "reconnectCopy": "アカウントを通じて共有されたアーティファクトを表示および管理するには、再度サインインします。",
           "signInAgainAction": "再度サインインしてください",
-          "unconfiguredCopy": "このマシンでは Ceruden アカウントのサインインがまだ設定されていません。",
-          "openAccountSettings": "アカウント設定を開く",
           "deleteManyDescription_other": "{{count}} 件のアーティファクトは、公開リンクで利用できなくなります。",
           "deleteNamedFailed": "「{{name}}」を削除できませんでした。",
           "deleteBatchStopped_other": "「{{name}}」を削除できませんでした。残りの {{count}} 件は削除されていません。",
@@ -29087,7 +29026,6 @@
     "language": {
       "back": "言語",
       "requestPrompt": "Cerudenに対応してほしい言語は何ですか？",
-      "requestError": "リクエストを記録できませんでした。再試行してください。",
       "retry": "再試行",
       "requestAction": "言語をリクエスト",
       "title": "表示言語",
@@ -35073,7 +35011,6 @@
     "description": "組み込みの言語とコミュニティ翻訳です。翻訳されていないテキストは英語のまま表示されます。",
     "continue": "続行",
     "done": "完了",
-    "requestRecorded": "言語のリクエストを記録しました。",
     "nowUsing": "{{language}} を使用中",
     "switchBack": "元の言語に戻す",
     "changeFailed": "言語を変更できませんでした。もう一度お試しください。",

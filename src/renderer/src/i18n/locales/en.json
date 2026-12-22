@@ -4418,23 +4418,6 @@
       "pluginCommandKeybindings": {
         "group": "Plugins"
       },
-      "feedback": {
-        "image": {
-          "attachments": {
-            "fallbackName": "Image attachment",
-            "unsupportedType": "{{fileName}} is not a supported image type.",
-            "empty": "{{fileName}} is empty.",
-            "tooLarge": "{{fileName}} is larger than {{maxSize}}.",
-            "tooMany": "You can attach up to {{maxCount}} images.",
-            "totalTooLarge": "{{fileName}} would bring the attachments over {{maxSize}} in total.",
-            "dimensionsTooLarge": "{{fileName}} has dimensions that are too large to preview safely.",
-            "invalidImage": "{{fileName}} is not a valid supported image.",
-            "additionalErrors_one": "{{count}} additional image could not be attached.",
-            "additionalErrors_other": "{{count}} additional images could not be attached.",
-            "compressed": "{{fileName}} was compressed from {{originalSize}} to {{size}} to fit the attachment limit."
-          }
-        }
-      },
       "activateAiVaultStructuredSession": {
         "gone": "This chat is no longer on this host, so it cannot be reopened here.",
         "hostCannotOpen": "This chat can't be reopened until Ceruden is updated.",
@@ -9322,27 +9305,11 @@
         },
         "SidebarFeedbackDialog": {
           "8bf619e4cf": "Cancel",
-          "8de03e23c5": "Submit with your typed feedback only, or connect `gh` to include GitHub identity.",
-          "d20439c560": "Checking GitHub identity…",
-          "5b120b9634": "Submit anonymously",
-          "c9e5ea0791": "GitHub:",
           "d46ddd66fc": "What could we improve?",
           "d245c4ef6c": "GitHub issues",
-          "9b33530b3d": "Other ways to reach us",
-          "a828fa4aee": "Share what's working, what's broken, or what Ceruden should do next.",
           "0eb643f07f": "Send Feedback",
-          "60b721e857": "Failed to submit feedback. Please try again.",
-          "7a46c228b8": "Thanks for the feedback.",
-          "f2e42e1307": "Send",
-          "69969ba364": "Sending…",
-          "imageReadFailed": "Could not read the attached images. Try attaching them again.",
-          "attachWhileSending": "Wait for the current feedback to finish sending before attaching more images.",
-          "imagesNotDelivered": "Feedback sent, but image delivery could not be confirmed.",
-          "imagesRejected": "Feedback sent. Your screenshots were too large to upload and were not included.",
-          "imagesNotIncluded": "Feedback sent. Your screenshots could not be uploaded and were not included.",
           "updateFirstTitle": "Update Ceruden first?",
           "updateFirstDescription": "New version {{version}} is out and may already fix this.",
-          "updateFirstScreenshotsLost": "Screenshots won't be kept after the restart.",
           "sendAnyway": "Send anyway",
           "updateFirstStopped": "The update didn't finish.",
           "updateFirstTextKept": "Your text will be back the next time you send feedback.",
@@ -10193,12 +10160,6 @@
           "developer": "Developer",
           "parkTerminal": "Park terminal"
         },
-        "SidebarFeedbackImageAttachments": {
-          "screenshotsHint": "Attach up to {{count}} screenshots, {{maxSize}} total",
-          "attachImages": "Attach",
-          "preparing": "Preparing attachments…",
-          "removeImage": "Remove {{fileName}}"
-        },
         "WorkspaceKanbanSearchField": {
           "bdb753c78d": "No workspaces match",
           "c0cd6bdf6c": "Search workspaces",
@@ -10948,10 +10909,7 @@
           "cbe55e4d48": "Show in Explorer",
           "71e5d9feae": "Show in file manager",
           "installDescription": {
-            "darwin": "Register `ceruden` in /usr/local/bin.",
-            "linux": "Register `ceruden-ide` in ~/.local/bin.",
-            "unsupported": "CLI registration is not yet available on this platform.",
-            "win32": "Register `ceruden` in your user PATH."
+            "unsupported": "CLI registration is not yet available on this platform."
           }
         },
         "CliSkillRuntimeSetup": {
@@ -18940,8 +18898,6 @@
           "aa97420ba4": "Copy install link",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "Scan this download QR with your phone's camera. Already have Ceruden Mobile? Continue to step 2 for the pairing QR.",
-          "0d9b33299e": "Download the app.",
           "92ddfdfa1f": "Step 1 of 2",
           "ff48d9d520": "Pair another device",
           "f9cbf4bb53": "Revoke device",
@@ -18950,7 +18906,6 @@
           "266c18c105": "Open Ceruden Mobile to pick up where you left off, or pair another device.",
           "5410d55d79": "Ceruden Mobile",
           "10d27b4cba": "Get started",
-          "da1d5e5ed0": "Available on",
           "ec0607bf66": "Supported mobile platforms",
           "b4ccce5cb7": "Control Ceruden from your phone. Check on agents, review changes, and kick off tasks while you're away from your desk.",
           "cd4e5e816f": "Your workspaces, in your pocket.",
@@ -18970,9 +18925,6 @@
           "pairThisComputer": "Pair this computer.",
           "directAddressDisclosure": "Local connection",
           "directAddressHint": "Choose a faster nearby connection over Wi-Fi or Tailscale. Relay still works when you’re away.",
-          "androidHelp": {
-            "guide": "Install guide"
-          },
           "openAppAndScan": "Open Ceruden Mobile, tap <strong>Pair Desktop</strong>, and scan the code."
         },
         "MobilePage": {
@@ -18999,14 +18951,6 @@
           "96d651cb87": "Terminal session",
           "93217b41c1": "Worktree list",
           "89c7713645": "Ceruden Mobile home screen"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "Download APK",
-              "openAppStore": "Open App Store"
-            }
-          }
         },
         "slides": {
           "HomeSlide": {
@@ -22131,8 +22075,6 @@
         }
       },
       "taskPageEmptyState": {
-        "noProjectSourcesTitle": "No project sources selected",
-        "noProjectSourcesDescription": "Select at least one project source so Ceruden knows which host/account to fetch tasks from.",
         "noMatchingGitHubWorkTitle": "No matching GitHub work",
         "changeQueryDescription": "Change the query or clear it.",
         "noGitLabIssuesTitle": "No GitLab issues",
@@ -22278,7 +22220,6 @@
           "clearSearch": "Clear search",
           "notInstalled": "Not installed"
         },
-        "PluginListGroup": {},
         "PluginListRow": {
           "official": "Official"
         }
@@ -22348,8 +22289,6 @@
           "reconnectHeading": "Sign in to Ceruden again",
           "reconnectCopy": "Sign in again to view and manage the artifacts shared through your account.",
           "signInAgainAction": "Sign in again",
-          "unconfiguredCopy": "Ceruden account sign-in is not configured on this machine yet.",
-          "openAccountSettings": "Open account settings",
           "deleteManyDescription_one": "{{count}} artifact will no longer be available at its public link.",
           "deleteManyDescription_other": "{{count}} artifacts will no longer be available at their public links.",
           "deleteNamedFailed": "Could not delete “{{name}}”.",
@@ -29595,7 +29534,6 @@
     "language": {
       "back": "Languages",
       "requestPrompt": "Which language would you like Ceruden to support?",
-      "requestError": "Could not record your request. Try again.",
       "retry": "Retry",
       "requestAction": "Request language",
       "title": "Display language",
@@ -35354,7 +35292,6 @@
     "description": "Built-in languages and community translations. Untranslated text stays in English.",
     "continue": "Continue",
     "done": "Done",
-    "requestRecorded": "Language request recorded.",
     "nowUsing": "Now using {{language}}",
     "switchBack": "Switch back",
     "changeFailed": "Could not change language. Try again.",
@@ -36642,31 +36579,6 @@
       }
     },
     "settings": {
-      "cloud": {
-        "statusError": "Could not read Ceruden Cloud status.",
-        "title": "Ceruden Cloud Sandboxes",
-        "description": "Laptop-closed agent and bot execution over end-to-end encrypted phone pairing.",
-        "ready": "Ready",
-        "idle": "Idle",
-        "refresh": "Refresh cloud sandboxes",
-        "profileLabel": "Execution profile",
-        "profileDescription": "Pick Cloudflare, Fly, BYO-SSH, or Tailscale to run agents while your laptop sleeps.",
-        "nameLabel": "Sandbox name",
-        "namePlaceholder": "Sandbox name",
-        "repoLabel": "Repository URL",
-        "repoPlaceholder": "Optional git repo URL",
-        "regionLabel": "Region",
-        "createError": "Could not start cloud sandbox.",
-        "start": "Start sandbox",
-        "activeListTitle": "Active sandboxes",
-        "activeListDescription": "Scan or copy the E2EE pairing URI to steer running sandboxes from your phone.",
-        "empty": "No cloud sandboxes running.",
-        "qr": "QR",
-        "copyPairing": "Copy pairing URI",
-        "stopError": "Could not stop cloud sandbox.",
-        "stop": "Stop",
-        "qrAlt": "Phone pairing QR for {{name}}"
-      },
       "bridgePending": "Bridge pending",
       "runners": {
         "probeError": "Could not probe local runner.",

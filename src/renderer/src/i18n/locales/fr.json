@@ -3962,24 +3962,6 @@
       "pluginCommandKeybindings": {
         "group": "Plugins"
       },
-      "feedback": {
-        "image": {
-          "attachments": {
-            "fallbackName": "Pièce jointe image",
-            "unsupportedType": "{{fileName}} n'est pas un type d'image pris en charge.",
-            "empty": "{{fileName}} est vide.",
-            "tooLarge": "{{fileName}} dépasse {{maxSize}}.",
-            "tooMany": "Vous pouvez joindre jusqu'à {{maxCount}} images.",
-            "dimensionsTooLarge": "{{fileName}} a des dimensions trop grandes pour un aperçu sans risque.",
-            "invalidImage": "{{fileName}} n'est pas une image valide prise en charge.",
-            "additionalErrors_one": "{{count}} image supplémentaire n'a pas pu être jointe.",
-            "additionalErrors_other": "{{count}} images supplémentaires n'ont pas pu être jointes.",
-            "additionalErrors_many": "{{count}} images supplémentaires n'ont pas pu être jointes.",
-            "totalTooLarge": "{{fileName}} ferait dépasser {{maxSize}} au total pour les pièces jointes.",
-            "compressed": "{{fileName}} a été compressé de {{originalSize}} à {{size}} pour respecter la limite des pièces jointes."
-          }
-        }
-      },
       "ephemeralVmWorktreeCreation": {
         "sparseCheckoutUnsupported": "Les recettes à racine provisionnée ne prennent pas en charge le sparse checkout.",
         "hostLocalProjectUnsupported": "Les VM éphémères nécessitent un projet doté d’un dépôt distant Git réseau, comme GitHub. Ajoutez-en un à ce dépôt, puis réessayez après une nouvelle vérification par Ceruden, ce qui peut prendre quelques minutes.",
@@ -8977,27 +8959,11 @@
         },
         "SidebarFeedbackDialog": {
           "8bf619e4cf": "Annuler",
-          "8de03e23c5": "Envoyez avec votre commentaire texte uniquement, ou connectez `gh` pour inclure votre identité GitHub.",
-          "d20439c560": "Vérification de l'identité GitHub…",
-          "5b120b9634": "Envoyer anonymement",
-          "c9e5ea0791": "GitHub :",
           "d46ddd66fc": "Que pouvons-nous améliorer ?",
           "d245c4ef6c": "Issues GitHub",
-          "9b33530b3d": "Autres moyens de nous contacter",
-          "a828fa4aee": "Partagez ce qui fonctionne, ce qui est cassé, ou ce qu'Ceruden devrait faire ensuite.",
           "0eb643f07f": "Envoyer un commentaire",
-          "60b721e857": "Échec de l'envoi du commentaire. Réessayez.",
-          "7a46c228b8": "Merci pour votre commentaire.",
-          "f2e42e1307": "Envoyer",
-          "69969ba364": "Envoi…",
-          "imageReadFailed": "Impossible de lire les images jointes. Essayez de les joindre à nouveau.",
-          "attachWhileSending": "Attendez la fin de l'envoi du commentaire en cours avant de joindre d'autres images.",
-          "imagesNotDelivered": "Commentaire envoyé, mais la livraison des images n'a pas pu être confirmée.",
-          "imagesNotIncluded": "Commentaire envoyé. Vos captures d'écran n'ont pas pu être téléversées et n'ont pas été incluses.",
-          "imagesRejected": "Commentaire envoyé. Vos captures d'écran étaient trop volumineuses pour être téléversées et n'ont pas été incluses.",
           "updateFirstTitle": "Mettre à jour Ceruden d'abord ?",
           "updateFirstDescription": "La nouvelle version {{version}} est disponible et corrige peut-être déjà ce problème.",
-          "updateFirstScreenshotsLost": "Les captures d'écran ne seront pas conservées après le redémarrage.",
           "sendAnyway": "Envoyer quand même",
           "updateFirstStopped": "La mise à jour n'a pas abouti.",
           "updateFirstTextKept": "Votre texte sera là la prochaine fois que vous enverrez un commentaire."
@@ -9846,12 +9812,6 @@
           "developer": "Développeur",
           "parkTerminal": "Parquer le terminal"
         },
-        "SidebarFeedbackImageAttachments": {
-          "preparing": "Préparation des pièces jointes…",
-          "attachImages": "Joindre",
-          "removeImage": "Supprimer {{fileName}}",
-          "screenshotsHint": "Joignez jusqu'à {{count}} captures d'écran, {{maxSize}} au total"
-        },
         "WorkspaceKanbanSearchField": {
           "bdb753c78d": "Aucun espace de travail correspondant",
           "c0cd6bdf6c": "Rechercher des espaces de travail",
@@ -10624,10 +10584,7 @@
           "installFailureConflictRemedy": "Supprimez {{value0}} s'il n'est plus nécessaire, puis réenregistrez la CLI.",
           "71e5d9feae": "Afficher dans le Gestionnaire de fichiers",
           "installDescription": {
-            "darwin": "Enregistrer `ceruden` dans /usr/local/bin.",
-            "linux": "Enregistrer `ceruden-ide` dans ~/.local/bin.",
-            "unsupported": "L'enregistrement du CLI n'est pas encore disponible sur cette plateforme.",
-            "win32": "Enregistrer `ceruden` dans votre PATH utilisateur."
+            "unsupported": "L'enregistrement du CLI n'est pas encore disponible sur cette plateforme."
           }
         },
         "CliSkillRuntimeSetup": {
@@ -18684,8 +18641,6 @@
           "aa97420ba4": "Copier le lien d'installation",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "Scannez ce QR de téléchargement avec l’appareil photo de votre téléphone. Vous avez déjà Ceruden Mobile ? Passez à l’étape 2 pour le QR d’association.",
-          "0d9b33299e": "Téléchargez l’app.",
           "92ddfdfa1f": "Étape 1 sur 2",
           "ff48d9d520": "Appairer un autre appareil",
           "f9cbf4bb53": "Révoquer l'appareil",
@@ -18694,7 +18649,6 @@
           "266c18c105": "Ouvrez Ceruden Mobile pour reprendre là où vous en étiez, ou appairez un autre appareil.",
           "5410d55d79": "Ceruden Mobile",
           "10d27b4cba": "Commencer",
-          "da1d5e5ed0": "Disponible sur",
           "ec0607bf66": "Plateformes mobiles prises en charge",
           "b4ccce5cb7": "Pilotez Ceruden depuis votre téléphone. Suivez les agents, examinez les changements et lancez des tâches même loin de votre bureau.",
           "cd4e5e816f": "Vos espaces de travail, dans votre poche.",
@@ -18714,9 +18668,6 @@
           "pairThisComputer": "Appairez cet ordinateur.",
           "directAddressDisclosure": "Connexion locale",
           "directAddressHint": "Choisissez une connexion de proximité plus rapide via Wi-Fi ou Tailscale. Relay fonctionne toujours quand vous êtes loin.",
-          "androidHelp": {
-            "guide": "Guide d'installation"
-          },
           "openAppAndScan": "Ouvrez Ceruden Mobile, appuyez sur <strong>Appairer l'ordinateur</strong> et scannez le code."
         },
         "MobilePage": {
@@ -18743,14 +18694,6 @@
           "96d651cb87": "Session de terminal",
           "93217b41c1": "Liste des worktrees",
           "89c7713645": "Écran d'accueil d'Ceruden Mobile"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "Télécharger l'APK",
-              "openAppStore": "Ouvrir l'App Store"
-            }
-          }
         },
         "slides": {
           "HomeSlide": {
@@ -21915,8 +21858,6 @@
         }
       },
       "taskPageEmptyState": {
-        "noProjectSourcesTitle": "Aucune source de projet sélectionnée",
-        "noProjectSourcesDescription": "Sélectionnez au moins une source de projet pour qu'Ceruden sache sur quel hôte/compte récupérer les tâches.",
         "noMatchingGitHubWorkTitle": "Aucun travail GitHub correspondant",
         "changeQueryDescription": "Modifiez la requête ou effacez-la.",
         "noGitLabIssuesTitle": "Aucun ticket GitLab",
@@ -22060,7 +22001,6 @@
           "clearSearch": "Effacer la recherche",
           "notInstalled": "Non installé"
         },
-        "PluginListGroup": {},
         "PluginListRow": {
           "official": "Officiel"
         }
@@ -22122,8 +22062,6 @@
           "reconnectHeading": "Se reconnecter à Ceruden",
           "reconnectCopy": "Reconnectez-vous pour voir et gérer les artifacts partagés via votre compte.",
           "signInAgainAction": "Se reconnecter",
-          "unconfiguredCopy": "La connexion au compte Ceruden n'est pas encore configurée sur cette machine.",
-          "openAccountSettings": "Ouvrir les paramètres du compte",
           "deleteManyDescription_one": "{{count}} artefact ne sera plus disponible via son lien public.",
           "deleteManyDescription_other": "{{count}} artefacts ne seront plus disponibles via leurs liens publics.",
           "deleteManyDescription_many": "{{count}} artefacts ne seront plus disponibles via leurs liens publics.",
@@ -29757,7 +29695,6 @@
     "language": {
       "back": "Langues",
       "requestPrompt": "Quelle langue aimeriez-vous voir prise en charge par Ceruden ?",
-      "requestError": "Impossible d’enregistrer votre demande. Réessayez.",
       "retry": "Réessayer",
       "requestAction": "Demander une langue",
       "title": "Langue d’affichage",
@@ -35691,7 +35628,6 @@
     "description": "Langues intégrées et traductions de la communauté. Le texte non traduit reste en anglais.",
     "continue": "Continuer",
     "done": "Terminé",
-    "requestRecorded": "Demande de langue enregistrée.",
     "nowUsing": "Langue actuelle : {{language}}",
     "switchBack": "Revenir en arrière",
     "changeFailed": "Impossible de changer de langue. Réessayez.",

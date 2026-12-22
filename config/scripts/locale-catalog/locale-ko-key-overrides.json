@@ -3767,12 +3767,6 @@
   "auto.components.taskPageEmptyState.noMatchingGitHubWorkTitle": {
     "ko": "일치하는 GitHub 작업 없음"
   },
-  "auto.components.taskPageEmptyState.noProjectSourcesDescription": {
-    "ko": "Ceruden가 어느 호스트/계정에서 작업을 가져올지 알 수 있도록 프로젝트 소스를 하나 이상 선택하세요."
-  },
-  "auto.components.taskPageEmptyState.noProjectSourcesTitle": {
-    "ko": "선택한 프로젝트 소스 없음"
-  },
   "auto.components.taskSourceContextSummary.reconnectOrUpdateTitle": {
     "ko": "이 소스를 불러오려면 {{value0}}을(를) 다시 연결하거나 업데이트하세요."
   },

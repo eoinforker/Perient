@@ -4324,23 +4324,6 @@
       "pluginCommandKeybindings": {
         "group": "外掛"
       },
-      "feedback": {
-        "image": {
-          "attachments": {
-            "fallbackName": "圖片附件",
-            "unsupportedType": "{{fileName}} 不是受支援的圖片類型。",
-            "empty": "{{fileName}} 為空。",
-            "tooLarge": "{{fileName}} 大於 {{maxSize}}。",
-            "tooMany": "最多可附加 {{maxCount}} 張圖片。",
-            "totalTooLarge": "{{fileName}} 將使附件總大小超過 {{maxSize}}。",
-            "dimensionsTooLarge": "{{fileName}} 的尺寸過大，無法安全預覽。",
-            "invalidImage": "{{fileName}} 不是有效的受支援圖片。",
-            "additionalErrors_other": "還有 {{count}} 張圖片無法附加。",
-            "compressed": "已將 {{fileName}} 從 {{originalSize}} 壓縮到 {{size}}，以符合附件大小限制。",
-            "additionalErrors_one": "還有 {{count}} 張圖片無法附加。"
-          }
-        }
-      },
       "activateAiVaultStructuredSession": {
         "gone": "此聊天不再在此主機上，因此無法在此處重新開啟。",
         "hostCannotOpen": "在 Ceruden 更新之前，無法重新開啟此聊天。",
@@ -9226,27 +9209,11 @@
         },
         "SidebarFeedbackDialog": {
           "8bf619e4cf": "取消",
-          "8de03e23c5": "只送出你輸入的回饋；若要附上 GitHub 身分，請連結 `gh`。",
-          "d20439c560": "檢查 GitHub 身分…",
-          "5b120b9634": "匿名送出",
-          "c9e5ea0791": "GitHub：",
           "d46ddd66fc": "我們可以改進什麼？",
           "d245c4ef6c": "GitHub 議題",
-          "9b33530b3d": "其他聯絡我們的方式",
-          "a828fa4aee": "分享什麼是有效的、什麼是有問題的，或者 Ceruden 接下來應該做什麼。",
           "0eb643f07f": "傳送回饋",
-          "60b721e857": "送出回饋失敗，請再試一次。",
-          "7a46c228b8": "感謝你的回饋。",
-          "f2e42e1307": "傳送",
-          "69969ba364": "正在傳送…",
-          "imageReadFailed": "無法讀取附加的圖片。請重新附加。",
-          "attachWhileSending": "請等待目前回饋傳送完成，再附加更多圖片。",
-          "imagesNotDelivered": "回饋已傳送，但無法確認圖片已送達。",
-          "imagesRejected": "回饋已傳送。你的截圖過大，無法上傳，未包含在內。",
-          "imagesNotIncluded": "回饋已傳送。你的截圖無法上傳，未包含在內。",
           "updateFirstTitle": "先更新 Ceruden？",
           "updateFirstDescription": "新版本 {{version}} 已推出，可能已修正此問題。",
-          "updateFirstScreenshotsLost": "重新啟動後不會保留螢幕截圖。",
           "sendAnyway": "仍要傳送",
           "updateFirstStopped": "更新未完成。",
           "updateFirstTextKept": "下次傳送回饋時，你輸入的內容仍會保留。"
@@ -10092,12 +10059,6 @@
           "developer": "開發人員",
           "parkTerminal": "停駐終端機"
         },
-        "SidebarFeedbackImageAttachments": {
-          "screenshotsHint": "最多附加 {{count}} 張截圖，總計 {{maxSize}}",
-          "attachImages": "附加",
-          "preparing": "正在準備附件…",
-          "removeImage": "移除 {{fileName}}"
-        },
         "WorkspaceKanbanSearchField": {
           "bdb753c78d": "沒有符合的工作區",
           "c0cd6bdf6c": "搜尋工作區",
@@ -10847,10 +10808,7 @@
           "cbe55e4d48": "在檔案總管中顯示",
           "71e5d9feae": "在檔案總管中顯示",
           "installDescription": {
-            "darwin": "在 /usr/local/bin 中註冊 `ceruden`。",
-            "linux": "在 ~/.local/bin 中註冊 `ceruden-ide`。",
-            "unsupported": "此平台尚未提供 CLI 註冊功能。",
-            "win32": "在你的使用者 PATH 中註冊 `ceruden`。"
+            "unsupported": "此平台尚未提供 CLI 註冊功能。"
           }
         },
         "CliSkillRuntimeSetup": {
@@ -18838,8 +18796,6 @@
           "aa97420ba4": "複製安裝連結",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "用手機相機掃描此下載 QR 碼。已經安裝 Ceruden Mobile？繼續到第 2 步查看配對 QR 碼。",
-          "0d9b33299e": "下載 App。",
           "92ddfdfa1f": "第 1 步（共 2 步）",
           "ff48d9d520": "與另一台裝置配對",
           "f9cbf4bb53": "撤銷裝置",
@@ -18848,7 +18804,6 @@
           "266c18c105": "開啟 Ceruden Mobile 從上次中斷的地方繼續，或配對其他裝置。",
           "5410d55d79": "Ceruden Mobile",
           "10d27b4cba": "開始使用",
-          "da1d5e5ed0": "可用於",
           "ec0607bf66": "支援的手機平台",
           "b4ccce5cb7": "透過手機控制 Ceruden。離開辦公桌時，也能查看代理程式狀態、審查變更並啟動任務。",
           "cd4e5e816f": "你的工作區就在你的口袋裡。",
@@ -18868,9 +18823,6 @@
           "pairThisComputer": "配對這台電腦。",
           "directAddressDisclosure": "本機連線",
           "directAddressHint": "透過 Wi-Fi 或 Tailscale 選擇更快的近距離連線。外出時仍可使用 Relay。",
-          "androidHelp": {
-            "guide": "安裝指南"
-          },
           "openAppAndScan": "開啟 Ceruden Mobile，點選 <strong>配對電腦</strong>，然後掃描 QR 碼。"
         },
         "MobilePage": {
@@ -18897,14 +18849,6 @@
           "96d651cb87": "終端機工作階段",
           "93217b41c1": "工作樹清單",
           "89c7713645": "Ceruden Mobile 主螢幕"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "下載 APK",
-              "openAppStore": "開啟 App Store"
-            }
-          }
         },
         "slides": {
           "HomeSlide": {
@@ -22026,8 +21970,6 @@
         }
       },
       "taskPageEmptyState": {
-        "noProjectSourcesTitle": "未選擇專案來源",
-        "noProjectSourcesDescription": "請至少選擇一個專案來源，讓 Ceruden 知道要從哪個主機/帳戶取得任務。",
         "noMatchingGitHubWorkTitle": "沒有符合的 GitHub 工作",
         "changeQueryDescription": "變更查詢或清除它。",
         "noGitLabIssuesTitle": "沒有 GitLab 議題",
@@ -22175,8 +22117,7 @@
         },
         "PluginListRow": {
           "official": "官方"
-        },
-        "PluginListGroup": {}
+        }
       },
       "terminalPane": {
         "useManualTerminalWorktreeParking": {
@@ -22243,8 +22184,6 @@
           "reconnectHeading": "重新登入 Ceruden",
           "reconnectCopy": "重新登入即可檢視及管理透過你的帳戶分享的成品。",
           "signInAgainAction": "重新登入",
-          "unconfiguredCopy": "尚未在此電腦設定 Ceruden 帳戶登入。",
-          "openAccountSettings": "開啟帳戶設定",
           "deleteManyDescription_other": "{{count}} 個成品將無法再透過其公開連結存取。",
           "deleteNamedFailed": "無法刪除「{{name}}」。",
           "deleteBatchStopped_other": "無法刪除「{{name}}」。另有 {{count}} 個未刪除。",
@@ -29170,7 +29109,6 @@
     "language": {
       "back": "語言",
       "requestPrompt": "希望 Ceruden 支援哪種語言？",
-      "requestError": "無法記錄需求。請重試。",
       "retry": "重試",
       "requestAction": "申請語言支援",
       "title": "顯示語言",
@@ -35097,7 +35035,6 @@
     "description": "內建語言與社群翻譯。未翻譯的文字會維持英文。",
     "continue": "繼續",
     "done": "完成",
-    "requestRecorded": "已收到你的語言支援申請。",
     "nowUsing": "現在使用 {{language}}",
     "switchBack": "切換回去",
     "changeFailed": "無法變更語言，請再試一次。",

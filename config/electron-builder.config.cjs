@@ -1043,9 +1043,6 @@ module.exports = {
       ...commonExtraResources,
       worktreeCowCloneExtraResource,
       ...createPlatformRustHelperResources('darwin'),
-      ...(allowUnsignedRelease
-        ? [{ from: 'resources/darwin/unsigned-build', to: 'unsigned-build' }]
-        : []),
       ...createPackagedRuntimeNodeModuleResources('darwin'),
       {
         from: 'resources/darwin/bin/ceruden',

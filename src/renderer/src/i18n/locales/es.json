@@ -3333,24 +3333,6 @@
       "pluginCommandKeybindings": {
         "group": "Plugins"
       },
-      "feedback": {
-        "image": {
-          "attachments": {
-            "fallbackName": "Image attachment",
-            "unsupportedType": "{{fileName}} no es un tipo de imagen compatible.",
-            "empty": "{{fileName}} is empty.",
-            "tooLarge": "{{fileName}} es mayor que {{maxSize}}.",
-            "tooMany": "Puede adjuntar hasta {{maxCount}} imágenes.",
-            "dimensionsTooLarge": "{{fileName}} tiene dimensiones demasiado grandes para obtener una vista previa segura.",
-            "invalidImage": "{{fileName}} no es una imagen compatible válida.",
-            "additionalErrors_one": "No se pudo adjuntar {{count}} imagen adicional.",
-            "additionalErrors_other": "No se pudieron adjuntar {{count}} imágenes adicionales.",
-            "additionalErrors_many": "No se pudieron adjuntar {{count}} imágenes adicionales.",
-            "totalTooLarge": "{{fileName}} superaría el total de {{maxSize}} de archivos adjuntos.",
-            "compressed": "{{fileName}} se comprimió de {{originalSize}} a {{size}} para ajustarse al límite de archivos adjuntos."
-          }
-        }
-      },
       "dropSkipReason": {
         "missing": "Ya no está en su ruta original.",
         "symlink": "Los enlaces simbólicos no se pueden adjuntar.",
@@ -8333,27 +8315,11 @@
         },
         "SidebarFeedbackDialog": {
           "8bf619e4cf": "Cancelar",
-          "8de03e23c5": "Envíalo solo con tu feedback escrito o conecta `gh` para incluir tu identidad de GitHub.",
-          "d20439c560": "Comprobando identidad de GitHub...",
-          "5b120b9634": "Enviar de forma anónima",
-          "c9e5ea0791": "GitHub:",
           "d46ddd66fc": "¿Qué podríamos mejorar?",
           "d245c4ef6c": "Issues de GitHub",
-          "9b33530b3d": "Otras formas de contactarnos",
-          "a828fa4aee": "Comparte qué funciona, qué está roto o qué debería hacer Ceruden después.",
           "0eb643f07f": "Enviar feedback",
-          "60b721e857": "No se pudo enviar el feedback. Inténtalo de nuevo.",
-          "7a46c228b8": "Gracias por el feedback.",
-          "f2e42e1307": "Enviar",
-          "69969ba364": "Envío…",
-          "imageReadFailed": "No se pudieron leer las imágenes adjuntas. Intente adjuntarlos nuevamente.",
-          "attachWhileSending": "Espere a que terminen de enviarse los comentarios actuales antes de adjuntar más imágenes.",
-          "imagesNotDelivered": "Comentarios enviados, pero no se pudo confirmar la entrega de la imagen.",
-          "imagesNotIncluded": "Comentarios enviados. No se pudieron subir tus capturas de pantalla y no se incluyeron.",
-          "imagesRejected": "Comentarios enviados. Tus capturas de pantalla eran demasiado grandes para subirlas y no se incluyeron.",
           "updateFirstTitle": "¿Actualizar Ceruden primero?",
           "updateFirstDescription": "La nueva versión {{version}} ya está disponible y quizá ya lo solucione.",
-          "updateFirstScreenshotsLost": "Las capturas de pantalla no se conservarán tras el reinicio.",
           "sendAnyway": "Enviar de todos modos",
           "updateFirstStopped": "La actualización no se completó.",
           "updateFirstTextKept": "Tu texto seguirá aquí la próxima vez que envíes comentarios."
@@ -9240,12 +9206,6 @@
           "developer": "Developer",
           "parkTerminal": "Park terminal"
         },
-        "SidebarFeedbackImageAttachments": {
-          "preparing": "Preparando archivos adjuntos…",
-          "attachImages": "Attach",
-          "removeImage": "Remove {{fileName}}",
-          "screenshotsHint": "Adjunta hasta {{count}} capturas de pantalla, {{maxSize}} en total"
-        },
         "WorkspaceKanbanSearchField": {
           "bdb753c78d": "Ningún espacio de trabajo coincide",
           "c0cd6bdf6c": "Buscar espacios de trabajo",
@@ -9995,10 +9955,7 @@
           "installFailureConflictRemedy": "Elimina {{value0}} y regístrate nuevamente si ya no es necesario.",
           "71e5d9feae": "Mostrar en el administrador de archivos",
           "installDescription": {
-            "darwin": "Registra `ceruden` en /usr/local/bin.",
-            "linux": "Registra `ceruden-ide` en ~/.local/bin.",
-            "unsupported": "El registro de la CLI aún no está disponible en esta plataforma.",
-            "win32": "Registra `ceruden` en el PATH de tu usuario."
+            "unsupported": "El registro de la CLI aún no está disponible en esta plataforma."
           }
         },
         "CliSkillRuntimeSetup": {
@@ -18055,8 +18012,6 @@
           "aa97420ba4": "Copiar enlace de instalación",
           "ac1eb64952": "Android",
           "711e6f4b47": "iOS",
-          "e75647ace0": "Escanea este QR de descarga con la cámara de tu teléfono. ¿Ya tienes Ceruden Mobile? Continúa al paso 2 para ver el QR de emparejamiento.",
-          "0d9b33299e": "Descarga la app.",
           "92ddfdfa1f": "Paso 1 de 2",
           "ff48d9d520": "Emparejar otro dispositivo",
           "f9cbf4bb53": "Revocar dispositivo",
@@ -18065,7 +18020,6 @@
           "266c18c105": "Abre Ceruden Mobile para continuar donde lo dejaste o emparejar otro dispositivo.",
           "5410d55d79": "Ceruden Mobile",
           "10d27b4cba": "Empezar",
-          "da1d5e5ed0": "Disponible en",
           "ec0607bf66": "Plataformas móviles compatibles",
           "b4ccce5cb7": "Controla Ceruden desde tu teléfono. Consulta el estado de los agentes, revisa los cambios e inicia tareas cuando estés lejos de tu escritorio.",
           "cd4e5e816f": "Tus espacios de trabajo, en tu bolsillo.",
@@ -18085,9 +18039,6 @@
           "pairThisMac": "Empareja este Mac.",
           "pairThisPc": "Empareja este PC.",
           "pairThisComputer": "Empareja este equipo.",
-          "androidHelp": {
-            "guide": "Guía de instalación"
-          },
           "openAppAndScan": "Abre Ceruden Mobile, toca <strong>Emparejar escritorio</strong> y escanea el código."
         },
         "MobilePage": {
@@ -18114,14 +18065,6 @@
           "96d651cb87": "Sesión terminal",
           "93217b41c1": "Lista de worktrees",
           "89c7713645": "Pantalla de inicio de Ceruden Móvil"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "Descargar APK",
-              "openAppStore": "Abrir App Store"
-            }
-          }
         },
         "slides": {
           "HomeSlide": {
@@ -21286,8 +21229,6 @@
         }
       },
       "taskPageEmptyState": {
-        "noProjectSourcesTitle": "No hay orígenes de proyecto seleccionados",
-        "noProjectSourcesDescription": "Selecciona al menos un origen de proyecto para que Ceruden sepa desde qué host/cuenta obtener tareas.",
         "noMatchingGitHubWorkTitle": "No hay trabajo de GitHub coincidente",
         "changeQueryDescription": "Cambia la consulta o bórrala.",
         "noGitLabIssuesTitle": "No hay issues de GitLab",
@@ -21431,7 +21372,6 @@
           "clearSearch": "Borrar búsqueda",
           "notInstalled": "No instalado"
         },
-        "PluginListGroup": {},
         "PluginListRow": {
           "official": "Oficial"
         }
@@ -21475,8 +21415,6 @@
           "openArtifactsSettings": "Ajustes de artefactos",
           "reconnectHeading": "Inicia sesión en Ceruden de nuevo",
           "reconnectCopy": "Inicia sesión de nuevo para ver y gestionar los artefactos compartidos desde tu cuenta.",
-          "unconfiguredCopy": "El inicio de sesión de la cuenta de Ceruden aún no está configurado en esta máquina.",
-          "openAccountSettings": "Abrir ajustes de la cuenta",
           "deleteManyDescription_one": "{{count}} artefacto dejará de estar disponible en su enlace público.",
           "deleteManyDescription_other": "{{count}} artefactos dejarán de estar disponibles en sus enlaces públicos.",
           "deleteManyDescription_many": "{{count}} artefactos dejarán de estar disponibles en sus enlaces públicos.",
@@ -29757,7 +29695,6 @@
     "language": {
       "back": "Idiomas",
       "requestPrompt": "¿Qué idioma te gustaría que Ceruden admitiera?",
-      "requestError": "No se pudo registrar tu solicitud. Inténtalo de nuevo.",
       "retry": "Reintentar",
       "requestAction": "Solicitar idioma",
       "title": "Idioma de la interfaz",
@@ -35691,7 +35628,6 @@
     "description": "Idiomas integrados y traducciones de la comunidad. El texto sin traducir se queda en inglés.",
     "continue": "Continuar",
     "done": "Hecho",
-    "requestRecorded": "Solicitud de idioma registrada.",
     "nowUsing": "Ahora se usa {{language}}",
     "switchBack": "Volver al anterior",
     "changeFailed": "No se pudo cambiar el idioma. Vuelve a intentarlo.",

@@ -22,7 +22,7 @@ import type {
   RemoteServerUpdaterSnapshot,
   RemoteServerUpdateSupport
 } from '../../../shared/remote-runtime/host-catalog/remote-server-update'
-import { isUnsignedMacInstall } from '../macos-unsigned-install'
+import { UNSIGNED_MAC_INSTALL } from '../macos-unsigned-install'
 import { getLinuxPackageType } from '../linux-package/linux-update-package-type'
 import { createUpdaterDiagnosticLogger } from '../linux-package/linux-package-install-diagnostic'
 import { registerAutoUpdaterHandlers } from '../updater-events'
@@ -213,7 +213,7 @@ export class UpdaterSetup extends UpdaterDownloadInstall {
     this.implicitInstallOnQuit =
       this.updateInstallMode === 'interactive' &&
       getLinuxPackageType() === 'non-root' &&
-      !isUnsignedMacInstall()
+      !UNSIGNED_MAC_INSTALL
     autoUpdater.autoInstallOnAppQuit = false
     this.applyTeamPolicyBeforeQuit()
     // MacUpdater ignores quitAndInstall arguments; only the surviving CLI supervisor may relaunch serve.
