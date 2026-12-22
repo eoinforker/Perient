@@ -23,7 +23,7 @@ import type {
   CerudenTtsrRule
 } from '../native-chat/ceruden-hud/ceruden-hud-types'
 import { CerudenMultiModelFanout } from '../ceruden-triage/CerudenMultiModelFanout'
-import { CerudenBlankCanvas } from './CerudenBlankCanvas'
+import { DesignBoard } from './design/DesignBoard'
 import { PerientMark } from './PerientMark'
 import { DESIGN_BOTS, noop, REPO_WEB, REPOS, worktreeList } from './fixtures/workbench-workspaces'
 import './perient-preview-themes.css'
@@ -354,13 +354,13 @@ const settle = (): Promise<void> =>
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 450)))
   })
 
-export const blankCanvasWindow = defineFixture({
+export const designBoardWindow = defineFixture({
   width: 1280,
   setup: setupShell,
   interact: settle,
   render: () => (
-    <CerudenWindowShell variant="daylight" tabTitle="Ceruden Blank Canvas · 4 Hero Directions">
-      <CerudenBlankCanvas initialTitle="Ceruden Launch Explorations" />
+    <CerudenWindowShell variant="daylight" tabTitle="Design">
+      <DesignBoard readPageColors={null} onClose={() => {}} />
     </CerudenWindowShell>
   )
 })

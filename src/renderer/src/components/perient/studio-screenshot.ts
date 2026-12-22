@@ -37,6 +37,28 @@ function loadDataUrlImage(dataUrl: string): Promise<HTMLImageElement> {
   })
 }
 
+/** Save a PNG where the workspace's agent can open it, on this computer or the remote one. */
+export async function saveStudioPng(
+  blob: Blob,
+  worktreeId: string,
+  fileName: string
+): Promise<string | null> {
+  try {
+    return await window.api.ui.saveClipboardImageAsTempFile({
+      png: new Uint8Array(await blob.arrayBuffer()),
+      fileName,
+      connectionId: getConnectionId(worktreeId) ?? null,
+      runtimeEnvironmentId: resolveTerminalPasteRuntimeEnvironmentId(
+        useAppStore.getState(),
+        worktreeId,
+        null
+      )
+    })
+  } catch {
+    return null
+  }
+}
+
 /** Capture the guest webview as a bounded PNG temp file without overwriting the user's clipboard. */
 export async function captureAndSaveStudioScreenshot({
   webview,
@@ -47,9 +69,7 @@ export async function captureAndSaveStudioScreenshot({
   worktreeId: string
   fileName: string
 }): Promise<string | null> {
-  const saveTemp =
-    typeof window !== 'undefined' ? window.api?.ui?.saveClipboardImageAsTempFile : undefined
-  if (!webview || typeof webview.capturePage !== 'function' || typeof saveTemp !== 'function') {
+  if (!webview || typeof webview.capturePage !== 'function') {
     return null
   }
   try {
@@ -60,17 +80,7 @@ export async function captureAndSaveStudioScreenshot({
       { width: base.width, height: base.height },
       []
     )
-    const png = new Uint8Array(await blob.arrayBuffer())
-    return await saveTemp({
-      png,
-      fileName,
-      connectionId: getConnectionId(worktreeId) ?? null,
-      runtimeEnvironmentId: resolveTerminalPasteRuntimeEnvironmentId(
-        useAppStore.getState(),
-        worktreeId,
-        null
-      )
-    })
+    return await saveStudioPng(blob, worktreeId, fileName)
   } catch {
     return null
   }

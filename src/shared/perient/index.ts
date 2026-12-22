@@ -162,39 +162,6 @@ export {
   type ParseCritiqueOptions
 } from './critique/critique-stream-parser'
 
-export type {
-  CanvasArtboard,
-  CanvasBoardState,
-  CanvasExportDescriptor,
-  CanvasExportFormat,
-  CanvasExportScale,
-  CanvasSection,
-  CanvasSectionTone,
-  CanvasViewportPreset,
-  ViteProjectFile,
-  ViteProjectScaffold
-} from './canvas/canvas-types'
-
-export {
-  createArtboard,
-  createBlankCanvasBoard,
-  generateVariationGrid,
-  groupArtboardsIntoSection,
-  moveArtboard,
-  removeArtboard,
-  renameArtboard,
-  resizeArtboard,
-  setCompareArtboards,
-  updateArtboardSource
-} from './canvas/canvas-store'
-
-export {
-  buildAllExportDescriptors,
-  buildCanvasExportDescriptor,
-  buildStandaloneArtboardHtml,
-  promoteCanvasToViteProject
-} from './canvas/canvas-export'
-
 export {
   approveDesignMemoryProposal,
   dismissDesignMemoryProposal,

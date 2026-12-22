@@ -248,7 +248,7 @@ export function StudioToolbar({
                 onClick={onToggleCanvas}
               >
                 <LayoutGrid className="size-3" />
-                <span>{t('ceruden.studio.toolbar.canvas', 'Canvas')}</span>
+                <span>{t('perient.design.title', 'Design')}</span>
               </button>
             ) : null}
           </div>

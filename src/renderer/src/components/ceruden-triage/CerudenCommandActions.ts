@@ -59,12 +59,12 @@ export const CERUDEN_COMMAND_ACTIONS: readonly CerudenCommandAction[] = [
   },
   {
     id: 'ceruden.canvas.open',
-    title: 'Open Blank Canvas',
-    titleKey: 'ceruden.cmd.openBlankCanvas.title',
-    description: 'Launch an interactive blank canvas for generative UI prototyping.',
-    descriptionKey: 'ceruden.cmd.openBlankCanvas.description',
+    title: 'Open Design',
+    titleKey: 'ceruden.cmd.openDesign.title',
+    description: 'Shuffle layouts for your words, then export one or build it with an agent.',
+    descriptionKey: 'ceruden.cmd.openDesign.description',
     category: 'studio',
-    keywords: ['canvas', 'blank', 'prototype', 'genui', 'mockup']
+    keywords: ['design', 'canvas', 'poster', 'layout', 'mockup']
   },
   {
     id: 'ceruden.agentHub.toggle',

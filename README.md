@@ -105,13 +105,20 @@ The app icon comes in Sky, Deep and Night, or you can use your own picture.
   <img src="docs/assets/readme/app-icons.webp" alt="The Sky, Deep and Night app icons" width="320" />
 </p>
 
+## Design it before you build it
+
+Type a headline and press space. Every press deals a new layout, and anything you like can be locked while the rest keeps changing. See twelve at once, borrow the colors of the page you have open, then export a PNG or have an agent build it.
+
+<p align="center">
+  <img src="docs/assets/readme/design.webp" alt="Twelve layouts of the same words on the Design board" width="800" />
+</p>
+
 ## And the rest
 
 - **Any machine.** Add a box over SSH, run `ceru serve` on a server that stays on, or start a cloud computer with your own Boat key and put it to sleep when you are done. They share one sidebar.
 - **Your phone.** The mobile app (beta) pairs with your computer over an end to end encrypted link. It is not in the app stores yet, so you [build it yourself](https://ceruden.com/docs/phone), and it needs the same Wi-Fi or Tailscale.
 - **Usage.** See how much of each plan you have used, at the bottom of the window.
 - **Approvals.** Choose what an agent can do alone and what has to ask you first. Full access is off until you turn it on.
-- **Canvas.** Lay out a few directions side by side before there is a repo, then turn one into a project.
 - **Automations and the `ceru` command.** Script workspaces, agents and schedules. Your agents can use it too.
 - **Plugins.** Themes, editors, panels and languages.
 

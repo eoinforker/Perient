@@ -104,6 +104,17 @@ You can also draw on a screenshot from the arrow next to **Annotate**.
 
 To send words instead, highlight any text on the page, right-click and choose **Add to chat**. Pick the agent and it waits in the message box until you send it.
 
+## Design something new
+
+1. Select **Studio** in the browser toolbar, then **Design**.
+2. Type your headline and the smaller words.
+3. Press {Space} for a new layout, or select **See twelve**. Lock the parts you want to keep.
+4. Select **Build with an agent**, or **Export** for a PNG.
+
+The agent gets a picture of the design, its measurements and any image you added. **Make a project** writes it into your workspace as a small web project instead. **Use the colors of this page** borrows the palette from the site you have open.
+
+Your last design is there when you come back. Select **Save** to keep more than one.
+
 ## Let the agent look
 
 Agents can use the same browser: open pages, click, type and take screenshots. That way they can check their own work before they tell you it's done. The commands are in the [command reference](commands#browser).

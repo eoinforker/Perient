@@ -48,7 +48,7 @@ export function useStudioDispatchActions({
   critiqueNotice: CritiqueDispatchNotice | null
   isStartingCritique: boolean
   sendOrCopyForAgent: () => Promise<boolean>
-  sendCustomPrompt: (prompt: string) => Promise<boolean>
+  sendCustomPrompt: (prompt: string, screenshotPath?: string | null) => Promise<boolean>
   copyOpenNotes: () => Promise<boolean>
   startCritique: () => Promise<void>
   applyCritiqueReply: (rawText: string) => CritiqueReplyApplyResult
@@ -80,7 +80,11 @@ export function useStudioDispatchActions({
   )
 
   const deliverPromptText = useCallback(
-    async (prompt: string, markSentPatches?: readonly ManualEditPatch[]): Promise<boolean> => {
+    async (
+      prompt: string,
+      markSentPatches?: readonly ManualEditPatch[],
+      screenshotPath?: string | null
+    ): Promise<boolean> => {
       if (sendingRef.current || !prompt.trim()) {
         return false
       }
@@ -93,7 +97,8 @@ export function useStudioDispatchActions({
             worktreeId,
             annotationSend,
             webview: webviewRef.current,
-            prompt
+            prompt,
+            screenshotPath
           })
           if (!mountedRef.current) {
             return outcome.kind === 'sent' || outcome.kind === 'copied'
@@ -155,7 +160,8 @@ export function useStudioDispatchActions({
   }, [anchorStatuses, deliverPromptText, guides, pageUrl, presentPatches, threads])
 
   const sendCustomPrompt = useCallback(
-    (prompt: string) => deliverPromptText(prompt),
+    (prompt: string, screenshotPath?: string | null) =>
+      deliverPromptText(prompt, undefined, screenshotPath),
     [deliverPromptText]
   )
 

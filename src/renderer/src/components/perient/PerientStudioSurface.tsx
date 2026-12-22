@@ -7,8 +7,11 @@ import type {
   StudioToolMode,
   StudioViewportPreset
 } from '../../../../shared/perient'
-import { CerudenBlankCanvas } from './CerudenBlankCanvas'
 import type { usePerientComments } from './comments-store'
+import { DesignBoard } from './design/DesignBoard'
+import { readPagePalette } from './design/design-page-palette'
+import { useDesignBrief } from './design/use-design-brief'
+import { useDesignProject } from './design/use-design-project'
 import { PerientStudioDrawer } from './PerientStudioDrawer'
 import { copyStudioText } from './studio-screenshot'
 import { StudioRulersOverlay } from './StudioRulersOverlay'
@@ -58,6 +61,8 @@ export function PerientStudioSurface({
   onCancelDraft,
   onCreateThread
 }: PerientStudioSurfaceProps): React.JSX.Element {
+  const buildProject = useDesignProject()
+  const sendDesign = useDesignBrief(dispatch.sendCustomPrompt)
   return (
     <>
       {!isWebClient ? (
@@ -68,7 +73,15 @@ export function PerientStudioSurface({
         />
       ) : null}
       {!isWebClient && workbench.canvasOpen ? (
-        <CerudenBlankCanvas onClose={workbench.closeCanvas} />
+        <DesignBoard
+          readPageColors={() => {
+            const webview = webviewRef.current
+            return webview ? readPagePalette(webview) : Promise.reject(new Error('No page'))
+          }}
+          onSendToAgent={sendDesign}
+          onBuildProject={buildProject}
+          onClose={workbench.closeCanvas}
+        />
       ) : null}
       <PerientStudioDrawer
         browserPageId={browserPageId}
@@ -100,7 +113,7 @@ export function PerientStudioSurface({
         onCaptureSnapshot={workbench.captureSnapshot}
         onUndoSnapshot={workbench.undoVisualSnapshot}
         onRedoSnapshot={workbench.redoVisualSnapshot}
-        onSendCustomPrompt={dispatch.sendCustomPrompt}
+        onSendCustomPrompt={(prompt) => dispatch.sendCustomPrompt(prompt)}
         onRequestNewPin={onRequestNewPin}
         onCancelDraft={onCancelDraft}
         onCreateThread={onCreateThread}
