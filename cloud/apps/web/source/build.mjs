@@ -182,7 +182,7 @@ const TREE = [
   ['Agents', ['agents', 'chat', 'sessions', 'mcp', 'usage']],
   ['Review and ship', ['review', 'ship', 'issues', 'browser']],
   ['Bots', ['bots', 'connectors', 'schedules', 'bot-safety']],
-  ['Run anywhere', ['remote', 'ssh', 'server', 'phone']],
+  ['Run anywhere', ['remote', 'ssh', 'cloud-computers', 'server', 'phone']],
   ['Reference', ['commands', 'ceruden-yaml', 'secrets', 'shortcuts', 'terminal', 'plugins']],
   ['Help', ['privacy', 'troubleshooting']]
 ]

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cloud computers | Ceruden docs</title>
+    <meta name="description" content="Give a workspace its own machine in the cloud. It keeps working when your laptop is closed, and costs nothing while it sleeps." />
+    <link rel="canonical" href="https://ceruden.com/docs/cloud-computers" />
+    <meta name="theme-color" content="#0b0f13" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ceruden" />
+    <meta property="og:title" content="Cloud computers | Ceruden docs" />
+    <meta property="og:description" content="Give a workspace its own machine in the cloud. It keeps working when your laptop is closed, and costs nothing while it sleeps." />
+    <meta property="og:url" content="https://ceruden.com/docs/cloud-computers" />
+    <meta property="og:image" content="https://ceruden.com/assets/og-agents.jpg?v=2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/den.css?v=5" />
+    <link rel="stylesheet" href="/foot.css" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+    <script src="/base.js" defer></script>
+    <script src="/docs/docs.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav" data-nav>
+      <div class="nav-in">
+        <a class="brand" href="/" aria-label="Ceruden home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 22 L16 10 L8 26.8 V30 L32 54 L56 30 V26.8 L48 10 L40 22" stroke-width="8"/><path d="M18.8 29.6 q3.2 3 6.4 0 M38.8 29.6 q3.2 3 6.4 0" stroke-width="4"/><path class="nose" d="M28.8 40.8 H35.2 L32 45 Z" stroke-width="2.8"/></g></svg><span>ceruden</span></a>
+        <nav class="nav-links" aria-label="Primary"><a href="/#run">Agents</a><a href="/#den">Bots</a><a href="/plugins/">Plugins</a><a href="/pricing">Pricing</a><a href="/blog/">Blog</a><a href="/docs/" aria-current="page">Docs</a></nav>
+        <div class="nav-end">
+          <a class="nav-gh" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-cream btn-sm" href="/download">Download</a>
+          <button type="button" class="menu" aria-expanded="false" aria-controls="sheet" aria-label="Open menu" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+        </div>
+      </div>
+      <nav class="sheet" id="sheet" aria-label="Mobile" hidden><a href="/#run">Agents</a><a href="/#den">Bots</a><a href="/plugins/">Plugins</a><a href="/pricing">Pricing</a><a href="/blog/">Blog</a><a href="/docs/" aria-current="page">Docs</a><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></nav>
+    </header>
+
+    <div class="docs">
+      <aside class="side">
+        <button type="button" class="find" data-find><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button type="button" class="where" aria-expanded="false" aria-controls="tree" data-tree><span>Run anywhere</span><b>Cloud computers</b></button>
+        <nav class="tree" id="tree" aria-label="Docs"><div><b>Get started</b><a href="/docs/">Overview</a><a href="/docs/install">Install</a><a href="/docs/first-session">Your first agents</a><a href="/docs/workspaces">Workspaces</a><a href="/docs/switching">Move from another tool</a></div><div><b>Agents</b><a href="/docs/agents">Supported agents</a><a href="/docs/chat">Chat and terminal</a><a href="/docs/sessions">Sessions and restore</a><a href="/docs/mcp">MCP servers</a><a href="/docs/usage">Usage and accounts</a></div><div><b>Review and ship</b><a href="/docs/review">Read the changes</a><a href="/docs/ship">Commit and open a pull request</a><a href="/docs/issues">GitHub, Linear and Jira</a><a href="/docs/browser">Browser</a></div><div><b>Bots</b><a href="/docs/bots">Bots</a><a href="/docs/connectors">Connect a bot</a><a href="/docs/schedules">Schedules</a><a href="/docs/bot-safety">Keep bots safe</a></div><div><b>Run anywhere</b><a href="/docs/remote">Ways to run</a><a href="/docs/ssh">SSH</a><a href="/docs/cloud-computers" aria-current="page">Cloud computers</a><a href="/docs/server">Ceruden as a server</a><a href="/docs/phone">Phone</a></div><div><b>Reference</b><a href="/docs/commands">Command line</a><a href="/docs/ceruden-yaml">ceruden.yaml</a><a href="/docs/secrets">Secrets and environment</a><a href="/docs/shortcuts">Keyboard shortcuts</a><a href="/docs/terminal">Terminal</a><a href="/docs/plugins">Plugins</a></div><div><b>Help</b><a href="/docs/privacy">Privacy and data</a><a href="/docs/troubleshooting">Troubleshooting</a></div></nav>
+      </aside>
+      <main id="main">
+        <article>
+          <h1>Cloud computers</h1>
+          <div class="lead"><p>Give a workspace its own machine in the cloud. It keeps working when your laptop is closed, and costs nothing while it sleeps.</p>
+</div>
+<p>The machines come from <a href="https://boat.dev" target="_blank" rel="noopener">Boat</a>, on your own account. Boat bills you directly and Ceruden adds nothing on top.</p>
+<h2 id="set-it-up">Set it up</h2>
+<ol>
+<li>Make an API key in your Boat account.</li>
+<li>Open <strong>Settings → Remote Ceruden Servers</strong> and paste it under <strong>Cloud computers</strong>.</li>
+<li>Pick a size and when a computer should put itself to sleep.</li>
+</ol>
+<p>The key is encrypted and stays on your computer.</p>
+<h2 id="start-one">Start one</h2>
+<p>Create a workspace and choose <strong>Cloud computer</strong> under <strong>Run on</strong>. Ceruden starts the machine, copies your project to it and opens the workspace there. The machine already has Git, Node, Docker and the main agents installed.</p>
+<p>Your project needs to be on GitHub, and only committed work is copied. Commit anything you want the agent to see first.</p>
+<h2 id="sign-in">Sign in</h2>
+<p>A new machine isn&#39;t signed in to anything, so your agent asks you to sign in the first time. To save doing the same for GitHub, turn on <strong>Sign in to GitHub</strong> in the same settings. It copies the GitHub login from your computer to each new machine, so agents there can pull and push. It&#39;s off by default.</p>
+<h2 id="what-it-costs">What it costs</h2>
+<div class="table"><table><thead><tr><th>Size</th><th>Machine</th><th>While it&#39;s awake</th></tr></thead><tbody><tr><td><strong>Small</strong></td><td>2 vCPU, 4 GB</td><td>$0.018 an hour</td></tr><tr><td><strong>Medium</strong></td><td>4 vCPU, 8 GB</td><td>$0.036 an hour</td></tr><tr><td><strong>Large</strong></td><td>8 vCPU, 16 GB</td><td>$0.072 an hour</td></tr><tr><td><strong>Extra large</strong></td><td>16 vCPU, 32 GB</td><td>$0.20 an hour</td></tr></tbody></table></div>
+<p>These are Boat&#39;s prices in December 2026, on top of its plan. Large needs Boat&#39;s $100 plan and extra large its $250 plan. <a href="https://docs.boat.dev/pricing" target="_blank" rel="noopener">Boat&#39;s pricing page</a> has today&#39;s numbers.</p>
+<h2 id="sleep-and-delete">Sleep and delete</h2>
+<p>A computer sleeps by itself after 8 hours unless you change that. You can also right-click the workspace to put it to sleep. Its files are kept, and opening the workspace wakes it. Deleting the workspace deletes the computer, so push your work first.</p>
+
+          <nav class="steps" aria-label="More pages"><a class="prev" href="/docs/ssh"><span>Back</span><b>SSH</b></a><a class="next" href="/docs/server"><span>Next</span><b>Ceruden as a server</b></a></nav>
+          <p class="edit"><a href="https://github.com/eoinforker/ceruden/edit/main/cloud/apps/web/source" target="_blank" rel="noopener">Suggest a change</a><a href="https://github.com/eoinforker/ceruden/issues" target="_blank" rel="noopener">Report a problem</a></p>
+        </article>
+      </main>
+      <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#set-it-up">Set it up</a><a href="#start-one">Start one</a><a href="#sign-in">Sign in</a><a href="#what-it-costs">What it costs</a><a href="#sleep-and-delete">Sleep and delete</a></nav>
+    </div>
+    <dialog class="search" data-search aria-label="Search the docs"><form method="dialog"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" /></label><button value="close">Esc</button></form><div class="hits" role="listbox" aria-label="Results"></div></dialog>
+
+  </body>
+</html>

@@ -236,10 +236,11 @@ Your agents can run on this computer, or on one that's faster or never sleeps.
 | **This computer** | Everyday work | Nothing extra |
 | **SSH** | A server or a strong machine you already log in to | An SSH login |
 | **Ceruden on another computer** | Work that has to carry on when your laptop is closed | Ceruden on both |
+| **[Cloud computer](cloud-computers)** | A fresh machine for each workspace, with nothing to set up | A Boat account |
 
 ## Which one to choose
 
-Start with this computer. If builds are slow or your laptop gets hot, add a machine over [SSH](ssh). If you want your phone and your laptop to see the same agents all day, run [Ceruden as a server](server).
+Start with this computer. If builds are slow or your laptop gets hot, add a machine over [SSH](ssh). If you want your phone and your laptop to see the same agents all day, run [Ceruden as a server](server). If you'd rather not own a machine at all, use [cloud computers](cloud-computers).
 
 You can mix them. Each workspace runs where you put it, and they all show up in the same sidebar.
 
@@ -271,6 +272,44 @@ Agents keep running. Ceruden reconnects by itself and shows what you missed. A c
 - Ceruden uses your existing `known_hosts` and refuses a machine whose key has changed.
 - A key's passphrase is asked for once and kept in memory until you quit.
 - One-time codes work. You're asked when the server wants one.
+
+=== cloud-computers | Cloud computers
+Give a workspace its own machine in the cloud. It keeps working when your laptop is closed, and costs nothing while it sleeps.
+
+The machines come from [Boat](https://boat.dev), on your own account. Boat bills you directly and Ceruden adds nothing on top.
+
+## Set it up
+
+1. Make an API key in your Boat account.
+2. Open **Settings → Remote Ceruden Servers** and paste it under **Cloud computers**.
+3. Pick a size and when a computer should put itself to sleep.
+
+The key is encrypted and stays on your computer.
+
+## Start one
+
+Create a workspace and choose **Cloud computer** under **Run on**. Ceruden starts the machine, copies your project to it and opens the workspace there. The machine already has Git, Node, Docker and the main agents installed.
+
+Your project needs to be on GitHub, and only committed work is copied. Commit anything you want the agent to see first.
+
+## Sign in
+
+A new machine isn't signed in to anything, so your agent asks you to sign in the first time. To save doing the same for GitHub, turn on **Sign in to GitHub** in the same settings. It copies the GitHub login from your computer to each new machine, so agents there can pull and push. It's off by default.
+
+## What it costs
+
+| Size | Machine | While it's awake |
+| --- | --- | --- |
+| **Small** | 2 vCPU, 4 GB | $0.018 an hour |
+| **Medium** | 4 vCPU, 8 GB | $0.036 an hour |
+| **Large** | 8 vCPU, 16 GB | $0.072 an hour |
+| **Extra large** | 16 vCPU, 32 GB | $0.20 an hour |
+
+These are Boat's prices in December 2026, on top of its plan. Large needs Boat's $100 plan and extra large its $250 plan. [Boat's pricing page](https://docs.boat.dev/pricing) has today's numbers.
+
+## Sleep and delete
+
+A computer sleeps by itself after 8 hours unless you change that. You can also right-click the workspace to put it to sleep. Its files are kept, and opening the workspace wakes it. Deleting the workspace deletes the computer, so push your work first.
 
 === server | Ceruden as a server
 Leave agents running on a computer that's always on, and connect to it from your laptop or phone.

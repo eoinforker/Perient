@@ -17,7 +17,7 @@ Ceruden is a free, open source desktop app for running many coding agents side b
 - **Diff review.** Leave notes on lines and send them back to the agent in one go. Stage, commit and open a pull request without leaving. Works with GitHub, GitLab, Linear and Jira.
 - **Built-in browser.** Click an element in your running app and say what should change. The agent gets the exact element.
 - **Bots.** A bot has a name, a memory and a job. It runs on your computer, on a schedule or when messaged from the app, your phone or Telegram.
-- **Any machine.** Local, over SSH, on a self-hosted server (`ceru serve`) or on a cloud VM you own.
+- **Any machine.** Local, over SSH, on a self-hosted server (`ceru serve`) or on a cloud computer billed to your own Boat account.
 - **Phone.** Pair the mobile app with your computer over an end to end encrypted link.
 - **Canvas.** Lay out several directions before there is a repo.
 - **Command line.** `ceru` creates workspaces, starts agents and schedules automations.
