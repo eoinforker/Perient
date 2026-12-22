@@ -12,7 +12,7 @@
 <h2 align="center">All your coding agents, working at once.</h2>
 
 <p align="center">
-  Run Claude Code, Codex, Cursor CLI and 30 more side by side, each in its own copy of your repo. Compare the results, review the diff and ship it, all from one window on your own machine.
+  Run Claude Code, Codex, Cursor CLI and 36 more side by side, each in its own copy of your repo. Compare the results, review the diff and ship it, all from one window on your own machine.
 </p>
 
 <p align="center">
@@ -112,6 +112,12 @@ Type a headline and press space. Every press deals a new layout, and anything yo
 <p align="center">
   <img src="docs/assets/readme/design.webp" alt="Twelve layouts of the same words on the Design board" width="800" />
 </p>
+
+## Change your mind
+
+- **Undo a turn.** Every turn that changed files has an Undo button. It puts the chat and the files back to where they were before it.
+- **Flip through versions.** Pick a part of the page you are building and ask for three takes on it. They arrive as real code. Flip through them in the preview and keep one.
+- **See every frame.** Your agent can stop an animation at each step and see them all in one picture, so it can check the motion and not only where it ends.
 
 ## And the rest
 

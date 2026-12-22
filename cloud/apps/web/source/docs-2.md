@@ -22,6 +22,12 @@ The agent gets every comment together with the code it points at. One round of c
 
 Comments stay on the diff after the agent's next pass, so you can check each one. Select **Resolve** when it's right.
 
+## Undo a turn
+
+When a turn changes files, the chat shows what changed with an **Undo** button beside it. Select it, choose whether the files go back too, and confirm. The chat returns to just before that message, and the message goes back in the box so you can reword it.
+
+It takes back everything after that point: later turns too, and any edits you made yourself since then. Commit first if you want to keep them. The button appears for agents whose sessions can go back.
+
 ## See who wrote what
 
 Lines an agent wrote have a small marker beside the line number. Edit one yourself and the marker goes away. This stays on your computer and is never committed.
@@ -104,6 +110,17 @@ You can also draw on a screenshot from the arrow next to **Annotate**.
 
 To send words instead, highlight any text on the page, right-click and choose **Add to chat**. Pick the agent and it waits in the message box until you send it.
 
+## Compare versions of one part
+
+1. Select **Studio** in the browser toolbar, then **Versions**.
+2. Click the part of the page you want to change.
+3. Say what should be different, if you know, and pick two, three or five.
+4. Select **Make versions**.
+
+Your agent writes each one as real code next to the original. When they are in, flip through them with the arrows at the bottom of the page. Reloading keeps your place.
+
+Select **Use this** and the agent keeps that one and deletes the rest.
+
 ## Design something new
 
 1. Select **Studio** in the browser toolbar, then **Design**.
@@ -118,6 +135,14 @@ Your last design is there when you come back. Select **Save** to keep more than 
 ## Let the agent look
 
 Agents can use the same browser: open pages, click, type and take screenshots. That way they can check their own work before they tell you it's done. The commands are in the [command reference](commands#browser).
+
+For motion, `ceru frames` stops an animation at each step and saves the moments as one picture:
+
+```bash
+ceru frames --reload
+```
+
+Use `--click` or `--hover` with a CSS selector for motion a person starts. It also lists how long each animation runs and flags the ones that may stutter. It steps CSS and Web Animations, not canvas or motion a script draws itself.
 
 ## Stay signed in
 

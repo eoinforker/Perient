@@ -61,6 +61,15 @@
 <p>The agent gets your note with a picture of the element, its HTML and its styles. If your development build has source maps, it gets the file and line too.</p>
 <p>You can also draw on a screenshot from the arrow next to <strong>Annotate</strong>.</p>
 <p>To send words instead, highlight any text on the page, right-click and choose <strong>Add to chat</strong>. Pick the agent and it waits in the message box until you send it.</p>
+<h2 id="compare-versions-of-one-part">Compare versions of one part</h2>
+<ol>
+<li>Select <strong>Studio</strong> in the browser toolbar, then <strong>Versions</strong>.</li>
+<li>Click the part of the page you want to change.</li>
+<li>Say what should be different, if you know, and pick two, three or five.</li>
+<li>Select <strong>Make versions</strong>.</li>
+</ol>
+<p>Your agent writes each one as real code next to the original. When they are in, flip through them with the arrows at the bottom of the page. Reloading keeps your place.</p>
+<p>Select <strong>Use this</strong> and the agent keeps that one and deletes the rest.</p>
 <h2 id="design-something-new">Design something new</h2>
 <ol>
 <li>Select <strong>Studio</strong> in the browser toolbar, then <strong>Design</strong>.</li>
@@ -72,6 +81,9 @@
 <p>Your last design is there when you come back. Select <strong>Save</strong> to keep more than one.</p>
 <h2 id="let-the-agent-look">Let the agent look</h2>
 <p>Agents can use the same browser: open pages, click, type and take screenshots. That way they can check their own work before they tell you it&#39;s done. The commands are in the <a href="/docs/commands#browser">command reference</a>.</p>
+<p>For motion, <code>ceru frames</code> stops an animation at each step and saves the moments as one picture:</p>
+<div class="code"><pre tabindex="0"><code><i class="c5">ceru</i> <i class="c3">frames</i> <i class="c3">--reload</i></code></pre><button type="button" class="copy" data-copy aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg></button></div>
+<p>Use <code>--click</code> or <code>--hover</code> with a CSS selector for motion a person starts. It also lists how long each animation runs and flags the ones that may stutter. It steps CSS and Web Animations, not canvas or motion a script draws itself.</p>
 <h2 id="stay-signed-in">Stay signed in</h2>
 <p>Use browser profiles, under <strong>Settings → Browser</strong>, to keep separate sign-ins, for example an admin and an ordinary customer.</p>
 
@@ -79,7 +91,7 @@
           <p class="edit"><a href="https://github.com/eoinforker/ceruden/edit/main/cloud/apps/web/source" target="_blank" rel="noopener">Suggest a change</a><a href="https://github.com/eoinforker/ceruden/issues" target="_blank" rel="noopener">Report a problem</a></p>
         </article>
       </main>
-      <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#point-at-what-39-s-wrong">Point at what's wrong</a><a href="#design-something-new">Design something new</a><a href="#let-the-agent-look">Let the agent look</a><a href="#stay-signed-in">Stay signed in</a></nav>
+      <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#point-at-what-39-s-wrong">Point at what's wrong</a><a href="#compare-versions-of-one-part">Compare versions of one part</a><a href="#design-something-new">Design something new</a><a href="#let-the-agent-look">Let the agent look</a><a href="#stay-signed-in">Stay signed in</a></nav>
     </div>
     <dialog class="search" data-search aria-label="Search the docs"><form method="dialog"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" /></label><button value="close">Esc</button></form><div class="hits" role="listbox" aria-label="Results"></div></dialog>
 

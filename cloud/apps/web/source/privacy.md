@@ -16,13 +16,15 @@ Agents such as Claude Code and Codex send your prompts, and the files they read,
 
 When you connect GitHub, GitLab, Linear, Jira, Google, Telegram or another service, Ceruden talks to it straight from your computer. We don't sit in between.
 
+The app also asks GitHub whether a newer version is out.
+
 Ceruden also asks your agents' providers how much of your plan is left, using the sign-in you already have.
 
 ## Usage statistics
 
-A copy you build from source sends no usage statistics.
+This release sends no usage statistics, whether you download it or build it from source.
 
-If we publish installers, those may send limited statistics: the version of Ceruden, your operating system, which features and agents were used and how much, with a random number that stands for your installation. They would go to PostHog. They would never include code, prompts, answers, file names, project names or web addresses.
+A later release may send limited statistics: the version of Ceruden, your operating system, which features and agents were used and how much, with a random number that stands for your installation. They would go to PostHog. They would never include code, prompts, answers, file names, project names or web addresses.
 
 You can turn them off in **Settings → Privacy**, or by setting `DO_NOT_TRACK=1`.
 

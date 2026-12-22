@@ -14,7 +14,7 @@ Ceruden is a free, open source desktop app for running many coding agents side b
 
 - **Runs the agents you already use.** Claude Code, Codex, Cursor CLI, Gemini CLI, OpenCode, GitHub Copilot CLI, Grok and more than thirty others are set up out of the box. Anything else that runs in a terminal works too. You keep your own plans and logins.
 - **Chat or terminal.** Use a clean chat view or the agent's own terminal for the same session.
-- **Diff review.** Leave notes on lines and send them back to the agent in one go. Stage, commit and open a pull request without leaving. Works with GitHub, GitLab, Linear and Jira.
+- **Diff review.** Leave notes on lines and send them back to the agent in one go. Undo a turn, files included. Stage, commit and open a pull request without leaving. Works with GitHub, GitLab, Linear and Jira.
 - **Built-in browser.** Click an element in your running app and say what should change. The agent gets the exact element.
 - **Bots.** A bot has a name, a memory and a job. It runs on your computer, on a schedule or when messaged from the app, your phone or Telegram.
 - **Any machine.** Local, over SSH, on a self-hosted server (`ceru serve`) or on a cloud computer billed to your own Boat account.

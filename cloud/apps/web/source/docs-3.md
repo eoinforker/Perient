@@ -209,7 +209,7 @@ Your projects, chats, terminal output, bot memory and settings are files on your
 
 ## Usage statistics
 
-Copies you build yourself send no usage statistics. If we publish installers, those may send limited ones: the version, the system, and which features and agents were used. Never code, prompts, file names or project names.
+This release sends no usage statistics, whether you download it or build it yourself. A later one may send limited ones: the version, the system, and which features and agents were used. Never code, prompts, file names or project names.
 
 You can turn them off in **Settings → Privacy**, or by setting either of these:
 

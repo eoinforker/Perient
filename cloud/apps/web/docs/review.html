@@ -67,6 +67,9 @@
 </ol>
 <p>The agent gets every comment together with the code it points at. One round of clear feedback works better than ten small ones.</p>
 <p>Comments stay on the diff after the agent&#39;s next pass, so you can check each one. Select <strong>Resolve</strong> when it&#39;s right.</p>
+<h2 id="undo-a-turn">Undo a turn</h2>
+<p>When a turn changes files, the chat shows what changed with an <strong>Undo</strong> button beside it. Select it, choose whether the files go back too, and confirm. The chat returns to just before that message, and the message goes back in the box so you can reword it.</p>
+<p>It takes back everything after that point: later turns too, and any edits you made yourself since then. Commit first if you want to keep them. The button appears for agents whose sessions can go back.</p>
 <h2 id="see-who-wrote-what">See who wrote what</h2>
 <p>Lines an agent wrote have a small marker beside the line number. Edit one yourself and the marker goes away. This stays on your computer and is never committed.</p>
 
@@ -74,7 +77,7 @@
           <p class="edit"><a href="https://github.com/eoinforker/ceruden/edit/main/cloud/apps/web/source" target="_blank" rel="noopener">Suggest a change</a><a href="https://github.com/eoinforker/ceruden/issues" target="_blank" rel="noopener">Report a problem</a></p>
         </article>
       </main>
-      <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#open-a-diff">Open a diff</a><a href="#comment-on-lines">Comment on lines</a><a href="#see-who-wrote-what">See who wrote what</a></nav>
+      <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#open-a-diff">Open a diff</a><a href="#comment-on-lines">Comment on lines</a><a href="#undo-a-turn">Undo a turn</a><a href="#see-who-wrote-what">See who wrote what</a></nav>
     </div>
     <dialog class="search" data-search aria-label="Search the docs"><form method="dialog"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" /></label><button value="close">Esc</button></form><div class="hits" role="listbox" aria-label="Results"></div></dialog>
 
