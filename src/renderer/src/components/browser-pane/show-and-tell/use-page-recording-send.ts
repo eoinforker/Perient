@@ -3,7 +3,7 @@ import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
-import { translate } from '@/i18n/i18n'
+import { useTranslate } from '@/i18n/use-translate'
 import { getConnectionId } from '@/lib/workspace/ownership/connection-context'
 import { resolveTerminalPasteRuntimeEnvironmentId } from '@/components/terminal-pane/input/paste/terminal-paste-runtime'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
@@ -57,6 +57,7 @@ export function usePageRecordingSend({
   preparing: boolean
   onOpenChange: (open: boolean) => void
 } {
+  const t = useTranslate()
   const modeId = useId()
   const groupId = useAppStoreEntry('activeGroupIdByWorktree', worktreeId) ?? worktreeId
   const [prompt, setPrompt] = useState('')
@@ -105,14 +106,14 @@ export function usePageRecordingSend({
             worktreeId,
             source: 'browser-annotations',
             prompt: ready,
-            label: translate('browser.showAndTell.title', 'Show and tell'),
+            label: t('browser.showAndTell.title', 'Show and tell'),
             launchSource: 'notes_send',
             onPromptDelivered: onSent
           })
         },
         (error: unknown) => {
           toast.error(
-            translate(
+            t(
               'browser.showAndTell.savePicturesFailed',
               "Couldn't save the pictures for your agent: {{detail}}",
               { detail: readIpcErrorDetail(error) ?? String(error) }
