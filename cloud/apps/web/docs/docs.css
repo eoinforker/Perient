@@ -35,7 +35,7 @@ kbd { display: inline-block; min-width: 24px; padding: 2px 7px; border-radius: 7
 .note p { margin: 0; }
 
 .code { position: relative; margin: 0 0 18px; border-radius: 14px; background: var(--night-2); }
-.code pre { margin: 0; padding: 17px 56px 17px 20px; overflow-x: auto; font: 14.5px/1.65 var(--mono); color: #e9e7df; border-radius: inherit; }
+.code pre { padding: 17px 0 17px 20px; margin: 0 56px 0 0; overflow-x: auto; font: 14.5px/1.65 var(--mono); color: #e9e7df; border-radius: inherit; }
 .code i { font-style: normal; }
 .c1 { color: #82909a; } .c2 { color: #b9a6ff; } .c3 { color: #8fd3a5; } .c4 { color: #f0c36a; } .c5 { color: #6fc7f3; } .c6 { color: #6fc7f3; }
 .copy { position: absolute; top: 9px; right: 9px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--night-2); color: var(--mist); transition: background-color 0.2s, color 0.2s; }

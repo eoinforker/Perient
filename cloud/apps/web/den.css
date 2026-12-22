@@ -12,6 +12,7 @@
   --ink: #14181b;
   --ink-2: #59636a;
   --sky: #17a0df;
+  --sky-ink: #0a76aa;
   --deep: #0a547c;
   --ember: #e2703a;
   --leaf: #2f9e63;
@@ -112,7 +113,7 @@ h2 { font: 420 clamp(38px, 5vw, 68px)/1.02 var(--serif); letter-spacing: -0.03em
 .w-name { margin-bottom: 14px; text-align: center; color: var(--mist); }
 .w-name span { display: block; margin-top: 4px; }
 .w-ask, .w-reply { max-width: 84%; padding: 13px 18px; border-radius: 20px; text-wrap: pretty; animation: say 0.45s var(--out) both; }
-.w-ask { justify-self: end; background: var(--sky); color: #fff; }
+.w-ask { justify-self: end; background: var(--sky-ink); color: #fff; }
 .w-reply { justify-self: start; background: var(--night-2); animation-delay: 0.16s; }
 .w-left { justify-self: start; display: flex; align-items: center; gap: 9px; padding: 4px 18px; color: var(--mist); font-size: 16px; animation: say 0.45s var(--out) 0.32s both; }
 .w-left::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #58b98a; }

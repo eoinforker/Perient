@@ -64,7 +64,7 @@
   .post-big { aspect-ratio: 0.86; border-radius: 26px; }
   .post-big strong { margin-top: 26px; font-size: 56px; }
   .post-big em { max-width: 260px; font-size: 17px; }
-  .post-big .post-pet { right: 2%; width: 62%; }
+  .post-big .post-pet { right: 2%; width: 52%; }
   .b-all { padding-top: 56px; }
   .a-head { padding: 124px 0 190px; }
   .a-in, .prose { width: calc(100% - 36px); }

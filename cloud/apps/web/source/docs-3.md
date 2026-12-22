@@ -9,7 +9,7 @@ Turn it on in **Settings → General → Ceruden CLI**. Then check that it can r
 ceru status
 ```
 
-> If you run Ceruden from source with `pnpm dev`, the command is `ceruden-dev`. In the Linux package it's `ceruden-ide`. Everything after that is the same.
+> If you run Ceruden from source with `pnpm dev`, the command is `ceruden-dev`. Everything after that is the same.
 
 Add `--json` to any command to get output a script can read, and `--help` to see its options.
 
@@ -119,7 +119,7 @@ See them all in the [plugin directory](/plugins/).
 
 ## Install one
 
-Ours come with the code you downloaded, in `resources/plugins/directory`.
+Ours are in Ceruden's [source code](https://github.com/eoinforker/ceruden), in `resources/plugins/directory`.
 
 1. In Ceruden, open **Settings → Plugins → Add plugin → From a folder**.
 2. Choose the plugin's folder.

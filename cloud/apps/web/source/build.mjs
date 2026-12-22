@@ -9,6 +9,9 @@ const WEB = join(HERE, '..')
 const PLUGINS = join(WEB, '../../../resources/plugins/directory')
 const SITE = 'https://ceruden.com'
 const REPO = 'https://github.com/eoinforker/ceruden'
+// Set to the published tag, such as 'v1.4.214', to turn the download page and install guide over to installers.
+const RELEASE = ''
+const SIGNED = false
 const esc = (s) =>
   String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const slugOf = (s) =>
@@ -50,6 +53,7 @@ function page({ title, description, path, body, css = [], js = [], og = 'og-agen
     <meta property="og:image" content="${SITE}/assets/${og}?v=2" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="${asset('den.css')}" />
@@ -184,7 +188,7 @@ const TREE = [
 ]
 const docs = {}
 for (const file of readdirSync(HERE).filter((f) => /^docs-\d+\.md$/.test(f)).sort()) {
-  for (const part of readFileSync(join(HERE, file), 'utf8').split(/^=== /m).filter(Boolean)) {
+  for (const part of readFileSync(join(HERE, file), 'utf8').replace(/^@released\n([\s\S]*?)^@source\n([\s\S]*?)^@done\n/gm, RELEASE ? '$1' : '$2').split(/^=== /m).filter(Boolean)) {
     const [head, ...rest] = part.split('\n')
     const [slug, title] = head.split(' | ')
     current = slug
@@ -280,7 +284,7 @@ for (const p of plugins) {
       <header>${mark(p, 104)}<div><h1>${esc(p.name)}</h1><p>${esc(p.description)}</p></div></header>
       <div class="p-shots" data-shots><div class="p-stage">${p.screenshots.map((s, i) => `<figure${i ? ' hidden' : ''}>${picture(p, s, true)}</figure>`).join('')}</div>${p.screenshots.length > 1 ? `<div class="p-tabs" role="group" aria-label="Versions">${p.screenshots.map((s, i) => `<button type="button" aria-pressed="${i === 0}">${esc(s.caption ?? s.alt)}</button>`).join('')}</div>` : ''}</div>
       <div class="p-info">
-        <section><h2>Install</h2><ol><li>It’s already in your copy of Ceruden, in this folder.</li><li>In Ceruden, open <b>Settings → Plugins → Add plugin → From a folder</b> and choose it.</li><li>${WHERE[p.id] ?? WHERE[p.kind]}</li></ol><div class="p-url"><code>${folder}</code><button type="button" class="btn btn-cream btn-sm" data-copy-url="${folder}">Copy</button></div></section>
+        <section><h2>Install</h2><ol><li>${RELEASE ? `Get the <a href="${REPO}" target="_blank" rel="noopener">code from GitHub</a>. The plugin is in this folder.` : 'It’s already in your copy of Ceruden, in this folder.'}</li><li>In Ceruden, open <b>Settings → Plugins → Add plugin → From a folder</b> and choose it.</li><li>${WHERE[p.id] ?? WHERE[p.kind]}</li></ol><div class="p-url"><code>${folder}</code><button type="button" class="btn btn-cream btn-sm" data-copy-url="${folder}">Copy</button></div></section>
         <dl><div><dt>Access</dt><dd><b>${access}</b>${detail}</dd></div>${p.languages.length ? `<div><dt>Languages</dt><dd>${esc(p.languages.join(', '))}</dd></div>` : ''}${typeof own === 'string' && own ? `<div><dt>Made by</dt><dd>${esc(own)}</dd></div>` : ''}<div><dt>Version</dt><dd>${p.version}</dd></div><div><dt>License</dt><dd>${esc(p.license.replaceAll(' AND ', ', '))}</dd></div><div><dt>Source</dt><dd><a href="${address}" target="_blank" rel="noopener">View on GitHub</a></dd></div></dl>
       </div>
       <a class="p-next" href="/plugins/${next.id}/"><span>Next</span>${mark(next, 40)}<b>${esc(next.name)}</b></a>
@@ -290,10 +294,44 @@ for (const p of plugins) {
 }
 
 /* Download, privacy, 404 */
-write('download.html', page({
+const PHONE = '<p class="get-phone">Ceruden runs on a computer. Open <b>ceruden.com/download</b> on your Mac, Windows or Linux machine.</p>'
+const file = (name) => `${REPO}/releases/download/${RELEASE}/${name}`
+const INSTALLERS = [
+  ['macos', 'Mac with Apple silicon', 'M1 or later, macOS 13.4 or later', 'ceruden-macos-arm64.dmg'],
+  ['macos', 'Mac with Intel', 'macOS 13.4 or later', 'ceruden-macos-x64.dmg'],
+  ['windows', 'Windows', '64-bit Intel or AMD', 'ceruden-windows-setup.exe'],
+  ['linux', 'Linux', 'AppImage, 64-bit Intel or AMD', 'ceruden-linux.AppImage']
+]
+const OPEN_IT = `@tabs
+-- macOS
+1. Open the file and drag Ceruden to **Applications**, then open it.
+${SIGNED ? '' : `2. macOS says it can’t check the app. Choose **Done**.
+3. Go to **System Settings → Privacy & Security**, scroll down and choose **Open Anyway**.`}
+-- Windows
+1. Run the file you downloaded.
+${SIGNED ? '' : '2. If Windows says it protected your PC, select **More info**, then **Run anyway**.'}
+-- Linux
+\`\`\`bash
+chmod +x ceruden-linux.AppImage && ./ceruden-linux.AppImage
+\`\`\`
+@end`
+if (RELEASE) { write('download.html', page({
+  title: 'Download Ceruden', description: 'Free installers for macOS, Windows and Linux. Open source, no account.', path: '/download', css: ['plugins/plugins.css', 'docs/docs.css'], js: ['docs/docs.js'],
+  body: `    <main id="main" class="wrap get">
+      <header class="p-top"><h1><span class="line"><span>Get Ceruden.</span></span></h1><p>Free and open source. No account. Pick your computer.</p>${PHONE}</header>
+      <ul class="get-files">${INSTALLERS.map(([os, name, detail, f]) => `<li data-for="${os}"><div><b>${name}</b><span>${detail}</span></div><a class="btn btn-glass" href="${file(f)}" aria-label="Download for ${name}">Download</a></li>`).join('')}</ul>
+      <p class="get-more">Not sure which Mac you have? Open <b>Apple menu → About This Mac</b>. On Linux you can also get a <a href="${file(`ceruden_${RELEASE.slice(1)}_amd64.deb`)}">.deb</a> or <a href="${file(`ceruden-${RELEASE.slice(1)}.x86_64.rpm`)}">.rpm</a>. There are no builds for Windows or Linux on ARM yet.</p>
+      <div class="get-in">
+        <div class="get-open"><h2>Open it the first time</h2>${SIGNED ? '' : '<p>These first builds aren’t signed with Apple or Microsoft yet, so your computer warns you once.</p>'}${render(OPEN_IT)}</div>
+        <aside class="get-need"><h2>Then</h2><ul><li>Install a coding agent, such as Claude Code or Codex, if you don’t have one</li><li><a href="/docs/first-session">Run your first agents</a></li></ul><p><a href="${file('SHA256SUMS.txt')}">Checksums for ${RELEASE}</a></p><p><a href="/docs/install#build-it-yourself">Build it yourself</a></p></aside>
+      </div>
+      <img class="get-shot" src="/assets/screens/app-agents.webp?v=2" width="2880" height="1800" alt="Ceruden with three agents at work in one project" />
+    </main>
+`
+})) } else { write('download.html', page({
   title: 'Download Ceruden', description: 'Ceruden is free and open source. Build it for macOS, Windows or Linux with four commands.', path: '/download', css: ['plugins/plugins.css', 'docs/docs.css'], js: ['docs/docs.js'],
   body: `    <main id="main" class="wrap get">
-      <header class="p-top"><h1><span class="line"><span>Get Ceruden.</span></span></h1><p>Free and open source, for macOS, Windows and Linux. Installers aren’t ready yet, so for now you build it yourself. Four commands, a few minutes.</p></header>
+      <header class="p-top"><h1><span class="line"><span>Get Ceruden.</span></span></h1><p>Free and open source, for macOS, Windows and Linux. Installers aren’t ready yet, so for now you build it yourself. Four commands, a few minutes.</p>${PHONE}</header>
       <div class="get-in">
         <div class="get-steps">
 ${[['Get the code', 'git clone https://github.com/eoinforker/ceruden.git'], ['Go into it', 'cd ceruden'], ['Install what it needs', 'pnpm install'], ['Start it', 'pnpm dev']].map(([t, c], i) => `          <section><h2><span>${i + 1}</span>${t}</h2>${block(c, 'bash')}</section>`).join('\n')}
@@ -303,7 +341,7 @@ ${[['Get the code', 'git clone https://github.com/eoinforker/ceruden.git'], ['Go
       <img class="get-shot" src="/assets/screens/app-agents.webp?v=2" width="2880" height="1800" alt="Ceruden with three agents at work in one project" />
     </main>
 `
-}))
+})) }
 write('pricing.html', page({
   title: 'Pricing | Ceruden', description: 'Ceruden is free on your computer and free on your own server. No seats, no account, no limit on agents.', path: '/pricing', current: '/pricing', css: ['plugins/plugins.css'],
   body: `    <main id="main" class="wrap cost">

@@ -8,7 +8,7 @@ You bring the agents you already pay for: Claude Code, Codex, Cursor, Gemini and
 ## Start here
 
 @cards
-- [Install Ceruden](install) Build it from source and open it for the first time.
+- [Install Ceruden](install) Get it on your computer and open it for the first time.
 - [Run your first agents](first-session) Three agents, one bug, one pull request.
 - [Bring your agents](agents) Which ones work, and how to sign them in.
 - [Make a bot](bots) An agent with a job, a memory and a schedule.
@@ -33,11 +33,23 @@ You bring the agents you already pay for: Claude Code, Codex, Cursor, Gemini and
 | Host | The computer the work runs on: this one, or another you connected. |
 
 === install | Install
+@released
+Ceruden runs on macOS, Windows and Linux. Get the installer for your computer from the [download page](/download), which also shows how to open it the first time.
+@source
 Ceruden is open source and runs on macOS, Windows and Linux. There are no ready-made installers yet, so today you build it from source. It takes a few commands.
+@done
 
 > There is no Homebrew package, App Store or Google Play listing yet. If you see one, it isn't ours.
 
+@released
+## Install an agent
+
+Ceruden runs agents, it doesn't include one. If you have Claude Code or Codex on this computer and you're signed in, you're ready. If not, install one now. See [Supported agents](agents).
+
+## Build it yourself
+@source
 ## Before you start
+@done
 
 You need **git**, **Node 24** and **pnpm 12**. Your system also needs a compiler for a few native parts.
 
@@ -82,11 +94,14 @@ pnpm dev
 
 The first start takes a few minutes while everything builds. After that it's quick.
 
+@released
+@source
 ## Install an agent
 
 Ceruden runs agents, it doesn't include one. If you have Claude Code or Codex on this computer and you're signed in, you're ready. If not, install one now. See [Supported agents](agents).
 
-## Update
+@done
+## Update a copy you built
 
 Pull the latest code, install, and start it again:
 
