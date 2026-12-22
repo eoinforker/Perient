@@ -166,10 +166,7 @@ export function installBrowserClientPageRenderer(
     subscribe?: RendererRequestSubscriber
   } = {}
 ): BrowserClientPageRendererInstallation | null {
-  if (
-    typeof window !== 'undefined' &&
-    (window as unknown as { __CERUDEN_WEB_CLIENT__?: boolean }).__CERUDEN_WEB_CLIENT__ === true
-  ) {
+  if (typeof window !== 'undefined' && window.__CERUDEN_WEB_CLIENT__ === true) {
     return null
   }
   const subscribe =

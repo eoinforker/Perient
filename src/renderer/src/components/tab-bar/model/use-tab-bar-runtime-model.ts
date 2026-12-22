@@ -151,8 +151,7 @@ export function useTabBarRuntimeModel({
     }
     return sshConnectionStates.get(worktreeConnectionId)?.remotePlatform ?? null
   })
-  const isWebClient =
-    (globalThis as { __CERUDEN_WEB_CLIENT__?: boolean }).__CERUDEN_WEB_CLIENT__ === true
+  const isWebClient = globalThis.__CERUDEN_WEB_CLIENT__ === true
   const windowsTerminalCapabilityOwnerKey = getWindowsTerminalCapabilityOwnerKey(
     activeRuntimeEnvironmentId,
     worktreeConnectionId

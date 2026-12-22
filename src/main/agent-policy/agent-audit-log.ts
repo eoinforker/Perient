@@ -1,15 +1,35 @@
 // Append-only, hash-chained record of every policy decision; arguments are kept only as a digest.
 import { appendFile, mkdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import * as z from 'zod'
 import {
+  ACTION_CLASSES,
+  POLICY_EFFECTS,
   canonicalJson,
   type ActionClass,
   type PolicyEffect
 } from '../../shared/agent-policy/agent-action-policy'
+import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 import { sha256Hex } from '../../shared/agent-policy/agent-policy-hash'
 import { agentPolicyDir } from './agent-policy-store'
 
-export type AuditOutcome = 'forwarded' | 'blocked' | 'held-for-approval' | 'approved' | 'denied'
+const AUDIT_OUTCOMES = ['forwarded', 'blocked', 'held-for-approval', 'approved', 'denied'] as const
+
+// Loose: an added field must still count in the hash, or an edit that adds one would pass.
+const AuditEntrySchema = lazyZodSchema(() =>
+  z.looseObject({
+    ts: z.string(),
+    agentId: z.string(),
+    integration: z.string(),
+    action: z.string(),
+    actionClass: z.enum(ACTION_CLASSES),
+    decision: z.enum(POLICY_EFFECTS),
+    outcome: z.enum(AUDIT_OUTCOMES),
+    argsDigest: z.string(),
+    prevHash: z.string(),
+    hash: z.string()
+  })
+)
 
 export type AuditEntry = {
   ts: string
@@ -18,7 +38,7 @@ export type AuditEntry = {
   action: string
   actionClass: ActionClass
   decision: PolicyEffect
-  outcome: AuditOutcome
+  outcome: (typeof AUDIT_OUTCOMES)[number]
   argsDigest: string
   prevHash: string
   hash: string
@@ -45,21 +65,34 @@ export function firstBrokenAuditEntry(entries: readonly AuditEntry[]): number {
   return -1
 }
 
-function parseLines(text: string): AuditEntry[] {
-  const entries: AuditEntry[] = []
-  for (const line of text.split('\n')) {
-    if (!line.trim()) {
-      continue
-    }
-    try {
-      entries.push(JSON.parse(line) as AuditEntry)
-    } catch {
-      // A torn last line is reported by verify as a broken link, never silently skipped there.
-      entries.push({ hash: '', prevHash: '' } as AuditEntry)
-    }
-  }
-  return entries
+/** Stands in for an unreadable line, so verify reports it as a broken link. */
+const UNREADABLE: AuditEntry = {
+  ts: '',
+  agentId: '',
+  integration: '',
+  action: '',
+  actionClass: 'write',
+  decision: 'ask',
+  outcome: 'blocked',
+  argsDigest: '',
+  prevHash: '',
+  hash: ''
 }
+
+function parseLine(line: string): AuditEntry {
+  try {
+    const read = AuditEntrySchema.safeParse(JSON.parse(line))
+    return read.success ? read.data : UNREADABLE
+  } catch {
+    return UNREADABLE
+  }
+}
+
+const parseLines = (text: string): AuditEntry[] =>
+  text
+    .split('\n')
+    .filter((line) => line.trim())
+    .map(parseLine)
 
 export class AgentAuditLog {
   private lastHash: string | null = null
@@ -101,7 +134,7 @@ export class AgentAuditLog {
   /** Newest first. */
   async page(offset: number, limit: number): Promise<{ entries: AuditEntry[]; total: number }> {
     const all = await this.readAll()
-    const newestFirst = all.toReversed()
+    const newestFirst = all.filter((entry) => entry !== UNREADABLE).toReversed()
     return { entries: newestFirst.slice(offset, offset + limit), total: all.length }
   }
 

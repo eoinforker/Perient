@@ -53,6 +53,7 @@ export function UnexpectedSignoutCard(): React.JSX.Element | null {
     () => true
   )
 
+  // oxlint-disable-next-line react-doctor/effect-needs-cleanup -- cleanup clears the retry timer.
   useEffect(() => {
     let cancelled = false
     let attempts = 0

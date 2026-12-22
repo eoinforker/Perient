@@ -100,6 +100,7 @@ export function useAutomationsPageSetupState({
           : Promise.reject(new Error('The project host is unknown.'))
       )
         .then((result) => ({
+          // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the hooks check returns a parsed ceruden.yaml or null.
           hooks: result.status === 'error' ? null : ((result.hooks as CerudenHooks | null) ?? null),
           ok: result.status !== 'error'
         }))

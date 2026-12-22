@@ -146,10 +146,9 @@ function WaitingRow({
         </p>
       </div>
       <pre
-        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable by keyboard
         tabIndex={0}
         aria-label={t('settings.mcpServers.approvals.sends', 'What it will send')}
-        className="max-h-40 overflow-auto rounded-md border border-border bg-muted/40 p-3 font-mono text-xs break-words whitespace-pre-wrap select-text"
+        className="scrollbar-sleek max-h-40 overflow-auto rounded-md border border-border bg-muted/40 p-3 font-mono text-xs break-words whitespace-pre-wrap select-text"
       >
         {item.argsPreview}
       </pre>

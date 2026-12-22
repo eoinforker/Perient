@@ -113,6 +113,7 @@ export const mainProcessState = {
   devAgentHookEndpointNamespace: undefined as string | undefined,
   startupDiagnosticsEnabled: false,
   desktopActivationGate: null as ReturnType<typeof createServeDesktopActivationGate> | null,
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: initial null slot populated during startup.
   activeCerudenProfile: null as ReturnType<typeof ensureActiveCerudenProfile> | null,
   windowsShellPathHydration: null as ReturnType<typeof createWindowsShellPathHydration> | null,
   shellPathReady: Promise.resolve(),

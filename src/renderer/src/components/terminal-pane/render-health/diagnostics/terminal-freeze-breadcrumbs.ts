@@ -70,6 +70,7 @@ if (readRenderDesyncSentinelFlag()) {
 
 // The patched WebGL atlas reports failed ctx.font assignments through this global; upstream coalescing bounds rasterization storms.
 type AtlasFontProbeMismatch = { desired?: string; actual?: string }
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: an optional hook only this module sets.
 ;(globalThis as { __cerudenAtlasFontProbe?: (mismatch: AtlasFontProbeMismatch) => void })[
   '__cerudenAtlasFontProbe'
 ] = (mismatch) => {

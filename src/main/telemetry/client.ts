@@ -51,12 +51,14 @@ const TELEMETRY_ENABLED = true
 const BUILD_IDENTITY: 'stable' | 'rc' | null =
   typeof CERUDEN_BUILD_IDENTITY !== 'undefined'
     ? CERUDEN_BUILD_IDENTITY
-    : ((globalThis as { CERUDEN_BUILD_IDENTITY?: 'stable' | 'rc' | null }).CERUDEN_BUILD_IDENTITY ??
+    : // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests set this optional global; its value is checked below.
+      ((globalThis as { CERUDEN_BUILD_IDENTITY?: 'stable' | 'rc' | null }).CERUDEN_BUILD_IDENTITY ??
       null)
 const WRITE_KEY: string | null =
   typeof CERUDEN_POSTHOG_WRITE_KEY !== 'undefined'
     ? CERUDEN_POSTHOG_WRITE_KEY
-    : ((globalThis as { CERUDEN_POSTHOG_WRITE_KEY?: string | null }).CERUDEN_POSTHOG_WRITE_KEY ??
+    : // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests set this optional global; its value is checked below.
+      ((globalThis as { CERUDEN_POSTHOG_WRITE_KEY?: string | null }).CERUDEN_POSTHOG_WRITE_KEY ??
       null)
 const IS_OFFICIAL_BUILD: boolean =
   (BUILD_IDENTITY === 'stable' || BUILD_IDENTITY === 'rc') &&

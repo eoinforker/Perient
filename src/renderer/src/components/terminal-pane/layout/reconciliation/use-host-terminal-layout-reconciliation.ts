@@ -50,7 +50,7 @@ export function useHostTerminalLayoutReconciliation({
     if (
       hostRetiredLeafIdsRef.current.size === 0 &&
       !isHostAuthoritativeLayout({
-        isWebClient: !!(globalThis as { __CERUDEN_WEB_CLIENT__?: boolean }).__CERUDEN_WEB_CLIENT__,
+        isWebClient: !!globalThis.__CERUDEN_WEB_CLIENT__,
         ptyIdsByLeafId: restoredLayout.ptyIdsByLeafId
       })
     ) {

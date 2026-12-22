@@ -72,6 +72,7 @@ export function useAgentApprovals(target: RuntimeClientTarget): {
     }
   }, [target])
 
+  // oxlint-disable-next-line react-doctor/effect-needs-cleanup -- cleanup clears the refresh timer and stops the next one.
   useEffect(() => {
     let timer = 0
     let stopped = false

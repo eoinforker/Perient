@@ -237,7 +237,7 @@ function closeSharedRuntimeFileWatch(key: string, shared: SharedRuntimeFileWatch
 }
 
 function isWebRuntimeFileWatchSharedSocket(): boolean {
-  return Boolean((globalThis as { __CERUDEN_WEB_CLIENT__?: boolean }).__CERUDEN_WEB_CLIENT__)
+  return Boolean(globalThis.__CERUDEN_WEB_CLIENT__)
 }
 
 function unwatchSharedRuntimeFileWatch(shared: SharedRuntimeFileWatch): void {

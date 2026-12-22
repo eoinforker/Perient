@@ -69,6 +69,7 @@ function MacHistorySwipeIndicator(): React.JSX.Element | null {
   const [shown, setShown] = useState<Shown | null>(null)
   const reducedMotion = usePrefersReducedMotion()
 
+  // oxlint-disable-next-line react-doctor/effect-needs-cleanup -- cleanup clears the hide timer.
   useEffect(() => {
     let hideTimer: number | null = null
     let isTracking = false

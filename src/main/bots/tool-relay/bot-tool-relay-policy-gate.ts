@@ -20,12 +20,12 @@ function toolCallOf(message: JsonRpcRequest): ToolCall | null {
   if (message.method !== 'tools/call') {
     return null
   }
-  const params = message.params && typeof message.params === 'object' ? message.params : {}
-  const name = (params as { name?: unknown }).name
+  const params: { name?: unknown; arguments?: unknown } =
+    message.params && typeof message.params === 'object' ? message.params : {}
   return {
     id: message.id ?? null,
-    tool: typeof name === 'string' ? name : '',
-    args: (params as { arguments?: unknown }).arguments ?? null
+    tool: typeof params.name === 'string' ? params.name : '',
+    args: params.arguments ?? null
   }
 }
 

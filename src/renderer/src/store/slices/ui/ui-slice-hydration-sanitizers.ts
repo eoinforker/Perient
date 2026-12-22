@@ -49,6 +49,7 @@ export function sanitizeTrustedCerudenHooks(trust: unknown): PersistedTrustedCer
     if (!isSafePersistedRecordKey(repoId) || !isPlainPersistedRecord(entry)) {
       continue
     }
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: a plain record whose fields the trust readers check before use.
     next[repoId] = entry as PersistedTrustedCerudenHooks[string]
   }
   return next

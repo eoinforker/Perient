@@ -25,8 +25,10 @@ export function readCerudenPushPayload(data: unknown): CerudenPushPayload | null
   if (!data || typeof data !== 'object') {
     return null
   }
-  const nested = (data as { ceruden?: unknown }).ceruden
-  const record = (nested && typeof nested === 'object' ? nested : data) as Record<string, unknown>
+  const outer: Record<string, unknown> = { ...data }
+  const nested = outer.ceruden
+  const record: Record<string, unknown> =
+    nested && typeof nested === 'object' ? { ...nested } : outer
   // Push and socket alerts use the same paired-host identity.
   const hostFingerprint = readString(record.hostFingerprint)
   if (!hostFingerprint) {

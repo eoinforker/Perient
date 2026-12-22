@@ -4,7 +4,7 @@ export type DesktopWindowChromeInput = {
 }
 
 export function isPairedWebClientWindow(): boolean {
-  return (globalThis as { __CERUDEN_WEB_CLIENT__?: boolean }).__CERUDEN_WEB_CLIENT__ === true
+  return globalThis.__CERUDEN_WEB_CLIENT__ === true
 }
 
 export function isLocalWindowsDesktopClient(): boolean {

@@ -68,6 +68,7 @@ function disposeContextualTourGlobalKeyGuard(): void {
   if (typeof window === 'undefined') {
     return
   }
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: an optional marker only this module sets.
   const guardedWindow = window as Window & {
     __cerudenContextualTourGlobalKeyGuardInstalled?: boolean
   }
@@ -79,6 +80,7 @@ function disposeContextualTourGlobalKeyGuard(): void {
 }
 
 if (typeof window !== 'undefined') {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: an optional marker only this module sets.
   const guardedWindow = window as Window & {
     __cerudenContextualTourGlobalKeyGuardInstalled?: boolean
   }

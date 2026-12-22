@@ -182,6 +182,7 @@ export default function TerminalPaneHeaderOverlay({
           left: overlayRect.left,
           top: overlayRect.top,
           width: overlayRect.width,
+          // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: React passes custom properties through; CSSProperties cannot name them.
           ['--ceruden-pane-title-bg' as string]: chatHeader?.titleBg
         }}
       >
@@ -394,6 +395,7 @@ export default function TerminalPaneHeaderOverlay({
       data-pane-title-surface={titleUsesLightSurface ? 'light' : 'dark'}
       style={{
         display: terminalContentVisible ? undefined : 'none',
+        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: React passes custom properties through; CSSProperties cannot name them.
         ['--ceruden-pane-title-bg' as string]: paneTitleBackground,
         ...hiddenStartupStyle
       }}

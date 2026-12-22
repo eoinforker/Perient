@@ -18,34 +18,36 @@ export function agentPolicyDir(): string {
 /** Off until the owner turns it on: then every call is decided and recorded. */
 export type AgentPolicy = { enabled: boolean; rules: PolicyRule[]; defaults: PolicyDefaults }
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+
 const isEffect = (value: unknown): value is PolicyRule['effect'] =>
-  typeof value === 'string' && (POLICY_EFFECTS as readonly string[]).includes(value)
+  POLICY_EFFECTS.some((effect) => effect === value)
 
 const isClass = (value: unknown): value is NonNullable<PolicyRule['actionClass']> =>
-  typeof value === 'string' && (ACTION_CLASSES as readonly string[]).includes(value)
+  ACTION_CLASSES.some((actionClass) => actionClass === value)
 
 const optionalString = (value: unknown): string | undefined =>
   typeof value === 'string' && value.length > 0 && value.length <= 512 ? value : undefined
 
 /** Drops anything malformed rather than guessing, so a bad file never widens access. */
 export function sanitizePolicy(raw: unknown): AgentPolicy {
-  const record = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {}
+  const record = isRecord(raw) ? raw : {}
   const defaults: PolicyDefaults = { ...DEFAULT_POLICY }
   const rawDefaults = record.defaults
-  if (rawDefaults && typeof rawDefaults === 'object') {
+  if (isRecord(rawDefaults)) {
     for (const actionClass of ACTION_CLASSES) {
-      const effect = (rawDefaults as Record<string, unknown>)[actionClass]
+      const effect = rawDefaults[actionClass]
       if (isEffect(effect)) {
         defaults[actionClass] = effect
       }
     }
   }
   const rules: PolicyRule[] = []
-  for (const item of Array.isArray(record.rules) ? record.rules : []) {
-    if (!item || typeof item !== 'object') {
+  for (const rule of Array.isArray(record.rules) ? record.rules : []) {
+    if (!isRecord(rule)) {
       continue
     }
-    const rule = item as Record<string, unknown>
     const id = optionalString(rule.id)
     if (!id || !isEffect(rule.effect)) {
       continue
@@ -102,7 +104,7 @@ export class AgentPolicyStore {
       this.cached = sanitizePolicy(JSON.parse(await readFile(this.file, 'utf8')))
     } catch (error) {
       // Only a missing file means "never turned on": a damaged one must not switch protection off.
-      const missing = (error as NodeJS.ErrnoException).code === 'ENOENT'
+      const missing = error instanceof Error && 'code' in error && error.code === 'ENOENT'
       this.cached = sanitizePolicy({ enabled: !missing })
     }
     return this.cached

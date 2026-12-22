@@ -2,7 +2,8 @@ export function resolveDiagnosticBuildTokenEndpoint(): string | null {
   const endpoint =
     typeof CERUDEN_DIAGNOSTICS_TOKEN_URL !== 'undefined'
       ? CERUDEN_DIAGNOSTICS_TOKEN_URL
-      : ((globalThis as { CERUDEN_DIAGNOSTICS_TOKEN_URL?: string | null })
+      : // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests set this optional global; its value is checked below.
+        ((globalThis as { CERUDEN_DIAGNOSTICS_TOKEN_URL?: string | null })
           .CERUDEN_DIAGNOSTICS_TOKEN_URL ?? null)
   return typeof endpoint === 'string' && endpoint.length > 0 ? endpoint : null
 }
@@ -11,7 +12,8 @@ export function resolveDiagnosticBuildIdentity(): 'stable' | 'rc' | null {
   const ident =
     typeof CERUDEN_BUILD_IDENTITY !== 'undefined'
       ? CERUDEN_BUILD_IDENTITY
-      : ((globalThis as { CERUDEN_BUILD_IDENTITY?: 'stable' | 'rc' | null })
+      : // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests set this optional global; its value is checked below.
+        ((globalThis as { CERUDEN_BUILD_IDENTITY?: 'stable' | 'rc' | null })
           .CERUDEN_BUILD_IDENTITY ?? null)
   return ident === 'stable' || ident === 'rc' ? ident : null
 }

@@ -66,6 +66,7 @@ export async function findCursorInteractiveElements(
 
     for (let i = 0; i < elements.length; i++) {
       try {
+        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: CDP answers Runtime.evaluate with this shape; a missing objectId is handled below.
         const { result: objResult } = (await sendCommand('Runtime.evaluate', {
           expression: `window.__cerudenCursorInteractive[${i}]`
         })) as { result: { objectId?: string } }

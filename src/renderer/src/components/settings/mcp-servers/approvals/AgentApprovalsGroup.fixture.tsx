@@ -71,6 +71,7 @@ function answers(enabled: boolean): Record<string, unknown> {
 
 function install(enabled: boolean): void {
   const known = answers(enabled)
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the group makes only runtime calls, answered here.
   window.api.runtime = {
     ...window.api.runtime,
     call: async ({ method }: { method: string }) => ({

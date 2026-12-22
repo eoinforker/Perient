@@ -142,6 +142,7 @@ describe('a known_hosts path containing a space', () => {
     const real = join(dir, 'first')
     await writeFile(real, '', 'utf-8')
 
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the resolver reads only these two fields of the SSH config.
     const resolved = await resolveKnownHostsFiles({
       userKnownHostsFiles: [real, '/tmp/ceruden-does-not-exist-known-hosts'],
       globalKnownHostsFiles: []

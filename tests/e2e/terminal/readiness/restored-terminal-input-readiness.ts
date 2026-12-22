@@ -30,6 +30,7 @@ export async function waitForRestoredTerminalInputReady(
             if (pane?.container?.dataset?.ptyId !== expectedPtyId) {
               continue
             }
+            // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: an optional marker only this helper sets.
             const container = pane.container as HTMLElement & {
               __cerudenE2eTerminalInputReadinessInstanceId?: string
             }

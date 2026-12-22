@@ -141,7 +141,7 @@ export function formatSparseDirectoryPreview(
 }
 
 export function isWebClient(): boolean {
-  return Boolean((window as unknown as { __CERUDEN_WEB_CLIENT__?: boolean }).__CERUDEN_WEB_CLIENT__)
+  return Boolean(window.__CERUDEN_WEB_CLIENT__)
 }
 
 export function getDirectoryName(folderPath: string): string {

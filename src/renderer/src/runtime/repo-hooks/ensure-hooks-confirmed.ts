@@ -177,6 +177,7 @@ export function reviewCerudenYamlApproval(
       if (result.status === 'error' || (result.hasHooks && !result.hooks)) {
         return skipHookApproval('inspection-failed')
       }
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the hooks check returns a parsed ceruden.yaml or null.
       const yamlHooks = (result.hooks as CerudenHooks | null) ?? null
       scriptContent =
         scriptKind === 'setup'
@@ -272,6 +273,7 @@ export async function ensureHooksApproved(
         if (result.status === 'error') {
           return skipHookApproval('inspection-failed')
         }
+        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the hooks check returns a parsed ceruden.yaml or null.
         const yamlHooks = (result.hooks as CerudenHooks | null) ?? null
         scriptContent =
           scriptKind === 'setup'

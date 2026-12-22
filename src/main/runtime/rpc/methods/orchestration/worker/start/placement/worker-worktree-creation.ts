@@ -311,6 +311,7 @@ export async function createWorkerWorktree(args: {
     terminalId: setupTerminalHandle ?? setupTerminal?.id
   })
   return {
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the runtime returns the managed worktree that showManagedWorktree describes.
     worktree: created.worktree as Awaited<ReturnType<CerudenRuntimeService['showManagedWorktree']>>,
     terminalHandle,
     terminalCreation,

@@ -9,3 +9,5 @@ declare const CERUDEN_DIAGNOSTICS_TOKEN_URL: string | null
 
 // Full commit the build was made from (`git rev-parse HEAD`); official skill installs pin to it.
 declare const CERUDEN_BUILD_COMMIT: string
+/** Set by the web client's bootstrap; absent in the desktop app. */
+declare var __CERUDEN_WEB_CLIENT__: boolean | undefined

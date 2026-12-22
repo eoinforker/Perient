@@ -66,7 +66,7 @@ export const runtimeCall: PreloadStub = vi.fn()
 /** Registers the stubbed window.api fs/runtime surface shared by the runtime file client suites. */
 export function installRuntimeFileClientEnvironment(): void {
   beforeEach(() => {
-    delete (globalThis as { __CERUDEN_WEB_CLIENT__?: boolean }).__CERUDEN_WEB_CLIENT__
+    Reflect.deleteProperty(globalThis, '__CERUDEN_WEB_CLIENT__')
     clearRuntimeCompatibilityCacheForTests()
     clearLegacyQuickOpenInventoryCacheForTests()
     replaceRuntimeEnvironmentRevisions([])

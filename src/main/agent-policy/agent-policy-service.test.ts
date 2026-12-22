@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { gateRelayToolCalls } from '../bots/tool-relay/bot-tool-relay-policy-gate'
 import { DEFAULT_POLICY } from '../../shared/agent-policy/agent-action-policy'
 import { BotToolRelay } from '../bots/tool-relay/bot-tool-relay'
+import * as z from 'zod'
 import { AgentApprovals } from './agent-approvals'
 import { AgentAuditLog } from './agent-audit-log'
 import { AgentPolicyService } from './agent-policy-service'
@@ -32,18 +33,27 @@ function service(): { svc: AgentPolicyService; dir: string } {
   }
 }
 
+const HeldReply = z.object({
+  id: z.number(),
+  error: z.object({ data: z.object({ approvalId: z.string() }) })
+})
+
 type FakeResponse = ServerResponse & { status: number; sent: string }
 
 function fakeResponse(): FakeResponse {
-  const res = { status: 0, sent: '' } as FakeResponse
-  res.writeHead = ((status: number) => {
-    res.status = status
-    return res
-  }) as FakeResponse['writeHead']
-  res.end = ((chunk?: string) => {
-    res.sent = chunk ?? ''
-    return res
-  }) as FakeResponse['end']
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the gate only calls writeHead and end, both set here.
+  const res = {
+    status: 0,
+    sent: '',
+    writeHead: (status: number) => {
+      res.status = status
+      return res
+    },
+    end: (chunk?: string) => {
+      res.sent = chunk ?? ''
+      return res
+    }
+  } as FakeResponse
   return res
 }
 
@@ -121,10 +131,7 @@ describe('agent approval policy at the relay', () => {
     expect(await gateRelayToolCalls(callBody('create_row', { v: 1 }, 7), held, base, check)).toBe(
       true
     )
-    const heldError = JSON.parse(held.sent) as {
-      id: number
-      error: { data: { approvalId: string } }
-    }
+    const heldError = HeldReply.parse(JSON.parse(held.sent))
     expect(heldError.id).toBe(7)
 
     await svc.approve(heldError.error.data.approvalId, 'once')
@@ -159,7 +166,7 @@ describe('agent approval policy at the relay', () => {
     const sent: string[] = []
     const relay = new BotToolRelay(
       async (_url, init) => {
-        sent.push(Buffer.from(init?.body as Uint8Array).toString())
+        sent.push(await new Response(init.body).text())
         return Response.json({ jsonrpc: '2.0', id: 1, result: { ok: true } })
       },
       async () => ({
@@ -173,18 +180,18 @@ describe('agent approval policy at the relay', () => {
     )
     try {
       const { origin, token } = await relay.grant('bot-a', { bot: '/bots/a' })
-      const send = async () =>
-        (
-          await fetch(`${origin}/bot-tools/cred-notes/mcp`, {
-            method: 'POST',
-            headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
-            body: callBody('delete_page', { id: 'p1' })
-          })
-        ).json() as Promise<{ error?: { data: { approvalId: string } }; result?: unknown }>
-      const held = await send()
+      const send = async (): Promise<unknown> => {
+        const reply = await fetch(`${origin}/bot-tools/cred-notes/mcp`, {
+          method: 'POST',
+          headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+          body: callBody('delete_page', { id: 'p1' })
+        })
+        return reply.json()
+      }
+      const held = HeldReply.parse(await send())
       expect(sent).toHaveLength(0)
-      await svc.approve(held.error!.data.approvalId, 'once')
-      expect((await send()).result).toEqual({ ok: true })
+      await svc.approve(held.error.data.approvalId, 'once')
+      expect(await send()).toMatchObject({ result: { ok: true } })
       expect(sent).toHaveLength(1)
     } finally {
       relay.close()

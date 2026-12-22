@@ -148,6 +148,8 @@ declare global {
     | undefined
   // oxlint-disable-next-line typescript-eslint/consistent-type-definitions -- declaration merging requires interface
   interface Window {
+    /** Set by the web client's bootstrap; absent in the desktop app. */
+    __CERUDEN_WEB_CLIENT__?: boolean
     __paneManagers?: Map<string, PaneManager>
     __onboardingFeatureSetupDeps?: OnboardingFeatureSetupDeps
     __terminalParkingDebug?: {

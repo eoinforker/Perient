@@ -54,7 +54,7 @@ function findProjectsByPathArgsFromUnknown(args: unknown): FindCerudenProfilePro
   if (!args || typeof args !== 'object') {
     throw new Error('invalid_ceruden_profile_project_path')
   }
-  const candidate = args as FindCerudenProfileProjectsByPathArgs
+  const candidate: Record<string, unknown> = { ...args }
   const path = typeof candidate.path === 'string' ? candidate.path.trim() : ''
   if (!path) {
     throw new Error('invalid_ceruden_profile_project_path')
@@ -85,7 +85,7 @@ function orgIdFromUnknown(args: unknown): string {
   if (!args || typeof args !== 'object') {
     throw new Error('invalid_ceruden_profile_org_selection')
   }
-  const orgId = (args as SelectCerudenProfileOrgArgs).orgId?.trim()
+  const orgId = 'orgId' in args && typeof args.orgId === 'string' ? args.orgId.trim() : ''
   if (!orgId) {
     throw new Error('invalid_ceruden_profile_org_selection')
   }
@@ -98,7 +98,7 @@ function createCloudLinkedProfileArgsFromUnknown(
   if (!args || typeof args !== 'object') {
     return {}
   }
-  const candidate = args as CreateCloudLinkedCerudenProfileArgs
+  const candidate: Record<string, unknown> = { ...args }
   const orgId = typeof candidate.orgId === 'string' ? candidate.orgId.trim() : undefined
   const name = typeof candidate.name === 'string' ? candidate.name.trim() : undefined
   return {

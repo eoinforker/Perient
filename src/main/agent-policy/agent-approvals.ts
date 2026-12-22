@@ -2,19 +2,29 @@
 import { randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import type { ActionRequest } from '../../shared/agent-policy/agent-action-policy'
+import * as z from 'zod'
+import { ACTION_CLASSES, type ActionRequest } from '../../shared/agent-policy/agent-action-policy'
+import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 import { writeAtomicStateFile } from '../telegram/telegram-state-file'
 import { agentPolicyDir } from './agent-policy-store'
 
-export type PendingApproval = ActionRequest & {
-  id: string
-  fingerprint: string
-  agentName: string | null
-  integrationName: string | null
-  /** What the agent wants to send, cut to a readable length. */
-  argsPreview: string
-  createdAt: string
-}
+const PendingApprovalSchema = lazyZodSchema(() =>
+  z.object({
+    id: z.string(),
+    fingerprint: z.string(),
+    agentId: z.string(),
+    integration: z.string(),
+    action: z.string(),
+    actionClass: z.enum(ACTION_CLASSES),
+    agentName: z.string().nullable(),
+    integrationName: z.string().nullable(),
+    /** What the agent wants to send, cut to a readable length. */
+    argsPreview: z.string(),
+    createdAt: z.string()
+  })
+)
+
+export type PendingApproval = z.infer<typeof PendingApprovalSchema>
 
 export const ONCE_APPROVAL_TTL_MS = 10 * 60_000
 const MAX_PENDING = 500
@@ -46,7 +56,10 @@ export class AgentApprovals {
     }
     try {
       const parsed: unknown = JSON.parse(await readFile(this.file, 'utf8'))
-      this.pending = Array.isArray(parsed) ? (parsed as PendingApproval[]) : []
+      this.pending = (Array.isArray(parsed) ? parsed : []).flatMap((item) => {
+        const read = PendingApprovalSchema.safeParse(item)
+        return read.success ? [read.data] : []
+      })
     } catch {
       this.pending = []
     }

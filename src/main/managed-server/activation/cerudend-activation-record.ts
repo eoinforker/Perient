@@ -70,6 +70,7 @@ export function parseCerudendActivationRecord(raw: string | null): CerudendActiv
   if (typeof parsed !== 'object' || parsed === null) {
     return { state: 'unreadable', reason: 'activation record is not an object' }
   }
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: every field is checked before it is used.
   const record = parsed as Partial<CerudendActivationRecord>
   if (record.schemaVersion !== CERUDEND_ACTIVATION_SCHEMA_VERSION) {
     return {
@@ -135,7 +136,7 @@ function parseSnapshot(value: unknown): CerudendStateSnapshot | null {
   if (typeof value !== 'object' || value === null) {
     return null
   }
-  const snapshot = value as Partial<CerudendStateSnapshot>
+  const snapshot: Record<string, unknown> = { ...value }
   if (typeof snapshot.dirName !== 'string' || typeof snapshot.takenBeforeVersion !== 'string') {
     return null
   }
