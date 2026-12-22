@@ -1,4 +1,4 @@
-import { MousePointerClick, X } from 'lucide-react'
+import { Check, MousePointerClick, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -75,10 +75,12 @@ function FrameThumbnail({ frame, alt }: { frame: PageRecordingFrame; alt: string
 
 function TimelineRow({
   time,
+  sent = false,
   onRemove,
   children
 }: {
   time: string
+  sent?: boolean
   onRemove?: () => void
   children: React.ReactNode
 }) {
@@ -90,6 +92,13 @@ function TimelineRow({
         {time}
       </span>
       {children}
+      {sent ? (
+        <Check
+          role="img"
+          aria-label={t('browser.showAndTell.live.sent', 'Sent')}
+          className="mt-0.75 size-3.5 shrink-0 text-muted-foreground"
+        />
+      ) : null}
       {onRemove ? (
         <span className="absolute top-1 right-1 rounded-md bg-accent opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
           <Tooltip>
@@ -118,11 +127,14 @@ export function PageRecordingTimeline({
   entries,
   endFrame,
   endTime,
-  editing
+  sentIds,
+  editing: editingAll
 }: {
   entries: PageRecordingEntry[]
   endFrame: PageRecordingFrame | null
   endTime: string
+  /** Already with an agent, so no longer editable. */
+  sentIds: ReadonlySet<string>
   editing: {
     editPhrase: (id: string, text: string) => void
     removeEntry: (id: string) => void
@@ -134,10 +146,12 @@ export function PageRecordingTimeline({
     <ol className="flex flex-col">
       {entries.map((entry) => {
         const time = formatPageRecordingTime(entry.at)
+        const sent = sentIds.has(entry.id)
+        const editing = sent ? null : editingAll
         const onRemove = editing ? () => editing.removeEntry(entry.id) : undefined
         if (entry.kind === 'phrase') {
           return (
-            <TimelineRow key={entry.id} time={time} onRemove={onRemove}>
+            <TimelineRow key={entry.id} time={time} sent={sent} onRemove={onRemove}>
               {editing ? (
                 <ImeTextarea
                   value={entry.text}
@@ -159,7 +173,7 @@ export function PageRecordingTimeline({
           ? t('browser.showAndTell.clickedLabel', 'Clicked {{label}}', { label })
           : t('browser.showAndTell.clickedPage', 'Clicked the page')
         return (
-          <TimelineRow key={entry.id} time={time} onRemove={onRemove}>
+          <TimelineRow key={entry.id} time={time} sent={sent} onRemove={onRemove}>
             <span className="flex min-w-0 flex-1 items-start gap-1.5 text-muted-foreground">
               <MousePointerClick aria-hidden className="mt-0.75 size-3.5 shrink-0" />
               <span className="line-clamp-2 min-w-0 leading-5">{text}</span>
@@ -169,7 +183,7 @@ export function PageRecordingTimeline({
         )
       })}
       {endFrame ? (
-        <TimelineRow time={endTime} onRemove={editing?.removeEndFrame}>
+        <TimelineRow time={endTime} onRemove={editingAll?.removeEndFrame}>
           <span className="min-w-0 flex-1 leading-5 text-muted-foreground">
             {t('browser.showAndTell.endPicture', 'Where you left the page')}
           </span>

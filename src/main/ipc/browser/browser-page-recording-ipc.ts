@@ -94,6 +94,15 @@ export function registerBrowserPageRecordingHandlers(ipc: IpcHandleRegistrar): v
   })
 
   ipc.handle(
+    'browser:snapshotPageRecording',
+    async (event, args: unknown): Promise<PageRecordingFrame | null> => {
+      const request = readArgs(event.sender, args)
+      const live = request && recordings.get(request.browserPageId)
+      return live?.recordingId === request?.recordingId ? (live?.session.snapshot() ?? null) : null
+    }
+  )
+
+  ipc.handle(
     'browser:stopPageRecording',
     async (event, args: unknown): Promise<PageRecordingFrame | null> => {
       const request = readArgs(event.sender, args)

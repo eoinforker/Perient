@@ -102,6 +102,7 @@ export function createBrowserApi(): NonNullable<Partial<PreloadApi>['browser']> 
       }),
     captureCleanPage: () => Promise.resolve(null),
     startPageRecording: () => Promise.resolve(false),
+    snapshotPageRecording: () => Promise.resolve(null),
     stopPageRecording: () => Promise.resolve(null),
     onPageRecording: () => noopUnsubscribe,
     onGrabModeToggle: () => noopUnsubscribe,

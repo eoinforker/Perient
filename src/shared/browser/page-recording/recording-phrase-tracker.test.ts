@@ -26,3 +26,18 @@ it('puts every phrase of a merged transcript at the time it was started', () => 
     { at: 24, text: 'Then ship it.' }
   ])
 })
+
+it('never repeats a phrase that was already handed over', () => {
+  const tracker = createRecordingPhraseTracker(0)
+  tracker.note({ speechPending: true, tentative: '' }, 1)
+  expect([tracker.speaking(), tracker.drain()]).toEqual([true, []])
+  tracker.note({ speechPending: false, tentative: 'Make it blue.' }, 3)
+  expect(tracker.drain()).toEqual([{ at: 1, text: 'Make it blue.' }])
+  expect(tracker.drain()).toEqual([])
+  expect(tracker.unlisted('Make it blue. Then ship')).toBe('Then ship')
+  tracker.note({ speechPending: true, tentative: 'Make it blue.' }, 5)
+
+  expect(tracker.take('Make it blue. Then ship it today please.', true, 9)).toEqual([
+    { at: 5, text: 'Then ship it today please.' }
+  ])
+})

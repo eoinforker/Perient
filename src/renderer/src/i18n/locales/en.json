@@ -1088,7 +1088,22 @@
       "startLabel": "Show and tell: record this page",
       "savePicturesFailed": "Couldn't save the pictures for your agent: {{detail}}",
       "clicksOnlyHint": "Use the page as you normally would.",
-      "note": "Add anything you missed"
+      "note": "Add anything you missed",
+      "live": {
+        "noAgents": "Start an agent in this workspace first",
+        "start": "Send live",
+        "menu": "Send everything as you go to",
+        "lost": "That agent is gone. What's left wasn't sent.",
+        "waiting": "{{agent}} can't take messages yet. Holding on.",
+        "unconfirmed": "Check that {{agent}} got the last message.",
+        "on": "Going to {{agent}} each time you pause.",
+        "done": "{{agent}} has all of it.",
+        "finishing": "Sending the rest to {{agent}}",
+        "sent": "Sent",
+        "title": "Live",
+        "stop": "Stop sending",
+        "needsAnswer": "Answer {{agent}} first. The rest goes after."
+      }
     }
   },
   "editor": {

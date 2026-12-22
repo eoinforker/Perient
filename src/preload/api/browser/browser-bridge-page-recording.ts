@@ -5,6 +5,7 @@ import type { BrowserPageRecordingApi } from './browser-page-recording-api'
 
 export const browserPageRecordingApi = {
   startPageRecording: (args) => ipcRenderer.invoke('browser:startPageRecording', args),
+  snapshotPageRecording: (args) => ipcRenderer.invoke('browser:snapshotPageRecording', args),
   stopPageRecording: (args) => ipcRenderer.invoke('browser:stopPageRecording', args),
   onPageRecording: (callback): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent, data: PageRecordingEvent): void =>

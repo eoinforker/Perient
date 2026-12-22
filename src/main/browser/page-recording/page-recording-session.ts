@@ -15,6 +15,8 @@ import { readbackThroughCaptureLane } from '../element-grab/grab-clean-page-capt
 const FRAME_DEADLINE_MS = 2_000
 
 export type PageRecordingSession = {
+  /** The page right now; null once the picture budget is spent. */
+  snapshot: () => Promise<PageRecordingFrame | null>
   /** Ends the recording; resolves with the page as it was left. */
   finish: () => Promise<PageRecordingFrame | null>
   dispose: () => void
@@ -105,6 +107,13 @@ export function startPageRecordingSession(
   guest.on('before-mouse-event', onMouse)
 
   return {
+    snapshot: async () => {
+      if (guest.isDestroyed() || frames >= PAGE_RECORDING_LIMITS.frames) {
+        return null
+      }
+      frames += 1
+      return captureFrame()
+    },
     finish: async () => {
       stopListening()
       return guest.isDestroyed() ? null : captureFrame()

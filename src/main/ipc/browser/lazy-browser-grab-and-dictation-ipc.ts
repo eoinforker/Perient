@@ -22,6 +22,7 @@ const BROWSER_DICTATION_IPC_CHANNELS = ['browser:insertDictationText'] as const
 
 const BROWSER_PAGE_RECORDING_IPC_CHANNELS = [
   'browser:startPageRecording',
+  'browser:snapshotPageRecording',
   'browser:stopPageRecording'
 ] as const
 

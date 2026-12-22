@@ -47,6 +47,18 @@ describe('Claude session title with tool results', () => {
       title: 'now fix it'
     },
     {
+      name: 'a long prompt that arrived as a paste',
+      lines: [
+        [
+          {
+            type: 'text',
+            text: '\n\n<pasted_content id="fe48">\nmake it blue\n</pasted_content id="fe48">\n'
+          }
+        ]
+      ],
+      title: 'make it blue'
+    },
+    {
       name: 'a slash command then a tool result',
       lines: [
         [

@@ -1,5 +1,8 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useMemo } from 'react'
 import { ShowAndTellCardView } from './ShowAndTellCardView'
+import { formatAgentTypeLabel } from '../../../../../shared/agent-status/presentation/agent-type-label'
+import { LiveSendMenu } from './LiveSendMenu'
+import { useLivePageSend } from './use-live-page-send'
 import { usePageRecording } from './use-page-recording'
 import { usePageRecordingSend } from './use-page-recording-send'
 
@@ -21,9 +24,14 @@ export default function ShowAndTellCard({
   onClose: () => void
 }): React.JSX.Element {
   const recording = usePageRecording(browserPageId, isActive)
+  const live = useLivePageSend(worktreeId, recording)
+  const unsent = useMemo(
+    () => recording.entries.filter((entry) => !live.sentIds.has(entry.id)),
+    [live.sentIds, recording.entries]
+  )
   const send = usePageRecordingSend({
     worktreeId,
-    entries: recording.entries,
+    entries: unsent,
     note: recording.note,
     endFrame: recording.endFrame,
     onSent: onClose
@@ -32,6 +40,14 @@ export default function ShowAndTellCard({
     <ShowAndTellCardView
       recording={recording}
       onClose={onClose}
+      live={{
+        agent: live.target ? formatAgentTypeLabel(live.target.agentType) : null,
+        state: live.state,
+        sentIds: live.sentIds,
+        unconfirmed: live.unconfirmed,
+        onStop: live.stop,
+        menu: <LiveSendMenu worktreeId={worktreeId} onPick={live.start} />
+      }}
       send={{
         ...send,
         menu: (

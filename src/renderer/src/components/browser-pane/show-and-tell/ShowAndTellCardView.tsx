@@ -16,6 +16,7 @@ import { installWindowVisibilityInterval } from '@/lib/window-activity/window-vi
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { formatPageRecordingTime } from '../../../../../shared/browser/page-recording/page-recording-timeline'
 import { preventAgentSendTargetOutsideDismiss } from '../annotate/delivery/prevent-agent-send-target-outside-dismiss'
+import { LiveSendStatus, type ShowAndTellLive } from './LiveSendStatus'
 import { PageRecordingTimeline } from './PageRecordingTimeline'
 import type { PageRecordingController } from './use-page-recording'
 
@@ -33,8 +34,8 @@ function VoiceMeter() {
   return <DictationGrapes level={level} active className="text-muted-foreground" />
 }
 
-function LiveWords() {
-  const tentative = useAppStoreKey('liveText', (text) => text.tentative)
+function LiveWords({ unlisted }: { unlisted: (tentative: string) => string }) {
+  const tentative = unlisted(useAppStoreKey('liveText', (text) => text.tentative))
   return tentative ? (
     <p className="px-2 py-1.5 pl-11 text-xs leading-5 text-muted-foreground">{tentative}</p>
   ) : null
@@ -72,10 +73,12 @@ export type ShowAndTellSend = {
 
 export function ShowAndTellCardView({
   recording,
+  live,
   send,
   onClose
 }: {
   recording: PageRecordingController
+  live: ShowAndTellLive
   send: ShowAndTellSend
   onClose: () => void
 }): React.JSX.Element {
@@ -84,6 +87,10 @@ export function ShowAndTellCardView({
   const listRef = useRef<HTMLDivElement>(null)
   const isLive = phase === 'starting' || phase === 'recording'
   const isEmpty = entries.length === 0
+  const allSent = entries.every((entry) => live.sentIds.has(entry.id))
+  // Once everything went out live there is nothing left to read back.
+  const reading = phase === 'review' && !live.agent && (live.sentIds.size === 0 || !allSent)
+  const stopLive = Boolean(live.agent) && (isLive || !allSent)
 
   useEffect(() => {
     if (isLive) {
@@ -105,7 +112,9 @@ export function ShowAndTellCardView({
         ) : null}
         <span className="truncate text-sm font-medium">
           {isLive
-            ? t('browser.showAndTell.recording', 'Recording')
+            ? live.agent
+              ? t('browser.showAndTell.live.title', 'Live')
+              : t('browser.showAndTell.recording', 'Recording')
             : t('browser.showAndTell.title', 'Show and tell')}
         </span>
         {phase === 'failed' ? null : (
@@ -153,14 +162,18 @@ export function ShowAndTellCardView({
         ) : null}
         <PageRecordingTimeline
           entries={entries}
-          endFrame={endFrame}
+          endFrame={reading ? endFrame : null}
+          sentIds={live.sentIds}
           endTime={formatPageRecordingTime(recording.durationMs)}
-          editing={phase === 'review' ? recording : null}
+          editing={reading ? recording : null}
         />
-        {phase === 'recording' && recording.voice === 'listening' ? <LiveWords /> : null}
+        {phase === 'recording' && recording.voice === 'listening' ? (
+          // Keyed: a newly listed phrase must leave here though the live words did not change.
+          <LiveWords key={entries.length} unlisted={recording.live.unlisted} />
+        ) : null}
       </div>
       {phase === 'recording' ? <VoiceNotice recording={recording} /> : null}
-      {phase === 'review' ? (
+      {reading ? (
         <ImeTextarea
           value={recording.note}
           rows={1}
@@ -172,19 +185,33 @@ export function ShowAndTellCardView({
       ) : null}
       <footer className="flex shrink-0 items-center gap-1.5 border-t border-border py-2 pr-2 pl-3">
         <span className="min-w-0 flex-1 text-xs text-muted-foreground">
-          {phase === 'review' || phase === 'failed'
-            ? null
-            : t('browser.showAndTell.nothingSent', "You'll read it back before anything is sent.")}
+          {phase === 'failed' ? null : (
+            <LiveSendStatus
+              live={live}
+              recording={isLive || phase === 'finishing'}
+              allSent={allSent}
+            />
+          )}
         </span>
-        <Button size="xs" variant="ghost" onClick={onClose}>
-          {phase === 'failed'
-            ? t('browser.showAndTell.close', 'Close')
-            : t('browser.showAndTell.discard', 'Discard')}
-        </Button>
-        {phase === 'review' ? (
+        {phase === 'recording' && !live.agent ? live.menu : null}
+        {stopLive ? (
+          <Button size="xs" variant="ghost" onClick={live.onStop}>
+            {t('browser.showAndTell.live.stop', 'Stop sending')}
+          </Button>
+        ) : (
+          <Button size="xs" variant="ghost" onClick={onClose}>
+            {phase === 'failed' || (phase === 'review' && !reading)
+              ? t('browser.showAndTell.close', 'Close')
+              : t('browser.showAndTell.discard', 'Discard')}
+          </Button>
+        )}
+        {reading ? (
           <DropdownMenu modal={false} open={send.open} onOpenChange={send.onOpenChange}>
             <DropdownMenuTrigger asChild>
-              <Button size="xs" disabled={(isEmpty && !recording.note.trim()) || send.preparing}>
+              <Button
+                size="xs"
+                disabled={((isEmpty || allSent) && !recording.note.trim()) || send.preparing}
+              >
                 {send.preparing ? (
                   <LoadingSpinner className="size-3.5" />
                 ) : (
