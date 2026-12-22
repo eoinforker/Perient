@@ -9,6 +9,10 @@
   "repository": "https://github.com/eoinforker/ceruden/tree/main/resources/plugins/directory/ayu",
   "homepage": "https://ceruden.com/plugins/ayu/",
   "icon": "images/icon.png",
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Code in Ayu Light, Mirage and Dark"
+  },
   "screenshots": [
     {
       "path": "images/ayu-dark.webp",

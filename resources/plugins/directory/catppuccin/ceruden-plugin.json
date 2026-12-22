@@ -9,6 +9,10 @@
   "repository": "https://github.com/eoinforker/ceruden/tree/main/resources/plugins/directory/catppuccin",
   "homepage": "https://ceruden.com/plugins/catppuccin/",
   "icon": "images/icon.png",
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Code in Catppuccin Latte, Macchiato and Mocha"
+  },
   "screenshots": [
     {
       "path": "images/catppuccin-mocha.webp",

@@ -10,6 +10,10 @@
   "repository": "https://github.com/eoinforker/ceruden/tree/main/resources/plugins/launch/eoinforker.material-icons",
   "homepage": "https://ceruden.com/plugins/material-icons/",
   "icon": "images/icon.png",
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Files and folders in Material Icons"
+  },
   "screenshots": [
     {
       "path": "images/files.webp",

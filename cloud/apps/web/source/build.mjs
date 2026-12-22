@@ -214,7 +214,7 @@ for (const slug of order) {
     css: ['docs/docs.css'], js: ['docs/docs.js'], foot: false,
     body: `    <div class="docs">
       <aside class="side">
-        <button type="button" class="find" data-find>${SEARCH}<span>Search</span><kbd>/</kbd></button>
+        <button type="button" class="find" data-find aria-label="Search the docs">${SEARCH}<span>Search</span><kbd>/</kbd></button>
         <button type="button" class="where" aria-expanded="false" aria-controls="tree" data-tree><span>${group}</span><b>${d.title}</b></button>
         <nav class="tree" id="tree" aria-label="Docs">${tree(slug)}</nav>
       </aside>
@@ -255,9 +255,9 @@ const plugins = ORDER.map((id) => {
   const c = m.contributes
   return { id, ...m, kind: c.themes ? 'themes' : c.panels ? 'panels' : 'more', worker: Boolean(m.worker ?? m.main ?? c.workers), languages: (c.syntaxes ?? []).map((l) => l.title) }
 })
-const picture = (p, s, big) => `<img src="/assets/plugins/${p.id}/${s.path.split('/').pop().replace(/\.webp$/, big ? '.webp' : '-s.webp')}" width="${big ? 1600 : 800}" height="${big ? 1000 : 500}" alt="${esc(s.alt)}"${big ? '' : ' loading="lazy"'} />`
+const picture = (p, s, big) => `<img src="/assets/plugins/${p.id}/${s.path.split('/').pop().replace(/\.webp$/, big ? '.webp' : '-s.webp')}?v=2" width="${big ? 1600 : 800}" height="${big ? 1000 : 500}" alt="${esc(s.alt)}"${big ? '' : ' loading="lazy"'} />`
 const mark = (p, size) => `<img class="p-icon" src="/assets/plugins/${p.id}/icon.webp" width="${size}" height="${size}" alt="" />`
-const card = (p) => `<a class="p-card" href="/plugins/${p.id}/">${picture(p, p.screenshots[0])}<span class="p-id">${mark(p, 48)}<span><b>${esc(p.name)}</b><em>${esc(p.description)}</em></span></span></a>`
+const card = (p) => `<a class="p-card" href="/plugins/${p.id}/">${picture(p, p.cover ?? p.screenshots[0])}<span class="p-id">${mark(p, 48)}<span><b>${esc(p.name)}</b><em>${esc(p.description)}</em></span></span></a>`
 write('plugins/index.html', page({
   title: 'Plugins | Ceruden', description: 'A short list of plugins for Ceruden, each one made or tuned by us and tested in the app.', path: '/plugins/', current: '/plugins/', css: ['plugins/plugins.css'],
   body: `    <main id="main" class="wrap p-list">

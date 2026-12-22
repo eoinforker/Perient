@@ -4,42 +4,42 @@
     {
       "pluginKey": "perient.perient-themes",
       "path": "perient.perient-themes",
-      "contentHash": "3ce5a6d900656b268734d50b20f7a256dcdd1e5b5b9627c5e72f16ba53356c6f"
+      "contentHash": "03faa9362b60a79fffff1405d60707872a3d4a434dd1f53e985c9dc8f171afe1"
     },
     {
       "pluginKey": "eoinforker.ceruden-github-vscode-theme",
       "path": "eoinforker.ceruden-github-vscode-theme",
-      "contentHash": "5d37826b09779e4110ec35bce7416e592cc60e4a382032ffb16d5db01e8f82a5"
+      "contentHash": "c2cacf782240d73acd313fc01187fd0f1be339aabce6ba4fbafa33bee2c4000b"
     },
     {
       "pluginKey": "eoinforker.ceruden-vscode-default-themes",
       "path": "eoinforker.ceruden-vscode-default-themes",
-      "contentHash": "27e2f8d9dc1d9349e89fca006144b6bc6fc7c23db4886bacbdcf2db8d1e69eee"
+      "contentHash": "dd2f2632b3719d7804c94dc069d2faa2d367394166dcc87f3130597f5c2748ab"
     },
     {
       "pluginKey": "eoinforker.dracula",
       "path": "eoinforker.dracula",
-      "contentHash": "642bf31388fa981dd23cefabd55673143a21c575f6d9fafdefbc30632c1dac4d"
+      "contentHash": "0cc8ccfa4d0917f9b9b80af7b47f321947cd0e50f0c7cd99be8781224ebc12f1"
     },
     {
       "pluginKey": "eoinforker.moth",
       "path": "eoinforker.moth",
-      "contentHash": "76f348af54cb683e61d51b15eb6d164ab0493164ce5806d7b78bf6eaa85b2e2f"
+      "contentHash": "b2f9bd5b6063c8088fb7c25a415c1d0ddda55b414599650a372f66149704bca2"
     },
     {
       "pluginKey": "eoinforker.ember-icons",
       "path": "eoinforker.ember-icons",
-      "contentHash": "7e7744d433a3315fd428e8f11a5d07bdc6894b1938ec5b7b64545894993a99c5"
+      "contentHash": "9eb7c668d402ef438b7fe54eeae7bbae303093930c6372a2147682bdb9028c0a"
     },
     {
       "pluginKey": "eoinforker.material-icons",
       "path": "eoinforker.material-icons",
-      "contentHash": "d51aab7f23fed6c0fd42d77147710d76ef7bf067c939a66b6edd657b008ad276"
+      "contentHash": "39c4b700d78b913604dfdb50b711a94c65764eaa340d75004fdcdf799d9521e5"
     },
     {
       "pluginKey": "eoinforker.catppuccin-icons",
       "path": "eoinforker.catppuccin-icons",
-      "contentHash": "be42d093be0271b24dd41c28a62302b5e52d7279a463dd5cc747360cb9465ba2"
+      "contentHash": "906c6fef4e381289a8c9e35a02e9c9840b446cc9fbb8b7a2f435880ca52d803d"
     }
   ]
 }

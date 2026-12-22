@@ -9,8 +9,34 @@
   "license": "MIT",
   "repository": "https://github.com/eoinforker/ceruden-plugins/tree/main/plugins/vscode-default-themes",
   "engines": {
-    "ceruden": ">=1.4.245"
+    "ceruden": ">=1.4.246"
   },
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Code in VS Code Light Modern and Dark Modern"
+  },
+  "screenshots": [
+    {
+      "path": "images/vs-code-dark-modern.webp",
+      "alt": "A code review in VS Code Dark Modern",
+      "caption": "VS Code Dark Modern"
+    },
+    {
+      "path": "images/vs-code-light-modern.webp",
+      "alt": "A code review in VS Code Light Modern",
+      "caption": "VS Code Light Modern"
+    },
+    {
+      "path": "images/vs-code-dark.webp",
+      "alt": "A code review in VS Code Dark+",
+      "caption": "VS Code Dark+"
+    },
+    {
+      "path": "images/vs-code-light.webp",
+      "alt": "A code review in VS Code Light+",
+      "caption": "VS Code Light+"
+    }
+  ],
   "contributes": {
     "themes": [
       {

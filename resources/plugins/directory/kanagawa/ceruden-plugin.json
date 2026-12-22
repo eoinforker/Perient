@@ -9,6 +9,10 @@
   "repository": "https://github.com/eoinforker/ceruden/tree/main/resources/plugins/directory/kanagawa",
   "homepage": "https://ceruden.com/plugins/kanagawa/",
   "icon": "images/icon.png",
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Code in Kanagawa Lotus and Wave"
+  },
   "screenshots": [
     {
       "path": "images/kanagawa-wave.webp",

@@ -9,6 +9,10 @@
   "repository": "https://github.com/eoinforker/ceruden/tree/main/resources/plugins/directory/gruvbox",
   "homepage": "https://ceruden.com/plugins/gruvbox/",
   "icon": "images/icon.png",
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Code in Gruvbox Light and Dark"
+  },
   "screenshots": [
     {
       "path": "images/gruvbox-dark-medium.webp",

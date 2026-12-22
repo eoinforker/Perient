@@ -19,7 +19,7 @@ import { MobileRelayBetaNotice } from '../../mobile/pairing/MobileRelayBetaNotic
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import { appStoreActions } from '@/store/actions'
 
-const PERIENT_MOBILE_RELEASES_URL = 'https://github.com/eoinforker/ceruden/releases'
+const MOBILE_GUIDE_URL = 'https://ceruden.com/docs/phone'
 
 export function MobileSettingsPane({
   hostScope = LOCAL_SETTINGS_HOST_SCOPE
@@ -52,17 +52,17 @@ export function MobileSettingsPane({
           <div className="space-y-2 text-xs text-muted-foreground">
             <p>
               {t(
-                'auto.components.settings.MobileSettingsPane.installIntro',
-                'Install Ceruden Mobile from'
+                'auto.components.settings.MobileSettingsPane.buildIntro',
+                'Ceruden Mobile isn’t in the app stores yet.'
               )}{' '}
               <button
                 type="button"
-                onClick={(event) => openAppHttpLink(PERIENT_MOBILE_RELEASES_URL, { event })}
+                onClick={(event) => openAppHttpLink(MOBILE_GUIDE_URL, { event })}
                 className="cursor-pointer underline underline-offset-2 hover:text-foreground"
               >
-                {t('auto.components.settings.MobileSettingsPane.b5a2ed83ff', 'GitHub Releases')}
+                {t('auto.components.settings.MobileSettingsPane.buildLink', 'See how to build it')}
               </button>
-              {t('auto.components.settings.MobileSettingsPane.installOutro', ', then pair below.')}
+              {t('auto.components.settings.MobileSettingsPane.buildOutro', ', then pair it below.')}
             </p>
             <MobileRelayBetaNotice />
           </div>
