@@ -96,7 +96,9 @@ export function createBridgeInitFrame(args: {
       ? {}
       : { terminalKeyRail: [...args.terminalKeyRail] }),
     // Omit dark: it is what pages assume when an older shell sends nothing.
-    ...(args.colorScheme === 'light' ? { colorScheme: 'light' as const } : {}),
+    ...(args.colorScheme === undefined || args.colorScheme === 'dark'
+      ? {}
+      : { colorScheme: args.colorScheme }),
     // Sent even for English: an absent field lets the page fall back to the WebView's language.
     ...(args.uiLocale === undefined ? {} : { uiLocale: args.uiLocale }),
     pageRoutes: [...args.pageRoutes],

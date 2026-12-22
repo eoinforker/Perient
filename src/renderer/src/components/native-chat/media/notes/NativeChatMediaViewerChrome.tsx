@@ -175,7 +175,7 @@ export function NativeChatMediaViewerDock({
   // WCAG 2.5.3: accessible name includes the visible label text.
   const zoomActionLabel = t(
     'components.native-chat.notes.zoomToggleLabel',
-    '{{current}} — {{action}}',
+    '{{current}}, {{action}}',
     {
       current: zoomLabel,
       action: panZoom.isFitted ? zoomInLabel : fitLabel

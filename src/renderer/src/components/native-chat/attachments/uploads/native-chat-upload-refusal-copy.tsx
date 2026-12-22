@@ -131,7 +131,7 @@ export function nativeChatUploadDeliveryNoticeView(
     return {
       text: t(
         'components.native-chat.composer.uploadStalled',
-        'Upload stalled — check your connection and retry'
+        'Upload stalled: check your connection and retry'
       )
     }
   }
@@ -223,7 +223,7 @@ export function buildComposerUploadNotices({
     const host = hostLabel(r.environmentId)
     const text = t(
       'components.native-chat.composer.uploadOldHost',
-      "{{host}} can't receive files. Update Orca on it.",
+      "{{host}} can't receive files. Update Ceruden on it.",
       { host }
     )
     notices.push({

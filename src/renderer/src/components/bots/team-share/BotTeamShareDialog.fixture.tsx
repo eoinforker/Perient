@@ -30,28 +30,28 @@ const BOT: Bot = {
   updatedAt: 1
 }
 
-const OWNER: TeamShareOwner = { name: 'Jinwoo Hong', email: 'jinwoo@stably.ai' }
+const OWNER: TeamShareOwner = { name: 'Jinwoo Hong', email: 'jinwoo@ceruden.com' }
 
 const PEOPLE = {
-  alice: { kind: 'account', key: 'alice', name: 'Alice Chen', email: 'alice@stably.ai' },
-  bo: { kind: 'account', key: 'bo', name: 'Bo Park', email: 'bo@stably.ai' },
+  alice: { kind: 'account', key: 'alice', name: 'Alice Chen', email: 'alice@ceruden.com' },
+  bo: { kind: 'account', key: 'bo', name: 'Bo Park', email: 'bo@ceruden.com' },
   dana: { kind: 'invite', key: 'dana', email: 'dana@acme.co' },
   danaJoined: { kind: 'account', key: 'dana', name: 'Dana Wu', email: 'dana@acme.co' },
-  mei: { kind: 'account', key: 'mei', name: 'Mei Tanaka', email: 'mei@stably.ai' },
-  raj: { kind: 'account', key: 'raj', name: 'Raj Patel', email: 'raj@stably.ai' },
-  lena: { kind: 'account', key: 'lena', name: 'Lena Fischer', email: 'lena@stably.ai' },
+  mei: { kind: 'account', key: 'mei', name: 'Mei Tanaka', email: 'mei@ceruden.com' },
+  raj: { kind: 'account', key: 'raj', name: 'Raj Patel', email: 'raj@ceruden.com' },
+  lena: { kind: 'account', key: 'lena', name: 'Lena Fischer', email: 'lena@ceruden.com' },
   boWaiting: {
     kind: 'account',
     key: 'bo',
     name: 'Bo Park',
-    email: 'bo@stably.ai',
+    email: 'bo@ceruden.com',
     answer: 'pending'
   },
   eli: {
     kind: 'account',
     key: 'eli',
     name: 'Eli Ross',
-    email: 'eli@stably.ai',
+    email: 'eli@ceruden.com',
     answer: 'declined'
   }
 } satisfies Record<string, TeamSharePerson>
@@ -61,9 +61,9 @@ type PersonKey = keyof typeof PEOPLE
 const invite = (email: string): TeamShareSuggestion => ({ kind: 'invite', key: email, email })
 
 const STAGED = {
-  priya: invite('priya@stably.ai'),
+  priya: invite('priya@ceruden.com'),
   dana: invite('dana@acme.co'),
-  sam: invite('sam@stably.ai')
+  sam: invite('sam@ceruden.com')
 } satisfies Record<string, TeamShareSuggestion>
 
 type StagedKey = keyof typeof STAGED
@@ -173,11 +173,11 @@ function scene(
   })
 }
 
-/** Orca people only: the owner, accounts with access, and an invite not in yet. */
+/** Ceruden people only: the owner, accounts with access, and an invite not in yet. */
 export const people = scene(['alice', 'bo', 'dana'])
 
 /** A typed email offers an invite. */
-export const inviteEmail = scene(['alice', 'bo'], { query: 'priya@stably.ai' })
+export const inviteEmail = scene(['alice', 'bo'], { query: 'priya@ceruden.com' })
 
 /** Picked people wait in the field as chips; nothing is saved until Share. */
 export const staged = scene(['alice', 'bo'], { staged: ['priya'] })
@@ -197,7 +197,7 @@ export const giveAccessSeveral = scene(['alice', 'bo'], {
 /** After Share: the invite is greyed out as Invited until they accept. */
 export const invited = scene(['alice', 'bo', 'dana'])
 
-/** The invite resolved: Dana has access as her Orca account. */
+/** The invite resolved: Dana has access as her Ceruden account. */
 export const hasAccess = scene(['alice', 'bo', 'danaJoined'])
 
 /** × on a person turns the dialog into the remove confirm, in place. */

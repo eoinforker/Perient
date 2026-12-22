@@ -13,11 +13,11 @@ function loadBuilderConfigWithEnv(overrides) {
   const configPath = require.resolve('../electron-builder.config.cjs')
   const saved = new Map()
   for (const key of [
-    'ORCA_WIN_HOURLY',
-    'ORCA_WIN_ADHOC',
-    'ORCA_HOURLY_BUILD_VERSION',
-    'ORCA_ADHOC_BUILD_VERSION',
-    'ORCA_WINDOWS_ARM64_BUILD'
+    'CERUDEN_WIN_HOURLY',
+    'CERUDEN_WIN_ADHOC',
+    'CERUDEN_HOURLY_BUILD_VERSION',
+    'CERUDEN_ADHOC_BUILD_VERSION',
+    'CERUDEN_WINDOWS_ARM64_BUILD'
   ]) {
     saved.set(key, process.env[key])
     delete process.env[key]
@@ -42,21 +42,21 @@ function loadBuilderConfigWithEnv(overrides) {
 
 describe('Windows package architecture', () => {
   it('gives native ARM64 installers a distinct name', () => {
-    expect(getWindowsInstallerArtifactName({ ORCA_WINDOWS_ARM64_BUILD: '1' })).toBe(
+    expect(getWindowsInstallerArtifactName({ CERUDEN_WINDOWS_ARM64_BUILD: '1' })).toBe(
       'ceruden-windows-setup-arm64.${ext}'
     )
     expect(getWindowsInstallerArtifactName({})).toBe('ceruden-windows-setup.${ext}')
   })
 
   it('publishes native ARM64 installers on their own update channel', () => {
-    expect(getWindowsUpdateChannelPublishOptions({ ORCA_WINDOWS_ARM64_BUILD: '1' })).toEqual({
+    expect(getWindowsUpdateChannelPublishOptions({ CERUDEN_WINDOWS_ARM64_BUILD: '1' })).toEqual({
       channel: 'latest-arm64'
     })
     expect(getWindowsUpdateChannelPublishOptions({})).toEqual({})
   })
 
   it('keeps arm64 binaries decodable by the NSIS installer extractor on x64 and arm64 builds', () => {
-    const arm64Env = { ORCA_WINDOWS_ARM64_BUILD: '1' }
+    const arm64Env = { CERUDEN_WINDOWS_ARM64_BUILD: '1' }
     applyWindowsInstallerArchiveFilter(arm64Env)
     expect(arm64Env.ELECTRON_BUILDER_7Z_FILTER).toBe('BCJ2')
 
@@ -73,7 +73,7 @@ describe('Windows package architecture', () => {
     const releaseConfig = loadBuilderConfigWithEnv({})
     expect(releaseConfig.win.signtoolOptions.publisherName).toEqual([
       'SignPath Foundation',
-      'Lovecast Inc. d/b/a Stably AI'
+      'Ceruden'
     ])
     expect(releaseConfig.win.verifyUpdateCodeSignature).toBeUndefined()
 
@@ -81,17 +81,15 @@ describe('Windows package architecture', () => {
     const signPathSubject = parseDn(
       'CN=SignPath Foundation, O=SignPath Foundation, L=Lewes, S=Delaware, C=US'
     )
-    const azureSubject = parseDn(
-      'CN=Lovecast Inc. d/b/a Stably AI, O=Lovecast Inc. d/b/a Stably AI, L=San Francisco, S=California, C=US'
-    )
+    const azureSubject = parseDn('CN=Ceruden, O=Ceruden, L=San Francisco, S=California, C=US')
     const publishers = releaseConfig.win.signtoolOptions.publisherName
     expect(publishers.every((name) => parseDn(name).size === 0)).toBe(true)
     expect(publishers.includes(signPathSubject.get('CN'))).toBe(true)
     expect(publishers.includes(azureSubject.get('CN'))).toBe(true)
 
     for (const devEnv of [
-      { ORCA_WIN_HOURLY: '1', ORCA_HOURLY_BUILD_VERSION: '1.4.306-hourly.202612110100' },
-      { ORCA_WIN_ADHOC: '1', ORCA_ADHOC_BUILD_VERSION: '1.4.306-adhoc.20261211010000' }
+      { CERUDEN_WIN_HOURLY: '1', CERUDEN_HOURLY_BUILD_VERSION: '1.4.306-hourly.202612110100' },
+      { CERUDEN_WIN_ADHOC: '1', CERUDEN_ADHOC_BUILD_VERSION: '1.4.306-adhoc.20261211010000' }
     ]) {
       const devConfig = loadBuilderConfigWithEnv(devEnv)
       expect(devConfig.win.signtoolOptions.publisherName).toBeUndefined()

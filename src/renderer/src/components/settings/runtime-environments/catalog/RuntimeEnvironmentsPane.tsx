@@ -6,6 +6,7 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useRemoteServerUpdates } from '@/runtime/hosts/updates/use-remote-server-updates'
 import { useTranslate } from '@/i18n/use-translate'
 import { SearchableSetting } from '../../section-layout/SearchableSetting'
+import { CloudComputerSection } from '../../virtual-machines/cloud-computer/CloudComputerSection'
 import { EphemeralVmRuntimesSection } from '../../virtual-machines/runtimes/EphemeralVmRuntimesSection'
 import {
   getRuntimeEnvironmentsSearchEntry,
@@ -219,7 +220,7 @@ export function RuntimeEnvironmentsPane({
         <p className="text-xs text-destructive">
           {t(
             'auto.components.settings.managedServers.loadFailed',
-            'Orca couldn’t load SSH hosts and unfinished moves. Reopen Settings to try again.'
+            'Ceruden couldn’t load SSH hosts and unfinished moves. Reopen Settings to try again.'
           )}
         </p>
       ) : null}
@@ -227,6 +228,8 @@ export function RuntimeEnvironmentsPane({
       {/* Why gated on the managed API: WSL hosts, like managed servers, need the desktop. */}
       {managedCatalog.api ? <WslHostsSection onChanged={reloadAll} /> : null}
 
+      {/* The key and its computers belong to this desktop, not to a paired server. */}
+      {canGeneratePairingUrl ? <CloudComputerSection /> : null}
       <EphemeralVmRuntimesSection />
 
       <RuntimeAddServerDialog

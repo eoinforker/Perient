@@ -1,4 +1,4 @@
-import { Clipboard, Laptop, ScanQrCode } from 'lucide-react-native'
+import { Clipboard, ScanQrCode } from 'lucide-react-native'
 import { useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { SheetPrimaryButton } from '../components/sheets/SheetPrimaryButton'
@@ -32,7 +32,6 @@ export function MobileHomeEmptyState(props: {
         <MobileHomeAppMoveBanner />
         <MobileHomeTabEmpty
           centred
-          icon={Laptop}
           title={t('home.emptyState.connectComputer', 'Connect your computer')}
           message={t(
             'home.emptyState.openSettingsMobile',

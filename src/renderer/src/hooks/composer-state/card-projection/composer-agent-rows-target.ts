@@ -15,7 +15,6 @@ type ComposerAgentRowsInput = Pick<
   | 'folderTargetRuntimeEnvironmentId'
   | 'folderTargetAgentDetectionTarget'
   | 'resolvedRepoId'
-  | 'ephemeralVmsEnabled'
   | 'selectedEphemeralVmRecipeId'
   | 'selectedRepoRuntimeEnvironmentId'
   | 'selectedRepoConnectionId'
@@ -41,7 +40,7 @@ export function resolveComposerAgentRows(state: ComposerAgentRowsInput): Compose
         }
       : null
   }
-  if (!state.resolvedRepoId || (state.ephemeralVmsEnabled && state.selectedEphemeralVmRecipeId)) {
+  if (!state.resolvedRepoId || state.selectedEphemeralVmRecipeId) {
     return null
   }
   const runtimeEnvironmentId = state.selectedRepoRuntimeEnvironmentId?.trim() || null

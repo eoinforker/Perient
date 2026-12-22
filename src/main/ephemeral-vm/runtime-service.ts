@@ -1,4 +1,4 @@
-import type { OrcaVmRecipe } from '../../shared/workspace-setup/orca-yaml-hook-types'
+import type { CerudenVmRecipe } from '../../shared/workspace-setup/ceruden-yaml-hook-types'
 import {
   listEphemeralVmRuntimes,
   updateEphemeralVmRuntimeStatus
@@ -9,7 +9,7 @@ import type {
   EphemeralVmRecipeStartFailure,
   EphemeralVmRecipeStartSuccess
 } from '../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-runner'
-import { ShellRecipeDriver } from '../environment-providers/shell-recipe-driver'
+import { recipeDriverFor } from '../environment-providers/environment-recipe-driver'
 import {
   beginEphemeralVmProvisioning,
   endEphemeralVmProvisioning,
@@ -28,7 +28,7 @@ import {
 export type ProvisionEphemeralVmRuntimeArgs = {
   userDataPath: string
   repoPath: string
-  recipe: OrcaVmRecipe
+  recipe: CerudenVmRecipe
   repoId?: string
   projectId?: string
   workspaceId?: string
@@ -37,7 +37,7 @@ export type ProvisionEphemeralVmRuntimeArgs = {
   branch?: string
   ref?: string
   expectedRefHead?: string
-  orcaVersion?: string
+  cerudenVersion?: string
   extraEnv?: Record<string, string>
   now?: number
   signal?: AbortSignal
@@ -59,7 +59,7 @@ export type ProvisionEphemeralVmRuntimeResult =
 export type CleanupEphemeralVmRuntimeArgs = {
   userDataPath: string
   repoPath: string
-  recipe: OrcaVmRecipe
+  recipe: CerudenVmRecipe
   runtimeId: string
   now?: number
   signal?: AbortSignal
@@ -98,7 +98,7 @@ export async function provisionEphemeralVmRuntime(
 ): Promise<ProvisionEphemeralVmRuntimeResult> {
   const writeAhead = beginEphemeralVmProvisioning(args)
   try {
-    const start = await new ShellRecipeDriver(args.recipe, args.repoPath).runCreate({
+    const start = await recipeDriverFor(args.recipe, args.repoPath, args.userDataPath).runCreate({
       context: {
         projectId: args.projectId,
         workspaceId: args.workspaceId,
@@ -107,7 +107,7 @@ export async function provisionEphemeralVmRuntime(
         branch: args.branch,
         ref: args.ref,
         expectedRefHead: args.expectedRefHead,
-        orcaVersion: args.orcaVersion,
+        cerudenVersion: args.cerudenVersion,
         instanceId: writeAhead.instanceId
       },
       ...(args.extraEnv && Object.keys(args.extraEnv).length > 0 ? { env: args.extraEnv } : {}),
@@ -171,7 +171,7 @@ async function cleanupEphemeralVmRuntimeOnce(
     cleanupLastError: null,
     updatedAt: now
   })
-  const cleanup = await new ShellRecipeDriver(args.recipe, args.repoPath).runDestroy({
+  const cleanup = await recipeDriverFor(args.recipe, args.repoPath, args.userDataPath).runDestroy({
     context: contextFromRuntime(args.repoPath, running),
     recipeResult: running.recipeResult,
     signal: args.signal,
@@ -213,7 +213,7 @@ export async function suspendEphemeralVmRuntime(
   if (!existing.recipeResult) {
     throw new Error(`Ephemeral VM runtime never finished provisioning: ${args.runtimeId}`)
   }
-  const suspend = await new ShellRecipeDriver(args.recipe, args.repoPath).runSuspend({
+  const suspend = await recipeDriverFor(args.recipe, args.repoPath, args.userDataPath).runSuspend({
     context: contextFromRuntime(args.repoPath, existing),
     recipeResult: existing.recipeResult,
     signal: args.signal,
@@ -249,7 +249,7 @@ export async function resumeEphemeralVmRuntime(
   if (!existing.recipeResult) {
     throw new Error(`Ephemeral VM runtime never finished provisioning: ${args.runtimeId}`)
   }
-  const resume = await new ShellRecipeDriver(args.recipe, args.repoPath).runResume({
+  const resume = await recipeDriverFor(args.recipe, args.repoPath, args.userDataPath).runResume({
     context: contextFromRuntime(args.repoPath, existing),
     recipeResult: existing.recipeResult,
     signal: args.signal,

@@ -1,14 +1,20 @@
 import type React from 'react'
 import type { RefObject } from 'react'
-import type {
-  AnchorStatus,
-  CommentAnchor,
-  SelectedElementSnapshot,
-  StudioToolMode,
-  StudioViewportPreset
+import {
+  formatKeepVersionBrief,
+  type AnchorStatus,
+  type CommentAnchor,
+  type SelectedElementSnapshot,
+  type StudioToolMode,
+  type StudioViewportPreset
 } from '../../../../shared/perient'
-import { CerudenBlankCanvas } from './CerudenBlankCanvas'
 import type { usePerientComments } from './comments-store'
+import { DesignBoard } from './design/DesignBoard'
+import { readPagePalette } from './design/design-page-palette'
+import { useDesignBrief } from './design/use-design-brief'
+import { PageVersionsBar } from './versions/PageVersionsBar'
+import { usePageVersions } from './versions/use-page-versions'
+import { useDesignProject } from './design/use-design-project'
 import { PerientStudioDrawer } from './PerientStudioDrawer'
 import { copyStudioText } from './studio-screenshot'
 import { StudioRulersOverlay } from './StudioRulersOverlay'
@@ -58,8 +64,18 @@ export function PerientStudioSurface({
   onCancelDraft,
   onCreateThread
 }: PerientStudioSurfaceProps): React.JSX.Element {
+  const buildProject = useDesignProject()
+  const sendDesign = useDesignBrief(dispatch.sendCustomPrompt)
+  const { versions, show } = usePageVersions(webviewRef, !isWebClient)
   return (
     <>
+      {!isWebClient && !workbench.canvasOpen ? (
+        <PageVersionsBar
+          versions={versions}
+          onShow={show}
+          onKeep={(entry) => dispatch.sendCustomPrompt(formatKeepVersionBrief(entry, pageUrl))}
+        />
+      ) : null}
       {!isWebClient ? (
         <StudioRulersOverlay
           visible={workbench.rulersVisible && !workbench.canvasOpen}
@@ -68,7 +84,15 @@ export function PerientStudioSurface({
         />
       ) : null}
       {!isWebClient && workbench.canvasOpen ? (
-        <CerudenBlankCanvas onClose={workbench.closeCanvas} />
+        <DesignBoard
+          readPageColors={() => {
+            const webview = webviewRef.current
+            return webview ? readPagePalette(webview) : Promise.reject(new Error('No page'))
+          }}
+          onSendToAgent={sendDesign}
+          onBuildProject={buildProject}
+          onClose={workbench.closeCanvas}
+        />
       ) : null}
       <PerientStudioDrawer
         browserPageId={browserPageId}
@@ -100,7 +124,7 @@ export function PerientStudioSurface({
         onCaptureSnapshot={workbench.captureSnapshot}
         onUndoSnapshot={workbench.undoVisualSnapshot}
         onRedoSnapshot={workbench.redoVisualSnapshot}
-        onSendCustomPrompt={dispatch.sendCustomPrompt}
+        onSendCustomPrompt={(prompt) => dispatch.sendCustomPrompt(prompt)}
         onRequestNewPin={onRequestNewPin}
         onCancelDraft={onCancelDraft}
         onCreateThread={onCreateThread}

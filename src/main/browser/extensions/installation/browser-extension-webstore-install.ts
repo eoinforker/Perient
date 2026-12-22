@@ -14,7 +14,7 @@ import type { VerifiedCrx } from './browser-extension-crx'
 import { getBrowserExtensionInstallStore } from './browser-extension-install-store'
 import {
   forgetPreparedBrowserExtensionDirectory,
-  refuseOrcaFileCollisions
+  refuseCerudenFileCollisions
 } from './browser-extension-load-directory'
 import {
   readBrowserExtensionManifest,
@@ -58,7 +58,11 @@ export type StagedWebStoreExtension = {
 function parseManifest(data: Uint8Array): Record<string, unknown> {
   let parsed: unknown
   try {
-    parsed = JSON.parse(Buffer.from(data).toString('utf8').replace(/^﻿/, ''))
+    parsed = JSON.parse(
+      Buffer.from(data)
+        .toString('utf8')
+        .replace(/^\ufeff/, '')
+    )
   } catch {
     throw new Error('Extension package has an unreadable manifest')
   }
@@ -92,11 +96,11 @@ export async function stageWebStoreExtension(crx: VerifiedCrx): Promise<StagedWe
       entries.filter((entry) => entry !== manifestEntry),
       directory
     )
-    // Why here: once Orca's own files are written, a package file at their paths can't be told apart.
-    await refuseOrcaFileCollisions(directory, manifest)
+    // Why here: once Ceruden's own files are written, a package file at their paths can't be told apart.
+    await refuseCerudenFileCollisions(directory, manifest)
     const manifestText = JSON.stringify(manifest, null, 2)
     await writeFile(join(directory, 'manifest.json'), manifestText)
-    // Why written here: the manifest Orca later loads is always the one this prompt shows.
+    // Why written here: the manifest Ceruden later loads is always the one this prompt shows.
     await writeFile(join(directory, BROWSER_EXTENSION_ORIGINAL_MANIFEST_FILE), manifestText)
     return {
       extensionId: crx.extensionId,

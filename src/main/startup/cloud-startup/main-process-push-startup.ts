@@ -1,11 +1,11 @@
-import { getOrcaPushGatewayUrl } from '../../orca-profiles/cloud-auth/profile-cloud-auth-config'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
-import type { OrcaRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
+import { getCerudenPushGatewayUrl } from '../../ceruden-profiles/cloud-auth/profile-cloud-auth-config'
+import type { CerudenRuntimeService } from '../../runtime/ceruden-runtime'
+import type { CerudenRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
 import { mainProcessState as state } from '../main-process-state'
 
 // Push authenticates by host keypair, so accountless hosts must register phones too; shared startup state supplies the runtime in both modes.
-export function startDesktopPushService(runtimeRpc: OrcaRuntimeRpcServer): void {
-  const runtime: OrcaRuntimeService | null = state.core.runtime
+export function startDesktopPushService(runtimeRpc: CerudenRuntimeRpcServer): void {
+  const runtime: CerudenRuntimeService | null = state.core.runtime
   if (!runtime) {
     console.warn('[push] Background push startup skipped: runtime not started')
     return
@@ -21,7 +21,7 @@ export function startDesktopPushService(runtimeRpc: OrcaRuntimeRpcServer): void 
       const pushService = DesktopPushService.create({
         runtime,
         runtimeRpc,
-        gatewayUrl: getOrcaPushGatewayUrl(),
+        gatewayUrl: getCerudenPushGatewayUrl(),
         coverage: executionHostPushCoverage
       })
       pushService?.start()

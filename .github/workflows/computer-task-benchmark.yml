@@ -18,13 +18,13 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ORCA_BACKGROUND_LAUNCH: '1'
+  CERUDEN_BACKGROUND_LAUNCH: '1'
   CUA_TAG: cua-driver-rs-v0.38.0
   CUA_DRIVER_RS_TELEMETRY_ENABLED: '0'
   DO_NOT_TRACK: '1'
   CUA_DRIVER_RS_UPDATE_CHECK: '0'
   ELECTRON_VERSION: '43.8.1'
-  BASELINE_SHA: 030c88deecf3adc212d22f57b085e4bd5c6e48e6
+  BASELINE_SHA: f584c834c6dbcdf9595e4f03edc99738c6e1edb9
 
 jobs:
   linux:
@@ -37,7 +37,7 @@ jobs:
         target: [fixture, electron]
     env:
       BENCH_TARGET: ${{ matrix.target }}
-      ORCA_COMPUTER_BENCH_ISOLATED: '1'
+      CERUDEN_COMPUTER_BENCH_ISOLATED: '1'
       ACCESSIBILITY_ENABLED: '1'
     steps:
       - uses: actions/checkout@v6
@@ -112,7 +112,7 @@ jobs:
         target: [fixture, electron]
     env:
       BENCH_TARGET: ${{ matrix.target }}
-      ORCA_COMPUTER_BENCH_ISOLATED: '1'
+      CERUDEN_COMPUTER_BENCH_ISOLATED: '1'
     steps:
       - uses: actions/checkout@v6
         with:

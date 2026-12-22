@@ -10,21 +10,22 @@ import {
   pickPreferredStudioAgentTarget
 } from './studio-agent-delivery'
 
-const STUDIO_TARGET_FIELDS = [
-  'agentStatusByPaneKey',
-  'agentStatusEpoch',
-  'tabsByWorktree',
-  'unifiedTabsByWorktree',
-  'groupsByWorktree',
-  'terminalLayoutsByTabId',
-  'ptyIdsByTabId',
-  'runtimePaneTitlesByTabId',
-  'activeWorktreeId',
-  'activeTabId',
-  'activeTabIdByWorktree'
-] as const
-
-type StudioTargetSlice = Readonly<Pick<AppState, (typeof STUDIO_TARGET_FIELDS)[number]>>
+type StudioTargetSlice = Readonly<
+  Pick<
+    AppState,
+    | 'agentStatusByPaneKey'
+    | 'agentStatusEpoch'
+    | 'tabsByWorktree'
+    | 'unifiedTabsByWorktree'
+    | 'groupsByWorktree'
+    | 'terminalLayoutsByTabId'
+    | 'ptyIdsByTabId'
+    | 'runtimePaneTitlesByTabId'
+    | 'activeWorktreeId'
+    | 'activeTabId'
+    | 'activeTabIdByWorktree'
+  >
+>
 
 /** Returns the display label of the preferred eligible agent target in `worktreeId`, or `null` if none. */
 export function useStudioAgentTarget({
@@ -67,7 +68,7 @@ export function useStudioAgentTarget({
         activeGroupId,
         groups: state.groupsByWorktree[activeWorktreeId],
         unifiedTabs: state.unifiedTabsByWorktree[activeWorktreeId],
-        activeTabId: state.activeWorktreeId === activeWorktreeId ? state.activeTabId : null,
+        focusedTabId: state.activeWorktreeId === activeWorktreeId ? state.activeTabId : null,
         worktreeActiveTabId: state.activeTabIdByWorktree[activeWorktreeId]
       })
       return preferred ? formatStudioAgentTargetLabel(preferred) : null
@@ -75,5 +76,22 @@ export function useStudioAgentTarget({
     [activeGroupId, activeWorktreeId, chatNames, guardIds]
   )
 
-  return useAppStoreFieldsWhen(active, STUDIO_TARGET_FIELDS, selectTargetLabel, null)
+  return useAppStoreFieldsWhen(
+    active,
+    [
+      'agentStatusByPaneKey',
+      'agentStatusEpoch',
+      'tabsByWorktree',
+      'unifiedTabsByWorktree',
+      'groupsByWorktree',
+      'terminalLayoutsByTabId',
+      'ptyIdsByTabId',
+      'runtimePaneTitlesByTabId',
+      'activeWorktreeId',
+      'activeTabId',
+      'activeTabIdByWorktree'
+    ],
+    selectTargetLabel,
+    null
+  )
 }

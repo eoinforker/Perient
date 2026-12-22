@@ -34,8 +34,8 @@ export function buildDirectWorkItemAgentStartupPlan(args: {
   launchPlatform: NodeJS.Platform
   /** Unset keeps the platform default: PowerShell on win32, POSIX elsewhere. */
   shell?: AgentStartupShell
-  /** Why: SSH remotes deploy the CLI shim as plain `orca`, so the Linux-only
-   * `orca-ide` rename must not be applied for remote launches. */
+  /** Why: SSH remotes deploy the CLI shim as plain `ceruden`, so the Linux-only
+   * `ceruden-ide` rename must not be applied for remote launches. */
   isRemote?: boolean
 }): {
   startupPlan: AgentStartupPlan | null
@@ -151,7 +151,7 @@ export function notifyDirectWorkItemAgentStartTimeout(agent: TuiAgent, submit: b
   toast.message(
     translate(
       'auto.lib.launch.work.item.direct.agent.ceeeb509b5',
-      'Agent took too long to start. The workspace is ready — paste the {{value0}} when the agent is idle.',
+      'Agent took too long to start. The workspace is ready, paste the {{value0}} when the agent is idle.',
       { value0: submit ? 'prompt' : 'work item context' }
     )
   )

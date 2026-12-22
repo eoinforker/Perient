@@ -56,12 +56,12 @@ describe('createDeviceStoreTriageAdapter', () => {
     const adapter = createDeviceStoreTriageAdapter({ store, hostId: 'host-1', table: 'draft' })
     const payload = JSON.stringify({ version: 1, entries: [{ threadId: 't-1', state: 'settled' }] })
 
-    await adapter.setItem('orca:threadTriageState:v1', payload)
-    const wire = rows.get(slot('host-1', 'draft', 'orca:threadTriageState:v1'))
+    await adapter.setItem('ceruden:threadTriageState:v1', payload)
+    const wire = rows.get(slot('host-1', 'draft', 'ceruden:threadTriageState:v1'))
     expect(typeof wire).toBe('string')
     expect(wire).not.toContain('t-1')
     expect(wire).toMatch(/^[A-Za-z0-9+/]+=*$/)
-    expect(await adapter.getItem('orca:threadTriageState:v1')).toBe(payload)
+    expect(await adapter.getItem('ceruden:threadTriageState:v1')).toBe(payload)
   })
 
   it('returns null on missing, corrupt, non-string, invalid-key, or unavailable reads', async () => {

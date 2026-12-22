@@ -26,8 +26,8 @@ it('shows CPU as whole percents, with <1% for small non-zero samples', () => {
   const cases: [number, string][] = [
     [0, '0%'],
     [-0.2, '0%'],
-    [Number.NaN, '—'],
-    [Number.POSITIVE_INFINITY, '—'],
+    [Number.NaN, '-'],
+    [Number.POSITIVE_INFINITY, '-'],
     [0.01, '<1%'],
     [0.49, '<1%'],
     [0.5, '1%'],

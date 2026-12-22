@@ -101,9 +101,9 @@ export function RemoteServerUpdateStatus({
   )
 }
 
-export function isOldOrcadManualUpdate(entry: RemoteServerUpdateEntry): boolean {
+export function isOldCerudendManualUpdate(entry: RemoteServerUpdateEntry): boolean {
   return (
-    entry.isLinuxOrcad === true &&
+    entry.isLinuxCerudend === true &&
     entry.support?.installMode === 'unsupported-headless-serve' &&
     entry.support.reason === 'updater-unavailable' &&
     entry.support.manualOnly !== true
@@ -117,55 +117,55 @@ export function getRemoteServerManualUpdateHelp(
   if (entry.managedOverSsh) {
     return t(
       'auto.components.settings.RemoteServerUpdateStatus.managedOverSshRowMenuHelp',
-      'This desktop updates this server over SSH. In Remote Orca Servers, choose Update Orca on this host in its ⋯ menu.'
+      'This desktop updates this server over SSH. In Remote Ceruden Servers, choose Update Ceruden on this host in its ⋯ menu.'
     )
   }
   const support = entry.support
   const headless = support?.installMode === 'unsupported-headless-serve'
   if (support?.reason === 'updater-unavailable') {
-    if (isOldOrcadManualUpdate(entry)) {
+    if (isOldCerudendManualUpdate(entry)) {
       return t(
-        'auto.components.settings.RemoteServerUpdateStatus.oldOrcadUpdateHelp',
+        'auto.components.settings.RemoteServerUpdateStatus.oldCerudendUpdateHelp',
         "This server is on an older version that doesn't support cross-machine updates. Update it once on the server itself, then you can update it from here."
       )
     }
     return headless
       ? t(
           'auto.components.settings.RemoteServerUpdateStatus.nodeServerHelp',
-          'Install the newer Orca release on the server, then restart orca serve.'
+          'Install the newer Ceruden release on the server, then restart ceru serve.'
         )
       : t(
           'auto.components.settings.RemoteServerUpdateStatus.updaterNotStartedHelp',
-          'Orca on this server has not started its updater. Restart Orca there and check again, or update it on the server.'
+          'Ceruden on this server has not started its updater. Restart Ceruden there and check again, or update it on the server.'
         )
   }
   if (support?.reason === 'manual-service-update-required') {
     return headless
       ? t(
           'auto.components.settings.RemoteServerUpdateStatus.headlessServeHelp',
-          'This server runs orca serve without an update supervisor. Update Orca on the server, then restart its service.'
+          'This server runs ceru serve without an update supervisor. Update Ceruden on the server, then restart its service.'
         )
       : t(
           'auto.components.settings.RemoteServerUpdateStatus.systemPackageHelp',
-          'Update Orca on the server with its package manager, for example apt or dnf for a .deb or .rpm.'
+          'Update Ceruden on the server with its package manager, for example apt or dnf for a .deb or .rpm.'
         )
   }
   if (support?.reason === 'pinned-update-unsupported') {
     return t(
       'auto.components.settings.RemoteServerUpdateStatus.pinnedUpdateUnsupportedHelp',
-      'This server is too old to enforce your team’s update policy. Update Orca on the server once to enable automatic updates.'
+      'This server is too old to enforce your team’s update policy. Update Ceruden on the server once to enable automatic updates.'
     )
   }
   if (support?.reason === 'updates-disabled-by-policy') {
     return t(
       'auto.components.settings.RemoteServerUpdateStatus.updatesDisabledByPolicyHelp',
-      'Your team disabled Orca updates.'
+      'Your team disabled Ceruden updates.'
     )
   }
   if (support?.reason === 'disabled-by-host-policy') {
     return t(
       'auto.components.settings.RemoteServerUpdateStatus.disabledByHostPolicyHelp',
-      'This server’s administrator turned off Orca updates.'
+      'This server’s administrator turned off Ceruden updates.'
     )
   }
   if (support?.reason === 'unpackaged-build') {
@@ -176,6 +176,6 @@ export function getRemoteServerManualUpdateHelp(
   }
   return t(
     'auto.components.settings.RemoteServerUpdateStatus.legacyHelp',
-    'Update Orca on the server host.'
+    'Update Ceruden on the server host.'
   )
 }

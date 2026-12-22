@@ -1,4 +1,4 @@
-import { expect, type ElectronApplication, type Page } from '@stablyai/playwright-test'
+import { expect, type ElectronApplication, type Page } from '@playwright/test'
 import { waitForPtyShellEcho } from '../../terminal/lifecycle/terminal-pty-readiness'
 import { assertNothingShownTwice } from './multi-window-golden-assertions'
 import {

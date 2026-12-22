@@ -53,16 +53,16 @@ export function WorktreeCardsIntroNoticeBody(): React.JSX.Element | null {
       identityScope === 'folder'
         ? t(
             'sidebar.worktreeCardsIntroNotice.minimalBodyFolder',
-            'Pick which details show on your workspace cards — like agent statuses, folder paths, ports, or notes.'
+            'Pick which details show on your workspace cards, like agent statuses, folder paths, ports, or notes.'
           )
         : identityScope === 'both'
           ? t(
               'sidebar.worktreeCardsIntroNotice.minimalBodyMixed',
-              'Pick which details show on your workspace cards — like agent statuses, PRs, or paths.'
+              'Pick which details show on your workspace cards, like agent statuses, PRs, or paths.'
             )
           : t(
               'sidebar.worktreeCardsIntroNotice.minimalBodyGit',
-              'Pick which details show on your workspace cards — like agent statuses, PRs, or branch names.'
+              'Pick which details show on your workspace cards, like agent statuses, PRs, or branch names.'
             )
 
     return (

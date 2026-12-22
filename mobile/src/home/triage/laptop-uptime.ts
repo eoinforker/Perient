@@ -19,7 +19,7 @@ import type { TriageStorageAdapter } from './thread-triage-types'
 
 export { HOURS_PER_DAY, UPTIME_WINDOW_DAYS }
 
-export const DEFAULT_LAPTOP_UPTIME_KEY = 'orca:hostUptime:v1'
+export const DEFAULT_LAPTOP_UPTIME_KEY = 'ceruden:hostUptime:v1'
 export const MIN_UPTIME_OBSERVED_HOURS = 24
 export const OFTEN_OFFLINE_HOURS_PER_DAY = 22
 

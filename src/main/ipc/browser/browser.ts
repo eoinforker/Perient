@@ -21,6 +21,7 @@ import {
 import {
   disposeLazyGrabModeStateForPage,
   registerLazyBrowserDictationHandlers,
+  registerLazyBrowserPageRecordingHandlers,
   registerLazyBrowserGrabHandlers,
   resetLazyGrabModeState
 } from './lazy-browser-grab-and-dictation-ipc'
@@ -283,6 +284,7 @@ export function registerBrowserHandlers(
   registerBrowserGuestDiscardHandlers(registrar)
   syncBrowserMemorySaverPolicy(store)
   registerLazyBrowserDictationHandlers(registrar)
+  registerLazyBrowserPageRecordingHandlers(registrar)
 
   registerLazyBrowserGrabHandlers(registrar)
 

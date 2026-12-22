@@ -14,6 +14,7 @@ import {
   DICTATION_TEXT_BLOCK_SELECTOR,
   dictationSeparators
 } from '../../../../shared/speech/dictation/dictation-transcript-spacing'
+import { claimedRecordingTarget, type DictationRecordingTarget } from './dictation-recording-target'
 import { focusedBrowserPageId } from '@/app-shell/chrome/resolve-zoom-target'
 import { BROWSER_KEYBOARD_PROXY_SELECTOR } from '@/lib/text-input/focus/editable-target'
 import {
@@ -38,6 +39,7 @@ export type DictationInsertionTarget =
   | { kind: 'browser'; browserPageId: string }
   | { kind: 'text'; element: HTMLInputElement | HTMLTextAreaElement }
   | { kind: 'contentEditable'; element: HTMLElement }
+  | DictationRecordingTarget
 
 const terminalTargets = new Map<string, TerminalInput>()
 
@@ -97,7 +99,7 @@ export async function pressDictationTerminalEnter(
 }
 
 export function captureInsertionTarget(): DictationInsertionTarget | null {
-  let target = readFocusedInsertionTarget()
+  let target = claimedRecordingTarget() ?? readFocusedInsertionTarget()
   if (!target) {
     focusOwnedInput()
     target = readFocusedInsertionTarget()
@@ -211,6 +213,9 @@ export async function insertText(
 ): Promise<boolean> {
   if (target.kind === 'composer') {
     return insertIntoDictationComposer(target, text)
+  }
+  if (target.kind === 'recording') {
+    return target.addPhrase(text)
   }
   if (target.kind === 'terminal') {
     const input = terminalTargets.get(target.tabId)

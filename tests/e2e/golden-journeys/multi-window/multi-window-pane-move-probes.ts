@@ -1,5 +1,5 @@
 import { createServer } from 'node:http'
-import { expect, type ElectronApplication, type Page } from '@stablyai/playwright-test'
+import { expect, type ElectronApplication, type Page } from '@playwright/test'
 import { getTerminalContent } from '../../terminal/layout/terminal-pane-identity'
 import { execInTerminal } from '../../terminal/layout/terminal-pane-operations'
 

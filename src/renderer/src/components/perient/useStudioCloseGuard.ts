@@ -10,7 +10,7 @@ import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirm
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 
-/** Prompts via Orca's native ConfirmationDialog before discarding unsent edits or comment drafts. */
+/** Prompts via Ceruden's native ConfirmationDialog before discarding unsent edits or comment drafts. */
 export function useStudioCloseGuard({
   hasUnsentEdits,
   hasDraftComment,

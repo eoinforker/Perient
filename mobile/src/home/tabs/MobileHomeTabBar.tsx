@@ -96,7 +96,7 @@ function TabButton(props: {
   const colors = useMobileColors()
   const styles = useThemedStyles(stylesSheet)
   const Icon = props.icon
-  const tint = props.selected ? colors.textPrimary : colors.textMuted
+  const tint = props.selected ? colors.accentBlue : colors.textMuted
   return (
     <Pressable
       accessibilityRole="tab"
@@ -239,7 +239,7 @@ const stylesSheet = themedStyleSheet((colors, scheme) => ({
     paddingVertical: 4
   },
   tabSelected: {
-    backgroundColor: colors.translucentFill
+    backgroundColor: colors.accentTint
   },
   icon: { width: 28, height: 24, alignItems: 'center', justifyContent: 'center' },
   label: type.tabLabel,

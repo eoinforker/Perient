@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import {
   createRegionComment,
   deleteRegionComment,
@@ -167,16 +168,19 @@ export function ArtifactRegionCommentOverlay({
       return
     }
     setSending(true)
-    try {
-      if (onSendToAgent) {
-        await onSendToAgent(prompt, comments)
-      } else if (typeof navigator !== 'undefined' && navigator.clipboard) {
-        await navigator.clipboard.writeText(prompt)
+    await runWithCleanup(
+      async () => {
+        if (onSendToAgent) {
+          await onSendToAgent(prompt, comments)
+        } else if (typeof navigator !== 'undefined' && navigator.clipboard) {
+          await navigator.clipboard.writeText(prompt)
+        }
+        setSentDone(true)
+      },
+      () => {
+        setSending(false)
       }
-      setSentDone(true)
-    } finally {
-      setSending(false)
-    }
+    )
   }, [artifactKind, artifactTitle, artifactUrl, comments, onSendToAgent, sending])
 
   if (!active && comments.length === 0) {

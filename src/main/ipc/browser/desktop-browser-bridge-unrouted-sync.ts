@@ -3,7 +3,7 @@ import {
   DESKTOP_BROWSER_BRIDGE_SET_UNROUTED_STATUS_METHOD,
   type DesktopBrowserBridgeUnroutedReason
 } from '../../../shared/browser/client-hosting/desktop-browser-bridge-protocol'
-import { getManagedOrcadFenceEnvironmentId } from '../../../shared/remote-runtime/ssh/managed-orcad-ssh-owner'
+import { getManagedCerudendFenceEnvironmentId } from '../../../shared/remote-runtime/ssh/managed-cerudend-ssh-owner'
 import { isRemoteCliControlAllowed } from '../../../shared/remote-runtime/ssh/ssh-remote-cli-control'
 import { isTeamBrowserUseBlocked } from '../../browser/browser-team-policy'
 import type { SshConnectionManager } from '../../ssh/connection/ssh-connection-manager'
@@ -56,8 +56,9 @@ export function syncDesktopBrowserBridgeUnroutedStatuses(
 ): void {
   const desiredByEnv = new Map<string, DesktopBrowserBridgeUnroutedReason | null>()
   const teamBlocked = isTeamBrowserUseBlocked()
-  for (const target of getSshTargetRegistryStore()?.getOrcadRuntimeClaims().listTargets() ?? []) {
-    const environmentId = getManagedOrcadFenceEnvironmentId(target)
+  for (const target of getSshTargetRegistryStore()?.getCerudendRuntimeClaims().listTargets() ??
+    []) {
+    const environmentId = getManagedCerudendFenceEnvironmentId(target)
     if (!environmentId || (onlyEnvironmentId && environmentId !== onlyEnvironmentId)) {
       continue
     }
@@ -97,7 +98,7 @@ export function syncDesktopBrowserBridgeUnroutedStatuses(
       continue
     }
     if (desired === null && !sameSocket) {
-      // A brand-new socket starts with no unrouted status on orcad; drop stale cache without an RPC.
+      // A brand-new socket starts with no unrouted status on cerudend; drop stale cache without an RPC.
       if (prev !== undefined) {
         reportedUnroutedByEnvironmentId.delete(environmentId)
       }

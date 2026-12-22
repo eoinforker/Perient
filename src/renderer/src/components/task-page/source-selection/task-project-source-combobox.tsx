@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { getEmptyProjectListLabel } from '../task-page-empty-state'
 import { Check, ChevronRight, ChevronsUpDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Command, CommandInput, CommandList } from '@/components/ui/command'
@@ -273,10 +274,7 @@ export default function TaskProjectSourceCombobox({
           <CommandList>
             {filteredGroups.length === 0 ? (
               <div className="px-3 py-6 text-center text-xs text-muted-foreground">
-                {t(
-                  'auto.components.task.project.source.combobox.noMatches',
-                  'No projects match your search.'
-                )}
+                {getEmptyProjectListLabel(query, t)}
               </div>
             ) : null}
             {filteredGroups.map((group) => {

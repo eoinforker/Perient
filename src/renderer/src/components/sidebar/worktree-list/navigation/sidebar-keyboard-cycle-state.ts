@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 import { useShallow } from '@/store/shallow'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import type { AppState } from '@/store/types'
-import { selectBotsEnabled } from '@/lib/bots-enabled'
+import { selectSidebarBotsChosen } from '@/lib/sidebar-sections'
 import {
   isProjectWindow,
   isSecondaryAppWindow,
@@ -29,12 +29,12 @@ export function selectSidebarCycleOrigin(
 
 /** The sidebar lists Bots, so Projects can be folded; known before the lazy Bots section mounts. */
 export function selectSidebarBotsShown(
-  state: Pick<AppState, 'sidebarBody' | 'settings' | 'orcaProfileAuthStatus'>
+  state: Pick<AppState, 'sidebarBody' | 'settings' | 'cerudenProfileAuthStatus'>
 ): boolean {
   return (
     !isSecondaryAppWindow() &&
     (state.sidebarBody ?? 'workspaces') !== 'agents' &&
-    selectBotsEnabled(state)
+    selectSidebarBotsChosen(state)
   )
 }
 

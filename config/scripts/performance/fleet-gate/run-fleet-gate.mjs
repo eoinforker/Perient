@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Fleet-scale perf gate: OLD vs NEW on a ~1,900-workspace synthetic profile. Usage: docs/readme/fleet-perf-gate.md.
-import { _electron as electron } from '@stablyai/playwright-test'
+import { _electron as electron } from '@playwright/test'
 import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import os from 'node:os'
@@ -104,11 +104,11 @@ function isolatedEnv(runDir, userDataDir) {
   ]) {
     fs.mkdirSync(path.join(home, dir), { recursive: true })
   }
-  // Drop the launching Orca's own values so the copy never attaches to it.
+  // Drop the launching Ceruden's own values so the copy never attaches to it.
   const env = Object.fromEntries(
     Object.entries(process.env).filter(
       ([key]) =>
-        !key.startsWith('ORCA_') &&
+        !key.startsWith('CERUDEN_') &&
         ![
           'ELECTRON_RUN_AS_NODE',
           'NODE_OPTIONS',
@@ -126,13 +126,13 @@ function isolatedEnv(runDir, userDataDir) {
   return {
     ...env,
     ...(virtualDisplay
-      ? { DISPLAY: virtualDisplay.display, ORCA_E2E_HEADFUL: '1' }
-      : { ORCA_E2E_HEADLESS: '1' }),
+      ? { DISPLAY: virtualDisplay.display, CERUDEN_E2E_HEADFUL: '1' }
+      : { CERUDEN_E2E_HEADLESS: '1' }),
     NODE_ENV: 'development',
-    ORCA_BACKGROUND_LAUNCH: '1',
-    ORCA_E2E_USER_DATA_DIR: userDataDir,
-    ORCA_E2E_HOME_DIR: home,
-    ORCA_DISABLE_MACOS_LOGIN_SHELL: '1',
+    CERUDEN_BACKGROUND_LAUNCH: '1',
+    CERUDEN_E2E_USER_DATA_DIR: userDataDir,
+    CERUDEN_E2E_HOME_DIR: home,
+    CERUDEN_DISABLE_MACOS_LOGIN_SHELL: '1',
     HOME: home,
     USERPROFILE: home,
     TMPDIR: tmp,

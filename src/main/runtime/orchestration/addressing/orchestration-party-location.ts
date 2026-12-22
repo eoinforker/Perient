@@ -1,8 +1,8 @@
 import type { OrchestrationPartyLocationResult } from '../../../../shared/orchestration/orchestration-caller-status'
 import {
-  parseOrcaSessionAddress,
-  type OrcaSessionId
-} from '../../../../shared/agent-session/identity/orca-session-address'
+  parseCerudenSessionAddress,
+  type CerudenSessionId
+} from '../../../../shared/agent-session/identity/ceruden-session-address'
 import { isStructuredWorkerHandle } from '../../../../shared/orchestration/workers/structured-worker-handle'
 import type { OrchestrationDb } from '../db/orchestration-db'
 import { resolveOrchestrationParty } from './orchestration-party'
@@ -42,8 +42,8 @@ export function locateOrchestrationParty(
     }
     throw error
   }
-  if (party.orcaSessionId) {
-    return locateSession(party.orcaSessionId, deps.records)
+  if (party.cerudenSessionId) {
+    return locateSession(party.cerudenSessionId, deps.records)
   }
   return party.terminalHandle
     ? locateTerminal(party.terminalHandle, deps, messageIds)
@@ -83,7 +83,7 @@ function locateDispatchAssignee(
     if (
       !remoteHandle ||
       isStructuredWorkerHandle(remoteHandle) ||
-      parseOrcaSessionAddress(remoteHandle)
+      parseCerudenSessionAddress(remoteHandle)
     ) {
       return {
         location: null,
@@ -102,8 +102,8 @@ function locateDispatchAssignee(
       }
     }
   }
-  if (dispatch?.assignee_orca_session_id) {
-    return locateSession(dispatch.assignee_orca_session_id, deps.records)
+  if (dispatch?.assignee_ceruden_session_id) {
+    return locateSession(dispatch.assignee_ceruden_session_id, deps.records)
   }
   const remote = dispatch ? undefined : deps.db?.getRemoteDispatchAttachment(dispatchId)
   const paneKey = dispatch?.assignee_pane_key ?? remote?.pane_key
@@ -137,7 +137,7 @@ function startingWorkerHandle(dispatchId: string, db: OrchestrationDb | null): s
 }
 
 function locateSession(
-  orcaSessionId: OrcaSessionId,
+  cerudenSessionId: CerudenSessionId,
   records: AgentSessionRecordReader | null
 ): OrchestrationPartyLocationResult {
   if (!records) {
@@ -145,13 +145,13 @@ function locateSession(
   }
   let record
   try {
-    if (records.isSessionUnreadable?.(orcaSessionId)) {
+    if (records.isSessionUnreadable?.(cerudenSessionId)) {
       return { location: null }
     }
-    if (!records.getRecord(orcaSessionId)) {
+    if (!records.getRecord(cerudenSessionId)) {
       return { location: null, lost: 'chat' }
     }
-    record = lineageLiveSession(records, orcaSessionId)
+    record = lineageLiveSession(records, cerudenSessionId)
   } catch {
     return { location: null }
   }

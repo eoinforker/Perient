@@ -1,4 +1,4 @@
-import type { OrcaVmRecipeLifecycleMode } from '../../workspace-setup/orca-yaml-hook-types'
+import type { CerudenVmRecipeLifecycleMode } from '../../workspace-setup/ceruden-yaml-hook-types'
 import { formatEphemeralVmRecipeTimeout } from './ephemeral-vm-recipe-timeouts'
 
 // One English table for ephemeral VM failures: main builds the wire/persisted English, the renderer translates by code.
@@ -10,14 +10,14 @@ export const EPHEMERAL_VM_FAILURE_COPY = {
   runtimeRepoMissing: 'Ephemeral VM runtime has no repo id: {{runtimeId}}',
   provisionCancelled: 'Provisioning cancelled.',
   provisionInterrupted:
-    'Orca stopped while this VM was being created. Destroy it to release any provider resources.',
+    'Ceruden stopped while this VM was being created. Destroy it to release any provider resources.',
   startRefUnresolved: 'Could not resolve provisioned-root start ref: {{ref}}',
   defaultStartRefUnresolved: 'Could not resolve a default provisioned-root start ref.',
   recipeExited: 'Recipe exited with code {{exitCode}}.',
   recipeExitedWithoutCode: 'Recipe exited with code unknown.',
   recipeResultMissing: 'Recipe produced no JSON result.',
   recipeResultNotJsonObject: 'Recipe stdout must be one JSON object.',
-  recipeResultPairingCodeInvalid: 'Recipe result pairingCode is not a valid Orca pairing code.',
+  recipeResultPairingCodeInvalid: 'Recipe result pairingCode is not a valid Ceruden pairing code.',
   recipeResultProjectRootNotAbsolute: 'Recipe result projectRoot must be an absolute runtime path.',
   provisionedRootResultRequired:
     'Provisioned-root recipes must return schemaVersion 2 with checkoutMode "provisioned-root".',
@@ -28,14 +28,23 @@ export const EPHEMERAL_VM_FAILURE_COPY = {
   resumeExited: 'Resume exited with code {{exitCode}}.',
   resumeExitedWithoutCode: 'Resume exited with code unknown.',
   recipeTimedOut:
-    'The recipe {{mode}} step did not finish within {{timeout}}, so Orca stopped it. Check the recipe output, or raise timeoutSeconds in orca.yaml if it needs longer.',
+    'The recipe {{mode}} step did not finish within {{timeout}}, so Ceruden stopped it. Check the recipe output, or raise timeoutSeconds in ceruden.yaml if it needs longer.',
   destroyExited: 'Destroy exited with code {{exitCode}}.',
   destroyExitedWithoutCode: 'Destroy exited with code unknown.',
   destroyFailed: 'Destroy failed.',
   destroyDisabled: 'Destroy is disabled for this recipe.',
   cleanupStopped: 'Cleanup stopped by user.',
   cleanupInterrupted: 'Cleanup was interrupted. Retry cleanup to continue.',
-  sshTargetRemoveFailed: 'Failed to remove the hidden SSH target.'
+  sshTargetRemoveFailed: 'Failed to remove the hidden SSH target.',
+  cloudComputerKeyMissing: 'Add your Boat key in Settings > Remote hosts to use cloud computers.',
+  cloudComputerKeyRejected:
+    'Boat no longer accepts your key. Save a new one in Settings > Remote hosts.',
+  cloudComputerKeyRefused: 'Boat didn’t accept that key. Copy it again from boat.dev.',
+  cloudComputerBilling:
+    'Boat needs payment details, or your balance ran out. Check billing at boat.dev.',
+  cloudComputerOffline: 'Couldn’t reach Boat. Check your connection and try again.',
+  cloudComputerTimedOut: 'Boat took more than 10 minutes. Try again.',
+  cloudComputerGone: 'Boat no longer has this computer. Delete it here and start a new one.'
 } as const
 
 export type EphemeralVmFailureCode = keyof typeof EPHEMERAL_VM_FAILURE_COPY
@@ -46,7 +55,7 @@ type EphemeralVmFailureParams = {
   runtimeId?: string
   ref?: string
   exitCode?: number
-  mode?: OrcaVmRecipeLifecycleMode
+  mode?: CerudenVmRecipeLifecycleMode
   timeout?: string
   timeoutSeconds?: number
 }
@@ -97,7 +106,7 @@ export function ephemeralVmExitFailure(
 }
 
 export function ephemeralVmTimeoutFailure(
-  mode: OrcaVmRecipeLifecycleMode,
+  mode: CerudenVmRecipeLifecycleMode,
   timeoutSeconds: number
 ): EphemeralVmFailure {
   return ephemeralVmFailure('recipeTimedOut', {

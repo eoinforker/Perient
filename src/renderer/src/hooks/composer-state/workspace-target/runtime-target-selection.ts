@@ -196,7 +196,7 @@ export function useComposerRuntimeTargetSelection(input: ComposerRuntimeTargetSe
     worktreesByRepo
   ])
 
-  // SSH deploys the shim as orca; Linux’s local orca-ide rename must not affect remote commands.
+  // SSH deploys the shim as ceruden; Linux’s local ceruden-ide rename must not affect remote commands.
   const selectedRepoIsRemote = selectedRepo ? repoIsRemote(selectedRepo) : false
 
   const selectedRepoStartupShell = resolveExecutionHostAgentStartupShell(
@@ -263,7 +263,7 @@ export function useComposerRuntimeTargetSelection(input: ComposerRuntimeTargetSe
     setSelectedRecipeId: setSelectedEphemeralVmRecipeId,
     error: ephemeralVmRecipeError
   } = useEphemeralVmRecipeOptions({
-    enabled: ephemeralVmsEnabled,
+    recipesEnabled: ephemeralVmsEnabled,
     repoId: selectedRecipeRepoId,
     repoIsGit: selectedRepoIsGit,
     repoConnectionId: selectedRecipeRepoConnectionId,
@@ -331,7 +331,6 @@ export function useComposerRuntimeTargetSelection(input: ComposerRuntimeTargetSe
     selectedRepoTarget,
     selectedRecipeRepoId,
     selectedRecipeRepoConnectionId,
-    ephemeralVmsEnabled,
     ephemeralVmRecipes,
     selectedEphemeralVmRecipeId,
     setSelectedEphemeralVmRecipeId,

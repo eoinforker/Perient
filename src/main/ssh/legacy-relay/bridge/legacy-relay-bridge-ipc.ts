@@ -6,7 +6,7 @@ import { ipcMain } from 'electron'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
 import { LEGACY_RELAY_BRIDGE_CHANNELS as CHANNELS } from '../../../../shared/remote-runtime/relay/legacy-relay-bridge-contract'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { CerudenRuntimeService } from '../../../runtime/ceruden-runtime'
 import {
   isLegacyRelayBridgedPty,
   loadedLegacyRelayBridge,
@@ -43,7 +43,7 @@ const reattachRepaint = new LegacyRelayReattachRepaint(
 )
 
 export function registerLegacyRelayBridgeIpc(args: {
-  runtime?: () => OrcaRuntimeService | null
+  runtime?: () => CerudenRuntimeService | null
 }): void {
   const runtime = args.runtime
   ipcMain.removeHandler(CHANNELS.listPanes)

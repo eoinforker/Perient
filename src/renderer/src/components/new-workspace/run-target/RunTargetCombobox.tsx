@@ -10,8 +10,6 @@ import {
 } from '../type-ahead/type-ahead-combobox-styles'
 import {
   buildRunTargetRows,
-  getEphemeralVmLabel,
-  getRecipeDetail,
   RUN_TARGET_ADD_HOST_KEY,
   RUN_TARGET_MANAGE_HOSTS_KEY,
   type EphemeralVmRecipeOption,
@@ -20,6 +18,7 @@ import {
 import { AddHostSubmenuRow } from './RunTargetSubmenus'
 import RunTargetRowList from './RunTargetRowList'
 import RunTargetField from './RunTargetField'
+import { useCloudComputerChoice } from './use-cloud-computer-choice'
 import { HostListOverflowNote } from '@/components/host-picker/HostListOverflowNote'
 import type { WslHostDistro } from '../../../../../shared/remote-runtime/wsl-hosts/wsl-host-types'
 
@@ -33,7 +32,7 @@ type RunTargetComboboxProps = {
   onAddSshHost?: () => void
   /** A distro picked under Add host › WSL distro. */
   onAddWslDistro?: (distro: WslHostDistro) => void
-  onManageHosts?: () => void
+  onManageHosts?: (sectionId?: string) => void
   onOpenChange?: (open: boolean) => void
   fieldName?: string
   errorId?: string
@@ -134,6 +133,17 @@ export default function RunTargetCombobox({
     [close, onRecipeChange]
   )
 
+  const cloudComputer = useCloudComputerChoice({
+    recipes,
+    selectedRecipe,
+    onSelectRecipe: selectRecipe,
+    onAddKey: () => {
+      close()
+      onManageHosts?.('cloud-computers')
+    }
+  })
+  const selectCloudComputer = cloudComputer.select
+
   const activate = useCallback(
     (key: string | null): void => {
       const row = rows.find((candidate) => candidate.key === key)
@@ -144,6 +154,10 @@ export default function RunTargetCombobox({
         selectHost(row.option)
         return
       }
+      if (row.kind === 'cloud-computer') {
+        selectCloudComputer()
+        return
+      }
       if (row.kind === 'manage-hosts') {
         close()
         onManageHosts?.()
@@ -151,7 +165,7 @@ export default function RunTargetCombobox({
       }
       setSubmenu(row.kind === 'recipes' ? 'recipes' : 'add-host-keyboard')
     },
-    [close, onManageHosts, rows, selectHost]
+    [close, onManageHosts, rows, selectCloudComputer, selectHost]
   )
 
   const handleKeyDown = useCallback(
@@ -201,12 +215,8 @@ export default function RunTargetCombobox({
     [close, openPicker]
   )
 
-  const fieldLabel = selectedRecipe
-    ? `${getEphemeralVmLabel(t)} / ${selectedRecipe.name}`
-    : (selectedHost?.label ?? '')
-  const fieldDetail = selectedRecipe
-    ? getRecipeDetail(selectedRecipe, t)
-    : (selectedHost?.detail ?? '')
+  const fieldLabel = cloudComputer.recipeField?.label ?? selectedHost?.label ?? ''
+  const fieldDetail = cloudComputer.recipeField?.detail ?? selectedHost?.detail ?? ''
 
   return (
     <Popover open={open && !disabled} onOpenChange={handleOpenChange}>
@@ -289,6 +299,8 @@ export default function RunTargetCombobox({
               selectedRecipeId={selectedRecipe?.id ?? null}
               matchedRecipes={matchedRecipes}
               recipesOpen={submenu === 'recipes'}
+              cloudComputerDetail={cloudComputer.detail}
+              onSelectCloudComputer={selectCloudComputer}
               onArm={(key, nextSubmenu) => {
                 arm(key)
                 if (submenu === 'add-host-keyboard') {

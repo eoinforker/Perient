@@ -5,12 +5,15 @@ import { Badge } from '../../ui/badge'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { showDeleteWorktreeFailureToast } from '../../sidebar/workspace-actions/deletion/delete-worktree-failure-toast'
 import { showLocalBaseRefUpdateSuggestionToast } from '../../sidebar/workspace-creation/base-ref-update/local-base-ref-suggestion-toast'
-import { useOrcaProfileAuthStatusRefresh } from '@/components/orca-profiles/use-orca-profile-auth-status-refresh'
+import { useCerudenProfileAuthStatusRefresh } from '@/components/ceruden-profiles/use-ceruden-profile-auth-status-refresh'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { AppState } from '@/store/types'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../../orca-profiles/OrcaSignInProgress'
+import {
+  CerudenSignInButton,
+  CerudenSignInWaitNotice
+} from '../../ceruden-profiles/CerudenSignInProgress'
 import { appStoreActions } from '@/store/actions'
 
 const LONG_WORKSPACE_NAME = 'feature/dev-toast-layout-with-a-long-workspace-name'
@@ -138,22 +141,22 @@ function showDeleteFailureToast(): void {
 }
 
 // Preview Cloud auth under dev environment flags while packaged account switchers remain hidden.
-function OrcaCloudDevSubsection(): React.JSX.Element {
+function CerudenCloudDevSubsection(): React.JSX.Element {
   const t = useTranslate()
-  const authStatus = useAppStoreKey('orcaProfileAuthStatus')
-  const signOut = appStoreActions.signOutCurrentOrcaProfile
-  const refresh = appStoreActions.fetchOrcaProfileAuthStatus
+  const authStatus = useAppStoreKey('cerudenProfileAuthStatus')
+  const signOut = appStoreActions.signOutCurrentCerudenProfile
+  const refresh = appStoreActions.fetchCerudenProfileAuthStatus
   const configured = authStatus?.configured === true
   const connected = authStatus?.state === 'connected'
-  useOrcaProfileAuthStatusRefresh()
+  useCerudenProfileAuthStatusRefresh()
 
   return (
     <SettingsGroup
       wrapAction
-      title={t('auto.components.settings.DevToolsPane.orcaCloud', 'Orca Cloud')}
+      title={t('auto.components.settings.DevToolsPane.cerudenCloud', 'Ceruden Cloud')}
       description={t(
-        'auto.components.settings.DevToolsPane.orcaCloudDescription',
-        'Dev-only preview of first-party cloud sign-in. Hidden in production; in dev it also appears in the sidebar account switcher once ORCA_CLOUD_API_URL and ORCA_CLOUD_CLIENT_ID are set.'
+        'auto.components.settings.DevToolsPane.cerudenCloudDescription',
+        'Dev-only preview of first-party cloud sign-in. Hidden in production; in dev it also appears in the sidebar account switcher once CERUDEN_CLOUD_API_URL and CERUDEN_CLOUD_CLIENT_ID are set.'
       )}
       action={
         <Badge variant="outline">
@@ -165,22 +168,22 @@ function OrcaCloudDevSubsection(): React.JSX.Element {
       {configured ? (
         <div className="space-y-2">
           <p className="text-xs text-muted-foreground">
-            {t('auto.components.settings.DevToolsPane.orcaCloudStatus', 'Status')}:{' '}
+            {t('auto.components.settings.DevToolsPane.cerudenCloudStatus', 'Status')}:{' '}
             <span className="font-medium text-foreground">{authStatus?.state}</span>
           </p>
           <div className="flex flex-wrap gap-2">
             {connected ? (
               <Button type="button" variant="outline" size="sm" onClick={() => void signOut()}>
-                {t('auto.components.settings.DevToolsPane.orcaCloudSignOut', 'Sign out')}
+                {t('auto.components.settings.DevToolsPane.cerudenCloudSignOut', 'Sign out')}
               </Button>
             ) : (
-              <OrcaSignInButton variant="outline" size="sm">
-                {t('auto.components.settings.DevToolsPane.orcaCloudConnect', 'Connect profile')}
-              </OrcaSignInButton>
+              <CerudenSignInButton variant="outline" size="sm">
+                {t('auto.components.settings.DevToolsPane.cerudenCloudConnect', 'Connect profile')}
+              </CerudenSignInButton>
             )}
-            {connected ? null : <OrcaSignInWaitNotice className="basis-full" />}
+            {connected ? null : <CerudenSignInWaitNotice className="basis-full" />}
             <Button type="button" variant="ghost" size="sm" onClick={() => void refresh()}>
-              {t('auto.components.settings.DevToolsPane.orcaCloudRefresh', 'Refresh status')}
+              {t('auto.components.settings.DevToolsPane.cerudenCloudRefresh', 'Refresh status')}
             </Button>
           </div>
         </div>
@@ -188,8 +191,8 @@ function OrcaCloudDevSubsection(): React.JSX.Element {
         <p className="text-xs text-muted-foreground">
           {authStatus?.setupMessage ??
             t(
-              'auto.components.settings.DevToolsPane.orcaCloudNotConfigured',
-              'Set ORCA_CLOUD_API_URL and ORCA_CLOUD_CLIENT_ID to preview Orca Cloud sign-in in this dev build.'
+              'auto.components.settings.DevToolsPane.cerudenCloudNotConfigured',
+              'Set CERUDEN_CLOUD_API_URL and CERUDEN_CLOUD_CLIENT_ID to preview Ceruden Cloud sign-in in this dev build.'
             )}
         </p>
       )}
@@ -308,7 +311,7 @@ export function DevToolsPane(): React.JSX.Element {
         </div>
       </SettingsGroup>
 
-      <OrcaCloudDevSubsection />
+      <CerudenCloudDevSubsection />
     </div>
   )
 }

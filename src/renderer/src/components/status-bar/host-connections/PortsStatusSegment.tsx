@@ -170,17 +170,17 @@ export const PortsStatusSegment = React.memo(function PortsStatusSegment(): Reac
           {externalPorts.length > 0
             ? t(
                 'auto.components.status.bar.PortsStatusSegment.portsTooltipWithExternal',
-                'Ports — {{count}} workspace ports · {{externalCount}} external',
+                'Ports: {{count}} workspace ports · {{externalCount}} external',
                 {
                   count: workspacePortCount,
                   externalCount: externalPorts.length,
-                  defaultValue_one: 'Ports — {{count}} workspace port · {{externalCount}} external'
+                  defaultValue_one: 'Ports: {{count}} workspace port · {{externalCount}} external'
                 }
               )
             : t(
                 'auto.components.status.bar.PortsStatusSegment.portsTooltip',
-                'Ports — {{count}} workspace ports',
-                { count: workspacePortCount, defaultValue_one: 'Ports — {{count}} workspace port' }
+                'Ports: {{count}} workspace ports',
+                { count: workspacePortCount, defaultValue_one: 'Ports: {{count}} workspace port' }
               )}
         </TooltipContent>
       </Tooltip>

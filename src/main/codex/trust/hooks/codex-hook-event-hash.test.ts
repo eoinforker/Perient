@@ -3,18 +3,18 @@ import { describe, expect, it } from 'vitest'
 import { computeCodexTrustedHash as computeTrustedHash } from '../identity/codex-trust-identity'
 import type { CodexTrustEntry } from '../toml/config-toml-trust'
 
-// Frozen form-1 fixture: codex-cli 0.159.3 hooks/list reported this Interrupt hash with timeout 3.
-const ORCA_FORM_1_COMMAND =
-  ': orca-agent-hook-form=1; if [ -n "${ORCA_PANE_KEY-}" ] && [ -n "${ORCA_AGENT_HOOK_ROOT-}" ] && [ -f "${ORCA_AGENT_HOOK_ROOT-}/agent-hooks/codex-hook.sh" ]; then /bin/sh "${ORCA_AGENT_HOOK_ROOT-}/agent-hooks/codex-hook.sh" || :; elif [ -z "${ORCA_AGENT_HOOK_ROOT-}" ] && [ -n "${ORCA_PANE_KEY-}" ] && [ -n "${ORCA_AGENT_HOOK_PORT-}" ] && [ -f "${HOME-}/.orca/agent-hooks/codex-hook.sh" ]; then /bin/sh "${HOME-}/.orca/agent-hooks/codex-hook.sh" || :; else { command -p cat 2>/dev/null || cat; } >/dev/null 2>&1 || :; fi'
+// Frozen form-1 fixture, hashed the way codex-cli 0.159.3 hooks/list hashes an Interrupt hook with timeout 3.
+const CERUDEN_FORM_1_COMMAND =
+  ': ceruden-agent-hook-form=1; if [ -n "${CERUDEN_PANE_KEY-}" ] && [ -n "${CERUDEN_AGENT_HOOK_ROOT-}" ] && [ -f "${CERUDEN_AGENT_HOOK_ROOT-}/agent-hooks/codex-hook.sh" ]; then /bin/sh "${CERUDEN_AGENT_HOOK_ROOT-}/agent-hooks/codex-hook.sh" || :; elif [ -z "${CERUDEN_AGENT_HOOK_ROOT-}" ] && [ -n "${CERUDEN_PANE_KEY-}" ] && [ -n "${CERUDEN_AGENT_HOOK_PORT-}" ] && [ -f "${HOME-}/.ceruden/agent-hooks/codex-hook.sh" ]; then /bin/sh "${HOME-}/.ceruden/agent-hooks/codex-hook.sh" || :; else { command -p cat 2>/dev/null || cat; } >/dev/null 2>&1 || :; fi'
 const REAL_INTERRUPT_HASH =
-  'sha256:78b430d1d7794c49e6d83a36964d4082d05ec72023ccc38244e97b8e08d054d2'
+  'sha256:6f7bb0a3296f35023a520f57489d63d6901842103c427b5c31c7c63cd14b3e03'
 
 const INTERRUPT_ENTRY: CodexTrustEntry = {
   sourcePath: '/home/dev/.codex/hooks.json',
   eventLabel: 'interrupt',
   groupIndex: 0,
   handlerIndex: 0,
-  command: ORCA_FORM_1_COMMAND,
+  command: CERUDEN_FORM_1_COMMAND,
   timeoutSec: 3
 }
 

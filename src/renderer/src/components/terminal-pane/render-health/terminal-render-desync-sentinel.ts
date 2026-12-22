@@ -121,7 +121,7 @@ export function sampleRenderDesyncOnce(
     )
     console.warn(
       `[terminal] render desync detected on pane ${paneKey} ` +
-        `(${divergence.missing}/${divergence.textCells} cells, ${divergence.missPct.toFixed(1)}%) — persisting evidence`
+        `(${divergence.missing}/${divergence.textCells} cells, ${divergence.missPct.toFixed(1)}%) · persisting evidence`
     )
     void persistEntry(entry, internals.canvas)
   })

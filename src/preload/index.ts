@@ -5,7 +5,7 @@ import type { PreloadApi } from './api-types'
 import { installBrowserFindListener } from './renderer/renderer-runtime'
 import { installHistorySwipeWheel } from './history-swipe/history-swipe-wheel'
 import { appApi } from './api/app-bridge'
-import { orcaProfilesApi } from './api/profiles/orca-profiles-bridge'
+import { cerudenProfilesApi } from './api/profiles/ceruden-profiles-bridge'
 import { platformApi } from './api/platform-bridge'
 import { wslApi } from './api/wsl/wsl-bridge'
 import { wslMoveApi } from './api/wsl/wsl-move-bridge'
@@ -44,7 +44,7 @@ import { codexAccountsApi } from './api/agent-accounts/codex-accounts-bridge'
 import { claudeAccountsApi } from './api/agent-accounts/claude-accounts-bridge'
 import { antigravityAccountsApi } from './api/agent-accounts/antigravity-accounts-bridge'
 import { cliApi } from './api/cli-install/cli-bridge'
-import { orcaUninstallApi } from './api/orca-uninstall/orca-uninstall-bridge'
+import { cerudenUninstallApi } from './api/ceruden-uninstall/ceruden-uninstall-bridge'
 import { codexConfigSyncApi } from './api/agent-accounts/codex-config-sync-bridge'
 import { preflightApi } from './api/preflight/preflight-bridge'
 import { backgroundWorkerApi } from './api/diagnostics/background-worker-bridge'
@@ -69,6 +69,7 @@ import { browserPasswordsApi } from './api/browser/browser-passwords-bridge'
 import { browserApi } from './api/browser/browser-bridge'
 import { emulatorApi } from './api/emulator/emulator-bridge'
 import { hooksApi } from './api/agent-hooks/hooks-bridge'
+import { cloudComputerApi } from './api/cloud-workspaces/cloud-computer-bridge'
 import { ephemeralVmApi } from './api/cloud-workspaces/ephemeral-vm-bridge'
 import { cacheApi } from './api/github/cache-bridge'
 import { sessionApi } from './api/workspaces/session-bridge'
@@ -122,7 +123,7 @@ const telemetryGetConsentStateApi: PreloadApi['telemetryGetConsentState'] = () =
 
 const api = {
   app: appApi,
-  orcaProfiles: orcaProfilesApi,
+  cerudenProfiles: cerudenProfilesApi,
   platform: platformApi,
   wsl: wslApi,
   wslMove: wslMoveApi,
@@ -167,7 +168,7 @@ const api = {
   claudeAccounts: claudeAccountsApi,
   antigravityAccounts: antigravityAccountsApi,
   cli: cliApi,
-  orcaUninstall: orcaUninstallApi,
+  cerudenUninstall: cerudenUninstallApi,
   codexConfigSync: codexConfigSyncApi,
   preflight: preflightApi,
   backgroundWorker: backgroundWorkerApi,
@@ -193,6 +194,7 @@ const api = {
   emulator: emulatorApi,
   hooks: hooksApi,
   ephemeralVm: ephemeralVmApi,
+  cloudComputer: cloudComputerApi,
   cache: cacheApi,
   session: sessionApi,
   updater: updaterApi,

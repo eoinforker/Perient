@@ -77,7 +77,7 @@ function describeForDistro(
   if (!resolved.configured) {
     return {
       ...reading,
-      error: `No GitHub Copilot CLI sign-in found in ${where} — run \`copilot login\` there.`
+      error: `No GitHub Copilot CLI sign-in found in ${where}. Run \`copilot login\` there.`
     }
   }
   const { login, mismatchLogin } = resolved.accountStatus

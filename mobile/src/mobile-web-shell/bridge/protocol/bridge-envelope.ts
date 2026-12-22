@@ -79,7 +79,7 @@ export const BridgeInitHostSchema = z.object({
 export type BridgeInitHost = z.infer<typeof BridgeInitHostSchema>
 
 // The app's resolved light/dark scheme, so the page paints the same palette as the native chrome around it.
-export const BridgeColorSchemeSchema = z.enum(['light', 'dark'])
+export const BridgeColorSchemeSchema = z.enum(['light', 'dark', 'hazel'])
 
 export type BridgeColorScheme = z.infer<typeof BridgeColorSchemeSchema>
 
@@ -246,7 +246,7 @@ const BridgeHostMessageSchema = z.union([
     // A newer build waits on this round's answers: only then does a safe answer owe a retraction.
     reloading: z.literal(true).optional()
   }),
-  // One "Open Orca" connector return link forwarded from the native app to the claiming document.
+  // One "Open Ceruden" connector return link forwarded from the native app to the claiming document.
   z.object({ v: versionSchema, ...BRIDGE_CONNECTOR_RETURN_FRAME_FIELDS }),
   // One press on the shell's key rail. Sent only to a page granted the rail, which knows the frame.
   z.object({

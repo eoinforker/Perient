@@ -66,6 +66,26 @@ export type BrowserInspectProblem = {
   candidate: true
 }
 
+export type BrowserFrameAnimation = {
+  target: string
+  name: string
+  properties: string[]
+  startMs: number
+  durationMs: number
+  easing: string
+  loops: boolean
+}
+
+export type BrowserFramesResult = {
+  origin: string
+  animations: BrowserFrameAnimation[]
+  total: number
+  spanMs: number
+  /** The moment each picture shows, in reading order. */
+  frames: number[]
+  sheet?: { data: string; width: number; height: number; columns: number }
+}
+
 export type BrowserInspectResult = {
   origin: string
   summary: BrowserInspectDesignSummary

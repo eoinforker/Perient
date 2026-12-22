@@ -1,4 +1,4 @@
-import { expect, type ElectronApplication, type Page } from '@stablyai/playwright-test'
+import { expect, type ElectronApplication, type Page } from '@playwright/test'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../src/shared/execution-host/execution-host'
 import { workspaceIdentityOf } from '../../../../src/shared/window-ownership/window-claims'
 import { waitForExit } from '../../desktop/electron-fixtures/electron-process-shutdown'

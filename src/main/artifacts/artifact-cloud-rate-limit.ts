@@ -1,5 +1,5 @@
 import { ARTIFACT_RATE_LIMITED_CODE } from '../../shared/artifacts/artifacts'
-import { OrcaCloudRequestError } from '../orca-profiles/cloud-auth/profile-cloud-client'
+import { CerudenCloudRequestError } from '../ceruden-profiles/cloud-auth/profile-cloud-client'
 import { sliceAtCodeUnitLimit } from '../../shared/text/surrogate-safe-text-slice'
 
 const MAX_SERVER_MESSAGE_LENGTH = 300
@@ -13,7 +13,7 @@ export type ArtifactRateLimitDetails = {
 }
 
 /** A 429 from the artifact API; `message` is written for people, `data` for programs. */
-export class ArtifactCloudRateLimitError extends OrcaCloudRequestError {
+export class ArtifactCloudRateLimitError extends CerudenCloudRequestError {
   readonly code = ARTIFACT_RATE_LIMITED_CODE
   readonly data: ArtifactRateLimitDetails
 
@@ -86,7 +86,7 @@ function formatWait(seconds: number): string {
 }
 
 function withSentenceEnd(text: string): string {
-  return /[.!?…]$/.test(text) ? text : `${text}.`
+  return /[.!?\u2026]$/.test(text) ? text : `${text}.`
 }
 
 export type ArtifactRateLimitResponse = {

@@ -96,7 +96,7 @@ export async function fetchOpenCodeGoRateLimits(
   const authCookies = parseAuthCookies(normalizedCookie)
   if (authCookies.length === 0) {
     return makeOpenCodeError(
-      'No auth cookie found — paste the full Cookie header from opencode.ai DevTools'
+      'No auth cookie found, paste the full Cookie header from opencode.ai DevTools'
     )
   }
 

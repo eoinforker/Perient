@@ -10,6 +10,7 @@ import { formatEnvironmentDoctorChecks } from '../../../../shared/workspace-setu
 import { StepIcon } from './WorktreeSetupSteps'
 import type { WorktreeSetupStepState } from './worktree-setup-steps'
 import { VmBuildLog } from './VmBuildLog'
+import { CLOUD_COMPUTER_RECIPE_ID } from '../../../../shared/cloud-computer/cloud-computer'
 import { VmBuildFailureCard, type VmBuildFailure } from './VmBuildFailureCard'
 
 type VmBuildStep = { id: 'provision' | 'checks' | 'create'; state: WorktreeSetupStepState }
@@ -52,9 +53,12 @@ function startFixWithAgent(args: {
     })
 }
 
-function stepLabel(step: VmBuildStep, t: Translate): string {
+function stepLabel(step: VmBuildStep, t: Translate, cloud: boolean): string {
   switch (step.id) {
     case 'provision':
+      if (cloud) {
+        return t('cloudComputer.build.start', 'Start computer')
+      }
       return t('auto.components.worktree.creation.VmBuildSheet.provision', 'Provision VM')
     case 'checks':
       return t('auto.components.worktree.creation.VmBuildSheet.checks', 'Check environment')
@@ -88,6 +92,7 @@ export function VmBuildSheet({
   const checkStatus = entry.environmentCheck?.status
   const checksFailed = checkStatus === 'failed'
   const recipe = entry.request.ephemeralVmRecipe
+  const cloud = recipe?.recipeId === CLOUD_COMPUTER_RECIPE_ID
   const problems = (entry.environmentCheck?.checks ?? []).filter((check) => check.status !== 'pass')
 
   const fixWithAgent = (): void => {
@@ -99,7 +104,7 @@ export function VmBuildSheet({
       recipeId: recipe.recipeId,
       failure: checksFailed
         ? {
-            step: stepLabel(steps[1], t),
+            step: stepLabel(steps[1], t, cloud),
             error: problems
               .filter((check) => check.status === 'fail')
               .map((check) => check.message)
@@ -107,7 +112,7 @@ export function VmBuildSheet({
             log: formatEnvironmentDoctorChecks(problems).join('\n')
           }
         : {
-            step: stepLabel(steps[0], t),
+            step: stepLabel(steps[0], t, cloud),
             error: error ?? '',
             log: entry.provisioningLog
           }
@@ -134,7 +139,9 @@ export function VmBuildSheet({
               )}
             </span>
             <span>
-              {t('auto.components.worktree.creation.VmBuildSheet.title', 'Building your VM')}
+              {cloud
+                ? t('cloudComputer.build.title', 'Starting your cloud computer')
+                : t('auto.components.worktree.creation.VmBuildSheet.title', 'Building your VM')}
             </span>
             <span className="text-xs font-normal tabular-nums text-muted-foreground">
               {elapsedLabel}
@@ -170,7 +177,7 @@ export function VmBuildSheet({
                     step.state === 'failed' && 'text-destructive'
                   )}
                 >
-                  {stepLabel(step, t)}
+                  {stepLabel(step, t, cloud)}
                 </span>
               </li>
             ))}
@@ -178,6 +185,7 @@ export function VmBuildSheet({
 
           <VmBuildFailureCard
             failure={failure}
+            cloud={cloud}
             canFixWithAgent={Boolean(recipe)}
             onFixWithAgent={fixWithAgent}
             onRetry={
@@ -191,10 +199,14 @@ export function VmBuildSheet({
 
         <VmBuildLog
           log={entry.provisioningLog ?? ''}
-          emptyLabel={t(
-            'auto.components.worktree.creation.WorktreeCreationPanel.vmProvisioningLogEmpty',
-            'Waiting for recipe output…'
-          )}
+          emptyLabel={
+            cloud
+              ? t('cloudComputer.build.logEmpty', 'Getting ready…')
+              : t(
+                  'auto.components.worktree.creation.WorktreeCreationPanel.vmProvisioningLogEmpty',
+                  'Waiting for recipe output…'
+                )
+          }
         />
       </div>
     </div>

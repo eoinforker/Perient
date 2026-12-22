@@ -2,10 +2,9 @@ import { useState } from 'react'
 import { RepoBadgeMark } from '@/components/repo/RepoBadgeLabel'
 import {
   ConfigureOnlyAction,
-  DetectedSetupPreview,
+  DetectedSetupForm,
   DismissButton,
   InspectionErrorActions,
-  PackageManagerActions,
   ReviewSetupAction,
   SetupScriptPromptBody
 } from './SetupScriptPromptCardViews'
@@ -51,6 +50,7 @@ export function SetupScriptPromptCardShell({
   const t = useTranslate()
   const [reviewOpen, setReviewOpen] = useState(false)
   const showDetected = !isInspectionError && !sharedSetupIgnored && detectedSetupPreview !== null
+  const quickSetup = showDetected && detectedSetupPreview.editable && isPackageManagerSuggestion
   const isImport = showDetected && !detectedSetupPreview.editable
   return (
     <div
@@ -70,34 +70,39 @@ export function SetupScriptPromptCardShell({
           <DismissButton onDismiss={onDismiss} />
         </div>
 
-        <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-          <RepoBadgeMark color={repoBadgeColor} />
-          <span className="truncate font-medium text-foreground">{repoDisplayName}</span>
-        </p>
+        {quickSetup ? (
+          <p className="mt-0.5 truncate text-xs text-muted-foreground">
+            {t('sidebar.setupPrompt.quickBody', 'Runs in every new {{project}} worktree.', {
+              project: repoDisplayName
+            })}
+          </p>
+        ) : (
+          <>
+            <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+              <RepoBadgeMark color={repoBadgeColor} />
+              <span className="truncate font-medium text-foreground">{repoDisplayName}</span>
+            </p>
 
-        <p className="mt-1 text-xs leading-snug text-muted-foreground">
-          <SetupScriptPromptBody
-            isInspectionError={isInspectionError}
-            sharedSetupIgnored={sharedSetupIgnored}
-            isPackageManagerSuggestion={isPackageManagerSuggestion}
-            candidateSource={candidateProvenance ?? candidateSource}
-          />
-        </p>
-
-        {showDetected && detectedSetupPreview.editable ? (
-          <DetectedSetupPreview
-            setup={detectedSetupPreview.setup}
-            onSetupChange={onSetupDraftChange}
-            provenance={candidateProvenance}
-          />
-        ) : null}
+            <p className="mt-1 text-xs leading-snug text-muted-foreground">
+              <SetupScriptPromptBody
+                isInspectionError={isInspectionError}
+                sharedSetupIgnored={sharedSetupIgnored}
+                isPackageManagerSuggestion={isPackageManagerSuggestion}
+                candidateSource={candidateProvenance ?? candidateSource}
+              />
+            </p>
+          </>
+        )}
 
         {isInspectionError ? (
           <InspectionErrorActions onRetry={onRetryInspection} onConfigure={onConfigure} />
         ) : sharedSetupIgnored ? (
           <ConfigureOnlyAction onConfigure={onConfigure} />
         ) : detectedSetupPreview && isPackageManagerSuggestion ? (
-          <PackageManagerActions
+          <DetectedSetupForm
+            setup={detectedSetupPreview.setup}
+            onSetupChange={onSetupDraftChange}
+            provenance={candidateProvenance}
             isSaving={isImporting}
             onSave={onImport}
             onConfigure={onConfigure}

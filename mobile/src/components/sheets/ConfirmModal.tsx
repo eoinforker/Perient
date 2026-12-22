@@ -126,7 +126,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     backgroundColor: colors.sheetGroup
   },
   confirmButton: {
-    backgroundColor: colors.textPrimary
+    backgroundColor: colors.surfaceBright
   },
   destructiveButton: {
     backgroundColor: colors.statusRed

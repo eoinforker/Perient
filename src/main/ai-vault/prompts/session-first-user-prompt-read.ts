@@ -1,5 +1,5 @@
-import { parseOrcaJournalSessionViaWorker } from '../scanners/orca-journal/session-scanner-orca-journal-worker'
-import { splitOrcaJournalSessionPath } from '../../../shared/ai-vault/session-display/orca-journal-session-path'
+import { parseCerudenJournalSessionViaWorker } from '../scanners/ceruden-journal/session-scanner-ceruden-journal-worker'
+import { splitCerudenJournalSessionPath } from '../../../shared/ai-vault/session-display/ceruden-journal-session-path'
 import type {
   AiVaultAgent,
   AiVaultSession,
@@ -71,12 +71,12 @@ async function parseSessionForFullFirstUserPrompt(args: {
   codexHome: string | null
 }): Promise<AiVaultSession | null> {
   const { agent, filePath, sessionId } = args
-  const orcaJournal = splitOrcaJournalSessionPath(filePath)
-  if (orcaJournal) {
-    return parseOrcaJournalSessionViaWorker({
+  const cerudenJournal = splitCerudenJournalSessionPath(filePath)
+  if (cerudenJournal) {
+    return parseCerudenJournalSessionViaWorker({
       fullFirstUserPrompt: true,
-      dbPath: orcaJournal.dbPath,
-      orcaSessionId: orcaJournal.orcaSessionId,
+      dbPath: cerudenJournal.dbPath,
+      cerudenSessionId: cerudenJournal.cerudenSessionId,
       platform: process.platform
     })
   }

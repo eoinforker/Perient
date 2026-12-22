@@ -13,16 +13,16 @@ export function pluginInstallTrustError(
   if (source.kind === 'bundled') {
     return source.bundleId === pluginKey && hasOfficialPluginPublisher(pluginKey)
       ? null
-      : 'bundled plugins must use the official stablyai publisher'
+      : 'bundled plugins must use the official eoinforker publisher'
   }
   if (!isReservedPluginIdentity(pluginKey)) {
     return null
   }
   // Why the catalog and not the repository: a direct Git URL or another catalog could point
-  // at any stablyai repository, including one never meant to ship.
+  // at any eoinforker repository, including one never meant to ship.
   return source.kind === 'marketplace' &&
     isOfficialMarketplaceGitSource(source.marketplace.url) &&
     isOfficialOrganizationGitSource(source.plugin.url)
     ? null
-    : `${pluginKey} uses a name reserved for official Orca plugins; Orca installs it only from its official catalog`
+    : `${pluginKey} uses a name reserved for official Ceruden plugins; Ceruden installs it only from its official catalog`
 }

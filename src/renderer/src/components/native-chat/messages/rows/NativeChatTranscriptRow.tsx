@@ -19,6 +19,7 @@ import type {
   NativeChatDiffReveal,
   NativeChatDiffTarget
 } from '../../../../../../shared/native-chat/tools/native-chat-turn-diffs'
+import { NativeChatTurnUndoButton } from '../actions/NativeChatTurnUndoButton'
 import { NativeChatRewindContext } from '../actions/native-chat-rewind-context'
 import { nativeChatRowOffersRewind } from '../../../../../../shared/native-chat/transcript/turns/native-chat-rewind-eligibility'
 import { NativeChatForkContext } from '../actions/native-chat-fork-context'
@@ -267,7 +268,16 @@ export const NativeChatTranscriptRow = memo(function NativeChatTranscriptRow({
       )}
       {newRowsMarker?.place === 'above-turn-bar' ? marker : null}
       {slot.statusAbove ? null : statusRow}
-      {turnDiff ? <NativeChatTurnDiffRollup diff={turnDiff} /> : null}
+      {turnDiff ? (
+        <NativeChatTurnDiffRollup
+          diff={turnDiff}
+          undo={
+            rewind && turnKey && rewind.eligibleItemIds?.has(turnKey) ? (
+              <NativeChatTurnUndoButton itemId={turnKey} rewind={rewind} />
+            ) : undefined
+          }
+        />
+      ) : null}
       {openedPullRequests ? (
         <NativeChatOpenedPullRequestCard
           pullRequests={openedPullRequests}

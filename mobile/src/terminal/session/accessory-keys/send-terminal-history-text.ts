@@ -62,7 +62,7 @@ export function sendTerminalHistoryText(
     controller.showToast(
       translate(
         'session.terminalHistory.unbracketedBlocked',
-        'Not sent — review multiline entry before sending'
+        'Not sent: review multiline entry before sending'
       ),
       2500
     )

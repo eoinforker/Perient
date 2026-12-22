@@ -2,7 +2,7 @@
 
 import { isIP } from 'node:net'
 import { isCanonicalIpv4Loopback } from '../../../shared/network/loopback-address'
-import { isLoopbackBindHost } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-bind-address'
+import { isLoopbackBindHost } from '../../../shared/remote-runtime/cerudend-lifecycle/cerudend-bind-address'
 
 export const DEFAULT_TAILSCALE_SERVE_PORT = 443
 const UNSAFE_HOST_CHARS = new Set(['/', '\\', '?', '#', '@', '%'])

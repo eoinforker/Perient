@@ -53,7 +53,7 @@ export function useMobileStructuredPromptResponses(args: {
     composer
   } = args
 
-  // Only a newer Orca on this chat's computer takes an answer this long.
+  // Only a newer Ceruden on this chat's computer takes an answer this long.
   const hostUpdateLine = useHostUpdateToast().message
   const respondPermission = useCallback(
     async (optionId: string, words?: string): Promise<boolean> => {
@@ -77,7 +77,7 @@ export function useMobileStructuredPromptResponses(args: {
         onSendError(
           translate(
             'chat.promptSend.responseUnconfirmed',
-            'Response unconfirmed — check chat before retrying'
+            'Response unconfirmed: check chat before retrying'
           )
         )
         return false
@@ -162,7 +162,7 @@ export function useMobileStructuredPromptResponses(args: {
         onSendError(
           translate(
             'chat.promptSend.answerUnconfirmed',
-            'Answer unconfirmed — check chat before retrying'
+            'Answer unconfirmed: check chat before retrying'
           )
         )
         return false

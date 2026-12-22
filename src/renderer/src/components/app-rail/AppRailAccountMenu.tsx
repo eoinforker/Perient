@@ -3,11 +3,13 @@ import { Settings } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
-import type { OrcaProfileCloudSummary } from '../../../../shared/orca-profiles/orca-profiles'
+import type { CerudenProfileCloudSummary } from '../../../../shared/ceruden-profiles/ceruden-profiles'
 import { useTranslate } from '@/i18n/use-translate'
+import { Button } from '@/components/ui/button'
+import { ProfileFace } from '@/components/sidebar/chrome/ProfileFace'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { SettingsTooltipLabel } from '@/components/sidebar/chrome/SidebarSettingsHelpMenu'
+import { SettingsTooltipLabel } from '@/components/sidebar/chrome/SettingsTooltipLabel'
 import type {
   HelpMenuController,
   SetupMilestones
@@ -25,19 +27,19 @@ const LazyAppRailAccountMenuContent = lazyWithRetry(
   { reloadKey: 'app-rail-account-menu-content' }
 )
 
-const LazyOrcaProfileSignOutConfirmDialog = lazyWithRetry(
+const LazyCerudenProfileSignOutConfirmDialog = lazyWithRetry(
   () =>
-    import('@/components/orca-profiles/OrcaProfileSignOutConfirmDialog').then((module) => ({
-      default: module.OrcaProfileSignOutConfirmDialog
+    import('@/components/ceruden-profiles/CerudenProfileSignOutConfirmDialog').then((module) => ({
+      default: module.CerudenProfileSignOutConfirmDialog
     })),
-  { reloadKey: 'orca-profile-sign-out-confirm-dialog' }
+  { reloadKey: 'ceruden-profile-sign-out-confirm-dialog' }
 )
 
 export type AppRailAccount = { name: string; email: string | undefined; initial: string }
 
 /** How the signed-in account reads on the rail: its name (else email, else `fallbackName`) and that name's initial. */
 export function appRailAccount(
-  cloud: OrcaProfileCloudSummary | undefined,
+  cloud: CerudenProfileCloudSummary | undefined,
   fallbackName: string
 ): AppRailAccount {
   const email = cloud?.email.trim() || undefined
@@ -57,7 +59,8 @@ export function AppRailAccountMenu({
   milestones,
   settingsActive,
   onOpenSettings,
-  tabStop
+  tabStop,
+  placement = 'rail'
 }: {
   /** The rail's one Help owner; its dialog is rendered by the rail, not here. */
   help: HelpMenuController
@@ -66,18 +69,21 @@ export function AppRailAccountMenu({
   settingsActive: boolean
   onOpenSettings: () => void
   tabStop: boolean
+  /** `foot`: your face at the sidebar's foot, beside its own Settings button. */
+  placement?: 'rail' | 'foot'
 }): React.JSX.Element {
+  const atFoot = placement === 'foot'
   const t = useTranslate()
   const signedIn = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.state === 'connected'
+    'cerudenProfileAuthStatus',
+    (cerudenProfileAuthStatus) => cerudenProfileAuthStatus?.state === 'connected'
   )
   // A stable store reference, so the rail re-renders only when the auth status changes.
   const cloud = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.cloud
+    'cerudenProfileAuthStatus',
+    (cerudenProfileAuthStatus) => cerudenProfileAuthStatus?.cloud
   )
-  const fallbackName = t('auto.components.settings.orcaAccount.account', 'Orca account')
+  const fallbackName = t('auto.components.settings.cerudenAccount.account', 'Ceruden account')
   const account = useMemo(
     () => (signedIn ? appRailAccount(cloud, fallbackName) : null),
     [signedIn, cloud, fallbackName]
@@ -97,14 +103,18 @@ export function AppRailAccountMenu({
   const [signingOut, setSigningOut] = useState(false)
 
   const settingsLabel = t('auto.components.sidebar.SidebarSettingsHelpMenu.a428c25998', 'Settings')
-  const label = account ? t('appRail.account', 'Account') : settingsLabel
+  const label = atFoot
+    ? t('sidebar.profile.label', 'You')
+    : account
+      ? t('appRail.account', 'Account')
+      : settingsLabel
 
   const confirmSignOut = async (): Promise<void> => {
     if (signingOut) {
       return
     }
     setSigningOut(true)
-    const result = await useAppStore.getState().signOutCurrentOrcaProfile()
+    const result = await useAppStore.getState().signOutCurrentCerudenProfile()
     setSigningOut(false)
     if (result) {
       setSignOutOpen(false)
@@ -144,24 +154,40 @@ export function AppRailAccountMenu({
         <Tooltip>
           <TooltipTrigger asChild>
             <DropdownMenuTrigger asChild>
-              <AppRailButton
-                ref={triggerRef}
-                itemId="account"
-                label={label}
-                // Setup progress shows as the menu's Milestones row; screen readers also hear it on the button.
-                aria-describedby={milestones ? setupDescriptionId : undefined}
-                active={settingsActive}
-                tile={!account}
-                className={account ? 'group' : undefined}
-                tabStop={tabStop}
-                icon={face}
-              />
+              {atFoot ? (
+                <Button
+                  ref={triggerRef}
+                  type="button"
+                  variant="ghost"
+                  size="icon-xs"
+                  aria-label={label}
+                  aria-describedby={milestones ? setupDescriptionId : undefined}
+                  data-sidebar-profile=""
+                >
+                  <ProfileFace className="size-5" />
+                </Button>
+              ) : (
+                <AppRailButton
+                  ref={triggerRef}
+                  itemId="account"
+                  label={label}
+                  // Setup progress shows as the menu's Milestones row; screen readers also hear it on the button.
+                  aria-describedby={milestones ? setupDescriptionId : undefined}
+                  active={settingsActive}
+                  tile={!account}
+                  className={account ? 'group' : undefined}
+                  tabStop={tabStop}
+                  icon={face}
+                />
+              )}
             </DropdownMenuTrigger>
           </TooltipTrigger>
-          <TooltipContent side="right" sideOffset={6}>
+          <TooltipContent side={atFoot ? 'top' : 'right'} sideOffset={6}>
             <span className="flex max-w-60 items-center gap-1.5">
               {account ? (
                 <span className="truncate">{account.name}</span>
+              ) : atFoot ? (
+                label
               ) : (
                 <SettingsTooltipLabel />
               )}
@@ -172,6 +198,7 @@ export function AppRailAccountMenu({
           <React.Suspense fallback={null}>
             <LazyAppRailAccountMenuContent
               account={account}
+              placement={placement}
               help={help}
               milestones={milestones}
               settingsActive={settingsActive}
@@ -195,7 +222,7 @@ export function AppRailAccountMenu({
       ) : null}
       {hasOpenedSignOut ? (
         <React.Suspense fallback={null}>
-          <LazyOrcaProfileSignOutConfirmDialog
+          <LazyCerudenProfileSignOutConfirmDialog
             open={signOutOpen}
             onOpenChange={setSignOutOpen}
             onConfirm={() => void confirmSignOut()}

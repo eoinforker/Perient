@@ -4,18 +4,18 @@
   "family": "session.pr-triage",
   "namedDeltas": [],
   "values": {
+    "74b74db6518f": {
+      "launched": {
+        "kind": "not-started",
+        "message": "Update Ceruden on this host to start an agent from your phone."
+      }
+    },
     "eb79a9b3682a": {
       "status": "fulfilled",
       "startedAt": 0,
       "settledAt": 0,
       "value": {
         "$rpc": "undefined"
-      }
-    },
-    "f4cb28c6c51b": {
-      "launched": {
-        "kind": "not-started",
-        "message": "Update Orca on this host to start an agent from your phone."
       }
     }
   },
@@ -30,7 +30,7 @@
           "settlements": {
             "launch": "eb79a9b3682a"
           },
-          "state": "f4cb28c6c51b",
+          "state": "74b74db6518f",
           "effects": []
         }
       }

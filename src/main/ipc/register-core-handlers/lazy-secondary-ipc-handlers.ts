@@ -3,7 +3,7 @@ import { WORKSPACE_SPACE_ANALYSIS_IPC_CHANNELS } from '../../../shared/backend/b
 import type { NativeSettingsProjection } from '../../core-desktop/native-settings-projection'
 import type { KeybindingService } from '../../keybindings/keybinding-service'
 import type { Store } from '../../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { CerudenRuntimeService } from '../../runtime/ceruden-runtime'
 import type { StatsCollector } from '../../stats/collector'
 import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
 import { PERIENT_TOOLS_IPC_CHANNELS } from '../perient/perient-tools-channels'
@@ -80,7 +80,7 @@ export const AVATAR_GENERATION_IPC_CHANNELS = [
 export function registerLazySecondaryIpcHandlers(
   store: Store,
   stats: StatsCollector,
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   keybindings?: KeybindingService
 ): void {
   // Populated boots poll PR status; its own group keeps it off the heavy lazy-workspace chunk.

@@ -177,7 +177,7 @@ export function renderDaemonUnreachableBanner(
 }
 
 const OWNER_SWATCH_CLS = {
-  orca: 'bg-blue-500 dark:bg-blue-400',
+  ceruden: 'bg-blue-500 dark:bg-blue-400',
   browsers: 'bg-violet-500 dark:bg-violet-400',
   agents: 'bg-teal-500 dark:bg-teal-400',
   yourProcesses: 'bg-foreground/45',
@@ -185,7 +185,7 @@ const OWNER_SWATCH_CLS = {
 } as const
 
 function visibleOwners(split: ResourceOwnerSplit): readonly ResourceOwnerKey[] {
-  const owners: ResourceOwnerKey[] = ['orca']
+  const owners: ResourceOwnerKey[] = ['ceruden']
   if (split.browsers) {
     owners.push('browsers')
   }
@@ -210,31 +210,31 @@ function safeBytes(value: number | undefined): number {
 }
 
 function getResourceMemoryBar(split: ResourceOwnerSplit, hostTotalMemory?: number) {
-  const orca = safeBytes(split.orca.memory)
+  const ceruden = safeBytes(split.ceruden.memory)
   const browsers = safeBytes(split.browsers?.memory)
   const agents = safeBytes(split.agents.memory)
   const yourProcesses = safeBytes(split.yourProcesses.memory)
   const teammates = safeBytes(split.teammates?.memory)
-  const trackedBytes = orca + browsers + agents + yourProcesses + teammates
+  const trackedBytes = ceruden + browsers + agents + yourProcesses + teammates
   const hostBytes = safeBytes(hostTotalMemory)
   // Shared pages can make the tracked sum exceed physical RAM.
   const scale = Math.max(hostBytes, trackedBytes) || 1
-  const orcaPct = (orca / scale) * 100
-  const browsersPct = Math.min(100 - orcaPct, (browsers / scale) * 100)
-  const agentsPct = Math.min(100 - (orcaPct + browsersPct), (agents / scale) * 100)
+  const cerudenPct = (ceruden / scale) * 100
+  const browsersPct = Math.min(100 - cerudenPct, (browsers / scale) * 100)
+  const agentsPct = Math.min(100 - (cerudenPct + browsersPct), (agents / scale) * 100)
   const otherPct = Math.min(
-    100 - (orcaPct + browsersPct + agentsPct),
+    100 - (cerudenPct + browsersPct + agentsPct),
     (yourProcesses / scale) * 100
   )
   const teammatesPct = Math.min(
-    100 - (orcaPct + browsersPct + agentsPct + otherPct),
+    100 - (cerudenPct + browsersPct + agentsPct + otherPct),
     (teammates / scale) * 100
   )
   return {
     trackedBytes,
     hostBytes,
     widths: {
-      orca: orcaPct,
+      ceruden: cerudenPct,
       browsers: browsersPct,
       agents: agentsPct,
       yourProcesses: otherPct,
@@ -244,7 +244,7 @@ function getResourceMemoryBar(split: ResourceOwnerSplit, hostTotalMemory?: numbe
 }
 
 const UNKNOWN_SPLIT: ResourceOwnerSplit = {
-  orca: { memory: 0 },
+  ceruden: { memory: 0 },
   agents: { memory: 0 },
   yourProcesses: { memory: 0 }
 }
@@ -273,12 +273,12 @@ export function renderResourceUsageSummary(
   const split = ownerSplit ?? UNKNOWN_SPLIT
   const owners = visibleOwners(split)
   const { trackedBytes, hostBytes, widths } = getResourceMemoryBar(split, hostTotalMemory)
-  const trackedLabel = ownerSplit ? formatMemoryCompact(trackedBytes) : '—'
+  const trackedLabel = ownerSplit ? formatMemoryCompact(trackedBytes) : '-'
   const hostTotalLabel =
     ownerSplit && hostBytes > 0 ? formatMemoryCompact(hostBytes, 'capacity') : null
   const privateLabel = t(
     'resourceManager.owner.privateBytes',
-    'Committed by Orca, browser, agents and terminals'
+    'Committed by Ceruden, browser, agents and terminals'
   )
   return (
     <div className="shrink-0 border-b border-border px-3 py-2.5 text-xs tabular-nums">
@@ -330,7 +330,7 @@ export function renderResourceUsageSummary(
               </span>
             ) : (
               <span className="whitespace-nowrap text-foreground">
-                {ownerSplit ? formatMemoryCompact(split[owner]?.memory ?? 0) : '—'}
+                {ownerSplit ? formatMemoryCompact(split[owner]?.memory ?? 0) : '-'}
               </span>
             )}
           </div>

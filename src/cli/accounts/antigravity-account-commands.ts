@@ -59,7 +59,7 @@ export function antigravityAccounts(ctx: HandlerContext) {
     if (!(await supportsAntigravityAccounts(ctx))) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'Update or restart this Orca host to manage Antigravity accounts.'
+        'Update or restart this Ceruden host to manage Antigravity accounts.'
       )
     }
     return client.call<AntigravityAccountState>('accounts.antigravityList', target)
@@ -104,7 +104,7 @@ export function antigravityAccounts(ctx: HandlerContext) {
   }
 }
 
-/** The Antigravity block for the full `orca account list`, or null on a host that cannot read it. */
+/** The Antigravity block for the full `ceru account list`, or null on a host that cannot read it. */
 export async function readAntigravityAccountsForList(
   ctx: HandlerContext
 ): Promise<AntigravityAccountState | null> {
@@ -113,7 +113,7 @@ export async function readAntigravityAccountsForList(
   }
   // Why: a host can advertise the capability yet fail to reach or unlock its native credential store
   // (e.g. a locked keyring or headless Linux without Secret Service). The overview must still show
-  // every other provider; `orca account list --agent antigravity` keeps reporting the reason.
+  // every other provider; `ceru account list --agent antigravity` keeps reporting the reason.
   try {
     const response = await ctx.client.call<AntigravityAccountState>(
       'accounts.antigravityList',

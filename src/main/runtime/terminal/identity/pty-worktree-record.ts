@@ -20,7 +20,7 @@ import { mainPaneRecordFacts, noteMainPaneRecordChange } from '../surface/main-p
 import { EMPTY_TAIL_LINE_RING, EMPTY_TRANSCRIPT_LINE_RING } from '../output/tail/terminal-line-ring'
 import { followExportedPaneKeys } from './exported-pane-key-follow'
 
-export abstract class OrcaRuntimeWithRecordPtyWorktree extends RuntimeWorkspaceRepoScanRefresh {
+export abstract class CerudenRuntimeWithRecordPtyWorktree extends RuntimeWorkspaceRepoScanRefresh {
   /** A pane main owns is no proof its terminal runs: its record decides (L80). */
   protected mainDecidesLiveness(worktreeId: string): boolean {
     return mainDecidesLeafLiveness(this, worktreeId)
@@ -259,8 +259,9 @@ export abstract class OrcaRuntimeWithRecordPtyWorktree extends RuntimeWorkspaceR
 
   /** Moves agent status keyed by a re-homed terminal's exported pane key to the pane it is in. */
   protected followExportedPaneKeys(): void {
-    let paneOf: ReturnType<OrcaRuntimeWithRecordPtyWorktree['captureTerminalPaneReader']> | null =
-      null
+    let paneOf: ReturnType<
+      CerudenRuntimeWithRecordPtyWorktree['captureTerminalPaneReader']
+    > | null = null
     followExportedPaneKeys(this.ptysById.values(), (pty) => {
       paneOf ??= this.captureTerminalPaneReader()
       return paneOf(pty).paneKey

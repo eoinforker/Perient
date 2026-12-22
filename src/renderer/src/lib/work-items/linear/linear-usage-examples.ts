@@ -1,9 +1,9 @@
 import { translate } from '@/i18n/i18n'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
-import { ORCA_LINEAR_SKILL_NAME } from '../../skills/installation/agent-feature-skill-names'
+import { CERUDEN_LINEAR_SKILL_NAME } from '../../skills/installation/agent-feature-skill-names'
 import type { SkillUsageExample } from '../../skills/examples/skill-usage-example'
 
-const LINEAR_SLASH_COMMAND = `/${ORCA_LINEAR_SKILL_NAME}`
+const LINEAR_SLASH_COMMAND = `/${CERUDEN_LINEAR_SKILL_NAME}`
 
 export const getLinearUsageExamples = createLocalizedCatalog((): SkillUsageExample[] => [
   {
@@ -70,7 +70,7 @@ export const getLinearUsageExamples = createLocalizedCatalog((): SkillUsageExamp
     ),
     prompt: translate(
       'auto.lib.linear.usage.examples.triageFollowupsPrompt',
-      'Use {{value0}} to triage the linked Linear issue — set priority and estimate — and create a parented follow-up ticket for the deferred cleanup.',
+      'Use {{value0}} to triage the linked Linear issue. Set priority and estimate, and create a parented follow-up ticket for the deferred cleanup.',
       { value0: LINEAR_SLASH_COMMAND }
     )
   }

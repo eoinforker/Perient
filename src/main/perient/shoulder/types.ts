@@ -105,7 +105,7 @@ export type ShoulderTargetAdapter = {
     sessionId: string,
     options?: { readonly targetId?: string }
   ): Promise<ShoulderSnapshot> | ShoulderSnapshot
-  performAction(sessionId: string, action: ShoulderActionRequest): Promise<unknown> | unknown
+  performAction(sessionId: string, action: ShoulderActionRequest): unknown
   openTarget(
     sessionId: string,
     request: ShoulderOpenTargetRequest

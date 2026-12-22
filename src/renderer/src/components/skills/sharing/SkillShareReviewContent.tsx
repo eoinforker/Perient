@@ -82,11 +82,11 @@ function SkillShareAccessSummary({
       {hasCloudAccount
         ? t(
             'auto.components.skills.share.accessSummaryPlain',
-            'Unlisted link — anyone with it can install this.'
+            'Unlisted link: anyone with it can install this.'
           )
         : t(
             'auto.components.skills.SkillShareReviewContent.c15d90c10b',
-            'A connected Orca Cloud account is required.'
+            'A connected Ceruden Cloud account is required.'
           )}
     </p>
   )

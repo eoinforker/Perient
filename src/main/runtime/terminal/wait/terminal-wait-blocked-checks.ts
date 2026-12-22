@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithOnPtyData } from '../output/pty-output-ingestion'
+import { CerudenRuntimeWithOnPtyData } from '../output/pty-output-ingestion'
 
 import {
   appendWaitBlockedCarry,
@@ -17,29 +17,31 @@ import type { ProcessedAgentStatusChunk } from '../../../../shared/agent-status/
 import { createTerminalAgentStatusProcessor } from '../../../../shared/program-status/terminal-agent-status-processor'
 import type { RuntimePtyTitleTrackerEntry } from '../records/runtime-terminal-state-records'
 
-import type { OrcaRuntimeWithRecordAgentPromptLifecycleState } from '../output/terminal-output-generation'
-import type { OrcaRuntimeWithEmitDaemonPtyTransientFact } from '../output/terminal-transient-facts'
-import type { OrcaRuntimeWithGetUnpersistedTrackedTitleForPty } from '../output/terminal-title-tracker'
+import type { CerudenRuntimeWithRecordAgentPromptLifecycleState } from '../output/terminal-output-generation'
+import type { CerudenRuntimeWithEmitDaemonPtyTransientFact } from '../output/terminal-transient-facts'
+import type { CerudenRuntimeWithGetUnpersistedTrackedTitleForPty } from '../output/terminal-title-tracker'
 const WAIT_BLOCKED_CHECK_MIN_INTERVAL_MS = 50
 
-export abstract class OrcaRuntimeWithScheduleWaitBlockedCheck extends OrcaRuntimeWithOnPtyData {
+export abstract class CerudenRuntimeWithScheduleWaitBlockedCheck extends CerudenRuntimeWithOnPtyData {
   protected abstract recordAgentPromptPermissionObservation(
     ...args: Parameters<
-      OrcaRuntimeWithRecordAgentPromptLifecycleState['recordAgentPromptPermissionObservation']
+      CerudenRuntimeWithRecordAgentPromptLifecycleState['recordAgentPromptPermissionObservation']
     >
   ): ReturnType<
-    OrcaRuntimeWithRecordAgentPromptLifecycleState['recordAgentPromptPermissionObservation']
+    CerudenRuntimeWithRecordAgentPromptLifecycleState['recordAgentPromptPermissionObservation']
   >
 
   protected abstract emitTerminalSideEffectBatch(
-    ...args: Parameters<OrcaRuntimeWithEmitDaemonPtyTransientFact['emitTerminalSideEffectBatch']>
-  ): ReturnType<OrcaRuntimeWithEmitDaemonPtyTransientFact['emitTerminalSideEffectBatch']>
+    ...args: Parameters<CerudenRuntimeWithEmitDaemonPtyTransientFact['emitTerminalSideEffectBatch']>
+  ): ReturnType<CerudenRuntimeWithEmitDaemonPtyTransientFact['emitTerminalSideEffectBatch']>
 
   protected abstract getOrCreatePtyTitleTrackerEntry(
     ...args: Parameters<
-      OrcaRuntimeWithGetUnpersistedTrackedTitleForPty['getOrCreatePtyTitleTrackerEntry']
+      CerudenRuntimeWithGetUnpersistedTrackedTitleForPty['getOrCreatePtyTitleTrackerEntry']
     >
-  ): ReturnType<OrcaRuntimeWithGetUnpersistedTrackedTitleForPty['getOrCreatePtyTitleTrackerEntry']>
+  ): ReturnType<
+    CerudenRuntimeWithGetUnpersistedTrackedTitleForPty['getOrCreatePtyTitleTrackerEntry']
+  >
 
   protected scheduleWaitBlockedCheck(ptyId: string, appendedText: string, at: number): void {
     let state = this.waitBlockedCheckStateByPtyId.get(ptyId)

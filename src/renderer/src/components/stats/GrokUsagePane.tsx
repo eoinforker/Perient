@@ -122,12 +122,12 @@ export function GrokUsagePane(): React.JSX.Element {
       <div className="grid gap-3 md:grid-cols-2">
         <StatCard
           label={t('auto.components.stats.GrokUsagePane.e5a6b7c8d9', 'Weekly credits used')}
-          value={weeklyPercent !== null ? `${weeklyPercent}%` : '—'}
+          value={weeklyPercent !== null ? `${weeklyPercent}%` : '-'}
           icon={<Sparkles className="size-4" />}
         />
         <StatCard
           label={t('auto.components.stats.GrokUsagePane.f6b7c8d9e0', 'Billing period reset')}
-          value={grok?.weekly?.resetDescription ?? '—'}
+          value={grok?.weekly?.resetDescription ?? '-'}
           icon={<CalendarClock className="size-4" />}
         />
       </div>

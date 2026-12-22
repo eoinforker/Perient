@@ -8,11 +8,11 @@ import { app, BrowserWindow, nativeImage } from 'electron'
 import classicIcon from '../../../../resources/icon.png?asset'
 import classicDevIcon from '../../../../resources/icon-dev.png?asset'
 import classicDevMacIcon from '../../../../resources/icon-dev-mac.png?asset'
-import watercolorIcon from '../../../../resources/app-icons/orca-watercolor.png?asset'
-import watercolorMacIcon from '../../../../resources/app-icons/orca-watercolor-mac.png?asset'
-import watercolorMacDockIcon from '../../../../resources/app-icons/orca-watercolor-mac.png?asset&asarUnpack'
-import blueIcon from '../../../../resources/app-icons/orca-blue.png?asset'
-import blueMacDockIcon from '../../../../resources/app-icons/orca-blue.png?asset&asarUnpack'
+import nightIcon from '../../../../resources/app-icons/ceruden-night.png?asset'
+import nightMacIcon from '../../../../resources/app-icons/ceruden-night-mac.png?asset'
+import nightMacDockIcon from '../../../../resources/app-icons/ceruden-night-mac.png?asset&asarUnpack'
+import deepIcon from '../../../../resources/app-icons/ceruden-deep.png?asset'
+import deepMacDockIcon from '../../../../resources/app-icons/ceruden-deep.png?asset&asarUnpack'
 import {
   CUSTOM_APP_ICON_ID,
   normalizeAppIconId,
@@ -26,13 +26,13 @@ const isMac = process.platform === 'darwin'
 // The -mac variants sit in Apple's 824/1024 icon tile; Windows and Linux keep their larger tiles (#5357).
 const APP_ICON_PATHS = {
   classic: app.isPackaged ? classicIcon : isMac ? classicDevMacIcon : classicDevIcon,
-  watercolor: isMac ? watercolorMacIcon : watercolorIcon,
-  blue: blueIcon
+  night: isMac ? nightMacIcon : nightIcon,
+  deep: deepIcon
 } satisfies Record<BuiltInAppIconId, string>
 
 const MAC_DOCK_ICON_PATHS = {
-  watercolor: watercolorMacDockIcon,
-  blue: blueMacDockIcon
+  night: nightMacDockIcon,
+  deep: deepMacDockIcon
 } satisfies Record<Exclude<BuiltInAppIconId, 'classic'>, string>
 
 type ExecFile = (
@@ -54,20 +54,20 @@ type PersistMacDockIconOptions = {
 const MAC_DOCK_ICON_SCRIPT = [
   'use framework "AppKit"',
   'use scripting additions',
-  'set appPath to system attribute "ORCA_APP_BUNDLE_PATH"',
-  'set iconPath to system attribute "ORCA_APP_ICON_PATH"',
+  'set appPath to system attribute "CERUDEN_APP_BUNDLE_PATH"',
+  'set iconPath to system attribute "CERUDEN_APP_ICON_PATH"',
   "set image to current application's NSImage's alloc()'s initWithContentsOfFile:iconPath",
-  'if image is missing value then error "Orca app icon image could not be loaded"',
+  'if image is missing value then error "Ceruden app icon image could not be loaded"',
   "set ok to current application's NSWorkspace's sharedWorkspace()'s setIcon:image forFile:appPath options:0",
-  'if ok is false then error "Orca app icon could not be persisted"'
+  'if ok is false then error "Ceruden app icon could not be persisted"'
 ]
 
 const MAC_DOCK_ICON_CLEAR_SCRIPT = [
   'use framework "AppKit"',
   'use scripting additions',
-  'set appPath to system attribute "ORCA_APP_BUNDLE_PATH"',
+  'set appPath to system attribute "CERUDEN_APP_BUNDLE_PATH"',
   "set ok to current application's NSWorkspace's sharedWorkspace()'s setIcon:(missing value) forFile:appPath options:0",
-  'if ok is false then error "Orca app icon could not be cleared"'
+  'if ok is false then error "Ceruden app icon could not be cleared"'
 ]
 
 const MAC_DOCK_ICON_COMMAND_TIMEOUT_MS = 10_000
@@ -129,8 +129,8 @@ function runMacCustomIconCommand(
     options: {
       env: {
         ...process.env,
-        ORCA_APP_BUNDLE_PATH: appBundlePath,
-        ORCA_APP_ICON_PATH: iconPath
+        CERUDEN_APP_BUNDLE_PATH: appBundlePath,
+        CERUDEN_APP_ICON_PATH: iconPath
       }
     },
     timeoutWarning: '[app-icon] timed out persisting macOS dock icon'
@@ -258,7 +258,7 @@ function clearMacCustomIconMetadata(execFile: ExecFile, appBundlePath: string): 
       options: {
         env: {
           ...process.env,
-          ORCA_APP_BUNDLE_PATH: appBundlePath
+          CERUDEN_APP_BUNDLE_PATH: appBundlePath
         }
       },
       timeoutWarning: '[app-icon] timed out clearing macOS dock icon'

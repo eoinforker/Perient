@@ -1,3 +1,7 @@
+import {
+  PERIENT_DAYLIGHT_THEME_ID,
+  PERIENT_NIGHT_THEME_ID
+} from '@/app-shell/appearance/perient-atmosphere'
 import type { ITheme } from '@xterm/xterm'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import {
@@ -55,7 +59,7 @@ export type ThemeLook = {
   | { kind: 'terminal'; terminalThemeName: string }
 )
 
-// Popular community palettes Orca ships; Match Terminal turns each into a whole-app theme.
+// Popular community palettes Ceruden ships; Match Terminal turns each into a whole-app theme.
 const TERMINAL_LOOKS: Record<ThemeLookBase, readonly string[]> = {
   dark: [
     'Catppuccin Mocha',
@@ -82,22 +86,22 @@ const TERMINAL_LOOKS: Record<ThemeLookBase, readonly string[]> = {
 // Why literal colors: previews show main.css's built-in tokens while the other mode is painted.
 const BUILT_IN_CHROME: Record<ThemeLookBase, Omit<ThemeLookPalette, 'terminal'>> = {
   dark: {
-    background: '#0a0a0a',
-    sidebar: '#171717',
-    foreground: '#f0f0f0',
-    mutedForeground: '#acacac',
-    border: 'rgb(255 255 255 / 0.07)',
-    accent: '#2a2a2a',
-    primary: '#e5e5e5'
+    background: '#0b0f13',
+    sidebar: '#131b20',
+    foreground: '#f4f0e6',
+    mutedForeground: '#a7b2ba',
+    border: 'rgb(167 206 232 / 0.09)',
+    accent: '#212c33',
+    primary: '#f4f0e6'
   },
   light: {
     background: '#ffffff',
-    sidebar: '#fafafa',
-    foreground: '#0a0a0a',
-    mutedForeground: '#696969',
-    border: '#e5e5e5',
-    accent: '#f0f0f0',
-    primary: '#171717'
+    sidebar: '#f0ede6',
+    foreground: '#16140f',
+    mutedForeground: '#5f594d',
+    border: 'rgb(38 32 20 / 0.09)',
+    accent: '#ede9e0',
+    primary: '#0a6496'
   }
 }
 
@@ -136,8 +140,7 @@ function currentTerminal(
   settings: GlobalSettings,
   base: ThemeLookBase
 ): ThemeLookPalette['terminal'] {
-  const fallback =
-    TERMINAL_THEME_CATALOG[base === 'dark' ? 'Ghostty Default Style Dark' : 'Builtin Tango Light']
+  const fallback = TERMINAL_THEME_CATALOG[base === 'dark' ? 'Ceruden Night' : 'Ceruden Daylight']
   return (
     terminalPalette(resolveTerminalPalette({ ...settings, theme: base }, base === 'dark').theme) ??
     terminalPalette(fallback)!
@@ -187,7 +190,7 @@ const APP_PALETTE_FALLBACKS: AppPalette = {
   primary: 'var(--primary)'
 }
 
-/** A plugin theme's preview colors minus ones Orca won't paint, which show the live theme's. */
+/** A plugin theme's preview colors minus ones Ceruden won't paint, which show the live theme's. */
 function paintableAppPalette(palette: AppPalette): AppPalette {
   const or = (key: keyof AppPalette): string =>
     paintableThemeColorOr(palette[key], APP_PALETTE_FALLBACKS[key])
@@ -229,7 +232,13 @@ function terminalLook(name: string, base: ThemeLookBase, source: string): ThemeL
   }
 }
 
-/** Every look the theme step offers for one mode: Orca's own first, then installed plugin
+// The bundled plugin copies of the two built-in looks; listing both would show each one twice.
+const BUILT_IN_TWINS: ReadonlySet<string> = new Set([
+  PERIENT_DAYLIGHT_THEME_ID,
+  PERIENT_NIGHT_THEME_ID
+])
+
+/** Every look the theme step offers for one mode: Ceruden's own first, then installed plugin
  *  themes, then popular terminal palettes painted through Match Terminal. */
 export function buildThemeLooks(
   options: {
@@ -237,7 +246,7 @@ export function buildThemeLooks(
     pluginThemes: readonly PluginThemeRegistration[]
     pluginTerminalThemes: readonly PluginTerminalThemeRegistration[]
     baseline: GlobalSettings
-    labels: { orca: string; builtIn: (base: ThemeLookBase) => string; community: string }
+    labels: { ceruden: string; builtIn: (base: ThemeLookBase) => string; community: string }
   },
   t?: Translate
 ): ThemeLook[] {
@@ -246,11 +255,13 @@ export function buildThemeLooks(
     kind: 'built-in',
     id: builtInThemeLookId(base),
     label: labels.builtIn(base),
-    source: labels.orca,
+    source: labels.ceruden,
     base,
     palette: { ...BUILT_IN_CHROME[base], terminal: currentTerminal(baseline, base) }
   }
-  const modeThemes = pluginThemes.filter((theme) => theme.base === base)
+  const modeThemes = pluginThemes.filter(
+    (theme) => theme.base === base && !BUILT_IN_TWINS.has(theme.id)
+  )
   const themeLabels = disambiguatedPluginContentLabels(modeThemes, undefined, t)
   const pluginNames = disambiguatedContentPluginNames(modeThemes, t)
   const plugins = modeThemes.map((theme) =>

@@ -149,7 +149,7 @@ export function ExternalFileChangeCompareDialog({
             <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
               {t(
                 'auto.components.editor.ExternalFileChangeCompareDialog.b6cf20d514',
-                'The file on disk is binary — no text comparison available.'
+                'The file on disk is binary, no text comparison available.'
               )}
             </div>
           ) : (

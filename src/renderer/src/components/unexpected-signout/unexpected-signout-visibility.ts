@@ -1,13 +1,13 @@
-import type { OrcaProfileAuthStatus } from '../../../../shared/orca-profiles/orca-profiles'
+import type { CerudenProfileAuthStatus } from '../../../../shared/ceruden-profiles/ceruden-profiles'
 
 export type UnexpectedSignoutGate = {
-  authStatus: OrcaProfileAuthStatus | null
+  authStatus: CerudenProfileAuthStatus | null
   persistedUIReady: boolean
   dismissedEventIds: readonly string[]
 }
 
 export function unexpectedSignoutEventIdOf(
-  authStatus: OrcaProfileAuthStatus | null
+  authStatus: CerudenProfileAuthStatus | null
 ): string | null {
   if (
     authStatus?.configured !== true ||

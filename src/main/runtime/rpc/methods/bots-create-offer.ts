@@ -1,4 +1,4 @@
-// `orca bot create --offer`: a bot proposes a new bot, and Orca puts a card in its chat. Nothing is
+// `ceru bot create --offer`: a bot proposes a new bot, and Ceruden puts a card in its chat. Nothing is
 // created until the owner presses Create bot on it.
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
@@ -35,7 +35,7 @@ import {
   boundPayload,
   PROVIDER_FRAME_PAYLOAD_LIMITS
 } from '../../../native-chat/agent-session-journal/item-lifecycle/journal-payload-bounds'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { CerudenRuntimeService } from '../../ceruden-runtime'
 import type { OrchestrationWorkerServer } from '../../orchestration/federation/environment-transport'
 import { defineMethod, InvalidArgumentError } from '../core'
 
@@ -55,7 +55,7 @@ const OfferDestinationAgents = lazyZodSchema(() =>
   })
 )
 
-async function resolveOfferServer(runtime: OrcaRuntimeService, selector: string) {
+async function resolveOfferServer(runtime: CerudenRuntimeService, selector: string) {
   try {
     return await runtime.resolveOrchestrationWorkerServer(selector)
   } catch (error) {
@@ -67,7 +67,7 @@ async function resolveOfferServer(runtime: OrcaRuntimeService, selector: string)
 }
 
 async function checkBotOfferDestination(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   selector: string,
   name: string,
   agent: BotAgent
@@ -112,7 +112,7 @@ async function checkBotOfferDestination(
 }
 
 async function readBotOfferDestination(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   server: OrchestrationWorkerServer,
   selector: string,
   name: string,
@@ -142,18 +142,18 @@ async function readBotOfferDestination(
   if (!status.capabilities?.includes(BOTS_CREATE_RUNTIME_CAPABILITY)) {
     throw new RemoteRuntimeClientError(
       'incompatible_runtime',
-      `${server.name} does not support bot creation. Update Orca on that server and try again.`
+      `${server.name} does not support bot creation. Update Ceruden on that server and try again.`
     )
   }
   const installationId = status.hostDescriptor?.installationId
   if (!installationId) {
-    throw new InvalidArgumentError(`Could not verify the identity of Orca on ${server.name}.`)
+    throw new InvalidArgumentError(`Could not verify the identity of Ceruden on ${server.name}.`)
   }
   const choices = await read('bots.agentChoices', OfferDestinationAgents, { proposedName: name })
   if (!choices.offer) {
     throw new RemoteRuntimeClientError(
       'incompatible_runtime',
-      `Update Orca on ${server.name} so it can check a remote bot offer.`
+      `Update Ceruden on ${server.name} so it can check a remote bot offer.`
     )
   }
   if (!choices.offer.botsEnabled) {
@@ -161,7 +161,9 @@ async function readBotOfferDestination(
   }
   if (!choices.offer.nameTaken) {
     if (!choices.offer.accountReady) {
-      throw new InvalidArgumentError(`Ask your owner to sign in to Orca on ${server.name} first.`)
+      throw new InvalidArgumentError(
+        `Ask your owner to sign in to Ceruden on ${server.name} first.`
+      )
     }
     if (!choices.agents.includes(agent) || choices.unavailable?.[agent]) {
       throw new InvalidArgumentError(
@@ -199,7 +201,7 @@ function remoteBotOfferBody(
     kind: 'status',
     text: botCreateOfferText(offer, botName),
     presentation: AGENT_SESSION_TURN_NOTICE_PRESENTATION,
-    providerFrame: { provider: 'orca', kind: BOT_CREATE_OFFER_DESTINATION_FRAME_KIND, payload }
+    providerFrame: { provider: 'ceruden', kind: BOT_CREATE_OFFER_DESTINATION_FRAME_KIND, payload }
   }
 }
 
@@ -233,7 +235,7 @@ export const BOT_CREATE_OFFER_METHOD = defineMethod({
     // Null for a session this host doesn't run.
     const chat = await host?.captureAgentStartDestination(callerSessionId)
     if (!host || !chat) {
-      throw new InvalidArgumentError('Run this from your chat in Orca.')
+      throw new InvalidArgumentError('Run this from your chat in Ceruden.')
     }
     const agent = proposal.agent ?? bot.agent
     const model = proposal.launch?.model

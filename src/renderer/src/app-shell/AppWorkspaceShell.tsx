@@ -28,6 +28,7 @@ import type { FloatingWorkspacePanelState } from '../components/floating-termina
 import { cn } from '@/lib/class-names'
 import { useDocumentDarkTheme } from '@/hooks/theme/use-document-dark-theme'
 import { usePerientSplitSheet } from './appearance/perient-atmosphere'
+import { useProjectWall } from './appearance/use-project-wall'
 
 // Skips the shell render each workspace switch causes; its props only change on toggle.
 const MemoFloatingTerminalToggleButton = memo(FloatingTerminalToggleButton)
@@ -143,7 +144,7 @@ export function AppWorkspaceShell(props: {
   const scrollAnchorRef = useRef<VirtualizedScrollAnchor>(null)
   const sidebarScrollRefs = { scrollOffsetRef, scrollAnchorRef }
   const { setOpenWithFocus } = floatingWorkspace
-  // `orca plugin shot` captures the right sidebar, which the parked launcher floats over.
+  // `ceru plugin shot` captures the right sidebar, which the parked launcher floats over.
   const capturingPluginShot = usePluginViewCaptureStore((s) => s.capturing)
   const toggleFloatingWorkspace = useCallback(
     () => setOpenWithFocus((open) => !open),
@@ -159,7 +160,14 @@ export function AppWorkspaceShell(props: {
   // never cross the card edge; the rounded card starts cleanly below the header row.
   const cardBelowHeader = layout.appRailWidth > 0 && layout.leftTitlebarChromeLayout.isFloating
   // Keep the workspace panel flush against the open right sidebar's 1px seam instead of separating them.
-  const connectedToRightSidebar = layout.showRightSidebarControls && layout.rightSidebarOpen
+  // The header row of a below-header card sits on the frame, where a wall would make its tabs hard to read.
+  const wall = useProjectWall(
+    layout.activeView === 'terminal' &&
+      layout.leftTitlebarChromeLayout.shouldMount &&
+      !cardBelowHeader
+  )
+  const connectedToRightSidebar =
+    layout.showRightSidebarControls && layout.rightSidebarOpen && wall === undefined
   // Defer fetching RightSidebar until opened, then retain it when closed so plugin panels survive toggles.
   const [hasOpenedRightSidebar, setHasOpenedRightSidebar] = useState(layout.rightSidebarOpen)
   if (layout.rightSidebarOpen && !hasOpenedRightSidebar) {
@@ -187,6 +195,8 @@ export function AppWorkspaceShell(props: {
       <div
         className="app-shell-frame flex flex-row flex-1 min-h-0 overflow-hidden"
         data-shell-card=""
+        data-shell-wall={wall ? (insetCardLeft ? 'flush-left' : '') : undefined}
+        style={wall}
         data-shell-card-no-status-bar={layout.statusBarShown === false ? '' : undefined}
         data-workspace-window={layout.workspaceWindowMode ? '' : undefined}
         data-bot-window={layout.botWindowMode ? '' : undefined}
@@ -298,7 +308,7 @@ export function AppWorkspaceShell(props: {
                       title={t('auto.App.b7a714db1e', 'This page hit an error.')}
                       description={t(
                         'auto.App.03a14f6b5b',
-                        'Retry the page or navigate to another Orca surface.'
+                        'Retry the page or navigate to another Ceruden surface.'
                       )}
                     >
                       <ActivePage layout={layout} />

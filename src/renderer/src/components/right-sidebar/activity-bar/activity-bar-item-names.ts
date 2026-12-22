@@ -30,10 +30,10 @@ export function activityItemStatusSuffix(
   t: Translate = translate
 ): string {
   if (status === 'failure') {
-    return ` — ${t('auto.components.right.sidebar.activityBar.error', 'Error')}`
+    return ` · ${t('auto.components.right.sidebar.activityBar.error', 'Error')}`
   }
   if (status === 'cancelled') {
-    return ` — ${t('auto.components.editor.CheckRunDetailsPanel.91a4c7e2b0', 'Cancelled')}`
+    return ` · ${t('auto.components.editor.CheckRunDetailsPanel.91a4c7e2b0', 'Cancelled')}`
   }
   return ''
 }

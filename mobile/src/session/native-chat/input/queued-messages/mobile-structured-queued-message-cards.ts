@@ -60,9 +60,9 @@ function queuedMessageCardCaption(
       return card.waitsForAgent
         ? t(
             'chat.queuedMessages.sendFailedWaitForAgent',
-            "Couldn't send — tap Send to retry once the agent finishes"
+            "Couldn't send, tap Send to retry once the agent finishes"
           )
-        : t('chat.offlineQueue.failed', "Couldn't send — tap Send to retry")
+        : t('chat.offlineQueue.failed', "Couldn't send, tap Send to retry")
     // The phone draws no card for a send still on its way.
     case 'sending':
       return null

@@ -13,6 +13,7 @@ import {
 } from '../../../../shared/perient'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import type { CritiqueDispatchNotice } from './CritiqueTheaterBanners'
 import { deliverStudioPrompt, type StudioAnnotationSender } from './studio-agent-delivery'
 import { copyStudioText } from './studio-screenshot'
@@ -47,7 +48,7 @@ export function useStudioDispatchActions({
   critiqueNotice: CritiqueDispatchNotice | null
   isStartingCritique: boolean
   sendOrCopyForAgent: () => Promise<boolean>
-  sendCustomPrompt: (prompt: string) => Promise<boolean>
+  sendCustomPrompt: (prompt: string, screenshotPath?: string | null) => Promise<boolean>
   copyOpenNotes: () => Promise<boolean>
   startCritique: () => Promise<void>
   applyCritiqueReply: (rawText: string) => CritiqueReplyApplyResult
@@ -79,62 +80,70 @@ export function useStudioDispatchActions({
   )
 
   const deliverPromptText = useCallback(
-    async (prompt: string, markSentPatches?: readonly ManualEditPatch[]): Promise<boolean> => {
+    async (
+      prompt: string,
+      markSentPatches?: readonly ManualEditPatch[],
+      screenshotPath?: string | null
+    ): Promise<boolean> => {
       if (sendingRef.current || !prompt.trim()) {
         return false
       }
       sendingRef.current = true
       window.clearTimeout(statusTimerRef.current)
       setDeliveryStatus('sending')
-      try {
-        const outcome = await deliverStudioPrompt({
-          worktreeId,
-          annotationSend,
-          webview: webviewRef.current,
-          prompt
-        })
-        if (!mountedRef.current) {
-          return outcome.kind === 'sent' || outcome.kind === 'copied'
-        }
-        if (outcome.kind === 'sent') {
-          if (markSentPatches) {
-            setLastSentPresent(markSentPatches)
+      return runWithCleanup(
+        async () => {
+          const outcome = await deliverStudioPrompt({
+            worktreeId,
+            annotationSend,
+            webview: webviewRef.current,
+            prompt,
+            screenshotPath
+          })
+          if (!mountedRef.current) {
+            return outcome.kind === 'sent' || outcome.kind === 'copied'
           }
-          flashDeliveryStatus('sent')
-          toast.success(t('perient.studio.action.sentToAgent', 'Sent to agent'), {
-            description: outcome.withScreenshot
-              ? t(
-                  'perient.studio.action.sentWithScreenshot',
-                  'Sent to {{target}} with screenshot.',
-                  {
-                    target: outcome.targetLabel
-                  }
-                )
-              : outcome.targetLabel
-          })
-          return true
-        }
-        if (outcome.kind === 'copied') {
-          flashDeliveryStatus('copied')
-          toast.success(t('perient.studio.action.copiedToClipboard', 'Copied to clipboard'), {
-            description:
-              outcome.reason === 'no-target'
+          if (outcome.kind === 'sent') {
+            if (markSentPatches) {
+              setLastSentPresent(markSentPatches)
+            }
+            flashDeliveryStatus('sent')
+            toast.success(t('perient.studio.action.sentToAgent', 'Sent to agent'), {
+              description: outcome.withScreenshot
                 ? t(
-                    'perient.studio.action.copiedNoAgent',
-                    'No active agent session in this workspace.'
+                    'perient.studio.action.sentWithScreenshot',
+                    'Sent to {{target}} with screenshot.',
+                    {
+                      target: outcome.targetLabel
+                    }
                   )
-                : undefined
-          })
-          return true
+                : outcome.targetLabel
+            })
+            return true
+          }
+          if (outcome.kind === 'copied') {
+            flashDeliveryStatus('copied')
+            toast.success(t('perient.studio.action.copiedToClipboard', 'Copied to clipboard'), {
+              description:
+                outcome.reason === 'no-target'
+                  ? t(
+                      'perient.studio.action.copiedNoAgent',
+                      'No active agent session in this workspace.'
+                    )
+                  : undefined
+            })
+            return true
+          }
+          setDeliveryStatus('idle')
+          if (outcome.kind === 'unconfirmed' || outcome.kind === 'failed') {
+            toast.info(outcome.message)
+          }
+          return false
+        },
+        () => {
+          sendingRef.current = false
         }
-        setDeliveryStatus('idle')
-        if (outcome.kind === 'unconfirmed' || outcome.kind === 'failed') {
-          toast.info(outcome.message)
-        }
-        return false
-      } finally {
-        sendingRef.current = false
-      }
+      )
     },
     [annotationSend, flashDeliveryStatus, mountedRef, t, webviewRef, worktreeId]
   )
@@ -151,7 +160,8 @@ export function useStudioDispatchActions({
   }, [anchorStatuses, deliverPromptText, guides, pageUrl, presentPatches, threads])
 
   const sendCustomPrompt = useCallback(
-    (prompt: string) => deliverPromptText(prompt),
+    (prompt: string, screenshotPath?: string | null) =>
+      deliverPromptText(prompt, undefined, screenshotPath),
     [deliverPromptText]
   )
 

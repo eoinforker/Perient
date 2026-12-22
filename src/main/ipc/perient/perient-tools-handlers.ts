@@ -14,6 +14,7 @@ import type { RuntimeStore } from '../../runtime/construction/runtime-store-cont
 import { mainProcessState } from '../../startup/main-process-state'
 import { resolveDesktopAuthorizedPath } from '../filesystem/access/local-file-access-resolution'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
+import { registerCerudenCanvasFsHandlers } from './ceruden-canvas-fs-handlers'
 import { registerCerudenCloudHandlers } from './ceruden-cloud-handlers'
 import { registerCerudenHygieneHandlers } from './ceruden-hygiene-handlers'
 import { registerCerudenRunnersHandlers } from './ceruden-runners-handlers'
@@ -199,6 +200,7 @@ export function registerPerientToolsHandlers(
   registerCerudenRunnersHandlers(ipc, { fetchFn: options.runnersFetchFn })
   registerCerudenHygieneHandlers(ipc, authorizeWorkspacePath)
   registerCerudenStudioFsHandlers(ipc, authorizeWorkspacePath)
+  registerCerudenCanvasFsHandlers(ipc, authorizeWorkspacePath)
   const cloud = registerCerudenCloudHandlers(ipc, options.cloud)
 
   let disposePromise: Promise<void> | null = null

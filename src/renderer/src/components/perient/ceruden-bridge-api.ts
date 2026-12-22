@@ -18,14 +18,6 @@ export type CerudenStudioBridgeApi = {
 }
 
 export type CerudenCanvasBridgeApi = {
-  exportArtboard?: (args: {
-    fileName: string
-    format: 'png' | 'pdf'
-    scale: 1 | 2 | 3
-    widthPx: number
-    heightPx: number
-    standaloneHtml: string
-  }) => Promise<{ saved: boolean; filePath?: string; message?: string }>
   promoteToVite?: (args: {
     targetDir: string
     projectName: string

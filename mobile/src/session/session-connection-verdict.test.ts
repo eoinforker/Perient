@@ -35,7 +35,7 @@ function label(overrides: Partial<SessionConnectionVerdictInputs> = {}): string 
 
 describe('sessionConnectionVerdict', () => {
   it('keeps the Tailscale hint when there is no relay evidence', () => {
-    expect(label()).toBe("Can't connect — check Tailscale")
+    expect(label()).toBe("Can't connect, check Tailscale")
   })
 
   it('names the offline host instead of blaming Tailscale', () => {

@@ -178,7 +178,7 @@ export const mcpPanelStylesSheet = themedStyleSheet((colors) => ({
     paddingHorizontal: spacing.lg
   },
   buttonPrimary: {
-    backgroundColor: colors.textPrimary
+    backgroundColor: colors.surfaceBright
   },
   buttonSecondary: {
     backgroundColor: colors.translucentFill

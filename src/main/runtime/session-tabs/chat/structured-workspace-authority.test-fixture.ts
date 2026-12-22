@@ -1,6 +1,6 @@
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { CerudenRuntimeService } from '../../ceruden-runtime'
 
-export const availableRevealWorkspace: OrcaRuntimeService['prepareStructuredAgentSessionRevealWorkspace'] =
+export const availableRevealWorkspace: CerudenRuntimeService['prepareStructuredAgentSessionRevealWorkspace'] =
   async () => ({
     current: () => true,
     check: () => {},

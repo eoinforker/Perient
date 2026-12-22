@@ -92,7 +92,7 @@ function ProjectHeaderIdentityTooltip({
         sideOffset={8}
         className="max-w-80 whitespace-normal break-words text-left"
       >
-        {label} — {wslDistro ? wslHostRunsOnLabel(wslDistro, t) : context.label}
+        {label} · {wslDistro ? wslHostRunsOnLabel(wslDistro, t) : context.label}
         {context.detail !== context.label ? <div>{context.detail}</div> : null}
       </TooltipContent>
     </Tooltip>

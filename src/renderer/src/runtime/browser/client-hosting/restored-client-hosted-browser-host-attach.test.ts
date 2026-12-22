@@ -1,4 +1,4 @@
-// @orca-isolated-worker: the reclaim case sets this desktop's host id, which the identity module keeps for the process.
+// @ceruden-isolated-worker: the reclaim case sets this desktop's host id, which the identity module keeps for the process.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   ensureBrowserClientHostOnRuntimeContact,
@@ -114,7 +114,7 @@ it('reclaims a lost host with backoff, and only while this desktop owes pages to
   let lose = (_event: { environmentId: string }): void => {}
   const prepare = vi.fn(async () => {
     if (!dialable) {
-      throw new Error('Could not connect to the remote Orca runtime.')
+      throw new Error('Could not connect to the remote Ceruden runtime.')
     }
     return serverKeepsPages
       ? { kind: 'server' as const }

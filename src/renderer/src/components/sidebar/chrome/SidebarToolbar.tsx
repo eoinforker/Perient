@@ -4,6 +4,7 @@ import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { ScrollToCurrentWorkspaceToolbarButton } from '../worktree-list/navigation/ScrollToCurrentWorkspaceToolbarButton'
+import { SidebarDestinations } from './SidebarDestinations'
 import { SidebarSettingsHelpMenu } from './SidebarSettingsHelpMenu'
 import { selectAppRailVisible } from '@/components/app-rail/app-rail-layout'
 import { useTranslate } from '@/i18n/use-translate'
@@ -38,16 +39,15 @@ const SidebarToolbar = React.memo(function SidebarToolbar({
   }
   return (
     <div className="mt-auto shrink-0">
-      <div className="flex items-center justify-between border-t border-worktree-sidebar-border px-2 py-1.5">
-        <div className="flex min-w-0 items-center gap-1">
-          <SidebarSettingsHelpMenu projectScoped={projectScoped} />
-        </div>
-        <div className="flex items-center gap-1">
+      <div className="flex items-center justify-between gap-1 border-t border-worktree-sidebar-border px-2 py-1.5">
+        {projectScoped ? <span /> : <SidebarDestinations />}
+        <div className="flex shrink-0 items-center gap-1">
           <ScrollToCurrentWorkspaceToolbarButton />
           {/* Unmounted for new profiles, so its one-time "moved" hint never runs either. */}
           {workspaceBoardAvailable && !projectScoped ? (
             <WorkspaceBoardToolbarButton {...boardProps} />
           ) : null}
+          <SidebarSettingsHelpMenu projectScoped={projectScoped} />
         </div>
       </div>
     </div>

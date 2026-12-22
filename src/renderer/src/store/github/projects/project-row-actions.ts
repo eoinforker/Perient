@@ -45,7 +45,7 @@ export const createProjectRowActions = (
           type: 'validation_error',
           message: translate(
             'auto.store.slices.github.87020f6605',
-            'Row has no owner/repo/number — cannot patch underlying item'
+            'Row has no owner/repo/number, cannot patch underlying item'
           )
         }
       }
@@ -86,7 +86,7 @@ export const createProjectRowActions = (
 
     // Labels/assignees use issue endpoints for both kinds; title/body require PR-versus-issue endpoints.
     let envelope: GitHubProjectMutationResult = { ok: true }
-    // Why: slug-only Project rows have no registered Orca repo, so fall back to the view source in the cache key, not the focused host.
+    // Why: slug-only Project rows have no registered Ceruden repo, so fall back to the view source in the cache key, not the focused host.
     const target = runtimeTargetForProjectRowOwner(
       get(),
       owner,

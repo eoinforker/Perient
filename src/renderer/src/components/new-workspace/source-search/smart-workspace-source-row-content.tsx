@@ -142,13 +142,13 @@ export function RowLabel({
   }
   if (row.kind === 'jira') {
     const siteLabel = jiraSite
-      ? `${jiraSite.displayName} — ${jiraSite.email || jiraSite.siteUrl}`
+      ? `${jiraSite.displayName} · ${jiraSite.email || jiraSite.siteUrl}`
       : row.issue.siteName
     return (
       <span className="min-w-0 truncate">
         <span className="font-medium text-foreground">{row.issue.key}</span> {row.issue.title}
         {showJiraSiteContext && siteLabel ? (
-          <span className="text-muted-foreground"> — {siteLabel}</span>
+          <span className="text-muted-foreground"> · {siteLabel}</span>
         ) : null}
       </span>
     )
@@ -157,7 +157,7 @@ export function RowLabel({
     return (
       <span className="min-w-0 truncate">
         <span className="font-medium text-foreground">{row.site.displayName}</span>
-        {row.site.email ? ` — ${row.site.email}` : ''}
+        {row.site.email ? ` · ${row.site.email}` : ''}
       </span>
     )
   }

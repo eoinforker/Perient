@@ -26,7 +26,7 @@ import { shouldResetStudioForInPageNavigation } from './useStudioWebviewBridge'
 afterEach(() => {
   window.localStorage.clear()
   document.body.innerHTML = ''
-  delete (window as { __ORCA_WEB_CLIENT__?: boolean }).__ORCA_WEB_CLIENT__
+  Reflect.deleteProperty(window, '__CERUDEN_WEB_CLIENT__')
   vi.restoreAllMocks()
 })
 
@@ -399,7 +399,7 @@ describe('perient studio wiring invariants', () => {
     ).toEqual({ nextSuppressedTool: null, shouldCloseStudio: true })
 
     expect(isStudioSupportedRuntime()).toBe(true)
-    ;(window as { __ORCA_WEB_CLIENT__?: boolean }).__ORCA_WEB_CLIENT__ = true
+    window.__CERUDEN_WEB_CLIENT__ = true
     expect(isStudioSupportedRuntime()).toBe(false)
   })
 

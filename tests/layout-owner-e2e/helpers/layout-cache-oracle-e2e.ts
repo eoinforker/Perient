@@ -1,7 +1,7 @@
 // Collects and asserts zero renderer layout cache oracle failures during switch-on E2E runs.
 
 import { appendFileSync } from 'node:fs'
-import type { Page } from '@stablyai/playwright-test'
+import type { Page } from '@playwright/test'
 
 const ORACLE_PREFIX = '[layout-cache-oracle]'
 
@@ -11,7 +11,7 @@ export type PageOracleWatcher = {
 }
 
 function recordOracleErrors(errors: readonly string[]): void {
-  const logPath = process.env.ORCA_LAYOUT_CACHE_ORACLE_LOG
+  const logPath = process.env.CERUDEN_LAYOUT_CACHE_ORACLE_LOG
   if (!logPath) {
     return
   }
@@ -56,7 +56,7 @@ export function watchPageForLayoutCacheOracle(page: Page): PageOracleWatcher {
     assertClean: async () => {
       if (!page.isClosed()) {
         try {
-          const recorded = await page.evaluate(() => window.__orcaLayoutCacheOracleErrors ?? [])
+          const recorded = await page.evaluate(() => window.__cerudenLayoutCacheOracleErrors ?? [])
           for (const entry of recorded) {
             if (!errors.some((seen) => seen.includes(entry))) {
               errors.push(entry)

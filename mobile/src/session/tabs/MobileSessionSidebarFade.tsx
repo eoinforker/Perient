@@ -6,7 +6,7 @@ import { useMobileColorScheme, useMobileColors } from '../../theme/use-mobile-co
 export function SidebarFade({ height }: { height: number }) {
   const scheme = useMobileColorScheme()
   const colors = useMobileColors()
-  const ground = scheme === 'dark' ? colors.bgPanel : colors.bgRaised
+  const ground = scheme === 'light' ? colors.bgRaised : colors.bgPanel
   return (
     <View
       pointerEvents="none"

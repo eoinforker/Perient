@@ -31,8 +31,8 @@ import {
   getOptInOnlyExperimentVisibility,
   type OptInOnlyExperimentVisibility
 } from '../advanced/experimental-search'
-import { isOrcaAccountSelfDeleteAvailable } from '../../../../../shared/orca-profiles/account-deletion'
-import { getOrcaCloudTeamCapabilities } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { isCerudenAccountSelfDeleteAvailable } from '../../../../../shared/ceruden-profiles/account-deletion'
+import { getCerudenCloudTeamCapabilities } from '../../../../../shared/ceruden-profiles/ceruden-cloud-team-policy'
 import { isUpdateDelaySettingVisible } from '../updates/updates-search'
 import { isZcodeCliSetupVisible } from '../agents/launch/zcode-cli-setup-search'
 import { isLocalNotificationsPaneVisible } from '../notifications/notifications-search'
@@ -87,9 +87,9 @@ export function useSettingsNavigationMetadata(
   const isWebClient = isWebClientLocation()
   const isLinearConnected = useLinearProviderConnected()
   const accountSelfDeleteAvailable = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) =>
-      !isWebClient && isOrcaAccountSelfDeleteAvailable(orcaProfileAuthStatus)
+    'cerudenProfileAuthStatus',
+    (cerudenProfileAuthStatus) =>
+      !isWebClient && isCerudenAccountSelfDeleteAvailable(cerudenProfileAuthStatus)
   )
   const defaultWorktreeHostAvailable = useAppStoreFields(
     ['runtimeEnvironments', 'sshTargetLabels', 'settings'],
@@ -116,10 +116,10 @@ export function useSettingsNavigationMetadata(
     pickedHost,
     defaultHost: runtimeTarget
   })
-  const showUpdateDelay = useAppStoreFields(['settings', 'orcaProfileAuthStatus'], (state) =>
+  const showUpdateDelay = useAppStoreFields(['settings', 'cerudenProfileAuthStatus'], (state) =>
     isUpdateDelaySettingVisible(
       state.settings,
-      getOrcaCloudTeamCapabilities(state.orcaProfileAuthStatus)?.teamPolicy
+      getCerudenCloudTeamCapabilities(state.cerudenProfileAuthStatus)?.teamPolicy
     )
   )
   const showRemoteServerUpdates = useAppStoreKey(

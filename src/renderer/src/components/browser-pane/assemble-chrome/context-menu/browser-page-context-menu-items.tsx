@@ -47,6 +47,8 @@ export type BrowserPageContextMenuActions = {
   saveImage?: (url: string) => void
   copyImage?: () => void
   inspect?: () => void
+  /** Offers the highlighted page text to an agent, unsent. */
+  addToChat?: (selectionText: string, pageUrl: string) => void
   goBack: () => void
   goForward: () => void
   reload: () => void
@@ -108,7 +110,8 @@ function buildMenuSections(
     const open = actions.openExternal ?? ((target: string) => void window.api.shell.openUrl(target))
     return targetUrl ? [item(label, () => open(targetUrl))] : []
   }
-  const { replaceMisspelling, addWordToDictionary, saveImage, copyImage, inspect } = actions
+  const { replaceMisspelling, addWordToDictionary, saveImage, copyImage, inspect, addToChat } =
+    actions
 
   const sections: MenuItem[][] = []
   if (editable) {
@@ -166,7 +169,7 @@ function buildMenuSections(
   if (linkUrl) {
     sections.push([
       item(
-        t('auto.components.browser.pane.BrowserPane.b5b87d6cbb', 'Open Link In Orca Browser'),
+        t('auto.components.browser.pane.BrowserPane.b5b87d6cbb', 'Open Link In Ceruden Browser'),
         () => actions.openInNewTab(linkUrl, false)
       ),
       ...externalItem(
@@ -218,6 +221,18 @@ function buildMenuSections(
   }
   if (selectionText) {
     sections.push([
+      ...(addToChat
+        ? [
+            {
+              label: t('components.native-chat.addSelectionToChat', 'Add to chat'),
+              run: () => {
+                // Why close first: closing hands focus to the page, which would dismiss the target list.
+                onClose()
+                addToChat(selectionText, pageUrl)
+              }
+            }
+          ]
+        : []),
       // Why: an editable field's Copy is already in its edit section.
       ...(editable
         ? []

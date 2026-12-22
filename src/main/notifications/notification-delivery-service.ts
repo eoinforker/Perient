@@ -5,7 +5,7 @@ import type {
   NotificationDispatchResult,
   NotificationSettings
 } from '../../shared/notifications/notification-settings-types'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { CerudenRuntimeService } from '../runtime/ceruden-runtime'
 import {
   buildNotificationOptions,
   notificationNeedsSlackReplyCheck
@@ -32,7 +32,7 @@ export type NotificationDeliveryDependencies = {
   isWindowVisible: (window: BrowserWindow | null) => boolean
   setTrayAttention: (attention: boolean) => void
   isNotificationSupported: () => boolean
-  dispatchMobileNotification: OrcaRuntimeService['dispatchMobileNotification'] | null
+  dispatchMobileNotification: CerudenRuntimeService['dispatchMobileNotification'] | null
   readAuthorizationStatus: () => Promise<
     'authorized' | 'denied' | 'not-determined' | 'unknown' | null
   >

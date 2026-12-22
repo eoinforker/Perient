@@ -1,4 +1,5 @@
 import React from 'react'
+import { ChooseSidebarListsMenuItem } from '@/components/sidebar/sections/ChooseSidebarListsMenuItem'
 import { CheckCheck, SlidersHorizontal, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -234,6 +235,7 @@ export function ActivityThreadOptionsMenu({
             ) : null}
           </>
         ) : null}
+        <ChooseSidebarListsMenuItem />
       </DropdownMenuContent>
     </DropdownMenu>
   )

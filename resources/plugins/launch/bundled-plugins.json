@@ -4,17 +4,42 @@
     {
       "pluginKey": "perient.perient-themes",
       "path": "perient.perient-themes",
-      "contentHash": "e45dfd82af006b052c5359410026bbae8bdcce21ad0152f484171c9941d1c46d"
+      "contentHash": "3ce5a6d900656b268734d50b20f7a256dcdd1e5b5b9627c5e72f16ba53356c6f"
     },
     {
-      "pluginKey": "stablyai.orca-github-vscode-theme",
-      "path": "stablyai.orca-github-vscode-theme",
-      "contentHash": "7e17af8557dd0163ee0bc74aca3a6eb227f00bdd4b2ca04a68d78d891a24afb3"
+      "pluginKey": "eoinforker.ceruden-github-vscode-theme",
+      "path": "eoinforker.ceruden-github-vscode-theme",
+      "contentHash": "5d37826b09779e4110ec35bce7416e592cc60e4a382032ffb16d5db01e8f82a5"
     },
     {
-      "pluginKey": "stablyai.orca-vscode-default-themes",
-      "path": "stablyai.orca-vscode-default-themes",
-      "contentHash": "ce11b29f4c21bedeaa3613e7ce9c4a6863f800e6945754ad1e36d04e24991139"
+      "pluginKey": "eoinforker.ceruden-vscode-default-themes",
+      "path": "eoinforker.ceruden-vscode-default-themes",
+      "contentHash": "27e2f8d9dc1d9349e89fca006144b6bc6fc7c23db4886bacbdcf2db8d1e69eee"
+    },
+    {
+      "pluginKey": "eoinforker.dracula",
+      "path": "eoinforker.dracula",
+      "contentHash": "642bf31388fa981dd23cefabd55673143a21c575f6d9fafdefbc30632c1dac4d"
+    },
+    {
+      "pluginKey": "eoinforker.moth",
+      "path": "eoinforker.moth",
+      "contentHash": "76f348af54cb683e61d51b15eb6d164ab0493164ce5806d7b78bf6eaa85b2e2f"
+    },
+    {
+      "pluginKey": "eoinforker.ember-icons",
+      "path": "eoinforker.ember-icons",
+      "contentHash": "7e7744d433a3315fd428e8f11a5d07bdc6894b1938ec5b7b64545894993a99c5"
+    },
+    {
+      "pluginKey": "eoinforker.material-icons",
+      "path": "eoinforker.material-icons",
+      "contentHash": "d51aab7f23fed6c0fd42d77147710d76ef7bf067c939a66b6edd657b008ad276"
+    },
+    {
+      "pluginKey": "eoinforker.catppuccin-icons",
+      "path": "eoinforker.catppuccin-icons",
+      "contentHash": "be42d093be0271b24dd41c28a62302b5e52d7279a463dd5cc747360cb9465ba2"
     }
   ]
 }

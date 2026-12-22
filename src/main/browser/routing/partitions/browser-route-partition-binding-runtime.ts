@@ -5,18 +5,18 @@ import { BINDING_FILE_NAME } from './browser-route-partition-files'
 
 const PARTITION_DATA_DIRECTORY_NAME = 'Partitions'
 let bindingFilePathOverride: string | null = null
-let activeOrcaProfileId: string | null = null
+let activeCerudenProfileId: string | null = null
 
-export function configureBrowserRoutePartitionBindingsForOrcaProfile(options: {
-  orcaProfileId: string
+export function configureBrowserRoutePartitionBindingsForCerudenProfile(options: {
+  cerudenProfileId: string
   profileDirectory: string
 }): void {
   bindingFilePathOverride = join(options.profileDirectory, BINDING_FILE_NAME)
-  activeOrcaProfileId = options.orcaProfileId
+  activeCerudenProfileId = options.cerudenProfileId
 }
 
-export function activeBrowserRoutePartitionOrcaProfileId(): string | null {
-  return activeOrcaProfileId
+export function activeBrowserRoutePartitionCerudenProfileId(): string | null {
+  return activeCerudenProfileId
 }
 
 export function routePartitionDataRoot(): string {

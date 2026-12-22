@@ -41,11 +41,11 @@ export function resolveConfiguredShareHosts(
         : undefined
   addShareHostCandidate(hosts, expoShareUrl)
   addShareHostCandidate(hosts, source.PERIENT_ARTIFACTS_API_URL)
-  addShareHostCandidate(hosts, source.ORCA_ARTIFACTS_API_URL)
+  addShareHostCandidate(hosts, source.CERUDEN_ARTIFACTS_API_URL)
   return hosts
 }
 
-/** A link's share id: a bare id, `perient://`/`orca://<kind>/share/<id>`, or a configured share page's https URL. */
+/** A link's share id: a bare id, `perient://`/`ceruden://<kind>/share/<id>`, or a configured share page's https URL. */
 function parseShareId(
   value: string,
   kind: 'skills' | 'bots',
@@ -62,7 +62,7 @@ function parseShareId(
     return null
   }
   const path = new RegExp(`^/?${kind}/share/([A-Za-z0-9_-]{1,128})/?$`)
-  if (url.protocol === 'orca:' || url.protocol === 'perient:') {
+  if (url.protocol === 'ceruden:' || url.protocol === 'perient:') {
     return `${url.host}${url.pathname}`.match(path)?.[1] ?? null
   }
   const developmentHost = url.hostname === 'localhost' || url.hostname === '127.0.0.1'
@@ -94,7 +94,7 @@ function shareIdFromArguments(
     if (
       id &&
       (value.includes(`/${kind}/share/`) ||
-        value.startsWith('orca:') ||
+        value.startsWith('ceruden:') ||
         value.startsWith('perient:'))
     ) {
       return id

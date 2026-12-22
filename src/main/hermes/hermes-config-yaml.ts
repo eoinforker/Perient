@@ -1,10 +1,10 @@
 import { isDeepStrictEqual } from 'node:util'
 import { parse } from 'yaml'
 
-import { ORCA_STRUCTURED_SESSION_ENV } from '../../shared/agent-launch/environment/structured-session-marker'
+import { CERUDEN_STRUCTURED_SESSION_ENV } from '../../shared/agent-launch/environment/structured-session-marker'
 import {
-  ORCA_SCRUB_SAFE_LAUNCH_ENV,
-  ORCA_SCRUB_SAFE_PANE_ENV
+  CERUDEN_SCRUB_SAFE_LAUNCH_ENV,
+  CERUDEN_SCRUB_SAFE_PANE_ENV
 } from '../../shared/agent-hook-listener/transport/agent-hook-scrub-safe-env'
 import {
   RUNTIME_SOURCE_ID_ENV,
@@ -19,22 +19,22 @@ export type HermesConfig = Record<string, unknown>
 // Hermes' shared gateway binds only these client env names to a session; KEY/TOKEN names never travel.
 // Names missing here fall back to the gateway's copy, which belongs to whichever process started it.
 export const HERMES_CLIENT_ENV_PASSTHROUGH: readonly string[] = [
-  ORCA_SCRUB_SAFE_PANE_ENV,
-  ORCA_SCRUB_SAFE_LAUNCH_ENV,
-  'ORCA_TERMINAL_HANDLE',
+  CERUDEN_SCRUB_SAFE_PANE_ENV,
+  CERUDEN_SCRUB_SAFE_LAUNCH_ENV,
+  'CERUDEN_TERMINAL_HANDLE',
   RUNTIME_SOURCE_ID_ENV,
   RUNTIME_SOURCE_INCARNATION_ENV,
   RUNTIME_SOURCE_PROFILE_PATH_ENV,
-  ORCA_STRUCTURED_SESSION_ENV,
-  'ORCA_CLI_COMMAND',
-  'ORCA_CLI_BIN_DIR',
-  'ORCA_USER_DATA_PATH',
-  'ORCA_TAB_ID',
-  'ORCA_WORKSPACE_ID',
-  'ORCA_WORKTREE_ID',
-  'ORCA_AGENT_HOOK_ENDPOINT',
-  'ORCA_AGENT_HOOK_ENV',
-  'ORCA_AGENT_HOOK_VERSION'
+  CERUDEN_STRUCTURED_SESSION_ENV,
+  'CERUDEN_CLI_COMMAND',
+  'CERUDEN_CLI_BIN_DIR',
+  'CERUDEN_USER_DATA_PATH',
+  'CERUDEN_TAB_ID',
+  'CERUDEN_WORKSPACE_ID',
+  'CERUDEN_WORKTREE_ID',
+  'CERUDEN_AGENT_HOOK_ENDPOINT',
+  'CERUDEN_AGENT_HOOK_ENV',
+  'CERUDEN_AGENT_HOOK_VERSION'
 ]
 
 export type ConfigParseResult = { ok: true; config: HermesConfig } | { ok: false; detail: string }
@@ -124,18 +124,18 @@ function updatePassthrough(
     : { ...config, terminal: { ...terminal, client_env_passthrough: next } }
 }
 
-function addOrcaPassthrough(config: HermesConfig): HermesConfig {
+function addCerudenPassthrough(config: HermesConfig): HermesConfig {
   return updatePassthrough(config, (names) => [
     ...names,
     ...HERMES_CLIENT_ENV_PASSTHROUGH.filter((name) => !names.includes(name))
   ])
 }
 
-export function installOrcaStatusConfig(config: HermesConfig): HermesConfig {
-  return addOrcaPassthrough(enablePlugin(config))
+export function installCerudenStatusConfig(config: HermesConfig): HermesConfig {
+  return addCerudenPassthrough(enablePlugin(config))
 }
 
-export function removeOrcaStatusConfig(config: HermesConfig): HermesConfig {
+export function removeCerudenStatusConfig(config: HermesConfig): HermesConfig {
   return updatePassthrough(disablePlugin(config), (names) =>
     names.filter((name) => !HERMES_CLIENT_ENV_PASSTHROUGH.includes(name))
   )
@@ -166,12 +166,12 @@ function updateWithPluginFallback(
   return next.content === null ? updateConfigContent(content, pluginOnly) : next
 }
 
-export function installOrcaStatusContent(content: string | null) {
-  return updateWithPluginFallback(content, installOrcaStatusConfig, enablePlugin)
+export function installCerudenStatusContent(content: string | null) {
+  return updateWithPluginFallback(content, installCerudenStatusConfig, enablePlugin)
 }
 
-export function removeOrcaStatusContent(content: string | null) {
-  return updateWithPluginFallback(content, removeOrcaStatusConfig, disablePlugin)
+export function removeCerudenStatusContent(content: string | null) {
+  return updateWithPluginFallback(content, removeCerudenStatusConfig, disablePlugin)
 }
 
 export function getConfigEnablement(config: HermesConfig): {
@@ -197,9 +197,9 @@ export function getConfigEnablement(config: HermesConfig): {
   }
 }
 
-/** A named profile's passthrough, refreshed only while the user keeps orca-status enabled there; a
+/** A named profile's passthrough, refreshed only while the user keeps ceruden-status enabled there; a
  *  profile Hermes runs (`wanted`) also gets it enabled unless the user disabled it. Null skips the profile. */
-export function refreshProfileOrcaStatusContent(
+export function refreshProfileCerudenStatusContent(
   content: string | null,
   wanted: boolean
 ): { content: string | null } {
@@ -212,6 +212,6 @@ export function refreshProfileOrcaStatusContent(
     return { content: null }
   }
   return wanted
-    ? installOrcaStatusContent(content)
-    : updateConfigContent(content, addOrcaPassthrough)
+    ? installCerudenStatusContent(content)
+    : updateConfigContent(content, addCerudenPassthrough)
 }

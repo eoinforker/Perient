@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import type { Page } from '@stablyai/playwright-test'
+import type { Page } from '@playwright/test'
 import { buildFreshShellProbeInputSequence } from '../input/terminal-probe-input-sequence'
 
 type ReadinessAttempt = {
@@ -17,7 +17,7 @@ export async function waitForRestoredTerminalInputReady(
   let pendingAttempts: readonly ReadinessAttempt[] = []
 
   while (Date.now() < deadline) {
-    const marker = `ORCA_RESTORED_INPUT_READY_${randomUUID().replaceAll('-', '')}`
+    const marker = `CERUDEN_RESTORED_INPUT_READY_${randomUUID().replaceAll('-', '')}`
     const [input] = buildFreshShellProbeInputSequence(`echo ${marker}\r`)
     if (!input) {
       return false
@@ -30,11 +30,12 @@ export async function waitForRestoredTerminalInputReady(
             if (pane?.container?.dataset?.ptyId !== expectedPtyId) {
               continue
             }
+            // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: an optional marker only this helper sets.
             const container = pane.container as HTMLElement & {
-              __orcaE2eTerminalInputReadinessInstanceId?: string
+              __cerudenE2eTerminalInputReadinessInstanceId?: string
             }
-            container.__orcaE2eTerminalInputReadinessInstanceId ??= crypto.randomUUID()
-            const paneInstanceId = container.__orcaE2eTerminalInputReadinessInstanceId
+            container.__cerudenE2eTerminalInputReadinessInstanceId ??= crypto.randomUUID()
+            const paneInstanceId = container.__cerudenE2eTerminalInputReadinessInstanceId
             const output = pane.serializeAddon?.serialize?.() ?? ''
             if (
               pendingAttempts.some(

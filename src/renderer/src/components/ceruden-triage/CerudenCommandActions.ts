@@ -43,10 +43,10 @@ export const CERUDEN_COMMAND_ACTIONS: readonly CerudenCommandAction[] = [
     id: 'ceruden.atmosphere.switch',
     title: 'Switch Atmosphere',
     titleKey: 'ceruden.cmd.switchAtmosphere.title',
-    description: 'Cycle between Ceruden Daylight, Hazel, and Split Atelier surfaces.',
+    description: 'Cycle between Ceruden Daylight, Night, and Split Atelier surfaces.',
     descriptionKey: 'ceruden.cmd.switchAtmosphere.description',
     category: 'appearance',
-    keywords: ['theme', 'daylight', 'hazel', 'palette', 'appearance', 'atmosphere']
+    keywords: ['theme', 'daylight', 'night', 'hazel', 'palette', 'appearance', 'atmosphere']
   },
   {
     id: 'ceruden.studio.toggle',
@@ -59,12 +59,12 @@ export const CERUDEN_COMMAND_ACTIONS: readonly CerudenCommandAction[] = [
   },
   {
     id: 'ceruden.canvas.open',
-    title: 'Open Blank Canvas',
-    titleKey: 'ceruden.cmd.openBlankCanvas.title',
-    description: 'Launch an interactive blank canvas for generative UI prototyping.',
-    descriptionKey: 'ceruden.cmd.openBlankCanvas.description',
+    title: 'Open Design',
+    titleKey: 'ceruden.cmd.openDesign.title',
+    description: 'Shuffle layouts for your words, then export one or build it with an agent.',
+    descriptionKey: 'ceruden.cmd.openDesign.description',
     category: 'studio',
-    keywords: ['canvas', 'blank', 'prototype', 'genui', 'mockup']
+    keywords: ['design', 'canvas', 'poster', 'layout', 'mockup']
   },
   {
     id: 'ceruden.agentHub.toggle',

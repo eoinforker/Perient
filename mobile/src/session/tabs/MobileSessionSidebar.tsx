@@ -257,7 +257,7 @@ export function MobileSessionSidebar({
 const stylesSheet = themedStyleSheet((colors, scheme) => ({
   panel: {
     flex: 1,
-    backgroundColor: scheme === 'dark' ? colors.bgPanel : colors.bgRaised
+    backgroundColor: scheme === 'light' ? colors.bgRaised : colors.bgPanel
   },
   // Row fills run 8 pt in from the panel's left and 4 from its right, so marks sit 20 pt in.
   content: { paddingLeft: spacing.sm, paddingRight: spacing.xs },

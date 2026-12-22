@@ -7,8 +7,8 @@ import { getGeneralSubPageTitle } from '../general/general-sub-pages'
 import { GeneralPane } from '../general/GeneralPane'
 import { IntegrationsHostBadge, IntegrationsPane } from '../integrations/IntegrationsPane'
 import { MobileSettingsPane } from '../mobile/MobileSettingsPane'
-import { OrcaAccountSettingsPane } from '../accounts/orca/OrcaAccountSettingsPane'
-import { ServerOrcaAccountPane } from '../accounts/orca/ServerOrcaAccountPane'
+import { CerudenAccountSettingsPane } from '../accounts/ceruden/CerudenAccountSettingsPane'
+import { ServerCerudenAccountPane } from '../accounts/ceruden/ServerCerudenAccountPane'
 import { SettingsHostScopeUnavailableNotice } from '../host-scope/SettingsHostScopePicker'
 import { SettingsSetupGuidePane } from '../setup-guide/SettingsSetupGuidePane'
 import { ShareSkillsSettingsPane } from '../skills/sharing/ShareSkillsSettingsPane'
@@ -20,7 +20,7 @@ import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { WorkspaceCleanupSettingsPane } from '../workspace-cleanup/WorkspaceCleanupSettingsPane'
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
 
-export function renderOrcaAccountSettingsSection(
+export function renderCerudenAccountSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
 ): React.JSX.Element | null {
@@ -28,30 +28,32 @@ export function renderOrcaAccountSettingsSection(
   const serverName = getSettingsHostServerName(model, t)
   return model.showDesktopOnlySettings ? (
     <SettingsSection
-      id="orca-account"
-      title={t('auto.components.settings.orcaAccount.title', 'Orca Account')}
+      id="ceruden-account"
+      title={t('auto.components.settings.cerudenAccount.title', 'Ceruden Account')}
       description={
         serverName === null
           ? t(
-              'auto.components.settings.orcaAccount.description',
-              'Share work instantly and reach your desktop from Orca Mobile wherever you are.'
+              'auto.components.settings.cerudenAccount.description',
+              'Share work instantly and reach your desktop from Ceruden Mobile wherever you are.'
             )
           : t(
-              'components.settings.orcaAccount.server.sectionDescription',
-              'The Orca account {{host}} runs as, for its bots’ Slack, GitHub, Linear and webhooks.',
+              'components.settings.cerudenAccount.server.sectionDescription',
+              'The Ceruden account {{host}} runs as, for its bots’ Slack, GitHub, Linear and webhooks.',
               { host: serverName }
             )
       }
-      searchEntries={navigation.getSectionSearchEntries('orca-account')}
+      searchEntries={navigation.getSectionSearchEntries('ceruden-account')}
     >
-      {!view.isSectionMounted('orca-account') ? null : !model.settingsHostScope.available ? (
+      {!view.isSectionMounted('ceruden-account') ? null : !model.settingsHostScope.available ? (
         <SettingsHostScopeUnavailableNotice />
       ) : (
         <SettingsGroup bodyClassName="py-4">
           {model.settingsHostScope.target.kind === 'environment' ? (
-            <ServerOrcaAccountPane environmentId={model.settingsHostScope.target.environmentId} />
+            <ServerCerudenAccountPane
+              environmentId={model.settingsHostScope.target.environmentId}
+            />
           ) : (
-            <OrcaAccountSettingsPane />
+            <CerudenAccountSettingsPane />
           )}
         </SettingsGroup>
       )}
@@ -70,7 +72,7 @@ export function renderSetupGuideSettingsSection(
       title={t('auto.components.settings.Settings.6d119427ef', 'Onboarding checklist')}
       description={t(
         'auto.components.settings.Settings.6855b0f77d',
-        'Finish the core workflows that make Orca useful for parallel agent work.'
+        'Finish the core workflows that make Ceruden useful for parallel agent work.'
       )}
       searchEntries={navigation.getSectionSearchEntries('setup-guide')}
       bodyClassName="overflow-hidden"
@@ -318,7 +320,7 @@ export function renderWorkspaceCleanupSettingsSection(
       title={t('components.settings.workspaceCleanup.title', 'Workspace Cleanup')}
       description={t(
         'components.settings.workspaceCleanup.description',
-        'Orca rechecks for unsaved work before removing workspaces.'
+        'Ceruden rechecks for unsaved work before removing workspaces.'
       )}
       searchEntries={navigation.getSectionSearchEntries('workspace-cleanup')}
     >

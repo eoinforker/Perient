@@ -1,9 +1,12 @@
 import { ArrowRight, Loader2, Share2 } from 'lucide-react'
-import type { OrcaProfileAuthStatus } from '../../../../shared/orca-profiles/orca-profiles'
+import type { CerudenProfileAuthStatus } from '../../../../shared/ceruden-profiles/ceruden-profiles'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../orca-profiles/OrcaSignInProgress'
+import {
+  CerudenSignInButton,
+  CerudenSignInWaitNotice
+} from '../ceruden-profiles/CerudenSignInProgress'
 import { ArtifactPublishedLinkPanel } from './ArtifactPublishedLinkPanel'
 import type { PreparedArtifactRequest } from './artifact-publish-flow'
 
@@ -24,7 +27,7 @@ export function ArtifactPublishContent({
   onPublish,
   openArtifactsSettings
 }: {
-  authStatus: OrcaProfileAuthStatus | null
+  authStatus: CerudenProfileAuthStatus | null
   teamBlocked: boolean
   sharingEnabled: boolean
   publishing: boolean
@@ -63,7 +66,10 @@ export function ArtifactPublishContent({
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0 space-y-0.5">
               <p className="text-xs font-medium">
-                {t('auto.components.artifacts.ArtifactPublishButton.accountTitle', 'Orca account')}
+                {t(
+                  'auto.components.artifacts.ArtifactPublishButton.accountTitle',
+                  'Ceruden account'
+                )}
               </p>
               <p className="text-[11px] leading-4 text-muted-foreground">
                 {t(
@@ -72,7 +78,7 @@ export function ArtifactPublishContent({
                 )}
               </p>
             </div>
-            <OrcaSignInButton
+            <CerudenSignInButton
               variant="outline"
               size="xs"
               disabled={authStatus?.configured !== true}
@@ -80,10 +86,10 @@ export function ArtifactPublishContent({
               {authStatus?.state === 'reconnect-required'
                 ? t('auto.components.artifacts.ArtifactPublishButton.signInAgain', 'Sign in again')
                 : t('auto.components.artifacts.ArtifactPublishButton.signIn', 'Sign in')}
-            </OrcaSignInButton>
+            </CerudenSignInButton>
           </div>
         ) : null}
-        {!signedIn ? <OrcaSignInWaitNotice /> : null}
+        {!signedIn ? <CerudenSignInWaitNotice /> : null}
 
         {!sharingEnabled ? (
           <div className={cn('space-y-2', !signedIn && 'border-t border-border/60 pt-3')}>

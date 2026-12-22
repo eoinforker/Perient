@@ -168,7 +168,7 @@ async function installedAccess(
   extension: InstalledBrowserExtension
 ): Promise<ReturnType<typeof summarizeManifestPermissions>> {
   const raw = await readFile(join(extension.path, 'manifest.json'), 'utf8')
-  return summarizeManifestPermissions(JSON.parse(raw.replace(/^﻿/, '')))
+  return summarizeManifestPermissions(JSON.parse(raw.replace(/^\ufeff/, '')))
 }
 
 /** Downloads and stages the update; null (nothing staged) when it is not newer than what runs. */
@@ -259,7 +259,7 @@ export async function reviewHeldBrowserExtensionUpdate(
     }
     if (!samePermissionSummary(staged.access, held.access)) {
       await discardStagedWebStoreExtension(staged)
-      throw new Error('The update changed since Orca checked it; it will be offered again')
+      throw new Error('The update changed since Ceruden checked it; it will be offered again')
     }
     await commitStagedWebStoreExtension(staged, null)
   })

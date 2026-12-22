@@ -25,7 +25,7 @@ describe('mobile pairing URL parsing', () => {
     `CERUDEN://PAIR/?code=${code}`,
     `ceruden://pair#${code}`,
     `cerufox://pair?code=${code}`,
-    `orca://pair?code=${code}`,
+    `ceruden://pair?code=${code}`,
     `perient://pair?code=${code}`,
     `PERIENT://PAIR/?code=${code}`,
     `perient://pair#${code}`

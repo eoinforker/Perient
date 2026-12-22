@@ -9,7 +9,8 @@ import {
   applyMobileColorScheme,
   getMobileColorScheme,
   getMobilePalette,
-  subscribeMobileColorScheme
+  subscribeMobileColorScheme,
+  systemColorScheme
 } from '../src/theme/mobile-theme'
 import type { BridgeRpcClient } from '../src/mobile-web-shell/bridge/client-state/bridge-rpc-client-contract'
 import {
@@ -76,8 +77,8 @@ import { publishShellKeyboardSource } from '../src/platform/keyboard/keyboard-oc
 import { startKeepingArrowKeysInTextFields } from '../src/platform/keyboard/text-field-arrow-keys.web'
 // Select the page-client provider explicitly; the builder aliases extensionless screen imports to this same web module.
 import { RpcClientProvider } from '../src/transport/connection/client-context.web'
-import { OrcaQueryProvider } from '../src/query/orca-query-provider.web'
-import { createOrcaQueryClient } from '../src/query/orca-query-client'
+import { CerudenQueryProvider } from '../src/query/ceruden-query-provider.web'
+import { createCerudenQueryClient } from '../src/query/ceruden-query-client'
 import {
   awaitFirstPaintRestore,
   startPageQueryPersistence
@@ -111,11 +112,11 @@ function createRootProviders(
     }, [])
     return (
       <RpcClientProvider client={client}>
-        <OrcaQueryProvider client={queryClient}>
+        <CerudenQueryProvider client={queryClient}>
           <RouteScreenPaintProvider report={reportRouteScreenPaint}>
             {children}
           </RouteScreenPaintProvider>
-        </OrcaQueryProvider>
+        </CerudenQueryProvider>
       </RpcClientProvider>
     )
   }
@@ -154,7 +155,10 @@ function renderShellTooOldPanel(container: HTMLElement): void {
     'justify-content:center;gap:8px;padding:24px;text-align:center'
   const title = document.createElement('div')
   title.style.cssText = 'font-weight:600'
-  title.textContent = translate('webShell.shellTooOld.title', 'Update Orca to open this workspace')
+  title.textContent = translate(
+    'webShell.shellTooOld.title',
+    'Update Ceruden to open this workspace'
+  )
   const body = document.createElement('div')
   body.style.cssText = 'color:#9a9a9a;font-size:14px'
   body.textContent = translate(
@@ -167,7 +171,7 @@ function renderShellTooOldPanel(container: HTMLElement): void {
 
 const container = document.getElementById('root')
 if (!container) {
-  throw new Error('[orca-mobile-web-app] #root missing')
+  throw new Error('[ceruden-mobile-web-app] #root missing')
 }
 const target = document.documentElement
 // Keep <html> transparent: overlay routes show the native screen through it, and the shell paints bgBase behind the rest.
@@ -175,7 +179,7 @@ function paintDocumentScheme(): void {
   const colors = getMobilePalette()
   target.style.setProperty('--muted-foreground', colors.textMuted)
   target.style.setProperty('--foreground', colors.textPrimary)
-  target.style.colorScheme = getMobileColorScheme()
+  target.style.colorScheme = systemColorScheme(getMobileColorScheme())
 }
 paintDocumentScheme()
 subscribeMobileColorScheme(paintDocumentScheme)
@@ -274,7 +278,7 @@ bootstrapShellPage({
     )
     // An open-target boot paints the shell's target first, so that is the screen to preload and restore.
     const route = bootRoute(session.route?.params?.[BRIDGE_OPEN_ROUTE_PARAM])
-    const queryClient = createOrcaQueryClient()
+    const queryClient = createCerudenQueryClient()
     // One store read for the first screen's stored data, alongside the catalog and route loads.
     const firstPaintRestore = startPageQueryPersistence(
       queryClient,

@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { ORCA_CLOUD_LARK_CONNECTOR_FLAG } from '../../shared/orca-profiles/orca-cloud-capabilities'
-import { createDefaultLocalOrcaProfile } from '../../shared/orca-profiles/orca-profiles'
+import { CERUDEN_CLOUD_LARK_CONNECTOR_FLAG } from '../../shared/ceruden-profiles/ceruden-cloud-capabilities'
+import { createDefaultLocalCerudenProfile } from '../../shared/ceruden-profiles/ceruden-profiles'
 import {
   initializeActiveTeamProfile,
   observeActiveTeamSession
-} from '../orca-profiles/cloud-auth/active-team-capabilities'
+} from '../ceruden-profiles/cloud-auth/active-team-capabilities'
 import { larkConnectorOn, onLarkConnectorSwitched } from './lark-switch'
 
 const identity = {
@@ -13,12 +13,12 @@ const identity = {
   email: 'tester@example.test',
   linkedAt: 1
 }
-const profile = { ...createDefaultLocalOrcaProfile(1), cloud: identity }
+const profile = { ...createDefaultLocalCerudenProfile(1), cloud: identity }
 
 /** `null` signs out; `undefined` signs in without the flag. */
 async function setFlag(flagValue: boolean | null | undefined): Promise<void> {
   const flags: Record<string, boolean> =
-    typeof flagValue === 'boolean' ? { [ORCA_CLOUD_LARK_CONNECTOR_FLAG]: flagValue } : {}
+    typeof flagValue === 'boolean' ? { [CERUDEN_CLOUD_LARK_CONNECTOR_FLAG]: flagValue } : {}
   const session = {
     accessToken: 'access',
     refreshToken: 'refresh',
@@ -26,20 +26,20 @@ async function setFlag(flagValue: boolean | null | undefined): Promise<void> {
     identity,
     capabilities: { flags, refreshedAt: 1 }
   }
-  observeActiveTeamSession('/orca', profile.id, flagValue === null ? undefined : session)
+  observeActiveTeamSession('/ceruden', profile.id, flagValue === null ? undefined : session)
   await Promise.resolve()
 }
 
 describe('lark-switch', () => {
   beforeEach(() => {
-    initializeActiveTeamProfile('/orca', profile)
+    initializeActiveTeamProfile('/ceruden', profile)
   })
 
   afterEach(async () => {
     await setFlag(null)
   })
 
-  it('is on by default and off only while Orca Cloud sends the flag as false', async () => {
+  it('is on by default and off only while Ceruden Cloud sends the flag as false', async () => {
     const seen: boolean[] = []
     const unwatch = onLarkConnectorSwitched((on) => seen.push(on))
     try {

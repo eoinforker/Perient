@@ -68,6 +68,14 @@ export function botListsUnderRow(row: { folded: boolean; hostDown: boolean }): b
   return !row.folded && !row.hostDown
 }
 
+/** A bot with nothing but its Home Chat: its own row already opens it and says what it said. */
+export function botListsOnlyHomeChat(
+  chats: readonly Pick<BotChatTreeChat, 'origin'>[],
+  workspaceCount: number
+): boolean {
+  return workspaceCount === 0 && chats.length === 1 && chats[0].origin === 'home'
+}
+
 /** A bot's sidebar chats from the host's read: the chats with an open tab, each with its workspaces. */
 export function buildBotSidebarTree<T extends BotSidebarWorkspaceLike>(
   input: {

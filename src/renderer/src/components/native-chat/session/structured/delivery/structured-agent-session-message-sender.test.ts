@@ -632,7 +632,7 @@ describe('a send whose fate is unknown never freezes the chat', () => {
     }).get(agentJournalSubmissionKey(stalled.clientMessageId))
     expect(stallNotice).toMatchObject({
       sending: true,
-      text: 'Upload stalled — check your connection and retry'
+      text: 'Upload stalled: check your connection and retry'
     })
     expect(stallNotice?.onRetry).toBeTypeOf('function')
     expect(stallNotice?.onDismiss).toBeTypeOf('function')
@@ -769,7 +769,8 @@ describe('a send whose fate is unknown never freezes the chat', () => {
     let finishUpload!: () => void
     const prepareAttachments = <T extends { text: string }>(input: T) =>
       new Promise<T>((resolve) => {
-        finishUpload = () => resolve({ ...input, text: 'review @/host/.orca/uploads/report.pdf' })
+        finishUpload = () =>
+          resolve({ ...input, text: 'review @/host/.ceruden/uploads/report.pdf' })
       })
 
     const second = send('review @/local/report.pdf', { prepareAttachments })

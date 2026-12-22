@@ -195,7 +195,7 @@ function pushCommentBody(lines: string[], prefix: string, body: string, indent: 
   lines.push(`${indent}${fence}`)
 }
 
-/** Format open anchored comment threads into a clean Markdown handoff for an Orca agent thread. */
+/** Format open anchored comment threads into a clean Markdown handoff for a Ceruden agent thread. */
 export function formatCommentThreadsForAgent(
   threads: readonly CommentThread[],
   pageUrl: string,
@@ -208,7 +208,7 @@ export function formatCommentThreadsForAgent(
     return ''
   }
   const lines: string[] = [
-    '## Perient Studio review notes',
+    '## Ceruden Studio review notes',
     `Page: ${sanitizeMdInline(pageUrl) || 'current page'}`,
     ''
   ]

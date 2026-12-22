@@ -1,4 +1,4 @@
-import { isOrcaJournalSessionPath } from '../../../shared/ai-vault/session-display/orca-journal-session-path'
+import { isCerudenJournalSessionPath } from '../../../shared/ai-vault/session-display/ceruden-journal-session-path'
 import {
   throwIfAiVaultScanCancelled,
   waitForAiVaultScan
@@ -40,7 +40,7 @@ import {
   requestWholeTranscriptRead,
   type TranscriptReadStats
 } from '../transcripts/session-transcript-reader'
-import { readOrcaJournalTranscript } from '../scanners/orca-journal/session-scanner-orca-journal-reader'
+import { readCerudenJournalTranscript } from '../scanners/ceruden-journal/session-scanner-ceruden-journal-reader'
 
 export type SessionParseStats = TranscriptReadStats & {
   reused: number
@@ -226,8 +226,8 @@ async function parseCachedInLane(
   }
 
   let skippedRecords: SkippedTranscriptRecord[] = []
-  const session = isOrcaJournalSessionPath(file.path)
-    ? await readOrcaJournalTranscript({
+  const session = isCerudenJournalSessionPath(file.path)
+    ? await readCerudenJournalTranscript({
         candidate,
         platform,
         allowResume: requireRead !== 'whole',
@@ -272,7 +272,7 @@ async function reuseCachedSession(
     stats.reused++
   }
   let session = entry.session
-  const isJournal = isOrcaJournalSessionPath(candidate.file.path)
+  const isJournal = isCerudenJournalSessionPath(candidate.file.path)
   // Zero-turn parents may never change again; recount late subagent transcripts outside the cached file signature.
   if (session && session.messageCount === 0 && !isJournal) {
     const subagentTranscriptCount =

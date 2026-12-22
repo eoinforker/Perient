@@ -71,7 +71,7 @@ const tokens = (value: string): string[] =>
   value
     .toLowerCase()
     .replace(/extra[\s-]*high/g, 'xhigh')
-    .split(/[\s_\-/·]+/)
+    .split(/[\s_\-/\u00b7]+/)
     .filter(Boolean)
 const score = (word: string, values: readonly string[]): number =>
   values.includes(word)

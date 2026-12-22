@@ -7,7 +7,7 @@ import { ProjectHeaderHostLabel, ProjectHeaderHostTooltip } from './ProjectHeade
 import type { VirtualItem } from '@tanstack/react-virtual'
 import { cn } from '@/lib/class-names'
 import { RepoIconGlyph } from '@/components/repo/repo-icon'
-import { RepoMark } from '@/components/repo/RepoMark'
+import { ProjectFolder } from '@/components/repo/ProjectFolder'
 import { RepoForkIndicator } from '@/components/repo/repo-fork-indicator'
 
 import '@/store/project-groups/project-group-owner-routing'
@@ -207,7 +207,7 @@ export function renderWorktreeSectionHeaderRow(
             // Why: a header with nothing to toggle is not a button; `group` keeps its host label nameable.
             role={canToggle ? 'button' : hostContext ? 'group' : undefined}
             tabIndex={canToggle ? 0 : undefined}
-            aria-label={hostContext ? `${label} — ${hostContext.label}` : undefined}
+            aria-label={hostContext ? `${label} · ${hostContext.label}` : undefined}
             aria-expanded={showHeaderCollapseAffordance ? !isHeaderCollapsed : undefined}
             data-root-project-header-key={rootProjectHeaderKey}
             data-root-project-header-host={rootProjectHeaderKey ? (row.hostId ?? '') : undefined}
@@ -325,13 +325,13 @@ export function renderWorktreeSectionHeaderRow(
               {isPinnedHeader ? null : (
                 <div
                   className={cn(
-                    'flex size-4 shrink-0 items-center justify-center rounded-[4px]',
+                    'flex h-4 min-w-4 shrink-0 items-center justify-center rounded-[4px]',
                     repoHeaderColor ? 'text-muted-foreground' : headerVisual.tone
                   )}
                 >
                   {row.repo && repoHeaderColor ? (
                     // Same resolved mark as the workspace cards, so auto colors and clash boxes match.
-                    <RepoMark repo={row.repo} size="md" />
+                    <ProjectFolder repo={row.repo} />
                   ) : row.repo ? (
                     <RepoIconGlyph
                       repoIcon={row.repo.repoIcon}

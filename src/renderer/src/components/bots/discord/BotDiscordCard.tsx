@@ -45,7 +45,7 @@ export const notifyDiscordKeptOnOtherComputer = (server: string): void => {
   toast(
     translate(
       'bots.discord.connection.keptOnOtherComputer',
-      'Kept {{server}} connected — still used on another computer.',
+      'Kept {{server}} connected, still used on another computer.',
       { server }
     )
   )
@@ -129,7 +129,7 @@ export function BotDiscordCard(p: {
           )
         : t(
             'bots.discord.connection.removeLastNote',
-            'People in {{server}} can no longer ask {{name}}, and its Discord people and roles here are cleared. Orca disconnects {{server}} from your account and stays in Discord if another Orca account still uses it.',
+            'People in {{server}} can no longer ask {{name}}, and its Discord people and roles here are cleared. Ceruden disconnects {{server}} from your account and stays in Discord if another Ceruden account still uses it.',
             vars
           ),
       confirmLabel: t('bots.discord.connection.removeConfirm', 'Remove'),

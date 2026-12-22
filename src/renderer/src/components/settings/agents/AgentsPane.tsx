@@ -7,9 +7,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import { appStoreActions } from '@/store/actions'
 import {
-  getOrcaCloudTeamCapabilities,
+  getCerudenCloudTeamCapabilities,
   managesUpdates
-} from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+} from '../../../../../shared/ceruden-profiles/ceruden-cloud-team-policy'
 import {
   effectiveAgentCliUpdateMode,
   agentCliPolicy,
@@ -287,11 +287,11 @@ export function AgentCliUpdateCheckSetting({
   const paired = !fleet
   const host = fleet?.current
   const consent = host?.skip ? undefined : host?.consent
-  const webPolicy = useAppStoreKey('orcaProfileAuthStatus', (orcaProfileAuthStatus) =>
-    agentCliPolicy(orcaProfileAuthStatus)
+  const webPolicy = useAppStoreKey('cerudenProfileAuthStatus', (cerudenProfileAuthStatus) =>
+    agentCliPolicy(cerudenProfileAuthStatus)
   )
-  const webVeto = useAppStoreKey('orcaProfileAuthStatus', (orcaProfileAuthStatus) =>
-    managesUpdates(getOrcaCloudTeamCapabilities(orcaProfileAuthStatus)?.teamPolicy)
+  const webVeto = useAppStoreKey('cerudenProfileAuthStatus', (cerudenProfileAuthStatus) =>
+    managesUpdates(getCerudenCloudTeamCapabilities(cerudenProfileAuthStatus)?.teamPolicy)
   )
   const policy = fleet ? (consent?.policy ?? 'member') : webPolicy
   const veto = fleet ? consent?.canAuto === false : webVeto
@@ -324,7 +324,7 @@ export function AgentCliUpdateCheckSetting({
       t('agentCliUpdate.policy', 'Your team manages updates')
     )
   ) : mode === 'off' ? (
-    t('agentCliUpdate.offHelp', 'Orca won’t check for CLI updates')
+    t('agentCliUpdate.offHelp', 'Ceruden won’t check for CLI updates')
   ) : mode === 'auto' && !paired ? (
     t('agentCliUpdate.automaticHelp', 'Update supported CLIs between sessions')
   ) : (
@@ -344,7 +344,7 @@ export function AgentCliUpdateCheckSetting({
       }
       return
     }
-    if (locked || agentCliPolicy(useAppStore.getState().orcaProfileAuthStatus) !== 'member') {
+    if (locked || agentCliPolicy(useAppStore.getState().cerudenProfileAuthStatus) !== 'member') {
       return
     }
     setSaving(true)

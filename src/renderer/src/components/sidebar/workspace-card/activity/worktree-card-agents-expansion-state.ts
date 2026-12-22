@@ -1,4 +1,5 @@
 import { useCallback, useSyncExternalStore } from 'react'
+import { useAgentPresentation } from './useWorktreeAgentRows'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import {
   composeWorktreeHostIdentity,
@@ -9,7 +10,8 @@ export type WorktreeAgentExpansionState = {
   // Child lists start collapsed so spawning subagents cannot grow the card and shift the sidebar.
   expandedLineageParents: ReadonlySet<string>
   expandedIdleChildGroups: ReadonlySet<string>
-  compactRootListExpanded: boolean
+  /** Null until someone folds or unfolds it: two or more agents then list themselves. */
+  compactRootListExpanded: boolean | null
 }
 
 const EMPTY_PANE_KEYS: ReadonlySet<string> = new Set()
@@ -17,7 +19,7 @@ const EMPTY_PANE_KEYS: ReadonlySet<string> = new Set()
 const DEFAULT_EXPANSION_STATE: WorktreeAgentExpansionState = {
   expandedLineageParents: EMPTY_PANE_KEYS,
   expandedIdleChildGroups: EMPTY_PANE_KEYS,
-  compactRootListExpanded: false
+  compactRootListExpanded: null
 }
 
 // Retain disclosures across virtualizer/lineage remounts in a bounded renderer-session cache; reload resets them.
@@ -57,7 +59,7 @@ function persistExpansionState(
   // Refresh LRU order and retain only non-default disclosures.
   expansionByKey.delete(key)
   if (
-    state.compactRootListExpanded ||
+    state.compactRootListExpanded !== null ||
     state.expandedLineageParents.size > 0 ||
     state.expandedIdleChildGroups.size > 0
   ) {
@@ -139,6 +141,13 @@ export function useWorktreeAgentExpansionState(
     enabled ? getSnapshot : getDefaultExpansionState
   )
 
+  const listsByDefault = useAgentPresentation(
+    `roots\0${worktreeId}`,
+    useCallback((p) => p.display.roots(worktreeId).length > 1, [worktreeId]),
+    enabled
+  )
+  const rootListExpanded = enabled && (current.compactRootListExpanded ?? listsByDefault)
+
   const commit = useCallback(
     (next: WorktreeAgentExpansionState) => {
       persistExpansionState(key, next)
@@ -168,13 +177,13 @@ export function useWorktreeAgentExpansionState(
 
   const toggleCompactRootList = useCallback(() => {
     const base = readExpansionState(key)
-    commit({ ...base, compactRootListExpanded: !base.compactRootListExpanded })
-  }, [commit, key])
+    commit({ ...base, compactRootListExpanded: !rootListExpanded })
+  }, [commit, key, rootListExpanded])
 
   return {
     expandedLineageParents: current.expandedLineageParents,
     expandedIdleChildGroups: current.expandedIdleChildGroups,
-    compactRootListExpanded: current.compactRootListExpanded,
+    compactRootListExpanded: rootListExpanded,
     toggleLineageParent,
     toggleIdleChildGroup,
     toggleCompactRootList

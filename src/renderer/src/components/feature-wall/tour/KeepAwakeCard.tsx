@@ -6,8 +6,8 @@ import {
 } from '../../settings/agents/behavior/agent-awake-copy'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { useTranslate } from '@/i18n/use-translate'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useCerudenTeamFeatureBlocked } from '@/lib/ceruden-team-policy'
+import { CERUDEN_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/ceruden-profiles/ceruden-cloud-team-policy'
 import {
   computerAwakeSettingsForMode,
   normalizeComputerAwakeMode
@@ -18,7 +18,7 @@ export function KeepAwakeCard(props: {
   updateSettings: (updates: Partial<GlobalSettings>) => void
 }): JSX.Element {
   const t = useTranslate()
-  const blocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.keepAwake)
+  const blocked = useCerudenTeamFeatureBlocked(CERUDEN_CLOUD_TEAM_POLICY_FLAGS.keepAwake)
   const { settings, updateSettings } = props
   const enabled =
     !blocked &&

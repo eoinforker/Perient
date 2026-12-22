@@ -1,4 +1,4 @@
-// This host's link to the Orca Cloud connector, as whichever Orca account it is signed in to.
+// This host's link to the Ceruden Cloud connector, as whichever Ceruden account it is signed in to.
 import { connectorOutboundBody } from './connector-item-links'
 import { previewTriggerOmissions } from './connector-trigger-preview'
 import { connectorAccountName } from './connector-token-mint'
@@ -60,7 +60,7 @@ export class ConnectorCloud {
     })
   }
 
-  /** The signed-in Orca account the connector acts as, or null. */
+  /** The signed-in Ceruden account the connector acts as, or null. */
   signedInAccount(): string | null {
     return this.activeAccount()
   }
@@ -86,7 +86,7 @@ export class ConnectorCloud {
   /** The poll answered (after its own outage or not), or a sign-in: a bot picture owed may go again. */
   readonly onBack: ConnectorReach['onBack'] = (listener) => this.reach.onBack(listener)
 
-  /** From now on, hold the poll whenever an Orca account is signed in and the machine wants the connection. */
+  /** From now on, hold the poll whenever a Ceruden account is signed in and the machine wants the connection. */
   connect(): void {
     if (this.connected) {
       return
@@ -130,7 +130,7 @@ export class ConnectorCloud {
     this.options.onStatusChanged?.()
   }
 
-  /** Whether the cloud stopped the connection until this computer signs in to Orca again. */
+  /** Whether the cloud stopped the connection until this computer signs in to Ceruden again. */
   needsSignIn(): boolean {
     return connectorStopNeedsSignIn(this.clientStop)
   }
@@ -143,7 +143,7 @@ export class ConnectorCloud {
   }
 
   /**
-   * Signed out (or refused until it signs in again), a running poll that can't reach Orca Cloud, one
+   * Signed out (or refused until it signs in again), a running poll that can't reach Ceruden Cloud, one
    * the cloud refuses with a reason for the owner, or fine.
    */
   status(): ConnectorCloudStatus {
@@ -189,7 +189,7 @@ export class ConnectorCloud {
     this.options.onStatusChanged?.()
   }
 
-  /** Where Orca Cloud's connector routes are, for a device that calls them with its own credential. */
+  /** Where Ceruden Cloud's connector routes are, for a device that calls them with its own credential. */
   readonly origin = (): string => this.options.origin
 
   /** An authorized call as the signed-in account, polling or not; refused while signing out or quitting. */
@@ -334,8 +334,8 @@ export class ConnectorCloud {
     return this.client?.cloudFeatures ?? null
   }
 
-  /** The signed-in Orca account's name, as a mirrored Slack post names its author. */
-  readonly orcaAccountName = (): string => connectorAccountName(this.options.userDataPath)
+  /** The signed-in Ceruden account's name, as a mirrored Slack post names its author. */
+  readonly cerudenAccountName = (): string => connectorAccountName(this.options.userDataPath)
 
   /** Whether a rule's run can answer in its event's thread; an older cloud would bind none and drop the post. */
   takesThreadReplies(): boolean {
@@ -365,14 +365,14 @@ export class ConnectorCloud {
     return this.events?.turnEndPending(conversation, turnId) ?? false
   }
 
-  /** Null while no client runs: signed out, no bot the cloud can reach, or Orca quitting. */
+  /** Null while no client runs: signed out, no bot the cloud can reach, or Ceruden quitting. */
   reply(
     ...args: Parameters<ConnectorPollClient['reply']>
   ): ReturnType<ConnectorPollClient['reply']> | null {
     return this.client?.reply(...args) ?? null
   }
 
-  /** Null while no client runs: signed out, no bot the cloud can reach, or Orca quitting. */
+  /** Null while no client runs: signed out, no bot the cloud can reach, or Ceruden quitting. */
   postAsBot(
     ...args: Parameters<ConnectorPollClient['postAsBot']>
   ): ReturnType<ConnectorPollClient['postAsBot']> | null {

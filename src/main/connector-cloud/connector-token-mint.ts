@@ -1,17 +1,17 @@
-// Connector tokens for the desktop's signed-in Orca account, fetched the way relay tokens are.
+// Connector tokens for the desktop's signed-in Ceruden account, fetched the way relay tokens are.
 import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 import { mainSessionFetch } from '../network/main-session-fetch'
 import { isBackgroundRefreshSuspended } from '../power/system-power-lifecycle'
-import type { OrcaCloudAuthConfig } from '../orca-profiles/cloud-auth/profile-cloud-auth-config'
-import type { OrcaCloudSession } from '../orca-profiles/cloud-session/profile-cloud-session-store'
+import type { CerudenCloudAuthConfig } from '../ceruden-profiles/cloud-auth/profile-cloud-auth-config'
+import type { CerudenCloudSession } from '../ceruden-profiles/cloud-session/profile-cloud-session-store'
 import {
-  readFreshOrcaCloudSession,
+  readFreshCerudenCloudSession,
   refreshAfterRejectedAccessToken,
-  runWithFreshOrcaCloudSession
-} from '../orca-profiles/cloud-session/profile-cloud-session-refresh'
-import { ensureActiveOrcaProfile } from '../orca-profiles/profile-index-store'
-import type { OrcaCloudWakeToken } from '../orca-profiles/cloud-session/profile-cloud-session-exchange'
+  runWithFreshCerudenCloudSession
+} from '../ceruden-profiles/cloud-session/profile-cloud-session-refresh'
+import { ensureActiveCerudenProfile } from '../ceruden-profiles/profile-index-store'
+import type { CerudenCloudWakeToken } from '../ceruden-profiles/cloud-session/profile-cloud-session-exchange'
 import { loadOrCreateHostInstallationId } from '../runtime/hosts/platform-probe/host-descriptor'
 import {
   requestConnector,
@@ -109,33 +109,33 @@ function withServerTime(fetchImpl: typeof globalThis.fetch): {
 }
 
 /**
- * Runs `operation` with this account's Orca Cloud access token and the sign-in service's address,
+ * Runs `operation` with this account's Ceruden Cloud access token and the sign-in service's address,
  * refreshing once on a 401, as the connector's own token mint does; for calls beyond the connector's.
  */
 export function connectorAccountCloudCall(
-  authConfig: OrcaCloudAuthConfig,
+  authConfig: CerudenCloudAuthConfig,
   userDataPath: string
 ): <T>(
-  operation: (accessToken: string, apiBaseUrl: string, session: OrcaCloudSession) => Promise<T>
+  operation: (accessToken: string, apiBaseUrl: string, session: CerudenCloudSession) => Promise<T>
 ) => Promise<{ status: 'ok'; value: T } | { status: 'reconnect-required' }> {
   return (operation) =>
-    runWithFreshOrcaCloudSession(
+    runWithFreshCerudenCloudSession(
       authConfig,
-      ensureActiveOrcaProfile(userDataPath),
+      ensureActiveCerudenProfile(userDataPath),
       userDataPath,
       (session) => operation(session.accessToken, authConfig.apiBaseUrl, session)
     )
 }
 
-function wakeTokenOf(session: OrcaCloudSession): OrcaCloudWakeToken | null {
+function wakeTokenOf(session: CerudenCloudSession): CerudenCloudWakeToken | null {
   const token = session.wakeToken
   return typeof token?.token === 'string' && typeof token.expiresAt === 'number' ? token : null
 }
 
-/** This host's Orca sign-in as the connector cloud uses it: connector tokens for one account at a
+/** This host's Ceruden sign-in as the connector cloud uses it: connector tokens for one account at a
  *  time, and the sign-in's own share-list reads and invite wake. */
 export function desktopConnectorCredentials(
-  authConfig: OrcaCloudAuthConfig,
+  authConfig: CerudenCloudAuthConfig,
   userDataPath: string
 ): Pick<ConnectorCloudOptions, 'mintFor' | 'signIn'> {
   // The sign-in's access token (refreshed once on a 401), this install's id, and its wake token.
@@ -156,12 +156,12 @@ export function desktopConnectorCredentials(
 
 /** The account the connector serves, read like the relay's: the active profile's cloud user. */
 export function connectorAccount(userDataPath: string): string | null {
-  return ensureActiveOrcaProfile(userDataPath).profile.cloud?.userId ?? null
+  return ensureActiveCerudenProfile(userDataPath).profile.cloud?.userId ?? null
 }
 
 /** That account's name as people see it, as a mirrored Slack post names its author. */
 export function connectorAccountName(userDataPath: string): string {
-  return accountDisplayName(ensureActiveOrcaProfile(userDataPath).profile.cloud)
+  return accountDisplayName(ensureActiveCerudenProfile(userDataPath).profile.cloud)
 }
 
 export function accountDisplayName(
@@ -172,10 +172,10 @@ export function accountDisplayName(
 
 /**
  * Mints only for `account`; after a switch or sign-out the old client gets no token for the new one.
- * No answer from the connector-token route ever clears the Orca session: a refusal comes back as is.
+ * No answer from the connector-token route ever clears the Ceruden session: a refusal comes back as is.
  */
 export function desktopConnectorTokenMint(
-  authConfig: OrcaCloudAuthConfig,
+  authConfig: CerudenCloudAuthConfig,
   userDataPath: string,
   account: string,
   fetchImpl: typeof globalThis.fetch = mainSessionFetch
@@ -184,17 +184,17 @@ export function desktopConnectorTokenMint(
     if ((options?.background ?? true) && isBackgroundRefreshSuspended()) {
       return UNREADABLE_ANSWER
     }
-    const active = ensureActiveOrcaProfile(userDataPath)
+    const active = ensureActiveCerudenProfile(userDataPath)
     if (active.profile.cloud?.userId !== account) {
       return SIGNED_OUT
     }
     try {
-      // Only a refresh the auth service itself refuses can sign out here, as for any Orca Cloud call.
-      const fresh = await readFreshOrcaCloudSession(authConfig, active, userDataPath)
+      // Only a refresh the auth service itself refuses can sign out here, as for any Ceruden Cloud call.
+      const fresh = await readFreshCerudenCloudSession(authConfig, active, userDataPath)
       if (fresh.status !== 'found') {
         return SIGNED_OUT
       }
-      const mint = (session: OrcaCloudSession) =>
+      const mint = (session: CerudenCloudSession) =>
         mintConnectorToken(authConfig, userDataPath, account, fetchImpl, session)
       let answer = await mint(fresh.session)
       let refreshedNow = false
@@ -233,11 +233,11 @@ function sessionMayLiftRefusal(answer: ConnectorResult<ConnectorToken>): boolean
 }
 
 async function mintConnectorToken(
-  authConfig: OrcaCloudAuthConfig,
+  authConfig: CerudenCloudAuthConfig,
   userDataPath: string,
   account: string,
   fetchImpl: typeof globalThis.fetch,
-  session: OrcaCloudSession
+  session: CerudenCloudSession
 ): Promise<ConnectorResult<ConnectorToken>> {
   // The per-install id the host descriptor already keeps; the cloud keys this machine on it.
   const machineId = await loadOrCreateHostInstallationId(userDataPath)

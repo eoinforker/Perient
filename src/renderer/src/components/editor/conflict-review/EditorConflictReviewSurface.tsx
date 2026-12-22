@@ -171,7 +171,7 @@ export function EditorConflictReviewSurface({
       return (
         <div className={className}>
           <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-            {t('auto.components.editor.EditorContent.b9de81ba52', 'Binary file — cannot display')}
+            {t('auto.components.editor.EditorContent.b9de81ba52', 'Binary file: cannot display')}
           </div>
         </div>
       )

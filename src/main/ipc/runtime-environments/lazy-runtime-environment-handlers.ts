@@ -21,11 +21,11 @@ function createLazyManagedServerActions(
   const load = (): Promise<ManagedServerActions> => {
     if (!cached) {
       cached = Promise.all([
-        import('./managed-orcad/managed-orcad-actions'),
-        import('./managed-orcad/runtime-environment-managed-tunnel')
+        import('./managed-cerudend/managed-cerudend-actions'),
+        import('./managed-cerudend/runtime-environment-managed-tunnel')
       ])
-        .then(([{ createManagedOrcadActions }, { clearManagedServerNotes }]) =>
-          createManagedOrcadActions({
+        .then(([{ createManagedCerudendActions }, { clearManagedServerNotes }]) =>
+          createManagedCerudendActions({
             getUserDataPath: options.getUserDataPath,
             getActiveEnvironmentId: () => options.store.getSettings().activeRuntimeEnvironmentId,
             invalidateTransport: options.invalidateTransport,
@@ -101,70 +101,73 @@ export function registerLazyRuntimeEnvironmentHandlers(
   )
 
   registerLazyIpcHandleGroup(
-    ['runtimeEnvironments:deployOrcad', 'runtimeEnvironments:getOrcadStatus'],
+    ['runtimeEnvironments:deployCerudend', 'runtimeEnvironments:getCerudendStatus'],
     async (ipc) => {
-      const { registerOrcadRuntimeLifecycleHandlers } =
-        await import('./managed-orcad/orcad-runtime-lifecycle-handlers')
-      registerOrcadRuntimeLifecycleHandlers({ getUserDataPath }, ipc)
+      const { registerCerudendRuntimeLifecycleHandlers } =
+        await import('./managed-cerudend/cerudend-runtime-lifecycle-handlers')
+      registerCerudendRuntimeLifecycleHandlers({ getUserDataPath }, ipc)
     }
   )
 
   registerLazyIpcHandleGroup(
     [
-      'runtimeEnvironments:convertSshHostToManagedOrcad',
-      'runtimeEnvironments:listPendingOrcadMigrations'
+      'runtimeEnvironments:convertSshHostToManagedCerudend',
+      'runtimeEnvironments:listPendingCerudendMigrations'
     ],
     async (ipc) => {
-      const { registerOrcadRuntimeConversionHandlers } =
-        await import('./managed-orcad/orcad-runtime-conversion-handlers')
-      registerOrcadRuntimeConversionHandlers(getUserDataPath, ipc)
+      const { registerCerudendRuntimeConversionHandlers } =
+        await import('./managed-cerudend/cerudend-runtime-conversion-handlers')
+      registerCerudendRuntimeConversionHandlers(getUserDataPath, ipc)
     }
   )
 
   registerLazyIpcHandleGroup(
     [
-      'runtimeEnvironments:previewOrcadDeltaMove',
-      'runtimeEnvironments:moveOrcadDelta',
-      'runtimeEnvironments:keepOrcadServerVersion'
+      'runtimeEnvironments:previewCerudendDeltaMove',
+      'runtimeEnvironments:moveCerudendDelta',
+      'runtimeEnvironments:keepCerudendServerVersion'
     ],
     async (ipc) => {
-      const { registerOrcadDeltaMoveHandlers } =
-        await import('./managed-orcad/orcad-delta-move-handlers')
-      registerOrcadDeltaMoveHandlers(getUserDataPath, ipc)
+      const { registerCerudendDeltaMoveHandlers } =
+        await import('./managed-cerudend/cerudend-delta-move-handlers')
+      registerCerudendDeltaMoveHandlers(getUserDataPath, ipc)
     }
   )
 
-  registerLazyIpcHandleGroup(['runtimeEnvironments:allowOrcadMoveLeavingBehind'], async (ipc) => {
-    const { registerOrcadLeaveBehindHandlers } =
-      await import('./managed-orcad/orcad-leave-behind-handlers')
-    registerOrcadLeaveBehindHandlers(ipc)
-  })
+  registerLazyIpcHandleGroup(
+    ['runtimeEnvironments:allowCerudendMoveLeavingBehind'],
+    async (ipc) => {
+      const { registerCerudendLeaveBehindHandlers } =
+        await import('./managed-cerudend/cerudend-leave-behind-handlers')
+      registerCerudendLeaveBehindHandlers(ipc)
+    }
+  )
 
   // CLI runtime RPC uses managedServer actions even before any desktop maintenance IPC fires.
   registerManagedServerActions(createLazyManagedServerActions(options))
   registerManagedHostAgentHookStatusReader(async () => {
     const { readManagedHostAgentHookStatuses } =
-      await import('./managed-orcad/managed-host-agent-hook-status')
+      await import('./managed-cerudend/managed-host-agent-hook-status')
     return readManagedHostAgentHookStatuses(getUserDataPath)
   })
   registerLazyIpcHandleGroup(
     [
-      'runtimeEnvironments:updateOrcad',
-      'runtimeEnvironments:rollbackOrcad',
-      'runtimeEnvironments:recoverOrcad',
-      'runtimeEnvironments:restartOrcad',
-      'runtimeEnvironments:reclaimOrcadStaleLock',
-      'runtimeEnvironments:stopOrcad',
-      'runtimeEnvironments:cancelOrcadStop',
-      'runtimeEnvironments:forgetOrcad'
+      'runtimeEnvironments:updateCerudend',
+      'runtimeEnvironments:rollbackCerudend',
+      'runtimeEnvironments:recoverCerudend',
+      'runtimeEnvironments:restartCerudend',
+      'runtimeEnvironments:reclaimCerudendStaleLock',
+      'runtimeEnvironments:stopCerudend',
+      'runtimeEnvironments:cancelCerudendStop',
+      'runtimeEnvironments:forgetCerudend'
     ],
     async (ipc) => {
-      const [{ registerOrcadRuntimeMaintenanceHandlers }, { clearManagedServerNotes }] =
+      const [{ registerCerudendRuntimeMaintenanceHandlers }, { clearManagedServerNotes }] =
         await Promise.all([
-          import('./managed-orcad/orcad-runtime-maintenance-handlers'),
-          import('./managed-orcad/runtime-environment-managed-tunnel')
+          import('./managed-cerudend/cerudend-runtime-maintenance-handlers'),
+          import('./managed-cerudend/runtime-environment-managed-tunnel')
         ])
-      registerOrcadRuntimeMaintenanceHandlers(
+      registerCerudendRuntimeMaintenanceHandlers(
         {
           getUserDataPath,
           getActiveEnvironmentId: () => store.getSettings().activeRuntimeEnvironmentId,

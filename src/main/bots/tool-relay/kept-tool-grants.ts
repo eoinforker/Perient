@@ -10,9 +10,11 @@ import {
   type RelayFolders
 } from './bot-tool-relay-grants'
 
+type KeptToolGrantsBot = Pick<Bot, 'id' | 'folder' | 'hostMcpServers'> & Partial<Pick<Bot, 'name'>>
+
 export type KeptToolGrantsConfig = {
   /** The current bots; null while they can't be read (a kept grant's own folders are used then). */
-  bots: () => readonly Pick<Bot, 'id' | 'folder' | 'hostMcpServers'>[] | null
+  bots: () => readonly KeptToolGrantsBot[] | null
 }
 
 let config: KeptToolGrantsConfig | null = null
@@ -22,6 +24,11 @@ let needed = false
 /** Desktop startup, where agents can outlive the app; elsewhere nothing is kept. */
 export function configureKeptToolGrants(installed: KeptToolGrantsConfig): void {
   config = installed
+}
+
+/** Null for the host's shared grant and for a bot that can't be read. */
+export function toolGrantBotName(owner: string): string | null {
+  return config?.bots()?.find((bot) => bot.id === owner)?.name ?? null
 }
 
 /**

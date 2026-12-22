@@ -46,19 +46,21 @@ export async function ensureDevLauncher(args: {
     mode: args.platform === 'win32' ? undefined : 0o755
   })
   if (args.commandName === DEV_COMMAND_NAME && args.platform !== 'win32') {
-    const aliasPath = join(dirname(launcherPath), 'orca')
-    // Why: dev PTYs prepend this dir to PATH, so keep a local `orca` alias with its own pinned ORCA_CLI_COMMAND.
-    const aliasContent = buildUnixCliLauncher(
-      args.execPath,
-      args.cliEntryPath,
-      args.userDataPath,
-      'electron',
-      aliasPath
-    )
-    await writeFile(aliasPath, aliasContent, {
-      encoding: 'utf8',
-      mode: 0o755
-    })
+    // Why: dev PTYs prepend this dir to PATH, so keep local `ceru` and `ceruden` aliases with their own pinned CERUDEN_CLI_COMMAND.
+    for (const alias of ['ceru', 'ceruden']) {
+      const aliasPath = join(dirname(launcherPath), alias)
+      const aliasContent = buildUnixCliLauncher(
+        args.execPath,
+        args.cliEntryPath,
+        args.userDataPath,
+        'electron',
+        aliasPath
+      )
+      await writeFile(aliasPath, aliasContent, {
+        encoding: 'utf8',
+        mode: 0o755
+      })
+    }
   }
   return launcherPath
 }
@@ -73,9 +75,9 @@ export function buildUnixCliLauncher(
   if (runtime === 'bun-aot') {
     return `#!/usr/bin/env sh
 set -eu
-export ORCA_USER_DATA_PATH=${quotePosixShellDoubleQuotedApostrophe(userDataPath)}
+export CERUDEN_USER_DATA_PATH=${quotePosixShellDoubleQuotedApostrophe(userDataPath)}
 unset BUN_BE_BUN BUN_OPTIONS NODE_OPTIONS NODE_REPL_EXTERNAL_MODULE ELECTRON_RUN_AS_NODE
-exec ${quotePosixShellDoubleQuotedApostrophe(execPathValue)} --orca-internal-child cli "$@"
+exec ${quotePosixShellDoubleQuotedApostrophe(execPathValue)} --ceruden-internal-child cli "$@"
 `
   }
   if (runtime === 'node' || runtime === 'bun-compiled') {
@@ -84,26 +86,26 @@ exec ${quotePosixShellDoubleQuotedApostrophe(execPathValue)} --orca-internal-chi
     const bunSecurityFlags = runtime === 'bun-compiled' ? ' --config=/dev/null --no-env-file' : ''
     return `#!/usr/bin/env sh
 set -eu
-export ORCA_USER_DATA_PATH=${quotePosixShellDoubleQuotedApostrophe(userDataPath)}${bunModeLine}
+export CERUDEN_USER_DATA_PATH=${quotePosixShellDoubleQuotedApostrophe(userDataPath)}${bunModeLine}
 unset BUN_OPTIONS NODE_OPTIONS NODE_REPL_EXTERNAL_MODULE ELECTRON_RUN_AS_NODE
 exec ${quotePosixShellDoubleQuotedApostrophe(execPathValue)}${bunSecurityFlags} ${quotePosixShellDoubleQuotedApostrophe(cliEntryPath)} "$@"
 `
   }
   const cliCommandLine = launcherPath
-    ? `\nexport ORCA_CLI_COMMAND=${quotePosixShellDoubleQuotedApostrophe(launcherPath)}`
+    ? `\nexport CERUDEN_CLI_COMMAND=${quotePosixShellDoubleQuotedApostrophe(launcherPath)}`
     : ''
   return `#!/usr/bin/env bash
 set -euo pipefail
 ELECTRON=${quotePosixShellDoubleQuotedApostrophe(execPathValue)}
 CLI=${quotePosixShellDoubleQuotedApostrophe(cliEntryPath)}
-export ORCA_USER_DATA_PATH=${quotePosixShellDoubleQuotedApostrophe(userDataPath)}
-export ORCA_DEV_CLI_INVOCATION=1${cliCommandLine}
-if [ -z "\${ORCA_APP_EXECUTABLE:-}" ]; then
-  export ORCA_APP_EXECUTABLE="$ELECTRON"
-  export ORCA_APP_EXECUTABLE_NEEDS_APP_ROOT=1
+export CERUDEN_USER_DATA_PATH=${quotePosixShellDoubleQuotedApostrophe(userDataPath)}
+export CERUDEN_DEV_CLI_INVOCATION=1${cliCommandLine}
+if [ -z "\${CERUDEN_APP_EXECUTABLE:-}" ]; then
+  export CERUDEN_APP_EXECUTABLE="$ELECTRON"
+  export CERUDEN_APP_EXECUTABLE_NEEDS_APP_ROOT=1
 fi
-export ORCA_NODE_OPTIONS="\${NODE_OPTIONS-}"
-export ORCA_NODE_REPL_EXTERNAL_MODULE="\${NODE_REPL_EXTERNAL_MODULE-}"
+export CERUDEN_NODE_OPTIONS="\${NODE_OPTIONS-}"
+export CERUDEN_NODE_REPL_EXTERNAL_MODULE="\${NODE_REPL_EXTERNAL_MODULE-}"
 unset NODE_OPTIONS
 unset NODE_REPL_EXTERNAL_MODULE
 ELECTRON_RUN_AS_NODE=1 exec "$ELECTRON" "$CLI" "$@"
@@ -119,14 +121,14 @@ export function buildWindowsDevLauncher(
 setlocal DisableDelayedExpansion
 set "ELECTRON=${escapeWindowsBatchValue(execPathValue)}"
 set "CLI=${escapeWindowsBatchValue(cliEntryPath)}"
-set "ORCA_USER_DATA_PATH=${escapeWindowsBatchValue(userDataPath)}"
+set "CERUDEN_USER_DATA_PATH=${escapeWindowsBatchValue(userDataPath)}"
 setlocal EnableDelayedExpansion
-if not defined ORCA_APP_EXECUTABLE (
-  set "ORCA_APP_EXECUTABLE=!ELECTRON!"
-  set "ORCA_APP_EXECUTABLE_NEEDS_APP_ROOT=1"
+if not defined CERUDEN_APP_EXECUTABLE (
+  set "CERUDEN_APP_EXECUTABLE=!ELECTRON!"
+  set "CERUDEN_APP_EXECUTABLE_NEEDS_APP_ROOT=1"
 )
-set "ORCA_NODE_OPTIONS=!NODE_OPTIONS!"
-set "ORCA_NODE_REPL_EXTERNAL_MODULE=!NODE_REPL_EXTERNAL_MODULE!"
+set "CERUDEN_NODE_OPTIONS=!NODE_OPTIONS!"
+set "CERUDEN_NODE_REPL_EXTERNAL_MODULE=!NODE_REPL_EXTERNAL_MODULE!"
 setlocal DisableDelayedExpansion
 set NODE_OPTIONS=
 set NODE_REPL_EXTERNAL_MODULE=
@@ -138,15 +140,15 @@ set ELECTRON_RUN_AS_NODE=1
 export function buildWindowsForwarder(launcherPath: string): string {
   return `@echo off
 setlocal DisableDelayedExpansion
-set "ORCA_LAUNCHER=${escapeWindowsBatchValue(launcherPath)}"
-"%ORCA_LAUNCHER%" %*
+set "CERUDEN_LAUNCHER=${escapeWindowsBatchValue(launcherPath)}"
+"%CERUDEN_LAUNCHER%" %*
 `
 }
 
 export function extractManagedUnixLauncherTarget(content: string): string | null {
   if (
     !content.includes('ELECTRON_RUN_AS_NODE=1') ||
-    !content.includes('ORCA_NODE_OPTIONS') ||
+    !content.includes('CERUDEN_NODE_OPTIONS') ||
     !content.includes('NODE_REPL_EXTERNAL_MODULE')
   ) {
     return null
@@ -157,7 +159,7 @@ export function extractManagedUnixLauncherTarget(content: string): string | null
     return null
   }
 
-  // Why: only Orca's compiled CLI entrypoints count as managed; arbitrary Electron-launching scripts stay conflicts.
+  // Why: only Ceruden's compiled CLI entrypoints count as managed; arbitrary Electron-launching scripts stay conflicts.
   return /(?:^|[/\\])(?:out|app\.asar\.unpacked[/\\]out)[/\\]cli[/\\]index\.js$/.test(cliPath)
     ? cliPath
     : null

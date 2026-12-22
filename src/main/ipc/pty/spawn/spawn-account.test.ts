@@ -28,10 +28,10 @@ import { publishSpawnAccount } from './spawn-account'
 
 let dir: string
 vi.mock('../../../codex/configuration/homes/codex-home-paths', () => ({
-  getOrcaUserDataPath: () => dir
+  getCerudenUserDataPath: () => dir
 }))
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-spawn-account-'))
+  dir = mkdtempSync(join(tmpdir(), 'ceruden-spawn-account-'))
 })
 afterEach(async () => {
   await flushTerminalPaneAccounts()

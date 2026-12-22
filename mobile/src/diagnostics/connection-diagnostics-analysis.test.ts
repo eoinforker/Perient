@@ -67,7 +67,8 @@ describe('connection diagnostics localization', () => {
     expect(diagnoseConnection(staleOfflineArgs, enT)).toEqual({
       likelyCause:
         'Before the last network change: Relay answered, but the desktop is not connected to it (close code 4404, host offline).',
-      nextStep: 'Check the desktop is awake, Orca is running, and it is signed in to Orca Cloud.',
+      nextStep:
+        'Check the desktop is awake, Ceruden is running, and it is signed in to Ceruden Cloud.',
       reportability: 'none'
     })
     expect(diagnoseConnection(staleOfflineArgs, taggedTranslate)).toEqual({
@@ -100,7 +101,7 @@ describe('connection diagnostics localization', () => {
     expect(formatEndpoint('not-a-url')).toBe('invalid endpoint')
     await activateMobileUiLocale('en')
     expect(unreachableHostDetail('wss://100.64.0.1:443')).toBe(
-      'Cannot reach 100.64.0.1 — check Tailscale'
+      'Cannot reach 100.64.0.1. Check Tailscale'
     )
     expect(unreachableHostDetail('not-a-url')).toBe('Cannot reach invalid endpoint')
   })

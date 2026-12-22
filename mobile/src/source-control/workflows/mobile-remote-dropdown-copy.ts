@@ -70,7 +70,7 @@ export function mobileRemoteDropdownCopy(t: Translate): RemoteDropdownCopy {
     ),
     nothingNewToPull: t(
       'sourceControl.remoteDropdown.nothingNewToPull',
-      'Nothing new to pull — remote only has older copies of local commits'
+      'Nothing new to pull, remote only has older copies of local commits'
     ),
     nothingToPull: t('sourceControl.remoteDropdown.nothingToPull', 'Nothing to pull'),
     checkOutBranchToFastForward: t(
@@ -83,7 +83,7 @@ export function mobileRemoteDropdownCopy(t: Translate): RemoteDropdownCopy {
     ),
     nothingNewToFastForward: t(
       'sourceControl.remoteDropdown.nothingNewToFastForward',
-      'Nothing new to fast-forward — remote only has older copies of local commits'
+      'Nothing new to fast-forward, remote only has older copies of local commits'
     ),
     nothingToFastForward: t(
       'sourceControl.remoteDropdown.nothingToFastForward',
@@ -103,7 +103,7 @@ export function mobileRemoteDropdownCopy(t: Translate): RemoteDropdownCopy {
     ),
     useForcePushToSync: t(
       'sourceControl.remoteDropdown.useForcePushToSync',
-      'Use Force Push — remote only has older copies of local commits'
+      'Use Force Push: remote only has older copies of local commits'
     ),
     branchUpToDate: t('sourceControl.remoteDropdown.branchUpToDate', 'Branch is up to date'),
     rebaseFromBase: t('sourceControl.remoteDropdown.rebaseFromBase', 'Rebase from Base'),

@@ -16,6 +16,7 @@ import { getLayoutEntries, getFollowSymlinkedDirectoriesEntry } from './appearan
 import {
   getSidebarEntries,
   getLeftSidebarAppearanceEntry,
+  getProjectWallsEntry,
   getShowPinnedWorktreesInGroupsEntry
 } from './appearance-sidebar-search'
 import { getStatusBarToggles } from './appearance-status-bar-search'
@@ -28,6 +29,7 @@ import { LeftSidebarAppearanceSetting } from './LeftSidebarAppearanceSetting'
 import { getStatusBarUsageFormatEntry } from './appearance-status-bar-usage-format-search'
 import { StatusBarUsageFormatSetting } from './StatusBarUsageFormatSetting'
 import { AppearanceStatusBarToggles } from './AppearanceStatusBarToggles'
+import { FaceStyleSetting } from './FaceStyleSetting'
 import { WorktreeCardStyleSetting } from './WorktreeCardStyleSetting'
 
 import { useTranslate } from '@/i18n/use-translate'
@@ -129,6 +131,24 @@ export function AppearanceWindowSidebarSection({
           {tilingModeRestartPending ? <TilingModeRestartBanner /> : null}
         </SearchableSetting>
       )}
+      <FaceStyleSetting
+        settings={settings}
+        updateSettings={updateSettings}
+        forceVisible={forceVisiblePrimary}
+      />
+      <SearchableSetting
+        title={getProjectWallsEntry().title}
+        description={getProjectWallsEntry().description}
+        keywords={getProjectWallsEntry().keywords}
+        forceVisible={forceVisiblePrimary}
+      >
+        <SettingsSwitchRow
+          label={getProjectWallsEntry().title}
+          description={getProjectWallsEntry().description}
+          checked={settings.projectWalls === true}
+          onChange={() => updateSettings({ projectWalls: settings.projectWalls !== true })}
+        />
+      </SearchableSetting>
       <SearchableSetting
         title={leftSidebarAppearanceEntry.title}
         description={leftSidebarAppearanceEntry.description}
@@ -299,7 +319,7 @@ export function AppearanceWindowSidebarSection({
               <SearchableSetting
                 title={t(
                   'auto.components.settings.AppearancePane.d2b4ddbea0',
-                  'Show Orca Mobile button'
+                  'Show Ceruden Mobile button'
                 )}
                 description={sidebarEntries[2]?.description}
                 keywords={sidebarEntries[2]?.keywords}
@@ -307,12 +327,12 @@ export function AppearanceWindowSidebarSection({
                 <SettingsSwitchRow
                   label={t(
                     'auto.components.settings.AppearancePane.d2b4ddbea0',
-                    'Show Orca Mobile button'
+                    'Show Ceruden Mobile button'
                   )}
                   // Explain the remaining Toolbox route so hiding the shortcut cannot imply feature removal.
                   description={t(
                     'auto.components.settings.AppearancePane.61d842eca0',
-                    'Orca Mobile stays in Toolbox when hidden from the sidebar.'
+                    'Ceruden Mobile stays in Toolbox when hidden from the sidebar.'
                   )}
                   checked={settings.showMobileButton === true}
                   onChange={() =>

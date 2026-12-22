@@ -15,7 +15,7 @@ export const getAppIconEntries = createLocalizedCatalog((): SettingsSearchEntry[
         'auto.components.settings.appearance.search.2cfb3420c0',
         'app icon'
       ),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.1f2880a9d5', 'orca'),
+      ...translateSearchKeyword('auto.components.settings.appearance.search.1f2880a9d5', 'ceruden'),
       ...translateSearchKeyword('auto.components.settings.appearance.search.d18b54ca90', 'dock'),
       ...translateSearchKeyword('auto.components.settings.appearance.search.e5bc35d59e', 'window'),
       ...translateSearchKeyword(
@@ -23,10 +23,7 @@ export const getAppIconEntries = createLocalizedCatalog((): SettingsSearchEntry[
         'switcher'
       ),
       ...translateSearchKeyword('auto.components.settings.appearance.search.f586abfa35', 'blue'),
-      ...translateSearchKeyword(
-        'auto.components.settings.appearance.search.468448bba4',
-        'watercolor'
-      ),
+      ...translateSearchKeyword('settings.appearance.appIcon.nightKeyword', 'night'),
       ...translateSearchKeyword('settings.appearance.appIcon.customKeyword', 'custom'),
       ...translateSearchKeyword('settings.appearance.appIcon.importKeyword', 'import')
     ]

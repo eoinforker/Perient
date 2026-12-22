@@ -1,8 +1,8 @@
 // Strictly indexed SQL queries on orchestration.sqlite for workspace cleanup bot holds.
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId
-} from '../../../shared/agent-session/identity/orca-session-address'
+  formatCerudenSessionAddress,
+  isCerudenSessionId
+} from '../../../shared/agent-session/identity/ceruden-session-address'
 import type { OrchestrationDbConnection } from '../../runtime/orchestration/db/orchestration-db'
 import type { WorkerDispatchState } from '../../runtime/orchestration/db/orchestration-records'
 import {
@@ -37,13 +37,13 @@ export type DispatchMetaRow = {
   run_id: string
   status: string
   assignee_handle: string | null
-  assignee_orca_session_id: string | null
-  creator_orca_session_id: string | null
+  assignee_ceruden_session_id: string | null
+  creator_ceruden_session_id: string | null
   origin_ref: string | null
   host_scope: string | null
   created_at: string | null
   completed_at: string | null
-  coordinator_orca_session_id: string | null
+  coordinator_ceruden_session_id: string | null
 }
 
 export type BotOrchestrationRawRows = {
@@ -157,9 +157,9 @@ export function queryBotOrchestrationRows(
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: query selects these exact columns.
     const metaRows = db.db
       .prepare(
-        `SELECT d.id, d.run_id, d.status, d.assignee_handle, d.assignee_orca_session_id,
-                d.creator_orca_session_id, d.origin_ref, d.host_scope, d.created_at, d.completed_at,
-                r.coordinator_orca_session_id
+        `SELECT d.id, d.run_id, d.status, d.assignee_handle, d.assignee_ceruden_session_id,
+                d.creator_ceruden_session_id, d.origin_ref, d.host_scope, d.created_at, d.completed_at,
+                r.coordinator_ceruden_session_id
            FROM json_each(?) AS target
            CROSS JOIN dispatch_contexts AS d ON d.id = target.value
            LEFT JOIN runs AS r ON r.id = d.run_id`
@@ -266,8 +266,8 @@ function collectSenderHandles(
     if (meta?.assignee_handle) {
       handles.add(meta.assignee_handle)
     }
-    if (meta?.assignee_orca_session_id && isOrcaSessionId(meta.assignee_orca_session_id)) {
-      handles.add(formatOrcaSessionAddress(meta.assignee_orca_session_id))
+    if (meta?.assignee_ceruden_session_id && isCerudenSessionId(meta.assignee_ceruden_session_id)) {
+      handles.add(formatCerudenSessionAddress(meta.assignee_ceruden_session_id))
     }
   }
   for (const row of [...localDispatches, ...remoteAttachments]) {

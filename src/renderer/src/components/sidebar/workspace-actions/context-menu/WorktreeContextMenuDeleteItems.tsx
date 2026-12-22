@@ -30,7 +30,10 @@ export function WorktreeContextMenuDeleteItems({ model }: { model: WorktreeConte
       : folderWorkspaceId
         ? t('auto.components.sidebar.WorktreeContextMenu.250de158fd', 'Remove Workspace')
         : removesProject
-          ? t('auto.components.sidebar.WorktreeContextMenu.f5ac91531d', 'Remove Project from Orca')
+          ? t(
+              'auto.components.sidebar.WorktreeContextMenu.f5ac91531d',
+              'Remove Project from Ceruden'
+            )
           : lineageDescendantCount > 0
             ? t(
                 'auto.components.sidebar.WorktreeContextMenu.deleteWithDescendants',
@@ -55,7 +58,7 @@ export function WorktreeContextMenuDeleteItems({ model }: { model: WorktreeConte
           <TooltipContent side="right" sideOffset={8} className="max-w-[200px]">
             {t(
               'auto.components.sidebar.WorktreeContextMenu.primaryDeleteDisabled',
-              "Primary worktree — can't be deleted. Remove the project instead."
+              "Primary worktree: can't be deleted. Remove the project instead."
             )}
           </TooltipContent>
         </Tooltip>

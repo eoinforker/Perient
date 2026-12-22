@@ -61,18 +61,18 @@ export function troubleshootCommonIssues(
       steps: [
         t(
           'diagnostics.troubleshootCommonIssues.macosFirewall',
-          'macOS: System Settings → Network → Firewall — allow Orca.'
+          'macOS: System Settings → Network → Firewall, allow Ceruden.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.windowsFirewall',
-          'Windows: Defender Firewall → Allow app — enable Orca for Private networks.'
+          'Windows: Defender Firewall → Allow app, enable Ceruden for Private networks.'
         ),
         t('diagnostics.troubleshootCommonIssues.linuxFirewall', 'Linux: sudo ufw allow {{port}}', {
           port
         }),
         t(
           'diagnostics.troubleshootCommonIssues.restrictedNetwork',
-          'Corporate/school networks may block P2P — try a personal hotspot.'
+          'Corporate/school networks may block P2P. Try a personal hotspot.'
         )
       ]
     })),
@@ -80,16 +80,16 @@ export function troubleshootCommonIssues(
       id: 'desktop',
       title: t(
         'diagnostics.troubleshootCommonIssues.desktopIssue',
-        'Orca isn’t running on the computer'
+        'Ceruden isn’t running on the computer'
       ),
       steps: [
         t(
           'diagnostics.troubleshootCommonIssues.openDesktop',
-          'Orca must be open on your desktop to accept connections.'
+          'Ceruden must be open on your desktop to accept connections.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.restartDesktop',
-          'Try restarting Orca — the companion server starts on launch.'
+          'Try restarting Ceruden: the companion server starts on launch.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.pairAfterUpdate',
@@ -121,7 +121,7 @@ export function troubleshootCommonIssues(
       steps: [
         t(
           'diagnostics.troubleshootCommonIssues.keepTailscaleOn',
-          'Host addresses like 100.x.x.x or *.ts.net connect through Tailscale — keep it ON.'
+          'Host addresses like 100.x.x.x or *.ts.net connect through Tailscale, keep it ON.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.restartTailscale',
@@ -133,7 +133,7 @@ export function troubleshootCommonIssues(
         ),
         t(
           'diagnostics.troubleshootCommonIssues.updateTailscale',
-          'Update the Tailscale app — recent releases fix reconnect bugs.'
+          'Update the Tailscale app, recent releases fix reconnect bugs.'
         )
       ]
     },
@@ -160,7 +160,7 @@ export function troubleshootCommonIssues(
       steps: [
         t(
           'diagnostics.troubleshootCommonIssues.allowNotifications',
-          'Check that system settings allow Orca notifications and that Focus or Do Not Disturb is off.'
+          'Check that system settings allow Ceruden notifications and that Focus or Do Not Disturb is off.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.notificationNetwork',

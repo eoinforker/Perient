@@ -1,31 +1,31 @@
 import { readFileSync, existsSync } from 'node:fs'
-import { windowsComSpec } from '@orca/process-host/windows-system-binary'
+import { windowsComSpec } from '@ceruden/process-host/windows-system-binary'
 import { wslBridgeOfflineDistroOfPath } from '../wsl/host-lifecycle/wsl-bridge-offline'
 import { access, readFile } from 'node:fs/promises'
 import { isENOENT } from '../filesystem/local-file-io/filesystem-path-containment'
-import { parseOrcaYaml } from '../../shared/workspace-setup/orca-yaml'
+import { parseCerudenYaml } from '../../shared/workspace-setup/ceruden-yaml'
 import { resolveHookCommandSourcePolicy } from '../../shared/workspace-setup/hooks/hook-command-source-policy'
 import { getEffectiveHooksFromConfig } from './effective-hook-config'
 import { getHookRuntimeTarget, getHookWslContext } from './hook-runtime-target'
 import { getSetupEnvVars, type HookWorkspaceIdentity } from './setup-hook-env-vars'
 import { buildPosixRunnerScript } from './setup-runner-script-text'
 import { resolveHookCommand } from './windows-hook-command'
-import { applyHostHookOrcaCliEnv, wslHookOrcaCliEnv } from './hook-orca-cli-env'
+import { applyHostHookCerudenCliEnv, wslHookCerudenCliEnv } from './hook-ceruden-cli-env'
 import { promptGuardShellEnv } from '../git/command-runner/git-environment/git-process-env'
 import { dropIncoherentCondaActivationEnv } from '../pty/shell-startup/conda-activation-env'
 import { toLinuxPath } from '../../shared/file-access/wsl-paths'
 import { runWslProcess } from '../wsl/execution/wsl-runner'
-import { orcaYamlPath } from './orca-yaml-path'
+import { cerudenYamlPath } from './ceruden-yaml-path'
 import type { HookRuntimeTarget } from './hook-runtime-target'
-import type { OrcaHooks } from '../../shared/workspace-setup/orca-yaml-hook-types'
+import type { CerudenHooks } from '../../shared/workspace-setup/ceruden-yaml-hook-types'
 import type { WorkspaceHookOwner } from '../../shared/workspace-setup/hooks/workspace-hook-owner'
 import type { ProjectExecutionRuntimeResolution } from '../../shared/execution-host/project-execution-runtime'
 import { spawn } from 'node:child_process'
 import {
   forceTerminateProcessTree,
   signalProcessTree
-} from '@orca/process-host/process-tree-termination'
-import { createOutputSink } from '@orca/process-host/bounded-output-sink'
+} from '@ceruden/process-host/process-tree-termination'
+import { createOutputSink } from '@ceruden/process-host/bounded-output-sink'
 import { decodeWindowsShellOutput } from '../windows/windows-shell-output-decoding'
 import {
   hookProcessError,
@@ -60,19 +60,19 @@ async function getHookShell(): Promise<string> {
 }
 
 // A UNC drive-mount repo's file opens only through its drive path.
-export function loadHooks(repoPath: string): OrcaHooks | null {
-  // An offline bridge project's orca.yaml is reached only over 9P (slice 10): it has no hooks now.
+export function loadHooks(repoPath: string): CerudenHooks | null {
+  // An offline bridge project's ceruden.yaml is reached only over 9P (slice 10): it has no hooks now.
   if (wslBridgeOfflineDistroOfPath(repoPath)) {
     return null
   }
-  const yamlPath = orcaYamlPath(repoPath)
+  const yamlPath = cerudenYamlPath(repoPath)
   if (!existsSync(yamlPath)) {
     return null
   }
 
   try {
     const content = readFileSync(yamlPath, 'utf-8')
-    return parseOrcaYaml(content)
+    return parseCerudenYaml(content)
   } catch {
     return null
   }
@@ -81,14 +81,14 @@ export function loadHooks(repoPath: string): OrcaHooks | null {
 /** Single async read returning both presence and parsed hooks; only ENOENT means no file. */
 export async function readHooksFileAsync(
   repoPath: string
-): Promise<{ exists: boolean; hooks: OrcaHooks | null }> {
+): Promise<{ exists: boolean; hooks: CerudenHooks | null }> {
   if (wslBridgeOfflineDistroOfPath(repoPath)) {
     return { exists: false, hooks: null }
   }
   try {
     return {
       exists: true,
-      hooks: parseOrcaYaml(await readFile(orcaYamlPath(repoPath), 'utf-8'))
+      hooks: parseCerudenYaml(await readFile(cerudenYamlPath(repoPath), 'utf-8'))
     }
   } catch (error) {
     return { exists: !isENOENT(error), hooks: null }
@@ -96,31 +96,31 @@ export async function readHooksFileAsync(
 }
 
 /** `loadHooks` off the main thread's sync fs: a missing or unreadable file is no hooks either way. */
-export async function loadHooksAsync(repoPath: string): Promise<OrcaHooks | null> {
+export async function loadHooksAsync(repoPath: string): Promise<CerudenHooks | null> {
   return (await readHooksFileAsync(repoPath)).hooks
 }
 
 export function hasHooksFile(repoPath: string): boolean {
-  return existsSync(orcaYamlPath(repoPath))
+  return existsSync(cerudenYamlPath(repoPath))
 }
 
 export function getEffectiveHooks(
   repo: WorkspaceHookOwner,
   worktreePath?: string
-): OrcaHooks | null {
+): CerudenHooks | null {
   return getEffectiveHooksFromConfig(repo, loadHooks(worktreePath ?? repo.path))
 }
 
 export async function getEffectiveHooksAsync(
   repo: WorkspaceHookOwner,
   worktreePath?: string
-): Promise<OrcaHooks | null> {
+): Promise<CerudenHooks | null> {
   return getEffectiveHooksFromConfig(repo, await loadHooksAsync(worktreePath ?? repo.path))
 }
 
 function resolveSetupCommandSource(
   repo: WorkspaceHookOwner,
-  yamlHooks: OrcaHooks | null
+  yamlHooks: CerudenHooks | null
 ): { source: 'yaml' | 'local' | 'both'; command: string } | null {
   const yamlSetup = yamlHooks?.scripts.setup?.trim()
   const localSetup = repo.hookSettings?.scripts.setup?.trim()
@@ -159,7 +159,7 @@ export async function runHook(
   options: {
     identity?: HookWorkspaceIdentity
     timeoutMs?: number
-    hooks?: OrcaHooks
+    hooks?: CerudenHooks
     extraEnv?: Record<string, string>
     projectStore?: ArchiveProjectStore
     verifyCheckout?: () => Promise<void>
@@ -167,7 +167,7 @@ export async function runHook(
   // Failed hooks without an observed exit are unverifiable to the removal gate (#19334).
 ): Promise<{ success: boolean; output: string; exitCode?: number }> {
   const timeoutMs = options.timeoutMs ?? HOOK_TIMEOUT
-  // A caller that already resolved the hooks passes them, so orca.yaml is read once.
+  // A caller that already resolved the hooks passes them, so ceruden.yaml is read once.
   const hooks = options.hooks ?? (await getEffectiveHooksAsync(repo, hooksPath))
   const script = hooks?.scripts[hookName]
 
@@ -179,7 +179,7 @@ export async function runHook(
   const wslInfo = getHookWslContext(cwd, runtimeTarget)
 
   if (wslInfo) {
-    // WSL hooks need Linux paths for ORCA_* values, including Windows UNC paths.
+    // WSL hooks need Linux paths for CERUDEN_* values, including Windows UNC paths.
     const envVars = getSetupEnvVars(repo, cwd, options.identity)
     const wslEnv: Record<string, string> = {}
     for (const [key, value] of Object.entries(envVars)) {
@@ -187,7 +187,7 @@ export async function runHook(
     }
     // Forward unattended Git flags to WSL; keep host askpass out of the guest.
     const guardedEnv = promptGuardShellEnv(wslEnv)
-    const wslCli = wslHookOrcaCliEnv()
+    const wslCli = wslHookCerudenCliEnv()
     const guestEnv: Record<string, string> = {
       ...options.extraEnv,
       ...wslCli.env,
@@ -230,7 +230,7 @@ export async function runHook(
     await options.verifyCheckout?.()
   }
   const shellHookEnv: NodeJS.ProcessEnv = { ...process.env, ...projectEnv, ...options.extraEnv }
-  applyHostHookOrcaCliEnv(shellHookEnv)
+  applyHostHookCerudenCliEnv(shellHookEnv)
   Object.assign(shellHookEnv, getSetupEnvVars(repo, cwd, options.identity))
   dropIncoherentCondaActivationEnv(shellHookEnv)
 

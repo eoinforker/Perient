@@ -1,16 +1,26 @@
 # Ceruden Web (`cloud/apps/web`)
 
-Zero-dependency static marketing site for **Ceruden** (`ceruden.com`) and mascot **Cerufox** — plain HTML, CSS, and vanilla JS with self-hosted Geist fonts and all 20 transparent Cerufox Den Companion WebP mascots.
+Static site for Ceruden: plain HTML, CSS and JavaScript with no dependencies and self-hosted fonts.
 
 ## Contents
 
-- `index.html`, `styles.css`, `app.js`, `favicon.svg` — static site bundle (Daylight & Obsidian AAA Cerulean themes, interactive 5-tab workstation, cursor-tracking Cerufox mascot, sticky `Human / Machine` toggle)
-- `assets/mascots/*.webp` — 20 transparent Cerufox Den Companions (`A1`–`T1`) plus dark-mode `-rim.webp` die-cut rims
-- `assets/fonts/` — self-hosted `Geist-Variable.woff2` and `GeistMono` woff2 fonts (SIL OFL)
-- `_headers` — strict Content-Security-Policy (hash-pinned inline theme bootstrap, zero external script/style/font/connect origins) and security headers
-- `index.md`, `llms.txt` — machine-readable Markdown site specification
+- `base.js`, `den.css`, shared by the home page, blog and brand kit: navigation, entrances, the lit wordmark wall (`[data-relief]`) and design tokens
+- `index.html`, `den.js`, home page
+- `demo.js`, `demo.css`, the interactive copy of the app on the home page. Its workspaces, chats and diffs are made up
+- `blog/`, one static page per post. `post.html?post=<slug>` redirects old links
+- `brand/`, logos, colors, type and the wall maker
+- `tour.js`, `tour.css`, the four steps, feature rows, places and notes on the home page
+- `scenes.css`, the six app scenes beside the feature lists
+- `dots.js`, `foot.css`, pictures made of dots (`[data-dots]`) and the footer shared by the home page, blog and brand kit
+- `source/`, the text of the docs and privacy pages. `node source/build.mjs` turns it into `docs/`, `plugins/`, `download.html`, `privacy.html`, `404.html`, `sitemap.xml` and `robots.txt`, reusing the header and footer of `index.html`. Run it after changing `source/`, `index.html` or a plugin in `/plugins`, and commit the result
+- `docs/docs.css`, `docs/docs.js`, `plugins/plugins.css`, `plugins/plugins.js`, written by hand
+- `assets/plugins/`, pictures of each plugin running
+- `assets/screens/app-*.webp`, captures of the real app with demo data
+- `assets/mascots/*.webp`, the twenty companions
+- `_headers`, strict Content-Security-Policy and cache headers. Inline `style=""` is blocked, so set per-element values with classes or from JS. Files in `assets/` are cached for a year, so give changed files a new name
+- `index.md`, `llms.txt`, plain text descriptions of the product
 
-## Local Preview
+## Local preview
 
 ```bash
 python3 -m http.server 4173 --bind 127.0.0.1 --directory cloud/apps/web
@@ -18,4 +28,4 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory cloud/apps/web
 
 ## Deployment
 
-Deploy this directory as **Cloudflare Workers Static Assets** (which applies `_headers` automatically). Keep account/project configuration and credentials outside this directory.
+Deploy this directory as **Cloudflare Workers Static Assets** (which applies `_headers` automatically). Keep account and project configuration and credentials outside this directory.

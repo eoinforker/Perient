@@ -1,15 +1,15 @@
 // Why import-free: the community directory's indexer can vendor this file verbatim, so
 // validate:plugin, install and the indexer reserve exactly the same names.
 
-/** Publishers only Orca's official catalog may use, plus every name starting with `orca`. */
+/** Publishers only Ceruden's official catalog may use, plus every name starting with `ceruden`. */
 export const RESERVED_PLUGIN_PUBLISHERS: readonly string[] = [
-  'stablyai',
+  'eoinforker',
   'official',
   'anthropic',
   'openai',
   'github'
 ]
-export const RESERVED_PLUGIN_PUBLISHER_PREFIX = 'orca'
+export const RESERVED_PLUGIN_PUBLISHER_PREFIX = 'ceruden'
 
 export function isReservedPluginPublisher(publisher: string): boolean {
   const name = publisher.toLowerCase()

@@ -34,7 +34,7 @@ export const mobileOnboardingStylesSheet = themedStyleSheet((colors) => ({
   },
   progressDotActive: {
     width: 22,
-    backgroundColor: colors.textPrimary
+    backgroundColor: colors.accentBlue
   },
   carouselViewport: {
     flex: 1,

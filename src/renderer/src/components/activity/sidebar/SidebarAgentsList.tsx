@@ -1,7 +1,7 @@
 import React, { useCallback, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
-import { SidebarActivityBadge, useSidebarActivitySummary } from './sidebar-activity-badge'
+import { SidebarActivityBadge } from './sidebar-activity-badge'
 import { activityThreadStatusId } from '@/components/activity/threads/activity-thread-presentation'
 import { agentListStatusNeedsYou } from '../../../../../shared/agent-status/presentation/agent-list-status'
 import { Input } from '@/components/ui/input'
@@ -37,7 +37,6 @@ export type SidebarAgentsListProps = {
   query: string
   setQuery: (query: string) => void
   badgeTarget?: HTMLElement | null
-  badgeTooltipTarget?: HTMLElement | null
   optionsTarget?: HTMLElement | null
   scrollTopRef?: React.MutableRefObject<number>
 }
@@ -45,7 +44,6 @@ export type SidebarAgentsListProps = {
 export default function SidebarAgentsList({
   active,
   badgeTarget,
-  badgeTooltipTarget,
   ...listProps
 }: SidebarAgentsListProps & { visible: boolean }): React.JSX.Element | null {
   useUiLanguageRevision()
@@ -77,13 +75,9 @@ export default function SidebarAgentsList({
     }
   }
 
-  const summary = useSidebarActivitySummary(counts)
-  const badge = (
-    <>
-      {badgeTarget ? createPortal(<SidebarActivityBadge summary={summary} />, badgeTarget) : null}
-      {badgeTooltipTarget && summary ? createPortal(summary, badgeTooltipTarget) : null}
-    </>
-  )
+  const badge = badgeTarget
+    ? createPortal(<SidebarActivityBadge counts={counts} />, badgeTarget)
+    : null
   if (!active || (!listProps.visible && !SidebarActivityList.isLoaded())) {
     return badge
   }
@@ -107,7 +101,7 @@ function SidebarAgentsListBody({
   optionsTarget,
   scrollTopRef,
   threads
-}: Omit<SidebarAgentsListProps, 'active' | 'badgeTarget' | 'badgeTooltipTarget'> & {
+}: Omit<SidebarAgentsListProps, 'active' | 'badgeTarget'> & {
   visible: boolean
   threads: ReturnType<typeof useAgentPaneThreads>
 }): React.JSX.Element {

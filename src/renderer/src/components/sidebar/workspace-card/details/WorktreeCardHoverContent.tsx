@@ -69,10 +69,10 @@ export function WorktreeCardHoverContent({
   onWorkspaceTitleEditingChange,
   onEditIssue,
   onEditComment,
-  onOpenGitHubIssueInOrca,
+  onOpenGitHubIssueInCeruden,
   onOpenIssueInBrowser,
-  onOpenLinearIssueInOrca,
-  onOpenReviewInOrca,
+  onOpenLinearIssueInCeruden,
+  onOpenReviewInCeruden,
   onUnlinkReview,
   onOpenAutomation,
   onOpenAutomationRun,
@@ -97,9 +97,9 @@ export function WorktreeCardHoverContent({
 
   const taskActions = getWorktreeCardTaskActions(closeHover, {
     onEditIssue,
-    onOpenGitHubIssueInOrca,
+    onOpenGitHubIssueInCeruden,
     onOpenIssueInBrowser,
-    onOpenLinearIssueInOrca
+    onOpenLinearIssueInCeruden
   })
 
   return (
@@ -122,6 +122,7 @@ export function WorktreeCardHoverContent({
           {showIdentityHeader && (
             <WorktreeCardHoverIdentityHeader
               branchName={branchName}
+              isMainCopy={branchName !== undefined && workspace?.isMainWorktree === true}
               workspaceTitle={workspaceTitle}
               identityOrder={identityOrder}
               workspaceTitleRenameDisabled={workspaceTitleRenameDisabled}
@@ -143,7 +144,7 @@ export function WorktreeCardHoverContent({
                 onManageLinks={onManageLinks ? dismissAndRun(onManageLinks) : undefined}
                 reviewMenuOpen={reviewMenuOpen}
                 onReviewMenuOpenChange={handleReviewMenuOpenChange}
-                onOpenReviewInOrca={onOpenReviewInOrca}
+                onOpenReviewInCeruden={onOpenReviewInCeruden}
                 onOpenLink={onOpenLink}
                 onUnlinkReview={onUnlinkReview}
                 closeHover={closeHover}
@@ -177,7 +178,7 @@ export function WorktreeCardHoverContent({
                 item={item}
                 review={live}
                 onOpenChange={handleReviewMenuOpenChange}
-                onOpenInOrca={onOpenReviewInOrca}
+                onOpenInCeruden={onOpenReviewInCeruden}
                 // An unstored live row can only be hidden by GitHub's suppression; others have no link to drop.
                 onUnlink={
                   onUnlinkReview && (storedItem || live?.provider === 'github')

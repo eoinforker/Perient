@@ -14,22 +14,22 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
   }
 }))
 
-import { parsePairingCode } from '@orca/test-host/shared/remote-runtime/pairing/pairing'
-import { MOBILE_BRIDGE_MAX_REPLY_BYTES } from '@orca/test-host/shared/mobile-bridge/mobile-bridge-frame-bytes'
-import { OrcaRuntimeService } from '@orca/test-host/main/runtime/orca-runtime'
-import { OrcaRuntimeRpcServer } from '@orca/test-host/main/runtime/rpc/server/runtime-rpc'
-import { STATUS_METHODS } from '@orca/test-host/main/runtime/rpc/methods/host-management/status'
-import { RUNTIME_CLIENT_CAPABILITY_METHODS } from '@orca/test-host/main/runtime/rpc/methods/client-events/runtime-client-capabilities'
-import { WORKTREE_CATALOG_METHODS } from '@orca/test-host/main/runtime/rpc/methods/workspaces/worktree-catalog-methods'
-import { createStableLogicalRpcClient } from '@orca/test-mobile/transport/connection/stable-logical-rpc-client'
-import { connect } from '@orca/test-mobile/transport/rpc/direct-rpc-connect'
-import type { RpcClient } from '@orca/test-mobile/transport/rpc/rpc-client-contract'
-import type { RpcResponse } from '@orca/test-mobile/transport/rpc/rpc-wire-types'
-import { readWorktreeCatalogSnapshot } from '@orca/test-mobile/worktree/catalog/worktree-catalog-snapshot-client'
+import { parsePairingCode } from '@ceruden/test-host/shared/remote-runtime/pairing/pairing'
+import { MOBILE_BRIDGE_MAX_REPLY_BYTES } from '@ceruden/test-host/shared/mobile-bridge/mobile-bridge-frame-bytes'
+import { CerudenRuntimeService } from '@ceruden/test-host/main/runtime/ceruden-runtime'
+import { CerudenRuntimeRpcServer } from '@ceruden/test-host/main/runtime/rpc/server/runtime-rpc'
+import { STATUS_METHODS } from '@ceruden/test-host/main/runtime/rpc/methods/host-management/status'
+import { RUNTIME_CLIENT_CAPABILITY_METHODS } from '@ceruden/test-host/main/runtime/rpc/methods/client-events/runtime-client-capabilities'
+import { WORKTREE_CATALOG_METHODS } from '@ceruden/test-host/main/runtime/rpc/methods/workspaces/worktree-catalog-methods'
+import { createStableLogicalRpcClient } from '@ceruden/test-mobile/transport/connection/stable-logical-rpc-client'
+import { connect } from '@ceruden/test-mobile/transport/rpc/direct-rpc-connect'
+import type { RpcClient } from '@ceruden/test-mobile/transport/rpc/rpc-client-contract'
+import type { RpcResponse } from '@ceruden/test-mobile/transport/rpc/rpc-wire-types'
+import { readWorktreeCatalogSnapshot } from '@ceruden/test-mobile/worktree/catalog/worktree-catalog-snapshot-client'
 import {
   createBridgePortPair,
   disposeBridgePortPair
-} from '@orca/test-mobile/mobile-web-shell/bridge/test-support/bridge-port-pair-test-harness'
+} from '@ceruden/test-mobile/mobile-web-shell/bridge/test-support/bridge-port-pair-test-harness'
 
 const cleanups: (() => Promise<void> | void)[] = []
 afterEach(async () => {
@@ -79,15 +79,15 @@ function inventedRows(count: number): Record<string, unknown>[] {
 }
 
 async function startDesktop(list: { rows: Record<string, unknown>[] }) {
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-phone-page-catalog-'))
-  const runtime = new OrcaRuntimeService()
+  const userDataPath = mkdtempSync(join(tmpdir(), 'ceruden-phone-page-catalog-'))
+  const runtime = new CerudenRuntimeService()
   vi.spyOn(runtime, 'getWorktreePs').mockImplementation(async (limit = 200) => ({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: rows are opaque to every hop under test; only their size and ids matter here.
     worktrees: list.rows.slice(0, limit) as never,
     totalCount: list.rows.length,
     truncated: list.rows.length > limit
   }))
-  const server = new OrcaRuntimeRpcServer({
+  const server = new CerudenRuntimeRpcServer({
     runtime,
     userDataPath,
     enableWebSocket: true,

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
-import { test } from '../desktop/electron-fixtures/orca-app'
-import { expect } from '@stablyai/playwright-test'
+import { test } from '../desktop/electron-fixtures/ceruden-app'
+import { expect } from '@playwright/test'
 import {
   activateGoldenWorktree,
   cleanupGoldenWorktree,
@@ -12,7 +12,7 @@ import { waitForSessionReady } from '../desktop/renderer-probes/store'
 const README_PATH = 'README.md'
 
 test('@golden opens, edits, saves, and reopens a tracked file', async ({
-  orcaPage,
+  cerudenPage,
   testRepoPath,
   registerPostElectronShutdownCleanup
 }) => {
@@ -21,49 +21,49 @@ test('@golden opens, edits, saves, and reopens a tracked file', async ({
   const sentinel = `Golden file save ${Date.now()}`
   const readmePath = path.join(fixture.worktreePath, README_PATH)
 
-  await waitForSessionReady(orcaPage)
-  await activateGoldenWorktree(orcaPage, testRepoPath, fixture.worktreePath)
-  await orcaPage.evaluate(() => {
+  await waitForSessionReady(cerudenPage)
+  await activateGoldenWorktree(cerudenPage, testRepoPath, fixture.worktreePath)
+  await cerudenPage.evaluate(() => {
     const state = window.__store?.getState()
     state?.setRightSidebarTab('source-control')
     state?.setRightSidebarOpen(true)
   })
-  await orcaPage.getByRole('button', { name: 'Explorer' }).click()
+  await cerudenPage.getByRole('button', { name: 'Explorer' }).click()
 
-  const explorer = orcaPage.locator('[data-orca-explorer-shell]')
+  const explorer = cerudenPage.locator('[data-ceruden-explorer-shell]')
   // Why: after save the row's full text is "README.md M" from the git badge.
   const readmeRow = explorer.locator('[data-file-explorer-row]').filter({
-    has: orcaPage.getByText(README_PATH, { exact: true })
+    has: cerudenPage.getByText(README_PATH, { exact: true })
   })
   await expect(readmeRow).toBeVisible({ timeout: 10_000 })
   await readmeRow.click()
 
-  await expect(orcaPage.locator('.editor-header-path').first()).toContainText(README_PATH, {
+  await expect(cerudenPage.locator('.editor-header-path').first()).toContainText(README_PATH, {
     timeout: 20_000
   })
-  const editor = orcaPage.locator('.rich-markdown-editor')
+  const editor = cerudenPage.locator('.rich-markdown-editor')
   await expect(editor).toBeVisible({ timeout: 25_000 })
-  await expect(editor).toContainText('Orca E2E Test Repo')
+  await expect(editor).toContainText('Ceruden E2E Test Repo')
   await editor.click()
-  await orcaPage.keyboard.press('ControlOrMeta+End')
-  await orcaPage.keyboard.press('Enter')
-  await orcaPage.keyboard.type(sentinel)
-  await orcaPage.keyboard.press('ControlOrMeta+S')
+  await cerudenPage.keyboard.press('ControlOrMeta+End')
+  await cerudenPage.keyboard.press('Enter')
+  await cerudenPage.keyboard.type(sentinel)
+  await cerudenPage.keyboard.press('ControlOrMeta+S')
 
   await expect.poll(() => readFileSync(readmePath, 'utf8'), { timeout: 10_000 }).toContain(sentinel)
-  const readmeTab = orcaPage.locator('[data-tab-id]').filter({ hasText: README_PATH }).last()
+  const readmeTab = cerudenPage.locator('[data-tab-id]').filter({ hasText: README_PATH }).last()
   await readmeTab.getByRole('button', { name: 'Close tab' }).click()
   await expect(
-    orcaPage.locator('.editor-header-path').filter({ hasText: README_PATH })
+    cerudenPage.locator('.editor-header-path').filter({ hasText: README_PATH })
   ).toHaveCount(0)
 
   await readmeRow.click()
-  await expect(orcaPage.locator('.rich-markdown-editor')).toContainText(sentinel, {
+  await expect(cerudenPage.locator('.rich-markdown-editor')).toContainText(sentinel, {
     timeout: 25_000
   })
   await expect(explorer).toBeVisible()
   await expect(readmeRow).toBeVisible()
   await expect(
-    orcaPage.getByText(path.basename(testRepoPath), { exact: true }).first()
+    cerudenPage.getByText(path.basename(testRepoPath), { exact: true }).first()
   ).toBeVisible()
 })

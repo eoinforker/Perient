@@ -6,9 +6,9 @@ import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 
 const EXAMPLE_PROMPTS: string[] = [
-  'Using Orca CLI, open https://github.com/notifications and click the first unread pull request.',
-  "Take a screenshot of my open Linear board with the Orca CLI and tell me what's blocked.",
-  'With Orca CLI, go to our staging app, log in (my cookies are imported), and verify the checkout flow works.'
+  'Using Ceruden CLI, open https://github.com/notifications and click the first unread pull request.',
+  "Take a screenshot of my open Linear board with the Ceruden CLI and tell me what's blocked.",
+  'With Ceruden CLI, go to our staging app, log in (my cookies are imported), and verify the checkout flow works.'
 ]
 
 async function handleCopyText(text: string, label: string): Promise<void> {
@@ -35,7 +35,7 @@ export function BrowserUseExamples(): React.JSX.Element {
       <div className="flex items-center gap-2">
         <Sparkles className="size-3.5 text-muted-foreground" />
         <p className="text-sm font-medium">
-          {t('auto.components.settings.BrowserUseExamples.2a180694f7', 'Try it — example prompts')}
+          {t('auto.components.settings.BrowserUseExamples.2a180694f7', 'Try it: example prompts')}
         </p>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">

@@ -58,7 +58,11 @@ export function buildWorkspaceCardFacts(card: WorktreeCardController): Workspace
       kind: card.isFolder ? 'folder' : 'git',
       path: worktree.path,
       branch: card.branch,
-      identity: card.identityDisplay ?? null,
+      // A card titled by its branch would print the same words twice.
+      identity:
+        card.identityDisplay && card.identityDisplay !== card.visibleCardTitle
+          ? card.identityDisplay
+          : null,
       isMain: worktree.isMainWorktree,
       isSparse: worktree.isSparse === true,
       detachedHead: card.detachedHeadDisplay !== null,

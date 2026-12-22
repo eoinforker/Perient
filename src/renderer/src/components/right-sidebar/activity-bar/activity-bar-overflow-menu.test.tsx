@@ -98,12 +98,12 @@ it('names the checks status on its overflowed row', async () => {
       onChangeActivityBarPosition={vi.fn()}
     />
   )
-  fireEvent.pointerDown(screen.getByRole('button', { name: 'More sidebar tabs — Error' }), {
+  fireEvent.pointerDown(screen.getByRole('button', { name: 'More sidebar tabs · Error' }), {
     button: 0,
     pointerType: 'mouse',
     ctrlKey: false
   })
-  expect(await screen.findByRole('menuitem', { name: 'Checks — Error' })).toBeTruthy()
+  expect(await screen.findByRole('menuitem', { name: 'Checks · Error' })).toBeTruthy()
 })
 
 it('opens the neighbouring panel when hiding the active panel', async () => {

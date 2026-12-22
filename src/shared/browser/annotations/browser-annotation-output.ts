@@ -32,7 +32,7 @@ function annotationElementLabel(payload: BrowserGrabPayload): string {
 
 export const BROWSER_ANNOTATION_INLINE_TEXT_MAX_LENGTH = 2048
 
-function inlineText(
+export function inlineText(
   content: string,
   maxLength = BROWSER_ANNOTATION_INLINE_TEXT_MAX_LENGTH
 ): string {
@@ -148,7 +148,7 @@ function fence(language: string, content: string): string[] {
   return [`${marker}${language}`, content, marker]
 }
 
-function inlineCode(content: string): string {
+export function inlineCode(content: string): string {
   const maxRun = maxBacktickRunLength(content, 0)
   const marker = '`'.repeat(maxRun + 1)
   const padding = content.startsWith('`') || content.endsWith('`') ? ' ' : ''

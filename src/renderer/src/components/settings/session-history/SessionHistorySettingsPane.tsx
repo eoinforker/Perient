@@ -40,9 +40,7 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { isWslHostRuntimeEnvironment } from '../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import { wslHostSessionSearchConnection } from './session-search-wsl-hosts'
 import { ImportChatsDialog } from '../../right-sidebar/ai-vault/ImportChatsDialog'
-import { CerudenCloudSettingsPanel } from '../CerudenCloudSettingsPanel'
 import { CerudenRunnersSettingsPanel } from '../CerudenRunnersSettingsPanel'
-import { CerudenSecurityHygienePanel } from '../CerudenSecurityHygienePanel'
 import { PerientRemoteSharingSection } from '../PerientRemoteSharingSection'
 
 export function SessionHistorySettingsPane({
@@ -204,7 +202,7 @@ export function SessionHistorySettingsPane({
             {isWebClient
               ? t(
                   'sessionHistory.settings.webUnsupported',
-                  'Turn on session search from the Orca desktop app on that computer.'
+                  'Turn on session search from the Ceruden desktop app on that computer.'
                 )
               : t(
                   'sessionHistory.settings.computersConsent',
@@ -306,8 +304,6 @@ export function SessionHistorySettingsPane({
       </SettingsGroup>
       {isWebClient ? null : <PerientRemoteSharingSection />}
       {isWebClient ? null : <CerudenRunnersSettingsPanel />}
-      {isWebClient ? null : <CerudenSecurityHygienePanel />}
-      {isWebClient ? null : <CerudenCloudSettingsPanel />}
     </>
   )
 }

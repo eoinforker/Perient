@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useTranslate } from '@/i18n/use-translate'
+import { openGitHubIssue } from '../sidebar/sidebar-feedback/github-issue-link'
 import { track } from '@/diagnostics/telemetry/telemetry'
 import { onboardingLanguageMetadata } from '../onboarding/onboarding-language-telemetry'
 
@@ -25,8 +26,7 @@ export function LanguageRequestForm({
 }): React.JSX.Element {
   const t = useTranslate()
   const [draft, setDraft] = useState(initialDraft)
-  const [status, setStatus] = useState<'idle' | 'pending' | 'error' | 'success'>('idle')
-  const pending = useRef(false)
+  const [status, setStatus] = useState<'idle' | 'error' | 'success'>('idle')
   const input = useRef<HTMLInputElement>(null)
   const submit = async (): Promise<void> => {
     const request = draft.trim()
@@ -35,26 +35,15 @@ export function LanguageRequestForm({
       input.current?.focus()
       return
     }
-    if (pending.current) {
-      return
-    }
-    pending.current = true
-    setStatus('pending')
     try {
-      const result = await window.api.feedback.submit({
-        feedback: `Language request: ${request}`,
-        submitAnonymously: true,
-        githubLogin: null,
-        githubEmail: null
-      })
-      setStatus(result.ok ? 'success' : 'error')
-      if (result.ok && onboarding) {
+      await openGitHubIssue(`Language request: ${request}`)
+      if (onboarding) {
         track('onboarding_language_requested', onboardingLanguageMetadata())
       }
+      setStatus('success')
     } catch {
       setStatus('error')
     }
-    pending.current = false
   }
   return (
     <form
@@ -66,7 +55,10 @@ export function LanguageRequestForm({
     >
       <div className="flex flex-col gap-2 px-5 pb-5">
         <Label htmlFor="language-request">
-          {t('onboarding.language.requestPrompt', 'Which language would you like Orca to support?')}
+          {t(
+            'onboarding.language.requestPrompt',
+            'Which language would you like Ceruden to support?'
+          )}
         </Label>
         <Input
           ref={input}
@@ -75,7 +67,7 @@ export function LanguageRequestForm({
           maxLength={80}
           value={draft}
           placeholder={t('languages.requestPlaceholder', 'e.g. Polski, Tiếng Việt')}
-          disabled={status === 'pending' || status === 'success'}
+          disabled={status === 'success'}
           onChange={(event) => {
             setDraft(event.target.value)
             setStatus('idle')
@@ -83,12 +75,15 @@ export function LanguageRequestForm({
         />
         {status === 'success' && (
           <p role="status" className="text-xs text-muted-foreground">
-            {t('languages.requestRecorded', 'Language request recorded.')}
+            {t(
+              'languages.requestOpened',
+              'Your request is open on GitHub. Post it there to send it.'
+            )}
           </p>
         )}
         {status === 'error' && (
           <p role="alert" className="text-xs text-destructive">
-            {t('onboarding.language.requestError', 'Could not record your request. Try again.')}
+            {t('languages.requestOpenFailed', 'Could not open GitHub. Try again.')}
           </p>
         )}
       </div>
@@ -102,7 +97,7 @@ export function LanguageRequestForm({
             {t('languages.done', 'Done')}
           </Button>
         ) : (
-          <Button type="submit" size="sm" disabled={status === 'pending'}>
+          <Button type="submit" size="sm">
             {t('onboarding.language.requestAction', 'Request language')}
           </Button>
         )}

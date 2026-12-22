@@ -77,7 +77,7 @@ export function UpdatedMetric({
         scannedAt === null
           ? isScanning
             ? t('auto.components.status.bar.WorkspaceSpaceManagerPanel.scanning', 'Scanning')
-            : '—'
+            : '-'
           : getWorkspaceSpaceScanTimeLabel(scannedAt, now, intlLocale)
       }
     />

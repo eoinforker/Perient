@@ -72,7 +72,7 @@ function AccessTile({ grant }: { grant: BotAccessConfirm }): React.JSX.Element {
   )
 }
 
-/** "@neil · Slack (Stably)": who, then where, wrapping so a long handle stays readable. */
+/** "@neil · Slack (Ceruden)": who, then where, wrapping so a long handle stays readable. */
 function AccessWho({
   grant,
   place

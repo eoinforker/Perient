@@ -15,10 +15,10 @@ import { resolveRuntimeMethodTimeoutMs } from '../runtime/connection/runtime-req
 import { runCliMain } from '../cli-main'
 
 it('sends atomic setupEdit for agent/model/effort, handles resets and older-host refusal, and preserves state on refusal', async () => {
-  const profile = await mkdtemp(join(tmpdir(), 'orca-bot-set-'))
+  const profile = await mkdtemp(join(tmpdir(), 'ceruden-bot-set-'))
   const windows = process.platform === 'win32'
   const endpoint = windows
-    ? `\\\\.\\pipe\\orca-bot-set-${randomUUID()}`
+    ? `\\\\.\\pipe\\ceruden-bot-set-${randomUUID()}`
     : join(profile, 'runtime.sock')
   const runtimeId = 'bot-set-test-runtime'
   const bot: { id: string; name: string; agent: BotAgent; launch?: BotLaunch } = {
@@ -71,9 +71,9 @@ it('sends atomic setupEdit for agent/model/effort, handles resets and older-host
   })
   const originalExitCode = process.exitCode
   const output = vi.spyOn(console, 'log').mockImplementation(() => {})
-  vi.stubEnv('ORCA_USER_DATA_PATH', profile)
-  vi.stubEnv('ORCA_SESSION_TOOL_TOKEN', undefined)
-  vi.stubEnv('ORCA_TERMINAL_HANDLE', undefined)
+  vi.stubEnv('CERUDEN_USER_DATA_PATH', profile)
+  vi.stubEnv('CERUDEN_SESSION_TOOL_TOKEN', undefined)
+  vi.stubEnv('CERUDEN_TERMINAL_HANDLE', undefined)
   try {
     server.listen(endpoint)
     await once(server, 'listening')
@@ -150,7 +150,7 @@ it('sends atomic setupEdit for agent/model/effort, handles resets and older-host
     hostMode = 'older-host'
     expect(await set('--agent', 'codex')).toMatchObject({
       ok: false,
-      error: { code: 'incompatible_runtime', message: expect.stringContaining('Update Orca') }
+      error: { code: 'incompatible_runtime', message: expect.stringContaining('Update Ceruden') }
     })
     expect(seenUpdates.length).toBe(updatesBeforeOlder + 1)
     expect(bot.agent).toBe('claude')

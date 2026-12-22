@@ -51,14 +51,14 @@ export function buildConnectionDiagnosticsReport(args: {
     englishReportTranslate
   )
   const lines: string[] = []
-  lines.push('Orca Mobile connection diagnostics')
+  lines.push('Ceruden Mobile connection diagnostics')
   lines.push(`Generated: ${new Date(now).toISOString()}`)
-  lines.push(`App: Orca Mobile ${args.appVersion} · ${args.platform}`)
+  lines.push(`App: Ceruden Mobile ${args.appVersion} · ${args.platform}`)
   lines.push(`Bridge protocol: ${args.bridgeProtocolVersion}`)
   const desktopAppVersion =
     args.state === 'connected' ? normalizeHostAppVersion(args.desktopAppVersion) : null
   lines.push(
-    `Host Orca version: ${desktopAppVersion ?? (args.state === 'connected' ? 'unknown' : 'unknown (not currently connected)')}`
+    `Host Ceruden version: ${desktopAppVersion ?? (args.state === 'connected' ? 'unknown' : 'unknown (not currently connected)')}`
   )
   lines.push(`Host: ${redactConnectionLogText(args.hostName)}`)
   lines.push(
@@ -97,7 +97,7 @@ export function formatConnectionLogHistory(entries: readonly ConnectionLogEntry[
       const repeats = entry.repeatCount
         ? ` (×${entry.repeatCount} since ${new Date(entry.firstTs ?? entry.ts).toISOString()})`
         : ''
-      const detail = `${repeats}${entry.detail ? ` — ${entry.detail}` : ''}`
+      const detail = `${repeats}${entry.detail ? ` · ${entry.detail}` : ''}`
       const evidence = [entry.code, entry.path].filter(Boolean).join(' · ')
       lines.push(
         truncateUtf8WithMarker(

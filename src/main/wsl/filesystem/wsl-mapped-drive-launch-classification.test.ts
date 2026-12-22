@@ -20,7 +20,7 @@ vi.mock('../discovery/wsl-background-distro-gate', async (importOriginal) => ({
   ...(await importOriginal<typeof DistroGate>()),
   readWslDistroRunningState: readState
 }))
-vi.mock('@orca/process-host', () => ({ runProcess }))
+vi.mock('@ceruden/process-host', () => ({ runProcess }))
 const wsl = vi.hoisted((): WslSetup => ({
   installation: 'present',
   distros: ['Ubuntu'],
@@ -33,7 +33,9 @@ vi.mock('../discovery/wsl-installation', () => ({
   wslServiceRegistryReadable: () => wsl.registryReadable
 }))
 vi.mock('../discovery/distro-catalog', () => ({ getCachedWslDistros: () => wsl.distros }))
-vi.mock('@orca/process-host/windows-system-binary', () => ({ windowsPowerShellPath: () => 'ps' }))
+vi.mock('@ceruden/process-host/windows-system-binary', () => ({
+  windowsPowerShellPath: () => 'ps'
+}))
 
 const { classifierSays, classifierWaits } = installMappedDriveClassifierHarness({
   readState,
@@ -91,7 +93,7 @@ describe('launch classification', () => {
     expect(done).toBe(false)
     finish()
     await launch
-    expect(lastKnown.wslMappedDriveDistroForPath('F:\\src\\app')).toBe('orca-qa-own')
+    expect(lastKnown.wslMappedDriveDistroForPath('F:\\src\\app')).toBe('ceruden-qa-own')
   })
 
   it('waits for projects and folders, and classifies worktree records and tabs without waiting', async () => {
@@ -144,7 +146,7 @@ describe('launch classification', () => {
     await vi.waitFor(() => expect(driveLetterClassifiedAt('L')).toBeDefined())
     // Still gated: the next launch, with the drive re-mapped, must not boot the distro.
     for (const letter of ['L', 'M', 'N']) {
-      expect(lastKnown.wslMappedDriveDistroForPath(`${letter}:\\src`)).toBe('orca-qa-own')
+      expect(lastKnown.wslMappedDriveDistroForPath(`${letter}:\\src`)).toBe('ceruden-qa-own')
     }
   })
 

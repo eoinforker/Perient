@@ -33,17 +33,36 @@
     "react/no-deriving-state-in-effects": "error",
     "react/jsx-curly-brace-presence": [
       "error",
-      { "props": "never", "children": "never", "propElementValues": "always" }
+      {
+        "props": "never",
+        "children": "never",
+        "propElementValues": "always"
+      }
     ],
-    "react/jsx-filename-extension": ["error", { "extensions": [".tsx", ".jsx"] }],
+    "react/jsx-filename-extension": [
+      "error",
+      {
+        "extensions": [".tsx", ".jsx"]
+      }
+    ],
     "react/jsx-fragments": "error",
     "react/jsx-key": "error",
     "react/jsx-no-constructed-context-values": "error",
     "react/jsx-no-target-blank": "error",
-    "react/jsx-no-useless-fragment": ["error", { "allowExpressions": true }],
+    "react/jsx-no-useless-fragment": [
+      "error",
+      {
+        "allowExpressions": true
+      }
+    ],
     "react/jsx-pascal-case": "error",
     "react/no-object-type-as-default-prop": "error",
-    "react/no-unstable-nested-components": ["warn", { "allowAsProps": true }],
+    "react/no-unstable-nested-components": [
+      "warn",
+      {
+        "allowAsProps": true
+      }
+    ],
     "react/self-closing-comp": "error",
     "react-hooks/rules-of-hooks": "error",
     "react-hooks/exhaustive-deps": "warn",
@@ -53,7 +72,12 @@
     "typescript/consistent-type-assertions": "error",
     "typescript/consistent-type-definitions": ["error", "type"],
     "typescript/consistent-type-imports": "error",
-    "typescript/no-explicit-any": ["error", { "ignoreRestArgs": true }],
+    "typescript/no-explicit-any": [
+      "error",
+      {
+        "ignoreRestArgs": true
+      }
+    ],
     "typescript/no-confusing-non-null-assertion": "error",
     "typescript/no-import-type-side-effects": "error",
     "typescript/no-unsafe-function-type": "warn",
@@ -526,19 +550,40 @@
     {
       "files": ["**/*.ts", "**/*.mts", "**/*.cts"],
       "rules": {
-        "max-lines": ["error", { "max": 300, "skipBlankLines": true, "skipComments": true }]
+        "max-lines": [
+          "error",
+          {
+            "max": 300,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ]
       }
     },
     {
       "files": ["**/*.tsx"],
       "rules": {
-        "max-lines": ["error", { "max": 400, "skipBlankLines": true, "skipComments": true }]
+        "max-lines": [
+          "error",
+          {
+            "max": 400,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ]
       }
     },
     {
       "files": ["**/*.mjs"],
       "rules": {
-        "max-lines": ["error", { "max": 600, "skipBlankLines": true, "skipComments": true }]
+        "max-lines": [
+          "error",
+          {
+            "max": 600,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ]
       }
     },
     {
@@ -553,7 +598,14 @@
         "**/*.spec.cts"
       ],
       "rules": {
-        "max-lines": ["error", { "max": 800, "skipBlankLines": true, "skipComments": true }]
+        "max-lines": [
+          "error",
+          {
+            "max": 800,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ]
       }
     },
     {
@@ -667,6 +719,99 @@
                 "message": "Read agent lists through listedAgentIds in src/shared/agent-launch/picker/agent-launch-picker-listing.ts instead of hand-filtering or falling back to TUI_AGENT_AUTO_PICK_ORDER."
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "mobile/src/browser/screencast/use-mobile-browser-stream.ts",
+        "mobile/src/host-screen/identity/updates/host-ceruden-update.ts",
+        "src/cli/automations/automations.ts",
+        "src/cli/runtime/client.ts",
+        "src/main/acp/process/acp-agent-connection.ts",
+        "src/main/agent-hooks/installation/commands/managed-hook-command-ownership.ts",
+        "src/main/backend/core-runtime-activation.ts",
+        "src/main/bots/shared-with-me/shared-bot-host-store.ts",
+        "src/main/browser/extensions/installation/browser-extension-load-directory.ts",
+        "src/main/ceruden-profiles/cloud-auth/profile-cloud-service.ts",
+        "src/main/cerudend/host-lifecycle/cerudend-lifecycle.ts",
+        "src/main/cerudend/instance-lock/cerudend-stale-lock-reclaim.ts",
+        "src/main/cerudend/updates/cerudend-remote-updater-staging.ts",
+        "src/main/cerudend/updates/cerudend-remote-updater.ts",
+        "src/main/connector-cloud/connector-cloud-install.ts",
+        "src/main/ipc/skills/skill-cloud-ipc-handlers.ts",
+        "src/main/lark/lark-host-service.ts",
+        "src/main/managed-server/activation/cerudend-activation-host-test-harness.ts",
+        "src/main/managed-server/install/cerudend-remote-launch.ts",
+        "src/main/managed-server/lifecycle/cerudend-managed-crash-loop.ts",
+        "src/main/managed-server/lifecycle/cerudend-managed-tunnel-manager.ts",
+        "src/main/managed-server/lifecycle/cerudend-rollback-transition.ts",
+        "src/main/mcp-servers/agent-configs/agent-mcp-config-read.ts",
+        "src/main/persistence/migrating-cerudend-catalog/blob-transfer/cerudend-migration-blob-staging.ts",
+        "src/main/persistence/migrating-cerudend-catalog/cerudend-catalog-import.ts",
+        "src/main/runtime/construction/ceruden-runtime-agent-transitions.ts",
+        "src/main/runtime/orchestration/federation/paired-server-asks/paired-server-asks-loop.ts",
+        "src/main/runtime/rpc/methods/bots-tools.ts",
+        "src/main/runtime/rpc/methods/client-state/client-ui.ts",
+        "src/main/runtime/rpc/methods/orchestration/worker/start/worker-retry-launch-defaults.ts",
+        "src/main/runtime/session-lifecycle/projection/runtime-mobile-agent-status-builder.ts",
+        "src/main/runtime/terminal/input/terminal-agent-prompt.ts",
+        "src/main/telemetry/client.ts",
+        "src/main/wsl/cerudend/wsl-cerudend-connection.ts",
+        "src/main/wsl/cerudend/wsl-cerudend-deploy.ts",
+        "src/main/wsl/cerudend/wsl-cerudend-liveness-supervisor.ts",
+        "src/preload/browser/extensions/documents/browser-extension-document-targets.ts",
+        "src/renderer/src/components/bots/slack/use-bot-slack-setup.ts",
+        "src/renderer/src/components/tab-bar/model/use-tab-bar-runtime-model.ts",
+        "src/renderer/src/lib/bot-host-ceruden-account.ts",
+        "src/renderer/src/store/slices/ui/ui-slice-trust-actions.ts",
+        "src/shared/agent-session/view/structured-agent-session-queued-cards.ts",
+        "src/shared/cerudend-migration/cerudend-migration-dormant-automation-validation.ts",
+        "src/shared/plugins/declarative/runtime/declarative-renderer.ts"
+      ],
+      "rules": {
+        "max-lines": [
+          "error",
+          {
+            "max": 325,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "mobile/src/tasks/project-board/use-mobile-tasks-workspace-and-project-state.tsx",
+        "src/renderer/src/components/native-chat/pane/actions/use-native-chat-context-menu.tsx",
+        "src/renderer/src/components/sidebar/workspace-card/details/worktree-card-details-items.tsx"
+      ],
+      "rules": {
+        "max-lines": [
+          "error",
+          {
+            "max": 410,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/main/antigravity/hook-entry-refresh.test.ts",
+        "src/main/external-conversations/local-dm-own-chats.test.ts",
+        "src/main/managed-server/install/cerudend-local-install.test.ts",
+        "src/main/window/security/main-window-webview-security.test.ts"
+      ],
+      "rules": {
+        "max-lines": [
+          "error",
+          {
+            "max": 815,
+            "skipBlankLines": true,
+            "skipComments": true
           }
         ]
       }

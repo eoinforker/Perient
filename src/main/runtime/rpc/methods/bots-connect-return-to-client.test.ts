@@ -1,5 +1,5 @@
 // A connect trip a phone finishes in its own browser: the host skips its loopback, and only that trip's own
-// "Open Orca" result redeems, once. Cloud replies are orca-cloud's connector-connect-routes.ts: 200
+// "Open Ceruden" result redeems, once. Cloud replies are ceruden-cloud's connector-connect-routes.ts: 200
 // {authorizeUrl} to a start, and 200 ConnectorConnectRedeem or 409 {error} to a redeem.
 import { afterEach, expect, it } from 'vitest'
 import { CONNECTOR_PATHS } from '../../../../shared/connectors/connector-cloud-contract'
@@ -144,23 +144,23 @@ it("keeps a newer trip's fallback when an aborted returnTo start finishes late",
   })
 })
 
-it('refuses Slack identity-linking calls when team sharing is off without touching Orca Cloud', async () => {
-  const before = process.env.ORCA_TEST_TEAM_SHARING
-  delete process.env.ORCA_TEST_TEAM_SHARING
+it('refuses Slack identity-linking calls when team sharing is off without touching Ceruden Cloud', async () => {
+  const before = process.env.CERUDEN_TEST_TEAM_SHARING
+  delete process.env.CERUDEN_TEST_TEAM_SHARING
   try {
     await expect(
       call('bots.connect.start', { source: 'slack', switchAccount: false, returnTo: 'client' })
-    ).rejects.toThrow('Sharing with teammates is not on for this Orca account.')
+    ).rejects.toThrow('Sharing with teammates is not on for this Ceruden account.')
     await expect(call('bots.connect.cancel', { source: 'slack' })).rejects.toThrow(
-      'Sharing with teammates is not on for this Orca account.'
+      'Sharing with teammates is not on for this Ceruden account.'
     )
     await expect(call('bots.connect.redeem', { source: 'slack', result: RESULT })).rejects.toThrow(
-      'Sharing with teammates is not on for this Orca account.'
+      'Sharing with teammates is not on for this Ceruden account.'
     )
     expect(fake.requests).toEqual([])
   } finally {
     if (before !== undefined) {
-      process.env.ORCA_TEST_TEAM_SHARING = before
+      process.env.CERUDEN_TEST_TEAM_SHARING = before
     }
   }
 })

@@ -7,7 +7,7 @@ import type { RpcCallerIdentity } from '../../callers/rpc-caller-identity'
 import { InvalidArgumentError } from '../../core'
 import { isTerminalQueryReply } from '../../../../../shared/terminal/protocol/queries/terminal-query-reply'
 import type { RuntimeTerminalSend } from '../../../../../shared/terminal/runtime/runtime-terminal-send-contract'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { CerudenRuntimeService } from '../../../ceruden-runtime'
 import type { RuntimeTerminalDriverState } from '../../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import {
   TERMINAL_INPUT_MAX_BYTES,
@@ -30,14 +30,18 @@ export function terminalInputSourceForClient(
     return 'programmatic'
   }
   // Paired CLI versions already declare this source; authentication and floor remain unchanged.
-  if (caller?.kind === 'paired-device' && client.type === 'desktop' && client.id === 'orca-cli') {
+  if (
+    caller?.kind === 'paired-device' &&
+    client.type === 'desktop' &&
+    client.id === 'ceruden-cli'
+  ) {
     return 'programmatic'
   }
   return 'desktop'
 }
 
 export function isTerminalInputLockedForClient(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   ptyId: string,
   client: TerminalViewportClient | undefined
 ): boolean {
@@ -120,7 +124,7 @@ function isTerminalStreamInputRejection(error: unknown): boolean {
 }
 
 export async function sendTerminalStreamInput(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   args: {
     terminal: string
     text: string
@@ -178,7 +182,7 @@ function streamInputOutcome(result: RuntimeTerminalSend): TerminalStreamInputOut
 }
 
 export type MobileInputFloorClaimHolder = {
-  current: ReturnType<OrcaRuntimeService['beginMobileInputFloor']>
+  current: ReturnType<CerudenRuntimeService['beginMobileInputFloor']>
 }
 
 export async function commitMobileInputFloorClaim(
@@ -220,7 +224,7 @@ export function isTerminalSendGuardNotWritable(error: unknown): boolean {
 }
 
 export function assertTerminalSendExactPtyBinding(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   handle: string,
   expectedPtyId: string | undefined
 ): void {

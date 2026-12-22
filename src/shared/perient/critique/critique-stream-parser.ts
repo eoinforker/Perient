@@ -242,7 +242,9 @@ function actionFingerprint(action: CritiqueAction): string {
       return `ship:${action.round}:${action.status}`
     case 'parser_warning':
       return `warn:${action.kind}:${action.position}`
-    default:
+    case 'degraded':
+    case 'interrupted':
+    case 'failed':
       return JSON.stringify(action)
   }
 }

@@ -23,7 +23,7 @@ import { usePhoneGitHubAccount, usePhoneLinearAccount } from './use-phone-connec
 
 export type PhoneConnectorNeed = {
   key: string
-  /** The connector's row title, e.g. "Slack · Stably". */
+  /** The connector's row title, e.g. "Slack · Ceruden". */
   title: string
   /** The service alone, e.g. "Slack", for a list of them. */
   service: string

@@ -34,7 +34,7 @@ type ImageViewerProps = {
   content?: string
   /** SVG markup, for an SVG opened as text; wins over `content` and `src`. */
   svgSource?: string
-  /** An orca-media URL the image or PDF is read from by range; wins over `content`. */
+  /** An ceruden-media URL the image or PDF is read from by range; wins over `content`. */
   src?: string
   /** The file's size when `src` hides the bytes. */
   byteSize?: number
@@ -299,7 +299,7 @@ function FilledImage({
             disabled={!imageSize || zoomPercent === 100}
             title={t('auto.components.editor.ImageViewer.actualSize', 'Actual size')}
           >
-            {imageSize ? `${zoomPercent}%` : '—'}
+            {imageSize ? `${zoomPercent}%` : '-'}
           </button>
         </div>
         <span className="min-w-0 truncate" title={filename}>

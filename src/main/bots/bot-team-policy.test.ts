@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { createDefaultLocalOrcaProfile } from '../../shared/orca-profiles/orca-profiles'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/orca-profiles/orca-cloud-team-policy'
+import { createDefaultLocalCerudenProfile } from '../../shared/ceruden-profiles/ceruden-profiles'
+import { CERUDEN_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/ceruden-profiles/ceruden-cloud-team-policy'
 import { BotsDisabledError } from '../../shared/bots-switch'
 import {
   initializeActiveTeamProfile,
   observeActiveTeamSession
-} from '../orca-profiles/cloud-auth/active-team-capabilities'
+} from '../ceruden-profiles/cloud-auth/active-team-capabilities'
 import {
   areHostBotsEnabled,
   assertHostBotsEnabled,
@@ -14,7 +14,7 @@ import {
   botsBlockedByTeam
 } from './bot-team-policy'
 
-const ROOT = '/orca-bots-policy-test'
+const ROOT = '/ceruden-bots-policy-test'
 
 function setTeamBotsFlag(allowed: boolean | undefined): void {
   const cloud = {
@@ -24,7 +24,7 @@ function setTeamBotsFlag(allowed: boolean | undefined): void {
     linkedAt: 1,
     activeOrgId: 'org_1'
   }
-  const profile = { ...createDefaultLocalOrcaProfile(1), cloud }
+  const profile = { ...createDefaultLocalCerudenProfile(1), cloud }
   const finish = initializeActiveTeamProfile(ROOT, profile)
   finish({
     accessToken: 'access',
@@ -34,7 +34,7 @@ function setTeamBotsFlag(allowed: boolean | undefined): void {
     capabilities: {
       flags: {
         team_settings: true,
-        ...(allowed === undefined ? {} : { [ORCA_CLOUD_TEAM_POLICY_FLAGS.bots]: allowed })
+        ...(allowed === undefined ? {} : { [CERUDEN_CLOUD_TEAM_POLICY_FLAGS.bots]: allowed })
       },
       teamPolicy: { orgIds: ['org_1'] },
       refreshedAt: 1
@@ -43,7 +43,7 @@ function setTeamBotsFlag(allowed: boolean | undefined): void {
 }
 
 afterEach(() => {
-  const profile = createDefaultLocalOrcaProfile(1)
+  const profile = createDefaultLocalCerudenProfile(1)
   initializeActiveTeamProfile(ROOT, profile)(undefined)
   observeActiveTeamSession(ROOT, profile.id, undefined)
 })

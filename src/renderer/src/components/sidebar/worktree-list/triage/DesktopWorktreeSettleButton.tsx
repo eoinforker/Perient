@@ -2,9 +2,8 @@ import { Check } from 'lucide-react'
 import React from 'react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
-import { useAppStore } from '@/store'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
-import { selectWorktreeActivityStatus } from '../../workspace-card/activity/use-worktree-activity-status'
+import { useWorktreeActivityStatus } from '../../workspace-card/activity/use-worktree-activity-status'
 
 export const DesktopWorktreeSettleButton = React.memo(function DesktopWorktreeSettleButton({
   worktreeId,
@@ -20,11 +19,8 @@ export const DesktopWorktreeSettleButton = React.memo(function DesktopWorktreeSe
   onSettle: (id: string, label?: string) => void
 }): React.JSX.Element | null {
   const t = useTranslate()
-  const isWorking = useAppStore((state) => {
-    const status = selectWorktreeActivityStatus(state, worktreeId, hostId)
-    return status === 'working' || status === 'monitoring'
-  })
-  if (isWorking) {
+  const status = useWorktreeActivityStatus(worktreeId, hostId)
+  if (status === 'working' || status === 'monitoring') {
     return null
   }
   const settleActionLabel = t('components.sidebar.triage.settleAction', 'Settle')

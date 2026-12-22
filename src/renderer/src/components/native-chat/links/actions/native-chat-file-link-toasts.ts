@@ -46,12 +46,12 @@ export function showFileLinkUnresolvedToast(pathText: string): void {
   )
 }
 
-/** An explicit "Open in Orca Browser" that showed no page; it never falls back to the editor silently. */
-export function showFileOrcaBrowserOpenFailureToast(filePath: string): void {
+/** An explicit "Open in Ceruden Browser" that showed no page; it never falls back to the editor silently. */
+export function showFileCerudenBrowserOpenFailureToast(filePath: string): void {
   toast.error(
     translate(
-      'components.native-chat.fileLinks.orcaBrowserFailed',
-      "Couldn't open {{value0}} in the Orca Browser",
+      'components.native-chat.fileLinks.cerudenBrowserFailed',
+      "Couldn't open {{value0}} in the Ceruden Browser",
       { value0: filePath.split(/[\\/]/).pop() || filePath }
     )
   )

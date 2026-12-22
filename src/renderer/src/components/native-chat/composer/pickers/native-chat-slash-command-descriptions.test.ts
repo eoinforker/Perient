@@ -122,9 +122,9 @@ describe('source-defaulted description catalog', () => {
 describe('localizeBuiltinSkillDescription and safety guards', () => {
   const builtinTables: readonly SlashCommandDescriptionCopy[] = [
     {
-      'orca-cli': {
-        'Operate Orca worktrees and terminals': (t) =>
-          t('test.builtinSkill.orcaCli', 'Localized Orca CLI')
+      'ceruden-cli': {
+        'Operate Ceruden worktrees and terminals': (t) =>
+          t('test.builtinSkill.cerudenCli', 'Localized Ceruden CLI')
       },
       clear: {
         'Clear the conversation': () => 'Built-in skill clear should not shadow command'
@@ -134,19 +134,19 @@ describe('localizeBuiltinSkillDescription and safety guards', () => {
 
   it('normalizes optional skill: prefix and falls back from command rows without shadowing commands', () => {
     const mockT: Translate = (_key, fallback) => `[zh] ${fallback}`
-    const desc = 'Operate Orca worktrees and terminals'
+    const desc = 'Operate Ceruden worktrees and terminals'
 
-    expect(localizeBuiltinSkillDescription('skill:orca-cli', desc, mockT, builtinTables)).toBe(
-      '[zh] Localized Orca CLI'
+    expect(localizeBuiltinSkillDescription('skill:ceruden-cli', desc, mockT, builtinTables)).toBe(
+      '[zh] Localized Ceruden CLI'
     )
-    expect(localizeBuiltinSkillDescription('orca-cli', desc, mockT, builtinTables)).toBe(
-      '[zh] Localized Orca CLI'
+    expect(localizeBuiltinSkillDescription('ceruden-cli', desc, mockT, builtinTables)).toBe(
+      '[zh] Localized Ceruden CLI'
     )
-    expect(localizeSlashCommandDescription('orca-cli', desc, mockT, builtinTables)).toBe(
-      '[zh] Localized Orca CLI'
+    expect(localizeSlashCommandDescription('ceruden-cli', desc, mockT, builtinTables)).toBe(
+      '[zh] Localized Ceruden CLI'
     )
-    expect(localizeSlashCommandDescription('skill:orca-cli', desc, mockT, builtinTables)).toBe(
-      '[zh] Localized Orca CLI'
+    expect(localizeSlashCommandDescription('skill:ceruden-cli', desc, mockT, builtinTables)).toBe(
+      '[zh] Localized Ceruden CLI'
     )
     expect(
       localizeSlashCommandDescription('clear', 'Clear the conversation', mockT, builtinTables)

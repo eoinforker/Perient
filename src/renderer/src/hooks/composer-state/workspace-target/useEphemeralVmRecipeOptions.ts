@@ -3,13 +3,14 @@ import {
   LOCAL_EXECUTION_HOST_ID,
   type ExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
-import type { OrcaVmRecipe } from '../../../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { CerudenVmRecipe } from '../../../../../shared/workspace-setup/ceruden-yaml-hook-types'
 import type { EphemeralVmFailure } from '../../../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-failure-copy'
 import { ephemeralVmErrorText } from '@/runtime/ephemeral-vm/ephemeral-vm-error-copy'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 
 type EphemeralVmRecipeOptionsArgs = {
-  enabled: boolean
+  /** Off still offers the built-in cloud computer. */
+  recipesEnabled: boolean
   repoId: string | null
   repoIsGit: boolean
   repoConnectionId: string | null
@@ -19,18 +20,17 @@ type EphemeralVmRecipeOptionsArgs = {
 }
 
 export function useEphemeralVmRecipeOptions(args: EphemeralVmRecipeOptionsArgs): {
-  recipes: OrcaVmRecipe[]
+  recipes: CerudenVmRecipe[]
   selectedRecipeId: string | null
   setSelectedRecipeId: (recipeId: string | null) => void
   error: string | null
 } {
-  const [recipes, setRecipes] = useState<OrcaVmRecipe[]>([])
+  const [recipes, setRecipes] = useState<CerudenVmRecipe[]>([])
   const [selectedRecipeId, setSelectedRecipeId] = useState<string | null>(null)
   // Failures stay coded until render so a language switch relocalizes them.
   const [errors, setErrors] = useState<EphemeralVmFailure[]>([])
   const requestGeneration = useRef(0)
   const canLoad =
-    args.enabled &&
     Boolean(args.repoId) &&
     args.repoIsGit &&
     !args.repoConnectionId &&
@@ -49,7 +49,7 @@ export function useEphemeralVmRecipeOptions(args: EphemeralVmRecipeOptionsArgs):
         return
       }
       void window.api.ephemeralVm
-        .listRecipes({ repoId: args.repoId })
+        .listRecipes({ repoId: args.repoId, builtInOnly: !args.recipesEnabled })
         .then((result) => {
           if (generation !== requestGeneration.current) {
             return
@@ -92,7 +92,7 @@ export function useEphemeralVmRecipeOptions(args: EphemeralVmRecipeOptionsArgs):
           setErrors([{ error: cause instanceof Error ? cause.message : String(cause) }])
         })
     },
-    [args.initialRecipeId, args.repoId, canLoad]
+    [args.initialRecipeId, args.recipesEnabled, args.repoId, canLoad]
   )
 
   useEffect(() => {

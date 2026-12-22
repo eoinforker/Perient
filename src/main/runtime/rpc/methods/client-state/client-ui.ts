@@ -9,8 +9,8 @@ import {
   omitPairingLocalUiFields,
   type PairedUiState
 } from '../../../../../shared/remote-runtime/pairing/pairing-local-ui-fields'
-import type { PersistedUIState } from '../../../../../shared/orca-profiles/persisted-ui-state-types'
-import { isWorkspaceHostScope } from '../../../../../shared/orcad-migration/orcad-migration-client-state-value-validation'
+import type { PersistedUIState } from '../../../../../shared/ceruden-profiles/persisted-ui-state-types'
+import { isWorkspaceHostScope } from '../../../../../shared/cerudend-migration/cerudend-migration-client-state-value-validation'
 import { defineMethod, InvalidArgumentError, type RpcContext } from '../../core'
 import { isPersonCaller } from '../orchestration/access/worker-approval-access'
 import { PAIRED_DESKTOP_ONLY_HOST_SETTING_KEYS } from '../../../../../shared/settings/host-owned-settings'
@@ -28,12 +28,12 @@ import {
   FeatureInteractionIdParam,
   UiUpdate
 } from '../../../../../shared/rpc-contract/client-ui/client-ui-params'
-import { UiMutateOrcaHookTrust } from '../../../../../shared/rpc-contract/client-ui/client-ui-hook-trust-params'
+import { UiMutateCerudenHookTrust } from '../../../../../shared/rpc-contract/client-ui/client-ui-hook-trust-params'
 import { UiSetWorkspaceNotificationMuted } from '../../../../../shared/rpc-contract/client-ui/client-ui-notification-mute-params'
 import {
-  withOrcaHookRepoAlwaysTrusted,
-  withOrcaHookScriptConfirmed
-} from '../../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+  withCerudenHookRepoAlwaysTrusted,
+  withCerudenHookScriptConfirmed
+} from '../../../../../shared/workspace-setup/hooks/ceruden-hook-trust-entries'
 // Keep schema/PersistedUIState parity assertions in the typecheck graph so drift fails before reaching paired clients.
 
 import { TerminalQuickCommandsUpdate } from '../../../../../shared/rpc-contract/terminal/terminal-quick-command-params'
@@ -126,7 +126,7 @@ export const CLIENT_UI_METHODS = [
     params: SettingsUpdate,
     handler: async (params, context) => {
       const { runtime, callerScope, clientKind, caller, plugin } = context
-      // A person at a paired desktop app: never the orca CLI (this host's or a pairing's), a phone or a browser.
+      // A person at a paired desktop app: never the ceruden CLI (this host's or a pairing's), a phone or a browser.
       if (
         PAIRED_DESKTOP_ONLY_HOST_SETTING_KEYS.some((key) => params[key] !== undefined) &&
         !(
@@ -136,7 +136,7 @@ export const CLIENT_UI_METHODS = [
           isPersonCaller(context)
         )
       ) {
-        throw new InvalidArgumentError('Change this setting from the Orca desktop app.')
+        throw new InvalidArgumentError('Change this setting from the Ceruden desktop app.')
       }
       if (
         (params.automaticAccountSwitching !== undefined ||
@@ -144,15 +144,15 @@ export const CLIENT_UI_METHODS = [
           params.pausedAccounts !== undefined) &&
         (clientKind === 'mobile' || plugin || isAgentRpcCaller(caller))
       ) {
-        throw new Error('Change automatic account switching from Orca Settings on desktop.')
+        throw new Error('Change automatic account switching from Ceruden Settings on desktop.')
       }
-      // The URL names the server that receives ORCA_GITEA_TOKEN, so only a person may repoint it.
+      // The URL names the server that receives CERUDEN_GITEA_TOKEN, so only a person may repoint it.
       if (params.giteaApiBaseUrl !== undefined && (plugin || isAgentRpcCaller(caller))) {
-        throw new InvalidArgumentError('Change the Gitea server URL from Orca Settings.')
+        throw new InvalidArgumentError('Change the Gitea server URL from Ceruden Settings.')
       }
       // Redirecting the workspace root changes where host worktrees live, so only a person may change it.
       if (params.workspaceDir !== undefined && (plugin || isAgentRpcCaller(caller))) {
-        throw new InvalidArgumentError('Change the workspace folder from Orca Settings.')
+        throw new InvalidArgumentError('Change the workspace folder from Ceruden Settings.')
       }
       if (params.botsEnabled !== undefined) {
         assertTeamAllowsBots()
@@ -234,8 +234,11 @@ export const CLIENT_UI_METHODS = [
     params: UiUpdate,
     // Keep pairing-local keys in the strict schema for older clients, then strip them here instead of rejecting their whole payload.
     handler: (params, context) => {
-      if (params.trustedOrcaHooks !== undefined && (context.plugin || !isPersonCaller(context))) {
-        throw new InvalidArgumentError('Only a person can change orca.yaml hook trust.')
+      if (
+        params.trustedCerudenHooks !== undefined &&
+        (context.plugin || !isPersonCaller(context))
+      ) {
+        throw new InvalidArgumentError('Only a person can change ceruden.yaml hook trust.')
       }
       const ownPhoneFilter =
         isHostOwnPhone(context) && params.hideWorkspacesFromOtherDevices !== undefined
@@ -253,20 +256,25 @@ export const CLIENT_UI_METHODS = [
     }
   }),
   defineMethod({
-    name: 'ui.mutateOrcaHookTrust',
+    name: 'ui.mutateCerudenHookTrust',
     permission: 'settings-write',
     share: 'not-shared',
-    params: UiMutateOrcaHookTrust,
+    params: UiMutateCerudenHookTrust,
     handler: (params, context) => {
       if (context.plugin || !isPersonCaller(context)) {
-        throw new InvalidArgumentError('Only a person can change orca.yaml hook trust.')
+        throw new InvalidArgumentError('Only a person can change ceruden.yaml hook trust.')
       }
-      const current = context.runtime.getUIState().trustedOrcaHooks ?? {}
+      const current = context.runtime.getUIState().trustedCerudenHooks ?? {}
       let next = current
       if (params.action === 'confirm') {
-        next = withOrcaHookScriptConfirmed(current, params.repoId, params.kind, params.contentHash)
+        next = withCerudenHookScriptConfirmed(
+          current,
+          params.repoId,
+          params.kind,
+          params.contentHash
+        )
       } else if (params.action === 'alwaysTrust') {
-        next = withOrcaHookRepoAlwaysTrusted(current, params.repoId)
+        next = withCerudenHookRepoAlwaysTrusted(current, params.repoId)
       } else if (params.repoId in current) {
         const updated = { ...current }
         delete updated[params.repoId]
@@ -275,7 +283,7 @@ export const CLIENT_UI_METHODS = [
       const persisted =
         next === current
           ? context.runtime.getUIState()
-          : context.runtime.updateUIState({ trustedOrcaHooks: next })
+          : context.runtime.updateUIState({ trustedCerudenHooks: next })
       return { ui: uiForCaller(persisted, context) }
     }
   }),

@@ -16,6 +16,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
+import { ChooseSidebarListsMenuItem } from '../../sections/ChooseSidebarListsMenuItem'
 import { OptionChoiceSubmenu } from './OptionChoiceSubmenu'
 import SidebarRepositoryFilterSection from './SidebarRepositoryFilterSection'
 import {
@@ -303,6 +304,7 @@ export function WorkspaceOptionsMenuItems({
           )}
         </Fragment>
       ))}
+      <ChooseSidebarListsMenuItem />
     </>
   )
 }

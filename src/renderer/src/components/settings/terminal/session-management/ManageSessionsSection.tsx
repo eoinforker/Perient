@@ -184,7 +184,7 @@ export function ManageSessionsSection(): React.JSX.Element {
           toast.error(
             translate(
               'auto.components.settings.ManageSessionsSection.0735b7a586',
-              'Couldn’t kill session — it may already be gone.'
+              'Couldn’t kill session: it may already be gone.'
             )
           )
         }
@@ -248,7 +248,7 @@ export function ManageSessionsSection(): React.JSX.Element {
             <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
             {t(
               'settings.terminal.manageSessions.degraded',
-              'New local shells will end when you quit Orca. Restart the daemon to restore persistent terminals.'
+              'New local shells will end when you quit Ceruden. Restart the daemon to restore persistent terminals.'
             )}
           </div>
         ) : null}

@@ -1,6 +1,6 @@
 name: Homebrew Cask Bump
 
-# Update desktop stable/RC casks in stablyai/homebrew-orca with release DMG hashes through release-cut workflow_call or manual backfill. Avoid release.published because mobile/non-desktop releases lack those DMGs and must never rewrite casks.
+# Update desktop stable/RC casks in eoinforker/homebrew-ceruden with release DMG hashes through release-cut workflow_call or manual backfill. Avoid release.published because mobile/non-desktop releases lack those DMGs and must never rewrite casks.
 
 on:
   workflow_call:
@@ -29,7 +29,7 @@ on:
 jobs:
   bump-cask:
     concurrency:
-      group: homebrew-cask-${{ contains(inputs.tag, '-rc.') && 'orca-rc' || 'orca' }}
+      group: homebrew-cask-${{ contains(inputs.tag, '-rc.') && 'ceruden-rc' || 'ceruden' }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
     # Why: only desktop tags have the macOS DMGs this workflow downloads.
@@ -40,7 +40,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Checkout orca
+      - name: Checkout ceruden
         uses: actions/checkout@v6
         with:
           filter: blob:none
@@ -73,11 +73,11 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]]; then
-            token="orca@rc"
-            branch_token="orca-rc"
+            token="ceruden@rc"
+            branch_token="ceruden-rc"
           elif [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            token="orca"
-            branch_token="orca"
+            token="ceruden"
+            branch_token="ceruden"
           else
             echo "::error::Unsupported desktop tag shape: $TAG" >&2
             exit 1
@@ -104,11 +104,11 @@ jobs:
           mkdir -p dmgs
           gh release download "$TAG" \
             --repo "${{ github.repository }}" \
-            --pattern 'orca-macos-arm64.dmg' \
-            --pattern 'orca-macos-x64.dmg' \
+            --pattern 'ceruden-macos-arm64.dmg' \
+            --pattern 'ceruden-macos-x64.dmg' \
             --dir dmgs
-          arm=$(sha256sum dmgs/orca-macos-arm64.dmg | awk '{print $1}')
-          intel=$(sha256sum dmgs/orca-macos-x64.dmg  | awk '{print $1}')
+          arm=$(sha256sum dmgs/ceruden-macos-arm64.dmg | awk '{print $1}')
+          intel=$(sha256sum dmgs/ceruden-macos-x64.dmg  | awk '{print $1}')
           echo "arm=$arm"     >>"$GITHUB_OUTPUT"
           echo "intel=$intel" >>"$GITHUB_OUTPUT"
 
@@ -150,13 +150,13 @@ jobs:
         with:
           app-id: 2590194
           private-key: ${{ secrets.BUFO_BOT_PRIVATE_KEY }}
-          owner: stablyai
-          repositories: homebrew-orca
+          owner: eoinforker
+          repositories: homebrew-ceruden
 
       - name: Checkout tap
         uses: actions/checkout@v6
         with:
-          repository: stablyai/homebrew-orca
+          repository: eoinforker/homebrew-ceruden
           path: tap
           token: ${{ steps.app-token.outputs.token }}
 

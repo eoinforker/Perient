@@ -1,33 +1,13 @@
 import React from 'react'
-import { CircleHelp, Settings } from 'lucide-react'
+import { Settings } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { useShortcutKeyDetails } from '@/lib/keyboard/useShortcutLabel'
-import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
+import { SettingsTooltipLabel } from './SettingsTooltipLabel'
 import { useSetupGuideProgress } from '../../setup-guide/use-setup-guide-progress'
 import { useTranslate } from '@/i18n/use-translate'
-import type { SetupMilestones } from './help-menu-controller'
-import { HelpMenu } from './HelpMenu'
+import { useHelpMenuController, type SetupMilestones } from './help-menu-controller'
+import { AppRailAccountMenu } from '@/components/app-rail/AppRailAccountMenu'
 import { appStoreActions } from '@/store/actions'
-
-export function SettingsTooltipLabel(): React.JSX.Element {
-  const t = useTranslate()
-  const settingsShortcut = useShortcutKeyDetails('app.settings')
-  return (
-    <>
-      {t('auto.components.sidebar.SidebarSettingsHelpMenu.a428c25998', 'Settings')}
-      {settingsShortcut.keys.length > 0 ? (
-        <ShortcutKeyCombo
-          keys={settingsShortcut.keys}
-          doubleTap={settingsShortcut.doubleTap}
-          className="gap-0.5"
-          keyCapClassName="min-w-0 border-background/20 bg-background/10 px-1 py-0 text-[10px] text-background shadow-none"
-          separatorClassName="text-[10px] text-background/70"
-        />
-      ) : null}
-    </>
-  )
-}
 
 /** Milestones to show in Help, or null once core setup is done. Runs setup-guide refresh work while mounted. */
 export function useSetupMilestones(): SetupMilestones | null {
@@ -46,6 +26,7 @@ export function SidebarSettingsHelpMenu({
   const t = useTranslate()
   const openSettingsPage = appStoreActions.openSettingsPage
   const milestones = useSetupMilestones()
+  const help = useHelpMenuController(null, 'grouped')
   return (
     <div className="flex items-center gap-1">
       <Tooltip>
@@ -73,22 +54,16 @@ export function SidebarSettingsHelpMenu({
           )}
         </TooltipContent>
       </Tooltip>
-      <HelpMenu
-        side="top"
-        align="start"
+      <AppRailAccountMenu
+        placement="foot"
+        help={help}
         milestones={milestones}
-        trigger={
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            type="button"
-            aria-label={t('auto.components.sidebar.SidebarSettingsHelpMenu.2991a0106c', 'Help')}
-            className="text-muted-foreground"
-          >
-            <CircleHelp className="size-3.5" />
-          </Button>
-        }
+        settingsActive={false}
+        onOpenSettings={openSettingsPage}
+        tabStop
       />
+      {/* Outside the menu so Send Feedback's dialog survives it closing. */}
+      {help.dialog}
     </div>
   )
 }

@@ -221,8 +221,9 @@ export async function checkTailscaleServeRootHolder(
   }
   const probe = options.hasListenerOnHost ?? defaultHasListenerOnHost
   const live = await Promise.all(
-    others.map((holder) =>
-      holder.loopback === undefined ? true : probe(holder.loopback.port, holder.loopback.host)
+    others.map(
+      async (holder) =>
+        holder.loopback === undefined || (await probe(holder.loopback.port, holder.loopback.host))
     )
   )
   if (live.includes(true)) {

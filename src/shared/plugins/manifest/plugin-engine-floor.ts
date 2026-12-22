@@ -1,7 +1,10 @@
 import { z, type RefinementCtx } from 'zod'
 import { formatPluginSchemaPath } from './plugin-schema-issues'
 import { PLUGIN_ENUM_SINCE_KEY } from './plugin-engine-floor-keys'
-import { orcaEngineRangeSchema, satisfiesOrcaEngineRange } from './plugin-manifest-engine-range'
+import {
+  cerudenEngineRangeSchema,
+  satisfiesCerudenEngineRange
+} from './plugin-manifest-engine-range'
 import { isPluginJsonObject } from './plugin-json-object'
 
 type Floor = { version: string; path: readonly PropertyKey[] }
@@ -14,7 +17,7 @@ function newer(
   if (typeof version !== 'string') {
     return current
   }
-  return current === null || !satisfiesOrcaEngineRange(current.version, `>=${version}`)
+  return current === null || !satisfiesCerudenEngineRange(current.version, `>=${version}`)
     ? { version, path }
     : current
 }
@@ -26,7 +29,7 @@ function sinceOf(
   floor: Floor | null
 ) {
   const meta = z.globalRegistry.get(schema)
-  let next = newer(floor, meta?.['x-orca-since'], path)
+  let next = newer(floor, meta?.['x-ceruden-since'], path)
   const enumSince = meta?.[PLUGIN_ENUM_SINCE_KEY]
   if (typeof value === 'string' && isPluginJsonObject(enumSince)) {
     next = newer(next, enumSince[value], path)
@@ -79,7 +82,7 @@ function walk(
   return current
 }
 
-/** The release a manifest must at least declare in engines.orca, and the field that needs it. */
+/** The release a manifest must at least declare in engines.ceruden, and the field that needs it. */
 export function pluginEngineFloor(
   schema: z.core.$ZodType,
   manifest: unknown
@@ -89,24 +92,24 @@ export function pluginEngineFloor(
   return floor ? { version: floor.version, field: formatPluginSchemaPath(floor.path) } : null
 }
 
-/** Why enforced: an older Orca reports "requires Orca >=X" only when engines.orca covers every
+/** Why enforced: an older Ceruden reports "requires Ceruden >=X" only when engines.ceruden covers every
  *  field the plugin uses, so authors may not under-declare it. */
 export function validatePluginEngineFloor(
   schema: z.core.$ZodType,
-  manifest: { engines: { orca: string } },
+  manifest: { engines: { ceruden: string } },
   ctx: RefinementCtx
 ): void {
   // Why: an unreadable range already has its own issue; a floor message on top is noise.
-  if (!orcaEngineRangeSchema.safeParse(manifest.engines.orca).success) {
+  if (!cerudenEngineRangeSchema.safeParse(manifest.engines.ceruden).success) {
     return
   }
   const floor = pluginEngineFloor(schema, manifest)
-  const declared = manifest.engines.orca.slice(2)
-  if (floor && !satisfiesOrcaEngineRange(declared, `>=${floor.version}`)) {
+  const declared = manifest.engines.ceruden.slice(2)
+  if (floor && !satisfiesCerudenEngineRange(declared, `>=${floor.version}`)) {
     ctx.addIssue({
       code: 'custom',
-      path: ['engines', 'orca'],
-      message: `must be at least >=${floor.version}, because ${floor.field} needs Orca ${floor.version}`
+      path: ['engines', 'ceruden'],
+      message: `must be at least >=${floor.version}, because ${floor.field} needs Ceruden ${floor.version}`
     })
   }
 }

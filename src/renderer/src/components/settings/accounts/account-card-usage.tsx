@@ -196,7 +196,7 @@ export function AccountUsageSummary({
             className="col-span-3 flex justify-between text-muted-foreground"
           >
             <span>{section.label}</span>
-            <span>—</span>
+            <span>-</span>
           </span>
         )
       )}

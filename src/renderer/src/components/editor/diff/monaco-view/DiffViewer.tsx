@@ -33,7 +33,7 @@ import { MONACO_CARD_INSET_CLASS } from '../../monaco/monaco-surface-insets'
 import { VimStatusBar } from '../../monaco/VimStatusBar'
 import { usePluginSyntaxLanguage } from '../../monaco/use-plugin-syntax-language'
 import { applyModelLanguage } from '@/lib/monaco-languages/plugin-syntax-editor-options'
-import { useMonacoTheme } from '@/lib/editor/appearance/use-monaco-theme'
+import { useDiffMonacoTheme } from './use-diff-monaco-theme'
 import { wholeFileDiffTintClass } from './whole-file-diff-tint'
 import { syncKeptDiffModelsOnMount } from './diff-kept-model-content-sync'
 import {
@@ -78,7 +78,6 @@ export default function DiffViewer({
   const t = useTranslate()
   const autoFocusOwnerRef = useEditorAutoFocusOwnerRef()
   const diffWordWrap = useAppStoreKey('settings', (settings) => settings?.diffWordWrap)
-  const monacoTheme = useMonacoTheme()
   // One read: the stable notes array and the copy it belongs to; filter below so unrelated writes don't invalidate.
   const { owner: commentOwner, comments: allDiffComments } = useDiffCommentView(
     worktreeId,
@@ -97,6 +96,7 @@ export default function DiffViewer({
   }, [allDiffComments, relativePath, worktreeId])
 
   const diffEditorRef = useRef<editor.IStandaloneDiffEditor | null>(null)
+  const monacoTheme = useDiffMonacoTheme(diffEditorRef)
   const { registerDiffEditor, unregisterDiffEditor } = useDiffEditorRegistration()
   const lineNumberOptionsSubRef = useRef<{ dispose: () => void } | null>(null)
   const wordWrapOptionsSubRef = useRef<{ dispose: () => void } | null>(null)

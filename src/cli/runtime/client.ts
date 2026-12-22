@@ -42,7 +42,7 @@ import {
   resolveOrchestrationCliExecutable
 } from '../orchestration/recovery/orchestration-recovery-command'
 import {
-  loadOpenLocalOrca,
+  loadOpenLocalCeruden,
   loadRecordRuntimeEnvironmentUsage,
   loadRemoteRuntimeCompatGate,
   loadResolveRemoteConnection,
@@ -69,8 +69,10 @@ export class RuntimeClient {
   constructor(
     userDataPath = getDefaultUserDataPath(),
     private readonly requestTimeoutMs = 60_000,
-    remotePairingCode = process.env.ORCA_PAIRING_CODE ?? process.env.ORCA_REMOTE_PAIRING ?? null,
-    environmentSelector = process.env.ORCA_ENVIRONMENT ?? null,
+    remotePairingCode = process.env.CERUDEN_PAIRING_CODE ??
+      process.env.CERUDEN_REMOTE_PAIRING ??
+      null,
+    environmentSelector = process.env.CERUDEN_ENVIRONMENT ?? null,
     private readonly cliExecutable = resolveOrchestrationCliExecutable(),
     originalArgs?: readonly string[]
   ) {
@@ -219,7 +221,7 @@ export class RuntimeClient {
     return response
   }
 
-  /** `probe`: `orca status`/`orca open` only read a relayed WSL host's status, never waking it;
+  /** `probe`: `ceruden status`/`ceru open` only read a relayed WSL host's status, never waking it;
    *  every other command's status read is a person's and wakes an idle host. */
   async getCliStatus(options?: { probe?: true }): Promise<RuntimeRpcSuccess<CliStatusResult>> {
     if (this.remoteSelected) {
@@ -296,19 +298,19 @@ export class RuntimeClient {
     if (!capabilities.includes(ORCHESTRATION_CONTRACT_RUNTIME_CAPABILITY)) {
       throw new RuntimeClientError(
         'orchestration_migration_required',
-        'The connected Orca runtime does not support the current orchestration contract. No effects were applied.',
+        'The connected Ceruden runtime does not support the current orchestration contract. No effects were applied.',
         orchestrationMigrationData('runtime_capability_missing')
       )
     }
     return { capabilities, runtimeId: response._meta?.runtimeId }
   }
 
-  async openOrca(timeoutMs = 15_000): Promise<RuntimeRpcSuccess<CliStatusResult>> {
+  async openCeruden(timeoutMs = 15_000): Promise<RuntimeRpcSuccess<CliStatusResult>> {
     if (this.remoteSelected) {
       return this.getCliStatus({ probe: true })
     }
     reenterPackagedElectron()
-    return (await loadOpenLocalOrca())(
+    return (await loadOpenLocalCeruden())(
       () => this.getCliStatus(),
       (options) => this.call<{ requested: boolean }>('desktop.openWindowInBackground', {}, options),
       timeoutMs

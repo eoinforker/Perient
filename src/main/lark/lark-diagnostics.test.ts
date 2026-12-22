@@ -37,7 +37,7 @@ describe('lark-diagnostics strict allowlist redaction', () => {
         apiMessage: 'secret_body_dump'
       })),
       groupMsgStatus: 'pending_admin' as const,
-      orcaVersion: '2.0.0-beta.1',
+      cerudenVersion: '2.0.0-beta.1',
       platform: 'darwin' as const
     }
 
@@ -47,8 +47,8 @@ describe('lark-diagnostics strict allowlist redaction', () => {
     expect(Object.keys(bundle).sort()).toEqual([
       'apiErrors',
       'appId',
+      'cerudenVersion',
       'groupMsgStatus',
-      'orcaVersion',
       'platform',
       'region',
       'wsHistory',

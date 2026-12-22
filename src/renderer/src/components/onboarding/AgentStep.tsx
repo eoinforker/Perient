@@ -77,7 +77,7 @@ export function AgentStep({
   chatAgents = NO_CHAT_AGENTS,
   chatDetected = null,
   nativeChatProviders,
-  yoloPermissions = true,
+  yoloPermissions = false,
   onYoloPermissionsChange
 }: AgentStepProps) {
   const t = useTranslate()
@@ -239,7 +239,7 @@ export function AgentStep({
               i18n={i18n}
               defaults={t(
                 'auto.components.onboarding.AgentStep.agentNotOnPath',
-                "<agent>{{agent}}</agent> isn't on your PATH yet. Orca will set it as your default and you can install it any time.",
+                "<agent>{{agent}}</agent> isn't on your PATH yet. Ceruden will set it as your default and you can install it any time.",
                 { agent: selectedEntry.label }
               )}
               components={{

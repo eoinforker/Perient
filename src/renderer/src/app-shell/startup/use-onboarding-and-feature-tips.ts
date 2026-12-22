@@ -10,15 +10,12 @@ import {
   trackChatUiFeatureTipExposure,
   trackChatUiFeatureTipShown,
   trackCmdJPaletteFeatureTipShown,
-  trackOrcaCliFeatureTipShown
+  trackCerudenCliFeatureTipShown
 } from '../../components/feature-tips/feature-tip-telemetry'
 import { useAppStore } from '@/store'
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { isWebClientLocation } from '../platform/web-client-location'
-import { isPairedWebClientWindow } from '../chrome/desktop-window-chrome'
-import { isAppRailIntroAudience } from '../../components/app-rail/intro/app-rail-intro-audience'
-import { openAppRailIntro } from '../../components/app-rail/intro/app-rail-intro-actions'
 import { useBotsEnabled, useHasBot } from '../../lib/bot-catalog'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 import { appStoreActions } from '@/store/actions'
@@ -34,7 +31,6 @@ export function useOnboardingAndFeatureTips() {
   const [chatUiHereCornerCardOpen, setChatUiHereCornerCardOpen] = useState(false)
   const promptedThisSessionRef = useRef(false)
   const suppressedByOnboardingThisSessionRef = useRef(false)
-  const appRailIntroDecidedRef = useRef(false)
 
   const activeModal = useAppStoreKey('activeModal')
   const settings = useAppStoreKey('settings')
@@ -137,9 +133,6 @@ export function useOnboardingAndFeatureTips() {
     if (!isMainWindow()) {
       return
     }
-    if (persistedUIReady && settings?.experimentalAppRail === true) {
-      appRailIntroDecidedRef.current = true
-    }
     const featureTipsDecision = getFeatureTipsAppOpenDecision({
       activeModal,
       cliInstalled: featureTipCliInstalled,
@@ -164,23 +157,6 @@ export function useOnboardingAndFeatureTips() {
       return
     }
 
-    if (featureTipsDecision.kind === 'idle') {
-      // Decided once, at the first launch moment with no tip due, so it never pops up mid-session.
-      if (appRailIntroDecidedRef.current) {
-        return
-      }
-      appRailIntroDecidedRef.current = true
-      if (
-        !isWebClientLocation() &&
-        !isPairedWebClientWindow() &&
-        isAppRailIntroAudience(useAppStore.getState())
-      ) {
-        promptedThisSessionRef.current = true
-        void openAppRailIntro().catch(console.error)
-      }
-      return
-    }
-
     if (featureTipsDecision.kind !== 'open') {
       return
     }
@@ -195,8 +171,8 @@ export function useOnboardingAndFeatureTips() {
     }
 
     promptedThisSessionRef.current = true
-    if (featureTipsDecision.tipId === 'orca-cli') {
-      trackOrcaCliFeatureTipShown('app_open')
+    if (featureTipsDecision.tipId === 'ceruden-cli') {
+      trackCerudenCliFeatureTipShown('app_open')
     } else if (featureTipsDecision.tipId === 'cmd-j-palette') {
       trackCmdJPaletteFeatureTipShown('app_open')
     } else if (featureTipsDecision.tipId === 'chat-ui-here' && chatUiLaunchTipVariant) {

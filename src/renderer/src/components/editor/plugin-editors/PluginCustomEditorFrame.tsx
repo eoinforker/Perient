@@ -290,7 +290,7 @@ export default function PluginCustomEditorFrame({
               )
             : t(
                 'auto.components.editor.PluginCustomEditorFrame.editsHeld',
-                '{{value0}} is sending changes too quickly; Orca applies the latest one shortly.',
+                '{{value0}} is sending changes too quickly; Ceruden applies the latest one shortly.',
                 { value0: editor.title }
               )}
         </div>
@@ -298,7 +298,7 @@ export default function PluginCustomEditorFrame({
         <div className="border-b border-border px-3 py-1.5 text-xs text-muted-foreground">
           {t(
             'auto.components.editor.PluginCustomEditorFrame.largeFile',
-            'Large file — may take a moment.'
+            'Large file: may take a moment.'
           )}
         </div>
       ) : null}

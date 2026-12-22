@@ -104,7 +104,7 @@ export function useMobileSessionPresentation(scope: MobileSessionBulkCloseModel)
           (sessionPlaceLabel(scope.worktreeName, scope.worktreeBranch, scope.worktreeRepo) ??
           mobileSessionStatusLabel('connected', t))
       : statusLine.withRetrySuffix
-        ? t('session.presentation.tapToRetry', '{{status}} — tap to retry', {
+        ? t('session.presentation.tapToRetry', '{{status}}, tap to retry', {
             status: statusLine.label
           })
         : statusLine.label

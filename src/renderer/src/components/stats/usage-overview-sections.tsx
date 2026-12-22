@@ -277,7 +277,7 @@ export function ProviderUsageRow({
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-2">
             <h5 className="truncate text-sm font-semibold text-foreground">{provider.label}</h5>
-            <Badge variant={statusVariant}>{stateKnown ? status : '—'}</Badge>
+            <Badge variant={statusVariant}>{stateKnown ? status : '-'}</Badge>
           </div>
           <p className="mt-1 truncate text-xs text-muted-foreground">
             {provider.topModel ??

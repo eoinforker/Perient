@@ -147,7 +147,7 @@ it('uses the active duration notation in verbose chips, warning pools, expiry an
   expect(view.getByText('90% 47m')).toBeTruthy()
   expect(view.getByText('90% 5h (47m)')).toBeTruthy()
   expect(view.getByText('Next expires in 47m')).toBeTruthy()
-  expect(view.getByText('5 hours — resets in 47m')).toBeTruthy()
+  expect(view.getByText('5 hours - resets in 47m')).toBeTruthy()
 
   await selectLanguage('fr')
   expect(view.getByText(/^90\s*% 47min$/)).toBeTruthy()

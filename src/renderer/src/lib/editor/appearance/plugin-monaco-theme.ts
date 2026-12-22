@@ -1,6 +1,7 @@
 import type * as Monaco from 'monaco-editor'
 import type { PluginThemeTokenColorRule } from '../../../../../shared/plugins/artifacts/plugin-theme-artifact'
 import { pluginMonacoTokenRules } from './plugin-monaco-token-rules'
+import { CERUDEN_TOKEN_COLORS } from './ceruden-code-colors'
 import type { ColorProbe } from '../../../app-shell/appearance/plugin-theme-tokens'
 import { contrastRatio, over, type Rgba } from '../../../../../shared/color/rgba-contrast'
 
@@ -31,6 +32,13 @@ const MONACO_OPT_IN_COLORS: readonly (readonly [string, string, string])[] = [
   ['textLink.foreground', '--text-link', '--text-link'],
   ['textLink.activeForeground', '--text-link', '--text-link']
 ]
+
+const BRACKET_DEPTHS = 6
+const SCROLLBAR_ALPHAS = [
+  ['background', 0.08],
+  ['hoverBackground', 0.16],
+  ['activeBackground', 0.24]
+] as const
 
 function hex([r, g, b, a]: Rgba): string {
   const byte = (value: number): string =>
@@ -107,6 +115,13 @@ export function derivePluginMonacoTheme(input: {
     'editor.selectionBackground': hex(selection),
     'editor.inactiveSelectionBackground': hex(inactive)
   }
+  for (const [state, alpha] of SCROLLBAR_ALPHAS) {
+    colors[`scrollbarSlider.${state}`] = hex([foreground[0], foreground[1], foreground[2], alpha])
+  }
+  // Why: the stock bracket rainbow ignores the theme's own hues.
+  for (let depth = 1; depth <= BRACKET_DEPTHS; depth += 1) {
+    colors[`editorBracketHighlight.foreground${depth}`] = hex(depth % 2 ? muted : foreground)
+  }
   if (accent) {
     colors['editor.lineHighlightBackground'] = hex(accent)
   }
@@ -123,10 +138,13 @@ export function derivePluginMonacoTheme(input: {
       colors[key] = hex(value)
     }
   }
+  const tokenColors = input.tokenColors?.length
+    ? input.tokenColors
+    : CERUDEN_TOKEN_COLORS[input.base]
   const data: Monaco.editor.IStandaloneThemeData = {
     base: input.base === 'dark' ? 'vs-dark' : 'vs',
     inherit: true,
-    rules: pluginMonacoTokenRules(input.tokenColors ?? [], (value) => {
+    rules: pluginMonacoTokenRules(tokenColors, (value) => {
       const parsed = input.probe(value)
       if (!parsed) {
         return null
@@ -143,5 +161,5 @@ export function derivePluginMonacoTheme(input: {
     }),
     colors
   }
-  return { name: `orca-plugin-${hashThemeContent(JSON.stringify(data))}`, data }
+  return { name: `ceruden-plugin-${hashThemeContent(JSON.stringify(data))}`, data }
 }

@@ -1,12 +1,15 @@
 import { ArrowRight, BookOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { useOrcaProfileAuthStatusRefresh } from '@/components/orca-profiles/use-orca-profile-auth-status-refresh'
+import { useCerudenProfileAuthStatusRefresh } from '@/components/ceruden-profiles/use-ceruden-profile-auth-status-refresh'
 import { useTranslate } from '@/i18n/use-translate'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { SettingsSwitchRow } from '../../form-controls/SettingsFormControls'
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../../../orca-profiles/OrcaSignInProgress'
+import {
+  CerudenSignInButton,
+  CerudenSignInWaitNotice
+} from '../../../ceruden-profiles/CerudenSignInProgress'
 import type { SettingsHostScope } from '../../host-scope/settings-host-scope'
 import {
   getHostSettingUnsupportedNote,
@@ -29,7 +32,7 @@ export function ShareSkillsSettingsPane({
   const openSkillsSharedLinks = appStoreActions.openSkillsSharedLinks
   const settings = useAppStoreKey('settings')
   const updateSettings = appStoreActions.updateSettings
-  const authStatus = useAppStoreKey('orcaProfileAuthStatus')
+  const authStatus = useAppStoreKey('cerudenProfileAuthStatus')
   const signedIn = authStatus?.state === 'connected'
   const isWebClient = isWebClientLocation()
   const hostLabel = usePickedSettingsHostName() ?? getLocalExecutionHostLabel()
@@ -82,7 +85,7 @@ export function ShareSkillsSettingsPane({
     )
   }
 
-  useOrcaProfileAuthStatusRefresh()
+  useCerudenProfileAuthStatusRefresh()
 
   const steps: HowToStep[] = [
     {
@@ -131,7 +134,7 @@ export function ShareSkillsSettingsPane({
         <SettingsSwitchRow
           label={t(
             'auto.components.settings.shareSkills.allowAgentPublishing',
-            'Allow agents and the Orca CLI to publish skill links'
+            'Allow agents and the Ceruden CLI to publish skill links'
           )}
           description={agentSharingDescription()}
           checked={agentSharingEnabled}
@@ -166,22 +169,22 @@ export function ShareSkillsSettingsPane({
                 {isWebClient
                   ? t(
                       'auto.components.settings.shareSkills.signInWebDescription',
-                      'Publishing and link management are available in the Orca desktop app.'
+                      'Publishing and link management are available in the Ceruden desktop app.'
                     )
                   : t(
                       'auto.components.settings.shareSkills.signInDescription',
-                      'Use your Orca account to publish bundles and manage their links. Recipients do not need an account.'
+                      'Use your Ceruden account to publish bundles and manage their links. Recipients do not need an account.'
                     )}
               </p>
             </div>
             {!isWebClient ? (
-              <OrcaSignInButton size="sm" disabled={authStatus?.configured !== true}>
+              <CerudenSignInButton size="sm" disabled={authStatus?.configured !== true}>
                 {authStatus?.state === 'reconnect-required'
                   ? t('auto.components.settings.shareSkills.signInAgain', 'Sign in again')
-                  : t('auto.components.settings.shareSkills.signIn', 'Sign in to Orca')}
-              </OrcaSignInButton>
+                  : t('auto.components.settings.shareSkills.signIn', 'Sign in to Ceruden')}
+              </CerudenSignInButton>
             ) : null}
-            {!isWebClient ? <OrcaSignInWaitNotice className="basis-full" /> : null}
+            {!isWebClient ? <CerudenSignInWaitNotice className="basis-full" /> : null}
           </section>
         ) : null}
 

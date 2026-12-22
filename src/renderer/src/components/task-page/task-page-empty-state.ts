@@ -18,13 +18,10 @@ export function getRepoBackedTaskEmptyState(
 ): RepoBackedTaskEmptyState {
   if (args.selectedRepoCount === 0) {
     return {
-      title: t(
-        'auto.components.taskPageEmptyState.noProjectSourcesTitle',
-        'No project sources selected'
-      ),
+      title: t('taskPage.empty.noProjectsTitle', 'No projects to show tasks from'),
       description: t(
-        'auto.components.taskPageEmptyState.noProjectSourcesDescription',
-        'Select at least one project source so Orca knows which host/account to fetch tasks from.'
+        'taskPage.empty.noProjectsDescription',
+        'Pick a project above. Only projects with a GitHub or GitLab remote are listed.'
       )
     }
   }
@@ -67,4 +64,13 @@ export function getRepoBackedTaskEmptyState(
         )
       }
   }
+}
+
+export function getEmptyProjectListLabel(query: string, t: Translate = translate): string {
+  return query.trim()
+    ? t('auto.components.task.project.source.combobox.noMatches', 'No projects match your search.')
+    : t(
+        'taskPage.empty.noRemoteProjects',
+        'None of your projects has a GitHub or GitLab remote yet.'
+      )
 }

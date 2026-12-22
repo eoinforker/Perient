@@ -1,0 +1,123 @@
+// Pure conversions between Boat's answers and what a runtime record stores.
+import { posix } from 'node:path'
+import type {
+  EphemeralVmRecipeContext,
+  EphemeralVmRecipeStartFailure
+} from '../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-runner'
+import {
+  EphemeralVmFailureError,
+  ephemeralVmFailure,
+  ephemeralVmFailureFromError,
+  type EphemeralVmFailure
+} from '../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-failure-copy'
+import type { EphemeralVmRecipeResult } from '../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipes'
+import type { CloudComputerPreferences } from '../../shared/cloud-computer/cloud-computer'
+import { BoatApiError } from './boat-api-errors'
+import { ProjectCopyError } from './cloud-computer-project-copy'
+
+export function ttlSecondsOf(preferences: CloudComputerPreferences): number | null {
+  return preferences.stopAfterHours === null ? null : preferences.stopAfterHours * 3600
+}
+
+export function machineName(context: EphemeralVmRecipeContext): string {
+  return (context.workspaceName?.trim() || folderName(context.repoPath)).slice(0, 60)
+}
+
+export function folderName(repoPath: string): string {
+  const base = posix.basename(repoPath.replaceAll('\\', '/'))
+  // A leading dot or dash would hide the folder or read as a flag.
+  return base.replace(/[^\w.-]+/g, '-').replace(/^[.-]+/, '') || 'project'
+}
+
+export function parseEndpoint(
+  endpoint: string | null | undefined
+): { host: string; port: number } | null {
+  const match = /^\[?([^\]]+?)\]?:(\d{1,5})$/.exec(endpoint ?? '')
+  const port = Number(match?.[2])
+  return match && port > 0 && port <= 65_535 ? { host: match[1], port } : null
+}
+
+export function parseHostKey(line: string): { keyType: string; key: Buffer } | null {
+  const [keyType, encoded] = line.trim().split(/\s+/)
+  const key = Buffer.from(encoded ?? '', 'base64')
+  // The blob repeats its own type; a mismatch means the line isn't a host key.
+  const nameLength = key.length > 4 ? key.readUInt32BE(0) : 0
+  return keyType && key.subarray(4, 4 + nameLength).toString('ascii') === keyType
+    ? { keyType, key }
+    : null
+}
+
+export function readUserData(
+  result: EphemeralVmRecipeResult | undefined,
+  key: string
+): string | null {
+  const value = result?.userData?.[key]
+  return typeof value === 'string' && value ? value : null
+}
+
+export function sandboxIdOf(result: EphemeralVmRecipeResult | undefined): string {
+  const id = readUserData(result, 'sandboxId')
+  if (!id) {
+    throw new EphemeralVmFailureError(ephemeralVmFailure('cloudComputerGone'))
+  }
+  return id
+}
+
+export function projectRootOf(result: EphemeralVmRecipeResult | undefined): string {
+  if (!result || !('connection' in result)) {
+    throw new EphemeralVmFailureError(ephemeralVmFailure('cloudComputerGone'))
+  }
+  return result.connection.projectRoot
+}
+
+export function logger(onStderr: ((chunk: string) => void) | undefined) {
+  const lines: string[] = []
+  return {
+    write(line: string): void {
+      if (lines.at(-1) !== line) {
+        lines.push(line)
+        onStderr?.(`${line}\n`)
+      }
+    },
+    text: (): string => lines.join('\n')
+  }
+}
+
+export function toFailure(error: unknown): EphemeralVmFailure {
+  if (error instanceof BoatApiError) {
+    if (error.status === 401) {
+      return ephemeralVmFailure('cloudComputerKeyRejected')
+    }
+    if (error.status === 404) {
+      return ephemeralVmFailure('cloudComputerGone')
+    }
+    if (error.status === 402) {
+      return ephemeralVmFailure('cloudComputerBilling')
+    }
+    if (error.status === null) {
+      return ephemeralVmFailure('cloudComputerOffline')
+    }
+    return { error: `Boat: ${error.message}` }
+  }
+  if (error instanceof ProjectCopyError) {
+    return { error: error.message }
+  }
+  return ephemeralVmFailureFromError(error)
+}
+
+export function startFailure(
+  context: EphemeralVmRecipeContext,
+  error: unknown,
+  stderr: string
+): EphemeralVmRecipeStartFailure {
+  const cancelled = error instanceof Error && error.name === 'AbortError'
+  return {
+    ok: false,
+    context,
+    stdout: '',
+    stderr,
+    exitCode: null,
+    signal: null,
+    ...(cancelled ? ephemeralVmFailure('provisionCancelled') : toFailure(error))
+  }
+}

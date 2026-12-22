@@ -65,7 +65,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     paddingHorizontal: spacing.lg,
     height: ACTIVITY_UNREAD_TOGGLE_HEIGHT,
     borderRadius: radii.pill,
-    backgroundColor: colors.textPrimary,
+    backgroundColor: colors.surfaceBright,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.16,

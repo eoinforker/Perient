@@ -2,8 +2,8 @@ import { shell, type WebContents } from 'electron'
 import { normalizeExternalBrowserUrl } from '../../../shared/browser/navigation/browser-url'
 import { isRendererDocumentNavigation } from './renderer-document-navigation'
 
-// Allow only Orca's plain support address (no query string, headers, or other recipients).
-const ALLOWED_PRIVILEGED_MAILTO_URLS = new Set(['mailto:help@stably.ai'])
+// Allow only Ceruden's plain support address (no query string, headers, or other recipients).
+const ALLOWED_PRIVILEGED_MAILTO_URLS = new Set(['mailto:help@ceruden.com'])
 
 export function normalizePrivilegedExternalUrl(rawUrl: string): string | null {
   const trimmed = rawUrl.trim()
@@ -13,7 +13,7 @@ export function normalizePrivilegedExternalUrl(rawUrl: string): string | null {
   return normalizeExternalBrowserUrl(rawUrl)
 }
 
-/** Keep remote documents from inheriting an Orca window's privileged preload. */
+/** Keep remote documents from inheriting a Ceruden window's privileged preload. */
 export function installPrivilegedWindowNavigationPolicy(contents: WebContents): void {
   contents.setWindowOpenHandler(({ url }) => {
     const externalUrl = normalizePrivilegedExternalUrl(url)

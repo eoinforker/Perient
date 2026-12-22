@@ -64,7 +64,7 @@ function provenanceBadge(
   if (props.source?.kind === 'bundled') {
     return (
       <Badge variant="outline">
-        {t('auto.components.settings.PluginConsentProvenance.bundled', 'Bundled with Orca')}
+        {t('auto.components.settings.PluginConsentProvenance.bundled', 'Bundled with Ceruden')}
       </Badge>
     )
   }
@@ -120,7 +120,7 @@ export function PluginConsentProvenance(props: PluginConsentProvenanceProps): Re
                 pinned ??
                 t(
                   'auto.components.settings.PluginConsentProvenance.localCommit',
-                  'Local folder — no commit'
+                  'Local folder: no commit'
                 )
               }
               fullValue={source.resolvedCommit ?? undefined}

@@ -1,7 +1,7 @@
 import type { RemoteServerPairingFailureFields } from '../pairing/remote-server-pairing-failure-copy'
 import type { SecurePathHardeningReport } from '../../secure-storage/secure-path-hardening-report'
 import type * as core0 from './runtime-environment-store-operations'
-import type * as core1 from './runtime-environment-managed-orcad-operations'
+import type * as core1 from './runtime-environment-managed-cerudend-operations'
 import type * as core2 from './runtime-environment-ssh-access-operations'
 import type * as core3 from './runtime-environment-wsl-host-operations'
 import type * as core4 from './runtime-environment-resume-pairing-operations'
@@ -35,24 +35,24 @@ export type EnvironmentStoreCommand =
     }
   | { operation: 'markEnvironmentUsed'; args: Parameters<typeof core0.markEnvironmentUsed> }
   | {
-      operation: 'addManagedOrcadEnvironment'
-      args: Parameters<typeof core1.addManagedOrcadEnvironment>
+      operation: 'addManagedCerudendEnvironment'
+      args: Parameters<typeof core1.addManagedCerudendEnvironment>
     }
   | {
-      operation: 'removeManagedOrcadEnvironment'
-      args: Parameters<typeof core1.removeManagedOrcadEnvironment>
+      operation: 'removeManagedCerudendEnvironment'
+      args: Parameters<typeof core1.removeManagedCerudendEnvironment>
     }
   | {
-      operation: 'refreshManagedOrcadPairing'
-      args: Parameters<typeof core1.refreshManagedOrcadPairing>
+      operation: 'refreshManagedCerudendPairing'
+      args: Parameters<typeof core1.refreshManagedCerudendPairing>
     }
   | {
-      operation: 'moveManagedOrcadLocalPort'
-      args: Parameters<typeof core1.moveManagedOrcadLocalPort>
+      operation: 'moveManagedCerudendLocalPort'
+      args: Parameters<typeof core1.moveManagedCerudendLocalPort>
     }
   | {
-      operation: 'recordManagedOrcadMigration'
-      args: Parameters<typeof core1.recordManagedOrcadMigration>
+      operation: 'recordManagedCerudendMigration'
+      args: Parameters<typeof core1.recordManagedCerudendMigration>
     }
   | {
       operation: 'prepareRuntimeEnvironmentSshAccessLink'
@@ -127,24 +127,24 @@ export type EnvironmentStoreSuccess =
     }
   | { operation: 'markEnvironmentUsed'; value: ReturnType<typeof core0.markEnvironmentUsed> }
   | {
-      operation: 'addManagedOrcadEnvironment'
-      value: ReturnType<typeof core1.addManagedOrcadEnvironment>
+      operation: 'addManagedCerudendEnvironment'
+      value: ReturnType<typeof core1.addManagedCerudendEnvironment>
     }
   | {
-      operation: 'removeManagedOrcadEnvironment'
-      value: ReturnType<typeof core1.removeManagedOrcadEnvironment>
+      operation: 'removeManagedCerudendEnvironment'
+      value: ReturnType<typeof core1.removeManagedCerudendEnvironment>
     }
   | {
-      operation: 'refreshManagedOrcadPairing'
-      value: ReturnType<typeof core1.refreshManagedOrcadPairing>
+      operation: 'refreshManagedCerudendPairing'
+      value: ReturnType<typeof core1.refreshManagedCerudendPairing>
     }
   | {
-      operation: 'moveManagedOrcadLocalPort'
-      value: ReturnType<typeof core1.moveManagedOrcadLocalPort>
+      operation: 'moveManagedCerudendLocalPort'
+      value: ReturnType<typeof core1.moveManagedCerudendLocalPort>
     }
   | {
-      operation: 'recordManagedOrcadMigration'
-      value: ReturnType<typeof core1.recordManagedOrcadMigration>
+      operation: 'recordManagedCerudendMigration'
+      value: ReturnType<typeof core1.recordManagedCerudendMigration>
     }
   | {
       operation: 'prepareRuntimeEnvironmentSshAccessLink'

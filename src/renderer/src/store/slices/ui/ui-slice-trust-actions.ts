@@ -1,48 +1,58 @@
 import { findLastVisitedLiveWorkspaceId } from './workspace-navigation-history'
 import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
 import { getSetupScriptPromptDismissalKey } from '../../../runtime/repo-hooks/setup-script-prompt'
-import { syncPairedHostOrcaHookTrustMutation } from '../../../runtime/repo-hooks/remote-orca-hook-trust'
+import { syncPairedHostCerudenHookTrustMutation } from '../../../runtime/repo-hooks/remote-ceruden-hook-trust'
 import {
-  withOrcaHookRepoAlwaysTrusted,
-  withOrcaHookScriptConfirmed
-} from '../../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+  withCerudenHookRepoAlwaysTrusted,
+  withCerudenHookScriptConfirmed
+} from '../../../../../shared/workspace-setup/hooks/ceruden-hook-trust-entries'
 
 export function createUiTrustActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
   return {
-    trustedOrcaHooks: {},
-    markOrcaHookScriptConfirmed: (repoId, kind, contentHash, hostId) => {
+    trustedCerudenHooks: {},
+    markCerudenHookScriptConfirmed: (repoId, kind, contentHash, hostId) => {
       set((s) => {
-        const next = withOrcaHookScriptConfirmed(s.trustedOrcaHooks, repoId, kind, contentHash)
-        if (next === s.trustedOrcaHooks) {
+        const next = withCerudenHookScriptConfirmed(
+          s.trustedCerudenHooks,
+          repoId,
+          kind,
+          contentHash
+        )
+        if (next === s.trustedCerudenHooks) {
           return s
         }
-        window.api.ui.set({ trustedOrcaHooks: next }).catch(console.error)
-        return { trustedOrcaHooks: next }
+        window.api.ui.set({ trustedCerudenHooks: next }).catch(console.error)
+        return { trustedCerudenHooks: next }
       })
-      syncPairedHostOrcaHookTrustMutation(hostId, { action: 'confirm', repoId, kind, contentHash })
-    },
-    markOrcaHookRepoAlwaysTrusted: (repoId, hostId) => {
-      set((s) => {
-        const next = withOrcaHookRepoAlwaysTrusted(s.trustedOrcaHooks, repoId)
-        if (next === s.trustedOrcaHooks) {
-          return s
-        }
-        window.api.ui.set({ trustedOrcaHooks: next }).catch(console.error)
-        return { trustedOrcaHooks: next }
+      syncPairedHostCerudenHookTrustMutation(hostId, {
+        action: 'confirm',
+        repoId,
+        kind,
+        contentHash
       })
-      syncPairedHostOrcaHookTrustMutation(hostId, { action: 'alwaysTrust', repoId })
     },
-    clearOrcaHookTrustForRepo: (repoId, hostId, options) => {
+    markCerudenHookRepoAlwaysTrusted: (repoId, hostId) => {
       set((s) => {
-        if (!(repoId in s.trustedOrcaHooks)) {
+        const next = withCerudenHookRepoAlwaysTrusted(s.trustedCerudenHooks, repoId)
+        if (next === s.trustedCerudenHooks) {
           return s
         }
-        const next = { ...s.trustedOrcaHooks }
+        window.api.ui.set({ trustedCerudenHooks: next }).catch(console.error)
+        return { trustedCerudenHooks: next }
+      })
+      syncPairedHostCerudenHookTrustMutation(hostId, { action: 'alwaysTrust', repoId })
+    },
+    clearCerudenHookTrustForRepo: (repoId, hostId, options) => {
+      set((s) => {
+        if (!(repoId in s.trustedCerudenHooks)) {
+          return s
+        }
+        const next = { ...s.trustedCerudenHooks }
         delete next[repoId]
-        window.api.ui.set({ trustedOrcaHooks: next }).catch(console.error)
-        return { trustedOrcaHooks: next }
+        window.api.ui.set({ trustedCerudenHooks: next }).catch(console.error)
+        return { trustedCerudenHooks: next }
       })
-      syncPairedHostOrcaHookTrustMutation(hostId, { action: 'clear', repoId }, options)
+      syncPairedHostCerudenHookTrustMutation(hostId, { action: 'clear', repoId }, options)
     },
     setupScriptPromptDismissedRepoIds: [],
     dismissSetupScriptPrompt: (repoHostIdentity) =>

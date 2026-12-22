@@ -86,7 +86,7 @@ export function queuedMessageCardCaption(
         return card.waitsForAgent
           ? t(
               'components.native-chat.queuedMessages.pausedSendFailedWaiting',
-              "Couldn't send — press Send to retry once the agent finishes."
+              "Couldn't send, press Send to retry once the agent finishes."
             )
           : t('components.native-chat.queuedMessages.couldNotSend', "Couldn't send")
       }

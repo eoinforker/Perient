@@ -1,6 +1,19 @@
 {
   "fill": {
-    "automatic-gradient": "extended-gray:0.00000,1.00000"
+    "linear-gradient": [
+      "srgb:0.76471,0.92549,1.00000,1.00000",
+      "srgb:0.12157,0.59608,0.89412,1.00000"
+    ],
+    "orientation": {
+      "start": {
+        "x": 0.5,
+        "y": 0
+      },
+      "stop": {
+        "x": 0.5,
+        "y": 1
+      }
+    }
   },
   "groups": [
     {

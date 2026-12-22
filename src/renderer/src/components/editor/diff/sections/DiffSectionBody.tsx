@@ -27,7 +27,7 @@ import {
   PLUGIN_SYNTAX_EDITOR_OPTIONS,
   applyModelLanguage
 } from '@/lib/monaco-languages/plugin-syntax-editor-options'
-import { useMonacoTheme } from '@/lib/editor/appearance/use-monaco-theme'
+import { useDiffMonacoTheme } from '../monaco-view/use-diff-monaco-theme'
 import { wholeFileDiffTintClass } from '../monaco-view/whole-file-diff-tint'
 import { monacoTypographyOptions } from '@/lib/editor/appearance/editor-typography'
 import type { EditorTypography } from '../../../../../../shared/editor/editor-typography'
@@ -75,9 +75,9 @@ export function DiffSectionBody({
 }: DiffSectionBodyProps): React.JSX.Element {
   const t = useTranslate()
   const language = usePluginSyntaxLanguage(section.path, coreLanguage)
-  const monacoTheme = useMonacoTheme(isDark)
   const renderLimit = section.largeDiffRenderLimit?.limited ? section.largeDiffRenderLimit : null
   const diffEditorRef = useRef<editor.IStandaloneDiffEditor | null>(null)
+  const monacoTheme = useDiffMonacoTheme(diffEditorRef, isDark)
   const wordWrapOptionsSubRef = useRef<{ dispose: () => void } | null>(null)
   const wordWrapMountFrameRef = useRef(0)
   const diffWordWrapRef = useRef(diffWordWrap)

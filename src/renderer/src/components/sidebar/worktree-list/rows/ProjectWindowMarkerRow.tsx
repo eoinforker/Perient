@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { AgentQuestionIcon } from '@/components/agent/status/AgentQuestionIcon'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
 import { RepoIconGlyph } from '@/components/repo/repo-icon'
-import { RepoMark } from '@/components/repo/RepoMark'
+import { ProjectFolder } from '@/components/repo/ProjectFolder'
 import {
   ContextMenu,
   ContextMenuContent,
@@ -284,10 +284,10 @@ export const ProjectWindowMarkerRowView = React.memo(function ProjectWindowMarke
           <div className="flex min-w-0 items-center gap-1.5">
             <div
               data-window-marker-avatar=""
-              className="flex size-4 shrink-0 items-center justify-center rounded-[4px] text-muted-foreground"
+              className="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-[4px] text-muted-foreground"
             >
               {row.repo?.badgeColor ? (
-                <RepoMark repo={row.repo} size="md" />
+                <ProjectFolder repo={row.repo} />
               ) : row.repo ? (
                 <RepoIconGlyph
                   repoIcon={row.repo.repoIcon}

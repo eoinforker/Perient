@@ -1,0 +1,97 @@
+import { afterEach, describe, expect, it } from 'vitest'
+import { installFakeAppEnvironment } from '../../../../config/scripts/test-runtime/environment/vitest-host-ports-setup'
+import { hasAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
+import {
+  allowsPlaintextCerudenCloudSession,
+  getCerudenCloudAuthConfig,
+  getCerudenPushGatewayUrl,
+  isCerudenCloudDevAuthEnabled
+} from './profile-cloud-auth-config'
+
+const DEV_OVERRIDES = {
+  CERUDEN_CLOUD_API_URL: 'http://127.0.0.1:8787',
+  CERUDEN_CLOUD_CLIENT_ID: 'local-client',
+  CERUDEN_CLOUD_DEV_AUTH: '1',
+  CERUDEN_CLOUD_ALLOW_PLAINTEXT_SESSION: '1'
+}
+
+describe('Ceruden cloud auth config read from the installed app environment', () => {
+  afterEach(() => installFakeAppEnvironment())
+
+  it('refuses dev auth, plaintext sessions, HTTP endpoints, and defaults to unconfigured in a packaged host', () => {
+    installFakeAppEnvironment({ isPackaged: () => true })
+
+    expect(isCerudenCloudDevAuthEnabled(DEV_OVERRIDES)).toBe(false)
+    expect(allowsPlaintextCerudenCloudSession(DEV_OVERRIDES)).toBe(false)
+    expect(getCerudenCloudAuthConfig(DEV_OVERRIDES)).toEqual({
+      configured: false,
+      setupMessage: 'Ceruden Cloud sign-in is not configured for this build.'
+    })
+    expect(getCerudenPushGatewayUrl({ CERUDEN_PUSH_GATEWAY_URL: 'http://127.0.0.1:9000' })).toBe('')
+    expect(getCerudenPushGatewayUrl({})).toBe('')
+    expect(getCerudenCloudAuthConfig({})).toEqual({
+      configured: false,
+      setupMessage: 'Ceruden Cloud sign-in is not configured for this build.'
+    })
+    expect(
+      getCerudenCloudAuthConfig({
+        PERIENT_CLOUD_LOGIN_URL: 'https://login.perient.example',
+        PERIENT_CLOUD_RELAY_URL: 'https://relay.perient.example'
+      })
+    ).toMatchObject({
+      configured: true,
+      config: {
+        apiBaseUrl: 'https://login.perient.example',
+        relayDirectorUrl: 'https://relay.perient.example',
+        clientId: 'ceruden-desktop'
+      }
+    })
+    expect(
+      getCerudenPushGatewayUrl({ PERIENT_PUSH_GATEWAY_URL: 'https://push.perient.example' })
+    ).toBe('https://push.perient.example')
+  })
+
+  it('allows the dev overrides in an unpackaged host', () => {
+    installFakeAppEnvironment({ isPackaged: () => false })
+
+    expect(isCerudenCloudDevAuthEnabled(DEV_OVERRIDES)).toBe(true)
+    expect(allowsPlaintextCerudenCloudSession(DEV_OVERRIDES)).toBe(true)
+    expect(getCerudenCloudAuthConfig(DEV_OVERRIDES)).toMatchObject({
+      configured: true,
+      config: {
+        apiBaseUrl: 'http://127.0.0.1:8787',
+        relayDirectorUrl: '',
+        clientId: 'local-client'
+      }
+    })
+    expect(getCerudenCloudAuthConfig({})).toMatchObject({ configured: false })
+  })
+
+  it('ignores PERIENT_CLOUD_* and CERUDEN_CLOUD_* env overrides in a packaged managed host', () => {
+    installFakeAppEnvironment({ isPackaged: () => true })
+
+    expect(
+      getCerudenCloudAuthConfig(
+        {
+          PERIENT_CLOUD_LOGIN_URL: 'https://spoofed.example.com',
+          CERUDEN_CLOUD_API_URL: 'https://spoofed.example.com',
+          CERUDEN_CLOUD_CLIENT_ID: 'spoofed-client'
+        },
+        true,
+        true
+      )
+    ).toEqual({
+      configured: false,
+      setupMessage: 'Ceruden Cloud sign-in is not configured for this build.'
+    })
+  })
+
+  it('reads as unpackaged when no app environment is installed, as a bare Node import did', () => {
+    // Test setup installs a fake environment, and there is no uninstall API.
+    Reflect.deleteProperty(globalThis, Symbol.for('ceruden.host.appEnvironment'))
+    expect(hasAppEnvironment()).toBe(false)
+
+    expect(isCerudenCloudDevAuthEnabled(DEV_OVERRIDES)).toBe(true)
+    expect(getCerudenCloudAuthConfig({})).toMatchObject({ configured: false })
+  })
+})

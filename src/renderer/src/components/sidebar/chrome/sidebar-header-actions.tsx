@@ -111,8 +111,7 @@ export function SidebarHeaderActions({
   inboxShowing = false,
   activityOptionsTarget,
   projectScoped = false,
-  windowScoped = false,
-  activityBell
+  windowScoped = false
 }: {
   onWorkspaceBoardMenuOpenChange: (open: boolean) => void
   agentsViewActive?: boolean
@@ -121,8 +120,6 @@ export function SidebarHeaderActions({
   activityOptionsTarget?: React.Ref<HTMLDivElement>
   projectScoped?: boolean
   windowScoped?: boolean
-  /** Always-visible activity bell, placed beside New workspace so hover-only controls leave no gap. */
-  activityBell?: React.ReactNode
 }): React.JSX.Element {
   const hideAddProject = projectScoped || windowScoped
   const openMenusRef = useRef({ options: false, addProject: false })
@@ -162,7 +159,7 @@ export function SidebarHeaderActions({
         className={
           inboxShowing
             ? 'flex h-6 shrink-0 items-center gap-1'
-            : cn('flex size-6 shrink-0 items-center', reveal)
+            : cn('flex size-6 shrink-0 items-center', !agentsViewActive && reveal)
         }
       >
         {agentsViewActive ? null : (
@@ -184,7 +181,6 @@ export function SidebarHeaderActions({
             </div>
           )}
           <div className="relative -mr-2 flex shrink-0 items-center gap-0.5 bg-worktree-sidebar pr-2">
-            {activityBell}
             <NewWorkspaceButton
               preserveWorkspaceBoardOpen
               projectScoped={projectScoped}

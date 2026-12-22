@@ -20,10 +20,10 @@ export function terminalPreviewUnavailableMessage(
   return isRemote
     ? t(
         'dashboardPopout.terminal.remotePreviewUnavailable',
-        'No preview for this remote session — open the workspace to view the terminal.'
+        'No preview for this remote session. Open the workspace to view the terminal.'
       )
     : t(
         'dashboardPopout.terminal.previewUnavailable',
-        'No preview available — open the workspace to view this agent.'
+        'No preview available: open the workspace to view this agent.'
       )
 }

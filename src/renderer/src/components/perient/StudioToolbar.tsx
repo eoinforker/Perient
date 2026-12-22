@@ -116,7 +116,7 @@ export function StudioToolbar({
     : canSendDirect === false
       ? t(
           'perient.studio.action.copyFallbackTooltip',
-          'No active agent session — copies edits and notes to clipboard'
+          'No active agent session, copies edits and notes to clipboard'
         )
       : actionLabel
 
@@ -248,7 +248,7 @@ export function StudioToolbar({
                 onClick={onToggleCanvas}
               >
                 <LayoutGrid className="size-3" />
-                <span>{t('ceruden.studio.toolbar.canvas', 'Canvas')}</span>
+                <span>{t('perient.design.title', 'Design')}</span>
               </button>
             ) : null}
           </div>

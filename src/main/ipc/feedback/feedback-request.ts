@@ -5,7 +5,7 @@ import type {
   FeedbackRequestFailure
 } from '../../../shared/feedback/feedback-submit-contract'
 
-// Perient does not host a feedback relay; leave empty so reports never post to upstream orca.dev.
+// Perient does not host a feedback relay; leave empty so reports never post to upstream ceruden.com.
 export const FEEDBACK_API_URL = ''
 export const FEEDBACK_ISSUES_URL = 'https://github.com/eoinforker/ceruden/issues'
 export const FEEDBACK_UNCONFIGURED_ERROR = `In-app feedback submission is disabled. Please open an issue at ${FEEDBACK_ISSUES_URL}.`
@@ -106,7 +106,7 @@ function feedbackRequestBodyInit(body: FeedbackSubmitBody): Pick<RequestInit, 'b
     formData.append(
       'diagnosticBundleFile',
       new Blob([body.diagnosticBundle.content], { type: DIAGNOSTIC_BUNDLE_CONTENT_TYPE }),
-      `orca-diagnostics-${body.diagnosticBundle.bundleSubmissionId}.ndjson`
+      `ceruden-diagnostics-${body.diagnosticBundle.bundleSubmissionId}.ndjson`
     )
   }
   appendFeedbackImagesToFormData(formData, body.images ?? [])

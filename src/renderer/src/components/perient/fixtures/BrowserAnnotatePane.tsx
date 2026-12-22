@@ -106,7 +106,7 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
         />
       </div>
 
-      {/* Simulated live target web app inside Orca's browser pane */}
+      {/* Simulated live target web app inside Ceruden's browser pane */}
       <div
         ref={boundsRef}
         className="relative flex min-h-0 flex-1 flex-col overflow-hidden"
@@ -119,7 +119,7 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
                 : isDarkSheet
                   ? '#141517'
                   : '#f7f7f5',
-          color: variant === 'hazel' ? '#f5efe2' : isDarkSheet ? '#f2f2f0' : '#141413'
+          color: variant === 'hazel' ? '#f4f0e6' : isDarkSheet ? '#f2f2f0' : '#0f1519'
         }}
       >
         <div
@@ -127,7 +127,7 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
           style={{
             borderColor:
               variant === 'hazel'
-                ? 'rgb(255 239 183 / 0.08)'
+                ? 'rgb(167 206 232 / 0.08)'
                 : isDarkSheet
                   ? 'rgb(255 255 255 / 0.08)'
                   : 'rgb(0 0 0 / 0.07)',
@@ -163,7 +163,7 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
                       : '#ffffff',
               borderColor:
                 variant === 'hazel'
-                  ? 'rgb(255 239 183 / 0.1)'
+                  ? 'rgb(167 206 232 / 0.1)'
                   : isDarkSheet
                     ? 'rgb(255 255 255 / 0.08)'
                     : 'rgb(0 0 0 / 0.08)',
@@ -213,7 +213,7 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
               <span className="font-mono font-medium">−€24.00</span>
             </div>
 
-            {/* Active Design-Mode element pick highlight using Orca's real accent tokens */}
+            {/* Active Design-Mode element pick highlight using Ceruden's real accent tokens */}
             <div className="relative mt-7">
               <div
                 className="rounded-lg border-2 border-theme-accent-fill bg-theme-accent-fill/12 p-1"
@@ -244,10 +244,10 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
                         ? '#f0f0f0'
                         : '#111111'
                       : variant === 'hazel'
-                        ? '#0f4f78'
+                        ? '#0a6496'
                         : variant === 'north'
                           ? '#15404d'
-                          : '#0f4f78',
+                          : '#0a6496',
                     color: isBaseline
                       ? isDarkSheet
                         ? '#111111'
@@ -276,7 +276,7 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
           </div>
         </div>
 
-        {/* Real Orca floating Annotate tool palette */}
+        {/* Real Ceruden floating Annotate tool palette */}
         <BrowserAnnotateToolPalette
           boundsRef={boundsRef}
           pageId={null}

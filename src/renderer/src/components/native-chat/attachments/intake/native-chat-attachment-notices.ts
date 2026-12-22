@@ -6,14 +6,14 @@ import { NATIVE_FILE_DROP_MAX_PATHS } from '../../../../../../shared/file-import
 export function nativeChatWorktreeNotReadyNotice(): string {
   return translate(
     'components.native-chat.composer.worktreeNotReady',
-    'Worktree not ready — try again in a moment.'
+    'Worktree not ready: try again in a moment.'
   )
 }
 
 export function nativeChatAttachmentOwnerChangedNotice(): string {
   return translate(
     'components.native-chat.composer.attachmentOwnerChanged',
-    'This workspace changed hosts while attaching — drop the files again.'
+    'This workspace changed hosts while attaching, drop the files again.'
   )
 }
 

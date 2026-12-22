@@ -88,7 +88,9 @@ it('falls back when local activation cannot distinguish twins until detection re
         repoId: 'app',
         authoritative: true,
         source: 'git',
-        worktrees: [{ ...local, ownership: 'orca-managed', selectedCheckout: true, visible: true }]
+        worktrees: [
+          { ...local, ownership: 'ceruden-managed', selectedCheckout: true, visible: true }
+        ]
       }
     }
   })

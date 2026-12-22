@@ -12,12 +12,12 @@ const PLUGIN_INSTALL_LINK_PREFIXES = [
   'ceruden://plugins',
   'cerufox://plugins',
   'perient://plugins',
-  'orca://plugins'
+  'ceruden://plugins'
 ] as const
 
 export const COMMUNITY_MARKETPLACE_GIT_SOURCE: PluginMarketplaceGitSource = {
   kind: 'git',
-  url: 'https://github.com/stablyai/orca-community-plugins.git',
+  url: 'https://github.com/eoinforker/ceruden-community-plugins.git',
   ref: 'main'
 }
 
@@ -56,7 +56,7 @@ function parseCatalog(value: string | null): PluginInstallLinkCatalog | null {
   return isOfficialMarketplaceGitSource(source.url) ? { kind: 'official' } : { kind: 'url', source }
 }
 
-/** `orca://plugins/<publisher.id>?catalog=<official|community|https or ssh URL>`; null when malformed. */
+/** `ceruden://plugins/<publisher.id>?catalog=<official|community|https or ssh URL>`; null when malformed. */
 export function parsePluginInstallLink(value: string): PluginInstallLink | null {
   if (value.length > PLUGIN_INSTALL_LINK_MAX_LENGTH || !isPluginInstallLinkArgument(value)) {
     return null

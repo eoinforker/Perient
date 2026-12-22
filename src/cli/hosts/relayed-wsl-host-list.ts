@@ -1,4 +1,4 @@
-// `orca host list --include-wsl`'s relayed WSL hosts: each paired machine's own `mobileRelay.hosts.list`, the
+// `ceru host list --include-wsl`'s relayed WSL hosts: each paired machine's own `mobileRelay.hosts.list`, the
 // catalog the desktop window reads. It reports a stopped distro as stopped and never names one in
 // `executionHost`, so listing reaches no WSL host and never wakes one.
 import { MOBILE_RELAY_HOSTS_LIST_METHOD } from '../../shared/remote-runtime/relay/mobile-relay-hosts-contract'
@@ -34,13 +34,13 @@ export type RelayedWslListDeps = {
   ) => Promise<RuntimeRpcResponse<TResult>>
 }
 
-/** Only an Orca desktop relays its WSL hosts: a recipe VM or a server Orca deployed (over SSH or into
+/** Only a Ceruden desktop relays its WSL hosts: a recipe VM or a server Ceruden deployed (over SSH or into
  *  WSL) never does, so it is not asked, and its being offline says nothing about WSL hosts. */
 export function couldRelayWslHosts(environment: {
   source?: string
-  orcadDeployment?: unknown
+  cerudendDeployment?: unknown
 }): boolean {
-  return environment.source !== 'ephemeral-vm' && environment.orcadDeployment === undefined
+  return environment.source !== 'ephemeral-vm' && environment.cerudendDeployment === undefined
 }
 
 /** `unknown` names each machine that relays but whose list could not be read now. */

@@ -28,7 +28,7 @@ type WorktreeCardSshHostControlProps = {
   /** Null for runtime-owned targets: renders the passive connected glyph, as before. */
   status: SshConnectionStatus | null
   targetRemoved: boolean
-  /** Non-null when the SSH target belongs to a remote Orca server; routes connect to that runtime. */
+  /** Non-null when the SSH target belongs to a remote Ceruden server; routes connect to that runtime. */
   sshOwnerEnvironmentId: string | null
   /** Use only the accessible label when dense rows cannot fit visible text. */
   iconOnly: boolean
@@ -156,7 +156,7 @@ export function WorktreeCardSshHostControl({
         icon={<ServerOff className="size-3 text-muted-foreground" />}
         tooltip={t(
           'auto.components.sidebar.WorktreeCardSshHostControl.removedTooltip',
-          'SSH host removed — reconnect unavailable'
+          'SSH host removed: reconnect unavailable'
         )}
         accessibleName={t(
           'auto.components.sidebar.WorktreeCardSshHostControl.removedName',
@@ -184,7 +184,7 @@ export function WorktreeCardSshHostControl({
     : status === 'auth-failed'
       ? t(
           'auto.components.sidebar.WorktreeCardSshHostControl.authFailedName',
-          'Reconnect SSH host {{value0}} — authentication failed',
+          'Reconnect SSH host {{value0}}, authentication failed',
           { value0: targetLabel }
         )
       : failed

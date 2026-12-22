@@ -9,6 +9,7 @@ import {
 import type {
   BrowserBackResult,
   BrowserEvalResult,
+  BrowserFramesResult,
   BrowserGotoResult,
   BrowserInspectResult,
   BrowserPdfResult,
@@ -26,6 +27,7 @@ import {
   saveBrowserPdf,
   saveBrowserScreenshot
 } from './browser-format'
+import { formatFrames, saveBrowserFrames } from './browser-frames-format'
 import { printResult } from '../output/command-result-output'
 import {
   getOptionalImageFormatFlag,
@@ -128,6 +130,23 @@ export const BROWSER_NAV_HANDLERS: Record<string, CommandHandler> = {
     if (flags.has('fail-on-problems') && result.result.problems.length > 0) {
       process.exitCode = 1
     }
+  },
+  frames: async ({ flags, client, cwd, json }) => {
+    const target = await getBrowserCommandTarget(flags, cwd, client)
+    const result = await client.call<BrowserFramesResult>(
+      'browser.frames',
+      {
+        selector: getPresentStringFlag(flags, 'selector'),
+        click: getPresentStringFlag(flags, 'click'),
+        hover: getPresentStringFlag(flags, 'hover'),
+        reload: flags.has('reload') || undefined,
+        count: getOptionalPositiveIntegerFlag(flags, 'count'),
+        durationMs: getOptionalPositiveIntegerFlag(flags, 'duration-ms'),
+        ...target
+      },
+      { timeoutMs: 90_000 }
+    )
+    printResult(saveBrowserFrames(result), json, formatFrames)
   },
   goto: async ({ flags, client, cwd, json }) => {
     const url = getRequiredStringFlag(flags, 'url')

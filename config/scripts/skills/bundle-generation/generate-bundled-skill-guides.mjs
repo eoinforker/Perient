@@ -30,32 +30,32 @@ const DESIGN_SKILL_NAMES = [
 ]
 
 const CANONICAL_GUIDE_NAMES = [
-  'orca-computer-use',
+  'ceruden-computer-use',
   'jira-tickets',
   'linear-tickets',
-  'orca-cli',
-  'orca-emulator',
-  'orca-emulator-android',
-  'orca-jira',
-  'orca-linear',
-  'orca-per-workspace-env',
-  'orca-plugin-authoring',
+  'ceruden-cli',
+  'ceruden-emulator',
+  'ceruden-emulator-android',
+  'ceruden-jira',
+  'ceruden-linear',
+  'ceruden-per-workspace-env',
+  'ceruden-plugin-authoring',
   'orchestration',
   ...DESIGN_SKILL_NAMES
 ]
 
 // Aliases preserve renamed discovery stubs; append ledger entries, never remove them.
 const GUIDE_ALIASES = {
-  'orca-computer-use': skillRenames['orca-computer-use'],
+  'ceruden-computer-use': skillRenames['ceruden-computer-use'],
   'jira-tickets': [],
   'linear-tickets': [],
-  'orca-cli': [],
-  'orca-emulator': [],
-  'orca-emulator-android': [],
-  'orca-jira': [],
-  'orca-linear': [],
-  'orca-per-workspace-env': [],
-  'orca-plugin-authoring': [],
+  'ceruden-cli': [],
+  'ceruden-emulator': [],
+  'ceruden-emulator-android': [],
+  'ceruden-jira': [],
+  'ceruden-linear': [],
+  'ceruden-per-workspace-env': [],
+  'ceruden-plugin-authoring': [],
   orchestration: [],
   ...Object.fromEntries(DESIGN_SKILL_NAMES.map((name) => [name, []]))
 }
@@ -63,16 +63,16 @@ const GUIDE_ALIASES = {
 // Stubbed topics install thin projections but skills get serves full version-matched guides.
 // Only add topics so older full installs can migrate to stubs.
 const STUB_TOPICS = [
-  'orca-computer-use',
+  'ceruden-computer-use',
   'jira-tickets',
   'linear-tickets',
-  'orca-cli',
-  'orca-emulator',
-  'orca-emulator-android',
-  'orca-jira',
-  'orca-linear',
-  'orca-per-workspace-env',
-  'orca-plugin-authoring',
+  'ceruden-cli',
+  'ceruden-emulator',
+  'ceruden-emulator-android',
+  'ceruden-jira',
+  'ceruden-linear',
+  'ceruden-per-workspace-env',
+  'ceruden-plugin-authoring',
   'orchestration',
   ...DESIGN_SKILL_NAMES
 ]

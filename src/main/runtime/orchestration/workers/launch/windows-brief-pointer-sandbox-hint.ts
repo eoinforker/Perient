@@ -23,7 +23,7 @@ export function resolveWindowsBriefPointerSandboxHint(args: {
 /** Build the single-line Windows brief pointer, optionally appending the reused Codex sandbox sentence. */
 export function buildWindowsDispatchBriefPointerWithHint(
   dispatchId: string,
-  cli: 'orca' | 'orca-dev' | 'orca-ide' = 'orca',
+  cli: 'ceru' | 'ceruden-dev' | 'ceruden-ide' = 'ceru',
   sandboxHint?: WindowsDispatchBriefSandboxHint
 ): string {
   const base = buildWindowsDispatchBriefPointer(dispatchId, cli)

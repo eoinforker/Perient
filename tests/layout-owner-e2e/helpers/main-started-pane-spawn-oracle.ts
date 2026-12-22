@@ -1,5 +1,5 @@
 // Switch-on lane oracle: a window never starts a terminal in a pane main started or restored.
-import type { ElectronApplication } from '@stablyai/playwright-test'
+import type { ElectronApplication } from '@playwright/test'
 import { closeElectronAppForE2E } from './electron-process-shutdown'
 
 type WindowStartedPaneRecord = {

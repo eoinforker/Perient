@@ -161,7 +161,7 @@ function TerminalLimitField({ scope }: { scope: SettingsHostScope }): React.JSX.
         : status?.source === 'environment'
           ? t(
               'settings.terminal.limit.environment',
-              'This Orca instance has a terminal limit set by its environment. Remove the override on this host to edit it here.'
+              'This Ceruden instance has a terminal limit set by its environment. Remove the override on this host to edit it here.'
             )
           : null
   const label = t('settings.terminal.limit.label', 'Maximum running terminals')
@@ -251,7 +251,7 @@ function TerminalLimitField({ scope }: { scope: SettingsHostScope }): React.JSX.
               max={maximum}
               step={1}
               disabled={!scope.available || !status?.editable || busy}
-              placeholder={status === undefined && !failed ? '…' : '—'}
+              placeholder={status === undefined && !failed ? '…' : '-'}
               value={draft ?? (status ? String(status.maxTerminals) : '')}
               onChange={(event) => {
                 setDraft(event.target.value)

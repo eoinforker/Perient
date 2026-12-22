@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, Pressable, Text, View } from 'react-native'
 import { ArrowDownUp, ArrowUp, ChevronLeft, GitCommitHorizontal } from 'lucide-react-native'
 import {
   MobileLoadErrorState,
@@ -8,6 +8,7 @@ import {
 } from '../../components/feedback/MobileStateView'
 import { NavBar } from '../../components/nav-bar/NavBar'
 import { NavBarButton } from '../../components/nav-bar/NavBarButton'
+import { BrandRefreshControl } from '../../components/refresh/BrandRefreshControl'
 import { spacing, typography, pressedStyle } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColorScheme, useMobileColors } from '../../theme/use-mobile-color-scheme'
@@ -300,7 +301,7 @@ export const MobileGitHistoryList = memo(function MobileGitHistoryList({
         onEndReached={() => loadMore()}
         onEndReachedThreshold={0.5}
         refreshControl={
-          <RefreshControl
+          <BrandRefreshControl
             // A pull that a disconnect retired settles with the reconnect load; offline it shows nothing.
             refreshing={pulling && connected}
             onRefresh={() => {
@@ -309,8 +310,6 @@ export const MobileGitHistoryList = memo(function MobileGitHistoryList({
                 setReloadNonce((n) => n + 1)
               }
             }}
-            tintColor={colors.textSecondary}
-            colors={[colors.textSecondary]}
           />
         }
         ListHeaderComponent={

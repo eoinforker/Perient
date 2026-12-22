@@ -50,10 +50,10 @@ describe('a chat row’s second line', () => {
     const replying = chat({
       live: 'replying',
       origin: 'slack',
-      originLabel: '#orca',
+      originLabel: '#ceruden',
       person: { accountId: 'acc-alice', name: 'Alice Park' }
     })
-    expect(line(replying)).toBe('#orca · Alice Park')
+    expect(line(replying)).toBe('#ceruden · Alice Park')
     cleanup()
     expect(line(chat({ live: 'replying' }))).toBe('')
   })

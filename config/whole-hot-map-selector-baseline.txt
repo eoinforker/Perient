@@ -323,8 +323,6 @@
 1 src/renderer/src/components/settings/workspace-cleanup/workspace-cleanup-rule-rows.tsx:wildcard
 2 src/renderer/src/components/setup-guide/use-setup-guide-progress.ts:wildcard
 1 src/renderer/src/components/sidebar/AttachedWorktreeCards.tsx:wildcard
-1 src/renderer/src/components/sidebar/chrome/SidebarNav.tsx:wildcard
-1 src/renderer/src/components/sidebar/chrome/SidebarTaskNavButton.tsx:wildcard
 1 src/renderer/src/components/sidebar/chrome/SidebarToolbar.tsx:wildcard
 1 src/renderer/src/components/sidebar/chrome/TabWindowSidebarHost.tsx:wildcard
 1 src/renderer/src/components/sidebar/chrome/WorkspaceBoardMovedHint.fixture.tsx:wildcard
@@ -520,7 +518,7 @@
 1 src/renderer/src/hooks/skills/installation/use-bundled-skill-install-action.ts:wildcard
 3 src/renderer/src/hooks/skills/runtime/useActiveProjectSkillRuntime.ts:wildcard
 2 src/renderer/src/hooks/useEditorExternalWatch.ts:wildcard
-1 src/renderer/src/lib/agent-session/chat-deletion/orca-chat-delete.ts:wildcard
+1 src/renderer/src/lib/agent-session/chat-deletion/ceruden-chat-delete.ts:wildcard
 1 src/renderer/src/lib/agent-session/history/session-names/TerminalSessionNameSyncGate.tsx:wildcard
 3 src/renderer/src/lib/agent-session/launch/inventory/host-chat-program-acquisition.ts:wildcard
 1 src/renderer/src/lib/agent-session/launch/inventory/useAgentDetectionTarget.ts:wildcard

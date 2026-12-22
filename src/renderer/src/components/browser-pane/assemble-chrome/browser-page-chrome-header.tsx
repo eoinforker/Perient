@@ -14,6 +14,8 @@ import type {
   BrowserChromeElementTools,
   BrowserChromeNoteActions
 } from './toolbar/browser-annotate-tool-button'
+import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
+import { ShowAndTell } from '../show-and-tell/ShowAndTell'
 import { PerientStudioToggleButton } from '@/components/perient/PerientStudioToggleButton'
 
 export function BrowserPageChromeHeader({
@@ -23,6 +25,7 @@ export function BrowserPageChromeHeader({
   worktreeId,
   sessionProfileId,
   isActive,
+  viewportContainer,
   webviewRef,
   addressBarInputRef,
   dismissAddressBarSuggestionsRef,
@@ -53,6 +56,7 @@ export function BrowserPageChromeHeader({
   worktreeId: string
   sessionProfileId: string | null
   isActive: boolean
+  viewportContainer: HTMLElement | null
   webviewRef: MutableRefObject<Electron.WebviewTag | null>
   addressBarInputRef: MutableRefObject<HTMLInputElement | null>
   dismissAddressBarSuggestionsRef: MutableRefObject<(() => void) | null>
@@ -121,15 +125,25 @@ export function BrowserPageChromeHeader({
             onOpenExternal={resolveOpenExternal(liveBrowserUrl)}
           />
         </div>
-        {onToggleStudio ? (
-          <div className="flex shrink-0 items-center border-b border-strip-border bg-(--pane-header) pr-2">
-            <PerientStudioToggleButton
-              studioOpen={studioOpen}
-              disabled={isBlankTab}
-              onToggleStudio={onToggleStudio}
+        {isWebClientLocation() ? null : (
+          <div className="flex shrink-0 items-center gap-1 border-b border-strip-border bg-(--pane-header) pr-2">
+            <ShowAndTell
+              browserPageId={browserTab.id}
+              worktreeId={worktreeId}
+              isActive={isActive}
+              canRecord={!isBlankTab && !browserTab.loadError}
+              container={viewportContainer}
+              onBeforeStart={markupCancel}
             />
+            {onToggleStudio ? (
+              <PerientStudioToggleButton
+                studioOpen={studioOpen}
+                disabled={isBlankTab}
+                onToggleStudio={onToggleStudio}
+              />
+            ) : null}
           </div>
-        ) : null}
+        )}
       </div>
       <BrowserPageDownloadList
         visibleDownloads={nav.visibleDownloads}

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-// With ORCA_DESKTOP_CORE_OWNER=backend main skips its foundation; the backend core runs its WSL steps.
+// With CERUDEN_DESKTOP_CORE_OWNER=backend main skips its foundation; the backend core runs its WSL steps.
 const { steps, gate } = vi.hoisted(() => {
   const steps: string[] = []
   return { steps, gate: { open: true, serving: true } }
@@ -49,29 +49,33 @@ vi.mock('../persistence/profile-state/startup/profile-state-startup-authority', 
     return { store: {}, backend: 'sqlite', classification: 'established', migrated: false }
   }
 }))
-vi.mock('../orca-profiles/profile-index-store', () => ({
-  ensureActiveOrcaProfile: () => ({ profile: { id: 'p1' }, dataFile: 'd', stateDatabaseFile: 's' })
+vi.mock('../ceruden-profiles/profile-index-store', () => ({
+  ensureActiveCerudenProfile: () => ({
+    profile: { id: 'p1' },
+    dataFile: 'd',
+    stateDatabaseFile: 's'
+  })
 }))
-vi.mock('../orca-profiles/cloud-auth/initialize-team-capabilities', () => ({
+vi.mock('../ceruden-profiles/cloud-auth/initialize-team-capabilities', () => ({
   initializeTeamCapabilities: async () => undefined
 }))
-vi.mock('../orca-profiles/profile-storage-paths', () => ({
-  initOrcaProfilePaths: () => {},
+vi.mock('../ceruden-profiles/profile-storage-paths', () => ({
+  initCerudenProfilePaths: () => {},
   getProfileUserDataPath: () => '/profiles'
 }))
 vi.mock('../ssh/host-keys/ssh-host-key-store', () => ({ initSshHostKeyStoreFile: () => {} }))
-vi.mock('../managed-server/activation/orcad-held-fence-tokens', () => ({
-  initOrcadHeldFenceTokenFile: () => {}
+vi.mock('../managed-server/activation/cerudend-held-fence-tokens', () => ({
+  initCerudendHeldFenceTokenFile: () => {}
 }))
-vi.mock('../orcad/profile-state/orcad-profile-state-telemetry', () => ({
-  emitOrcadProfileStateAuthoritySelected: () => {}
+vi.mock('../cerudend/profile-state/cerudend-profile-state-telemetry', () => ({
+  emitCerudendProfileStateAuthoritySelected: () => {}
 }))
-vi.mock('../orcad/orcad-served-profile', () => ({ recordOrcadServedProfile: () => {} }))
+vi.mock('../cerudend/cerudend-served-profile', () => ({ recordCerudendServedProfile: () => {} }))
 
 import {
-  createOrcadProfileStateStartup,
+  createCerudendProfileStateStartup,
   setDesktopCoreWslStartup
-} from '../orcad/profile-state/orcad-profile-state-startup'
+} from '../cerudend/profile-state/cerudend-profile-state-startup'
 import { createBackendWslStartup } from './backend-wsl-startup'
 
 const progress = (stage: string): void => {
@@ -90,7 +94,7 @@ beforeEach(() => {
 describe("the desktop backend core's WSL startup", () => {
   it("runs main's steps once each, in main's order around the store load", async () => {
     backendCore()
-    await createOrcadProfileStateStartup('/user-data')
+    await createCerudendProfileStateStartup('/user-data')
     // Each step re-arms the supervisor's no-progress kill before it starts.
     expect(steps).toEqual([
       'progress:wsl-drive-unc-conversion',
@@ -104,17 +108,17 @@ describe("the desktop backend core's WSL startup", () => {
       'progress:wsl-move-startup',
       'move-startup'
     ])
-    // An orcad core is not the desktop's: it runs none of them, as on main.
+    // An cerudend core is not the desktop's: it runs none of them, as on main.
     steps.length = 0
     setDesktopCoreWslStartup(undefined)
-    await createOrcadProfileStateStartup('/user-data')
+    await createCerudendProfileStateStartup('/user-data')
     expect(steps).toEqual(['drive-answers', 'store', 'classify'])
   })
 
   it("follows main's gates: serve-only skips conversions, a closed gate skips the move startup", async () => {
     backendCore()
     gate.open = false
-    await createOrcadProfileStateStartup('/user-data')
+    await createCerudendProfileStateStartup('/user-data')
     expect(steps.filter((step) => !step.startsWith('progress:'))).toEqual([
       'drive-answers',
       'fence',
@@ -124,7 +128,7 @@ describe("the desktop backend core's WSL startup", () => {
     ])
     steps.length = 0
     gate.serving = false
-    await createOrcadProfileStateStartup('/user-data')
+    await createCerudendProfileStateStartup('/user-data')
     expect(steps.filter((step) => !step.startsWith('progress:'))).toEqual([
       'drive-answers',
       'fence',

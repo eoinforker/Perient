@@ -12,6 +12,8 @@
 *.html text eol=lf
 # Bundled plugin trees are byte-hashed; CRLF checkout would break the pinned hash.
 /resources/plugins/** text eol=lf
+/resources/plugins/**/*.webp -text
+/resources/plugins/**/*.png -text
 # Keep patch diffs stable; pnpm hashes them with LF normalization.
 # CRLF upstream sources still need git -c core.autocrlf=input apply (windows-process-tree-gyp-rebuild.mjs).
 /config/patches/*.patch -text
@@ -80,4 +82,4 @@
 # Vitest writes snapshots with LF, so checkout bytes must match on every host.
 **/__snapshots__/*.snap text eol=lf
 # Generated, minified bundles (config/scripts/build-plugin-declarative-runtime.mjs).
-/resources/plugins/declarative/orca-test*.mjs linguist-generated=true -diff
+/resources/plugins/declarative/ceruden-test*.mjs linguist-generated=true -diff

@@ -1,4 +1,4 @@
-import { loadedManagedOrcadTunnels } from '../../managed-server/lifecycle/orcad-managed-loaded-state'
+import { loadedManagedCerudendTunnels } from '../../managed-server/lifecycle/cerudend-managed-loaded-state'
 import { getSshConnectionManager } from '../../ssh/targets/ssh-target-registry'
 import { errorMessage } from '../../../shared/errors/error-message'
 import { sshDesktopHost } from '../../ssh/application/ssh-desktop-host'
@@ -17,7 +17,7 @@ export function retrySshConnectionsAfterNetworkReturn(): void {
     console.warn(`[ssh] Retrying ${restarted.length} stalled SSH reconnect(s) after wake/network`)
   }
   const getUserDataPath = registeredGetUserDataPath
-  const tunnels = loadedManagedOrcadTunnels()
+  const tunnels = loadedManagedCerudendTunnels()
   if (!getUserDataPath || !tunnels) {
     return
   }
@@ -29,7 +29,7 @@ export function retrySshConnectionsAfterNetworkReturn(): void {
     })
     .catch((err) => {
       console.warn(
-        `[ssh] Failed to recover a managed Orca tunnel after system resume: ${errorMessage(err)}`
+        `[ssh] Failed to recover a managed Ceruden tunnel after system resume: ${errorMessage(err)}`
       )
     })
 }

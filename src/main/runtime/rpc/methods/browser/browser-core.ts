@@ -99,6 +99,12 @@ export const BROWSER_CORE_METHODS = [
     handler: async (params, { runtime }) => runtime.browserInspect(params)
   }),
   defineMethod({
+    name: 'browser.frames',
+    ...notShared('workspace'),
+    params: browserObservationParams.Frames,
+    handler: async (params, { runtime }) => runtime.browserFrames(params)
+  }),
+  defineMethod({
     name: 'browser.eval',
     ...notShared('workspace'),
     params: Eval,

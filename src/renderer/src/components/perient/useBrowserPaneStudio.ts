@@ -18,7 +18,7 @@ export function isStudioSupportedRuntime(): boolean {
 }
 
 /**
- * Resolve mutex between Perient Studio and Orca's native annotate tools (`grab` / `markup`).
+ * Resolve mutex between Perient Studio and Ceruden's native annotate tools (`grab` / `markup`).
  * `suppressedTool` tracks a tool we just asked `toolSwitch.exit()` to tear down while opening
  * Studio so an async teardown frame does not immediately close Studio back down.
  */
@@ -40,7 +40,7 @@ export function resolveStudioAnnotateMutex({
   return { nextSuppressedTool: null, shouldCloseStudio: true }
 }
 
-/** Owns Studio open state, paired-web hiding, and mutual exclusion with Orca's grab/markup tools. */
+/** Owns Studio open state, paired-web hiding, and mutual exclusion with Ceruden's grab/markup tools. */
 export function useBrowserPaneStudio({
   isBlankTab,
   toolSwitch

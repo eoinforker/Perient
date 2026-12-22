@@ -25,9 +25,9 @@ import { getStudioPreviewPalette, type PreviewVariantId } from './studio-preview
 const noop = (): void => {}
 
 /**
- * Orca browser pane upgraded with OpenDesign's direct-manipulation UX/UI editor
+ * Ceruden browser pane upgraded with OpenDesign's direct-manipulation UX/UI editor
  * (ManualEditPanel + measurement guides + anchored comment thread, Apache-2.0)
- * alongside Orca's real floating BrowserAnnotateToolPalette.
+ * alongside Ceruden's real floating BrowserAnnotateToolPalette.
  */
 export function StudioDesignPane({ variant }: { variant: PreviewVariantId }): React.JSX.Element {
   const boundsRef = useRef<HTMLDivElement>(null)
@@ -37,7 +37,7 @@ export function StudioDesignPane({ variant }: { variant: PreviewVariantId }): Re
 
   return (
     <div className="flex min-w-0 flex-[1.34] flex-col bg-background text-foreground">
-      {/* Real Orca TabBar */}
+      {/* Real Ceruden TabBar */}
       <div className="@container/tab-strip flex h-(--workspace-tab-row-height) shrink-0 items-center justify-between border-b border-strip-border bg-tab-bar pr-2">
         <div className="min-w-0 flex-1">
           <DndContext>
@@ -108,8 +108,8 @@ export function StudioDesignPane({ variant }: { variant: PreviewVariantId }): Re
           <span
             className="inline-flex h-6 items-center gap-1 rounded-md px-2 text-3xs font-medium"
             style={{
-              backgroundColor: isDarkSheet ? '#f3e9d2' : '#0f4f78',
-              color: isDarkSheet ? '#17130b' : '#f6f9fc'
+              backgroundColor: isDarkSheet ? '#f4f0e6' : '#0a6496',
+              color: isDarkSheet ? '#0b0f13' : '#f6f9fc'
             }}
           >
             <Download className="size-3" />
@@ -131,7 +131,7 @@ export function StudioDesignPane({ variant }: { variant: PreviewVariantId }): Re
             <span
               className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-3xs font-medium"
               style={{
-                backgroundColor: isDarkSheet ? '#2c261a' : '#ffffff',
+                backgroundColor: isDarkSheet ? '#1e2830' : '#ffffff',
                 boxShadow: isDarkSheet ? 'none' : '0 1px 2px rgb(0 0 0 / 0.08)'
               }}
             >
@@ -192,14 +192,14 @@ export function StudioDesignPane({ variant }: { variant: PreviewVariantId }): Re
           style={{
             backgroundColor: canvasBg,
             backgroundImage: isDarkSheet
-              ? 'radial-gradient(rgb(255 239 183 / 0.06) 1px, transparent 1px)'
+              ? 'radial-gradient(rgb(167 206 232 / 0.06) 1px, transparent 1px)'
               : 'radial-gradient(rgb(38 32 20 / 0.07) 1px, transparent 1px)',
             backgroundSize: '16px 16px',
-            color: isDarkSheet ? '#f5efe2' : '#16140f'
+            color: isDarkSheet ? '#f4f0e6' : '#0f1519'
           }}
         >
           <StudioCanvasPreview palette={palette} />
-          {/* Real Orca floating Annotate tool palette */}
+          {/* Real Ceruden floating Annotate tool palette */}
           <BrowserAnnotateToolPalette
             boundsRef={boundsRef}
             pageId={null}

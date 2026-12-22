@@ -103,7 +103,7 @@ export function CerudenCodemodAcceptCard({
       <div className="flex items-center justify-between gap-2 border-t border-border bg-muted/20 px-3 py-2">
         <span className="text-2xs text-muted-foreground">
           {status === 'pending'
-            ? t('ceruden.hud.codemod.atomicHint', 'Atomic staged rewrite — review before applying')
+            ? t('ceruden.hud.codemod.atomicHint', 'Atomic staged rewrite: review before applying')
             : status === 'accepted'
               ? t('ceruden.hud.codemod.appliedNotice', 'Codemod applied atomically')
               : t('ceruden.hud.codemod.rejectedNotice', 'Staged codemod discarded')}

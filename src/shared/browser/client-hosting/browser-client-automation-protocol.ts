@@ -33,6 +33,7 @@ export const BROWSER_CLIENT_AUTOMATION_METHODS = [
   'browser.reload',
   'browser.screenshot',
   'browser.inspect',
+  'browser.frames',
   'browser.eval',
   'browser.hover',
   'browser.drag',

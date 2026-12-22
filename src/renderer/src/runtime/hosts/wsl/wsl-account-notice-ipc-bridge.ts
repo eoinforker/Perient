@@ -1,8 +1,10 @@
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
-import type { WslOrcadAccountNotAppliedEvent } from '../../../../../shared/remote-runtime/wsl-hosts/wsl-orcad-account-notice'
+import type { WslCerudendAccountNotAppliedEvent } from '../../../../../shared/remote-runtime/wsl-hosts/wsl-cerudend-account-notice'
 
-export function showWslAccountNotAppliedNotice({ distro }: WslOrcadAccountNotAppliedEvent): void {
+export function showWslAccountNotAppliedNotice({
+  distro
+}: WslCerudendAccountNotAppliedEvent): void {
   toast.info(
     translate(
       'accounts.wslAccountNotApplied.title',
@@ -14,7 +16,7 @@ export function showWslAccountNotAppliedNotice({ distro }: WslOrcadAccountNotApp
       id: `wsl-account-not-applied:${distro.toLowerCase()}`,
       description: translate(
         'accounts.wslAccountNotApplied.description',
-        "Agents there use the distro's default Claude and Codex accounts until Orca in WSL is updated."
+        "Agents there use the distro's default Claude and Codex accounts until Ceruden in WSL is updated."
       )
     }
   )

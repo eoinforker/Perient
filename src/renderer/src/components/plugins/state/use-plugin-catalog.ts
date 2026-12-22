@@ -11,9 +11,9 @@ import { PluginPreviewCache } from './plugin-preview-cache'
 import { requestPluginInstallCounts } from '@/store/plugins/installation/plugin-install-counts'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
-  getOrcaCloudTeamCapabilities,
-  ORCA_CLOUD_TEAM_POLICY_FLAGS as flags
-} from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+  getCerudenCloudTeamCapabilities,
+  CERUDEN_CLOUD_TEAM_POLICY_FLAGS as flags
+} from '../../../../../shared/ceruden-profiles/ceruden-cloud-team-policy'
 
 /** A plugin page's manifest read; a failure means nothing is known, not "nothing needed". */
 export type PluginPagePreview =
@@ -62,8 +62,8 @@ export function usePluginCatalog({
   const mountedRef = useRef(false)
   const requestRef = useRef(0)
   const [previewCache] = useState(createPluginPagePreviewCache)
-  const teamCapabilities = useAppStoreKey('orcaProfileAuthStatus', (orcaProfileAuthStatus) =>
-    getOrcaCloudTeamCapabilities(orcaProfileAuthStatus)
+  const teamCapabilities = useAppStoreKey('cerudenProfileAuthStatus', (cerudenProfileAuthStatus) =>
+    getCerudenCloudTeamCapabilities(cerudenProfileAuthStatus)
   )
   const catalogPolicy = useMemo(() => {
     const policy = teamCapabilities?.teamPolicy

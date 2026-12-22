@@ -8,7 +8,7 @@ import {
 import type { BotItem } from '../../shared/bots/bot-items'
 import { RuntimeClientError } from '../runtime/connection/types'
 import type { EvalHostState } from './bot-automation-eval-host'
-import type { StandInIo } from '../bot-orchestration-eval/bot-orchestration-eval-orca'
+import type { StandInIo } from '../bot-orchestration-eval/bot-orchestration-eval-ceruden'
 import {
   matches,
   normalizeCommandPositionals,
@@ -26,21 +26,21 @@ const DEFAULT_EVAL_SHARE_URL = 'https://share.perient.invalid/a/eval-report'
 
 export function resolveEvalShareUrl(env: NodeJS.ProcessEnv = process.env): string {
   const explicitUrl = cleanCloudServiceUrl(
-    env.PERIENT_EVAL_SHARE_URL?.trim() || env.ORCA_EVAL_SHARE_URL?.trim(),
+    env.PERIENT_EVAL_SHARE_URL?.trim() || env.CERUDEN_EVAL_SHARE_URL?.trim(),
     true
   )
   if (explicitUrl) {
     return explicitUrl
   }
   const artifactsOrigin = cleanCloudServiceOrigin(
-    env.PERIENT_ARTIFACTS_API_URL?.trim() || env.ORCA_ARTIFACTS_API_URL?.trim(),
+    env.PERIENT_ARTIFACTS_API_URL?.trim() || env.CERUDEN_ARTIFACTS_API_URL?.trim(),
     true
   )
   return artifactsOrigin ? `${artifactsOrigin}/a/eval-report` : DEFAULT_EVAL_SHARE_URL
 }
 
 export const EVAL_SHARE_URL = resolveEvalShareUrl()
-export const EVAL_UPLOAD_PREFIX = 'data:application/x-orca-eval-upload,'
+export const EVAL_UPLOAD_PREFIX = 'data:application/x-ceruden-eval-upload,'
 
 export type EvalArtifactInvocation = { id: string; argv: string[] }
 

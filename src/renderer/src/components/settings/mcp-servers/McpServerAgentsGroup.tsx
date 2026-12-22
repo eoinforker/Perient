@@ -1,5 +1,5 @@
 // A server page's Agents: a switch per installed agent. Grok, Cursor, Droid and Antigravity only read
-// their own MCP file, so the first switch turned on for one asks once before Orca keeps servers there.
+// their own MCP file, so the first switch turned on for one asks once before Ceruden keeps servers there.
 import React, { useId, useState } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -100,7 +100,7 @@ export function McpServerAgentsGroup({
   const isOn = (agent: string): boolean => !server.agentsOff.includes(agent)
   const allOn = agents.every(isOn)
 
-  /** Lets Orca keep servers in the agent's own file first, when it never has. */
+  /** Lets Ceruden keep servers in the agent's own file first, when it never has. */
   const consented = async (agent: string): Promise<boolean> => {
     if (!isMcpFileAgent(agent) || agentFiles[agent]) {
       return true
@@ -110,12 +110,16 @@ export function McpServerAgentsGroup({
     const ok = await askFileConsent(
       () =>
         confirm({
-          title: t('settings.mcpServers.fileAgent.title', 'Let Orca edit {{agent}}’s MCP file?', {
-            agent: label
-          }),
+          title: t(
+            'settings.mcpServers.fileAgent.title',
+            'Let Ceruden edit {{agent}}’s MCP file?',
+            {
+              agent: label
+            }
+          ),
           description: t(
             'settings.mcpServers.fileAgent.line',
-            'Orca manages its servers in {{agent}}’s settings ({{file}}) and leaves your entries intact.',
+            'Ceruden manages its servers in {{agent}}’s settings ({{file}}) and leaves your entries intact.',
             { agent: label, file: AGENT_FILES[agent] }
           ),
           confirmLabel: t('settings.mcpServers.fileAgent.allow', 'Allow'),

@@ -10,8 +10,10 @@ export type AtlasCheckTraceStage =
 /** Session-only observation hook (unset in normal use); content-free stages. */
 export function trace(entry: AtlasCheckTraceStage): void {
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the optional session hook is installed outside the module and checked for callability below.
-  const hook = (globalThis as { __orcaAtlasIntegrityTrace?: (entry: AtlasCheckTraceStage) => void })
-    .__orcaAtlasIntegrityTrace
+  const hook =
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the optional session hook is installed outside the module and checked for callability below.
+    (globalThis as { __cerudenAtlasIntegrityTrace?: (entry: AtlasCheckTraceStage) => void })
+      .__cerudenAtlasIntegrityTrace
   if (typeof hook === 'function') {
     try {
       hook(entry)

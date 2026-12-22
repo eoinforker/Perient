@@ -1,7 +1,7 @@
 import { getDefaultRepoHookSettings } from '../../../../shared/workspace-setup/repo-hook-settings-defaults'
 import { resolveHookCommandSourcePolicy } from '../../../../shared/workspace-setup/hooks/hook-command-source-policy'
 import type { SetupScriptImportCandidate } from '../../../../shared/workspace-setup/setup-script-imports'
-import type { RepoHookSettings } from '../../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { RepoHookSettings } from '../../../../shared/workspace-setup/ceruden-yaml-hook-types'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { HookCheckResult } from '@/runtime/repo-hooks/runtime-hooks-client'
 import { isRuntimeScopeForbiddenError } from '@/runtime/rpc/calls/runtime-rpc-result'
@@ -35,11 +35,12 @@ export type SetupScriptPromptInspection =
     }
 
 /**
- * States the card shows nothing for: mobile-scope forbiddance (the global banner explains it) and a
- * stopped WSL distro (focus re-inspects, so the card returns once it runs; a Retry could not succeed).
+ * States the card shows nothing for: mobile-scope forbiddance (the global banner explains it), a
+ * stopped WSL distro (focus re-inspects, so the card returns once it runs; a Retry could not succeed),
+ * and a failed check, which nobody asked for and would cover the workspace list.
  */
 export function isSilentSetupScriptPromptState(state: { status: string }): boolean {
-  return state.status === 'forbidden' || state.status === 'distro-stopped'
+  return ['forbidden', 'distro-stopped', 'error'].includes(state.status)
 }
 
 export async function inspectSetupScriptPromptState({

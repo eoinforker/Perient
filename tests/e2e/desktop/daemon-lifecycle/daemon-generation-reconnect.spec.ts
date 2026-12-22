@@ -1,7 +1,7 @@
 import { fork, type ChildProcess } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
-import { expect, test } from '@stablyai/playwright-test'
+import { expect, test } from '@playwright/test'
 import {
   getDaemonSocketPath,
   getDaemonTokenPath
@@ -15,7 +15,7 @@ function fixtureProcess(executable: string, entry: string, args: string[], cwd: 
     cwd,
     env: {
       ELECTRON_RUN_AS_NODE: '1',
-      ORCA_BACKGROUND_LAUNCH: '1',
+      CERUDEN_BACKGROUND_LAUNCH: '1',
       HOME: cwd,
       PATH: '/usr/bin:/bin'
     },

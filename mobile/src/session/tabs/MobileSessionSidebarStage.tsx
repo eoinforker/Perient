@@ -161,7 +161,7 @@ export function MobileSessionSidebarStage({
 }
 
 const stylesSheet = themedStyleSheet((colors, scheme) => {
-  const dark = scheme === 'dark'
+  const dark = scheme !== 'light'
   // The ground under the card: the panel colour dark, the off-white raised colour light.
   const ground = dark ? colors.bgPanel : colors.bgRaised
   return {

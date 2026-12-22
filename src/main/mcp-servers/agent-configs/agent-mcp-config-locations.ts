@@ -1,7 +1,7 @@
 // Where each agent keeps its own MCP servers on this host, and how each file spells them.
 import { join } from 'node:path'
 import type { AgentMcpConfigDialect } from '../../../shared/mcp/agent-mcp-config-entry'
-import { antigravityOrcaHomeFolder } from '../../antigravity/antigravity-agy-orca-home'
+import { antigravityCerudenHomeFolder } from '../../antigravity/antigravity-agy-ceruden-home'
 import { readEnvironmentVariable } from '../../../shared/shell/launch/environment-overlay'
 import { resolveClaudeGlobalConfigFileAsync } from '../../claude/configuration/claude-folder-trust-file-async'
 import { readUserClaudeConfigDir } from '../../claude-accounts/profiles/claude-profile-paths'
@@ -9,7 +9,7 @@ import { hasCustomCodexHomeOverride } from '../../codex/configuration/homes/code
 import { geminiConfigDir } from '../../gemini/gemini-config-dir'
 import { openCodeLaunchConfigLocations } from './opencode-mcp-config-locations'
 
-/** The agents whose own MCP config Orca reads, in the order merged rows name them. */
+/** The agents whose own MCP config Ceruden reads, in the order merged rows name them. */
 export const MCP_CONFIG_AGENTS = [
   'claude',
   'codex',
@@ -29,7 +29,7 @@ export type AgentMcpConfigLocation = {
   agent: McpConfigAgent
   path: string
   format: 'json' | 'toml'
-  /** A repo's own file is shared with the team, so Orca never moves servers out of it. */
+  /** A repo's own file is shared with the team, so Ceruden never moves servers out of it. */
   scope: 'user' | 'project'
   /** In-memory config text read from env (e.g. `OPENCODE_CONFIG_CONTENT`) instead of disk. */
   inlineText?: string
@@ -39,14 +39,14 @@ export type AgentMcpConfigContext = {
   homeDir: string
   env: NodeJS.ProcessEnv
   platform: NodeJS.Platform
-  /** `env` is one session's launch environment, not Orca's own. */
+  /** `env` is one session's launch environment, not Ceruden's own. */
   forLaunch?: boolean
 }
 
 const envDir = (env: NodeJS.ProcessEnv, name: string): string | undefined =>
   env[name]?.trim() || undefined
 
-/** Codex's own home: a CODEX_HOME the user set, never one Orca launched this process with. */
+/** Codex's own home: a CODEX_HOME the user set, never one Ceruden launched this process with. */
 export function codexSourceHome(context: AgentMcpConfigContext): string {
   const codexHome = readEnvironmentVariable(context.env, 'CODEX_HOME', context.platform)?.trim()
   return codexHome && hasCustomCodexHomeOverride(context.env, context.platform)
@@ -80,7 +80,7 @@ async function userFiles(agent: McpConfigAgent, context: AgentMcpConfigContext):
   const { homeDir, env } = context
   switch (agent) {
     case 'claude':
-      // A config dir Orca injected for a managed account is not the user's own.
+      // A config dir Ceruden injected for a managed account is not the user's own.
       return [await claudeGlobalConfigFile(context, readUserClaudeConfigDir(env, context.platform))]
     case 'codex':
       return [join(codexSourceHome(context), 'config.toml')]
@@ -108,10 +108,10 @@ async function userFiles(agent: McpConfigAgent, context: AgentMcpConfigContext):
     case 'amp':
       return [join(xdgConfigHome(context), 'amp', 'settings.json')]
     case 'antigravity': {
-      // Only an Orca-owned chat home (`--gemini-dir`) relocates the file; agy ignores GEMINI_HOME.
+      // Only a Ceruden-owned chat home (`--gemini-dir`) relocates the file; agy ignores GEMINI_HOME.
       const geminiHome = context.forLaunch ? envDir(env, 'GEMINI_HOME') : undefined
       const chatHome =
-        geminiHome && antigravityOrcaHomeFolder({ variable: 'GEMINI_HOME', path: geminiHome })
+        geminiHome && antigravityCerudenHomeFolder({ variable: 'GEMINI_HOME', path: geminiHome })
           ? geminiHome
           : undefined
       return [join(chatHome ?? join(homeDir, '.gemini'), 'config', 'mcp_config.json')]

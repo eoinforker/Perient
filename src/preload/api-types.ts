@@ -26,11 +26,12 @@ import type { AppApi, E2EApi, PlatformApi } from './api/app-api'
 import type { AutomationsApi } from './api/automations/automation-api'
 import type { BrowserApi } from './api/browser/browser-api'
 import type { CliApi } from './api/cli-install/cli-install-api'
-import type { OrcaUninstallApi } from './api/orca-uninstall/orca-uninstall-api'
+import type { CerudenUninstallApi } from './api/ceruden-uninstall/ceruden-uninstall-api'
 import type { CrashReportsApi, FeedbackApi } from './api/diagnostics/crash-report-api'
 import type { DashboardApi, TerminalPreviewApi } from './api/window-ui/dashboard-api'
 import type { DocPreviewApi } from './api/document-preview/doc-preview-api'
 import type { EmulatorApi } from './api/emulator/emulator-api'
+import type { CloudComputerApi } from './api/cloud-workspaces/cloud-computer-bridge'
 import type { EphemeralVmApi } from './api/cloud-workspaces/ephemeral-vm-api'
 import type { ExportApi, FilesystemApi } from './api/filesystem/filesystem-api'
 import type { GitInspectionApi } from './api/source-control/git-inspection-api'
@@ -45,7 +46,7 @@ import type { LinearApi } from './api/work-items/linear-api'
 import type { MobileApi } from './api/mobile/mobile-api'
 import type { NativeChatApi } from './api/native-chat/native-chat-api'
 import type { OnboardingApi, StarNagApi } from './api/onboarding/onboarding-api'
-import type { OrcaProfileApi } from './api/profiles/orca-profile-api'
+import type { CerudenProfileApi } from './api/profiles/ceruden-profile-api'
 import type {
   ComputerUsePermissionsApi,
   DeveloperPermissionsApi,
@@ -109,7 +110,7 @@ type Merged<T> = { [K in keyof T]: T[K] }
 
 export type PreloadApi = {
   app: AppApi
-  orcaProfiles: OrcaProfileApi
+  cerudenProfiles: CerudenProfileApi
   platform: PlatformApi
   e2e: E2EApi
   repos: RepositoryApi
@@ -149,7 +150,7 @@ export type PreloadApi = {
   /** Absent from the web client, whose host's own window moves the host's terminals. */
   antigravityAccounts?: AntigravityAccountsApi
   cli: CliApi
-  orcaUninstall: OrcaUninstallApi
+  cerudenUninstall: CerudenUninstallApi
   codexConfigSync: CodexConfigSyncApi
   preflight: PreflightApi
   notifications: NotificationsApi
@@ -175,6 +176,7 @@ export type PreloadApi = {
   emulator: EmulatorApi
   hooks: HooksApi
   ephemeralVm: EphemeralVmApi
+  cloudComputer: CloudComputerApi
   cache: WorkspaceSessionApi['cache']
   session: WorkspaceSessionApi['session']
   updater: UpdaterApi

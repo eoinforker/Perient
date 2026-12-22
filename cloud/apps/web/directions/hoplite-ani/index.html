@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ceruden: A workstation for your den of agents</title>
+    <meta name="description" content="Ceruden is a free, open-source workstation for your den of coding agents. Design on your real app, with your desktop and phone in step." />
+    <meta name="theme-color" content="#24c0fe" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="stylesheet" href="../directions.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="../directions.js" defer></script>
+    <script src="./script.js" defer></script>
+  </head>
+  <body class="ha-page">
+    <a class="d-skip" href="#main">Skip to content</a>
+    <div class="d-grain ha-grain" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <a class="ha-announce" href="#get">
+      <span>ceruden is free and open source: 1,303 plugins, one click each</span>
+      <span aria-hidden="true">→</span>
+    </a>
+
+    <header class="ha-header" data-ha-header>
+      <div class="ha-wrap ha-header-in">
+        <a class="ha-brand" href="../../index.html" aria-label="Ceruden home">
+          <svg width="29" height="29" viewBox="-2 -2 68 68" aria-hidden="true"><path d="M27.5 19.5L18 3L6.5 31L25.5 50.5M36.5 19.5L46 3L57.5 31L38.5 50.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 56.4H35.6L32 61Z" fill="#ff6f2a" stroke="#ff6f2a" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 30.5q3.5 3 7 0M37 30.5q3.5 3 7 0" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+          <span>ceruden</span>
+        </a>
+        <nav class="ha-nav" aria-label="Primary">
+          <a href="#how">Product <svg width="9" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
+          <a href="#away">Use cases <svg width="9" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
+          <a href="#secure">Security <svg width="9" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
+          <a href="../../plugins.html">Plugins</a>
+        </nav>
+        <div class="ha-header-actions">
+          <a class="ha-signin" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+          <a class="ha-btn ha-btn-dark ha-btn-sm" href="#get">Download</a>
+          <button type="button" class="ha-menu-btn" data-menu-btn aria-expanded="false" aria-controls="ha-menu" aria-label="Open menu">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="d-menu ha-menu" id="ha-menu" hidden>
+        <a href="#how">Product</a>
+        <a href="#away">Use cases</a>
+        <a href="#secure">Security</a>
+        <a href="../../plugins.html">Plugins</a>
+        <a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a>
+        <a href="#get">Download for macOS</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="ha-hero" data-parallax aria-labelledby="hero-title">
+        <div class="ha-hero-bg" aria-hidden="true">
+          <span class="ha-wall"><i>ceruden</i><i>ceruden</i><i>ceruden</i><i>ceruden</i></span>
+          <span class="ha-hero-glow"></span>
+          <span class="ha-spark s1">+</span>
+          <span class="ha-spark s2">+</span>
+          <span class="ha-spark s3">✦</span>
+          <span class="ha-spark s4">+</span>
+        </div>
+
+        <div class="ha-wrap ha-hero-in">
+          <div class="ha-copy">
+            <span class="ha-badge"><i aria-hidden="true"></i>the design engineering den</span>
+            <h1 id="hero-title">a workstation for your <em><span class="ha-pop">den</span> of agents.</em></h1>
+            <p class="ha-sub">Software fast enough to live in all day. Playful enough that you actually want to.</p>
+            <div class="ha-hero-actions">
+              <a class="ha-btn ha-btn-white ha-btn-lg" href="#get">
+                <span>download for macOS</span>
+                <span class="ha-btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="ha-btn ha-btn-ghost ha-btn-lg" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="ha-stage">
+            <div class="ha-desk">
+              <img src="../../assets/screens/studio-daylight.webp" width="1440" height="873" alt="The Ceruden desktop workspace with Critic reviewing a checkout form beside the live app" fetchpriority="high" draggable="false" />
+            </div>
+
+            <div class="ha-phone" aria-hidden="true">
+              <div class="ha-phone-screen">
+                <div class="ha-ph-status"><b>9:41</b><i></i><span>5G ▮</span></div>
+                <div class="ha-ph-head">
+                  <span class="ha-ph-back">‹</span>
+                  <div><b>Fix the checkout CTA</b><span>Waiting on your review</span></div>
+                </div>
+                <div class="ha-ph-tabs"><span>Chat</span><span class="is-on">#128</span></div>
+                <div class="ha-ph-title">Polish the checkout CTA</div>
+                <div class="ha-ph-meta"><span class="ha-ph-dot"></span>CheckoutCard.tsx <em>+42 −14</em></div>
+                <div class="ha-ph-page">
+                  <span class="ha-ph-k">ACME CHECKOUT</span>
+                  <b>Shipping address</b>
+                  <div class="ha-ph-row"><span>Berlin</span><span>10115</span></div>
+                  <div class="ha-ph-row"><span>Express</span><span>$12.00</span></div>
+                  <div class="ha-ph-btn">Continue to payment</div>
+                </div>
+                <div class="ha-ph-checks">
+                  <span><i>✓</i> Checks <b>5 of 5 passed</b></span>
+                  <span><i>✓</i> Reviews <b>Critic approved</b></span>
+                </div>
+                <div class="ha-ph-toggles"><span>Auto-fix <i class="is-on"></i></span><span>Auto-merge <i></i></span></div>
+                <div class="ha-ph-merge"><svg width="12" height="12" viewBox="0 0 18 18" fill="currentColor"><path d="M4.75 6.25a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm0 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm8.5 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM4 5.5h1.5v7H4v-7Zm8.5 6V7.25c0-.69-.56-1.25-1.25-1.25H9.5V4.5h1.75A2.75 2.75 0 0 1 14 7.25v4.25h-1.5Z"/></svg>Squash and merge</div>
+              </div>
+            </div>
+
+            <img class="d-pet ha-pet ha-pet-cat" data-depth="0.8" src="../../assets/mascots/A1.webp" alt="" aria-hidden="true" draggable="false" />
+            <img class="d-pet ha-pet ha-pet-fox" data-depth="0.6" src="../../assets/mascots/F1.webp" alt="" aria-hidden="true" draggable="false" />
+            <img class="d-pet ha-pet ha-pet-penguin" data-depth="0.5" src="../../assets/mascots/N1.webp" alt="" aria-hidden="true" draggable="false" />
+            <img class="d-pet ha-pet ha-pet-frog" data-depth="0.4" src="../../assets/mascots/R3.webp" alt="" aria-hidden="true" draggable="false" />
+          </div>
+        </div>
+      </section>
+
+      <section class="ha-section ha-section--start" id="how" aria-labelledby="how-title">
+        <div class="ha-wrap">
+          <header class="ha-sec-head">
+            <h2 id="how-title" class="ha-sec-title">get days of polish done <em>overnight.</em></h2>
+            <a class="ha-text-link" href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Read the quickstart <span aria-hidden="true">→</span></a>
+          </header>
+
+          <div class="ha-flow">
+            <span class="ha-flow-glow" aria-hidden="true"></span>
+            <svg class="ha-flow-wires" viewBox="0 0 1184 480" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M360 63 H384 Q396 63 396 75 V224 Q396 236 408 236 H450"/>
+              <path d="M360 226 H450"/>
+              <path d="M360 402 H384 Q396 402 396 390 V248 Q396 236 408 236 H450"/>
+              <path d="M730 236 H768 Q780 236 780 224 V108 Q780 96 792 96 H840"/>
+              <path d="M730 236 H768 Q780 236 780 248 V356 Q780 368 792 368 H840"/>
+            </svg>
+
+            <div class="ha-flow-col">
+              <article class="ha-fc">
+                <span class="ha-fc-tab" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3.5 6.5h11v8h-11zM9 6.5V3.5M7 10.5h.01M11 10.5h.01"/></svg></span>
+                <h3 class="ha-fc-title"><span class="ha-sr">Input: </span>Bring your existing agents</h3>
+                <div class="ha-fc-apps">
+                  <span class="ha-app app-claude" title="Claude Code"><span aria-hidden="true">✳</span><em class="ha-sr">Claude Code</em></span>
+                  <span class="ha-app app-codex" title="Codex"><span aria-hidden="true">&lt;/&gt;</span><em class="ha-sr">Codex</em></span>
+                  <span class="ha-app app-gemini" title="Gemini CLI"><span aria-hidden="true">✦</span><em class="ha-sr">Gemini CLI</em></span>
+                  <span class="ha-app app-opencode" title="OpenCode"><span aria-hidden="true">{ }</span><em class="ha-sr">OpenCode</em></span>
+                </div>
+              </article>
+
+              <article class="ha-fc">
+                <span class="ha-fc-tab" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 3.5h10v11H4zM6.5 7h5M6.5 10h3.5"/></svg></span>
+                <h3 class="ha-fc-title"><span class="ha-sr">Input: </span>Your app, repo, skills and MCP servers</h3>
+                <div class="ha-fc-chips">
+                  <span class="ha-chip"><i class="chip-mark"></i>GitHub<b class="chip-dot"></b></span>
+                  <span class="ha-chip"><i class="chip-mark"></i>Slack<b class="chip-dot"></b></span>
+                  <span class="ha-chip"><i class="chip-mark"></i>Linear<b class="chip-dot"></b></span>
+                  <span class="ha-chip"><i class="chip-mark"></i>Sentry<b class="chip-dot"></b></span>
+                  <span class="ha-chip"><i class="chip-mark"></i>Skills<b class="chip-dot"></b></span>
+                  <span class="ha-chip"><i class="chip-mark"></i>MCP servers<b class="chip-dot"></b></span>
+                </div>
+              </article>
+
+              <article class="ha-fc">
+                <span class="ha-fc-tab" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M9 13.5V4.5M5.5 8 9 4.5 12.5 8"/></svg></span>
+                <h3 class="ha-fc-title"><span class="ha-sr">Input: </span>Describe it anywhere</h3>
+                <div class="ha-prompt">
+                  <span>Polish the checkout CTA and check every size.</span>
+                  <i aria-hidden="true"><svg width="13" height="13" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M5 8l4-4 4 4"/></svg></i>
+                </div>
+              </article>
+            </div>
+
+            <div class="ha-flow-col ha-flow-col-mid">
+              <article class="ha-fc ha-fc-task">
+                <span class="ha-fc-tab" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 6.5h10v8H4zM9 3v3.5M2.5 8.5h13"/></svg></span>
+                <div class="ha-task-head">
+                  <span class="ha-avatar"><img src="../../assets/mascots/F1.webp" alt="" width="38" height="38" draggable="false" /></span>
+                  <div>
+                    <h3 class="ha-task-title"><span class="ha-sr">Task: </span>Fix the checkout CTA</h3>
+                    <p>Studio · Critic · two running</p>
+                  </div>
+                  <span class="ha-task-chev" aria-hidden="true">⌄</span>
+                </div>
+                <ul class="ha-task-list">
+                  <li class="is-done"><span class="ha-task-mark">✓</span><span>Find button.cta in CheckoutCard.tsx</span></li>
+                  <li class="is-done"><span class="ha-task-mark">✓</span><span>Swap radius to a full pill</span></li>
+                  <li class="is-done"><span class="ha-task-mark">✓</span><span>Add the lock icon</span></li>
+                  <li class="is-done"><span class="ha-task-mark">✓</span><span>Check contrast in Hazel</span></li>
+                  <li class="is-done"><span class="ha-task-mark">✓</span><span>Check 1440, 820 and 390</span></li>
+                  <li class="is-run"><span class="ha-task-mark">●</span><span>Open a pull request</span></li>
+                  <li class="is-todo"><span class="ha-task-mark">○</span><span>Ask Critic for a review</span></li>
+                </ul>
+                <div class="ha-task-foot">
+                  <span class="ha-task-bar"><i></i></span>
+                  <span class="ha-task-count">5 of 7 steps done</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="ha-flow-col">
+              <article class="ha-fc">
+                <span class="ha-fc-tab" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 9h12M9 3v12"/></svg></span>
+                <h3 class="ha-fc-title"><span class="ha-sr">Output: </span>A green pull request</h3>
+                <div class="ha-pr">
+                  <span class="ha-pr-head"><i class="ha-pr-ic" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 18 18" fill="currentColor"><path d="M4.75 6.25a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm0 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm8.5 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM4 5.5h1.5v7H4v-7Zm8.5 6V7.25c0-.69-.56-1.25-1.25-1.25H9.5V4.5h1.75A2.75 2.75 0 0 1 14 7.25v4.25h-1.5Z"/></svg></i>Polish the checkout CTA<span class="ha-pr-num">#128</span></span>
+                  <span class="ha-pr-meta"><b>+42</b> <em>−14</em> · checkout-cta → main</span>
+                  <span class="ha-pr-checks"><span><i>✓</i>Tokens</span><span><i>✓</i>Tests</span><span><i>✓</i>390</span></span>
+                  <span class="ha-merge"><svg width="13" height="13" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4.75 6.25a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm0 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm8.5 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM4 5.5h1.5v7H4v-7Zm8.5 6V7.2c0-.7-.6-1.2-1.3-1.2H9.5V4.5h1.7A2.8 2.8 0 0 1 14 7.3v4.2h-1.5Z"/></svg>Squash and merge</span>
+                </div>
+              </article>
+
+              <article class="ha-fc">
+                <span class="ha-fc-tab" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 4h13v10h-13zM2.5 7h13"/></svg></span>
+                <h3 class="ha-fc-title"><span class="ha-sr">Output: </span>A preview of every change</h3>
+                <div class="ha-preview">
+                  <div class="ha-preview-bar"><span class="ha-preview-dots"><i></i><i></i><i></i></span><span>ceruden / preview</span></div>
+                  <div class="ha-preview-page">
+                    <span class="ha-preview-k">ACME CHECKOUT</span>
+                    <b>Checkout</b>
+                    <div class="ha-preview-row"><span>Berlin</span><span>10115</span></div>
+                    <div class="ha-preview-row"><span>Express</span><span>$12.00</span></div>
+                    <div class="ha-preview-btn">Continue to payment</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ha-section ha-section--start" id="away" aria-labelledby="away-title">
+        <div class="ha-wrap">
+          <header class="ha-sec-head">
+            <h2 id="away-title" class="ha-sec-title">effortless multiplayer you don't need to think about.</h2>
+            <p class="ha-lead">Agents run on your machine all day, start from the tools your team already uses, and anyone on the team can step in.</p>
+          </header>
+
+          <ul class="ha-tiles">
+            <li class="ha-tile">
+              <div class="ha-tile-art art-blue" aria-hidden="true">
+                <img class="ha-tile-mascot" src="../../assets/mascots/A1.webp" width="56" height="56" alt="" draggable="false" />
+                <div class="ha-tile-panel">
+                  <div class="ha-tp">
+                    <div class="ha-tp-head"><b>Checkout fixes</b><span class="ha-tp-live"><i></i>live</span></div>
+                    <div class="ha-tp-message">
+                      <span class="ha-tp-av"><img src="../../assets/mascots/A1.webp" alt="" width="26" height="26" draggable="false" /></span>
+                      <div><p class="ha-tp-who"><b>Critic</b><span>10:45</span></p><p>On it. Added both cases and the tests are running.</p></div>
+                    </div>
+                    <div class="ha-tp-message">
+                      <span class="ha-tp-av ha-tp-av-you">Maya</span>
+                      <div><p class="ha-tp-who"><b>Maya</b><span>10:46</span></p><p>Make the button a full pill and keep the lock icon.</p></div>
+                    </div>
+                    <div class="ha-tp-foot">
+                      <p class="ha-tp-status"><span class="ha-dots"><i></i><i></i><i></i></span>Running 214 tests</p>
+                      <div class="ha-tp-compose"><span>Reply to the den</span><i aria-hidden="true"><svg width="11" height="11" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4.5 8.5 9 4l4.5 4.5"/></svg></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <h3 class="ha-tile-title">steer it together</h3>
+              <p class="ha-tile-body">Everyone sees the same live thread, and anyone can jump in to steer the den. Gang-prompting, but cute.</p>
+            </li>
+
+            <li class="ha-tile">
+              <div class="ha-tile-art art-lime" aria-hidden="true">
+                <img class="ha-tile-mascot" src="../../assets/mascots/F1.webp" width="56" height="56" alt="" draggable="false" />
+                <div class="ha-tile-panel">
+                  <div class="ha-tp">
+                    <div class="ha-tp-head"><b>Slack · #storefront</b><span class="ha-tp-live ha-tp-live-dark">thread</span></div>
+                    <div class="ha-tp-message">
+                      <span class="ha-tp-av ha-tp-av-you">E</span>
+                      <div><p class="ha-tp-who"><b>Elena</b><span>10:32</span></p><p>The checkout modal clips on small phones. <b>@Ceruden</b> can you take a look?</p></div>
+                    </div>
+                    <div class="ha-tp-message">
+                      <span class="ha-tp-av"><img src="../../assets/mascots/A1.webp" alt="" width="26" height="26" draggable="false" /></span>
+                      <div><p class="ha-tp-who"><b>Critic</b><span>10:33</span></p><p>Found it at 390. Fixed the overflow and opened a pull request.</p>
+                        <p class="ha-tp-pr"><span>Fix checkout modal on phones</span><span>#128 · <b>+42</b> <em>−14</em></span></p>
+                      </div>
+                    </div>
+                    <div class="ha-tp-compose"><span>Reply in thread</span><i aria-hidden="true"><svg width="11" height="11" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4.5 8.5 9 4l4.5 4.5"/></svg></i></div>
+                  </div>
+                </div>
+              </div>
+              <h3 class="ha-tile-title">starts from a Slack mention</h3>
+              <p class="ha-tile-body">Mention Ceruden in any thread. It reads the conversation, does the work and replies with the pull request.</p>
+            </li>
+
+            <li class="ha-tile">
+              <div class="ha-tile-art art-orange" aria-hidden="true">
+                <img class="ha-tile-mascot" src="../../assets/mascots/R3.webp" width="56" height="56" alt="" draggable="false" />
+                <div class="ha-tile-panel">
+                  <div class="ha-tp">
+                    <div class="ha-tp-head"><b>Threads</b><span class="ha-tp-tools">+ ···</span></div>
+                    <ul class="ha-tp-list">
+                      <li><span class="ha-tp-mark is-run"></span><span class="ha-tp-rowtext"><b>Polish the checkout CTA</b><span>Working · 2 hours</span></span><span class="ha-tp-tag">web</span></li>
+                      <li><span class="ha-tp-mark is-done">✓</span><span class="ha-tp-rowtext"><b>Pricing page layout</b><span>PR ready · +86 −0</span></span><span class="ha-tp-tag">web</span></li>
+                      <li><span class="ha-tp-mark is-wait"></span><span class="ha-tp-rowtext"><b>Review notes on mobile</b><span>Waiting on your review</span></span><span class="ha-tp-tag">app</span></li>
+                      <li><span class="ha-tp-mark is-queue"></span><span class="ha-tp-rowtext"><b>Search empty state</b><span>Queued</span></span><span class="ha-tp-tag">web</span></li>
+                    </ul>
+                    <div class="ha-tp-compose"><span>Start a thread</span><i aria-hidden="true"><svg width="11" height="11" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 4v10M4 9h10"/></svg></i></div>
+                  </div>
+                </div>
+              </div>
+              <h3 class="ha-tile-title">keeps working when you log off</h3>
+              <p class="ha-tile-body">Hand a big job to the den before you sign off. Wake up to pull requests that were looked at, not just tested.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ha-section ha-section--secure" id="secure" aria-labelledby="secure-title">
+        <div class="ha-wrap">
+          <div class="ha-vault">
+            <svg class="ha-vault-art" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="1.2">
+                <circle cx="1080" cy="60" r="150"/>
+                <circle cx="1080" cy="60" r="220"/>
+                <circle cx="1080" cy="60" r="290"/>
+                <path d="M840 470 A 320 320 0 0 1 1160 150"/>
+                <path d="M790 510 A 380 380 0 0 1 1170 130"/>
+              </g>
+              <g fill="currentColor" opacity="0.28">
+                <rect x="690" y="52" width="10" height="10" transform="rotate(45 695 57)"/>
+                <rect x="784" y="110" width="8" height="8" transform="rotate(45 788 114)"/>
+                <rect x="892" y="38" width="12" height="12" transform="rotate(45 898 44)"/>
+                <rect x="1190" y="190" width="9" height="9" transform="rotate(45 1194.5 194.5)"/>
+              </g>
+            </svg>
+            <header class="ha-sec-head ha-sec-head-light">
+              <h2 id="secure-title" class="ha-sec-title ha-sec-title-light">secure by <em>default.</em></h2>
+              <p class="ha-lead ha-lead-light">Your code stays on your machine. Bring your own agents and keys. Nothing is collected, nothing trains on your work.</p>
+            </header>
+            <ul class="ha-secure-items">
+              <li>
+                <span class="ha-sec-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>
+                <h3>Your code stays local</h3>
+                <p>Every session runs on your machine, walled off from the rest. Nothing leaves unless you send it.</p>
+              </li>
+              <li>
+                <span class="ha-sec-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                <h3>Secrets stay sealed</h3>
+                <p>Paste an API key by accident and Ceruden spots it before it goes anywhere.</p>
+              </li>
+              <li>
+                <span class="ha-sec-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.5 18h3M4 9h3M17 9h3M4 15h3M17 15h3"/></svg></span>
+                <h3>Encrypted phone link</h3>
+                <p>Your phone and laptop talk end to end. No one in the middle can read it.</p>
+              </li>
+              <li>
+                <span class="ha-sec-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.7 9.7 0 0112 5c5 0 8.5 4.4 9.5 7-.4 1-1.3 2.4-2.5 3.6M6.4 6.9C4.3 8.2 2.8 10.2 2.5 12c1 2.6 4.5 7 9.5 7 1.5 0 2.9-.4 4.1-1"/></svg></span>
+                <h3>Never trained on your code</h3>
+                <p>No account, no telemetry, no cookies. MIT licensed, read it, fork it, make it yours.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="ha-closing" id="get" aria-labelledby="get-title">
+        <div class="ha-closing-sky" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="ha-wrap ha-closing-in">
+          <h2 id="get-title" class="ha-closing-title">start running your <em><span class="ha-pop">den</span></em> today.</h2>
+          <p class="ha-lead">Free and open source. Bring whichever coding agent you already use.</p>
+          <div class="ha-closing-actions">
+            <a class="ha-btn ha-btn-dark ha-btn-lg" href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.38-3.69zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.75-.96 2.79 1.02.08 2.05-.52 2.68-1.27z"/></svg>
+              Download for macOS
+            </a>
+            <a class="ha-btn ha-btn-line ha-btn-lg" href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ha-footer">
+      <div class="ha-wrap ha-footer-inner">
+        <div class="ha-footer-top">
+          <div class="ha-footer-col">
+            <h2>Product</h2>
+            <ul>
+              <li><a href="#how">Studio</a></li>
+              <li><a href="#how">Canvas</a></li>
+              <li><a href="#how">Review</a></li>
+              <li><a href="#how">Agents</a></li>
+              <li><a href="../../plugins.html">Plugins</a></li>
+              <li><a href="#get">Download</a></li>
+            </ul>
+          </div>
+          <div class="ha-footer-col">
+            <h2>Build and ship</h2>
+            <ul>
+              <li><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/eoinforker/ceruden/releases/latest" target="_blank" rel="noopener">Releases</a></li>
+              <li><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Docs</a></li>
+              <li><a href="#secure">Security</a></li>
+            </ul>
+          </div>
+          <div class="ha-footer-col">
+            <h2>Use cases</h2>
+            <ul>
+              <li><a href="#how">Overnight polish</a></li>
+              <li><a href="#away">Review from your phone</a></li>
+              <li><a href="#away">Steer the den together</a></li>
+            </ul>
+          </div>
+          <div class="ha-footer-col">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="https://github.com/eoinforker/ceruden#readme" target="_blank" rel="noopener">Quickstart</a></li>
+              <li><a href="../../llms.txt">For agents</a></li>
+              <li><a href="../../plugins.html">Plugin directory</a></li>
+              <li><a href="../index.html">All directions</a></li>
+            </ul>
+          </div>
+          <div class="ha-footer-col">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="../../index.html">Home</a></li>
+              <li><a href="https://github.com/eoinforker/ceruden/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a></li>
+              <li><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">Open source</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ha-footer-band">
+          <div class="ha-footer-lockup" aria-hidden="true">
+            <svg viewBox="-2 -2 68 68"><path d="M27.5 19.5L18 3L6.5 31L25.5 50.5M36.5 19.5L46 3L57.5 31L38.5 50.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 56.4H35.6L32 61Z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 30.5q3.5 3 7 0M37 30.5q3.5 3 7 0" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+            <span>ceruden</span>
+          </div>
+          <div class="ha-footer-band-row">
+            <span>© 2026 Ceruden · MIT licensed</span>
+            <span class="ha-footer-band-note">Made with care, and a fox called Cerufox.</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

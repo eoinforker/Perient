@@ -137,8 +137,8 @@ export function BotItemCommentCard({
   )
   const { files } = botItemCommentFiles(typeof event.data.text === 'string' ? event.data.text : '')
   const viewerAccountId = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.cloud?.userId
+    'cerudenProfileAuthStatus',
+    (cerudenProfileAuthStatus) => cerudenProfileAuthStatus?.cloud?.userId
   )
   const showSender = showsBotItemSenderHeader(event.actor)
   const name = showSender ? botItemActorName(event, item, t, bot, viewerAccountId) : undefined
@@ -305,7 +305,7 @@ export function BotItemCommentCard({
               {notice.uploadFailureReason === 'stalled'
                 ? t(
                     'components.native-chat.composer.uploadStalled',
-                    'Upload stalled — check your connection and retry'
+                    'Upload stalled: check your connection and retry'
                   )
                 : notice.uploadFailed
                   ? t('components.native-chat.composer.uploadFailed', 'Upload failed')

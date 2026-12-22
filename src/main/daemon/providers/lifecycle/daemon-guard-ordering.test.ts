@@ -62,7 +62,7 @@ function cleanupRelocatedSocketDir(dir: string): void {
 }
 
 it('preserves live guards across acked-unexited timeouts, draining idle retirement, unknown probes, PID reuse, reversed wall clocks, and ESRCH unknown-probe teardown', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-guard-order-'))
+  const dir = await mkdtemp(join(tmpdir(), 'ceruden-guard-order-'))
   const socketPath = getDaemonSocketPath(dir)
   const tokenPath = getDaemonTokenPath(dir)
   const pidPath = getDaemonPidPath(dir)

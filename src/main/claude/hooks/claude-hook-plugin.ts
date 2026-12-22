@@ -9,8 +9,8 @@ import { writeHooksJsonAsync } from '../../agent-hooks/installation/configuratio
 const PLUGIN_MANIFEST = {
   name: CLAUDE_HOOK_PLUGIN_NAME,
   version: '1.0.0',
-  description: 'Orca agent status hooks for Claude config folders Orca does not manage',
-  author: { name: 'stablyai' },
+  description: 'Ceruden agent status hooks for Claude config folders Ceruden does not manage',
+  author: { name: 'eoinforker' },
   license: 'MIT'
 }
 
@@ -41,7 +41,7 @@ export function getClaudeHookPluginDir(userDataPath: string): string {
   return join(userDataPath, 'claude-hook-plugin', CLAUDE_HOOK_PLUGIN_NAME)
 }
 
-/** A Claude started with a config folder Orca never hooked loads these through its pane's shell function. */
+/** A Claude started with a config folder Ceruden never hooked loads these through its pane's shell function. */
 export function publishClaudeHookPlugin(
   agent: AgentHookInstallStatus['agent'],
   buildHooks: () => HooksConfig['hooks']

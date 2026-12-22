@@ -14,6 +14,7 @@ import {
 import { CLIENT_PLATFORM } from '@/lib/workspace/creation/new-workspace'
 import { appStoreActions } from '@/store/actions'
 import { useAppStore } from '@/store/index'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import type { AgentSessionContinuationRequest } from '../../../../../shared/agent-session/conversation-context/agent-session-continuation'
 import { canResumeAiVaultSessionOnTarget } from '../../../../../shared/ai-vault/resume/ai-vault-resume-target'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
@@ -137,62 +138,67 @@ export function ImportedChatsSection({
     setBusyId(chat.id)
     setContinuationRequest(null)
     setContinuationOpen(true)
-    try {
-      const detail = await read({ id: chat.id })
-      if (requestAttempt.current !== attempt) {
-        return
-      }
-      if (!detail) {
-        setContinuationOpen(false)
-        toast.error(t('perient.import.readError', 'Could not read imported chat transcript.'))
-        return
-      }
-      const transcriptReachable = isLocalNativeWorkspace(
-        activeWorktreeId,
-        detail.summary.transcriptPath
-      )
-      if (!transcriptReachable) {
-        if (!detail.capturedText.trim()) {
-          setContinuationOpen(false)
-          toast.error(t('perient.import.readError', 'Could not read imported chat transcript.'))
-          return
-        }
-        toast.info(
-          t(
-            'perient.import.remoteTranscriptOmitted',
-            'This workspace runs on another host, so only the inline excerpt is shared (the local transcript file cannot be read remotely).'
+    await runWithCleanup(
+      async () => {
+        try {
+          const detail = await read({ id: chat.id })
+          if (requestAttempt.current !== attempt) {
+            return
+          }
+          if (!detail) {
+            setContinuationOpen(false)
+            toast.error(t('perient.import.readError', 'Could not read imported chat transcript.'))
+            return
+          }
+          const transcriptReachable = isLocalNativeWorkspace(
+            activeWorktreeId,
+            detail.summary.transcriptPath
           )
-        )
+          if (!transcriptReachable) {
+            if (!detail.capturedText.trim()) {
+              setContinuationOpen(false)
+              toast.error(t('perient.import.readError', 'Could not read imported chat transcript.'))
+              return
+            }
+            toast.info(
+              t(
+                'perient.import.remoteTranscriptOmitted',
+                'This workspace runs on another host, so only the inline excerpt is shared (the local transcript file cannot be read remotely).'
+              )
+            )
+          }
+          setContinuationRequest({
+            source: {
+              sourceAgent: null,
+              sourceKind: 'chat',
+              sourceLabel: chat.sourceLabel,
+              sourceTitle: chat.title,
+              transcriptPath: transcriptReachable ? detail.summary.transcriptPath : null,
+              transcriptTruncated: !transcriptReachable
+                ? detail.capturedText.startsWith('[earlier messages omitted]\n\n')
+                : undefined,
+              capturedText: detail.capturedText,
+              lastPrompt: chat.lastPrompt,
+              lastAssistantMessage: chat.lastAssistantMessage
+            },
+            worktreeId: activeWorktreeId,
+            workspacePath: activeWorktreePath,
+            initialCwd: activeWorktreePath,
+            launchSource: 'sidebar'
+          })
+        } catch {
+          if (requestAttempt.current === attempt) {
+            setContinuationOpen(false)
+            toast.error(t('perient.import.readError', 'Could not read imported chat transcript.'))
+          }
+        }
+      },
+      () => {
+        if (requestAttempt.current === attempt) {
+          setBusyId(null)
+        }
       }
-      setContinuationRequest({
-        source: {
-          sourceAgent: null,
-          sourceKind: 'chat',
-          sourceLabel: chat.sourceLabel,
-          sourceTitle: chat.title,
-          transcriptPath: transcriptReachable ? detail.summary.transcriptPath : null,
-          transcriptTruncated: !transcriptReachable
-            ? detail.capturedText.startsWith('[earlier messages omitted]\n\n')
-            : undefined,
-          capturedText: detail.capturedText,
-          lastPrompt: chat.lastPrompt,
-          lastAssistantMessage: chat.lastAssistantMessage
-        },
-        worktreeId: activeWorktreeId,
-        workspacePath: activeWorktreePath,
-        initialCwd: activeWorktreePath,
-        launchSource: 'sidebar'
-      })
-    } catch {
-      if (requestAttempt.current === attempt) {
-        setContinuationOpen(false)
-        toast.error(t('perient.import.readError', 'Could not read imported chat transcript.'))
-      }
-    } finally {
-      if (requestAttempt.current === attempt) {
-        setBusyId(null)
-      }
-    }
+    )
   }
 
   function handleOpenMarkdown(chat: ImportedChatSummary): void {
@@ -229,25 +235,30 @@ export function ImportedChatsSection({
       return
     }
     setDeletingIds((prev) => new Set(prev).add(chat.id))
-    try {
-      const outcome = await remove({ id: chat.id })
-      if (!outcome.deleted) {
-        toast.error(t('perient.import.deleteError', 'Could not delete imported chat.'))
-        return
+    await runWithCleanup(
+      async () => {
+        try {
+          const outcome = await remove({ id: chat.id })
+          if (!outcome.deleted) {
+            toast.error(t('perient.import.deleteError', 'Could not delete imported chat.'))
+            return
+          }
+          setChats((current) => current.filter((item) => item.id !== chat.id))
+          window.dispatchEvent(
+            new CustomEvent(IMPORTED_CHATS_CHANGED_EVENT, { detail: { expand: false } })
+          )
+        } catch {
+          toast.error(t('perient.import.deleteError', 'Could not delete imported chat.'))
+        }
+      },
+      () => {
+        setDeletingIds((prev) => {
+          const next = new Set(prev)
+          next.delete(chat.id)
+          return next
+        })
       }
-      setChats((current) => current.filter((item) => item.id !== chat.id))
-      window.dispatchEvent(
-        new CustomEvent(IMPORTED_CHATS_CHANGED_EVENT, { detail: { expand: false } })
-      )
-    } catch {
-      toast.error(t('perient.import.deleteError', 'Could not delete imported chat.'))
-    } finally {
-      setDeletingIds((prev) => {
-        const next = new Set(prev)
-        next.delete(chat.id)
-        return next
-      })
-    }
+    )
   }
 
   const showDialog = continuationOpen || continuationRequest !== null

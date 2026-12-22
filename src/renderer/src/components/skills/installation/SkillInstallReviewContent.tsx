@@ -38,7 +38,7 @@ export function SkillShareLinkInputForm({
       }}
     >
       <Label htmlFor="skill-share-link">
-        {t('auto.components.skills.SkillInstallReviewContent.93eb0fe8c7', 'Orca skill link')}
+        {t('auto.components.skills.SkillInstallReviewContent.93eb0fe8c7', 'Ceruden skill link')}
       </Label>
       <Input
         id="skill-share-link"
@@ -48,7 +48,7 @@ export function SkillShareLinkInputForm({
         onChange={(event) => onLinkChange(event.target.value)}
         placeholder={t(
           'auto.components.skills.SkillInstallReviewContent.66cff7a804',
-          'https://app.orca.dev/skills/share/…'
+          'https://app.ceruden.com/skills/share/…'
         )}
         className="font-mono text-xs"
         autoFocus
@@ -61,7 +61,7 @@ export function SkillShareLinkInputForm({
       <p className="text-xs text-muted-foreground">
         {t(
           'auto.components.skills.install.linkHint',
-          'Opening a link never installs anything — you review it first.'
+          'Opening a link never installs anything. You review it first.'
         )}
       </p>
     </form>
@@ -188,7 +188,7 @@ export function SkillInstallReview({
             )}
           </div>
           <p className="text-xs leading-5 text-muted-foreground">
-            {t('auto.components.skills.SkillInstallReviewContent.2a31912f14', 'Orca found')}{' '}
+            {t('auto.components.skills.SkillInstallReviewContent.2a31912f14', 'Ceruden found')}{' '}
             {result?.conflict?.kind ||
               destinationPreview?.currentState ||
               t('auto.components.skills.SkillInstallReviewContent.37d990b94c', 'changed')}{' '}

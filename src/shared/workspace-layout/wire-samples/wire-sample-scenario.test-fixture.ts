@@ -62,16 +62,16 @@ export function recordWireScenario() {
       workspace: WS,
       tabId: 'tab-agent',
       leafId: '00000000-0000-4000-8000-0000000000a2',
-      creation: { launchAgent: 'claude', startupCwd: '/Users/dev/orca' }
+      creation: { launchAgent: 'claude', startupCwd: '/Users/dev/ceruden' }
     },
     {
       type: 'openEditorTab',
       workspace: WS,
       tabId: 'tab-readme',
-      fileId: '/Users/dev/orca/README.md',
+      fileId: '/Users/dev/ceruden/README.md',
       contentType: 'editor',
       file: {
-        filePath: '/Users/dev/orca/README.md',
+        filePath: '/Users/dev/ceruden/README.md',
         relativePath: 'README.md',
         language: 'markdown'
       }
@@ -137,10 +137,10 @@ export function recordWireScenario() {
         type: 'openEditorTab',
         workspace: WS,
         tabId: 'tab-package',
-        fileId: '/Users/dev/orca/package.json',
+        fileId: '/Users/dev/ceruden/package.json',
         contentType: 'editor',
         file: {
-          filePath: '/Users/dev/orca/package.json',
+          filePath: '/Users/dev/ceruden/package.json',
           relativePath: 'package.json',
           language: 'json'
         }

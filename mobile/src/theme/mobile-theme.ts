@@ -1,82 +1,97 @@
 import type { TextStyle } from 'react-native'
+import { hazelOverrides } from './hazel-palette'
 import { codeFontFamily } from './mobile-code-font'
 
 // Desktop's main.css tokens per scheme; keep mobile on these instead of introducing inline colors.
 
-export type MobileColorScheme = 'light' | 'dark'
+export type MobileColorScheme = 'light' | 'dark' | 'hazel'
+
+/** What the system understands: Hazel is a second dark. */
+export function systemColorScheme(scheme: MobileColorScheme): 'light' | 'dark' {
+  return scheme === 'light' ? 'light' : 'dark'
+}
 
 const darkColors = {
-  // Perient Hazel — velvet warm obsidian surfaces with whisper-quiet hairlines.
-  bgBase: '#12100c',
-  bgPanel: '#181510',
-  bgRaised: '#231e16',
-  borderSubtle: 'rgba(255, 243, 214, 0.075)',
+  // Night: the site's near-black blue under cool hairlines and cream text.
+  bgBase: '#0b0f13',
+  bgPanel: '#10161b',
+  bgRaised: '#182028',
+  borderSubtle: 'rgba(167, 200, 220, 0.12)',
   // Hairlines between rows; borderSubtle stays for card edges.
-  separator: 'rgba(255, 243, 214, 0.08)',
-  editorSurface: '#15120d',
+  separator: 'rgba(167, 200, 220, 0.12)',
+  editorSurface: '#0d1216',
   // Sheets sit a step above the screen, their groups a step above the sheet.
-  sheetSurface: '#1a1711',
-  sheetGroup: '#1c1913',
-  // A page of grouped rows (Settings): the screen's own warm obsidian ground in dark.
-  groupedPage: '#12100c',
+  sheetSurface: '#10161b',
+  sheetGroup: '#12181e',
+  // A page of grouped rows (Settings): the screen's own night ground in dark.
+  groupedPage: '#0b0f13',
   // A translucent neutral that reads on any surface: off switches, and chips or picked segments on a sheet group.
-  translucentFill: 'rgba(216, 204, 180, 0.16)',
+  translucentFill: 'rgba(167, 200, 220, 0.16)',
   // --chat-composer-surface painted over --chat-canvas, and --chat-composer-border.
-  composerSurface: '#1c1913',
-  composerBorder: 'rgba(255, 243, 214, 0.10)',
-  composerControl: '#272219',
+  composerSurface: '#12181e',
+  composerBorder: 'rgba(167, 200, 220, 0.14)',
+  composerControl: '#1c252e',
   // A floating card's hairline edge (the answer card), a step stronger than the composer's.
-  floatingCardBorder: 'rgba(255, 243, 214, 0.18)',
+  floatingCardBorder: 'rgba(167, 200, 220, 0.22)',
   // The approval card: a surface clearly off the chat, an inset for the command, filled answer rows,
   // its quieter text, and a Deny label that keeps 4.5:1 on the row fill.
-  answerCardSurface: '#282218',
-  answerCardBorder: '#4e4332',
-  answerCardInset: '#1a1711',
-  answerCardRow: '#352d20',
-  answerCardTextSecondary: '#d8ceb9',
+  answerCardSurface: '#182028',
+  answerCardBorder: '#364654',
+  answerCardInset: '#10161b',
+  answerCardRow: '#23303b',
+  answerCardTextSecondary: '#cbd4da',
   answerCardDestructiveText: '#ff8c8c',
   // An unfilled choice's edge on a card, 3:1 against it (WCAG 1.4.11), and the faint fill of the picked one.
-  choiceBorder: 'rgba(255, 243, 214, 0.34)',
-  choiceSelectedFill: 'rgba(176, 255, 79, 0.1)',
+  choiceBorder: 'rgba(167, 200, 220, 0.5)',
+  choiceSelectedFill: 'rgba(23, 160, 223, 0.12)',
   // A small filled pill on a card (a queued row's Steer): light needs more than bgRaised to read on white.
-  cardPillFill: '#272219',
+  cardPillFill: '#1c252e',
   // A text field's edge, 3:1 on the screen, a sheet and a sheet group (WCAG 1.4.11).
-  inputBorder: '#867c6a',
+  inputBorder: '#6d7c87',
   skillToken: '#8ab4f8',
   skillTokenSurface: 'rgba(59, 130, 246, 0.2)',
   // Your own message: --chat-user-surface and --chat-user-border over --chat-canvas, text in --chat-foreground-strong.
-  chatUserSurface: '#221e16',
-  chatUserBorder: 'rgba(255, 243, 214, 0.08)',
-  chatForegroundStrong: '#f6f1e6',
+  chatUserSurface: '#182028',
+  chatUserBorder: 'rgba(167, 200, 220, 0.12)',
+  chatForegroundStrong: '#f4f0e6',
   // --chat-canvas: the chat's one ground, under its header, tabs, transcript and composer.
-  chatCanvas: '#12100c',
+  chatCanvas: '#0b0f13',
   // A box inside a chat or rendered Markdown: lifted above chatCanvas to bgRaised.
-  chatPanel: '#1f1b14',
+  chatPanel: '#141b21',
 
   // --foreground, --muted-foreground, --chat-foreground-faint
-  textPrimary: '#f6f1e6',
-  textSecondary: '#b4a994',
+  textPrimary: '#f4f0e6',
+  textSecondary: '#a7b2ba',
   // 4.5:1 on sheetGroup, bgRaised and chatPanel.
-  textMuted: '#998f7c',
+  textMuted: '#8b98a2',
 
-  // --primary: the filled primary-action surface.
-  surfaceBright: '#f3e9d2',
-  // A list screen's floating create (+) button: Perient forest + chartreuse (10.88:1).
-  createActionFill: '#0c3554',
-  onCreateActionFill: '#7cd0ff',
+  // The fox mark: cerulean, with the one ember nose.
+  brandSky: '#17a0df',
+  brandEmber: '#e2703a',
 
-  accentBlue: '#3276f2',
-  // White text preserves contrast on saturated accent fills.
-  onAccent: '#ffffff',
+  // The filled primary-action surface: cream under night ink, as the site's button.
+  surfaceBright: '#f4f0e6',
+  // A list screen's floating create (+) button.
+  createActionFill: '#17a0df',
+  onCreateActionFill: '#0b0f13',
+
+  // Links, active state and unread marks.
+  accentBlue: '#17a0df',
+  // A quiet wash behind something active, under accentBlue ink.
+  accentTint: 'rgba(23, 160, 223, 0.14)',
+  // Dark ink on dark's bright fills (accentBlue, textMuted); white on light's.
+  onAccent: '#0b0f13',
+  // White over a photo's dark scrim, whatever the scheme.
+  onScrim: '#ffffff',
 
   // --status-success, --status-warning, --destructive
   statusGreen: '#67c6ff',
   statusAmber: '#eab308',
   // Amber as words: the fill colour is under 4.5:1 on white.
   statusAmberText: '#eab308',
-  // Desktop's --agent-working and done dot in Perient Hazel chartreuse.
+  // Desktop's --agent-working and done dot.
   agentWorking: '#67c6ff',
-  agentWorkingTrack: 'rgba(176, 255, 79, 0.22)',
+  agentWorkingTrack: 'rgba(103, 198, 255, 0.22)',
   agentDone: '#67c6ff',
   // Desktop's --agent-question: something waits on the owner (an item that needs you).
   agentQuestion: '#f09e65',
@@ -93,8 +108,8 @@ const darkColors = {
   onMergeGreen: '#f6f9fc',
   // Desktop's merged-PR purple (`dark:text-purple-300`).
   statusPurple: '#d8b4fe',
-  gitDecorationAdded: '#81b88b',
-  gitDecorationDeleted: '#c74e39',
+  gitDecorationAdded: '#6cc28a',
+  gitDecorationDeleted: '#e8786a',
   gitDecorationModified: '#e2c08d',
   // GitHub's (Primer) diff colours, Kelvin's choice for every phone diff: row ground, line-number cell over it,
   // the +/− sign, unchanged line numbers, and the blue "unchanged lines" fold band.
@@ -124,13 +139,13 @@ const darkColors = {
   syntaxTag: '#7ee787',
 
   // Terminal WebView background (Tokyonight) — separate from app chrome
-  terminalBg: '#1a1b26'
+  terminalBg: '#0b0f13'
 }
 
 export type MobilePalette = { readonly [K in keyof typeof darkColors]: string }
 
 const lightColors: MobilePalette = {
-  // Perient Daylight — luminous warm alabaster surfaces with whisper-quiet hairlines.
+  // Luminous warm alabaster surfaces with whisper-quiet hairlines.
   bgBase: '#fbfaf7',
   bgPanel: '#f4f1ea',
   bgRaised: '#eeebe3',
@@ -154,7 +169,7 @@ const lightColors: MobilePalette = {
   answerCardTextSecondary: '#3f3a31',
   answerCardDestructiveText: '#a3261d',
   choiceBorder: 'rgba(28, 24, 18, 0.36)',
-  choiceSelectedFill: 'rgba(19, 104, 63, 0.08)',
+  choiceSelectedFill: 'rgba(10, 118, 170, 0.08)',
   cardPillFill: 'rgba(28, 24, 18, 0.075)',
   // Keeps 3:1+ non-text contrast against white and warm linen surfaces.
   inputBorder: '#7c7465',
@@ -170,12 +185,17 @@ const lightColors: MobilePalette = {
   textSecondary: '#4d473d',
   textMuted: '#686155',
 
-  surfaceBright: '#0f4f78',
-  createActionFill: '#0f4f78',
+  brandSky: '#17a0df',
+  brandEmber: '#e2703a',
+
+  surfaceBright: '#0a76aa',
+  createActionFill: '#0a76aa',
   onCreateActionFill: '#f6f9fc',
 
-  accentBlue: '#225be3',
+  accentBlue: '#0a76aa',
+  accentTint: 'rgba(10, 118, 170, 0.08)',
   onAccent: '#ffffff',
+  onScrim: '#ffffff',
 
   statusGreen: '#13683f',
   statusAmber: '#ca8a04',
@@ -192,8 +212,8 @@ const lightColors: MobilePalette = {
   mergeGreen: '#13683f',
   onMergeGreen: '#f6f9fc',
   statusPurple: '#9333ea',
-  gitDecorationAdded: '#587c0c',
-  gitDecorationDeleted: '#ad0707',
+  gitDecorationAdded: '#1a7a42',
+  gitDecorationDeleted: '#b83a2a',
   gitDecorationModified: '#895503',
   diffAddedBg: '#dafbe1',
   diffDeletedBg: '#ffebe9',
@@ -219,10 +239,14 @@ const lightColors: MobilePalette = {
   syntaxMeta: '#0550ae',
   syntaxTag: '#116329',
 
-  terminalBg: '#1a1b26'
+  terminalBg: '#0b0f13'
 }
 
-const palettes: Record<MobileColorScheme, MobilePalette> = { dark: darkColors, light: lightColors }
+const palettes: Record<MobileColorScheme, MobilePalette> = {
+  dark: darkColors,
+  hazel: { ...darkColors, ...hazelOverrides },
+  light: lightColors
+}
 
 export function paletteForScheme(scheme: MobileColorScheme): MobilePalette {
   return palettes[scheme]

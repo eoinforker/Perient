@@ -159,8 +159,8 @@ export function BotRow({
             throw new Error(botErrorMessage(error))
           }
         }}
-        age={age}
-        // Time by the name, Up next count under it; both end where the fold strip starts.
+        // A fold strip carries the time itself, so every row's time ends on the same edge.
+        age={fold ? null : age}
         line={
           isMarker ? null : line || description || fold || upNextNew > 0 || hostPill || offline ? (
             <BotRowLineView
@@ -191,6 +191,8 @@ export function BotRow({
             <BotRowFoldToggle
               botName={bot.name}
               fold={fold}
+              // Unfolded, each line under the row has its own time.
+              age={fold.folded ? age : null}
               working={!offline && status === 'working'}
             />
           ) : null
@@ -309,10 +311,12 @@ function BotRowHostIcon({ label }: { label: string }): React.JSX.Element {
 function BotRowFoldToggle({
   botName,
   fold,
+  age,
   working
 }: {
   botName: string
   fold: BotRowFold
+  age: string | null
   /** The bot itself is working: the row's working mark sits here, on the strip. */
   working: boolean
 }): React.JSX.Element {
@@ -334,7 +338,7 @@ function BotRowFoldToggle({
         FOLD_TOGGLE_CLASS,
         // Negative margins cancel the row's padding so the strip spans its full height and right
         // edge; the row's rounded overflow clips its corners.
-        '-mt-1.25 -mr-1.5 -mb-1.25 min-w-10 gap-0.5 self-stretch rounded-none px-1.5 text-xs tabular-nums',
+        '-mt-1.25 -mr-1.5 -mb-1.25 min-w-10 flex-col items-end self-stretch rounded-none px-1.5 text-xs tabular-nums',
         'focus-visible:ring-2 focus-visible:ring-inset',
         // A narrow row keeps more width for the name and time where a pointer can hover: a compact
         // strip, still a 24px target, whose size never changes, so hover and focus never move the
@@ -357,20 +361,23 @@ function BotRowFoldToggle({
           {getWorktreeStatusLabel(mark)}
         </span>
       ) : null}
-      {mark ? (
-        <span className="flex items-center">
-          <StatusIndicator status={mark} showTooltip={false} />
+      {age ? <span className="mr-1 flex h-5 items-center text-3xs leading-none">{age}</span> : null}
+      <span className="flex items-center gap-0.5">
+        {mark ? (
+          <span className="flex items-center">
+            <StatusIndicator status={mark} showTooltip={false} />
+          </span>
+        ) : null}
+        <span className="flex size-4 items-center justify-center">
+          <ChevronDown
+            className={cn(
+              'size-3.5 transition-transform',
+              folded
+                ? '-rotate-90'
+                : "can-hover:opacity-0 group-hover/bot-row:opacity-100 [[class~='group/bot-row']:has(:focus-visible)_&]:opacity-100"
+            )}
+          />
         </span>
-      ) : null}
-      <span className="flex size-4 items-center justify-center">
-        <ChevronDown
-          className={cn(
-            'size-3.5 transition-transform',
-            folded
-              ? '-rotate-90'
-              : "can-hover:opacity-0 group-hover/bot-row:opacity-100 [[class~='group/bot-row']:has(:focus-visible)_&]:opacity-100"
-          )}
-        />
       </span>
     </button>
   )

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   buildAwsOidcTrustPolicyJson,
   buildProjectOidcClaims,
-  ORCA_CLOUD_OIDC_AUDIENCE,
-  ORCA_CLOUD_OIDC_ISSUER,
+  CERUDEN_CLOUD_OIDC_AUDIENCE,
+  CERUDEN_CLOUD_OIDC_ISSUER,
   resolveProjectCloudOidcIssuer
 } from './project-cloud-oidc-contract'
 import { buildAwsOidcCliSetupScript } from './aws-secrets-permissions-policy'
@@ -14,7 +14,7 @@ import {
 
 describe('Project Cloud OIDC contract & snapshot hygiene', () => {
   it('mints short-lived principal-scoped OIDC claims and least-privilege AWS trust policy without upstream defaults', () => {
-    expect(ORCA_CLOUD_OIDC_ISSUER).toBe('')
+    expect(CERUDEN_CLOUD_OIDC_ISSUER).toBe('')
     expect(resolveProjectCloudOidcIssuer({})).toBe('')
     expect(
       resolveProjectCloudOidcIssuer({
@@ -30,7 +30,7 @@ describe('Project Cloud OIDC contract & snapshot hygiene', () => {
       nowSeconds: 1_700_000_000
     })
     expect(defaultClaims.iss).toBe('')
-    expect(defaultClaims.aud).toBe(ORCA_CLOUD_OIDC_AUDIENCE)
+    expect(defaultClaims.aud).toBe(CERUDEN_CLOUD_OIDC_AUDIENCE)
     expect(defaultClaims.sub).toBe('org:org_acme:project:proj_123:principal:bot:bot_deploy')
     expect(defaultClaims.exp - defaultClaims.iat).toBe(300)
 
@@ -68,7 +68,7 @@ describe('Project Cloud OIDC contract & snapshot hygiene', () => {
       awsAccountId: '123456789012'
     })
     expect(setupScript).toContain('--url "<YOUR_OIDC_ISSUER_URL>"')
-    expect(setupScript).not.toContain('orca.dev')
+    expect(setupScript).not.toContain('ceruden.com')
   })
 
   it('excludes runtime-only secrets from snapshot builds and preserves initialize script', () => {

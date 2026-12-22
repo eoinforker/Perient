@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { CerudenRuntimeService } from '../../ceruden-runtime'
 import type { OrchestrationEntryCaller } from '../addressing/orchestration-caller-identity'
 import { OrchestrationError } from '../orchestration-error'
 import { readCallerStoreInstallationId } from '../../hosts/platform-probe/host-descriptor'
@@ -6,12 +6,12 @@ import { getCanonicalUserDataPath } from '../../../persistence/loading-store/use
 import type { CrossStoreParentRef } from '../../../../shared/worktree/lineage-types'
 import type { WorkspaceBotOwner } from '../../../../shared/worktree/types'
 import { supportsCrossStoreLineage } from '../../../../shared/remote-runtime/protocol/worktree-runtime-capabilities'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../shared/agent-session/identity/orca-session-address-prefix'
+import { CERUDEN_SESSION_ADDRESS_PREFIX } from '../../../../shared/agent-session/identity/ceruden-session-address-prefix'
 import { resolveDispatchCallerWorktreeId } from '../../rpc/methods/orchestration/orchestration-caller-workspace'
 
 const sessionIdOf = (from: string): string | undefined =>
-  from.startsWith(ORCA_SESSION_ADDRESS_PREFIX)
-    ? from.slice(ORCA_SESSION_ADDRESS_PREFIX.length)
+  from.startsWith(CERUDEN_SESSION_ADDRESS_PREFIX)
+    ? from.slice(CERUDEN_SESSION_ADDRESS_PREFIX.length)
     : undefined
 
 /**
@@ -21,7 +21,7 @@ const sessionIdOf = (from: string): string | undefined =>
  */
 export async function resolveFederatedChildParent(args: {
   runtime: Pick<
-    OrcaRuntimeService,
+    CerudenRuntimeService,
     | 'showTerminal'
     | 'getOrchestrationDispatchAuthority'
     | 'showManagedWorktree'
@@ -85,7 +85,7 @@ export async function resolveFederatedChildParent(args: {
     }
   }
   if (!supportsCrossStoreLineage(args.serverCapabilities)) {
-    return notNested(`${args.serverName} needs an Orca update to nest across machines`)
+    return notNested(`${args.serverName} needs a Ceruden update to nest across machines`)
   }
   const resolved = await runtime.resolveCallerParentForAnotherStore(
     {

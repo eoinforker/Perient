@@ -62,7 +62,7 @@ export const NOTE_TARGETS: readonly {
     get body() {
       return translate(
         'auto.components.feature.wall.reviewStoryboard.note1Body',
-        'Silently skipping rows — log the count or surface it in the result.'
+        'Silently skipping rows: log the count or surface it in the result.'
       )
     },
     get summary() {

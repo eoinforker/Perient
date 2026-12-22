@@ -62,16 +62,6 @@ function openExperimentalSettings(action: IntroProps['action']): void {
   appStoreActions.openSettingsPage()
 }
 
-export async function openAppRailIntro(): Promise<void> {
-  await appStoreActions.markAppRailIntroSeen()
-  const state = useAppStore.getState()
-  if (state.appRailIntroStage !== null || state.settings?.experimentalAppRail !== false) {
-    return
-  }
-  appStoreActions.setAppRailIntroStage('intro')
-  trackIntro('shown')
-}
-
 /** Turns the rail and its inbox on for this window only, opens the inbox and starts the tour. */
 export function previewAppRail(): void {
   navigateFromRail(() => {

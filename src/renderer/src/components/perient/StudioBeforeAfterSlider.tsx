@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useActiveWorktree } from '@/store/workspaces/selection/use-selected-worktree'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import {
   buildBeforeAfterSummary,
   buildRuntimeOverridesCss,
@@ -68,53 +69,56 @@ export function StudioBeforeAfterSlider({
       return
     }
     setApplying(true)
-    try {
-      const studioApi = getCerudenStudioApi()
-      const firstTextTarget = diffBundle.targets.find((item) => item.textChange)
-      if (studioApi?.applySourcePatch && activeWorktree?.path && firstTextTarget?.textChange) {
-        try {
-          const result = await studioApi.applySourcePatch({
-            workspacePath: activeWorktree.path,
-            filePath: firstTextTarget.selector,
-            search: firstTextTarget.textChange.previous,
-            replace: firstTextTarget.textChange.value
-          })
-          if (result.applied) {
-            setAppliedFlash(true)
-            window.setTimeout(() => setAppliedFlash(false), 1800)
-            toast.success(t('ceruden.studio.beforeAfter.appliedTitle', 'Applied source patch'), {
-              description: result.filePath
+    await runWithCleanup(
+      async () => {
+        const studioApi = getCerudenStudioApi()
+        const firstTextTarget = diffBundle.targets.find((item) => item.textChange)
+        if (studioApi?.applySourcePatch && activeWorktree?.path && firstTextTarget?.textChange) {
+          try {
+            const result = await studioApi.applySourcePatch({
+              workspacePath: activeWorktree.path,
+              filePath: firstTextTarget.selector,
+              search: firstTextTarget.textChange.previous,
+              replace: firstTextTarget.textChange.value
             })
-            return
+            if (result.applied) {
+              setAppliedFlash(true)
+              window.setTimeout(() => setAppliedFlash(false), 1800)
+              toast.success(t('ceruden.studio.beforeAfter.appliedTitle', 'Applied source patch'), {
+                description: result.filePath
+              })
+              return
+            }
+          } catch {
+            // Fall back cleanly to deterministic unified diff delivery when selector is not a file path.
           }
-        } catch {
-          // Fall back cleanly to deterministic unified diff delivery when selector is not a file path.
         }
-      }
 
-      const fallbackPrompt = [
-        '## Ceruden Studio Direct Source Patch',
-        `Page: ${pageUrl || 'current page'}`,
-        diffBundle.suggestedTailwindClasses.length > 0
-          ? `Suggested Tailwind classes: \`${diffBundle.suggestedTailwindClasses.join(' ')}\``
-          : '',
-        `\`\`\`diff\n${diffBundle.combinedUnifiedDiff}\n\`\`\``
-      ]
-        .filter(Boolean)
-        .join('\n\n')
-      if (onFallbackSendDiff) {
-        await onFallbackSendDiff(fallbackPrompt)
-      } else if (await copyStudioText(fallbackPrompt)) {
-        toast.success(
-          t(
-            'ceruden.studio.beforeAfter.copiedDiffFallback',
-            'Copied deterministic source diff (direct writeback bridge unavailable).'
+        const fallbackPrompt = [
+          '## Ceruden Studio Direct Source Patch',
+          `Page: ${pageUrl || 'current page'}`,
+          diffBundle.suggestedTailwindClasses.length > 0
+            ? `Suggested Tailwind classes: \`${diffBundle.suggestedTailwindClasses.join(' ')}\``
+            : '',
+          `\`\`\`diff\n${diffBundle.combinedUnifiedDiff}\n\`\`\``
+        ]
+          .filter(Boolean)
+          .join('\n\n')
+        if (onFallbackSendDiff) {
+          await onFallbackSendDiff(fallbackPrompt)
+        } else if (await copyStudioText(fallbackPrompt)) {
+          toast.success(
+            t(
+              'ceruden.studio.beforeAfter.copiedDiffFallback',
+              'Copied deterministic source diff (direct writeback bridge unavailable).'
+            )
           )
-        )
+        }
+      },
+      () => {
+        setApplying(false)
       }
-    } finally {
-      setApplying(false)
-    }
+    )
   }
 
   const snapshotCount = snapshotStack.past.length + (snapshotStack.present ? 1 : 0)
@@ -181,7 +185,9 @@ export function StudioBeforeAfterSlider({
             </span>
             <p className="font-mono text-3xs text-muted-foreground">
               {beforeSnapshot?.overridesCss
-                ? `${beforeSnapshot.patches.length} saved edits`
+                ? t('ceruden.studio.beforeAfter.savedEdits', '{{count}} saved edits', {
+                    count: beforeSnapshot.patches.length
+                  })
                 : t('ceruden.studio.beforeAfter.originalBaseline', 'Unmodified baseline')}
             </p>
           </div>

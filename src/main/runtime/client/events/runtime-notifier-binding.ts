@@ -1,6 +1,6 @@
 import type { RuntimeNotifier } from './runtime-notifier-contract'
 import type { RuntimePtyWorktreeRecord } from '../../terminal/records/runtime-terminal-state-records'
-import { OrcaRuntimeWithPtyController } from '../../terminal/lifecycle/orca-runtime-pty-controller'
+import { CerudenRuntimeWithPtyController } from '../../terminal/lifecycle/ceruden-runtime-pty-controller'
 import {
   guardDesktopSurface,
   guardWindowRelays,
@@ -15,7 +15,7 @@ import { windowOwns } from '../../session-tabs/person/person-workspace-target'
 /** A workspace, or a terminal whose tabs' workspace is its holder's list. */
 export type WindowTarget = string | Pick<RuntimePtyWorktreeRecord, 'worktreeId'>
 
-export abstract class RuntimeNotifierBinding extends OrcaRuntimeWithPtyController {
+export abstract class RuntimeNotifierBinding extends CerudenRuntimeWithPtyController {
   setNotifier(notifier: RuntimeNotifier | null): void {
     const lists = this.windowRelayLists()
     this.notifier = notifier ? guardWindowRelays(notifier, lists) : null

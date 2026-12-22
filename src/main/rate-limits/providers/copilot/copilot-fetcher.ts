@@ -26,7 +26,7 @@ function copilotProvenanceKey(host: string, login: string): string {
 }
 
 const NO_LOGIN_MESSAGE =
-  'No GitHub Copilot CLI sign-in found on this computer — run `copilot login` in a terminal.'
+  'No GitHub Copilot CLI sign-in found on this computer. Run `copilot login` in a terminal.'
 
 type GhCopilotRead =
   | { status: 'ok'; response: CopilotUserResponse; login: string }

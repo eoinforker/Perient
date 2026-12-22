@@ -22,6 +22,9 @@ const antigravityAgents = new StructuredAgentRegistry([
     adapter: {
       compact: () => {
         throw new Error('unused')
+      },
+      copyConversation: () => {
+        throw new Error('unused')
       }
     } as unknown as StructuredAgentSessionAdapter
   }

@@ -2,6 +2,7 @@ import type { ChangelogData } from '../../../../../shared/updater/update-status-
 import { Button } from '../../ui/button'
 import { NoticeCloseButton } from '../../ui/notice-close-button'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { isMacUserAgent } from '@/app-shell/platform/user-agent-platform'
 import { useTranslate } from '@/i18n/use-translate'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 
@@ -9,14 +10,36 @@ function isAnimatedGif(url: string | undefined): boolean {
   return typeof url === 'string' && url.toLowerCase().endsWith('.gif')
 }
 
-/** A package manager owns this install: the release is real but Orca can never apply it here. */
-function ExternallyManagedNote(): React.JSX.Element {
+/** Ceruden can't apply this release here: a package manager owns it, or the Mac build is unsigned. */
+function ExternallyManagedNote({ releaseUrl }: { releaseUrl?: string }): React.JSX.Element {
   const t = useTranslate()
+  if (isMacUserAgent()) {
+    return (
+      <>
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          {t(
+            'auto.components.UpdateCard.macManualUpdate',
+            'Download it and replace Ceruden in Applications. Your settings and sessions stay.'
+          )}
+        </p>
+        {releaseUrl ? (
+          <Button
+            variant="default"
+            size="sm"
+            className="w-full"
+            onClick={(event) => openAppHttpLink(releaseUrl, { event, destination: 'system' })}
+          >
+            {t('auto.components.UpdateCard.macManualDownload', 'Download')}
+          </Button>
+        ) : null}
+      </>
+    )
+  }
   return (
     <p className="text-xs leading-relaxed text-muted-foreground">
       {t(
         'auto.components.UpdateCard.7f1a4c9e02',
-        'Your system package manager installed Orca, so update it from there — Orca cannot install this release itself.'
+        'Your system package manager installed Ceruden, so update it from there, Ceruden cannot install this release itself.'
       )}
     </p>
   )
@@ -102,7 +125,7 @@ export function UpdateAvailableRichContent({
         {t('auto.components.UpdateCard.aad383aecc', 'Release notes')}
       </button>
       {externallyManaged ? (
-        <ExternallyManagedNote />
+        <ExternallyManagedNote releaseUrl={release.releaseNotesUrl} />
       ) : (
         <Button variant="default" size="sm" onClick={onUpdate} className="w-full cursor-pointer">
           {t('auto.components.UpdateCard.ec8fe71cfc', 'Update')}
@@ -138,12 +161,12 @@ export function UpdateAvailableSimpleContent({
         {t('auto.components.UpdateCard.9abc59f814', 'Update Available')}
       </h3>
       <p className="text-sm text-muted-foreground">
-        {t('auto.components.UpdateCard.05ad78a6d1', 'Orca v{{value0}} is ready.', {
+        {t('auto.components.UpdateCard.05ad78a6d1', 'Ceruden v{{value0}} is ready.', {
           value0: version
         })}
       </p>
       {externallyManaged ? (
-        <ExternallyManagedNote />
+        <ExternallyManagedNote releaseUrl={releaseUrl} />
       ) : (
         reassuranceSeen && (
           <p className="text-xs leading-relaxed text-muted-foreground">

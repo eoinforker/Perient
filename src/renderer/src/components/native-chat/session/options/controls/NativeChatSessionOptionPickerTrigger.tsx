@@ -102,7 +102,7 @@ export function NativeChatSessionOptionPickerTrigger({
             <div>
               {t(
                 'components.native-chat.composer.sentNotConfirmed',
-                'Sent to the agent — not confirmed'
+                'Sent to the agent, not confirmed'
               )}
             </div>
           ) : null}

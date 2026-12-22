@@ -29,6 +29,34 @@ export const getLeftSidebarAppearanceEntry = createLocalizedCatalog((): Settings
   ]
 }))
 
+export const getFaceStyleEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
+  title: translate('settings.faceStyle.title', 'Faces'),
+  description: translate(
+    'settings.faceStyle.description',
+    'How your bots and you are drawn in the app. Projects are folders and workspaces have their own marks.'
+  ),
+  keywords: [
+    ...translateSearchKeyword('settings.faceStyle.keywordAvatar', 'avatar'),
+    ...translateSearchKeyword('settings.faceStyle.keywordAnimals', 'animals'),
+    ...translateSearchKeyword('settings.faceStyle.keywordShapes', 'shapes')
+  ]
+}))
+
+export const getProjectWallsEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
+  title: translate('settings.projectWalls.title', 'Project colors behind the panes'),
+  description: translate(
+    'settings.projectWalls.description',
+    "Show each project's wall around its workspace, so you can tell them apart at a glance."
+  ),
+  keywords: [
+    ...translateSearchKeyword('settings.projectWalls.keywordWall', 'wall'),
+    ...translateSearchKeyword(
+      'auto.components.settings.appearance.search.leftSidebarAppearance.background',
+      'background'
+    )
+  ]
+}))
+
 export const getWorkspaceCardLayoutEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
   title: translate(
     'auto.components.settings.appearance.search.workspaceCardLayout.fc7c945fd9',
@@ -167,11 +195,11 @@ export const getSidebarEntries = createLocalizedCatalog((): SettingsSearchEntry[
   {
     title: translate(
       'auto.components.settings.appearance.search.1b404ee6ad',
-      'Show Orca Mobile button'
+      'Show Ceruden Mobile button'
     ),
     description: translate(
       'auto.components.settings.appearance.search.682293cadf',
-      'Show the Orca Mobile button at the top of the left sidebar.'
+      'Show the Ceruden Mobile button at the top of the left sidebar.'
     ),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.appearance.search.74618577c7', 'mobile'),
@@ -184,5 +212,7 @@ export const getSidebarEntries = createLocalizedCatalog((): SettingsSearchEntry[
     ]
   },
   getLeftSidebarAppearanceEntry(),
-  getShowPinnedWorktreesInGroupsEntry()
+  getShowPinnedWorktreesInGroupsEntry(),
+  getFaceStyleEntry(),
+  getProjectWallsEntry()
 ])

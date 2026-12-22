@@ -7,10 +7,10 @@ import {
 import { connectorStateFolder } from '../bots/profile-state-root'
 import { googleTriggerStatePath } from '../google/google-trigger-state-path'
 import { imessageConnectorOn } from '../imessage/imessage-switch'
-import { getActiveOrcaProfileAccount } from '../orca-profiles/cloud-auth/active-team-capabilities'
-import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
+import { getActiveCerudenProfileAccount } from '../ceruden-profiles/cloud-auth/active-team-capabilities'
+import { getProfileUserDataPath } from '../ceruden-profiles/profile-storage-paths'
 import type { Store } from '../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { CerudenRuntimeService } from '../runtime/ceruden-runtime'
 import {
   loadBotSubsystems,
   loadedBotSubsystems,
@@ -32,8 +32,8 @@ type ProfileStore = Pick<
   | 'getFolderWorkspaces'
 >
 
-function signedInToOrcaCloud(): boolean {
-  return getActiveOrcaProfileAccount() !== null
+function signedInToCerudenCloud(): boolean {
+  return getActiveCerudenProfileAccount() !== null
 }
 
 function hasExternalConversationLinks(store: ProfileStore): boolean {
@@ -75,7 +75,7 @@ export async function profileUsesBotSubsystems(store: ProfileStore): Promise<boo
     store.getBots().length > 0 ||
     store.listAutomations().length > 0 ||
     store.listAutomationRuns().length > 0 ||
-    signedInToOrcaCloud() ||
+    signedInToCerudenCloud() ||
     imessageConnectorOn() ||
     hasExternalConversationLinks(store)
   ) {
@@ -107,15 +107,15 @@ function demandBotSubsystems(): void {
   })
 }
 
-/** An Orca sign-in brings the connector its conversations. */
+/** A Ceruden sign-in brings the connector its conversations. */
 export function demandBotSubsystemsIfSignedIn(): void {
-  if (!loadedBotSubsystems() && signedInToOrcaCloud()) {
+  if (!loadedBotSubsystems() && signedInToCerudenCloud()) {
     demandBotSubsystems()
   }
 }
 
 /** The first bot or automation loads what a deferred profile left out. */
-function loadBotSubsystemsOnDemand(store: ProfileStore, runtime: OrcaRuntimeService): void {
+function loadBotSubsystemsOnDemand(store: ProfileStore, runtime: CerudenRuntimeService): void {
   const stops = [
     runtime.onBotsWritten(demandBotSubsystems),
     runtime.onClientEvent(
@@ -136,7 +136,7 @@ function loadBotSubsystemsOnDemand(store: ProfileStore, runtime: OrcaRuntimeServ
 
 /** The scheduler now for a profile that uses the bot subsystems, else made when they load on demand. */
 export function desktopAutomationService(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   options: Parameters<BotSubsystemsModule['createRuntimeAutomationService']>[0]
 ): AutomationServiceHandle {
   const loaded = loadedBotSubsystems()

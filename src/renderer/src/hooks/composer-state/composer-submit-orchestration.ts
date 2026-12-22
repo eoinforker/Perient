@@ -113,7 +113,6 @@ export function useComposerSubmitOrchestration(
     createMultiple: target.asyncComposerState.createMultiple,
     effectivePresetId: target.derivedComposerState.effectivePresetId,
     ephemeralVmRecipes: target.runtimeTargetSelection.ephemeralVmRecipes,
-    ephemeralVmsEnabled: target.runtimeTargetSelection.ephemeralVmsEnabled,
     isSubmissionCancelled: target.composerTargetStore.isSubmissionCancelled,
     linkedGitLabIssue: target.workspaceIdentityState.linkedGitLabIssue,
     linkedGitLabMR: target.workspaceIdentityState.linkedGitLabMR,

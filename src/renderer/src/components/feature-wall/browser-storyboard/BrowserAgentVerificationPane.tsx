@@ -86,7 +86,7 @@ function terminalEntries(t: Translate = translate): readonly PhasedTerminalEntry
         kind: 'ok',
         content: t(
           'auto.components.feature.wall.BrowserAnimatedVisual.eb88125c6f',
-          '✓ Verified — Try free still works.'
+          '✓ Verified. Try free still works.'
         )
       },
       minPhase: 'verified'

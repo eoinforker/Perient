@@ -25,7 +25,7 @@ export type NameMatchRowActions = {
     node: TreeNode,
     workspaceId: string | null
   ) => void
-  canOpenInOrcaBrowser: (path: string) => boolean
+  canOpenInCerudenBrowser: (path: string) => boolean
   deleteShortcutLabel: string
   connectionId: string | null
   runtimeDownloadContext: RuntimeFileOperationArgs | null
@@ -45,7 +45,7 @@ export function useNameMatchRowActions({
   connectionId,
   runtimeDownloadContext,
   deleteShortcutLabel,
-  canOpenInOrcaBrowser,
+  canOpenInCerudenBrowser,
   openNode,
   pinNode,
   startNewInTree,
@@ -61,7 +61,7 @@ export function useNameMatchRowActions({
   connectionId: string | null
   runtimeDownloadContext: RuntimeFileOperationArgs | null
   deleteShortcutLabel: string
-  canOpenInOrcaBrowser: (path: string) => boolean
+  canOpenInCerudenBrowser: (path: string) => boolean
   openNode: (node: TreeNode) => void
   pinNode: (node: TreeNode) => void
   startNewInTree: (type: 'file' | 'folder', dir: string, depth: number) => void
@@ -157,13 +157,13 @@ export function useNameMatchRowActions({
       duplicate,
       requestDelete,
       dragStart,
-      canOpenInOrcaBrowser,
+      canOpenInCerudenBrowser,
       deleteShortcutLabel,
       connectionId,
       runtimeDownloadContext
     }),
     [
-      canOpenInOrcaBrowser,
+      canOpenInCerudenBrowser,
       connectionId,
       copyPaths,
       deleteShortcutLabel,

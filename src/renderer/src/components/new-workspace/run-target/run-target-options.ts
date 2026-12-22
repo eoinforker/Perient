@@ -1,4 +1,4 @@
-import type { OrcaHooks } from '../../../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { CerudenHooks } from '../../../../../shared/workspace-setup/ceruden-yaml-hook-types'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import {
   includesComposedSearchText,
@@ -7,12 +7,14 @@ import {
 } from '../../../../../shared/quick-open/quick-open-path-search'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
+import { isCloudComputerRecipe } from '../../../../../shared/cloud-computer/cloud-computer'
 import { boundHostList } from '@/components/host-picker/bounded-host-list'
 
-export type EphemeralVmRecipeOption = NonNullable<OrcaHooks['environmentRecipes']>[number]
+export type EphemeralVmRecipeOption = NonNullable<CerudenHooks['environmentRecipes']>[number]
 
 export const RUN_TARGET_ADD_HOST_KEY = 'add-host'
 export const RUN_TARGET_MANAGE_HOSTS_KEY = 'manage-hosts'
+export const RUN_TARGET_CLOUD_COMPUTER_KEY = 'cloud-computer'
 export const RUN_TARGET_RECIPES_KEY = 'per-workspace-env'
 
 export type RunTargetHostOption = {
@@ -34,6 +36,7 @@ export type RunTargetHostOption = {
 /** A row in the run-target list. Hosts commit; the last two open a submenu or settings. */
 export type RunTargetRowModel =
   | { key: string; kind: 'host'; option: RunTargetHostOption }
+  | { key: typeof RUN_TARGET_CLOUD_COMPUTER_KEY; kind: 'cloud-computer' }
   | { key: typeof RUN_TARGET_RECIPES_KEY; kind: 'recipes' }
   | { key: typeof RUN_TARGET_ADD_HOST_KEY; kind: 'add-host' }
   | { key: typeof RUN_TARGET_MANAGE_HOSTS_KEY; kind: 'manage-hosts' }
@@ -158,10 +161,20 @@ export function buildRunTargetRows(
   hiddenHostCount: number
 } {
   const trimmed = query.trim().toLowerCase()
-  const matchedRecipes = matchRecipes(recipes, trimmed, t)
+  // The built-in one is its own row; the submenu holds the project's recipes.
+  const cloudComputer = matchRecipes(recipes.filter(isCloudComputerRecipe), trimmed, t)
+  const matchedRecipes = matchRecipes(
+    recipes.filter((recipe) => !isCloudComputerRecipe(recipe)),
+    trimmed,
+    t
+  )
   const hostRows = buildHostRows(hostOptions, trimmed)
   const rows: RunTargetRowModel[] = [
     ...hostRows.rows,
+    ...cloudComputer.map((): RunTargetRowModel => ({
+      key: RUN_TARGET_CLOUD_COMPUTER_KEY,
+      kind: 'cloud-computer'
+    })),
     ...buildSubmenuRows(matchedRecipes.length > 0, hasAddHost, hasManageHosts)
   ]
   return { rows, matchedRecipes, hiddenHostCount: hostRows.hiddenHostCount }

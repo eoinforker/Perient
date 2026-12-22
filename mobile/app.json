@@ -6,7 +6,7 @@
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": ["ceruden", "cerufox", "perient", "orca"],
+    "scheme": ["ceruden", "cerufox", "perient", "ceruden"],
     "newArchEnabled": true,
     "experiments": {
       "reactCompiler": true
@@ -27,7 +27,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0E3D5E"
+      "backgroundColor": "#0b3350"
     },
     "ios": {
       "deploymentTarget": "16.4",
@@ -80,7 +80,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0E3D5E"
+        "backgroundColor": "#0b3350"
       },
       "usesCleartextTraffic": true,
       "allowBackup": false,
@@ -126,7 +126,7 @@
         "expo-splash-screen",
         {
           "image": "./assets/splash-icon.png",
-          "backgroundColor": "#0E3D5E"
+          "backgroundColor": "#0b3350"
         }
       ],
       [
@@ -154,7 +154,7 @@
             "enableMinifyInReleaseBuilds": true,
             "enableShrinkResourcesInReleaseBuilds": true,
             "enablePngCrunchInReleaseBuilds": true,
-            "extraProguardRules": "-keep class expo.modules.orcamobilewebshell.** { *; }\n-keep class expo.modules.orcagziputf8codec.** { *; }\n-keep class expo.modules.orcaplaystorepresence.** { *; }\n-keep class expo.modules.twowayaudio.** { *; }"
+            "extraProguardRules": "-keep class expo.modules.cerudenmobilewebshell.** { *; }\n-keep class expo.modules.cerudengziputf8codec.** { *; }\n-keep class expo.modules.cerudenplaystorepresence.** { *; }\n-keep class expo.modules.twowayaudio.** { *; }"
           }
         }
       ]

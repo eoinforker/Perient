@@ -1,16 +1,16 @@
 // One MCP servers page: Back, the centred title over its subtitle, and the grouped content on the
 // grey page under the bar's hairline, as every other bar draws it.
 import type { ReactNode } from 'react'
-import { RefreshControl, ScrollView, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ChevronLeft } from 'lucide-react-native'
 import { NavBar } from '../components/nav-bar/NavBar'
 import { NavBarButton } from '../components/nav-bar/NavBarButton'
+import { BrandRefreshControl } from '../components/refresh/BrandRefreshControl'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { settingsScreenStylesSheet } from '../settings/settings-screen-frame'
 import { spacing } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
-import { useMobileColors } from '../theme/use-mobile-color-scheme'
 
 export function McpPageFrame(props: {
   title: string
@@ -30,7 +30,6 @@ export function McpPageFrame(props: {
 }) {
   const styles = useThemedStyles(stylesSheet)
   const settingsScreenStyles = useThemedStyles(settingsScreenStylesSheet)
-  const colors = useMobileColors()
   const t = useMobileTranslation()
   const insets = useSafeAreaInsets()
   return (
@@ -59,11 +58,9 @@ export function McpPageFrame(props: {
           ]}
           refreshControl={
             props.onRefresh ? (
-              <RefreshControl
+              <BrandRefreshControl
                 refreshing={props.refreshing ?? false}
                 onRefresh={props.onRefresh}
-                tintColor={colors.textSecondary}
-                colors={[colors.textSecondary]}
               />
             ) : undefined
           }

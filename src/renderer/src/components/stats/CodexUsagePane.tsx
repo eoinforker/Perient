@@ -20,9 +20,9 @@ import { appStoreActions } from '@/store/actions'
 const RANGE_OPTIONS: CodexUsageRange[] = ['7d', '30d', '90d', 'all']
 const SCOPE_OPTIONS: { value: CodexUsageScope; label: string }[] = [
   {
-    value: 'orca',
+    value: 'ceruden',
     get label() {
-      return translate('auto.components.stats.CodexUsagePane.201766b754', 'Orca worktrees only')
+      return translate('auto.components.stats.CodexUsagePane.201766b754', 'Ceruden worktrees only')
     }
   },
   {

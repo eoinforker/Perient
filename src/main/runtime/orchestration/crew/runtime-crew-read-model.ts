@@ -1,20 +1,20 @@
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId,
-  parseOrcaSessionAddress
-} from '../../../../shared/agent-session/identity/orca-session-address'
+  formatCerudenSessionAddress,
+  isCerudenSessionId,
+  parseCerudenSessionAddress
+} from '../../../../shared/agent-session/identity/ceruden-session-address'
 import type { OrchestrationWorkerApprovalsFrame } from '../../../../shared/orchestration/orchestration-crew'
 import { getPublishedHostDescriptor } from '../../hosts/platform-probe/host-descriptor'
-import type { OrcaRuntimeWithCrewOperations } from '../../workspaces/persisted-surfaces/crew-operations'
+import type { CerudenRuntimeWithCrewOperations } from '../../workspaces/persisted-surfaces/crew-operations'
 import { workerDockSourceOfSession } from '../dock/worker-dock-source'
 import { readCrewApprovals } from './crew-query'
 import { CrewReadModel } from './crew-read-model'
 import { readCrewRuntimeInputs, watchCrewRuntimeSources } from './crew-runtime-watch'
 import { subscribeWorkerApprovals } from './worker-approval-stream'
 
-const crewReadModels = new WeakMap<OrcaRuntimeWithCrewOperations, CrewReadModel>()
+const crewReadModels = new WeakMap<CerudenRuntimeWithCrewOperations, CrewReadModel>()
 
-function getCrewReadModel(runtime: OrcaRuntimeWithCrewOperations): CrewReadModel {
+function getCrewReadModel(runtime: CerudenRuntimeWithCrewOperations): CrewReadModel {
   let model = crewReadModels.get(runtime)
   if (!model) {
     const host = runtime.getCrewReadModelHost()
@@ -48,23 +48,23 @@ function getCrewReadModel(runtime: OrcaRuntimeWithCrewOperations): CrewReadModel
 
 /** A chat coordinator's worker approvals: its own mailbox and its Runs', read only on their changes. */
 export function subscribeOrchestrationWorkerApprovals(
-  runtime: OrcaRuntimeWithCrewOperations,
+  runtime: CerudenRuntimeWithCrewOperations,
   party: string,
   emit: (frame: OrchestrationWorkerApprovalsFrame) => void
 ): () => void {
   const host = runtime.getCrewReadModelHost()
-  const parsed = parseOrcaSessionAddress(party)
+  const parsed = parseCerudenSessionAddress(party)
   return subscribeWorkerApprovals(
     {
       mailboxes: () => {
         const db = host.getOrchestrationDb()
         // Workers address a cleared chat (a bot's Home Chat) at its /clear root.
-        const orcaSessionId = parsed && workerDockSourceOfSession(parsed)
-        return db && orcaSessionId && isOrcaSessionId(orcaSessionId)
+        const cerudenSessionId = parsed && workerDockSourceOfSession(parsed)
+        return db && cerudenSessionId && isCerudenSessionId(cerudenSessionId)
           ? [
-              ...new Set([party, formatOrcaSessionAddress(orcaSessionId)]),
+              ...new Set([party, formatCerudenSessionAddress(cerudenSessionId)]),
               ...db
-                .runsBoundToCoordinator({ orcaSessionId, paneKey: null, terminalHandle: null })
+                .runsBoundToCoordinator({ cerudenSessionId, paneKey: null, terminalHandle: null })
                 .map((run) => `run:${run.id}`)
             ]
           : []

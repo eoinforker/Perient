@@ -206,13 +206,13 @@ async function fetchMonthlyUsageFallback(
   return { kind: 'window', window: mapMonthlyUsage(config), config }
 }
 
-// Grok CLI owns login/refresh; Orca only reads its session file.
+// Grok CLI owns login/refresh; Ceruden only reads its session file.
 export async function fetchGrokRateLimits(
   options: GrokCliCommandOptions & { authReadResult?: GrokAuthReadResult } = {}
 ): Promise<ProviderRateLimits> {
   const readResult = options.authReadResult ?? (await readGrokAuthSessionAsync())
   if (readResult.status === 'missing') {
-    return result('unavailable', 'Not signed in to Grok — run grok login')
+    return result('unavailable', 'Not signed in to Grok. Run grok login')
   }
   if (readResult.status === 'error') {
     return result('error', readResult.error)
@@ -254,7 +254,7 @@ export async function fetchGrokRateLimits(
     // Missing auth returned earlier; this stored session refreshes on next Grok use, so do not request login (#8497).
     return result(
       'error',
-      'Grok sign-in expired — run grok on the computer running Orca; sign in if prompted. No chat message is needed.',
+      'Grok sign-in expired: run grok on the computer running Ceruden; sign in if prompted. No chat message is needed.',
       { failureKind: 'delegated-refresh-required', source: 'oauth' }
     )
   }

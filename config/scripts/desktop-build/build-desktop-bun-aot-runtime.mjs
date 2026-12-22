@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Compile the shared Desktop multi-dispatch `orca-runtime` Bun AOT binary covering:
-// - `orca` CLI (default mode + `--orca-internal-child cli`)
+// Compile the shared Desktop multi-dispatch `ceruden-runtime` Bun AOT binary covering:
+// - `ceruden` CLI (default mode + `--ceruden-internal-child cli`)
 // - `daemon-entry` & `daemon-relay-entry`
 // - `session-scanner-service-entry`
 // - `computer-sidecar`
@@ -31,7 +31,7 @@ function argValue(flag) {
   return index !== -1 && index + 1 < argv.length ? argv[index + 1] : null
 }
 
-const bunExecutable = process.env.ORCAD_BUN_EXECUTABLE || 'bun'
+const bunExecutable = process.env.CERUDEND_BUN_EXECUTABLE || 'bun'
 const outDir = resolve(
   argValue('--out-dir') ?? argValue('--out') ?? join(ROOT, 'out', 'desktop-bun-aot')
 )
@@ -41,10 +41,10 @@ const keepFunctionSource = argv.includes('--keep-function-source')
 const isReleaseAsset = argv.includes('--release-asset')
 const exeSuffix = process.platform === 'win32' ? '.exe' : ''
 const binaryFileName = isReleaseAsset
-  ? `orca-runtime-${process.platform}-${process.arch}${exeSuffix}`
-  : `orca-runtime${exeSuffix}`
+  ? `ceruden-runtime-${process.platform}-${process.arch}${exeSuffix}`
+  : `ceruden-runtime${exeSuffix}`
 const runtimeBinPath = join(outDir, binaryFileName)
-const entryPoint = join(ROOT, 'config/scripts/desktop-build/orca-runtime-bun-entry.ts')
+const entryPoint = join(ROOT, 'config/scripts/desktop-build/ceruden-runtime-bun-entry.ts')
 const bundledWorkerEntries = [
   join(ROOT, 'src/main/usage/scan-worker/usage-scan-worker-entry.ts'),
   join(ROOT, 'src/main/ai-vault-search/worker/session-search-worker-entry.ts'),
@@ -65,7 +65,7 @@ rmSync(sha256Path, { force: true })
 rmSync(buildHashPath, { force: true })
 
 // Stage in a separate temp dir when --smoke is enabled so outDir has zero assets until smoke passes.
-const stageDir = shouldSmoke ? mkdtempSync(join(tmpdir(), 'orca-desktop-bun-aot-stage-')) : null
+const stageDir = shouldSmoke ? mkdtempSync(join(tmpdir(), 'ceruden-desktop-bun-aot-stage-')) : null
 const buildBinPath = stageDir ? join(stageDir, binaryFileName) : runtimeBinPath
 
 const externalModules = ['electron', 'node-pty', '@parcel/watcher', 'fsevents', 'cpu-features']
@@ -82,11 +82,11 @@ const bunArgs = [
   ...(disableTrim ? [] : ['--trim']),
   ...(keepFunctionSource ? [] : ['--no-compile-function-source']),
   '--define',
-  `__ORCA_CLI_VERSION__=${JSON.stringify(cliVersion)}`,
+  `__CERUDEN_CLI_VERSION__=${JSON.stringify(cliVersion)}`,
   '--define',
-  '__ORCA_BUN_AOT__=true',
+  '__CERUDEN_BUN_AOT__=true',
   '--define',
-  '__ORCA_BUNDLED_AOT_WORKERS__=true',
+  '__CERUDEN_BUNDLED_AOT_WORKERS__=true',
   '--outfile',
   buildBinPath,
   ...externalModules.flatMap((mod) => ['--external', mod])
@@ -159,7 +159,7 @@ try {
   const gzipMb = (gzipSync(binaryBytes, { level: 6 }).length / (1024 * 1024)).toFixed(1)
 
   if (shouldSmoke) {
-    const isolatedCwd = mkdtempSync(join(tmpdir(), 'orca-desktop-bun-aot-smoke-'))
+    const isolatedCwd = mkdtempSync(join(tmpdir(), 'ceruden-desktop-bun-aot-smoke-'))
     try {
       const runProbe = (label, args, extraEnv = {}) => {
         const start = performance.now()
@@ -178,14 +178,14 @@ try {
         return { res, ms }
       }
 
-      const directVer = runProbe('orca-runtime --version', ['--version'])
+      const directVer = runProbe('ceruden-runtime --version', ['--version'])
       if (directVer.res.stdout.trim() !== cliVersion) {
         throw new Error(
-          `orca-runtime --version mismatch: expected ${cliVersion}, got ${directVer.res.stdout.trim()}`
+          `ceruden-runtime --version mismatch: expected ${cliVersion}, got ${directVer.res.stdout.trim()}`
         )
       }
-      const cliVer = runProbe('orca-runtime --orca-internal-child cli --version', [
-        '--orca-internal-child',
+      const cliVer = runProbe('ceruden-runtime --ceruden-internal-child cli --version', [
+        '--ceruden-internal-child',
         'cli',
         '--version'
       ])
@@ -195,20 +195,20 @@ try {
         )
       }
       const daemonCheck = runProbe(
-        'orca-runtime --orca-internal-child daemon-entry (load-check)',
-        ['--orca-internal-child', 'daemon-entry'],
-        { ORCA_DAEMON_ENTRY_LOAD_CHECK: '1' }
+        'ceruden-runtime --ceruden-internal-child daemon-entry (load-check)',
+        ['--ceruden-internal-child', 'daemon-entry'],
+        { CERUDEN_DAEMON_ENTRY_LOAD_CHECK: '1' }
       )
       const relayCheck = runProbe(
-        'orca-runtime --orca-internal-child daemon-relay-entry (load-check)',
-        ['--orca-internal-child', 'daemon-relay-entry'],
-        { ORCA_DAEMON_ENTRY_LOAD_CHECK: '1' }
+        'ceruden-runtime --ceruden-internal-child daemon-relay-entry (load-check)',
+        ['--ceruden-internal-child', 'daemon-relay-entry'],
+        { CERUDEN_DAEMON_ENTRY_LOAD_CHECK: '1' }
       )
       const backendStart = performance.now()
       const backendUserData = join(isolatedCwd, 'backend-user-data')
       mkdirSync(backendUserData, { recursive: true })
       await new Promise((resolveBackend, rejectBackend) => {
-        const child = spawn(buildBinPath, ['--orca-internal-child', 'backend-entry'], {
+        const child = spawn(buildBinPath, ['--ceruden-internal-child', 'backend-entry'], {
           cwd: isolatedCwd,
           stdio: ['ignore', 'ignore', 'pipe', 'ipc']
         })
@@ -242,7 +242,7 @@ try {
             return
           }
           // Answer minimal usage control RPCs so usage-role bootstrap completes cleanly.
-          if (raw.__orcaBackendIpc === 'port-msg' && raw.data?.type === 'request') {
+          if (raw.__cerudenBackendIpc === 'port-msg' && raw.data?.type === 'request') {
             const req = raw.data
             const result =
               req.method === 'usage.catalog'
@@ -251,15 +251,15 @@ try {
                   ? false
                   : []
             child.send({
-              __orcaBackendIpc: 'port-msg',
+              __cerudenBackendIpc: 'port-msg',
               portId: raw.portId,
               data: { type: 'response', id: req.id, result }
             })
             return
           }
-          if (raw.__orcaBackendIpc === 'child' && raw.data?.type === 'ready') {
+          if (raw.__cerudenBackendIpc === 'child' && raw.data?.type === 'ready') {
             settle('SIGTERM')
-          } else if (raw.__orcaBackendIpc === 'child' && raw.data?.type === 'failed') {
+          } else if (raw.__cerudenBackendIpc === 'child' && raw.data?.type === 'failed') {
             settle('SIGKILL', new Error(`backend-entry reported failed startup. stderr=${stderr}`))
           }
         })
@@ -270,7 +270,7 @@ try {
           )
         })
         child.send({
-          __orcaBackendIpc: 'parent',
+          __cerudenBackendIpc: 'parent',
           portIds: [1],
           data: {
             type: 'bootstrap',
@@ -291,10 +291,14 @@ try {
       const backendMs = (performance.now() - backendStart).toFixed(1)
       const utilityStart = performance.now()
       await new Promise((resolveUtility, rejectUtility) => {
-        const child = spawn(buildBinPath, ['--orca-internal-child', 'utility-worker-host-entry'], {
-          cwd: isolatedCwd,
-          stdio: ['ignore', 'ignore', 'pipe', 'ipc']
-        })
+        const child = spawn(
+          buildBinPath,
+          ['--ceruden-internal-child', 'utility-worker-host-entry'],
+          {
+            cwd: isolatedCwd,
+            stdio: ['ignore', 'ignore', 'pipe', 'ipc']
+          }
+        )
         let stderr = ''
         let settled = false
         const settle = (signal, error) => {
@@ -327,20 +331,20 @@ try {
           if (settled || !raw || typeof raw !== 'object') {
             return
           }
-          if (raw.__orcaBackendIpc === 'child' && raw.data?.type === 'ready') {
+          if (raw.__cerudenBackendIpc === 'child' && raw.data?.type === 'ready') {
             child.send({
-              __orcaBackendIpc: 'parent',
+              __cerudenBackendIpc: 'parent',
               portIds: [1],
               data: {
                 type: 'spawn',
                 id: 1,
-                name: 'orca-worktree-catalog',
+                name: 'ceruden-worktree-catalog',
                 filename: '/nonexistent/worktree-catalog-worker-entry.js'
               }
             })
-          } else if (raw.__orcaBackendIpc === 'port-msg' && raw.data?.type === 'loaded') {
+          } else if (raw.__cerudenBackendIpc === 'port-msg' && raw.data?.type === 'loaded') {
             settle('SIGTERM')
-          } else if (raw.__orcaBackendIpc === 'port-msg' && raw.data?.type === 'error') {
+          } else if (raw.__cerudenBackendIpc === 'port-msg' && raw.data?.type === 'error') {
             settle(
               'SIGKILL',
               new Error(
@@ -366,7 +370,7 @@ try {
       await new Promise((resolveScanner, rejectScanner) => {
         const child = spawn(
           buildBinPath,
-          ['--orca-internal-child', 'session-scanner-service-entry'],
+          ['--ceruden-internal-child', 'session-scanner-service-entry'],
           {
             cwd: isolatedCwd,
             stdio: ['ignore', 'ignore', 'pipe', 'ipc'],

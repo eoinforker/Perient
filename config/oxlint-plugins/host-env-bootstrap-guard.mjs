@@ -7,16 +7,16 @@ const token = `${hostEnv}/host-process-token`
 const hostEntries = new Set([
   'src/main/daemon/daemon-entry.ts',
   'src/main/daemon/daemon-relay-entry.ts',
-  'src/main/orcad/main.ts',
+  'src/main/cerudend/main.ts',
   `${bootstrap}.ts`,
   `${token}.ts`
 ])
 const packagedCli = 'src/cli/runtime/app-launch/packaged-cli-interpreter.ts'
-const launcherKeys = new Set(['ORCA_CLI_ELECTRON_EXECUTABLE', 'ORCA_CLI_APP_ROOT'])
+const launcherKeys = new Set(['CERUDEN_CLI_ELECTRON_EXECUTABLE', 'CERUDEN_CLI_APP_ROOT'])
 const launchEnvOwners = new Set([
   'src/main/plugins/workers/plugin-host-entry.ts',
   'src/main/updater/serve-update-handoff.ts',
-  'src/main/orcad/host-lifecycle/orcad-lifecycle.ts'
+  'src/main/cerudend/host-lifecycle/cerudend-lifecycle.ts'
 ])
 const tests = /(?:^|\/)(?:tests|__tests__)\/|\.(?:test|spec)\./
 
@@ -210,7 +210,7 @@ function hasEnvProperty(node) {
 
 const hostCalls = new Set([
   'withHostProcessBootstrap',
-  'dropInheritedOrcaIdentityEnv',
+  'dropInheritedCerudenIdentityEnv',
   'claimHostMallocTunables'
 ])
 const mutators = new Map([

@@ -250,7 +250,7 @@ export function PaletteFilterFieldOptions({
           <span className="text-[11px] text-muted-foreground">
             {t(
               'worktreeJumpPalette.filter.selectedCollapsed',
-              '{{value0}} selected — remove via chips or Clear',
+              '{{value0}} selected. Remove via chips or Clear',
               { value0: ranked.selectedCount }
             )}
           </span>

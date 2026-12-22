@@ -1,7 +1,7 @@
 import { homedir } from 'node:os'
 import { NEW_PROFILE_CHAT_UI_LAUNCH_TIP_AUDIENCE } from '../../../../shared/feature-education/chat-ui-launch-tip-audience'
-import { getDefaultPersistedState } from '../../../../shared/orca-profiles/constants'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import { getDefaultPersistedState } from '../../../../shared/ceruden-profiles/constants'
+import type { PersistedState } from '../../../../shared/ceruden-profiles/persisted-state-types'
 import { DEFAULT_EXPERIMENTAL_SETTINGS } from '../../../../shared/settings/default-experimental-settings'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 
@@ -24,9 +24,9 @@ export const NEW_PROFILE_COHORT_SEEDS = {
   experimentalAppRail: DEFAULT_EXPERIMENTAL_SETTINGS.experimentalAppRail,
   experimentalActivityCenter: DEFAULT_EXPERIMENTAL_SETTINGS.experimentalActivityCenter,
   showMobileButton: false,
-  deleteOrcaChatsWithWorkspace: true,
+  deleteCerudenChatsWithWorkspace: true,
   deleteAgentTranscriptsWithWorkspace: false,
-  orcaChatHistoryNoticeEligible: false
+  cerudenChatHistoryNoticeEligible: false
 } as const satisfies Partial<GlobalSettings>
 
 /** Boolean cohorts frozen on first load: on for any profile saved before, the seed for a new one. */
@@ -38,7 +38,7 @@ export const EXISTING_PROFILE_ON_COHORT_KEYS = [
   'nativeChatQueueFollowUps',
   'nativeChatComposerDetails',
   'nativeChatContinueInTerminalButton',
-  'orcaChatHistoryNoticeEligible'
+  'cerudenChatHistoryNoticeEligible'
 ] as const satisfies readonly (keyof typeof NEW_PROFILE_COHORT_SEEDS)[]
 
 /** Markers every load stamps; a profile first saved without them would have its own choices migrated as legacy on the next load. */

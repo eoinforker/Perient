@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithBrowserWorkspaceRouting } from '../../browser/client-pages/runtime-browser-workspace-routing'
+import { CerudenRuntimeWithBrowserWorkspaceRouting } from '../../browser/client-pages/runtime-browser-workspace-routing'
 
 import {
   floatingWorkspaceToWorktree,
@@ -43,12 +43,12 @@ import { WorktreeIdRequiresFullPathError } from '../../workspaces/lineage/worktr
 import { triggerTerminalSpawnPushTargetMaterialization } from './runtime-terminal-spawn-push-target-materialization'
 import { resolveCreatedWorktreeTerminalTarget } from './runtime-created-worktree-terminal-target'
 const AGENT_HOOK_RUNTIME_ENV_KEYS = [
-  'ORCA_AGENT_HOOK_PORT',
-  'ORCA_AGENT_HOOK_TOKEN',
-  'ORCA_AGENT_HOOK_ENV',
-  'ORCA_AGENT_HOOK_VERSION',
-  'ORCA_AGENT_HOOK_TRANSPORT',
-  'ORCA_AGENT_HOOK_ENDPOINT'
+  'CERUDEN_AGENT_HOOK_PORT',
+  'CERUDEN_AGENT_HOOK_TOKEN',
+  'CERUDEN_AGENT_HOOK_ENV',
+  'CERUDEN_AGENT_HOOK_VERSION',
+  'CERUDEN_AGENT_HOOK_TRANSPORT',
+  'CERUDEN_AGENT_HOOK_ENDPOINT'
 ] as const
 
 export type TerminalWorkspaceCreationEvidence = [
@@ -74,7 +74,7 @@ function withoutWorktreeLineage(worktree: Worktree): ResolvedWorktree {
   }
 }
 
-export abstract class OrcaRuntimeWithResolveBrowserNetworkExecutionHostForWorktree extends OrcaRuntimeWithBrowserWorkspaceRouting {
+export abstract class CerudenRuntimeWithResolveBrowserNetworkExecutionHostForWorktree extends CerudenRuntimeWithBrowserWorkspaceRouting {
   protected resolveBrowserNetworkExecutionHostForWorktree(worktree?: {
     id: string
     repoId?: string
@@ -230,20 +230,20 @@ export abstract class OrcaRuntimeWithResolveBrowserNetworkExecutionHostForWorktr
     for (const key of AGENT_HOOK_RUNTIME_ENV_KEYS) {
       delete cleanBaseEnv[key]
     }
-    // Spawn stamps pane ids and jcode dir; match the window's ORCA_WORKSPACE_ID for every workspace kind.
+    // Spawn stamps pane ids and jcode dir; match the window's CERUDEN_WORKSPACE_ID for every workspace kind.
     const env = {
       ...cleanBaseEnv,
       ...agentTeamsEnv,
       ...this.buildAgentHookPtyEnv?.(),
-      ORCA_WORKSPACE_ID: scope.id
+      CERUDEN_WORKSPACE_ID: scope.id
     }
     if (!scope.folderWorkspace) {
       return env
     }
     return {
       ...env,
-      ORCA_PROJECT_GROUP_ID: scope.folderWorkspace.projectGroupId,
-      ORCA_WORKSPACE_ROOT: scope.folderWorkspace.folderPath
+      CERUDEN_PROJECT_GROUP_ID: scope.folderWorkspace.projectGroupId,
+      CERUDEN_WORKSPACE_ROOT: scope.folderWorkspace.folderPath
     }
   }
 

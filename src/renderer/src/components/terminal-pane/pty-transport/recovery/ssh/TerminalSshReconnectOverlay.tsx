@@ -191,7 +191,7 @@ export function TerminalSshReconnectOverlay({
             {targetRemoved
               ? t(
                   'auto.components.terminal.pane.TerminalSshReconnectOverlay.removedBody',
-                  'The SSH host for this workspace was removed, so it can no longer connect. Remove the workspace to clear it — remote files are left untouched.'
+                  'The SSH host for this workspace was removed, so it can no longer connect. Remove the workspace to clear it, remote files are left untouched.'
                 )
               : messageForStatus(status, targetLabel, t)}
           </div>

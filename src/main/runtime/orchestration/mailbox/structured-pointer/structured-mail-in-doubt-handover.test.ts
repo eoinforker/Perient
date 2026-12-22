@@ -3,10 +3,10 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
-  formatOrcaSessionAddress,
-  type OrcaSessionId
-} from '../../../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+  formatCerudenSessionAddress,
+  type CerudenSessionId
+} from '../../../../../shared/agent-session/identity/ceruden-session-address'
+import { testCerudenSessionId } from '../../../../../shared/agent-session/identity/ceruden-session-address-test-fixture'
 import {
   orchestrationMailNotice,
   readAgentMessageSource
@@ -19,8 +19,8 @@ import type {
 } from '../../../../native-chat/agent-session-journal/journal-mail-observation'
 import { OrchestrationDb } from '../../db/orchestration-db'
 import { handOverCoordinatorChatRuns } from '../../db/runs/run-coordinator-handover'
-import { currentRunCoordinatorOrcaSessionId } from '../../db/runs/run-coordinator-orca-session'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { currentRunCoordinatorCerudenSessionId } from '../../db/runs/run-coordinator-ceruden-session'
+import { CerudenRuntimeService } from '../../../ceruden-runtime'
 import { eraseRpcMethods } from '../../../rpc/core'
 import { ORCHESTRATION_METHODS } from '../../../rpc/methods/orchestration/orchestration'
 import { OrchestrationStructuredMailboxPointerDelivery } from './structured-mailbox-pointer-delivery'
@@ -29,9 +29,9 @@ import type {
   StructuredPointerSendOutcome
 } from './structured-mailbox-pointer-host-contract'
 
-const SESSION_A = testOrcaSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c0a01')
-const SESSION_B = testOrcaSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c0a02')
-const SESSION_C = testOrcaSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c0a03')
+const SESSION_A = testCerudenSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c0a01')
+const SESSION_B = testCerudenSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c0a02')
+const SESSION_C = testCerudenSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c0a03')
 const FIXED_NOW_MS = 1_700_000_000_000
 
 type RecordedSend = {
@@ -74,7 +74,7 @@ function openDb(dbPath: (string & {}) | ':memory:' = ':memory:'): OrchestrationD
 }
 
 function makeTempDbPath(): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'orca-sta15763-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ceruden-sta15763-'))
   tempDirs.push(dir)
   return path.join(dir, 'orchestration.db')
 }
@@ -170,12 +170,12 @@ function createHarness(
         return null
       }
       const run = currentDb.getRun(mailboxHandle.slice('run:'.length))
-      const owner = run ? currentRunCoordinatorOrcaSessionId(run) : null
+      const owner = run ? currentRunCoordinatorCerudenSessionId(run) : null
       return owner ? { sessionId: owner, dispatchId: null } : null
     },
     unresolvedCustody: options?.unresolvedCustody,
     reportItem: options?.reportItem,
-    getCliCommand: () => 'orca',
+    getCliCommand: () => 'ceru',
     senderSnapshot: () => ({ name: 'Worker', agent: null }),
     host
   })
@@ -228,14 +228,14 @@ function createHarness(
 
 function createRunAndMessage(
   db: OrchestrationDb,
-  owner: OrcaSessionId,
+  owner: CerudenSessionId,
   body = 'secret-whole-body-payload'
 ) {
   const run = db.createRun({
     objective: 'STA-15763 work',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: owner
+    coordinatorCerudenSessionId: owner
   })
   const mailbox = `run:${run.id}`
   const message = db.insertMessage({
@@ -254,10 +254,10 @@ function readWholeOfferOpId(db: OrchestrationDb, messageId: string): string | nu
 
 async function checkRunAsSession(
   db: OrchestrationDb,
-  sessionId: OrcaSessionId,
+  sessionId: CerudenSessionId,
   runId: string
 ): Promise<string[]> {
-  const runtime = new OrcaRuntimeService(null)
+  const runtime = new CerudenRuntimeService(null)
   runtime.setOrchestrationDb(db)
   const method = eraseRpcMethods(ORCHESTRATION_METHODS).find(
     (entry) => entry.name === 'orchestration.check'
@@ -265,7 +265,7 @@ async function checkRunAsSession(
   if (!method || 'stream' in method) {
     throw new Error('orchestration.check method not found')
   }
-  const address = formatOrcaSessionAddress(sessionId)
+  const address = formatCerudenSessionAddress(sessionId)
   const parsed = method.params ? method.params.parse({ terminal: address, run: runId }) : undefined
   const result: unknown = await method.handler(parsed, {
     runtime,
@@ -273,7 +273,7 @@ async function checkRunAsSession(
       address,
       terminalHandle: null,
       paneKey: null,
-      orcaSessionId: sessionId,
+      cerudenSessionId: sessionId,
       sessionId,
       workspaceId: 'ws_test'
     }
@@ -338,7 +338,7 @@ describe('STA-15763: an in-doubt whole send is never injected whole again', () =
       runId: run.id,
       coordinatorHandle: null,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: SESSION_B
+      coordinatorCerudenSessionId: SESSION_B
     })
     h.setObservation(SESSION_A, firstOpId, {
       epoch: '',
@@ -397,7 +397,7 @@ describe('STA-15763: an in-doubt whole send is never injected whole again', () =
       runId: run1.id,
       coordinatorHandle: null,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: SESSION_B
+      coordinatorCerudenSessionId: SESSION_B
     })
     closeDb(db1a)
 
@@ -460,7 +460,7 @@ describe('STA-15763: an in-doubt whole send is never injected whole again', () =
               runId: run.id,
               coordinatorHandle: null,
               coordinatorPaneKey: null,
-              coordinatorOrcaSessionId: SESSION_C
+              coordinatorCerudenSessionId: SESSION_C
             })
             stillOwed()
           }

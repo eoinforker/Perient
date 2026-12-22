@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import type { IpcMainInvokeEvent } from 'electron'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { CerudenRuntimeService } from '../../../runtime/ceruden-runtime'
 import { PtyPendingDataDrainQueue } from '../delivery/pty-pending-data-drain-queue'
 import { noopPtyIpcSurface, setPtyHostBindings } from '../pty-host-bindings'
 import { installPtySnapshotIpcHandlers } from './snapshot'
@@ -18,10 +18,10 @@ type SnapshotResult = {
 
 function installHandler(
   runtime: Pick<
-    OrcaRuntimeService,
+    CerudenRuntimeService,
     'getPtyOutputSequence' | 'serializeHiddenOutputRecoveryBuffer'
   > &
-    Partial<Pick<OrcaRuntimeService, 'readHeadlessTerminalColorState'>>
+    Partial<Pick<CerudenRuntimeService, 'readHeadlessTerminalColorState'>>
 ) {
   const handlers = new Map<string, (event: IpcMainInvokeEvent, ...args: unknown[]) => unknown>()
   setPtyHostBindings({
@@ -38,7 +38,7 @@ function installHandler(
     runtime: {
       readHeadlessTerminalColorState: () => undefined,
       ...runtime
-    } as OrcaRuntimeService,
+    } as CerudenRuntimeService,
     pendingData
   })
   const rawHandler = handlers.get('pty:getMainBufferSnapshot')

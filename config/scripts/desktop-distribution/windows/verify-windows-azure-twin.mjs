@@ -16,13 +16,13 @@ import {
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 
-export const AZURE_EXPECTED_PUBLISHER_CN = 'Lovecast Inc. d/b/a Stably AI'
+export const AZURE_EXPECTED_PUBLISHER_CN = 'Ceruden'
 export const EXPECTED_BRIDGE_PUBLISHERS = ['SignPath Foundation', AZURE_EXPECTED_PUBLISHER_CN]
 const MAX_ASAR_BYTES = 250 * 1024 * 1024
 const STABLE_TAG_RE = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 const RUN_ID_RE = /^[0-9]+$/
 const X64_PE_MACHINE = 0x8664
-const X64_INSTALLER_FILENAME = 'orca-windows-setup.exe'
+const X64_INSTALLER_FILENAME = 'ceruden-windows-setup.exe'
 
 export function parseDistinguishedNameForUpdater(subject) {
   if (typeof subject !== 'string') {
@@ -38,7 +38,7 @@ export function verifyAppUpdateYmlContent(rawYaml) {
   if (!parsed || typeof parsed !== 'object') {
     throw new Error('resources/app-update.yml is not a YAML object')
   }
-  if (parsed.provider !== 'github' || parsed.owner !== 'stablyai' || parsed.repo !== 'orca') {
+  if (parsed.provider !== 'github' || parsed.owner !== 'eoinforker' || parsed.repo !== 'ceruden') {
     throw new Error(`resources/app-update.yml unexpected publish target: ${JSON.stringify(parsed)}`)
   }
   if (JSON.stringify(parsed.publisherName) !== JSON.stringify(EXPECTED_BRIDGE_PUBLISHERS)) {
@@ -58,15 +58,15 @@ export function verifyAsarPackageJson(pkg, { expectedVersion, expectedSigningPro
       `app.asar package.json version mismatch: expected "${expectedVersion}", got "${pkg.version}"`
     )
   }
-  if (expectedSigningProvider && pkg.orcaSigningProvider !== expectedSigningProvider) {
+  if (expectedSigningProvider && pkg.cerudenSigningProvider !== expectedSigningProvider) {
     throw new Error(
-      `app.asar package.json orcaSigningProvider mismatch: expected "${expectedSigningProvider}", got "${pkg.orcaSigningProvider}"`
+      `app.asar package.json cerudenSigningProvider mismatch: expected "${expectedSigningProvider}", got "${pkg.cerudenSigningProvider}"`
     )
   }
   return pkg
 }
 
-function readPeMachineFromBuffer(buf, label = 'Orca.exe') {
+function readPeMachineFromBuffer(buf, label = 'Ceruden.exe') {
   if (!Buffer.isBuffer(buf) || buf.length < 64) {
     throw new Error(`${label}: file too small to be a PE binary`)
   }
@@ -107,18 +107,18 @@ export function verifyExtractedAzureTwinPayload({
   const asarEntries = listPackage(asarPath).map((entry) =>
     entry.replace(/\\/g, '/').replace(/^\/+/, '')
   )
-  const leaked = asarEntries.filter((entry) => /orca-windows-setup.*\.exe$/i.test(entry))
+  const leaked = asarEntries.filter((entry) => /ceruden-windows-setup.*\.exe$/i.test(entry))
   if (leaked.length > 0) {
     throw new Error(`Build contamination: app.asar contains installer(s): ${leaked.join(', ')}`)
   }
   const pkg = JSON.parse(extractFile(asarPath, 'package.json').toString('utf8'))
   verifyAsarPackageJson(pkg, { expectedVersion, expectedSigningProvider })
 
-  const orcaExePath = join(extractDir, 'Orca.exe')
-  if (!existsSync(orcaExePath)) {
-    throw new Error(`Missing ${orcaExePath} in extracted payload`)
+  const cerudenExePath = join(extractDir, 'Ceruden.exe')
+  if (!existsSync(cerudenExePath)) {
+    throw new Error(`Missing ${cerudenExePath} in extracted payload`)
   }
-  const peFd = openSync(orcaExePath, 'r')
+  const peFd = openSync(cerudenExePath, 'r')
   let pePrefix
   try {
     pePrefix = Buffer.alloc(4096)
@@ -127,13 +127,13 @@ export function verifyExtractedAzureTwinPayload({
   } finally {
     closeSync(peFd)
   }
-  const machine = readPeMachineFromBuffer(pePrefix, 'Orca.exe')
+  const machine = readPeMachineFromBuffer(pePrefix, 'Ceruden.exe')
   if (machine !== X64_PE_MACHINE) {
     throw new Error(
-      `Orca.exe: PE machine mismatch for x64 (got 0x${machine.toString(16)}, expected 0x${X64_PE_MACHINE.toString(16)})`
+      `Ceruden.exe: PE machine mismatch for x64 (got 0x${machine.toString(16)}, expected 0x${X64_PE_MACHINE.toString(16)})`
     )
   }
-  return { appUpdate, version: pkg.version, signingProvider: pkg.orcaSigningProvider, machine }
+  return { appUpdate, version: pkg.version, signingProvider: pkg.cerudenSigningProvider, machine }
 }
 
 /**
@@ -180,7 +180,7 @@ export function buildTwinR2Keys({ mode, tag, runId }) {
     if (/(?:^|\/)(?:latest|stable)(?:-arm64)?\.yml$/i.test(key)) {
       throw new Error(`Safety violation: Azure twin key must never touch update manifest "${key}"`)
     }
-    if (/^(?:releases\/[^/]+|latest)\/orca-windows-setup(?:-arm64)?\.exe$/i.test(key)) {
+    if (/^(?:releases\/[^/]+|latest)\/ceruden-windows-setup(?:-arm64)?\.exe$/i.test(key)) {
       throw new Error(
         `Safety violation: Azure twin key must never overwrite SignPath installer "${key}"`
       )

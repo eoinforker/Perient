@@ -2,7 +2,7 @@ import { DarkTheme, DefaultTheme, type Theme } from 'expo-router'
 import { paletteForScheme, type MobileColorScheme } from './mobile-theme'
 
 function themeFor(scheme: MobileColorScheme): Theme {
-  const base = scheme === 'dark' ? DarkTheme : DefaultTheme
+  const base = scheme === 'light' ? DefaultTheme : DarkTheme
   return {
     ...base,
     // Native stacks paint their container with this; it shows at the rounded corners of iOS push/pop.
@@ -12,6 +12,7 @@ function themeFor(scheme: MobileColorScheme): Theme {
 
 const themes: Record<MobileColorScheme, Theme> = {
   dark: themeFor('dark'),
+  hazel: themeFor('hazel'),
   light: themeFor('light')
 }
 

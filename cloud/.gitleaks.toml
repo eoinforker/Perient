@@ -19,12 +19,12 @@ description = "RFC 6455 example Sec-WebSocket-Key in upgrade tests"
 regexTarget = "secret"
 regexes = ['''^dGhlIHNhbXBsZSBub25jZQ==$''']
 
-# The Orca Cloud connector service moved out of this repo; these stay because the history scan still reads its old files.
+# The Ceruden Cloud connector service moved out of this repo; these stay because the history scan still reads its old files.
 # The Discord client-secret rule reads a connector env var name in a config error as the secret.
 [[allowlists]]
 description = "Connector Discord env var names"
 regexTarget = "secret"
-regexes = ['''^ORCA_CONNECTOR_DISCORD_[A-Z_]+$''']
+regexes = ['''^CERUDEN_CONNECTOR_DISCORD_[A-Z_]+$''']
 
 [[allowlists]]
 description = "Locally calculated webhook fixture signature"
@@ -46,4 +46,12 @@ description = "Made-up webhook key in the envelope scrubbing test"
 condition = "AND"
 regexTarget = "secret"
 paths = ['''^cloud/apps/connector/src/webhook-call-envelope\.test\.ts$''']
-regexes = ['''^(orcawh_Ab3-_xYz)(0123456789abcdefghijklmnopqrstuvwxy)$''']
+regexes = ['''^(cerudenwh_Ab3-_xYz)(0123456789abcdefghijklmnopqrstuvwxy)$''']
+
+# Catalog rows put a plugin title beside its author's username, which two rules read as a key.
+[[allowlists]]
+description = "Plugin author usernames in the website catalog"
+condition = "AND"
+regexTarget = "secret"
+paths = ['''^cloud/apps/web/assets/plugins-catalog\.js$''']
+regexes = ['''^(woshiniudun6084-jpg|taplioofficial)$''']

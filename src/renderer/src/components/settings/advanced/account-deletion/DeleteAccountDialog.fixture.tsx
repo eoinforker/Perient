@@ -1,18 +1,18 @@
 import type {
   AccountDeletionPreviewResult,
   AccountDeletionStartResult
-} from '../../../../../../shared/orca-profiles/account-deletion'
-import type { OrcaProfileAuthStatus } from '../../../../../../shared/orca-profiles/orca-profiles'
+} from '../../../../../../shared/ceruden-profiles/account-deletion'
+import type { CerudenProfileAuthStatus } from '../../../../../../shared/ceruden-profiles/ceruden-profiles'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
-import { OrcaUninstallPanel } from '../uninstall/OrcaUninstallSection'
-import type { OrcaUninstallModel } from '../uninstall/use-orca-uninstall'
+import { CerudenUninstallPanel } from '../uninstall/CerudenUninstallSection'
+import type { CerudenUninstallModel } from '../uninstall/use-ceruden-uninstall'
 import { DeleteAccountDialog } from './DeleteAccountDialog'
 import { DeleteAccountSection } from './DeleteAccountSection'
 
 const EMAIL = 'jane@example.com'
 
-const CONNECTED_AUTH_STATUS: OrcaProfileAuthStatus = {
+const CONNECTED_AUTH_STATUS: CerudenProfileAuthStatus = {
   activeProfileId: 'local-default',
   configured: true,
   state: 'connected',
@@ -27,7 +27,7 @@ const CONNECTED_AUTH_STATUS: OrcaProfileAuthStatus = {
   capabilities: {
     flags: { 'account.selfDelete': true },
     refreshedAt: 1_700_000_000_000,
-    consoleOrigin: 'https://console.onorca.dev'
+    consoleOrigin: 'https://console.ceruden.com'
   }
 }
 
@@ -43,20 +43,20 @@ const READY_PREVIEW: AccountDeletionPreviewResult = {
 
 const noop = (): void => {}
 
-const UNINSTALL_PREVIEW_MODEL: OrcaUninstallModel = {
+const UNINSTALL_PREVIEW_MODEL: CerudenUninstallModel = {
   plan: {
     installKind: 'mac-app',
     agents: [
       {
         agent: 'claude',
-        paths: [{ path: '~/.claude/settings.json', orcaData: null }],
+        paths: [{ path: '~/.claude/settings.json', cerudenData: null }],
         state: 'present',
         detail: null
       }
     ],
     cliCommand: {
-      commandName: 'orca',
-      location: '/usr/local/bin/orca',
+      commandName: 'ceruden',
+      location: '/usr/local/bin/ceruden',
       state: 'present',
       detail: null
     },
@@ -64,12 +64,12 @@ const UNINSTALL_PREVIEW_MODEL: OrcaUninstallModel = {
     hookScripts: null,
     hosts: [],
     terminalDaemon: {
-      location: '~/Library/Application Support/orca/daemon',
+      location: '~/Library/Application Support/ceruden/daemon',
       state: 'present',
       detail: null
     },
-    otherOrcaBuildName: null,
-    appPath: '/Applications/Orca.app',
+    otherCerudenBuildName: null,
+    appPath: '/Applications/Ceruden.app',
     removeAppCommand: null
   },
   loadFailed: false,
@@ -86,15 +86,15 @@ function stubAccountDeletionApi(
   preview: () => Promise<AccountDeletionPreviewResult>,
   start?: () => Promise<AccountDeletionStartResult>
 ): void {
-  window.api.orcaProfiles.accountDeletionPreview = preview
+  window.api.cerudenProfiles.accountDeletionPreview = preview
   if (start) {
-    window.api.orcaProfiles.accountDeletionStart = start
+    window.api.cerudenProfiles.accountDeletionStart = start
   }
 }
 
 async function typeEmailInDialog(value: string): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, 60))
-  const input = document.querySelector<HTMLInputElement>('#orca-delete-account-form input')
+  const input = document.querySelector<HTMLInputElement>('#ceruden-delete-account-form input')
   if (!input) {
     return
   }
@@ -113,13 +113,13 @@ async function submitDeleteInDialog(): Promise<void> {
 
 export const advancedSection = defineFixture({
   width: 760,
-  store: { orcaProfileAuthStatus: CONNECTED_AUTH_STATUS },
+  store: { cerudenProfileAuthStatus: CONNECTED_AUTH_STATUS },
   render: () => (
     <div className="settings-view-shell space-y-8 bg-background p-8 text-foreground">
       <SettingsGroup title="Uninstall">
-        <OrcaUninstallPanel model={UNINSTALL_PREVIEW_MODEL} />
+        <CerudenUninstallPanel model={UNINSTALL_PREVIEW_MODEL} />
       </SettingsGroup>
-      <SettingsGroup title="Orca account">
+      <SettingsGroup title="Ceruden account">
         <DeleteAccountSection />
       </SettingsGroup>
     </div>
@@ -128,7 +128,7 @@ export const advancedSection = defineFixture({
 
 export const checking = defineFixture({
   width: 640,
-  store: { orcaProfileAuthStatus: CONNECTED_AUTH_STATUS },
+  store: { cerudenProfileAuthStatus: CONNECTED_AUTH_STATUS },
   setup: () => {
     stubAccountDeletionApi(() => new Promise<AccountDeletionPreviewResult>(() => {}))
   },
@@ -137,7 +137,7 @@ export const checking = defineFixture({
 
 export const teamBlockerMember = defineFixture({
   width: 640,
-  store: { orcaProfileAuthStatus: CONNECTED_AUTH_STATUS },
+  store: { cerudenProfileAuthStatus: CONNECTED_AUTH_STATUS },
   setup: () => {
     stubAccountDeletionApi(async () => ({
       status: 'ok',
@@ -154,7 +154,7 @@ export const teamBlockerMember = defineFixture({
 
 export const teamBlockerOwner = defineFixture({
   width: 640,
-  store: { orcaProfileAuthStatus: CONNECTED_AUTH_STATUS },
+  store: { cerudenProfileAuthStatus: CONNECTED_AUTH_STATUS },
   setup: () => {
     stubAccountDeletionApi(async () => ({
       status: 'ok',
@@ -171,7 +171,7 @@ export const teamBlockerOwner = defineFixture({
 
 export const manualReviewBlocker = defineFixture({
   width: 640,
-  store: { orcaProfileAuthStatus: CONNECTED_AUTH_STATUS },
+  store: { cerudenProfileAuthStatus: CONNECTED_AUTH_STATUS },
   setup: () => {
     stubAccountDeletionApi(async () => ({
       status: 'ok',
@@ -188,7 +188,7 @@ export const manualReviewBlocker = defineFixture({
 
 export const confirmEmpty = defineFixture({
   width: 640,
-  store: { orcaProfileAuthStatus: CONNECTED_AUTH_STATUS },
+  store: { cerudenProfileAuthStatus: CONNECTED_AUTH_STATUS },
   setup: () => {
     stubAccountDeletionApi(async () => READY_PREVIEW)
   },
@@ -197,7 +197,7 @@ export const confirmEmpty = defineFixture({
 
 export const confirmTyped = defineFixture({
   width: 640,
-  store: { orcaProfileAuthStatus: CONNECTED_AUTH_STATUS },
+  store: { cerudenProfileAuthStatus: CONNECTED_AUTH_STATUS },
   setup: () => {
     stubAccountDeletionApi(async () => READY_PREVIEW)
   },
@@ -207,7 +207,7 @@ export const confirmTyped = defineFixture({
 
 export const errorBeforeFreeze = defineFixture({
   width: 640,
-  store: { orcaProfileAuthStatus: CONNECTED_AUTH_STATUS },
+  store: { cerudenProfileAuthStatus: CONNECTED_AUTH_STATUS },
   setup: () => {
     stubAccountDeletionApi(
       async () => READY_PREVIEW,
@@ -220,7 +220,7 @@ export const errorBeforeFreeze = defineFixture({
 
 export const errorAfterFreeze = defineFixture({
   width: 640,
-  store: { orcaProfileAuthStatus: CONNECTED_AUTH_STATUS },
+  store: { cerudenProfileAuthStatus: CONNECTED_AUTH_STATUS },
   setup: () => {
     stubAccountDeletionApi(
       async () => READY_PREVIEW,
@@ -233,7 +233,7 @@ export const errorAfterFreeze = defineFixture({
 
 export const unknownOutcome = defineFixture({
   width: 640,
-  store: { orcaProfileAuthStatus: CONNECTED_AUTH_STATUS },
+  store: { cerudenProfileAuthStatus: CONNECTED_AUTH_STATUS },
   setup: () => {
     stubAccountDeletionApi(
       async () => READY_PREVIEW,

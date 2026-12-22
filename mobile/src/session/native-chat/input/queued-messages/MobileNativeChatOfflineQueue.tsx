@@ -48,11 +48,11 @@ export function MobileNativeChatOfflineQueue({
       const line = queuedMessageCardLine({ text: send.text, images })
       const caption =
         send.paused === 'failed'
-          ? t('chat.offlineQueue.failed', "Couldn't send — tap Send to retry")
+          ? t('chat.offlineQueue.failed', "Couldn't send, tap Send to retry")
           : send.paused === 'closed'
-            ? t('chat.offlineQueue.closed', 'Not sent before Orca closed')
+            ? t('chat.offlineQueue.closed', 'Not sent before Ceruden closed')
             : behindPaused
-              ? t('chat.offlineQueue.behind', 'Waiting — a message ahead needs attention')
+              ? t('chat.offlineQueue.behind', 'Waiting: a message ahead needs attention')
               : switchesTo
                 ? t('session.queuedMessageCardRow.switchesTo', 'Switches to {{agent}}', {
                     agent: mobileTuiAgentLabel(switchesTo)

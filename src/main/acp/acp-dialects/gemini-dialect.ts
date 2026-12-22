@@ -66,7 +66,7 @@ export const GEMINI_ACP_DIALECT: AcpDialect = {
   promptFailure: geminiPromptFailure,
   clientCapabilities: { elicitation: { form: {} } },
   compactCommand: '/compress',
-  // Orca's /compact runs /compress; /clear (and /reset, /new) would empty the session under the transcript.
+  // Ceruden's /compact runs /compress; /clear (and /reset, /new) would empty the session under the transcript.
   withheldCommands: ['compress', 'clear', 'reset', 'new'],
   // Its ACP server reads a file only from a resource link and sends `@path` text on as typed.
   linksFileMentions: true

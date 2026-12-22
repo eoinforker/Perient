@@ -321,7 +321,7 @@ const stylesSheet = themedStyleSheet((colors, scheme) => ({
     borderRadius: radii.surface,
     backgroundColor: colors.sheetGroup,
     shadowColor: '#000',
-    shadowOpacity: scheme === 'dark' ? 0.45 : 0.18,
+    shadowOpacity: scheme === 'light' ? 0.18 : 0.45,
     shadowRadius: 24,
     shadowOffset: { width: 0, height: 10 },
     elevation: 12

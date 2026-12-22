@@ -1,6 +1,6 @@
 import { useTranslate } from '@/i18n/use-translate'
 import type { PairingNetworkInterface } from '../../../../shared/remote-runtime/pairing/pairing-address-auto-selection'
-import { HeroFlow, type Platform, type StepIndex } from './MobileHero'
+import { HeroFlow, type StepIndex } from './MobileHero'
 import { HeroIntro } from './MobileHeroIntro'
 import { HeroPaired } from './MobileHeroPairedDevices'
 import type { PairedMobileDevice } from './paired-mobile-devices'
@@ -30,7 +30,6 @@ type MobilePageContentProps = {
   installQrUrl: string | null
   loadNetworkInterfaces: () => void
   networkInterfaces: PairingNetworkInterface[]
-  openAndroidInstallGuide: () => void
   openInstallUrl: () => void
   pairAnotherDevice: () => void
   pairLoading: boolean
@@ -45,12 +44,10 @@ type MobilePageContentProps = {
   onUseLan: () => void
   onRetryRelay: () => void
   onCopyRelayDiagnostics: () => void
-  platform: Platform
   refreshingNetworkInterfaces: boolean
   revokeDevice: (id: string) => void
   revokingDeviceIds: readonly string[]
   selectedAddress: string | undefined
-  setPlatform: (platform: Platform) => void
   showMobileButton: boolean
   showPairedDevices: (deviceCount: number) => void
   stage: MobilePageStage | null
@@ -77,7 +74,6 @@ export function MobilePageContent({
   installQrUrl,
   loadNetworkInterfaces,
   networkInterfaces,
-  openAndroidInstallGuide,
   openInstallUrl,
   pairAnotherDevice,
   pairLoading,
@@ -92,12 +88,10 @@ export function MobilePageContent({
   onUseLan,
   onRetryRelay,
   onCopyRelayDiagnostics,
-  platform,
   refreshingNetworkInterfaces,
   revokeDevice,
   revokingDeviceIds,
   selectedAddress,
-  setPlatform,
   showMobileButton,
   showPairedDevices,
   stage,
@@ -126,11 +120,8 @@ export function MobilePageContent({
           ) : (
             <HeroFlow
               stepIdx={stepIdx}
-              platform={platform}
-              onPlatformChange={setPlatform}
               installQrUrl={installQrUrl}
-              installCopy={getInstallCopy(platform, t)}
-              onOpenAndroidInstallGuide={openAndroidInstallGuide}
+              installCopy={getInstallCopy(t)}
               onOpenInstallUrl={openInstallUrl}
               onCopyInstallUrl={copyInstallUrl}
               pairQrDataUrl={pairQrDataUrl}

@@ -18,13 +18,9 @@ export function useWebClientTerminalResize({
   managerRef: React.RefObject<PaneManager | null>
   paneTransportsRef: React.RefObject<Map<number, PtyTransport>>
 }): void {
+  // oxlint-disable-next-line react-doctor/effect-needs-cleanup -- cleanup runs every collected cancel callback.
   useEffect(() => {
-    if (
-      !(globalThis as { __ORCA_WEB_CLIENT__?: boolean }).__ORCA_WEB_CLIENT__ ||
-      !terminalManager ||
-      !isVisible ||
-      !isActive
-    ) {
+    if (!globalThis.__CERUDEN_WEB_CLIENT__ || !terminalManager || !isVisible || !isActive) {
       return
     }
     const cleanupCallbacks: (() => void)[] = []

@@ -1,8 +1,7 @@
 import React from 'react'
-import { Check, LoaderCircle, PackageCheck, RefreshCw, ScrollText, Settings, X } from 'lucide-react'
+import { LoaderCircle, RefreshCw, ScrollText, Settings, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { cn } from '@/lib/class-names'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -38,49 +37,64 @@ function DismissButton({ onDismiss }: DismissButtonProps): React.JSX.Element {
   )
 }
 
-export type DetectedSetupPreviewProps = {
+type DetectedSetupFormProps = {
   setup: string
   onSetupChange: (value: string) => void
   provenance: string | null
+  isSaving: boolean
+  onSave: () => void
+  onConfigure: () => void
 }
 
-// Package-manager guesses only: imports are summarized in one line and reviewed in a dialog.
-export function DetectedSetupPreview({
+/** The found command and its Save on one row, so the card stays small over the list. */
+export function DetectedSetupForm({
   setup,
   onSetupChange,
-  provenance
-}: DetectedSetupPreviewProps): React.JSX.Element {
+  provenance,
+  isSaving,
+  onSave,
+  onConfigure
+}: DetectedSetupFormProps): React.JSX.Element {
   const t = useTranslate()
+  const configureLabel = t(
+    'auto.components.sidebar.SetupScriptPromptCardViews.eefa756190',
+    'Configure manually'
+  )
   return (
-    <div className="mt-3 border-t border-worktree-sidebar-border pt-3">
-      <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-        <PackageCheck className="size-3.5" />
-        {t('auto.components.sidebar.SetupScriptPromptCardViews.7275f674cc', 'Detected setup')}
-      </div>
+    <div className="mt-2 flex items-start gap-1.5">
       <textarea
         value={setup}
         aria-label={t(
           'auto.components.sidebar.SetupScriptPromptCardViews.fdbc6cb064',
           'Detected setup script'
         )}
+        title={provenance ?? undefined}
         onChange={(event) => onSetupChange(event.target.value)}
         spellCheck={false}
         rows={getDetectedSetupScriptTextareaRows(setup)}
-        className="setup-script-prompt-command max-h-28 w-full resize-y overflow-auto scrollbar-sleek rounded-md border border-worktree-sidebar-border px-2 py-1.5 font-mono text-[11px] leading-5 text-foreground shadow-xs outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        className="setup-script-prompt-command max-h-28 min-w-0 flex-1 resize-none overflow-auto scrollbar-sleek rounded-md border border-worktree-sidebar-border px-2 py-0.75 font-mono text-[11px] leading-5 text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
       />
-      {provenance ? (
-        <p className="mt-1.5 text-[11px] text-muted-foreground">
-          <Trans
-            i18n={i18n}
-            defaults={t(
-              'auto.components.sidebar.SetupScriptPromptCardViews.detectedFromSource',
-              'Detected from <file>{{source}}</file>'
-            )}
-            values={{ source: provenance }}
-            components={{ file: <code className="rounded bg-muted px-1 py-0.5" /> }}
-          />
-        </p>
-      ) : null}
+      <Button type="button" size="xs" className="h-7" onClick={onSave} disabled={isSaving}>
+        {isSaving ? <LoaderCircle className="size-3.5 animate-spin" /> : null}
+        {t('auto.components.sidebar.SetupScriptPromptCardViews.ca4efcbc25', 'Save')}
+      </Button>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            type="button"
+            variant="ghost-muted"
+            size="icon-xs"
+            className="mt-0.5 -mr-1"
+            aria-label={configureLabel}
+            onClick={onConfigure}
+          >
+            <Settings className="size-3.5" />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="top" sideOffset={4}>
+          {configureLabel}
+        </TooltipContent>
+      </Tooltip>
     </div>
   )
 }
@@ -107,53 +121,6 @@ export function ReviewSetupAction({ onReview }: ReviewSetupActionProps): React.J
         )}
       </span>
     </Button>
-  )
-}
-
-export type PackageManagerActionsProps = {
-  isSaving: boolean
-  onSave: () => void
-  onConfigure: () => void
-}
-
-export function PackageManagerActions({
-  isSaving,
-  onSave,
-  onConfigure
-}: PackageManagerActionsProps): React.JSX.Element {
-  const t = useTranslate()
-  return (
-    <div className="mt-3 flex flex-col gap-2">
-      <Button
-        type="button"
-        variant="default"
-        size="sm"
-        className="h-7 w-full text-xs"
-        onClick={onSave}
-        disabled={isSaving}
-      >
-        {isSaving ? (
-          <LoaderCircle className="size-3.5 animate-spin" />
-        ) : (
-          <Check className="size-3.5" />
-        )}
-        <span className={cn('truncate', isSaving && 'text-muted-foreground')}>
-          {t('auto.components.sidebar.SetupScriptPromptCardViews.ca4efcbc25', 'Save')}
-        </span>
-      </Button>
-      <Button
-        type="button"
-        variant="ghost"
-        size="sm"
-        className="h-7 w-full text-xs text-muted-foreground"
-        onClick={onConfigure}
-      >
-        <Settings className="size-3.5" />
-        <span className="truncate">
-          {t('auto.components.sidebar.SetupScriptPromptCardViews.eefa756190', 'Configure manually')}
-        </span>
-      </Button>
-    </div>
   )
 }
 
@@ -187,7 +154,7 @@ export function SetupScriptPromptBody({
         i18n={i18n}
         defaults={t(
           'auto.components.sidebar.SetupScriptPromptCardViews.ignoresSharedSetup',
-          'This repo ignores shared <yaml>orca.yaml</yaml> setup scripts. Add a local command, or change the source in Settings.'
+          'This repo ignores shared <yaml>ceruden.yaml</yaml> setup scripts. Add a local command, or change the source in Settings.'
         )}
         components={{ yaml: <code /> }}
       />
@@ -199,7 +166,7 @@ export function SetupScriptPromptBody({
       <>
         {t(
           'auto.components.sidebar.SetupScriptPromptCardViews.aef6c0a213',
-          'Save the detected command to run it whenever Orca creates a worktree.'
+          'Save the detected command to run it whenever Ceruden creates a worktree.'
         )}
       </>
     )
@@ -221,7 +188,7 @@ export function SetupScriptPromptBody({
     <>
       {t(
         'auto.components.sidebar.SetupScriptPromptCardViews.0a98169776',
-        'Add a setup command to run when Orca creates new worktrees.'
+        'Add a setup command to run when Ceruden creates new worktrees.'
       )}
     </>
   )

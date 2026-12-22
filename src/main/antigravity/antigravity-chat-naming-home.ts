@@ -1,5 +1,5 @@
-// Chat naming on agy runs each time on a home of its own, never agy's ~/.gemini or Orca's chat home,
-// so its session lands in no history anyone reads; Orca removes the home once agy exits.
+// Chat naming on agy runs each time on a home of its own, never agy's ~/.gemini or Ceruden's chat home,
+// so its session lands in no history anyone reads; Ceruden removes the home once agy exits.
 
 import { stat } from 'node:fs/promises'
 import type { AcpLaunchSpec, AcpTextTaskHome } from '../acp/launch/acp-launch-contract'
@@ -14,25 +14,25 @@ import { antigravityKeyringFallbackMarker } from './native-credential-backend'
 import { agySignsInWithPersonalGoogle, isAntigravityHostAccountHome } from './antigravity-host-acp'
 import { agyHomeMayUseFileGateway } from './agy-non-google-auth'
 import {
-  agyOrcaHomeArgs,
+  agyCerudenHomeArgs,
   antigravityAgyNamingAccount,
-  antigravityOrcaHomeFolder
-} from './antigravity-agy-orca-home'
+  antigravityCerudenHomeFolder
+} from './antigravity-agy-ceruden-home'
 import {
   isAgySignInSelector,
-  scrubAgyOrcaHomeEnvironment
-} from './antigravity-agy-orca-home-environment'
+  scrubAgyCerudenHomeEnvironment
+} from './antigravity-agy-ceruden-home-environment'
 import { antigravityUserHome } from './antigravity-chat-user-skills'
 import { antigravityCanonicalAppDataDir } from './antigravity-session-store'
 
-/** A naming run for a chat on agy's own home or one Orca owns, signed in as that chat is. */
+/** A naming run for a chat on agy's own home or one Ceruden owns, signed in as that chat is. */
 export function antigravityChatNamingHome(
-  orcaHomeSpec: AcpLaunchSpec,
+  cerudenHomeSpec: AcpLaunchSpec,
   chatHome: AgentSessionAccountHome,
   folder: string
 ): AcpTextTaskHome | null {
   const onAgyHome = isAntigravityHostAccountHome(chatHome)
-  if (!onAgyHome && !antigravityOrcaHomeFolder(chatHome)) {
+  if (!onAgyHome && !antigravityCerudenHomeFolder(chatHome)) {
     return null
   }
   const home = { variable: 'GEMINI_HOME', path: folder }
@@ -43,12 +43,12 @@ export function antigravityChatNamingHome(
   return {
     home,
     spec: {
-      ...orcaHomeSpec,
-      scrubEnvironment: scrubAgyOrcaHomeEnvironment,
+      ...cerudenHomeSpec,
+      scrubEnvironment: scrubAgyCerudenHomeEnvironment,
       prepareSessionStore: undefined,
       prepareCopyStore: undefined,
       account: antigravityAgyNamingAccount(folder, chatAppDataDir),
-      args: (options) => [...orcaHomeSpec.args(options), ...agyOrcaHomeArgs(home)]
+      args: (options) => [...cerudenHomeSpec.args(options), ...agyCerudenHomeArgs(home)]
     },
     admits: (launch) => admitsAntigravityNaming(onAgyHome, launch)
   }

@@ -5,7 +5,7 @@ import { defineConfig, type UserConfig } from 'electron-vite'
 import { Features } from 'lightningcss'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { createInheritedOrcaIdentityFirstGuardPlugin } from './config/build-plugins/inherited-orca-identity-banner'
+import { createInheritedCerudenIdentityFirstGuardPlugin } from './config/build-plugins/inherited-ceruden-identity-banner'
 import { createMainCjsEntryShimPlugin } from './config/build-plugins/main-cjs-entry-shim'
 import { createMainChunkBudgetGuardPlugin } from './config/build-plugins/main-chunk-budget-guard'
 import { createMainChunkGrouping } from './config/build-plugins/main-chunk-groups'
@@ -38,22 +38,22 @@ import { reactPluginOptions } from './config/build-plugins/react-compiler'
 import { BUNDLED_MAIN_DEPENDENCIES } from './config/build-plugins/bundled-main-dependencies'
 import { resolveBuildSourceCommit } from './config/scripts/build-identity/build-source-commit.mjs'
 
-// Official CI alone injects ORCA_BUILD_IDENTITY (stable|rc) and ORCA_POSTHOG_WRITE_KEY secrets; other builds substitute literal null.
+// Official CI alone injects CERUDEN_BUILD_IDENTITY (stable|rc) and CERUDEN_POSTHOG_WRITE_KEY secrets; other builds substitute literal null.
 // Compile-time substitution gates telemetry at module load without runtime env fallback; declarations live in src/types/build-constants.d.ts.
-const orcaBuildIdentity = process.env.ORCA_BUILD_IDENTITY
-const ORCA_BUILD_IDENTITY_LITERAL =
-  orcaBuildIdentity === 'stable' || orcaBuildIdentity === 'rc'
-    ? JSON.stringify(orcaBuildIdentity)
+const cerudenBuildIdentity = process.env.CERUDEN_BUILD_IDENTITY
+const CERUDEN_BUILD_IDENTITY_LITERAL =
+  cerudenBuildIdentity === 'stable' || cerudenBuildIdentity === 'rc'
+    ? JSON.stringify(cerudenBuildIdentity)
     : 'null'
-const orcaPostHogWriteKey = process.env.ORCA_POSTHOG_WRITE_KEY
-const ORCA_POSTHOG_WRITE_KEY_LITERAL =
-  typeof orcaPostHogWriteKey === 'string' && orcaPostHogWriteKey.length > 0
-    ? JSON.stringify(orcaPostHogWriteKey)
+const cerudenPostHogWriteKey = process.env.CERUDEN_POSTHOG_WRITE_KEY
+const CERUDEN_POSTHOG_WRITE_KEY_LITERAL =
+  typeof cerudenPostHogWriteKey === 'string' && cerudenPostHogWriteKey.length > 0
+    ? JSON.stringify(cerudenPostHogWriteKey)
     : 'null'
-const orcaDiagnosticsTokenUrl = process.env.ORCA_DIAGNOSTICS_TOKEN_URL
-const ORCA_DIAGNOSTICS_TOKEN_URL_LITERAL =
-  typeof orcaDiagnosticsTokenUrl === 'string' && orcaDiagnosticsTokenUrl.length > 0
-    ? JSON.stringify(orcaDiagnosticsTokenUrl)
+const cerudenDiagnosticsTokenUrl = process.env.CERUDEN_DIAGNOSTICS_TOKEN_URL
+const CERUDEN_DIAGNOSTICS_TOKEN_URL_LITERAL =
+  typeof cerudenDiagnosticsTokenUrl === 'string' && cerudenDiagnosticsTokenUrl.length > 0
+    ? JSON.stringify(cerudenDiagnosticsTokenUrl)
     : 'null'
 
 const { darkBuildDefines }: { darkBuildDefines: () => Record<string, string> } = createRequire(
@@ -62,13 +62,13 @@ const { darkBuildDefines }: { darkBuildDefines: () => Record<string, string> } =
 const DARK_BUILD_DEFINES = darkBuildDefines()
 
 // Pin official skill installs to the bundled commit on every channel; main installs, renderer prints the command.
-const ORCA_BUILD_COMMIT_LITERAL = JSON.stringify(resolveBuildSourceCommit())
+const CERUDEN_BUILD_COMMIT_LITERAL = JSON.stringify(resolveBuildSourceCommit())
 
 function createStartupDiagnosticsBanner(chunkName: string): string {
   return `
 ;(() => {
   const env = typeof process !== 'undefined' ? process.env : undefined
-  const mode = env?.ORCA_STARTUP_DIAGNOSTICS
+  const mode = env?.CERUDEN_STARTUP_DIAGNOSTICS
   if (mode !== '1' && mode !== 'trace') {
     return
   }
@@ -91,7 +91,7 @@ function createStartupDiagnosticsBanner(chunkName: string): string {
     openSync = undefined
     writeSync = undefined
   }
-  const diagnosticFile = env?.ORCA_STARTUP_DIAGNOSTICS_FILE
+  const diagnosticFile = env?.CERUDEN_STARTUP_DIAGNOSTICS_FILE
   if (typeof diagnosticFile === 'string' && diagnosticFile.length > 0 && typeof openSync === 'function') {
     try {
       diagnosticFileDescriptor = openSync(diagnosticFile, 'a', 0o600)
@@ -114,8 +114,8 @@ function createStartupDiagnosticsBanner(chunkName: string): string {
   }
   const chunkName = ${JSON.stringify(chunkName)}
   writeLine('[bootstrap] bundle-enter chunk=' + safeJson(chunkName) + ' pid=' + process.pid + ' ppid=' + process.ppid + ' execPath=' + safeJson(process.execPath) + ' argv=' + safeJson(process.argv) + ' electronRunAsNode=' + safeJson(env?.ELECTRON_RUN_AS_NODE ?? null))
-  if (!globalThis.__ORCA_BOOTSTRAP_EXIT_LOG_INSTALLED__) {
-    globalThis.__ORCA_BOOTSTRAP_EXIT_LOG_INSTALLED__ = true
+  if (!globalThis.__CERUDEN_BOOTSTRAP_EXIT_LOG_INSTALLED__) {
+    globalThis.__CERUDEN_BOOTSTRAP_EXIT_LOG_INSTALLED__ = true
     process.once('exit', (code) => {
       writeLine('[bootstrap] process-exit code=' + code)
       if (typeof closeSync === 'function' && typeof diagnosticFileDescriptor === 'number') {
@@ -135,12 +135,12 @@ function createStartupDiagnosticsBanner(chunkName: string): string {
       writeLine('[bootstrap] unhandled-rejection error=' + safeJson(String(message)))
     })
   }
-  if (mode === 'trace' && !globalThis.__ORCA_BOOTSTRAP_REQUIRE_TRACE_INSTALLED__) {
-    globalThis.__ORCA_BOOTSTRAP_REQUIRE_TRACE_INSTALLED__ = true
+  if (mode === 'trace' && !globalThis.__CERUDEN_BOOTSTRAP_REQUIRE_TRACE_INSTALLED__) {
+    globalThis.__CERUDEN_BOOTSTRAP_REQUIRE_TRACE_INSTALLED__ = true
     try {
       const Module = require('node:module')
       const originalLoad = Module._load
-      const parsedTraceLimit = Number(env?.ORCA_STARTUP_DIAGNOSTICS_TRACE_LIMIT ?? 20000)
+      const parsedTraceLimit = Number(env?.CERUDEN_STARTUP_DIAGNOSTICS_TRACE_LIMIT ?? 20000)
       const traceLimit = Number.isFinite(parsedTraceLimit) && parsedTraceLimit > 0 ? parsedTraceLimit : 20000
       let traceLineCount = 0
       let traceLimitReported = false
@@ -177,7 +177,7 @@ function createStartupDiagnosticsBanner(chunkName: string): string {
 }
 
 // Dev-only unminified main bundle exposes function names in V8 profiles; releases and pnpm build never read this flag.
-const MAIN_MINIFY: 'oxc' | false = process.env.ORCA_UNMINIFIED_MAIN === '1' ? false : 'oxc'
+const MAIN_MINIFY: 'oxc' | false = process.env.CERUDEN_UNMINIFIED_MAIN === '1' ? false : 'oxc'
 const mainChunkGrouping = createMainChunkGrouping()
 
 export const electronViteConfig: UserConfig = {
@@ -190,9 +190,9 @@ export const electronViteConfig: UserConfig = {
       // Hidden maps omit sourceMappingURL because packaging strips them; release CI uploads maps for crash decoding.
       sourcemap: 'hidden',
       // Local builds and PR fixtures skip hidden maps unless opted in; official releases always retain them.
-      ...(orcaBuildIdentity !== 'stable' &&
-      orcaBuildIdentity !== 'rc' &&
-      process.env.ORCA_MAIN_SOURCEMAPS !== '1'
+      ...(cerudenBuildIdentity !== 'stable' &&
+      cerudenBuildIdentity !== 'rc' &&
+      process.env.CERUDEN_MAIN_SOURCEMAPS !== '1'
         ? { sourcemap: false }
         : {}),
       // Forked daemon-entry.js must be unpacked; its Node resolver cannot reach app.asar, and startup-critical JS must survive partial Windows resource copies.
@@ -218,7 +218,7 @@ export const electronViteConfig: UserConfig = {
           mainChunkGrouping.plugin,
           createMainChunkBudgetGuardPlugin(),
           createPlainNodeEntryGuardPlugin(),
-          createInheritedOrcaIdentityFirstGuardPlugin(),
+          createInheritedCerudenIdentityFirstGuardPlugin(),
           createMainCjsEntryShimPlugin(),
           createProcessHostDevRebuildPlugin(),
           createDarkBuildMarkerPlugin(),
@@ -229,10 +229,11 @@ export const electronViteConfig: UserConfig = {
       }
     },
     define: {
-      ORCA_BUILD_IDENTITY: ORCA_BUILD_IDENTITY_LITERAL,
-      ORCA_POSTHOG_WRITE_KEY: ORCA_POSTHOG_WRITE_KEY_LITERAL,
-      ORCA_DIAGNOSTICS_TOKEN_URL: ORCA_DIAGNOSTICS_TOKEN_URL_LITERAL,
-      ORCA_BUILD_COMMIT: ORCA_BUILD_COMMIT_LITERAL,
+      CERUDEN_BUILD_IDENTITY: CERUDEN_BUILD_IDENTITY_LITERAL,
+      CERUDEN_POSTHOG_WRITE_KEY: CERUDEN_POSTHOG_WRITE_KEY_LITERAL,
+      CERUDEN_DIAGNOSTICS_TOKEN_URL: CERUDEN_DIAGNOSTICS_TOKEN_URL_LITERAL,
+      CERUDEN_BUILD_COMMIT: CERUDEN_BUILD_COMMIT_LITERAL,
+      CERUDEN_UNSIGNED_BUILD: JSON.stringify(process.env.PERIENT_ALLOW_UNSIGNED === '1'),
       ...DARK_BUILD_DEFINES
     },
     resolve: {
@@ -261,7 +262,7 @@ export const electronViteConfig: UserConfig = {
     // Shared node_modules installs must not share dependency optimization state across worktrees.
     cacheDir: resolve('.cache/vite/renderer'),
     define: {
-      ORCA_BUILD_COMMIT: ORCA_BUILD_COMMIT_LITERAL,
+      CERUDEN_BUILD_COMMIT: CERUDEN_BUILD_COMMIT_LITERAL,
       ...DARK_BUILD_DEFINES
     },
     resolve: {

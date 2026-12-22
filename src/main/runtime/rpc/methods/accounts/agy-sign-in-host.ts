@@ -1,5 +1,5 @@
 import { isAbsolute } from 'node:path'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { CerudenRuntimeService } from '../../../ceruden-runtime'
 import { getAntigravityAccountService } from '../../../../antigravity/native-account-host'
 import * as chatBackend from './antigravity-chat-backend'
 import { reconcileAgyLoginWatchAfterInAppSignIn } from '../../../../antigravity/agy-login-change-watch'
@@ -8,7 +8,7 @@ import * as loginChange from './agy-login-change'
 import { resolveHostStructuredAgentLaunchEnvironment } from '../../../agent-session/launch/structured-agent-launch-support'
 import { acpHostBackendInput } from '../../../../acp/launch/acp-launch-command'
 import { ANTIGRAVITY_LAUNCH_SPEC } from '../../../../antigravity/antigravity-acp-launch-spec'
-import { getProfileUserDataPath } from '../../../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../../../ceruden-profiles/profile-storage-paths'
 import { antigravityLaunchSettingsSignature } from '../../../../antigravity/antigravity-host-acp-version'
 import { agyGoogleSignInEnv } from '../../../../antigravity/antigravity-chat-credential'
 import { assertHostCredentialAuthority } from '../../../../antigravity/agy-launch-credential-authority'
@@ -21,7 +21,7 @@ type SignInSelectionSlot = {
 
 /** Signs agy in where chats on agy's own home run it, with their environment. */
 export function createAgySignInHost(
-  runtime: OrcaRuntimeService,
+  runtime: CerudenRuntimeService,
   selection: SignInSelectionSlot,
   intent?: string
 ): AntigravityChatSignInHost {

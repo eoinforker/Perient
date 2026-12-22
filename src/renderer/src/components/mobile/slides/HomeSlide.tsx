@@ -34,7 +34,7 @@ export function HomeSlide({ tapping }: { tapping: boolean }): React.JSX.Element 
       <div className="mp-app-topbar">
         <div className="mp-app-brand">
           <PerientMark
-            className="mp-orca-logo"
+            className="mp-ceruden-logo"
             style={{ '--perient-mark-cutout': 'var(--m-bg-base, #111111)' } as CSSProperties}
           />
           <span className="mp-app-brand-name">

@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: perient-release-${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
@@ -101,9 +102,20 @@ jobs:
           pnpm run build:cli
           pnpm run verify:cli-bin
 
+  # SSH hosts and cloud computers run this server; an app packaged without it cannot reach either.
+  cerudend-template:
+    name: Server template
+    needs: preflight
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/qualified-cerudend-template.yml
+    with:
+      ref: ${{ github.sha }}
+
   build-macos:
     name: Build macOS (${{ matrix.arch }})
-    needs: preflight
+    needs: [preflight, cerudend-template]
     strategy:
       fail-fast: false
       matrix:
@@ -115,7 +127,8 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      CERUDEN_BACKGROUND_LAUNCH: '1'
+      CERUDEN_REQUIRE_CERUDEND_TEMPLATE: '1'
       NODE_OPTIONS: --max-old-space-size=4096
       ALLOW_UNSIGNED: ${{ needs.preflight.outputs.allow_unsigned }}
     steps:
@@ -176,10 +189,19 @@ jobs:
           echo "APPLE_API_KEY=$key_path" >>"$GITHUB_ENV"
 
       - name: Build release bundle
+        env:
+          PERIENT_ALLOW_UNSIGNED: ${{ needs.preflight.outputs.allow_unsigned == 'true' && '1' || '0' }}
         run: pnpm run build:release
 
       - name: Verify CLI binaries
         run: pnpm run verify:cli-bin
+
+      # After the bundle build, so nothing that cleans out/ can drop it.
+      - name: Download the server template
+        uses: actions/download-artifact@v8
+        with:
+          name: cerudend-template
+          path: out/cerudend-template
 
       - name: Prepare Electron native runtime and pinned Node
         shell: bash
@@ -187,13 +209,13 @@ jobs:
           TARGET_ARCH: ${{ matrix.arch }}
         run: |
           set -euo pipefail
-          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs "darwin-${TARGET_ARCH}"
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/cerudend-distribution/prebuilds/pinned-node-downloads.mjs "darwin-${TARGET_ARCH}"
           node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
 
       - name: Package macOS installers
         shell: bash
         env:
-          ORCA_MAC_RELEASE: '1'
+          CERUDEN_MAC_RELEASE: '1'
           PERIENT_MAC_RELEASE: '1'
           PERIENT_ALLOW_UNSIGNED: ${{ needs.preflight.outputs.allow_unsigned == 'true' && '1' || '0' }}
           CSC_IDENTITY_AUTO_DISCOVERY: ${{ needs.preflight.outputs.allow_unsigned == 'true' && 'false' || 'true' }}
@@ -206,11 +228,28 @@ jobs:
           TARGET_ARCH: ${{ matrix.arch }}
         run: |
           set -euo pipefail
+          if [[ "$PERIENT_ALLOW_UNSIGNED" == "1" ]]; then
+            # An empty CSC_LINK is read as a path to a certificate.
+            unset CSC_LINK CSC_KEY_PASSWORD
+          fi
           pnpm exec electron-builder \
             --config config/electron-builder.config.cjs \
             --mac dmg zip \
             "--${TARGET_ARCH}" \
             --publish never
+
+      - name: Verify the unsigned macOS app is sealed
+        if: needs.preflight.outputs.allow_unsigned == 'true'
+        shell: bash
+        env:
+          TARGET_ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          app_dir="dist/mac"
+          if [[ "$TARGET_ARCH" == "arm64" ]]; then
+            app_dir="dist/mac-arm64"
+          fi
+          codesign --verify --deep --strict --verbose=2 "$app_dir/Ceruden.app"
 
       - name: Verify macOS code signature and notarization ticket
         if: needs.preflight.outputs.allow_unsigned != 'true'
@@ -256,11 +295,12 @@ jobs:
 
   build-windows:
     name: Build Windows (x64)
-    needs: preflight
+    needs: [preflight, cerudend-template]
     runs-on: windows-latest
     timeout-minutes: 90
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      CERUDEN_BACKGROUND_LAUNCH: '1'
+      CERUDEN_REQUIRE_CERUDEND_TEMPLATE: '1'
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - name: Checkout repository
@@ -304,6 +344,13 @@ jobs:
       - name: Verify CLI binaries
         run: pnpm run verify:cli-bin
 
+      # After the bundle build, so nothing that cleans out/ can drop it.
+      - name: Download the server template
+        uses: actions/download-artifact@v8
+        with:
+          name: cerudend-template
+          path: out/cerudend-template
+
       - name: Prepare Electron native runtime
         run: node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
 
@@ -330,17 +377,22 @@ jobs:
 
   build-linux:
     name: Build Linux (x64)
-    needs: preflight
+    needs: [preflight, cerudend-template]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      ORCA_BACKGROUND_LAUNCH: '1'
+      CERUDEN_BACKGROUND_LAUNCH: '1'
+      CERUDEN_REQUIRE_CERUDEND_TEMPLATE: '1'
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
           persist-credentials: false
+
+      # build:release verifies the accessibility provider with these; rpm backs the rpm package.
+      - name: Install Linux system packages
+        run: sudo apt-get update && sudo apt-get install -y python3-gi gir1.2-atspi-2.0 at-spi2-core xclip xdotool rpm
 
       - name: Setup pnpm
         uses: ./.github/actions/setup-pnpm
@@ -362,6 +414,13 @@ jobs:
 
       - name: Verify CLI binaries
         run: pnpm run verify:cli-bin
+
+      # After the bundle build, so nothing that cleans out/ can drop it.
+      - name: Download the server template
+        uses: actions/download-artifact@v8
+        with:
+          name: cerudend-template
+          path: out/cerudend-template
 
       - name: Prepare Electron native runtime
         run: node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron

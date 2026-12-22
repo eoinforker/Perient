@@ -43,6 +43,7 @@ import type {
   BrowserSitePermissionEntry
 } from '../../../shared/browser/site-settings/browser-site-permission'
 import type { BrowserGrabApi } from './browser-grab-api'
+import type { BrowserPageRecordingApi } from './browser-page-recording-api'
 import type {
   BrowserContextMenuDismissedEvent,
   BrowserContextMenuRequestedEvent,
@@ -143,7 +144,7 @@ export type BrowserApi = {
     browserPageId: string
     direction: BrowserPageZoomDirection
   }) => Promise<BrowserPageSiteDisplay | null>
-  /** Null makes the site match Orca's theme again. */
+  /** Null makes the site match Ceruden's theme again. */
   setPageSiteColorScheme: (args: {
     browserPageId: string
     colorScheme: BrowserSiteColorScheme | null
@@ -196,7 +197,7 @@ export type BrowserApi = {
   onPaneFocus: (
     callback: (data: { worktreeId: string | null; browserPageId: string }) => void
   ) => () => void
-  onOpenLinkInOrcaTab: (
+  onOpenLinkInCerudenTab: (
     callback: (event: { browserPageId: string; url: string; activate?: boolean }) => void
   ) => () => void
   cancelDownload: (args: { downloadId: string }) => Promise<boolean>
@@ -298,6 +299,7 @@ export type BrowserApi = {
   /** Installs, updates, removals, load errors or held updates changed; refetch the list. */
   onExtensionsChanged: (callback: () => void) => () => void
 } & BrowserGrabApi &
+  BrowserPageRecordingApi &
   BrowserGuestDiscardApi &
   BrowserExtensionToolbarApi &
   BrowserExtensionSidePanelApi &

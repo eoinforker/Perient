@@ -1,31 +1,33 @@
 /** Use kernel boot ID and /proc start ticks for distro/process identity; wall-clock jumps after host sleep can misidentify live processes (microsoft/WSL#4179/#10006). */
-import type { OrcadProcessIncarnation } from '../../orcad/instance-lock/orcad-process-start-time'
-import type { OrcadHostTransport } from '../../managed-server/install/orcad-host-transport'
+import type { CerudendProcessIncarnation } from '../../cerudend/instance-lock/cerudend-process-start-time'
+import type { CerudendHostTransport } from '../../managed-server/install/cerudend-host-transport'
 import { execCommand } from '../../ssh/remote-exec/remote-exec-command'
 
 export type WslGuestIdentity = {
   /** `<boot_id>:<pid 1 start ticks>`; a distro restart (or a VM restart) changes it. */
   distroInstance: string
-  /** orcad's `<pid>:<start ticks>`; null when no pid was asked for or the process is gone. */
-  orcad: string | null
+  /** cerudend's `<pid>:<start ticks>`; null when no pid was asked for or the process is gone. */
+  cerudend: string | null
 }
 
-const SECTION = '--orca-identity--'
+const SECTION = '--ceruden-identity--'
 const IDENTITY_TIMEOUT_MS = 10_000
 
 /** One exec, so a classification never mixes two distro incarnations. */
-export function wslGuestIdentityCommand(orcadPid: number | null): string {
+export function wslGuestIdentityCommand(cerudendPid: number | null): string {
   return wslGuestIdentityShellCommand(
-    orcadPid !== null && Number.isSafeInteger(orcadPid) && orcadPid > 0 ? String(orcadPid) : null
+    cerudendPid !== null && Number.isSafeInteger(cerudendPid) && cerudendPid > 0
+      ? String(cerudendPid)
+      : null
   )
 }
 
 /** `pidWord` is a digits-only word, literal or a shell expansion the caller has validated. */
 export function wslGuestIdentityShellCommand(pidWord: string | null): string {
-  const orcad = pidWord !== null ? `cat /proc/${pidWord}/stat 2>/dev/null; ` : ''
+  const cerudend = pidWord !== null ? `cat /proc/${pidWord}/stat 2>/dev/null; ` : ''
   return [
     `cat /proc/sys/kernel/random/boot_id; echo ${SECTION}; cat /proc/1/stat; echo ${SECTION}; `,
-    `${orcad}echo ${SECTION}`
+    `${cerudend}echo ${SECTION}`
   ].join('')
 }
 
@@ -59,32 +61,32 @@ export function parseWslGuestIdentity(output: string): WslGuestIdentity | null {
   if (!/^[0-9a-f-]{36}$/i.test(bootId) || !initTicks) {
     return null
   }
-  const orcadStat = sections[2].trim()
-  const orcadPid = orcadStat ? procStatPid(orcadStat) : null
-  const orcadTicks = orcadStat ? procStatStartTicks(orcadStat) : null
+  const cerudendStat = sections[2].trim()
+  const cerudendPid = cerudendStat ? procStatPid(cerudendStat) : null
+  const cerudendTicks = cerudendStat ? procStatStartTicks(cerudendStat) : null
   return {
     distroInstance: `${bootId.toLowerCase()}:${initTicks}`,
-    orcad: orcadPid && orcadTicks ? `${orcadPid}:${orcadTicks}` : null
+    cerudend: cerudendPid && cerudendTicks ? `${cerudendPid}:${cerudendTicks}` : null
   }
 }
 
-/** The asked-for PID's identity in the form orcad's instance lock records; null when it is gone. */
-export function wslGuestOrcadIncarnation(
+/** The asked-for PID's identity in the form cerudend's instance lock records; null when it is gone. */
+export function wslGuestCerudendIncarnation(
   identity: WslGuestIdentity
-): OrcadProcessIncarnation | null {
-  const linuxStartTicks = identity.orcad?.split(':')[1]
+): CerudendProcessIncarnation | null {
+  const linuxStartTicks = identity.cerudend?.split(':')[1]
   const bootId = identity.distroInstance.split(':')[0]
   return linuxStartTicks && bootId ? { linuxStartTicks, bootId } : null
 }
 
 /** null when the guest could not answer: that is unverifiable, never evidence of an exit. */
 export async function readWslGuestIdentity(
-  conn: OrcadHostTransport,
-  orcadPid: number | null
+  conn: CerudendHostTransport,
+  cerudendPid: number | null
 ): Promise<WslGuestIdentity | null> {
   try {
     return parseWslGuestIdentity(
-      await execCommand(conn, wslGuestIdentityCommand(orcadPid), {
+      await execCommand(conn, wslGuestIdentityCommand(cerudendPid), {
         timeoutMs: IDENTITY_TIMEOUT_MS
       })
     )

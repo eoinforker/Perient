@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import type { Page } from '@stablyai/playwright-test'
-import { expect } from '@stablyai/playwright-test'
+import type { Page } from '@playwright/test'
+import { expect } from '@playwright/test'
 import '../input/terminal'
 import { sendToTerminal } from '../layout/terminal-pane-operations'
 import { nodeTerminalCommand } from '../input/terminal-node-command'
@@ -81,7 +81,7 @@ export async function waitForPtyShellEcho(
   ptyId: string,
   timeoutMs: number
 ): Promise<void> {
-  const marker = `ORCA_PTY_READY_${randomUUID()}`
+  const marker = `CERUDEN_PTY_READY_${randomUUID()}`
   const deadline = Date.now() + timeoutMs
   await waitForPtyPaneMounted(page, ptyId, Math.min(10_000, timeoutMs))
   while (Date.now() < deadline) {

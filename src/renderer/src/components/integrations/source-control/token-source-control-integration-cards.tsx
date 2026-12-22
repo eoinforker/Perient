@@ -19,7 +19,10 @@ import { RecheckButton } from './cli-source-control-integration-cards'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 
 // Why: placeholders keep env var names verbatim in every language; tags let translators move them.
-const GITEA_ENV_NAMES = { tokenEnv: 'ORCA_GITEA_TOKEN', baseUrlEnv: 'ORCA_GITEA_API_BASE_URL' }
+const GITEA_ENV_NAMES = {
+  tokenEnv: 'CERUDEN_GITEA_TOKEN',
+  baseUrlEnv: 'CERUDEN_GITEA_API_BASE_URL'
+}
 const GITEA_ENV_COMPONENTS = {
   tokenEnv: <span className="font-mono text-[11px]" />,
   baseUrlEnv: <span className="font-mono text-[11px]" />
@@ -95,7 +98,7 @@ export function AzureDevOpsIntegrationCard({
                 <span className="font-mono text-[11px]">
                   {t(
                     'auto.components.settings.token.source.control.integration.cards.48842720d2',
-                    'ORCA_AZURE_DEVOPS_TOKEN'
+                    'CERUDEN_AZURE_DEVOPS_TOKEN'
                   )}
                 </span>
                 {t(
@@ -105,7 +108,7 @@ export function AzureDevOpsIntegrationCard({
                 <span className="font-mono text-[11px]">
                   {t(
                     'auto.components.settings.token.source.control.integration.cards.fbfd237f5e',
-                    'ORCA_AZURE_DEVOPS_ACCESS_TOKEN'
+                    'CERUDEN_AZURE_DEVOPS_ACCESS_TOKEN'
                   )}
                 </span>
                 {t(
@@ -115,18 +118,18 @@ export function AzureDevOpsIntegrationCard({
                 <span className="font-mono text-[11px]">
                   {t(
                     'auto.components.settings.token.source.control.integration.cards.186a6689df',
-                    'ORCA_AZURE_DEVOPS_API_BASE_URL'
+                    'CERUDEN_AZURE_DEVOPS_API_BASE_URL'
                   )}
                 </span>{' '}
                 {t(
                   'auto.components.settings.token.source.control.integration.cards.7bd345e3f6',
-                  'only when Orca cannot derive the API base URL from the git remote.'
+                  'only when Ceruden cannot derive the API base URL from the git remote.'
                 )}
               </>
             ) : (
               t(
                 'auto.components.settings.token.source.control.integration.cards.40f678df73',
-                'Azure DevOps credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Orca if environment variables changed.'
+                'Azure DevOps credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Ceruden if environment variables changed.'
               )
             )}
           </p>
@@ -245,7 +248,7 @@ export function GiteaIntegrationCard({
                   statuses.giteaTokenConfigured && !statuses.giteaBaseUrl
                     ? t(
                         'settings.integrations.gitea.tokenNeedsServerUrlMessage',
-                        '<tokenEnv>{{tokenEnv}}</tokenEnv> is set. Enter your Gitea server URL below (or set <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>) so Orca only sends your token to your Gitea host.',
+                        '<tokenEnv>{{tokenEnv}}</tokenEnv> is set. Enter your Gitea server URL below (or set <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>) so Ceruden only sends your token to your Gitea host.',
                         GITEA_ENV_NAMES
                       )
                     : t(
@@ -260,7 +263,7 @@ export function GiteaIntegrationCard({
             ) : (
               t(
                 'auto.components.settings.token.source.control.integration.cards.19fb419c12',
-                'Gitea credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Orca if environment variables changed.'
+                'Gitea credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Ceruden if environment variables changed.'
               )
             )}
           </p>

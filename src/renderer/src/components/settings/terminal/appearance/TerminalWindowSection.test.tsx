@@ -2,13 +2,13 @@
 
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/ceruden-profiles/constants'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { TerminalPluginPalette } from '../../../../../../shared/terminal-themes/terminal-color-overrides'
 import { useAppStore } from '@/store/index'
 import { TerminalWindowSection } from './TerminalWindowSection'
 
-const PLUGIN_KEY = 'stablyai.orca-github-vscode-theme'
+const PLUGIN_KEY = 'eoinforker.ceruden-github-vscode-theme'
 const PLUGIN_THEME = `plugin:${PLUGIN_KEY}/github-dark-high-contrast` as const
 
 const PLUGIN_PALETTE: TerminalPluginPalette = {
@@ -56,6 +56,6 @@ describe('TerminalWindowSection color override swatches', () => {
     ['the plugin system is off', { pluginSystemEnabled: false }],
     ['the selected plugin is disabled', { disabledPlugins: [PLUGIN_KEY] }]
   ])('shows the default dark theme color when %s', (_case, settings) => {
-    expect(renderSelectionBackgroundSwatch(settings)).toBe('#5a7898')
+    expect(renderSelectionBackgroundSwatch(settings)).toBe('#1f4a66')
   })
 })

@@ -71,7 +71,10 @@ beforeEach(() => {
       : {
           html: `<p>panel ${entryVersion}</p>`,
           sessionToken: `session:${pluginKey}`,
-          guest: { partition: `persist:plugin-${pluginKey}`, url: `orca-plugin://${pluginKey}/` },
+          guest: {
+            partition: `persist:plugin-${pluginKey}`,
+            url: `ceruden-plugin://${pluginKey}/`
+          },
           ...(declarativePlugins.has(pluginKey) ? { ui: 'components' } : {})
         }
   )
@@ -132,7 +135,7 @@ function mount(
 
 const webviewOf = (container: HTMLElement, tabKey: string): Element | null =>
   container.querySelector(
-    `webview[src="orca-plugin://${tabKey.slice('plugin:'.length, -'/panel'.length)}/"]`
+    `webview[src="ceruden-plugin://${tabKey.slice('plugin:'.length, -'/panel'.length)}/"]`
   )
 
 function frameOf(container: HTMLElement, tabKey: string): HTMLElement {

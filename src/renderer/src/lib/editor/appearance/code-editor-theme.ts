@@ -10,7 +10,7 @@ import {
 
 type ThemeBase = 'light' | 'dark'
 
-/** Colors for the code surfaces Orca paints itself (notebook cells, code excerpts, prompt box). */
+/** Colors for the code surfaces Ceruden paints itself (notebook cells, code excerpts, prompt box). */
 export type CodeEditorColors = {
   background: string
   foreground: string
@@ -28,16 +28,16 @@ export type CodeEditorTheme = {
   override: CodeEditorThemeOverride | null
 }
 
-// Why Monaco's own vs / vs-dark colors: Orca's code surfaces must match what Monaco paints.
+// Why the stock theme colors (markdown-monaco-theme-rules.ts): Ceruden's code surfaces must match what Monaco paints.
 const BUILT_IN_COLORS: Record<ThemeBase, CodeEditorColors> = {
   light: {
-    background: '#fffffe',
+    background: '#fdfcfa',
     foreground: '#000000',
     mutedForeground: '#237893',
     border: '#c8c8c8'
   },
   dark: {
-    background: '#1e1e1e',
+    background: '#0e1419',
     foreground: '#d4d4d4',
     mutedForeground: '#858585',
     border: '#454545'

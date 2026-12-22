@@ -15,7 +15,7 @@ describe('HomeSlide', () => {
 
   it('renders CerufoxMark mascot and the Ceruden brand title in the phone header', () => {
     const { container } = render(<HomeSlide tapping={false} />)
-    const logo = container.querySelector('svg.mp-orca-logo')
+    const logo = container.querySelector('svg.mp-ceruden-logo')
     expect(logo).not.toBeNull()
     expect(logo?.querySelectorAll('path').length).toBeGreaterThanOrEqual(2)
     expect(container.querySelector('.mp-app-brand-name')?.textContent).toBe('Ceruden')

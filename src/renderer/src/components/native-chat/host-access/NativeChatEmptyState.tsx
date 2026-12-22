@@ -10,7 +10,13 @@ import type { NativeChatSession } from '../../../../../shared/native-chat/native
 import './native-chat-empty-state.css'
 
 /** Who an empty chat introduces in the agent's place, e.g. a bot. */
-export type NativeChatPersona = { icon: React.ReactNode; name: string; subtitle: string }
+export type NativeChatPersona = {
+  icon: React.ReactNode
+  name: string
+  subtitle: string
+  /** In place of "Start a chat with {name}". */
+  title?: string
+}
 
 export function NativeChatEmptyState({
   kind,
@@ -41,13 +47,11 @@ export function NativeChatEmptyState({
   const shownPersona = kind === 'empty' ? persona : null
   const copy = shownPersona
     ? {
-        title: t(
-          'components.native-chat.state.empty.title',
-          NATIVE_CHAT_EMPTY_STATE_COPY.empty.title,
-          {
+        title:
+          shownPersona.title ??
+          t('components.native-chat.state.empty.title', NATIVE_CHAT_EMPTY_STATE_COPY.empty.title, {
             value0: shownPersona.name
-          }
-        ),
+          }),
         subtitle: shownPersona.subtitle
       }
     : emptyStateCopy(kind, { message, headline }, agent, retrying, t)
@@ -83,7 +87,16 @@ export function NativeChatEmptyState({
               </div>
             )}
           </div>
-          <p className="text-sm font-medium text-chat-foreground-strong">{copy.title}</p>
+          <p
+            className={cn(
+              'max-w-full wrap-break-word text-chat-foreground-strong',
+              shownPersona?.title
+                ? 'text-2xl font-semibold tracking-tight text-balance'
+                : 'text-sm font-medium'
+            )}
+          >
+            {copy.title}
+          </p>
           {copy.subtitle ? (
             <p className="max-w-sm text-balance text-xs text-chat-foreground-faint">
               {copy.subtitle}

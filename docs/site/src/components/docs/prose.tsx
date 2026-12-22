@@ -138,7 +138,7 @@ export function ImagePlaceholder({
   }
   return (
     <div className="my-6 rounded-lg border border-dashed border-border bg-card px-4 py-6 text-center font-mono text-xs text-muted-foreground">
-      [ image placeholder — {caption} ]
+      [ image placeholder, {caption} ]
     </div>
   )
 }

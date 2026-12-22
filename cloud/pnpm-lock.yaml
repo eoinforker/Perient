@@ -172,7 +172,7 @@ importers:
 
   .:
     devDependencies:
-      '@orca/process-host':
+      '@ceruden/process-host':
         specifier: link:../src/packages/process-host
         version: link:../src/packages/process-host
       '@types/node':
@@ -230,15 +230,15 @@ importers:
 
   apps/push:
     dependencies:
+      '@ceruden-cloud/cloud-database':
+        specifier: workspace:*
+        version: link:../../packages/cloud-database
+      '@ceruden-cloud/push-contract':
+        specifier: workspace:*
+        version: link:../../packages/push-contract
       '@hono/node-server':
         specifier: ^2.1.11
         version: 2.1.11(hono@4.13.24)
-      '@orca-cloud/cloud-database':
-        specifier: workspace:*
-        version: link:../../packages/cloud-database
-      '@orca-cloud/push-contract':
-        specifier: workspace:*
-        version: link:../../packages/push-contract
       google-auth-library:
         specifier: ^11.4.0
         version: 11.4.0(supports-color@10.2.2)
@@ -273,15 +273,15 @@ importers:
 
   apps/relay:
     dependencies:
+      '@ceruden-cloud/postgres-schema':
+        specifier: workspace:*
+        version: link:../../packages/postgres-schema
+      '@ceruden-cloud/relay-contract':
+        specifier: workspace:*
+        version: link:../../packages/relay-contract
       '@hono/node-server':
         specifier: ^2.1.11
         version: 2.1.11(hono@4.13.24)
-      '@orca-cloud/postgres-schema':
-        specifier: workspace:*
-        version: link:../../packages/postgres-schema
-      '@orca-cloud/relay-contract':
-        specifier: workspace:*
-        version: link:../../packages/relay-contract
       hono:
         specifier: ^4.13.24
         version: 4.13.24
@@ -387,7 +387,7 @@ importers:
 
   apps/relay-ingress:
     dependencies:
-      '@orca-cloud/relay-contract':
+      '@ceruden-cloud/relay-contract':
         specifier: workspace:*
         version: link:../../packages/relay-contract
     devDependencies:
@@ -412,7 +412,7 @@ importers:
 
   packages/cloud-database:
     dependencies:
-      '@orca-cloud/postgres-schema':
+      '@ceruden-cloud/postgres-schema':
         specifier: workspace:*
         version: link:../postgres-schema
       pg:
@@ -437,7 +437,7 @@ importers:
 
   packages/connector-contract:
     dependencies:
-      '@orca-cloud/push-contract':
+      '@ceruden-cloud/push-contract':
         specifier: workspace:*
         version: link:../push-contract
       zod:

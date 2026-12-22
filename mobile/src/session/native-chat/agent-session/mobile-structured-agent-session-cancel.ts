@@ -108,7 +108,7 @@ async function sendStop(input: {
     input.onSendError(
       translate(
         'session.useNativeChatStop.stopUnconfirmed',
-        'Stop unconfirmed — check chat before retrying'
+        'Stop unconfirmed: check chat before retrying'
       )
     )
   } else if (result.status === 'refused') {

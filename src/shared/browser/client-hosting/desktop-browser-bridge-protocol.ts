@@ -45,7 +45,7 @@ export const DESKTOP_BROWSER_BRIDGE_SETTING_LABEL = 'Browser tab control'
 /** The desktop also withholds the bridge while this host's pages browse from the desktop's own network. */
 export const DESKTOP_BROWSER_BRIDGE_ROUTING_SETTING_LABEL = 'Settings › Browser › SSH workspaces'
 
-export const DESKTOP_BROWSER_BRIDGE_UNAVAILABLE_MESSAGE = `No Orca desktop is sharing its browser with this host. On your desktop, open this host's SSH settings and turn on "${DESKTOP_BROWSER_BRIDGE_SETTING_LABEL}", make sure ${DESKTOP_BROWSER_BRIDGE_ROUTING_SETTING_LABEL} is "SSH host" (and click "Use SSH host" next to this host if listed), and keep the host connected. The desktop needs an Orca version that supports it.`
+export const DESKTOP_BROWSER_BRIDGE_UNAVAILABLE_MESSAGE = `No Ceruden desktop is sharing its browser with this host. On your desktop, open this host's SSH settings and turn on "${DESKTOP_BROWSER_BRIDGE_SETTING_LABEL}", make sure ${DESKTOP_BROWSER_BRIDGE_ROUTING_SETTING_LABEL} is "SSH host" (and click "Use SSH host" next to this host if listed), and keep the host connected. The desktop needs a Ceruden version that supports it.`
 
 export const DESKTOP_BROWSER_BRIDGE_SET_UNROUTED_STATUS_METHOD =
   'desktopBrowserBridge.setUnroutedStatus'
@@ -68,7 +68,7 @@ export function desktopBrowserBridgeUnroutedMessage(
   reason?: DesktopBrowserBridgeUnroutedReason
 ): string {
   const prefix =
-    "This host's browser tabs browse from your desktop's own network, so its orca CLI cannot use them. Your host permission is still on;"
+    "This host's browser tabs browse from your desktop's own network, so its ceruden CLI cannot use them. Your host permission is still on;"
   if (reason === 'global') {
     return `${prefix} set ${DESKTOP_BROWSER_BRIDGE_ROUTING_SETTING_LABEL} to "SSH host" to restore browser control.`
   }
@@ -122,6 +122,7 @@ export const DESKTOP_BROWSER_BRIDGE_METHODS: ReadonlySet<string> = new Set([
   'browser.snapshot',
   'browser.screenshot',
   'browser.inspect',
+  'browser.frames',
   'browser.fullScreenshot',
   'browser.get',
   'browser.is',
@@ -188,17 +189,17 @@ export const DesktopBrowserBridgeRequest = lazyZodSchema(() =>
     type: z.literal('request'),
     requestId: Identity,
     method: z.string().refine(isDesktopBrowserBridgeMethod, 'method is not forwarded'),
-    /** How long orcad waits for this answer; the desktop never starts the command after it. */
+    /** How long cerudend waits for this answer; the desktop never starts the command after it. */
     timeoutMs: z
       .number()
       .int()
       .positive()
       .max(60 * 60_000)
       .optional(),
-    /** The workspace orcad resolved the caller's selector to; absent when it named none. */
+    /** The workspace cerudend resolved the caller's selector to; absent when it named none. */
     // Why longer than an identity: a worktree id embeds the repository's absolute path.
     workspaceId: z.string().min(1).max(MAX_WORKSPACE_ID_LENGTH).optional(),
-    /** orcad accepts desktopBrowserBridge.resultChunk; older ones omit it and older desktops ignore it. */
+    /** cerudend accepts desktopBrowserBridge.resultChunk; older ones omit it and older desktops ignore it. */
     stagedResults: z.literal(true).optional(),
     params: z
       .record(z.string(), z.unknown())
@@ -214,7 +215,7 @@ export const DesktopBrowserBridgeEvent = lazyZodSchema(() =>
   z.discriminatedUnion('type', [
     z.object({ type: z.literal('ready'), attachmentId: Identity }),
     DesktopBrowserBridgeRequest,
-    /** orcad stopped waiting for this request; the desktop must not start or continue it. */
+    /** cerudend stopped waiting for this request; the desktop must not start or continue it. */
     z.object({ type: z.literal('cancel'), requestId: Identity })
   ])
 )

@@ -1,14 +1,17 @@
-import { WslOrcadBridgeActivity, wslHostBridgeEvents } from '../orcad/wsl-orcad-bridge-activity'
-import { isWslHostIdleStopped, waitForIdleStoppedOrcadExit } from './wsl-host-idle-stop'
-import { listenWslOrcadStdioBridge } from '../orcad/wsl-orcad-stdio-bridge'
-import { createWslOrcadPairingRecovery } from '../orcad/wsl-orcad-pairing-repair'
+import {
+  WslCerudendBridgeActivity,
+  wslHostBridgeEvents
+} from '../cerudend/wsl-cerudend-bridge-activity'
+import { isWslHostIdleStopped, waitForIdleStoppedCerudendExit } from './wsl-host-idle-stop'
+import { listenWslCerudendStdioBridge } from '../cerudend/wsl-cerudend-stdio-bridge'
+import { createWslCerudendPairingRecovery } from '../cerudend/wsl-cerudend-pairing-repair'
 import {
   readSettledConfirmedRunningWslDistros,
   wasWslDistroLastSeenRunningSettled
 } from '../discovery/wsl-background-distro-gate'
 import { parsePairingCode } from '../../../shared/remote-runtime/pairing/pairing'
 import { pairedRuntimeConnectionFromOffer } from '../../../shared/remote-runtime/pairing/paired-runtime-connection'
-import { verifyOrcadPairingIdentity } from '../../managed-server/lifecycle/orcad-managed-tunnel-identity'
+import { verifyCerudendPairingIdentity } from '../../managed-server/lifecycle/cerudend-managed-tunnel-identity'
 import { resolveEnvironmentPairingOffer } from '../../../shared/remote-runtime/host-store/runtime-environment-store'
 import { findWslHostDeployment } from '../../../shared/remote-runtime/host-store/runtime-environment-wsl-host-store'
 import { createWslDistroHolder } from '../discovery/wsl-distro-holder'
@@ -16,43 +19,46 @@ import type { WslDistroHolder } from '../discovery/wsl-distro-holder-types'
 import { listWslHostDistros } from './wsl-host-distro-list'
 import { resolveWslDistroName } from '../discovery/wsl-distro-registry-id'
 import type { WslHostConnector, WslHostReachability } from './wsl-host-connector-contract'
-import { readWslDistroOrcadPublicKey } from './wsl-host-ssh-orcad-conflict'
-import { WslOrcadConnectionManager } from '../orcad/wsl-orcad-connection'
+import { readWslDistroCerudendPublicKey } from './wsl-host-ssh-cerudend-conflict'
+import { WslCerudendConnectionManager } from '../cerudend/wsl-cerudend-connection'
 import { connectWslHostLiveness } from './wsl-host-liveness-connect'
 import type {
-  WslOrcadConnection,
-  WslOrcadConnectionDependencies
-} from '../orcad/wsl-orcad-connection-types'
-import { defaultWslOrcadEnvironmentId, deployAndLaunchWslOrcad } from '../orcad/wsl-orcad-deploy'
-import { createWslOrcadHostTransport } from '../orcad/wsl-orcad-host-transport'
-import type { WslOrcadHostTarget } from '../orcad/wsl-orcad-host-target'
+  WslCerudendConnection,
+  WslCerudendConnectionDependencies
+} from '../cerudend/wsl-cerudend-connection-types'
 import {
-  decommissionWslHostOrcad,
+  defaultWslCerudendEnvironmentId,
+  deployAndLaunchWslCerudend
+} from '../cerudend/wsl-cerudend-deploy'
+import { createWslCerudendHostTransport } from '../cerudend/wsl-cerudend-host-transport'
+import type { WslCerudendHostTarget } from '../cerudend/wsl-cerudend-host-target'
+import {
+  decommissionWslHostCerudend,
   stopWslHostServer,
   wslHostRuntimeStopSteps,
   type WslHostRuntimeAccess
 } from './wsl-host-server-stop'
-import { createWslOrcadLivenessSupervisor } from '../orcad/wsl-orcad-liveness-wiring'
-import type { WslOrcadLivenessSupervisor } from '../orcad/wsl-orcad-liveness-supervisor'
-import { confirmsRunning } from '../orcad/wsl-orcad-liveness-evidence'
-import { requireConfirmedRunning } from '../orcad/wsl-orcad-connection-errors'
+import { createWslCerudendLivenessSupervisor } from '../cerudend/wsl-cerudend-liveness-wiring'
+import type { WslCerudendLivenessSupervisor } from '../cerudend/wsl-cerudend-liveness-supervisor'
+import { confirmsRunning } from '../cerudend/wsl-cerudend-liveness-evidence'
+import { requireConfirmedRunning } from '../cerudend/wsl-cerudend-connection-errors'
 import { wslDistroHolderKey } from '../discovery/wsl-distro-holder-record'
 import { wslHostSwitchedOffRefusal } from './wsl-host-add-admission'
 import { wslHostServerStopReason } from '../../../shared/remote-runtime/wsl-hosts/wsl-host-failure-copy'
 
-function targetFor(distro: string): WslOrcadHostTarget {
-  return { kind: 'wsl', id: defaultWslOrcadEnvironmentId(distro), distro, label: distro }
+function targetFor(distro: string): WslCerudendHostTarget {
+  return { kind: 'wsl', id: defaultWslCerudendEnvironmentId(distro), distro, label: distro }
 }
 
 function transportFor(distro: string) {
-  return createWslOrcadHostTransport({ target: targetFor(distro) })
+  return createWslCerudendHostTransport({ target: targetFor(distro) })
 }
 
 type Reachability = WslHostReachability
 
 export function createWslHostConnector(options: {
   userDataPath: string
-  onChange: NonNullable<WslOrcadConnectionDependencies['onChange']>
+  onChange: NonNullable<WslCerudendConnectionDependencies['onChange']>
   hasUserVisibleWork: (distro: string) => boolean | Promise<boolean>
   /** False once a distro's host is gone: nothing may be spawned for it again. */
   isKnownDistro: (distro: string) => boolean | Promise<boolean>
@@ -62,9 +68,9 @@ export function createWslHostConnector(options: {
 }): WslHostConnector {
   const { isEnabled } = options
   const refuseUnknown = (distro: string): Error =>
-    new Error(`${distro} is no longer a WSL host; Orca will not start anything for it.`)
+    new Error(`${distro} is no longer a WSL host; Ceruden will not start anything for it.`)
   // Assigned below; a holder exit cannot arrive before the first ensure.
-  let supervisor: WslOrcadLivenessSupervisor | null = null
+  let supervisor: WslCerudendLivenessSupervisor | null = null
   const unguardedHolder = createWslDistroHolder({
     userDataPath: options.userDataPath,
     onHolderExit: (distro, exit) => supervisor?.noteHolderExit(distro, exit)
@@ -77,13 +83,13 @@ export function createWslHostConnector(options: {
         ? unguardedHolder.ensureHeld(distro, ensureOptions)
         : Promise.reject(refuseUnknown(distro))
   }
-  const pairingRecovery = createWslOrcadPairingRecovery(options.userDataPath)
+  const pairingRecovery = createWslCerudendPairingRecovery(options.userDataPath)
   // The desktop's own bridged sockets double as the liveness watch; no bridge is held for it.
-  const bridgeActivity = new WslOrcadBridgeActivity()
-  const manager = new WslOrcadConnectionManager({
+  const bridgeActivity = new WslCerudendBridgeActivity()
+  const manager = new WslCerudendConnectionManager({
     holder,
     listen: (transport, listenOptions) =>
-      listenWslOrcadStdioBridge(transport, {
+      listenWslCerudendStdioBridge(transport, {
         ...listenOptions,
         events: wslHostBridgeEvents(bridgeActivity, listenOptions)
       }),
@@ -97,10 +103,10 @@ export function createWslHostConnector(options: {
     onChange: options.onChange,
     deployAndLaunch: async (distro, deployOptions) =>
       (await options.isKnownDistro(distro))
-        ? deployAndLaunchWslOrcad(distro, deployOptions)
+        ? deployAndLaunchWslCerudend(distro, deployOptions)
         : Promise.reject(refuseUnknown(distro))
   })
-  const liveness = createWslOrcadLivenessSupervisor({
+  const liveness = createWslCerudendLivenessSupervisor({
     manager,
     bridgeActivity,
     holder,
@@ -110,7 +116,7 @@ export function createWslHostConnector(options: {
   // Liveness connects in flight, per distro; a plain connect meanwhile joins rather than re-arms.
   const livenessConnects = new Map<
     string,
-    { promise: Promise<WslOrcadConnection>; noBoot: boolean; intent: boolean }
+    { promise: Promise<WslCerudendConnection>; noBoot: boolean; intent: boolean }
   >()
   // Read right before a no-boot reconnect spawns anything in the distro (E9); settled, since a
   // list taken while the distro stops still names it.
@@ -124,7 +130,7 @@ export function createWslHostConnector(options: {
   const coldProbes = new Map<
     string,
     {
-      connection: WslOrcadConnection | null
+      connection: WslCerudendConnection | null
       pairingOffer: string | undefined
       result: Promise<Reachability>
     }
@@ -132,7 +138,7 @@ export function createWslHostConnector(options: {
   const probe = async (
     distro: string,
     environmentId: string,
-    connection: WslOrcadConnection | null
+    connection: WslCerudendConnection | null
   ): Promise<Reachability> => {
     // Bridge dialing spawns wsl.exe; passive checks must first prove the distro runs.
     const running = await readSettledConfirmedRunningWslDistros(distro)
@@ -155,7 +161,7 @@ export function createWslHostConnector(options: {
     if (!offer) {
       return 'unreachable'
     }
-    const identity = await verifyOrcadPairingIdentity(pairedRuntimeConnectionFromOffer(offer), {
+    const identity = await verifyCerudendPairingIdentity(pairedRuntimeConnectionFromOffer(offer), {
       runtimeId: null
     })
     return identity.verdict === 'verified' && manager.get(distro) === connection
@@ -183,7 +189,7 @@ export function createWslHostConnector(options: {
     startForAdd: async (distro) => {
       await holder.ensureHeld(distro)
     },
-    readOrcadPublicKey: (distro) => readWslDistroOrcadPublicKey(transportFor(distro)),
+    readCerudendPublicKey: (distro) => readWslDistroCerudendPublicKey(transportFor(distro)),
     connect: (distro, { noBoot, ...connectOptions } = {}) => {
       const options = noBoot ? { ...connectOptions, requireRunning } : connectOptions
       // Before the join below, which launches without liveness: every background launch is gated.
@@ -201,9 +207,9 @@ export function createWslHostConnector(options: {
         options.intent || options.freshPairing || options.requireVerifiedIdentity
       )
       if (pending && !pending.intent && !ownConnect && (noBoot || !pending.noBoot)) {
-        // While the pending connect waits out an idle-stopped orcad's exit, `get` still names the
+        // While the pending connect waits out an idle-stopped cerudend's exit, `get` still names the
         // fenced server and no bridge connect runs yet: share that connect's replacement.
-        if (isWslHostIdleStopped(defaultWslOrcadEnvironmentId(distro))) {
+        if (isWslHostIdleStopped(defaultWslCerudendEnvironmentId(distro))) {
           return pending.promise
         }
         // While the bridge connect runs, `get` names the server it replaces: wait for the new one.
@@ -211,8 +217,8 @@ export function createWslHostConnector(options: {
           ? manager.ensure(distro, options)
           : Promise.resolve(manager.get(distro) ?? manager.ensure(distro, options))
       }
-      // Start, a due automation and a wake all wait out an idle-stopped orcad's exit (#46567).
-      const connected = waitForIdleStoppedOrcadExit(defaultWslOrcadEnvironmentId(distro))
+      // Start, a due automation and a wake all wait out an idle-stopped cerudend's exit (#46567).
+      const connected = waitForIdleStoppedCerudendExit(defaultWslCerudendEnvironmentId(distro))
         .then(() => {
           // A connect in flight when the switch turned off must not arm a liveness watch after
           // the switch-off disconnect stopped this distro's.
@@ -265,7 +271,10 @@ export function createWslHostConnector(options: {
       return stopWslHostServer({
         ...wslHostRuntimeStopSteps(options.runtime, environmentId),
         closeBridge: () => liveness.stop(distro),
-        decommission: decommissionWslHostOrcad(target, createWslOrcadHostTransport({ target }))
+        decommission: decommissionWslHostCerudend(
+          target,
+          createWslCerudendHostTransport({ target })
+        )
       })
     },
     resolveDistroName: (distro, distroId) => resolveWslDistroName(distro, distroId),

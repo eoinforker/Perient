@@ -31,7 +31,9 @@ describe('matchAutomationListSearchRowKeys', () => {
   })
 
   it('finds a workspace name stored decomposed (NFD) from a composed query', () => {
-    expect(matches('/Users/me/orca', `${NFC_NAME}-workspace`, `${NFD_NAME}-workspace`)).toBe(true)
+    expect(matches('/Users/me/ceruden', `${NFC_NAME}-workspace`, `${NFD_NAME}-workspace`)).toBe(
+      true
+    )
   })
 
   it('still finds a decomposed name from its ASCII base letters', () => {
@@ -39,7 +41,7 @@ describe('matchAutomationListSearchRowKeys', () => {
   })
 
   it('still matches plain ASCII substrings and rejects misses', () => {
-    expect(matches('/Users/me/orca', 'orca')).toBe(true)
-    expect(matches('/Users/me/orca', 'zzz')).toBe(false)
+    expect(matches('/Users/me/ceruden', 'ceruden')).toBe(true)
+    expect(matches('/Users/me/ceruden', 'zzz')).toBe(false)
   })
 })

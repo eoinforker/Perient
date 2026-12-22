@@ -25,26 +25,26 @@ import {
   type WorktreeProofAccess
 } from './worktree-orphan-gitdir-proof'
 
-const ORCA_CREATION_SOURCES = new Set<NonNullable<WorktreeMeta['orcaCreationSource']>>([
+const CERUDEN_CREATION_SOURCES = new Set<NonNullable<WorktreeMeta['cerudenCreationSource']>>([
   'desktop',
   'runtime',
   'cli',
   'ssh'
 ])
-const ORCA_OWNED_PROVENANCE_META_KEYS = [
-  'orcaCreatedAt',
-  'orcaCreationSource',
-  'orcaCreationWorkspaceLayout',
+const CERUDEN_OWNED_PROVENANCE_META_KEYS = [
+  'cerudenCreatedAt',
+  'cerudenCreationSource',
+  'cerudenCreationWorkspaceLayout',
   'automationProvenance',
   'cliProvenance',
   'orchestrationProvenance',
   'creatorProvenance',
   'botOwner'
 ] as const
-type UnregisteredOrcaCleanupMeta = Pick<
+type UnregisteredCerudenCleanupMeta = Pick<
   WorktreeMeta,
-  | 'orcaCreatedAt'
-  | 'orcaCreationSource'
+  | 'cerudenCreatedAt'
+  | 'cerudenCreationSource'
   | 'createdAt'
   | 'createdWithAgent'
   | 'pushTarget'
@@ -197,33 +197,33 @@ export async function canSafelyRemoveOrphanedWorktreeDirectory(
   })
 }
 
-export function canCleanupUnregisteredOrcaWorktreeDirectory(args: {
-  meta: UnregisteredOrcaCleanupMeta | null | undefined
+export function canCleanupUnregisteredCerudenWorktreeDirectory(args: {
+  meta: UnregisteredCerudenCleanupMeta | null | undefined
 }): boolean {
-  if (hasCurrentOrcaCreationProvenance(args.meta)) {
+  if (hasCurrentCerudenCreationProvenance(args.meta)) {
     return true
   }
 
-  if (hasLegacyOrcaCreationEvidence(args.meta)) {
+  if (hasLegacyCerudenCreationEvidence(args.meta)) {
     return true
   }
 
-  // Users can create ordinary Git worktrees under Orca's root; path shape alone does not prove ownership.
+  // Users can create ordinary Git worktrees under Ceruden's root; path shape alone does not prove ownership.
   return false
 }
 
-function hasCurrentOrcaCreationProvenance(
-  meta: Pick<WorktreeMeta, 'orcaCreatedAt' | 'orcaCreationSource'> | null | undefined
+function hasCurrentCerudenCreationProvenance(
+  meta: Pick<WorktreeMeta, 'cerudenCreatedAt' | 'cerudenCreationSource'> | null | undefined
 ): boolean {
   return (
-    typeof meta?.orcaCreatedAt === 'number' &&
-    !!meta.orcaCreationSource &&
-    ORCA_CREATION_SOURCES.has(meta.orcaCreationSource)
+    typeof meta?.cerudenCreatedAt === 'number' &&
+    !!meta.cerudenCreationSource &&
+    CERUDEN_CREATION_SOURCES.has(meta.cerudenCreationSource)
   )
 }
 
-function hasLegacyOrcaCreationEvidence(
-  meta: UnregisteredOrcaCleanupMeta | null | undefined
+function hasLegacyCerudenCreationEvidence(
+  meta: UnregisteredCerudenCleanupMeta | null | undefined
 ): boolean {
   return Boolean(
     meta?.createdAt ||
@@ -235,11 +235,11 @@ function hasLegacyOrcaCreationEvidence(
   )
 }
 
-export function stripOrcaProvenanceMetaUpdates(
+export function stripCerudenProvenanceMetaUpdates(
   updates: Partial<WorktreeMeta> | null | undefined
 ): Partial<WorktreeMeta> {
   const sanitized = { ...updates }
-  for (const key of ORCA_OWNED_PROVENANCE_META_KEYS) {
+  for (const key of CERUDEN_OWNED_PROVENANCE_META_KEYS) {
     delete sanitized[key]
   }
   return sanitized

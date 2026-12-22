@@ -238,7 +238,7 @@ export function PipelineJobRow({
             ? job.duration >= 60
               ? `${Math.floor(job.duration / 60)}m ${Math.floor(job.duration % 60)}s`
               : `${Math.floor(job.duration)}s`
-            : '—'}
+            : '-'}
         </span>
         <div className="flex justify-end gap-1">
           {canRetry ? (

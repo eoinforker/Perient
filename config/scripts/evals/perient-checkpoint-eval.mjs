@@ -217,7 +217,9 @@ function loadCases() {
     try {
       parsed = JSON.parse(readFileSync(path.join(CASES_DIR, file), 'utf8'))
     } catch (error) {
-      throw new Error(`Invalid JSON in ${file}: ${error instanceof Error ? error.message : error}`)
+      throw new Error(
+        `Invalid JSON in ${file}: ${error instanceof Error ? error.message : String(error)}`
+      )
     }
     validateCase(parsed, file)
     return { file, ...parsed }

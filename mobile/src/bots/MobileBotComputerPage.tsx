@@ -1,4 +1,4 @@
-// Where the bot runs, read-only: its computer, the Orca account that computer runs as, and its folder.
+// Where the bot runs, read-only: its computer, the Ceruden account that computer runs as, and its folder.
 import { useEffect, useState, type ReactNode } from 'react'
 import { Pressable } from 'react-native'
 import { CircleUserRound, Copy, Folder, Laptop } from 'lucide-react-native'
@@ -11,7 +11,7 @@ import { feedback, spacing } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 import { useMobileColors } from '../theme/use-mobile-color-scheme'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
-import { readOrcaAccount } from './new-bot-host-reads'
+import { readCerudenAccount } from './new-bot-host-reads'
 
 export function MobileBotComputerPage(props: {
   client: RpcClient | null
@@ -36,7 +36,7 @@ export function MobileBotComputerPage(props: {
       return
     }
     let live = true
-    void readOrcaAccount(client).then((answer) => {
+    void readCerudenAccount(client).then((answer) => {
       if (live) {
         setAccount(answer)
       }
@@ -45,7 +45,7 @@ export function MobileBotComputerPage(props: {
       live = false
     }
   }, [client, online])
-  // The desktop's line for a server's account: nothing when Orca Cloud isn't set up or can't be read.
+  // The desktop's line for a server's account: nothing when Ceruden Cloud isn't set up or can't be read.
   const accountLine =
     account === undefined
       ? online
@@ -56,8 +56,8 @@ export function MobileBotComputerPage(props: {
         : account.state === 'signed-in'
           ? account.email
           : account.state === 'signed-out'
-            ? t('bots.settings.signedOut', 'Signed out of Orca')
-            : t('bots.settings.signInChanged', 'Orca sign-in changed')
+            ? t('bots.settings.signedOut', 'Signed out of Ceruden')
+            : t('bots.settings.signInChanged', 'Ceruden sign-in changed')
   const icon = (Icon: typeof Laptop) => <Icon size={18} color={colors.textSecondary} />
   return (
     <>
@@ -83,7 +83,7 @@ export function MobileBotComputerPage(props: {
         />
         <ListRow
           leading={icon(CircleUserRound)}
-          title={t('bots.settings.orcaAccount', 'Orca account')}
+          title={t('bots.settings.cerudenAccount', 'Ceruden account')}
           value={accountLine}
         />
         {folderPath ? (

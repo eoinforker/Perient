@@ -164,7 +164,7 @@ function resolvePrimaryActionTitle(
     case 'remote_operation_blocks_commit':
       return t(
         'auto.components.right.sidebar.source.control.primary.action.7f8a9b0c1d',
-        'Remote operation in progress — try again once it finishes'
+        'Remote operation in progress. Try again once it finishes'
       )
     case 'resolve_conflicts_before_commit':
       return t(

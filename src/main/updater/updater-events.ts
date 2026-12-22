@@ -15,6 +15,7 @@ import {
   resolveLinuxPackageDownloadedStatus,
   shouldIgnoreDownloadedUpdateEvent
 } from './linux-package/linux-package-downloaded-status'
+import { UNSIGNED_MAC_INSTALL } from './macos-unsigned-install'
 import { isExternallyManagedLinuxInstall } from './linux-package/linux-update-package-type'
 import * as linuxPackageRecovery from './linux-package/linux-package-update-recovery'
 import { preExtractDownloadedAppImageUpdate } from '../cli/appimage/appimage-copy-pre-extraction'
@@ -181,7 +182,8 @@ export function registerAutoUpdaterHandlers({
             version: info.version,
             changelog,
             // Tell clients this host cannot self-update before offering a download.
-            ...(isExternallyManagedLinuxInstall() ? { externallyManaged: true } : {})
+            externallyManaged:
+              UNSIGNED_MAC_INSTALL || isExternallyManagedLinuxInstall() || undefined
           },
           {
             eligible:

@@ -15,6 +15,7 @@ import { applyDocumentTheme } from './document-theme'
 export type PerientAtmosphereBase = 'light' | 'dark'
 export type PerientAtmosphereId =
   | 'daylight'
+  | 'night'
   | 'hazel'
   | 'split'
   | 'north'
@@ -34,6 +35,7 @@ export type PerientAtmosphereOption = {
 
 export const PERIENT_THEMES_PLUGIN_KEY = 'perient.perient-themes'
 export const PERIENT_DAYLIGHT_THEME_ID = 'plugin:perient.perient-themes/perient-daylight'
+export const PERIENT_NIGHT_THEME_ID = 'plugin:perient.perient-themes/perient-night'
 export const PERIENT_HAZEL_THEME_ID = 'plugin:perient.perient-themes/perient-hazel'
 export const PERIENT_NORTH_THEME_ID = 'plugin:perient.perient-themes/perient-north'
 export const PERIENT_WISTERIA_THEME_ID = 'plugin:perient.perient-themes/perient-wisteria'
@@ -57,19 +59,20 @@ function defineAtmosphere(
   }
 }
 
-// Daylight and Hazel leave the app-theme slot null so Orca keeps frosted floating/dialog surfaces;
-// terminal themes still sync by plugin ID (not display title) across all six bundled themes.
+// Daylight and Night leave the app-theme slot null so Ceruden keeps frosted floating/dialog surfaces;
+// terminal themes still sync by plugin ID (not display title) across all seven bundled themes.
 export const PERIENT_ATMOSPHERES: readonly PerientAtmosphereOption[] = [
   defineAtmosphere('daylight', 'light', PERIENT_DAYLIGHT_THEME_ID, {
     useBuiltInSlot: true,
     quick: true
   }),
-  defineAtmosphere('hazel', 'dark', PERIENT_HAZEL_THEME_ID, { useBuiltInSlot: true, quick: true }),
-  defineAtmosphere('split', 'dark', PERIENT_HAZEL_THEME_ID, {
+  defineAtmosphere('night', 'dark', PERIENT_NIGHT_THEME_ID, { useBuiltInSlot: true, quick: true }),
+  defineAtmosphere('split', 'dark', PERIENT_NIGHT_THEME_ID, {
     useBuiltInSlot: true,
     splitSheet: true,
     quick: true
   }),
+  defineAtmosphere('hazel', 'dark', PERIENT_HAZEL_THEME_ID),
   defineAtmosphere('north', 'dark', PERIENT_NORTH_THEME_ID),
   defineAtmosphere('wisteria', 'dark', PERIENT_WISTERIA_THEME_ID),
   defineAtmosphere('paper', 'light', PERIENT_PAPER_THEME_ID),
@@ -170,11 +173,14 @@ export function resolvePerientAtmosphere(input: {
     }
     return input.pluginAppThemeLight === PERIENT_PAPER_THEME_ID ? 'paper' : null
   }
-  if (!input.pluginAppThemeDark || input.pluginAppThemeDark === PERIENT_HAZEL_THEME_ID) {
-    return input.splitSheet ? 'split' : 'hazel'
+  if (!input.pluginAppThemeDark || input.pluginAppThemeDark === PERIENT_NIGHT_THEME_ID) {
+    return input.splitSheet ? 'split' : 'night'
   }
   if (input.splitSheet) {
     return null
+  }
+  if (input.pluginAppThemeDark === PERIENT_HAZEL_THEME_ID) {
+    return 'hazel'
   }
   if (input.pluginAppThemeDark === PERIENT_NORTH_THEME_ID) {
     return 'north'

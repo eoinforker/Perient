@@ -39,7 +39,7 @@ function focusEditorContent(): void {
 }
 
 /** Open a local log read-only via external-file openFile; preserve existing writable authority and never redirect to a remote host. */
-export async function openAiVaultSessionLogInOrca(
+export async function openAiVaultSessionLogInCeruden(
   session: AiVaultLogSession,
   options: { notifyMissingWorkspace?: boolean } = {}
 ): Promise<boolean> {
@@ -55,7 +55,7 @@ export async function openAiVaultSessionLogInOrca(
       toast.error(
         translate(
           'auto.components.right.sidebar.aiVaultSessionLogOpen.workspaceGone',
-          "Couldn't open log — workspace is no longer available."
+          "Couldn't open log, workspace is no longer available."
         )
       )
     }

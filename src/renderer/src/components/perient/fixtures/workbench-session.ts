@@ -215,15 +215,15 @@ export const VARIANT_META: Record<
 > = {
   'baseline-dark': {
     badge: 'BEFORE · UPSTREAM',
-    title: 'stablyai/orca (Dark)',
-    subtitle: 'Untouched Orca components & main.css tokens at commit 9a6aaddd',
+    title: 'eoinforker/ceruden (Dark)',
+    subtitle: 'Untouched Ceruden components & main.css tokens at commit 9a6aaddd',
     themed: false,
     isLightStage: false
   },
   'baseline-light': {
     badge: 'BEFORE · UPSTREAM',
-    title: 'stablyai/orca (Light)',
-    subtitle: 'Untouched Orca components & main.css tokens at commit 9a6aaddd',
+    title: 'eoinforker/ceruden (Light)',
+    subtitle: 'Untouched Ceruden components & main.css tokens at commit 9a6aaddd',
     themed: false,
     isLightStage: true
   },
@@ -231,7 +231,7 @@ export const VARIANT_META: Record<
     badge: 'MIX 1 · LIGHT (A + B)',
     title: 'Ceruden Daylight',
     subtitle:
-      'Same Orca DOM · Warm alabaster-stone frame + Pond oklch shadows + Cerufox Cerulean #0F4F78 accent',
+      'Same Ceruden DOM · Warm alabaster-stone frame + Pond oklch shadows + Cerufox Cerulean #0a6496 accent',
     themed: true,
     isLightStage: true
   },
@@ -239,7 +239,7 @@ export const VARIANT_META: Record<
     badge: 'MIX 2 · DARK (B + A)',
     title: 'Ceruden Hazel',
     subtitle:
-      'Same Orca DOM · Hazel walnut glass + fading parchment hairline + #0C3554/#7CD0FF Cerulean active accents',
+      'Same Ceruden DOM · Hazel walnut glass + fading parchment hairline + #0C3554/#7CD0FF Cerulean active accents',
     themed: true,
     isLightStage: false
   },
@@ -247,7 +247,7 @@ export const VARIANT_META: Record<
     badge: 'MIX 3 · HYBRID (B FRAME + A SHEET)',
     title: 'Ceruden Split Atelier',
     subtitle:
-      'Same Orca DOM · Walnut sidebar & rail framing a native .nc-l Daylight floating workspace sheet',
+      'Same Ceruden DOM · Walnut sidebar & rail framing a native .nc-l Daylight floating workspace sheet',
     themed: true,
     isLightStage: false
   },
@@ -255,7 +255,7 @@ export const VARIANT_META: Record<
     badge: 'BONUS · DARK (NORTH)',
     title: 'Ceruden North',
     subtitle:
-      'Same Orca DOM · North.qml arctic slate-teal glass + fading ice hairline (bundled preset)',
+      'Same Ceruden DOM · North.qml arctic slate-teal glass + fading ice hairline (bundled preset)',
     themed: true,
     isLightStage: false
   }

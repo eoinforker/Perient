@@ -44,7 +44,7 @@ export function formatUsageBarValue(
   t: Translate
 ): string {
   if (shown == null) {
-    return '—'
+    return '-'
   }
   return display === 'remaining'
     ? t('accounts.usage.percentLeft', '{{value}}% left', { value: shown })

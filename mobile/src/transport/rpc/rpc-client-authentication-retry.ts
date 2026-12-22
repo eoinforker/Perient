@@ -2,7 +2,7 @@ import { redactSocketEndpoint } from '../../diagnostics/connection/socket-event-
 
 const AUTH_RETRY_BUDGET = 3
 // Pending requests reject with this once the host refuses the credential.
-export const AUTH_REJECTED = 'Unauthorized — pairing may be revoked'
+export const AUTH_REJECTED = 'Unauthorized · pairing may be revoked'
 
 type AuthenticationRetryOptions = {
   endpoint: string

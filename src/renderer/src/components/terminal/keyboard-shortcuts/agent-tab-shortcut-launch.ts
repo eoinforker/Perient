@@ -51,7 +51,7 @@ export function launchAgentTabShortcut(
       toast.message(
         translate(
           'auto.components.Terminal.5b2c1a9e44',
-          'No agent CLI detected — install one or pick a default agent in Settings.'
+          'No agent CLI detected. Install one or pick a default agent in Settings.'
         )
       )
     }

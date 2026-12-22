@@ -13,10 +13,7 @@ export function nativeChatComposerPlaceholder(
   t: Translate = translate
 ): string {
   if (!hasPty) {
-    return t(
-      'components.native-chat.composer.noPty',
-      'No live terminal — toggle back to reconnect.'
-    )
+    return t('components.native-chat.composer.noPty', 'No live terminal: toggle back to reconnect.')
   }
   if (!canSend) {
     return t('components.native-chat.composer.locked', 'Input is held by another device.')

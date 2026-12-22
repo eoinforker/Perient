@@ -61,6 +61,8 @@ const BROWSER_HUB_IPC_CHANNELS = [
   'browser:captureSelectionScreenshot',
   'browser:extractHoverPayload',
   'browser:navigateGrabSelection',
+  'browser:startPageRecording',
+  'browser:stopPageRecording',
   'browser:session:listProfiles',
   'browser:session:createProfile',
   'browser:session:ensureManagedProfile',

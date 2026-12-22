@@ -2,16 +2,17 @@
 import { AGENT_LAUNCH_PERMISSION_SEED_CAPABILITY } from '../../../shared/agent-launch/contracts/agent-launch-runtime-capability'
 import type { AgentLaunchSettingsMutation } from '../../../shared/agent-launch/choices/agent-launch-settings'
 import {
+  DEFAULT_AGENT_PERMISSION,
   isAgentPermissionChoice,
   normalizeAgentPermissionOverrides,
   type AgentPermissionGlobalSettings
 } from '../../../shared/agent-launch/permissions/tui-agent-permission-choice'
 import type { RuntimeRpcResponse } from '../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
-import type { WslOrcadHostCapabilityVerdict } from '../orcad/wsl-orcad-host-environments'
+import type { WslCerudendHostCapabilityVerdict } from '../cerudend/wsl-cerudend-host-environments'
 
 export type WslHostPermissionSeed = {
   local: AgentPermissionGlobalSettings
-  hostSupports: (capability: string) => Promise<WslOrcadHostCapabilityVerdict>
+  hostSupports: (capability: string) => Promise<WslCerudendHostCapabilityVerdict>
   call: (method: string, params: unknown) => Promise<RuntimeRpcResponse<unknown>>
 }
 
@@ -23,9 +24,9 @@ export type WslHostPermissionSeed = {
 export async function seedWslHostAgentPermission(seed: WslHostPermissionSeed): Promise<boolean> {
   const choice = isAgentPermissionChoice(seed.local.agentPermissionDefault)
     ? seed.local.agentPermissionDefault
-    : 'full-access'
+    : DEFAULT_AGENT_PERMISSION
   const overrides = normalizeAgentPermissionOverrides(seed.local.agentPermissionOverrides)
-  if (choice === 'full-access' && Object.keys(overrides).length === 0) {
+  if (choice === DEFAULT_AGENT_PERMISSION && Object.keys(overrides).length === 0) {
     return false
   }
   // Older hosts have no conditional write; an unconditional one could undo a choice made meanwhile.

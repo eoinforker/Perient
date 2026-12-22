@@ -9,24 +9,24 @@ import { ProjectPeekPopover } from './ProjectPeekPopover'
 
 const avatar = {
   type: 'image',
-  src: 'https://github.com/stablyai.png?size=64',
+  src: 'https://github.com/eoinforker.png?size=64',
   source: 'github',
-  label: 'stablyai/orca'
+  label: 'eoinforker/ceruden'
 } as const
 
 const githubRepo: Repo = {
-  id: 'orca',
-  path: '/Users/nwparker/orca/workspaces/orca/sidebar-squashed',
-  displayName: 'orca',
+  id: 'ceruden',
+  path: '/Users/nwparker/ceruden/workspaces/ceruden/sidebar-squashed',
+  displayName: 'ceruden',
   badgeColor: '#8b5cf6',
   repoIcon: avatar,
   addedAt: 1,
   worktreeBaseRef: 'origin/main',
   upstream: null,
   gitRemoteIdentity: {
-    canonicalKey: 'github.com/stablyai/orca',
+    canonicalKey: 'github.com/eoinforker/ceruden',
     remoteName: 'origin',
-    remoteUrl: 'git@github.com:stablyai/orca.git'
+    remoteUrl: 'git@github.com:eoinforker/ceruden.git'
   }
 }
 
@@ -74,23 +74,23 @@ const folderRepo: Repo = {
 
 const longRepo: Repo = {
   id: 'long',
-  path: '/Users/nwparker/orca/workspaces/orca-internal/customer-onboarding-flow-redesign-with-billing-migration',
+  path: '/Users/nwparker/ceruden/workspaces/ceruden-internal/customer-onboarding-flow-redesign-with-billing-migration',
   displayName: 'customer-onboarding-flow-redesign-with-billing-migration',
   badgeColor: '#0ea5e9',
   repoIcon: { type: 'lucide', name: 'Rocket' },
   addedAt: 5,
   worktreeBaseRef: 'origin/release/2026-11-hotfix-candidate',
   gitRemoteIdentity: {
-    canonicalKey: 'github.com/stablyai/customer-onboarding-flow-redesign',
+    canonicalKey: 'github.com/eoinforker/customer-onboarding-flow-redesign',
     remoteName: 'origin',
-    remoteUrl: 'git@github.com:stablyai/customer-onboarding-flow-redesign.git'
+    remoteUrl: 'git@github.com:eoinforker/customer-onboarding-flow-redesign.git'
   }
 }
 
 const lettersRepo: Repo = {
-  id: 'orca-internal',
-  path: '/Users/nwparker/code/orca-internal',
-  displayName: 'orca-internal',
+  id: 'ceruden-internal',
+  path: '/Users/nwparker/code/ceruden-internal',
+  displayName: 'ceruden-internal',
   badgeColor: '#737373',
   repoIcon: { type: 'letters', text: 'OI' },
   addedAt: 6
@@ -98,7 +98,7 @@ const lettersRepo: Repo = {
 
 const uploadRepo: Repo = {
   ...githubRepo,
-  id: 'orca-upload',
+  id: 'ceruden-upload',
   repoIcon: {
     type: 'image',
     src: 'https://github.com/github.png?size=64',
@@ -108,7 +108,7 @@ const uploadRepo: Repo = {
 }
 
 /** No icon chosen, but a picked color, so Reset is available. */
-const noneRepo: Repo = { ...githubRepo, id: 'orca-none', repoIcon: null }
+const noneRepo: Repo = { ...githubRepo, id: 'ceruden-none', repoIcon: null }
 
 const REPOS = [
   githubRepo,
@@ -256,7 +256,7 @@ export const lettersEdit = defineFixture({
 
 const faviconRepo: Repo = {
   ...githubRepo,
-  id: 'orca-site',
+  id: 'ceruden-site',
   repoIcon: {
     type: 'image',
     src: 'https://www.google.com/s2/favicons?domain=linear.app&sz=64',
@@ -413,7 +413,7 @@ export const slowHostUpload = defineFixture({
     // Slow enough to press Reset or Undo before it resolves.
     window.api.gh.repoSlug = async () => {
       await new Promise((resolve) => setTimeout(resolve, 1000))
-      return { owner: 'stablyai', repo: 'orca' }
+      return { owner: 'eoinforker', repo: 'ceruden' }
     }
     window.api.gh.repoUpstream = async () => null
   },

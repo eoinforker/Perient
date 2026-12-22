@@ -17,7 +17,9 @@ export function resolveArtifactCloudApiUrl(
   packaged = isPackaged()
 ): string {
   const candidate =
-    override?.trim() || env.PERIENT_ARTIFACTS_API_URL?.trim() || env.ORCA_ARTIFACTS_API_URL?.trim()
+    override?.trim() ||
+    env.PERIENT_ARTIFACTS_API_URL?.trim() ||
+    env.CERUDEN_ARTIFACTS_API_URL?.trim()
   if (!candidate) {
     throw new Error(ARTIFACT_CLOUD_UNCONFIGURED_ERROR)
   }

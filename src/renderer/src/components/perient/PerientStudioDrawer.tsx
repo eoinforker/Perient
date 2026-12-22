@@ -23,6 +23,7 @@ import { StudioBeforeAfterSlider } from './StudioBeforeAfterSlider'
 import { StudioDesignAuditCard } from './StudioDesignAuditCard'
 import { StudioDesignMemoryCard } from './StudioDesignMemoryCard'
 import { StudioMotionRecorder } from './StudioMotionRecorder'
+import { StudioVersionsPanel } from './versions/StudioVersionsPanel'
 import { StudioViewportCheckPanel } from './StudioViewportCheckPanel'
 import type { CritiqueReplyApplyResult } from './useStudioCritiqueActions'
 import type { StudioEditSubTab } from './useStudioWorkbenchState'
@@ -84,6 +85,7 @@ export function PerientStudioDrawer(props: PerientStudioDrawerProps): React.JSX.
   const defaultAuthor = t('perient.studio.comments.defaultAuthor', 'You')
   const editTabs: { id: StudioEditSubTab; label: string }[] = [
     { id: 'inspect', label: t('ceruden.studio.subtab.inspect', 'Inspect') },
+    { id: 'versions', label: t('ceruden.studio.subtab.versions', 'Versions') },
     { id: 'diff', label: t('ceruden.studio.subtab.diff', 'Diff') },
     { id: 'verify', label: t('ceruden.studio.subtab.verify', 'Check') },
     { id: 'motion', label: t('ceruden.studio.subtab.motion', 'Motion') }
@@ -179,7 +181,13 @@ export function PerientStudioDrawer(props: PerientStudioDrawerProps): React.JSX.
                 />
               ) : (
                 <ScrollArea className="min-h-0 flex-1">
-                  {props.editTab === 'diff' ? (
+                  {props.editTab === 'versions' ? (
+                    <StudioVersionsPanel
+                      pageUrl={props.pageUrl}
+                      selected={props.selected}
+                      onSend={props.onSendCustomPrompt}
+                    />
+                  ) : props.editTab === 'diff' ? (
                     <StudioBeforeAfterSlider
                       pageUrl={props.pageUrl}
                       patches={props.presentPatches}

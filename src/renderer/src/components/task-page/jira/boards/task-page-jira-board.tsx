@@ -196,7 +196,7 @@ export function TaskPageJiraBoard({
               className="flex h-9 flex-none cursor-grab items-center justify-between border-b border-border/50 px-3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring active:cursor-grabbing"
             >
               <Badge variant="secondary">
-                <span className="truncate">{section.label || '—'}</span>
+                <span className="truncate">{section.label || '-'}</span>
               </Badge>
               <span className="text-2xs text-muted-foreground">{section.issues.length}</span>
             </div>

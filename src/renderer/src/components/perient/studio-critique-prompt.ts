@@ -99,12 +99,12 @@ export function buildStudioCritiquePrompt({
     const weightPct = Math.round((CRITIQUE_ROLE_WEIGHTS[role] ?? 0) * 100)
     const weightLabel =
       weightPct > 0 ? `${weightPct}% composite weight` : 'advisory lead, unweighted in composite'
-    return `${index + 1}. **${meta.roleName}** (${weightLabel}) — ${meta.focus}.`
+    return `${index + 1}. **${meta.roleName}** (${weightLabel}) · ${meta.focus}.`
   })
 
   const sections = [
     [
-      '## Ceruden Studio — 5-Lane Design Critique',
+      '## Ceruden Studio · 5-Lane Design Critique',
       `Page: ${targetUrl}`,
       `Viewport: ${formatViewportSummary(viewport)}`,
       '',

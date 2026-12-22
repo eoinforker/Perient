@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 import { useActiveWorktree } from '@/store/workspaces/selection/use-selected-worktree'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import {
   extractSarifPayload,
   getCerudenHygieneApi,
@@ -52,24 +53,29 @@ export function CerudenSecurityHygienePanel(): React.JSX.Element | null {
     setScanning(true)
     setError(null)
     setSarifNotice(null)
-    try {
-      const next = await hygieneApi.runAudit({ workspacePath })
-      if (mountedRef.current) {
-        setResult(next)
+    await runWithCleanup(
+      async () => {
+        try {
+          const next = await hygieneApi.runAudit({ workspacePath })
+          if (mountedRef.current) {
+            setResult(next)
+          }
+        } catch (err) {
+          if (mountedRef.current) {
+            setError(
+              err instanceof Error && err.message.trim()
+                ? err.message
+                : t('ceruden.settings.hygiene.scanError', 'Could not run workspace hygiene audit.')
+            )
+          }
+        }
+      },
+      () => {
+        if (mountedRef.current) {
+          setScanning(false)
+        }
       }
-    } catch (err) {
-      if (mountedRef.current) {
-        setError(
-          err instanceof Error && err.message.trim()
-            ? err.message
-            : t('ceruden.settings.hygiene.scanError', 'Could not run workspace hygiene audit.')
-        )
-      }
-    } finally {
-      if (mountedRef.current) {
-        setScanning(false)
-      }
-    }
+    )
   }, [hygieneApi, mountedRef, scanning, t, workspacePath])
 
   const handleExportSarif = useCallback(async (): Promise<void> => {
@@ -78,32 +84,37 @@ export function CerudenSecurityHygienePanel(): React.JSX.Element | null {
     }
     setExporting(true)
     setError(null)
-    try {
-      const raw = await hygieneApi.exportSarif({ workspacePath })
-      const payload = extractSarifPayload(raw)
-      triggerJsonDownload(payload.filename, payload.json)
-      if (mountedRef.current) {
-        setSarifNotice(
-          payload.savedPath
-            ? t('ceruden.settings.hygiene.sarifSaved', 'Exported SARIF 2.1.0 to {{path}}.', {
-                path: payload.savedPath
-              })
-            : t('ceruden.settings.hygiene.sarifDownloaded', 'Downloaded SARIF 2.1.0 report.')
-        )
+    await runWithCleanup(
+      async () => {
+        try {
+          const raw = await hygieneApi.exportSarif({ workspacePath })
+          const payload = extractSarifPayload(raw)
+          triggerJsonDownload(payload.filename, payload.json)
+          if (mountedRef.current) {
+            setSarifNotice(
+              payload.savedPath
+                ? t('ceruden.settings.hygiene.sarifSaved', 'Exported SARIF 2.1.0 to {{path}}.', {
+                    path: payload.savedPath
+                  })
+                : t('ceruden.settings.hygiene.sarifDownloaded', 'Downloaded SARIF 2.1.0 report.')
+            )
+          }
+        } catch (err) {
+          if (mountedRef.current) {
+            setError(
+              err instanceof Error && err.message.trim()
+                ? err.message
+                : t('ceruden.settings.hygiene.sarifError', 'Could not export SARIF report.')
+            )
+          }
+        }
+      },
+      () => {
+        if (mountedRef.current) {
+          setExporting(false)
+        }
       }
-    } catch (err) {
-      if (mountedRef.current) {
-        setError(
-          err instanceof Error && err.message.trim()
-            ? err.message
-            : t('ceruden.settings.hygiene.sarifError', 'Could not export SARIF report.')
-        )
-      }
-    } finally {
-      if (mountedRef.current) {
-        setExporting(false)
-      }
-    }
+    )
   }, [exporting, hygieneApi, mountedRef, t, workspacePath])
 
   if (!bridgeAvailable) {

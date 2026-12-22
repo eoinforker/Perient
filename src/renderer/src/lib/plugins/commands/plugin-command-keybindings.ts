@@ -32,7 +32,7 @@ export function pluginCommandKeybindingDefinition(
   const defaults = command.keybindings.map((keybinding) => keybinding.key)
   return {
     id: pluginCommandKeybindingActionId(command.pluginKey, command.id),
-    title: `${command.title} — ${command.pluginName}`,
+    title: `${command.title} · ${command.pluginName}`,
     group: translate('auto.lib.pluginCommandKeybindings.group', 'Plugins'),
     scope: 'global',
     searchKeywords: [
@@ -68,7 +68,7 @@ export function findPluginCommandForKeybinding(
       continue
     }
     const definition = pluginCommandKeybindingDefinition(command)
-    // Why: plugin chords obey the terminal shortcut policy exactly as Orca's own app shortcuts do (#15642).
+    // Why: plugin chords obey the terminal shortcut policy exactly as Ceruden's own app shortcuts do (#15642).
     if (!keybindingIsActiveInContext(definition, options)) {
       continue
     }

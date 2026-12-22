@@ -35,7 +35,7 @@ export function browserPageMoveFailureText(
 export function browserPageMoveSourceCloseFailureText(t: Translate = translate): string {
   return t(
     'browser.clientHosted.hostRowCloseFailed',
-    "Couldn't close this page. The device hosting it may be busy — try again."
+    "Couldn't close this page. The device hosting it may be busy. Try again."
   )
 }
 

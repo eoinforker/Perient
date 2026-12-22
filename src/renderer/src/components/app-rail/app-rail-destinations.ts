@@ -83,8 +83,9 @@ export function shownRailDestinationsFromKey(key: string): AppRailDestinationId[
   return APP_RAIL_DESTINATION_IDS.filter((id) => shown.includes(id))
 }
 
-export const selectCurrentRailDestination = (s: AppState): AppRailDestinationId | null =>
-  isRailDestinationId(s.activeView) ? s.activeView : null
+export const selectCurrentRailDestination = (
+  s: Pick<AppState, 'activeView'>
+): AppRailDestinationId | null => (isRailDestinationId(s.activeView) ? s.activeView : null)
 
 /**
  * Open a rail destination. From Settings this runs only after its discard check approves, and Settings closes first so

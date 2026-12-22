@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { eraseRpcMethods, isStreamingMethod, type RpcContext } from '../../../core'
-import { OrcaRuntimeService } from '../../../../orca-runtime'
+import { CerudenRuntimeService } from '../../../../ceruden-runtime'
 import { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import { buildDispatchPreamble } from '../../../../orchestration/workers/launch/worker-dispatch-preamble'
 import { peerCoordinatorCaller } from '../../../../orchestration/addressing/orchestration-caller-identity'
 import { ORCHESTRATION_METHODS } from '../orchestration'
 import { COORDINATOR_PANE_KEY } from '../rpc-test-harness'
-import { parseOrcaSessionAddress } from '../../../../../../shared/agent-session/identity/orca-session-address'
+import { parseCerudenSessionAddress } from '../../../../../../shared/agent-session/identity/ceruden-session-address'
 
 type BriefResult = {
   dispatchId: string
@@ -62,7 +62,7 @@ describe('orchestration.brief RPC and CLI command', () => {
   function setupFixture() {
     const db = new OrchestrationDb(':memory:')
     openDbs.push(db)
-    const runtime = new OrcaRuntimeService(null)
+    const runtime = new CerudenRuntimeService(null)
     runtime.setOrchestrationDb(db)
     const run = db.createRun({
       objective: 'Brief test run',
@@ -92,7 +92,7 @@ describe('orchestration.brief RPC and CLI command', () => {
       terminalOwnership: 'created'
     })
     vi.spyOn(runtime, 'getTerminalOrchestrationCliTarget').mockReturnValue({
-      cliCommand: 'orca',
+      cliCommand: 'ceru',
       runsOnNativeWindows: true,
       runsInAntigravity: false
     })
@@ -133,7 +133,7 @@ describe('orchestration.brief RPC and CLI command', () => {
         coordinatorHandle: 'term_coord',
         workerHandle: 'term_worker',
         devMode: false,
-        cliCommand: 'orca',
+        cliCommand: 'ceru',
         runsOnNativeWindows: true,
         runsInAntigravity: false,
         baseDrift,
@@ -208,11 +208,11 @@ describe('orchestration.brief RPC and CLI command', () => {
     ).rejects.toThrow(`Dispatch ${dispatch.id} does not belong to this worker or Run.`)
 
     // Foreign chat session
-    const foreignSessionId = parseOrcaSessionAddress(
-      'orca_session_id:11111111-1111-4111-8111-111111111111'
+    const foreignSessionId = parseCerudenSessionAddress(
+      'ceruden_session_id:11111111-1111-4111-8111-111111111111'
     )
     if (!foreignSessionId) {
-      throw new Error('Expected valid Orca session address')
+      throw new Error('Expected valid Ceruden session address')
     }
     await expect(
       callBrief(
@@ -220,10 +220,10 @@ describe('orchestration.brief RPC and CLI command', () => {
         {
           runtime,
           orchestrationCaller: {
-            address: `orca_session_id:${foreignSessionId}`,
+            address: `ceruden_session_id:${foreignSessionId}`,
             terminalHandle: null,
             paneKey: null,
-            orcaSessionId: foreignSessionId,
+            cerudenSessionId: foreignSessionId,
             sessionId: foreignSessionId,
             workspaceId: 'repo_1::wt'
           }
@@ -253,7 +253,7 @@ describe('orchestration.brief RPC and CLI command', () => {
 
   it('allows a token-carrying terminal worker without hook attestation to fetch its own brief on handle/pane match', async () => {
     const { db, runtime, dispatch } = setupFixture()
-    // Non-hook agents (e.g. Pi, OpenCode) carry ORCA_AGENT_LAUNCH_TOKEN while verifier returns null.
+    // Non-hook agents (e.g. Pi, OpenCode) carry CERUDEN_AGENT_LAUNCH_TOKEN while verifier returns null.
     vi.spyOn(runtime, 'verifyOrchestrationCompatibilityCaller').mockReturnValue(null)
     const result = await callBrief(
       { dispatch: dispatch.id },
@@ -279,28 +279,28 @@ describe('orchestration.brief RPC and CLI command', () => {
     expect(unattributed.fetchedAt).toEqual(expect.any(String))
 
     // Session callers (assignee stamps, coordinator does not) and same-Run peer (does not stamp).
-    const coordSessionId = parseOrcaSessionAddress(
-      'orca_session_id:22222222-2222-4222-8222-222222222222'
+    const coordSessionId = parseCerudenSessionAddress(
+      'ceruden_session_id:22222222-2222-4222-8222-222222222222'
     )
-    const workerSessionId = parseOrcaSessionAddress(
-      'orca_session_id:33333333-3333-4333-8333-333333333333'
+    const workerSessionId = parseCerudenSessionAddress(
+      'ceruden_session_id:33333333-3333-4333-8333-333333333333'
     )
     if (!coordSessionId || !workerSessionId) {
-      throw new Error('Expected valid Orca session addresses')
+      throw new Error('Expected valid Ceruden session addresses')
     }
     const sessionRun = db.createRun({
       objective: 'Session brief access run',
-      coordinatorHandle: `orca_session_id:${coordSessionId}`,
+      coordinatorHandle: `ceruden_session_id:${coordSessionId}`,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: coordSessionId
+      coordinatorCerudenSessionId: coordSessionId
     })
     const sessionTask = db.createTask({ runId: sessionRun.id, spec: 'Session access spec' })
     const sessionDispatch = db.createDispatchContext({
       taskId: sessionTask.id,
-      assigneeHandle: `orca_session_id:${workerSessionId}`,
+      assigneeHandle: `ceruden_session_id:${workerSessionId}`,
       creator: {
         kind: 'session',
-        orcaSessionId: coordSessionId
+        cerudenSessionId: coordSessionId
       },
       maxDepth: 4
     })
@@ -311,10 +311,10 @@ describe('orchestration.brief RPC and CLI command', () => {
       {
         runtime,
         orchestrationCaller: {
-          address: `orca_session_id:${coordSessionId}`,
+          address: `ceruden_session_id:${coordSessionId}`,
           terminalHandle: null,
           paneKey: null,
-          orcaSessionId: coordSessionId,
+          cerudenSessionId: coordSessionId,
           sessionId: coordSessionId,
           workspaceId: 'repo_1::wt'
         }
@@ -351,10 +351,10 @@ describe('orchestration.brief RPC and CLI command', () => {
       {
         runtime,
         orchestrationCaller: {
-          address: `orca_session_id:${workerSessionId}`,
+          address: `ceruden_session_id:${workerSessionId}`,
           terminalHandle: null,
           paneKey: null,
-          orcaSessionId: workerSessionId,
+          cerudenSessionId: workerSessionId,
           sessionId: workerSessionId,
           workspaceId: 'repo_1::wt'
         }
@@ -378,7 +378,7 @@ describe('orchestration.brief RPC and CLI command', () => {
     })
     db.recordDispatchBriefContext(existingDispatch.id, { runsInAntigravity: true })
     vi.spyOn(runtime, 'getTerminalOrchestrationCliTarget').mockReturnValue({
-      cliCommand: 'orca',
+      cliCommand: 'ceru',
       runsOnNativeWindows: true
     })
 

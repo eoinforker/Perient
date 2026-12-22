@@ -363,7 +363,7 @@ function PickersBody(
                   <SessionOptionCaption>
                     {t(
                       'chat.sessionOptionPickers.dispatchUnconfirmed',
-                      'Sent to the agent — not confirmed'
+                      'Sent to the agent, not confirmed'
                     )}
                   </SessionOptionCaption>
                 ) : null}

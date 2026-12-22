@@ -41,7 +41,7 @@ describe('bot home', () => {
   let root: string
 
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-bot-home-'))
+    root = await mkdtemp(join(tmpdir(), 'ceruden-bot-home-'))
   })
 
   afterEach(async () => {
@@ -71,7 +71,7 @@ describe('bot home', () => {
     })
   })
 
-  it('keeps the user’s soul and memory and rewrites only what Orca owns', async () => {
+  it('keeps the user’s soul and memory and rewrites only what Ceruden owns', async () => {
     const folder = join(root, 'reviewer')
     await writeBotHome(fs, folder, makeBot())
     await writeFile(join(folder, 'SOUL.md'), 'Terse and kind.\n')
@@ -135,28 +135,28 @@ describe('bot folder names', () => {
     expect(folder).toBe('a'.repeat(39))
   })
 
-  it.each(['Orca', 'orca-dev'])('keeps the %s profile on ~/.orca/bots', (profile) => {
+  it.each(['Ceruden', 'ceruden-dev'])('keeps the %s profile on ~/.ceruden/bots', (profile) => {
     const appData = join('home', 'me', 'Library', 'Application Support')
     const home = join('home', 'me')
     expect(botsRootFolder({ userData: join(appData, profile), appData, home })).toBe(
-      join('home', 'me', '.orca', 'bots')
+      join('home', 'me', '.ceruden', 'bots')
     )
   })
 
   it.each([
-    ['orcad under XDG_DATA_HOME', join('home', 'me', '.local', 'share', 'Orca')],
-    ['a shared-home server', join('home', 'me', '.orca-0a1b2c3d')]
-  ])('keeps %s on ~/.orca/bots', (_label, userData) => {
+    ['cerudend under XDG_DATA_HOME', join('home', 'me', '.local', 'share', 'Ceruden')],
+    ['a shared-home server', join('home', 'me', '.ceruden-0a1b2c3d')]
+  ])('keeps %s on ~/.ceruden/bots', (_label, userData) => {
     const paths = {
       userData,
       appData: join('home', 'me', '.config'),
       home: join('home', 'me'),
       xdgDataHome: join('home', 'me', '.local', 'share')
     }
-    expect(botsRootFolder(paths)).toBe(join('home', 'me', '.orca', 'bots'))
+    expect(botsRootFolder(paths)).toBe(join('home', 'me', '.ceruden', 'bots'))
   })
 
-  it('keeps an isolated data folder out of ~/.orca', () => {
+  it('keeps an isolated data folder out of ~/.ceruden', () => {
     const paths = {
       userData: join('tmp', 'review617', 'profile'),
       appData: join('home', 'me', 'Library', 'Application Support'),
@@ -166,22 +166,22 @@ describe('bot folder names', () => {
   })
 
   it.each([
-    ['Orca desktop', join('home', 'me', 'Library', 'Application Support', 'Orca')],
-    ['orca-dev', join('home', 'me', 'Library', 'Application Support', 'orca-dev')],
-    ['default ~/.orca', join('home', 'me', '.orca')],
-    ['orcad under XDG_DATA_HOME', join('home', 'me', '.local', 'share', 'Orca')],
-    ['a shared-home server', join('home', 'me', '.orca-0a1b2c3d')]
-  ])('keeps connector folders for %s under ~/.orca', (_label, userData) => {
+    ['Ceruden desktop', join('home', 'me', 'Library', 'Application Support', 'Ceruden')],
+    ['ceruden-dev', join('home', 'me', 'Library', 'Application Support', 'ceruden-dev')],
+    ['default ~/.ceruden', join('home', 'me', '.ceruden')],
+    ['cerudend under XDG_DATA_HOME', join('home', 'me', '.local', 'share', 'Ceruden')],
+    ['a shared-home server', join('home', 'me', '.ceruden-0a1b2c3d')]
+  ])('keeps connector folders for %s under ~/.ceruden', (_label, userData) => {
     const envPaths = {
       appData: join('home', 'me', 'Library', 'Application Support'),
       home: join('home', 'me'),
       xdgDataHome: join('home', 'me', '.local', 'share')
     }
     expect(connectorStateFolder('telegram', userData, envPaths)).toBe(
-      join('home', 'me', '.orca', 'telegram')
+      join('home', 'me', '.ceruden', 'telegram')
     )
     expect(connectorStateFolder('lark', userData, envPaths)).toBe(
-      join('home', 'me', '.orca', 'lark')
+      join('home', 'me', '.ceruden', 'lark')
     )
   })
 
@@ -196,7 +196,7 @@ describe('bot folder names', () => {
   })
 
   it('names only the local bots root group as the Bots group', () => {
-    const root = join('home', 'me', '.orca', 'bots')
+    const root = join('home', 'me', '.ceruden', 'bots')
     expect(isBotsProjectGroup({ parentPath: root, connectionId: null }, root)).toBe(true)
     expect(isBotsProjectGroup({ parentPath: root, connectionId: 'ssh-1' }, root)).toBe(false)
     expect(isBotsProjectGroup({ parentPath: join('home', 'me'), connectionId: null }, root)).toBe(

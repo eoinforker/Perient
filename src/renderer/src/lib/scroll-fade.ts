@@ -3,7 +3,7 @@
  * MIT License — Copyright (c) 2026 Raphael Salaja. See `resources/licenses/`.
  *
  * Drives `[data-perient-scroll-fade]` edge fades defined in `perient-tokens.css`.
- * Uses `data-perient-scroll-fade` to avoid colliding with Orca's existing
+ * Uses `data-perient-scroll-fade` to avoid colliding with Ceruden's existing
  * `[data-account-scroll-list][data-scroll-fade]` attribute contract.
  *
  * Why JS + rAF instead of scroll-driven CSS animations: `animation-timeline: scroll()`

@@ -1,5 +1,5 @@
 diff --git a/src/CellColorResolver.ts b/src/CellColorResolver.ts
-index 49fdf5b1bb4d6c1f602e36470248a10a690a3479..384f4db6f22d0691f66938d42333d1b0424ee513 100644
+index 49fdf5b1bb4d6c1f602e36470248a10a690a3479..81e5c8b456f229bc7ed66502a899c3612a5f06d3 100644
 --- a/src/CellColorResolver.ts
 +++ b/src/CellColorResolver.ts
 @@ -18,6 +18,15 @@ let $isSelected = false;
@@ -22,7 +22,7 @@ index 49fdf5b1bb4d6c1f602e36470248a10a690a3479..384f4db6f22d0691f66938d42333d1b0
      $colors = this._themeService.colors;
      $variantOffset = 0;
  
-+    // Orca: a translucent terminal paints its backdrop once; an explicit background equal to the
++    // Ceruden: a translucent terminal paints its backdrop once; an explicit background equal to the
 +    // default background is that backdrop, not an opaque fill. The buffer keeps the original color.
 +    if (!(cell.fg & FgFlags.INVERSE) && this._optionService.rawOptions.allowTransparency && isTranslucentDefaultBackground(cell.bg, $colors)) {
 +      this.result.bg &= ~(Attributes.CM_MASK | Attributes.RGB_MASK);
@@ -410,7 +410,7 @@ index 1e8e5247eacaf55b42d1c93d28dc136a6ca09422..594d5e58b8b3725c4cde66e599fdc37d
  
    public setDimensions(dimensions: IRenderDimensions): void {
 diff --git a/src/RectangleRenderer.ts b/src/RectangleRenderer.ts
-index eebfda3b3df9b4c8cefcc6a64692053ed5eaeefa..5d0e86b0b0fc42ab5ac8a58aad4a51870389fdf7 100644
+index eebfda3b3df9b4c8cefcc6a64692053ed5eaeefa..939d14b68ba4be55e35a52f14f8bf4c8510f70cd 100644
 --- a/src/RectangleRenderer.ts
 +++ b/src/RectangleRenderer.ts
 @@ -147,7 +147,14 @@ export class RectangleRenderer extends Disposable {
@@ -468,7 +468,7 @@ index eebfda3b3df9b4c8cefcc6a64692053ed5eaeefa..5d0e86b0b0fc42ab5ac8a58aad4a5187
          if (bg !== currentBg || (fg !== currentFg && (currentInverse || inverse))) {
            // A rectangle needs to be drawn if going from non-default to another color
 -          if (currentBg !== 0 || (currentInverse && currentFg !== 0)) {
-+          // Orca: style-only bg flags (dim, italic, extended) keep the default color, which the
++          // Ceruden: style-only bg flags (dim, italic, extended) keep the default color, which the
 +          // viewport clear already painted; filling it again ignored a translucent background.
 +          if ((currentBg & Attributes.CM_MASK) !== Attributes.CM_DEFAULT || (currentInverse && currentFg !== 0)) {
              offset = rectangleCount++ * INDICES_PER_RECTANGLE;
@@ -484,7 +484,7 @@ index eebfda3b3df9b4c8cefcc6a64692053ed5eaeefa..5d0e86b0b0fc42ab5ac8a58aad4a5187
          this._updateRectangle(vertices, offset, currentFg, currentBg, currentStartX, terminal.cols, y);
        }
 diff --git a/src/TextureAtlas.ts b/src/TextureAtlas.ts
-index bad0be5dade246bc3b0003265e18e8991eb58e9e..0cde4f4d8f037eedaf3d7a58c6c8790efa5e5e73 100644
+index bad0be5dade246bc3b0003265e18e8991eb58e9e..f5b3616f4dab84ecd2d249ae15c581ea9ce76896 100644
 --- a/src/TextureAtlas.ts
 +++ b/src/TextureAtlas.ts
 @@ -3,6 +3,7 @@
@@ -560,7 +560,7 @@ index bad0be5dade246bc3b0003265e18e8991eb58e9e..0cde4f4d8f037eedaf3d7a58c6c8790e
      const queue = this._warmUpQueue = new IdleTaskQueue(this._logService);
      for (let i = 33; i < 126; i++) {
        queue.enqueue(() => {
-+        // Orca: a canvas outside the document ignores the page's font smoothing and rasterizes
++        // Ceruden: a canvas outside the document ignores the page's font smoothing and rasterizes
 +        // heavier glyphs that stay cached, so leave them to on-demand drawing until connected.
 +        if (!domContainer?.isConnected) {
 +          return;
@@ -575,7 +575,7 @@ index bad0be5dade246bc3b0003265e18e8991eb58e9e..0cde4f4d8f037eedaf3d7a58c6c8790e
    private _pageLayoutVersion = 0;
    public get pageLayoutVersion(): number { return this._pageLayoutVersion; }
  
-+  // Orca diagnostics: read by terminal-render-desync-weight-probe.ts to tell a real
++  // Ceruden diagnostics: read by terminal-render-desync-weight-probe.ts to tell a real
 +  // bold-collapse from a repaint problem. Canvas silently keeps its previous font when an
 +  // assignment fails to parse, which rasterizes glyphs at a stale weight.
 +  public fontProbeMismatchCount = 0;
@@ -768,7 +768,7 @@ index bad0be5dade246bc3b0003265e18e8991eb58e9e..0cde4f4d8f037eedaf3d7a58c6c8790e
  
 -  private _drawToCache(codeOrChars: number | string, bg: number, fg: number, ext: number, restrictToCellHeight: boolean, domContainer: HTMLElement | undefined): IRasterizedGlyph {
 +  /**
-+   * Orca diagnostic. Canvas ignores a font assignment it cannot parse and silently keeps the
++   * Ceruden diagnostic. Canvas ignores a font assignment it cannot parse and silently keeps the
 +   * previous value, so a bad family or weight rasterizes every glyph at a stale weight. Record
 +   * the mismatch rather than correcting it: the goal is to tell that failure apart from a
 +   * repaint bug when a terminal renders bold-collapsed.
@@ -790,8 +790,8 @@ index bad0be5dade246bc3b0003265e18e8991eb58e9e..0cde4f4d8f037eedaf3d7a58c6c8790e
 +    this.fontProbeMismatchCount++;
 +    this.fontProbeLastMismatch = { desired, actual: this._tmpCtx.font };
 +    try {
-+      (globalThis as { __orcaAtlasFontProbe?: (mismatch: { desired: string, actual: string }) => void })
-+        .__orcaAtlasFontProbe?.(this.fontProbeLastMismatch);
++      (globalThis as { __cerudenAtlasFontProbe?: (mismatch: { desired: string, actual: string }) => void })
++        .__cerudenAtlasFontProbe?.(this.fontProbeLastMismatch);
 +    } catch {
 +      // Diagnostics only; a throwing listener must never break rasterization.
 +    }
@@ -1061,7 +1061,7 @@ index bfd6fd76cebe8f55dce7bfad5406d4f7cd184320..dc31998bae93ad3efa7bb134bb8a506e
    /**
     * Incremented whenever cached glyph texture page mappings may be stale, such as after atlas page
 diff --git a/src/WebglRenderer.ts b/src/WebglRenderer.ts
-index 3c2091466fddc207a1656ff9ecf8e58fc3124c0b..625baaf8bab6c77fd4dcdbb4bdeb182f52ad59db 100644
+index 3c2091466fddc207a1656ff9ecf8e58fc3124c0b..dbc92ad180412a925c5c6a51bbae2bd969efd209 100644
 --- a/src/WebglRenderer.ts
 +++ b/src/WebglRenderer.ts
 @@ -130,6 +130,9 @@ export class WebglRenderer extends Disposable implements IRenderer {
@@ -1108,11 +1108,11 @@ index 3c2091466fddc207a1656ff9ecf8e58fc3124c0b..625baaf8bab6c77fd4dcdbb4bdeb182f
      // Render
 -    this._rectangleRenderer.value.renderBackgrounds();
 +    // A transparent framebuffer keeps the previous draw, so re-blending translucent
-+    // backgrounds accumulated opacity on every redraw and flickered (Orca #6491).
++    // backgrounds accumulated opacity on every redraw and flickered (Ceruden #6491).
 +    // Negative-z Kitty images paint onto .xterm-image-layer-bottom behind the WebGL
 +    // canvas; clear transparently and skip the full-viewport background rect so they
 +    // show above the terminal backdrop while explicit cell backgrounds and text stay
-+    // on top (Orca #23871).
++    // on top (Ceruden #23871).
 +    const hasBottomImageLayer = !!this._core.screenElement?.firstElementChild?.classList.contains('xterm-image-layer-bottom');
 +    if (this._terminal.options.allowTransparency || hasBottomImageLayer) {
 +      // Keep the RGB blend but write source alpha as-is; SRC_ALPHA on alpha
@@ -1203,7 +1203,7 @@ index 3c2091466fddc207a1656ff9ecf8e58fc3124c0b..625baaf8bab6c77fd4dcdbb4bdeb182f
        this._setRowBlinkState(y, rowHasBlinkingCells);
      }
 -    if (modelUpdated) {
-+    // Orca: partial-row refreshes that omit viewportRelativeCursorY previously left _model.cursor
++    // Ceruden: partial-row refreshes that omit viewportRelativeCursorY previously left _model.cursor
 +    // undefined and wiped bar/underline/outline cursor vertices on updateCursor().
 +    if (
 +      isCursorVisible &&

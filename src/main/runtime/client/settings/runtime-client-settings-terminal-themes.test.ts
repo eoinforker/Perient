@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/ceruden-profiles/constants'
 import { SettingsUpdate } from '../../../../shared/rpc-contract/client-ui/client-settings-params'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import {
@@ -55,7 +55,7 @@ describe('host terminal theme settings over settings.get / settings.update', () 
       terminalThemeLight: DEFAULT_TERMINAL_THEME_LIGHT,
       terminalUseSeparateLightTheme: true
     })
-    expect(readMobileTheme()?.theme.background).toBe('#282c34')
+    expect(readMobileTheme()?.theme.background).toBe('#0b0f13')
 
     const parsed = SettingsUpdate.parse({
       terminalThemeDark: 'Dracula',

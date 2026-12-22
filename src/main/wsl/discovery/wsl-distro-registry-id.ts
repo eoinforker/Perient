@@ -1,7 +1,7 @@
 /** Lxss registration GUID survives rename but changes on unregister/reimport, distinguishing replacement distros with reused names. */
-import { runProcess } from '@orca/process-host'
-import type { ProcessSpec } from '@orca/process-host/process-spec'
-import { windowsSystem32Binary } from '@orca/process-host/windows-system-binary'
+import { runProcess } from '@ceruden/process-host'
+import type { ProcessSpec } from '@ceruden/process-host/process-spec'
+import { windowsSystem32Binary } from '@ceruden/process-host/windows-system-binary'
 import { decodeRegExeOutput } from '../../windows/reg-exe-output-decoding'
 import { loadWindowsNativeRegistry } from '../../windows/windows-native-registry'
 

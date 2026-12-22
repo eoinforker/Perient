@@ -40,8 +40,8 @@ const fromThread = (asker: unknown, extra: Record<string, unknown> = {}) => ({
   leaveEligible: true,
   ...extra
 })
-const typedInOrca = { kind: 'message', role: 'user', text: 'leave this thread' }
-// An automation run's prompt as the launcher sends it: Orca's run record, and its event's label.
+const typedInCeruden = { kind: 'message', role: 'user', text: 'leave this thread' }
+// An automation run's prompt as the launcher sends it: Ceruden's run record, and its event's label.
 const automationRun = botMessageBody('Answer, then leave the thread. Someone wrote: hi', {
   memorySource: automationRunMemoryLabel('Route reports', { source: 'slack', place: '#bugs' }),
   automationRun: {
@@ -62,9 +62,9 @@ const automationRun = botMessageBody('Answer, then leave the thread. Someone wro
 })
 
 type Sent = Pick<AgentJournalSubmission, 'origin' | 'source' | 'queuedMessageId'>
-// The owner's send from Orca, and Orca's own continue after a restart or a usage limit.
+// The owner's send from Ceruden, and Ceruden's own continue after a restart or a usage limit.
 const PERSON: Sent = { origin: 'client', source: { kind: 'user' } }
-const ORCA: Sent = { origin: 'host' }
+const CERUDEN: Sent = { origin: 'host' }
 
 /** A turn running now, opened by `opener` (sent as `sent`), after an earlier finished turn a person
  *  asked in. */
@@ -86,25 +86,29 @@ function running(opener: unknown, steered: unknown[] = [], sent?: Sent) {
   return { items, submissions }
 }
 
-// Hardcoded: who may make a bot leave its thread, from Orca's own record of the running turn.
+// Hardcoded: who may make a bot leave its thread, from Ceruden's own record of the running turn.
 const cases: [string, ReturnType<typeof running>, ReturnType<typeof leaveThreadRefusal>][] = [
   ['a member asking in this thread', running(fromThread(person())), null],
   ['the owner asking in this thread', running(fromThread(person('owner'))), null],
-  ['the owner typing in Orca', running(typedInOrca, [], PERSON), null],
+  ['the owner typing in Ceruden', running(typedInCeruden, [], PERSON), null],
   // Handed over from the queue: its card, not the send, says who queued it, so it fails safe.
   [
     'a queued message handed over',
-    running(typedInOrca, [], { origin: 'host', queuedMessageId: 'q1' }),
+    running(typedInCeruden, [], { origin: 'host', queuedMessageId: 'q1' }),
     'leave_refused_mixed'
   ],
   [
     'a queued message handed over as a client send',
-    running(typedInOrca, [], { origin: 'client', queuedMessageId: 'q1' }),
+    running(typedInCeruden, [], { origin: 'client', queuedMessageId: 'q1' }),
     'leave_refused_mixed'
   ],
-  // Orca's continue opens the next turn: it never inherits the cut turn's request, or its refusal.
-  ['Orca continuing a cut-short turn', running(typedInOrca, [], ORCA), 'leave_refused_mixed'],
-  ['a message Orca has no send for', running(typedInOrca), 'leave_refused_mixed'],
+  // Ceruden's continue opens the next turn: it never inherits the cut turn's request, or its refusal.
+  [
+    'Ceruden continuing a cut-short turn',
+    running(typedInCeruden, [], CERUDEN),
+    'leave_refused_mixed'
+  ],
+  ['a message Ceruden has no send for', running(typedInCeruden), 'leave_refused_mixed'],
   ['two people in this thread', running(fromThread(person()), [fromThread(person('owner'))]), null],
   [
     'another Slack app',
@@ -112,11 +116,11 @@ const cases: [string, ReturnType<typeof running>, ReturnType<typeof leaveThreadR
     'leave_refused_mixed'
   ],
   [
-    'an Orca bot writing for someone',
+    'a Ceruden bot writing for someone',
     running(fromThread(person('member', { via: { userId: 'U0TWO' } }))),
     'leave_refused_mixed'
   ],
-  ['someone Orca can’t name', running(fromThread(person('unknown'))), 'leave_refused_mixed'],
+  ['someone Ceruden can’t name', running(fromThread(person('unknown'))), 'leave_refused_mixed'],
   [
     'a message from another thread',
     running(
@@ -138,13 +142,13 @@ const cases: [string, ReturnType<typeof running>, ReturnType<typeof leaveThreadR
   // A worker's report woke the chat: the person's request before it never counts.
   [
     'a worker’s report after a person’s turn',
-    running({ ...typedInOrca, from: { sessionId: 'worker-1' } }, [], PERSON),
+    running({ ...typedInCeruden, from: { sessionId: 'worker-1' } }, [], PERSON),
     'leave_refused_mixed'
   ],
-  // Another agent's send through Orca's CLI reads as a user send; its stamp says it was an agent.
+  // Another agent's send through Ceruden's CLI reads as a user send; its stamp says it was an agent.
   [
-    'an agent’s send through Orca',
-    running({ ...typedInOrca, typedBy: { by: 'agent' } }, [], PERSON),
+    'an agent’s send through Ceruden',
+    running({ ...typedInCeruden, typedBy: { by: 'agent' } }, [], PERSON),
     'leave_refused_mixed'
   ],
   ['the bot’s own automation run', running(automationRun), null],
@@ -162,13 +166,13 @@ const cases: [string, ReturnType<typeof running>, ReturnType<typeof leaveThreadR
     null
   ],
   [
-    'an automation run Orca has no record of',
+    'an automation run Ceruden has no record of',
     running({ ...automationRun, automationRun: { runId: 'r1' } }),
     'leave_refused_mixed'
   ],
   [
     'an automation run batched with a worker’s report',
-    running(automationRun, [{ ...typedInOrca, from: { sessionId: 'worker-1' } }]),
+    running(automationRun, [{ ...typedInCeruden, from: { sessionId: 'worker-1' } }]),
     'leave_refused_mixed'
   ],
   [
@@ -178,7 +182,7 @@ const cases: [string, ReturnType<typeof running>, ReturnType<typeof leaveThreadR
   ],
   [
     'a message only claiming a run',
-    running({ ...typedInOrca, automationRun: automationRun.automationRun }, [], PERSON),
+    running({ ...typedInCeruden, automationRun: automationRun.automationRun }, [], PERSON),
     'leave_refused_mixed'
   ],
   [

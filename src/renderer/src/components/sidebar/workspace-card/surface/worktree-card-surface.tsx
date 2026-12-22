@@ -12,6 +12,7 @@ import {
 import type { WorktreeCardController } from '../controller/use-worktree-card-controller'
 import { DEFAULT_WORKSPACE_CARD_TEMPLATE } from '../template/default-workspace-card'
 import { renderWorkspaceCardTemplate } from '../template/render-workspace-card-template'
+import { WorktreeCardCrew } from '../crew/WorktreeCardCrew'
 import { WorktreeCardTitleStatusProvider } from './worktree-card-title-status'
 import { WORKTREE_CARD_SURFACE_LEFT_INSET } from '../../worktree-list/rows/indentation'
 
@@ -71,7 +72,11 @@ export function WorktreeCardSurface({ card }: { card: WorktreeCardController }):
   const parentCardContent = newCardStyle ? (
     // One roll-up per card feeds the status lane, the title and the title's right-hand slot.
     <WorktreeCardTitleStatusProvider card={card} sleeping={isSleeping}>
-      {templateContent}
+      {newCardStyleV2 && !isWindowMarker ? (
+        <WorktreeCardCrew card={card}>{templateContent}</WorktreeCardCrew>
+      ) : (
+        templateContent
+      )}
     </WorktreeCardTitleStatusProvider>
   ) : (
     templateContent

@@ -28,14 +28,14 @@ function readPreviewFlag(): boolean {
     if (new URLSearchParams(window.location.search).get('showSignoutCard') === '1') {
       return true
     }
-    return window.localStorage.getItem('orca-debug-show-signout-card') === '1'
+    return window.localStorage.getItem('ceruden-debug-show-signout-card') === '1'
   } catch {
     return false
   }
 }
 
 export function UnexpectedSignoutCard(): React.JSX.Element | null {
-  const authStatus = useAppStoreKey('orcaProfileAuthStatus')
+  const authStatus = useAppStoreKey('cerudenProfileAuthStatus')
   const persistedUIReady = useAppStoreKey('persistedUIReady')
   const persistedDismissedEventId = useAppStoreKey('dismissedUnexpectedSignoutVersion')
   const dismissedEventIds = useAppStoreKey('unexpectedSignoutDismissedVersions')
@@ -53,6 +53,7 @@ export function UnexpectedSignoutCard(): React.JSX.Element | null {
     () => true
   )
 
+  // oxlint-disable-next-line react-doctor/effect-needs-cleanup -- cleanup clears the retry timer.
   useEffect(() => {
     let cancelled = false
     let attempts = 0
@@ -61,7 +62,7 @@ export function UnexpectedSignoutCard(): React.JSX.Element | null {
       attempts += 1
       void useAppStore
         .getState()
-        .fetchOrcaProfileAuthStatus()
+        .fetchCerudenProfileAuthStatus()
         .then((status) => {
           if (cancelled) {
             return

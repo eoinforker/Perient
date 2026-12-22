@@ -1,7 +1,8 @@
 import { useCallback } from 'react'
-import { RefreshControl, SectionList, View } from 'react-native'
+import { SectionList, View } from 'react-native'
 import { spacing } from '../theme/mobile-theme'
-import { useMobileColorScheme, useMobileColors } from '../theme/use-mobile-color-scheme'
+import { useMobileColorScheme } from '../theme/use-mobile-color-scheme'
+import { BrandRefreshControl } from '../components/refresh/BrandRefreshControl'
 import { SectionHeader } from '../components/list/ListGroup'
 import type { AiVaultSession } from '../../../src/shared/ai-vault/contracts/ai-vault-types'
 import type { MobileAgentHistorySection } from './agent-history-sections'
@@ -39,7 +40,6 @@ export function MobileAgentSessionHistoryList({
   onRefresh,
   bottomPadding = 0
 }: Props) {
-  const colors = useMobileColors()
   const colorScheme = useMobileColorScheme()
 
   const renderItem = useCallback(
@@ -71,13 +71,7 @@ export function MobileAgentSessionHistoryList({
       keyExtractor={(card) => card.id}
       stickySectionHeadersEnabled={false}
       contentContainerStyle={{ paddingBottom: spacing.xl + bottomPadding }}
-      refreshControl={
-        <RefreshControl
-          refreshing={refreshing}
-          onRefresh={onRefresh}
-          tintColor={colors.textSecondary}
-        />
-      }
+      refreshControl={<BrandRefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
       renderSectionHeader={({ section }) => (
         <SectionHeader
           title={section.label}

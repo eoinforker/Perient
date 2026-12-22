@@ -1,6 +1,6 @@
 // Map a host terminal to its paired client’s mirrored surface without re-deriving ids in every spec.
 
-import { type Page, expect } from '@stablyai/playwright-test'
+import { type Page, expect } from '@playwright/test'
 import {
   HOST_TERMINAL_SURFACE_SEPARATOR,
   toWebTerminalSurfaceTabId

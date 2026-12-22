@@ -15,12 +15,13 @@ import {
   type StoreDomainOperations
 } from './store-domain-composition'
 import type { ReadonlyAutomationRun } from '../../../shared/automations/history/automation-run'
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../shared/ceruden-profiles/persisted-state-types'
 import type { ExecutionHostId } from '../../../shared/execution-host/execution-host'
 import type { WorktreeMeta } from '../../../shared/worktree/meta-types'
 import { peekWorktreeMetaForHost as peekWorktreeMetaForHostOperation } from './worktree-metadata/worktree-identity-metadata'
 import { trackIndexedWorktreeMetaState } from './worktree-metadata/worktree-meta-structure-index'
 import { dropInvalidWorkspaceLayoutsAtLoad } from '../restoring-sessions/invalid-workspace-layout-purge'
+import { dropMemoryOnlyTabsAtLoad } from '../restoring-sessions/memory-only-tab-drop-at-load'
 import { repairPersistedTabTerminalPanes } from '../restoring-sessions/tab-terminal-pane-binding-repair'
 import { enqueuePrimaryStateOperation } from './profile-writing/primary-state-writes'
 import { isMissingWorkerBundleError } from '../profile-state/writer/profile-state-writer-errors'
@@ -152,13 +153,13 @@ export class Store {
     // Live startup copies the profile aside first (ensureProfileStatePreMigrationBackup).
     if (!options.skipLayoutOwnerLoadRepairs) {
       dropInvalidWorkspaceLayoutsAtLoad(this, this.state)
-      this.state = repairPersistedTabTerminalPanes(this.state)
+      this.state = dropMemoryOnlyTabsAtLoad(repairPersistedTabTerminalPanes(this.state))
       this.runtime.state = this.state
     }
     // Imported snapshots cannot own the live hook server or write their source file.
     if (!imported) {
       // Finish interrupted blob installs; shell history waits for post-attach live-process evidence.
-      this.domains.orcadMigrationBlobInstalls.installPendingOrcadMigrationReceivedBlobs()
+      this.domains.cerudendMigrationBlobInstalls.installPendingCerudendMigrationReceivedBlobs()
       registerLoadedPaneIdentity(normalized, initial?.unboundPaneAliases ?? [])
       setMigrationUnsupportedPtyPersistenceListener((entries) => {
         this.state.migrationUnsupportedPtyEntries = entries

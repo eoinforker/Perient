@@ -36,7 +36,7 @@ export function appUpdateNotice(
   if (status.state === 'error' && status.messageCode === 'releaseNotReady') {
     return null
   }
-  const name = t('statusBar.attention.orca', 'Orca')
+  const name = t('statusBar.attention.ceruden', 'Ceruden')
   if (status.state === 'downloading') {
     const pct = Math.max(0, Math.min(100, Math.round(status.percent)))
     return {
@@ -46,7 +46,7 @@ export function appUpdateNotice(
       status: `${pct}%`,
       tooltip: t(
         'auto.components.status.bar.UpdateStatusSegment.248ee5d8ef',
-        'Orca v{{value0}} downloading… {{value1}}%',
+        'Ceruden v{{value0}} downloading… {{value1}}%',
         { value0: status.version, value1: pct }
       ),
       attention: false,
@@ -76,7 +76,7 @@ export function appUpdateNotice(
       status: t('updates.installBlock.preparingLabel', 'Preparing update'),
       tooltip: t(
         'updates.installBlock.preparingSummary',
-        'Checking running Orca instances before restarting.'
+        'Checking running Ceruden instances before restarting.'
       ),
       attention: false,
       count: 1
@@ -96,7 +96,7 @@ export function appUpdateNotice(
       status: t('auto.components.status.bar.UpdateStatusSegment.57a29c3b0e', 'Update ready'),
       tooltip: t(
         'auto.components.status.bar.UpdateStatusSegment.9d13213a56',
-        'Orca v{{value0}} ready to install',
+        'Ceruden v{{value0}} ready to install',
         { value0: readyVersion }
       ),
       attention: false,
@@ -110,7 +110,7 @@ export function appUpdateNotice(
     status: t('auto.components.status.bar.UpdateStatusSegment.8533c12c3c', 'Update failed'),
     tooltip: t(
       'auto.components.status.bar.UpdateStatusSegment.2201df6987',
-      'Update failed — click to see details'
+      'Update failed: click to see details'
     ),
     attention: true,
     count: 1
@@ -149,7 +149,7 @@ export function serverUpdatesNotice(
       ),
       tooltip: t(
         'auto.components.status.bar.RemoteServerUpdateStatusSegment.updatingTooltip',
-        'Remote Orca Server updates are in progress'
+        'Remote Ceruden Server updates are in progress'
       ),
       attention: false,
       count: 1
@@ -167,7 +167,7 @@ export function serverUpdatesNotice(
       ),
       tooltip: t(
         'auto.components.status.bar.RemoteServerUpdateStatusSegment.failedTooltip',
-        'Open Remote Orca Server updates to review and retry'
+        'Open Remote Ceruden Server updates to review and retry'
       ),
       attention: true,
       count: 1
@@ -184,7 +184,7 @@ export function serverUpdatesNotice(
     ),
     tooltip: t(
       'auto.components.status.bar.RemoteServerUpdateStatusSegment.updatedTooltip',
-      'Remote Orca Server updates completed'
+      'Remote Ceruden Server updates completed'
     ),
     attention: false,
     count: 1
@@ -276,7 +276,7 @@ export function skillUpdateNotice(run: SkillUpdateRun, t: Translate): AttentionU
     status: t('auto.components.skills.skillPlanOpCopy.needsAttention', 'Needs attention'),
     tooltip: t(
       'auto.components.status.bar.SkillUpdateStatusSegment.attentionTooltip',
-      'Some skill updates were skipped — click to see details'
+      'Some skill updates were skipped, click to see details'
     ),
     attention: true,
     count: 1

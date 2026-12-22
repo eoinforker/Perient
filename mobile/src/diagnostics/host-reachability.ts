@@ -74,7 +74,7 @@ export function unreachableHostDetail(endpoint: string): string {
   if (isTailscaleEndpoint(endpoint)) {
     return translate(
       'diagnostics.hostReachability.cannotReachTailscale',
-      'Cannot reach {{host}} — check Tailscale',
+      'Cannot reach {{host}}. Check Tailscale',
       { host }
     )
   }

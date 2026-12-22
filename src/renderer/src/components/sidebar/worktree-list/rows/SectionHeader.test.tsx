@@ -228,13 +228,13 @@ describe('renderWorktreeSectionHeaderRow', () => {
     const row: GroupHeaderRow = {
       type: 'header',
       key: 'repo:r1',
-      label: 'orca',
+      label: 'ceruden',
       count: 1,
       icon: { kind: 'project' },
       repo: {
         id: 'r1',
-        path: '/repos/orca',
-        displayName: 'orca',
+        path: '/repos/ceruden',
+        displayName: 'ceruden',
         badgeColor: '#6366f1',
         addedAt: 0
       }
@@ -313,7 +313,7 @@ describe('renderWorktreeSectionHeaderRow', () => {
 
     const header = container.querySelector('[data-repo-header-id]')
     expect(header?.getAttribute('role')).toBe('group')
-    expect(header?.getAttribute('aria-label')).toBe('empty-repo — Build box')
+    expect(header?.getAttribute('aria-label')).toBe('empty-repo · Build box')
     expect(header?.getAttribute('tabindex')).toBeNull()
   })
 })

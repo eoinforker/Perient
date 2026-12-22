@@ -13,6 +13,10 @@ export const INSPECT_DEFAULT_MAX_NODES = 64
 export const INSPECT_MAX_NODES_LIMIT = 200
 export const INSPECT_MAX_SELECTORS = 32
 export const INSPECT_MAX_PROBLEMS = 30
+export const FRAMES_DEFAULT_COUNT = 8
+export const FRAMES_MIN_COUNT = 2
+export const FRAMES_MAX_COUNT = 16
+export const FRAMES_MAX_DURATION_MS = 20_000
 
 export const OptionalCaptureDelayMs = lazyZodSchema(() =>
   z
@@ -81,3 +85,19 @@ export const Inspect = lazyZodSchema(() =>
 )
 
 export type BrowserInspectOptions = Omit<z.infer<typeof Inspect>, BrowserTargetFields>
+
+export const Frames = lazyZodSchema(() =>
+  BrowserTarget.extend({
+    selector: OptionalString,
+    click: OptionalString,
+    hover: OptionalString,
+    reload: OptionalBoolean,
+    count: z.number().int().min(FRAMES_MIN_COUNT).max(FRAMES_MAX_COUNT).optional(),
+    durationMs: z.number().int().min(1).max(FRAMES_MAX_DURATION_MS).optional()
+  }).refine(
+    ({ click, hover, reload }) => [click, hover, reload || undefined].filter(Boolean).length <= 1,
+    { message: 'Use one of reload, click or hover' }
+  )
+)
+
+export type BrowserFramesOptions = Omit<z.infer<typeof Frames>, BrowserTargetFields>

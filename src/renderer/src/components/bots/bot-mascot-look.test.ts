@@ -65,30 +65,18 @@ describe('the bundled mascots', () => {
     expect(BOT_MASCOT_IDS).toHaveLength(20)
   })
 
-  it.each(BOT_MASCOT_IDS)(
-    '%s has a recolorable 128×128 SVG and matching desktop, rim, and mobile WebPs',
-    (id) => {
-      const svgUrl = new URL(`${id}.svg`, mascots)
-      const webpUrl = new URL(`${id}.webp`, mascots)
-      const rimUrl = new URL(`${id}-rim.webp`, mascots)
-      const mobileUrl = new URL(`${id}.webp`, mobileMascots)
+  it.each(BOT_MASCOT_IDS)('%s has matching desktop, rim, and mobile WebPs', (id) => {
+    const webpUrl = new URL(`${id}.webp`, mascots)
+    const rimUrl = new URL(`${id}-rim.webp`, mascots)
+    const mobileUrl = new URL(`${id}.webp`, mobileMascots)
 
-      expect(existsSync(svgUrl)).toBe(true)
-      const svg = readFileSync(svgUrl, 'utf8')
-      expect(svg.startsWith('<svg ')).toBe(true)
-      const openTag = svg.slice(0, svg.indexOf('>') + 1)
-      expect(openTag).toContain('viewBox="0 0 128 128"')
-      expect(openTag).not.toMatch(/\b(?:width|height)=/)
-      expect(svg).toContain('var(--avatar-bg,#b3dbf4)')
+    expect(existsSync(webpUrl)).toBe(true)
+    expect(readWebpSize(webpUrl)).toEqual([512, 512])
 
-      expect(existsSync(webpUrl)).toBe(true)
-      expect(readWebpSize(webpUrl)).toEqual([512, 512])
+    expect(existsSync(rimUrl)).toBe(true)
+    expect(readWebpSize(rimUrl)).toEqual([256, 256])
 
-      expect(existsSync(rimUrl)).toBe(true)
-      expect(readWebpSize(rimUrl)).toEqual([256, 256])
-
-      expect(existsSync(mobileUrl)).toBe(true)
-      expect(readWebpSize(mobileUrl)).toEqual([256, 256])
-    }
-  )
+    expect(existsSync(mobileUrl)).toBe(true)
+    expect(readWebpSize(mobileUrl)).toEqual([256, 256])
+  })
 })

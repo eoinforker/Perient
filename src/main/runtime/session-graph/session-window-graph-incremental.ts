@@ -1,6 +1,6 @@
-// Incremental window-graph install and shared post-install finalization for OrcaRuntimeWithSyncWindowGraph.
+// Incremental window-graph install and shared post-install finalization for CerudenRuntimeWithSyncWindowGraph.
 
-import { OrcaRuntimeWithSleptLeafHandles } from './slept-leaf-handles'
+import { CerudenRuntimeWithSleptLeafHandles } from './slept-leaf-handles'
 import {
   HEADLESS_RUNTIME_WINDOW_ID,
   type RuntimeRendererSyncWindowGraph,
@@ -20,7 +20,7 @@ import * as windowGraphLeaves from './window-graph-stale-leaves'
 
 type Graph = RuntimeSyncWindowGraph
 
-export abstract class OrcaRuntimeWithIncrementalWindowGraph extends OrcaRuntimeWithSleptLeafHandles {
+export abstract class CerudenRuntimeWithIncrementalWindowGraph extends CerudenRuntimeWithSleptLeafHandles {
   protected readonly leafRecordReuse = new LeafRecordReuse()
   protected lastInstalledGraphToken: symbol | null = null
   protected lastInstalledGraphStructureVersion = -1
@@ -51,9 +51,9 @@ export abstract class OrcaRuntimeWithIncrementalWindowGraph extends OrcaRuntimeW
 
   protected finishInstalledWindowGraph(
     args: FinishInstalledWindowGraphArgs<
-      ReturnType<OrcaRuntimeWithIncrementalWindowGraph['admitWindowPublisher']>,
-      ReturnType<OrcaRuntimeWithIncrementalWindowGraph['beginScopedSessionTitleAuthority']>,
-      ReturnType<OrcaRuntimeWithIncrementalWindowGraph['captureSessionTitleAuthority']> | null
+      ReturnType<CerudenRuntimeWithIncrementalWindowGraph['admitWindowPublisher']>,
+      ReturnType<CerudenRuntimeWithIncrementalWindowGraph['beginScopedSessionTitleAuthority']>,
+      ReturnType<CerudenRuntimeWithIncrementalWindowGraph['captureSessionTitleAuthority']> | null
     >
   ): void {
     this.markGraphReady(args.windowId)
@@ -124,12 +124,12 @@ export abstract class OrcaRuntimeWithIncrementalWindowGraph extends OrcaRuntimeW
     rendererGraph: Graph | RuntimeRendererSyncWindowGraph
     graphDelta: ComposedGraphDelta | null
     trackedMainOwned: ReadonlySet<string> | null
-    rendererGeneration: ReturnType<OrcaRuntimeWithIncrementalWindowGraph['admitWindowPublisher']>
+    rendererGeneration: ReturnType<CerudenRuntimeWithIncrementalWindowGraph['admitWindowPublisher']>
     scopedTitleAuthority: ReturnType<
-      OrcaRuntimeWithIncrementalWindowGraph['beginScopedSessionTitleAuthority']
+      CerudenRuntimeWithIncrementalWindowGraph['beginScopedSessionTitleAuthority']
     >
     previousTitleAuthority: ReturnType<
-      OrcaRuntimeWithIncrementalWindowGraph['captureSessionTitleAuthority']
+      CerudenRuntimeWithIncrementalWindowGraph['captureSessionTitleAuthority']
     > | null
   }): Set<string> | null {
     const { windowId, graph, rendererGraph, graphDelta, rendererGeneration } = args

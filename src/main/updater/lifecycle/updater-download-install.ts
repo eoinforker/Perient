@@ -6,6 +6,7 @@ import {
   setMacInstallPreflightInProgress
 } from '../mac-install/updater-mac-install'
 import { recordUpdaterLifecycle } from '../updater-lifecycle-diagnostics'
+import { UNSIGNED_MAC_INSTALL } from '../macos-unsigned-install'
 import { isExternallyManagedLinuxInstall } from '../linux-package/linux-update-package-type'
 import type {
   QuitAndInstallAdmission,
@@ -208,7 +209,7 @@ export abstract class UpdaterDownloadInstall extends UpdaterInstallAdmission {
     }
     const version =
       this.currentStatus.state === 'available' ? this.currentStatus.version : this.availableVersion
-    if (!version || this.holdUpdateForTeamPolicy(version)) {
+    if (!version || UNSIGNED_MAC_INSTALL || this.holdUpdateForTeamPolicy(version)) {
       return
     }
     // Enforce host installability in main for older renderers and direct IPC callers.

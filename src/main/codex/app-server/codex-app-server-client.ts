@@ -1,6 +1,6 @@
 import type { ChildProcess } from 'node:child_process'
-import type { ProcessSpec } from '@orca/process-host/process-spec'
-import { spawnProcess } from '@orca/process-host'
+import type { ProcessSpec } from '@ceruden/process-host/process-spec'
+import { spawnProcess } from '@ceruden/process-host'
 import '../trust/toml/config-toml-trust'
 import { normalizeCodexHookTrustLookupKey as normalizeHookTrustKeyForLookup } from '../trust/identity/codex-trust-identity'
 import { runCodexAppServerSession, type CodexAppServerInvocation } from './codex-app-server-session'

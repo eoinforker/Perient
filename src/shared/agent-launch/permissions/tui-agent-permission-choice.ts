@@ -19,6 +19,9 @@ export const AGENT_PERMISSION_CHOICES = [
   'full-access'
 ] as const satisfies readonly AgentPermissionChoice[]
 
+/** New installs add no permission flag, so nobody gets unattended access they didn't choose. */
+export const DEFAULT_AGENT_PERMISSION: AgentPermissionChoice = 'own'
+
 export type AgentPermissionGlobalSettings = {
   /** Every agent's permission in terminals and new chats, unless it has its own below. Absent on
    *  profiles saved before permissions were stored apart from Arguments. */
@@ -51,12 +54,12 @@ const ARGS_BY_CHOICE: Record<AgentChatPermissionMode, Partial<Record<TuiAgent, s
   'full-access': YOLO_TUI_AGENT_ARGS
 }
 
-/** The flag text Orca adds for this choice; empty for `own` or a choice the agent lacks. */
+/** The flag text Ceruden adds for this choice; empty for `own` or a choice the agent lacks. */
 export function agentPermissionArgs(agent: TuiAgent, choice: AgentPermissionChoice): string {
   return choice === 'own' ? '' : (ARGS_BY_CHOICE[choice][agent] ?? '')
 }
 
-/** The environment Orca adds for this choice (Goose's bypass is an env var). */
+/** The environment Ceruden adds for this choice (Goose's bypass is an env var). */
 export function agentPermissionEnv(
   agent: TuiAgent,
   choice: AgentPermissionChoice

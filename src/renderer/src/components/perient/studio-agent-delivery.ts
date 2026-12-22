@@ -30,7 +30,7 @@ export type StudioTargetSelectionContext = {
   activeGroupId?: string | null
   groups?: readonly Pick<TabGroup, 'id' | 'activeTabId' | 'recentTabIds'>[]
   unifiedTabs?: readonly Pick<Tab, 'id' | 'entityId' | 'contentType'>[]
-  activeTabId?: string | null
+  focusedTabId?: string | null
   worktreeActiveTabId?: string | null
 }
 
@@ -97,7 +97,7 @@ export function pickPreferredStudioAgentTarget(
   }
 
   const focusedHit =
-    findTargetForTabId(eligible, tabsById, context.activeTabId) ??
+    findTargetForTabId(eligible, tabsById, context.focusedTabId) ??
     findTargetForTabId(eligible, tabsById, context.worktreeActiveTabId)
   if (focusedHit) {
     return focusedHit
@@ -137,7 +137,7 @@ export function resolveStudioAgentTarget(
     activeGroupId,
     groups: state.groupsByWorktree[worktreeId],
     unifiedTabs: state.unifiedTabsByWorktree[worktreeId],
-    activeTabId: state.activeWorktreeId === worktreeId ? state.activeTabId : null,
+    focusedTabId: state.activeWorktreeId === worktreeId ? state.activeTabId : null,
     worktreeActiveTabId: state.activeTabIdByWorktree[worktreeId]
   })
 }
@@ -178,6 +178,7 @@ export async function deliverStudioPrompt({
   annotationSend,
   webview,
   prompt,
+  screenshotPath: givenScreenshot,
   screenshotFileName = 'perient-studio-screenshot.png',
   deps = DEFAULT_DELIVERY_DEPS
 }: {
@@ -185,6 +186,8 @@ export async function deliverStudioPrompt({
   annotationSend?: StudioAnnotationSender | null
   webview: Electron.WebviewTag | null
   prompt: string
+  /** Already saved; the open page is captured when absent. */
+  screenshotPath?: string | null
   screenshotFileName?: string
   deps?: StudioDeliveryDeps
 }): Promise<StudioDeliveryOutcome> {
@@ -199,11 +202,10 @@ export async function deliverStudioPrompt({
   if (!target) {
     return copyFallback(trimmed, 'no-target', deps.copyText)
   }
-  const screenshotPath = await deps.captureScreenshot({
-    webview,
-    worktreeId,
-    fileName: screenshotFileName
-  })
+  const screenshotPath =
+    givenScreenshot === undefined
+      ? await deps.captureScreenshot({ webview, worktreeId, fileName: screenshotFileName })
+      : givenScreenshot
   const finalPrompt = appendStudioScreenshotSection(trimmed, screenshotPath)
   let result: Awaited<ReturnType<typeof sendMessageToAgent>>
   try {

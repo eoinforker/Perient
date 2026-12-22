@@ -1,5 +1,5 @@
-// APNs nests custom fields under orca; FCM data is flat/string-valued. Read both and coerce numeric fields.
-export type OrcaPushPayload = {
+// APNs nests custom fields under ceruden; FCM data is flat/string-valued. Read both and coerce numeric fields.
+export type CerudenPushPayload = {
   readonly kind?: 'alert' | 'dismiss'
   readonly hostFingerprint: string
   readonly notificationId?: string
@@ -21,12 +21,14 @@ function readSeq(value: unknown): number | undefined {
   return Number.isFinite(raw) ? raw : undefined
 }
 
-export function readOrcaPushPayload(data: unknown): OrcaPushPayload | null {
+export function readCerudenPushPayload(data: unknown): CerudenPushPayload | null {
   if (!data || typeof data !== 'object') {
     return null
   }
-  const nested = (data as { orca?: unknown }).orca
-  const record = (nested && typeof nested === 'object' ? nested : data) as Record<string, unknown>
+  const outer: Record<string, unknown> = { ...data }
+  const nested = outer.ceruden
+  const record: Record<string, unknown> =
+    nested && typeof nested === 'object' ? { ...nested } : outer
   // Push and socket alerts use the same paired-host identity.
   const hostFingerprint = readString(record.hostFingerprint)
   if (!hostFingerprint) {

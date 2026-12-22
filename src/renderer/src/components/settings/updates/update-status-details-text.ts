@@ -1,3 +1,4 @@
+import { isMacUserAgent } from '@/app-shell/platform/user-agent-platform'
 import type { Translate } from '@/i18n/use-translate'
 import { updaterMessageText } from '@/app-shell/updates/updater-message-copy'
 import { getUpdateInstallBlockGuidance } from '../../maintenance/update-card/update-install-block-guidance'
@@ -49,7 +50,7 @@ export function detailsText(
       return status.state === 'not-available' && status.unsupportedSystemUpdate
         ? t(
             'macosUpdateRequirement.settingsStatus',
-            'Orca {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.',
+            'Ceruden {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.',
             {
               version: status.unsupportedSystemUpdate.version,
               macos: status.unsupportedSystemUpdate.minimumMacosVersion
@@ -57,10 +58,17 @@ export function detailsText(
           )
         : null
     case 'externally-managed':
+      if (status.state === 'available' && isMacUserAgent()) {
+        return t(
+          'auto.components.settings.GeneralUpdateSettingsSection.macManualVersionAvailable',
+          'Version {{version}} is available. Download it from the release notes and replace Ceruden in Applications.',
+          { version: status.version }
+        )
+      }
       return status.state === 'available'
         ? t(
             'auto.components.settings.GeneralUpdateSettingsSection.externallyManagedVersionAvailable',
-            'Version {{version}} is available. Update Orca through your system package manager — Orca cannot install this release itself.',
+            'Version {{version}} is available. Update Ceruden through your system package manager, Ceruden cannot install this release itself.',
             { version: status.version }
           )
         : null

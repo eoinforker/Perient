@@ -13,8 +13,8 @@ import { assertMemberIdentity } from './reviewed-member-action'
 const tempDirs: string[] = []
 
 async function materializeApiCompanion() {
-  const parentRoot = await createTempDir('orca-plain-parent-marker-')
-  const taskRoot = path.join(await createTempDir('orca-plain-task-marker-'), 'feat-marker')
+  const parentRoot = await createTempDir('ceruden-plain-parent-marker-')
+  const taskRoot = path.join(await createTempDir('ceruden-plain-task-marker-'), 'feat-marker')
   const apiPath = path.join(parentRoot, 'api')
   await fs.mkdir(apiPath, { recursive: true })
   initGitRepo(apiPath)
@@ -57,11 +57,11 @@ async function createTempDir(prefix: string): Promise<string> {
 
 function initGitRepo(repoPath: string): void {
   execFileSync('git', ['init', '-b', 'main'], { cwd: repoPath, stdio: 'ignore' })
-  execFileSync('git', ['config', 'user.email', 'test@orca.local'], {
+  execFileSync('git', ['config', 'user.email', 'test@ceruden.local'], {
     cwd: repoPath,
     stdio: 'ignore'
   })
-  execFileSync('git', ['config', 'user.name', 'Orca Test'], { cwd: repoPath, stdio: 'ignore' })
+  execFileSync('git', ['config', 'user.name', 'Ceruden Test'], { cwd: repoPath, stdio: 'ignore' })
   execFileSync('git', ['commit', '--allow-empty', '-m', 'init'], { cwd: repoPath, stdio: 'ignore' })
 }
 
@@ -76,8 +76,8 @@ afterEach(async () => {
 
 describe('plain-folder multi-repo TaskFolder lifecycle', () => {
   it('materializes aligned worktrees + loose root symlinks and tears down safely without harming parent files', async () => {
-    const parentRoot = await createTempDir('orca-plain-parent-')
-    const taskRoot = path.join(await createTempDir('orca-plain-task-'), 'feat-billing')
+    const parentRoot = await createTempDir('ceruden-plain-parent-')
+    const taskRoot = path.join(await createTempDir('ceruden-plain-task-'), 'feat-billing')
     const apiPath = path.join(parentRoot, 'services', 'api')
     const skippedPath = path.join(parentRoot, 'skip')
     const hiddenPath = path.join(parentRoot, 'tools', 'hidden')
@@ -208,9 +208,9 @@ describe('plain-folder multi-repo TaskFolder lifecycle', () => {
     expect(parentCompose).toBe('version: "3.9"\n')
   })
 
-  it('preserves user files in .orca after the last checkout is removed', async () => {
-    const taskFolderRoot = await createTempDir('orca-plain-notes-')
-    const notes = path.join(taskFolderRoot, '.orca', 'notes.md')
+  it('preserves user files in .ceruden after the last checkout is removed', async () => {
+    const taskFolderRoot = await createTempDir('ceruden-plain-notes-')
+    const notes = path.join(taskFolderRoot, '.ceruden', 'notes.md')
     await fs.mkdir(path.dirname(notes))
     await fs.writeFile(notes, 'draft')
     await cleanupCompanionMembersForWorktree({
@@ -222,9 +222,9 @@ describe('plain-folder multi-repo TaskFolder lifecycle', () => {
   })
 
   it('preserves a companion branch pushed to its own upstream when not merged into base', async () => {
-    const parentRoot = await createTempDir('orca-plain-parent-upstream-')
-    const originPath = path.join(await createTempDir('orca-plain-origin-'), 'api.git')
-    const taskRoot = path.join(await createTempDir('orca-plain-task-upstream-'), 'feat-unmerged')
+    const parentRoot = await createTempDir('ceruden-plain-parent-upstream-')
+    const originPath = path.join(await createTempDir('ceruden-plain-origin-'), 'api.git')
+    const taskRoot = path.join(await createTempDir('ceruden-plain-task-upstream-'), 'feat-unmerged')
     const apiPath = path.join(parentRoot, 'api')
     await fs.mkdir(apiPath, { recursive: true })
     initGitRepo(apiPath)
@@ -311,7 +311,7 @@ describe('plain-folder multi-repo TaskFolder lifecycle', () => {
     },
     {
       name: 'a mismatched gitdir',
-      replace: () => ({ gitdirPath: path.join(os.tmpdir(), 'orca-unrelated-gitdir') })
+      replace: () => ({ gitdirPath: path.join(os.tmpdir(), 'ceruden-unrelated-gitdir') })
     }
   ])('refuses to remove a companion checkout with $name', async ({ replace }) => {
     const { taskRoot, member, markerStat } = await materializeApiCompanion()

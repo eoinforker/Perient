@@ -160,7 +160,7 @@ export function CopilotAccountsSection(): React.JSX.Element {
       }
       description={t(
         'auto.components.settings.CopilotAccountsSection.subtitle',
-        'Read credits from your local Copilot CLI login. Orca never uses or stores your GitHub token.'
+        'Read credits from your local Copilot CLI login. Ceruden never uses or stores your GitHub token.'
       )}
       action={
         <a
@@ -204,7 +204,7 @@ export function CopilotAccountsSection(): React.JSX.Element {
                 {readingSource
                   ? t(
                       'auto.components.settings.CopilotAccountsSection.signedInFrom',
-                      'Signed in. Orca reads AI credits from {{source}}.',
+                      'Signed in. Ceruden reads AI credits from {{source}}.',
                       { source: readingSource }
                     )
                   : t(
@@ -305,7 +305,7 @@ export function CopilotAccountsSection(): React.JSX.Element {
               <p className="text-xs text-destructive">
                 {t(
                   'auto.components.settings.CopilotAccountsSection.staleUsage',
-                  'Last known usage — the latest refresh failed: {{reason}}',
+                  'Last known usage: the latest refresh failed: {{reason}}',
                   { reason: staleUsageError }
                 )}
               </p>

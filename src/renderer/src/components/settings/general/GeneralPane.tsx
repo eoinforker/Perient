@@ -23,7 +23,7 @@ import {
   getGeneralUpdatesCardSearchEntries
 } from './general-search'
 import { isUpdateDelaySettingVisible } from '../updates/updates-search'
-import { getOrcaCloudTeamCapabilities } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { getCerudenCloudTeamCapabilities } from '../../../../../shared/ceruden-profiles/ceruden-cloud-team-policy'
 import { getDefaultWorktreeHostSearchEntry } from './default-worktree-host-search'
 import { getGeneralEditorSearchDescriptors } from '../editor/general-editor-search'
 import { getGeneralProjectRuntimeSearchEntries } from './project-runtime/general-project-runtime-search'
@@ -90,11 +90,13 @@ type GeneralPaneProps = {
 
 export function GeneralPane(props: GeneralPaneProps): React.JSX.Element {
   const query = useAppStoreKey('settingsSearchQuery')
-  const includeUpdateDelay = useAppStoreKey('orcaProfileAuthStatus', (orcaProfileAuthStatus) =>
-    isUpdateDelaySettingVisible(
-      props.settings,
-      getOrcaCloudTeamCapabilities(orcaProfileAuthStatus)?.teamPolicy
-    )
+  const includeUpdateDelay = useAppStoreKey(
+    'cerudenProfileAuthStatus',
+    (cerudenProfileAuthStatus) =>
+      isUpdateDelaySettingVisible(
+        props.settings,
+        getCerudenCloudTeamCapabilities(cerudenProfileAuthStatus)?.teamPolicy
+      )
   )
   const includeRemoteServerUpdates = useAppStoreKey(
     'remoteServerUpdates',

@@ -5,7 +5,6 @@ import { lstat, mkdir, readFile, realpath, rename, rm, stat, writeFile } from 'n
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import type { CerudenStudioSnapshotSummary } from '../../../preload/api/perient/perient-tools-api'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
-import { registerCerudenCanvasFsHandlers } from './ceruden-canvas-fs-handlers'
 
 export type WorkspacePathAuthorizer = (workspacePath: string) => Promise<string>
 
@@ -298,6 +297,4 @@ export function registerCerudenStudioFsHandlers(
     await atomicWriteContainedFile(workspace, rulesPath, rawArgs.rulesMarkdown)
     return { path: rulesPath, bytesWritten }
   })
-
-  registerCerudenCanvasFsHandlers(ipc, authorizeWorkspacePath)
 }

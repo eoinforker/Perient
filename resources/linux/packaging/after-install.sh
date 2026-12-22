@@ -1,13 +1,14 @@
 #!/bin/bash
-# deb/rpm must register perient and orca-ide for headless hosts where the in-app installer cannot run.
+# deb/rpm must register ceru, perient and ceruden-ide for headless hosts where the in-app installer cannot run.
 # The shim resolves the app relative to itself, so a symlink works; discover the install directory
 # because electron-builder sanitizes productName.
 set -e
 
+link_ceru="/usr/bin/ceru"
 link_ceruden="/usr/bin/ceruden"
 link_cerufox="/usr/bin/cerufox"
 link_perient="/usr/bin/perient"
-link_orca="/usr/bin/orca-ide"
+link_ceruden="/usr/bin/ceruden-ide"
 
 is_owned_link() {
   local target_link="$1"
@@ -15,15 +16,15 @@ is_owned_link() {
   local link_target candidate candidate_target
   link_target="$(readlink -f -- "$target_link" 2>/dev/null || true)"
   for candidate in \
-    /opt/Ceruden/resources/bin/orca-ide \
-    /opt/ceruden/resources/bin/orca-ide \
-    /opt/Cerufox/resources/bin/orca-ide \
-    /opt/cerufox/resources/bin/orca-ide \
-    /opt/Perient/resources/bin/orca-ide \
-    /opt/perient/resources/bin/orca-ide \
-    /opt/Orca/resources/bin/orca-ide \
-    /opt/orca-ide/resources/bin/orca-ide \
-    /opt/orca/resources/bin/orca-ide; do
+    /opt/Ceruden/resources/bin/ceruden-ide \
+    /opt/ceruden/resources/bin/ceruden-ide \
+    /opt/Cerufox/resources/bin/ceruden-ide \
+    /opt/cerufox/resources/bin/ceruden-ide \
+    /opt/Perient/resources/bin/ceruden-ide \
+    /opt/perient/resources/bin/ceruden-ide \
+    /opt/Ceruden/resources/bin/ceruden-ide \
+    /opt/ceruden-ide/resources/bin/ceruden-ide \
+    /opt/ceruden/resources/bin/ceruden-ide; do
     candidate_target="$(readlink -f -- "$candidate" 2>/dev/null || true)"
     if [ -n "$candidate_target" ] && [ "$link_target" = "$candidate_target" ]; then
       return 0
@@ -32,7 +33,7 @@ is_owned_link() {
   return 1
 }
 
-for dir in /opt/Ceruden /opt/ceruden /opt/Cerufox /opt/cerufox /opt/Perient /opt/perient /opt/Orca /opt/orca-ide /opt/orca; do
+for dir in /opt/Ceruden /opt/ceruden /opt/Cerufox /opt/cerufox /opt/Perient /opt/perient /opt/Ceruden /opt/ceruden-ide /opt/ceruden; do
   # Never harden through a symlinked install root: chmod would dereference it and
   # strip permissions on whatever the link points at, outside the package tree.
   if [ -d "$dir" ] && [ ! -L "$dir" ]; then
@@ -55,12 +56,12 @@ for dir in /opt/Ceruden /opt/ceruden /opt/Cerufox /opt/cerufox /opt/Perient /opt
       chmod 4755 "$sandbox" || true
     fi
 
-    shim="$dir/resources/bin/orca-ide"
+    shim="$dir/resources/bin/ceruden-ide"
     if [ -d "$dir/resources" ] && [ ! -L "$dir/resources" ] &&
       [ -d "$dir/resources/bin" ] && [ ! -L "$dir/resources/bin" ] &&
       [ -f "$shim" ] && [ ! -L "$shim" ] && [ -x "$shim" ]; then
       # Only manage our own symlinks; never clobber unrelated /usr/bin binaries.
-      for link in "$link_ceruden" "$link_cerufox" "$link_perient" "$link_orca"; do
+      for link in "$link_ceru" "$link_ceruden" "$link_cerufox" "$link_perient" "$link_ceruden"; do
         if { [ ! -e "$link" ] && [ ! -L "$link" ]; } || is_owned_link "$link"; then
           ln -sfn -- "$shim" "$link"
         fi

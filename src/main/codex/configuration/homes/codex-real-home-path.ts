@@ -11,17 +11,17 @@ export function hasCustomCodexHomeOverride(
   platform: NodeJS.Platform = process.platform
 ): boolean {
   const codexHome = readOwnEnvValue(env, 'CODEX_HOME', platform)?.trim()
-  const orcaCodexHome = readOwnEnvValue(env, 'ORCA_CODEX_HOME', platform)?.trim()
+  const cerudenCodexHome = readOwnEnvValue(env, 'CERUDEN_CODEX_HOME', platform)?.trim()
   const normalizedCodexHome = codexHome
     ? normalizePathForComparison(codexHome, platform)
     : undefined
-  const normalizedOrcaCodexHome = orcaCodexHome
-    ? normalizePathForComparison(orcaCodexHome, platform)
+  const normalizedCerudenCodexHome = cerudenCodexHome
+    ? normalizePathForComparison(cerudenCodexHome, platform)
     : undefined
-  // Custom native homes need ownership tracking before Orca can safely mutate and clean them.
+  // Custom native homes need ownership tracking before Ceruden can safely mutate and clean them.
   return Boolean(
     normalizedCodexHome &&
-    normalizedCodexHome !== normalizedOrcaCodexHome &&
+    normalizedCodexHome !== normalizedCerudenCodexHome &&
     normalizedCodexHome !== normalizePathForComparison(getSystemCodexHomePath(), platform)
   )
 }
@@ -34,7 +34,7 @@ export function hasCustomCodexHomeOverrideForLaunch(
     hasCustomCodexHomeOverride(
       {
         CODEX_HOME: getLaunchEnvValue(launchEnv, 'CODEX_HOME', platform),
-        ORCA_CODEX_HOME: getLaunchEnvValue(launchEnv, 'ORCA_CODEX_HOME', platform)
+        CERUDEN_CODEX_HOME: getLaunchEnvValue(launchEnv, 'CERUDEN_CODEX_HOME', platform)
       },
       platform
     )
@@ -69,7 +69,7 @@ export function hasCustomCodexHomeOverrideForLaunch(
 
 type LaunchEnvKey =
   | 'CODEX_HOME'
-  | 'ORCA_CODEX_HOME'
+  | 'CERUDEN_CODEX_HOME'
   | 'HOME'
   | 'USERPROFILE'
   | 'SHELL'

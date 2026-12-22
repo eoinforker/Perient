@@ -1,7 +1,7 @@
 import { translate } from '@/i18n/i18n'
 import { OS_FILE_DROP_OWNER_ATTRIBUTE } from '../../../../../shared/file-import/native-file-drop-preparation'
 
-export const NATIVE_CHAT_PASTE_REQUEST_EVENT = 'orca-native-chat-paste-request'
+export const NATIVE_CHAT_PASTE_REQUEST_EVENT = 'ceruden-native-chat-paste-request'
 export const NATIVE_CHAT_ROOT_SELECTOR = '[data-native-chat-root="true"]'
 
 export function findNativeChatPasteOwner(target: EventTarget | null): Element | null {
@@ -27,6 +27,6 @@ export class NativeChatPasteRequest extends Event {
 export function nativeChatPasteUnavailableNotice(): string {
   return translate(
     'components.native-chat.composer.pasteUnavailable',
-    "Can't paste — this chat isn't accepting input right now."
+    "Can't paste. This chat isn't accepting input right now."
   )
 }

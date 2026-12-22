@@ -153,7 +153,7 @@ export function useMobileSessionPanelRouteActions(scope: MobileSessionPresentati
         ? hostUpdate
         : t(
             'session.tabStrip.checkingCapabilities',
-            'Checking desktop capabilities — try again in a moment'
+            'Checking desktop capabilities: try again in a moment'
           ),
       1600
     )

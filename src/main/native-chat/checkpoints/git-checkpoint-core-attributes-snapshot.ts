@@ -162,10 +162,10 @@ export function createRestoreScratchPaths(
 } {
   const makePath = (name: string) =>
     wslDistro ? `/tmp/${name}-${token}` : path.join(baseDir, `${name}-${token}`)
-  const tempIndex = makePath('orca-restore-index')
-  const liveAttrsIndex = makePath('orca-restore-attrs')
-  const liveCoreAttrsPath = makePath('orca-restore-core-attrs')
-  const checkpointCoreAttrsPath = makePath('orca-restore-ckpt-core-attrs')
+  const tempIndex = makePath('ceruden-restore-index')
+  const liveAttrsIndex = makePath('ceruden-restore-attrs')
+  const liveCoreAttrsPath = makePath('ceruden-restore-core-attrs')
+  const checkpointCoreAttrsPath = makePath('ceruden-restore-ckpt-core-attrs')
   const cleanup = async () => {
     const host = (filePath: string) => toHostFsPath(filePath, wslDistro)
     const files = [

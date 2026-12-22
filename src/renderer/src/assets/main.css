@@ -5,6 +5,7 @@
 @import './terminal.css';
 @import './text-shimmer.css';
 @import './perient-tokens.css';
+@import './shell-wall.css';
 @import '../../../shared/styles/scrollbar-sleek.css';
 
 @font-face {
@@ -16,7 +17,7 @@
 }
 
 @font-face {
-  font-family: 'Orca Nerd Font Symbols';
+  font-family: 'Ceruden Nerd Font Symbols';
   src: url('./fonts/SymbolsNerdFontMono-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
@@ -97,6 +98,7 @@
   --color-chat-diff-removed: var(--chat-diff-removed);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-switch-on: var(--switch-on);
   --color-brand-mark: var(--brand-mark);
   --color-brand-mark-foreground: var(--brand-mark-foreground);
   --color-discord-mention: var(--discord-mention);
@@ -323,25 +325,25 @@
     'SF Mono', SFMono-Regular, 'Cascadia Mono', 'Cascadia Code', Menlo, Consolas, 'Liberation Mono',
     ui-monospace, 'Microsoft YaHei', 'Meiryo', 'Malgun Gothic', monospace;
   --radius: 0.625rem;
-  --orca-security-background: #ffffff;
-  --orca-security-foreground: #16140f;
-  --orca-security-card: #fcfbf8;
-  --orca-security-card-foreground: #16140f;
-  --orca-security-popover: #ffffff;
-  --orca-security-popover-foreground: #16140f;
-  --orca-security-primary: #0f4f78;
-  --orca-security-primary-foreground: #f6f9fc;
-  --orca-security-secondary: #f2efe9;
-  --orca-security-secondary-foreground: #1e1b14;
-  --orca-security-muted: #f4f1eb;
-  --orca-security-muted-foreground: #5f594d;
-  --orca-security-accent: #ede9e0;
-  --orca-security-accent-foreground: #181510;
-  --orca-security-border: rgb(38 32 20 / 0.09);
-  --orca-security-input: rgb(38 32 20 / 0.14);
-  --orca-security-ring: rgb(12 55 35 / 0.45);
-  --orca-security-floating-surface: rgb(252 251 247 / 0.88);
-  --orca-security-dialog-surface: rgb(255 255 255 / 0.96);
+  --ceruden-security-background: #ffffff;
+  --ceruden-security-foreground: #16140f;
+  --ceruden-security-card: #fcfbf8;
+  --ceruden-security-card-foreground: #16140f;
+  --ceruden-security-popover: #ffffff;
+  --ceruden-security-popover-foreground: #16140f;
+  --ceruden-security-primary: #0a6496;
+  --ceruden-security-primary-foreground: #f6f9fc;
+  --ceruden-security-secondary: #f2efe9;
+  --ceruden-security-secondary-foreground: #1e1b14;
+  --ceruden-security-muted: #f4f1eb;
+  --ceruden-security-muted-foreground: #5f594d;
+  --ceruden-security-accent: #ede9e0;
+  --ceruden-security-accent-foreground: #181510;
+  --ceruden-security-border: rgb(38 32 20 / 0.09);
+  --ceruden-security-input: rgb(38 32 20 / 0.14);
+  --ceruden-security-ring: rgb(23 160 223 / 0.55);
+  --ceruden-security-floating-surface: rgb(252 251 247 / 0.88);
+  --ceruden-security-dialog-surface: rgb(255 255 255 / 0.96);
   --background: #ffffff;
   --editor-surface: #fdfcfa;
   --foreground: #16140f;
@@ -367,6 +369,7 @@
   --card: #fcfbf8;
   --card-foreground: #16140f;
   /* Why: another product's logo is drawn for a white backdrop in both themes. */
+  --switch-on: #0a76aa;
   --brand-mark: #fff;
   --brand-mark-foreground: #0a0a0a;
   /* Why: Discord's mention chip tint and label, paired for contrast in both themes. */
@@ -385,7 +388,7 @@
   --menu-border-default: rgb(38 32 20 / 0.08);
   --menu-separator-default: rgb(38 32 20 / 0.08);
   --shadow-floating: var(--perient-shadow-overlay);
-  --primary: #0f4f78;
+  --primary: #0a6496;
   --primary-foreground: #f6f9fc;
   --secondary: #f2efe9;
   --secondary-foreground: #1e1b14;
@@ -396,7 +399,7 @@
   --accent-foreground: #181510;
   --border: rgb(38 32 20 / 0.09);
   --input: rgb(38 32 20 / 0.14);
-  --ring: rgb(12 55 35 / 0.45);
+  --ring: rgb(23 160 223 / 0.55);
   --terminal-pane-locate: var(--color-blue-600);
   --ai-action-accent: var(--color-violet-500);
   /* Use one question hue across surfaces, distinct from working-green. */
@@ -411,7 +414,7 @@
   --question-card-border-mix: 14%;
   --question-option-border-mix: 16%;
   /* A finished agent result the user hasn't seen. */
-  --unread: #0f4f78;
+  --unread: #0a6496;
   /* The unread dot on an inverted surface (tips): blue-500 keeps 3:1 on both the near-black and near-white inverse. */
   --unread-inverse: var(--color-blue-500);
   /* The amber unread bell, shared by both themes. */
@@ -433,7 +436,7 @@
   --worktree-sidebar-accent-foreground: #14120e;
   --worktree-sidebar-border: rgb(38 32 20 / 0.09);
   --worktree-sidebar-section-divider: rgb(38 32 20 / 0.14);
-  --worktree-sidebar-ring: #0f4f78;
+  --worktree-sidebar-ring: #0a6496;
   /* Popped-out sidebar marker rows: foreground mix percentages keeping name >= 4.5:1 and secondary >= 3:1. */
   --window-marker-name-mix: 58%;
   --window-marker-secondary-mix: 50%;
@@ -443,12 +446,12 @@
   --sidebar-seam-border: none;
   --sidebar: #f5f2ec;
   --sidebar-foreground: #191712;
-  --sidebar-primary: #0f4f78;
+  --sidebar-primary: #0a6496;
   --sidebar-primary-foreground: #f6f9fc;
   --sidebar-accent: #e7e2d8;
   --sidebar-accent-foreground: #14120e;
   --sidebar-border: rgb(38 32 20 / 0.1);
-  --sidebar-ring: #0f4f78;
+  --sidebar-ring: #0a6496;
   --terminal-pane-title-on-dark-fg: rgb(255 255 255 / 0.49);
   --terminal-pane-title-on-dark-active-fg: rgb(255 255 255 / 0.58);
   --terminal-pane-title-on-dark-input-fg: rgb(255 255 255 / 0.7);
@@ -517,10 +520,10 @@
   --strip-border: rgb(38 32 20 / 0.07);
 }
 
-/* Built-in Cerufox Daylight cerulean accent pair (#0f4f78 / #f6f9fc = 8.25:1 AAA), scoped off plugin themes so
+/* Built-in Cerufox Daylight cerulean accent pair (#0a6496 / #f6f9fc = 6.07:1 AA), scoped off plugin themes so
    --theme-accent-foreground stays paired with --callout-note for plugin contrast fallbacks. */
 :root:not([data-plugin-app-theme]) {
-  --perient-accent-fill: #0f4f78;
+  --perient-accent-fill: #0a6496;
   --perient-accent-foreground: #f6f9fc;
 }
 
@@ -536,29 +539,29 @@
 }
 
 .dark {
-  --perient-mark-cutout: #1c1810;
-  --orca-security-background: #14110b;
-  --orca-security-foreground: #f5efe2;
-  --orca-security-card: #1b1710;
-  --orca-security-card-foreground: #f5efe2;
-  --orca-security-popover: #221c13;
-  --orca-security-popover-foreground: #fff7e9;
-  --orca-security-primary: #f3e9d2;
-  --orca-security-primary-foreground: #17130b;
-  --orca-security-secondary: #262015;
-  --orca-security-secondary-foreground: #f5efe2;
-  --orca-security-muted: #241f15;
-  --orca-security-muted-foreground: #b0a58f;
-  --orca-security-accent: #31291c;
-  --orca-security-accent-foreground: #fff7e9;
-  --orca-security-border: rgb(255 239 183 / 0.09);
-  --orca-security-input: rgb(255 239 183 / 0.16);
-  --orca-security-ring: rgb(255 239 183 / 0.4);
-  --orca-security-floating-surface: rgb(30 25 17 / 0.88);
-  --orca-security-dialog-surface: rgb(28 23 15 / 0.96);
-  --background: #14110b;
-  --editor-surface: #16130d;
-  --foreground: #f5efe2;
+  --perient-mark-cutout: #121a1f;
+  --ceruden-security-background: #0b0f13;
+  --ceruden-security-foreground: #f4f0e6;
+  --ceruden-security-card: #12181e;
+  --ceruden-security-card-foreground: #f4f0e6;
+  --ceruden-security-popover: #151e25;
+  --ceruden-security-popover-foreground: #fffaf0;
+  --ceruden-security-primary: #f4f0e6;
+  --ceruden-security-primary-foreground: #0b0f13;
+  --ceruden-security-secondary: #18222a;
+  --ceruden-security-secondary-foreground: #f4f0e6;
+  --ceruden-security-muted: #172128;
+  --ceruden-security-muted-foreground: #a7b2ba;
+  --ceruden-security-accent: #212c33;
+  --ceruden-security-accent-foreground: #fffaf0;
+  --ceruden-security-border: rgb(167 206 232 / 0.09);
+  --ceruden-security-input: rgb(167 206 232 / 0.16);
+  --ceruden-security-ring: rgb(58 178 235 / 0.6);
+  --ceruden-security-floating-surface: rgb(20 27 34 / 0.88);
+  --ceruden-security-dialog-surface: rgb(17 23 29 / 0.96);
+  --background: #0b0f13;
+  --editor-surface: #0e1419;
+  --foreground: #f4f0e6;
   --chat-canvas-mix: 2%;
   --chat-foreground-mix: 88%;
   --chat-strong-mix: 98%;
@@ -576,34 +579,35 @@
   --chat-composer-border-mix: 12%;
   --chat-selection-mix: 40%;
   --chat-content-max-width: 46rem;
-  --card: #1b1710;
-  --card-foreground: #f5efe2;
+  --card: #12181e;
+  --card-foreground: #f4f0e6;
+  --switch-on: #0f86bd;
   --brand-mark: #fff;
   --brand-mark-foreground: #0a0a0a;
   --discord-mention: rgb(88 101 242 / 0.2);
   --discord-mention-foreground: #a5b0ff;
-  --popover: #221c13;
-  --popover-foreground: #fff7e9;
-  --floating-surface: rgb(30 25 17 / 0.88);
-  --dialog-surface: rgb(28 23 15 / 0.96);
-  --panel-surface: #221c13;
-  --floating-border-default: rgb(255 239 183 / 0.22);
-  --panel-border-default: rgb(255 239 183 / 0.24);
-  --menu-border-default: rgb(255 239 183 / 0.12);
-  --menu-separator-default: rgb(255 239 183 / 0.1);
+  --popover: #151e25;
+  --popover-foreground: #fffaf0;
+  --floating-surface: rgb(20 27 34 / 0.88);
+  --dialog-surface: rgb(17 23 29 / 0.96);
+  --panel-surface: #151e25;
+  --floating-border-default: rgb(167 206 232 / 0.22);
+  --panel-border-default: rgb(167 206 232 / 0.24);
+  --menu-border-default: rgb(167 206 232 / 0.12);
+  --menu-separator-default: rgb(167 206 232 / 0.1);
   --shadow-floating: var(--perient-shadow-overlay);
-  --primary: #f3e9d2;
-  --primary-foreground: #17130b;
-  --secondary: #262015;
-  --secondary-foreground: #f5efe2;
-  --muted: #241f15;
-  --muted-foreground: #b0a58f;
+  --primary: #f4f0e6;
+  --primary-foreground: #0b0f13;
+  --secondary: #18222a;
+  --secondary-foreground: #f4f0e6;
+  --muted: #172128;
+  --muted-foreground: #a7b2ba;
   --quiet-banner-surface: color-mix(in srgb, var(--muted) 36%, var(--background));
-  --accent: #31291c;
-  --accent-foreground: #fff7e9;
-  --border: rgb(255 239 183 / 0.09);
-  --input: rgb(255 239 183 / 0.16);
-  --ring: rgb(255 239 183 / 0.4);
+  --accent: #212c33;
+  --accent-foreground: #fffaf0;
+  --border: rgb(167 206 232 / 0.09);
+  --input: rgb(167 206 232 / 0.16);
+  --ring: rgb(58 178 235 / 0.6);
   --terminal-pane-locate: var(--color-blue-400);
   --ai-action-accent: var(--color-violet-400);
   --agent-question: #f09e65;
@@ -612,9 +616,9 @@
   --agent-question-text: #f6b586;
   --question-card-border-mix: 16%;
   --question-option-border-mix: 12%;
-  --unread: #e6cf96;
+  --unread: #f0b27a;
   --activity-bell-dot: #67c6ff;
-  --workspace-status-done: #c7a594;
+  --workspace-status-done: #93a7b5;
   --workspace-status-review: #16a34a;
   --workspace-status-progress: #d4a300;
   --chart-1: var(--color-blue-300);
@@ -622,28 +626,28 @@
   --chart-3: var(--color-blue-600);
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
-  /* Warm walnut worktree sidebar framing the deeper Hazel workspace canvas. */
-  --worktree-sidebar: #1d1911;
-  --worktree-sidebar-foreground: #f5efe2;
-  --worktree-sidebar-accent: #2c261a;
-  --worktree-sidebar-accent-foreground: #fff7e9;
-  --worktree-sidebar-border: rgb(255 239 183 / 0.09);
-  --worktree-sidebar-section-divider: rgb(255 239 183 / 0.14);
-  --worktree-sidebar-ring: rgb(255 239 183 / 0.42);
+  /* Night worktree sidebar framing the deeper workspace canvas. */
+  --worktree-sidebar: #131b20;
+  --worktree-sidebar-foreground: #f4f0e6;
+  --worktree-sidebar-accent: #1e2830;
+  --worktree-sidebar-accent-foreground: #fffaf0;
+  --worktree-sidebar-border: rgb(167 206 232 / 0.09);
+  --worktree-sidebar-section-divider: rgb(167 206 232 / 0.14);
+  --worktree-sidebar-ring: rgb(58 178 235 / 0.6);
   --window-marker-name-mix: 53.5%;
   --window-marker-secondary-mix: 46.5%;
   --window-marker-hover-name-mix: 92%;
   --window-marker-hover-secondary-mix: 78%;
   --window-marker-hover-bg-mix: 5.5%;
   --sidebar-seam-border: none;
-  --sidebar: #18140d;
-  --sidebar-foreground: #f5efe2;
-  --sidebar-primary: #0c3554;
-  --sidebar-primary-foreground: #7cd0ff;
-  --sidebar-accent: #2a2418;
-  --sidebar-accent-foreground: #fff7e9;
-  --sidebar-border: rgb(255 239 183 / 0.11);
-  --sidebar-ring: rgb(255 239 183 / 0.35);
+  --sidebar: #0f161b;
+  --sidebar-foreground: #f4f0e6;
+  --sidebar-primary: #0b4a70;
+  --sidebar-primary-foreground: #8ed6ff;
+  --sidebar-accent: #1c262e;
+  --sidebar-accent-foreground: #fffaf0;
+  --sidebar-border: rgb(167 206 232 / 0.11);
+  --sidebar-ring: rgb(58 178 235 / 0.6);
   --terminal-pane-title-on-dark-fg: rgb(255 255 255 / 0.49);
   --terminal-pane-title-on-dark-active-fg: rgb(255 255 255 / 0.58);
   --terminal-pane-title-on-dark-input-fg: rgb(255 255 255 / 0.7);
@@ -675,9 +679,9 @@
   --annotation-highlight: #fbbf24;
   --markdown-search-match: #facc15;
   --markdown-search-match-active: #fb923c;
-  /* Warm neutral line clearing 3:1 against --card (#1b1710). */
-  --split-divider: #7c7465;
-  --split-divider-hover: #a59b87;
+  /* Cool neutral line clearing 3:1 against --card (#12181e). */
+  --split-divider: #6b7780;
+  --split-divider-hover: #919ea8;
   --split-divider-hover-line-mix: 100%;
   --split-divider-hover-band-mix: 14%;
   --tab-contrast-mix: 13%;
@@ -688,7 +692,7 @@
   );
   --tab-decoration-deleted: color-mix(in srgb, white 35%, var(--git-decoration-deleted));
   --pill-hover-mix: 6%;
-  --tab-strip-divider: rgb(255 239 183 / 0.14);
+  --tab-strip-divider: rgb(167 206 232 / 0.14);
   --pill-active-unfocused-mix: 30%;
   --strip-bg-unfocused-group: color-mix(in srgb, var(--tab-active-base) 55%, var(--background));
   --pill-active-bg-unfocused-group: color-mix(
@@ -696,16 +700,24 @@
     var(--tab-active) var(--pill-active-unfocused-mix),
     var(--strip-bg-unfocused-group)
   );
-  --app-canvas: var(--tab-bar, #18140d);
-  --toolbar-field: #211c13;
-  --strip-border: rgb(255 239 183 / 0.08);
+  --app-canvas: var(--tab-bar, #0f161b);
+  --toolbar-field: #151e24;
+  --strip-border: rgb(167 206 232 / 0.08);
 }
 
-/* Built-in Cerufox Hazel cerulean accent pair (#0c3554 / #7cd0ff = 7.46:1 AAA), scoped off plugin themes. */
+/* Built-in Cerufox Night cerulean accent pair (#0b4a70 / #8ed6ff = 5.93:1 AA), scoped off plugin themes. */
 :root.dark:not([data-plugin-app-theme]),
 :root:not([data-plugin-app-theme]) .dark {
-  --perient-accent-fill: #0c3554;
-  --perient-accent-foreground: #7cd0ff;
+  --perient-accent-fill: #0b4a70;
+  --perient-accent-foreground: #8ed6ff;
+}
+
+/* The app icon's tile. Fixed colours: it is the logo, not chrome, so themes leave it alone. */
+.brand-tile {
+  background: linear-gradient(160deg, #45c0f3, #17a0df 48%, #0a76aa);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 12px 32px -10px rgb(23 160 223 / 0.55);
 }
 
 /* Status and diff colors follow the chat scheme without copying the app palette. */
@@ -735,21 +747,21 @@
   /* Keep in step with accentInkHex (src/shared/color/accent-ink.ts): white reads better on this accent. */
   --theme-accent-foreground: #fafafa;
   --callout-important: #8250df;
-  --git-decoration-added: #587c0c;
+  --git-decoration-added: #1a7a42;
   --git-decoration-modified: #895503;
-  --git-decoration-deleted: #ad0707;
+  --git-decoration-deleted: #b83a2a;
   --git-decoration-renamed: #007acc;
-  --git-decoration-untracked: #007100;
+  --git-decoration-untracked: #1a7a42;
   --git-decoration-copied: #007acc;
   --git-decoration-ignored: #737373;
-  --diff-added: var(--git-decoration-added);
-  --diff-removed: var(--git-decoration-deleted);
-  --diff-added-background: color-mix(in srgb, var(--diff-added) 13%, transparent);
-  --diff-added-gutter: color-mix(in srgb, var(--diff-added) 26%, transparent);
-  --diff-added-emphasis: color-mix(in srgb, var(--diff-added) 15%, transparent);
-  --diff-removed-background: color-mix(in srgb, var(--diff-removed) 11%, transparent);
-  --diff-removed-gutter: color-mix(in srgb, var(--diff-removed) 22%, transparent);
-  --diff-removed-emphasis: color-mix(in srgb, var(--diff-removed) 15%, transparent);
+  --diff-added: #1a7a42;
+  --diff-removed: #b83a2a;
+  --diff-added-background: color-mix(in srgb, var(--diff-added) 9%, transparent);
+  --diff-added-gutter: color-mix(in srgb, var(--diff-added) 22%, transparent);
+  --diff-added-emphasis: color-mix(in srgb, var(--diff-added) 5%, transparent);
+  --diff-removed-background: color-mix(in srgb, var(--diff-removed) 8%, transparent);
+  --diff-removed-gutter: color-mix(in srgb, var(--diff-removed) 20%, transparent);
+  --diff-removed-emphasis: color-mix(in srgb, var(--diff-removed) 9%, transparent);
 }
 
 .dark,
@@ -775,45 +787,45 @@
   /* Keep in step with accentInkHex (src/shared/color/accent-ink.ts): near-black reads better on this accent. */
   --theme-accent-foreground: #171717;
   --callout-important: #ab7df8;
-  --git-decoration-added: #81b88b;
+  --git-decoration-added: #6cc28a;
   --git-decoration-modified: #e2c08d;
-  --git-decoration-deleted: #c74e39;
+  --git-decoration-deleted: #e8786a;
   --git-decoration-renamed: #73c991;
-  --git-decoration-untracked: #73c991;
+  --git-decoration-untracked: #6cc28a;
   --git-decoration-copied: #73c991;
   --git-decoration-ignored: #808080;
-  --diff-added: var(--git-decoration-added);
-  --diff-removed: var(--git-decoration-deleted);
-  --diff-added-background: color-mix(in srgb, var(--diff-added) 16%, transparent);
-  --diff-added-gutter: color-mix(in srgb, var(--diff-added) 30%, transparent);
-  --diff-added-emphasis: color-mix(in srgb, var(--diff-added) 20%, transparent);
-  --diff-removed-background: color-mix(in srgb, var(--diff-removed) 18%, transparent);
-  --diff-removed-gutter: color-mix(in srgb, var(--diff-removed) 32%, transparent);
-  --diff-removed-emphasis: color-mix(in srgb, var(--diff-removed) 20%, transparent);
+  --diff-added: #6cc28a;
+  --diff-removed: #e8786a;
+  --diff-added-background: color-mix(in srgb, var(--diff-added) 10%, transparent);
+  --diff-added-gutter: color-mix(in srgb, var(--diff-added) 26%, transparent);
+  --diff-added-emphasis: color-mix(in srgb, var(--diff-added) 7%, transparent);
+  --diff-removed-background: color-mix(in srgb, var(--diff-removed) 11%, transparent);
+  --diff-removed-gutter: color-mix(in srgb, var(--diff-removed) 28%, transparent);
+  --diff-removed-emphasis: color-mix(in srgb, var(--diff-removed) 15%, transparent);
 }
 
 .plugin-security-chrome {
   /* Host-owned contrast prevents plugin themes from disguising provenance or consent. */
-  --background: var(--orca-security-background);
-  --foreground: var(--orca-security-foreground);
-  --card: var(--orca-security-card);
-  --card-foreground: var(--orca-security-card-foreground);
-  --popover: var(--orca-security-popover);
-  --popover-foreground: var(--orca-security-popover-foreground);
-  --primary: var(--orca-security-primary);
-  --primary-foreground: var(--orca-security-primary-foreground);
-  --secondary: var(--orca-security-secondary);
-  --secondary-foreground: var(--orca-security-secondary-foreground);
-  --muted: var(--orca-security-muted);
-  --muted-foreground: var(--orca-security-muted-foreground);
-  --accent: var(--orca-security-accent);
-  --accent-foreground: var(--orca-security-accent-foreground);
-  --border: var(--orca-security-border);
-  --input: var(--orca-security-input);
-  --ring: var(--orca-security-ring);
+  --background: var(--ceruden-security-background);
+  --foreground: var(--ceruden-security-foreground);
+  --card: var(--ceruden-security-card);
+  --card-foreground: var(--ceruden-security-card-foreground);
+  --popover: var(--ceruden-security-popover);
+  --popover-foreground: var(--ceruden-security-popover-foreground);
+  --primary: var(--ceruden-security-primary);
+  --primary-foreground: var(--ceruden-security-primary-foreground);
+  --secondary: var(--ceruden-security-secondary);
+  --secondary-foreground: var(--ceruden-security-secondary-foreground);
+  --muted: var(--ceruden-security-muted);
+  --muted-foreground: var(--ceruden-security-muted-foreground);
+  --accent: var(--ceruden-security-accent);
+  --accent-foreground: var(--ceruden-security-accent-foreground);
+  --border: var(--ceruden-security-border);
+  --input: var(--ceruden-security-input);
+  --ring: var(--ceruden-security-ring);
   /* A plugin theme copies its --popover into these, so trust dialogs would paint on it. */
-  --floating-surface: var(--orca-security-floating-surface);
-  --dialog-surface: var(--orca-security-dialog-surface);
+  --floating-surface: var(--ceruden-security-floating-surface);
+  --dialog-surface: var(--ceruden-security-dialog-surface);
   --floating-border: var(--floating-border-default);
   --menu-separator: var(--menu-separator-default);
 }
@@ -989,7 +1001,7 @@ body[data-modal-overlay-open] [data-toasts-raised] [data-sonner-toaster] {
   margin-left: 0;
 }
 
-/* Why: Sonner's 24px buttons with untokened fills don't match Orca; mirror Button size="sm" default/secondary. */
+/* Why: Sonner's 24px buttons with untokened fills don't match Ceruden; mirror Button size="sm" default/secondary. */
 [data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-button] {
   height: 2rem;
   padding: 0 0.75rem;
@@ -1801,16 +1813,16 @@ body[data-modal-overlay-open]
 
 /* An app theme's image (lib/theme-background.ts): one static layer, veiled toward --background by its opacity. */
 :root[data-theme-background] body {
-  --orca-theme-background-veil: color-mix(
+  --ceruden-theme-background-veil: color-mix(
     in srgb,
-    var(--background) calc(100% - var(--orca-theme-background-opacity) * 100%),
+    var(--background) calc(100% - var(--ceruden-theme-background-opacity) * 100%),
     transparent
   );
   background-image:
-    linear-gradient(var(--orca-theme-background-veil) 0 0), var(--orca-theme-background-image);
-  background-size: auto, var(--orca-theme-background-size);
-  background-repeat: no-repeat, var(--orca-theme-background-repeat);
-  background-position: center, var(--orca-theme-background-position);
+    linear-gradient(var(--ceruden-theme-background-veil) 0 0), var(--ceruden-theme-background-image);
+  background-size: auto, var(--ceruden-theme-background-size);
+  background-repeat: no-repeat, var(--ceruden-theme-background-repeat);
+  background-position: center, var(--ceruden-theme-background-position);
 }
 
 /* Its video (lib/theme-background-video.ts) plays over the image once a frame is ready. The opaque
@@ -1829,9 +1841,9 @@ body[data-modal-overlay-open]
 .theme-background-video > video {
   width: 100%;
   height: 100%;
-  object-fit: var(--orca-theme-background-video-fit);
-  object-position: var(--orca-theme-background-position);
-  opacity: var(--orca-theme-background-opacity);
+  object-fit: var(--ceruden-theme-background-video-fit);
+  object-position: var(--ceruden-theme-background-position);
+  opacity: var(--ceruden-theme-background-opacity);
 }
 
 /* The window material (window-material-options.ts) is the backdrop; an opaque body would cover it.
@@ -2236,7 +2248,7 @@ body[data-modal-overlay-open]
 }
 
 /* Keep live status updates on a thin layer instead of repainting the bottom workspace tile. */
-.app-layout > [data-orca-status-bar] {
+.app-layout > [data-ceruden-status-bar] {
   will-change: opacity;
 }
 
@@ -2287,7 +2299,7 @@ html.native-shell .app-layout {
 }
 
 /* On Landing, keep the status bar's stacking order without allocating a separate layer. */
-html.native-shell .app-layout[data-landing] > [data-orca-status-bar] {
+html.native-shell .app-layout[data-landing] > [data-ceruden-status-bar] {
   will-change: auto;
   isolation: isolate;
 }
@@ -3120,7 +3132,7 @@ html.native-shell body > .status-bar-change-notice-card {
 }
 
 /* Keep shimmer on the compositor: animate transform on a clipped pseudo-element instead of background-position. */
-@keyframes orca-palette-skeleton-shimmer {
+@keyframes ceruden-palette-skeleton-shimmer {
   0% {
     transform: translateX(-100%);
   }
@@ -3150,7 +3162,7 @@ html.native-shell body > .status-bar-change-notice-card {
     transparent 100%
   );
   will-change: transform;
-  animation: orca-palette-skeleton-shimmer 1.45s ease-in-out infinite;
+  animation: ceruden-palette-skeleton-shimmer 1.45s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4436,58 +4448,58 @@ html.native-shell body > .status-bar-change-notice-card {
 }
 
 /* Kept-mounted vertical collapse: animates grid-rows + opacity, applies [hidden] once settled closed. */
-.orca-collapse-mounted {
+.ceruden-collapse-mounted {
   display: grid;
   grid-template-rows: 1fr;
   opacity: 1;
 }
 
-.orca-collapse-mounted[data-state='closed'] {
+.ceruden-collapse-mounted[data-state='closed'] {
   grid-template-rows: 0fr;
   opacity: 0;
 }
 
-.orca-collapse-mounted[data-animated='true'] {
+.ceruden-collapse-mounted[data-animated='true'] {
   transition:
     grid-template-rows 200ms ease-out,
     opacity 180ms ease-out;
 }
 
-.orca-collapse-mounted[data-animated='true'][data-state='closed'] {
+.ceruden-collapse-mounted[data-animated='true'][data-state='closed'] {
   transition-duration: 180ms;
 }
 
 @starting-style {
-  .orca-collapse-mounted[data-animated='true'][data-state='open'] {
+  .ceruden-collapse-mounted[data-animated='true'][data-state='open'] {
     grid-template-rows: 0fr;
     opacity: 0;
   }
 }
 
 /* Horizontal panel collapse (diff file trees, TOC, review rails). */
-.orca-collapse-x {
+.ceruden-collapse-x {
   display: grid;
   grid-template-columns: 1fr;
   opacity: 1;
 }
 
-.orca-collapse-x[data-state='closed'] {
+.ceruden-collapse-x[data-state='closed'] {
   grid-template-columns: 0fr;
   opacity: 0;
 }
 
-.orca-collapse-x[data-animated='true'] {
+.ceruden-collapse-x[data-animated='true'] {
   transition:
     grid-template-columns 200ms cubic-bezier(0.16, 1, 0.3, 1),
     opacity 160ms ease-out;
 }
 
-.orca-collapse-x[data-animated='true'][data-state='closed'] {
+.ceruden-collapse-x[data-animated='true'][data-state='closed'] {
   transition-duration: 180ms;
 }
 
 @starting-style {
-  .orca-collapse-x[data-animated='true'][data-state='open'] {
+  .ceruden-collapse-x[data-animated='true'][data-state='open'] {
     grid-template-columns: 0fr;
     opacity: 0;
   }
@@ -4532,10 +4544,10 @@ details[open]::details-content {
     animation: none;
   }
 
-  .orca-collapse-mounted,
-  .orca-collapse-mounted[data-animated='true'],
-  .orca-collapse-x,
-  .orca-collapse-x[data-animated='true'],
+  .ceruden-collapse-mounted,
+  .ceruden-collapse-mounted[data-animated='true'],
+  .ceruden-collapse-x,
+  .ceruden-collapse-x[data-animated='true'],
   details::details-content {
     transition: none;
   }
@@ -4948,7 +4960,7 @@ details[open]::details-content {
   height: 100% !important;
 }
 
-/* Why: a separate editor theme recolors code Orca paints itself; app chrome keeps the app theme. */
+/* Why: a separate editor theme recolors code Ceruden paints itself; app chrome keeps the app theme. */
 :root[data-code-editor-theme] .code-editor-colors {
   --editor-surface: var(--code-editor-background);
   --foreground: var(--code-editor-foreground);
@@ -4966,18 +4978,18 @@ details[open]::details-content {
   color-scheme: dark;
 }
 
-/* Why background only: Orca widgets inside Monaco (diff notes) keep the app's text colors. */
+/* Why background only: Ceruden widgets inside Monaco (diff notes) keep the app's text colors. */
 :root[data-code-editor-theme] .code-editor-backdrop {
   background-color: var(--code-editor-background);
 }
 
-/* Why: Orca's line tints sit on the editor's background, which app tokens may not contrast. */
+/* Why: Ceruden's line tints sit on the editor's background, which app tokens may not contrast. */
 :root[data-code-editor-theme]
   .monaco-editor
   :is(
-    .orca-diff-comment-range-highlight,
-    .orca-diff-comment-range-margin,
-    .orca-conflict-base-line
+    .ceruden-diff-comment-range-highlight,
+    .ceruden-diff-comment-range-margin,
+    .ceruden-conflict-base-line
   ) {
   --ring: var(--code-editor-muted-foreground);
   --muted-foreground: var(--code-editor-muted-foreground);
@@ -4985,11 +4997,11 @@ details[open]::details-content {
 
 /* Why: a new or deleted file keeps one line tint. The character tint would stack on it, and the empty
    side's lone blank line is not a real removal or addition. */
-.orca-diff-whole-file-added
+.ceruden-diff-whole-file-added
   .monaco-diff-editor
   :is(.monaco-editor, .diff-review)
   :is(.char-insert, .char-delete, .line-delete, .gutter-delete, .inline-deleted-margin-view-zone),
-.orca-diff-whole-file-deleted
+.ceruden-diff-whole-file-deleted
   .monaco-diff-editor
   :is(.monaco-editor, .diff-review)
   :is(.char-delete, .char-insert, .line-insert, .gutter-insert, .inline-added-margin-view-zone) {
@@ -4997,8 +5009,8 @@ details[open]::details-content {
   border-color: transparent;
 }
 
-.orca-diff-whole-file-added .monaco-diff-editor .delete-sign,
-.orca-diff-whole-file-deleted .monaco-diff-editor .insert-sign {
+.ceruden-diff-whole-file-added .monaco-diff-editor .delete-sign,
+.ceruden-diff-whole-file-deleted .monaco-diff-editor .insert-sign {
   visibility: hidden;
 }
 
@@ -5043,48 +5055,48 @@ details[open]::details-content {
   width: 100%;
 }
 
-.monaco-editor .orca-conflict-marker-line {
+.monaco-editor .ceruden-conflict-marker-line {
   background: color-mix(in srgb, var(--destructive) 12%, transparent);
 }
 
-.monaco-editor .orca-conflict-section-line {
+.monaco-editor .ceruden-conflict-section-line {
   border-left: 3px solid transparent;
 }
 
-.monaco-editor .orca-conflict-current-line {
+.monaco-editor .ceruden-conflict-current-line {
   background: color-mix(in srgb, var(--git-decoration-modified) 12%, transparent);
   border-left-color: color-mix(in srgb, var(--git-decoration-modified) 72%, transparent);
 }
 
-.monaco-editor .orca-conflict-base-line {
+.monaco-editor .ceruden-conflict-base-line {
   background: color-mix(in srgb, var(--muted-foreground) 7%, transparent);
   border-left-color: color-mix(in srgb, var(--muted-foreground) 36%, transparent);
 }
 
-.monaco-editor .orca-conflict-incoming-line {
+.monaco-editor .ceruden-conflict-incoming-line {
   background: color-mix(in srgb, var(--git-decoration-renamed) 11%, transparent);
   border-left-color: color-mix(in srgb, var(--git-decoration-renamed) 68%, transparent);
 }
 
-.monaco-editor .orca-conflict-line-decoration {
+.monaco-editor .ceruden-conflict-line-decoration {
   width: 4px !important;
   margin-left: 3px;
   background: var(--destructive);
   border-radius: 999px;
 }
 
-.monaco-editor .orca-conflict-margin {
+.monaco-editor .ceruden-conflict-margin {
   background: color-mix(in srgb, var(--destructive) 8%, transparent);
 }
 
 /* Inline git blame after the cursor line; injected text, so selection and copy ignore it. */
-.monaco-editor .orca-git-blame-inline {
+.monaco-editor .ceruden-git-blame-inline {
   color: var(--muted-foreground);
   font-style: normal;
   opacity: 0.75;
 }
 
-.monaco-editor .orca-conflict-marker-label {
+.monaco-editor .ceruden-conflict-marker-label {
   color: var(--destructive);
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 11px;
@@ -5700,12 +5712,12 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   display: none;
 }
 
-.orca-contextual-tour-target-rings {
+.ceruden-contextual-tour-target-rings {
   border-radius: 9999px;
   pointer-events: none;
 }
 
-.orca-contextual-tour-target-rings::before {
+.ceruden-contextual-tour-target-rings::before {
   content: '';
   position: absolute;
   inset: -2px;
@@ -5730,7 +5742,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orca-contextual-tour-target-rings::before {
+  .ceruden-contextual-tour-target-rings::before {
     animation: none;
     opacity: 0.72;
     transform: scale(1.28);
@@ -5738,7 +5750,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
 }
 
 /* Place the add-comment affordance over Monaco’s glyph margin and keep it quiet until hover. */
-.orca-diff-comment-add-btn {
+.ceruden-diff-comment-add-btn {
   position: absolute;
   left: 4px;
   width: 18px;
@@ -5762,34 +5774,34 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
     box-shadow 100ms ease;
 }
 
-.orca-diff-comment-add-btn:hover {
+.ceruden-diff-comment-add-btn:hover {
   color: var(--primary);
   border-color: color-mix(in srgb, var(--primary) 52%, var(--border));
   background: color-mix(in srgb, var(--primary) 12%, var(--background));
   box-shadow: 0 1px 4px color-mix(in srgb, var(--foreground) 16%, transparent);
 }
 
-.orca-diff-comment-add-btn:focus-visible {
+.ceruden-diff-comment-add-btn:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 1px;
 }
 
 /* Use --ring and a solid left bar for gutter-drag/composer bands that remain legible over diff row tints. */
-.monaco-editor .orca-diff-comment-range-highlight {
+.monaco-editor .ceruden-diff-comment-range-highlight {
   background: color-mix(in srgb, var(--ring) 38%, transparent);
   border-left: 3px solid var(--ring);
 }
 
-.monaco-editor .orca-diff-comment-range-margin {
+.monaco-editor .ceruden-diff-comment-range-margin {
   background: color-mix(in srgb, var(--ring) 26%, transparent);
 }
 
 /* Why: while a drag is live the pane stops trying to select text under the sweeping pointer. */
-.orca-diff-comment-range-dragging {
+.ceruden-diff-comment-range-dragging {
   user-select: none;
 }
 
-.orca-diff-comment-inline {
+.ceruden-diff-comment-inline {
   width: 100%;
   /* Why: Monaco's view-zone node already starts after the diff gutter. Avoid
      adding a second left inset so saved notes sit flush with the code column. */
@@ -5797,12 +5809,12 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   box-sizing: border-box;
 }
 
-.orca-diff-comment-inline > .orca-diff-comment-card {
+.ceruden-diff-comment-inline > .ceruden-diff-comment-card {
   max-width: 420px;
 }
 
 /* Embedded diff cards use shadow-xs; repeat in .dark to outrank the base popover shadow at equal specificity. */
-.orca-diff-comment-inline > .orca-diff-comment-draft-card {
+.ceruden-diff-comment-inline > .ceruden-diff-comment-draft-card {
   position: relative;
   left: auto;
   right: auto;
@@ -5812,18 +5824,18 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   @apply shadow-xs;
 }
 
-.dark .orca-diff-comment-inline > .orca-diff-comment-draft-card {
+.dark .ceruden-diff-comment-inline > .ceruden-diff-comment-draft-card {
   @apply shadow-xs;
 }
 
-.orca-diff-comment-draft-margin {
+.ceruden-diff-comment-draft-margin {
   width: 100%;
   height: 100%;
   display: flex;
   justify-content: flex-end;
 }
 
-.orca-diff-comment-draft-margin::after {
+.ceruden-diff-comment-draft-margin::after {
   content: '';
   width: 3px;
   height: 100%;
@@ -5833,7 +5845,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
 
 /* Lift saved notes above the editor with grayscale fill, accent and shadow; dark uses 6% versus light’s 5%
    foreground mix because equal percentages of different foreground colors produce unequal luminance deltas. */
-.orca-diff-comment-card {
+.ceruden-diff-comment-card {
   position: relative;
   /* Raise the card above Monaco’s absolute view-lines overlay (data-mprt=8) so nested edit controls receive clicks. */
   z-index: 1;
@@ -5853,7 +5865,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
     background-color 150ms ease;
 }
 
-.dark .orca-diff-comment-card {
+.dark .ceruden-diff-comment-card {
   border-color: color-mix(in srgb, var(--foreground) 12%, var(--border));
   background: color-mix(in srgb, var(--foreground) 2%, var(--editor-surface));
   box-shadow:
@@ -5861,7 +5873,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
     0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
-.orca-diff-comment-content-col {
+.ceruden-diff-comment-content-col {
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
@@ -5869,7 +5881,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   gap: 6px;
 }
 
-.orca-diff-comment-header {
+.ceruden-diff-comment-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -5877,7 +5889,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   min-width: 0;
 }
 
-.orca-diff-comment-meta-group {
+.ceruden-diff-comment-meta-group {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -5889,7 +5901,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   color: var(--foreground);
 }
 
-.orca-diff-comment-actions-pill {
+.ceruden-diff-comment-actions-pill {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -5901,12 +5913,12 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
-.dark .orca-diff-comment-actions-pill {
+.dark .ceruden-diff-comment-actions-pill {
   border-color: color-mix(in srgb, var(--foreground) 14%, var(--border));
   background: color-mix(in srgb, var(--foreground) 4%, var(--editor-surface));
 }
 
-.orca-diff-comment-pill-btn {
+.ceruden-diff-comment-pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5924,31 +5936,31 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
     color 100ms ease;
 }
 
-.orca-diff-comment-edit {
+.ceruden-diff-comment-edit {
   min-width: 28px;
   height: 24px;
   padding: 4px 7px;
   border-radius: 4px;
 }
 
-.orca-diff-comment-pill-btn:hover {
+.ceruden-diff-comment-pill-btn:hover {
   background: color-mix(in srgb, var(--foreground) 6%, transparent);
   color: var(--foreground);
 }
 
-.orca-diff-comment-pill-btn-danger:hover {
+.ceruden-diff-comment-pill-btn-danger:hover {
   background: color-mix(in srgb, var(--destructive) 10%, transparent);
   color: var(--destructive);
 }
 
-.orca-diff-comment-pill-divider {
+.ceruden-diff-comment-pill-divider {
   width: 1px;
   height: 12px;
   background: color-mix(in srgb, var(--foreground) 12%, var(--border));
   flex-shrink: 0;
 }
 
-.orca-diff-comment-quote {
+.ceruden-diff-comment-quote {
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -5960,7 +5972,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   line-height: 1.35;
 }
 
-.orca-diff-comment-quote-text {
+.ceruden-diff-comment-quote-text {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -5968,7 +5980,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   white-space: nowrap;
 }
 
-.orca-diff-comment-body {
+.ceruden-diff-comment-body {
   font-size: 13.5px;
   line-height: 1.5;
   color: var(--foreground);
@@ -5977,7 +5989,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   margin-top: 2px;
 }
 
-.orca-diff-comment-popover {
+.ceruden-diff-comment-popover {
   position: absolute;
   left: 56px;
   right: 24px;
@@ -5993,7 +6005,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
     0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.dark .orca-diff-comment-popover {
+.dark .ceruden-diff-comment-popover {
   border-color: color-mix(in srgb, var(--foreground) 14%, var(--border));
   background: color-mix(in srgb, var(--foreground) 2%, var(--editor-surface));
   box-shadow:
@@ -6001,7 +6013,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
     0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
-.orca-diff-comment-popover-label {
+.ceruden-diff-comment-popover-label {
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
@@ -6010,7 +6022,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   margin-bottom: 2px;
 }
 
-.orca-diff-comment-popover-textarea {
+.ceruden-diff-comment-popover-textarea {
   width: 100%;
   min-height: 56px;
   max-height: 240px;
@@ -6030,36 +6042,36 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
     box-shadow 150ms ease;
 }
 
-.dark .orca-diff-comment-popover-textarea {
+.dark .ceruden-diff-comment-popover-textarea {
   border-color: color-mix(in srgb, var(--foreground) 10%, var(--border));
   background: color-mix(in srgb, var(--foreground) 3%, var(--editor-surface));
 }
 
-.orca-diff-comment-popover-textarea:focus {
+.ceruden-diff-comment-popover-textarea:focus {
   border-color: color-mix(in srgb, var(--ring) 70%, var(--border));
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 18%, transparent);
 }
 
-.dark .orca-diff-comment-popover-textarea:focus {
+.dark .ceruden-diff-comment-popover-textarea:focus {
   border-color: color-mix(in srgb, var(--ring) 70%, var(--border));
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 12%, transparent);
 }
 
-.orca-diff-comment-popover-textarea::-webkit-scrollbar {
+.ceruden-diff-comment-popover-textarea::-webkit-scrollbar {
   width: 12px;
 }
 
-.orca-diff-comment-popover-textarea::-webkit-scrollbar-track {
+.ceruden-diff-comment-popover-textarea::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.orca-diff-comment-popover-textarea::-webkit-scrollbar-thumb {
+.ceruden-diff-comment-popover-textarea::-webkit-scrollbar-thumb {
   background: color-mix(in srgb, var(--muted-foreground, #737373) 28%, transparent);
   border: 3px solid transparent;
   background-clip: padding-box;
 }
 
-.orca-diff-comment-popover-footer {
+.ceruden-diff-comment-popover-footer {
   display: flex;
   /* Why: longer translations don't fit narrow cards; wrap instead of spilling past the left edge. */
   flex-wrap: wrap;
@@ -6070,7 +6082,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
 }
 
 /* Why: tours need a distinct item surface without highlighting the underlying target. */
-.orca-contextual-tour-panel {
+.ceruden-contextual-tour-panel {
   --contextual-tour-panel-surface: color-mix(in srgb, var(--foreground) 7%, var(--popover));
   --contextual-tour-panel-border: color-mix(in srgb, var(--foreground) 26%, var(--border));
   background: var(--contextual-tour-panel-surface);
@@ -6080,7 +6092,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
     0 10px 24px rgba(0, 0, 0, 0.18);
 }
 
-.dark .orca-contextual-tour-panel {
+.dark .ceruden-contextual-tour-panel {
   --contextual-tour-panel-surface: color-mix(in srgb, var(--foreground) 17%, var(--popover));
   --contextual-tour-panel-border: color-mix(in srgb, var(--foreground) 32%, var(--border));
   box-shadow:

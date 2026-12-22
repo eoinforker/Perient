@@ -149,7 +149,7 @@ export function markDocumentVisibilityProvenStale(
   })
   if (reason === 'user-input') {
     console.warn(
-      '[terminal] user input arrived while document.visibilityState is hidden — treating occlusion state as stale and re-syncing terminal delivery',
+      '[terminal] user input arrived while document.visibilityState is hidden · treating occlusion state as stale and re-syncing terminal delivery',
       { recoveryListenerCount: state.listeners.size }
     )
   }

@@ -31,6 +31,7 @@ import { formatTimeAgo } from '../../worktree/agent-lineage/agent-row-display'
 import { homeListStylesSheet } from '../home-list-styles'
 import { MobileHomeSectionHeading } from '../MobileHomeSectionHeading'
 import { MobileHomeStats } from '../MobileHomeStats'
+import { MobileHomeTabEmpty } from './MobileHomeTabEmpty'
 import { selectHomeUsageSections, type HomeUsageCard } from './home-usage-cards'
 import { MobileHomeUsageMeter } from './MobileHomeUsageMeter'
 import { useHomeTabComputer } from './MobileHomeTabComputer'
@@ -232,7 +233,7 @@ function HostUsage(props: {
       <UsageEmpty
         message={t(
           'home.usage.addAccountsOnComputer',
-          'Add accounts in Orca on your computer, in Settings → Accounts.'
+          'Add accounts in Ceruden on your computer, in Settings → Accounts.'
         )}
       />
     )
@@ -371,7 +372,7 @@ function UsageCard(props: {
 function UsageEmpty(props: { message: string }) {
   const t = useMobileTranslation()
   return (
-    <MobileStateView
+    <MobileHomeTabEmpty
       icon={Gauge}
       title={t('home.usage.emptyTitle', 'No usage yet')}
       message={props.message}

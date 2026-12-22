@@ -14,7 +14,7 @@ import {
   Switch,
   Text,
   Textarea
-} from 'orca'
+} from 'ceruden'
 
 export const title = atom('gallery.title', '', { persist: 'plugin' })
 export const notes = atom('')

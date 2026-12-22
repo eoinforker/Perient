@@ -1,4 +1,4 @@
-import { _electron as electron } from '@stablyai/playwright-test'
+import { _electron as electron } from '@playwright/test'
 import { build as buildMain } from 'esbuild'
 import { build as buildRenderer } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
@@ -58,7 +58,7 @@ const scaleArgs =
   scaleFactor === undefined ? [] : [`--force-device-scale-factor=${Number(scaleFactor)}`]
 const app = await electron.launch({
   args: [...scaleArgs, main],
-  env: { ...env, ORCA_BACKGROUND_LAUNCH: '1' }
+  env: { ...env, CERUDEN_BACKGROUND_LAUNCH: '1' }
 })
 const report = { samples: [], frames: {}, failures: [] }
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms))

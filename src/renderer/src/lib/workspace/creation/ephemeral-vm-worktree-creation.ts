@@ -9,6 +9,7 @@ import {
 } from '../../../../../shared/project/host-setup/project-host-setup-projection'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import { translate } from '@/i18n/i18n'
+import { isCloudComputerRecipe } from '../../../../../shared/cloud-computer/cloud-computer'
 import { cleanupFailedEphemeralVmWorkspace } from '@/runtime/ephemeral-vm/ephemeral-vm-failed-create-cleanup'
 import { gateVmCreateOnEnvironmentCheck } from '@/runtime/ephemeral-vm/ephemeral-vm-environment-check'
 import {
@@ -53,12 +54,17 @@ async function prepareEphemeralVmRecipeRequest(
         sourceRepo && isProjectRemoteIdentityPending(sourceRepo)
           ? translate(
               'auto.lib.ephemeralVmWorktreeCreation.remoteIdentityPending',
-              "Orca is still checking this repository's Git remote. Try again shortly."
+              "Ceruden is still checking this repository's Git remote. Try again shortly."
             )
-          : translate(
-              'auto.lib.ephemeralVmWorktreeCreation.hostLocalProjectUnsupported',
-              'Ephemeral VMs need a project with a network Git remote, such as GitHub. Add one to this repository, then try again after Orca re-checks it, which can take a few minutes.'
-            )
+          : isCloudComputerRecipe({ id: recipe.recipeId })
+            ? translate(
+                'cloudComputer.needsRemote',
+                'A cloud computer needs a project with a Git remote, such as GitHub. Add one, then try again in a few minutes.'
+              )
+            : translate(
+                'auto.lib.ephemeralVmWorktreeCreation.hostLocalProjectUnsupported',
+                'Ephemeral VMs need a project with a network Git remote, such as GitHub. Add one to this repository, then try again after Ceruden re-checks it, which can take a few minutes.'
+              )
     })
     return null
   }
@@ -123,7 +129,9 @@ async function prepareEphemeralVmRecipeRequest(
   const preparedRequest: WorktreeCreationRequest = {
     ...request,
     repoId: preparedTarget.setup.repo.id,
-    ...(preparedTarget.checkoutMode === 'provisioned-root'
+    // A cloud computer gets every local branch, so the chosen start point is there.
+    ...(preparedTarget.checkoutMode === 'provisioned-root' ||
+    isCloudComputerRecipe({ id: recipe.recipeId })
       ? { baseBranch: request.baseBranch, compareBaseRef: request.compareBaseRef }
       : getEphemeralVmPortableBaseSelection(request)),
     ephemeralVmRuntimeId: preparedTarget.runtimeId,
@@ -149,7 +157,11 @@ async function prepareEphemeralVmRecipeRequest(
       (await gateVmCreateOnEnvironmentCheck(
         creationId,
         preparedTarget.environmentId,
-        preparedTarget.setup.repo.path
+        preparedTarget.setup.repo.path,
+        // Its code is already copied, so a missing GitHub sign-in shouldn't stop the workspace.
+        isCloudComputerRecipe({ id: recipe.recipeId })
+          ? (check) => check.id !== 'git.fetch'
+          : undefined
       )))
   if (!proceed) {
     await cleanupEphemeralVmRuntimeForFailedCreate(preparedRequest, creationId)

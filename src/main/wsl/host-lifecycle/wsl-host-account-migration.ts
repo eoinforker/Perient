@@ -8,16 +8,16 @@ import {
   type WslHostDeploymentRecord
 } from '../../../shared/remote-runtime/host-store/wsl-host-deployment-store'
 import { execCommand } from '../../ssh/remote-exec/remote-exec-command'
-import { createWslOrcadHostTransport } from '../orcad/wsl-orcad-host-transport'
-import { pinWslHostLinuxUser, withWslHostLinuxUser } from '../orcad/wsl-orcad-host-user'
-import { WslHostAccountChangedError } from '../orcad/wsl-orcad-account-facts'
-import { ORCAD_PUBLIC_KEY_SED } from './wsl-host-ssh-orcad-conflict'
+import { createWslCerudendHostTransport } from '../cerudend/wsl-cerudend-host-transport'
+import { pinWslHostLinuxUser, withWslHostLinuxUser } from '../cerudend/wsl-cerudend-host-user'
+import { WslHostAccountChangedError } from '../cerudend/wsl-cerudend-account-facts'
+import { CERUDEND_PUBLIC_KEY_SED } from './wsl-host-ssh-cerudend-conflict'
 import { E2EE_KEYPAIR_FILENAME } from '../../../shared/remote-runtime/host-store/runtime-e2ee-keypair-file'
 import { quotePosixShell } from '../../../shared/shell/launch/shell-argument-quoting'
 
 /** The scan over `passwd` lines (`getent passwd`; a test seam swaps the source). */
 function accountKeysScript(passwd: string): string {
-  return `${passwd} | while IFS=: read -r _orca_n _ _ _ _ _orca_h _; do _orca_f="$_orca_h/.orca/${E2EE_KEYPAIR_FILENAME}"; [ -n "$_orca_h" ] && [ ! -L "$_orca_h/.orca" ] && [ -f "$_orca_f" ] && [ ! -L "$_orca_f" ] || continue; _orca_k=$(head -c 4096 "$_orca_f" | ${ORCAD_PUBLIC_KEY_SED} | head -n 1); [ -n "$_orca_k" ] && printf '%s %s\\n' "$_orca_n" "$_orca_k"; done`
+  return `${passwd} | while IFS=: read -r _ceruden_n _ _ _ _ _ceruden_h _; do _ceruden_f="$_ceruden_h/.ceruden/${E2EE_KEYPAIR_FILENAME}"; [ -n "$_ceruden_h" ] && [ ! -L "$_ceruden_h/.ceruden" ] && [ -f "$_ceruden_f" ] && [ ! -L "$_ceruden_f" ] || continue; _ceruden_k=$(head -c 4096 "$_ceruden_f" | ${CERUDEND_PUBLIC_KEY_SED} | head -n 1); [ -n "$_ceruden_k" ] && printf '%s %s\\n' "$_ceruden_n" "$_ceruden_k"; done`
 }
 
 // Guest side ends itself too: an abandoned wsl.exe must not leave a root scan running.
@@ -44,7 +44,7 @@ export function accountHoldingKey(output: string, publicKeyB64: string): string 
 
 export type WslPairedAccount = { linuxUser: string; offer: PairingOffer }
 
-/** Reads only: the account whose orcad holds the saved pairing's key, or null. */
+/** Reads only: the account whose cerudend holds the saved pairing's key, or null. */
 export async function findPairedWslAccount(
   userDataPath: string,
   record: WslHostDeploymentRecord,
@@ -58,7 +58,7 @@ export async function findPairedWslAccount(
   }
   const { environmentId } = record
   const signal = AbortSignal.timeout(PROBE_TIMEOUT_MS)
-  const transport = createWslOrcadHostTransport({
+  const transport = createWslCerudendHostTransport({
     target: { kind: 'wsl', id: environmentId, distro, label: distro },
     user: 'root',
     commandLoops: false,

@@ -4,7 +4,7 @@ import { defineFixture } from '../../component-fixtures/component-fixture'
 import { stubBots } from '../../component-fixtures/fixture-bots'
 import { useAppStore } from '@/store'
 import { makeFolderWorkspace } from '@/store/folder-workspaces/folder-workspace.test-fixture'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/ceruden-profiles/constants'
 import { AppRail } from '../app-rail/AppRail'
 import { SidebarBotsSection } from '../bots/SidebarBotsSection'
 import { ConfirmationDialogProvider } from '../dismiss/confirmation/confirmation-dialog'
@@ -23,7 +23,7 @@ import type {
   CerudenTtsrRule
 } from '../native-chat/ceruden-hud/ceruden-hud-types'
 import { CerudenMultiModelFanout } from '../ceruden-triage/CerudenMultiModelFanout'
-import { CerudenBlankCanvas } from './CerudenBlankCanvas'
+import { DesignBoard } from './design/DesignBoard'
 import { PerientMark } from './PerientMark'
 import { DESIGN_BOTS, noop, REPO_WEB, REPOS, worktreeList } from './fixtures/workbench-workspaces'
 import './perient-preview-themes.css'
@@ -154,10 +154,10 @@ const REGION_COMMENTS: readonly ArtifactRegionComment[] = [
 const GENUI_HTML = `<div style="font-family:var(--font-sans);padding:8px;display:grid;gap:10px;">
   <div style="display:flex;justify-content:space-between;align-items:center;">
     <strong style="font-size:13px;">Cerulean AAA Token Audit</strong>
-    <span style="font-family:var(--font-mono);font-size:11px;padding:2px 8px;border-radius:999px;background:#0F4F78;color:#F6F9FC;">8.25:1 AAA</span>
+    <span style="font-family:var(--font-mono);font-size:11px;padding:2px 8px;border-radius:999px;background:#0a6496;color:#F6F9FC;">8.25:1 AAA</span>
   </div>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-    <div style="padding:10px;border-radius:10px;background:#0F4F78;color:#F6F9FC;font-size:11px;"><strong>Primary</strong><div>#0F4F78</div></div>
+    <div style="padding:10px;border-radius:10px;background:#0a6496;color:#F6F9FC;font-size:11px;"><strong>Primary</strong><div>#0a6496</div></div>
     <div style="padding:10px;border-radius:10px;background:#0C3554;color:#7CD0FF;font-size:11px;"><strong>Obsidian</strong><div>#7CD0FF</div></div>
     <div style="padding:10px;border-radius:10px;background:#F4F3EF;color:#16140F;border:1px solid #DDD8CE;font-size:11px;"><strong>Paper</strong><div>#F4F3EF</div></div>
   </div>
@@ -184,7 +184,7 @@ function ArtifactsGenUiScene(): React.JSX.Element {
                 Promo EU20 applies after 19% regional VAT. Verified across 1440, 820, and 390px.
               </p>
               <div className="mt-5 flex items-center gap-2.5">
-                <span className="rounded-full bg-[#0F4F78] px-4 py-2 text-xs font-medium text-[#F6F9FC]">
+                <span className="rounded-full bg-[#0a6496] px-4 py-2 text-xs font-medium text-[#F6F9FC]">
                   Continue to payment
                 </span>
                 <span className="rounded-full border border-[#d6d1c7] px-3.5 py-2 text-xs text-[#3b3730]">
@@ -354,13 +354,13 @@ const settle = (): Promise<void> =>
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 450)))
   })
 
-export const blankCanvasWindow = defineFixture({
+export const designBoardWindow = defineFixture({
   width: 1280,
   setup: setupShell,
   interact: settle,
   render: () => (
-    <CerudenWindowShell variant="daylight" tabTitle="Ceruden Blank Canvas · 4 Hero Directions">
-      <CerudenBlankCanvas initialTitle="Ceruden Launch Explorations" />
+    <CerudenWindowShell variant="daylight" tabTitle="Design">
+      <DesignBoard readPageColors={null} onClose={() => {}} />
     </CerudenWindowShell>
   )
 })

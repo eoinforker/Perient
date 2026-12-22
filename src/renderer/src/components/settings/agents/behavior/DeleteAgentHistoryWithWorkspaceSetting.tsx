@@ -21,10 +21,10 @@ import { useHostSetting, useSettingsHostLabel } from '../../host-scope/use-host-
 import { formatBytes } from '../../../../../../shared/text/format-bytes'
 import {
   getDeleteAgentHistorySearchEntry,
-  getDeleteOrcaChatsSearchEntry
+  getDeleteCerudenChatsSearchEntry
 } from './delete-agent-history-search'
 import { useCodexHistoryDiskUsage } from './use-codex-history-disk-usage'
-import { useOrcaChatHistoryDiskUsage } from './use-orca-chat-history-disk-usage'
+import { useCerudenChatHistoryDiskUsage } from './use-ceruden-chat-history-disk-usage'
 import { matchesSettingsSearch } from '../../search/settings-search'
 import { appStoreActions } from '@/store/actions'
 
@@ -36,18 +36,18 @@ export function DeleteAgentHistoryWithWorkspaceSetting(
 ): React.JSX.Element {
   return (
     <>
-      <DeleteOrcaChatsSwitch {...props} />
+      <DeleteCerudenChatsSwitch {...props} />
       <DeleteCliHistorySwitch {...props} />
     </>
   )
 }
 
-function DeleteOrcaChatsSwitch(props: HistorySettingProps): React.JSX.Element {
+function DeleteCerudenChatsSwitch(props: HistorySettingProps): React.JSX.Element {
   const t = useTranslate()
-  const search = getDeleteOrcaChatsSearchEntry()
+  const search = getDeleteCerudenChatsSearchEntry()
   const hostLabel = useSettingsHostLabel(props.hostScope.target)
   const query = useAppStateValue((state) => state.settingsSearchQuery)
-  const diskUsage = useOrcaChatHistoryDiskUsage(
+  const diskUsage = useCerudenChatHistoryDiskUsage(
     props.hostScope.target,
     matchesSettingsSearch(query, search)
   )
@@ -55,7 +55,7 @@ function DeleteOrcaChatsSwitch(props: HistorySettingProps): React.JSX.Element {
   return (
     <HistoryDeletionSwitch
       {...props}
-      settingKey="deleteOrcaChatsWithWorkspace"
+      settingKey="deleteCerudenChatsWithWorkspace"
       search={search}
       // An older host has only the combined switch: keep it visible so it can still be turned off.
       whenUnsupported={<LegacyCombinedHistorySwitch {...props} />}
@@ -71,7 +71,7 @@ function DeleteOrcaChatsSwitch(props: HistorySettingProps): React.JSX.Element {
               >
                 <SettingsBadge tone="muted" className="wrap-anywhere">
                   {t(
-                    'components.settings.agents.deleteHistoryWithWorkspace.orcaChatHistoryBadge',
+                    'components.settings.agents.deleteHistoryWithWorkspace.cerudenChatHistoryBadge',
                     'Chat history: {{size}}',
                     { size: historySize }
                   )}
@@ -80,8 +80,8 @@ function DeleteOrcaChatsSwitch(props: HistorySettingProps): React.JSX.Element {
             </TooltipTrigger>
             <TooltipContent side="bottom" className="max-w-72">
               {t(
-                'components.settings.agents.deleteHistoryWithWorkspace.orcaChatHistoryTooltip',
-                'Total Orca chat history on {{host}}, including current workspaces.',
+                'components.settings.agents.deleteHistoryWithWorkspace.cerudenChatHistoryTooltip',
+                'Total Ceruden chat history on {{host}}, including current workspaces.',
                 { host: hostLabel }
               )}
             </TooltipContent>
@@ -89,12 +89,12 @@ function DeleteOrcaChatsSwitch(props: HistorySettingProps): React.JSX.Element {
         ) : null
       }
       confirmTitle={t(
-        'components.settings.agents.deleteHistoryWithWorkspace.orcaConfirmTitle',
-        'Delete Orca chats from deleted workspaces?'
+        'components.settings.agents.deleteHistoryWithWorkspace.cerudenConfirmTitle',
+        'Delete Ceruden chats from deleted workspaces?'
       )}
       confirmDescription={t(
-        'components.settings.agents.deleteHistoryWithWorkspace.orcaConfirmDescription',
-        "Orca will delete its chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
+        'components.settings.agents.deleteHistoryWithWorkspace.cerudenConfirmDescription',
+        "Ceruden will delete its chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
       )}
     />
   )
@@ -163,16 +163,16 @@ function DeleteCliHistorySwitch(props: HistorySettingProps): React.JSX.Element {
       )}
       confirmDescription={t(
         'components.settings.agents.deleteHistoryWithWorkspace.cliConfirmDescription',
-        "Orca will delete Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
+        "Ceruden will delete Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
       )}
     />
   )
 }
 
-/** The single switch hosts before the split read: Orca, Claude Code and Codex history together. */
+/** The single switch hosts before the split read: Ceruden, Claude Code and Codex history together. */
 function LegacyCombinedHistorySwitch(props: HistorySettingProps): React.JSX.Element {
   const t = useTranslate()
-  const search = getDeleteOrcaChatsSearchEntry()
+  const search = getDeleteCerudenChatsSearchEntry()
   return (
     <HistoryDeletionSwitch
       {...props}
@@ -185,7 +185,7 @@ function LegacyCombinedHistorySwitch(props: HistorySettingProps): React.JSX.Elem
         ),
         description: t(
           'components.settings.agents.deleteHistoryWithWorkspace.legacyDescription',
-          'Permanently delete Orca, Claude Code and Codex chats when you delete a workspace.'
+          'Permanently delete Ceruden, Claude Code and Codex chats when you delete a workspace.'
         )
       }}
       confirmTitle={t(
@@ -194,7 +194,7 @@ function LegacyCombinedHistorySwitch(props: HistorySettingProps): React.JSX.Elem
       )}
       confirmDescription={t(
         'components.settings.agents.deleteHistoryWithWorkspace.legacyConfirmDescription',
-        "Orca will delete Orca, Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
+        "Ceruden will delete Ceruden, Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
       )}
     />
   )
@@ -213,11 +213,11 @@ function HistoryDeletionSwitch({
 }: HistorySettingProps & {
   settingKey: Extract<
     HostOwnedSettingKey,
-    | 'deleteOrcaChatsWithWorkspace'
+    | 'deleteCerudenChatsWithWorkspace'
     | 'deleteAgentTranscriptsWithWorkspace'
     | 'deleteChatHistoryWithWorkspace'
   >
-  /** What a host that predates this switch shows instead (null hides the row); absent shows "Update Orca". */
+  /** What a host that predates this switch shows instead (null hides the row); absent shows "Update Ceruden". */
   whenUnsupported?: React.JSX.Element | null
   search: { title: string; description: string; keywords: string[] }
   badge?: string
@@ -262,7 +262,7 @@ function HistoryDeletionSwitch({
             setting.state === 'unsupported'
               ? t(
                   'components.settings.agents.deleteHistoryWithWorkspace.unsupported',
-                  'Update Orca on {{host}} to use this setting there.',
+                  'Update Ceruden on {{host}} to use this setting there.',
                   { host: hostLabel }
                 )
               : search.description

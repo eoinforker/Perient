@@ -1,6 +1,6 @@
 // Subscribe through the local renderer bridge.
 
-import type { Page } from '@stablyai/playwright-test'
+import type { Page } from '@playwright/test'
 import type { RuntimeRpcResponse } from '../../../src/shared/remote-runtime/rpc/runtime-rpc-envelope'
 import type { LiveLayoutFeed } from './workspace-layout-oracle-feed'
 

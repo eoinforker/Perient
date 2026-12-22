@@ -1,5 +1,5 @@
-// Settings › MCP servers: the picked host's servers by where they come from. Yours (added in Orca),
-// From plugins, and In your agents (set up inside an agent, with Move to Orca).
+// Settings › MCP servers: the picked host's servers by where they come from. Yours (added in Ceruden),
+// From plugins, and In your agents (set up inside an agent, with Move to Ceruden).
 import React, { useRef, useState } from 'react'
 import { Loader2, RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
@@ -42,6 +42,7 @@ import { McpServerSignInDialog, type McpSignInServer } from './McpServerSignInDi
 import { McpServersAddDialog } from './McpServersAddDialog'
 import { McpEmptyHost } from './McpEmptyHost'
 import { showMcpServerChangeToast } from './mcp-server-change-toast'
+import { AgentApprovalsGroup } from './approvals/AgentApprovalsGroup'
 import { useMountedRef } from '@/hooks/useMountedRef'
 
 const LOCAL: RuntimeClientTarget = { kind: 'local' }
@@ -194,16 +195,16 @@ export function McpServersPane({
       }
       const title =
         mode === 'copy'
-          ? t('settings.mcpServers.found.copied', 'Copied {{name}} to Orca', {
+          ? t('settings.mcpServers.found.copied', 'Copied {{name}} to Ceruden', {
               name: mcpServerTitle(servers[0]?.name ?? '')
             })
           : imported === 1
-            ? t('settings.mcpServers.found.moved', 'Moved {{name}} to Orca', {
+            ? t('settings.mcpServers.found.moved', 'Moved {{name}} to Ceruden', {
                 name: mcpServerTitle(servers[0]?.name ?? '')
               })
-            : t('settings.mcpServers.found.movedMany', 'Moved {{count}} servers to Orca', {
+            : t('settings.mcpServers.found.movedMany', 'Moved {{count}} servers to Ceruden', {
                 count: imported,
-                defaultValue_one: 'Moved {{count}} server to Orca'
+                defaultValue_one: 'Moved {{count}} server to Ceruden'
               })
       await showMcpServerChangeToast(target, title)
     })()
@@ -235,22 +236,22 @@ export function McpServersPane({
     )
     const ok = await confirm({
       title: one
-        ? t('settings.mcpServers.move.title', 'Move {{name}} to Orca?', {
+        ? t('settings.mcpServers.move.title', 'Move {{name}} to Ceruden?', {
             name: mcpServerTitle(one.name)
           })
-        : t('settings.mcpServers.move.allTitle', 'Move {{count}} servers to Orca?', {
+        : t('settings.mcpServers.move.allTitle', 'Move {{count}} servers to Ceruden?', {
             count: servers.length,
-            defaultValue_one: 'Move {{count}} server to Orca?'
+            defaultValue_one: 'Move {{count}} server to Ceruden?'
           }),
       description: one
         ? t(
             'settings.mcpServers.move.line',
-            'Add or reuse this host’s server entry. Orca tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.',
+            'Add or reuse this host’s server entry. Ceruden tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.',
             { agents: agentNames }
           )
         : t(
             'settings.mcpServers.move.allLine',
-            'Move one server at a time, stopping on failure. Orca adds or reuses each host entry and tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.',
+            'Move one server at a time, stopping on failure. Ceruden adds or reuses each host entry and tries to remove eligible copies from the settings for {{agents}}. It backs up each file before editing it.',
             { agents: agentNames }
           ),
       confirmLabel: t('settings.mcpServers.move.confirm', 'Move')
@@ -298,7 +299,7 @@ export function McpServersPane({
               disabled={moving.size > 0}
               onClick={() => void move(movable)}
             >
-              {t('settings.mcpServers.found.moveAll', 'Move all to Orca')}
+              {t('settings.mcpServers.found.moveAll', 'Move all to Ceruden')}
             </Button>
           ) : undefined
         }
@@ -350,11 +351,7 @@ export function McpServersPane({
             {t(
               'settings.mcpServers.empty.copyProgress',
               'Copying servers from {{host}} ({{done}} of {{total}})… Saved keys and sign-ins aren’t copied.',
-              {
-                host: copyProgress.fromHost,
-                done: copyProgress.done,
-                total: copyProgress.total
-              }
+              { ...copyProgress, host: copyProgress.fromHost }
             )}
           </span>
         </div>
@@ -395,6 +392,7 @@ export function McpServersPane({
           {firstRun ? null : foundGroup}
         </>
       )}
+      <AgentApprovalsGroup target={target} servers={list.servers} />
       <McpServersAddDialog
         target={target}
         servers={list.servers}

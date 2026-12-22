@@ -1,6 +1,6 @@
 import {
   claimHostMallocTunables,
-  dropInheritedOrcaIdentityEnv,
+  dropInheritedCerudenIdentityEnv,
   withHostProcessBootstrap
 } from '../ipc/pty/host-env/host-process-bootstrap'
 import { parseArgs } from './launch/daemon-command-arguments'
@@ -58,7 +58,7 @@ import { setDaemonProcessName } from './daemon-process-name'
 async function main(): Promise<void> {
   withHostProcessBootstrap('daemon-entry', (host) => {
     claimHostMallocTunables(host)
-    dropInheritedOrcaIdentityEnv(host)
+    dropInheritedCerudenIdentityEnv(host)
   })
   // The parent closes startup stderr after readiness; later EPIPE errors must not kill the daemon.
   process.stderr.on('error', () => {})
@@ -97,7 +97,7 @@ async function main(): Promise<void> {
   const runtimeDir = dirname(tokenPath)
   const ownerFilePath = terminalHostOwnerFilePath(runtimeDir)
   startDaemonScopeDeathWatch({ daemonScope, ownerFilePath, log })
-  // Detached orca-terminal-host lives alongside daemon endpoints in its own scope so PTYs survive upgrades.
+  // Detached ceruden-terminal-host lives alongside daemon endpoints in its own scope so PTYs survive upgrades.
   const hostScopeController = createTerminalHostScopeController({
     daemonScope,
     ownerId: process.platform === 'linux' ? null : launchNonce,
@@ -183,7 +183,7 @@ async function main(): Promise<void> {
   process.on('SIGINT', () => void shutdown('SIGINT'))
 
   // Inject verdicts for e2e: fabricating macOS audit-session death requires privileged PAM teardown.
-  const e2eProbeFile = process.env.ORCA_E2E_LOGIN_SESSION_PROBE_FILE
+  const e2eProbeFile = process.env.CERUDEN_E2E_LOGIN_SESSION_PROBE_FILE
   const readE2eVerdict = (): string => {
     try {
       return readFileSync(e2eProbeFile as string, 'utf8').trim()
@@ -241,8 +241,8 @@ async function main(): Promise<void> {
     providerSpawn:
       process.platform === 'darwin' &&
       process.ppid === 1 &&
-      process.env.ORCA_PROVIDER_HOST === '1' &&
-      process.execPath.endsWith('/Orca Agents.app/Contents/MacOS/Orca Agents'),
+      process.env.CERUDEN_PROVIDER_HOST === '1' &&
+      process.execPath.endsWith('/Ceruden Agents.app/Contents/MacOS/Ceruden Agents'),
     ...(pidPath ? { pidPath } : {}),
     ...(launchNonce ? { launchNonce } : {}),
     ...(pidPath ? { startedAtMs } : {}),
@@ -315,8 +315,8 @@ async function main(): Promise<void> {
   }
 }
 
-// Tests and build-orcad.mjs load checks import this module without starting a daemon.
-const isDirectExecution = !process.env.VITEST && !process.env.ORCA_DAEMON_ENTRY_LOAD_CHECK
+// Tests and build-cerudend.mjs load checks import this module without starting a daemon.
+const isDirectExecution = !process.env.VITEST && !process.env.CERUDEN_DAEMON_ENTRY_LOAD_CHECK
 if (isDirectExecution) {
   main().catch((err) => {
     console.error('[daemon] Fatal:', err)

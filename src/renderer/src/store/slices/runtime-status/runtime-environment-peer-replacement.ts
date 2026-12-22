@@ -1,12 +1,12 @@
 import {
-  getOrcadSshDeployment,
+  getCerudendSshDeployment,
   isWslHostRuntimeEnvironment,
   type PublicKnownRuntimeEnvironment
 } from '../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 
 type CatalogEnvironment = Pick<
   PublicKnownRuntimeEnvironment,
-  'id' | 'createdAt' | 'pairingRevision' | 'orcadDeployment' | 'hostKeyFingerprint'
+  'id' | 'createdAt' | 'pairingRevision' | 'cerudendDeployment' | 'hostKeyFingerprint'
 >
 
 /** Ids whose pairing rotated since the previous catalog. */
@@ -31,12 +31,12 @@ function sameRegistration(
   after: CatalogEnvironment | undefined
 ): boolean {
   // Hand-paired replacement requires both saved keys; without them identity cannot be proven.
-  if (before && after && !before.orcadDeployment && !after.orcadDeployment) {
+  if (before && after && !before.cerudendDeployment && !after.cerudendDeployment) {
     return Boolean(before.hostKeyFingerprint && after.hostKeyFingerprint)
   }
   // A WSL pairing repair keeps its distro: the same registration, so the host key decides.
-  const leftWsl = before && isWslHostRuntimeEnvironment(before) ? before.orcadDeployment : null
-  const rightWsl = after && isWslHostRuntimeEnvironment(after) ? after.orcadDeployment : null
+  const leftWsl = before && isWslHostRuntimeEnvironment(before) ? before.cerudendDeployment : null
+  const rightWsl = after && isWslHostRuntimeEnvironment(after) ? after.cerudendDeployment : null
   if (leftWsl || rightWsl) {
     return Boolean(
       leftWsl &&
@@ -46,8 +46,8 @@ function sameRegistration(
       (!leftWsl.distroId || !rightWsl.distroId || leftWsl.distroId === rightWsl.distroId)
     )
   }
-  const left = before && getOrcadSshDeployment(before)
-  const right = after && getOrcadSshDeployment(after)
+  const left = before && getCerudendSshDeployment(before)
+  const right = after && getCerudendSshDeployment(after)
   return Boolean(
     left &&
     right &&

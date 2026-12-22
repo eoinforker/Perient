@@ -1,12 +1,5 @@
-import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  formatDateRange,
-  getDailySegments,
-  getDailyTotal,
-  OrcaLogo,
-  PerientLogo
-} from './share-card-utils'
+import { formatDateRange, getDailySegments, getDailyTotal } from './share-card-utils'
 
 describe('formatDateRange', () => {
   afterEach(() => {
@@ -44,15 +37,5 @@ describe('getDailySegments', () => {
       expect(stacked).toBe(getDailyTotal(day))
     }
     expect(getDailyTotal(codexDay)).toBe(1_200)
-  })
-})
-
-describe('PerientLogo', () => {
-  it('renders PerientMark with a dark cutout and preserves the OrcaLogo alias', () => {
-    expect(OrcaLogo).toBe(PerientLogo)
-    const markup = renderToStaticMarkup(PerientLogo())
-    expect(markup).toContain('viewBox="0 0 24 24"')
-    expect(markup).toContain('--perient-mark-cutout:#111111')
-    expect(markup).toContain('M4.6 2.8L9.4 6.5H14.6L19.4 2.8')
   })
 })

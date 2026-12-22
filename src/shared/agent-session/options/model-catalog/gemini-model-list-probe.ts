@@ -12,7 +12,8 @@ export type GeminiListedModel = {
   isDefault?: boolean
 }
 
-const HEADER_RULE = /^[\s=+─━═│|┼┬┴├┤┌┐└┘-]+$/
+const HEADER_RULE =
+  /^[\s=+\u2500\u2501\u2550\u2502|\u253c\u252c\u2534\u251c\u2524\u250c\u2510\u2514\u2518-]+$/
 const HEADER_OR_MARKER_WORDS = new Set([
   'model',
   'models',
@@ -175,9 +176,9 @@ function parseGeminiModelLine(rawLine: string): GeminiListedModel | null {
     return buildModelFromColumns(columns)
   }
 
-  if (body.includes('|') || body.includes('│')) {
-    const stripped = body.replace(/^[|│]+/, '').replace(/[|│]+$/, '')
-    const columns = stripped.split(/[|│]/).map((cell) => cell.trim())
+  if (body.includes('|') || body.includes('\u2502')) {
+    const stripped = body.replace(/^[|\u2502]+/, '').replace(/[|\u2502]+$/, '')
+    const columns = stripped.split(/[|\u2502]/).map((cell) => cell.trim())
     if (columns.length > 0 && columns[0]) {
       return buildModelFromColumns(columns)
     }

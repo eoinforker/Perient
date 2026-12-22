@@ -1,10 +1,10 @@
-import { OrcaRuntimeWithApplyLayout } from './terminal-layout-application'
+import { CerudenRuntimeWithApplyLayout } from './terminal-layout-application'
 
 export type MobileSubscribeOptions = {
   intent?: 'user'
 }
 
-export abstract class OrcaRuntimeWithHandleMobileSubscribe extends OrcaRuntimeWithApplyLayout {
+export abstract class CerudenRuntimeWithHandleMobileSubscribe extends CerudenRuntimeWithApplyLayout {
   protected abstract handleMobileSubscribeInternal(
     ptyId: string,
     clientId: string,

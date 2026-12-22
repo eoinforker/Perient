@@ -1,9 +1,9 @@
 import { Platform, StyleSheet } from 'react-native'
 
-// Orca Mobile foundations, copied from the Paper file "Orca Mobile" (Foundations page).
+// Ceruden Mobile foundations, copied from the Paper file "Ceruden Mobile" (Foundations page).
 // Values are Paper's as drawn; the board each group comes from is named above it.
 
-// Color: semantic tokens aligned with Perient Daylight (light) and Perient Hazel (dark).
+// Color: semantic tokens, matching src/theme/mobile-theme.ts in light and dark.
 export const lightColors = {
   background: '#FFFFFF',
   backgroundGrouped: '#F0EDE6',
@@ -18,15 +18,15 @@ export const lightColors = {
   separator: '#DDD8CD',
   input: '#CFC9BC',
   borderStrong: '#B7B0A1',
-  primary: '#0F4F78',
+  primary: '#0A76AA',
   primaryForeground: '#F6F9FC',
-  brand: '#0C3554',
-  brandPressed: '#092B1B',
-  brandSubtle: '#EAF2ED',
-  brandSubtlePressed: '#D7E7DD',
-  brandBorder: '#9EC2AD',
-  brandRing: '#5C9375',
-  brandText: '#0F4F78',
+  brand: '#0A76AA',
+  brandPressed: '#0A547C',
+  brandSubtle: '#E7F3F9',
+  brandSubtlePressed: '#D2E8F3',
+  brandBorder: '#9CCBE2',
+  brandRing: '#4F9FC4',
+  brandText: '#0A76AA',
   brandForeground: '#F6F9FC',
   overlay: 'rgba(22, 20, 15, 0.56)',
   success: '#13683F',
@@ -47,8 +47,50 @@ export const lightColors = {
 export type UiColorName = keyof typeof lightColors
 export type UiColors = Readonly<Record<UiColorName, string>>
 
-// Dark mode: Perient Hazel walnut surfaces with cream primary ink and forest/chartreuse brand accent.
+// Dark mode: night surfaces, a cream primary and the cerulean brand accent.
 export const darkColors: UiColors = {
+  background: '#0B0F13',
+  backgroundGrouped: '#0B0F13',
+  card: '#12181E',
+  popover: '#182028',
+  foreground: '#F4F0E6',
+  mutedForeground: '#A7B2BA',
+  faintForeground: '#8B98A2',
+  fill: '#A7C8DC14',
+  fillHover: '#A7C8DC1F',
+  fillPressed: '#A7C8DC29',
+  separator: '#232C34',
+  input: '#34424E',
+  borderStrong: '#4A5B69',
+  primary: '#F4F0E6',
+  primaryForeground: '#0B0F13',
+  brand: '#17A0DF',
+  brandPressed: '#0F86C0',
+  brandSubtle: '#10242F',
+  brandSubtlePressed: '#143141',
+  brandBorder: '#1F5470',
+  brandRing: '#3F8DB2',
+  brandText: '#17A0DF',
+  brandForeground: '#0B0F13',
+  overlay: 'rgba(4, 7, 10, 0.88)',
+  success: '#67C6FF',
+  successSubtle: '#10242F',
+  successText: '#7CD0FF',
+  warning: '#FFC53D',
+  warningSubtle: '#302008',
+  warningText: '#FFCA16',
+  warningForeground: '#4F3422',
+  danger: '#E5484D',
+  dangerSubtle: '#3B1219',
+  dangerText: '#FF9592',
+  info: '#0090FF',
+  infoSubtle: '#0D2847',
+  infoText: '#70B8FF'
+}
+
+// Hazel: dark mode on warm walnut surfaces.
+export const hazelColors: UiColors = {
+  ...darkColors,
   background: '#14110B',
   backgroundGrouped: '#14110B',
   card: '#1B1710',
@@ -64,28 +106,8 @@ export const darkColors: UiColors = {
   borderStrong: '#5E513B',
   primary: '#F3E9D2',
   primaryForeground: '#17130B',
-  brand: '#0C3554',
-  brandPressed: '#12492F',
-  brandSubtle: '#12291D',
-  brandSubtlePressed: '#193929',
-  brandBorder: '#24583D',
-  brandRing: '#4E8D65',
-  brandText: '#7CD0FF',
-  brandForeground: '#7CD0FF',
   overlay: 'rgba(10, 8, 5, 0.88)',
-  success: '#67C6FF',
-  successSubtle: '#162814',
-  successText: '#C7F27A',
-  warning: '#FFC53D',
-  warningSubtle: '#302008',
-  warningText: '#FFCA16',
-  warningForeground: '#4F3422',
-  danger: '#E5484D',
-  dangerSubtle: '#3B1219',
-  dangerText: '#FF9592',
-  info: '#0090FF',
-  infoSubtle: '#0D2847',
-  infoText: '#70B8FF'
+  brandForeground: '#17130B'
 }
 
 // Space: 4 pt grid. Inside a group 4–12, between groups 24–32. 10, 11 and 13 exist for control heights.

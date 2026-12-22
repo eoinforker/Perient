@@ -72,8 +72,8 @@ export function bindDeferredColdRestoreAndSnapshot(session: ConnectPanePtySessio
       ? {
           ...env,
           ...session.paneIdentityEnv,
-          ...(env.ORCA_AGENT_LAUNCH_TOKEN
-            ? { ORCA_AGENT_LAUNCH_TOKEN: env.ORCA_AGENT_LAUNCH_TOKEN }
+          ...(env.CERUDEN_AGENT_LAUNCH_TOKEN
+            ? { CERUDEN_AGENT_LAUNCH_TOKEN: env.CERUDEN_AGENT_LAUNCH_TOKEN }
             : {})
         }
       : undefined

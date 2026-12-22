@@ -40,7 +40,7 @@ type Props = {
 type SetupError =
   | { message: string }
   | { kind: 'load' | 'download' | 'select' | 'update' }
-  /** The computer, or the server it reaches, needs a newer Orca for voice setup from a phone. */
+  /** The computer, or the server it reaches, needs a newer Ceruden for voice setup from a phone. */
   | { kind: 'host-update' }
 
 function setupErrorMessage(
@@ -198,7 +198,7 @@ export function MobileDictationSetupSheet({ visible, client, onClose, onReady }:
         <Text style={styles.subtitle}>
           {t(
             'components.dictationSetupSheet.description',
-            'Download or pick a model and enable dictation on the paired computer — all from here.'
+            'Download or pick a model and enable dictation on the paired computer, all from here.'
           )}
         </Text>
 

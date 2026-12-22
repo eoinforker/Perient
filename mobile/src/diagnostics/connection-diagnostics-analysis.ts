@@ -10,7 +10,7 @@ import { refusedCredentialNextStep, relayDialFailure } from './connection-diagno
 export type ConnectionDiagnosis = {
   likelyCause: string
   nextStep: string
-  reportability: 'none' | 'orca-relay'
+  reportability: 'none' | 'ceruden-relay'
 }
 
 function makeDiagnosis(
@@ -84,12 +84,12 @@ function diagnoseFailure(
         ? t('diagnostics.analysis.relayUnavailable', 'Relay service was temporarily unavailable.')
         : t(
             'diagnostics.analysis.relayUnavailableRetry',
-            'Relay service was temporarily unavailable and asked Orca to retry in {{delay}}.',
+            'Relay service was temporarily unavailable and asked Ceruden to retry in {{delay}}.',
             { delay: formatDelay(retryMs) }
           ),
       t(
         'diagnostics.analysis.keepOpenRetryAuto',
-        'Keep Orca open; recovery should retry automatically.'
+        'Keep Ceruden open; recovery should retry automatically.'
       )
     )
   }
@@ -108,7 +108,7 @@ function diagnoseFailure(
       ),
       t(
         'diagnostics.analysis.suspendedDialNextStep',
-        'Orca is re-dialing to check the connection. Keep the app open while it retries.'
+        'Ceruden is re-dialing to check the connection. Keep the app open while it retries.'
       )
     )
   }
@@ -130,9 +130,9 @@ function diagnoseFailure(
       ),
       t(
         'diagnostics.analysis.livenessTimeoutNextStep',
-        'Orca closed the stale session and started recovery.'
+        'Ceruden closed the stale session and started recovery.'
       ),
-      relayLiveness ? 'orca-relay' : 'none'
+      relayLiveness ? 'ceruden-relay' : 'none'
     )
   }
 
@@ -141,9 +141,11 @@ function diagnoseFailure(
       t('diagnostics.analysis.relaySessionFailed', 'The active Relay session closed unexpectedly.'),
       t(
         'diagnostics.analysis.relaySessionFailedNextStep',
-        'Orca started Relay recovery; the event history includes the cell close reason.'
+        'Ceruden started Relay recovery; the event history includes the cell close reason.'
       ),
-      failure?.code === 'relay-session-failed' && failure.path === 'relay' ? 'orca-relay' : 'none'
+      failure?.code === 'relay-session-failed' && failure.path === 'relay'
+        ? 'ceruden-relay'
+        : 'none'
     )
   }
 
@@ -174,7 +176,7 @@ function diagnoseFailure(
       args.pendingPath === 'relay'
         ? t(
             'diagnostics.analysis.relayRecoveryInProgress',
-            'Relay recovery is in progress; keep Orca open while it retries.'
+            'Relay recovery is in progress; keep Ceruden open while it retries.'
           )
         : t(
             'diagnostics.analysis.checkNetworkAndDesktop',
@@ -187,11 +189,11 @@ function diagnoseFailure(
     return makeDiagnosis(
       t(
         'diagnostics.analysis.handshakeTimeout',
-        'The endpoint opened, but the encrypted Orca handshake did not finish.'
+        'The endpoint opened, but the encrypted Ceruden handshake did not finish.'
       ),
       t(
         'diagnostics.analysis.handshakeTimeoutNextStep',
-        'Confirm the desktop is running a compatible Orca version and retry.'
+        'Confirm the desktop is running a compatible Ceruden version and retry.'
       )
     )
   }
@@ -229,7 +231,7 @@ export function getReportableConnectionIncidentId(args: DiagnoseConnectionArgs):
     return null
   }
   return diagnoseFailure(args, selected.entry, diagnosticEvidence(selected.entry), noopTranslate)
-    .reportability === 'orca-relay'
+    .reportability === 'ceruden-relay'
     ? selected.entry.id
     : null
 }

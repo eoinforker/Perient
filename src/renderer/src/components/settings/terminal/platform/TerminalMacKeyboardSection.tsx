@@ -24,7 +24,7 @@ export function TerminalMacKeyboardSection({
   const detectedLayout = useDetectedOptionAsAlt()
   const detectedLayoutLabel =
     detectedLayout === 'us'
-      ? t('settings.terminal.optionLayoutAlt', 'ABC or U.S. — Option sends Alt/Esc sequences')
+      ? t('settings.terminal.optionLayoutAlt', 'ABC or U.S., Option sends Alt/Esc sequences')
       : detectedLayout === 'non-us'
         ? t(
             'settings.terminal.optionLayoutCompose',
@@ -32,7 +32,7 @@ export function TerminalMacKeyboardSection({
           )
         : t(
             'settings.terminal.optionLayoutUnknown',
-            'unknown layout — Option composes characters (safe default)'
+            'unknown layout, Option composes characters (safe default)'
           )
 
   return (
@@ -75,7 +75,7 @@ export function TerminalMacKeyboardSection({
             settings.terminalMacOptionAsAlt === 'auto'
               ? t(
                   'auto.components.settings.TerminalPane.d21c493808',
-                  'Auto — detected: {{value0}}.',
+                  'Auto: detected: {{value0}}.',
                   {
                     value0: detectedLayoutLabel
                   }

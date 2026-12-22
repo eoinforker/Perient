@@ -47,7 +47,7 @@ export function RunTargetRow({
   const showDetail = stacked && Boolean(displayDetail)
   const tooltipText =
     displayDetail && description && description !== displayDetail
-      ? `${displayDetail} — ${description}`
+      ? `${displayDetail} · ${description}`
       : displayDetail || description || ''
 
   const row = (

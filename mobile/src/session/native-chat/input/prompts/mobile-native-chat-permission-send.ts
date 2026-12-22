@@ -76,7 +76,7 @@ export function useMobileNativeChatPermissionSend(args: {
         args.onSendError(
           translate(
             'chat.promptSend.responseUnconfirmed',
-            'Response unconfirmed — check chat before retrying'
+            'Response unconfirmed: check chat before retrying'
           )
         )
       } else if (outcome === 'rejected') {

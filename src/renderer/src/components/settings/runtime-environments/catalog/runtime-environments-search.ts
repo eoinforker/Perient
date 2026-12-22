@@ -8,11 +8,11 @@ export const getRuntimeEnvironmentsSearchEntry = createLocalizedCatalog(
   (): SettingsSearchEntry => ({
     title: translate(
       'auto.components.settings.runtime.environments.search.24cc0a2244',
-      'Remote Orca servers'
+      'Remote Ceruden servers'
     ),
     description: translate(
       'auto.components.settings.runtime.environments.search.addShareDefault',
-      'Add a remote Orca server, share this computer, or choose where new projects open.'
+      'Add a remote Ceruden server, share this computer, or choose where new projects open.'
     ),
     keywords: [
       ...translateSearchKeyword(
@@ -74,7 +74,7 @@ export const getRuntimeEnvironmentsSearchEntry = createLocalizedCatalog(
       ),
       ...translateSearchKeyword(
         'auto.components.settings.managedServers.search.title',
-        'Orca on your SSH hosts'
+        'Ceruden on your SSH hosts'
       ),
       ...translateSearchKeyword('auto.components.settings.managedServers.search.keywordSsh', 'ssh'),
       ...translateSearchKeyword(
@@ -94,6 +94,8 @@ export const getRuntimeEnvironmentsSearchEntry = createLocalizedCatalog(
         'auto.components.settings.managedServers.search.keywordFormerName',
         'managed servers'
       ),
+      ...translateSearchKeyword('cloudComputer.section.title', 'Cloud computers'),
+      ...translateSearchKeyword('cloudComputer.key.label', 'Boat key'),
       // Index machine-name fields mounted by Share this computer.
       ...getMachineNameSearchKeywords()
     ]
@@ -104,11 +106,11 @@ export const getWebRuntimeEnvironmentsSearchEntry = createLocalizedCatalog(
   (): SettingsSearchEntry => ({
     title: translate(
       'auto.components.settings.runtime.environments.search.24cc0a2244',
-      'Remote Orca servers'
+      'Remote Ceruden servers'
     ),
     description: translate(
       'auto.components.settings.runtime.environments.search.baec27aa8f',
-      'Connect this browser to a saved Orca server.'
+      'Connect this browser to a saved Ceruden server.'
     ),
     keywords: [
       ...translateSearchKeyword(

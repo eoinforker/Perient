@@ -44,8 +44,8 @@ export function RichMobileCompanionOverlay({
     : isNorth
       ? 'rgb(153 218 238 / 0.13)'
       : 'rgb(255 243 214 / 0.095)'
-  const dot = isLight ? '#0f4f78' : isNorth ? '#99daee' : '#67c6ff'
-  const accentBg = isNorth ? '#15404d' : '#0f4f78'
+  const dot = isLight ? '#0a6496' : isNorth ? '#99daee' : '#67c6ff'
+  const accentBg = isNorth ? '#15404d' : '#0a6496'
   const accentFg = isLight ? '#f6f9fc' : isNorth ? '#d4f3fc' : '#67c6ff'
   const sendBg = isLight ? '#161410' : isNorth ? '#e0f1fb' : '#f5f0e5'
   const sendFg = isLight ? '#fbfaf7' : isNorth ? '#091216' : '#13110d'

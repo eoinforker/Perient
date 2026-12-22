@@ -37,7 +37,7 @@ export function renderShoulderGuide(input: ShoulderGuideInput): string {
   const roleLabel = isWrite ? 'READ-WRITE (write)' : 'READ-ONLY (read)'
 
   const lines: string[] = [
-    `Perient Over-the-Shoulder Share: ${input.label}`,
+    `Ceruden Over-the-Shoulder Share: ${input.label}`,
     `Access: ${roleLabel}`,
     `TTL remaining: ${remaining} (expires ${expiresIso})`,
     '',

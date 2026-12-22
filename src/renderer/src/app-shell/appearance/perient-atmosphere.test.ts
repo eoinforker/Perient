@@ -10,6 +10,7 @@ import {
   PERIENT_ATMOSPHERES,
   PERIENT_DAYLIGHT_THEME_ID,
   PERIENT_HAZEL_THEME_ID,
+  PERIENT_NIGHT_THEME_ID,
   PERIENT_MOSS_THEME_ID,
   PERIENT_NORTH_THEME_ID,
   PERIENT_PAPER_THEME_ID,
@@ -37,7 +38,7 @@ function makeTerminalTheme(
 
 const RENAMED_TERMINAL_THEMES: PluginTerminalThemeRegistration[] = [
   makeTerminalTheme(PERIENT_DAYLIGHT_THEME_ID, 'Perient Daylight', 'light', '#fdfcfa'),
-  makeTerminalTheme(PERIENT_HAZEL_THEME_ID, 'Perient Hazel', 'dark', '#14110b'),
+  makeTerminalTheme(PERIENT_NIGHT_THEME_ID, 'Ceruden Night', 'dark', '#0b0f13'),
   makeTerminalTheme(PERIENT_NORTH_THEME_ID, 'Perient North', 'dark', '#081015'),
   makeTerminalTheme(PERIENT_WISTERIA_THEME_ID, 'Perient Wisteria', 'dark', '#151529'),
   makeTerminalTheme(PERIENT_PAPER_THEME_ID, 'Paper', 'light', '#ffffff'),
@@ -51,23 +52,24 @@ afterEach(() => {
 })
 
 describe('perient-atmosphere', () => {
-  it('exposes all 6 bundled themes plus split with 3 quick-bar swatches', () => {
+  it('exposes all 7 bundled themes plus split with 3 quick-bar swatches', () => {
     expect(PERIENT_ATMOSPHERES.map((item) => item.id)).toEqual([
       'daylight',
-      'hazel',
+      'night',
       'split',
+      'hazel',
       'north',
       'wisteria',
       'paper',
       'moss'
     ])
-    expect(PERIENT_QUICK_ATMOSPHERES.map((item) => item.id)).toEqual(['daylight', 'hazel', 'split'])
-    expect(new Set(PERIENT_ATMOSPHERES.map((item) => item.pluginThemeId)).size).toBe(6)
+    expect(PERIENT_QUICK_ATMOSPHERES.map((item) => item.id)).toEqual(['daylight', 'night', 'split'])
+    expect(new Set(PERIENT_ATMOSPHERES.map((item) => item.pluginThemeId)).size).toBe(7)
     expect(isPerientAtmosphereId('wisteria')).toBe(true)
     expect(isPerientAtmosphereId('unknown')).toBe(false)
   })
 
-  it('resolves all 6 bundled themes, split, and explicit daylight/hazel plugin IDs', () => {
+  it('resolves all 7 bundled themes, split, and explicit daylight/night plugin IDs', () => {
     expect(resolvePerientAtmosphere({ dark: false, splitSheet: false })).toBe('daylight')
     expect(
       resolvePerientAtmosphere({
@@ -83,7 +85,22 @@ describe('perient-atmosphere', () => {
         splitSheet: false
       })
     ).toBe('paper')
-    expect(resolvePerientAtmosphere({ dark: true, splitSheet: false })).toBe('hazel')
+    expect(resolvePerientAtmosphere({ dark: true, splitSheet: false })).toBe('night')
+    expect(
+      resolvePerientAtmosphere({
+        dark: true,
+        pluginAppThemeDark: PERIENT_NIGHT_THEME_ID,
+        splitSheet: false
+      })
+    ).toBe('night')
+    expect(resolvePerientAtmosphere({ dark: true, splitSheet: true })).toBe('split')
+    expect(
+      resolvePerientAtmosphere({
+        dark: true,
+        pluginAppThemeDark: PERIENT_NIGHT_THEME_ID,
+        splitSheet: true
+      })
+    ).toBe('split')
     expect(
       resolvePerientAtmosphere({
         dark: true,
@@ -91,14 +108,6 @@ describe('perient-atmosphere', () => {
         splitSheet: false
       })
     ).toBe('hazel')
-    expect(resolvePerientAtmosphere({ dark: true, splitSheet: true })).toBe('split')
-    expect(
-      resolvePerientAtmosphere({
-        dark: true,
-        pluginAppThemeDark: PERIENT_HAZEL_THEME_ID,
-        splitSheet: true
-      })
-    ).toBe('split')
     expect(
       resolvePerientAtmosphere({
         dark: true,
@@ -184,7 +193,7 @@ describe('perient-atmosphere', () => {
     const moss = buildPerientAtmosphereUpdate('moss', {
       currentTheme: 'dark',
       terminalSettings: {
-        terminalThemeDark: PERIENT_HAZEL_THEME_ID,
+        terminalThemeDark: PERIENT_NIGHT_THEME_ID,
         terminalThemeLight: PERIENT_PAPER_THEME_ID,
         terminalPluginPalettes: [
           { id: PERIENT_PAPER_THEME_ID, colors: { background: '#ffffff', foreground: '#16140f' } }
@@ -227,7 +236,7 @@ describe('perient-atmosphere', () => {
     expect(window.localStorage.getItem('perient.splitSheet.v1')).toBe('true')
     expect(updateSettings).toHaveBeenCalledWith({
       pluginAppThemeDark: null,
-      terminalThemeDark: PERIENT_HAZEL_THEME_ID
+      terminalThemeDark: PERIENT_NIGHT_THEME_ID
     })
 
     updateSettings.mockClear()

@@ -20,7 +20,7 @@ import { createUnconfirmedSendDeadlines } from './unconfirmed-send-deadlines'
 export function unconfirmedSendMessage(): string {
   return translate(
     'chat.sendError.deliveryUnconfirmed',
-    'Delivery unconfirmed — check chat before retrying'
+    'Delivery unconfirmed: check chat before retrying'
   )
 }
 

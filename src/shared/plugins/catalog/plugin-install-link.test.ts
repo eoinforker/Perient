@@ -9,13 +9,13 @@ import {
 import { hasOfficialPluginPublisher } from './plugin-marketplace'
 
 describe('plugin-install-link', () => {
-  it.each(['ceruden', 'cerufox', 'perient', 'orca'])(
+  it.each(['ceruden', 'cerufox', 'perient', 'ceruden'])(
     'parses %s://plugins/<publisher.id> links for official and community catalogs',
     (scheme) => {
-      const officialUrl = `${scheme}://plugins/stablyai.orca-excalidraw`
+      const officialUrl = `${scheme}://plugins/eoinforker.ceruden-excalidraw`
       expect(isPluginInstallLinkArgument(officialUrl)).toBe(true)
       expect(parsePluginInstallLink(officialUrl)).toEqual({
-        pluginKey: 'stablyai.orca-excalidraw',
+        pluginKey: 'eoinforker.ceruden-excalidraw',
         catalog: { kind: 'official' }
       })
 
@@ -29,7 +29,7 @@ describe('plugin-install-link', () => {
   )
 
   it('extracts plugin links from argv while preserving oversize inputs for error handling', () => {
-    const link = 'ceruden://plugins/stablyai.orca-ayu?catalog=official'
+    const link = 'ceruden://plugins/eoinforker.ceruden-ayu?catalog=official'
     expect(pluginInstallLinkFromArguments(['ceruden', '--flag', link])).toBe(link)
 
     const oversized = `ceruden://plugins/acme.${'a'.repeat(PLUGIN_INSTALL_LINK_MAX_LENGTH)}`
@@ -45,12 +45,12 @@ describe('plugin-install-link', () => {
     expect(parsePluginInstallLink('ceruden://plugins/bad-key')).toBeNull()
     expect(parsePluginInstallLink('ceruden://plugins/acme.tool?extra=1')).toBeNull()
     expect(
-      parsePluginInstallLink('ceruden://plugins/stablyai.orca-ayu?catalog=community')
+      parsePluginInstallLink('ceruden://plugins/eoinforker.ceruden-ayu?catalog=community')
     ).toBeNull()
   })
 
-  it('treats stablyai, perient, and ceruden as official plugin publishers', () => {
-    expect(hasOfficialPluginPublisher('stablyai.orca-ayu')).toBe(true)
+  it('treats eoinforker, perient, and ceruden as official plugin publishers', () => {
+    expect(hasOfficialPluginPublisher('eoinforker.ceruden-ayu')).toBe(true)
     expect(hasOfficialPluginPublisher('perient.perient-themes')).toBe(true)
     expect(hasOfficialPluginPublisher('ceruden.cerufox-pack')).toBe(true)
     expect(hasOfficialPluginPublisher('acme.community-pack')).toBe(false)

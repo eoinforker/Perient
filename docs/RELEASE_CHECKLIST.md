@@ -212,7 +212,7 @@ If deploying a code-split interactive fixture preview Worker (`name: 'perient-pr
 
 Cerufox ships **cloud-decoupled by default** with zero recurring relay bills and zero central bottleneck:
 
-- **Same Wi-Fi / LAN:** Desktop serves the mobile WebSocket RPC endpoint locally on port `6768` (`ws://<desktop-lan-ip>:6768`), paired via QR (`perient://` or `orca://` scheme) using X25519 key exchange and per-device tokens.
+- **Same Wi-Fi / LAN:** Desktop serves the mobile WebSocket RPC endpoint locally on port `6768` (`ws://<desktop-lan-ip>:6768`), paired via QR (`perient://` or `ceruden://` scheme) using X25519 key exchange and per-device tokens.
 - **Off-LAN / Cellular / Travel:** Users toggle **Tailscale Serve** in **Settings → Remote & Sharing** (`src/main/perient/tailscale-serve.ts`), exposing their local desktop over end-to-end WireGuard HTTPS (`https://<machine>.<tailnet>.ts.net`) with automatic root-holder conflict detection and cleanup on app quit.
 - **Ephemeral Guest Sharing:** **Over-the-Shoulder Share** (`src/main/perient/shoulder/`) binds to `127.0.0.1` by default, provides separate read-only and read-write tokens with instant revoke + TTL, and can be shared over Tailscale only when explicitly opted in.
 
@@ -239,15 +239,15 @@ All upstream cloud URLs are removed from default Cerufox builds so clients never
 #### Self-Hosted `cloud/apps/relay` & `cloud/apps/push` Server Configuration
 
 - **Relay (`cloud/apps/relay/src/config.ts`):**
-  - Core: `ORCA_RELAY_ROLE` (`director` | `cell` | `combined`), `ORCA_RELAY_PUBLIC_URL`, `ORCA_RELAY_CELL_URL`, `ORCA_RELAY_AUTH_ISSUER`, `ORCA_RELAY_JWKS_URL`, `ORCA_RELAY_ASSIGNMENT_SIGNING_KEY` (`>= 32` random bytes), `ORCA_RELAY_ADMIN_AUDIENCE`, `ORCA_RELAY_DEPLOY_SERVICE_ACCOUNT`, `DATABASE_URL` (PostgreSQL 16/17), `ORCA_RELAY_CELL_CAPACITY` (default `900`), `ORCA_RELAY_CELLS_JSON`.
+  - Core: `CERUDEN_RELAY_ROLE` (`director` | `cell` | `combined`), `CERUDEN_RELAY_PUBLIC_URL`, `CERUDEN_RELAY_CELL_URL`, `CERUDEN_RELAY_AUTH_ISSUER`, `CERUDEN_RELAY_JWKS_URL`, `CERUDEN_RELAY_ASSIGNMENT_SIGNING_KEY` (`>= 32` random bytes), `CERUDEN_RELAY_ADMIN_AUDIENCE`, `CERUDEN_RELAY_DEPLOY_SERVICE_ACCOUNT`, `DATABASE_URL` (PostgreSQL 16/17), `CERUDEN_RELAY_CELL_CAPACITY` (default `900`), `CERUDEN_RELAY_CELLS_JSON`.
 - **Push Gateway (`cloud/apps/push/src/config.ts`):**
-  - Core: `ORCA_PUSH_PUBLIC_URL` (HTTPS origin), `ORCA_PUSH_DATABASE_URL` (PostgreSQL), `ORCA_PUSH_TRUSTED_PROXY_HOPS`.
-  - **iOS APNs** (all three must be set together or all omitted): `ORCA_PUSH_APNS_KEY` (PEM `.p8`), `ORCA_PUSH_APNS_KEY_ID` (10-char), `ORCA_PUSH_APPLE_TEAM_ID` (10-char), plus `ORCA_PUSH_APNS_TOPIC` (`dev.perient.mobile`).
-  - **Android FCM:** `ORCA_PUSH_FCM_PROJECT_ID` (Firebase project ID matching `mobile/google-services.json`); runtime GCP service account supplies OAuth credentials (no static JSON key file required on Cloud Run).
+  - Core: `CERUDEN_PUSH_PUBLIC_URL` (HTTPS origin), `CERUDEN_PUSH_DATABASE_URL` (PostgreSQL), `CERUDEN_PUSH_TRUSTED_PROXY_HOPS`.
+  - **iOS APNs** (all three must be set together or all omitted): `CERUDEN_PUSH_APNS_KEY` (PEM `.p8`), `CERUDEN_PUSH_APNS_KEY_ID` (10-char), `CERUDEN_PUSH_APPLE_TEAM_ID` (10-char), plus `CERUDEN_PUSH_APNS_TOPIC` (`dev.perient.mobile`).
+  - **Android FCM:** `CERUDEN_PUSH_FCM_PROJECT_ID` (Firebase project ID matching `mobile/google-services.json`); runtime GCP service account supplies OAuth credentials (no static JSON key file required on Cloud Run).
 
 #### 10,000-Socket Load Test Targets (Gate Before Enabling Hosted Relay)
 
-`ORCA_RELAY_CELL_CAPACITY` defaults to `900` active connections per cell. Plan **12–16 cells** (`>= 1.3×` headroom for rolling drains/rehoming) plus pooled PostgreSQL (`ORCA_RELAY_DATABASE_POOL_MAX`), and pass all SLOs in staging before opening to 10k users:
+`CERUDEN_RELAY_CELL_CAPACITY` defaults to `900` active connections per cell. Plan **12–16 cells** (`>= 1.3×` headroom for rolling drains/rehoming) plus pooled PostgreSQL (`CERUDEN_RELAY_DATABASE_POOL_MAX`), and pass all SLOs in staging before opening to 10k users:
 
 | Metric                                              | Target                                                                   |
 | --------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -263,7 +263,7 @@ All upstream cloud URLs are removed from default Cerufox builds so clients never
 
 ### 5.1 Pre-Submission Audit (`mobile/app.json`)
 
-- **App identity & schemes:** `expo.name` = `"Cerufox"`, `expo.slug` = `"perient-mobile"`, `expo.scheme` = `["perient", "orca"]`, iOS `bundleIdentifier` = `"dev.perient.mobile"` (deployment target `16.4`), Android `package` = `"dev.perient.app"` (`allowBackup: false`).
+- **App identity & schemes:** `expo.name` = `"Cerufox"`, `expo.slug` = `"perient-mobile"`, `expo.scheme` = `["perient", "ceruden"]`, iOS `bundleIdentifier` = `"dev.perient.mobile"` (deployment target `16.4`), Android `package` = `"dev.perient.app"` (`allowBackup: false`).
 - **Store icon hygiene:**
   - `mobile/assets/icon.png`: `1024×1024` **opaque RGB (zero alpha channel)** — App Store Connect rejects transparent icons.
   - `mobile/assets/adaptive-icon.png`: `1024×1024` foreground centered inside Android's 66% safe zone.
@@ -298,14 +298,14 @@ pnpm build:mobile-web
   - Run a `>= 48h` TestFlight soak with external/internal testers before App Store submission. Include clear App Review notes explaining LAN / Tailscale desktop pairing.
 - **Android (Google Play Internal → Production):**
   - **EAS:** `cd mobile && eas build --platform android --profile production` followed by `eas submit --platform android`.
-  - **Fastlane CI (`.github/workflows/mobile-android-release.yml`):** Configure `ORCA_ANDROID_KEYSTORE_BASE64`, `ORCA_ANDROID_KEYSTORE_PASSWORD`, `ORCA_ANDROID_KEY_ALIAS`, `ORCA_ANDROID_KEY_PASSWORD`, and `ORCA_PLAY_SERVICE_ACCOUNT_JSON`. Roll out staged production (`5% → 25% → 100%`).
+  - **Fastlane CI (`.github/workflows/mobile-android-release.yml`):** Configure `CERUDEN_ANDROID_KEYSTORE_BASE64`, `CERUDEN_ANDROID_KEYSTORE_PASSWORD`, `CERUDEN_ANDROID_KEY_ALIAS`, `CERUDEN_ANDROID_KEY_PASSWORD`, and `CERUDEN_PLAY_SERVICE_ACCOUNT_JSON`. Roll out staged production (`5% → 25% → 100%`).
 
 ### 5.4 Physical Device Verification (iOS & Android)
 
 Verify on real iOS (16.4+ and latest) and Android (12+) devices before promoting out of TestFlight / Internal Testing:
 
 - Cold start splash & icon rendering; Daylight / Hazel theme parity.
-- QR camera scan for both `perient://` and `orca://` pairing URLs.
+- QR camera scan for both `perient://` and `ceruden://` pairing URLs.
 - LAN (`ws://<ip>:6768`) and Tailscale Serve (`https://<machine>.<tailnet>.ts.net`) connection stability.
 - Live terminal streaming + ANSI color retention across tab switches (`A → B → A`).
 - Offline triage (`Settle`, `Snooze` presets, 5-second `Undo`, offline outbox drain on reconnect, `<22h/day` laptop-quiet banner).
@@ -323,7 +323,7 @@ Execute every row on physical hardware against signed release builds prior to pr
 | **Auto-Update (`v0.1.0 → v0.1.1`)**                             | `latest-mac.yml` + Squirrel.Mac restart, TCC grants kept                                                                                                                                                                           | Same                       | `latest.yml` + NSIS update                                | `latest-linux.yml` AppImage replace                               | Play Store / TestFlight upgrade preserves paired host                    |
 | **Live Agents: `claude`, `codex`, `gemini`, `agy`, `opencode`** | Stream turn, tool approval, interrupt, resume, `/usage`, `agy` fork, `gemini --list-models` + `/compress`                                                                                                                          | Same                       | Same (+ WSL path check)                                   | Same                                                              | View live turns, approve tools, send follow-ups, switch `agy` accounts   |
 | **OAuth MCP & Official Registry**                               | OAuth DCR connect (e.g. hosted remote MCP), Registry search (`Official` vs `Community` badge), `npx`/`uvx` confirm modal                                                                                                           | Same                       | Same                                                      | Same                                                              | Browse marketplace, verify trust cues & local-CLI warnings               |
-| **Cerufox Studio & Design Engine**                              | Toggle Studio, `ManualEditPanel` live override + undo + screenshot send, `AnchoredCommentsPanel`, `StudioDesignAuditCard` (DTCG/WCAG), `orca inspect --fail-on-problems`, `.perient/baseline-scan.json` write + `.voveo/` fallback | Same                       | Same                                                      | Same                                                              | N/A (desktop browser pane)                                               |
+| **Cerufox Studio & Design Engine**                              | Toggle Studio, `ManualEditPanel` live override + undo + screenshot send, `AnchoredCommentsPanel`, `StudioDesignAuditCard` (DTCG/WCAG), `ceru inspect --fail-on-problems`, `.perient/baseline-scan.json` write + `.voveo/` fallback | Same                       | Same                                                      | Same                                                              | N/A (desktop browser pane)                                               |
 | **Chat Import**                                                 | Import ChatGPT / Claude / Gemini Takeout ZIP into `<userData>/imported-chats/`, SHA-256 dedup, read-only open, handoff                                                                                                             | Same                       | Same (+ Windows path checks)                              | Same                                                              | N/A (desktop intake)                                                     |
 | **Composer Safety & Desktop Triage**                            | Paste synthetic API key → banner + `Redact in draft` / `Keep anyway` + `Cmd+Shift+V` bypass; prompt stash; sidebar `Settle` + 5s `Undo`                                                                                            | Same                       | Same (`Ctrl+Shift+V`, `Ctrl+Z`)                           | Same                                                              | Offline `Settle` / `Snooze` / 5s `Undo` shelves                          |
 | **Tailscale Serve & Over-the-Shoulder Share**                   | Settings → Remote & Sharing: start/stop Tailscale Serve, connect phone; start Read-only & Guided Share, verify `403` on read-only mutation, redacted audit log, instant `Revoke`, quit cleanup                                     | Same                       | Same                                                      | Same                                                              | Pair and reconnect over LAN and Tailscale Serve HTTPS                    |
@@ -331,8 +331,8 @@ Execute every row on physical hardware against signed release builds prior to pr
 
 ### Crash Reporting & Diagnostics Hookup (Pre-GA Decision)
 
-- **Default shipping posture:** Zero telemetry and zero feedback uploads (`ORCA_POSTHOG_WRITE_KEY` unset, `FEEDBACK_API_URL` blank, `EXPO_PUBLIC_PERIENT_FEEDBACK_URL` unset, `DO_NOT_TRACK=1` enforced).
+- **Default shipping posture:** Zero telemetry and zero feedback uploads (`CERUDEN_POSTHOG_WRITE_KEY` unset, `FEEDBACK_API_URL` blank, `EXPO_PUBLIC_PERIENT_FEEDBACK_URL` unset, `DO_NOT_TRACK=1` enforced).
 - **If enabling opt-in crash reporting for GA:**
-  1. Wire Electron `crashReporter` or a self-hosted Sentry/GlitchTip DSN strictly behind explicit user opt-in consent (disabled by default and always disabled when `DO_NOT_TRACK=1` or `ORCA_TELEMETRY_DISABLED=1`).
+  1. Wire Electron `crashReporter` or a self-hosted Sentry/GlitchTip DSN strictly behind explicit user opt-in consent (disabled by default and always disabled when `DO_NOT_TRACK=1` or `CERUDEN_TELEMETRY_DISABLED=1`).
   2. Upload hidden main/renderer sourcemaps (`sourcemap: 'hidden'` in `config/electron-builder.config.cjs`) privately to your symbol server during CI — never bundle `.map` files into shipped installers.
   3. Scrub file paths, workspace names, tokens, and environment variables in `beforeSend`, then trigger one controlled test crash per OS and confirm symbolicated stack traces arrive cleanly without PII before GA.

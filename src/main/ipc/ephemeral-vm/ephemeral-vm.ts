@@ -49,13 +49,16 @@ export function registerEphemeralVmHandlers(
     reconcileInterruptedEphemeralVmProvisionsOnStartup(app.getPath('userData'))
   }
 
-  ipc.handle('ephemeralVm:listRecipes', async (_event, args: { repoId: string }) => {
-    return listRecipes(
-      store,
-      args.repoId,
-      await getApprovedPluginVmRecipes(await resolvePluginService())
-    )
-  })
+  ipc.handle(
+    'ephemeralVm:listRecipes',
+    async (_event, args: { repoId: string; builtInOnly?: boolean }) =>
+      listRecipes(
+        store,
+        args.repoId,
+        args.builtInOnly ? [] : await getApprovedPluginVmRecipes(await resolvePluginService()),
+        { builtInOnly: args.builtInOnly }
+      )
+  )
 
   ipc.handle(
     'ephemeralVm:listRecipeCatalog',

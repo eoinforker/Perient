@@ -17,7 +17,7 @@ import { agentHookServer } from '../agent-hooks/server/agent-hook-server'
 import { recordDurableCrashBreadcrumb } from '../crash-reporting/breadcrumbs/durable-crash-breadcrumb'
 import { hasFullTrustWindow, registerAppWindow } from './app-window-registry'
 import { appWindowList } from './window-list/app-window-list-coordinator'
-import { flushUnsavedCloudSessions } from '../orca-profiles/cloud-session/profile-cloud-session-owner'
+import { flushUnsavedCloudSessions } from '../ceruden-profiles/cloud-session/profile-cloud-session-owner'
 import type { NativeSettingsProjection } from '../core-desktop/native-settings-projection'
 import { closeDashboardPopout } from './dashboard-popout-window'
 import { closeWorkspaceSpaceWindow } from './workspace-space-window'
@@ -56,6 +56,7 @@ const INITIAL_LIGHT_BACKGROUNDS: Readonly<Record<string, string>> = {
   'plugin:perient.perient-themes/herdr-paper': '#f6f6f6'
 }
 const INITIAL_DARK_BACKGROUNDS: Readonly<Record<string, string>> = {
+  'plugin:perient.perient-themes/perient-night': '#0b0f13',
   'plugin:perient.perient-themes/perient-hazel': '#14110b',
   'plugin:perient.perient-themes/perient-north': '#081015',
   'plugin:perient.perient-themes/perient-wisteria': '#151529',
@@ -79,7 +80,7 @@ export function resolveInitialWindowAppearance(
 ): { dark: boolean; backgroundColor: string } {
   const dark =
     settings?.theme === 'dark' ? true : settings?.theme === 'light' ? false : systemPrefersDark
-  const fallback = dark ? '#14110b' : '#f6f3ec'
+  const fallback = dark ? '#0b0f13' : '#f6f3ec'
   const selected = dark ? settings?.pluginAppThemeDark : settings?.pluginAppThemeLight
   const palette = dark ? INITIAL_DARK_BACKGROUNDS : INITIAL_LIGHT_BACKGROUNDS
   const backgroundColor =
@@ -181,7 +182,7 @@ export function createMainWindow(
     ...(savedBounds ? { x: savedBounds.x, y: savedBounds.y } : {}),
     minWidth: MIN_WIDTH,
     minHeight: MIN_HEIGHT,
-    title: opts?.title ?? 'Perient',
+    title: opts?.title ?? 'Ceruden',
     show: initiallyShown,
     // Save menu-bar space on Windows/Linux; Alt reveals it and macOS uses the system menu.
     autoHideMenuBar: true,

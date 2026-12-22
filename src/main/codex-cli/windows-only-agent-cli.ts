@@ -1,6 +1,6 @@
 // Kept apart from ./command, which many tests mock whole, so error paths always see these.
 /** procfs takes no new entries, so nothing ever exists here. */
-export const WINDOWS_ONLY_AGENT_CLI_DIR = '/proc/orca-agent-cli-installed-only-on-windows'
+export const WINDOWS_ONLY_AGENT_CLI_DIR = '/proc/ceruden-agent-cli-installed-only-on-windows'
 
 export function isWindowsOnlyAgentCommand(command: string): boolean {
   return command.startsWith(`${WINDOWS_ONLY_AGENT_CLI_DIR}/`)
@@ -22,7 +22,7 @@ export function codexSpawnEnoent(command: string): { message: string; missing: b
   return command === 'codex'
     ? { message: 'Codex CLI not found.', missing: true }
     : {
-        message: 'Codex CLI found but could not run — Node.js may not be in your PATH.',
+        message: 'Codex CLI found but could not run, Node.js may not be in your PATH.',
         missing: false
       }
 }

@@ -4,18 +4,18 @@ import type { Worktree } from '../../../../../../shared/worktree/types'
 import RemoveFolderDialog from './RemoveFolderDialog'
 
 const repo: Repo = {
-  id: 'orca',
-  path: '/Users/me/orca/orca',
-  displayName: 'orca',
+  id: 'ceruden',
+  path: '/Users/me/ceruden/ceruden',
+  displayName: 'ceruden',
   badgeColor: '',
   addedAt: 1
 }
 
 const mainWorktree: Worktree = {
-  id: 'orca::/Users/me/orca/orca',
+  id: 'ceruden::/Users/me/ceruden/ceruden',
   repoId: repo.id,
-  path: '/Users/me/orca/orca',
-  displayName: 'orca',
+  path: '/Users/me/ceruden/ceruden',
+  displayName: 'ceruden',
   branch: 'main',
   head: 'abc123',
   isBare: false,
@@ -32,10 +32,10 @@ const mainWorktree: Worktree = {
 }
 
 function linkedWorktree(name: string): Worktree {
-  const path = `/Users/me/orca/workspaces/orca/${name}`
+  const path = `/Users/me/ceruden/workspaces/ceruden/${name}`
   return {
     ...mainWorktree,
-    id: `orca::${path}`,
+    id: `ceruden::${path}`,
     path,
     displayName: name,
     branch: name,

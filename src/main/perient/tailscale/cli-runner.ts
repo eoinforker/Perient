@@ -2,7 +2,7 @@
 
 import { access, constants, stat } from 'node:fs/promises'
 import { posix, win32 } from 'node:path'
-import { runProcess } from '@orca/process-host'
+import { runProcess } from '@ceruden/process-host'
 import { joinPrefix } from '../token-prefix'
 
 export const TAILSCALE_STATUS_TIMEOUT_MS = 3_500

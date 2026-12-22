@@ -50,7 +50,7 @@ export default function ProjectRoadmapBar({
       onClick={interactive ? onOpen : undefined}
       aria-label={t(
         'auto.components.github.project.ProjectRoadmapBar.cd68ccc17a',
-        '{{value0}} — {{value1}}',
+        '{{value0}}, {{value1}}',
         { value0: title, value1: dates }
       )}
       className={cn(

@@ -188,8 +188,8 @@ describe('sweepDeletedWorkspaceChatHistory with Codex rollouts', () => {
   it.skipIf(process.platform === 'win32')(
     'deletes every name across Codex homes, sweeps stale locks, keeps actively locked or resumed copies, and handles lockless homes',
     async () => {
-      root = mkdtempSync(join(tmpdir(), 'orca-codex-history-'))
-      vi.stubEnv('ORCA_USER_DATA_PATH', join(root, 'user-data'))
+      root = mkdtempSync(join(tmpdir(), 'ceruden-codex-history-'))
+      vi.stubEnv('CERUDEN_USER_DATA_PATH', join(root, 'user-data'))
       const appWorkspaces = join(root, 'workspaces', 'app')
       mkdirSync(join(appWorkspaces, 'live'), { recursive: true })
       const gone = join(appWorkspaces, 'gone')
@@ -209,16 +209,19 @@ describe('sweepDeletedWorkspaceChatHistory with Codex rollouts', () => {
       const sharedArchived = write(join(account, 'archived_sessions', NAME('1')), rollout(gone))
       symlinkSync(join(root, 'missing'), join(managed, ...DATED, `${NAME('1')}.zst`))
       const marker = write(
-        join(managed, '.orca-session-copies', '2026', '11', '01', `${NAME('1')}.json`),
+        join(managed, '.ceruden-session-copies', '2026', '11', '01', `${NAME('1')}.json`),
         '{}'
       )
       const aside = write(
-        join(managed, ...DATED, `${NAME('1')}.orca-legacy-copy.2`),
+        join(managed, ...DATED, `${NAME('1')}.ceruden-legacy-copy.2`),
         rollout(gone, [gone])
       )
-      const asideProbe = write(join(managed, ...DATED, `${NAME('1')}.orca-legacy-copy.probe`), '')
+      const asideProbe = write(
+        join(managed, ...DATED, `${NAME('1')}.ceruden-legacy-copy.probe`),
+        ''
+      )
       const unusedReservation = write(
-        join(managed, ...DATED, `${NAME('1')}.orca-legacy-copy.3`),
+        join(managed, ...DATED, `${NAME('1')}.ceruden-legacy-copy.3`),
         ''
       )
 
@@ -350,8 +353,8 @@ describe('Brennan shape: thousands of old rollouts + fresh, vanishing, stale-loc
   it.skipIf(process.platform === 'win32')(
     'deletes all 2,499 eligible old rollouts in one pass and reports exact per-rule kept counts',
     async () => {
-      root = mkdtempSync(join(tmpdir(), 'orca-codex-brennan-'))
-      vi.stubEnv('ORCA_USER_DATA_PATH', join(root, 'user-data'))
+      root = mkdtempSync(join(tmpdir(), 'ceruden-codex-brennan-'))
+      vi.stubEnv('CERUDEN_USER_DATA_PATH', join(root, 'user-data'))
       const appWorkspaces = join(root, 'workspaces', 'app')
       const liveFolder = join(appWorkspaces, 'live-workspace')
       mkdirSync(liveFolder, { recursive: true })
@@ -504,8 +507,8 @@ describe('Brennan shape: thousands of old rollouts + fresh, vanishing, stale-loc
 
 describe('fork parents (backfill and per-workspace callers)', () => {
   it('backfill keeps live-referenced parents and attached children, deletes gone chains in one pass', async () => {
-    root = mkdtempSync(join(tmpdir(), 'orca-codex-forks-'))
-    vi.stubEnv('ORCA_USER_DATA_PATH', join(root, 'user-data'))
+    root = mkdtempSync(join(tmpdir(), 'ceruden-codex-forks-'))
+    vi.stubEnv('CERUDEN_USER_DATA_PATH', join(root, 'user-data'))
     const home = join(root, 'codex')
     mkdirSync(join(home, 'thread-writer-locks'), { recursive: true })
 
@@ -581,9 +584,9 @@ describe('fork parents (backfill and per-workspace callers)', () => {
   })
 
   it('rescans stale v2 caches so attached children still protect their parents on upgrade', async () => {
-    root = mkdtempSync(join(tmpdir(), 'orca-codex-v2-cache-'))
+    root = mkdtempSync(join(tmpdir(), 'ceruden-codex-v2-cache-'))
     const userData = join(root, 'user-data')
-    vi.stubEnv('ORCA_USER_DATA_PATH', userData)
+    vi.stubEnv('CERUDEN_USER_DATA_PATH', userData)
     const home = join(root, 'codex')
     mkdirSync(join(home, 'thread-writer-locks'), { recursive: true })
     mkdirSync(userData, { recursive: true })
@@ -632,8 +635,8 @@ describe('fork parents (backfill and per-workspace callers)', () => {
   })
 
   it('per-workspace delete protects kept same-workspace children, deletes local chains, and skips global walks for legacy rollouts', async () => {
-    root = mkdtempSync(join(tmpdir(), 'orca-codex-ws-delete-'))
-    vi.stubEnv('ORCA_USER_DATA_PATH', join(root, 'user-data'))
+    root = mkdtempSync(join(tmpdir(), 'ceruden-codex-ws-delete-'))
+    vi.stubEnv('CERUDEN_USER_DATA_PATH', join(root, 'user-data'))
     const home = join(root, 'codex')
     mkdirSync(join(home, 'thread-writer-locks'), { recursive: true })
 
@@ -677,8 +680,8 @@ describe('fork parents (backfill and per-workspace callers)', () => {
 
 describe('archive and compression races', () => {
   it('catches a live fork archived from sessions/ to archived_sessions/ after sessions/ starts scanning', async () => {
-    root = mkdtempSync(join(tmpdir(), 'orca-codex-archive-race-'))
-    vi.stubEnv('ORCA_USER_DATA_PATH', join(root, 'user-data'))
+    root = mkdtempSync(join(tmpdir(), 'ceruden-codex-archive-race-'))
+    vi.stubEnv('CERUDEN_USER_DATA_PATH', join(root, 'user-data'))
     const home = join(root, 'codex')
     mkdirSync(join(home, 'thread-writer-locks'), { recursive: true })
     mkdirSync(join(home, 'archived_sessions'), { recursive: true })
@@ -723,8 +726,8 @@ describe('archive and compression races', () => {
   })
 
   it('removes all representations when a target is archived or compressed between discovery and unlink', async () => {
-    root = mkdtempSync(join(tmpdir(), 'orca-codex-compress-race-'))
-    vi.stubEnv('ORCA_USER_DATA_PATH', join(root, 'user-data'))
+    root = mkdtempSync(join(tmpdir(), 'ceruden-codex-compress-race-'))
+    vi.stubEnv('CERUDEN_USER_DATA_PATH', join(root, 'user-data'))
     const home = join(root, 'codex')
     mkdirSync(join(home, 'thread-writer-locks'), { recursive: true })
     mkdirSync(join(home, 'archived_sessions'), { recursive: true })

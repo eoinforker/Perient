@@ -73,7 +73,8 @@ async function runVmEnvironmentCheck(
 export async function gateVmCreateOnEnvironmentCheck(
   creationId: string,
   environmentId: string,
-  path: string
+  path: string,
+  blocks: (check: EnvironmentDoctorCheck) => boolean = () => true
 ): Promise<boolean> {
   const update = useAppStore.getState().updatePendingWorktreeCreation
   const isPending = (): boolean =>
@@ -92,7 +93,8 @@ export async function gateVmCreateOnEnvironmentCheck(
     if (!isPending()) {
       return false
     }
-    if (result.ok) {
+    const failed = result.checks.filter((check) => check.status === 'fail')
+    if (result.ok || (failed.length > 0 && !failed.some(blocks))) {
       update(creationId, { environmentCheck: { status: 'passed', checks: result.checks } })
       return true
     }

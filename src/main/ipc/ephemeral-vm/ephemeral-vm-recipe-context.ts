@@ -1,7 +1,10 @@
 import type { Store } from '../../persistence/loading-store/store'
 import { loadHooksAsync } from '../../workspace-hooks/hooks'
 import { mapWithConcurrency } from '../../../shared/concurrency/map-with-concurrency'
-import type { OrcaHooks, OrcaVmRecipe } from '../../../shared/workspace-setup/orca-yaml-hook-types'
+import type {
+  CerudenHooks,
+  CerudenVmRecipe
+} from '../../../shared/workspace-setup/ceruden-yaml-hook-types'
 import type { EphemeralVmRecipeDoctorResult } from '../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipes'
 import { listEphemeralVmRuntimes } from '../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtime-store'
 import type { EphemeralVmRuntimeRecord } from '../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtimes'
@@ -12,11 +15,16 @@ import {
   type EphemeralVmFailure
 } from '../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-failure-copy'
 
+import {
+  CLOUD_COMPUTER_RECIPE,
+  isCloudComputerRecipe
+} from '../../../shared/cloud-computer/cloud-computer'
+
 export type EphemeralVmRecipeListResult = {
   status: 'ok' | 'error'
   repoPath: string | null
-  recipes: OrcaVmRecipe[]
-  diagnostics: OrcaHooks['environmentRecipeDiagnostics']
+  recipes: CerudenVmRecipe[]
+  diagnostics: CerudenHooks['environmentRecipeDiagnostics']
   message?: string
   messageCode?: string
   messageParams?: Record<string, string | number>
@@ -26,8 +34,8 @@ export type EphemeralVmRecipeCatalogEntry = {
   repoId: string
   repoName: string
   repoPath: string
-  recipes: OrcaVmRecipe[]
-  diagnostics: OrcaHooks['environmentRecipeDiagnostics']
+  recipes: CerudenVmRecipe[]
+  diagnostics: CerudenHooks['environmentRecipeDiagnostics']
 }
 
 export type RecipeRepoResult =
@@ -44,7 +52,8 @@ const RECIPE_CATALOG_READ_CONCURRENCY = 8
 export async function listRecipes(
   store: Store,
   repoId: string,
-  pluginRecipes: readonly OrcaVmRecipe[] = []
+  pluginRecipes: readonly CerudenVmRecipe[] = [],
+  options: { builtInOnly?: boolean } = {}
 ): Promise<EphemeralVmRecipeListResult> {
   const repo = store.getRepo(repoId)
   if (!repo || isFolderRepo(repo)) {
@@ -53,18 +62,24 @@ export async function listRecipes(
   if (repo.connectionId) {
     return failedRecipeList(repo.path, ephemeralVmFailure('remoteRepoUnsupported'))
   }
+  if (options.builtInOnly) {
+    return { status: 'ok', repoPath: repo.path, recipes: [CLOUD_COMPUTER_RECIPE], diagnostics: [] }
+  }
   const hooks = await loadHooksAsync(repo.path)
   return {
     status: 'ok',
     repoPath: repo.path,
-    recipes: combineEphemeralVmRecipes(hooks?.environmentRecipes ?? [], pluginRecipes),
+    recipes: [
+      CLOUD_COMPUTER_RECIPE,
+      ...combineEphemeralVmRecipes(hooks?.environmentRecipes ?? [], pluginRecipes)
+    ],
     diagnostics: hooks?.environmentRecipeDiagnostics ?? []
   }
 }
 
 export async function listRecipeCatalog(
   store: Store,
-  pluginRecipes: readonly OrcaVmRecipe[] = []
+  pluginRecipes: readonly CerudenVmRecipe[] = []
 ): Promise<EphemeralVmRecipeCatalogEntry[]> {
   const localGitRepos = store
     .getRepos()
@@ -104,16 +119,20 @@ export async function getRuntimeRecipeContext(
 ): Promise<{
   runtime: EphemeralVmRuntimeRecord
   repoPath: string
-  recipe: OrcaVmRecipe
+  recipe: CerudenVmRecipe
 }> {
   const runtime = listEphemeralVmRuntimes(userDataPath).find((entry) => entry.id === runtimeId)
   if (!runtime) {
     throw new EphemeralVmFailureError(ephemeralVmFailure('runtimeNotFound', { runtimeId }))
   }
+  if (isCloudComputerRecipe({ id: runtime.recipeId }) && runtime.repoPath) {
+    // Needs nothing from the checkout, so a removed project never strands a paid computer.
+    return { runtime, repoPath: runtime.repoPath, recipe: CLOUD_COMPUTER_RECIPE }
+  }
   const repo = runtime.repoId ? getRecipeRepo(store, runtime.repoId) : null
   if (!repo?.ok) {
     // Why: a re-added or removed repo must not strand the VM; the snapshot plus recorded checkout
-    // path are everything destroy needs (stablyai/orca#17293). Only trust the path while it still
+    // path are everything destroy needs (eoinforker/ceruden#17293). Only trust the path while it still
     // holds the same recipe, so a different checkout later placed there can't run its scripts.
     const fallback = runtime.recipe && runtime.repoPath ? runtime.recipe : null
     if (fallback && runtime.repoPath) {
@@ -156,8 +175,11 @@ export async function getRuntimeRecipeContext(
 export async function resolveRecipeForRepo(
   repoPath: string,
   recipeId: string,
-  pluginRecipes: readonly OrcaVmRecipe[] = []
-): Promise<OrcaVmRecipe | null> {
+  pluginRecipes: readonly CerudenVmRecipe[] = []
+): Promise<CerudenVmRecipe | null> {
+  if (isCloudComputerRecipe({ id: recipeId })) {
+    return CLOUD_COMPUTER_RECIPE
+  }
   return (
     combineEphemeralVmRecipes(
       (await loadHooksAsync(repoPath))?.environmentRecipes ?? [],
@@ -169,11 +191,14 @@ export async function resolveRecipeForRepo(
 /** Project-owned recipes are authoritative for their repository and shadow
  * same-id global plugin recipes without disabling the rest of the pack. */
 export function combineEphemeralVmRecipes(
-  repoRecipes: readonly OrcaVmRecipe[],
-  pluginRecipes: readonly OrcaVmRecipe[]
-): OrcaVmRecipe[] {
+  repoRecipes: readonly CerudenVmRecipe[],
+  pluginRecipes: readonly CerudenVmRecipe[]
+): CerudenVmRecipe[] {
   const repoIds = new Set(repoRecipes.map((recipe) => recipe.id))
-  return [...repoRecipes, ...pluginRecipes.filter((recipe) => !repoIds.has(recipe.id))]
+  return [...repoRecipes, ...pluginRecipes.filter((recipe) => !repoIds.has(recipe.id))].filter(
+    // The built-in one spends the user's balance, so nothing else may answer to its id.
+    (recipe) => !isCloudComputerRecipe(recipe)
+  )
 }
 
 function failedRecipeRepo(repoPath: string | null, failure: EphemeralVmFailure): RecipeRepoResult {

@@ -22,7 +22,7 @@ function wslHost(
     id,
     pairingRevision,
     hostKeyFingerprint: hostKey,
-    orcadDeployment: {
+    cerudendDeployment: {
       kind: 'wsl',
       distro: 'Ubuntu',
       ...(distroId ? { distroId } : {}),

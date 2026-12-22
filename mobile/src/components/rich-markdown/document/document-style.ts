@@ -1,4 +1,9 @@
-import { paletteForScheme, type, type MobileColorScheme } from '../../../theme/mobile-theme'
+import {
+  paletteForScheme,
+  systemColorScheme,
+  type,
+  type MobileColorScheme
+} from '../../../theme/mobile-theme'
 import { CSS_CODE_FONT_STACK } from '../../../theme/css-code-font-stack'
 import { TEXT_INPUT_FONT_SIZE } from '../../../platform/text-input/text-input-font-size'
 
@@ -13,7 +18,7 @@ const heading = (role: { fontSize: number; lineHeight: number; letterSpacing?: n
 export function richMarkdownEditorStyle(scheme: MobileColorScheme): string {
   const colors = paletteForScheme(scheme)
   return `    :root {
-      color-scheme: ${scheme};
+      color-scheme: ${systemColorScheme(scheme)};
       --background: ${colors.chatCanvas};
       --editor-surface: ${colors.chatCanvas};
       --foreground: ${colors.textPrimary};

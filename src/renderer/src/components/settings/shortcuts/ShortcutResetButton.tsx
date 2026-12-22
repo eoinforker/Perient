@@ -46,7 +46,7 @@ export function ShortcutResetButton({
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>
         {t('auto.components.settings.ShortcutCommandBlock.9b02917027', 'Reset to default')}
-        {clearOnly ? <span className="sr-only"> — {dashboardOffLabel}</span> : null}
+        {clearOnly ? <span className="sr-only"> · {dashboardOffLabel}</span> : null}
       </TooltipContent>
     </Tooltip>
   )

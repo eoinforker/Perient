@@ -114,6 +114,12 @@ vi.mock('../home/tabs/MobileHomeTabComputer', () => ({
 vi.mock('../home/tabs/MobileHomeAgentsBottomBar', () => ({ MobileHomeAgentsBottomBar: () => null }))
 vi.mock('../home/tabs/MobileHomeTabEmpty', () => ({ MobileHomeTabEmpty: () => null }))
 vi.mock('../components/feedback/MobileStateView', () => ({ MobileStateView: () => null }))
+vi.mock('../components/refresh/FoxRefreshStage', () => ({
+  FoxRefreshStage: (props: { children: ReactNode }) => props.children
+}))
+vi.mock('../components/refresh/use-fox-refresh', () => ({
+  useFoxRefresh: (scrollProps: object, refreshing: boolean) => ({ scrollProps, refreshing })
+}))
 vi.mock('../components/nav-bar/NavBarButton', () => ({ NavBarButton: () => null }))
 vi.mock('../components/nav-bar/PullDownMenu', () => ({ PullDownMenu: () => null }))
 vi.mock('../components/list/SwipeRowActions', () => ({

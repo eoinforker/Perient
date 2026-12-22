@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 import { useActiveWorktree } from '@/store/workspaces/selection/use-selected-worktree'
+import { runWithCleanup } from '@/lib/run-with-cleanup'
 import { isPaintableThemeColorValue } from '../../../../shared/theme/theme-color-value-policy'
 import { deliverStudioPrompt } from './studio-agent-delivery'
 
@@ -75,24 +76,29 @@ export function StudioDesignAuditCard({ pageUrl }: { pageUrl: string }): React.J
     setExpanded(true)
     setAuditing(true)
     setError(null)
-    try {
-      const result = await perientApi.runDesignAudit({ workspacePath })
-      if (mountedRef.current) {
-        setSummary(result)
+    await runWithCleanup(
+      async () => {
+        try {
+          const result = await perientApi.runDesignAudit({ workspacePath })
+          if (mountedRef.current) {
+            setSummary(result)
+          }
+        } catch (err) {
+          const msg =
+            err instanceof Error && err.message.trim()
+              ? err.message
+              : t('perient.studio.audit.failed', 'Could not audit workspace design tokens.')
+          if (mountedRef.current) {
+            setError(msg)
+          }
+        }
+      },
+      () => {
+        if (mountedRef.current) {
+          setAuditing(false)
+        }
       }
-    } catch (err) {
-      const msg =
-        err instanceof Error && err.message.trim()
-          ? err.message
-          : t('perient.studio.audit.failed', 'Could not audit workspace design tokens.')
-      if (mountedRef.current) {
-        setError(msg)
-      }
-    } finally {
-      if (mountedRef.current) {
-        setAuditing(false)
-      }
-    }
+    )
   }, [auditing, mountedRef, perientApi, t, workspacePath])
 
   const handleSendToAgent = useCallback(async (): Promise<void> => {
@@ -100,32 +106,35 @@ export function StudioDesignAuditCard({ pageUrl }: { pageUrl: string }): React.J
       return
     }
     setSending(true)
-    try {
-      const outcome = await deliverStudioPrompt({
-        worktreeId: activeWorktree?.id,
-        annotationSend: activeWorktree?.id ? { activeGroupId: undefined } : null,
-        webview: null,
-        prompt: formatDesignAuditPrompt(summary, pageUrl)
-      })
-      if (!mountedRef.current) {
-        return
+    await runWithCleanup(
+      async () => {
+        const outcome = await deliverStudioPrompt({
+          worktreeId: activeWorktree?.id,
+          annotationSend: activeWorktree?.id ? { activeGroupId: undefined } : null,
+          webview: null,
+          prompt: formatDesignAuditPrompt(summary, pageUrl)
+        })
+        if (!mountedRef.current) {
+          return
+        }
+        if (outcome.kind === 'sent' || outcome.kind === 'copied') {
+          setSentFlash(true)
+          toast.success(
+            outcome.kind === 'sent'
+              ? t('perient.studio.action.sentToAgent', 'Sent to agent')
+              : t('perient.studio.action.copiedToClipboard', 'Copied to clipboard'),
+            outcome.kind === 'sent' ? { description: outcome.targetLabel } : undefined
+          )
+        } else if (outcome.kind === 'failed' || outcome.kind === 'unconfirmed') {
+          toast.info(outcome.message)
+        }
+      },
+      () => {
+        if (mountedRef.current) {
+          setSending(false)
+        }
       }
-      if (outcome.kind === 'sent' || outcome.kind === 'copied') {
-        setSentFlash(true)
-        toast.success(
-          outcome.kind === 'sent'
-            ? t('perient.studio.action.sentToAgent', 'Sent to agent')
-            : t('perient.studio.action.copiedToClipboard', 'Copied to clipboard'),
-          outcome.kind === 'sent' ? { description: outcome.targetLabel } : undefined
-        )
-      } else if (outcome.kind === 'failed' || outcome.kind === 'unconfirmed') {
-        toast.info(outcome.message)
-      }
-    } finally {
-      if (mountedRef.current) {
-        setSending(false)
-      }
-    }
+    )
   }, [activeWorktree?.id, mountedRef, pageUrl, sending, summary, t])
 
   if (!perientApi) {

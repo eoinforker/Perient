@@ -91,7 +91,7 @@ it('puts effort, Ultracode and speed on one row whose track and label column mat
           [...label.querySelectorAll(':scope > .invisible')]
             .map((node) => node.textContent)
             .join('|')
-        ).toBe('Default|None|Off|Min|Low|Med|High|XHigh|Max|Ultra|—')
+        ).toBe('Default|None|Off|Min|Low|Med|High|XHigh|Max|Ultra|-')
       }
       cleanup()
     })

@@ -8,10 +8,10 @@ import type { GlobalSettings } from '../../shared/settings/global-settings-types
 import type { StructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-host'
 import { getStructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import type { RuntimeStore } from '../runtime/construction/runtime-store-contract'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { CerudenRuntimeService } from '../runtime/ceruden-runtime'
 
 type HomePermissionRuntime = Pick<
-  OrcaRuntimeService,
+  CerudenRuntimeService,
   'bots' | 'ensureStructuredAgentSessionHost' | 'requireStore'
 >
 
@@ -85,7 +85,7 @@ async function applyBotHomePermission(
       if (!mode) {
         continue
       }
-      // On a mode Orca didn't give it (allowing provider-handoff conversion): picked in that chat, so it keeps it.
+      // On a mode Ceruden didn't give it (allowing provider-handoff conversion): picked in that chat, so it keeps it.
       const expected =
         entry !== undefined
           ? (resolveCompatiblePermissionMode(record.provider, undefined, entry) ?? entry)

@@ -9,16 +9,15 @@ export const KNOWN_RATE_LIMIT_ERRORS_C: RateLimitKnownError[] = [
     fallback: 'Codex usage is temporarily rate limited.'
   },
   {
-    test: 'No GitHub Copilot CLI sign-in found on this computer — run `copilot login` in a terminal.',
+    test: 'No GitHub Copilot CLI sign-in found on this computer. Run `copilot login` in a terminal.',
     key: 'auto.lib.rateLimits.errors.copilotNoLocalSignIn',
     fallback:
-      'No GitHub Copilot CLI sign-in found on this computer — run `copilot login` in a terminal.'
+      'No GitHub Copilot CLI sign-in found on this computer. Run `copilot login` in a terminal.'
   },
   {
-    test: /^No GitHub Copilot CLI sign-in found in WSL \((.+)\) — run `copilot login` there\.$/,
+    test: /^No GitHub Copilot CLI sign-in found in WSL \((.+)\)\. Run `copilot login` there\.$/,
     key: 'auto.lib.rateLimits.errors.copilotNoWslSignIn',
-    fallback:
-      'No GitHub Copilot CLI sign-in found in WSL ({{distro}}) — run `copilot login` there.',
+    fallback: 'No GitHub Copilot CLI sign-in found in WSL ({{distro}}). Run `copilot login` there.',
     vars: (m) => ({ distro: m[1] ?? '' })
   },
   {
@@ -143,10 +142,10 @@ export const KNOWN_RATE_LIMIT_ERRORS_C: RateLimitKnownError[] = [
       'Antigravity usage is not available right now. The Antigravity API returned a server error.'
   },
   {
-    test: 'Antigravity usage is not available. This version of the Antigravity CLI answers `/usage` as a prompt instead of a command, so Orca stopped asking rather than spend quota on it. Update `agy` and restart Orca.',
+    test: 'Antigravity usage is not available. This version of the Antigravity CLI answers `/usage` as a prompt instead of a command, so Ceruden stopped asking rather than spend quota on it. Update `agy` and restart Ceruden.',
     key: 'auto.lib.rateLimits.errors.antigravityUsageCommandUnsupported',
     fallback:
-      'Antigravity usage is not available. This version of the Antigravity CLI answers `/usage` as a prompt instead of a command, so Orca stopped asking rather than spend quota on it. Update `agy` and restart Orca.'
+      'Antigravity usage is not available. This version of the Antigravity CLI answers `/usage` as a prompt instead of a command, so Ceruden stopped asking rather than spend quota on it. Update `agy` and restart Ceruden.'
   },
   {
     test: /^Antigravity usage is not available\. The Antigravity CLI could not be started: (.+)\.$/,
