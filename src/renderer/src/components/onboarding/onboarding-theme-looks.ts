@@ -140,7 +140,7 @@ function currentTerminal(
   settings: GlobalSettings,
   base: ThemeLookBase
 ): ThemeLookPalette['terminal'] {
-  const fallback = TERMINAL_THEME_CATALOG[base === 'dark' ? 'Ceruden Night' : 'Builtin Tango Light']
+  const fallback = TERMINAL_THEME_CATALOG[base === 'dark' ? 'Ceruden Night' : 'Ceruden Daylight']
   return (
     terminalPalette(resolveTerminalPalette({ ...settings, theme: base }, base === 'dark').theme) ??
     terminalPalette(fallback)!

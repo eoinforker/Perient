@@ -1,7 +1,7 @@
-import { BotMascotBitmapTile } from '@/components/bots/BotMascotBitmapTile'
 import type { BotChatHome } from '@/components/bots/bot-workspace'
 import { useRepoMarkColor } from '@/components/repo/RepoMark'
 import { useCrewFace, crewTileColor } from '@/components/sidebar/workspace-card/crew/crew-face'
+import { WorkspaceMark } from '@/components/sidebar/workspace-card/crew/WorkspaceMark'
 import { useTranslate } from '@/i18n/use-translate'
 import { getRuntimeTargetHostId } from '@/runtime/rpc/targets/runtime-client-target'
 import { useRepoById } from '@/store/repos/use-repository-catalog'
@@ -28,9 +28,7 @@ export function useWorkspaceChatPersona(
   }
   const name = formatAgentTypeLabel(agent)
   return {
-    icon: (
-      <BotMascotBitmapTile id={face} color={crewTileColor(color)} className="size-16 rounded-2xl" />
-    ),
+    icon: <WorkspaceMark id={face} color={crewTileColor(color)} className="size-16 rounded-2xl" />,
     name,
     title: t('components.native-chat.state.workspace.title', 'What’s first in {{name}}?', {
       name: worktree.displayName

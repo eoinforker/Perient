@@ -358,8 +358,8 @@
   --perient-top-hairline: linear-gradient(to bottom, rgb(255 255 255 / 0.88), rgb(255 255 255 / 0));
 
   /* Whisper-subtle click-through dimming veil for unfocused split panes. */
-  --perient-unfocused-veil-opacity: 0.06;
-  --perient-unfocused-veil-tint: oklch(0.18 0.012 75);
+  --perient-unfocused-veil-opacity: 0.32;
+  --perient-unfocused-veil-tint: #f5f2ec;
 }
 
 /* Dark surfaces move edges inside and deepen contact/drop layers. */
@@ -584,8 +584,8 @@
   --diff-removed: #a3261d;
   --diff-added-background: rgb(28 107 58 / 0.1);
   --diff-removed-background: rgb(163 38 29 / 0.09);
-  --perient-unfocused-veil-opacity: 0.06;
-  --perient-unfocused-veil-tint: oklch(0.18 0.012 75);
+  --perient-unfocused-veil-opacity: 0.32;
+  --perient-unfocused-veil-tint: #f5f2ec;
 }
 
 .dark [data-workspace-shell-content][data-perient-split-sheet='true'] {

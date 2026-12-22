@@ -117,9 +117,13 @@ Plugins add themes, panels, icons and language support. We make a small set ours
 
 See them all in the [plugin directory](/plugins/).
 
+## Already in the app
+
+Dracula, Moth, Ember Icons, Material Icons and Catppuccin Icons come with Ceruden. Choose them in **Settings → Appearance**.
+
 ## Install one
 
-Ours are in Ceruden's [source code](https://github.com/eoinforker/ceruden), in `resources/plugins/directory`.
+The rest of ours are in Ceruden's [source code](https://github.com/eoinforker/ceruden), in `resources/plugins/directory`.
 
 1. In Ceruden, open **Settings → Plugins → Add plugin → From a folder**.
 2. Choose the plugin's folder.

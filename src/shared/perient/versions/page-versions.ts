@@ -118,7 +118,7 @@ export function formatMakeVersionsBrief(request: {
     'How to write them:',
     '1. Keep the current one first and unchanged. Put each new version right after it, as a sibling.',
     `2. Give every one, the current one included, \`${PLACE_ATTRIBUTE}="<short name for this part>"\` (the same on all) and \`${NAME_ATTRIBUTE}="<name>"\`. Call the current one "Original" and the others one or two plain words that say what is different.`,
-    '3. Put the `hidden` attribute on all but the current one. Ceruden shows one at a time.',
+    '3. Put the `hidden` attribute on all but the current one, and check it really hides them: a `display` rule or class beats it. Ceruden shows one at a time.',
     '4. Make them really different in layout, emphasis or tone, not only colour. Use the components, tokens and copy the project already has, and keep every link and handler working.',
     '',
     'When they are in, list their names and stop. I will pick one.'

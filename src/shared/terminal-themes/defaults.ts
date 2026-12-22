@@ -54,6 +54,32 @@ export const DEFAULT_TERMINAL_THEMES: TerminalThemeMap = {
     brightWhite: '#eaeaea'
   },
 
+  // Same palette as the bundled Daylight theme, on the app's own light canvas.
+  'Ceruden Daylight': {
+    foreground: '#16140f',
+    background: '#fdfcfa',
+    cursor: '#0a6496',
+    cursorAccent: '#fdfcfa',
+    selectionBackground: '#cfe3ee',
+    selectionForeground: '#16140f',
+    black: '#16140f',
+    red: '#a82920',
+    green: '#13683f',
+    yellow: '#855008',
+    blue: '#1a5c8a',
+    magenta: '#6b469c',
+    cyan: '#0e6668',
+    white: '#5f594d',
+    brightBlack: '#6e685c',
+    brightRed: '#c2362b',
+    brightGreen: '#19804e',
+    brightYellow: '#9e620a',
+    brightBlue: '#2270a6',
+    brightMagenta: '#7e55b5',
+    brightCyan: '#147d80',
+    brightWhite: '#14120e'
+  },
+
   'Builtin Tango Light': {
     background: '#ffffff',
     foreground: '#2e3434',

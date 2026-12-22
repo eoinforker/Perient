@@ -3552,7 +3552,7 @@
       "animals": "Animals",
       "marks": "Marks",
       "title": "Faces",
-      "description": "How bots, workspaces and you are drawn in the app.",
+      "description": "How your bots and you are drawn in the app. Projects are folders and workspaces have their own marks.",
       "keywordAvatar": "avatar",
       "keywordAnimals": "animals",
       "shapes": "Shapes",

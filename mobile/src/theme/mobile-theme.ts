@@ -108,8 +108,8 @@ const darkColors = {
   onMergeGreen: '#f6f9fc',
   // Desktop's merged-PR purple (`dark:text-purple-300`).
   statusPurple: '#d8b4fe',
-  gitDecorationAdded: '#81b88b',
-  gitDecorationDeleted: '#c74e39',
+  gitDecorationAdded: '#6cc28a',
+  gitDecorationDeleted: '#e8786a',
   gitDecorationModified: '#e2c08d',
   // GitHub's (Primer) diff colours, Kelvin's choice for every phone diff: row ground, line-number cell over it,
   // the +/− sign, unchanged line numbers, and the blue "unchanged lines" fold band.
@@ -212,8 +212,8 @@ const lightColors: MobilePalette = {
   mergeGreen: '#13683f',
   onMergeGreen: '#f6f9fc',
   statusPurple: '#9333ea',
-  gitDecorationAdded: '#587c0c',
-  gitDecorationDeleted: '#ad0707',
+  gitDecorationAdded: '#1a7a42',
+  gitDecorationDeleted: '#b83a2a',
   gitDecorationModified: '#895503',
   diffAddedBg: '#dafbe1',
   diffDeletedBg: '#ffebe9',

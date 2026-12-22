@@ -63,6 +63,10 @@
   const ic = (name, cls = "") => `<svg class="i ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const face = (id) => `<img src="./assets/mascots/${id}.webp" width="512" height="512" alt="" draggable="false" />`;
+  // Projects are folders, workspaces wear a mark, faces are for bots
+  const MARKS = { login: ["M19 8h-7a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-5", "M24 8h.01"], tax: ["M18 7l-8 9h12l-8 9", "M23 8h.01"], search: ["M11 25V7", "M11 17h6a4 4 0 0 0 4-4V7"], checkout: ["M16 25v-6a4 4 0 0 0-4-4h-1a4 4 0 0 1-4-4V8", "M20 14h1a4 4 0 0 0 4-4V8"] };
+  const badge = (id) => `<svg class="a-mark k-${id}" viewBox="0 0 32 32" aria-hidden="true">${[25, 18.5, 12.5].map((w) => `<path d="${MARKS[id].join("")}" stroke-width="${w}"/>`).join("")}<path d="${MARKS[id][1]}" stroke-width="4"/><path d="${MARKS[id][0]}" stroke-width="4.2"/></svg>`;
+  const DIR = `<svg class="a-dir" viewBox="1 3 30 27" aria-hidden="true"><path class="d-back" d="M2 8a4 4 0 0 1 4-4h5.6a4 4 0 0 1 2.9 1.2L16 6.8A4 4 0 0 0 18.9 8H26a4 4 0 0 1 4 4v12H2Z"/><rect class="d-page" x="5" y="9" width="22" height="12" rx="2"/><path class="d-front" d="M2 16a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/><text x="16" y="25" text-anchor="middle">ID</text></svg>`;
 
   // What is open
   const AGENT = {
@@ -72,7 +76,7 @@
   };
   const SPACES = {
     login: {
-      name: "login-timeout", when: "2m", face: "T1", agent: "claude", file: "session.ts", dir: "src/auth",
+      name: "login-timeout", when: "2m", agent: "claude", file: "session.ts", dir: "src/auth",
       ask: "Login hangs on slow networks. Find out why and fix it.",
       chat: [
         { tool: ["filecode", "Read session.ts and retry.ts"] },
@@ -92,7 +96,7 @@
       more: [["src/lib/backoff.ts", [["+", "export const backoff = (attempt: number) =>"], ["+", "  new Promise((done) => setTimeout(done, 200 * 2 ** attempt))"]]], ["src/auth/errors.ts", [["+", "export class WrongCodeError extends Error {}"]]]],
     },
     tax: {
-      name: "eu-tax", when: "9m", face: "O1", agent: "grok", file: "tax.ts", dir: "src/checkout",
+      name: "eu-tax", when: "9m", agent: "grok", file: "tax.ts", dir: "src/checkout",
       ask: "EU totals are wrong when a promo code is used. Fix the tax.",
       chat: [
         { tool: ["filecode", "Read tax.ts"] },
@@ -105,7 +109,7 @@
       code: [["", "export function total(items: Item[], promo: Promo, region: string) {"], ["", "  const subtotal = items.reduce((sum, item) => sum + item.price, 0)"], ["", "  const discounted = subtotal - promo.amount"], ["-", "  return discounted + vat(subtotal, region)"], ["+", "  return discounted + vat(discounted, region)"], ["", "}"]],
     },
     search: {
-      name: "faster-search", face: "Q1", agent: "opencode", file: "search.ts", dir: "src/search",
+      name: "faster-search", agent: "opencode", file: "search.ts", dir: "src/search",
       ask: "Search fires a request on every key press. Make it faster.",
       chat: [
         { say: "Search sends a request on every key press. I will wait for a pause and cancel the stale ones." },
@@ -116,7 +120,7 @@
       changes: [["search.ts", "src/search", 5, 1, "M"]],
       code: [["", "let pending: AbortController | null = null"], ["", ""], ["-", "export const search = (q: string) => fetch(api(`/search?q=${q}`))"], ["+", "export const search = debounce((q: string) => {"], ["+", "  pending?.abort()"], ["+", "  pending = new AbortController()"], ["+", "  return fetch(api(`/search?q=${q}`), { signal: pending.signal })"], ["+", "}, 120)"]],
     },
-    checkout: { name: "checkout-button", when: "1h", face: "I1", agent: "claude", file: "page.html", dir: "public", chat: [], web: true, changes: [["index.html", "public", 2, 2, "M"]], code: [] },
+    checkout: { name: "checkout-button", when: "1h", agent: "claude", file: "page.html", dir: "public", chat: [], web: true, changes: [["index.html", "public", 2, 2, "M"]], code: [] },
   };
   const BOTS = {
     bugs: {
@@ -162,7 +166,7 @@
         <div data-bots></div>
         <hr />
         <p class="a-label">Projects${ic("plus")}</p>
-        <p class="a-repo"><i>ID</i>idyll</p>
+        <p class="a-repo">${DIR}idyll</p>
         <div data-spaces></div>
       </div>
       <div class="a-foot">${ic("list")}${ic("cal")}${ic("phone")}<span class="a-gap"></span>${ic("cross")}${ic("gear")}<img class="a-me" src="./assets/mascots/M1.webp" width="512" height="512" alt="" draggable="false" /></div>
@@ -170,8 +174,8 @@
     <div class="a-main"><div class="a-tabs" data-tabs></div><div class="a-view" data-view></div></div>
     <div class="a-main a-side2" data-beside hidden><div class="a-tabs"><button type="button" class="is-on">${ic("diff")}<span>All changes</span></button>${ic("plus")}<span class="a-gap"></span>${ic("more")}</div><div class="a-view" data-diffs></div></div>
     <aside class="a-right" data-right></aside>
-    <div class="a-bar"><button type="button" class="a-used" data-do="usage" aria-expanded="false" aria-label="Usage">Used ${ic("claude", "ag claude")}<b>59%</b>${ic("codex", "ag")}<b>33%</b></button>${ic("refresh")}<span class="a-gap"></span>${ic("coffee")}${ic("activity")}${ic("plug")}<b>1</b><span class="a-dots"><button type="button" data-do="light" aria-label="Light theme" aria-pressed="true"></button><button type="button" data-do="dark" aria-label="Dark theme" aria-pressed="false"></button></span></div>
-    <div class="a-usage" data-usage hidden>${[["claude", "Claude", 59, "2h", 41, "4d"], ["codex", "Codex", 33, "3h", 22, "3d"], ["grok", "Grok", 12, "5h", 8, "6d"]].map(([a, n, d, dt, w, wt]) => `<p>${ic(a, `ag ${a}`)}<b>${n}</b></p>${[["5 hours", d, dt], ["Week", w, wt]].map(([l, v, t]) => `<div><span>${l}</span><s><i data-w="${v}"></i></s><b>${v}%</b><small>resets in ${t}</small></div>`).join("")}`).join("")}</div>
+    <div class="a-bar"><button type="button" class="a-used" data-do="usage" aria-expanded="false" aria-label="Usage">Used${[["claude", 42, "2h 48m", 59, "4d 6h"], ["codex", 33, "3h 12m", 22, "3d 8h"], ["grok", 12, "4h", 64, "1d 16h"]].map(([a, d, dt, w, wt]) => `<span>${ic(a, `ag ${a}`)}<s><i data-w="${d}"></i></s><b>${d}% ${dt}</b><small>· ${w}% ${wt}</small></span>`).join("")}</button>${ic("refresh")}<span class="a-gap"></span>${ic("coffee")}${ic("activity")}${ic("plug")}<b>1</b><span class="a-dots"><button type="button" data-do="light" aria-label="Light theme" aria-pressed="true"></button><button type="button" data-do="dark" aria-label="Dark theme" aria-pressed="false"></button></span></div>
+    <div class="a-usage" data-usage hidden>${[["claude", "Claude", 42, "2h", 59, "4d"], ["codex", "Codex", 33, "3h", 22, "3d"], ["grok", "Grok", 12, "4h", 64, "1d"]].map(([a, n, d, dt, w, wt]) => `<p>${ic(a, `ag ${a}`)}<b>${n}</b></p>${[["5 hours", d, dt], ["Week", w, wt]].map(([l, v, t]) => `<div><span>${l}</span><s><i data-w="${v}"></i></s><b>${v}%</b><small>resets in ${t}</small></div>`).join("")}`).join("")}</div>
     <svg class="cursor" data-cursor viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v16.2l4.2-4.1 2.7 6.3 2.9-1.2-2.7-6.2h5.9z"/></svg>`;
   app.classList.add("is-ready");
   app.removeAttribute("aria-hidden");
@@ -211,7 +215,7 @@
     put("[data-bots]", Object.entries(BOTS).map(([id, b]) => `<button type="button" class="a-bot ${at.id === id ? "is-on" : ""}" data-go="${id}">${face(b.face)}<span><b>${b.name}<em>${b.busy ? '<i class="a-spin"></i>' : b.when}</em></b><small>${esc(b.snip)}</small></span></button>`).join(""));
     const row = (id, w) => {
       const st = status[id];
-      return `<button type="button" class="a-ws ${at.id === id ? "is-on" : ""} ${st === "new" ? "is-new" : ""} ${st === "idle" ? "is-idle" : ""}" data-go="${id}"><i class="a-face">${face(w.face)}${st === "busy" ? "<u></u>" : ""}</i><span><b>${w.name}</b>${st === "busy" ? '<i class="a-spin"></i>' : `${w.web ? ic("plug", "a-port") : ""}<em>${w.when}</em>`}</span>${w.ask ? `<small>${ic(w.agent, `ag ${w.agent}`)}<span>${esc(last(id))}</span></small>` : ""}</button>`;
+      return `<button type="button" class="a-ws ${at.id === id ? "is-on" : ""} ${st === "new" ? "is-new" : ""} ${st === "idle" ? "is-idle" : ""}" data-go="${id}"><i class="a-face">${badge(id)}${st === "busy" ? "<u></u>" : ""}</i><span><b>${w.name}</b>${st === "busy" ? '<i class="a-spin"></i>' : `${w.web ? ic("plug", "a-port") : ""}<em>${w.when}</em>`}</span>${w.ask ? `<small>${ic(w.agent, `ag ${w.agent}`)}<span>${esc(last(id))}</span></small>` : ""}</button>`;
     };
     put("[data-spaces]", Object.entries(SPACES).map(([id, w]) => row(id, w)).join(""));
   };
@@ -219,7 +223,7 @@
   const drawThreads = () => {
     const talk = (id) => {
       const w = SPACES[id];
-      return `<button type="button" class="a-talk ${at.id === id ? "is-on" : ""}" data-go="${id}"><i class="a-face ${w ? "" : "is-bot"}">${face((w || BOTS[id]).face)}${status[id] === "busy" ? "<u></u>" : ""}</i><span><b>${esc((w || BOTS[id]).ask)}</b><small>${esc(last(id))}</small><em>${ic(w ? w.agent : "claude", `ag ${w ? w.agent : "claude"}`)}${w ? w.name : BOTS[id].name}</em></span></button>`;
+      return `<button type="button" class="a-talk ${at.id === id ? "is-on" : ""}" data-go="${id}"><i class="a-face ${w ? "" : "is-bot"}">${w ? badge(id) : face(BOTS[id].face)}${status[id] === "busy" ? "<u></u>" : ""}</i><span><b>${esc((w || BOTS[id]).ask)}</b><small>${esc(last(id))}</small><em>${ic(w ? w.agent : "claude", `ag ${w ? w.agent : "claude"}`)}${w ? w.name : BOTS[id].name}</em></span></button>`;
     };
     const ids = [...Object.keys(BOTS), ...Object.keys(SPACES).filter((id) => SPACES[id].ask)];
     const busy = ids.filter((id) => status[id] === "busy");
@@ -298,7 +302,7 @@
     if (threads[at.id].length || SPACES[at.id]?.ask || isBot(at.id)) { onPhone = at.id; }
     const w = SPACES[onPhone] || BOTS[onPhone];
     const said = threads[onPhone].filter((m) => !m.files).slice(-5);
-    phone.innerHTML = `<div class="h-in"><p class="h-top"><b>9:41</b><i></i><span></span></p><p class="h-name">${ic("back")}<span>${face(w.face)}<b>${w.name}</b></span>${ic("more")}</p><div class="h-log">${said.map(bubble).join("")}</div><p class="h-ask">Ask anything${ic("mic")}</p></div>`;
+    phone.innerHTML = `<div class="h-in"><p class="h-top"><b>9:41</b><i></i><span></span></p><p class="h-name">${ic("back")}<span>${SPACES[onPhone] ? badge(onPhone) : face(w.face)}<b>${w.name}</b></span>${ic("more")}</p><div class="h-log">${said.map(bubble).join("")}</div><p class="h-ask">Ask anything${ic("mic")}</p></div>`;
   };
   const drawView = () => {
     const beside = isBeside();

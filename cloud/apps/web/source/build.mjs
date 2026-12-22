@@ -6,7 +6,9 @@ import { createHighlighter } from 'shiki'
 
 const HERE = import.meta.dirname
 const WEB = join(HERE, '..')
-const PLUGINS = join(WEB, '../../../resources/plugins/directory')
+const PLUGINS = join(WEB, '../../../resources/plugins')
+const BUILT_IN = ['dracula', 'moth', 'ember-icons', 'material-icons', 'catppuccin-icons']
+const pluginFolder = (id) => BUILT_IN.includes(id) ? `launch/eoinforker.${id}` : `directory/${id}`
 const SITE = 'https://ceruden.com'
 const REPO = 'https://github.com/eoinforker/ceruden'
 // Set to the published tag, such as 'v1.4.214', to turn the download page and install guide over to installers.
@@ -138,7 +140,7 @@ const marked = new Marked({
       links.push([current, to, hash])
       return `<a href="/docs/${to === 'index' ? '' : to}${hash ? `#${hash}` : ''}">${inner}</a>`
     },
-    image: ({ href, text }) => `<figure><img src="/assets/screens/${href}.webp?v=3" width="${(SHOTS[href] ?? [2880])[0]}" height="1800" alt="${esc(text)}" loading="lazy" /></figure>`,
+    image: ({ href, text }) => `<figure><img src="/assets/screens/${href}.webp?v=4" width="${(SHOTS[href] ?? [2880])[0]}" height="1800" alt="${esc(text)}" loading="lazy" /></figure>`,
     blockquote({ tokens }) { return `<aside class="note">${this.parser.parse(tokens)}</aside>\n` },
     table(token) {
       const cell = (c, tag) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`
@@ -247,9 +249,9 @@ write('docs/index.js', `window.cerudenDocs = ${JSON.stringify(sections)}\n`)
 
 /* Plugins */
 const KIND = { panels: 'Panels', themes: 'Themes', more: 'Icons and languages' }
-const ORDER = ['toolbox', 'scratchpad', 'agent-board', 'system-monitor', 'den-run', 'cerulean', 'catppuccin', 'tokyo-night', 'rose-pine', 'gruvbox', 'nord', 'dracula', 'ayu', 'one-dark-pro', 'kanagawa', 'everforest', 'ember-icons', 'more-languages']
+const ORDER = ['toolbox', 'scratchpad', 'agent-board', 'system-monitor', 'den-run', 'cerulean', 'moth', 'dracula', 'catppuccin', 'tokyo-night', 'rose-pine', 'gruvbox', 'nord', 'ayu', 'one-dark-pro', 'kanagawa', 'everforest', 'ember-icons', 'material-icons', 'catppuccin-icons', 'more-languages']
 const plugins = ORDER.map((id) => {
-  const m = JSON.parse(readFileSync(join(PLUGINS, id, 'ceruden-plugin.json'), 'utf8'))
+  const m = JSON.parse(readFileSync(join(PLUGINS, pluginFolder(id), 'ceruden-plugin.json'), 'utf8'))
   const c = m.contributes
   return { id, ...m, kind: c.themes ? 'themes' : c.panels ? 'panels' : 'more', worker: Boolean(m.worker ?? m.main ?? c.workers), languages: (c.syntaxes ?? []).map((l) => l.title) }
 })
@@ -270,9 +272,9 @@ const ACCESS = {
   panel: ['Runs in a sandbox', 'It can’t read your files or use the network.'],
   worker: ['Runs code on your computer', 'It needs this to see your running agents or how busy your computer is. Ceruden asks you before it starts.']
 }
-const WHERE = { themes: 'Choose it in <b>Settings → Appearance</b>.', panels: 'Open it from the right sidebar.', 'ember-icons': 'Choose it in <b>Settings → Appearance</b>.', 'more-languages': 'Open a matching file and it’s highlighted.' }
+const WHERE = { themes: 'Choose it in <b>Settings → Appearance</b>.', panels: 'Open it from the right sidebar.', more: 'Choose it in <b>Settings → Appearance</b>.', 'more-languages': 'Open a matching file and it’s highlighted.' }
 for (const p of plugins) {
-  const folder = `resources/plugins/directory/${p.id}`
+  const folder = `resources/plugins/${pluginFolder(p.id)}`
   const address = `${REPO}/tree/main/${folder}`
   const [access, detail] = ACCESS[p.kind !== 'panels' ? 'data' : p.worker ? 'worker' : 'panel']
   const own = p.author?.name ?? p.author
@@ -284,7 +286,7 @@ for (const p of plugins) {
       <header>${mark(p, 104)}<div><h1>${esc(p.name)}</h1><p>${esc(p.description)}</p></div></header>
       <div class="p-shots" data-shots><div class="p-stage">${p.screenshots.map((s, i) => `<figure${i ? ' hidden' : ''}>${picture(p, s, true)}</figure>`).join('')}</div>${p.screenshots.length > 1 ? `<div class="p-tabs" role="group" aria-label="Versions">${p.screenshots.map((s, i) => `<button type="button" aria-pressed="${i === 0}">${esc(s.caption ?? s.alt)}</button>`).join('')}</div>` : ''}</div>
       <div class="p-info">
-        <section><h2>Install</h2><ol><li>${RELEASE ? `Get the <a href="${REPO}" target="_blank" rel="noopener">code from GitHub</a>. The plugin is in this folder.` : 'It’s already in your copy of Ceruden, in this folder.'}</li><li>In Ceruden, open <b>Settings → Plugins → Add plugin → From a folder</b> and choose it.</li><li>${WHERE[p.id] ?? WHERE[p.kind]}</li></ol><div class="p-url"><code>${folder}</code><button type="button" class="btn btn-cream btn-sm" data-copy-url="${folder}">Copy</button></div></section>
+        ${BUILT_IN.includes(p.id) ? `<section><h2>Use it</h2><ol><li>It comes with Ceruden, so there’s nothing to install.</li><li>${WHERE[p.kind]}</li></ol></section>` : `<section><h2>Install</h2><ol><li>${RELEASE ? `Get the <a href="${REPO}" target="_blank" rel="noopener">code from GitHub</a>. The plugin is in this folder.` : 'It’s already in your copy of Ceruden, in this folder.'}</li><li>In Ceruden, open <b>Settings → Plugins → Add plugin → From a folder</b> and choose it.</li><li>${WHERE[p.id] ?? WHERE[p.kind]}</li></ol><div class="p-url"><code>${folder}</code><button type="button" class="btn btn-cream btn-sm" data-copy-url="${folder}">Copy</button></div></section>`}
         <dl><div><dt>Access</dt><dd><b>${access}</b>${detail}</dd></div>${p.languages.length ? `<div><dt>Languages</dt><dd>${esc(p.languages.join(', '))}</dd></div>` : ''}${typeof own === 'string' && own ? `<div><dt>Made by</dt><dd>${esc(own)}</dd></div>` : ''}<div><dt>Version</dt><dd>${p.version}</dd></div><div><dt>License</dt><dd>${esc(p.license.replaceAll(' AND ', ', '))}</dd></div><div><dt>Source</dt><dd><a href="${address}" target="_blank" rel="noopener">View on GitHub</a></dd></div></dl>
       </div>
       <a class="p-next" href="/plugins/${next.id}/"><span>Next</span>${mark(next, 40)}<b>${esc(next.name)}</b></a>
@@ -325,7 +327,7 @@ if (RELEASE) { write('download.html', page({
         <div class="get-open"><h2>Open it the first time</h2>${SIGNED ? '' : '<p>These first builds aren’t signed with Apple or Microsoft yet, so your computer warns you once.</p>'}${render(OPEN_IT)}</div>
         <aside class="get-need"><h2>Then</h2><ul><li>Install a coding agent, such as Claude Code or Codex, if you don’t have one</li><li><a href="/docs/first-session">Run your first agents</a></li></ul><p><a href="${file('SHA256SUMS.txt')}">Checksums for ${RELEASE}</a></p><p><a href="/docs/install#build-it-yourself">Build it yourself</a></p></aside>
       </div>
-      <img class="get-shot" src="/assets/screens/app-agents.webp?v=3" width="2880" height="1800" alt="Ceruden with a finished chat next to the changes it made" />
+      <img class="get-shot" src="/assets/screens/app-agents.webp?v=4" width="2880" height="1800" alt="Ceruden with a finished chat next to the changes it made" />
     </main>
 `
 })) } else { write('download.html', page({
@@ -338,7 +340,7 @@ ${[['Get the code', 'git clone https://github.com/eoinforker/ceruden.git'], ['Go
         </div>
         <aside class="get-need"><h2>You’ll need</h2><ul><li>git</li><li>Node 24 and pnpm 12</li><li>macOS 13.4 or later, Windows, or Linux</li><li>A coding agent, such as Claude Code or Codex</li></ul><p><a href="/docs/install">Full steps for your system</a></p><p><a href="${REPO}/releases" target="_blank" rel="noopener">Watch for installers on GitHub</a></p></aside>
       </div>
-      <img class="get-shot" src="/assets/screens/app-agents.webp?v=3" width="2880" height="1800" alt="Ceruden with a finished chat next to the changes it made" />
+      <img class="get-shot" src="/assets/screens/app-agents.webp?v=4" width="2880" height="1800" alt="Ceruden with a finished chat next to the changes it made" />
     </main>
 `
 })) }
@@ -373,7 +375,7 @@ write('404.html', page({
 }))
 
 /* Plugin pictures, sitemap, robots, llms */
-for (const p of plugins) { for (const s of p.screenshots) { if (!existsSync(join(PLUGINS, p.id, s.path))) { throw new Error(`${p.id} is missing ${s.path}`) } } }
+for (const p of plugins) { for (const s of p.screenshots) { if (!existsSync(join(PLUGINS, pluginFolder(p.id), s.path))) { throw new Error(`${p.id} is missing ${s.path}`) } } }
 const posts = readdirSync(join(WEB, 'blog')).filter((f) => f.endsWith('.html') && !['index.html', 'post.html'].includes(f)).map((f) => `/blog/${f}`)
 const all = ['/', '/pricing', '/download', ...order.map(url), '/plugins/', ...ORDER.map((id) => `/plugins/${id}/`), '/blog/', ...posts, '/brand/', '/privacy']
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`)

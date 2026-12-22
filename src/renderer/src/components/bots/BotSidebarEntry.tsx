@@ -20,8 +20,9 @@ import { BotSidebarDragFrame, type BotSidebarEntryDrag } from './BotSidebarDragF
 import { BotRow } from './BotRow'
 import type { BotSidebarRowSelection } from './BotSidebarRow'
 import { BotSidebarChats } from './BotSidebarChats'
-import { botListsUnderRow } from '../../../../shared/bots/bot-sidebar-tree'
+import { botListsOnlyHomeChat, botListsUnderRow } from '../../../../shared/bots/bot-sidebar-tree'
 import type { BotLineLive } from '../../../../shared/bots/bot-sidebar-chat-groups'
+import { botSidebarListedChats } from '../../../../shared/bots/bot-sidebar-chat-groups'
 import { useBotOwnChatTree } from './use-bot-chat-tree'
 import { botSidebarEntryKey } from './bot-sidebar-entry-keys'
 import { useBotHostOffline } from '@/lib/bot-host-views'
@@ -32,7 +33,7 @@ import {
 } from '@/lib/workspace/ownership/window-ownership-index'
 import { useBotLineLive, useLiveWorkspaceStatuses } from './use-bot-worker-statuses'
 import { observeBotActiveLine } from './bot-auto-unfold-memory'
-import { setBotSidebarChildren } from './bot-sidebar-child-presence'
+import { setBotSidebarChildren, useBotSidebarChildren } from './bot-sidebar-child-presence'
 import { useBotSidebarPaging } from './bot-sidebar-paging'
 import { useBotsRevealSettle } from './bots-sidebar-reveal-context'
 import { useBotSidebarEntryWorkspaces } from './use-bot-sidebar-entry-workspaces'
@@ -108,6 +109,7 @@ export function BotSidebarEntry({
       available: !offline && !windowMarkerKey
     })
   }, [entryKey, workspaces.length, offline, windowMarkerKey])
+  const hasChildren = useBotSidebarChildren()(entryKey)
   const statuses = useLiveWorkspaceStatuses(workspaceIds)
   const lineLive = useBotLineLive(statuses)
   const activeLineId = activeLine?.id ?? null
@@ -145,7 +147,7 @@ export function BotSidebarEntry({
         selection={selection}
         // A popped-out bot or down host's bot is its row alone, so it has nothing to fold.
         fold={
-          alwaysExpanded || offline || windowMarkerKey
+          alwaysExpanded || offline || windowMarkerKey || (!folded && !hasChildren)
             ? null
             : {
                 folded,
@@ -216,11 +218,15 @@ export function BotSidebarList({
   const t = useTranslate()
   const chatTree = useBotOwnChatTree(bot)
   const entryKey = botSidebarEntryKey(bot)
+  const hasChats = useMemo(() => {
+    const listed = botSidebarListedChats(chatTree.chats)
+    return listed.length > 0 && !botListsOnlyHomeChat(listed, workspaces.length)
+  }, [chatTree.chats, workspaces.length])
   useEffect(() => {
     if (chatTree.state === 'ready') {
-      setBotSidebarChildren(entryKey, { chats: chatTree.chats.length > 0 })
+      setBotSidebarChildren(entryKey, { chats: hasChats })
     }
-  }, [entryKey, chatTree.state, chatTree.chats.length])
+  }, [entryKey, chatTree.state, hasChats])
   const {
     showAllWorkspaces,
     toggleWorkspaces,
@@ -232,7 +238,6 @@ export function BotSidebarList({
   // Once the host answers (or can't), the rows a reveal waits for are as listed as they will get.
   useBotsRevealSettle(entryKey, chatTree.state !== 'loading')
   const loading = chatTree.state === 'loading'
-  const hasChats = chatTree.chats.length > 0
   const capped = !loading && !hasChats ? capBotWorkspaceLines(workspaces, activeLine) : null
   const shown = capped ? (showAllWorkspaces ? workspaces : capped.visible) : null
   useBotExpandedShortcutWorkersReport(

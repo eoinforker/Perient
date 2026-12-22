@@ -11,7 +11,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { crewFaceFor } from '../workspace-card/crew/crew-face'
+import { steadyIndex } from '../workspace-card/crew/crew-face'
 
 function useProfileFaceId() {
   const chosen = useAppStoreKey('settings', (settings) => settings?.profileFace)
@@ -19,7 +19,9 @@ function useProfileFaceId() {
     'cerudenProfileAuthStatus',
     (status) => status?.cloud?.userId ?? status?.activeProfileId ?? ''
   )
-  return chosen && isBotMascotId(chosen) ? chosen : crewFaceFor(identity)
+  return chosen && isBotMascotId(chosen)
+    ? chosen
+    : PICKABLE_BOT_MASCOT_IDS[steadyIndex(identity, PICKABLE_BOT_MASCOT_IDS.length)]
 }
 
 export function ProfileFace({ className }: { className?: string }): React.JSX.Element {

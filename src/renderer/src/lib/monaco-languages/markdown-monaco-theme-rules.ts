@@ -1,7 +1,14 @@
 import type * as Monaco from 'monaco-editor'
 import type { Theme, ThemeSyntaxSettings } from '@pierre/highlights/core'
 import { MIN_SYNTAX_CONTRAST } from '../editor/appearance/plugin-monaco-theme'
-import { PIERRE_TOKEN_PREFIX } from '../editor/appearance/plugin-monaco-token-rules'
+import {
+  PIERRE_TOKEN_PREFIX,
+  pluginMonacoTokenRules
+} from '../editor/appearance/plugin-monaco-token-rules'
+import {
+  CERUDEN_EDITOR_COLORS,
+  CERUDEN_TOKEN_COLORS
+} from '../editor/appearance/ceruden-code-colors'
 import { contrastRatio, type Rgba } from '../../../../shared/color/rgba-contrast'
 
 type ThemeRule = Monaco.editor.ITokenThemeRule
@@ -250,20 +257,20 @@ export async function monacoThemeDataWithMarkdown(
 const STOCK_THEME_COLORS: Readonly<Record<ThemeBase, Record<string, string>>> = {
   light: {
     'editor.background': '#fdfcfa',
-    'diffEditor.insertedLineBackground': '#587c0c21',
-    'diffEditor.insertedTextBackground': '#587c0c26',
-    'diffEditor.removedLineBackground': '#ad07071c',
-    'diffEditor.removedTextBackground': '#ad070726',
+    'diffEditor.insertedLineBackground': '#1a7a4217',
+    'diffEditor.insertedTextBackground': '#1a7a420d',
+    'diffEditor.removedLineBackground': '#b83a2a14',
+    'diffEditor.removedTextBackground': '#b83a2a17',
     'scrollbarSlider.background': '#26201414',
     'scrollbarSlider.hoverBackground': '#26201429',
     'scrollbarSlider.activeBackground': '#2620143d'
   },
   dark: {
     'editor.background': '#0e1419',
-    'diffEditor.insertedLineBackground': '#81b88b29',
-    'diffEditor.insertedTextBackground': '#81b88b33',
-    'diffEditor.removedLineBackground': '#c74e392e',
-    'diffEditor.removedTextBackground': '#c74e3933',
+    'diffEditor.insertedLineBackground': '#6cc28a1a',
+    'diffEditor.insertedTextBackground': '#6cc28a12',
+    'diffEditor.removedLineBackground': '#e8786a1c',
+    'diffEditor.removedTextBackground': '#e8786a26',
     'scrollbarSlider.background': '#a7cee814',
     'scrollbarSlider.hoverBackground': '#a7cee829',
     'scrollbarSlider.activeBackground': '#a7cee83d'
@@ -281,12 +288,14 @@ export function ensurePierreThemes(monaco: {
         ['vs-dark', dark],
         ['vs', light]
       ] as const) {
-        monaco.editor.defineTheme(base, {
+        const scheme = base === 'vs' ? 'light' : 'dark'
+        const data = {
           base,
           inherit: true,
-          rules: theme.rules,
-          colors: STOCK_THEME_COLORS[base === 'vs' ? 'light' : 'dark']
-        })
+          rules: pluginMonacoTokenRules(CERUDEN_TOKEN_COLORS[scheme], (color) => color),
+          colors: { ...STOCK_THEME_COLORS[scheme], ...CERUDEN_EDITOR_COLORS[scheme] }
+        }
+        monaco.editor.defineTheme(base, withBuiltInMarkdownRules(data, theme))
       }
     })
     .catch((error: unknown) => {

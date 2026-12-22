@@ -1,8 +1,8 @@
 import React from 'react'
-import { BotMascotBitmapTile } from '@/components/bots/BotMascotBitmapTile'
 import { useRepoMarkColor, type RepoMarkRepo } from '@/components/repo/RepoMark'
 import { cn } from '@/lib/class-names'
 import { crewTileColor, useCrewFace } from './crew-face'
+import { WorkspaceMark } from './WorkspaceMark'
 import type { CrewMood } from './crew-voice'
 
 const MOOD_DOT_CLASS: Record<Exclude<CrewMood, 'idle'>, string> = {
@@ -22,7 +22,7 @@ export function CrewFace({
   worktree: Parameters<typeof useCrewFace>[0]
   project: RepoMarkRepo | null | undefined
   mood: CrewMood
-  /** A bot's own picture, in place of the workspace's animal. */
+  /** A bot's own picture, in place of the workspace's mark. */
   picture?: React.ReactNode
   className?: string
 }): React.JSX.Element {
@@ -31,7 +31,7 @@ export function CrewFace({
   return (
     <span className={cn('relative shrink-0', className)} aria-hidden="true">
       {picture ?? (
-        <BotMascotBitmapTile id={face} color={crewTileColor(color)} className="size-8 rounded-lg" />
+        <WorkspaceMark id={face} color={crewTileColor(color)} className="size-8 rounded-lg" />
       )}
       {mood === 'idle' ? null : (
         <span

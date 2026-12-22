@@ -126,7 +126,7 @@ Type a headline and press space. Every press deals a new layout, and anything yo
 - **Usage.** See how much of each plan you have used, at the bottom of the window.
 - **Approvals.** Choose what an agent can do alone and what has to ask you first. Full access is off until you turn it on.
 - **Automations and the `ceru` command.** Script workspaces, agents and schedules. Your agents can use it too.
-- **Plugins.** Themes, editors, panels and languages.
+- **Plugins.** Themes, editors, panels and languages. Moth, Dracula and three icon packs come built in.
 
 ## What stays on your machine
 

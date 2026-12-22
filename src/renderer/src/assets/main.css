@@ -747,21 +747,21 @@
   /* Keep in step with accentInkHex (src/shared/color/accent-ink.ts): white reads better on this accent. */
   --theme-accent-foreground: #fafafa;
   --callout-important: #8250df;
-  --git-decoration-added: #587c0c;
+  --git-decoration-added: #1a7a42;
   --git-decoration-modified: #895503;
-  --git-decoration-deleted: #ad0707;
+  --git-decoration-deleted: #b83a2a;
   --git-decoration-renamed: #007acc;
-  --git-decoration-untracked: #007100;
+  --git-decoration-untracked: #1a7a42;
   --git-decoration-copied: #007acc;
   --git-decoration-ignored: #737373;
-  --diff-added: var(--git-decoration-added);
-  --diff-removed: var(--git-decoration-deleted);
-  --diff-added-background: color-mix(in srgb, var(--diff-added) 13%, transparent);
-  --diff-added-gutter: color-mix(in srgb, var(--diff-added) 26%, transparent);
-  --diff-added-emphasis: color-mix(in srgb, var(--diff-added) 15%, transparent);
-  --diff-removed-background: color-mix(in srgb, var(--diff-removed) 11%, transparent);
-  --diff-removed-gutter: color-mix(in srgb, var(--diff-removed) 22%, transparent);
-  --diff-removed-emphasis: color-mix(in srgb, var(--diff-removed) 15%, transparent);
+  --diff-added: #1a7a42;
+  --diff-removed: #b83a2a;
+  --diff-added-background: color-mix(in srgb, var(--diff-added) 9%, transparent);
+  --diff-added-gutter: color-mix(in srgb, var(--diff-added) 22%, transparent);
+  --diff-added-emphasis: color-mix(in srgb, var(--diff-added) 5%, transparent);
+  --diff-removed-background: color-mix(in srgb, var(--diff-removed) 8%, transparent);
+  --diff-removed-gutter: color-mix(in srgb, var(--diff-removed) 20%, transparent);
+  --diff-removed-emphasis: color-mix(in srgb, var(--diff-removed) 9%, transparent);
 }
 
 .dark,
@@ -787,21 +787,21 @@
   /* Keep in step with accentInkHex (src/shared/color/accent-ink.ts): near-black reads better on this accent. */
   --theme-accent-foreground: #171717;
   --callout-important: #ab7df8;
-  --git-decoration-added: #81b88b;
+  --git-decoration-added: #6cc28a;
   --git-decoration-modified: #e2c08d;
-  --git-decoration-deleted: #c74e39;
+  --git-decoration-deleted: #e8786a;
   --git-decoration-renamed: #73c991;
-  --git-decoration-untracked: #73c991;
+  --git-decoration-untracked: #6cc28a;
   --git-decoration-copied: #73c991;
   --git-decoration-ignored: #808080;
-  --diff-added: var(--git-decoration-added);
-  --diff-removed: var(--git-decoration-deleted);
-  --diff-added-background: color-mix(in srgb, var(--diff-added) 16%, transparent);
-  --diff-added-gutter: color-mix(in srgb, var(--diff-added) 30%, transparent);
-  --diff-added-emphasis: color-mix(in srgb, var(--diff-added) 20%, transparent);
-  --diff-removed-background: color-mix(in srgb, var(--diff-removed) 18%, transparent);
-  --diff-removed-gutter: color-mix(in srgb, var(--diff-removed) 32%, transparent);
-  --diff-removed-emphasis: color-mix(in srgb, var(--diff-removed) 20%, transparent);
+  --diff-added: #6cc28a;
+  --diff-removed: #e8786a;
+  --diff-added-background: color-mix(in srgb, var(--diff-added) 10%, transparent);
+  --diff-added-gutter: color-mix(in srgb, var(--diff-added) 26%, transparent);
+  --diff-added-emphasis: color-mix(in srgb, var(--diff-added) 7%, transparent);
+  --diff-removed-background: color-mix(in srgb, var(--diff-removed) 11%, transparent);
+  --diff-removed-gutter: color-mix(in srgb, var(--diff-removed) 28%, transparent);
+  --diff-removed-emphasis: color-mix(in srgb, var(--diff-removed) 15%, transparent);
 }
 
 .plugin-security-chrome {

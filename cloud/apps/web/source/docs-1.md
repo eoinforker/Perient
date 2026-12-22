@@ -274,7 +274,7 @@ Open **Settings → Agents**. Each installed agent has a **Chat | CLI** switch. 
 
 Open **Settings → Appearance**.
 
-- **Faces** draws every workspace and bot as an animal, a mark in the style of our logo, or a simple shape. Each one keeps who it is when you switch.
+- **Faces** draws your bots as animals, marks in the style of our logo, or simple shapes. Each one keeps who it is when you switch. Projects are folders with their initials on the front, and each workspace has its own mark in its project's color. To change a folder's letters, icon or color, open the project's menu and pick **Change Project Icon**.
 - **App icon** comes in Sky, Deep and Night. Choose **Custom** to use your own picture.
 - **Theme** follows your computer, or stays light or dark.
 
