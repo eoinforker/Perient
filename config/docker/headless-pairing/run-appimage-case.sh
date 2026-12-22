@@ -12,7 +12,7 @@ if ((EUID == 0)); then
   mkdir -p "$state_dir/config" "$state_dir/cache"
   chown -R ceruden:ceruden "$state_dir"
   # Why: packaged serve should exercise the same unprivileged account required by production systemd guidance.
-  exec runuser --user ceru --preserve-environment -- "$0" "$@"
+  exec runuser --user ceruden --preserve-environment -- "$0" "$@"
 fi
 
 mkdir -p "$state_dir/config" "$state_dir/cache"

@@ -188,7 +188,7 @@ function stageArtifacts() {
         'chmod +x /artifacts/ceruden-linux.AppImage',
         'chown -R ceruden:ceruden /artifacts',
         // Use the AppImage runtime's no-FUSE extraction path.
-        'cd /artifacts && runuser --user ceru -- ./ceruden-linux.AppImage --appimage-extract >/dev/null',
+        'cd /artifacts && runuser --user ceruden -- ./ceruden-linux.AppImage --appimage-extract >/dev/null',
         'test -x /artifacts/squashfs-root/resources/bin/ceruden-ide'
       ].join(' && ')
     ],

@@ -10,7 +10,7 @@ int_delivery=${CERUDEN_INT_DELIVERY:-foreground-process-group}
 startup_timeout_seconds=${CERUDEN_STARTUP_TIMEOUT_SECONDS:-180}
 
 if ((EUID == 0)); then
-  exec runuser --user ceru --preserve-environment -- "$0" "$@"
+  exec runuser --user ceruden --preserve-environment -- "$0" "$@"
 fi
 
 case "$signal_name" in
