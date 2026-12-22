@@ -3219,12 +3219,12 @@
         "7a566540de": "URL ou code d'appairage",
         "cb4d287238": "Nom du serveur",
         "3affe7de3a": "Collez une URL d'appairage provenant d'un serveur Ceruden accessible depuis ce navigateur.",
-        "e3bcd082ac": "Se connecter à Ceruden",
         "mobileScopeRejected": "Ce code QR accorde un accès limité (mobile). Pour utiliser l'application web complète, ouvrez le lien d'accès navigateur depuis Paramètres → Environnements d'exécution → Partager ce serveur Ceruden → Nouveau lien.",
         "replaceSavedServer": "Ce lien se connecte à un autre serveur que « {{name}} » ({{endpoint}}). Connectez-vous uniquement si vous faites confiance au point de terminaison ci-dessous.",
         "keepSavedServer": "Garder le serveur enregistré",
         "invalidPairingInput": "Saisissez une URL d'appairage ou un code d'appairage Ceruden valide.",
-        "mixedContentWebSocket": "Cette page HTTPS ne peut pas se connecter à un serveur Ceruden en ws:// non sécurisé. Ouvrez le client web en HTTP ou appairez-vous avec un point de terminaison wss://."
+        "mixedContentWebSocket": "Cette page HTTPS ne peut pas se connecter à un serveur Ceruden en ws:// non sécurisé. Ouvrez le client web en HTTP ou appairez-vous avec un point de terminaison wss://.",
+        "e3bcd082ac": "Se connecter à Ceruden"
       },
       "webPreloadApi": {
         "aiVaultUnavailableForHost": "L'historique des sessions d'agent n'est pas disponible pour cet hôte d'exécution.",
@@ -18356,7 +18356,6 @@
           "9c163bb0e0": "Instructions d'installation",
           "1eee1c7bd8": "Aucun agent détecté dans votre PATH. Choisissez-en un à installer plus tard, ou continuez avec un terminal vide.",
           "hideAgents": "Masquer les agents",
-          "yoloModeLabel": "Mode Yolo",
           "yoloPermissionsDescription": "Les agents exécutent des commandes et modifient des fichiers sans demander, et certains contournent aussi leur sandbox. À utiliser uniquement dans des projets de confiance.",
           "showMoreAgents_one": "Afficher {{count}} agent de plus →",
           "showMoreAgents_other": "Afficher {{count}} agents de plus →",
@@ -18405,19 +18404,8 @@
           "90b5d2e363": "macOS ne délivre pas les notifications d'Ceruden"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Bienvenue dans Ceruden",
           "adaa0aa627": "Aller à l'étape {{value0}} de la prise en main : {{value1}}",
-          "a249f81538": "Ceruden",
-          "277ba45540": "Prise en main d'Ceruden",
-          "97c42cda00": "Installez le CLI GitHub pour :",
-          "ae3b00ca82": "Configurer les tâches GitHub",
-          "ff92d15436": "Ceruden vous préviendra quand les agents auront terminé ou auront besoin d'aide.",
-          "b054332836": "Configurer les notifications",
-          "f396db9f20": "Donnez-lui vos couleurs",
-          "198b148b3c": "Choisissez votre agent par défaut",
-          "windowsTerminalTitle": "Définir les valeurs par défaut du terminal Windows",
-          "windowsTerminalSubtitle": "Choisissez le shell PAR DÉFAUT des nouveaux volets et le comportement du clic droit dans le terminal.",
-          "stepOfTotal": "{{current}} sur {{total}}"
+          "277ba45540": "Prise en main d'Ceruden"
         },
         "OnboardingFooter": {
           "ba58547306": "Retour",
@@ -18430,60 +18418,12 @@
           "9f47f345a4": "Ça ne sera pas long !",
           "e4726b2d50": "Passer la prise en main ?"
         },
-        "ThemeStep": {
-          "a4b254779d": "Touche Option macOS",
-          "6c51398942": "Souris",
-          "b3a99a2d29": "Fenêtre",
-          "86c0f1caa2": "Marge interne",
-          "06a24f4f2d": "Couleurs",
-          "c021e9dddd": "Palette du thème",
-          "ab2a583a97": "Cursor",
-          "cc1858e19e": "Police",
-          "248c812283": "Importer",
-          "7ee9234e54": "Configuration Ghostty détectée.",
-          "78b6386140": "Importé depuis Ghostty.",
-          "2c3aa538f8": "Recherche d'une configuration Ghostty…",
-          "ad192706e6": "Clair",
-          "fa7b673ea9": "Sombre",
-          "827ea7b4a2": "Système",
-          "699ddf83c2": "Échec de l'import des réglages Ghostty",
-          "16a9f0446a": "Aucun réglage Ghostty à importer",
-          "ad19e5c916": "Importation…",
-          "906c4373fe": "paramètres",
-          "8ca01945f2": "Séparateurs"
-        },
         "use": {
           "onboarding": {
             "flow": {
               "52acfbef51": "Impossible d'enregistrer la progression"
             }
           }
-        },
-        "WindowsTerminalStep": {
-          "powerShell": "PowerShell",
-          "powerShellPwsh": "Utilise PowerShell 7+ quand il est disponible, avec Windows PowerShell en repli.",
-          "powerShellInbox": "Utilise Windows PowerShell, présent sur toutes les installations de Windows prises en charge.",
-          "commandPrompt": "Invite de commandes",
-          "commandPromptDescription": "Ouvre les nouveaux volets de terminal avec le comportement classique de cmd.exe.",
-          "gitBash": "Git Bash",
-          "gitBashDescription": "Utilise le bash.exe de Git for Windows pour les workflows shell de type Unix.",
-          "gitBashUnavailable": "Sélectionné, mais Git Bash n'a pas été détecté sur cette machine.",
-          "wsl": "WSL",
-          "wslDescription": "Démarre les nouveaux volets de terminal dans la distribution par défaut de votre Windows Subsystem for Linux.",
-          "wslUnavailable": "Sélectionné, mais WSL n'a pas été détecté sur cette machine.",
-          "rightClickPaste": "Coller au clic droit",
-          "rightClickPasteDescription": "Le clic droit colle le presse-papiers. Ctrl+clic droit ouvre le menu contextuel.",
-          "rightClickMenu": "Ouvrir le menu contextuel",
-          "rightClickMenuDescription": "Le clic droit ouvre le menu du terminal. Collez depuis le menu ou le clavier.",
-          "loading": "Chargement des réglages du terminal...",
-          "defaultShell": "Shell par défaut",
-          "defaultShellDescription": "Choisissez le shell qu'Ceruden ouvre pour les nouveaux volets de terminal sous Windows.",
-          "wslDistribution": "Distribution WSL",
-          "wslDistributionDescription": "Utilisez la distribution Windows par défaut ou choisissez une distribution installée précise.",
-          "loadingDistros": "Chargement des distributions",
-          "windowsDefault": "Défaut Windows",
-          "rightClickBehavior": "Comportement du clic droit",
-          "rightClickBehaviorDescription": "Choisissez le comportement souris du terminal qui correspond à vos réflexes Windows."
         },
         "mac": {
           "notification": {
@@ -25507,59 +25447,14 @@
     },
     "onboarding": {
       "flow": {
-        "stepTooltip": {
-          "agent": "Agent par défaut",
-          "theme": "Apparence",
-          "windowsTerminal": "Terminal Windows",
-          "notifications": "Notifications",
-          "integrations": "Intégrations",
-          "agentSurface": "Chat ou terminal"
-        },
         "actions": {
-          "addFirstProject": "Ajoutez votre premier projet",
           "continue": "Continuer",
-          "openingAddProject": "Ouverture d'Ajouter un projet..."
-        },
-        "agentSurface": {
-          "title": "Comment voulez-vous travailler avec les agents ?",
-          "pickWhereAgentsOpen": "Choisissez où s'ouvrent les nouveaux agents."
-        },
-        "agentTerminal": {
-          "subtitle": "Ceruden fonctionne avec tous les agents CLI. Choisissez celui que vous utiliserez le plus."
-        },
-        "agentChat": {
-          "subtitleShort": "Les nouveaux agents démarrent avec celui-ci. Modifiez-le à tout moment dans Paramètres."
+          "start": "Démarrer"
         }
       },
       "skipConfirmation": {
         "skip": "Sauter",
         "keepGoing": "Non, continue"
-      },
-      "theme": {
-        "hints": {
-          "system": "Faire correspondre le système d'exploitation",
-          "dark": "Agréable pour les yeux",
-          "light": "Lumineux et net"
-        },
-        "looks": {
-          "activeNow": "actuel",
-          "browseThemePlugins": "Parcourir les plugins de thèmes",
-          "colorMode": "Mode de couleur",
-          "darkLook": "Style sombre",
-          "darkLooks": "Styles sombres",
-          "lightLook": "Style clair",
-          "lightLooks": "Styles clairs",
-          "next": "Plus de styles",
-          "cerudenDark": "Ceruden sombre",
-          "cerudenLight": "Ceruden clair",
-          "previous": "Styles précédents",
-          "showsWhenDark": "Affiché quand votre système est en mode sombre",
-          "showsWhenLight": "Affiché quand votre système est en mode clair",
-          "slotLabel": "Style à modifier",
-          "sourceBuiltIn": "Intégré",
-          "sourceCommunity": "Palette de terminal"
-        },
-        "changeAnyTime": "Modifiable à tout moment dans les Paramètres."
       },
       "integrations": {
         "capabilities": {
@@ -25570,13 +25465,14 @@
         }
       },
       "yoloPermissions": {
-        "overrideDescription": "Ces agents peuvent toujours exécuter des commandes et modifier des fichiers sans demander. Leurs réglages individuels priment sur le mode Yolo.",
         "fullAccessOverride": "{{agent}} dispose toujours d'un accès complet",
         "useAgentOwnSettings": "Utiliser les réglages propres à {{agent}}",
         "useOwnSettings": "Utiliser ses propres réglages",
         "saveError": "Impossible de modifier les autorisations. Réessayez.",
         "overridePrecedence": "Les autorisations individuelles des agents peuvent primer sur ce réglage.",
-        "ownSettingsDescription": "Lorsque le mode Yolo est désactivé, chaque agent utilise ses propres réglages. Les autorisations individuelles des agents peuvent primer sur ce réglage."
+        "ownSettingsDescription": "Lorsque le mode Yolo est désactivé, chaque agent utilise ses propres réglages. Les autorisations individuelles des agents peuvent primer sur ce réglage.",
+        "label": "Accès complet",
+        "overrideNote": "Ces agents peuvent toujours exécuter des commandes et modifier des fichiers sans demander. Leurs réglages individuels priment sur cet interrupteur."
       },
       "agentStep": {
         "worksInChat": "Fonctionne dans l'interface de chat",
@@ -25598,27 +25494,64 @@
       },
       "agentSurface": {
         "chat": {
-          "label": "Interface de chat",
-          "description": "Les agents répondent dans un chat, avec des messages et des diffs mis en forme.",
-          "recommended": "Recommandé",
-          "terminalFallback": "Les agents sans prise en charge du chat s'ouvrent dans un terminal.",
-          "noneDetected": "Aucun des agents détectés ne fonctionne dans l'interface de chat."
-        },
-        "terminal": {
-          "label": "Terminal",
-          "description": "Le CLI propre à chaque agent, tel qu'il est livré. Fonctionne avec tous les agents CLI."
-        },
-        "switchNote": "Ce choix n'est pas définitif. Changez à tout moment dans <em>Paramètres → Interface de chat</em>.",
-        "preview": {
-          "userMessage": "Ajoutez une logique de nouvelle tentative à fetchUser",
-          "agentMessage": "Les requêtes en échec sont maintenant retentées jusqu'à 3 fois.",
-          "composerPlaceholder": "Posez une question de suivi…"
+          "label": "Interface de chat"
         }
       },
       "launchDemo": {
         "userMessage": "Corrigez le test d'envoi instable",
         "agentMessage": "Trouvé. Le minuteur de nouvelle tentative n'était pas simulé.",
         "cliReady": "CLI {{agent}} prêt."
+      },
+      "helper": {
+        "label": "Votre premier assistant",
+        "chat": "Juste un agent, dans un chat",
+        "terminal": "Juste un agent, dans un terminal",
+        "checking": "Recherche de vos agents…",
+        "noAgent": "Aucun agent pour cela pour l’instant. Installez Claude Code ou un autre agent que vous utilisez, puis vérifiez à nouveau.",
+        "installGuide": "Comment l’installer",
+        "checkAgain": "Vérifier à nouveau",
+        "runsOn": "Fonctionne avec",
+        "asksFirst": "Il demande avant d’exécuter des commandes ou de modifier des fichiers.",
+        "title": "Qui doit vous aider en premier ?",
+        "subtitle": "Un bot a une seule mission et se souvient de votre projet. Vous pourrez en ajouter d’autres plus tard.",
+        "subtitleAgent": "Il fait le travail et vous montre ce qu’il a modifié."
+      },
+      "project": {
+        "openFolder": "Ouvrir un dossier",
+        "openFolderDetail": "Un dépôt ou n’importe quel dossier de cet ordinateur",
+        "clone": "Cloner ou connecter",
+        "cloneDetail": "Depuis GitHub, un lien ou un autre ordinateur",
+        "fresh": "Partir de zéro",
+        "freshDetail": "Essayez dans un dossier vide et ajoutez votre projet plus tard",
+        "title": "Sur quoi travaillez-vous ?",
+        "subtitle": "Vos agents travaillent dans ce dossier. Vous voyez chaque modification avant sa publication.",
+        "label": "Votre projet"
+      },
+      "task": {
+        "label": "Première tâche",
+        "own": "Ou écrivez la vôtre",
+        "title": "Que doit-il faire en premier ?",
+        "subtitle": "Choisissez-en une ou écrivez la vôtre. Il commence dès que vous appuyez sur Démarrer."
+      },
+      "tasks": {
+        "planWithMe": "Demande-moi ce que je veux créer, puis écris un plan court.",
+        "helloSite": "Crée une page qui dit bonjour, pour que je voie comment ça marche.",
+        "smallGame": "Crée un petit jeu auquel je peux jouer dans un navigateur.",
+        "explain": "Explique ce que fait ce projet et par où commencer la lecture.",
+        "fixTest": "Lance les tests et corrige le premier échec.",
+        "improve": "Propose trois petites améliorations, puis attends que j’en choisisse une.",
+        "bugTests": "Lance les tests et trouve la cause de chaque échec.",
+        "bugUsers": "Trouve un bug que les gens remarqueraient et montre-moi comment le reproduire.",
+        "bugHidden": "Trouve les endroits où une erreur est masquée sans que personne ne le sache.",
+        "reviewRecent": "Relis les cinq derniers commits et dis-moi ce qui semble risqué.",
+        "reviewMine": "Relis mes modifications non validées avant que je les pousse.",
+        "reviewFragile": "Trouve le code le plus susceptible de casser et dis pourquoi.",
+        "designOff": "Examine l’interface et liste les trois choses qui clochent le plus.",
+        "designContrast": "Trouve les textes difficiles à lire et propose de meilleures couleurs.",
+        "designSpacing": "Trouve les boutons et les espacements qui ne sont pas cohérents.",
+        "depsProblems": "Vérifie quels paquets ont des failles de sécurité connues.",
+        "depsSafe": "Liste les mises à jour que l’on peut faire sans risque aujourd’hui.",
+        "depsUnused": "Trouve les paquets que nous n’utilisons plus."
       }
     },
     "jiraUserPicker": {
@@ -31687,7 +31620,7 @@
         "watches": "Rapports de bug que vous lui transmettez et issues Linear qui vous sont attribuées",
         "does": "Reproduit le bug dans un nouvel espace de travail, en trouve l’origine et propose un correctif.",
         "reports": "Ici, quand il a les étapes de reproduction et la cause",
-        "example1": "ORC-640 reproduit sous Windows : le collage perd la dernière ligne si elle ne se termine pas par un saut de ligne.",
+        "example1": "CER-640 reproduit sous Windows : le collage perd la dernière ligne si elle ne se termine pas par un saut de ligne.",
         "example2": "Cause : le marqueur de fin de collage est envoyé avant le dernier bloc. Commencer le correctif ?",
         "events": {
           "linear-assigned": {
@@ -31855,7 +31788,7 @@
         "watches": "Canaux Slack de retours",
         "does": "Regroupe les retours par thème avec des citations et des chiffres, et fournit les liens vers les issues Linear existantes.",
         "reports": "Ici, le lundi à 9 h",
-        "example1": "Thème principal : le collage dans le terminal Windows, 7 personnes, issue ORC-640 associée.",
+        "example1": "Thème principal : le collage dans le terminal Windows, 7 personnes, issue CER-640 associée.",
         "example2": "Cette semaine, 3 personnes ont demandé à exporter un bot.",
         "schedules": {
           "weekly-themes": {
@@ -31872,7 +31805,7 @@
         "does": "Prépare un brouillon d’issue Linear avec les étapes de reproduction pour chaque signalement de bug. Crée l’issue après votre approbation.",
         "reports": "Ici, quand un bug est signalé",
         "example1": "Brouillon : « Le terminal se fige après la veille sous macOS 27 », avec les étapes du fil de discussion.",
-        "example2": "Possible doublon d’ORC-702.",
+        "example2": "Possible doublon d’CER-702.",
         "events": {
           "bug-posted": {
             "trigger": "Quand quelqu’un publie dans votre canal de signalement des bugs",
@@ -31904,7 +31837,7 @@
         "does": "Résume les changements, les blocages et les décisions à prendre.",
         "reports": "Ici, le vendredi à 15 h",
         "example1": "Mobile v2 : 6 issues fermées, 2 en attente de conception.",
-        "example2": "Décision à prendre : ORC-902, texte de l’autorisation des notifications push.",
+        "example2": "Décision à prendre : CER-902, texte de l’autorisation des notifications push.",
         "schedules": {
           "weekly-brief": {
             "when": "Le vendredi à 15 h",
@@ -31946,7 +31879,7 @@
         "does": "Liste les issues inactives, les doublons probables et les issues sans responsable.",
         "reports": "Ici, le 1er de chaque mois",
         "example1": "14 issues inchangées depuis août.",
-        "example2": "ORC-511 et ORC-688 semblent décrire le même bug.",
+        "example2": "CER-511 et CER-688 semblent décrire le même bug.",
         "schedules": {
           "monthly-list": {
             "when": "Le 1er de chaque mois à 9 h",
@@ -31995,7 +31928,7 @@
         "does": "Trouve les questions qui vous sont adressées et restent sans réponse, ainsi que les tâches que vous avez dit vouloir faire.",
         "reports": "Ici, tous les jours à 16 h",
         "example1": "Il y a 2 jours, vous avez dit à un collègue dans #design : « Je regarderai demain. »",
-        "example2": "Une question vous attend depuis hier dans ORC-881.",
+        "example2": "Une question vous attend depuis hier dans CER-881.",
         "schedules": {
           "daily-owed": {
             "when": "Tous les jours à 16 h",
@@ -32011,7 +31944,7 @@
         "does": "Rédige les notes d’hier et le programme du jour.",
         "reports": "Ici, du lundi au vendredi à 9 h",
         "example1": "Hier : fusion de #4121, nouvelles tentatives du relais. Les agents ont terminé 2 espaces de travail.",
-        "example2": "Aujourd’hui : ORC-702 et revue de #4130.",
+        "example2": "Aujourd’hui : CER-702 et revue de #4130.",
         "schedules": {
           "daily-notes": {
             "when": "Du lundi au vendredi à 9 h",
@@ -32046,7 +31979,7 @@
         "watches": "Votre agenda",
         "does": "Avant chaque réunion, liste les issues, pull requests et documents concernés.",
         "reports": "Ici, avant chaque réunion",
-        "example1": "Point Mobile à 11 h : ORC-902 nécessite une décision et #4130 attend quelque chose de vous.",
+        "example1": "Point Mobile à 11 h : CER-902 nécessite une décision et #4130 attend quelque chose de vous.",
         "example2": "Document : « Texte de l’autorisation des notifications push ».",
         "events": {
           "meeting-soon": {

@@ -80,9 +80,9 @@ const review = {
 }
 
 const linearIssue = {
-  identifier: 'ORC-412',
+  identifier: 'CER-412',
   title: 'Sidebar hovercard should summarize linked tasks without crowding the PR row',
-  url: 'https://linear.app/ceruden/issue/ORC-412',
+  url: 'https://linear.app/ceruden/issue/CER-412',
   stateName: 'In Progress',
   stateType: 'started',
   labels: ['design', 'sidebar']

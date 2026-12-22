@@ -55,7 +55,7 @@ export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
     ],
     skills: ['bug-reproduction'],
     example: [
-      'Reproduced ORC-640 on Windows: paste drops the last line when it has no newline.',
+      'Reproduced CER-640 on Windows: paste drops the last line when it has no newline.',
       'Cause: the paste end marker goes out before the final chunk. Start a fix?'
     ]
   },

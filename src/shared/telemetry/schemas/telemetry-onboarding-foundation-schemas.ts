@@ -22,7 +22,8 @@ export const onboardingValueKindSchema = lazyZodSchema(() =>
     'integrations',
     'windows_terminal',
     'tour',
-    'repo'
+    'repo',
+    'task'
   ])
 )
 export const onboardingTourOutcomeSchema = lazyZodSchema(() =>

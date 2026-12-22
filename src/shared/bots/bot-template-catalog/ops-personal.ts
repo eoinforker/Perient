@@ -89,7 +89,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     skills: [],
     example: [
       'You told a teammate “I’ll check tomorrow” in #design, 2 days ago.',
-      'ORC-881 has a question for you from yesterday.'
+      'CER-881 has a question for you from yesterday.'
     ]
   },
   {
@@ -118,7 +118,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     skills: ['status-brief'],
     example: [
       'Yesterday: merged #4121, relay retry. Agents finished 2 workspaces.',
-      'Today: ORC-702, review #4130.'
+      'Today: CER-702, review #4130.'
     ]
   },
   {
@@ -182,7 +182,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     ],
     skills: [],
     example: [
-      'Mobile sync at 11: ORC-902 needs a decision; #4130 is waiting on you.',
+      'Mobile sync at 11: CER-902 needs a decision; #4130 is waiting on you.',
       'Doc: “Push permission copy”.'
     ]
   }

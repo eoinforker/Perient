@@ -4549,12 +4549,12 @@
         "7a566540de": "URL ou código de pareamento",
         "cb4d287238": "Nome do servidor",
         "3affe7de3a": "Cole uma URL de pareamento de um servidor Ceruden que este navegador possa acessar.",
-        "e3bcd082ac": "Conectar ao Ceruden",
         "mobileScopeRejected": "Este código QR concede acesso limitado (mobile). Para usar o app web completo, abra o link de acesso do navegador em Configurações → Ambientes de Execução → Compartilhar este servidor Ceruden → Novo Link.",
         "replaceSavedServer": "Este link conecta a um servidor diferente de \"{{name}}\" ({{endpoint}}). Conecte-se apenas se confiar no endpoint abaixo.",
         "keepSavedServer": "Manter servidor salvo",
         "invalidPairingInput": "Insira uma URL de pareamento ou um código de pareamento válido do Ceruden.",
-        "mixedContentWebSocket": "Esta página HTTPS não pode se conectar a um servidor Ceruden ws:// sem criptografia. Abra o cliente web via HTTP ou pareie com um endpoint wss://."
+        "mixedContentWebSocket": "Esta página HTTPS não pode se conectar a um servidor Ceruden ws:// sem criptografia. Abra o cliente web via HTTP ou pareie com um endpoint wss://.",
+        "e3bcd082ac": "Conectar ao Ceruden"
       },
       "webPreloadApi": {
         "aiVaultUnavailableForHost": "O Histórico de Sessões do Agente não está disponível para este host de execução.",
@@ -6010,7 +6010,6 @@
           "9c163bb0e0": "Instruções de instalação",
           "1eee1c7bd8": "Nenhum agente detectado no seu PATH. Escolha um para instalar depois, ou continue com um terminal em branco.",
           "hideAgents": "Ocultar agentes",
-          "yoloModeLabel": "Modo Yolo",
           "yoloPermissionsDescription": "Os agentes executam comandos e editam arquivos sem perguntar, e alguns também ignoram o sandbox. Use apenas em projetos nos quais você confia.",
           "showMoreAgents_one": "Mostrar mais {{count}} agente →",
           "showMoreAgents_other": "Mostrar mais {{count}} agentes →",
@@ -6059,19 +6058,8 @@
           "90b5d2e363": "O macOS não está entregando as notificações do Ceruden"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Bem-vindo ao Ceruden",
           "adaa0aa627": "Ir para a etapa {{value0}} da introdução: {{value1}}",
-          "a249f81538": "Ceruden",
-          "277ba45540": "Introdução do Ceruden",
-          "97c42cda00": "Instale a CLI do GitHub para:",
-          "ae3b00ca82": "Configurar tarefas do GitHub",
-          "ff92d15436": "O Ceruden vai avisá-lo quando os agentes terminarem ou precisarem de ajuda.",
-          "b054332836": "Configurar notificações",
-          "f396db9f20": "Deixe com a sua cara",
-          "198b148b3c": "Escolha seu agente padrão",
-          "windowsTerminalTitle": "Definir padrões do terminal do Windows",
-          "windowsTerminalSubtitle": "Escolha o Shell PADRÃO para novos painéis e como o clique com o botão direito se comporta no terminal.",
-          "stepOfTotal": "{{current}} de {{total}}"
+          "277ba45540": "Introdução do Ceruden"
         },
         "OnboardingFooter": {
           "ba58547306": "Voltar",
@@ -6084,60 +6072,12 @@
           "9f47f345a4": "Não vai demorar!",
           "e4726b2d50": "Pular a introdução?"
         },
-        "ThemeStep": {
-          "a4b254779d": "Tecla Option do macOS",
-          "6c51398942": "Mouse",
-          "b3a99a2d29": "Janela",
-          "86c0f1caa2": "Espaçamento interno",
-          "06a24f4f2d": "Cores",
-          "c021e9dddd": "Paleta do tema",
-          "ab2a583a97": "Cursor",
-          "cc1858e19e": "Fonte",
-          "248c812283": "Importar",
-          "7ee9234e54": "Configuração do Ghostty detectada.",
-          "78b6386140": "Importado do Ghostty.",
-          "2c3aa538f8": "Procurando uma configuração do Ghostty…",
-          "ad192706e6": "Claro",
-          "fa7b673ea9": "Escuro",
-          "827ea7b4a2": "Sistema",
-          "699ddf83c2": "Falha ao importar as configurações do Ghostty",
-          "16a9f0446a": "Nenhuma configuração do Ghostty encontrada para importar",
-          "ad19e5c916": "Importando…",
-          "906c4373fe": "configurações",
-          "8ca01945f2": "Divisores"
-        },
         "use": {
           "onboarding": {
             "flow": {
               "52acfbef51": "Não foi possível salvar o progresso"
             }
           }
-        },
-        "WindowsTerminalStep": {
-          "powerShell": "PowerShell",
-          "powerShellPwsh": "Usa o PowerShell 7+ quando disponível, com o Windows PowerShell como alternativa.",
-          "powerShellInbox": "Usa o Windows PowerShell disponível em toda instalação do Windows suportada.",
-          "commandPrompt": "Prompt de Comando",
-          "commandPromptDescription": "Abre novos painéis de terminal com o comportamento clássico do cmd.exe.",
-          "gitBash": "Git Bash",
-          "gitBashDescription": "Usa o bash.exe do Git for Windows para fluxos de trabalho de shell no estilo Unix.",
-          "gitBashUnavailable": "Selecionado, mas o Git Bash não foi detectado nesta máquina.",
-          "wsl": "WSL",
-          "wslDescription": "Inicia novos painéis de terminal dentro do seu Windows Subsystem for Linux padrão.",
-          "wslUnavailable": "Selecionado, mas o WSL não foi detectado nesta máquina.",
-          "rightClickPaste": "Colar com o botão direito",
-          "rightClickPasteDescription": "O botão direito cola a área de transferência. Ctrl+botão direito abre o menu de contexto.",
-          "rightClickMenu": "Abrir menu de contexto",
-          "rightClickMenuDescription": "O botão direito abre o menu do terminal. Cole pelo menu ou pelo teclado.",
-          "loading": "Carregando configurações do terminal...",
-          "defaultShell": "Shell Padrão",
-          "defaultShellDescription": "Escolha o shell que o Ceruden abre para novos painéis de terminal do Windows.",
-          "wslDistribution": "Distribuição WSL",
-          "wslDistributionDescription": "Use a distribuição padrão do Windows ou escolha uma distro instalada específica.",
-          "loadingDistros": "Carregando distribuições",
-          "windowsDefault": "Padrão do Windows",
-          "rightClickBehavior": "Comportamento do botão direito",
-          "rightClickBehaviorDescription": "Escolha o comportamento do mouse no terminal que combina com o seu hábito no Windows."
         },
         "mac": {
           "notification": {
@@ -24104,59 +24044,14 @@
   "components": {
     "onboarding": {
       "flow": {
-        "stepTooltip": {
-          "agent": "Agente Padrão",
-          "theme": "Aparência",
-          "windowsTerminal": "Windows Terminal",
-          "notifications": "Notificações",
-          "integrations": "Integrações",
-          "agentSurface": "Bate-papo ou Terminal"
-        },
         "actions": {
-          "addFirstProject": "Adicione seu primeiro projeto",
           "continue": "Continuar",
-          "openingAddProject": "Abrindo Adicionar Projeto..."
-        },
-        "agentSurface": {
-          "title": "Como você deseja trabalhar com agentes?",
-          "pickWhereAgentsOpen": "Escolha onde novos agentes abrem."
-        },
-        "agentTerminal": {
-          "subtitle": "O Ceruden funciona com todos os agentes de CLI. Escolha o que você mais usará."
-        },
-        "agentChat": {
-          "subtitleShort": "Novos agentes começam com este. Altere a qualquer momento em Configurações."
+          "start": "Começar"
         }
       },
       "skipConfirmation": {
         "skip": "Pular",
         "keepGoing": "Não, continuar"
-      },
-      "theme": {
-        "hints": {
-          "system": "Seguir o sistema",
-          "dark": "Suave para os olhos",
-          "light": "Claro e nítido"
-        },
-        "looks": {
-          "activeNow": "agora",
-          "browseThemePlugins": "Explorar plugins de temas",
-          "colorMode": "Modo de cor",
-          "darkLook": "Visual escuro",
-          "darkLooks": "Visuais escuros",
-          "lightLook": "Visual claro",
-          "lightLooks": "Visuais claros",
-          "next": "Mais visuais",
-          "cerudenDark": "Ceruden escuro",
-          "cerudenLight": "Ceruden claro",
-          "previous": "Visuais anteriores",
-          "showsWhenDark": "Aparece quando o sistema está no modo escuro",
-          "showsWhenLight": "Aparece quando o sistema está no modo claro",
-          "slotLabel": "Visual a editar",
-          "sourceBuiltIn": "Integrado",
-          "sourceCommunity": "Paleta do terminal"
-        },
-        "changeAnyTime": "Altere quando quiser nas Configurações."
       },
       "integrations": {
         "capabilities": {
@@ -24167,13 +24062,14 @@
         }
       },
       "yoloPermissions": {
-        "overrideDescription": "Esses agentes ainda podem executar comandos e editar arquivos sem perguntar. Suas configurações individuais substituem o modo Yolo.",
         "fullAccessOverride": "{{agent}} ainda tem acesso total",
         "useAgentOwnSettings": "Use as próprias configurações de {{agent}}",
         "useOwnSettings": "Use configurações próprias",
         "saveError": "Não foi possível alterar as permissões. Tente novamente.",
         "overridePrecedence": "As permissões de agentes individuais podem substituir essa opção.",
-        "ownSettingsDescription": "Desativado usa as configurações próprias de cada agente. As permissões de agentes individuais podem substituir essa opção."
+        "ownSettingsDescription": "Desativado usa as configurações próprias de cada agente. As permissões de agentes individuais podem substituir essa opção.",
+        "label": "Acesso total",
+        "overrideNote": "Estes agentes ainda podem executar comandos e editar arquivos sem perguntar. As configurações individuais prevalecem sobre este botão."
       },
       "agentStep": {
         "worksInChat": "Funciona na interface de chat",
@@ -24195,27 +24091,64 @@
       },
       "agentSurface": {
         "chat": {
-          "label": "Interface de chat",
-          "description": "Os agentes respondem em um chat, com mensagens e diffs formatados.",
-          "recommended": "Recomendado",
-          "terminalFallback": "Agentes sem suporte de chat abrem em um terminal.",
-          "noneDetected": "Nenhum dos agentes detectados funciona na interface de chat."
-        },
-        "terminal": {
-          "label": "Terminal",
-          "description": "A CLI própria de cada agente, como é distribuída. Funciona com todos os agentes de CLI."
-        },
-        "switchNote": "Esta escolha não é permanente. Mude a qualquer momento em <em>Configurações → Interface de chat</em>.",
-        "preview": {
-          "userMessage": "Adicionar nova tentativa para fetchUser",
-          "agentMessage": "Solicitações com falha agora são repetidas até três vezes.",
-          "composerPlaceholder": "Faça outra pergunta…"
+          "label": "Interface de chat"
         }
       },
       "launchDemo": {
         "userMessage": "Corrija o teste de upload instável",
         "agentMessage": "Encontrei. O temporizador de nova tentativa não foi simulado.",
         "cliReady": "{{agent}} CLI pronto."
+      },
+      "helper": {
+        "label": "Seu primeiro ajudante",
+        "chat": "Só um agente, em um chat",
+        "terminal": "Só um agente, em um terminal",
+        "checking": "Procurando os agentes que você tem…",
+        "noAgent": "Ainda não há um agente para isso. Instale o Claude Code, ou outro agente que você usa, e verifique de novo.",
+        "installGuide": "Como instalar",
+        "checkAgain": "Verificar de novo",
+        "runsOn": "Funciona com",
+        "asksFirst": "Ele pergunta antes de executar comandos ou alterar arquivos.",
+        "title": "Quem deve ajudar primeiro?",
+        "subtitle": "Um bot tem uma tarefa e lembra do seu projeto. Você pode adicionar outros depois.",
+        "subtitleAgent": "Ele faz o trabalho e mostra o que mudou."
+      },
+      "project": {
+        "openFolder": "Abrir uma pasta",
+        "openFolderDetail": "Um repositório ou qualquer pasta deste computador",
+        "clone": "Clonar ou conectar",
+        "cloneDetail": "Do GitHub, de um link ou de outro computador",
+        "fresh": "Começar do zero",
+        "freshDetail": "Experimente em uma pasta vazia e adicione seu projeto depois",
+        "title": "Em que você está trabalhando?",
+        "subtitle": "Seus agentes trabalham nesta pasta. Você vê cada mudança antes de publicar.",
+        "label": "Seu projeto"
+      },
+      "task": {
+        "label": "Primeira tarefa",
+        "own": "Ou escreva a sua",
+        "title": "O que ele deve fazer primeiro?",
+        "subtitle": "Escolha uma ou escreva a sua. Começa assim que você clicar em Começar."
+      },
+      "tasks": {
+        "planWithMe": "Pergunte o que eu quero criar e depois escreva um plano curto.",
+        "helloSite": "Crie um site de uma página que diga olá, para eu ver como isso funciona.",
+        "smallGame": "Faça um joguinho que eu possa jogar no navegador.",
+        "explain": "Explique o que este projeto faz e por onde começar a ler.",
+        "fixTest": "Execute os testes e corrija a primeira falha.",
+        "improve": "Sugira três pequenas melhorias e espere eu escolher uma.",
+        "bugTests": "Execute os testes e descubra por que algo falha.",
+        "bugUsers": "Encontre um bug que as pessoas notariam e mostre como reproduzi-lo.",
+        "bugHidden": "Encontre lugares onde um erro é engolido sem ninguém saber.",
+        "reviewRecent": "Revise os últimos cinco commits e diga o que parece arriscado.",
+        "reviewMine": "Revise minhas alterações não commitadas antes de eu enviá-las.",
+        "reviewFragile": "Encontre o código com mais chance de quebrar e diga por quê.",
+        "designOff": "Olhe a interface e liste as três coisas que mais destoam.",
+        "designContrast": "Encontre textos difíceis de ler e sugira cores melhores.",
+        "designSpacing": "Encontre botões e espaçamentos que não combinam.",
+        "depsProblems": "Verifique quais pacotes têm problemas de segurança conhecidos.",
+        "depsSafe": "Liste as atualizações que é seguro aplicar hoje.",
+        "depsUnused": "Encontre pacotes que não usamos mais."
       }
     },
     "jiraUserPicker": {
@@ -31623,7 +31556,7 @@
       "backlog-cleanup": {
         "does": "Lista issues paradas, prováveis duplicatas e issues sem responsável.",
         "example1": "14 issues sem alterações desde agosto.",
-        "example2": "ORC-511 e ORC-688 parecem o mesmo bug.",
+        "example2": "CER-511 e CER-688 parecem o mesmo bug.",
         "firstChat": "Lista issues sem alterações há 60 dias, prováveis duplicatas e issues sem responsável, para uma equipe que você escolher.",
         "line": "Encontra issues paradas, duplicadas e sem responsável.",
         "name": "Limpeza de backlog",
@@ -31639,7 +31572,7 @@
       "briefing": {
         "does": "Escreve o que mudou, o que está bloqueado e o que precisa de uma decisão.",
         "example1": "Mobile v2: 6 issues fechadas, 2 aguardando design.",
-        "example2": "Precisa de uma decisão: ORC-902, texto da permissão de push.",
+        "example2": "Precisa de uma decisão: CER-902, texto da permissão de push.",
         "firstChat": "Escreve o que mudou, o que está bloqueado e o que precisa de uma decisão para os projetos que você escolher.",
         "line": "Um briefing semanal sobre os projetos que você escolher.",
         "name": "Briefing de projeto",
@@ -31661,7 +31594,7 @@
           }
         },
         "example1": "Rascunho: “Terminal congela após suspensão no macOS 27”, com os passos da thread.",
-        "example2": "Possível duplicata do ORC-702.",
+        "example2": "Possível duplicata do CER-702.",
         "firstChat": "Lê o canal que você escolher e rascunha uma issue para cada novo relatório de bug. Ele só cria as issues depois que você aprova.",
         "line": "Transforma relatórios de bug no Slack em issues acompanhadas, com passos de reprodução.",
         "name": "Triagem de relatórios de bug",
@@ -31676,7 +31609,7 @@
             "trigger": "Quando uma issue do Linear é atribuída a você"
           }
         },
-        "example1": "ORC-640 reproduzido no Windows: colar descarta a última linha quando ela não termina com quebra de linha.",
+        "example1": "CER-640 reproduzido no Windows: colar descarta a última linha quando ela não termina com quebra de linha.",
         "example2": "Causa: o marcador de fim da colagem é enviado antes do último bloco. Iniciar uma correção?",
         "firstChat": "Dê a ele um relatório de bug ou o link de uma issue. Ele inicia um agente em um novo espaço de trabalho, que anota como reproduzir o bug e depois informa a causa. Só escreve uma correção depois que você concordar.",
         "line": "Reproduz um bug relatado e encontra onde começa.",
@@ -31778,7 +31711,7 @@
       },
       "feedback": {
         "does": "Agrupa o feedback em temas, com citações e contagens, e vincula issues existentes do Linear.",
-        "example1": "Tema principal: colar no terminal do Windows, 7 pessoas, vinculado à ORC-640.",
+        "example1": "Tema principal: colar no terminal do Windows, 7 pessoas, vinculado à CER-640.",
         "example2": "Novo esta semana: 3 pessoas pediram para exportar um bot.",
         "firstChat": "Agrupa o feedback do último mês nos canais que você escolher em temas, com contagens e citações.",
         "line": "Transforma feedback em uma lista semanal de temas.",
@@ -31795,7 +31728,7 @@
       "followup": {
         "does": "Encontra perguntas para você sem resposta, e coisas que você disse que faria.",
         "example1": "Você disse a um colega “Vou verificar amanhã” no #design, há 2 dias.",
-        "example2": "ORC-881 tem uma pergunta para você de ontem.",
+        "example2": "CER-881 tem uma pergunta para você de ontem.",
         "firstChat": "Encontra perguntas para você sem resposta, e coisas que você disse que faria, em threads do Slack e comentários de issues.",
         "line": "Lembra você de respostas que ainda deve.",
         "name": "Respostas que você deve",
@@ -31848,7 +31781,7 @@
             "trigger": "15 minutos antes de uma reunião"
           }
         },
-        "example1": "Sync do mobile às 11h: ORC-902 precisa de uma decisão; #4130 está esperando por você.",
+        "example1": "Sync do mobile às 11h: CER-902 precisa de uma decisão; #4130 está esperando por você.",
         "example2": "Doc: “Texto da permissão de push”.",
         "firstChat": "Olha a agenda de hoje e escreve uma breve nota de preparação para cada reunião.",
         "line": "Antes de cada reunião, as issues, os pull requests e os documentos relacionados a ela.",
@@ -31950,7 +31883,7 @@
       "standup": {
         "does": "Escreve as notas de ontem e o plano de hoje.",
         "example1": "Ontem: mesclado #4121, retry do relay. Os agentes concluíram 2 espaços de trabalho.",
-        "example2": "Hoje: ORC-702, revisar #4130.",
+        "example2": "Hoje: CER-702, revisar #4130.",
         "firstChat": "Escreve as notas de ontem a partir dos seus espaços de trabalho, pull requests mesclados e issues movidas. Você as copia para onde sua equipe as lê.",
         "line": "O que você e seus agentes fizeram ontem, e o que vem a seguir.",
         "name": "Notas diárias de standup",

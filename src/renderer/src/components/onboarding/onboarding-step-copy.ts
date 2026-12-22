@@ -1,132 +1,43 @@
-import { translate } from '@/i18n/i18n'
+import type { Translate } from '@/i18n/use-translate'
+import type { StepId } from './use-onboarding-flow-types'
 
-export const stepCopy = {
-  agent_surface: {
-    get title() {
-      return translate(
-        'components.onboarding.flow.agentSurface.title',
-        'How do you want to create?'
-      )
-    },
-    get subtitle() {
-      return translate(
-        'components.onboarding.flow.agentSurface.pickWhereAgentsOpen',
-        'Start in visual chat & Studio with zero terminal setup, or open a terminal directly.'
-      )
-    }
-  },
-  agent_chat: {
-    get title() {
-      return translate(
-        'auto.components.onboarding.OnboardingFlow.198b148b3c',
-        'Pick your default assistant'
-      )
-    },
-    get subtitle() {
-      return translate(
-        'components.onboarding.flow.agentChat.subtitleShort',
-        'New sessions start with this one. Switch any time in Settings.'
-      )
-    }
-  },
-  agent: {
-    get title() {
-      return translate(
-        'auto.components.onboarding.OnboardingFlow.198b148b3c',
-        'Pick your default assistant'
-      )
-    },
-    get subtitle() {
-      return translate(
-        'components.onboarding.flow.agentTerminal.subtitle',
-        'Ceruden works with Claude, Codex, Gemini, and local agents. Choose the one you reach for most.'
-      )
-    }
-  },
-  theme: {
-    get title() {
-      return translate(
-        'auto.components.onboarding.OnboardingFlow.f396db9f20',
-        'Make it feel like home'
-      )
-    },
-    get subtitle() {
-      return translate('components.onboarding.theme.changeAnyTime', 'Change any time in Settings.')
-    }
-  },
-  notifications: {
-    get title() {
-      return translate(
-        'auto.components.onboarding.OnboardingFlow.b054332836',
-        'Set up notifications'
-      )
-    },
-    get subtitle() {
-      return translate(
-        'auto.components.onboarding.OnboardingFlow.ff92d15436',
-        'Ceruden will notify you when agents are done or need help.'
-      )
-    }
-  },
-  integrations: {
-    get title() {
-      return translate(
-        'auto.components.onboarding.OnboardingFlow.ae3b00ca82',
-        'Set up GitHub tasks'
-      )
-    },
-    get subtitle() {
-      return translate(
-        'auto.components.onboarding.OnboardingFlow.97c42cda00',
-        'Install the GitHub CLI to:'
-      )
-    }
-  },
-  windows_terminal: {
-    get title() {
-      return translate(
-        'auto.components.onboarding.OnboardingFlow.windowsTerminalTitle',
-        'Set Windows terminal defaults'
-      )
-    },
-    get subtitle() {
-      return translate(
-        'auto.components.onboarding.OnboardingFlow.windowsTerminalSubtitle',
-        'Choose the DEFAULT Shell for new panes and how right-click behaves in the terminal.'
-      )
-    }
+export function onboardingStepCopy(
+  t: Translate,
+  step: StepId,
+  hasBots: boolean
+): { title: string; subtitle: string; label: string } {
+  switch (step) {
+    case 'project':
+      return {
+        title: t('components.onboarding.project.title', 'What are you working on?'),
+        subtitle: t(
+          'components.onboarding.project.subtitle',
+          'Your agents work in this folder. You see every change before it ships.'
+        ),
+        label: t('components.onboarding.project.label', 'Your project')
+      }
+    case 'helper':
+      return {
+        title: t('components.onboarding.helper.title', 'Who should help first?'),
+        subtitle: hasBots
+          ? t(
+              'components.onboarding.helper.subtitle',
+              'A bot has one job and remembers your project. You can add more later.'
+            )
+          : t(
+              'components.onboarding.helper.subtitleAgent',
+              'It does the work and shows you what it changed.'
+            ),
+        label: t('components.onboarding.helper.label', 'Your first helper')
+      }
+    case 'task':
+      return {
+        title: t('components.onboarding.task.title', 'What should it do first?'),
+        subtitle: t(
+          'components.onboarding.task.subtitle',
+          'Pick one or write your own. It starts as soon as you press Start.'
+        ),
+        label: t('components.onboarding.task.label', 'First task')
+      }
   }
-} as const
-
-export const stepTooltipLabels = {
-  agent_surface: {
-    get value() {
-      return translate('components.onboarding.flow.stepTooltip.agentSurface', 'Chat or Terminal')
-    }
-  },
-  agent: {
-    get value() {
-      return translate('components.onboarding.flow.stepTooltip.agent', 'Default Agent')
-    }
-  },
-  theme: {
-    get value() {
-      return translate('components.onboarding.flow.stepTooltip.theme', 'Appearance')
-    }
-  },
-  windows_terminal: {
-    get value() {
-      return translate('components.onboarding.flow.stepTooltip.windowsTerminal', 'Windows Terminal')
-    }
-  },
-  notifications: {
-    get value() {
-      return translate('components.onboarding.flow.stepTooltip.notifications', 'Notifications')
-    }
-  },
-  integrations: {
-    get value() {
-      return translate('components.onboarding.flow.stepTooltip.integrations', 'Integrations')
-    }
-  }
-} as const
+}

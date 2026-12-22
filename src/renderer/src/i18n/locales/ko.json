@@ -2536,12 +2536,12 @@
         "7a566540de": "페어링 URL 또는 코드",
         "cb4d287238": "서버 이름",
         "3affe7de3a": "이 브라우저가 연결할 수 있는 Ceruden 서버의 페어링 URL을 붙여넣습니다.",
-        "e3bcd082ac": "Ceruden에 연결",
         "mobileScopeRejected": "이 QR 코드는 제한된(모바일) 액세스 권한만 제공합니다. 전체 웹 앱을 사용하려면 설정 → 원격 Ceruden 서버 → 이 Ceruden 서버 공유 → 새 링크에서 브라우저 액세스 링크를 여세요.",
         "replaceSavedServer": "이 링크는 \"{{name}}\"({{endpoint}})과(와) 다른 서버에 연결합니다. 아래 엔드포인트를 신뢰하는 경우에만 연결하세요.",
         "keepSavedServer": "저장된 서버 유지",
         "invalidPairingInput": "유효한 Ceruden 페어링 URL 또는 페어링 코드를 입력하세요.",
-        "mixedContentWebSocket": "이 HTTPS 페이지는 일반 ws:// Ceruden 서버에 연결할 수 없습니다. HTTP로 웹 클라이언트를 열거나 wss:// 엔드포인트와 페어링하세요."
+        "mixedContentWebSocket": "이 HTTPS 페이지는 일반 ws:// Ceruden 서버에 연결할 수 없습니다. HTTP로 웹 클라이언트를 열거나 wss:// 엔드포인트와 페어링하세요.",
+        "e3bcd082ac": "Ceruden에 연결"
       },
       "webPreloadApi": {
         "aiVaultUnavailableForHost": "이 실행 호스트에서는 에이전트 세션 기록을 사용할 수 없습니다.",
@@ -17442,7 +17442,6 @@
           "9c163bb0e0": "설치 지침",
           "1eee1c7bd8": "PATH에서 에이전트를 찾지 못했습니다. 나중에 설치할 항목을 선택하거나 빈 터미널로 계속 진행하세요.",
           "hideAgents": "에이전트 숨기기",
-          "yoloModeLabel": "Yolo 모드",
           "yoloPermissionsDescription": "에이전트가 묻지 않고 명령을 실행하고 파일을 편집하며, 일부는 샌드박스도 우회합니다. 신뢰할 수 있는 프로젝트에서만 사용하세요.",
           "showMoreAgents_one": "에이전트 {{count}}개 더 보기 →",
           "showMoreAgents_other": "에이전트 {{count}}개 더 보기 →",
@@ -17490,19 +17489,8 @@
           "90b5d2e363": "macOS가 Ceruden 알림을 전달하지 않고 있습니다"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Ceruden에 오신 것을 환영합니다",
           "adaa0aa627": "온보딩 단계 {{value0}}: {{value1}}로 이동",
-          "a249f81538": "Ceruden",
-          "277ba45540": "Ceruden 온보딩",
-          "97c42cda00": "GitHub CLI를 설치하면 다음 기능을 사용할 수 있습니다:",
-          "ae3b00ca82": "GitHub 작업 설정",
-          "ff92d15436": "에이전트 작업이 완료되거나 도움이 필요할 때 Ceruden가 알려 드립니다.",
-          "b054332836": "알림 설정",
-          "f396db9f20": "나에게 맞게 꾸며 보세요",
-          "198b148b3c": "기본 에이전트를 선택하세요",
-          "windowsTerminalTitle": "Windows 터미널 기본값 설정",
-          "windowsTerminalSubtitle": "새 창에서 사용할 기본 셸과 터미널에서 오른쪽 클릭이 동작하는 방식을 선택하세요.",
-          "stepOfTotal": "{{current}} / {{total}}"
+          "277ba45540": "Ceruden 온보딩"
         },
         "OnboardingFooter": {
           "ba58547306": "뒤로",
@@ -17515,60 +17503,12 @@
           "9f47f345a4": "오래 걸리지 않습니다!",
           "e4726b2d50": "온보딩을 건너뛰시겠습니까?"
         },
-        "ThemeStep": {
-          "a4b254779d": "macOS 옵션 키",
-          "6c51398942": "마우스",
-          "b3a99a2d29": "창",
-          "86c0f1caa2": "패딩",
-          "06a24f4f2d": "색상",
-          "c021e9dddd": "테마 팔레트",
-          "ab2a583a97": "커서",
-          "cc1858e19e": "글꼴",
-          "248c812283": "가져오기",
-          "7ee9234e54": "Ghostty 설정을 찾았습니다.",
-          "78b6386140": "Ghostty에서 가져왔습니다.",
-          "2c3aa538f8": "Ghostty 구성을 찾고 있습니다…",
-          "ad192706e6": "라이트",
-          "fa7b673ea9": "다크",
-          "827ea7b4a2": "시스템",
-          "699ddf83c2": "Ghostty 설정을 가져오지 못했습니다.",
-          "16a9f0446a": "가져올 Ghostty 설정이 없습니다.",
-          "ad19e5c916": "가져오는 중…",
-          "906c4373fe": "설정",
-          "8ca01945f2": "구분선"
-        },
         "use": {
           "onboarding": {
             "flow": {
               "52acfbef51": "진행 상황을 저장할 수 없습니다."
             }
           }
-        },
-        "WindowsTerminalStep": {
-          "powerShell": "PowerShell",
-          "powerShellPwsh": "사용할 수 있으면 PowerShell 7+를 사용하고, 없으면 Windows PowerShell을 사용합니다.",
-          "powerShellInbox": "지원되는 모든 Windows 설치에 포함된 Windows PowerShell을 사용합니다.",
-          "commandPrompt": "명령 프롬프트",
-          "commandPromptDescription": "기존 cmd.exe 동작으로 새 터미널 창을 엽니다.",
-          "gitBash": "Git Bash",
-          "gitBashDescription": "Unix 스타일 셸 작업에는 Git for Windows의 bash.exe를 사용합니다.",
-          "gitBashUnavailable": "선택되었지만 이 컴퓨터에서 Git Bash를 찾지 못했습니다.",
-          "wsl": "WSL",
-          "wslDescription": "Windows Subsystem for Linux의 기본 환경에서 새 터미널 창을 시작합니다.",
-          "wslUnavailable": "선택되었지만 이 컴퓨터에서 WSL을 찾지 못했습니다.",
-          "rightClickPaste": "오른쪽 클릭으로 붙여넣기",
-          "rightClickPasteDescription": "오른쪽 클릭하면 클립보드가 붙여넣어집니다. Ctrl+오른쪽 클릭은 컨텍스트 메뉴를 엽니다.",
-          "rightClickMenu": "컨텍스트 메뉴 열기",
-          "rightClickMenuDescription": "오른쪽 클릭하면 터미널 메뉴가 열립니다. 메뉴나 키보드로 붙여넣습니다.",
-          "loading": "터미널 설정을 불러오는 중...",
-          "defaultShell": "기본 셸",
-          "defaultShellDescription": "Ceruden가 Windows 터미널의 새 창에서 열 셸을 선택하세요.",
-          "wslDistribution": "WSL 배포판",
-          "wslDistributionDescription": "Windows 기본 배포판을 사용하거나 설치된 특정 배포판을 선택하세요.",
-          "loadingDistros": "배포판을 불러오는 중",
-          "windowsDefault": "Windows 기본값",
-          "rightClickBehavior": "오른쪽 클릭 동작",
-          "rightClickBehaviorDescription": "Windows에서 익숙한 터미널 마우스 동작을 선택하세요."
         },
         "mac": {
           "notification": {
@@ -21811,59 +21751,14 @@
   "components": {
     "onboarding": {
       "flow": {
-        "stepTooltip": {
-          "agent": "기본 에이전트",
-          "theme": "테마",
-          "windowsTerminal": "Windows 터미널",
-          "notifications": "알림",
-          "integrations": "연동",
-          "agentSurface": "채팅 또는 터미널"
-        },
         "actions": {
-          "addFirstProject": "첫 프로젝트 추가",
           "continue": "계속",
-          "openingAddProject": "프로젝트 추가 화면을 여는 중…"
-        },
-        "agentSurface": {
-          "title": "에이전트를 어떻게 사용하시겠어요?",
-          "pickWhereAgentsOpen": "새 에이전트가 열릴 위치를 선택하세요."
-        },
-        "agentTerminal": {
-          "subtitle": "Ceruden는 모든 CLI 에이전트와 함께 작동합니다. 가장 자주 사용할 에이전트를 선택하세요."
-        },
-        "agentChat": {
-          "subtitleShort": "새 에이전트는 이 에이전트로 시작합니다. 설정에서 언제든지 변경할 수 있습니다."
+          "start": "시작"
         }
       },
       "skipConfirmation": {
         "skip": "건너뛰기",
         "keepGoing": "아니요, 계속하기"
-      },
-      "theme": {
-        "hints": {
-          "system": "OS 설정에 맞춤",
-          "dark": "눈이 편안한 화면",
-          "light": "밝고 선명한 화면"
-        },
-        "looks": {
-          "activeNow": "현재",
-          "browseThemePlugins": "테마 플러그인 둘러보기",
-          "colorMode": "색상 모드",
-          "darkLook": "다크 룩",
-          "darkLooks": "다크 룩",
-          "lightLook": "라이트 룩",
-          "lightLooks": "라이트 룩",
-          "next": "더 많은 룩",
-          "cerudenDark": "Ceruden 다크",
-          "cerudenLight": "Ceruden 라이트",
-          "previous": "이전 룩",
-          "showsWhenDark": "시스템이 다크 모드일 때 표시",
-          "showsWhenLight": "시스템이 라이트 모드일 때 표시",
-          "slotLabel": "편집할 룩",
-          "sourceBuiltIn": "기본 제공",
-          "sourceCommunity": "터미널 팔레트"
-        },
-        "changeAnyTime": "설정에서 언제든지 변경할 수 있습니다."
       },
       "integrations": {
         "capabilities": {
@@ -21874,13 +21769,14 @@
         }
       },
       "yoloPermissions": {
-        "overrideDescription": "이 에이전트들은 여전히 확인 없이 명령을 실행하고 파일을 편집할 수 있습니다. 각 에이전트의 개별 설정이 Yolo 모드보다 우선합니다.",
         "fullAccessOverride": "{{agent}}은(는) 여전히 전체 권한이 있습니다",
         "useAgentOwnSettings": "{{agent}}의 자체 설정 사용",
         "useOwnSettings": "자체 설정 사용",
         "saveError": "권한을 변경할 수 없습니다. 다시 시도하세요.",
         "overridePrecedence": "개별 에이전트 권한이 이 스위치보다 우선할 수 있습니다.",
-        "ownSettingsDescription": "끄면 각 에이전트의 자체 설정을 사용합니다. 개별 에이전트 권한이 이 스위치보다 우선할 수 있습니다."
+        "ownSettingsDescription": "끄면 각 에이전트의 자체 설정을 사용합니다. 개별 에이전트 권한이 이 스위치보다 우선할 수 있습니다.",
+        "label": "전체 접근",
+        "overrideNote": "이 에이전트는 여전히 묻지 않고 명령을 실행하고 파일을 편집할 수 있습니다. 개별 설정이 이 스위치보다 우선합니다."
       },
       "agentStep": {
         "worksInChat": "채팅 UI에서 작동",
@@ -21902,27 +21798,64 @@
       },
       "agentSurface": {
         "chat": {
-          "label": "채팅 UI",
-          "description": "에이전트가 렌더링된 메시지와 Diff로 채팅에서 응답합니다.",
-          "recommended": "권장",
-          "terminalFallback": "채팅을 지원하지 않는 에이전트는 터미널로 대체됩니다.",
-          "noneDetected": "감지된 에이전트 중 채팅 UI에서 작동하는 에이전트가 없습니다."
-        },
-        "terminal": {
-          "label": "터미널",
-          "description": "각 에이전트의 CLI를 제공되는 그대로 사용합니다. 모든 CLI 에이전트와 함께 작동합니다."
-        },
-        "switchNote": "영구적인 선택이 아닙니다. <em>설정 → 채팅 UI</em>에서 언제든지 바꿀 수 있습니다.",
-        "preview": {
-          "userMessage": "fetchUser에 재시도 추가",
-          "agentMessage": "실패한 요청은 이제 최대 3번 다시 시도합니다.",
-          "composerPlaceholder": "후속 질문하기…"
+          "label": "채팅 UI"
         }
       },
       "launchDemo": {
         "userMessage": "불안정한 업로드 테스트 수정",
         "agentMessage": "원인을 찾았습니다. 재시도 타이머가 모킹되지 않았습니다.",
         "cliReady": "{{agent}} CLI 준비 완료."
+      },
+      "helper": {
+        "label": "첫 도우미",
+        "chat": "에이전트만, 채팅으로",
+        "terminal": "에이전트만, 터미널로",
+        "checking": "사용 중인 에이전트를 찾는 중…",
+        "noAgent": "아직 사용할 수 있는 에이전트가 없습니다. Claude Code나 사용하는 다른 에이전트를 설치한 뒤 다시 확인하세요.",
+        "installGuide": "설치 방법",
+        "checkAgain": "다시 확인",
+        "runsOn": "실행 에이전트",
+        "asksFirst": "명령을 실행하거나 파일을 변경하기 전에 묻습니다.",
+        "title": "누가 먼저 도와드릴까요?",
+        "subtitle": "봇은 한 가지 일을 맡고 프로젝트를 기억합니다. 나중에 더 추가할 수 있습니다.",
+        "subtitleAgent": "작업을 하고 무엇을 바꿨는지 보여 줍니다."
+      },
+      "project": {
+        "openFolder": "폴더 열기",
+        "openFolderDetail": "이 컴퓨터의 저장소 또는 아무 폴더",
+        "clone": "복제 또는 연결",
+        "cloneDetail": "GitHub, 링크 또는 다른 컴퓨터에서",
+        "fresh": "처음부터 시작",
+        "freshDetail": "빈 폴더에서 써 보고 프로젝트는 나중에 추가",
+        "title": "무엇을 만들고 있나요?",
+        "subtitle": "에이전트가 이 폴더에서 작업합니다. 모든 변경은 배포 전에 확인할 수 있습니다.",
+        "label": "프로젝트"
+      },
+      "task": {
+        "label": "첫 작업",
+        "own": "또는 직접 쓰기",
+        "title": "먼저 무엇을 할까요?",
+        "subtitle": "하나를 고르거나 직접 쓰세요. 시작을 누르면 바로 시작합니다."
+      },
+      "tasks": {
+        "planWithMe": "무엇을 만들고 싶은지 물어본 다음 짧은 계획을 써 줘.",
+        "helloSite": "어떻게 작동하는지 볼 수 있게 인사하는 한 페이지 사이트를 만들어 줘.",
+        "smallGame": "브라우저에서 할 수 있는 작은 게임을 만들어 줘.",
+        "explain": "이 프로젝트가 무엇을 하는지, 어디부터 읽으면 좋은지 설명해 줘.",
+        "fixTest": "테스트를 실행하고 처음 실패하는 것을 고쳐 줘.",
+        "improve": "작은 개선점 세 가지를 제안하고 내가 고를 때까지 기다려 줘.",
+        "bugTests": "테스트를 실행하고 실패하는 이유를 찾아 줘.",
+        "bugUsers": "사람들이 알아챌 만한 버그를 찾고 재현 방법을 보여 줘.",
+        "bugHidden": "오류가 묻혀서 아무도 모르게 되는 곳을 찾아 줘.",
+        "reviewRecent": "최근 커밋 다섯 개를 리뷰하고 위험해 보이는 점을 알려 줘.",
+        "reviewMine": "푸시하기 전에 커밋하지 않은 변경을 리뷰해 줘.",
+        "reviewFragile": "다음에 깨질 가능성이 가장 큰 코드를 찾고 이유를 알려 줘.",
+        "designOff": "화면을 살펴보고 가장 어색한 점 세 가지를 알려 줘.",
+        "designContrast": "읽기 어려운 글자를 찾고 더 나은 색을 제안해 줘.",
+        "designSpacing": "서로 맞지 않는 버튼과 간격을 찾아 줘.",
+        "depsProblems": "알려진 보안 문제가 있는 패키지를 확인해 줘.",
+        "depsSafe": "오늘 안전하게 적용할 수 있는 업데이트를 알려 줘.",
+        "depsUnused": "더 이상 쓰지 않는 패키지를 찾아 줘."
       }
     },
     "native-chat": {
@@ -31355,7 +31288,7 @@
         "watches": "건네 주신 버그 리포트와 내게 할당된 Linear 이슈",
         "does": "새 워크스페이스에서 버그를 재현하고, 시작 지점을 찾아 수정안을 제안합니다.",
         "reports": "이 채팅에서, 재현과 원인을 찾았을 때",
-        "example1": "Windows에서 ORC-640을 재현했습니다. 줄바꿈 없이 끝나는 텍스트를 붙여넣으면 마지막 줄이 사라집니다.",
+        "example1": "Windows에서 CER-640을 재현했습니다. 줄바꿈 없이 끝나는 텍스트를 붙여넣으면 마지막 줄이 사라집니다.",
         "example2": "원인: 붙여넣기 종료 마커가 마지막 청크보다 먼저 전송됩니다. 수정을 시작할까요?",
         "events": {
           "linear-assigned": {
@@ -31523,7 +31456,7 @@
         "watches": "Slack 피드백 채널",
         "does": "피드백을 주제별로 묶어 인용문과 개수를 정리하고, 이미 있는 Linear 이슈를 연결합니다.",
         "reports": "이 채팅에서, 매주 월요일 오전 9시",
-        "example1": "가장 많은 주제: Windows 터미널에서 붙여넣기, 7명, ORC-640 연결됨.",
+        "example1": "가장 많은 주제: Windows 터미널에서 붙여넣기, 7명, CER-640 연결됨.",
         "example2": "이번 주 새 요청: 3명이 봇 내보내기를 요청했습니다.",
         "schedules": {
           "weekly-themes": {
@@ -31540,7 +31473,7 @@
         "does": "버그 리포트마다 재현 단계가 담긴 Linear 이슈 초안을 작성하고, 승인하면 등록합니다.",
         "reports": "이 채팅에서, 버그가 제보될 때",
         "example1": "초안 작성: \"macOS 27에서 절전 후 터미널이 멈춤\", 재현 단계는 스레드에서 가져왔습니다.",
-        "example2": "ORC-702와 중복일 수 있습니다.",
+        "example2": "CER-702와 중복일 수 있습니다.",
         "events": {
           "bug-posted": {
             "trigger": "버그 채널에 누군가 글을 올릴 때",
@@ -31572,7 +31505,7 @@
         "does": "바뀐 점, 막힌 점, 결정이 필요한 점을 정리합니다.",
         "reports": "이 채팅에서, 매주 금요일 오후 3시",
         "example1": "모바일 v2: 이슈 6건 완료, 2건은 디자인 대기 중입니다.",
-        "example2": "결정 필요: ORC-902, 푸시 권한 문구.",
+        "example2": "결정 필요: CER-902, 푸시 권한 문구.",
         "schedules": {
           "weekly-brief": {
             "when": "매주 금요일 오후 3시",
@@ -31614,7 +31547,7 @@
         "does": "오래된 이슈, 중복으로 보이는 이슈, 담당자 없는 이슈를 정리합니다.",
         "reports": "이 채팅에서, 매월 1일",
         "example1": "8월 이후 변동이 없는 이슈 14건.",
-        "example2": "ORC-511과 ORC-688은 같은 버그로 보입니다.",
+        "example2": "CER-511과 CER-688은 같은 버그로 보입니다.",
         "schedules": {
           "monthly-list": {
             "when": "매월 1일 오전 9시",
@@ -31663,7 +31596,7 @@
         "does": "아직 답하지 않은 나에게 온 질문과 내가 하겠다고 말한 일을 찾습니다.",
         "reports": "이 채팅에서, 매일 오후 4시",
         "example1": "2일 전 #design에서 팀원에게 \"내일 확인해 볼게요\"라고 말했습니다.",
-        "example2": "ORC-881에 어제 온 질문이 있습니다.",
+        "example2": "CER-881에 어제 온 질문이 있습니다.",
         "schedules": {
           "daily-owed": {
             "when": "매일 오후 4시",
@@ -31679,7 +31612,7 @@
         "does": "어제 노트와 오늘 계획을 작성합니다.",
         "reports": "이 채팅에서, 평일 오전 9시",
         "example1": "어제: #4121 병합(릴레이 재시도). 에이전트가 워크스페이스 2개를 완료했습니다.",
-        "example2": "오늘: ORC-702, #4130 리뷰.",
+        "example2": "오늘: CER-702, #4130 리뷰.",
         "schedules": {
           "daily-notes": {
             "when": "평일 오전 9시",
@@ -31714,7 +31647,7 @@
         "watches": "내 캘린더",
         "does": "미팅 전에 관련된 이슈, PR, 문서를 정리합니다.",
         "reports": "이 채팅에서, 각 미팅 전에",
-        "example1": "11시 모바일 싱크: ORC-902는 결정이 필요하고, #4130이 내 리뷰를 기다립니다.",
+        "example1": "11시 모바일 싱크: CER-902는 결정이 필요하고, #4130이 내 리뷰를 기다립니다.",
         "example2": "문서: \"푸시 권한 문구\".",
         "events": {
           "meeting-soon": {

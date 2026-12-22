@@ -32,6 +32,7 @@ import { newWorkspaceOverlayHref } from '../new-workspace/new-workspace-overlay-
 import { handOffPastedPairingCode } from '../pairing/pasted-pairing-code'
 import { useMobileHomeData } from './use-mobile-home-data'
 import { useHomeSparePage } from './use-home-spare-page'
+import { MobileHomeWelcome } from './MobileHomeWelcome'
 import { HOME_TABS, type HomeTabId } from './tabs/home-tabs'
 import { MobileHomeActivityTab } from './tabs/MobileHomeActivityTab'
 import { MobileHomeAgentsTab } from './tabs/MobileHomeAgentsTab'
@@ -86,7 +87,7 @@ export function MobileHomeScreen() {
   )
   // What Home's bottom chrome covers: the tab bar, plus the Feed, Agents or Bots bar above it.
   const barHeights: Partial<Record<HomeTabId, number>> = {
-    feed: data.hostCatalog.length ? feedBarHeight : 0,
+    feed: feedBarHeight,
     agents: agentsBarHeight,
     bots: botsBarHeight
   }
@@ -225,6 +226,10 @@ export function MobileHomeScreen() {
     automationsHostId != null && data.hostStates[automationsHostId] === 'connected'
   const automationsBottomInset = spacing.xl + (automationsHasFab ? FAB_CLEARANCE : 0)
 
+  if (data.hostCatalogLoaded && data.hostCatalog.length === 0) {
+    return <MobileHomeWelcome onScanCode={pairDesktop} onPasteCode={pastePairingCode} />
+  }
+
   return (
     // Agent rows swipe; no gesture root sits above Home.
     <GestureHandlerRootView style={styles.fill}>
@@ -244,7 +249,6 @@ export function MobileHomeScreen() {
                     onOpenHost={openHost}
                     onOpenHostActions={openHostActions}
                     onPairDesktop={pairDesktop}
-                    onPastePairingCode={pastePairingCode}
                     onOpenTasks={openTasks}
                     onOpenSettings={openSettings}
                     onNewWorkspace={data.connectedHosts.length > 0 ? newWorkspace : undefined}

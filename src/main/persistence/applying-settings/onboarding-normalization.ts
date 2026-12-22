@@ -125,30 +125,8 @@ export function remapLegacyOnboardingLastCompletedStep(
   if (raw.outcome === 'completed' && lastCompletedStep >= 4) {
     return ONBOARDING_FINAL_STEP
   }
-  // v3 step 4 meant notifications, before the Windows terminal step was inserted.
-  if (raw.flowVersion === 3) {
-    return Math.min(4, lastCompletedStep)
-  }
-  // v2 step 4 was agent setup, before integrations replaced it.
-  if (raw.flowVersion === 2) {
-    if (lastCompletedStep === 3) {
-      return 2
-    }
-    if (lastCompletedStep >= 4) {
-      return 3
-    }
-    return lastCompletedStep
-  }
-  if (lastCompletedStep === 3) {
-    return 2
-  }
-  if (lastCompletedStep === 4) {
-    return 2
-  }
-  if (lastCompletedStep >= 5) {
-    return 3
-  }
-  return lastCompletedStep
+  // Earlier flows asked about settings, so an unfinished one starts the current flow over.
+  return Math.min(0, lastCompletedStep)
 }
 
 export function sanitizeOnboardingUpdate(

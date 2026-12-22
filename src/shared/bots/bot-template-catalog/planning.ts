@@ -27,7 +27,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     skills: ['status-brief'],
     example: [
       'Mobile v2: 6 issues closed, 2 waiting on design.',
-      'Needs a decision: ORC-902, push permission copy.'
+      'Needs a decision: CER-902, push permission copy.'
     ]
   },
   {
@@ -103,6 +103,6 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     ],
     events: [],
     skills: ['issue-triage'],
-    example: ['14 issues untouched since August.', 'ORC-511 and ORC-688 look like the same bug.']
+    example: ['14 issues untouched since August.', 'CER-511 and CER-688 look like the same bug.']
   }
 ]

@@ -1,8 +1,5 @@
-import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from 'react'
+import { useCallback, useEffect } from 'react'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
-import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
-import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
-import { nativeChatPreferenceFor } from '../../../../shared/agent-launch/choices/structured-native-chat-launch-route'
 import {
   chatProviderAgents,
   useHostStructuredAgentsVersion
@@ -21,17 +18,7 @@ import { useChatProgramFacts } from '@/lib/agent-session/launch/inventory/host-c
 import { relearnHostStructuredAgents } from '@/runtime/native-chat/agent-catalogs/host-structured-agents'
 import { useAppStore } from '@/store'
 import { readNativeDetectedAgents } from '@/store/slices/agent-inventory/local-detected-agent-store-state'
-import type { AgentSurface } from './use-onboarding-flow-types'
 import { appStoreActions } from '@/store/actions'
-
-type AgentSurfaceArgs = {
-  settings: GlobalSettings | null
-  /** A past run already saved a surface; otherwise Chat is the recommended default. */
-  surfaceChosen: boolean
-  selectedAgent: TuiAgent | null
-  agentInteractedRef: { readonly current: boolean }
-  setSelectedAgent: Dispatch<SetStateAction<TuiAgent | null>>
-}
 
 // Chat runs on this computer's own host, whatever runtime its workspaces use.
 const CHAT_HOST: ProspectiveWorkspace = { kind: 'floating' }
@@ -76,51 +63,4 @@ export function useChatAgentDetection() {
           (agent) => nativeDetected.includes(agent) || chatReady.split(',').includes(agent)
         )
   return { chatAgents, chatDetected, refreshDetectedAgents }
-}
-
-export function useOnboardingAgentSurface({
-  settings,
-  surfaceChosen,
-  selectedAgent,
-  agentInteractedRef,
-  setSelectedAgent
-}: AgentSurfaceArgs) {
-  // Unchosen, a first run recommends Chat; a replay reflects the saved Chat UI setting.
-  const [choice, setAgentSurface] = useState<AgentSurface | null>(null)
-  const agentSurface: AgentSurface =
-    choice ?? (!surfaceChosen || settings?.agentDefaultSurface === 'chat' ? 'chat' : 'terminal')
-
-  const { chatAgents, chatDetected, refreshDetectedAgents } = useChatAgentDetection()
-  const chatSettings = {
-    agentDefaultSurface: 'chat' as const,
-    nativeChatProviders: settings?.nativeChatProviders
-  }
-  const selectedAgentOpensAsChat =
-    selectedAgent !== null &&
-    chatDetected?.includes(selectedAgent) === true &&
-    nativeChatPreferenceFor(chatSettings, selectedAgent)
-  const installedChatAgent = chatAgents.find(
-    (agent) => chatDetected?.includes(agent) && nativeChatPreferenceFor(chatSettings, agent)
-  )
-
-  // A replay's saved agent stays put until the person picks Chat again.
-  const pickChatAgent = choice === 'chat' || (choice === null && !surfaceChosen)
-  useEffect(() => {
-    if (
-      pickChatAgent &&
-      !agentInteractedRef.current &&
-      !selectedAgentOpensAsChat &&
-      installedChatAgent
-    ) {
-      setSelectedAgent(installedChatAgent)
-    }
-  }, [
-    pickChatAgent,
-    agentInteractedRef,
-    installedChatAgent,
-    selectedAgentOpensAsChat,
-    setSelectedAgent
-  ])
-
-  return { agentSurface, setAgentSurface, chatAgents, chatDetected, refreshDetectedAgents }
 }

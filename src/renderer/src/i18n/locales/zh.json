@@ -2536,12 +2536,12 @@
         "7a566540de": "配对 URL 或代码",
         "cb4d287238": "服务器名称",
         "3affe7de3a": "粘贴来自该浏览器可以访问的 Ceruden 服务器的配对 URL",
-        "e3bcd082ac": "连接到 Ceruden",
         "mobileScopeRejected": "此二维码仅授予受限(移动端)访问权限，若要使用完整 Web 应用，请从设置 → 远程 Ceruden 服务器 → 分享此 Ceruden 服务器 → 新链接打开浏览器访问链接",
         "replaceSavedServer": "此链接会连接到与“{{name}}”({{endpoint}}) 不同的服务器。只有在你信任下方端点时才连接",
         "keepSavedServer": "保留已保存的服务器",
         "invalidPairingInput": "请输入有效的 Ceruden 配对 URL 或配对码。",
-        "mixedContentWebSocket": "此 HTTPS 页面无法连接到明文 ws:// Ceruden 服务器。请通过 HTTP 打开网页客户端，或改用 wss:// 端点配对。"
+        "mixedContentWebSocket": "此 HTTPS 页面无法连接到明文 ws:// Ceruden 服务器。请通过 HTTP 打开网页客户端，或改用 wss:// 端点配对。",
+        "e3bcd082ac": "连接到 Ceruden"
       },
       "webPreloadApi": {
         "aiVaultUnavailableForHost": "此执行主机不支持智能体会话历史记录",
@@ -17440,7 +17440,6 @@
           "9c163bb0e0": "安装说明",
           "1eee1c7bd8": "PATH 中未检测到智能体，可选择一个稍后安装，或使用空白终端继续",
           "hideAgents": "隐藏智能体",
-          "yoloModeLabel": "Yolo 模式",
           "yoloPermissionsDescription": "智能体会在不询问的情况下运行命令和编辑文件，部分智能体还会绕过沙箱，仅在你信任的项目中使用",
           "showMoreAgents_other": "再显示 {{count}} 个智能体 →",
           "agentNotOnPath": "<agent>{{agent}}</agent> 尚未添加到 PATH。Ceruden 会将其设为默认，你可以随时安装",
@@ -17488,19 +17487,8 @@
           "90b5d2e363": "macOS 未送达 Ceruden 的通知"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "欢迎使用 Ceruden",
           "adaa0aa627": "前往入门步骤 {{value0}}：{{value1}}",
-          "a249f81538": "Ceruden",
-          "277ba45540": "Ceruden 入门引导",
-          "97c42cda00": "安装 GitHub CLI 以：",
-          "ae3b00ca82": "设置 GitHub 任务",
-          "ff92d15436": "Ceruden 会在智能体完成工作或需要帮助时通知你",
-          "b054332836": "设置通知",
-          "f396db9f20": "让这里有家的感觉",
-          "198b148b3c": "选择默认智能体",
-          "windowsTerminalTitle": "设置 Windows 终端默认值",
-          "windowsTerminalSubtitle": "为新面板选择默认 Shell，以及终端中右键单击的行为",
-          "stepOfTotal": "{{current}} / {{total}}"
+          "277ba45540": "Ceruden 入门引导"
         },
         "OnboardingFooter": {
           "ba58547306": "返回",
@@ -17513,60 +17501,12 @@
           "9f47f345a4": "不会花很长时间的！",
           "e4726b2d50": "跳过入门引导？"
         },
-        "ThemeStep": {
-          "a4b254779d": "macOS Option 键",
-          "6c51398942": "鼠标",
-          "b3a99a2d29": "窗口",
-          "86c0f1caa2": "内边距",
-          "06a24f4f2d": "颜色",
-          "c021e9dddd": "主题配色",
-          "ab2a583a97": "光标",
-          "cc1858e19e": "字体",
-          "248c812283": "导入",
-          "7ee9234e54": "已检测 Ghostty 配置",
-          "78b6386140": "已从 Ghostty 导入",
-          "2c3aa538f8": "正在查找 Ghostty 配置…",
-          "ad192706e6": "浅色",
-          "fa7b673ea9": "深色",
-          "827ea7b4a2": "系统",
-          "699ddf83c2": "无法导入 Ghostty 设置",
-          "16a9f0446a": "找不到要导入的 Ghostty 设置",
-          "ad19e5c916": "导入中…",
-          "906c4373fe": "设置",
-          "8ca01945f2": "分隔线"
-        },
         "use": {
           "onboarding": {
             "flow": {
               "52acfbef51": "无法保存进度"
             }
           }
-        },
-        "WindowsTerminalStep": {
-          "powerShell": "PowerShell",
-          "powerShellPwsh": "在可用时使用 PowerShell 7+，否则回退到 Windows PowerShell",
-          "powerShellInbox": "使用每个受支持的 Windows 安装中都提供的 Windows PowerShell",
-          "commandPrompt": "命令提示符",
-          "commandPromptDescription": "以经典 cmd.exe 行为打开新的终端面板",
-          "gitBash": "git bash",
-          "gitBashDescription": "使用 Git for Windows 的 bash.exe 进行 Unix 风格的 shell 工作流",
-          "gitBashUnavailable": "已选择，但此电脑未检测到 Git Bash",
-          "wsl": "WSL",
-          "wslDescription": "在 Windows Subsystem for Linux 的默认环境中启动新的终端面板",
-          "wslUnavailable": "已选择，但此电脑未检测到 WSL",
-          "rightClickPaste": "右键单击时粘贴",
-          "rightClickPasteDescription": "右键单击会粘贴剪贴板内容，Ctrl+右键单击会打开上下文菜单",
-          "rightClickMenu": "打开上下文菜单",
-          "rightClickMenuDescription": "右键单击会打开终端菜单，可从菜单或键盘粘贴",
-          "loading": "正在加载终端设置...",
-          "defaultShell": "默认 Shell",
-          "defaultShellDescription": "选择 Ceruden 在新的 Windows 终端面板中打开的 shell",
-          "wslDistribution": "WSL 发行版",
-          "wslDistributionDescription": "使用 Windows 默认发行版，或选择一个已安装的特定发行版",
-          "loadingDistros": "正在加载发行版",
-          "windowsDefault": "Windows 默认值",
-          "rightClickBehavior": "右键单击行为",
-          "rightClickBehaviorDescription": "选择符合你在 Windows 上使用习惯的终端鼠标行为"
         },
         "mac": {
           "notification": {
@@ -24446,59 +24386,14 @@
     },
     "onboarding": {
       "flow": {
-        "stepTooltip": {
-          "agent": "默认智能体",
-          "theme": "外观",
-          "windowsTerminal": "Windows 终端",
-          "notifications": "通知",
-          "integrations": "集成",
-          "agentSurface": "聊天或终端"
-        },
         "actions": {
-          "addFirstProject": "添加第一个项目",
           "continue": "继续",
-          "openingAddProject": "正在打开添加项目…"
-        },
-        "agentSurface": {
-          "title": "你希望如何使用智能体？",
-          "pickWhereAgentsOpen": "选择新智能体在哪里打开"
-        },
-        "agentTerminal": {
-          "subtitle": "Ceruden 支持所有 CLI 智能体，选择你最常用的那个"
-        },
-        "agentChat": {
-          "subtitleShort": "新智能体将默认使用此项，可随时在设置中更改。"
+          "start": "开始"
         }
       },
       "skipConfirmation": {
         "skip": "跳过",
         "keepGoing": "不，继续设置"
-      },
-      "theme": {
-        "hints": {
-          "system": "跟随系统",
-          "dark": "更护眼",
-          "light": "明亮清晰"
-        },
-        "looks": {
-          "activeNow": "当前",
-          "browseThemePlugins": "浏览主题插件",
-          "colorMode": "颜色模式",
-          "darkLook": "深色外观",
-          "darkLooks": "深色外观",
-          "lightLook": "浅色外观",
-          "lightLooks": "浅色外观",
-          "next": "更多外观",
-          "cerudenDark": "Ceruden 深色",
-          "cerudenLight": "Ceruden 浅色",
-          "previous": "上一组外观",
-          "showsWhenDark": "系统为深色时显示",
-          "showsWhenLight": "系统为浅色时显示",
-          "slotLabel": "要编辑的外观",
-          "sourceBuiltIn": "内置",
-          "sourceCommunity": "终端调色板"
-        },
-        "changeAnyTime": "可随时在设置中更改"
       },
       "integrations": {
         "capabilities": {
@@ -24509,13 +24404,14 @@
         }
       },
       "yoloPermissions": {
-        "overrideDescription": "这些智能体仍会在不询问的情况下运行命令和编辑文件，它们各自的设置会覆盖 Yolo 模式",
         "fullAccessOverride": "{{agent}} 仍拥有完全访问权限",
         "useAgentOwnSettings": "使用 {{agent}} 自己的设置",
         "useOwnSettings": "使用各自的设置",
         "saveError": "无法更改权限，请重试",
         "overridePrecedence": "单个智能体的权限设置可覆盖此开关",
-        "ownSettingsDescription": "关闭时使用各智能体自己的设置，单个智能体的权限设置可覆盖此开关"
+        "ownSettingsDescription": "关闭时使用各智能体自己的设置，单个智能体的权限设置可覆盖此开关",
+        "label": "完全访问",
+        "overrideNote": "这些智能体仍可不经询问运行命令和编辑文件。它们各自的设置优先于此开关。"
       },
       "agentStep": {
         "worksInChat": "支持聊天界面",
@@ -24537,27 +24433,64 @@
       },
       "agentSurface": {
         "chat": {
-          "label": "聊天界面",
-          "description": "智能体在聊天中回复，消息和差异会渲染显示",
-          "recommended": "推荐",
-          "terminalFallback": "不支持聊天的智能体会改用终端打开",
-          "noneDetected": "已检测的智能体都不支持聊天界面"
-        },
-        "terminal": {
-          "label": "终端",
-          "description": "使用各智能体原生的 CLI，与官方发布版本完全一致，支持所有 CLI 智能体"
-        },
-        "switchNote": "这不是永久选择，可随时在<em>设置 → 聊天界面</em>中切换",
-        "preview": {
-          "userMessage": "为 fetchUser 添加重试",
-          "agentMessage": "失败的请求现在最多会重试 3 次",
-          "composerPlaceholder": "继续提问…"
+          "label": "聊天界面"
         }
       },
       "launchDemo": {
         "userMessage": "修复不稳定的上传测试",
         "agentMessage": "找到了，重试计时器没有被 mock",
         "cliReady": "{{agent}} CLI 已就绪"
+      },
+      "helper": {
+        "label": "你的第一个帮手",
+        "chat": "只要一个智能体,在聊天中",
+        "terminal": "只要一个智能体,在终端中",
+        "checking": "正在查找你已有的智能体…",
+        "noAgent": "还没有可用的智能体。请安装 Claude Code 或你使用的其他智能体,然后重新检查。",
+        "installGuide": "如何安装",
+        "checkAgain": "重新检查",
+        "runsOn": "运行于",
+        "asksFirst": "运行命令或更改文件前会先询问。",
+        "title": "先让谁来帮忙?",
+        "subtitle": "每个机器人只做一件事,并会记住你的项目。以后可以再添加。",
+        "subtitleAgent": "它完成工作,并向你展示改动。"
+      },
+      "project": {
+        "openFolder": "打开文件夹",
+        "openFolderDetail": "这台电脑上的仓库或任意文件夹",
+        "clone": "克隆或连接",
+        "cloneDetail": "来自 GitHub、链接或另一台电脑",
+        "fresh": "从零开始",
+        "freshDetail": "先在空文件夹中试用,稍后再添加项目",
+        "title": "你在做什么项目?",
+        "subtitle": "智能体在此文件夹中工作。每处改动发布前你都能看到。",
+        "label": "你的项目"
+      },
+      "task": {
+        "label": "第一个任务",
+        "own": "或自己写",
+        "title": "先让它做什么?",
+        "subtitle": "选一个或自己写。点击“开始”后立即开始。"
+      },
+      "tasks": {
+        "planWithMe": "先问我想做什么,再写一份简短的计划。",
+        "helloSite": "做一个打招呼的单页网站,让我看看它怎么工作。",
+        "smallGame": "做一个可以在浏览器里玩的小游戏。",
+        "explain": "解释这个项目是做什么的,以及我该从哪里读起。",
+        "fixTest": "运行测试并修复第一个失败项。",
+        "improve": "提出三个小改进,然后等我选一个。",
+        "bugTests": "运行测试,找出失败的原因。",
+        "bugUsers": "找一个用户会注意到的问题,并告诉我如何复现。",
+        "bugHidden": "找出错误被吞掉、没人会知道的地方。",
+        "reviewRecent": "审查最近五次提交,告诉我哪些看起来有风险。",
+        "reviewMine": "在我推送之前,审查未提交的更改。",
+        "reviewFragile": "找出接下来最可能出问题的代码,并说明原因。",
+        "designOff": "查看界面,列出最不协调的三处。",
+        "designContrast": "找出难以阅读的文字,并建议更好的颜色。",
+        "designSpacing": "找出彼此不一致的按钮和间距。",
+        "depsProblems": "检查哪些软件包存在已知安全问题。",
+        "depsSafe": "列出今天可以放心应用的更新。",
+        "depsUnused": "找出我们不再使用的软件包。"
       }
     },
     "jiraUserPicker": {
@@ -30906,7 +30839,7 @@
         "watches": "你交给它的 Bug 报告，以及分配给你的 Linear 议题",
         "does": "在新工作区中复现 Bug，找出它的源头，并提出修复方案",
         "reports": "在这里，复现成功并找到原因时",
-        "example1": "已在 Windows 上复现 ORC-640：当最后一行没有换行符时，粘贴会丢失这一行",
+        "example1": "已在 Windows 上复现 CER-640：当最后一行没有换行符时，粘贴会丢失这一行",
         "example2": "原因：粘贴结束标记在最后一个数据块之前就发出了。要开始修复吗？",
         "events": {
           "linear-assigned": {
@@ -31074,7 +31007,7 @@
         "watches": "Slack 反馈频道",
         "does": "将反馈按主题归类，附上引述和数量，并关联已有的 Linear 议题",
         "reports": "在这里，每周一上午 9 点",
-        "example1": "最大主题：在 Windows 终端中粘贴，7 人反馈，已关联 ORC-640",
+        "example1": "最大主题：在 Windows 终端中粘贴，7 人反馈，已关联 CER-640",
         "example2": "本周新增：3 人希望能导出 bot",
         "schedules": {
           "weekly-themes": {
@@ -31091,7 +31024,7 @@
         "does": "为每份 Bug 报告起草带复现步骤的 Linear 议题；获批后再提交",
         "reports": "在这里，有人报告 Bug 时",
         "example1": "已起草：“macOS 27 上睡眠后终端卡死”，步骤取自话题",
-        "example2": "可能与 ORC-702 重复",
+        "example2": "可能与 CER-702 重复",
         "events": {
           "bug-posted": {
             "trigger": "当有人在你的 Bug 频道发消息时",
@@ -31123,7 +31056,7 @@
         "does": "写明有哪些变化、哪些受阻、哪些需要决策",
         "reports": "在这里，每周五下午 3 点",
         "example1": "移动端 v2：关闭了 6 个议题，2 个在等设计",
-        "example2": "需要决策：ORC-902，推送权限文案",
+        "example2": "需要决策：CER-902，推送权限文案",
         "schedules": {
           "weekly-brief": {
             "when": "每周五下午 3 点",
@@ -31165,7 +31098,7 @@
         "does": "列出长期无活动的议题、可能重复的议题，以及无人负责的议题",
         "reports": "在这里，每月 1 日",
         "example1": "14 个议题自 8 月以来无人处理",
-        "example2": "ORC-511 和 ORC-688 看起来是同一个 Bug",
+        "example2": "CER-511 和 CER-688 看起来是同一个 Bug",
         "schedules": {
           "monthly-list": {
             "when": "每月 1 日上午 9 点",
@@ -31214,7 +31147,7 @@
         "does": "找出问你但还没回复的问题，以及你答应要做的事",
         "reports": "在这里，每天下午 4 点",
         "example1": "2 天前你在 #design 中对一位队友说“我明天看看”",
-        "example2": "ORC-881 中有一个昨天问你的问题",
+        "example2": "CER-881 中有一个昨天问你的问题",
         "schedules": {
           "daily-owed": {
             "when": "每天下午 4 点",
@@ -31230,7 +31163,7 @@
         "does": "撰写昨天的笔记和今天的计划",
         "reports": "在这里，工作日上午 9 点",
         "example1": "昨天：合并了 #4121（中继重试）。智能体完成了 2 个工作区",
-        "example2": "今天：ORC-702，评审 #4130",
+        "example2": "今天：CER-702，评审 #4130",
         "schedules": {
           "daily-notes": {
             "when": "工作日上午 9 点",
@@ -31265,7 +31198,7 @@
         "watches": "你的日历",
         "does": "每次会议前，列出会议相关的议题、PR 和文档",
         "reports": "在这里，每次会议前",
-        "example1": "11 点的移动端同步会：ORC-902 需要决策；#4130 正在等你处理",
+        "example1": "11 点的移动端同步会：CER-902 需要决策；#4130 正在等你处理",
         "example2": "文档：“推送权限文案”",
         "events": {
           "meeting-soon": {

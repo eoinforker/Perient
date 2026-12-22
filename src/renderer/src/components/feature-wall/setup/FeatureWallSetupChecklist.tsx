@@ -23,11 +23,11 @@ import {
   SetupWorkspacesVisual
 } from './FeatureWallSetupStepVisuals'
 import { AgentStep } from '../../onboarding/AgentStep'
-import { useChatAgentDetection } from '../../onboarding/use-onboarding-agent-surface'
+import { useChatAgentDetection } from '../../onboarding/use-chat-agent-detection'
 import type { AgentSurface } from '../../onboarding/use-onboarding-flow-types'
-import { agentSurfaceSettingsUpdate } from '../../onboarding/onboarding-flow-state'
+import { agentSurfaceSettingsUpdate } from '../../onboarding/agent-surface-settings'
 import { onboardingChatPermissionSetting } from '../../onboarding/use-onboarding-flow-persistence'
-import { savedYoloPermissions } from '../../onboarding/use-onboarding-yolo-permissions'
+import { savedFullAccess } from '../../onboarding/saved-full-access'
 import { applyAllAgentsPermission } from '../../../../../shared/agent-launch/permissions/tui-agent-permission-choice'
 import { NotificationStep } from '../../onboarding/NotificationStep'
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
@@ -253,7 +253,7 @@ function DefaultAgentAction(): React.JSX.Element {
         onSelect={handleSelectAgent}
         detectedSet={detectedSet}
         isDetecting={isDetectingAgents}
-        yoloPermissions={savedYoloPermissions(settings)}
+        yoloPermissions={savedFullAccess(settings)}
         onYoloPermissionsChange={handleYoloPermissionsChange}
       />
     </div>

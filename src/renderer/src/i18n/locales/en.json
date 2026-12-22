@@ -3754,12 +3754,12 @@
         "7a566540de": "Pairing URL or code",
         "cb4d287238": "Server name",
         "3affe7de3a": "Paste a pairing URL from a Ceruden server that this browser can reach.",
-        "e3bcd082ac": "Connect to Ceruden",
         "mobileScopeRejected": "This QR code grants limited (mobile) access. To use the full web app, open the browser access link from Settings → Runtime Environments → Share this Ceruden server → New Link.",
         "replaceSavedServer": "This link connects to a different server than \"{{name}}\" ({{endpoint}}). Connect only if you trust the endpoint below.",
         "keepSavedServer": "Keep saved server",
         "invalidPairingInput": "Enter a valid Ceruden pairing URL or pairing code.",
-        "mixedContentWebSocket": "This HTTPS page cannot connect to a plain ws:// Ceruden server. Open the web client over HTTP or pair with a wss:// endpoint."
+        "mixedContentWebSocket": "This HTTPS page cannot connect to a plain ws:// Ceruden server. Open the web client over HTTP or pair with a wss:// endpoint.",
+        "e3bcd082ac": "Connect to Ceruden"
       },
       "webPreloadApi": {
         "aiVaultUnavailableForHost": "Agent Session History is not available for this execution host.",
@@ -18686,7 +18686,6 @@
           "9c163bb0e0": "Install instructions",
           "1eee1c7bd8": "No agents detected on your PATH. Pick one to install later, or continue with a blank terminal.",
           "hideAgents": "Hide agents",
-          "yoloModeLabel": "Yolo mode",
           "yoloPermissionsDescription": "Agents run commands and edit files without asking, and some also bypass their sandbox. Use only in projects you trust.",
           "showMoreAgents_one": "Show {{count}} more agent →",
           "showMoreAgents_other": "Show {{count}} more agents →",
@@ -18734,19 +18733,8 @@
           "90b5d2e363": "macOS is not delivering Ceruden notifications"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Welcome to Ceruden",
           "adaa0aa627": "Go to onboarding step {{value0}}: {{value1}}",
-          "a249f81538": "Ceruden",
-          "277ba45540": "Ceruden onboarding",
-          "97c42cda00": "Install the GitHub CLI to:",
-          "ae3b00ca82": "Set up GitHub tasks",
-          "ff92d15436": "Ceruden will notify you when agents are done or need help.",
-          "b054332836": "Set up notifications",
-          "f396db9f20": "Make it feel like home",
-          "198b148b3c": "Pick your default assistant",
-          "windowsTerminalTitle": "Set Windows terminal defaults",
-          "windowsTerminalSubtitle": "Choose the DEFAULT Shell for new panes and how right-click behaves in the terminal.",
-          "stepOfTotal": "{{current}} of {{total}}"
+          "277ba45540": "Ceruden onboarding"
         },
         "OnboardingFooter": {
           "ba58547306": "Back",
@@ -18759,60 +18747,12 @@
           "9f47f345a4": "It won't take long!",
           "e4726b2d50": "Skip onboarding?"
         },
-        "ThemeStep": {
-          "a4b254779d": "macOS Option key",
-          "6c51398942": "Mouse",
-          "b3a99a2d29": "Window",
-          "86c0f1caa2": "Padding",
-          "06a24f4f2d": "Colors",
-          "c021e9dddd": "Theme palette",
-          "ab2a583a97": "Cursor",
-          "cc1858e19e": "Font",
-          "248c812283": "Import",
-          "7ee9234e54": "Ghostty config detected.",
-          "78b6386140": "Imported from Ghostty.",
-          "2c3aa538f8": "Looking for a Ghostty config…",
-          "ad192706e6": "Light",
-          "fa7b673ea9": "Dark",
-          "827ea7b4a2": "System",
-          "699ddf83c2": "Failed to import Ghostty settings",
-          "16a9f0446a": "No Ghostty settings found to import",
-          "ad19e5c916": "Importing…",
-          "906c4373fe": "settings",
-          "8ca01945f2": "Dividers"
-        },
         "use": {
           "onboarding": {
             "flow": {
               "52acfbef51": "Could not save progress"
             }
           }
-        },
-        "WindowsTerminalStep": {
-          "powerShell": "PowerShell",
-          "powerShellPwsh": "Uses PowerShell 7+ when available, with Windows PowerShell as fallback.",
-          "powerShellInbox": "Uses the Windows PowerShell available on every supported Windows install.",
-          "commandPrompt": "Command Prompt",
-          "commandPromptDescription": "Opens new terminal panes with classic cmd.exe behavior.",
-          "gitBash": "Git Bash",
-          "gitBashDescription": "Uses Git for Windows bash.exe for Unix-style shell workflows.",
-          "gitBashUnavailable": "Selected, but Git Bash was not detected on this machine.",
-          "wsl": "WSL",
-          "wslDescription": "Starts new terminal panes inside your Windows Subsystem for Linux default.",
-          "wslUnavailable": "Selected, but WSL was not detected on this machine.",
-          "rightClickPaste": "Paste on right-click",
-          "rightClickPasteDescription": "Right-click pastes the clipboard. Ctrl+right-click opens the context menu.",
-          "rightClickMenu": "Open context menu",
-          "rightClickMenuDescription": "Right-click opens the terminal menu. Paste from the menu or keyboard.",
-          "loading": "Loading terminal settings...",
-          "defaultShell": "Default Shell",
-          "defaultShellDescription": "Choose the shell Ceruden opens for new Windows terminal panes.",
-          "wslDistribution": "WSL Distribution",
-          "wslDistributionDescription": "Use the Windows default distribution or choose a specific installed distro.",
-          "loadingDistros": "Loading distributions",
-          "windowsDefault": "Windows default",
-          "rightClickBehavior": "Right-click behavior",
-          "rightClickBehaviorDescription": "Pick the terminal mouse behavior that matches your Windows muscle memory."
         },
         "mac": {
           "notification": {
@@ -23043,59 +22983,14 @@
   "components": {
     "onboarding": {
       "flow": {
-        "stepTooltip": {
-          "agent": "Default Agent",
-          "theme": "Appearance",
-          "windowsTerminal": "Windows Terminal",
-          "notifications": "Notifications",
-          "integrations": "Integrations",
-          "agentSurface": "Chat or Terminal"
-        },
         "actions": {
-          "addFirstProject": "Add your first project",
           "continue": "Continue",
-          "openingAddProject": "Opening Add Project..."
-        },
-        "agentSurface": {
-          "title": "How do you want to create?",
-          "pickWhereAgentsOpen": "Start in visual chat & Studio with zero terminal setup, or open a terminal directly."
-        },
-        "agentChat": {
-          "subtitleShort": "New sessions start with this one. Switch any time in Settings."
-        },
-        "agentTerminal": {
-          "subtitle": "Ceruden works with Claude, Codex, Gemini, and local agents. Choose the one you reach for most."
+          "start": "Start"
         }
       },
       "skipConfirmation": {
         "skip": "Skip",
         "keepGoing": "No, keep going"
-      },
-      "theme": {
-        "hints": {
-          "system": "Match OS",
-          "dark": "Easy on the eyes",
-          "light": "Bright & crisp"
-        },
-        "looks": {
-          "activeNow": "now",
-          "browseThemePlugins": "Browse theme plugins",
-          "colorMode": "Color mode",
-          "darkLook": "Dark look",
-          "darkLooks": "Dark looks",
-          "lightLook": "Light look",
-          "lightLooks": "Light looks",
-          "next": "More looks",
-          "cerudenDark": "Ceruden Night",
-          "cerudenLight": "Ceruden Daylight",
-          "previous": "Previous looks",
-          "showsWhenDark": "Shows when your system is dark",
-          "showsWhenLight": "Shows when your system is light",
-          "slotLabel": "Look to edit",
-          "sourceBuiltIn": "Built in",
-          "sourceCommunity": "Terminal palette"
-        },
-        "changeAnyTime": "Change any time in Settings."
       },
       "integrations": {
         "capabilities": {
@@ -23106,13 +23001,14 @@
         }
       },
       "yoloPermissions": {
-        "overrideDescription": "These agents can still run commands and edit files without asking. Their individual settings override Yolo mode.",
         "fullAccessOverride": "{{agent}} still has full access",
         "useAgentOwnSettings": "Use {{agent}}’s own settings",
         "useOwnSettings": "Use own settings",
         "saveError": "Could not change permissions. Try again.",
         "overridePrecedence": "Individual agent permissions can override this switch.",
-        "ownSettingsDescription": "Off uses each agent’s own settings. Individual agent permissions can override this switch."
+        "ownSettingsDescription": "Off uses each agent’s own settings. Individual agent permissions can override this switch.",
+        "label": "Full access",
+        "overrideNote": "These agents can still run commands and edit files without asking. Their individual settings override this switch."
       },
       "agentStep": {
         "worksInChat": "Works in Chat UI",
@@ -23134,27 +23030,64 @@
       },
       "agentSurface": {
         "chat": {
-          "label": "Chat UI",
-          "description": "Point at your app, chat in plain English, and preview changes live, no terminal needed.",
-          "recommended": "Recommended",
-          "terminalFallback": "Tools that only run in a terminal still open cleanly when needed.",
-          "noneDetected": "None of your detected agents work in Chat UI."
-        },
-        "terminal": {
-          "label": "Terminal",
-          "description": "Each agent's own CLI, exactly as it ships. Works with every CLI agent."
-        },
-        "switchNote": "Not a permanent choice. Switch any time in <em>Settings → Chat UI</em>.",
-        "preview": {
-          "userMessage": "Add retry to fetchUser",
-          "agentMessage": "Failed requests now retry up to 3 times.",
-          "composerPlaceholder": "Ask a follow-up…"
+          "label": "Chat UI"
         }
       },
       "launchDemo": {
         "userMessage": "Fix the flaky upload test",
         "agentMessage": "Found it. The retry timer wasn't mocked.",
         "cliReady": "{{agent}} CLI ready."
+      },
+      "helper": {
+        "label": "Your first helper",
+        "chat": "Just an agent, in a chat",
+        "terminal": "Just an agent, in a terminal",
+        "checking": "Looking for the agents you have…",
+        "noAgent": "No agent for this one yet. Install Claude Code, or another agent you use, then check again.",
+        "installGuide": "How to install",
+        "checkAgain": "Check again",
+        "runsOn": "Runs on",
+        "asksFirst": "It asks before it runs commands or changes files.",
+        "title": "Who should help first?",
+        "subtitle": "A bot has one job and remembers your project. You can add more later.",
+        "subtitleAgent": "It does the work and shows you what it changed."
+      },
+      "project": {
+        "openFolder": "Open a folder",
+        "openFolderDetail": "A repo or any folder on this computer",
+        "clone": "Clone or connect",
+        "cloneDetail": "From GitHub, a link, or another computer",
+        "fresh": "Start from nothing",
+        "freshDetail": "Try it in an empty folder and add your project later",
+        "title": "What are you working on?",
+        "subtitle": "Your agents work in this folder. You see every change before it ships.",
+        "label": "Your project"
+      },
+      "task": {
+        "label": "First task",
+        "own": "Or write your own",
+        "title": "What should it do first?",
+        "subtitle": "Pick one or write your own. It starts as soon as you press Start."
+      },
+      "tasks": {
+        "planWithMe": "Ask me what I want to build, then write a short plan.",
+        "helloSite": "Build a one-page site that says hello, so I can see how this works.",
+        "smallGame": "Make a small game I can play in a browser.",
+        "explain": "Explain what this project does and where I should start reading.",
+        "fixTest": "Run the tests and fix the first thing that fails.",
+        "improve": "Suggest three small improvements, then wait for me to pick one.",
+        "bugTests": "Run the tests and find out why anything fails.",
+        "bugUsers": "Find a bug people would notice and show me how to reproduce it.",
+        "bugHidden": "Find places where an error is swallowed and nobody would know.",
+        "reviewRecent": "Review the last five commits and tell me what looks risky.",
+        "reviewMine": "Review my uncommitted changes before I push them.",
+        "reviewFragile": "Find the code most likely to break next, and say why.",
+        "designOff": "Look over the interface and list the three things that look most off.",
+        "designContrast": "Find text that is hard to read and suggest better colors.",
+        "designSpacing": "Find buttons and spacing that don’t match each other.",
+        "depsProblems": "Check which packages have known security problems.",
+        "depsSafe": "List the updates that are safe to take today.",
+        "depsUnused": "Find packages we no longer use."
       }
     },
     "jiraIssueAssigneeField": {
@@ -32852,7 +32785,7 @@
         "watches": "Bug reports you hand it, and Linear issues assigned to you",
         "does": "Reproduces the bug in a new workspace, finds where it starts, and proposes a fix.",
         "reports": "Here, when it has a repro and a cause",
-        "example1": "Reproduced ORC-640 on Windows: paste drops the last line when it has no newline.",
+        "example1": "Reproduced CER-640 on Windows: paste drops the last line when it has no newline.",
         "example2": "Cause: the paste end marker goes out before the final chunk. Start a fix?",
         "events": {
           "linear-assigned": {
@@ -33020,7 +32953,7 @@
         "watches": "Slack feedback channels",
         "does": "Groups feedback into themes with quotes and counts, and links existing Linear issues.",
         "reports": "Here, Mondays at 9 AM",
-        "example1": "Top theme: pasting in the Windows terminal, 7 people, linked ORC-640.",
+        "example1": "Top theme: pasting in the Windows terminal, 7 people, linked CER-640.",
         "example2": "New this week: 3 people asked to export a bot.",
         "schedules": {
           "weekly-themes": {
@@ -33037,7 +32970,7 @@
         "does": "Drafts a Linear issue with repro steps for each bug report; files it once approved.",
         "reports": "Here, when a bug is reported",
         "example1": "Drafted: “Terminal freezes after sleep on macOS 27”, steps from the thread.",
-        "example2": "Possible duplicate of ORC-702.",
+        "example2": "Possible duplicate of CER-702.",
         "events": {
           "bug-posted": {
             "trigger": "When someone posts in your bugs channel",
@@ -33069,7 +33002,7 @@
         "does": "Writes what changed, what’s blocked and what needs a decision.",
         "reports": "Here, Fridays at 3 PM",
         "example1": "Mobile v2: 6 issues closed, 2 waiting on design.",
-        "example2": "Needs a decision: ORC-902, push permission copy.",
+        "example2": "Needs a decision: CER-902, push permission copy.",
         "schedules": {
           "weekly-brief": {
             "when": "Fridays at 3 PM",
@@ -33111,7 +33044,7 @@
         "does": "Lists stale issues, likely duplicates and issues with no owner.",
         "reports": "Here, on the 1st of each month",
         "example1": "14 issues untouched since August.",
-        "example2": "ORC-511 and ORC-688 look like the same bug.",
+        "example2": "CER-511 and CER-688 look like the same bug.",
         "schedules": {
           "monthly-list": {
             "when": "1st of each month at 9 AM",
@@ -33160,7 +33093,7 @@
         "does": "Finds questions to you with no reply, and things you said you’d do.",
         "reports": "Here, daily at 4 PM",
         "example1": "You told a teammate “I’ll check tomorrow” in #design, 2 days ago.",
-        "example2": "ORC-881 has a question for you from yesterday.",
+        "example2": "CER-881 has a question for you from yesterday.",
         "schedules": {
           "daily-owed": {
             "when": "Daily at 4 PM",
@@ -33176,7 +33109,7 @@
         "does": "Writes yesterday’s notes and today’s plan.",
         "reports": "Here, weekdays at 9 AM",
         "example1": "Yesterday: merged #4121, relay retry. Agents finished 2 workspaces.",
-        "example2": "Today: ORC-702, review #4130.",
+        "example2": "Today: CER-702, review #4130.",
         "schedules": {
           "daily-notes": {
             "when": "Weekdays at 9 AM",
@@ -33211,7 +33144,7 @@
         "watches": "Your calendar",
         "does": "Before each meeting, lists the issues, pull requests and docs it is about.",
         "reports": "Here, before each meeting",
-        "example1": "Mobile sync at 11: ORC-902 needs a decision; #4130 is waiting on you.",
+        "example1": "Mobile sync at 11: CER-902 needs a decision; #4130 is waiting on you.",
         "example2": "Doc: “Push permission copy”.",
         "events": {
           "meeting-soon": {

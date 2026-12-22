@@ -16,7 +16,7 @@ export const BOT_CREATE_METHOD = defineMethod({
   share: 'not-shared',
   params: BotCreate,
   handler: async (
-    { handOff, takingOver, fromOffer, fromShare, fromTemplate, ...params },
+    { handOff, takingOver, firstMessage, fromOffer, fromShare, fromTemplate, ...params },
     context
   ) => {
     const { runtime } = context
@@ -66,12 +66,15 @@ export const BOT_CREATE_METHOD = defineMethod({
     // The bot speaks first: its first-run rules turn this into a greeting. Made for workspaces, it then
     // offers to take them over; made from another app's bot, its first turn brings that bot over; made
     // from a link, it says whose; made from a template, it says which.
-    const first = runtimeBotChats(runtime).sendToChat(
-      bot.id,
-      'owner',
-      handOff ? botMadeForWorkspacesKickoff(handOff) : botFirstKickoff(bot),
-      'bot-created'
-    )
+    const chats = runtimeBotChats(runtime)
+    const first = firstMessage
+      ? chats.sendToChat(bot.id, 'owner', firstMessage)
+      : chats.sendToChat(
+          bot.id,
+          'owner',
+          handOff ? botMadeForWorkspacesKickoff(handOff) : botFirstKickoff(bot),
+          'bot-created'
+        )
     first.catch((error: unknown) => console.warn('[bots] first-run kickoff failed:', error))
     return { bot }
   }

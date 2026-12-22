@@ -29,7 +29,6 @@ import { createPulseLoop } from '../../ui/motion/loop-motion'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import type { HostCatalogEntry } from '../../host-catalog/host-profile'
 import { MobileHomeAppUpdateCard } from '../MobileHomeAppUpdateCard'
-import { MobileHomeEmptyState } from '../MobileHomeEmptyState'
 import { MobileHomeHostList } from '../MobileHomeHostList'
 import { MobileHomeAppMoveBanner } from '../MobileHomeAppMoveBanner'
 import {
@@ -59,7 +58,6 @@ export function MobileHomeFeedTab(
     onOpenHost: (host: HostCatalogEntry) => void
     onOpenHostActions: (host: HostCatalogEntry) => void
     onPairDesktop: () => void
-    onPastePairingCode: (code: string) => void
     onOpenTasks: (hostId: string) => void
     onOpenSettings: () => void
   }
@@ -143,19 +141,6 @@ export function MobileHomeFeedTab(
   const expectedComputers = peekedComputers ?? preview.computerCount ?? 0
   if (!catalogIn && expectedComputers === 0) {
     return header
-  }
-  if (catalogIn && data.hostCatalog.length === 0) {
-    return (
-      <>
-        {header}
-        <MobileHomeEmptyState
-          contentMaxWidth={contentMaxWidth}
-          isWideLayout={isWideLayout}
-          onScanCode={props.onPairDesktop}
-          onPasteCode={props.onPastePairingCode}
-        />
-      </>
-    )
   }
   // Pull to refresh reads every connected computer's agents and workspaces again.
   const refresh = () => {

@@ -13,7 +13,8 @@ import { reportAgentWorkspaceActivation } from '@/lib/workspace/activation/workt
 export async function launchOnboardingCompletionAgent(
   worktreeId: string,
   agent: TuiAgent | null | undefined,
-  workspaceExecutionHostId?: ExecutionHostId
+  workspaceExecutionHostId?: ExecutionHostId,
+  prompt?: string
 ): Promise<void> {
   if (agent === undefined) {
     agent = await resolveDefaultAgentForWorktree(
@@ -31,6 +32,7 @@ export async function launchOnboardingCompletionAgent(
     worktreeId,
     workspaceExecutionHostId,
     launchSource: 'onboarding',
+    ...(prompt ? { prompt } : {}),
     beforeSurfaceOpen: () =>
       reportAgentWorkspaceActivation(
         activateAndRevealWorkspaceWithOutcome(worktreeId, {

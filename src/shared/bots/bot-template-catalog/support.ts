@@ -55,7 +55,7 @@ export const BOT_TEMPLATES_SUPPORT: readonly BotTemplate[] = [
     events: [],
     skills: ['feedback-themes'],
     example: [
-      'Top theme: pasting in the Windows terminal, 7 people, linked ORC-640.',
+      'Top theme: pasting in the Windows terminal, 7 people, linked CER-640.',
       'New this week: 3 people asked to export a bot.'
     ]
   },
@@ -85,7 +85,7 @@ export const BOT_TEMPLATES_SUPPORT: readonly BotTemplate[] = [
     skills: ['issue-triage'],
     example: [
       'Drafted: “Terminal freezes after sleep on macOS 27”, steps from the thread.',
-      'Possible duplicate of ORC-702.'
+      'Possible duplicate of CER-702.'
     ]
   },
   {

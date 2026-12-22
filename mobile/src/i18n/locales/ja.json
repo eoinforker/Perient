@@ -3003,10 +3003,6 @@
       "title": "Ceruden {{version}} が利用可能です",
       "updateAccessibilityLabel": "Ceruden {{version}} が利用可能です。タップして更新してください。"
     },
-    "emptyState": {
-      "connectComputer": "コンピュータを接続",
-      "openSettingsMobile": "コンピュータで Ceruden を開き、「設定」→「モバイル」に進んでください。"
-    },
     "automationsTab": {
       "connectDesktop": "自動化を表示・実行するには、{{desktop}} に接続してください。",
       "emptyTitle": "Agent の作業を予定",
@@ -3129,6 +3125,12 @@
     "more": {
       "tasksNeedsComputer": "コンピュータに接続すると、そのタスクを確認できます",
       "settings": "設定"
+    },
+    "welcome": {
+      "title": "Agent をいつでも手元に",
+      "body": "作業の様子を確認し、質問に答え、変更を承認する。すべてスマートフォンからできます。",
+      "openOnComputer": "コンピューターで Ceruden を開き、「設定」→「モバイル」へ。表示されたコードをスキャンします。",
+      "getDesktop": "デスクトップアプリがまだの場合は {{site}} から"
     }
   },
   "hooks": {
@@ -7593,7 +7595,7 @@
         "watches": "渡したバグ報告と、あなたに割り当てられた Linear の Issue",
         "does": "新規ワークスペースでバグを再現し、発生箇所を特定して修正案を提示します。",
         "reports": "ここで、再現手順と原因が分かったとき",
-        "example1": "Windows で ORC-640 を再現。末尾に改行がないと、貼り付け時に最終行が欠落します。",
+        "example1": "Windows で CER-640 を再現。末尾に改行がないと、貼り付け時に最終行が欠落します。",
         "example2": "原因：貼り付け終了マーカーが最後のデータ断片より先に送信されます。修正を始めますか？",
         "events": {
           "linear-assigned": {
@@ -7761,7 +7763,7 @@
         "watches": "Slack のフィードバック用チャンネル",
         "does": "フィードバックを引用と件数付きでテーマ別にまとめ、既存の Linear の Issue にリンクします。",
         "reports": "ここで、毎週月曜の午前 9 時",
-        "example1": "最多テーマ：Windows のターミナルへの貼り付け。7 人、関連 Issue は ORC-640。",
+        "example1": "最多テーマ：Windows のターミナルへの貼り付け。7 人、関連 Issue は CER-640。",
         "example2": "今週は新たに 3 人が bot のエクスポートを希望しました。",
         "schedules": {
           "weekly-themes": {
@@ -7778,7 +7780,7 @@
         "does": "バグ報告ごとに再現手順付きの Linear Issue を下書きし、あなたの承認後に登録します。",
         "reports": "ここで、バグ報告があったとき",
         "example1": "下書き：「macOS 27 でスリープ復帰後にターミナルがフリーズする」。スレッドの再現手順を記載済み。",
-        "example2": "ORC-702 と重複している可能性があります。",
+        "example2": "CER-702 と重複している可能性があります。",
         "events": {
           "bug-posted": {
             "trigger": "バグ報告用チャンネルに投稿があったとき",
@@ -7810,7 +7812,7 @@
         "does": "変更点、進行を妨げている問題、判断が必要な事項をまとめます。",
         "reports": "ここで、毎週金曜の午後 3 時",
         "example1": "Mobile v2：Issue 6 件をクローズ、2 件はデザイン待ち。",
-        "example2": "判断が必要：ORC-902、プッシュ通知の許可を求める文言。",
+        "example2": "判断が必要：CER-902、プッシュ通知の許可を求める文言。",
         "schedules": {
           "weekly-brief": {
             "when": "毎週金曜の午後 3 時",
@@ -7852,7 +7854,7 @@
         "does": "更新されていない Issue、重複の可能性がある Issue、担当者のいない Issue を一覧にします。",
         "reports": "ここで、毎月 1 日",
         "example1": "8 月から更新されていない Issue が 14 件あります。",
-        "example2": "ORC-511 と ORC-688 は同じバグと思われます。",
+        "example2": "CER-511 と CER-688 は同じバグと思われます。",
         "schedules": {
           "monthly-list": {
             "when": "毎月 1 日の午前 9 時",
@@ -7901,7 +7903,7 @@
         "does": "あなた宛ての未回答の質問と、対応すると伝えた事項を探します。",
         "reports": "ここで、毎日午後 4 時",
         "example1": "2 日前に #design でチームメンバーに「明日確認します」と伝えています。",
-        "example2": "昨日から ORC-881 にあなた宛ての質問があります。",
+        "example2": "昨日から CER-881 にあなた宛ての質問があります。",
         "schedules": {
           "daily-owed": {
             "when": "毎日午後 4 時",
@@ -7917,7 +7919,7 @@
         "does": "昨日の作業と今日の予定をまとめます。",
         "reports": "ここで、月曜から金曜の午前 9 時",
         "example1": "昨日：リレーの再試行に関する #4121 をマージ。Agent が 2 件のワークスペースで作業を完了。",
-        "example2": "今日：ORC-702 に対応し、#4130 をレビュー。",
+        "example2": "今日：CER-702 に対応し、#4130 をレビュー。",
         "schedules": {
           "daily-notes": {
             "when": "月曜から金曜の午前 9 時",
@@ -7952,7 +7954,7 @@
         "watches": "あなたのカレンダー",
         "does": "会議の前に、関連する Issue、PR、ドキュメントを一覧にします。",
         "reports": "ここで、各会議の前に",
-        "example1": "11 時の Mobile の定例：ORC-902 は判断が必要で、#4130 はあなたの対応待ちです。",
+        "example1": "11 時の Mobile の定例：CER-902 は判断が必要で、#4130 はあなたの対応待ちです。",
         "example2": "ドキュメント：「プッシュ通知の許可を求める文言」。",
         "events": {
           "meeting-soon": {
