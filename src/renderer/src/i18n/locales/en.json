@@ -1025,6 +1025,32 @@
         "sourceMissingDescription": "Choose where to refresh from.",
         "chooseSource": "Choose source…"
       }
+    },
+    "showAndTell": {
+      "enlargePicture": "Enlarge: {{picture}}",
+      "removeEntry": "Remove",
+      "phraseAt": "What you said at {{time}}",
+      "clickedLabel": "Clicked {{label}}",
+      "clickedPage": "Clicked the page",
+      "endPicture": "Where you left the page",
+      "voiceOff": "Voice is off, so this records clicks only.",
+      "voicePaused": "Not listening. Clicks are still recorded.",
+      "setUpVoice": "Set up voice",
+      "listen": "Listen",
+      "title": "Show and tell",
+      "recording": "Recording",
+      "stop": "Stop",
+      "failed": "This page can't be recorded. Reload it, then try again.",
+      "recordingHint": "Use the page as you normally would. Talk through what is wrong and click on it.",
+      "nothingRecorded": "No words or clicks were recorded.",
+      "nothingSent": "You'll read it back before anything is sent.",
+      "close": "Close",
+      "discard": "Discard",
+      "send": "Send to agent",
+      "startLabel": "Show and tell: record this page",
+      "savePicturesFailed": "Couldn't save the pictures for your agent: {{detail}}",
+      "clicksOnlyHint": "Use the page as you normally would.",
+      "note": "Add anything you missed"
     }
   },
   "editor": {

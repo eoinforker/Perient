@@ -75,6 +75,8 @@ export function DictationController() {
   // Reopening a device can leave a gap even when the engine returns a final transcript.
   const captureInterrupted = useRef(false)
   const [captureLive, setCaptureLive] = useState(false)
+  // A Show and tell recording shows the words itself and runs until it is stopped.
+  const [forRecording, setForRecording] = useState(false)
   // Holds the target pane only while the pill shows, so a closed pane isn't kept alive.
   const [pillAnchor, setPillAnchor] = useState<DictationPillAnchor | null>(null)
   // The session's audio, kept until it lands, is retried, dismissed or replaced.
@@ -239,13 +241,16 @@ export function DictationController() {
       return
     }
     const isCurrent = (): boolean => sessionRef.current.run === run
-    const deliver = createDictationTranscriptDelivery(shouldHoldForCleanup())
+    const toRecording = insertionTarget?.kind === 'recording'
+    // Held words would all land at the end and lose their place beside the clicks.
+    const deliver = createDictationTranscriptDelivery(!toRecording && shouldHoldForCleanup())
     const kept = createDictationKeptRecording(insertionTarget, deliver, context)
     deliverRef.current = (text) => deliver(text, kept.target)
     keptRef.current = kept
     setRecordingKey((key) => key + 1)
     captureInterrupted.current = false
     setCaptureLive(false)
+    setForRecording(toRecording)
     setPillAnchor(dictationPillAnchorFor(insertionTarget))
 
     // A stop that arrived while starting is still this run's stop.
@@ -383,7 +388,7 @@ export function DictationController() {
   })
 
   useDictationSilenceStop(
-    dictationState === 'listening',
+    dictationState === 'listening' && !forRecording,
     voice?.dictationMode,
     stopAfterSilenceSeconds(voice),
     getLastSpeechAt,
@@ -411,6 +416,10 @@ export function DictationController() {
       })()
     }
   })
+
+  if (forRecording && dictationState !== 'idle' && dictationState !== 'error') {
+    return null
+  }
 
   return (
     <DictationIndicator

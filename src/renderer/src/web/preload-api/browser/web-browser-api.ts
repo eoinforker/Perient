@@ -101,6 +101,9 @@ export function createBrowserApi(): NonNullable<Partial<PreloadApi>['browser']> 
         reason: 'DOM navigation is unavailable in the web client.'
       }),
     captureCleanPage: () => Promise.resolve(null),
+    startPageRecording: () => Promise.resolve(false),
+    stopPageRecording: () => Promise.resolve(null),
+    onPageRecording: () => noopUnsubscribe,
     onGrabModeToggle: () => noopUnsubscribe,
     onGrabPolicyRetired: () => noopUnsubscribe,
     onGrabActionShortcut: () => noopUnsubscribe,

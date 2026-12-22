@@ -20,6 +20,11 @@ const BROWSER_GRAB_IPC_CHANNELS = [
 
 const BROWSER_DICTATION_IPC_CHANNELS = ['browser:insertDictationText'] as const
 
+const BROWSER_PAGE_RECORDING_IPC_CHANNELS = [
+  'browser:startPageRecording',
+  'browser:stopPageRecording'
+] as const
+
 // Runtime grab commands write the shared grab-mode state without ever loading browser-grab-ipc,
 // so page teardown, reset, and grant-revocation cleanup must not wait for the first grab invoke.
 export function disposeLazyGrabModeStateForPage(browserPageId: string): void {
@@ -60,6 +65,17 @@ export function registerLazyBrowserDictationHandlers(registrar: IpcHandleRegistr
     async (ipc) => {
       const { registerBrowserDictationHandlers } = await import('./browser-dictation-ipc')
       registerBrowserDictationHandlers(ipc)
+    },
+    registrar
+  )
+}
+
+export function registerLazyBrowserPageRecordingHandlers(registrar: IpcHandleRegistrar): void {
+  registerLazyIpcHandleGroup(
+    BROWSER_PAGE_RECORDING_IPC_CHANNELS,
+    async (ipc) => {
+      const { registerBrowserPageRecordingHandlers } = await import('./browser-page-recording-ipc')
+      registerBrowserPageRecordingHandlers(ipc)
     },
     registrar
   )

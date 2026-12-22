@@ -43,6 +43,7 @@ import type {
   BrowserSitePermissionEntry
 } from '../../../shared/browser/site-settings/browser-site-permission'
 import type { BrowserGrabApi } from './browser-grab-api'
+import type { BrowserPageRecordingApi } from './browser-page-recording-api'
 import type {
   BrowserContextMenuDismissedEvent,
   BrowserContextMenuRequestedEvent,
@@ -298,6 +299,7 @@ export type BrowserApi = {
   /** Installs, updates, removals, load errors or held updates changed; refetch the list. */
   onExtensionsChanged: (callback: () => void) => () => void
 } & BrowserGrabApi &
+  BrowserPageRecordingApi &
   BrowserGuestDiscardApi &
   BrowserExtensionToolbarApi &
   BrowserExtensionSidePanelApi &
