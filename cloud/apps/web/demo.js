@@ -71,7 +71,7 @@
   };
   const SPACES = {
     login: {
-      name: "login-timeout", agent: "claude", file: "session.ts", dir: "src/auth",
+      name: "login-timeout", face: "T1", agent: "claude", file: "session.ts", dir: "src/auth",
       ask: "Login hangs on slow networks. Find out why and fix it.",
       chat: [
         { tool: ["filecode", "Read session.ts and retry.ts"] },
@@ -90,7 +90,7 @@
       ],
     },
     tax: {
-      name: "eu-tax", agent: "grok", file: "tax.ts", dir: "src/checkout",
+      name: "eu-tax", face: "D1", agent: "grok", file: "tax.ts", dir: "src/checkout",
       ask: "EU totals are wrong when a promo code is used. Fix the tax.",
       chat: [
         { tool: ["filecode", "Read tax.ts"] },
@@ -103,7 +103,7 @@
       code: [["", "export function total(items: Item[], promo: Promo, region: string) {"], ["", "  const subtotal = items.reduce((sum, item) => sum + item.price, 0)"], ["", "  const discounted = subtotal - promo.amount"], ["-", "  return discounted + vat(subtotal, region)"], ["+", "  return discounted + vat(discounted, region)"], ["", "}"]],
     },
     search: {
-      name: "faster-search", agent: "opencode", file: "search.ts", dir: "src/search",
+      name: "faster-search", face: "Q1", agent: "opencode", file: "search.ts", dir: "src/search",
       ask: "Search fires a request on every key press. Make it faster.",
       chat: [
         { say: "Search sends a request on every key press. I will wait for a pause and cancel the stale ones." },
@@ -114,7 +114,7 @@
       changes: [["search.ts", "src/search", 6, 2, "M"]],
       code: [["", "let pending: AbortController | null = null"], ["", ""], ["-", "export const search = (q: string) => fetch(api(`/search?q=${q}`))"], ["+", "export const search = debounce((q: string) => {"], ["+", "  pending?.abort()"], ["+", "  pending = new AbortController()"], ["+", "  return fetch(api(`/search?q=${q}`), { signal: pending.signal })"], ["+", "}, 120)"]],
     },
-    checkout: { name: "checkout-button", agent: "claude", file: "page.html", dir: "public", chat: [], web: true, changes: [["index.html", "public", 2, 2, "M"]], code: [] },
+    checkout: { name: "checkout-button", face: "I1", agent: "claude", file: "page.html", dir: "public", chat: [], web: true, changes: [["index.html", "public", 2, 2, "M"]], code: [] },
   };
   const BOTS = {
     bugs: {
@@ -148,16 +148,17 @@
     <aside class="a-side">
       <div class="a-top">${ic("fox", "fox")}${ic("more")}${ic("lpanel")}<span class="a-gap"></span>${ic("back", "dim")}${ic("fwd", "dim")}</div>
       <p class="a-item a-search">${ic("search")}Search</p>
-      <p class="a-item">${ic("list")}Tasks</p>
-      <p class="a-item">${ic("cal")}Automations</p>
-      <p class="a-item">${ic("phone")}Ceruden Mobile<em class="a-new">New</em></p>
-      <p class="a-label">Bots${ic("search")}${ic("plus")}</p>
-      <div data-bots></div>
-      <hr />
-      <p class="a-label">Projects${ic("bell")}${ic("plus")}</p>
-      <p class="a-repo"><i>AW</i>acme-web</p>
-      <div data-spaces></div>
-      <div class="a-foot">${ic("gear")}${ic("help")}<span class="a-gap"></span>${ic("cross")}${ic("kanban")}</div>
+      <div class="a-lists"><button type="button" data-list="threads" aria-pressed="false">Threads<i></i></button><button type="button" data-list="projects" aria-pressed="true">Projects</button></div>
+      <div class="a-body" data-threads hidden></div>
+      <div class="a-body" data-projects>
+        <p class="a-label">Bots${ic("search")}${ic("plus")}</p>
+        <div data-bots></div>
+        <hr />
+        <p class="a-label">Projects${ic("plus")}</p>
+        <p class="a-repo"><i>AW</i>acme-web</p>
+        <div data-spaces></div>
+      </div>
+      <div class="a-foot">${ic("list")}${ic("cal")}${ic("phone")}<span class="a-gap"></span>${ic("cross")}${ic("gear")}<img class="a-me" src="./assets/mascots/A1.webp" width="512" height="512" alt="" draggable="false" /></div>
     </aside>
     <div class="a-main"><div class="a-tabs" data-tabs></div><div class="a-view" data-view></div></div>
     <aside class="a-right" data-right></aside>
@@ -173,12 +174,42 @@
   // Drawing
   const paint = (s) => esc(s)
     .replace(/(\/\/.*$)|('[^']*'|`[^`]*`)|\b(import|from|export|async|function|for|let|const|return|if|throw|new|await|null)\b|\b(\d[\d_]*)\b/g, (m, c, str, key, num) => `<span class="${c ? "c-com" : str ? "c-str" : key ? "c-key" : "c-num"}">${m}</span>`);
-  const dot = (s) => s === "busy" ? '<i class="a-spin"></i>' : s === "new" ? ic("bell", "a-ding") : `<i class="a-dot ${s === "done" ? "is-live" : ""}"></i>`;
   const count = (a, d) => `<span class="a-count">${a ? `<b>+${a}</b>` : ""}${d ? `<i>-${d}</i>` : ""}</span>`;
 
+  // What the agent said last, as the sidebar quotes it.
+  const last = (id) => threads[id].findLast((m) => m.say)?.say ?? (SPACES[id] || BOTS[id]).ask;
+  // Only the open list is drawn, so each row exists once.
+  let shown = "projects";
+  const openList = (list) => {
+    shown = list;
+    $("[data-threads]", app).hidden = list !== "threads";
+    $("[data-projects]", app).hidden = list !== "projects";
+    $$("[data-list]", app).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.list === list)));
+    put("[data-threads]", "");
+    put("[data-bots]", "");
+    put("[data-spaces]", "");
+    drawSide();
+  };
   const drawSide = () => {
+    app.classList.toggle("is-bots", isBot(at.id));
+    if (shown === "threads") { return drawThreads(); }
     put("[data-bots]", Object.entries(BOTS).map(([id, b]) => `<button type="button" class="a-bot ${at.id === id ? "is-on" : ""}" data-go="${id}">${face(b.face)}<span><b>${b.name}</b><small>${esc(b.snip)}</small></span></button>`).join(""));
-    put("[data-spaces]", `<p class="a-ws a-ws-main"><span>${dot("idle")}main<em>primary</em></span></p>${Object.entries(SPACES).map(([id, w]) => `<button type="button" class="a-ws ${at.id === id ? "is-on" : ""} ${status[id] === "new" ? "is-new" : ""}" data-go="${id}"><span>${dot(status[id])}${w.name}${w.web ? ic("plug", "a-port") : ""}</span>${w.ask ? `<small>${status[id] === "busy" ? '<i class="a-spin"></i>' : ic("check")}${ic(w.agent, `ag ${w.agent}`)}<span>${esc(w.ask)}</span></small>` : ""}</button>`).join("")}`);
+    const row = (id, w) => {
+      const st = status[id];
+      return `<button type="button" class="a-ws ${at.id === id ? "is-on" : ""} ${st === "new" ? "is-new" : ""} ${st === "idle" ? "is-idle" : ""}" data-go="${id}"><i class="a-face">${face(w.face)}${st === "busy" ? "<u></u>" : ""}</i><span><b>${w.name}</b>${st === "busy" ? '<i class="a-spin"></i>' : w.web ? ic("plug", "a-port") : ""}</span>${w.ask ? `<small>${ic(w.agent, `ag ${w.agent}`)}<span>${esc(last(id))}</span></small>` : ""}</button>`;
+    };
+    put("[data-spaces]", `<p class="a-ws is-idle"><i class="a-face">${face("F1")}</i><span><b>main</b></span></p>${Object.entries(SPACES).map(([id, w]) => row(id, w)).join("")}`);
+  };
+
+  const drawThreads = () => {
+    const talk = (id) => {
+      const w = SPACES[id];
+      return `<button type="button" class="a-talk ${at.id === id ? "is-on" : ""}" data-go="${id}"><i class="a-face ${w ? "" : "is-bot"}">${face((w || BOTS[id]).face)}${status[id] === "busy" ? "<u></u>" : ""}</i><span><b>${w ? esc(w.ask) : "Home"}</b><small>${esc(last(id))}</small><em>${ic(w ? w.agent : "claude", `ag ${w ? w.agent : "claude"}`)}${w ? w.name : BOTS[id].name}</em></span></button>`;
+    };
+    const ids = [...Object.keys(BOTS), ...Object.keys(SPACES).filter((id) => SPACES[id].ask)];
+    const busy = ids.filter((id) => status[id] === "busy");
+    const done = ids.filter((id) => status[id] !== "busy");
+    put("[data-threads]", [["Working", busy], ["Done", done]].map(([name, list]) => list.length ? `<p class="a-label">${name}<em>${list.length}</em></p>${list.map(talk).join("")}` : "").join(""));
   };
 
   const drawTabs = () => {
@@ -464,6 +495,7 @@
     run += 1;
     const mine = run;
     held = false; playing = true; spent = 0;
+    if (shown !== "projects") { openList("projects"); }
     settle(); mark(i); label();
     app.classList.remove("is-mine");
     try {
@@ -501,10 +533,15 @@
   app.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b || !app.contains(b) || b.type === "submit") { return; }
-    const { go: to, tab, line, do: act } = b.dataset;
+    const { go: to, tab, line, do: act, list } = b.dataset;
     if (act === "light" || act === "dark") {
       app.classList.toggle("is-dark", act === "dark");
       $$(".a-dots button", app).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      return;
+    }
+    if (list) {
+      take();
+      openList(list);
       return;
     }
     if (!e.isTrusted) { return; }
