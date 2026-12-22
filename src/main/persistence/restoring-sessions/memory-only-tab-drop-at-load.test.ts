@@ -12,6 +12,7 @@ const tab = (id: string, groupId: string, contentType: string, entityId = id) =>
 it('drops saved diff tabs and the split they held, and keeps every tab that can come back', () => {
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the drop reads only these session fields.
   const state = {
+    repos: [],
     workspaceSession: {
       openFilesByWorktree: { w: [{ filePath: '/w/conflicted.ts' }] },
       unifiedTabs: {

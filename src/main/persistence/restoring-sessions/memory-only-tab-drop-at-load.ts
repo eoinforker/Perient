@@ -8,6 +8,7 @@ import {
   pruneGroupLayout
 } from '../../../shared/workspace-session/workspace-session-terminal-tab-close'
 import type { WorkspaceSessionState } from '../../../shared/workspace-session/workspace-session-state-types'
+import { repairRestoredSessions } from './tab-terminal-pane-binding-repair'
 
 function dropFromSession(session: WorkspaceSessionState): WorkspaceSessionState {
   let next = session
@@ -73,15 +74,5 @@ function dropFromSession(session: WorkspaceSessionState): WorkspaceSessionState 
 }
 
 export function dropMemoryOnlyTabsAtLoad(state: PersistedState): PersistedState {
-  const workspaceSession = state.workspaceSession && dropFromSession(state.workspaceSession)
-  let byHost = state.workspaceSessionsByHostId
-  for (const [hostId, session] of Object.entries(byHost ?? {})) {
-    const next = session && dropFromSession(session)
-    if (next !== session) {
-      byHost = { ...byHost, [hostId]: next }
-    }
-  }
-  return workspaceSession === state.workspaceSession && byHost === state.workspaceSessionsByHostId
-    ? state
-    : { ...state, workspaceSession, ...(byHost ? { workspaceSessionsByHostId: byHost } : {}) }
+  return repairRestoredSessions(state, dropFromSession)
 }
