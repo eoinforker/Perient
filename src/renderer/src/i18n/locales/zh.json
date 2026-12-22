@@ -10218,13 +10218,10 @@
           "5f539ff331": "配对设备"
         },
         "MobileSettingsPane": {
-          "b5a2ed83ff": "Apple Store",
           "e7a3ae8c4e": "移动端",
           "174f4a3c6d": "用手机控制终端和智能体",
           "682293cadf": "在左侧边栏顶部显示 Ceruden 手机端按钮",
           "d4f2b65f30": "在边栏中显示 Ceruden 手机端 快捷入口",
-          "installIntro": "从",
-          "installOutro": " 安装 Ceruden Mobile，然后在下方配对",
           "49089c92b3": "显示 Ceruden 手机端按钮"
         },
         "NotificationsPane": {

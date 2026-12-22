@@ -214,7 +214,7 @@ for (const slug of order) {
     css: ['docs/docs.css'], js: ['docs/docs.js'], foot: false,
     body: `    <div class="docs">
       <aside class="side">
-        <button type="button" class="find" data-find>${SEARCH}<span>Search</span><kbd>/</kbd></button>
+        <button type="button" class="find" data-find aria-label="Search the docs">${SEARCH}<span>Search</span><kbd>/</kbd></button>
         <button type="button" class="where" aria-expanded="false" aria-controls="tree" data-tree><span>${group}</span><b>${d.title}</b></button>
         <nav class="tree" id="tree" aria-label="Docs">${tree(slug)}</nav>
       </aside>
@@ -255,9 +255,9 @@ const plugins = ORDER.map((id) => {
   const c = m.contributes
   return { id, ...m, kind: c.themes ? 'themes' : c.panels ? 'panels' : 'more', worker: Boolean(m.worker ?? m.main ?? c.workers), languages: (c.syntaxes ?? []).map((l) => l.title) }
 })
-const picture = (p, s, big) => `<img src="/assets/plugins/${p.id}/${s.path.split('/').pop().replace(/\.webp$/, big ? '.webp' : '-s.webp')}" width="${big ? 1600 : 800}" height="${big ? 1000 : 500}" alt="${esc(s.alt)}"${big ? '' : ' loading="lazy"'} />`
+const picture = (p, s, big) => `<img src="/assets/plugins/${p.id}/${s.path.split('/').pop().replace(/\.webp$/, big ? '.webp' : '-s.webp')}?v=2" width="${big ? 1600 : 800}" height="${big ? 1000 : 500}" alt="${esc(s.alt)}"${big ? '' : ' loading="lazy"'} />`
 const mark = (p, size) => `<img class="p-icon" src="/assets/plugins/${p.id}/icon.webp" width="${size}" height="${size}" alt="" />`
-const card = (p) => `<a class="p-card" href="/plugins/${p.id}/">${picture(p, p.screenshots[0])}<span class="p-id">${mark(p, 48)}<span><b>${esc(p.name)}</b><em>${esc(p.description)}</em></span></span></a>`
+const card = (p) => `<a class="p-card" href="/plugins/${p.id}/">${picture(p, p.cover ?? p.screenshots[0])}<span class="p-id">${mark(p, 48)}<span><b>${esc(p.name)}</b><em>${esc(p.description)}</em></span></span></a>`
 write('plugins/index.html', page({
   title: 'Plugins | Ceruden', description: 'A short list of plugins for Ceruden, each one made or tuned by us and tested in the app.', path: '/plugins/', current: '/plugins/', css: ['plugins/plugins.css'],
   body: `    <main id="main" class="wrap p-list">
@@ -286,7 +286,7 @@ for (const p of plugins) {
       <header>${mark(p, 104)}<div><h1>${esc(p.name)}</h1><p>${esc(p.description)}</p></div></header>
       <div class="p-shots" data-shots><div class="p-stage">${p.screenshots.map((s, i) => `<figure${i ? ' hidden' : ''}>${picture(p, s, true)}</figure>`).join('')}</div>${p.screenshots.length > 1 ? `<div class="p-tabs" role="group" aria-label="Versions">${p.screenshots.map((s, i) => `<button type="button" aria-pressed="${i === 0}">${esc(s.caption ?? s.alt)}</button>`).join('')}</div>` : ''}</div>
       <div class="p-info">
-        ${BUILT_IN.includes(p.id) ? `<section><h2>Use it</h2><ol><li>It comes with Ceruden, so there’s nothing to install.</li><li>${WHERE[p.kind]}</li></ol></section>` : `<section><h2>Install</h2><ol><li>${RELEASE ? `Get the <a href="${REPO}" target="_blank" rel="noopener">code from GitHub</a>. The plugin is in this folder.` : 'It’s already in your copy of Ceruden, in this folder.'}</li><li>In Ceruden, open <b>Settings → Plugins → Add plugin → From a folder</b> and choose it.</li><li>${WHERE[p.id] ?? WHERE[p.kind]}</li></ol><div class="p-url"><code>${folder}</code><button type="button" class="btn btn-cream btn-sm" data-copy-url="${folder}">Copy</button></div></section>`}
+        ${BUILT_IN.includes(p.id) ? `<section><h2>Use it</h2><ol><li>It comes with Ceruden, so there’s nothing to install.</li><li>${WHERE[p.kind]}</li></ol></section>` : `<section><h2>Install</h2><ol><li>In Ceruden, open <b>Settings → Plugins</b>.</li><li>Find <b>${esc(p.name)}</b> and select <b>${p.kind === 'panels' ? 'Review &amp; install' : 'Install'}</b>.</li><li>${WHERE[p.id] ?? WHERE[p.kind]}</li></ol></section>`}
         <dl><div><dt>Access</dt><dd><b>${access}</b>${detail}</dd></div>${p.languages.length ? `<div><dt>Languages</dt><dd>${esc(p.languages.join(', '))}</dd></div>` : ''}${typeof own === 'string' && own ? `<div><dt>Made by</dt><dd>${esc(own)}</dd></div>` : ''}<div><dt>Version</dt><dd>${p.version}</dd></div><div><dt>License</dt><dd>${esc(p.license.replaceAll(' AND ', ', '))}</dd></div><div><dt>Source</dt><dd><a href="${address}" target="_blank" rel="noopener">View on GitHub</a></dd></div></dl>
       </div>
       <a class="p-next" href="/plugins/${next.id}/"><span>Next</span>${mark(next, 40)}<b>${esc(next.name)}</b></a>

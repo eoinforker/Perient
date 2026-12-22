@@ -86,7 +86,7 @@ export function PluginCard({
         )}
         {entry.installed ? (
           // Why on the art: the first thing a scan of the grid hits, readable over any cover.
-          <Badge variant="dot" data-plugin-installed-badge="" className="absolute top-2 left-2">
+          <Badge variant="dot" data-plugin-installed-badge="" className="absolute top-2 right-2">
             <Check className="text-status-success" aria-hidden="true" />
             {t('auto.components.settings.PluginCardAction.installed', 'Installed')}
           </Badge>

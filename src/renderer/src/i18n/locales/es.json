@@ -10451,13 +10451,10 @@
           "5f539ff331": "Dispositivos emparejados"
         },
         "MobileSettingsPane": {
-          "b5a2ed83ff": "App Store",
           "e7a3ae8c4e": "Móvil",
           "174f4a3c6d": "Controla terminales y agentes desde tu teléfono.",
           "682293cadf": "Mostrar el botón de Ceruden Mobile en la parte superior de la barra lateral izquierda.",
           "d4f2b65f30": "Mostrar el acceso directo de Ceruden Mobile en la barra lateral.",
-          "installIntro": "Instala Ceruden Mobile desde la",
-          "installOutro": ", luego empareja a continuación.",
           "49089c92b3": "Mostrar botón de Ceruden Mobile"
         },
         "NotificationsPane": {

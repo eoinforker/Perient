@@ -8,8 +8,44 @@
   "description": "Seven contrast-verified Ceruden app and terminal themes: Daylight, Night, Hazel, North, Wisteria, Paper, and Moss.",
   "license": "MIT AND BSD-3-Clause AND Apache-2.0",
   "engines": {
-    "ceruden": ">=1.4.245"
+    "ceruden": ">=1.4.246"
   },
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Code in Ceruden Daylight, Wisteria and North"
+  },
+  "screenshots": [
+    {
+      "path": "images/perient-night.webp",
+      "alt": "A code review in Ceruden Night",
+      "caption": "Ceruden Night"
+    },
+    {
+      "path": "images/perient-daylight.webp",
+      "alt": "A code review in Ceruden Daylight",
+      "caption": "Ceruden Daylight"
+    },
+    {
+      "path": "images/perient-north.webp",
+      "alt": "A code review in Ceruden North",
+      "caption": "Ceruden North"
+    },
+    {
+      "path": "images/perient-hazel.webp",
+      "alt": "A code review in Ceruden Hazel",
+      "caption": "Ceruden Hazel"
+    },
+    {
+      "path": "images/perient-wisteria.webp",
+      "alt": "A code review in Ceruden Wisteria",
+      "caption": "Ceruden Wisteria"
+    },
+    {
+      "path": "images/herdr-moss.webp",
+      "alt": "A code review in Moss",
+      "caption": "Moss"
+    }
+  ],
   "contributes": {
     "themes": [
       {

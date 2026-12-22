@@ -123,13 +123,10 @@ Dracula, Moth, Ember Icons, Material Icons and Catppuccin Icons come with Cerude
 
 ## Install one
 
-The rest of ours are in Ceruden's [source code](https://github.com/eoinforker/ceruden), in `resources/plugins/directory`.
+1. Open **Settings → Plugins**.
+2. Find the one you want and select **Install**. Plugins that can do more say **Review & install**, and show what they can access first.
 
-1. In Ceruden, open **Settings → Plugins → Add plugin → From a folder**.
-2. Choose the plugin's folder.
-3. Check what it can access, then select **Install**.
-
-For a plugin with its own repository, choose **From a Git URL** and paste the link.
+For anyone else's plugin, choose **Add plugin**, then **From a Git URL**, and paste the link.
 
 Themes then appear in **Settings → Appearance**. Panels appear in the right sidebar.
 

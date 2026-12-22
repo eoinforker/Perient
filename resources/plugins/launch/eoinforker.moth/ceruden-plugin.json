@@ -10,6 +10,10 @@
   "repository": "https://github.com/eoinforker/ceruden/tree/main/resources/plugins/launch/eoinforker.moth",
   "homepage": "https://ceruden.com/plugins/moth/",
   "icon": "images/icon.png",
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Code in Moth Silk, Atlas and Dusk"
+  },
   "screenshots": [
     {
       "path": "images/dusk.webp",

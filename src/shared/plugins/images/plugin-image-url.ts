@@ -73,8 +73,9 @@ export function servedPluginHostImages(
   const served = <T extends PluginHostImage>(image: T | undefined): T | undefined =>
     image && parsePluginImageUrl(image.url) ? image : undefined
   const icon = served(images.icon)
-  const cover = served(images.cover)
   const screenshots = images.screenshots?.filter((shot) => served(shot))
+  // Why: a plugin without a cover still shows itself running, not drawn art.
+  const cover = served(images.cover) ?? screenshots?.[0]
   return {
     ...(icon ? { icon } : {}),
     ...(cover ? { cover } : {}),

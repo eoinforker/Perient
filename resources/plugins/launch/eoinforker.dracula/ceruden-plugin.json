@@ -10,6 +10,10 @@
   "repository": "https://github.com/eoinforker/ceruden/tree/main/resources/plugins/launch/eoinforker.dracula",
   "homepage": "https://ceruden.com/plugins/dracula/",
   "icon": "images/icon.png",
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Code in Dracula"
+  },
   "screenshots": [
     {
       "path": "images/dracula.webp",

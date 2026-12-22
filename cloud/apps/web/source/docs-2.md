@@ -117,7 +117,7 @@ To send words instead, highlight any text on the page, right-click and choose **
 3. Say what should be different, if you know, and pick two, three or five.
 4. Select **Make versions**.
 
-Your agent writes each one as real code next to the original. When they are in, flip through them with the arrows at the bottom of the page. Reloading keeps your place.
+Your agent writes each one as real code next to the original. When they are in, flip through them with the arrows at the bottom of the page. If your page doesn't refresh by itself, reload it. Reloading keeps your place.
 
 Select **Use this** and the agent keeps that one and deletes the rest.
 
