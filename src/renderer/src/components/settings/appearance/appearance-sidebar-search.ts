@@ -29,6 +29,21 @@ export const getLeftSidebarAppearanceEntry = createLocalizedCatalog((): Settings
   ]
 }))
 
+export const getProjectWallsEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
+  title: translate('settings.projectWalls.title', 'Project colors behind the panes'),
+  description: translate(
+    'settings.projectWalls.description',
+    "Show each project's wall around its workspace, so you can tell them apart at a glance."
+  ),
+  keywords: [
+    ...translateSearchKeyword('settings.projectWalls.keywordWall', 'wall'),
+    ...translateSearchKeyword(
+      'auto.components.settings.appearance.search.leftSidebarAppearance.background',
+      'background'
+    )
+  ]
+}))
+
 export const getWorkspaceCardLayoutEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
   title: translate(
     'auto.components.settings.appearance.search.workspaceCardLayout.fc7c945fd9',
@@ -184,5 +199,6 @@ export const getSidebarEntries = createLocalizedCatalog((): SettingsSearchEntry[
     ]
   },
   getLeftSidebarAppearanceEntry(),
-  getShowPinnedWorktreesInGroupsEntry()
+  getShowPinnedWorktreesInGroupsEntry(),
+  getProjectWallsEntry()
 ])

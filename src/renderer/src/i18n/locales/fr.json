@@ -8943,9 +8943,7 @@
           "5bfd5c8779": "Ignorer les scripts de setup",
           "ignoresSharedSetup": "Ce dépôt ignore les scripts de setup partagés de <yaml>ceruden.yaml</yaml>. Ajoutez une commande locale ou changez la source dans les paramètres.",
           "reviewSetupScript": "Vérifier le script de setup",
-          "foundSetupScriptIn": "Script de configuration trouvé dans <file>{{source}}</file>.",
-          "7275f674cc": "Setup détecté",
-          "detectedFromSource": "Détecté dans <file>{{source}}</file>"
+          "foundSetupScriptIn": "Script de configuration trouvé dans <file>{{source}}</file>."
         },
         "SetupScriptReviewDialog": {
           "title": "Vérifier le script de setup",
@@ -8997,13 +8995,8 @@
         "SidebarNav": {
           "80611a8b10": "Recherche",
           "0c3395fd32": "Rechercher parmi les worktrees et les onglets du navigateur",
-          "c86d83b5c3": "Nouveau",
           "1b5c41caee": "Ceruden Mobile",
           "f323383e9a": "Automatisations",
-          "e7ad3c540d": "Ouvrir les tâches Jira",
-          "c39ab10000": "Ouvrir les tâches Linear",
-          "196c1b5362": "Ouvrir les tâches GitLab",
-          "0ccba862b8": "Ouvrir les tâches GitHub",
           "fee535205b": "Tâches",
           "d599269755": "Masquer de la barre latérale",
           "artifacts": "Artefacts",
@@ -9032,7 +9025,6 @@
           "e565171a7c": "Raccourcis clavier",
           "4cf5b868d7": "Envoyer un commentaire",
           "a428c25998": "Paramètres",
-          "2991a0106c": "Aide",
           "4e8f5710d3": "Impossible de redémarrer Ceruden.",
           "5161eef55d": "Redémarrage d'Ceruden…",
           "f8a2c91d4e": "Jalons",
@@ -26971,8 +26963,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "Tableau de bord des agents",
-      "openActivity": "Afficher l'activité",
-      "closeActivity": "Désactiver la vue des activités",
       "projects": "Projets",
       "workspaces": "Espaces de travail"
     }
@@ -28029,13 +28019,6 @@
       "title": "Force Push",
       "description": "Cela peut écraser les commits d'autres personnes sur {{upstream}}.",
       "descriptionRemote": "Cela peut écraser les commits d'autres personnes sur le dépôt distant."
-    }
-  },
-  "agentsSidebarIntro": {
-    "migrated": {
-      "title": "Les agents sont plus faciles à trouver",
-      "description": "Votre vue Agents est désormais un onglet de barre latérale dédié. Votre activité et vos filtres sont conservés.",
-      "dismiss": "J'ai compris"
     }
   },
   "rendererRecovery": {

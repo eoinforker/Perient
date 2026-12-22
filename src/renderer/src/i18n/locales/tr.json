@@ -9188,8 +9188,6 @@
           "5bfd5c8779": "Kurulum betiklerini kapat",
           "ignoresSharedSetup": "Bu repo, paylaşılan <yaml>ceruden.yaml</yaml> kurulum betiklerini yok sayıyor. Yerel bir komut ekleyin veya Ayarlar bölümünde kaynağı değiştirin.",
           "reviewSetupScript": "Kurulum betiğini incele",
-          "7275f674cc": "Algılanan kurulum",
-          "detectedFromSource": "<file>{{source}}</file> kaynağından algılandı",
           "foundSetupScriptIn": "<file>{{source}}</file> içinde bir kurulum betiği bulundu."
         },
         "SetupScriptReviewDialog": {
@@ -9242,13 +9240,8 @@
         "SidebarNav": {
           "80611a8b10": "Ara",
           "0c3395fd32": "Worktree'lerde ve tarayıcı sekmelerinde ara",
-          "c86d83b5c3": "Yeni",
           "1b5c41caee": "Ceruden Mobile",
           "f323383e9a": "Otomasyonlar",
-          "e7ad3c540d": "Jira görevlerini aç",
-          "c39ab10000": "Linear görevlerini aç",
-          "196c1b5362": "GitLab görevlerini aç",
-          "0ccba862b8": "GitHub görevlerini aç",
           "fee535205b": "Görevler",
           "d599269755": "Kenar çubuğundan gizle",
           "artifacts": "Artifact'ler",
@@ -9276,7 +9269,6 @@
           "e565171a7c": "Klavye Kısayolları",
           "4cf5b868d7": "Geri Bildirim Gönder",
           "a428c25998": "Ayarlar",
-          "2991a0106c": "Yardım",
           "4e8f5710d3": "Ceruden yeniden başlatılamadı.",
           "5161eef55d": "Ceruden yeniden başlatılıyor…",
           "f8a2c91d4e": "Dönüm noktaları",
@@ -26941,8 +26933,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "Ajan Panosu",
-      "openActivity": "Etkinliği görüntüle",
-      "closeActivity": "Etkinlik görünümünü kapat",
       "projects": "Projeler",
       "workspaces": "Çalışma alanları"
     }
@@ -27549,13 +27539,6 @@
       "title": "Force Push",
       "description": "Bu, {{upstream}} üzerindeki başkalarının commit'lerinin üzerine yazabilir.",
       "descriptionRemote": "Bu, uzak depodaki başkalarının commit'lerinin üzerine yazabilir."
-    }
-  },
-  "agentsSidebarIntro": {
-    "migrated": {
-      "title": "Ajanları bulmak artık daha kolay",
-      "description": "Ajanlar görünümünüz artık ayrı bir kenar çubuğu sekmesi. Etkinliğiniz ve filtreleriniz korunuyor.",
-      "dismiss": "Anladım"
     }
   },
   "rendererRecovery": {

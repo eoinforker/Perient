@@ -9190,8 +9190,6 @@
           "5bfd5c8779": "Setup-Skripte ausblenden",
           "ignoresSharedSetup": "Dieses Repo ignoriert gemeinsame Einrichtungsskripte aus <yaml>ceruden.yaml</yaml>. Einen lokalen Befehl hinzufügen oder die Quelle in den Einstellungen ändern.",
           "reviewSetupScript": "Einrichtungsskript prüfen",
-          "7275f674cc": "Erkanntes Setup",
-          "detectedFromSource": "In <file>{{source}}</file> erkannt",
           "foundSetupScriptIn": "Einrichtungsskript in <file>{{source}}</file> gefunden."
         },
         "SetupScriptReviewDialog": {
@@ -9244,13 +9242,8 @@
         "SidebarNav": {
           "80611a8b10": "Suchen",
           "0c3395fd32": "Worktrees und Browser-Tabs durchsuchen",
-          "c86d83b5c3": "Neu",
           "1b5c41caee": "Ceruden Mobile",
           "f323383e9a": "Automatisierungen",
-          "e7ad3c540d": "Jira-Aufgaben öffnen",
-          "c39ab10000": "Linear-Aufgaben öffnen",
-          "196c1b5362": "GitLab-Aufgaben öffnen",
-          "0ccba862b8": "GitHub-Aufgaben öffnen",
           "fee535205b": "Aufgaben",
           "d599269755": "Aus der Seitenleiste ausblenden",
           "artifacts": "Artefakte",
@@ -9278,7 +9271,6 @@
           "e565171a7c": "Tastenkürzel",
           "4cf5b868d7": "Feedback senden",
           "a428c25998": "Einstellungen",
-          "2991a0106c": "Hilfe",
           "4e8f5710d3": "Ceruden konnte nicht neu gestartet werden.",
           "5161eef55d": "Ceruden wird neu gestartet…",
           "f8a2c91d4e": "Meilensteine",
@@ -26955,8 +26947,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "Agenten-Dashboard",
-      "openActivity": "Aktivität anzeigen",
-      "closeActivity": "Aktivitätsansicht deaktivieren",
       "projects": "Projekte",
       "workspaces": "Arbeitsbereiche"
     }
@@ -27563,13 +27553,6 @@
       "title": "Push erzwingen",
       "description": "Dadurch können Commits anderer auf {{upstream}} überschrieben werden.",
       "descriptionRemote": "Dadurch können Commits anderer auf dem Remote überschrieben werden."
-    }
-  },
-  "agentsSidebarIntro": {
-    "migrated": {
-      "title": "Agenten sind leichter zu finden",
-      "description": "Die Agentenansicht hat jetzt einen eigenen Tab in der Seitenleiste. Aktivitäten und Filter bleiben erhalten.",
-      "dismiss": "Verstanden"
     }
   },
   "rendererRecovery": {

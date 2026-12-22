@@ -5,9 +5,11 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import type { CerudenProfileCloudSummary } from '../../../../shared/ceruden-profiles/ceruden-profiles'
 import { useTranslate } from '@/i18n/use-translate'
+import { Button } from '@/components/ui/button'
+import { ProfileFace } from '@/components/sidebar/chrome/ProfileFace'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { SettingsTooltipLabel } from '@/components/sidebar/chrome/SidebarSettingsHelpMenu'
+import { SettingsTooltipLabel } from '@/components/sidebar/chrome/SettingsTooltipLabel'
 import type {
   HelpMenuController,
   SetupMilestones
@@ -57,7 +59,8 @@ export function AppRailAccountMenu({
   milestones,
   settingsActive,
   onOpenSettings,
-  tabStop
+  tabStop,
+  placement = 'rail'
 }: {
   /** The rail's one Help owner; its dialog is rendered by the rail, not here. */
   help: HelpMenuController
@@ -66,7 +69,10 @@ export function AppRailAccountMenu({
   settingsActive: boolean
   onOpenSettings: () => void
   tabStop: boolean
+  /** `foot`: your face at the sidebar's foot, beside its own Settings button. */
+  placement?: 'rail' | 'foot'
 }): React.JSX.Element {
+  const atFoot = placement === 'foot'
   const t = useTranslate()
   const signedIn = useAppStoreKey(
     'cerudenProfileAuthStatus',
@@ -97,7 +103,11 @@ export function AppRailAccountMenu({
   const [signingOut, setSigningOut] = useState(false)
 
   const settingsLabel = t('auto.components.sidebar.SidebarSettingsHelpMenu.a428c25998', 'Settings')
-  const label = account ? t('appRail.account', 'Account') : settingsLabel
+  const label = atFoot
+    ? t('sidebar.profile.label', 'You')
+    : account
+      ? t('appRail.account', 'Account')
+      : settingsLabel
 
   const confirmSignOut = async (): Promise<void> => {
     if (signingOut) {
@@ -144,24 +154,40 @@ export function AppRailAccountMenu({
         <Tooltip>
           <TooltipTrigger asChild>
             <DropdownMenuTrigger asChild>
-              <AppRailButton
-                ref={triggerRef}
-                itemId="account"
-                label={label}
-                // Setup progress shows as the menu's Milestones row; screen readers also hear it on the button.
-                aria-describedby={milestones ? setupDescriptionId : undefined}
-                active={settingsActive}
-                tile={!account}
-                className={account ? 'group' : undefined}
-                tabStop={tabStop}
-                icon={face}
-              />
+              {atFoot ? (
+                <Button
+                  ref={triggerRef}
+                  type="button"
+                  variant="ghost"
+                  size="icon-xs"
+                  aria-label={label}
+                  aria-describedby={milestones ? setupDescriptionId : undefined}
+                  data-sidebar-profile=""
+                >
+                  <ProfileFace className="size-5" />
+                </Button>
+              ) : (
+                <AppRailButton
+                  ref={triggerRef}
+                  itemId="account"
+                  label={label}
+                  // Setup progress shows as the menu's Milestones row; screen readers also hear it on the button.
+                  aria-describedby={milestones ? setupDescriptionId : undefined}
+                  active={settingsActive}
+                  tile={!account}
+                  className={account ? 'group' : undefined}
+                  tabStop={tabStop}
+                  icon={face}
+                />
+              )}
             </DropdownMenuTrigger>
           </TooltipTrigger>
-          <TooltipContent side="right" sideOffset={6}>
+          <TooltipContent side={atFoot ? 'top' : 'right'} sideOffset={6}>
             <span className="flex max-w-60 items-center gap-1.5">
               {account ? (
                 <span className="truncate">{account.name}</span>
+              ) : atFoot ? (
+                label
               ) : (
                 <SettingsTooltipLabel />
               )}
@@ -172,6 +198,7 @@ export function AppRailAccountMenu({
           <React.Suspense fallback={null}>
             <LazyAppRailAccountMenuContent
               account={account}
+              placement={placement}
               help={help}
               milestones={milestones}
               settingsActive={settingsActive}

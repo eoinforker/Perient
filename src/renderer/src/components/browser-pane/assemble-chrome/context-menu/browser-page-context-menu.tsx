@@ -14,6 +14,7 @@ import { issueBrowserGuestNavigation } from '../../host-guest/metadata/browser-g
 import { openLinkInNewBrowserTab } from '@/lib/browser/palette/open-client-hosted-link-beside-page'
 import { normalizeExternalBrowserUrl } from '../../../../../../shared/browser/navigation/browser-url'
 import { getRemoteRoutedOpenableExternalUrl } from '../../describe-page/browser-page-url-display'
+import { addPageSelectionToChat } from './add-page-selection-to-chat'
 import {
   BrowserPageContextMenuItems,
   type BrowserPageContextMenuActions
@@ -204,6 +205,7 @@ export function BrowserPageContextMenu({
     saveImage: (url) => webviewRef.current?.downloadURL(url),
     copyImage: () => void window.api.browser.copyImageAt({ browserPageId, point: pagePoint }),
     inspect: () => void window.api.browser.openDevTools({ browserPageId, inspectAt: pagePoint }),
+    addToChat: addPageSelectionToChat(worktreeId, contextMenu),
     goBack: () => issueBrowserGuestNavigation(webviewRef.current, (webview) => webview.goBack()),
     goForward: () =>
       issueBrowserGuestNavigation(webviewRef.current, (webview) => webview.goForward()),

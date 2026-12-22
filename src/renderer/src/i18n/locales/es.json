@@ -8299,8 +8299,6 @@
           "5bfd5c8779": "Descartar scripts de configuración",
           "ignoresSharedSetup": "Este repositorio ignora los scripts de configuración compartidos de <yaml>ceruden.yaml</yaml>. Añade un comando local o cambia la fuente en Ajustes.",
           "reviewSetupScript": "Revisar script de configuración",
-          "7275f674cc": "Setup detectado",
-          "detectedFromSource": "Detectado en <file>{{source}}</file>",
           "foundSetupScriptIn": "Se encontró un script de configuración en <file>{{source}}</file>."
         },
         "SetupScriptReviewDialog": {
@@ -8353,13 +8351,8 @@
         "SidebarNav": {
           "80611a8b10": "Buscar",
           "0c3395fd32": "Buscar worktrees y pestañas del navegador",
-          "c86d83b5c3": "Nuevo",
           "1b5c41caee": "Ceruden Móvil",
           "f323383e9a": "Automatizaciones",
-          "e7ad3c540d": "Abrir tareas de Jira",
-          "c39ab10000": "Abrir tareas de Linear",
-          "196c1b5362": "Abrir tareas de GitLab",
-          "0ccba862b8": "Abrir tareas de GitHub",
           "fee535205b": "Tareas",
           "d599269755": "Ocultar de la barra lateral",
           "artifacts": "Artefactos",
@@ -8388,7 +8381,6 @@
           "e565171a7c": "Atajos de teclado",
           "4cf5b868d7": "Enviar comentarios",
           "a428c25998": "Ajustes",
-          "2991a0106c": "Ayuda",
           "4e8f5710d3": "No se pudo reiniciar Ceruden.",
           "5161eef55d": "Reiniciando Ceruden...",
           "f8a2c91d4e": "Milestones",
@@ -26342,8 +26334,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "Panel de agentes",
-      "openActivity": "Ver actividad",
-      "closeActivity": "Cerrar vista de actividad",
       "projects": "Proyectos",
       "workspaces": "Espacios de trabajo"
     }
@@ -26991,13 +26981,6 @@
         "addressInUse": "Otro proceso puede estar reteniendo el puerto. Reinicie Ceruden para intentarlo nuevamente.",
         "unknown": "Reinicie Ceruden para intentarlo nuevamente."
       }
-    }
-  },
-  "agentsSidebarIntro": {
-    "migrated": {
-      "title": "Los agentes son más fáciles de encontrar",
-      "description": "Tu vista de Agentes ahora es una pestaña dedicada de la barra lateral. Tu actividad y filtros se conservan.",
-      "dismiss": "Entendido"
     }
   },
   "notifications": {

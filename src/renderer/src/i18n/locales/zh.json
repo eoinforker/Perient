@@ -8083,8 +8083,6 @@
           "5bfd5c8779": "关闭安装脚本",
           "ignoresSharedSetup": "此仓库会忽略共享的 <yaml>ceruden.yaml</yaml> 设置脚本。请添加本地命令，或在“设置”中更改来源",
           "reviewSetupScript": "查看设置脚本",
-          "7275f674cc": "已检测的设置",
-          "detectedFromSource": "从 <file>{{source}}</file> 已检测",
           "foundSetupScriptIn": "在 <file>{{source}}</file> 中发现了设置脚本"
         },
         "SetupScriptReviewDialog": {
@@ -8137,13 +8135,8 @@
         "SidebarNav": {
           "80611a8b10": "搜索",
           "0c3395fd32": "搜索工作树和浏览器标签页",
-          "c86d83b5c3": "新功能",
           "1b5c41caee": "Ceruden 手机端",
           "f323383e9a": "自动化",
-          "e7ad3c540d": "打开 Jira 任务",
-          "c39ab10000": "打开 Linear 任务",
-          "196c1b5362": "打开 GitLab 任务",
-          "0ccba862b8": "打开 GitHub 任务",
           "fee535205b": "任务",
           "d599269755": "从侧边栏隐藏",
           "artifacts": "产物",
@@ -8171,7 +8164,6 @@
           "e565171a7c": "键盘快捷键",
           "4cf5b868d7": "发送反馈",
           "a428c25998": "设置",
-          "2991a0106c": "帮助",
           "4e8f5710d3": "无法重新启动 Ceruden",
           "5161eef55d": "正在重启 Ceruden…",
           "f8a2c91d4e": "里程碑",
@@ -25886,8 +25878,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "智能体仪表盘",
-      "openActivity": "查看活动",
-      "closeActivity": "关闭活动视图",
       "projects": "项目",
       "workspaces": "工作区"
     }
@@ -26520,13 +26510,6 @@
         "addressInUse": "另一个进程可能占用了端口，请重启 Ceruden 以重试",
         "unknown": "请重启 Ceruden 以重试"
       }
-    }
-  },
-  "agentsSidebarIntro": {
-    "migrated": {
-      "title": "智能体更容易找到了",
-      "description": "智能体视图现在是侧边栏的专用标签页，你的活动和筛选条件都会保留",
-      "dismiss": "知道了"
     }
   },
   "notifications": {

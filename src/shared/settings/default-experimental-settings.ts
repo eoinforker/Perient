@@ -10,9 +10,9 @@ export const DEFAULT_EXPERIMENTAL_SETTINGS = {
   agentHibernationIdleMs: 30 * 60 * 1000,
   experimentalNewWorktreeCardStyle: true,
   experimentalWorktreeCardV2: true,
-  // New profiles only; saved profiles without a choice keep both off (keepAppRailAndActivityCenterOffForExistingProfiles).
-  experimentalAppRail: true,
-  experimentalActivityCenter: true,
+  // Off: pages sit at the sidebar's foot and Threads is a tab; Settings can bring the rail and its inbox back.
+  experimentalAppRail: false,
+  experimentalActivityCenter: false,
   experimentalEphemeralVms: false,
   experimentalBunAotRuntime: false,
   experimentalWslHosts: true,

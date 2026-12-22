@@ -164,15 +164,19 @@ function canTakeFocus(element: Element | null): element is HTMLElement {
 export function WorktreeCardsIntroPanel({
   labelledBy,
   onEscape,
+  besideList = false,
   children
 }: {
   labelledBy: string
   onEscape: () => void
+  /** Points at the top of the list itself instead of a card. */
+  besideList?: boolean
   children: React.ReactNode
 }): React.JSX.Element {
   const portalContainer = usePortalContainer()
   const [band, setBand] = useState<HTMLDivElement | null>(null)
-  const anchor = useCardTarget(band)
+  const cardTarget = useCardTarget(besideList ? null : band)
+  const anchor = besideList ? band : cardTarget
   const layout = useAnchorLayout(anchor)
   const panelRef = useRef<HTMLElement | null>(null)
   const arrowRef = useRef<SVGSVGElement | null>(null)

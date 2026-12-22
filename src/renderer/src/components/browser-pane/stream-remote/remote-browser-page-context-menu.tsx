@@ -1,3 +1,4 @@
+import { addPageSelectionToChat } from '../assemble-chrome/context-menu/add-page-selection-to-chat'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
@@ -235,6 +236,7 @@ export function RemoteBrowserPageContextMenu({
                 activate,
                 setPaneNotice: pageMenuDeps.setPaneNotice
               }),
+            addToChat: addPageSelectionToChat(linkTab.worktreeId, contextMenu),
             ...remoteBrowserPageMenuActions(pageMenuDeps, contextMenu)
           }}
           onClose={onDismiss}

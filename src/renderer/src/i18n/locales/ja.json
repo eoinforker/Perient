@@ -8088,9 +8088,7 @@
           "5bfd5c8779": "セットアップスクリプトを閉じる",
           "ignoresSharedSetup": "このリポジトリは共有の <yaml>ceruden.yaml</yaml> セットアップスクリプトを無視します。ローカルコマンドを追加するか、設定でソースを変更してください。",
           "reviewSetupScript": "セットアップスクリプトを確認",
-          "foundSetupScriptIn": "<file>{{source}}</file> にセットアップスクリプトが見つかりました。",
-          "7275f674cc": "検出されたセットアップ",
-          "detectedFromSource": "<file>{{source}}</file> から検出"
+          "foundSetupScriptIn": "<file>{{source}}</file> にセットアップスクリプトが見つかりました。"
         },
         "SetupScriptReviewDialog": {
           "title": "セットアップスクリプトを確認",
@@ -8142,13 +8140,8 @@
         "SidebarNav": {
           "80611a8b10": "検索",
           "0c3395fd32": "ワークツリーとブラウザタブを検索する",
-          "c86d83b5c3": "新機能",
           "1b5c41caee": "Ceruden モバイル",
           "f323383e9a": "自動化",
-          "e7ad3c540d": "Jira タスクを開く",
-          "c39ab10000": "Linear タスクを開く",
-          "196c1b5362": "GitLab タスクを開く",
-          "0ccba862b8": "GitHub タスクを開く",
           "fee535205b": "タスク",
           "d599269755": "サイドバーから非表示",
           "artifacts": "アーティファクト",
@@ -8176,7 +8169,6 @@
           "e565171a7c": "キーボードショートカット",
           "4cf5b868d7": "フィードバックを送信する",
           "a428c25998": "設定",
-          "2991a0106c": "ヘルプ",
           "4e8f5710d3": "Ceruden を再起動できませんでした。",
           "5161eef55d": "Ceruden を再起動しています…",
           "f8a2c91d4e": "マイルストーン",
@@ -25886,8 +25878,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "Agent ダッシュボード",
-      "openActivity": "アクティビティを表示",
-      "closeActivity": "アクティビティビューを閉じる",
       "projects": "プロジェクト",
       "workspaces": "ワークスペース"
     }
@@ -26520,13 +26510,6 @@
         "addressInUse": "別のプロセスがポートを使用している可能性があります。Ceruden を再起動してから、もう一度お試しください。",
         "unknown": "Ceruden を再起動してから、もう一度お試しください。"
       }
-    }
-  },
-  "agentsSidebarIntro": {
-    "migrated": {
-      "title": "Agent が見つけやすくなりました",
-      "description": "Agent ビューはサイドバーの専用タブになりました。アクティビティとフィルターはそのまま引き継がれます。",
-      "dismiss": "OK"
     }
   },
   "notifications": {

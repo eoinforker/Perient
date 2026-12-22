@@ -9193,9 +9193,7 @@
           "5bfd5c8779": "關閉設定指令碼",
           "ignoresSharedSetup": "此存放庫會忽略共用的 <yaml>ceruden.yaml</yaml> 設定指令碼。請新增本機命令，或在「設定」中變更來源。",
           "reviewSetupScript": "檢查設定指令碼",
-          "foundSetupScriptIn": "在 <file>{{source}}</file> 中找到設定指令碼。",
-          "7275f674cc": "已偵測的設定",
-          "detectedFromSource": "從 <file>{{source}}</file> 偵測到"
+          "foundSetupScriptIn": "在 <file>{{source}}</file> 中找到設定指令碼。"
         },
         "SetupScriptReviewDialog": {
           "title": "檢查設定指令碼",
@@ -9247,13 +9245,8 @@
         "SidebarNav": {
           "80611a8b10": "搜尋",
           "0c3395fd32": "搜尋工作樹和瀏覽器分頁",
-          "c86d83b5c3": "新功能",
           "1b5c41caee": "Ceruden Mobile",
           "f323383e9a": "自動化",
-          "e7ad3c540d": "開啟 Jira 任務",
-          "c39ab10000": "開啟 Linear 任務",
-          "196c1b5362": "開啟 GitLab 任務",
-          "0ccba862b8": "開啟 GitHub 任務",
           "fee535205b": "任務",
           "d599269755": "從側邊欄隱藏",
           "artifacts": "成品",
@@ -9281,7 +9274,6 @@
           "e565171a7c": "鍵盤快速鍵",
           "4cf5b868d7": "傳送回饋",
           "a428c25998": "設定",
-          "2991a0106c": "說明",
           "4e8f5710d3": "無法重新啟動 Ceruden。",
           "5161eef55d": "正在重新啟動 Ceruden…",
           "f8a2c91d4e": "里程碑",
@@ -26958,8 +26950,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "代理程式儀表板",
-      "openActivity": "檢視活動",
-      "closeActivity": "關閉活動檢視",
       "projects": "專案",
       "workspaces": "工作區"
     }
@@ -27566,13 +27556,6 @@
       "title": "強制推送",
       "description": "這可能會覆寫 {{upstream}} 上其他人的提交。",
       "descriptionRemote": "這可能會覆寫遠端上其他人的提交。"
-    }
-  },
-  "agentsSidebarIntro": {
-    "migrated": {
-      "title": "代理程式更容易找到了",
-      "description": "代理程式檢視現在是側邊欄的專用分頁。你的活動和篩選條件都會保留。",
-      "dismiss": "知道了"
     }
   },
   "rendererRecovery": {

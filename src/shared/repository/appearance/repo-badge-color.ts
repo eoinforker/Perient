@@ -19,6 +19,15 @@ export const AUTO_REPO_COLORS: readonly string[] = [
   ...REPO_COLORS.slice(1, firstAutoIndex)
 ]
 
+/** One Auto color per name, the same on every host and launch. */
+export function repoColorForName(name: string): string {
+  let hash = 0
+  for (const char of name) {
+    hash = (hash * 31 + (char.codePointAt(0) ?? 0)) >>> 0
+  }
+  return AUTO_REPO_COLORS[hash % AUTO_REPO_COLORS.length] ?? DEFAULT_REPO_BADGE_COLOR
+}
+
 const HEX_COLOR_PATTERN = /^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/
 
 export function normalizeRepoBadgeColor(value: unknown): string | null {
@@ -106,4 +115,21 @@ export function softMarkColors(color: unknown, scheme: 'light' | 'dark'): SoftMa
     background: `rgba(${wash.join(', ')}, ${SOFT_FILL_ALPHA})`,
     foreground: toHex(foreground)
   }
+}
+
+/** Hue in degrees, or null for a gray. */
+export function repoColorHue(hex: string): number | null {
+  const [red, green, blue] = hexChannels(resolveRepoBadgeColor(hex))
+  const max = Math.max(red, green, blue)
+  const spread = max - Math.min(red, green, blue)
+  if (spread < 24) {
+    return null
+  }
+  const sixth =
+    max === red
+      ? (green - blue) / spread
+      : max === green
+        ? 2 + (blue - red) / spread
+        : 4 + (red - green) / spread
+  return (sixth * 60 + 360) % 360
 }

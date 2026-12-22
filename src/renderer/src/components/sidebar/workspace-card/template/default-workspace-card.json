@@ -99,7 +99,7 @@
                 },
                 {
                   "el": "PrimaryBadge",
-                  "when": "!vars.hasWindowMarker && !vars.compact && ws.isMain && !vars.folder",
+                  "when": "!vars.hasWindowMarker && !vars.v2 && !vars.compact && ws.isMain && !vars.folder",
                   "props": { "hasHoverDetails": "=vars.hoverDetails && !ws.isRenaming" }
                 },
                 {
@@ -223,6 +223,10 @@
                   "el": "AgentMarkStack",
                   "when": "vars.line2Agents",
                   "props": { "hasHoverDetails": "=vars.hoverDetails && !ws.isRenaming" }
+                },
+                {
+                  "el": "CrewVoice",
+                  "when": "vars.line2Agents"
                 },
                 {
                   "el": "HostBadge",

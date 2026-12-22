@@ -122,6 +122,7 @@ export function WorktreeCardHoverContent({
           {showIdentityHeader && (
             <WorktreeCardHoverIdentityHeader
               branchName={branchName}
+              isMainCopy={branchName !== undefined && workspace?.isMainWorktree === true}
               workspaceTitle={workspaceTitle}
               identityOrder={identityOrder}
               workspaceTitleRenameDisabled={workspaceTitleRenameDisabled}

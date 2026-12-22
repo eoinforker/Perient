@@ -9,6 +9,7 @@ import {
 } from '../../../../shared/repository/appearance/repo-mark-appearance'
 import {
   DEFAULT_REPO_BADGE_COLOR,
+  repoColorForName,
   resolveRepoBadgeColor
 } from '../../../../shared/repository/appearance/repo-badge-color'
 import { RepoIconGlyph } from './repo-icon'
@@ -40,6 +41,29 @@ export function useRepoMarkAppearance(repo: RepoMarkRepo): RepoMarkAppearance {
       color: resolveRepoBadgeColor(repo.badgeColor)
     }
   )
+}
+
+/** The project's color as its mark shows it; null without a project. A picture has no color of its
+ *  own, so it takes that of the same-named project, else one its name always lands on. */
+export function useRepoMarkColor(repo: RepoMarkRepo | null | undefined): string | null {
+  return useAppStoreKey('repos', (repos) => {
+    if (!repo) {
+      return null
+    }
+    const appearances = appearancesFor(repos)
+    const appearance = appearances.get(repoMarkKey(repo))
+    if (!appearance) {
+      return resolveRepoBadgeColor(repo.badgeColor)
+    }
+    if (appearance.icon.type === 'lucide' || appearance.color !== DEFAULT_REPO_BADGE_COLOR) {
+      return appearance.color
+    }
+    const twin = repos
+      .filter((other) => other.displayName === repo.displayName)
+      .map((other) => appearances.get(repoMarkKey(other))?.color)
+      .find((color) => color !== undefined && color !== DEFAULT_REPO_BADGE_COLOR)
+    return twin ?? repoColorForName(repo.displayName)
+  })
 }
 
 /** What Auto would pick for this project right now, so the Auto swatch can preview it. */

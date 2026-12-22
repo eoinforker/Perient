@@ -2,6 +2,7 @@ import React, { Suspense } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import type { WorktreeCardController } from '../controller/use-worktree-card-controller'
 import WorktreeCardAgents from '../activity/WorktreeCardAgents'
+import { WorktreeCardCrewVoice } from '../crew/WorktreeCardCrewVoice'
 import { WorktreeCardAgentMarkStack } from '../activity/WorktreeCardAgentMarkStack'
 import { WorktreeCardLineAgents } from '../activity/worktree-card-line-agents'
 import { WorktreeCardLineAgentMore } from '../activity/worktree-card-line-agent-more'
@@ -78,6 +79,7 @@ export const CARD_ACTIVITY_PARTS = {
       hasHoverDetails={props.hasHoverDetails === true}
     />
   )),
+  CrewVoice: part([], (_props, _children, card) => <WorktreeCardCrewVoice card={card} />),
   LineAgents: part([], (_props, _children, card) => (
     <WorktreeCardLineAgents worktreeId={card.worktree.id} />
   )),

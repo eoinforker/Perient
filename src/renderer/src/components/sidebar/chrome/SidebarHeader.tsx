@@ -1,33 +1,15 @@
-import React, { useId } from 'react'
+import React from 'react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
 import { SidebarHeaderActions } from './sidebar-header-actions'
 import { cancelPendingProjectsReveal } from '../worktree-list/navigation/pending-reveal-inputs'
 import { SidebarSectionHeader } from '../SidebarSectionHeader'
 import { PROJECTS_SECTION_GROUP_KEY } from '../../../../../shared/sidebar-list/sections/group-keys'
-import { Button } from '@/components/ui/button'
-import { Popover, PopoverAnchor } from '@/components/ui/popover'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { preloadSidebarActivityList } from '@/components/activity/sidebar/sidebar-activity-list-preload'
-import { Bell } from 'lucide-react'
-import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
-import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { appStoreActions } from '@/store/actions'
 
-const LazyAgentsSidebarIntroPopoverContent = lazyWithPreload(
-  () =>
-    import('./AgentsSidebarIntroPopoverContent').then((module) => ({
-      default: module.AgentsSidebarIntroPopoverContent
-    })),
-  { reloadKey: 'agents-sidebar-intro-popover-content' }
-)
-
 type SidebarHeaderProps = {
-  /** Rail on: Activity opens from the rail, so the header has no bell and is titled Activity while it shows. */
+  /** Rail on: Activity opens from the rail, so the header is titled Activity while it shows. */
   activityInbox?: boolean
-  activityBadgeTarget?: React.Ref<HTMLSpanElement>
-  /** Receives the activity summary ("Needs You: 3") while the bell's tooltip is open. */
-  activityTooltipTarget?: React.Ref<HTMLSpanElement>
   onWorkspaceBoardMenuOpenChange: (open: boolean) => void
   activityOptionsTarget?: React.Ref<HTMLDivElement>
   /** Rail on: Activity portals its row count here, after the title. */
@@ -41,14 +23,12 @@ type SidebarHeaderProps = {
   projectsCollapseTarget?: React.Ref<HTMLDivElement>
   /** True inside a project window: fixes + creation to this project. */
   projectScoped?: boolean
-  /** True inside a popped-out workspace or project window: hides app-wide controls (Activity bell, Add project). */
+  /** True inside a popped-out workspace or project window: hides app-wide controls (Add project). */
   windowScoped?: boolean
 }
 
 const SidebarHeader = React.memo(function SidebarHeader({
   activityInbox = false,
-  activityBadgeTarget,
-  activityTooltipTarget,
   onWorkspaceBoardMenuOpenChange,
   activityOptionsTarget,
   activityCountTarget,
@@ -65,27 +45,7 @@ const SidebarHeader = React.memo(function SidebarHeader({
     scopedWindow ? 'workspaces' : (sidebarBody ?? 'workspaces')
   )
   const groupBy = useAppStoreKey('groupBy')
-  const setSidebarBody = appStoreActions.setSidebarBody
-  const updateSettings = appStoreActions.updateSettings
   const agentsViewActive = sidebarBody === 'agents'
-  const activityBadgeId = useId()
-  const agentsSidebarIntroShown = useAppStoreKey(
-    'settings',
-    (settings) => settings?.agentsSidebarIntroShown === true
-  )
-  const migratedFromExperimental = useAppStoreKey(
-    'settings',
-    (settings) => settings?.agentsSidebarMigratedFromExperimental === true
-  )
-  const introTitleId = useId()
-  const introDescriptionId = useId()
-  // Existing users who opted into the former Experimental Agents view get one explanation.
-  const introOpen =
-    migratedFromExperimental && !agentsSidebarIntroShown && !activityInbox && !scopedWindow
-  const hasOpenedIntro = useLatchedOpen(introOpen)
-  const acknowledgeIntro = React.useCallback(() => {
-    void updateSettings?.({ agentsSidebarIntroShown: true })
-  }, [updateSettings])
   const projectsCollapsed = useAppStoreKey(
     'collapsedGroups',
     (collapsedGroups) => collapsible && collapsedGroups.has(PROJECTS_SECTION_GROUP_KEY)
@@ -94,14 +54,11 @@ const SidebarHeader = React.memo(function SidebarHeader({
   const inboxShowing = !scopedWindow && activityInbox && agentsViewActive
   const sidebarTitle = inboxShowing
     ? t('appRail.activity', 'Activity')
-    : groupBy === 'repo'
-      ? t('dashboard.sidebar.projects', 'Projects')
-      : t('dashboard.sidebar.workspaces', 'Workspaces')
-  const activityLabel = t(
-    agentsViewActive ? 'dashboard.sidebar.closeActivity' : 'dashboard.sidebar.openActivity',
-    agentsViewActive ? 'Turn off activity view' : 'View activity'
-  )
-
+    : agentsViewActive
+      ? t('sidebar.sections.threads', 'Threads')
+      : groupBy === 'repo'
+        ? t('dashboard.sidebar.projects', 'Projects')
+        : t('dashboard.sidebar.workspaces', 'Workspaces')
   const fold = collapsible
     ? {
         collapsed: projectsCollapsed,
@@ -149,61 +106,6 @@ const SidebarHeader = React.memo(function SidebarHeader({
           activityOptionsTarget={activityOptionsTarget}
           projectScoped={projectScoped}
           windowScoped={scopedWindow}
-          activityBell={
-            activityInbox || scopedWindow ? null : (
-              <Popover
-                open={introOpen}
-                onOpenChange={(open) => {
-                  if (!open) {
-                    acknowledgeIntro()
-                  }
-                }}
-              >
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <span className="inline-flex shrink-0">
-                      <PopoverAnchor asChild>
-                        <Button
-                          type="button"
-                          variant={agentsViewActive ? 'muted-field-icon' : 'ghost-muted'}
-                          size="icon-xs"
-                          className="relative"
-                          onPointerEnter={preloadSidebarActivityList}
-                          onFocus={preloadSidebarActivityList}
-                          aria-label={activityLabel}
-                          aria-pressed={agentsViewActive}
-                          aria-describedby={activityBadgeId}
-                          onClick={() =>
-                            setSidebarBody?.(agentsViewActive ? 'workspaces' : 'agents')
-                          }
-                        >
-                          <Bell className="size-3.5" />
-                          <span
-                            id={activityBadgeId}
-                            ref={activityBadgeTarget}
-                            className="pointer-events-none absolute inset-0"
-                          />
-                        </Button>
-                      </PopoverAnchor>
-                    </span>
-                  </TooltipTrigger>
-                  <TooltipContent side="bottom" sideOffset={6}>
-                    {activityLabel}
-                    <span ref={activityTooltipTarget} className="block empty:hidden" />
-                  </TooltipContent>
-                </Tooltip>
-                {hasOpenedIntro ? (
-                  <LazyAgentsSidebarIntroPopoverContent.WithFallback
-                    fallback={null}
-                    recoveryEnabled={introOpen}
-                    introTitleId={introTitleId}
-                    introDescriptionId={introDescriptionId}
-                    onAcknowledge={acknowledgeIntro}
-                  />
-                ) : null}
-              </Popover>
-            )
-          }
         />
       }
     />

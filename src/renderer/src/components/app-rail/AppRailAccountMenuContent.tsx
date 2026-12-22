@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2, LogIn, LogOut, Settings } from 'lucide-react'
+import { Loader2, LogIn, LogOut, Settings, UsersRound } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
@@ -16,11 +16,15 @@ import {
   type HelpMenuController,
   type SetupMilestones
 } from '@/components/sidebar/chrome/help-menu-controller'
+import { ProfileFace, ProfileFaceMenu } from '@/components/sidebar/chrome/ProfileFace'
+import { SidebarPagesSubmenu } from '@/components/sidebar/chrome/SidebarPagesMenu'
+import { appStoreActions } from '@/store/actions'
 import { useAppRailTriggerFocus } from './app-rail-menu-focus'
 import type { AppRailAccount } from './AppRailAccountMenu'
 
 export type AppRailAccountMenuContentProps = {
   account: AppRailAccount | null
+  placement: 'rail' | 'foot'
   help: HelpMenuController
   milestones: SetupMilestones | null
   settingsActive: boolean
@@ -33,6 +37,7 @@ export type AppRailAccountMenuContentProps = {
 
 export function AppRailAccountMenuContent({
   account,
+  placement,
   help,
   milestones,
   settingsActive,
@@ -43,6 +48,7 @@ export function AppRailAccountMenuContent({
   viewAtOpenRef
 }: AppRailAccountMenuContentProps): React.JSX.Element {
   const t = useTranslate()
+  const atFoot = placement === 'foot'
   const canSignIn = useAppStoreKey(
     'cerudenProfileAuthStatus',
     (cerudenProfileAuthStatus) => cerudenProfileAuthStatus?.configured === true
@@ -59,7 +65,7 @@ export function AppRailAccountMenuContent({
 
   return (
     <DropdownMenuContent
-      side="right"
+      side={atFoot ? 'top' : 'right'}
       align="end"
       sideOffset={8}
       className="w-52"
@@ -76,14 +82,18 @@ export function AppRailAccountMenuContent({
     >
       {account ? (
         <div className="flex min-w-0 items-center gap-2 px-1.5 py-1.5">
-          <span
-            aria-hidden
-            className={cn(
-              'flex shrink-0 items-center justify-center rounded-full bg-foreground/15 font-semibold text-foreground size-5 text-[10px]'
-            )}
-          >
-            {account.initial}
-          </span>
+          {atFoot ? (
+            <ProfileFace className="size-8" />
+          ) : (
+            <span
+              aria-hidden
+              className={cn(
+                'flex shrink-0 items-center justify-center rounded-full bg-foreground/15 font-semibold text-foreground size-5 text-[10px]'
+              )}
+            >
+              {account.initial}
+            </span>
+          )}
           <div className="min-w-0">
             <div className="truncate text-[13px] font-medium" title={account.name}>
               {account.name}
@@ -113,15 +123,34 @@ export function AppRailAccountMenuContent({
         </DropdownMenuItem>
       ) : null}
       {account || canSignIn ? <DropdownMenuSeparator /> : null}
+      {atFoot ? (
+        <>
+          <ProfileFaceMenu />
+          <SidebarPagesSubmenu />
+          <DropdownMenuItem
+            onSelect={() => {
+              appStoreActions.openSettingsTarget({ pane: 'accounts', repoId: null })
+              appStoreActions.openSettingsPage()
+            }}
+          >
+            <UsersRound className="size-3.5" />
+            {t('sidebar.profile.accounts', 'Accounts and usage')}
+          </DropdownMenuItem>
+        </>
+      ) : null}
       {milestones ? <MilestonesMenuItem milestones={milestones} progress="badge" /> : null}
-      <DropdownMenuItem
-        onSelect={onOpenSettings}
-        aria-current={settingsActive ? 'page' : undefined}
-      >
-        <Settings className="size-3.5" />
-        {settingsLabel}
-        {settingsShortcut ? <DropdownMenuShortcut>{settingsShortcut}</DropdownMenuShortcut> : null}
-      </DropdownMenuItem>
+      {atFoot ? null : (
+        <DropdownMenuItem
+          onSelect={onOpenSettings}
+          aria-current={settingsActive ? 'page' : undefined}
+        >
+          <Settings className="size-3.5" />
+          {settingsLabel}
+          {settingsShortcut ? (
+            <DropdownMenuShortcut>{settingsShortcut}</DropdownMenuShortcut>
+          ) : null}
+        </DropdownMenuItem>
+      )}
       <DropdownMenuSeparator />
       {help.items}
       {account ? (

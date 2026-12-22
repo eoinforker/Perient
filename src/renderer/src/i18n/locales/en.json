@@ -398,6 +398,44 @@
       "botRemoved": "Bot deleted",
       "botUnavailable": "Unable to load bot",
       "workspaceRemoved": "Source workspace removed"
+    },
+    "destinations": {
+      "label": "Pages"
+    },
+    "sections": {
+      "threads": "Threads",
+      "menuItem": "Choose sidebar lists",
+      "tabsLabel": "Sidebar list",
+      "bots": "Bots",
+      "welcomeTitle": "Meet Threads",
+      "welcomeBody": "Every conversation in one list, with the ones waiting on you first. Keep it, or show only the lists you use.",
+      "notNow": "Not now",
+      "arrange": "Choose lists",
+      "threadsDetail": "Conversations, waiting on you first",
+      "projectsDetail": "Your work, grouped by project",
+      "botsDetail": "Helpers that keep running for you",
+      "chooserTitle": "What belongs in your sidebar?",
+      "oneStays": "Threads or Projects always stays on.",
+      "hiddenKeeps": "Turning a list off only hides it. Nothing stops.",
+      "undo": "Undo",
+      "done": "Looks good"
+    },
+    "crew": {
+      "waiting": "Waiting for you",
+      "quiet": "No messages yet"
+    },
+    "setupPrompt": {
+      "quickBody": "Runs in every new {{project}} worktree."
+    },
+    "hover": {
+      "mainCopy": "The project's original folder"
+    },
+    "profile": {
+      "label": "You",
+      "accounts": "Accounts and usage",
+      "changeFace": "Change your face",
+      "face": "Face {{number}}",
+      "pages": "Choose pages"
     }
   },
   "app": {
@@ -3503,6 +3541,11 @@
         "linux": "Register `ceru` in ~/.local/bin.",
         "win32": "Register `ceru` in your user PATH."
       }
+    },
+    "projectWalls": {
+      "title": "Project colors behind the panes",
+      "description": "Show each project's wall around its workspace, so you can tell them apart at a glance.",
+      "keywordWall": "wall"
     }
   },
   "menu": {
@@ -9289,9 +9332,7 @@
           "5bfd5c8779": "Dismiss setup scripts",
           "ignoresSharedSetup": "This repo ignores shared <yaml>ceruden.yaml</yaml> setup scripts. Add a local command, or change the source in Settings.",
           "reviewSetupScript": "Review setup script",
-          "foundSetupScriptIn": "Found a setup script in <file>{{source}}</file>.",
-          "7275f674cc": "Detected setup",
-          "detectedFromSource": "Detected from <file>{{source}}</file>"
+          "foundSetupScriptIn": "Found a setup script in <file>{{source}}</file>."
         },
         "SetupScriptReviewDialog": {
           "title": "Review setup script",
@@ -9348,13 +9389,8 @@
         "SidebarNav": {
           "80611a8b10": "Search",
           "0c3395fd32": "Search worktrees and browser tabs",
-          "c86d83b5c3": "New",
           "1b5c41caee": "Ceruden Mobile",
           "f323383e9a": "Automations",
-          "e7ad3c540d": "Open Jira tasks",
-          "c39ab10000": "Open Linear tasks",
-          "196c1b5362": "Open GitLab tasks",
-          "0ccba862b8": "Open GitHub tasks",
           "fee535205b": "Tasks",
           "d599269755": "Hide from sidebar",
           "artifacts": "Artifacts",
@@ -9382,7 +9418,6 @@
           "e565171a7c": "Keyboard Shortcuts",
           "4cf5b868d7": "Send Feedback",
           "a428c25998": "Settings",
-          "2991a0106c": "Help",
           "4e8f5710d3": "Couldn't restart Ceruden.",
           "5161eef55d": "Restarting Ceruden…",
           "f8a2c91d4e": "Milestones",
@@ -27090,8 +27125,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "Agent Dashboard",
-      "openActivity": "View activity",
-      "closeActivity": "Turn off activity view",
       "projects": "Projects",
       "workspaces": "Workspaces"
     }
@@ -27712,13 +27745,6 @@
       "title": "Force Push",
       "description": "This can overwrite other people’s commits on {{upstream}}.",
       "descriptionRemote": "This can overwrite other people’s commits on the remote."
-    }
-  },
-  "agentsSidebarIntro": {
-    "migrated": {
-      "title": "Agents are easier to find",
-      "description": "Your Agents view is now a dedicated sidebar tab. Your activity and filters are preserved.",
-      "dismiss": "Got it"
     }
   },
   "rendererRecovery": {

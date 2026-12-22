@@ -1,3 +1,4 @@
+import { allowedSidebarBody } from '@/lib/sidebar-sections'
 import {
   DEFAULT_STATUS_BAR_USAGE_FORMAT,
   normalizeStatusBarUsageFormat
@@ -50,7 +51,9 @@ export function createUiPreferenceActions(set: UISliceSet, get: UISliceGet): Par
   return {
     gitGraphFiltersByWorktree: {},
     sidebarBody: 'workspaces',
-    setSidebarBody: (body) => set({ sidebarBody: body }),
+    sidebarSectionsChooserOpen: false,
+    setSidebarSectionsChooserOpen: (open) => set({ sidebarSectionsChooserOpen: open }),
+    setSidebarBody: (body) => set((state) => ({ sidebarBody: allowedSidebarBody(state, body) })),
 
     ...createGroupPreferenceActions(set, get),
 

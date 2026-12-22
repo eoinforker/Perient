@@ -16,6 +16,7 @@ import { getLayoutEntries, getFollowSymlinkedDirectoriesEntry } from './appearan
 import {
   getSidebarEntries,
   getLeftSidebarAppearanceEntry,
+  getProjectWallsEntry,
   getShowPinnedWorktreesInGroupsEntry
 } from './appearance-sidebar-search'
 import { getStatusBarToggles } from './appearance-status-bar-search'
@@ -129,6 +130,19 @@ export function AppearanceWindowSidebarSection({
           {tilingModeRestartPending ? <TilingModeRestartBanner /> : null}
         </SearchableSetting>
       )}
+      <SearchableSetting
+        title={getProjectWallsEntry().title}
+        description={getProjectWallsEntry().description}
+        keywords={getProjectWallsEntry().keywords}
+        forceVisible={forceVisiblePrimary}
+      >
+        <SettingsSwitchRow
+          label={getProjectWallsEntry().title}
+          description={getProjectWallsEntry().description}
+          checked={settings.projectWalls !== false}
+          onChange={() => updateSettings({ projectWalls: settings.projectWalls === false })}
+        />
+      </SearchableSetting>
       <SearchableSetting
         title={leftSidebarAppearanceEntry.title}
         description={leftSidebarAppearanceEntry.description}

@@ -1,9 +1,11 @@
 import React from 'react'
 import { cn } from '@/lib/class-names'
+import { useTranslate } from '@/i18n/use-translate'
 import { WorktreeTitleInlineRename } from '../identity/WorktreeTitleInlineRename'
 
 type WorktreeCardHoverIdentityHeaderProps = {
   branchName?: string
+  isMainCopy: boolean
   workspaceTitle?: string
   identityOrder: 'workspace-first' | 'branch-first'
   workspaceTitleRenameDisabled: boolean
@@ -13,12 +15,14 @@ type WorktreeCardHoverIdentityHeaderProps = {
 
 export function WorktreeCardHoverIdentityHeader({
   branchName,
+  isMainCopy,
   workspaceTitle,
   identityOrder,
   workspaceTitleRenameDisabled,
   onRenameWorkspaceTitle,
   onWorkspaceTitleEditingChange
 }: WorktreeCardHoverIdentityHeaderProps): React.JSX.Element | null {
+  const t = useTranslate()
   const branchIdentity = branchName ? (
     <div
       className={cn(
@@ -70,6 +74,11 @@ export function WorktreeCardHoverIdentityHeader({
     <div className="min-w-0" data-worktree-hover-identity-header="">
       {identityOrder === 'branch-first' ? branchIdentity : workspaceIdentity}
       {identityOrder === 'branch-first' ? workspaceIdentity : branchIdentity}
+      {isMainCopy ? (
+        <div className="mt-1 text-[11px] leading-snug text-muted-foreground">
+          {t('sidebar.hover.mainCopy', "The project's original folder")}
+        </div>
+      ) : null}
     </div>
   )
 }

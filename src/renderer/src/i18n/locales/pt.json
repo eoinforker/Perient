@@ -961,17 +961,8 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "Painel de Agentes",
-      "openActivity": "Ver atividade",
-      "closeActivity": "Desativar visualização de atividade",
       "projects": "Projetos",
       "workspaces": "Espaços de trabalho"
-    }
-  },
-  "agentsSidebarIntro": {
-    "migrated": {
-      "title": "Os agentes agora são mais fáceis de encontrar",
-      "description": "Sua visualização de Agentes agora é uma aba dedicada na barra lateral. Sua atividade e seus filtros foram preservados.",
-      "dismiss": "Entendi"
     }
   },
   "featureTips": {
@@ -15461,8 +15452,6 @@
           "5bfd5c8779": "Descartar scripts de configuração",
           "ignoresSharedSetup": "Este repositório ignora scripts de configuração compartilhados de <yaml>ceruden.yaml</yaml>. Adicione um comando local ou altere a origem em Configurações.",
           "reviewSetupScript": "Revisar script de configuração",
-          "7275f674cc": "Configuração detectada",
-          "detectedFromSource": "Detectado em <file>{{source}}</file>",
           "foundSetupScriptIn": "Encontramos um script de configuração em <file>{{source}}</file>."
         },
         "SetupScriptReviewDialog": {
@@ -15618,7 +15607,6 @@
           "e565171a7c": "Atalhos de Teclado",
           "4cf5b868d7": "Enviar Feedback",
           "a428c25998": "Configurações",
-          "2991a0106c": "Ajuda",
           "4e8f5710d3": "Não foi possível reiniciar o Ceruden.",
           "5161eef55d": "Reiniciando o Ceruden…",
           "f8a2c91d4e": "Marcos",
@@ -15640,13 +15628,8 @@
         "SidebarNav": {
           "80611a8b10": "Buscar",
           "0c3395fd32": "Buscar worktrees e abas do navegador",
-          "c86d83b5c3": "Novo",
           "1b5c41caee": "Ceruden Mobile",
           "f323383e9a": "Automações",
-          "e7ad3c540d": "Abrir tarefas do Jira",
-          "c39ab10000": "Abrir tarefas do Linear",
-          "196c1b5362": "Abrir tarefas do GitLab",
-          "0ccba862b8": "Abrir tarefas do GitHub",
           "fee535205b": "Tarefas",
           "d599269755": "Ocultar da barra lateral",
           "artifacts": "Artefatos",

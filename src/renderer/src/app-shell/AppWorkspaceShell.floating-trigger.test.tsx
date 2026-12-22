@@ -15,7 +15,9 @@ vi.mock('@/i18n/use-translate', () => ({
 vi.mock('@/store/index', async () => ({
   useAppStore: (await import('zustand')).create(() => ({
     activeModal: null,
-    pendingWorktreeCreations: {}
+    pendingWorktreeCreations: {},
+    repos: [],
+    settings: null
   }))
 }))
 vi.mock('@/store/plugins/capture/plugin-view-capture', () => ({

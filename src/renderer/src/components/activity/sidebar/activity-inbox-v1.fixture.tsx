@@ -11,11 +11,7 @@ import type { AppState } from '@/store/types'
 import { acceptedAgentStatuses } from '@/store/slices/agent-status/status-ownership/accepted-agent-statuses'
 import { AppRail } from '../../app-rail/AppRail'
 import { SidebarSectionHeader } from '../../sidebar/SidebarSectionHeader'
-import {
-  SidebarActivityBadge,
-  useSidebarActivitySummary,
-  type SidebarActivityCounts
-} from './sidebar-activity-badge'
+import { SidebarActivityBadge, type SidebarActivityCounts } from './sidebar-activity-badge'
 import { INBOX_ENTRIES, THREADS, now } from './activity-inbox-v1-data-fixture'
 import { ActivityInboxEmpty } from '../inbox/ActivityInboxEmpty'
 import { ActivityInboxEntryRow } from '../inbox/activity-inbox-entries'
@@ -167,7 +163,7 @@ function InboxPreview({
 }
 
 function TodayBadge({ counts }: { counts: SidebarActivityCounts }) {
-  return <SidebarActivityBadge summary={useSidebarActivitySummary(counts)} />
+  return <SidebarActivityBadge counts={counts} />
 }
 
 function SidebarFrame({ children }: { children: React.ReactNode }) {

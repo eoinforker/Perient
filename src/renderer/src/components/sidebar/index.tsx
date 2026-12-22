@@ -5,6 +5,9 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { useSidebarResize } from '@/hooks/useSidebarResize'
 import SidebarHeader from './chrome/SidebarHeader'
+import { SidebarSectionTabs } from './sections/SidebarSectionTabs'
+import { useShownSidebarLists } from './sections/use-shown-sidebar-lists'
+import { useThreadGroupCollapse } from './sections/use-thread-group-collapse'
 import SidebarNav from './chrome/SidebarNav'
 import { ScopedWindowSidebarHost } from './chrome/TabWindowSidebarHost'
 import { SidebarResizeSeam } from './chrome/SidebarResizeSeam'
@@ -123,29 +126,9 @@ function Sidebar({
   const [activityCountTarget, setActivityCountTarget] = React.useState<HTMLSpanElement | null>(null)
   const [collapseTarget, setCollapseTarget] = React.useState<HTMLDivElement | null>(null)
   const [agentBadgeTarget, setAgentBadgeTarget] = React.useState<HTMLSpanElement | null>(null)
-  const [agentBadgeTooltipTarget, setAgentBadgeTooltipTarget] =
-    React.useState<HTMLSpanElement | null>(null)
   const agentsScrollTopRef = React.useRef(0)
   // Retain collapse state and scroll geometry across Agents-list unmounts.
-  const [agentsCollapsedGroupKeys, setAgentsCollapsedGroupKeys] = React.useState<
-    ReadonlySet<string>
-  >(() => new Set())
-  const agentsCollapseState = useMemo(
-    () => ({
-      collapsedGroupKeys: agentsCollapsedGroupKeys,
-      onToggleGroupCollapse: (groupKey: string) =>
-        setAgentsCollapsedGroupKeys((prev) => {
-          const next = new Set(prev)
-          if (next.has(groupKey)) {
-            next.delete(groupKey)
-          } else {
-            next.add(groupKey)
-          }
-          return next
-        })
-    }),
-    [agentsCollapsedGroupKeys]
-  )
+  const agentsCollapseState = useThreadGroupCollapse()
   const statusBarVisible = useAppStoreKey('statusBarVisible')
   const leftSidebarStyle = useMemo(() => resolveLeftSidebarStyleVariables(settings), [settings])
   const { dropOwnerRef, dropHandlers, affordance } = useSidebarProjectDrop()
@@ -203,6 +186,10 @@ function Sidebar({
   const sidebarSectionDragSensors = useSidebarSectionDragSensors()
   // One reading with the workspace shortcut, which must know a Projects fold applies before Bots mounts.
   const botsShown = useAppStore((s) => !setScoped && selectSidebarBotsShown(s))
+  const { projectsShown, projectsListed, headerShown } = useShownSidebarLists(
+    setScoped,
+    sidebarBody
+  )
   // Projects folds only when Bots is shown, so turning bots off always brings the list back.
   const projectsCollapsed = useAppStoreKey(
     'collapsedGroups',
@@ -221,7 +208,7 @@ function Sidebar({
     botsShown && (sidebarOpen || MainSidebarBotsSection.isLoaded()) ? (
       <SidebarBotsSplit
         key="bots"
-        projectsCollapsed={projectsCollapsed}
+        projectsCollapsed={projectsCollapsed || !projectsShown}
         projectsFirst={projectsFirst}
       >
         <SidebarLoadingBoundary section="bots">
@@ -237,17 +224,17 @@ function Sidebar({
     ) : null
   const projectsSection = (
     <React.Fragment key="projects">
-      <SidebarHeader
-        activityInbox={activityInbox}
-        activityBadgeTarget={setAgentBadgeTarget}
-        activityTooltipTarget={setAgentBadgeTooltipTarget}
-        onWorkspaceBoardMenuOpenChange={setWorkspaceBoardMenuOpen}
-        activityOptionsTarget={setAgentOptionsTarget}
-        activityCountTarget={setActivityCountTarget}
-        collapsible={botsShown}
-        projectsCollapseTarget={setCollapseTarget}
-        projectScoped={projectScoped}
-      />
+      {headerShown ? (
+        <SidebarHeader
+          activityInbox={activityInbox}
+          onWorkspaceBoardMenuOpenChange={setWorkspaceBoardMenuOpen}
+          activityOptionsTarget={setAgentOptionsTarget}
+          activityCountTarget={setActivityCountTarget}
+          collapsible={botsShown}
+          projectsCollapseTarget={setCollapseTarget}
+          projectScoped={projectScoped}
+        />
+      ) : null}
       {!isPairedWebClientWindow() && (
         <>
           <SeveredTerminalDaemonBanner />
@@ -268,12 +255,11 @@ function Sidebar({
             optionsTarget={agentOptionsTarget}
             countTarget={activityCountTarget}
             badgeTarget={agentBadgeTarget}
-            badgeTooltipTarget={agentBadgeTooltipTarget}
             scrollTopRef={agentsScrollTopRef}
           />
         </ActivityThreadCollapseContext.Provider>
       )}
-      {sidebarBody !== 'agents' && (
+      {projectsListed && (
         <>
           {projectsCollapsed ? null : (
             <>
@@ -367,6 +353,11 @@ function Sidebar({
                       {activityInbox && sidebarBody === 'agents' ? null : (
                         <SidebarNav projectScoped={false} />
                       )}
+                      <SidebarSectionTabs
+                        badgeTarget={setAgentBadgeTarget}
+                        optionsTarget={setAgentOptionsTarget}
+                        onMenuOpenChange={setWorkspaceBoardMenuOpen}
+                      />
                       {sections}
                     </>
                   )}

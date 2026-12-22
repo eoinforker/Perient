@@ -165,18 +165,7 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '启动智能体',
     ja: 'Agent を起動'
   },
-  'auto.components.sidebar.SidebarNav.c39ab10000': {
-    ko: 'Linear 작업 열기',
-    zh: '打开 Linear 任务',
-    ja: 'Linear タスクを開く'
-  },
-  // Onboarding pill beside Ceruden Mobile: "New" marks a new feature, not a create action.
-  'auto.components.sidebar.SidebarNav.c86d83b5c3': {
-    ko: '신규',
-    zh: '新功能',
-    ja: '新機能'
-  },
-  // The worktree cards notice badge marks a new feature too.
+  // The worktree cards notice badge marks a new feature.
   // Automation status: "Active" means enabled, not the generic "current" (当前).
   'auto.components.automations.listGroups.active': { zh: '已启用' },
   'auto.components.automations.AutomationDetail.active': { zh: '已启用' },
