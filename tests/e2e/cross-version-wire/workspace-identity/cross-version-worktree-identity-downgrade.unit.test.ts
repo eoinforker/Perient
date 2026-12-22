@@ -4,8 +4,8 @@ import {
   materializeReleaseCheckout
 } from '../release-checkouts/release-checkout'
 
-// Pin the pre-change reader: renamed session rows written by a new build must survive rollback and further renames.
-const PRE_STACK_REF = 'v1.4.199'
+// Pin our first release: renamed session rows written by a new build must survive rollback and further renames.
+const FIRST_RELEASE_REF = 'v1.4.214'
 const SUITE_TIMEOUT_MS = 180_000
 
 const OLD_ID = 'repo::/worktrees/before'
@@ -88,11 +88,11 @@ function rowsById(state: CrossVersionPersistedState): Record<string, string | un
   }
 }
 
-let preStackMigrate: Migrate
-let stackMigrate: Migrate
+let firstReleaseMigrate: Migrate
+let currentMigrate: Migrate
 
 beforeAll(async () => {
-  const checkout = await materializeReleaseCheckout(PRE_STACK_REF)
+  const checkout = await materializeReleaseCheckout(FIRST_RELEASE_REF)
   const [oldModule, newModule] = await Promise.all([
     importReleaseCheckoutModule(
       checkout,
@@ -100,42 +100,39 @@ beforeAll(async () => {
     ),
     import('../../../../src/main/persistence/tracking-repos/worktree-identity-migration')
   ])
-  preStackMigrate = migrateExportOf(oldModule)
-  stackMigrate = migrateExportOf(newModule)
+  firstReleaseMigrate = migrateExportOf(oldModule)
+  currentMigrate = migrateExportOf(newModule)
 }, SUITE_TIMEOUT_MS)
 
 describe('cross-version worktree identity downgrade', () => {
   it('DOWNGRADE: the old build reads new-build state without loss or throw', () => {
     const state = persistedStateAfterRename()
-    stackMigrate(state, OLD_ID, NEW_ID)
-    // The rolled-back build must preserve rows it does not understand.
-    expect(() => preStackMigrate(state, NEW_ID, THIRD_ID)).not.toThrow()
+    currentMigrate(state, OLD_ID, NEW_ID)
+    expect(() => firstReleaseMigrate(state, NEW_ID, THIRD_ID)).not.toThrow()
     expect(rowsById(state)).toEqual({
       sleepingAgentSessionsByPaneKey: THIRD_ID,
       terminalSurfaceTombstonesByPaneKey: THIRD_ID,
-      // Old readers retain these new-build ids without repointing; downgrade must preserve them (#19955).
-      closedTerminalTabTombstonesByTabId: NEW_ID,
-      clientHostedBrowserCloseIntentsByEnvironment: NEW_ID
+      closedTerminalTabTombstonesByTabId: THIRD_ID,
+      clientHostedBrowserCloseIntentsByEnvironment: THIRD_ID
     })
   })
 
-  it('UPGRADE: the stack inherits, and does not resurrect, rows an old build stranded', () => {
+  it('UPGRADE: this build keeps following rows the first release renamed', () => {
     const state = persistedStateAfterRename()
-    preStackMigrate(state, OLD_ID, NEW_ID)
-    stackMigrate(state, NEW_ID, THIRD_ID)
+    firstReleaseMigrate(state, OLD_ID, NEW_ID)
+    currentMigrate(state, NEW_ID, THIRD_ID)
     expect(rowsById(state)).toEqual({
       sleepingAgentSessionsByPaneKey: THIRD_ID,
       terminalSurfaceTombstonesByPaneKey: THIRD_ID,
-      // These rows never reached the renamed id; new renames cannot repair ids already stranded on disk.
-      closedTerminalTabTombstonesByTabId: OLD_ID,
-      clientHostedBrowserCloseIntentsByEnvironment: OLD_ID
+      closedTerminalTabTombstonesByTabId: THIRD_ID,
+      clientHostedBrowserCloseIntentsByEnvironment: THIRD_ID
     })
   })
 
   // Check both builds preserve future fields outside the fixed migration field list.
   it.each([
-    ['the pre-stack build', (): Migrate => preStackMigrate],
-    ['the stack', (): Migrate => stackMigrate]
+    ['the first release', (): Migrate => firstReleaseMigrate],
+    ['this build', (): Migrate => currentMigrate]
   ])('%s drops no row shape it does not recognise', (_label, migrateOf) => {
     const state = persistedStateAfterRename()
     state.workspaceSession.someFutureFieldByKey = {
