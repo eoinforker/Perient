@@ -12,7 +12,7 @@ import {
   type VisualVerificationState
 } from '../../../../shared/perient'
 
-export type StudioEditSubTab = 'inspect' | 'diff' | 'verify' | 'motion'
+export type StudioEditSubTab = 'inspect' | 'versions' | 'diff' | 'verify' | 'motion'
 
 /** Holds secondary Ceruden Studio workbench state (rulers, guides, snapshots, viewport checks, canvas). */
 export function useStudioWorkbenchState({

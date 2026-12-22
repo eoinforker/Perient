@@ -1,16 +1,19 @@
 import type React from 'react'
 import type { RefObject } from 'react'
-import type {
-  AnchorStatus,
-  CommentAnchor,
-  SelectedElementSnapshot,
-  StudioToolMode,
-  StudioViewportPreset
+import {
+  formatKeepVersionBrief,
+  type AnchorStatus,
+  type CommentAnchor,
+  type SelectedElementSnapshot,
+  type StudioToolMode,
+  type StudioViewportPreset
 } from '../../../../shared/perient'
 import type { usePerientComments } from './comments-store'
 import { DesignBoard } from './design/DesignBoard'
 import { readPagePalette } from './design/design-page-palette'
 import { useDesignBrief } from './design/use-design-brief'
+import { PageVersionsBar } from './versions/PageVersionsBar'
+import { usePageVersions } from './versions/use-page-versions'
 import { useDesignProject } from './design/use-design-project'
 import { PerientStudioDrawer } from './PerientStudioDrawer'
 import { copyStudioText } from './studio-screenshot'
@@ -63,8 +66,16 @@ export function PerientStudioSurface({
 }: PerientStudioSurfaceProps): React.JSX.Element {
   const buildProject = useDesignProject()
   const sendDesign = useDesignBrief(dispatch.sendCustomPrompt)
+  const { versions, show } = usePageVersions(webviewRef, !isWebClient)
   return (
     <>
+      {!isWebClient && !workbench.canvasOpen ? (
+        <PageVersionsBar
+          versions={versions}
+          onShow={show}
+          onKeep={(entry) => dispatch.sendCustomPrompt(formatKeepVersionBrief(entry, pageUrl))}
+        />
+      ) : null}
       {!isWebClient ? (
         <StudioRulersOverlay
           visible={workbench.rulersVisible && !workbench.canvasOpen}

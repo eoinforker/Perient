@@ -177,3 +177,13 @@ export {
   type DesignMemorySignalKind,
   type DesignMemoryTargetFile
 } from './memory/design-memory-distiller'
+
+export {
+  buildShowPageVersionScript,
+  buildStopPageVersionsScript,
+  buildWatchPageVersionsScript,
+  formatKeepVersionBrief,
+  formatMakeVersionsBrief,
+  readPageVersionsMessage,
+  type PageVersions
+} from './versions/page-versions'

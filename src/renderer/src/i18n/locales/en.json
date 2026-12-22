@@ -23430,7 +23430,9 @@
         "hide": "Hide",
         "hidden": "Ceruden won't show turn diffs anymore",
         "showDiff": "Show diff: {{path}}",
-        "deleted": "Deleted"
+        "deleted": "Deleted",
+        "undo": "Undo",
+        "undoTip": "Go back to before this turn, files included"
       },
       "receipt": {
         "unavailable": "Selected answer unavailable",
@@ -36602,7 +36604,8 @@
         "diff": "Diff",
         "verify": "Check",
         "motion": "Motion",
-        "aria": "Edit tools"
+        "aria": "Edit tools",
+        "versions": "Versions"
       },
       "drawerAria": "Ceruden Studio inspector",
       "webUnavailableBody": "Ceruden Studio inspects an embedded desktop browser view and is unavailable on paired web.",
@@ -36680,6 +36683,18 @@
         "pending": "Not run",
         "telemetry": "{{scanned}} nodes · fonts {{fonts}} · {{settled}} animations settled",
         "sendToModel": "Send report & mark seen by model"
+      },
+      "versions": {
+        "barAria": "Versions of {{place}}",
+        "previous": "Previous version",
+        "position": "{{place}}, {{number}} of {{count}}",
+        "next": "Next version",
+        "keep": "Use this",
+        "intro": "Your agent writes each version as real code. Flip through them on the page, then keep one.",
+        "pick": "Click a part of the page, then ask for a few versions of it.",
+        "idea": "What should be different?",
+        "howMany": "How many",
+        "make": "Make versions"
       }
     },
     "settings": {
