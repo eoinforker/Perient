@@ -184,7 +184,7 @@ export function ShowAndTellCardView({
         {phase === 'review' ? (
           <DropdownMenu modal={false} open={send.open} onOpenChange={send.onOpenChange}>
             <DropdownMenuTrigger asChild>
-              <Button size="xs" disabled={isEmpty || send.preparing}>
+              <Button size="xs" disabled={(isEmpty && !recording.note.trim()) || send.preparing}>
                 {send.preparing ? (
                   <LoadingSpinner className="size-3.5" />
                 ) : (

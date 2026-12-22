@@ -68,7 +68,6 @@ export function usePageRecording(
     const begunAt = Date.now()
     let live = true
     let stopped = false
-    let limit: number | undefined
     let releaseVoice: (() => void) | null = null
     const phrases = startRecordingPhraseClock()
 
@@ -77,7 +76,6 @@ export function usePageRecording(
         return
       }
       stopped = true
-      window.clearTimeout(limit)
       setDurationMs(Date.now() - begunAt)
       setPhase('finishing')
       if (releaseVoice) {
@@ -117,7 +115,6 @@ export function usePageRecording(
         }
         setStartedAt(begunAt)
         setPhase('recording')
-        limit = window.setTimeout(() => void finish(), PAGE_RECORDING_LIMITS.durationMs)
         // Words already going to a chat or terminal keep going there.
         if (isDictationIdle()) {
           releaseVoice = claimDictationForRecording({
@@ -142,7 +139,6 @@ export function usePageRecording(
 
     return () => {
       live = false
-      window.clearTimeout(limit)
       unsubscribe()
       phrases.stop()
       if (!stopped) {
@@ -154,6 +150,14 @@ export function usePageRecording(
       releaseVoice?.()
     }
   }, [browserPageId])
+
+  useEffect(() => {
+    if (phase !== 'recording') {
+      return
+    }
+    const limit = window.setTimeout(() => stopRef.current(), PAGE_RECORDING_LIMITS.durationMs)
+    return () => window.clearTimeout(limit)
+  }, [phase])
 
   // The mic must not stay open for a page nobody can see being recorded.
   useEffect(() => {

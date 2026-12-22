@@ -66,7 +66,7 @@ function FrameThumbnail({ frame, alt }: { frame: PageRecordingFrame; alt: string
           </span>
         </button>
       </PopoverTrigger>
-      <PopoverContent side="left" align="end" className="w-[min(40rem,70vw)] overflow-hidden p-0">
+      <PopoverContent side="left" align="end" className="w-[min(40rem,70vw)]">
         <FramePicture frame={frame} alt={alt} />
       </PopoverContent>
     </Popover>
@@ -91,22 +91,23 @@ function TimelineRow({
       </span>
       {children}
       {onRemove ? (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              size="icon-xs"
-              variant="ghost"
-              className="absolute top-1 right-1 bg-accent text-muted-foreground opacity-0 group-focus-within:opacity-100 group-hover:opacity-100"
-              aria-label={removeLabel}
-              onClick={onRemove}
-            >
-              <X className="size-3.5" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="top" sideOffset={4}>
-            {removeLabel}
-          </TooltipContent>
-        </Tooltip>
+        <span className="absolute top-1 right-1 rounded-md bg-accent opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                size="icon-xs"
+                variant="ghost-muted"
+                aria-label={removeLabel}
+                onClick={onRemove}
+              >
+                <X className="size-3.5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="top" sideOffset={4}>
+              {removeLabel}
+            </TooltipContent>
+          </Tooltip>
+        </span>
       ) : null}
     </li>
   )
