@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useAppStore } from '@/store'
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { claimDictationForRecording } from '@/components/dictation/dictation-recording-target'
@@ -13,6 +13,7 @@ import {
   PAGE_RECORDING_LIMITS,
   type PageRecordingFrame
 } from '../../../../../shared/browser/page-recording/page-recording-types'
+import type { TimedPhrase } from '../../../../../shared/browser/page-recording/recording-phrase-tracker'
 import { startRecordingPhraseClock } from './recording-phrase-clock'
 
 export type PageRecordingPhase = 'starting' | 'recording' | 'finishing' | 'review' | 'failed'
@@ -34,6 +35,24 @@ export type PageRecordingController = {
   editPhrase: (id: string, text: string) => void
   removeEntry: (id: string) => void
   removeEndFrame: () => void
+  /** For sending while still recording. */
+  live: PageRecordingLiveFeed
+}
+
+export type PageRecordingLiveFeed = {
+  speaking: () => boolean
+  /** Lists phrases that are over now, instead of when their finished text lands. */
+  collectSpoken: () => void
+  /** Live words that aren't in the list yet. */
+  unlisted: (tentative: string) => string
+  snapshot: () => Promise<PageRecordingFrame | null>
+}
+
+const IDLE_LIVE_FEED: PageRecordingLiveFeed = {
+  speaking: () => false,
+  collectSpoken: () => {},
+  unlisted: (tentative) => tentative,
+  snapshot: () => Promise.resolve(null)
 }
 
 function isDictationIdle(): boolean {
@@ -54,6 +73,7 @@ export function usePageRecording(
   const [note, setNote] = useState('')
   const [pageFinished, setPageFinished] = useState(false)
   const stopRef = useRef<() => void>(() => {})
+  const feedRef = useRef(IDLE_LIVE_FEED)
   const voiceReady = useAppStoreKey('settings', (settings) =>
     Boolean(settings?.voice?.enabled && settings.voice.sttModel)
   )
@@ -70,6 +90,24 @@ export function usePageRecording(
     let stopped = false
     let releaseVoice: (() => void) | null = null
     const phrases = startRecordingPhraseClock()
+
+    const addPhrases = (said: TimedPhrase[]): void => {
+      const phraseEntries = said.map((phrase): PageRecordingEntry => ({
+        id: createNonSecureContextUuid(),
+        at: Math.max(0, phrase.at - begunAt),
+        kind: 'phrase',
+        text: phrase.text
+      }))
+      if (phraseEntries.length > 0) {
+        setEntries((current) => phraseEntries.reduce(addPageRecordingEntry, current))
+      }
+    }
+    feedRef.current = {
+      speaking: phrases.speaking,
+      collectSpoken: () => addPhrases(phrases.drain()),
+      unlisted: phrases.unlisted,
+      snapshot: () => window.api.browser.snapshotPageRecording(args).catch(() => null)
+    }
 
     const finish = async (): Promise<void> => {
       if (stopped) {
@@ -123,13 +161,7 @@ export function usePageRecording(
               if (!live) {
                 return false
               }
-              const said = phrases.take(text, stopped).map((phrase): PageRecordingEntry => ({
-                id: createNonSecureContextUuid(),
-                at: Math.max(0, phrase.at - begunAt),
-                kind: 'phrase',
-                text: phrase.text
-              }))
-              setEntries((current) => said.reduce(addPageRecordingEntry, current))
+              addPhrases(phrases.take(text, stopped))
               return true
             }
           })
@@ -139,6 +171,7 @@ export function usePageRecording(
 
     return () => {
       live = false
+      feedRef.current = IDLE_LIVE_FEED
       unsubscribe()
       phrases.stop()
       if (!stopped) {
@@ -175,8 +208,19 @@ export function usePageRecording(
     []
   )
 
+  const live = useMemo<PageRecordingLiveFeed>(
+    () => ({
+      speaking: () => feedRef.current.speaking(),
+      collectSpoken: () => feedRef.current.collectSpoken(),
+      unlisted: (tentative) => feedRef.current.unlisted(tentative),
+      snapshot: () => feedRef.current.snapshot()
+    }),
+    []
+  )
+
   return {
     phase,
+    live,
     voice: !voiceReady ? 'off' : dictationIdle ? 'paused' : 'listening',
     startedAt,
     durationMs,

@@ -1,41 +1,17 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { useAppStore } from '@/store'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
-import { getConnectionId } from '@/lib/workspace/ownership/connection-context'
-import { resolveTerminalPasteRuntimeEnvironmentId } from '@/components/terminal-pane/input/paste/terminal-paste-runtime'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
 import type { PageRecordingFrame } from '../../../../../shared/browser/page-recording/page-recording-types'
 import {
   formatPageRecordingPrompt,
   type PageRecordingEntry
 } from '../../../../../shared/browser/page-recording/page-recording-timeline'
+import { savePageRecordingFrame } from './save-page-recording-frame'
 
 const END_FRAME_ID = 'end'
-
-async function saveFrame(
-  worktreeId: string,
-  id: string,
-  frame: PageRecordingFrame
-): Promise<string> {
-  const base64 = frame.dataUrl.slice(frame.dataUrl.indexOf(',') + 1)
-  const path = await window.api.ui.saveClipboardImageAsTempFile({
-    connectionId: getConnectionId(worktreeId) ?? null,
-    runtimeEnvironmentId: resolveTerminalPasteRuntimeEnvironmentId(
-      useAppStore.getState(),
-      worktreeId,
-      null
-    ),
-    png: Uint8Array.from(atob(base64), (char) => char.charCodeAt(0)),
-    fileName: `show-and-tell-${id}.png`
-  })
-  if (!path) {
-    throw new Error('The picture was empty')
-  }
-  return path
-}
 
 /** Saves the pictures where the agent runs only once Send is pressed, then offers the agents. */
 export function usePageRecordingSend({
@@ -76,7 +52,7 @@ export function usePageRecordingSend({
     }
     for (const { id, frame } of frames) {
       if (!savedPaths.current.has(id)) {
-        savedPaths.current.set(id, await saveFrame(worktreeId, id, frame))
+        savedPaths.current.set(id, await savePageRecordingFrame(worktreeId, id, frame))
       }
     }
     return formatPageRecordingPrompt(

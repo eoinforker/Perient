@@ -16,6 +16,7 @@ import type { AntigravityTranscriptOrigin } from './pane-provider-session'
 import { normalizeAntigravityEvent } from './providers/antigravity/antigravity-events'
 import { normalizeAmpEvent } from './providers/amp/amp-events'
 import { normalizeClaudeEvent } from './providers/claude/claude-events'
+import { unwrapClaudePastedContent } from './providers/claude/transcripts/claude-pasted-content'
 import { normalizeCodexEvent } from './providers/codex/codex-events'
 import { codexHookEventForEndedTurn } from './providers/codex/codex-ended-turn-event'
 import { codexHookEventForEphemeralThread } from './providers/codex/codex-ephemeral-threads'
@@ -98,7 +99,8 @@ export function normalizeProviderEvent(input: {
       payload = normalizeClaudeEvent(
         state,
         eventName,
-        promptText,
+        // The prompt names the agent in the sidebar, so a paste's wrapper must not lead it.
+        unwrapClaudePastedContent(promptText),
         paneKey,
         hookPayload,
         input.opensTurn

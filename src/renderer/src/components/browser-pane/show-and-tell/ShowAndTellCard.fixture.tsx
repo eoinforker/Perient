@@ -3,6 +3,9 @@ import type { BrowserGrabPayload } from '../../../../../shared/browser/element-g
 import type { PageRecordingEntry } from '../../../../../shared/browser/page-recording/page-recording-timeline'
 import type { PageRecordingFrame } from '../../../../../shared/browser/page-recording/page-recording-types'
 import { publishDictationMeter } from '../../dictation/dictation-meter-store'
+import { Radio } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import type { ShowAndTellLive } from './LiveSendStatus'
 import { ShowAndTellCardView } from './ShowAndTellCardView'
 import type { PageRecordingController } from './use-page-recording'
 
@@ -102,7 +105,10 @@ const ENTRIES: PageRecordingEntry[] = [
 
 const noop = (): void => {}
 
-function card(state: Partial<PageRecordingController>): React.JSX.Element {
+function card(
+  state: Partial<PageRecordingController>,
+  live: Partial<ShowAndTellLive> = {}
+): React.JSX.Element {
   return (
     <div className="relative h-[28rem] bg-muted">
       <ShowAndTellCardView
@@ -120,7 +126,27 @@ function card(state: Partial<PageRecordingController>): React.JSX.Element {
           editPhrase: noop,
           removeEntry: noop,
           removeEndFrame: noop,
+          live: {
+            speaking: () => false,
+            collectSpoken: noop,
+            unlisted: (text) => text,
+            snapshot: async () => null
+          },
           ...state
+        }}
+        live={{
+          agent: null,
+          state: 'off',
+          sentIds: new Set(),
+          unconfirmed: false,
+          onStop: noop,
+          menu: (
+            <Button size="xs" variant="ghost">
+              <Radio className="size-3.5" />
+              Send live
+            </Button>
+          ),
+          ...live
         }}
         send={{ open: false, preparing: false, onOpenChange: noop, menu: null }}
         onClose={noop}
@@ -134,6 +160,28 @@ export const recording = defineFixture({
   store: { liveText: { committed: '', tentative: 'and then it jumps', speechPending: true } },
   setup: () => publishDictationMeter({ level: 0.6, isSpeaking: true, isClipping: false }),
   render: () => card({})
+})
+export const live = defineFixture({
+  width: 420,
+  store: { liveText: { committed: '', tentative: 'and then it jumps', speechPending: true } },
+  setup: () => publishDictationMeter({ level: 0.6, isSpeaking: true, isClipping: false }),
+  render: () => card({}, { agent: 'Claude', state: 'on', sentIds: new Set(['a', 'b', 'c']) })
+})
+export const liveWaiting = defineFixture({
+  width: 420,
+  render: () => card({}, { agent: 'Claude', state: 'waiting', sentIds: new Set(['a', 'b']) })
+})
+export const liveNeedsAnswer = defineFixture({
+  width: 420,
+  render: () => card({}, { agent: 'Claude', state: 'needs-answer', sentIds: new Set(['a', 'b']) })
+})
+export const liveDone = defineFixture({
+  width: 420,
+  render: () =>
+    card(
+      { phase: 'review', endFrame: shopFrame(null) },
+      { agent: 'Claude', state: 'on', sentIds: new Set(['a', 'b', 'c', 'd', 'e']) }
+    )
 })
 export const starting = defineFixture({
   width: 420,

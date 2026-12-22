@@ -29,3 +29,18 @@ export function unwrapClaudePastedContentBlock(block: NativeChatBlock): NativeCh
   const text = unwrapClaudePastedContent(block.text)
   return text === block.text ? block : { ...block, text }
 }
+
+/** A user turn's raw `content` for naming a session: a long prompt's paste wrapper is not its words. */
+export function unwrapClaudePastedContentParts(content: unknown): unknown {
+  if (typeof content === 'string') {
+    return unwrapClaudePastedContent(content)
+  }
+  if (!Array.isArray(content)) {
+    return content
+  }
+  return content.map((part: unknown) =>
+    part && typeof part === 'object' && 'text' in part && typeof part.text === 'string'
+      ? { ...part, text: unwrapClaudePastedContent(part.text) }
+      : part
+  )
+}
