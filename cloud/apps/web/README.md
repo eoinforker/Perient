@@ -10,6 +10,7 @@ Static site for Ceruden: plain HTML, CSS and JavaScript with no dependencies and
 - `blog/`, one static page per post. `post.html?post=<slug>` redirects old links
 - `brand/`, logos, colors, type and the wall maker
 - `tour.js`, `tour.css`, the four steps, feature rows, places and notes on the home page
+- `scenes.css`, the six app scenes beside the feature lists
 - `dots.js`, `foot.css`, pictures made of dots (`[data-dots]`) and the footer shared by the home page, blog and brand kit
 - `plugins.html`, `plugins.js`, `site.css`, `site.js`, `styles.css`, `idle-den.js`, `assets/plugins-catalog.js`, searchable plugin directory
 - `assets/screens/app-*.webp`, captures of the real app with demo data

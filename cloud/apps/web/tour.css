@@ -75,12 +75,8 @@
 .feat li::after { content: ""; position: absolute; right: 0; bottom: -1px; left: 0; height: 1px; background: var(--cream); transform: scaleX(0); transform-origin: left; }
 .feat li.is-on::after { transform: scaleX(1); }
 .feat-art { position: relative; height: 540px; overflow: hidden; border-radius: 32px; background: var(--night-2); }
-.feat-art .art { height: 540px; border-radius: 0; }
 .js .pane { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
 .js .pane.is-in { opacity: 1; visibility: visible; animation: none; }
-.feat-art .phone { top: 74px; height: 520px; zoom: 1.12; }
-.feat-art .diff, .feat-art .hosts { zoom: 1.12; }
-.feat-art .boards { zoom: 1.12; }
 
 @media (min-width: 861px) {
   .flip .feat-copy { order: 2; }
@@ -150,8 +146,6 @@
 @keyframes line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 @media (max-width: 1080px) {
-  .feat-art .boards { zoom: 0.86; }
-  .feat-art .diff { zoom: 1; }
 }
 @media (max-width: 860px) {
   .strip { flex-direction: column; height: auto; }
@@ -169,16 +163,12 @@
   .feat { grid-template-columns: 1fr; gap: 28px; margin-top: 64px; }
   .feat + .feat { margin-top: 84px; }
   .feat-art { order: -1; height: 400px; border-radius: 26px; }
-  .feat-art .art { height: 400px; }
-  .feat-art .phone { top: 44px; zoom: 1; }
-  .feat-art .hosts, .feat-art .diff { zoom: 1; }
   .places, .local dl, .notes-in { grid-template-columns: 1fr; }
   .places { gap: 52px; }
   .notes-in { gap: 44px; }
 }
 @media (max-width: 680px) {
   .feat-art, .feat-art .art { height: 330px; }
-  .feat-art .boards { zoom: 0.62; }
   .ask p { min-height: 60px; font-size: 18px; }
   .pick b { font-size: 16px; }
   .pick div { padding: 14px; }
