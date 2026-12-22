@@ -269,7 +269,8 @@ const ACCESS = {
 }
 const WHERE = { themes: 'Choose it in <b>Settings → Appearance</b>.', panels: 'Open it from the right sidebar.', 'ember-icons': 'Choose it in <b>Settings → Appearance</b>.', 'more-languages': 'Open a matching file and it’s highlighted.' }
 for (const p of plugins) {
-  const address = `${REPO}/tree/main/resources/plugins/directory/${p.id}`
+  const folder = `resources/plugins/directory/${p.id}`
+  const address = `${REPO}/tree/main/${folder}`
   const [access, detail] = ACCESS[p.kind !== 'panels' ? 'data' : p.worker ? 'worker' : 'panel']
   const own = p.author?.name ?? p.author
   const next = plugins[(ORDER.indexOf(p.id) + 1) % plugins.length]
@@ -280,7 +281,7 @@ for (const p of plugins) {
       <header>${mark(p, 104)}<div><h1>${esc(p.name)}</h1><p>${esc(p.description)}</p></div></header>
       <div class="p-shots" data-shots><div class="p-stage">${p.screenshots.map((s, i) => `<figure${i ? ' hidden' : ''}>${picture(p, s, true)}</figure>`).join('')}</div>${p.screenshots.length > 1 ? `<div class="p-tabs" role="group" aria-label="Versions">${p.screenshots.map((s, i) => `<button type="button" aria-pressed="${i === 0}">${esc(s.caption ?? s.alt)}</button>`).join('')}</div>` : ''}</div>
       <div class="p-info">
-        <section><h2>Install</h2><ol><li>Copy this address.</li><li>In Ceruden, open <b>Settings → Plugins → Add plugin → From a Git URL</b> and paste it.</li><li>${WHERE[p.id] ?? WHERE[p.kind]}</li></ol><div class="p-url"><code>${address}</code><button type="button" class="btn btn-cream btn-sm" data-copy-url="${address}">Copy</button></div></section>
+        <section><h2>Install</h2><ol><li>It’s already in your copy of Ceruden, in this folder.</li><li>In Ceruden, open <b>Settings → Plugins → Add plugin → From a folder</b> and choose it.</li><li>${WHERE[p.id] ?? WHERE[p.kind]}</li></ol><div class="p-url"><code>${folder}</code><button type="button" class="btn btn-cream btn-sm" data-copy-url="${folder}">Copy</button></div></section>
         <dl><div><dt>Access</dt><dd><b>${access}</b>${detail}</dd></div>${p.languages.length ? `<div><dt>Languages</dt><dd>${esc(p.languages.join(', '))}</dd></div>` : ''}${typeof own === 'string' && own ? `<div><dt>Made by</dt><dd>${esc(own)}</dd></div>` : ''}<div><dt>Version</dt><dd>${p.version}</dd></div><div><dt>License</dt><dd>${esc(p.license.replaceAll(' AND ', ', '))}</dd></div><div><dt>Source</dt><dd><a href="${address}" target="_blank" rel="noopener">View on GitHub</a></dd></div></dl>
       </div>
       <a class="p-next" href="/plugins/${next.id}/"><span>Next</span>${mark(next, 40)}<b>${esc(next.name)}</b></a>

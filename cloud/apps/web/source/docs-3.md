@@ -119,9 +119,13 @@ See them all in the [plugin directory](/plugins/).
 
 ## Install one
 
-1. Open its page in the directory and copy the address.
-2. In Ceruden, open **Settings → Plugins → Add plugin → From a Git URL**.
-3. Paste it, check what the plugin can access, then select **Install**.
+Ours come with the code you downloaded, in `resources/plugins/directory`.
+
+1. In Ceruden, open **Settings → Plugins → Add plugin → From a folder**.
+2. Choose the plugin's folder.
+3. Check what it can access, then select **Install**.
+
+For a plugin with its own repository, choose **From a Git URL** and paste the link.
 
 Themes then appear in **Settings → Appearance**. Panels appear in the right sidebar.
 
