@@ -8,21 +8,21 @@ import {
   type StudioToolMode,
   type StudioViewportPreset
 } from '../../../../shared/studio'
-import type { usePerientComments } from './comments-store'
+import type { useStudioComments } from './comments-store'
 import { DesignBoard } from './design/DesignBoard'
 import { readPagePalette } from './design/design-page-palette'
 import { useDesignBrief } from './design/use-design-brief'
 import { PageVersionsBar } from './versions/PageVersionsBar'
 import { usePageVersions } from './versions/use-page-versions'
 import { useDesignProject } from './design/use-design-project'
-import { PerientStudioDrawer } from './StudioDrawer'
+import { StudioDrawer } from './StudioDrawer'
 import { copyStudioText } from './studio-screenshot'
 import { StudioRulersOverlay } from './StudioRulersOverlay'
 import type { useStudioDispatchActions } from './useStudioDispatchActions'
 import type { useStudioEditHistory } from './useStudioEditHistory'
 import type { useStudioWorkbenchState } from './useStudioWorkbenchState'
 
-export type PerientStudioSurfaceProps = {
+export type StudioSurfaceProps = {
   browserPageId: string
   isWebClient: boolean
   mode: StudioToolMode
@@ -36,7 +36,7 @@ export type PerientStudioSurfaceProps = {
   edits: ReturnType<typeof useStudioEditHistory>
   workbench: ReturnType<typeof useStudioWorkbenchState>
   dispatch: ReturnType<typeof useStudioDispatchActions>
-  comments: ReturnType<typeof usePerientComments>
+  comments: ReturnType<typeof useStudioComments>
   onSelectViewport: (preset: StudioViewportPreset) => void
   onRequestNewPin: () => void
   onCancelDraft: () => void
@@ -44,7 +44,7 @@ export type PerientStudioSurfaceProps = {
 }
 
 /** Renders Ceruden Studio rulers overlay, Blank Canvas board, and inspector drawer inside the viewport container. */
-export function PerientStudioSurface({
+export function StudioSurface({
   browserPageId,
   isWebClient,
   mode,
@@ -63,7 +63,7 @@ export function PerientStudioSurface({
   onRequestNewPin,
   onCancelDraft,
   onCreateThread
-}: PerientStudioSurfaceProps): React.JSX.Element {
+}: StudioSurfaceProps): React.JSX.Element {
   const buildProject = useDesignProject()
   const sendDesign = useDesignBrief(dispatch.sendCustomPrompt)
   const { versions, show } = usePageVersions(webviewRef, !isWebClient)
@@ -94,7 +94,7 @@ export function PerientStudioSurface({
           onClose={workbench.closeCanvas}
         />
       ) : null}
-      <PerientStudioDrawer
+      <StudioDrawer
         browserPageId={browserPageId}
         isWebClient={isWebClient}
         mode={mode}

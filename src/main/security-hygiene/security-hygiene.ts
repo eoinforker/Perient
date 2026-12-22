@@ -1,31 +1,28 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 export {
-  VOVEO_MAX_SARIF_BYTES,
-  VOVEO_MAX_SECURITY_FINDINGS,
-  VOVEO_SECURITY_DIR,
-  VOVEO_SECURITY_DISCLAIMER,
-  voveoSecurityDir,
+  MAX_SARIF_BYTES,
+  MAX_SECURITY_FINDINGS,
+  SECURITY_DIR,
+  SECURITY_DISCLAIMER,
+  securityDir,
   type BrandIpAuditOptions,
   type BrandIpAuditResult,
   type BrandIpCategory,
   type BrandIpCheck,
   type BrandIpCheckStatus,
   type BrandIpDesignSignalsSummary,
-  type VoveoSarifImportResult,
-  type VoveoSecurityConfidence,
-  type VoveoSecurityFinding,
-  type VoveoSecurityFindingStatus,
-  type VoveoSecurityLoadOptions,
-  type VoveoSecurityLoadResult,
-  type VoveoSecuritySeverity,
-  type VoveoSecuritySummary
+  type SarifImportResult,
+  type SecurityConfidence,
+  type SecurityFinding,
+  type SecurityFindingStatus,
+  type SecurityLoadOptions,
+  type SecurityLoadResult,
+  type SecuritySeverity,
+  type SecuritySummary
 } from './contracts'
 export { auditBrandIpHygiene, formatBrandIpAuditMarkdown } from './hygiene-audit'
 export { importSarifToWorkspace, loadWorkspaceSecurityFindings } from './sarif-import-load'
-export {
-  formatSecurityFindingsMarkdown,
-  summarizeSecurityFindings
-} from './sarif-markdown'
+export { formatSecurityFindingsMarkdown, summarizeSecurityFindings } from './sarif-markdown'
 export { parseSarifReport } from './sarif-parse'

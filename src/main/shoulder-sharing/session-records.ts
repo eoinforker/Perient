@@ -1,4 +1,4 @@
-// Original MIT clean-room implementation of ephemeral over-the-shoulder sharing for Perient.
+// Original MIT clean-room implementation of ephemeral over-the-shoulder sharing for Ceruden.
 
 import * as crypto from 'node:crypto'
 import { MAX_ALLOWED_SHOULDER_AUDIT_ENTRIES, type ShoulderAuditRing } from './audit-ring'

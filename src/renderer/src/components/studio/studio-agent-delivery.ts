@@ -179,7 +179,7 @@ export async function deliverStudioPrompt({
   webview,
   prompt,
   screenshotPath: givenScreenshot,
-  screenshotFileName = 'perient-studio-screenshot.png',
+  screenshotFileName = 'ceruden-studio-screenshot.png',
   deps = DEFAULT_DELIVERY_DEPS
 }: {
   worktreeId?: string | null

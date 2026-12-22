@@ -1,28 +1,28 @@
 // Clean-room MIT IPC channel definitions for Ceruden desktop tools.
 
-export const PERIENT_TOOLS_IPC_CHANNELS = [
-  'perient:tailscale:getStatus',
-  'perient:tailscale:start',
-  'perient:tailscale:stop',
-  'perient:shoulder:listSessions',
-  'perient:shoulder:createSession',
-  'perient:shoulder:revokeSession',
-  'perient:shoulder:getAuditLog',
-  'perient:design:runAudit',
-  'perient:runners:listCatalog',
-  'perient:runners:probe',
-  'perient:runners:generateColabNotebook',
-  'perient:runners:renderModelsYaml',
-  'perient:hygiene:runAudit',
-  'perient:hygiene:exportSarif',
-  'perient:studio:applySourcePatch',
-  'perient:studio:undoSourcePatch',
-  'perient:studio:listSnapshots',
-  'perient:studio:saveDesignRules',
-  'perient:canvas:promoteToVite',
-  'perient:cloud:getStatus',
-  'perient:cloud:createSandbox',
-  'perient:cloud:stopSandbox'
+export const CERUDEN_TOOLS_IPC_CHANNELS = [
+  'ceruden-tools:tailscale:getStatus',
+  'ceruden-tools:tailscale:start',
+  'ceruden-tools:tailscale:stop',
+  'ceruden-tools:shoulder:listSessions',
+  'ceruden-tools:shoulder:createSession',
+  'ceruden-tools:shoulder:revokeSession',
+  'ceruden-tools:shoulder:getAuditLog',
+  'ceruden-tools:design:runAudit',
+  'ceruden-tools:runners:listCatalog',
+  'ceruden-tools:runners:probe',
+  'ceruden-tools:runners:generateColabNotebook',
+  'ceruden-tools:runners:renderModelsYaml',
+  'ceruden-tools:hygiene:runAudit',
+  'ceruden-tools:hygiene:exportSarif',
+  'ceruden-tools:studio:applySourcePatch',
+  'ceruden-tools:studio:undoSourcePatch',
+  'ceruden-tools:studio:listSnapshots',
+  'ceruden-tools:studio:saveDesignRules',
+  'ceruden-tools:canvas:promoteToVite',
+  'ceruden-tools:cloud:getStatus',
+  'ceruden-tools:cloud:createSandbox',
+  'ceruden-tools:cloud:stopSandbox'
 ] as const
 
-export type PerientToolsIpcChannel = (typeof PERIENT_TOOLS_IPC_CHANNELS)[number]
+export type CerudenToolsIpcChannel = (typeof CERUDEN_TOOLS_IPC_CHANNELS)[number]

@@ -1,5 +1,5 @@
 // Adapted from nexu-io/open-design (Apache-2.0). Copyright 2026 Open Design contributors.
-// Modified for Perient (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
+// Modified for Ceruden (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
 // See resources/licenses/open-design/LICENSE for full license text.
 
 import type React from 'react'
@@ -47,8 +47,8 @@ export function ScoreTicker({
   const thresholdPct = Math.max(0, Math.min(100, Math.round((safeThreshold / safeScale) * 100)))
 
   return (
-    <div className="perient-studio-ticker" role="status">
-      <div className="perient-studio-ticker-bars" aria-hidden="true">
+    <div className="studio-ticker" role="status">
+      <div className="studio-ticker-bars" aria-hidden="true">
         {landed.map((round) => {
           const heightPct = Math.max(
             10,
@@ -57,13 +57,13 @@ export function ScoreTicker({
           return (
             <span
               key={round.n}
-              className="perient-studio-ticker-bar"
+              className="studio-ticker-bar"
               data-meets-threshold={round.composite >= safeThreshold ? 'true' : 'false'}
               style={{ height: `${heightPct}%` }}
             />
           )
         })}
-        <span className="perient-studio-ticker-threshold" style={{ bottom: `${thresholdPct}%` }} />
+        <span className="studio-ticker-threshold" style={{ bottom: `${thresholdPct}%` }} />
       </div>
       <div className="flex items-center justify-between gap-2 text-2xs tabular-nums">
         <span className="font-medium text-muted-foreground">
@@ -138,7 +138,7 @@ export function PanelistCard({
     weightPct > 0 ? `${weightPct}%` : t('perient.studio.critique.unweighted', 'Advisory')
   return (
     <div
-      className="perient-studio-panelist flex flex-col gap-1.5"
+      className="studio-panelist flex flex-col gap-1.5"
       data-role={role}
       data-active={active ? 'true' : 'false'}
     >

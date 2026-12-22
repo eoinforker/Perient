@@ -1,12 +1,14 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import * as path from 'node:path'
 
-export const VOVEO_SECURITY_DIR = '.voveo/security'
-export const VOVEO_MAX_SARIF_BYTES = 2 * 1024 * 1024
-export const VOVEO_MAX_SECURITY_FINDINGS = 500
-export const VOVEO_SECURITY_DISCLAIMER =
+export const SECURITY_DIR = '.ceruden/security'
+/** Still read: earlier versions saved reports here. */
+export const LEGACY_SECURITY_DIRS = ['.perient/security', '.voveo/security'] as const
+export const MAX_SARIF_BYTES = 2 * 1024 * 1024
+export const MAX_SECURITY_FINDINGS = 500
+export const SECURITY_DISCLAIMER =
   'Static findings only — review evidence in context. No automated scan can prove code is vulnerability-free.'
 
 export const HYGIENE_MAX_FILES = 200
@@ -33,6 +35,7 @@ export const HYGIENE_IGNORED_DIRS: ReadonlySet<string> = new Set([
   '.next',
   'coverage',
   'target',
+  '.perient',
   '.voveo'
 ])
 
@@ -96,19 +99,19 @@ export const SKIPPED_LOCK_FILENAMES: ReadonlySet<string> = new Set([
   'uv.lock'
 ])
 
-export type VoveoSecuritySeverity = 'critical' | 'high' | 'medium' | 'low' | 'info'
-export type VoveoSecurityConfidence = 'high' | 'medium' | 'low'
-export type VoveoSecurityFindingStatus = 'confirmed' | 'hypothesis' | 'open'
+export type SecuritySeverity = 'critical' | 'high' | 'medium' | 'low' | 'info'
+export type SecurityConfidence = 'high' | 'medium' | 'low'
+export type SecurityFindingStatus = 'confirmed' | 'hypothesis' | 'open'
 
-export type VoveoSecurityFinding = {
+export type SecurityFinding = {
   readonly id: string
   readonly ruleId: string
   readonly title: string
   readonly summary: string
-  readonly severity: VoveoSecuritySeverity
+  readonly severity: SecuritySeverity
   readonly securitySeverityScore?: number
-  readonly confidence: VoveoSecurityConfidence
-  readonly status: VoveoSecurityFindingStatus
+  readonly confidence: SecurityConfidence
+  readonly status: SecurityFindingStatus
   readonly file: string
   readonly startLine?: number
   readonly endLine?: number
@@ -121,7 +124,7 @@ export type VoveoSecurityFinding = {
   readonly source: string
 }
 
-export type VoveoSecuritySummary = {
+export type SecuritySummary = {
   readonly total: number
   readonly bySeverity: {
     readonly critical: number
@@ -138,23 +141,23 @@ export type VoveoSecuritySummary = {
   readonly sources: string[]
 }
 
-export type VoveoSecurityLoadOptions = {
+export type SecurityLoadOptions = {
   readonly storeDir?: string
   readonly extraFiles?: readonly string[]
 }
 
-export type VoveoSecurityLoadResult = {
-  readonly findings: VoveoSecurityFinding[]
-  readonly summary: VoveoSecuritySummary
+export type SecurityLoadResult = {
+  readonly findings: SecurityFinding[]
+  readonly summary: SecuritySummary
   readonly sources: string[]
   readonly disclaimer: string
 }
 
-export type VoveoSarifImportResult = {
+export type SarifImportResult = {
   readonly savedPath: string
   readonly relativePath: string
   readonly findingCount: number
-  readonly findings: VoveoSecurityFinding[]
+  readonly findings: SecurityFinding[]
 }
 
 export type BrandIpCategory = 'secrets' | 'licenses' | 'metadata' | 'headers' | 'brand-tokens'
@@ -197,6 +200,6 @@ export type BrandIpAuditResult = {
   readonly note?: string
 }
 
-export function voveoSecurityDir(cwd: string): string {
-  return path.join(cwd, '.voveo', 'security')
+export function securityDir(cwd: string): string {
+  return path.join(cwd, '.ceruden', 'security')
 }

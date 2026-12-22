@@ -5,7 +5,7 @@ import type {
   FeedbackRequestFailure
 } from '../../../shared/feedback/feedback-submit-contract'
 
-// Perient does not host a feedback relay; leave empty so reports never post to upstream ceruden.com.
+// Ceruden does not host a feedback relay; leave empty so reports never post to upstream ceruden.com.
 export const FEEDBACK_API_URL = ''
 export const FEEDBACK_ISSUES_URL = 'https://github.com/eoinforker/ceruden/issues'
 export const FEEDBACK_UNCONFIGURED_ERROR = `In-app feedback submission is disabled. Please open an issue at ${FEEDBACK_ISSUES_URL}.`

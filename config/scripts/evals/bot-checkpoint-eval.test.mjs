@@ -1,4 +1,4 @@
-// Regression tests for Perient checkpoint eval frontmatter parsing, static extraction, and CLI guards.
+// Regression tests for Ceruden checkpoint eval frontmatter parsing, static extraction, and CLI guards.
 import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'

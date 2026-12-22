@@ -2,8 +2,8 @@
  * Adapted from raphaelsalaja/pond (`packages/ui/src/scroll-fade.ts`, `dom.ts`).
  * MIT License — Copyright (c) 2026 Raphael Salaja. See `resources/licenses/`.
  *
- * Drives `[data-perient-scroll-fade]` edge fades defined in `perient-tokens.css`.
- * Uses `data-perient-scroll-fade` to avoid colliding with Ceruden's existing
+ * Drives `[data-ceruden-scroll-fade]` edge fades defined in `ceruden-tokens.css`.
+ * Uses `data-ceruden-scroll-fade` to avoid colliding with Ceruden's existing
  * `[data-account-scroll-list][data-scroll-fade]` attribute contract.
  *
  * Why JS + rAF instead of scroll-driven CSS animations: `animation-timeline: scroll()`
@@ -12,7 +12,7 @@
 
 import { useCallback } from 'react'
 
-const SCROLL_FADE_ATTR = 'data-perient-scroll-fade'
+const SCROLL_FADE_ATTR = 'data-ceruden-scroll-fade'
 const SCROLL_FADE_SELECTOR = `[${SCROLL_FADE_ATTR}]`
 const DEFAULT_SIZE_PX = 24
 const XHTML_NS = 'http://www.w3.org/1999/xhtml'
@@ -56,7 +56,7 @@ function refresh(el: HTMLElement): void {
   if (!entry) {
     return
   }
-  const horizontal = el.dataset.perientScrollFade === 'horizontal'
+  const horizontal = el.dataset.cerudenScrollFade === 'horizontal'
   const pos = horizontal ? el.scrollLeft : el.scrollTop
   const max = Math.max(
     0,
@@ -94,7 +94,7 @@ function schedule(el: HTMLElement): void {
   })
 }
 
-/** Wires a single `[data-perient-scroll-fade]` element and returns a cleanup callback. */
+/** Wires a single `[data-ceruden-scroll-fade]` element and returns a cleanup callback. */
 export function observeScrollFade(el: HTMLElement): () => void {
   const existing = wired.get(el)
   if (existing) {
@@ -174,7 +174,7 @@ function scrollerOf(node: Node): HTMLElement | null {
 }
 
 /**
- * Observes a document or shadow root once and keeps every `[data-perient-scroll-fade]`
+ * Observes a document or shadow root once and keeps every `[data-ceruden-scroll-fade]`
  * descendant's `--sf-start`, `--sf-end`, and `data-fade-active` updated.
  * Returns a disposer that disconnects the root's observer.
  */
@@ -242,7 +242,7 @@ export function initScrollFade(root?: ParentNode): () => void {
   return dispose
 }
 
-/** React 19 ref callback that wires a single `[data-perient-scroll-fade]` element. */
+/** React 19 ref callback that wires a single `[data-ceruden-scroll-fade]` element. */
 export function useScrollFade<T extends HTMLElement = HTMLElement>(): (
   node: T | null
 ) => (() => void) | undefined {

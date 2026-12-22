@@ -1,7 +1,7 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
-import type { GpuNotebookRunnerId, VoveoModelRole } from './catalog'
+import type { GpuNotebookRunnerId, LocalModelRole } from './catalog'
 import {
   buildConfigMarkdownCell,
   buildInstallAndBridgeCells,
@@ -27,7 +27,7 @@ export type GenericGpuNotebookOptions = {
   readonly minVramGb?: number
   readonly baseUrl?: string
   readonly providerId?: string
-  readonly role?: VoveoModelRole
+  readonly role?: LocalModelRole
   readonly contextWindow?: number
   readonly maxTokens?: number
   readonly apiKeyEnvVar?: string
@@ -72,10 +72,10 @@ export function buildGenericGpuNotebook(
     role: options?.role
   })
 
-  const overviewCell = makeMarkdownCell('voveo-gpu-01-overview', [
-    `# Voveo Remote GPU Runner — ${spec.name}`,
+  const overviewCell = makeMarkdownCell('ceruden-gpu-01-overview', [
+    `# Ceruden Remote GPU Runner — ${spec.name}`,
     '',
-    'Use this notebook to serve a **user-chosen standard open-weight coding or design model** on a remote GPU runtime (for example, a Google Colab L4 24 GB instance or a similar CUDA host) and connect it to `$ voveo` / `omp`.',
+    'Use this notebook to serve a **user-chosen standard open-weight coding or design model** on a remote GPU runtime (for example, a Google Colab L4 24 GB instance or a similar CUDA host) and connect it to `omp`.',
     '',
     '| Setting | Value |',
     '| --- | --- |',
@@ -107,10 +107,10 @@ export function buildGenericGpuNotebook(
         name: 'python',
         version: '3.11'
       },
-      voveo: {
+      ceruden: {
         runner: spec.id,
         minVramGb,
-        generatedBy: 'voveo-harness-fleet'
+        generatedBy: 'ceruden-harness-fleet'
       }
     },
     cells: [

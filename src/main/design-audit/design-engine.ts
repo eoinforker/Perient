@@ -1,56 +1,50 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
-export { auditVoveoDtcgTokens } from './dtcg-audit'
+export { auditDtcgTokens } from './dtcg-audit'
 export { extractWorkspaceDtcgTokens } from './dtcg-extract'
+export { evaluateDesignJury, JURY_THRESHOLD, type JuryLaneScore, type JuryVerdict } from './jury'
 export {
-  evaluateVoveoDesignJury,
-  VOVEO_JURY_THRESHOLD,
-  type VoveoJuryLaneScore,
-  type VoveoJuryVerdict
-} from './jury'
-export {
-  clampVoveoElementPayload,
-  sanitizeVoveoUrl,
-  scrubVoveoText,
+  clampElementPayload,
+  sanitizeDesignUrl,
+  scrubDesignText,
   sliceSurrogateSafe,
-  type VoveoClampedElement
+  type ClampedElement
 } from './privacy-scrub'
 export {
-  compareVoveoDesignScans,
-  formatVoveoDesignDiffMarkdown,
-  formatVoveoDesignScanMarkdown,
-  loadVoveoScanBaseline,
-  saveVoveoScanBaseline,
-  voveoBaselinePath
+  compareDesignScans,
+  formatDesignDiffMarkdown,
+  formatDesignScanMarkdown,
+  loadScanBaseline,
+  saveScanBaseline
 } from './scan-baseline'
 export {
-  findVoveoDesignSkill,
-  renderVoveoDesignSkillPrompt,
-  VOVEO_DESIGN_SKILLS,
-  type VoveoDesignSkill,
-  type VoveoDesignSkillStage
+  findDesignSkill,
+  renderDesignSkillPrompt,
+  DESIGN_SKILLS,
+  type DesignSkill,
+  type DesignSkillStage
 } from './skills-registry'
 export {
   createDefaultDesignState,
-  DEFAULT_VOVEO_STAGE_URL,
-  formatVoveoAnnotationsMarkdown,
-  loadVoveoDesignState,
-  mutateVoveoDesignState,
-  saveVoveoDesignState,
-  voveoStatePath,
-  type VoveoDesignAnnotation,
-  type VoveoDesignMarkupShape,
-  type VoveoGuide,
-  type VoveoWorkspaceDesignState
+  DEFAULT_STAGE_URL,
+  formatAnnotationsMarkdown,
+  loadDesignState,
+  mutateDesignState,
+  saveDesignState,
+  designStatePath,
+  type DesignAnnotation,
+  type DesignMarkupShape,
+  type DesignGuide,
+  type WorkspaceDesignState
 } from './state-store'
 export type {
-  VoveoContrastPair,
-  VoveoDtcgAuditReport,
-  VoveoDtcgContrastCheck,
-  VoveoDtcgExtractionResult,
-  VoveoDtcgIssue,
-  VoveoWcagContrastResult
+  ContrastPair,
+  DtcgAuditReport,
+  DtcgContrastCheck,
+  DtcgExtractionResult,
+  DtcgIssue,
+  WcagContrastResult
 } from './token-types'
 export {
   checkWcagContrast,
@@ -59,8 +53,8 @@ export {
 } from './wcag-contrast'
 export { scanWorkspaceDesignSignals } from './workspace-scan'
 export type {
-  VoveoDesignScanDiff,
-  VoveoWorkspaceDesignScan,
-  VoveoWorkspaceFinding,
-  VoveoWorkspaceFindingKind
+  DesignScanDiff,
+  WorkspaceDesignScan,
+  WorkspaceFinding,
+  WorkspaceFindingKind
 } from './workspace-scan-types'

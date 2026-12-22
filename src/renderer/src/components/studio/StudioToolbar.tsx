@@ -154,43 +154,39 @@ export function StudioToolbar({
 
   return (
     <div
-      className="perient-studio-toolbar"
+      className="studio-toolbar"
       role="toolbar"
-      data-perient-studio-page={pageId}
+      data-ceruden-studio-page={pageId}
       aria-label={t('ceruden.studio.toolbarAria', 'Ceruden Studio toolbar')}
     >
       <div
-        className="perient-studio-segment"
+        className="studio-segment"
         role="group"
         aria-label={t('perient.studio.mode.groupAria', 'Studio mode')}
       >
         <button
           type="button"
-          className="perient-studio-seg-btn"
+          className="studio-seg-btn"
           aria-pressed={!canvasOpen && (mode === 'edit' || mode === 'select')}
           onClick={() => onModeChange('edit')}
         >
           <SlidersHorizontal className="size-3" />
           <span>{t('perient.studio.mode.edit', 'Edit')}</span>
-          {pendingEditCount > 0 ? (
-            <span className="perient-studio-count">{pendingEditCount}</span>
-          ) : null}
+          {pendingEditCount > 0 ? <span className="studio-count">{pendingEditCount}</span> : null}
         </button>
         <button
           type="button"
-          className="perient-studio-seg-btn"
+          className="studio-seg-btn"
           aria-pressed={!canvasOpen && mode === 'comment'}
           onClick={() => onModeChange('comment')}
         >
           <MessageSquare className="size-3" />
           <span>{t('perient.studio.mode.comment', 'Comment')}</span>
-          {openCommentCount > 0 ? (
-            <span className="perient-studio-count">{openCommentCount}</span>
-          ) : null}
+          {openCommentCount > 0 ? <span className="studio-count">{openCommentCount}</span> : null}
         </button>
         <button
           type="button"
-          className="perient-studio-seg-btn"
+          className="studio-seg-btn"
           aria-pressed={!canvasOpen && mode === 'critique'}
           onClick={() => onModeChange('critique')}
         >
@@ -202,7 +198,7 @@ export function StudioToolbar({
       <Separator orientation="vertical" className="shrink-0" />
 
       <div
-        className="perient-studio-segment"
+        className="studio-segment"
         role="group"
         aria-label={t('perient.studio.viewport.groupAria', 'Viewport presets')}
       >
@@ -210,7 +206,7 @@ export function StudioToolbar({
           <button
             key={item.id}
             type="button"
-            className="perient-studio-seg-btn"
+            className="studio-seg-btn"
             aria-pressed={viewport === item.id}
             aria-label={item.aria}
             onClick={() => onViewportChange(item.id)}
@@ -225,14 +221,14 @@ export function StudioToolbar({
         <>
           <Separator orientation="vertical" className="shrink-0" />
           <div
-            className="perient-studio-segment"
+            className="studio-segment"
             role="group"
             aria-label={t('ceruden.studio.toolsAria', 'Canvas tools')}
           >
             {onToggleRulers ? (
               <button
                 type="button"
-                className="perient-studio-seg-btn"
+                className="studio-seg-btn"
                 aria-pressed={rulersVisible}
                 onClick={onToggleRulers}
               >
@@ -243,7 +239,7 @@ export function StudioToolbar({
             {onToggleCanvas ? (
               <button
                 type="button"
-                className="perient-studio-seg-btn"
+                className="studio-seg-btn"
                 aria-pressed={canvasOpen}
                 onClick={onToggleCanvas}
               >

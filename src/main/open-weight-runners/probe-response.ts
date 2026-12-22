@@ -1,11 +1,11 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import { scrubSecurityLine } from '../security-hygiene/scrub-and-guards'
-import type { VoveoLocalRunnerId } from './catalog'
+import type { LocalRunnerId } from './catalog'
 import { MAX_PROBED_RUNNER_MODELS, stripControlChars } from './validation'
 
-export function extractProbedModels(runnerId: VoveoLocalRunnerId, payload: unknown): string[] {
+export function extractProbedModels(runnerId: LocalRunnerId, payload: unknown): string[] {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
     return []
   }

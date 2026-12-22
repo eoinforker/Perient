@@ -1,15 +1,15 @@
 // Adapted from nexu-io/open-design (Apache-2.0). Copyright 2026 Open Design contributors.
-// Modified for Perient (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
+// Modified for Ceruden (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
 // See resources/licenses/open-design/LICENSE for full license text.
 
-import { parseBridgeConsoleMessage, PERIENT_BRIDGE_PREFIX } from './bridge-parser'
-import { PERIENT_OVERRIDES_STYLE_ID } from './source-patches'
+import { parseBridgeConsoleMessage, STUDIO_BRIDGE_PREFIX } from './bridge-parser'
+import { STUDIO_OVERRIDES_STYLE_ID } from './source-patches'
 import { MANUAL_EDIT_STYLE_PROPS, type StudioToolMode } from './types'
 
-export { parseBridgeConsoleMessage, PERIENT_BRIDGE_PREFIX }
+export { parseBridgeConsoleMessage, STUDIO_BRIDGE_PREFIX }
 
-const BRIDGE_STYLE_ID = 'perient-studio-bridge-style'
-const BRIDGE_ROOT_ATTR = 'data-perient-studio-ui'
+const BRIDGE_STYLE_ID = 'ceruden-studio-bridge-style'
+const BRIDGE_ROOT_ATTR = 'data-ceruden-studio-ui'
 
 const BRIDGE_CSS = [
   '.ps-box{position:fixed;pointer-events:none;z-index:2147483645;box-sizing:border-box;display:none;}',
@@ -32,8 +32,8 @@ const BRIDGE_BODY_LINES = [
   'function isUi(el){return !!(el&&el.nodeType===1&&(el.hasAttribute(UI_ATTR)||(el.closest&&el.closest("["+UI_ATTR+"]"))));}',
   'function isActive(){return mode==="select"||mode==="edit"||mode==="comment";}',
   'function domPath(el){var p=[],n=el;while(n&&n!==document.body&&n!==document.documentElement){var par=n.parentElement;if(!par)break;var kids=Array.prototype.filter.call(par.children,function(c){return !isUi(c);});var i=kids.indexOf(n);p.unshift(i<0?0:i);n=par;}return p.length?"path-"+p.join("-"):"path-body";}',
-  'function ensureId(el){var e=el.getAttribute("data-perient-id");if(e)return e;var p=domPath(el);el.setAttribute("data-perient-id",p);return p;}',
-  'function selectorOf(el){var tag=(el.tagName||"div").toLowerCase();if(el.id&&/^[a-zA-Z_-][a-zA-Z0-9_-]*$/.test(el.id))return tag+"#"+el.id;var cls=typeof el.className==="string"?el.className.trim().split(/\\s+/).filter(function(c){return /^[a-zA-Z_-][a-zA-Z0-9_-]*$/.test(c);}).slice(0,2):[];return cls.length?tag+"."+cls.join("."):tag+"[data-perient-id=\\""+ensureId(el)+"\\"]";}',
+  'function ensureId(el){var e=el.getAttribute("data-ceruden-id");if(e)return e;var p=domPath(el);el.setAttribute("data-ceruden-id",p);return p;}',
+  'function selectorOf(el){var tag=(el.tagName||"div").toLowerCase();if(el.id&&/^[a-zA-Z_-][a-zA-Z0-9_-]*$/.test(el.id))return tag+"#"+el.id;var cls=typeof el.className==="string"?el.className.trim().split(/\\s+/).filter(function(c){return /^[a-zA-Z_-][a-zA-Z0-9_-]*$/.test(c);}).slice(0,2):[];return cls.length?tag+"."+cls.join("."):tag+"[data-ceruden-id=\\""+ensureId(el)+"\\"]";}',
   'function rectOf(el){var r=el.getBoundingClientRect();return{x:Math.round(r.left),y:Math.round(r.top),width:Math.round(r.width),height:Math.round(r.height)};}',
   'function isLeaf(el){return el.children.length===0&&((el.textContent||"").trim().length>0);}',
   'function kindOf(el){var t=(el.tagName||"").toLowerCase();if(t==="a")return"link";if(t==="img")return"image";return isLeaf(el)?"text":"container";}',
@@ -56,48 +56,48 @@ const BRIDGE_BODY_LINES = [
   'function onKeyUp(ev){if(ev.key==="Alt"){altHeld=false;syncGuides();}}',
   'function onBlur(){finishText(true);}',
   'document.addEventListener("pointermove",onMove,true);document.addEventListener("click",onClick,true);document.addEventListener("dblclick",onDbl,true);document.addEventListener("blur",onBlur,true);window.addEventListener("keydown",onKeyDown,true);window.addEventListener("keyup",onKeyUp,true);window.addEventListener("scroll",sync,true);window.addEventListener("resize",sync,true);',
-  'window.__perientStudio={setMode:function(n){finishText(true);mode=n;state.mode=n;if(!isActive())hov=null;sync();},applyText:function(id,val){var list=document.querySelectorAll("[data-perient-id]");for(var i=0;i<list.length;i++){if(list[i].getAttribute("data-perient-id")===id&&list[i].children.length===0){list[i].textContent=String(val);sync();return;}}},scanAnchors:function(){var all=document.querySelectorAll("[data-perient-id],h1,h2,h3,h4,p,a,button,label,li,span,section,article,header,main,footer,img"),out=[];for(var i=0;i<all.length&&out.length<250;i++){var el=all[i];if(isUi(el))continue;var c=textCtx(el);out.push({elementId:el.getAttribute("data-perient-id")||domPath(el),selector:selectorOf(el),path:domPath(el),textQuote:c.textQuote,textPrefix:c.textPrefix,textSuffix:c.textSuffix,rect:rectOf(el)});}emit({type:"anchors",candidates:out});},getState:function(){return Object.assign({},state);},destroy:function(){finishText(false);document.removeEventListener("pointermove",onMove,true);document.removeEventListener("click",onClick,true);document.removeEventListener("dblclick",onDbl,true);document.removeEventListener("blur",onBlur,true);window.removeEventListener("keydown",onKeyDown,true);window.removeEventListener("keyup",onKeyUp,true);window.removeEventListener("scroll",sync,true);window.removeEventListener("resize",sync,true);if(root.parentNode)root.parentNode.removeChild(root);if(styleEl.parentNode)styleEl.parentNode.removeChild(styleEl);var ov=document.getElementById(OVERRIDES_ID);if(ov&&ov.tagName==="STYLE"&&ov.hasAttribute(UI_ATTR)&&ov.parentNode)ov.parentNode.removeChild(ov);var ov2=document.querySelector("style["+UI_ATTR+"-overrides]");if(ov2&&ov2.parentNode)ov2.parentNode.removeChild(ov2);delete window.__perientStudio;}};',
+  'window.__cerudenStudio={setMode:function(n){finishText(true);mode=n;state.mode=n;if(!isActive())hov=null;sync();},applyText:function(id,val){var list=document.querySelectorAll("[data-ceruden-id]");for(var i=0;i<list.length;i++){if(list[i].getAttribute("data-ceruden-id")===id&&list[i].children.length===0){list[i].textContent=String(val);sync();return;}}},scanAnchors:function(){var all=document.querySelectorAll("[data-ceruden-id],h1,h2,h3,h4,p,a,button,label,li,span,section,article,header,main,footer,img"),out=[];for(var i=0;i<all.length&&out.length<250;i++){var el=all[i];if(isUi(el))continue;var c=textCtx(el);out.push({elementId:el.getAttribute("data-ceruden-id")||domPath(el),selector:selectorOf(el),path:domPath(el),textQuote:c.textQuote,textPrefix:c.textPrefix,textSuffix:c.textSuffix,rect:rectOf(el)});}emit({type:"anchors",candidates:out});},getState:function(){return Object.assign({},state);},destroy:function(){finishText(false);document.removeEventListener("pointermove",onMove,true);document.removeEventListener("click",onClick,true);document.removeEventListener("dblclick",onDbl,true);document.removeEventListener("blur",onBlur,true);window.removeEventListener("keydown",onKeyDown,true);window.removeEventListener("keyup",onKeyUp,true);window.removeEventListener("scroll",sync,true);window.removeEventListener("resize",sync,true);if(root.parentNode)root.parentNode.removeChild(root);if(styleEl.parentNode)styleEl.parentNode.removeChild(styleEl);var ov=document.getElementById(OVERRIDES_ID);if(ov&&ov.tagName==="STYLE"&&ov.hasAttribute(UI_ATTR)&&ov.parentNode)ov.parentNode.removeChild(ov);var ov2=document.querySelector("style["+UI_ATTR+"-overrides]");if(ov2&&ov2.parentNode)ov2.parentNode.removeChild(ov2);delete window.__cerudenStudio;}};',
   'emit({type:"ready"});return true;'
 ]
 
 /** Build a self-contained Electron webview bridge script with clean teardown and nonce tagging. */
-export function buildPerientEditBridgeScript(
+export function buildStudioEditBridgeScript(
   nonce: string,
   initialMode: StudioToolMode = 'edit'
 ): string {
   const header = [
     '(function(){',
     `var NONCE=${safeJson(nonce)};`,
-    `var PREFIX=${safeJson(PERIENT_BRIDGE_PREFIX)};`,
-    `var OVERRIDES_ID=${safeJson(PERIENT_OVERRIDES_STYLE_ID)};`,
+    `var PREFIX=${safeJson(STUDIO_BRIDGE_PREFIX)};`,
+    `var OVERRIDES_ID=${safeJson(STUDIO_OVERRIDES_STYLE_ID)};`,
     `var STYLE_ID=${safeJson(BRIDGE_STYLE_ID)};`,
     `var UI_ATTR=${safeJson(BRIDGE_ROOT_ATTR)};`,
     `var CSS_TEXT=${safeJson(BRIDGE_CSS)};`,
     `var STYLE_PROPS=${safeJson(MANUAL_EDIT_STYLE_PROPS)};`,
-    'if(window.__perientStudio&&typeof window.__perientStudio.destroy==="function"){window.__perientStudio.destroy();}',
+    'if(window.__cerudenStudio&&typeof window.__cerudenStudio.destroy==="function"){window.__cerudenStudio.destroy();}',
     `var mode=${safeJson(initialMode)},sel=null,hov=null,editEl=null,editOrig="",altHeld=false,state={mode:mode,selectedId:null};`
   ]
   return [...header, ...BRIDGE_BODY_LINES, '})();'].join('\n')
 }
 
-/** Build a script that installs or updates `#perient-manual-edit-overrides` via textContent. */
+/** Build a script that installs or updates `#ceruden-manual-edit-overrides` via textContent. */
 export function buildApplyOverridesScript(cssText: string): string {
   const attr = safeJson(BRIDGE_ROOT_ATTR)
-  return `(function(){var id=${safeJson(PERIENT_OVERRIDES_STYLE_ID)},css=${safeJson(cssText)},attr=${attr},byId=document.getElementById(id),el=(byId&&byId.tagName==="STYLE"&&byId.hasAttribute(attr))?byId:document.querySelector("style["+attr+"-overrides]");if(!css){if(el&&el.parentNode)el.parentNode.removeChild(el);return;}if(!el){el=document.createElement("style");if(!byId)el.id=id;el.setAttribute(attr,"1");el.setAttribute(attr+"-overrides","1");(document.head||document.documentElement).appendChild(el);}el.textContent=css;})();`
+  return `(function(){var id=${safeJson(STUDIO_OVERRIDES_STYLE_ID)},css=${safeJson(cssText)},attr=${attr},byId=document.getElementById(id),el=(byId&&byId.tagName==="STYLE"&&byId.hasAttribute(attr))?byId:document.querySelector("style["+attr+"-overrides]");if(!css){if(el&&el.parentNode)el.parentNode.removeChild(el);return;}if(!el){el=document.createElement("style");if(!byId)el.id=id;el.setAttribute(attr,"1");el.setAttribute(attr+"-overrides","1");(document.head||document.documentElement).appendChild(el);}el.textContent=css;})();`
 }
 
 export function buildSetBridgeModeScript(mode: StudioToolMode): string {
-  return `(function(){if(window.__perientStudio)window.__perientStudio.setMode(${safeJson(mode)});})();`
+  return `(function(){if(window.__cerudenStudio)window.__cerudenStudio.setMode(${safeJson(mode)});})();`
 }
 
 export function buildApplyTextScript(targetId: string, value: string): string {
-  return `(function(){if(window.__perientStudio)window.__perientStudio.applyText(${safeJson(targetId)},${safeJson(value)});})();`
+  return `(function(){if(window.__cerudenStudio)window.__cerudenStudio.applyText(${safeJson(targetId)},${safeJson(value)});})();`
 }
 
 export function buildScanAnchorsScript(): string {
-  return '(function(){if(window.__perientStudio)window.__perientStudio.scanAnchors();})();'
+  return '(function(){if(window.__cerudenStudio)window.__cerudenStudio.scanAnchors();})();'
 }
 
 export function buildDestroyBridgeScript(): string {
-  return '(function(){if(window.__perientStudio)window.__perientStudio.destroy();})();'
+  return '(function(){if(window.__cerudenStudio)window.__cerudenStudio.destroy();})();'
 }

@@ -1,5 +1,5 @@
 // Adapted from nexu-io/open-design (Apache-2.0). Copyright 2026 Open Design contributors.
-// Modified for Perient (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
+// Modified for Ceruden (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
 // See resources/licenses/open-design/LICENSE for full license text.
 
 import type { ManualEditRect } from '../edit-mode/types'

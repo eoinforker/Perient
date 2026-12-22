@@ -1,8 +1,5 @@
 import { Archive, FileUp, Palette, Plug } from 'lucide-react'
-import {
-  applyPerientAtmosphere,
-  PERIENT_ATMOSPHERES
-} from '@/app-shell/appearance/atmosphere'
+import { applyAtmosphere, ATMOSPHERES } from '@/app-shell/appearance/atmosphere'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import type { CmdJQuickAction } from '@/components/cmd-j/quick-actions'
 import { translate } from '@/i18n/i18n'
@@ -28,21 +25,21 @@ function atmosphereLabel(id: string, t: Translate): string {
   return known[id] ?? id.charAt(0).toUpperCase() + id.slice(1)
 }
 
-export type PerientQuickActionsOptions = Readonly<{
+export type CerudenQuickActionsOptions = Readonly<{
   mcpServersAvailable: boolean
   openImportChats?: () => void
   t?: Translate
 }>
 
-/** Command palette quick actions for live Perient desktop capabilities (no dead or no-op entries). */
-export function buildPerientQuickActions({
+/** Command palette quick actions for live Ceruden desktop capabilities (no dead or no-op entries). */
+export function buildCerudenQuickActions({
   mcpServersAvailable,
   openImportChats,
   t = translate
-}: PerientQuickActionsOptions): CmdJQuickAction[] {
+}: CerudenQuickActionsOptions): CmdJQuickAction[] {
   const actions: CmdJQuickAction[] = [
     {
-      id: 'perient-open-mcp-marketplace',
+      id: 'ceruden-open-mcp-marketplace',
       kind: 'action',
       title: t('perient.commandPalette.openMcpMarketplace', 'Ceruden: Open MCP Marketplace'),
       description: t(
@@ -51,12 +48,12 @@ export function buildPerientQuickActions({
       ),
       icon: Plug,
       verbKeywords: [
-        'perient mcp marketplace',
+        'ceruden mcp marketplace',
         'open mcp marketplace',
         'mcp marketplace',
         'mcp catalog',
         'mcp registry',
-        'perient mcp'
+        'ceruden mcp'
       ],
       isAvailable: () => (mcpServersAvailable ? AVAILABLE : CLIENT_UNSUPPORTED),
       run: async () => {
@@ -72,7 +69,7 @@ export function buildPerientQuickActions({
 
   if (openImportChats) {
     actions.push({
-      id: 'perient-import-chats',
+      id: 'ceruden-import-chats',
       kind: 'action',
       title: t('perient.commandPalette.importChats', 'Ceruden: Import Chats'),
       description: t(
@@ -81,7 +78,7 @@ export function buildPerientQuickActions({
       ),
       icon: FileUp,
       verbKeywords: [
-        'perient import chats',
+        'ceruden import chats',
         'import chats',
         'import conversations',
         'chatgpt import',
@@ -100,7 +97,7 @@ export function buildPerientQuickActions({
   }
 
   actions.push({
-    id: 'perient-open-ai-vault',
+    id: 'ceruden-open-ai-vault',
     kind: 'action',
     title: t('perient.commandPalette.openAiVault', 'Ceruden: Open AI Vault'),
     description: t(
@@ -108,7 +105,7 @@ export function buildPerientQuickActions({
       'Search saved and imported agent conversations in the sidebar.'
     ),
     icon: Archive,
-    verbKeywords: ['perient ai vault', 'open ai vault', 'ai vault', 'imported chats'],
+    verbKeywords: ['ceruden ai vault', 'open ai vault', 'ai vault', 'imported chats'],
     isAvailable: () => (isWebClientLocation() ? CLIENT_UNSUPPORTED : AVAILABLE),
     run: async () => {
       if (isWebClientLocation()) {
@@ -122,11 +119,11 @@ export function buildPerientQuickActions({
     }
   })
 
-  for (const atmosphere of PERIENT_ATMOSPHERES) {
+  for (const atmosphere of ATMOSPHERES) {
     const name = atmosphereLabel(atmosphere.id, t)
     const lower = name.toLowerCase()
     actions.push({
-      id: `perient-atmosphere-${atmosphere.id}`,
+      id: `ceruden-atmosphere-${atmosphere.id}`,
       kind: 'action',
       title: t('perient.commandPalette.switchAtmosphere', 'Ceruden: Switch Atmosphere: {{name}}', {
         name
@@ -138,12 +135,12 @@ export function buildPerientQuickActions({
       ),
       icon: Palette,
       verbKeywords: [
-        `perient atmosphere ${lower}`,
+        `ceruden atmosphere ${lower}`,
         `switch atmosphere ${lower}`,
-        `perient ${lower}`,
+        `ceruden ${lower}`,
         `atmosphere ${lower}`,
         'switch atmosphere',
-        'perient atmosphere',
+        'ceruden atmosphere',
         `theme ${lower}`
       ],
       isAvailable: () => AVAILABLE,
@@ -161,7 +158,7 @@ export function buildPerientQuickActions({
                 terminalColorOverridesLight: settings.terminalColorOverridesLight
               }
             : undefined
-        applyPerientAtmosphere(atmosphere.id, appStoreActions.updateSettings, {
+        applyAtmosphere(atmosphere.id, appStoreActions.updateSettings, {
           ...(settings?.theme !== undefined ? { currentTheme: settings.theme } : {}),
           ...(terminalSettings ? { terminalSettings } : {})
         })

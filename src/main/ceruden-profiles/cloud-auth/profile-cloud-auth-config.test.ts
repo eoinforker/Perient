@@ -35,20 +35,20 @@ describe('Ceruden cloud auth config read from the installed app environment', ()
     })
     expect(
       getCerudenCloudAuthConfig({
-        PERIENT_CLOUD_LOGIN_URL: 'https://login.perient.example',
-        PERIENT_CLOUD_RELAY_URL: 'https://relay.perient.example'
+        PERIENT_CLOUD_LOGIN_URL: 'https://login.ceruden.example',
+        PERIENT_CLOUD_RELAY_URL: 'https://relay.ceruden.example'
       })
     ).toMatchObject({
       configured: true,
       config: {
-        apiBaseUrl: 'https://login.perient.example',
-        relayDirectorUrl: 'https://relay.perient.example',
+        apiBaseUrl: 'https://login.ceruden.example',
+        relayDirectorUrl: 'https://relay.ceruden.example',
         clientId: 'ceruden-desktop'
       }
     })
     expect(
-      getCerudenPushGatewayUrl({ PERIENT_PUSH_GATEWAY_URL: 'https://push.perient.example' })
-    ).toBe('https://push.perient.example')
+      getCerudenPushGatewayUrl({ PERIENT_PUSH_GATEWAY_URL: 'https://push.ceruden.example' })
+    ).toBe('https://push.ceruden.example')
   })
 
   it('allows the dev overrides in an unpackaged host', () => {

@@ -10,7 +10,7 @@ import type { CSSProperties } from 'react'
 import { getIntlLocale, translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 import { GitHubIcon } from '@/components/icons/GitHubIcon'
-import { PerientMark } from '@/components/studio/CerudenMark'
+import { CerudenMark } from '@/components/studio/CerudenMark'
 import { formatTokens } from './usage-formatters'
 
 export type ClaudeShareData = {
@@ -137,9 +137,9 @@ export function getLegendItems(provider: 'claude' | 'codex', t: Translate = tran
   ]
 }
 
-export function PerientLogo(): React.JSX.Element {
+export function CerudenLogo(): React.JSX.Element {
   return (
-    <PerientMark
+    <CerudenMark
       width={26}
       height={26}
       style={
@@ -147,14 +147,12 @@ export function PerientLogo(): React.JSX.Element {
           color: '#ffffff',
           opacity: 0.9,
           verticalAlign: 'middle',
-          '--perient-mark-cutout': '#111111'
+          '--ceruden-mark-cutout': '#111111'
         } as CSSProperties
       }
     />
   )
 }
-
-export const CerudenLogo = PerientLogo
 
 export function BackgroundGlows(): React.JSX.Element {
   return (

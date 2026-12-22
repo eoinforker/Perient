@@ -1,8 +1,8 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
-import { sanitizeVoveoUrl } from '../design-audit/design-engine'
-import { VOVEO_MODEL_ROLES, type VoveoLocalRunnerId, type VoveoModelRole } from './catalog'
+import { sanitizeDesignUrl } from '../design-audit/design-engine'
+import { LOCAL_MODEL_ROLES, type LocalRunnerId, type LocalModelRole } from './catalog'
 import {
   hasAsciiControlChars,
   AWS_ACCESS_KEY_ID_RE,
@@ -12,7 +12,7 @@ import {
   formatYamlSafeScalar,
   isLocalRunnerId,
   isLoopbackRunnerUrl,
-  isVoveoModelRole,
+  isLocalModelRole,
   LOCAL_RUNNER_ENV_VAR_RE,
   LOCAL_RUNNER_MAP,
   LOCAL_RUNNER_MODEL_ID_RE,
@@ -26,7 +26,7 @@ import {
 } from './validation'
 
 export type LocalRunnerConfigInput = {
-  readonly runner: VoveoLocalRunnerId
+  readonly runner: LocalRunnerId
   readonly providerId?: string
   readonly baseUrl?: string
   readonly modelId: string
@@ -34,11 +34,11 @@ export type LocalRunnerConfigInput = {
   readonly contextWindow?: number
   readonly maxTokens?: number
   readonly apiKeyEnvVar?: string
-  readonly role?: VoveoModelRole
+  readonly role?: LocalModelRole
 }
 
 export type LocalRunnerConfigResult = {
-  readonly runner: VoveoLocalRunnerId
+  readonly runner: LocalRunnerId
   readonly providerId: string
   readonly modelId: string
   readonly baseUrl: string
@@ -82,7 +82,7 @@ export function buildLocalRunnerModelsYaml(input: LocalRunnerConfigInput): Local
     if (!trimmed || /\s/.test(trimmed) || trimmed.includes('\\')) {
       throw new Error('Invalid baseUrl: must be a non-empty http(s) URL without whitespace.')
     }
-    const sanitized = sanitizeVoveoUrl(trimmed).replace(/\/+$/, '')
+    const sanitized = sanitizeDesignUrl(trimmed).replace(/\/+$/, '')
     if (!sanitized || hasAsciiControlChars(sanitized) || /[\s"'#?\\]/.test(sanitized)) {
       throw new Error('Invalid baseUrl: must be a valid http(s) URL.')
     }
@@ -106,9 +106,9 @@ export function buildLocalRunnerModelsYaml(input: LocalRunnerConfigInput): Local
     apiKeyValue = isLoopback ? 'dummy' : spec.defaultApiKeyEnvVar
   }
 
-  const role: VoveoModelRole = input.role === undefined ? 'default' : input.role
-  if (!isVoveoModelRole(role)) {
-    throw new Error(`Invalid model role: expected one of ${VOVEO_MODEL_ROLES.join(', ')}.`)
+  const role: LocalModelRole = input.role === undefined ? 'default' : input.role
+  if (!isLocalModelRole(role)) {
+    throw new Error(`Invalid model role: expected one of ${LOCAL_MODEL_ROLES.join(', ')}.`)
   }
 
   const contextWindow = safeInt(
@@ -152,7 +152,7 @@ export function buildLocalRunnerModelsYaml(input: LocalRunnerConfigInput): Local
   const notes: string[] = [...spec.notes]
   if (input.apiKeyEnvVar !== undefined || !isLoopback) {
     notes.push(
-      `Export ${apiKeyValue} in your shell before running omp/voveo (never paste raw keys into models.yml; if unset, oh-my-pi sends the literal string).`
+      `Export ${apiKeyValue} in your shell before running omp (never paste raw keys into models.yml; if unset, oh-my-pi sends the literal string).`
     )
   } else {
     notes.push(

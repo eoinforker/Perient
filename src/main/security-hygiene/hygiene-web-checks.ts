@@ -1,8 +1,8 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import * as path from 'node:path'
-import type { VoveoWorkspaceDesignScan } from '../design-audit/design-engine'
+import type { WorkspaceDesignScan } from '../design-audit/design-engine'
 import { readContainedFileText } from './contained-fs'
 import {
   HYGIENE_MAX_FILE_BYTES,
@@ -21,7 +21,7 @@ export async function runWebAndTokenHygieneChecks(
   resolvedCwd: string,
   canonicalCwd: string,
   htmlFiles: readonly { readonly rel: string; readonly text: string }[],
-  designScan: VoveoWorkspaceDesignScan
+  designScan: WorkspaceDesignScan
 ): Promise<{
   readonly checks: BrandIpCheck[]
   readonly designSignals?: BrandIpDesignSignalsSummary

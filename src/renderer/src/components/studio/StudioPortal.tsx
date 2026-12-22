@@ -4,11 +4,11 @@ import type { BrowserViewportPresetId } from '../../../../shared/browser/workspa
 import type { StudioAnnotationSender } from './studio-agent-delivery'
 import type { BrowserPaneStudioController } from './useBrowserPaneStudio'
 
-const PerientStudioHost = lazy(() => import('./StudioHost'))
+const StudioHost = lazy(() => import('./StudioHost'))
 
 export { useBrowserPaneStudio } from './useBrowserPaneStudio'
 
-export function PerientStudioPortal({
+export function StudioPortal({
   studio,
   browserTab,
   workspaceId,
@@ -38,7 +38,7 @@ export function PerientStudioPortal({
   }
   return (
     <Suspense fallback={null}>
-      <PerientStudioHost
+      <StudioHost
         browserPageId={browserTab.id}
         workspaceId={workspaceId}
         worktreeId={worktreeId}

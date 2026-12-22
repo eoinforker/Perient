@@ -1,5 +1,5 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import { joinPrefix } from '../security-hygiene/token-prefix'
 
@@ -131,7 +131,7 @@ export function sliceSurrogateSafe(value: string, maxUnits: number): string {
   return value.slice(0, end)
 }
 
-export function sanitizeVoveoUrl(rawUrl: unknown): string {
+export function sanitizeDesignUrl(rawUrl: unknown): string {
   if (typeof rawUrl !== 'string' || !rawUrl.trim()) {
     return ''
   }
@@ -150,7 +150,7 @@ export function sanitizeVoveoUrl(rawUrl: unknown): string {
   }
 }
 
-export function scrubVoveoText(raw: unknown, maxLen: number): string {
+export function scrubDesignText(raw: unknown, maxLen: number): string {
   if (typeof raw !== 'string') {
     return ''
   }
@@ -168,7 +168,7 @@ export function scrubVoveoText(raw: unknown, maxLen: number): string {
   return clean.length <= maxLen ? clean : `${sliceSurrogateSafe(clean, maxLen)} (truncated)`
 }
 
-export type VoveoClampedElement = {
+export type ClampedElement = {
   readonly pageUrl: string
   readonly tag: string
   readonly selector: string
@@ -178,7 +178,7 @@ export type VoveoClampedElement = {
   readonly styles: Record<string, string>
 }
 
-export function clampVoveoElementPayload(raw: unknown): VoveoClampedElement | null {
+export function clampElementPayload(raw: unknown): ClampedElement | null {
   if (!raw || typeof raw !== 'object') {
     return null
   }
@@ -193,7 +193,7 @@ export function clampVoveoElementPayload(raw: unknown): VoveoClampedElement | nu
       if ((!lower.startsWith('aria-') && !SAFE_ATTRS.has(lower)) || typeof v !== 'string') {
         continue
       }
-      attributes[lower] = lower === 'href' ? sanitizeVoveoUrl(v) : scrubVoveoText(v, 240)
+      attributes[lower] = lower === 'href' ? sanitizeDesignUrl(v) : scrubDesignText(v, 240)
     }
   }
 
@@ -203,7 +203,7 @@ export function clampVoveoElementPayload(raw: unknown): VoveoClampedElement | nu
       if (!/^[a-zA-Z-]{1,40}$/.test(k) || typeof v !== 'string') {
         continue
       }
-      styles[k] = scrubVoveoText(v, 120)
+      styles[k] = scrubDesignText(v, 120)
     }
   }
 
@@ -211,14 +211,14 @@ export function clampVoveoElementPayload(raw: unknown): VoveoClampedElement | nu
     obj.source && typeof obj.source === 'object' ? (obj.source as Record<string, unknown>) : null
   const source =
     src && typeof src.file === 'string' && typeof src.line === 'number'
-      ? { file: scrubVoveoText(src.file, 240), line: Math.max(1, Math.round(src.line)) }
+      ? { file: scrubDesignText(src.file, 240), line: Math.max(1, Math.round(src.line)) }
       : undefined
 
   return {
-    pageUrl: sanitizeVoveoUrl(obj.pageUrl),
+    pageUrl: sanitizeDesignUrl(obj.pageUrl),
     tag,
-    selector: scrubVoveoText(obj.selector, 320),
-    text: scrubVoveoText(obj.text, 500),
+    selector: scrubDesignText(obj.selector, 320),
+    text: scrubDesignText(obj.text, 500),
     ...(source ? { source } : {}),
     attributes,
     styles

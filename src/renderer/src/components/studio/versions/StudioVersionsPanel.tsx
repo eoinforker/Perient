@@ -3,10 +3,7 @@ import { Layers } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { useTranslate } from '@/i18n/use-translate'
-import {
-  formatMakeVersionsBrief,
-  type SelectedElementSnapshot
-} from '../../../../../shared/studio'
+import { formatMakeVersionsBrief, type SelectedElementSnapshot } from '../../../../../shared/studio'
 
 const COUNTS = [2, 3, 5]
 
@@ -66,13 +63,13 @@ export function StudioVersionsPanel({
             <div
               role="group"
               aria-label={t('ceruden.studio.versions.howMany', 'How many')}
-              className="perient-studio-segment"
+              className="studio-segment"
             >
               {COUNTS.map((option) => (
                 <button
                   key={option}
                   type="button"
-                  className="perient-studio-seg-btn"
+                  className="studio-seg-btn"
                   aria-pressed={option === count}
                   onClick={() => setCount(option)}
                 >

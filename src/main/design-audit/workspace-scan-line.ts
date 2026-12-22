@@ -1,5 +1,5 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import { extractOpeningTag, isNonColorHexContext } from './workspace-scan-files'
 import {
@@ -15,15 +15,15 @@ import {
   TW_MAGIC_Z_RE,
   TW_MICRO_TEXT_RE,
   TW_OUTLINE_NONE_RE,
-  type VoveoWorkspaceFinding
+  type WorkspaceFinding
 } from './workspace-scan-types'
 
 export type WorkspaceScanBuckets = {
-  readonly rawHexDrift: VoveoWorkspaceFinding[]
-  readonly tailwindArbitrary: VoveoWorkspaceFinding[]
-  readonly missingAria: VoveoWorkspaceFinding[]
-  readonly layoutRisks: VoveoWorkspaceFinding[]
-  readonly placeholderCopy: VoveoWorkspaceFinding[]
+  readonly rawHexDrift: WorkspaceFinding[]
+  readonly tailwindArbitrary: WorkspaceFinding[]
+  readonly missingAria: WorkspaceFinding[]
+  readonly layoutRisks: WorkspaceFinding[]
+  readonly placeholderCopy: WorkspaceFinding[]
 }
 
 export type LineScanContext = {
@@ -103,10 +103,7 @@ export function scanColorAndSpacingDrift(
   }
 }
 
-export function scanAccessibilityLine(
-  ctx: LineScanContext,
-  missingAria: VoveoWorkspaceFinding[]
-): void {
+export function scanAccessibilityLine(ctx: LineScanContext, missingAria: WorkspaceFinding[]): void {
   const lineNum = ctx.index + 1
   if (missingAria.length < 30 && !ctx.isStylesheet) {
     const imgIdx = ctx.lineText.search(/<img\b/i)

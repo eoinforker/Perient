@@ -1,10 +1,10 @@
 /*
- * Scoped styles for Perient Studio (Design-Engineer inspector, anchored comments,
- * and Critique Theater). Uses only Ceruden / Perient CSS custom properties and contains
+ * Scoped styles for Ceruden Studio (Design-Engineer inspector, anchored comments,
+ * and Critique Theater). Uses only Ceruden / Ceruden CSS custom properties and contains
  * zero :has(), zero universal sibling combinators, and zero universal attribute rules.
  */
 
-.perient-studio-toolbar {
+.studio-toolbar {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -18,11 +18,11 @@
   scrollbar-width: none;
 }
 
-.perient-studio-toolbar::-webkit-scrollbar {
+.studio-toolbar::-webkit-scrollbar {
   display: none;
 }
 
-.perient-studio-drawer {
+.studio-drawer {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -36,10 +36,10 @@
   font-size: 12px;
   z-index: 20;
   pointer-events: auto;
-  box-shadow: var(--perient-shadow-raised, inset 1px 0 0 var(--border));
+  box-shadow: var(--ceruden-shadow-raised, inset 1px 0 0 var(--border));
 }
 
-.perient-studio-segment {
+.studio-segment {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -50,7 +50,7 @@
   flex-shrink: 0;
 }
 
-.perient-studio-seg-btn {
+.studio-seg-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -66,29 +66,29 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color 140ms var(--perient-ease-snap, cubic-bezier(0.22, 1, 0.36, 1)),
-    color 140ms var(--perient-ease-snap, cubic-bezier(0.22, 1, 0.36, 1));
+    background-color 140ms var(--ceruden-ease-snap, cubic-bezier(0.22, 1, 0.36, 1)),
+    color 140ms var(--ceruden-ease-snap, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.perient-studio-seg-btn:hover {
+.studio-seg-btn:hover {
   color: var(--foreground);
 }
 
-.perient-studio-seg-btn[aria-pressed='true'] {
+.studio-seg-btn[aria-pressed='true'] {
   background: var(--background);
   color: var(--foreground);
   box-shadow: var(
-    --perient-shadow-raised,
+    --ceruden-shadow-raised,
     0 1px 2px color-mix(in oklch, var(--foreground) 8%, transparent)
   );
 }
 
-.perient-studio-seg-btn:focus-visible {
+.studio-seg-btn:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: -1px;
 }
 
-.perient-studio-count {
+.studio-count {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -103,12 +103,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-.perient-studio-section {
+.studio-section {
   border-bottom: 1px solid var(--border);
   padding: 8px 12px;
 }
 
-.perient-studio-section-trigger {
+.studio-section-trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -126,24 +126,24 @@
   cursor: pointer;
 }
 
-.perient-studio-section-trigger:hover {
+.studio-section-trigger:hover {
   color: var(--foreground);
 }
 
-.perient-studio-section-trigger:focus-visible {
+.studio-section-trigger:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: -1px;
 }
 
-.perient-studio-chevron {
-  transition: transform 150ms var(--perient-ease-snap, cubic-bezier(0.22, 1, 0.36, 1));
+.studio-chevron {
+  transition: transform 150ms var(--ceruden-ease-snap, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.perient-studio-chevron[data-open='false'] {
+.studio-chevron[data-open='false'] {
   transform: rotate(-90deg);
 }
 
-.perient-studio-field-label {
+.studio-field-label {
   display: block;
   font-size: 10px;
   font-weight: 500;
@@ -151,8 +151,8 @@
   margin-bottom: 3px;
 }
 
-.perient-studio-input,
-.perient-studio-select {
+.studio-input,
+.studio-select {
   width: 100%;
   height: 26px;
   min-width: 0;
@@ -164,67 +164,67 @@
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   outline: none;
-  transition: border-color 140ms var(--perient-ease-snap, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: border-color 140ms var(--ceruden-ease-snap, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.perient-studio-input:focus-visible,
-.perient-studio-select:focus-visible {
+.studio-input:focus-visible,
+.studio-select:focus-visible {
   border-color: var(--ring);
 }
 
-.perient-studio-input-mono {
+.studio-input-mono {
   font-family: var(--font-mono);
   font-size: 10.5px;
 }
 
-.perient-studio-quad {
+.studio-quad {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
 }
 
-.perient-studio-quad-cell {
+.studio-quad-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
 }
 
-.perient-studio-quad-axis {
+.studio-quad-axis {
   font-size: 9px;
   font-weight: 600;
   color: var(--muted-foreground);
   text-transform: uppercase;
 }
 
-.perient-studio-quad-input {
+.studio-quad-input {
   text-align: center;
   padding: 0 3px;
 }
 
-.perient-studio-color-row {
+.studio-color-row {
   display: flex;
   align-items: center;
   gap: 5px;
 }
 
-.perient-studio-swatch {
+.studio-swatch {
   position: relative;
   width: 24px;
   height: 24px;
   flex-shrink: 0;
   border-radius: 5px;
   border: 1px solid var(--border);
-  background-color: var(--perient-swatch, transparent);
+  background-color: var(--ceruden-swatch, transparent);
   overflow: hidden;
 }
 
-.perient-studio-swatch:focus-within {
+.studio-swatch:focus-within {
   outline: 2px solid var(--ring);
   outline-offset: 1px;
 }
 
-.perient-studio-swatch-input {
+.studio-swatch-input {
   position: absolute;
   inset: -4px;
   width: 32px;
@@ -233,7 +233,7 @@
   cursor: pointer;
 }
 
-.perient-studio-pin-badge {
+.studio-pin-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -249,24 +249,24 @@
   flex-shrink: 0;
 }
 
-.perient-studio-thread-card {
+.studio-thread-card {
   border: 1px solid var(--border);
   border-radius: 9px;
   background: var(--background);
   padding: 9px 10px;
-  transition: border-color 140ms var(--perient-ease-snap, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: border-color 140ms var(--ceruden-ease-snap, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.perient-studio-thread-card[data-active='true'] {
+.studio-thread-card[data-active='true'] {
   border-color: var(--primary);
 }
 
-.perient-studio-thread-card:focus-visible {
+.studio-thread-card:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: -1px;
 }
 
-.perient-studio-quote {
+.studio-quote {
   border-left: 2px solid var(--border);
   padding-left: 7px;
   color: var(--muted-foreground);
@@ -274,14 +274,14 @@
   font-style: italic;
 }
 
-.perient-studio-ticker {
+.studio-ticker {
   border: 1px solid var(--border);
   border-radius: 9px;
   background: var(--background);
   padding: 9px 10px;
 }
 
-.perient-studio-ticker-bars {
+.studio-ticker-bars {
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -292,20 +292,20 @@
   border-bottom: 1px solid var(--border);
 }
 
-.perient-studio-ticker-bar {
+.studio-ticker-bar {
   flex: 1;
   min-width: 14px;
   max-width: 40px;
   border-radius: 3px 3px 0 0;
   background: color-mix(in oklch, var(--status-warning) 75%, var(--background));
-  transition: height 200ms var(--perient-ease-snap, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: height 200ms var(--ceruden-ease-snap, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.perient-studio-ticker-bar[data-meets-threshold='true'] {
+.studio-ticker-bar[data-meets-threshold='true'] {
   background: var(--status-success);
 }
 
-.perient-studio-ticker-threshold {
+.studio-ticker-threshold {
   position: absolute;
   left: 0;
   right: 0;
@@ -314,70 +314,70 @@
   pointer-events: none;
 }
 
-.perient-studio-panelist {
-  --perient-role-tint: var(--primary);
-  border: 1px solid color-mix(in oklch, var(--perient-role-tint) 24%, var(--border));
-  border-left: 3px solid var(--perient-role-tint);
+.studio-panelist {
+  --ceruden-role-tint: var(--primary);
+  border: 1px solid color-mix(in oklch, var(--ceruden-role-tint) 24%, var(--border));
+  border-left: 3px solid var(--ceruden-role-tint);
   border-radius: 8px;
   background: var(--background);
   padding: 8px 9px;
 }
 
-.perient-studio-panelist[data-role='designer'] {
-  --perient-role-tint: var(--muted-foreground);
+.studio-panelist[data-role='designer'] {
+  --ceruden-role-tint: var(--muted-foreground);
 }
 
-.perient-studio-panelist[data-role='critic'] {
-  --perient-role-tint: var(--primary);
+.studio-panelist[data-role='critic'] {
+  --ceruden-role-tint: var(--primary);
 }
 
-.perient-studio-panelist[data-role='brand'] {
-  --perient-role-tint: var(--status-warning);
+.studio-panelist[data-role='brand'] {
+  --ceruden-role-tint: var(--status-warning);
 }
 
-.perient-studio-panelist[data-role='a11y'] {
-  --perient-role-tint: var(--status-success);
+.studio-panelist[data-role='a11y'] {
+  --ceruden-role-tint: var(--status-success);
 }
 
-.perient-studio-panelist[data-role='copy'] {
-  --perient-role-tint: var(--theme-accent, var(--foreground));
+.studio-panelist[data-role='copy'] {
+  --ceruden-role-tint: var(--theme-accent, var(--foreground));
 }
 
-.perient-studio-panelist[data-active='true'] {
-  background: color-mix(in oklch, var(--perient-role-tint) 7%, var(--background));
+.studio-panelist[data-active='true'] {
+  background: color-mix(in oklch, var(--ceruden-role-tint) 7%, var(--background));
 }
 
-.perient-studio-banner {
+.studio-banner {
   border: 1px solid var(--border);
   border-radius: 9px;
   padding: 8px 10px;
   font-size: 11px;
 }
 
-.perient-studio-banner[data-phase='pending'] {
+.studio-banner[data-phase='pending'] {
   border-color: color-mix(in oklch, var(--primary) 35%, var(--border));
   background: color-mix(in oklch, var(--primary) 7%, var(--background));
 }
 
-.perient-studio-banner[data-phase='shipped'] {
+.studio-banner[data-phase='shipped'] {
   border-color: var(--status-success);
   background: color-mix(in oklch, var(--status-success) 10%, var(--background));
 }
 
-.perient-studio-banner[data-phase='interrupted'],
-.perient-studio-banner[data-phase='degraded'],
-.perient-studio-banner[data-phase='below_threshold'],
-.perient-studio-banner[data-phase='timed_out'] {
+.studio-banner[data-phase='interrupted'],
+.studio-banner[data-phase='degraded'],
+.studio-banner[data-phase='below_threshold'],
+.studio-banner[data-phase='timed_out'] {
   border-color: var(--status-warning);
   background: color-mix(in oklch, var(--status-warning) 10%, var(--background));
 }
 
-.perient-studio-banner[data-phase='failed'] {
+.studio-banner[data-phase='failed'] {
   border-color: var(--destructive);
   background: color-mix(in oklch, var(--destructive) 10%, var(--background));
 }
 
-.perient-studio-footer {
+.studio-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

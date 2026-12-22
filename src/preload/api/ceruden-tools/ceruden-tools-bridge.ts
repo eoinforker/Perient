@@ -2,41 +2,41 @@ import { ipcRenderer } from 'electron'
 import type { PreloadApi } from '../../api-types'
 import type {
   CerudenCloudProvider,
-  PerientDesignAuditArgs,
-  PerientShoulderCreateArgs,
-  PerientTailscaleStartArgs
+  CerudenDesignAuditArgs,
+  CerudenShoulderCreateArgs,
+  CerudenTailscaleStartArgs
 } from './ceruden-tools-api'
 
-export const perientToolsApi = {
+export const cerudenToolsApi = {
   tailscale: {
-    getStatus: () => ipcRenderer.invoke('perient:tailscale:getStatus'),
-    start: (args?: PerientTailscaleStartArgs) =>
-      ipcRenderer.invoke('perient:tailscale:start', args),
-    stop: () => ipcRenderer.invoke('perient:tailscale:stop')
+    getStatus: () => ipcRenderer.invoke('ceruden-tools:tailscale:getStatus'),
+    start: (args?: CerudenTailscaleStartArgs) =>
+      ipcRenderer.invoke('ceruden-tools:tailscale:start', args),
+    stop: () => ipcRenderer.invoke('ceruden-tools:tailscale:stop')
   },
   shoulder: {
-    listSessions: () => ipcRenderer.invoke('perient:shoulder:listSessions'),
-    createSession: (args: PerientShoulderCreateArgs) =>
-      ipcRenderer.invoke('perient:shoulder:createSession', args),
-    revokeSession: (id: string) => ipcRenderer.invoke('perient:shoulder:revokeSession', id),
-    getAuditLog: () => ipcRenderer.invoke('perient:shoulder:getAuditLog')
+    listSessions: () => ipcRenderer.invoke('ceruden-tools:shoulder:listSessions'),
+    createSession: (args: CerudenShoulderCreateArgs) =>
+      ipcRenderer.invoke('ceruden-tools:shoulder:createSession', args),
+    revokeSession: (id: string) => ipcRenderer.invoke('ceruden-tools:shoulder:revokeSession', id),
+    getAuditLog: () => ipcRenderer.invoke('ceruden-tools:shoulder:getAuditLog')
   },
-  runDesignAudit: (args: PerientDesignAuditArgs) =>
-    ipcRenderer.invoke('perient:design:runAudit', args),
+  runDesignAudit: (args: CerudenDesignAuditArgs) =>
+    ipcRenderer.invoke('ceruden-tools:design:runAudit', args),
   runners: {
-    listCatalog: () => ipcRenderer.invoke('perient:runners:listCatalog'),
+    listCatalog: () => ipcRenderer.invoke('ceruden-tools:runners:listCatalog'),
     probe: (args: { id: string; baseUrl?: string }) =>
-      ipcRenderer.invoke('perient:runners:probe', args),
+      ipcRenderer.invoke('ceruden-tools:runners:probe', args),
     generateColabNotebook: (args: { modelId: string; quantization?: string }) =>
-      ipcRenderer.invoke('perient:runners:generateColabNotebook', args),
+      ipcRenderer.invoke('ceruden-tools:runners:generateColabNotebook', args),
     renderModelsYaml: (args: { runnerId: string; baseUrl: string; modelIds: readonly string[] }) =>
-      ipcRenderer.invoke('perient:runners:renderModelsYaml', args)
+      ipcRenderer.invoke('ceruden-tools:runners:renderModelsYaml', args)
   },
   hygiene: {
     runAudit: (args: { workspacePath: string }) =>
-      ipcRenderer.invoke('perient:hygiene:runAudit', args),
+      ipcRenderer.invoke('ceruden-tools:hygiene:runAudit', args),
     exportSarif: (args: { workspacePath: string }) =>
-      ipcRenderer.invoke('perient:hygiene:exportSarif', args)
+      ipcRenderer.invoke('ceruden-tools:hygiene:exportSarif', args)
   },
   studio: {
     applySourcePatch: (args: {
@@ -46,26 +46,26 @@ export const perientToolsApi = {
       search: string
       replace: string
       snapshotId?: string
-    }) => ipcRenderer.invoke('perient:studio:applySourcePatch', args),
+    }) => ipcRenderer.invoke('ceruden-tools:studio:applySourcePatch', args),
     undoSourcePatch: (args: { workspacePath: string; snapshotId: string }) =>
-      ipcRenderer.invoke('perient:studio:undoSourcePatch', args),
+      ipcRenderer.invoke('ceruden-tools:studio:undoSourcePatch', args),
     listSnapshots: (args: { workspacePath: string }) =>
-      ipcRenderer.invoke('perient:studio:listSnapshots', args),
+      ipcRenderer.invoke('ceruden-tools:studio:listSnapshots', args),
     saveDesignRules: (args: { workspacePath: string; rulesMarkdown: string }) =>
-      ipcRenderer.invoke('perient:studio:saveDesignRules', args)
+      ipcRenderer.invoke('ceruden-tools:studio:saveDesignRules', args)
   },
   canvas: {
     promoteToVite: (args: { targetDir: string; projectName: string; html: string; css?: string }) =>
-      ipcRenderer.invoke('perient:canvas:promoteToVite', args)
+      ipcRenderer.invoke('ceruden-tools:canvas:promoteToVite', args)
   },
   cloud: {
-    getStatus: () => ipcRenderer.invoke('perient:cloud:getStatus'),
+    getStatus: () => ipcRenderer.invoke('ceruden-tools:cloud:getStatus'),
     createSandbox: (args: {
       name: string
       repoUrl?: string
       region?: string
       provider?: CerudenCloudProvider
-    }) => ipcRenderer.invoke('perient:cloud:createSandbox', args),
-    stopSandbox: (id: string) => ipcRenderer.invoke('perient:cloud:stopSandbox', id)
+    }) => ipcRenderer.invoke('ceruden-tools:cloud:createSandbox', args),
+    stopSandbox: (id: string) => ipcRenderer.invoke('ceruden-tools:cloud:stopSandbox', id)
   }
-} satisfies NonNullable<PreloadApi['perient']>
+} satisfies NonNullable<PreloadApi['cerudenTools']>

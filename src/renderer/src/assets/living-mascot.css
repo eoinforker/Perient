@@ -1,6 +1,6 @@
 /* Mascots that blink, tip toward --look-x and hop under the pointer. */
 .onboarding-crew-member {
-  transition: translate var(--perient-duration-bounce) var(--perient-ease-bounce);
+  transition: translate var(--ceruden-duration-bounce) var(--ceruden-ease-bounce);
 }
 .living-mascot {
   transform-origin: 50% 100%;
@@ -11,7 +11,7 @@
     translate 200ms ease-out;
 }
 .living-mascot:hover {
-  animation: living-mascot-hop 420ms var(--perient-ease-pond);
+  animation: living-mascot-hop 420ms var(--ceruden-ease-pond);
 }
 .living-mascot-lid {
   position: absolute;

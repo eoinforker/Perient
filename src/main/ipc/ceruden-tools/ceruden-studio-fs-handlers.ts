@@ -167,7 +167,7 @@ export function registerCerudenStudioFsHandlers(
 ): void {
   const snapshotsByWorkspace = new Map<string, StoredSnapshot[]>()
 
-  ipc.handle('perient:studio:applySourcePatch', async (_event, rawArgs?: unknown) => {
+  ipc.handle('ceruden-tools:studio:applySourcePatch', async (_event, rawArgs?: unknown) => {
     if (
       !isRecord(rawArgs) ||
       typeof rawArgs.workspacePath !== 'string' ||
@@ -231,7 +231,7 @@ export function registerCerudenStudioFsHandlers(
     }
   })
 
-  ipc.handle('perient:studio:undoSourcePatch', async (_event, rawArgs?: unknown) => {
+  ipc.handle('ceruden-tools:studio:undoSourcePatch', async (_event, rawArgs?: unknown) => {
     if (
       !isRecord(rawArgs) ||
       typeof rawArgs.workspacePath !== 'string' ||
@@ -255,7 +255,7 @@ export function registerCerudenStudioFsHandlers(
     return { restored: true, filePath: targetFile }
   })
 
-  ipc.handle('perient:studio:listSnapshots', async (_event, rawArgs?: unknown) => {
+  ipc.handle('ceruden-tools:studio:listSnapshots', async (_event, rawArgs?: unknown) => {
     if (!isRecord(rawArgs) || typeof rawArgs.workspacePath !== 'string') {
       throw new Error('listSnapshots requires a workspacePath string.')
     }
@@ -273,7 +273,7 @@ export function registerCerudenStudioFsHandlers(
     )
   })
 
-  ipc.handle('perient:studio:saveDesignRules', async (_event, rawArgs?: unknown) => {
+  ipc.handle('ceruden-tools:studio:saveDesignRules', async (_event, rawArgs?: unknown) => {
     if (
       !isRecord(rawArgs) ||
       typeof rawArgs.workspacePath !== 'string' ||

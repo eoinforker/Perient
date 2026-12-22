@@ -3,7 +3,7 @@ import {
   buildApplyOverridesScript,
   buildApplyTextScript,
   buildDestroyBridgeScript,
-  buildPerientEditBridgeScript,
+  buildStudioEditBridgeScript,
   buildResetElementPatch,
   buildRuntimeOverridesCss,
   buildStylePatch,
@@ -22,7 +22,7 @@ import {
   getCritiqueScoreHistory,
   MANUAL_EDIT_STYLE_PROPS,
   parseBridgeConsoleMessage,
-  PERIENT_BRIDGE_PREFIX,
+  STUDIO_BRIDGE_PREFIX,
   pushEditPatch,
   redoEditPatch,
   resolveAnchorStatus,
@@ -34,7 +34,7 @@ import {
   type CommentThread
 } from '../index'
 
-describe('perient studio core — edit-mode', () => {
+describe('studio core — edit-mode', () => {
   it('exposes exactly 36 curated style properties and viewport presets', () => {
     expect(MANUAL_EDIT_STYLE_PROPS).toHaveLength(36)
     expect(new Set(MANUAL_EDIT_STYLE_PROPS).size).toBe(36)
@@ -90,7 +90,7 @@ describe('perient studio core — edit-mode', () => {
     expect(countPendingEdits(history.present)).toBe(2)
 
     const css = buildRuntimeOverridesCss(history.present)
-    expect(css).toContain('[data-perient-id="path-0-2"]')
+    expect(css).toContain('[data-ceruden-id="path-0-2"]')
     expect(css).toContain('button.cta')
     expect(css).toContain('border-radius: 12px !important;')
     expect(css).toContain('padding-left: 20px !important;')
@@ -140,32 +140,32 @@ describe('perient studio core — edit-mode', () => {
   })
 
   it('builds safe bridge scripts and strictly validates console messages with nonce', () => {
-    const script = buildPerientEditBridgeScript('nonce-123', 'edit')
+    const script = buildStudioEditBridgeScript('nonce-123', 'edit')
     expect(script).toContain('"nonce-123"')
-    expect(script).toContain('__perientStudio')
+    expect(script).toContain('__cerudenStudio')
     expect(script).not.toContain('new Function')
 
     const overrideScript = buildApplyOverridesScript('a{color:red}')
-    expect(overrideScript).toContain('perient-manual-edit-overrides')
+    expect(overrideScript).toContain('ceruden-manual-edit-overrides')
     expect(overrideScript).toContain('textContent')
 
     expect(parseBridgeConsoleMessage('unrelated log', 'nonce-123')).toBeNull()
-    expect(parseBridgeConsoleMessage(`${PERIENT_BRIDGE_PREFIX}{invalid`, 'nonce-123')).toBeNull()
+    expect(parseBridgeConsoleMessage(`${STUDIO_BRIDGE_PREFIX}{invalid`, 'nonce-123')).toBeNull()
     expect(
       parseBridgeConsoleMessage(
-        `${PERIENT_BRIDGE_PREFIX}${JSON.stringify({ nonce: 'wrong', type: 'ready' })}`,
+        `${STUDIO_BRIDGE_PREFIX}${JSON.stringify({ nonce: 'wrong', type: 'ready' })}`,
         'nonce-123'
       )
     ).toBeNull()
     expect(
       parseBridgeConsoleMessage(
-        `${PERIENT_BRIDGE_PREFIX}${JSON.stringify({ nonce: 'nonce-123', type: 'ready' })}`,
+        `${STUDIO_BRIDGE_PREFIX}${JSON.stringify({ nonce: 'nonce-123', type: 'ready' })}`,
         'nonce-123'
       )
     ).toEqual({ nonce: 'nonce-123', type: 'ready' })
     expect(
       parseBridgeConsoleMessage(
-        `${PERIENT_BRIDGE_PREFIX}${JSON.stringify({
+        `${STUDIO_BRIDGE_PREFIX}${JSON.stringify({
           nonce: 'nonce-123',
           type: 'text-commit',
           targetId: 'path-0',
@@ -184,7 +184,7 @@ describe('perient studio core — edit-mode', () => {
   })
 })
 
-describe('perient studio core — anchored comments', () => {
+describe('studio core — anchored comments', () => {
   const baseAnchor: CommentAnchor = {
     elementId: 'path-0-2',
     selector: 'button.cta',
@@ -285,7 +285,7 @@ describe('perient studio core — anchored comments', () => {
   })
 })
 
-describe('perient studio core — critique theater reducer', () => {
+describe('studio core — critique theater reducer', () => {
   it('computes weighted composite matching frozen v1 weights', () => {
     expect(CRITIQUE_ROLE_WEIGHTS).toEqual({
       designer: 0,
@@ -423,7 +423,7 @@ describe('perient studio core — critique theater reducer', () => {
     expect(escapeCssAttrValue('a</style>b"c')).toBe('a/styleb\\"c')
 
     const parsedSelect = parseBridgeConsoleMessage(
-      `${PERIENT_BRIDGE_PREFIX}${JSON.stringify({
+      `${STUDIO_BRIDGE_PREFIX}${JSON.stringify({
         nonce: 'n',
         type: 'select',
         element: {
@@ -446,7 +446,7 @@ describe('perient studio core — critique theater reducer', () => {
       expect(parsedSelect.element.styles.backgroundColor).toBe('#fff')
     }
 
-    const huge = `${PERIENT_BRIDGE_PREFIX}${' '.repeat(270_000)}{}`
+    const huge = `${STUDIO_BRIDGE_PREFIX}${' '.repeat(270_000)}{}`
     expect(parseBridgeConsoleMessage(huge, 'n')).toBeNull()
 
     const manyCandidates = Array.from({ length: 300 }, (_, i) => ({
@@ -457,7 +457,7 @@ describe('perient studio core — critique theater reducer', () => {
       rect: { x: 0, y: i, width: 10, height: 10 }
     }))
     const parsedAnchors = parseBridgeConsoleMessage(
-      `${PERIENT_BRIDGE_PREFIX}${JSON.stringify({ nonce: 'n', type: 'anchors', candidates: manyCandidates })}`,
+      `${STUDIO_BRIDGE_PREFIX}${JSON.stringify({ nonce: 'n', type: 'anchors', candidates: manyCandidates })}`,
       'n'
     )
     expect(parsedAnchors?.type).toBe('anchors')
@@ -465,7 +465,7 @@ describe('perient studio core — critique theater reducer', () => {
       expect(parsedAnchors.candidates).toHaveLength(250)
     }
 
-    const bridge = buildPerientEditBridgeScript('n', 'edit')
+    const bridge = buildStudioEditBridgeScript('n', 'edit')
     expect(bridge).toContain('children.length===0')
     expect(buildApplyOverridesScript('a{color:red}')).toContain('tagName==="STYLE"')
     expect(buildApplyTextScript('p', 'hi')).toContain('applyText')

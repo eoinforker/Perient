@@ -65,7 +65,9 @@ function configuredDefaultSignInOrigin(): string | null {
     return null
   }
   const raw =
+    process.env.EXPO_PUBLIC_CERUDEN_CLOUD_LOGIN_URL?.trim() ||
     process.env.EXPO_PUBLIC_PERIENT_CLOUD_LOGIN_URL?.trim() ||
+    process.env.CERUDEN_CLOUD_LOGIN_URL?.trim() ||
     process.env.PERIENT_CLOUD_LOGIN_URL?.trim() ||
     process.env.CERUDEN_CLOUD_API_URL?.trim()
   if (!raw) {

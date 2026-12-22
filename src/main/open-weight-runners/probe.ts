@@ -1,8 +1,8 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
-import { sanitizeVoveoUrl } from '../design-audit/design-engine'
-import { VOVEO_LOCAL_RUNNERS, type LocalRunnerSpec, type VoveoLocalRunnerId } from './catalog'
+import { sanitizeDesignUrl } from '../design-audit/design-engine'
+import { LOCAL_RUNNERS, type LocalRunnerSpec, type LocalRunnerId } from './catalog'
 import { extractProbedModels, readBoundedResponseJson } from './probe-response'
 import {
   DEFAULT_LOCAL_RUNNER_PROBE_TIMEOUT_MS,
@@ -23,7 +23,7 @@ export type LocalRunnerFetchFn = (
 ) => Promise<Response>
 
 export type LocalRunnerProbeResult = {
-  readonly id: VoveoLocalRunnerId
+  readonly id: LocalRunnerId
   readonly name: string
   readonly baseUrl: string
   readonly probeUrl: string
@@ -36,9 +36,9 @@ export type LocalRunnerProbeResult = {
 
 export type ProbeLocalRunnersOptions = {
   readonly timeoutMs?: number
-  readonly runners?: readonly VoveoLocalRunnerId[]
+  readonly runners?: readonly LocalRunnerId[]
   readonly fetchFn?: LocalRunnerFetchFn
-  readonly baseUrls?: Partial<Record<VoveoLocalRunnerId, string>>
+  readonly baseUrls?: Partial<Record<LocalRunnerId, string>>
 }
 
 async function probeSingleLocalRunner(
@@ -53,7 +53,7 @@ async function probeSingleLocalRunner(
   let baseUrl = spec.defaultBaseUrl
   if (options.hasOverride) {
     const raw = options.rawOverride
-    const displayBase = typeof raw === 'string' ? sanitizeVoveoUrl(raw).replace(/\/+$/, '') : ''
+    const displayBase = typeof raw === 'string' ? sanitizeDesignUrl(raw).replace(/\/+$/, '') : ''
     if (
       typeof raw !== 'string' ||
       !isLoopbackRunnerUrl(raw) ||
@@ -225,7 +225,7 @@ export async function probeLocalRunners(
 
   let targets: readonly LocalRunnerSpec[]
   if (options?.runners !== undefined) {
-    const seen = new Set<VoveoLocalRunnerId>()
+    const seen = new Set<LocalRunnerId>()
     const selected: LocalRunnerSpec[] = []
     for (const candidate of options.runners) {
       if (!isLocalRunnerId(candidate) || seen.has(candidate)) {
@@ -236,7 +236,7 @@ export async function probeLocalRunners(
     }
     targets = selected
   } else {
-    targets = VOVEO_LOCAL_RUNNERS
+    targets = LOCAL_RUNNERS
   }
 
   return await Promise.all(

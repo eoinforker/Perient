@@ -3,7 +3,7 @@ import {
   buildApplyOverridesScript,
   buildApplyTextScript,
   buildDestroyBridgeScript,
-  buildPerientEditBridgeScript,
+  buildStudioEditBridgeScript,
   buildScanAnchorsScript,
   buildSetBridgeModeScript,
   parseBridgeConsoleMessage,
@@ -130,7 +130,7 @@ export function useStudioWebviewBridge({
     const webview = webviewRef.current
     navigatedAwayRef.current = false
     navResetPendingRef.current = false
-    execWebviewSafe(webview, buildPerientEditBridgeScript(nonce, modeRef.current))
+    execWebviewSafe(webview, buildStudioEditBridgeScript(nonce, modeRef.current))
     if (cssRef.current) {
       execWebviewSafe(webview, buildApplyOverridesScript(cssRef.current))
     }

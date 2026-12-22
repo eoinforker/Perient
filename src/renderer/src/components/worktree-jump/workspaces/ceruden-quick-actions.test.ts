@@ -17,7 +17,7 @@ vi.mock('@/app-shell/platform/web-client-location', () => ({
   isWebClientLocation: isWebClientMock
 }))
 vi.mock('@/app-shell/appearance/atmosphere', () => ({
-  PERIENT_ATMOSPHERES: [
+  ATMOSPHERES: [
     { id: 'daylight' },
     { id: 'hazel' },
     { id: 'split' },
@@ -26,7 +26,7 @@ vi.mock('@/app-shell/appearance/atmosphere', () => ({
     { id: 'paper' },
     { id: 'moss' }
   ],
-  applyPerientAtmosphere: applyAtmosphereMock
+  applyAtmosphere: applyAtmosphereMock
 }))
 vi.mock('@/store/actions', () => ({
   appStoreActions: {
@@ -41,9 +41,9 @@ vi.mock('@/store/index', () => ({
   useAppStore: { getState: getStateMock }
 }))
 
-import { buildPerientQuickActions } from './ceruden-quick-actions'
+import { buildCerudenQuickActions } from './ceruden-quick-actions'
 
-// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: Perient actions do not read workspace-scoped context fields.
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: Ceruden actions do not read workspace-scoped context fields.
 const DUMMY_CTX = {} as CmdJQuickActionContext
 
 beforeEach(() => {
@@ -56,24 +56,24 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe('buildPerientQuickActions', () => {
-  it('exposes only wired Perient actions and ranks them on matching queries', () => {
-    const actions = buildPerientQuickActions({
+describe('buildCerudenQuickActions', () => {
+  it('exposes only wired Ceruden actions and ranks them on matching queries', () => {
+    const actions = buildCerudenQuickActions({
       mcpServersAvailable: true,
       openImportChats: () => {}
     })
     const ids = actions.map((action) => action.id)
     expect(ids).toEqual([
-      'perient-open-mcp-marketplace',
-      'perient-import-chats',
-      'perient-open-ai-vault',
-      'perient-atmosphere-daylight',
-      'perient-atmosphere-hazel',
-      'perient-atmosphere-split',
-      'perient-atmosphere-north',
-      'perient-atmosphere-wisteria',
-      'perient-atmosphere-paper',
-      'perient-atmosphere-moss'
+      'ceruden-open-mcp-marketplace',
+      'ceruden-import-chats',
+      'ceruden-open-ai-vault',
+      'ceruden-atmosphere-daylight',
+      'ceruden-atmosphere-hazel',
+      'ceruden-atmosphere-split',
+      'ceruden-atmosphere-north',
+      'ceruden-atmosphere-wisteria',
+      'ceruden-atmosphere-paper',
+      'ceruden-atmosphere-moss'
     ])
     expect(ids.some((id) => id.includes('studio'))).toBe(false)
 
@@ -87,44 +87,44 @@ describe('buildPerientQuickActions', () => {
         settingsResults: [],
         actionResults: indexed
       })[0]?.id
-    ).toBe('perient-open-mcp-marketplace')
+    ).toBe('ceruden-open-mcp-marketplace')
     expect(
       rankCmdJMiddleResults({
         query: 'import chats',
         settingsResults: [],
         actionResults: indexed
       })[0]?.id
-    ).toBe('perient-import-chats')
+    ).toBe('ceruden-import-chats')
     expect(
       rankCmdJMiddleResults({
         query: 'atmosphere hazel',
         settingsResults: [],
         actionResults: indexed
       })[0]?.id
-    ).toBe('perient-atmosphere-hazel')
+    ).toBe('ceruden-atmosphere-hazel')
   })
 
   it('dispatches real store, dialog, and atmosphere actions and respects availability gates', async () => {
     const openImportChats = vi.fn()
-    const actions = buildPerientQuickActions({ mcpServersAvailable: true, openImportChats })
+    const actions = buildCerudenQuickActions({ mcpServersAvailable: true, openImportChats })
     const byId = (id: string) => actions.find((action) => action.id === id)!
 
-    await expect(byId('perient-open-mcp-marketplace').run(DUMMY_CTX)).resolves.toEqual({
+    await expect(byId('ceruden-open-mcp-marketplace').run(DUMMY_CTX)).resolves.toEqual({
       status: 'ok'
     })
     expect(openSettingsTargetMock).toHaveBeenCalledWith({ pane: 'mcp-servers', repoId: null })
     expect(openSettingsPageMock).toHaveBeenCalledTimes(1)
 
-    await expect(byId('perient-import-chats').run(DUMMY_CTX)).resolves.toEqual({ status: 'ok' })
+    await expect(byId('ceruden-import-chats').run(DUMMY_CTX)).resolves.toEqual({ status: 'ok' })
     await Promise.resolve()
     expect(openImportChats).toHaveBeenCalledTimes(1)
 
     getStateMock.mockReturnValue({ activeView: 'settings', settings: { theme: 'system' } })
-    await expect(byId('perient-open-ai-vault').run(DUMMY_CTX)).resolves.toEqual({ status: 'ok' })
+    await expect(byId('ceruden-open-ai-vault').run(DUMMY_CTX)).resolves.toEqual({ status: 'ok' })
     expect(showAiVaultSearchMock).toHaveBeenCalledTimes(1)
     expect(closeSettingsPageMock).toHaveBeenCalledTimes(1)
 
-    await expect(byId('perient-atmosphere-north').run(DUMMY_CTX)).resolves.toEqual({
+    await expect(byId('ceruden-atmosphere-north').run(DUMMY_CTX)).resolves.toEqual({
       status: 'ok'
     })
     expect(applyAtmosphereMock).toHaveBeenCalledWith('north', updateSettingsMock, {
@@ -132,21 +132,21 @@ describe('buildPerientQuickActions', () => {
     })
 
     isWebClientMock.mockReturnValue(true)
-    const restricted = buildPerientQuickActions({ mcpServersAvailable: false, openImportChats })
+    const restricted = buildCerudenQuickActions({ mcpServersAvailable: false, openImportChats })
     expect(
-      restricted.find((a) => a.id === 'perient-open-mcp-marketplace')?.isAvailable(DUMMY_CTX)
+      restricted.find((a) => a.id === 'ceruden-open-mcp-marketplace')?.isAvailable(DUMMY_CTX)
     ).toEqual({
       available: false,
       reason: 'client-action-unsupported'
     })
-    expect(restricted.find((a) => a.id === 'perient-import-chats')?.isAvailable(DUMMY_CTX)).toEqual(
+    expect(restricted.find((a) => a.id === 'ceruden-import-chats')?.isAvailable(DUMMY_CTX)).toEqual(
       {
         available: false,
         reason: 'client-action-unsupported'
       }
     )
     expect(
-      restricted.find((a) => a.id === 'perient-open-ai-vault')?.isAvailable(DUMMY_CTX)
+      restricted.find((a) => a.id === 'ceruden-open-ai-vault')?.isAvailable(DUMMY_CTX)
     ).toEqual({
       available: false,
       reason: 'client-action-unsupported'

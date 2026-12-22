@@ -28,7 +28,7 @@ import { StudioViewportCheckPanel } from './StudioViewportCheckPanel'
 import type { CritiqueReplyApplyResult } from './useStudioCritiqueActions'
 import type { StudioEditSubTab } from './useStudioWorkbenchState'
 
-export type PerientStudioDrawerProps = {
+export type StudioDrawerProps = {
   browserPageId: string
   isWebClient: boolean
   mode: StudioToolMode
@@ -80,7 +80,7 @@ export type PerientStudioDrawerProps = {
   onCopyForAgent: () => Promise<boolean> | boolean
 }
 
-export function PerientStudioDrawer(props: PerientStudioDrawerProps): React.JSX.Element {
+export function StudioDrawer(props: StudioDrawerProps): React.JSX.Element {
   const t = useTranslate()
   const defaultAuthor = t('perient.studio.comments.defaultAuthor', 'You')
   const editTabs: { id: StudioEditSubTab; label: string }[] = [
@@ -93,14 +93,14 @@ export function PerientStudioDrawer(props: PerientStudioDrawerProps): React.JSX.
 
   return (
     <aside
-      className="perient-studio-drawer"
-      data-perient-studio-page={props.browserPageId}
+      className="studio-drawer"
+      data-ceruden-studio-page={props.browserPageId}
       data-page-url={props.pageUrl || undefined}
       aria-label={t('ceruden.studio.drawerAria', 'Ceruden Studio inspector')}
     >
       {props.isWebClient ? (
         <div className="p-3">
-          <div className="perient-studio-banner flex flex-col gap-1" data-phase="pending">
+          <div className="studio-banner flex flex-col gap-1" data-phase="pending">
             <span className="font-semibold text-foreground">
               {t('perient.studio.webUnavailableTitle', 'Desktop app required')}
             </span>
@@ -145,7 +145,7 @@ export function PerientStudioDrawer(props: PerientStudioDrawerProps): React.JSX.
             <div className="flex min-h-0 flex-1 flex-col">
               <div className="border-b border-border px-2.5 py-1.5">
                 <div
-                  className="perient-studio-segment flex w-full"
+                  className="studio-segment flex w-full"
                   role="tablist"
                   aria-label={t('ceruden.studio.subtab.aria', 'Edit tools')}
                 >
@@ -156,7 +156,7 @@ export function PerientStudioDrawer(props: PerientStudioDrawerProps): React.JSX.
                       role="tab"
                       aria-selected={props.editTab === tab.id}
                       aria-pressed={props.editTab === tab.id}
-                      className="perient-studio-seg-btn flex-1 justify-center"
+                      className="studio-seg-btn flex-1 justify-center"
                       onClick={() => props.onEditTabChange(tab.id)}
                     >
                       {tab.label}

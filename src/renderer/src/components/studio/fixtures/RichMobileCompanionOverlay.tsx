@@ -56,7 +56,7 @@ export function RichMobileCompanionOverlay({
       className="pointer-events-none absolute right-5 bottom-3 z-40 flex w-[258px] flex-col overflow-hidden rounded-[40px] p-[5px]"
       style={
         {
-          '--perient-mark-cutout': surface,
+          '--ceruden-mark-cutout': surface,
           background: isLight
             ? 'linear-gradient(160deg, #3c362e 0%, #1c1914 55%, #2b2620 100%)'
             : 'linear-gradient(160deg, #353027 0%, #14110c 55%, #242019 100%)',

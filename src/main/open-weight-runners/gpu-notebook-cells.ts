@@ -1,5 +1,5 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import type { GpuNotebookRunnerId } from './catalog'
 import type { LocalRunnerConfigResult } from './models-yaml'
@@ -26,7 +26,7 @@ export function makeCodeCell(id: string, lines: readonly string[]): Record<strin
 }
 
 export function buildVramCheckCell(minVramGb: number): Record<string, unknown> {
-  return makeCodeCell('voveo-gpu-02-vram-check', [
+  return makeCodeCell('ceruden-gpu-02-vram-check', [
     '# Fail-fast VRAM pre-check so the notebook stops cleanly on an undersized or CPU-only runtime.',
     'import shutil',
     'import subprocess',
@@ -74,7 +74,7 @@ export function buildVramCheckCell(minVramGb: number): Record<string, unknown> {
 export function buildInstallAndBridgeCells(runner: GpuNotebookRunnerId): Record<string, unknown>[] {
   const installCell =
     runner === 'lmstudio'
-      ? makeCodeCell('voveo-gpu-03-install-runner', [
+      ? makeCodeCell('ceruden-gpu-03-install-runner', [
           '%%bash',
           'set -euo pipefail',
           '# Install headless LM Studio CLI/daemon and start the local server on loopback.',
@@ -87,7 +87,7 @@ export function buildInstallAndBridgeCells(runner: GpuNotebookRunnerId): Record<
           'lms server start --port 1234',
           'lms status'
         ])
-      : makeCodeCell('voveo-gpu-03-install-runner', [
+      : makeCodeCell('ceruden-gpu-03-install-runner', [
           '%%bash',
           'set -euo pipefail',
           '# Install Ollama and start the daemon strictly on loopback (127.0.0.1:11434).',
@@ -104,7 +104,7 @@ export function buildInstallAndBridgeCells(runner: GpuNotebookRunnerId): Record<
 
   const bridgeCell =
     runner === 'lmstudio'
-      ? makeCodeCell('voveo-gpu-04-bridge-setup', [
+      ? makeCodeCell('ceruden-gpu-04-bridge-setup', [
           '%%bash',
           'set -euo pipefail',
           '# Interactive sign-in for LM Link private bridge (no tokens or API keys are stored in this notebook).',
@@ -112,7 +112,7 @@ export function buildInstallAndBridgeCells(runner: GpuNotebookRunnerId): Record<
           'lms login',
           'echo "Once signed in, enable LM Link here and in your local LM Studio app to bridge models privately to http://127.0.0.1:1234/v1."'
         ])
-      : makeCodeCell('voveo-gpu-04-bridge-setup', [
+      : makeCodeCell('ceruden-gpu-04-bridge-setup', [
           '# Ollama binds strictly to 127.0.0.1:11434 with no embedded tokens or public port exposure.',
           'import urllib.request',
           '',
@@ -133,7 +133,7 @@ export function buildLoadAndStatusCells(
 ): Record<string, unknown>[] {
   const loadModelCell =
     runner === 'lmstudio'
-      ? makeCodeCell('voveo-gpu-05-load-model', [
+      ? makeCodeCell('ceruden-gpu-05-load-model', [
           'import os',
           'import re',
           'import shutil',
@@ -154,7 +154,7 @@ export function buildLoadAndStatusCells(
           'subprocess.run(["lms", "load", MODEL_ID, "--gpu", "max", "--parallel", "1"], check=True)',
           'print(f"Loaded {MODEL_ID} with LM Studio.")'
         ])
-      : makeCodeCell('voveo-gpu-05-load-model', [
+      : makeCodeCell('ceruden-gpu-05-load-model', [
           'import os',
           'import re',
           'import shutil',
@@ -173,7 +173,7 @@ export function buildLoadAndStatusCells(
           'print(f"Pulled {MODEL_ID} into Ollama.")'
         ])
 
-  const statusCell = makeCodeCell('voveo-gpu-06-status-snapshot', [
+  const statusCell = makeCodeCell('ceruden-gpu-06-status-snapshot', [
     '# Read-only one-shot GPU/VRAM and runner status snapshot (no background loop).',
     'from datetime import datetime, timezone',
     ...(runner === 'lmstudio' ? ['import os'] : []),
@@ -220,8 +220,8 @@ export function buildConfigMarkdownCell(
   configResult: LocalRunnerConfigResult,
   suppliedModelId: string | undefined
 ): Record<string, unknown> {
-  return makeMarkdownCell('voveo-gpu-07-models-config', [
-    '## Connect `$ voveo` / `omp`',
+  return makeMarkdownCell('ceruden-gpu-07-models-config', [
+    '## Connect `omp`',
     '',
     ...(suppliedModelId
       ? []

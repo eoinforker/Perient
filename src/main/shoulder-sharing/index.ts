@@ -1,4 +1,4 @@
-// Original MIT clean-room implementation of ephemeral over-the-shoulder sharing for Perient.
+// Original MIT clean-room implementation of ephemeral over-the-shoulder sharing for Ceruden.
 
 export { renderShoulderGuide, type ShoulderGuideInput } from './guide-text'
 export {

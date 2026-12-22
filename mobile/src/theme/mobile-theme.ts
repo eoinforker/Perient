@@ -103,7 +103,7 @@ const darkColors = {
   statusRed: '#ff6568',
   // Desktop's --destructive-foreground: dark ink on the light-red dark fill.
   onStatusRed: '#450a0a',
-  // Match Perient's forest CTA fill and warm off-white ink.
+  // Match Ceruden's forest CTA fill and warm off-white ink.
   mergeGreen: '#13683f',
   onMergeGreen: '#f6f9fc',
   // Desktop's merged-PR purple (`dark:text-purple-300`).

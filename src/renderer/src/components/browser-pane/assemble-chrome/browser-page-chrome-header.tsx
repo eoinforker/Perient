@@ -16,7 +16,7 @@ import type {
 } from './toolbar/browser-annotate-tool-button'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { ShowAndTell } from '../show-and-tell/ShowAndTell'
-import { PerientStudioToggleButton } from '@/components/studio/StudioToggleButton'
+import { StudioToggleButton } from '@/components/studio/StudioToggleButton'
 
 export function BrowserPageChromeHeader({
   chromeHeaderRef,
@@ -136,7 +136,7 @@ export function BrowserPageChromeHeader({
               onBeforeStart={markupCancel}
             />
             {onToggleStudio ? (
-              <PerientStudioToggleButton
+              <StudioToggleButton
                 studioOpen={studioOpen}
                 disabled={isBlankTab}
                 onToggleStudio={onToggleStudio}

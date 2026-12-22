@@ -1,15 +1,9 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
-import type {
-  VoveoSecurityFinding,
-  VoveoSecurityLoadResult,
-  VoveoSecuritySummary
-} from './contracts'
+import type { SecurityFinding, SecurityLoadResult, SecuritySummary } from './contracts'
 
-export function summarizeSecurityFindings(
-  findings: readonly VoveoSecurityFinding[]
-): VoveoSecuritySummary {
+export function summarizeSecurityFindings(findings: readonly SecurityFinding[]): SecuritySummary {
   let critical = 0
   let high = 0
   let medium = 0
@@ -89,7 +83,7 @@ function formatMarkdownCode(text: string, inTable: boolean): string {
   return `${ticks}${pad}${safe}${pad}${ticks}`
 }
 
-export function formatSecurityFindingsMarkdown(result: VoveoSecurityLoadResult): string {
+export function formatSecurityFindingsMarkdown(result: SecurityLoadResult): string {
   const { findings, summary, sources, disclaimer } = result
   const lines: string[] = [
     '# Security Findings',

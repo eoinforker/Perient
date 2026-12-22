@@ -2,10 +2,7 @@
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { NotesSendAgentTarget } from '@/lib/agent-session/messaging/notes-send-agent-targets'
-import {
-  applyPerientAtmosphere,
-  setPerientSplitSheet
-} from '../../app-shell/appearance/atmosphere'
+import { applyAtmosphere, setSplitSheet } from '../../app-shell/appearance/atmosphere'
 import { initScrollFade, observeScrollFade } from '../../lib/scroll-fade'
 import {
   addCommentReply,
@@ -30,7 +27,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe('perient renderer hardening', () => {
+describe('studio renderer hardening', () => {
   it('filters corrupt localStorage threads and deduplicates IDs without crashing', () => {
     const ws = 'ws-corrupt-test'
     window.localStorage.setItem(
@@ -115,6 +112,31 @@ describe('perient renderer hardening', () => {
     expect(setSpy).not.toHaveBeenCalled()
   })
 
+  it('matches pins saved with the earlier element id attribute', () => {
+    const ws = 'ws-old-pin'
+    const anchor = { path: 'path-0-2', textQuote: '' }
+    window.localStorage.setItem(
+      `perient.studio.comments.v1:${ws}`,
+      JSON.stringify([
+        {
+          id: 'pin',
+          number: 1,
+          author: 'a',
+          body: 'b',
+          resolved: false,
+          replies: [],
+          anchor: { ...anchor, selector: 'div[data-perient-id="path-0-2"]' }
+        }
+      ])
+    )
+    addCommentReply(ws, 'pin', 'still here', 'c')
+    const saved = JSON.parse(
+      window.localStorage.getItem(`perient.studio.comments.v1:${ws}`) ?? '[]'
+    )
+    expect(saved[0].anchor.selector).toBe('div[data-ceruden-id="path-0-2"]')
+    expect(saved[0].replies).toHaveLength(1)
+  })
+
   it('clamps negative scroll-fade sizes and disconnects ResizeObserver on node removal', async () => {
     const disconnects: number[] = []
     class FakeResizeObserver {
@@ -133,7 +155,7 @@ describe('perient renderer hardening', () => {
 
     const container = document.createElement('div')
     const scroller = document.createElement('div')
-    scroller.setAttribute('data-perient-scroll-fade', 'vertical')
+    scroller.setAttribute('data-ceruden-scroll-fade', 'vertical')
     scroller.style.setProperty('--scroll-fade-start-size', '-12px')
     Object.defineProperty(scroller, 'scrollHeight', { value: 400, configurable: true })
     Object.defineProperty(scroller, 'clientHeight', { value: 100, configurable: true })
@@ -151,7 +173,7 @@ describe('perient renderer hardening', () => {
 
     // Direct observer also disconnects on dispose.
     const scroller2 = document.createElement('div')
-    scroller2.setAttribute('data-perient-scroll-fade', 'vertical')
+    scroller2.setAttribute('data-ceruden-scroll-fade', 'vertical')
     container.appendChild(scroller2)
     observeScrollFade(scroller2)
     disposeInit()
@@ -163,9 +185,9 @@ describe('perient renderer hardening', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('quota')
     })
-    expect(() => setPerientSplitSheet(true)).not.toThrow()
+    expect(() => setSplitSheet(true)).not.toThrow()
     expect(() =>
-      applyPerientAtmosphere('split', async () => {
+      applyAtmosphere('split', async () => {
         throw new Error('ipc failed')
       })
     ).not.toThrow()
@@ -222,7 +244,7 @@ function makeShortcut(overrides: Partial<StudioShortcutInput> = {}): StudioShort
   }
 }
 
-describe('perient studio wiring invariants', () => {
+describe('studio wiring invariants', () => {
   it('picks preferred eligible target: active group > sibling chat > sibling terminal > fallback', () => {
     const disabledChat = makeTarget({ paneKey: 'p-dis', tabId: 't-dis', status: 'disabled' })
     const term = makeTarget({
@@ -315,7 +337,7 @@ describe('perient studio wiring invariants', () => {
       prompt: 'Tighten CTA radius',
       deps: makeDeps({
         resolveTarget: () => target,
-        captureScreenshot: async () => '/tmp/perient-studio-screenshot.png',
+        captureScreenshot: async () => '/tmp/ceruden-studio-screenshot.png',
         sendToAgent: async ({ prompt }) => {
           sentPrompt = prompt
           return { status: 'sent' }
@@ -328,7 +350,7 @@ describe('perient studio wiring invariants', () => {
     expect(sent).toEqual({ kind: 'sent', targetLabel: 'Checkout chat', withScreenshot: true })
     expect(recorded).toBe(1)
     expect(sentPrompt).toContain('Tighten CTA radius')
-    expect(sentPrompt).toContain('`/tmp/perient-studio-screenshot.png`')
+    expect(sentPrompt).toContain('`/tmp/ceruden-studio-screenshot.png`')
 
     // Missing screenshot still delivers without failing the send.
     const sentNoShot = await deliverStudioPrompt({

@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { cn } from '../../../lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
-import { PerientMark } from '@/components/studio/CerudenMark'
+import { CerudenMark } from '@/components/studio/CerudenMark'
 
 type AgentIndicator = 'waiting' | 'done' | 'working' | 'idle'
 
@@ -33,9 +33,9 @@ export function HomeSlide({ tapping }: { tapping: boolean }): React.JSX.Element 
     <div className="mp-device-screen">
       <div className="mp-app-topbar">
         <div className="mp-app-brand">
-          <PerientMark
+          <CerudenMark
             className="mp-ceruden-logo"
-            style={{ '--perient-mark-cutout': 'var(--m-bg-base, #111111)' } as CSSProperties}
+            style={{ '--ceruden-mark-cutout': 'var(--m-bg-base, #111111)' } as CSSProperties}
           />
           <span className="mp-app-brand-name">
             {t('auto.components.mobile.slides.HomeSlide.5d94e8ddcc', 'Ceruden')}

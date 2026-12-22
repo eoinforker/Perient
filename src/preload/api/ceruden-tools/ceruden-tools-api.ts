@@ -13,10 +13,10 @@ export type {
   CerudenCloudStatus
 }
 
-export type PerientTailscaleConnectionState = 'connected' | 'stopped' | 'not-installed' | 'error'
+export type CerudenTailscaleConnectionState = 'connected' | 'stopped' | 'not-installed' | 'error'
 
-export type PerientTailscaleStatus = {
-  readonly state: PerientTailscaleConnectionState
+export type CerudenTailscaleStatus = {
+  readonly state: CerudenTailscaleConnectionState
   readonly binaryFound: boolean
   readonly daemonRunning: boolean
   readonly serving: boolean
@@ -31,46 +31,46 @@ export type PerientTailscaleStatus = {
   readonly error?: string
 }
 
-export type PerientTailscaleStartArgs = {
+export type CerudenTailscaleStartArgs = {
   readonly port?: number
   readonly targetHost?: string
   readonly servePort?: number
 }
 
-export type PerientTailscaleStopResult = {
+export type CerudenTailscaleStopResult = {
   readonly stopped: boolean
-  readonly status: PerientTailscaleStatus
+  readonly status: CerudenTailscaleStatus
 }
 
-export type PerientShoulderScope = 'read-only' | 'guided'
+export type CerudenShoulderScope = 'read-only' | 'guided'
 
-export type PerientShoulderSessionSummary = {
+export type CerudenShoulderSessionSummary = {
   readonly id: string
   readonly label: string
-  readonly scope: PerientShoulderScope
+  readonly scope: CerudenShoulderScope
   readonly url: string
   readonly createdAt: number
   readonly expiresAt: number
   readonly auditCount: number
 }
 
-export type PerientShoulderCreateArgs = {
-  readonly scope: PerientShoulderScope
+export type CerudenShoulderCreateArgs = {
+  readonly scope: CerudenShoulderScope
   readonly ttlMinutes: number
   readonly label?: string
 }
 
-export type PerientShoulderCreateResult = {
-  readonly session: PerientShoulderSessionSummary
+export type CerudenShoulderCreateResult = {
+  readonly session: CerudenShoulderSessionSummary
   readonly baseUrl: string
 }
 
-export type PerientShoulderRevokeResult = {
+export type CerudenShoulderRevokeResult = {
   readonly revoked: boolean
   readonly serverStopped: boolean
 }
 
-export type PerientShoulderAuditItem = {
+export type CerudenShoulderAuditItem = {
   readonly sessionId: string
   readonly sessionLabel: string
   readonly seq: number
@@ -84,9 +84,9 @@ export type PerientShoulderAuditItem = {
   readonly detail?: string
 }
 
-export type PerientDesignAuditArgs = { readonly workspacePath: string }
+export type CerudenDesignAuditArgs = { readonly workspacePath: string }
 
-export type PerientDesignAuditIssue = {
+export type CerudenDesignAuditIssue = {
   readonly severity: 'error' | 'warning'
   readonly code:
     | 'invalid_hex'
@@ -98,7 +98,7 @@ export type PerientDesignAuditIssue = {
   readonly message: string
 }
 
-export type PerientDesignAuditContrastCheck = {
+export type CerudenDesignAuditContrastCheck = {
   readonly label: string
   readonly foreground: string
   readonly background: string
@@ -110,7 +110,7 @@ export type PerientDesignAuditContrastCheck = {
   readonly inferred?: boolean
 }
 
-export type PerientDesignAuditSummary = {
+export type CerudenDesignAuditSummary = {
   readonly workspacePath: string
   readonly scannedFiles: number
   readonly sourceFiles: readonly string[]
@@ -130,8 +130,8 @@ export type PerientDesignAuditSummary = {
     readonly aaFail: number
     readonly aaaPass: number
   }
-  readonly contrastChecks: readonly PerientDesignAuditContrastCheck[]
-  readonly issues: readonly PerientDesignAuditIssue[]
+  readonly contrastChecks: readonly CerudenDesignAuditContrastCheck[]
+  readonly issues: readonly CerudenDesignAuditIssue[]
 }
 
 export type CerudenRunnerEntry = {
@@ -197,19 +197,19 @@ export type CerudenStudioSnapshotSummary = {
   readonly summary: string
 }
 
-export type PerientToolsApi = {
+export type CerudenToolsApi = {
   tailscale: {
-    getStatus: () => Promise<PerientTailscaleStatus>
-    start: (args?: PerientTailscaleStartArgs) => Promise<PerientTailscaleStatus>
-    stop: () => Promise<PerientTailscaleStopResult>
+    getStatus: () => Promise<CerudenTailscaleStatus>
+    start: (args?: CerudenTailscaleStartArgs) => Promise<CerudenTailscaleStatus>
+    stop: () => Promise<CerudenTailscaleStopResult>
   }
   shoulder: {
-    listSessions: () => Promise<PerientShoulderSessionSummary[]>
-    createSession: (args: PerientShoulderCreateArgs) => Promise<PerientShoulderCreateResult>
-    revokeSession: (id: string) => Promise<PerientShoulderRevokeResult>
-    getAuditLog: () => Promise<PerientShoulderAuditItem[]>
+    listSessions: () => Promise<CerudenShoulderSessionSummary[]>
+    createSession: (args: CerudenShoulderCreateArgs) => Promise<CerudenShoulderCreateResult>
+    revokeSession: (id: string) => Promise<CerudenShoulderRevokeResult>
+    getAuditLog: () => Promise<CerudenShoulderAuditItem[]>
   }
-  runDesignAudit: (args: PerientDesignAuditArgs) => Promise<PerientDesignAuditSummary>
+  runDesignAudit: (args: CerudenDesignAuditArgs) => Promise<CerudenDesignAuditSummary>
   runners: {
     listCatalog: () => Promise<CerudenRunnerEntry[]>
     probe: (args: { id: string; baseUrl?: string }) => Promise<CerudenRunnerProbeResult>

@@ -1,11 +1,11 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import {
   FORBIDDEN_KEYS,
   SAFE_SCAN_ID_RE,
-  VOVEO_MAX_SECURITY_FINDINGS,
-  type VoveoSecurityFinding
+  MAX_SECURITY_FINDINGS,
+  type SecurityFinding
 } from './contracts'
 import { collectTagsAndCwe, makeFindingId, sanitizeArtifactUri } from './sarif-fields'
 import {
@@ -28,19 +28,16 @@ import {
   scrubSecurityLine
 } from './scrub-and-guards'
 
-export function parseOmpStoreFindings(
-  raw: unknown,
-  sourceLabel: string
-): VoveoSecurityFinding[] | null {
+export function parseOmpStoreFindings(raw: unknown, sourceLabel: string): SecurityFinding[] | null {
   if (!Array.isArray(raw)) {
     return null
   }
   const cleanSource = scrubSecurityLine(sourceLabel, 200) || 'security://store'
-  const findings: VoveoSecurityFinding[] = []
+  const findings: SecurityFinding[] = []
   let findingIndex = 0
 
   for (const item of raw) {
-    if (findings.length >= VOVEO_MAX_SECURITY_FINDINGS) {
+    if (findings.length >= MAX_SECURITY_FINDINGS) {
       break
     }
     if (!isPlainRecord(item)) {
@@ -143,14 +140,11 @@ export function parseOmpStoreFindings(
 }
 
 export function buildNormalizedSarifDocument(
-  findings: readonly VoveoSecurityFinding[]
+  findings: readonly SecurityFinding[]
 ): Record<string, unknown> {
-  const groups = new Map<
-    string,
-    { name: string; version?: string; findings: VoveoSecurityFinding[] }
-  >()
+  const groups = new Map<string, { name: string; version?: string; findings: SecurityFinding[] }>()
   for (const finding of findings) {
-    const name = finding.toolName || 'voveo-security-hygiene'
+    const name = finding.toolName || 'ceruden-security-hygiene'
     const version = finding.toolVersion
     const key = `${name}\0${version ?? ''}`
     let group = groups.get(key)
@@ -162,11 +156,11 @@ export function buildNormalizedSarifDocument(
   }
 
   if (groups.size === 0) {
-    groups.set('voveo-security-hygiene\0', { name: 'voveo-security-hygiene', findings: [] })
+    groups.set('ceruden-security-hygiene\0', { name: 'ceruden-security-hygiene', findings: [] })
   }
 
   const runs = [...groups.values()].map((group) => {
-    const rulesById = new Map<string, VoveoSecurityFinding>()
+    const rulesById = new Map<string, SecurityFinding>()
     for (const finding of group.findings) {
       if (!rulesById.has(finding.ruleId)) {
         rulesById.set(finding.ruleId, finding)
@@ -250,7 +244,7 @@ export function buildNormalizedSarifDocument(
   }
 }
 
-export function compareFindingPriority(a: VoveoSecurityFinding, b: VoveoSecurityFinding): number {
+export function compareFindingPriority(a: SecurityFinding, b: SecurityFinding): number {
   return (
     SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity] ||
     CONFIDENCE_RANK[a.confidence] - CONFIDENCE_RANK[b.confidence] ||
@@ -262,8 +256,8 @@ export function compareFindingPriority(a: VoveoSecurityFinding, b: VoveoSecurity
 }
 
 export function shouldReplaceDuplicate(
-  existing: VoveoSecurityFinding,
-  candidate: VoveoSecurityFinding
+  existing: SecurityFinding,
+  candidate: SecurityFinding
 ): boolean {
   const sevDiff = SEVERITY_RANK[candidate.severity] - SEVERITY_RANK[existing.severity]
   if (sevDiff !== 0) {
@@ -281,9 +275,9 @@ export function shouldReplaceDuplicate(
 }
 
 export function deduplicateAndSortFindings(
-  findings: readonly VoveoSecurityFinding[]
-): VoveoSecurityFinding[] {
-  const byKey = new Map<string, VoveoSecurityFinding>()
+  findings: readonly SecurityFinding[]
+): SecurityFinding[] {
+  const byKey = new Map<string, SecurityFinding>()
   for (const finding of findings) {
     const key = `${finding.ruleId}\0${finding.file}\0${finding.startLine ?? 0}`
     const existing = byKey.get(key)
@@ -291,7 +285,7 @@ export function deduplicateAndSortFindings(
       byKey.set(key, finding)
     }
   }
-  return [...byKey.values()].sort(compareFindingPriority).slice(0, VOVEO_MAX_SECURITY_FINDINGS)
+  return [...byKey.values()].sort(compareFindingPriority).slice(0, MAX_SECURITY_FINDINGS)
 }
 
 export function parseJsonSafe(text: string): unknown {

@@ -4,14 +4,17 @@ import * as path from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { runSecretsHygieneChecks } from '../security-hygiene/hygiene-secrets'
 import {
+  importSarifToWorkspace,
+  loadWorkspaceSecurityFindings
+} from '../security-hygiene/sarif-import-load'
+import {
   cerudenBaselinePath,
-  legacyVoveoBaselinePath,
-  loadVoveoScanBaseline,
-  perientBaselinePath,
-  saveVoveoScanBaseline,
-  voveoBaselinePath
+  legacyBaselinePaths,
+  loadScanBaseline,
+  saveScanBaseline
 } from './scan-baseline'
-import type { VoveoWorkspaceDesignScan } from './workspace-scan-types'
+import { loadDesignState, mutateDesignState } from './state-store'
+import type { WorkspaceDesignScan } from './workspace-scan-types'
 
 const tempDirs: string[] = []
 
@@ -21,7 +24,7 @@ async function makeTempDir(prefix: string): Promise<string> {
   return dir
 }
 
-function makeScanFixture(target: string, composite: number): VoveoWorkspaceDesignScan {
+function makeScanFixture(target: string, composite: number): WorkspaceDesignScan {
   return {
     scannedFiles: 4,
     cssTokens: { '--surface': '#f6f3ec' },
@@ -57,28 +60,29 @@ describe('scan-baseline .ceruden migration and legacy .perient/.voveo fallback',
     const ws = await makeTempDir('ceruden-baseline-write-')
     const scan = makeScanFixture('studio', 9.2)
 
-    expect(voveoBaselinePath(ws)).toBe(cerudenBaselinePath(ws))
     expect(cerudenBaselinePath(ws)).toBe(path.join(ws, '.ceruden', 'baseline-scan.json'))
-    expect(perientBaselinePath(ws)).toBe(path.join(ws, '.perient', 'baseline-scan.json'))
-    expect(legacyVoveoBaselinePath(ws)).toBe(path.join(ws, '.voveo', 'baseline-scan.json'))
+    expect(legacyBaselinePaths(ws)).toEqual([
+      path.join(ws, '.perient', 'baseline-scan.json'),
+      path.join(ws, '.voveo', 'baseline-scan.json')
+    ])
 
-    const writtenPath = await saveVoveoScanBaseline(ws, scan)
+    const writtenPath = await saveScanBaseline(ws, scan)
     expect(writtenPath).toBe(cerudenBaselinePath(ws))
 
     const stat = await fs.stat(cerudenBaselinePath(ws))
     expect(stat.isFile()).toBe(true)
     await expect(fs.stat(path.join(ws, '.voveo'))).rejects.toMatchObject({ code: 'ENOENT' })
 
-    const loaded = await loadVoveoScanBaseline(ws)
+    const loaded = await loadScanBaseline(ws)
     expect(loaded?.baselineJury.target).toBe('studio')
     expect(loaded?.baselineJury.composite).toBe(9.2)
     expect(typeof loaded?.savedAt).toBe('number')
   })
 
   it('transparently falls back to legacy .voveo/baseline-scan.json when .perient/ does not exist', async () => {
-    const ws = await makeTempDir('perient-baseline-legacy-')
+    const ws = await makeTempDir('ceruden-baseline-legacy-')
     const legacyScan = makeScanFixture('legacy-workspace', 8.4)
-    const legacyPath = legacyVoveoBaselinePath(ws)
+    const legacyPath = path.join(ws, '.voveo', 'baseline-scan.json')
 
     await fs.mkdir(path.dirname(legacyPath), { recursive: true })
     await fs.writeFile(
@@ -87,37 +91,84 @@ describe('scan-baseline .ceruden migration and legacy .perient/.voveo fallback',
       'utf8'
     )
 
-    const loaded = await loadVoveoScanBaseline(ws)
+    const loaded = await loadScanBaseline(ws)
     expect(loaded?.baselineJury.target).toBe('legacy-workspace')
     expect(loaded?.baselineJury.composite).toBe(8.4)
     expect(loaded?.savedAt).toBe(1_700_000_000)
 
-    // Saving a new baseline migrates writes to .perient/ and takes precedence on subsequent reads.
+    // Saving a new baseline writes to .ceruden/ and takes precedence on subsequent reads.
     const nextScan = makeScanFixture('migrated-workspace', 9.5)
-    await saveVoveoScanBaseline(ws, nextScan)
+    await saveScanBaseline(ws, nextScan)
 
-    const migrated = await loadVoveoScanBaseline(ws)
+    const migrated = await loadScanBaseline(ws)
     expect(migrated?.baselineJury.target).toBe('migrated-workspace')
     expect(migrated?.baselineJury.composite).toBe(9.5)
   })
 
   it('does not mask a corrupt .perient/baseline-scan.json with stale legacy .voveo data', async () => {
-    const ws = await makeTempDir('perient-baseline-corrupt-')
-    const legacyPath = legacyVoveoBaselinePath(ws)
-    const primaryPath = perientBaselinePath(ws)
+    const ws = await makeTempDir('ceruden-baseline-corrupt-')
+    const legacyPath = path.join(ws, '.voveo', 'baseline-scan.json')
+    const primaryPath = path.join(ws, '.perient', 'baseline-scan.json')
 
     await fs.mkdir(path.dirname(legacyPath), { recursive: true })
     await fs.writeFile(legacyPath, JSON.stringify(makeScanFixture('stale', 8.1)), 'utf8')
     await fs.mkdir(path.dirname(primaryPath), { recursive: true })
     await fs.writeFile(primaryPath, '{not valid json', 'utf8')
 
-    expect(await loadVoveoScanBaseline(ws)).toBeNull()
+    expect(await loadScanBaseline(ws)).toBeNull()
+  })
+})
+
+describe('design state and security reports', () => {
+  it('moves design state from .voveo to .ceruden on the next save', async () => {
+    const ws = await makeTempDir('ceruden-design-state-')
+    await fs.mkdir(path.join(ws, '.voveo'))
+    await fs.writeFile(
+      path.join(ws, '.voveo', 'design-state.json'),
+      JSON.stringify({ stageUrl: 'http://127.0.0.1:1234' }),
+      'utf8'
+    )
+    await mutateDesignState(ws, (state) => ({ ...state, detailMode: 'full' }))
+    const saved = JSON.parse(
+      await fs.readFile(path.join(ws, '.ceruden', 'design-state.json'), 'utf8')
+    )
+    expect(saved).toMatchObject({ stageUrl: 'http://127.0.0.1:1234', detailMode: 'full' })
+    expect((await loadDesignState(ws)).detailMode).toBe('full')
+  })
+
+  it('writes security reports to .ceruden and still loads earlier folders', async () => {
+    const ws = await makeTempDir('ceruden-security-dirs-')
+    const report = (ruleId: string) => ({
+      version: '2.1.0',
+      runs: [
+        {
+          tool: { driver: { name: 'scanner' } },
+          results: [{ ruleId, level: 'error', message: { text: ruleId } }]
+        }
+      ]
+    })
+    for (const dir of ['.perient', '.voveo']) {
+      await fs.mkdir(path.join(ws, dir, 'security'), { recursive: true })
+      await fs.writeFile(
+        path.join(ws, dir, 'security', 'old.sarif'),
+        JSON.stringify(report(`rule-${dir.slice(1)}`)),
+        'utf8'
+      )
+    }
+    const saved = await importSarifToWorkspace(ws, report('rule-new'), 'new.sarif')
+    expect(saved.relativePath).toBe('.ceruden/security/new.sarif.json')
+    const { findings } = await loadWorkspaceSecurityFindings(ws)
+    expect(findings.map((finding) => finding.ruleId).sort()).toEqual([
+      'rule-new',
+      'rule-perient',
+      'rule-voveo'
+    ])
   })
 })
 
 describe('hygiene-secrets .perient and legacy .voveo gitignore checks', () => {
   async function checkLocalState(gitignore: string, setup?: (ws: string) => Promise<void>) {
-    const ws = await makeTempDir('perient-hygiene-')
+    const ws = await makeTempDir('ceruden-hygiene-')
     await fs.writeFile(path.join(ws, '.gitignore'), gitignore, 'utf8')
     if (setup) {
       await setup(ws)
@@ -133,6 +184,14 @@ describe('hygiene-secrets .perient and legacy .voveo gitignore checks', () => {
     return checks.find((check) => check.id === 'secrets-voveo-state')
   }
 
+  it('covers the current .ceruden state paths', async () => {
+    expect((await checkLocalState('.ceruden-pairing\n.ceruden/security/\n'))?.status).toBe('pass')
+    const unignored = await checkLocalState('.env\n', async (ws) => {
+      await fs.writeFile(path.join(ws, '.ceruden-pairing'), '{}', { mode: 0o600 })
+    })
+    expect(unignored?.locations).toEqual(['.ceruden-pairing'])
+  })
+
   it('accepts .perient/, .perient-pairing, and legacy .voveo/ gitignore entries', async () => {
     expect((await checkLocalState('.perient/\n'))?.status).toBe('pass')
     expect((await checkLocalState('.perient-pairing\n.perient/security/\n'))?.status).toBe('pass')
@@ -141,11 +200,11 @@ describe('hygiene-secrets .perient and legacy .voveo gitignore checks', () => {
   })
 
   it('fails when .perient or legacy .voveo pairing files exist unignored or world-readable', async () => {
-    const unignoredPerient = await checkLocalState('.env\n', async (ws) => {
+    const unignoredPrevious = await checkLocalState('.env\n', async (ws) => {
       await fs.writeFile(path.join(ws, '.perient-pairing'), '{}', { mode: 0o600 })
     })
-    expect(unignoredPerient?.status).toBe('fail')
-    expect(unignoredPerient?.locations).toContain('.perient-pairing')
+    expect(unignoredPrevious?.status).toBe('fail')
+    expect(unignoredPrevious?.locations).toContain('.perient-pairing')
 
     const unignoredLegacy = await checkLocalState('.perient/\n', async (ws) => {
       await fs.mkdir(path.join(ws, '.voveo'), { recursive: true })

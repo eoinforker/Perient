@@ -4,20 +4,20 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type {
-  PerientDesignAuditSummary,
-  PerientShoulderAuditItem,
-  PerientShoulderCreateResult,
-  PerientShoulderRevokeResult,
-  PerientShoulderSessionSummary,
-  PerientTailscaleStatus,
-  PerientTailscaleStopResult
+  CerudenDesignAuditSummary,
+  CerudenShoulderAuditItem,
+  CerudenShoulderCreateResult,
+  CerudenShoulderRevokeResult,
+  CerudenShoulderSessionSummary,
+  CerudenTailscaleStatus,
+  CerudenTailscaleStopResult
 } from '../../../preload/api/ceruden-tools/ceruden-tools-api'
 import type { IpcHandleListener, IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import type {
   ManageTailscaleServeOptions,
   TailscaleServeHandle
 } from '../../tailscale-serve/tailscale-serve'
-import { PERIENT_TOOLS_IPC_CHANNELS, registerPerientToolsHandlers } from './ceruden-tools-handlers'
+import { CERUDEN_TOOLS_IPC_CHANNELS, registerCerudenToolsHandlers } from './ceruden-tools-handlers'
 import { createShoulderShareController } from './shoulder-share-controller'
 import { createTailscaleServeController } from './tailscale-serve-controller'
 
@@ -70,11 +70,11 @@ afterEach(async () => {
 })
 
 function setupHarness(
-  overrides: Parameters<typeof registerPerientToolsHandlers>[1] = {}
+  overrides: Parameters<typeof registerCerudenToolsHandlers>[1] = {}
 ): TestHarness {
   const { registrar, handlers } = createFakeIpc()
   const quitListeners = new Set<() => void>()
-  const handle = registerPerientToolsHandlers(registrar, {
+  const handle = registerCerudenToolsHandlers(registrar, {
     ...overrides,
     subscribeBeforeQuit: (listener) => {
       quitListeners.add(listener)
@@ -100,10 +100,10 @@ function setupHarness(
   }
 }
 
-describe('perient-tools-handlers IPC', () => {
-  it('registers all Perient & Ceruden IPC channels', () => {
+describe('ceruden-tools-handlers IPC', () => {
+  it('registers all Ceruden & Ceruden IPC channels', () => {
     const harness = setupHarness()
-    expect(harness.channels).toEqual([...PERIENT_TOOLS_IPC_CHANNELS])
+    expect(harness.channels).toEqual([...CERUDEN_TOOLS_IPC_CHANNELS])
   })
 
   describe('Tailscale Serve lifecycle', () => {
@@ -114,7 +114,9 @@ describe('perient-tools-handlers IPC', () => {
       })
       const harness = setupHarness({ tailscale })
 
-      const status = await harness.invoke<PerientTailscaleStatus>('perient:tailscale:getStatus')
+      const status = await harness.invoke<CerudenTailscaleStatus>(
+        'ceruden-tools:tailscale:getStatus'
+      )
       expect(status.state).toBe('not-installed')
       expect(status.binaryFound).toBe(false)
       expect(status.serving).toBe(false)
@@ -153,44 +155,54 @@ describe('perient-tools-handlers IPC', () => {
       })
       const harness = setupHarness({ tailscale })
 
-      const initial = await harness.invoke<PerientTailscaleStatus>('perient:tailscale:getStatus')
+      const initial = await harness.invoke<CerudenTailscaleStatus>(
+        'ceruden-tools:tailscale:getStatus'
+      )
       expect(initial.state).toBe('stopped')
       expect(initial.daemonRunning).toBe(true)
       expect(initial.httpsUrl).toBeNull()
 
-      const started = await harness.invoke<PerientTailscaleStatus>('perient:tailscale:start', {
-        port: 6768,
-        targetHost: '127.0.0.1'
-      })
+      const started = await harness.invoke<CerudenTailscaleStatus>(
+        'ceruden-tools:tailscale:start',
+        {
+          port: 6768,
+          targetHost: '127.0.0.1'
+        }
+      )
       expect(started.state).toBe('connected')
       expect(started.serving).toBe(true)
       expect(started.httpsUrl).toBe('https://macbook.tailnet.ts.net/')
       expect(manageServe).toHaveBeenCalledTimes(1)
 
       // Calling start again with identical target reuses active handle.
-      const repeated = await harness.invoke<PerientTailscaleStatus>('perient:tailscale:start', {
-        port: 6768,
-        targetHost: '127.0.0.1'
-      })
+      const repeated = await harness.invoke<CerudenTailscaleStatus>(
+        'ceruden-tools:tailscale:start',
+        {
+          port: 6768,
+          targetHost: '127.0.0.1'
+        }
+      )
       expect(repeated.serving).toBe(true)
       expect(manageServe).toHaveBeenCalledTimes(1)
 
       // Switching port cleanly stops previous handle first.
-      await harness.invoke<PerientTailscaleStatus>('perient:tailscale:start', {
+      await harness.invoke<CerudenTailscaleStatus>('ceruden-tools:tailscale:start', {
         port: 7001,
         targetHost: '127.0.0.1'
       })
       expect(stopSpies[0]).toHaveBeenCalledTimes(1)
       expect(manageServe).toHaveBeenCalledTimes(2)
 
-      const stopped = await harness.invoke<PerientTailscaleStopResult>('perient:tailscale:stop')
+      const stopped = await harness.invoke<CerudenTailscaleStopResult>(
+        'ceruden-tools:tailscale:stop'
+      )
       expect(stopped.stopped).toBe(true)
       expect(stopped.status.state).toBe('stopped')
       expect(stopped.status.httpsUrl).toBeNull()
       expect(stopSpies[1]).toHaveBeenCalledTimes(1)
 
       // Start again and verify before-quit cleans up the live Tailscale Serve handle.
-      await harness.invoke<PerientTailscaleStatus>('perient:tailscale:start', { port: 6768 })
+      await harness.invoke<CerudenTailscaleStatus>('ceruden-tools:tailscale:start', { port: 6768 })
       harness.triggerBeforeQuit()
       await vi.waitFor(() => {
         expect(stopSpies[2]).toHaveBeenCalledTimes(1)
@@ -204,10 +216,10 @@ describe('perient-tools-handlers IPC', () => {
       const harness = setupHarness({ tailscale })
 
       await expect(
-        harness.invoke('perient:tailscale:start', { port: 6768, targetHost: '0.0.0.0' })
+        harness.invoke('ceruden-tools:tailscale:start', { port: 6768, targetHost: '0.0.0.0' })
       ).rejects.toThrow(/loopback/i)
       await expect(
-        harness.invoke('perient:tailscale:start', { port: 70000, targetHost: '127.0.0.1' })
+        harness.invoke('ceruden-tools:tailscale:start', { port: 70000, targetHost: '127.0.0.1' })
       ).rejects.toThrow(/port/i)
     })
   })
@@ -219,13 +231,13 @@ describe('perient-tools-handlers IPC', () => {
 
       expect(shoulder.isServerRunning()).toBe(false)
       expect(
-        await harness.invoke<PerientShoulderSessionSummary[]>('perient:shoulder:listSessions')
+        await harness.invoke<CerudenShoulderSessionSummary[]>('ceruden-tools:shoulder:listSessions')
       ).toEqual([])
       expect(shoulder.isServerRunning()).toBe(false)
 
       // Create read-only session -> lazily starts loopback server.
-      const readCreated = await harness.invoke<PerientShoulderCreateResult>(
-        'perient:shoulder:createSession',
+      const readCreated = await harness.invoke<CerudenShoulderCreateResult>(
+        'ceruden-tools:shoulder:createSession',
         { scope: 'read-only', ttlMinutes: 15, label: 'Design check' }
       )
       expect(shoulder.isServerRunning()).toBe(true)
@@ -250,8 +262,8 @@ describe('perient-tools-handlers IPC', () => {
       expect(deniedRes.status).toBe(403)
 
       // Create guided session on same server and verify guided write succeeds.
-      const guidedCreated = await harness.invoke<PerientShoulderCreateResult>(
-        'perient:shoulder:createSession',
+      const guidedCreated = await harness.invoke<CerudenShoulderCreateResult>(
+        'ceruden-tools:shoulder:createSession',
         { scope: 'guided', ttlMinutes: 60, label: 'Guided pairing' }
       )
       expect(guidedCreated.baseUrl).toBe(readCreated.baseUrl)
@@ -265,29 +277,31 @@ describe('perient-tools-handlers IPC', () => {
       })
       expect(guidedActionRes.status).toBe(200)
 
-      const listed = await harness.invoke<PerientShoulderSessionSummary[]>(
-        'perient:shoulder:listSessions'
+      const listed = await harness.invoke<CerudenShoulderSessionSummary[]>(
+        'ceruden-tools:shoulder:listSessions'
       )
       expect(listed).toHaveLength(2)
 
       // Revoking first session keeps server running for second session.
-      const firstRevoke = await harness.invoke<PerientShoulderRevokeResult>(
-        'perient:shoulder:revokeSession',
+      const firstRevoke = await harness.invoke<CerudenShoulderRevokeResult>(
+        'ceruden-tools:shoulder:revokeSession',
         readCreated.session.id
       )
       expect(firstRevoke).toEqual({ revoked: true, serverStopped: false })
       expect(shoulder.isServerRunning()).toBe(true)
 
       // Revoking last session stops the loopback server cleanly.
-      const lastRevoke = await harness.invoke<PerientShoulderRevokeResult>(
-        'perient:shoulder:revokeSession',
+      const lastRevoke = await harness.invoke<CerudenShoulderRevokeResult>(
+        'ceruden-tools:shoulder:revokeSession',
         guidedCreated.session.id
       )
       expect(lastRevoke).toEqual({ revoked: true, serverStopped: true })
       expect(shoulder.isServerRunning()).toBe(false)
 
       // Audit log retains creation, denied write, and revocation without exposing raw bearer tokens.
-      const audit = await harness.invoke<PerientShoulderAuditItem[]>('perient:shoulder:getAuditLog')
+      const audit = await harness.invoke<CerudenShoulderAuditItem[]>(
+        'ceruden-tools:shoulder:getAuditLog'
+      )
       const actions = audit.map((entry) => entry.action)
       expect(actions).toContain('session.created')
       expect(actions).toContain('action.denied')
@@ -301,14 +315,19 @@ describe('perient-tools-handlers IPC', () => {
       const harness = setupHarness({ shoulder })
 
       await expect(
-        harness.invoke('perient:shoulder:createSession', { scope: 'admin', ttlMinutes: 15 })
+        harness.invoke('ceruden-tools:shoulder:createSession', { scope: 'admin', ttlMinutes: 15 })
       ).rejects.toThrow(/scope/i)
       await expect(
-        harness.invoke('perient:shoulder:createSession', { scope: 'read-only', ttlMinutes: 0 })
+        harness.invoke('ceruden-tools:shoulder:createSession', {
+          scope: 'read-only',
+          ttlMinutes: 0
+        })
       ).rejects.toThrow(/ttl/i)
-      await expect(harness.invoke('perient:shoulder:revokeSession', '   ')).rejects.toThrow(/id/i)
+      await expect(harness.invoke('ceruden-tools:shoulder:revokeSession', '   ')).rejects.toThrow(
+        /id/i
+      )
 
-      await harness.invoke('perient:shoulder:createSession', {
+      await harness.invoke('ceruden-tools:shoulder:createSession', {
         scope: 'read-only',
         ttlMinutes: 15
       })
@@ -323,7 +342,7 @@ describe('perient-tools-handlers IPC', () => {
 
   describe('Design Engine DTCG/WCAG audit', () => {
     it('extracts DTCG tokens and computes WCAG AA/AAA contrast summary for an authorized workspace', async () => {
-      const workspaceDir = await mkdtemp(join(tmpdir(), 'perient-design-audit-'))
+      const workspaceDir = await mkdtemp(join(tmpdir(), 'ceruden-design-audit-'))
       tempDirs.push(workspaceDir)
       await mkdir(join(workspaceDir, 'src'), { recursive: true })
       await writeFile(
@@ -350,9 +369,12 @@ describe('perient-tools-handlers IPC', () => {
         }
       })
 
-      const summary = await harness.invoke<PerientDesignAuditSummary>('perient:design:runAudit', {
-        workspacePath: workspaceDir
-      })
+      const summary = await harness.invoke<CerudenDesignAuditSummary>(
+        'ceruden-tools:design:runAudit',
+        {
+          workspacePath: workspaceDir
+        }
+      )
       expect(summary.tokenCount).toBeGreaterThanOrEqual(5)
       expect(summary.scannedFiles).toBeGreaterThanOrEqual(1)
       expect(summary.groups.color).toBeGreaterThanOrEqual(3)
@@ -364,8 +386,8 @@ describe('perient-tools-handlers IPC', () => {
     })
 
     it('rejects invalid, non-directory, missing, unauthorized, and symlink-escaping workspace paths', async () => {
-      const allowedRoot = await mkdtemp(join(tmpdir(), 'perient-audit-allowed-'))
-      const outsideDir = await mkdtemp(join(tmpdir(), 'perient-audit-outside-'))
+      const allowedRoot = await mkdtemp(join(tmpdir(), 'ceruden-audit-allowed-'))
+      const outsideDir = await mkdtemp(join(tmpdir(), 'ceruden-audit-outside-'))
       tempDirs.push(allowedRoot, outsideDir)
 
       const regularFile = join(allowedRoot, 'file.css')
@@ -387,22 +409,24 @@ describe('perient-tools-handlers IPC', () => {
       })
 
       await expect(
-        harness.invoke('perient:design:runAudit', { workspacePath: '' })
+        harness.invoke('ceruden-tools:design:runAudit', { workspacePath: '' })
       ).rejects.toThrow(/non-empty absolute/i)
       await expect(
-        harness.invoke('perient:design:runAudit', { workspacePath: 'relative/path' })
+        harness.invoke('ceruden-tools:design:runAudit', { workspacePath: 'relative/path' })
       ).rejects.toThrow(/non-empty absolute/i)
       await expect(
-        harness.invoke('perient:design:runAudit', { workspacePath: outsideDir })
+        harness.invoke('ceruden-tools:design:runAudit', { workspacePath: outsideDir })
       ).rejects.toThrow(/Access denied/i)
       await expect(
-        harness.invoke('perient:design:runAudit', { workspacePath: escapeLink })
+        harness.invoke('ceruden-tools:design:runAudit', { workspacePath: escapeLink })
       ).rejects.toThrow(/Access denied/i)
       await expect(
-        harness.invoke('perient:design:runAudit', { workspacePath: regularFile })
+        harness.invoke('ceruden-tools:design:runAudit', { workspacePath: regularFile })
       ).rejects.toThrow(/existing directory/i)
       await expect(
-        harness.invoke('perient:design:runAudit', { workspacePath: join(allowedRoot, 'missing') })
+        harness.invoke('ceruden-tools:design:runAudit', {
+          workspacePath: join(allowedRoot, 'missing')
+        })
       ).rejects.toThrow(/does not exist/i)
     })
   })

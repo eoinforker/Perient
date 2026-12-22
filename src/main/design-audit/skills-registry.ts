@@ -1,17 +1,17 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
-export type VoveoDesignSkillStage = 'discover' | 'define' | 'design' | 'verify' | 'handoff'
+export type DesignSkillStage = 'discover' | 'define' | 'design' | 'verify' | 'handoff'
 
-export type VoveoDesignSkill = {
+export type DesignSkill = {
   readonly id: string
   readonly title: string
-  readonly stage: VoveoDesignSkillStage
+  readonly stage: DesignSkillStage
   readonly summary: string
   readonly promptTemplate: string
 }
 
-export const VOVEO_DESIGN_SKILLS: readonly VoveoDesignSkill[] = [
+export const DESIGN_SKILLS: readonly DesignSkill[] = [
   {
     id: 'design-brief',
     title: 'Design Brief',
@@ -97,12 +97,12 @@ export const VOVEO_DESIGN_SKILLS: readonly VoveoDesignSkill[] = [
   }
 ]
 
-export function findVoveoDesignSkill(id: string): VoveoDesignSkill | undefined {
+export function findDesignSkill(id: string): DesignSkill | undefined {
   const normalized = id.trim().toLowerCase().replace(/^\/+/, '')
-  return VOVEO_DESIGN_SKILLS.find((skill) => skill.id === normalized)
+  return DESIGN_SKILLS.find((skill) => skill.id === normalized)
 }
 
-export function renderVoveoDesignSkillPrompt(skill: VoveoDesignSkill, target: string): string {
+export function renderDesignSkillPrompt(skill: DesignSkill, target: string): string {
   const label = target.trim() || 'the current workspace UI'
   return skill.promptTemplate.replaceAll('{{target}}', label)
 }

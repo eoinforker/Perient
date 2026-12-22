@@ -11,7 +11,8 @@ import {
   formatTurnDeadlineIso,
   isStructuredOrLegacyQuiet,
   MAX_RUN_TIMEOUT_MINUTES,
-  PERIENT_TURN_DEADLINE_ENV,
+  LEGACY_TURN_DEADLINE_ENV,
+  TURN_DEADLINE_ENV,
   sanitizeBotRunOverrides,
   shouldRunMemoryTidy,
   TurnSlotPool,
@@ -73,7 +74,7 @@ export function resolveGovernedTurnTimeoutMinutes(
   return Math.min(MAX_RUN_TIMEOUT_MINUTES, effective)
 }
 
-/** Attaches `PERIENT_TURN_DEADLINE` (ISO-8601 UTC) when `turnTimeoutMinutes` is valid, or strips any stale value. */
+/** Attaches `CERUDEN_TURN_DEADLINE` (ISO-8601 UTC) when `turnTimeoutMinutes` is valid, or strips any stale value. */
 export function withBotTurnDeadlineEnv(
   env: Record<string, string>,
   options?: BotTurnDeadlineOptions
@@ -84,13 +85,14 @@ export function withBotTurnDeadlineEnv(
       : options?.turnTimeoutMinutes
   const deadline = formatTurnDeadlineIso(timeout, options?.nowMs)
   if (deadline) {
-    return { ...env, [PERIENT_TURN_DEADLINE_ENV]: deadline }
+    return { ...env, [TURN_DEADLINE_ENV]: deadline, [LEGACY_TURN_DEADLINE_ENV]: deadline }
   }
-  if (!Object.hasOwn(env, PERIENT_TURN_DEADLINE_ENV)) {
+  if (!Object.hasOwn(env, TURN_DEADLINE_ENV) && !Object.hasOwn(env, LEGACY_TURN_DEADLINE_ENV)) {
     return env
   }
   const next = { ...env }
-  delete next[PERIENT_TURN_DEADLINE_ENV]
+  delete next[TURN_DEADLINE_ENV]
+  delete next[LEGACY_TURN_DEADLINE_ENV]
   return next
 }
 

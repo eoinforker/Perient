@@ -1,12 +1,12 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import * as crypto from 'node:crypto'
 import * as fs from 'node:fs/promises'
 import * as path from 'node:path'
-import type { VoveoClampedElement } from './privacy-scrub'
+import type { ClampedElement } from './privacy-scrub'
 
-export type VoveoDesignAnnotation = {
+export type DesignAnnotation = {
   readonly id: string
   readonly label: string
   readonly pageUrl: string
@@ -18,31 +18,31 @@ export type VoveoDesignAnnotation = {
   readonly updatedAt: number
 }
 
-export type VoveoDesignMarkupShape = {
+export type DesignMarkupShape = {
   readonly id: string
   readonly tool: 'arrow' | 'rect' | 'freehand' | 'callout'
   readonly label?: string
 }
 
-export type VoveoGuide = {
+export type DesignGuide = {
   readonly axis: 'x' | 'y'
   readonly at: number
 }
 
-export type VoveoWorkspaceDesignState = {
+export type WorkspaceDesignState = {
   stageUrl: string
   detailMode: 'summary' | 'full'
-  selection: VoveoClampedElement[]
-  annotations: VoveoDesignAnnotation[]
-  markup: { readonly shapes: VoveoDesignMarkupShape[]; readonly note?: string } | null
-  guides: VoveoGuide[]
+  selection: ClampedElement[]
+  annotations: DesignAnnotation[]
+  markup: { readonly shapes: DesignMarkupShape[]; readonly note?: string } | null
+  guides: DesignGuide[]
 }
 
-export const DEFAULT_VOVEO_STAGE_URL = 'http://127.0.0.1:29417'
+export const DEFAULT_STAGE_URL = 'http://127.0.0.1:29417'
 
-export function createDefaultDesignState(): VoveoWorkspaceDesignState {
+export function createDefaultDesignState(): WorkspaceDesignState {
   return {
-    stageUrl: process.env.VOVEO_STAGE_URL || DEFAULT_VOVEO_STAGE_URL,
+    stageUrl: process.env.CERUDEN_STAGE_URL || process.env.VOVEO_STAGE_URL || DEFAULT_STAGE_URL,
     detailMode: 'summary',
     selection: [],
     annotations: [],
@@ -51,8 +51,19 @@ export function createDefaultDesignState(): VoveoWorkspaceDesignState {
   }
 }
 
-export function voveoStatePath(cwd: string): string {
-  return path.join(cwd, '.voveo', 'design-state.json')
+export function designStatePath(cwd: string): string {
+  return path.join(cwd, '.ceruden', 'design-state.json')
+}
+
+async function readDesignStateText(cwd: string): Promise<string> {
+  try {
+    return await fs.readFile(designStatePath(cwd), 'utf8')
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+      throw error
+    }
+    return await fs.readFile(path.join(cwd, '.voveo', 'design-state.json'), 'utf8')
+  }
 }
 
 const fileWriteQueues = new Map<string, Promise<void>>()
@@ -103,10 +114,10 @@ export async function atomicWriteJson(filePath: string, data: unknown): Promise<
   }
 }
 
-export async function loadVoveoDesignState(cwd: string): Promise<VoveoWorkspaceDesignState> {
+export async function loadDesignState(cwd: string): Promise<WorkspaceDesignState> {
   try {
-    const raw = await fs.readFile(voveoStatePath(cwd), 'utf8')
-    const parsed = JSON.parse(raw) as Partial<VoveoWorkspaceDesignState>
+    const raw = await readDesignStateText(cwd)
+    const parsed = JSON.parse(raw) as Partial<WorkspaceDesignState>
     return {
       stageUrl:
         typeof parsed.stageUrl === 'string' ? parsed.stageUrl : createDefaultDesignState().stageUrl,
@@ -123,38 +134,35 @@ export async function loadVoveoDesignState(cwd: string): Promise<VoveoWorkspaceD
   }
 }
 
-export async function saveVoveoDesignState(
-  cwd: string,
-  state: VoveoWorkspaceDesignState
-): Promise<void> {
-  const filePath = voveoStatePath(cwd)
+export async function saveDesignState(cwd: string, state: WorkspaceDesignState): Promise<void> {
+  const filePath = designStatePath(cwd)
   await serializedFileOp(filePath, () => atomicWriteJson(filePath, state))
 }
 
-export async function mutateVoveoDesignState(
+export async function mutateDesignState(
   cwd: string,
   mutator: (
-    state: VoveoWorkspaceDesignState
-  ) => VoveoWorkspaceDesignState | void | Promise<VoveoWorkspaceDesignState | void>
-): Promise<VoveoWorkspaceDesignState> {
-  const filePath = voveoStatePath(cwd)
+    state: WorkspaceDesignState
+  ) => WorkspaceDesignState | void | Promise<WorkspaceDesignState | void>
+): Promise<WorkspaceDesignState> {
+  const filePath = designStatePath(cwd)
   return await serializedFileOp(filePath, async () => {
-    const current = await loadVoveoDesignState(cwd)
+    const current = await loadDesignState(cwd)
     const updated = (await mutator(current)) ?? current
     await atomicWriteJson(filePath, updated)
     return updated
   })
 }
 
-export function formatVoveoAnnotationsMarkdown(
-  state: VoveoWorkspaceDesignState,
+export function formatAnnotationsMarkdown(
+  state: WorkspaceDesignState,
   overrideMode?: 'summary' | 'full'
 ): string {
   const mode = overrideMode ?? state.detailMode
   if (state.annotations.length === 0 && !state.markup) {
-    return '# Voveo Design Annotations\n\nNo queued annotations. Run `/stage` to pick, annotate, or draw on your live app.'
+    return '# Ceruden Design Annotations\n\nNo queued annotations. Run `/stage` to pick, annotate, or draw on your live app.'
   }
-  const lines: string[] = [`# Voveo Design Annotations (${state.annotations.length})`, '']
+  const lines: string[] = [`# Ceruden Design Annotations (${state.annotations.length})`, '']
   for (let i = 0; i < state.annotations.length; i++) {
     const ann = state.annotations[i]!
     const where = ann.source ? `${ann.source.file}:${ann.source.line}` : ann.selector || ann.pageUrl

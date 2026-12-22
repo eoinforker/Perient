@@ -42,7 +42,7 @@ export function registerCerudenCanvasFsHandlers(
   ipc: IpcHandleRegistrar,
   authorizeWorkspacePath: WorkspacePathAuthorizer
 ): void {
-  ipc.handle('perient:canvas:promoteToVite', async (_event, rawArgs?: unknown) => {
+  ipc.handle('ceruden-tools:canvas:promoteToVite', async (_event, rawArgs?: unknown) => {
     if (
       !isRecord(rawArgs) ||
       typeof rawArgs.targetDir !== 'string' ||

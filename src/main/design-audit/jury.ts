@@ -1,9 +1,9 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
-import type { VoveoWorkspaceFinding } from './workspace-scan-types'
+import type { WorkspaceFinding } from './workspace-scan-types'
 
-export type VoveoJuryLaneScore = {
+export type JuryLaneScore = {
   readonly lane: 'designer' | 'critic' | 'brand' | 'accessibility' | 'copy'
   readonly weight: number
   readonly score: number
@@ -11,17 +11,17 @@ export type VoveoJuryLaneScore = {
   readonly locations?: string[]
 }
 
-export type VoveoJuryVerdict = {
+export type JuryVerdict = {
   readonly target: string
   readonly composite: number
   readonly passed: boolean
   readonly blockers: string[]
-  readonly lanes: VoveoJuryLaneScore[]
+  readonly lanes: JuryLaneScore[]
 }
 
-export const VOVEO_JURY_THRESHOLD = 8
+export const JURY_THRESHOLD = 8
 
-function formatSampleLocations(findings: readonly VoveoWorkspaceFinding[], limit = 3): string[] {
+function formatSampleLocations(findings: readonly WorkspaceFinding[], limit = 3): string[] {
   const seen = new Set<string>()
   const out: string[] = []
   for (const finding of findings) {
@@ -38,7 +38,7 @@ function formatSampleLocations(findings: readonly VoveoWorkspaceFinding[], limit
   return out
 }
 
-export function evaluateVoveoDesignJury(input: {
+export function evaluateDesignJury(input: {
   readonly target: string
   readonly scannedFiles?: number
   readonly rawHexCount?: number
@@ -48,10 +48,10 @@ export function evaluateVoveoDesignJury(input: {
   readonly layoutRiskCount?: number
   readonly placeholderCopyCount?: number
   readonly chromeClutterCount?: number
-  readonly findings?: readonly VoveoWorkspaceFinding[]
-}): VoveoJuryVerdict {
+  readonly findings?: readonly WorkspaceFinding[]
+}): JuryVerdict {
   if (input.scannedFiles === 0) {
-    const emptyLanes: VoveoJuryLaneScore[] = [
+    const emptyLanes: JuryLaneScore[] = [
       { lane: 'designer', weight: 0.25, score: 0, notes: 'No UI files scanned.' },
       { lane: 'critic', weight: 0.2, score: 0, notes: 'No UI files scanned.' },
       { lane: 'brand', weight: 0.2, score: 0, notes: 'No UI files scanned.' },
@@ -95,7 +95,7 @@ export function evaluateVoveoDesignJury(input: {
   const copyLocs = formatSampleLocations(copyFindings)
 
   const clamp10 = (value: number) => Math.max(0, Math.min(10, Math.round(value * 10) / 10))
-  const lanes: VoveoJuryLaneScore[] = [
+  const lanes: JuryLaneScore[] = [
     {
       lane: 'designer',
       weight: 0.25,
@@ -198,7 +198,7 @@ export function evaluateVoveoDesignJury(input: {
   return {
     target: input.target,
     composite,
-    passed: composite >= VOVEO_JURY_THRESHOLD && blockers.length === 0,
+    passed: composite >= JURY_THRESHOLD && blockers.length === 0,
     blockers,
     lanes
   }

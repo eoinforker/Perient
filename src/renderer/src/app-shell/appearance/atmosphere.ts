@@ -12,8 +12,8 @@ import {
 } from '../../../../shared/terminal-themes/terminal-color-overrides'
 import { applyDocumentTheme } from './document-theme'
 
-export type PerientAtmosphereBase = 'light' | 'dark'
-export type PerientAtmosphereId =
+export type AtmosphereBase = 'light' | 'dark'
+export type AtmosphereId =
   | 'daylight'
   | 'night'
   | 'hazel'
@@ -23,9 +23,9 @@ export type PerientAtmosphereId =
   | 'paper'
   | 'moss'
 
-export type PerientAtmosphereOption = {
-  readonly id: PerientAtmosphereId
-  readonly base: PerientAtmosphereBase
+export type AtmosphereOption = {
+  readonly id: AtmosphereId
+  readonly base: AtmosphereBase
   readonly pluginThemeId: `plugin:${string}`
   readonly appThemeSlotValue: AppThemeSlotSelection | null
   readonly terminalThemeId: `plugin:${string}`
@@ -33,21 +33,21 @@ export type PerientAtmosphereOption = {
   readonly quick: boolean
 }
 
-export const PERIENT_THEMES_PLUGIN_KEY = 'perient.perient-themes'
-export const PERIENT_DAYLIGHT_THEME_ID = 'plugin:perient.perient-themes/perient-daylight'
-export const PERIENT_NIGHT_THEME_ID = 'plugin:perient.perient-themes/perient-night'
-export const PERIENT_HAZEL_THEME_ID = 'plugin:perient.perient-themes/perient-hazel'
-export const PERIENT_NORTH_THEME_ID = 'plugin:perient.perient-themes/perient-north'
-export const PERIENT_WISTERIA_THEME_ID = 'plugin:perient.perient-themes/perient-wisteria'
-export const PERIENT_PAPER_THEME_ID = 'plugin:perient.perient-themes/herdr-paper'
-export const PERIENT_MOSS_THEME_ID = 'plugin:perient.perient-themes/herdr-moss'
+export const CERUDEN_THEMES_PLUGIN_KEY = 'perient.perient-themes'
+export const DAYLIGHT_THEME_ID = 'plugin:perient.perient-themes/perient-daylight'
+export const NIGHT_THEME_ID = 'plugin:perient.perient-themes/perient-night'
+export const HAZEL_THEME_ID = 'plugin:perient.perient-themes/perient-hazel'
+export const NORTH_THEME_ID = 'plugin:perient.perient-themes/perient-north'
+export const WISTERIA_THEME_ID = 'plugin:perient.perient-themes/perient-wisteria'
+export const PAPER_THEME_ID = 'plugin:perient.perient-themes/herdr-paper'
+export const MOSS_THEME_ID = 'plugin:perient.perient-themes/herdr-moss'
 
 function defineAtmosphere(
-  id: PerientAtmosphereId,
-  base: PerientAtmosphereBase,
+  id: AtmosphereId,
+  base: AtmosphereBase,
   pluginThemeId: `plugin:${string}`,
   opts: { useBuiltInSlot?: boolean; splitSheet?: boolean; quick?: boolean } = {}
-): PerientAtmosphereOption {
+): AtmosphereOption {
   return {
     id,
     base,
@@ -61,34 +61,32 @@ function defineAtmosphere(
 
 // Daylight and Night leave the app-theme slot null so Ceruden keeps frosted floating/dialog surfaces;
 // terminal themes still sync by plugin ID (not display title) across all seven bundled themes.
-export const PERIENT_ATMOSPHERES: readonly PerientAtmosphereOption[] = [
-  defineAtmosphere('daylight', 'light', PERIENT_DAYLIGHT_THEME_ID, {
+export const ATMOSPHERES: readonly AtmosphereOption[] = [
+  defineAtmosphere('daylight', 'light', DAYLIGHT_THEME_ID, {
     useBuiltInSlot: true,
     quick: true
   }),
-  defineAtmosphere('night', 'dark', PERIENT_NIGHT_THEME_ID, { useBuiltInSlot: true, quick: true }),
-  defineAtmosphere('split', 'dark', PERIENT_NIGHT_THEME_ID, {
+  defineAtmosphere('night', 'dark', NIGHT_THEME_ID, { useBuiltInSlot: true, quick: true }),
+  defineAtmosphere('split', 'dark', NIGHT_THEME_ID, {
     useBuiltInSlot: true,
     splitSheet: true,
     quick: true
   }),
-  defineAtmosphere('hazel', 'dark', PERIENT_HAZEL_THEME_ID),
-  defineAtmosphere('north', 'dark', PERIENT_NORTH_THEME_ID),
-  defineAtmosphere('wisteria', 'dark', PERIENT_WISTERIA_THEME_ID),
-  defineAtmosphere('paper', 'light', PERIENT_PAPER_THEME_ID),
-  defineAtmosphere('moss', 'dark', PERIENT_MOSS_THEME_ID)
+  defineAtmosphere('hazel', 'dark', HAZEL_THEME_ID),
+  defineAtmosphere('north', 'dark', NORTH_THEME_ID),
+  defineAtmosphere('wisteria', 'dark', WISTERIA_THEME_ID),
+  defineAtmosphere('paper', 'light', PAPER_THEME_ID),
+  defineAtmosphere('moss', 'dark', MOSS_THEME_ID)
 ]
 
-export const PERIENT_QUICK_ATMOSPHERES = PERIENT_ATMOSPHERES.filter((option) => option.quick)
+export const QUICK_ATMOSPHERES = ATMOSPHERES.filter((option) => option.quick)
 
-const ATMOSPHERE_BY_ID: Readonly<Record<PerientAtmosphereId, PerientAtmosphereOption>> =
-  Object.fromEntries(PERIENT_ATMOSPHERES.map((option) => [option.id, option])) as Record<
-    PerientAtmosphereId,
-    PerientAtmosphereOption
-  >
+const ATMOSPHERE_BY_ID: Readonly<Record<AtmosphereId, AtmosphereOption>> = Object.fromEntries(
+  ATMOSPHERES.map((option) => [option.id, option])
+) as Record<AtmosphereId, AtmosphereOption>
 
 const SPLIT_SHEET_STORAGE_KEY = 'perient.splitSheet.v1'
-const SPLIT_SHEET_EVENT = 'perient:split-sheet'
+const SPLIT_SHEET_EVENT = 'ceruden-tools:split-sheet'
 
 let fallbackSplitSheet = false
 let storageWriteFailed = false
@@ -133,7 +131,7 @@ function subscribeSplitSheet(listener: () => void): () => void {
   }
 }
 
-export function setPerientSplitSheet(enabled: boolean): void {
+export function setSplitSheet(enabled: boolean): void {
   fallbackSplitSheet = enabled
   try {
     const storage = globalThis.localStorage
@@ -153,47 +151,47 @@ export function setPerientSplitSheet(enabled: boolean): void {
   }
 }
 
-export function usePerientSplitSheet(): boolean {
+export function useSplitSheet(): boolean {
   return useSyncExternalStore(subscribeSplitSheet, readSplitSheet, getServerSnapshot)
 }
 
-export function isPerientAtmosphereId(value: string): value is PerientAtmosphereId {
+export function isAtmosphereId(value: string): value is AtmosphereId {
   return Object.hasOwn(ATMOSPHERE_BY_ID, value)
 }
 
-export function resolvePerientAtmosphere(input: {
+export function resolveAtmosphere(input: {
   dark: boolean
   pluginAppThemeLight?: AppThemeSlotSelection | null
   pluginAppThemeDark?: AppThemeSlotSelection | null
   splitSheet: boolean
-}): PerientAtmosphereId | null {
+}): AtmosphereId | null {
   if (!input.dark) {
-    if (!input.pluginAppThemeLight || input.pluginAppThemeLight === PERIENT_DAYLIGHT_THEME_ID) {
+    if (!input.pluginAppThemeLight || input.pluginAppThemeLight === DAYLIGHT_THEME_ID) {
       return 'daylight'
     }
-    return input.pluginAppThemeLight === PERIENT_PAPER_THEME_ID ? 'paper' : null
+    return input.pluginAppThemeLight === PAPER_THEME_ID ? 'paper' : null
   }
-  if (!input.pluginAppThemeDark || input.pluginAppThemeDark === PERIENT_NIGHT_THEME_ID) {
+  if (!input.pluginAppThemeDark || input.pluginAppThemeDark === NIGHT_THEME_ID) {
     return input.splitSheet ? 'split' : 'night'
   }
   if (input.splitSheet) {
     return null
   }
-  if (input.pluginAppThemeDark === PERIENT_HAZEL_THEME_ID) {
+  if (input.pluginAppThemeDark === HAZEL_THEME_ID) {
     return 'hazel'
   }
-  if (input.pluginAppThemeDark === PERIENT_NORTH_THEME_ID) {
+  if (input.pluginAppThemeDark === NORTH_THEME_ID) {
     return 'north'
   }
-  if (input.pluginAppThemeDark === PERIENT_WISTERIA_THEME_ID) {
+  if (input.pluginAppThemeDark === WISTERIA_THEME_ID) {
     return 'wisteria'
   }
-  return input.pluginAppThemeDark === PERIENT_MOSS_THEME_ID ? 'moss' : null
+  return input.pluginAppThemeDark === MOSS_THEME_ID ? 'moss' : null
 }
 
 type SettingsUpdater = (updates: Partial<GlobalSettings>) => void | Promise<void>
 
-export type PerientAtmosphereTerminalContext = Pick<
+export type AtmosphereTerminalContext = Pick<
   GlobalSettings,
   'terminalThemeDark' | 'terminalThemeLight' | 'terminalPluginPalettes'
 > &
@@ -207,16 +205,16 @@ export type PerientAtmosphereTerminalContext = Pick<
     >
   >
 
-export type ApplyPerientAtmosphereOptions = {
+export type ApplyAtmosphereOptions = {
   currentTheme?: GlobalSettings['theme']
   systemPrefersDark?: boolean
-  terminalSettings?: PerientAtmosphereTerminalContext | null
+  terminalSettings?: AtmosphereTerminalContext | null
   terminalThemes?: readonly PluginTerminalThemeRegistration[]
   terminalThemesLoaded?: boolean
   syncTerminalTheme?: boolean
 }
 
-export type PerientAtmosphereTransition = {
+export type AtmosphereTransition = {
   updates: Partial<GlobalSettings>
   documentTheme: GlobalSettings['theme']
   splitSheet: boolean
@@ -241,10 +239,10 @@ function syncDocumentTheme(theme: GlobalSettings['theme']): void {
   applyDocumentTheme(theme)
 }
 
-export function buildPerientAtmosphereUpdate(
-  atmosphere: PerientAtmosphereId,
-  options: ApplyPerientAtmosphereOptions = {}
-): PerientAtmosphereTransition {
+export function buildAtmosphereUpdate(
+  atmosphere: AtmosphereId,
+  options: ApplyAtmosphereOptions = {}
+): AtmosphereTransition {
   const option = ATMOSPHERE_BY_ID[atmosphere]
   const targetDark = option.base === 'dark'
   // Keep `system` when the picked atmosphere matches the OS polarity; switch only when crossing polarity.
@@ -293,18 +291,18 @@ export function buildPerientAtmosphereUpdate(
   return { updates, documentTheme, splitSheet: option.splitSheet }
 }
 
-export function applyPerientAtmosphere(
-  atmosphere: PerientAtmosphereId,
+export function applyAtmosphere(
+  atmosphere: AtmosphereId,
   updateSettings: SettingsUpdater = appStoreActions.updateSettings,
-  options: ApplyPerientAtmosphereOptions = {}
+  options: ApplyAtmosphereOptions = {}
 ): void {
-  const { updates, documentTheme, splitSheet } = buildPerientAtmosphereUpdate(atmosphere, options)
-  setPerientSplitSheet(splitSheet)
+  const { updates, documentTheme, splitSheet } = buildAtmosphereUpdate(atmosphere, options)
+  setSplitSheet(splitSheet)
   void Promise.resolve(updateSettings(updates)).catch(() => {})
   syncDocumentTheme(documentTheme)
 }
 
-export function applyPerientThemePreference(
+export function applyThemePreference(
   theme: GlobalSettings['theme'],
   updateSettings: SettingsUpdater = appStoreActions.updateSettings
 ): void {

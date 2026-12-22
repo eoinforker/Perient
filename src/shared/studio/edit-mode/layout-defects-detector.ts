@@ -150,7 +150,7 @@ var vw=window.innerWidth||document.documentElement.clientWidth||0,vh=window.inne
 var nodes=document.querySelectorAll("h1,h2,h3,h4,p,a,button,input,select,textarea,label,img,nav,header,main,section,article,aside,footer,div");
 var boxes=[];
 for(var i=0;i<nodes.length&&boxes.length<${maxEl};i++){
-var el=nodes[i];if(!el||el.closest("[data-perient-studio-ui]"))continue;
+var el=nodes[i];if(!el||el.closest("[data-ceruden-studio-ui]"))continue;
 var cs=window.getComputedStyle(el);if(cs.display==="none"||cs.visibility==="hidden"||parseFloat(cs.opacity||"1")===0)continue;
 var r=el.getBoundingClientRect();if(r.width<2||r.height<2)continue;
 var tag=(el.tagName||"div").toLowerCase();var cls=typeof el.className==="string"?el.className.trim().split(/\\s+/).filter(Boolean).slice(0,2).join("."):"";

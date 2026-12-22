@@ -72,7 +72,7 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
         <Columns2 className="size-3.5 shrink-0 text-muted-foreground" />
       </div>
 
-      <div className="perient-split-toolbar shrink-0 border-b border-strip-border bg-background">
+      <div className="ceruden-split-toolbar shrink-0 border-b border-strip-border bg-background">
         <BrowserChromeToolbar
           controls={{
             canGoBack: true,

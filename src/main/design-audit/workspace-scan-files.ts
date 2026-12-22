@@ -1,11 +1,11 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import type { Dirent } from 'node:fs'
 import * as fs from 'node:fs/promises'
 import * as path from 'node:path'
 import { inferSemanticContrastPairs } from './dtcg-pairs'
-import type { VoveoDtcgContrastCheck } from './token-types'
+import type { DtcgContrastCheck } from './token-types'
 import { checkWcagContrast } from './wcag-contrast'
 import { IGNORED_DIRS, UI_FILE_EXTS } from './workspace-scan-types'
 
@@ -101,8 +101,8 @@ export function isNonColorHexContext(lineText: string, matchIndex: number): bool
 
 export function evaluateCssTokenAutoContrast(
   scopedTokens: Map<string, Map<string, string>>
-): VoveoDtcgContrastCheck[] {
-  const checks: VoveoDtcgContrastCheck[] = []
+): DtcgContrastCheck[] {
+  const checks: DtcgContrastCheck[] = []
   const MAX_CHECKS = 16
 
   for (const [scopeKey, vars] of scopedTokens.entries()) {

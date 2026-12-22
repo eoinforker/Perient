@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Check, ChevronDown, ChevronRight, Copy, RefreshCw, Trash2 } from 'lucide-react'
 import type {
-  PerientShoulderAuditItem,
-  PerientShoulderScope,
-  PerientShoulderSessionSummary,
-  PerientToolsApi
+  CerudenShoulderAuditItem,
+  CerudenShoulderScope,
+  CerudenShoulderSessionSummary,
+  CerudenToolsApi
 } from '../../../../preload/api/ceruden-tools/ceruden-tools-api'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -28,20 +28,20 @@ function formatAuditTime(iso: string): string {
     : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
 }
 
-export function PerientShoulderSharePanel({
+export function ShoulderSharePanel({
   shoulderApi,
   copiedId,
   onCopy
 }: {
-  shoulderApi: PerientToolsApi['shoulder']
+  shoulderApi: CerudenToolsApi['shoulder']
   copiedId: string | null
   onCopy: (id: string, text: string) => Promise<void>
 }): React.JSX.Element {
   const t = useTranslate()
-  const [scope, setScope] = useState<PerientShoulderScope>('read-only')
+  const [scope, setScope] = useState<CerudenShoulderScope>('read-only')
   const [ttlMinutes, setTtlMinutes] = useState<number>(60)
-  const [sessions, setSessions] = useState<PerientShoulderSessionSummary[]>([])
-  const [auditLog, setAuditLog] = useState<PerientShoulderAuditItem[]>([])
+  const [sessions, setSessions] = useState<CerudenShoulderSessionSummary[]>([])
+  const [auditLog, setAuditLog] = useState<CerudenShoulderAuditItem[]>([])
   const [auditOpen, setAuditOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)

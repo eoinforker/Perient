@@ -19,7 +19,7 @@ export async function drawBotSlackIcon(
   _outfit: BotAvatarOutfit | null
 ): Promise<string | null> {
   const tile = color && color !== DEFAULT_BOT_AVATAR_COLOR ? color : null
-  // Cerufox & Ceruden mascots are self-contained studio portraits; render directly at 512px.
+  // Ceruden mascots are self-contained studio portraits; render directly at 512px.
   const mascot = await loadImage(BOT_MASCOT_URLS[id]).catch(() => null)
   if (!mascot) {
     return null

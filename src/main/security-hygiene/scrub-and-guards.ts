@@ -1,11 +1,11 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import * as fs from 'node:fs/promises'
 import * as path from 'node:path'
 import {
   normalizeSecretScrubInput,
-  scrubVoveoText,
+  scrubDesignText,
   sliceSurrogateSafe
 } from '../design-audit/privacy-scrub'
 import { FORBIDDEN_KEYS } from './contracts'
@@ -17,7 +17,7 @@ export function scrubSecurityLine(raw: unknown, maxLen: number): string {
   const flattened = normalizeSecretScrubInput(raw)
     .replace(/\r?\n|\r/g, ' ')
     .replace(/\s+/g, ' ')
-  return scrubVoveoText(flattened, maxLen)
+  return scrubDesignText(flattened, maxLen)
 }
 
 export function scrubSecurityBlock(raw: unknown, maxLen: number): string {
@@ -47,7 +47,7 @@ export function scrubSecurityBlock(raw: unknown, maxLen: number): string {
       }
       continue
     }
-    const scrubbed = scrubVoveoText(trimmed, Math.min(maxLen, 1000))
+    const scrubbed = scrubDesignText(trimmed, Math.min(maxLen, 1000))
     out.push(scrubbed)
   }
   const joined = out.join('\n').trim()

@@ -1,5 +1,5 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import * as fs from 'node:fs/promises'
 import * as path from 'node:path'
@@ -15,7 +15,7 @@ import {
   stripCssComments,
   type ExtractedTokenGroup
 } from './dtcg-extract-rules'
-import type { VoveoDtcgExtractionResult } from './token-types'
+import type { DtcgExtractionResult } from './token-types'
 import { parseCssColorToRgb, rgbToHex } from './wcag-contrast'
 import { collectUiFiles } from './workspace-scan-files'
 
@@ -24,7 +24,7 @@ const MAX_DTCG_FILE_BYTES = 128 * 1024
 export async function extractWorkspaceDtcgTokens(
   cwd: string,
   options?: { readonly targetPath?: string; readonly maxFiles?: number }
-): Promise<VoveoDtcgExtractionResult> {
+): Promise<DtcgExtractionResult> {
   const rawMax = options?.maxFiles ?? 120
   const maxFiles = Number.isFinite(rawMax) ? Math.max(1, Math.min(2000, Math.floor(rawMax))) : 120
   const resolvedCwd = path.resolve(cwd)

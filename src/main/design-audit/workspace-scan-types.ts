@@ -1,10 +1,10 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
-import type { VoveoJuryLaneScore, VoveoJuryVerdict } from './jury'
-import type { VoveoDtcgContrastCheck } from './token-types'
+import type { JuryLaneScore, JuryVerdict } from './jury'
+import type { DtcgContrastCheck } from './token-types'
 
-export type VoveoWorkspaceFindingKind =
+export type WorkspaceFindingKind =
   | 'raw_hex'
   | 'raw_color'
   | 'tailwind_arbitrary'
@@ -15,8 +15,8 @@ export type VoveoWorkspaceFindingKind =
   | 'micro_text'
   | 'placeholder_copy'
 
-export type VoveoWorkspaceFinding = {
-  readonly kind: VoveoWorkspaceFindingKind
+export type WorkspaceFinding = {
+  readonly kind: WorkspaceFindingKind
   readonly severity?: 'error' | 'warning'
   readonly file: string
   readonly line: number
@@ -24,20 +24,20 @@ export type VoveoWorkspaceFinding = {
   readonly hint?: string
 }
 
-export type VoveoWorkspaceDesignScan = {
+export type WorkspaceDesignScan = {
   readonly scannedFiles: number
   readonly cssTokens: Record<string, string>
-  readonly rawHexDrift: VoveoWorkspaceFinding[]
-  readonly tailwindArbitrary: VoveoWorkspaceFinding[]
-  readonly missingAria: VoveoWorkspaceFinding[]
-  readonly layoutRisks: VoveoWorkspaceFinding[]
-  readonly placeholderCopy: VoveoWorkspaceFinding[]
-  readonly contrastChecks: VoveoDtcgContrastCheck[]
-  readonly allFindings: VoveoWorkspaceFinding[]
-  readonly baselineJury: VoveoJuryVerdict
+  readonly rawHexDrift: WorkspaceFinding[]
+  readonly tailwindArbitrary: WorkspaceFinding[]
+  readonly missingAria: WorkspaceFinding[]
+  readonly layoutRisks: WorkspaceFinding[]
+  readonly placeholderCopy: WorkspaceFinding[]
+  readonly contrastChecks: DtcgContrastCheck[]
+  readonly allFindings: WorkspaceFinding[]
+  readonly baselineJury: JuryVerdict
 }
 
-export type VoveoDesignScanDiff = {
+export type DesignScanDiff = {
   readonly scoreBefore: number
   readonly scoreAfter: number
   readonly scoreDelta: number
@@ -50,7 +50,7 @@ export type VoveoDesignScanDiff = {
   readonly regressed: boolean
   readonly improved: boolean
   readonly laneDeltas: readonly {
-    readonly lane: VoveoJuryLaneScore['lane']
+    readonly lane: JuryLaneScore['lane']
     readonly before: number
     readonly after: number
     readonly delta: number
@@ -77,6 +77,7 @@ export const IGNORED_DIRS = new Set([
   '.nuxt',
   '.svelte-kit',
   'coverage',
+  '.perient',
   '.voveo',
   'target'
 ])

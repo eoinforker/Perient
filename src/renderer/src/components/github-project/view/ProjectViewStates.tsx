@@ -15,7 +15,7 @@ import type { GitHubProjectViewError } from '../../../../../shared/github/projec
 import type { VisibleProjectTable } from './project-row-filtering'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 
-const PERIENT_FEATURE_REQUEST_URL = 'https://github.com/eoinforker/ceruden/issues/new'
+const CERUDEN_FEATURE_REQUEST_URL = 'https://github.com/eoinforker/ceruden/issues/new'
 
 export function ProjectViewTabStrip({
   views,
@@ -76,7 +76,7 @@ function ProjectViewTab({
           : t(
               'auto.components.github.project.ProjectViewWrapper.2edf5e7e77',
               "{{value0}}, Ceruden doesn't support {{value1}} project views yet. File a feature request at {{value2}}.",
-              { value0: view.name, value1: layoutLabel, value2: PERIENT_FEATURE_REQUEST_URL }
+              { value0: view.name, value1: layoutLabel, value2: CERUDEN_FEATURE_REQUEST_URL }
             )
       }
       className={cn(
@@ -108,7 +108,7 @@ function ProjectViewTab({
           aria-label={t(
             'auto.components.github.project.ProjectViewWrapper.55de4fb57a',
             '{{value0}}. {{value1}} File a feature request at {{value2}}.',
-            { value0: view.name, value1: message, value2: PERIENT_FEATURE_REQUEST_URL }
+            { value0: view.name, value1: message, value2: CERUDEN_FEATURE_REQUEST_URL }
           )}
           className="inline-flex shrink-0 cursor-not-allowed rounded-t-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
@@ -128,7 +128,7 @@ function ProjectViewTab({
             type="button"
             size="xs"
             variant="outline"
-            onClick={(event) => openAppHttpLink(PERIENT_FEATURE_REQUEST_URL, { event })}
+            onClick={(event) => openAppHttpLink(CERUDEN_FEATURE_REQUEST_URL, { event })}
           >
             {t(
               'auto.components.github.project.ProjectViewWrapper.4d2a77a119',

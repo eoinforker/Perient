@@ -36,11 +36,11 @@ export function registerCerudenCloudHandlers(
   ipc: IpcHandleRegistrar,
   manager: CerudenCloudSandboxManager = createCerudenCloudSandboxManager()
 ): { manager: CerudenCloudSandboxManager; dispose: () => void } {
-  ipc.handle('perient:cloud:getStatus', () => manager.getStatus())
-  ipc.handle('perient:cloud:createSandbox', (_event, rawArgs?: unknown) =>
+  ipc.handle('ceruden-tools:cloud:getStatus', () => manager.getStatus())
+  ipc.handle('ceruden-tools:cloud:createSandbox', (_event, rawArgs?: unknown) =>
     manager.createSandbox(parseCreateSandboxArgs(rawArgs))
   )
-  ipc.handle('perient:cloud:stopSandbox', (_event, rawId?: unknown) => {
+  ipc.handle('ceruden-tools:cloud:stopSandbox', (_event, rawId?: unknown) => {
     if (typeof rawId !== 'string') {
       throw new TypeError('stopSandbox id must be a string.')
     }

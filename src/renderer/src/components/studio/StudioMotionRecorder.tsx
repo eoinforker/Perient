@@ -207,7 +207,7 @@ export function StudioMotionRecorder({
             'ceruden.studio.motion.notePlaceholder',
             'Add narration note at current moment…'
           )}
-          className="perient-studio-input flex-1"
+          className="studio-input flex-1"
         />
         <Button type="submit" variant="outline" size="xs" disabled={!narrationDraft.trim()}>
           <span>{t('ceruden.studio.motion.addNote', 'Log')}</span>

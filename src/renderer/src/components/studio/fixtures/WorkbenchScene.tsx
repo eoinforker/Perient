@@ -14,12 +14,8 @@ import { NativeChatComposerField } from '../../native-chat/composer/editor/Nativ
 import { NativeChatComposerTabStrip } from '../../native-chat/composer/controls/NativeChatComposerTabStrip'
 import { ProviderSegment } from '../../status-bar/usage/StatusBarProviderSegment'
 import { SidebarBotsSection } from '../../bots/SidebarBotsSection'
-import { PerientMark } from '../CerudenMark'
-import {
-  CritiqueScoreStrip,
-  RichMobileCompanionOverlay,
-  StudioDesignPane
-} from '../StudioPanels'
+import { CerudenMark } from '../CerudenMark'
+import { CritiqueScoreStrip, RichMobileCompanionOverlay, StudioDesignPane } from '../StudioPanels'
 import { BrowserAnnotatePane } from './BrowserAnnotatePane'
 import { ParallelWorkersPane } from './ParallelWorkersPane'
 import {
@@ -67,16 +63,16 @@ export function WorkbenchScene({
   return (
     <ConfirmationDialogProvider>
       <div
-        data-perient-preview={variant}
-        data-perient-themed={meta.themed ? 'true' : undefined}
-        data-perient-fullbleed="true"
+        data-ceruden-preview={variant}
+        data-ceruden-themed={meta.themed ? 'true' : undefined}
+        data-ceruden-fullbleed="true"
         data-stage-tone={variant}
-        className={meta.isLightStage ? 'perient-stage' : 'perient-stage dark'}
+        className={meta.isLightStage ? 'ceruden-stage' : 'ceruden-stage dark'}
       >
-        <div className="perient-stage-label">
+        <div className="ceruden-stage-label">
           <div className="flex items-center gap-2">
             <span
-              className="perient-stage-badge"
+              className="ceruden-stage-badge"
               style={{
                 backgroundColor: meta.isLightStage
                   ? 'rgb(255 255 255 / 0.65)'
@@ -89,7 +85,7 @@ export function WorkbenchScene({
               {meta.themed ? (
                 <span
                   className="size-1.5 rounded-full"
-                  style={{ backgroundColor: 'var(--perient-live-dot)' }}
+                  style={{ backgroundColor: 'var(--ceruden-live-dot)' }}
                 />
               ) : null}
               {headerBadge}
@@ -100,17 +96,17 @@ export function WorkbenchScene({
         </div>
 
         <div className="relative w-full">
-          <div className="perient-stage-window">
+          <div className="ceruden-stage-window">
             <div className="flex min-h-0 flex-1 flex-col bg-worktree-sidebar text-worktree-sidebar-foreground">
               {/* Real Ceruden AppWorkspaceShell [data-shell-card] */}
               <div
-                className="app-shell-frame perient-shell-root flex min-h-0 flex-1 flex-row overflow-hidden"
+                className="app-shell-frame ceruden-shell-root flex min-h-0 flex-1 flex-row overflow-hidden"
                 data-shell-card=""
               >
                 {/* Left column: macOS titlebar + AppRail + Bots + Worktree sidebar */}
                 <div
                   data-app-left-column=""
-                  className={`perient-transparent-rail flex shrink-0 flex-col${
+                  className={`ceruden-transparent-rail flex shrink-0 flex-col${
                     studioMode ? ' w-[258px]' : ' w-[286px]'
                   }`}
                 >
@@ -130,7 +126,7 @@ export function WorkbenchScene({
                             style={{ filter: isDarkFrame ? 'none' : 'invert(1)' }}
                           />
                         ) : (
-                          <PerientMark className="size-4 text-worktree-sidebar-foreground" />
+                          <CerudenMark className="size-4 text-worktree-sidebar-foreground" />
                         )}
                         <span className="text-xs font-semibold tracking-tight text-worktree-sidebar-foreground">
                           {isBaseline ? 'Ceruden' : 'Ceruden'}
@@ -188,7 +184,7 @@ export function WorkbenchScene({
                 <div
                   data-workspace-shell-content=""
                   className={`flex min-h-0 min-w-0 flex-1 flex-row overflow-hidden${
-                    isSplit ? ' nc-l perient-split-sheet' : ''
+                    isSplit ? ' nc-l ceruden-split-sheet' : ''
                   }`}
                 >
                   {/* Center pane: Native Chat + Real Composer */}
@@ -243,7 +239,7 @@ export function WorkbenchScene({
                       {studioMode ? <CritiqueScoreStrip variant={variant} /> : null}
 
                       <div className="shrink-0 px-3 pb-3">
-                        <div className="perient-tucked-tray">
+                        <div className="ceruden-tucked-tray">
                           <NativeChatComposerTabStrip layout="row">
                             <span className="min-w-0 flex-1 truncate text-2xs font-medium text-foreground">
                               Tasks{' '}
@@ -334,9 +330,9 @@ export function WorkbenchScene({
                 {meta.themed ? (
                   <div className={`flex items-center gap-2${showMobile ? ' mr-[254px]' : ''}`}>
                     <span className="text-3xs">{meta.title.replace('Ceruden ', '')}</span>
-                    <div className="perient-atmo-dots" aria-hidden="true">
+                    <div className="ceruden-atmo-dots" aria-hidden="true">
                       <span
-                        className="perient-atmo-dot"
+                        className="ceruden-atmo-dot"
                         data-active={variant === 'daylight' ? 'true' : undefined}
                         style={{
                           backgroundColor: '#f3efe6',
@@ -344,19 +340,19 @@ export function WorkbenchScene({
                         }}
                       />
                       <span
-                        className="perient-atmo-dot"
+                        className="ceruden-atmo-dot"
                         data-active={variant === 'hazel' ? 'true' : undefined}
                         style={{ backgroundColor: '#3a301e' }}
                       />
                       <span
-                        className="perient-atmo-dot"
+                        className="ceruden-atmo-dot"
                         data-active={variant === 'split' ? 'true' : undefined}
                         style={{
                           background: 'linear-gradient(90deg, #2d2618 50%, #f5f2eb 50%)'
                         }}
                       />
                       <span
-                        className="perient-atmo-dot"
+                        className="ceruden-atmo-dot"
                         data-active={variant === 'north' ? 'true' : undefined}
                         style={{ backgroundColor: '#1f424d' }}
                       />

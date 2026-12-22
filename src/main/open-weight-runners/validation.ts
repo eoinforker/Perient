@@ -1,20 +1,20 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import { scrubSecurityLine } from '../security-hygiene/scrub-and-guards'
 import { joinPrefix } from '../security-hygiene/token-prefix'
 import {
-  VOVEO_LOCAL_RUNNERS,
-  VOVEO_MODEL_ROLES,
+  LOCAL_RUNNERS,
+  LOCAL_MODEL_ROLES,
   type LocalRunnerSpec,
-  type VoveoLocalRunnerId,
-  type VoveoModelRole
+  type LocalRunnerId,
+  type LocalModelRole
 } from './catalog'
 
-export const LOCAL_RUNNER_MAP = new Map<VoveoLocalRunnerId, LocalRunnerSpec>(
-  VOVEO_LOCAL_RUNNERS.map((spec) => [spec.id, spec])
+export const LOCAL_RUNNER_MAP = new Map<LocalRunnerId, LocalRunnerSpec>(
+  LOCAL_RUNNERS.map((spec) => [spec.id, spec])
 )
-export const VALID_VOVEO_MODEL_ROLES = new Set<VoveoModelRole>(VOVEO_MODEL_ROLES)
+export const VALID_LOCAL_MODEL_ROLES = new Set<LocalModelRole>(LOCAL_MODEL_ROLES)
 
 export const DEFAULT_LOCAL_RUNNER_PROBE_TIMEOUT_MS = 500
 export const MIN_LOCAL_RUNNER_PROBE_TIMEOUT_MS = 10
@@ -47,19 +47,19 @@ export const YAML_AMBIGUOUS_SCALAR_RE =
   /^(?:true|false|yes|no|on|off|null|~|[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|0x[0-9a-fA-F]+|0o[0-7]+|[+-]?\.(?:inf|nan)|\d{4}-\d{2}-\d{2}(?:[tT ]\d{2}:\d{2}:\d{2}.*)?|\d+(?::\d+)+)$/i
 export const FORBIDDEN_PROVIDER_KEYS = new Set(['constructor', 'prototype', '__proto__'])
 
-export function isLocalRunnerId(value: unknown): value is VoveoLocalRunnerId {
-  return typeof value === 'string' && LOCAL_RUNNER_MAP.has(value as VoveoLocalRunnerId)
+export function isLocalRunnerId(value: unknown): value is LocalRunnerId {
+  return typeof value === 'string' && LOCAL_RUNNER_MAP.has(value as LocalRunnerId)
 }
 
-export function isVoveoModelRole(value: unknown): value is VoveoModelRole {
-  return typeof value === 'string' && VALID_VOVEO_MODEL_ROLES.has(value as VoveoModelRole)
+export function isLocalModelRole(value: unknown): value is LocalModelRole {
+  return typeof value === 'string' && VALID_LOCAL_MODEL_ROLES.has(value as LocalModelRole)
 }
 
 export function findLocalRunnerSpec(id: string): LocalRunnerSpec | undefined {
   if (typeof id !== 'string') {
     return undefined
   }
-  return LOCAL_RUNNER_MAP.get(id.trim().toLowerCase() as VoveoLocalRunnerId)
+  return LOCAL_RUNNER_MAP.get(id.trim().toLowerCase() as LocalRunnerId)
 }
 
 export function isLoopbackRunnerUrl(rawUrl: string): boolean {

@@ -1,9 +1,9 @@
 // Clean-room MIT controller managing a single desktop Tailscale Serve lifecycle.
 
 import type {
-  PerientTailscaleStartArgs,
-  PerientTailscaleStatus,
-  PerientTailscaleStopResult
+  CerudenTailscaleStartArgs,
+  CerudenTailscaleStatus,
+  CerudenTailscaleStopResult
 } from '../../../preload/api/ceruden-tools/ceruden-tools-api'
 import {
   DEFAULT_TAILSCALE_SERVE_PORT,
@@ -14,7 +14,7 @@ import {
 } from '../../tailscale-serve/tailscale-serve'
 import { isValidPort, validateTailscaleLocalHost } from '../../tailscale-serve/serve-address'
 
-export const DEFAULT_PERIENT_TAILSCALE_LOCAL_PORT = 6768
+export const DEFAULT_TAILSCALE_LOCAL_PORT = 6768
 const DEFAULT_TARGET_HOST = '127.0.0.1'
 
 export type TailscaleServeControllerDeps = {
@@ -25,15 +25,15 @@ export type TailscaleServeControllerDeps = {
 }
 
 export type TailscaleServeController = {
-  getStatus(): Promise<PerientTailscaleStatus>
-  start(args?: PerientTailscaleStartArgs): Promise<PerientTailscaleStatus>
-  stop(): Promise<PerientTailscaleStopResult>
+  getStatus(): Promise<CerudenTailscaleStatus>
+  start(args?: CerudenTailscaleStartArgs): Promise<CerudenTailscaleStatus>
+  stop(): Promise<CerudenTailscaleStopResult>
   dispose(): Promise<void>
 }
 
 function resolveDefaultPort(getDefaultPort?: () => number): number {
   const candidate = getDefaultPort?.()
-  return isValidPort(candidate) ? candidate : DEFAULT_PERIENT_TAILSCALE_LOCAL_PORT
+  return isValidPort(candidate) ? candidate : DEFAULT_TAILSCALE_LOCAL_PORT
 }
 
 export function createTailscaleServeController(
@@ -56,7 +56,7 @@ export function createTailscaleServeController(
     return next
   }
 
-  const readStatus = async (overrideError?: string): Promise<PerientTailscaleStatus> => {
+  const readStatus = async (overrideError?: string): Promise<CerudenTailscaleStatus> => {
     const defaultPort = resolveDefaultPort(deps.getDefaultPort)
     const binary = await findBinary()
     if (binary === null) {

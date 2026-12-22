@@ -18,8 +18,8 @@ import type {
   SelectedElementSnapshot,
   StudioToolMode
 } from '../../../../shared/studio'
-import { usePerientComments } from './comments-store'
-import { PerientStudioSurface } from './StudioSurface'
+import { useStudioComments } from './comments-store'
+import { StudioSurface } from './StudioSurface'
 import type { StudioAnnotationSender } from './studio-agent-delivery'
 import { StudioToolbar } from './StudioToolbar'
 import { useStudioAgentTarget } from './useStudioAgentTarget'
@@ -35,12 +35,9 @@ import { useStudioWebviewBridge } from './useStudioWebviewBridge'
 import { useStudioWorkbenchState } from './useStudioWorkbenchState'
 import './studio.css'
 
-export {
-  PerientStudioToggleButton,
-  type PerientStudioToggleButtonProps
-} from './StudioToggleButton'
+export { StudioToggleButton, type StudioToggleButtonProps } from './StudioToggleButton'
 
-export type PerientStudioHostProps = {
+export type StudioHostProps = {
   browserPageId: string
   workspaceId: string
   worktreeId?: string
@@ -56,7 +53,7 @@ export type PerientStudioHostProps = {
   onClose: () => void
 }
 
-export function PerientStudioHost({
+export function StudioHost({
   browserPageId,
   workspaceId,
   worktreeId,
@@ -70,7 +67,7 @@ export function PerientStudioHost({
   annotationSend = null,
   requestCloseRef,
   onClose
-}: PerientStudioHostProps): React.JSX.Element {
+}: StudioHostProps): React.JSX.Element {
   const isWebClient = isWebClientLocation()
   const [nonce] = useState(createNonSecureContextUuid)
   const [toolbarContainer, setToolbarContainer] = useState<HTMLDivElement | null>(null)
@@ -78,7 +75,7 @@ export function PerientStudioHost({
   const [selected, setSelected] = useState<SelectedElementSnapshot | null>(null)
   const [draftAnchor, setDraftAnchor] = useState<CommentAnchor | null>(null)
   const [anchorStatuses, setAnchorStatuses] = useState<Record<string, AnchorStatus>>({})
-  const comments = usePerientComments(workspaceId)
+  const comments = useStudioComments(workspaceId)
   const { threads } = comments
 
   const hasSender = Boolean(annotationSend && worktreeId)
@@ -223,7 +220,7 @@ export function PerientStudioHost({
   )
 
   const studioSurface = (
-    <PerientStudioSurface
+    <StudioSurface
       browserPageId={browserPageId}
       isWebClient={isWebClient}
       mode={mode}
@@ -267,4 +264,4 @@ export function PerientStudioHost({
   )
 }
 
-export default PerientStudioHost
+export default StudioHost

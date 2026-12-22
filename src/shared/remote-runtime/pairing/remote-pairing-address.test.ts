@@ -143,22 +143,22 @@ describe('parseHostAccessLink', () => {
       kind: 'invalid-input'
     })
 
-    const perientLink = `perient://pair?code=${bareValidCode}`
-    expect(parseHostAccessLink(perientLink)).toMatchObject({ ok: true })
-    expect(parseHostAccessLink(`'${perientLink}'`)).toMatchObject({
+    const legacyLink = `perient://pair?code=${bareValidCode}`
+    expect(parseHostAccessLink(legacyLink)).toMatchObject({ ok: true })
+    expect(parseHostAccessLink(`'${legacyLink}'`)).toMatchObject({
       ok: false,
       kind: 'extra-text-or-quotes'
     })
-    expect(parseHostAccessLink(`Pairing URL: ${perientLink}`)).toMatchObject({
+    expect(parseHostAccessLink(`Pairing URL: ${legacyLink}`)).toMatchObject({
       ok: false,
       kind: 'extra-text-or-quotes'
     })
-    expect(
-      parseHostAccessLink(`${perientLink.slice(0, 32)} ${perientLink.slice(32)}`)
-    ).toMatchObject({
-      ok: false,
-      kind: 'whitespace-in-code'
-    })
+    expect(parseHostAccessLink(`${legacyLink.slice(0, 32)} ${legacyLink.slice(32)}`)).toMatchObject(
+      {
+        ok: false,
+        kind: 'whitespace-in-code'
+      }
+    )
     expect(parseHostAccessLink(`perient://pairing?code=${bareValidCode}`)).toMatchObject({
       ok: false,
       kind: 'invalid-input'

@@ -4,7 +4,7 @@ import type {
   CerudenRunnerProbeResult
 } from '../../../preload/api/ceruden-tools/ceruden-tools-api'
 import {
-  VOVEO_LOCAL_RUNNERS,
+  LOCAL_RUNNERS,
   buildGenericGpuNotebook,
   buildLocalRunnerModelsYaml,
   isLocalRunnerId,
@@ -25,7 +25,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function listCatalog(): CerudenRunnerEntry[] {
-  return VOVEO_LOCAL_RUNNERS.map((spec) => ({
+  return LOCAL_RUNNERS.map((spec) => ({
     id: spec.id,
     name: spec.name,
     shortName: spec.shortName,
@@ -163,12 +163,14 @@ export function registerCerudenRunnersHandlers(
   ipc: IpcHandleRegistrar,
   options: CerudenRunnersHandlerOptions = {}
 ): void {
-  ipc.handle('perient:runners:listCatalog', () => listCatalog())
-  ipc.handle('perient:runners:probe', (_event, rawArgs?: unknown) => probeRunner(rawArgs, options))
-  ipc.handle('perient:runners:generateColabNotebook', (_event, rawArgs?: unknown) =>
+  ipc.handle('ceruden-tools:runners:listCatalog', () => listCatalog())
+  ipc.handle('ceruden-tools:runners:probe', (_event, rawArgs?: unknown) =>
+    probeRunner(rawArgs, options)
+  )
+  ipc.handle('ceruden-tools:runners:generateColabNotebook', (_event, rawArgs?: unknown) =>
     generateColabNotebook(rawArgs)
   )
-  ipc.handle('perient:runners:renderModelsYaml', (_event, rawArgs?: unknown) =>
+  ipc.handle('ceruden-tools:runners:renderModelsYaml', (_event, rawArgs?: unknown) =>
     renderModelsYaml(rawArgs)
   )
 }

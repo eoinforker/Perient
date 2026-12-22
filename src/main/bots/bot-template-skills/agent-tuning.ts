@@ -37,7 +37,7 @@ Always try fixes in this strict order; do not jump to a heavier layer when an ea
 
 - **Capability lock:** never widen tools, connectors, memory scopes, or \`webSearch\` (\`webSearch\` may only be disabled, never enabled via an override) to mask a prompt failure.
 - **Child budget narrowing:** when proposing or delegating a helper run, cap its budget tier at or below the parent run’s budget tier—never escalate it.
-- **Turn deadline:** if \`PERIENT_TURN_DEADLINE\` (ISO-8601 UTC) is set, stop starting new eval sweeps before it expires and report the measurements gathered so far.
+- **Turn deadline:** if \`CERUDEN_TURN_DEADLINE\` (ISO-8601 UTC) is set, stop starting new eval sweeps before it expires and report the measurements gathered so far.
 - **Human sign-off:** present findings, the proposed minimal change, and before/after metrics for review. Do not modify files or push changes until your owner approves.
 
 ## 5. Report format

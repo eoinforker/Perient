@@ -1,5 +1,5 @@
 // Adapted from nexu-io/open-design (Apache-2.0). Copyright 2026 Open Design contributors.
-// Modified for Perient (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
+// Modified for Ceruden (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
 // See resources/licenses/open-design/LICENSE for full license text.
 
 import type React from 'react'
@@ -164,18 +164,15 @@ export function InspectorSection({
 }): React.JSX.Element {
   const [open, setOpen] = useState(defaultOpen)
   return (
-    <section className="perient-studio-section">
+    <section className="studio-section">
       <button
         type="button"
-        className="perient-studio-section-trigger"
+        className="studio-section-trigger"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
       >
         <span>{heading}</span>
-        <ChevronDown
-          className="perient-studio-chevron size-3"
-          data-open={open ? 'true' : 'false'}
-        />
+        <ChevronDown className="studio-chevron size-3" data-open={open ? 'true' : 'false'} />
       </button>
       {open ? <div className="mt-2 flex flex-col gap-2">{children}</div> : null}
     </section>
@@ -227,10 +224,10 @@ export function StyleTextField({
 
   return (
     <label className="min-w-0 flex-1">
-      <span className="perient-studio-field-label">{fieldLabel}</span>
+      <span className="studio-field-label">{fieldLabel}</span>
       <input
         type="text"
-        className={cn('perient-studio-input', mono && 'perient-studio-input-mono')}
+        className={cn('studio-input', mono && 'studio-input-mono')}
         value={field.draft}
         placeholder={hint}
         onFocus={field.handleFocus}
@@ -256,9 +253,9 @@ export function StyleSelectField({
   const known = options.some((opt) => opt.value === value)
   return (
     <label className="min-w-0 flex-1">
-      <span className="perient-studio-field-label">{fieldLabel}</span>
+      <span className="studio-field-label">{fieldLabel}</span>
       <select
-        className="perient-studio-select"
+        className="studio-select"
         value={value}
         onChange={(event) => onChange(event.target.value)}
       >
@@ -292,7 +289,7 @@ export function StyleColorField({
     : isPaintableThemeColorValue(valueTrimmed)
       ? valueTrimmed
       : 'transparent'
-  const swatchStyle = { '--perient-swatch': swatchColor } as React.CSSProperties
+  const swatchStyle = { '--ceruden-swatch': swatchColor } as React.CSSProperties
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>): void => {
     if (isImeOwnedKeyboardEvent(event)) {
@@ -308,12 +305,12 @@ export function StyleColorField({
 
   return (
     <div className="min-w-0 flex-1">
-      <span className="perient-studio-field-label">{fieldLabel}</span>
-      <div className="perient-studio-color-row">
-        <span className="perient-studio-swatch" style={swatchStyle}>
+      <span className="studio-field-label">{fieldLabel}</span>
+      <div className="studio-color-row">
+        <span className="studio-swatch" style={swatchStyle}>
           <input
             type="color"
-            className="perient-studio-swatch-input"
+            className="studio-swatch-input"
             aria-label={swatchAria}
             value={toColorInputValue(swatchColor === 'transparent' ? '' : swatchColor)}
             onChange={(event) => field.commitNow(event.target.value)}
@@ -321,7 +318,7 @@ export function StyleColorField({
         </span>
         <input
           type="text"
-          className="perient-studio-input perient-studio-input-mono"
+          className="studio-input studio-input-mono"
           aria-label={fieldLabel}
           value={field.draft}
           onFocus={field.handleFocus}
@@ -347,10 +344,10 @@ function SpacingQuadInput({
 }): React.JSX.Element {
   const field = useDraftCssField(value, onCommit)
   return (
-    <label className="perient-studio-quad-cell">
+    <label className="studio-quad-cell">
       <input
         type="text"
-        className="perient-studio-input perient-studio-quad-input perient-studio-input-mono"
+        className="studio-input studio-quad-input studio-input-mono"
         aria-label={ariaLabel}
         value={field.draft}
         onFocus={field.handleFocus}
@@ -380,7 +377,7 @@ function SpacingQuadInput({
         }}
         onChange={(event) => field.handleChange(event.target.value)}
       />
-      <span className="perient-studio-quad-axis">{axis}</span>
+      <span className="studio-quad-axis">{axis}</span>
     </label>
   )
 }
@@ -399,8 +396,8 @@ export function SpacingQuadBox({
   const sides: ('top' | 'right' | 'bottom' | 'left')[] = ['top', 'right', 'bottom', 'left']
   return (
     <div>
-      <span className="perient-studio-field-label">{fieldLabel}</span>
-      <div className="perient-studio-quad">
+      <span className="studio-field-label">{fieldLabel}</span>
+      <div className="studio-quad">
         {sides.map((side) => (
           <SpacingQuadInput
             key={side}

@@ -1,5 +1,5 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import {
   detectTokenThemeScope,
@@ -8,26 +8,21 @@ import {
   resolveColorHexValue,
   type FlatToken
 } from './dtcg-pairs'
-import type {
-  VoveoContrastPair,
-  VoveoDtcgAuditReport,
-  VoveoDtcgContrastCheck,
-  VoveoDtcgIssue
-} from './token-types'
+import type { ContrastPair, DtcgAuditReport, DtcgContrastCheck, DtcgIssue } from './token-types'
 import { ALIAS_RE, checkWcagContrast } from './wcag-contrast'
 
-export function auditVoveoDtcgTokens(
+export function auditDtcgTokens(
   doc: Record<string, unknown>,
   options?: {
-    readonly contrastPairs?: readonly VoveoContrastPair[]
+    readonly contrastPairs?: readonly ContrastPair[]
     readonly checkDuplicates?: boolean
     readonly autoContrast?: boolean
   }
-): VoveoDtcgAuditReport {
+): DtcgAuditReport {
   const tokens: FlatToken[] = []
   flattenDtcg(doc, [], undefined, tokens)
   const byPath = new Map(tokens.map((token) => [token.path, token]))
-  const issues: VoveoDtcgIssue[] = []
+  const issues: DtcgIssue[] = []
 
   const resolveTokenValue = (
     tokenPath: string,
@@ -113,10 +108,10 @@ export function auditVoveoDtcgTokens(
     }
   }
 
-  const contrastChecks: VoveoDtcgContrastCheck[] = []
+  const contrastChecks: DtcgContrastCheck[] = []
   const checkedPairKeys = new Set<string>()
 
-  const evaluateContrastPair = (pair: VoveoContrastPair, inferred: boolean): void => {
+  const evaluateContrastPair = (pair: ContrastPair, inferred: boolean): void => {
     const fgRaw = byPath.has(pair.foreground)
       ? resolveTokenValue(pair.foreground, new Set<string>(), false)
       : pair.foreground

@@ -1,32 +1,22 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import * as fs from 'node:fs/promises'
 import * as path from 'node:path'
-import { VOVEO_JURY_THRESHOLD } from './jury'
+import { JURY_THRESHOLD } from './jury'
 import { atomicWriteJson, serializedFileOp } from './state-store'
-import type { VoveoDesignScanDiff, VoveoWorkspaceDesignScan } from './workspace-scan-types'
+import type { DesignScanDiff, WorkspaceDesignScan } from './workspace-scan-types'
 
 export function cerudenBaselinePath(cwd: string): string {
   return path.join(cwd, '.ceruden', 'baseline-scan.json')
 }
 
-export function perientBaselinePath(cwd: string): string {
-  return path.join(cwd, '.perient', 'baseline-scan.json')
+/** Still read: earlier versions saved baselines here. */
+export function legacyBaselinePaths(cwd: string): string[] {
+  return ['.perient', '.voveo'].map((dir) => path.join(cwd, dir, 'baseline-scan.json'))
 }
 
-export function legacyVoveoBaselinePath(cwd: string): string {
-  return path.join(cwd, '.voveo', 'baseline-scan.json')
-}
-
-export function voveoBaselinePath(cwd: string): string {
-  return cerudenBaselinePath(cwd)
-}
-
-export async function saveVoveoScanBaseline(
-  cwd: string,
-  scan: VoveoWorkspaceDesignScan
-): Promise<string> {
+export async function saveScanBaseline(cwd: string, scan: WorkspaceDesignScan): Promise<string> {
   const filePath = cerudenBaselinePath(cwd)
   await serializedFileOp(filePath, () =>
     atomicWriteJson(filePath, {
@@ -38,11 +28,7 @@ export async function saveVoveoScanBaseline(
 }
 
 async function readBaselineText(cwd: string): Promise<string | null> {
-  for (const candidate of [
-    cerudenBaselinePath(cwd),
-    perientBaselinePath(cwd),
-    legacyVoveoBaselinePath(cwd)
-  ]) {
+  for (const candidate of [cerudenBaselinePath(cwd), ...legacyBaselinePaths(cwd)]) {
     try {
       return await fs.readFile(candidate, 'utf8')
     } catch (error) {
@@ -55,9 +41,9 @@ async function readBaselineText(cwd: string): Promise<string | null> {
   return null
 }
 
-export async function loadVoveoScanBaseline(
+export async function loadScanBaseline(
   cwd: string
-): Promise<(VoveoWorkspaceDesignScan & { readonly savedAt?: number }) | null> {
+): Promise<(WorkspaceDesignScan & { readonly savedAt?: number }) | null> {
   try {
     const raw = await readBaselineText(cwd)
     if (raw === null) {
@@ -82,7 +68,7 @@ export async function loadVoveoScanBaseline(
     ) {
       return null
     }
-    const scan = candidate as unknown as VoveoWorkspaceDesignScan
+    const scan = candidate as unknown as WorkspaceDesignScan
     const savedAt = typeof obj.savedAt === 'number' ? obj.savedAt : undefined
     return {
       ...scan,
@@ -108,10 +94,10 @@ function formatSignedNumber(n: number, decimals = 0): string {
   return decimals > 0 ? (0).toFixed(decimals) : '0'
 }
 
-export function compareVoveoDesignScans(
-  before: VoveoWorkspaceDesignScan,
-  after: VoveoWorkspaceDesignScan
-): VoveoDesignScanDiff {
+export function compareDesignScans(
+  before: WorkspaceDesignScan,
+  after: WorkspaceDesignScan
+): DesignScanDiff {
   const scoreBefore = before.baselineJury.composite
   const scoreAfter = after.baselineJury.composite
   const scoreDelta = Math.round((scoreAfter - scoreBefore) * 100) / 100
@@ -176,16 +162,13 @@ export function compareVoveoDesignScans(
   }
 }
 
-export function formatVoveoDesignScanMarkdown(
-  scan: VoveoWorkspaceDesignScan,
-  title?: string
-): string {
-  const heading = title ?? `Voveo Design Jury — ${scan.baselineJury.target}`
+export function formatDesignScanMarkdown(scan: WorkspaceDesignScan, title?: string): string {
+  const heading = title ?? `Ceruden Design Jury — ${scan.baselineJury.target}`
   const verdict = scan.baselineJury.passed ? 'PASS' : 'BLOCKED'
   const lines: string[] = [
     `# ${heading}`,
     '',
-    `- **Score**: ${scan.baselineJury.composite.toFixed(2)}/10 (**${verdict}**, threshold ${VOVEO_JURY_THRESHOLD.toFixed(1)})`,
+    `- **Score**: ${scan.baselineJury.composite.toFixed(2)}/10 (**${verdict}**, threshold ${JURY_THRESHOLD.toFixed(1)})`,
     `- **Scanned**: ${scan.scannedFiles} UI file(s) · ${Object.keys(scan.cssTokens).length} CSS token(s)`,
     `- **Signals**: ${scan.rawHexDrift.length} raw color(s) · ${scan.tailwindArbitrary.length} Tailwind arbitrary escape(s) · ${scan.missingAria.length} a11y issue(s) · ${scan.layoutRisks.length} layout/typography risk(s) · ${scan.placeholderCopy.length} placeholder copy`,
     '',
@@ -232,9 +215,9 @@ export function formatVoveoDesignScanMarkdown(
   return lines.join('\n')
 }
 
-export function formatVoveoDesignDiffMarkdown(diff: VoveoDesignScanDiff): string {
+export function formatDesignDiffMarkdown(diff: DesignScanDiff): string {
   const lines: string[] = [
-    '# Voveo Design Regression Diff',
+    '# Ceruden Design Regression Diff',
     '',
     `**${diff.summary}**`,
     '',

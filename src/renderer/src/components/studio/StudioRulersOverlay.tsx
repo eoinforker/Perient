@@ -124,7 +124,7 @@ export function StudioRulersOverlay({
     <div
       ref={rootRef}
       className="ceruden-rulers-overlay"
-      data-perient-studio-ui="rulers"
+      data-ceruden-studio-ui="rulers"
       aria-label={t('ceruden.studio.rulers.overlayAria', 'Ceruden Studio CSS pixel rulers')}
     >
       <div

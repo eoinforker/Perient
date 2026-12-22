@@ -1,5 +1,5 @@
 // Adapted from nexu-io/open-design (Apache-2.0). Copyright 2026 Open Design contributors.
-// Modified for Perient (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
+// Modified for Ceruden (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
 // See resources/licenses/open-design/LICENSE for full license text.
 
 import type React from 'react'
@@ -74,7 +74,7 @@ function CommentThreadCard({
 
   return (
     <article
-      className="perient-studio-thread-card flex cursor-pointer flex-col gap-2"
+      className="studio-thread-card flex cursor-pointer flex-col gap-2"
       data-active={active ? 'true' : 'false'}
       tabIndex={0}
       onClick={onSelect}
@@ -86,7 +86,7 @@ function CommentThreadCard({
       }}
     >
       <div className="flex items-center gap-1.5">
-        <span className="perient-studio-pin-badge">{`#${thread.number}`}</span>
+        <span className="studio-pin-badge">{`#${thread.number}`}</span>
         <span className="min-w-0 flex-1 truncate font-mono text-2xs text-muted-foreground">
           {thread.anchor.selector || thread.anchor.path}
         </span>
@@ -96,7 +96,7 @@ function CommentThreadCard({
       </div>
 
       {thread.anchor.textQuote ? (
-        <p className="perient-studio-quote line-clamp-2">{thread.anchor.textQuote}</p>
+        <p className="studio-quote line-clamp-2">{thread.anchor.textQuote}</p>
       ) : null}
 
       <div className="flex flex-col gap-0.5">
@@ -225,27 +225,27 @@ export function AnchoredCommentsPanel({
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
         <div
-          className="perient-studio-segment"
+          className="studio-segment"
           role="group"
           aria-label={t('perient.studio.comments.filterGroupAria', 'Comment filter')}
         >
           <button
             type="button"
-            className="perient-studio-seg-btn"
+            className="studio-seg-btn"
             aria-pressed={filter === 'open'}
             onClick={() => setFilter('open')}
           >
             <span>{t('perient.studio.comments.filterOpen', 'Open')}</span>
-            <span className="perient-studio-count">{openThreads.length}</span>
+            <span className="studio-count">{openThreads.length}</span>
           </button>
           <button
             type="button"
-            className="perient-studio-seg-btn"
+            className="studio-seg-btn"
             aria-pressed={filter === 'resolved'}
             onClick={() => setFilter('resolved')}
           >
             <span>{t('perient.studio.comments.filterResolved', 'Resolved')}</span>
-            <span className="perient-studio-count">{resolvedThreads.length}</span>
+            <span className="studio-count">{resolvedThreads.length}</span>
           </button>
         </div>
         <Button type="button" variant="outline" size="xs" onClick={onRequestNewPin}>
@@ -257,7 +257,7 @@ export function AnchoredCommentsPanel({
       <ScrollArea className="min-h-0 flex-1">
         <div className="flex flex-col gap-2.5 p-3">
           {draftAnchor ? (
-            <div className="perient-studio-thread-card flex flex-col gap-2" data-active="true">
+            <div className="studio-thread-card flex flex-col gap-2" data-active="true">
               <div className="flex items-center gap-1.5">
                 <MessageSquarePlus className="size-3.5 shrink-0 text-primary" />
                 <span className="truncate font-mono text-2xs text-foreground">
@@ -265,7 +265,7 @@ export function AnchoredCommentsPanel({
                 </span>
               </div>
               {draftAnchor.textQuote ? (
-                <p className="perient-studio-quote line-clamp-2">{draftAnchor.textQuote}</p>
+                <p className="studio-quote line-clamp-2">{draftAnchor.textQuote}</p>
               ) : null}
               <Textarea
                 value={draftBody}
@@ -333,7 +333,7 @@ export function AnchoredCommentsPanel({
         </div>
       </ScrollArea>
 
-      <div className="perient-studio-footer">
+      <div className="studio-footer">
         <Button
           type="button"
           variant="default"

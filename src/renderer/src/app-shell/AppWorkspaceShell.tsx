@@ -27,7 +27,7 @@ import type { AppChromeLayout } from './chrome/use-app-chrome-layout'
 import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
 import { cn } from '@/lib/class-names'
 import { useDocumentDarkTheme } from '@/hooks/theme/use-document-dark-theme'
-import { usePerientSplitSheet } from './appearance/atmosphere'
+import { useSplitSheet } from './appearance/atmosphere'
 import { useProjectWall } from './appearance/use-project-wall'
 
 // Skips the shell render each workspace switch causes; its props only change on toggle.
@@ -176,7 +176,7 @@ export function AppWorkspaceShell(props: {
   const shouldMountRightSidebar =
     layout.showRightSidebarControls && (layout.rightSidebarOpen || hasOpenedRightSidebar)
   const dark = useDocumentDarkTheme()
-  const splitSheetActive = usePerientSplitSheet() && dark
+  const splitSheetActive = useSplitSheet() && dark
 
   return (
     // Avoid active-worktree reset keys that remount whole surfaces during wake.
@@ -243,7 +243,7 @@ export function AppWorkspaceShell(props: {
                 splitSheetActive && 'nc-l'
               )}
               data-workspace-shell-content=""
-              data-perient-split-sheet={splitSheetActive ? 'true' : undefined}
+              data-ceruden-split-sheet={splitSheetActive ? 'true' : undefined}
               data-shell-card-inset-left={insetCardLeft ? '' : undefined}
               data-shell-card-below-header={cardBelowHeader ? '' : undefined}
               data-shell-card-right-connected={connectedToRightSidebar ? '' : undefined}

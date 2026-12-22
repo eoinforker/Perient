@@ -1,5 +1,5 @@
 // Adapted from nexu-io/open-design (Apache-2.0). Copyright 2026 Open Design contributors.
-// Modified for Perient (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
+// Modified for Ceruden (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
 // See resources/licenses/open-design/LICENSE for full license text.
 
 import { sanitizeCssValue } from './css-sanitize'
@@ -8,12 +8,12 @@ import {
   MANUAL_EDIT_STYLE_PROPS,
   type ManualEditRect,
   type ManualEditStyles,
-  type PerientBridgeAnchorCandidatePayload,
-  type PerientBridgeMessage,
+  type StudioBridgeAnchorCandidatePayload,
+  type StudioBridgeMessage,
   type SelectedElementSnapshot
 } from './types'
 
-export const PERIENT_BRIDGE_PREFIX = '__PERIENT_STUDIO__:'
+export const STUDIO_BRIDGE_PREFIX = '__CERUDEN_STUDIO__:'
 
 const MAX_BRIDGE_MESSAGE_LENGTH = 262_144
 const MAX_ANCHOR_CANDIDATES = 250
@@ -107,7 +107,7 @@ function parseSnapshot(value: unknown): SelectedElementSnapshot | null {
   }
 }
 
-function parseAnchorCandidate(value: unknown): PerientBridgeAnchorCandidatePayload | null {
+function parseAnchorCandidate(value: unknown): StudioBridgeAnchorCandidatePayload | null {
   if (!isRecord(value)) {
     return null
   }
@@ -138,17 +138,17 @@ function parseAnchorCandidate(value: unknown): PerientBridgeAnchorCandidatePaylo
 export function parseBridgeConsoleMessage(
   rawMessage: string,
   expectedNonce: string
-): PerientBridgeMessage | null {
+): StudioBridgeMessage | null {
   if (
     typeof rawMessage !== 'string' ||
     rawMessage.length > MAX_BRIDGE_MESSAGE_LENGTH ||
-    !rawMessage.startsWith(PERIENT_BRIDGE_PREFIX)
+    !rawMessage.startsWith(STUDIO_BRIDGE_PREFIX)
   ) {
     return null
   }
   let parsed: unknown
   try {
-    parsed = JSON.parse(rawMessage.slice(PERIENT_BRIDGE_PREFIX.length))
+    parsed = JSON.parse(rawMessage.slice(STUDIO_BRIDGE_PREFIX.length))
   } catch {
     return null
   }
@@ -208,7 +208,7 @@ export function parseBridgeConsoleMessage(
       if (!Array.isArray(parsed.candidates)) {
         return null
       }
-      const candidates: PerientBridgeAnchorCandidatePayload[] = []
+      const candidates: StudioBridgeAnchorCandidatePayload[] = []
       for (
         let i = 0;
         i < parsed.candidates.length && candidates.length < MAX_ANCHOR_CANDIDATES;

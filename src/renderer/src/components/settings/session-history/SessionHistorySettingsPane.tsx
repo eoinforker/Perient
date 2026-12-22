@@ -41,7 +41,7 @@ import { isWslHostRuntimeEnvironment } from '../../../../../shared/remote-runtim
 import { wslHostSessionSearchConnection } from './session-search-wsl-hosts'
 import { ImportChatsDialog } from '../../right-sidebar/ai-vault/ImportChatsDialog'
 import { CerudenRunnersSettingsPanel } from '../CerudenRunnersSettingsPanel'
-import { PerientRemoteSharingSection } from '../RemoteSharingSection'
+import { RemoteSharingSection } from '../RemoteSharingSection'
 
 export function SessionHistorySettingsPane({
   settings,
@@ -302,7 +302,7 @@ export function SessionHistorySettingsPane({
         ) : null}
         {importOpen ? <ImportChatsDialog open onOpenChange={setImportOpen} /> : null}
       </SettingsGroup>
-      {isWebClient ? null : <PerientRemoteSharingSection />}
+      {isWebClient ? null : <RemoteSharingSection />}
       {isWebClient ? null : <CerudenRunnersSettingsPanel />}
     </>
   )

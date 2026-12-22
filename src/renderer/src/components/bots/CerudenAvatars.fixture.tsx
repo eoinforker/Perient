@@ -8,7 +8,7 @@ function AvatarGallery(): React.JSX.Element {
   return (
     <div className="flex flex-col gap-6 bg-background p-6 text-foreground">
       <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium">Ceruden — Cerufox & Den Mascots (48px)</h2>
+        <h2 className="text-sm font-medium">Ceru and Den mascots (48px)</h2>
         <div className="grid grid-cols-5 gap-4">
           {BOT_MASCOT_IDS.map((id, index) => {
             const color = BOT_AVATAR_COLORS[index % BOT_AVATAR_COLORS.length]

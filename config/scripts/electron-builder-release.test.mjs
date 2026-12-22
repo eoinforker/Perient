@@ -23,9 +23,13 @@ const MANAGED_ENV_KEYS = [
   'CERUDEN_WINDOWS_ARM64_BUILD',
   'CERUDEN_HOURLY_BUILD_VERSION',
   'CERUDEN_ADHOC_BUILD_VERSION',
+  'CERUDEN_MAC_TEAM_ID',
   'PERIENT_MAC_TEAM_ID',
+  'CERUDEN_ALLOW_UNSIGNED',
   'PERIENT_ALLOW_UNSIGNED',
+  'CERUDEN_DEV_RELEASE_REPO',
   'PERIENT_DEV_RELEASE_REPO',
+  'CERUDEN_WIN_PUBLISHER_NAME',
   'PERIENT_WIN_PUBLISHER_NAME',
   'WIN_CSC_LINK',
   'CSC_LINK'
@@ -90,17 +94,32 @@ describe('Ceruden desktop packaging & release hardening', () => {
     expect(arm64Config.appImage.artifactName).toBe('ceruden-linux-arm64.${ext}')
   })
 
-  it('fails closed on macOS release builds when PERIENT_MAC_TEAM_ID is unset', () => {
-    expect(() => loadBuilderConfig({ CERUDEN_MAC_RELEASE: '1' })).toThrow(/PERIENT_MAC_TEAM_ID/)
+  it('fails closed on macOS release builds when CERUDEN_MAC_TEAM_ID is unset', () => {
+    expect(() => loadBuilderConfig({ CERUDEN_MAC_RELEASE: '1' })).toThrow(/CERUDEN_MAC_TEAM_ID/)
     expect(() =>
       loadBuilderConfig({ PERIENT_MAC_RELEASE: '1', PERIENT_MAC_TEAM_ID: '   ' })
-    ).toThrow(/PERIENT_MAC_TEAM_ID/)
+    ).toThrow(/CERUDEN_MAC_TEAM_ID/)
   })
 
-  it('enables signing/notarization when PERIENT_MAC_TEAM_ID is set and allows explicit unsigned builds', () => {
+  it('still honours the release variable names the workflow sets', () => {
+    const signed = loadBuilderConfig({
+      PERIENT_MAC_RELEASE: '1',
+      PERIENT_MAC_TEAM_ID: 'TESTTEAM99'
+    })
+    expect(signed.mac.notarize).toBe(true)
+    const unsigned = loadBuilderConfig({ CERUDEN_MAC_RELEASE: '1', PERIENT_ALLOW_UNSIGNED: '1' })
+    expect(unsigned.mac.notarize).toBe(false)
+    const windows = loadBuilderConfig({
+      WIN_CSC_LINK: 'base64-cert-placeholder',
+      PERIENT_WIN_PUBLISHER_NAME: 'Ceruden OSS'
+    })
+    expect(windows.win.signtoolOptions.publisherName).toEqual(['Ceruden OSS'])
+  })
+
+  it('enables signing/notarization when CERUDEN_MAC_TEAM_ID is set and allows explicit unsigned builds', () => {
     const signedConfig = loadBuilderConfig({
       CERUDEN_MAC_RELEASE: '1',
-      PERIENT_MAC_TEAM_ID: 'TESTTEAM99'
+      CERUDEN_MAC_TEAM_ID: 'TESTTEAM99'
     })
     expect(signedConfig.forceCodeSigning).toBe(true)
     expect(signedConfig.mac.hardenedRuntime).toBe(true)
@@ -109,7 +128,7 @@ describe('Ceruden desktop packaging & release hardening', () => {
 
     const unsignedConfig = loadBuilderConfig({
       CERUDEN_MAC_RELEASE: '1',
-      PERIENT_ALLOW_UNSIGNED: '1'
+      CERUDEN_ALLOW_UNSIGNED: '1'
     })
     expect(unsignedConfig.forceCodeSigning).toBe(false)
     expect(unsignedConfig.mac.hardenedRuntime).toBe(false)
@@ -129,7 +148,7 @@ describe('Ceruden desktop packaging & release hardening', () => {
 
     const cscWithPublisher = loadBuilderConfig({
       WIN_CSC_LINK: 'base64-cert-placeholder',
-      PERIENT_WIN_PUBLISHER_NAME: 'Ceruden OSS'
+      CERUDEN_WIN_PUBLISHER_NAME: 'Ceruden OSS'
     })
     expect(cscWithPublisher.win.signtoolOptions.sign).toBeUndefined()
     expect(cscWithPublisher.win.signtoolOptions.publisherName).toEqual(['Ceruden OSS'])
@@ -157,7 +176,7 @@ describe('Ceruden desktop packaging & release hardening', () => {
     const customDevRepoConfig = loadBuilderConfig({
       CERUDEN_WIN_ADHOC: '1',
       CERUDEN_ADHOC_BUILD_VERSION: '0.1.0-adhoc.20261219010000',
-      PERIENT_DEV_RELEASE_REPO: 'ceruden-nightly'
+      CERUDEN_DEV_RELEASE_REPO: 'ceruden-nightly'
     })
     expect(customDevRepoConfig.publish).toMatchObject({
       owner: 'eoinforker',

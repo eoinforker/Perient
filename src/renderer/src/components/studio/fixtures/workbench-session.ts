@@ -79,7 +79,7 @@ export const MESSAGES: NativeChatMessage[] = [
 export const SESSION: NativeChatLiveSession = {
   messages: MESSAGES,
   agent: 'claude',
-  sessionId: 'perient-preview-session',
+  sessionId: 'ceruden-preview-session',
   status: 'ready',
   readPhase: 'ready',
   hasMore: false,
@@ -231,7 +231,7 @@ export const VARIANT_META: Record<
     badge: 'MIX 1 · LIGHT (A + B)',
     title: 'Ceruden Daylight',
     subtitle:
-      'Same Ceruden DOM · Warm alabaster-stone frame + Pond oklch shadows + Cerufox Cerulean #0a6496 accent',
+      'Same Ceruden DOM · Warm alabaster-stone frame + Pond oklch shadows + Ceruden Cerulean #0a6496 accent',
     themed: true,
     isLightStage: true
   },

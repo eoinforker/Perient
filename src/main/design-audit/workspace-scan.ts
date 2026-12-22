@@ -1,12 +1,12 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import * as fs from 'node:fs/promises'
 import * as path from 'node:path'
 import { readContainedFileText } from '../security-hygiene/contained-fs'
 import { isPathWithin, resolveCanonical } from '../security-hygiene/scrub-and-guards'
 import { detectTokenThemeScope } from './dtcg-pairs'
-import { evaluateVoveoDesignJury } from './jury'
+import { evaluateDesignJury } from './jury'
 import { parseCssColorToRgb, rgbToHex } from './wcag-contrast'
 import { collectUiFiles, evaluateCssTokenAutoContrast } from './workspace-scan-files'
 import {
@@ -17,8 +17,8 @@ import {
 } from './workspace-scan-line'
 import {
   CSS_VAR_COLOR_DEF_RE,
-  type VoveoWorkspaceDesignScan,
-  type VoveoWorkspaceFinding
+  type WorkspaceDesignScan,
+  type WorkspaceFinding
 } from './workspace-scan-types'
 
 const MAX_SCAN_FILE_BYTES = 128 * 1024
@@ -110,7 +110,7 @@ function scanSingleUiFile(
 export async function scanWorkspaceDesignSignals(
   cwd: string,
   options?: { readonly targetPath?: string; readonly maxFiles?: number }
-): Promise<VoveoWorkspaceDesignScan> {
+): Promise<WorkspaceDesignScan> {
   const rawMax = options?.maxFiles ?? 120
   const maxFiles = Number.isFinite(rawMax) ? Math.max(1, Math.min(2000, Math.floor(rawMax))) : 120
   const resolvedCwd = path.resolve(cwd)
@@ -181,7 +181,7 @@ export async function scanWorkspaceDesignSignals(
     (finding) => !rawHexLines.has(`${finding.file}:${finding.line}`)
   ).length
 
-  const allFindings: VoveoWorkspaceFinding[] = [
+  const allFindings: WorkspaceFinding[] = [
     ...buckets.rawHexDrift,
     ...buckets.tailwindArbitrary,
     ...buckets.missingAria,
@@ -189,7 +189,7 @@ export async function scanWorkspaceDesignSignals(
     ...buckets.placeholderCopy
   ].sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line)
 
-  const baselineJury = evaluateVoveoDesignJury({
+  const baselineJury = evaluateDesignJury({
     target: options?.targetPath || path.basename(resolvedCwd) || 'workspace',
     scannedFiles,
     rawHexCount: buckets.rawHexDrift.length,

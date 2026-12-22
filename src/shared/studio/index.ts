@@ -10,9 +10,9 @@ export {
   type ManualEditRect,
   type ManualEditStyleProp,
   type ManualEditStyles,
-  type PerientBridgeAnchorCandidatePayload,
-  type PerientBridgeMessage,
-  type PerientBridgePinPayload,
+  type StudioBridgeAnchorCandidatePayload,
+  type StudioBridgeMessage,
+  type StudioBridgePinPayload,
   type SelectedElementSnapshot,
   type StudioToolMode,
   type StudioViewportDimensions,
@@ -35,7 +35,7 @@ export {
   escapeCssAttrValue,
   formatEditPatchesForAgent,
   mapCssPropToTailwind,
-  PERIENT_OVERRIDES_STYLE_ID,
+  STUDIO_OVERRIDES_STYLE_ID,
   pushEditPatch,
   pushSnapshot,
   redoEditPatch,
@@ -57,11 +57,11 @@ export {
   buildApplyOverridesScript,
   buildApplyTextScript,
   buildDestroyBridgeScript,
-  buildPerientEditBridgeScript,
+  buildStudioEditBridgeScript,
   buildScanAnchorsScript,
   buildSetBridgeModeScript,
   parseBridgeConsoleMessage,
-  PERIENT_BRIDGE_PREFIX
+  STUDIO_BRIDGE_PREFIX
 } from './edit-mode/bridge-script'
 
 export {

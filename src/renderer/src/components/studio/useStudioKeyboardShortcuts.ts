@@ -103,8 +103,8 @@ function inspectTargetScope(
   if (target.closest('.xterm')) {
     return { inStudio: false, belongsToOtherPage: true, inOwnedScope: false }
   }
-  const studioHost = target.closest('[data-perient-studio-page]')
-  const studioPageId = studioHost?.getAttribute('data-perient-studio-page') ?? null
+  const studioHost = target.closest('[data-ceruden-studio-page]')
+  const studioPageId = studioHost?.getAttribute('data-ceruden-studio-page') ?? null
   if (studioPageId !== null) {
     const owned = studioPageId === browserPageId
     return { inStudio: owned, belongsToOtherPage: !owned, inOwnedScope: owned }

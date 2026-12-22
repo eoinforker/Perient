@@ -5,7 +5,7 @@ import {
   formatBrandIpAuditMarkdown,
   loadWorkspaceSecurityFindings,
   type BrandIpCheck,
-  type VoveoSecurityFinding
+  type SecurityFinding
 } from '../../security-hygiene/security-hygiene'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import {
@@ -28,9 +28,7 @@ function checkToSarifLevel(status: BrandIpCheck['status']): 'error' | 'warning' 
   return status === 'fail' ? 'error' : status === 'warn' ? 'warning' : 'note'
 }
 
-function findingToSarifLevel(
-  severity: VoveoSecurityFinding['severity']
-): 'error' | 'warning' | 'note' {
+function findingToSarifLevel(severity: SecurityFinding['severity']): 'error' | 'warning' | 'note' {
   if (severity === 'critical' || severity === 'high') {
     return 'error'
   }
@@ -172,10 +170,10 @@ export function registerCerudenHygieneHandlers(
   ipc: IpcHandleRegistrar,
   authorizeWorkspacePath: WorkspacePathAuthorizer
 ): void {
-  ipc.handle('perient:hygiene:runAudit', (_event, rawArgs?: unknown) =>
+  ipc.handle('ceruden-tools:hygiene:runAudit', (_event, rawArgs?: unknown) =>
     runHygieneAudit(rawArgs, authorizeWorkspacePath)
   )
-  ipc.handle('perient:hygiene:exportSarif', (_event, rawArgs?: unknown) =>
+  ipc.handle('ceruden-tools:hygiene:exportSarif', (_event, rawArgs?: unknown) =>
     exportHygieneSarif(rawArgs, authorizeWorkspacePath)
   )
 }

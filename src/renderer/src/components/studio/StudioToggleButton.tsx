@@ -4,18 +4,18 @@ import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 
-export type PerientStudioToggleButtonProps = {
+export type StudioToggleButtonProps = {
   studioOpen: boolean
   disabled?: boolean
   onToggleStudio: () => void
 }
 
-/** Compact header toggle that lazily activates Perient's Design-Engineer Studio overlay. */
-export function PerientStudioToggleButton({
+/** Compact header toggle that lazily activates Ceruden's Design-Engineer Studio overlay. */
+export function StudioToggleButton({
   studioOpen,
   disabled = false,
   onToggleStudio
-}: PerientStudioToggleButtonProps): React.JSX.Element {
+}: StudioToggleButtonProps): React.JSX.Element {
   const t = useTranslate()
   const label = t('perient.studio.toggleLabel', 'Studio')
   const tooltip = studioOpen

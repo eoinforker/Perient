@@ -1,14 +1,14 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import type { Dirent } from 'node:fs'
 import * as fs from 'node:fs/promises'
 import * as path from 'node:path'
-import { scanWorkspaceDesignSignals, type VoveoWorkspaceDesignScan } from '../design-audit/design-engine'
+import { scanWorkspaceDesignSignals, type WorkspaceDesignScan } from '../design-audit/design-engine'
 import {
   HYGIENE_IGNORED_DIRS,
   HYGIENE_MAX_FILES,
-  VOVEO_SECURITY_DISCLAIMER,
+  SECURITY_DISCLAIMER,
   type BrandIpAuditOptions,
   type BrandIpAuditResult,
   type BrandIpCheck,
@@ -56,7 +56,7 @@ export async function auditBrandIpHygiene(
     collectHygieneFiles(resolvedCwd, canonicalCwd, maxFiles),
     discoverEntryHtmlFiles(resolvedCwd, canonicalCwd),
     scanWorkspaceDesignSignals(resolvedCwd, { maxFiles: Math.min(maxFiles, 120) }).catch(
-      (): VoveoWorkspaceDesignScan => ({
+      (): WorkspaceDesignScan => ({
         scannedFiles: 0,
         cssTokens: {},
         rawHexDrift: [],
@@ -97,8 +97,8 @@ export async function auditBrandIpHygiene(
   }
   const score = computeHygieneScore(checks)
   const note = truncated
-    ? `Scan reached the ${maxFiles}-file limit; score reflects the scanned subset. ${VOVEO_SECURITY_DISCLAIMER}`
-    : VOVEO_SECURITY_DISCLAIMER
+    ? `Scan reached the ${maxFiles}-file limit; score reflects the scanned subset. ${SECURITY_DISCLAIMER}`
+    : SECURITY_DISCLAIMER
 
   return {
     target,

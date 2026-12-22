@@ -31,7 +31,7 @@ afterEach(async () => {
   await Promise.all(tempDirs.splice(0).map((dir) => fs.rm(dir, { recursive: true, force: true })))
 })
 
-describe('perient security & design engine hardening', () => {
+describe('security & design engine hardening', () => {
   it('blocks NUL/surrogate secret scrubber bypasses and extended token shapes', () => {
     const awsKey = `${joinPrefix('AK', 'IA')}IOSFODNN7EXAMPLE`
     const nulSplit = `leak ${joinPrefix('AK', 'IA')}\u0000IOSFODNN7EXAMPLE here`
@@ -68,7 +68,7 @@ describe('perient security & design engine hardening', () => {
   })
 
   it('rejects out-of-workspace traversal and symlink reads in design scanners', async () => {
-    const base = await makeTempDir('perient-scan-')
+    const base = await makeTempDir('ceruden-scan-')
     const ws = path.join(base, 'ws')
     const outside = path.join(base, 'outside')
     await fs.mkdir(ws, { recursive: true })
@@ -170,7 +170,7 @@ describe('perient security & design engine hardening', () => {
   })
 
   it('writes atomicWriteJson privately and refuses to overwrite symlinks', async () => {
-    const dir = await makeTempDir('perient-state-')
+    const dir = await makeTempDir('ceruden-state-')
     const target = path.join(dir, 'state.json')
     await atomicWriteJson(target, { ok: true })
     if (process.platform !== 'win32') {
@@ -186,7 +186,7 @@ describe('perient security & design engine hardening', () => {
 
   it('flags AGPL and GPL licenses while distinguishing LGPL, dual OR, and permissive SPDX', async () => {
     const checkLicense = async (license: string) => {
-      const dir = await makeTempDir('perient-lic-')
+      const dir = await makeTempDir('ceruden-lic-')
       const canonical = await fs.realpath(dir)
       await fs.writeFile(
         path.join(dir, 'package.json'),

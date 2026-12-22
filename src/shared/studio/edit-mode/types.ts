@@ -1,5 +1,5 @@
 // Adapted from nexu-io/open-design (Apache-2.0). Copyright 2026 Open Design contributors.
-// Modified for Perient (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
+// Modified for Ceruden (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
 // See resources/licenses/open-design/LICENSE for full license text.
 
 export type ManualEditKind = 'text' | 'link' | 'image' | 'container'
@@ -73,7 +73,7 @@ export type ManualEditStyles = {
 
 export type ManualEditStyleProp = keyof ManualEditStyles
 
-/** The 36 curated CSS properties exposed in Perient's direct-manipulation inspector. */
+/** The 36 curated CSS properties exposed in Ceruden's direct-manipulation inspector. */
 export const MANUAL_EDIT_STYLE_PROPS: readonly ManualEditStyleProp[] = [
   'display',
   'flexDirection',
@@ -205,7 +205,7 @@ export type ManualEditHistory = {
   future: ManualEditPatch[][]
 }
 
-export type PerientBridgePinPayload = {
+export type StudioBridgePinPayload = {
   elementId: string
   selector: string
   path: string
@@ -218,7 +218,7 @@ export type PerientBridgePinPayload = {
   rect: ManualEditRect
 }
 
-export type PerientBridgeAnchorCandidatePayload = {
+export type StudioBridgeAnchorCandidatePayload = {
   elementId: string
   selector: string
   path: string
@@ -228,13 +228,13 @@ export type PerientBridgeAnchorCandidatePayload = {
   rect: ManualEditRect
 }
 
-export type PerientBridgeMessage =
+export type StudioBridgeMessage =
   | { nonce: string; type: 'ready' }
   | { nonce: string; type: 'select'; element: SelectedElementSnapshot }
   | { nonce: string; type: 'clear' }
   | { nonce: string; type: 'text-commit'; targetId: string; selector: string; value: string }
-  | { nonce: string; type: 'comment-pin'; pin: PerientBridgePinPayload }
-  | { nonce: string; type: 'anchors'; candidates: PerientBridgeAnchorCandidatePayload[] }
+  | { nonce: string; type: 'comment-pin'; pin: StudioBridgePinPayload }
+  | { nonce: string; type: 'anchors'; candidates: StudioBridgeAnchorCandidatePayload[] }
 
 export function emptyManualEditStyles(): ManualEditStyles {
   const styles = {} as ManualEditStyles

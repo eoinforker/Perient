@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Check, Copy, RefreshCw } from 'lucide-react'
-import type { PerientTailscaleStatus } from '../../../../preload/api/ceruden-tools/ceruden-tools-api'
+import type { CerudenTailscaleStatus } from '../../../../preload/api/ceruden-tools/ceruden-tools-api'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { runWithCleanup } from '@/lib/run-with-cleanup'
 import { SettingsRow } from './form-controls/SettingsFormControls'
-import { PerientShoulderSharePanel } from './ShoulderSharePanel'
+import { ShoulderSharePanel } from './ShoulderSharePanel'
 import { SettingsGroup } from './section-layout/SettingsGroup'
 
 function tailscalePill(
-  status: PerientTailscaleStatus | null,
+  status: CerudenTailscaleStatus | null,
   t: ReturnType<typeof useTranslate>
 ): { variant: 'success' | 'warning' | 'destructive' | 'compactMuted'; label: string } {
   if (status?.state === 'connected') {
@@ -37,10 +37,10 @@ function tailscalePill(
   }
 }
 
-export function PerientRemoteSharingSection(): React.JSX.Element | null {
+export function RemoteSharingSection(): React.JSX.Element | null {
   const t = useTranslate()
-  const perientApi = window.api?.perient
-  const [tailscaleStatus, setTailscaleStatus] = useState<PerientTailscaleStatus | null>(null)
+  const cerudenTools = window.api?.cerudenTools
+  const [tailscaleStatus, setTailscaleStatus] = useState<CerudenTailscaleStatus | null>(null)
   const [tailscaleBusy, setTailscaleBusy] = useState(false)
   const [tailscaleError, setTailscaleError] = useState<string | null>(null)
   const [copiedId, setCopiedId] = useState<string | null>(null)
@@ -62,11 +62,11 @@ export function PerientRemoteSharingSection(): React.JSX.Element | null {
   }, [copiedId])
 
   useEffect(() => {
-    if (!perientApi) {
+    if (!cerudenTools) {
       return
     }
     let cancelled = false
-    void perientApi.tailscale
+    void cerudenTools.tailscale
       .getStatus()
       .then((next) => {
         if (!cancelled) {
@@ -77,7 +77,7 @@ export function PerientRemoteSharingSection(): React.JSX.Element | null {
     return () => {
       cancelled = true
     }
-  }, [perientApi])
+  }, [cerudenTools])
 
   const copyValue = useCallback(async (id: string, text: string): Promise<void> => {
     try {
@@ -91,7 +91,7 @@ export function PerientRemoteSharingSection(): React.JSX.Element | null {
   }, [])
 
   const runTailscaleTask = useCallback(
-    async (task: () => Promise<PerientTailscaleStatus>, fallback: string): Promise<void> => {
+    async (task: () => Promise<CerudenTailscaleStatus>, fallback: string): Promise<void> => {
       setTailscaleBusy(true)
       setTailscaleError(null)
       await runWithCleanup(
@@ -119,7 +119,7 @@ export function PerientRemoteSharingSection(): React.JSX.Element | null {
     []
   )
 
-  if (!perientApi) {
+  if (!cerudenTools) {
     return null
   }
 
@@ -129,7 +129,7 @@ export function PerientRemoteSharingSection(): React.JSX.Element | null {
 
   return (
     <SettingsGroup
-      id="perient-remote-sharing"
+      id="ceruden-remote-sharing"
       title={t('perient.remoteSharing.title', 'Remote & Sharing')}
       description={t(
         'perient.remoteSharing.description',
@@ -153,7 +153,7 @@ export function PerientRemoteSharingSection(): React.JSX.Element | null {
               aria-label={t('perient.remoteSharing.tailscale.refresh', 'Refresh Tailscale status')}
               onClick={() =>
                 void runTailscaleTask(
-                  () => perientApi.tailscale.getStatus(),
+                  () => cerudenTools.tailscale.getStatus(),
                   t(
                     'perient.remoteSharing.tailscale.statusError',
                     'Could not read Tailscale status.'
@@ -172,8 +172,8 @@ export function PerientRemoteSharingSection(): React.JSX.Element | null {
                 void runTailscaleTask(
                   async () =>
                     isServing
-                      ? (await perientApi.tailscale.stop()).status
-                      : perientApi.tailscale.start({
+                      ? (await cerudenTools.tailscale.stop()).status
+                      : cerudenTools.tailscale.start({
                           port: tailscaleStatus?.defaultPort,
                           targetHost: '127.0.0.1'
                         }),
@@ -221,8 +221,8 @@ export function PerientRemoteSharingSection(): React.JSX.Element | null {
         }
       />
 
-      <PerientShoulderSharePanel
-        shoulderApi={perientApi.shoulder}
+      <ShoulderSharePanel
+        shoulderApi={cerudenTools.shoulder}
         copiedId={copiedId}
         onCopy={copyValue}
       />

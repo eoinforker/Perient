@@ -1,9 +1,9 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
-export type VoveoLocalRunnerId = 'ollama' | 'lmstudio' | 'vllm' | 'llama-cpp'
+export type LocalRunnerId = 'ollama' | 'lmstudio' | 'vllm' | 'llama-cpp'
 
-export type VoveoModelRole =
+export type LocalModelRole =
   | 'default'
   | 'smol'
   | 'slow'
@@ -16,7 +16,7 @@ export type VoveoModelRole =
 
 export type GpuNotebookRunnerId = 'lmstudio' | 'ollama'
 
-export const VOVEO_MODEL_ROLES: readonly VoveoModelRole[] = [
+export const LOCAL_MODEL_ROLES: readonly LocalModelRole[] = [
   'default',
   'smol',
   'slow',
@@ -29,7 +29,7 @@ export const VOVEO_MODEL_ROLES: readonly VoveoModelRole[] = [
 ]
 
 export type LocalRunnerSpec = {
-  readonly id: VoveoLocalRunnerId
+  readonly id: LocalRunnerId
   readonly name: string
   readonly shortName: string
   readonly defaultBaseUrl: string
@@ -45,7 +45,7 @@ export type LocalRunnerSpec = {
   readonly notes: readonly string[]
 }
 
-export const VOVEO_LOCAL_RUNNERS: readonly LocalRunnerSpec[] = [
+export const LOCAL_RUNNERS: readonly LocalRunnerSpec[] = [
   {
     id: 'ollama',
     name: 'Ollama',

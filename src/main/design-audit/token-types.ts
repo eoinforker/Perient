@@ -1,14 +1,14 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
-export type VoveoContrastPair = {
+export type ContrastPair = {
   readonly foreground: string
   readonly background: string
   readonly minRatio?: number
   readonly label?: string
 }
 
-export type VoveoWcagContrastResult = {
+export type WcagContrastResult = {
   readonly foreground: string
   readonly background: string
   readonly ratio: number
@@ -19,7 +19,7 @@ export type VoveoWcagContrastResult = {
   readonly suggestedFg?: string
 }
 
-export type VoveoDtcgIssue = {
+export type DtcgIssue = {
   readonly severity: 'error' | 'warning'
   readonly code:
     | 'invalid_hex'
@@ -31,7 +31,7 @@ export type VoveoDtcgIssue = {
   readonly message: string
 }
 
-export type VoveoDtcgContrastCheck = {
+export type DtcgContrastCheck = {
   readonly label: string
   readonly foreground: string
   readonly background: string
@@ -43,14 +43,14 @@ export type VoveoDtcgContrastCheck = {
   readonly inferred?: boolean
 }
 
-export type VoveoDtcgAuditReport = {
+export type DtcgAuditReport = {
   readonly tokenCount: number
   readonly valid: boolean
-  readonly issues: VoveoDtcgIssue[]
-  readonly contrastChecks: VoveoDtcgContrastCheck[]
+  readonly issues: DtcgIssue[]
+  readonly contrastChecks: DtcgContrastCheck[]
 }
 
-export type VoveoDtcgExtractionResult = {
+export type DtcgExtractionResult = {
   readonly document: Record<string, unknown>
   readonly tokenCount: number
   readonly scannedFiles: number

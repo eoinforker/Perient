@@ -1,11 +1,11 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import {
   FORBIDDEN_KEYS,
   SAFE_SCAN_ID_RE,
-  VOVEO_MAX_SECURITY_FINDINGS,
-  type VoveoSecurityFinding
+  MAX_SECURITY_FINDINGS,
+  type SecurityFinding
 } from './contracts'
 import {
   collectTagsAndCwe,
@@ -32,7 +32,7 @@ import {
   scrubSecurityLine
 } from './scrub-and-guards'
 
-export function parseSarifReport(raw: unknown, sourceLabel = 'sarif'): VoveoSecurityFinding[] {
+export function parseSarifReport(raw: unknown, sourceLabel = 'sarif'): SecurityFinding[] {
   if (!isPlainRecord(raw)) {
     throw new Error('Invalid SARIF 2.1.0 report: expected a JSON object')
   }
@@ -43,11 +43,11 @@ export function parseSarifReport(raw: unknown, sourceLabel = 'sarif'): VoveoSecu
   }
 
   const cleanSource = scrubSecurityLine(sourceLabel, 200) || 'sarif'
-  const findings: VoveoSecurityFinding[] = []
+  const findings: SecurityFinding[] = []
   let findingIndex = 0
 
   for (const rawRun of runs) {
-    if (findings.length >= VOVEO_MAX_SECURITY_FINDINGS) {
+    if (findings.length >= MAX_SECURITY_FINDINGS) {
       break
     }
     if (!isPlainRecord(rawRun)) {
@@ -97,7 +97,7 @@ export function parseSarifReport(raw: unknown, sourceLabel = 'sarif'): VoveoSecu
     }
 
     for (const rawResult of rawResults) {
-      if (findings.length >= VOVEO_MAX_SECURITY_FINDINGS) {
+      if (findings.length >= MAX_SECURITY_FINDINGS) {
         break
       }
       if (!isPlainRecord(rawResult)) {

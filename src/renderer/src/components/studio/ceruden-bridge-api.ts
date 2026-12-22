@@ -26,8 +26,8 @@ export type CerudenCanvasBridgeApi = {
   }) => Promise<{ projectDir: string; filesWritten: readonly string[] }>
 }
 
-type ExtendedPerientWindowApi = {
-  perient?: {
+type ExtendedCerudenWindowApi = {
+  cerudenTools?: {
     studio?: CerudenStudioBridgeApi
     canvas?: CerudenCanvasBridgeApi
   }
@@ -37,14 +37,14 @@ export function getCerudenStudioApi(): CerudenStudioBridgeApi | undefined {
   if (typeof window === 'undefined') {
     return undefined
   }
-  const api = (window as { api?: ExtendedPerientWindowApi }).api
-  return api?.perient?.studio
+  const api = (window as { api?: ExtendedCerudenWindowApi }).api
+  return api?.cerudenTools?.studio
 }
 
 export function getCerudenCanvasApi(): CerudenCanvasBridgeApi | undefined {
   if (typeof window === 'undefined') {
     return undefined
   }
-  const api = (window as { api?: ExtendedPerientWindowApi }).api
-  return api?.perient?.canvas
+  const api = (window as { api?: ExtendedCerudenWindowApi }).api
+  return api?.cerudenTools?.canvas
 }

@@ -1,7 +1,9 @@
 // Capability-locked per-run override sanitizer ("how well and how fast, never what it may do")
 // and deterministic Web Crypto bundle hashing for a bot's soul + attached skills.
 
-export const PERIENT_TURN_DEADLINE_ENV = 'PERIENT_TURN_DEADLINE'
+export const TURN_DEADLINE_ENV = 'CERUDEN_TURN_DEADLINE'
+/** Bots saved by earlier versions still read this name. */
+export const LEGACY_TURN_DEADLINE_ENV = 'PERIENT_TURN_DEADLINE'
 export const MAX_RUN_TIMEOUT_MINUTES = 240
 export const BOT_BUDGET_TIERS_USD = [1, 5, 25, 100] as const
 
@@ -277,7 +279,7 @@ export function parseBotRunOverrides(
   return result.overrides
 }
 
-/** Formats `PERIENT_TURN_DEADLINE` as an ISO-8601 UTC timestamp, or undefined when unset. */
+/** Formats `CERUDEN_TURN_DEADLINE` as an ISO-8601 UTC timestamp, or undefined when unset. */
 export function formatTurnDeadlineIso(
   timeoutMinutes: number | undefined,
   nowMs: number = Date.now()

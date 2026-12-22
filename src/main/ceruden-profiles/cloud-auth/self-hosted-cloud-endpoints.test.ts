@@ -9,7 +9,7 @@ import {
 } from '../../../cli/bot-automation-eval/bot-automation-eval-artifacts'
 import {
   FEATURE_WALL_TILES,
-  PERIENT_DOCS_URL
+  CERUDEN_DOCS_URL
 } from '../../../shared/feature-education/explore/feature-wall-tiles'
 import { FEATURE_WALL_WORKFLOWS } from '../../../shared/feature-education/explore/feature-wall-workflows'
 import {
@@ -59,7 +59,7 @@ const UPSTREAM_HOST_RE = /(?:^|[^a-z0-9-])(?:onceruden\.dev|ceruden\.dev)(?:$|[^
 const tempDirs: string[] = []
 
 function makeTempDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'perient-cloud-decouple-'))
+  const dir = mkdtempSync(join(tmpdir(), 'ceruden-cloud-decouple-'))
   tempDirs.push(dir)
   return dir
 }
@@ -72,7 +72,7 @@ afterEach(() => {
   }
 })
 
-describe('Perient cloud endpoint decoupling with default (unset) env', () => {
+describe('Ceruden cloud endpoint decoupling with default (unset) env', () => {
   it('keeps cloud auth, relay, push gateway, and connector origins unconfigured unless explicitly overridden', () => {
     installFakeAppEnvironment({ isPackaged: () => true })
 
@@ -148,7 +148,7 @@ describe('Perient cloud endpoint decoupling with default (unset) env', () => {
     ).toBe('https://share.legacy.example')
 
     expect(EVAL_SHARE_URL).not.toMatch(UPSTREAM_HOST_RE)
-    expect(resolveEvalShareUrl({})).toBe('https://share.perient.invalid/a/eval-report')
+    expect(resolveEvalShareUrl({})).toBe('https://share.ceruden.invalid/a/eval-report')
     expect(
       resolveEvalShareUrl({ PERIENT_EVAL_SHARE_URL: 'https://share.selfhost.example/a/custom' })
     ).toBe('https://share.selfhost.example/a/custom')
@@ -209,10 +209,14 @@ describe('Perient cloud endpoint decoupling with default (unset) env', () => {
   })
 
   it('decouples OIDC, sign-in origin checks, skill/bot share hosts, Google branding, and feature docs links', () => {
+    vi.stubEnv('EXPO_PUBLIC_CERUDEN_CLOUD_LOGIN_URL', '')
     vi.stubEnv('EXPO_PUBLIC_PERIENT_CLOUD_LOGIN_URL', '')
+    vi.stubEnv('CERUDEN_CLOUD_LOGIN_URL', '')
     vi.stubEnv('PERIENT_CLOUD_LOGIN_URL', '')
     vi.stubEnv('CERUDEN_CLOUD_API_URL', '')
+    vi.stubEnv('CERUDEN_SHARE_HOSTS', '')
     vi.stubEnv('PERIENT_SHARE_HOSTS', '')
+    vi.stubEnv('EXPO_PUBLIC_CERUDEN_SHARE_URL', '')
     vi.stubEnv('EXPO_PUBLIC_PERIENT_SHARE_URL', '')
     vi.stubEnv('PERIENT_ARTIFACTS_API_URL', '')
     vi.stubEnv('CERUDEN_ARTIFACTS_API_URL', '')
@@ -260,21 +264,55 @@ describe('Perient cloud endpoint decoupling with default (unset) env', () => {
     expect(GOOGLE_PERSONAL_APP_LINKS.authorizedDomain).not.toMatch(UPSTREAM_HOST_RE)
     expect(
       resolveGooglePersonalAppLinks({
-        PERIENT_GOOGLE_APP_HOME_URL: 'https://perient.selfhost.example'
+        PERIENT_GOOGLE_APP_HOME_URL: 'https://ceruden.selfhost.example'
       })
     ).toEqual({
-      homePage: 'https://perient.selfhost.example',
-      privacyPolicy: 'https://perient.selfhost.example/privacy',
-      authorizedDomain: 'perient.selfhost.example'
+      homePage: 'https://ceruden.selfhost.example',
+      privacyPolicy: 'https://ceruden.selfhost.example/privacy',
+      authorizedDomain: 'ceruden.selfhost.example'
     })
 
     for (const tile of FEATURE_WALL_TILES) {
-      expect(tile.docsUrl.startsWith(PERIENT_DOCS_URL)).toBe(true)
+      expect(tile.docsUrl.startsWith(CERUDEN_DOCS_URL)).toBe(true)
       expect(tile.docsUrl).not.toMatch(UPSTREAM_HOST_RE)
     }
     for (const workflow of FEATURE_WALL_WORKFLOWS) {
-      expect(workflow.docsUrl.startsWith(PERIENT_DOCS_URL)).toBe(true)
+      expect(workflow.docsUrl.startsWith(CERUDEN_DOCS_URL)).toBe(true)
       expect(workflow.docsUrl).not.toMatch(UPSTREAM_HOST_RE)
     }
+  })
+
+  it.each([
+    ['PERIENT_', {}],
+    ['CERUDEN_', { PERIENT_: 'https://stale.example' }]
+  ] as const)('reads %s settings, current names first', (prefix, stale) => {
+    const settings = (name: string, value: string): Record<string, string> => ({
+      ...('PERIENT_' in stale ? { [`PERIENT_${name}`]: stale.PERIENT_ } : {}),
+      [`${prefix}${name}`]: value
+    })
+    const origin = 'https://self.example'
+    expect(getCerudenCloudAuthConfig(settings('CLOUD_LOGIN_URL', origin), true)).toMatchObject({
+      configured: true,
+      config: { apiBaseUrl: origin }
+    })
+    expect(resolvePushGatewayOrigin(settings('PUSH_GATEWAY_URL', origin), true)).toBe(origin)
+    expect(resolveConnectorOrigin(settings('CONNECTOR_URL', origin), true)).toBe(origin)
+    expect(resolveArtifactCloudApiUrl(undefined, settings('ARTIFACTS_API_URL', origin), true)).toBe(
+      origin
+    )
+    expect(resolveEvalShareUrl(settings('EVAL_SHARE_URL', `${origin}/a`))).toBe(`${origin}/a`)
+    expect(resolvePluginInstallStatsUrl(settings('PLUGIN_STATS_URL', `${origin}/s`), true)).toBe(
+      `${origin}/s`
+    )
+    expect(resolvePluginKillListUrl(settings('PLUGIN_KILL_LIST_URL', `${origin}/k`), true)).toBe(
+      `${origin}/k`
+    )
+    expect(resolveProjectCloudOidcIssuer(settings('CLOUD_OIDC_ISSUER', origin))).toBe(origin)
+    expect([...resolveConfiguredShareHosts(settings('SHARE_HOSTS', 'self.example'))]).toEqual([
+      'self.example'
+    ])
+    expect(resolveGooglePersonalAppLinks(settings('GOOGLE_APP_HOME_URL', origin)).homePage).toBe(
+      resolveGooglePersonalAppLinks({ CERUDEN_GOOGLE_APP_HOME_URL: origin }).homePage
+    )
   })
 })

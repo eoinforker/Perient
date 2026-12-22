@@ -2,12 +2,12 @@
 
 import { app } from 'electron'
 import type {
-  PerientDesignAuditSummary,
-  PerientShoulderCreateArgs,
-  PerientTailscaleStartArgs
+  CerudenDesignAuditSummary,
+  CerudenShoulderCreateArgs,
+  CerudenTailscaleStartArgs
 } from '../../../preload/api/ceruden-tools/ceruden-tools-api'
 import type { CerudenCloudSandboxManager } from '../../../shared/cloud-sandbox'
-import { auditVoveoDtcgTokens, extractWorkspaceDtcgTokens } from '../../design-audit/design-engine'
+import { auditDtcgTokens, extractWorkspaceDtcgTokens } from '../../design-audit/design-engine'
 import type { LocalRunnerFetchFn } from '../../open-weight-runners/open-weight-runners'
 import { isValidPort } from '../../tailscale-serve/serve-address'
 import type { RuntimeStore } from '../../runtime/construction/runtime-store-contract'
@@ -22,20 +22,20 @@ import {
   registerCerudenStudioFsHandlers,
   resolveValidatedWorkspaceDir
 } from './ceruden-studio-fs-handlers'
-import { PERIENT_TOOLS_IPC_CHANNELS } from './ceruden-tools-channels'
+import { CERUDEN_TOOLS_IPC_CHANNELS } from './ceruden-tools-channels'
 import {
   createShoulderShareController,
   type ShoulderShareController
 } from './shoulder-share-controller'
 import {
   createTailscaleServeController,
-  DEFAULT_PERIENT_TAILSCALE_LOCAL_PORT,
+  DEFAULT_TAILSCALE_LOCAL_PORT,
   type TailscaleServeController
 } from './tailscale-serve-controller'
 
-export { PERIENT_TOOLS_IPC_CHANNELS }
+export { CERUDEN_TOOLS_IPC_CHANNELS }
 
-export type PerientToolsHandlerOptions = {
+export type CerudenToolsHandlerOptions = {
   readonly store?: RuntimeStore
   readonly tailscale?: TailscaleServeController
   readonly shoulder?: ShoulderShareController
@@ -61,10 +61,10 @@ function resolveDefaultRuntimePort(): number {
       // Fall through to default port when runtime endpoint is unavailable.
     }
   }
-  return DEFAULT_PERIENT_TAILSCALE_LOCAL_PORT
+  return DEFAULT_TAILSCALE_LOCAL_PORT
 }
 
-function parseTailscaleStartArgs(raw: unknown): PerientTailscaleStartArgs {
+function parseTailscaleStartArgs(raw: unknown): CerudenTailscaleStartArgs {
   if (raw === undefined || raw === null) {
     return {}
   }
@@ -87,7 +87,7 @@ function parseTailscaleStartArgs(raw: unknown): PerientTailscaleStartArgs {
   }
 }
 
-function parseShoulderCreateArgs(raw: unknown): PerientShoulderCreateArgs {
+function parseShoulderCreateArgs(raw: unknown): CerudenShoulderCreateArgs {
   if (!isRecord(raw)) {
     throw new Error('Share session arguments must be an object.')
   }
@@ -110,7 +110,7 @@ function parseShoulderCreateArgs(raw: unknown): PerientShoulderCreateArgs {
 async function runDesignAudit(
   rawArgs: unknown,
   authorizeWorkspacePath: (workspacePath: string) => Promise<string>
-): Promise<PerientDesignAuditSummary> {
+): Promise<CerudenDesignAuditSummary> {
   if (!isRecord(rawArgs) || typeof rawArgs.workspacePath !== 'string') {
     throw new Error('Design audit requires a workspacePath string.')
   }
@@ -119,7 +119,7 @@ async function runDesignAudit(
     authorizeWorkspacePath
   )
   const extracted = await extractWorkspaceDtcgTokens(workspacePath)
-  const report = auditVoveoDtcgTokens(extracted.document)
+  const report = auditDtcgTokens(extracted.document)
   const total = report.contrastChecks.length
   let aaPass = 0
   let aaaPass = 0
@@ -158,9 +158,9 @@ function defaultSubscribeBeforeQuit(listener: () => void): () => void {
   }
 }
 
-export function registerPerientToolsHandlers(
+export function registerCerudenToolsHandlers(
   ipc: IpcHandleRegistrar,
-  options: PerientToolsHandlerOptions = {}
+  options: CerudenToolsHandlerOptions = {}
 ): { dispose: () => Promise<void> } {
   const tailscale =
     options.tailscale ??
@@ -175,25 +175,25 @@ export function registerPerientToolsHandlers(
       return resolveDesktopAuthorizedPath(workspacePath, options.store)
     })
 
-  ipc.handle('perient:tailscale:getStatus', () => tailscale.getStatus())
-  ipc.handle('perient:tailscale:start', (_event, rawArgs?: unknown) =>
+  ipc.handle('ceruden-tools:tailscale:getStatus', () => tailscale.getStatus())
+  ipc.handle('ceruden-tools:tailscale:start', (_event, rawArgs?: unknown) =>
     tailscale.start(parseTailscaleStartArgs(rawArgs))
   )
-  ipc.handle('perient:tailscale:stop', () => tailscale.stop())
+  ipc.handle('ceruden-tools:tailscale:stop', () => tailscale.stop())
 
-  ipc.handle('perient:shoulder:listSessions', () => shoulder.listSessions())
-  ipc.handle('perient:shoulder:createSession', (_event, rawArgs?: unknown) =>
+  ipc.handle('ceruden-tools:shoulder:listSessions', () => shoulder.listSessions())
+  ipc.handle('ceruden-tools:shoulder:createSession', (_event, rawArgs?: unknown) =>
     shoulder.createSession(parseShoulderCreateArgs(rawArgs))
   )
-  ipc.handle('perient:shoulder:revokeSession', (_event, rawId?: unknown) => {
+  ipc.handle('ceruden-tools:shoulder:revokeSession', (_event, rawId?: unknown) => {
     if (typeof rawId !== 'string') {
       throw new TypeError('Share session id must be a string.')
     }
     return shoulder.revokeSession(rawId)
   })
-  ipc.handle('perient:shoulder:getAuditLog', () => shoulder.getAuditLog())
+  ipc.handle('ceruden-tools:shoulder:getAuditLog', () => shoulder.getAuditLog())
 
-  ipc.handle('perient:design:runAudit', (_event, rawArgs?: unknown) =>
+  ipc.handle('ceruden-tools:design:runAudit', (_event, rawArgs?: unknown) =>
     runDesignAudit(rawArgs, authorizeWorkspacePath)
   )
 

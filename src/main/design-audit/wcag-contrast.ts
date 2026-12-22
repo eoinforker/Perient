@@ -1,7 +1,7 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
-import type { VoveoWcagContrastResult } from './token-types'
+import type { WcagContrastResult } from './token-types'
 
 export const HEX_COLOR_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i
 export const ALIAS_RE = /^\{([a-zA-Z0-9._-]+)\}$/
@@ -269,7 +269,7 @@ export function checkWcagContrast(
   fgHex: string,
   bgHex: string,
   targetRatio = 4.5
-): VoveoWcagContrastResult | null {
+): WcagContrastResult | null {
   const pair = resolveContrastPairRgb(fgHex, bgHex)
   if (!pair) {
     return null

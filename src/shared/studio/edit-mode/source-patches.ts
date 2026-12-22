@@ -1,5 +1,5 @@
 // Adapted from nexu-io/open-design (Apache-2.0). Copyright 2026 Open Design contributors.
-// Modified for Perient (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
+// Modified for Ceruden (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
 // See resources/licenses/open-design/LICENSE for full license text.
 
 import {
@@ -40,7 +40,7 @@ export {
   type StudioVisualSnapshot
 } from './source-patch-snapshots'
 
-export const PERIENT_OVERRIDES_STYLE_ID = 'perient-manual-edit-overrides'
+export const STUDIO_OVERRIDES_STYLE_ID = 'ceruden-manual-edit-overrides'
 
 const MAX_HISTORY_DEPTH = 100
 let patchCounter = 0
@@ -212,7 +212,7 @@ export function collapsePatchesByTarget(
   return Array.from(byTarget.values()).sort((a, b) => a.targetId.localeCompare(b.targetId))
 }
 
-/** Build deterministic runtime override CSS for `#perient-manual-edit-overrides`. */
+/** Build deterministic runtime override CSS for `#ceruden-manual-edit-overrides`. */
 export function buildRuntimeOverridesCss(patches: readonly ManualEditPatch[]): string {
   const blocks: string[] = []
   for (const entry of collapsePatchesByTarget(patches)) {
@@ -229,10 +229,10 @@ export function buildRuntimeOverridesCss(patches: readonly ManualEditPatch[]): s
     const selectors: string[] = []
     const safeId = escapeCssAttrValue(entry.targetId.trim())
     if (safeId) {
-      selectors.push(`[data-perient-id="${safeId}"]`)
+      selectors.push(`[data-ceruden-id="${safeId}"]`)
     }
     const safeSelector = sanitizeCssSelector(entry.selector)
-    if (safeSelector && !safeSelector.includes('[data-perient-id=')) {
+    if (safeSelector && !safeSelector.includes('[data-ceruden-id=')) {
       selectors.push(safeSelector)
     }
     if (selectors.length > 0) {

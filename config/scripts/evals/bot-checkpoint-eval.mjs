@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Zero-dependency, git-ref-pinned checkpoint eval runner for Perient bot roles and skills.
+// Zero-dependency, git-ref-pinned checkpoint eval runner for Ceruden bot roles and skills.
 // Reads role/skill definitions from `<git-ref>` or `worktree` against the fixed `cases/*.json`
 // suite, enforces a strict `next_action` enum tool schema, and NEVER executes model output.
 import { execFileSync } from 'node:child_process'
@@ -269,7 +269,12 @@ function resolveContext(reader, entry, modelOverride) {
   }
   return {
     missing: null,
-    model: modelOverride ?? frontmatterModel ?? process.env.PERIENT_EVAL_MODEL ?? null,
+    model:
+      modelOverride ??
+      frontmatterModel ??
+      process.env.CERUDEN_EVAL_MODEL ??
+      process.env.PERIENT_EVAL_MODEL ??
+      null,
     reasoning,
     loadedSkills,
     instructions: sections.join('\n\n---\n\n')
@@ -401,7 +406,7 @@ async function main() {
       continue
     }
     if (!dryRun && !context.model) {
-      throw new Error(`${entry.file}: pass --model <id> or set PERIENT_EVAL_MODEL for live runs`)
+      throw new Error(`${entry.file}: pass --model <id> or set CERUDEN_EVAL_MODEL for live runs`)
     }
     resolved.push({ entry, context, body: buildRequestBody(entry, context) })
   }
@@ -429,10 +434,16 @@ async function main() {
   }
 
   const baseUrl =
-    process.env.PERIENT_EVAL_BASE_URL ?? process.env.OPENAI_BASE_URL ?? DEFAULT_BASE_URL
-  const apiKey = process.env.PERIENT_EVAL_API_KEY ?? process.env.OPENAI_API_KEY
+    process.env.CERUDEN_EVAL_BASE_URL ??
+    process.env.PERIENT_EVAL_BASE_URL ??
+    process.env.OPENAI_BASE_URL ??
+    DEFAULT_BASE_URL
+  const apiKey =
+    process.env.CERUDEN_EVAL_API_KEY ??
+    process.env.PERIENT_EVAL_API_KEY ??
+    process.env.OPENAI_API_KEY
   if (!apiKey) {
-    throw new Error('Set PERIENT_EVAL_API_KEY or OPENAI_API_KEY (or pass --dry-run)')
+    throw new Error('Set CERUDEN_EVAL_API_KEY or OPENAI_API_KEY (or pass --dry-run)')
   }
   const scores = new Map()
   for (const { entry, body } of resolved) {

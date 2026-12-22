@@ -37,7 +37,7 @@ describe('ceruden studio renderer bridges & wiring', () => {
     }))
 
     ;(window as { api?: unknown }).api = {
-      perient: {
+      cerudenTools: {
         studio: { applySourcePatch, saveDesignRules },
         canvas: { promoteToVite }
       }

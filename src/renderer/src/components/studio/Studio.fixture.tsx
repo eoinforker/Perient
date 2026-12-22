@@ -218,7 +218,7 @@ function StudioPreviewHarness({ initialMode }: { initialMode: StudioToolMode }):
 
   return (
     <div
-      data-perient-preview={themeVariant}
+      data-ceruden-preview={themeVariant}
       className={themeVariant === 'hazel' ? 'dark' : undefined}
     >
       <div className="flex h-[620px] flex-col overflow-hidden rounded-xl border border-border bg-background text-foreground">
@@ -266,7 +266,7 @@ function StudioPreviewHarness({ initialMode }: { initialMode: StudioToolMode }):
               </button>
             </div>
           </div>
-          <aside className="perient-studio-drawer">
+          <aside className="studio-drawer">
             {mode === 'comment' ? (
               <AnchoredCommentsPanel
                 threads={threads}

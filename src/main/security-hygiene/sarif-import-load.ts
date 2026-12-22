@@ -1,5 +1,5 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import type { Dirent } from 'node:fs'
 import * as fs from 'node:fs/promises'
@@ -12,16 +12,17 @@ import {
   serializedFileOp
 } from './contained-fs'
 import {
+  LEGACY_SECURITY_DIRS,
   SAFE_SCAN_ID_RE,
   STORE_MAX_SCANS,
-  VOVEO_MAX_SARIF_BYTES,
-  VOVEO_SECURITY_DIR,
-  VOVEO_SECURITY_DISCLAIMER,
-  voveoSecurityDir,
-  type VoveoSarifImportResult,
-  type VoveoSecurityFinding,
-  type VoveoSecurityLoadOptions,
-  type VoveoSecurityLoadResult
+  MAX_SARIF_BYTES,
+  SECURITY_DIR,
+  SECURITY_DISCLAIMER,
+  securityDir,
+  type SarifImportResult,
+  type SecurityFinding,
+  type SecurityLoadOptions,
+  type SecurityLoadResult
 } from './contracts'
 import { summarizeSecurityFindings } from './sarif-markdown'
 import { parseSarifReport } from './sarif-parse'
@@ -44,11 +45,11 @@ export async function importSarifToWorkspace(
   cwd: string,
   rawSarif: unknown,
   filename?: string
-): Promise<VoveoSarifImportResult> {
+): Promise<SarifImportResult> {
   let parsed: unknown
   if (typeof rawSarif === 'string') {
-    if (Buffer.byteLength(rawSarif, 'utf8') > VOVEO_MAX_SARIF_BYTES) {
-      throw new Error(`SARIF payload exceeds maximum size of ${VOVEO_MAX_SARIF_BYTES} bytes`)
+    if (Buffer.byteLength(rawSarif, 'utf8') > MAX_SARIF_BYTES) {
+      throw new Error(`SARIF payload exceeds maximum size of ${MAX_SARIF_BYTES} bytes`)
     }
     parsed = parseJsonSafe(rawSarif)
     if (parsed === undefined) {
@@ -64,27 +65,25 @@ export async function importSarifToWorkspace(
     } catch {
       throw new Error('Invalid SARIF 2.1.0 report: payload is not JSON-serializable')
     }
-    if (Buffer.byteLength(serializedInput, 'utf8') > VOVEO_MAX_SARIF_BYTES) {
-      throw new Error(`SARIF payload exceeds maximum size of ${VOVEO_MAX_SARIF_BYTES} bytes`)
+    if (Buffer.byteLength(serializedInput, 'utf8') > MAX_SARIF_BYTES) {
+      throw new Error(`SARIF payload exceeds maximum size of ${MAX_SARIF_BYTES} bytes`)
     }
     parsed = parseJsonSafe(serializedInput)
   }
 
   const finalName = sanitizeSarifFilename(filename)
-  const securityRoot = path.resolve(voveoSecurityDir(cwd))
+  const securityRoot = path.resolve(securityDir(cwd))
   const savedPath = path.resolve(securityRoot, finalName)
   if (!isPathWithin(savedPath, securityRoot) || savedPath === securityRoot) {
-    throw new Error('Invalid SARIF filename: resolves outside .voveo/security')
+    throw new Error('Invalid SARIF filename: resolves outside .ceruden/security')
   }
-  const relativePath = path.posix.join(VOVEO_SECURITY_DIR, finalName)
+  const relativePath = path.posix.join(SECURITY_DIR, finalName)
 
   const findings = parseSarifReport(parsed, relativePath)
   const normalizedDoc = buildNormalizedSarifDocument(findings)
   const outputText = `${JSON.stringify(normalizedDoc, null, 2)}\n`
-  if (Buffer.byteLength(outputText, 'utf8') > VOVEO_MAX_SARIF_BYTES) {
-    throw new Error(
-      `Normalized SARIF payload exceeds maximum size of ${VOVEO_MAX_SARIF_BYTES} bytes`
-    )
+  if (Buffer.byteLength(outputText, 'utf8') > MAX_SARIF_BYTES) {
+    throw new Error(`Normalized SARIF payload exceeds maximum size of ${MAX_SARIF_BYTES} bytes`)
   }
 
   await serializedFileOp(savedPath, async () => {
@@ -92,7 +91,7 @@ export async function importSarifToWorkspace(
     const canonicalSecurityRoot = await resolveCanonical(securityRoot)
     const canonicalParent = await resolveCanonical(path.dirname(savedPath))
     if (!isPathWithin(canonicalParent, canonicalSecurityRoot)) {
-      throw new Error('Invalid SARIF filename: parent directory resolves outside .voveo/security')
+      throw new Error('Invalid SARIF filename: parent directory resolves outside .ceruden/security')
     }
     await atomicWritePrivateText(savedPath, outputText)
   })
@@ -106,16 +105,16 @@ export async function importSarifToWorkspace(
 }
 
 /**
- * Loads, scrubs, deduplicates, and sorts security findings from `.voveo/security/`,
+ * Loads, scrubs, deduplicates, and sorts security findings from `.ceruden/security/` (and its earlier locations),
  * optional workspace-contained `extraFiles`, and an optional `oh-my-pi` security `storeDir`.
  */
 export async function loadWorkspaceSecurityFindings(
   cwd: string,
-  options?: VoveoSecurityLoadOptions
-): Promise<VoveoSecurityLoadResult> {
+  options?: SecurityLoadOptions
+): Promise<SecurityLoadResult> {
   const resolvedCwd = path.resolve(cwd)
   const canonicalCwd = await resolveCanonical(resolvedCwd)
-  const collected: VoveoSecurityFinding[] = []
+  const collected: SecurityFinding[] = []
   const loadedSources = new Set<string>()
   const seenRealFiles = new Set<string>()
 
@@ -125,12 +124,7 @@ export async function loadWorkspaceSecurityFindings(
     sourceLabel: string,
     canonicalRoot: string
   ): Promise<boolean> => {
-    const loaded = await readContainedFileText(
-      absPath,
-      allowedRoot,
-      VOVEO_MAX_SARIF_BYTES,
-      canonicalRoot
-    )
+    const loaded = await readContainedFileText(absPath, allowedRoot, MAX_SARIF_BYTES, canonicalRoot)
     if (!loaded || seenRealFiles.has(loaded.realPath)) {
       return false
     }
@@ -149,25 +143,29 @@ export async function loadWorkspaceSecurityFindings(
     }
   }
 
-  // 1. `.voveo/security/*.sarif` and `*.sarif.json`
-  const secDir = voveoSecurityDir(resolvedCwd)
-  const secStat = await fs.lstat(secDir).catch(() => null)
-  if (secStat && !secStat.isSymbolicLink() && secStat.isDirectory()) {
-    const realSecDir = await resolveCanonical(secDir)
-    if (isPathWithin(realSecDir, canonicalCwd)) {
-      const entries = await fs.readdir(secDir, { withFileTypes: true }).catch(() => [] as Dirent[])
-      entries.sort((a, b) => a.name.localeCompare(b.name))
-      for (const entry of entries) {
-        if (!entry.isFile()) {
-          continue
+  // 1. `*.sarif` and `*.sarif.json` in the workspace security folders
+  for (const relDir of [SECURITY_DIR, ...LEGACY_SECURITY_DIRS]) {
+    const secDir = path.join(resolvedCwd, relDir)
+    const secStat = await fs.lstat(secDir).catch(() => null)
+    if (secStat && !secStat.isSymbolicLink() && secStat.isDirectory()) {
+      const realSecDir = await resolveCanonical(secDir)
+      if (isPathWithin(realSecDir, canonicalCwd)) {
+        const entries = await fs
+          .readdir(secDir, { withFileTypes: true })
+          .catch(() => [] as Dirent[])
+        entries.sort((a, b) => a.name.localeCompare(b.name))
+        for (const entry of entries) {
+          if (!entry.isFile()) {
+            continue
+          }
+          const lower = entry.name.toLowerCase()
+          if (!lower.endsWith('.sarif') && !lower.endsWith('.sarif.json')) {
+            continue
+          }
+          const abs = path.join(secDir, entry.name)
+          const rel = path.posix.join(relDir, entry.name)
+          await ingestSarifFile(abs, resolvedCwd, rel, canonicalCwd)
         }
-        const lower = entry.name.toLowerCase()
-        if (!lower.endsWith('.sarif') && !lower.endsWith('.sarif.json')) {
-          continue
-        }
-        const abs = path.join(secDir, entry.name)
-        const rel = path.posix.join(VOVEO_SECURITY_DIR, entry.name)
-        await ingestSarifFile(abs, resolvedCwd, rel, canonicalCwd)
       }
     }
   }
@@ -202,7 +200,7 @@ export async function loadWorkspaceSecurityFindings(
       const indexFile = await readContainedFileText(
         path.join(resolvedStore, 'index.json'),
         resolvedStore,
-        VOVEO_MAX_SARIF_BYTES,
+        MAX_SARIF_BYTES,
         canonicalStore
       )
       const indexJson = indexFile ? parseJsonSafe(indexFile.text) : undefined
@@ -235,7 +233,7 @@ export async function loadWorkspaceSecurityFindings(
           const findingsLoaded = await readContainedFileText(
             findingsPath,
             resolvedStore,
-            VOVEO_MAX_SARIF_BYTES,
+            MAX_SARIF_BYTES,
             canonicalStore
           )
           let loadedFromFindingsJson = false
@@ -272,6 +270,6 @@ export async function loadWorkspaceSecurityFindings(
     findings,
     summary,
     sources,
-    disclaimer: VOVEO_SECURITY_DISCLAIMER
+    disclaimer: SECURITY_DISCLAIMER
   }
 }

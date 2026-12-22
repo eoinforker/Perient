@@ -1,7 +1,7 @@
 import type { SVGProps } from 'react'
 
 /** The Ceruden fox in currentColor. */
-export function PerientMark(props: SVGProps<SVGSVGElement>): React.JSX.Element {
+export function CerudenMark(props: SVGProps<SVGSVGElement>): React.JSX.Element {
   return (
     <svg
       viewBox="2 2 60 60"
@@ -18,6 +18,3 @@ export function PerientMark(props: SVGProps<SVGSVGElement>): React.JSX.Element {
     </svg>
   )
 }
-
-export const CerufoxMark = PerientMark
-export const CerudenMark = PerientMark

@@ -1,12 +1,12 @@
 // Clean-room MIT controller managing an on-demand loopback Over-the-Shoulder Share server.
 
 import type {
-  PerientShoulderAuditItem,
-  PerientShoulderCreateArgs,
-  PerientShoulderCreateResult,
-  PerientShoulderRevokeResult,
-  PerientShoulderScope,
-  PerientShoulderSessionSummary
+  CerudenShoulderAuditItem,
+  CerudenShoulderCreateArgs,
+  CerudenShoulderCreateResult,
+  CerudenShoulderRevokeResult,
+  CerudenShoulderScope,
+  CerudenShoulderSessionSummary
 } from '../../../preload/api/ceruden-tools/ceruden-tools-api'
 import {
   createShoulderHttpServer,
@@ -27,7 +27,7 @@ const MAX_AUDIT_HISTORY = 100
 type TrackedSession = {
   readonly id: string
   readonly label: string
-  readonly scope: PerientShoulderScope
+  readonly scope: CerudenShoulderScope
   readonly url: string
   readonly createdAt: number
   readonly expiresAt: number
@@ -40,10 +40,10 @@ export type ShoulderShareControllerDeps = {
 }
 
 export type ShoulderShareController = {
-  listSessions(): Promise<PerientShoulderSessionSummary[]>
-  createSession(args: PerientShoulderCreateArgs): Promise<PerientShoulderCreateResult>
-  revokeSession(id: string): Promise<PerientShoulderRevokeResult>
-  getAuditLog(): Promise<PerientShoulderAuditItem[]>
+  listSessions(): Promise<CerudenShoulderSessionSummary[]>
+  createSession(args: CerudenShoulderCreateArgs): Promise<CerudenShoulderCreateResult>
+  revokeSession(id: string): Promise<CerudenShoulderRevokeResult>
+  getAuditLog(): Promise<CerudenShoulderAuditItem[]>
   isServerRunning(): boolean
   dispose(): Promise<void>
 }
@@ -52,7 +52,7 @@ function toAuditItem(
   sessionId: string,
   sessionLabel: string,
   entry: ShoulderAuditEntry
-): PerientShoulderAuditItem {
+): CerudenShoulderAuditItem {
   return {
     sessionId,
     sessionLabel,
@@ -75,7 +75,7 @@ export function createShoulderShareController(
   const now = deps.now ?? (() => Date.now())
   const activeSessions = new Map<string, TrackedSession>()
   const sessionTargets = new Map<string, Map<string, ShoulderTarget>>()
-  const archivedAudit: PerientShoulderAuditItem[] = []
+  const archivedAudit: CerudenShoulderAuditItem[] = []
   let server: ShoulderServerHandle | null = null
   let startingServer: Promise<ShoulderServerHandle> | null = null
   let disposed = false
@@ -176,7 +176,7 @@ export function createShoulderShareController(
   return {
     listSessions: async () => {
       await pruneInactiveSessions()
-      const summaries: PerientShoulderSessionSummary[] = []
+      const summaries: CerudenShoulderSessionSummary[] = []
       for (const tracked of activeSessions.values()) {
         summaries.push({
           ...tracked,
@@ -269,7 +269,7 @@ export function createShoulderShareController(
 
     getAuditLog: async () => {
       await pruneInactiveSessions()
-      const combined: PerientShoulderAuditItem[] = [...archivedAudit]
+      const combined: CerudenShoulderAuditItem[] = [...archivedAudit]
       if (server) {
         for (const tracked of activeSessions.values()) {
           for (const entry of server.registry.getAuditLog(tracked.id)) {

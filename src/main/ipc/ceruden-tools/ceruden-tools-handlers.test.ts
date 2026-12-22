@@ -14,7 +14,7 @@ import type {
 import { decodeCerudenPairingUri } from '../../../shared/cloud-sandbox'
 import { parseSarifReport } from '../../security-hygiene/security-hygiene'
 import type { IpcHandleListener, IpcHandleRegistrar } from '../lazy-ipc-handle-group'
-import { registerPerientToolsHandlers } from './ceruden-tools-handlers'
+import { registerCerudenToolsHandlers } from './ceruden-tools-handlers'
 
 vi.mock('electron', () => ({
   app: { once: vi.fn(), removeListener: vi.fn() }
@@ -38,7 +38,7 @@ afterEach(async () => {
   }
 })
 
-function setupHarness(overrides: Parameters<typeof registerPerientToolsHandlers>[1] = {}) {
+function setupHarness(overrides: Parameters<typeof registerCerudenToolsHandlers>[1] = {}) {
   const handlers = new Map<string, IpcHandleListener>()
   const registrar: IpcHandleRegistrar = {
     handle: (channel, listener) => {
@@ -46,7 +46,7 @@ function setupHarness(overrides: Parameters<typeof registerPerientToolsHandlers>
     }
   }
   const quitListeners = new Set<() => void>()
-  const handle = registerPerientToolsHandlers(registrar, {
+  const handle = registerCerudenToolsHandlers(registrar, {
     ...overrides,
     subscribeBeforeQuit: (listener) => {
       quitListeners.add(listener)
@@ -70,7 +70,7 @@ function setupHarness(overrides: Parameters<typeof registerPerientToolsHandlers>
   }
 }
 
-describe('Ceruden PerientToolsApi IPC namespaces', () => {
+describe('Ceruden CerudenToolsApi IPC namespaces', () => {
   it('supports runners catalog, live loopback probe, Colab notebook generation, and multi-model YAML', async () => {
     const fetchFn = vi.fn(async () => {
       return new Response(
@@ -80,10 +80,10 @@ describe('Ceruden PerientToolsApi IPC namespaces', () => {
     })
     const harness = setupHarness({ runnersFetchFn: fetchFn })
 
-    const catalog = await harness.invoke<CerudenRunnerEntry[]>('perient:runners:listCatalog')
+    const catalog = await harness.invoke<CerudenRunnerEntry[]>('ceruden-tools:runners:listCatalog')
     expect(catalog.map((r) => r.id)).toEqual(['ollama', 'lmstudio', 'vllm', 'llama-cpp'])
 
-    const probed = await harness.invoke<CerudenRunnerProbeResult>('perient:runners:probe', {
+    const probed = await harness.invoke<CerudenRunnerProbeResult>('ceruden-tools:runners:probe', {
       id: 'ollama',
       baseUrl: 'http://127.0.0.1:11434/v1'
     })
@@ -91,7 +91,7 @@ describe('Ceruden PerientToolsApi IPC namespaces', () => {
     expect(probed.models).toEqual(['qwen2.5-coder:14b', 'llama3.3:70b'])
 
     const nb = await harness.invoke<{ filename: string; notebookJson: string }>(
-      'perient:runners:generateColabNotebook',
+      'ceruden-tools:runners:generateColabNotebook',
       { modelId: 'qwen2.5-coder:14b', quantization: 'Q4_K_M' }
     )
     expect(nb.filename).toBe('ceruden-colab-qwen2-5-coder-14b-q4-k-m.ipynb')
@@ -102,11 +102,14 @@ describe('Ceruden PerientToolsApi IPC namespaces', () => {
     expect(parsedNb.nbformat).toBe(4)
     expect(parsedNb.metadata.ceruden.quantization).toBe('Q4_K_M')
 
-    const rendered = await harness.invoke<{ yaml: string }>('perient:runners:renderModelsYaml', {
-      runnerId: 'vllm',
-      baseUrl: 'http://127.0.0.1:8000/v1',
-      modelIds: ['Qwen/Qwen2.5-Coder-32B', 'deepseek-ai/DeepSeek-R1']
-    })
+    const rendered = await harness.invoke<{ yaml: string }>(
+      'ceruden-tools:runners:renderModelsYaml',
+      {
+        runnerId: 'vllm',
+        baseUrl: 'http://127.0.0.1:8000/v1',
+        modelIds: ['Qwen/Qwen2.5-Coder-32B', 'deepseek-ai/DeepSeek-R1']
+      }
+    )
     expect(rendered.yaml).toContain('Qwen/Qwen2.5-Coder-32B')
     expect(rendered.yaml).toContain('deepseek-ai/DeepSeek-R1')
   })
@@ -126,15 +129,18 @@ describe('Ceruden PerientToolsApi IPC namespaces', () => {
     )
 
     const harness = setupHarness({ authorizeWorkspacePath: async (p) => resolve(p) })
-    const audit = await harness.invoke<CerudenHygieneAuditSummary>('perient:hygiene:runAudit', {
-      workspacePath: workspaceDir
-    })
+    const audit = await harness.invoke<CerudenHygieneAuditSummary>(
+      'ceruden-tools:hygiene:runAudit',
+      {
+        workspacePath: workspaceDir
+      }
+    )
     expect(audit.scannedFiles).toBeGreaterThanOrEqual(2)
     expect(audit.checks.length).toBeGreaterThan(0)
     expect(audit.markdown).toContain('Brand & IP Hygiene Audit')
 
     const sarif = await harness.invoke<{ sarifJson: string; findingCount: number }>(
-      'perient:hygiene:exportSarif',
+      'ceruden-tools:hygiene:exportSarif',
       { workspacePath: workspaceDir }
     )
     const parsedSarif = JSON.parse(sarif.sarifJson) as { version: string; runs: unknown[] }
@@ -168,7 +174,7 @@ describe('Ceruden PerientToolsApi IPC namespaces', () => {
       snapshotId: string
       filePath: string
       diffPreview: string
-    }>('perient:studio:applySourcePatch', {
+    }>('ceruden-tools:studio:applySourcePatch', {
       workspacePath: workspaceDir,
       filePath: 'src/App.tsx',
       line: 1,
@@ -180,7 +186,7 @@ describe('Ceruden PerientToolsApi IPC namespaces', () => {
     expect(await readFile(appFile, 'utf8')).toContain('Ceruden Studio')
 
     const snaps = await harness.invoke<CerudenStudioSnapshotSummary[]>(
-      'perient:studio:listSnapshots',
+      'ceruden-tools:studio:listSnapshots',
       {
         workspacePath: workspaceDir
       }
@@ -189,14 +195,14 @@ describe('Ceruden PerientToolsApi IPC namespaces', () => {
     expect(snaps[0]?.id).toBe(patch.snapshotId)
 
     const undone = await harness.invoke<{ restored: boolean; filePath: string }>(
-      'perient:studio:undoSourcePatch',
+      'ceruden-tools:studio:undoSourcePatch',
       { workspacePath: workspaceDir, snapshotId: patch.snapshotId }
     )
     expect(undone.restored).toBe(true)
     expect(await readFile(appFile, 'utf8')).toContain('Old Title')
 
     const saved = await harness.invoke<{ path: string; bytesWritten: number }>(
-      'perient:studio:saveDesignRules',
+      'ceruden-tools:studio:saveDesignRules',
       { workspacePath: workspaceDir, rulesMarkdown: '# Ceruden Rules\n- AAA contrast\n' }
     )
     expect(saved.path).toContain('.ceruden/design-rules.md')
@@ -204,7 +210,7 @@ describe('Ceruden PerientToolsApi IPC namespaces', () => {
 
     // Reject traversal and symlink escape!
     await expect(
-      harness.invoke('perient:studio:applySourcePatch', {
+      harness.invoke('ceruden-tools:studio:applySourcePatch', {
         workspacePath: workspaceDir,
         filePath: '../secret.txt',
         search: 'TOP',
@@ -212,7 +218,7 @@ describe('Ceruden PerientToolsApi IPC namespaces', () => {
       })
     ).rejects.toThrow(/escapes authorized workspace/i)
     await expect(
-      harness.invoke('perient:studio:applySourcePatch', {
+      harness.invoke('ceruden-tools:studio:applySourcePatch', {
         workspacePath: workspaceDir,
         filePath: 'src/escape-link.txt',
         search: 'TOP',
@@ -227,10 +233,10 @@ describe('Ceruden PerientToolsApi IPC namespaces', () => {
     const harness = setupHarness({ authorizeWorkspacePath: async (p) => resolve(p) })
 
     const vite = await harness.invoke<{ projectDir: string; filesWritten: readonly string[] }>(
-      'perient:canvas:promoteToVite',
+      'ceruden-tools:canvas:promoteToVite',
       {
         targetDir,
-        projectName: 'Cerufox Landing',
+        projectName: 'Ceruden Landing',
         html: '<section class="hero"><h1>Ceruden</h1></section>',
         css: '.hero { color: #0b4f8c; }'
       }
@@ -245,11 +251,11 @@ describe('Ceruden PerientToolsApi IPC namespaces', () => {
     expect(await readFile(join(vite.projectDir, 'index.html'), 'utf8')).toContain('Ceruden')
     expect(await readFile(join(vite.projectDir, 'src', 'styles.css'), 'utf8')).toContain('#0b4f8c')
 
-    const initial = await harness.invoke<CerudenCloudStatus>('perient:cloud:getStatus')
+    const initial = await harness.invoke<CerudenCloudStatus>('ceruden-tools:cloud:getStatus')
     expect(initial.ready).toBe(true)
     expect(initial.activeCount).toBe(0)
 
-    const sandbox = await harness.invoke<CerudenCloudSandbox>('perient:cloud:createSandbox', {
+    const sandbox = await harness.invoke<CerudenCloudSandbox>('ceruden-tools:cloud:createSandbox', {
       name: 'Cloud Build Box',
       provider: 'cloudflare',
       region: 'weur',
@@ -259,7 +265,7 @@ describe('Ceruden PerientToolsApi IPC namespaces', () => {
     expect(decodeCerudenPairingUri(sandbox.pairingUri).provider).toBe('cloudflare')
 
     const stopped = await harness.invoke<{ stopped: boolean }>(
-      'perient:cloud:stopSandbox',
+      'ceruden-tools:cloud:stopSandbox',
       sandbox.id
     )
     expect(stopped).toEqual({ stopped: true })

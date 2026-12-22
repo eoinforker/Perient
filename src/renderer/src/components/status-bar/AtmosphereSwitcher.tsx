@@ -1,15 +1,15 @@
 import { ChevronUp } from 'lucide-react'
 import type React from 'react'
 import {
-  applyPerientAtmosphere,
-  applyPerientThemePreference,
-  isPerientAtmosphereId,
-  PERIENT_ATMOSPHERES,
-  PERIENT_QUICK_ATMOSPHERES,
-  resolvePerientAtmosphere,
-  usePerientSplitSheet,
-  type PerientAtmosphereId,
-  type PerientAtmosphereTerminalContext
+  applyAtmosphere,
+  applyThemePreference,
+  isAtmosphereId,
+  ATMOSPHERES,
+  QUICK_ATMOSPHERES,
+  resolveAtmosphere,
+  useSplitSheet,
+  type AtmosphereId,
+  type AtmosphereTerminalContext
 } from '@/app-shell/appearance/atmosphere'
 import {
   DropdownMenu,
@@ -32,13 +32,13 @@ import { usePluginTerminalThemeStore } from '@/store/plugins/appearance/plugin-t
 import { useShallow } from '@/store/shallow'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 
-const LIGHT_ATMOSPHERES = PERIENT_ATMOSPHERES.filter((option) => option.base === 'light')
-const DARK_ATMOSPHERES = PERIENT_ATMOSPHERES.filter((option) => option.base === 'dark')
+const LIGHT_ATMOSPHERES = ATMOSPHERES.filter((option) => option.base === 'light')
+const DARK_ATMOSPHERES = ATMOSPHERES.filter((option) => option.base === 'dark')
 
 const TRIGGER_BUTTON_CLASS =
-  'perient-atmosphere-trigger inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+  'ceruden-atmosphere-trigger inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
-function atmosphereLabel(id: PerientAtmosphereId, t: Translate): string {
+function atmosphereLabel(id: AtmosphereId, t: Translate): string {
   switch (id) {
     case 'daylight':
       return t('perient.atmosphere.daylight', 'Daylight')
@@ -59,28 +59,28 @@ function atmosphereLabel(id: PerientAtmosphereId, t: Translate): string {
   }
 }
 
-function swatchClass(id: PerientAtmosphereId): string {
+function swatchClass(id: AtmosphereId): string {
   switch (id) {
     case 'daylight':
-      return 'perient-swatch-daylight'
+      return 'ceruden-swatch-daylight'
     case 'night':
-      return 'perient-swatch-night'
+      return 'ceruden-swatch-night'
     case 'hazel':
-      return 'perient-swatch-hazel'
+      return 'ceruden-swatch-hazel'
     case 'split':
-      return 'perient-swatch-split'
+      return 'ceruden-swatch-split'
     case 'north':
-      return 'perient-swatch-north'
+      return 'ceruden-swatch-north'
     case 'wisteria':
-      return 'perient-swatch-wisteria'
+      return 'ceruden-swatch-wisteria'
     case 'paper':
-      return 'perient-swatch-paper'
+      return 'ceruden-swatch-paper'
     case 'moss':
-      return 'perient-swatch-moss'
+      return 'ceruden-swatch-moss'
   }
 }
 
-export function PerientAtmosphereSwitcher(): React.JSX.Element {
+export function AtmosphereSwitcher(): React.JSX.Element {
   const t = useTranslate()
   const dark = useDocumentDarkTheme()
   const systemPrefersDark = useSystemPrefersDark()
@@ -100,15 +100,15 @@ export function PerientAtmosphereSwitcher(): React.JSX.Element {
       terminalColorOverridesLight: state.settings?.terminalColorOverridesLight
     }))
   )
-  const splitSheet = usePerientSplitSheet()
-  const active = resolvePerientAtmosphere({
+  const splitSheet = useSplitSheet()
+  const active = resolveAtmosphere({
     dark,
     pluginAppThemeLight: appearance.pluginAppThemeLight,
     pluginAppThemeDark: appearance.pluginAppThemeDark,
     splitSheet
   })
   const extendedActive =
-    active !== null && !PERIENT_QUICK_ATMOSPHERES.some((item) => item.id === active) ? active : null
+    active !== null && !QUICK_ATMOSPHERES.some((item) => item.id === active) ? active : null
   const isSystemTheme = appearance.theme === 'system'
   const moreLabel = t('perient.atmosphere.moreLabel', 'More atmospheres')
   const moreAccessibleLabel = extendedActive
@@ -117,8 +117,8 @@ export function PerientAtmosphereSwitcher(): React.JSX.Element {
       })
     : moreLabel
 
-  const handleSelect = (id: PerientAtmosphereId): void => {
-    const terminalSettings: PerientAtmosphereTerminalContext | null =
+  const handleSelect = (id: AtmosphereId): void => {
+    const terminalSettings: AtmosphereTerminalContext | null =
       appearance.terminalThemeDark !== undefined && appearance.terminalThemeLight !== undefined
         ? {
             terminalThemeDark: appearance.terminalThemeDark,
@@ -132,7 +132,7 @@ export function PerientAtmosphereSwitcher(): React.JSX.Element {
         : null
     const { entries: terminalThemes, loaded: terminalThemesLoaded } =
       usePluginTerminalThemeStore.getState()
-    applyPerientAtmosphere(id, appStoreActions.updateSettings, {
+    applyAtmosphere(id, appStoreActions.updateSettings, {
       currentTheme: appearance.theme,
       systemPrefersDark,
       terminalSettings,
@@ -145,10 +145,10 @@ export function PerientAtmosphereSwitcher(): React.JSX.Element {
     <div
       role="group"
       aria-label={t('perient.atmosphere.groupLabel', 'Workspace atmosphere')}
-      data-perient-atmosphere-switcher=""
-      className="perient-atmosphere-bar inline-flex h-6 shrink-0 items-center rounded-full bg-transparent px-0.5 text-muted-foreground"
+      data-ceruden-atmosphere-switcher=""
+      className="ceruden-atmosphere-bar inline-flex h-6 shrink-0 items-center rounded-full bg-transparent px-0.5 text-muted-foreground"
     >
-      {PERIENT_QUICK_ATMOSPHERES.map((atmosphere) => {
+      {QUICK_ATMOSPHERES.map((atmosphere) => {
         const label = atmosphereLabel(atmosphere.id, t)
         const isActive = active === atmosphere.id
         return (
@@ -158,7 +158,7 @@ export function PerientAtmosphereSwitcher(): React.JSX.Element {
                 type="button"
                 aria-label={label}
                 aria-pressed={isActive}
-                data-perient-atmosphere={atmosphere.id}
+                data-ceruden-atmosphere={atmosphere.id}
                 data-active={isActive ? 'true' : undefined}
                 onClick={() => handleSelect(atmosphere.id)}
                 className={TRIGGER_BUTTON_CLASS}
@@ -166,7 +166,7 @@ export function PerientAtmosphereSwitcher(): React.JSX.Element {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'perient-atmosphere-swatch-dot block size-2.5 rounded-full',
+                    'ceruden-atmosphere-swatch-dot block size-2.5 rounded-full',
                     swatchClass(atmosphere.id)
                   )}
                 />
@@ -186,7 +186,7 @@ export function PerientAtmosphereSwitcher(): React.JSX.Element {
               <button
                 type="button"
                 aria-label={moreAccessibleLabel}
-                data-perient-atmosphere-more=""
+                data-ceruden-atmosphere-more=""
                 data-active={extendedActive ? 'true' : undefined}
                 className={TRIGGER_BUTTON_CLASS}
               >
@@ -194,7 +194,7 @@ export function PerientAtmosphereSwitcher(): React.JSX.Element {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'perient-atmosphere-swatch-dot block size-2.5 rounded-full',
+                      'ceruden-atmosphere-swatch-dot block size-2.5 rounded-full',
                       swatchClass(extendedActive)
                     )}
                   />
@@ -214,17 +214,17 @@ export function PerientAtmosphereSwitcher(): React.JSX.Element {
           align="end"
           sideOffset={8}
           density="compact"
-          data-perient-atmosphere-menu=""
+          data-ceruden-atmosphere-menu=""
         >
           <div
             ref={menuScrollRef}
-            data-perient-scroll-fade="vertical"
+            data-ceruden-scroll-fade="vertical"
             className="max-h-64 overflow-y-auto scrollbar-sleek"
           >
             <DropdownMenuRadioGroup
               value={active ?? ''}
               onValueChange={(value) => {
-                if (isPerientAtmosphereId(value)) {
+                if (isAtmosphereId(value)) {
                   handleSelect(value)
                 }
               }}
@@ -235,7 +235,7 @@ export function PerientAtmosphereSwitcher(): React.JSX.Element {
                   key={atmosphere.id}
                   value={atmosphere.id}
                   indicator="check"
-                  data-perient-atmosphere-option={atmosphere.id}
+                  data-ceruden-atmosphere-option={atmosphere.id}
                 >
                   <span
                     aria-hidden="true"
@@ -250,7 +250,7 @@ export function PerientAtmosphereSwitcher(): React.JSX.Element {
                   key={atmosphere.id}
                   value={atmosphere.id}
                   indicator="check"
-                  data-perient-atmosphere-option={atmosphere.id}
+                  data-ceruden-atmosphere-option={atmosphere.id}
                 >
                   <span
                     aria-hidden="true"
@@ -264,9 +264,9 @@ export function PerientAtmosphereSwitcher(): React.JSX.Element {
           <DropdownMenuSeparator />
           <DropdownMenuCheckboxItem
             checked={isSystemTheme}
-            data-perient-atmosphere-system=""
+            data-ceruden-atmosphere-system=""
             onCheckedChange={(checked) => {
-              applyPerientThemePreference(
+              applyThemePreference(
                 checked === true ? 'system' : systemPrefersDark ? 'dark' : 'light',
                 appStoreActions.updateSettings
               )

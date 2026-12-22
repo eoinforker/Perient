@@ -31,7 +31,7 @@ export function resolvePluginKillListUrl(
   packaged: boolean = isPackagedBuild()
 ): string {
   const configured =
-    env.PERIENT_PLUGIN_KILL_LIST_URL?.trim() || env.CERUDEN_PLUGIN_KILL_LIST_URL?.trim()
+    env.CERUDEN_PLUGIN_KILL_LIST_URL?.trim() || env.PERIENT_PLUGIN_KILL_LIST_URL?.trim()
   return cleanCloudServiceUrl(configured, !packaged) ?? ''
 }
 

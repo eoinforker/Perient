@@ -2,7 +2,7 @@ import type React from 'react'
 import { useCallback, useEffect, useState } from 'react'
 import { Check, ChevronDown, ChevronRight, Contrast, Loader2, Send } from 'lucide-react'
 import { toast } from 'sonner'
-import type { PerientDesignAuditSummary } from '../../../../preload/api/ceruden-tools/ceruden-tools-api'
+import type { CerudenDesignAuditSummary } from '../../../../preload/api/ceruden-tools/ceruden-tools-api'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useMountedRef } from '@/hooks/useMountedRef'
@@ -13,7 +13,7 @@ import { isPaintableThemeColorValue } from '../../../../shared/theme/theme-color
 import { deliverStudioPrompt } from './studio-agent-delivery'
 
 export function formatDesignAuditPrompt(
-  summary: PerientDesignAuditSummary,
+  summary: CerudenDesignAuditSummary,
   pageUrl: string
 ): string {
   const failing = summary.contrastChecks.filter((c) => !c.pass).slice(0, 12)
@@ -22,7 +22,7 @@ export function formatDesignAuditPrompt(
     .slice(0, 8)
   const { aaPass, total, aaaPass, aaFail } = summary.contrastSummary
   const lines = [
-    'Cerufox Design Engine Audit Findings',
+    'Ceruden Design Engine Audit Findings',
     `Workspace: ${summary.workspacePath}`,
     ...(pageUrl ? [`Preview URL: ${pageUrl}`] : []),
     `DTCG Tokens: ${summary.tokenCount} across ${summary.scannedFiles} files`,
@@ -44,19 +44,19 @@ export function formatDesignAuditPrompt(
 
 const swatchStyle = (color: string): React.CSSProperties | undefined =>
   isPaintableThemeColorValue(color)
-    ? ({ '--perient-swatch': color } as React.CSSProperties)
+    ? ({ '--ceruden-swatch': color } as React.CSSProperties)
     : undefined
 
 export function StudioDesignAuditCard({ pageUrl }: { pageUrl: string }): React.JSX.Element | null {
   const t = useTranslate()
   const activeWorktree = useActiveWorktree()
-  const perientApi = window.api?.perient
+  const cerudenTools = window.api?.cerudenTools
   const [expanded, setExpanded] = useState(false)
   const [auditing, setAuditing] = useState(false)
   const [sending, setSending] = useState(false)
   const [sentFlash, setSentFlash] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [summary, setSummary] = useState<PerientDesignAuditSummary | null>(null)
+  const [summary, setSummary] = useState<CerudenDesignAuditSummary | null>(null)
   const mountedRef = useMountedRef()
 
   useEffect(() => {
@@ -70,7 +70,7 @@ export function StudioDesignAuditCard({ pageUrl }: { pageUrl: string }): React.J
   const workspacePath = activeWorktree?.path ?? ''
 
   const handleRunAudit = useCallback(async (): Promise<void> => {
-    if (!perientApi || !workspacePath || auditing) {
+    if (!cerudenTools || !workspacePath || auditing) {
       return
     }
     setExpanded(true)
@@ -79,7 +79,7 @@ export function StudioDesignAuditCard({ pageUrl }: { pageUrl: string }): React.J
     await runWithCleanup(
       async () => {
         try {
-          const result = await perientApi.runDesignAudit({ workspacePath })
+          const result = await cerudenTools.runDesignAudit({ workspacePath })
           if (mountedRef.current) {
             setSummary(result)
           }
@@ -99,7 +99,7 @@ export function StudioDesignAuditCard({ pageUrl }: { pageUrl: string }): React.J
         }
       }
     )
-  }, [auditing, mountedRef, perientApi, t, workspacePath])
+  }, [auditing, mountedRef, cerudenTools, t, workspacePath])
 
   const handleSendToAgent = useCallback(async (): Promise<void> => {
     if (!summary || sending) {
@@ -137,7 +137,7 @@ export function StudioDesignAuditCard({ pageUrl }: { pageUrl: string }): React.J
     )
   }, [activeWorktree?.id, mountedRef, pageUrl, sending, summary, t])
 
-  if (!perientApi) {
+  if (!cerudenTools) {
     return null
   }
 
@@ -157,7 +157,7 @@ export function StudioDesignAuditCard({ pageUrl }: { pageUrl: string }): React.J
       <div className="space-y-2 px-3 py-2">
         <button
           type="button"
-          className="perient-studio-section-trigger"
+          className="studio-section-trigger"
           aria-expanded={expanded}
           onClick={() => setExpanded((open) => !open)}
         >
@@ -244,12 +244,12 @@ export function StudioDesignAuditCard({ pageUrl }: { pageUrl: string }): React.J
                         <div className="flex min-w-0 items-center gap-1.5">
                           <span
                             aria-hidden="true"
-                            className="perient-studio-swatch size-3.5 shrink-0 rounded-xs"
+                            className="studio-swatch size-3.5 shrink-0 rounded-xs"
                             style={swatchStyle(check.foreground)}
                           />
                           <span
                             aria-hidden="true"
-                            className="perient-studio-swatch size-3.5 shrink-0 rounded-xs"
+                            className="studio-swatch size-3.5 shrink-0 rounded-xs"
                             style={swatchStyle(check.background)}
                           />
                           <span className="truncate text-2xs font-medium text-foreground">

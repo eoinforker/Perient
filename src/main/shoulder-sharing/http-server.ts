@@ -1,4 +1,4 @@
-// Original MIT clean-room implementation of ephemeral over-the-shoulder sharing for Perient.
+// Original MIT clean-room implementation of ephemeral over-the-shoulder sharing for Ceruden.
 
 import * as http from 'node:http'
 import type { AddressInfo } from 'node:net'

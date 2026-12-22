@@ -24,7 +24,7 @@ import type {
 } from '../native-chat/ceruden-hud/ceruden-hud-types'
 import { CerudenMultiModelFanout } from '../ceruden-triage/CerudenMultiModelFanout'
 import { DesignBoard } from './design/DesignBoard'
-import { PerientMark } from './CerudenMark'
+import { CerudenMark } from './CerudenMark'
 import { DESIGN_BOTS, noop, REPO_WEB, REPOS, worktreeList } from './fixtures/workbench-workspaces'
 import './studio-preview-themes.css'
 
@@ -67,20 +67,20 @@ function CerudenWindowShell({
   return (
     <ConfirmationDialogProvider>
       <div
-        data-perient-preview={variant}
-        data-perient-themed="true"
-        data-perient-fullbleed="true"
+        data-ceruden-preview={variant}
+        data-ceruden-themed="true"
+        data-ceruden-fullbleed="true"
         data-stage-tone={variant}
-        className={isLight ? 'perient-stage' : 'perient-stage dark'}
+        className={isLight ? 'ceruden-stage' : 'ceruden-stage dark'}
       >
-        <div className="perient-stage-window">
-          <div className="app-shell-frame perient-shell-root flex min-h-0 flex-1 flex-row overflow-hidden bg-worktree-sidebar text-worktree-sidebar-foreground">
-            <div className="perient-transparent-rail flex w-[280px] shrink-0 flex-col">
+        <div className="ceruden-stage-window">
+          <div className="app-shell-frame ceruden-shell-root flex min-h-0 flex-1 flex-row overflow-hidden bg-worktree-sidebar text-worktree-sidebar-foreground">
+            <div className="ceruden-transparent-rail flex w-[280px] shrink-0 flex-col">
               <div className="flex h-(--app-header-height) shrink-0 items-center gap-2 px-3">
                 <span className="size-2.5 rounded-full bg-[#ff5f57]" />
                 <span className="size-2.5 rounded-full bg-[#febc2e]" />
                 <span className="size-2.5 rounded-full bg-[#28c840]" />
-                <PerientMark className="ml-1 size-4 text-worktree-sidebar-foreground" />
+                <CerudenMark className="ml-1 size-4 text-worktree-sidebar-foreground" />
                 <span className="text-xs font-semibold tracking-tight">Ceruden</span>
               </div>
               <div className="flex min-h-0 flex-1 flex-row overflow-hidden">

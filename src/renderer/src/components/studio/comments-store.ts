@@ -43,7 +43,7 @@ const isValidAnchor = (v: unknown): v is CommentAnchor =>
 
 const isValidThread = (
   v: unknown
-): v is Record<string, unknown> & { id: string; replies: unknown[] } =>
+): v is Record<string, unknown> & { id: string; anchor: CommentAnchor; replies: unknown[] } =>
   isRecord(v) &&
   typeof v.id === 'string' &&
   v.id.trim().length > 0 &&
@@ -54,6 +54,12 @@ const isValidThread = (
   typeof v.resolved === 'boolean' &&
   isValidAnchor(v.anchor) &&
   Array.isArray(v.replies)
+
+/** Pins saved by earlier versions name the attribute Studio used to stamp. */
+const withCurrentIdAttribute = (anchor: CommentAnchor): CommentAnchor => ({
+  ...anchor,
+  selector: anchor.selector.replace('[data-perient-id=', '[data-ceruden-id=')
+})
 
 function readPersistedThreads(workspaceId: string): CommentThread[] {
   const storage = getStorage()
@@ -75,6 +81,7 @@ function readPersistedThreads(workspaceId: string): CommentThread[] {
       seen.add(item.id)
       valid.push({
         ...(item as unknown as CommentThread),
+        anchor: withCurrentIdAttribute(item.anchor),
         replies: item.replies.filter(isValidReply)
       })
     }
@@ -255,7 +262,7 @@ export function selectCommentThread(workspaceId: string, threadId: string | null
   )
 }
 
-export function usePerientComments(workspaceId: string): {
+export function useStudioComments(workspaceId: string): {
   threads: CommentThread[]
   activeThreadId: string | null
   addThread: (input: AddThreadInput) => CommentThread | null

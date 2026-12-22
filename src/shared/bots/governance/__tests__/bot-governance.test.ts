@@ -25,7 +25,8 @@ import {
   narrowChildBudgetUsd,
   normalizeMemoryTokens,
   parseBotRunOverrides,
-  PERIENT_TURN_DEADLINE_ENV,
+  LEGACY_TURN_DEADLINE_ENV,
+  TURN_DEADLINE_ENV,
   QUIET_OUTCOME_MAX_REASON_CHARS,
   resolveBotDailyCapUsd,
   sanitizeBotRunOverrides,
@@ -130,9 +131,10 @@ describe('bot governance — run-policy', () => {
     expect(isAllowedInferenceToolType(null)).toBe(false)
   })
 
-  it('formats PERIENT_TURN_DEADLINE ISO-8601 UTC only for positive finite timeouts', () => {
+  it('formats CERUDEN_TURN_DEADLINE ISO-8601 UTC only for positive finite timeouts', () => {
     const now = Date.UTC(2026, 11, 18, 12, 0, 0)
-    expect(PERIENT_TURN_DEADLINE_ENV).toBe('PERIENT_TURN_DEADLINE')
+    expect(TURN_DEADLINE_ENV).toBe('CERUDEN_TURN_DEADLINE')
+    expect(LEGACY_TURN_DEADLINE_ENV).toBe('PERIENT_TURN_DEADLINE')
     expect(formatTurnDeadlineIso(15, now)).toBe('2026-12-18T12:15:00.000Z')
     expect(formatTurnDeadlineIso(undefined, now)).toBeUndefined()
     expect(formatTurnDeadlineIso(0, now)).toBeUndefined()

@@ -1,17 +1,11 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
 import type { Stats } from 'node:fs'
 import * as fs from 'node:fs/promises'
 import * as path from 'node:path'
 import { readContainedFileText } from './contained-fs'
-import {
-  HYGIENE_MAX_FILE_BYTES,
-  HYGIENE_MAX_SECRET_MATCHES,
-  VOVEO_SECURITY_DIR,
-  voveoSecurityDir,
-  type BrandIpCheck
-} from './contracts'
+import { HYGIENE_MAX_FILE_BYTES, HYGIENE_MAX_SECRET_MATCHES, type BrandIpCheck } from './contracts'
 import {
   gitignoreCoversTarget,
   isTestPath,
@@ -20,6 +14,10 @@ import {
 } from './hygiene-constants'
 import { summarizeSecretMatches } from './hygiene-discovery'
 import { isPathWithin, toPosixRelative } from './scrub-and-guards'
+
+const LOCAL_STATE_DIRS = ['.ceruden', '.perient', '.voveo'] as const
+/** Exported as a SARIF rule id, so report history depends on it. */
+const LOCAL_STATE_CHECK_ID = 'secrets-voveo-state'
 
 export type SecretsAuditInput = {
   readonly resolvedCwd: string
@@ -41,24 +39,15 @@ export async function runSecretsHygieneChecks(input: SecretsAuditInput): Promise
   )
   const gitignorePatterns = parseGitignorePatterns(gitignoreLoaded?.text ?? null)
   const dotenvIgnored = gitignoreCoversTarget(gitignorePatterns, ['.env'])
-  const perientPairingIgnored = gitignoreCoversTarget(gitignorePatterns, [
-    '.perient/',
-    '.perient/pairing.json',
-    '.perient-pairing'
-  ])
-  const perientSecurityIgnored = gitignoreCoversTarget(gitignorePatterns, [
-    '.perient/',
-    '.perient/security/'
-  ])
-  const voveoPairingIgnored = gitignoreCoversTarget(gitignorePatterns, [
-    '.voveo/',
-    '.voveo/pairing.json',
-    '.voveo-pairing'
-  ])
-  const voveoSecurityIgnored = gitignoreCoversTarget(gitignorePatterns, [
-    '.voveo/',
-    '.voveo/security/'
-  ])
+  const stateDirs = LOCAL_STATE_DIRS.map((dir) => ({
+    dir,
+    pairingIgnored: gitignoreCoversTarget(gitignorePatterns, [
+      `${dir}/`,
+      `${dir}/pairing.json`,
+      `${dir}-pairing`
+    ]),
+    securityIgnored: gitignoreCoversTarget(gitignorePatterns, [`${dir}/`, `${dir}/security/`])
+  }))
 
   const secretMatches: { location: string; label: string }[] = []
   const seenSecretLocations = new Set<string>()
@@ -183,25 +172,15 @@ export async function runSecretsHygieneChecks(input: SecretsAuditInput): Promise
     })
   }
 
-  const pairingSpecs: readonly [string, string, readonly string[]][] = [
-    [
-      '.perient/pairing.json',
-      path.join(resolvedCwd, '.perient', 'pairing.json'),
-      ['.perient/', '.perient/pairing.json']
-    ],
-    ['.perient-pairing', path.join(resolvedCwd, '.perient-pairing'), ['.perient-pairing']],
-    [
-      '.voveo/pairing.json',
-      path.join(resolvedCwd, '.voveo', 'pairing.json'),
-      ['.voveo/', '.voveo/pairing.json']
-    ],
-    ['.voveo-pairing', path.join(resolvedCwd, '.voveo-pairing'), ['.voveo-pairing']]
-  ]
+  const pairingSpecs = LOCAL_STATE_DIRS.flatMap((dir) => [
+    { rel: `${dir}/pairing.json`, targets: [`${dir}/`, `${dir}/pairing.json`] },
+    { rel: `${dir}-pairing`, targets: [`${dir}-pairing`] }
+  ])
 
   const pairingReasons: string[] = []
   const pairingLocations: string[] = []
-  for (const [rel, abs, targets] of pairingSpecs) {
-    const stat = await fs.lstat(abs).catch(() => null)
+  for (const { rel, targets } of pairingSpecs) {
+    const stat = await fs.lstat(path.join(resolvedCwd, rel)).catch(() => null)
     if (!stat || stat.isSymbolicLink() || !stat.isFile()) {
       continue
     }
@@ -219,61 +198,58 @@ export async function runSecretsHygieneChecks(input: SecretsAuditInput): Promise
   }
 
   const unignoredSecDirs: string[] = []
-  for (const [rel, abs, ignored] of [
-    ['.perient/security', path.join(resolvedCwd, '.perient', 'security'), perientSecurityIgnored],
-    [VOVEO_SECURITY_DIR, voveoSecurityDir(resolvedCwd), voveoSecurityIgnored]
-  ] as const) {
-    const stat = await fs.lstat(abs).catch(() => null)
-    if (stat && !stat.isSymbolicLink() && stat.isDirectory() && !ignored) {
+  for (const { dir, securityIgnored } of stateDirs) {
+    const rel = `${dir}/security`
+    const stat = await fs.lstat(path.join(resolvedCwd, rel)).catch(() => null)
+    if (stat && !stat.isSymbolicLink() && stat.isDirectory() && !securityIgnored) {
       unignoredSecDirs.push(rel)
     }
   }
 
-  const stateLabel = '.perient/.voveo local security state'
-  const localStateIgnored =
-    (perientPairingIgnored && perientSecurityIgnored) ||
-    (voveoPairingIgnored && voveoSecurityIgnored)
+  const stateLabel = 'Ceruden local security state'
+  const localStateIgnored = stateDirs.some(
+    ({ pairingIgnored, securityIgnored }) => pairingIgnored && securityIgnored
+  )
   if (pairingReasons.length > 0) {
     checks.push({
-      id: 'secrets-voveo-state',
+      id: LOCAL_STATE_CHECK_ID,
       category: 'secrets',
       label: stateLabel,
       status: 'fail',
       detail: `${pairingReasons.join('; ')}.`,
       locations: pairingLocations,
       remediation:
-        'Add `.perient/` (and legacy `.voveo/` if present) to `.gitignore` and restrict pairing file permissions to `0600`.'
+        'Add the listed files to `.gitignore` and restrict pairing file permissions to `0600`.'
     })
   } else if (unignoredSecDirs.length > 0) {
     checks.push({
-      id: 'secrets-voveo-state',
+      id: LOCAL_STATE_CHECK_ID,
       category: 'secrets',
       label: stateLabel,
       status: 'warn',
       detail: `${unignoredSecDirs.map((d) => `${d}/`).join(', ')} exists and is not ignored by .gitignore.`,
       locations: unignoredSecDirs,
       remediation:
-        'Add `.perient/security/` (or `.perient/`) to `.gitignore` unless you intend to commit normalized SARIF reports.'
+        'Add the listed folders to `.gitignore` unless you intend to commit normalized SARIF reports.'
     })
   } else if (localStateIgnored) {
     checks.push({
-      id: 'secrets-voveo-state',
+      id: LOCAL_STATE_CHECK_ID,
       category: 'secrets',
       label: stateLabel,
       status: 'pass',
-      detail:
-        'Local pairing and security state paths (.perient/ or legacy .voveo/) are covered by .gitignore.'
+      detail: 'Local pairing and security state paths are covered by .gitignore.'
     })
   } else {
     checks.push({
-      id: 'secrets-voveo-state',
+      id: LOCAL_STATE_CHECK_ID,
       category: 'secrets',
       label: stateLabel,
       status: 'warn',
       detail:
-        '.gitignore does not yet ignore .perient/ (or legacy .voveo/) pairing/security state (none exists on disk yet).',
+        '.gitignore does not yet ignore .ceruden/ pairing/security state (none exists on disk yet).',
       remediation:
-        'Add `.perient/` (or `.perient-pairing`, `.perient/pairing.json`, and `.perient/security/`) to `.gitignore`.'
+        'Add `.ceruden-pairing`, `.ceruden/pairing.json`, and `.ceruden/security/` to `.gitignore`.'
     })
   }
 

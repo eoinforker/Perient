@@ -112,7 +112,7 @@ export function StudioDesignMemoryCard({
       <div className="px-3 py-2">
         <button
           type="button"
-          className="perient-studio-section-trigger"
+          className="studio-section-trigger"
           aria-expanded={expanded}
           onClick={() => setExpanded((open) => !open)}
         >

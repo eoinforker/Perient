@@ -106,7 +106,7 @@ import { e2eApi } from './api/diagnostics/e2e-bridge'
 import { mobileApi } from './api/mobile/mobile-bridge'
 import { agentStatusApi } from './api/agent-status/agent-status-bridge'
 import { speechApi } from './api/speech/speech-bridge'
-import { perientToolsApi } from './api/ceruden-tools/ceruden-tools-bridge'
+import { cerudenToolsApi } from './api/ceruden-tools/ceruden-tools-bridge'
 
 installBrowserFindListener()
 
@@ -230,7 +230,7 @@ const api = {
   mobile: mobileApi,
   agentStatus: agentStatusApi,
   speech: speechApi,
-  perient: perientToolsApi
+  cerudenTools: cerudenToolsApi
 } satisfies PreloadApi
 
 if (process.contextIsolated) {

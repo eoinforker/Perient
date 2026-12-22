@@ -1,13 +1,9 @@
 // Adapted from can1357/oh-my-pi (MIT, see resources/licenses/oh-my-pi/LICENSE)
-// and Perient/Voveo design, hygiene, and open-weight runner modules.
+// and Ceruden design, hygiene, and open-weight runner modules.
 
-import type {
-  VoveoSecurityConfidence,
-  VoveoSecurityFindingStatus,
-  VoveoSecuritySeverity
-} from './contracts'
+import type { SecurityConfidence, SecurityFindingStatus, SecuritySeverity } from './contracts'
 
-export const SEVERITY_RANK: Record<VoveoSecuritySeverity, number> = {
+export const SEVERITY_RANK: Record<SecuritySeverity, number> = {
   critical: 0,
   high: 1,
   medium: 2,
@@ -15,13 +11,13 @@ export const SEVERITY_RANK: Record<VoveoSecuritySeverity, number> = {
   info: 4
 }
 
-export const CONFIDENCE_RANK: Record<VoveoSecurityConfidence, number> = {
+export const CONFIDENCE_RANK: Record<SecurityConfidence, number> = {
   high: 0,
   medium: 1,
   low: 2
 }
 
-export const STATUS_RANK: Record<VoveoSecurityFindingStatus, number> = {
+export const STATUS_RANK: Record<SecurityFindingStatus, number> = {
   confirmed: 0,
   open: 1,
   hypothesis: 2
@@ -45,7 +41,7 @@ export function parseSecuritySeverityScore(value: unknown): number | undefined {
 export function mapSeverity(
   score: number | undefined,
   level: string | undefined
-): VoveoSecuritySeverity {
+): SecuritySeverity {
   if (score !== undefined) {
     if (score >= 9) {
       return 'critical'
@@ -74,7 +70,7 @@ export function mapSeverity(
   }
 }
 
-export function mapStoreSeverity(level: unknown, score: number | undefined): VoveoSecuritySeverity {
+export function mapStoreSeverity(level: unknown, score: number | undefined): SecuritySeverity {
   if (typeof level === 'string') {
     switch (level.trim().toLowerCase()) {
       case 'critical':
@@ -95,10 +91,7 @@ export function mapStoreSeverity(level: unknown, score: number | undefined): Vov
   return mapSeverity(score, undefined)
 }
 
-export function mapConfidence(
-  value: unknown,
-  fallbackPrecision?: unknown
-): VoveoSecurityConfidence {
+export function mapConfidence(value: unknown, fallbackPrecision?: unknown): SecurityConfidence {
   const raw =
     typeof value === 'string'
       ? value
@@ -117,8 +110,8 @@ export function mapConfidence(
   }
 }
 
-export function mapFindingStatus(validation: unknown, status: unknown): VoveoSecurityFindingStatus {
-  const interpret = (raw: unknown): VoveoSecurityFindingStatus | undefined => {
+export function mapFindingStatus(validation: unknown, status: unknown): SecurityFindingStatus {
+  const interpret = (raw: unknown): SecurityFindingStatus | undefined => {
     if (typeof raw !== 'string') {
       return undefined
     }
@@ -146,9 +139,7 @@ export function mapFindingStatus(validation: unknown, status: unknown): VoveoSec
   return interpret(validation) ?? interpret(status) ?? 'open'
 }
 
-export function toSarifLevel(
-  severity: VoveoSecuritySeverity
-): 'error' | 'warning' | 'note' | 'none' {
+export function toSarifLevel(severity: SecuritySeverity): 'error' | 'warning' | 'note' | 'none' {
   switch (severity) {
     case 'critical':
     case 'high':

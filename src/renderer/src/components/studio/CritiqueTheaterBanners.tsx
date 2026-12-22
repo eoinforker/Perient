@@ -1,5 +1,5 @@
 // Adapted from nexu-io/open-design (Apache-2.0). Copyright 2026 Open Design contributors.
-// Modified for Perient (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
+// Modified for Ceruden (2026): adapted to Electron webview / React 19 / Tailwind v4 tokens.
 // See resources/licenses/open-design/LICENSE for full license text.
 
 import type React from 'react'
@@ -27,7 +27,7 @@ export function CritiqueDispatchBanner({
           target: notice.targetLabel
         })
     return (
-      <div className="perient-studio-banner flex flex-col gap-1 text-left" data-phase="pending">
+      <div className="studio-banner flex flex-col gap-1 text-left" data-phase="pending">
         <div className="flex items-center gap-1.5 font-semibold text-foreground">
           <CheckCircle2 className="size-3.5 shrink-0 text-primary" />
           <span>{title}</span>
@@ -43,7 +43,7 @@ export function CritiqueDispatchBanner({
   }
   if (notice.status === 'copied') {
     return (
-      <div className="perient-studio-banner flex flex-col gap-1 text-left" data-phase="pending">
+      <div className="studio-banner flex flex-col gap-1 text-left" data-phase="pending">
         <div className="flex items-center gap-1.5 font-semibold text-foreground">
           <Info className="size-3.5 shrink-0 text-primary" />
           <span>{t('perient.studio.critique.copiedTitle', 'Copied to clipboard')}</span>
@@ -58,7 +58,7 @@ export function CritiqueDispatchBanner({
     )
   }
   return (
-    <div className="perient-studio-banner flex flex-col gap-1 text-left" data-phase="failed">
+    <div className="studio-banner flex flex-col gap-1 text-left" data-phase="failed">
       <div className="flex items-center gap-1.5 font-semibold text-foreground">
         <OctagonX className="size-3.5 shrink-0 text-destructive" />
         <span>{t('perient.studio.critique.dispatchFailedTitle', 'Could not start critique')}</span>
@@ -85,7 +85,7 @@ export function TerminalBanner({ state }: { state: CritiqueState }): React.JSX.E
             ? t('perient.studio.critique.phaseInterrupted', 'Interrupted')
             : t('perient.studio.critique.phaseShipped', 'Shipped')
     return (
-      <div className="perient-studio-banner flex flex-col gap-1" data-phase={status}>
+      <div className="studio-banner flex flex-col gap-1" data-phase={status}>
         <div className="flex items-center gap-1.5 font-semibold text-foreground">
           {isShipped ? (
             <CheckCircle2 className="size-3.5 text-status-success" />
@@ -103,7 +103,7 @@ export function TerminalBanner({ state }: { state: CritiqueState }): React.JSX.E
   if (state.phase === 'interrupted') {
     const score = Number.isFinite(state.composite) ? state.composite.toFixed(1) : '0.0'
     return (
-      <div className="perient-studio-banner flex flex-col gap-1" data-phase="interrupted">
+      <div className="studio-banner flex flex-col gap-1" data-phase="interrupted">
         <div className="flex items-center gap-1.5 font-semibold text-foreground">
           <AlertTriangle className="size-3.5 text-status-warning" />
           <span>{t('perient.studio.critique.phaseInterrupted', 'Interrupted')}</span>
@@ -120,7 +120,7 @@ export function TerminalBanner({ state }: { state: CritiqueState }): React.JSX.E
   }
   if (state.phase === 'degraded') {
     return (
-      <div className="perient-studio-banner flex flex-col gap-1" data-phase="degraded">
+      <div className="studio-banner flex flex-col gap-1" data-phase="degraded">
         <div className="flex items-center gap-1.5 font-semibold text-foreground">
           <AlertTriangle className="size-3.5 text-status-warning" />
           <span>{t('perient.studio.critique.phaseDegraded', 'Degraded')}</span>
@@ -130,7 +130,7 @@ export function TerminalBanner({ state }: { state: CritiqueState }): React.JSX.E
     )
   }
   return (
-    <div className="perient-studio-banner flex flex-col gap-1" data-phase="failed">
+    <div className="studio-banner flex flex-col gap-1" data-phase="failed">
       <div className="flex items-center gap-1.5 font-semibold text-foreground">
         <OctagonX className="size-3.5 text-destructive" />
         <span>{t('perient.studio.critique.phaseFailed', 'Failed')}</span>
