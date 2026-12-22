@@ -42,6 +42,7 @@ import { McpServerSignInDialog, type McpSignInServer } from './McpServerSignInDi
 import { McpServersAddDialog } from './McpServersAddDialog'
 import { McpEmptyHost } from './McpEmptyHost'
 import { showMcpServerChangeToast } from './mcp-server-change-toast'
+import { AgentApprovalsGroup } from './approvals/AgentApprovalsGroup'
 import { useMountedRef } from '@/hooks/useMountedRef'
 
 const LOCAL: RuntimeClientTarget = { kind: 'local' }
@@ -350,11 +351,7 @@ export function McpServersPane({
             {t(
               'settings.mcpServers.empty.copyProgress',
               'Copying servers from {{host}} ({{done}} of {{total}})… Saved keys and sign-ins aren’t copied.',
-              {
-                host: copyProgress.fromHost,
-                done: copyProgress.done,
-                total: copyProgress.total
-              }
+              { ...copyProgress, host: copyProgress.fromHost }
             )}
           </span>
         </div>
@@ -395,6 +392,7 @@ export function McpServersPane({
           {firstRun ? null : foundGroup}
         </>
       )}
+      <AgentApprovalsGroup target={target} servers={list.servers} />
       <McpServersAddDialog
         target={target}
         servers={list.servers}

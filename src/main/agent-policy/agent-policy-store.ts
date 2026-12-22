@@ -53,6 +53,14 @@ export function sanitizePolicy(raw: unknown): AgentPolicy {
     if (rule.actionClass !== undefined && !isClass(rule.actionClass)) {
       continue
     }
+    // A scope or end that can't be read would make the rule reach further than the owner chose.
+    const scopes = [rule.agentId, rule.integration, rule.action]
+    if (scopes.some((value) => value !== undefined && !optionalString(value))) {
+      continue
+    }
+    if (rule.expiresAt !== undefined && !Number.isFinite(rule.expiresAt)) {
+      continue
+    }
     rules.push({
       id,
       effect: rule.effect,
@@ -61,11 +69,19 @@ export function sanitizePolicy(raw: unknown): AgentPolicy {
         ? { integration: optionalString(rule.integration) }
         : {}),
       ...(isClass(rule.actionClass) ? { actionClass: rule.actionClass } : {}),
-      ...(optionalString(rule.action) ? { action: optionalString(rule.action) } : {})
+      ...(optionalString(rule.action) ? { action: optionalString(rule.action) } : {}),
+      ...(typeof rule.expiresAt === 'number' ? { expiresAt: rule.expiresAt } : {}),
+      ...(optionalString(rule.agentName) ? { agentName: optionalString(rule.agentName) } : {}),
+      ...(optionalString(rule.integrationName)
+        ? { integrationName: optionalString(rule.integrationName) }
+        : {})
     })
   }
   return { enabled: record.enabled === true, rules: rules.slice(0, 5_000), defaults }
 }
+
+export const isExpired = (rule: PolicyRule, now: number): boolean =>
+  rule.expiresAt !== undefined && rule.expiresAt <= now
 
 export class AgentPolicyStore {
   private cached: AgentPolicy | null = null
@@ -84,8 +100,10 @@ export class AgentPolicyStore {
     }
     try {
       this.cached = sanitizePolicy(JSON.parse(await readFile(this.file, 'utf8')))
-    } catch {
-      this.cached = sanitizePolicy(null)
+    } catch (error) {
+      // Only a missing file means "never turned on": a damaged one must not switch protection off.
+      const missing = (error as NodeJS.ErrnoException).code === 'ENOENT'
+      this.cached = sanitizePolicy({ enabled: !missing })
     }
     return this.cached
   }
@@ -108,7 +126,7 @@ export class AgentPolicyStore {
   addRule(rule: PolicyRule): Promise<AgentPolicy> {
     return this.write((current) => ({
       ...current,
-      rules: [...current.rules.filter((r) => r.id !== rule.id), rule]
+      rules: [...current.rules.filter((r) => r.id !== rule.id && !isExpired(r, Date.now())), rule]
     }))
   }
 

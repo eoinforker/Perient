@@ -7,9 +7,14 @@ import {
   type McpToolAnnotations
 } from '../../shared/agent-policy/agent-action-policy'
 import { approvalFingerprint, argsDigest } from '../../shared/agent-policy/agent-policy-hash'
-import { AgentApprovals, type PendingApproval } from './agent-approvals'
+import { AgentApprovals, previewArgs, type PendingApproval } from './agent-approvals'
 import { AgentAuditLog } from './agent-audit-log'
-import { AgentPolicyStore } from './agent-policy-store'
+import { notifyHeldApproval } from './agent-approval-notice'
+import { AgentPolicyStore, isExpired } from './agent-policy-store'
+
+const HOUR_MS = 60 * 60_000
+
+export type ApprovalScope = 'once' | 'hour' | 'always'
 
 export type ToolCallCheck = {
   agentId: string
@@ -17,7 +22,11 @@ export type ToolCallCheck = {
   tool: string
   args: unknown
   annotations?: McpToolAnnotations
+  /** Read only when a call is held, to show the owner names instead of ids. */
+  names?: () => Promise<ToolCallNames>
 }
+
+export type ToolCallNames = { agentName: string | null; integrationName: string | null }
 
 export type ToolCallVerdict =
   | { effect: 'allow' }
@@ -28,7 +37,9 @@ export class AgentPolicyService {
   constructor(
     readonly store = new AgentPolicyStore(),
     readonly approvals = new AgentApprovals(),
-    readonly audit = new AgentAuditLog()
+    readonly audit = new AgentAuditLog(),
+    private readonly onHeld: (item: PendingApproval) => void = () => undefined,
+    private readonly now: () => number = Date.now
   ) {}
 
   async checkToolCall(check: ToolCallCheck): Promise<ToolCallVerdict> {
@@ -42,7 +53,11 @@ export class AgentPolicyService {
     if (!policy.enabled) {
       return { effect: 'allow' }
     }
-    const decision = decideAction(policy.rules, policy.defaults, request)
+    const decision = decideAction(
+      policy.rules.filter((rule) => !isExpired(rule, this.now())),
+      policy.defaults,
+      request
+    )
     const record = { ...request, argsDigest: argsDigest(check.args), decision: decision.effect }
     if (decision.effect === 'allow') {
       await this.audit.append({ ...record, outcome: 'forwarded' })
@@ -57,11 +72,16 @@ export class AgentPolicyService {
       await this.audit.append({ ...record, outcome: 'approved' })
       return { effect: 'allow' }
     }
-    const held = await this.approvals.hold(
-      request,
-      fingerprint,
-      `${check.integration}: ${check.tool}`
-    )
+    const waiting = (await this.approvals.list()).some((item) => item.fingerprint === fingerprint)
+    const names = await check.names?.().catch(() => null)
+    const held = await this.approvals.hold(request, fingerprint, {
+      agentName: names?.agentName ?? null,
+      integrationName: names?.integrationName ?? null,
+      argsPreview: previewArgs(check.args)
+    })
+    if (!waiting) {
+      this.onHeld(held)
+    }
     await this.audit.append({ ...record, outcome: 'held-for-approval' })
     return {
       effect: 'ask',
@@ -70,16 +90,19 @@ export class AgentPolicyService {
     }
   }
 
-  /** Once: the same call may run once in the next 10 minutes. Always: an allow rule for this agent and action. */
-  async approve(id: string, scope: 'once' | 'always'): Promise<PendingApproval | null> {
+  /** Once: the same call may run once in the next 10 minutes. Hour and always: an allow rule for this agent and action. */
+  async approve(id: string, scope: ApprovalScope): Promise<PendingApproval | null> {
     const item = await this.approvals.resolve(id, true)
-    if (item && scope === 'always') {
+    if (item && scope !== 'once') {
       await this.store.addRule({
         id: `approved-${randomUUID()}`,
         agentId: item.agentId,
         integration: item.integration,
         action: item.action,
-        effect: 'allow'
+        effect: 'allow',
+        ...(scope === 'hour' ? { expiresAt: this.now() + HOUR_MS } : {}),
+        ...(item.agentName ? { agentName: item.agentName } : {}),
+        ...(item.integrationName ? { integrationName: item.integrationName } : {})
       })
     }
     return item
@@ -106,6 +129,6 @@ let service: AgentPolicyService | null = null
 
 /** This process's policy service, created on first use. */
 export function agentPolicyService(): AgentPolicyService {
-  service ??= new AgentPolicyService()
+  service ??= new AgentPolicyService(undefined, undefined, undefined, notifyHeldApproval)
   return service
 }

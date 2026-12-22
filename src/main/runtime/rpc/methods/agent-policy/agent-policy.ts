@@ -5,7 +5,22 @@ import {
   AgentAuditPage,
   AgentPolicySet
 } from '../../../../../shared/rpc-contract/agent-policy/agent-policy-params'
+import { readHostEntries } from '../../../../mcp-servers/mcp-host-list'
+import { mcpHostListFolder } from '../../../../mcp-servers/mcp-host-list-folder'
 import { agentPolicyService } from '../../../../agent-policy/agent-policy-service'
+
+/** Calls are recorded by server or credential id; these are the names people know them by. */
+async function hostServerNames(): Promise<Record<string, string>> {
+  const read = await readHostEntries(mcpHostListFolder()).catch(() => null)
+  const names: Record<string, string> = {}
+  for (const { id, server } of read?.entries ?? []) {
+    names[id] = server.name
+    if ('url' in server && server.credential) {
+      names[server.credential] = server.name
+    }
+  }
+  return names
+}
 
 export const AGENT_POLICY_METHODS = [
   defineMethod({
@@ -47,8 +62,10 @@ export const AGENT_POLICY_METHODS = [
     permission: 'settings-write',
     share: 'not-shared',
     params: AgentAuditPage,
-    handler: async (params) =>
-      agentPolicyService().audit.page(params.offset ?? 0, params.limit ?? 100)
+    handler: async (params) => ({
+      ...(await agentPolicyService().audit.page(params.offset ?? 0, params.limit ?? 100)),
+      names: await hostServerNames()
+    })
   }),
   defineMethod({
     name: 'agentPolicy.audit.verify',

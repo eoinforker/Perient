@@ -25,6 +25,7 @@ import {
   failRelayCall,
   SESSION_ENDED
 } from './bot-tool-relay-failure'
+import { relayCallNames } from './bot-tool-relay-call-names'
 import { gateRelayToolCalls } from './bot-tool-relay-policy-gate'
 import { header, readBody, RelayRefusal } from './bot-tool-relay-requests'
 import * as answers from './bot-tool-relay-sign-in-answer'
@@ -235,7 +236,8 @@ export class BotToolRelay {
       }
       const body = method === 'POST' ? await readBody(req) : undefined
       const { process: serverId, normalizeForAntigravity } = match
-      const gateTarget = { agentId: grant.owner, integration: serverId }
+      const names = () => relayCallNames(grant.owner, 'host', folder, serverId)
+      const gateTarget = { agentId: grant.owner, integration: serverId, names }
       if (await gateRelayToolCalls(body, res, gateTarget, this.checkToolCall)) {
         return
       }
@@ -258,7 +260,8 @@ export class BotToolRelay {
     signal: AbortSignal
   ): Promise<void> {
     const body = req.method === 'POST' ? await readBody(req) : undefined
-    const gateTarget = { agentId: owner, integration: credentialId }
+    const names = () => relayCallNames(owner, scope, folder, credentialId)
+    const gateTarget = { agentId: owner, integration: credentialId, names }
     if (await gateRelayToolCalls(body, res, gateTarget, this.checkToolCall)) {
       return
     }

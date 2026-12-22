@@ -9,12 +9,21 @@ import { agentPolicyDir } from './agent-policy-store'
 export type PendingApproval = ActionRequest & {
   id: string
   fingerprint: string
-  summary: string
+  agentName: string | null
+  integrationName: string | null
+  /** What the agent wants to send, cut to a readable length. */
+  argsPreview: string
   createdAt: string
 }
 
 export const ONCE_APPROVAL_TTL_MS = 10 * 60_000
 const MAX_PENDING = 500
+const ARGS_PREVIEW_CHARS = 4_000
+
+export function previewArgs(args: unknown): string {
+  const text = JSON.stringify(args ?? {}, null, 2)
+  return text.length > ARGS_PREVIEW_CHARS ? `${text.slice(0, ARGS_PREVIEW_CHARS)}\n…` : text
+}
 
 export class AgentApprovals {
   private pending: PendingApproval[] | null = null
@@ -60,7 +69,7 @@ export class AgentApprovals {
   async hold(
     request: ActionRequest,
     fingerprint: string,
-    summary: string
+    shown: Pick<PendingApproval, 'agentName' | 'integrationName' | 'argsPreview'>
   ): Promise<PendingApproval> {
     const current = await this.list()
     const existing = current.find((item) => item.fingerprint === fingerprint)
@@ -71,7 +80,7 @@ export class AgentApprovals {
       ...request,
       id: randomUUID(),
       fingerprint,
-      summary: summary.slice(0, 500),
+      ...shown,
       createdAt: new Date(this.now()).toISOString()
     }
     await this.save([...current, item].slice(-MAX_PENDING))

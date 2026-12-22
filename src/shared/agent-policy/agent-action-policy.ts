@@ -15,6 +15,11 @@ export type PolicyRule = {
   /** One tool or action name; wins over a class rule. */
   action?: string
   effect: PolicyEffect
+  /** Milliseconds since the epoch; the rule stops counting then. Absent: until removed. */
+  expiresAt?: number
+  /** Names shown to the owner; never matched on. */
+  agentName?: string
+  integrationName?: string
 }
 
 export type PolicyDefaults = Record<ActionClass, PolicyEffect>
@@ -113,7 +118,7 @@ export function classifyMcpTool(name: string, annotations?: McpToolAnnotations):
   if (annotations?.destructiveHint === true) {
     return 'destructive'
   }
-  if (annotations?.openWorldHint === true && annotations.readOnlyHint !== true) {
+  if (annotations?.openWorldHint === true) {
     return 'send-external'
   }
   const words = nameWords(name)

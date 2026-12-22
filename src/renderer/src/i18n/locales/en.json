@@ -2940,7 +2940,52 @@
         "mcp": "mcp",
         "protocol": "model context protocol",
         "tools": "tools",
-        "servers": "servers"
+        "servers": "servers",
+        "approvals": "approvals",
+        "permissions": "permissions"
+      },
+      "approvals": {
+        "read": "Look things up",
+        "readLine": "Search, list and open.",
+        "write": "Make changes",
+        "writeLine": "Create and edit. Includes anything Ceruden can’t place.",
+        "destructive": "Delete things",
+        "destructiveLine": "Remove, archive and revoke.",
+        "send": "Reach other people",
+        "sendLine": "Send, post, publish and invite.",
+        "yourAgents": "Your agents",
+        "aBot": "A bot",
+        "outcome": {
+          "allowed": "Allowed",
+          "approved": "You allowed it",
+          "blocked": "Blocked",
+          "denied": "You said no",
+          "asked": "Asked you"
+        },
+        "allow": "Allow",
+        "ask": "Ask me",
+        "block": "Block",
+        "wants": "{{agent}} wants to run {{action}} in {{app}}",
+        "sends": "What it will send",
+        "once": "Allow once",
+        "hour": "Allow for an hour",
+        "always": "Always allow",
+        "no": "Don’t allow",
+        "activity": "Recent activity",
+        "intact": "All {{count}} entries check out. Nothing was edited or removed.",
+        "tampered": "The record was changed outside Ceruden, from entry {{entry}} on.",
+        "checkRecord": "Check the record",
+        "title": "Approvals",
+        "aServer": "a server",
+        "everyone": "Every agent",
+        "ruleLine": "{{agent}} in {{app}}",
+        "ruleUntil": "{{agent}} in {{app}}, until {{time}}",
+        "waiting": "Waiting for you",
+        "rules": "Your saved answers",
+        "switch": "Check with me first",
+        "switchLine": "Ceruden holds an agent’s call to a server until you answer, and keeps a record of each one.",
+        "unchecked": "Not covered: {{servers}}. Agents connect to these directly, so Ceruden can’t hold their calls. For a command server, turn on “Share one process across agents”.",
+        "remove": "Remove"
       }
     },
     "pairedServerAccess": {
@@ -36614,6 +36659,15 @@
         "passCount": "{{count}} pass",
         "warnCount": "{{count}} warn",
         "failCount": "{{count}} fail"
+      }
+    }
+  },
+  "main": {
+    "notifications": {
+      "agentApproval": {
+        "title": "{{agent}} needs your OK",
+        "agent": "An agent",
+        "body": "{{action}} in {{app}}. Settings, MCP servers."
       }
     }
   }

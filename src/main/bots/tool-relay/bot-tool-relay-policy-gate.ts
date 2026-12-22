@@ -36,7 +36,7 @@ function toolCallOf(message: JsonRpcRequest): ToolCall | null {
 export async function gateRelayToolCalls(
   body: Buffer | undefined,
   res: ServerResponse,
-  base: { agentId: string; integration: string },
+  base: Pick<ToolCallCheck, 'agentId' | 'integration' | 'names'>,
   check: (call: ToolCallCheck) => Promise<ToolCallVerdict>
 ): Promise<boolean> {
   if (!body || body.length === 0) {

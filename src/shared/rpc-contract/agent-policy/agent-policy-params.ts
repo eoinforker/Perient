@@ -14,7 +14,10 @@ const Rule = lazyZodSchema(() =>
     integration: ShortString.optional(),
     actionClass: ActionClassValue.optional(),
     action: ShortString.optional(),
-    effect: Effect
+    effect: Effect,
+    expiresAt: z.number().finite().optional(),
+    agentName: ShortString.optional(),
+    integrationName: ShortString.optional()
   })
 )
 
@@ -35,7 +38,7 @@ export const AgentApprovalResolve = lazyZodSchema(() =>
   z.object({
     id: requiredString('Missing approval ID'),
     approve: z.boolean(),
-    scope: z.enum(['once', 'always']).optional()
+    scope: z.enum(['once', 'hour', 'always']).optional()
   })
 )
 
