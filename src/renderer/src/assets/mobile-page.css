@@ -1746,8 +1746,8 @@
 
 .mobile-page-root .mp-terminal {
   flex: 1;
-  background: #1a1b26;
-  color: #c0caf5;
+  background: #0b0f13;
+  color: #f4f0e6;
   font-family: var(--m-mono);
   font-size: 11px;
   line-height: 1.55;
@@ -1766,7 +1766,7 @@
   color: #7aa2f7;
 }
 .mobile-page-root .mp-term-cmd {
-  color: #c0caf5;
+  color: #f4f0e6;
 }
 .mobile-page-root .mp-term-comment {
   color: #565f89;
@@ -1791,7 +1791,7 @@
   display: inline-block;
   width: 7px;
   height: 13px;
-  background: #c0caf5;
+  background: #f4f0e6;
   vertical-align: text-bottom;
   animation: mp-term-blink 1s steps(2, start) infinite;
 }
