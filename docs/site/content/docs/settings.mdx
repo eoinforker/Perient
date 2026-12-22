@@ -3,13 +3,33 @@ title: Settings reference
 description: 'Complete reference to every Ceruden Settings pane: updates, appearance, chat, terminal, agents, MCP servers, browser, voice, SSH, plugins, and shortcuts.'
 ---
 
+import { Callout } from '@/components/docs/prose'
+
 Settings are grouped into panes. Everything here is searchable with `Cmd-,` then typing a keyword. Feature pages in these docs link directly to the relevant pane.
+
+The settings sidebar groups several panes under one page. If you don't see a name from these docs in the sidebar, look here or search for it:
+
+| These docs say                     | Open this page in the sidebar |
+| ---------------------------------- | ----------------------------- |
+| Chat UI, Voice                     | Chat & voice                  |
+| Browser, Computer Use              | Browser & computer use        |
+| Share Skills, MCP servers          | Skills & MCP                  |
+| SSH Hosts, Remote Ceruden Servers  | Remote hosts                  |
+| Artifacts, Shared links            | Sharing                       |
+| Tasks, Linear                      | Integrations                  |
+| Workspace Cleanup, Input & Editing | Workspaces & input            |
+| Quick Commands                     | Terminal                      |
+| Git & Source Control               | Git & review                  |
+| Shortcuts                          | Keyboard shortcuts            |
+| Privacy                            | Privacy & security            |
+| Advanced                           | General                       |
+| Accounts                           | AI Provider Accounts          |
 
 ## General
 
 - **Ceruden CLI**, register the bundled command-line tool for shells and agents.
 - **Update behavior**, under **General → Updates**, choose **Off**, **Check**, or **Install**. Check is the default for existing installs; Install downloads, installs, and relaunches automatically. Off stops background checks but still allows a manual check, subject to team policy. See [Install → Updates](/docs/install#updates).
-- **Updates**. Check for and install updates. **Update Delay** waits None (the default), 1, 3, 7, 14, or 30 days after a release is published before offering it. A held update shows when it becomes available; choose **Skip Delay Once** to check without waiting. With a 14- or 30-day delay, a release may leave the feed before it becomes eligible. Modifier clicks on **Check for Updates**:
+- **Updates**. Check for and install updates. **Update delay** waits None (the default), 1, 3, 7, 14, or 30 days after a release is published before offering it. A held update shows when it becomes available; choose **Skip delay** to check without waiting. With a 14- or 30-day delay, a release may leave the feed before it becomes eligible. Modifier clicks on **Check for Updates**:
 
 | Modifier                                               | Effect                                                                                                                                         |
 | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -66,9 +86,9 @@ Choose whether agents open as chats under **Settings → Chat** or **Settings �
 - Warp theme import, bring in your Warp YAML themes with **Import themes from Warp** (auto-discovers Warp's themes folder per OS) or **Import from YAML** for any folder of Warp-format theme files.
 - JIS Yen (¥) to Backslash (\\) for macOS Japanese keyboards.
 - **Terminal shell / Default shell**. Choose the default shell for new local terminal tabs (blank = system default; Windows also offers PowerShell, Command Prompt, and WSL when available). For a custom Unix shell, open **Advanced → Shell arguments / Custom args** to keep **-l (default)** or enter replacement arguments one per line (empty = no arguments). See [startup files and argument limits](/docs/terminal#macos-and-linux-shell).
-- **Remote predictive local echo**, opt in to show predicted typing on remote terminals before the host echoes it. Choose Auto or Always, optionally override the mode per host, and set the predicted text style. See [Predictive typing](/docs/terminal#predictive-typing-on-remote-terminals).
+- **Predict typing in remote terminals**, opt in to show predicted typing on remote terminals before the host echoes it. Choose Auto or Always, optionally override the mode per host, and set the predicted text style. See [Predictive typing](/docs/terminal#predictive-typing-on-remote-terminals).
 - **Running terminal limit**. Set a limit per computer under **Advanced**. The default is half the system terminal limit, up to 4096, or 256 when Ceruden cannot read the system limit. Changing it does not close running terminals. After updating, open a new terminal to use the new terminal host; older remote servers must update before their limit can be changed.
-- **Allow TUI Clipboard Writes (OSC 52)**: **on by default**. Lets Zellij, tmux, Neovim, fzf, Grok (and similar) write the system clipboard over the PTY, including over SSH. Turn off if you prefer the older lockdown.
+- **Allow clipboard writes (OSC 52)**: **on by default**. Lets Zellij, tmux, Neovim, fzf, Grok (and similar) write the system clipboard over the PTY, including over SSH. Turn off if you prefer the older lockdown.
 
 ## Quick Commands
 
@@ -114,14 +134,19 @@ Choose whether agents open as chats under **Settings → Chat** or **Settings �
 - **Remote server workspaces**. Choose **This device** to render new paired-runtime browser pages on this desktop, or **Server (streamed)** to render them on the server. Traffic always goes through the remote server, and the choice applies to new pages only. See [Per-worktree browser → Remote workspaces](/docs/browser/overview#remote-workspaces).
 - **Browse through SSH workspace hosts**, send browser traffic and DNS through each workspace's SSH host. Turn it off to browse from this device instead.
 - **Link Routing**. Open http(s) links from the terminal, markdown, and editor in Ceruden's browser or the system browser. Nested **Hold Shift…** inverts that default for one click (`⇧⌘-click` / `Shift+Ctrl+click`). See [Per-worktree browser](/docs/browser/overview#link-routing).
-- **Terminal URL clicks**. Choose whether a plain URL click opens the action menu, opens directly, or requires a modifier; configure middle-click URL behavior separately.
-- **Show terminal link actions**, **on by default**. A plain click on a terminal link opens a compact action popover. Turn off to require `⌘`-click / `Ctrl`-click. See [Terminal → Link actions](/docs/terminal#link-actions).
+- **File and URL link clicks**. Choose whether a plain click on a terminal link opens a small action menu (the default), opens directly, or waits for `⌘` / `Ctrl`; set middle-click separately. See [Terminal → Link actions](/docs/terminal#link-actions).
+- **Extensions**, turn on Chrome Web Store extensions in local browser profiles after a restart. See [Per-worktree browser → Chrome extensions](/docs/browser/overview#chrome-extensions).
 - **Default Search Engine**, used when you type non-URL text in the browser address bar or the [new-tab omnibox](/docs/model/quick-open#new-tab-omnibox).
 
 ## Artifacts
 
+<Callout title="Not available yet">
+  Artifact links need a Ceruden account, and Ceruden's sign-in service isn't running yet. This
+  section describes how it will work.
+</Callout>
+
 - **Ceruden account**. Sign in (same account family as Ceruden Relay) to publish and manage shared files.
-- **Allow publishing public artifact links**, **on by default for new profiles**; profiles created before this default keep their previous setting. Device-wide gate: when on, you, agents, and the `ceruden` CLI on this machine can upload HTML/Markdown up to **10 MiB** and mint public view links. Turning it off does not delete existing links.
+- **Allow publishing public artifact links**, **on by default for new profiles**; profiles created before this default keep their previous setting. Device-wide gate: when on, you, agents, and the `ceru` CLI on this machine can upload HTML/Markdown up to **10 MiB** and mint public view links. Turning it off does not delete existing links.
 - **Show Artifacts** / sidebar shortcut. Open the Artifacts list to search, preview, copy, or delete account-owned links. Use filters and sortable columns to find artifacts, or select several for bulk deletion.
 - **Ask Before Deleting Artifacts**, optional confirmation before breaking a public link.
 - Share from an open local HTML page or Markdown editor with **Share as artifact**, or via `ceru artifacts …`. See [CLI reference → Artifacts](/docs/cli/reference#artifacts).
@@ -222,6 +247,5 @@ Choose whether agents open as chats under **Settings → Chat** or **Settings �
 - Compact worktree cards, hide redundant second lines in the sidebar while the layout is still experimental.
 - [Agent hibernation](/docs/agents/hibernation), pause idle background agents and auto-resume them on reopen.
 - **Agent Dashboard**, no longer offered to new users; the switch appears here only if you already turned it on. Kanban of Needs You / Working / Done agents (optional Idle), with search and project/workspace/PR filters; open in-window or as a pop-out. **Show idle agents** lives on the dashboard board settings control, not here. See [Agents & sessions](/docs/model/agents-sessions#agent-dashboard).
-- **Browser extensions**, enable Chrome Web Store extensions in local browser profiles after a restart. See [Per-worktree browser → Chrome extensions](/docs/browser/overview#chrome-extensions).
 - **Cloud VM**, show setup controls and workspace **Run on** targets for repo-owned, on-demand environments (cloud sandboxes, VMs, or local Docker). Setup guide and recipe install live under this experimental toggle. See [Ways to run Ceruden](/docs/ways-to-run#4-cloud-vms-per-workspace-environments).
 - Features not yet stable, behavior may change.

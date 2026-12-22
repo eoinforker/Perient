@@ -41,11 +41,10 @@ You can also ask the bot to connect something. It shows you a **Connect** card i
 
 `<handle>` is the bot's short name, shown in its **How to ask** line.
 
-<Callout title="Sign in to Ceruden first">
-  Slack, Discord, GitHub, Linear and webhooks connect through Ceruden Cloud, so you need to **Sign
-  in to Ceruden** before you add them. Signed out, a bot keeps its chat and schedules, and its
-  events pause until you sign in again. Google connects from your computer straight to Google, not
-  through Ceruden Cloud; see [Google](#google).
+<Callout title="Not available yet: Slack, Discord, GitHub, Linear and webhooks">
+  These connect through Ceruden Cloud, which isn't running yet, so signing in and connecting them
+  will fail for now. The steps below describe how they will work. Telegram, Feishu/Lark, iMessage
+  and Google don't use Ceruden Cloud. A bot's chat and schedules work without it too.
 </Callout>
 
 ## Who the bot acts as
@@ -120,7 +119,7 @@ Removing the Discord connector stops new work from that server and clears its Di
 2. Select **Install the Ceruden app** and install it on the repositories the bot may work in. In an organization, an owner may need to approve it.
 3. Select **Turn on** for your bot.
 
-To link another GitHub account, choose **Add another GitHub account** from the connector row menu. Manage each linked account under **Settings → GitHub**.
+To link another GitHub account, choose **Add another GitHub account** from the connector row menu. Manage each linked account under **Settings → Integrations**.
 
 Use **Add repositories or organizations** later to give the bot more places to work. People then mention the bot on an issue or pull request, as its **How to ask** line shows.
 

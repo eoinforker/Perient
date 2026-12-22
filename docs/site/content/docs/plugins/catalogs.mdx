@@ -5,7 +5,7 @@ description: Connect Ceruden to a public or private Git catalog, find team plugi
 
 import { ImagePlaceholder } from '@/components/docs/prose'
 
-A catalog is a Git repository with an `ceruden-catalog.json` file at its root. It tells Ceruden which plugins are available and which versions to install. Adding a catalog lets you browse its plugins and choose the ones you want.
+A catalog is a Git repository with a `ceruden-catalog.json` file at its root. It tells Ceruden which plugins are available and which versions to install. Adding a catalog lets you browse its plugins and choose the ones you want.
 
 If you're starting from scratch, [create a catalog with your first plugin](/docs/plugins/publish). If you already have a catalog URL, you'll also need the Git ref your team uses, usually `main`.
 
@@ -55,7 +55,7 @@ Use **Refresh catalogs** next to search to pick up new listings. For a single so
 
 Ceruden gets updates from the catalog you installed the plugin from. If several catalogs list the same plugin ID, Ceruden shows a single card using the first listing. Filtering by catalog doesn't change which source the card installs.
 
-To choose a specific source, use the [Ceruden CLI](/docs/cli/overview) with `--catalog`. If the plugin is already installed from another source, remove it first. Replace the sample ID and URL with your plugin ID and configured catalog URL. On Linux, use `ceruden-ide` in place of `ceruden`.
+To choose a specific source, use the [Ceruden CLI](/docs/cli/overview) with `--catalog`. If the plugin is already installed from another source, remove it first. Replace the sample ID and URL with your plugin ID and configured catalog URL.
 
 ```bash
 ceru plugin install acme.dusk --catalog https://github.com/acme/ceruden-plugins.git

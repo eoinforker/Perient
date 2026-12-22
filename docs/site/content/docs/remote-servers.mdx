@@ -44,12 +44,7 @@ ceru skills install --skill ceruden-cli --skill orchestration
 ceru skills update --all
 ```
 
-Bots that run on the server reach Slack, GitHub, Linear and webhooks through the server's own sign-in to Ceruden Cloud, which a sign-in on your laptop does not carry over to. Sign the server in from its shell, where `ceru auth login` prints a link and a code to approve in any browser, or from the bot's Connectors tab in the desktop app, where the button reads **Sign in on** and the server's name:
-
-```bash
-ceru auth login
-ceru auth status
-```
+Bots that run on the server reach Slack, GitHub, Linear and webhooks through Ceruden Cloud, which isn't running yet. Once it is, sign the server in from its shell with `ceru auth login`. A sign-in on your laptop does not carry over.
 
 ## Recommended: desktop app + Tailscale
 
@@ -78,7 +73,7 @@ If the Tailscale address is missing, confirm Tailscale is connected and click th
 
 <ImagePlaceholder
   src="/docs/remote-server-share-desktop.png"
-  caption="Share an Ceruden desktop runtime with another client over a private network."
+  caption="Share a Ceruden desktop runtime with another client over a private network."
 />
 
 <Callout title="Keep the access link private">
@@ -138,18 +133,8 @@ Use `ceru serve` when the host should run without the desktop window, for exampl
 
 Install Ceruden and its bundled CLI on the server, then run:
 
-<Callout title="On Linux, start it with ceruden-ide serve">
-  The Linux CLI is named `ceruden-ide`, because GNOME Ceruden's screen reader already owns
-  `/usr/bin/ceruden`. A packaged `ceru serve` does write a bare `ceruden` into `~/.local/bin`, but
-  only while it is starting, so that shim can never be the command that starts the server. Read
-  `ceru serve` as `ceruden-ide serve` throughout this page when the host is Linux. See [Install →
-  Linux](/docs/install#linux).
-</Callout>
-
 ```bash
 ceru serve --pairing-address <server-tailscale-ip-or-hostname>
-# Linux
-ceruden-ide serve --pairing-address <server-tailscale-ip-or-hostname>
 ```
 
 Use `--bind <literal-ip>` to choose the interface that accepts runtime connections. For a
@@ -159,15 +144,13 @@ embedded in pairing links. `--mobile-pairing` needs all interfaces, so use it wi
 `--bind 0.0.0.0`.
 
 ```bash
-ceruden-ide serve --bind 127.0.0.1 --pairing-address 127.0.0.1
+ceru serve --bind 127.0.0.1 --pairing-address 127.0.0.1
 ```
 
 For example:
 
 ```bash
 ceru serve --pairing-address 100.64.1.20
-# Linux
-ceruden-ide serve --pairing-address 100.64.1.20
 ```
 
 The command:
@@ -193,8 +176,6 @@ Add `--port 6768` when a firewall, tunnel, or service definition requires a fixe
 
 ```bash
 ceru serve --port 6768 --pairing-address 100.64.1.20
-# Linux
-ceruden-ide serve --port 6768 --pairing-address 100.64.1.20
 ```
 
 Use only one host mode at a time. If the Ceruden desktop app is already sharing that computer, do not start a second `ceru serve` process for the same setup.
@@ -203,21 +184,14 @@ Use only one host mode at a time. If the Ceruden desktop app is already sharing 
 
 ### Install only the server on Linux
 
-Each release also publishes the server alone for Linux x64 and arm64: cerudend, the Node runtime it runs on, and the `ceruden-ide` CLI. It needs no desktop packages (GTK, X11, Xvfb), so it suits your own headless Linux servers, VMs and containers. It is about 60 MB to download, against 190 MB for the `.deb`. Download it, check it, and unpack it:
+Releases don't include a server-only download yet. On a headless Linux server, use the `.deb`, `.rpm` or AppImage from [Install → Linux](/docs/install#linux) and run `ceru serve`. With the AppImage, the first start is:
 
 ```bash
-arch=$(uname -m | sed 's/x86_64/x64/; s/aarch64/arm64/')
-base=https://github.com/eoinforker/ceruden/releases/latest/download
-curl -fsSLO "$base/ceruden-server-linux-$arch.tar.gz" -O "$base/ceruden-server-sha256sums.txt"
-sha256sum --check --ignore-missing ceruden-server-sha256sums.txt
-sudo mkdir -p /opt/ceruden-server
-sudo tar -xzf "ceruden-server-linux-$arch.tar.gz" -C /opt/ceruden-server --strip-components=1
-/opt/ceruden-server/bin/ceruden-ide serve --pairing-address <server-tailscale-ip-or-hostname>
+chmod +x ceruden-linux.AppImage
+./ceruden-linux.AppImage serve --pairing-address <server-tailscale-ip-or-hostname>
 ```
 
-To pin a release, replace `latest/download` with `download/v<version>`, and keep that release's checksum in your script rather than downloading it next to the archive. The server needs glibc 2.28 or newer (Ubuntu 20.04, Debian 10, RHEL 8 and later).
-
-`ceruden-ide serve` takes the same flags as above, including `--supervise` under a service manager and `--recipe-json`. Paired desktops (and phones connected through a paired desktop) can update a Linux x64 server installed from the Node server tarball, the AppImage or a `.deb`/`.rpm` package and run with `--supervise` (for example via `ceruden-ide serve service install`) when its data directory is writable; servers without `--supervise`, Bun packages and arm64 installs still update by hand. Servers on an older build need one manual upgrade first: stop the server, replace `/opt/ceruden-server` (or upgrade the package or AppImage) with a newer release, and start it again, after which paired clients can update it. After a remote update, the server runs from a copy under its data directory rather than `/opt/ceruden-server` or the package; replacing either later with a newer release boots that newer release and keeps remote updates working, while an older or equal one is ignored (logged at startup), provided it is a release that can update remotely. A package server keeps using the installed package for browser panes and dictation. If a new version fails its startup check, the server goes back to the previous version on its own; if an updated server later crashes repeatedly (6 failures in 15 minutes), the supervisor stops restarting it and it stays stopped until someone logs in to that machine and starts it (for example with `ceruden-ide serve service install`, or `ceruden-ide serve --supervise --force` outside a service). For `ceruden-ide serve service install`, pass `--command /opt/ceruden-server/bin/ceruden-ide` or put `/opt/ceruden-server/bin` on `PATH`. A server-only install has no browser panes, dictation or paired web client, because those come with the desktop app.
+To update the server, install the newer package or replace the AppImage, then start it again. Updating a Linux server from a paired desktop needs the server-only download, so it isn't available yet either.
 
 ### `ceru serve` as a service
 
@@ -229,7 +203,7 @@ ceru serve service status
 ceru serve service uninstall
 ```
 
-`install` writes a LaunchAgent on macOS or a systemd user unit on Linux that runs `ceru serve --supervise --no-pairing` for this profile. The supervisor restarts the server with growing delays instead of looping on repeated failures, and waits while an update replaces the app. The service never prints a pairing link to its log, create pairings with [`ceruden pair`](#pair-without-restarting-the-server) or from the desktop app, or run `ceru serve` in a terminal while the service is stopped. On Linux the service stops at logout unless lingering is on (`loginctl enable-linger`), which `install` reports. `status` says whether it is running, and `uninstall` stops it and removes the unit while leaving the terminal daemon and its sessions running. These service commands are not available on Windows yet.
+`install` writes a LaunchAgent on macOS or a systemd user unit on Linux that runs `ceru serve --supervise --no-pairing` for this profile. The supervisor restarts the server with growing delays instead of looping on repeated failures, and waits while an update replaces the app. The service never prints a pairing link to its log, create pairings with [`ceru pair`](#pair-without-restarting-the-server) or from the desktop app, or run `ceru serve` in a terminal while the service is stopped. On Linux the service stops at logout unless lingering is on (`loginctl enable-linger`), which `install` reports. `status` says whether it is running, and `uninstall` stops it and removes the unit while leaving the terminal daemon and its sessions running. These service commands are not available on Windows yet.
 
 Use `ceru serve --supervise` directly when another service manager or a container already restarts the process.
 
@@ -240,7 +214,7 @@ By default, nothing caps how much memory a terminal's processes use, so one runa
 ```bash
 export CERUDEN_TERMINAL_MEMORY_MAX=16G      # memory per terminal, 256M or more
 export CERUDEN_TERMINAL_MEMORY_SWAP_MAX=0   # swap per terminal; 0 means no swap
-ceruden-ide serve --pairing-address 100.64.1.20
+ceru serve --pairing-address 100.64.1.20
 ```
 
 - Each terminal already runs in its own systemd user scope. The limits become that scope's `MemoryMax` and `MemorySwapMax`.
@@ -256,7 +230,7 @@ On Linux, `ceru serve` turns off hardware acceleration by default, because most 
 
 ```bash
 export CERUDEN_SERVE_GPU=1
-ceruden-ide serve --pairing-address 100.64.1.20
+ceru serve --pairing-address 100.64.1.20
 ```
 
 This only stops Ceruden from turning the GPU off. Chromium may still render in software on Ceruden's own Xvfb, which has no GPU of its own; open `chrome://gpu` in a browser pane to check, and point `DISPLAY` at a GPU-backed X server if it reports software rendering. If you installed the server with `ceru serve service install`, add the variable to the service unit yourself. If the server stops starting or browser panes crash with it set, unset it to go back to software rendering.
@@ -278,8 +252,6 @@ For the Ceruden mobile app, request a mobile-scoped QR code and link:
 
 ```bash
 ceru serve --pairing-address 100.64.1.20 --mobile-pairing
-# Linux
-ceruden-ide serve --pairing-address 100.64.1.20 --mobile-pairing
 ```
 
 Without `--pairing-address`, the QR code uses this machine's LAN or Tailscale address, the same one `ceru pair --mobile` picks. Pass `--pairing-address` to choose another, such as a reverse proxy URL.
@@ -293,25 +265,23 @@ Keep the phone on the same tailnet, open Ceruden Mobile, choose **Pair**, and sc
 ```bash
 ceru pair --mobile --address 100.64.1.20   # QR code and link for Ceruden Mobile
 ceru pair --address 100.64.1.20            # access link for another Ceruden
-# Linux
-ceruden-ide pair --mobile --address 100.64.1.20
 ```
 
 It works the same against the desktop app, a foreground `ceru serve`, or `ceru serve service install`. Only the machine's own user can run it; paired clients and phones cannot create pairings.
 
 A browser paired with the server can show the phone QR code itself: turn on **Ceruden Mobile** in the rail's **Customize** menu and open it. The server advertises the address it listens on, so use `ceru pair --mobile --address` when the phone needs a different one.
 
-A server bound to loopback, such as one Ceruden manages over SSH or `--bind 127.0.0.1`, stays on loopback. Pair a phone with it through Ceruden Relay: sign the server in with `ceru auth login`, then run `ceru pair --mobile --relay`. Or pass `--address` for a tunnel that forwards to it.
+A server bound to loopback, such as one Ceruden manages over SSH or `--bind 127.0.0.1`, stays on loopback. To pair a phone with it, pass `--address` for a tunnel that forwards to it. Pairing through Ceruden Relay (`--relay`) isn't available yet.
 
 ### A Mac reached only over SSH
 
-On a packaged macOS app, `ceru serve` uses the desktop app's server, which needs a desktop login: started from an SSH session with nobody logged in, it aborts at startup. To serve such a Mac, ask for Ceruden's Node server instead. It has no in-app updater, so update the app yourself (for example with `brew upgrade --cask eoinforker/ceruden/ceruden`) and restart the server:
+On a packaged macOS app, `ceru serve` uses the desktop app's server, which needs a desktop login: started from an SSH session with nobody logged in, it aborts at startup. To serve such a Mac, ask for Ceruden's Node server instead. It has no in-app updater, so update the app yourself and restart the server:
 
 ```bash
 CERUDEN_SERVE_RUNTIME=cerudend ceru serve --pairing-address 100.64.1.20
 ```
 
-## Desktop app or `ceruden serve`?
+## Desktop app or `ceru serve`?
 
 |               | Desktop app on the server             | `ceru serve`                                       |
 | ------------- | ------------------------------------- | -------------------------------------------------- |
@@ -337,13 +307,13 @@ See [Ways to run Ceruden](/docs/ways-to-run) for the full comparison.
 
 Some network filesystems cannot create Unix sockets (`listen ENOTSUP`) or map SQLite shared memory (`SQLITE_IOERR_SHMMAP`). If you see either error at startup, choose a private directory you own on the server's persistent local disk.
 
-If you [installed a service](#ceruden-serve-as-a-service), it keeps the profile selected at install time. Before changing the path, note your install options and save any custom settings you added to the service unit (such as `CERUDEN_TERMINAL_MEMORY_MAX`, `CERUDEN_TERMINAL_MEMORY_SWAP_MAX`, or `CERUDEN_SERVE_GPU`), because `uninstall` deletes the old unit file and `install` does not copy manual unit edits. Then run `ceruden-ide serve service uninstall` with the old profile selected; changing the path first would target a different service.
+If you [installed a service](#ceru-serve-as-a-service), it keeps the profile selected at install time. Before changing the path, note your install options and save any custom settings you added to the service unit (such as `CERUDEN_TERMINAL_MEMORY_MAX`, `CERUDEN_TERMINAL_MEMORY_SWAP_MAX`, or `CERUDEN_SERVE_GPU`), because `uninstall` deletes the old unit file and `install` does not copy manual unit edits. Then run `ceru serve service uninstall` with the old profile selected; changing the path first would target a different service.
 
-On Linux, substitute your local directory below. For a service, replace the second line with `ceruden-ide serve service install` and the same options you used before, then reapply your saved unit customizations to the new unit, run `systemctl --user daemon-reload`, and restart the service. [Terminal memory limits](#limit-terminal-memory-on-a-linux-server) apply after the terminal host process restarts too.
+On Linux, substitute your local directory below. For a service, replace the second line with `ceru serve service install` and the same options you used before, then reapply your saved unit customizations to the new unit, run `systemctl --user daemon-reload`, and restart the service. [Terminal memory limits](#limit-terminal-memory-on-a-linux-server) apply after the terminal host process restarts too.
 
 ```bash
 export CERUDEN_USER_DATA_PATH=/path/to/local/ceruden-profile
-ceruden-ide serve
+ceru serve
 ```
 
 Use the same setting for subsequent starts and other CLI commands for that profile. An empty directory starts a fresh profile. Your existing settings and pairings stay in the original directory.

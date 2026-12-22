@@ -16,10 +16,10 @@ Choose the executable once and reuse it for every later command:
   in sessions it starts when it knows their executable, such as WSL terminals and agent
   chats.
 - Otherwise, in a dev checkout whose session exposes `CERUDEN_DEV_REPO_ROOT`, use `ceruden-dev`.
-- Otherwise, on Linux outside an Ceruden-managed terminal, use `ceruden-ide`. Never run bare
-  `ceruden` there — outside Ceruden's terminals it normally resolves to the
-  GNOME Ceruden screen reader (`/usr/bin/ceruden`) and starts speech on the user's machine.
-- Otherwise, use `ceruden`.
+- Otherwise, use `ceru`, the installed command on macOS, Linux and Windows. Two exceptions:
+  - Inside a WSL distro, the registered command is `ceruden-ide`.
+  - On Windows, run `orchestration send` and `orchestration reply` with `ceruden.exe` from the
+    same install. The `ceru` wrapper refuses them because cmd.exe can't pass a message body safely.
 
 Below, `CERUDEN` is a placeholder for the executable you resolved. Substitute it before
 running anything; do not create a shell variable or run `CERUDEN` literally. This works the

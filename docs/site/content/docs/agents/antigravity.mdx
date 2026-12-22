@@ -84,7 +84,7 @@ Google sign-in is the normal way to authenticate `agy`; an API key is not requir
 
    Without this setting, `agy` may still ask for Google sign-in even when the key is present.
 
-In WSL, both belong to the **Linux user inside the distribution**. A Windows environment variable is not automatically a Linux one, and changing a Windows variable does not update an Ceruden instance or terminal that is already running.
+In WSL, both belong to the **Linux user inside the distribution**. A Windows environment variable is not automatically a Linux one, and changing a Windows variable does not update a Ceruden instance or terminal that is already running.
 
 The simplest setup is to export the key in the distribution's shell startup file (for example `~/.bashrc`), then open a new Ceruden terminal in that workspace. To forward a key you keep as a Windows environment variable instead, run this in PowerShell; use `'Machine'` instead of `'User'` for a system variable. It preserves your other `WSLENV` entries:
 

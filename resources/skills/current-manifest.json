@@ -4,384 +4,384 @@
     {
       "name": "accessibility-audit",
       "sourcePath": "skills/accessibility-audit",
-      "packageDigest": "4a1163e31081fa99022c15d04c0c653911c44e4217f14bb43c7ad088856f4769",
+      "packageDigest": "017674ba40680744d8310623cbe87c547074cc28139009c50f10fce3976e87d2",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3626,
+          "size": 3688,
           "executable": false,
           "classification": "text",
-          "exactSha256": "8c915ee002e15fe34b5383610b9e883f0f94846ca4506555510bdd613145f06c",
-          "textNormalizedSha256": "8c915ee002e15fe34b5383610b9e883f0f94846ca4506555510bdd613145f06c",
-          "identitySha256": "8c915ee002e15fe34b5383610b9e883f0f94846ca4506555510bdd613145f06c"
+          "exactSha256": "2c230b1600f8eadd604f0bc21c7250bbf65d7bd158f2f3ed250d14f43896400a",
+          "textNormalizedSha256": "2c230b1600f8eadd604f0bc21c7250bbf65d7bd158f2f3ed250d14f43896400a",
+          "identitySha256": "2c230b1600f8eadd604f0bc21c7250bbf65d7bd158f2f3ed250d14f43896400a"
         }
       ]
     },
     {
       "name": "animate",
       "sourcePath": "skills/animate",
-      "packageDigest": "2cc5678f45d2ed28562b0e0c157d53d5a2831701c0b80e6587faf322b95c3eb5",
+      "packageDigest": "51f598b43e2c73946c50eca7dcf179994c2487d8a78ba42d7eeffd6a909cee1a",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3306,
+          "size": 3368,
           "executable": false,
           "classification": "text",
-          "exactSha256": "36314f85ac3b256a6e260a03588bfd6ac7e0118d97ad9d5db4a1fbaf281c3a05",
-          "textNormalizedSha256": "36314f85ac3b256a6e260a03588bfd6ac7e0118d97ad9d5db4a1fbaf281c3a05",
-          "identitySha256": "36314f85ac3b256a6e260a03588bfd6ac7e0118d97ad9d5db4a1fbaf281c3a05"
+          "exactSha256": "4b525dd519b03cdad476e593d83bd7378adb1cd75048893b485c5af69789bb08",
+          "textNormalizedSha256": "4b525dd519b03cdad476e593d83bd7378adb1cd75048893b485c5af69789bb08",
+          "identitySha256": "4b525dd519b03cdad476e593d83bd7378adb1cd75048893b485c5af69789bb08"
         }
       ]
     },
     {
       "name": "ascii-wireframes",
       "sourcePath": "skills/ascii-wireframes",
-      "packageDigest": "421a97f382e5f77317d769a0bc74c10ff97ed1915a9fdce13107964eff00a698",
+      "packageDigest": "7a36fb969ea7f0d97add288194fdfd2c9f9607e5d01db02a10ad778e501c113c",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3526,
+          "size": 3588,
           "executable": false,
           "classification": "text",
-          "exactSha256": "4e83273e27bfe661da8e6268c91d2d12b1b3dca3f9c16270ffec6eebac9e3e31",
-          "textNormalizedSha256": "4e83273e27bfe661da8e6268c91d2d12b1b3dca3f9c16270ffec6eebac9e3e31",
-          "identitySha256": "4e83273e27bfe661da8e6268c91d2d12b1b3dca3f9c16270ffec6eebac9e3e31"
+          "exactSha256": "323f389b6f37bebcca6789e7ac4d49e52ab14f4eed9f191071b1a819bca5aae0",
+          "textNormalizedSha256": "323f389b6f37bebcca6789e7ac4d49e52ab14f4eed9f191071b1a819bca5aae0",
+          "identitySha256": "323f389b6f37bebcca6789e7ac4d49e52ab14f4eed9f191071b1a819bca5aae0"
         }
       ]
     },
     {
       "name": "audit-design-tokens",
       "sourcePath": "skills/audit-design-tokens",
-      "packageDigest": "dc955c700f0f285927ce69a1f6cb5808e407228d274c8354a426dc579febb320",
+      "packageDigest": "9d9ff3dadd42ae28bf92d3fbd736a2697540e2ba13fe8fe1cb5d947683f4036b",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3473,
+          "size": 3535,
           "executable": false,
           "classification": "text",
-          "exactSha256": "e2ab4dd9ec437db48a126731ef6b2fce823f2fcef819219e5546acce8c85313d",
-          "textNormalizedSha256": "e2ab4dd9ec437db48a126731ef6b2fce823f2fcef819219e5546acce8c85313d",
-          "identitySha256": "e2ab4dd9ec437db48a126731ef6b2fce823f2fcef819219e5546acce8c85313d"
+          "exactSha256": "596fb8feabbb752233ad7979762efbdcf5d836b463e83b72b48f56ded8311f87",
+          "textNormalizedSha256": "596fb8feabbb752233ad7979762efbdcf5d836b463e83b72b48f56ded8311f87",
+          "identitySha256": "596fb8feabbb752233ad7979762efbdcf5d836b463e83b72b48f56ded8311f87"
         }
       ]
     },
     {
       "name": "ceruden-cli",
       "sourcePath": "skills/ceruden-cli",
-      "packageDigest": "5d1fdacbd175adbcfbfc78da90752e00586674568cd608f2dbfc2c12a75a53f8",
+      "packageDigest": "5cfe2d6bb5af34d6bc93faa57d974d2a78a009508e4699327aa428b46d711051",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3932,
+          "size": 3994,
           "executable": false,
           "classification": "text",
-          "exactSha256": "4e7b7ad7cc3e936837af05fdc8f0b8c22bfa2f2d81e92ac472f16dc40214edd0",
-          "textNormalizedSha256": "4e7b7ad7cc3e936837af05fdc8f0b8c22bfa2f2d81e92ac472f16dc40214edd0",
-          "identitySha256": "4e7b7ad7cc3e936837af05fdc8f0b8c22bfa2f2d81e92ac472f16dc40214edd0"
+          "exactSha256": "aa576c529dd222349f922e12b142d8ec2000fb0b6e06489f74b47805399e2ed2",
+          "textNormalizedSha256": "aa576c529dd222349f922e12b142d8ec2000fb0b6e06489f74b47805399e2ed2",
+          "identitySha256": "aa576c529dd222349f922e12b142d8ec2000fb0b6e06489f74b47805399e2ed2"
         }
       ]
     },
     {
       "name": "ceruden-computer-use",
       "sourcePath": "skills/ceruden-computer-use",
-      "packageDigest": "8935d8a441260dda17245a54cc11a5cb3f595091d349fb85a0024c76380503da",
+      "packageDigest": "f09e00678c6326c0d8af85f2ba399e6ed9b9f5231160b1f009d112b7fbf1937b",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3603,
+          "size": 3665,
           "executable": false,
           "classification": "text",
-          "exactSha256": "91e325b6bad430ae329e0560b9680939e001a7142b56a17af9a57c859f54fc10",
-          "textNormalizedSha256": "91e325b6bad430ae329e0560b9680939e001a7142b56a17af9a57c859f54fc10",
-          "identitySha256": "91e325b6bad430ae329e0560b9680939e001a7142b56a17af9a57c859f54fc10"
+          "exactSha256": "c236d66f3dee283389431e03b00f2c94edc7a3180e8d53890d29e801f0a8feca",
+          "textNormalizedSha256": "c236d66f3dee283389431e03b00f2c94edc7a3180e8d53890d29e801f0a8feca",
+          "identitySha256": "c236d66f3dee283389431e03b00f2c94edc7a3180e8d53890d29e801f0a8feca"
         }
       ]
     },
     {
       "name": "ceruden-emulator",
       "sourcePath": "skills/ceruden-emulator",
-      "packageDigest": "72b1372349663d7e00c1e72c6c73f807a81b74dd34a97649e5d5f3fc86a244cf",
+      "packageDigest": "612a59a81080b58f5676ac1900571fa36cc02dcf497a206dd89e3c973ffce827",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3622,
+          "size": 3684,
           "executable": false,
           "classification": "text",
-          "exactSha256": "e8eb401390d6614786b6a770604349bc3cae7c42fde7a59415e59c29fe628836",
-          "textNormalizedSha256": "e8eb401390d6614786b6a770604349bc3cae7c42fde7a59415e59c29fe628836",
-          "identitySha256": "e8eb401390d6614786b6a770604349bc3cae7c42fde7a59415e59c29fe628836"
+          "exactSha256": "c25aa92cfdcbd7378fe8e0b86e721591c6d10cbf414af2da3e3682ff5847cc13",
+          "textNormalizedSha256": "c25aa92cfdcbd7378fe8e0b86e721591c6d10cbf414af2da3e3682ff5847cc13",
+          "identitySha256": "c25aa92cfdcbd7378fe8e0b86e721591c6d10cbf414af2da3e3682ff5847cc13"
         }
       ]
     },
     {
       "name": "ceruden-emulator-android",
       "sourcePath": "skills/ceruden-emulator-android",
-      "packageDigest": "3cf4a5c66264558430cd09a864cfebc40d9d3ea20af20d05e42e99cb728ee69c",
+      "packageDigest": "7f982a01a90d79f9ea847d6c00ea8327e9e6c02dc288a6a57674bcfa21c4301f",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3513,
+          "size": 3575,
           "executable": false,
           "classification": "text",
-          "exactSha256": "2822d28e24f7c3452cd5883397e3fd6974d774865cbed73c40fce12a6dfd1819",
-          "textNormalizedSha256": "2822d28e24f7c3452cd5883397e3fd6974d774865cbed73c40fce12a6dfd1819",
-          "identitySha256": "2822d28e24f7c3452cd5883397e3fd6974d774865cbed73c40fce12a6dfd1819"
+          "exactSha256": "e3cc1d9ea62eca64fa17d4357d0e5426229923fd4e54ca56924971baad571b11",
+          "textNormalizedSha256": "e3cc1d9ea62eca64fa17d4357d0e5426229923fd4e54ca56924971baad571b11",
+          "identitySha256": "e3cc1d9ea62eca64fa17d4357d0e5426229923fd4e54ca56924971baad571b11"
         }
       ]
     },
     {
       "name": "ceruden-jira",
       "sourcePath": "skills/ceruden-jira",
-      "packageDigest": "9e7f307a2d0dcb1bef9cf98573328c6f31c5d0f592564cf62cfb067de6b0595c",
+      "packageDigest": "ddddaca3cc50a81fa3faa2bbad77dd1ca79e86dd020ce9c20d7e86da29c8077b",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3356,
+          "size": 3418,
           "executable": false,
           "classification": "text",
-          "exactSha256": "13d5f0005a9ad193404058c2922732b5da09eeaab8560083db7315db7f4066e7",
-          "textNormalizedSha256": "13d5f0005a9ad193404058c2922732b5da09eeaab8560083db7315db7f4066e7",
-          "identitySha256": "13d5f0005a9ad193404058c2922732b5da09eeaab8560083db7315db7f4066e7"
+          "exactSha256": "5e897857b4488c8d8d46cf2391632126ef7afdf71c7d16ed2d595410023d47d7",
+          "textNormalizedSha256": "5e897857b4488c8d8d46cf2391632126ef7afdf71c7d16ed2d595410023d47d7",
+          "identitySha256": "5e897857b4488c8d8d46cf2391632126ef7afdf71c7d16ed2d595410023d47d7"
         }
       ]
     },
     {
       "name": "ceruden-linear",
       "sourcePath": "skills/ceruden-linear",
-      "packageDigest": "0105b2ef5a5d1359bdf92a62b1094a5cd1e1c60da43648e23c9bb8dbcdc94d6a",
+      "packageDigest": "c3d0f3b8e54a4ab96609958148bb0c2eacd6fcf14096217e492cd6efbc1ac0ca",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3364,
+          "size": 3426,
           "executable": false,
           "classification": "text",
-          "exactSha256": "f82c5dd4ae3588b36d6d91ab02da5bb2419dd0ab451067a80437f8245c4de51c",
-          "textNormalizedSha256": "f82c5dd4ae3588b36d6d91ab02da5bb2419dd0ab451067a80437f8245c4de51c",
-          "identitySha256": "f82c5dd4ae3588b36d6d91ab02da5bb2419dd0ab451067a80437f8245c4de51c"
+          "exactSha256": "831585c4ab983209942e5f82fe64526bf6e7b8139885ab7c532bf3f0985975f9",
+          "textNormalizedSha256": "831585c4ab983209942e5f82fe64526bf6e7b8139885ab7c532bf3f0985975f9",
+          "identitySha256": "831585c4ab983209942e5f82fe64526bf6e7b8139885ab7c532bf3f0985975f9"
         }
       ]
     },
     {
       "name": "ceruden-per-workspace-env",
       "sourcePath": "skills/ceruden-per-workspace-env",
-      "packageDigest": "08ef800145f9ef708c25db3fa4ef28a78a9fc1ac2e7833d8da91e915e8b4b3c7",
+      "packageDigest": "3219b809e1106aa8361235975fecc6f8b5616d03c736e0050ed00ae52b58c999",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3539,
+          "size": 3601,
           "executable": false,
           "classification": "text",
-          "exactSha256": "33c927b25d745c39a63f7cd23c977493101a0a7d8658a9356fbb559574034e16",
-          "textNormalizedSha256": "33c927b25d745c39a63f7cd23c977493101a0a7d8658a9356fbb559574034e16",
-          "identitySha256": "33c927b25d745c39a63f7cd23c977493101a0a7d8658a9356fbb559574034e16"
+          "exactSha256": "402370720aeaf90434bf18bda9ad9d746e61e4cd5a08beb578df2cacf078b09c",
+          "textNormalizedSha256": "402370720aeaf90434bf18bda9ad9d746e61e4cd5a08beb578df2cacf078b09c",
+          "identitySha256": "402370720aeaf90434bf18bda9ad9d746e61e4cd5a08beb578df2cacf078b09c"
         }
       ]
     },
     {
       "name": "ceruden-plugin-authoring",
       "sourcePath": "skills/ceruden-plugin-authoring",
-      "packageDigest": "1e609e7ea6a36e3b6236fdff0fc0500dcef29c7cc6ce98bda7b195a1d851a850",
+      "packageDigest": "630bbeed391ecb108fee0a4e9abe001595549424be97eb2df819ccca989f0719",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3608,
+          "size": 3670,
           "executable": false,
           "classification": "text",
-          "exactSha256": "fcc9812b25d9ae9fe5e379d77108c5bc7a5269d1d8d48c00f33ff9315eae070f",
-          "textNormalizedSha256": "fcc9812b25d9ae9fe5e379d77108c5bc7a5269d1d8d48c00f33ff9315eae070f",
-          "identitySha256": "fcc9812b25d9ae9fe5e379d77108c5bc7a5269d1d8d48c00f33ff9315eae070f"
+          "exactSha256": "9be9ce9b80bc6b80fd0b62d2a28a30360caa9890cb6e8017b71408b1d5bccd80",
+          "textNormalizedSha256": "9be9ce9b80bc6b80fd0b62d2a28a30360caa9890cb6e8017b71408b1d5bccd80",
+          "identitySha256": "9be9ce9b80bc6b80fd0b62d2a28a30360caa9890cb6e8017b71408b1d5bccd80"
         }
       ]
     },
     {
       "name": "design-brief",
       "sourcePath": "skills/design-brief",
-      "packageDigest": "9b1c290eb8fc9af782e4c31f16432a995d60ca13c931be9adb80cfe555a92b1c",
+      "packageDigest": "8cfee6b5bcaab6aa15081ba5badf65c0ee6d4cd1b44a6d8afca6a1cc234688b1",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3461,
+          "size": 3523,
           "executable": false,
           "classification": "text",
-          "exactSha256": "a1df8d7287b4abcd7e06183b3942cfd9ad066dcf236123d20802ba061e9a64e8",
-          "textNormalizedSha256": "a1df8d7287b4abcd7e06183b3942cfd9ad066dcf236123d20802ba061e9a64e8",
-          "identitySha256": "a1df8d7287b4abcd7e06183b3942cfd9ad066dcf236123d20802ba061e9a64e8"
+          "exactSha256": "da237907f22dc311d0669bfd51ab76676a448a67546df2937dae39ca0d88af46",
+          "textNormalizedSha256": "da237907f22dc311d0669bfd51ab76676a448a67546df2937dae39ca0d88af46",
+          "identitySha256": "da237907f22dc311d0669bfd51ab76676a448a67546df2937dae39ca0d88af46"
         }
       ]
     },
     {
       "name": "design-handoff",
       "sourcePath": "skills/design-handoff",
-      "packageDigest": "49b04657fb76e47535c33a4824fde414d157c8c6491be0b8d6cbfd20911352ea",
+      "packageDigest": "8139ed282223aa2849e69ce1d4ccafad80471982a7a9b0daeeb552ce390984b1",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3587,
+          "size": 3649,
           "executable": false,
           "classification": "text",
-          "exactSha256": "093a356720e53c211a1bf0aa3d0bace2c902b3b89ab2fb2f36fe6f5e7674501c",
-          "textNormalizedSha256": "093a356720e53c211a1bf0aa3d0bace2c902b3b89ab2fb2f36fe6f5e7674501c",
-          "identitySha256": "093a356720e53c211a1bf0aa3d0bace2c902b3b89ab2fb2f36fe6f5e7674501c"
+          "exactSha256": "d4f2af067a9f3ee5e0cc8b69f024b08cf1cc2b130c639bd3f567adf8d52b24f7",
+          "textNormalizedSha256": "d4f2af067a9f3ee5e0cc8b69f024b08cf1cc2b130c639bd3f567adf8d52b24f7",
+          "identitySha256": "d4f2af067a9f3ee5e0cc8b69f024b08cf1cc2b130c639bd3f567adf8d52b24f7"
         }
       ]
     },
     {
       "name": "design-qa",
       "sourcePath": "skills/design-qa",
-      "packageDigest": "cc473fed3c03ad00b4bd0af474be2dec34159f07086767b6e06875d94bfd2af7",
+      "packageDigest": "fbdfa3d51a84875fd31ed789e8226f1c6a43d6328b275ca352edb043884b4426",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3555,
+          "size": 3617,
           "executable": false,
           "classification": "text",
-          "exactSha256": "e968978c5e06e9443bf29d3a00ac2cca799964502a58cefa45f8596ee2c4f8a5",
-          "textNormalizedSha256": "e968978c5e06e9443bf29d3a00ac2cca799964502a58cefa45f8596ee2c4f8a5",
-          "identitySha256": "e968978c5e06e9443bf29d3a00ac2cca799964502a58cefa45f8596ee2c4f8a5"
+          "exactSha256": "4279b48beae10f9e47ffcfa153b195645b50b38b7883e0215a43c40760010841",
+          "textNormalizedSha256": "4279b48beae10f9e47ffcfa153b195645b50b38b7883e0215a43c40760010841",
+          "identitySha256": "4279b48beae10f9e47ffcfa153b195645b50b38b7883e0215a43c40760010841"
         }
       ]
     },
     {
       "name": "design-review",
       "sourcePath": "skills/design-review",
-      "packageDigest": "6a859840aa8daa6349ad812ff361940df12f32c700b8f418698a718d70204e00",
+      "packageDigest": "591c2ff4442ae83f6b800a5a1df9a6a8691dececd1ce22eb807fc4db6d5b45e8",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3870,
+          "size": 3932,
           "executable": false,
           "classification": "text",
-          "exactSha256": "13afbd1aa046202b7fefc043b07f21df880c695210d09454f25416bcc06f9abd",
-          "textNormalizedSha256": "13afbd1aa046202b7fefc043b07f21df880c695210d09454f25416bcc06f9abd",
-          "identitySha256": "13afbd1aa046202b7fefc043b07f21df880c695210d09454f25416bcc06f9abd"
+          "exactSha256": "bd65f46951156627519056c3d53a7e8506d8814edd493c1e28da4c35a0e644e4",
+          "textNormalizedSha256": "bd65f46951156627519056c3d53a7e8506d8814edd493c1e28da4c35a0e644e4",
+          "identitySha256": "bd65f46951156627519056c3d53a7e8506d8814edd493c1e28da4c35a0e644e4"
         }
       ]
     },
     {
       "name": "emil-design-eng",
       "sourcePath": "skills/emil-design-eng",
-      "packageDigest": "eb0a8eae090da159cd8236fd370b729076188475e58f32294f2f6984e9ee7d04",
+      "packageDigest": "f2fc9cebaee292ed6f609b9d07b9849e7ff1d0be4b744e35041d3f1c6b16c2a0",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3185,
+          "size": 3247,
           "executable": false,
           "classification": "text",
-          "exactSha256": "437cf6ec10a080b81e267e1939bf587e6fc51aae643a7d9e855902c4c0437367",
-          "textNormalizedSha256": "437cf6ec10a080b81e267e1939bf587e6fc51aae643a7d9e855902c4c0437367",
-          "identitySha256": "437cf6ec10a080b81e267e1939bf587e6fc51aae643a7d9e855902c4c0437367"
+          "exactSha256": "42bfe0e56de98727b23351568524ca644c70a4c953a120c3ae39bee05d3100ec",
+          "textNormalizedSha256": "42bfe0e56de98727b23351568524ca644c70a4c953a120c3ae39bee05d3100ec",
+          "identitySha256": "42bfe0e56de98727b23351568524ca644c70a4c953a120c3ae39bee05d3100ec"
         }
       ]
     },
     {
       "name": "extract-design-tokens",
       "sourcePath": "skills/extract-design-tokens",
-      "packageDigest": "073c5d29aee6687fab1cb04d8091d1761ad61321bf15c8a8fc74d16f543e084c",
+      "packageDigest": "676b400ab2a8d808560152593ba665bb2f00fb0d0698573361be570fd66c286b",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3638,
+          "size": 3700,
           "executable": false,
           "classification": "text",
-          "exactSha256": "c89b749626ff2a94c69b891874835bcb51029d47e73dd7dc0d11ee2b39ca60fa",
-          "textNormalizedSha256": "c89b749626ff2a94c69b891874835bcb51029d47e73dd7dc0d11ee2b39ca60fa",
-          "identitySha256": "c89b749626ff2a94c69b891874835bcb51029d47e73dd7dc0d11ee2b39ca60fa"
+          "exactSha256": "a8b3ffbee1f89ac14581e8c188c1091680c0e4eed6492c21552f3296a521eabb",
+          "textNormalizedSha256": "a8b3ffbee1f89ac14581e8c188c1091680c0e4eed6492c21552f3296a521eabb",
+          "identitySha256": "a8b3ffbee1f89ac14581e8c188c1091680c0e4eed6492c21552f3296a521eabb"
         }
       ]
     },
     {
       "name": "html-mockup",
       "sourcePath": "skills/html-mockup",
-      "packageDigest": "aabd1a5a33e12e2334aaab9ca36462b2336a3a1107173b57b5bd97a6d37c3f36",
+      "packageDigest": "9a365b674d45f491fea705b462cddaccbceef74e48b975e76ed1403a752792e8",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3558,
+          "size": 3620,
           "executable": false,
           "classification": "text",
-          "exactSha256": "7794afec802318b4b046d31e60585acdebc85011d1b4af91b9d680a2c00dbc02",
-          "textNormalizedSha256": "7794afec802318b4b046d31e60585acdebc85011d1b4af91b9d680a2c00dbc02",
-          "identitySha256": "7794afec802318b4b046d31e60585acdebc85011d1b4af91b9d680a2c00dbc02"
+          "exactSha256": "4c3a19d71f4ef1f9f4d565de4af9a3386631ef0a6924972c857dccc7082ebbbc",
+          "textNormalizedSha256": "4c3a19d71f4ef1f9f4d565de4af9a3386631ef0a6924972c857dccc7082ebbbc",
+          "identitySha256": "4c3a19d71f4ef1f9f4d565de4af9a3386631ef0a6924972c857dccc7082ebbbc"
         }
       ]
     },
     {
       "name": "jira-tickets",
       "sourcePath": "skills/jira-tickets",
-      "packageDigest": "0e5b2aefce214270cce58cf7119f44f4d4dbdea5842e1a1b93ef14ce8d2b2593",
+      "packageDigest": "a68394e195942061b3b213f7d2cd31fb58c831b32c8524f9beca146ebba98b71",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3396,
+          "size": 3458,
           "executable": false,
           "classification": "text",
-          "exactSha256": "bd6447e3291881eb32011b19475c9158f758f6f4c9adfc4d78c22f736a79af36",
-          "textNormalizedSha256": "bd6447e3291881eb32011b19475c9158f758f6f4c9adfc4d78c22f736a79af36",
-          "identitySha256": "bd6447e3291881eb32011b19475c9158f758f6f4c9adfc4d78c22f736a79af36"
+          "exactSha256": "e7da29fbbb944a5b2bf67a811fb240f398406079cd57db00003377ed9261da2b",
+          "textNormalizedSha256": "e7da29fbbb944a5b2bf67a811fb240f398406079cd57db00003377ed9261da2b",
+          "identitySha256": "e7da29fbbb944a5b2bf67a811fb240f398406079cd57db00003377ed9261da2b"
         }
       ]
     },
     {
       "name": "linear-tickets",
       "sourcePath": "skills/linear-tickets",
-      "packageDigest": "3febfef4722b2f280c3c31b9a7968aec80095653b1bc850a1401ef3f769c2b4c",
+      "packageDigest": "8251572f3aed30cece85641b8d601dbac45417789452717d78c894c579f3c986",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3504,
+          "size": 3566,
           "executable": false,
           "classification": "text",
-          "exactSha256": "f7e921e9f9e8495bab2956a276902c0b9be6d888f0aeb3db42d59fd78a3e85c6",
-          "textNormalizedSha256": "f7e921e9f9e8495bab2956a276902c0b9be6d888f0aeb3db42d59fd78a3e85c6",
-          "identitySha256": "f7e921e9f9e8495bab2956a276902c0b9be6d888f0aeb3db42d59fd78a3e85c6"
+          "exactSha256": "1eaa50256bfa65b2fdd8c5d31acf43745db4b2a100249fe6d9c243a447526d9e",
+          "textNormalizedSha256": "1eaa50256bfa65b2fdd8c5d31acf43745db4b2a100249fe6d9c243a447526d9e",
+          "identitySha256": "1eaa50256bfa65b2fdd8c5d31acf43745db4b2a100249fe6d9c243a447526d9e"
         }
       ]
     },
     {
       "name": "orchestration",
       "sourcePath": "skills/orchestration",
-      "packageDigest": "093f6166bb0a4f9d7925f2629bfb50955be9c924161debb53cbc38cafba165c6",
+      "packageDigest": "c1e5f86eccea0eb6f99646f2885e96c8af31846aaa6842fa821b261a95b4da85",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 4482,
+          "size": 4544,
           "executable": false,
           "classification": "text",
-          "exactSha256": "51cd4a674f9b2393c35544ca909763dc84f6a2d4213147f63c8ebb931f0b2094",
-          "textNormalizedSha256": "51cd4a674f9b2393c35544ca909763dc84f6a2d4213147f63c8ebb931f0b2094",
-          "identitySha256": "51cd4a674f9b2393c35544ca909763dc84f6a2d4213147f63c8ebb931f0b2094"
+          "exactSha256": "85f069db68e95f8e84c30d79d9fcba7ebad47a5bd890053f1f9bb9c9b8ab1185",
+          "textNormalizedSha256": "85f069db68e95f8e84c30d79d9fcba7ebad47a5bd890053f1f9bb9c9b8ab1185",
+          "identitySha256": "85f069db68e95f8e84c30d79d9fcba7ebad47a5bd890053f1f9bb9c9b8ab1185"
         }
       ]
     },
     {
       "name": "ux-writing",
       "sourcePath": "skills/ux-writing",
-      "packageDigest": "168d6ad0aa2e631dac7e6e10771cbab723a903de28f9ad3b262ce11e291eb692",
+      "packageDigest": "a9e52a9728cff67fa162bcf5064fe60eed113455336df95f915f3f85163686c9",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3540,
+          "size": 3602,
           "executable": false,
           "classification": "text",
-          "exactSha256": "ddd8c63f5717c1805f2659521f00c7bb45c36ec524ea654779848e53376bcaea",
-          "textNormalizedSha256": "ddd8c63f5717c1805f2659521f00c7bb45c36ec524ea654779848e53376bcaea",
-          "identitySha256": "ddd8c63f5717c1805f2659521f00c7bb45c36ec524ea654779848e53376bcaea"
+          "exactSha256": "3c7e5609b5695f37c86f0c4dc0eebfb1cfffe901ca8bdde1498d5f80147d9e6c",
+          "textNormalizedSha256": "3c7e5609b5695f37c86f0c4dc0eebfb1cfffe901ca8bdde1498d5f80147d9e6c",
+          "identitySha256": "3c7e5609b5695f37c86f0c4dc0eebfb1cfffe901ca8bdde1498d5f80147d9e6c"
         }
       ]
     },
     {
       "name": "web-design-guidelines",
       "sourcePath": "skills/web-design-guidelines",
-      "packageDigest": "9ee6348f8fa27c36ec353a2ffd0567eef9337ba2a90b8e109ad98b6b35ccb77e",
+      "packageDigest": "aef56cf86ad7313c8236ac2c0822b6ac31b19937d2f75373c32f7103d1e82ed1",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3345,
+          "size": 3407,
           "executable": false,
           "classification": "text",
-          "exactSha256": "c1d2d6c129cfd9ea806d6b490d3ff04b48d9ad2ef7109b541c77bb261b14df61",
-          "textNormalizedSha256": "c1d2d6c129cfd9ea806d6b490d3ff04b48d9ad2ef7109b541c77bb261b14df61",
-          "identitySha256": "c1d2d6c129cfd9ea806d6b490d3ff04b48d9ad2ef7109b541c77bb261b14df61"
+          "exactSha256": "a98d6f3113516da25533c9e4a9aa1b25d98d270ce4a0986cddfd60e1006214b0",
+          "textNormalizedSha256": "a98d6f3113516da25533c9e4a9aa1b25d98d270ce4a0986cddfd60e1006214b0",
+          "identitySha256": "a98d6f3113516da25533c9e4a9aa1b25d98d270ce4a0986cddfd60e1006214b0"
         }
       ]
     }

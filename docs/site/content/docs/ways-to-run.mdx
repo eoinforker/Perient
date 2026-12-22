@@ -37,7 +37,7 @@ Point Ceruden at any SSH host, a beefier Mac mini, a Linux VPS, a GPU box, a clo
 
 <ImagePlaceholder
   src="/docs/ways-to-run-run-on.png"
-  caption="Create worktree → Run on. Choose Local or a configured remote host (here: openclaw over SSH)."
+  caption="Create worktree → Run on. Choose Local or a configured remote host."
 />
 
 **Good fit when:** the remote already has your repo, tools, and credentials, and you want one laptop Ceruden to drive many boxes.
@@ -63,10 +63,10 @@ Keep Ceruden running on a machine you control, an old laptop, Mac mini, home ser
 
 **Easiest setup:** install Ceruden and Tailscale on both computers. On the server, open **Settings → Remote Ceruden Servers → Share this computer**, choose **Another device** and its Tailscale address, and click **Create link**. On the client, choose **Add server** and paste that access link.
 
-For a headless Linux server or service-managed VM, use `ceru serve` as the alternative. On Linux the CLI is named `ceruden-ide`, so the first launch is:
+For a headless Linux server or service-managed VM, use `ceru serve` as the alternative. The first launch is:
 
 ```bash
-ceruden-ide serve --bind <server-tailscale-ip> --pairing-address <server-tailscale-ip>
+ceru serve --bind <server-tailscale-ip> --pairing-address <server-tailscale-ip>
 ```
 
 Full detail: [Remote Ceruden Servers](/docs/remote-servers).
@@ -113,8 +113,8 @@ The sidebar shows recipe-backed VM lifecycle states, including setup and resume 
 
 Recipes only show up for workspace create once the `environmentRecipes` entry is on the project's **primary** checkout of `ceruden.yaml` (not only a feature branch). Doctor and live provision can still run from any branch while you iterate on scripts.
 
-<Callout title="BYO cloud: not an Ceruden VPS">
-  Cloud VMs do not give you an Ceruden-hosted VPS. You bring the provider (and pay that provider).
+<Callout title="BYO cloud: not a Ceruden VPS">
+  Cloud VMs do not give you a Ceruden-hosted VPS. You bring the provider (and pay that provider).
   Ceruden runs your create/suspend/resume/destroy scripts and connects over the pairing URL or SSH
   details they print.
 </Callout>

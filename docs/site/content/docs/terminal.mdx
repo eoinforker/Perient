@@ -38,11 +38,11 @@ A confirmed **End** removes saved terminal history just like **Close**. If a new
 
 Many terminal UIs (Zellij, tmux, Neovim, fzf, Grok) copy via **OSC 52** instead of OS clipboard APIs. Ceruden allows those writes **by default** so copy-from-remote/TUI works over SSH the same way as locally.
 
-Toggle: [Settings → Terminal → Allow TUI Clipboard Writes (OSC 52)](/docs/settings).
+Toggle: [Settings → Terminal → Allow clipboard writes (OSC 52)](/docs/settings).
 
 ## Predictive typing on remote terminals
 
-For a slow SSH or remote Ceruden Server connection, open **Settings → Terminal → Remote predictive local echo**. It is **Off** by default. Choose **Auto** to predict typing on high-latency connections or **Always** to predict once the prompt confirms echo. Ceruden shows predicted characters before the host confirms them; passwords and hidden-cursor screens stay hidden. You can apply the mode to all remote hosts or override it for a host, and choose **Underline**, **Dim**, or **None** for the predicted text style. See [Settings](/docs/settings#terminal).
+For a slow SSH or remote Ceruden Server connection, open **Settings → Terminal → Predict typing in remote terminals**. It is **Off** by default. Choose **Auto** to predict typing on high-latency connections or **Always** to predict once the prompt confirms echo. Ceruden shows predicted characters before the host confirms them; passwords and hidden-cursor screens stay hidden. You can apply the mode to all remote hosts or override it for a host, and choose **Underline**, **Dim**, or **None** for the predicted text style. See [Settings](/docs/settings#terminal).
 
 ## Search
 
@@ -50,17 +50,17 @@ For a slow SSH or remote Ceruden Server connection, open **Settings → Terminal
 
 ## Link actions
 
-A plain click on a terminal link (HTTP/OSC 8 URL, file path, workspace, terminal, or task handle) opens a compact action popover instead of navigating immediately. Local web links and links owned by a capability-verified paired runtime offer **Ceruden Browser** and **System Browser**; links from older runtimes stay system-only. SSH links whose host is routed follow [link routing](/docs/browser/overview#link-routing). When the host's SSH browsing is set to **This device**, they open in an Ceruden tab that browses from this device only while links open in Ceruden; otherwise they stay system-browser only. Web links also get **Copy link**, which copies the resolved URL (including hidden OSC 8 destinations) without closing the popover, file and workspace destinations stay unchanged. `Cmd`-click (macOS) / `Ctrl`-click (Windows / Linux) still opens directly, and `Shift+Cmd` / `Shift+Ctrl`-click still uses the [link-routing](/docs/browser/overview#link-routing) alternate.
+A plain click on a terminal link (HTTP/OSC 8 URL, file path, workspace, terminal, or task handle) opens a compact action popover instead of navigating immediately. Local web links and links owned by a capability-verified paired runtime offer **Ceruden Browser** and **System Browser**; links from older runtimes stay system-only. SSH links whose host is routed follow [link routing](/docs/browser/overview#link-routing). When the host's SSH browsing is set to **This device**, they open in a Ceruden tab that browses from this device only while links open in Ceruden; otherwise they stay system-browser only. Web links also get **Copy link**, which copies the resolved URL (including hidden OSC 8 destinations) without closing the popover, file and workspace destinations stay unchanged. `Cmd`-click (macOS) / `Ctrl`-click (Windows / Linux) still opens directly, and `Shift+Cmd` / `Shift+Ctrl`-click still uses the [link-routing](/docs/browser/overview#link-routing) alternate.
 
-Under [Settings → Browser → Terminal URL clicks](/docs/settings), choose whether a plain URL click opens the action menu, opens directly, or waits for a modifier. Set the middle-click URL behavior separately. Modifier-clicks remain available for one-off alternate routing.
+Under [Settings → Browser → File and URL link clicks](/docs/settings), choose whether a plain URL click opens the action menu, opens directly, or waits for a modifier. Set the middle-click URL behavior separately. Modifier-clicks remain available for one-off alternate routing.
 
 Previewable HTML file links can open in Ceruden from local, SSH, and paired-runtime workspaces; remote file rows also offer **Download & open with default app**. If a linked file is already open in a sibling workspace tab, Ceruden activates that tab instead of opening a duplicate. See [HTML viewers](/docs/editing/viewers#html).
 
-Turn the popover off under [Settings → Browser → Show terminal link actions](/docs/settings). With it off, opening a link requires the modifier-click.
+Turn the popover off under [Settings → Browser → File and URL link clicks](/docs/settings). With it off, opening a link requires the modifier-click.
 
 ## Copy terminal context
 
-Right-click a terminal and choose **Copy Context** to copy a bounded transcript from that pane. Use it when you want to paste recent agent output into another tool without starting an Ceruden fork.
+Right-click a terminal and choose **Copy Context** to copy a bounded transcript from that pane. Use it when you want to paste recent agent output into another tool without starting a Ceruden fork.
 
 Use the terminal tab context menu's **Copy Session ID** to copy the session identifier for scripts, support requests, or other tools.
 
@@ -76,7 +76,7 @@ Drop a file onto a terminal to paste its path at the prompt. macOS screenshot th
 
 ## Pasted and dropped images
 
-When you paste or drop a local image into a terminal, Ceruden shows it in the pane header. Hover over an image chip to see its thumbnail and path, or click to open the file in Ceruden. Each mounted pane keeps its four most recent images. Scroll the chip strip horizontally to reach older images in a narrow pane. Turn the chips off in **Settings → Terminal → Pasted and dropped image previews**.
+When you paste or drop a local image into a terminal, Ceruden shows it in the pane header. Hover over an image chip to see its thumbnail and path, or click to open the file in Ceruden. Each mounted pane keeps its four most recent images. Scroll the chip strip horizontally to reach older images in a narrow pane. Turn the chips off in **Settings → Terminal → Image previews in pane headers**.
 
 ## Themes
 
@@ -113,7 +113,7 @@ Prefer a Kitty graphics query for live image detection. Send the direct `a=q` qu
 
 A local CLI launch on a headless Ceruden host starts without the image hint. Attaching a desktop later enables rendering in that viewer according to its settings, but the running shell keeps its startup environment.
 
-In tmux, use the multiplexer’s capability information. `TERM_PROGRAM` inside a pane describes tmux, and environment variables inherited from an Ceruden client can outlive that attachment. For OSC 8, use a version of tmux with hyperlink support and set the `hyperlinks` terminal feature for any matching outer terminal type that supports it. `tmux display-message -p '#{client_termname} #{client_termfeatures}'` shows the attached client’s terminal type and features. Kitty graphics support inside tmux depends on the multiplexer and its attached viewer.
+In tmux, use the multiplexer’s capability information. `TERM_PROGRAM` inside a pane describes tmux, and environment variables inherited from a Ceruden client can outlive that attachment. For OSC 8, use a version of tmux with hyperlink support and set the `hyperlinks` terminal feature for any matching outer terminal type that supports it. `tmux display-message -p '#{client_termname} #{client_termfeatures}'` shows the attached client’s terminal type and features. Kitty graphics support inside tmux depends on the multiplexer and its attached viewer.
 
 ## macOS and Linux shell
 
@@ -176,7 +176,7 @@ To check a PowerShell terminal’s own permissions, run:
 
 `True` means that PowerShell process has administrator permissions.
 
-Administrator mode applies to the whole app. When running `ceruden` commands in an
+Administrator mode applies to the whole app. When running `ceru` commands in an
 external PowerShell window, run that window with the same administrator mode as
 Ceruden.
 

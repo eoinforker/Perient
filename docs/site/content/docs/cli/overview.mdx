@@ -12,9 +12,9 @@ keywords:
 
 import { Callout, ImagePlaceholder } from '@/components/docs/prose'
 
-The Ceruden CLI is the `ceruden` command-line interface for scripting a running Ceruden editor from any shell. Use it to create and inspect worktrees, drive agent terminals, open files and diffs, automate the built-in browser, run scheduled automations, share HTML/Markdown artifacts, and control Ceruden-native tools from scripts or AI agents.
+The Ceruden CLI is the `ceru` command-line interface for scripting a running Ceruden editor from any shell. Use it to create and inspect worktrees, drive agent terminals, open files and diffs, automate the built-in browser, run scheduled automations, share HTML/Markdown artifacts, and control Ceruden-native tools from scripts or AI agents.
 
-It ships with the desktop app; register it under [Settings → General → Ceruden CLI](/docs/settings). On Linux the command is `ceruden-ide`, because GNOME Ceruden's screen reader already owns `/usr/bin/ceruden`, see [Install → Linux](/docs/install#linux). Ceruden keeps its own `ceruden` command first on a terminal's `PATH` even when a shell startup file adds an older global install, so scripts and agents call the CLI that matches the running app.
+It ships with the desktop app; register it under [Settings → General → Ceruden CLI](/docs/settings). The command is `ceru` on macOS, Windows and Linux; see [Install → The ceru command](/docs/install#the-ceru-command) for where each one puts it. Ceruden keeps its own `ceru` command first on a terminal's `PATH` even when a shell startup file adds an older global install, so scripts and agents call the CLI that matches the running app.
 
 Agents can install the matching Ceruden CLI skill with:
 
@@ -34,7 +34,7 @@ See [Skills registry & MCP](/docs/cli/skills) for every installable Ceruden skil
 ## Install & verify
 
 ```
-command -v ceruden
+command -v ceru
 ceru status --json
 ```
 
@@ -87,6 +87,11 @@ Browser profiles isolate tab session state, so a script or agent can test with d
 Use `ceru automations` to create, inspect, run, and remove scheduled Ceruden tasks from a shell. Start with [Scheduled automations](/docs/cli/automations) when you want a recurring prompt to run against a repo or an existing worktree.
 
 ## Artifacts
+
+<Callout title="Not available yet">
+  Artifact links need a Ceruden account, and Ceruden's sign-in service isn't running yet. This
+  section describes how it will work.
+</Callout>
 
 Share HTML or Markdown as public view links through the signed-in Ceruden account (`ceru artifacts share|update|list|delete`). Publishing follows **Settings → Artifacts → Allow publishing public artifact links**: on by default for new profiles, while profiles created before this default keep their previous setting. Command details: [CLI reference → Artifacts](/docs/cli/reference#artifacts).
 
