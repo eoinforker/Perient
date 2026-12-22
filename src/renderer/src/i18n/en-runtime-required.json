@@ -3618,6 +3618,11 @@
       "permissionOverridesKept_one": "{{count}} agent still uses their own permission setting:",
       "permissionOverridesKept_other": "{{count}} agents still use their own permission setting:"
     },
+    "appearance": {
+      "appIcon": {
+        "plainKeyword": "plain"
+      }
+    },
     "bots": {
       "connectorRequests": "{{count}} requests",
       "connectorRequests_one": "{{count}} request",

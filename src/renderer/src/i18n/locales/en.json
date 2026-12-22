@@ -1428,7 +1428,8 @@
           "undecodable": "Could not decode the selected image.",
           "saveFailed": "Could not save the custom icon."
         },
-        "nightKeyword": "night"
+        "nightKeyword": "night",
+        "plainKeyword": "plain"
       },
       "uiZoom": {
         "zoomOut": "Zoom out",
@@ -3554,7 +3555,9 @@
       "title": "Faces",
       "description": "How bots, workspaces and you are drawn in the app.",
       "keywordAvatar": "avatar",
-      "keywordAnimals": "animals"
+      "keywordAnimals": "animals",
+      "shapes": "Shapes",
+      "keywordShapes": "shapes"
     }
   },
   "menu": {

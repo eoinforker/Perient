@@ -28,7 +28,8 @@ export function FaceStyleSetting({
             onChange={(faceStyle) => updateSettings({ faceStyle })}
             options={[
               { value: 'animals', label: t('settings.faceStyle.animals', 'Animals') },
-              { value: 'marks', label: t('settings.faceStyle.marks', 'Marks') }
+              { value: 'marks', label: t('settings.faceStyle.marks', 'Marks') },
+              { value: 'shapes', label: t('settings.faceStyle.shapes', 'Shapes') }
             ]}
           />
         }

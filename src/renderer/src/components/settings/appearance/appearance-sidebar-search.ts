@@ -37,7 +37,8 @@ export const getFaceStyleEntry = createLocalizedCatalog((): SettingsSearchEntry 
   ),
   keywords: [
     ...translateSearchKeyword('settings.faceStyle.keywordAvatar', 'avatar'),
-    ...translateSearchKeyword('settings.faceStyle.keywordAnimals', 'animals')
+    ...translateSearchKeyword('settings.faceStyle.keywordAnimals', 'animals'),
+    ...translateSearchKeyword('settings.faceStyle.keywordShapes', 'shapes')
   ]
 }))
 

@@ -3,7 +3,7 @@ import type { BotMascotId } from '../../bot-avatar'
 export const SIDEBAR_SECTION_IDS = ['threads', 'projects', 'bots'] as const
 export type SidebarSectionId = (typeof SIDEBAR_SECTION_IDS)[number]
 
-export type FaceStyle = 'animals' | 'marks'
+export type FaceStyle = 'animals' | 'marks' | 'shapes'
 
 export type SidebarSectionSettings = {
   /** Left-sidebar sections turned off; absent shows Threads, Projects and Bots. */

@@ -15,6 +15,7 @@ import { mascotLookSignature, type MascotImageSlot } from './bot-mascot-look-sta
 import { useMascotTileLayers } from './bot-mascot-look-stage'
 import type { BotOutfitSprite } from './bot-outfit-art'
 import { BotMark } from './BotMark'
+import { BotShape } from './BotShape'
 import type { BotMascotId } from '../../../../shared/bot-avatar'
 import type { BotAvatarOutfit } from '../../../../shared/bots/bot-avatar-outfit'
 import {
@@ -228,7 +229,8 @@ export function BotMascotBitmapTile({
   generating?: boolean
 }): React.JSX.Element {
   const tile = color ?? DEFAULT_BOT_AVATAR_COLOR
-  const asMark = useAppStoreKey('settings', (settings) => settings?.faceStyle === 'marks')
+  const faceStyle = useAppStoreKey('settings', (settings) => settings?.faceStyle ?? 'animals')
+  const drawn = faceStyle !== 'animals'
   const rim = isDarkBotAvatarColor(tile) ? bitmap(`${id}-rim`) : undefined
   const primaryTarget: BotMascotTileLook | null =
     face || outfit ? { face: face ?? null, outfit: outfit ?? null, cacheKey } : null
@@ -257,10 +259,11 @@ export function BotMascotBitmapTile({
       style={{ ...style, backgroundColor: tile, forcedColorAdjust: 'none' }}
       className={cn('relative block shrink-0 overflow-hidden', className)}
     >
-      {asMark ? <BotMark id={id} tile={tile} /> : null}
-      {rim && !asMark ? <MascotAssetImage src={rim} /> : null}
-      {!hideBase && !asMark ? <MascotAssetImage src={bitmap(id)} /> : null}
-      {(asMark ? [] : renderedLayers).map((layer) => {
+      {faceStyle === 'marks' ? <BotMark id={id} tile={tile} /> : null}
+      {faceStyle === 'shapes' ? <BotShape id={id} tile={tile} /> : null}
+      {rim && !drawn ? <MascotAssetImage src={rim} /> : null}
+      {!hideBase && !drawn ? <MascotAssetImage src={bitmap(id)} /> : null}
+      {(drawn ? [] : renderedLayers).map((layer) => {
         const activeStage = layer.stage
         return (
           <MascotLookLayers

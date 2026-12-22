@@ -79,7 +79,7 @@ A bot has a name, a memory and a job. Message it in the app, put it on a schedul
 
 ## Make it yours
 
-Every task and bot gets its own face. Pick the animals, or the same crew drawn like our logo.
+Every task and bot gets its own face. Pick the animals, the same crew drawn like our logo, or simple shapes with no animals at all.
 
 <p align="center">
   <img src="docs/assets/readme-features/ceruden-den-companions.png" alt="The twenty Ceruden companions as animals" width="720" />
@@ -87,6 +87,10 @@ Every task and bot gets its own face. Pick the animals, or the same crew drawn l
 
 <p align="center">
   <img src="docs/assets/readme/faces.webp" alt="The same twenty companions drawn as marks in the style of the Ceruden logo" width="720" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/readme/shapes.webp" alt="The same twenty drawn as simple shapes" width="720" />
 </p>
 
 <p align="center">

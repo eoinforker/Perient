@@ -274,7 +274,7 @@ Open **Settings → Agents**. Each installed agent has a **Chat | CLI** switch. 
 
 Open **Settings → Appearance**.
 
-- **Faces** draws every workspace and bot as an animal, or as a mark in the style of our logo. Each one keeps who it is when you switch.
+- **Faces** draws every workspace and bot as an animal, a mark in the style of our logo, or a simple shape. Each one keeps who it is when you switch.
 - **App icon** comes in Sky, Deep and Night. Choose **Custom** to use your own picture.
 - **Theme** follows your computer, or stays light or dark.
 
