@@ -12,20 +12,18 @@ export function canStartCerudenServer(env: NodeJS.ProcessEnv): boolean {
   )
 }
 
-/** Linux installs the app's CLI as `ceruden-ide`: a bare `ceruden` there is often the screen reader. */
-export function appCliName(platform: NodeJS.Platform): string {
-  return platform === 'linux' ? 'ceruden-ide' : 'ceruden'
-}
+/** The command the installed app puts on PATH, on every platform. */
+const APP_CLI_NAME = 'ceru'
 
 const NOT_AN_APP_CLI =
-  "This `ceruden` command isn't running from an installed Ceruden app. On a host Ceruden reaches over SSH, it belongs to that connection's server and can't start one of its own."
+  "This `ceru` command isn't running from an installed Ceruden app. On a host Ceruden reaches over SSH, it belongs to that connection's server and can't start one of its own."
 
-export function serverOnlyServeMessage(platform: NodeJS.Platform): string {
-  return `${NOT_AN_APP_CLI} Install the Ceruden app on this machine and run \`${appCliName(platform)} serve\` from a plain login shell, or set CERUDEN_APP_EXECUTABLE to the Ceruden app executable.`
+export function serverOnlyServeMessage(): string {
+  return `${NOT_AN_APP_CLI} Install the Ceruden app on this machine and run \`${APP_CLI_NAME} serve\` from a plain login shell, or set CERUDEN_APP_EXECUTABLE to the Ceruden app executable.`
 }
 
-function serverOnlyServiceInstallMessage(platform: NodeJS.Platform): string {
-  const name = appCliName(platform)
+function serverOnlyServiceInstallMessage(): string {
+  const name = APP_CLI_NAME
   return `Could not find the installed Ceruden app's \`${name}\` command on PATH. ${NOT_AN_APP_CLI} Install the Ceruden app on this machine, then run \`${name} serve service install\` from a plain login shell so the service uses the app's own profile, or pass --command <absolute path to the app's ${name}>.`
 }
 
@@ -65,12 +63,12 @@ export function resolveServiceCommand(
     if (isVersionScopedDir(dirname(explicit), userData)) {
       throw new RuntimeClientError(
         'invalid_argument',
-        `--command points at a launcher tied to one Ceruden version, which the next update replaces: ${explicit}. Pass the installed Ceruden app's \`${appCliName(deps.platform)}\` instead.`
+        `--command points at a launcher tied to one Ceruden version, which the next update replaces: ${explicit}. Pass the installed Ceruden app's \`${APP_CLI_NAME}\` instead.`
       )
     }
     return explicit
   }
-  const name = appCliName(deps.platform)
+  const name = APP_CLI_NAME
   for (const dir of (deps.env.PATH ?? '').split(delimiter).filter(isAbsolute)) {
     // Profile and AppImage launchers point at files that disappear with an update.
     if (!isVersionScopedDir(dir, userData) && isExecutable(join(dir, name))) {
@@ -81,6 +79,6 @@ export function resolveServiceCommand(
     'cli_not_found',
     canStartCerudenServer(deps.env)
       ? `Could not find the \`${name}\` command on PATH. Install it from Ceruden Settings, or pass --command <absolute path>.`
-      : serverOnlyServiceInstallMessage(deps.platform)
+      : serverOnlyServiceInstallMessage()
   )
 }

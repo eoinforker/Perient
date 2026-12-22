@@ -40,31 +40,18 @@ type CliSectionProps = {
 
 function getInstallDescription(platform: string, t: Translate = translate): string {
   if (platform === 'darwin') {
-    return t(
-      'auto.components.settings.CliSection.installDescription.darwin',
-      'Register `ceruden` in /usr/local/bin.'
-    )
+    return t('settings.cli.installDescription.darwin', 'Register `ceru` in /usr/local/bin.')
   }
   if (platform === 'linux') {
-    return t(
-      'auto.components.settings.CliSection.installDescription.linux',
-      'Register `ceruden-ide` in ~/.local/bin.'
-    )
+    return t('settings.cli.installDescription.linux', 'Register `ceru` in ~/.local/bin.')
   }
   if (platform === 'win32') {
-    return t(
-      'auto.components.settings.CliSection.installDescription.win32',
-      'Register `ceruden` in your user PATH.'
-    )
+    return t('settings.cli.installDescription.win32', 'Register `ceru` in your user PATH.')
   }
   return t(
     'auto.components.settings.CliSection.installDescription.unsupported',
     'CLI registration is not yet available on this platform.'
   )
-}
-
-function getFallbackCommandName(platform: string): string {
-  return platform === 'linux' ? 'ceruden-ide' : 'ceruden'
 }
 
 export function CliSection({
@@ -113,7 +100,7 @@ export function CliSection({
   )
 
   const closeDialog = useCallback((): void => setDialogOpen(false), [])
-  const commandName = status?.commandName ?? getFallbackCommandName(currentPlatform)
+  const commandName = status?.commandName ?? 'ceru'
   const { busyAction, installFailure, clearInstallFailure, install, remove } =
     useCliRegistrationActions({
       commandName,

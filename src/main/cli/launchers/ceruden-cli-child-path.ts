@@ -51,7 +51,7 @@ export function prependCerudenCliDirToChildPath(
       : devCliBin
     return join(devCliBin, platform === 'win32' ? `${DEV_COMMAND_NAME}.cmd` : DEV_COMMAND_NAME)
   } else if (platform === 'linux') {
-    // Managed children need bare `ceruden` to reach the CLI instead of GNOME's screen reader.
+    // Managed children need `ceru` and `ceruden` to reach this app's CLI, not another install.
     const shimDir = ensureLinuxTerminalCerudenCliShimDir({ userDataPath: opts.userDataPath })
     if (shimDir) {
       env.CERUDEN_CLI_BIN_DIR = shimDir

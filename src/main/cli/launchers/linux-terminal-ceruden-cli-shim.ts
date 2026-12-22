@@ -32,7 +32,7 @@ export type LinuxTerminalCerudenCliShimOptions = {
   appImageCacheRootPath?: string
 }
 
-// Prepend only in managed PTYs so agents' bare `ceruden` calls reach the CLI instead of GNOME Ceruden.
+// Prepend only in managed PTYs so `ceru` and `ceruden` reach this app's CLI, not another install.
 export function ensureLinuxTerminalCerudenCliShimDir(
   options: LinuxTerminalCerudenCliShimOptions
 ): string | null {

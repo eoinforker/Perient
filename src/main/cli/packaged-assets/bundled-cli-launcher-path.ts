@@ -1,6 +1,6 @@
 import { join } from 'node:path'
 
-// Why `ceruden-ide` on Linux: GNOME Ceruden ships /usr/bin/ceruden, so the CLI never claims that name.
+// Bundled launcher file on Linux, and the command registered inside WSL; elsewhere users type `ceru`.
 export const LINUX_CLI_COMMAND_NAME = 'ceruden-ide'
 
 // Keep path-only callers independent of cli-installer's Electron dependency.

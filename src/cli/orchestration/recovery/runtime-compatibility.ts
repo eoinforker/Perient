@@ -51,7 +51,7 @@ export function isDevCliInvocation(): boolean {
   )
 }
 
-// Linux desktop installs the app CLI as `ceruden-ide` (GNOME's screen reader owns `ceruden`), while
+// Older Linux packages installed the app CLI as `ceruden-ide`, while
 // Ceruden terminals advertise their shim via CERUDEN_CLI_COMMAND, dev launchers are `ceruden-dev`, and
 // SSH/headless Node CLIs stay `ceruden`.
 export function resolveInvokedCliCommand(): string {

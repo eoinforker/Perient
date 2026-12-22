@@ -65,7 +65,7 @@ export function resolveForegroundCerudenExecutable(): string {
   ) {
     return process.execPath
   }
-  throw new RuntimeClientError('runtime_serve_failed', serverOnlyServeMessage(process.platform))
+  throw new RuntimeClientError('runtime_serve_failed', serverOnlyServeMessage())
 }
 
 export function stripElectronRunAsNode(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {

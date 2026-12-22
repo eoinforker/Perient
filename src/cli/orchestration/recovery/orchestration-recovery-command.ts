@@ -1,7 +1,4 @@
-export function resolveOrchestrationCliExecutable(
-  env: NodeJS.ProcessEnv = process.env,
-  platform: NodeJS.Platform = process.platform
-): string {
+export function resolveOrchestrationCliExecutable(env: NodeJS.ProcessEnv = process.env): string {
   const configured = env.CERUDEN_CLI_COMMAND?.trim()
   if (configured) {
     return configured
@@ -9,7 +6,7 @@ export function resolveOrchestrationCliExecutable(
   if (env.CERUDEN_DEV_REPO_ROOT) {
     return 'ceruden-dev'
   }
-  return platform === 'linux' ? 'ceruden-ide' : 'ceruden'
+  return 'ceru'
 }
 
 export function buildOrchestrationRecoveryCommand(

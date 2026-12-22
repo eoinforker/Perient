@@ -75,8 +75,8 @@ export function buildBareCerudenCliScript(launcherPath: string): string {
 }
 
 /**
- * Ceruden's own children reach this app's CLI, or a clear error once it is gone, never another `ceruden`
- * (GNOME's screen reader shares the name). Anyone else gets the next real `ceruden` on PATH first.
+ * Ceruden's own children reach this app's CLI, or a clear error once it is gone, never another
+ * `ceruden`. Anyone else gets the next real `ceruden` on PATH first.
  */
 export function buildBareCerudenDispatcherScript(launcherPath: string): string {
   return [
@@ -86,7 +86,7 @@ export function buildBareCerudenDispatcherScript(launcherPath: string): string {
     `  printf 'ceruden: Ceruden is no longer installed at %s. Remove %s to stop this message.\\n' "$launcher" "\${BASH_SOURCE[0]}" >&2`,
     '  exit 127',
     '}',
-    // An agent's `ceruden …` must never start a talking screen reader, even once Ceruden is gone.
+    // An agent's `ceruden …` must never run some other program of that name, even once Ceruden is gone.
     'if [ -n "${CERUDEN_CLI_BIN_DIR-}${CERUDEN_PANE_KEY-}${CERUDEN_USER_DATA_PATH-}" ]; then',
     '  [ -x "$launcher" ] && exec "$launcher" "$@"',
     '  gone',
