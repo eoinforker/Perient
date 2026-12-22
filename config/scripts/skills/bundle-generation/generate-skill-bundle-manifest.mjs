@@ -238,13 +238,18 @@ function withDigests(ledger, additions) {
   return { schemaVersion: 1, skills: Object.fromEntries(names.map((name) => [name, skills[name]])) }
 }
 
-/** Digests a base ledger listed that this one lost. */
-function findDroppedReleasedDigests(baseLedger, ledger) {
+/** Digests a base ledger listed for a skill this one still tracks, and lost. */
+function findDroppedReleasedDigests(baseLedger, ledger, trackedNames) {
   return Object.entries(baseLedger.skills ?? {}).flatMap(([name, digests]) =>
-    digests
+    (trackedNames.has(name) ? digests : [])
       .filter((digest) => !(ledger.skills[name] ?? []).includes(digest))
       .map((digest) => `${name}:${digest}`)
   )
+}
+
+// Why only these: the installer looks a digest up by a shipped name or its alias, nothing else.
+function trackedSkillNames(manifest) {
+  return new Set(manifest.skills.flatMap(({ name }) => [name, ...(skillRenames[name] ?? [])]))
 }
 
 async function readReleasedDigests() {
@@ -258,7 +263,10 @@ async function buildReleasedDigests(manifest) {
     const bytes = await readFile(path.join(REPO_ROOT, skill.sourcePath, 'SKILL.md'))
     current.push([skill.name, [textDigest(bytes)]])
   }
-  return withDigests(await readReleasedDigests(), [...historicalSkillDigests(), ...current])
+  const ledger = withDigests(await readReleasedDigests(), [...historicalSkillDigests(), ...current])
+  const tracked = trackedSkillNames(manifest)
+  const skills = Object.entries(ledger.skills).filter(([name]) => tracked.has(name))
+  return { ...ledger, skills: Object.fromEntries(skills) }
 }
 
 // Embed install bytes: CLI/paired servers have no app resources directory.
@@ -311,7 +319,7 @@ function ledgerBaseCommit() {
   }
 }
 
-function verifyLedgerKeepsBase(ledger) {
+function verifyLedgerKeepsBase(ledger, trackedNames) {
   const base = ledgerBaseCommit()
   const relativePath = path.relative(REPO_ROOT, RELEASED_DIGESTS_PATH).split(path.sep).join('/')
   // Why fail closed on a PR: an unreadable base would otherwise let a shrink through silently.
@@ -325,7 +333,7 @@ function verifyLedgerKeepsBase(ledger) {
   if (baseText === null) {
     return
   }
-  const dropped = findDroppedReleasedDigests(JSON.parse(baseText), ledger)
+  const dropped = findDroppedReleasedDigests(JSON.parse(baseText), ledger, trackedNames)
   if (dropped.length > 0) {
     throw new Error(
       `${relativePath} dropped digests its base shipped (it is add-only):\n${dropped.join('\n')}`
@@ -358,7 +366,7 @@ async function main() {
   await verifyGeneratedFile(CURRENT_MANIFEST_PATH, serialized(manifest))
   // Equal to its own union with history and the current bytes means none is missing.
   await verifyGeneratedFile(RELEASED_DIGESTS_PATH, serialized(ledger))
-  verifyLedgerKeepsBase(ledger)
+  verifyLedgerKeepsBase(ledger, trackedSkillNames(manifest))
   await verifyGeneratedFile(BUNDLED_SOURCES_PATH, sources)
 }
 
