@@ -15,9 +15,9 @@ import {
   plugin,
   read,
   set,
-  type PanelContext,
-  type SystemReading
+  type PanelContext
 } from 'ceruden'
+import type { SystemReading } from './protocol'
 
 const reading = atom<SystemReading | null>(null)
 const failed = atom<string | null>(null)
@@ -73,6 +73,7 @@ export default function Panel() {
     return <Skeleton lines={6} />
   }
   const memory = Math.round((100 * now.memoryUsed) / now.memoryTotal)
+  const cores = now.cores.map((percent, index) => ({ label: `Core ${index + 1}`, percent }))
   return (
     <Stack gap="md">
       <Row justify="between">
@@ -89,8 +90,8 @@ export default function Panel() {
       />
       <Card title="Cores">
         <Grid columns={2} gap="sm">
-          {now.cores.map((percent, index) => (
-            <Progress key={String(index)} label={`Core ${index + 1}`} value={percent} />
+          {cores.map(({ label, percent }) => (
+            <Progress key={label} label={label} value={percent} />
           ))}
         </Grid>
       </Card>
