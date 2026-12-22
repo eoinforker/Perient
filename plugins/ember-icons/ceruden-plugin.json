@@ -1,0 +1,37 @@
+{
+  "manifestVersion": 2,
+  "execution": "data",
+  "id": "ember-icons",
+  "name": "Ember Icons",
+  "version": "1.0.0",
+  "description": "File and folder icons drawn for Ceruden. One line weight, eight colors, easy to tell apart at 16 pixels.",
+  "license": "MIT",
+  "repository": "https://github.com/eoinforker/ceruden/tree/main/plugins/ember-icons",
+  "homepage": "https://ceruden.com/plugins/ember-icons/",
+  "icon": "images/icon.png",
+  "screenshots": [
+    {
+      "path": "images/files.webp",
+      "alt": "The file tree with Ember icons for folders, TypeScript, HTML and more",
+      "caption": "Up close"
+    },
+    {
+      "path": "images/full.webp",
+      "alt": "Ember icons in the file tree",
+      "caption": "In the app"
+    }
+  ],
+  "engines": {
+    "ceruden": ">=1.4.246"
+  },
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "ember",
+        "title": "Ember Icons",
+        "path": "icons/theme.json"
+      }
+    ]
+  },
+  "capabilities": []
+}
