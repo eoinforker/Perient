@@ -30845,6 +30845,13 @@
       "cleanupStopped": "Cleanup stopped by user.",
       "cleanupInterrupted": "Cleanup was interrupted. Retry cleanup to continue.",
       "sshTargetRemoveFailed": "Failed to remove the hidden SSH target.",
+      "cloudComputerKeyMissing": "Add your Boat key in Settings > Remote hosts to use cloud computers.",
+      "cloudComputerKeyRejected": "Boat no longer accepts your key. Save a new one in Settings > Remote hosts.",
+      "cloudComputerKeyRefused": "Boat didn’t accept that key. Copy it again from boat.dev.",
+      "cloudComputerBilling": "Boat needs payment details, or your balance ran out. Check billing at boat.dev.",
+      "cloudComputerOffline": "Couldn’t reach Boat. Check your connection and try again.",
+      "cloudComputerTimedOut": "Boat took more than 10 minutes. Try again.",
+      "cloudComputerGone": "Boat no longer has this computer. Delete it here and start a new one.",
       "recipeExitedWithoutCode": "Recipe exited with code unknown.",
       "destroyExitedWithoutCode": "Destroy exited with code unknown.",
       "suspendExited": "Suspend exited with code {{exitCode}}.",
@@ -36649,6 +36656,55 @@
       "noProjectsTitle": "No projects to show tasks from",
       "noProjectsDescription": "Pick a project above. Only projects with a GitHub or GitLab remote are listed.",
       "noRemoteProjects": "None of your projects has a GitHub or GitLab remote yet."
+    }
+  },
+  "cloudComputer": {
+    "section": {
+      "title": "Cloud computers",
+      "description": "Give a workspace its own machine. It keeps working when your laptop is closed, and sleeping costs nothing."
+    },
+    "key": {
+      "label": "Boat key",
+      "placeholder": "Paste your Boat key",
+      "checking": "Checking…",
+      "replace": "Replace key",
+      "add": "Add key",
+      "cancel": "Cancel",
+      "get": "Get a key",
+      "savedDescription": "Saved on this computer, ending in {{hint}}. Boat bills you directly.",
+      "unreadable": "Your saved key can’t be read on this computer. Paste it again.",
+      "description": "Computers run on your own Boat account, and Boat bills you directly. The key stays on this computer.",
+      "change": "Change",
+      "remove": "Remove"
+    },
+    "size": {
+      "small": "Small",
+      "default": "Medium",
+      "large": "Large",
+      "xlarge": "Extra large",
+      "label": "Size",
+      "withPlan": "{{summary}}. Needs Boat’s ${{plan}} plan."
+    },
+    "stop": {
+      "label": "Sleep after",
+      "description": "A safety net for your bill. Files are kept, and opening the workspace wakes it. Boat’s free trial sleeps after 2 hours.",
+      "never": "Never",
+      "hours": "{{hours}} hours"
+    },
+    "name": "Cloud computer",
+    "sizeSummary": "{{cores}} cores, {{memory}} GB, ${{price}} an hour",
+    "needsKey": "Add a Boat key to use one",
+    "needsRemote": "A cloud computer needs a project with a Git remote, such as GitHub. Add one, then try again in a few minutes.",
+    "github": {
+      "label": "Sign in to GitHub",
+      "description": "Copies your GitHub login from this computer to each new cloud computer, so agents there can pull and push. Off, you sign in on each one."
+    },
+    "build": {
+      "failed": "Couldn’t start your cloud computer",
+      "start": "Start computer",
+      "title": "Starting your cloud computer",
+      "logEmpty": "Getting ready…",
+      "progress": "Starting cloud computer…"
     }
   }
 }

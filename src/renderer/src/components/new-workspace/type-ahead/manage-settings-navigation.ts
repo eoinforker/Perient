@@ -78,15 +78,18 @@ export function useManageProjectsSettingsAction(
 export function useManageHostsSettingsAction(
   hasUnsavedDraft: boolean,
   onBeforeOpen?: () => boolean | void
-): () => void {
+): (sectionId?: string) => void {
   const confirm = useContext(ConfirmationDialogContext)
-  return useCallback(() => {
-    void confirmDiscardUnsavedDraft(confirm, hasUnsavedDraft, 'hosts').then((approved) => {
-      if (approved && onBeforeOpen?.() !== false) {
-        openManageHostsSettings()
-      }
-    })
-  }, [confirm, hasUnsavedDraft, onBeforeOpen])
+  return useCallback(
+    (sectionId) => {
+      void confirmDiscardUnsavedDraft(confirm, hasUnsavedDraft, 'hosts').then((approved) => {
+        if (approved && onBeforeOpen?.() !== false) {
+          openManageHostsSettings(sectionId)
+        }
+      })
+    },
+    [confirm, hasUnsavedDraft, onBeforeOpen]
+  )
 }
 
 export function openManageProjectsSettings(repoId?: string | null): void {
@@ -99,9 +102,9 @@ export function openManageProjectsSettings(repoId?: string | null): void {
   state.closeModal()
 }
 
-export function openManageHostsSettings(): void {
+export function openManageHostsSettings(sectionId?: string): void {
   const state = useAppStore.getState()
-  state.openSettingsTarget({ pane: 'servers', repoId: null })
+  state.openSettingsTarget({ pane: 'servers', repoId: null, ...(sectionId ? { sectionId } : {}) })
   state.openSettingsPage()
   state.closeModal()
 }

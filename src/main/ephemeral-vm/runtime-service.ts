@@ -9,7 +9,7 @@ import type {
   EphemeralVmRecipeStartFailure,
   EphemeralVmRecipeStartSuccess
 } from '../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-runner'
-import { ShellRecipeDriver } from '../environment-providers/shell-recipe-driver'
+import { recipeDriverFor } from '../environment-providers/environment-recipe-driver'
 import {
   beginEphemeralVmProvisioning,
   endEphemeralVmProvisioning,
@@ -98,7 +98,7 @@ export async function provisionEphemeralVmRuntime(
 ): Promise<ProvisionEphemeralVmRuntimeResult> {
   const writeAhead = beginEphemeralVmProvisioning(args)
   try {
-    const start = await new ShellRecipeDriver(args.recipe, args.repoPath).runCreate({
+    const start = await recipeDriverFor(args.recipe, args.repoPath, args.userDataPath).runCreate({
       context: {
         projectId: args.projectId,
         workspaceId: args.workspaceId,
@@ -171,7 +171,7 @@ async function cleanupEphemeralVmRuntimeOnce(
     cleanupLastError: null,
     updatedAt: now
   })
-  const cleanup = await new ShellRecipeDriver(args.recipe, args.repoPath).runDestroy({
+  const cleanup = await recipeDriverFor(args.recipe, args.repoPath, args.userDataPath).runDestroy({
     context: contextFromRuntime(args.repoPath, running),
     recipeResult: running.recipeResult,
     signal: args.signal,
@@ -213,7 +213,7 @@ export async function suspendEphemeralVmRuntime(
   if (!existing.recipeResult) {
     throw new Error(`Ephemeral VM runtime never finished provisioning: ${args.runtimeId}`)
   }
-  const suspend = await new ShellRecipeDriver(args.recipe, args.repoPath).runSuspend({
+  const suspend = await recipeDriverFor(args.recipe, args.repoPath, args.userDataPath).runSuspend({
     context: contextFromRuntime(args.repoPath, existing),
     recipeResult: existing.recipeResult,
     signal: args.signal,
@@ -249,7 +249,7 @@ export async function resumeEphemeralVmRuntime(
   if (!existing.recipeResult) {
     throw new Error(`Ephemeral VM runtime never finished provisioning: ${args.runtimeId}`)
   }
-  const resume = await new ShellRecipeDriver(args.recipe, args.repoPath).runResume({
+  const resume = await recipeDriverFor(args.recipe, args.repoPath, args.userDataPath).runResume({
     context: contextFromRuntime(args.repoPath, existing),
     recipeResult: existing.recipeResult,
     signal: args.signal,

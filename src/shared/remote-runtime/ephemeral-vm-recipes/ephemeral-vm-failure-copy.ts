@@ -35,7 +35,16 @@ export const EPHEMERAL_VM_FAILURE_COPY = {
   destroyDisabled: 'Destroy is disabled for this recipe.',
   cleanupStopped: 'Cleanup stopped by user.',
   cleanupInterrupted: 'Cleanup was interrupted. Retry cleanup to continue.',
-  sshTargetRemoveFailed: 'Failed to remove the hidden SSH target.'
+  sshTargetRemoveFailed: 'Failed to remove the hidden SSH target.',
+  cloudComputerKeyMissing: 'Add your Boat key in Settings > Remote hosts to use cloud computers.',
+  cloudComputerKeyRejected:
+    'Boat no longer accepts your key. Save a new one in Settings > Remote hosts.',
+  cloudComputerKeyRefused: 'Boat didn’t accept that key. Copy it again from boat.dev.',
+  cloudComputerBilling:
+    'Boat needs payment details, or your balance ran out. Check billing at boat.dev.',
+  cloudComputerOffline: 'Couldn’t reach Boat. Check your connection and try again.',
+  cloudComputerTimedOut: 'Boat took more than 10 minutes. Try again.',
+  cloudComputerGone: 'Boat no longer has this computer. Delete it here and start a new one.'
 } as const
 
 export type EphemeralVmFailureCode = keyof typeof EPHEMERAL_VM_FAILURE_COPY

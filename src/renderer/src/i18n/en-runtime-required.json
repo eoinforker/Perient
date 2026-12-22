@@ -3330,6 +3330,13 @@
     "errors": {
       "cleanupInterrupted": "Cleanup was interrupted. Retry cleanup to continue.",
       "cleanupStopped": "Cleanup stopped by user.",
+      "cloudComputerBilling": "Boat needs payment details, or your balance ran out. Check billing at boat.dev.",
+      "cloudComputerGone": "Boat no longer has this computer. Delete it here and start a new one.",
+      "cloudComputerKeyMissing": "Add your Boat key in Settings > Remote hosts to use cloud computers.",
+      "cloudComputerKeyRefused": "Boat didn’t accept that key. Copy it again from boat.dev.",
+      "cloudComputerKeyRejected": "Boat no longer accepts your key. Save a new one in Settings > Remote hosts.",
+      "cloudComputerOffline": "Couldn’t reach Boat. Check your connection and try again.",
+      "cloudComputerTimedOut": "Boat took more than 10 minutes. Try again.",
       "defaultStartRefUnresolved": "Could not resolve a default provisioned-root start ref.",
       "destroyDisabled": "Destroy is disabled for this recipe.",
       "destroyExited": "Destroy exited with code {{exitCode}}.",

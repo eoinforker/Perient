@@ -9,7 +9,8 @@ import { ephemeralVmErrorText } from '@/runtime/ephemeral-vm/ephemeral-vm-error-
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 
 type EphemeralVmRecipeOptionsArgs = {
-  enabled: boolean
+  /** Off still offers the built-in cloud computer. */
+  recipesEnabled: boolean
   repoId: string | null
   repoIsGit: boolean
   repoConnectionId: string | null
@@ -30,7 +31,6 @@ export function useEphemeralVmRecipeOptions(args: EphemeralVmRecipeOptionsArgs):
   const [errors, setErrors] = useState<EphemeralVmFailure[]>([])
   const requestGeneration = useRef(0)
   const canLoad =
-    args.enabled &&
     Boolean(args.repoId) &&
     args.repoIsGit &&
     !args.repoConnectionId &&
@@ -49,7 +49,7 @@ export function useEphemeralVmRecipeOptions(args: EphemeralVmRecipeOptionsArgs):
         return
       }
       void window.api.ephemeralVm
-        .listRecipes({ repoId: args.repoId })
+        .listRecipes({ repoId: args.repoId, builtInOnly: !args.recipesEnabled })
         .then((result) => {
           if (generation !== requestGeneration.current) {
             return
@@ -92,7 +92,7 @@ export function useEphemeralVmRecipeOptions(args: EphemeralVmRecipeOptionsArgs):
           setErrors([{ error: cause instanceof Error ? cause.message : String(cause) }])
         })
     },
-    [args.initialRecipeId, args.repoId, canLoad]
+    [args.initialRecipeId, args.recipesEnabled, args.repoId, canLoad]
   )
 
   useEffect(() => {

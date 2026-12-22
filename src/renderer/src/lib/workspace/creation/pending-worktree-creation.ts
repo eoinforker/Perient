@@ -1,6 +1,7 @@
 import type { LaunchAgentStartupPromptPlan } from '@/lib/agent-session/launch/prompt/launch-agent-startup-prompt-plan'
 import type { agentPickerLaunchInputs } from '../../../../../shared/agent-launch/picker/agent-launch-picker'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
+import { CLOUD_COMPUTER_RECIPE_ID } from '../../../../../shared/cloud-computer/cloud-computer'
 import { worktreeIdsEqual } from '../../../../../shared/worktree/id'
 import type {
   WorkspaceLinkedItem as FolderWorkspaceLinkedTask,
@@ -338,6 +339,12 @@ export function getCreationProgressLabel(
   if (entry.phase === 'provisioning-vm') {
     if (entry.environmentCheck?.status === 'failed') {
       return t('auto.lib.pendingWorktreeCreation.vmChecksFailed', 'Environment checks failed')
+    }
+    if (
+      !entry.environmentCheck &&
+      entry.request.ephemeralVmRecipe?.recipeId === CLOUD_COMPUTER_RECIPE_ID
+    ) {
+      return t('cloudComputer.build.progress', 'Starting cloud computer…')
     }
     return entry.environmentCheck
       ? t('auto.lib.pendingWorktreeCreation.checkingVmEnvironment', 'Checking VM environment…')

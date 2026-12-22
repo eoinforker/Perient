@@ -32,7 +32,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
     createMultiple,
     effectivePresetId,
     ephemeralVmRecipes,
-    ephemeralVmsEnabled,
     isSubmissionCancelled,
     linkedGitLabIssue,
     linkedGitLabMR,
@@ -134,7 +133,7 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
 
       let ephemeralVmRecipe: WorktreeCreationRequest['ephemeralVmRecipe']
 
-      const activeEphemeralVmRecipeId = ephemeralVmsEnabled ? selectedEphemeralVmRecipeId : null
+      const activeEphemeralVmRecipeId = selectedEphemeralVmRecipeId
 
       if (activeEphemeralVmRecipeId && selectedWorkspaceTarget.status === 'ready') {
         const selectedRecipe = ephemeralVmRecipes.find(
@@ -294,7 +293,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
       createMultiple,
       effectivePresetId,
       ephemeralVmRecipes,
-      ephemeralVmsEnabled,
       isSubmissionCancelled,
       linkedGitLabIssue,
       linkedGitLabMR,

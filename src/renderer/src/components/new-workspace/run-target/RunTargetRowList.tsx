@@ -1,4 +1,8 @@
 import React from 'react'
+import { Cloud } from 'lucide-react'
+import { useTranslate } from '@/i18n/use-translate'
+import { cloudComputerName } from '@/runtime/ephemeral-vm/cloud-computer-copy'
+import { CLOUD_COMPUTER_RECIPE_ID } from '../../../../../shared/cloud-computer/cloud-computer'
 import { HostRowIcon } from '../../host-picker/host-row-icon'
 import { RunTargetRow } from './RunTargetComboboxRow'
 import { RecipesSubmenuRow } from './RunTargetSubmenus'
@@ -17,10 +21,12 @@ export default function RunTargetRowList({
   selectedRecipeId,
   matchedRecipes,
   recipesOpen,
+  cloudComputerDetail,
   onArm,
   onRecipesOpenChange,
   onSelectHost,
-  onSelectRecipe
+  onSelectRecipe,
+  onSelectCloudComputer
 }: {
   rows: readonly RunTargetRowModel[]
   armedKey: string | null
@@ -29,11 +35,14 @@ export default function RunTargetRowList({
   selectedRecipeId: string | null
   matchedRecipes: readonly EphemeralVmRecipeOption[]
   recipesOpen: boolean
+  cloudComputerDetail: string
   onArm: (key: string, submenu: 'recipes' | null) => void
   onRecipesOpenChange: (open: boolean) => void
   onSelectHost: (option: RunTargetHostOption) => void
   onSelectRecipe: (recipeId: string) => void
+  onSelectCloudComputer: () => void
 }): React.JSX.Element {
+  const t = useTranslate()
   const labelCounts = new Map<string, number>()
   for (const row of rows) {
     if (row.kind === 'host') {
@@ -68,6 +77,21 @@ export default function RunTargetRowList({
               onArm={() => onArm(row.key, null)}
               onCommit={select}
               trailing={option.trailing?.(select)}
+            />
+          )
+        }
+        if (row.kind === 'cloud-computer') {
+          return (
+            <RunTargetRow
+              key={row.key}
+              icon={<Cloud className="size-3.5 shrink-0 text-muted-foreground" />}
+              label={cloudComputerName(t)}
+              detail={cloudComputerDetail}
+              armed={armed}
+              current={selectedRecipeId === CLOUD_COMPUTER_RECIPE_ID}
+              optionId={optionId}
+              onArm={() => onArm(row.key, null)}
+              onCommit={onSelectCloudComputer}
             />
           )
         }

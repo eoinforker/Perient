@@ -31,6 +31,7 @@ import type { CrashReportsApi, FeedbackApi } from './api/diagnostics/crash-repor
 import type { DashboardApi, TerminalPreviewApi } from './api/window-ui/dashboard-api'
 import type { DocPreviewApi } from './api/document-preview/doc-preview-api'
 import type { EmulatorApi } from './api/emulator/emulator-api'
+import type { CloudComputerApi } from './api/cloud-workspaces/cloud-computer-bridge'
 import type { EphemeralVmApi } from './api/cloud-workspaces/ephemeral-vm-api'
 import type { ExportApi, FilesystemApi } from './api/filesystem/filesystem-api'
 import type { GitInspectionApi } from './api/source-control/git-inspection-api'
@@ -175,6 +176,7 @@ export type PreloadApi = {
   emulator: EmulatorApi
   hooks: HooksApi
   ephemeralVm: EphemeralVmApi
+  cloudComputer: CloudComputerApi
   cache: WorkspaceSessionApi['cache']
   session: WorkspaceSessionApi['session']
   updater: UpdaterApi

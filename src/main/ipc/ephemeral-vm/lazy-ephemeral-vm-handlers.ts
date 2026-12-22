@@ -24,7 +24,11 @@ export const EPHEMERAL_VM_IPC_CHANNELS = [
   'ephemeralVm:cleanup',
   'ephemeralVm:stopCleanup',
   'ephemeralVm:forgetRuntime',
-  'ephemeralVm:getCleanupCommand'
+  'ephemeralVm:getCleanupCommand',
+  'cloudComputer:status',
+  'cloudComputer:saveKey',
+  'cloudComputer:clearKey',
+  'cloudComputer:setPreferences'
 ] as const
 
 async function hasPersistedEphemeralVmState(userDataPath: string): Promise<boolean> {
@@ -57,7 +61,11 @@ export function registerLazyEphemeralVmHandlers(
   }
 
   registerLazyIpcHandleGroup(EPHEMERAL_VM_IPC_CHANNELS, async (ipc) => {
-    const { registerEphemeralVmHandlers } = await import('./ephemeral-vm')
+    const [{ registerEphemeralVmHandlers }, { registerCloudComputerHandlers }] = await Promise.all([
+      import('./ephemeral-vm'),
+      import('./cloud-computer-handlers')
+    ])
+    registerCloudComputerHandlers(ipc)
     registerEphemeralVmHandlers(store, pluginService, ipc, {
       skipStartupReconcile: startupReconciled
     })

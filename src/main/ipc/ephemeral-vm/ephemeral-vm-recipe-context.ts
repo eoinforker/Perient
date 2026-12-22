@@ -15,6 +15,11 @@ import {
   type EphemeralVmFailure
 } from '../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-failure-copy'
 
+import {
+  CLOUD_COMPUTER_RECIPE,
+  isCloudComputerRecipe
+} from '../../../shared/cloud-computer/cloud-computer'
+
 export type EphemeralVmRecipeListResult = {
   status: 'ok' | 'error'
   repoPath: string | null
@@ -47,7 +52,8 @@ const RECIPE_CATALOG_READ_CONCURRENCY = 8
 export async function listRecipes(
   store: Store,
   repoId: string,
-  pluginRecipes: readonly CerudenVmRecipe[] = []
+  pluginRecipes: readonly CerudenVmRecipe[] = [],
+  options: { builtInOnly?: boolean } = {}
 ): Promise<EphemeralVmRecipeListResult> {
   const repo = store.getRepo(repoId)
   if (!repo || isFolderRepo(repo)) {
@@ -56,11 +62,17 @@ export async function listRecipes(
   if (repo.connectionId) {
     return failedRecipeList(repo.path, ephemeralVmFailure('remoteRepoUnsupported'))
   }
+  if (options.builtInOnly) {
+    return { status: 'ok', repoPath: repo.path, recipes: [CLOUD_COMPUTER_RECIPE], diagnostics: [] }
+  }
   const hooks = await loadHooksAsync(repo.path)
   return {
     status: 'ok',
     repoPath: repo.path,
-    recipes: combineEphemeralVmRecipes(hooks?.environmentRecipes ?? [], pluginRecipes),
+    recipes: [
+      CLOUD_COMPUTER_RECIPE,
+      ...combineEphemeralVmRecipes(hooks?.environmentRecipes ?? [], pluginRecipes)
+    ],
     diagnostics: hooks?.environmentRecipeDiagnostics ?? []
   }
 }
@@ -113,6 +125,10 @@ export async function getRuntimeRecipeContext(
   if (!runtime) {
     throw new EphemeralVmFailureError(ephemeralVmFailure('runtimeNotFound', { runtimeId }))
   }
+  if (isCloudComputerRecipe({ id: runtime.recipeId }) && runtime.repoPath) {
+    // Needs nothing from the checkout, so a removed project never strands a paid computer.
+    return { runtime, repoPath: runtime.repoPath, recipe: CLOUD_COMPUTER_RECIPE }
+  }
   const repo = runtime.repoId ? getRecipeRepo(store, runtime.repoId) : null
   if (!repo?.ok) {
     // Why: a re-added or removed repo must not strand the VM; the snapshot plus recorded checkout
@@ -161,6 +177,9 @@ export async function resolveRecipeForRepo(
   recipeId: string,
   pluginRecipes: readonly CerudenVmRecipe[] = []
 ): Promise<CerudenVmRecipe | null> {
+  if (isCloudComputerRecipe({ id: recipeId })) {
+    return CLOUD_COMPUTER_RECIPE
+  }
   return (
     combineEphemeralVmRecipes(
       (await loadHooksAsync(repoPath))?.environmentRecipes ?? [],
@@ -176,7 +195,10 @@ export function combineEphemeralVmRecipes(
   pluginRecipes: readonly CerudenVmRecipe[]
 ): CerudenVmRecipe[] {
   const repoIds = new Set(repoRecipes.map((recipe) => recipe.id))
-  return [...repoRecipes, ...pluginRecipes.filter((recipe) => !repoIds.has(recipe.id))]
+  return [...repoRecipes, ...pluginRecipes.filter((recipe) => !repoIds.has(recipe.id))].filter(
+    // The built-in one spends the user's balance, so nothing else may answer to its id.
+    (recipe) => !isCloudComputerRecipe(recipe)
+  )
 }
 
 function failedRecipeRepo(repoPath: string | null, failure: EphemeralVmFailure): RecipeRepoResult {

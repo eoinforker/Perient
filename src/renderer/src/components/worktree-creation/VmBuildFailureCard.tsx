@@ -13,6 +13,7 @@ export type VmBuildFailure =
 /** Failure card for a VM build; keeps the last failure on screen while it collapses away. */
 export function VmBuildFailureCard({
   failure,
+  cloud,
   canFixWithAgent,
   onFixWithAgent,
   onRetry,
@@ -21,6 +22,8 @@ export function VmBuildFailureCard({
   onDismiss
 }: {
   failure: VmBuildFailure | null
+  /** The built-in cloud computer has no recipe to fix or edit. */
+  cloud: boolean
   canFixWithAgent: boolean
   onFixWithAgent: () => void
   onRetry: () => void
@@ -56,10 +59,12 @@ export function VmBuildFailureCard({
                   'auto.components.worktree.creation.VmBuildSheet.checksFailed',
                   'The VM is up, but its environment checks failed'
                 )
-              : t(
-                  'auto.components.worktree.creation.WorktreeCreationPanel.ed2a664f8b',
-                  'Couldn’t create worktree'
-                )}
+              : cloud
+                ? t('cloudComputer.build.failed', 'Couldn’t start your cloud computer')
+                : t(
+                    'auto.components.worktree.creation.WorktreeCreationPanel.ed2a664f8b',
+                    'Couldn’t create worktree'
+                  )}
           </div>
           {visible.kind === 'checks' ? (
             <ul key={run} className="flex flex-col gap-2">
@@ -71,20 +76,29 @@ export function VmBuildFailureCard({
             <p className="break-words text-xs text-muted-foreground">{visible.error}</p>
           )}
           <div className="flex flex-wrap items-center gap-1.5">
-            <Button type="button" size="xs" onClick={onFixWithAgent} disabled={!canFixWithAgent}>
-              <Bot />
-              {t('auto.components.worktree.creation.VmBuildSheet.fixWithAgent', 'Fix with agent')}
-            </Button>
-            <Button type="button" variant="outline" size="xs" onClick={onRetry}>
+            {cloud ? null : (
+              <Button type="button" size="xs" onClick={onFixWithAgent} disabled={!canFixWithAgent}>
+                <Bot />
+                {t('auto.components.worktree.creation.VmBuildSheet.fixWithAgent', 'Fix with agent')}
+              </Button>
+            )}
+            <Button
+              type="button"
+              variant={cloud ? 'default' : 'outline'}
+              size="xs"
+              onClick={onRetry}
+            >
               <RotateCcw />
               {checks
                 ? t('auto.components.worktree.creation.VmBuildSheet.retryChecks', 'Retry checks')
                 : t('auto.components.worktree.creation.WorktreeCreationPanel.34dd5ee38b', 'Retry')}
             </Button>
-            <Button type="button" variant="outline" size="xs" onClick={onEditRecipe}>
-              <Pencil />
-              {t('auto.components.worktree.creation.VmBuildSheet.editRecipe', 'Edit recipe')}
-            </Button>
+            {cloud ? null : (
+              <Button type="button" variant="outline" size="xs" onClick={onEditRecipe}>
+                <Pencil />
+                {t('auto.components.worktree.creation.VmBuildSheet.editRecipe', 'Edit recipe')}
+              </Button>
+            )}
             {checks ? (
               <Button type="button" variant="outline" size="xs" onClick={onOpenAnyway}>
                 <SquareArrowOutUpRight />

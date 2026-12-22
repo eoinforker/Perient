@@ -57,7 +57,6 @@ export type ComposerRuntimeTargetModel = {
   selectedRepoTarget: RuntimeClientTarget | null
   selectedRecipeRepoId: string | null
   selectedRecipeRepoConnectionId: string | null
-  ephemeralVmsEnabled: boolean
   ephemeralVmRecipes: CerudenVmRecipe[]
   selectedEphemeralVmRecipeId: string | null
   setSelectedEphemeralVmRecipeId: (recipeId: string | null) => void

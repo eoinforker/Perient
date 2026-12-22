@@ -26,7 +26,6 @@ export type QuickCreationExecutionInput = Pick<
   | 'createMultiple'
   | 'effectivePresetId'
   | 'ephemeralVmRecipes'
-  | 'ephemeralVmsEnabled'
   | 'isSubmissionCancelled'
   | 'linkedGitLabIssue'
   | 'linkedGitLabMR'

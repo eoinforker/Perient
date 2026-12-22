@@ -11,7 +11,7 @@ import type { EphemeralVmFailure } from '../../../shared/remote-runtime/ephemera
 import type { PendingVmCheckout } from '../../../shared/remote-runtime/ephemeral-vm-store/pending-vm-checkouts'
 
 export type EphemeralVmApi = {
-  listRecipes: (args: { repoId: string }) => Promise<{
+  listRecipes: (args: { repoId: string; builtInOnly?: boolean }) => Promise<{
     status: 'ok' | 'error'
     repoPath: string | null
     recipes: CerudenHooks['environmentRecipes']

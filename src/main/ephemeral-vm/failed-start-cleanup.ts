@@ -17,7 +17,7 @@ import {
 } from '../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-failure-copy'
 import type { ProvisionEphemeralVmRuntimeArgs } from './runtime-service'
 import type { EphemeralVmRecipeContext } from '../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-runner'
-import { ShellRecipeDriver } from '../environment-providers/shell-recipe-driver'
+import { recipeDriverFor } from '../environment-providers/environment-recipe-driver'
 
 type FailedStart = {
   context: EphemeralVmRecipeContext
@@ -72,13 +72,15 @@ async function getCleanupError(
   start: FailedStart
 ): Promise<EphemeralVmFailure | null> {
   try {
-    const cleanup = await new ShellRecipeDriver(args.recipe, args.repoPath).runDestroy({
-      context: start.context,
-      recipeResult: start.recipeResult,
-      signal: args.signal,
-      onStdout: args.onStdout,
-      onStderr: args.onStderr
-    })
+    const cleanup = await recipeDriverFor(args.recipe, args.repoPath, args.userDataPath).runDestroy(
+      {
+        context: start.context,
+        recipeResult: start.recipeResult,
+        signal: args.signal,
+        onStdout: args.onStdout,
+        onStderr: args.onStderr
+      }
+    )
     if (cleanup.ok && !cleanup.skipped) {
       return null
     }

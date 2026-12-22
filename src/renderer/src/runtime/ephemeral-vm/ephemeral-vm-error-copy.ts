@@ -121,7 +121,20 @@ const COPY: Record<EphemeralVmFailureCode, (params: Params | undefined) => strin
   cleanupInterrupted: () =>
     translate('ephemeralVm.errors.cleanupInterrupted', EN.cleanupInterrupted),
   sshTargetRemoveFailed: () =>
-    translate('ephemeralVm.errors.sshTargetRemoveFailed', EN.sshTargetRemoveFailed)
+    translate('ephemeralVm.errors.sshTargetRemoveFailed', EN.sshTargetRemoveFailed),
+  cloudComputerKeyMissing: () =>
+    translate('ephemeralVm.errors.cloudComputerKeyMissing', EN.cloudComputerKeyMissing),
+  cloudComputerKeyRejected: () =>
+    translate('ephemeralVm.errors.cloudComputerKeyRejected', EN.cloudComputerKeyRejected),
+  cloudComputerKeyRefused: () =>
+    translate('ephemeralVm.errors.cloudComputerKeyRefused', EN.cloudComputerKeyRefused),
+  cloudComputerBilling: () =>
+    translate('ephemeralVm.errors.cloudComputerBilling', EN.cloudComputerBilling),
+  cloudComputerOffline: () =>
+    translate('ephemeralVm.errors.cloudComputerOffline', EN.cloudComputerOffline),
+  cloudComputerTimedOut: () =>
+    translate('ephemeralVm.errors.cloudComputerTimedOut', EN.cloudComputerTimedOut),
+  cloudComputerGone: () => translate('ephemeralVm.errors.cloudComputerGone', EN.cloudComputerGone)
 }
 
 function isEphemeralVmFailureCode(code: string): code is EphemeralVmFailureCode {

@@ -39,7 +39,6 @@ export function buildComposerCardProps(state: ComposerModel) {
     eligibleRepos,
     ephemeralVmRecipeError,
     ephemeralVmRecipes,
-    ephemeralVmsEnabled,
     filteredLinkItems,
     folderDetectedAgentIds,
     folderSourceRepos,
@@ -153,12 +152,10 @@ export function buildComposerCardProps(state: ComposerModel) {
     projectHostSetupOptions: isProjectGroupTarget ? [] : projectHostSetupOptions,
     selectedProjectHostSetupId: isProjectGroupTarget ? null : selectedProjectHostSetupId,
     onProjectHostSetupChange: handleProjectHostSetupChange,
-    ephemeralVmRecipes: isProjectGroupTarget || !ephemeralVmsEnabled ? [] : ephemeralVmRecipes,
-    selectedEphemeralVmRecipeId:
-      isProjectGroupTarget || !ephemeralVmsEnabled ? null : selectedEphemeralVmRecipeId,
+    ephemeralVmRecipes: isProjectGroupTarget ? [] : ephemeralVmRecipes,
+    selectedEphemeralVmRecipeId: isProjectGroupTarget ? null : selectedEphemeralVmRecipeId,
     onEphemeralVmRecipeChange: setSelectedEphemeralVmRecipeId,
-    ephemeralVmRecipeError:
-      isProjectGroupTarget || !ephemeralVmsEnabled ? null : ephemeralVmRecipeError,
+    ephemeralVmRecipeError: isProjectGroupTarget ? null : ephemeralVmRecipeError,
     repoBackedSearchRepos: isProjectGroupTarget ? folderSourceRepos : undefined,
     repoBackedSourcesDisabled: isProjectGroupTarget ? folderSourceRepos.length === 0 : false,
     allowSmartNameAddProject: !isProjectGroupTarget,
