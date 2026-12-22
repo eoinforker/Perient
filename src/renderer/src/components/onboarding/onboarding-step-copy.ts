@@ -16,6 +16,15 @@ export function onboardingStepCopy(
         ),
         label: t('components.onboarding.project.label', 'Your project')
       }
+    case 'tools':
+      return {
+        title: t('components.onboarding.tools.title', 'What do you already use?'),
+        subtitle: t(
+          'components.onboarding.tools.subtitle',
+          'Sign in once and every agent on this computer can work with it.'
+        ),
+        label: t('components.onboarding.tools.label', 'Your tools')
+      }
     case 'helper':
       return {
         title: t('components.onboarding.helper.title', 'Who should help first?'),
@@ -34,8 +43,8 @@ export function onboardingStepCopy(
       return {
         title: t('components.onboarding.task.title', 'What should it do first?'),
         subtitle: t(
-          'components.onboarding.task.subtitle',
-          'Pick one or write your own. It starts as soon as you press Start.'
+          'components.onboarding.task.subtitleSend',
+          'Send this one or write your own. It gets going when you press Start.'
         ),
         label: t('components.onboarding.task.label', 'First task')
       }

@@ -22881,13 +22881,15 @@
         "freshDetail": "In einem leeren Ordner ausprobieren und dein Projekt später hinzufügen",
         "title": "Woran arbeitest du?",
         "subtitle": "Deine Agenten arbeiten in diesem Ordner. Du siehst jede Änderung, bevor sie rausgeht.",
-        "label": "Dein Projekt"
+        "label": "Dein Projekt",
+        "looking": "Projekte werden gesucht, an denen du gearbeitet hast…",
+        "foundNote": "Im Verlauf deiner Agenten auf diesem Computer gefunden. Er bleibt hier."
       },
       "task": {
         "label": "Erste Aufgabe",
-        "own": "Oder eine eigene schreiben",
         "title": "Was soll er zuerst tun?",
-        "subtitle": "Wähle eine aus oder schreib eine eigene. Es geht los, sobald du auf Starten drückst."
+        "ideas": "Oder beginne mit",
+        "subtitleSend": "Schick diese oder schreib deine eigene. Es geht los, sobald du auf „Starten“ klickst."
       },
       "tasks": {
         "planWithMe": "Frag mich, was ich bauen will, und schreib dann einen kurzen Plan.",
@@ -22907,7 +22909,37 @@
         "designSpacing": "Finde Buttons und Abstände, die nicht zueinander passen.",
         "depsProblems": "Prüf, welche Pakete bekannte Sicherheitsprobleme haben.",
         "depsSafe": "Liste die Updates auf, die heute gefahrlos möglich sind.",
-        "depsUnused": "Finde Pakete, die wir nicht mehr verwenden."
+        "depsUnused": "Finde Pakete, die wir nicht mehr verwenden.",
+        "pickUp": "Zuletzt habe ich an „{{chat}}“ gearbeitet. Prüf, was fertig ist, und sag mir, was noch fehlt."
+      },
+      "preview": {
+        "recent": "Letzte Chats",
+        "bots": "Bots",
+        "projects": "Projekte",
+        "noChats": "Deine Chats erscheinen hier.",
+        "reads": "Liest {{project}}",
+        "sets": "Richtet einen Arbeitsplatz ein",
+        "asks": "Fragt dich, bevor etwas ausgeführt wird",
+        "works": "Führt aus, was nötig ist",
+        "shows": "Zeigt dir, was gefunden wurde"
+      },
+      "bots": {
+        "bugs": "Stellt einen Fehler nach und findet die Ursache.",
+        "reviews": "Liest deine Pull Requests und markiert Riskantes.",
+        "design": "Prüft deine Oberflächen auf Unsauberkeiten.",
+        "packages": "Findet veraltete Pakete und plant das Upgrade."
+      },
+      "tools": {
+        "title": "Was nutzt du schon?",
+        "subtitle": "Einmal anmelden, und jeder Agent auf diesem Computer kann damit arbeiten.",
+        "label": "Deine Tools",
+        "all": "Alle Tools ansehen",
+        "thisComputer": "diesem Computer",
+        "github": "GitHub verbinden",
+        "connected": "Verbunden",
+        "finish": "Anmeldung abschließen",
+        "used": "In deinem Projekt",
+        "connect": "Verbinden"
       }
     },
     "jiraIssueAssigneeField": {

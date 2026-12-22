@@ -1,40 +1,45 @@
-import { RadioGroup } from '@/components/ui/radio-group'
+import { CornerLeftUp } from 'lucide-react'
 import { Textarea } from '@/components/ui/textarea'
 import { useTranslate } from '@/i18n/use-translate'
-import { onboardingTasks, type OnboardingHelper } from './onboarding-first-tasks'
-import { OnboardingOptionRadio } from './OnboardingOptionRow'
+import { OnboardingOptionList, OnboardingOptionRow } from './OnboardingOptionRow'
 
+/** One message to write, already filled in, with other starts underneath. */
 export function OnboardingTaskStep({
-  helper,
-  hasProject,
+  suggestions,
   task,
   onTaskChange
 }: {
-  helper: OnboardingHelper
-  hasProject: boolean
+  suggestions: readonly string[]
   task: string
   onTaskChange: (task: string) => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const suggestions = onboardingTasks(helper, hasProject)
   return (
-    <div className="space-y-4">
-      <RadioGroup
-        value={suggestions.includes(task) ? task : ''}
-        onValueChange={onTaskChange}
-        aria-label={t('components.onboarding.task.label', 'First task')}
-      >
-        {suggestions.map((suggestion) => (
-          <OnboardingOptionRadio key={suggestion} value={suggestion} title={suggestion} />
-        ))}
-      </RadioGroup>
+    <div className="space-y-5">
       <Textarea
-        value={suggestions.includes(task) ? '' : task}
-        aria-label={t('components.onboarding.task.own', 'Or write your own')}
-        placeholder={t('components.onboarding.task.own', 'Or write your own')}
-        className="min-h-20 resize-none"
+        value={task}
+        aria-label={t('components.onboarding.task.label', 'First task')}
+        placeholder={t('components.onboarding.task.placeholder', 'Describe a task')}
+        className="min-h-28 resize-none"
         onChange={(event) => onTaskChange(event.target.value)}
       />
+      <div className="space-y-2">
+        <h2 className="text-xs font-medium text-muted-foreground">
+          {t('components.onboarding.task.ideas', 'Or start with')}
+        </h2>
+        <OnboardingOptionList>
+          {suggestions
+            .filter((suggestion) => suggestion !== task)
+            .map((suggestion) => (
+              <OnboardingOptionRow
+                key={suggestion}
+                title={<span className="font-normal">{suggestion}</span>}
+                trailing={<CornerLeftUp className="size-4 shrink-0 text-muted-foreground" />}
+                onClick={() => onTaskChange(suggestion)}
+              />
+            ))}
+        </OnboardingOptionList>
+      </div>
     </div>
   )
 }

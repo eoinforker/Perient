@@ -5,6 +5,7 @@ import { addAppKeyListener, removeAppKeyListener } from '@/lib/keyboard/app-keyb
 import { isScreenSubmitShortcut } from '@/lib/keyboard/screen-submit-shortcut'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
+import type { Repo } from '../../../../shared/repository/repo-types'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 import { OnboardingFooter } from './OnboardingFooter'
 import { OnboardingHelperStep } from './OnboardingHelperStep'
@@ -13,8 +14,10 @@ import { OnboardingLanguageSwitcher } from './OnboardingLanguageSwitcher'
 import { OnboardingProjectStep } from './OnboardingProjectStep'
 import { OnboardingSkipConfirmationDialog } from './OnboardingSkipConfirmationDialog'
 import { OnboardingStepper } from './OnboardingStepper'
+import { OnboardingToolsStep } from './OnboardingToolsStep'
 import { OnboardingTaskStep } from './OnboardingTaskStep'
 import { CerudenMark } from '../perient/PerientMark'
+import type { FoundProject } from './found-projects'
 import { OnboardingPreview } from './OnboardingPreview'
 import { onboardingStepCopy } from './onboarding-step-copy'
 import { useOnboardingFlow } from './use-onboarding-flow'
@@ -22,6 +25,28 @@ import { useOnboardingLanguageOffer } from './use-onboarding-language-offer'
 
 function focusOnMount(heading: HTMLHeadingElement | null): void {
   heading?.focus({ preventScroll: true })
+}
+
+const PREVIEW_PROJECTS = 6
+const PREVIEW_CHATS = 7
+
+function previewProjects(
+  project: Repo | null,
+  projects: readonly Repo[],
+  found: readonly FoundProject[]
+) {
+  const names = [project, ...projects].flatMap((repo) => (repo ? [repo.displayName] : []))
+  return {
+    projectNames: [...new Set([...names, ...found.map((entry) => entry.name)])].slice(
+      0,
+      PREVIEW_PROJECTS
+    ),
+    pickedName: project?.displayName ?? null,
+    chats: found
+      .flatMap((entry) => entry.chats)
+      .toSorted((a, b) => b.at - a.at)
+      .slice(0, PREVIEW_CHATS)
+  }
 }
 
 /** First-run setup: a project, a first helper, and a real task for it to start on. */
@@ -44,7 +69,8 @@ export default function OnboardingFlow({
     setSkipConfirmOpen(false)
     setLanguagePickerOpen(false)
   }
-  const covered = dialogOpen || languagePickerOpen || skipConfirmOpen
+  const [toolOpen, setToolOpen] = useState(false)
+  const covered = dialogOpen || toolOpen || languagePickerOpen || skipConfirmOpen
   const copy = onboardingStepCopy(t, step.id, flow.botsEnabled)
 
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
@@ -75,7 +101,7 @@ export default function OnboardingFlow({
     <div
       className={cn(
         'fixed inset-0 flex bg-background text-foreground',
-        dialogOpen ? 'z-40' : 'z-[100]'
+        dialogOpen || toolOpen ? 'z-40' : 'z-[100]'
       )}
       data-onboarding-overlay
     >
@@ -98,7 +124,7 @@ export default function OnboardingFlow({
             onOpenChange={setLanguagePickerOpen}
           />
         </header>
-        <div className="m-auto flex w-full max-w-xl shrink-0 flex-col gap-8 px-6 py-8">
+        <div className="m-auto flex w-full max-w-lg shrink-0 flex-col gap-8 px-6 py-8">
           <div className="space-y-5">
             <OnboardingStepper
               stepIndex={flow.stepIndex}
@@ -126,9 +152,18 @@ export default function OnboardingFlow({
                 project={flow.project.project}
                 projects={flow.project.projects}
                 adding={flow.project.adding}
+                found={flow.found}
                 onPick={flow.project.pick}
+                onPickFound={(entry) => void flow.project.pickFound(entry)}
+                onStartFresh={() => flow.project.pick(null)}
                 onOpenFolder={() => void flow.project.openFolder()}
                 onAddOther={flow.project.addOther}
+              />
+            ) : step.id === 'tools' ? (
+              <OnboardingToolsStep
+                tools={flow.tools.tools}
+                servers={flow.tools.servers}
+                onDialogChange={setToolOpen}
               />
             ) : step.id === 'helper' ? (
               <OnboardingHelperStep
@@ -140,8 +175,7 @@ export default function OnboardingFlow({
               />
             ) : (
               <OnboardingTaskStep
-                helper={flow.helper}
-                hasProject={flow.project.project !== null}
+                suggestions={flow.suggestions}
                 task={flow.task}
                 onTaskChange={flow.setTask}
               />
@@ -170,7 +204,9 @@ export default function OnboardingFlow({
         step={step.id}
         helper={flow.helper}
         agent={flow.choice.agent}
-        project={flow.project.project}
+        asksFirst={flow.asksFirst}
+        {...previewProjects(flow.project.project, flow.project.projects, flow.found ?? [])}
+        tools={flow.tools.tools}
         task={flow.task}
       />
       <OnboardingSkipConfirmationDialog

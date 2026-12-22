@@ -12,9 +12,11 @@ import {
   type OnboardingHelper
 } from './onboarding-first-tasks'
 import { createOnboardingBot, onboardingBotsCanUse, startOnboardingAgent } from './onboarding-start'
+import { useFoundProjects } from './use-found-projects'
 import { useOnboardingAgentChoice } from './use-onboarding-agent-choice'
 import { notifyProgressSaveFailure, useCloseWith } from './use-onboarding-flow-persistence'
 import { STEPS } from './use-onboarding-flow-types'
+import { useOnboardingTools } from './use-onboarding-tools'
 import { useOnboardingProject } from './use-onboarding-project'
 import { useOnboardingSettingsGate } from './use-onboarding-settings-gate'
 
@@ -62,7 +64,11 @@ export function useOnboardingFlow(
   const choice = useOnboardingAgentChoice(helper)
   const { agent } = choice
   const [ownTask, setTask] = useState<string | null>(null)
-  const task = ownTask ?? onboardingTasks(helper, project.project !== null)[0]
+  const found = useFoundProjects()
+  const pickedFound = found?.find((entry) => entry.path === project.project?.path)
+  const suggestions = onboardingTasks(helper, project.project !== null, pickedFound?.lastTitle)
+  const tools = useOnboardingTools(project.project)
+  const task = ownTask ?? suggestions[0]
 
   const firstRun = !onboarding.checklist.choseAgent
 
@@ -85,14 +91,14 @@ export function useOnboardingFlow(
     }
     const bot =
       template && project.project
-        ? await createOnboardingBot(template, agent, project.project, task.trim())
+        ? await createOnboardingBot(template, agent, project.project, task.trim(), tools.connected)
         : null
     if (template && !bot) {
       return
     }
     // They're already at work; guided tours would talk over the first answer.
     appStoreActions.setContextualToursAutoEligible(false)
-    if (!(await closeWith('completed', 3, 'workspace', undefined, true))) {
+    if (!(await closeWith('completed', 4, 'workspace', undefined, true))) {
       return
     }
     finishStep(advancedVia)
@@ -114,9 +120,10 @@ export function useOnboardingFlow(
   }
 
   const canContinue =
-    step.id === 'helper'
+    step.id === 'tools' ||
+    (step.id === 'helper'
       ? agent !== null
-      : step.id === 'task' && agent !== null && task.trim() !== ''
+      : step.id === 'task' && agent !== null && task.trim() !== '')
 
   const next = async (advancedVia: AdvancedVia = 'button'): Promise<void> => {
     if (!canContinue || !canNavigate()) {
@@ -149,6 +156,9 @@ export function useOnboardingFlow(
       setTask(null)
     },
     choice,
+    found,
+    tools,
+    suggestions,
     task,
     setTask,
     starting,

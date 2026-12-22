@@ -8,7 +8,8 @@ export const BOT_TEMPLATES_SUPPORT: readonly BotTemplate[] = [
     line: 'Keeps a list of questions nobody has answered.',
     firstChat:
       'Lists unanswered questions in the Slack channels you pick, with links, and notes which already have an issue.',
-    mascot: 'A1',
+    mascot: 'O1',
+    color: '#b5e3d8',
     watches: 'Slack channels you pick',
     does: 'Lists unanswered questions with links, and notes which already have a Linear issue.',
     reports: 'Here, every 2 hours on weekdays',
@@ -37,7 +38,8 @@ export const BOT_TEMPLATES_SUPPORT: readonly BotTemplate[] = [
     line: 'Turns feedback into a weekly list of themes.',
     firstChat:
       'Groups the last month of feedback in the channels you pick into themes, with counts and quotes.',
-    mascot: 'F1',
+    mascot: 'L2',
+    color: '#f4c4cf',
     watches: 'Slack feedback channels',
     does: 'Groups feedback into themes with quotes and counts, and links existing Linear issues.',
     reports: 'Here, Mondays at 9 AM',
@@ -67,6 +69,7 @@ export const BOT_TEMPLATES_SUPPORT: readonly BotTemplate[] = [
     firstChat:
       'Reads the channel you pick and drafts an issue for each new bug report. It files them only after you approve.',
     mascot: 'Q1',
+    color: '#f8cfa8',
     watches: 'The Slack channel where bugs are reported',
     does: 'Drafts a Linear issue with repro steps for each bug report; files it once approved.',
     reports: 'Here, when a bug is reported',
@@ -95,7 +98,8 @@ export const BOT_TEMPLATES_SUPPORT: readonly BotTemplate[] = [
     line: 'Labels new issues, finds duplicates and asks for missing details.',
     firstChat:
       'Goes through the last week of new issues in a repo you pick and proposes labels and duplicates here.',
-    mascot: 'R3',
+    mascot: 'M1',
+    color: '#f6e3a1',
     watches: 'New issues in the repos you pick',
     does: 'Proposes labels and duplicates, and lists missing details, for each new issue.',
     reports: 'Here, when an issue is opened',

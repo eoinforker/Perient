@@ -16,6 +16,29 @@ export function onboardingBotTemplate(helper: OnboardingHelper): BotTemplate | n
   return helper === 'chat' || helper === 'terminal' ? null : botTemplate(helper)
 }
 
+/** What the bot does, short enough to read at a glance. */
+export function onboardingBotLine(helper: OnboardingHelper): string | null {
+  switch (helper) {
+    case 'bug-investigation':
+      return translate('components.onboarding.bots.bugs', 'Reproduces a bug and finds the cause.')
+    case 'pr-review':
+      return translate(
+        'components.onboarding.bots.reviews',
+        'Reads your pull requests and flags what’s risky.'
+      )
+    case 'design-review':
+      return translate('components.onboarding.bots.design', 'Checks your screens for rough edges.')
+    case 'dependency-updates':
+      return translate(
+        'components.onboarding.bots.packages',
+        'Finds outdated packages and plans the upgrade.'
+      )
+    case 'chat':
+    case 'terminal':
+      return null
+  }
+}
+
 function newProjectTasks(): string[] {
   return [
     translate(
@@ -103,9 +126,26 @@ const BOT_TASKS: Record<OnboardingBotId, () => string[]> = {
   ]
 }
 
-export function onboardingTasks(helper: OnboardingHelper, hasProject: boolean): string[] {
+/** `lastChat` is the title of their newest chat in the project, when there was one. */
+export function onboardingTasks(
+  helper: OnboardingHelper,
+  hasProject: boolean,
+  lastChat?: string | null
+): string[] {
   if (!hasProject) {
     return newProjectTasks()
   }
-  return helper === 'chat' || helper === 'terminal' ? agentTasks() : BOT_TASKS[helper]()
+  if (helper !== 'chat' && helper !== 'terminal') {
+    return BOT_TASKS[helper]()
+  }
+  return lastChat
+    ? [
+        translate(
+          'components.onboarding.tasks.pickUp',
+          'I was last working on “{{chat}}”. Check what’s done and tell me what’s left.',
+          { chat: lastChat }
+        ),
+        ...agentTasks()
+      ]
+    : agentTasks()
 }

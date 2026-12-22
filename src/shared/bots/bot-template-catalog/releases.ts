@@ -9,6 +9,7 @@ export const BOT_TEMPLATES_RELEASES: readonly BotTemplate[] = [
     firstChat:
       'Keeps a short readiness list: failing checks, pull requests waiting for review, open blockers.',
     mascot: 'D1',
+    color: '#f6e3a1',
     watches: 'Pull requests, checks and workspaces',
     does: 'Keeps a short readiness list: failing checks, pull requests waiting for review, open blockers.',
     reports: 'Here, weekday mornings',
@@ -37,7 +38,8 @@ export const BOT_TEMPLATES_RELEASES: readonly BotTemplate[] = [
     line: 'Drafts the next release’s notes from merged pull requests.',
     firstChat:
       'Finds the last release tag and drafts notes in three groups: new, fixed, changed. You edit them here.',
-    mascot: 'E1',
+    mascot: 'P3',
+    color: '#c5dfb5',
     watches: 'Pull requests merged since the last release',
     does: 'Drafts release notes for users in three groups: new, fixed, changed.',
     reports: 'Here, when you ask',
@@ -55,6 +57,7 @@ export const BOT_TEMPLATES_RELEASES: readonly BotTemplate[] = [
     firstChat:
       'Reads the last two weeks of check runs and lists the flaky ones, then explains each failing check on your open pull requests. It starts a fix only after you agree.',
     mascot: 'G1',
+    color: '#c9b8e8',
     watches: 'Check runs in the repos you pick',
     does: 'Tells flaky checks from real failures, explains each failure, and keeps a list of flaky checks.',
     reports: 'Here, Mondays at 9 AM and when a check fails',
@@ -94,7 +97,8 @@ export const BOT_TEMPLATES_RELEASES: readonly BotTemplate[] = [
     line: 'Posts what changed in each deploy and flags failed ones.',
     firstChat:
       'Gives you an automation address for your deploy tool to call, then summarizes each deploy from the pull requests it shipped.',
-    mascot: 'I1',
+    mascot: 'S2',
+    color: '#b3dbf4',
     watches: 'Calls from your deploy tool',
     does: 'Summarizes each deploy from the pull requests it shipped, and flags failed ones.',
     reports: 'Here, after each deploy',

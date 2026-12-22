@@ -1,4 +1,4 @@
-import { ChevronDown, MessageSquare, SquareTerminal } from 'lucide-react'
+import { Check, ChevronDown, MessageSquare, SquareTerminal } from 'lucide-react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { BotTemplateMascot } from '@/components/bots/templates/BotTemplateMascot'
 import { Button } from '@/components/ui/button'
@@ -18,10 +18,11 @@ import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent
 import { botTemplateWord } from '../../../../shared/bots/bot-template-text'
 import {
   ONBOARDING_BOT_IDS,
+  onboardingBotLine,
   onboardingBotTemplate,
   type OnboardingHelper
 } from './onboarding-first-tasks'
-import { OnboardingOptionIcon, OnboardingOptionRadio } from './OnboardingOptionRow'
+import { OnboardingOptionList, OnboardingOptionRadio } from './OnboardingOptionRow'
 
 const INSTALL_GUIDE_URL = 'https://code.claude.com/docs/en/setup'
 
@@ -61,41 +62,48 @@ export function OnboardingHelperStep({
           }
         }}
         aria-label={t('components.onboarding.helper.label', 'Your first helper')}
-        layout="cards"
       >
-        {bots.map((id) => {
-          const template = onboardingBotTemplate(id)
-          return template ? (
+        {bots.length > 0 ? (
+          <OnboardingOptionList>
+            {bots.map((id) => {
+              const template = onboardingBotTemplate(id)
+              return template ? (
+                <OnboardingOptionRadio
+                  key={id}
+                  value={id}
+                  picture={
+                    <BotTemplateMascot
+                      template={template}
+                      className="size-10 shrink-0 rounded-xl"
+                    />
+                  }
+                  title={botTemplateWord(template, 'name', t)}
+                  detail={onboardingBotLine(id)}
+                  trailing={helper === id ? <Check className="size-4 shrink-0" /> : null}
+                />
+              ) : null
+            })}
+          </OnboardingOptionList>
+        ) : null}
+        <OnboardingOptionList>
+          {(['chat', 'terminal'] as const).map((id) => (
             <OnboardingOptionRadio
               key={id}
-              className="items-start"
               value={id}
               picture={
-                <BotTemplateMascot template={template} className="size-12 shrink-0 rounded-xl" />
+                <span className="grid w-10 shrink-0 place-items-center text-muted-foreground [&_svg]:size-4">
+                  {id === 'chat' ? <MessageSquare /> : <SquareTerminal />}
+                </span>
               }
-              title={botTemplateWord(template, 'name', t)}
-              detail={botTemplateWord(template, 'line', t)}
+              title={
+                id === 'chat'
+                  ? t('components.onboarding.helper.chat', 'Just an agent, in a chat')
+                  : t('components.onboarding.helper.terminal', 'Just an agent, in a terminal')
+              }
+              trailing={helper === id ? <Check className="size-4 shrink-0" /> : null}
             />
-          ) : null
-        })}
-        <OnboardingOptionRadio
-          value="chat"
-          picture={
-            <OnboardingOptionIcon>
-              <MessageSquare />
-            </OnboardingOptionIcon>
-          }
-          title={t('components.onboarding.helper.chat', 'Just an agent, in a chat')}
-        />
-        <OnboardingOptionRadio
-          value="terminal"
-          picture={
-            <OnboardingOptionIcon>
-              <SquareTerminal />
-            </OnboardingOptionIcon>
-          }
-          title={t('components.onboarding.helper.terminal', 'Just an agent, in a terminal')}
-        />
+          ))}
+        </OnboardingOptionList>
       </RadioGroup>
       <OnboardingRunsOn choice={choice} asksFirst={asksFirst && helper !== 'terminal'} />
     </div>
@@ -144,7 +152,7 @@ function OnboardingRunsOn({
     )
   }
   return (
-    <div className="flex items-center gap-1 text-sm text-muted-foreground">
+    <div className="flex flex-wrap items-center gap-x-1 text-sm text-muted-foreground">
       <span>{t('components.onboarding.helper.runsOn', 'Runs on')}</span>
       {agents.length > 1 ? (
         <DropdownMenu>
@@ -167,13 +175,13 @@ function OnboardingRunsOn({
           </DropdownMenuContent>
         </DropdownMenu>
       ) : (
-        <span className="flex items-center gap-2 px-2 font-medium text-foreground">
+        <span className="flex h-8 items-center gap-2 px-1 font-medium text-foreground">
           <AgentIcon agent={agent} size={16} />
           {getAgentLabel(agent)}
         </span>
       )}
       {asksFirst ? (
-        <span>
+        <span className="w-full">
           {t(
             'components.onboarding.helper.asksFirst',
             'It asks before it runs commands or changes files.'

@@ -98,6 +98,17 @@ export function templateProposal(
   }
 }
 
+/** The template's tile color, while `avatar` is still the template's own mascot. */
+export function templateLook(
+  proposal: BotProposal | undefined,
+  avatar = proposal?.mascot && isBotMascotId(proposal.mascot)
+    ? mascotAvatar(proposal.mascot)
+    : undefined
+): { color?: string } {
+  const template = botTemplate(proposal?.templateId)
+  return template && avatar === mascotAvatar(template.mascot) ? { color: template.color } : {}
+}
+
 export function proposalSeed({
   purpose,
   watches,

@@ -40,7 +40,10 @@ export function MobileBotTemplateDetail(props: {
       />
       <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
         <View style={styles.picture}>
-          <MobileBotAvatar avatar={{ kind: 'mascot', id: template.mascot }} size={BOT_HERO_FACE} />
+          <MobileBotAvatar
+            avatar={{ kind: 'mascot', id: template.mascot, color: template.color }}
+            size={BOT_HERO_FACE}
+          />
         </View>
         <Text style={[styles.body, styles.line]}>{botTemplateWord(template, 'line', t)}</Text>
         <View style={styles.use}>

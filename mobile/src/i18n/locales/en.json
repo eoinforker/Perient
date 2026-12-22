@@ -7458,7 +7458,7 @@
         }
       },
       "design-review": {
-        "name": "Designer / UI review",
+        "name": "Design review",
         "line": "Reviews rendered interfaces for usability and WCAG 2.2 AA regressions.",
         "firstChat": "Asks which repos and screens to cover, then inspects open UI pull requests read-only using the browser pane or component fixtures. It runs without raw shell access and never edits code or comments on GitHub until you say it can.",
         "watches": "UI pull requests waiting on your review, in the repos you pick",

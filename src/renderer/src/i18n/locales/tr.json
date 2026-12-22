@@ -22874,13 +22874,15 @@
         "freshDetail": "Boş bir klasörde deneyin, projenizi sonra ekleyin",
         "title": "Ne üzerinde çalışıyorsunuz?",
         "subtitle": "Ajanlarınız bu klasörde çalışır. Her değişikliği yayınlanmadan önce görürsünüz.",
-        "label": "Projeniz"
+        "label": "Projeniz",
+        "looking": "Üzerinde çalıştığınız projeler aranıyor…",
+        "foundNote": "Bu bilgisayardaki ajan geçmişinizde bulundu. Burada kalır."
       },
       "task": {
         "label": "İlk görev",
-        "own": "Ya da kendiniz yazın",
         "title": "Önce ne yapsın?",
-        "subtitle": "Birini seçin veya kendiniz yazın. Başlat’a bastığınız anda başlar."
+        "ideas": "Ya da şununla başlayın",
+        "subtitleSend": "Bunu gönderin ya da kendinizinkini yazın. Başlat’a bastığınızda işe koyulur."
       },
       "tasks": {
         "planWithMe": "Ne yapmak istediğimi sor, sonra kısa bir plan yaz.",
@@ -22900,7 +22902,37 @@
         "designSpacing": "Birbiriyle uyuşmayan düğmeleri ve boşlukları bul.",
         "depsProblems": "Hangi paketlerde bilinen güvenlik sorunları olduğunu kontrol et.",
         "depsSafe": "Bugün güvenle yapılabilecek güncellemeleri listele.",
-        "depsUnused": "Artık kullanmadığımız paketleri bul."
+        "depsUnused": "Artık kullanmadığımız paketleri bul.",
+        "pickUp": "En son “{{chat}}” üzerinde çalışıyordum. Neyin bittiğini kontrol et ve ne kaldığını söyle."
+      },
+      "preview": {
+        "recent": "Son sohbetler",
+        "bots": "Botlar",
+        "projects": "Projeler",
+        "noChats": "Sohbetleriniz burada görünür.",
+        "reads": "{{project}} projesini okur",
+        "sets": "Çalışacak bir yer hazırlar",
+        "asks": "Bir şey çalıştırmadan önce size sorar",
+        "works": "Gerekeni çalıştırır",
+        "shows": "Bulduklarını gösterir"
+      },
+      "bots": {
+        "bugs": "Bir hatayı yeniden üretir ve nedenini bulur.",
+        "reviews": "Pull request’lerinizi okur ve riskli olanı işaretler.",
+        "design": "Ekranlarınızdaki pürüzleri kontrol eder.",
+        "packages": "Eski paketleri bulur ve yükseltmeyi planlar."
+      },
+      "tools": {
+        "title": "Hangi araçları kullanıyorsun?",
+        "subtitle": "Bir kez giriş yap, bu bilgisayardaki tüm ajanlar kullanabilsin.",
+        "label": "Araçların",
+        "all": "Tüm araçları gör",
+        "thisComputer": "bu bilgisayar",
+        "github": "GitHub’ı bağla",
+        "connected": "Bağlandı",
+        "finish": "Girişi tamamla",
+        "used": "Projende var",
+        "connect": "Bağla"
       }
     },
     "jiraIssueAssigneeField": {

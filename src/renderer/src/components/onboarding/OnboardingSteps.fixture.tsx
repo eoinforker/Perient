@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import { defineFixture } from '../../component-fixtures/component-fixture'
+import type { FoundProject } from './found-projects'
 import { onboardingTasks, type OnboardingHelper } from './onboarding-first-tasks'
 import { onboardingStepCopy } from './onboarding-step-copy'
 import { OnboardingFooter } from './OnboardingFooter'
@@ -60,13 +61,26 @@ function Helper({ agents }: { agents: readonly ('claude' | 'codex')[] }) {
 }
 
 function Task() {
-  const [task, setTask] = useState(onboardingTasks('design-review', true)[0])
+  const suggestions = onboardingTasks('chat', true, 'Fix checkout rounding')
+  const [task, setTask] = useState(suggestions[0])
   return (
     <Step index={2}>
-      <OnboardingTaskStep helper="design-review" hasProject task={task} onTaskChange={setTask} />
+      <OnboardingTaskStep suggestions={suggestions} task={task} onTaskChange={setTask} />
     </Step>
   )
 }
+
+const FOUND: FoundProject[] = [
+  {
+    path: '/Users/sam/code/billing',
+    name: 'billing',
+    agents: ['claude', 'codex'],
+    lastTitle: 'Fix rounding on refunds',
+    chats: [
+      { id: '1', title: 'Fix rounding on refunds', agent: 'claude', at: Date.now() - 7_200_000 }
+    ]
+  }
+]
 
 export const project = defineFixture({
   width: 672,
@@ -75,6 +89,9 @@ export const project = defineFixture({
       <OnboardingProjectStep
         project={null}
         projects={[SHOP]}
+        found={FOUND}
+        onPickFound={noop}
+        onStartFresh={noop}
         adding={false}
         onPick={noop}
         onOpenFolder={noop}

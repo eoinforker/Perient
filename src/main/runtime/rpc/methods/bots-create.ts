@@ -4,6 +4,7 @@ import { BotCreate } from '../../../../shared/rpc-contract/bots-params'
 import { botFirstKickoff } from '../../../../shared/bots/bot-import'
 import { botMadeForWorkspacesKickoff } from '../../../../shared/bots/bot-made-for-workspaces'
 import { runtimeBotChats } from '../../../bots/bot-chat-session'
+import { isAgentRpcCaller } from '../callers/rpc-caller-identity'
 import { ownerOnly } from './bots-caller-gates'
 import { createBotFromShare } from '../../../bots/sharing/bot-share-create'
 import { botTemplateCreation, createBotFromTemplate } from '../../../bots/bot-template-create'
@@ -16,7 +17,16 @@ export const BOT_CREATE_METHOD = defineMethod({
   share: 'not-shared',
   params: BotCreate,
   handler: async (
-    { handOff, takingOver, firstMessage, fromOffer, fromShare, fromTemplate, ...params },
+    {
+      handOff,
+      takingOver,
+      firstMessage,
+      useHostMcpServers,
+      fromOffer,
+      fromShare,
+      fromTemplate,
+      ...params
+    },
     context
   ) => {
     const { runtime } = context
@@ -26,6 +36,9 @@ export const BOT_CREATE_METHOD = defineMethod({
       context,
       'A bot can’t create a bot. Propose one with `ceru bot create --offer`; your owner creates it from the card.'
     )
+    if (useHostMcpServers && (!context.caller || isAgentRpcCaller(context.caller))) {
+      throw new InvalidArgumentError('Change which servers a bot gets in Ceruden.')
+    }
     let bot
     if (fromShare) {
       bot = await createBotFromShare(botShareCreateDeps(runtime), { ...params, fromShare })
@@ -55,6 +68,9 @@ export const BOT_CREATE_METHOD = defineMethod({
       bot = await createBotFromTemplate(botShareCreateDeps(runtime), { ...params, fromTemplate })
     } else {
       bot = await runtime.bots.create(params)
+    }
+    if (useHostMcpServers) {
+      bot = await runtime.bots.update(bot.id, () => ({ hostMcpServers: true }))
     }
     if (bot.projectId) {
       runtime.notifyMcpServersChanged?.()

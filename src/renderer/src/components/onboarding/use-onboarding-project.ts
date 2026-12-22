@@ -6,6 +6,7 @@ import {
   getRepoHostIdentity,
   type HostScopedRepoKey
 } from '../../../../shared/repository/repo-host-identity'
+import type { FoundProject } from './found-projects'
 import type { Repo } from '../../../../shared/repository/repo-types'
 
 const HOME_FOLDER_NAMES = new Set(['Home', 'Ceruden Home'])
@@ -59,7 +60,20 @@ export function useOnboardingProject(onPicked: () => void) {
     }
   }
 
+  const pickFound = async (found: FoundProject): Promise<void> => {
+    watchForAdd()
+    setAdding(true)
+    // The history was read on this computer, whatever host new projects default to.
+    const repo = await appStoreActions
+      .addRepoPath(found.path, undefined, { runtimeEnvironmentId: null })
+      .finally(() => setAdding(false))
+    if (repo && beforeAdd.current) {
+      pick(repo)
+    }
+  }
+
   return {
+    pickFound,
     project: repos.find((repo) => getRepoHostIdentity(repo) === picked) ?? null,
     projects: repos.filter((repo) => !isStarterHome(repo)),
     adding,

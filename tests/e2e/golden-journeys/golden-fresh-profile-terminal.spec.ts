@@ -246,7 +246,7 @@ for (const arm of ['control', 'treatment'] as const) {
       if (arm === 'treatment') {
         await assertPreferenceWriteFailure(cerudenPage)
         // Jumping back changes no setting, and keeps the helper that was picked.
-        await modal.getByRole('button', { name: /^Go to onboarding step 2:/ }).click()
+        await modal.getByRole('button', { name: /^Go to onboarding step 3:/ }).click()
         await expect(modal.getByRole('radio', { name: /terminal$/ })).toBeChecked()
       }
       expect(

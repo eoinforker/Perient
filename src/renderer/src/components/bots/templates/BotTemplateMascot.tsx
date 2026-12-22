@@ -6,8 +6,8 @@ export function BotTemplateMascot({
   template,
   className = 'size-8 rounded-lg'
 }: {
-  template: Pick<BotTemplate, 'mascot'>
+  template: Pick<BotTemplate, 'mascot' | 'color'>
   className?: string
 }): React.JSX.Element {
-  return <BotMascotBitmapTile id={template.mascot} color={null} className={className} />
+  return <BotMascotBitmapTile id={template.mascot} color={template.color} className={className} />
 }

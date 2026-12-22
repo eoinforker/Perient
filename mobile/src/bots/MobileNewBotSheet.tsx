@@ -16,6 +16,7 @@ import { isBotMascotId, mascotAvatar, randomMascotAvatar } from '../../../src/sh
 import {
   BOT_PURPOSE_MAX_LENGTH,
   proposalCreateParams,
+  templateLook,
   type BotProposal
 } from '../../../src/shared/bots/bot-proposal'
 import { botTemplate } from '../../../src/shared/bots/bot-templates'
@@ -143,6 +144,7 @@ function NewBotForm(props: NewBotSheetProps) {
   const choosesComputer = props.computers.length > 1 || seed !== undefined || !listed
   const trimmed = name.trim()
   const template = botTemplate(proposal?.value.templateId)
+  const avatarColor = templateLook(proposal?.value, avatar).color
   // Until the computer says which agents it has, or when it has none, it makes no bot, as the desktop's New bot.
   const agentsReady = client !== null && choices !== null && choices.length > 0
   const ready = trimmed.length > 0 && agentsReady
@@ -175,6 +177,7 @@ function NewBotForm(props: NewBotSheetProps) {
                     })
                   : { name: trimmed, agent }),
                 avatar,
+                ...(avatarColor && computer?.templatePackages ? { avatarColor } : {}),
                 ...(seed?.takingOver ? { takingOver: true as const } : {})
               }
         )
@@ -205,7 +208,7 @@ function NewBotForm(props: NewBotSheetProps) {
   }
   const pictureView = (
     <NewBotPicture
-      avatar={mobileBotAvatarSource({ name, avatar })}
+      avatar={mobileBotAvatarSource({ name, avatar, avatarColor })}
       onShuffle={() => setAvatar(randomMascotAvatar(avatar))}
     />
   )

@@ -23061,13 +23061,16 @@
         "freshDetail": "Try it in an empty folder and add your project later",
         "title": "What are you working on?",
         "subtitle": "Your agents work in this folder. You see every change before it ships.",
-        "label": "Your project"
+        "label": "Your project",
+        "looking": "Looking for projects you’ve worked on…",
+        "foundNote": "Found in your agents’ history on this computer. It stays here."
       },
       "task": {
         "label": "First task",
-        "own": "Or write your own",
         "title": "What should it do first?",
-        "subtitle": "Pick one or write your own. It starts as soon as you press Start."
+        "placeholder": "Describe a task",
+        "ideas": "Or start with",
+        "subtitleSend": "Send this one or write your own. It gets going when you press Start."
       },
       "tasks": {
         "planWithMe": "Ask me what I want to build, then write a short plan.",
@@ -23087,7 +23090,37 @@
         "designSpacing": "Find buttons and spacing that don’t match each other.",
         "depsProblems": "Check which packages have known security problems.",
         "depsSafe": "List the updates that are safe to take today.",
-        "depsUnused": "Find packages we no longer use."
+        "depsUnused": "Find packages we no longer use.",
+        "pickUp": "I was last working on “{{chat}}”. Check what’s done and tell me what’s left."
+      },
+      "preview": {
+        "recent": "Recent chats",
+        "bots": "Bots",
+        "projects": "Projects",
+        "noChats": "Your chats show up here.",
+        "reads": "Reads {{project}}",
+        "sets": "Sets up a place to work",
+        "asks": "Asks you before it runs anything",
+        "works": "Runs what it needs",
+        "shows": "Shows you what it found"
+      },
+      "bots": {
+        "bugs": "Reproduces a bug and finds the cause.",
+        "reviews": "Reads your pull requests and flags what’s risky.",
+        "design": "Checks your screens for rough edges.",
+        "packages": "Finds outdated packages and plans the upgrade."
+      },
+      "tools": {
+        "label": "Your tools",
+        "all": "See all tools",
+        "thisComputer": "this computer",
+        "github": "Connect GitHub",
+        "connected": "Connected",
+        "finish": "Finish sign-in",
+        "used": "In your project",
+        "connect": "Connect",
+        "title": "What do you already use?",
+        "subtitle": "Sign in once and every agent on this computer can work with it."
       }
     },
     "jiraIssueAssigneeField": {
@@ -33154,7 +33187,7 @@
         }
       },
       "design-review": {
-        "name": "Designer / UI review",
+        "name": "Design review",
         "line": "Reviews rendered interfaces for usability and WCAG 2.2 AA regressions.",
         "firstChat": "Asks which repos and screens to cover, then inspects open UI pull requests read-only using the browser pane or component fixtures. It runs without raw shell access and never edits code or comments on GitHub until you say it can.",
         "watches": "UI pull requests waiting on your review, in the repos you pick",

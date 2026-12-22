@@ -25698,13 +25698,15 @@
         "freshDetail": "Pruébalo en una carpeta vacía y añade tu proyecto después",
         "title": "¿En qué estás trabajando?",
         "subtitle": "Tus agentes trabajan en esta carpeta. Ves cada cambio antes de publicarlo.",
-        "label": "Tu proyecto"
+        "label": "Tu proyecto",
+        "looking": "Buscando proyectos en los que has trabajado…",
+        "foundNote": "Encontrados en el historial de tus agentes en este equipo. No sale de aquí."
       },
       "task": {
         "label": "Primera tarea",
-        "own": "O escribe la tuya",
         "title": "¿Qué debería hacer primero?",
-        "subtitle": "Elige una o escribe la tuya. Empieza en cuanto pulses Empezar."
+        "ideas": "O empieza con",
+        "subtitleSend": "Envía esta o escribe la tuya. Empieza cuando pulses Empezar."
       },
       "tasks": {
         "planWithMe": "Pregúntame qué quiero crear y luego escribe un plan breve.",
@@ -25724,7 +25726,37 @@
         "designSpacing": "Encuentra botones y espacios que no coincidan entre sí.",
         "depsProblems": "Comprueba qué paquetes tienen problemas de seguridad conocidos.",
         "depsSafe": "Lista las actualizaciones que es seguro aplicar hoy.",
-        "depsUnused": "Encuentra paquetes que ya no usamos."
+        "depsUnused": "Encuentra paquetes que ya no usamos.",
+        "pickUp": "Lo último en lo que trabajé fue «{{chat}}». Comprueba qué está hecho y dime qué falta."
+      },
+      "preview": {
+        "recent": "Chats recientes",
+        "bots": "Bots",
+        "projects": "Proyectos",
+        "noChats": "Tus chats aparecerán aquí.",
+        "reads": "Lee {{project}}",
+        "sets": "Prepara un lugar para trabajar",
+        "asks": "Te pregunta antes de ejecutar nada",
+        "works": "Ejecuta lo que necesita",
+        "shows": "Te muestra lo que encontró"
+      },
+      "bots": {
+        "bugs": "Reproduce un error y encuentra la causa.",
+        "reviews": "Lee tus pull requests y señala lo arriesgado.",
+        "design": "Revisa tus pantallas en busca de detalles por pulir.",
+        "packages": "Encuentra paquetes desactualizados y planea la actualización."
+      },
+      "tools": {
+        "title": "¿Qué usas ya?",
+        "subtitle": "Inicia sesión una vez y todos los agentes de este equipo podrán usarlo.",
+        "label": "Tus herramientas",
+        "all": "Ver todas las herramientas",
+        "thisComputer": "este equipo",
+        "github": "Conectar GitHub",
+        "connected": "Conectado",
+        "finish": "Terminar de iniciar sesión",
+        "used": "En tu proyecto",
+        "connect": "Conectar"
       }
     },
     "jiraUserPicker": {

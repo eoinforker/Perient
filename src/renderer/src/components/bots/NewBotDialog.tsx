@@ -31,7 +31,7 @@ import { useBotOfferHostChoice } from './use-bot-offer-host-choice'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import { useBotAgentSetup } from './use-bot-agent-setup'
 import { botAgentChoices } from '../../../../shared/bots/bot-agent-choices'
-import { proposalCreateParams } from '../../../../shared/bots/bot-proposal'
+import { proposalCreateParams, templateLook } from '../../../../shared/bots/bot-proposal'
 import { BOTS_TEMPLATES_RUNTIME_CAPABILITY } from '../../../../shared/bot-runtime-capabilities'
 import { useBotHostHas } from '@/lib/bot-host-status'
 import { DEFAULT_BOT_AVATAR_COLOR } from '../../../../shared/bots/bot-avatar-color'
@@ -123,7 +123,7 @@ export function NewBotDialogBody({
     useNewBotHostLooks(hostId),
     fromShare ? sharedMascot(fromShare.review) : proposal?.mascot,
     fromShare && sharedPicturePng(fromShare.review),
-    fromShare && sharedLook(fromShare.review)
+    fromShare ? sharedLook(fromShare.review) : templateLook(proposal)
   )
   const { intake, face } = useNewBotDialogPicture(picture, creating)
   const shownIdentity = shownTemplateIdentity(proposal, t)

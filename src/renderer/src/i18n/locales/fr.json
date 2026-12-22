@@ -25525,13 +25525,15 @@
         "freshDetail": "Essayez dans un dossier vide et ajoutez votre projet plus tard",
         "title": "Sur quoi travaillez-vous ?",
         "subtitle": "Vos agents travaillent dans ce dossier. Vous voyez chaque modification avant sa publication.",
-        "label": "Votre projet"
+        "label": "Votre projet",
+        "looking": "Recherche des projets sur lesquels vous avez travaillé…",
+        "foundNote": "Trouvés dans l’historique de vos agents sur cet ordinateur. Il reste ici."
       },
       "task": {
         "label": "Première tâche",
-        "own": "Ou écrivez la vôtre",
         "title": "Que doit-il faire en premier ?",
-        "subtitle": "Choisissez-en une ou écrivez la vôtre. Il commence dès que vous appuyez sur Démarrer."
+        "ideas": "Ou commencez par",
+        "subtitleSend": "Envoyez celle-ci ou écrivez la vôtre. Le travail commence quand vous cliquez sur Démarrer."
       },
       "tasks": {
         "planWithMe": "Demande-moi ce que je veux créer, puis écris un plan court.",
@@ -25551,7 +25553,37 @@
         "designSpacing": "Trouve les boutons et les espacements qui ne sont pas cohérents.",
         "depsProblems": "Vérifie quels paquets ont des failles de sécurité connues.",
         "depsSafe": "Liste les mises à jour que l’on peut faire sans risque aujourd’hui.",
-        "depsUnused": "Trouve les paquets que nous n’utilisons plus."
+        "depsUnused": "Trouve les paquets que nous n’utilisons plus.",
+        "pickUp": "Je travaillais en dernier sur « {{chat}} ». Vérifie ce qui est fait et dis-moi ce qu’il reste."
+      },
+      "preview": {
+        "recent": "Chats récents",
+        "bots": "Bots",
+        "projects": "Projets",
+        "noChats": "Vos chats apparaîtront ici.",
+        "reads": "Lit {{project}}",
+        "sets": "Prépare un espace de travail",
+        "asks": "Vous demande avant d’exécuter quoi que ce soit",
+        "works": "Exécute ce qu’il faut",
+        "shows": "Vous montre ce qu’il a trouvé"
+      },
+      "bots": {
+        "bugs": "Reproduit un bug et en trouve la cause.",
+        "reviews": "Lit vos pull requests et signale ce qui est risqué.",
+        "design": "Repère ce qui reste à peaufiner sur vos écrans.",
+        "packages": "Trouve les paquets obsolètes et planifie la mise à jour."
+      },
+      "tools": {
+        "title": "Qu’utilisez-vous déjà ?",
+        "subtitle": "Connectez-vous une fois et tous les agents de cet ordinateur pourront s’en servir.",
+        "label": "Vos outils",
+        "all": "Voir tous les outils",
+        "thisComputer": "cet ordinateur",
+        "github": "Connecter GitHub",
+        "connected": "Connecté",
+        "finish": "Terminer la connexion",
+        "used": "Dans votre projet",
+        "connect": "Connecter"
       }
     },
     "jiraUserPicker": {

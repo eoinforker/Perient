@@ -8,7 +8,16 @@ type OptionRowProps = Omit<React.ComponentProps<'button'>, 'title'> & {
   trailing?: React.ReactNode
 }
 
-/** One row on a setup card: a picture, what it is, and a line about it. */
+/** Setup rows sharing one outline. */
+export function OnboardingOptionList({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+      {children}
+    </div>
+  )
+}
+
+/** One row in a setup list: a picture, what it is, and a line about it. */
 export function OnboardingOptionRow({
   picture,
   title,
@@ -22,7 +31,7 @@ export function OnboardingOptionRow({
       type="button"
       {...props}
       className={cn(
-        'flex w-full min-w-0 items-center gap-3 rounded-lg border border-border px-3.5 py-3 text-left transition-colors outline-none hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60 data-[state=checked]:border-foreground/60 data-[state=checked]:bg-accent',
+        'flex w-full min-w-0 items-center gap-3 px-3.5 py-3 text-left transition-colors outline-none hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:opacity-60 data-[state=checked]:bg-accent',
         className
       )}
     >

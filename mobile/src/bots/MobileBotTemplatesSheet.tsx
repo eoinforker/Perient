@@ -126,7 +126,7 @@ export function MobileBotTemplatesSheet(props: {
                   key={template.id}
                   leading={
                     <MobileBotAvatar
-                      avatar={{ kind: 'mascot', id: template.mascot }}
+                      avatar={{ kind: 'mascot', id: template.mascot, color: template.color }}
                       size={AVATAR_SIZE}
                     />
                   }

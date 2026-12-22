@@ -4,6 +4,7 @@
 import type { AutomationEventSource } from '../automation-event-triggers'
 import type { BotMascotId } from '../bot-avatar'
 import { BOT_CREATED_KICKOFF } from '../bot-created-kickoff'
+import type { BOT_AVATAR_COLORS } from './bot-avatar-color'
 import type { BotPackageConnector } from './bot-package'
 import { BOT_SHARED_SETUP_FILE } from './bot-shared-from'
 import { BOT_TEMPLATES_CODING } from './bot-template-catalog/coding'
@@ -77,6 +78,8 @@ export type BotTemplate = {
   firstChat: string
   /** The picture a new bot from it starts with. */
   mascot: BotMascotId
+  /** The tile color behind it. */
+  color: (typeof BOT_AVATAR_COLORS)[number]
   watches: string
   does: string
   reports: string

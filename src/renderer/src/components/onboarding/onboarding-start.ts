@@ -25,7 +25,8 @@ export async function createOnboardingBot(
   template: BotTemplate,
   agent: TuiAgent,
   project: Repo,
-  task: string
+  task: string,
+  useHostMcpServers: boolean
 ): Promise<Bot | null> {
   if (!isBotAgent(agent)) {
     return null
@@ -45,7 +46,9 @@ export async function createOnboardingBot(
         templatePackages: true,
         templateNameShown: name
       }),
+      avatarColor: template.color,
       ...(projectId ? { projectId } : {}),
+      ...(useHostMcpServers ? { useHostMcpServers: true as const } : {}),
       firstMessage: task
     })
   } catch (error) {

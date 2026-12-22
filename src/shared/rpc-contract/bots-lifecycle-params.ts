@@ -72,6 +72,8 @@ export const BotCreate = lazyZodSchema(() =>
     takingOver: z.literal(true).optional(),
     /** The owner's first message, sent in place of Ceruden's kickoff so the bot starts on it. */
     firstMessage: z.string().trim().min(1).max(BOT_FIRST_MESSAGE_MAX).optional(),
+    /** Its chats also get this host's MCP servers from the first message on. Only a person sets it. */
+    useHostMcpServers: z.literal(true).optional(),
     /** What the new bot is for, from a template or a proposal: seeded into its SOUL.md before its first turn. */
     seed: BotProposalSeedSchema.optional(),
     /** The bot-create card the owner accepted: the proposing bot and that card's id. */
