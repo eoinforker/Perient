@@ -1362,7 +1362,13 @@
     "workspaceSpace.getAnalysisPage",
     "worktree.persistSortOrder",
     "worktree.releaseBotHome",
-    "worktree.resolveCallerParent"
+    "worktree.resolveCallerParent",
+    "agentPolicy.approvals.list",
+    "agentPolicy.approvals.resolve",
+    "agentPolicy.audit.page",
+    "agentPolicy.audit.verify",
+    "agentPolicy.get",
+    "agentPolicy.set"
   ],
   "hostWindow": {
     "refused": ["terminal.reveal"],

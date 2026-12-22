@@ -153,6 +153,11 @@ import {
 import { AgentLaunch, AgentLaunchReplay } from './agent-launch/agent-launch-params'
 import { AgentLaunchSettingsMutation } from './agent-launch/agent-launch-settings-params'
 import {
+  AgentApprovalResolve,
+  AgentAuditPage,
+  AgentPolicySet
+} from './agent-policy/agent-policy-params'
+import {
   AiVaultDeleteSessionParams,
   AiVaultListSessionsParams,
   AiVaultPrepareSessionHandoffParams,
@@ -1375,6 +1380,12 @@ export const RPC_PARAMS_BY_METHOD = {
   'agentHooks.getClaudeSideloadPolicy': null,
   'agentHooks.prepareCodexForWslPane': PrepareCodexForWslPaneParams,
   'agentHooks.status': null,
+  'agentPolicy.approvals.list': null,
+  'agentPolicy.approvals.resolve': AgentApprovalResolve,
+  'agentPolicy.audit.page': AgentAuditPage,
+  'agentPolicy.audit.verify': null,
+  'agentPolicy.get': null,
+  'agentPolicy.set': AgentPolicySet,
   'agentSession.accountUsage': OptionsParams,
   'agentSession.acknowledgeAttention': AcknowledgeAttentionParams,
   'agentSession.agents': AgentsParams,
