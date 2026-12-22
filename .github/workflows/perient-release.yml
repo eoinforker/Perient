@@ -454,6 +454,13 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Checkout release notes
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/release-notes
+          path: source
+
       - name: Download all platform artifacts
         uses: actions/download-artifact@v8
         with:
@@ -543,11 +550,15 @@ jobs:
             if [[ "$ALLOW_UNSIGNED" == "true" ]]; then
               notes="${notes} Built with allow_unsigned=true (unsigned alpha build)."
             fi
+            notes_file="$GITHUB_WORKSPACE/source/.github/release-notes/${RELEASE_TAG}.md"
+            if [[ -s "$notes_file" ]]; then
+              notes="$(cat "$notes_file")"
+            fi
             gh release create "$RELEASE_TAG" \
               --repo "$RELEASE_REPO" \
               --target "$GITHUB_SHA" \
               --draft \
-              --title "Ceruden ${RELEASE_TAG}" \
+              --title "Ceruden ${RELEASE_TAG#v}" \
               --notes "$notes"
           fi
 

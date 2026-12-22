@@ -1,4 +1,5 @@
-import { useCallback, useRef, useState, type MutableRefObject } from 'react'
+import { useCallback, useEffect, useRef, useState, type MutableRefObject } from 'react'
+import { appStoreActions } from '@/store/actions'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import type {
   BrowserAnnotateTool,
@@ -42,9 +43,11 @@ export function resolveStudioAnnotateMutex({
 
 /** Owns Studio open state, paired-web hiding, and mutual exclusion with Ceruden's grab/markup tools. */
 export function useBrowserPaneStudio({
+  isActive,
   isBlankTab,
   toolSwitch
 }: {
+  isActive: boolean
   isBlankTab: boolean
   toolSwitch: Pick<BrowserAnnotateToolSwitch, 'activeTool' | 'exit'>
 }): BrowserPaneStudioController {
@@ -75,6 +78,16 @@ export function useBrowserPaneStudio({
   if (open !== state.open || suppressedTool !== state.suppressedTool) {
     setState({ open, suppressedTool })
   }
+
+  const visible = open && isActive
+  // Why: first-run tips anchor to the browser toolbar, so they would sit over Studio's tabs.
+  useEffect(() => {
+    if (!visible) {
+      return
+    }
+    appStoreActions.setContextualToursBlockingSurfaceVisible(true)
+    return () => appStoreActions.setContextualToursBlockingSurfaceVisible(false)
+  }, [visible])
 
   const closeImmediate = useCallback(() => {
     setState((prev) =>
