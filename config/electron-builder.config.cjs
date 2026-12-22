@@ -450,6 +450,8 @@ module.exports = {
     '!resources/native-chat-visuals/**',
     // extraResources already ships plugin bytes; exclude source duplicates.
     '!resources/plugins/launch/**',
+    // People install these from the site.
+    '!resources/plugins/directory/**',
     // extraResources/afterPack copy pruned runtime deps to resources/node_modules; exclude node_modules from app.asar so CI does not duplicate unpruned deps.
     '!node_modules{,/**/*}',
     // CLI shim belongs beside resources/bin/ceruden.exe; unpacking source creates a second .cmd without its executable (#7351).

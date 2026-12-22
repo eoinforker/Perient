@@ -139,7 +139,7 @@ ceru plugin create ./my-theme --template theme --name "My theme"
 ceru plugin validate ./my-theme
 ```
 
-Load it while you work with **⋯ → Development folders** in the Plugins page. Changes show up right away. Our own plugins are in the [repository](https://github.com/eoinforker/ceruden/tree/main/plugins) and make good starting points.
+Load it while you work with **⋯ → Development folders** in the Plugins page. Changes show up right away. Our own plugins are in the [repository](https://github.com/eoinforker/ceruden/tree/main/resources/plugins/directory) and make good starting points.
 
 === terminal | Terminal
 A full terminal, with a few additions for working next to agents.

@@ -16,7 +16,7 @@
     "resources/plugins/declarative/*.mjs",
     "resources/plugins/declarative/ceruden.d.ts",
     "examples/plugins/*/dist/**",
-    "plugins/*/themes/**",
+    "resources/plugins/directory/*/themes/**",
     "docs/schemas/plugins/**/*.schema.json",
     "docs/reference/plugin-manifest.md",
     "docs/reference/plugin-catalog.md",

@@ -7,7 +7,7 @@ import { createHighlighter } from 'shiki'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const WEB = join(HERE, '..')
-const PLUGINS = join(WEB, '../../../plugins')
+const PLUGINS = join(WEB, '../../../resources/plugins/directory')
 const SITE = 'https://ceruden.com'
 const REPO = 'https://github.com/eoinforker/ceruden'
 const esc = (s) =>
@@ -269,7 +269,7 @@ const ACCESS = {
 }
 const WHERE = { themes: 'Choose it in <b>Settings → Appearance</b>.', panels: 'Open it from the right sidebar.', 'ember-icons': 'Choose it in <b>Settings → Appearance</b>.', 'more-languages': 'Open a matching file and it’s highlighted.' }
 for (const p of plugins) {
-  const address = `${REPO}/tree/main/plugins/${p.id}`
+  const address = `${REPO}/tree/main/resources/plugins/directory/${p.id}`
   const [access, detail] = ACCESS[p.kind !== 'panels' ? 'data' : p.worker ? 'worker' : 'panel']
   const own = p.author?.name ?? p.author
   const next = plugins[(ORDER.indexOf(p.id) + 1) % plugins.length]
