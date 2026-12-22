@@ -99,6 +99,11 @@ export type McpToolAnnotations = {
 }
 
 const READ_VERBS = /^(get|list|search|read|fetch|find|query|describe|view|show|lookup|count|check)$/
+const WRITE_VERBS =
+  /^(create|update|upsert|execute|exec|eval|add|write|insert|edit|modify|put|save|apply|assign|move|rename|upload|import|install|enable|disable|approve|submit|invoke|replace|resolve|toggle|grant|clear|reset|mutate)$/
+// These are also common nouns ("get_commit"), so they only decide when they come first.
+const LEADING_WRITE_VERBS =
+  /^(run|set|start|stop|restart|cancel|open|close|merge|commit|push|patch|deploy|copy|trigger|call|sync|mark)$/
 const DESTRUCTIVE_VERBS = /^(delete|remove|destroy|drop|purge|archive|erase|wipe|revoke|trash)$/
 const SEND_VERBS = /^(send|post|email|mail|message|publish|invite|reply|share|tweet|notify|dm)$/
 
@@ -110,7 +115,7 @@ function nameWords(name: string): string[] {
     .filter(Boolean)
 }
 
-/** Annotations win; else the tool name's verbs. Anything unrecognised counts as a write. */
+/** Annotations win; else the tool name's verbs. A name that is not plainly a read counts as a write. */
 export function classifyMcpTool(name: string, annotations?: McpToolAnnotations): ActionClass {
   if (annotations?.readOnlyHint === true) {
     return 'read'
@@ -128,7 +133,11 @@ export function classifyMcpTool(name: string, annotations?: McpToolAnnotations):
   if (words.some((word) => SEND_VERBS.test(word))) {
     return 'send-external'
   }
-  if (words.some((word) => READ_VERBS.test(word))) {
+  const isWrite = (word: string): boolean => WRITE_VERBS.test(word)
+  const first = words.find(
+    (word) => READ_VERBS.test(word) || isWrite(word) || LEADING_WRITE_VERBS.test(word)
+  )
+  if (first && READ_VERBS.test(first) && !words.some(isWrite)) {
     return 'read'
   }
   return 'write'

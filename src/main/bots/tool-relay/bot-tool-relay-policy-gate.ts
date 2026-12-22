@@ -31,7 +31,7 @@ function toolCallOf(message: JsonRpcRequest): ToolCall | null {
 
 /**
  * Checks each `tools/call` in the body. Returns true when the relay answered (some call was denied or
- * held), so the caller sends nothing upstream; false when every call may go through.
+ * held, or the body is unreadable), so the caller sends nothing upstream; false when every call may go through.
  */
 export async function gateRelayToolCalls(
   body: Buffer | undefined,
@@ -46,7 +46,16 @@ export async function gateRelayToolCalls(
   try {
     parsed = JSON.parse(body.toString('utf8'))
   } catch {
-    return false
+    // A body the policy can't read (compressed, UTF-16) could still hold a call its server understands.
+    res.writeHead(400, { 'content-type': 'application/json' })
+    res.end(
+      JSON.stringify({
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32700, message: 'The request body must be uncompressed UTF-8 JSON.' }
+      })
+    )
+    return true
   }
   const messages = (Array.isArray(parsed) ? parsed : [parsed]).filter(
     (entry): entry is JsonRpcRequest => !!entry && typeof entry === 'object'
