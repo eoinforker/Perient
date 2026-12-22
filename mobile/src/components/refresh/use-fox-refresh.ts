@@ -72,6 +72,7 @@ export function useFoxRefresh(list: NavBarScrollProps, refreshing: boolean): Fox
       ...list,
       ref: (node: unknown) => {
         list.ref(node)
+        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: React hands a list's ref only that list or null; NavBar types it unknown because the lists differ.
         listRef(node as Parameters<typeof listRef>[0])
         if (!node) {
           dragging.current = false
