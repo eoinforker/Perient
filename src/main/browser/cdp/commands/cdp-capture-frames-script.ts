@@ -148,3 +148,7 @@ export function buildElementCenterScript(selector: string): string {
     return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
   })()`
 }
+
+export function buildElementHoveredScript(selector: string): string {
+  return `Boolean(document.querySelector(${JSON.stringify(selector)})?.matches(':hover'))`
+}

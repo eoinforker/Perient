@@ -11,6 +11,7 @@ import { BrowserError } from '../../browser-error'
 import type { CdpCommandSender } from '../debugger/cdp-command-sender'
 import {
   buildElementCenterScript,
+  buildElementHoveredScript,
   buildHoldAnimationsScript,
   buildMeasureAnimationsScript,
   buildReleaseAnimationsScript,
@@ -120,6 +121,11 @@ async function pointAt(send: CdpCommandSender, selector: string, press: boolean)
   const point = Point.nullable().parse(await evaluate(send, buildElementCenterScript(selector)))
   if (!point) {
     throw new BrowserError('invalid_argument', `Nothing on the page matches ${selector}`)
+  }
+  // A pointer left there by the last capture would start no motion.
+  if (await evaluate(send, buildElementHoveredScript(selector))) {
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: -1, y: -1 })
+    await pause(SETTLE_MS)
   }
   await evaluate(send, buildHoldAnimationsScript(false))
   await send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...point })
@@ -247,7 +253,10 @@ export async function captureFramesWithCdp(
       await evaluate(send, buildSeekAnimationsScript(time))
       const frame = await capture({ format: 'png', clip: { ...crop, scale } })
       if (!frame) {
-        throw new BrowserError('browser_error', 'The browser page did not draw a frame.')
+        throw new BrowserError(
+          'browser_error',
+          'The browser page did not draw a frame. Bring its tab to the front and try again.'
+        )
       }
       frames.push(time)
       tiles.push(Buffer.from(frame.data, 'base64'))
