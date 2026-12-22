@@ -4,17 +4,17 @@
     {
       "pluginKey": "perient.perient-themes",
       "path": "perient.perient-themes",
-      "contentHash": "e45dfd82af006b052c5359410026bbae8bdcce21ad0152f484171c9941d1c46d"
+      "contentHash": "d747623918e2f87838fd33e0fba6ba83c179f1640f52bdfc1f26ade145db7a56"
     },
     {
       "pluginKey": "eoinforker.ceruden-github-vscode-theme",
       "path": "eoinforker.ceruden-github-vscode-theme",
-      "contentHash": "7e17af8557dd0163ee0bc74aca3a6eb227f00bdd4b2ca04a68d78d891a24afb3"
+      "contentHash": "5d37826b09779e4110ec35bce7416e592cc60e4a382032ffb16d5db01e8f82a5"
     },
     {
       "pluginKey": "eoinforker.ceruden-vscode-default-themes",
       "path": "eoinforker.ceruden-vscode-default-themes",
-      "contentHash": "ce11b29f4c21bedeaa3613e7ce9c4a6863f800e6945754ad1e36d04e24991139"
+      "contentHash": "27e2f8d9dc1d9349e89fca006144b6bc6fc7c23db4886bacbdcf2db8d1e69eee"
     }
   ]
 }
