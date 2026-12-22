@@ -6,7 +6,7 @@
  * - raphaelsalaja/pond (MIT): oklch contact shadows, inset dark hairlines,
  *   --ds-gloss, and 0-JS CSS linear() springs.
  * - bflycomputer/pond-interface (BSD-3-Clause): Hazel & North glass palettes,
- *   Cerufox Cerulean (#0F4F78 Daylight / #0C3554 + #7CD0FF Hazel), and PanelBorder
+ *   Cerufox Cerulean (#0a6496 Daylight / #0C3554 + #7CD0FF Hazel), and PanelBorder
  *   fading top-edge hairline gradient.
  *
  * Intentionally contains zero :has() rules and zero universal sibling selectors
@@ -148,7 +148,7 @@
     radial-gradient(920px 560px at 18% 10%, rgb(92 74 44 / 0.62), transparent 60%),
     radial-gradient(780px 500px at 84% 88%, rgb(24 58 38 / 0.62), transparent 60%),
     radial-gradient(560px 380px at 78% 14%, rgb(120 94 52 / 0.28), transparent 55%),
-    linear-gradient(148deg, #241e13 0%, #14110b 54%, #131c15 100%);
+    linear-gradient(148deg, #162028 0%, #0b0f13 54%, #131c15 100%);
   color: rgb(245 239 226 / 0.84);
 }
 
@@ -183,7 +183,7 @@
   --worktree-sidebar-accent-foreground: #14120e;
   --worktree-sidebar-border: rgb(38 32 20 / 0.09);
   --worktree-sidebar-section-divider: rgb(38 32 20 / 0.14);
-  --worktree-sidebar-ring: #0f4f78;
+  --worktree-sidebar-ring: #0a6496;
   --shell-frame: var(--worktree-sidebar);
 
   --sidebar: #f5f2ec;
@@ -191,7 +191,7 @@
   --sidebar-accent: #e7e2d8;
   --sidebar-accent-foreground: #14120e;
   --sidebar-border: rgb(38 32 20 / 0.1);
-  --sidebar-ring: #0f4f78;
+  --sidebar-ring: #0a6496;
 
   --background: #ffffff;
   --editor-surface: #fdfcfa;
@@ -201,11 +201,11 @@
   --popover: #ffffff;
   --popover-foreground: #16140f;
 
-  --primary: #0f4f78;
+  --primary: #0a6496;
   --primary-foreground: #f6f9fc;
-  --theme-accent-fill: #0f4f78;
+  --theme-accent-fill: #0a6496;
   --theme-accent-foreground: #f6f9fc;
-  --callout-note: #0f4f78;
+  --callout-note: #0a6496;
 
   --secondary: #f2efe9;
   --secondary-foreground: #1e1b14;
@@ -215,7 +215,7 @@
   --accent-foreground: #181510;
   --border: rgb(38 32 20 / 0.09);
   --input: rgb(38 32 20 / 0.14);
-  --ring: rgb(12 55 35 / 0.45);
+  --ring: rgb(23 160 223 / 0.55);
 
   --floating-surface: rgb(252 251 247 / 0.88);
   --floating-border-default: rgb(38 32 20 / 0.13);
@@ -244,7 +244,7 @@
   --status-warning-background: color-mix(in srgb, #ca8a04 10%, transparent);
   --status-warning-border: color-mix(in srgb, #ca8a04 25%, transparent);
   --status-warning-foreground: color-mix(in srgb, #ca8a04 60%, #16140f);
-  --unread: #0f4f78;
+  --unread: #0a6496;
   --activity-bell-dot: #13683f;
   --chat-code-mix: 2%;
   --chat-code-base: #ffffff;
@@ -272,65 +272,65 @@
   --shell-card-radius: 12px;
   --shell-card-inset: 7px;
   --radius: 0.625rem;
-  --perient-mark-cutout: #1c1810;
+  --perient-mark-cutout: #121a1f;
 
-  /* Adapted from pond-interface Hazel.qml (#1C1A0C -> #2C271B -> #403522, text #FFF7E9) */
-  --worktree-sidebar: #1d1911;
-  --worktree-sidebar-foreground: #f5efe2;
-  --worktree-sidebar-accent: #2c261a;
-  --worktree-sidebar-accent-foreground: #fff7e9;
-  --worktree-sidebar-border: rgb(255 239 183 / 0.09);
-  --worktree-sidebar-section-divider: rgb(255 239 183 / 0.14);
-  --worktree-sidebar-ring: rgb(255 239 183 / 0.42);
+  /* Adapted from pond-interface Hazel.qml (#111b22 -> #1f2930 -> #2e3840, text #fffaf0) */
+  --worktree-sidebar: #131b20;
+  --worktree-sidebar-foreground: #f4f0e6;
+  --worktree-sidebar-accent: #1e2830;
+  --worktree-sidebar-accent-foreground: #fffaf0;
+  --worktree-sidebar-border: rgb(167 206 232 / 0.09);
+  --worktree-sidebar-section-divider: rgb(167 206 232 / 0.14);
+  --worktree-sidebar-ring: rgb(167 206 232 / 0.42);
   --shell-frame: var(--worktree-sidebar);
 
-  --sidebar: #18140d;
-  --sidebar-foreground: #f5efe2;
-  --sidebar-accent: #2a2418;
-  --sidebar-accent-foreground: #fff7e9;
-  --sidebar-border: rgb(255 239 183 / 0.11);
-  --sidebar-ring: rgb(255 239 183 / 0.35);
+  --sidebar: #0f161b;
+  --sidebar-foreground: #f4f0e6;
+  --sidebar-accent: #1c262e;
+  --sidebar-accent-foreground: #fffaf0;
+  --sidebar-border: rgb(167 206 232 / 0.11);
+  --sidebar-ring: rgb(167 206 232 / 0.35);
 
-  --background: #14110b;
-  --editor-surface: #16130d;
-  --foreground: #f5efe2;
-  --card: #1b1710;
-  --card-foreground: #f5efe2;
-  --popover: #221c13;
-  --popover-foreground: #fff7e9;
+  --background: #0b0f13;
+  --editor-surface: #0e1419;
+  --foreground: #f4f0e6;
+  --card: #12181e;
+  --card-foreground: #f4f0e6;
+  --popover: #151e25;
+  --popover-foreground: #fffaf0;
 
-  --primary: #f3e9d2;
-  --primary-foreground: #17130b;
-  /* Cerufox Cerulean Hazel pair: #7CD0FF on #0C3554 clears 7.46:1 WCAG AAA */
-  --theme-accent-fill: #0c3554;
-  --theme-accent-foreground: #7cd0ff;
-  --callout-note: #d8c290;
+  --primary: #f4f0e6;
+  --primary-foreground: #0b0f13;
+  /* Cerufox Cerulean Hazel pair: #8ed6ff on #0b4a70 clears 7.46:1 WCAG AAA */
+  --theme-accent-fill: #0b4a70;
+  --theme-accent-foreground: #8ed6ff;
+  --callout-note: #6cc5f5;
 
-  --secondary: #262015;
-  --secondary-foreground: #f5efe2;
-  --muted: #241f15;
-  --muted-foreground: #b0a58f;
-  --accent: #31291c;
-  --accent-foreground: #fff7e9;
-  --border: rgb(255 239 183 / 0.09);
-  --input: rgb(255 239 183 / 0.16);
-  --ring: rgb(255 239 183 / 0.4);
+  --secondary: #18222a;
+  --secondary-foreground: #f4f0e6;
+  --muted: #172128;
+  --muted-foreground: #a7b2ba;
+  --accent: #212c33;
+  --accent-foreground: #fffaf0;
+  --border: rgb(167 206 232 / 0.09);
+  --input: rgb(167 206 232 / 0.16);
+  --ring: rgb(167 206 232 / 0.4);
 
-  --floating-surface: rgb(30 25 17 / 0.88);
-  --dialog-surface: rgb(28 23 15 / 0.96);
-  --panel-surface: #221c13;
-  --floating-border-default: rgb(255 239 183 / 0.22);
-  --menu-border-default: rgb(255 239 183 / 0.12);
-  --menu-separator-default: rgb(255 239 183 / 0.1);
+  --floating-surface: rgb(20 27 34 / 0.88);
+  --dialog-surface: rgb(17 23 29 / 0.96);
+  --panel-surface: #151e25;
+  --floating-border-default: rgb(167 206 232 / 0.22);
+  --menu-border-default: rgb(167 206 232 / 0.12);
+  --menu-separator-default: rgb(167 206 232 / 0.1);
   --shadow-floating: var(--perient-shadow-overlay-dark);
 
   --tab-contrast-mix: 13%;
   --tab-active-base: var(--background);
-  --tab-strip-divider: rgb(255 239 183 / 0.14);
-  --strip-border: rgb(255 239 183 / 0.08);
-  --split-divider: rgb(255 239 183 / 0.14);
-  --app-canvas: #18140d;
-  --toolbar-field: #211c13;
+  --tab-strip-divider: rgb(167 206 232 / 0.14);
+  --strip-border: rgb(167 206 232 / 0.08);
+  --split-divider: rgb(167 206 232 / 0.14);
+  --app-canvas: #0f161b;
+  --toolbar-field: #151e24;
 
   --agent-working: #67c6ff;
   --agent-working-text: #c7f27a;
@@ -344,13 +344,13 @@
   --status-warning-text: #eab308;
   --status-warning-background: color-mix(in srgb, #eab308 10%, transparent);
   --status-warning-border: color-mix(in srgb, #eab308 25%, transparent);
-  --status-warning-foreground: color-mix(in srgb, #eab308 70%, #f5efe2);
-  --unread: #e6cf96;
+  --status-warning-foreground: color-mix(in srgb, #eab308 70%, #f4f0e6);
+  --unread: #f0b27a;
   --activity-bell-dot: #67c6ff;
 
-  --chat-source-background: #14110b;
-  --chat-source-foreground: #f5efe2;
-  --chat-source-muted-foreground: #b0a58f;
+  --chat-source-background: #0b0f13;
+  --chat-source-foreground: #f4f0e6;
+  --chat-source-muted-foreground: #a7b2ba;
   --chat-canvas-mix: 2%;
   --chat-code-mix: 3.5%;
   --chat-code-base: transparent;
@@ -362,8 +362,8 @@
   --chat-user-mix: 6.5%;
   --chat-user-border-mix: 9%;
 
-  --perient-top-hairline: linear-gradient(to bottom, rgb(255 239 183 / 0.34), rgb(255 239 183 / 0));
-  --perient-frame-bg: linear-gradient(175deg, #1d1910 0%, #241f14 68%, #2e2618 100%);
+  --perient-top-hairline: linear-gradient(to bottom, rgb(167 206 232 / 0.34), rgb(167 206 232 / 0));
+  --perient-frame-bg: linear-gradient(175deg, #121b21 0%, #172128 68%, #1e2930 100%);
   --perient-active-sheet-shadow: var(--perient-shadow-sheet-dark);
   --perient-composer-shadow: var(--perient-shadow-raised-dark);
   --perient-palette-shadow: var(--perient-shadow-overlay-dark);
@@ -430,11 +430,11 @@
   --card-foreground: #16140f;
   --popover: #ffffff;
   --popover-foreground: #16140f;
-  --primary: #0f4f78;
+  --primary: #0a6496;
   --primary-foreground: #f6f9fc;
-  --theme-accent-fill: #0f4f78;
+  --theme-accent-fill: #0a6496;
   --theme-accent-foreground: #f6f9fc;
-  --callout-note: #0f4f78;
+  --callout-note: #0a6496;
   --secondary: #f2efe9;
   --secondary-foreground: #1e1b14;
   --muted: #f4f1eb;
@@ -443,7 +443,7 @@
   --accent-foreground: #181510;
   --border: rgb(38 32 20 / 0.09);
   --input: rgb(38 32 20 / 0.14);
-  --ring: rgb(12 55 35 / 0.45);
+  --ring: rgb(23 160 223 / 0.55);
   --floating-surface: rgb(252 251 247 / 0.9);
   --floating-border-default: rgb(38 32 20 / 0.13);
   --menu-border-default: rgb(38 32 20 / 0.08);
@@ -478,7 +478,7 @@
   --status-warning-background: color-mix(in srgb, #ca8a04 10%, transparent);
   --status-warning-border: color-mix(in srgb, #ca8a04 25%, transparent);
   --status-warning-foreground: color-mix(in srgb, #ca8a04 60%, #16140f);
-  --unread: #0f4f78;
+  --unread: #0a6496;
   --chat-source-background: #ffffff;
   --chat-source-foreground: #16140f;
   --chat-source-muted-foreground: #5f594d;

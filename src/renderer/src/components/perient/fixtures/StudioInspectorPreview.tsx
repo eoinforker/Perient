@@ -158,8 +158,8 @@ export function StudioInspectorPreview({
         <div
           className="flex h-7 items-center justify-center gap-1.5 rounded-lg text-2xs font-medium"
           style={{
-            backgroundColor: isDarkSheet ? '#f3e9d2' : '#0f4f78',
-            color: isDarkSheet ? '#17130b' : '#f6f9fc'
+            backgroundColor: isDarkSheet ? '#f4f0e6' : '#0a6496',
+            color: isDarkSheet ? '#0b0f13' : '#f6f9fc'
           }}
         >
           <Check className="size-3" />

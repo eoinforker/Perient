@@ -458,7 +458,7 @@
   }
 }
 
-/* Production Split Atelier: Daylight workspace sheet inside the Hazel dark frame.
+/* Production Split Atelier: Daylight workspace sheet inside the Night frame.
    Paired with Ceruden's native .nc-l variant on [data-workspace-shell-content]. */
 [data-workspace-shell-content][data-perient-split-sheet='true'] {
   color-scheme: light;
@@ -469,13 +469,13 @@
   --card-foreground: #16140f;
   --popover: #ffffff;
   --popover-foreground: #16140f;
-  --primary: #0f4f78;
+  --primary: #0a6496;
   --primary-foreground: #f6f9fc;
-  --theme-accent-fill: #0f4f78;
+  --theme-accent-fill: #0a6496;
   --theme-accent-foreground: #f6f9fc;
-  --perient-accent-fill: #0f4f78;
+  --perient-accent-fill: #0a6496;
   --perient-accent-foreground: #f6f9fc;
-  --callout-note: #0f4f78;
+  --callout-note: #0a6496;
   --secondary: #f2efe9;
   --secondary-foreground: #1e1b14;
   --muted: #f4f1eb;
@@ -485,7 +485,7 @@
   --accent-foreground: #181510;
   --border: rgb(38 32 20 / 0.09);
   --input: rgb(38 32 20 / 0.14);
-  --ring: rgb(12 55 35 / 0.45);
+  --ring: rgb(23 160 223 / 0.55);
   --floating-surface: rgb(252 251 247 / 0.9);
   --dialog-surface: rgb(255 255 255 / 0.96);
   --panel-surface: #ffffff;
@@ -543,7 +543,7 @@
   --status-warning-background: color-mix(in srgb, #ca8a04 10%, transparent);
   --status-warning-border: color-mix(in srgb, #ca8a04 25%, transparent);
   --status-warning-foreground: color-mix(in srgb, #ca8a04 60%, #16140f);
-  --unread: #0f4f78;
+  --unread: #0a6496;
   --chat-canvas-mix: 0%;
   --chat-sheet-mix: 0%;
   --chat-faint-mix: 100%;
@@ -590,38 +590,43 @@
 
 .dark [data-workspace-shell-content][data-perient-split-sheet='true'] {
   --shell-card-radius: 13px;
-  --sidebar-border: rgb(255 239 183 / 0.2);
-  --perient-sheet-shadow: 0 0 0 0.5px rgb(255 239 183 / 0.24), 0 14px 36px -12px rgb(0 0 0 / 0.52);
+  --sidebar-border: rgb(167 206 232 / 0.2);
+  --perient-sheet-shadow: 0 0 0 0.5px rgb(167 206 232 / 0.24), 0 14px 36px -12px rgb(0 0 0 / 0.52);
 }
 
 /* When the card starts below the header row in Split Atelier, the top strip stays on the dark frame. */
 .dark
   [data-workspace-shell-content][data-perient-split-sheet='true'][data-shell-card-below-header]
   :is([data-tab-group-strip-id][data-shell-top-strip], [data-creation-tab-strip]) {
-  --foreground: #f5efe2;
-  --muted-foreground: #b0a58f;
+  --foreground: #f4f0e6;
+  --muted-foreground: #a7b2ba;
   --tab-bar: initial;
   --tab-active-base: var(--shell-frame);
-  --tab-active: color-mix(in srgb, #f5efe2 13%, var(--shell-frame));
-  --tab-active-foreground: #fff7e9;
-  --tab-inactive-foreground: #b0a58f;
-  color: #f5efe2;
+  --tab-active: color-mix(in srgb, #f4f0e6 13%, var(--shell-frame));
+  --tab-active-foreground: #fffaf0;
+  --tab-inactive-foreground: #a7b2ba;
+  color: #f4f0e6;
 }
 
 /* Compact atmosphere swatch dots for PerientAtmosphereSwitcher (zero raw colors in TSX). */
 .perient-swatch-daylight {
   background: #f0ede6;
-  border: 1px solid #0f4f78;
+  border: 1px solid #0a6496;
+}
+
+.perient-swatch-night {
+  background: #131b20;
+  border: 1px solid #67c6ff;
 }
 
 .perient-swatch-hazel {
   background: #1d1911;
-  border: 1px solid #67c6ff;
+  border: 1px solid #d8c290;
 }
 
 .perient-swatch-split {
-  background: linear-gradient(90deg, #1d1911 50%, #ffffff 50%);
-  border: 1px solid #8a7f6c;
+  background: linear-gradient(90deg, #131b20 50%, #ffffff 50%);
+  border: 1px solid #7a8791;
 }
 
 .perient-swatch-north {

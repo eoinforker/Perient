@@ -33,8 +33,8 @@ export function useThemeLooks(
       community: t('components.onboarding.theme.looks.sourceCommunity', 'Terminal palette'),
       builtIn: (base: ThemeLookBase) =>
         base === 'dark'
-          ? t('components.onboarding.theme.looks.cerudenDark', 'Ceruden Dark')
-          : t('components.onboarding.theme.looks.cerudenLight', 'Ceruden Light')
+          ? t('components.onboarding.theme.looks.cerudenDark', 'Ceruden Night')
+          : t('components.onboarding.theme.looks.cerudenLight', 'Ceruden Daylight')
     }
     const build = (base: ThemeLookBase): ThemeLook[] =>
       buildThemeLooks({ base, pluginThemes, pluginTerminalThemes, baseline, labels }, t)

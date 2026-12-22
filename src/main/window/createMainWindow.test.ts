@@ -43,7 +43,7 @@ describe('resolveInitialWindowAppearance', () => {
     })
     expect(resolveInitialWindowAppearance(undefined, true)).toEqual({
       dark: true,
-      backgroundColor: '#14110b'
+      backgroundColor: '#0b0f13'
     })
     expect(
       resolveInitialWindowAppearance(
@@ -98,7 +98,7 @@ describe('resolveInitialWindowAppearance', () => {
         },
         true
       )
-    ).toEqual({ dark: true, backgroundColor: '#14110b' })
+    ).toEqual({ dark: true, backgroundColor: '#0b0f13' })
     expect(
       resolveInitialWindowAppearance(
         {
@@ -108,6 +108,6 @@ describe('resolveInitialWindowAppearance', () => {
         },
         true
       )
-    ).toEqual({ dark: true, backgroundColor: '#14110b' })
+    ).toEqual({ dark: true, backgroundColor: '#0b0f13' })
   })
 })

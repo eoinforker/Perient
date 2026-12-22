@@ -23026,8 +23026,8 @@
           "lightLook": "Light look",
           "lightLooks": "Light looks",
           "next": "More looks",
-          "cerudenDark": "Ceruden Dark",
-          "cerudenLight": "Ceruden Light",
+          "cerudenDark": "Ceruden Night",
+          "cerudenLight": "Ceruden Daylight",
           "previous": "Previous looks",
           "showsWhenDark": "Shows when your system is dark",
           "showsWhenLight": "Shows when your system is light",
@@ -36172,7 +36172,8 @@
       "moreActiveLabel": "{{name}} · More atmospheres",
       "lightGroup": "Light",
       "darkGroup": "Dark",
-      "matchSystem": "Match system"
+      "matchSystem": "Match system",
+      "night": "Night"
     },
     "import": {
       "sourceAuto": "Auto-detect",

@@ -42,6 +42,8 @@ function atmosphereLabel(id: PerientAtmosphereId, t: Translate): string {
   switch (id) {
     case 'daylight':
       return t('perient.atmosphere.daylight', 'Daylight')
+    case 'night':
+      return t('perient.atmosphere.night', 'Night')
     case 'hazel':
       return t('perient.atmosphere.hazel', 'Hazel')
     case 'split':
@@ -61,6 +63,8 @@ function swatchClass(id: PerientAtmosphereId): string {
   switch (id) {
     case 'daylight':
       return 'perient-swatch-daylight'
+    case 'night':
+      return 'perient-swatch-night'
     case 'hazel':
       return 'perient-swatch-hazel'
     case 'split':

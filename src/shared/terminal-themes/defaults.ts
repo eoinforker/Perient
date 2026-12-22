@@ -1,6 +1,32 @@
 import type { TerminalThemeMap } from './types'
 
 export const DEFAULT_TERMINAL_THEMES: TerminalThemeMap = {
+  // Same palette as the bundled Night theme, so a fresh terminal matches the app around it.
+  'Ceruden Night': {
+    foreground: '#f4f0e6',
+    background: '#0b0f13',
+    cursor: '#f4f0e6',
+    cursorAccent: '#0b0f13',
+    selectionBackground: '#1f4a66',
+    selectionForeground: '#fffaf0',
+    black: '#1d282f',
+    red: '#e07a70',
+    green: '#95cc76',
+    yellow: '#d8b774',
+    blue: '#5fb8ea',
+    magenta: '#c99ac7',
+    cyan: '#82bab0',
+    white: '#c6d3dd',
+    brightBlack: '#7c8891',
+    brightRed: '#f29a90',
+    brightGreen: '#b5e48c',
+    brightYellow: '#edd295',
+    brightBlue: '#8ed6ff',
+    brightMagenta: '#dfb7dd',
+    brightCyan: '#a2d4cb',
+    brightWhite: '#fffaf0'
+  },
+
   // Most colors come from Ghostty. Ceruden raises dark selection contrast because Ghostty's
   // original #3e4451 blends into Codex-style gray instruction blocks.
   'Ghostty Default Style Dark': {

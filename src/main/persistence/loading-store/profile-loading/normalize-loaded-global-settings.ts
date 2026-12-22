@@ -28,6 +28,7 @@ import {
   normalizeLoadedWorkspaceDirSetting,
   stripRetiredGlobalSettings
 } from '../../applying-settings/terminal-settings-migrations'
+import { migrateTerminalDarkThemeDefault } from '../../applying-settings/terminal-theme-default-migration'
 import { readLegacySidekickFlag } from '../../applying-settings/onboarding-normalization'
 import { normalizeDefaultTuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent-selection'
 import { normalizeDefaultWorktreeHostId } from '../../../../shared/execution-host/default-worktree-host'
@@ -143,6 +144,7 @@ export function normalizeLoadedGlobalSettings(
     ...normalizeUsageLimitAutoContinueDefaultOn(parsed.settings),
     ...migratedNestedWorkerMaxDepth,
     ...migratedTerminalCursorStyle,
+    ...migrateTerminalDarkThemeDefault(parsed.settings),
     terminalLineHeight: migratedTerminalLineHeight,
     ...migratedTerminalFontWeight,
     ...migratedTerminalAttentionNotice,

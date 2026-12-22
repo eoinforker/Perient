@@ -1,7 +1,6 @@
 import { execFile } from 'node:child_process'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { createServer, type Server } from 'node:http'
-import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
@@ -43,8 +42,11 @@ class StandInBoat {
   }
 
   get base(): string {
-    // SAFETY: a listening TCP server's address is always an AddressInfo.
-    return `http://127.0.0.1:${(this.server.address() as AddressInfo).port}`
+    const address = this.server.address()
+    if (!address || typeof address === 'string') {
+      throw new Error('stand-in server is not listening')
+    }
+    return `http://127.0.0.1:${address.port}`
   }
 
   private async answer(

@@ -3,6 +3,7 @@ import type { GlobalSettings } from '../../../shared/settings/global-settings-ty
 // Each setting whose default flipped once, paired with its one-shot migration guard.
 const DEFAULT_ON_MIGRATION_GUARDS = [
   ['terminalTuiScrollSensitivity', 'terminalTuiScrollSensitivityDefaultedToOne'],
+  ['terminalThemeDark', 'terminalThemeDarkDefaultedToNight'],
   ['autoRenameBranchFromWork', 'autoRenameBranchFromWorkDefaultedOn'],
   ['pluginSystemEnabled', 'pluginSystemDefaultedOn'],
   ['nestedWorkerMaxDepth', 'nestedWorkerMaxDepthDefaultedToFour'],

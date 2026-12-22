@@ -11,11 +11,11 @@ export function CritiqueScoreStrip({ variant }: { variant: PreviewVariantId }): 
   const isDark = variant === 'baseline-dark' || variant === 'hazel' || variant === 'north'
   const isHazel = variant === 'hazel'
   const isNorth = variant === 'north'
-  const pillBg = isHazel ? 'rgb(12 53 84 / 0.85)' : isNorth ? 'rgb(21 64 77 / 0.85)' : '#0f4f78'
+  const pillBg = isHazel ? 'rgb(11 74 112 / 0.85)' : isNorth ? 'rgb(21 64 77 / 0.85)' : '#0a6496'
   const pillFg = isHazel ? '#67c6ff' : isNorth ? '#c8f0fc' : '#f6f9fc'
-  const cardBg = isHazel ? '#1b1710' : isNorth ? '#101d22' : isDark ? '#171717' : '#faf8f3'
+  const cardBg = isHazel ? '#12181e' : isNorth ? '#101d22' : isDark ? '#12181c' : '#faf8f3'
   const border = isHazel
-    ? 'rgb(255 239 183 / 0.12)'
+    ? 'rgb(167 206 232 / 0.12)'
     : isNorth
       ? 'rgb(153 218 238 / 0.14)'
       : isDark

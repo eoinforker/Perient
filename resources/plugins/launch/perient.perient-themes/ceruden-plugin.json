@@ -5,7 +5,7 @@
   "name": "Ceruden Themes",
   "version": "1.0.0",
   "execution": "data",
-  "description": "Six contrast-verified Ceruden app and terminal themes: Daylight, Hazel, North, Wisteria, Paper, and Moss.",
+  "description": "Seven contrast-verified Ceruden app and terminal themes: Daylight, Night, Hazel, North, Wisteria, Paper, and Moss.",
   "license": "MIT AND BSD-3-Clause AND Apache-2.0",
   "engines": {
     "ceruden": ">=1.4.245"
@@ -16,6 +16,11 @@
         "id": "perient-daylight",
         "title": "Ceruden Daylight",
         "path": "themes/perient-daylight.json"
+      },
+      {
+        "id": "perient-night",
+        "title": "Ceruden Night",
+        "path": "themes/perient-night.json"
       },
       {
         "id": "perient-hazel",
@@ -48,6 +53,11 @@
         "id": "perient-daylight",
         "title": "Ceruden Daylight",
         "path": "terminal/perient-daylight.json"
+      },
+      {
+        "id": "perient-night",
+        "title": "Ceruden Night",
+        "path": "terminal/perient-night.json"
       },
       {
         "id": "perient-hazel",

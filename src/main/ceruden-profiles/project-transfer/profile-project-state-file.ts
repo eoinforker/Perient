@@ -131,6 +131,7 @@ export function normalizeProfileProjectState(parsed: Partial<PersistedState>): P
     uiLanguagePortugueseMigrationApplied: _migrationApplied,
     nestedWorkerMaxDepthDefaultedToFour: _depthMigrated,
     nativeChatAutoContinueAfterUsageLimitDefaultedOn: _autoContinueMigrated,
+    terminalThemeDarkDefaultedToNight: _nightTerminalMigrated,
     artifactSharingEnabled: _artifactSharingEnabled,
     // The loader derives floatingTerminalEnabled from these two and the cohort, so a missing value
     // must stay missing instead of becoming the new default's false.

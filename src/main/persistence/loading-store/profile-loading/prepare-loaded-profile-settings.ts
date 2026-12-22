@@ -99,8 +99,11 @@ export function prepareLoadedProfileSettings(
   if (parsed.settings?.experimentalWslHostsDefaultedOn !== true) {
     markNeedsSave()
   }
-  // normalizeLoadedGlobalSettings applies the usage-limit continue flip; this saves its stamp.
-  if (parsed.settings?.nativeChatAutoContinueAfterUsageLimitDefaultedOn !== true) {
+  // normalizeLoadedGlobalSettings applies these two flips; this saves their stamps.
+  if (
+    parsed.settings?.nativeChatAutoContinueAfterUsageLimitDefaultedOn !== true ||
+    parsed.settings?.terminalThemeDarkDefaultedToNight !== true
+  ) {
     markNeedsSave()
   }
   const migratedNestedWorkerMaxDepth = migrateNestedWorkerMaxDepthDefault(parsed.settings)
@@ -159,12 +162,9 @@ export function prepareLoadedProfileSettings(
   if (migratePrimarySelectionPlatformDefault || stampPrimarySelectionTerminalDefaults) {
     markNeedsSave()
   }
-  if (!visibleTaskProvidersDefaultedForJira) {
-    markNeedsSave()
-  }
   const claudeAgentTeamsDefaultDisabledMigrated =
     parsed.settings?.claudeAgentTeamsDefaultDisabledMigrated === true
-  if (!claudeAgentTeamsDefaultDisabledMigrated) {
+  if (!visibleTaskProvidersDefaultedForJira || !claudeAgentTeamsDefaultDisabledMigrated) {
     markNeedsSave()
   }
   const migratedDisabledTuiAgents = normalizeDisabledTuiAgents(parsed.settings?.disabledTuiAgents)

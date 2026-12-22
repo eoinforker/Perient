@@ -56,14 +56,14 @@ const SAMPLE_SELECTED: SelectedElementSnapshot = {
     letterSpacing: '-0.01em',
     textAlign: 'center',
     color: '#f6f9fc',
-    backgroundColor: '#0f4f78',
+    backgroundColor: '#0a6496',
     opacity: '1',
     borderTopWidth: '0px',
     borderRightWidth: '0px',
     borderBottomWidth: '0px',
     borderLeftWidth: '0px',
     borderStyle: 'none',
-    borderColor: '#0f4f78',
+    borderColor: '#0a6496',
     borderRadius: '999px',
     boxShadow: '0 2px 6px oklch(0 0 0 / 0.16)'
   }

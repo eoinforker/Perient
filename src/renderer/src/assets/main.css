@@ -97,6 +97,7 @@
   --color-chat-diff-removed: var(--chat-diff-removed);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-switch-on: var(--switch-on);
   --color-brand-mark: var(--brand-mark);
   --color-brand-mark-foreground: var(--brand-mark-foreground);
   --color-discord-mention: var(--discord-mention);
@@ -329,7 +330,7 @@
   --ceruden-security-card-foreground: #16140f;
   --ceruden-security-popover: #ffffff;
   --ceruden-security-popover-foreground: #16140f;
-  --ceruden-security-primary: #0f4f78;
+  --ceruden-security-primary: #0a6496;
   --ceruden-security-primary-foreground: #f6f9fc;
   --ceruden-security-secondary: #f2efe9;
   --ceruden-security-secondary-foreground: #1e1b14;
@@ -339,7 +340,7 @@
   --ceruden-security-accent-foreground: #181510;
   --ceruden-security-border: rgb(38 32 20 / 0.09);
   --ceruden-security-input: rgb(38 32 20 / 0.14);
-  --ceruden-security-ring: rgb(12 55 35 / 0.45);
+  --ceruden-security-ring: rgb(23 160 223 / 0.55);
   --ceruden-security-floating-surface: rgb(252 251 247 / 0.88);
   --ceruden-security-dialog-surface: rgb(255 255 255 / 0.96);
   --background: #ffffff;
@@ -367,6 +368,7 @@
   --card: #fcfbf8;
   --card-foreground: #16140f;
   /* Why: another product's logo is drawn for a white backdrop in both themes. */
+  --switch-on: #0a76aa;
   --brand-mark: #fff;
   --brand-mark-foreground: #0a0a0a;
   /* Why: Discord's mention chip tint and label, paired for contrast in both themes. */
@@ -385,7 +387,7 @@
   --menu-border-default: rgb(38 32 20 / 0.08);
   --menu-separator-default: rgb(38 32 20 / 0.08);
   --shadow-floating: var(--perient-shadow-overlay);
-  --primary: #0f4f78;
+  --primary: #0a6496;
   --primary-foreground: #f6f9fc;
   --secondary: #f2efe9;
   --secondary-foreground: #1e1b14;
@@ -396,7 +398,7 @@
   --accent-foreground: #181510;
   --border: rgb(38 32 20 / 0.09);
   --input: rgb(38 32 20 / 0.14);
-  --ring: rgb(12 55 35 / 0.45);
+  --ring: rgb(23 160 223 / 0.55);
   --terminal-pane-locate: var(--color-blue-600);
   --ai-action-accent: var(--color-violet-500);
   /* Use one question hue across surfaces, distinct from working-green. */
@@ -411,7 +413,7 @@
   --question-card-border-mix: 14%;
   --question-option-border-mix: 16%;
   /* A finished agent result the user hasn't seen. */
-  --unread: #0f4f78;
+  --unread: #0a6496;
   /* The unread dot on an inverted surface (tips): blue-500 keeps 3:1 on both the near-black and near-white inverse. */
   --unread-inverse: var(--color-blue-500);
   /* The amber unread bell, shared by both themes. */
@@ -433,7 +435,7 @@
   --worktree-sidebar-accent-foreground: #14120e;
   --worktree-sidebar-border: rgb(38 32 20 / 0.09);
   --worktree-sidebar-section-divider: rgb(38 32 20 / 0.14);
-  --worktree-sidebar-ring: #0f4f78;
+  --worktree-sidebar-ring: #0a6496;
   /* Popped-out sidebar marker rows: foreground mix percentages keeping name >= 4.5:1 and secondary >= 3:1. */
   --window-marker-name-mix: 58%;
   --window-marker-secondary-mix: 50%;
@@ -443,12 +445,12 @@
   --sidebar-seam-border: none;
   --sidebar: #f5f2ec;
   --sidebar-foreground: #191712;
-  --sidebar-primary: #0f4f78;
+  --sidebar-primary: #0a6496;
   --sidebar-primary-foreground: #f6f9fc;
   --sidebar-accent: #e7e2d8;
   --sidebar-accent-foreground: #14120e;
   --sidebar-border: rgb(38 32 20 / 0.1);
-  --sidebar-ring: #0f4f78;
+  --sidebar-ring: #0a6496;
   --terminal-pane-title-on-dark-fg: rgb(255 255 255 / 0.49);
   --terminal-pane-title-on-dark-active-fg: rgb(255 255 255 / 0.58);
   --terminal-pane-title-on-dark-input-fg: rgb(255 255 255 / 0.7);
@@ -517,10 +519,10 @@
   --strip-border: rgb(38 32 20 / 0.07);
 }
 
-/* Built-in Cerufox Daylight cerulean accent pair (#0f4f78 / #f6f9fc = 8.25:1 AAA), scoped off plugin themes so
+/* Built-in Cerufox Daylight cerulean accent pair (#0a6496 / #f6f9fc = 6.07:1 AA), scoped off plugin themes so
    --theme-accent-foreground stays paired with --callout-note for plugin contrast fallbacks. */
 :root:not([data-plugin-app-theme]) {
-  --perient-accent-fill: #0f4f78;
+  --perient-accent-fill: #0a6496;
   --perient-accent-foreground: #f6f9fc;
 }
 
@@ -536,29 +538,29 @@
 }
 
 .dark {
-  --perient-mark-cutout: #1c1810;
-  --ceruden-security-background: #14110b;
-  --ceruden-security-foreground: #f5efe2;
-  --ceruden-security-card: #1b1710;
-  --ceruden-security-card-foreground: #f5efe2;
-  --ceruden-security-popover: #221c13;
-  --ceruden-security-popover-foreground: #fff7e9;
-  --ceruden-security-primary: #f3e9d2;
-  --ceruden-security-primary-foreground: #17130b;
-  --ceruden-security-secondary: #262015;
-  --ceruden-security-secondary-foreground: #f5efe2;
-  --ceruden-security-muted: #241f15;
-  --ceruden-security-muted-foreground: #b0a58f;
-  --ceruden-security-accent: #31291c;
-  --ceruden-security-accent-foreground: #fff7e9;
-  --ceruden-security-border: rgb(255 239 183 / 0.09);
-  --ceruden-security-input: rgb(255 239 183 / 0.16);
-  --ceruden-security-ring: rgb(255 239 183 / 0.4);
-  --ceruden-security-floating-surface: rgb(30 25 17 / 0.88);
-  --ceruden-security-dialog-surface: rgb(28 23 15 / 0.96);
-  --background: #14110b;
-  --editor-surface: #16130d;
-  --foreground: #f5efe2;
+  --perient-mark-cutout: #121a1f;
+  --ceruden-security-background: #0b0f13;
+  --ceruden-security-foreground: #f4f0e6;
+  --ceruden-security-card: #12181e;
+  --ceruden-security-card-foreground: #f4f0e6;
+  --ceruden-security-popover: #151e25;
+  --ceruden-security-popover-foreground: #fffaf0;
+  --ceruden-security-primary: #f4f0e6;
+  --ceruden-security-primary-foreground: #0b0f13;
+  --ceruden-security-secondary: #18222a;
+  --ceruden-security-secondary-foreground: #f4f0e6;
+  --ceruden-security-muted: #172128;
+  --ceruden-security-muted-foreground: #a7b2ba;
+  --ceruden-security-accent: #212c33;
+  --ceruden-security-accent-foreground: #fffaf0;
+  --ceruden-security-border: rgb(167 206 232 / 0.09);
+  --ceruden-security-input: rgb(167 206 232 / 0.16);
+  --ceruden-security-ring: rgb(58 178 235 / 0.6);
+  --ceruden-security-floating-surface: rgb(20 27 34 / 0.88);
+  --ceruden-security-dialog-surface: rgb(17 23 29 / 0.96);
+  --background: #0b0f13;
+  --editor-surface: #0e1419;
+  --foreground: #f4f0e6;
   --chat-canvas-mix: 2%;
   --chat-foreground-mix: 88%;
   --chat-strong-mix: 98%;
@@ -576,34 +578,35 @@
   --chat-composer-border-mix: 12%;
   --chat-selection-mix: 40%;
   --chat-content-max-width: 46rem;
-  --card: #1b1710;
-  --card-foreground: #f5efe2;
+  --card: #12181e;
+  --card-foreground: #f4f0e6;
+  --switch-on: #0f86bd;
   --brand-mark: #fff;
   --brand-mark-foreground: #0a0a0a;
   --discord-mention: rgb(88 101 242 / 0.2);
   --discord-mention-foreground: #a5b0ff;
-  --popover: #221c13;
-  --popover-foreground: #fff7e9;
-  --floating-surface: rgb(30 25 17 / 0.88);
-  --dialog-surface: rgb(28 23 15 / 0.96);
-  --panel-surface: #221c13;
-  --floating-border-default: rgb(255 239 183 / 0.22);
-  --panel-border-default: rgb(255 239 183 / 0.24);
-  --menu-border-default: rgb(255 239 183 / 0.12);
-  --menu-separator-default: rgb(255 239 183 / 0.1);
+  --popover: #151e25;
+  --popover-foreground: #fffaf0;
+  --floating-surface: rgb(20 27 34 / 0.88);
+  --dialog-surface: rgb(17 23 29 / 0.96);
+  --panel-surface: #151e25;
+  --floating-border-default: rgb(167 206 232 / 0.22);
+  --panel-border-default: rgb(167 206 232 / 0.24);
+  --menu-border-default: rgb(167 206 232 / 0.12);
+  --menu-separator-default: rgb(167 206 232 / 0.1);
   --shadow-floating: var(--perient-shadow-overlay);
-  --primary: #f3e9d2;
-  --primary-foreground: #17130b;
-  --secondary: #262015;
-  --secondary-foreground: #f5efe2;
-  --muted: #241f15;
-  --muted-foreground: #b0a58f;
+  --primary: #f4f0e6;
+  --primary-foreground: #0b0f13;
+  --secondary: #18222a;
+  --secondary-foreground: #f4f0e6;
+  --muted: #172128;
+  --muted-foreground: #a7b2ba;
   --quiet-banner-surface: color-mix(in srgb, var(--muted) 36%, var(--background));
-  --accent: #31291c;
-  --accent-foreground: #fff7e9;
-  --border: rgb(255 239 183 / 0.09);
-  --input: rgb(255 239 183 / 0.16);
-  --ring: rgb(255 239 183 / 0.4);
+  --accent: #212c33;
+  --accent-foreground: #fffaf0;
+  --border: rgb(167 206 232 / 0.09);
+  --input: rgb(167 206 232 / 0.16);
+  --ring: rgb(58 178 235 / 0.6);
   --terminal-pane-locate: var(--color-blue-400);
   --ai-action-accent: var(--color-violet-400);
   --agent-question: #f09e65;
@@ -612,9 +615,9 @@
   --agent-question-text: #f6b586;
   --question-card-border-mix: 16%;
   --question-option-border-mix: 12%;
-  --unread: #e6cf96;
+  --unread: #f0b27a;
   --activity-bell-dot: #67c6ff;
-  --workspace-status-done: #c7a594;
+  --workspace-status-done: #93a7b5;
   --workspace-status-review: #16a34a;
   --workspace-status-progress: #d4a300;
   --chart-1: var(--color-blue-300);
@@ -622,28 +625,28 @@
   --chart-3: var(--color-blue-600);
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
-  /* Warm walnut worktree sidebar framing the deeper Hazel workspace canvas. */
-  --worktree-sidebar: #1d1911;
-  --worktree-sidebar-foreground: #f5efe2;
-  --worktree-sidebar-accent: #2c261a;
-  --worktree-sidebar-accent-foreground: #fff7e9;
-  --worktree-sidebar-border: rgb(255 239 183 / 0.09);
-  --worktree-sidebar-section-divider: rgb(255 239 183 / 0.14);
-  --worktree-sidebar-ring: rgb(255 239 183 / 0.42);
+  /* Night worktree sidebar framing the deeper workspace canvas. */
+  --worktree-sidebar: #131b20;
+  --worktree-sidebar-foreground: #f4f0e6;
+  --worktree-sidebar-accent: #1e2830;
+  --worktree-sidebar-accent-foreground: #fffaf0;
+  --worktree-sidebar-border: rgb(167 206 232 / 0.09);
+  --worktree-sidebar-section-divider: rgb(167 206 232 / 0.14);
+  --worktree-sidebar-ring: rgb(58 178 235 / 0.6);
   --window-marker-name-mix: 53.5%;
   --window-marker-secondary-mix: 46.5%;
   --window-marker-hover-name-mix: 92%;
   --window-marker-hover-secondary-mix: 78%;
   --window-marker-hover-bg-mix: 5.5%;
   --sidebar-seam-border: none;
-  --sidebar: #18140d;
-  --sidebar-foreground: #f5efe2;
-  --sidebar-primary: #0c3554;
-  --sidebar-primary-foreground: #7cd0ff;
-  --sidebar-accent: #2a2418;
-  --sidebar-accent-foreground: #fff7e9;
-  --sidebar-border: rgb(255 239 183 / 0.11);
-  --sidebar-ring: rgb(255 239 183 / 0.35);
+  --sidebar: #0f161b;
+  --sidebar-foreground: #f4f0e6;
+  --sidebar-primary: #0b4a70;
+  --sidebar-primary-foreground: #8ed6ff;
+  --sidebar-accent: #1c262e;
+  --sidebar-accent-foreground: #fffaf0;
+  --sidebar-border: rgb(167 206 232 / 0.11);
+  --sidebar-ring: rgb(58 178 235 / 0.6);
   --terminal-pane-title-on-dark-fg: rgb(255 255 255 / 0.49);
   --terminal-pane-title-on-dark-active-fg: rgb(255 255 255 / 0.58);
   --terminal-pane-title-on-dark-input-fg: rgb(255 255 255 / 0.7);
@@ -675,9 +678,9 @@
   --annotation-highlight: #fbbf24;
   --markdown-search-match: #facc15;
   --markdown-search-match-active: #fb923c;
-  /* Warm neutral line clearing 3:1 against --card (#1b1710). */
-  --split-divider: #7c7465;
-  --split-divider-hover: #a59b87;
+  /* Cool neutral line clearing 3:1 against --card (#12181e). */
+  --split-divider: #6b7780;
+  --split-divider-hover: #919ea8;
   --split-divider-hover-line-mix: 100%;
   --split-divider-hover-band-mix: 14%;
   --tab-contrast-mix: 13%;
@@ -688,7 +691,7 @@
   );
   --tab-decoration-deleted: color-mix(in srgb, white 35%, var(--git-decoration-deleted));
   --pill-hover-mix: 6%;
-  --tab-strip-divider: rgb(255 239 183 / 0.14);
+  --tab-strip-divider: rgb(167 206 232 / 0.14);
   --pill-active-unfocused-mix: 30%;
   --strip-bg-unfocused-group: color-mix(in srgb, var(--tab-active-base) 55%, var(--background));
   --pill-active-bg-unfocused-group: color-mix(
@@ -696,16 +699,24 @@
     var(--tab-active) var(--pill-active-unfocused-mix),
     var(--strip-bg-unfocused-group)
   );
-  --app-canvas: var(--tab-bar, #18140d);
-  --toolbar-field: #211c13;
-  --strip-border: rgb(255 239 183 / 0.08);
+  --app-canvas: var(--tab-bar, #0f161b);
+  --toolbar-field: #151e24;
+  --strip-border: rgb(167 206 232 / 0.08);
 }
 
-/* Built-in Cerufox Hazel cerulean accent pair (#0c3554 / #7cd0ff = 7.46:1 AAA), scoped off plugin themes. */
+/* Built-in Cerufox Night cerulean accent pair (#0b4a70 / #8ed6ff = 5.93:1 AA), scoped off plugin themes. */
 :root.dark:not([data-plugin-app-theme]),
 :root:not([data-plugin-app-theme]) .dark {
-  --perient-accent-fill: #0c3554;
-  --perient-accent-foreground: #7cd0ff;
+  --perient-accent-fill: #0b4a70;
+  --perient-accent-foreground: #8ed6ff;
+}
+
+/* The app icon's tile. Fixed colours: it is the logo, not chrome, so themes leave it alone. */
+.brand-tile {
+  background: linear-gradient(160deg, #45c0f3, #17a0df 48%, #0a76aa);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 12px 32px -10px rgb(23 160 223 / 0.55);
 }
 
 /* Status and diff colors follow the chat scheme without copying the app palette. */

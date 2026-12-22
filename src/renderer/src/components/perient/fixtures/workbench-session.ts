@@ -231,7 +231,7 @@ export const VARIANT_META: Record<
     badge: 'MIX 1 · LIGHT (A + B)',
     title: 'Ceruden Daylight',
     subtitle:
-      'Same Ceruden DOM · Warm alabaster-stone frame + Pond oklch shadows + Cerufox Cerulean #0F4F78 accent',
+      'Same Ceruden DOM · Warm alabaster-stone frame + Pond oklch shadows + Cerufox Cerulean #0a6496 accent',
     themed: true,
     isLightStage: true
   },

@@ -13,9 +13,9 @@ const BRIDGE_ROOT_ATTR = 'data-perient-studio-ui'
 
 const BRIDGE_CSS = [
   '.ps-box{position:fixed;pointer-events:none;z-index:2147483645;box-sizing:border-box;display:none;}',
-  '.ps-hover{border:1px solid #0f4f78;background:rgba(12,55,35,0.06);}',
-  '.ps-select{border:1.5px solid #0f4f78;box-shadow:0 0 0 1px rgba(255,255,255,0.75);}',
-  '.ps-tag{position:absolute;top:-19px;left:-1px;background:#0f4f78;color:#f6f9fc;font:600 10px/1.2 ui-monospace,monospace;padding:2px 5px;border-radius:3px;white-space:nowrap;}',
+  '.ps-hover{border:1px solid #0a6496;background:rgba(12,55,35,0.06);}',
+  '.ps-select{border:1.5px solid #0a6496;box-shadow:0 0 0 1px rgba(255,255,255,0.75);}',
+  '.ps-tag{position:absolute;top:-19px;left:-1px;background:#0a6496;color:#f6f9fc;font:600 10px/1.2 ui-monospace,monospace;padding:2px 5px;border-radius:3px;white-space:nowrap;}',
   '.ps-guide{position:fixed;pointer-events:none;z-index:2147483646;background:#c25b1c;}',
   '.ps-glabel{position:fixed;pointer-events:none;z-index:2147483646;background:#c25b1c;color:#fff;font:600 9px/1 ui-monospace,monospace;padding:1px 3px;border-radius:2px;}'
 ].join('\n')

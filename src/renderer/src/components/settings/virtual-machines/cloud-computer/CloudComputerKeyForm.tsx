@@ -3,9 +3,19 @@ import { ExternalLink } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
+import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import { ephemeralVmErrorText } from '@/runtime/ephemeral-vm/ephemeral-vm-error-copy'
 
 const BOAT_KEYS_URL = 'https://docs.boat.dev/authentication'
+
+async function saveBoatKey(key: string): Promise<string | null> {
+  try {
+    const result = await window.api.cloudComputer.saveKey({ key })
+    return result.ok ? null : ephemeralVmErrorText(result)
+  } catch (caught) {
+    return caught instanceof Error ? caught.message : String(caught)
+  }
+}
 
 export function CloudComputerKeyForm({
   replacing,
@@ -33,19 +43,14 @@ export function CloudComputerKeyForm({
     }
     setBusy(true)
     setError(null)
-    try {
-      const result = await window.api.cloudComputer.saveKey({ key: trimmed })
-      if (result.ok) {
-        setKey('')
-        onSaved()
-      } else {
-        setError(ephemeralVmErrorText(result))
-      }
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : String(caught))
-    } finally {
-      setBusy(false)
+    const failure = await saveBoatKey(trimmed)
+    setBusy(false)
+    if (failure !== null) {
+      setError(failure)
+      return
     }
+    setKey('')
+    onSaved()
   }
 
   return (
@@ -88,7 +93,7 @@ export function CloudComputerKeyForm({
             type="button"
             size="sm"
             variant="outline"
-            onClick={() => void window.api.shell.openUrl(BOAT_KEYS_URL)}
+            onClick={() => openAppHttpLink(BOAT_KEYS_URL, { destination: 'system' })}
           >
             {t('cloudComputer.key.get', 'Get a key')}
             <ExternalLink />

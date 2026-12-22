@@ -17,6 +17,7 @@ const OK = { status: 'ok' } as const
 function atmosphereLabel(id: string, t: Translate): string {
   const known: Record<string, string> = {
     daylight: t('perient.atmosphere.daylight', 'Daylight'),
+    night: t('perient.atmosphere.night', 'Night'),
     hazel: t('perient.atmosphere.hazel', 'Hazel'),
     split: t('perient.atmosphere.split', 'Split'),
     north: t('perient.atmosphere.north', 'North'),

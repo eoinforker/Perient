@@ -48,11 +48,11 @@ The CLI exposes `ceruden` (and legacy `perient` / `ceruden`) binary aliases (`./
 ### Switchable Atmospheres & Themes
 
 - **Built-in defaults (`src/renderer/src/assets/main.css`):**
-  - **Perient Daylight** (light): warm alabaster chrome (`#f0ede6` / `#f5f2ec`), `#ffffff` canvas, `#16140f` foreground, deep cerulean `#0F4F78` primary accent with `#F6F9FC` foreground (`8.25:1` WCAG AAA), and warm translucent floating surfaces.
-  - **Perient Hazel** (dark): walnut surfaces (`#1d1911` / `#18140d` / `#14110b`), alabaster foreground (`#f5efe2` / `#f3e9d2`), midnight cerulean `#0C3554` accent fill with luminous sky cerulean `#7CD0FF` / `#67C6FF` foreground (`7.46:1–9.96:1` WCAG AAA), and warm-tinted frosted glass overlays.
-- **Switchable Split Atelier:** walnut outer frame paired with Ceruden's native `.nc-l` Daylight sheet on `[data-workspace-shell-content][data-perient-split-sheet='true']`, persisted via `src/renderer/src/app-shell/appearance/perient-atmosphere.ts`.
-- **Bundled official theme plugin (`resources/plugins/launch/perient.perient-themes/`):** trusted `perient` publisher alongside `eoinforker`, indexed in `resources/plugins/launch/bundled-plugins.json`, shipping **6 app themes** (Daylight, Hazel, North, Wisteria, Paper, Moss) and **6 matching terminal ANSI themes**.
-- **Status bar switcher:** compact 4-dot `PerientAtmosphereSwitcher` (`Daylight`, `Hazel`, `Split`, `North`) mounted in the status bar (`src/renderer/src/components/status-bar/PerientAtmosphereSwitcher.tsx`).
+  - **Perient Daylight** (light): warm alabaster chrome (`#f0ede6` / `#f5f2ec`), `#ffffff` canvas, `#16140f` foreground, deep cerulean `#0a6496` primary accent with `#F6F9FC` foreground (`8.25:1` WCAG AAA), and warm translucent floating surfaces.
+  - **Ceruden Night** (dark, default): cool night surfaces (`#131b20` / `#0f161b` / `#0b0f13`), cream foreground and primary button (`#f4f0e6`), cerulean `#0b4a70` accent fill with `#8ed6ff` / `#67c6ff` foreground (`5.93:1` WCAG AA), and cool frosted glass overlays.
+- **Switchable Split Atelier:** night outer frame paired with Ceruden's native `.nc-l` Daylight sheet on `[data-workspace-shell-content][data-perient-split-sheet='true']`, persisted via `src/renderer/src/app-shell/appearance/perient-atmosphere.ts`.
+- **Bundled official theme plugin (`resources/plugins/launch/perient.perient-themes/`):** trusted `perient` publisher alongside `eoinforker`, indexed in `resources/plugins/launch/bundled-plugins.json`, shipping **7 app themes** (Daylight, Night, Hazel, North, Wisteria, Paper, Moss) and **7 matching terminal ANSI themes**.
+- **Status bar switcher:** compact 3-dot `PerientAtmosphereSwitcher` (`Daylight`, `Night`, `Split`) mounted in the status bar (`src/renderer/src/components/status-bar/PerientAtmosphereSwitcher.tsx`).
 
 ### Pond & Pond-Interface Craft
 

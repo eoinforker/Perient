@@ -19,13 +19,9 @@ import { useLandingCerudenStarState, type LandingStarState } from './landing-git
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import { openProjectWindowCreateComposer } from '@/lib/workspace/creation/project-window-create-target'
 import { isProjectWindow } from '@/lib/workspace/ownership/window-ownership-client'
-import {
-  LANDING_ACTION_BUTTON_CLASS,
-  LandingBrand,
-  LandingShortcutList,
-  type LandingShortcutItem
-} from './landing-layout'
+import { LandingBrand, LandingShortcutList, type LandingShortcutItem } from './landing-layout'
 import { appStoreActions } from '@/store/actions'
+import { Button } from '@/components/ui/button'
 
 // Do not deep-link to /stargazers: GitHub 404s that page for users without repo write access.
 const CERUDEN_GITHUB_URL = 'https://github.com/eoinforker/ceruden'
@@ -89,15 +85,10 @@ function GitHubStarButton({
 
   return (
     <div ref={wrapperRef} className="relative inline-block">
-      <button
-        className={cn(
-          'inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[13px] font-medium transition-all duration-300',
-          state === 'loading' && 'pointer-events-none opacity-0',
-          state !== 'starred' &&
-            'cursor-pointer border-amber-500/60 text-amber-700 hover:border-amber-500/80 hover:bg-amber-400/10 dark:border-amber-400/30 dark:text-amber-300/90 dark:hover:border-amber-400/50 dark:hover:bg-amber-400/[0.08]',
-          state === 'starred' &&
-            'cursor-pointer border-amber-500/50 bg-amber-400/10 text-amber-700 dark:border-amber-400/25 dark:bg-amber-400/[0.06] dark:text-amber-400/60'
-        )}
+      <Button
+        variant="ghost-muted"
+        size="sm"
+        className={cn(state === 'loading' && 'invisible')}
         onClick={handleClick}
         onContextMenu={(event) => {
           if (state === 'starred') {
@@ -108,23 +99,16 @@ function GitHubStarButton({
         disabled={state === 'loading'}
       >
         {state === 'web-fallback' ? (
-          <ExternalLink className="size-3.5 text-amber-600 transition-all duration-300 dark:text-amber-400/80" />
+          <ExternalLink />
         ) : (
-          <Star
-            className={cn(
-              'size-3.5 transition-all duration-300',
-              state === 'starred'
-                ? 'fill-amber-500/70 text-amber-500/70 dark:fill-amber-400/60 dark:text-amber-400/60'
-                : 'text-amber-600 dark:text-amber-400/80'
-            )}
-          />
+          <Star className={cn(state === 'starred' && 'fill-current')} />
         )}
         {state === 'starred'
           ? t('auto.components.Landing.ec43b38ba7', 'Starred on GitHub')
           : state === 'web-fallback'
             ? t('auto.components.Landing.157bb5ecbb', 'Open GitHub')
             : t('auto.components.Landing.0d0ace8861', 'Star on GitHub')}
-      </button>
+      </Button>
       {state === 'starred' && menuOpen && (
         <div className="absolute right-0 bottom-[calc(100%+4px)] z-10 min-w-[100px] rounded-md border border-border bg-popover py-1 shadow-floating">
           <button
@@ -281,21 +265,24 @@ export default function Landing(): React.JSX.Element {
 
           <div className="flex items-center justify-center gap-2.5 flex-wrap">
             {!projectScoped && (
-              <button className={LANDING_ACTION_BUTTON_CLASS} onClick={() => openModal('add-repo')}>
-                <FolderPlus className="size-3.5" />
+              <Button
+                variant={hasProjects ? 'outline' : 'default'}
+                onClick={() => openModal('add-repo')}
+              >
+                <FolderPlus />
                 {t('auto.components.Landing.f9eaa9e12d', 'Add project')}
-              </button>
+              </Button>
             )}
 
-            <button
-              className={LANDING_ACTION_BUTTON_CLASS}
+            <Button
+              variant={hasProjects || projectScoped ? 'default' : 'outline'}
               onClick={handleCreateWorkspace}
               onPointerEnter={NewWorkspaceComposerModal.preload}
               onFocus={NewWorkspaceComposerModal.preload}
             >
-              <GitBranchPlus className="size-3.5" />
+              <GitBranchPlus />
               {createActionLabel}
-            </button>
+            </Button>
           </div>
 
           <LandingShortcutList shortcuts={shortcuts} />

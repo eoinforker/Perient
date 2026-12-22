@@ -111,6 +111,8 @@ export type GlobalSettings = GlobalSettingsBase & {
   terminalTuiScrollSensitivity: number
   /** One-shot migration guard for moving inherited TUI wheel reports from 3 to 1. */
   terminalTuiScrollSensitivityDefaultedToOne?: boolean
+  /** One-shot: profiles still on the first dark terminal default moved to Ceruden Night. */
+  terminalThemeDarkDefaultedToNight?: boolean
   /** auto tries WebGL with DOM fallback for risk/unsupported hosts; on always tries WebGL; off uses DOM. */
   terminalGpuAcceleration: 'auto' | 'on' | 'off'
   /** auto enables @xterm/addon-ligatures only for known ligature fonts (Fira Code, JetBrains Mono, Cascadia).

@@ -35,11 +35,12 @@ export type SetupScriptPromptInspection =
     }
 
 /**
- * States the card shows nothing for: mobile-scope forbiddance (the global banner explains it) and a
- * stopped WSL distro (focus re-inspects, so the card returns once it runs; a Retry could not succeed).
+ * States the card shows nothing for: mobile-scope forbiddance (the global banner explains it), a
+ * stopped WSL distro (focus re-inspects, so the card returns once it runs; a Retry could not succeed),
+ * and a failed check, which nobody asked for and would cover the workspace list.
  */
 export function isSilentSetupScriptPromptState(state: { status: string }): boolean {
-  return state.status === 'forbidden' || state.status === 'distro-stopped'
+  return ['forbidden', 'distro-stopped', 'error'].includes(state.status)
 }
 
 export async function inspectSetupScriptPromptState({

@@ -119,7 +119,7 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
                 : isDarkSheet
                   ? '#141517'
                   : '#f7f7f5',
-          color: variant === 'hazel' ? '#f5efe2' : isDarkSheet ? '#f2f2f0' : '#141413'
+          color: variant === 'hazel' ? '#f4f0e6' : isDarkSheet ? '#f2f2f0' : '#0f1519'
         }}
       >
         <div
@@ -127,7 +127,7 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
           style={{
             borderColor:
               variant === 'hazel'
-                ? 'rgb(255 239 183 / 0.08)'
+                ? 'rgb(167 206 232 / 0.08)'
                 : isDarkSheet
                   ? 'rgb(255 255 255 / 0.08)'
                   : 'rgb(0 0 0 / 0.07)',
@@ -163,7 +163,7 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
                       : '#ffffff',
               borderColor:
                 variant === 'hazel'
-                  ? 'rgb(255 239 183 / 0.1)'
+                  ? 'rgb(167 206 232 / 0.1)'
                   : isDarkSheet
                     ? 'rgb(255 255 255 / 0.08)'
                     : 'rgb(0 0 0 / 0.08)',
@@ -244,10 +244,10 @@ export function BrowserAnnotatePane({ variant }: { variant: VariantId }): React.
                         ? '#f0f0f0'
                         : '#111111'
                       : variant === 'hazel'
-                        ? '#0f4f78'
+                        ? '#0a6496'
                         : variant === 'north'
                           ? '#15404d'
-                          : '#0f4f78',
+                          : '#0a6496',
                     color: isBaseline
                       ? isDarkSheet
                         ? '#111111'

@@ -160,6 +160,101 @@
 1 src/main/browser/site-settings/browser-profile-site-store.ts
 1 src/main/browser/site-settings/display/browser-site-display-store.ts
 1 src/main/browser/site-settings/permissions/browser-site-permission-store.ts
+7 src/main/ceruden-profiles/catalog/other-profile-workspace-catalog.ts
+2 src/main/ceruden-profiles/catalog/profile-project-presence.ts
+10 src/main/ceruden-profiles/ceruden-account-service.ts # +1 openConsole, +2 accountDeletionPreview/Start: click-time actions read the profile index once
+3 src/main/ceruden-profiles/cloud-auth/account-deletion-service.ts # click-time account deletion reads the profile index once
+11 src/main/ceruden-profiles/cloud-auth/profile-artifact-cloud-cleanup.ts
+1 src/main/ceruden-profiles/cloud-auth/profile-cloud-auth-status.ts
+3 src/main/ceruden-profiles/cloud-auth/profile-cloud-capability-refresh.ts
+3 src/main/ceruden-profiles/cloud-auth/profile-cloud-code-sign-in.ts
+11 src/main/ceruden-profiles/cloud-auth/profile-cloud-dev-service.ts
+19 src/main/ceruden-profiles/cloud-auth/profile-cloud-index.ts
+26 src/main/ceruden-profiles/cloud-auth/profile-cloud-service.ts
+1 src/main/ceruden-profiles/cloud-console/cloud-console-link.ts # click-time console link reads the profile index once
+2 src/main/ceruden-profiles/cloud-org/profile-cloud-org-selection.ts
+9 src/main/ceruden-profiles/cloud-session/profile-cloud-session-commit.ts
+21 src/main/ceruden-profiles/cloud-session/profile-cloud-session-owner.ts
+6 src/main/ceruden-profiles/cloud-session/profile-cloud-session-refresh.ts
+6 src/main/ceruden-profiles/cloud-session/profile-cloud-session-store.ts
+1 src/main/ceruden-profiles/profile-account-user-id.ts
+21 src/main/ceruden-profiles/profile-index-store.ts # writeRollingFileBackup replaces copyFileSync (main-sync-fs 12 -> 11)
+1 src/main/ceruden-profiles/profile-storage-paths.ts
+6 src/main/ceruden-profiles/project-transfer/profile-active-transfer.ts
+2 src/main/ceruden-profiles/project-transfer/profile-project-domain-move-intent.ts
+10 src/main/ceruden-profiles/project-transfer/profile-project-domain-state.ts
+13 src/main/ceruden-profiles/project-transfer/profile-project-move-intent.ts
+2 src/main/ceruden-profiles/project-transfer/profile-project-move-record.ts
+15 src/main/ceruden-profiles/project-transfer/profile-project-state-file.ts
+2 src/main/ceruden-profiles/project-transfer/profile-project-transfer-migration.ts
+13 src/main/ceruden-profiles/project-transfer/profile-project-transfer.ts
+2 src/main/ceruden-profiles/storage/new-profile-state.ts
+3 src/main/ceruden-profiles/storage/profile-legacy-state-import.ts
+3 src/main/cerudend/account-launch/cerudend-account-services.ts
+4 src/main/cerudend/account-launch/cerudend-codex-account-homes.ts
+4 src/main/cerudend/account-launch/cerudend-host-account-launch-env-store.ts
+2 src/main/cerudend/account-launch/cerudend-wsl-host-claude-profile-refresh.ts
+3 src/main/cerudend/artifact-slots/cerudend-artifact-cache-retention.ts
+1 src/main/cerudend/artifact-slots/cerudend-artifact-identity.ts
+1 src/main/cerudend/artifact-slots/cerudend-artifact-materializer.ts
+3 src/main/cerudend/artifact-slots/cerudend-daemon-slot-pins.ts
+3 src/main/cerudend/browser-providers/cerudend-browser-provider.ts
+1 src/main/cerudend/browser-providers/cerudend-browser-startup.ts
+7 src/main/cerudend/credentials/cerudend-plaintext-credential-migration.ts
+7 src/main/cerudend/credentials/cerudend-secret-key-record.ts
+13 src/main/cerudend/credentials/cerudend-secret-key-resolution.ts # one-shot cerudend startup: adopts the pre-machine-id key record once
+2 src/main/cerudend/credentials/cerudend-secret-store-startup.ts
+3 src/main/cerudend/credentials/cerudend-secret-store.ts
+3 src/main/cerudend/daemon/cerudend-daemon-supervision.ts
+7 src/main/cerudend/diagnostics/cerudend-health.ts
+1 src/main/cerudend/diagnostics/cerudend-observability.ts
+4 src/main/cerudend/host-lifecycle/cerudend-lifecycle.ts
+2 src/main/cerudend/host-lifecycle/idle-exit/cerudend-idle-stop-record.ts
+9 src/main/cerudend/host-lifecycle/idle-exit/cerudend-managed-idle-exit-host.ts
+8 src/main/cerudend/host-lifecycle/managed-stop/cerudend-completed-stop-receipt.ts
+1 src/main/cerudend/host-lifecycle/managed-stop/cerudend-managed-stop-admission.ts
+3 src/main/cerudend/host-lifecycle/managed-stop/cerudend-managed-stop-cancellation.ts
+8 src/main/cerudend/host-lifecycle/managed-stop/cerudend-managed-stop-command.ts
+14 src/main/cerudend/host-lifecycle/managed-stop/cerudend-managed-stop-completion.ts
+3 src/main/cerudend/host-lifecycle/managed-stop/cerudend-managed-stop-decision.ts
+4 src/main/cerudend/host-lifecycle/managed-stop/cerudend-managed-stop-request.ts
+3 src/main/cerudend/host-lifecycle/managed-stop/cerudend-stop-request-listener.ts
+3 src/main/cerudend/host-runtime/cerudend-entry.ts
+5 src/main/cerudend/host-runtime/cerudend-host-adapters.ts
+2 src/main/cerudend/host-runtime/cerudend-runtime-rpc.ts
+2 src/main/cerudend/host-runtime/cerudend-session-scanner-idle.ts
+1 src/main/cerudend/host-runtime/cerudend-speech-services.ts
+2 src/main/cerudend/host-runtime/cerudend-wsl-host-login-environment.ts
+1 src/main/cerudend/instance-lock/cerudend-data-root-privacy.ts
+2 src/main/cerudend/instance-lock/cerudend-instance-lock-hold.ts # journal legacy retirement: <=2 reads of the small (64 KiB-capped) profile lock file per attempt; attempts back off 1m->1h and stop once retired or refused
+14 src/main/cerudend/instance-lock/cerudend-instance-lock-reclaim.ts
+1 src/main/cerudend/instance-lock/cerudend-instance-lock-record.ts
+24 src/main/cerudend/instance-lock/cerudend-instance-lock.ts # one-shot cerudend start: lock acquisition is synchronous by design; +4 for the ended-PID-namespace reclaim (WSL distro restarted by wsl --terminate)
+1 src/main/cerudend/instance-lock/cerudend-lock-clone-machine.ts
+8 src/main/cerudend/instance-lock/cerudend-lock-ended-pid-namespace.ts # one-shot cerudend start and the stale-lock reclaim tool: WSL checks and the /proc namespace view, only for a same-boot lock from another PID namespace; status reads place processes whose ns link is unreadable (systemd --user)
+2 src/main/cerudend/instance-lock/cerudend-lock-holder-locality.ts
+7 src/main/cerudend/instance-lock/cerudend-process-start-time.ts
+13 src/main/cerudend/instance-lock/cerudend-stale-lock-reclaim.ts # one-shot CLI reclaim tool: +1 for the ended-PID-namespace verdict a normal WSL host start would reach
+1 src/main/cerudend/instance-lock/cerudend-wsl-holder-release.ts
+2 src/main/cerudend/launcher.ts
+10 src/main/cerudend/main.ts # +1 one-shot: `--cerudend-native-preflight` prints one report and exits; the same node-pty check ran before behind a dynamic import this ratchet could not see
+1 src/main/cerudend/migration/cerudend-migration-destination-capabilities.ts
+3 src/main/cerudend/migration/cerudend-migration-wsl-destination.ts
+4 src/main/cerudend/native-runtime/cerudend-native-preflight.ts # +1 one-shot: evaluateCerudendNativePreflightReport is the `--cerudend-native-preflight` probe process's node-pty fallback, moved here from main.ts
+9 src/main/cerudend/native-runtime/cerudend-runtime-native-preflight.ts
+2 src/main/cerudend/native-runtime/node-pty-prebuilt-slot.ts
+2 src/main/cerudend/native-runtime/node-pty-precondition.ts
+2 src/main/cerudend/profile-state/cerudend-host-identity-reset.ts
+3 src/main/cerudend/profile-state/cerudend-profile-state-startup.ts
+6 src/main/cerudend/runtime-launch/cerudend-bundled-runtime.ts
+10 src/main/cerudend/runtime-launch/cerudend-profile-preflight.ts # disposable preflight child only: a staging preflight records the startup qualification around its full check
+2 src/main/cerudend/runtime-launch/cerudend-startup-qualification.ts # disposable preflight child only: the key is taken before and after the full check
+3 src/main/cerudend/runtime-launch/windows-breakaway-launcher.ts
+6 src/main/cerudend/serve-startup/cerudend-cli-launcher.ts
+3 src/main/cerudend/serve-startup/cerudend-command-startup.ts
+2 src/main/cerudend/serve-startup/cerudend-ws-port-policy.ts
+4 src/main/cerudend/updates/cerudend-remote-updater-staging.ts # user-started update staging and its collector only, never startup or a poll: charged for installCerudendBundle (held-fence token file) and the per-generation daemon probes
+1 src/main/cerudend/updates/cerudend-terminal-restart-safety.ts # user-started update install only, never startup or a poll: the per-generation daemon probe before the server stops
 1 src/main/claude-accounts/profiles/claude-profile-homes.ts
 11 src/main/claude-accounts/profiles/claude-profile-paths.ts
 3 src/main/claude-accounts/profiles/routing/claude-observed-config-dirs.ts
@@ -212,9 +307,9 @@
 6 src/main/cli/cli-installer.ts
 1 src/main/cli/installation/cli-command-installation.ts
 4 src/main/cli/installation/cli-install-location.ts
+1 src/main/cli/launchers/ceruden-cli-child-path.ts
 5 src/main/cli/launchers/linux-bare-ceruden-dispatcher.ts
 14 src/main/cli/launchers/linux-terminal-ceruden-cli-shim.ts
-1 src/main/cli/launchers/ceruden-cli-child-path.ts
 1 src/main/cli/launchers/this-app-ceruden-cli-launcher.ts # resolves this app's CLI launcher once per data folder per run (the Linux packaged shim check), for the MCP agent-file and terminal entries
 1 src/main/cli/wsl/wsl-cli-installer.ts
 1 src/main/cli/wsl/wsl-cli-registration-reconciliation.ts
@@ -322,8 +417,8 @@
 3 src/main/codex/trust/grants/codex-trust-grant-host.ts
 6 src/main/codex/trust/grants/codex-trust-grant-ledger.ts
 6 src/main/codex/trust/hooks/codex-hook-approval-first-write.ts
-13 src/main/codex/trust/hooks/codex-hook-hash-lookup.ts
 11 src/main/codex/trust/hooks/codex-hook-ceruden-approvals.ts
+13 src/main/codex/trust/hooks/codex-hook-hash-lookup.ts
 11 src/main/codex/trust/hooks/codex-hook-trust-cleanup.ts
 3 src/main/codex/trust/hooks/codex-hook-trust-derivation.ts
 4 src/main/codex/trust/hooks/codex-hook-trust-memo.ts
@@ -530,6 +625,7 @@
 1 src/main/ipc/browser/browser-passwords-ipc.ts
 2 src/main/ipc/browser/browser-session-profile-ipc.ts
 1 src/main/ipc/browser/lazy-browser-session-profile-ipc.ts # session-profile charge moved from browser.ts; the module imports on first invoke, so readFileSync never runs at boot
+1 src/main/ipc/ceruden-uninstall.ts
 6 src/main/ipc/cli.ts
 1 src/main/ipc/command-path/command-path-directory-worker-client.ts
 2 src/main/ipc/computer-use-permissions.ts
@@ -540,7 +636,7 @@
 1 src/main/ipc/ephemeral-vm/ephemeral-vm-recipe-context.ts
 7 src/main/ipc/ephemeral-vm/ephemeral-vm-runtime-handlers.ts
 4 src/main/ipc/ephemeral-vm/ephemeral-vm.ts
-2 src/main/ipc/ephemeral-vm/lazy-ephemeral-vm-handlers.ts # one-shot startup reconcile (only when VM state files exist) and first-invoke handler load; nothing blocks an empty boot
+1 src/main/ipc/ephemeral-vm/lazy-ephemeral-vm-handlers.ts # one-shot startup reconcile (only when VM state files exist) and first-invoke handler load; nothing blocks an empty boot
 13 src/main/ipc/filesystem/access/local-file-access-resolution.ts
 4 src/main/ipc/filesystem/filesystem.ts # git history handler registration moved from filesystem-git-status-handlers.ts
 2 src/main/ipc/filesystem/mutations/filesystem-mutations.ts
@@ -570,7 +666,6 @@
 1 src/main/ipc/hooks/register-worktree-hook-file-handlers.ts
 1 src/main/ipc/linear/register-handlers.ts
 6 src/main/ipc/notebook.ts
-1 src/main/ipc/ceruden-uninstall.ts
 2 src/main/ipc/plugins/plugin-management-ipc.ts # moved from plugins.ts for lazy IPC loading
 1 src/main/ipc/plugins/plugins.ts # lazy loader references registerPluginManagementHandlers
 3 src/main/ipc/preflight/preflight-command-exec.ts
@@ -608,8 +703,8 @@
 2 src/main/ipc/runtime-environments/catalog/runtime-environment-preference.ts
 1 src/main/ipc/runtime-environments/catalog/runtime-environment-removed-transports.ts # one statSync in watchRuntimeEnvironmentRegistry when headless serve installs its registry watch at startup
 2 src/main/ipc/runtime-environments/connections/paired-desktop-account-declaration.ts
-1 src/main/ipc/runtime-environments/managed-cerudend/managed-cerudend-actions.ts
 1 src/main/ipc/runtime-environments/managed-cerudend/cerudend-runtime-lifecycle-handlers.ts
+1 src/main/ipc/runtime-environments/managed-cerudend/managed-cerudend-actions.ts
 1 src/main/ipc/runtime-environments/managed-cerudend/runtime-environment-recipe-vm-wake.ts
 1 src/main/ipc/runtime-environments/mobile-relay/runtime-environment-mobile-relay-hosts.ts
 1 src/main/ipc/runtime-environments/runtime-environments.ts
@@ -674,6 +769,7 @@
 5 src/main/managed-server/activation/cerudend-held-fence-tokens.ts
 1 src/main/managed-server/activation/cerudend-installed-activation.ts
 1 src/main/managed-server/activation/cerudend-unchanged-state-rollback.ts # one-shot supervisor boot rollback takes the activation fence through withCerudendActivationLock
+2 src/main/managed-server/cerudend-serve-update-runtime.ts # plain-Node CLI supervisor entrypoint only: re-exports withCerudendActivationLock and the profile maintenance admission a supervisor holds while it restores a snapshot
 1 src/main/managed-server/install/cerudend-local-build-hash.ts
 1 src/main/managed-server/install/cerudend-remote-decommission.ts
 6 src/main/managed-server/install/cerudend-remote-deploy.ts
@@ -691,7 +787,6 @@
 3 src/main/managed-server/lifecycle/cerudend-runtime-maintenance.ts
 1 src/main/managed-server/lifecycle/cerudend-runtime-status.ts
 1 src/main/managed-server/migration/cutover/cerudend-unreachable-setup-release.ts
-2 src/main/managed-server/cerudend-serve-update-runtime.ts # plain-Node CLI supervisor entrypoint only: re-exports withCerudendActivationLock and the profile maintenance admission a supervisor holds while it restores a snapshot
 3 src/main/mcp-servers/mcp-host-list-launch.ts # mcpServersForLaunch moved from mcp-host-list.ts: reads the host list per chat launch and per ceru mcp connect; +2 the saved-values digests, read at launch and after Ceruden writes the list
 1 src/main/mcp-servers/mcp-host-list-sign-in.ts # the host MCP list reuses the bot tools file and its synchronous credential store, read per user action as bots-tools.ts does; +1 commitBotToolOAuth: Sign in replaces a saved entry that doesn't open on this computer, once per press
 8 src/main/mcp-servers/mcp-host-list.ts # the host MCP list reuses the bot tools file and its synchronous credential store, read per user action as bots-tools.ts does
@@ -768,101 +863,6 @@
 1 src/main/opencode/text-tasks/wsl/opencode-wsl-text-task-entry.ts
 4 src/main/opencode/text-tasks/wsl/opencode-wsl-text-task.ts
 2 src/main/opencode/transcripts/opencode-transcript-import.ts
-7 src/main/ceruden-profiles/catalog/other-profile-workspace-catalog.ts
-2 src/main/ceruden-profiles/catalog/profile-project-presence.ts
-3 src/main/ceruden-profiles/cloud-auth/account-deletion-service.ts # click-time account deletion reads the profile index once
-11 src/main/ceruden-profiles/cloud-auth/profile-artifact-cloud-cleanup.ts
-1 src/main/ceruden-profiles/cloud-auth/profile-cloud-auth-status.ts
-3 src/main/ceruden-profiles/cloud-auth/profile-cloud-capability-refresh.ts
-3 src/main/ceruden-profiles/cloud-auth/profile-cloud-code-sign-in.ts
-11 src/main/ceruden-profiles/cloud-auth/profile-cloud-dev-service.ts
-19 src/main/ceruden-profiles/cloud-auth/profile-cloud-index.ts
-26 src/main/ceruden-profiles/cloud-auth/profile-cloud-service.ts
-1 src/main/ceruden-profiles/cloud-console/cloud-console-link.ts # click-time console link reads the profile index once
-2 src/main/ceruden-profiles/cloud-org/profile-cloud-org-selection.ts
-9 src/main/ceruden-profiles/cloud-session/profile-cloud-session-commit.ts
-21 src/main/ceruden-profiles/cloud-session/profile-cloud-session-owner.ts
-6 src/main/ceruden-profiles/cloud-session/profile-cloud-session-refresh.ts
-6 src/main/ceruden-profiles/cloud-session/profile-cloud-session-store.ts
-10 src/main/ceruden-profiles/ceruden-account-service.ts # +1 openConsole, +2 accountDeletionPreview/Start: click-time actions read the profile index once
-1 src/main/ceruden-profiles/profile-account-user-id.ts
-21 src/main/ceruden-profiles/profile-index-store.ts # writeRollingFileBackup replaces copyFileSync (main-sync-fs 12 -> 11)
-1 src/main/ceruden-profiles/profile-storage-paths.ts
-6 src/main/ceruden-profiles/project-transfer/profile-active-transfer.ts
-2 src/main/ceruden-profiles/project-transfer/profile-project-domain-move-intent.ts
-10 src/main/ceruden-profiles/project-transfer/profile-project-domain-state.ts
-13 src/main/ceruden-profiles/project-transfer/profile-project-move-intent.ts
-2 src/main/ceruden-profiles/project-transfer/profile-project-move-record.ts
-15 src/main/ceruden-profiles/project-transfer/profile-project-state-file.ts
-2 src/main/ceruden-profiles/project-transfer/profile-project-transfer-migration.ts
-13 src/main/ceruden-profiles/project-transfer/profile-project-transfer.ts
-2 src/main/ceruden-profiles/storage/new-profile-state.ts
-3 src/main/ceruden-profiles/storage/profile-legacy-state-import.ts
-3 src/main/cerudend/account-launch/cerudend-account-services.ts
-4 src/main/cerudend/account-launch/cerudend-codex-account-homes.ts
-4 src/main/cerudend/account-launch/cerudend-host-account-launch-env-store.ts
-2 src/main/cerudend/account-launch/cerudend-wsl-host-claude-profile-refresh.ts
-3 src/main/cerudend/artifact-slots/cerudend-artifact-cache-retention.ts
-1 src/main/cerudend/artifact-slots/cerudend-artifact-identity.ts
-1 src/main/cerudend/artifact-slots/cerudend-artifact-materializer.ts
-3 src/main/cerudend/artifact-slots/cerudend-daemon-slot-pins.ts
-3 src/main/cerudend/browser-providers/cerudend-browser-provider.ts
-1 src/main/cerudend/browser-providers/cerudend-browser-startup.ts
-7 src/main/cerudend/credentials/cerudend-plaintext-credential-migration.ts
-7 src/main/cerudend/credentials/cerudend-secret-key-record.ts
-13 src/main/cerudend/credentials/cerudend-secret-key-resolution.ts # one-shot cerudend startup: adopts the pre-machine-id key record once
-2 src/main/cerudend/credentials/cerudend-secret-store-startup.ts
-3 src/main/cerudend/credentials/cerudend-secret-store.ts
-3 src/main/cerudend/daemon/cerudend-daemon-supervision.ts
-7 src/main/cerudend/diagnostics/cerudend-health.ts
-1 src/main/cerudend/diagnostics/cerudend-observability.ts
-2 src/main/cerudend/host-lifecycle/idle-exit/cerudend-idle-stop-record.ts
-9 src/main/cerudend/host-lifecycle/idle-exit/cerudend-managed-idle-exit-host.ts
-8 src/main/cerudend/host-lifecycle/managed-stop/cerudend-completed-stop-receipt.ts
-1 src/main/cerudend/host-lifecycle/managed-stop/cerudend-managed-stop-admission.ts
-3 src/main/cerudend/host-lifecycle/managed-stop/cerudend-managed-stop-cancellation.ts
-8 src/main/cerudend/host-lifecycle/managed-stop/cerudend-managed-stop-command.ts
-14 src/main/cerudend/host-lifecycle/managed-stop/cerudend-managed-stop-completion.ts
-3 src/main/cerudend/host-lifecycle/managed-stop/cerudend-managed-stop-decision.ts
-4 src/main/cerudend/host-lifecycle/managed-stop/cerudend-managed-stop-request.ts
-3 src/main/cerudend/host-lifecycle/managed-stop/cerudend-stop-request-listener.ts
-4 src/main/cerudend/host-lifecycle/cerudend-lifecycle.ts
-3 src/main/cerudend/host-runtime/cerudend-entry.ts
-5 src/main/cerudend/host-runtime/cerudend-host-adapters.ts
-2 src/main/cerudend/host-runtime/cerudend-runtime-rpc.ts
-2 src/main/cerudend/host-runtime/cerudend-session-scanner-idle.ts
-1 src/main/cerudend/host-runtime/cerudend-speech-services.ts
-2 src/main/cerudend/host-runtime/cerudend-wsl-host-login-environment.ts
-1 src/main/cerudend/instance-lock/cerudend-data-root-privacy.ts
-2 src/main/cerudend/instance-lock/cerudend-instance-lock-hold.ts # journal legacy retirement: <=2 reads of the small (64 KiB-capped) profile lock file per attempt; attempts back off 1m->1h and stop once retired or refused
-14 src/main/cerudend/instance-lock/cerudend-instance-lock-reclaim.ts
-1 src/main/cerudend/instance-lock/cerudend-instance-lock-record.ts
-24 src/main/cerudend/instance-lock/cerudend-instance-lock.ts # one-shot cerudend start: lock acquisition is synchronous by design; +4 for the ended-PID-namespace reclaim (WSL distro restarted by wsl --terminate)
-1 src/main/cerudend/instance-lock/cerudend-lock-clone-machine.ts
-8 src/main/cerudend/instance-lock/cerudend-lock-ended-pid-namespace.ts # one-shot cerudend start and the stale-lock reclaim tool: WSL checks and the /proc namespace view, only for a same-boot lock from another PID namespace; status reads place processes whose ns link is unreadable (systemd --user)
-2 src/main/cerudend/instance-lock/cerudend-lock-holder-locality.ts
-7 src/main/cerudend/instance-lock/cerudend-process-start-time.ts
-13 src/main/cerudend/instance-lock/cerudend-stale-lock-reclaim.ts # one-shot CLI reclaim tool: +1 for the ended-PID-namespace verdict a normal WSL host start would reach
-1 src/main/cerudend/instance-lock/cerudend-wsl-holder-release.ts
-2 src/main/cerudend/launcher.ts
-10 src/main/cerudend/main.ts # +1 one-shot: `--cerudend-native-preflight` prints one report and exits; the same node-pty check ran before behind a dynamic import this ratchet could not see
-1 src/main/cerudend/migration/cerudend-migration-destination-capabilities.ts
-3 src/main/cerudend/migration/cerudend-migration-wsl-destination.ts
-2 src/main/cerudend/native-runtime/node-pty-prebuilt-slot.ts
-2 src/main/cerudend/native-runtime/node-pty-precondition.ts
-4 src/main/cerudend/native-runtime/cerudend-native-preflight.ts # +1 one-shot: evaluateCerudendNativePreflightReport is the `--cerudend-native-preflight` probe process's node-pty fallback, moved here from main.ts
-9 src/main/cerudend/native-runtime/cerudend-runtime-native-preflight.ts
-2 src/main/cerudend/profile-state/cerudend-host-identity-reset.ts
-3 src/main/cerudend/profile-state/cerudend-profile-state-startup.ts
-6 src/main/cerudend/runtime-launch/cerudend-bundled-runtime.ts
-10 src/main/cerudend/runtime-launch/cerudend-profile-preflight.ts # disposable preflight child only: a staging preflight records the startup qualification around its full check
-2 src/main/cerudend/runtime-launch/cerudend-startup-qualification.ts # disposable preflight child only: the key is taken before and after the full check
-3 src/main/cerudend/runtime-launch/windows-breakaway-launcher.ts
-6 src/main/cerudend/serve-startup/cerudend-cli-launcher.ts
-3 src/main/cerudend/serve-startup/cerudend-command-startup.ts
-2 src/main/cerudend/serve-startup/cerudend-ws-port-policy.ts
-4 src/main/cerudend/updates/cerudend-remote-updater-staging.ts # user-started update staging and its collector only, never startup or a poll: charged for installCerudendBundle (held-fence token file) and the per-generation daemon probes
-1 src/main/cerudend/updates/cerudend-terminal-restart-safety.ts # user-started update install only, never startup or a poll: the per-generation daemon probe before the server stops
 1 src/main/persistence/atomic-snapshot-writer.ts # quit-time writeSync: renameFileWithWindowsRetry replaces bare renameSync (main-sync-fs 6 -> 5)
 7 src/main/persistence/loading-store/profile-loading/loaded-state-parsing.ts
 2 src/main/persistence/loading-store/profile-loading/prepare-loaded-terminal-settings.ts
@@ -877,9 +877,9 @@
 26 src/main/persistence/migrating-cerudend-catalog/blob-transfer/cerudend-migration-blob-staging.ts
 6 src/main/persistence/migrating-cerudend-catalog/blob-transfer/cerudend-migration-staged-file.ts
 1 src/main/persistence/migrating-cerudend-catalog/catalog-commit/cerudend-staged-automation-run-history.ts
-6 src/main/persistence/migrating-cerudend-catalog/cutover-journals/migration-journal-directory.ts
-1 src/main/persistence/migrating-cerudend-catalog/cutover-journals/cerudend-migration-cutover-journal.ts
 21 src/main/persistence/migrating-cerudend-catalog/cerudend-catalog-import.ts
+1 src/main/persistence/migrating-cerudend-catalog/cutover-journals/cerudend-migration-cutover-journal.ts
+6 src/main/persistence/migrating-cerudend-catalog/cutover-journals/migration-journal-directory.ts
 2 src/main/persistence/migrating-cerudend-catalog/source/catalog/cerudend-source-export.ts
 1 src/main/persistence/migrating-cerudend-catalog/source/scrollback/cerudend-source-scrollback-cleanup.ts
 5 src/main/persistence/migrating-cerudend-catalog/source/scrollback/cerudend-source-scrollback-retention.ts
@@ -1045,6 +1045,8 @@
 8 src/main/runtime/agent-session/records/agent-session-runtime-end-record.ts
 2 src/main/runtime/agent-session/records/agent-session-store-transactions.ts
 1 src/main/runtime/browser/commands/browser-profiles.ts
+2 src/main/runtime/ceruden-runtime-bots.ts
+1 src/main/runtime/ceruden-runtime.ts
 1 src/main/runtime/client/settings/runtime-client-settings.ts
 3 src/main/runtime/construction/desktop-workspace-services.ts
 1 src/main/runtime/files/file-reads.ts
@@ -1060,8 +1062,6 @@
 1 src/main/runtime/mobile-cloud-relay/desktop-relay-service.ts
 2 src/main/runtime/mobile-cloud-relay/pairing/relay-revoke-outbox.ts
 4 src/main/runtime/mobile-cloud-relay/region-selection/relay-region-preference.ts
-2 src/main/runtime/ceruden-runtime-bots.ts
-1 src/main/runtime/ceruden-runtime.ts
 1 src/main/runtime/orchestration/crew/orchestration-projection-debt.ts # scoped revision and the existing TEMP debt share a read
 16 src/main/runtime/orchestration/db/attach-orchestration-db-methods.ts
 17 src/main/runtime/orchestration/db/cache-revisions/orchestration-cache-revisions.ts # one-time install and scoped cache reads, with the moved TEMP debt query needed separately only on fallback
@@ -1142,12 +1142,12 @@
 1 src/main/runtime/rpc/methods/bots-tools-owned-sign-in.ts
 5 src/main/runtime/rpc/methods/bots-tools.ts # +1 botOwnTool now reads the credential store in its own file; it always did, through botToolSignInState
 1 src/main/runtime/rpc/methods/browser/browser-identity-rpc.ts
+1 src/main/runtime/rpc/methods/cerudend/cerudend-migration.ts
 15 src/main/runtime/rpc/methods/computer/computer.ts
 1 src/main/runtime/rpc/methods/google-files.ts
 1 src/main/runtime/rpc/methods/host-management/managed-runtime-install.ts
 1 src/main/runtime/rpc/methods/mcp-servers-sign-in.ts # the host MCP list reuses the bot tools file and its synchronous credential store, read per user action as bots-tools.ts does
 2 src/main/runtime/rpc/methods/mcp-servers.ts # the host MCP list reuses the bot tools file and its synchronous credential store, read per user action as bots-tools.ts does
-1 src/main/runtime/rpc/methods/cerudend/cerudend-migration.ts
 1 src/main/runtime/rpc/methods/orchestration/messaging/bot-request-outcome.ts # one savepoint per dropped question, around orchestration DB writes that were already synchronous, so the read and its take commit together
 2 src/main/runtime/rpc/methods/orchestration/messaging/bot-request-sender-notice.ts # one savepoint around orchestration DB writes that were already synchronous, so an answer or notice and its mail commit together
 1 src/main/runtime/rpc/methods/orchestration/messaging/check-mail-reconciliation.ts
@@ -1365,6 +1365,15 @@
 1 src/main/workspaces/space-analysis/workspace-space-analysis.ts
 2 src/main/workspaces/space-analysis/workspace-space-repo-scan.ts
 1 src/main/workspaces/space-analysis/workspace-space-scan-worker-client.ts
+1 src/main/wsl/cerudend/wsl-cerudend-account-facts.ts # per connect of a pinned host: one default-user wsl.exe transport; its only sync step is the cached wsl.exe existsSync
+1 src/main/wsl/cerudend/wsl-cerudend-active-probe.ts
+2 src/main/wsl/cerudend/wsl-cerudend-connection.ts
+6 src/main/wsl/cerudend/wsl-cerudend-deploy.ts
+1 src/main/wsl/cerudend/wsl-cerudend-failed-install-removal.ts
+2 src/main/wsl/cerudend/wsl-cerudend-host-transport.ts
+5 src/main/wsl/cerudend/wsl-cerudend-instance-adoption.ts
+1 src/main/wsl/cerudend/wsl-cerudend-liveness-transport.ts # moved from wsl-cerudend-liveness-wiring.ts (its row is gone): the liveness transport's only sync step is the cached wsl.exe existsSync
+1 src/main/wsl/cerudend/wsl-cerudend-pairing-repair.ts
 4 src/main/wsl/discovery/distro-catalog.ts
 2 src/main/wsl/discovery/wsl-availability.ts
 2 src/main/wsl/discovery/wsl-console-running-distros.ts
@@ -1400,15 +1409,6 @@
 2 src/main/wsl/host-lifecycle/wsl-host-removal.ts
 1 src/main/wsl/host-lifecycle/wsl-host-uninstall-server-stop.ts
 1 src/main/wsl/host-lifecycle/wsl-hosts-policy-live-update.ts
-1 src/main/wsl/cerudend/wsl-cerudend-account-facts.ts # per connect of a pinned host: one default-user wsl.exe transport; its only sync step is the cached wsl.exe existsSync
-1 src/main/wsl/cerudend/wsl-cerudend-active-probe.ts
-2 src/main/wsl/cerudend/wsl-cerudend-connection.ts
-6 src/main/wsl/cerudend/wsl-cerudend-deploy.ts
-1 src/main/wsl/cerudend/wsl-cerudend-failed-install-removal.ts
-2 src/main/wsl/cerudend/wsl-cerudend-host-transport.ts
-5 src/main/wsl/cerudend/wsl-cerudend-instance-adoption.ts
-1 src/main/wsl/cerudend/wsl-cerudend-liveness-transport.ts # moved from wsl-cerudend-liveness-wiring.ts (its row is gone): the liveness transport's only sync step is the cached wsl.exe existsSync
-1 src/main/wsl/cerudend/wsl-cerudend-pairing-repair.ts
 1 src/main/zcode/hook-config-json.ts # the .bak is read only when a crash NUL-filled the hook config (#53927)
 7 src/main/zcode/hook-service.ts # zcode-app-cli setting.json is read on the same one-shot startup, toggle and uninstall paths as config.json
 3 src/main/zcode/zcode-plan-credential-commands.ts
