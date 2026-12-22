@@ -16,11 +16,11 @@
 </p>
 
 <p align="center">
-  <a href="https://ceruden.eoinfr7.workers.dev"><b>Website and live demo</b></a>
+  <a href="https://ceruden.com"><b>Website and live demo</b></a>
   &nbsp;·&nbsp;
   <a href="#install"><b>Install</b></a>
   &nbsp;·&nbsp;
-  <a href="https://ceruden.eoinfr7.workers.dev/plugins.html"><b>Plugins</b></a>
+  <a href="https://ceruden.com/plugins.html"><b>Plugins</b></a>
   &nbsp;·&nbsp;
   <a href="docs/PERIENT.md"><b>Docs</b></a>
 </p>

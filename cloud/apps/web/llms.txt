@@ -4,18 +4,18 @@
 
 ## Pages
 
-- [Overview](https://ceruden.eoinfr7.workers.dev/index.md): what Ceruden does, in Markdown
-- [Home](https://ceruden.eoinfr7.workers.dev/): live demo of the app
-- [Plugins](https://ceruden.eoinfr7.workers.dev/plugins.html): plugin directory
-- [Brand](https://ceruden.eoinfr7.workers.dev/brand/): logos, colors and type
+- [Overview](https://ceruden.com/index.md): what Ceruden does, in Markdown
+- [Home](https://ceruden.com/): live demo of the app
+- [Plugins](https://ceruden.com/plugins.html): plugin directory
+- [Brand](https://ceruden.com/brand/): logos, colors and type
 - [Source](https://github.com/eoinforker/ceruden): code, docs and issues
 
 ## Blog
 
-- [Every agent, one window](https://ceruden.eoinfr7.workers.dev/blog/every-agent-one-window.html)
-- [Point at your real app](https://ceruden.eoinfr7.workers.dev/blog/design-on-your-real-app.html)
-- [Reviewing code you did not write](https://ceruden.eoinfr7.workers.dev/blog/critic-never-blinks.html)
-- [Meet the den](https://ceruden.eoinfr7.workers.dev/blog/the-den-is-the-product.html)
-- [A fox made of brackets](https://ceruden.eoinfr7.workers.dev/blog/a-logo-that-barks-in-pixels.html)
-- [Your agents, from the sofa](https://ceruden.eoinfr7.workers.dev/blog/the-phone-in-your-pocket.html)
-- [It runs on your machine](https://ceruden.eoinfr7.workers.dev/blog/local-first-is-a-feature.html)
+- [Every agent, one window](https://ceruden.com/blog/every-agent-one-window.html)
+- [Point at your real app](https://ceruden.com/blog/design-on-your-real-app.html)
+- [Reviewing code you did not write](https://ceruden.com/blog/critic-never-blinks.html)
+- [Meet the den](https://ceruden.com/blog/the-den-is-the-product.html)
+- [A fox made of brackets](https://ceruden.com/blog/a-logo-that-barks-in-pixels.html)
+- [Your agents, from the sofa](https://ceruden.com/blog/the-phone-in-your-pocket.html)
+- [It runs on your machine](https://ceruden.com/blog/local-first-is-a-feature.html)

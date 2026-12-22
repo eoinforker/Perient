@@ -7,7 +7,7 @@ Ceruden is a free, open source desktop app for running many coding agents side b
 - Platforms: macOS, Windows and Linux, with a mobile app in beta
 - License: MIT
 - Source: https://github.com/eoinforker/ceruden
-- Website: https://ceruden.eoinfr7.workers.dev
+- Website: https://ceruden.com
 
 ## What it does
 
