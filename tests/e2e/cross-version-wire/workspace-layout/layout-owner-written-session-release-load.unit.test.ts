@@ -14,8 +14,8 @@ import {
   releaseModuleExport
 } from '../release-checkouts/release-checkout'
 
-// Pin the last window-owned desktop release: reverting to it must still load what today's layout saver writes.
-const RELEASE_REF = 'v1.4.304'
+// Pin our first release: reverting to it must still load what today's layout saver writes.
+const RELEASE_REF = 'v1.4.214'
 const SUITE_TIMEOUT_MS = 180_000
 
 type ReleaseSalvageResult =

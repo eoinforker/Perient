@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Download Ceruden</title>
-    <meta name="description" content="Ceruden is free and open source. Build it for macOS, Windows or Linux with four commands." />
+    <meta name="description" content="Free installers for macOS, Windows and Linux. Open source, no account." />
     <link rel="canonical" href="https://ceruden.com/download" />
     <meta name="theme-color" content="#0b0f13" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ceruden" />
     <meta property="og:title" content="Download Ceruden" />
-    <meta property="og:description" content="Ceruden is free and open source. Build it for macOS, Windows or Linux with four commands." />
+    <meta property="og:description" content="Free installers for macOS, Windows and Linux. Open source, no account." />
     <meta property="og:url" content="https://ceruden.com/download" />
     <meta property="og:image" content="https://ceruden.com/assets/og-agents.jpg?v=2" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -42,15 +42,24 @@
     </header>
 
     <main id="main" class="wrap get">
-      <header class="p-top"><h1><span class="line"><span>Get Ceruden.</span></span></h1><p>Free and open source, for macOS, Windows and Linux. Installers aren’t ready yet, so for now you build it yourself. Four commands, a few minutes.</p><p class="get-phone">Ceruden runs on a computer. Open <b>ceruden.com/download</b> on your Mac, Windows or Linux machine.</p></header>
+      <header class="p-top"><h1><span class="line"><span>Get Ceruden.</span></span></h1><p>Free and open source. No account. Pick your computer.</p><p class="get-phone">Ceruden runs on a computer. Open <b>ceruden.com/download</b> on your Mac, Windows or Linux machine.</p></header>
+      <ul class="get-files"><li data-for="macos"><div><b>Mac with Apple silicon</b><span>M1 or later, macOS 13.4 or later</span></div><a class="btn btn-glass" href="https://github.com/eoinforker/ceruden/releases/download/v1.4.214/ceruden-macos-arm64.dmg" aria-label="Download for Mac with Apple silicon">Download</a></li><li data-for="macos"><div><b>Mac with Intel</b><span>macOS 13.4 or later</span></div><a class="btn btn-glass" href="https://github.com/eoinforker/ceruden/releases/download/v1.4.214/ceruden-macos-x64.dmg" aria-label="Download for Mac with Intel">Download</a></li><li data-for="windows"><div><b>Windows</b><span>64-bit Intel or AMD</span></div><a class="btn btn-glass" href="https://github.com/eoinforker/ceruden/releases/download/v1.4.214/ceruden-windows-setup.exe" aria-label="Download for Windows">Download</a></li><li data-for="linux"><div><b>Linux</b><span>AppImage, 64-bit Intel or AMD</span></div><a class="btn btn-glass" href="https://github.com/eoinforker/ceruden/releases/download/v1.4.214/ceruden-linux.AppImage" aria-label="Download for Linux">Download</a></li></ul>
+      <p class="get-more">Not sure which Mac you have? Open <b>Apple menu → About This Mac</b>. On Linux you can also get a <a href="https://github.com/eoinforker/ceruden/releases/download/v1.4.214/ceruden_1.4.214_amd64.deb">.deb</a> or <a href="https://github.com/eoinforker/ceruden/releases/download/v1.4.214/ceruden-1.4.214.x86_64.rpm">.rpm</a>. There are no builds for Windows or Linux on ARM yet.</p>
       <div class="get-in">
-        <div class="get-steps">
-          <section><h2><span>1</span>Get the code</h2><div class="code"><pre tabindex="0"><code><i class="c5">git</i> <i class="c3">clone</i> <i class="c3">https://github.com/eoinforker/ceruden.git</i></code></pre><button type="button" class="copy" data-copy aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg></button></div></section>
-          <section><h2><span>2</span>Go into it</h2><div class="code"><pre tabindex="0"><code><i class="c5">cd</i> <i class="c3">ceruden</i></code></pre><button type="button" class="copy" data-copy aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg></button></div></section>
-          <section><h2><span>3</span>Install what it needs</h2><div class="code"><pre tabindex="0"><code><i class="c5">pnpm</i> <i class="c3">install</i></code></pre><button type="button" class="copy" data-copy aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg></button></div></section>
-          <section><h2><span>4</span>Start it</h2><div class="code"><pre tabindex="0"><code><i class="c5">pnpm</i> <i class="c3">dev</i></code></pre><button type="button" class="copy" data-copy aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg></button></div></section>
-        </div>
-        <aside class="get-need"><h2>You’ll need</h2><ul><li>git</li><li>Node 24 and pnpm 12</li><li>macOS 13.4 or later, Windows, or Linux</li><li>A coding agent, such as Claude Code or Codex</li></ul><p><a href="/docs/install">Full steps for your system</a></p><p><a href="https://github.com/eoinforker/ceruden/releases" target="_blank" rel="noopener">Watch for installers on GitHub</a></p></aside>
+        <div class="get-open"><h2>Open it the first time</h2><p>These first builds aren’t signed with Apple or Microsoft yet, so your computer warns you once.</p>
+<div class="tabs" data-tabs><div class="tab-list" role="tablist"><button type="button" role="tab" id="t1-macos-0" aria-controls="t1-macos-p0" aria-selected="true" data-os="macos">macOS</button><button type="button" role="tab" id="t1-macos-1" aria-controls="t1-macos-p1" aria-selected="false" tabindex="-1" data-os="windows">Windows</button><button type="button" role="tab" id="t1-macos-2" aria-controls="t1-macos-p2" aria-selected="false" tabindex="-1" data-os="linux">Linux</button></div><div class="tab" role="tabpanel" id="t1-macos-p0" aria-labelledby="t1-macos-0"><ol>
+<li>Open the file and drag Ceruden to <strong>Applications</strong>, then open it.</li>
+<li>macOS says it can’t check the app. Choose <strong>Done</strong>.</li>
+<li>Go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down and choose <strong>Open Anyway</strong>.</li>
+</ol>
+</div><div class="tab" role="tabpanel" id="t1-macos-p1" aria-labelledby="t1-macos-1" hidden><ol>
+<li>Run the file you downloaded.</li>
+<li>If Windows says it protected your PC, select <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+</ol>
+</div><div class="tab" role="tabpanel" id="t1-macos-p2" aria-labelledby="t1-macos-2" hidden><div class="code"><pre tabindex="0"><code><i class="c5">chmod</i> <i class="c3">+x</i> <i class="c3">ceruden-linux.AppImage</i> &amp;&amp; <i class="c5">./ceruden-linux.AppImage</i></code></pre><button type="button" class="copy" data-copy aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg></button></div>
+</div></div>
+</div>
+        <aside class="get-need"><h2>Then</h2><ul><li>Install a coding agent, such as Claude Code or Codex, if you don’t have one</li><li><a href="/docs/first-session">Run your first agents</a></li></ul><p><a href="https://github.com/eoinforker/ceruden/releases/download/v1.4.214/SHA256SUMS.txt">Checksums for v1.4.214</a></p><p><a href="/docs/install#build-it-yourself">Build it yourself</a></p></aside>
       </div>
       <img class="get-shot" src="/assets/screens/app-agents.webp?v=4" width="2880" height="1800" alt="Ceruden with a finished chat next to the changes it made" />
     </main>

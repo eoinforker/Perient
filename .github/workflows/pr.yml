@@ -18,8 +18,8 @@ permissions:
   contents: read
 
 env:
-  CERUDEN_COMPAT_OLD_RELEASE: '1.4.304'
-  CERUDEN_COMPAT_OLD_RELEASE_SHA512: 'GNKISpvfZtbN1Wu8F5V5NeJxEbJAypSKS/nDnoIk+0pybkJBxKDYPYJ3lVMvlZupdbzZJlciAAxTTtUmwH5J4g=='
+  CERUDEN_COMPAT_OLD_RELEASE: '1.4.214'
+  CERUDEN_COMPAT_OLD_RELEASE_SHA512: 'CIubyAZZ9F0kAnDqbVbOQBUyjNXFLduNzYfEuLK+lBhQVw9IEn+V5iybYdwVPpBxywPV6Pmfwore/R/F+oO/Dg=='
 
 jobs:
   # Keep required verify present for docs-only PRs while routing expensive jobs by inputs; empty diffs fail closed to full checks.
