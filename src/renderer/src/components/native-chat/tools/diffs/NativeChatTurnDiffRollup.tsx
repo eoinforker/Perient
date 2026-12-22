@@ -101,9 +101,11 @@ function TurnDiffFileRow({
 }
 
 export function NativeChatTurnDiffRollup({
-  diff
+  diff,
+  undo
 }: {
   diff: NativeChatTurnDiff
+  undo?: React.ReactNode
 }): React.JSX.Element {
   const t = useTranslate()
   const { open: showAll, setOpen: setShowAll } = useNativeChatDisclosure(
@@ -145,6 +147,7 @@ export function NativeChatTurnDiffRollup({
             ) : null}
           </span>
           {hideButton}
+          <span className="ml-auto shrink-0">{undo}</span>
         </div>
       )}
       <div className="space-y-0.5">
@@ -152,7 +155,14 @@ export function NativeChatTurnDiffRollup({
           <TurnDiffFileRow
             key={file.path}
             file={file}
-            hideButton={single ? hideButton : undefined}
+            hideButton={
+              single ? (
+                <>
+                  {hideButton}
+                  {undo}
+                </>
+              ) : undefined
+            }
           />
         ))}
         {remaining > 0 ? (
