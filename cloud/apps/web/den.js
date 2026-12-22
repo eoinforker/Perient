@@ -64,7 +64,7 @@
   const svg = $("svg", tracks);
   const again = $("[data-again]", tracks);
   const jobs = [
-    ["B1", "Rebuild the form", "#17a0df", 1],
+    ["Q1", "Rebuild the form", "#17a0df", 1],
     ["K2", "Fix contrast", "#e2703a", 0.86],
     ["R3", "Fit it to phones", "#2f9e63", 0.94],
     ["J1", "Update the tests", "#7a68e0", 0.8],

@@ -3,7 +3,7 @@ Ceruden runs your coding agents side by side. Each one gets its own copy of the 
 
 You bring the agents you already pay for: Claude Code, Codex, Cursor, Gemini and many more. Ceruden starts them, shows you which ones are working and which are waiting for you, and gives you one place to read what they changed.
 
-![Three agents at work in one project](app-agents)
+![A finished chat next to the changes it made](app-agents)
 
 ## Start here
 

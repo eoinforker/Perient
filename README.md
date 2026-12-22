@@ -28,7 +28,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/agents-dark.webp" />
-    <img src="docs/assets/readme/agents.webp" alt="Ceruden with three tasks running in the sidebar and a finished Claude Code chat open in the middle" width="100%" />
+    <img src="docs/assets/readme/agents.webp" alt="Ceruden with a finished Claude Code chat next to the changes it made, and every task in the sidebar" width="100%" />
   </picture>
 </p>
 

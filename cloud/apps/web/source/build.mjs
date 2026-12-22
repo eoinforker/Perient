@@ -325,7 +325,7 @@ if (RELEASE) { write('download.html', page({
         <div class="get-open"><h2>Open it the first time</h2>${SIGNED ? '' : '<p>These first builds aren’t signed with Apple or Microsoft yet, so your computer warns you once.</p>'}${render(OPEN_IT)}</div>
         <aside class="get-need"><h2>Then</h2><ul><li>Install a coding agent, such as Claude Code or Codex, if you don’t have one</li><li><a href="/docs/first-session">Run your first agents</a></li></ul><p><a href="${file('SHA256SUMS.txt')}">Checksums for ${RELEASE}</a></p><p><a href="/docs/install#build-it-yourself">Build it yourself</a></p></aside>
       </div>
-      <img class="get-shot" src="/assets/screens/app-agents.webp?v=2" width="2880" height="1800" alt="Ceruden with three agents at work in one project" />
+      <img class="get-shot" src="/assets/screens/app-agents.webp?v=3" width="2880" height="1800" alt="Ceruden with a finished chat next to the changes it made" />
     </main>
 `
 })) } else { write('download.html', page({
@@ -338,7 +338,7 @@ ${[['Get the code', 'git clone https://github.com/eoinforker/ceruden.git'], ['Go
         </div>
         <aside class="get-need"><h2>You’ll need</h2><ul><li>git</li><li>Node 24 and pnpm 12</li><li>macOS 13.4 or later, Windows, or Linux</li><li>A coding agent, such as Claude Code or Codex</li></ul><p><a href="/docs/install">Full steps for your system</a></p><p><a href="${REPO}/releases" target="_blank" rel="noopener">Watch for installers on GitHub</a></p></aside>
       </div>
-      <img class="get-shot" src="/assets/screens/app-agents.webp?v=2" width="2880" height="1800" alt="Ceruden with three agents at work in one project" />
+      <img class="get-shot" src="/assets/screens/app-agents.webp?v=3" width="2880" height="1800" alt="Ceruden with a finished chat next to the changes it made" />
     </main>
 `
 })) }
