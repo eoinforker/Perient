@@ -1,7 +1,7 @@
 {
   "name": "ceruden",
   "version": "1.4.214",
-  "description": "Ceruden — design-engineer-first agentic development environment with Cerufox mascot, Ceruden Studio, Blank Canvas, Artifacts, and visual omp Harness HUD.",
+  "description": "All your coding agents, working at once.",
   "homepage": "https://github.com/eoinforker/ceruden",
   "author": "eoinforker",
   "bin": {

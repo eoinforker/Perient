@@ -253,30 +253,6 @@
     "mobile-fit-debug": [
       "84aa7cc18ed03df90f40c3c70650a0ad3df941a5e1f80870bd00cf6b9b7f7eab"
     ],
-    "orca-cli": [
-      "9aa54d4af8bb639986a385e3a20952012b66dfeb6519a4729e3964fc185ab2f2"
-    ],
-    "orca-computer-use": [
-      "f15e6e66e1f5e6e1152bc0c9000062d0ed3a696618d25a31a641539492a6a721"
-    ],
-    "orca-emulator": [
-      "fd7fc9854ab163a6d2d32727db763fc2ae50896f48530ed8d6846be86be29b33"
-    ],
-    "orca-emulator-android": [
-      "223c934242a48d9fc8f11c60b4311d36f8d1b81a3b402237938b35c7f1c93459"
-    ],
-    "orca-jira": [
-      "a71f7a82ec9ca43d2f771b83c585d543b0ee8b9b1f3c690df559cec88fd873b4"
-    ],
-    "orca-linear": [
-      "9515a4493f105dcd1c61dba175e6a86222fdb71b5a65557205fe8fdb301524eb"
-    ],
-    "orca-per-workspace-env": [
-      "7b449975d16efe714c9a43c1f03e36ca616bf363c128fe381393b6b87c0c9dbe"
-    ],
-    "orca-plugin-authoring": [
-      "84a130b9b5fcf26b19bd0e146c1110a11ecaba38140ddaab4bef7508449f8cdb"
-    ],
     "orchestration": [
       "0a781637d8c9c1dd9409b8ca6ea7eb8a83add577a1aacfb3b8146e442213be53",
       "0cb898d37560ab7ac4cb477a2d7e8ba3e593d45affd6d7e9f99151879aaeb1a5",
