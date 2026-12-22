@@ -22,6 +22,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { useTranslate } from '@/i18n/use-translate'
+import { createNonSecureContextUuid } from '../../../../../shared/identifiers/non-secure-context-uuid'
 import { DESIGN_LAYOUTS } from '../../../../../shared/perient/design/design-layouts'
 import {
   DESIGN_PALETTES,
@@ -80,7 +81,7 @@ export function DesignBoard({
   const t = useTranslate()
   const { recipe, canUndo, canRedo, edit, replace, undo, redo } = useDesignHistory(FIRST_DESIGN)
   const [locked, setLocked] = useState<ReadonlySet<DesignPart>>(new Set())
-  const [wall, setWall] = useState<DesignRecipe[] | null>(null)
+  const [wall, setWall] = useState<{ id: string; option: DesignRecipe }[] | null>(null)
   const [busy, setBusy] = useState(false)
   const library = useDesignLibrary(recipe, replace, () => {
     void pictureToDataUrl(DESIGN_PICTURES.pine).then((picture) =>
@@ -89,7 +90,13 @@ export function DesignBoard({
   })
 
   const deal = (): DesignRecipe => shuffleDesign(recipe, LAYOUT_IDS, locked)
-  const dealWall = (): void => setWall(Array.from({ length: WALL_SIZE }, deal))
+  const dealWall = (): void =>
+    setWall(
+      Array.from({ length: WALL_SIZE }, () => ({
+        id: createNonSecureContextUuid(),
+        option: deal()
+      }))
+    )
   const shuffle = (): void => (wall ? dealWall() : replace(deal()))
   const toggleLock = (part: DesignPart): void => {
     const next = new Set(locked)
@@ -190,54 +197,57 @@ export function DesignBoard({
       </header>
 
       <div className="flex min-h-0 flex-1">
-        <ScrollArea className="w-72 shrink-0 border-r border-border bg-card">
-          <DesignControls
-            recipe={recipe}
-            locked={locked}
-            edit={edit}
-            toggleLock={toggleLock}
-            readPageColors={readPageColors}
-          />
-          {library.saved.length > 0 ? (
-            <section className="flex flex-col gap-2 px-3 py-3">
-              <h3 className="text-xs font-medium">{t('perient.design.savedDesigns', 'Saved')}</h3>
-              <div className="grid grid-cols-3 gap-2">
-                {library.saved.map(({ id, recipe: saved }) => (
-                  <div key={id} className="group relative h-24">
-                    <DesignPoster recipe={saved} title={saved.headline} />
-                    <button
-                      type="button"
-                      aria-label={t('perient.design.openSaved', 'Open {{name}}', {
-                        name: saved.headline
-                      })}
-                      className="absolute inset-0 cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-ring"
-                      onClick={() => replace(saved)}
-                    />
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      size="icon-xs"
-                      aria-label={t('perient.design.deleteSaved', 'Delete {{name}}', {
-                        name: saved.headline
-                      })}
-                      className="absolute right-0 top-0 opacity-0 focus-visible:opacity-100 group-hover:opacity-100"
-                      onClick={() => library.remove(id)}
-                    >
-                      <Trash2 />
-                    </Button>
-                  </div>
-                ))}
-              </div>
-            </section>
-          ) : null}
-        </ScrollArea>
+        <div className="w-72 shrink-0 border-r border-border bg-card">
+          <ScrollArea className="h-full">
+            <DesignControls
+              recipe={recipe}
+              locked={locked}
+              edit={edit}
+              toggleLock={toggleLock}
+              readPageColors={readPageColors}
+            />
+            {library.saved.length > 0 ? (
+              <section className="flex flex-col gap-2 px-3 py-3">
+                <h3 className="text-xs font-medium">{t('perient.design.savedDesigns', 'Saved')}</h3>
+                <div className="grid grid-cols-3 gap-2">
+                  {library.saved.map(({ id, recipe: saved }) => (
+                    <div key={id} className="group relative h-24">
+                      <DesignPoster recipe={saved} title={saved.headline} />
+                      <button
+                        type="button"
+                        aria-label={t('perient.design.openSaved', 'Open {{name}}', {
+                          name: saved.headline
+                        })}
+                        className="absolute inset-0 cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-ring"
+                        onClick={() => replace(saved)}
+                      />
+                      <div className="absolute right-0 top-0 opacity-0 focus-within:opacity-100 group-hover:opacity-100">
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          size="icon-xs"
+                          aria-label={t('perient.design.deleteSaved', 'Delete {{name}}', {
+                            name: saved.headline
+                          })}
+                          onClick={() => library.remove(id)}
+                        >
+                          <Trash2 />
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+          </ScrollArea>
+        </div>
 
         <div className="flex min-w-0 flex-1 flex-col bg-muted/40">
           {wall ? (
             <ScrollArea className="min-h-0 flex-1">
               <div className="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-5 p-6">
-                {wall.map((option, index) => (
-                  <div key={index} className="relative h-60">
+                {wall.map(({ id, option }, index) => (
+                  <div key={id} className="relative h-60">
                     <DesignPoster recipe={option} title={option.layout} />
                     <button
                       type="button"

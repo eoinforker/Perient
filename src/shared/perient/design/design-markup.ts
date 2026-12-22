@@ -152,7 +152,9 @@ export function buildDesignMarkup(
     }
     html.push(
       recipe.picture
-        ? `<div class="box picture"><div class="shot ${recipe.treatment}"><div class="ink"><img src="${escapeHtml(recipe.picture)}" alt=""></div></div></div>`
+        ? recipe.treatment === 'color'
+          ? `<div class="box picture"><div class="shot"><img src="${escapeHtml(recipe.picture)}" alt=""></div></div>`
+          : `<div class="box picture"><div class="shot ${recipe.treatment}"><div class="ink"><img src="${escapeHtml(recipe.picture)}" alt=""></div></div></div>`
         : '<div class="box picture"><div class="shot empty"></div></div>'
     )
   }
@@ -224,8 +226,8 @@ export function buildDesignMarkup(
   }
   const pictureRules = recipe.picture
     ? [
-        '.ink,.shot img{display:block;width:100%;height:100%}',
-        `.shot img{object-fit:cover;object-position:${recipe.offsetX}% ${recipe.offsetY}%;transform:scale(${recipe.zoom / 100});transform-origin:${recipe.offsetX}% ${recipe.offsetY}%}`,
+        `${recipe.treatment === 'color' ? '' : '.ink,'}.shot img{display:block;width:100%;height:100%}`,
+        `.shot img{object-fit:cover;object-position:${recipe.offsetX}% ${recipe.offsetY}%${recipe.zoom === 100 ? '' : `;transform:scale(${recipe.zoom / 100});transform-origin:${recipe.offsetX}% ${recipe.offsetY}%`}}`,
         ...treatments[recipe.treatment]
       ]
     : [`.empty{background:${accent}}`]
@@ -253,7 +255,7 @@ export function buildDesignMarkup(
         : []),
       ...(layout.picture
         ? [
-            '.shot{position:relative;overflow:hidden;width:100%;height:100%;isolation:isolate}',
+            `.shot{position:relative;overflow:hidden;width:100%;height:100%${recipe.treatment === 'color' ? '' : ';isolation:isolate'}}`,
             ...pictureRules
           ]
         : []),
