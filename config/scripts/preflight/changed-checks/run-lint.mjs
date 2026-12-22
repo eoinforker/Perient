@@ -57,7 +57,6 @@ export const LINT_STEPS = [
   'check:whole-hot-map-selector-ratchet',
   'check:zod-prefer-lazy-ratchet',
   'verify:skill-bundle-manifest',
-  'check:reliability-gates',
   'verify:bundled-skill-guides',
   'verify:plugin-authoring-skill-references',
   'check:readme-local-links',

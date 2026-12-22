@@ -101,12 +101,9 @@ docs/**
 !docs/assets/**
 !docs/readme/
 !docs/readme/**
-!docs/bug-reproductions/
-!docs/bug-reproductions/**
 !docs/STYLEGUIDE.md
+!docs/architecture.md
 !docs/PERIENT.md
-!docs/PERIENT_REFERENCE_ATLAS.md
-!docs/RELEASE_CHECKLIST.md
 !docs/SECURITY.md
 !docs/development.md
 !docs/styleguide/

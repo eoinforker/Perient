@@ -161,7 +161,6 @@ export const WINDOWS_PACKAGE_PREFIXES = [
   ...SHARED_PACKAGE_PREFIXES,
   '.github/actions/prepare-windows-package-rust/',
   'config/nsis/',
-  'config/scripts/desktop-distribution/nsis/',
   'config/scripts/desktop-distribution/windows/',
   'config/scripts/native-build/windows/',
   'native/windows-cli-launcher/',

@@ -358,12 +358,3 @@ jobs:
               "$APK" \
               "${{ steps.apk.outputs.checksum }}"
           fi
-
-  # Advisory: a failed mirror only leaves the R2 copy of this APK missing.
-  release-mirror-r2:
-    needs: [android-build, github-release]
-    uses: ./.github/workflows/release-mirror-r2.yml
-    with:
-      tag: ${{ needs.android-build.outputs.tag }}
-      assets: app-release.apk
-    secrets: inherit

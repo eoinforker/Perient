@@ -156,7 +156,7 @@ pnpm dev
 
 ## Contributing
 
-See [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) to get set up, and [`docs/PERIENT.md`](docs/PERIENT.md) for how Ceruden fits together. Before you push, run:
+See [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) to get set up, and [`docs/architecture.md`](docs/architecture.md) for how Ceruden fits together. Before you push, run:
 
 ```bash
 pnpm check:changed

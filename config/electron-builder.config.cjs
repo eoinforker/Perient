@@ -1219,7 +1219,7 @@ module.exports = {
     provider: 'github',
     owner: 'eoinforker',
     repo: devChannelRepo ?? 'ceruden',
-    // Keep main-repo releases draft until release-cut verifies all assets; early --publish always would expose missing Windows installers.
+    // Keep main-repo releases draft until a person verifies all assets; early --publish always would expose missing Windows installers.
     releaseType: devChannelRepo ? 'prerelease' : 'draft',
     ...getWindowsUpdateChannelPublishOptions()
   }
