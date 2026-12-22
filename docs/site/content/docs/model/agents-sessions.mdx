@@ -65,7 +65,7 @@ Worktree cards still inline agent rows with the same glyphs when the experimenta
 
 ## Launch defaults
 
-Ceruden launches every supported agent with its full-autonomy permission flag pre-applied, Claude with `--dangerously-skip-permissions`, Codex with `--dangerously-bypass-approvals-and-sandbox`, Gemini with `--yolo`, and the equivalent for each other agent in the picker. The intent is that the worktree itself is the sandbox: agents can do their thing without per-tool approval prompts breaking the flow.
+Ceruden launches agents with their own permission settings, so most of them ask before running a command. Turn on **Yolo** in **Settings → Agents → Agent permissions**, or during setup, and Ceruden adds each agent's full-autonomy flag: `--dangerously-skip-permissions` for Claude, `--dangerously-bypass-approvals-and-sandbox` for Codex, `--yolo` for Gemini, and the equivalent for others. A worktree is a separate copy of your project, not a sandbox.
 
 If you want different defaults for an agent, open **Settings → Agents**, expand the agent's row, and edit its **launch arguments**, Ceruden remembers the override and applies it on every subsequent launch. A **Reset** button next to the field puts the shipped flag back if you want to revert.
 

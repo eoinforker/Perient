@@ -20,6 +20,6 @@ export function getDefaultNativeChatSettings() {
     nativeChatShellEnvironmentVariables: [],
     nativeChatSessionOptions: {},
     // New chats of agents on their own settings; others start in their agent permission.
-    nativeChatPermissionMode: 'full-access'
+    nativeChatPermissionMode: 'ask'
   } satisfies Partial<GlobalSettings>
 }

@@ -223,7 +223,7 @@ Any other command works too: open a terminal tab and run it. If an agent on the 
 
 ## Decide what agents may do alone
 
-New agents start with full access, so they don't stop to ask before each command. That's quick, but a workspace is only a separate copy. **It isn't a sandbox.** An agent can still reach other files and the network.
+New agents use their own permission settings, so most of them ask before they run a command or edit a file. You can let them work without asking, but a workspace is only a separate copy. **It isn't a sandbox.** An agent can still reach other files and the network.
 
 To change it, open **Settings → Agents → Agent Permissions**:
 

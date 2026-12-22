@@ -2,6 +2,7 @@
 import { AGENT_LAUNCH_PERMISSION_SEED_CAPABILITY } from '../../../shared/agent-launch/contracts/agent-launch-runtime-capability'
 import type { AgentLaunchSettingsMutation } from '../../../shared/agent-launch/choices/agent-launch-settings'
 import {
+  DEFAULT_AGENT_PERMISSION,
   isAgentPermissionChoice,
   normalizeAgentPermissionOverrides,
   type AgentPermissionGlobalSettings
@@ -23,9 +24,9 @@ export type WslHostPermissionSeed = {
 export async function seedWslHostAgentPermission(seed: WslHostPermissionSeed): Promise<boolean> {
   const choice = isAgentPermissionChoice(seed.local.agentPermissionDefault)
     ? seed.local.agentPermissionDefault
-    : 'full-access'
+    : DEFAULT_AGENT_PERMISSION
   const overrides = normalizeAgentPermissionOverrides(seed.local.agentPermissionOverrides)
-  if (choice === 'full-access' && Object.keys(overrides).length === 0) {
+  if (choice === DEFAULT_AGENT_PERMISSION && Object.keys(overrides).length === 0) {
     return false
   }
   // Older hosts have no conditional write; an unconditional one could undo a choice made meanwhile.

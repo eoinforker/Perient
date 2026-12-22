@@ -2,6 +2,7 @@ import { isTuiAgent } from '../catalog/tui-agent-config'
 import {
   agentPermissionChoices,
   applyAllAgentsPermission,
+  DEFAULT_AGENT_PERMISSION,
   hasTypedAgentPermission,
   type AgentPermissionChoice,
   type AgentPermissionGlobalSettings
@@ -17,7 +18,7 @@ export type AgentPermissionSeed = {
 export function isUntouchedAgentPermission(settings: AgentPermissionGlobalSettings): boolean {
   return (
     hasTypedAgentPermission(settings) &&
-    settings.agentPermissionDefault === 'full-access' &&
+    settings.agentPermissionDefault === DEFAULT_AGENT_PERMISSION &&
     Object.keys(settings.agentPermissionOverrides ?? {}).length === 0
   )
 }

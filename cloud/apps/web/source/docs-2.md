@@ -209,7 +209,7 @@ A bot acts as you, with your files and accounts. Read this before you let other 
 
 ## The main thing to know
 
-New bots start with **Full access**. They run commands and edit files without asking. That's fine for a bot only you talk to.
+New bots use their agent's own permission settings, so most of them ask before they run commands or edit files. You can switch a bot to **Full access**. Do that only for a bot nobody else talks to.
 
 If other people can message it, or it reads email, issues or messages from outside, open its settings and choose **Ask for approval**. Text from strangers can contain instructions, and an agent may follow them.
 
