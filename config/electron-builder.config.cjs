@@ -1015,7 +1015,8 @@ module.exports = {
     ...(isMacSignedRelease
       ? { sign: resolve(__dirname, './scripts/desktop-distribution/macos/sign-mac-app.mjs') }
       : {}),
-    ...(allowUnsignedRelease ? { identity: null } : {}),
+    // Skipping signing leaves a broken seal, which macOS calls "damaged" and won't let anyone open.
+    ...(allowUnsignedRelease ? { identity: '-' } : {}),
     signIgnore: [
       ...bundledRipgrepMacSignIgnore,
       ...cerudendTemplateMacSignIgnore,

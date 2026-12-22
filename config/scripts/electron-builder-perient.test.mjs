@@ -114,7 +114,7 @@ describe('Ceruden desktop packaging & release hardening', () => {
     expect(unsignedConfig.forceCodeSigning).toBe(false)
     expect(unsignedConfig.mac.hardenedRuntime).toBe(false)
     expect(unsignedConfig.mac.notarize).toBe(false)
-    expect(unsignedConfig.mac.identity).toBeNull()
+    expect(unsignedConfig.mac.identity).toBe('-')
     expect(unsignedConfig.mac.sign).toBeUndefined()
     expect(unsignedConfig.win.verifyUpdateCodeSignature).toBe(false)
     expect(unsignedConfig.win.signtoolOptions.publisherName).toBeUndefined()

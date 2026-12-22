@@ -212,6 +212,19 @@ jobs:
             "--${TARGET_ARCH}" \
             --publish never
 
+      - name: Verify the unsigned macOS app is sealed
+        if: needs.preflight.outputs.allow_unsigned == 'true'
+        shell: bash
+        env:
+          TARGET_ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          app_dir="dist/mac"
+          if [[ "$TARGET_ARCH" == "arm64" ]]; then
+            app_dir="dist/mac-arm64"
+          fi
+          codesign --verify --deep --strict --verbose=2 "$app_dir/Ceruden.app"
+
       - name: Verify macOS code signature and notarization ticket
         if: needs.preflight.outputs.allow_unsigned != 'true'
         shell: bash
