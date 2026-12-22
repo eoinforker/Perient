@@ -1,25 +1,23 @@
 import { Clipboard, ScanQrCode, Settings } from 'lucide-react-native'
 import { useRouter } from 'expo-router'
+import { StatusBar } from 'expo-status-bar'
 import { useState } from 'react'
-import { Image, Linking, Pressable, ScrollView, Text, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { Linking, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { CerudenLogo } from '../components/icons/CerudenLogo'
 import { SheetPrimaryButton } from '../components/sheets/SheetPrimaryButton'
 import { SheetSecondaryButton } from '../components/sheets/SheetSecondaryButton'
 import { TextInputModal } from '../components/sheets/TextInputModal'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
-import { useResponsiveLayout } from '../layout/responsive-layout'
 import { spacing, type } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
-import { useMobileColors } from '../theme/use-mobile-color-scheme'
+import { MobileWelcomeBots } from './MobileWelcomeBots'
 import { MobileHomeAppMoveBanner } from './MobileHomeAppMoveBanner'
 
 const SITE = 'ceruden.com'
-const CREATURES = [
-  require('../../assets/bot-mascots/B1.webp'),
-  require('../../assets/bot-mascots/A1.webp'),
-  require('../../assets/bot-mascots/D1.webp')
-]
+/** On the bots' own colours, which stay light in the dark theme. */
+const INK = '#112448'
+const BAR_HEIGHT = 54
 
 /** The whole phone until a computer is paired: what the app is for, and the two ways to pair one. */
 export function MobileHomeWelcome(props: {
@@ -28,39 +26,56 @@ export function MobileHomeWelcome(props: {
 }) {
   const t = useMobileTranslation()
   const router = useRouter()
-  const colors = useMobileColors()
   const styles = useThemedStyles(stylesSheet)
-  const { contentMaxWidth } = useResponsiveLayout()
+  const insets = useSafeAreaInsets()
+  const { width, height } = useWindowDimensions()
+  const wide = width > height && width >= 640
   const [pasting, setPasting] = useState(false)
+  const buttons = (
+    <>
+      <SheetPrimaryButton
+        icon={ScanQrCode}
+        label={t('app.pairScan.scanCode', 'Scan code')}
+        onPress={props.onScanCode}
+      />
+      <SheetSecondaryButton
+        icon={Clipboard}
+        label={t('app.pairScan.pasteCode', 'Paste code')}
+        onPress={() => setPasting(true)}
+      />
+    </>
+  )
   return (
     <View style={styles.page}>
-      <SafeAreaView style={styles.fill}>
-        <View style={styles.bar}>
-          <CerudenLogo size={30} />
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('common.settings', 'Settings')}
-            hitSlop={12}
-            onPress={() => router.push('/settings')}
-          >
-            <Settings size={22} color={colors.textSecondary} strokeWidth={2} />
-          </Pressable>
+      <StatusBar style="dark" />
+      {/* Scrolls because large text can be taller than the phone. */}
+      <ScrollView
+        style={styles.fill}
+        contentContainerStyle={[styles.scroll, wide && styles.wideScroll]}
+        bounces={false}
+      >
+        <View style={[styles.bots, wide && styles.wideBots]}>
+          <MobileWelcomeBots topInset={insets.top + BAR_HEIGHT} />
+          <View style={[styles.bar, { top: insets.top, left: insets.left }]}>
+            <CerudenLogo size={30} color={INK} />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('common.settings', 'Settings')}
+              hitSlop={12}
+              onPress={() => router.push('/settings')}
+            >
+              <Settings size={22} color={INK} strokeWidth={2} />
+            </Pressable>
+          </View>
         </View>
-        {/* Scrolls because a phone in landscape is shorter than the welcome. */}
-        <ScrollView
-          contentContainerStyle={[styles.content, { maxWidth: Math.min(contentMaxWidth, 520) }]}
+        <View
+          style={[
+            styles.content,
+            wide && styles.wideContent,
+            wide && { paddingBottom: insets.bottom + spacing.lg }
+          ]}
         >
           <MobileHomeAppMoveBanner />
-          <View style={styles.creatures}>
-            {CREATURES.map((source, index) => (
-              <Image
-                key={index}
-                source={source}
-                style={[styles.creature, index === 1 && styles.middleCreature]}
-                accessible={false}
-              />
-            ))}
-          </View>
           <Text style={styles.title} accessibilityRole="header">
             {t('home.welcome.title', 'Your agents, within reach')}
           </Text>
@@ -89,20 +104,12 @@ export function MobileHomeWelcome(props: {
               </Text>
             </Pressable>
           </View>
-        </ScrollView>
-        <View style={[styles.foot, { maxWidth: Math.min(contentMaxWidth, 520) }]}>
-          <SheetPrimaryButton
-            icon={ScanQrCode}
-            label={t('app.pairScan.scanCode', 'Scan code')}
-            onPress={props.onScanCode}
-          />
-          <SheetSecondaryButton
-            icon={Clipboard}
-            label={t('app.pairScan.pasteCode', 'Paste code')}
-            onPress={() => setPasting(true)}
-          />
+          {wide ? buttons : null}
         </View>
-      </SafeAreaView>
+      </ScrollView>
+      {wide ? null : (
+        <View style={[styles.foot, { paddingBottom: insets.bottom + spacing.lg }]}>{buttons}</View>
+      )}
       <TextInputModal
         visible={pasting}
         title={t('app.pairScan.pasteCodeTitle', 'Paste pairing code')}
@@ -128,48 +135,38 @@ const stylesSheet = themedStyleSheet((colors) => ({
   page: { flex: 1, backgroundColor: colors.groupedPage },
   title: { ...type.homeTabTitle, color: colors.textPrimary },
   fill: { flex: 1 },
+  scroll: { flexGrow: 1 },
+  wideScroll: { flexDirection: 'row' },
+  bots: { flex: 1, minHeight: 220 },
+  wideBots: { minHeight: 0 },
   bar: {
+    position: 'absolute',
+    right: 0,
+    height: BAR_HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.md
+    paddingHorizontal: spacing.xl
   },
   content: {
-    flexGrow: 1,
     width: '100%',
+    maxWidth: 520,
     alignSelf: 'center',
-    justifyContent: 'flex-end',
     gap: spacing.md,
     paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.xl
+    paddingTop: spacing.md
   },
-  creatures: { flexDirection: 'row', alignItems: 'flex-end', marginBottom: spacing.sm },
-  creature: {
-    width: 64,
-    height: 64,
-    borderRadius: 20,
-    marginRight: -spacing.sm,
-    borderWidth: 3,
-    borderColor: colors.groupedPage,
-    backgroundColor: colors.sheetGroup
-  },
-  middleCreature: { width: 80, height: 80, borderRadius: 24, zIndex: 1 },
-  body: { ...type.body, color: colors.textSecondary },
-  steps: {
-    gap: spacing.sm,
-    marginTop: spacing.sm,
-    padding: spacing.lg,
-    borderRadius: 18,
-    backgroundColor: colors.sheetGroup
-  },
-  step: { ...type.body, color: colors.textPrimary },
-  link: { ...type.body, color: colors.accentBlue },
   foot: {
     width: '100%',
+    maxWidth: 520,
     alignSelf: 'center',
     gap: spacing.sm,
     paddingHorizontal: spacing.xl,
-    paddingBottom: spacing.lg
-  }
+    paddingTop: spacing.sm
+  },
+  wideContent: { flex: 1, justifyContent: 'center', paddingTop: spacing.lg },
+  body: { ...type.body, color: colors.textSecondary },
+  steps: { gap: spacing.sm, marginBottom: spacing.sm },
+  step: { ...type.body, color: colors.textPrimary },
+  link: { ...type.body, color: colors.accentBlue }
 }))
