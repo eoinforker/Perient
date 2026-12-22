@@ -48,6 +48,8 @@ const HandedWorkspaces = lazyZodSchema(() =>
   z.array(HandedWorkspaceSchema).min(1).max(HANDED_WORKSPACES_MAX)
 )
 
+export const BOT_FIRST_MESSAGE_MAX = 4000
+
 export const BotCreate = lazyZodSchema(() =>
   z.object({
     name: NewBotNameSchema,
@@ -68,6 +70,10 @@ export const BotCreate = lazyZodSchema(() =>
     handOff: HandedWorkspaces.optional(),
     /** Made in Hand to bot: its first turn is the hand-over (`bots.takeOver`), sent once the workspace moved. */
     takingOver: z.literal(true).optional(),
+    /** The owner's first message, sent in place of Ceruden's kickoff so the bot starts on it. */
+    firstMessage: z.string().trim().min(1).max(BOT_FIRST_MESSAGE_MAX).optional(),
+    /** Its chats also get this host's MCP servers from the first message on. Only a person sets it. */
+    useHostMcpServers: z.literal(true).optional(),
     /** What the new bot is for, from a template or a proposal: seeded into its SOUL.md before its first turn. */
     seed: BotProposalSeedSchema.optional(),
     /** The bot-create card the owner accepted: the proposing bot and that card's id. */

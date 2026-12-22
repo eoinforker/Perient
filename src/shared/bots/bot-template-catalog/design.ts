@@ -4,11 +4,12 @@ export const BOT_TEMPLATES_DESIGN: readonly BotTemplate[] = [
   {
     id: 'design-review',
     category: 'coding',
-    name: 'Designer / UI review',
+    name: 'Design review',
     line: 'Reviews rendered interfaces for usability and WCAG 2.2 AA regressions.',
     firstChat:
       'Asks which repos and screens to cover, then inspects open UI pull requests read-only using the browser pane or component fixtures. It runs without raw shell access and never edits code or comments on GitHub until you say it can.',
     mascot: 'F1',
+    color: '#f4c4cf',
     watches: 'UI pull requests waiting on your review, in the repos you pick',
     does: 'Reviews diffs, fixtures and rendered screens read-only with WCAG 2.2 AA and UX checks; no raw shell access, edits or GitHub comments unless asked.',
     reports: 'Here, when a UI review is requested',
@@ -38,6 +39,7 @@ export const BOT_TEMPLATES_DESIGN: readonly BotTemplate[] = [
     firstChat:
       'Asks which bots and eval suites to watch, groups recent failures by root cause, and proposes the smallest reversible fix, starting with instructions and tool docs before touching platform code. It edits nothing until you agree.',
     mascot: 'Q1',
+    color: '#c5dfb5',
     watches: 'Recent bot runs, skills and checkpoint evals in the repos you pick',
     does: 'Groups failure patterns, drafts minimal prompt, skill or eval updates from cheapest to most invasive, and waits for your sign-off before changing files.',
     reports: 'Here, Mondays at 10 AM',

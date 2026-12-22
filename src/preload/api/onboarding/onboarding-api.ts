@@ -11,6 +11,10 @@ export type OnboardingApi = {
   ) => Promise<OnboardingState>
   /** Fixed from the profile saved before Chat UI left Experimental. */
   getChatUiLaunchTipVariant: () => Promise<ChatUiLaunchTipVariant>
+  /** Maps each local folder inside a Git repo to that repo's main checkout. */
+  findProjectRoots: (folders: readonly string[]) => Promise<Record<string, string>>
+  /** Catalog ids of the hosted tools a local project already uses. */
+  findProjectTools: (folder: string) => Promise<string[]>
 }
 
 /** 'waiting' leaves the one-time ask unspent until more clean runs or onboarding settles. */

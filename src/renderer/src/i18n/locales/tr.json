@@ -3591,12 +3591,12 @@
         "7a566540de": "Eşleştirme URL'si veya kodu",
         "cb4d287238": "Sunucu adı",
         "3affe7de3a": "Bu tarayıcının ulaşabildiği bir Ceruden sunucusundan eşleştirme URL'si yapıştırın.",
-        "e3bcd082ac": "Ceruden'ya Bağlan",
         "mobileScopeRejected": "Bu QR kodu sınırlı (mobil) erişim sağlar. Tam web uygulamasını kullanmak için Ayarlar → Çalışma Zamanı Ortamları → Bu Ceruden Sunucusunu Paylaş → Yeni Bağlantı üzerinden tarayıcı erişim bağlantısını açın.",
         "replaceSavedServer": "Bu bağlantı \"{{name}}\" ({{endpoint}}) dışında farklı bir sunucuya bağlanır. Yalnızca aşağıdaki uç noktaya güveniyorsanız bağlanın.",
         "keepSavedServer": "Kayıtlı sunucuyu koru",
         "invalidPairingInput": "Geçerli bir Ceruden eşleştirme URL’si veya eşleştirme kodu girin.",
-        "mixedContentWebSocket": "Bu HTTPS sayfası düz ws:// Ceruden sunucusuna bağlanamaz. Web istemcisini HTTP üzerinden açın veya bir wss:// uç noktasıyla eşleştirin."
+        "mixedContentWebSocket": "Bu HTTPS sayfası düz ws:// Ceruden sunucusuna bağlanamaz. Web istemcisini HTTP üzerinden açın veya bir wss:// uç noktasıyla eşleştirin.",
+        "e3bcd082ac": "Ceruden'ya Bağlan"
       },
       "webPreloadApi": {
         "aiVaultUnavailableForHost": "Bu çalıştırma sunucusu için Ajan Oturum Geçmişi kullanılamıyor.",
@@ -18510,7 +18510,6 @@
           "9c163bb0e0": "Kurulum talimatları",
           "1eee1c7bd8": "PATH'inizde algılanan ajan yok. Daha sonra kurmak için bir tane seçin veya boş bir terminalle devam edin.",
           "hideAgents": "Ajanları gizle",
-          "yoloModeLabel": "Yolo modu",
           "yoloPermissionsDescription": "Ajanlar sormadan komut çalıştırır ve dosyaları düzenler; bazıları da korumalı alanlarını atlar. Yalnızca güvendiğiniz projelerde kullanın.",
           "showMoreAgents_other": "{{count}} ajan daha göster →",
           "showMoreAgents_one": "{{count}} ajan daha göster →",
@@ -18558,19 +18557,8 @@
           "90b5d2e363": "macOS, Ceruden bildirimlerini iletmiyor"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Ceruden'ya Hoş Geldiniz",
           "adaa0aa627": "Onboarding adımı {{value0}}'a git: {{value1}}",
-          "a249f81538": "Ceruden",
-          "277ba45540": "Ceruden onboarding",
-          "97c42cda00": "Şunlar için GitHub CLI'yi kurun:",
-          "ae3b00ca82": "GitHub görevlerini ayarla",
-          "ff92d15436": "Ceruden, ajanlar işlerini bitirdiğinde veya yardıma ihtiyaç duyduğunda size bildirim gönderecek.",
-          "b054332836": "Bildirimleri ayarla",
-          "f396db9f20": "Kendi evinizdeymiş gibi hissettirin",
-          "198b148b3c": "Varsayılan ajanınızı seçin",
-          "windowsTerminalTitle": "Windows terminal varsayılanlarını ayarla",
-          "windowsTerminalSubtitle": "Yeni bölmeler için varsayılan kabuğu ve terminaldeki sağ tık davranışını seçin.",
-          "stepOfTotal": "{{current}} / {{total}}"
+          "277ba45540": "Ceruden onboarding"
         },
         "OnboardingFooter": {
           "ba58547306": "Geri",
@@ -18583,60 +18571,12 @@
           "9f47f345a4": "Uzun sürmeyecek!",
           "e4726b2d50": "Onboarding atlansın mı?"
         },
-        "ThemeStep": {
-          "a4b254779d": "macOS Option tuşu",
-          "6c51398942": "Fare",
-          "b3a99a2d29": "Pencere",
-          "86c0f1caa2": "Boşluk",
-          "06a24f4f2d": "Renkler",
-          "c021e9dddd": "Tema paleti",
-          "ab2a583a97": "İmleç",
-          "cc1858e19e": "Yazı Tipi",
-          "248c812283": "İçe Aktar",
-          "7ee9234e54": "Ghostty yapılandırması algılandı.",
-          "78b6386140": "Ghostty'den içe aktarıldı.",
-          "2c3aa538f8": "Ghostty yapılandırması aranıyor…",
-          "ad192706e6": "Açık",
-          "fa7b673ea9": "Koyu",
-          "827ea7b4a2": "Sistem",
-          "699ddf83c2": "Ghostty ayarları içe aktarılamadı",
-          "16a9f0446a": "İçe aktarılacak Ghostty ayarı bulunamadı",
-          "ad19e5c916": "İçe aktarılıyor…",
-          "906c4373fe": "ayarlar",
-          "8ca01945f2": "Ayırıcılar"
-        },
         "use": {
           "onboarding": {
             "flow": {
               "52acfbef51": "İlerleme kaydedilemedi"
             }
           }
-        },
-        "WindowsTerminalStep": {
-          "powerShell": "PowerShell",
-          "powerShellPwsh": "Kullanılabildiğinde PowerShell 7+ kullanır, yedek olarak Windows PowerShell.",
-          "powerShellInbox": "Desteklenen her Windows kurulumunda bulunan Windows PowerShell'i kullanır.",
-          "commandPrompt": "Komut İstemi",
-          "commandPromptDescription": "Yeni terminal bölmelerini klasik cmd.exe davranışıyla açar.",
-          "gitBash": "Git Bash",
-          "gitBashDescription": "Unix tarzı kabuk iş akışları için Git for Windows kapsamındaki bash.exe dosyasını kullanır.",
-          "gitBashUnavailable": "Seçildi ama bu makinede Git Bash algılanmadı.",
-          "wsl": "WSL",
-          "wslDescription": "Yeni terminal bölmelerini Windows Subsystem for Linux varsayılanınızda başlatır.",
-          "wslUnavailable": "Seçildi ama bu makinede WSL algılanmadı.",
-          "rightClickPaste": "Sağ tıkla yapıştır",
-          "rightClickPasteDescription": "Sağ tık, panodakini yapıştırır. Ctrl+sağ tık, bağlam menüsünü açar.",
-          "rightClickMenu": "Bağlam menüsünü aç",
-          "rightClickMenuDescription": "Sağ tık, terminal menüsünü açar. Menüden veya klavyeden yapıştırın.",
-          "loading": "Terminal ayarları yükleniyor...",
-          "defaultShell": "Varsayılan kabuk",
-          "defaultShellDescription": "Ceruden'nın yeni Windows terminal bölmeleri için açacağı kabuğu seçin.",
-          "wslDistribution": "WSL Dağıtımı",
-          "wslDistributionDescription": "Windows varsayılan dağıtımını kullanın veya belirli bir kurulu dağıtımı seçin.",
-          "loadingDistros": "Dağıtımlar yükleniyor",
-          "windowsDefault": "Windows varsayılanı",
-          "rightClickBehavior": "Sağ tık davranışı",
-          "rightClickBehaviorDescription": "Windows alışkanlıklarınıza uyan terminal fare davranışını seçin."
         },
         "mac": {
           "notification": {
@@ -22856,59 +22796,14 @@
   "components": {
     "onboarding": {
       "flow": {
-        "stepTooltip": {
-          "agent": "Varsayılan Ajan",
-          "theme": "Görünüm",
-          "windowsTerminal": "Windows Terminal",
-          "notifications": "Bildirimler",
-          "integrations": "Entegrasyonlar",
-          "agentSurface": "Sohbet veya terminal"
-        },
         "actions": {
-          "addFirstProject": "İlk projenizi ekleyin",
           "continue": "Devam Et",
-          "openingAddProject": "Proje Ekle açılıyor..."
-        },
-        "agentSurface": {
-          "title": "Ajanlarla nasıl çalışmak istersiniz?",
-          "pickWhereAgentsOpen": "Yeni ajanların nerede açılacağını seçin."
-        },
-        "agentTerminal": {
-          "subtitle": "Ceruden tüm CLI ajanlarıyla çalışır. En sık kullanacağınız ajanı seçin."
-        },
-        "agentChat": {
-          "subtitleShort": "Yeni ajanlar bununla başlar. İstediğiniz zaman Ayarlar bölümünden değiştirebilirsiniz."
+          "start": "Başlat"
         }
       },
       "skipConfirmation": {
         "skip": "Atla",
         "keepGoing": "Hayır, devam et"
-      },
-      "theme": {
-        "hints": {
-          "system": "İşletim sistemiyle eşleştir",
-          "dark": "Gözü yormaz",
-          "light": "Parlak ve net"
-        },
-        "looks": {
-          "activeNow": "şimdi",
-          "browseThemePlugins": "Tema eklentilerine göz at",
-          "colorMode": "Renk modu",
-          "darkLook": "Koyu görünüm",
-          "darkLooks": "Koyu görünümler",
-          "lightLook": "Açık görünüm",
-          "lightLooks": "Açık görünümler",
-          "next": "Daha fazla görünüm",
-          "cerudenDark": "Ceruden Koyu",
-          "cerudenLight": "Ceruden Açık",
-          "previous": "Önceki görünümler",
-          "showsWhenDark": "Sisteminiz koyu olduğunda gösterilir",
-          "showsWhenLight": "Sisteminiz açık olduğunda gösterilir",
-          "slotLabel": "Düzenlenecek görünüm",
-          "sourceBuiltIn": "Yerleşik",
-          "sourceCommunity": "Terminal paleti"
-        },
-        "changeAnyTime": "Bu seçimi istediğiniz zaman Ayarlar’dan değiştirebilirsiniz."
       },
       "integrations": {
         "capabilities": {
@@ -22919,13 +22814,14 @@
         }
       },
       "yoloPermissions": {
-        "overrideDescription": "Bu ajanlar izin istemeden komut çalıştırmaya ve dosya düzenlemeye devam edebilir. Kendi ayarları Yolo modundan önceliklidir.",
         "fullAccessOverride": "{{agent}} hâlâ tam erişime sahip",
         "useAgentOwnSettings": "{{agent}} için kendi ayarlarını kullan",
         "useOwnSettings": "Ajanın kendi ayarlarını kullan",
         "saveError": "İzinler değiştirilemedi. Yeniden deneyin.",
         "overridePrecedence": "Ajana özel izinler bu ayardan öncelikli olabilir.",
-        "ownSettingsDescription": "Bu seçenek kapalıyken her ajanın kendi ayarları kullanılır. Ajana özel izinler bu ayardan öncelikli olabilir."
+        "ownSettingsDescription": "Bu seçenek kapalıyken her ajanın kendi ayarları kullanılır. Ajana özel izinler bu ayardan öncelikli olabilir.",
+        "label": "Tam erişim",
+        "overrideNote": "Bu ajanlar sormadan komut çalıştırmaya ve dosya düzenlemeye devam edebilir. Kendi ayarları bu anahtardan önceliklidir."
       },
       "agentStep": {
         "worksInChat": "Sohbet arayüzünde çalışır",
@@ -22947,27 +22843,96 @@
       },
       "agentSurface": {
         "chat": {
-          "label": "Sohbet arayüzü",
-          "description": "Ajanlar sohbette yanıt verir; mesajlar ve kod değişiklikleri biçimlendirilmiş olarak gösterilir.",
-          "recommended": "Önerilen",
-          "terminalFallback": "Sohbeti desteklemeyen ajanlar terminalde açılır.",
-          "noneDetected": "Algılanan ajanlarınızın hiçbiri sohbet arayüzünde çalışmıyor."
-        },
-        "terminal": {
-          "label": "Terminal",
-          "description": "Her ajanın kendi CLI'si, yayımlandığı haliyle. Tüm CLI ajanlarıyla çalışır."
-        },
-        "switchNote": "Bu seçimi daha sonra <em>Ayarlar → Sohbet arayüzü</em> bölümünden değiştirebilirsiniz.",
-        "preview": {
-          "userMessage": "fetchUser işlevine yeniden deneme ekle",
-          "agentMessage": "Başarısız istekler artık en fazla 3 kez yeniden deneniyor.",
-          "composerPlaceholder": "Devam sorusu sorun…"
+          "label": "Sohbet arayüzü"
         }
       },
       "launchDemo": {
         "userMessage": "Bazen başarısız olan yükleme testini düzelt",
         "agentMessage": "Sorunu buldum. Testte yeniden deneme zamanlayıcısının yerine bir test nesnesi kullanılmamış.",
         "cliReady": "{{agent}} CLI hazır."
+      },
+      "helper": {
+        "label": "İlk yardımcınız",
+        "chat": "Sadece bir ajan, sohbette",
+        "terminal": "Sadece bir ajan, terminalde",
+        "checking": "Ajanlarınız aranıyor…",
+        "noAgent": "Bunun için henüz bir ajan yok. Claude Code’u veya kullandığınız başka bir ajanı kurun, sonra yeniden kontrol edin.",
+        "installGuide": "Nasıl kurulur",
+        "checkAgain": "Yeniden kontrol et",
+        "runsOn": "Çalıştıran",
+        "asksFirst": "Komut çalıştırmadan veya dosya değiştirmeden önce sorar.",
+        "title": "Önce kim yardım etsin?",
+        "subtitle": "Bir botun tek bir işi vardır ve projenizi hatırlar. Daha sonra başkalarını ekleyebilirsiniz.",
+        "subtitleAgent": "İşi yapar ve neyi değiştirdiğini gösterir."
+      },
+      "project": {
+        "openFolder": "Klasör aç",
+        "openFolderDetail": "Bu bilgisayardaki bir repo veya herhangi bir klasör",
+        "clone": "Klonla veya bağlan",
+        "cloneDetail": "GitHub’dan, bir bağlantıdan veya başka bir bilgisayardan",
+        "fresh": "Sıfırdan başla",
+        "freshDetail": "Boş bir klasörde deneyin, projenizi sonra ekleyin",
+        "title": "Ne üzerinde çalışıyorsunuz?",
+        "subtitle": "Ajanlarınız bu klasörde çalışır. Her değişikliği yayınlanmadan önce görürsünüz.",
+        "label": "Projeniz",
+        "looking": "Üzerinde çalıştığınız projeler aranıyor…",
+        "foundNote": "Bu bilgisayardaki ajan geçmişinizde bulundu. Burada kalır."
+      },
+      "task": {
+        "label": "İlk görev",
+        "title": "Önce ne yapsın?",
+        "ideas": "Ya da şununla başlayın",
+        "subtitleSend": "Bunu gönderin ya da kendinizinkini yazın. Başlat’a bastığınızda işe koyulur."
+      },
+      "tasks": {
+        "planWithMe": "Ne yapmak istediğimi sor, sonra kısa bir plan yaz.",
+        "helloSite": "Nasıl çalıştığını görebilmem için merhaba diyen tek sayfalık bir site yap.",
+        "smallGame": "Tarayıcıda oynayabileceğim küçük bir oyun yap.",
+        "explain": "Bu projenin ne yaptığını ve okumaya nereden başlamam gerektiğini açıkla.",
+        "fixTest": "Testleri çalıştır ve ilk başarısız olanı düzelt.",
+        "improve": "Üç küçük iyileştirme öner, sonra birini seçmemi bekle.",
+        "bugTests": "Testleri çalıştır ve neyin neden başarısız olduğunu bul.",
+        "bugUsers": "İnsanların fark edeceği bir hata bul ve nasıl yeniden oluşturulacağını göster.",
+        "bugHidden": "Bir hatanın yutulduğu ve kimsenin fark etmeyeceği yerleri bul.",
+        "reviewRecent": "Son beş commit’i incele ve neyin riskli göründüğünü söyle.",
+        "reviewMine": "Göndermeden önce commit edilmemiş değişikliklerimi incele.",
+        "reviewFragile": "Bozulma olasılığı en yüksek kodu bul ve nedenini söyle.",
+        "designOff": "Arayüze bak ve en çok göze batan üç şeyi listele.",
+        "designContrast": "Okunması zor metinleri bul ve daha iyi renkler öner.",
+        "designSpacing": "Birbiriyle uyuşmayan düğmeleri ve boşlukları bul.",
+        "depsProblems": "Hangi paketlerde bilinen güvenlik sorunları olduğunu kontrol et.",
+        "depsSafe": "Bugün güvenle yapılabilecek güncellemeleri listele.",
+        "depsUnused": "Artık kullanmadığımız paketleri bul.",
+        "pickUp": "En son “{{chat}}” üzerinde çalışıyordum. Neyin bittiğini kontrol et ve ne kaldığını söyle."
+      },
+      "preview": {
+        "recent": "Son sohbetler",
+        "bots": "Botlar",
+        "projects": "Projeler",
+        "noChats": "Sohbetleriniz burada görünür.",
+        "reads": "{{project}} projesini okur",
+        "sets": "Çalışacak bir yer hazırlar",
+        "asks": "Bir şey çalıştırmadan önce size sorar",
+        "works": "Gerekeni çalıştırır",
+        "shows": "Bulduklarını gösterir"
+      },
+      "bots": {
+        "bugs": "Bir hatayı yeniden üretir ve nedenini bulur.",
+        "reviews": "Pull request’lerinizi okur ve riskli olanı işaretler.",
+        "design": "Ekranlarınızdaki pürüzleri kontrol eder.",
+        "packages": "Eski paketleri bulur ve yükseltmeyi planlar."
+      },
+      "tools": {
+        "title": "Hangi araçları kullanıyorsun?",
+        "subtitle": "Bir kez giriş yap, bu bilgisayardaki tüm ajanlar kullanabilsin.",
+        "label": "Araçların",
+        "all": "Tüm araçları gör",
+        "thisComputer": "bu bilgisayar",
+        "github": "GitHub’ı bağla",
+        "connected": "Bağlandı",
+        "finish": "Girişi tamamla",
+        "used": "Projende var",
+        "connect": "Bağla"
       }
     },
     "jiraIssueAssigneeField": {
@@ -30744,7 +30709,7 @@
         "watches": "İlettiğiniz hata bildirimleri ve size atanan Linear sorunları",
         "does": "Hatayı yeni bir çalışma alanında yeniden üretir, nedenini bulur ve bir düzeltme önerir.",
         "reports": "Hatayı yeniden üretip nedenini bulduğunda, burada",
-        "example1": "ORC-640 Windows'ta yeniden üretildi: Metin yeni satır karakteriyle sonlanmıyorsa yapıştırma sırasında son satır kayboluyor.",
+        "example1": "CER-640 Windows'ta yeniden üretildi: Metin yeni satır karakteriyle sonlanmıyorsa yapıştırma sırasında son satır kayboluyor.",
         "example2": "Nedeni: Yapıştırma sonu işareti, son veri parçasından önce gönderiliyor. Düzeltmeye başlansın mı?",
         "events": {
           "linear-assigned": {
@@ -30912,7 +30877,7 @@
         "watches": "Slack geri bildirim kanalları",
         "does": "Geri bildirimleri konularına göre gruplar, sayı ve alıntılar verir ve mevcut Linear sorunlarına bağlantı ekler.",
         "reports": "Pazartesi günleri saat 09.00'da, burada",
-        "example1": "En çok konuşulan konu: Windows terminalinde yapıştırma. 7 kişi bildirdi; ilgili sorun ORC-640.",
+        "example1": "En çok konuşulan konu: Windows terminalinde yapıştırma. 7 kişi bildirdi; ilgili sorun CER-640.",
         "example2": "Bu hafta yeni: 3 kişi botları dışa aktarmak istedi.",
         "schedules": {
           "weekly-themes": {
@@ -30929,7 +30894,7 @@
         "does": "Her hata bildirimi için yeniden üretme adımlarını içeren bir Linear sorun taslağı hazırlar. Onaylandığında kaydı açar.",
         "reports": "Bir hata bildirildiğinde, burada",
         "example1": "“macOS 27'de uyku modundan çıkınca terminal donuyor” taslağı oluşturuldu. Adımlar ileti dizisinden alındı.",
-        "example2": "ORC-702 ile aynı sorun olabilir.",
+        "example2": "CER-702 ile aynı sorun olabilir.",
         "events": {
           "bug-posted": {
             "trigger": "Hata kanalınızda bir ileti paylaşıldığında",
@@ -30961,7 +30926,7 @@
         "does": "Değişiklikleri, engelleri ve karar bekleyen konuları özetler.",
         "reports": "Cuma günleri saat 15.00'te, burada",
         "example1": "Mobil v2: 6 sorun kapatıldı, 2 sorun tasarım ekibini bekliyor.",
-        "example2": "Karar bekliyor: ORC-902, anlık bildirim izni metni.",
+        "example2": "Karar bekliyor: CER-902, anlık bildirim izni metni.",
         "schedules": {
           "weekly-brief": {
             "when": "Cuma günleri saat 15.00'te",
@@ -31003,7 +30968,7 @@
         "does": "Uzun süredir ele alınmayan sorunları, olası yinelenen kayıtları ve sorumlusu olmayanları listeler.",
         "reports": "Her ayın ilk günü, burada",
         "example1": "Ağustostan beri 14 sorunda işlem yapılmadı.",
-        "example2": "ORC-511 ve ORC-688 aynı hatayı bildiriyor olabilir.",
+        "example2": "CER-511 ve CER-688 aynı hatayı bildiriyor olabilir.",
         "schedules": {
           "monthly-list": {
             "when": "Her ayın ilk günü saat 09.00'da",
@@ -31052,7 +31017,7 @@
         "does": "Size yöneltilen yanıtsız soruları ve yapacağınızı söylediğiniz işleri bulur.",
         "reports": "Her gün saat 16.00'da, burada",
         "example1": "2 gün önce #design kanalında bir ekip arkadaşınıza “Yarın bakacağım” dediniz.",
-        "example2": "ORC-881'de dünden beri yanıtınızı bekleyen bir soru var.",
+        "example2": "CER-881'de dünden beri yanıtınızı bekleyen bir soru var.",
         "schedules": {
           "daily-owed": {
             "when": "Her gün saat 16.00'da",
@@ -31068,7 +31033,7 @@
         "does": "Dünün notlarını ve bugünün planını yazar.",
         "reports": "Hafta içi saat 09.00'da, burada",
         "example1": "Dün: Aktarıcının yeniden deneme düzeltmesi #4121 merge edildi. Ajanlar iki çalışma alanındaki işi tamamladı.",
-        "example2": "Bugün: ORC-702 ve #4130 incelemesi.",
+        "example2": "Bugün: CER-702 ve #4130 incelemesi.",
         "schedules": {
           "daily-notes": {
             "when": "Hafta içi saat 09.00'da",
@@ -31103,7 +31068,7 @@
         "watches": "Takviminiz",
         "does": "Her toplantıdan önce ilgili sorunları, pull request'leri ve belgeleri listeler.",
         "reports": "Her toplantıdan önce, burada",
-        "example1": "Saat 11.00'deki mobil ekip toplantısı: ORC-902 karar bekliyor; #4130 sizi bekliyor.",
+        "example1": "Saat 11.00'deki mobil ekip toplantısı: CER-902 karar bekliyor; #4130 sizi bekliyor.",
         "example2": "Belge: “Anlık bildirim izni metni”.",
         "events": {
           "meeting-soon": {

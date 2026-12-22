@@ -26,18 +26,18 @@ vi.mock('../../components/sheets/PickerModal', () => ({
 type ProjectionModel = Parameters<typeof useMobileTasksWorkspaceCreateProjection>[0]
 
 const linearItem: Extract<ActionableTaskItem, { provider: 'linear' }> = {
-  key: 'linear:ORC-970',
+  key: 'linear:CER-970',
   provider: 'linear',
   title: 'Folder task',
-  subtitle: 'ORC-970',
+  subtitle: 'CER-970',
   status: 'Todo',
   updatedAt: '2026-12-05T00:00:00Z',
   source: {
     id: 'issue-970',
-    identifier: 'ORC-970',
+    identifier: 'CER-970',
     title: 'Folder task',
     branchName: 'neil/orc-970-folder-task',
-    url: 'https://linear.app/ceruden/issue/ORC-970/folder-task',
+    url: 'https://linear.app/ceruden/issue/CER-970/folder-task',
     state: { name: 'Todo', type: 'unstarted', color: '#ccc' },
     team: { id: 'team-1', name: 'Ceruden', key: 'ORC' },
     labels: [],

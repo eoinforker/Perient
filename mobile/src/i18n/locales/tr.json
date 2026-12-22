@@ -3007,10 +3007,6 @@
       "updateAccessibilityLabel": "Ceruden {{version}} sürümü mevcut, güncellemek için dokunun",
       "update": "Güncelle"
     },
-    "emptyState": {
-      "connectComputer": "Bilgisayarınızı bağlayın",
-      "openSettingsMobile": "Bilgisayarınızda Ceruden'yı açın, ardından Ayarlar → Mobil bölümüne gidin."
-    },
     "automationsTab": {
       "connectDesktop": "Otomasyonları görüntülemek ve çalıştırmak için {{desktop}} ile bağlantı kurun.",
       "emptyTitle": "Ajan işlerini zamanlayın",
@@ -3133,6 +3129,12 @@
     "more": {
       "tasksNeedsComputer": "Görevlerini görmek için bir bilgisayar bağlayın",
       "settings": "Ayarlar"
+    },
+    "welcome": {
+      "title": "Ajanlarınız hep elinizin altında",
+      "body": "Ne üzerinde çalıştıklarını görün, sorularını yanıtlayın ve değişiklikleri telefonunuzdan onaylayın.",
+      "openOnComputer": "Bilgisayarınızda Ceruden’i açın, ardından Ayarlar → Mobil’e gidin. Oradaki kodu tarayın.",
+      "getDesktop": "Masaüstü uygulaması yok mu? {{site}} adresinden alın"
     }
   },
   "hooks": {
@@ -8118,7 +8120,7 @@
         "watches": "İlettiğiniz hata bildirimleri ve size atanan Linear sorunları",
         "does": "Hatayı yeni bir çalışma alanında yeniden üretir, nedenini bulur ve bir düzeltme önerir.",
         "reports": "Hatayı yeniden üretip nedenini bulduğunda, burada",
-        "example1": "ORC-640 Windows'ta yeniden üretildi: Metin yeni satır karakteriyle sonlanmıyorsa yapıştırma sırasında son satır kayboluyor.",
+        "example1": "CER-640 Windows'ta yeniden üretildi: Metin yeni satır karakteriyle sonlanmıyorsa yapıştırma sırasında son satır kayboluyor.",
         "example2": "Nedeni: Yapıştırma sonu işareti, son veri parçasından önce gönderiliyor. Düzeltmeye başlansın mı?",
         "events": {
           "linear-assigned": {
@@ -8286,7 +8288,7 @@
         "watches": "Slack geri bildirim kanalları",
         "does": "Geri bildirimleri konularına göre gruplar, sayı ve alıntılar verir ve mevcut Linear sorunlarına bağlantı ekler.",
         "reports": "Pazartesi günleri saat 09.00'da, burada",
-        "example1": "En çok konuşulan konu: Windows terminalinde yapıştırma. 7 kişi bildirdi; ilgili sorun ORC-640.",
+        "example1": "En çok konuşulan konu: Windows terminalinde yapıştırma. 7 kişi bildirdi; ilgili sorun CER-640.",
         "example2": "Bu hafta yeni: 3 kişi botları dışa aktarmak istedi.",
         "schedules": {
           "weekly-themes": {
@@ -8303,7 +8305,7 @@
         "does": "Her hata bildirimi için yeniden üretme adımlarını içeren bir Linear sorun taslağı hazırlar. Onaylandığında kaydı açar.",
         "reports": "Bir hata bildirildiğinde, burada",
         "example1": "“macOS 27'de uyku modundan çıkınca terminal donuyor” taslağı oluşturuldu. Adımlar ileti dizisinden alındı.",
-        "example2": "ORC-702 ile aynı sorun olabilir.",
+        "example2": "CER-702 ile aynı sorun olabilir.",
         "events": {
           "bug-posted": {
             "trigger": "Hata kanalınızda bir ileti paylaşıldığında",
@@ -8335,7 +8337,7 @@
         "does": "Değişiklikleri, engelleri ve karar bekleyen konuları özetler.",
         "reports": "Cuma günleri saat 15.00'te, burada",
         "example1": "Mobil v2: 6 sorun kapatıldı, 2 sorun tasarım ekibini bekliyor.",
-        "example2": "Karar bekliyor: ORC-902, anlık bildirim izni metni.",
+        "example2": "Karar bekliyor: CER-902, anlık bildirim izni metni.",
         "schedules": {
           "weekly-brief": {
             "when": "Cuma günleri saat 15.00'te",
@@ -8377,7 +8379,7 @@
         "does": "Uzun süredir ele alınmayan sorunları, olası yinelenen kayıtları ve sorumlusu olmayanları listeler.",
         "reports": "Her ayın ilk günü, burada",
         "example1": "Ağustostan beri 14 sorunda işlem yapılmadı.",
-        "example2": "ORC-511 ve ORC-688 aynı hatayı bildiriyor olabilir.",
+        "example2": "CER-511 ve CER-688 aynı hatayı bildiriyor olabilir.",
         "schedules": {
           "monthly-list": {
             "when": "Her ayın ilk günü saat 09.00'da",
@@ -8426,7 +8428,7 @@
         "does": "Size yöneltilen yanıtsız soruları ve yapacağınızı söylediğiniz işleri bulur.",
         "reports": "Her gün saat 16.00'da, burada",
         "example1": "2 gün önce #design kanalında bir ekip arkadaşınıza “Yarın bakacağım” dediniz.",
-        "example2": "ORC-881'de dünden beri yanıtınızı bekleyen bir soru var.",
+        "example2": "CER-881'de dünden beri yanıtınızı bekleyen bir soru var.",
         "schedules": {
           "daily-owed": {
             "when": "Her gün saat 16.00'da",
@@ -8442,7 +8444,7 @@
         "does": "Dünün notlarını ve bugünün planını yazar.",
         "reports": "Hafta içi saat 09.00'da, burada",
         "example1": "Dün: Aktarıcının yeniden deneme düzeltmesi #4121 merge edildi. Ajanlar iki çalışma alanındaki işi tamamladı.",
-        "example2": "Bugün: ORC-702 ve #4130 incelemesi.",
+        "example2": "Bugün: CER-702 ve #4130 incelemesi.",
         "schedules": {
           "daily-notes": {
             "when": "Hafta içi saat 09.00'da",
@@ -8477,7 +8479,7 @@
         "watches": "Takviminiz",
         "does": "Her toplantıdan önce ilgili sorunları, pull request'leri ve belgeleri listeler.",
         "reports": "Her toplantıdan önce, burada",
-        "example1": "Saat 11.00'deki mobil ekip toplantısı: ORC-902 karar bekliyor; #4130 sizi bekliyor.",
+        "example1": "Saat 11.00'deki mobil ekip toplantısı: CER-902 karar bekliyor; #4130 sizi bekliyor.",
         "example2": "Belge: “Anlık bildirim izni metni”.",
         "events": {
           "meeting-soon": {

@@ -2,7 +2,7 @@ import { join } from 'node:path'
 import type { ElectronApplication, Page } from '@playwright/test'
 import { test } from '../desktop/electron-fixtures/ceruden-app'
 import { expect } from '@playwright/test'
-import { chooseOnboardingAgentSurface } from '../desktop/renderer-probes/onboarding-navigation'
+import { chooseOnboardingHelper } from '../desktop/renderer-probes/onboarding-navigation'
 import {
   ensureTerminalVisible,
   waitForActiveWorktree,
@@ -30,16 +30,10 @@ test.use({
 })
 
 async function completeOnboarding(page: Page): Promise<void> {
-  const footer = page.locator('[data-onboarding-modal] footer')
-  const heading = page.locator('[data-onboarding-modal]').getByRole('heading').first()
-  for (let step = 0; step < 5; step += 1) {
-    const title = await heading.innerText()
-    await footer.getByRole('button', { name: /^Continue\b/ }).click()
-    if (/Set up notifications/i.test(title)) {
-      break
-    }
-    await expect(heading).not.toHaveText(title)
-  }
+  const modal = page.locator('[data-onboarding-modal]')
+  await modal.getByRole('button', { name: 'Continue', exact: true }).click()
+  await expect(modal.getByRole('heading', { name: 'What should it do first?' })).toBeVisible()
+  await modal.getByRole('button', { name: 'Start', exact: true }).click()
   await expect(page.locator('[data-onboarding-overlay]')).toHaveCount(0)
   await expect(page.getByRole('dialog', { name: /Add a project/i })).toHaveCount(0)
 }
@@ -88,9 +82,7 @@ async function assertHydrationGuard(page: Page): Promise<void> {
   await page.keyboard.press(process.platform === 'darwin' ? 'Meta+Enter' : 'Control+Enter')
   expect(await page.evaluate(() => window.api.onboarding.get())).toEqual(before)
   await page.getByRole('button', { name: 'Retry' }).click()
-  await expect(
-    page.locator('[data-onboarding-modal]').getByRole('radio', { name: /^Chat\b/ })
-  ).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'What are you working on?' })).toBeVisible()
 }
 
 async function assertBoundaryRetryGuard(page: Page): Promise<void> {
@@ -99,30 +91,31 @@ async function assertBoundaryRetryGuard(page: Page): Promise<void> {
     .poll(() => page.evaluate(() => Boolean(window.__store!.getState().activeCerudenProfileId)))
     .toBe(true)
   const profileId = await page.evaluate(() => window.__store!.getState().activeCerudenProfileId)
-  await expect
-    .poll(() => page.evaluate(() => Boolean(window.__store!.getState().preflightStatus)))
-    .toBe(true)
   await page.evaluate(() => {
     const store = window.__store!
-    store.setState(({ preflightStatus }) => ({
-      preflightStatus: {
-        ...preflightStatus!,
-        get gh() {
-          // Other surfaces read the same status. Inject the failure only inside the lazy onboarding chunk.
-          if (new Error('Locate the onboarding renderer').stack?.includes('OnboardingFlow')) {
-            throw new Error('Isolated onboarding render failure')
-          }
-          return preflightStatus!.gh
+    const { repos } = store.getState()
+    // Other surfaces read the same list. Inject the failure only inside the lazy onboarding chunk.
+    const failing = new Proxy([...repos], {
+      get(target, key, receiver) {
+        if (
+          key === 'filter' &&
+          new Error('Locate the onboarding renderer').stack?.includes('OnboardingFlow')
+        ) {
+          throw new Error('Isolated onboarding render failure')
         }
+        return Reflect.get(target, key, receiver)
       }
-    }))
+    })
+    store.setState({ repos: failing })
   })
   const boundary = page
     .getByRole('alert', { includeHidden: true })
     .filter({ hasText: 'Onboarding hit an error.' })
   await expect(boundary).toBeVisible()
   await page.getByRole('button', { name: 'Don’t send', exact: true }).click()
-  await page.evaluate(() => window.__store!.setState({ settings: null, preflightStatus: null }))
+  await page.evaluate(() =>
+    window.__store!.setState(({ repos }) => ({ settings: null, repos: [...repos] }))
+  )
   await boundary.getByRole('button', { name: 'Retry', exact: true }).click()
 
   const settingsError = page.getByText('Could not load your settings.', { exact: true })
@@ -142,16 +135,14 @@ async function assertBoundaryRetryGuard(page: Page): Promise<void> {
   await page.evaluate(() =>
     window.__store!.setState({ activeCerudenProfileId: 'other-test-profile' })
   )
-  await expect(page.getByText('Pick where new agents open.', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'What are you working on?' })).toBeVisible()
   await page.evaluate(
     (activeCerudenProfileId) => window.__store!.setState({ activeCerudenProfileId }),
     profileId
   )
   await expect(settingsError).toBeVisible()
   await page.getByRole('button', { name: 'Retry', exact: true }).click()
-  await expect(
-    page.locator('[data-onboarding-modal]').getByRole('radio', { name: /^Chat\b/ })
-  ).toHaveAttribute('aria-checked', 'true')
+  await expect(page.getByRole('heading', { name: 'What are you working on?' })).toBeVisible()
 }
 
 async function assertPreferenceWriteFailure(page: Page): Promise<void> {
@@ -161,7 +152,7 @@ async function assertPreferenceWriteFailure(page: Page): Promise<void> {
     const { updateSettingsOrThrow } = store.getState()
     store.setState({
       updateSettingsOrThrow: async (updates, onAcknowledged) => {
-        if (updates.agentDefaultSurface === 'chat') {
+        if (updates.defaultTuiAgent) {
           store.setState({ updateSettingsOrThrow })
           throw new Error('Isolated test preference write failure')
         }
@@ -169,11 +160,11 @@ async function assertPreferenceWriteFailure(page: Page): Promise<void> {
       }
     })
   })
-  await page.getByRole('button', { name: 'Set up later' }).click()
+  const modal = page.locator('[data-onboarding-modal]')
+  await modal.getByRole('button', { name: 'Continue', exact: true }).click()
+  await modal.getByRole('button', { name: 'Start', exact: true }).click()
   await expect(page.getByText('Could not save progress', { exact: true })).toBeVisible()
-  await expect(
-    page.locator('[data-onboarding-modal]').getByRole('radio', { name: /^Chat\b/ })
-  ).toHaveAttribute('aria-checked', 'true')
+  await expect(modal.getByRole('heading', { name: 'What should it do first?' })).toBeVisible()
   expect(await page.evaluate(() => window.api.onboarding.get())).toEqual(onboarding)
 }
 
@@ -236,62 +227,33 @@ for (const arm of ['control', 'treatment'] as const) {
     }) => {
       await waitForSessionReady(cerudenPage)
       const modal = cerudenPage.locator('[data-onboarding-modal]')
-      const title = modal.getByRole('heading', { name: 'How do you want to work with agents?' })
+      const title = modal.getByRole('heading', { name: 'What are you working on?' })
       await expect(title).toBeVisible({ timeout: 30_000 })
-      await expect(modal.getByText('Pick where new agents open.', { exact: true })).toBeVisible()
       const telemetry = await cerudenPage.evaluate(
         async () => (await window.api.settings.get()).telemetry
       )
       expect(telemetry?.onboardingAgentSurfaceCohort).toBe(arm)
-      const chat = modal.getByRole('radio', { name: /^Chat\b/ })
-      await expect(chat).toHaveAttribute('aria-checked', 'true')
       const surfaceBefore = await cerudenPage.evaluate(
         async () => (await window.api.settings.get()).agentDefaultSurface
       )
       if (arm === 'treatment') {
         await assertHydrationGuard(cerudenPage)
         await assertBoundaryRetryGuard(cerudenPage)
-        // One radio group: arrows move and select, and Tab leaves the group.
-        const terminal = modal.getByRole('radio', { name: /^Terminal\b/ })
-        await chat.focus()
-        // Held until checked, like a real keypress: Radix moves roving focus a tick later and selects
-        // only while the arrow is still down.
-        await cerudenPage.keyboard.down('ArrowRight')
-        await expect(terminal).toBeFocused()
-        await expect(terminal).toHaveAttribute('aria-checked', 'true')
-        await cerudenPage.keyboard.up('ArrowRight')
-        await cerudenPage.keyboard.down('ArrowLeft')
-        await expect(chat).toBeFocused()
-        await expect(chat).toHaveAttribute('aria-checked', 'true')
-        await cerudenPage.keyboard.up('ArrowLeft')
-        await cerudenPage.keyboard.press('Tab')
-        await expect(modal.getByRole('button', { name: 'Set up later' })).toBeFocused()
-        await cerudenPage.keyboard.press('Tab')
-        await expect(modal.getByRole('button', { name: /^Continue\b/ })).toBeFocused()
-        await assertPreferenceWriteFailure(cerudenPage)
-        await chooseOnboardingAgentSurface(cerudenPage, 'chat')
-        expect(
-          await cerudenPage.evaluate(
-            async () => (await window.api.settings.get()).agentDefaultSurface
-          )
-        ).toBe(surfaceBefore)
-        // Jumping back keeps focus on the step bar.
-        const surfaceStep = modal.getByRole('button', {
-          name: /^Go to onboarding step \d+: Chat or Terminal$/
-        })
-        await surfaceStep.focus()
-        await cerudenPage.keyboard.press('Enter')
-        await expect(title).toBeVisible()
-        await expect(surfaceStep).toBeFocused()
       }
-      await chooseOnboardingAgentSurface(cerudenPage)
+      await configureGoldenStubAgent(cerudenPage)
+      await modal.getByRole('button', { name: /^Start from nothing\b/ }).click()
+      await chooseOnboardingHelper(cerudenPage, 'terminal')
+      if (arm === 'treatment') {
+        await assertPreferenceWriteFailure(cerudenPage)
+        // Jumping back changes no setting, and keeps the helper that was picked.
+        await modal.getByRole('button', { name: /^Go to onboarding step 3:/ }).click()
+        await expect(modal.getByRole('radio', { name: /terminal$/ })).toBeChecked()
+      }
       expect(
         await cerudenPage.evaluate(
           async () => (await window.api.settings.get()).agentDefaultSurface
         )
       ).toBe(surfaceBefore)
-      await configureGoldenStubAgent(cerudenPage)
-      await modal.getByRole('button', { name: /^Codex\b/ }).click()
       await completeOnboarding(cerudenPage)
       await assertLiveHomeTerminal(electronApp, cerudenPage)
       if (arm === 'treatment') {

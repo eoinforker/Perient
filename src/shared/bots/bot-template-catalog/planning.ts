@@ -9,6 +9,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     firstChat:
       'Writes what changed, what’s blocked and what needs a decision for the projects you pick.',
     mascot: 'G1',
+    color: '#f8cfa8',
     watches: 'Linear projects and GitHub repos',
     does: 'Writes what changed, what’s blocked and what needs a decision.',
     reports: 'Here, Fridays at 3 PM',
@@ -27,7 +28,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     skills: ['status-brief'],
     example: [
       'Mobile v2: 6 issues closed, 2 waiting on design.',
-      'Needs a decision: ORC-902, push permission copy.'
+      'Needs a decision: CER-902, push permission copy.'
     ]
   },
   {
@@ -38,6 +39,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     firstChat:
       'Reads last week’s merged pull requests and lists docs pages that now say something wrong.',
     mascot: 'L2',
+    color: '#c9b8e8',
     watches: 'Merged pull requests and the docs in the repos you pick',
     does: 'Lists docs pages that no longer match what merged, with the line that is now wrong.',
     reports: 'Here, Wednesdays at 10 AM',
@@ -67,6 +69,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     firstChat:
       'Give it a Slack thread or a doc. It drafts a one-page spec and asks about anything left open.',
     mascot: 'T1',
+    color: '#b5e3d8',
     watches: 'Slack threads and docs you hand it',
     does: 'Drafts a one-page spec: problem, decision, scope, open questions.',
     reports: 'Here, when you ask',
@@ -87,6 +90,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     firstChat:
       'Lists issues untouched for 60 days, likely duplicates and issues with no owner, for a team you pick.',
     mascot: 'P3',
+    color: '#b3dbf4',
     watches: 'Linear issues for the team you pick',
     does: 'Lists stale issues, likely duplicates and issues with no owner.',
     reports: 'Here, on the 1st of each month',
@@ -103,6 +107,6 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
     ],
     events: [],
     skills: ['issue-triage'],
-    example: ['14 issues untouched since August.', 'ORC-511 and ORC-688 look like the same bug.']
+    example: ['14 issues untouched since August.', 'CER-511 and CER-688 look like the same bug.']
   }
 ]

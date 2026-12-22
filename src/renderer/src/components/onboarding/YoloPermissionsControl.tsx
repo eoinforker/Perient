@@ -47,7 +47,7 @@ export function YoloPermissionsControl({
       <div className="flex items-center justify-between gap-6">
         <label htmlFor={switchId} className="min-w-0 cursor-pointer space-y-0.5">
           <span className="block text-sm font-medium text-foreground">
-            {t('auto.components.onboarding.AgentStep.yoloModeLabel', 'Yolo mode')}
+            {t('components.onboarding.yoloPermissions.label', 'Full access')}
           </span>
           <span className="block text-xs text-muted-foreground">
             {t(
@@ -70,8 +70,8 @@ export function YoloPermissionsControl({
         >
           <p>
             {t(
-              'components.onboarding.yoloPermissions.overrideDescription',
-              'These agents can still run commands and edit files without asking. Their individual settings override Yolo mode.'
+              'components.onboarding.yoloPermissions.overrideNote',
+              'These agents can still run commands and edit files without asking. Their individual settings override this switch.'
             )}
           </p>
           {fullAccessAgents.map((agent) => (

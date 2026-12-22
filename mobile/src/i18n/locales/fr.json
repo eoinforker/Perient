@@ -3081,10 +3081,6 @@
       "title": "Ceruden {{version}} est disponible",
       "updateAccessibilityLabel": "Ceruden {{version}} est disponible, touchez pour mettre à jour"
     },
-    "emptyState": {
-      "connectComputer": "Connectez votre ordinateur",
-      "openSettingsMobile": "Ouvrez Ceruden sur votre ordinateur, puis Paramètres → Mobile."
-    },
     "automationsTab": {
       "connectDesktop": "Connectez {{desktop}} pour afficher et exécuter des automatisations.",
       "emptyTitle": "Planifier le travail des agents",
@@ -3212,6 +3208,12 @@
     "more": {
       "tasksNeedsComputer": "Connectez un ordinateur pour voir ses tâches",
       "settings": "Paramètres"
+    },
+    "welcome": {
+      "title": "Vos agents, à portée de main",
+      "body": "Voyez ce qu’ils font, répondez à leurs questions et approuvez les modifications depuis votre téléphone.",
+      "openOnComputer": "Sur votre ordinateur, ouvrez Ceruden, puis Réglages → Mobile. Scannez le code affiché.",
+      "getDesktop": "Pas encore l’app de bureau ? Téléchargez-la sur {{site}}"
     }
   },
   "hooks": {
@@ -7786,7 +7788,7 @@
         "watches": "Rapports de bug que vous lui transmettez et issues Linear qui vous sont attribuées",
         "does": "Reproduit le bug dans un nouvel espace de travail, en trouve l’origine et propose un correctif.",
         "reports": "Ici, quand il a les étapes de reproduction et la cause",
-        "example1": "ORC-640 reproduit sous Windows : le collage perd la dernière ligne si elle ne se termine pas par un saut de ligne.",
+        "example1": "CER-640 reproduit sous Windows : le collage perd la dernière ligne si elle ne se termine pas par un saut de ligne.",
         "example2": "Cause : le marqueur de fin de collage est envoyé avant le dernier bloc. Commencer le correctif ?",
         "events": {
           "linear-assigned": {
@@ -7954,7 +7956,7 @@
         "watches": "Canaux Slack de retours",
         "does": "Regroupe les retours par thème avec des citations et des chiffres, et fournit les liens vers les issues Linear existantes.",
         "reports": "Ici, le lundi à 9 h",
-        "example1": "Thème principal : le collage dans le terminal Windows, 7 personnes, issue ORC-640 associée.",
+        "example1": "Thème principal : le collage dans le terminal Windows, 7 personnes, issue CER-640 associée.",
         "example2": "Cette semaine, 3 personnes ont demandé à exporter un bot.",
         "schedules": {
           "weekly-themes": {
@@ -7971,7 +7973,7 @@
         "does": "Prépare un brouillon d’issue Linear avec les étapes de reproduction pour chaque signalement de bug. Crée l’issue après votre approbation.",
         "reports": "Ici, quand un bug est signalé",
         "example1": "Brouillon : « Le terminal se fige après la veille sous macOS 27 », avec les étapes du fil de discussion.",
-        "example2": "Possible doublon d’ORC-702.",
+        "example2": "Possible doublon d’CER-702.",
         "events": {
           "bug-posted": {
             "trigger": "Quand quelqu’un publie dans votre canal de signalement des bugs",
@@ -8003,7 +8005,7 @@
         "does": "Résume les changements, les blocages et les décisions à prendre.",
         "reports": "Ici, le vendredi à 15 h",
         "example1": "Mobile v2 : 6 issues fermées, 2 en attente de conception.",
-        "example2": "Décision à prendre : ORC-902, texte de l’autorisation des notifications push.",
+        "example2": "Décision à prendre : CER-902, texte de l’autorisation des notifications push.",
         "schedules": {
           "weekly-brief": {
             "when": "Le vendredi à 15 h",
@@ -8045,7 +8047,7 @@
         "does": "Liste les issues inactives, les doublons probables et les issues sans responsable.",
         "reports": "Ici, le 1er de chaque mois",
         "example1": "14 issues inchangées depuis août.",
-        "example2": "ORC-511 et ORC-688 semblent décrire le même bug.",
+        "example2": "CER-511 et CER-688 semblent décrire le même bug.",
         "schedules": {
           "monthly-list": {
             "when": "Le 1er de chaque mois à 9 h",
@@ -8094,7 +8096,7 @@
         "does": "Trouve les questions qui vous sont adressées et restent sans réponse, ainsi que les tâches que vous avez dit vouloir faire.",
         "reports": "Ici, tous les jours à 16 h",
         "example1": "Il y a 2 jours, vous avez dit à un collègue dans #design : « Je regarderai demain. »",
-        "example2": "Une question vous attend depuis hier dans ORC-881.",
+        "example2": "Une question vous attend depuis hier dans CER-881.",
         "schedules": {
           "daily-owed": {
             "when": "Tous les jours à 16 h",
@@ -8110,7 +8112,7 @@
         "does": "Rédige les notes d’hier et le programme du jour.",
         "reports": "Ici, du lundi au vendredi à 9 h",
         "example1": "Hier : fusion de #4121, nouvelles tentatives du relais. Les agents ont terminé 2 espaces de travail.",
-        "example2": "Aujourd’hui : ORC-702 et revue de #4130.",
+        "example2": "Aujourd’hui : CER-702 et revue de #4130.",
         "schedules": {
           "daily-notes": {
             "when": "Du lundi au vendredi à 9 h",
@@ -8145,7 +8147,7 @@
         "watches": "Votre agenda",
         "does": "Avant chaque réunion, liste les issues, pull requests et documents concernés.",
         "reports": "Ici, avant chaque réunion",
-        "example1": "Point Mobile à 11 h : ORC-902 nécessite une décision et #4130 attend quelque chose de vous.",
+        "example1": "Point Mobile à 11 h : CER-902 nécessite une décision et #4130 attend quelque chose de vous.",
         "example2": "Document : « Texte de l’autorisation des notifications push ».",
         "events": {
           "meeting-soon": {

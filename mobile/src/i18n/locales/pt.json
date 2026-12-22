@@ -3081,10 +3081,6 @@
       "updateAccessibilityLabel": "Ceruden {{version}} está disponível, toque para atualizar",
       "update": "Atualizar"
     },
-    "emptyState": {
-      "connectComputer": "Conecte seu computador",
-      "openSettingsMobile": "Abra o Ceruden no seu computador e vá em Configurações → Mobile."
-    },
     "automationsTab": {
       "connectDesktop": "Conecte {{desktop}} para ver e executar automações.",
       "emptyTitle": "Agende o trabalho dos agentes",
@@ -3212,6 +3208,12 @@
     "more": {
       "tasksNeedsComputer": "Conecte um computador para ver as tarefas dele",
       "settings": "Configurações"
+    },
+    "welcome": {
+      "title": "Seus agentes, sempre à mão",
+      "body": "Veja no que estão trabalhando, responda às perguntas e aprove mudanças pelo celular.",
+      "openOnComputer": "No computador, abra o Ceruden e vá em Configurações → Celular. Escaneie o código que aparece.",
+      "getDesktop": "Ainda não tem o app para computador? Baixe em {{site}}"
     }
   },
   "hooks": {
@@ -7786,7 +7788,7 @@
         "watches": "Relatórios de bug que você passa para ele e issues do Linear atribuídas a você",
         "does": "Reproduz o bug em um novo espaço de trabalho, encontra onde ele começa e propõe uma correção.",
         "reports": "Aqui, quando tem uma reprodução e uma causa",
-        "example1": "ORC-640 reproduzido no Windows: colar descarta a última linha quando ela não termina com quebra de linha.",
+        "example1": "CER-640 reproduzido no Windows: colar descarta a última linha quando ela não termina com quebra de linha.",
         "example2": "Causa: o marcador de fim da colagem é enviado antes do último bloco. Iniciar uma correção?",
         "events": {
           "linear-assigned": {
@@ -7954,7 +7956,7 @@
         "watches": "Canais de feedback do Slack",
         "does": "Agrupa o feedback em temas, com citações e contagens, e vincula issues existentes do Linear.",
         "reports": "Aqui, segundas-feiras às 9h",
-        "example1": "Tema principal: colar no terminal do Windows, 7 pessoas, vinculado à ORC-640.",
+        "example1": "Tema principal: colar no terminal do Windows, 7 pessoas, vinculado à CER-640.",
         "example2": "Novo esta semana: 3 pessoas pediram para exportar um bot.",
         "schedules": {
           "weekly-themes": {
@@ -7971,7 +7973,7 @@
         "does": "Rascunha uma issue do Linear com passos de reprodução para cada relatório de bug; cria a issue depois que você aprova.",
         "reports": "Aqui, quando um bug é relatado",
         "example1": "Rascunho: “Terminal congela após suspensão no macOS 27”, com os passos da thread.",
-        "example2": "Possível duplicata do ORC-702.",
+        "example2": "Possível duplicata do CER-702.",
         "events": {
           "bug-posted": {
             "trigger": "Quando alguém posta no seu canal de bugs",
@@ -8003,7 +8005,7 @@
         "does": "Escreve o que mudou, o que está bloqueado e o que precisa de uma decisão.",
         "reports": "Aqui, sextas-feiras às 15h",
         "example1": "Mobile v2: 6 issues fechadas, 2 aguardando design.",
-        "example2": "Precisa de uma decisão: ORC-902, texto da permissão de push.",
+        "example2": "Precisa de uma decisão: CER-902, texto da permissão de push.",
         "schedules": {
           "weekly-brief": {
             "when": "Sextas-feiras às 15h",
@@ -8045,7 +8047,7 @@
         "does": "Lista issues paradas, prováveis duplicatas e issues sem responsável.",
         "reports": "Aqui, no dia 1 de cada mês",
         "example1": "14 issues sem alterações desde agosto.",
-        "example2": "ORC-511 e ORC-688 parecem o mesmo bug.",
+        "example2": "CER-511 e CER-688 parecem o mesmo bug.",
         "schedules": {
           "monthly-list": {
             "when": "Dia 1 de cada mês às 9h",
@@ -8094,7 +8096,7 @@
         "does": "Encontra perguntas para você sem resposta, e coisas que você disse que faria.",
         "reports": "Aqui, diariamente às 16h",
         "example1": "Você disse a um colega “Vou verificar amanhã” no #design, há 2 dias.",
-        "example2": "ORC-881 tem uma pergunta para você de ontem.",
+        "example2": "CER-881 tem uma pergunta para você de ontem.",
         "schedules": {
           "daily-owed": {
             "when": "Diariamente às 16h",
@@ -8110,7 +8112,7 @@
         "does": "Escreve as notas de ontem e o plano de hoje.",
         "reports": "Aqui, dias úteis às 9h",
         "example1": "Ontem: mesclado #4121, retry do relay. Os agentes concluíram 2 espaços de trabalho.",
-        "example2": "Hoje: ORC-702, revisar #4130.",
+        "example2": "Hoje: CER-702, revisar #4130.",
         "schedules": {
           "daily-notes": {
             "when": "Dias úteis às 9h",
@@ -8145,7 +8147,7 @@
         "watches": "Sua agenda",
         "does": "Antes de cada reunião, lista as issues, os pull requests e os documentos relacionados a ela.",
         "reports": "Aqui, antes de cada reunião",
-        "example1": "Sync do mobile às 11h: ORC-902 precisa de uma decisão; #4130 está esperando por você.",
+        "example1": "Sync do mobile às 11h: CER-902 precisa de uma decisão; #4130 está esperando por você.",
         "example2": "Doc: “Texto da permissão de push”.",
         "events": {
           "meeting-soon": {

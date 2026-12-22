@@ -3003,10 +3003,6 @@
       "title": "Ceruden {{version}} 已可用",
       "updateAccessibilityLabel": "Ceruden {{version}} 已可用，点按更新"
     },
-    "emptyState": {
-      "connectComputer": "连接你的电脑",
-      "openSettingsMobile": "在电脑上打开 Ceruden，然后前往“设置” → “移动端”"
-    },
     "automationsTab": {
       "connectDesktop": "请连接 {{desktop}}，才能查看和运行自动化",
       "emptyTitle": "安排智能体工作",
@@ -3129,6 +3125,12 @@
     "more": {
       "tasksNeedsComputer": "连接电脑后即可查看该电脑上的任务",
       "settings": "设置"
+    },
+    "welcome": {
+      "title": "你的智能体,触手可及",
+      "body": "在手机上查看它们的工作、回答问题并批准更改。",
+      "openOnComputer": "在电脑上打开 Ceruden,进入“设置”→“移动端”,扫描显示的代码。",
+      "getDesktop": "还没有桌面应用?前往 {{site}} 获取"
     }
   },
   "hooks": {
@@ -7566,7 +7568,7 @@
         "watches": "你交给它的 Bug 报告，以及分配给你的 Linear 议题",
         "does": "在新工作区中复现 Bug，找出它的源头，并提出修复方案",
         "reports": "在这里，复现成功并找到原因时",
-        "example1": "已在 Windows 上复现 ORC-640：当最后一行没有换行符时，粘贴会丢失这一行",
+        "example1": "已在 Windows 上复现 CER-640：当最后一行没有换行符时，粘贴会丢失这一行",
         "example2": "原因：粘贴结束标记在最后一个数据块之前就发出了。要开始修复吗？",
         "events": {
           "linear-assigned": {
@@ -7734,7 +7736,7 @@
         "watches": "Slack 反馈频道",
         "does": "将反馈按主题归类，附上引述和数量，并关联已有的 Linear 议题",
         "reports": "在这里，每周一上午 9 点",
-        "example1": "最大主题：在 Windows 终端中粘贴，7 人反馈，已关联 ORC-640",
+        "example1": "最大主题：在 Windows 终端中粘贴，7 人反馈，已关联 CER-640",
         "example2": "本周新增：3 人希望能导出 bot",
         "schedules": {
           "weekly-themes": {
@@ -7751,7 +7753,7 @@
         "does": "为每份 Bug 报告起草带复现步骤的 Linear 议题；获批后再提交",
         "reports": "在这里，有人报告 Bug 时",
         "example1": "已起草：“macOS 27 上睡眠后终端卡死”，步骤取自话题",
-        "example2": "可能与 ORC-702 重复",
+        "example2": "可能与 CER-702 重复",
         "events": {
           "bug-posted": {
             "trigger": "当有人在你的 Bug 频道发消息时",
@@ -7783,7 +7785,7 @@
         "does": "写明有哪些变化、哪些受阻、哪些需要决策",
         "reports": "在这里，每周五下午 3 点",
         "example1": "移动端 v2：关闭了 6 个议题，2 个在等设计",
-        "example2": "需要决策：ORC-902，推送权限文案",
+        "example2": "需要决策：CER-902，推送权限文案",
         "schedules": {
           "weekly-brief": {
             "when": "每周五下午 3 点",
@@ -7825,7 +7827,7 @@
         "does": "列出长期无活动的议题、可能重复的议题，以及无人负责的议题",
         "reports": "在这里，每月 1 日",
         "example1": "14 个议题自 8 月以来无人处理",
-        "example2": "ORC-511 和 ORC-688 看起来是同一个 Bug",
+        "example2": "CER-511 和 CER-688 看起来是同一个 Bug",
         "schedules": {
           "monthly-list": {
             "when": "每月 1 日上午 9 点",
@@ -7874,7 +7876,7 @@
         "does": "找出问你但还没回复的问题，以及你答应要做的事",
         "reports": "在这里，每天下午 4 点",
         "example1": "2 天前你在 #design 中对一位队友说“我明天看看”",
-        "example2": "ORC-881 中有一个昨天问你的问题",
+        "example2": "CER-881 中有一个昨天问你的问题",
         "schedules": {
           "daily-owed": {
             "when": "每天下午 4 点",
@@ -7890,7 +7892,7 @@
         "does": "撰写昨天的笔记和今天的计划",
         "reports": "在这里，工作日上午 9 点",
         "example1": "昨天：合并了 #4121（中继重试）。智能体完成了 2 个工作区",
-        "example2": "今天：ORC-702，评审 #4130",
+        "example2": "今天：CER-702，评审 #4130",
         "schedules": {
           "daily-notes": {
             "when": "工作日上午 9 点",
@@ -7925,7 +7927,7 @@
         "watches": "你的日历",
         "does": "每次会议前，列出会议相关的议题、PR 和文档",
         "reports": "在这里，每次会议前",
-        "example1": "11 点的移动端同步会：ORC-902 需要决策；#4130 正在等你处理",
+        "example1": "11 点的移动端同步会：CER-902 需要决策；#4130 正在等你处理",
         "example2": "文档：“推送权限文案”",
         "events": {
           "meeting-soon": {

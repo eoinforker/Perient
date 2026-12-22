@@ -4,6 +4,7 @@ import { BotCreate } from '../../../../shared/rpc-contract/bots-params'
 import { botFirstKickoff } from '../../../../shared/bots/bot-import'
 import { botMadeForWorkspacesKickoff } from '../../../../shared/bots/bot-made-for-workspaces'
 import { runtimeBotChats } from '../../../bots/bot-chat-session'
+import { isAgentRpcCaller } from '../callers/rpc-caller-identity'
 import { ownerOnly } from './bots-caller-gates'
 import { createBotFromShare } from '../../../bots/sharing/bot-share-create'
 import { botTemplateCreation, createBotFromTemplate } from '../../../bots/bot-template-create'
@@ -16,7 +17,16 @@ export const BOT_CREATE_METHOD = defineMethod({
   share: 'not-shared',
   params: BotCreate,
   handler: async (
-    { handOff, takingOver, fromOffer, fromShare, fromTemplate, ...params },
+    {
+      handOff,
+      takingOver,
+      firstMessage,
+      useHostMcpServers,
+      fromOffer,
+      fromShare,
+      fromTemplate,
+      ...params
+    },
     context
   ) => {
     const { runtime } = context
@@ -26,6 +36,9 @@ export const BOT_CREATE_METHOD = defineMethod({
       context,
       'A bot can’t create a bot. Propose one with `ceru bot create --offer`; your owner creates it from the card.'
     )
+    if (useHostMcpServers && (!context.caller || isAgentRpcCaller(context.caller))) {
+      throw new InvalidArgumentError('Change which servers a bot gets in Ceruden.')
+    }
     let bot
     if (fromShare) {
       bot = await createBotFromShare(botShareCreateDeps(runtime), { ...params, fromShare })
@@ -56,6 +69,9 @@ export const BOT_CREATE_METHOD = defineMethod({
     } else {
       bot = await runtime.bots.create(params)
     }
+    if (useHostMcpServers) {
+      bot = await runtime.bots.update(bot.id, () => ({ hostMcpServers: true }))
+    }
     if (bot.projectId) {
       runtime.notifyMcpServersChanged?.()
     }
@@ -66,12 +82,15 @@ export const BOT_CREATE_METHOD = defineMethod({
     // The bot speaks first: its first-run rules turn this into a greeting. Made for workspaces, it then
     // offers to take them over; made from another app's bot, its first turn brings that bot over; made
     // from a link, it says whose; made from a template, it says which.
-    const first = runtimeBotChats(runtime).sendToChat(
-      bot.id,
-      'owner',
-      handOff ? botMadeForWorkspacesKickoff(handOff) : botFirstKickoff(bot),
-      'bot-created'
-    )
+    const chats = runtimeBotChats(runtime)
+    const first = firstMessage
+      ? chats.sendToChat(bot.id, 'owner', firstMessage)
+      : chats.sendToChat(
+          bot.id,
+          'owner',
+          handOff ? botMadeForWorkspacesKickoff(handOff) : botFirstKickoff(bot),
+          'bot-created'
+        )
     first.catch((error: unknown) => console.warn('[bots] first-run kickoff failed:', error))
     return { bot }
   }

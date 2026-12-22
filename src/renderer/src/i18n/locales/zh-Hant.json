@@ -3591,12 +3591,12 @@
         "7a566540de": "配對 URL 或配對碼",
         "cb4d287238": "伺服器名稱",
         "3affe7de3a": "貼上來自該瀏覽器可以存取的 Ceruden 伺服器的配對 URL。",
-        "e3bcd082ac": "連線到 Ceruden",
         "mobileScopeRejected": "此 QR Code 僅授予受限（行動版）存取權限。若要使用完整網頁應用程式，請從設定 → 執行環境 → 分享此 Ceruden 伺服器 → 新連結開啟瀏覽器存取連結。",
         "replaceSavedServer": "此連結會連線到與「{{name}}」({{endpoint}}) 不同的伺服器。只有在你信任下方端點時才連線。",
         "keepSavedServer": "保留已儲存的伺服器",
         "invalidPairingInput": "請輸入有效的 Ceruden 配對 URL 或配對碼。",
-        "mixedContentWebSocket": "此 HTTPS 頁面無法連線到未加密的 ws:// Ceruden 伺服器。請改以 HTTP 開啟網頁用戶端，或配對使用 wss:// 端點。"
+        "mixedContentWebSocket": "此 HTTPS 頁面無法連線到未加密的 ws:// Ceruden 伺服器。請改以 HTTP 開啟網頁用戶端，或配對使用 wss:// 端點。",
+        "e3bcd082ac": "連線到 Ceruden"
       },
       "webPreloadApi": {
         "aiVaultUnavailableForHost": "此執行主機不支援代理程式工作階段歷史記錄。",
@@ -18512,7 +18512,6 @@
           "9c163bb0e0": "安裝說明",
           "1eee1c7bd8": "PATH 中未偵測到代理程式。可選擇一個稍後安裝，或使用空白終端機繼續。",
           "hideAgents": "隱藏代理程式",
-          "yoloModeLabel": "Yolo 模式",
           "yoloPermissionsDescription": "代理程式會在不詢問的情況下執行命令和編輯檔案，部分代理程式還會繞過沙箱。僅在你信任的專案中使用。",
           "showMoreAgents_other": "再顯示 {{count}} 個代理程式 →",
           "agentNotOnPath": "<agent>{{agent}}</agent> 尚未加入 PATH。Ceruden 會將其設為預設，你可以隨時安裝。",
@@ -18560,19 +18559,8 @@
           "90b5d2e363": "macOS 未送達 Ceruden 的通知"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "歡迎使用 Ceruden",
           "adaa0aa627": "前往入門步驟 {{value0}}：{{value1}}",
-          "a249f81538": "Ceruden",
-          "277ba45540": "Ceruden 入門引導",
-          "97c42cda00": "安裝 GitHub CLI 以：",
-          "ae3b00ca82": "設定 GitHub 任務",
-          "ff92d15436": "Ceruden 會在代理程式完成工作或需要協助時發出通知。",
-          "b054332836": "設定通知",
-          "f396db9f20": "讓這裡有家的感覺",
-          "198b148b3c": "選擇預設代理程式",
-          "windowsTerminalTitle": "設定 Windows 終端機預設值",
-          "windowsTerminalSubtitle": "為新窗格選擇預設 Shell，以及終端機中右鍵按一下的行為。",
-          "stepOfTotal": "{{current}} / {{total}}"
+          "277ba45540": "Ceruden 入門引導"
         },
         "OnboardingFooter": {
           "ba58547306": "返回",
@@ -18585,60 +18573,12 @@
           "9f47f345a4": "不會花很長時間的！",
           "e4726b2d50": "跳過入門引導？"
         },
-        "ThemeStep": {
-          "a4b254779d": "macOS Option 鍵",
-          "6c51398942": "滑鼠",
-          "b3a99a2d29": "視窗",
-          "86c0f1caa2": "內距",
-          "06a24f4f2d": "顏色",
-          "c021e9dddd": "主題配色",
-          "ab2a583a97": "游標",
-          "cc1858e19e": "字型",
-          "248c812283": "匯入",
-          "7ee9234e54": "已偵測 Ghostty 設定檔。",
-          "78b6386140": "已從 Ghostty 匯入。",
-          "2c3aa538f8": "正在尋找 Ghostty 設定檔…",
-          "ad192706e6": "淺色",
-          "fa7b673ea9": "深色",
-          "827ea7b4a2": "系統",
-          "699ddf83c2": "無法匯入 Ghostty 設定",
-          "16a9f0446a": "找不到要匯入的 Ghostty 設定",
-          "ad19e5c916": "匯入中…",
-          "906c4373fe": "設定",
-          "8ca01945f2": "分隔線"
-        },
         "use": {
           "onboarding": {
             "flow": {
               "52acfbef51": "無法儲存進度"
             }
           }
-        },
-        "WindowsTerminalStep": {
-          "powerShell": "PowerShell",
-          "powerShellPwsh": "在可用時使用 PowerShell 7+，否則改用 Windows PowerShell。",
-          "powerShellInbox": "使用每個受支援的 Windows 安裝中都提供的 Windows PowerShell。",
-          "commandPrompt": "命令提示字元",
-          "commandPromptDescription": "以經典 cmd.exe 行為開啟新的終端機窗格。",
-          "gitBash": "Git Bash",
-          "gitBashDescription": "使用 Git for Windows 的 bash.exe 進行 Unix 風格的 shell 工作流程。",
-          "gitBashUnavailable": "已選擇，但此電腦未偵測到 Git Bash。",
-          "wsl": "WSL",
-          "wslDescription": "在 Windows Subsystem for Linux 的預設環境中啟動新的終端機窗格。",
-          "wslUnavailable": "已選擇，但此電腦未偵測到 WSL。",
-          "rightClickPaste": "右鍵按一下時貼上",
-          "rightClickPasteDescription": "右鍵按一下會貼上剪貼簿內容。Ctrl+右鍵按一下會開啟快顯選單。",
-          "rightClickMenu": "開啟快顯選單",
-          "rightClickMenuDescription": "右鍵按一下會開啟終端機選單。可透過選單或鍵盤貼上。",
-          "loading": "正在載入終端機設定...",
-          "defaultShell": "預設 Shell",
-          "defaultShellDescription": "選擇 Ceruden 在新的 Windows 終端機窗格中開啟的 shell。",
-          "wslDistribution": "WSL 發行版",
-          "wslDistributionDescription": "使用 Windows 預設發行版，或選擇一個已安裝的特定發行版。",
-          "loadingDistros": "正在載入發行版",
-          "windowsDefault": "Windows 預設值",
-          "rightClickBehavior": "右鍵按一下行為",
-          "rightClickBehaviorDescription": "選擇符合你在 Windows 上使用習慣的終端機滑鼠行為。"
         },
         "mac": {
           "notification": {
@@ -22866,59 +22806,14 @@
   "components": {
     "onboarding": {
       "flow": {
-        "stepTooltip": {
-          "agent": "預設代理程式",
-          "theme": "外觀",
-          "windowsTerminal": "Windows 終端機",
-          "notifications": "通知",
-          "integrations": "整合",
-          "agentSurface": "聊天或終端機"
-        },
         "actions": {
-          "addFirstProject": "新增第一個專案",
           "continue": "繼續",
-          "openingAddProject": "正在開啟「新增專案」…"
-        },
-        "agentSurface": {
-          "title": "你想如何與代理程式協作？",
-          "pickWhereAgentsOpen": "選擇新代理程式要在哪裡開啟。"
-        },
-        "agentTerminal": {
-          "subtitle": "Ceruden 支援所有 CLI 代理程式。選擇你最常用的那一個。"
-        },
-        "agentChat": {
-          "subtitleShort": "新代理程式將預設使用此項目，隨時可在設定中變更。"
+          "start": "開始"
         }
       },
       "skipConfirmation": {
         "skip": "跳過",
         "keepGoing": "不，繼續"
-      },
-      "theme": {
-        "hints": {
-          "system": "與作業系統一致",
-          "dark": "柔和護眼",
-          "light": "明亮清晰"
-        },
-        "looks": {
-          "activeNow": "目前",
-          "browseThemePlugins": "瀏覽主題外掛程式",
-          "colorMode": "色彩模式",
-          "darkLook": "深色外觀",
-          "darkLooks": "深色外觀",
-          "lightLook": "淺色外觀",
-          "lightLooks": "淺色外觀",
-          "next": "更多外觀",
-          "cerudenDark": "Ceruden 深色",
-          "cerudenLight": "Ceruden 淺色",
-          "previous": "上一組外觀",
-          "showsWhenDark": "系統為深色時顯示",
-          "showsWhenLight": "系統為淺色時顯示",
-          "slotLabel": "要編輯的外觀",
-          "sourceBuiltIn": "內建",
-          "sourceCommunity": "終端機調色盤"
-        },
-        "changeAnyTime": "隨時可在「設定」中變更。"
       },
       "integrations": {
         "capabilities": {
@@ -22929,13 +22824,14 @@
         }
       },
       "yoloPermissions": {
-        "overrideDescription": "這些代理程式仍可在不詢問的情況下執行命令和編輯檔案。它們的個別設定會覆寫 Yolo 模式。",
         "fullAccessOverride": "{{agent}} 仍具有完整存取權限",
         "useAgentOwnSettings": "使用 {{agent}} 自己的設定",
         "useOwnSettings": "使用此代理程式自己的設定",
         "saveError": "無法變更權限。請再試一次。",
         "overridePrecedence": "個別代理程式的權限可以覆寫此開關。",
-        "ownSettingsDescription": "關閉時會使用各代理程式自己的設定。個別代理程式的權限可以覆寫此開關。"
+        "ownSettingsDescription": "關閉時會使用各代理程式自己的設定。個別代理程式的權限可以覆寫此開關。",
+        "label": "完整存取權",
+        "overrideNote": "這些代理仍可不經詢問執行命令和編輯檔案。它們各自的設定優先於此開關。"
       },
       "agentStep": {
         "worksInChat": "可在聊天介面中使用",
@@ -22957,27 +22853,96 @@
       },
       "agentSurface": {
         "chat": {
-          "label": "聊天介面",
-          "description": "代理程式在聊天中回覆，並呈現格式化的訊息和差異。",
-          "recommended": "推薦",
-          "terminalFallback": "不支援聊天的代理程式會改用終端機。",
-          "noneDetected": "偵測到的代理程式都無法在聊天介面中使用。"
-        },
-        "terminal": {
-          "label": "終端機",
-          "description": "各代理程式自己的 CLI，與原版完全相同。支援所有 CLI 代理程式。"
-        },
-        "switchNote": "這不是永久的選擇。隨時可在<em>設定 → 聊天介面</em>中切換。",
-        "preview": {
-          "userMessage": "為 fetchUser 加入重試",
-          "agentMessage": "失敗的要求現在最多會重試 3 次。",
-          "composerPlaceholder": "提出後續問題…"
+          "label": "聊天介面"
         }
       },
       "launchDemo": {
         "userMessage": "修正不穩定的上傳測試",
         "agentMessage": "找到了。重試計時器沒有被模擬。",
         "cliReady": "{{agent}} CLI 已就緒。"
+      },
+      "helper": {
+        "label": "你的第一個幫手",
+        "chat": "只要一個代理,在聊天中",
+        "terminal": "只要一個代理,在終端機中",
+        "checking": "正在尋找你已有的代理…",
+        "noAgent": "還沒有可用的代理。請安裝 Claude Code 或你使用的其他代理,然後重新檢查。",
+        "installGuide": "如何安裝",
+        "checkAgain": "重新檢查",
+        "runsOn": "執行於",
+        "asksFirst": "執行命令或變更檔案前會先詢問。",
+        "title": "先讓誰來幫忙?",
+        "subtitle": "每個機器人只做一件事,並會記住你的專案。之後可以再新增。",
+        "subtitleAgent": "它完成工作,並向你展示變更。"
+      },
+      "project": {
+        "openFolder": "開啟資料夾",
+        "openFolderDetail": "這台電腦上的儲存庫或任意資料夾",
+        "clone": "複製或連線",
+        "cloneDetail": "來自 GitHub、連結或另一台電腦",
+        "fresh": "從零開始",
+        "freshDetail": "先在空資料夾中試用,稍後再新增專案",
+        "title": "你在做什麼專案?",
+        "subtitle": "代理在此資料夾中工作。每項變更發布前你都能看到。",
+        "label": "你的專案",
+        "looking": "正在尋找你做過的專案…",
+        "foundNote": "從這台電腦上的代理歷史中找到,不會離開本機。"
+      },
+      "task": {
+        "label": "第一個任務",
+        "title": "先讓它做什麼?",
+        "ideas": "或者從這些開始",
+        "subtitleSend": "送出這一則,或自己寫一則。按下「開始」後立即執行。"
+      },
+      "tasks": {
+        "planWithMe": "先問我想做什麼,再寫一份簡短的計畫。",
+        "helloSite": "做一個打招呼的單頁網站,讓我看看它怎麼運作。",
+        "smallGame": "做一個可以在瀏覽器裡玩的小遊戲。",
+        "explain": "解釋這個專案是做什麼的,以及我該從哪裡讀起。",
+        "fixTest": "執行測試並修復第一個失敗項目。",
+        "improve": "提出三個小改進,然後等我選一個。",
+        "bugTests": "執行測試,找出失敗的原因。",
+        "bugUsers": "找一個使用者會注意到的問題,並告訴我如何重現。",
+        "bugHidden": "找出錯誤被吞掉、沒人會知道的地方。",
+        "reviewRecent": "審查最近五次提交,告訴我哪些看起來有風險。",
+        "reviewMine": "在我推送之前,審查未提交的變更。",
+        "reviewFragile": "找出接下來最可能出問題的程式碼,並說明原因。",
+        "designOff": "查看介面,列出最不協調的三處。",
+        "designContrast": "找出難以閱讀的文字,並建議更好的顏色。",
+        "designSpacing": "找出彼此不一致的按鈕和間距。",
+        "depsProblems": "檢查哪些套件有已知的安全問題。",
+        "depsSafe": "列出今天可以放心套用的更新。",
+        "depsUnused": "找出我們不再使用的套件。",
+        "pickUp": "我上次在做「{{chat}}」。檢查哪些已完成,並告訴我還剩什麼。"
+      },
+      "preview": {
+        "recent": "最近的聊天",
+        "bots": "機器人",
+        "projects": "專案",
+        "noChats": "你的聊天會顯示在這裡。",
+        "reads": "閱讀 {{project}}",
+        "sets": "準備工作空間",
+        "asks": "執行任何內容前先問你",
+        "works": "執行所需的內容",
+        "shows": "展示發現的內容"
+      },
+      "bots": {
+        "bugs": "重現問題並找出原因。",
+        "reviews": "閱讀你的提取要求並標出有風險的地方。",
+        "design": "檢查介面中不夠精細的地方。",
+        "packages": "找出過時的套件並規劃升級。"
+      },
+      "tools": {
+        "title": "你已經在用哪些工具？",
+        "subtitle": "登入一次，這台電腦上的所有代理都能使用。",
+        "label": "你的工具",
+        "all": "查看所有工具",
+        "thisComputer": "這台電腦",
+        "github": "連接 GitHub",
+        "connected": "已連接",
+        "finish": "完成登入",
+        "used": "專案中已使用",
+        "connect": "連接"
       }
     },
     "jiraIssueAssigneeField": {
@@ -31263,7 +31228,7 @@
         "watches": "你交給它的錯誤報告，以及指派給你的 Linear 議題",
         "does": "在新的工作區重現錯誤，找出問題起點並提出修正建議。",
         "reports": "在這裡，取得重現步驟並找出原因後",
-        "example1": "已在 Windows 上重現 ORC-640：如果最後一行沒有換行字元，貼上時就會漏掉那一行。",
+        "example1": "已在 Windows 上重現 CER-640：如果最後一行沒有換行字元，貼上時就會漏掉那一行。",
         "example2": "原因：貼上結束標記比最後一段資料更早送出。要開始修正嗎？",
         "events": {
           "linear-assigned": {
@@ -31431,7 +31396,7 @@
         "watches": "Slack 的意見回饋頻道",
         "does": "依主題整理意見，附上引文和數量，並連結到現有的 Linear 議題。",
         "reports": "在這裡，每週一上午 9 點",
-        "example1": "最多人提到：在 Windows 終端機貼上。共有 7 人，對應 ORC-640。",
+        "example1": "最多人提到：在 Windows 終端機貼上。共有 7 人，對應 CER-640。",
         "example2": "本週新收到 3 人詢問能否匯出 bot。",
         "schedules": {
           "weekly-themes": {
@@ -31448,7 +31413,7 @@
         "does": "為每則錯誤回報撰寫 Linear 議題草稿，附上重現步驟，經你核准後才建立議題。",
         "reports": "在這裡，有人回報錯誤時",
         "example1": "草稿：「macOS 27 從睡眠喚醒後，終端機沒有反應」，附上討論串中的步驟。",
-        "example2": "可能與 ORC-702 重複。",
+        "example2": "可能與 CER-702 重複。",
         "events": {
           "bug-posted": {
             "trigger": "有人在你的錯誤回報頻道貼文時",
@@ -31480,7 +31445,7 @@
         "does": "整理有什麼變更、哪些事項受阻，以及哪些需要做決定。",
         "reports": "在這裡，每週五下午 3 點",
         "example1": "Mobile v2：已結案 6 個議題，另有 2 個在等設計。",
-        "example2": "待決定：ORC-902，推播通知權限的文案。",
+        "example2": "待決定：CER-902，推播通知權限的文案。",
         "schedules": {
           "weekly-brief": {
             "when": "每週五下午 3 點",
@@ -31522,7 +31487,7 @@
         "does": "列出久未更新、可能重複或無人負責的議題。",
         "reports": "在這裡，每月 1 日",
         "example1": "14 個議題從 8 月起就沒更新過。",
-        "example2": "ORC-511 和 ORC-688 看起來是同一個錯誤。",
+        "example2": "CER-511 和 CER-688 看起來是同一個錯誤。",
         "schedules": {
           "monthly-list": {
             "when": "每月 1 日上午 9 點",
@@ -31571,7 +31536,7 @@
         "does": "找出問了你但仍未收到回覆的問題，以及你說過要做的事。",
         "reports": "在這裡，每天下午 4 點",
         "example1": "2 天前你在 #design 跟同事說「我明天會看」。",
-        "example2": "昨天有人在 ORC-881 問了你一個問題。",
+        "example2": "昨天有人在 CER-881 問了你一個問題。",
         "schedules": {
           "daily-owed": {
             "when": "每天下午 4 點",
@@ -31587,7 +31552,7 @@
         "does": "撰寫昨天的紀錄和今天的計畫。",
         "reports": "在這裡，週一到週五上午 9 點",
         "example1": "昨天：合併了 #4121（中繼服務重試）。代理程式完成了 2 個工作區。",
-        "example2": "今天：處理 ORC-702，審查 #4130。",
+        "example2": "今天：處理 CER-702，審查 #4130。",
         "schedules": {
           "daily-notes": {
             "when": "週一到週五上午 9 點",
@@ -31622,7 +31587,7 @@
         "watches": "你的行事曆",
         "does": "在每場會議前列出相關議題、PR 和文件。",
         "reports": "在這裡，每場會議前",
-        "example1": "11 點的 Mobile 同步會議：ORC-902 需要做決定，#4130 正在等你。",
+        "example1": "11 點的 Mobile 同步會議：CER-902 需要做決定，#4130 正在等你。",
         "example2": "文件：「推播通知權限的文案」。",
         "events": {
           "meeting-soon": {

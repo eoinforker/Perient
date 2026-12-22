@@ -1190,12 +1190,6 @@
   "auto.components.onboarding.IntegrationsStep.0b4a7d23ab": {
     "ko": "로그인 중"
   },
-  "auto.components.onboarding.OnboardingFlow.windowsTerminalSubtitle": {
-    "ko": "새 창에서 사용할 기본 셸과 터미널에서 오른쪽 클릭이 동작하는 방식을 선택하세요."
-  },
-  "auto.components.onboarding.ThemeStep.7ee9234e54": {
-    "ko": "Ghostty 설정을 찾았습니다."
-  },
   "auto.components.repo.NestedRepoScanLimitNotice.642a43c139": {
     "ko": "중첩 저장소 스캔 한도"
   },

@@ -11,5 +11,9 @@ export const onboardingApi = {
     }
   ): Promise<OnboardingState> => ipcRenderer.invoke('onboarding:update', updates),
   getChatUiLaunchTipVariant: (): Promise<ChatUiLaunchTipVariant> =>
-    ipcRenderer.invoke('onboarding:getChatUiLaunchTipVariant')
+    ipcRenderer.invoke('onboarding:getChatUiLaunchTipVariant'),
+  findProjectRoots: (folders: readonly string[]): Promise<Record<string, string>> =>
+    ipcRenderer.invoke('onboarding:findProjectRoots', folders),
+  findProjectTools: (folder: string): Promise<string[]> =>
+    ipcRenderer.invoke('onboarding:findProjectTools', folder)
 } satisfies PreloadApi['onboarding']

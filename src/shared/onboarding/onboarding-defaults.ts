@@ -1,8 +1,8 @@
 import type { OnboardingChecklistState, OnboardingState } from './onboarding-state-types'
 
 // Share the final wizard step across backfill, clamps and UI.
-export const ONBOARDING_FINAL_STEP = 5
-export const ONBOARDING_FLOW_VERSION = 4
+export const ONBOARDING_FINAL_STEP = 4
+export const ONBOARDING_FLOW_VERSION = 5
 
 export function getDefaultOnboardingState(): OnboardingState {
   return {

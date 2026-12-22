@@ -79,7 +79,7 @@ const slackRun = run('run-slack', BUGS, {
 })
 const scheduledRun = run('run-sched', TRIAGE, { trigger: 'scheduled', scheduledFor: min(0) })
 const linearRun = run('run-linear', ISSUES, {
-  event: { source: 'linear', event: 'issue_created', place: 'ORC-42', occurredAt: min(40) }
+  event: { source: 'linear', event: 'issue_created', place: 'CER-42', occurredAt: min(40) }
 })
 
 const noop = (): void => {}

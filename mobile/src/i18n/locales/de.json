@@ -3007,10 +3007,6 @@
       "title": "Ceruden {{version}} ist verfügbar",
       "updateAccessibilityLabel": "Ceruden {{version}} ist verfügbar, zum Aktualisieren antippen"
     },
-    "emptyState": {
-      "connectComputer": "Computer verbinden",
-      "openSettingsMobile": "Ceruden auf dem Computer öffnen, dann Einstellungen → Mobil."
-    },
     "automationsTab": {
       "connectDesktop": "{{desktop}} verbinden, um Automatisierungen anzuzeigen und auszuführen.",
       "emptyTitle": "Agentenarbeit planen",
@@ -3133,6 +3129,12 @@
     "more": {
       "tasksNeedsComputer": "Verbinde einen Computer, um seine Aufgaben zu sehen",
       "settings": "Einstellungen"
+    },
+    "welcome": {
+      "title": "Deine Agenten, immer in Reichweite",
+      "body": "Sieh, woran sie arbeiten, beantworte ihre Fragen und genehmige Änderungen vom Handy aus.",
+      "openOnComputer": "Öffne Ceruden auf deinem Computer und dann Einstellungen → Mobil. Scanne den Code, der dort steht.",
+      "getDesktop": "Noch keine Desktop-App? Hol sie dir auf {{site}}"
     }
   },
   "hooks": {
@@ -7597,7 +7599,7 @@
         "watches": "Übergebene Fehlerberichte und dir zugewiesene Linear-Issues",
         "does": "Stellt den Fehler in einem neuen Arbeitsbereich nach, ermittelt den Ursprung und schlägt einen Fix vor.",
         "reports": "Hier, sobald Schritte und Ursache feststehen",
-        "example1": "ORC-640 unter Windows nachgestellt: Beim Einfügen fehlt die letzte Zeile, wenn sie ohne Zeilenumbruch endet.",
+        "example1": "CER-640 unter Windows nachgestellt: Beim Einfügen fehlt die letzte Zeile, wenn sie ohne Zeilenumbruch endet.",
         "example2": "Ursache: Die Endmarkierung fürs Einfügen wird vor dem letzten Datenblock gesendet. Mit dem Fix beginnen?",
         "events": {
           "linear-assigned": {
@@ -7765,7 +7767,7 @@
         "watches": "Slack-Kanäle für Feedback",
         "does": "Bündelt Feedback nach Themen mit Zitaten und Zahlen und verlinkt vorhandene Linear-Issues.",
         "reports": "Hier, montags um 9 Uhr",
-        "example1": "Häufigstes Thema: Einfügen im Windows-Terminal, 7 Personen, verknüpft mit ORC-640.",
+        "example1": "Häufigstes Thema: Einfügen im Windows-Terminal, 7 Personen, verknüpft mit CER-640.",
         "example2": "Neu diese Woche: 3 Personen wollten einen Bot exportieren.",
         "schedules": {
           "weekly-themes": {
@@ -7782,7 +7784,7 @@
         "does": "Entwirft pro Fehlermeldung ein Linear-Issue mit Schritten zum Nachstellen. Legt es nach deiner Freigabe an.",
         "reports": "Hier, wenn ein Fehler gemeldet wird",
         "example1": "Entwurf: „Terminal friert nach dem Ruhezustand unter macOS 27 ein“, mit den Schritten aus dem Thread.",
-        "example2": "Mögliches Duplikat von ORC-702.",
+        "example2": "Mögliches Duplikat von CER-702.",
         "events": {
           "bug-posted": {
             "trigger": "Wenn jemand in deinem Kanal für Fehlermeldungen schreibt",
@@ -7814,7 +7816,7 @@
         "does": "Fasst zusammen, was sich geändert hat, was blockiert ist und was entschieden werden muss.",
         "reports": "Hier, freitags um 15 Uhr",
         "example1": "Mobile v2: 6 Issues geschlossen, 2 warten auf das Design.",
-        "example2": "Entscheidung nötig: ORC-902, Text zur Berechtigung für Push-Benachrichtigungen.",
+        "example2": "Entscheidung nötig: CER-902, Text zur Berechtigung für Push-Benachrichtigungen.",
         "schedules": {
           "weekly-brief": {
             "when": "Freitags um 15 Uhr",
@@ -7856,7 +7858,7 @@
         "does": "Listet veraltete Issues, wahrscheinliche Duplikate und Issues ohne Zuständigkeit auf.",
         "reports": "Hier, am 1. jedes Monats",
         "example1": "14 Issues sind seit August unverändert.",
-        "example2": "ORC-511 und ORC-688 beschreiben offenbar denselben Fehler.",
+        "example2": "CER-511 und CER-688 beschreiben offenbar denselben Fehler.",
         "schedules": {
           "monthly-list": {
             "when": "Am 1. jedes Monats um 9 Uhr",
@@ -7905,7 +7907,7 @@
         "does": "Findet unbeantwortete Fragen an dich und Dinge, die du zugesagt hast.",
         "reports": "Hier, täglich um 16 Uhr",
         "example1": "Vor 2 Tagen hast du in #design zu jemandem aus dem Team gesagt: „Ich schaue morgen nach.“",
-        "example2": "In ORC-881 steht seit gestern eine Frage an dich.",
+        "example2": "In CER-881 steht seit gestern eine Frage an dich.",
         "schedules": {
           "daily-owed": {
             "when": "Täglich um 16 Uhr",
@@ -7921,7 +7923,7 @@
         "does": "Schreibt die Notizen zu gestern und den Plan für heute.",
         "reports": "Hier, montags bis freitags um 9 Uhr",
         "example1": "Gestern: #4121 für erneute Relay-Versuche zusammengeführt. Agenten haben 2 Arbeitsbereiche abgeschlossen.",
-        "example2": "Heute: ORC-702 bearbeiten und #4130 prüfen.",
+        "example2": "Heute: CER-702 bearbeiten und #4130 prüfen.",
         "schedules": {
           "daily-notes": {
             "when": "Montags bis freitags um 9 Uhr",
@@ -7956,7 +7958,7 @@
         "watches": "Dein Kalender",
         "does": "Listet vor jedem Meeting die zugehörigen Issues, Pull Requests und Dokumente auf.",
         "reports": "Hier, vor jedem Meeting",
-        "example1": "Mobile-Abstimmung um 11 Uhr: Für ORC-902 ist eine Entscheidung nötig und #4130 wartet auf dich.",
+        "example1": "Mobile-Abstimmung um 11 Uhr: Für CER-902 ist eine Entscheidung nötig und #4130 wartet auf dich.",
         "example2": "Dokument: „Text zur Berechtigung für Push-Benachrichtigungen“.",
         "events": {
           "meeting-soon": {

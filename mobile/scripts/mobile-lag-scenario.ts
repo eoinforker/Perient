@@ -81,7 +81,7 @@ export function createMockWorktrees(
       sortOrder: now - index * 1000,
       linkedIssue: index % 7 === 0 ? 200 + index : null,
       linkedPR,
-      linkedLinearIssue: index % 13 === 0 ? `ORC-${index + 1}` : null,
+      linkedLinearIssue: index % 13 === 0 ? `CER-${index + 1}` : null,
       linkedGitLabMR: null,
       linkedGitLabIssue: null,
       comment: index % 10 === 0 ? `Mock workspace note ${index + 1}` : '',

@@ -9,6 +9,7 @@ export const BOT_TEMPLATES_OPS: readonly BotTemplate[] = [
     firstChat:
       'Follows the incident channel you pick and its threads, keeps a timestamped timeline, and drafts a blameless write-up when it’s over.',
     mascot: 'H2',
+    color: '#f6e3a1',
     watches: 'The incident channel you pick, and its threads',
     does: 'Keeps a timestamped timeline, then drafts a blameless write-up.',
     reports: 'Here, during and after an incident',
@@ -38,6 +39,7 @@ export const BOT_TEMPLATES_OPS: readonly BotTemplate[] = [
     firstChat:
       'Reads your alert channel and incident issues from the past week and writes the handoff.',
     mascot: 'B1',
+    color: '#c5dfb5',
     watches: 'Your alert channel and incident issues',
     does: 'Summarizes the week’s alerts and incidents, and lists open follow-ups.',
     reports: 'Here, Fridays at 4 PM',
@@ -71,6 +73,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     firstChat:
       'Finds questions to you with no reply, and things you said you’d do, in Slack threads and issue comments.',
     mascot: 'E1',
+    color: '#f8cfa8',
     watches: 'Slack threads and Linear comments',
     does: 'Finds questions to you with no reply, and things you said you’d do.',
     reports: 'Here, daily at 4 PM',
@@ -89,7 +92,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     skills: [],
     example: [
       'You told a teammate “I’ll check tomorrow” in #design, 2 days ago.',
-      'ORC-881 has a question for you from yesterday.'
+      'CER-881 has a question for you from yesterday.'
     ]
   },
   {
@@ -100,6 +103,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     firstChat:
       'Writes yesterday’s notes from your workspaces, merged pull requests and moved issues. You copy them where your team reads them.',
     mascot: 'O1',
+    color: '#b3dbf4',
     watches: 'Your workspaces, pull requests and issues',
     does: 'Writes yesterday’s notes and today’s plan.',
     reports: 'Here, weekdays at 9 AM',
@@ -118,7 +122,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     skills: ['status-brief'],
     example: [
       'Yesterday: merged #4121, relay retry. Agents finished 2 workspaces.',
-      'Today: ORC-702, review #4130.'
+      'Today: CER-702, review #4130.'
     ]
   },
   {
@@ -128,7 +132,8 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     line: 'Twice a day, the emails that need a reply from you.',
     firstChat:
       'Reads today’s inbox and lists emails that need your reply, newest first. It never sends email.',
-    mascot: 'I1',
+    mascot: 'S2',
+    color: '#f6e3a1',
     watches: 'Your inbox',
     does: 'Lists emails that need a reply from you, newest first. Never sends email.',
     reports: 'Here, weekdays at 9 AM and 2 PM',
@@ -164,7 +169,8 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     name: 'Meeting prep',
     line: 'Before each meeting, the issues, pull requests and docs it’s about.',
     firstChat: 'Looks at today’s calendar and writes a short prep note for each meeting.',
-    mascot: 'S2',
+    mascot: 'A1',
+    color: '#c9b8e8',
     watches: 'Your calendar',
     does: 'Before each meeting, lists the issues, pull requests and docs it is about.',
     reports: 'Here, before each meeting',
@@ -182,7 +188,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     ],
     skills: [],
     example: [
-      'Mobile sync at 11: ORC-902 needs a decision; #4130 is waiting on you.',
+      'Mobile sync at 11: CER-902 needs a decision; #4130 is waiting on you.',
       'Doc: “Push permission copy”.'
     ]
   }

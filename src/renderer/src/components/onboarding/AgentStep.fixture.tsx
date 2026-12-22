@@ -1,21 +1,10 @@
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
-import { AgentSurfaceStep } from './AgentSurfaceStep'
 import { AgentStep } from './AgentStep'
 import { ChatModeTerminalTip } from './AgentStepSurfaceSections'
 
 const detected = new Set<TuiAgent>(['claude', 'codex', 'aider', 'gemini'])
 const chatAgents: TuiAgent[] = ['claude', 'codex', 'pi', 'grok', 'opencode', 'antigravity']
-
-export const chooseChat = defineFixture({
-  width: 1000,
-  render: () => <AgentSurfaceStep agentSurface="chat" onSelect={() => {}} />
-})
-
-export const chooseWithoutChatAgents = defineFixture({
-  width: 1000,
-  render: () => <AgentSurfaceStep agentSurface="terminal" onSelect={() => {}} noChatAgentDetected />
-})
 
 export const chatAgentsPage = defineFixture({
   width: 1000,

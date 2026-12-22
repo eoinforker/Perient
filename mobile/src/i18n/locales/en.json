@@ -962,10 +962,6 @@
       "dismissAccessibilityLabel": "Dismiss Ceruden {{version}} update",
       "update": "Update"
     },
-    "emptyState": {
-      "connectComputer": "Connect your computer",
-      "openSettingsMobile": "Open Ceruden on your computer, then Settings → Mobile."
-    },
     "listFooter": {
       "openTasksOn": "Open Tasks on"
     },
@@ -1097,6 +1093,12 @@
       "reorderExplainer": "Drag to reorder. The top 3 show in your tab bar.",
       "saveFailed": "Could not save tab order. Previous order restored.",
       "resetOrder": "Reset"
+    },
+    "welcome": {
+      "title": "Your agents, within reach",
+      "body": "See what they’re working on, answer their questions and approve changes from your phone.",
+      "openOnComputer": "On your computer, open Ceruden, then Settings → Mobile. Scan the code you see there.",
+      "getDesktop": "No desktop app yet? Get it at {{site}}"
     }
   },
   "hooks": {
@@ -7087,7 +7089,7 @@
         "watches": "Bug reports you hand it, and Linear issues assigned to you",
         "does": "Reproduces the bug in a new workspace, finds where it starts, and proposes a fix.",
         "reports": "Here, when it has a repro and a cause",
-        "example1": "Reproduced ORC-640 on Windows: paste drops the last line when it has no newline.",
+        "example1": "Reproduced CER-640 on Windows: paste drops the last line when it has no newline.",
         "example2": "Cause: the paste end marker goes out before the final chunk. Start a fix?",
         "events": {
           "linear-assigned": {
@@ -7255,7 +7257,7 @@
         "watches": "Slack feedback channels",
         "does": "Groups feedback into themes with quotes and counts, and links existing Linear issues.",
         "reports": "Here, Mondays at 9 AM",
-        "example1": "Top theme: pasting in the Windows terminal, 7 people, linked ORC-640.",
+        "example1": "Top theme: pasting in the Windows terminal, 7 people, linked CER-640.",
         "example2": "New this week: 3 people asked to export a bot.",
         "schedules": {
           "weekly-themes": {
@@ -7272,7 +7274,7 @@
         "does": "Drafts a Linear issue with repro steps for each bug report; files it once approved.",
         "reports": "Here, when a bug is reported",
         "example1": "Drafted: “Terminal freezes after sleep on macOS 27”, steps from the thread.",
-        "example2": "Possible duplicate of ORC-702.",
+        "example2": "Possible duplicate of CER-702.",
         "events": {
           "bug-posted": {
             "trigger": "When someone posts in your bugs channel",
@@ -7304,7 +7306,7 @@
         "does": "Writes what changed, what’s blocked and what needs a decision.",
         "reports": "Here, Fridays at 3 PM",
         "example1": "Mobile v2: 6 issues closed, 2 waiting on design.",
-        "example2": "Needs a decision: ORC-902, push permission copy.",
+        "example2": "Needs a decision: CER-902, push permission copy.",
         "schedules": {
           "weekly-brief": {
             "when": "Fridays at 3 PM",
@@ -7346,7 +7348,7 @@
         "does": "Lists stale issues, likely duplicates and issues with no owner.",
         "reports": "Here, on the 1st of each month",
         "example1": "14 issues untouched since August.",
-        "example2": "ORC-511 and ORC-688 look like the same bug.",
+        "example2": "CER-511 and CER-688 look like the same bug.",
         "schedules": {
           "monthly-list": {
             "when": "1st of each month at 9 AM",
@@ -7395,7 +7397,7 @@
         "does": "Finds questions to you with no reply, and things you said you’d do.",
         "reports": "Here, daily at 4 PM",
         "example1": "You told a teammate “I’ll check tomorrow” in #design, 2 days ago.",
-        "example2": "ORC-881 has a question for you from yesterday.",
+        "example2": "CER-881 has a question for you from yesterday.",
         "schedules": {
           "daily-owed": {
             "when": "Daily at 4 PM",
@@ -7411,7 +7413,7 @@
         "does": "Writes yesterday’s notes and today’s plan.",
         "reports": "Here, weekdays at 9 AM",
         "example1": "Yesterday: merged #4121, relay retry. Agents finished 2 workspaces.",
-        "example2": "Today: ORC-702, review #4130.",
+        "example2": "Today: CER-702, review #4130.",
         "schedules": {
           "daily-notes": {
             "when": "Weekdays at 9 AM",
@@ -7446,7 +7448,7 @@
         "watches": "Your calendar",
         "does": "Before each meeting, lists the issues, pull requests and docs it is about.",
         "reports": "Here, before each meeting",
-        "example1": "Mobile sync at 11: ORC-902 needs a decision; #4130 is waiting on you.",
+        "example1": "Mobile sync at 11: CER-902 needs a decision; #4130 is waiting on you.",
         "example2": "Doc: “Push permission copy”.",
         "events": {
           "meeting-soon": {
@@ -7456,7 +7458,7 @@
         }
       },
       "design-review": {
-        "name": "Designer / UI review",
+        "name": "Design review",
         "line": "Reviews rendered interfaces for usability and WCAG 2.2 AA regressions.",
         "firstChat": "Asks which repos and screens to cover, then inspects open UI pull requests read-only using the browser pane or component fixtures. It runs without raw shell access and never edits code or comments on GitHub until you say it can.",
         "watches": "UI pull requests waiting on your review, in the repos you pick",

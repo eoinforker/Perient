@@ -17,6 +17,7 @@ import { probePreConnectCleanupResult } from '../../launch/daemon-cleanup-probes
 import * as daemonHealth from '../../health/daemon-health'
 import * as endpointAdoption from '../../launch/daemon-endpoint-adoption'
 import { DaemonEndpointOwnershipError } from '../../launch/daemon-endpoint-adoption'
+import * as pidCleanup from '../../launch/daemon-pid-cleanup'
 import * as launchPaths from '../../launch/daemon-launch-paths'
 import * as launchedChild from '../../launch/daemon-launched-child'
 import { createOutOfProcessLauncher } from '../../launch/daemon-out-of-process-launcher'
@@ -460,6 +461,7 @@ it('preserves denied/unknown probes, keeps live owners across retries and reclai
     const leaseSpy = vi
       .spyOn(endpointAdoption, 'holdDaemonAdoptionLease')
       .mockRejectedValueOnce(new Error('transient lease hello timeout'))
+    using cleanupSpy = vi.spyOn(pidCleanup, 'claimAndUnlinkDaemonPidFile')
     const h3Launcher = createOutOfProcessLauncher(dir)
     const h3ReplacedCalls: { id: unknown; unprovenLiveOwner?: boolean }[] = []
     try {
@@ -487,6 +489,8 @@ it('preserves denied/unknown probes, keeps live owners across retries and reclai
         liveChildB.kill('SIGKILL')
         await exited
       }
+      // B's exit removes its PID record in the background, which could restore a later record mid-test.
+      await Promise.all(cleanupSpy.mock.results.map(({ value }) => value))
     }
 
     // Round 42 (1): Manual cleanup seeing live B after A exited notifies onLiveOwnerObserved(B)
