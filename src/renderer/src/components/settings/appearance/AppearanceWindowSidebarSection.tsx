@@ -29,6 +29,7 @@ import { LeftSidebarAppearanceSetting } from './LeftSidebarAppearanceSetting'
 import { getStatusBarUsageFormatEntry } from './appearance-status-bar-usage-format-search'
 import { StatusBarUsageFormatSetting } from './StatusBarUsageFormatSetting'
 import { AppearanceStatusBarToggles } from './AppearanceStatusBarToggles'
+import { FaceStyleSetting } from './FaceStyleSetting'
 import { WorktreeCardStyleSetting } from './WorktreeCardStyleSetting'
 
 import { useTranslate } from '@/i18n/use-translate'
@@ -130,6 +131,11 @@ export function AppearanceWindowSidebarSection({
           {tilingModeRestartPending ? <TilingModeRestartBanner /> : null}
         </SearchableSetting>
       )}
+      <FaceStyleSetting
+        settings={settings}
+        updateSettings={updateSettings}
+        forceVisible={forceVisiblePrimary}
+      />
       <SearchableSetting
         title={getProjectWallsEntry().title}
         description={getProjectWallsEntry().description}
@@ -139,8 +145,8 @@ export function AppearanceWindowSidebarSection({
         <SettingsSwitchRow
           label={getProjectWallsEntry().title}
           description={getProjectWallsEntry().description}
-          checked={settings.projectWalls !== false}
-          onChange={() => updateSettings({ projectWalls: settings.projectWalls === false })}
+          checked={settings.projectWalls === true}
+          onChange={() => updateSettings({ projectWalls: settings.projectWalls !== true })}
         />
       </SearchableSetting>
       <SearchableSetting

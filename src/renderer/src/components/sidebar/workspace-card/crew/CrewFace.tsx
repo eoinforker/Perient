@@ -2,7 +2,7 @@ import React from 'react'
 import { BotMascotBitmapTile } from '@/components/bots/BotMascotBitmapTile'
 import { useRepoMarkColor, type RepoMarkRepo } from '@/components/repo/RepoMark'
 import { cn } from '@/lib/class-names'
-import { crewFaceFor, crewTileColor } from './crew-face'
+import { crewTileColor, useCrewFace } from './crew-face'
 import type { CrewMood } from './crew-voice'
 
 const MOOD_DOT_CLASS: Record<Exclude<CrewMood, 'idle'>, string> = {
@@ -13,28 +13,25 @@ const MOOD_DOT_CLASS: Record<Exclude<CrewMood, 'idle'>, string> = {
 
 /** One piece of work's face on its project's color, wearing its state. */
 export function CrewFace({
-  identity,
+  worktree,
   project,
   mood,
   picture,
   className
 }: {
-  identity: string
+  worktree: Parameters<typeof useCrewFace>[0]
   project: RepoMarkRepo | null | undefined
   mood: CrewMood
   /** A bot's own picture, in place of the workspace's animal. */
   picture?: React.ReactNode
   className?: string
 }): React.JSX.Element {
+  const face = useCrewFace(worktree)
   const color = useRepoMarkColor(project)
   return (
     <span className={cn('relative shrink-0', className)} aria-hidden="true">
       {picture ?? (
-        <BotMascotBitmapTile
-          id={crewFaceFor(identity)}
-          color={crewTileColor(color)}
-          className="size-8 rounded-lg"
-        />
+        <BotMascotBitmapTile id={face} color={crewTileColor(color)} className="size-8 rounded-lg" />
       )}
       {mood === 'idle' ? null : (
         <span

@@ -29,6 +29,18 @@ export const getLeftSidebarAppearanceEntry = createLocalizedCatalog((): Settings
   ]
 }))
 
+export const getFaceStyleEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
+  title: translate('settings.faceStyle.title', 'Faces'),
+  description: translate(
+    'settings.faceStyle.description',
+    'How bots, workspaces and you are drawn in the app.'
+  ),
+  keywords: [
+    ...translateSearchKeyword('settings.faceStyle.keywordAvatar', 'avatar'),
+    ...translateSearchKeyword('settings.faceStyle.keywordAnimals', 'animals')
+  ]
+}))
+
 export const getProjectWallsEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
   title: translate('settings.projectWalls.title', 'Project colors behind the panes'),
   description: translate(
@@ -200,5 +212,6 @@ export const getSidebarEntries = createLocalizedCatalog((): SettingsSearchEntry[
   },
   getLeftSidebarAppearanceEntry(),
   getShowPinnedWorktreesInGroupsEntry(),
+  getFaceStyleEntry(),
   getProjectWallsEntry()
 ])

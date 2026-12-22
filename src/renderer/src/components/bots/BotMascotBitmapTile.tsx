@@ -2,6 +2,7 @@
 // filters cost new GPU programs at each size drawn, which desktop tiles and carousels avoid here.
 import { useState } from 'react'
 import type React from 'react'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { cn } from '@/lib/class-names'
 import type { BotMascotTileLook, BotOutfitArt, BotPictureSize } from './bot-mascot-look'
@@ -13,6 +14,7 @@ import {
 import { mascotLookSignature, type MascotImageSlot } from './bot-mascot-look-stage-state'
 import { useMascotTileLayers } from './bot-mascot-look-stage'
 import type { BotOutfitSprite } from './bot-outfit-art'
+import { BotMark } from './BotMark'
 import type { BotMascotId } from '../../../../shared/bot-avatar'
 import type { BotAvatarOutfit } from '../../../../shared/bots/bot-avatar-outfit'
 import {
@@ -226,6 +228,7 @@ export function BotMascotBitmapTile({
   generating?: boolean
 }): React.JSX.Element {
   const tile = color ?? DEFAULT_BOT_AVATAR_COLOR
+  const asMark = useAppStoreKey('settings', (settings) => settings?.faceStyle === 'marks')
   const rim = isDarkBotAvatarColor(tile) ? bitmap(`${id}-rim`) : undefined
   const primaryTarget: BotMascotTileLook | null =
     face || outfit ? { face: face ?? null, outfit: outfit ?? null, cacheKey } : null
@@ -254,9 +257,10 @@ export function BotMascotBitmapTile({
       style={{ ...style, backgroundColor: tile, forcedColorAdjust: 'none' }}
       className={cn('relative block shrink-0 overflow-hidden', className)}
     >
-      {rim ? <MascotAssetImage src={rim} /> : null}
-      {!hideBase ? <MascotAssetImage src={bitmap(id)} /> : null}
-      {renderedLayers.map((layer) => {
+      {asMark ? <BotMark id={id} tile={tile} /> : null}
+      {rim && !asMark ? <MascotAssetImage src={rim} /> : null}
+      {!hideBase && !asMark ? <MascotAssetImage src={bitmap(id)} /> : null}
+      {(asMark ? [] : renderedLayers).map((layer) => {
         const activeStage = layer.stage
         return (
           <MascotLookLayers

@@ -9,7 +9,6 @@ import {
   agentListStatusNeedsYou,
   type AgentListStatus
 } from '../../../../../shared/agent-status/presentation/agent-list-status'
-import { getWorktreeHostIdentity } from '../../../../../shared/worktree/host-qualified-identity'
 import {
   activityThreadStatusId,
   threadAgentStateLabel
@@ -36,7 +35,7 @@ export function ThreadFace({ thread }: { thread: AgentPaneThread }): React.JSX.E
       <TooltipTrigger asChild>
         <span className="mt-0.5 inline-flex shrink-0">
           <CrewFace
-            identity={getWorktreeHostIdentity(thread.worktree)}
+            worktree={thread.worktree}
             project={thread.repo}
             picture={bot ? <BotAvatar bot={bot} className="size-8 rounded-lg" /> : undefined}
             mood={threadMood(activityThreadStatusId(thread))}

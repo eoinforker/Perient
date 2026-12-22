@@ -1,5 +1,4 @@
 import React from 'react'
-import { getWorktreeHostIdentity } from '../../../../../../shared/worktree/host-qualified-identity'
 import type { WorktreeCardController } from '../controller/use-worktree-card-controller'
 import { useWorktreeCardTitleStatus } from '../surface/worktree-card-title-status'
 import { CrewFace } from './CrewFace'
@@ -16,12 +15,7 @@ export function WorktreeCardCrew({
   const mood = crewMood(useWorktreeCardTitleStatus())
   return (
     <div className="flex items-start gap-2.5" data-worktree-crew={mood}>
-      <CrewFace
-        identity={getWorktreeHostIdentity(card.worktree)}
-        project={card.repo}
-        mood={mood}
-        className="mt-px"
-      />
+      <CrewFace worktree={card.worktree} project={card.repo} mood={mood} className="mt-px" />
       <div className="flex min-h-8 min-w-0 flex-1 flex-col justify-center">{children}</div>
     </div>
   )

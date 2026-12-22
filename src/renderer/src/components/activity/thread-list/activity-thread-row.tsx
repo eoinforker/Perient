@@ -4,6 +4,7 @@ import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { formatAgentTypeLabel } from '../../../../../shared/agent-status/presentation/agent-type-label'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { useBotForWorkspace } from '@/components/bots/bot-workspace'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
@@ -18,6 +19,7 @@ import {
   activityThreadRowIdentity
 } from '../threads/activity-thread-presentation'
 import { ProjectChip } from '@/components/repo/project-chip'
+import { BOT_HOME_NAME } from '../../../../../shared/bots/bot-home-of'
 import type { ActivityGroupBy } from '../../../../../shared/agent-status/presentation/agents-view-thread-filters'
 import type { AgentPaneThread } from '../threads/activity-thread-types'
 import type { ActivityThreadClickEvent } from './use-activity-thread-selection'
@@ -96,9 +98,16 @@ export const ActivityThreadRow = React.memo(function ActivityThreadRow({
 }): React.JSX.Element {
   const t = useTranslate()
   useUiLanguageRevision()
-  const { taskTitle, statusLine, statusKind, needsAttention, workspaceLabel } =
-    activityThreadRowCopy(thread, t)
-  const { showProject, showWorkspace } = activityThreadRowIdentity(thread, groupBy)
+  const copy = activityThreadRowCopy(thread, t)
+  const { statusLine, statusKind, needsAttention, workspaceLabel } = copy
+  // Every bot's main chat has the same title, so its row takes the bot's name.
+  const isBotHome =
+    useBotForWorkspace(thread.worktree.id, thread.worktree.hostId) !== null &&
+    copy.taskTitle === BOT_HOME_NAME
+  const taskTitle = isBotHome ? workspaceLabel : copy.taskTitle
+  const identity = activityThreadRowIdentity(thread, groupBy)
+  const showProject = identity.showProject
+  const showWorkspace = identity.showWorkspace && !isBotHome
   const showMarkdownStatus = statusKind === 'message'
   const agentLabel = formatAgentTypeLabel(thread.agentType)
 

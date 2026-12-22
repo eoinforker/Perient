@@ -3,13 +3,17 @@ import type { BotMascotId } from '../../bot-avatar'
 export const SIDEBAR_SECTION_IDS = ['threads', 'projects', 'bots'] as const
 export type SidebarSectionId = (typeof SIDEBAR_SECTION_IDS)[number]
 
+export type FaceStyle = 'animals' | 'marks'
+
 export type SidebarSectionSettings = {
   /** Left-sidebar sections turned off; absent shows Threads, Projects and Bots. */
   sidebarHiddenSections?: SidebarSectionId[]
   /** The one-time "choose your sections" card has been answered. */
   sidebarSectionsIntroSeen?: boolean
-  /** Off keeps the open project's wall from showing behind the panes; absent is on. */
+  /** Shows the open project's wall behind the panes; absent is off. */
   projectWalls?: boolean
+  /** How bots, workspaces and you are drawn; absent is animals. */
+  faceStyle?: FaceStyle
   /** The animal shown as you on this computer; absent picks one from your account. */
   profileFace?: BotMascotId
 }

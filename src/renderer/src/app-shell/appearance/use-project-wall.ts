@@ -8,7 +8,7 @@ type WallStyle = CSSProperties & { '--shell-wall': string }
 
 /** The open project's wall as a CSS variable for the frame, or undefined when it shouldn't show. */
 export function useProjectWall(framesWorkspace: boolean): WallStyle | undefined {
-  const enabled = useAppStoreKey('settings', (settings) => settings?.projectWalls !== false)
+  const enabled = useAppStoreKey('settings', (settings) => settings?.projectWalls === true)
   const worktree = useActiveWorktree()
   const repo = useAppStoreKey(
     'repos',

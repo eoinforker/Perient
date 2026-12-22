@@ -3546,6 +3546,14 @@
       "title": "Project colors behind the panes",
       "description": "Show each project's wall around its workspace, so you can tell them apart at a glance.",
       "keywordWall": "wall"
+    },
+    "faceStyle": {
+      "animals": "Animals",
+      "marks": "Marks",
+      "title": "Faces",
+      "description": "How bots, workspaces and you are drawn in the app.",
+      "keywordAvatar": "avatar",
+      "keywordAnimals": "animals"
     }
   },
   "menu": {
@@ -23915,6 +23923,9 @@
         "empty": {
           "title": "Start a chat with {{value0}}",
           "subtitle": "Ask {{value0}} to inspect code, explain output, or make a change."
+        },
+        "workspace": {
+          "title": "What’s first in {{name}}?"
         }
       },
       "stop": "Stop the agent",
