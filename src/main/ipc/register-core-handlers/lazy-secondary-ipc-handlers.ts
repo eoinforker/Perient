@@ -6,7 +6,7 @@ import type { Store } from '../../persistence/loading-store/store'
 import type { CerudenRuntimeService } from '../../runtime/ceruden-runtime'
 import type { StatsCollector } from '../../stats/collector'
 import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
-import { PERIENT_TOOLS_IPC_CHANNELS } from '../perient/perient-tools-channels'
+import { PERIENT_TOOLS_IPC_CHANNELS } from '../ceruden-tools/ceruden-tools-channels'
 
 export const HOSTED_REVIEW_IPC_CHANNELS = [
   'hostedReview:getCreationEligibility',
@@ -147,7 +147,7 @@ export function registerLazySecondaryIpcHandlers(
     registerAvatarGenerationHandlers(() => runtime.getCommitMessageAgentEnvironmentResolvers(), ipc)
   })
   registerLazyIpcHandleGroup(PERIENT_TOOLS_IPC_CHANNELS, async (ipc) => {
-    const { registerPerientToolsHandlers } = await import('../perient/perient-tools-handlers')
+    const { registerPerientToolsHandlers } = await import('../ceruden-tools/ceruden-tools-handlers')
     registerPerientToolsHandlers(ipc, { store })
   })
 }

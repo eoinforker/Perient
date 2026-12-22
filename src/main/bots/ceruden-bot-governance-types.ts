@@ -11,7 +11,7 @@ import type {
   QuietDeclaration,
   QuietOutcomeDecision,
   QuietRunContext
-} from '../../shared/perient/bots'
+} from '../../shared/bots/governance'
 import type { CerudenBotGovernance } from './ceruden-bot-governance'
 
 export type BotTurnDeadlineOptions = {

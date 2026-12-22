@@ -23,7 +23,7 @@ import type { WorktreeJumpPaletteFilter } from '../results/use-worktree-jump-pal
 import type { WorktreeJumpPaletteLocalState } from '../state/use-worktree-jump-palette-local-state'
 import type { WorktreeJumpPaletteStoreState } from '../state/use-worktree-jump-palette-store-state'
 import type { WorktreeJumpPaletteWorktrees } from './use-worktree-jump-palette-worktrees'
-import { buildPerientQuickActions } from './perient-quick-actions'
+import { buildPerientQuickActions } from './ceruden-quick-actions'
 
 type WorktreeJumpPaletteProjectTargetsInput = WorktreeJumpPaletteStoreState &
   WorktreeJumpPaletteFilter &

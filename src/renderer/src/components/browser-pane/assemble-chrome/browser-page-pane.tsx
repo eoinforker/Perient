@@ -47,7 +47,7 @@ import { openSystemHttpLink } from '@/lib/browser/navigation/http-link-routing'
 import { useBrowserPageViewportSizeFeedback } from '../host-guest/viewport/use-browser-page-viewport-size-feedback'
 import { useHasFixedPageViewport } from '../host-guest/viewport/browser-page-agent-viewport'
 
-import { PerientStudioPortal, useBrowserPaneStudio } from '@/components/perient/PerientStudioPortal'
+import { PerientStudioPortal, useBrowserPaneStudio } from '@/components/studio/StudioPortal'
 
 export function BrowserPagePane({
   browserTab,

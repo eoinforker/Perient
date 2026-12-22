@@ -16,7 +16,7 @@ import type {
 } from './toolbar/browser-annotate-tool-button'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { ShowAndTell } from '../show-and-tell/ShowAndTell'
-import { PerientStudioToggleButton } from '@/components/perient/PerientStudioToggleButton'
+import { PerientStudioToggleButton } from '@/components/studio/StudioToggleButton'
 
 export function BrowserPageChromeHeader({
   chromeHeaderRef,

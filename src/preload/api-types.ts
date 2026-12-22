@@ -103,7 +103,7 @@ import type {
   SparsePresetsApi,
   WorktreeApi
 } from './api/workspaces/worktree-api'
-import type { PerientToolsApi } from './api/perient/perient-tools-api'
+import type { PerientToolsApi } from './api/ceruden-tools/ceruden-tools-api'
 
 // Flattens contracts that share one PreloadApi key: an intersection is not type-identical to the flat shape.
 type Merged<T> = { [K in keyof T]: T[K] }

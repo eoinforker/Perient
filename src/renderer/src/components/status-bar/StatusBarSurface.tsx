@@ -19,7 +19,7 @@ import { StatusBarUsageArea } from './StatusBarUsageArea'
 import { attachSidewaysWheel } from '../tab-bar/strip/tab-strip-scroll-metrics'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { GitBlameStatusSegment } from './GitBlameStatusSegment'
-import { PerientAtmosphereSwitcher } from './PerientAtmosphereSwitcher'
+import { PerientAtmosphereSwitcher } from './AtmosphereSwitcher'
 
 const PetStatusSegment = lazyWithPreload(() =>
   import('./PetStatusSegment').then((module) => ({ default: module.PetStatusSegment }))

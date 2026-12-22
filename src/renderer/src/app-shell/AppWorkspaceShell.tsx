@@ -27,7 +27,7 @@ import type { AppChromeLayout } from './chrome/use-app-chrome-layout'
 import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
 import { cn } from '@/lib/class-names'
 import { useDocumentDarkTheme } from '@/hooks/theme/use-document-dark-theme'
-import { usePerientSplitSheet } from './appearance/perient-atmosphere'
+import { usePerientSplitSheet } from './appearance/atmosphere'
 import { useProjectWall } from './appearance/use-project-wall'
 
 // Skips the shell render each workspace switch causes; its props only change on toggle.

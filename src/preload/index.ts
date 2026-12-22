@@ -106,7 +106,7 @@ import { e2eApi } from './api/diagnostics/e2e-bridge'
 import { mobileApi } from './api/mobile/mobile-bridge'
 import { agentStatusApi } from './api/agent-status/agent-status-bridge'
 import { speechApi } from './api/speech/speech-bridge'
-import { perientToolsApi } from './api/perient/perient-tools-bridge'
+import { perientToolsApi } from './api/ceruden-tools/ceruden-tools-bridge'
 
 installBrowserFindListener()
 

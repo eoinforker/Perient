@@ -470,7 +470,7 @@
     "reason": "Shape of a Telegram bot token, not prose."
   },
   {
-    "filePath": "src/renderer/src/components/perient/StudioRulersOverlay.tsx",
+    "filePath": "src/renderer/src/components/studio/StudioRulersOverlay.tsx",
     "kind": "jsx-text",
     "text": "px",
     "dynamic": false,
@@ -478,7 +478,7 @@
     "reason": "CSS unit."
   },
   {
-    "filePath": "src/renderer/src/components/perient/StudioRulersOverlay.tsx",
+    "filePath": "src/renderer/src/components/studio/StudioRulersOverlay.tsx",
     "kind": "jsx-expression",
     "text": "px",
     "dynamic": true,

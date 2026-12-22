@@ -1,5 +1,5 @@
 import type { Bot } from '../../shared/bot-types'
-import type { BotCapabilityPolicy } from '../../shared/perient/bots'
+import type { BotCapabilityPolicy } from '../../shared/bots/governance'
 import {
   resolveProjectRuntimeContext,
   type ProjectRuntimeContextStore,

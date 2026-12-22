@@ -41,7 +41,7 @@ import { isWslHostRuntimeEnvironment } from '../../../../../shared/remote-runtim
 import { wslHostSessionSearchConnection } from './session-search-wsl-hosts'
 import { ImportChatsDialog } from '../../right-sidebar/ai-vault/ImportChatsDialog'
 import { CerudenRunnersSettingsPanel } from '../CerudenRunnersSettingsPanel'
-import { PerientRemoteSharingSection } from '../PerientRemoteSharingSection'
+import { PerientRemoteSharingSection } from '../RemoteSharingSection'
 
 export function SessionHistorySettingsPane({
   settings,

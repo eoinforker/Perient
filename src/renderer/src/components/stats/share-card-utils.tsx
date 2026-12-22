@@ -10,7 +10,7 @@ import type { CSSProperties } from 'react'
 import { getIntlLocale, translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 import { GitHubIcon } from '@/components/icons/GitHubIcon'
-import { PerientMark } from '@/components/perient/PerientMark'
+import { PerientMark } from '@/components/studio/CerudenMark'
 import { formatTokens } from './usage-formatters'
 
 export type ClaudeShareData = {

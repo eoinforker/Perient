@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { cn } from '../../../lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
-import { PerientMark } from '@/components/perient/PerientMark'
+import { PerientMark } from '@/components/studio/CerudenMark'
 
 type AgentIndicator = 'waiting' | 'done' | 'working' | 'idle'
 

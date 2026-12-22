@@ -28,7 +28,7 @@ import {
   type TurnSlotRequest,
   type VisualCheckFinishDecision,
   type VisualCheckGate
-} from '../../shared/perient/bots'
+} from '../../shared/bots/governance'
 import type {
   BackgroundQuietEvaluationInput,
   BackgroundQuietEvaluationResult,

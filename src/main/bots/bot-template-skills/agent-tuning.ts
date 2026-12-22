@@ -28,7 +28,7 @@ Always try fixes in this strict order; do not jump to a heavier layer when an ea
 
 - Turn each confirmed failure into a crisp decision-boundary case under \`config/scripts/evals/cases/*.json\` (strict \`next_action\` enum, zero execution of model output), keeping regression cases for behaviours that already pass.
 - Validate case schemas and frontmatter offline first:
-  \`node config/scripts/evals/perient-checkpoint-eval.mjs --dry-run\`
+  \`node config/scripts/evals/bot-checkpoint-eval.mjs --dry-run\`
 - When running live comparisons, pin the baseline with \`--ref <base-git-ref>\` and compare against \`--ref worktree\` using the same fixed case suite, \`--role\`, and \`--model\`.
 - Change one variable at a time. Report **passed / total** per group alongside token usage, estimated cost, and latency. Note when a 1–2 case swing falls inside small-sample noise.
 - Never execute model-produced commands or strings while grading.

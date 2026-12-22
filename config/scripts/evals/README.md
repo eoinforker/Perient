@@ -9,13 +9,13 @@ Each run loads role and skill markdown from any Git revision (`--ref <commit|bra
 Validate case schemas, Git ref lookup, and strict CRLF-safe frontmatter offline (no API key or network calls):
 
 ```bash
-node config/scripts/evals/perient-checkpoint-eval.mjs --dry-run
+node config/scripts/evals/bot-checkpoint-eval.mjs --dry-run
 ```
 
 Run live comparisons against the OpenAI Responses API:
 
 ```bash
-OPENAI_API_KEY=... node config/scripts/evals/perient-checkpoint-eval.mjs \
+OPENAI_API_KEY=... node config/scripts/evals/bot-checkpoint-eval.mjs \
   --ref HEAD \
   --model gpt-5.4-mini \
   --role design-review \
@@ -25,7 +25,7 @@ OPENAI_API_KEY=... node config/scripts/evals/perient-checkpoint-eval.mjs \
 Then compare against `worktree`:
 
 ```bash
-OPENAI_API_KEY=... node config/scripts/evals/perient-checkpoint-eval.mjs \
+OPENAI_API_KEY=... node config/scripts/evals/bot-checkpoint-eval.mjs \
   --ref worktree \
   --model gpt-5.4-mini \
   --role design-review \
