@@ -56,7 +56,7 @@ export function OnboardingPreview(props: PreviewProps): React.JSX.Element {
         ? t('components.onboarding.tools.label', 'Your tools')
         : t('components.onboarding.preview.recent', 'Recent chats')
   if (step === 'helper' && template) {
-    return <PreviewBot key={template.id} helper={helper} template={template} />
+    return <PreviewBot key={template.id} template={template} />
   }
   return (
     <aside
@@ -106,20 +106,14 @@ export function OnboardingPreview(props: PreviewProps): React.JSX.Element {
 }
 
 /** The picked bot with the whole side to itself, in its own color. */
-function PreviewBot({
-  helper,
-  template
-}: {
-  helper: OnboardingHelper
-  template: BotTemplate
-}): React.JSX.Element {
+function PreviewBot({ template }: { template: BotTemplate }): React.JSX.Element {
   return (
     <aside
       aria-hidden
       className="relative hidden w-1/2 shrink-0 animate-in overflow-hidden duration-300 fade-in select-none motion-reduce:animate-none lg:block"
       style={{ background: template.color }}
     >
-      <OnboardingBotPattern helper={helper} color={template.color} />
+      <OnboardingBotPattern templateId={template.id} />
       <div className="absolute inset-x-0 bottom-0 flex animate-in justify-center duration-500 slide-in-from-bottom-1/2 motion-reduce:animate-none">
         <LivingMascot id={template.mascot} className="size-120 max-w-none shrink-0" />
       </div>
