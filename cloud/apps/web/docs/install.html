@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Install | Ceruden docs</title>
-    <meta name="description" content="Ceruden is open source and runs on macOS, Windows and Linux. There are no ready-made installers yet, so today you build it from source. It takes a few commands." />
+    <meta name="description" content="Ceruden runs on macOS, Windows and Linux. Get the installer for your computer from the download page , which also shows how to open it the first time." />
     <link rel="canonical" href="https://ceruden.com/docs/install" />
     <meta name="theme-color" content="#0b0f13" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ceruden" />
     <meta property="og:title" content="Install | Ceruden docs" />
-    <meta property="og:description" content="Ceruden is open source and runs on macOS, Windows and Linux. There are no ready-made installers yet, so today you build it from source. It takes a few commands." />
+    <meta property="og:description" content="Ceruden runs on macOS, Windows and Linux. Get the installer for your computer from the download page , which also shows how to open it the first time." />
     <meta property="og:url" content="https://ceruden.com/docs/install" />
     <meta property="og:image" content="https://ceruden.com/assets/og-agents.jpg?v=2" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -48,11 +48,13 @@
       <main id="main">
         <article>
           <h1>Install</h1>
-          <div class="lead"><p>Ceruden is open source and runs on macOS, Windows and Linux. There are no ready-made installers yet, so today you build it from source. It takes a few commands.</p>
+          <div class="lead"><p>Ceruden runs on macOS, Windows and Linux. Get the installer for your computer from the <a href="/download">download page</a>, which also shows how to open it the first time.</p>
 </div>
 <aside class="note"><p>There is no Homebrew package, App Store or Google Play listing yet. If you see one, it isn&#39;t ours.</p>
 </aside>
-<h2 id="before-you-start">Before you start</h2>
+<h2 id="install-an-agent">Install an agent</h2>
+<p>Ceruden runs agents, it doesn&#39;t include one. If you have Claude Code or Codex on this computer and you&#39;re signed in, you&#39;re ready. If not, install one now. See <a href="/docs/agents">Supported agents</a>.</p>
+<h2 id="build-it-yourself">Build it yourself</h2>
 <p>You need <strong>git</strong>, <strong>Node 24</strong> and <strong>pnpm 12</strong>. Your system also needs a compiler for a few native parts.</p>
 
 <div class="tabs" data-tabs><div class="tab-list" role="tablist"><button type="button" role="tab" id="t1-macos-0" aria-controls="t1-macos-p0" aria-selected="true" data-os="macos">macOS</button><button type="button" role="tab" id="t1-macos-1" aria-controls="t1-macos-p1" aria-selected="false" tabindex="-1" data-os="windows">Windows</button><button type="button" role="tab" id="t1-macos-2" aria-controls="t1-macos-p2" aria-selected="false" tabindex="-1" data-os="linux">Linux</button></div><div class="tab" role="tabpanel" id="t1-macos-p0" aria-labelledby="t1-macos-0"><p>macOS 13.4 or later, with the Xcode command line tools:</p>
@@ -69,8 +71,6 @@
 <div class="code"><pre tabindex="0"><code><i class="c5">pnpm</i> <i class="c3">install</i></code></pre><button type="button" class="copy" data-copy aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg></button></div>
 <div class="code"><pre tabindex="0"><code><i class="c5">pnpm</i> <i class="c3">dev</i></code></pre><button type="button" class="copy" data-copy aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg></button></div>
 <p>The first start takes a few minutes while everything builds. After that it&#39;s quick.</p>
-<h2 id="install-an-agent">Install an agent</h2>
-<p>Ceruden runs agents, it doesn&#39;t include one. If you have Claude Code or Codex on this computer and you&#39;re signed in, you&#39;re ready. If not, install one now. See <a href="/docs/agents">Supported agents</a>.</p>
 <h2 id="update-a-copy-you-built">Update a copy you built</h2>
 <p>Pull the latest code, install, and start it again:</p>
 <div class="code"><pre tabindex="0"><code><i class="c5">git</i> <i class="c3">pull</i> &amp;&amp; <i class="c5">pnpm</i> <i class="c3">install</i> &amp;&amp; <i class="c5">pnpm</i> <i class="c3">dev</i></code></pre><button type="button" class="copy" data-copy aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg></button></div>
@@ -80,7 +80,7 @@
           <p class="edit"><a href="https://github.com/eoinforker/ceruden/edit/main/cloud/apps/web/source" target="_blank" rel="noopener">Suggest a change</a><a href="https://github.com/eoinforker/ceruden/issues" target="_blank" rel="noopener">Report a problem</a></p>
         </article>
       </main>
-      <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#before-you-start">Before you start</a><a href="#get-the-code-and-run-it">Get the code and run it</a><a href="#install-an-agent">Install an agent</a><a href="#update-a-copy-you-built">Update a copy you built</a></nav>
+      <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#install-an-agent">Install an agent</a><a href="#build-it-yourself">Build it yourself</a><a href="#get-the-code-and-run-it">Get the code and run it</a><a href="#update-a-copy-you-built">Update a copy you built</a></nav>
     </div>
     <dialog class="search" data-search aria-label="Search the docs"><form method="dialog"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" /></label><button value="close">Esc</button></form><div class="hits" role="listbox" aria-label="Results"></div></dialog>
 

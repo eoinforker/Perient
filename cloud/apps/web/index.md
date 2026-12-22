@@ -4,7 +4,7 @@
 
 Ceruden is a free, open source desktop app for running many coding agents side by side. Each task gets its own git worktree, so agents never overwrite each other. You compare the results, review the diff and open the pull request from one window.
 
-- Platforms: macOS, Windows and Linux, with a mobile app in beta. No installers yet, so build it from source: https://ceruden.com/download
+- Platforms: macOS, Windows and Linux, with a mobile app in beta. Installers: https://ceruden.com/download
 - License: MIT
 - Source: https://github.com/eoinforker/ceruden
 - Website: https://ceruden.com

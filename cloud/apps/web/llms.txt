@@ -10,7 +10,7 @@
 - [Docs](https://ceruden.com/docs/): how to install and use it
 - [Commands](https://ceruden.com/docs/commands): every `ceru` command
 - [Pricing](https://ceruden.com/pricing): free on your computer and your own server
-- [Download](https://ceruden.com/download): build it from source
+- [Download](https://ceruden.com/download): installers for macOS, Windows and Linux
 - [Privacy](https://ceruden.com/privacy)
 - [Brand](https://ceruden.com/brand/): logos, colors and type
 - [Source](https://github.com/eoinforker/ceruden): code and issues
