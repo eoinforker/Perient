@@ -1428,8 +1428,7 @@
           "undecodable": "Could not decode the selected image.",
           "saveFailed": "Could not save the custom icon."
         },
-        "nightKeyword": "night",
-        "plainKeyword": "plain"
+        "nightKeyword": "night"
       },
       "uiZoom": {
         "zoomOut": "Zoom out",
@@ -36559,34 +36558,6 @@
       }
     },
     "studio": {
-      "canvas": {
-        "defaultPrompt": "4 hero directions",
-        "boardAria": "Ceruden Blank Canvas ideation board",
-        "title": "Ceruden Blank Canvas",
-        "artboardCount": "{{count}} artboards",
-        "sectionCount": "{{count}} sections",
-        "newArtboardTitle": "Artboard {{n}}",
-        "addArtboard": "New artboard",
-        "sectionGroupTitle": "Section {{n}}",
-        "groupSection": "Group section",
-        "promoteVite": "Promote to Vite Project",
-        "close": "Close Blank Canvas",
-        "promptPlaceholder": "Generate a 4-direction grid (e.g. \"4 pricing hero directions\")…",
-        "generateGrid": "Generate 4 directions",
-        "renameAria": "Rename artboard",
-        "compareToggle": "Compare side-by-side",
-        "exportArtboard": "Export artboard",
-        "deleteArtboard": "Remove artboard",
-        "compareTitle": "Side-by-Side Comparison",
-        "exitCompare": "Close compare",
-        "exported": "Exported {{file}}",
-        "exportCopied": "Prepared {{file}} ({{w}}×{{h}}px), HTML copied",
-        "promoted": "Promoted to Vite project",
-        "promoteScaffoldReady": "Vite scaffold ready ({{count}} files copied)",
-        "exportScale": "Export scale",
-        "exportFormat": "Export format",
-        "compareNamed": "Compare {{title}}"
-      },
       "critique": {
         "sentDetail": "Paste or apply the agent reply below to populate live 5-lane scores, must-fix items, and consensus verdicts.",
         "ingestHeading": "Apply agent critique reply",
@@ -36667,8 +36638,7 @@
       "toolbarAria": "Ceruden Studio toolbar",
       "toolsAria": "Canvas tools",
       "toolbar": {
-        "rulers": "Rulers",
-        "canvas": "Canvas"
+        "rulers": "Rulers"
       },
       "verify": {
         "seenByModel": "Seen by model",

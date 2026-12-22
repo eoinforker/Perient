@@ -19,7 +19,6 @@ import {
 } from './cdp-capture-frames-script'
 import { readCaptureViewport, type CaptureRect, type CaptureViewport } from './cdp-capture-scale'
 import { withTimeout } from './cdp-command-timeout'
-import { encodePngRgba } from './cdp-png-codec'
 import { stitchScreenshotTilesViaWorker } from './cdp-screenshot-stitch-client'
 
 const STEP_TIMEOUT_MS = 8_000
@@ -168,9 +167,13 @@ function cropToRegion(viewport: CaptureViewport, region: CaptureRect | null): Ca
   return { x: view.x + left, y: view.y + top, width: right - left, height: bottom - top }
 }
 
+// Precomputed so the main process never compresses an image.
+const GREY_PIXEL_PNG =
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNoaGj4DwAFhAKAjM1mJgAAAABJRU5ErkJggg=='
+
 async function buildSheet(tiles: Uint8Array[], width: number, height: number) {
   const columns = Math.min(SHEET_COLUMNS, tiles.length)
-  const gutter = encodePngRgba(1, 1, Uint8Array.from([128, 128, 128, 255]))
+  const gutter = Buffer.from(GREY_PIXEL_PNG, 'base64')
   const spans = (count: number, size: number) =>
     Array.from({ length: count * 2 - 1 }, (_, index) => ({
       offset: Math.ceil(index / 2) * size + Math.floor(index / 2) * GUTTER_PX,

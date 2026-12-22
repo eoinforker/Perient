@@ -2209,41 +2209,6 @@
       "manyOtherSites_other": "Read and change your data on {{hosts}} and {{count}} other sites"
     }
   },
-  "ceruden": {
-    "studio": {
-      "canvas": {
-        "addArtboard": "New artboard",
-        "artboardCount": "{{count}} artboards",
-        "boardAria": "Ceruden Blank Canvas ideation board",
-        "close": "Close Blank Canvas",
-        "compareNamed": "Compare {{title}}",
-        "compareTitle": "Side-by-Side Comparison",
-        "compareToggle": "Compare side-by-side",
-        "defaultPrompt": "4 hero directions",
-        "deleteArtboard": "Remove artboard",
-        "exitCompare": "Close compare",
-        "exportArtboard": "Export artboard",
-        "exportCopied": "Prepared {{file}} ({{w}}×{{h}}px), HTML copied",
-        "exportFormat": "Export format",
-        "exportScale": "Export scale",
-        "exported": "Exported {{file}}",
-        "generateGrid": "Generate 4 directions",
-        "groupSection": "Group section",
-        "newArtboardTitle": "Artboard {{n}}",
-        "promoteScaffoldReady": "Vite scaffold ready ({{count}} files copied)",
-        "promoteVite": "Promote to Vite Project",
-        "promoted": "Promoted to Vite project",
-        "promptPlaceholder": "Generate a 4-direction grid (e.g. \"4 pricing hero directions\")…",
-        "renameAria": "Rename artboard",
-        "sectionCount": "{{count}} sections",
-        "sectionGroupTitle": "Section {{n}}",
-        "title": "Ceruden Blank Canvas"
-      },
-      "toolbar": {
-        "canvas": "Canvas"
-      }
-    }
-  },
   "codeHost": {
     "bitbucketConnect": {
       "accessTokenRequired": "Enter an access token.",
@@ -3652,11 +3617,6 @@
       "permissionOverridesFollow_other": "{{count}} agents now follow {{mode}}",
       "permissionOverridesKept_one": "{{count}} agent still uses their own permission setting:",
       "permissionOverridesKept_other": "{{count}} agents still use their own permission setting:"
-    },
-    "appearance": {
-      "appIcon": {
-        "plainKeyword": "plain"
-      }
     },
     "bots": {
       "connectorRequests": "{{count}} requests",
