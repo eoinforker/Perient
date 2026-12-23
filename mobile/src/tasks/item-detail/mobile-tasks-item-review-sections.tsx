@@ -167,6 +167,7 @@ export function renderMobileTasksItemReviewPanel(model: ConnectionPresentationMo
               const selected = itemSelectedReviewerLogins.has(user.login.trim().toLowerCase())
               return (
                 <Pressable
+                  accessibilityRole="button"
                   key={user.login}
                   style={({ pressed }) => [
                     styles.detailChip,
@@ -192,6 +193,7 @@ export function renderMobileTasksItemReviewPanel(model: ConnectionPresentationMo
           autoCapitalize="none"
         />
         <Pressable
+          accessibilityRole="button"
           style={({ pressed }) => [styles.inlineSaveButton, pressed && pressedStyle]}
           disabled={mutatingStatus || splitReviewerList(itemReviewersDraft).length === 0}
           onPress={() => void requestGitHubReviewers(actionItem)}
@@ -235,6 +237,7 @@ export function renderMobileTasksItemFiles(model: ConnectionPresentationModel) {
           actionItem.provider === 'github' && actionItem.source.type === 'pr' ? (
             <View key={file.path} style={styles.fileCard}>
               <Pressable
+                accessibilityRole="button"
                 style={({ pressed }) => [
                   styles.fileActionRow,
                   pressed && { backgroundColor: colors.translucentFill }
@@ -255,6 +258,7 @@ export function renderMobileTasksItemFiles(model: ConnectionPresentationModel) {
                 </Text>
               </Pressable>
               <Pressable
+                accessibilityRole="button"
                 style={({ pressed }) => [styles.inlineSaveButtonCompact, pressed && pressedStyle]}
                 disabled={mutatingStatus || !detailPayload.pullRequestId}
                 onPress={() => void toggleGitHubFileViewed(actionItem, file)}

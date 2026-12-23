@@ -153,6 +153,7 @@ export function PrDescription({ tab, data }: { tab: MobilePrTab; data: PrSidebar
           </AutoHeight>
           {overflows ? (
             <Pressable
+              style={({ pressed }) => pressed && pressedStyle}
               onPress={() => setExpanded((value) => !value)}
               accessibilityRole="button"
               hitSlop={8}

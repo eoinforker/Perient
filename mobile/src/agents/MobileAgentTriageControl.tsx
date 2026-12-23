@@ -76,7 +76,7 @@ export function MobileAgentTriageControl(props: {
       }}
     >
       {isActive ? (
-        <Check size={13} color={colors.textMuted} />
+        <Check size={13} color={colors.textSecondary} />
       ) : (
         <Text style={styles.restoreText} numberOfLines={1}>
           {pillText}
@@ -93,7 +93,8 @@ const stylesSheet = themedStyleSheet((colors) => ({
     borderRadius: radii.pill,
     alignItems: 'center',
     justifyContent: 'center',
-    opacity: 0.45
+    borderWidth: 1,
+    borderColor: colors.choiceBorder
   },
   restorePill: {
     paddingHorizontal: spacing.sm,

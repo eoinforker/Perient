@@ -42,6 +42,7 @@ export function NewWorkspaceSshConnectionField({
           </View>
           {sshGate.status === 'connected' ? null : (
             <Pressable
+              accessibilityRole="button"
               style={({ pressed }) => [
                 styles.sshConnectButton,
                 sshGate.connectInProgress && styles.disabled,

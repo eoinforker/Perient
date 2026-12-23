@@ -17,7 +17,7 @@ const FILE_MUTATION_TIMEOUT_MS = 15_000
 function sshOwnerChangedMessage(): string {
   return translate(
     'files.fileMutationOwnership.sshOwnerChanged',
-    "Couldn't verify the SSH connection. Reconnect the host and try again."
+    'Couldn’t verify the SSH connection. Reconnect and try again.'
   )
 }
 

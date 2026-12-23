@@ -162,6 +162,7 @@ export function QuickCommandRow({
         )}
       </Pressable>
       <Pressable
+        accessibilityRole="button"
         style={({ pressed }) => [styles.rowAction, pressed && !disabled && styles.pressed]}
         disabled={disabled}
         onPress={() => onEdit(command)}
@@ -172,6 +173,7 @@ export function QuickCommandRow({
         <Pencil size={15} color={colors.textSecondary} />
       </Pressable>
       <Pressable
+        accessibilityRole="button"
         style={({ pressed }) => [styles.rowAction, pressed && !disabled && styles.pressed]}
         disabled={disabled}
         onPress={() => onDelete(command)}

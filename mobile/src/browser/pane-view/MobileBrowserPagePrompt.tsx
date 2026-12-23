@@ -68,7 +68,7 @@ function promptCopy(state: MobileBrowserPagePromptState, t: Translate) {
           origin === BROWSER_SITE_PERMISSION_LOCAL_FILES_ORIGIN
             ? t(
                 'browser.pagePrompt.fileTitle',
-                'All local files in this browser share these permissions on the host computer'
+                'All local files in this browser share these permissions on the computer'
               )
             : t(
                 'browser.pagePrompt.permissionTitle',

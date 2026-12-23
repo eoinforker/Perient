@@ -47,7 +47,7 @@ export function useMobileTasksConnectionPresentation(model: ProviderViewProjecti
       : query.trim().length > 0
   const emptyLabel =
     connState !== 'connected'
-      ? t('tasks.connectionPresentation.connectToHost', 'Connect to a host to load tasks')
+      ? t('tasks.connectionPresentation.connectToHost', 'Connect to a computer to load tasks')
       : hasSearch
         ? t('tasks.connectionPresentation.noMatchingTasks', 'No matching tasks')
         : providerEmptyLabel(t, provider)

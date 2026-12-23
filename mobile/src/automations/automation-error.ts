@@ -14,7 +14,7 @@ export class AutomationDraftValidationError extends Error {
 export function automationOutcomeUnknownMessage(t: Translate): string {
   return t(
     'automations.mobile.outcomeUnknown',
-    'The host may have applied this action. Refresh to check before trying again.'
+    'Your computer may have done this already. Refresh to check before you try again.'
   )
 }
 
@@ -54,14 +54,14 @@ export function isAgentVerificationRefusal(error: unknown): boolean {
 function automationAgentVerificationUnavailableMessage(t: Translate): string {
   return t(
     'automations.mobile.agentVerificationUnavailable',
-    'This host cannot verify agents for this project. Update the host and try again.'
+    'This computer can’t check agents for this project. Update Ceruden there and try again.'
   )
 }
 
 function automationHostUnavailableMessage(t: Translate): string {
   return t(
     'automations.mobile.hostUnavailable',
-    'Automations are unavailable on this host. Update Ceruden on that host and reconnect.'
+    'Automations don’t work on this computer yet. Update Ceruden there and reconnect.'
   )
 }
 
@@ -71,7 +71,7 @@ export function automationErrorMessage(error: unknown, t: Translate): string {
       case 'project':
         return t(
           'automations.mobile.chooseAProjectSetUpOnThisHost',
-          'Choose a project set up on this host.'
+          'Choose a project set up on this computer.'
         )
       case 'workspace':
         return t('automations.mobile.chooseAnExistingWorkspace', 'Choose an existing workspace.')
@@ -91,7 +91,7 @@ export function automationErrorMessage(error: unknown, t: Translate): string {
       case 'automation_owner_changed':
         return t(
           'automations.mobile.ownerChanged',
-          "This automation's host changed. Reload it before continuing."
+          "This automation's computer changed. Reload it before continuing."
         )
       case 'automation_target_removed':
         return t(
@@ -117,7 +117,7 @@ export function automationErrorMessage(error: unknown, t: Translate): string {
   if (message === AGENT_DISCOVERY_UNAVAILABLE) {
     return t(
       'automations.mobile.agentDiscoveryUnavailable',
-      'Agent discovery is unavailable for this project host. Saved agent choices are preserved.'
+      'Couldn’t look for agents on this project’s computer. Your saved choices are kept.'
     )
   }
   const refusal = automationUpdateRefusal(error)
@@ -130,11 +130,8 @@ export function automationErrorMessage(error: unknown, t: Translate): string {
   if (/disconnect|connection|cutover|closed|timeout/i.test(message)) {
     return t(
       'automations.mobile.hostUnreachable',
-      'Could not reach this host. Reconnect, then refresh to check its current state.'
+      'Couldn’t reach this computer. Reconnect, then refresh.'
     )
   }
-  return t(
-    'automations.mobile.actionFailed',
-    'Could not complete this action on the host. Refresh and try again.'
-  )
+  return t('automations.mobile.actionFailed', 'That didn’t work. Refresh and try again.')
 }

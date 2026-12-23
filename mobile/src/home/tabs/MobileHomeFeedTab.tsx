@@ -191,6 +191,7 @@ export function MobileHomeFeedTab(
                   handlers={props.agentHandlers}
                   first={!hasBots}
                   onSeeAll={props.onSeeAllAgents}
+                  onStart={props.onNewWorkspace}
                 />
               </FeedSection>
               <FeedSection>

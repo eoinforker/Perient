@@ -129,7 +129,7 @@ export function useMobileDiffReviewSnapshot(input: SnapshotInput) {
         setScreenState(
           keepReady({
             kind: 'error',
-            message: translate('common.waitingForHost', 'Waiting for host…')
+            message: translate('common.waitingForHost', 'Waiting for your computer…')
           })
         )
         return

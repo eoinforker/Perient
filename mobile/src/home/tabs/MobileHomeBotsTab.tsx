@@ -222,6 +222,21 @@ export function MobileHomeBotsTab(props: {
               computers={data.bots.computers}
               onOpen={props.onOpenBot}
             />
+            {notice.kind === 'lines' && notice.empty ? (
+              <MobileHomeTabEmpty
+                icon={Bot}
+                title={t('home.bots.noBotsTitle', 'No bots yet')}
+                message={t(
+                  'home.bots.noBotsBody',
+                  'A bot has a name and a job, and remembers what you tell it.'
+                )}
+                action={
+                  props.onNewBot
+                    ? { label: t('bots.section.newBot', 'New bot'), onPress: props.onNewBot }
+                    : undefined
+                }
+              />
+            ) : null}
             {narrowed ? null : notice.kind === 'waiting' ? (
               <View style={styles.connecting}>
                 <ActivityIndicator size="small" color={colors.textSecondary} />
@@ -267,6 +282,8 @@ type HomeBotsNotice =
   | { kind: 'update'; entries: readonly HomeBotsUnavailable[] }
   | {
       kind: 'lines'
+      /** No bot, no share offered and nothing waiting to list one. */
+      empty: boolean
       lines: { key: string; text: string }[]
       /** Computers too old to list bots, each shown as the update notice under the rows. */
       updates: readonly HomeBotsUnavailable[]
@@ -294,14 +311,11 @@ export function homeBotsNotice(
   ) {
     return emptyNotice(only, reasons, t)
   }
-  const lines = [
-    ...(empty ? [{ key: 'no-bots', text: t('bots.list.noBotsYet', 'No bots yet.') }] : []),
-    ...reasons
-      .filter((entry): entry is QuietReason => entry.reason !== 'update')
-      .map((entry) => ({ key: `${entry.reason}:${entry.key}`, text: endLine(entry, t) }))
-  ]
+  const lines = reasons
+    .filter((entry): entry is QuietReason => entry.reason !== 'update')
+    .map((entry) => ({ key: `${entry.reason}:${entry.key}`, text: endLine(entry, t) }))
   const updates = distinct(reasons.filter((entry) => entry.reason === 'update'))
-  return { kind: 'lines', lines, updates }
+  return { kind: 'lines', empty: empty && bots.listable, lines, updates }
 }
 
 // Two computers that share a name are still two; one computer listed twice is one.

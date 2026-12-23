@@ -55,6 +55,7 @@ export function renderMobileTasksItemFieldEditors(model: ConnectionPresentationM
           placeholder={t('tasks.itemFieldEditors.title', 'Title')}
         />
         <Pressable
+          accessibilityRole="button"
           style={({ pressed }) => [styles.inlineSaveButton, pressed && pressedStyle]}
           disabled={
             mutatingStatus ||
@@ -112,6 +113,7 @@ export function renderMobileTasksItemFieldEditors(model: ConnectionPresentationM
                 const selected = detailPayload.labels.includes(label)
                 return (
                   <Pressable
+                    accessibilityRole="button"
                     key={label}
                     style={({ pressed }) => [
                       styles.detailChip,
@@ -154,6 +156,7 @@ export function renderMobileTasksItemFieldEditors(model: ConnectionPresentationM
               autoCapitalize="none"
             />
             <Pressable
+              accessibilityRole="button"
               style={({ pressed }) => [styles.inlineSaveButton, pressed && pressedStyle]}
               disabled={
                 mutatingStatus ||
@@ -220,6 +223,7 @@ export function renderMobileTasksItemFieldEditors(model: ConnectionPresentationM
                 const selected = detailPayload.assignees.includes(user.login)
                 return (
                   <Pressable
+                    accessibilityRole="button"
                     key={user.login}
                     style={({ pressed }) => [
                       styles.detailChip,
@@ -267,6 +271,7 @@ export function renderMobileTasksItemFieldEditors(model: ConnectionPresentationM
               autoCapitalize="none"
             />
             <Pressable
+              accessibilityRole="button"
               style={({ pressed }) => [styles.inlineSaveButton, pressed && pressedStyle]}
               disabled={
                 mutatingStatus ||

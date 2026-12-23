@@ -1,3 +1,4 @@
+import { pressedStyle } from '../../theme/mobile-theme'
 import { useMobileTranslation, useMobileUiLocale } from '../../i18n/use-mobile-translation'
 import { HostUpdateNotice } from '../../host-update-notice/HostUpdateNotice'
 import type { Translate } from '../../i18n/mobile-i18n'
@@ -83,7 +84,10 @@ export function MobileChatAttachmentPreview({ params }: { params: MobileFilePrev
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onActivate}
-      style={[styles.backButton, disabled && styles.saveButtonDisabled]}
+      style={({ pressed }) => [
+        [styles.backButton, disabled && styles.saveButtonDisabled],
+        pressed && pressedStyle
+      ]}
     >
       <Text style={styles.meta}>{label}</Text>
     </Pressable>
@@ -185,7 +189,7 @@ export function formatAttachmentPreviewError(message: string, t: Translate): str
     case 'The attachment host changed. Close it and reopen it.':
       return t(
         'chat.textAttachmentPreview.hostChanged',
-        'The attachment host changed. Close it and reopen it.'
+        'This attachment moved to another computer. Close it and open it again.'
       )
     case 'Unable to read this attachment. Reconnect and try again. The file may have been removed or changed.':
       return t(

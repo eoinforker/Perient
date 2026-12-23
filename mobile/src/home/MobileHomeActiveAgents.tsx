@@ -7,9 +7,10 @@ import {
   useState,
   type ReactNode
 } from 'react'
-import { Text, useWindowDimensions, View } from 'react-native'
+import { Pressable, Text, useWindowDimensions, View } from 'react-native'
 import type { AgentListRow } from '../agents/agent-list-rows'
 import { MobileAgentListRows, type AgentListRowHandlers } from '../agents/MobileAgentListRows'
+import { PressWash } from '../components/list/PressWash'
 import { ArrivalFade } from '../components/motion/ArrivalFade'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import type { HostProfile } from '../host-catalog/host-profile'
@@ -37,6 +38,8 @@ type ActiveAgentsProps = {
   /** Fills the rows not in yet while pending; a card of its own when no row is. */
   placeholder: ReactNode
   onSeeAll: () => void
+  /** Offered while nothing runs; absent when no computer is connected. */
+  onStart?: () => void
 }
 
 /**
@@ -95,11 +98,26 @@ export const MobileHomeActiveAgents = memo(function MobileHomeActiveAgents(
       ) : (
         <View style={styles.group}>
           {rows ?? (
-            <View style={ownStyles.empty}>
-              <Text style={ownStyles.emptyText} numberOfLines={1}>
-                {t('home.activeAgents.nothingRunning', 'Nothing running')}
-              </Text>
-            </View>
+            <Pressable
+              style={ownStyles.empty}
+              disabled={!props.onStart}
+              accessibilityRole={props.onStart ? 'button' : undefined}
+              onPress={props.onStart}
+            >
+              {({ pressed }) => (
+                <>
+                  {pressed ? <PressWash /> : null}
+                  <Text style={ownStyles.emptyText} numberOfLines={1}>
+                    {t('home.activeAgents.nothingRunning', 'Nothing running')}
+                  </Text>
+                  {props.onStart ? (
+                    <Text style={ownStyles.startText} numberOfLines={1}>
+                      {t('home.activeAgents.start', 'Start an agent')}
+                    </Text>
+                  ) : null}
+                </>
+              )}
+            </Pressable>
           )}
           {props.pending ? props.placeholder : null}
         </View>
@@ -162,6 +180,13 @@ function areActivePropsEqual(previous: ActiveAgentsProps, next: ActiveAgentsProp
 }
 
 const stylesSheet = themedStyleSheet((colors) => ({
-  empty: { height: ACTIVE_ROW_HEIGHT, justifyContent: 'center', paddingLeft: HOME_ROW_TEXT_INSET },
-  emptyText: { ...type.rowTitle, color: colors.textMuted }
+  // A minimum, so large text grows the row instead of clipping.
+  empty: {
+    minHeight: ACTIVE_ROW_HEIGHT,
+    justifyContent: 'center',
+    paddingLeft: HOME_ROW_TEXT_INSET,
+    gap: 4
+  },
+  emptyText: { ...type.rowTitle, color: colors.textSecondary },
+  startText: { ...type.rowSubtitle, fontWeight: '500', color: colors.accentBlue }
 }))

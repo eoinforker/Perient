@@ -77,6 +77,7 @@ export function renderMobileTasksLinearList(
           <ScrollView showsVerticalScrollIndicator={false}>
             {section.issues.map((issue) => (
               <Pressable
+                accessibilityRole="button"
                 key={issue.id}
                 style={({ pressed }) => [styles.boardCard, pressed && styles.taskRowPressed]}
                 onPress={() => {

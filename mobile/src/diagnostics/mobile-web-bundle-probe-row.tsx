@@ -114,6 +114,7 @@ export function MobileWebBundleProbeRow() {
   return (
     <View>
       <Pressable
+        accessibilityRole="button"
         style={({ pressed }) => [
           styles.diagnosticButton,
           pressed && styles.diagnosticButtonPressed,

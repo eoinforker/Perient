@@ -53,6 +53,7 @@ export function MobileNativeChatFloatingControls({
           style={{ opacity: shown, transform: [{ scale }] }}
         >
           <Pressable
+            accessibilityRole="button"
             accessibilityLabel={
               showJumpToTail
                 ? t('session.nativeChatFloatingControls.scrollToLatest', 'Scroll to latest')

@@ -78,7 +78,10 @@ export function useMobileAccountsSnapshot({
       // Fail closed on unrecognized snapshot: stale data can expose finite reset for wrong account.
       queryClient.setQueryData(accountsSnapshotKey(hostId), null)
       setFailure({
-        message: t('accounts.screen.invalidSnapshot', 'Invalid accounts snapshot from host'),
+        message: t(
+          'accounts.screen.invalidSnapshot',
+          'Couldn’t read the accounts on this computer'
+        ),
         at: readAt
       })
     },

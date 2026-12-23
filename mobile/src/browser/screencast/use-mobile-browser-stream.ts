@@ -186,16 +186,14 @@ export function useMobileBrowserStream(args: MobileBrowserStreamArgs) {
       setBusy(false)
       if (!binaryScreencastGranted) {
         // Check app-local limitation before desktop reply; desktop updates cannot change phone build.
-        setError(
-          translate(
-            'browser.stream.updateApp',
-            'Update the Ceruden app to stream browser tabs here.'
-          )
-        )
+        setError(translate('browser.stream.updateApp', 'Update Ceruden to see browser tabs here.'))
       } else if (screencastSupported === false) {
         // Every host new enough to pair streams when it has a browser window, so a refusal means it has none.
         setError(
-          translate('browser.stream.hostCannotStream', "This host can't stream browser tabs here.")
+          translate(
+            'browser.stream.hostCannotStream',
+            'This computer can’t show browser tabs here.'
+          )
         )
       } else if (screencastSupported === null) {
         setError(
@@ -217,7 +215,7 @@ export function useMobileBrowserStream(args: MobileBrowserStreamArgs) {
       timedOut = true
       busyRef.current = false
       setBusy(false)
-      setStreamStopped(translate('browser.stream.timedOut', 'Browser stream timed out.'))
+      setStreamStopped(translate('browser.stream.timedOut', 'The browser took too long to answer.'))
     }, 15_000)
     const clearStartupTimer = (): void => {
       if (startupTimer) {

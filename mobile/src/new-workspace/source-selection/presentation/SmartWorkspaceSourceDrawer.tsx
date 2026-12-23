@@ -236,12 +236,14 @@ export function SmartWorkspaceSourceDrawer({
               </Text>
               <View style={styles.crossRepoActions}>
                 <Pressable
+                  accessibilityRole="button"
                   style={({ pressed }) => [styles.crossRepoDismiss, pressed && pressedStyle]}
                   onPress={dismissCrossRepoPrompt}
                 >
                   <Text style={styles.crossRepoDismissText}>{t('common.cancel', 'Cancel')}</Text>
                 </Pressable>
                 <Pressable
+                  accessibilityRole="button"
                   style={({ pressed }) => [styles.crossRepoSwitch, pressed && pressedStyle]}
                   onPress={() => void handleAcceptCrossRepo()}
                 >
@@ -322,6 +324,7 @@ export function SmartWorkspaceSourceDrawer({
                 const selected = option.id === mrStateFilter
                 return (
                   <Pressable
+                    accessibilityRole="button"
                     key={option.id}
                     style={({ pressed }) => [
                       styles.chip,
@@ -345,6 +348,7 @@ export function SmartWorkspaceSourceDrawer({
               const tint = selected ? colors.textPrimary : colors.textSecondary
               return (
                 <Pressable
+                  accessibilityRole="button"
                   key={option.id}
                   style={({ pressed }) => [
                     styles.tab,

@@ -64,7 +64,7 @@ function formatHostDisplay(endpoint: string): string {
     const url = new URL(endpoint)
     return url.host
   } catch {
-    return translate('diagnostics.hostReachability.invalidEndpoint', 'invalid endpoint')
+    return translate('diagnostics.hostReachability.invalidEndpoint', 'invalid address')
   }
 }
 

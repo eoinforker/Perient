@@ -26,6 +26,7 @@ import {
   botGroupUnchanged
 } from '../../../src/shared/bots/bot-group-pick'
 import { sliceAtCodeUnitLimit } from '../../../src/shared/text/surrogate-safe-text-slice'
+import { pressedStyle } from '../theme/mobile-theme'
 import { useMobileColors } from '../theme/use-mobile-color-scheme'
 import { useThemedStyles } from '../theme/themed-styles'
 
@@ -175,7 +176,11 @@ export function MobileBotGroupMembers({
           maxLength={BOT_GROUP_NAME_MAX_LENGTH}
         />
         {suggestion ? (
-          <Pressable accessibilityRole="button" onPress={() => setName(suggestion)}>
+          <Pressable
+            style={({ pressed }) => pressed && pressedStyle}
+            accessibilityRole="button"
+            onPress={() => setName(suggestion)}
+          >
             <Text style={[styles.label, styles.centered, styles.suggestion]}>
               {t('bots.groups.useSuggestion', 'Use “{{name}}”', { name: suggestion })}
             </Text>

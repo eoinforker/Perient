@@ -2262,7 +2262,6 @@
       "remoteHost": "Hôte distant"
     },
     "nativeScreenRecovery": {
-      "title": "Une erreur est survenue",
       "tryAgain": "Réessayer",
       "home": "Accueil"
     },
@@ -10067,7 +10066,6 @@
     },
     "section": {
       "title": "Bots",
-      "summary": "{{title}} · bots : {{total}} · à traiter : {{attention}} · non lus : {{unread}} · en activité : {{working}}",
       "loadingStatus": "Chargement des bots…",
       "loadingShort": "Chargement…",
       "newBot": "Nouveau bot",

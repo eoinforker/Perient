@@ -24,7 +24,7 @@ import type { MobileBotAvatarSource } from '../host-bot-row-facts'
 import { MobileNativeChatMarkdown } from '../../session/native-chat/transcript/message-content/MobileNativeChatMarkdown'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { INLINE_TEXT_SELECTION } from '../../platform/text-selection/inline-text-selection'
-import { radii, spacing, type } from '../../theme/mobile-theme'
+import { pressedStyle, radii, spacing, type } from '../../theme/mobile-theme'
 import { LIST_ROW_PADDING } from '../../components/list/ListGroup'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import {
@@ -199,13 +199,23 @@ export function MobileBotItemCommentCard({
                 : t('bots.items.activity.mayHaveArrived', 'May have arrived.')}
             </Text>
             {notice.canRetry ? (
-              <Pressable onPress={onRetry} accessibilityRole="button" hitSlop={8}>
+              <Pressable
+                style={({ pressed }) => pressed && pressedStyle}
+                onPress={onRetry}
+                accessibilityRole="button"
+                hitSlop={8}
+              >
                 <Text style={[styles.line, styles.retry]}>
                   {t('bots.items.activity.retry', 'Retry')}
                 </Text>
               </Pressable>
             ) : null}
-            <Pressable onPress={onDiscard} accessibilityRole="button" hitSlop={8}>
+            <Pressable
+              style={({ pressed }) => pressed && pressedStyle}
+              onPress={onDiscard}
+              accessibilityRole="button"
+              hitSlop={8}
+            >
               <Text style={styles.line}>{t('bots.items.activity.discard', 'Discard')}</Text>
             </Pressable>
           </View>

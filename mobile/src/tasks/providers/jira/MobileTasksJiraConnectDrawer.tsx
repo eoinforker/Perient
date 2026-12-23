@@ -192,7 +192,7 @@ function MobileTasksJiraConnectDrawer({ model }: { model: JiraConnectDrawerModel
         <SettingsNote>
           {t(
             'tasks.jiraConnect.storageHint',
-            'Your token is stored on this host, encrypted where its OS supports it.'
+            'Your token is stored on this computer, encrypted where its OS supports it.'
           )}
         </SettingsNote>
       )}

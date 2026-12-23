@@ -131,7 +131,7 @@ function ProjectRow(props: {
       title={project.name}
       subtitle={
         project.status === 'remote'
-          ? t('bots.skills.remoteShort', 'On another host')
+          ? t('bots.skills.remoteShort', 'On another computer')
           : project.status === 'missing'
             ? t('bots.skills.missingShort', 'No longer in Ceruden')
             : count > 0

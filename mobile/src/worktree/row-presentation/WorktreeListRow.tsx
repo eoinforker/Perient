@@ -113,6 +113,9 @@ function WorktreeListRowComponent({
   const metaText =
     view.botFacts?.statusLine ??
     (isFolderWorkspace ? folderMeta : item.branch.replace(/^refs\/heads\//, ''))
+  // A main checkout is named after its branch; the same word twice says nothing.
+  const showMetaText =
+    cardDetails.identity && metaText.trim() !== '' && metaText !== (item.displayName || item.repo)
   const lineageDepth = Math.max(0, view.lineageDepth ?? 0)
   const indent = projectGroupRowIndent(item, view) + lineageDepth * 18
   const count = view.lineageChildCount ?? 0
@@ -146,8 +149,7 @@ function WorktreeListRowComponent({
     : null
   // Why: like the desktop, skip a blank meta lane when every part of it is off.
   const showMetaRow =
-    cardDetails.metaRow &&
-    (lineageDepth > 0 || showHostBadge || showRepoInMetaRow || cardDetails.identity)
+    cardDetails.metaRow && (lineageDepth > 0 || showHostBadge || showRepoInMetaRow || showMetaText)
   // Agent rows take their own taps, so they share the card's long-press menu.
   const openActions = onLongPress
     ? () => {
@@ -353,7 +355,7 @@ function WorktreeListRowComponent({
                     </Text>
                   </>
                 )}
-                {cardDetails.identity && (
+                {showMetaText && (
                   <Text style={styles.branchName} numberOfLines={1}>
                     {metaText}
                   </Text>

@@ -16,7 +16,7 @@ import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { triggerMediumImpact } from '../platform/haptics/haptics'
 import { mobileForkAccessibleName } from '../session/fork/mobile-fork-marked-name'
 import { MobileForkMarkedName } from '../session/fork/MobileForkMarkedName'
-import { spacing, type } from '../theme/mobile-theme'
+import { pressedStyle, spacing, type } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 import { useMobileColors } from '../theme/use-mobile-color-scheme'
 import { agentStateLabel } from '../worktree/agent-lineage/agent-row-display'
@@ -247,7 +247,7 @@ export const MobileAgentListRow = memo(function MobileAgentListRow(props: {
                         accessibilityRole="button"
                         accessibilityState={{ expanded: props.workersOpen }}
                         hitSlop={TOGGLE_HIT_SLOP}
-                        style={styles.workers}
+                        style={({ pressed }) => [styles.workers, pressed && pressedStyle]}
                         onPress={(event) => {
                           event.stopPropagation()
                           guardPress(() => props.onToggleWorkers(workersKey(row)))()

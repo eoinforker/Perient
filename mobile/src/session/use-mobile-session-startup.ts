@@ -153,7 +153,7 @@ export function useMobileSessionStartup(scope: MobileSessionKeyboardStateModel) 
           showToast(
             translate(
               'session.useStartup.wakeAgents',
-              'Open Ceruden on the host to wake sleeping agents.'
+              'Open Ceruden on your computer to wake sleeping agents.'
             ),
             3000
           )

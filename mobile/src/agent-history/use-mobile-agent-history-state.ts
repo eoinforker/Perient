@@ -79,7 +79,7 @@ async function readAgentHistory(
   const statusReply = await agentHistoryCapabilityRead.request(client)
   const status = interpretOrThrowRefusalMessage(
     () => agentHistoryCapabilityRead.interpret(statusReply),
-    translate('agentHistory.useAgentHistoryState.hostUnreachable', 'Unable to reach host')
+    translate('agentHistory.useAgentHistoryState.hostUnreachable', 'Can’t reach this computer')
   )
   if (!status.capabilities?.includes(MOBILE_AI_VAULT_CAPABILITY)) {
     return { kind: 'unsupported' }
@@ -282,7 +282,10 @@ export function useMobileAgentHistoryState(params: MobileAgentHistoryStateParams
         if (connState !== 'connected') {
           return {
             kind: 'error',
-            message: t('agentHistory.useAgentHistoryState.waitingForHost', 'Waiting for host…')
+            message: t(
+              'agentHistory.useAgentHistoryState.waitingForHost',
+              'Waiting for your computer…'
+            )
           }
         }
         return { kind: 'loading' }

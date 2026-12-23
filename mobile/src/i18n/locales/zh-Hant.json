@@ -2199,7 +2199,6 @@
       "remoteHost": "遠端主機"
     },
     "nativeScreenRecovery": {
-      "title": "發生錯誤",
       "tryAgain": "再試一次",
       "home": "首頁"
     },
@@ -7456,7 +7455,6 @@
     },
     "section": {
       "title": "機器人",
-      "summary": "{{title}}，共 {{total}} 個機器人，{{attention}} 個需要你，{{unread}} 個未讀，{{working}} 個執行中",
       "loadingStatus": "正在載入 bots…",
       "loadingShort": "載入中…",
       "newBot": "新機器人",

@@ -158,7 +158,7 @@ function transportErrorMessage(error: unknown, path: string): string {
   if (TIMEOUT_PATTERN.test(raw)) {
     return path
       ? translate('files.markdownFileLink.timedOut', 'Timed out opening {{path}}', { path })
-      : translate('files.markdownFileLink.timedOutHost', 'Timed out waiting for the host')
+      : translate('files.markdownFileLink.timedOutHost', 'Your computer took too long to answer')
   }
   if (raw && !RAW_TRANSPORT_DETAIL_PATTERN.test(raw) && raw.length <= 160) {
     return raw
@@ -219,7 +219,7 @@ export async function resolveMobileMarkdownHostFileLink(
     return {
       ok: false,
       kind: 'not-found',
-      message: translate('files.markdownFileLink.notFound', 'File not found on host: {{path}}', {
+      message: translate('files.markdownFileLink.notFound', 'File not found: {{path}}', {
         path: request.requestPath
       })
     }

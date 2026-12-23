@@ -68,7 +68,7 @@ function hostsValue({ model }: WorkspaceOptionProps, t: Translate): string {
   return checklistValue(
     checked.map((host) => host.label),
     hosts.length,
-    t('hostScreen.workspaceOptionControls.allHosts', 'All hosts'),
+    t('hostScreen.workspaceOptionControls.allHosts', 'All computers'),
     t
   )
 }
@@ -81,7 +81,7 @@ function HostsPage({ model }: WorkspaceOptionProps) {
     <ListGroup style={styles.optionGroup}>
       <CheckRow
         key="all"
-        label={t('hostScreen.workspaceOptionControls.allHosts', 'All hosts')}
+        label={t('hostScreen.workspaceOptionControls.allHosts', 'All computers')}
         checked={!filter.visible}
         onPress={filter.toggleAll}
       />

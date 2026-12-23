@@ -120,7 +120,7 @@ export function MobileBotActivityTab({
       <MobileStateView
         icon={Activity}
         title={t('bots.activity.unavailableTitle', 'Activity unavailable')}
-        message={t('bots.activity.unavailable', 'Activity is unavailable on this host.')}
+        message={t('bots.activity.unavailable', 'Activity is unavailable on this computer.')}
       />
     )
   }

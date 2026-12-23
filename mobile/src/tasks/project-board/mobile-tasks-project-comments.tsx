@@ -83,6 +83,7 @@ export function renderMobileTasksProjectComments(model: ConnectionPresentationMo
           if (isCollapsedResolved) {
             return (
               <Pressable
+                accessibilityRole="button"
                 key={groupId}
                 style={({ pressed }) => [styles.resolvedCommentSummary, pressed && pressedStyle]}
                 onPress={() =>
@@ -189,6 +190,7 @@ export function renderMobileTasksProjectComments(model: ConnectionPresentationMo
                         <View style={[styles.inlineActionRow, styles.stackedInput]}>
                           {projectRowType(projectRowItem) === 'pr' && comment.threadId ? (
                             <Pressable
+                              accessibilityRole="button"
                               style={({ pressed }) => [
                                 styles.inlineSaveButtonCompact,
                                 pressed && pressedStyle
@@ -206,6 +208,7 @@ export function renderMobileTasksProjectComments(model: ConnectionPresentationMo
                             </Pressable>
                           ) : null}
                           <Pressable
+                            accessibilityRole="button"
                             style={({ pressed }) => [
                               styles.inlineSaveButtonCompact,
                               pressed && pressedStyle
@@ -219,6 +222,7 @@ export function renderMobileTasksProjectComments(model: ConnectionPresentationMo
                             <Text style={styles.inlineSaveText}>{t('common.edit', 'Edit')}</Text>
                           </Pressable>
                           <Pressable
+                            accessibilityRole="button"
                             style={({ pressed }) => [
                               styles.inlineSaveButtonCompact,
                               pressed && pressedStyle
