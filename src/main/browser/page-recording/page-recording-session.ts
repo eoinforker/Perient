@@ -6,8 +6,7 @@ import {
   type PageRecordingFrame
 } from '../../../shared/browser/page-recording/page-recording-types'
 import { isAgentInjectingInput } from '../cdp/input/agent-input-injection'
-import { readDocPreviewGuestDocumentUrl } from '../document-preview/doc-preview-guest-policy'
-import { clampGrabPayload } from '../element-grab/browser-grab-payload'
+import { clampGrabPayloadWithSource } from '../element-grab/source-location/describe-element-source'
 import { requestGrabExecution } from '../element-grab/grab-guest-execution'
 import { grabGuestPointScript } from '../element-grab/grab-guest-point-script'
 import { readbackThroughCaptureLane } from '../element-grab/grab-clean-page-capture'
@@ -71,7 +70,7 @@ export function startPageRecordingSession(
       loadedOnly: true,
       signal
     })
-    return result.ok ? clampGrabPayload(result.value, readDocPreviewGuestDocumentUrl(guest)) : null
+    return result.ok ? await clampGrabPayloadWithSource(guest, result.value) : null
   }
 
   const onMouse = (_event: Electron.Event, mouse: Electron.MouseInputEvent): void => {

@@ -37,6 +37,7 @@ const payloadSchema = lazyZodSchema(() =>
       isFixed: z.boolean().optional(),
       reactComponents: z.string().nullable().optional(),
       sourceFile: z.string().nullable().optional(),
+      sameSourceCount: z.number().optional(),
       textSnippet: z.string(),
       htmlSnippet: z.string(),
       attributes: z.record(z.string(), z.string()),

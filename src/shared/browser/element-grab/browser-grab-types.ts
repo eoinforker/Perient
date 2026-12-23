@@ -63,6 +63,8 @@ export type BrowserGrabTarget = {
   isFixed?: boolean
   reactComponents?: string | null
   sourceFile?: string | null
+  /** Elements on the page written by the same source line; absent when it is the only one. */
+  sameSourceCount?: number
   textSnippet: string
   htmlSnippet: string
   attributes: Record<string, string>

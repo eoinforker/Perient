@@ -10,8 +10,7 @@ import {
   retireGrabOverlay
 } from './grab-guest-execution'
 import { retireGrabOverlayIfLive } from './grab-document-scope'
-import { clampGrabPayload } from './browser-grab-payload'
-import { readDocPreviewGuestDocumentUrl } from '../document-preview/doc-preview-guest-policy'
+import { clampGrabPayloadWithSource } from './source-location/describe-element-source'
 
 type ActiveGrabOp = {
   opId: string
@@ -168,7 +167,7 @@ export class BrowserGrabSessionController {
             '__cerudenAdditive' in rawRecord &&
             rawRecord.__cerudenAdditive === true
           const payloadSource = isContextMenu || isAdditive ? rawRecord.payload : rawPayload
-          const payload = clampGrabPayload(payloadSource, readDocPreviewGuestDocumentUrl(guest))
+          const payload = await clampGrabPayloadWithSource(guest, payloadSource)
           if (!payload) {
             settleOnce({ opId, kind: 'error', reason: 'Guest returned invalid payload structure' })
             return

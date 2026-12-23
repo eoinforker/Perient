@@ -177,6 +177,9 @@ export function clampGrabPayload(raw: unknown, documentUrl = ''): BrowserGrabPay
         GRAB_BUDGET.reactComponentsMaxLength
       ),
       sourceFile: safeNullableMetadataStr(target.sourceFile, GRAB_BUDGET.sourceFileMaxLength),
+      ...(safeNum(target.sameSourceCount) > 1
+        ? { sameSourceCount: Math.floor(safeNum(target.sameSourceCount)) }
+        : {}),
       textSnippet: clampStr(target.textSnippet, GRAB_BUDGET.textSnippetMaxLength),
       htmlSnippet: clampStr(target.htmlSnippet, GRAB_BUDGET.htmlSnippetMaxLength),
       attributes: safeAttributes(target.attributes),
