@@ -5,8 +5,6 @@ import {
   normalizeAiVaultSearchHistoryDays
 } from './ai-vault-search-history-days'
 
-export { normalizeAiVaultSearchHistoryDays }
-
 /** Recorded opt-in precedes indexer construction, database open or transcript reads. Immutable indexers have no paused state; policy changes close/reconstruct them (session-search-instance.ts). */
 export type AiVaultSearchSettings = {
   enabled: boolean

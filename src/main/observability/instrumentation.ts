@@ -1,13 +1,7 @@
 import type { PreparedCheckoutOutcome } from '../../shared/worktree/create-types'
 import { withSpan, type ActiveSpan } from './tracer'
 
-export {
-  withGitSpan,
-  startGitSpan,
-  _resetGitSpanSamplingForTests,
-  _gitSpanSamplingBucketCountForTests,
-  type GitSpanArgs
-} from './git-execution-spans'
+export { withGitSpan, startGitSpan } from './git-execution-spans'
 
 export type WorktreeSpanArgs = {
   readonly stage: 'clone' | 'checkout' | 'install' | 'create' | 'remove'

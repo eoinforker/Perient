@@ -1,7 +1,7 @@
 import { runAfterFirstWindowShown } from '../startup/main-window/first-window-deferral'
 import { reportSecretProtectionGap } from './secret-protection-report'
 
-/** Defer diagnostic keyring probes: locked Linux keyrings can block startup for 76s (STA-5765). */
+/** Defer diagnostic keyring probes: locked Linux keyrings can block startup for 76s. */
 
 // GPU failures can prevent ready-to-show; bound the diagnostic deferral.
 const REPORT_FALLBACK_MS = 15_000

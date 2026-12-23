@@ -244,7 +244,7 @@ export function useSourceControlBranchCompare({
     scheduleBranchComparePollRef.current = scheduleBranchComparePoll
   }, [recoverBranchCompare, refreshBranchCompare, scheduleBranchComparePoll, startBranchCompare])
 
-  // A stopped WSL distro refused this compare; once that distro runs, replace its error (STA-25107).
+  // A stopped WSL distro refused this compare; once that distro runs, replace its error.
   useWslRefusalRecovery(wslBranchCompareRefusals, activeWorktreeId, () => {
     if (isBranchVisible && compareBaseRef && !isFolder && isWindowVisible()) {
       void refreshBranchCompareRef.current()

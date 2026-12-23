@@ -7,7 +7,7 @@ import {
   RelayPingMessageSchema
 } from './relay-control-protocol'
 
-// STA-7672: request timeout may be relay load or half-open TCP; probe before inferring death.
+// Request timeout may be relay load or half-open TCP; probe before inferring death.
 
 // Mirror the relay's 15s application ping / 75s silence bounds.
 const SILENCE_LIMIT_MS = 75_000
@@ -16,7 +16,7 @@ const SILENCE_CHECK_INTERVAL_MS = 15_000
 // Three probes resolve suspects in 24s, before the silence bound.
 const PROBE_INTERVAL_MS = 8_000
 
-// STA-3320: one lost pong is inconclusive. Three misses span the relay's 15s application ping,
+// One lost pong is inconclusive. Three misses span the relay's 15s application ping,
 // so middleboxes dropping control frames cannot alone force reconnect loops.
 const PROBE_MISS_LIMIT = 3
 

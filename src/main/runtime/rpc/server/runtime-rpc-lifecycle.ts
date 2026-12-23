@@ -120,7 +120,7 @@ export class RuntimeRpcLifecycle extends RuntimeRpcWebSocketDispatch {
             port: this.wsPort,
             preferPinnedPort: this.preferPinnedWsPort,
             requirePinnedPort: this.requirePinnedWsPort,
-            // Persist fallback ports for paired endpoints (STA-1511); explicit zero remains random for E2E.
+            // Persist fallback ports for paired endpoints; explicit zero remains random for E2E.
             ...(this.wsPort !== 0 ? { fallbackPort: readWsFallbackPort(this.userDataPath) } : {})
           })
           if (this.wsPort !== 0 && transport.resolvedPort !== this.wsPort) {
@@ -160,7 +160,7 @@ export class RuntimeRpcLifecycle extends RuntimeRpcWebSocketDispatch {
     this.watchMetadataOwnership()
   }
 
-  // Default to loopback until explicit network pairing or a connected network-reach grant; local-only browser grants (STA-2370) and Relay-only phones (#36632) must never trigger reconnect exposure.
+  // Default to loopback until explicit network pairing or a connected network-reach grant; local-only browser grants and Relay-only phones (#36632) must never trigger reconnect exposure.
   protected resolveInitialWebSocketBindHost(): string {
     if (this.pinnedBindHost) {
       return this.pinnedBindHost

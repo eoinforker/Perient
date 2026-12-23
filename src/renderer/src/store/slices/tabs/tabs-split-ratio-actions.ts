@@ -13,7 +13,7 @@ export function createTabsSplitRatioActions(
         if (!currentLayout) {
           return state
         }
-        // No-op ratios must preserve root identity to avoid waking every subscriber (STA-3328).
+        // No-op ratios must preserve root identity to avoid waking every subscriber.
         let targetNode: TabGroupLayoutNode | undefined = currentLayout
         for (const segment of nodePath.length > 0 ? nodePath.split('.') : []) {
           targetNode =

@@ -115,15 +115,3 @@ export function locateExitedSurface(
   }
   return leaf?.ptyId && leaf.ptyId !== surface.ptyId ? 'replaced' : location
 }
-
-/** Retire the pane unless its terminal/incarnation was replaced; an already-removed pane is a no-op. */
-export function retireExitedSurface(
-  model: WorkspaceLayoutModel,
-  surface: ExitedSurface
-): WorkspaceLayoutModel | null {
-  const location = locateExitedSurface(model, surface)
-  if (location === 'gone') {
-    return model
-  }
-  return location === 'replaced' ? null : retireTerminalPane(model, location, surface.leafId)
-}

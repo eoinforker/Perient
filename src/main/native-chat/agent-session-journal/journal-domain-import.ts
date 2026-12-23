@@ -4,7 +4,6 @@ import {
   readImportedRetiredAcceptances,
   type JournalDomainImportAttempt
 } from './journal-domain-import-submissions'
-export type { JournalDomainImportAttempt } from './journal-domain-import-submissions'
 import type {
   AgentJournalAcceptanceReceipt,
   AgentJournalRenderItem,

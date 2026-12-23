@@ -6,7 +6,6 @@ import { isAbsolute, join } from 'node:path'
 // Fish ignores HISTFILE; isolate with fish_history names in its own data directory.
 // Redirecting XDG_DATA_HOME would also move every other tool’s data.
 const SESSION_PREFIX = 'ceruden_'
-const RELAY_SESSION_PREFIX = 'ceruden_relay_'
 const SAFE_SESSION_NAME = /^ceruden_(?:relay_)?[0-9a-f]{1,64}$/
 /** Exclude relay names: desktop live-workspace sets do not describe remote clients’ history. */
 const CERUDEN_HISTORY_FILE = /^ceruden_([0-9a-f]{1,64})_history$/
@@ -24,11 +23,6 @@ export function dropInheritedCerudenFishHistory(env: Record<string, string | und
 
 export function fishHistorySessionName(worktreeHash: string): string {
   return `${SESSION_PREFIX}${worktreeHash}`
-}
-
-/** Relay-owned counterpart, namespaced out of the desktop sweep's reach. */
-export function relayFishHistorySessionName(worktreeHash: string): string {
-  return `${RELAY_SESSION_PREFIX}${worktreeHash}`
 }
 
 /** Use the PTY spawn environment; its HOME/XDG_DATA_HOME may differ from Ceruden’s. */

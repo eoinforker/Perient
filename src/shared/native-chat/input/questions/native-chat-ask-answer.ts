@@ -117,7 +117,7 @@ export function formatAskAnswer(prompt: AskPrompt, selections: AskAnswerSelectio
   return prompt.questions.map((q, i) => answerLabels(q, selections[i]).join(', ')).join('\n')
 }
 
-// Claude commits the highlighted default on Enter; pasted labels do not select it (STA-1860).
+// Claude commits the highlighted default on Enter; pasted labels do not select it.
 // Use stable 1-based option numbers and right-arrow between tabs. Space navigation/Enter writes so rendering applies selection before commit; verified live.
 const ASK_ENTER = '\r'
 const ASK_NEXT_TAB = '\x1b[C'

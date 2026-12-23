@@ -13,7 +13,6 @@ import {
 
 export { isGitForWindowsBashLauncherPathAsync } from './git-bash-launcher'
 export {
-  getGitBashCandidatePaths,
   isGitForWindowsBashPath,
   isPotentialWindowsGitBashShell,
   isWindowsGitBashShellPath

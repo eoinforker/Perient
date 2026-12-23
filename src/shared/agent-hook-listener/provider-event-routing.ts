@@ -31,7 +31,7 @@ export function isNewTurnEvent(source: AgentHookSource, eventName: unknown): boo
     case 'qwen-code':
     case 'qoder':
     case 'claude':
-      // SessionStart is idle but must clear previous-session tool/prompt caches (STA-3386).
+      // SessionStart is idle but must clear previous-session tool/prompt caches.
       return eventName === 'SessionStart' || eventName === 'UserPromptSubmit'
     case 'codebuddy':
     case 'kimi':

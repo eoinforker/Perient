@@ -28,8 +28,7 @@ export {
   quiesceTabs,
   reportQuiesceTabsFailure,
   type GroupTransferContext,
-  type HeldInput,
-  type QuiesceTabsFailure
+  type HeldInput
 } from './window-group-quiesce'
 
 /** A command main applies inside a group commit; renames never move a tab. */

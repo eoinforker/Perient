@@ -39,8 +39,6 @@ export type PluginInstallTrustPrompt = {
   access: string[]
 }
 
-export { pluginRepositoryOrigin }
-
 const THEME_POINTS = ['themes', 'iconThemes', 'terminalThemes'] as const
 
 /**

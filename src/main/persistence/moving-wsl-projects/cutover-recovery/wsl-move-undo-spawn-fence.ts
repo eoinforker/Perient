@@ -17,28 +17,7 @@ const HOST_SPAWN_METHODS: ReadonlySet<string> = new Set([
   'agentSession.restartContinue'
 ])
 
-// Why a cap: a release lost to a crashed reload must not leave the host unusable from here.
-const FENCE_MAX_MS = 120_000
-
 const fences = new Map<string, Set<symbol>>()
-
-/** Refuses this window's starts on the host until the returned release runs, or the cap passes. */
-export function fenceHostSpawnsForWslMoveUndo(environmentId: string): () => void {
-  const token = Symbol(environmentId)
-  const tokens = fences.get(environmentId) ?? new Set()
-  tokens.add(token)
-  fences.set(environmentId, tokens)
-  const release = (): void => {
-    clearTimeout(timer)
-    tokens.delete(token)
-    if (tokens.size === 0 && fences.get(environmentId) === tokens) {
-      fences.delete(environmentId)
-    }
-  }
-  const timer = setTimeout(release, FENCE_MAX_MS)
-  timer.unref?.()
-  return release
-}
 
 export function isHostSpawnFencedForWslMoveUndo(environmentId: string, method: string): boolean {
   return HOST_SPAWN_METHODS.has(method) && (fences.get(environmentId)?.size ?? 0) > 0

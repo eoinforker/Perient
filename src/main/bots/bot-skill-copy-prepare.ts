@@ -225,12 +225,3 @@ export async function stageManagedSkillCopy(
     }
   }
 }
-
-/** Inspects one skill copy using stat fast-paths and stages a contained copy when needed,
- *  without touching the manifest so all changed skills commit in O(1) durable writes. */
-export async function prepareManagedSkillCopy(
-  args: PrepareManagedCopyArgs
-): Promise<PrepareManagedCopyResult> {
-  const inspected = await inspectManagedSkillCopy(args)
-  return inspected.status === 'needs-stage' ? stageManagedSkillCopy(args, inspected) : inspected
-}

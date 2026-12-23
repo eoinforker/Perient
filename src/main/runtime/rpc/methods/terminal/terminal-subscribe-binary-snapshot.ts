@@ -217,7 +217,7 @@ async function publishSnapshot(
   })
   const snapshotStats = sendSnapshotFrames(state.sendFrame, {
     ...scrollbackFrame,
-    // Prefer client viewport to the unsized PTY's 80x24 stopgap, which exhausted mobile resubscribe attempts (STA-3337).
+    // Prefer client viewport to the unsized PTY's 80x24 stopgap, which exhausted mobile resubscribe attempts.
     cols: serialized?.cols ?? size?.cols ?? params.viewport?.cols ?? 80,
     rows: serialized?.rows ?? size?.rows ?? params.viewport?.rows ?? 24,
     displayMode: state.displayMode,

@@ -18,7 +18,6 @@ import {
 import { stitchScreenshotTilesViaWorker } from './cdp-screenshot-stitch-client'
 import { MAX_STITCH_EDGE_PX, MAX_STITCH_PIXELS } from './cdp-screenshot-stitch-worker-protocol'
 
-export type { FullPageScreenshotResult }
 export const MAX_FULL_PAGE_EDGE_PX = MAX_STITCH_EDGE_PX
 export const MAX_FULL_PAGE_PIXELS = MAX_STITCH_PIXELS
 // Each tile is a capture of its own; keeps a long page in a small pane under the CLI's timeout.

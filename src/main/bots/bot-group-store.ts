@@ -20,8 +20,6 @@ import {
 } from '../runtime/orchestration/db/bot-groups/bot-group-reply-intents-db'
 import type { botGroupReplyDbMethods } from '../runtime/orchestration/db/bot-groups/bot-group-posted-replies-db'
 
-export type { BotGroupLatestOrder, PendingGroupTurn }
-
 type BotGroupStoreBackendKeys =
   | keyof typeof botGroupReplyDbMethods
   | 'ensureBotGroupTables'

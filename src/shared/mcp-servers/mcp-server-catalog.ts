@@ -5,7 +5,6 @@ import { BOT_MCP_APPS, botMcpAppUrlPlace, type BotMcpApp } from '../bots/bot-mcp
 import {
   MCP_SERVER_CATALOG_CATEGORIES,
   type McpServerCatalogCategory,
-  type McpServerCatalogCommand,
   type McpServerCatalogEntry,
   type McpServerTrustTier
 } from './mcp-registry-types'
@@ -14,7 +13,6 @@ import { MCP_MARKETPLACE_ENTRIES } from './mcp-server-marketplace'
 export {
   MCP_SERVER_CATALOG_CATEGORIES,
   type McpServerCatalogCategory,
-  type McpServerCatalogCommand,
   type McpServerCatalogEntry,
   type McpServerTrustTier
 }

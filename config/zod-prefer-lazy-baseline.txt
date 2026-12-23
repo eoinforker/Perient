@@ -6,7 +6,6 @@
 1 src/main/browser/extensions/api/tabs-page-methods.ts
 3 src/main/google/google-sheets.ts
 23 src/main/native-chat/agent-session-journal/outcomes/journal-outcome-format-1.ts
-2 src/main/native-chat/agent-session-journal/outcomes/journal-state-schema.ts
 2 src/main/plugins/catalog/plugin-marketplace-store.ts
 1 src/main/plugins/workers/host-api/plugin-host-method-bindings.ts
 1 src/main/runtime/rpc/methods/orchestration/worker/stop/worker-stop-remote-receipt.ts
@@ -17,7 +16,7 @@
 1 src/shared/plugins/capabilities/plugin-capabilities.ts
 1 src/shared/plugins/catalog/plugin-catalog-release.ts
 8 src/shared/plugins/catalog/plugin-detail-fields.ts
-17 src/shared/plugins/catalog/plugin-marketplace.ts
+16 src/shared/plugins/catalog/plugin-marketplace.ts
 1 src/shared/plugins/contributions/plugin-command-contribution.ts
 1 src/shared/plugins/contributions/plugin-contribution-summary.ts
 1 src/shared/plugins/contributions/plugin-custom-editor-contribution.ts
@@ -36,9 +35,9 @@
 1 src/shared/plugins/workers/plugin-host-api-editor-typography.ts
 1 src/shared/plugins/workers/plugin-host-api-major.ts
 10 src/shared/plugins/workers/plugin-host-api.ts
+1 src/shared/remote-runtime/cerudend-distribution/cerudend-profile-preflight.ts
 1 src/shared/remote-runtime/host-status/runtime-host-descriptor.ts
 1 src/shared/remote-runtime/host-store/runtime-environment-sidecar.ts
-1 src/shared/remote-runtime/cerudend-distribution/cerudend-profile-preflight.ts
 2 src/shared/rpc-contract/artifacts/artifacts-params.ts
 1 src/shared/rpc-contract/bots-tools-params.ts
 1 src/shared/rpc-contract/browser/browser-observation-params.ts

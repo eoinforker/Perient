@@ -155,7 +155,7 @@ export function getLatestLeafTitle(
   )
 }
 
-// Quarter-circle spinners prove activity, not agent ownership (STA-4028).
+// Quarter-circle spinners prove activity, not agent ownership.
 export function agentTitleProvesAgentPresence(
   title: string | null,
   classification: 'agent' | 'management' | 'neutral'

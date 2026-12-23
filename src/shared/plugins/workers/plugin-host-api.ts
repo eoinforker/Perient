@@ -60,12 +60,7 @@ const notificationsShowParams = z.strictObject({
 })
 const notificationsShowResult = z.object({ delivered: z.boolean() })
 
-export {
-  PLUGIN_STORAGE_KEY_LIMIT,
-  PLUGIN_STORAGE_TOTAL_MAX_BYTES,
-  PLUGIN_STORAGE_VALUE_MAX_BYTES,
-  type PluginJsonValue
-} from './plugin-host-api-storage-schemas'
+export { type PluginJsonValue } from './plugin-host-api-storage-schemas'
 
 /** Frame methods that only run on a click or key press in the frame (`userActivation`). */
 export const PLUGIN_FRAME_USER_METHODS = {

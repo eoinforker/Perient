@@ -5,7 +5,7 @@ import { readHasSyncedBot, publishBots, publishBotNeedsYou } from './bot-catalog
 
 vi.mock('../../../shared/bots/bot-synced-connector', { spy: true })
 
-// #71760 (STA-30093): count notifications rescanned the entire list in the background gate.
+// #71760: count notifications rescanned the entire list in the background gate.
 it('skips connector checks on count changes and checks replacement lists', () => {
   const bot: Bot = {
     id: 'bot-1',

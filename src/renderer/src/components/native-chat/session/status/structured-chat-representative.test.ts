@@ -19,7 +19,7 @@ import {
 } from './structured-agent-session-tabs'
 
 // #52360: host frames keep addressed provenance for most records, but readers of both tab maps rely
-// on full-resync semantics (STA-20004). When a host frame changes or closes only B's view of a
+// on full-resync semantics. When a host frame changes or closes only B's view of a
 // conversation, A (the first listed view) must stay its representative and nothing may retire.
 // Legacy chat tab ids repeat across workspaces, so both id shapes are covered.
 function chat(id: string, worktreeId: string, label: string): StructuredTab {

@@ -156,7 +156,7 @@ export function serializeCurrentPenState(
   })
 }
 
-// A cursor move cannot set pending wrap; printing the edge cell again can (STA-16354).
+// A cursor move cannot set pending wrap; printing the edge cell again can.
 function buildPendingWrapRestore(
   serializer: SnapshotSerializer,
   terminal: SnapshotTerminal,

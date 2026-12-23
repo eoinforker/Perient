@@ -9,11 +9,7 @@ import {
   type RuntimeStatuses
 } from './runtime-host-status-entry'
 
-export {
-  runtimeHostStatusEntry,
-  type RuntimeStatusChange,
-  type RuntimeStatuses
-} from './runtime-host-status-entry'
+export { runtimeHostStatusEntry, type RuntimeStatuses } from './runtime-host-status-entry'
 
 type RuntimeStatusState = {
   runtimeStatusByEnvironmentId: RuntimeStatuses

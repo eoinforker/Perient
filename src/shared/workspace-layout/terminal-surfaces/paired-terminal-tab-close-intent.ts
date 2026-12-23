@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 
-/** Persist paired tab closes until the host receives session.tabs.close; otherwise reload/snapshots resurrect tabs (STA-6224).
+/** Persist paired tab closes until the host receives session.tabs.close; otherwise reload/snapshots resurrect tabs.
  * Replay the existing RPC without adding wire state. */
 export type PairedTerminalTabCloseIntent = {
   /** Every host id the close hid; the first is the one sent. */

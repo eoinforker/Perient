@@ -19,7 +19,7 @@ import type {
   TerminalDaemonHealth
 } from '../../../shared/remote-runtime/cerudend-distribution/cerudend-health-types'
 
-export type { CerudendHealth, TerminalDaemonHealth }
+export type { CerudendHealth }
 
 /** Distinguish real PTY spawn coverage from handshake-only platform probes. */
 type PtySelfTestCoverage = 'pty-spawn' | 'handshake'

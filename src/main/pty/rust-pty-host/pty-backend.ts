@@ -17,8 +17,7 @@ import type { RustPtyHostClient, RustPtySpawnOptions } from './rust-pty-host-cli
 import * as launchStatus from './rust-pty-launch-status'
 import type { RustNativeDaemonLaunchDetail } from '../../../shared/telemetry/schemas/telemetry-daemon-runtime-event-schemas'
 
-export type { DetachedRustPtyHostOptions }
-export type { RustPtyHostLaunchReason, RustPtyHostLaunchStatus } from './rust-pty-launch-status'
+export type { RustPtyHostLaunchStatus } from './rust-pty-launch-status'
 export {
   getLastRustPtyHostLaunchStatus,
   setRustPtyHostLaunchObserver

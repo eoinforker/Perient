@@ -108,7 +108,7 @@ type DetachTerminalPaneToTabArgs = {
 // Leaves whose move main is committing; a repeat drop meanwhile is a no-op.
 const leavesMovingToNewTab = new Set<string>()
 
-/** Main commits leaf/binding/pane records before target tab creation so reattach cannot race another owner (STA-9259). After commitment the window only rolls forward. */
+/** Main commits leaf/binding/pane records before target tab creation so reattach cannot race another owner. After commitment the window only rolls forward. */
 export async function detachTerminalPaneToTab(
   args: DetachTerminalPaneToTabArgs
 ): Promise<DetachedTerminalPaneTab | null> {

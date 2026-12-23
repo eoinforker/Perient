@@ -11,8 +11,6 @@ import {
 } from '../../shell/launch/startup-command-submission'
 import type { TuiAgent } from '../catalog/tui-agent'
 
-export { hasControlByte, TYPED_STARTUP_LINE_PROMPT_BUDGET_BYTES }
-
 /** A multi-line line typed into zsh: the largest measured intact behind a late write (8 KiB). */
 export const ZSH_MULTI_LINE_STARTUP_LINE_BUDGET_BYTES = 8192
 

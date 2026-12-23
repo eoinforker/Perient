@@ -37,7 +37,7 @@ import { routeLocalGitOptions, runAdmittedWslGit } from './host-routing/local-gi
 import { throwIfWslStopTripped } from '../../wsl/filesystem/wsl-stop-tripwire-scope'
 import { gitRunsIn } from './host-routing/git-runs-in'
 
-export type { GitStreamResult, GitStreamOptions } from './git-exec-options'
+export type { GitStreamOptions } from './git-exec-options'
 
 /** Stream bounded stdout so large repositories cannot overflow V8 and parsers can stop early. */
 export async function gitStreamStdout(

@@ -5,13 +5,11 @@ import type {
 import { loadManagedPolicy } from './managed-policy-reader'
 
 let currentState: CerudenManagedPolicyLoadState = { status: 'none' }
-let initialized = false
 
 export async function initializeManagedPolicy(
   options?: Parameters<typeof loadManagedPolicy>[0]
 ): Promise<CerudenManagedPolicyLoadState> {
   currentState = await loadManagedPolicy(options)
-  initialized = true
   if (currentState.status === 'invalid') {
     console.warn(
       `[ceruden-managed-policy] Managed policy from ${currentState.source} is invalid; failing closed: ${currentState.error}`
@@ -44,16 +42,10 @@ export function isSignInRequiredByManagedPolicy(): boolean {
   )
 }
 
-export function isManagedPolicyInitialized(): boolean {
-  return initialized
-}
-
 export function setManagedPolicyStateForTests(state: CerudenManagedPolicyLoadState): void {
   currentState = state
-  initialized = true
 }
 
 export function resetManagedPolicyStateForTests(): void {
   currentState = { status: 'none' }
-  initialized = false
 }

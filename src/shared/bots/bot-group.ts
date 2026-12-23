@@ -37,9 +37,7 @@ export {
   botGroupSavedTurnNoReplyKind,
   botGroupSavedTurnStatus,
   botGroupTurnEndFields,
-  botGroupTurnHasSavedEnd,
-  type BotGroupSavedTurnNoReplyKind,
-  type BotGroupSavedTurnStatus
+  botGroupTurnHasSavedEnd
 } from './bot-group-turn-end'
 
 export {
@@ -56,7 +54,6 @@ export type {
   BotGroupMessageImage,
   BotGroupRemoteAsk,
   BotGroupRemoteMember,
-  BotGroupThread,
   BotGroupTurn
 } from './bot-group-schema'
 

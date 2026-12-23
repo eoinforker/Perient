@@ -48,7 +48,7 @@ export function buildLocalPtySpawnEnvironment(args: {
     shellPath: plan.shellPath,
     isWsl: plan.isWslShell,
     wslDistro: plan.launchWslDistro,
-    // Main's background starts get the same E9 prep as a passive restore (STA-12870).
+    // Main's background starts get the same E9 prep as a passive restore.
     wslPassiveRestore: spawn.wslPassiveRestore === true || spawn.wslBackgroundStart === true
   })
 }

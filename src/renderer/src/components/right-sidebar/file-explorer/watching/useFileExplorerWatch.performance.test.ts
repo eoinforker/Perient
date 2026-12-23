@@ -206,7 +206,7 @@ async function workWhileRootIsHeld(batches: number) {
   return { delivery, completion }
 }
 
-// #49637 reland (STA-18796): irrelevant deletes during a root read once left work for its completion.
+// #49637 reland: irrelevant deletes during a root read once left work for its completion.
 it('adds no root completion work as irrelevant deletes double during the scheduled read', async () => {
   const atN = await workWhileRootIsHeld(50)
   const at2N = await workWhileRootIsHeld(100)

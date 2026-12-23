@@ -226,7 +226,7 @@ export function bindDeferredColdRestoreAndSnapshot(session: ConnectPanePtySessio
       session.clearRestoredSnapshotBaseline()
       return
     }
-    // Only painted cell content can back a seq baseline that permanently suppresses redelivery; blank images cannot (STA-5179).
+    // Only painted cell content can back a seq baseline that permanently suppresses redelivery; blank images cannot.
     if (snapshot.seq > 0 && !paintsContent) {
       session.clearRestoredSnapshotBaseline()
       return

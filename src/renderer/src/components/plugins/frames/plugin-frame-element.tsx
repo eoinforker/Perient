@@ -7,8 +7,6 @@ import './plugin-frame-host'
 import { pluginWebviewFrameWindow, type PluginFrameWindow } from './plugin-frame-host-lanes'
 import { refuseFocusWhile } from './plugin-frame-focus'
 
-export { moveFocusOutOfPluginFrames, refuseFocusWhile } from './plugin-frame-focus'
-
 /** A mounted plugin frame: a srcdoc `<iframe>` (browser clients) or an isolated `<webview>` guest. */
 export type PluginFrameElement = HTMLElement
 

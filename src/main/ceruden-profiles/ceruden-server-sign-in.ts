@@ -18,8 +18,6 @@ import {
 } from './ceruden-server-sign-in-run'
 import { ellipsizeCodeUnits } from '../../shared/text/surrogate-safe-text-slice'
 
-export type { CerudenServerSignInDeps } from './ceruden-server-sign-in-run'
-
 const DAILY_REFRESH_MS = 24 * 60 * 60 * 1000
 const MAX_ERROR_CHARS = 600
 

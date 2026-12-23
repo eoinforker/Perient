@@ -34,10 +34,7 @@ import {
   type AntigravityCredentialSlot,
   type AntigravitySlotMedium
 } from './native-credential-slot'
-export {
-  createAntigravityFileCredentialBackend,
-  isAntigravityFileStorageHost
-} from './native-file-credentials'
+export { isAntigravityFileStorageHost } from './native-file-credentials'
 
 const markerPresent = (path: string): Promise<boolean> =>
   stat(path).then(

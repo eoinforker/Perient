@@ -20,7 +20,6 @@ import {
 } from './browser-annotate-tool-types'
 
 export {
-  getBrowserAnnotateActiveTool,
   type BrowserAnnotateTool,
   type BrowserAnnotateToolSwitch
 } from './browser-annotate-tool-types'

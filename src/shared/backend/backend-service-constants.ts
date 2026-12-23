@@ -1,4 +1,3 @@
-import type { RuntimeRpcResponse } from '../remote-runtime/rpc/runtime-rpc-envelope'
 import type { AutomationRunUsage } from '../automations/history/automation-run'
 import { defaultBackendRpcChannel, type BackendChannelLimits } from './backend-port-rpc-limits'
 
@@ -62,20 +61,10 @@ export type BackendConnectionListener = (
 ) => void
 
 export type UsageProviderKey = 'claudeUsage' | 'codexUsage' | 'openCodeUsage' | 'museUsage'
-export type UsageAction =
-  | 'getScanState'
-  | 'setEnabled'
-  | 'refresh'
-  | 'getSnapshot'
-  | 'getSummary'
-  | 'getDaily'
-  | 'getBreakdown'
-  | 'getRecentSessions'
 export type UsageCall = {
   method: string
   params?: unknown
 }
-export type BackendResponse = RuntimeRpcResponse<unknown>
 export type BackendService = 'usage' | 'runtime'
 
 export type BackendDesktopOwner = {

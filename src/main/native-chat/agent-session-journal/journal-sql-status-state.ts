@@ -24,7 +24,6 @@ import {
 import { readJournalSqlOpenAsyncQuestion } from './journal-sql-status-async-questions'
 import { structuredAgentSessionAwaitedPrompt } from '../../../shared/agent-session/view/structured-agent-session-awaited-prompt'
 
-export type { JournalStatusState } from './journal-status-state'
 import type { JournalStatusState } from './journal-status-state'
 
 /** Compose named facts in one snapshot; scope remains the caller's live execution authority. */

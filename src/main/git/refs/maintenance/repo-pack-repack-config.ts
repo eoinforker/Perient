@@ -51,9 +51,6 @@ export type RepackConfigGuards = {
   isPartialClone: boolean
 }
 
-// POSIX ERE for `git config --get-regexp -z` (no PCRE `(?:...)`; remote subsections may contain dots).
-export const REPACK_CONFIG_REGEXP =
-  '^(maintenance\\.auto|maintenance\\.geometric-repack\\.(auto|enabled)|gc\\.auto|gc\\.autopacklimit|gc\\.repackfilter|gc\\.repackfilterto|extensions\\.preciousobjects|core\\.multipackindex|extensions\\.partialclone|remote\\..+\\.(promisor|partialclonefilter))$'
 // Extended probe regexp that also captures `include.path` / `includeIf.*.path` so included config files can be stamped before admission.
 export const REPACK_CONFIG_PROBE_REGEXP =
   '^(include\\.path|includeif\\..+\\.path|maintenance\\.auto|maintenance\\.geometric-repack\\.(auto|enabled)|gc\\.auto|gc\\.autopacklimit|gc\\.repackfilter|gc\\.repackfilterto|extensions\\.preciousobjects|core\\.multipackindex|extensions\\.partialclone|remote\\..+\\.(promisor|partialclonefilter))$'

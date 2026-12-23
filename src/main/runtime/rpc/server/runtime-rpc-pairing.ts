@@ -248,7 +248,7 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
     name?: string
     rotate?: boolean
     scope?: DeviceScope
-    // Persist local-only policy on grants so reconnect cannot expose every interface; other callers default to network reach (STA-2370).
+    // Persist local-only policy on grants so reconnect cannot expose every interface; other callers default to network reach.
     reach?: RuntimePairingReach
     // Grant administrative permissions only at pairing, never as later device upgrades.
     grants?: readonly RuntimeDeviceGrant[]

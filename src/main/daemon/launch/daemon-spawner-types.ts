@@ -19,7 +19,7 @@ export type DaemonPidFile = {
   launchNonce?: string
   linuxStartTicks?: string
   bootId?: string
-  /** Forking app's binary — macOS pins the daemon's TCC responsible process to it (STA-3491). */
+  /** Forking app's binary — macOS pins the daemon's TCC responsible process to it. */
   spawnerExecPath?: string
   /** Detected systemd scope; null means none, absent means legacy or adoption metadata. */
   cgroupUnit?: string | null

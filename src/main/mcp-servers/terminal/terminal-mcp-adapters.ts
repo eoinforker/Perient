@@ -31,11 +31,7 @@ import { WSL_INTEROP_ENV } from './terminal-mcp-wsl-servers'
 import { claude, claudeAgentTeams } from './terminal-mcp-claude-adapters'
 import { pi } from './terminal-mcp-pi-adapter'
 
-export type {
-  TerminalMcpAdapter,
-  TerminalMcpDelivery,
-  TerminalMcpLaunch
-} from './terminal-mcp-delivery'
+export type { TerminalMcpAdapter, TerminalMcpDelivery } from './terminal-mcp-delivery'
 
 const copilot: TerminalMcpAdapter = {
   agent: 'copilot',

@@ -36,9 +36,6 @@ import {
   planProviderTimelineWrites
 } from './provider-timeline-transition-layout'
 
-export type { ProviderTimelineDropRule } from './provider-timeline-decision'
-export type { ProviderTimelineApplyResult } from './provider-timeline-text-events'
-
 export type ProviderTimelineAssembler = {
   /** Provider completion must revise the host’s existing command turn. */
   beginCommand(command: StructuredAgentSessionCommandRun): void

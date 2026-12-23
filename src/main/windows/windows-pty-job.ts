@@ -12,12 +12,7 @@ import {
 } from './windows-host-job'
 
 export { canReleaseHostProcessKillOnCloseJob, releaseHostProcessKillOnCloseJob }
-import {
-  getPtyActiveProcessLimit,
-  setConfiguredPtyActiveProcessLimit
-} from './windows-pty-process-limit'
-
-export { getPtyActiveProcessLimit }
+import { setConfiguredPtyActiveProcessLimit } from './windows-pty-process-limit'
 
 /** Kernel job handles own ConPTY descendants across PID reuse/reparenting (#9045/#10475/#10087). Per-PTY jobs make explicit teardown exact without kill-on-close, preserving background children on clean shell exit. */
 

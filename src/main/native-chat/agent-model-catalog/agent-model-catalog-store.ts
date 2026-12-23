@@ -48,7 +48,6 @@ export {
   AGENT_MODEL_CATALOG_PERSISTENCE_TTL_MS,
   AGENT_MODEL_CATALOG_PICKER_WAIT_MS
 }
-export type { AgentModelCatalogFailure }
 
 export const AGENT_MODEL_CATALOG_MAX_ENTRIES = 256
 

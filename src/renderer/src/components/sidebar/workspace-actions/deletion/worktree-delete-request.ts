@@ -11,7 +11,7 @@ export type WorktreeBatchDeleteOptions = {
   onDeleted?: (targets: WorktreeRemovalTarget[]) => void
 }
 
-/** `hostId` rides along because `id` alone repeats across hosts (STA-4343). */
+/** `hostId` rides along because `id` alone repeats across hosts. */
 export type WorktreeDeleteIdentity = Pick<Worktree, 'id' | 'instanceId' | 'hostId'>
 
 export type WorktreeDeleteOptions = {

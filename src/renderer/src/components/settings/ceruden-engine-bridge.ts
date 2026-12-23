@@ -62,49 +62,6 @@ export type CerudenHygieneBridge = {
   readonly exportSarif: (args: { readonly workspacePath: string }) => Promise<unknown>
 }
 
-export type CerudenCloudProvider = 'cloudflare' | 'fly' | 'byo-ssh' | 'tailscale'
-
-export type CerudenCloudSandboxState =
-  | 'provisioning'
-  | 'starting'
-  | 'running'
-  | 'sleeping'
-  | 'stopped'
-  | 'error'
-
-export type CerudenCloudSandbox = {
-  readonly id: string
-  readonly name: string
-  readonly provider: CerudenCloudProvider
-  readonly state?: CerudenCloudSandboxState
-  readonly status?: CerudenCloudSandboxState
-  readonly region?: string
-  readonly repoUrl?: string | null
-  readonly pairingUri?: string
-  readonly keyFingerprint?: string
-  readonly qrDataUrl?: string
-  readonly endpointUrl?: string
-}
-
-export type CerudenCloudStatus = {
-  readonly ready: boolean
-  readonly defaultProvider?: CerudenCloudProvider
-  readonly activeProvider?: CerudenCloudProvider
-  readonly sandboxes: readonly CerudenCloudSandbox[]
-  readonly error?: string
-}
-
-export type CerudenCloudBridge = {
-  readonly getStatus: () => Promise<CerudenCloudStatus>
-  readonly createSandbox: (args: {
-    readonly name: string
-    readonly repoUrl?: string
-    readonly region?: string
-    readonly provider?: CerudenCloudProvider
-  }) => Promise<unknown>
-  readonly stopSandbox: (id: string) => Promise<unknown>
-}
-
 export const FALLBACK_CERUDEN_RUNNERS: readonly CerudenRunnerCatalogEntry[] = [
   {
     id: 'ollama',
@@ -170,19 +127,6 @@ export function getCerudenHygieneApi(): CerudenHygieneBridge | null {
     return null
   }
   return sub as CerudenHygieneBridge
-}
-
-export function getCerudenCloudApi(): CerudenCloudBridge | null {
-  const sub = readCerudenSubApi('cloud')
-  if (
-    !sub ||
-    typeof sub.getStatus !== 'function' ||
-    typeof sub.createSandbox !== 'function' ||
-    typeof sub.stopSandbox !== 'function'
-  ) {
-    return null
-  }
-  return sub as CerudenCloudBridge
 }
 
 export function extractYamlPayload(result: unknown): string {

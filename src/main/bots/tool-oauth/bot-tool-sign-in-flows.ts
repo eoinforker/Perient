@@ -23,9 +23,7 @@ import {
 import { englishTranslate } from '../../../shared/i18n/english-translate'
 import { getRuntimeDesktopSurface } from '../../runtime/construction/runtime-desktop-surface'
 import { beginBotToolSignIn, type BotToolSignInAttempt } from './bot-tool-oauth-sign-in'
-import { getBotToolSignInBrowser, setBotToolSignInBrowser } from './bot-tool-sign-in-browser-slot'
-
-export { setBotToolSignInBrowser }
+import { getBotToolSignInBrowser } from './bot-tool-sign-in-browser-slot'
 
 export const BOT_TOOL_CALLBACK_PATH = '/callback'
 
@@ -306,17 +304,4 @@ export async function connectBotToolSignIn(
 /** How the tool's latest Connect stands; idle when none ran since Ceruden started. */
 export function botToolSignInProgress(key: BotToolOAuthKey): BotToolSignInProgress {
   return flows.get(flowKey(key))?.progress ?? { state: 'idle' }
-}
-
-/** Ends the tool's Connect if it still waits on the browser. */
-export function cancelBotToolSignIn(key: BotToolOAuthKey, attemptId?: string): void {
-  const flow = flows.get(flowKey(key))
-  if (
-    flow &&
-    !flow.completing &&
-    (attemptId === undefined ||
-      (flow.progress.state === 'waiting' && flow.progress.attemptId === attemptId))
-  ) {
-    flow.controller.abort()
-  }
 }

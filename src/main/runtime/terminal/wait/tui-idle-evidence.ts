@@ -103,7 +103,7 @@ export function hasSustainedTitleIdle(
 }
 
 /** Why paint too: a shell auto-title names the agent at exec, so a slow boot that has drawn
- *  nothing yet is quiet under its name long before its composer exists (STA-2380). */
+ *  nothing yet is quiet under its name long before its composer exists. */
 function hasQuietPaintedOutput(
   record: TuiIdleEvidenceRecord,
   quiescenceMs: number,

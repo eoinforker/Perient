@@ -22,11 +22,9 @@ import { wslMoveOrchestratorAnswerOf } from '../../../../shared/wsl-move/wsl-mov
 export { withWslMoveOrchestratorState } from './wsl-move-orchestrator-record-state'
 export {
   WSL_MOVE_ORCHESTRATOR_BACKOFF_MS,
-  WSL_MOVE_ORCHESTRATOR_DEFERRED_RECHECK_MS,
   WSL_MOVE_ORCHESTRATOR_MAX_ATTEMPTS,
   WSL_MOVE_ORCHESTRATOR_NOT_NOW_MS,
-  WSL_MOVE_ORCHESTRATOR_UNCOUNTED_RETRY_MS,
-  WSL_MOVE_ORCHESTRATOR_UNCOUNTED_WAIT_LIMIT
+  WSL_MOVE_ORCHESTRATOR_UNCOUNTED_RETRY_MS
 } from './wsl-move-orchestrator-failures'
 
 export function newWslMoveOrchestratorRecord(

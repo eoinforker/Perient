@@ -98,7 +98,7 @@ export type {
   LinearIssueTaskUpdateResult,
   LinearSaveIssueResult
 } from './agent-result-types'
-export type { LinearIssueActivityEntry, LinearIssueActivityValue } from './issue-activity'
+export type { LinearIssueActivityEntry } from './issue-activity'
 export type { LinearInlineMedia } from './inline-media'
 export type { LinearMcpIssueListRequest, LinearMcpIssueListResult } from './mcp-issue-list'
 export type {

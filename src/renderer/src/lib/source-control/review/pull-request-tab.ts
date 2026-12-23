@@ -19,8 +19,6 @@ import {
 import { useChecksPanelTerminalWorktree } from '@/components/right-sidebar/checks-panel/refresh/use-checks-panel-terminal-worktree'
 import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import {
-  buildRestoredPullRequestOpenFile,
-  PULL_REQUEST_TAB_ID_SUFFIX,
   pullRequestTabId,
   pullRequestTabWorktreeId
 } from '@/store/slices/editor/tabs/editor-tab-content-type'
@@ -32,12 +30,7 @@ import { getWorktreeGitIdentityDisplay } from '../../../../../shared/worktree/ro
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { translate } from '@/i18n/i18n'
 
-export {
-  buildRestoredPullRequestOpenFile,
-  PULL_REQUEST_TAB_ID_SUFFIX,
-  pullRequestTabId,
-  pullRequestTabWorktreeId
-}
+export { pullRequestTabId }
 
 export type PullRequestTabFocusTarget = 'checks' | 'activity' | `check:${string}`
 

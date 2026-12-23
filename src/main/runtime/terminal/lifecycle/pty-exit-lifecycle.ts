@@ -305,7 +305,7 @@ export abstract class CerudenRuntimeWithOnPtyExit extends RuntimeTerminalWorkerM
         exitedSurfaces.push({ handle: leafHandle, paneKey: `${leaf.tabId}:${leaf.leafId}` })
       }
     }
-    // Tab close can remove graph leaves before exit; settle dispatches through surviving PTY handle/pane identity too (STA-4603).
+    // Tab close can remove graph leaves before exit; settle dispatches through surviving PTY handle/pane identity too.
     const handle = this.handleByPtyId.get(ptyId)
     if (handle && !exitedSurfaces.some((surface) => surface.handle === handle)) {
       exitedSurfaces.push({ handle, paneKey: closedPane?.paneKey ?? this.paneOfPty(pty).paneKey })

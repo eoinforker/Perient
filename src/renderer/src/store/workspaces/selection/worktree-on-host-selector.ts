@@ -7,7 +7,7 @@ import { worktreeCopyOwnerKey } from '../../slices/worktrees/metadata/worktree-c
 import { findSoleHostCopy } from '../../../../../shared/worktree/host-qualified-identity'
 
 /**
- * The one copy of `worktreeId` on `hostId` (STA-4343). Ids repeat across hosts, so a lookup that
+ * The one copy of `worktreeId` on `hostId`. Ids repeat across hosts, so a lookup that
  * still matches two copies answers undefined instead of first-wins; callers refuse rather than guess.
  */
 export function getWorktreeOnHostFromState(

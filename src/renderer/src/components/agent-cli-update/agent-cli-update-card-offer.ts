@@ -29,10 +29,6 @@ const onStorage = (event: StorageEvent): void => {
   }
 }
 
-export function agentCliUpdateCardMemoryRev(): number {
-  return memoryWriteRev
-}
-
 /** One CLI release on one host. */
 export function agentCliUpdateOfferKey(row: AgentCliUpdateRow): string | null {
   return row.update ? `${row.hostKey}\n${row.agent}\n${row.update.latestVersion}` : null

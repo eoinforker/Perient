@@ -4,7 +4,6 @@ import type {
 } from '../../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
 import type { PRInfo } from '../../../../shared/github/pull-requests/pull-request-types'
 import { prChecksDone } from '../../../../shared/github/pull-requests/refresh/pr-quiet-refresh'
-export { prChecksDone } from '../../../../shared/github/pull-requests/refresh/pr-quiet-refresh'
 import {
   getPRAutoRefreshCadence,
   reviewRefreshIntervalMs,
@@ -94,12 +93,6 @@ export function prWatchPlanDueAt(plan: Exclude<PRWatchPlan, { kind: 'failure' }>
   }
   const interval = reviewRefreshIntervalMs(plan.pr, prWatchCadence())
   return interval === null ? null : plan.at + interval
-}
-
-/** A watch's next read: the background cadence, or none once the PR has settled. */
-export function prWatchNextDueAt(outcome: PRRefreshOutcome): number | null {
-  const plan = prWatchReadPlan(outcome)
-  return plan && prWatchPlanDueAt(plan)
 }
 
 /** A new watch keeps the earliest due time; a read from elsewhere only defers a queued one. The

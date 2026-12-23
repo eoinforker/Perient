@@ -203,7 +203,7 @@ function googleCookiesSkippedMessage(execution: BrowserCookieImportExecution): s
   )
 }
 
-// Skipped partitioned cookies are not downgraded to unpartitioned; warn about loss beyond the success count (STA-4300).
+// Skipped partitioned cookies are not downgraded to unpartitioned; warn about loss beyond the success count.
 function partitionSkippedImportMessage(summary: BrowserCookieImportSummary): string | null {
   if (!summary.partitionSkippedCookies) {
     return null

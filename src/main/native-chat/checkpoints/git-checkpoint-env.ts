@@ -4,8 +4,6 @@ import { PATHSPEC_MODE_RESET_GIT_ENV } from '../../git/command-runner/git-enviro
 import { parseWslPath } from '../../wsl/filesystem/unc-path-access'
 
 export const CHECKPOINT_REFS_PREFIX = 'refs/ceruden/checkpoints'
-export const GIT_INDEX_LOCKED_DETAIL =
-  'Git is busy in this workspace (.git/index.lock is held). Wait for the other Git operation to finish and try again.'
 
 export const CHECKPOINT_INDEX_CONFIG = [
   '-c',

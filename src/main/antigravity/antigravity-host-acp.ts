@@ -134,16 +134,6 @@ export function forgetAntigravityHostAcpChecks(): void {
   answersChanged()
 }
 
-/** Rises when checks are forgotten or a recheck answers differently, so remembered choices retire. */
-export function antigravityHostAcpChecksRevision(): number {
-  return answersRevision
-}
-
-export function onAntigravityHostAcpAnswersChanged(listener: () => void): () => void {
-  answerListeners.add(listener)
-  return () => answerListeners.delete(listener)
-}
-
 type ProbeInput = Pick<
   AcpHostBackendInput,
   'command' | 'prefixArgs' | 'env' | 'envToDelete' | 'homePath' | 'stateDirectory'

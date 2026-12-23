@@ -50,9 +50,7 @@ import {
 } from './composio-api-errors'
 
 export {
-  ComposioKeyRejectedError,
   ComposioKeyScopeError,
-  ComposioLimitError,
   ComposioNeedsOwnSignInError,
   ComposioUnavailableError
 } from './composio-api-errors'

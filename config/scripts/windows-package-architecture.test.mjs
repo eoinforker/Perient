@@ -69,23 +69,16 @@ describe('Windows package architecture', () => {
     expect(customEnv.ELECTRON_BUILDER_7Z_FILTER).toBe('BCJ')
   })
 
-  it('configures dual bridge publisherName for release builds and omits it on unsigned dev channels', () => {
+  it('trusts only our own publisherName for release builds and omits it on unsigned dev channels', () => {
     const releaseConfig = loadBuilderConfigWithEnv({})
-    expect(releaseConfig.win.signtoolOptions.publisherName).toEqual([
-      'SignPath Foundation',
-      'Ceruden'
-    ])
+    expect(releaseConfig.win.signtoolOptions.publisherName).toEqual(['Ceruden'])
     expect(releaseConfig.win.verifyUpdateCodeSignature).toBeUndefined()
 
-    // Prove electron-updater's CN-only comparison matches both SignPath and the Azure certificate subject.
-    const signPathSubject = parseDn(
-      'CN=SignPath Foundation, O=SignPath Foundation, L=Lewes, S=Delaware, C=US'
-    )
-    const azureSubject = parseDn('CN=Ceruden, O=Ceruden, L=San Francisco, S=California, C=US')
+    // electron-updater compares only the CN when the name is not a full DN.
+    const subject = parseDn('CN=Ceruden, O=Ceruden, L=San Francisco, S=California, C=US')
     const publishers = releaseConfig.win.signtoolOptions.publisherName
     expect(publishers.every((name) => parseDn(name).size === 0)).toBe(true)
-    expect(publishers.includes(signPathSubject.get('CN'))).toBe(true)
-    expect(publishers.includes(azureSubject.get('CN'))).toBe(true)
+    expect(publishers.includes(subject.get('CN'))).toBe(true)
 
     for (const devEnv of [
       { CERUDEN_WIN_HOURLY: '1', CERUDEN_HOURLY_BUILD_VERSION: '1.4.306-hourly.202612110100' },

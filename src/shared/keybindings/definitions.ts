@@ -70,7 +70,6 @@ const DEFINITION_IDS = new Set<KeybindingActionId>(
 )
 
 export {
-  DIGIT_INDEX_ACTION_IDS,
   DIGIT_INDEX_KEY_PATTERN,
   isDigitIndexActionId,
   getKeybindingPlatform

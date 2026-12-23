@@ -73,8 +73,6 @@ function withMirrorDistro(
   return distro ? { ...settings, wslMirrorDistro: distro } : settings
 }
 
-export { normalizeRetirableGeneratedName } from './retirable-generated-name'
-
 /** Failed sparse rollback can leave the rejected create's path occupied. */
 export function failedWorktreeCreationNeedsRetirement(error: unknown): boolean {
   return (

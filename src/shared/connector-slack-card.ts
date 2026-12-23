@@ -6,18 +6,11 @@ import {
   codePointLength,
   SLACK_CARD_BLOCK_TYPES,
   SLACK_CARD_LIMITS,
-  SLACK_CARD_SERIES_CHART_KINDS,
   trimmedString
 } from './connector-slack-card-limits'
 import { SlackCardBlockSchema, type SlackCardBlock } from './connector-slack-card-schema'
 
-export {
-  SLACK_CARD_BLOCK_TYPES,
-  SLACK_CARD_LIMITS,
-  SLACK_CARD_SERIES_CHART_KINDS,
-  SlackCardBlockSchema,
-  type SlackCardBlock
-}
+export { SLACK_CARD_LIMITS, type SlackCardBlock }
 
 const BLOCK_TYPE_LIST = SLACK_CARD_BLOCK_TYPES.join(', ')
 

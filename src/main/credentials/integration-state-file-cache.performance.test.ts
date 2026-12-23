@@ -1,4 +1,4 @@
-// Perf contract (STA-18400): concurrent cold misses each read and indexed the whole file (the shared MCP
+// Perf contract: concurrent cold misses each read and indexed the whole file (the shared MCP
 // server lookup builds a name index per read), so a burst of C requests after a change did C reads.
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { stat } from 'node:fs/promises'

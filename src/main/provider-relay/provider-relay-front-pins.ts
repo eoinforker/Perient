@@ -42,7 +42,7 @@ export function providerRelayFrontSpawnToken(
 /**
  * Launches whose tools were handed a daemon start's tool relay front: that start is the only one
  * the agent may run under, so it never holds an address another start's exit could free. Keyed by
- * launch, so two overlapping launches of one chat never take or clear each other's (STA-19403).
+ * launch, so two overlapping launches of one chat never take or clear each other's.
  */
 const pins = new Map<string, Pin>()
 /** Each chat's pinned launches, so a chat-wide refusal reads only its own. */

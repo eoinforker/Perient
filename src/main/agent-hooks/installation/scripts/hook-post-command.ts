@@ -8,11 +8,7 @@ import {
   resolveEndpointCurlConfigLines
 } from './posix-hook-curl-config'
 
-export {
-  buildPosixFormHookPostCommand,
-  posixCurlCommand,
-  type PosixFormHookPostOptions
-} from './posix-hook-curl-config'
+export { buildPosixFormHookPostCommand } from './posix-hook-curl-config'
 
 const PACK_HOOK_METADATA = `printf '%s\\037%s\\037%s\\037%s\\037%s\\037%s' "$CERUDEN_PANE_KEY" "$CERUDEN_TAB_ID" "$CERUDEN_AGENT_LAUNCH_TOKEN" "$CERUDEN_WORKTREE_ID" "$CERUDEN_AGENT_HOOK_ENV" "$CERUDEN_AGENT_HOOK_VERSION" | base64 | tr -d '\\n'`
 

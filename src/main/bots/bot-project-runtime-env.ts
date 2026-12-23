@@ -7,7 +7,7 @@ import {
 } from '../runtime/project-context/project-runtime-context-resolver'
 import { withBotTurnDeadlineEnv, type BotTurnDeadlineOptions } from './ceruden-bot-governance'
 
-export { withBotTurnDeadlineEnv, type BotTurnDeadlineOptions }
+export { withBotTurnDeadlineEnv }
 
 export type BotProjectRuntimeEnvStore = Partial<ProjectRuntimeContextStore>
 

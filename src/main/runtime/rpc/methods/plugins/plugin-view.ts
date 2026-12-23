@@ -8,9 +8,7 @@ import {
   PluginShotReplayParams
 } from '../../../../../shared/rpc-contract/plugins/plugins-params'
 
-import { resolvePluginViewForRpc, setPluginViewForRpc } from './plugin-rpc-slots'
-
-export { setPluginViewForRpc }
+import { resolvePluginViewForRpc } from './plugin-rpc-slots'
 
 async function requirePluginView(): Promise<PluginViewDesktop> {
   const view = await resolvePluginViewForRpc()

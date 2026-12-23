@@ -1,5 +1,4 @@
 import type { AgentJournalRenderItem } from '../../../shared/agent-session/journal/agent-session-journal-types'
-import type { JournalContinuedPayload } from './journal-reads'
 
 // Rows under this size carry their whole text; a larger tool output or patch streams in byte chunks.
 export const CONTINUED_ROW_BYTES = 64 * 1024
@@ -196,44 +195,4 @@ export function continuedPayload(item: AgentJournalRenderItem, field: 'output' |
     : body.kind === 'tool-call'
       ? body.output
       : undefined
-}
-
-/** A text restored from its row's blob is cut as EXPORT_PAYLOAD cuts an inline one. */
-export function cutStoredContinuedField(
-  item: AgentJournalRenderItem,
-  /** The restored row's UTF-8 JSON, which is what octet_length measures for an inline row. */
-  restoredBytes: number | null
-): Pick<JournalContinuedPayload, 'field' | 'bytes'> | null {
-  if (restoredBytes !== null && restoredBytes <= CONTINUED_ROW_BYTES) {
-    return null
-  }
-  const field = item.body.kind === 'diff' ? 'patch' : 'output'
-  const payload = continuedPayload(item, field)
-  if (!payload) {
-    return null
-  }
-  const text = Buffer.from(payload.head, 'utf8')
-  // A marker from before recorded lengths is measured on the restored item.
-  if (
-    text.length <= CONTINUED_TEXT_BYTES ||
-    (restoredBytes === null &&
-      Buffer.byteLength(JSON.stringify(item), 'utf8') <= CONTINUED_ROW_BYTES)
-  ) {
-    return null
-  }
-  payload.head = `${text.subarray(0, EXCERPT_BYTES).toString('utf8')}\n…\n${text.subarray(-EXCERPT_BYTES).toString('utf8')}`
-  return { field, bytes: text.length }
-}
-
-export function takeContinuedField(
-  item: AgentJournalRenderItem
-): Pick<JournalContinuedPayload, 'field' | 'bytes'> | null {
-  const { body } = item
-  const payload = body.kind === 'tool-call' ? body.output : body.kind === 'diff' ? body.patch : null
-  if (!payload || !('continued' in payload)) {
-    return null
-  }
-  const bytes = Number(payload.continued)
-  delete payload.continued
-  return { field: body.kind === 'diff' ? 'patch' : 'output', bytes }
 }

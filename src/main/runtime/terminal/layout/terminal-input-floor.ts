@@ -36,7 +36,7 @@ export abstract class CerudenRuntimeWithMarkPtyLivenessUnverifiable extends Ceru
     this.rememberPtyLivenessVerdict(ptyId, { status: 'live', ptyIds: [ptyId] })
   }
 
-  /** Record stop intent before killing: provider exit codes cannot distinguish operator closes from agent death (STA-4603). */
+  /** Record stop intent before killing: provider exit codes cannot distinguish operator closes from agent death. */
   markPtyStopRequested(ptyId: string): void {
     this.stopRequestedPtyIds.add(ptyId)
   }

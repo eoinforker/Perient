@@ -15,8 +15,6 @@ import type { WslMoveBrowserCookieCopyDependencies } from '../desktop-state/wsl-
 import { runAsWslBridgeMove } from '../../../wsl/host-lifecycle/wsl-bridge-offline'
 import { ensureWslMoveStartupRegistered } from './wsl-move-registration'
 
-export { ensureWslMoveStartupRegistered }
-
 /**
  * Resolves once interrupted moves are reset or finished; the core's startup waits on it, bounded.
  * The browser sessions live in main, so the caller supplies the cookie copy's access to them.

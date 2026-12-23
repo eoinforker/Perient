@@ -1,7 +1,7 @@
 import { runProcessSync } from '@ceruden/process-host'
 import type { SecretServiceCollectionState } from './linux-keyring-backend-selection'
 
-/** Read Locked, and open a password-less collection, without prompting in a killable child: synchronous safeStorage can hang 76s with no prompter (STA-5765). Missing gdbus/service/alias or timeout yields unavailable, preserving Chromium choice. */
+/** Read Locked, and open a password-less collection, without prompting in a killable child: synchronous safeStorage can hang 76s with no prompter. Missing gdbus/service/alias or timeout yields unavailable, preserving Chromium choice. */
 
 const PROBE_TIMEOUT_MS = 1_500
 /** gdbus takes seconds; keep it under our own kill so gdbus reports the error itself. */

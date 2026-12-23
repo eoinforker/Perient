@@ -26,7 +26,7 @@ export function ensureBoundTerminalSlice(
   return ensureBoundTerminalSliceWithRunner(slice, boundScope, managerEnv, run)
 }
 
-export { ensureBoundTerminalSliceAsync, type TerminalScopeAsyncRunner, type TerminalScopeRunner }
+export { ensureBoundTerminalSliceAsync, type TerminalScopeAsyncRunner }
 import {
   enforcedTerminalMemoryLimits,
   requestedTerminalMemoryLimits,

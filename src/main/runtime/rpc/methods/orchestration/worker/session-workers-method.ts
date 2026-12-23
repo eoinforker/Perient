@@ -43,11 +43,10 @@ import {
   filterDispatchFleetStatusRows,
   hasPendingQuestion,
   projectSessionWorker,
-  sessionWorkerActivity,
-  workerResultSummary
+  sessionWorkerActivity
 } from './session-worker-projection'
 
-export { hasPendingQuestion, sessionWorkerActivity, workerResultSummary }
+export { hasPendingQuestion, sessionWorkerActivity }
 
 export const ORCHESTRATION_SESSION_WORKERS_METHODS = [
   defineOrchestrationMethod({

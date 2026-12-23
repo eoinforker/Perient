@@ -31,14 +31,11 @@ import { readHostMessage } from './declarative-host-messages'
 import { createPanelContext } from './declarative-panel-context'
 import { createHydratedPersistence } from './declarative-hydration-persistence'
 
-export type { CerudenWireNode } from './declarative-evaluate'
 export type {
   CerudenBridge,
   CerudenColorScheme,
   CerudenDeclarativeRuntime,
   CerudenDisposable,
-  CerudenPanelContext,
-  CerudenPanelModule,
   CerudenRuntimeOptions,
   CerudenTheme
 } from './declarative-runtime-types'

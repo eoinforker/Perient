@@ -82,7 +82,7 @@ export async function removeWorkspaceCleanupCandidates(
   const keptReplacementFolders: WorkspaceCleanupKeptReplacementFolder[] = []
   const preservedBranches: PreservedBranchCleanup[] = []
 
-  // Carry confirmed owner throughout removal; re-deriving from active workspace can select a same-ID twin (STA-4343).
+  // Carry confirmed owner throughout removal; re-deriving from active workspace can select a same-ID twin.
   const targets = resolveWorkspaceCleanupRemovalTargets(
     worktreeIds,
     get(),

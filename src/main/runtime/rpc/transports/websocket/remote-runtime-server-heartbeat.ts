@@ -1,7 +1,7 @@
 import type { WebSocket } from 'ws'
 import { startSpan } from '../../../../observability/tracer'
 
-// Cellular/Tailscale loss may swallow one pong (STA-3320); require consecutive misses. Three matches web-client tolerance after initial grace.
+// Cellular/Tailscale loss may swallow one pong; require consecutive misses. Three matches web-client tolerance after initial grace.
 const MISSED_PROBE_LIMIT = 3
 
 export class RemoteRuntimeServerHeartbeat {

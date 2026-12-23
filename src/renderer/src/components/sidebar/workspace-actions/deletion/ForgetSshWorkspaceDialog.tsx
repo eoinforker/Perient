@@ -97,7 +97,7 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
       resolution.kind === 'not-ssh' ? null : toSshExecutionHostId(resolution.targetId)
   }
 
-  // Why (STA-11912): a replacement at the same host and id must not inherit this confirmation.
+  // Why: a replacement at the same host and id must not inherit this confirmation.
   const selectedIdentities = readWorktreeDeleteIdentities(modalData.worktreeDeleteIdentities)
   const isSelectedWorkspaceCurrent = (): boolean => {
     if (selectedIdentities.length !== 1) {

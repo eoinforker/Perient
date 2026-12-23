@@ -281,7 +281,7 @@ export class RuntimeTerminalIdlePolls {
    *  process never draws: `claude --help | less` leaves Claude's name over a pager. Read the quiet
    *  foreground once per quiet stretch; when it is a known non-agent, the paint gate reads it on the
    *  re-sample and the any-byte rule decides. Launched or foreground-recognized agents never pay
-   *  this read (STA-14925). */
+   *  this read. */
   private async readTitleOnlyQuietForeground(
     entry: IdlePollEntry,
     sample: IdlePollSample,

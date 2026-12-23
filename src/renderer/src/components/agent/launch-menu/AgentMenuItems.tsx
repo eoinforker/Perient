@@ -41,7 +41,7 @@ import {
   type QuickLaunchAgentMenuItemsProps
 } from './use-tab-agent-menu-launch'
 
-export { useTabAgentMenuLaunch, type QuickLaunchAgentMenuItemsProps }
+export { useTabAgentMenuLaunch }
 export { AgentMenuLoadingRows }
 
 function QuickLaunchAgentMenuItemsInner(props: QuickLaunchAgentMenuItemsProps): React.JSX.Element {

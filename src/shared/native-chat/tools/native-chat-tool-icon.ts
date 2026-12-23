@@ -3,7 +3,6 @@ import type { NativeChatMcpIdentity } from './native-chat-tool-identity'
  * Glyphs are decorative: render the identifying tool word alongside them, never alone. */
 import { EDIT_TOOL_NAMES } from './native-chat-diff'
 import { isCommandToolName } from './native-chat-tool-activity'
-import { toolInputCommand } from './native-chat-tool-summary'
 import { nativeChatFullCommand } from './native-chat-tool-input-text'
 import { parseCerudenBrowserCommand } from '../../browser/automation/ceruden-browser-cli-commands'
 
@@ -175,10 +174,4 @@ export function nativeChatToolRunIconName(
     return null
   }
   return NATIVE_CHAT_TOOL_ICON_NAMES[nativeChatToolRunCategory(calls) ?? 'other']
-}
-
-/** Mobile terminal/wrench classification needs input: Codex read/search/list shell rows can share lowercased names with non-shell Claude tools.
- * The retained raw command proves shell execution; Claude Read carries a path only. */
-export function isShellActivityToolCall(call: { name: string; input?: unknown }): boolean {
-  return isCommandToolName(call.name) || toolInputCommand(call.input) !== null
 }

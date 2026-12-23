@@ -47,7 +47,6 @@ import {
   detectInstalledAgents,
   type InstalledAgentDetectionOptions
 } from './installed-agent-detection'
-export { detectAgentCommandsOnHost } from './agent-command-detection'
 export {
   detectInstalledAgents,
   detectInstalledAgentsWithShellPathHydration

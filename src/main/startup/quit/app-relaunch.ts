@@ -18,12 +18,6 @@ export function setBeforeRelaunchHook(hook: (() => void | Promise<void>) | undef
   beforeRelaunchHook = hook
 }
 
-/** Restart through normal quit so daemon terminals survive for reattachment; main-owned prompts share this with app:restart. */
-export async function restartApp(reason: AppRelaunchReason): Promise<void> {
-  relaunchApp(reason)
-  await quitForRegisteredRelaunch()
-}
-
 /** Second half of restartApp, for callers that registered their relaunch already. */
 export async function quitForRegisteredRelaunch(): Promise<void> {
   await runBeforeRelaunchCleanup(beforeRelaunchHook)

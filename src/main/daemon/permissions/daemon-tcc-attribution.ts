@@ -31,7 +31,7 @@ function getMacDaemonTccAttributionCacheKey(
   }
 }
 
-/** Legacy forked daemons use the spawning app as their TCC grant subject (STA-3491). */
+/** Legacy forked daemons use the spawning app as their TCC grant subject. */
 export async function getMacDaemonTccAttributionHealth(
   runtimeDir: string,
   socketPath: string,

@@ -27,7 +27,7 @@ export function getWorkspaceCleanupCandidateHostId(
   )
 }
 
-/** Require proven host ownership for removal. Old unqualified rows return null and must fail closed; guessing can delete another host’s uncommitted work (STA-4343). */
+/** Require proven host ownership for removal. Old unqualified rows return null and must fail closed; guessing can delete another host’s uncommitted work. */
 export function resolveWorkspaceCleanupRemovalHostId(
   candidate: WorkspaceCleanupHostFacts
 ): ExecutionHostId | null {
@@ -51,11 +51,4 @@ export function getWorkspaceCleanupCandidateIdentity(
     getWorkspaceCleanupCandidateHostId(candidate),
     candidate.worktreeId
   )
-}
-
-export function getWorkspaceCleanupIdentityWorktreeId(identity: string): string {
-  const separatorIndex = identity.indexOf(WORKSPACE_CLEANUP_IDENTITY_SEPARATOR)
-  return separatorIndex === -1
-    ? identity
-    : identity.slice(separatorIndex + WORKSPACE_CLEANUP_IDENTITY_SEPARATOR.length)
 }

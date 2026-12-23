@@ -34,16 +34,9 @@ import {
   botChatMailReach,
   botChatMailReachNow,
   botChatTakingMail,
-  botChatTakingMailNow,
-  type BotChatMailReach
+  botChatTakingMailNow
 } from './bots-chat-reach'
-export {
-  botChatMailReach,
-  botChatMailReachNow,
-  botChatTakingMail,
-  botChatTakingMailNow,
-  type BotChatMailReach
-}
+export { botChatMailReach, botChatMailReachNow, botChatTakingMail, botChatTakingMailNow }
 import { refuseUndeliverableSessionRecipientWith } from './orchestration/messaging/session-recipient'
 import { namedOrCallerBot } from './bots-caller-bot'
 import { botShareScopeOf } from '../../../bots/team-share/bot-share-chats'

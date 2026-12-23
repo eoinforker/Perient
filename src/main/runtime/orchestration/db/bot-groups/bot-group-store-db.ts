@@ -21,7 +21,7 @@ import {
 } from './bot-group-reply-intents-db'
 import { botGroupReplyDbMethods, ensureBotGroupReplyTables } from './bot-group-posted-replies-db'
 
-export type { PendingGroupTurn, UnreadBotGroupRoomMailRow } from './bot-group-messages-db'
+export type { PendingGroupTurn } from './bot-group-messages-db'
 export type BotGroupLatestOrder = { post: number } | { after: number; reply: number; tie?: number }
 
 const KEPT_FIELDS = [

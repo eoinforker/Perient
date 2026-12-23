@@ -8,7 +8,7 @@ import type { MobileSocketWiring } from '../../rpc/mobile/mobile-socket-wiring'
 import type { RelayAssignment } from '../director/relay-http-client'
 import { RelayControlOrigin } from './relay-control-origin'
 
-// STA-16064: ws dispatches every frame of one TCP read before any microtask runs, so a conn-open
+// Ws dispatches every frame of one TCP read before any microtask runs, so a conn-open
 // that shares a read with host-hello-ack reaches the origin before `await control.connect()`
 // resumes and activates that control. The data dial must still use that control's path and
 // generation.

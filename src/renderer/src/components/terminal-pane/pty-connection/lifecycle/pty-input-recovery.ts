@@ -30,7 +30,7 @@ export function installPtyInputRecovery(session: ConnectPanePtySession): void {
     }
     const storePtyId = useAppStore.getState().ptyIdsByTabId?.[session.deps.tabId]?.[0] ?? null
     const undeliverablePtyId = session.transport.getPtyId() ?? storePtyId
-    // Local main can prove local/SSH liveness but owns no remote-runtime registry; use the remote host’s rejection instead of fabricated local absence (STA-2830).
+    // Local main can prove local/SSH liveness but owns no remote-runtime registry; use the remote host’s rejection instead of fabricated local absence.
     const hostRejectedRemoteInput = providerRejected && isRemoteRuntimePtyId(undeliverablePtyId)
     void requestTerminalPaneRecovery({
       tabId: session.deps.tabId,

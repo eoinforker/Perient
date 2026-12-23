@@ -277,7 +277,7 @@ export function withClosedServeBrowserTab(
     {
       type: 'closeTabs',
       workspace: worktreeId,
-      // Why (STA-11998): closeTabs takes the tab-bar id, which a window-saved tab keeps apart.
+      // Why: closeTabs takes the tab-bar id, which a window-saved tab keeps apart.
       tabIds: [savedBrowserTabEntryId(session, worktreeId, saved.tabId)],
       force: true
     },

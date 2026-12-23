@@ -4,15 +4,10 @@ import { z } from 'zod'
 import { waitForPromiseWithSignal } from '../../shared/concurrency/abort-signal-reason'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 import { getMainHttpClient } from '../network/http-client'
-import {
-  fetchGrokUnifiedLatest,
-  grokUnifiedFeed,
-  grokUnifiedPointer,
-  type GrokUnifiedFeed
-} from './grok-unified-release'
+import { fetchGrokUnifiedLatest, grokUnifiedFeed, grokUnifiedPointer } from './grok-unified-release'
 import { grokUpdateCheckRelease, invalidateGrokUpdateChecks } from './grok-update-check'
 
-export { grokUnifiedFeed, grokUnifiedPointer, type GrokUnifiedFeed }
+export { grokUnifiedFeed, grokUnifiedPointer }
 import { fetchGitHubPublicApiJson } from '../github/api/github-release-fetch'
 import {
   CLAUDE_MANAGED_RUNTIME,

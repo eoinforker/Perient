@@ -15,7 +15,6 @@ import {
 } from './runtime-agent-sender-history-triggers'
 import { AgentSenderLineageGraph } from './runtime-agent-sender-lineage'
 import {
-  AGENT_SENDER_PANE_READS,
   holdsWorker,
   readWorkerHistoryLineageDispatches,
   readWorkerHistoryOwnedResources,
@@ -25,8 +24,6 @@ import {
   type WorkerHistoryDispatchRow,
   type WorkerHistoryOwnedResourceRow
 } from './runtime-agent-sender-worker-history-queries'
-
-export { AGENT_SENDER_PANE_READS }
 
 /** An identity (`dispatch:<id>`, or an earlier handle of that worker) located in a live pane. */
 export type AgentSenderWorker = { identity: string; paneKey: string; dispatchActor?: true }

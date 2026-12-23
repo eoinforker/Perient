@@ -55,7 +55,7 @@ async function clearAll(count: number, hostKeepsNotes: boolean) {
   return { ok, reads: idReads(), left: shown(store) }
 }
 
-// PR #51560 (STA-19463): cleanup after a large send scanned every snapshot per note and stalled the renderer.
+// PR #51560: cleanup after a large send scanned every snapshot per note and stalled the renderer.
 it.each([300, 3000])(
   'removes %i delivered notes with id reads linear in the count',
   async (count) => {

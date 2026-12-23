@@ -30,7 +30,7 @@ export type {
 } from './testing-editor-host'
 export type { MockHost, MockHostOptions, MockHostRefusal } from './testing-host'
 export type { HookDecision, TestWorker, WorkerModule } from './testing-worker'
-export type { TestPanel, PanelIssue, PersistedState } from './testing-panel'
+export type { TestPanel, PanelIssue } from './testing-panel'
 export type { TestElement, TestQuery, TreeSnapshot } from './testing-tree'
 
 /** The nearest ceruden-plugin.json, from the working directory up; null when there is none. */

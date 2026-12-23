@@ -16,7 +16,7 @@ import {
   holdSocksClientOwnerLookup
 } from './remote-browser-socks-client-owner'
 
-// STA-18499: on macOS a client that left while its owner lookup waited still got a full scan ahead
+// On macOS a client that left while its owner lookup waited still got a full scan ahead
 // of live connections. Paired forwards accept paused sockets, which don't see a reset unless they read.
 describe.skipIf(process.platform === 'win32')('macOS owner lookups for departed clients', () => {
   const realPlatform = process.platform
@@ -107,7 +107,7 @@ describe.skipIf(process.platform === 'win32')('macOS owner lookups for departed 
   )
 })
 
-// STA-18556: the departure watch only serves macOS's queued helper; Windows and Linux admissions
+// The departure watch only serves macOS's queued helper; Windows and Linux admissions
 // must not create a controller, register a close listener or start a read for it.
 describe('owner admission off macOS', () => {
   const realPlatform = process.platform

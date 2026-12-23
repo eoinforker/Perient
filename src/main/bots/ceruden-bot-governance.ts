@@ -40,7 +40,7 @@ import type {
   TidyUpDraftGovernanceOptions
 } from './ceruden-bot-governance-types'
 
-export { corroborateMemoryStatements, shouldRunMemoryTidy }
+export { shouldRunMemoryTidy }
 export type {
   BackgroundQuietEvaluationInput,
   BackgroundQuietEvaluationResult,
@@ -297,9 +297,3 @@ export const createCerudenBotGovernance = (
 
 let defaultGovernance = createCerudenBotGovernance()
 export const getDefaultCerudenBotGovernance = (): CerudenBotGovernance => defaultGovernance
-export function resetDefaultCerudenBotGovernance(
-  options?: CerudenBotGovernanceOptions
-): CerudenBotGovernance {
-  defaultGovernance = createCerudenBotGovernance(options)
-  return defaultGovernance
-}

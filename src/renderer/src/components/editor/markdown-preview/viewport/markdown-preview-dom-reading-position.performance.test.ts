@@ -5,7 +5,7 @@ import {
   readMarkdownDomPosition
 } from './markdown-preview-dom-reading-position'
 
-// #71293 (STA-30056) scanned both complete previews on every scrolled draft edit.
+// #71293 scanned both complete previews on every scrolled draft edit.
 it('keeps the visible block across an insertion with bounded source range reads', () => {
   const root = document.createElement('div')
   Object.defineProperty(root, 'clientHeight', { value: 300 })

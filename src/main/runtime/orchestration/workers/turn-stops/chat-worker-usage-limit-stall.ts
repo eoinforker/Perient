@@ -16,10 +16,8 @@ import {
 } from './chat-worker-usage-limit-stall-read'
 
 export {
-  readUsageLimitStall,
   USAGE_LIMIT_STALL_MARGIN_MS,
   USAGE_LIMIT_STALL_STARTUP_DEFER_MS,
-  USAGE_LIMIT_STALL_STARTUP_GRACE_MS,
   USAGE_LIMIT_UNKNOWN_RESET_STALL_MS
 } from './chat-worker-usage-limit-stall-read'
 

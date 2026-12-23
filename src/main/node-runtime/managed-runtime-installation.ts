@@ -43,8 +43,6 @@ export type ManagedRuntimeInstallationDeps = {
 type Run = { id: string; controller: AbortController; committed: boolean } & AutomaticRunFlags
 
 let releasesRevision = 0
-/** Rises whenever an install or removal settles, so answers that read Ceruden's copies retire. */
-export const managedRuntimeReleasesRevision = (): number => releasesRevision
 
 type ReleaseChangeListener = (agent: string, releaseChanged: boolean) => void
 const releaseChangeListeners = new Set<ReleaseChangeListener>()
