@@ -3659,8 +3659,7 @@
       "stateClosed": "닫힘",
       "stateDraft": "초안",
       "stateMerged": "병합됨",
-      "stateOpen": "열림",
-      "unavailable": "체크를 사용할 수 없습니다."
+      "stateOpen": "열림"
     },
     "prSidebarCreateEmptyState": {
       "branchRequired": "PR을 만들기 전에 브랜치를 체크아웃하세요.",

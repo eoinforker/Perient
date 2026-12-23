@@ -3845,8 +3845,7 @@
       "stateClosed": "Закрыт",
       "stateDraft": "Черновик",
       "stateMerged": "Слит",
-      "stateOpen": "Открыт",
-      "unavailable": "Проверки недоступны"
+      "stateOpen": "Открыт"
     },
     "prSidebarCreateEmptyState": {
       "branchNotLinked": "Ветка {{branch}} не связана с открытым PR.",

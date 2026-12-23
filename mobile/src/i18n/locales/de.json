@@ -3657,8 +3657,7 @@
       "stateClosed": "Geschlossen",
       "stateDraft": "Entwurf",
       "stateMerged": "Gemergt",
-      "stateOpen": "Offen",
-      "unavailable": "Checks nicht verfügbar"
+      "stateOpen": "Offen"
     },
     "tab": {
       "updated": "aktualisiert {{time}}",

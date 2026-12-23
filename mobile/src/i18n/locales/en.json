@@ -2415,7 +2415,6 @@
       "passed_other": "{{count}} passed",
       "neutral_one": "{{count}} neutral",
       "neutral_other": "{{count}} neutral",
-      "unavailable": "Checks unavailable",
       "stateOpen": "Open",
       "stateMerged": "Merged",
       "stateDraft": "Draft",

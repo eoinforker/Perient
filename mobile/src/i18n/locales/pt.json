@@ -3751,8 +3751,7 @@
       "stateClosed": "Fechado",
       "stateDraft": "Rascunho",
       "stateMerged": "Mergeado",
-      "stateOpen": "Aberto",
-      "unavailable": "Verificações indisponíveis"
+      "stateOpen": "Aberto"
     },
     "prSidebarCreateEmptyState": {
       "branchNotLinked": "{{branch}} não está vinculada a um PR aberto.",
