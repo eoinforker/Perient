@@ -4865,8 +4865,6 @@
         "6ca6ff404e": "CERUDEN",
         "520304a067": "Logo Ceruden",
         "c1cf168479": "Masquer",
-        "00cee697c1": "Exécutez \"gh auth login\" dans un terminal pour connecter votre compte GitHub.",
-        "9f96d018b7": "GitHub CLI n'est pas authentifiée",
         "73e1ad4282": "Ceruden utilise la GitHub CLI (gh) pour afficher les pull requests, les tickets et les vérifications.",
         "5beaef5f9e": "GitHub CLI n'est pas installée",
         "b673e7cf1b": "Git est requis pour les projets Git, le contrôle de version et la gestion des espaces de travail.",
@@ -4880,8 +4878,7 @@
         "moveUpWorkspace": "Sélectionner l’espace de travail précédent",
         "moveDownWorkspace": "Sélectionner l’espace de travail suivant",
         "installGit": "Installer Git",
-        "installGitHubCli": "Installer GitHub CLI",
-        "learnMore": "En savoir plus"
+        "installGitHubCli": "Installer GitHub CLI"
       },
       "LinearIssueMarkdownDescriptionEditor": {
         "d9c47069ef": "Markdown",
@@ -8628,7 +8625,6 @@
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
           "ef410aa881": "Chemin sur l'hôte",
-          "44637f43bd": "Cible SSH",
           "serverDescription": "Choisissez un hôte SSH auquel {{server}} se connecte, puis saisissez le chemin d’un dépôt Git sur cet hôte.",
           "serverEmpty": "{{server}} n’a pas encore d’hôte SSH.",
           "serverAddHost": "Ajouter un hôte SSH",
@@ -8902,7 +8898,6 @@
           "b79b39d865": "Retirer le projet",
           "removeDescriptionSsh": "Ceci retire uniquement {{name}} d'Ceruden. Ses fichiers restent sur {{host}}, rajoutez cet hôte SSH pour le récupérer.",
           "removeDescriptionLocal": "Ceci retire uniquement {{name}} d'Ceruden. Il est toujours sur votre disque.",
-          "removeDescriptionVmRecipe": "Ceci retire {{name}} d'Ceruden. Sa recette de VM détermine si l'environnement et ses fichiers sont définitivement supprimés.",
           "linkedWorkspaceWarning_one": "{{count}} espace de travail de ce projet sera aussi retiré d'Ceruden.",
           "linkedWorkspaceWarning_other": "{{count}} espaces de travail de ce projet seront aussi retirés d'Ceruden.",
           "linkedWorkspaceWarning_many": "{{count}} espaces de travail de ce projet seront aussi retirés d'Ceruden.",
@@ -9476,8 +9471,6 @@
             "create": {
               "state": {
                 "992cfbc44b": "Créer un nouveau worktree pour {{value0}}",
-                "3a70acd808": "Reconnectez la cible SSH avant de créer des espaces de travail pour {{value0}}",
-                "6d022563a8": "Reconnectez la cible SSH avant de créer des espaces de travail",
                 "62e71f2d5d": "Créer un espace de travail pour {{value0}}"
               }
             }
@@ -11808,20 +11801,14 @@
           "moreTargets": "{{count}} de plus"
         },
         "SshPane": {
-          "c0f1c80166": "Aucune cible SSH configurée.",
           "f495689b82": "Échec de l'importation",
           "68c13b4589": "Échec du test",
           "81d08bcddf": "Connexion réussie",
           "a43de1d3ee": "Échec de la déconnexion",
           "e95d5ae10e": "Échec de la connexion",
           "c2a69510e3": "Échec de la suppression de la cible",
-          "a0237eb1ca": "Cible supprimée",
-          "2227ce47b6": "Échec de l'enregistrement de la cible",
-          "f602009125": "Cible ajoutée",
-          "b4ba0ce33d": "Cible mise à jour",
           "4db9afce1c": "Le port doit être compris entre 1 et 65535",
           "0e5aa04161": "Un hôte ou un alias de config SSH est requis",
-          "f1fc50dad2": "Échec du chargement des cibles SSH",
           "0cda732f43": "Échec du test de connexion",
           "syncedServerSingular": "Synchronisation terminée : {{count}} serveur",
           "syncedServerPlural": "Synchronisation terminée : {{count}} serveurs",
@@ -11863,7 +11850,6 @@
           "remove": "Supprimer…"
         },
         "SshTargetDestructiveActions": {
-          "3bb0cf0ee4": "Ceci supprimera la cible et arrêtera tous les terminaux distants actifs.",
           "bulkTitleSingular": "Supprimer {{count}} hôte SSH ?",
           "bulkTitlePlural": "Supprimer {{count}} hôtes SSH ?",
           "bulkDescription": "Masquez ces hôtes dans les sélecteurs d’Ceruden. La synchronisation ne les rétablira pas. Votre ~/.ssh/config reste inchangé.",
@@ -11872,8 +11858,7 @@
           "bulkConnectedSingular": "{{count}} hôte est connecté. Ses terminaux distants seront fermés.",
           "bulkConnectedPlural": "{{count}} hôtes sont connectés. Leurs terminaux distants seront fermés.",
           "remove": "Supprimer",
-          "removing": "Suppression",
-          "916f480036": "Supprimer la cible SSH"
+          "removing": "Suppression"
         },
         "SshTargetForm": {
           "fea9cb402e": "Annuler",
@@ -13736,7 +13721,6 @@
             "237b391f7c": "connexion",
             "8cb870b109": "test",
             "7efd17e816": "ssh",
-            "96ca5d9a0b": "Testez la connectivité vers une cible SSH.",
             "2cd40ba0d0": "hôtes",
             "5220501141": "config",
             "3b12e064a4": "importer",
@@ -13751,8 +13735,7 @@
             "74c6d90d78": "Gérez les hôtes SSH.",
             "53ae83cb55": "Connexions SSH",
             "893c8717f2": "Importer depuis la config SSH",
-            "50416e3809": "Tester la connexion",
-            "004ef87a84": "Ajouter une cible SSH"
+            "50416e3809": "Tester la connexion"
           }
         },
         "tasks": {
@@ -20994,7 +20977,6 @@
         "AutomationsPage": {
           "295698292f": "Relancer",
           "0e110a3469": "Exécutions",
-          "25060635c6": "Ajouter",
           "d207ab4c25": "Partir d'un modèle",
           "15e0bfb13b": "Supprimer",
           "f4612e3f78": "Édition",

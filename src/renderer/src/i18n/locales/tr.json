@@ -5205,8 +5205,6 @@
         "6ca6ff404e": "CERUDEN",
         "520304a067": "Ceruden logosu",
         "c1cf168479": "Gizle",
-        "00cee697c1": "GitHub hesabınızı bağlamak için bir terminalde \"gh auth login\" komutunu çalıştırın.",
-        "9f96d018b7": "GitHub CLI kimlik doğrulaması yapılmamış",
         "73e1ad4282": "Ceruden, pull request'leri, sorunları ve kontrolleri göstermek için GitHub CLI'yi (gh) kullanır.",
         "5beaef5f9e": "GitHub CLI kurulu değil",
         "b673e7cf1b": "Git, Git projeleri, kaynak kontrolü ve çalışma alanı yönetimi için gereklidir.",
@@ -5220,8 +5218,7 @@
         "moveUpWorkspace": "Önceki çalışma alanını seç",
         "moveDownWorkspace": "Sonraki çalışma alanını seç",
         "installGit": "Git'i yükle",
-        "installGitHubCli": "GitHub CLI'yi yükle",
-        "learnMore": "Daha fazla bilgi"
+        "installGitHubCli": "GitHub CLI'yi yükle"
       },
       "LinearIssueMarkdownDescriptionEditor": {
         "d9c47069ef": "Markdown",
@@ -8895,7 +8892,6 @@
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
           "ef410aa881": "Sunucu yolu",
-          "44637f43bd": "SSH hedefi",
           "serverDescription": "{{server}} sunucusunun bağlandığı bir SSH sunucusu seçin ve bu sunucudaki Git reposunun yolunu girin.",
           "serverEmpty": "{{server}} üzerinde henüz SSH sunucusu yok.",
           "serverAddHost": "SSH sunucusu ekle",
@@ -9155,7 +9151,6 @@
           "b79b39d865": "Projeyi Kaldır",
           "removeDescriptionSsh": "Bu işlem yalnızca {{name}} öğesini Ceruden'dan kaldırır. Dosyaları {{host}} üzerinde kalır, geri almak için o SSH sunucusunu yeniden ekleyin.",
           "removeDescriptionLocal": "Bu işlem yalnızca {{name}} öğesini Ceruden'dan kaldırır. Hâlâ diskinizde bulunur.",
-          "removeDescriptionVmRecipe": "Bu işlem {{name}} öğesini Ceruden'dan kaldırır. Ortamın ve dosyalarının kalıcı olarak silinip silinmeyeceğini VM tarifi belirler.",
           "linkedWorkspaceWarning_one": "Bu projedeki {{count}} çalışma alanı da Ceruden'dan kaldırılacak.",
           "linkedWorkspaceWarning_other": "Bu projedeki {{count}} çalışma alanı da Ceruden'dan kaldırılacak.",
           "openTerminalWarning_one": "Bu projedeki {{count}} açık terminal kapatılacak.",
@@ -9709,8 +9704,6 @@
             "create": {
               "state": {
                 "992cfbc44b": "{{value0}} için yeni worktree oluştur",
-                "3a70acd808": "{{value0}} için çalışma alanları oluşturmadan önce SSH hedefine yeniden bağlanın",
-                "6d022563a8": "Çalışma alanları oluşturmadan önce SSH hedefine yeniden bağlanın",
                 "62e71f2d5d": "{{value0}} için çalışma alanı oluştur"
               }
             }
@@ -12034,20 +12027,14 @@
           "moreTargets": "+{{count}} daha"
         },
         "SshPane": {
-          "c0f1c80166": "Yapılandırılmış SSH hedefi yok.",
           "f495689b82": "İçe aktarma başarısız oldu",
           "68c13b4589": "Test başarısız oldu",
           "81d08bcddf": "Bağlantı başarılı",
           "a43de1d3ee": "Bağlantı kesme başarısız oldu",
           "e95d5ae10e": "Bağlantı başarısız oldu",
           "c2a69510e3": "Hedef kaldırılamadı",
-          "a0237eb1ca": "Hedef kaldırıldı",
-          "2227ce47b6": "Hedef kaydedilemedi",
-          "f602009125": "Hedef eklendi",
-          "b4ba0ce33d": "Hedef güncellendi",
           "4db9afce1c": "Port 1 ile 65535 arasında olmalıdır",
           "0e5aa04161": "Sunucu veya SSH yapılandırma takma adı gereklidir",
-          "f1fc50dad2": "SSH hedefleri yüklenemedi",
           "0cda732f43": "Bağlantı testi başarısız oldu",
           "syncedServerSingular": "{{count}} sunucu eşitlendi",
           "syncedServerPlural": "{{count}} sunucu eşitlendi",
@@ -12089,7 +12076,6 @@
           "remove": "Kaldır…"
         },
         "SshTargetDestructiveActions": {
-          "3bb0cf0ee4": "Bu işlem, hedefi kaldırır ve etkin uzak terminalleri sonlandırır.",
           "bulkTitleSingular": "{{count}} SSH sunucusu kaldırılsın mı?",
           "bulkTitlePlural": "{{count}} SSH sunucusu kaldırılsın mı?",
           "bulkDescription": "Bu ana makineleri Ceruden'daki seçicilerden gizleyin. Eşitleme onları geri getirmez. ~/.ssh/config dosyanız değişmez.",
@@ -12097,7 +12083,6 @@
           "bulkProgress": "{{count}} öğeden {{done}} tanesi kaldırılıyor…",
           "bulkConnectedSingular": "{{count}} sunucu bağlı. Uzak terminalleri kapatılacak.",
           "bulkConnectedPlural": "{{count}} sunucu bağlı. Uzak terminalleri kapatılacak.",
-          "916f480036": "SSH Hedefini Kaldır",
           "remove": "Kaldır",
           "removing": "Kaldırılıyor"
         },
@@ -13962,7 +13947,6 @@
             "237b391f7c": "bağlantı",
             "8cb870b109": "test",
             "7efd17e816": "ssh",
-            "96ca5d9a0b": "Bir SSH hedefine bağlantıyı test edin.",
             "2cd40ba0d0": "sunucular",
             "5220501141": "yapılandırma",
             "3b12e064a4": "içe aktar",
@@ -13977,8 +13961,7 @@
             "74c6d90d78": "SSH sunucularını yönetin.",
             "53ae83cb55": "SSH Bağlantıları",
             "893c8717f2": "SSH Config'den İçe Aktar",
-            "50416e3809": "Bağlantıyı Test Et",
-            "004ef87a84": "SSH Hedefi Ekle"
+            "50416e3809": "Bağlantıyı Test Et"
           }
         },
         "tasks": {
@@ -21129,7 +21112,6 @@
         "AutomationsPage": {
           "295698292f": "Yeniden çalıştır",
           "0e110a3469": "Çalıştırmalar",
-          "25060635c6": "Yeni ekle",
           "d207ab4c25": "Bir şablondan başla",
           "15e0bfb13b": "Sil",
           "f4612e3f78": "Düzenle",

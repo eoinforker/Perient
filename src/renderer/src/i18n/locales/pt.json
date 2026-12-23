@@ -10224,20 +10224,14 @@
           "5f539ff331": "Dispositivos Pareados"
         },
         "SshPane": {
-          "c0f1c80166": "Nenhum destino SSH configurado.",
           "f495689b82": "Falha na importação",
           "68c13b4589": "Falha no teste",
           "81d08bcddf": "Conexão bem-sucedida",
           "a43de1d3ee": "Falha ao desconectar",
           "e95d5ae10e": "Falha na conexão",
           "c2a69510e3": "Falha ao remover o destino",
-          "a0237eb1ca": "Destino removido",
-          "2227ce47b6": "Falha ao salvar o destino",
-          "f602009125": "Destino adicionado",
-          "b4ba0ce33d": "Destino atualizado",
           "4db9afce1c": "A porta deve estar entre 1 e 65535",
           "0e5aa04161": "O host ou alias de configuração SSH é obrigatório",
-          "f1fc50dad2": "Falha ao carregar os destinos SSH",
           "0cda732f43": "Falha no teste de conexão",
           "syncedServerSingular": "{{count}} servidor sincronizado",
           "syncedServerPlural": "{{count}} servidores sincronizados",
@@ -10380,7 +10374,6 @@
             "237b391f7c": "conexão",
             "8cb870b109": "teste",
             "7efd17e816": "ssh",
-            "96ca5d9a0b": "Testa a conectividade com um destino SSH.",
             "2cd40ba0d0": "hosts",
             "5220501141": "config",
             "3b12e064a4": "importar",
@@ -10395,8 +10388,7 @@
             "74c6d90d78": "Gerencie hosts SSH.",
             "53ae83cb55": "Conexões SSH",
             "893c8717f2": "Importar da Configuração SSH",
-            "50416e3809": "Testar Conexão",
-            "004ef87a84": "Adicionar Destino SSH"
+            "50416e3809": "Testar Conexão"
           }
         },
         "PluginMarketplaceSourceDialog": {
@@ -11657,7 +11649,6 @@
           "filterConflicts": "Conflitos"
         },
         "SshTargetDestructiveActions": {
-          "3bb0cf0ee4": "Isso vai remover o destino e encerrar quaisquer terminais remotos ativos.",
           "bulkTitleSingular": "Remover {{count}} host SSH?",
           "bulkTitlePlural": "Remover {{count}} hosts SSH?",
           "bulkDescription": "Oculte estes hosts nos seletores do Ceruden. A sincronização não os restaura. Seu ~/.ssh/config é mantido.",
@@ -11665,7 +11656,6 @@
           "bulkProgress": "Removendo {{done}} de {{count}}…",
           "bulkConnectedSingular": "{{count}} host está conectado. Os terminais remotos dele serão fechados.",
           "bulkConnectedPlural": "{{count}} hosts estão conectados. Os terminais remotos deles serão fechados.",
-          "916f480036": "Remover Destino SSH",
           "remove": "Remover",
           "removing": "Removendo"
         },
@@ -15551,7 +15541,6 @@
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
           "ef410aa881": "Caminho do host",
-          "44637f43bd": "Destino SSH",
           "91b93a90a4": "Abrir projeto no host SSH",
           "007651bdf9": "Navegue até um diretório e clique em Selecionar para escolhê-lo.",
           "dd3ff65486": "Navegar pelo sistema de arquivos remoto",
@@ -15992,7 +15981,6 @@
           "b79b39d865": "Remover Projeto",
           "removeDescriptionSsh": "Isso remove {{name}} apenas do Ceruden. Seus arquivos permanecem em {{host}}, adicione novamente esse host SSH para recuperá-lo.",
           "removeDescriptionLocal": "Isso remove {{name}} apenas do Ceruden. Ele ainda está no seu disco.",
-          "removeDescriptionVmRecipe": "Isso remove {{name}} do Ceruden. A receita de VM determina se o ambiente e seus arquivos são excluídos permanentemente.",
           "linkedWorkspaceWarning_one": "{{count}} espaço de trabalho deste projeto também será removido do Ceruden.",
           "linkedWorkspaceWarning_other": "{{count}} espaços de trabalho deste projeto também serão removidos do Ceruden.",
           "linkedWorkspaceWarning_many": "{{count}} espaços de trabalho deste projeto também serão removidos do Ceruden.",
@@ -16119,8 +16107,6 @@
             "create": {
               "state": {
                 "992cfbc44b": "Criar nova worktree para {{value0}}",
-                "3a70acd808": "Reconecte o destino SSH antes de criar espaços de trabalho para {{value0}}",
-                "6d022563a8": "Reconecte o destino SSH antes de criar espaços de trabalho",
                 "62e71f2d5d": "Criar espaço de trabalho para {{value0}}"
               }
             }
@@ -17904,7 +17890,6 @@
         "AutomationsPage": {
           "295698292f": "Executar novamente",
           "0e110a3469": "Execuções",
-          "25060635c6": "Adicionar novo",
           "d207ab4c25": "Começar de um modelo",
           "15e0bfb13b": "Excluir",
           "f4612e3f78": "Editar",
@@ -22878,8 +22863,6 @@
         "6ca6ff404e": "CERUDEN",
         "520304a067": "Logo do Ceruden",
         "c1cf168479": "Ocultar",
-        "00cee697c1": "Execute \"gh auth login\" em um terminal para conectar sua conta do GitHub.",
-        "9f96d018b7": "A CLI do GitHub não está autenticada",
         "73e1ad4282": "O Ceruden usa a CLI do GitHub (gh) para mostrar pull requests, issues e verificações.",
         "5beaef5f9e": "A CLI do GitHub não está instalada",
         "b673e7cf1b": "O Git é necessário para projetos Git, controle de código-fonte e gerenciamento de espaços de trabalho.",
@@ -22893,8 +22876,7 @@
         "moveUpWorkspace": "Selecionar espaço de trabalho anterior",
         "moveDownWorkspace": "Selecionar próximo espaço de trabalho",
         "installGit": "Instalar Git",
-        "installGitHubCli": "Instalar GitHub CLI",
-        "learnMore": "Saiba mais"
+        "installGitHubCli": "Instalar GitHub CLI"
       },
       "QuickOpen": {
         "1dbd3f59ff": "Mover",

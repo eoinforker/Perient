@@ -5205,8 +5205,6 @@
         "6ca6ff404e": "CERUDEN",
         "520304a067": "Ceruden 標誌",
         "c1cf168479": "隱藏",
-        "00cee697c1": "在終端機中執行「gh auth login」以連結你的 GitHub 帳戶。",
-        "9f96d018b7": "GitHub CLI 未經過身分驗證",
         "73e1ad4282": "Ceruden 使用 GitHub CLI (gh) 來顯示 PR、議題和檢查。",
         "5beaef5f9e": "GitHub CLI 未安裝",
         "b673e7cf1b": "Git 專案、原始碼控制和工作區管理需要 Git。",
@@ -5220,8 +5218,7 @@
         "moveUpWorkspace": "選取上一個工作區",
         "moveDownWorkspace": "選取下一個工作區",
         "installGit": "安裝 Git",
-        "installGitHubCli": "安裝 GitHub CLI",
-        "learnMore": "瞭解更多"
+        "installGitHubCli": "安裝 GitHub CLI"
       },
       "LinearIssueMarkdownDescriptionEditor": {
         "d9c47069ef": "Markdown",
@@ -8895,7 +8892,6 @@
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
           "ef410aa881": "主機路徑",
-          "44637f43bd": "SSH 目標",
           "serverDescription": "選擇 {{server}} 連線的 SSH 主機，並輸入該主機上 Git 存放庫的路徑。",
           "serverEmpty": "{{server}} 還沒有 SSH 主機。",
           "serverAddHost": "新增 SSH 主機",
@@ -9155,7 +9151,6 @@
           "b79b39d865": "移除專案",
           "removeDescriptionSsh": "此操作僅將 {{name}} 從 Ceruden 中移除。檔案仍保留在 {{host}} 上, 重新新增該 SSH 主機即可恢復。",
           "removeDescriptionLocal": "此操作僅將 {{name}} 從 Ceruden 中移除。檔案仍保留在你的磁碟上。",
-          "removeDescriptionVmRecipe": "這會從 Ceruden 中移除 {{name}}。其虛擬機器環境範本決定是否永久刪除環境及其檔案。",
           "linkedWorkspaceWarning_other": "此專案中的 {{count}} 個工作區也會從 Ceruden 中移除。",
           "openTerminalWarning_other": "此專案中開啟的 {{count}} 個終端機將會關閉。",
           "linkedWorkspaceWarning_one": "此專案中的 {{count}} 個工作區也會從 Ceruden 中移除。",
@@ -9714,8 +9709,6 @@
             "create": {
               "state": {
                 "992cfbc44b": "為 {{value0}} 建立新工作樹",
-                "3a70acd808": "在為 {{value0}} 建立工作區之前重新連線 SSH 目標",
-                "6d022563a8": "建立工作區之前重新連線 SSH 目標",
                 "62e71f2d5d": "為 {{value0}} 建立工作區"
               }
             }
@@ -12031,20 +12024,14 @@
           "moreTargets": "另有 {{count}} 個"
         },
         "SshPane": {
-          "c0f1c80166": "未設定 SSH 目標。",
           "f495689b82": "匯入失敗",
           "68c13b4589": "測試失敗",
           "81d08bcddf": "連線成功",
           "a43de1d3ee": "中斷連線失敗",
           "e95d5ae10e": "連線失敗",
           "c2a69510e3": "刪除目標失敗",
-          "a0237eb1ca": "目標已移除",
-          "2227ce47b6": "儲存目標失敗",
-          "f602009125": "目標已新增",
-          "b4ba0ce33d": "目標已更新",
           "4db9afce1c": "連接埠必須介於 1 和 65535 之間",
           "0e5aa04161": "需要主機或 SSH 設定別名",
-          "f1fc50dad2": "無法載入 SSH 目標",
           "0cda732f43": "連線測試失敗",
           "syncedServerSingular": "已同步 {{count}} 臺伺服器",
           "syncedServerPlural": "已同步 {{count}} 臺伺服器",
@@ -12086,7 +12073,6 @@
           "remove": "移除…"
         },
         "SshTargetDestructiveActions": {
-          "3bb0cf0ee4": "這將移除目標並結束所有作用中的遠端終端機。",
           "bulkTitleSingular": "要移除 {{count}} 個 SSH 主機嗎？",
           "bulkTitlePlural": "要移除 {{count}} 個 SSH 主機嗎？",
           "bulkDescription": "從 Ceruden 各處的選擇器隱藏這些主機。同步不會將它們復原。~/.ssh/config 會保持不變。",
@@ -12095,8 +12081,7 @@
           "bulkConnectedSingular": "{{count}} 個主機已連線，其遠端終端機將會關閉。",
           "bulkConnectedPlural": "{{count}} 個主機已連線，其遠端終端機將會關閉。",
           "remove": "移除",
-          "removing": "正在移除",
-          "916f480036": "刪除 SSH 目標"
+          "removing": "正在移除"
         },
         "SshTargetForm": {
           "fea9cb402e": "取消",
@@ -13959,7 +13944,6 @@
             "237b391f7c": "連線",
             "8cb870b109": "測試",
             "7efd17e816": "SSH",
-            "96ca5d9a0b": "測試與 SSH 目標的連線。",
             "2cd40ba0d0": "主機",
             "5220501141": "設定檔",
             "3b12e064a4": "匯入",
@@ -13974,8 +13958,7 @@
             "74c6d90d78": "管理 SSH 主機。",
             "53ae83cb55": "SSH 連線",
             "893c8717f2": "從 SSH 設定檔匯入",
-            "50416e3809": "測試連線",
-            "004ef87a84": "新增 SSH 目標"
+            "50416e3809": "測試連線"
           }
         },
         "tasks": {
@@ -21131,7 +21114,6 @@
         "AutomationsPage": {
           "295698292f": "重新執行",
           "0e110a3469": "執行",
-          "25060635c6": "新增新的",
           "d207ab4c25": "從範本開始",
           "15e0bfb13b": "刪除",
           "f4612e3f78": "編輯",

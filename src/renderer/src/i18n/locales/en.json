@@ -5405,8 +5405,6 @@
         "6ca6ff404e": "Ceruden",
         "520304a067": "Ceruden logo",
         "c1cf168479": "Hide",
-        "00cee697c1": "Run \"gh auth login\" in a terminal to connect your GitHub account.",
-        "9f96d018b7": "GitHub CLI is not authenticated",
         "73e1ad4282": "Ceruden uses the GitHub CLI (gh) to show pull requests, issues, and checks.",
         "5beaef5f9e": "GitHub CLI is not installed",
         "b673e7cf1b": "Git is required for Git projects, source control, and workspace management.",
@@ -5420,8 +5418,7 @@
         "moveUpWorkspace": "Move up workspace",
         "moveDownWorkspace": "Move down workspace",
         "installGit": "Install Git",
-        "installGitHubCli": "Install GitHub CLI",
-        "learnMore": "Learn more"
+        "installGitHubCli": "Install GitHub CLI"
       },
       "LinearIssueMarkdownDescriptionEditor": {
         "d9c47069ef": "Markdown",
@@ -9097,7 +9094,6 @@
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
           "ef410aa881": "Host path",
-          "44637f43bd": "SSH target",
           "serverDescription": "Choose an SSH host that {{server}} connects to, and enter the path to a Git repository on it.",
           "serverEmpty": "{{server}} has no SSH hosts yet.",
           "serverAddHost": "Add SSH host",
@@ -9357,7 +9353,6 @@
           "b79b39d865": "Remove Project",
           "removeDescriptionSsh": "This only removes {{name}} from Ceruden. Its files stay on {{host}}, re-add that SSH host to recover it.",
           "removeDescriptionLocal": "This only removes {{name}} from Ceruden. It is still on your disk.",
-          "removeDescriptionVmRecipe": "This removes {{name}} from Ceruden. Its VM recipe determines whether the environment and its files are permanently deleted.",
           "linkedWorkspaceWarning_one": "{{count}} workspace in this project will also be removed from Ceruden.",
           "linkedWorkspaceWarning_other": "{{count}} workspaces in this project will also be removed from Ceruden.",
           "openTerminalWarning_one": "{{count}} open terminal in this project will be closed.",
@@ -9925,8 +9920,6 @@
             "create": {
               "state": {
                 "992cfbc44b": "Create new worktree for {{value0}}",
-                "3a70acd808": "Reconnect SSH target before creating workspaces for {{value0}}",
-                "6d022563a8": "Reconnect SSH target before creating workspaces",
                 "62e71f2d5d": "Create workspace for {{value0}}"
               }
             }
@@ -12246,20 +12239,14 @@
           "moreTargets": "+{{count}} more"
         },
         "SshPane": {
-          "c0f1c80166": "No SSH targets configured.",
           "f495689b82": "Import failed",
           "68c13b4589": "Test failed",
           "81d08bcddf": "Connection successful",
           "a43de1d3ee": "Disconnect failed",
           "e95d5ae10e": "Connection failed",
           "c2a69510e3": "Failed to remove target",
-          "a0237eb1ca": "Target removed",
-          "2227ce47b6": "Failed to save target",
-          "f602009125": "Target added",
-          "b4ba0ce33d": "Target updated",
           "4db9afce1c": "Port must be between 1 and 65535",
           "0e5aa04161": "Host or SSH config alias is required",
-          "f1fc50dad2": "Failed to load SSH targets",
           "0cda732f43": "Connection test failed",
           "syncedServerSingular": "Synced {{count}} server",
           "syncedServerPlural": "Synced {{count}} servers",
@@ -12301,7 +12288,6 @@
           "remove": "Remove…"
         },
         "SshTargetDestructiveActions": {
-          "3bb0cf0ee4": "This will remove the target and end any active remote terminals.",
           "bulkTitleSingular": "Remove {{count}} SSH host?",
           "bulkTitlePlural": "Remove {{count}} SSH hosts?",
           "bulkDescription": "Hide these hosts from pickers across Ceruden. Sync won’t restore them. Your ~/.ssh/config stays unchanged.",
@@ -12310,8 +12296,7 @@
           "bulkConnectedSingular": "{{count}} host is connected. Its remote terminals will be closed.",
           "bulkConnectedPlural": "{{count}} hosts are connected. Their remote terminals will be closed.",
           "remove": "Remove",
-          "removing": "Removing",
-          "916f480036": "Remove SSH target"
+          "removing": "Removing"
         },
         "SshTargetForm": {
           "fea9cb402e": "Cancel",
@@ -14174,7 +14159,6 @@
             "237b391f7c": "connection",
             "8cb870b109": "test",
             "7efd17e816": "ssh",
-            "96ca5d9a0b": "Test connectivity to an SSH target.",
             "2cd40ba0d0": "hosts",
             "5220501141": "config",
             "3b12e064a4": "import",
@@ -14189,8 +14173,7 @@
             "74c6d90d78": "Manage SSH hosts.",
             "53ae83cb55": "SSH connections",
             "893c8717f2": "Import from SSH config",
-            "50416e3809": "Test connection",
-            "004ef87a84": "Add SSH target"
+            "50416e3809": "Test connection"
           }
         },
         "tasks": {
@@ -21349,7 +21332,6 @@
         "AutomationsPage": {
           "295698292f": "Rerun",
           "0e110a3469": "Runs",
-          "25060635c6": "Add new",
           "d207ab4c25": "Start from a template",
           "15e0bfb13b": "Delete",
           "f4612e3f78": "Edit",
@@ -36761,7 +36743,6 @@
   "taskPage": {
     "empty": {
       "noProjectsTitle": "No projects to show tasks from",
-      "noProjectsDescription": "Pick a project above. Only projects with a GitHub or GitLab remote are listed.",
       "noRemoteProjects": "None of your projects has a GitHub or GitLab remote yet.",
       "noProjectsBody": "Tasks come from projects hosted on GitHub or GitLab. Add one, or pick one above.",
       "addProject": "Add project"
