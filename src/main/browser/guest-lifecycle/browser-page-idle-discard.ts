@@ -10,8 +10,14 @@ import {
 import { getSystemAwakeClock } from '../../power/awake-clock'
 import { onHostMemorySample } from '../../memory/host-memory-sample-tick'
 import { readSystemMemoryLevel, type SystemMemoryLevel } from '../../memory/system-memory-pressure'
-import { createBrowserPageUrgentDiscard, URGENT_HIDDEN_MS } from './browser-page-urgent-discard'
 import {
+  createBrowserPageUrgentDiscard,
+  EARLY_HIDDEN_MS,
+  MAX_HIDDEN_LOADED_PAGES,
+  nextDiscardDue
+} from './browser-page-urgent-discard'
+import {
+  idleDiscardRequest,
   isWaitingHiddenEpisode,
   nextIdleDiscardEpisode,
   type IdleDiscardEpisode
@@ -53,14 +59,15 @@ export function createBrowserPageIdleDiscard(sources: {
       unindex(pageId)
     }
   }
+  const nextDue = () => nextDiscardDue(deadlines, urgent, policy.idleMs)
   const schedule = (): void => {
-    const next = deadlines.peek()
+    const next = nextDue()
     if (!next || !policy.enabled || !sources.awake() || pending.size >= 4) {
       clearTimeout(timer)
       timer = undefined
       return
     }
-    const deadline = next.key + policy.idleMs
+    const { deadline } = next
     const now = sources.now()
     if (timer !== undefined && scheduledDeadline === deadline) {
       return
@@ -71,22 +78,14 @@ export function createBrowserPageIdleDiscard(sources: {
     timer.unref?.()
   }
   const dispatch = (pageId: string, episode: IdleDiscardEpisode, urgent: boolean): void => {
+    // Counted before it left the index, so it includes this page.
+    episode.overLimit = urgent && deadlines.size >= MAX_HIDDEN_LOADED_PAGES
     episode.consumed = true
     episode.urgent = urgent
     episode.attempt += 1
     pending.set(episode.guestId, { episode, retired: false })
     try {
-      episode.send({
-        browserPageId: pageId,
-        webContentsId: episode.guestId,
-        generation: episode.generation,
-        visible: false,
-        policyToken: {
-          rendererId: episode.rendererId,
-          generation: episode.generation,
-          attempt: episode.attempt
-        }
-      })
+      episode.send(idleDiscardRequest(pageId, episode))
     } catch {
       pending.delete(episode.guestId)
     }
@@ -96,12 +95,12 @@ export function createBrowserPageIdleDiscard(sources: {
     if (policy.enabled && sources.awake()) {
       // Acknowledgments schedule another bounded batch, never a whole-inventory sweep.
       for (let count = 0; count < 4 && pending.size < 4; count++) {
-        const next = deadlines.peek()
-        if (!next || next.key + policy.idleMs > sources.now()) {
+        const next = nextDue()
+        if (!next || next.deadline > sources.now()) {
           break
         }
         unindex(next.pageId)
-        dispatch(next.pageId, next.entry, false)
+        dispatch(next.pageId, next.entry, next.early)
       }
     }
     schedule()
@@ -187,8 +186,8 @@ export function createBrowserPageIdleDiscard(sources: {
       const due =
         now >= episode.hiddenAt + policy.idleMs ||
         (episode.urgent &&
-          now >= episode.hiddenAt + URGENT_HIDDEN_MS &&
-          sources.memoryLevel() === 'critical')
+          now >= episode.hiddenAt + EARLY_HIDDEN_MS &&
+          (episode.overLimit || sources.memoryLevel() !== 'none'))
       if (!policy.enabled || !sources.awake() || !due) {
         removeRequest(episode)
         episode.consumed = false

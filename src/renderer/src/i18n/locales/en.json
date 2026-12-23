@@ -1691,7 +1691,7 @@
       },
       "memorySaver": {
         "unviewedForLabel": "Unviewed for",
-        "unviewedForDescription": "Unload tabs after this much time out of view.",
+        "unviewedForDescription": "Unload tabs after this much time out of view. Older tabs go sooner when many are open or memory is low.",
         "hoursSuffix": "hours",
         "title": "Memory Saver",
         "description": "Unload inactive tabs to free memory. Tabs reload when reopened.",
