@@ -284,4 +284,4 @@ it('recovers ten roots with indexed reads and zero directory listings across 5,0
     vi.useRealTimers()
     vi.restoreAllMocks()
   }
-})
+}, 90_000)

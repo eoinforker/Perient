@@ -1,6 +1,5 @@
 // Compatibility E2E: current desktop paired to the pinned released origin/main server
-// (`CERUDEN_CROSS_VERSION_PACKAGED_EXECUTABLE`) without `layout.remoteClient.v1` or
-// `layout.intents.v1`, matched against `layout-compat-baselines.json`
+// (`CERUDEN_CROSS_VERSION_PACKAGED_EXECUTABLE`), which publishes its layouts, matched against `layout-compat-baselines.json`
 // (`new-desktop-on-old-server`) plus tab create, close pane, and sleep/wake.
 import type { Page } from '@playwright/test'
 import { LAYOUT_INTENTS_RUNTIME_CAPABILITY } from '../../src/shared/workspace-layout/published-layout/layout-intents-capability'
@@ -159,9 +158,10 @@ test.describe('layout compat: current desktop on a released origin/main server',
           })
           return response.ok ? response.result : null
         }, desktop.environmentId)
+        // Every Ceruden release publishes its layouts, the pinned one included.
         const capabilities = status?.capabilities ?? []
-        expect(capabilities).not.toContain(LAYOUT_INTENTS_RUNTIME_CAPABILITY)
-        expect(capabilities).not.toContain(LAYOUT_REMOTE_CLIENT_CAPABILITY)
+        expect(capabilities).toContain(LAYOUT_INTENTS_RUNTIME_CAPABILITY)
+        expect(capabilities).toContain(LAYOUT_REMOTE_CLIENT_CAPABILITY)
 
         const labels = new IdLabels()
         const steps: unknown[] = []
@@ -187,7 +187,7 @@ test.describe('layout compat: current desktop on a released origin/main server',
           { id: worktreeId, envId: desktop.environmentId }
         )
         await expect(page.locator(PANE)).toHaveCount(1, { timeout: 60_000 })
-        expect(await isFrameDrawn(desktop, worktreeId)).not.toBe(true)
+        expect(await isFrameDrawn(desktop, worktreeId)).toBe(true)
         await record(
           'desktop shows the server workspace',
           (value) =>
