@@ -5164,8 +5164,6 @@
         "6ca6ff404e": "CERUDEN",
         "520304a067": "Ceruden-Logo",
         "c1cf168479": "Ausblenden",
-        "00cee697c1": "\"gh auth login\" in einem Terminal ausführen, um das GitHub-Konto zu verbinden.",
-        "9f96d018b7": "GitHub CLI ist nicht authentifiziert",
         "73e1ad4282": "Ceruden verwendet die GitHub CLI (gh), um Pull Requests, Issues und Checks anzuzeigen.",
         "5beaef5f9e": "GitHub CLI ist nicht installiert",
         "b673e7cf1b": "Git ist für Git-Projekte, die Quellcodeverwaltung und die Verwaltung von Arbeitsbereichen erforderlich.",
@@ -5179,8 +5177,7 @@
         "moveUpWorkspace": "Vorherigen Arbeitsbereich auswählen",
         "moveDownWorkspace": "Nächsten Arbeitsbereich auswählen",
         "installGit": "Git installieren",
-        "installGitHubCli": "GitHub CLI installieren",
-        "learnMore": "Mehr erfahren"
+        "installGitHubCli": "GitHub CLI installieren"
       },
       "LinearIssueMarkdownDescriptionEditor": {
         "d9c47069ef": "Markdown",
@@ -8850,7 +8847,6 @@
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
           "ef410aa881": "Host-Pfad",
-          "44637f43bd": "SSH-Ziel",
           "serverDescription": "Einen SSH-Host auswählen, mit dem sich {{server}} verbindet, und den Pfad zu einem Git-Repository darauf eingeben.",
           "serverEmpty": "{{server}} hat noch keine SSH-Hosts.",
           "serverAddHost": "SSH-Host hinzufügen",
@@ -9110,7 +9106,6 @@
           "b79b39d865": "Projekt entfernen",
           "removeDescriptionSsh": "Dies entfernt {{name}} nur aus Ceruden. Die Dateien bleiben auf {{host}}, zum Wiederherstellen diesen SSH-Host erneut hinzufügen.",
           "removeDescriptionLocal": "Dies entfernt {{name}} nur aus Ceruden. Es bleibt auf dem Datenträger erhalten.",
-          "removeDescriptionVmRecipe": "Dies entfernt {{name}} aus Ceruden. Das zugehörige VM-Rezept legt fest, ob die Umgebung und ihre Dateien dauerhaft gelöscht werden.",
           "linkedWorkspaceWarning_one": "{{count}} Arbeitsbereich in diesem Projekt wird ebenfalls aus Ceruden entfernt.",
           "linkedWorkspaceWarning_other": "{{count}} Arbeitsbereiche in diesem Projekt werden ebenfalls aus Ceruden entfernt.",
           "openTerminalWarning_one": "{{count}} offenes Terminal in diesem Projekt wird geschlossen.",
@@ -9669,8 +9664,6 @@
             "create": {
               "state": {
                 "992cfbc44b": "Neuen Worktree für {{value0}} erstellen",
-                "3a70acd808": "SSH-Ziel erneut verbinden, bevor Arbeitsbereiche für {{value0}} erstellt werden",
-                "6d022563a8": "SSH-Ziel erneut verbinden, bevor Arbeitsbereiche erstellt werden",
                 "62e71f2d5d": "Arbeitsbereich für {{value0}} erstellen"
               }
             }
@@ -11977,20 +11970,14 @@
           "moreTargets": "+{{count}} weitere"
         },
         "SshPane": {
-          "c0f1c80166": "Keine SSH-Ziele konfiguriert.",
           "f495689b82": "Import fehlgeschlagen",
           "68c13b4589": "Test fehlgeschlagen",
           "81d08bcddf": "Verbindung erfolgreich",
           "a43de1d3ee": "Trennen fehlgeschlagen",
           "e95d5ae10e": "Verbindung fehlgeschlagen",
           "c2a69510e3": "Ziel konnte nicht entfernt werden",
-          "a0237eb1ca": "Ziel entfernt",
-          "2227ce47b6": "Ziel konnte nicht gespeichert werden",
-          "f602009125": "Ziel hinzugefügt",
-          "b4ba0ce33d": "Ziel aktualisiert",
           "4db9afce1c": "Der Port muss zwischen 1 und 65535 liegen",
           "0e5aa04161": "Host oder Alias aus der SSH-Konfiguration erforderlich",
-          "f1fc50dad2": "SSH-Ziele konnten nicht geladen werden",
           "0cda732f43": "Verbindungstest fehlgeschlagen",
           "syncedServerSingular": "{{count}} Server synchronisiert",
           "syncedServerPlural": "{{count}} Server synchronisiert",
@@ -12032,7 +12019,6 @@
           "remove": "Entfernen…"
         },
         "SshTargetDestructiveActions": {
-          "3bb0cf0ee4": "Dadurch wird das Ziel entfernt und alle aktiven entfernten Terminals werden beendet.",
           "bulkTitleSingular": "{{count}} SSH-Host entfernen?",
           "bulkTitlePlural": "{{count}} SSH-Hosts entfernen?",
           "bulkDescription": "Diese Hosts in allen Host-Auswahllisten von Ceruden ausblenden. Die Synchronisierung stellt sie nicht wieder her. Deine ~/.ssh/config bleibt unverändert.",
@@ -12040,7 +12026,6 @@
           "bulkProgress": "Entfernen: {{done}} von {{count}}…",
           "bulkConnectedSingular": "{{count}} Host ist verbunden. Seine entfernten Terminals werden geschlossen.",
           "bulkConnectedPlural": "{{count}} Hosts sind verbunden. Ihre entfernten Terminals werden geschlossen.",
-          "916f480036": "SSH-Ziel entfernen",
           "remove": "Entfernen",
           "removing": "Wird entfernt"
         },
@@ -13905,7 +13890,6 @@
             "237b391f7c": "Verbindung",
             "8cb870b109": "Testen",
             "7efd17e816": "ssh",
-            "96ca5d9a0b": "Die Verbindung zu einem SSH-Ziel testen.",
             "2cd40ba0d0": "Hosts",
             "5220501141": "Konfiguration",
             "3b12e064a4": "Importieren",
@@ -13920,8 +13904,7 @@
             "74c6d90d78": "SSH-Hosts verwalten.",
             "53ae83cb55": "SSH-Verbindungen",
             "893c8717f2": "Aus SSH-Konfiguration importieren",
-            "50416e3809": "Verbindung testen",
-            "004ef87a84": "SSH-Ziel hinzufügen"
+            "50416e3809": "Verbindung testen"
           }
         },
         "tasks": {
@@ -18429,15 +18412,6 @@
           "options": "Optionen"
         }
       },
-      "pet": {
-        "pet": {
-          "models": {
-            "7433516faf": "Gremlin",
-            "a84d5677ff": "OpenCode",
-            "2528586aa7": "Claudino"
-          }
-        }
-      },
       "onboarding": {
         "AgentStep": {
           "e6a369bd04": "Beliebte Agenten",
@@ -18990,9 +18964,6 @@
           "FeatureWallModal": {
             "33dca8bbbe": "Eine kurze Tour durch Ceruden, Arbeitsablauf für Arbeitsablauf.",
             "3567e147c8": "Ceruden kennenlernen"
-          },
-          "FeatureWallPreview": {
-            "a666384798": "Außerdem in diesem Arbeitsablauf"
           },
           "FeatureWallRail": {
             "69ea857689": "Abgeschlossen",
@@ -21064,7 +21035,6 @@
         "AutomationsPage": {
           "295698292f": "Erneut ausführen",
           "0e110a3469": "Ausführungen",
-          "25060635c6": "Neu hinzufügen",
           "d207ab4c25": "Mit Vorlage beginnen",
           "15e0bfb13b": "Löschen",
           "f4612e3f78": "Bearbeiten",
@@ -30362,44 +30332,6 @@
       "ship": {
         "name": "Mit KI ausliefern",
         "description": "Commit- und PR-Entwürfe von KI vorbereiten lassen."
-      }
-    },
-    "tiles": {
-      "tile01": {
-        "title": "Parallele Orchestrierung von Arbeitsbereichen"
-      },
-      "tile02": {
-        "title": "Terminal auf Ghostty-Niveau"
-      },
-      "tile03": {
-        "title": "GitHub & Linear, nativ integriert"
-      },
-      "tile04": {
-        "title": "Unterstützte CLI-Agenten"
-      },
-      "tile05": {
-        "title": "Integrierter Browser + Designmodus"
-      },
-      "tile06": {
-        "title": "Entfernte Arbeitsbereiche"
-      },
-      "tile07": {
-        "title": "Monaco-Editor, per Drag-and-drop zum Agenten"
-      },
-      "tile08": {
-        "title": "Inline-Review, zurück an den Agenten"
-      },
-      "tile09": {
-        "title": "Ceruden CLI"
-      },
-      "tile10": {
-        "title": "Für die Tastatur gemacht"
-      },
-      "tile11": {
-        "title": "Nutzung & Ratenlimits im Blick"
-      },
-      "tile12": {
-        "title": "PDFs, Bilder, CSV, Markdown"
       }
     }
   },

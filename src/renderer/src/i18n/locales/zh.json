@@ -4109,8 +4109,6 @@
         "6ca6ff404e": "CERUDEN",
         "520304a067": "Ceruden 标志",
         "c1cf168479": "隐藏",
-        "00cee697c1": "在终端中运行\"gh auth login\"以连接你的 GitHub 账户",
-        "9f96d018b7": "GitHub CLI 未经过身份验证",
         "73e1ad4282": "Ceruden 使用 GitHub CLI (gh) 来显示 PR、议题和检查",
         "5beaef5f9e": "GitHub CLI 未安装",
         "b673e7cf1b": "Git 项目、源代码控制和工作区管理需要 Git",
@@ -4124,8 +4122,7 @@
         "moveUpWorkspace": "上移工作区",
         "moveDownWorkspace": "下移工作区",
         "installGit": "安装 Git",
-        "installGitHubCli": "安装 GitHub CLI",
-        "learnMore": "了解更多"
+        "installGitHubCli": "安装 GitHub CLI"
       },
       "LinearIssueMarkdownDescriptionEditor": {
         "d9c47069ef": "Markdown",
@@ -7749,7 +7746,6 @@
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
           "ef410aa881": "远程路径",
-          "44637f43bd": "SSH 目标",
           "serverDescription": "选择 {{server}} 连接的 SSH 主机，并输入该主机上 Git 仓库的路径",
           "serverEmpty": "{{server}} 还没有 SSH 主机",
           "serverAddHost": "添加 SSH 主机",
@@ -8009,7 +8005,6 @@
           "b79b39d865": "删除项目",
           "removeDescriptionSsh": "此操作仅将 {{name}} 从 Ceruden 中移除，文件仍保留在 {{host}} 上, 重新添加该 SSH 主机即可恢复",
           "removeDescriptionLocal": "此操作仅将 {{name}} 从 Ceruden 中移除，文件仍保留在你的磁盘上",
-          "removeDescriptionVmRecipe": "这将从 Ceruden 中移除 {{name}}，其 VM 配方决定是否永久删除环境及其文件",
           "linkedWorkspaceWarning_other": "此项目中的 {{count}} 个工作区也将从 Ceruden 中移除",
           "openTerminalWarning_other": "此项目中打开的 {{count}} 个终端将被关闭",
           "linkedWorkspaceWarning_one": "此项目中的 {{count}} 个工作区也将从 Ceruden 中移除。",
@@ -8580,8 +8575,6 @@
             "create": {
               "state": {
                 "992cfbc44b": "为 {{value0}} 创建新工作树",
-                "3a70acd808": "在为 {{value0}} 创建工作区之前重新连接 SSH 目标",
-                "6d022563a8": "创建工作区之前重新连接 SSH 目标",
                 "62e71f2d5d": "为 {{value0}} 创建工作区"
               }
             }
@@ -10851,20 +10844,14 @@
           "moreTargets": "另外 {{count}} 个"
         },
         "SshPane": {
-          "c0f1c80166": "未配置 SSH 目标",
           "f495689b82": "导入失败",
           "68c13b4589": "测试失败",
           "81d08bcddf": "连接成功",
           "a43de1d3ee": "断开连接失败",
           "e95d5ae10e": "连接失败",
           "c2a69510e3": "删除目标失败",
-          "a0237eb1ca": "目标已移除",
-          "2227ce47b6": "保存目标失败",
-          "f602009125": "目标已添加",
-          "b4ba0ce33d": "目标已更新",
           "4db9afce1c": "端口必须介于 1 和 65535 之间",
           "0e5aa04161": "需要主机或 SSH 配置别名",
-          "f1fc50dad2": "无法加载 SSH 目标",
           "0cda732f43": "连接测试失败",
           "syncedServerSingular": "已同步 {{count}} 台服务器",
           "syncedServerPlural": "已同步 {{count}} 台服务器",
@@ -10906,7 +10893,6 @@
           "remove": "移除…"
         },
         "SshTargetDestructiveActions": {
-          "3bb0cf0ee4": "这将删除目标并结束任何活动的远程终端",
           "bulkTitleSingular": "移除 {{count}} 个 SSH 主机？",
           "bulkTitlePlural": "移除 {{count}} 个 SSH 主机？",
           "bulkDescription": "在 Ceruden 所有选择器中隐藏这些主机。同步不会恢复它们。你的 ~/.ssh/config 保持不变。",
@@ -10915,8 +10901,7 @@
           "bulkConnectedSingular": "{{count}} 个主机已连接，其远程终端将被关闭",
           "bulkConnectedPlural": "{{count}} 个主机已连接，其远程终端将被关闭",
           "remove": "移除",
-          "removing": "正在删除",
-          "916f480036": "删除 SSH 目标"
+          "removing": "正在删除"
         },
         "SshTargetForm": {
           "fea9cb402e": "取消",
@@ -12779,7 +12764,6 @@
             "237b391f7c": "联系",
             "8cb870b109": "测试",
             "7efd17e816": "SSH",
-            "96ca5d9a0b": "测试与 SSH 目标的连接",
             "2cd40ba0d0": "主机",
             "5220501141": "配置",
             "3b12e064a4": "导入",
@@ -12794,8 +12778,7 @@
             "74c6d90d78": "管理 SSH 主机",
             "53ae83cb55": "SSH 连接",
             "893c8717f2": "从 SSH 配置导入",
-            "50416e3809": "测试连接",
-            "004ef87a84": "添加 SSH 目标"
+            "50416e3809": "测试连接"
           }
         },
         "tasks": {
@@ -17361,15 +17344,6 @@
           "options": "选项"
         }
       },
-      "pet": {
-        "pet": {
-          "models": {
-            "7433516faf": "格雷姆林",
-            "a84d5677ff": "OpenCode",
-            "2528586aa7": "克劳迪诺"
-          }
-        }
-      },
       "onboarding": {
         "AgentStep": {
           "e6a369bd04": "热门智能体",
@@ -17922,9 +17896,6 @@
           "FeatureWallModal": {
             "33dca8bbbe": "Ceruden 的一个简短的、逐个工作流程的浏览",
             "3567e147c8": "了解 Ceruden"
-          },
-          "FeatureWallPreview": {
-            "a666384798": "也在这个工作流程中"
           },
           "FeatureWallRail": {
             "69ea857689": "已完成",
@@ -20021,7 +19992,6 @@
         "AutomationsPage": {
           "295698292f": "重新运行",
           "0e110a3469": "执行",
-          "25060635c6": "添加",
           "d207ab4c25": "从模板开始",
           "15e0bfb13b": "删除",
           "f4612e3f78": "编辑",
@@ -30316,44 +30286,6 @@
       "ship": {
         "name": "借助 AI 交付",
         "description": "让 AI 为你准备提交和 PR 草稿"
-      }
-    },
-    "tiles": {
-      "tile01": {
-        "title": "并行工作区编排"
-      },
-      "tile02": {
-        "title": "Ghostty 级终端"
-      },
-      "tile03": {
-        "title": "原生集成 GitHub 与 Linear"
-      },
-      "tile04": {
-        "title": "支持的 CLI 智能体"
-      },
-      "tile05": {
-        "title": "内嵌浏览器 + 设计模式"
-      },
-      "tile06": {
-        "title": "远程工作区"
-      },
-      "tile07": {
-        "title": "Monaco 编辑器，拖给智能体"
-      },
-      "tile08": {
-        "title": "行内评审，反馈给智能体"
-      },
-      "tile09": {
-        "title": "Ceruden CLI"
-      },
-      "tile10": {
-        "title": "键盘优先"
-      },
-      "tile11": {
-        "title": "掌握用量与速率限制"
-      },
-      "tile12": {
-        "title": "PDF、图片、CSV、Markdown"
       }
     }
   },

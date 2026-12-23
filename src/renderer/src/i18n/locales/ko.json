@@ -4109,8 +4109,6 @@
         "6ca6ff404e": "Ceruden",
         "520304a067": "Ceruden 로고",
         "c1cf168479": "숨기기",
-        "00cee697c1": "GitHub 계정을 연결하려면 터미널에서 \"gh auth login\"을 실행하세요.",
-        "9f96d018b7": "GitHub CLI가 인증되지 않았습니다.",
         "73e1ad4282": "Ceruden는 GitHub CLI(gh)를 사용하여 PR, 이슈 및 체크를 표시합니다.",
         "5beaef5f9e": "GitHub CLI가 설치되지 않았습니다.",
         "b673e7cf1b": "Git 프로젝트, 소스 제어 및 워크스페이스 관리에는 Git이 필요합니다.",
@@ -4124,8 +4122,7 @@
         "moveUpWorkspace": "이전 워크스페이스 선택",
         "moveDownWorkspace": "다음 워크스페이스 선택",
         "installGit": "Git 설치",
-        "installGitHubCli": "GitHub CLI 설치",
-        "learnMore": "자세히 알아보기"
+        "installGitHubCli": "GitHub CLI 설치"
       },
       "LinearIssueMarkdownDescriptionEditor": {
         "d9c47069ef": "Markdown",
@@ -7749,7 +7746,6 @@
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
           "ef410aa881": "원격 경로",
-          "44637f43bd": "SSH 대상",
           "serverDescription": "{{server}}이(가) 연결하는 SSH 호스트를 선택하고, 그 호스트의 Git 저장소 경로를 입력하세요.",
           "serverEmpty": "{{server}}에 아직 SSH 호스트가 없습니다.",
           "serverAddHost": "SSH 호스트 추가",
@@ -8009,7 +8005,6 @@
           "b79b39d865": "프로젝트 제거",
           "removeDescriptionSsh": "이 작업은 {{name}}을(를) Ceruden에서 제거만 합니다. 파일은 {{host}}에 그대로 남아 있으며, 해당 SSH 호스트를 다시 추가하면 복구할 수 있습니다.",
           "removeDescriptionLocal": "이 작업은 {{name}}을(를) Ceruden에서 제거만 합니다. 파일은 디스크에 그대로 남아 있습니다.",
-          "removeDescriptionVmRecipe": "이렇게 하면 Ceruden에서 {{name}}이(가) 제거됩니다. 해당 VM 레시피에 따라 환경과 해당 파일이 영구적으로 삭제되는지 여부가 결정됩니다.",
           "linkedWorkspaceWarning_one": "이 프로젝트의 워크스페이스 {{count}}개도 Ceruden에서 제거됩니다.",
           "linkedWorkspaceWarning_other": "이 프로젝트의 워크스페이스 {{count}}개도 Ceruden에서 제거됩니다.",
           "openTerminalWarning_one": "이 프로젝트에서 열려 있는 터미널 {{count}}개가 닫힙니다.",
@@ -8585,8 +8580,6 @@
             "create": {
               "state": {
                 "992cfbc44b": "{{value0}}에 대한 새 워크트리 만들기",
-                "3a70acd808": "{{value0}}에 대한 워크스페이스를 만들기 전에 SSH 대상을 다시 연결하세요.",
-                "6d022563a8": "워크스페이스를 만들기 전에 SSH 대상을 다시 연결하세요.",
                 "62e71f2d5d": "{{value0}}에 대한 워크스페이스 만들기"
               }
             }
@@ -10851,20 +10844,14 @@
           "moreTargets": "외 {{count}}개"
         },
         "SshPane": {
-          "c0f1c80166": "구성된 SSH 대상이 없습니다.",
           "f495689b82": "가져오기 실패",
           "68c13b4589": "테스트 실패",
           "81d08bcddf": "연결 성공",
           "a43de1d3ee": "연결 해제 실패",
           "e95d5ae10e": "연결 실패",
           "c2a69510e3": "대상을 제거하지 못했습니다.",
-          "a0237eb1ca": "대상이 제거되었습니다.",
-          "2227ce47b6": "대상을 저장하지 못했습니다.",
-          "f602009125": "대상이 추가됨",
-          "b4ba0ce33d": "대상이 업데이트되었습니다.",
           "4db9afce1c": "포트는 1에서 65535 사이여야 합니다.",
           "0e5aa04161": "호스트 또는 SSH 구성 별칭이 필요합니다.",
-          "f1fc50dad2": "SSH 대상을 로드하지 못했습니다.",
           "0cda732f43": "연결 테스트 실패",
           "syncedServerSingular": "서버 {{count}}개를 동기화했습니다.",
           "syncedServerPlural": "서버 {{count}}개를 동기화했습니다.",
@@ -10906,7 +10893,6 @@
           "remove": "제거…"
         },
         "SshTargetDestructiveActions": {
-          "3bb0cf0ee4": "그러면 대상이 제거되고 활성 원격 터미널이 종료됩니다.",
           "bulkTitleSingular": "SSH 호스트 {{count}}개를 제거할까요?",
           "bulkTitlePlural": "SSH 호스트 {{count}}개를 제거할까요?",
           "bulkDescription": "Ceruden의 선택 목록에서 이 호스트들을 숨깁니다. 동기화해도 복원되지 않습니다. ~/.ssh/config는 유지됩니다.",
@@ -10915,8 +10901,7 @@
           "bulkConnectedSingular": "호스트 {{count}}개가 연결되어 있습니다. 원격 터미널이 닫힙니다.",
           "bulkConnectedPlural": "호스트 {{count}}개가 연결되어 있습니다. 원격 터미널이 닫힙니다.",
           "remove": "제거",
-          "removing": "제거하는 중",
-          "916f480036": "SSH 대상 제거"
+          "removing": "제거하는 중"
         },
         "SshTargetForm": {
           "fea9cb402e": "취소",
@@ -12779,7 +12764,6 @@
             "237b391f7c": "연결",
             "8cb870b109": "테스트",
             "7efd17e816": "SSH",
-            "96ca5d9a0b": "SSH 대상에 대한 연결을 테스트합니다.",
             "2cd40ba0d0": "호스트",
             "5220501141": "구성",
             "3b12e064a4": "가져오기",
@@ -12794,8 +12778,7 @@
             "74c6d90d78": "SSH 호스트를 관리합니다.",
             "53ae83cb55": "SSH 연결",
             "893c8717f2": "SSH 구성에서 가져오기",
-            "50416e3809": "연결 테스트",
-            "004ef87a84": "SSH 대상 추가"
+            "50416e3809": "연결 테스트"
           }
         },
         "tasks": {
@@ -17363,15 +17346,6 @@
           "options": "옵션"
         }
       },
-      "pet": {
-        "pet": {
-          "models": {
-            "7433516faf": "그렘린",
-            "a84d5677ff": "OpenCode",
-            "2528586aa7": "클라우디노"
-          }
-        }
-      },
       "onboarding": {
         "AgentStep": {
           "e6a369bd04": "인기 에이전트",
@@ -17924,9 +17898,6 @@
           "FeatureWallModal": {
             "33dca8bbbe": "Ceruden에 대한 짧은 워크플로별 둘러보기입니다.",
             "3567e147c8": "Ceruden에 대해 알아보세요"
-          },
-          "FeatureWallPreview": {
-            "a666384798": "또한 이 워크플로우에서는"
           },
           "FeatureWallRail": {
             "69ea857689": "완료됨",
@@ -20023,7 +19994,6 @@
         "AutomationsPage": {
           "295698292f": "재실행",
           "0e110a3469": "실행",
-          "25060635c6": "새로 추가",
           "d207ab4c25": "템플릿에서 시작",
           "15e0bfb13b": "삭제",
           "f4612e3f78": "편집",
@@ -30414,44 +30384,6 @@
       "ship": {
         "name": "AI로 출시",
         "description": "AI가 커밋과 PR 초안을 준비하게 하세요."
-      }
-    },
-    "tiles": {
-      "tile01": {
-        "title": "병렬 워크스페이스 오케스트레이션"
-      },
-      "tile02": {
-        "title": "Ghostty급 터미널"
-      },
-      "tile03": {
-        "title": "GitHub 및 Linear 네이티브 통합"
-      },
-      "tile04": {
-        "title": "지원되는 CLI 에이전트"
-      },
-      "tile05": {
-        "title": "내장 브라우저 + 디자인 모드"
-      },
-      "tile06": {
-        "title": "원격 워크스페이스"
-      },
-      "tile07": {
-        "title": "Monaco 편집기에서 에이전트로 드래그"
-      },
-      "tile08": {
-        "title": "인라인 리뷰를 에이전트에게 전달"
-      },
-      "tile09": {
-        "title": "Ceruden CLI"
-      },
-      "tile10": {
-        "title": "키보드 중심"
-      },
-      "tile11": {
-        "title": "사용량 및 속도 제한 파악"
-      },
-      "tile12": {
-        "title": "PDF, 이미지, CSV, Markdown"
       }
     }
   },

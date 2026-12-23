@@ -4109,8 +4109,6 @@
         "6ca6ff404e": "CERUDEN",
         "520304a067": "Ceruden のロゴ",
         "c1cf168479": "非表示",
-        "00cee697c1": "ターミナルで「gh auth login」を実行して、GitHub アカウントに接続します。",
-        "9f96d018b7": "GitHub CLI が認証されていません",
         "73e1ad4282": "Ceruden は、GitHub CLI (gh) を使用して、PR、Issue、チェックを表示します。",
         "5beaef5f9e": "GitHub CLIがインストールされていません",
         "b673e7cf1b": "Git は、Git プロジェクト、ソース管理、およびワークスペース管理に必要です。",
@@ -4124,8 +4122,7 @@
         "moveUpWorkspace": "前のワークスペースを選択",
         "moveDownWorkspace": "次のワークスペースを選択",
         "installGit": "Git をインストール",
-        "installGitHubCli": "GitHub CLI をインストール",
-        "learnMore": "詳しく見る"
+        "installGitHubCli": "GitHub CLI をインストール"
       },
       "LinearIssueMarkdownDescriptionEditor": {
         "d9c47069ef": "Markdown",
@@ -7749,7 +7746,6 @@
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
           "ef410aa881": "ホストパス",
-          "44637f43bd": "SSH ターゲット",
           "serverDescription": "{{server}} が接続する SSH ホストを選び、そのホスト上の Git リポジトリのパスを入力してください。",
           "serverEmpty": "{{server}} にはまだ SSH ホストがありません。",
           "serverAddHost": "SSH ホストを追加",
@@ -8009,7 +8005,6 @@
           "b79b39d865": "プロジェクトの削除",
           "removeDescriptionSsh": "この操作は {{name}} を Ceruden から削除するだけです。ファイルは {{host}} に残っており、その SSH ホストを再追加すれば復元できます。",
           "removeDescriptionLocal": "この操作は {{name}} を Ceruden から削除するだけです。ファイルはディスクに残っています。",
-          "removeDescriptionVmRecipe": "これにより、{{name}} が Ceruden から削除されます。その VM レシピによって、環境とそのファイルが完全に削除されるかどうかが決まります。",
           "linkedWorkspaceWarning_other": "このプロジェクトの {{count}} 個のワークスペースも Ceruden から削除されます。",
           "openTerminalWarning_other": "このプロジェクトで開いている {{count}} 個のターミナルが閉じられます。",
           "linkedWorkspaceWarning_one": "このプロジェクト内の {{count}} 件のワークスペースも Ceruden から削除されます。",
@@ -8585,8 +8580,6 @@
             "create": {
               "state": {
                 "992cfbc44b": "{{value0}} の新規ワークツリーを作成します",
-                "3a70acd808": "{{value0}} のワークスペースを作成する前に SSH ターゲットを再接続してください",
-                "6d022563a8": "ワークスペースを作成する前に SSH ターゲットを再接続します",
                 "62e71f2d5d": "{{value0}} のワークスペースを作成"
               }
             }
@@ -10890,20 +10883,14 @@
           "moreTargets": "ほか {{count}} 件"
         },
         "SshPane": {
-          "c0f1c80166": "SSH ターゲットが設定されていません。",
           "f495689b82": "インポートに失敗しました",
           "68c13b4589": "テストが失敗しました",
           "81d08bcddf": "接続成功",
           "a43de1d3ee": "切断に失敗しました",
           "e95d5ae10e": "接続に失敗しました",
           "c2a69510e3": "ターゲットの削除に失敗しました",
-          "a0237eb1ca": "ターゲットが削除されました",
-          "2227ce47b6": "ターゲットの保存に失敗しました",
-          "f602009125": "ターゲットが追加されました",
-          "b4ba0ce33d": "ターゲットが更新されました",
           "4db9afce1c": "ポートは 1 ～ 65535 でなければなりません",
           "0e5aa04161": "ホストまたは SSH 構成エイリアスが必要です",
-          "f1fc50dad2": "SSH ターゲットのロードに失敗しました",
           "0cda732f43": "接続テストに失敗しました",
           "syncedServerSingular": "{{count}} 台のサーバーを同期しました",
           "syncedServerPlural": "{{count}} 台のサーバーを同期しました",
@@ -10945,7 +10932,6 @@
           "remove": "削除…"
         },
         "SshTargetDestructiveActions": {
-          "3bb0cf0ee4": "これによりターゲットが削除され、アクティブなリモートターミナルがすべて終了します。",
           "bulkTitleSingular": "SSH ホスト {{count}} 件を削除しますか？",
           "bulkTitlePlural": "SSH ホスト {{count}} 件を削除しますか？",
           "bulkDescription": "Ceruden 全体の選択メニューからこれらのホストを隠します。同期でも復元されません。~/.ssh/config は変更しません。",
@@ -10954,8 +10940,7 @@
           "bulkConnectedSingular": "{{count}} 件のホストが接続中です。リモートターミナルは閉じられます。",
           "bulkConnectedPlural": "{{count}} 件のホストが接続中です。リモートターミナルは閉じられます。",
           "remove": "削除",
-          "removing": "削除中",
-          "916f480036": "SSH ターゲットの削除"
+          "removing": "削除中"
         },
         "SshTargetForm": {
           "fea9cb402e": "キャンセル",
@@ -12818,7 +12803,6 @@
             "237b391f7c": "接続",
             "8cb870b109": "テスト",
             "7efd17e816": "ssh",
-            "96ca5d9a0b": "SSH ターゲットへの接続をテストします。",
             "2cd40ba0d0": "ホスト",
             "5220501141": "構成",
             "3b12e064a4": "インポート",
@@ -12833,8 +12817,7 @@
             "74c6d90d78": "SSH ホストを管理します。",
             "53ae83cb55": "SSH 接続",
             "893c8717f2": "SSH 構成からインポート",
-            "50416e3809": "テスト接続",
-            "004ef87a84": "SSH ターゲットの追加"
+            "50416e3809": "テスト接続"
           }
         },
         "tasks": {
@@ -17361,15 +17344,6 @@
           "options": "オプション"
         }
       },
-      "pet": {
-        "pet": {
-          "models": {
-            "7433516faf": "グレムリン",
-            "a84d5677ff": "OpenCode",
-            "2528586aa7": "クラウディーノ"
-          }
-        }
-      },
       "onboarding": {
         "AgentStep": {
           "e6a369bd04": "人気の Agent",
@@ -17922,9 +17896,6 @@
           "FeatureWallModal": {
             "33dca8bbbe": "Ceruden のワークフローごとの短いツアー。",
             "3567e147c8": "Ceruden を知る"
-          },
-          "FeatureWallPreview": {
-            "a666384798": "このワークフローでも"
           },
           "FeatureWallRail": {
             "69ea857689": "完了",
@@ -20021,7 +19992,6 @@
         "AutomationsPage": {
           "295698292f": "再実行",
           "0e110a3469": "実行履歴",
-          "25060635c6": "新規追加",
           "d207ab4c25": "テンプレートから始める",
           "15e0bfb13b": "削除",
           "f4612e3f78": "編集",
@@ -30395,44 +30365,6 @@
       "ship": {
         "name": "AI でリリース",
         "description": "AI にコミットと PR の下書きを作成させることができます。"
-      }
-    },
-    "tiles": {
-      "tile01": {
-        "title": "ワークスペースの並列オーケストレーション"
-      },
-      "tile02": {
-        "title": "Ghostty クラスのターミナル"
-      },
-      "tile03": {
-        "title": "GitHub・Linear とネイティブ連携"
-      },
-      "tile04": {
-        "title": "対応する CLI Agent"
-      },
-      "tile05": {
-        "title": "内蔵ブラウザ + デザインモード"
-      },
-      "tile06": {
-        "title": "リモートワークスペース"
-      },
-      "tile07": {
-        "title": "Monaco エディターから Agent へドラッグ"
-      },
-      "tile08": {
-        "title": "インラインレビューを Agent にフィードバック"
-      },
-      "tile09": {
-        "title": "Ceruden CLI"
-      },
-      "tile10": {
-        "title": "キーボード中心の操作"
-      },
-      "tile11": {
-        "title": "使用量とレート制限を把握"
-      },
-      "tile12": {
-        "title": "PDF、画像、CSV、Markdown"
       }
     }
   },
