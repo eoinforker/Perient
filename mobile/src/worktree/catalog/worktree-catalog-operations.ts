@@ -2,7 +2,7 @@ import { bindDeferredRpcOperation, defineRpcOperation } from '../../transport/rp
 import { rpcResultVariant } from '../../transport/rpc/rpc-operation-result-reader'
 import { retiredWorktreeNamesSchema, worktreeCatalogSchema } from './worktree-catalog-reply-schema'
 
-// Catalog refusal preserves proven counts/rows (STA-3123); retired-name refusal instead reads as an empty registry.
+// Catalog refusal preserves proven counts/rows; retired-name refusal instead reads as an empty registry.
 
 // Share acceptance across catalog consumers; admit unchanged replies and route null results to caller failure handling.
 export const worktreeCatalogRead = bindDeferredRpcOperation(

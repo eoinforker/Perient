@@ -161,7 +161,7 @@ export function useBotDraftImages({
     target: RpcClient,
     session: string
   ): Promise<void> => {
-    // A long screenshot becomes several readable tiles; they land together as one pick (#52258).
+    // A long screenshot becomes several readable tiles; they land together as one pick.
     const spareSlots = (): number =>
       AGENT_SESSION_MESSAGE_IMAGE_MAX_COUNT - read(draft.scope).length
     const tiles = await fitMobileAgentImages(picked, spareSlots(), () => draft.active)

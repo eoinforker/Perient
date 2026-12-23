@@ -3845,8 +3845,7 @@
       "stateClosed": "Закрыт",
       "stateDraft": "Черновик",
       "stateMerged": "Слит",
-      "stateOpen": "Открыт",
-      "unavailable": "Проверки недоступны"
+      "stateOpen": "Открыт"
     },
     "prSidebarCreateEmptyState": {
       "branchNotLinked": "Ветка {{branch}} не связана с открытым PR.",
@@ -5159,11 +5158,6 @@
       "unavailable": "Чаты {{agent}} недоступны на этом компьютере.",
       "uncheckable": "Ceruden не удалось проверить, что запущено в этом терминале. Повторите попытку.",
       "unconfirmed": "Ceruden не удалось подтвердить, что чат открылся. Проверьте вкладки, прежде чем пробовать снова."
-    },
-    "textSizeSheet": {
-      "chatTitle": "Текст чата",
-      "size": "Размер",
-      "moreChat": "Другие настройки текста"
     },
     "terminalToolbar": {
       "directionPad": "Крестовина",

@@ -216,7 +216,7 @@ export function MobileNativeChatComposer({
       return
     }
     // Raw, not trimmed: the send seam owns the wire trim, and a rejection has
-    // to hand the user back exactly what they typed (#14819).
+    // to hand the user back exactly what they typed.
     await delivery.send(
       () => goal.send(onSend, value, intent),
       () => {

@@ -3751,8 +3751,7 @@
       "stateClosed": "Fermée",
       "stateDraft": "Brouillon",
       "stateMerged": "Fusionnée",
-      "stateOpen": "Ouverte",
-      "unavailable": "Checks indisponibles"
+      "stateOpen": "Ouverte"
     },
     "tab": {
       "updated": "mis à jour {{time}}",
@@ -5027,11 +5026,6 @@
       "unavailable": "Les chats {{agent}} ne sont pas disponibles sur cet ordinateur.",
       "uncheckable": "Ceruden n'a pas pu vérifier ce qui s'exécute dans ce terminal. Réessayez.",
       "unconfirmed": "Ceruden n'a pas pu confirmer l'ouverture du chat. Vérifiez vos onglets avant de réessayer."
-    },
-    "textSizeSheet": {
-      "chatTitle": "Texte du chat",
-      "size": "Taille",
-      "moreChat": "Plus de réglages de texte"
     },
     "terminalToolbar": {
       "directionPad": "Pavé directionnel",

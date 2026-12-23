@@ -8,7 +8,7 @@ import { CSS_CODE_FONT_STACK } from '../../../theme/css-code-font-stack'
 import { TEXT_INPUT_FONT_SIZE } from '../../../platform/text-input/text-input-font-size'
 
 // Read theme at build time; native embeds sheet, page scopes it to editor host.
-// #editor scrolls itself: iOS WebKit stops drawing selection ~2 screens into an editable scrolled by a separate box (#34472).
+// #editor scrolls itself: iOS WebKit stops drawing selection ~2 screens into an editable scrolled by a separate box.
 // Bind size to text-input seam: native body size, web>=16px floor prevents iOS focus zoom that keyboard seam mistakes for no keyboard; one binding keeps both hosts aligned.
 // The chat's type ramp, so a note reads like a reply: body chatBody, headings on the chat heading roles.
 const px = (value: number) => `${value}px`
@@ -137,7 +137,7 @@ export function richMarkdownEditorStyle(scheme: MobileColorScheme): string {
       color: var(--muted-foreground);
       background: color-mix(in srgb, var(--foreground) 2%, transparent);
     }
-    /* Block table scrolls sideways instead of squeezing columns to fit the phone (#36412). */
+    /* Block table scrolls sideways instead of squeezing columns to fit the phone. */
     table {
       display: block;
       overflow-x: auto;

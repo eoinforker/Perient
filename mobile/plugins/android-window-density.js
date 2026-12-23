@@ -1,6 +1,6 @@
 const { AndroidConfig, withAndroidManifest, withMainActivity } = require('expo/config-plugins')
 
-// Why: One UI gives a split-screen pane its own density (#36305). Without `density` in
+// Why: One UI gives a split-screen pane its own density. Without `density` in
 // configChanges Android recreates MainActivity, closing the open session and orphaning the image
 // picker. Keeping the activity is not enough: React Native seeds its DisplayMetricsHolder from the
 // application context, which keeps the full-screen density, so the pane is laid out at the wrong
@@ -8,7 +8,7 @@ const { AndroidConfig, withAndroidManifest, withMainActivity } = require('expo/c
 const MARKER = 'ceruden: window density'
 
 // Android also counts a keyboard with arrow keys as a D-pad, so connecting or switching one changes
-// `navigation`, which recreates MainActivity and closes the session the same way (#55527).
+// `navigation`, which recreates MainActivity and closes the session the same way.
 const CONFIG_CHANGES = ['density', 'navigation']
 
 const CLASS_HEADER = 'class MainActivity : ReactActivity() {'

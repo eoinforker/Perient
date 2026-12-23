@@ -3751,8 +3751,7 @@
       "stateClosed": "Fechado",
       "stateDraft": "Rascunho",
       "stateMerged": "Mergeado",
-      "stateOpen": "Aberto",
-      "unavailable": "Verificações indisponíveis"
+      "stateOpen": "Aberto"
     },
     "prSidebarCreateEmptyState": {
       "branchNotLinked": "{{branch}} não está vinculada a um PR aberto.",
@@ -5027,11 +5026,6 @@
       "unavailable": "Os chats do {{agent}} não estão disponíveis neste computador.",
       "uncheckable": "O Ceruden não conseguiu verificar o que está em execução neste terminal. Tente novamente.",
       "unconfirmed": "O Ceruden não conseguiu confirmar que o chat foi aberto. Verifique suas abas antes de tentar novamente."
-    },
-    "textSizeSheet": {
-      "chatTitle": "Texto do chat",
-      "size": "Tamanho",
-      "moreChat": "Mais configurações de texto"
     },
     "terminalToolbar": {
       "directionPad": "Direcional",

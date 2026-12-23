@@ -16,7 +16,7 @@ import { currentAppStateStatus } from '../../platform/app-state-status'
 
 export type TerminalViewportDims = { cols: number; rows: number }
 
-// Why: re-measure on layout changes outside the subscribe path (tab strip, fold/rotate/resize), or a PTY renders "cut in half" (#4579).
+// Why: re-measure on layout changes outside the subscribe path (tab strip, fold/rotate/resize), or a PTY renders "cut in half".
 export function useTerminalViewportRefit(options: TerminalViewportRefitOptions) {
   const {
     activeHandleRef,

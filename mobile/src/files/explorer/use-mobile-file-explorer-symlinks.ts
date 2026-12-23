@@ -22,7 +22,7 @@ type OpenSymlinkHandlers = {
   previewFile: (relativePath: string, displayName: string) => void
 }
 
-// Without followSymlinks, re-reading a parent lists opened folder links as files (#61873).
+// Without followSymlinks, re-reading a parent lists opened folder links as files.
 export function withOpenedSymlinkDirectories(
   entries: MobileDirEntry[],
   parentPath: string,

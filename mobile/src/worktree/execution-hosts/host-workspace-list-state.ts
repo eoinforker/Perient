@@ -14,7 +14,7 @@ export type HostWorkspaceListStateInput = {
   catalogError: string | null
 }
 
-// A failed catalog must not appear as a healthy empty host (STA-3123).
+// A failed catalog must not appear as a healthy empty host.
 export function selectHostWorkspaceListState(
   input: HostWorkspaceListStateInput
 ): 'loading' | 'unreachable' | 'catalog-error' | 'empty' | 'auth-failed' | null {
@@ -30,7 +30,7 @@ export function selectHostWorkspaceListState(
   if (connectionVerdict.kind === 'auth-failed') {
     return 'auth-failed'
   }
-  // An outage with nothing cached must say so; a spinner there never ends (STA-11382).
+  // An outage with nothing cached must say so; a spinner there never ends.
   if (
     displayCount === 0 &&
     (isConnectionOutage(connectionVerdict) ||

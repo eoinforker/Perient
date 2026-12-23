@@ -32,7 +32,7 @@ export type GroupFolderRows = {
   /** The row a project section files a row under. */
   groupingRootOf: (row: Worktree) => Worktree
   /** The rows that count in their own projects: not the folder workspaces, which belong to none,
-   * nor a hidden project's rows in a folder lane, which show only there (#43083). */
+   * nor a hidden project's rows in a folder lane, which show only there. */
   projectRows: Worktree[]
 }
 
@@ -70,7 +70,7 @@ export function bindGroupFolderRows(
     folderIdentities: [...folders].map(getWorktreeRowIdentity),
     childrenByParentIdentity,
     identityOf: getWorktreeRowIdentity,
-    // A hidden row never roots a shown row's project (#43083).
+    // A hidden row never roots a shown row's project.
     listed: new Set(rows.filter((row) => !isInHiddenProject(row))),
     bound
   })

@@ -4,7 +4,7 @@ import { requireRpcResultOrThrowMessage } from './rpc-acceptance-policies'
 
 describe('requireRpcResultOrThrowMessage', () => {
   it('keeps the refusal a host sent with its error, so the phone can say why', () => {
-    // A bot chat refused on a host whose Hermes is too old (#46746).
+    // A bot chat refused on a host whose Hermes is too old.
     const refusal = {
       code: 'structured_agent_session_unsupported',
       details: {

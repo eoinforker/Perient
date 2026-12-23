@@ -118,7 +118,7 @@ export function homeWorktreeInfo(
 ): HostWorktreeInfo | undefined {
   const { data, failed } = read
   if (!data) {
-    // Never claim a count the host has not proven (STA-3123).
+    // Never claim a count the host has not proven.
     return failed
       ? { hostId, totalWorktrees: 0, activeCount: 0, catalogUnavailable: true }
       : undefined
@@ -194,7 +194,7 @@ export function homeHostWorktreeSummary(
   if (!info) {
     return null
   }
-  // Never claim a count the host has not proven (STA-3123).
+  // Never claim a count the host has not proven.
   if (info.catalogUnavailable && !info.staleCounts) {
     return t('home.hostCard.workspaceListUnavailable', 'Workspace list unavailable')
   }

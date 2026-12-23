@@ -351,7 +351,7 @@ export function MobileTerminalToolbar({
             pointerEvents={statusShown ? 'none' : 'auto'}
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={styles.itemsContent}
-            // Why: default tap handling makes the first key tap dismiss the keyboard and get swallowed (#5106).
+            // Why: default tap handling makes the first key tap dismiss the keyboard and get swallowed.
             keyboardShouldPersistTaps="always"
             onScroll={touch.onScroll}
             scrollEventThrottle={16}

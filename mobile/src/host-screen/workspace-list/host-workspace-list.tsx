@@ -318,7 +318,7 @@ export function HostWorkspaceList({
           renderSectionHeader={renderSectionHeader}
           renderSectionFooter={renderSectionFooter}
           ItemSeparatorComponent={ListSeparator}
-          // Why (#8498): manual pull-to-refresh forces a fresh snapshot after a stale-cache reconnect.
+          // Why: manual pull-to-refresh forces a fresh snapshot after a stale-cache reconnect.
           refreshControl={
             <BrandRefreshControl refreshing={catalog.refreshing} onRefresh={catalog.onRefresh} />
           }

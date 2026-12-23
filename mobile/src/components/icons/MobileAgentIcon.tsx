@@ -124,7 +124,7 @@ export function MobileAgentIcon({ agentId, size = 16 }: { agentId: string; size?
     return <Terminal size={size} color={colors.textMuted} />
   }
 
-  // Use bundled favicon instead of Google service for offline/regional availability (#8451).
+  // Use bundled favicon instead of Google service for offline/regional availability.
   const iconAgentId = agentId === 'dsb' || agentId === 'deepseek' ? 'dsh' : agentId
   const bundledIcon = iconAssets[iconAgentId]
   if (bundledIcon) {

@@ -268,7 +268,7 @@ export class RpcSessionLivenessWatchdog {
       this.startProbe(identity, decisiveTimeoutMs, this.activeDecisiveMissedLimit)
       return
     }
-    // Frames heard within the window prove the link alive; on a slow link the reply queues behind them (#42588).
+    // Frames heard within the window prove the link alive; on a slow link the reply queues behind them.
     if (decisiveTimeoutMs !== null && this.lastInboundAt > sentAt) {
       const heardAt = this.lastInboundAt
       this.timer = this.setTimer(
