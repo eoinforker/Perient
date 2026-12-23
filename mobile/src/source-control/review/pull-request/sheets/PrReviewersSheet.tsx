@@ -173,7 +173,7 @@ export function PrReviewersSheet({
           ) : error ? (
             <Text style={sheetStyles.error}>
               {error.message ??
-                t('pullRequest.reviewerPickerDrawer.loadFailed', 'Failed to load people')}
+                t('pullRequest.reviewerPickerDrawer.loadFailed', 'Couldn’t load people')}
             </Text>
           ) : connectionLabel ? (
             <Text style={sheetStyles.note}>{connectionLabel}</Text>
@@ -185,7 +185,7 @@ export function PrReviewersSheet({
             <Text style={sheetStyles.error}>
               {t(
                 'pullRequest.reviewersSection.loadFailed',
-                'Could not load reviewers. Tap refresh to try again.'
+                'Couldn’t load reviewers. Tap refresh to try again.'
               )}
             </Text>
           ) : (

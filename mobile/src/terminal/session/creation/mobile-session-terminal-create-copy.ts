@@ -14,10 +14,10 @@ export const terminalCreateCopy = {
       { agentName }
     ),
   createFailed: () =>
-    translate('session.useTerminalCreateActions.createFailed', 'Failed to create terminal'),
+    translate('session.useTerminalCreateActions.createFailed', 'Couldn’t create terminal'),
   terminalTitle: () => translate('session.useTerminalCreateActions.terminalTitle', 'Terminal'),
   sendNotesFailed: () =>
-    translate('session.useTerminalCreateActions.sendNotesFailed', 'Failed to send notes'),
+    translate('session.useTerminalCreateActions.sendNotesFailed', 'Couldn’t send notes'),
   inputLocked: () =>
     translate(
       'session.useTerminalCreateActions.inputLocked',

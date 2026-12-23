@@ -7387,7 +7387,6 @@
       "unread": "Non lu",
       "hideWorkers": "Masquer {{workers}}",
       "showWorkers": "Afficher {{workers}}",
-      "noComputerTitle": "Aucun ordinateur connecté",
       "showMore": "Afficher {{shown}} de plus",
       "remaining": "{{left}} restants",
       "showMoreWorkspaces_one": "Afficher {{count}} espace de travail de plus",
@@ -10385,7 +10384,6 @@
       "caughtUp": "Vous êtes à jour",
       "pairComputer": "Appairez un ordinateur pour voir son activité ici.",
       "loading": "Chargement de l’activité…",
-      "noComputerBody": "L’activité s’affichera ici dès qu’un ordinateur se connectera.",
       "noUnread": "Aucune activité non lue",
       "body": "Vous trouverez ici les agents qui ont besoin de vous, les tours terminés et les demandes des bots."
     },
@@ -10399,7 +10397,6 @@
     "emptyTitle": "Aucune session pour l'instant",
     "pairComputer": "Appairez un ordinateur pour voir ses sessions ici.",
     "loading": "Chargement des sessions…",
-    "noComputerBody": "Les sessions apparaissent ici dès qu'un ordinateur se connecte.",
     "emptyBody": "Lancez un agent et sa session apparaîtra ici.",
     "segments": {
       "workspaces": "Espaces de travail"
@@ -10411,7 +10408,6 @@
     "emptyTitle": "Aucun espace de travail",
     "pairComputer": "Appairez un ordinateur pour voir ses espaces de travail ici.",
     "loading": "Chargement des espaces de travail…",
-    "noComputerBody": "Les espaces de travail apparaissent ici dès qu'un ordinateur se connecte.",
     "filteredTitle": "Aucun espace de travail ne correspond à ces filtres",
     "clearFilters": "Réinitialiser les filtres",
     "emptyBody": "Créez un espace de travail et il apparaîtra ici.",

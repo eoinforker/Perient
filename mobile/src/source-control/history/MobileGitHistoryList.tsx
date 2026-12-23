@@ -140,7 +140,7 @@ export const MobileGitHistoryList = memo(function MobileGitHistoryList({
           setError(
             err instanceof Error
               ? err.message
-              : translate('sourceControl.gitHistoryList.loadFailed', 'Failed to load history')
+              : translate('sourceControl.gitHistoryList.loadFailed', 'Couldn’t load history')
           )
         }
       }

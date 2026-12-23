@@ -7212,7 +7212,6 @@
       "unread": "Ungelesen",
       "hideWorkers": "{{workers}} ausblenden",
       "showWorkers": "{{workers}} anzeigen",
-      "noComputerTitle": "Kein Computer verbunden",
       "showMore": "{{shown}} weitere anzeigen",
       "remaining": "{{left}} verbleibend",
       "showMoreWorkspaces_one": "{{count}} weiteren Arbeitsbereich anzeigen",
@@ -10194,7 +10193,6 @@
       "caughtUp": "Alles auf dem neuesten Stand",
       "pairComputer": "Kopple einen Computer, um seine Aktivitäten hier zu sehen.",
       "loading": "Aktivität wird geladen…",
-      "noComputerBody": "Sobald ein Computer verbunden ist, siehst du hier seine Aktivitäten.",
       "noUnread": "Keine ungelesenen Einträge",
       "body": "Hier siehst du Agenten, die deine Aufmerksamkeit brauchen, abgeschlossene Durchgänge und Anfragen von Bots."
     },
@@ -10208,7 +10206,6 @@
     "emptyTitle": "Noch keine Sitzungen",
     "pairComputer": "Koppeln Sie einen Computer, um seine Sitzungen hier zu sehen.",
     "loading": "Sitzungen werden geladen…",
-    "noComputerBody": "Sitzungen erscheinen hier, sobald ein Computer verbunden ist.",
     "emptyBody": "Starten Sie einen Agenten, dann erscheint seine Sitzung hier.",
     "segments": {
       "workspaces": "Arbeitsbereiche"
@@ -10220,7 +10217,6 @@
     "emptyTitle": "Keine Arbeitsbereiche",
     "pairComputer": "Koppeln Sie einen Computer, um seine Arbeitsbereiche hier zu sehen.",
     "loading": "Arbeitsbereiche werden geladen…",
-    "noComputerBody": "Arbeitsbereiche erscheinen hier, sobald ein Computer verbunden ist.",
     "filteredTitle": "Keine Arbeitsbereiche für diese Filter",
     "clearFilters": "Filter zurücksetzen",
     "emptyBody": "Erstellen Sie einen Arbeitsbereich, dann erscheint er hier.",

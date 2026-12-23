@@ -131,7 +131,7 @@ export function useMobileTasksProviderLoadActions<Model extends ProviderLoadActi
       const result = jiraAccountConnect.interpret(reply)
       if (result.ok === false) {
         throw new Error(
-          result.error ?? translate('tasks.listErrors.connectJiraFailed', 'Failed to connect Jira')
+          result.error ?? translate('tasks.listErrors.connectJiraFailed', 'Couldn’t connect Jira')
         )
       }
       if (clientRef.current !== client) {
@@ -263,7 +263,7 @@ export function useMobileTasksProviderLoadActions<Model extends ProviderLoadActi
                   ? err.message
                   : translate(
                       'tasks.listErrors.loadGitHubTasksFailed',
-                      'Failed to load GitHub tasks'
+                      'Couldn’t load GitHub tasks'
                     )
             }
           }

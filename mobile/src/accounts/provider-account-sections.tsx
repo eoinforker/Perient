@@ -97,7 +97,7 @@ export function ProviderAccountSections({
   const runSwitch = async (
     busyId: string,
     run: (client: RpcClient) => Promise<void>,
-    failedTitle = t('accounts.screen.switchFailed', 'Could not switch account')
+    failedTitle = t('accounts.screen.switchFailed', 'Couldn’t switch account')
   ) => {
     if (!client) {
       return

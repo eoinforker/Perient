@@ -53,7 +53,7 @@ export async function requestServerOwnPairing(args: {
       kind: 'refused',
       message: t(
         'hostScreen.serverOwnPairing.failed',
-        'Could not reach {{server}}. Try again while {{desktop}} is awake.',
+        'Couldn’t reach {{server}}. Try again while {{desktop}} is awake.',
         { desktop: args.desktopName, server: args.serverName }
       )
     }

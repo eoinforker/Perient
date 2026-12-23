@@ -194,7 +194,7 @@ export async function loadMobileDiffReviewDiff(
     throw new Error(
       refusedRpcMessageOrFallback(
         error,
-        translate('session.diffReviewLoaders.diffLoadFailed', 'Unable to load diff')
+        translate('session.diffReviewLoaders.diffLoadFailed', 'Couldn’t load diff')
       )
     )
   }

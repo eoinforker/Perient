@@ -88,7 +88,7 @@ export function MobileDiffReviewBody({
     return (
       <MobileStateView
         icon={ListChecks}
-        title={t('components.diffReviewBody.reviewUnavailable', 'Review Unavailable')}
+        title={t('components.diffReviewBody.reviewUnavailable', 'Review unavailable')}
         message={screenState.message}
       />
     )
@@ -98,7 +98,7 @@ export function MobileDiffReviewBody({
       <MobileOfflineState onReconnect={onRetry} />
     ) : (
       <MobileLoadErrorState
-        title={t('components.diffReviewBody.loadFailed', 'Unable to Load Review')}
+        title={t('components.diffReviewBody.loadFailed', 'Couldn’t load this review')}
         error={screenState.message}
         onRetry={onRetry}
       />
@@ -111,7 +111,7 @@ export function MobileDiffReviewBody({
         title={
           filter === 'unstaged'
             ? t('components.diffReviewBody.allStaged', 'Everything is staged')
-            : t('components.diffReviewBody.noReviewableChanges', 'No Reviewable Changes')
+            : t('components.diffReviewBody.noReviewableChanges', 'No reviewable changes')
         }
         action={{ label: t('common.back', 'Back'), onPress: onBack }}
       />
@@ -203,12 +203,12 @@ function DiffUnavailableState({ diffState }: { diffState: ReviewDiffState }) {
   const t = useMobileTranslation()
   const title =
     diffState.kind === 'binary'
-      ? t('components.diffReviewBody.binaryDiff', 'Binary Diff')
+      ? t('components.diffReviewBody.binaryDiff', 'Binary diff')
       : diffState.kind === 'too-large'
-        ? t('components.diffReviewBody.diffTooLarge', 'Diff Too Large')
+        ? t('components.diffReviewBody.diffTooLarge', 'Diff too large')
         : diffState.kind === 'deleted'
-          ? t('components.diffReviewBody.deletedFile', 'Deleted File')
-          : t('components.diffReviewBody.diffUnavailable', 'Diff Unavailable')
+          ? t('components.diffReviewBody.deletedFile', 'Deleted file')
+          : t('components.diffReviewBody.diffUnavailable', 'Diff unavailable')
   const text =
     diffState.kind === 'binary'
       ? t(

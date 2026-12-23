@@ -180,7 +180,7 @@ export function useAgentHistorySessionResume({
         setResumeMessage(
           err instanceof Error
             ? (aiVaultResumeRefusalText(err.message, session.agent) ?? err.message)
-            : t('agentHistory.panel.resumeFailed', 'Failed to resume session.')
+            : t('agentHistory.panel.resumeFailed', 'Couldn’t resume session.')
         )
       } finally {
         resumeLaunchInFlightRef.current = false

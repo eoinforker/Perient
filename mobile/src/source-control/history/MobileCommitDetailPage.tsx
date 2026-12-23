@@ -101,7 +101,7 @@ export function MobileCommitDetailPage({
                 ? err.message
                 : translate(
                     'sourceControl.gitHistoryList.loadFilesFailed',
-                    'Unable to load commit files'
+                    'Couldn’t load commit files'
                   )
           }))
         }

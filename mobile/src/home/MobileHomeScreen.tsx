@@ -132,7 +132,7 @@ export function MobileHomeScreen() {
           .then(setHostCatalog)
           .catch(() =>
             Alert.alert(
-              t('home.screen.pairingCheckFailed', 'Could not check pairing'),
+              t('home.screen.pairingCheckFailed', 'Couldn’t check pairing'),
               t('home.screen.tryAgain', 'Please try again.')
             )
           )

@@ -63,7 +63,7 @@ export async function fetchMobileGitHistory(
     throw new Error(
       refusedRpcMessageOrFallback(
         error,
-        translate('sourceControl.gitHistory.loadFailed', 'Failed to load commit history')
+        translate('sourceControl.gitHistory.loadFailed', 'Couldn’t load commit history')
       )
     )
   }

@@ -163,7 +163,7 @@ const MobileFileExplorerRow = memo(function MobileFileExplorerRow(props: Props) 
       <View style={[styles.inlineStatusRow, { paddingLeft }]}>
         <View style={styles.iconSlot} />
         <Text style={styles.inlineErrorText} numberOfLines={1}>
-          {item.message || t('files.fileExplorerRow.loadFolderFailed', 'Unable to load folder')}
+          {item.message || t('files.fileExplorerRow.loadFolderFailed', 'Couldn’t load folder')}
         </Text>
         <Pressable
           style={({ pressed }) => [styles.inlineRetryButton, pressed && styles.rowPressed]}
@@ -242,7 +242,7 @@ function FolderPagingRow(props: {
       <View style={[styles.inlineStatusRow, { paddingLeft }]}>
         <View style={styles.iconSlot} />
         <Text style={styles.inlineErrorText} numberOfLines={1}>
-          {t('files.fileExplorerRow.loadFolderFailed', 'Unable to load folder')}
+          {t('files.fileExplorerRow.loadFolderFailed', 'Couldn’t load folder')}
         </Text>
         <Pressable
           style={({ pressed }) => [styles.inlineRetryButton, pressed && styles.rowPressed]}

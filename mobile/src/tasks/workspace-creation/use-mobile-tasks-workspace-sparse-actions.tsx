@@ -96,7 +96,7 @@ export function useMobileTasksWorkspaceSparseActions(model: WorkspaceSourceEffec
         throw new Error(
           translate(
             'tasks.workspaceCreationErrors.saveSparsePresetFailed',
-            'Failed to save sparse preset.'
+            'Couldn’t save sparse preset.'
           )
         )
       }
@@ -116,7 +116,7 @@ export function useMobileTasksWorkspaceSparseActions(model: WorkspaceSourceEffec
           ? err.message
           : translate(
               'tasks.workspaceCreationErrors.saveSparsePresetFailed',
-              'Failed to save sparse preset.'
+              'Couldn’t save sparse preset.'
             )
       )
     } finally {
@@ -167,7 +167,7 @@ export function useMobileTasksWorkspaceSparseActions(model: WorkspaceSourceEffec
                 ? err.message
                 : translate(
                     'newWorkspace.errors.sshStateReadFailed',
-                    'Failed to read SSH connection state.'
+                    'Couldn’t read SSH connection state.'
                   ),
             reconnectAttempt: 0
           })

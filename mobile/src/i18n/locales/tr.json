@@ -9832,7 +9832,6 @@
       "unread": "Okunmadı",
       "hideWorkers": "Gizle: {{workers}}",
       "showWorkers": "Göster: {{workers}}",
-      "noComputerTitle": "Bağlı bilgisayar yok",
       "showMore": "{{shown}} tane daha göster",
       "remaining": "{{left}} kaldı",
       "showMoreWorkspaces_one": "{{count}} çalışma alanı daha göster",
@@ -10172,7 +10171,6 @@
       "caughtUp": "Her şeyi gördünüz",
       "pairComputer": "Etkinliğini burada görmek için bir bilgisayar eşleştirin.",
       "loading": "Etkinlik yükleniyor…",
-      "noComputerBody": "Bir bilgisayar bağlandığında etkinliği burada görünür.",
       "noUnread": "Okunmamış etkinlik yok",
       "body": "İlginizi bekleyen ajanlar, tamamlanan turlar ve bot istekleri burada görünür."
     },
@@ -10186,7 +10184,6 @@
     "emptyTitle": "Henüz oturum yok",
     "pairComputer": "Oturumlarını burada görmek için bir bilgisayar eşleştirin.",
     "loading": "Oturumlar yükleniyor…",
-    "noComputerBody": "Bir bilgisayar bağlandığında oturumlar burada görünür.",
     "emptyBody": "Bir ajan başlatın, oturumu burada görünür.",
     "segments": {
       "workspaces": "Çalışma alanları"
@@ -10198,7 +10195,6 @@
     "emptyTitle": "Çalışma alanı yok",
     "pairComputer": "Çalışma alanlarını burada görmek için bir bilgisayar eşleştirin.",
     "loading": "Çalışma alanları yükleniyor…",
-    "noComputerBody": "Bir bilgisayar bağlandığında çalışma alanları burada görünür.",
     "filteredTitle": "Bu filtrelerle eşleşen çalışma alanı yok",
     "clearFilters": "Filtreleri temizle",
     "emptyBody": "Bir çalışma alanı oluşturun, burada görünür.",

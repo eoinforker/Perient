@@ -240,14 +240,14 @@ function hostedStateChangeKind(pending: PendingHostedStateChange): {
 const HOSTED_STATE_CONFIRM_COPY = {
   pr: {
     closed: {
-      title: (t: Translate) => t('tasks.hostedReview.closePullRequestTitle', 'Close Pull Request'),
+      title: (t: Translate) => t('tasks.hostedReview.closePullRequestTitle', 'Close pull request'),
       message: (t: Translate, number: number | null) =>
         t('tasks.hostedReview.closePrConfirm', 'Close PR #{{number}}?', { number }),
       label: (t: Translate) => t('tasks.hostedReview.closePrLabel', 'Close PR')
     },
     open: {
       title: (t: Translate) =>
-        t('tasks.hostedReview.reopenPullRequestTitle', 'Reopen Pull Request'),
+        t('tasks.hostedReview.reopenPullRequestTitle', 'Reopen pull request'),
       message: (t: Translate, number: number | null) =>
         t('tasks.hostedReview.reopenPrConfirm', 'Reopen PR #{{number}}?', { number }),
       label: (t: Translate) => t('tasks.hostedReview.reopenPrLabel', 'Reopen PR')
@@ -256,14 +256,14 @@ const HOSTED_STATE_CONFIRM_COPY = {
   mr: {
     closed: {
       title: (t: Translate) =>
-        t('tasks.hostedReview.closeMergeRequestTitle', 'Close Merge Request'),
+        t('tasks.hostedReview.closeMergeRequestTitle', 'Close merge request'),
       message: (t: Translate, number: number | null) =>
         t('tasks.hostedReview.closeMrConfirm', 'Close MR #{{number}}?', { number }),
       label: (t: Translate) => t('tasks.hostedReview.closeMrLabel', 'Close MR')
     },
     open: {
       title: (t: Translate) =>
-        t('tasks.hostedReview.reopenMergeRequestTitle', 'Reopen Merge Request'),
+        t('tasks.hostedReview.reopenMergeRequestTitle', 'Reopen merge request'),
       message: (t: Translate, number: number | null) =>
         t('tasks.hostedReview.reopenMrConfirm', 'Reopen MR #{{number}}?', { number }),
       label: (t: Translate) => t('tasks.hostedReview.reopenMrLabel', 'Reopen MR')
@@ -271,16 +271,16 @@ const HOSTED_STATE_CONFIRM_COPY = {
   },
   issue: {
     closed: {
-      title: (t: Translate) => t('tasks.hostedReview.closeIssueTitle', 'Close Issue'),
+      title: (t: Translate) => t('tasks.hostedReview.closeIssueTitle', 'Close issue'),
       message: (t: Translate, number: number | null) =>
-        t('tasks.hostedReview.closeIssueConfirm', 'Close Issue #{{number}}?', { number }),
-      label: (t: Translate) => t('tasks.hostedReview.closeIssueTitle', 'Close Issue')
+        t('tasks.hostedReview.closeIssueConfirm', 'Close issue #{{number}}?', { number }),
+      label: (t: Translate) => t('tasks.hostedReview.closeIssueTitle', 'Close issue')
     },
     open: {
-      title: (t: Translate) => t('tasks.hostedReview.reopenIssueTitle', 'Reopen Issue'),
+      title: (t: Translate) => t('tasks.hostedReview.reopenIssueTitle', 'Reopen issue'),
       message: (t: Translate, number: number | null) =>
-        t('tasks.hostedReview.reopenIssueConfirm', 'Reopen Issue #{{number}}?', { number }),
-      label: (t: Translate) => t('tasks.hostedReview.reopenIssueTitle', 'Reopen Issue')
+        t('tasks.hostedReview.reopenIssueConfirm', 'Reopen issue #{{number}}?', { number }),
+      label: (t: Translate) => t('tasks.hostedReview.reopenIssueTitle', 'Reopen issue')
     }
   }
 } as const

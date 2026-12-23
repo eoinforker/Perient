@@ -57,7 +57,7 @@ export function useMobileBotTidyUp(
             ? t('bots.tidyUp.nowRunning', 'Already tidying.')
             : code.includes('tidy_now_busy')
               ? t('bots.tidyUp.nowBusy', 'A chat is still working. Try again when it’s done.')
-              : t('bots.tidyUp.nowFailed', 'Could not start a tidy-up. Try again.'),
+              : t('bots.tidyUp.nowFailed', 'Couldn’t start a tidy-up. Try again.'),
           1800
         )
       }
@@ -82,7 +82,7 @@ export function useMobileBotTidyUp(
         showToast(
           error instanceof Error && error.message.includes('tidy_up_stale')
             ? t('bots.tidyUp.undoStale', 'A newer tidy-up ran since. Review it before undoing.')
-            : t('bots.tidyUp.undoFailed', 'Could not undo the tidy-up.'),
+            : t('bots.tidyUp.undoFailed', 'Couldn’t undo the tidy-up.'),
           1800
         )
     )

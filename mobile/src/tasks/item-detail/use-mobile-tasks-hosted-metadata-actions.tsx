@@ -86,7 +86,7 @@ export function useMobileTasksHostedMetadataActions<
             result.error ??
               translate(
                 'tasks.itemActions.updateGitHubPullRequestFailed',
-                'Failed to update GitHub pull request'
+                'Couldn’t update GitHub pull request'
               )
           )
         }
@@ -133,7 +133,7 @@ export function useMobileTasksHostedMetadataActions<
             ? err.message
             : translate(
                 'tasks.itemActions.updateGitHubPullRequestFailed',
-                'Failed to update GitHub pull request'
+                'Couldn’t update GitHub pull request'
               )
         )
       } finally {
@@ -199,7 +199,7 @@ export function useMobileTasksHostedMetadataActions<
         if (updated.ok === false) {
           throw new Error(
             updated.error ??
-              translate('tasks.itemActions.updateGitLabItemFailed', 'Failed to update GitLab item')
+              translate('tasks.itemActions.updateGitLabItemFailed', 'Couldn’t update GitLab item')
           )
         }
         const nextLabels = [
@@ -276,7 +276,7 @@ export function useMobileTasksHostedMetadataActions<
         setError(
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.updateGitLabItemFailed', 'Failed to update GitLab item')
+            : translate('tasks.itemActions.updateGitLabItemFailed', 'Couldn’t update GitLab item')
         )
       } finally {
         finish()

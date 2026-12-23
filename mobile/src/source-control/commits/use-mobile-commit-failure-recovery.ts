@@ -137,7 +137,7 @@ export function useMobileCommitFailureRecovery({
           ? err.message
           : translate(
               'sourceControl.useMobileCommitFailureRecovery.launchFailed',
-              'Failed to launch agent'
+              'Couldn’t launch agent'
             )
       )
       return false

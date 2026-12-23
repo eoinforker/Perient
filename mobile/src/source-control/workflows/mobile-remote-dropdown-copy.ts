@@ -18,9 +18,9 @@ export function mobileRemoteDropdownCopy(t: Translate): RemoteDropdownCopy {
     fastForward: t('sourceControl.remoteDropdown.fastForward', 'Fast-forward'),
     sync: t('sourceControl.remoteDropdown.sync', 'Sync'),
     publishBranch: t('sourceControl.remoteDropdown.publishBranch', 'Publish branch'),
-    publishPrStatus: t('sourceControl.remoteDropdown.publishPrStatus', 'PR Status'),
-    publishLinkedReview: t('sourceControl.remoteDropdown.publishLinkedReview', 'Linked Review'),
-    publishNoBranch: t('sourceControl.remoteDropdown.publishNoBranch', 'No Branch'),
+    publishPrStatus: t('sourceControl.remoteDropdown.publishPrStatus', 'PR status'),
+    publishLinkedReview: t('sourceControl.remoteDropdown.publishLinkedReview', 'Linked review'),
+    publishNoBranch: t('sourceControl.remoteDropdown.publishNoBranch', 'No branch'),
     checkingBranchStatus: t(
       'sourceControl.remoteDropdown.checkingBranchStatus',
       'Checking branch status…'
@@ -103,7 +103,7 @@ export function mobileRemoteDropdownCopy(t: Translate): RemoteDropdownCopy {
     ),
     useForcePushToSync: t(
       'sourceControl.remoteDropdown.useForcePushToSync',
-      'Use Force Push: remote only has older copies of local commits'
+      'Use Force push: remote only has older copies of local commits'
     ),
     branchUpToDate: t('sourceControl.remoteDropdown.branchUpToDate', 'Branch is up to date'),
     rebaseFromBase: t('sourceControl.remoteDropdown.rebaseFromBase', 'Rebase from Base'),

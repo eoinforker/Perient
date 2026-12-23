@@ -64,7 +64,7 @@ export async function saveStartupPolicy(
     setError(
       translate(
         'components.newWorkspaceSetupScriptField.waitForSetupSaveFailed',
-        'Failed to save setup startup behavior.'
+        'Couldn’t save that choice.'
       )
     )
     return false

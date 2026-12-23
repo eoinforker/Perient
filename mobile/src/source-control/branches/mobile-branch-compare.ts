@@ -22,7 +22,7 @@ export function buildMobileBranchCompareSection<TEntry extends MobileGitBranchCh
   const data = [...entries]
   data.sort((a, b) => compareFileNames(a.path, b.path))
   return {
-    title: t('sourceControl.branchCompare.sectionTitle', 'Committed on Branch'),
+    title: t('sourceControl.branchCompare.sectionTitle', 'Committed on branch'),
     data
   }
 }

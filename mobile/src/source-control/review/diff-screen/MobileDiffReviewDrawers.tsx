@@ -58,7 +58,7 @@ function ReviewSheetContent({ controller, sheet }: Props & { sheet: ReviewSheet 
     case 'discard':
       return (
         <ConfirmContent
-          title={t('components.diffReviewDrawers.discardTitle', 'Discard File')}
+          title={t('components.diffReviewDrawers.discardTitle', 'Discard file')}
           message={t(
             'components.diffReviewDrawers.discardMessage',
             'Discard changes to "{{filePath}}"? This cannot be undone.',
@@ -112,7 +112,7 @@ function SendNotesContent({
   const sendActions = useSendActions(controller, load, only)
   return (
     <ActionSheetContent
-      title={t('components.diffReviewDrawers.sendNotes', 'Send Notes')}
+      title={t('components.diffReviewDrawers.sendNotes', 'Send notes')}
       message={sendSheetMessage(t, controller, load)}
       actions={sendActions}
       onClose={() => controller.closeSheet('send')}
@@ -150,7 +150,7 @@ function useSendActions(
       ...terminalActions,
       {
         id: 'newAgentSession',
-        label: t('components.diffReviewDrawers.newAgentSession', 'New Agent Session'),
+        label: t('components.diffReviewDrawers.newAgentSession', 'New agent session'),
         icon: Plus,
         disabled: comments.length === 0 || controller.agentLaunchAvailability !== 'available',
         ...(controller.agentLaunchAvailability === 'update-required'
@@ -263,7 +263,7 @@ function CompletionContent({ controller }: Props) {
       {controller.unsentComments.length > 0 ? (
         <View style={styles.drawerButtonRow}>
           <SheetPrimaryButton
-            label={t('components.diffReviewDrawers.sendNotes', 'Send Notes')}
+            label={t('components.diffReviewDrawers.sendNotes', 'Send notes')}
             icon={Send}
             accessibilityLabel={t(
               'components.diffReviewDrawers.sendNotesLabel',

@@ -158,7 +158,7 @@ export async function readTaskListRows(
         error:
           err instanceof Error
             ? err.message
-            : translate('tasks.listErrors.loadGitLabTasksFailed', 'Failed to load GitLab tasks')
+            : translate('tasks.listErrors.loadGitLabTasksFailed', 'Couldn’t load GitLab tasks')
       }
     }
   })
@@ -166,7 +166,7 @@ export async function readTaskListRows(
   if (failedCount === repos.length) {
     throw new Error(
       results.find((result) => result.error)?.error ??
-        translate('tasks.listErrors.loadGitLabTasksFailed', 'Failed to load GitLab tasks')
+        translate('tasks.listErrors.loadGitLabTasksFailed', 'Couldn’t load GitLab tasks')
     )
   }
   return {

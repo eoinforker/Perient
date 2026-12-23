@@ -254,7 +254,7 @@ export async function createMobileHostedReview(
           error,
           translate(
             'sourceControl.hostedReviewService.createFailed',
-            'Failed to create pull request'
+            'Couldn’t create pull request'
           )
         )
       }
@@ -283,7 +283,7 @@ export async function createMobileHostedReview(
       ok: false,
       error:
         formatMobileHostedReviewCreateError(result, pushed, input.provider) ||
-        translate('sourceControl.hostedReviewService.createFailed', 'Failed to create pull request')
+        translate('sourceControl.hostedReviewService.createFailed', 'Couldn’t create pull request')
     }
   } catch (err) {
     // Inline creation must display transport errors instead of leaking rejected promises.
@@ -294,7 +294,7 @@ export async function createMobileHostedReview(
           ? err.message
           : translate(
               'sourceControl.hostedReviewService.createFailed',
-              'Failed to create pull request'
+              'Couldn’t create pull request'
             )
     }
   }

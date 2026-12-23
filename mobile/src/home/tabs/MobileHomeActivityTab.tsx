@@ -1,4 +1,5 @@
 import { Bell, CheckCheck, Ellipsis, Trash2 } from 'lucide-react-native'
+import { MobileHomeOffline } from './MobileHomeOffline'
 import { useCallback, useMemo, useRef, useState, type ReactElement } from 'react'
 import { Animated, StyleSheet, View, type HostInstance } from 'react-native'
 import { botItemPaneKey } from '../../../../src/shared/bots/bot-notification-pane-keys'
@@ -228,13 +229,7 @@ export function MobileHomeActivityTab(props: {
       return awaitingDesktop ? (
         <MobileStateView loading title={t('activity.empty.loading', 'Loading activity…')} />
       ) : (
-        <ActivityEmpty
-          title={t('agents.list.noComputerTitle', 'No computer connected')}
-          message={t(
-            'activity.empty.noComputerBody',
-            'Activity shows up here once a computer connects.'
-          )}
-        />
+        <MobileHomeOffline data={data} />
       )
     }
     return unreadOnly ? (

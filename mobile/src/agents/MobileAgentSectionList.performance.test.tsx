@@ -113,6 +113,7 @@ vi.mock('../home/tabs/MobileHomeTabComputer', () => ({
 }))
 vi.mock('../home/tabs/MobileHomeAgentsBottomBar', () => ({ MobileHomeAgentsBottomBar: () => null }))
 vi.mock('../home/tabs/MobileHomeTabEmpty', () => ({ MobileHomeTabEmpty: () => null }))
+vi.mock('../home/tabs/MobileHomeOffline', () => ({ MobileHomeOffline: () => null }))
 vi.mock('../components/feedback/MobileStateView', () => ({ MobileStateView: () => null }))
 vi.mock('../components/refresh/FoxRefreshStage', () => ({
   FoxRefreshStage: (props: { children: ReactNode }) => props.children

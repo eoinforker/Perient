@@ -5,7 +5,7 @@ import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 export function getBaseResolveError(error: unknown): string {
   return error instanceof Error
     ? error.message
-    : translate('tasks.composerSource.baseFailed', 'Failed to resolve base branch.')
+    : translate('tasks.composerSource.baseFailed', 'Couldn’t resolve base branch.')
 }
 
 export function useForkPushWarning() {

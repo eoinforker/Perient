@@ -29,6 +29,7 @@ import {
   homeBotsFilterCount,
   MobileHomeBotsBottomBar
 } from './MobileHomeBotsBottomBar'
+import { MobileHomeOffline } from './MobileHomeOffline'
 import { MobileHomeTabEmpty } from './MobileHomeTabEmpty'
 import { MobileHomeTabHeader, useMobileHomeTabTitle } from './MobileHomeTabHeader'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
@@ -180,6 +181,8 @@ export function MobileHomeBotsTab(props: {
       {header}
       {notice.kind === 'empty' ? (
         <MobileHomeTabEmpty icon={Bot} title={notice.title} message={notice.message} />
+      ) : notice.kind === 'offline' ? (
+        <MobileHomeOffline data={data} />
       ) : notice.kind === 'update' && notice.entries.length === 1 && notice.entries[0] ? (
         <HostUpdateNotice
           variant="screen"
@@ -278,6 +281,8 @@ function useWhileActive<T>(value: T, active: boolean): T {
 type HomeBotsNotice =
   | { kind: 'waiting' }
   | { kind: 'empty'; title: string; message: string }
+  /** No computer answers, so there is nothing to list or to say per computer. */
+  | { kind: 'offline' }
   /** Every computer is too old to list bots: the update notice for each. */
   | { kind: 'update'; entries: readonly HomeBotsUnavailable[] }
   | {
@@ -310,6 +315,9 @@ export function homeBotsNotice(
     reasons.every((entry) => entry.reason === only)
   ) {
     return emptyNotice(only, reasons, t)
+  }
+  if (empty && reasons.length > 0 && reasons.every((entry) => entry.reason === 'unreachable')) {
+    return { kind: 'offline' }
   }
   const lines = reasons
     .filter((entry): entry is QuietReason => entry.reason !== 'update')

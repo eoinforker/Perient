@@ -54,7 +54,7 @@ export default function NotificationsScreen({
         setError(
           t(
             'settings.notificationSettingsScreen.loadFailed',
-            'Could not load notification settings. Try again.'
+            'Couldn’t load notification settings. Try again.'
           )
         )
       }
@@ -96,7 +96,7 @@ export default function NotificationsScreen({
       setError(
         t(
           'settings.notificationSettingsScreen.saveFailed',
-          'Could not save notification settings. Try again.'
+          'Couldn’t save notification settings. Try again.'
         )
       )
     } finally {
@@ -125,7 +125,7 @@ export default function NotificationsScreen({
         setError(
           t(
             'settings.notificationSettingsScreen.openSettingsFailed',
-            'Could not open system settings. Try again.'
+            'Couldn’t open system settings. Try again.'
           )
         )
       )

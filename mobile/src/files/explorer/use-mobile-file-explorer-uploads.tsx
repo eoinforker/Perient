@@ -167,7 +167,7 @@ export function useMobileFileExplorerUploads(args: {
             actions={[
               {
                 id: 'keepBoth',
-                label: t('files.fileExplorerUpload.keepBoth', 'Keep Both'),
+                label: t('files.fileExplorerUpload.keepBoth', 'Keep both'),
                 icon: CopyPlus,
                 hint:
                   !several && clash.copyName
@@ -180,7 +180,7 @@ export function useMobileFileExplorerUploads(args: {
               {
                 id: 'skip',
                 label: several
-                  ? t('files.fileExplorerUpload.skipAll', 'Skip All')
+                  ? t('files.fileExplorerUpload.skipAll', 'Skip all')
                   : t('files.fileExplorerUpload.skip', 'Skip'),
                 icon: X,
                 onPress: () => resolveClash(clash.id, 'skip', several)

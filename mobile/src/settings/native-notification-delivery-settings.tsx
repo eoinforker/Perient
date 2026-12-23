@@ -43,7 +43,7 @@ export function NativeNotificationDeliverySettings({ enabled }: { enabled: boole
       setError(
         t(
           'settings.nativeNotificationDeliverySettings.loadFailed',
-          'Could not load delivery settings. Reopen this screen to retry.'
+          'Couldn’t load delivery settings. Reopen this screen to retry.'
         )
       )
     }
@@ -76,7 +76,7 @@ export function NativeNotificationDeliverySettings({ enabled }: { enabled: boole
       setError(
         t(
           'settings.nativeNotificationDeliverySettings.saveFailed',
-          'Could not save delivery settings. Try again.'
+          'Couldn’t save delivery settings. Try again.'
         )
       )
     } finally {

@@ -51,7 +51,7 @@ export function mobileCommitDropdownCopy(t: Translate): CommitDropdownCopy {
     ),
     useCommitAndForcePush: t(
       'sourceControl.commitDropdown.useCommitAndForcePush',
-      'Use Commit & Force Push, remote only has older copies of local commits'
+      'Use Commit & force push, remote only has older copies of local commits'
     ),
     commitThenPullPush: t(
       'sourceControl.commitDropdown.commitThenPullPush',

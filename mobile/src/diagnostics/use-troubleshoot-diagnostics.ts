@@ -171,7 +171,7 @@ export function useTroubleshootDiagnostics() {
       results.push({
         label: t('diagnostics.useTroubleshootDiagnostics.hosts', 'Computers'),
         status: 'warn',
-        detail: t('diagnostics.useTroubleshootDiagnostics.hostTestFailed', 'Could not test')
+        detail: t('diagnostics.useTroubleshootDiagnostics.hostTestFailed', 'Couldn’t check')
       })
     }
 

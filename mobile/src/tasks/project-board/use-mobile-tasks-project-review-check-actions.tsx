@@ -56,7 +56,7 @@ export function useMobileTasksProjectReviewCheckActions(model: ProjectMetadataAc
         if (result.ok === false) {
           throw new Error(
             result.error ??
-              translate('tasks.itemActions.requestReviewersFailed', 'Failed to request reviewers')
+              translate('tasks.itemActions.requestReviewersFailed', 'Couldn’t request reviewers')
           )
         }
         const nextReviewRequests = (() => {
@@ -94,7 +94,7 @@ export function useMobileTasksProjectReviewCheckActions(model: ProjectMetadataAc
           row,
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.requestReviewersFailed', 'Failed to request reviewers')
+            : translate('tasks.itemActions.requestReviewersFailed', 'Couldn’t request reviewers')
         )
       } finally {
         setProjectMutating(false)
@@ -143,7 +143,7 @@ export function useMobileTasksProjectReviewCheckActions(model: ProjectMetadataAc
           row,
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.refreshChecksFailed', 'Failed to refresh checks')
+            : translate('tasks.itemActions.refreshChecksFailed', 'Couldn’t refresh checks')
         )
       } finally {
         setProjectMutating(false)
@@ -182,7 +182,7 @@ export function useMobileTasksProjectReviewCheckActions(model: ProjectMetadataAc
         if (result.ok === false) {
           throw new Error(
             result.error ??
-              translate('tasks.itemActions.rerunChecksFailed', 'Failed to rerun checks')
+              translate('tasks.itemActions.rerunChecksFailed', 'Couldn’t rerun checks')
           )
         }
         if (isProjectRowOpen(row)) {
@@ -194,7 +194,7 @@ export function useMobileTasksProjectReviewCheckActions(model: ProjectMetadataAc
           row,
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.rerunChecksFailed', 'Failed to rerun checks')
+            : translate('tasks.itemActions.rerunChecksFailed', 'Couldn’t rerun checks')
         )
       } finally {
         setProjectMutating(false)
@@ -213,7 +213,7 @@ export function useMobileTasksProjectReviewCheckActions(model: ProjectMetadataAc
         setProjectRowDetailError(
           translate(
             'tasks.itemActions.syncViewedStateUnavailable',
-            'Unable to sync viewed state for this pull request.'
+            'Couldn’t sync viewed state for this pull request.'
           )
         )
         return
@@ -237,7 +237,7 @@ export function useMobileTasksProjectReviewCheckActions(model: ProjectMetadataAc
           throw new Error(
             translate(
               'tasks.itemActions.syncViewedStateFailed',
-              'Failed to sync viewed state with GitHub.'
+              'Couldn’t sync viewed state with GitHub.'
             )
           )
         }
@@ -255,10 +255,7 @@ export function useMobileTasksProjectReviewCheckActions(model: ProjectMetadataAc
           row,
           err instanceof Error
             ? err.message
-            : translate(
-                'tasks.itemActions.updateViewedStateFailed',
-                'Failed to update viewed state'
-              )
+            : translate('tasks.itemActions.updateViewedStateFailed', 'Couldn’t update viewed state')
         )
       } finally {
         setProjectMutating(false)

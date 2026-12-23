@@ -189,7 +189,7 @@ export function MobileLoadErrorState({
   return (
     <MobileStateView
       icon={CircleAlert}
-      title={title ?? t('common.loadError.title', 'Unable to Load')}
+      title={title ?? t('common.loadError.title', 'Couldn’t load this')}
       message={message}
       details={details}
       action={

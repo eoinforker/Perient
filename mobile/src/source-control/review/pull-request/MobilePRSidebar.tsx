@@ -117,8 +117,8 @@ export function MobilePrTabBody({
       <View style={sidebarStyles.refreshFailedRow}>
         <Text style={sidebarStyles.refreshFailedText}>
           {tab.provider === 'gitlab'
-            ? t('session.prActionsEngine.refreshFailedMr', 'Failed to refresh merge request.')
-            : t('session.prActionsEngine.refreshFailed', 'Failed to refresh pull request.')}
+            ? t('session.prActionsEngine.refreshFailedMr', 'Couldn’t refresh merge request.')
+            : t('session.prActionsEngine.refreshFailed', 'Couldn’t refresh pull request.')}
         </Text>
         <Pressable
           style={({ pressed }) => [sidebarStyles.retryButton, pressed && pressedStyle]}

@@ -21,7 +21,7 @@ export function automationRunStatusLabel(status: string, t: Translate): string {
       'automations.mobile.skippedSignInNeeded',
       'Skipped · sign-in needed'
     ),
-    dispatch_failed: t('automations.mobile.couldNotStart', 'Could not start')
+    dispatch_failed: t('automations.mobile.couldNotStart', 'Couldn’t start')
   }
   return runStatusLabels[status] ?? t('automations.mobile.unknownResult', 'Unknown result')
 }

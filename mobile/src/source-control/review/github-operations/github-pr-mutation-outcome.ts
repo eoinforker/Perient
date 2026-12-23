@@ -13,7 +13,7 @@ function requestFailedFallback(method: string): string {
 export function unableToLoadPrDetailsMessage(): string {
   return translate(
     'sourceControl.reviewErrors.unableToLoadPrDetails',
-    'Unable to load pull request details.'
+    'Couldn’t load pull request details.'
   )
 }
 

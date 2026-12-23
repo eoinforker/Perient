@@ -223,7 +223,7 @@ export function useMobileTasksTaskListLoading(model: ProviderLoadActionsModel) {
                   ? linearIssueReadFailureMessage(err)
                   : err instanceof Error
                     ? err.message
-                    : translate('tasks.listErrors.loadTasksFailed', 'Failed to load tasks')
+                    : translate('tasks.listErrors.loadTasksFailed', 'Couldn’t load tasks')
               )
             } finally {
               if (unsettledLoadRef.current === generation) {

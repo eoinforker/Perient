@@ -258,7 +258,7 @@ function AutomationRunsFilterSheet(props: {
     { value: 'all', label: t('automations.mobile.allOutcomes', 'All outcomes') },
     { value: 'active', label: t('automations.mobile.inProgress', 'In progress') },
     { value: 'completed', label: t('automations.mobile.completed', 'Completed') },
-    { value: 'dispatch_failed', label: t('automations.mobile.couldNotStart', 'Could not start') },
+    { value: 'dispatch_failed', label: t('automations.mobile.couldNotStart', 'Couldn’t start') },
     { value: 'skipped', label: t('automations.mobile.skipped', 'Skipped') }
   ]
   const automations = [

@@ -149,7 +149,7 @@ async function ensureLocalChangesCommitted(
         ok: false,
         error: translate(
           'sourceControl.hostedReviewCreateIntent.generateMessageFailed',
-          'Could not generate a commit message. Add one in Source Control, then retry.'
+          'Couldn’t generate a commit message. Add one in Source Control, then retry.'
         ),
         committed: false,
         status: currentStatus

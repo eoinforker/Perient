@@ -21,7 +21,7 @@ export async function loadMobileDiffReviewCommitSnapshot(
     throw new Error(
       refusedRpcMessageOrFallback(
         error,
-        translate('session.diffReviewLoaders.commitLoadFailed', 'Unable to load this commit')
+        translate('session.diffReviewLoaders.commitLoadFailed', 'Couldn’t load this commit')
       )
     )
   }
@@ -31,7 +31,7 @@ export async function loadMobileDiffReviewCommitSnapshot(
   if (!summary || (summary.status !== undefined && summary.status !== 'ready')) {
     throw new Error(
       summary?.errorMessage ||
-        translate('session.diffReviewLoaders.commitLoadFailed', 'Unable to load this commit')
+        translate('session.diffReviewLoaders.commitLoadFailed', 'Couldn’t load this commit')
     )
   }
   return {

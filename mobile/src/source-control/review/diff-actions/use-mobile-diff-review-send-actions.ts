@@ -78,7 +78,7 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
             ? err.message
             : translate(
                 'session.useDiffReviewSendActions.copyFailed',
-                'Unable to copy the review notes'
+                'Couldn’t copy the review notes'
               )
         )
         return
@@ -114,7 +114,7 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
       }
       const sendFailed = translate(
         'session.useDiffReviewSendActions.sendFailed',
-        'Failed to send notes'
+        'Couldn’t send notes'
       )
       try {
         if (!client || connState !== 'connected') {
@@ -227,7 +227,7 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
         () => reviewTerminalListRead.interpret(response),
         translate(
           'session.useDiffReviewSendActions.loadSessionsFailed',
-          'Unable to load agent sessions'
+          'Couldn’t load agent sessions'
         )
       )
       updateSendSheet({ kind: 'ready', terminals })
@@ -239,7 +239,7 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
             ? err.message
             : translate(
                 'session.useDiffReviewSendActions.loadSessionsFailed',
-                'Unable to load agent sessions'
+                'Couldn’t load agent sessions'
               ),
         terminals: []
       })
@@ -257,7 +257,7 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
       () => reviewTerminalListRead.interpret(response),
       translate(
         'session.useDiffReviewSendActions.loadSessionsFailed',
-        'Unable to load agent sessions'
+        'Couldn’t load agent sessions'
       )
     )
   }, [client, connState, worktreeId])
@@ -275,7 +275,7 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
             ? err.message
             : translate(
                 'session.useDiffReviewSendActions.loadSessionsFailed',
-                'Unable to load agent sessions'
+                'Couldn’t load agent sessions'
               )
         )
         return

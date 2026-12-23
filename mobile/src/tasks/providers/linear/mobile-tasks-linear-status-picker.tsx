@@ -26,7 +26,7 @@ export function renderMobileTasksLinearStatusPicker(model: ConnectionPresentatio
     >
       <View style={styles.sheetHeader}>
         <Text style={styles.sheetTitle}>
-          {t('tasks.filterPickers.changeStatus', 'Change Status')}
+          {t('tasks.filterPickers.changeStatus', 'Change status')}
         </Text>
         <Text style={styles.sheetSubtitle}>
           {linearStatusPickerItem?.source.identifier ??

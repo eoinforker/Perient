@@ -238,7 +238,7 @@ export function useHostWorktreeDelete(args: {
             ? error.message
             : translate(
                 'hostScreen.worktreeDelete.trustArchiveScriptFailed',
-                'Failed to trust archive script.'
+                'Couldn’t trust archive script.'
               )
         )
         return

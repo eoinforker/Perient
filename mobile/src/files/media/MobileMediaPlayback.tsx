@@ -17,10 +17,7 @@ export type MobileMediaPlaybackProps = {
 }
 
 const unsupportedCodecMessage = (): string =>
-  translate(
-    'files.fileMediaPreview.unsupportedCodec',
-    'Unable to play this media file. Its codec may not be supported on this device.'
-  )
+  translate('files.fileMediaPreview.unsupportedCodec', 'This phone can’t play this kind of file.')
 
 export function MobileMediaPlayback({
   uri,

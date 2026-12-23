@@ -12,7 +12,7 @@ function prCopy(t: Translate): HostedReviewCopy {
   return {
     shortLabel: t('sourceControl.hostedReview.prCopy.shortLabel', 'PR'),
     reviewLabel: t('sourceControl.hostedReview.prCopy.reviewLabel', 'pull request'),
-    titleLabel: t('sourceControl.hostedReview.prCopy.titleLabel', 'Pull Request')
+    titleLabel: t('sourceControl.hostedReview.prCopy.titleLabel', 'Pull request')
   }
 }
 
@@ -20,7 +20,7 @@ function mrCopy(t: Translate): HostedReviewCopy {
   return {
     shortLabel: t('sourceControl.hostedReview.mrCopy.shortLabel', 'MR'),
     reviewLabel: t('sourceControl.hostedReview.mrCopy.reviewLabel', 'merge request'),
-    titleLabel: t('sourceControl.hostedReview.mrCopy.titleLabel', 'Merge Request')
+    titleLabel: t('sourceControl.hostedReview.mrCopy.titleLabel', 'Merge request')
   }
 }
 

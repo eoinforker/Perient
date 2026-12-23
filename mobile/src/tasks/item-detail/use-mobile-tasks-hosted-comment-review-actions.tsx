@@ -131,8 +131,7 @@ export function useMobileTasksHostedCommentReviewActions<
                 )
         if (written.ok === false) {
           throw new Error(
-            written.error ??
-              translate('tasks.itemActions.addCommentFailed', 'Failed to add comment')
+            written.error ?? translate('tasks.itemActions.addCommentFailed', 'Couldn’t add comment')
           )
         }
         clearDraft()
@@ -168,7 +167,7 @@ export function useMobileTasksHostedCommentReviewActions<
         setError(
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.addCommentFailed', 'Failed to add comment')
+            : translate('tasks.itemActions.addCommentFailed', 'Couldn’t add comment')
         )
       } finally {
         finish()
@@ -188,7 +187,7 @@ export function useMobileTasksHostedCommentReviewActions<
         setError(
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.copyLinkFailed', 'Failed to copy link')
+            : translate('tasks.itemActions.copyLinkFailed', 'Couldn’t copy link')
         )
       }
     },
@@ -206,7 +205,7 @@ export function useMobileTasksHostedCommentReviewActions<
         setError(
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.copyTextFailed', 'Failed to copy text')
+            : translate('tasks.itemActions.copyTextFailed', 'Couldn’t copy text')
         )
       }
     },
@@ -243,7 +242,7 @@ export function useMobileTasksHostedCommentReviewActions<
         if (result.ok === false) {
           throw new Error(
             result.error ??
-              translate('tasks.itemActions.requestReviewersFailed', 'Failed to request reviewers')
+              translate('tasks.itemActions.requestReviewersFailed', 'Couldn’t request reviewers')
           )
         }
         if (!isCurrent()) {
@@ -305,7 +304,7 @@ export function useMobileTasksHostedCommentReviewActions<
         setError(
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.requestReviewersFailed', 'Failed to request reviewers')
+            : translate('tasks.itemActions.requestReviewersFailed', 'Couldn’t request reviewers')
         )
       } finally {
         finish()

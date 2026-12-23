@@ -284,7 +284,7 @@ export default function HostSettingsScreen() {
           <ListRow
             title={t(
               'settings.notificationDisplayTest.loadFailed',
-              'Could not load paired desktops.'
+              'Couldn’t load your computers.'
             )}
             value={t('common.retry', 'Retry')}
             wrapTitle

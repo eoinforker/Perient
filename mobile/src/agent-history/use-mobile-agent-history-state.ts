@@ -94,7 +94,7 @@ async function readAgentHistory(
   })
   const result = interpretOrThrowRefusalMessage(
     () => agentHistorySessionScan.interpret(reply),
-    translate('agentHistory.useAgentHistoryState.loadFailed', 'Unable to load agent sessions')
+    translate('agentHistory.useAgentHistoryState.loadFailed', 'Couldn’t load agent sessions')
   )
   return {
     kind: 'ready',
@@ -275,7 +275,7 @@ export function useMobileAgentHistoryState(params: MobileAgentHistoryStateParams
           kind: 'error',
           message:
             error?.message ||
-            t('agentHistory.useAgentHistoryState.loadFailed', 'Unable to load agent sessions')
+            t('agentHistory.useAgentHistoryState.loadFailed', 'Couldn’t load agent sessions')
         }
       case 'empty-offline':
       case 'empty-connecting':

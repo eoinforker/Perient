@@ -237,7 +237,7 @@ function ProjectPage({ model }: { model: ConnectionPresentationModel }) {
       setGithubProjectError(
         err instanceof Error
           ? err.message
-          : translate('tasks.githubProjectPickers.loadFailed', 'Failed to load projects')
+          : translate('tasks.githubProjectPickers.loadFailed', 'Couldn’t load projects')
       )
     })
   }, [loadGitHubProjects, setGithubProjectError])
@@ -389,7 +389,7 @@ export function MobileTasksFilterPage({
       <SheetHeader
         title={pageTitle(page, t)}
         onBack={{
-          label: t('tasks.filterSheet.backToFilter', 'Back to Filter'),
+          label: t('tasks.filterSheet.backToFilter', 'Back to filter'),
           onPress: onBack
         }}
         trailing={done}

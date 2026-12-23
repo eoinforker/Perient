@@ -92,7 +92,7 @@ async function buildWorktreeSnapshot(
     throw new Error(
       refusedRpcMessageOrFallback(
         error,
-        translate('session.diffReviewLoaders.reviewNotesLoadFailed', 'Unable to load review notes')
+        translate('session.diffReviewLoaders.reviewNotesLoadFailed', 'Couldn’t load review notes')
       )
     )
   }

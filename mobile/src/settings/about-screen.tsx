@@ -72,7 +72,7 @@ export default function AboutScreen({
       <Text style={styles.versionText}>{versionLabel}</Text>
       {error && (
         <Text accessibilityRole="alert" style={styles.errorText}>
-          {t('settings.aboutScreen.openLinkFailed', 'Could not open the link. Try again.')}
+          {t('settings.aboutScreen.openLinkFailed', 'Couldn’t open the link. Try again.')}
         </Text>
       )}
     </SettingsScreen>

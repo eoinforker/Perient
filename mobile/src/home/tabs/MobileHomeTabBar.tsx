@@ -118,6 +118,8 @@ function TabButton(props: {
       <Text
         style={[styles.label, props.selected && styles.labelSelected, { color: tint }]}
         numberOfLines={1}
+        // Five labels share the width, so past this they would cut off.
+        maxFontSizeMultiplier={1.2}
       >
         {props.label}
       </Text>

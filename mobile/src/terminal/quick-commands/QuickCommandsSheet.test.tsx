@@ -88,7 +88,7 @@ it('retrying Save after a lost reply updates the saved command instead of adding
   const renderer = await openNewCommandAfterFailedSave(host.client)
   expect(props(renderer, 'Editor').error).toBe('timed out')
   // The retry reuses the sent id, but the header stays Add until a save succeeds.
-  expect(props(renderer, 'SheetHeader').title).toBe('Add Quick Command')
+  expect(props(renderer, 'SheetHeader').title).toBe('Add quick command')
   expect(props(renderer, 'SheetHeader').trailing.label).toBe('Add')
   await act(async () => props(renderer, 'SheetHeader').trailing.onPress())
 

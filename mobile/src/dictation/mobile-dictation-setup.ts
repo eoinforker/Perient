@@ -129,12 +129,12 @@ export function dictationSessionErrorMessage(
     case 'unavailable':
       return translate(
         'hooks.useMobileDictation.microphoneInitFailed',
-        'Failed to initialize microphone'
+        'Couldn’t initialize microphone'
       )
     case 'recording-failed':
       return translate(
         'hooks.dictationDesktopStart.recordingFailed',
-        'Failed to start microphone recording'
+        'Couldn’t start microphone recording'
       )
     case 'no-speech':
       return translate('hooks.useMobileDictation.noSpeech', 'No speech detected.')
@@ -181,7 +181,7 @@ export async function fetchDictationSetup(
   }
   return interpretOrThrowRefusalMessage(
     () => dictationSetupRead.interpret(reply),
-    translate('dictation.setup.loadFailed', 'Failed to load dictation models')
+    translate('dictation.setup.loadFailed', 'Couldn’t load dictation models')
   )
 }
 
@@ -207,7 +207,7 @@ export async function downloadDictationModel(
   const reply = await dictationModelDownload.request(client, { modelId })
   interpretOrThrowRefusalMessage(
     () => dictationModelDownload.interpret(reply),
-    translate('dictation.setup.downloadFailed', 'Failed to start download')
+    translate('dictation.setup.downloadFailed', 'Couldn’t start download')
   )
 }
 
@@ -221,7 +221,7 @@ export async function deleteDictationModel(
   })
   return interpretOrThrowRefusalMessage(
     () => dictationModelDelete.interpret(reply),
-    translate('dictation.setup.deleteFailed', 'Failed to delete model')
+    translate('dictation.setup.deleteFailed', 'Couldn’t delete model')
   )
 }
 
@@ -240,7 +240,7 @@ export async function setDictationConfig(
   })
   return interpretOrThrowRefusalMessage(
     () => dictationConfigWrite.interpret(reply),
-    translate('dictation.setup.updateFailed', 'Failed to update dictation settings')
+    translate('dictation.setup.updateFailed', 'Couldn’t update dictation settings')
   )
 }
 

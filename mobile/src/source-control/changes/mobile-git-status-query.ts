@@ -55,7 +55,7 @@ async function readGitStatus(
     if (!shouldRetry || attempt >= SELECTOR_RETRY_COUNT) {
       throw new Error(
         refusal.message ||
-          translate('sourceControl.loaders.loadFailed', 'Unable to load source control')
+          translate('sourceControl.loaders.loadFailed', 'Couldn’t load source control')
       )
     }
     await wait(SELECTOR_RETRY_DELAY_MS)

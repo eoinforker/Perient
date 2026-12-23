@@ -1,4 +1,5 @@
 import { FolderGit2, Plus, SlidersHorizontal } from 'lucide-react-native'
+import { MobileHomeOffline } from '../tabs/MobileHomeOffline'
 import { useCallback, useMemo, useState, type ReactElement } from 'react'
 import { View, type RefreshControlProps, type StyleProp, type ViewStyle } from 'react-native'
 import { MobileStateView } from '../../components/feedback/MobileStateView'
@@ -166,13 +167,7 @@ export function MobileHomeWorkspaces(props: {
       return waiting ? (
         <MobileStateView loading title={t('homeWorkspaces.loading', 'Loading workspaces…')} />
       ) : (
-        <WorkspacesEmpty
-          title={t('agents.list.noComputerTitle', 'No computer connected')}
-          message={t(
-            'homeWorkspaces.noComputerBody',
-            'Workspaces show up here once a computer connects.'
-          )}
-        />
+        <MobileHomeOffline data={data} />
       )
     }
     return listed.activeFilterCount > 0 ? (

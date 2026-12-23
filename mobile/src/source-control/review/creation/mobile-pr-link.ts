@@ -80,10 +80,7 @@ export function linkMobilePr(
   return setWorktreeReviewLink(
     client,
     buildWorktreeSetLinkParams(worktreeId, prNumber),
-    translate(
-      'sourceControl.prLink.updatePullRequestFailed',
-      'Failed to update linked pull request'
-    )
+    translate('sourceControl.prLink.updatePullRequestFailed', 'Couldn’t update linked pull request')
   )
 }
 
@@ -102,7 +99,7 @@ export async function linkMobileHostedReview(
   return setWorktreeReviewLink(
     client,
     params,
-    translate('sourceControl.prLink.updateReviewFailed', 'Failed to update linked review')
+    translate('sourceControl.prLink.updateReviewFailed', 'Couldn’t update linked review')
   )
 }
 
@@ -117,7 +114,7 @@ export function unlinkMobileHostedReview(
     return setWorktreeReviewLink(
       client,
       { worktree: `id:${worktreeId}`, linkedGitLabMR: null },
-      translate('sourceControl.prLink.updateReviewFailed', 'Failed to update linked review')
+      translate('sourceControl.prLink.updateReviewFailed', 'Couldn’t update linked review')
     )
   }
   return unlinkMobilePr(client, worktreeId, reviewNumber)
@@ -131,10 +128,7 @@ export function unlinkMobilePr(
   return setWorktreeReviewLink(
     client,
     { ...buildWorktreeSetLinkParams(worktreeId, null), suppressedGitHubPR: prNumber },
-    translate(
-      'sourceControl.prLink.updatePullRequestFailed',
-      'Failed to update linked pull request'
-    )
+    translate('sourceControl.prLink.updatePullRequestFailed', 'Couldn’t update linked pull request')
   )
 }
 
@@ -159,10 +153,7 @@ export async function clearMobileWorktreeReviewLink(
   await setWorktreeReviewLink(
     client,
     { worktree: `id:${worktreeId}`, ...CLEARED_HOSTED_REVIEW_SELECTION_UPDATES },
-    translate(
-      'sourceControl.prLink.updatePullRequestFailed',
-      'Failed to update linked pull request'
-    )
+    translate('sourceControl.prLink.updatePullRequestFailed', 'Couldn’t update linked pull request')
   )
 }
 

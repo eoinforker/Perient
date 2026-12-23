@@ -202,7 +202,7 @@ export function renderMobileTasksProjectDetailDrawer(model: ConnectionPresentati
             {canCreateWorkspaceFromProjectRow(projectRowItem) ? (
               <ListRow
                 key="create"
-                title={t('tasks.projectDetailDrawer.createWorkspace', 'Create Workspace')}
+                title={t('tasks.projectDetailDrawer.createWorkspace', 'Create workspace')}
                 leading={<Plus size={16} color={colors.textPrimary} />}
                 disabled={creatingKey === `github-project:${projectRowItem.id}`}
                 onPress={() =>

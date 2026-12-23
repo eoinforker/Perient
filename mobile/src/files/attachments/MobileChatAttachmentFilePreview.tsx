@@ -342,7 +342,7 @@ export function MobileChatAttachmentFilePreview({
             onError={() =>
               setState({
                 status: 'error',
-                error: new Error(t('files.filePreviewScreen.loadFailed', 'Unable to load preview'))
+                error: new Error(t('files.filePreviewScreen.loadFailed', 'Couldn’t load preview'))
               })
             }
             label={name}

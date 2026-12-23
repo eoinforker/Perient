@@ -58,7 +58,7 @@ export function renderMobileTasksListSurface(
           setError(
             err instanceof Error
               ? err.message
-              : t('tasks.listSurface.jiraStatusFailed', 'Failed to read Jira status')
+              : t('tasks.listSurface.jiraStatusFailed', 'Couldn’t read Jira status')
           )
         })
       }}
