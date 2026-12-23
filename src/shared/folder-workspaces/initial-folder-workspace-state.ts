@@ -3,6 +3,7 @@ import type { PersistedState } from '../ceruden-profiles/persisted-state-types'
 import { projectHostSetupProjectionFromRepos } from '../project/host-setup/project-host-setup-projection'
 import type { Repo } from '../repository/repo-types'
 import { getRepoMainWorktreeId } from '../worktree/id'
+import { WORKTREE_META_PERSISTED_DEFAULTS } from '../worktree/metadata/meta-persisted-defaults'
 import { worktreeWorkspaceKey } from '../workspace/identity/workspace-scope'
 
 export function createInitialFolderWorkspaceState(
@@ -17,6 +18,18 @@ export function createInitialFolderWorkspaceState(
     repos,
     projects: [...projection.projects],
     projectHostSetups: [...projection.setups],
+    // Named apart from its project, which would otherwise read as the same thing twice.
+    worktreeMeta: {
+      ...state.worktreeMeta,
+      [worktreeId]: {
+        ...WORKTREE_META_PERSISTED_DEFAULTS,
+        displayName: 'Start here',
+        comment: '',
+        isUnread: false,
+        sortOrder: Date.now(),
+        lastActivityAt: Date.now()
+      }
+    },
     workspaceSession: {
       ...state.workspaceSession,
       activeRepoId: repo.id,

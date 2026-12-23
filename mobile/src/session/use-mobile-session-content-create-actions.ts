@@ -119,7 +119,7 @@ export function useMobileSessionContentCreateActions(
       showToast(
         translate(
           'session.useContentCreateActions.browserStreamingUnavailable',
-          "This host can't stream browser tabs"
+          'This computer can’t show browser tabs'
         ),
         1600
       )

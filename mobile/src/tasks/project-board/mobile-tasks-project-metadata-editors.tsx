@@ -67,6 +67,7 @@ export function renderMobileTasksProjectLabelsEditor(model: ConnectionPresentati
             ).includes(label)
             return (
               <Pressable
+                accessibilityRole="button"
                 key={label}
                 style={({ pressed }) => [
                   styles.detailChip,
@@ -163,6 +164,7 @@ export function renderMobileTasksProjectAssigneesEditor(model: ConnectionPresent
             ).includes(user.login)
             return (
               <Pressable
+                accessibilityRole="button"
                 key={user.login}
                 style={({ pressed }) => [
                   styles.detailChip,
@@ -218,6 +220,7 @@ export function renderMobileTasksProjectIssueMetadata(model: ConnectionPresentat
           placeholder={t('tasks.projectMetadataEditors.title', 'Title')}
         />
         <Pressable
+          accessibilityRole="button"
           style={({ pressed }) => [styles.inlineSaveButton, pressed && pressedStyle]}
           disabled={projectMutating || projectTitleDraft.trim() === projectRowItem.content.title}
           onPress={() =>

@@ -57,7 +57,7 @@ export function getOpenFileIndexes(openFiles: AppState['openFiles']): OpenFileIn
   return graphState.cachedOpenFileIndexes
 }
 
-// Bare IDs collide across hosts (STA-4343); ambiguous ownership omits identity so main uses generation fences rather than blanks mobile.
+// Bare IDs collide across hosts; ambiguous ownership omits identity so main uses generation fences rather than blanks mobile.
 function resolveWorktreeInstanceId(state: AppState, worktreeId: string): string | undefined {
   const rows = getIndexedWorktreesById(selectWorktreesByRepo(state) ?? {}, worktreeId)
   return rows.length === 1 ? rows[0]?.instanceId : undefined

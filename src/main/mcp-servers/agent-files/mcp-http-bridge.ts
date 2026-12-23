@@ -19,7 +19,7 @@ import {
   type UpstreamTransport
 } from './mcp-http-bridge-protocol'
 
-export type { Connect, HttpConnection, UpstreamTransport } from './mcp-http-bridge-protocol'
+export type { Connect, UpstreamTransport } from './mcp-http-bridge-protocol'
 
 /**
  * stdio to a Streamable HTTP server. When a send fails (Ceruden restarted, so its relay moved and its

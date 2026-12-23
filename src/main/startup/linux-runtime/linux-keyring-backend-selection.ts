@@ -1,4 +1,4 @@
-/** Unrecognized tiling desktops fall back to basic_text despite a usable keyring (#21827). Select libsecret only for an unlocked collection; preserve recognized desktops to avoid stranding credentials and reject locked services to avoid 76s startup stalls (STA-5765). */
+/** Unrecognized tiling desktops fall back to basic_text despite a usable keyring (#21827). Select libsecret only for an unlocked collection; preserve recognized desktops to avoid stranding credentials and reject locked services to avoid 76s startup stalls. */
 
 export type SecretServiceCollectionState =
   /** Present, and openable without an unlock prompt. */

@@ -229,7 +229,7 @@ export abstract class CerudenRuntimeWithSplitPtyBackedTerminal extends CerudenRu
         )
       : null
     if (committedSourceAuthority?.persisted && !committedSourceAuthority.rendererRunsOtherPty) {
-      // Reveal only projects an already durable main commit; failure cannot undo it, and lagging window graphs cannot gate it (STA-9417).
+      // Reveal only projects an already durable main commit; failure cannot undo it, and lagging window graphs cannot gate it.
       void revealSplit().catch(() => undefined)
     }
 

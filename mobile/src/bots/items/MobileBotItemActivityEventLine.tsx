@@ -1,3 +1,4 @@
+import { pressedStyle } from '../../theme/mobile-theme'
 // Non-comment Activity event and worker lines on mobile (status moves, edits, links, snoozes, workers).
 import { useCallback, useState } from 'react'
 import { Platform, Pressable, Text, View, type HostInstance } from 'react-native'
@@ -34,7 +35,7 @@ function FieldChange({ by, field, change }: { by: string; field: string; change:
         onPress={() => setOpen(!open)}
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
-        style={styles.inline}
+        style={({ pressed }) => [styles.inline, pressed && pressedStyle]}
       >
         <Text style={styles.line}>
           <Text style={styles.actor}>{by}</Text>{' '}

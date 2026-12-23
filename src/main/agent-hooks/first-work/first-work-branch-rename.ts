@@ -49,10 +49,7 @@ import { checkoutGitExec, renameCheckedOutBranch } from './first-work-rename-rec
 import { companionsOnBranch, renameCompanionBranches } from './first-work-companion-branch-rename'
 
 export type { FirstWorkContextSource } from './first-work-rename-verdicts'
-export {
-  FIRST_WORK_BRANCH_RENAME_SETTLED_CACHE_LIMIT,
-  resetFirstWorkBranchRenameState
-} from './first-work-rename-attempts'
+export { resetFirstWorkBranchRenameState } from './first-work-rename-attempts'
 
 import type { FirstWorkBranchRenameDeps } from './first-work-branch-rename-deps'
 export type { FirstWorkBranchRenameDeps }

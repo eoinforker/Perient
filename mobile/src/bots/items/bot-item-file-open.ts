@@ -90,7 +90,7 @@ export function openBotItemFile(input: {
     return
   }
   if (!client) {
-    toast(t('common.waitingForHost', 'Waiting for host…'))
+    toast(t('common.waitingForHost', 'Waiting for your computer…'))
     return
   }
   // As on the desktop, an absolute path opens inside this bot's folder or, for a reassigned item, another bot's on the host.
@@ -115,7 +115,7 @@ export function openBotItemFile(input: {
         )
       )
     } else if (found.kind === 'missing') {
-      toast(t('files.markdownFileLink.notFound', 'File not found on host: {{path}}', { path }))
+      toast(t('files.markdownFileLink.notFound', 'File not found: {{path}}', { path }))
     } else if (found.kind === 'directory') {
       toast(t('files.markdownFileLink.directory', 'Cannot open directory: {{path}}', { path }))
     } else {

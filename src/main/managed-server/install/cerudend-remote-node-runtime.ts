@@ -44,12 +44,10 @@ import {
 } from './cerudend-remote-node-runtime-commands'
 
 export {
-  createExecProbedStageCommand,
   nodeRuntimeStoreDir,
   posixNodeRuntimeExecutable,
   probeRemoteNodeRuntimeCommand,
   promoteRemoteNodeRuntimeCommand,
-  recheckAndPromoteRemoteNodeRuntimeCommand,
   remoteNodeRuntimeDir,
   remoteNodeRuntimePresentCommand
 }

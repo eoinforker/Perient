@@ -13,7 +13,7 @@ export type ShutdownCheckpointGuard = {
   abandonAttempt: () => void
 }
 
-// Report checkpoint causes or reproducible failures strand users on old builds behind symptom-only errors (STA-5505).
+// Report checkpoint causes or reproducible failures strand users on old builds behind symptom-only errors.
 function reportShutdownCheckpointFailure(error: unknown): void {
   console.error('[app] Shutdown checkpoint persist failed:', error)
   const message = formatShutdownCheckpointFailureReason(error)

@@ -20,7 +20,7 @@ export type ExitEvent = {
   type: 'event'
   event: 'exit'
   sessionId: string
-  /** Older daemons omit cause; treat it as unknown instead of inferring a cause from the exit code (STA-4536). */
+  /** Older daemons omit cause; treat it as unknown instead of inferring a cause from the exit code. */
   payload: { code: number; incarnationId?: PtyIncarnationId; cause?: TerminalExitCause }
 }
 

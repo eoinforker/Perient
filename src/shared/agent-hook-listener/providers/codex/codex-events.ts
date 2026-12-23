@@ -155,7 +155,7 @@ export function normalizeCodexSubagentLifecycleEvent(
   return buildCodexChildDrivenStatusPayload(state, eventName, paneKey, hookPayload)
 }
 
-/** Codex PermissionRequest precedes reviewer/user decisions; suppress reviewer-owned waiting (STA-7698). request_user_input still blocks a human on PreToolUse (#9861). */
+/** Codex PermissionRequest precedes reviewer/user decisions; suppress reviewer-owned waiting. request_user_input still blocks a human on PreToolUse (#9861). */
 function resolveCodexApprovalOwnedState(
   state: HookListenerState,
   eventName: unknown,

@@ -22,8 +22,6 @@ import {
   type DraftZoneEntry
 } from './diff-comment-view-zone-entry'
 
-export type DiffCommentDraft = DraftZoneEntry['draft']
-
 export type UseDiffCommentDraftZoneArgs = {
   editor: monacoEditor.ICodeEditor | null
   monacoModelIdentity?: string

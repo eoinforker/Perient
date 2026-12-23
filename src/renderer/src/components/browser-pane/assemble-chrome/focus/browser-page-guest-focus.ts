@@ -30,7 +30,7 @@ export function useWebviewGuestFocus(
           window.focus()
           webview.focus()
         } catch {
-          // Why: WebViewElement.focus() reads null internals once the guest is destroyed (STA-3448).
+          // Why: WebViewElement.focus() reads null internals once the guest is destroyed.
           return false
         }
         return document.activeElement === webview

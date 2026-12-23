@@ -16,8 +16,6 @@ import type { ClaudeResumeFolder } from '../../../../shared/agent-launch/startup
 import type { PtyHistorySeed } from '../../../providers/pty/provider-contract'
 import type { AgentPaneRestartRefusal, AgentPaneRestartResult } from './restart-agent-pane-types'
 
-export type { AgentPaneRestartRefusal, AgentPaneRestartResult }
-
 export abstract class CerudenRuntimeWithRestartAgentPaneInPlace extends CerudenRuntimeWithResumeAgentSessionInWorkspace {
   private readonly agentPaneRestartsByPaneKey = new Set<string>()
   protected abstract readonly sleepResumeRecords: WorktreeSleepResumeRecorder

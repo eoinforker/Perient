@@ -7,6 +7,10 @@ import { DocPreviewAddressEdit } from './doc-preview-address-edit'
 import type { DocPreviewDocumentIdentity } from './doc-preview-document-identity'
 import type { DocPreviewHistory } from './doc-preview-webview-history'
 import { DocPreviewOverflowMenu } from './doc-preview-overflow-menu'
+import {
+  DocPreviewTextEditButton,
+  type DocPreviewTextEditControl
+} from './doc-preview-text-edit-control'
 
 /** Use document identity until editing begins; committed addresses can convert the preview into a URL page. */
 export function DocPreviewToolbar({
@@ -24,6 +28,7 @@ export function DocPreviewToolbar({
   markupActive,
   onToggleMarkup,
   markupDisabled,
+  textEdit,
   shareControl
 }: {
   identity: DocPreviewDocumentIdentity
@@ -42,6 +47,8 @@ export function DocPreviewToolbar({
   markupActive: boolean
   onToggleMarkup: () => void
   markupDisabled: boolean
+  /** Null for documents whose text can't be written back to a file. */
+  textEdit: DocPreviewTextEditControl | null
   /** Absent for documents a share link can't render. */
   shareControl?: React.ReactNode
 }): React.JSX.Element {
@@ -91,6 +98,7 @@ export function DocPreviewToolbar({
         canShowDiscoveryHint: false
       }}
       shareControl={shareControl}
+      documentTool={textEdit ? <DocPreviewTextEditButton {...textEdit} /> : null}
       overflowMenu={(overflow) => (
         <DocPreviewOverflowMenu
           previewId={previewId}
@@ -100,6 +108,7 @@ export function DocPreviewToolbar({
           onOpenExternally={onOpenExternally}
           onCopyPath={onCopyPath}
           onCopyRelativePath={onCopyRelativePath}
+          textEdit={textEdit}
           overflow={overflow}
         />
       )}

@@ -33,7 +33,7 @@ export function useMobileResumeOperationOwnership(
         throw new Error(
           translate(
             'agentHistory.resume.hostConnectionChanged',
-            'Host connection changed. Retry resume.'
+            'The connection changed. Try again.'
           )
         )
       }

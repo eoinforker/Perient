@@ -44,7 +44,7 @@ export type ProviderRelayStream = {
     readonly writableNeedDrain?: boolean
   }
   framing?: DaemonStreamFraming
-  /** The client's ID for this attach, stamped on every line piece it is sent (STA-19116). */
+  /** The client's ID for this attach, stamped on every line piece it is sent. */
   attachmentId?: string
 }
 

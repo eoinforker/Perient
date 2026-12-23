@@ -244,7 +244,7 @@ export function HostScreenOverlays({ controller }: { controller: HostScreenContr
 
       <ConfirmModal
         visible={state.confirmRemoveHost}
-        title={t('hostScreen.hostScreenOverlays.removeHost', 'Remove Host')}
+        title={t('hostScreen.hostScreenOverlays.removeHost', 'Remove computer')}
         message={t(
           'hostScreen.hostScreenOverlays.removeHostMessage',
           'Remove "{{name}}"? You can re-pair later.',

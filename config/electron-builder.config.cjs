@@ -124,9 +124,6 @@ const {
   verifyAppImageNodeRuntimeServesPty
 } = require('./scripts/desktop-distribution/linux/appimage-node-runtime.cjs')
 const {
-  signWindowsUninstallerViaSignPath
-} = require('./scripts/desktop-distribution/windows/windows-uninstaller-signing.cjs')
-const {
   buildElectronBuilderExtraMetadata,
   isWindowsElectronBuilderTarget
 } = require('./scripts/desktop-distribution/windows/windows-pe-short-version.cjs')
@@ -148,8 +145,8 @@ const {
 } = require('./scripts/desktop-distribution/macos/thin-macos-fat-binaries.cjs')
 const { generateNodeCompileCache } = require('./scripts/generate-node-compile-cache.cjs')
 
-// Accept both the current SignPath certificate and Azure Artifact Signing so every release is a valid bridge.
-const WINDOWS_RELEASE_PUBLISHER_NAMES = ['SignPath Foundation', 'Ceruden']
+// Without a certificate or the unsigned flag, updates stay locked to our own publisher name.
+const WINDOWS_RELEASE_PUBLISHER_NAMES = ['Ceruden']
 
 // Dev channels need release bundle ID/signature/notarization so Squirrel.Mac accepts updates and macOS retains app identity.
 const isMacHourly = process.env.CERUDEN_MAC_HOURLY === '1'
@@ -210,10 +207,6 @@ const devChannelRepo = isDevChannel
     'ceruden'
   : null
 const appId = 'com.ceruden.app'
-const featureWallResources = {
-  from: 'resources/onboarding/feature-wall',
-  to: 'onboarding/feature-wall'
-}
 // Freshness checks need immutable build identity, not skill bytes or runtime network access.
 const skillFreshnessResources = {
   from: 'resources/skills',
@@ -451,7 +444,6 @@ module.exports = {
     '!{.env,.env.*,.npmrc,pnpm-lock.yaml}',
     '!tsconfig.json',
     // Feature media is read from process.resourcesPath via extraResources; exclude duplicate sources.
-    '!resources/onboarding/feature-wall/**',
     '!resources/skills/**',
     '!resources/native-chat-visuals/**',
     // extraResources already ships plugin bytes; exclude source duplicates.
@@ -467,7 +459,6 @@ module.exports = {
     '!resources/linux{,/**/*}',
     '!resources/licenses/ripgrep{,/**/*}',
     // Renderer-only assets bundled into out/renderer/assets by Vite (?url) and icon source scripts.
-    '!resources/{gremlin,opencode,claude}.webp',
     '!resources/ghostty.svg',
     '!resources/openclaude-logo.png',
     '!resources/icon-source{,/**/*}'
@@ -934,15 +925,11 @@ module.exports = {
   },
   win: {
     executableName: 'Ceruden',
-    // SignPath signs Windows installers after packaging, so set release publisherName explicitly.
-    // Unsigned dev channels omit it or updater signature checks reject dev updates and return to stable.
-    // Sign hook signs nothing: it relays transient NSIS uninstaller files to CI SignPath; skip it when WIN_CSC_LINK/CSC_LINK supplies a direct cert.
-    signtoolOptions: {
-      ...(hasWindowsCscSigning ? {} : { sign: signWindowsUninstallerViaSignPath }),
-      ...(isWinUnsigned || !windowsReleasePublisherNames
+    // Unsigned builds omit publisherName or updater signature checks reject dev updates and return to stable.
+    signtoolOptions:
+      isWinUnsigned || !windowsReleasePublisherNames
         ? {}
-        : { publisherName: windowsReleasePublisherNames })
-    },
+        : { publisherName: windowsReleasePublisherNames },
     ...(isWinUnsigned ? { verifyUpdateCodeSignature: false } : {}),
     extraResources: [
       ...commonExtraResources,
@@ -969,8 +956,7 @@ module.exports = {
         from: 'native/windows-cli-launcher/.build/ceruden-administrator-restart.exe',
         to: 'bin/ceruden-administrator-restart.exe'
       },
-      // Why resources/bin: SignPath signs every unsigned PE under win-unpacked, and the hook
-      // installer copies this signed file into ~/.ceruden/agent-hooks (#20913).
+      // Why resources/bin: the hook installer copies this file, signed with the app, into ~/.ceruden/agent-hooks (#20913).
       {
         from: 'native/windows-agent-hook/.build/ceruden-agent-hook.exe',
         to: 'bin/ceruden-agent-hook.exe'
@@ -982,8 +968,7 @@ module.exports = {
       {
         from: 'native/computer-use-windows/runtime.ps1',
         to: 'computer-use-windows/runtime.ps1'
-      },
-      featureWallResources
+      }
     ]
   },
   nsis: {
@@ -1070,8 +1055,7 @@ module.exports = {
       {
         from: 'native/menu-bar-macos/.build/release/Ceruden Menu Bar.app',
         to: 'Ceruden Menu Bar.app'
-      },
-      featureWallResources
+      }
     ],
     // macOS 26 UNUserNotificationCenter aborts helpers launched from Resources; execute from Contents/MacOS (#7929).
     extraFiles: [
@@ -1161,8 +1145,7 @@ module.exports = {
       {
         from: 'native/linux-launcher-badge/launcher-badge.py',
         to: 'linux-launcher-badge/launcher-badge.py'
-      },
-      featureWallResources
+      }
     ],
     // Keep local artifacts aligned with the release pipeline.
     target: ['AppImage', 'deb', 'rpm'],

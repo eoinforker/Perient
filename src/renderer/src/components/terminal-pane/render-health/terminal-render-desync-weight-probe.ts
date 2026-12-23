@@ -4,7 +4,7 @@ import { hasDeferredPaneMetricOptions } from '@/lib/pane-manager/terminal-fit/pa
 import type { ManagedPane } from '@/lib/pane-manager/pane-manager-types'
 import type { BufferLike } from './terminal-render-desync-frame'
 
-/** Diagnose bold collapse by comparing live weights, atlas config, cell bold census and patched font-assignment probes; each distinguishes option, atlas, model or rasterizer corruption (STA-4042). */
+/** Diagnose bold collapse by comparing live weights, atlas config, cell bold census and patched font-assignment probes; each distinguishes option, atlas, model or rasterizer corruption. */
 export type SentinelWeightProbe = {
   optionsFontWeight: string | null
   optionsFontWeightBold: string | null

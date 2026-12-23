@@ -5,7 +5,12 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin
+  Speculation-Rules: "/speculation.json"
   Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-xtRDhogRFYZoOJeZA+RptylUtg/SFqcYvyPI/WNsf9M='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests
+
+/speculation.json
+  Content-Type: application/speculationrules+json
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
@@ -79,4 +84,7 @@
   Cache-Control: public, max-age=3600, must-revalidate
 
 /yours.js
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/system.js
   Cache-Control: public, max-age=3600, must-revalidate

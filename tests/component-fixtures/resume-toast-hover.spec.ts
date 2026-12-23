@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 // The resume report must not move while hovered. Its body loads lazily; a toast the toaster measured
-// before that body rendered dropped onto the status bar on hover and jittered (STA-19348).
+// before that body rendered dropped onto the status bar on hover and jittered.
 // Real pointer, cold page, motion on so the toaster's expand transition is sampled frame by frame,
 // and a 600px viewport: the narrowest main window, where the toaster switches to its narrow layout.
 test.use({ viewport: { width: 600, height: 420 }, reducedMotion: 'no-preference' })

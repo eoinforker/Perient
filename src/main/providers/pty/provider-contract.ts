@@ -176,7 +176,7 @@ export type IPtyProvider = {
   setPtyBackgrounded?: (id: string, background: boolean) => void
   /** Thinning transports preserve byte order for scan-authority markers, gaps and notification facts from dropped bytes. */
   onBackgroundStreamEvent?: (callback: (payload: PtyBackgroundStreamEvent) => void) => () => void
-  /** Endpoint-wide failure requires every affected PTY to remount/reattach; only respawnable providers emit it (STA-2373). */
+  /** Endpoint-wide failure requires every affected PTY to remount/reattach; only respawnable providers emit it. */
   onWriteUnavailable?: (callback: (payload: PtyWriteUnavailableEvent) => void) => () => void
   /** Authoritative provider model snapshot after monitoring-stream gaps; optional for other providers. */
   getBufferSnapshot?: (

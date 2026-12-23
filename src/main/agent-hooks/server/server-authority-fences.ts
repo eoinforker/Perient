@@ -145,7 +145,7 @@ export abstract class AgentHookServerAuthorityFences extends AgentHookServerAuth
     if (this.isClosedAgentStatusTabForPaneKey(ownerPaneKey)) {
       return false
     }
-    // Reattachment disproves pane retirement immediately; idle agents may never post another hook (STA-4114).
+    // Reattachment disproves pane retirement immediately; idle agents may never post another hook.
     const fence =
       this.retiredPaneFencesByKey.get(paneKey) ?? this.retiredPaneFencesByKey.get(ownerPaneKey)
     let restored = false

@@ -3,7 +3,6 @@
 import type { AgentSessionTurnRetryActivity } from '../../../agent-session/agent-session-wire'
 import type { AgentTurnOutcome } from '../../../agent-status/lifecycle/agent-turn-outcome'
 import { formatNativeChatDuration } from './native-chat-duration'
-import { formatNativeChatRetryLabel } from './native-chat-retry-status'
 
 export { formatNativeChatDuration }
 
@@ -130,35 +129,6 @@ export function describeNativeChatActiveTurnLabel({
   return waitingFor
     ? { source: 'waiting', agentName: waitingFor, ...(delivering ? { delivering: true } : {}) }
     : { source: 'status', key: 'working' }
-}
-
-/** The live tail line's label in English. For platforms without i18n (mobile). */
-export function formatNativeChatActiveTurnLabel(
-  input: Parameters<typeof describeNativeChatActiveTurnLabel>[0]
-): string {
-  const label = describeNativeChatActiveTurnLabel(input)
-  return label.source === 'retry'
-    ? formatNativeChatRetryLabel(label.retry)
-    : label.source === 'activity'
-      ? label.text
-      : label.source === 'waiting'
-        ? NATIVE_CHAT_TURN_STATUS_COPY[label.delivering ? 'sendingTo' : 'waitingFor'].replaceAll(
-            '{{agent}}',
-            label.agentName
-          )
-        : label.source === 'compacting'
-          ? NATIVE_CHAT_TURN_STATUS_COPY.compacting
-          : NATIVE_CHAT_TURN_STATUS_COPY[label.key]
-}
-
-/** Resolve the turn bar's label in English. For platforms without i18n (mobile). */
-export function formatNativeChatTurnStatusLabel(input: {
-  workedSeconds?: number | null
-  elapsedSeconds: number
-  verdict?: AgentTurnOutcome
-}): string {
-  const { key, duration } = describeNativeChatTurnStatus(input)
-  return NATIVE_CHAT_TURN_STATUS_COPY[key].replaceAll('{{value0}}', duration)
 }
 
 export type NativeChatTurnTiming = {

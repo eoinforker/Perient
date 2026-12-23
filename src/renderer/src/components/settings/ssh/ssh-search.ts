@@ -22,7 +22,7 @@ export const getSshPaneSearchEntries = createLocalizedCatalog(() => [
   },
   {
     targetSectionId: SSH_SETTING_ANCHORS.headerActions,
-    title: translate('auto.components.settings.ssh.search.004ef87a84', 'Add SSH target'),
+    title: translate('settings.ssh.search.add', 'Add SSH host'),
     description: translate('auto.components.settings.ssh.search.62826efbe9', 'Add a new SSH host.'),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.ssh.search.7efd17e816', 'ssh'),
@@ -50,10 +50,7 @@ export const getSshPaneSearchEntries = createLocalizedCatalog(() => [
   {
     targetSectionId: SSH_SETTING_ANCHORS.hosts,
     title: translate('auto.components.settings.ssh.search.50416e3809', 'Test connection'),
-    description: translate(
-      'auto.components.settings.ssh.search.96ca5d9a0b',
-      'Test connectivity to an SSH target.'
-    ),
+    description: translate('settings.ssh.search.test', 'Check that Ceruden can reach an SSH host.'),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.ssh.search.7efd17e816', 'ssh'),
       ...translateSearchKeyword('auto.components.settings.ssh.search.8cb870b109', 'test'),

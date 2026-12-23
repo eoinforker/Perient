@@ -159,7 +159,7 @@ function useSendActions(
             ? {
                 hint: t(
                   'components.diffReviewDrawers.statusUnreadable',
-                  "Could not read this host's status. Retrying…"
+                  'Couldn’t read this computer’s status. Retrying…'
                 )
               }
             : {}),

@@ -539,6 +539,12 @@
       "pausedMatches_one": "{{count}} paused match",
       "pausedMatches_other": "{{count}} paused matches"
     },
+    "section": {
+      "countLabel_one": "{{count}} bot",
+      "countLabel_other": "{{count}} bots",
+      "needYouLabel_one": "{{count}} needs you",
+      "needYouLabel_other": "{{count}} need you"
+    },
     "settings": {
       "memoryFiles_one": "{{count}} file",
       "memoryFiles_other": "{{count}} files",

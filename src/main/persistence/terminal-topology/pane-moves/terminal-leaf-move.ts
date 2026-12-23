@@ -170,7 +170,7 @@ function moveLeafInPartition(
   )
 }
 
-/** Move every partition holder and pane-keyed record atomically; preserve leaf/PTY identity (STA-9259). */
+/** Move every partition holder and pane-keyed record atomically; preserve leaf/PTY identity. */
 export function planTerminalLeafMove(
   partitions: readonly TerminalSessionPartition[],
   request: TerminalLeafMoveRequest

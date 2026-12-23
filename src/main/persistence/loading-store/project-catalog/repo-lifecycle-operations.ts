@@ -47,9 +47,6 @@ import {
 } from './repo-lifecycle-delegates'
 
 export {
-  getProjectHostSetupOperations,
-  getRepoOrderOperations,
-  getRepoUpdateOperations,
   hydrateRepo,
   syncProjectHostSetupCompatibilityState,
   updateIndependentProjectHostSetup,

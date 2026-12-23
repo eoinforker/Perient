@@ -4,7 +4,7 @@ import { Pressable, Text, View } from 'react-native'
 import { CircleAlert, Clock } from 'lucide-react-native'
 import type { NativeChatMessage } from '../../../../../../src/shared/native-chat/native-chat-types'
 import { useMobileTranslation } from '../../../../i18n/use-mobile-translation'
-import { spacing, typography } from '../../../../theme/mobile-theme'
+import { pressedStyle, spacing, typography } from '../../../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../../../theme/themed-styles'
 import { useMobileColors } from '../../../../theme/use-mobile-color-scheme'
 import {
@@ -60,6 +60,7 @@ export function MobileNativeChatDeliveryNotice({ notice }: { notice: Notice }) {
       </View>
       {onSendAgain ? (
         <Pressable
+          style={({ pressed }) => pressed && pressedStyle}
           accessibilityRole="button"
           disabled={sending}
           hitSlop={8}

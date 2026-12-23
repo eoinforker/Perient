@@ -1,4 +1,4 @@
-// Share toast/dialog recovery state without either owning the other (STA-7948).
+// Share toast/dialog recovery state without either owning the other.
 
 import { toast } from 'sonner'
 import { create } from 'zustand'

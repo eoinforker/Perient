@@ -8,8 +8,11 @@ import { ImagePlaceholder } from '@/components/docs/prose'
 Ceruden's terminal is the same xterm.js-based terminal VS Code uses, with a few additions tuned for AI-agent workflows.
 
 <ImagePlaceholder
-  src="/docs/videos/ghostty-style-terminal.mp4"
-  caption="Ghostty-style terminal: import your Ghostty theme, font, and cursor on first launch"
+  src="/docs/app/terminal.webp"
+  width={1800}
+  height={1125}
+  alt="The Threads list grouped into Working and Done, next to a terminal showing a one line fix."
+  caption="A workspace terminal beside the list of threads."
 />
 
 ## Panes & tabs
@@ -197,11 +200,6 @@ an administrator host even after the app exits. The Administrator status offers
 ## Native key bindings
 
 Ceruden advertises the kitty keyboard protocol, so terminal apps see real `Shift+Enter`, `Ctrl+Enter`, and other modifier-aware keystrokes. The bindings work the same in Ceruden as they do in Ghostty, WezTerm, or your native terminal. On macOS, `Option`/`Alt` shortcuts reach terminal apps on ABC keyboards in the default **Auto** mode.
-
-<ImagePlaceholder
-  src="/docs/videos/keyboard-native.mp4"
-  caption="Native key bindings via the kitty keyboard protocol, Shift+Enter and friends reach the agent CLI exactly like in your standalone terminal."
-/>
 
 For Japanese JIS keyboards on macOS, enable **Settings → Terminal → JIS Yen (¥) to Backslash (\\)** if you want the physical Yen key to send a backslash in terminal sessions.
 

@@ -15,15 +15,7 @@ import {
   type CerudenTriageUndoEntry
 } from './ceruden-desktop-triage-persistence'
 
-export {
-  CERUDEN_TRIAGE_SHELVES,
-  CERUDEN_UNDO_WINDOW_MS,
-  getShelfCounts,
-  getThreadsForShelf,
-  type CerudenTriageShelf,
-  type CerudenTriageThread,
-  type CerudenTriageUndoEntry
-}
+export { CERUDEN_TRIAGE_SHELVES, CERUDEN_UNDO_WINDOW_MS, getShelfCounts, type CerudenTriageShelf }
 
 export type CerudenDesktopTriageState = {
   readonly activeShelf: CerudenTriageShelf

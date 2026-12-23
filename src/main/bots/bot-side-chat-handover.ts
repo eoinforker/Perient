@@ -25,7 +25,7 @@ import {
   type SideChatRuns
 } from './bot-side-chat-active-runs'
 
-export { BOT_SIDE_CHAT_NOTICE_SENDER, sideChatBoundAutomations, sideChatOwesNoRunsOrAutomations }
+export { BOT_SIDE_CHAT_NOTICE_SENDER, sideChatOwesNoRunsOrAutomations }
 const LIMIT = 10
 const EMPTY = { handedOver: false, targetSessionId: null, notified: false } as const
 const suppressed = new Map<string, number>()

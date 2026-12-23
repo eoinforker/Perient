@@ -13,7 +13,7 @@ export function PluginsSectionDescription({ text }: { text: string }): React.JSX
         <span className="ml-2">
           {t(
             'auto.components.plugins.list.PluginsSectionDescription.openWith',
-            'Open with (except while typing in a Ceruden text field)'
+            'Open this page anywhere with'
           )}{' '}
           <ShortcutKeyCombo
             keys={shortcut.keys}

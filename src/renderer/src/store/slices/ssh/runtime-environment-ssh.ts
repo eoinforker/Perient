@@ -12,7 +12,7 @@ import {
 } from './ssh-target-metadata'
 import { createBoundedGenerationMap } from '../../../lib/bounded-generation-map'
 
-/** Mirror each runtime’s SSH targets separately from local maps to prevent cross-host settings, picker and registry contamination (STA-1468). */
+/** Mirror each runtime’s SSH targets separately from local maps to prevent cross-host settings, picker and registry contamination. */
 export type RuntimeEnvironmentSshBucket = {
   connectionStates: Map<string, SshConnectionState>
   targetLabels: Map<string, string>

@@ -79,10 +79,6 @@ coverage/
 # Prod release scan output (accidental adds)
 prod-release-scan-*.md
 
-# Benchmark run output
-/tests/tools/benchmarks/results/*.json
-/.bench-fixtures/
-
 tmp/
 .tmp/
 design-docs/
@@ -149,8 +145,6 @@ src/renderer/src/i18n/locales/.ko-catalog-cache.json
 src/renderer/src/i18n/locales/.ja-catalog-cache.json
 src/renderer/src/i18n/locales/.es-catalog-cache.json
 src/renderer/src/i18n/locales/.fr-catalog-cache.json
-
-tests/tools/benchmarks/results/terminal-pipeline-*.json
 
 # Old release trees the cross-version wire harness extracts on demand
 tests/e2e/.cross-version-checkouts/

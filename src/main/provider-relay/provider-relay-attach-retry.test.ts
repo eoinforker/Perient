@@ -1,4 +1,4 @@
-// STA-19116: a same-host reattach that times out is retried a bounded number of times, only on a
+// A same-host reattach that times out is retried a bounded number of times, only on a
 // daemon that tags every event with its attach, and never once quit, hand-off or a newer transport
 // says it no longer matters. A relay removed in the meantime still reports its real exit.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

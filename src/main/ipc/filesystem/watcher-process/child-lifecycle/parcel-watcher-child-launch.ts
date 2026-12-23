@@ -26,16 +26,10 @@ import {
   isRustSidecarEnabled,
   resetRustSidecarStateForTest,
   resolveRustSidecarPath,
-  rustSidecarCandidates,
   waitForRustSidecarBeforeLaunch
 } from './rust-sidecar-discovery'
 
-export {
-  awaitRustSidecarProbe,
-  resetRustSidecarStateForTest,
-  rustSidecarCandidates,
-  waitForRustSidecarBeforeLaunch
-}
+export { awaitRustSidecarProbe, resetRustSidecarStateForTest, waitForRustSidecarBeforeLaunch }
 
 export type LaunchedWatcherChild = {
   child: ChildProcess

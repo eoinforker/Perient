@@ -1,5 +1,4 @@
 import type {
-  BrowserDownloadFinishedEvent,
   BrowserPermissionDeniedEvent,
   BrowserPopupEvent
 } from '../../../../../shared/browser/guest-lifecycle/browser-guest-events'
@@ -131,16 +130,6 @@ export function formatPopupNotice(
     '{{origin}} tried to open a popup Ceruden does not support here.',
     { origin: event.origin }
   )
-}
-
-export function formatDownloadFinishedNotice(event: BrowserDownloadFinishedEvent): string {
-  if (event.status === 'completed') {
-    return event.savePath ? `Downloaded to ${event.savePath}.` : 'Download complete.'
-  }
-  if (event.status === 'failed') {
-    return event.error ?? 'Download failed.'
-  }
-  return event.error ?? 'Download canceled.'
 }
 
 export function formatByteCount(bytes: number | null): string | null {

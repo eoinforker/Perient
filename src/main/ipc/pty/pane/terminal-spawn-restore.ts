@@ -23,7 +23,7 @@ export function seedHeadlessTerminalFromSpawnResult(
     })
   } else if (
     // Seed even when the renderer owns history: its xterm holds only this same payload, and a pane
-    // revealed after output arrived while hidden repaints from the host copy (STA-14063).
+    // revealed after output arrived while hidden repaints from the host copy.
     result.coldRestore &&
     typeof result.coldRestore.scrollback === 'string' &&
     result.coldRestore.scrollback.length > 0

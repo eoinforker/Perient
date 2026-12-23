@@ -24,6 +24,7 @@ export const MobileDictationGrapes = memo(function MobileDictationGrapes({
     <View
       style={styles.grapes}
       pointerEvents="none"
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >

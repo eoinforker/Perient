@@ -10,10 +10,7 @@ import {
   type NativeChatTabDirectoryState
 } from '../../pane/routing/native-chat-tab-directory'
 
-import {
-  findNativeChatTabOwnerWorktreeId,
-  createNativeChatTabOwnerSelector
-} from '../../pane/ownership/native-chat-tab-owner'
+import { createNativeChatTabOwnerSelector } from '../../pane/ownership/native-chat-tab-owner'
 
 export type NativeChatFileLinkContext = {
   worktreeId: string
@@ -43,17 +40,6 @@ export type NativeChatFileLinkState = Pick<
 > & {
   unifiedTabsByWorktree?: AppState['unifiedTabsByWorktree']
   structuredSessionLaunchDirectoryByTabId?: AppState['structuredSessionLaunchDirectoryByTabId']
-}
-
-export function resolveNativeChatFileLinkContext(
-  state: NativeChatFileLinkState,
-  terminalTabId: string
-): NativeChatFileLinkContext | null {
-  return resolveNativeChatFileLinkContextForOwner(
-    state,
-    terminalTabId,
-    findNativeChatTabOwnerWorktreeId(state, terminalTabId)
-  )
 }
 
 type FileLinkContextInputState = WorktreeRuntimeOwnerState & NativeChatTabDirectoryState

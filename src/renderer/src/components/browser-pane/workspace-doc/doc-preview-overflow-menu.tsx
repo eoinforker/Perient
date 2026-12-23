@@ -8,6 +8,10 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
+import {
+  DocPreviewTextEditMenuItem,
+  type DocPreviewTextEditControl
+} from './doc-preview-text-edit-control'
 import type { BrowserChromeOverflowMenuProps } from '../assemble-chrome/toolbar/browser-chrome-toolbar'
 
 /** Preview grants have no browsing session or device emulation; expose document actions instead. */
@@ -19,6 +23,7 @@ export function DocPreviewOverflowMenu({
   onOpenExternally,
   onCopyPath,
   onCopyRelativePath,
+  textEdit = null,
   overflow
 }: {
   previewId: string
@@ -29,6 +34,7 @@ export function DocPreviewOverflowMenu({
   onCopyPath: () => void
   /** Why it lives here: the preview hides the editor's path header, which was the only way to copy it. */
   onCopyRelativePath: () => void
+  textEdit?: DocPreviewTextEditControl | null
   overflow: BrowserChromeOverflowMenuProps
 }): React.JSX.Element {
   const t = useTranslate()
@@ -54,6 +60,7 @@ export function DocPreviewOverflowMenu({
       >
         {overflow.navigationItems}
         {overflow.annotateToolItems}
+        {textEdit ? <DocPreviewTextEditMenuItem textEdit={textEdit} overflow={overflow} /> : null}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={onReload}>
           <RefreshCw className="size-3.5" />

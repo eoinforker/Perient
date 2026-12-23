@@ -1,4 +1,4 @@
-// App-observed replacements/death-respawns only (STA-2376); subprocess retirement causes such as PAM rejection/probe timeout never cross into the app.
+// App-observed replacements/death-respawns only; subprocess retirement causes such as PAM rejection/probe timeout never cross into the app.
 
 // Startup launcher replaced a still-connectable daemon (each maps 1:1 to a `daemon-replacement-preflight.ts` decision).
 export const DAEMON_REPLACE_REASONS = [

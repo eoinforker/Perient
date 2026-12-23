@@ -222,7 +222,7 @@ export type WorktreeSlice = {
   setActivePendingWorktreeCreation: (creationId: string | null) => void
   prefetchWorktreeCreateBase: (repoId: string, baseBranch?: string) => Promise<void>
   /** Destructive: takes a host-qualified target because `id` alone repeats
-   *  across hosts and would delete another host's checkout (STA-4343). */
+   *  across hosts and would delete another host's checkout. */
   removeWorktree: (
     target: WorktreeRemovalTarget,
     force?: boolean,

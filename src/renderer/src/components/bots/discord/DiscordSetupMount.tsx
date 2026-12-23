@@ -8,7 +8,6 @@ import { ConnectorSetupWorkspaceGuard } from '../connector-setup-mount'
 import { closeDiscordSetup, discordSetup, useDiscordSetupRequest } from './discord-setup-request'
 
 export {
-  closeDiscordSetup,
   openDiscordSetup,
   useOwnedDiscordSetup,
   type DiscordBrowserHandoff

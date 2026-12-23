@@ -61,9 +61,7 @@ export {
   hasDeferredDaemonInitFailed,
   registerDeferredDaemonProviderInitializer,
   waitForDrainingDaemonInits,
-  type DeferredDaemonInitContext,
-  type DeferredDaemonInitResult,
-  type DeferredDaemonProviderInitializer
+  type DeferredDaemonInitContext
 } from './daemon-provider-lazy-init'
 
 let spawner: DaemonSpawner | null = null
@@ -151,8 +149,6 @@ export function getDaemonEndpointFacts() {
   }
 }
 
-export type DaemonEndpointFacts = NonNullable<ReturnType<typeof getDaemonEndpointFacts>>
-
 /** Read the daemon's build from its record: it may outlive the app version now running. */
 export const readDaemonPidRecord = (): ParsedDaemonPid | null =>
   readDaemonPidRecordAt(getDaemonEndpointFacts()?.pidPath ?? null)
@@ -237,17 +233,6 @@ export async function listLiveDaemonPtyIds(ptyIds?: readonly string[]): Promise<
 export async function listLiveDaemonSessions(): Promise<SessionInfo[] | null> {
   const sessions = await listLiveDaemonSessionsWithProtocol()
   return sessions?.map(({ protocolVersion: _protocolVersion, ...session }) => session) ?? null
-}
-
-/** Live sessions plus chat relays across every daemon generation; null when one cannot answer. */
-export async function countLiveDaemonSessionsAndRelays(): Promise<number | null> {
-  const counts = adapter
-    ? await listEveryDaemonGeneration(adapter, async (a) => {
-        const { sessions, liveRelays } = await a.listSessionsAndRelays()
-        return [sessions.length + liveRelays]
-      })
-    : null
-  return counts?.reduce((sum, count) => sum + count, 0) ?? null
 }
 
 /** Like listLiveDaemonSessions, with the protocol of the daemon generation owning each session. */

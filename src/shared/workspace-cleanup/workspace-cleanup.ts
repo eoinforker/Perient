@@ -76,7 +76,7 @@ export type WorkspaceCleanupDismissal = {
   dismissedAt: number
   fingerprint: string
   classifierVersion: number
-  // Host-qualify repeating repoId::path identities; old dismissals retain their legacy id-only match (STA-4343).
+  // Host-qualify repeating repoId::path identities; old dismissals retain their legacy id-only match.
   executionHostId?: ExecutionHostId
 }
 
@@ -193,7 +193,7 @@ const WORKSPACE_CLEANUP_QUEUE_BLOCKERS: ReadonlySet<WorkspaceCleanupBlocker> = n
 export const WORKSPACE_CLEANUP_FORCE_REMOVE_BLOCKERS: ReadonlySet<WorkspaceCleanupBlocker> =
   new Set(['dirty-files', 'unpushed-commits', 'unknown-base'])
 
-// Active deletion uses sidebar-style focus handoff; live agents require stop confirmation at deletion, so neither blocks bulk selection (STA-4686).
+// Active deletion uses sidebar-style focus handoff; live agents require stop confirmation at deletion, so neither blocks bulk selection.
 // Bot-held rows stay individually removable, but bulk "Select all" never sweeps active, shared, or unverified bot workspaces.
 export const WORKSPACE_CLEANUP_BULK_SELECT_EXCLUSIONS: ReadonlySet<WorkspaceCleanupBlocker> =
   new Set(['dismissed', 'bot-work-active', 'bot-workspace-shared', 'bot-storage-unverified'])

@@ -43,6 +43,11 @@ import {
 } from '@/lib/browser/history/browser-page-conversion-history'
 import '@/lib/browser/documents/file-preview'
 import { convertBrowserPageToWorkspaceDoc } from '@/lib/browser/documents/file-preview-page-conversion'
+import {
+  DocPreviewTextEditButton,
+  DocPreviewTextEditMenuItem,
+  type DocPreviewTextEditControl
+} from '../workspace-doc/doc-preview-text-edit-control'
 import type {
   BrowserChromeElementTools,
   BrowserChromeNoteActions
@@ -85,6 +90,7 @@ export function BrowserPageToolbar({
   notes,
   onOpenFind,
   shareableArtifactFile,
+  textEdit,
   currentBrowserUrl,
   onOpenExternal
 }: {
@@ -125,6 +131,8 @@ export function BrowserPageToolbar({
   notes: BrowserChromeNoteActions
   onOpenFind: () => void
   shareableArtifactFile: { filePath: string } | null
+  /** Null unless the page is a workspace HTML file on this computer. */
+  textEdit: DocPreviewTextEditControl | null
   currentBrowserUrl: string
   onOpenExternal: (() => void) | null
 }): React.JSX.Element {
@@ -262,6 +270,7 @@ export function BrowserPageToolbar({
         canShowDiscoveryHint: isActive
       }}
       notes={notes}
+      documentTool={textEdit ? <DocPreviewTextEditButton {...textEdit} /> : null}
       overflowMenu={(overflow) => (
         <BrowserToolbarMenu
           extensionDiscoveryTarget={extensionDiscoveryTarget}
@@ -301,7 +310,17 @@ export function BrowserPageToolbar({
               />
             ) : null
           }
-          overflow={overflow}
+          overflow={{
+            ...overflow,
+            annotateToolItems: (
+              <>
+                {overflow.annotateToolItems}
+                {textEdit ? (
+                  <DocPreviewTextEditMenuItem textEdit={textEdit} overflow={overflow} />
+                ) : null}
+              </>
+            )
+          }}
         />
       )}
     />

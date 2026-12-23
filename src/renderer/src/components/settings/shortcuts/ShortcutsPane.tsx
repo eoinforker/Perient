@@ -177,7 +177,7 @@ export function ShortcutsPane(): React.JSX.Element {
 
   return (
     <div className="@container/shortcuts flex h-full min-h-0 flex-col gap-6 overflow-hidden">
-      <section className="flex min-h-0 flex-1 flex-col space-y-3 @max-[720px]/shortcuts:overflow-y-auto @max-[720px]/shortcuts:scrollbar-sleek">
+      <section className="flex min-h-0 flex-1 flex-col space-y-3 @max-[720px]/shortcuts:overflow-y-auto @max-[720px]/shortcuts:pr-2 scrollbar-sleek">
         {showPolicy ? (
           <SettingsGroup>
             <ShortcutTerminalPolicyControl

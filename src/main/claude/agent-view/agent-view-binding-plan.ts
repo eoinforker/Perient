@@ -111,10 +111,6 @@ export function planOwnedBindingRemoval(
   return { config: removals.length === 0 ? config : { ...config, bindings }, removals }
 }
 
-export function withoutOwnedBinding(config: HooksConfig, marker: HooksConfig): HooksConfig {
-  return planOwnedBindingRemoval(config, marker).config
-}
-
 export function planClaudeAgentViewInstall(
   raw: string | null,
   config: HooksConfig,

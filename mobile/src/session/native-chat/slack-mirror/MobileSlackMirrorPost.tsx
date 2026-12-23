@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native'
 import { CircleAlert } from 'lucide-react-native'
 import { MobileConnectorSourceIcon } from '../../../bots/MobileConnectorSourceIcon'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
-import { spacing, typography } from '../../../theme/mobile-theme'
+import { pressedStyle, spacing, typography } from '../../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../../theme/themed-styles'
 import { useMobileColors } from '../../../theme/use-mobile-color-scheme'
 import { slackMirrorPostLine } from '../../../../../src/shared/connectors/slack-mirror-post-line'
@@ -38,13 +38,23 @@ export function MobileSlackMirrorPostLine({
       <CircleAlert size={12} color={colors.statusRed} />
       <Text style={styles.failed}>{say(line.copy)}</Text>
       {mirror.link.mirrorBlocked ? null : (
-        <Pressable onPress={() => void mirror.post(messageId, 'retry')} hitSlop={8}>
+        <Pressable
+          accessibilityRole="button"
+          style={({ pressed }) => pressed && pressedStyle}
+          onPress={() => void mirror.post(messageId, 'retry')}
+          hitSlop={12}
+        >
           <Text style={styles.action}>
             {t('components.native-chat.slackMirror.retry', 'Retry')}
           </Text>
         </Pressable>
       )}
-      <Pressable onPress={() => void mirror.post(messageId, 'dismiss')} hitSlop={8}>
+      <Pressable
+        accessibilityRole="button"
+        style={({ pressed }) => pressed && pressedStyle}
+        onPress={() => void mirror.post(messageId, 'dismiss')}
+        hitSlop={12}
+      >
         <Text style={styles.action}>
           {t('components.native-chat.dismissDeliveryNotice', 'Dismiss')}
         </Text>

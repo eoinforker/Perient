@@ -1,8 +1,5 @@
 import { isProtectedPluginTranslationPath } from '../artifacts/plugin-language-pack-artifact'
-export {
-  PLUGIN_LANGUAGE_PACK_MIN_COVERAGE,
-  isUsablePluginLanguagePack
-} from './plugin-language-pack-usability'
+export { isUsablePluginLanguagePack } from './plugin-language-pack-usability'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)

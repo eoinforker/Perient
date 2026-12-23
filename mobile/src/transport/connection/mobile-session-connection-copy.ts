@@ -14,6 +14,6 @@ export function mobileSessionStatusLabel(state: ConnectionState, t: Translate): 
     case 'reconnecting':
       return t('session.routeHelpers.reconnecting', 'Reconnecting')
     case 'auth-failed':
-      return t('session.routeHelpers.pairingInvalid', 'Pairing invalid')
+      return t('session.routeHelpers.pairingInvalid', 'Pair again')
   }
 }

@@ -85,6 +85,7 @@
     }
   },
   "agentPicker": {
+    "argumentsTerminalHint": "Only applies to terminal (CLI) launches",
     "searchModels": "Search models"
   },
   "aiVault": {
@@ -132,6 +133,11 @@
         "approvalsRemainingOfRequired_other": "{{count}} approvals remaining of {{required}} required",
         "approvalsRemaining_one": "{{count}} approval remaining",
         "approvalsRemaining_other": "{{count}} approvals remaining"
+      },
+      "Landing": {
+        "00cee697c1": "Run \"gh auth login\" in a terminal to connect your GitHub account.",
+        "9f96d018b7": "GitHub CLI is not authenticated",
+        "learnMore": "Learn more"
       },
       "NativeChatResumeOnRestartModal": {
         "activityMonitorCount_one": "Monitoring {{count}} background task",
@@ -262,8 +268,10 @@
           "f0202f3a89": "Daily"
         },
         "AutomationsPage": {
+          "25060635c6": "Add new",
           "moveOriginalKept": "Created on {host}, but the original could not be deleted. Remove it on the old host.",
           "moveOriginalUnverified": "Created on {host}, but the original deletion could not be verified. Check the old host before retrying.",
+          "newAutomation": "New Automation",
           "runUsageSummaryTokens_one": "{{cost}} est. · {{tokens}} token",
           "runUsageSummaryTokens_other": "{{cost}} est. · {{tokens}} tokens",
           "tableLastRun": "Last run",
@@ -274,8 +282,16 @@
           "automationCount_one": "{{count}} automation",
           "automationCount_other": "{{count}} automations"
         },
+        "automation": {
+          "templates": {
+            "37571fcb16": "Look for stuck work, stale generated files, and failed local validation."
+          }
+        },
         "capturedOwner": {
           "hostReselection": "Edit the automation and reselect its host before running it."
+        },
+        "emptyState": {
+          "allHostsEmpty": "No automations across loaded hosts"
         },
         "externalScope": {
           "uncheckedHostCount_one": "Couldn't check {{count}} host",
@@ -415,6 +431,13 @@
           }
         }
       },
+      "feature": {
+        "wall": {
+          "FeatureWallPreview": {
+            "a666384798": "Also in this workflow"
+          }
+        }
+      },
       "github": {
         "PRFilterSections": {
           "authorCount_one": "{{count}} author",
@@ -454,6 +477,22 @@
           "showMoreAgents": "Show {{value0}} more agents →",
           "showMoreAgents_one": "Show {{count}} more agent →",
           "showMoreAgents_other": "Show {{count}} more agents →"
+        }
+      },
+      "pet": {
+        "pet": {
+          "models": {
+            "2528586aa7": "Claudino",
+            "7433516faf": "Gremlin",
+            "a84d5677ff": "OpenCode"
+          }
+        }
+      },
+      "plugins": {
+        "list": {
+          "PluginsSectionDescription": {
+            "openWith": "Open with (except while typing in a Ceruden text field)"
+          }
         }
       },
       "prCheckCounts": {
@@ -509,8 +548,6 @@
             "clearNotesFromFile_other": "Clear {{count}} notes from {{path}}?",
             "clearNotesFromWorkspace_one": "Clear {{count}} note from this workspace?",
             "clearNotesFromWorkspace_other": "Clear {{count}} notes from this workspace?",
-            "commitsAheadShort_one": "{{count}} ahead",
-            "commitsAheadShort_other": "{{count}} ahead",
             "compareBaseCommitsAhead_one": "{{count}} commit ahead of {{ref}}",
             "compareBaseCommitsAhead_other": "{{count}} commits ahead of {{ref}}",
             "compareBaseCommitsBehind_one": "{{count}} commit behind {{ref}}",
@@ -673,12 +710,6 @@
           },
           "source": {
             "control": {
-              "compare": {
-                "summary": {
-                  "commitsAhead_one": "{{count}} commit ahead of {{ref}}",
-                  "commitsAhead_other": "{{count}} commits ahead of {{ref}}"
-                }
-              },
               "discard": {
                 "dialog": {
                   "fileCount_one": "{{count}} file",
@@ -744,11 +775,23 @@
         }
       },
       "settings": {
+        "AccountsPane": {
+          "3fe7862418": "{{value0}} uses its default Claude login until you add an account here.",
+          "94d351af4a": "AI Accounts",
+          "b4c9450319": "{{value0}} uses its default Codex login until you add an account here.",
+          "remoteEmptyClaudeAccounts": "{{value0}} uses its default Claude login. Add accounts on that server.",
+          "remoteEmptyCodexAccounts": "{{value0}} uses its default Codex login. Add accounts on that server."
+        },
         "ComputerUsePane": {
           "07bbe4c4cb": "Screenshots",
           "0c9a33f468": "Capture app windows so agents can inspect visual state.",
           "4d03dec2d0": "Read app interface trees and perform requested actions.",
           "6b5a2cd3a5": "Accessibility"
+        },
+        "ExperimentalPane": {
+          "agentHibernation": {
+            "copy": "Stop idle background agent terminals after a delay. Reopen to resume supported sessions. Agents started by Ceruden keep their launch options. Others may use current defaults. Experimental."
+          }
         },
         "McpConfigSection": {
           "detectedServers_one": "{{detected}} detected · {{count}} server",
@@ -827,12 +870,22 @@
           "terminalWarning_other": "{{count}} open terminals in this project will be closed."
         },
         "SshPane": {
+          "2227ce47b6": "Failed to save target",
+          "a0237eb1ca": "Target removed",
+          "b4ba0ce33d": "Target updated",
+          "c0f1c80166": "No SSH targets configured.",
+          "f1fc50dad2": "Failed to load SSH targets",
+          "f602009125": "Target added",
           "syncedServerPlural": "Synced {{count}} servers",
           "syncedServerSingular": "Synced {{count}} server"
         },
         "SshPaneToolbar": {
           "hostCount_one": "{{count}} host",
           "hostCount_other": "{{count}} hosts"
+        },
+        "SshTargetDestructiveActions": {
+          "3bb0cf0ee4": "This will remove the target and end any active remote terminals.",
+          "916f480036": "Remove SSH target"
         },
         "WarpThemeImportModal": {
           "found_theme": "Found {{value0}} themes",
@@ -869,6 +922,12 @@
           "sharedLinks_other": "Shared · {{count}} links",
           "updatesCount_one": "{{count}} update",
           "updatesCount_other": "{{count}} updates"
+        },
+        "ssh": {
+          "search": {
+            "004ef87a84": "Add SSH target",
+            "96ca5d9a0b": "Test connectivity to an SSH target."
+          }
         },
         "sshHostServer": {
           "automationsLeftDisabled_one": "This host’s Ceruden server took over {{count}} automation but couldn’t turn it back on. Turn it on in Automations.",
@@ -924,6 +983,9 @@
         "AddRepoNestedImportStep": {
           "foundRepositories_one": "Found {{count}} repository in {{path}}.",
           "foundRepositories_other": "Found {{count}} repositories in {{path}}."
+        },
+        "AddRepoRemoteStep": {
+          "44637f43bd": "SSH target"
         },
         "DeleteWorktreeDialog": {
           "alsoDeletesChildren_one": "Also deletes {{count}} child workspace.",
@@ -986,7 +1048,8 @@
           "linkedWorkspaceWarning_one": "{{count}} workspace in this project will also be removed from Ceruden.",
           "linkedWorkspaceWarning_other": "{{count}} workspaces in this project will also be removed from Ceruden.",
           "openTerminalWarning_one": "{{count}} open terminal in this project will be closed.",
-          "openTerminalWarning_other": "{{count}} open terminals in this project will be closed."
+          "openTerminalWarning_other": "{{count}} open terminals in this project will be closed.",
+          "removeDescriptionVmRecipe": "This removes {{name}} from Ceruden. Its VM recipe determines whether the environment and its files are permanently deleted."
         },
         "SetupScriptCodeBlock": {
           "showMore_one": "Show {{count}} more line",
@@ -1054,6 +1117,16 @@
                 "cea24c2b7d": "{{count}} workspaces removed",
                 "cea24c2b7d_one": "{{count}} workspace removed",
                 "cea24c2b7d_other": "{{count}} workspaces removed"
+              }
+            }
+          }
+        },
+        "repo": {
+          "header": {
+            "create": {
+              "state": {
+                "3a70acd808": "Reconnect SSH target before creating workspaces for {{value0}}",
+                "6d022563a8": "Reconnect SSH target before creating workspaces"
               }
             }
           }
@@ -2191,6 +2264,10 @@
       "waitingForHost": "Reloads when the SSH host reconnects",
       "waitingForNetwork": "Reloads when you're back online",
       "waitingForServer": "Reloads when the server starts"
+    },
+    "savedLook": {
+      "uses_one": "Used once",
+      "uses_other": "Used {{count}} times"
     },
     "signInImport": {
       "importedCount_one": "Imported {{countLabel}} {{site}} cookie from {{browser}}",
@@ -3360,6 +3437,46 @@
       "suspendExitedWithoutCode": "Suspend exited with code unknown."
     }
   },
+  "featureWall": {
+    "tiles": {
+      "tile01": {
+        "title": "Parallel workspace orchestration"
+      },
+      "tile02": {
+        "title": "Ghostty-class terminal"
+      },
+      "tile03": {
+        "title": "GitHub & Linear, native"
+      },
+      "tile04": {
+        "title": "Supported CLI agents"
+      },
+      "tile05": {
+        "title": "Embedded browser + Design Mode"
+      },
+      "tile06": {
+        "title": "Remote workspaces"
+      },
+      "tile07": {
+        "title": "Monaco editor, drag-to-agent"
+      },
+      "tile08": {
+        "title": "Inline review, back to the agent"
+      },
+      "tile09": {
+        "title": "Ceruden CLI"
+      },
+      "tile10": {
+        "title": "Keyboard-native"
+      },
+      "tile11": {
+        "title": "Usage & rate-limit aware"
+      },
+      "tile12": {
+        "title": "PDFs, images, CSV, Markdown"
+      }
+    }
+  },
   "fileExplorer": {
     "combinedSearch": {
       "fileOptionCollapsedWithFolder_one": "{{name}}, {{folder}}, {{count}} match, collapsed",
@@ -3839,11 +3956,6 @@
       }
     },
     "shortcuts": {
-      "actions": {
-        "tab": {
-          "newAgent": "New agent tab (default agent)"
-        }
-      },
       "diagnostics": {
         "conflictingOverrides": "Conflicting custom shortcuts were ignored: {{actions}}.",
         "platformsNotObject": "platforms must be an object with darwin, linux, or win32 sections.",
@@ -3867,18 +3979,13 @@
         "terminalPanes": "Terminal Panes"
       },
       "validation": {
-        "digitIndex": "Pick a number key 1–9 with a modifier, like Cmd+1 or Ctrl+1.",
         "digitKeyRequired": "Pick a number key 1–9 with a modifier, like Cmd+1 or Ctrl+1.",
-        "exampleChord": "Use a shortcut like Ctrl+Shift+P or Cmd+K.",
         "fileNotObject": "Keybindings file must contain a JSON object.",
         "invalidBindingValue": "Use a string, string array, null, or false.",
         "invalidFormat": "Use a shortcut like Ctrl+Shift+P or Cmd+K.",
         "mixedModifiers": "Use either Mod or a platform-specific modifier, not both.",
-        "modOrPlatform": "Use either Mod or a platform-specific modifier, not both.",
         "modifierOnly": "Press a key, not only a modifier.",
         "modifierRequired": "Include at least one modifier key.",
-        "needModifier": "Include at least one modifier key.",
-        "needNonModifier": "Press a key, not only a modifier.",
         "stringArrayRequired": "Use a string array."
       }
     },
@@ -4178,6 +4285,11 @@
   "tabWindow": {
     "chip_one": "{{count}} tab in {{window}}",
     "chip_other": "{{count}} tabs in {{window}}"
+  },
+  "taskPage": {
+    "empty": {
+      "noProjectsDescription": "Pick a project above. Only projects with a GitHub or GitLab remote are listed."
+    }
   },
   "taskProviders": {
     "linear": {

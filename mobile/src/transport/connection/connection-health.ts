@@ -129,7 +129,7 @@ export function classifyConnection(
   const hint = isTailscaleEndpoint(args.endpoint)
     ? t('connection.connectionHealth.tailscaleHint', 'check Tailscale')
     : undefined
-  const host = args.hostName?.trim() || t('connection.connectionHealth.hostFallback', 'Host')
+  const host = args.hostName?.trim() || t('connection.connectionHealth.hostFallback', 'Computer')
   const staleReason = lastConnectedAt == null ? 'never-connected' : 'stale'
 
   // An unrecognized pairing needs re-pairing, not more retries.
@@ -138,7 +138,7 @@ export function classifyConnection(
       kind: 'auth-failed',
       label: t(
         'connection.connectionHealth.pairingInvalid',
-        'Pairing invalid: re-pair with your desktop'
+        'Pairing no longer works. Pair again from your computer.'
       )
     }
   }

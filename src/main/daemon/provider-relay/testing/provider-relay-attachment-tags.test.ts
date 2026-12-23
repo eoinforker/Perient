@@ -1,4 +1,4 @@
-// STA-19116: each line piece names the attach it belongs to, so a client can drop a superseded
+// Each line piece names the attach it belongs to, so a client can drop a superseded
 // attach's stray remainder. An attach without an ID (an older app) gets exactly the frames it
 // always did.
 import { describe, expect, it } from 'vitest'

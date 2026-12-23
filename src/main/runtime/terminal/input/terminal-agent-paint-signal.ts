@@ -12,7 +12,7 @@ import { draftPasteReadySignalHasMarker } from '../../../../shared/agent-launch/
  * DECSET 2031, which no shell sends). Why not any visible byte: Ceruden's zsh OSC 133;C hook runs
  * first in `preexec_functions`, so a later user or framework preexec hook can print before the
  * agent process exists, and a cold-starting agent can print a banner long before its composer
- * (STA-2380). Null for agents whose name-only idle keeps any post-marker paint as corroboration.
+ *. Null for agents whose name-only idle keeps any post-marker paint as corroboration.
  */
 function paintSignalOf(config: TuiAgentConfig): DraftPasteMarkerSignal | null {
   const signal = config.draftPasteReadySignal

@@ -19,7 +19,7 @@ import {
   hasExpandedCommitFailureDetails,
   summarizeCommitFailure
 } from '../../../../../../shared/source-control/recovery/source-control-commit-failure'
-import { isCommitMessageFieldDisabled } from '../../../../../../shared/source-control/decisions/source-control-commit-eligibility'
+import { isCommitGloballyBusy } from '../../../../../../shared/source-control/decisions/source-control-commit-eligibility'
 import { CommitActionMenu } from './commit-action-menu'
 import type { CommitAreaProps } from './commit-area-types'
 import { CommitMessageComposer } from './commit-message-composer'
@@ -71,7 +71,6 @@ export function CommitArea({
   isGenerating,
   generateError,
   stagedCount,
-  hasPartiallyStagedChanges,
   hasUnresolvedConflicts,
   isRemoteOperationActive,
   inFlightRemoteOpKind,
@@ -127,11 +126,7 @@ export function CommitArea({
   )
   const PrimaryIcon = PRIMARY_ICONS[primaryAction.kind]
   const hasMessage = commitMessage.trim().length > 0
-  const isCommitMessageDisabled = isCommitMessageFieldDisabled({
-    stagedCount,
-    hasPartiallyStagedChanges,
-    hasMessage,
-    hasUnresolvedConflicts,
+  const isCommitMessageDisabled = isCommitGloballyBusy({
     isCommitting,
     isRemoteOperationActive,
     isPullRequestOperationActive: isCreatingPr
@@ -232,6 +227,11 @@ export function CommitArea({
         <CommitMessageComposer
           rows={rows}
           commitMessage={commitMessage}
+          placeholder={
+            stagedCount === 0
+              ? t('sourceControl.commit.messageNoneStaged', 'Message (stage files to commit)')
+              : undefined
+          }
           disabled={isCommitMessageDisabled}
           onCommitMessageChange={onCommitMessageChange}
           describedBy={describedBy}

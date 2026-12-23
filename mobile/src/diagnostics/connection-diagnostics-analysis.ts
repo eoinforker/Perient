@@ -121,7 +121,7 @@ function diagnoseFailure(
     const path =
       relayLiveness || (!structuredDirectLiveness && args.activePath === 'relay')
         ? 'Relay'
-        : t('diagnostics.analysis.connectedHost', 'The connected host')
+        : t('diagnostics.analysis.connectedHost', 'The connected computer')
     return makeDiagnosis(
       t(
         'diagnostics.analysis.livenessTimeout',
@@ -167,11 +167,11 @@ function diagnoseFailure(
       isTailscaleEndpoint(args.endpoint)
         ? t(
             'diagnostics.analysis.tailscaleTimeout',
-            'The saved Tailscale endpoint did not answer before the connection timeout.'
+            'Your computer didn’t answer in time at its Tailscale address.'
           )
         : t(
             'diagnostics.analysis.directTimeout',
-            'The saved direct endpoint did not answer before the connection timeout.'
+            'Your computer didn’t answer in time at its saved address.'
           ),
       args.pendingPath === 'relay'
         ? t(
@@ -189,7 +189,7 @@ function diagnoseFailure(
     return makeDiagnosis(
       t(
         'diagnostics.analysis.handshakeTimeout',
-        'The endpoint opened, but the encrypted Ceruden handshake did not finish.'
+        'Your computer answered, but the secure connection didn’t finish.'
       ),
       t(
         'diagnostics.analysis.handshakeTimeoutNextStep',

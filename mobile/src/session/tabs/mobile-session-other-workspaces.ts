@@ -18,6 +18,8 @@ const knownTime = (at: number | null | undefined): number | null =>
 export type OtherWorkspaceRow = {
   worktreeId: string
   name: string
+  /** The project it belongs to, or '' when the name already says it. */
+  project: string
   /** Agents there waiting on you; the first one's ask is on the row and its tab is where a tap lands. */
   needsYou: number
   stateWord: string
@@ -87,6 +89,7 @@ export function otherWorkspaceRows(
     return {
       worktreeId: row.worktreeId,
       name: row.displayName || row.repo,
+      project: row.displayName && row.displayName !== row.repo ? (row.repo ?? '') : '',
       needsYou,
       stateWord: ask?.stateWord ?? (waiting ? agentStateLabel(waiting.state, t) : ''),
       ask:

@@ -22,7 +22,7 @@ export function notifyReposChanged(mainWindow: BrowserWindow | null): void {
   broadcastToFullWindowsOrFallback(mainWindow, 'repos:changed')
   // Paired clients refetch only on this event, including host-side deletes and renames (#11994).
   broadcast('repo', () => repoRemoteClientNotifier?.notifyReposChangedForRemoteClients())
-  // Automation owners are projected from projects, so open lists must re-read them (STA-12812).
+  // Automation owners are projected from projects, so open lists must re-read them.
   broadcast('automation', () =>
     repoRemoteClientNotifier?.notifyAutomationsChanged({ reason: 'definition' })
   )

@@ -18,9 +18,7 @@ import {
 
 export {
   getVersionManagerBinPaths,
-  resolveCliCommand,
   resolveCliCommands,
-  resolveExecutableCommand,
   withCliRuntimeOnPath
 } from '../../shared/shell/command-resolution/node-cli-command-resolution'
 export { WINDOWS_ONLY_AGENT_CLI_DIR } from './windows-only-agent-cli'

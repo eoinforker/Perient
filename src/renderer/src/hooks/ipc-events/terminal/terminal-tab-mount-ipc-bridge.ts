@@ -4,7 +4,7 @@ import { planMobileTerminalTabMount } from '@/components/terminal-pane/mounting/
 import { useAppStore } from '../../../store/index'
 
 export function registerTerminalTabMountIpcBridge(unsubs: (() => void)[]): void {
-  // Why: background-mount a mobile-subscribed tab's PTY without navigating the desktop (STA-1840).
+  // Why: background-mount a mobile-subscribed tab's PTY without navigating the desktop.
   unsubs.push(
     window.api.ui.onRequestTerminalTabMount(({ worktreeId, tabId, ptyId }) => {
       if (!worktreeId) {

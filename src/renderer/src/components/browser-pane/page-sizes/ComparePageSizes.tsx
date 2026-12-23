@@ -74,11 +74,11 @@ export function ComparePageSizesView({
     'laptop-l': t('browser.compareSizes.desktop', 'Desktop')
   }
   return (
-    // Not quite opaque: Chromium stops drawing a page that is fully covered, and then nothing can picture it.
+    // One pixel short: Chromium stops drawing a page that is fully covered, and then nothing can picture it.
     <section
       aria-label={t('browser.compareSizes.title', 'Compare sizes')}
       aria-busy={busy}
-      className="absolute inset-0 z-40 flex flex-col bg-background opacity-99"
+      className="absolute inset-0 bottom-px z-40 flex flex-col bg-background"
     >
       <header className="flex shrink-0 items-center gap-1 border-b border-border py-1.5 pr-2 pl-4">
         <h2 className="flex-1 text-xs font-medium">
@@ -109,7 +109,7 @@ export function ComparePageSizesView({
                   {preset.width} × {preset.height}
                 </span>
               </figcaption>
-              <div className="scrollbar-sleek min-h-0 flex-1 overflow-y-auto rounded-lg border border-border bg-muted">
+              <div className="scrollbar-sleek min-h-0 overflow-y-auto rounded-lg border border-border bg-muted">
                 {picture ? (
                   <button
                     type="button"

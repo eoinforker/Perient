@@ -152,8 +152,6 @@ export type ProviderDiagnostic = {
 export const MAX_PROVIDER_DIAGNOSTIC_CHARS = 512
 
 export {
-  AGENT_SESSION_ATTACHMENT_PROBLEM_REASONS,
-  type AgentSessionAgentSwitchFailure,
   type AgentSessionAgentSwitchFailureCause,
   type AgentSessionAttachmentProblem,
   type AgentSessionAttachmentProblemReason

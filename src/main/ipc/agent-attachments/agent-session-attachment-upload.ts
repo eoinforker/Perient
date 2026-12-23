@@ -43,10 +43,7 @@ import {
   type AgentSessionAttachmentCall
 } from './agent-session-attachment-environment-call'
 
-export type {
-  AgentSessionAttachmentCall,
-  AgentSessionAttachmentCallOptions
-} from './agent-session-attachment-environment-call'
+export type { AgentSessionAttachmentCall } from './agent-session-attachment-environment-call'
 export { resolveAttachmentEnvironmentId } from './agent-session-attachment-environment-call'
 
 const STREAM_FRAMES = {

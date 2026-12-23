@@ -103,6 +103,7 @@ export function renderMobileTasksProjectReviewPanels(model: ConnectionPresentati
               const selected = projectSelectedReviewerLogins.has(user.login.trim().toLowerCase())
               return (
                 <Pressable
+                  accessibilityRole="button"
                   key={user.login}
                   style={({ pressed }) => [
                     styles.detailChip,
@@ -128,6 +129,7 @@ export function renderMobileTasksProjectReviewPanels(model: ConnectionPresentati
           autoCapitalize="none"
         />
         <Pressable
+          accessibilityRole="button"
           style={({ pressed }) => [styles.inlineSaveButton, pressed && pressedStyle]}
           disabled={projectMutating || splitReviewerList(projectReviewersDraft).length === 0}
           onPress={() => void requestProjectGitHubReviewers(projectRowItem)}
@@ -146,6 +148,7 @@ export function renderMobileTasksProjectReviewPanels(model: ConnectionPresentati
             </Text>
             <View style={styles.inlineActionRow}>
               <Pressable
+                accessibilityRole="button"
                 style={({ pressed }) => [styles.inlineSaveButtonCompact, pressed && pressedStyle]}
                 disabled={projectMutating}
                 onPress={() => void refreshProjectGitHubChecks(projectRowItem)}
@@ -153,6 +156,7 @@ export function renderMobileTasksProjectReviewPanels(model: ConnectionPresentati
                 <Text style={styles.inlineSaveText}>{t('common.refresh', 'Refresh')}</Text>
               </Pressable>
               <Pressable
+                accessibilityRole="button"
                 style={({ pressed }) => [styles.inlineSaveButtonCompact, pressed && pressedStyle]}
                 disabled={projectMutating || !projectRowDetail.checks.some(isBrokenCheck)}
                 onPress={() => void rerunProjectGitHubChecks(projectRowItem, true)}
@@ -162,6 +166,7 @@ export function renderMobileTasksProjectReviewPanels(model: ConnectionPresentati
                 </Text>
               </Pressable>
               <Pressable
+                accessibilityRole="button"
                 style={({ pressed }) => [styles.inlineSaveButtonCompact, pressed && pressedStyle]}
                 disabled={projectMutating || projectRowDetail.checks.length === 0}
                 onPress={() => void rerunProjectGitHubChecks(projectRowItem, false)}
@@ -179,6 +184,7 @@ export function renderMobileTasksProjectReviewPanels(model: ConnectionPresentati
           ) : (
             projectRowDetail.checks.map((check) => (
               <Pressable
+                accessibilityRole="button"
                 key={`${check.name}:${check.status}:${check.url ?? ''}`}
                 style={({ pressed }) => [
                   styles.fileActionRow,
@@ -209,6 +215,7 @@ export function renderMobileTasksProjectReviewPanels(model: ConnectionPresentati
           {projectRowDetail.files.map((file) => (
             <View key={file.path} style={styles.fileCard}>
               <Pressable
+                accessibilityRole="button"
                 style={({ pressed }) => [
                   styles.fileActionRow,
                   pressed && { backgroundColor: colors.translucentFill }
@@ -229,6 +236,7 @@ export function renderMobileTasksProjectReviewPanels(model: ConnectionPresentati
                 </Text>
               </Pressable>
               <Pressable
+                accessibilityRole="button"
                 style={({ pressed }) => [styles.inlineSaveButtonCompact, pressed && pressedStyle]}
                 disabled={projectMutating || !projectRowDetail.pullRequestId}
                 onPress={() => void toggleProjectGitHubFileViewed(projectRowItem, file)}

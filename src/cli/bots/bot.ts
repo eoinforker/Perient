@@ -18,10 +18,6 @@ import { formatBotAsks, type BotAsksResult } from './bot-asks-format'
 import { readInjectedBotToken } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import { cerudenCloudNeedsSignIn } from '../../shared/bots/host-ceruden-sign-in'
 
-export function formatBot(bot: Bot): string {
-  return `${bot.name} (${bot.agent}${bot.paused ? ', paused' : ''})  id: ${bot.id}`
-}
-
 export function callBots<TResult>(
   client: HandlerContext['client'],
   method: string,

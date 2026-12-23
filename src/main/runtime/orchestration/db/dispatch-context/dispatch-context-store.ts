@@ -26,13 +26,9 @@ import {
 } from './dispatch-links-by-id'
 import { retireRemotePlacement } from '../remote-owned/remote-placement-hold'
 import { DISPATCH_CONTEXT_COLUMN_LIST } from '../row-column-lists'
-import {
-  DISPATCHES_CREATED_BY_ANY_SQL,
-  listDispatchesCreatedByAny,
-  type CreatedDispatch
-} from './dispatches-created-by-any-read'
+import { listDispatchesCreatedByAny, type CreatedDispatch } from './dispatches-created-by-any-read'
 
-export { DISPATCHES_CREATED_BY_ANY_SQL, listDispatchesCreatedByAny, type CreatedDispatch }
+export { listDispatchesCreatedByAny, type CreatedDispatch }
 
 export function createDispatchContext(
   this: OrchestrationDb,

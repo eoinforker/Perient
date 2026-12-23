@@ -26,7 +26,7 @@ function getStampedFolderWorkspaceHostId(
   return namesOwnHost ? getRepoExecutionHostId(workspace) : null
 }
 
-/** Workbench state/keys support one surface per bare workspace ID, unlike host-qualified listing catalogs (STA-4343). Collapse only here; Git IDs encode repo/path so first-wins is lossless. */
+/** Workbench state/keys support one surface per bare workspace ID, unlike host-qualified listing catalogs. Collapse only here; Git IDs encode repo/path so first-wins is lossless. */
 export function projectWorkspaceSurfaces({
   worktreesById,
   folderWorkspaces,

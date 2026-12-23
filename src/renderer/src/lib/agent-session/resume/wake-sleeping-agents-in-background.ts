@@ -183,7 +183,7 @@ export function wakeSleepingAgentsForWorktreeInBackground(
     // Mirror-deferred sweeps replay after this call; request each tab’s mount instead of collecting one early batch.
     onSessionLaunched: (tabId: string) => dispatchBackgroundMount(worktreeId, [tabId])
   }
-  // Inactive panes look unowned locally even with live host PTYs; require host inventory to prove exit (STA-3859). Paired runtimes instead retain per-pane mirror parking.
+  // Inactive panes look unowned locally even with live host PTYs; require host inventory to prove exit. Paired runtimes instead retain per-pane mirror parking.
   if (resolveActivationPtyListScope(state, worktreeId)) {
     void gateWorktreeAgentActivation(worktreeId, resumeOptions)
     return

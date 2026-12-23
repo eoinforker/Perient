@@ -5,7 +5,7 @@ import {
   REPO_SEARCH_REFS_DEFAULT_LIMIT,
   isRepoSearchRefsRequestLimit
 } from '../../../../shared/git/refs/repo-search-limits'
-import { searchBranchRefSnapshot, snapshotRemoteNames } from '../snapshot/branch-ref-snapshot'
+import { searchBranchRefSnapshot } from '../snapshot/branch-ref-snapshot'
 import { searchLegacyBaseRefDetails } from './repo-legacy-ref-search'
 import type { LocalGitExecOptions } from './repo-default-base-ref'
 import { WslDistroStoppedError } from '../../../wsl/filesystem/wsl-unc-access-gate'
@@ -43,17 +43,6 @@ export async function searchBaseRefDetails(
       throw err
     }
     console.warn('[searchBaseRefs] branch snapshot failed', { path, err })
-    return []
-  }
-}
-
-export async function listRemoteNames(
-  path: string,
-  options: LocalGitExecOptions = {}
-): Promise<string[]> {
-  try {
-    return await snapshotRemoteNames(path, options)
-  } catch {
     return []
   }
 }

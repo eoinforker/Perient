@@ -17,7 +17,6 @@ export {
 } from './activation/cerudend-foreground-candidate-process'
 export { putTransactionIncumbentBack } from './activation/cerudend-transaction-incumbent'
 export {
-  readCerudendActivationRecord,
   readCerudendActivationRecordStrict,
   writeCerudendActivationRecord
 } from './activation/cerudend-activation-record-store'
@@ -34,30 +33,14 @@ export {
   initCerudendHeldFenceTokenFile,
   CERUDEND_HELD_FENCE_TOKENS_FILE_NAME
 } from './activation/cerudend-held-fence-tokens'
-export {
-  cerudendSnapshotPath,
-  recoverCerudendIncumbent
-} from './activation/cerudend-incumbent-recovery'
 export { CERUDEND_SHUTDOWN_DEADLINE_MS } from '../cerudend/host-lifecycle/managed-stop/cerudend-stop-deadlines'
 export { resolveCerudendSlotIdentity } from './activation/cerudend-recovery-slot'
 export { rollBackUnchangedCerudendActivation } from './activation/cerudend-unchanged-state-rollback'
-export { cerudendSnapshotsRoot } from './host-state/cerudend-snapshot-room'
-export { execCerudendStateMutationOr } from './host-state/cerudend-state-mutation-exec'
-export {
-  captureCerudendStateSnapshotCommand,
-  cerudendSnapshotDirName,
-  parseCerudendSnapshotCapture
-} from './host-state/cerudend-state-snapshot'
-export { cerudendSnapshotFailureReason } from './host-state/cerudend-state-snapshot-space'
+export { cerudendSnapshotDirName } from './host-state/cerudend-state-snapshot'
 export { createLocalCerudendHostTransport } from './install/cerudend-local-host-transport'
 export { readRemoteCerudendBuildHash } from './install/cerudend-remote-build-hash'
-export { gcOldCerudendVersions } from './install/cerudend-remote-gc'
-export { cerudendRemoteBaseDir } from './install/cerudend-remote-windows-node'
 export { acquireProfileStateMaintenance } from '../persistence/profile-state/access/profile-state-access'
-export {
-  CERUDEND_INSTALL_MODEL,
-  remoteInstallVersionDirRegex
-} from './install/remote-install-model'
+export { CERUDEND_INSTALL_MODEL } from './install/remote-install-model'
 export { gcRemoteNodeRuntimeStore } from './install/remote-node-runtime-store-gc'
 export {
   computeRemoteInstallDir,

@@ -224,11 +224,10 @@ export function MobileOfflineState({
       title={
         hostName
           ? t('common.offline.waitingFor', 'Waiting for {{host}}', { host: hostName })
-          : t('common.offline.waiting', 'Waiting for host')
+          : t('common.offline.waiting', 'Waiting for your computer')
       }
       message={
-        message ??
-        t('common.offline.message', 'Check that the host is awake and Ceruden is running.')
+        message ?? t('common.offline.message', 'Check that it’s awake and Ceruden is running.')
       }
       action={
         onReconnect

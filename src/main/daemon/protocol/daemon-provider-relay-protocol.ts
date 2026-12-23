@@ -7,7 +7,6 @@ export const PROVIDER_RELAY_FLOW_CONTROL_PROTOCOL_VERSION = 68
 
 /** Default per-attachment credit window, refill threshold, ceiling, and fixed record overhead. */
 export const RELAY_FLOW_INITIAL_CREDIT_BYTES = 256 * 1024
-export const RELAY_FLOW_REFILL_THRESHOLD_BYTES = 64 * 1024
 export const RELAY_FLOW_MAX_IN_FLIGHT_BYTES = 512 * 1024
 export const RELAY_FLOW_RECORD_OVERHEAD_BYTES = 64
 export const RELAY_ATTACHMENT_ID_MAX_CHARS = 128

@@ -27,8 +27,6 @@ import { PLUGIN_DECLARATIVE_BOX_CATALOG } from './plugin-declarative-box-props'
 export {
   PLUGIN_DECLARATIVE_CALLBACK_ID,
   PLUGIN_DECLARATIVE_TONES,
-  pluginDeclarativeCallbackSchema,
-  type PluginDeclarativeCallback,
   type PluginDeclarativeChildPolicy
 } from './plugin-declarative-prop-schemas'
 

@@ -11,9 +11,7 @@ import { isMissingPackIndexPath } from './repo-pack-index-state'
 
 export {
   REPACK_CONFIG_PROBE_REGEXP,
-  REPACK_CONFIG_REGEXP,
   isGitAutoMaintenanceDisabled,
-  parseGitConfigBool,
   parseGitConfigInt,
   parseRepackConfigGuards,
   parseRepackConfigWithOrigins,

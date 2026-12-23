@@ -53,6 +53,7 @@ export default function PairRedirectScreen() {
         <>
           <Text style={styles.errorText}>{t('app.pair.missingCode', 'Missing pairing code')}</Text>
           <Pressable
+            accessibilityRole="button"
             style={({ pressed }) => [styles.primaryButton, pressed && pressedStyle]}
             onPress={goHome}
           >

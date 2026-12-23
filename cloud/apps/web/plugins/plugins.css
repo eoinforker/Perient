@@ -65,9 +65,10 @@
 .get-files li > div { display: grid; gap: 3px; }
 .get-files b { font-size: 19px; font-weight: 550; }
 .get-files span { color: var(--mist); }
-.get-files .is-mine { order: -1; background: var(--deep); }
-.get-files .is-mine span { color: var(--cream); }
-.get-files .is-mine .btn { background: var(--cream); color: var(--night); }
+[data-system="macos"] [data-for="macos"], [data-system="windows"] [data-for="windows"], [data-system="linux"] [data-for="linux"] { --mine: var(--deep); --note: var(--cream); order: -1; }
+.get-files li { background: var(--mine, var(--night-2)); }
+.get-files li span { color: var(--note, var(--mist)); }
+[data-system="macos"] [data-for="macos"] .btn, [data-system="windows"] [data-for="windows"] .btn, [data-system="linux"] [data-for="linux"] .btn { background: var(--cream); color: var(--night); }
 .get-more { max-width: 760px; margin-top: 20px; color: var(--mist); }
 .get-more a { color: var(--cream); text-decoration: underline; text-underline-offset: 4px; }
 .get-open h2 { margin-bottom: 14px; font-size: 32px; }

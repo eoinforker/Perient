@@ -13,8 +13,6 @@ import type { BotRequestAsker } from './bots/bot-acts-for'
 import type { AgentSessionRefusalReference } from './agent-session/failures/agent-session-wire-refusals'
 import type { AgentJournalBotItemNoteItem } from './bots/bot-item-note'
 
-export type { AgentJournalAgentHandoffItem, AgentJournalBotItemNoteItem }
-
 /** Display-only creation fact; survives removal of the orchestration Task and Dispatch. */
 export type AgentJournalAgentStartItem = PublicAgentStartItem & {
   /** Read only from earlier bot builds; the worker sender now carries its agent. */

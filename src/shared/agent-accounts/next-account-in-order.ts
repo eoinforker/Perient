@@ -15,22 +15,6 @@ export function accountsAfterInOrder<T extends { id: string }>(
   return [...ordered.slice(index + 1), ...ordered.slice(0, index)]
 }
 
-/** Undefined is unknown or room, null is known spent with no reset. Paid overage adds no room. */
-export function subscriptionSpentUntil(
-  reading: ProviderRateLimits | null,
-  modelWindow: 'fableWeekly' | undefined,
-  now: number
-): number | null | undefined {
-  if (reading?.status !== 'ok') {
-    return undefined
-  }
-  return rlW.spentLimitWindowsUntil(
-    [reading.session, reading.weekly, reading.monthly, modelWindow && reading[modelWindow]],
-    Number.POSITIVE_INFINITY,
-    now
-  )
-}
-
 const FABLE_RE = /^(?:(?:[a-z]+\.)?anthropic[/.])?(?:claude-)?fable(?=$|[-\s\d[])/i
 const GEM_RE = /^(?:google\/)?(?:gemini|gemma)-|^tab_/i
 const TP_RE = /^(?:anthropic\/|openai\/)?(?:claude-|gpt-|o[134](?:-|$))/i

@@ -73,7 +73,7 @@ export const ptyExitDisposables = new Map<string, { dispose: () => void }>()
 export const ptyCleanupCallbacks = new Map<string, () => void>()
 export const ptyTerminationMode = new Map<string, 'graceful' | 'force'>()
 export const ptyPhysicalExits = new Map<string, PhysicalExitTracker>()
-// macOS TCC wrapper status is not the shell/agent exit status (STA-4536).
+// macOS TCC wrapper status is not the shell/agent exit status.
 export const ptyReportsChildExitStatus = new Map<string, boolean>()
 export const ptyForceKillTimers = new Map<string, ReturnType<typeof setTimeout>>()
 

@@ -2,9 +2,6 @@ import { useAppStateValue, useAppStateViewActive } from '@/store/retained-views/
 import React, { Suspense, useCallback } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { useAppStore } from '@/store/index'
-import { restoreAgentSettingsInvoker } from './restore-agent-settings-invoker'
-
-export { restoreAgentSettingsInvoker }
 import {
   Dialog,
   DialogContent,

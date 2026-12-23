@@ -11,15 +11,9 @@ import {
   type BackendPortRpcValidator
 } from './backend-port-rpc-validator'
 
-export {
-  defaultBackendRpcChannel,
-  type BackendChannelLimits,
-  type BackendPortRpcOptions
-} from './backend-port-rpc-limits'
+export { type BackendChannelLimits, type BackendPortRpcOptions } from './backend-port-rpc-limits'
 export {
   lightweightBackendPortRpcValidator,
-  type BackendParsedRequest,
-  type BackendParsedResponse,
   type BackendPort,
   type BackendPortRpcCoreOptions,
   type BackendPortRpcValidator

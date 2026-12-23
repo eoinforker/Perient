@@ -45,7 +45,7 @@ export function AutomationTemplateEmptyState({
         onClick={() => onOpenCreate()}
       >
         <Plus className="size-4" />
-        {t('auto.components.automations.AutomationsPage.25060635c6', 'Add new')}
+        {t('automations.templates.startFromScratch', 'Start from scratch')}
       </Button>
     </div>
   )

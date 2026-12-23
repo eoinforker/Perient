@@ -20,8 +20,6 @@ import {
   type DismissalRecordEntry
 } from './mobile-notification-dismissal-entries'
 
-export type { DeliveredNotificationRecord } from './mobile-notification-dismissal-entries'
-
 const DATABASE_FILE = 'mobile-notification-dismissals.db'
 // Earlier builds rewrote this whole file per alert; it is imported once, then removed.
 const LEGACY_FILE = 'mobile-notification-dismissals.json'
@@ -48,7 +46,7 @@ export class MobileNotificationDismissalStore {
   private retryTimer: ReturnType<typeof setTimeout> | undefined
   private retryDelayMs = 0
   private closed = false
-  // Notification ids need no secure writer; its synchronous Windows icacls froze windows per alert (STA-9692).
+  // Notification ids need no secure writer; its synchronous Windows icacls froze windows per alert.
   private readonly cache: KeyedJsonRowCache
 
   constructor(userDataPath: string) {

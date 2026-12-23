@@ -17,7 +17,7 @@ import type {
   InstalledWindowGraphActivityDelta
 } from './incremental-window-graph-host'
 
-export type { IncrementalWindowGraphHost, InstalledWindowGraphActivityDelta }
+export type { InstalledWindowGraphActivityDelta }
 
 /** Applies a ComposedGraphDelta to runtime state without scanning untouched tabs or leaves. */
 export function applyIncrementalWindowGraphInstall(host: IncrementalWindowGraphHost): {

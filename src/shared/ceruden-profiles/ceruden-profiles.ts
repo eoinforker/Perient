@@ -46,10 +46,7 @@ export type CerudenCloudOrgSummary = {
   role?: string
 }
 
-export type {
-  CerudenCloudCapabilities,
-  CerudenCloudCapabilityFlags
-} from './ceruden-cloud-capabilities'
+export type { CerudenCloudCapabilities } from './ceruden-cloud-capabilities'
 
 export type CerudenCloudSessionPersistence = 'none' | 'encrypted' | 'memory-only' | 'dev-plaintext'
 

@@ -55,13 +55,6 @@ const NON_UNIT_TEST_RUNNERS = [
     mirrors: ["'src/cli/bot-orchestration-eval/*.eval.ts'"]
   },
   {
-    name: 'bots chat-tree bench (node tests/tools/benchmarks/bot-chat-tree/bot-chat-tree-bench.mjs)',
-    manual: true,
-    include: ['tests/tools/benchmarks/bot-chat-tree/*-benchmark.ts'],
-    sources: ['tests/tools/benchmarks/bot-chat-tree/vitest.bot-chat-tree-bench.config.ts'],
-    mirrors: ["'tests/tools/benchmarks/bot-chat-tree/bot-chat-tree-notices-benchmark.ts'"]
-  },
-  {
     name: 'mobile',
     include: ['mobile/src/**/*.test.ts', 'mobile/src/**/*.test.tsx', 'mobile/scripts/**/*.test.ts'],
     sources: ['mobile/vitest.config.ts'],

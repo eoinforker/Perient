@@ -25,7 +25,7 @@ import {
   type ArtifactCreateIntent
 } from './artifact-create-intent-file'
 
-export { MAX_ARTIFACT_CREATE_INTENT_BYTES, type ArtifactCreateIntent }
+export { type ArtifactCreateIntent }
 
 export const MAX_PENDING_ARTIFACT_CREATES = 32
 

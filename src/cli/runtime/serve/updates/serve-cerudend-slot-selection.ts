@@ -13,8 +13,6 @@ import type { CerudendActivationRecord } from '../../../../main/managed-server/a
 import type { CerudendHostTransport } from '../../../../main/managed-server/install/cerudend-host-transport'
 import {
   computeRemoteInstallDir,
-  createLocalCerudendHostTransport,
-  getRemoteHostPlatform,
   isRemoteInstallComplete,
   CERUDEND_INSTALL_MODEL,
   readCerudendActivationRecordStrict,
@@ -292,22 +290,4 @@ export async function selectSupervisedCerudendBoot(
     )
   }
   return { kind: 'active', slot }
-}
-
-/** Updates are supervised on Linux x64/arm64 only; everything else boots as it always has. */
-export function selectThisSupervisedCerudendBoot(
-  appRoot: string,
-  userDataPath: string,
-  log: (line: string) => void = (line) => process.stderr.write(`${line}\n`)
-): Promise<SupervisedCerudendBoot> {
-  if (process.platform !== 'linux' || (process.arch !== 'x64' && process.arch !== 'arm64')) {
-    return Promise.resolve({ kind: 'base', reason: 'not-node-tarball' })
-  }
-  return selectSupervisedCerudendBoot({
-    appRoot,
-    userDataPath,
-    conn: createLocalCerudendHostTransport(),
-    host: getRemoteHostPlatform(`linux-${process.arch}`),
-    log
-  })
 }

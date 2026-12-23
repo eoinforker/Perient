@@ -39,11 +39,7 @@ export { declaredPublisher, installedPublisherFor } from './plugin-install-publi
 
 export { removeInstalledPlugin, retireBundledPlugin } from './plugin-removal'
 
-export {
-  PLUGIN_LOCKFILE_MAX_BYTES,
-  pluginLockfilePath,
-  readPluginLockfile
-} from './plugin-install-lockfile-store'
+export { readPluginLockfile } from './plugin-install-lockfile-store'
 
 // Use system Git credentials without install scripts; publish immutable trees atomically and retain one rollback.
 

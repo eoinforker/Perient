@@ -23,7 +23,7 @@ export function mobileChatForkCreateReplyMessage(
   return createdTerminalDesktopWarning(response.result)
     ? translate(
         'session.chatForkFeedback.desktopTabHidden',
-        '{{agentName}} opened in a CLI, but its desktop tab could not be shown. Check open tabs on the host before retrying.',
+        '{{agentName}} opened in a CLI, but its desktop tab could not be shown. Check open tabs on your computer before retrying.',
         { agentName }
       )
     : null
@@ -36,21 +36,21 @@ export function mobileChatForkRefusalMessage(agentName: string, code: string): s
       : code === 'chat_fork_runtime_incompatible'
         ? translate(
             'session.chatForkFeedback.runtimeIncompatible',
-            'Open the chat in a native workspace on its host and try again.'
+            'Open the chat in a native workspace on its computer and try again.'
           )
         : code === 'chat_fork_source_unavailable'
           ? translate(
               'session.chatForkFeedback.sourceUnavailable',
-              "Check that the chat has a saved conversation and review the agent's command and settings on the host, then try again."
+              "Check that the chat has a saved conversation and review the agent's command and settings on your computer, then try again."
             )
           : code === PROJECT_RUNTIME_REPAIR_REQUIRED_CODE
             ? translate(
                 'session.chatForkFeedback.runtimeRepairRequired',
-                'Review Project Runtime settings on the host and restore native Windows execution for this chat, then try again.'
+                'Review Project Runtime settings on your computer and restore native Windows execution for this chat, then try again.'
               )
             : translate(
                 'session.chatForkFeedback.reconnectCheckTabs',
-                'Reconnect and check open tabs on the host before retrying.'
+                'Reconnect and check open tabs on your computer before retrying.'
               )
   return translate(
     'session.chatForkFeedback.openFailedWithGuidance',
@@ -65,12 +65,12 @@ export function mobileChatForkRequestFailureMessage(agentName: string, error: un
     error instanceof RpcIncompatibleReplyError
     ? translate(
         'session.chatForkFeedback.mayHaveOpened',
-        '{{agentName}} may have opened. Reconnect and check open tabs on the host before retrying.',
+        '{{agentName}} may have opened. Reconnect and check open tabs on your computer before retrying.',
         { agentName }
       )
     : translate(
         'session.chatForkFeedback.openFailed',
-        'Could not open {{agentName}} in a new CLI. Check the chat and host settings, then try again.',
+        'Could not open {{agentName}} in a new CLI. Check the chat and computer settings, then try again.',
         { agentName }
       )
 }

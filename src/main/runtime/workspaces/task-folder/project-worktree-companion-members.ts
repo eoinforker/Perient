@@ -307,9 +307,4 @@ export async function materializeCompanionMembersForWorktree(args: {
   }
 }
 
-export {
-  assertCompanionMembersCleanForRemoval,
-  assertStoredWorktreeCompanionsClean,
-  cleanupCompanionMembersForWorktree,
-  cleanupStoredWorktreeCompanions
-} from './project-worktree-companion-cleanup'
+export { cleanupCompanionMembersForWorktree } from './project-worktree-companion-cleanup'

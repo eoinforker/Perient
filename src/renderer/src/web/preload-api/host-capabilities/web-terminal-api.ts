@@ -136,7 +136,7 @@ export function createPtyApi(): NonNullable<Partial<PreloadApi>['pty']> {
 
 export function createSshApi(): NonNullable<Partial<PreloadApi>['ssh']> {
   return {
-    // Paired host owns SSH; route state/reconnect through runtime RPC, leaving target management to desktop (STA-1468).
+    // Paired host owns SSH; route state/reconnect through runtime RPC, leaving target management to desktop.
     listTargets: async () => {
       if (!requireActiveEnvironmentOrNull()) {
         return []

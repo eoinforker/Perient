@@ -51,7 +51,10 @@ describe('createWorktreeWithNameRetry', () => {
       mintMutationId: () => 'mutation-1'
     })
 
-    expect(result).toEqual({ error: 'This host is busy. Try again shortly.', replayed: true })
+    expect(result).toEqual({
+      error: 'This computer is busy. Try again in a moment.',
+      replayed: true
+    })
     // The interrupted send and its single refused resend, both for the same name.
     expect(sent).toEqual([
       { repo: 'id:repo-1', name: 'feature', clientMutationId: 'mutation-1' },

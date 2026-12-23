@@ -178,12 +178,12 @@ function MobileFilePreviewDocument({ route, routeKey }: Props & { routeKey: stri
       draftContentRef.current !== savedContentRef.current
     if (!client || connState !== 'connected') {
       if (preserveDirtyDraft) {
-        setSaveError(translate('common.waitingForHost', 'Waiting for host…'))
+        setSaveError(translate('common.waitingForHost', 'Waiting for your computer…'))
         return
       }
       setPreview({
         status: 'waiting',
-        message: translate('common.waitingForHost', 'Waiting for host…'),
+        message: translate('common.waitingForHost', 'Waiting for your computer…'),
         reconnect: true
       })
       return

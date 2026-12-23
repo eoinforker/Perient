@@ -5,15 +5,11 @@ import { trackDaemonRetired } from '../../observability/daemon-lifecycle-event'
 import type { DaemonEndpointIdentity } from '../../protocol/daemon-hello-protocol'
 import * as match from './daemon-incarnation-match'
 import * as order from './daemon-incarnation-order'
-import type {
-  DaemonDeathTracker,
-  ObservedIncarnation,
-  PendingReplacementTelemetry
-} from './daemon-incarnation-match'
+import type { DaemonDeathTracker, ObservedIncarnation } from './daemon-incarnation-match'
 import { isDaemonRestartInFlight } from './daemon-restart-state'
 
 export const markKeyRetired = order.markKeyRetired
-export type { DaemonDeathTracker, PendingReplacementTelemetry }
+export type { DaemonDeathTracker }
 
 const MAX_PENDING_DEATHS = 16
 

@@ -11,20 +11,10 @@ export type RepoBackedTaskEmptyState = {
 export function getRepoBackedTaskEmptyState(
   args: {
     provider: RepoBackedTaskEmptyStateProvider
-    selectedRepoCount: number
     gitlabView?: 'issues' | 'mrs' | 'todos'
   },
   t: Translate = translate
 ): RepoBackedTaskEmptyState {
-  if (args.selectedRepoCount === 0) {
-    return {
-      title: t('taskPage.empty.noProjectsTitle', 'No projects to show tasks from'),
-      description: t(
-        'taskPage.empty.noProjectsDescription',
-        'Pick a project above. Only projects with a GitHub or GitLab remote are listed.'
-      )
-    }
-  }
   if (args.provider === 'github') {
     return {
       title: t(

@@ -22,8 +22,6 @@ import {
   type PointerCoordinates
 } from './tab-drag-pointer-constraints'
 
-export { shouldActivateTabDragFromDistanceSample }
-
 export type TabDragPointerSensorOptions = PointerSensorOptions & {
   onWindowDrop?: (event: PointerEvent, data: unknown) => boolean
   /** Return true when drag-end teardown waits for a later synchronous `completeEnd()` call. */

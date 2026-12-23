@@ -7,7 +7,7 @@ import { getWorktreeVisitTimestamp } from '../../activation/worktree-visit-recen
 export type OrderEmptyQueryInputs = {
   visibleWorktrees: readonly Worktree[]
   activeWorktreeId: string | null
-  /** Host of the active workspace. Omit to fall back to bare-id matching (STA-4343). */
+  /** Host of the active workspace. Omit to fall back to bare-id matching. */
   activeWorkspaceExecutionHostId?: ExecutionHostId | null
   lastVisitedAtByWorktreeId: Record<string, number>
 }
@@ -27,7 +27,7 @@ export function orderEmptyQueryWorktrees(inputs: OrderEmptyQueryInputs): OrderEm
     activeWorkspaceExecutionHostId,
     lastVisitedAtByWorktreeId
   } = inputs
-  // Same IDs repeat across hosts; bare-ID filtering would hide the other host’s selectable twin (STA-4343).
+  // Same IDs repeat across hosts; bare-ID filtering would hide the other host’s selectable twin.
   const switchable = visibleWorktrees.filter(
     (w) => !isPaletteCurrentWorktree(w, activeWorktreeId, activeWorkspaceExecutionHostId)
   )

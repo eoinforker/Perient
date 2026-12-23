@@ -8,8 +8,6 @@ import {
   isClaudeTranscriptErrorRow
 } from '../../../shared/agent-hook-listener/providers/claude/transcripts/claude-synthetic-message'
 
-export { isClaudeTranscriptErrorRow }
-
 /** Where Claude's transcript shows a turn over: its time, outcome, and Claude's own measure when written. */
 export type ClaudeTranscriptTurnEnd = {
   at?: number

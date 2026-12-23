@@ -97,6 +97,7 @@ export function OnboardingToolsStep({
         <ChevronRight />
       </Button>
       <McpServersAddDialog
+        title={t('components.onboarding.tools.addTitle', 'Connect a tool')}
         target={THIS_COMPUTER}
         servers={servers}
         open={open?.kind === 'all'}

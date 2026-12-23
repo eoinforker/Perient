@@ -89,6 +89,7 @@ export function renderMobileTasksGitHubProjectList(
         {t('tasks.githubProjectList.chooseProject', 'Choose a GitHub project')}
       </Text>
       <Pressable
+        accessibilityRole="button"
         style={({ pressed }) => [
           styles.targetButton,
           styles.centerActionButton,
@@ -147,6 +148,7 @@ export function renderMobileTasksGitHubProjectList(
         if (entry.type === 'group') {
           return (
             <Pressable
+              accessibilityRole="button"
               style={({ pressed }) => [styles.projectGroupHeader, pressed && pressedStyle]}
               onPress={() =>
                 setCollapsedGitHubProjectGroups((current) => {
@@ -176,6 +178,7 @@ export function renderMobileTasksGitHubProjectList(
         const repo = findProjectRowRepo(row)
         return (
           <Pressable
+            accessibilityRole="button"
             style={({ pressed }) => [styles.taskRow, pressed && styles.taskRowPressed]}
             onPress={() => {
               setProjectRowItem(row)

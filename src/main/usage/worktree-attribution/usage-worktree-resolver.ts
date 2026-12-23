@@ -56,7 +56,7 @@ function findContainingWorktree(
   return null
 }
 
-/** Memoize per cwd within one scan to avoid events × worktrees attribution cost (STA-7724). */
+/** Memoize per cwd within one scan to avoid events × worktrees attribution cost. */
 export async function createUsageWorktreeResolver(
   worktrees: readonly UsageScanWorktreeRef[]
 ): Promise<UsageWorktreeResolver> {

@@ -136,7 +136,7 @@ export function clearRecentRuntimeCompatibilityFailure(
     // Why: a saved endpoint can reconnect to a different runtime version; its predecessor's
     // positive capability verdict must not route a structured request to the replacement.
     runtimeCompatibilityChecks.delete(trimmed)
-    // Why (STA-11921): the host publishes a probe's answer before settling it, so the detached
+    // Why: the host publishes a probe's answer before settling it, so the detached
     // probe never records it; the published answer is the proof synchronous readers need.
     const answersPendingProbe = cached.failedAt === null && !cached.provenCompatible
     if (observedStatus && answersPendingProbe && isRuntimeStatusCompatible(observedStatus)) {

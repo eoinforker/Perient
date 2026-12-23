@@ -779,7 +779,7 @@ it('ends an abandoned writer whose exited root pid later names an unopenable pro
   rawKill.mockRestore()
 })
 
-// STA-20466: a queued worker taskkill (!killer.pid) whose native or worker root already exited must not rerun on main.
+// A queued worker taskkill (!killer.pid) whose native or worker root already exited must not rerun on main.
 it('does not rerun taskkill on main when worker dies before spawn and native root already exited', async () => {
   const realRoot = await startRoot()
   const exitedNative = new ChildProcess()

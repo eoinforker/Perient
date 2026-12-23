@@ -35,16 +35,9 @@ import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
 import {
-  getWorktreeParentPickerFocusRestoreTarget,
   handleWorktreeParentPickerKeyDown,
   useWorktreeParentPickerAnchor
 } from './use-worktree-parent-picker-anchor'
-
-export {
-  selectWorktreeParent,
-  getWorktreeParentPickerFocusRestoreTarget,
-  handleWorktreeParentPickerKeyDown
-}
 
 type WorktreeParentPickerPopoverProps = {
   open: boolean

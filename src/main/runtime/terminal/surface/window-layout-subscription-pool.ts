@@ -19,8 +19,6 @@ import {
   type StreamBrowserHydrationSource
 } from './workspace-layout-stream-hydration'
 
-export type { WorkspaceLayoutOwnerChangeEntry } from './window-layout-editor-drafts'
-
 const NONE: WorkspaceShare = { kind: 'none' }
 
 export type LayoutListener = (event: WorkspaceLayoutStreamEvent) => void

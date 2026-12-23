@@ -22,11 +22,6 @@ export type PersistedServerOverlay = {
   byWindow: Record<string, WindowOverlayBucket>
 }
 
-export type PersistedOverlayFile = {
-  readonly version: typeof OVERLAY_VERSION
-  readonly servers: Record<string, PersistedServerOverlay>
-}
-
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }

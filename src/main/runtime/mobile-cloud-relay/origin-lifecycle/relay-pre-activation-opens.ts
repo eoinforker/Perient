@@ -6,7 +6,7 @@ import type { RelayObservedOpens } from './relay-observed-opens'
 
 // ws dispatches every frame of one TCP read before `await control.connect()` resumes, so a
 // conn-open sharing a read with host-hello-ack reaches the origin before activate() has set that
-// control's data origin and generation (STA-16064). Such frames wait here until activation.
+// control's data origin and generation. Such frames wait here until activation.
 // Weak: a control that never activates (race loser, failed failover) drops what it held.
 export class RelayPreActivationOpens<Control extends object> {
   // Controls activated at least once: a retired predecessor still dials at once, as before.

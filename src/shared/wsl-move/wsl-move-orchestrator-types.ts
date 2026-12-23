@@ -96,8 +96,6 @@ export type WslMoveOrchestratorState =
 
 export type WslMoveNewHostFailure = 'folders-unreadable' | 'registry-unreadable' | 'move-running'
 
-export type WslMoveOrchestratorStateKind = WslMoveOrchestratorState['kind']
-
 /** One distro's persisted record. */
 export type WslMoveOrchestratorRecord = {
   distro: string

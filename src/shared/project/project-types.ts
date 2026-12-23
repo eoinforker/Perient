@@ -10,9 +10,7 @@ import type { ProjectConfig, ProjectMember } from './project-config-types'
 import type { ProjectCloudTarget } from './cloud/project-cloud-target-types'
 
 export type {
-  ProjectCloudExternalVaultConfig,
   ProjectCloudMachineSize,
-  ProjectCloudSecretProviderMode,
   ProjectCloudTarget
 } from './cloud/project-cloud-target-types'
 

@@ -155,12 +155,12 @@ function ClaudeAccounts({
                   {isRemoteAccountScope
                     ? t(
                         'auto.components.settings.AccountsPane.remoteEmptyClaudeAccounts',
-                        '{{value0}} uses its default Claude login. Add accounts on that server.',
+                        'New Claude sessions use the login already on {{value0}}. Add accounts on that server.',
                         { value0: accountRuntimeSentenceLabel }
                       )
                     : t(
                         'auto.components.settings.AccountsPane.3fe7862418',
-                        '{{value0}} uses its default Claude login until you add an account here.',
+                        'New Claude sessions use the login already on {{value0}} until you add an account here.',
                         { value0: accountRuntimeSentenceLabel }
                       )}
                 </AccountCardPlaceholder>

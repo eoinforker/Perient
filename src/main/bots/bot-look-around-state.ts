@@ -35,9 +35,7 @@ export {
   backgroundRunSessionIds,
   lastRunStartedAt,
   slotTaken,
-  withBackgroundRun,
   withoutBackgroundRun,
-  type BackgroundRuns,
   type LookAroundRun
 } from './bot-background-run-history'
 import {

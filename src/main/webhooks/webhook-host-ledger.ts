@@ -8,11 +8,10 @@ import {
   LedgerHook,
   StoredLedger,
   type LedgerCall,
-  type LedgerCallState,
   type LedgerIntent
 } from './webhook-host-ledger-schemas'
 
-export type { LedgerCall, LedgerCallState, LedgerHook, LedgerIntent }
+export type { LedgerCall, LedgerHook }
 
 const LEDGER_FILE = 'webhook-host.json'
 // Kept as long as the cloud keeps call rows.

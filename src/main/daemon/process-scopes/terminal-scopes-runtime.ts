@@ -22,9 +22,7 @@ export {
   initializeAppProviderOwnerScope,
   resolveAppProviderOwnerScope,
   resolveStandaloneAppProviderOwnerScope,
-  type AppProviderScopeDeps,
-  type ProviderOwnerScopeRuntime,
-  type StandaloneAppProviderScopeDeps
+  type AppProviderScopeDeps
 } from './app-provider-owner-scope'
 
 type DaemonLog = (event: string, details?: Record<string, unknown>) => void

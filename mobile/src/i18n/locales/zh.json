@@ -2199,7 +2199,6 @@
       "remoteHost": "远程主机"
     },
     "nativeScreenRecovery": {
-      "title": "出了点问题",
       "tryAgain": "重试",
       "home": "首页"
     },
@@ -7406,7 +7405,6 @@
     },
     "section": {
       "title": "Bots",
-      "summary": "{{title}}，{{total}} 个 bot，{{attention}} 个需要你，{{unread}} 个未读，{{working}} 个工作中",
       "loadingStatus": "正在加载 bots…",
       "loadingShort": "正在加载…",
       "newBot": "新建 bot",

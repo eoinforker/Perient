@@ -21,7 +21,7 @@ export type WorkspaceCleanupDialogLifecycle = {
   mountedContent: boolean
   loading: boolean
   closeModal: () => void
-  /** Host-qualified row identities, not worktree ids (STA-4343). */
+  /** Host-qualified row identities, not worktree ids. */
   selectedIds: Set<string>
   setSelectedIds: Dispatch<SetStateAction<Set<string>>>
   /** Rows Select-all ticked; lives with the selection so it survives close and reopen. */

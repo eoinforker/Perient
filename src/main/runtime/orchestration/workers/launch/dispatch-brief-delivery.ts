@@ -2,7 +2,6 @@ import { workerStartOptions } from './worker-launch-observation'
 import { workerSettings } from '../../../../../shared/orchestration/workers/worker-settings'
 import type { AgentLaunchProfileSettings } from '../../../../../shared/agent-launch/choices/tui-agent-launch-defaults'
 import { formatCerudenSessionAddress } from '../../../../../shared/agent-session/identity/ceruden-session-address'
-import { buildWindowsDispatchBriefPointer } from '../../../../../shared/orchestration/workers/dispatch-brief-pointer'
 import type { CerudenRuntimeService } from '../../../ceruden-runtime'
 import type { RpcContext } from '../../../rpc/core'
 import { cerudenSessionIdOrHandle } from '../../addressing/orchestration-party'
@@ -21,8 +20,6 @@ import {
   resolveWindowsBriefPointerSandboxHint
 } from './windows-brief-pointer-sandbox-hint'
 import { buildDispatchPreamble } from './worker-dispatch-preamble'
-
-export { buildWindowsDispatchBriefPointer }
 
 /** Native Windows terminal workers always receive the one-line brief pointer; macOS/Linux/WSL/SSH stay unchanged. */
 export function shouldUseWindowsDispatchBriefPointer(args: {

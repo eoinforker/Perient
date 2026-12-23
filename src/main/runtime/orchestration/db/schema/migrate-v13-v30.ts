@@ -155,7 +155,7 @@ export function applySchemaMigrationsV13ToV30(this: OrchestrationDb, current: nu
         );
       `)
   }
-  // Operator close and crash shared diagnostic text; persist termination_reason for reliable attribution (STA-4603).
+  // Operator close and crash shared diagnostic text; persist termination_reason for reliable attribution.
   if (current < 29 && !this.hasColumn('dispatch_contexts', 'termination_reason')) {
     this.db.exec('ALTER TABLE dispatch_contexts ADD COLUMN termination_reason TEXT')
   }

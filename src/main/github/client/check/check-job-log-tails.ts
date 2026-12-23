@@ -6,7 +6,6 @@ import type { GhExecOptions } from './../github-exec-scope'
 import { rethrowCheckDetailsAbort, waitForCheckDetailsResolution } from './check-details-abort'
 import { assertCheckLogActive, startCheckJobLogDownload } from './check-job-log-download'
 import { requestSharedCheckJobLog } from './check-job-log-inflight'
-export { PR_CHECK_LOG_MAX_BUFFER } from './check-job-log-download'
 export type CheckJobLogContext = {
   deadlineAt: number
   executionScope: string | null

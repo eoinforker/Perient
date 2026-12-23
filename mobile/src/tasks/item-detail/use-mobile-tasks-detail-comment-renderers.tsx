@@ -89,6 +89,7 @@ export function useMobileTasksDetailCommentRenderers(model: TaskCreateActionsMod
             <>
               {actionItem.source.type === 'pr' && comment.threadId ? (
                 <Pressable
+                  accessibilityRole="button"
                   style={({ pressed }) => [styles.inlineSaveButtonCompact, pressed && pressedStyle]}
                   disabled={mutatingStatus}
                   onPress={() => void toggleGitHubReviewThread(actionItem, comment)}
@@ -134,6 +135,7 @@ export function useMobileTasksDetailCommentRenderers(model: TaskCreateActionsMod
           : t('tasks.detailCommentRenderers.comments_other', '{{count}} comments', { count })
       return (
         <Pressable
+          accessibilityRole="button"
           key={id}
           style={({ pressed }) => [styles.resolvedCommentSummary, pressed && pressedStyle]}
           onPress={() =>

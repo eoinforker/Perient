@@ -247,10 +247,6 @@ export function ensureActiveCerudenProfile(
   return buildActiveCerudenProfileState(index, activeProfile, userDataPath)
 }
 
-export function isDefaultLocalCerudenProfileId(profileId: string): boolean {
-  return profileId === DEFAULT_LOCAL_CERUDEN_PROFILE_ID
-}
-
 export function getCerudenProfileListState(
   userDataPath = getProfileUserDataPath()
 ): CerudenProfileListState {

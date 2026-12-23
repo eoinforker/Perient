@@ -8,10 +8,9 @@ import {
   resolveEvalShareUrl
 } from '../../../cli/bot-automation-eval/bot-automation-eval-artifacts'
 import {
-  FEATURE_WALL_TILES,
-  CERUDEN_DOCS_URL
-} from '../../../shared/feature-education/explore/feature-wall-tiles'
-import { FEATURE_WALL_WORKFLOWS } from '../../../shared/feature-education/explore/feature-wall-workflows'
+  CERUDEN_DOCS_URL,
+  FEATURE_WALL_WORKFLOWS
+} from '../../../shared/feature-education/explore/feature-wall-workflows'
 import {
   GOOGLE_PERSONAL_APP_LINKS,
   resolveGooglePersonalAppLinks
@@ -272,10 +271,6 @@ describe('Ceruden cloud endpoint decoupling with default (unset) env', () => {
       authorizedDomain: 'ceruden.selfhost.example'
     })
 
-    for (const tile of FEATURE_WALL_TILES) {
-      expect(tile.docsUrl.startsWith(CERUDEN_DOCS_URL)).toBe(true)
-      expect(tile.docsUrl).not.toMatch(UPSTREAM_HOST_RE)
-    }
     for (const workflow of FEATURE_WALL_WORKFLOWS) {
       expect(workflow.docsUrl.startsWith(CERUDEN_DOCS_URL)).toBe(true)
       expect(workflow.docsUrl).not.toMatch(UPSTREAM_HOST_RE)

@@ -9,7 +9,6 @@ export const GRAB_GUEST_OVERLAY_SCRIPT = `  var host = document.createElement('d
   host.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:2147483647;pointer-events:all;cursor:crosshair;';
   document.documentElement.appendChild(host);
 
-
   var shadow = host.attachShadow({ mode: 'closed' });
 
   // The top layer paints the outline above modal dialogs, popovers and fullscreen elements.
@@ -38,6 +37,7 @@ ${GRAB_GUEST_DOM_NAV_SCRIPT}
     if (!rect) {
       highlightBox.style.display = 'none';
       hoverLabel.style.display = 'none';
+      clearCopies();
       currentEl = null;
       return;
     }
@@ -47,6 +47,7 @@ ${GRAB_GUEST_DOM_NAV_SCRIPT}
     highlightBox.style.width = rect.width + 'px';
     highlightBox.style.height = rect.height + 'px';
     highlightBox.style.display = 'block';
+    showCopies(el, rect);
 
     var tag = el.tagName.toLowerCase();
     var role = el.getAttribute('role');

@@ -48,6 +48,7 @@ export function MobileBotItemImageThumb({
     <View
       ref={Platform.OS === 'web' ? setNode : undefined}
       testID="bot-item-ask-thumb"
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={[styles.frame, { width: size, height: size }]}

@@ -16,11 +16,7 @@ import {
 } from '../process-scopes/terminal-host-scope'
 import type { DaemonProcessHandle } from './daemon-spawner'
 
-export {
-  confirmHandoverIncumbentExited,
-  isDaemonProcessConfirmedExited,
-  waitForDaemonEndpointAndProcessDead
-} from './daemon-endpoint-exit-wait'
+export { confirmHandoverIncumbentExited } from './daemon-endpoint-exit-wait'
 
 export type LiveHandoverAttemptResult =
   | { status: 'handed-over'; handle: DaemonProcessHandle }

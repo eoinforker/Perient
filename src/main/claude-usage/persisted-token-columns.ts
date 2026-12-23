@@ -1,7 +1,6 @@
 import type {
   ClaudeUsageParseResumeState,
   ClaudeUsagePersistedFile,
-  ClaudeUsagePersistedState,
   ClaudeUsageTokenMaxima
 } from './types'
 
@@ -64,10 +63,6 @@ export function encodeClaudeUsagePersistedFiles(
 ): readonly unknown[] {
   // Serialize one file at a time so dense columns do not accumulate across the corpus.
   return files.map((file) => ({ toJSON: () => encodeFile(file) }))
-}
-
-export function encodeClaudeUsagePersistedState(state: ClaudeUsagePersistedState): unknown {
-  return { ...state, processedFiles: encodeClaudeUsagePersistedFiles(state.processedFiles) }
 }
 
 function columnValue(column: unknown, rowIndex: number): unknown {

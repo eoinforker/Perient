@@ -24,8 +24,6 @@ import {
   type ProcessRuntimeNotifierState
 } from './runtime-notifier-targets'
 
-export type { ProcessRuntimeNotifierState }
-
 const notifierStateByRuntime = new WeakMap<CerudenRuntimeService, ProcessRuntimeNotifierState>()
 
 export function ensureProcessRuntimeNotifier(

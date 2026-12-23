@@ -4,7 +4,6 @@ import { useTranslate } from '@/i18n/use-translate'
 import {
   DEFAULT_FEATURE_WALL_WORKFLOW_ID,
   FEATURE_WALL_WORKFLOWS,
-  getFeatureWallMediaTile,
   type FeatureWallWorkflow,
   type FeatureWallWorkflowId
 } from '../../../../shared/feature-education/explore/feature-wall-workflows'
@@ -21,7 +20,6 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useFeatureWallTourSkills } from './tour/use-feature-wall-tour-skills'
 import { useActiveProjectSkillRuntime } from '@/hooks/skills/runtime/useActiveProjectSkillRuntime'
 import { usePrefersReducedMotion } from '../../hooks/theme/usePrefersReducedMotion'
-import { toFeatureWallAssetUrl, useFeatureWallAssetBaseUrl } from './tour/feature-wall-assets'
 import { useFeatureWallTaskSourcePresentation } from './setup/integrations/use-feature-wall-task-source-presentation'
 import { useFeatureWallCompletion } from './completion/use-feature-wall-completion'
 import { useFeatureWallTourTelemetry } from './tour/use-feature-wall-tour-telemetry'
@@ -79,7 +77,6 @@ export function FeatureWallTourSurface({
   const settings = useAppStoreKey('settings')
   const updateSettings = appStoreActions.updateSettings
   const activeSkillRuntime = useActiveProjectSkillRuntime()
-  const assetBaseUrl = useFeatureWallAssetBaseUrl(isOpen)
   const prefersReducedMotion = usePrefersReducedMotion()
   const reactId = useId()
   const previewPanelId = `${reactId}-feature-wall-preview-panel`
@@ -159,9 +156,6 @@ export function FeatureWallTourSurface({
     selected.id === 'review'
       ? (reviewSteps.find((s) => s.id === reviewStepId) ?? reviewSteps[0] ?? null)
       : null
-  const primaryTile = getFeatureWallMediaTile(selected.primaryTileId)
-  const posterUrl = primaryTile ? toFeatureWallAssetUrl(assetBaseUrl, primaryTile.posterPath) : null
-  const gifUrl = primaryTile ? toFeatureWallAssetUrl(assetBaseUrl, primaryTile.gifPath) : null
   const activeStepCopy = getFeatureWallActiveStepCopy(
     agentsActiveStep,
     workbenchActiveStep,
@@ -175,16 +169,14 @@ export function FeatureWallTourSurface({
         group_id: DEFAULT_FEATURE_WALL_WORKFLOW_ID,
         source
       })
-      const defaultTile = getFeatureWallMediaTile(FEATURE_WALL_WORKFLOWS[0].primaryTileId)
-      if (defaultTile) {
-        track('feature_wall_feature_selected', {
-          group_id: DEFAULT_FEATURE_WALL_WORKFLOW_ID,
-          tile_id: defaultTile.id,
-          source
-        })
-        // Preserve legacy analytics until dashboards migrate to feature_selected.
-        track('feature_wall_tile_focused', { tile_id: defaultTile.id })
-      }
+      const tileId = FEATURE_WALL_WORKFLOWS[0].primaryTileId
+      track('feature_wall_feature_selected', {
+        group_id: DEFAULT_FEATURE_WALL_WORKFLOW_ID,
+        tile_id: tileId,
+        source
+      })
+      // Preserve legacy analytics until dashboards migrate to feature_selected.
+      track('feature_wall_tile_focused', { tile_id: tileId })
     }
   }, [isOpen, source])
 
@@ -209,15 +201,12 @@ export function FeatureWallTourSurface({
         setReviewStepId(nextStepId)
       }
       track('feature_wall_group_selected', { group_id: workflow.id, source })
-      const tile = getFeatureWallMediaTile(workflow.primaryTileId)
-      if (tile) {
-        track('feature_wall_feature_selected', {
-          group_id: workflow.id,
-          tile_id: tile.id,
-          source
-        })
-        track('feature_wall_tile_focused', { tile_id: tile.id })
-      }
+      track('feature_wall_feature_selected', {
+        group_id: workflow.id,
+        tile_id: workflow.primaryTileId,
+        source
+      })
+      track('feature_wall_tile_focused', { tile_id: workflow.primaryTileId })
     },
     [
       agentsSteps,
@@ -367,7 +356,6 @@ export function FeatureWallTourSurface({
     return null
   }
 
-  const showGif = !prefersReducedMotion && gifUrl !== null
   const previewTitleId = `${reactId}-feature-wall-preview-${selected.id}`
   const continueButton = (
     <FeatureWallContinueButton
@@ -401,9 +389,6 @@ export function FeatureWallTourSurface({
       reviewSteps={reviewSteps}
       reviewActiveStep={reviewActiveStep}
       onSelectReviewStep={handleSelectReviewStep}
-      posterUrl={posterUrl}
-      gifUrl={gifUrl}
-      showGif={showGif}
       prefersReducedMotion={prefersReducedMotion}
       source={source}
       orchestrationSkill={orchestrationSkill}

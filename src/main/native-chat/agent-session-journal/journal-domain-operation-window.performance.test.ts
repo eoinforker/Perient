@@ -260,7 +260,7 @@ it('opens one old turn with the same work however many turns followed it', () =>
   }
 })
 
-// STA-23534: a group peer send reads whom its sending turn served from a window anchored on that
+// A group peer send reads whom its sending turn served from a window anchored on that
 // turn's row. Attribution walks back from the turn, so the window ends where the next turn opens: its
 // work stays fixed, and it never meets the reply cap, however long the room ran after the turn.
 it('opens one turn by its row with the same work and attribution however many turns followed it', () => {

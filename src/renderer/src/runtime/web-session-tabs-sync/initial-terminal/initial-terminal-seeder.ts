@@ -56,7 +56,7 @@ export function createInitialTerminalSeeder(
     return shouldBootstrapInitialWebRuntimeTerminal({
       event,
       activeWorktreeId: worktreeId,
-      // Closure guard prevents reseeding after its successful create; failed creates leave it retryable. Shared latch survives effect reinstall so fresh closures cannot duplicate pending creates (STA-6173).
+      // Closure guard prevents reseeding after its successful create; failed creates leave it retryable. Shared latch survives effect reinstall so fresh closures cannot duplicate pending creates.
       requestedInitialTerminal:
         requestedInitialTerminal ||
         isWebRuntimeInitialTerminalBootstrapInFlight(environmentId, worktreeId),

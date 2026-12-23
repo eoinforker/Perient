@@ -8,6 +8,7 @@ import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrom
 import { TRAILING_ACTIONS_CLASS_NAMES } from '@/components/ui/sonner'
 import {
   selectOnboardingSettled,
+  selectOtherOneTimeTipShown,
   selectProactiveSurfaceBusy
 } from '@/store/onboarding/onboarding-settled-gate'
 import { whenAgentTerminalAppears } from '../agent-presence/agent-terminal-presence'
@@ -77,7 +78,15 @@ function showClaudeThemeSyncOffer(): void {
 
 /** Offers theme sync once, when Claude Code runs in a Ceruden terminal after onboarding settles. */
 export function useClaudeThemeSyncOffer(): void {
-  const due = useAppStoreFields(['settings', 'persistedUIReady', 'onboardingSettled'], isOfferDue)
+  const otherTipShown = useAppStoreFields(
+    ['oneTimeTipThisSession', 'contextualToursStartedThisSession'],
+    (s) => selectOtherOneTimeTipShown(s, 'claude-theme')
+  )
+  const offerDue = useAppStoreFields(
+    ['settings', 'persistedUIReady', 'onboardingSettled'],
+    isOfferDue
+  )
+  const due = offerDue && !otherTipShown
   const [deferred, setDeferred] = useState(false)
   const blocked = useAppStoreFieldsWhen(
     deferred,
@@ -104,6 +113,7 @@ export function useClaudeThemeSyncOffer(): void {
         return
       }
       triggeredRef.current = true
+      useAppStore.getState().claimOneTimeTip('claude-theme')
       showClaudeThemeSyncOffer()
     })
   }, [due, blocked, deferred])

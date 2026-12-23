@@ -74,6 +74,7 @@ export function renderMobileTasksGitHubProjectPickerBody(
     githubProjectKey(activeGitHubProject) === githubProjectKey(project)
   const inlineAction = (label: string, run: () => void) => (
     <Pressable
+      accessibilityRole="button"
       style={({ pressed }) => [styles.inlineSaveButtonCompact, pressed && pressedStyle]}
       onPress={(event) => {
         event.stopPropagation()
@@ -124,6 +125,7 @@ export function renderMobileTasksGitHubProjectPickerBody(
             autoCorrect={false}
           />
           <Pressable
+            accessibilityRole="button"
             style={({ pressed }) => [
               styles.inlineSaveButtonCompact,
               styles.projectPasteButton,

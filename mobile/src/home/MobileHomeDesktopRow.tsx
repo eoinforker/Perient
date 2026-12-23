@@ -89,7 +89,7 @@ export function MobileHomeDesktopRow(props: {
     props.credentialStatus !== 'temporarily-unavailable'
   const connected = props.state === 'connected' && !credentialUnavailable && !credentialMissing
   const statusLabel = credentialMissing
-    ? t('components.hostCard.pairingInvalid', 'Pairing invalid')
+    ? t('components.hostCard.pairingInvalid', 'Pair again')
     : credentialUnavailable
       ? t('components.hostCard.pairingTemporarilyUnavailable', 'Pairing temporarily unavailable')
       : sameNetworkOnly

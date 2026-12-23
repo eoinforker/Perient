@@ -22,7 +22,7 @@ export type WorkspaceOwnerWindowResolver = (
   ptyId?: string | null
 ) => WorkspaceOwnerWindowEntry | null
 
-// Null-initialized wrapper avoids Rolldown no-op folding (STA-5661).
+// Null-initialized wrapper avoids Rolldown no-op folding.
 let workspaceOwnerWindowResolverImpl: WorkspaceOwnerWindowResolver | null = null
 
 /** O1c registers its workspace -> AppWindowEntry ownership resolver here; once installed its answer is final. */

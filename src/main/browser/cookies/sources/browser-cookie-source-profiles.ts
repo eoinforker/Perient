@@ -5,7 +5,6 @@ import {
   discoverFirefoxProfilesWithFs,
   type DiscoveredFirefoxProfile
 } from './firefox-profile-discovery'
-import { firefoxInstallLocations } from './firefox-profiles-ini'
 import { resolveLinuxBrowserRoot } from './linux-browser-root'
 import type { BrowserSessionProfileSource } from '../../../../shared/browser/workspaces/browser-workspace-types'
 
@@ -254,10 +253,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export type FirefoxProfileFolder = DiscoveredFirefoxProfile
-
-export function firefoxProfilesRoot(): string | null {
-  return firefoxInstallLocations()[0]?.profilesRoot ?? null
-}
 
 export async function discoverFirefoxProfiles(): Promise<FirefoxProfileFolder[]> {
   return discoverFirefoxProfilesWithFs({

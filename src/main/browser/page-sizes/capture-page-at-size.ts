@@ -24,7 +24,8 @@ export async function capturePageAtSize(
   guest: WebContents,
   browserPageId: string,
   size: ComparedPageSize,
-  restore: BrowserViewportOverride | null
+  restore: BrowserViewportOverride | null,
+  pane: { width: number; height: number }
 ): Promise<string | null> {
   const preset = getBrowserViewportPreset(size)
   if (!preset) {
@@ -39,8 +40,13 @@ export async function capturePageAtSize(
       return null
     }
     await new Promise((resolve) => setTimeout(resolve, SETTLE_MS))
-    const shot = await captureFullPageScreenshot(guest, 'jpeg', () =>
-      manager.holdPaintForCapture(guest.id)
+    const zoom = guest.hostWebContents?.getZoomFactor() ?? 1
+    const shot = await captureFullPageScreenshot(
+      guest,
+      'jpeg',
+      () => manager.holdPaintForCapture(guest.id),
+      undefined,
+      { width: pane.width * zoom, height: pane.height * zoom }
     )
     return `data:image/jpeg;base64,${shot.data}`
   } catch (error) {

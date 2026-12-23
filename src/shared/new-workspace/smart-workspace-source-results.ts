@@ -15,10 +15,7 @@ import {
 } from './smart-workspace-url-source-results'
 import { isSmartWorkspaceSourceQueryWithinLimit } from './smart-workspace-source-query'
 
-export {
-  SMART_WORKSPACE_SOURCE_QUERY_MAX_BYTES,
-  isSmartWorkspaceSourceQueryWithinLimit
-} from './smart-workspace-source-query'
+export { isSmartWorkspaceSourceQueryWithinLimit } from './smart-workspace-source-query'
 
 export type SmartNameMode = 'smart' | 'github' | 'gitlab' | 'branches' | 'linear' | 'jira' | 'text'
 

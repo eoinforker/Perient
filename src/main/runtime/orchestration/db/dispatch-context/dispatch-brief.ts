@@ -1,7 +1,5 @@
 import type { OrchestrationDb } from '../orchestration-db'
-import type { DispatchBriefContext, DispatchBriefRowFields } from './dispatch-brief-record'
-
-export type { DispatchBriefContext, DispatchBriefRowFields }
+import type { DispatchBriefContext } from './dispatch-brief-record'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)

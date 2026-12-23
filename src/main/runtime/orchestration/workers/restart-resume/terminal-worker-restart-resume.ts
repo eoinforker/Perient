@@ -14,10 +14,7 @@ import {
 } from '../../db/worker-dispatch/worker-restart-resume'
 import { RestartResumeHolds, type HeldWorker } from './restart-resume-holds'
 
-export {
-  RESTART_RESUME_REOPEN_WAIT_MS,
-  type TerminalWorkerRestartResumeDeps
-} from './restart-resume-holds'
+export { type TerminalWorkerRestartResumeDeps } from './restart-resume-holds'
 
 /** How long a pane started again in place has to show its agent before the worker is reported lost. */
 export const IN_PLACE_RESTART_RESUME_WAIT_MS = 120_000

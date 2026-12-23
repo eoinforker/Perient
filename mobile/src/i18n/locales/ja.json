@@ -2199,7 +2199,6 @@
       "remoteHost": "リモートホスト"
     },
     "nativeScreenRecovery": {
-      "title": "問題が発生しました",
       "tryAgain": "再試行",
       "home": "ホーム"
     },
@@ -9855,7 +9854,6 @@
     },
     "section": {
       "title": "Bots",
-      "summary": "{{title}}、ボット {{total}} 件、対応が必要 {{attention}} 件、未読 {{unread}} 件、作業中 {{working}} 件",
       "loadingStatus": "Bots を読み込み中…",
       "loadingShort": "読み込み中…",
       "newBot": "新規ボット",

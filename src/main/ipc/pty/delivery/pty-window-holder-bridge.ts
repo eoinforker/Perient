@@ -82,7 +82,7 @@ export type ActivePtyWindowHolderBridges = {
   dispose: () => void
 }
 
-// Null-initialized wrappers avoid Rolldown no-op folding (STA-5661).
+// Null-initialized wrappers avoid Rolldown no-op folding.
 let resolvePtyHolderWindowImpl: ((ptyId: string) => PtyRendererDelivery | null) | null = null
 let movePtyToWindowImpl:
   | ((

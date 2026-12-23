@@ -30,8 +30,6 @@ import {
   type RemoteLayoutStructuralDelta
 } from './remote-server-layout-types'
 
-export type { PureClientPartitionsHooks }
-
 export class RemoteServerPureClientPartitions {
   private readonly lastSeen = new RemoteServerLastSeenStore()
   private readonly overlay = new RemoteServerDesktopOverlayStore()

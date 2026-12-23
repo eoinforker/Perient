@@ -129,5 +129,3 @@ export async function markEnvironmentUsed(
   return reply.value
 }
 export { resolveEnvironmentFromStore } from './runtime-environment-selection'
-export type { AddEnvironmentArgs } from './runtime-environment-store-operations'
-export type { AddEnvironmentOutcome } from './runtime-environment-store-operations'

@@ -46,7 +46,7 @@ export type WithAgentStatusObservation = { observation?: AgentStatusObservation 
 /** Replica-local receipt advances only for new authority evidence, never repeated snapshots. Freshness uses this clock to avoid host skew; absent locally, never persisted or sent over IPC. */
 export type MirroredEvidenceReceipt = { mirroredEvidenceReceivedAt?: number }
 
-/** Count accepted writes on the row because equal updatedAt values may still be accepted. Preserve through field rewrites so teardown cannot reset readers via a side table (STA-4612). Renderer-only, never IPC/persisted. */
+/** Count accepted writes on the row because equal updatedAt values may still be accepted. Preserve through field rewrites so teardown cannot reset readers via a side table. Renderer-only, never IPC/persisted. */
 export type AgentStatusRowFacets = WithAgentStatusObservation &
   MirroredEvidenceReceipt & { acceptedStatusSeq?: number }
 

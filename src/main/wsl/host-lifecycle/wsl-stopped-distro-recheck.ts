@@ -12,7 +12,7 @@ export const WSL_STOPPED_DISTRO_RECHECK_MS = 5_000
 const RESUMABLE_DEFERRALS = ['wsl-cerudend-liveness:', 'wsl-host-launch:']
 // A renderer's refused read (explorer, Git status, preflight), live or past its poll lifetime.
 const READ_WAIT_DEFERRALS = ['renderer-reask:']
-/** Focus lists for read waits at most this often (STA-25141), yet a return still recovers promptly. */
+/** Focus lists for read waits at most this often, yet a return still recovers promptly. */
 export const WSL_READ_WAIT_FOCUS_RECHECK_MS = 60_000
 
 /** Whether a running answer would act; a parked label alone (e.g. switched off) is no reason. */

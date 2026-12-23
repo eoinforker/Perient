@@ -4,7 +4,7 @@ export const terminalCreateCopy = {
   forkUnavailable: (agentName: string) =>
     translate(
       'session.useTerminalCreateActions.forkUnavailableConnected',
-      'Open the {{agentName}} chat on a connected host and try again.',
+      'Open the {{agentName}} chat on a connected computer and try again.',
       { agentName }
     ),
   forkBusy: (agentName: string) =>

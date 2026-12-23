@@ -32,11 +32,6 @@ type NativePreflightHooks = {
   exit?: (code: number) => never
 }
 
-/** Abort proven load failures before native require; inconclusive probes may still boot. */
-export function runCerudendNativePreflight(hooks: NativePreflightHooks = {}): boolean {
-  return runCerudendNativePreflightVerdict(hooks) !== 'blocked'
-}
-
 /** As runCerudendNativePreflight, reporting the verdict: only an 'ok' may qualify the slot. */
 export function runCerudendNativePreflightVerdict(
   hooks: NativePreflightHooks = {}

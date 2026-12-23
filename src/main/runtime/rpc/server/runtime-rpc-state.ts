@@ -78,11 +78,11 @@ export class RuntimeRpcState {
   protected readonly onRemoteRuntimeClientReady: CerudenRuntimeRpcServerOptions['onRemoteRuntimeClientReady']
   protected webSocketSourceGuard: WebSocketSourceGuard | null = null
   protected readonly webClientRoot: string | undefined
-  // Track actual WS bind host for pairing exposure transitions (STA-2370).
+  // Track actual WS bind host for pairing exposure transitions.
   protected wsBoundHost: string | null = null
-  // Share one pending rebind across concurrent pairing offers (STA-2370).
+  // Share one pending rebind across concurrent pairing offers.
   protected networkExposurePromise: Promise<void> | null = null
-  // Stop fences new exposure and waits pending rebind before taking transport snapshots (STA-2370).
+  // Stop fences new exposure and waits pending rebind before taking transport snapshots.
   protected stopping = false
   protected readonly authToken = randomBytes(24).toString('hex')
   protected readonly keepaliveIntervalMs: number

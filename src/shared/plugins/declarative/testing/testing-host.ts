@@ -16,7 +16,7 @@ import {
   type MockPluginDataSnapshot
 } from './testing-plugin-data'
 
-export { hostError, type MockHostError } from './testing-host-error'
+export { hostError } from './testing-host-error'
 export type MockHostCall = { method: string; params: unknown }
 /** A call Ceruden itself would refuse (not a failure the test configured), even if the code caught it. */
 export type MockHostRefusal = { method: string; code: string; message: string }

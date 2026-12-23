@@ -1,7 +1,7 @@
 import { readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-// Persist fallback endpoints across restarts so paired phones stay reachable even when the preferred port later becomes free (STA-1511).
+// Persist fallback endpoints across restarts so paired phones stay reachable even when the preferred port later becomes free.
 
 const FALLBACK_PORT_FILE = 'mobile-ws-fallback-port.json'
 const FALLBACK_LADDER_SIZE = 31

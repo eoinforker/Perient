@@ -42,13 +42,10 @@ export function getRepoHeaderCreateState(
   if (sshGate.selectedRepoRequiresConnection) {
     return {
       disabled: true,
-      tooltip: t(
-        'auto.components.sidebar.repo.header.create.state.6d022563a8',
-        'Reconnect SSH target before creating workspaces'
-      ),
+      tooltip: t('sidebar.repoCreate.reconnectFirst', 'Reconnect this host to create workspaces'),
       ariaLabel: t(
-        'auto.components.sidebar.repo.header.create.state.3a70acd808',
-        'Reconnect SSH target before creating workspaces for {{value0}}',
+        'sidebar.repoCreate.reconnectFirstFor',
+        'Reconnect this host to create workspaces for {{value0}}',
         { value0: input.label }
       ),
       requiresSshReconnect: true

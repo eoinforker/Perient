@@ -1,4 +1,4 @@
-// Perf contract for #58918 (STA-20387): a tab write must not query the shared tab owner index with the
+// Perf contract for #58918: a tab write must not query the shared tab owner index with the
 // previous tab map, which rewinds the index for every other reader.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { replaceRecordEntries } from '@/store/record-transitions/keyed-record-transitions'

@@ -173,7 +173,7 @@ describe('host-mirror incremental sync performance contracts', () => {
     )()
 
     const after = useAppStore.getState()
-    // Tab maps stay full-resync on host frames (STA-20004); workspace and tab-keyed records stay addressed.
+    // Tab maps stay full-resync on host frames; workspace and tab-keyed records stay addressed.
     for (const field of ['tabsByWorktree', 'unifiedTabsByWorktree'] as const) {
       expect(readTabMapChanges(after[field], before[field])).toEqual({
         kind: 'full-resync',

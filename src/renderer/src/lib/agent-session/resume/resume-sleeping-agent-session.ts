@@ -217,7 +217,7 @@ export function resumeSleepingAgentSessionsForWorktree(
   options?: ResumeSleepingAgentSessionsOptions
 ): number {
   const state = useAppStore.getState()
-  // Before the execution host answers, absent local panes are unverifiable, not exited; resume could fork a live transcript (STA-3500). Retain records for the later sweep; paired runtimes also have finer per-pane mirror parking.
+  // Before the execution host answers, absent local panes are unverifiable, not exited; resume could fork a live transcript. Retain records for the later sweep; paired runtimes also have finer per-pane mirror parking.
   const hostAuthority = resolveWorkspaceTerminalHostAuthority(state, worktreeId)
   if (hostAuthority === 'unverifiable') {
     return 0

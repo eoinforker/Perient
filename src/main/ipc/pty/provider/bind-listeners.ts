@@ -27,7 +27,7 @@ export function bindProviderListeners(session: PtyIpcSession): void {
   localBackgroundStreamUnsub?.()
   localWriteUnavailableUnsub?.()
 
-  // Daemon death invalidates every session; notify background panes too so they can remount (STA-2373).
+  // Daemon death invalidates every session; notify background panes too so they can remount.
   setLocalWriteUnavailableUnsub(
     localProvider.onWriteUnavailable?.((payload) => {
       // Before the window check: a headless host has no window, only remote streams.

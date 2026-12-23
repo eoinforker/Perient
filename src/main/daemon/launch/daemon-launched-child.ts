@@ -23,7 +23,6 @@ import { unlinkOwnedDaemonPidFile, type DaemonProcessHandle } from './daemon-spa
 import { takeLastDaemonExit, watchLaunchedDaemonExit } from './daemon-exit-record'
 
 import { terminateLaunchedDaemonChild } from './daemon-child-termination'
-export { terminateLaunchedDaemonChild }
 
 const STARTUP_STDERR_MAX_BYTES = 8192
 

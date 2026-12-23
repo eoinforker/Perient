@@ -207,7 +207,7 @@ async function resolveSelectedAccountCodexHomeForResume(
     if (code === 'ENOENT' || code === 'ENOTDIR') {
       return null
     }
-    // STA-4607: only definitive absence permits fallback; transient errors must not switch accounts.
+    // Only definitive absence permits fallback; transient errors must not switch accounts.
     throw new ManagedCodexHomeTemporarilyUnavailableError(undefined, { cause: error })
   }
 }

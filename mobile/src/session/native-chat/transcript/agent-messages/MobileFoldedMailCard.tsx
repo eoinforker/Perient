@@ -211,7 +211,12 @@ function MobileFoldedMailItemRow({
         <MobileFoldedSenderGlyph sender={item.sender} size={13} />
       </View>
       {canOpen && !hasBody ? (
-        <Pressable onPress={() => openSender?.(from, item.sender)}>
+        <Pressable
+          accessibilityRole="button"
+          hitSlop={12}
+          style={({ pressed }) => pressed && pressedStyle}
+          onPress={() => openSender?.(from, item.sender)}
+        >
           <Text numberOfLines={1} style={styles.itemSender}>
             {label}
           </Text>

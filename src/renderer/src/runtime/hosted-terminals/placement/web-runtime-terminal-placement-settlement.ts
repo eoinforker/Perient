@@ -28,8 +28,7 @@ import {
 
 export {
   captureTerminalCreateSelection,
-  releaseTerminalCreateSelection,
-  type TerminalCreateSelection
+  releaseTerminalCreateSelection
 } from './web-runtime-terminal-placement-focus'
 
 export function publishCreatedTerminalSelectionTabId(

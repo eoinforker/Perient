@@ -2203,7 +2203,6 @@
       "remoteHost": "Remote-Host"
     },
     "nativeScreenRecovery": {
-      "title": "Etwas ist schiefgelaufen",
       "tryAgain": "Erneut versuchen",
       "home": "Startseite"
     },
@@ -9859,7 +9858,6 @@
     },
     "section": {
       "title": "Bots",
-      "summary": "{{title}}, Bots insgesamt: {{total}}, Hilfe nötig: {{attention}}, ungelesen: {{unread}}, in Arbeit: {{working}}",
       "loadingStatus": "Bots werden geladen…",
       "loadingShort": "Wird geladen…",
       "newBot": "Neuer Bot",

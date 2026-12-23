@@ -41,8 +41,6 @@ import { commonPropsSchema, validate } from './validator'
 import { mergeAppOpenedProps, withAppOpenedSigningProvider } from './signing-provider'
 import { setRolloutInstallId } from '../updater/rollout/rollout-flags'
 
-export { shouldOptOutSdkAtInit } from './posthog-transport'
-
 // Compile-time feature flag, independent of the build-identity gate — both must be satisfied to transmit.
 // NOTE: config/scripts/verify-telemetry-constants.mjs greps `const TELEMETRY_ENABLED = true|false`; keep that shape or update its regex.
 const TELEMETRY_ENABLED = true
@@ -364,8 +362,4 @@ export async function shutdownTelemetry(): Promise<void> {
     // Telemetry failure must never prevent quit.
     console.warn('[telemetry] shutdown error (ignored):', err)
   }
-}
-
-export function _setStoreForTests(store: Store | null): void {
-  storeRef = store
 }

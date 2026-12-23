@@ -295,7 +295,7 @@ function withFlagAndArchiveReads(
   return row
 }
 
-// Perf contract (STA-20367): an unread flip updates only its changed repo bucket keys,
+// Perf contract: an unread flip updates only its changed repo bucket keys,
 // never walking every repo bucket or rebuilding lineage for unrelated buckets, at N and 10N repos.
 it.each([12, 120])(
   'an unread flip touches only the changed repo bucket keys at %i repos, even with hidden unread lineage',

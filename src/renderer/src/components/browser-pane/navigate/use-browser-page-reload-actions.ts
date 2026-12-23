@@ -70,7 +70,7 @@ export function useBrowserPageReloadActions({
     }
     onUpdatePageStateRef.current(browserTab.id, { loading: true })
     if (result === 'guest-missing') {
-      // Why: reload cannot revive a destroyed guest (STA-3448) — recreate it instead.
+      // Why: reload cannot revive a destroyed guest — recreate it instead.
       retryGuestRecoveryRef.current()
     }
   })

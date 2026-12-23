@@ -43,14 +43,12 @@ export {
   installProviderRelayRoute,
   listProviderRelaysAtLaunch,
   providerRelayMayKeepChat,
-  providerRelayRouteInstalled,
-  type ProviderRelayRoute
+  providerRelayRouteInstalled
 } from './provider-relay-route'
 export {
   installProviderRelayRunGate,
   providerRelayRunLiveness,
   unroutedProviderRelayRunLiveness,
-  type ProviderRelayRunLiveness,
   type ProviderRelayRunRecord
 } from './provider-relay-run-liveness'
 export {
@@ -84,8 +82,7 @@ export {
 export {
   onProviderRelayQuit,
   registerPooledProviderRelayChat,
-  trackProviderRelayQuitWork,
-  type PooledProviderRelayChat
+  trackProviderRelayQuitWork
 } from './provider-relay-pooled-chats'
 import {
   KeptProviderRelayEndedError,
@@ -96,8 +93,6 @@ export { KeptProviderRelayEndedError, KeptProviderRelayUnreachableError }
 export { withProviderRelayRebind } from './provider-relay-kept-rebind'
 import type { ProviderProcessLaunch } from '../provider-process/provider-process-launch'
 import { providerRelayChannel } from './provider-relay-channel'
-import { providerRelayChatDurable } from './provider-relay-durability'
-export { providerRelayChatDurable }
 export { installProviderRelayDurability } from './provider-relay-durability'
 import { prepareProviderRelaySpawn } from './provider-relay-spawn-request'
 import { relayedChild } from './provider-relay-launch-child'

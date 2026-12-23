@@ -24,5 +24,3 @@ export type ScriptedAgentChild = {
   /** How many children ended because Ceruden closed them. */
   closes(): number
 }
-
-export type ScriptedAgentChildFactory = () => ScriptedAgentChild

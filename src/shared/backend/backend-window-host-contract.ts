@@ -19,7 +19,6 @@ import type {
   OwnershipMoveFailedNotice,
   OwnershipMovedNotice,
   OwnershipReleaseRequest,
-  OwnershipReleaseResponse,
   WindowBoundsRect,
   WindowDropPoint
 } from '../window-ownership/window-ownership-contracts'
@@ -27,7 +26,6 @@ import type {
 /** Main-only control invoke channel for window host callbacks into backend ownership. */
 export const BACKEND_WINDOW_HOST_CORE_CHANNEL = 'windowHost:core' as const
 
-export type SerializableOwnershipReleaseResponse = OwnershipReleaseResponse
 type OpenReq = {
   readonly kind: 'project' | 'bot' | 'workspace' | 'tab'
   readonly windowKey: string

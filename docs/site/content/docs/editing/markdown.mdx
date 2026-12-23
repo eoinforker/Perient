@@ -3,16 +3,11 @@ title: Rich markdown editor
 description: Edit Markdown in Ceruden with a rich WYSIWYG editor, slash menu, GitHub callouts, tables, wiki links, review annotations, and artifact sharing.
 ---
 
-import { Callout, ImagePlaceholder } from '@/components/docs/prose'
+import { Callout } from '@/components/docs/prose'
 
 Markdown files open in a rich editor by default, slash menu, toolbar, inline previews for images and code, internal link autocomplete. Choose your default Markdown view in Settings, or right-click the view switcher to set it. Toggle to raw Monaco whenever you want with `Cmd-Shift-M`.
 
 Ceruden registers Markdown files as an available **Open With** app on macOS, Windows, and Linux without taking over your existing default editor. Choose Ceruden from your operating system's file association menu when you want to open a file in the rich editor.
-
-<ImagePlaceholder
-  src="/docs/videos/ceruden-markdown-editor.mp4"
-  caption="Rich markdown editor: slash menu, inline previews, internal-link autocomplete"
-/>
 
 For files larger than 600 KB, Ceruden opens the raw editor first to keep typing responsive. Choose **Open anyway** in the fallback banner when you want the rich editor for that file; the choice lasts until you close its tab. Files that use Markdown constructs the rich editor cannot safely preserve still stay in the raw editor.
 

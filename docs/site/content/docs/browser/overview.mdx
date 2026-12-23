@@ -8,8 +8,11 @@ import { Callout, ImagePlaceholder } from '@/components/docs/prose'
 Every Ceruden worktree has its own browser. It's a real Chromium window, address bar, history, devtools, embedded in a pane. Tabs are scoped to the worktree, so the app you're building against stays out of the way of your other work.
 
 <ImagePlaceholder
-  src="/docs/videos/ceruden-design-mode.mp4"
-  caption="Per-worktree browser pane with address bar and tab strip"
+  src="/docs/app/annotate.webp"
+  width={1800}
+  height={1125}
+  alt="A checkout page in the Ceruden browser with a button selected and a note asking for it to be green."
+  caption="The browser in a workspace, with the annotate tools open."
 />
 
 ## Controls
@@ -33,10 +36,7 @@ Ceruden shortcuts, split focus, and mouse back/forward buttons continue to work 
 
 Tabs are filtered per worktree. Switching worktrees restores that worktree's browser tabs and scroll positions.
 
-<ImagePlaceholder
-  src="/docs/videos/browser-2-demo.mp4"
-  caption="Per-worktree browser tabs with persistent sessions, one click imports cookies from Chrome, Edge, or Vivaldi. Google logins are not imported; sign in to Google directly in Ceruden."
-/>
+You can import cookies from Chrome, Edge or Vivaldi in one click. Google logins are not imported, so sign in to Google in Ceruden.
 
 ## Memory Saver
 
@@ -90,6 +90,26 @@ Browser downloads appear in a shelf under the toolbar while they are active or r
 
 Local HTML files opened in the worktree browser can use **Share as artifact** in the address field to mint a public view link through your signed-in Ceruden account (same publishing gate and management surface as Markdown). Shared content is limited to **10 MiB** per file. Relative HTML assets are not uploaded, share a self-contained file or use absolute asset URLs. See [Settings → Artifacts](/docs/settings#artifacts) and [CLI reference → Artifacts](/docs/cli/reference#artifacts).
 
+## When the page you're building breaks
+
+If a page on `localhost` shows a Vite or Next.js error screen, or crashes and leaves the page empty, a notice appears at the bottom with the error and the file. Select **Fix this** and pick an agent. It gets the page's address, the error, the file and the code around it, and starts right away.
+
+The notice goes away when the page works again. Select **×** to hide that error.
+
+## Compare sizes
+
+To see one page as a phone, a tablet and a desktop side by side, open **⋯ → Viewport Size → Compare sizes**. Ceruden takes the open page to each size in turn and pictures the whole page at 375 × 667, 768 × 1024 and 1440 × 900, so you stay signed in and nothing loads three times.
+
+It only does this when you ask. While the comparison is open, new pictures are taken when your code changes or the page reloads, or when you select **Refresh**. Select a picture to use that size.
+
+<ImagePlaceholder
+  src="/docs/app/sizes.webp"
+  width={1800}
+  height={983}
+  alt="Compare sizes with one page pictured as a phone, a tablet and a desktop."
+  caption="One page at three sizes."
+/>
+
 ## Viewport-size emulation
 
 Set a custom viewport size on a browser tab to test responsive layouts without resizing the whole pane. Ceruden uses Chrome DevTools Protocol device emulation under the hood, so the page sees the emulated dimensions in `window.innerWidth` and media queries.
@@ -97,11 +117,6 @@ Set a custom viewport size on a browser tab to test responsive layouts without r
 ## Automation
 
 The browser is also scriptable by agents via the [Ceruden CLI](/docs/cli/overview), `ceru snapshot`, `ceru click`, `ceru fill`, and so on. Same browser you interact with, same tabs.
-
-<ImagePlaceholder
-  src="/docs/videos/ceruden-browser-use.mp4"
-  caption="Agent driving Ceruden's built-in browser via the CLI, same tabs, same session"
-/>
 
 ## Next steps
 

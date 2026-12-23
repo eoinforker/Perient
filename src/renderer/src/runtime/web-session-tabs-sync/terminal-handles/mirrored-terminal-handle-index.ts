@@ -120,27 +120,6 @@ export function forgetMirroredTerminalHandles(environmentId: string, worktreeId?
   }
 }
 
-/** The ready handle of a host terminal surface, from the latest session.tabs snapshot; null when none. */
-export function mirroredTerminalHandle(
-  environmentId: string,
-  worktreeId: string,
-  hostParentTabId: string,
-  leafId: string
-): string | null {
-  return (
-    surfacesByWorktree
-      .get(sessionTabsFreshnessKey(environmentId, worktreeId))
-      ?.handlesBySurface.get(surfaceKey(hostParentTabId, leafId)) ?? null
-  )
-}
-
-export function onMirroredTerminalHandlesChanged(listener: HandlesChangedListener): () => void {
-  listeners.add(listener)
-  return () => {
-    listeners.delete(listener)
-  }
-}
-
 export function resetMirroredTerminalHandlesForTests(): void {
   surfacesByWorktree.clear()
   listeners.clear()

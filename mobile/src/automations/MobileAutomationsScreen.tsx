@@ -60,7 +60,7 @@ export function MobileAutomationsScreen() {
   const hostOptions: PickerOption[] = [
     {
       value: 'paired',
-      label: (host && hostTitle) || t('automations.mobile.pairedHost', 'Paired host')
+      label: (host && hostTitle) || t('automations.mobile.pairedHost', 'Paired computer')
     },
     ...(authority !== 'paired' && !selected
       ? [
@@ -143,7 +143,7 @@ export function MobileAutomationsScreen() {
                       onPress={() => setPickingHost(true)}
                       accessibilityLabel={t(
                         'automations.mobile.chooseHost',
-                        'Automations on {{host}}, choose another host',
+                        'Automations on {{host}}, choose another computer',
                         { host: hostLabel }
                       )}
                     />
@@ -158,7 +158,7 @@ export function MobileAutomationsScreen() {
       </HostUpdateServerContext.Provider>
       <PickerModal
         visible={pickingHost}
-        title={t('automations.mobile.host', 'Host')}
+        title={t('automations.mobile.host', 'Computer')}
         options={hostOptions}
         selected={authority}
         onSelect={(next) => {

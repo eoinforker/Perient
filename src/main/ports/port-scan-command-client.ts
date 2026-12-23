@@ -102,8 +102,6 @@ function errorMessage(error: unknown): string {
 
 const WORKER_ENTRY_FILENAME = 'port-scan-command-worker-entry.js'
 
-export type { WorkerEntryLayout }
-
 export function resolveWorkerEntryPath(layout: WorkerEntryLayout): string {
   return resolveWorkerThreadEntryPath(layout, WORKER_ENTRY_FILENAME)
 }

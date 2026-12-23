@@ -3,8 +3,6 @@ title: Privacy & Telemetry
 description: What product-usage telemetry Ceruden collects, how it differs from hosted features, what is never sent, and how to opt out via Settings or env vars.
 ---
 
-import { ImagePlaceholder } from '@/components/docs/prose'
-
 This page describes optional product-usage telemetry in packaged Ceruden desktop builds, what it excludes, and how to opt out. Accounts, mobile connections, notifications, and other online features have separate data flows, described below and in our [Privacy Policy](https://ceruden.com/privacy).
 
 ## Summary
@@ -55,11 +53,6 @@ Turning off optional product telemetry does not turn off processing needed for s
 Any one of these controls is sufficient to disable product telemetry for the applicable desktop launch. Common CI environment markers, such as `CI`, also disable it:
 
 1. **In the app.** Settings → Privacy → turn "Share anonymous usage data" off. The stored preference persists across launches. Turning it off in the app can send one final event recording the opt-out before transmission stops.
-
-<ImagePlaceholder
-  src="/docs/privacy-toggle.png"
-  caption="Settings → Privacy: turn usage-data sharing off to disable product telemetry."
-/>
 
 2. **`DO_NOT_TRACK=1`**, disables product telemetry for that launch. Removing it restores your stored preference on the next launch.
 3. **`CERUDEN_TELEMETRY_DISABLED=1`**, has the same override behavior as `DO_NOT_TRACK`.

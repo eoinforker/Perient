@@ -61,7 +61,7 @@ export abstract class RelayDispatcherClientState {
     this.requestHandlers.set(method, handler)
   }
 
-  // Throw on duplicate single-slot registration; construction order once nearly let a no-op disable PTY credit acks (STA-4571).
+  // Throw on duplicate single-slot registration; construction order once nearly let a no-op disable PTY credit acks.
   onNotification(method: string, handler: NotificationHandler): void {
     if (this.notificationHandlers.has(method)) {
       throw new Error(`Notification handler for ${method} is already registered`)

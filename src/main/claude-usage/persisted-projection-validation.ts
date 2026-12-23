@@ -165,23 +165,6 @@ function* validateSavedProjections(
   }
 }
 
-export function validatePersistedClaudeUsageProjections(
-  state: ClaudeUsagePersistedState
-): ClaudeUsagePersistedState {
-  try {
-    const iterator = validateSavedProjections(state)
-    while (true) {
-      const next = iterator.next()
-      if (next.done) {
-        return next.value
-      }
-    }
-  } catch {
-    // Malformed cache records must not reset the user's tracking preference.
-    return invalidateSavedProjections(state, [])
-  }
-}
-
 async function initializeSavedProjections(
   state: ClaudeUsagePersistedState
 ): Promise<ClaudeUsagePersistedState> {

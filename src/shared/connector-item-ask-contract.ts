@@ -122,7 +122,6 @@ export const CONNECTOR_ITEM_ASK_SYNC_STATUSES = [
   'active_cycle_conflict',
   'failed'
 ] as const
-export type ConnectorItemAskSyncStatus = (typeof CONNECTOR_ITEM_ASK_SYNC_STATUSES)[number]
 
 export const ConnectorItemAskSyncResponse = lazyZodSchema(() =>
   z.object({

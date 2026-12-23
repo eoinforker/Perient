@@ -14,7 +14,7 @@ import {
 import { sanitizeSshTargetGeneration } from '../../../../../shared/remote-runtime/ssh/ssh-target-generation'
 import { forEachWithConcurrency } from '../../../../../shared/concurrency/map-with-concurrency'
 
-/** Mirror server-owned SSH state into only its per-environment bucket so paired desktops get reconnect overlays (STA-1468); local SSH maps remain independent. */
+/** Mirror server-owned SSH state into only its per-environment bucket so paired desktops get reconnect overlays; local SSH maps remain independent. */
 
 const SSH_RPC_TIMEOUT_MS = 15_000
 // Decorative reads share the host’s 8-slot foreground lane; bound concurrency to cut N×15s stalls without starving interactions.
@@ -292,7 +292,7 @@ export async function connectRuntimeEnvironmentSshTarget(
   return admittedState
 }
 
-/** After failed connect, fully hydrate metadata AND state so ghost/re-adopted hosts converge; metadata alone leaves new target IDs’ chips/mutation gates dead (STA-1468). */
+/** After failed connect, fully hydrate metadata AND state so ghost/re-adopted hosts converge; metadata alone leaves new target IDs’ chips/mutation gates dead. */
 export async function resyncRuntimeEnvironmentSshTargets(environmentId: string): Promise<void> {
   await hydrateRuntimeEnvironmentSshState(environmentId, { force: true })
 }

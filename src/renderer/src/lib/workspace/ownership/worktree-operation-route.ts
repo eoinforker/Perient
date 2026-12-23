@@ -64,7 +64,7 @@ function resolveActiveWorkspaceRouteResult(
   return activeHost ? resolveSelectedHostRoute(state, worktreeId, activeHost) : null
 }
 
-/** Honor the caller’s host qualifier: repoId::path repeats across hosts, so host-blind destructive routing can delete a twin on another machine (STA-4343). */
+/** Honor the caller’s host qualifier: repoId::path repeats across hosts, so host-blind destructive routing can delete a twin on another machine. */
 export function resolveWorktreeOperationRouteResultForHost(
   state: WorktreeOperationRouteState,
   worktreeId: string,

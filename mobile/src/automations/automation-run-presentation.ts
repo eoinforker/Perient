@@ -15,7 +15,7 @@ export function automationRunStatusLabel(status: string, t: Translate): string {
     skipped_missed: t('automations.mobile.skippedMissedSchedule', 'Skipped · missed schedule'),
     skipped_unavailable: t(
       'automations.mobile.skippedHostUnavailable',
-      'Skipped · host unavailable'
+      'Skipped · computer unavailable'
     ),
     skipped_needs_interactive_auth: t(
       'automations.mobile.skippedSignInNeeded',

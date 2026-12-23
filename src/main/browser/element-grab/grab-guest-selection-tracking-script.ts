@@ -1,7 +1,9 @@
 import { BROWSER_GRAB_SELECTED_ATTRIBUTE } from '../../../shared/browser/annotations/browser-annotation-viewport-bridge'
+import { GRAB_GUEST_COPIES_SCRIPT } from './grab-guest-copies-script'
 
 /** Selection highlight tracking and additive marker management for the guest grab overlay. */
-export const GRAB_GUEST_SELECTION_TRACKING_SCRIPT = `  var selectedAttribute = ${JSON.stringify(BROWSER_GRAB_SELECTED_ATTRIBUTE)};
+export const GRAB_GUEST_SELECTION_TRACKING_SCRIPT = `${GRAB_GUEST_COPIES_SCRIPT}
+  var selectedAttribute = ${JSON.stringify(BROWSER_GRAB_SELECTED_ATTRIBUTE)};
   var selectedEl = null;
   var selectedValue = null;
   var previousSelectedValue = null;
@@ -15,6 +17,7 @@ export const GRAB_GUEST_SELECTION_TRACKING_SCRIPT = `  var selectedAttribute = $
     } else {
       highlightBox.style.display = 'none';
       hoverLabel.style.display = 'none';
+      clearCopies();
     }
   }
 

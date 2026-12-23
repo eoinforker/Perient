@@ -3,7 +3,7 @@ import { parseWslUncPath } from '../../../../../../shared/file-access/wsl-paths'
 import { getRuntimeGitStatus } from '@/runtime/source-control/git/runtime-git-status-client'
 import { getRuntimeGitBranchCompare } from '@/runtime/source-control/git/runtime-git-diff-client'
 
-// Per worktree, the stopped WSL distro that refused its last read of one kind (STA-25107).
+// Per worktree, the stopped WSL distro that refused its last read of one kind.
 type WorktreeReads = {
   // The distro this worktree lives on, if a `\\wsl.localhost` path; a signal for it mid-read matters.
   pathDistro: string | null

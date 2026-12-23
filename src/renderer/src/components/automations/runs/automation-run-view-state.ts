@@ -130,7 +130,7 @@ export function getAutomationRunViewState({
     }
   }
 
-  // Why: a run that never dispatched left no agent to resume; opening seeds an empty shell (STA-10103).
+  // Why: a run that never dispatched left no agent to resume; opening seeds an empty shell.
   if (run.workspaceId && workspaceExists && run.dispatchedAt !== null) {
     return {
       availability: 'workspace',

@@ -61,22 +61,10 @@ import {
 } from '../../routing/sessions/browser-route-session-runtime'
 import {
   clientHostRouteIdentities,
-  configurePairedRuntimeBrowserClientHostsForCerudenProfile,
   getActivePairedRuntimeBrowserCerudenProfileId,
-  getPairedRuntimeBrowserClientRouteIdentity,
-  pairedRuntimeBrowserClientHostId,
-  pairedRuntimeBrowserClientHostsPage,
   registerPairedRuntimeBrowserClientHostPageQuery,
   type ClientHostRouteIdentity
 } from './paired-runtime-browser-client-host-state'
-
-export {
-  configurePairedRuntimeBrowserClientHostsForCerudenProfile,
-  getPairedRuntimeBrowserClientRouteIdentity,
-  pairedRuntimeBrowserClientHostId,
-  pairedRuntimeBrowserClientHostsPage,
-  type ClientHostRouteIdentity
-}
 
 type ProductionBrowserClientHostStart = PairedRuntimeBrowserClientHostStart &
   BrowserClientPageAuthorityIdentity & {

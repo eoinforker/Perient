@@ -117,8 +117,3 @@ export function recordBunAotFallback(childRole: BunAotHealthRole, fallbackReason
     reported.delete(key)
   }
 }
-
-export function resetBunAotRuntimeHealthForTests(): void {
-  reported.clear()
-  activeSink = null
-}

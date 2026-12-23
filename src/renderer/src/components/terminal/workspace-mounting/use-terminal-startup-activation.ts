@@ -32,7 +32,7 @@ export function useTerminalStartupActivation(controller: TerminalStartupControll
     createTab
   } = controller
   const startupActivationGateWorktreeIdsRef = useRef(new Set<string>())
-  // Subscribe so host answers rerun the passes; retain owner resolution to avoid repeating catalog walks on every store write (STA-3363).
+  // Subscribe so host answers rerun the passes; retain owner resolution to avoid repeating catalog walks on every store write.
   const hostAuthoritySelector = useMemo(
     () => createWorkspaceTerminalHostAuthoritySelector(activeWorktreeId),
     [activeWorktreeId]
@@ -53,7 +53,7 @@ export function useTerminalStartupActivation(controller: TerminalStartupControll
     ) {
       return
     }
-    // An unanswered owner is not an empty host; seeding before its census duplicates tabs (STA-4658).
+    // An unanswered owner is not an empty host; seeding before its census duplicates tabs.
     if (activeWorktreeHostAuthority !== 'none') {
       return
     }

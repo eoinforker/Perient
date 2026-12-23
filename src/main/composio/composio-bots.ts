@@ -15,7 +15,6 @@ import { ComposioApi } from './composio-api'
 import { ComposioCleanup, composioCleanupFile, composioProjectOf } from './composio-cleanup'
 import { ComposioConnectWaits, type ComposioConnectCard } from './composio-connect-waits'
 import { ComposioKeyAccess, type ComposioKeyStore } from './composio-key-access'
-export type { ComposioKeyStore } from './composio-key-access'
 import { composioServerOf, ensureComposioTool, sessionIdOf } from './composio-bot-tool'
 import { ComposioAppNames } from './composio-app-names'
 import {
@@ -23,8 +22,6 @@ import {
   appWithOwnerSetUp,
   linkWithOwnerSetUp
 } from './composio-owner-auth-configs'
-
-export { composioServerOf, sessionIdOf } from './composio-bot-tool'
 
 export type ComposioBotsDeps = {
   keys: ComposioKeyStore

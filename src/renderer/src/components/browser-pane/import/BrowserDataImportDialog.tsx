@@ -18,8 +18,6 @@ import { BrowserDataImportSourceSelect } from './BrowserDataImportSourceSelect'
 import { BrowserCookieImportSitePicker } from './BrowserCookieImportSitePicker'
 import { useBrowserDataImport, type BrowserDataImportDialogProps } from './use-browser-data-import'
 
-export type { BrowserDataImportDialogProps } from './use-browser-data-import'
-
 /** Returns null while closed so tabs, new-tab hints, and profile rows carry zero idle dialog cost. */
 export function BrowserDataImportDialog(
   props: BrowserDataImportDialogProps

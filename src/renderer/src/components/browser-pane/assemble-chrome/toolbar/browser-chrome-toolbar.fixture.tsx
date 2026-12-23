@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import BrowserAddressBar from '../address-bar/BrowserAddressBar'
+import { DocPreviewTextEditButton } from '../../workspace-doc/doc-preview-text-edit-control'
 import { DocPreviewOverflowMenu } from '../../workspace-doc/doc-preview-overflow-menu'
 import { BrowserChromeToolbar } from './browser-chrome-toolbar'
 import type { GrabIntent } from '../../../../../../shared/browser/element-grab/browser-grab-types'
@@ -11,14 +12,17 @@ function Toolbar({
   annotationCount = 0,
   activeIntent = null,
   drawing = false,
+  editingText = false,
   url = 'http://localhost:5173/panes'
 }: {
   annotationCount?: number
   activeIntent?: GrabIntent | null
   drawing?: boolean
+  editingText?: boolean
   url?: string
 }): React.JSX.Element {
   const inputRef = useRef<HTMLInputElement>(null)
+  const textEdit = { active: editingText, disabled: false, onToggle: noop }
   return (
     <BrowserChromeToolbar
       controls={{
@@ -48,6 +52,7 @@ function Toolbar({
         annotationCount
       }}
       markup={{ active: drawing, disabled: false, onToggle: noop, canShowDiscoveryHint: false }}
+      documentTool={<DocPreviewTextEditButton {...textEdit} />}
       notes={{ onCopyAll: noop, onClear: noop }}
       overflowMenu={(overflow) => (
         <DocPreviewOverflowMenu
@@ -58,6 +63,7 @@ function Toolbar({
           onOpenExternally={noop}
           onCopyPath={noop}
           onCopyRelativePath={noop}
+          textEdit={textEdit}
           overflow={overflow}
         />
       )}
@@ -80,6 +86,8 @@ export const annotating = defineFixture({
 })
 
 export const drawing = defineFixture({ width: 640, render: () => <Toolbar drawing /> })
+
+export const editingText = defineFixture({ width: 640, render: () => <Toolbar editingText /> })
 
 export const addressFocused = defineFixture({
   width: 640,

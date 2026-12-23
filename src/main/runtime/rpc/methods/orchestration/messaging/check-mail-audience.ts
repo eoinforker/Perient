@@ -25,7 +25,7 @@ import {
   type CheckMailAudience
 } from './check-audience-classifier'
 
-export { resolveCheckMailAudience, type CheckMailAudience }
+export { resolveCheckMailAudience }
 
 export type RunMailboxAudienceReader = {
   audience: CheckMailAudience

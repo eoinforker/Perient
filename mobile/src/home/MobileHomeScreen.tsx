@@ -220,8 +220,11 @@ export function MobileHomeScreen() {
   const actionTargetConnected =
     actionTarget != null && data.hostStates[actionTarget.id] === 'connected'
 
-  const newWorkspace = () =>
-    data.router.push(newWorkspaceOverlayHref(data.connectedHosts.map((host) => host.id)))
+  const { connectedHosts } = data
+  const newWorkspace = useCallback(
+    () => router.push(newWorkspaceOverlayHref(connectedHosts.map((host) => host.id))),
+    [router, connectedHosts]
+  )
   const automationsHasFab =
     automationsHostId != null && data.hostStates[automationsHostId] === 'connected'
   const automationsBottomInset = spacing.xl + (automationsHasFab ? FAB_CLEARANCE : 0)
@@ -251,7 +254,7 @@ export function MobileHomeScreen() {
                     onPairDesktop={pairDesktop}
                     onOpenTasks={openTasks}
                     onOpenSettings={openSettings}
-                    onNewWorkspace={data.connectedHosts.length > 0 ? newWorkspace : undefined}
+                    onNewWorkspace={connectedHosts.length > 0 ? newWorkspace : undefined}
                     onNewBot={canCreateBot ? openNewBot : undefined}
                     barHeight={feedBarHeight}
                     onBarHeightChange={setFeedBarHeight}
@@ -272,7 +275,7 @@ export function MobileHomeScreen() {
                     handlers={agentActions.handlers}
                     active={id === tab}
                     onBarHeightChange={setAgentsBarHeight}
-                    onNewWorkspace={data.connectedHosts.length > 0 ? newWorkspace : undefined}
+                    onNewWorkspace={connectedHosts.length > 0 ? newWorkspace : undefined}
                     segment={sessionsTab.segment}
                     onSegmentChange={sessionsTab.setSegment}
                   />

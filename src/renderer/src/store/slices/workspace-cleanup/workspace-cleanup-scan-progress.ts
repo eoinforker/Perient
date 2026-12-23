@@ -244,7 +244,7 @@ function mergeWorkspaceCleanupProgressCandidates({
   )
   const merged = [...indexCache.candidates]
   for (const candidate of nextCandidates) {
-    // Merge host-qualified identities or same-ID rows overwrite the other host (STA-4343).
+    // Merge host-qualified identities or same-ID rows overwrite the other host.
     const identity = getWorkspaceCleanupCandidateIdentity(candidate)
     const existingIndex = indexCache.indexesByIdentity.get(identity)
     if (existingIndex === undefined) {

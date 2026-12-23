@@ -31,7 +31,7 @@ export type DeviceEntry = {
   lastSourceClass?: NetworkSourceClass
   relayBinding?: RelayDeviceBinding
   mobilePairingConnectionMode?: MobilePairingConnectionMode
-  // STA-2370: local-only grants prove no off-host reach for listener binding.
+  // Local-only grants prove no off-host reach for listener binding.
   pairingReach?: RuntimePairingReach
   // Persist push across desktop restart; older registries have none.
   pushRegistration?: MobilePushRegistration

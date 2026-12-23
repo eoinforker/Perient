@@ -1,3 +1,4 @@
+import type { OneTimeTip } from '@/store/onboarding/onboarding-settled-gate'
 import type { PersistedTrustedCerudenHooks } from '../../../../../shared/workspace-setup/ceruden-yaml-hook-types'
 import type { FeatureInteractionId } from '../../../../../shared/feature-education/interactions/feature-interaction-catalog'
 import type { FeatureInteractionState } from '../../../../../shared/feature-education/interactions/feature-interactions'
@@ -127,15 +128,16 @@ export type UISliceContextual = {
   activeContextualTourWasFeaturePreviouslyInteracted: boolean
   contextualTourNavigationInteractionSnapshot: Partial<Record<ContextualTourId, boolean>>
   activeContextualTourSuppressed: boolean
-  // Tours started this app session. Only one informational tour may start per session; an
-  // unfinished action tour started here is paused, not over.
+  // Only one tour or tip may show per app session; a tour started here may still resume.
   contextualToursStartedThisSession: ContextualTourId[]
+  oneTimeTipThisSession: OneTimeTip | null
   contextualToursOnboardingVisible: boolean
   contextualToursBlockingSurfaceVisible: boolean
   lastCompletedContextualTourId: ContextualTourId | null
   setContextualToursAutoEligible: (eligible: boolean) => void
   setContextualToursOnboardingVisible: (visible: boolean) => void
   setContextualToursBlockingSurfaceVisible: (visible: boolean) => void
+  claimOneTimeTip: (tip: OneTimeTip) => void
   requestContextualTour: (
     id: ContextualTourId,
     source: string,
