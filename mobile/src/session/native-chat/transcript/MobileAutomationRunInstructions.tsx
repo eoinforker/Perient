@@ -47,6 +47,7 @@ export function MobileAutomationRunInstructions({
             {instructions}
           </Text>
           <Text
+            aria-hidden
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
             style={[styles.quoteText, prose, styles.measure]}

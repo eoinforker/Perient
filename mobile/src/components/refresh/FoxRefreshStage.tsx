@@ -183,6 +183,7 @@ function FoxRefreshDrawing({ fox }: { fox: FoxRefresh }) {
     <View
       style={styles.clip}
       pointerEvents="none"
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >

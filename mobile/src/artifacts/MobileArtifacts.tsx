@@ -64,6 +64,7 @@ export function MobileArtifacts({
         <View style={{ flex: 1 }}>
           <View
             style={{ flex: 1 }}
+            aria-hidden={!!selected}
             accessibilityElementsHidden={!!selected}
             importantForAccessibility={selected ? 'no-hide-descendants' : 'auto'}
           >

@@ -32,7 +32,7 @@ export function mobileStructuredSessionOpenMessage(
           'session.structuredOpen.folderWorkspaceRemoved',
           'The folder workspace was removed.'
         )
-      : translate('session.structuredOpen.worktreeDeleted', 'The worktree was deleted.')
+      : translate('session.structuredOpen.worktreeDeleted', 'This workspace was deleted.')
   }
   if (!displayLabel || displayLabel === 'unknown') {
     switch (reason) {

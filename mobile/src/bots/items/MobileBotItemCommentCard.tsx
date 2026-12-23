@@ -136,6 +136,7 @@ export function MobileBotItemCommentCard({
         {showSender && name !== undefined ? (
           <View style={styles.head}>
             <View
+              aria-hidden
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
               pointerEvents="none"
@@ -148,7 +149,12 @@ export function MobileBotItemCommentCard({
                 {name}
               </Text>
               {/* Its own text, spaced by the row's gap: a space inside would land on the wrong side in RTL. */}
-              <Text style={styles.meta} accessibilityElementsHidden importantForAccessibility="no">
+              <Text
+                style={styles.meta}
+                aria-hidden
+                accessibilityElementsHidden
+                importantForAccessibility="no"
+              >
                 ·
               </Text>
               <Text style={styles.meta} accessibilityLabel={time.full(event.at)}>

@@ -482,7 +482,7 @@
       "offline": "Offline",
       "fontAndSize": "Font and size",
       "keyRow": "Key row",
-      "leaveAppFooter": "Timers restore desktop size.",
+      "leaveAppFooter": "Choose when a terminal returns to its size on your computer.",
       "noComputers": "No computers paired yet.",
       "pinchFooter": "Pinch in a terminal to change the size.",
       "reorderKeys": "Reorder keys",
@@ -984,7 +984,7 @@
     },
     "stats": {
       "heading": "Your stats",
-      "agentsSpawned": "Agents spawned",
+      "agentsSpawned": "Agents started",
       "agentTime": "Agent time",
       "prsCreated": "PRs created",
       "days": "{{days}}d",
@@ -3066,7 +3066,7 @@
     },
     "header": {
       "showSidebar": "Show sidebar",
-      "backToWorktrees": "Back to worktrees",
+      "backToWorktrees": "Back",
       "terminalTitle": "Terminal",
       "reconnectToDesktop": "Reconnect to desktop",
       "moreActions": "More session actions",
@@ -3419,7 +3419,7 @@
       "saveFailed": "Failed to save review"
     },
     "useDiffReviewController": {
-      "missingWorktree": "Missing worktree",
+      "missingWorktree": "This workspace is no longer on your computer",
       "loadFailed": "Unable to load review",
       "commitMissing": "Update the Ceruden app to open commit files here."
     },
@@ -3535,7 +3535,7 @@
       "saveFailed": "Failed to save quick command"
     },
     "worktreeLabel": {
-      "fallback": "Worktree"
+      "fallback": "Workspace"
     },
     "failure": {
       "forkOriginalMissing": "{{agent}} could not find this response in the original chat. Open it and fork from there.",
@@ -3840,7 +3840,7 @@
       "unsupported": "{{agent}}'s chat can't be reopened until Ceruden is updated.",
       "unreachable": "{{agent}}'s chat is not available yet. Retry in a moment.",
       "paneUnavailable": "Agent's pane is no longer available.",
-      "worktreeDeleted": "The worktree was deleted.",
+      "worktreeDeleted": "This workspace was deleted.",
       "projectRemoved": "The project was removed from Ceruden.",
       "folderWorkspaceRemoved": "The folder workspace was removed."
     },

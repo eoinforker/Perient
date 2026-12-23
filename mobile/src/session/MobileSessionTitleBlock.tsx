@@ -88,6 +88,7 @@ export function MobileSessionTitleBlock({
                 key={slot}
                 style={[styles.titleRow, slot !== 1 && styles.sideLayer, swipe?.layerStyles[slot]]}
                 importantForAccessibility={slot === 1 ? 'auto' : 'no-hide-descendants'}
+                aria-hidden={slot !== 1}
                 accessibilityElementsHidden={slot !== 1}
               >
                 {layer.leading ? <View style={styles.leading}>{layer.leading}</View> : null}

@@ -123,7 +123,7 @@ export function MobileSessionHeader({
         />
       ) : null}
       <NavBarButton
-        accessibilityLabel={t('session.header.backToWorktrees', 'Back to worktrees')}
+        accessibilityLabel={t('session.header.backToWorktrees', 'Back')}
         icon={ChevronLeft}
         onPress={press(requestLeaveSession)}
       />

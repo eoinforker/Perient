@@ -51,6 +51,7 @@ export function MobileHomeFab(props: {
       <Animated.View style={style}>
         <Pressable
           accessibilityRole="button"
+          aria-hidden={!props.visible}
           accessibilityElementsHidden={!props.visible}
           importantForAccessibility={props.visible ? 'auto' : 'no-hide-descendants'}
           accessibilityLabel={props.accessibilityLabel}

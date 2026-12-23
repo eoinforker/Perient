@@ -187,6 +187,7 @@ export function NavBarRefreshLine() {
   return (
     <View
       pointerEvents="none"
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={styles.refreshTrack}

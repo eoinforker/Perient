@@ -26,6 +26,7 @@ export function MobileQueuedCardText({
     <Text
       style={[queuedMessageStyles.bodyText, styles.measure]}
       pointerEvents="none"
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       onTextLayout={(event) => setClipped(event.nativeEvent.lines.length > lines)}

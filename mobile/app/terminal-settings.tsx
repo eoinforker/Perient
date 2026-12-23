@@ -239,7 +239,10 @@ export default function TerminalSettingsScreen() {
         separatorInset={LIST_LEADING_INSET}
         footer={
           hosts.length > 0
-            ? t('app.terminalSettings.leaveAppFooter', 'Timers restore desktop size.')
+            ? t(
+                'app.terminalSettings.leaveAppFooter',
+                'Choose when a terminal returns to its size on your computer.'
+              )
             : undefined
         }
       >

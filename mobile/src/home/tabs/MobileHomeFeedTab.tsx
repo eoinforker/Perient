@@ -329,6 +329,7 @@ function FeedSkeletonRows(props: {
   return (
     <MotionView
       pointerEvents="none"
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={[

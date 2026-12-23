@@ -15,6 +15,6 @@ export function getWorktreeLabel(
   const normalized = pathPart.replace(/\\/g, '/').replace(/\/+$/, '')
   return (
     normalized.slice(normalized.lastIndexOf('/') + 1) ||
-    t('session.worktreeLabel.fallback', 'Worktree')
+    t('session.worktreeLabel.fallback', 'Workspace')
   )
 }

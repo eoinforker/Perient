@@ -70,7 +70,9 @@ export function MobileSessionOtherWorkspaces({
       {rows.map((row) => (
         <SidebarRow
           key={row.worktreeId}
-          accessibilityLabel={[row.name, row.stateWord, row.ask].filter(Boolean).join(', ')}
+          accessibilityLabel={[row.name, row.project, row.stateWord, row.ask]
+            .filter(Boolean)
+            .join(', ')}
           opensPage
           onPress={() => {
             if (holdSessionLeave()) {
@@ -143,6 +145,10 @@ export function MobileSessionOtherWorkspaces({
               <SidebarRowAsk
                 row={{ stateWord: row.stateWord, content: row.ask, dotState: undefined }}
               />
+            ) : row.project ? (
+              <Text style={rowStyles.detail} numberOfLines={1}>
+                {row.project}
+              </Text>
             ) : null}
           </SidebarRowText>
           {row.needsYou > 0 ? (

@@ -48,6 +48,7 @@ export function MobileNativeChatFloatingControls({
       <View pointerEvents="box-none" style={styles.floatingControls}>
         <Animated.View
           pointerEvents={showJumpToTail ? 'box-none' : 'none'}
+          aria-hidden={!showJumpToTail}
           accessibilityElementsHidden={!showJumpToTail}
           importantForAccessibility={showJumpToTail ? 'auto' : 'no-hide-descendants'}
           style={{ opacity: shown, transform: [{ scale }] }}
