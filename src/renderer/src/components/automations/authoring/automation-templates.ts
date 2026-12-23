@@ -109,7 +109,7 @@ export const getAutomationTemplates = createLocalizedCatalog((): AutomationTempl
     ),
     description: translate(
       'auto.components.automations.automation.templates.37571fcb16',
-      'Look for stuck work, stale generated files, and failed local validation.'
+      'Look for stuck work, out-of-date files and failing checks every hour.'
     ),
     name: translate(
       'auto.components.automations.automation.templates.maintenance.name',

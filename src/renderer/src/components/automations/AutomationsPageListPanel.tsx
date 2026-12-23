@@ -35,7 +35,7 @@ export function AutomationsPageListPanel({
   const t = useTranslate()
   const newAutomationLabel = t(
     'auto.components.automations.AutomationsPage.newAutomation',
-    'New Automation'
+    'New automation'
   )
   const {
     store,

@@ -105,7 +105,7 @@ export function AgentLaunchDefaultsFields({
     argumentsView.context
   )
   return (
-    <div className="grid min-w-0 gap-2">
+    <div className="grid min-w-0 grid-cols-1 gap-2">
       <AgentPermissionMenu
         agentId={entry.agent}
         label={entry.label}
@@ -133,11 +133,11 @@ export function AgentLaunchDefaultsFields({
         }}
       />
       {entry.surfaces.includes('terminal') ? (
-        <div className="grid gap-1">
+        <div className="grid grid-cols-1 gap-1">
           <div className="flex min-h-7 items-center gap-1.5 text-xs">
             <span className="text-muted-foreground">{t('agentPicker.arguments', 'Arguments')}</span>
             <span className="ml-auto truncate text-muted-foreground/70">
-              {t('agentPicker.argumentsTerminalHint', 'Only applies to terminal (CLI) launches')}
+              {t('agentPicker.argumentsTerminalHint', 'Used in the terminal only')}
             </span>
           </div>
           <AgentDefaultArgsInput
