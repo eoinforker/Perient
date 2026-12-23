@@ -12,6 +12,7 @@ import {
 import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
 import {
   selectOnboardingSettled,
+  selectOtherOneTimeTipShown,
   selectProactiveSurfaceBusy
 } from '@/store/onboarding/onboarding-settled-gate'
 import { selectRailPageHidesWorkspaceList } from '@/components/app-rail/app-rail-layout'
@@ -64,6 +65,10 @@ export function useWorktreeCardsIntroNotice(): WorktreeCardsIntroNoticeState | n
   const hiddenByRailPage = useAppStoreFields(
     ['settings', 'activeView', 'appRailIntroStage'],
     selectRailPageHidesWorkspaceList
+  )
+  const otherTipShown = useAppStoreFields(
+    ['oneTimeTipThisSession', 'contextualToursStartedThisSession'],
+    (s) => selectOtherOneTimeTipShown(s, 'worktree-cards')
   )
   const railIntroOpen = useAppStoreKey('appRailIntroStage', (stage) => stage != null)
   const proactiveSurfaceBusy = useAppStoreFields(
@@ -140,16 +145,18 @@ export function useWorktreeCardsIntroNotice(): WorktreeCardsIntroNoticeState | n
         !hasRanAgent ||
         !onboardingSettled ||
         !hasTwoWorkspaces ||
+        otherTipShown ||
         store.worktreeCardsMinimalDisplayIntroSeen
       ) {
         return
       }
       store.markWorktreeCardsMinimalDisplayIntroSeen()
+      store.claimOneTimeTip('worktree-cards')
       store.setWorktreeCardsMinimalDisplayIntroOpen(true)
       trackWorktreeCardsIntroAction('shown', 'v2', 'v2')
       return
     }
-    if (!hasProjects) {
+    if (!hasProjects || otherTipShown) {
       return
     }
     if (savedStyle === 'classic') {
@@ -163,6 +170,7 @@ export function useWorktreeCardsIntroNotice(): WorktreeCardsIntroNoticeState | n
         return
       }
       store.markWorktreeCardsIntroNoticeSeen()
+      store.claimOneTimeTip('worktree-cards')
       store.setWorktreeCardsIntroChoice('v2')
       trackWorktreeCardsIntroAction('shown', 'v2', 'classic')
       return
@@ -178,6 +186,7 @@ export function useWorktreeCardsIntroNotice(): WorktreeCardsIntroNoticeState | n
       return
     }
     store.markWorktreeCardsV2IntroNoticeSeen()
+    store.claimOneTimeTip('worktree-cards')
     store.setWorktreeCardsIntroChoice('v2')
     trackWorktreeCardsIntroAction('shown', 'v2', 'v1')
   }, [
@@ -192,6 +201,7 @@ export function useWorktreeCardsIntroNotice(): WorktreeCardsIntroNoticeState | n
     onboardingSettled,
     hasTwoWorkspaces,
     hiddenByRailPage,
+    otherTipShown,
     proactiveSurfaceBusy
   ])
 

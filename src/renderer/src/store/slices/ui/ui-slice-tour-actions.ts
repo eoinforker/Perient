@@ -11,13 +11,13 @@ import {
 import {
   getContextualTourRequestDecision,
   hasContextualTourTarget,
+  hasUncoveredContextualTourTarget,
   getNextVisibleContextualTourStepIndex,
   getPreviousVisibleContextualTourStepIndex
 } from '../../../components/contextual-tours/contextual-tour-gate'
 import { hasFeatureInteraction } from '../../../../../shared/feature-education/interactions/feature-interactions'
 
-// An unfinished action tour waits for the user to act, so it sits outside the one-tour-per-session
-// limit: it neither blocks other tours nor is blocked by them until it is seen (final tip shown or closed).
+// An unfinished action tour waits for the user to act; it is over once its final tip shows or it is closed.
 export function isPausedActionTour(
   state: Pick<UISlice, 'contextualToursSeenIds'>,
   tourId: ContextualTourId | null
@@ -34,15 +34,11 @@ function isInformationalTour(tourId: ContextualTourId): boolean {
 }
 
 export function isContextualTourSessionConsumed(
-  state: Pick<UISlice, 'contextualToursSeenIds' | 'contextualToursStartedThisSession'>,
+  state: Pick<UISlice, 'oneTimeTipThisSession' | 'contextualToursStartedThisSession'>,
   tourId: ContextualTourId
 ): boolean {
-  return (
-    !isPausedActionTour(state, tourId) &&
-    state.contextualToursStartedThisSession.some(
-      (started) => started !== tourId && isInformationalTour(started)
-    )
-  )
+  const started = state.contextualToursStartedThisSession
+  return !started.includes(tourId) && (started.length > 0 || state.oneTimeTipThisSession !== null)
 }
 
 // A step added ahead of actions the user already did must not reopen the tour for them; only a
@@ -71,6 +67,7 @@ export function createUiTourActions(set: UISliceSet, get: UISliceGet): Partial<U
     contextualTourNavigationInteractionSnapshot: {},
     activeContextualTourSuppressed: false,
     contextualToursStartedThisSession: [],
+    oneTimeTipThisSession: null,
     contextualToursOnboardingVisible: false,
     contextualToursBlockingSurfaceVisible: false,
     lastCompletedContextualTourId: null,
@@ -96,6 +93,8 @@ export function createUiTourActions(set: UISliceSet, get: UISliceGet): Partial<U
           ? s
           : { contextualToursBlockingSurfaceVisible: visible }
       ),
+    claimOneTimeTip: (tip) =>
+      set((s) => (s.oneTimeTipThisSession === null ? { oneTimeTipThisSession: tip } : s)),
     requestContextualTour: (id, source, wasFeaturePreviouslyInteracted, options) =>
       set((s) => {
         const tour = getContextualTour(id)
@@ -110,7 +109,7 @@ export function createUiTourActions(set: UISliceSet, get: UISliceGet): Partial<U
           activeTourId: s.activeContextualTourId,
           activeModal: s.activeModal,
           blockingSurfaceVisible: s.contextualToursBlockingSurfaceVisible,
-          targetExists: hasContextualTourTarget,
+          targetExists: hasUncoveredContextualTourTarget,
           isStepDone: (step) => isContextualTourStepDone(step, s.featureInteractions)
         })
         if (decision.kind !== 'start') {

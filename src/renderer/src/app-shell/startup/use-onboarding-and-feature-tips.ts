@@ -19,7 +19,10 @@ import { isWebClientLocation } from '../platform/web-client-location'
 import { useBotsEnabled, useHasBot } from '../../lib/bot-catalog'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 import { appStoreActions } from '@/store/actions'
-import { selectOnboardingSettled } from '@/store/onboarding/onboarding-settled-gate'
+import {
+  selectOnboardingSettled,
+  selectOtherOneTimeTipShown
+} from '@/store/onboarding/onboarding-settled-gate'
 
 export type OnboardingGate = ReturnType<typeof useOnboardingAndFeatureTips>
 
@@ -43,7 +46,10 @@ export function useOnboardingAndFeatureTips() {
     ['persistedUIReady', 'onboardingSettled'],
     selectOnboardingSettled
   )
-  const contextualTourActive = useAppStoreKey('activeContextualTourId', (id) => id !== null)
+  const contextualTourActive = useAppStoreFields(
+    ['activeContextualTourId', 'oneTimeTipThisSession', 'contextualToursStartedThisSession'],
+    (s) => s.activeContextualTourId !== null || selectOtherOneTimeTipShown(s, 'feature-tip')
+  )
   const botsEnabled = useBotsEnabled()
   const needsBotTipCheck =
     onboardingSettled &&
@@ -178,6 +184,7 @@ export function useOnboardingAndFeatureTips() {
     } else if (featureTipsDecision.tipId === 'chat-ui-here' && chatUiLaunchTipVariant) {
       trackChatUiFeatureTipShown(chatUiLaunchTipVariant)
     }
+    actions.claimOneTimeTip('feature-tip')
     // Mark seen when shown so a crash before dismissal cannot repeat the tip.
     actions.markFeatureTipsSeen([featureTipsDecision.tipId])
     if (featureTipsDecision.tipId === 'chat-ui-here' && chatUiLaunchTipVariant === 'chat-ui-off') {

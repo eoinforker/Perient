@@ -82,6 +82,7 @@ export function useContextualTour(
   const contextualToursSeenIds = useAppStoreKey('contextualToursSeenIds')
   const contextualToursAutoEligible = useAppStoreKey('contextualToursAutoEligible')
   const contextualToursStartedThisSession = useAppStoreKey('contextualToursStartedThisSession')
+  const oneTimeTipThisSession = useAppStoreKey('oneTimeTipThisSession')
   const contextualToursOnboardingVisible = useAppStoreKey('contextualToursOnboardingVisible')
   const contextualToursBlockingSurfaceVisible = useAppStoreKey(
     'contextualToursBlockingSurfaceVisible'
@@ -177,7 +178,7 @@ export function useContextualTour(
       activeContextualTourId !== null ||
       contextualToursSeenIds.includes(id) ||
       isContextualTourSessionConsumed(
-        { contextualToursSeenIds, contextualToursStartedThisSession },
+        { oneTimeTipThisSession, contextualToursStartedThisSession },
         id
       ) ||
       // Don't watch the page for a tour that can't start.
@@ -265,6 +266,7 @@ export function useContextualTour(
     activeModal,
     contextualToursAutoEligible,
     contextualToursStartedThisSession,
+    oneTimeTipThisSession,
     contextualToursOnboardingVisible,
     contextualToursSeenIds,
     enabled,
