@@ -135,6 +135,8 @@
     if (e.key === "ArrowDown") { e.preventDefault(); select(at + 1); }
     if (e.key === "ArrowUp") { e.preventDefault(); select(at - 1); }
     if (e.key === "Enter") { e.preventDefault(); $$("a", hits)[at]?.click(); }
+    // A search field keeps the first Escape for itself, to clear the text.
+    if (e.key === "Escape") { e.preventDefault(); box.close(); }
   });
   box.addEventListener("click", (e) => { if (e.target === box) { box.close(); } });
   addEventListener("keydown", (e) => {

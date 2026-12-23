@@ -1,4 +1,4 @@
-// Builds the docs, plugin directory, download, privacy, 404 and sitemap pages: node source/build.mjs
+// Builds the docs, plugin directory, download, privacy, terms, 404 and sitemap pages: node source/build.mjs
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { Marked } from 'marked'
@@ -20,7 +20,7 @@ const slugOf = (s) =>
   s.toLowerCase().replace(/<[^>]+>|&\w+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const plain = (html) =>
   html.replace(/<[^>]+>/g, ' ').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"')
-    .replaceAll('&#39;', "'").replaceAll('&amp;', '&').replace(/\s+/g, ' ').trim()
+    .replaceAll('&#39;', "'").replaceAll('&amp;', '&').replace(/\s+/g, ' ').replace(/ ([.,:;!?)])(?=\s|$)/g, '$1').trim()
 const write = (path, text) => {
   mkdirSync(dirname(join(WEB, path)), { recursive: true })
   writeFileSync(join(WEB, path), text)
@@ -56,8 +56,8 @@ function page({ title, description, path, body, css = [], js = [], og = 'og-agen
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
-    <link rel="preload" href="/assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/Newsreader-Headline.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/Geist-Latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="${asset('den.css')}" />
     <link rel="stylesheet" href="${asset('foot.css')}" />
 ${css.map((f) => `    <link rel="stylesheet" href="/${f}" />\n`).join('')}    <script src="${asset('base.js')}" defer></script>
@@ -123,7 +123,10 @@ function commandList() {
   }).join('\n')
 }
 
-const SHOTS = { 'app-agents': [2880, 1800] }
+const WIDTHS = { 'app-sizes': 2416 }
+const HEIGHTS = { 'app-sizes': 787 }
+const shot = (name, sizes) => `src="/assets/screens/${name}-1440.webp" srcset="/assets/screens/${name}-1440.webp 1440w, /assets/screens/${name}.webp?v=4 ${WIDTHS[name] ?? 2880}w" sizes="${sizes}" width="1440" height="${HEIGHTS[name] ?? 900}"`
+let pictures = 0
 const marked = new Marked({
   renderer: {
     heading({ tokens, depth, text }) {
@@ -140,7 +143,7 @@ const marked = new Marked({
       links.push([current, to, hash])
       return `<a href="/docs/${to === 'index' ? '' : to}${hash ? `#${hash}` : ''}">${inner}</a>`
     },
-    image: ({ href, text }) => `<figure><img src="/assets/screens/${href}.webp?v=4" width="${(SHOTS[href] ?? [2880])[0]}" height="1800" alt="${esc(text)}" loading="lazy" /></figure>`,
+    image: ({ href, text }) => `<figure><a href="/assets/screens/${href}.webp?v=4" target="_blank" aria-label="Open the full size picture: ${esc(text)}"><img ${shot(href, '(max-width: 860px) 100vw, 760px')} alt="${esc(text)}" ${pictures++ ? 'loading="lazy"' : 'fetchpriority="high"'} /></a></figure>`,
     blockquote({ tokens }) { return `<aside class="note">${this.parser.parse(tokens)}</aside>\n` },
     table(token) {
       const cell = (c, tag) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`
@@ -194,6 +197,7 @@ for (const file of readdirSync(HERE).filter((f) => /^docs-\d+\.md$/.test(f)).sor
     const [head, ...rest] = part.split('\n')
     const [slug, title] = head.split(' | ')
     current = slug
+    pictures = 0
     const [lead, ...body] = rest.join('\n').trim().split('\n\n')
     const html = render(body.join('\n\n'))
     docs[slug] = { slug, title, lead, html, leadHtml: md(lead), toc: [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, t]) => [id, t]) }
@@ -295,7 +299,7 @@ for (const p of plugins) {
   }))
 }
 
-/* Download, privacy, 404 */
+/* Download, pricing, privacy, terms, 404 */
 const PHONE = '<p class="get-phone">Ceruden runs on a computer. Open <b>ceruden.com/download</b> on your Mac, Windows or Linux machine.</p>'
 const file = (name) => `${REPO}/releases/download/${RELEASE}/${name}`
 const INSTALLERS = [
@@ -327,7 +331,7 @@ if (RELEASE) { write('download.html', page({
         <div class="get-open"><h2>Open it the first time</h2>${SIGNED ? '' : '<p>These first builds aren’t signed with Apple or Microsoft yet, so your computer warns you once.</p>'}${render(OPEN_IT)}</div>
         <aside class="get-need"><h2>Then</h2><ul><li>Install a coding agent, such as Claude Code or Codex, if you don’t have one</li><li><a href="/docs/first-session">Run your first agents</a></li></ul><p><a href="${file('SHA256SUMS.txt')}">Checksums for ${RELEASE}</a></p><p><a href="/docs/install#build-it-yourself">Build it yourself</a></p></aside>
       </div>
-      <img class="get-shot" src="/assets/screens/app-agents.webp?v=4" width="2880" height="1800" alt="Ceruden with a finished chat next to the changes it made" />
+      <img class="get-shot" ${shot('app-agents', '(max-width: 1248px) 100vw, 1200px')} alt="Ceruden with a finished chat next to the changes it made" loading="lazy" />
     </main>
 `
 })) } else { write('download.html', page({
@@ -340,7 +344,7 @@ ${[['Get the code', 'git clone https://github.com/eoinforker/ceruden.git'], ['Go
         </div>
         <aside class="get-need"><h2>You’ll need</h2><ul><li>git</li><li>Node 24 and pnpm 12</li><li>macOS 13.4 or later, Windows, or Linux</li><li>A coding agent, such as Claude Code or Codex</li></ul><p><a href="/docs/install">Full steps for your system</a></p><p><a href="${REPO}/releases" target="_blank" rel="noopener">Watch for installers on GitHub</a></p></aside>
       </div>
-      <img class="get-shot" src="/assets/screens/app-agents.webp?v=4" width="2880" height="1800" alt="Ceruden with a finished chat next to the changes it made" />
+      <img class="get-shot" ${shot('app-agents', '(max-width: 1248px) 100vw, 1200px')} alt="Ceruden with a finished chat next to the changes it made" loading="lazy" />
     </main>
 `
 })) }
@@ -361,13 +365,18 @@ write('pricing.html', page({
     </main>
 `
 }))
-current = 'privacy-page'
-const policy = readFileSync(join(HERE, 'privacy.md'), 'utf8').split('\n').slice(2).join('\n')
-write('privacy.html', page({
-  title: 'Privacy | Ceruden', description: 'What Ceruden keeps on your computer, what it sends elsewhere, and how to turn it off.', path: '/privacy', css: ['docs/docs.css'],
-  body: `    <main id="main" class="legal-page"><article><h1>Privacy</h1>${md(policy)}</article></main>
+for (const [name, title, description] of [
+  ['privacy', 'Privacy', 'What Ceruden keeps on your computer, what it sends elsewhere, and how to turn it off.'],
+  ['terms', 'Terms', 'What you can do with Ceruden, what you are responsible for, and what we don’t promise.']
+]) {
+  current = `${name}-page`
+  const text = readFileSync(join(HERE, `${name}.md`), 'utf8').split('\n').slice(2).join('\n')
+  write(`${name}.html`, page({
+    title: `${title} | Ceruden`, description, path: `/${name}`, css: ['docs/docs.css'],
+    body: `    <main id="main" class="legal-page"><article><h1>${title}</h1>${md(text)}</article></main>
 `
-}))
+  }))
+}
 write('404.html', page({
   title: 'Page not found | Ceruden', description: 'That page is not here.', path: '/404', css: ['plugins/plugins.css'], index: false,
   body: `    <main id="main" class="lost wrap"><img src="/assets/mascots/F1.webp" width="512" height="512" alt="" /><h1>Nothing in this den.</h1><p>The page moved, or it was never here.</p><div class="btns"><a class="btn btn-cream" href="/">Go home</a><a class="btn btn-glass" href="/docs/">Read the docs</a></div></main>
@@ -377,7 +386,7 @@ write('404.html', page({
 /* Plugin pictures, sitemap, robots, llms */
 for (const p of plugins) { for (const s of p.screenshots) { if (!existsSync(join(PLUGINS, pluginFolder(p.id), s.path))) { throw new Error(`${p.id} is missing ${s.path}`) } } }
 const posts = readdirSync(join(WEB, 'blog')).filter((f) => f.endsWith('.html') && !['index.html', 'post.html'].includes(f)).map((f) => `/blog/${f}`)
-const all = ['/', '/pricing', '/download', ...order.map(url), '/plugins/', ...ORDER.map((id) => `/plugins/${id}/`), '/blog/', ...posts, '/brand/', '/privacy']
+const all = ['/', '/pricing', '/download', ...order.map(url), '/plugins/', ...ORDER.map((id) => `/plugins/${id}/`), '/blog/', ...posts, '/brand/', '/privacy', '/terms']
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
 console.log(`${order.length} docs, ${plugins.length} plugins, ${all.length} pages in the sitemap`)

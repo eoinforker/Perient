@@ -104,11 +104,29 @@ Every workspace has its own browser, so you can see your app next to the agent t
 3. Click the thing that looks wrong and write what should change.
 4. Add more notes if you like, then select **Send**.
 
-The agent gets your note with a picture of the element, its HTML and its styles. If your development build has source maps, it gets the file and line too.
+The agent gets your note with a picture of the element, its HTML and its styles.
+
+On a page from your development server, it also gets the exact file and line, such as `src/Card.tsx:14`, so it doesn't have to search. That works with React, including React 19, Next.js and Svelte. With Vue it gets the component's file. If the same line makes several things on the page, the agent is told how many.
 
 You can also draw on a screenshot from the arrow next to **Annotate**.
 
 To send words instead, highlight any text on the page, right-click and choose **Add to chat**. Pick the agent and it waits in the message box until you send it.
+
+## Fix a broken page
+
+When the page you're building shows a Vite or Next.js error, or crashes and goes blank, a notice says so at the bottom of the browser. Select **Fix this** and pick an agent. It gets the error, the file and the code around it, and starts.
+
+This works on pages at `localhost`. The notice goes away when the page loads again.
+
+## See it on a phone, a tablet and a desktop
+
+1. Open the **⋯** menu in the browser toolbar, then **Viewport Size → Compare sizes**.
+2. Ceruden pictures the whole page at each size, one after the other.
+3. Select a picture to carry on at that size.
+
+![One page pictured as a phone, a tablet and a desktop](app-sizes)
+
+It uses the page you have open, so you stay signed in. The pictures update when your code changes, and nothing happens in the background once you close it.
 
 ## Compare versions of one part
 
