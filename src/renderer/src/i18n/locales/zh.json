@@ -9792,15 +9792,6 @@
           "ca2219fe5e": "在右下角显示宠物。可通过状态栏宠物菜单更换、上传图片或隐藏。",
           "dd6f0a1d45": "宠物",
           "0e89a574ae": "右下角漂浮的动画宠物",
-          "agentHibernation": {
-            "copy": "在空闲一段时间后停止后台智能体终端。重新打开可恢复受支持的会话。Ceruden 启动的智能体保留启动选项，其他智能体可能使用当前默认值。实验性功能。",
-            "description": "在空闲一段时间后停止后台智能体终端。重新打开可恢复受支持的会话。",
-            "idleMinutesDescription": "后台智能体完成任务后等待的空闲时长。",
-            "idleMinutesLabel": "睡眠等待时间",
-            "idleMinutesSuffix": "分钟",
-            "title": "让空闲智能体休眠",
-            "toggleLabel": "切换智能体睡眠"
-          },
           "nativeChat": {
             "shellEnvNamesLabel": "从 shell 传递的变量",
             "shellEnvNamePlaceholder": "变量名",
@@ -11948,15 +11939,6 @@
             "051203d37c": "宠物",
             "6b5a56ac35": "右下角漂浮的动画宠物",
             "87d99e634b": "宠物",
-            "agentHibernation": {
-              "agent": "智能体",
-              "agents": "智能体",
-              "description": "停止空闲的后台智能体终端。重新打开时恢复受支持的会话。手动启动的智能体可能使用当前默认值。",
-              "minutes": "分钟",
-              "sleep": "睡眠",
-              "terminal": "终端",
-              "title": "让空闲智能体休眠"
-            },
             "newWorktreeCardStyle": {
               "card": "卡片",
               "cards": "卡片",

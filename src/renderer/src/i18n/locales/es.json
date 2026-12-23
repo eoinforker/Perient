@@ -10121,15 +10121,6 @@
           "ca2219fe5e": "Muestra una mascota abajo a la derecha. Usa el menú de mascota de la barra de estado para cambiarla, subir una imagen u ocultarla.",
           "dd6f0a1d45": "Mascota",
           "0e89a574ae": "Mascota animada flotante en la esquina inferior derecha.",
-          "agentHibernation": {
-            "copy": "Detiene los terminales de agentes inactivos en segundo plano tras un intervalo. Reábrelos para reanudar sesiones compatibles. Los agentes iniciados por Ceruden conservan sus opciones de inicio. Los demás pueden usar los valores predeterminados actuales. Experimental.",
-            "description": "Detiene los terminales de agentes inactivos en segundo plano tras un intervalo. Reábrelos para reanudar sesiones compatibles.",
-            "idleMinutesDescription": "Tiempo de inactividad tras finalizar un agente en segundo plano.",
-            "idleMinutesLabel": "Suspender después de",
-            "idleMinutesSuffix": "minutos",
-            "title": "Suspender los agentes inactivos",
-            "toggleLabel": "Alternar suspensión de agentes"
-          },
           "nativeChat": {
             "shellEnvNamesLabel": "Variables que se pasan desde tu shell",
             "shellEnvNamePlaceholder": "Nombre de la variable",
@@ -12283,15 +12274,6 @@
             "051203d37c": "mascota",
             "6b5a56ac35": "Mascota animada flotante en la esquina inferior derecha.",
             "87d99e634b": "Mascota",
-            "agentHibernation": {
-              "agent": "agente",
-              "agents": "agentes",
-              "description": "Detiene los terminales de agentes inactivos en segundo plano. Las sesiones compatibles se reanudan al reabrirlos. Los agentes iniciados manualmente pueden usar los valores predeterminados actuales.",
-              "minutes": "minutos",
-              "sleep": "suspender",
-              "terminal": "terminal",
-              "title": "Suspender los agentes inactivos"
-            },
             "newWorktreeCardStyle": {
               "card": "tarjeta",
               "cards": "tarjetas",
@@ -37374,7 +37356,6 @@
   "taskPage": {
     "empty": {
       "noProjectsTitle": "No hay proyectos de los que mostrar tareas",
-      "noProjectsDescription": "Elige un proyecto arriba. Solo aparecen los proyectos con un remoto de GitHub o GitLab.",
       "noRemoteProjects": "Ninguno de tus proyectos tiene todavía un remoto de GitHub o GitLab.",
       "noProjectsBody": "Las tareas vienen de proyectos alojados en GitHub o GitLab. Agrega uno o elige uno arriba.",
       "addProject": "Agregar proyecto"

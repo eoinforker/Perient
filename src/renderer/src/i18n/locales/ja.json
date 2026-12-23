@@ -9889,15 +9889,6 @@
           "ca2219fe5e": "右下にペットを表示します。ステータスバーのペットメニューで変更、画像のアップロード、非表示を選べます。",
           "dd6f0a1d45": "ペット",
           "0e89a574ae": "右下隅に浮かぶアニメーションのペット。",
-          "agentHibernation": {
-            "copy": "一定時間アイドル状態のバックグラウンド Agent ターミナルを停止します。開き直すと対応するセッションを再開します。Ceruden から起動した Agent は起動オプションを保持します。それ以外は現在の既定値を使う場合があります。実験的機能です。",
-            "description": "一定時間アイドル状態のバックグラウンド Agent ターミナルを停止します。開き直すと対応するセッションを再開します。",
-            "idleMinutesDescription": "バックグラウンド Agent の完了後に待つアイドル時間。",
-            "idleMinutesLabel": "スリープまで",
-            "idleMinutesSuffix": "分",
-            "title": "アイドル状態の Agent をスリープ",
-            "toggleLabel": "Agent のスリープを切り替え"
-          },
           "nativeChat": {
             "shellEnvNamesLabel": "シェルから渡す変数",
             "shellEnvNamePlaceholder": "変数名",
@@ -12088,15 +12079,6 @@
             "051203d37c": "ペット",
             "6b5a56ac35": "右下隅に浮かぶアニメーションのペット。",
             "87d99e634b": "ペット",
-            "agentHibernation": {
-              "agent": "Agent",
-              "agents": "Agent",
-              "description": "アイドル状態のバックグラウンド Agent ターミナルを停止します。開き直すと対応するセッションを再開します。手動起動の Agent は現在の既定値を使う場合があります。",
-              "minutes": "分",
-              "sleep": "スリープ",
-              "terminal": "ターミナル",
-              "title": "アイドル状態の Agent をスリープ"
-            },
             "newWorktreeCardStyle": {
               "card": "カード",
               "cards": "カード",
@@ -36729,7 +36711,6 @@
   "taskPage": {
     "empty": {
       "noProjectsTitle": "タスクを表示できるプロジェクトがありません",
-      "noProjectsDescription": "上でプロジェクトを選択してください。GitHub または GitLab のリモートがあるプロジェクトだけが表示されます。",
       "noRemoteProjects": "GitHub または GitLab のリモートがあるプロジェクトはまだありません。",
       "noProjectsBody": "タスクは GitHub または GitLab でホストされているプロジェクトから取得されます。追加するか、上で選択してください。",
       "addProject": "プロジェクトを追加"

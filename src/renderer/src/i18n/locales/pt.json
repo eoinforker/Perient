@@ -8596,15 +8596,6 @@
         "experimental": {
           "search": {
             "0d24759f14": "experimental",
-            "agentHibernation": {
-              "agent": "agente",
-              "agents": "agentes",
-              "description": "Pare terminais de agentes ociosos em segundo plano. Sessões compatíveis retomam ao reabrir. Agentes iniciados manualmente podem usar os padrões atuais.",
-              "minutes": "minutos",
-              "sleep": "suspensão",
-              "terminal": "terminal",
-              "title": "Suspender agentes ociosos"
-            },
             "newWorktreeCardStyle": {
               "card": "cartão",
               "cards": "cartões",
@@ -9117,15 +9108,6 @@
           "9f30095d49": "Permissões do Agente"
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "Pare terminais de agentes ociosos em segundo plano após um intervalo. Reabra para retomar sessões compatíveis. Agentes iniciados pelo Ceruden mantêm suas opções de inicialização. Outros podem usar os padrões atuais. Experimental.",
-            "description": "Pare terminais de agentes ociosos em segundo plano após um intervalo. Reabra para retomar sessões compatíveis.",
-            "idleMinutesDescription": "Tempo ocioso após um agente em segundo plano terminar.",
-            "idleMinutesLabel": "Suspender após",
-            "idleMinutesSuffix": "minutos",
-            "title": "Suspender agentes ociosos",
-            "toggleLabel": "Alternar suspensão do agente"
-          },
           "ca2219fe5e": "Mostre um mascote no canto inferior direito. Use o menu do mascote na barra de status para trocá-lo, enviar uma imagem ou ocultá-lo.",
           "dd6f0a1d45": "Bichinho",
           "0e89a574ae": "Bichinho animado flutuante no canto inferior direito.",
@@ -37381,7 +37363,6 @@
   "taskPage": {
     "empty": {
       "noProjectsTitle": "Nenhum projeto para mostrar tarefas",
-      "noProjectsDescription": "Escolha um projeto acima. Só aparecem projetos com um remoto do GitHub ou GitLab.",
       "noRemoteProjects": "Nenhum dos seus projetos tem um remoto do GitHub ou GitLab ainda.",
       "noProjectsBody": "As tarefas vêm de projetos hospedados no GitHub ou GitLab. Adicione um ou escolha um acima.",
       "addProject": "Adicionar projeto"

@@ -10873,15 +10873,6 @@
           "515baa0f5c": "螢幕錄製"
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "閒置一段時間後停止背景代理程式終端機。重新開啟可恢復受支援的工作階段。由 Ceruden 啟動的代理程式會保留啟動選項，其他代理程式可能使用目前預設值。此功能為實驗性功能。",
-            "description": "閒置一段時間後停止背景代理程式終端機。重新開啟可恢復受支援的工作階段。",
-            "idleMinutesDescription": "背景代理程式完成後的閒置時間。",
-            "idleMinutesLabel": "睡眠等待時間",
-            "idleMinutesSuffix": "分鐘",
-            "title": "讓閒置代理程式進入睡眠",
-            "toggleLabel": "切換代理程式睡眠"
-          },
           "ca2219fe5e": "在右下角顯示寵物。可從狀態列寵物選單更換、上傳圖片或隱藏。",
           "dd6f0a1d45": "寵物",
           "0e89a574ae": "右下角漂浮的動畫寵物。",
@@ -13072,15 +13063,6 @@
         "experimental": {
           "search": {
             "0d24759f14": "實驗性",
-            "agentHibernation": {
-              "agent": "代理程式",
-              "agents": "代理程式",
-              "description": "停止閒置的背景代理程式終端機。重新開啟時會恢復受支援的工作階段。手動啟動的代理程式可能使用目前預設值。",
-              "minutes": "分鐘",
-              "sleep": "睡眠",
-              "terminal": "終端機",
-              "title": "讓閒置代理程式進入睡眠"
-            },
             "newWorktreeCardStyle": {
               "card": "卡片",
               "cards": "卡片",

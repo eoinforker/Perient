@@ -10898,15 +10898,6 @@
           "515baa0f5c": "Enregistrement de l'écran"
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "Arrêtez les terminaux d’agents inactifs en arrière-plan après un délai. Rouvrez-les pour reprendre les sessions compatibles. Les agents démarrés par Ceruden conservent leurs options de lancement. Les autres peuvent utiliser les réglages par défaut actuels. Expérimental.",
-            "description": "Arrêtez les terminaux d’agents inactifs en arrière-plan après un délai. Rouvrez-les pour reprendre les sessions compatibles.",
-            "idleMinutesDescription": "Durée d’inactivité après la fin d’un agent en arrière-plan.",
-            "idleMinutesLabel": "Mise en veille après",
-            "idleMinutesSuffix": "minutes",
-            "title": "Mettre les agents inactifs en veille",
-            "toggleLabel": "Activer la mise en veille des agents"
-          },
           "ca2219fe5e": "Affichez un compagnon en bas à droite. Utilisez son menu dans la barre d’état pour le changer, importer une image ou le masquer.",
           "dd6f0a1d45": "Compagnon",
           "0e89a574ae": "Compagnon animé flottant dans le coin inférieur droit.",
@@ -13102,15 +13093,6 @@
         "experimental": {
           "search": {
             "0d24759f14": "expérimental",
-            "agentHibernation": {
-              "agent": "agent",
-              "agents": "agents",
-              "description": "Arrêtez les terminaux d’agents inactifs en arrière-plan. Les sessions compatibles reprennent à leur réouverture. Les agents démarrés manuellement peuvent utiliser les réglages par défaut actuels.",
-              "minutes": "minutes",
-              "sleep": "veille",
-              "terminal": "terminal",
-              "title": "Mettre les agents inactifs en veille"
-            },
             "newWorktreeCardStyle": {
               "card": "carte",
               "cards": "cartes",
@@ -37374,7 +37356,6 @@
   "taskPage": {
     "empty": {
       "noProjectsTitle": "Aucun projet dont afficher les tâches",
-      "noProjectsDescription": "Choisissez un projet ci-dessus. Seuls les projets avec un dépôt distant GitHub ou GitLab sont listés.",
       "noRemoteProjects": "Aucun de vos projets n’a encore de dépôt distant GitHub ou GitLab.",
       "noProjectsBody": "Les tâches viennent de projets hébergés sur GitHub ou GitLab. Ajoutez-en un ou choisissez-en un ci-dessus.",
       "addProject": "Ajouter un projet"

@@ -11187,15 +11187,6 @@
           "515baa0f5c": "Screen recording"
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "Stop idle background agent terminals after a delay. Reopen to resume supported sessions. Agents started by Ceruden keep their launch options. Others may use current defaults.",
-            "description": "Stop idle background agent terminals after a delay. Reopen to resume supported sessions.",
-            "idleMinutesDescription": "Idle time after a background agent finishes.",
-            "idleMinutesLabel": "Sleep after",
-            "idleMinutesSuffix": "minutes",
-            "title": "Put idle agents to sleep",
-            "toggleLabel": "Toggle agent sleep"
-          },
           "ca2219fe5e": "Show a pet in the bottom right. Use the status bar pet menu to change it, upload an image or hide it.",
           "dd6f0a1d45": "Pet",
           "0e89a574ae": "Floating animated pet in the bottom-right corner.",
@@ -13390,15 +13381,6 @@
         "experimental": {
           "search": {
             "0d24759f14": "experimental",
-            "agentHibernation": {
-              "agent": "agent",
-              "agents": "agents",
-              "description": "Stop idle background agent terminals. Supported sessions resume when reopened. Manually started agents may use current defaults.",
-              "minutes": "minutes",
-              "sleep": "sleep",
-              "terminal": "terminal",
-              "title": "Put idle agents to sleep"
-            },
             "newWorktreeCardStyle": {
               "card": "card",
               "cards": "cards",

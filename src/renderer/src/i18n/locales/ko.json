@@ -9889,15 +9889,6 @@
           "ca2219fe5e": "오른쪽 하단에 펫을 표시합니다. 상태 표시줄의 펫 메뉴에서 변경하거나 이미지를 업로드하거나 숨길 수 있습니다.",
           "dd6f0a1d45": "애완동물",
           "0e89a574ae": "오른쪽 하단에 떠 있는 애니메이션 애완동물.",
-          "agentHibernation": {
-            "copy": "유휴 백그라운드 에이전트 터미널을 일정 시간 후 중지합니다. 다시 열면 지원되는 세션을 재개합니다. Ceruden가 시작한 에이전트는 실행 옵션을 유지합니다. 그 외에는 현재 기본값을 사용할 수 있습니다. 실험적 기능입니다.",
-            "description": "유휴 백그라운드 에이전트 터미널을 일정 시간 후 중지합니다. 다시 열면 지원되는 세션을 재개합니다.",
-            "idleMinutesDescription": "백그라운드 에이전트 완료 후 기다릴 유휴 시간입니다.",
-            "idleMinutesLabel": "절전까지",
-            "idleMinutesSuffix": "분",
-            "title": "유휴 에이전트 절전",
-            "toggleLabel": "에이전트 절전 전환"
-          },
           "nativeChat": {
             "shellEnvNamesLabel": "셸에서 전달할 변수",
             "shellEnvNamePlaceholder": "변수 이름",
@@ -12049,15 +12040,6 @@
             "051203d37c": "애완동물",
             "6b5a56ac35": "오른쪽 하단에 떠 있는 애니메이션 애완동물.",
             "87d99e634b": "애완동물",
-            "agentHibernation": {
-              "agent": "에이전트",
-              "agents": "에이전트",
-              "description": "유휴 백그라운드 에이전트 터미널을 중지합니다. 다시 열면 지원되는 세션을 재개합니다. 수동으로 시작한 에이전트는 현재 기본값을 사용할 수 있습니다.",
-              "minutes": "분",
-              "sleep": "절전",
-              "terminal": "터미널",
-              "title": "유휴 에이전트 절전"
-            },
             "newWorktreeCardStyle": {
               "card": "카드",
               "cards": "카드",
@@ -36729,7 +36711,6 @@
   "taskPage": {
     "empty": {
       "noProjectsTitle": "작업을 표시할 프로젝트가 없습니다",
-      "noProjectsDescription": "위에서 프로젝트를 선택하세요. GitHub 또는 GitLab 원격이 있는 프로젝트만 표시됩니다.",
       "noRemoteProjects": "GitHub 또는 GitLab 원격이 있는 프로젝트가 아직 없습니다.",
       "noProjectsBody": "작업은 GitHub 또는 GitLab에 호스팅된 프로젝트에서 가져옵니다. 프로젝트를 추가하거나 위에서 선택하세요.",
       "addProject": "프로젝트 추가"

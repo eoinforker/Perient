@@ -519,5 +519,13 @@
   {
     "filePath": "src/renderer/src/components/native-chat/ceruden-hud/CerudenPlanVerifyBar.tsx",
     "reason": "Prototype shown only in a component fixture; localize it when the app renders it."
+  },
+  {
+    "filePath": "src/renderer/src/components/browser-pane/saved-look/LookPieces.tsx",
+    "kind": "object-property:label",
+    "text": "px",
+    "dynamic": true,
+    "count": 1,
+    "reason": "CSS unit."
   }
 ]

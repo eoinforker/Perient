@@ -11163,15 +11163,6 @@
           "515baa0f5c": "Bildschirmaufnahme"
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "Inaktive Agenten-Terminals im Hintergrund nach einer Wartezeit stoppen. Zum Fortsetzen unterstützter Sitzungen erneut öffnen. Von Ceruden gestartete Agenten behalten ihre Startoptionen. Andere verwenden möglicherweise aktuelle Standards. Experimentell.",
-            "description": "Inaktive Agenten-Terminals im Hintergrund nach einer Wartezeit stoppen. Zum Fortsetzen unterstützter Sitzungen erneut öffnen.",
-            "idleMinutesDescription": "Inaktivitätsdauer nach Abschluss eines Hintergrundagenten.",
-            "idleMinutesLabel": "Ruhezustand nach",
-            "idleMinutesSuffix": "Minuten",
-            "title": "Inaktive Agenten in den Ruhezustand versetzen",
-            "toggleLabel": "Agenten-Ruhezustand umschalten"
-          },
           "ca2219fe5e": "Ein Haustier unten rechts anzeigen. Im Haustiermenü der Statusleiste ändern, ein Bild hochladen oder es ausblenden.",
           "dd6f0a1d45": "Haustier",
           "0e89a574ae": "Schwebendes animiertes Haustier unten rechts.",
@@ -13366,15 +13357,6 @@
         "experimental": {
           "search": {
             "0d24759f14": "experimentell",
-            "agentHibernation": {
-              "agent": "Agent",
-              "agents": "Agenten",
-              "description": "Inaktive Agenten-Terminals im Hintergrund stoppen. Unterstützte Sitzungen werden beim erneuten Öffnen fortgesetzt. Manuell gestartete Agenten verwenden möglicherweise aktuelle Standards.",
-              "minutes": "Minuten",
-              "sleep": "Ruhezustand",
-              "terminal": "Terminal",
-              "title": "Inaktive Agenten in den Ruhezustand versetzen"
-            },
             "newWorktreeCardStyle": {
               "card": "Karte",
               "cards": "Karten",
@@ -36729,7 +36711,6 @@
   "taskPage": {
     "empty": {
       "noProjectsTitle": "Keine Projekte, aus denen Aufgaben angezeigt werden können",
-      "noProjectsDescription": "Wähle oben ein Projekt aus. Nur Projekte mit einem GitHub- oder GitLab-Remote werden aufgeführt.",
       "noRemoteProjects": "Keines deiner Projekte hat bisher ein GitHub- oder GitLab-Remote.",
       "noProjectsBody": "Aufgaben kommen aus Projekten, die auf GitHub oder GitLab gehostet werden. Füge eines hinzu oder wähle oben eines aus.",
       "addProject": "Projekt hinzufügen"
