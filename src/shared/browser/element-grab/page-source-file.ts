@@ -8,10 +8,10 @@ export type PageSourcePlace = {
 /** Reads `src/App.tsx:11:7`; a drive letter's colon is not a line number. */
 export function parsePageSource(source: string): PageSourcePlace | null {
   const found = /^(.+?)(?::(\d+))?(?::(\d+))?$/.exec(source.trim())
-  const path = found?.[1]!.replace(/\\/g, '/').replace(/^\.\//, '')
-  if (!path) {
+  if (!found) {
     return null
   }
+  const path = found[1]!.replace(/\\/g, '/').replace(/^\.\//, '')
   return {
     path,
     absolute: /^(?:\/|[A-Za-z]:\/)/.test(path),
