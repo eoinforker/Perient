@@ -1,4 +1,4 @@
-import type { RuntimeTerminalAttention } from '../../../../shared/terminal/runtime/runtime-terminal-contracts'
+import type { RuntimeTerminalAttention } from '../../../../shared/terminal/runtime/runtime-terminal-attention'
 import type { CerudenRuntimeService } from '../../../runtime/ceruden-runtime'
 import type { PtyWindowHolderRegistry } from '../delivery/pty-window-holder'
 import { getPtyIpc } from '../pty-host-bindings'

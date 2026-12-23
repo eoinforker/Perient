@@ -141,6 +141,12 @@ export function normalizeLoadedGlobalSettings(
     ...migratedAutoRenameBranchFromWork,
     ...migratedPluginSystemEnabled,
     ...normalizeWslHostsDefaultOn(parsed.settings),
+    // Every profile saved the old false default, so a false from before the rollout is not a choice.
+    experimentalAgentHibernation:
+      parsed.settings?.experimentalAgentHibernationDefaultedOn === true
+        ? parsed.settings.experimentalAgentHibernation !== false
+        : true,
+    experimentalAgentHibernationDefaultedOn: true,
     ...normalizeUsageLimitAutoContinueDefaultOn(parsed.settings),
     ...migratedNestedWorkerMaxDepth,
     ...migratedTerminalCursorStyle,

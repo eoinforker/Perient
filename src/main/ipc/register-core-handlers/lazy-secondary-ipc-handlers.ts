@@ -58,6 +58,7 @@ export const MEMORY_IPC_CHANNELS = [
   'memory:getSnapshot',
   'memory:readPerfNoticeSignals',
   'memory:countHiddenBrowserPages',
+  'memory:readSystemLevel',
   'memory:resourceWindowVisible'
 ] as const
 

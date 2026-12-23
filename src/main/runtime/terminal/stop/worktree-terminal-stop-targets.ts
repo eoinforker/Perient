@@ -16,6 +16,7 @@ import {
 import { mainHoldsTerminal } from '../surface/main-pane-verdict'
 import type { ResolvedWorktree } from '../../workspaces/catalog/runtime-worktree-path-identity'
 import { PTY_CONTROLLER_LIST_TIMEOUT_MS } from '../lifecycle/pty-controller-inventory-budget'
+import { agentMayHaveRunningWork } from '../../../pty/agent-running-work'
 import { markPaneSleeping } from '../surface/pane-start-statuses'
 
 // Overlapping inventories can invalidate post-stop checks; retry within a fresh list budget before calling confirmed exits unverifiable.
@@ -74,6 +75,10 @@ export abstract class CerudenRuntimeWithStopExactTerminalsForWorktree extends Ce
     if (opts.keepHistory) {
       for (const ptyId of expected) {
         this.assertAgentSleepAdmitted(ptyId)
+        // Agent sleep names its one terminal; a workspace the user puts to sleep stops all of them.
+        if (targetOnly && (await agentMayHaveRunningWork(ptyId))) {
+          throw new Error('agent_sleep_work_running')
+        }
       }
     }
     const stoppedPtyIds: string[] = []

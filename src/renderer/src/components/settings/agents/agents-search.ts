@@ -6,6 +6,7 @@ import {
 } from './behavior/claude-subagent-navigation-copy'
 import { getAgentCatalog } from '@/lib/agent-catalog/agent-catalog'
 import { AGENT_AWAKE_SEARCH_ENTRY_ID, getAgentAwakeSearchEntry } from './behavior/agent-awake-copy'
+import { getAgentIdleSleepSearchEntry } from './behavior/agent-idle-sleep-copy'
 import {
   getKeepScreenOnSearchEntry,
   KEEP_SCREEN_ON_SEARCH_ENTRY_ID
@@ -121,6 +122,7 @@ export const AGENTS_INSTALLED_SECTION_ID = 'agents-installed'
 export const AGENT_DEFAULT_SURFACE_SECTION_ID = 'agents-default-surface'
 export const AGENT_PERMISSIONS_SECTION_ID = 'agents-permissions'
 const AGENT_WORKSPACE_TRUST_SEARCH_ENTRY_ID = 'agent-workspace-trust'
+const AGENT_IDLE_SLEEP_SEARCH_ENTRY_ID = 'agent-idle-sleep'
 const AGENT_RUNTIME_SEARCH_ENTRY_ID = 'agent-runtime'
 const CODEX_TERMINAL_SERVER_ISOLATION_SEARCH_ENTRY_ID = 'codex-terminal-server-isolation'
 const AGENT_CACHE_TIMER_DURATION_SEARCH_ENTRY_ID = 'agent-cache-timer-duration'
@@ -238,6 +240,7 @@ const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
     description: getAgentGeneratedTabTitlesDescription(),
     keywords: getAgentGeneratedTabTitlesSearchKeywords()
   },
+  { ...getAgentIdleSleepSearchEntry(), id: AGENT_IDLE_SLEEP_SEARCH_ENTRY_ID },
   getAgentAwakeSearchEntry(),
   getKeepScreenOnSearchEntry(),
   getDefaultAgentSearchEntry(),
@@ -283,6 +286,7 @@ export function getAgentsPaneSearchEntries({
   includeAgentCacheTimerDuration = false
 }: AgentsPaneSearchOptions = {}) {
   const hiddenRules: readonly (readonly [boolean, string])[] = [
+    [!includeAgentAwake, AGENT_IDLE_SLEEP_SEARCH_ENTRY_ID],
     [!includeAgentAwake, AGENT_AWAKE_SEARCH_ENTRY_ID],
     [!includeAgentAwake, KEEP_SCREEN_ON_SEARCH_ENTRY_ID],
     [!includeDeleteAgentHistory, DELETE_AGENT_HISTORY_SEARCH_ENTRY_ID],

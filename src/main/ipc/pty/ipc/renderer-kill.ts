@@ -21,6 +21,7 @@ import {
 import { ptyIdOfKillTarget } from '../../../memory/teammate-resource-usage'
 import { finishPtyShutdown, isPtyAlreadyGoneError } from '../provider/liveness'
 import { publishSyntheticExit, stopLegacyRelayBridgedPty } from '../runtime/kill'
+import { agentMayHaveRunningWork } from '../../../pty/agent-running-work'
 import type { PtyWindowHolderRegistry } from '../delivery/pty-window-holder'
 import {
   PtyExitProof,
@@ -84,11 +85,11 @@ export function installPtyKillIpcHandler(deps: PtyKillIpcDeps): void {
     }
   )
   // Agent Sleep asks before capturing anything; the kill itself still enforces it.
-  getPtyIpc().handle('pty:sleepAdmitted', (_event, args: { id: string; paneKey: string }) => {
+  getPtyIpc().handle('pty:sleepAdmitted', async (_event, args: { id: string; paneKey: string }) => {
     const terminalHandle = deps.runtime?.getTerminalHandleForPaneKey(args.paneKey) ?? null
     try {
       deps.runtime?.assertAgentSleepAdmitted(args.id)
-      return { admitted: true, terminalHandle }
+      return { admitted: !(await agentMayHaveRunningWork(args.id)), terminalHandle }
     } catch {
       return { admitted: false, terminalHandle }
     }

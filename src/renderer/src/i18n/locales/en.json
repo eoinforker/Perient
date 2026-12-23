@@ -1833,6 +1833,16 @@
       "reasoningEffort": "Reasoning effort",
       "search": {
         "duration": "duration"
+      },
+      "idleSleep": {
+        "after": "Sleep after",
+        "afterDescription": "Sooner when this computer is low on memory.",
+        "minutes": "minutes",
+        "title": "Put idle agents to sleep",
+        "description": "Free the memory of finished agents you have not looked at for a while. They pick up where they left off when you open them.",
+        "searchIdle": "idle",
+        "searchMemory": "memory",
+        "searchHibernate": "hibernate"
       }
     },
     "followSymlinkedDirectoriesKeywords": {

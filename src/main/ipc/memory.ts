@@ -3,6 +3,7 @@ import type { IpcHandleRegistrar } from './lazy-ipc-handle-group'
 import type { MemorySnapshot } from '../../shared/diagnostics/process-stats-types'
 import type { Store } from '../persistence/loading-store/store'
 import { collectMemorySnapshot } from '../memory/collector'
+import { readSystemMemoryLevel } from '../memory/system-memory-pressure'
 import { countHiddenBrowserPages, readPerfNoticeSignals } from '../perf-notices/perf-notice-signals'
 
 import {
@@ -25,6 +26,7 @@ export function registerMemoryHandlers(store: Store, ipc: IpcHandleRegistrar = i
   ipc.handle('memory:countHiddenBrowserPages', (_event, hiddenForMs: unknown) =>
     countHiddenBrowserPages(typeof hiddenForMs === 'number' ? hiddenForMs : 0)
   )
+  ipc.handle('memory:readSystemLevel', () => readSystemMemoryLevel())
   ipc.handle('memory:resourceWindowVisible', (event) =>
     isResourceWindowVisible(BrowserWindow.fromWebContents(event.sender))
   )

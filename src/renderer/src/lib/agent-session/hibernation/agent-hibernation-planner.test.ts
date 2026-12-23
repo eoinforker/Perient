@@ -333,6 +333,59 @@ describe('agent sleep planner', () => {
     }
   )
 
+  it('leaves an agent on another host awake unless that host checks what it left running', () => {
+    const onHost = (sleepChecksRunningWork?: true) =>
+      snapshot({
+        runtimeLivePtyIdsByWorktreeId: { 'wt-bg': ['pty-1'] },
+        runtimeLivenessRequiredWorktreeIds: ['wt-bg'],
+        attentionByWorktreeId: {
+          'wt-bg': { 'pty-1': { shownRemotely: false, lastInputAt: null, sleepChecksRunningWork } }
+        }
+      })
+    expect(plannedWorktrees(onHost())).toEqual([])
+    expect(plannedWorktrees(onHost(true))).toEqual(['wt-bg'])
+  })
+
+  it.each([
+    ['whose finish was only restored from disk', { restoredUnconfirmed: true }],
+    ['shared with a terminal multiplexer', { executionHost: 'shared' }]
+  ] as const)('leaves an agent awake %s', (_case, overrides) => {
+    const agentEntry = entry(overrides)
+    expect(
+      plannedPaneKeys(
+        snapshot({
+          agentStatusByPaneKey: acceptedAgentStatuses([[agentEntry.paneKey, agentEntry]])
+        })
+      )
+    ).toEqual([])
+  })
+
+  it('waits less while memory is low, but only for agents on this computer', () => {
+    const finishedAt = NOW - 11 * 60_000
+    const agentEntry = entry({ stateStartedAt: finishedAt, updatedAt: finishedAt })
+    const recent = (overrides: Partial<AgentHibernationPlannerSnapshot>) =>
+      snapshot({
+        agentStatusByPaneKey: acceptedAgentStatuses([[agentEntry.paneKey, agentEntry]]),
+        ...overrides
+      })
+    expect(plannedWorktrees(recent({ memoryLevel: 'none' }))).toEqual([])
+    expect(plannedWorktrees(recent({ memoryLevel: 'moderate' }))).toEqual(['wt-bg'])
+    expect(
+      plannedWorktrees(
+        recent({
+          memoryLevel: 'critical',
+          runtimeLivePtyIdsByWorktreeId: { 'wt-bg': ['pty-1'] },
+          runtimeLivenessRequiredWorktreeIds: ['wt-bg'],
+          attentionByWorktreeId: {
+            'wt-bg': {
+              'pty-1': { shownRemotely: false, lastInputAt: null, sleepChecksRunningWork: true }
+            }
+          }
+        })
+      )
+    ).toEqual([])
+  })
+
   it('does not select layout-only stale PTYs without runtime liveness', () => {
     expect(
       plannedWorktrees(
@@ -394,7 +447,12 @@ describe('agent sleep planner', () => {
         agentStatusByPaneKey: acceptedAgentStatuses(
           Object.entries({ [`tab-1:${LEAF}`]: entry(), [onB.paneKey]: onB })
         ),
-        attentionByWorktreeId: { 'wt-b': { 'terminal-1': attention } }
+        attentionByWorktreeId: {
+          'wt-bg': {
+            'terminal-1': { shownRemotely: false, lastInputAt: null, sleepChecksRunningWork: true }
+          },
+          'wt-b': { 'terminal-1': { ...attention, sleepChecksRunningWork: true } }
+        }
       })
 
     expect(plannedWorktrees(twoHosts({ shownRemotely: true, lastInputAt: null }))).toEqual([

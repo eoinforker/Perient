@@ -14,7 +14,7 @@ import type { WriteSettlement } from '../../../../shared/terminal/pty/lifecycle/
 import type { RuntimeTerminalDriverState } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import { addListenerToMap } from './terminal-listener-map'
 import { notifyRuntimeListeners } from '../../events/runtime-listener-delivery'
-import type { RuntimeTerminalAttention } from '../../../../shared/terminal/runtime/runtime-terminal-contracts'
+import type { RuntimeTerminalAttention } from '../../../../shared/terminal/runtime/runtime-terminal-attention'
 import type { RuntimeTerminalBufferSnapshot } from '../records/runtime-terminal-state-records'
 import { AUTHORITATIVE_TERMINAL_SNAPSHOT_TIMEOUT_MS } from '../output/provider-snapshot-budget'
 import { assertTerminalInputWithinLimitWithYield } from '../input/terminal-send-payload'
@@ -114,7 +114,9 @@ export abstract class CerudenRuntimeWithNotifyRemoteTerminalViewPresenceChanged 
       shownRemotely:
         this.getDriver(ptyId).kind === 'mobile' ||
         this.terminalViewSubscribers.isShownRemotely(ptyId),
-      lastInputAt: this.terminalRunFacts.readLastDrivingInputAt(ptyId)
+      lastInputAt: this.terminalRunFacts.readLastDrivingInputAt(ptyId),
+      // A host with its own window sleeps its own agents: a client can't see what is open there.
+      sleepChecksRunningWork: !this.authoritativeWindowId
     }
   }
 

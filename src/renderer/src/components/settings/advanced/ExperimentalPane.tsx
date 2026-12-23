@@ -3,7 +3,7 @@ import { Label } from '../../ui/label'
 import { Switch } from '../../ui/switch'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
-import { SettingsGroup, SettingsGroupNestedRows } from '../section-layout/SettingsGroup'
+import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { matchesSettingsSearch } from '../search/settings-search'
 import {
   getExperimentalSearchEntry,
@@ -11,7 +11,6 @@ import {
   type OptInOnlyExperimentVisibility
 } from './experimental-search'
 import { HiddenExperimentalGroup } from './HiddenExperimentalGroup'
-import { NumberField } from '../form-controls/SettingsFormControls'
 import { useTranslate } from '@/i18n/use-translate'
 import { AgentDashboardExperimentalSetting } from '../../dashboard/settings/AgentDashboardExperimentalSetting'
 import { EphemeralVmsExperimentalSetting } from '../virtual-machines/recipes/EphemeralVmsExperimentalSetting'
@@ -28,13 +27,6 @@ import {
   useHostSetting,
   useSettingsHostLabel
 } from '../host-scope/use-host-setting'
-import {
-  MAX_AGENT_HIBERNATION_IDLE_MS,
-  MIN_AGENT_HIBERNATION_IDLE_MS,
-  getEffectiveAgentHibernationIdleMs
-} from '@/lib/agent-session/hibernation/agent-hibernation-planner'
-
-const MS_PER_MINUTE = 60 * 1000
 
 type ExperimentalPaneProps = {
   settings: GlobalSettings
@@ -60,9 +52,6 @@ export function ExperimentalPane({
   const showAgentDashboard =
     optInOnlyExperimentRows.agentDashboard &&
     matchesSettingsSearch(searchQuery, [getExperimentalSearchEntry().agentDashboard])
-  const showAgentHibernation = matchesSettingsSearch(searchQuery, [
-    getExperimentalSearchEntry().agentHibernation
-  ])
   const showSharedCodexServers =
     sharedCodexServersSettingAvailable() &&
     matchesSettingsSearch(searchQuery, [getExperimentalSearchEntry().sharedCodexServers])
@@ -103,11 +92,6 @@ export function ExperimentalPane({
     !hostScope.available ||
     slackQuestionCards.setting.state !== 'ready' ||
     slackQuestionCards.readOnly
-  const agentHibernationEnabled = settings.experimentalAgentHibernation === true
-  // Use the planner’s clamped millisecond value/default while editing minutes.
-  const agentHibernationIdleMinutes = Math.round(
-    getEffectiveAgentHibernationIdleMs(settings.agentHibernationIdleMs) / MS_PER_MINUTE
-  )
 
   return (
     <div className="space-y-10">
@@ -145,79 +129,6 @@ export function ExperimentalPane({
                 }}
               />
             </div>
-          </SearchableSetting>
-        ) : null}
-
-        {showAgentHibernation ? (
-          <SearchableSetting
-            title={t(
-              'auto.components.settings.ExperimentalPane.agentHibernation.title',
-              'Put idle agents to sleep'
-            )}
-            description={t(
-              'auto.components.settings.ExperimentalPane.agentHibernation.description',
-              'Stop idle background agent terminals after a delay. Reopen to resume supported sessions.'
-            )}
-            keywords={getExperimentalSearchEntry().agentHibernation.keywords}
-            className="space-y-3 py-3"
-            id="experimental-agent-hibernation"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="min-w-0 shrink space-y-0.5">
-                <Label>
-                  {t(
-                    'auto.components.settings.ExperimentalPane.agentHibernation.title',
-                    'Put idle agents to sleep'
-                  )}
-                </Label>
-                <p className="text-xs text-muted-foreground">
-                  {t(
-                    'auto.components.settings.ExperimentalPane.agentHibernation.copy',
-                    'Stop idle background agent terminals after a delay. Reopen to resume supported sessions. Agents started by Ceruden keep their launch options. Others may use current defaults. Experimental.'
-                  )}
-                </p>
-              </div>
-              <Switch
-                checked={agentHibernationEnabled}
-                aria-label={t(
-                  'auto.components.settings.ExperimentalPane.agentHibernation.toggleLabel',
-                  'Toggle agent sleep'
-                )}
-                onCheckedChange={() =>
-                  updateSettings({
-                    experimentalAgentHibernation: !agentHibernationEnabled
-                  })
-                }
-              />
-            </div>
-            {agentHibernationEnabled ? (
-              <SettingsGroupNestedRows className="space-y-3">
-                <NumberField
-                  className="py-0"
-                  label={t(
-                    'auto.components.settings.ExperimentalPane.agentHibernation.idleMinutesLabel',
-                    'Sleep after'
-                  )}
-                  description={t(
-                    'auto.components.settings.ExperimentalPane.agentHibernation.idleMinutesDescription',
-                    'Idle time after a background agent finishes.'
-                  )}
-                  value={agentHibernationIdleMinutes}
-                  min={MIN_AGENT_HIBERNATION_IDLE_MS / MS_PER_MINUTE}
-                  max={MAX_AGENT_HIBERNATION_IDLE_MS / MS_PER_MINUTE}
-                  step={1}
-                  suffix={t(
-                    'auto.components.settings.ExperimentalPane.agentHibernation.idleMinutesSuffix',
-                    'minutes'
-                  )}
-                  onChange={(minutes) =>
-                    updateSettings({
-                      agentHibernationIdleMs: minutes * MS_PER_MINUTE
-                    })
-                  }
-                />
-              </SettingsGroupNestedRows>
-            ) : null}
           </SearchableSetting>
         ) : null}
 
