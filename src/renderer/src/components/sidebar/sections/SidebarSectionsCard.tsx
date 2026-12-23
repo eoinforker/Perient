@@ -48,16 +48,13 @@ function useSidebarSectionsWelcomeDue(): boolean {
     (s) => selectOtherOneTimeTipShown(s, 'sidebar-sections')
   )
   const sidebarOpen = useAppStoreKey('sidebarOpen')
-  // The card reaches past the sidebar, so over a page or a file it would cover what is being read.
   const workspacesShown = useAppStoreKey('activeView', (view) => view === 'terminal')
-  const readingFile = useAppStoreKey('activeTabType', (type) => type === 'editor')
   return (
     unanswered &&
     settled &&
     hasProjects &&
     sidebarOpen &&
     workspacesShown &&
-    !readingFile &&
     !busy &&
     !cardNoteOpen &&
     !otherTipShown &&
@@ -84,7 +81,7 @@ export function SidebarSectionsCard(): React.JSX.Element | null {
     void appStoreActions.updateSettings({ sidebarSectionsIntroSeen: true })
   }
   return (
-    <WorktreeCardsIntroPanel besideList labelledBy={HEADING_ID} onEscape={dismiss}>
+    <WorktreeCardsIntroPanel besideList inList labelledBy={HEADING_ID} onEscape={dismiss}>
       <p id={HEADING_ID} className="text-[13px] font-semibold leading-snug">
         {t('sidebar.sections.welcomeTitle', 'Meet Threads')}
       </p>
@@ -94,7 +91,7 @@ export function SidebarSectionsCard(): React.JSX.Element | null {
           'Every conversation in one list, with the ones waiting on you first. Keep it, or show only the lists you use.'
         )}
       </p>
-      <div className="mt-3 flex justify-end gap-2">
+      <div className="mt-3 flex flex-wrap justify-end gap-2">
         <Button type="button" variant="ghost" size="sm" onClick={dismiss}>
           {t('sidebar.sections.notNow', 'Not now')}
         </Button>
