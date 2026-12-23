@@ -142,7 +142,7 @@ function PieceEditor({
         </PopoverTrigger>
       </span>
       <PopoverContent align="end" className="w-64">
-        <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 text-xs">
+        <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 p-3 text-xs">
           <TokenChoice
             label={t('browser.savedLook.fill', 'Fill')}
             value={piece.fill}

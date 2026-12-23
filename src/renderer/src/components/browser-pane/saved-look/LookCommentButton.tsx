@@ -53,7 +53,7 @@ export function LookCommentButton({
         </PopoverTrigger>
       </span>
       <PopoverContent align="end" className="w-72">
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 p-3">
           <p className="text-xs font-medium">{label}</p>
           {own.map(({ id, text: note }) => (
             <div key={id} className="flex items-start gap-1 rounded-md bg-muted py-1 pr-1 pl-2">

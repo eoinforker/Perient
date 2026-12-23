@@ -81,7 +81,7 @@ function ShadowLayers({
     { key: 'spread', label: t('browser.savedLook.spread', 'Spread'), min: -200, max: 200 }
   ]
   return (
-    <ol className="flex flex-col gap-3">
+    <ol className="flex flex-col gap-3 p-3">
       {shadow.layers.map((layer, at) => {
         const update = (change: Partial<Layer>): void =>
           onChange(
