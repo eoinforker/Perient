@@ -18,7 +18,7 @@ import {
 } from './waiting-panes-tracker'
 import { isHostListAgentPane } from '../terminal/records/pty-audience'
 
-export { summarizeBotNeedsYouCounts, type CachedBotSubtotal } from './bot-badge-inputs'
+export { type CachedBotSubtotal } from './bot-badge-inputs'
 export { WaitingPanesTracker } from './waiting-panes-tracker'
 
 export type NeedsYouBadgeSource = BotBadgeSource & {

@@ -346,5 +346,3 @@ export default function ImportedWorktreesVisibilityLine({
     </section>
   )
 }
-
-export type { ImportedWorktreesVisibilityLineProps }

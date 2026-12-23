@@ -21,8 +21,7 @@ import {
 import { emitEndedTurn } from './local-turn-reply-queue'
 
 import { chatTurnFor, conversationOwnsTurn, leadOf } from './external-conversation-turn-state'
-export { conversationOwnsTurn, leadOf }
-export { conversationWorking } from './external-conversation-turn-state'
+export { conversationOwnsTurn }
 
 /**
  * Chats' turn events: starts from the lead's state on the status row; prompts and ends from the host's

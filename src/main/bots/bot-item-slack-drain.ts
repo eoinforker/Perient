@@ -15,10 +15,7 @@ import {
 import { executeOpenIntent, executeTerminalIntent } from './bot-item-slack-drain-step'
 import type { BotItemSlackIntentRecord } from './bot-item-slack-origin'
 
-export type {
-  BotItemSlackDrainDeps,
-  SlackDrainUnlinkedBinding
-} from './bot-item-slack-drain-confirm'
+export type { BotItemSlackDrainDeps } from './bot-item-slack-drain-confirm'
 
 const unrefTimer = (fn: () => void, ms: number): TimerHandle => {
   const t = setTimeout(fn, ms)

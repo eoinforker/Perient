@@ -21,12 +21,7 @@ import {
   sameFeedAgentStatusEntries
 } from './bot-feed-home-status-projection'
 
-export {
-  agentStatusEntryFromSessionSummary,
-  botHomeFeedAgentStatusEntries,
-  EMPTY_FEED_AGENT_STATUS_ENTRIES,
-  rankBotFeedHomeStatus
-}
+export { agentStatusEntryFromSessionSummary, rankBotFeedHomeStatus }
 
 const EMPTY_HOME_FLAGS_MAP: ReadonlyMap<string, AgentPaneActivityFlags> = new Map()
 const NO_SUBSCRIBE = (): (() => void) => () => {}

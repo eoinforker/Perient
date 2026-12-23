@@ -3,10 +3,7 @@ import {
   RuntimeAgentDetectionNeedsServerUpdateError,
   type NestedSshAgentDetection
 } from './runtime-agent-detection-request'
-export {
-  callRuntimeAgentDetection,
-  RuntimeAgentDetectionNeedsServerUpdateError
-} from './runtime-agent-detection-request'
+export { RuntimeAgentDetectionNeedsServerUpdateError } from './runtime-agent-detection-request'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import { RuntimeRpcCallError } from '@/runtime/rpc/calls/runtime-rpc-result'

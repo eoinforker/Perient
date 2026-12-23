@@ -20,8 +20,6 @@ import {
   type DismissalRecordEntry
 } from './mobile-notification-dismissal-entries'
 
-export type { DeliveredNotificationRecord } from './mobile-notification-dismissal-entries'
-
 const DATABASE_FILE = 'mobile-notification-dismissals.db'
 // Earlier builds rewrote this whole file per alert; it is imported once, then removed.
 const LEGACY_FILE = 'mobile-notification-dismissals.json'

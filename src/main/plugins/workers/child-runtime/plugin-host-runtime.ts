@@ -22,13 +22,8 @@ import {
   type PluginError,
   type PluginRequest
 } from '../../../../shared/plugins/frames/plugin-protocol'
-import {
-  createPanelHandlerFailure,
-  toWorkerErrorMessage,
-  type PluginHostCallError
-} from './plugin-host-call-errors'
+import { createPanelHandlerFailure, toWorkerErrorMessage } from './plugin-host-call-errors'
 
-export type { PluginHostCallError }
 import {
   pluginDataChangedSchema,
   pluginWorkerPanelRequestParamsSchema

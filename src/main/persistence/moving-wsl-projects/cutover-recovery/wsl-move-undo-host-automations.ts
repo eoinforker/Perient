@@ -45,13 +45,6 @@ export type WslMoveHostAutomationPorts = {
   flushHere: () => Promise<void>
 }
 
-/** Every automation the move carried, whatever its state here or on the host. */
-export function wslMoveMovedAutomationIds(move: {
-  manifest: { payload: { dormantState?: { automations?: readonly { id: string }[] } } }
-}): string[] {
-  return (move.manifest.payload.dormantState?.automations ?? []).map(({ id }) => id)
-}
-
 /** The copies here whose `enabled` differs from the user's choice. */
 export function wslMoveLocalAutomationStateUpdates(
   localAutomations: readonly Pick<Automation, 'id' | 'enabled'>[],

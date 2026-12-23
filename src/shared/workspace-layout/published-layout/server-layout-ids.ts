@@ -197,10 +197,6 @@ export function serverEditorFileId(
   return file ? ownedEditorFileId(file.filePath, worktreeId, undefined) : fileId
 }
 
-export function serverEditorEntityId(entityId: string, layout: PublishedWorkspaceLayout): string {
-  return serverEditorFileId(entityId, layout.worktreeId, layout.editorFiles)
-}
-
 function desktopPane(
   pane: PublishedPane,
   hostTabId: string,

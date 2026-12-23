@@ -298,19 +298,6 @@ function useOutfitFile<T>(file: OutfitFile<T> | null): T | null | undefined {
   )
 }
 
-/** `outfit`'s layers and large art, read now (for a picture drawn once); undefined when either read failed. */
-export async function readBotOutfitArt(
-  outfit: BotAvatarOutfit
-): Promise<{ layers: BotOutfitLayers; large: BotOutfitLargeArt } | undefined> {
-  const layers = layerFile(outfit)
-  const large = largeArtFile(outfit)
-  if (!layers || !large) {
-    return undefined
-  }
-  const [layerValue, largeValue] = await Promise.all([layers.readOnce(), large.readOnce()])
-  return layerValue && largeValue ? { layers: layerValue, large: largeValue } : undefined
-}
-
 /** `outfit`'s layers, read when first worn: undefined until they arrive, null for no outfit. */
 export function useBotOutfitLayers(
   outfit: BotAvatarOutfit | null

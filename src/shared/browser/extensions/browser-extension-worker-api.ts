@@ -25,9 +25,6 @@ export const BROWSER_EXTENSION_CONTENT_SCRIPT_FILE = 'ceruden-content-script-api
 /** The extension's own manifest, kept so a later shim or Ceruden update can rewrite from it. */
 export const BROWSER_EXTENSION_ORIGINAL_MANIFEST_FILE = 'ceruden-original-manifest.json'
 
-/** Body of every POST; `request` is a BrowserExtensionInvokeRequest for calls, absent for events. */
-export type BrowserExtensionWorkerRequestBody = { token: string; request?: unknown }
-
 // Why an escape: undefined is the lone ESCAPE, and a real string starting with it gains one more,
 // so no extension string can decode as undefined.
 const ESCAPE = '\u0000'

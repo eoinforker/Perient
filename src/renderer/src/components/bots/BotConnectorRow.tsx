@@ -27,11 +27,7 @@ import {
 } from './bot-connector-row-parts'
 import { BotConnectorPageRow } from './BotConnectorPageRow'
 
-export {
-  ConnectorStatus,
-  type BotConnectorActions,
-  type BotConnectorFix
-} from './bot-connector-row-parts'
+export { ConnectorStatus, type BotConnectorFix } from './bot-connector-row-parts'
 
 /**
  * A row's header and what a click opens; connector rows, Tools and Skills fill it. In a connector

@@ -30,16 +30,13 @@ import {
   trackAdmission
 } from './primary-state-write-behind'
 import { notifyWorkspaceSessionOperationEnded } from '../workspace-sessions/workspace-session-write-listeners'
-import {
-  MAX_DURABLE_MUTATION_BATCH_APPLY_MS,
-  MAX_DURABLE_MUTATION_BATCH_SIZE
-} from './durable-mutation-batch'
+import { MAX_DURABLE_MUTATION_BATCH_SIZE } from './durable-mutation-batch'
 import {
   executeSingleDurableMutation,
   type DurableMutationBatchRunner
 } from './durable-mutation-single'
 
-export { MAX_DURABLE_MUTATION_BATCH_APPLY_MS, MAX_DURABLE_MUTATION_BATCH_SIZE }
+export { MAX_DURABLE_MUTATION_BATCH_SIZE }
 
 const primaryStateWriteOperationsContext = Symbol('PrimaryStateWriteOperations')
 export class PrimaryStateWriteOperations {

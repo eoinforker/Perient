@@ -6,14 +6,6 @@ import {
 
 const AWS_ROLE_ARN_RE = /^arn:aws(?:-[a-z]+)?:iam::(\d{12}):role\/(.+)$/
 
-export function extractAwsAccountIdFromRoleArn(roleArn: string | undefined): string | undefined {
-  if (!roleArn) {
-    return undefined
-  }
-  const match = AWS_ROLE_ARN_RE.exec(roleArn.trim())
-  return match?.[1]
-}
-
 export function extractAwsRoleName(roleArn: string | undefined): string | undefined {
   if (!roleArn) {
     return undefined
@@ -24,10 +16,6 @@ export function extractAwsRoleName(roleArn: string | undefined): string | undefi
   }
   const segments = match[2].split('/').filter(Boolean)
   return segments.at(-1)
-}
-
-export function isValidAwsAccountId(value: string): boolean {
-  return /^\d{12}$/.test(value.trim())
 }
 
 /** Generates a least-privilege AWS IAM permissions policy for reading secrets in Secrets Manager. */

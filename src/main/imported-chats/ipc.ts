@@ -13,14 +13,6 @@ import { showSingleFlightOpenDialog } from '../ipc/dialogs/single-flight-open-di
 import type { IpcHandleRegistrar } from '../ipc/lazy-ipc-handle-group'
 import { createImportedChatsStore, type ImportedChatsStore } from './store'
 
-export const IMPORTED_CHATS_IPC_CHANNELS = [
-  'aiVault:pickAndImportChats',
-  'aiVault:importChatsFromText',
-  'aiVault:listImportedChats',
-  'aiVault:readImportedChat',
-  'aiVault:deleteImportedChat'
-] as const
-
 const IMPORT_DIALOG_FILTERS = [
   {
     name: 'Chat Exports',

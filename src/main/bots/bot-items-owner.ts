@@ -24,7 +24,6 @@ import {
   type BotItemWriteOutcome
 } from './bot-items-input'
 import { ownerStatusShouldWake, type BotItemOwnerStatusInput } from './bot-item-passive-wake'
-export type { BotItemOwnerStatusInput }
 import { eventRecordOf } from './bot-items-rows'
 import type { BotItemSlackAnswerGuard } from './bot-item-answer-format'
 import { assertBotItemOwnerQuestionTarget } from './bot-item-slack-answer-sql'
@@ -42,8 +41,6 @@ export type BotItemOwnerSnoozeInput = {
   /** Null brings the items back. */
   until: number | null
 }
-
-export type { BotItemSlackAnswerGuard }
 
 export class BotItemsOwner extends BotItemsWrites {
   /** `images` were admitted and claimed on the host first; attachments alone make a comment.

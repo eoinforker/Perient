@@ -18,11 +18,10 @@ import { requestJsonAtBase, type GiteaRequestOptions } from './api-request'
 import {
   getGiteaAuthConfig,
   giteaApiBaseUrlForRepo,
-  giteaAuthHeadersForBaseUrl,
-  normalizeGiteaApiBaseUrl
+  giteaAuthHeadersForBaseUrl
 } from './auth-config'
 
-export { giteaAuthHeadersForBaseUrl, normalizeGiteaApiBaseUrl }
+export { giteaAuthHeadersForBaseUrl }
 
 // Forgejo may spend several seconds loading reviewers for one pulls page.
 const PULL_REQUEST_LIST_TIMEOUT_MS = 15_000

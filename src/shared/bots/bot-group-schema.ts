@@ -16,7 +16,6 @@ export {
   BotGroupLatestSchema,
   BotGroupPeerScopeSchema,
   BotGroupRemoteBotsSchema,
-  BotGroupRemoteMemberSchema,
   BotGroupReplyMode,
   BotGroupSchema,
   BotGroupThreadName,
@@ -26,7 +25,6 @@ export {
   type BotGroupMember,
   type BotGroupPeerScope,
   type BotGroupRemoteMember,
-  type BotGroupThread,
   type LegacyBotGroup
 } from './bot-group-record-schema'
 

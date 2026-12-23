@@ -40,7 +40,6 @@ export type ParsedCron = {
 }
 
 export type ParsedSchedule = ParsedRrule | ParsedCron
-export type { CronParseOptions }
 
 const DAY_CODES: readonly string[] = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA']
 const WEEKDAY_CODES = ['MO', 'TU', 'WE', 'TH', 'FR'] as const

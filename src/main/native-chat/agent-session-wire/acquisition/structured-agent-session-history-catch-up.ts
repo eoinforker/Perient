@@ -17,7 +17,6 @@ export {
   HISTORY_CATCH_UP_MAX_BYTES,
   HISTORY_CATCH_UP_MAX_OPERATIONS,
   createHistoryCatchUpBatch,
-  type ExpectedHistoryItem,
   type HistoryCatchUpBatchEntry,
   type HistoryCatchUpPlan
 } from './structured-agent-session-history-catch-up-batch'

@@ -60,11 +60,6 @@ export type ConnectorTelegramState = {
   bots: ConnectorTelegramBotStatus[]
 }
 
-/** Contract with `ceruden-cloud-connector` `POST /v1/telegram/pairings`. */
-export type TelegramPairingStartRequest = {
-  botName: string
-}
-
 export type TelegramPairingStartResponse = {
   pairingId: string
   suggestedUsername: string

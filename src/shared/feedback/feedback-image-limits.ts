@@ -8,6 +8,3 @@ export const MAX_FEEDBACK_IMAGE_TOTAL_BYTES = 4 * 1024 * 1024
 
 // One screenshot may spend the total budget; separate this limit to name an oversized file.
 export const MAX_FEEDBACK_IMAGE_BYTES = 4 * 1024 * 1024
-
-// 413 uniquely identifies host body-size rejection; other attachment failures include filter 403 or unsupported 415.
-export const FEEDBACK_PAYLOAD_TOO_LARGE_STATUS = 413

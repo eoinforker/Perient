@@ -19,14 +19,12 @@ export {
 } from './worktree-identity-metadata-removal'
 export {
   getAllWorktreeMetaForHost,
-  listAllWorktreeMetaEntries,
-  type WorktreeMetaHostEntry
+  listAllWorktreeMetaEntries
 } from './worktree-host-meta-projection'
 export {
   setWorktreeMetaBatchForHost,
   setWorktreeMetaForHost
 } from './worktree-identity-metadata-write'
-export { migrateLegacyWorktreeMetadata, type MetadataRuntime }
 
 /** Migrate only this host's locator alias; local moves cannot rewrite another host's paths. */
 export function migrateWorktreeMetadataLocator(

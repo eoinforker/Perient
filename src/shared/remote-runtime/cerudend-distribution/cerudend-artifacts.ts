@@ -61,9 +61,6 @@ export const cerudendNodeRuntimeRelativePath = (
   ...cerudendNodeRuntimeExecutable(target).split('/')
 ]
 
-/** N-API level the slot addons are built for; equals SLOT_NAPI_VERSION in the prebuild script. */
-export const CERUDEND_ADDON_NAPI_VERSION = 8
-
 export const CERUDEND_NODE_PTY_DIR = 'node_modules/node-pty'
 export const CERUDEND_CLI_ENTRY_FILENAME = 'out/cli/index.js'
 export const CERUDEND_CLI_PACKAGE_FILENAME = 'out/package.json'

@@ -284,4 +284,4 @@ beforeEach(() => {
   mocks.store.runtimeStatusByEnvironmentId = new Map()
 })
 
-export { mocks, hostMocks }
+export { mocks }

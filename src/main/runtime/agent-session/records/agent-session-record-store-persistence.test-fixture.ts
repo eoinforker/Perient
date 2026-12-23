@@ -176,20 +176,3 @@ function readPersisted(db: Database.Database): PersistedTestAgentSessionStore {
   }
   return persisted
 }
-
-/** Compare committed text to prove a value/action never changed disk state. */
-export async function readPersistedTestAgentSessionStoreText(
-  stateDirectory: string
-): Promise<string> {
-  return JSON.stringify(await readPersistedTestAgentSessionStore(stateDirectory))
-}
-
-/** Simulate older-build or disk changes outside the open store. */
-export async function editPersistedTestAgentSessionStore(
-  stateDirectory: string,
-  edit: (persisted: PersistedTestAgentSessionStore) => void
-): Promise<void> {
-  const persisted = await readPersistedTestAgentSessionStore(stateDirectory)
-  edit(persisted)
-  await withTestAgentSessionDatabase(stateDirectory, (db) => writePersisted(db, persisted))
-}

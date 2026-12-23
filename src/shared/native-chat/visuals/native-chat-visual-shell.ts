@@ -3,12 +3,11 @@
 import { PANEL_DESIGN_TOKEN_ALLOWLIST } from '../../plugins/frames/plugin-panel-design-tokens'
 import { NATIVE_CHAT_VISUAL_CSP, nativeChatVisualIsolatedCsp } from './native-chat-visual-csp'
 import { nativeChatVisualThemeCss, type NativeChatVisualTheme } from './native-chat-visual-theme'
-export { nativeChatVisualThemeCss, type NativeChatVisualTheme } from './native-chat-visual-theme'
+export { type NativeChatVisualTheme } from './native-chat-visual-theme'
 
 export {
   NATIVE_CHAT_VISUAL_CDN_ORIGINS,
   NATIVE_CHAT_VISUAL_CSP,
-  NATIVE_CHAT_VISUAL_HOST_CSP,
   nativeChatVisualIsolatedCsp
 } from './native-chat-visual-csp'
 

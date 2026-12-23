@@ -2,11 +2,7 @@ import type { WebContents } from 'electron'
 import { localBrowserProfileIdForSession } from '../browser/sessions/profiles/browser-session-local-profile'
 import type { BrowserPasswordStore } from './browser-password-store'
 import { getBrowserPasswordVault } from './browser-password-vaults'
-export {
-  browserPasswordSettings,
-  setBrowserPasswordSettingsSource,
-  type BrowserPasswordSettings
-} from './browser-password-settings-source'
+export { browserPasswordSettings } from './browser-password-settings-source'
 
 export function browserPasswordVaultFor(browserProfileId: string): BrowserPasswordStore {
   return getBrowserPasswordVault(browserProfileId)

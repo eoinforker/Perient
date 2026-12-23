@@ -6,8 +6,7 @@ import { computeAgentSessionPayloadFingerprint } from '../../../../../shared/age
 import type { AgentJournalMessageItem } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 import type {
   AgentSessionMutationEnvelope,
-  AgentSessionStatusEvent,
-  AgentSessionSubscribeEvent
+  AgentSessionStatusEvent
 } from '../../../../../shared/agent-session/agent-session-wire'
 import type { AgentChildWorkView } from '../../../../../shared/agent-status/child-work/agent-status-child-work-view'
 import type { AgentSessionRecordStore } from '../../../../runtime/agent-session/records/agent-session-record-store'
@@ -108,31 +107,6 @@ export function restTestSend(
       })
     }
   }
-}
-
-export function readerSaw(events: readonly AgentSessionSubscribeEvent[]) {
-  const items = events.flatMap((event) =>
-    event.type === 'batch' ? event.batch.items : event.type === 'end' ? [] : event.page.items
-  )
-  const submissions = events.flatMap((event) =>
-    event.type === 'batch' ? event.batch.submissions : []
-  )
-  return {
-    texts: items.flatMap((item) =>
-      item.body.kind === 'message'
-        ? item.body.blocks.flatMap((block) => (block.type === 'text' ? [block.text] : []))
-        : []
-    ),
-    submissions
-  }
-}
-
-export function collectSubscriber(): {
-  events: AgentSessionSubscribeEvent[]
-  emit: (event: AgentSessionSubscribeEvent) => void
-} {
-  const events: AgentSessionSubscribeEvent[] = []
-  return { events, emit: (event) => events.push(event) }
 }
 
 export async function createRestTestRig(
@@ -237,12 +211,4 @@ export async function foundRestTestChat(rig: RestTestRig): Promise<void> {
     throw new Error(`send refused: ${sent.refusal.code}`)
   }
   await vi.waitFor(() => expect(rig.adapter.dispatch).toHaveBeenCalled())
-}
-
-export function sweepOnce(host: StructuredAgentSessionHost): Promise<void> {
-  return host.collaboratorsForTests().lifetime.idleSweep.tick()
-}
-
-export function sweepTicks(count = 6): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, SWEEP_INTERVAL_MS * count))
 }

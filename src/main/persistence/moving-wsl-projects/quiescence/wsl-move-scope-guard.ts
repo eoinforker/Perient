@@ -68,10 +68,6 @@ export function loadWslMoveFence(userDataPath: string): void {
   }
 }
 
-export function isWslMoveFenceLoaded(): boolean {
-  return loaded !== null
-}
-
 /** False before the load or while the journal is unreadable: no row's move state is known then. */
 export function isWslMoveFenceReadable(): boolean {
   return loaded?.view.readable === true

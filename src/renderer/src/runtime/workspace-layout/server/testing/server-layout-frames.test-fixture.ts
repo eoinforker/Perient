@@ -240,19 +240,6 @@ export function createFakeLayoutStreams() {
 
 export const settle = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
 
-/** What a reattach or an emptied workspace would change: tab ids, groups and pane bindings. */
-export function treeOf(state: AppState, key: string) {
-  const tabIds = (state.tabsByWorktree[key] ?? []).map((tab) => tab.id)
-  return {
-    tabIds,
-    unifiedIds: (state.unifiedTabsByWorktree[key] ?? []).map((tab) => tab.id),
-    groups: (state.groupsByWorktree[key] ?? []).map((group) => [group.id, group.tabOrder]),
-    bindings: Object.fromEntries(
-      tabIds.map((id) => [id, state.terminalLayoutsByTabId[id]?.ptyIdsByLeafId])
-    )
-  }
-}
-
 export type Server = {
   environmentId: string
   runtimeId: string

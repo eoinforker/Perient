@@ -43,8 +43,6 @@ import {
 } from './bot-items-viewport'
 import { listOwner, type BotItemsListMembers, type ListOwner } from './bot-items-list-owner'
 
-export type { BotItemsListMembers }
-
 const foldId = (id: BotItemGroupId): BotPanelFoldId => `items-${id}`
 
 export type BotItemsListProps = {

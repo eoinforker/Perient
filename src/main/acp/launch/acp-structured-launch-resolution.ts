@@ -41,7 +41,6 @@ export { acpProcessEnvironment } from './acp-launch-invocation'
 export type {
   AcpLaunchInvocation,
   AcpLaunchInvocationDeps,
-  AcpLaunchSettings,
   AcpStructuredLaunch,
   AcpStructuredLaunchPartDeps
 } from './acp-launch-invocation'

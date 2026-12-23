@@ -24,12 +24,7 @@ import {
   TIDY_UP_REPLACED_BLOCK,
   TIDY_UP_TARGET_FACTS
 } from './bot-memory-tidy-up'
-export {
-  corroborateMemoryStatements,
-  evaluateMemoryTidyGovernance,
-  shouldRunMemoryTidy
-} from './ceruden-bot-governance'
-export type { TidyUpDraftGovernanceOptions } from './ceruden-bot-governance-types'
+export { shouldRunMemoryTidy } from './ceruden-bot-governance'
 import { evaluateTidyDraftGovernance } from './ceruden-bot-governance-hooks'
 import type { TidyUpDraftGovernanceOptions } from './ceruden-bot-governance-types'
 export const TIDY_UP_TOPIC_NAME = /^[a-z0-9][a-z0-9-]{0,39}$/

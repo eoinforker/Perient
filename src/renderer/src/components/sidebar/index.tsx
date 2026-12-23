@@ -11,7 +11,6 @@ import { useThreadGroupCollapse } from './sections/use-thread-group-collapse'
 import SidebarNav from './chrome/SidebarNav'
 import { ScopedWindowSidebarHost } from './chrome/TabWindowSidebarHost'
 import { SidebarResizeSeam } from './chrome/SidebarResizeSeam'
-export { WORKTREE_SIDEBAR_RESIZE_HANDLE_CLASS_NAME } from './chrome/SidebarResizeSeam'
 import {
   isBotWindow,
   isProjectWindow,

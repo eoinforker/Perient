@@ -8,14 +8,7 @@ import {
 } from './linear-graphql-client'
 import { recoverLinearQuery } from './linear-request-recovery'
 
-export {
-  AuthenticationLinearError,
-  LinearClient,
-  LinearError,
-  parseLinearError,
-  type LinearClientOptions,
-  type LinearTeamHandle
-}
+export { AuthenticationLinearError, LinearClient, LinearError, type LinearTeamHandle }
 
 export type LinearSdkModule = {
   LinearClient: typeof LinearClient

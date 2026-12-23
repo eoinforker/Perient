@@ -24,18 +24,13 @@ import {
 
 export {
   RuntimeAccessEndpointSchema,
-  PublicRuntimeAccessEndpointSchema,
-  RuntimeEnvironmentSourceSchema,
   RuntimeSshTunnelLinkSchema,
-  CerudendSshDeploymentLinkSchema,
-  CerudendDeploymentLinkSchema,
   RuntimeSshAccessLinkSchema,
   RuntimeSshAccessOperationSchema,
   PersistedRuntimeEnvironmentSchema,
   KnownRuntimeEnvironmentSchema,
   RuntimeEnvironmentStoreSchema,
   getPreferredLoopbackRuntimePort,
-  type PublicRuntimeAccessEndpoint,
   type RuntimeEnvironmentSource,
   type RuntimeSshTunnelLink,
   type CerudendSshDeploymentLink,

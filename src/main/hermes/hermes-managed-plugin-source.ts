@@ -9,11 +9,7 @@ import {
   SHARED_TOOL_PROCESS_SESSION_ID_PATTERN
 } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import { NATIVE_CHAT_SCRATCH_DIR_ENV } from '../native-chat/conversation-files/native-chat-scratch-env'
-import {
-  buildHermesSessionEnvPythonSnippet,
-  HERMES_VISUALS_PROMPT_SECTION_ID
-} from './hermes-managed-plugin-session-env'
-export { HERMES_VISUALS_PROMPT_SECTION_ID }
+import { buildHermesSessionEnvPythonSnippet } from './hermes-managed-plugin-session-env'
 
 export const HERMES_PLUGIN_NAME = 'ceruden-status'
 export const HERMES_PLUGIN_MARKER = 'Managed by Ceruden. Do not edit; changes may be overwritten.'

@@ -19,14 +19,6 @@ export function stubRuntimeEnvironmentBridge(bridge: RuntimeEnvironmentBridgeStu
   vi.stubGlobal('window', { api: { runtimeEnvironments: bridge } })
 }
 
-/** Every web browser create asks main for its placement, so a `call`-only bridge fails the create. */
-export function stubBrowserCreateRuntimeEnvironmentBridge(
-  call: unknown,
-  prepareBrowserClientHostPlacement: unknown = vi.fn().mockResolvedValue({ kind: 'server' })
-): void {
-  stubRuntimeEnvironmentBridge({ call, prepareBrowserClientHostPlacement })
-}
-
 export type RuntimeSubscriptionRecorder = {
   subscribe: Mock<
     (args: unknown, callbacks: RecordedRuntimeSubscriptionCallbacks) => Promise<unknown>

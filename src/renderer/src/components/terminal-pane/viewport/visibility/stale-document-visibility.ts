@@ -11,13 +11,9 @@ import {
   isStaleOverrideActive,
   isWindowEffectivelyVisible,
   notifyRecoveryListeners,
-  type StaleVisibilityRecoveryEvent,
   type StaleVisibilityRecoveryListener,
-  type StaleVisibilityRecoveryReason,
   type WindowVisibilityState
 } from './stale-document-visibility-state'
-
-export type { StaleVisibilityRecoveryEvent, StaleVisibilityRecoveryReason }
 
 export const isWindowNativelyHidden = (): boolean =>
   getWindowVisibilityState().nativeWindowShown === false

@@ -19,18 +19,11 @@ import {
   resolveWindowsAntigravityPromptDirectories,
   scheduleWindowsAntigravityPromptSweep,
   sweepStaleWindowsAntigravityPromptFiles,
-  WINDOWS_ANTIGRAVITY_PROMPT_DIR_NAME,
   WINDOWS_ANTIGRAVITY_PROMPT_FILE_PREFIX,
   WINDOWS_ANTIGRAVITY_PROMPT_STALE_MS
 } from './windows-antigravity-prompt-file-tracker'
 
-export {
-  discardWindowsAntigravityPromptFile,
-  sweepStaleWindowsAntigravityPromptFiles,
-  WINDOWS_ANTIGRAVITY_PROMPT_DIR_NAME,
-  WINDOWS_ANTIGRAVITY_PROMPT_FILE_PREFIX,
-  WINDOWS_ANTIGRAVITY_PROMPT_STALE_MS
-}
+export { sweepStaleWindowsAntigravityPromptFiles, WINDOWS_ANTIGRAVITY_PROMPT_STALE_MS }
 
 /** Windows agy corrupts bracketed pastes past 4,096 UTF-16 code units; keep margin below it (#53937). */
 export const WINDOWS_ANTIGRAVITY_PASTE_MAX_UTF16_UNITS = 4_000

@@ -43,7 +43,6 @@ export {
   captureAgentSessionRecordInputs,
   captureStructuredWorkerReadInputs,
   createStructuredWorkerReadContext,
-  type StructuredWorkerAuthority,
   type StructuredWorkerReadContext
 }
 

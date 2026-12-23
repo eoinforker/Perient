@@ -11,11 +11,10 @@ import { isMainLayoutCacheOracleEnabled } from './layout-cache-oracle-gate'
 import { verifyMainOwnedSessionRowsState } from './terminal-surface-oracle'
 import {
   createMainRowExternalChangeReader,
-  hasLiveBrowserGuest,
-  type ExternalRowChangeDeps
+  hasLiveBrowserGuest
 } from './main-owned-session-row-external-changes'
 
-export { createMainRowExternalChangeReader, type ExternalRowChangeDeps }
+export { createMainRowExternalChangeReader }
 
 function sameInputs(left: readonly unknown[], right: readonly unknown[]): boolean {
   return left.length === right.length && left.every((input, index) => input === right[index])

@@ -9,7 +9,6 @@ import type {
   BrowserSessionProfile,
   BrowserSessionProfileSource
 } from '../workspaces/browser-workspace-types'
-import type { BROWSER_UNAVAILABLE_ERROR_CODE } from '../../remote-runtime/session-graph/runtime-session-contracts'
 import type {
   BrowserScreencastAgentCursorResult,
   BrowserScreencastClipboardWriteResult,
@@ -33,20 +32,10 @@ import type {
 export type {
   BrowserFileChooserAnswerResult,
   BrowserFileChooserRequest,
-  BrowserScreencastAgentCursorResult,
-  BrowserScreencastClipboardWriteResult,
-  BrowserScreencastContextMenuResult,
-  BrowserScreencastDialogClosedResult,
   BrowserScreencastDialogResult,
   BrowserScreencastDownloadResult,
   BrowserScreencastDriverResult,
-  BrowserScreencastEndResult,
-  BrowserScreencastErrorResult,
-  BrowserScreencastFileChooserResult,
-  BrowserScreencastPagePromptClosedResult,
-  BrowserScreencastPagePromptResult,
   BrowserScreencastPointer,
-  BrowserScreencastPointerResult,
   BrowserScreencastPrintResult,
   BrowserScreencastViewportUpdatedResult,
   BrowserScreencastViewportUpdateFailedResult
@@ -323,24 +312,3 @@ export type BrowserTabCreateResult = {
   /** Layout owner: the frame that shows the created tab; older hosts omit it. */
   frameSeq?: number
 }
-
-export type BrowserErrorCode =
-  | typeof BROWSER_UNAVAILABLE_ERROR_CODE
-  | 'browser_command_unavailable'
-  | 'browser_profile_unavailable'
-  | 'browser_screencast_unavailable'
-  | 'browser_certificate_trust_unavailable'
-  | 'browser_no_tab'
-  | 'browser_tab_not_found'
-  | 'browser_tab_closed'
-  | 'browser_tab_changed'
-  | 'browser_owner_unavailable'
-  | 'browser_stale_ref'
-  | 'browser_ref_not_found'
-  | 'browser_navigation_failed'
-  | 'browser_element_not_interactable'
-  | 'browser_eval_error'
-  | 'browser_cdp_error'
-  | 'browser_debugger_detached'
-  | 'browser_timeout'
-  | 'browser_error'

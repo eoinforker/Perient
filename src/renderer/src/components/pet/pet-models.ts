@@ -10,7 +10,7 @@ import {
   type BundledPetId
 } from './pet-model-ids'
 
-export { DEFAULT_PET_ID, GREMLIN_PET_ID, OPENCODE_PET_ID, isBundledPetId, type BundledPetId }
+export { isBundledPetId }
 
 export type BundledPet = {
   id: BundledPetId

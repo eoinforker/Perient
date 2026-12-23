@@ -20,12 +20,7 @@ import {
   type CachedWorktreeHost
 } from './twin-repo-route-token'
 
-export {
-  cachedWorktreeHostId,
-  diffTwinRouteListingTokens,
-  twinRepoRouteListingToken,
-  type CachedWorktreeHost
-}
+export { diffTwinRouteListingTokens, twinRepoRouteListingToken, type CachedWorktreeHost }
 
 type TwinRepoStore = Pick<RuntimeStore, 'getWorkspaceSession' | 'getWorkspaceSessionHostIds'>
 

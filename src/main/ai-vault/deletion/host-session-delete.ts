@@ -32,8 +32,7 @@ import {
 
 export {
   configureRemoteAiVaultSessionDelete,
-  removeAiVaultSessionPathPermanently,
-  type HostAiVaultSessionDeleteDeps
+  removeAiVaultSessionPathPermanently
 } from './ai-vault-remote-delete-registry'
 
 /** A paired client's delete: never trust its host stamp, only this host's own files. */

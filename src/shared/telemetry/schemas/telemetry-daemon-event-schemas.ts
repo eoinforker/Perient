@@ -44,14 +44,12 @@ import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 
 export {
   daemonStartFailedSchema,
-  runtimeRpcStartErrorClassSchema,
   runtimeRpcStartFailedSchema,
   remoteOutboundBudgetCloseSchema,
   mainThreadHangDetectedSchema,
   codexTrustGrantSchema,
   settingsChangedSchema,
   profileStateAuthoritySelectedSchema,
-  hookInstallAgentSchema,
   agentHookInstallFailedSchema,
   agentHookUnattributedSchema,
   agentHookTransportBlockedSchema,

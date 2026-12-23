@@ -32,8 +32,6 @@ import {
   wslDrivePathUnderRoots
 } from '../../wsl/filesystem/wsl-automount-root'
 
-export type { ProjectRuntimeGitRouterStore }
-
 /** The `.git` entry at or above a folder: a main checkout's directory or a worktree's link file. */
 export type DotGitReader = (folder: string) => { root: string; gitdir: string | null } | null
 

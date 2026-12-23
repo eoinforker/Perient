@@ -170,14 +170,3 @@ export function registerLocalLogTailHandlers(
     }
   })
 }
-
-export function closeAllLocalLogTailWatchers(): void {
-  for (const owner of senderOwners.values()) {
-    closeSenderWatches(owner)
-  }
-}
-
-/** Test-only: verifies tab/window teardown does not retain native watchers. */
-export function getActiveLocalLogTailWatcherCount(): number {
-  return tailWatches.size
-}

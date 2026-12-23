@@ -29,8 +29,7 @@ import { invalidateRootsWithReadFailures } from './session-search-antigravity-pr
 
 export {
   AntigravityWorkspaceSearchCache,
-  antigravityMetadataFingerprint,
-  antigravityWorkspaceFingerprint
+  antigravityMetadataFingerprint
 } from './session-search-antigravity-workspace-cache'
 
 const CWD_UPDATE_BATCH_SIZE = 500

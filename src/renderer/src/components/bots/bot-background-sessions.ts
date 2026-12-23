@@ -25,11 +25,8 @@ import {
 import {
   botSessionStandIn,
   NO_BOT_BACKGROUND_SESSIONS,
-  projectBotSessions,
-  type BotStandInOwnership
+  projectBotSessions
 } from './bot-background-session-stand-in'
-
-export { botSessionStandIn, type BotStandInOwnership }
 
 /** This app's own host's bots, whose tabless sessions its own status feed lists. */
 function readBots(): readonly Bot[] {

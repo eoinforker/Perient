@@ -70,21 +70,3 @@ export function createMockStore(overrides: Record<string, unknown> = {}): MockAc
     ...overrides
   }
 }
-
-/** The startup command each created tab was published with, keyed by the created tab's id. */
-export function createdTabStartups(store: MockActivationStore): Record<string, unknown> {
-  const startups: Record<string, unknown> = {}
-  store.createTab.mock.calls.forEach((call, index) => {
-    const result = store.createTab.mock.results[index]
-    const options = call[3]
-    if (
-      result?.type === 'return' &&
-      options &&
-      typeof options === 'object' &&
-      'pendingStartup' in options
-    ) {
-      startups[result.value.id] = options.pendingStartup
-    }
-  })
-  return startups
-}

@@ -70,12 +70,7 @@ import {
   mergeWindowOwnershipPorts
 } from './window-ownership-validation'
 
-export {
-  INITIAL_ROWS_WAIT_TIMEOUT_MS,
-  QUIESCE_RELEASE_TIMEOUT_MS,
-  TARGET_READY_TIMEOUT_MS,
-  type WindowOwnershipServiceOptions
-}
+export { type WindowOwnershipServiceOptions }
 
 export class WindowOwnershipService {
   private ports: WindowOwnershipPorts

@@ -8,8 +8,6 @@ import { NativeChatPaneFileDropSurface } from './attachments/intake/NativeChatPa
 import { NativeChatTabTranscriptScope } from './native-chat-transcript-scope'
 import { NativeChatWorkersProvider } from './native-chat-workers-context'
 
-export type { NativeChatViewProps } from './native-chat-view-types'
-
 export default function NativeChatView(props: NativeChatViewProps): React.JSX.Element {
   return (
     <NativeChatPaneFileDropSurface className="relative flex h-full min-h-0 min-w-0 w-full">

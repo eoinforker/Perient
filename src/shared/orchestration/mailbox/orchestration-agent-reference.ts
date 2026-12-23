@@ -39,9 +39,3 @@ export function agentReferenceToken(reference: OrchestrationAgentReference): str
 export function agentReferenceNote(label: string, address: string): string {
   return `[Ceruden agent "${label}": ${address} — message it with ceru orchestration send --to ${address} --subject '<topic>' --body '<message>']`
 }
-
-export function terminalAgentReference(reference: OrchestrationAgentReference): string | null {
-  return isPublicOrchestrationAddress(reference.address)
-    ? `${printableAgentLabel(reference.label)}${AGENT_REFERENCE_MARK}${reference.address}) `
-    : null
-}

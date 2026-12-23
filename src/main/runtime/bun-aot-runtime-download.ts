@@ -15,11 +15,10 @@ import {
   RETRY_BACKOFF_MS,
   streamBinaryWithRetries,
   throwIfAborted,
-  waitForRetryDelay,
-  type BunAotDownloadErrorCode
+  waitForRetryDelay
 } from './bun-aot-runtime-stream'
 
-export { BunAotDownloadError, type BunAotDownloadErrorCode }
+export { BunAotDownloadError }
 
 export function sanitizeBunAotTelemetryErrorCode(error: unknown): string {
   if (error instanceof BunAotDownloadError) {

@@ -14,8 +14,7 @@ export {
   wslMappedDriveDistroForPath,
   wslMappedDriveLastKnownShare,
   wslMappedDriveLastKnownWslShare,
-  type WslMappedDriveAnswer,
-  type WslMappedDriveLookup
+  type WslMappedDriveAnswer
 } from './wsl-mapped-drive-last-known-read'
 
 type Known = Omit<WslMappedDriveAnswer, 'letter'>

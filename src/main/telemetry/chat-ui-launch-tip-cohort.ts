@@ -3,8 +3,6 @@ import { resolveConsent } from './consent'
 import { getFeatureTipSeenId } from '../../shared/feature-education/feature-tips'
 import type { ChatUiLaunchTipCohort } from '../../shared/telemetry/telemetry-settings-types'
 
-export type { ChatUiLaunchTipCohort }
-
 // Decided once per launch, so the tip and its telemetry read the same consent; contributor builds never set it.
 let deferredForConsent = false
 

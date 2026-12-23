@@ -199,17 +199,3 @@ export async function createAdversarialHarness(): Promise<AdversarialHarness> {
     seedTabs: { localTab1, localTab2, remoteTab1 }
   }
 }
-
-export function snapshotAll(harness: AdversarialHarness) {
-  const disk = harness.readDiskState()
-  return {
-    memoryLocal: normalizeDynamicFields(harness.store.getWorkspaceSession(LOCAL_HOST)),
-    memoryRemote: normalizeDynamicFields(harness.store.getWorkspaceSession(REMOTE_HOST)),
-    heldLocal: normalizeDynamicFields(harness.store.getHeldLayouts(LOCAL_HOST) ?? {}),
-    heldRemote: normalizeDynamicFields(harness.store.getHeldLayouts(REMOTE_HOST) ?? {}),
-    frameLocal: normalizeDynamicFields(harness.frames.layouts.get(LOCAL_WS) ?? null),
-    frameRemote: normalizeDynamicFields(harness.frames.layouts.get(REMOTE_WS) ?? null),
-    diskLocal: normalizeDynamicFields(disk.workspaceSession),
-    diskRemote: normalizeDynamicFields(disk.workspaceSessionsByHostId?.[REMOTE_HOST])
-  }
-}

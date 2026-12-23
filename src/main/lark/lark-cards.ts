@@ -20,8 +20,7 @@ export {
   buildStatusCard,
   serializedCardByteLength,
   type LarkCard2,
-  type LarkCardStep,
-  type LarkSettledStatusKind
+  type LarkCardStep
 } from './lark-progress-cards'
 
 export type LarkCardButtonOption = {

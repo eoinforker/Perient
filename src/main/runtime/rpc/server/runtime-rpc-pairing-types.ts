@@ -65,8 +65,6 @@ export type CerudenRuntimeRpcServerOptions = {
   methods?: readonly RpcAnyMethodDeclaration[]
 }
 
-export type { PairingOfferUnavailableReason }
-
 export type PairingOfferUnavailable = {
   available: false
   reason: PairingOfferUnavailableReason

@@ -27,10 +27,8 @@ import {
   type ZoneEntry
 } from './diff-comment-view-zone-entry'
 import type { DiffCommentLineRange, DiffCommentLineTarget } from './diff-comment-line-range'
-import { useDiffCommentDraftZone, type DiffCommentDraft } from './diff-comment-draft-zone'
+import { useDiffCommentDraftZone } from './diff-comment-draft-zone'
 import { appStoreActions } from '@/store/actions'
-
-export type { DiffCommentDraft }
 
 type DecoratorArgs = {
   captureCreateComment?: boolean

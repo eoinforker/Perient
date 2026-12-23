@@ -43,11 +43,6 @@ export function subscribeAppStoreWithStatuses(
 
 const retainedStatusesByView = new WeakMap<AppStateView, RuntimeStatuses>()
 
-/** Freezes the host statuses a retained view shows, captured with its app state snapshot. */
-export function retainRuntimeStatusesForView(view: AppStateView, statuses: RuntimeStatuses): void {
-  retainedStatusesByView.set(view, statuses)
-}
-
 /** Host statuses as a view sees them: frozen for a retained view, live for the app store. */
 export function readRuntimeStatusesForView(view: AppStateView): RuntimeStatuses {
   return retainedStatusesByView.get(view) ?? view.getState().runtimeStatusByEnvironmentId

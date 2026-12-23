@@ -13,12 +13,6 @@ const ROLE_HEADINGS: Readonly<Record<ImportedChatRole, string>> = {
   system: 'System'
 }
 
-const textEncoder = new TextEncoder()
-
-export function utf8ByteLength(value: string): number {
-  return textEncoder.encode(value).byteLength
-}
-
 function sanitizeHeadingText(value: string): string {
   let out = ''
   for (let i = 0; i < value.length; i++) {

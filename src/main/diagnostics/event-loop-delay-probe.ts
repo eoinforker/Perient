@@ -23,13 +23,7 @@ import {
   resetSyncCalls
 } from './main-sync-calls'
 
-export {
-  createEventLoopStallSummary,
-  type EventLoopIdleTicks,
-  type EventLoopPowerSource,
-  type EventLoopStallSummaryOptions,
-  type EventLoopStallWindow
-}
+export { createEventLoopStallSummary, type EventLoopPowerSource, type EventLoopStallWindow }
 
 export const EVENT_LOOP_DELAY_PROBE_ENV = 'CERUDEN_EVENT_LOOP_DELAY_PROBE'
 /** Appended in the process's userData directory, one line per window. */

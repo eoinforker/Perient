@@ -39,13 +39,6 @@ export function useNativeChatRestartOffer(enabled: boolean, store = localNativeC
     store.getNativeChatRestartOffer
   )
 }
-export function useNativeChatRestartResuming(store = localNativeChatRestartStore) {
-  return useSyncExternalStore(
-    store.subscribe,
-    store.getNativeChatRestartResuming,
-    store.getNativeChatRestartResuming
-  )
-}
 export function useNativeChatRestartRun(store = localNativeChatRestartStore) {
   return useSyncExternalStore(
     store.subscribe,
@@ -124,11 +117,4 @@ export async function loadNativeChatLaunchOffer(
   if (autoResume && !hostContinues) {
     await store.continueNativeChatRestartOffer(launchResumeSessionIds(offered), 'launch')
   }
-}
-
-export function _resetNativeChatRestartOffer(): void {
-  launch = undefined
-  terminalWorkersOffered = false
-  offeredListeners.clear()
-  localNativeChatRestartStore._resetNativeChatRestartOffer()
 }
