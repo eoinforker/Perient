@@ -1,4 +1,4 @@
-import { Terminal } from '@xterm/headless'
+import type { Terminal } from '@xterm/headless'
 
 // Drain fresh-spawn/reattach microtask chains before IPC assertions (docs/mobile-prefer-renderer-scrollback.md).
 export async function flushAsyncTicks(count = 6): Promise<void> {

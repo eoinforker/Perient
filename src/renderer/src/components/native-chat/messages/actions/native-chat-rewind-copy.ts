@@ -1,7 +1,7 @@
 import { translate } from '@/i18n/i18n'
 import { nativeChatRewindOutcomeUnknownCopy } from './native-chat-rewind-outcome-unknown-copy'
 import type { AgentSessionRewindCheckpointUnavailableReason } from '../../../../../../shared/agent-session/lifecycle/rewind/agent-session-rewind'
-import { type AgentSessionRewindNotice } from '../../../../../../shared/agent-session/lifecycle/rewind/agent-session-rewind-request'
+import type { AgentSessionRewindNotice } from '../../../../../../shared/agent-session/lifecycle/rewind/agent-session-rewind-request'
 
 const copy = {
   unsupported: () =>

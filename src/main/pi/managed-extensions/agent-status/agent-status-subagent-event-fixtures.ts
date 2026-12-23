@@ -1,6 +1,6 @@
 import { vi } from 'vitest'
 
-import { type AgentStatusExtensionHarness } from './agent-status-extension-test-harness'
+import type { AgentStatusExtensionHarness } from './agent-status-extension-test-harness'
 
 // Event shapes and orderings mirror traces recorded from pi-subagents 0.71.0.
 export const WORKFLOW = 'workflow-1'

@@ -7,7 +7,7 @@ import {
   botLookAroundLine,
   type BotSettingsLineWords
 } from '../../../../shared/bots/bot-settings-row-lines'
-import { type BotTidyUp } from '../../../../shared/bots/bot-tidy-up'
+import type { BotTidyUp } from '../../../../shared/bots/bot-tidy-up'
 import { botToolsLine } from '../../../../shared/bots/bot-tool-labels'
 
 const none = (): string => translate('bots.settingsPage.none', 'None')

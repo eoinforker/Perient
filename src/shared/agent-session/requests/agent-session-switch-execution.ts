@@ -1,4 +1,4 @@
-import { type AgentSessionWireRefusal } from '../failures/agent-session-wire-refusals'
+import type { AgentSessionWireRefusal } from '../failures/agent-session-wire-refusals'
 
 export type AgentSessionSwitchResult =
   | {

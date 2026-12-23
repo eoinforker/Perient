@@ -12,7 +12,6 @@ export type AgentCliUpdateCardMemory = {
 }
 
 const NO_MEMORY: AgentCliUpdateCardMemory = { closedAt: 0, seen: [] }
-let memoryWriteRev = 0
 const listeners = new Set<(memory: AgentCliUpdateCardMemory) => void>()
 
 const onStorage = (event: StorageEvent): void => {
@@ -22,7 +21,6 @@ const onStorage = (event: StorageEvent): void => {
   if (event.key !== null && event.key !== STORAGE_KEY) {
     return
   }
-  memoryWriteRev += 1
   const next = readAgentCliUpdateCardMemory()
   for (const listener of listeners) {
     listener(next)
@@ -57,7 +55,6 @@ export function readAgentCliUpdateCardMemory(): AgentCliUpdateCardMemory {
 }
 
 export function writeAgentCliUpdateCardMemory(memory: AgentCliUpdateCardMemory): void {
-  memoryWriteRev += 1
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(memory))
   } catch {

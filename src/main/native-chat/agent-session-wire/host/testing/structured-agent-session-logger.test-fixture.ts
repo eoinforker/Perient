@@ -1,6 +1,6 @@
-import {
-  type StructuredAgentSessionLogFields,
-  type StructuredAgentSessionLogger
+import type {
+  StructuredAgentSessionLogFields,
+  StructuredAgentSessionLogger
 } from '../structured-agent-session-logger'
 
 export type RecordedStructuredAgentSessionLog = {

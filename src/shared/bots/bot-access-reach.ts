@@ -8,7 +8,7 @@ import {
 } from '../agent-launch/permissions/agent-chat-permission-mode'
 import { chatAsksNoApprovals } from '../agent-launch/permissions/agent-chat-permission-support'
 import type { Bot } from '../bot-types'
-import { type BotAccessCopyId } from './bot-access-copy'
+import type { BotAccessCopyId } from './bot-access-copy'
 import type { GoogleAccountView } from '../google/google-connect-types'
 import type { GoogleService } from '../google/google-scopes'
 

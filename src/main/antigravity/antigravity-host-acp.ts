@@ -119,19 +119,10 @@ const compatibilityChecks = new Map<string, HostCheck>()
 
 class IncompatibleHostAcp extends Error {}
 
-let answersRevision = 0
-const answerListeners = new Set<() => void>()
-
-function answersChanged(): void {
-  answersRevision += 1
-  answerListeners.forEach((listener) => listener())
-}
-
 /** After agy's login changes, the next check asks again instead of trusting the last answer. */
 export function forgetAntigravityHostAcpChecks(): void {
   loginChecks.clear()
   clearAntigravityHostAcpVersions()
-  answersChanged()
 }
 
 type ProbeInput = Pick<
@@ -265,13 +256,6 @@ export async function checkAntigravityHostAcp(
   if (sessions) {
     setLatestAntigravityHostAcpCheck(invocationKey, check)
   }
-  // A first answer or a changed one retires choices made without it.
-  const previous = cached?.answer ?? Promise.resolve(null)
-  void Promise.all([previous, check.answer]).then(([before, after]) => {
-    if (before !== after) {
-      answersChanged()
-    }
-  })
   return check.answer
 }
 

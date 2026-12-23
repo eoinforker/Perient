@@ -42,8 +42,6 @@ export type ManagedRuntimeInstallationDeps = {
 
 type Run = { id: string; controller: AbortController; committed: boolean } & AutomaticRunFlags
 
-let releasesRevision = 0
-
 type ReleaseChangeListener = (agent: string, releaseChanged: boolean) => void
 const releaseChangeListeners = new Set<ReleaseChangeListener>()
 export function onManagedRuntimeReleasesChanged(listener: ReleaseChangeListener): () => void {
@@ -244,7 +242,6 @@ export class ManagedRuntimeInstallation {
       if (settles) {
         // Reread the disk now so onRelease learns the outcome even when no client is watching.
         void this.status(false).catch(() => {})
-        releasesRevision += 1
         const releaseChanged = patch.phase === 'succeeded' || operation.kind === 'remove'
         releaseChangeListeners.forEach((listener) => listener(this.agent, releaseChanged))
       }

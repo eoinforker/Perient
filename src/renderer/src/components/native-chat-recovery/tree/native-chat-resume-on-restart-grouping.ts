@@ -1,5 +1,5 @@
 import type { AgentSessionWorkspaceKind } from '../../../../../shared/agent-session/lifecycle/agent-session-record'
-import { type ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
+import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import {
   restartActivityOnlyWaitsOnPerson,
   type AgentSessionRestartActivity

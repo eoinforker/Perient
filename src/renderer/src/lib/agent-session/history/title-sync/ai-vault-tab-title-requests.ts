@@ -4,7 +4,7 @@ import {
 } from '../../../../../../shared/ai-vault/contracts/ai-vault-session-title'
 import type { AppState } from '@/store/types'
 import { createAgentPaneConversationIndex } from '../../identity/pane-agent-conversation-index'
-import { type AgentPaneConversation } from '../../identity/pane-agent-conversations'
+import type { AgentPaneConversation } from '../../identity/pane-agent-conversations'
 import { aiVaultTitleRequestKey } from './ai-vault-tab-title-freshness'
 
 export type AiVaultTitleRequest = AgentPaneConversation<AiVaultSessionTitle['agent']>

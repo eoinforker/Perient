@@ -8,7 +8,7 @@ import {
 import { agentJournalLinkageFields } from '../../../../shared/agent-session/journal/agent-session-journal-producer'
 import { journalItemOwnerFence } from '../projection/journal-item-provenance'
 import type { JournalReducerState } from '../projection/journal-reducer'
-import { type JournalItemRow } from '../durable-rows/journal-row-schema'
+import type { JournalItemRow } from '../durable-rows/journal-row-schema'
 import { boundRunningToolOutput } from '../item-lifecycle/journal-payload-bounds'
 import { turnEndAfterStop } from '../context-epochs/journal-stop-turn-end'
 import { nextJournalItemRevision } from '../projection/journal-item-revision'

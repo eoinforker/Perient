@@ -1,4 +1,4 @@
-import { projectStructuredAgentSessionStatusState } from '../../../shared/agent-session/view/structured-agent-session-projection'
+import type { projectStructuredAgentSessionStatusState } from '../../../shared/agent-session/view/structured-agent-session-projection'
 import type { AgentSessionFailureFact } from '../../../shared/agent-session/failures/agent-session-failure'
 
 export type JournalStatusState = ReturnType<typeof projectStructuredAgentSessionStatusState> & {

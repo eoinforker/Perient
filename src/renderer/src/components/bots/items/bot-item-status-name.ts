@@ -1,4 +1,4 @@
-import { type Translate } from '@/i18n/use-translate'
+import type { Translate } from '@/i18n/use-translate'
 import type { BotItemStatus } from '../../../../../shared/bots/bot-items'
 import { botItemStatusName } from '../../../../../shared/bots/bot-item-status-name'
 

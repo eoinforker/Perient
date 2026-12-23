@@ -8,7 +8,7 @@ import type { McpHttpServerConfig, McpStdioServerConfig } from '@anthropic-ai/cl
 import { readFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { type BotInheritedTool, type BotToolServer } from '../../shared/bot-tools'
+import type { BotInheritedTool, BotToolServer } from '../../shared/bot-tools'
 import {
   isWindowsAbsolutePathLike,
   normalizeRuntimePathForComparison

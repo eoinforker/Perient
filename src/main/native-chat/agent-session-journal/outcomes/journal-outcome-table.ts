@@ -3,7 +3,7 @@ import {
   detachJournalNativePrefix,
   restoreJournalNativeState
 } from '../input-order/journal-input-conversion'
-import { type JournalReducerState } from '../projection/journal-reducer'
+import type { JournalReducerState } from '../projection/journal-reducer'
 import { JournalOutcomeFold } from './journal-outcome-codec'
 import type { JournalOutcomeSource } from './journal-outcome-format'
 import type Database from '../../../sqlite/sync-database'

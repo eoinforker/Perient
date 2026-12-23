@@ -7,7 +7,7 @@ import type {
   AgentSessionRecord,
   AgentSessionExecutionLocation
 } from '../../../../../shared/agent-session/lifecycle/agent-session-record'
-import { structuredAgentSessionSendBody } from '../../../../../shared/agent-session/requests/structured-agent-session-send-mutation'
+import type { structuredAgentSessionSendBody } from '../../../../../shared/agent-session/requests/structured-agent-session-send-mutation'
 import {
   attachFingerprintFields,
   type AgentSessionAttachParams

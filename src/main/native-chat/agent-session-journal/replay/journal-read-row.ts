@@ -1,4 +1,4 @@
-import { type JournalRow } from '../durable-rows/journal-row-schema'
+import type { JournalRow } from '../durable-rows/journal-row-schema'
 
 /** In-process change index only; the public wire still contains items and submissions. */
 export type JournalOutcomeReadRow = {

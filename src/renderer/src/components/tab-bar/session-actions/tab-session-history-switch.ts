@@ -7,7 +7,7 @@ import {
   resolvePaneAgentConversation,
   resolvePaneLastAgentConversation
 } from '../../../lib/agent-session/identity/pane-agent-conversations'
-import { type AiVaultSession } from '../../../../../shared/ai-vault/contracts/ai-vault-types'
+import type { AiVaultSession } from '../../../../../shared/ai-vault/contracts/ai-vault-types'
 import {
   LOCAL_EXECUTION_HOST_ID,
   parseExecutionHostId,
@@ -24,7 +24,7 @@ import { agentForksConversations } from '../../../../../shared/agent-launch/star
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
 import type { AgentType } from '../../../../../shared/agent-status/contracts/agent-status-types'
 import { resolveAiVaultTargetWorkspacePath } from '../../right-sidebar/ai-vault/session-actions/ai-vault-session-launch-target'
-import { type AiVaultSessionListRequest } from '../../right-sidebar/ai-vault/scanning/ai-vault-session-list-request'
+import type { AiVaultSessionListRequest } from '../../right-sidebar/ai-vault/scanning/ai-vault-session-list-request'
 import { resolveAiVaultPanelSessionListRequest } from '../../right-sidebar/ai-vault/scanning/ai-vault-panel-session-list-request'
 import { resolveAiVaultHostScopeDefaults } from '../../right-sidebar/ai-vault/scope/ai-vault-host-scope'
 import { getAiVaultResumeWorkspaceExecutionHostId } from '@/lib/agent-session/resume/history/ai-vault-resume-target'

@@ -4,7 +4,7 @@ import {
   savedRewindKeys,
   type AgentSessionRewindRecord
 } from '../../../../shared/agent-session/lifecycle/rewind/agent-session-rewind'
-import { parseAgentJournalItemKey } from '../../../../shared/agent-session/journal/agent-session-journal-item-key'
+import type { parseAgentJournalItemKey } from '../../../../shared/agent-session/journal/agent-session-journal-item-key'
 import type { AgentSessionJournal } from '../../agent-session-journal/journal-store'
 import type {
   JournalRewindCut,
