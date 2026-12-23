@@ -385,6 +385,13 @@
     "count": 1
   },
   {
+    "filePath": "src/shared/bots/governance/run-policy.ts",
+    "kind": "object-property:message",
+    "text": "overrides must be an object",
+    "dynamic": false,
+    "count": 1
+  },
+  {
     "filePath": "src/shared/bots/bot-sidebar-view.ts",
     "kind": "object-property:label",
     "text": "Manual",
