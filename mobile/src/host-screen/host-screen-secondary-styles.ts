@@ -12,8 +12,11 @@ export const hostScreenSecondaryStylesSheet = themedStyleSheet((colors) => ({
     backgroundColor: colors.borderSubtle,
     marginLeft: WORKTREE_ROW_LAYOUT.textInset
   },
-  optionSectionGap: {
+  optionFirstGap: {
     height: spacing.xs
+  },
+  optionSectionGap: {
+    height: spacing.lg
   },
   optionGroup: {
     marginBottom: spacing.md

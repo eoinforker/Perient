@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native'
 import { feedback, radii, spacing, typography, type } from '../../theme/mobile-theme'
 import { themedStyleSheet } from '../../theme/themed-styles'
+import { LIST_LEADING_SLOT } from '../../components/list/ListRow'
 import { WORKTREE_ROW_LAYOUT } from './worktree-list-row-layout'
 
 export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
@@ -15,6 +16,14 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
     borderLeftColor: 'transparent',
     // Opaque, so a swipe's action shows only where the row has moved off it.
     backgroundColor: colors.bgBase
+  },
+  // On a card: the card's surface and ListRow's columns.
+  worktreeRowGrouped: {
+    borderLeftWidth: 0,
+    backgroundColor: colors.sheetGroup
+  },
+  worktreeRowGroupedPressed: {
+    backgroundColor: colors.translucentFill
   },
   // The desktop's paused bot: its row and workspaces at 60%.
   worktreeRowDimmed: {
@@ -41,6 +50,10 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
     marginRight: spacing.sm,
     gap: 4
   },
+  indicatorColGrouped: {
+    width: LIST_LEADING_SLOT,
+    marginRight: spacing.md
+  },
   unreadBell: {
     marginTop: 2
   },
@@ -54,7 +67,7 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
   },
   worktreeName: {
     ...type.rowTitle,
-    fontWeight: '600',
+    fontWeight: '500',
     color: colors.textPrimary,
     flexShrink: 1
   },
@@ -62,7 +75,7 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
     color: colors.textSecondary
   },
   worktreeNameUnread: {
-    fontWeight: '700'
+    fontWeight: '600'
   },
   textReadOnly: {
     opacity: 0.5
@@ -168,3 +181,21 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
     color: colors.textMuted
   }
 }))
+
+/** A row's ground: edge to edge or on a card, with the selected and pressed looks over it. */
+export function worktreeRowSurface(
+  styles: ReturnType<typeof worktreeListRowStylesSheet.resolve>,
+  row: { active: boolean | undefined; grouped: boolean; pressed: boolean }
+) {
+  const wash = row.active
+    ? styles.worktreeRowActivePressed
+    : row.grouped
+      ? styles.worktreeRowGroupedPressed
+      : styles.worktreeRowPressed
+  return [
+    styles.worktreeRow,
+    row.grouped && styles.worktreeRowGrouped,
+    row.active && styles.worktreeRowActive,
+    row.pressed && wash
+  ]
+}

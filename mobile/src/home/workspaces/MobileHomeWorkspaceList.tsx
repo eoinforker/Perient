@@ -29,6 +29,7 @@ import type {
 } from '../../worktree/workspace-list/workspace-list-types'
 import type { MobileViewState } from '../../worktree/workspace-list/workspace-view-settings'
 import { homeRepoKey } from './use-home-repo-catalogs'
+import { homeListStylesSheet } from '../home-list-styles'
 import type { MobileHomeTabTitleState } from '../tabs/MobileHomeTabHeader'
 
 /** The desktop list's sections, headers and rows, over every shown computer's workspaces. */
@@ -52,6 +53,7 @@ export function MobileHomeWorkspaceList(props: {
   contentContainerStyle: StyleProp<ViewStyle>
 }) {
   const styles = useThemedStyles(hostScreenStylesSheet)
+  const homeListStyles = useThemedStyles(homeListStylesSheet)
   const colorScheme = useMobileColorScheme()
   const repoLookById = useRepoLookById(props.repoById)
   const { view, collapsedGroups, searching, onOpen, onToggleCollapsed, onToggleLineage } = props
@@ -68,6 +70,21 @@ export function MobileHomeWorkspaceList(props: {
     () => new Map(props.rawSections.map((section) => [section.key, section.data.length])),
     [props.rawSections]
   )
+  const { sections } = props
+  // Lone checkouts have no header, so a run of them shares one card.
+  const cardEdges = useMemo(() => {
+    const bare = sections.map((section) => groupByRepo && !searching && isLoneMainCheckout(section))
+    return new Map(
+      sections.map((section, index) => [
+        section.key,
+        {
+          starts: !(bare[index] && bare[index - 1]),
+          ends: !(bare[index] && bare[index + 1]),
+          spaced: index > 0 && bare[index] && !bare[index - 1]
+        }
+      ])
+    )
+  }, [sections, groupByRepo, searching])
   const renderSectionHeader = useCallback(
     ({ section }: { section: Section }) => {
       if (groupByRepo && !searching && isLoneMainCheckout(section)) {
@@ -96,28 +113,56 @@ export function MobileHomeWorkspaceList(props: {
   const openRow = useCallback((row: Worktree) => onOpen(row), [onOpen])
   const { computerOf } = props
   const renderItem = useCallback(
-    ({ item: { row, view: rowView }, section }: { item: WorkspaceListItem; section: Section }) => (
-      <WorktreeListRow
-        item={row}
-        view={rowView}
-        isReadOnly={false}
-        status={hasWorktreeAgentState(row) ? getWorktreeDotStatus(row) : null}
-        repoColor={
-          repoLookById.get(homeRepoKey(computerOf(row) ?? '', row.repoId))?.color ??
-          DEFAULT_REPO_BADGE_COLOR
-        }
-        repoIcon={repoLookById.get(homeRepoKey(computerOf(row) ?? '', row.repoId))?.icon ?? null}
-        hideRepo={groupByRepo && !rowView.showProjectName}
-        standsForProject={groupByRepo && !searching && isLoneMainCheckout(section)}
-        cardDetails={cardDetails}
-        agentActivityDisplayMode={view.agentActivityDisplayMode}
-        onPress={openRow}
-        onAgentPress={onOpen}
-        statusLive
-        onToggleLineage={searching ? ignoreToggle : onToggleLineage}
-      />
-    ),
+    ({
+      item: { row, view: rowView },
+      index,
+      section
+    }: {
+      item: WorkspaceListItem
+      index: number
+      section: Section
+    }) => {
+      const edges = cardEdges.get(section.key)
+      const first = index === 0 && edges?.starts !== false
+      const last = index === section.data.length - 1 && edges?.ends !== false
+      return (
+        <View
+          style={[
+            homeListStyles.virtualGroupCell,
+            first && homeListStyles.virtualGroupFirst,
+            first && edges?.spaced && homeListStyles.headinglessGroup,
+            last && homeListStyles.virtualGroupLast
+          ]}
+        >
+          {first ? null : <View style={homeListStyles.separator} />}
+          <WorktreeListRow
+            grouped
+            item={row}
+            view={rowView}
+            isReadOnly={false}
+            status={hasWorktreeAgentState(row) ? getWorktreeDotStatus(row) : null}
+            repoColor={
+              repoLookById.get(homeRepoKey(computerOf(row) ?? '', row.repoId))?.color ??
+              DEFAULT_REPO_BADGE_COLOR
+            }
+            repoIcon={
+              repoLookById.get(homeRepoKey(computerOf(row) ?? '', row.repoId))?.icon ?? null
+            }
+            hideRepo={groupByRepo && !rowView.showProjectName}
+            standsForProject={groupByRepo && !searching && isLoneMainCheckout(section)}
+            cardDetails={cardDetails}
+            agentActivityDisplayMode={view.agentActivityDisplayMode}
+            onPress={openRow}
+            onAgentPress={onOpen}
+            statusLive
+            onToggleLineage={searching ? ignoreToggle : onToggleLineage}
+          />
+        </View>
+      )
+    },
     [
+      cardEdges,
+      homeListStyles,
       repoLookById,
       computerOf,
       groupByRepo,
@@ -146,7 +191,6 @@ export function MobileHomeWorkspaceList(props: {
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode={Platform.OS === 'web' ? 'none' : 'on-drag'}
       renderSectionHeader={renderSectionHeader}
-      ItemSeparatorComponent={ListSeparator}
       ListEmptyComponent={props.empty ?? undefined}
       refreshControl={props.refreshControl}
       contentContainerStyle={[styles.list, props.contentContainerStyle]}
@@ -156,8 +200,3 @@ export function MobileHomeWorkspaceList(props: {
 }
 
 const ignoreToggle = (): void => {}
-
-function ListSeparator() {
-  const styles = useThemedStyles(hostScreenStylesSheet)
-  return <View style={styles.separator} />
-}
