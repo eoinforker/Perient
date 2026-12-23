@@ -141,6 +141,10 @@ export default function ArtifactsPage(): React.JSX.Element {
       <RailPageHeader
         title={t('auto.components.artifacts.ArtifactsPage.title', 'Artifacts')}
         count={artifactCount}
+        close={{
+          label: t('artifacts.page.close', 'Close artifacts'),
+          onClose: closePage
+        }}
         actions={
           signedIn ? (
             <RailPageRefreshButton

@@ -1,25 +1,29 @@
-import { ArrowLeft } from 'lucide-react'
-import { Button } from '../ui/button'
 import { WorkspaceSpaceManagerPanel } from '../status-bar/workspace-storage/WorkspaceSpaceManagerPanel'
+import { RailPage } from '../rail-page/RailPage'
+import { RailPageHeader } from '../rail-page/RailPageHeader'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
 
 export default function WorkspaceSpacePage(): React.JSX.Element {
   const t = useTranslate()
-  const closeSpacePage = appStoreActions.closeSpacePage
   const isSeparateWindow = window.location.pathname.endsWith('/space.html')
 
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden bg-background p-3">
+    <RailPage>
       {!isSeparateWindow ? (
-        <Button variant="ghost" size="xs" onClick={closeSpacePage} className="mb-2 w-fit">
-          <ArrowLeft className="size-3.5" />
-          {t('auto.components.workspace.space.WorkspaceSpacePage.ecf72fdc3b', 'Back')}
-        </Button>
+        <RailPageHeader
+          title={t('auto.components.status.bar.WorkspaceSpaceCompactPanel.8ff597593d', 'Space')}
+          close={{
+            label: t('workspaceSpace.page.close', 'Close Space'),
+            onClose: appStoreActions.closeSpacePage,
+            escapeCloses: false,
+            keepWithRail: true
+          }}
+        />
       ) : null}
-      <div className="mx-auto flex min-h-0 w-full max-w-[96rem] flex-1 flex-col">
+      <div className="mx-auto flex min-h-0 w-full max-w-[96rem] flex-1 flex-col px-(--rail-page-gutter) py-3">
         <WorkspaceSpaceManagerPanel />
       </div>
-    </div>
+    </RailPage>
   )
 }

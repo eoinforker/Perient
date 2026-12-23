@@ -1,4 +1,5 @@
-import { BookOpen, Download, RefreshCw } from 'lucide-react'
+import { BookOpen, Download, RefreshCw, SearchX } from 'lucide-react'
+import { RailPageEmpty } from '@/components/rail-page/RailPageEmpty'
 import { RailPageNotice } from '@/components/rail-page/RailPage'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
@@ -41,20 +42,18 @@ export function SkillsNoMatchesState({
 }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="flex flex-col items-center gap-2 px-2 py-12 text-center">
-      <p className="text-sm font-semibold">
-        {t('auto.components.skills.SkillsPage.6a62a0168c', 'No matches')}
-      </p>
-      <p className="max-w-sm text-xs leading-5 text-muted-foreground">
-        {t(
-          'auto.components.skills.SkillsPage.08a321a984',
-          'No skill matches the current search and filters.'
-        )}
-      </p>
-      <Button variant="outline" size="sm" className="mt-1" onClick={onClearFilters}>
+    <RailPageEmpty
+      icon={SearchX}
+      title={t('auto.components.skills.SkillsPage.6a62a0168c', 'No matches')}
+      description={t(
+        'auto.components.skills.SkillsPage.08a321a984',
+        'No skill matches the current search and filters.'
+      )}
+    >
+      <Button variant="outline" size="sm" onClick={onClearFilters}>
         {t('auto.components.skills.SkillsPage.clearFilters', 'Clear filters')}
       </Button>
-    </div>
+    </RailPageEmpty>
   )
 }
 
@@ -67,30 +66,23 @@ export function SkillsEmptyState({
 }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="flex flex-col items-center gap-3 px-2 py-12 text-center">
-      <BookOpen className="size-7 text-muted-foreground" />
-      <div className="space-y-1">
-        <h2 className="text-sm font-semibold">
-          {t('auto.components.skills.SkillsPage.4acd6d68ec', 'No skills found')}
-        </h2>
-        <p className="max-w-sm text-xs leading-5 text-muted-foreground">
-          {t(
-            'auto.components.skills.SkillsPage.emptyCopy',
-            'The scanned skill folders are empty. Install a shared bundle, or refresh after adding a skill.'
-          )}
-        </p>
-      </div>
-      <div className="flex items-center gap-2">
-        <Button variant="outline" size="sm" onClick={onInstallFromLink}>
-          <Download className="size-4" />
-          {t('auto.components.skills.SkillsPage.aee7b99cc6', 'Install from link')}
-        </Button>
-        <Button variant="ghost" size="sm" onClick={onRefresh}>
-          <RefreshCw className="size-4" />
-          {t('auto.components.skills.SkillsPage.cb142070b4', 'Refresh')}
-        </Button>
-      </div>
-    </div>
+    <RailPageEmpty
+      icon={BookOpen}
+      title={t('auto.components.skills.SkillsPage.4acd6d68ec', 'No skills found')}
+      description={t(
+        'auto.components.skills.SkillsPage.emptyCopy',
+        'The scanned skill folders are empty. Install a shared bundle, or refresh after adding a skill.'
+      )}
+    >
+      <Button variant="outline" size="sm" onClick={onInstallFromLink}>
+        <Download className="size-4" />
+        {t('auto.components.skills.SkillsPage.aee7b99cc6', 'Install from link')}
+      </Button>
+      <Button variant="ghost" size="sm" onClick={onRefresh}>
+        <RefreshCw className="size-4" />
+        {t('auto.components.skills.SkillsPage.cb142070b4', 'Refresh')}
+      </Button>
+    </RailPageEmpty>
   )
 }
 

@@ -2695,6 +2695,22 @@ html.native-shell body > .status-bar-change-notice-card {
   user-select: none;
 }
 
+/* Beside the sidebar a page's own header fills the title bar's row: the empty strip goes and the header takes over
+   dragging the window and clearing its controls. */
+[data-shell-card-page]:has([data-rail-page-header]:not([data-page-chrome-hidden] *)) > .titlebar {
+  display: none;
+}
+
+[data-shell-card-page] > .titlebar + * [data-rail-page-header] {
+  padding-right: max(var(--rail-page-gutter), calc(var(--window-controls-width, 0px) + 8px));
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+[data-rail-page-header] :is(a, button, input, [role='button'], [role='combobox']) {
+  -webkit-app-region: no-drag;
+}
+
 .titlebar-no-drag {
   -webkit-app-region: no-drag;
 }
@@ -2812,6 +2828,7 @@ html.native-shell body > .status-bar-change-notice-card {
     .titlebar,
     .titlebar-left,
     .right-sidebar-header-drag,
+    [data-rail-page-header],
     [data-terminal-focus-release-surface='true']
   ) {
   -webkit-app-region: no-drag;

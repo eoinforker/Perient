@@ -11,7 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
-import { RailPageSearch } from '@/components/rail-page/RailPageSearch'
+import { RailPageSearch, RailPageSearchClear } from '@/components/rail-page/RailPageSearch'
 import {
   RailPageFilterButton,
   RailPageToolbar,
@@ -148,8 +148,14 @@ export function SkillsFilterToolbar({
                   density="compact"
                   surface="background"
                   inset="leadingIcon"
-                  adornment={filters.query === '' ? 'shortcut' : 'none'}
+                  adornment={filters.query === '' ? 'shortcut' : 'trailing'}
                 />
+                {filters.query === '' ? null : (
+                  <RailPageSearchClear
+                    inputRef={inputRef}
+                    onClear={() => onFiltersChange({ ...filters, query: '' })}
+                  />
+                )}
               </div>
             </RailPageSearch>
           </>

@@ -29323,7 +29323,10 @@
       "unmanaged": "This workspace is no longer managed by Ceruden.",
       "unavailable": "This workspace is protected or unavailable."
     },
-    "rowActions": "Actions for {{name}}"
+    "rowActions": "Actions for {{name}}",
+    "page": {
+      "close": "Close Space"
+    }
   },
   "wslMove": {
     "entry": {
@@ -30624,7 +30627,12 @@
     "openConnectors": "Open connectors",
     "hostUnreachable": "Couldn't reach {{host}}. Try again once it's back.",
     "templates": {
-      "startFromScratch": "Start from scratch"
+      "startFromScratch": "Start from scratch",
+      "intro": "An automation starts an agent on a schedule you set. Pick a template and change anything before you save it.",
+      "startFromScratchDetail": "Write your own instructions and choose when they run."
+    },
+    "page": {
+      "close": "Close automations"
     }
   },
   "codeHost": {
@@ -36736,12 +36744,37 @@
       "notInStores": "It isn't in the app stores yet. The guide shows how to build it for your phone. Already have it? Continue to step 2 for the pairing QR.",
       "setupGuide": "Open setup guide",
       "worksOn": "In beta for"
+    },
+    "preview": {
+      "computerSlide": "Workspaces on one computer",
+      "waitingForYou": "Waiting for you",
+      "done": "Done",
+      "macos": "macOS",
+      "search": "Search",
+      "feed": "Feed",
+      "bots": "Bots",
+      "botReleaseNotes": "Release notes",
+      "botReleaseNotesLine": "Friday’s notes are ready to read.",
+      "botReviewer": "Reviewer",
+      "botReviewerLine": "Two pull requests need a look.",
+      "time18m": "18m",
+      "active": "Active",
+      "computers": "Computers",
+      "computerSummary": "4 workspaces · macOS",
+      "pairComputer": "Pair a computer",
+      "searchOrStart": "Search or start new",
+      "sessions": "Sessions",
+      "usage": "Usage",
+      "more": "More"
     }
   },
   "artifacts": {
     "notOpenYet": {
       "title": "Sharing isn't open yet",
       "description": "Public links need a Ceruden account, and accounts are coming later. Your files stay on this computer."
+    },
+    "page": {
+      "close": "Close artifacts"
     }
   },
   "taskPage": {
@@ -36749,7 +36782,12 @@
       "noProjectsTitle": "No projects to show tasks from",
       "noRemoteProjects": "None of your projects has a GitHub or GitLab remote yet.",
       "noProjectsBody": "Tasks come from projects hosted on GitHub or GitLab. Add one, or pick one above.",
-      "addProject": "Add project"
+      "addProject": "Add project",
+      "noneSelectedTitle": "No project selected",
+      "noneSelectedBody": "Pick a project above to see its pull requests and issues.",
+      "noRemoteBody": "Add a project hosted on GitHub or GitLab to see its pull requests and issues here.",
+      "jiraBody": "Browse, create and edit Jira issues here, and start work on one.",
+      "linearBody": "Browse your Linear issues here and start work on one."
     }
   },
   "cloudComputer": {
@@ -36868,6 +36906,11 @@
       "unreachable": "Couldn’t reach that address. Check it for typos, and check your connection.",
       "signIn": "That repository is private or doesn’t exist. Check the address, and that Git is signed in to an account that can open it.",
       "notFound": "No repository at that address. Check it for typos, and that you have access."
+    }
+  },
+  "workspaceBoard": {
+    "lane": {
+      "empty": "No workspaces"
     }
   }
 }

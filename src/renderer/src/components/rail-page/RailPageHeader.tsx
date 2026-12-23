@@ -60,8 +60,7 @@ export function RailPageHeader({
   count?: number | null
   /** Optional non-interactive tag after the count (e.g. Alpha). */
   badge?: React.ReactNode
-  /** Shown only with the rail off: rail-on users leave through the rail, Esc or Back (UX-D Q1). */
-  close?: { label: string; tooltip: string; onClose: () => void }
+  close?: RailPageClose
   scope?: React.ReactNode
   /** Muted context text after the scope; hidden when narrow. */
   meta?: React.ReactNode
@@ -69,28 +68,9 @@ export function RailPageHeader({
   actions?: React.ReactNode
   className?: string
 }): React.JSX.Element {
-  const railVisible = useAppStore(selectAppRailVisible)
   return (
     <RailPageBand className={className}>
       <div className="flex min-w-0 flex-1 items-center gap-2.5">
-        {close && !railVisible ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon-toolbar"
-                onClick={close.onClose}
-                aria-label={close.label}
-                data-rail-page-close=""
-              >
-                <X className="size-4" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom" sideOffset={6}>
-              {close.tooltip}
-            </TooltipContent>
-          </Tooltip>
-        ) : null}
         <h1
           {...headingProps}
           className={cn(
@@ -121,12 +101,59 @@ export function RailPageHeader({
           </span>
         ) : null}
       </div>
-      {actions ? <div className="flex shrink-0 items-center gap-1.5">{actions}</div> : null}
+      {actions || close ? (
+        <div className="flex shrink-0 items-center gap-1.5">
+          {actions}
+          {close ? <RailPageCloseButton {...close} /> : null}
+        </div>
+      ) : null}
     </RailPageBand>
   )
 }
 
-export function RailPageCount({ value }: { value: number }): React.JSX.Element {
+export type RailPageClose = {
+  label: string
+  onClose: () => void
+  /** False on a page's inner views, where Esc steps back instead of closing. */
+  escapeCloses?: boolean
+  /** For a page the rail doesn't list, which would have no other way out. */
+  keepWithRail?: boolean
+}
+
+/** Last in the band on every page. Only with the rail off: rail-on users leave through the rail, Esc or Back (UX-D Q1). */
+export function RailPageCloseButton({
+  label,
+  onClose,
+  escapeCloses = true,
+  keepWithRail = false
+}: RailPageClose): React.JSX.Element | null {
+  const t = useTranslate()
+  const railVisible = useAppStore(selectAppRailVisible)
+  if (railVisible && !keepWithRail) {
+    return null
+  }
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-toolbar"
+          onClick={onClose}
+          aria-label={label}
+          data-rail-page-close=""
+        >
+          <X className="size-4" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent side="bottom" sideOffset={6}>
+        {escapeCloses ? t('auto.components.skills.SkillsPage.closeTooltip', 'Close · Esc') : label}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+export function RailPageCount({ value }: { value: number | string }): React.JSX.Element {
   return (
     <span
       data-rail-page-count=""

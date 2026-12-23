@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Search, X } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Search } from 'lucide-react'
+import { RailPageSearchClear } from '@/components/rail-page/RailPageSearch'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -58,22 +58,7 @@ export function ArtifactListSearchField({
           onClear()
         }}
       />
-      {hasText ? (
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon-xs"
-          className="absolute right-0.5 top-1/2 -translate-y-1/2"
-          aria-label={t('auto.components.artifacts.ArtifactListSearchField.clear', 'Clear search')}
-          onMouseDown={(event) => event.preventDefault()}
-          onClick={() => {
-            onClear()
-            inputRef.current?.focus()
-          }}
-        >
-          <X className="size-3.5" />
-        </Button>
-      ) : null}
+      {hasText ? <RailPageSearchClear inputRef={inputRef} onClear={onClear} /> : null}
     </div>
   )
 }

@@ -133,3 +133,30 @@ export function RailPageSearch({
     </div>
   )
 }
+
+/** The field's clear control; shown only while there is something to clear, so it never meets the shortcut hint. */
+export function RailPageSearchClear({
+  inputRef,
+  onClear
+}: {
+  inputRef: React.RefObject<HTMLInputElement | null>
+  onClear: () => void
+}): React.JSX.Element {
+  const t = useTranslate()
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon-xs"
+      className="absolute right-0.5 top-1/2 -translate-y-1/2"
+      aria-label={t('auto.components.TaskPage.b797bdd7c3', 'Clear search')}
+      onMouseDown={(event) => event.preventDefault()}
+      onClick={() => {
+        inputRef.current?.focus({ preventScroll: true })
+        onClear()
+      }}
+    >
+      <X className="size-3.5" />
+    </Button>
+  )
+}
