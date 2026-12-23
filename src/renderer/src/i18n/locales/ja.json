@@ -69,6 +69,28 @@
       "privacySecurity": "プライバシーとセキュリティ",
       "usageAccounts": "使用状況とアカウント"
     },
+    "cli": {
+      "installDescription": {
+        "darwin": "/usr/local/bin に `ceru` を登録します。",
+        "linux": "~/.local/bin に `ceru` を登録します。",
+        "win32": "ユーザーの PATH に `ceru` を登録します。"
+      }
+    },
+    "projectWalls": {
+      "title": "ペインの背後のプロジェクトカラー",
+      "description": "各プロジェクトの背景をワークスペースの周囲に表示し、ひと目で見分けられるようにします。",
+      "keywordWall": "背景"
+    },
+    "faceStyle": {
+      "animals": "動物",
+      "marks": "マーク",
+      "title": "顔",
+      "description": "アプリ内でのボットとあなたの描き方です。プロジェクトはフォルダー、ワークスペースには専用のマークがあります。",
+      "keywordAvatar": "アバター",
+      "keywordAnimals": "動物",
+      "shapes": "図形",
+      "keywordShapes": "図形"
+    },
     "chat": {
       "launch": {
         "on": "チャット UI はオンです",
@@ -317,7 +339,8 @@
           "tooBig": "画像は {{max}}×{{max}} ピクセル以下である必要があります。",
           "undecodable": "選択した画像をデコードできませんでした。",
           "saveFailed": "カスタムアイコンを保存できませんでした。"
-        }
+        },
+        "nightKeyword": "夜"
       },
       "tilingWindowMode": {
         "title": "タイル型ウィンドウマネージャーモード",
@@ -708,6 +731,9 @@
       "search": {
         "region": "リージョン",
         "group": "グループ"
+      },
+      "codex": {
+        "emptySignedOut": "{{value0}} で Codex を使うには、アカウントを追加してください。"
       }
     },
     "sourceControl": {
@@ -757,7 +783,21 @@
         "passphraseRequired": "privateKey を解析できません: 暗号化された OpenSSH 秘密鍵が検出されましたが、パスフレーズが指定されていません",
         "permissionDenied": "アクセスが拒否されました",
         "permissionDeniedPublickey": "アクセスが拒否されました (publickey)"
-      }
+      },
+      "loadFailed": "SSH ホストを読み込めませんでした",
+      "updated": "ホストを更新しました",
+      "added": "ホストを追加しました",
+      "saveFailed": "ホストを保存できませんでした",
+      "removed": "ホストを削除しました",
+      "removeFailed": "ホストを削除できませんでした",
+      "search": {
+        "add": "SSH ホストを追加",
+        "test": "Ceruden が SSH ホストに接続できるか確認します。"
+      },
+      "removeTitle": "SSH ホストを削除",
+      "removeDescription": "ホストを Ceruden から削除し、そこで実行中のターミナルをすべて閉じます。",
+      "empty": "SSH ホストはまだありません。別のコンピュータで Agent を実行するには追加してください。",
+      "host": "SSH ホスト"
     },
     "mcp": {
       "workspace": "ワークスペース",
@@ -1586,7 +1626,8 @@
       "keywordSkills": "スキル",
       "keywordShare": "共有",
       "botsOff": "ボットをオンにすると、公開したボットのリンクを確認できます。",
-      "openBots": "ボットを開く"
+      "openBots": "ボットを開く",
+      "notOpenYet": "共有はまだ利用できません。公開リンクには Ceruden アカウントが必要で、アカウントは今後提供予定です。"
     },
     "automaticUpdates": {
       "title": "アップデートの動作",
@@ -1874,7 +1915,52 @@
         "mcp": "mcp",
         "protocol": "モデルコンテキストプロトコル",
         "tools": "ツール",
-        "servers": "サーバー"
+        "servers": "サーバー",
+        "approvals": "承認",
+        "permissions": "権限"
+      },
+      "approvals": {
+        "read": "調べる",
+        "readLine": "検索、一覧表示、表示。",
+        "write": "変更する",
+        "writeLine": "作成と編集。Ceruden が分類できないものも含みます。",
+        "destructive": "削除する",
+        "destructiveLine": "削除、アーカイブ、取り消し。",
+        "send": "他の人に連絡する",
+        "sendLine": "送信、投稿、公開、招待。",
+        "yourAgents": "あなたの Agent",
+        "aBot": "ボット",
+        "outcome": {
+          "allowed": "許可済み",
+          "approved": "あなたが許可しました",
+          "blocked": "ブロック",
+          "denied": "あなたが拒否しました",
+          "asked": "確認を求めました"
+        },
+        "allow": "許可",
+        "ask": "確認する",
+        "block": "ブロック",
+        "wants": "{{agent}} が {{app}} で {{action}} を実行しようとしています",
+        "sends": "送信される内容",
+        "once": "1 回だけ許可",
+        "hour": "1 時間許可",
+        "always": "常に許可",
+        "no": "許可しない",
+        "activity": "最近のアクティビティ",
+        "intact": "{{count}} 件の記録はすべて正常です。編集も削除もされていません。",
+        "tampered": "記録 {{entry}} 以降が Ceruden の外部で変更されています。",
+        "checkRecord": "記録を確認",
+        "title": "承認",
+        "aServer": "サーバー",
+        "everyone": "すべての Agent",
+        "ruleLine": "{{app}} の {{agent}}",
+        "ruleUntil": "{{app}} の {{agent}}（{{time}} まで）",
+        "waiting": "あなたの操作待ち",
+        "rules": "保存された回答",
+        "switch": "先に確認する",
+        "switchLine": "Ceruden は、あなたが回答するまで Agent からサーバーへの呼び出しを保留し、それぞれを記録します。",
+        "unchecked": "対象外: {{servers}}。Agent がこれらに直接接続するため、Ceruden は呼び出しを保留できません。コマンドサーバーの場合は「Agent 間で 1 つのプロセスを共有」をオンにしてください。",
+        "remove": "削除"
       }
     },
     "pairedServerAccess": {
@@ -4941,7 +5027,9 @@
           "statusDownloaded": "アップデートのインストール準備完了",
           "statusError": "更新エラー"
         },
-        "2d6c3703a9": "アップデート中もターミナルのセッションとほとんどのチャットは中断されません。"
+        "2d6c3703a9": "アップデート中もターミナルのセッションとほとんどのチャットは中断されません。",
+        "macManualUpdate": "ダウンロードして、「アプリケーション」の Ceruden と置き換えてください。設定とセッションはそのまま残ります。",
+        "macManualDownload": "ダウンロード"
       },
       "WorktreeJumpPalette": {
         "ac037cfac2": "移動",
@@ -8012,6 +8100,10 @@
           "removeDescriptionVmRecipe": "これにより、{{name}} が Ceruden から削除されます。その VM レシピによって、環境とそのファイルが完全に削除されるかどうかが決まります。",
           "linkedWorkspaceWarning_other": "このプロジェクトの {{count}} 個のワークスペースも Ceruden から削除されます。",
           "openTerminalWarning_other": "このプロジェクトで開いている {{count}} 個のターミナルが閉じられます。",
+          "vmKept": "{{name}} を Ceruden から削除するだけです。VM は動き続けるため、使い終わったらプロバイダー側で削除してください。",
+          "vmDeleted": "{{name}} を Ceruden から削除し、VM とその中のファイルも削除します。残したいものは先にプッシュしてください。",
+          "vmMayBeDeleted": "{{name}} を Ceruden から削除します。VM とその中のファイルも削除される場合があります。残したいものは先にプッシュしてください。",
+          "removeProject": "プロジェクトを削除しますか？",
           "linkedWorkspaceWarning_one": "このプロジェクト内の {{count}} 件のワークスペースも Ceruden から削除されます。",
           "openTerminalWarning_one": "このプロジェクト内で開いている {{count}} 個のターミナルが閉じられます。"
         },
@@ -8068,7 +8160,12 @@
           "updateFirstDescription": "新しいバージョン {{version}} が公開されており、すでに修正されている可能性があります。",
           "sendAnyway": "このまま送信",
           "updateFirstStopped": "アップデートが完了しませんでした。",
-          "updateFirstTextKept": "次にフィードバックを送信するときに、入力したテキストが戻ります。"
+          "updateFirstTextKept": "次にフィードバックを送信するときに、入力したテキストが戻ります。",
+          "issueCopied": "テキストが長すぎてリンクに入らないため、クリップボードにコピーしました。Issue に貼り付けてください。",
+          "issueOpenFailed": "GitHub を開けませんでした。テキストはここに残っています。",
+          "issueDescription": "不具合や、次に作ってほしいものを教えてください。公開の GitHub Issue として開くので、内容を確認し、スクリーンショットを追加して投稿できます。",
+          "browseIssues": "Issue を見る",
+          "continueOnGitHub": "GitHub で続ける"
         },
         "SidebarFilter": {
           "e3b3898218": "プロジェクトを追加",
@@ -9949,7 +10046,8 @@
           "02dc082e70": "アップデートのダウンロードを開始できませんでした。",
           "ceb579abaf": "アプリのアップデートを確認し、新規 Ceruden バージョンをインストールします。",
           "6d27bd46e3": "アップデートをチェックする",
-          "externallyManagedVersionAvailable": "バージョン {{version}} が利用できます。このバージョンは Ceruden からインストールできないため、システムのパッケージマネージャーで更新してください。"
+          "externallyManagedVersionAvailable": "バージョン {{version}} が利用できます。このバージョンは Ceruden からインストールできないため、システムのパッケージマネージャーで更新してください。",
+          "macManualVersionAvailable": "バージョン {{version}} を利用できます。リリースノートからダウンロードして、「アプリケーション」の Ceruden と置き換えてください。"
         },
         "GeneralWorkspaceSettingsSection": {
           "3d538a98f7": "ワークスペースの「開く」メニューに表示するアプリを選択します。",
@@ -10216,7 +10314,10 @@
           "174f4a3c6d": "スマートフォンからターミナルと Agent を操作します。",
           "682293cadf": "左サイドバー上部に Ceruden Mobile ボタンを表示します。",
           "d4f2b65f30": "サイドバーに Ceruden Mobile ショートカットを表示します。",
-          "49089c92b3": "Ceruden Mobile ボタンを表示"
+          "49089c92b3": "Ceruden Mobile ボタンを表示",
+          "buildIntro": "Ceruden Mobile はまだアプリストアで公開されていません。",
+          "buildLink": "ビルド方法はこちら",
+          "buildOutro": "。その後、下でペアリングします。"
         },
         "NotificationsPane": {
           "2772d2f257": "トリガー元のワークツリーがすでに表示されている場合は、通知をスキップします。",
@@ -16095,6 +16196,7 @@
             "createPrIntentPushing": "コミットをプッシュ中…",
             "createPrIntentFastForwarding": "ブランチを更新中…",
             "createPrIntentRemoteFailed": "リモートブランチを更新できませんでした。Create PR を再試行してください。",
+            "createPrIntentAutostashConflict": "コミットしていない変更が、更新後のブランチと競合しています。競合を解決してから、「PR を作成」をもう一度お試しください。",
             "createPrIntentGeneratingDetails": "レビューの詳細を生成中…",
             "createPrIntentBranchChangedDuringDetails": "レビューの詳細を生成中にブランチが変更されました。Create PR を再試行してください。",
             "createPrIntentCreatingReview": "レビューを作成中…",
@@ -16220,7 +16322,8 @@
             "clearNotesFromWorkspace_one": "このワークスペースから {{count}} 件のメモを消去しますか？",
             "clearNotesFromFile_one": "{{path}} から {{count}} 件のメモを消去しますか？",
             "generateCommitFailed": "コミットメッセージの生成に失敗しました",
-            "loadCommitsFailed": "コミットの読み込みに失敗しました"
+            "loadCommitsFailed": "コミットの読み込みに失敗しました",
+            "pullAutostashConflict": "プルしました。コミットしていない変更をきれいに再適用できなかったため、スタッシュに保存しました。"
           },
           "SourceControlAgentActionDialog": {
             "8e856842d1": "選択した Agent を開始できませんでした。",
@@ -19325,6 +19428,9 @@
           "cloudLimitReached": "クラウドの10分の上限に達したため、ディクテーションが停止しました。",
           "retryUnmatched": "再試行で入力済みの語句を特定できなかったため、すべて挿入しました。"
         },
+        "queued-send": {
+          "canceled": "下書きから離れたため、送信をキャンセルしました。テキストは下書きとして保存されています。"
+        },
         "dictation-transcript-delivery": {
           "copiedAfterFailedInsert": "音声入力を挿入できなかったため、クリップボードにコピーしました。",
           "copiedWithoutTarget": "テキストフィールドにフォーカスがなかったため、音声入力をクリップボードにコピーしました。",
@@ -21088,6 +21194,14 @@
         "dismiss": "了解"
       },
       "LinuxPackageInstallRecoveryCard": {
+        "title": "更新を手動でインストール",
+        "body": "Ceruden を終了してから、ターミナルで実行してください。",
+        "bodyCommandUnavailable": "Ceruden を終了してから、パッケージをインストールしてください。",
+        "copyCommand": "コマンドをコピー",
+        "showPackage": "パッケージを表示",
+        "download": "ダウンロード",
+        "downloadManually": "手動でダウンロード",
+        "checking": "確認中…",
         "53c4b8e148": "使用可能な認証 Agent が特権インストール要求に応答しませんでした。",
         "aa57fa4f80": "コマンドがコピーされました。 Ceruden を終了し、システムターミナルで実行して {{value0}} をインストールし、Ceruden を再度開きます。",
         "b7e7c5bc95": "Ceruden は、このコマンドを構築するときに、ダウンロードされたファイルをリリースメタデータと照合してチェックします。システムパッケージ自体は署名チェックされないため、それ以降、Ceruden はファイルを保証できません。"
@@ -21760,6 +21874,7 @@
       "task": {
         "label": "最初のタスク",
         "title": "最初に何をしてもらいますか?",
+        "placeholder": "タスクを入力",
         "ideas": "または次から始める",
         "subtitleSend": "このまま送るか、自分で書いてください。「開始」を押すと動き出します。"
       },
@@ -21804,6 +21919,7 @@
       "tools": {
         "title": "普段使っているツールは？",
         "subtitle": "一度サインインすれば、このコンピューターのすべての Agent で使えます。",
+        "addTitle": "ツールを接続",
         "label": "あなたのツール",
         "all": "すべてのツールを見る",
         "thisComputer": "このコンピューター",
@@ -22225,6 +22341,11 @@
         "noOtherChats": "ほかのチャットはありません",
         "retryChats": "再試行",
         "uploadStalled": "アップロードが停止しました, 接続を確認して再試行してください",
+        "uploadTooLarge": "{{name}} は大きすぎます（上限 {{limit}}）",
+        "uploadMissing": "{{name}} が見つかりません",
+        "uploadUnreadable": "{{name}} を読み取れません",
+        "uploadOldHost": "{{host}} はファイルを受け取れません。そのホストの Ceruden を更新してください。",
+        "uploadMoreNotAttached": "ほかの {{count}} 個のファイルは添付されませんでした",
         "botCount_one": "{{count}} 個のボット",
         "fileCount_one": "{{count}} 個のファイル",
         "mcpSkillConnecting": "接続中… 準備ができるとスキルが表示されます。",
@@ -22419,6 +22540,9 @@
         "empty": {
           "title": "{{value0}} とチャットを開始する",
           "subtitle": "{{value0}} にコードの検査、出力の説明、または変更を依頼してください。"
+        },
+        "workspace": {
+          "title": "{{name}} で最初に何をしますか？"
         }
       },
       "stop": "Agent を停止",
@@ -22564,6 +22688,8 @@
         "hide": "非表示",
         "hidden": "Ceruden は今後ターンの差分を表示しません",
         "deleted": "削除済み",
+        "undo": "元に戻す",
+        "undoTip": "ファイルも含めて、このターンの前に戻す",
         "showDiff": "差分を表示: {{path}}",
         "changedFiles_one": "{{count}} 個のファイルが変更"
       },
@@ -23302,6 +23428,8 @@
         "titleCanContinueNow": "{{agent}} は今すぐ続行できます",
         "turnOnAutoContinue": "リセット時に自動続行",
         "titleLimitHit": "{{agent}} が上限に達しました",
+        "titleModelLimitHit": "{{model}} の上限に達しました",
+        "titleUnnamedModelLimitHit": "モデルの上限に達しました",
         "titleIsBack": "{{agent}} の利用枠が回復しました",
         "backAt": "{{time}} に利用可能",
         "backOn": "{{time}} に利用可能",
@@ -24182,6 +24310,19 @@
         "hoursMinutesSeconds": "{{hours}}時間 {{minutes}}分 {{seconds}}秒",
         "minutesSeconds": "{{minutes}}分 {{seconds}}秒",
         "seconds": "{{seconds}}秒"
+      },
+      "promptStash": {
+        "stash": "取り置き",
+        "stashTooltip": "この下書きをローカルに取り置いて後で使う",
+        "restoreCount": "復元 ({{count}})",
+        "restore": "取り置いた下書きを復元",
+        "restorePreview": "復元: {{preview}}",
+        "restoreTooltip": "取り置いた下書きを入力欄に戻す"
+      },
+      "secretGuard": {
+        "detectedPrefix": "認証情報が貼り付けられた可能性があります:",
+        "redactInDraft": "下書き内で伏せる",
+        "keepAnyway": "そのまま残す"
       }
     },
     "tab": {
@@ -25258,6 +25399,9 @@
       "integrations": {
         "hostBadgeShowing": "{{value0}} の連携を表示しています。",
         "hostBadgeLocalUnchanged": "このコンピューター上のサインインは変更されません。"
+      },
+      "plugins": {
+        "localOnlyNotice": "このコンピュータにインストールされているプラグインです。{{host}} には専用のプラグインがあります。"
       }
     },
     "agentChildRow": {
@@ -25624,6 +25768,17 @@
         "disconnectedHostLine": "{{host}} は接続されていません。ファイルはホストに残ります。",
         "filesStayLine": "ファイルは {{host}} に残ります。",
         "removing": "削除中…"
+      },
+      "triage": {
+        "settledCount": "片付け済み ({{count}})",
+        "restore": "復元",
+        "undo": "元に戻す",
+        "dismissUndo": "閉じる",
+        "settledNamed": "{{label}} を片付けました",
+        "settledToast": "スレッドを片付けました",
+        "restoreNamed": "{{label}} を復元",
+        "settleAction": "片付ける",
+        "settleNamed": "{{label}} を片付ける"
       }
     },
     "terminal": {
@@ -26030,7 +26185,8 @@
         "fileNoValidCookies_one": "有効な Cookie が見つかりませんでした。フィールドが不足または無効なため、{{count}} 件のエントリをスキップしました。",
         "noCookiesForSites": "{{sites}} の Cookie が見つかりません。",
         "serverCantImportSites": "選択したサイトをインポートするには、このサーバーの Ceruden を更新してください。",
-        "noRefreshSource": "このプロファイルには更新できるブラウザーのインポートがありません。"
+        "noRefreshSource": "このプロファイルには更新できるブラウザーのインポートがありません。",
+        "blockedByTeamPolicy": "Cookie のインポートはチームによってオフにされています。"
       },
       "notice": {
         "failed": "Cookie をインポートできませんでした: {{reason}}",
@@ -26378,6 +26534,156 @@
         "keptChanged_one": "Ceruden で変更された {{count}} 件のサイトはそのままにしました: {{sites}}"
       },
       "rowSiteCount_one": "{{count}} 件のサイト"
+    },
+    "showAndTell": {
+      "enlargePicture": "拡大: {{picture}}",
+      "removeEntry": "削除",
+      "phraseAt": "{{time}} に話した内容",
+      "clickedLabel": "{{label}} をクリック",
+      "clickedPage": "ページをクリック",
+      "endPicture": "ページを離れた位置",
+      "voiceOff": "音声がオフのため、クリックだけを記録します。",
+      "voicePaused": "音声は聞き取っていません。クリックは引き続き記録されます。",
+      "setUpVoice": "音声を設定",
+      "listen": "聞く",
+      "title": "見せて説明",
+      "recording": "記録中",
+      "stop": "停止",
+      "failed": "このページは記録できません。再読み込みしてから、もう一度お試しください。",
+      "recordingHint": "いつもどおりページを使ってください。問題を声に出して説明し、その場所をクリックします。",
+      "nothingRecorded": "言葉もクリックも記録されませんでした。",
+      "nothingSent": "送信前に内容を確認できます。",
+      "close": "閉じる",
+      "discard": "破棄",
+      "send": "Agent に送信",
+      "startLabel": "見せて説明: このページを記録",
+      "savePicturesFailed": "Agent 用の画像を保存できませんでした: {{detail}}",
+      "clicksOnlyHint": "いつもどおりページを使ってください。",
+      "note": "足りないことがあれば追加してください",
+      "live": {
+        "noAgents": "先にこのワークスペースで Agent を起動してください",
+        "start": "ライブ送信",
+        "menu": "操作しながら次の宛先にすべて送信",
+        "lost": "その Agent はもうありません。残りは送信されませんでした。",
+        "waiting": "{{agent}} はまだメッセージを受け取れません。待機しています。",
+        "unconfirmed": "{{agent}} が最後のメッセージを受け取ったか確認してください。",
+        "on": "操作を止めるたびに {{agent}} に送信します。",
+        "done": "{{agent}} にすべて届いています。",
+        "finishing": "残りを {{agent}} に送信中",
+        "sent": "送信済み",
+        "title": "ライブ",
+        "stop": "送信を停止",
+        "needsAnswer": "先に {{agent}} に回答してください。残りはその後に送信されます。"
+      }
+    },
+    "pageError": {
+      "fix": "これを修正",
+      "dismiss": "閉じる",
+      "crashed": "ページが空白です"
+    },
+    "compareSizes": {
+      "title": "サイズを比較",
+      "phone": "スマートフォン",
+      "tablet": "タブレット",
+      "desktop": "デスクトップ",
+      "refresh": "更新",
+      "close": "閉じる",
+      "open": "このサイズを使う",
+      "failed": "このサイズではページを撮影できませんでした。",
+      "waiting": "撮影中…"
+    },
+    "pageSource": {
+      "open": "{{file}} を開く",
+      "missing": "このワークスペースに {{file}} が見つかりませんでした。"
+    },
+    "docTextEdit": {
+      "toggle": "テキストを編集",
+      "done": "テキストの編集を終了 (Esc)",
+      "hint": "テキストをクリックして変更します。Enter でファイルに保存、Esc でキャンセルします。",
+      "notFound": "このテキストは {{value0}} に書かれていないため、ここでは変更できません。スクリプトで追加されている可能性があります。",
+      "ambiguous": "このテキストは複数回出現し、{{value0}} 内の位置を特定できません。ソースファイルで変更してください。",
+      "unsavedInEditor": "{{value0}} にはエディターで未保存の変更があります。先に保存してから、もう一度お試しください。",
+      "changedOnDisk": "{{value0}} がディスク上で変更されたため、編集は保存されませんでした。再読み込みして最新版を確認してください。",
+      "undoChangedOnDisk": "編集後に {{value0}} がディスク上で変更されたため、元に戻しませんでした。",
+      "notUtf8": "{{value0}} は UTF-8 テキストではないため、ここでは変更できません。",
+      "unreadable": "{{value0}} を読み取れなかったため、ここではテキストを変更できません。",
+      "failed": "{{value0}} を保存できませんでした。テキストは元の状態に戻りました。",
+      "reload": "再読み込み",
+      "openSource": "ソースを開く",
+      "saved": "{{value0}} に保存しました",
+      "undo": "元に戻す",
+      "undone": "変更を元に戻しました"
+    },
+    "savedLook": {
+      "saveThis": "この見た目を保存",
+      "byPage": "ページから",
+      "byYou": "あなたの編集",
+      "byAgent": "Agent から",
+      "version": "バージョン {{number}}",
+      "goBack": "このバージョンに戻す",
+      "whole": "見た目全体",
+      "use": "このプロジェクトで使う",
+      "colors": "色",
+      "contrast": "コントラスト {{ratio}}:1",
+      "uses_one": "1 回使用",
+      "uses_other": "{{count}} 回使用",
+      "changeColor": "{{name}} を変更",
+      "comment": "コメント",
+      "commentOn": "{{part}} にコメント",
+      "removeComment": "コメントを削除",
+      "commentHint": "何を変更しますか？",
+      "addComment": "コメントを追加",
+      "pieces": "パーツ",
+      "cardTitle": "朝のランニング",
+      "cardBody": "公園を 3 周して、そのあとコーヒー。",
+      "cardNote": "土曜 8 時",
+      "join": "参加する",
+      "later": "また今度",
+      "save": "保存",
+      "cancel": "キャンセル",
+      "fieldLabel": "お名前",
+      "fieldValue": "Sam Rivers",
+      "none": "なし",
+      "changePiece": "{{name}} を変更",
+      "fill": "塗り",
+      "words": "テキスト",
+      "line": "線",
+      "corner": "角",
+      "shadow": "影",
+      "sides": "左右の余白",
+      "ends": "上の余白",
+      "shadows": "影",
+      "flat": "影はありません。すべてフラットです。",
+      "changeShadow": "影「{{name}}」を変更",
+      "drop": "オフセット",
+      "blur": "ぼかし",
+      "spread": "広がり",
+      "strength": "強さ %",
+      "spacing": "間隔",
+      "step": "{{group}} {{value}}",
+      "corners": "角",
+      "square": "すべて角が直角です。",
+      "sample": "小さな一歩、着実な仕事",
+      "type": "文字",
+      "family": "フォント",
+      "size": "サイズ",
+      "weight": "太さ",
+      "lineHeight": "行の高さ",
+      "unreadable": "この見た目は読み取れません。",
+      "openSource": "上の「ソース」に切り替えてファイルを修正してください。",
+      "waiting": "このファイルの最新の変更はまだ読み取れないため、最後に読み取れた内容を表示しています。",
+      "button": "メインボタン",
+      "quietButton": "サブボタン",
+      "field": "入力欄",
+      "card": "カード",
+      "reading": "ページを読み取り中…",
+      "unreadablePage": "このページは測定できませんでした。",
+      "noWorkspace": "保存先が必要です。先にワークスペースを開いてください。",
+      "saved": "見た目を保存しました",
+      "failed": "この見た目を保存できませんでした",
+      "busyFile": "ファイルが変更され続けていました。もう一度お試しください。",
+      "board": "ボード",
+      "emptyPage": "このページにはまだ読み取れるものがありません。"
     },
     "docPreview": {
       "permissionRequired": "プレビューで読み取るには、このファイルへのアクセス許可が必要です。"
@@ -26746,6 +27052,48 @@
       "botRemoved": "ボットは削除されました",
       "botUnavailable": "ボットを読み込めません",
       "workspaceRemoved": "元のワークスペースは削除されました"
+    },
+    "destinations": {
+      "label": "ページ"
+    },
+    "sections": {
+      "threads": "スレッド",
+      "menuItem": "サイドバーのリストを選択",
+      "tabsLabel": "サイドバーのリスト",
+      "bots": "ボット",
+      "welcomeTitle": "スレッドのご紹介",
+      "welcomeBody": "すべての会話を 1 つのリストに。あなたの対応を待っているものが先頭に来ます。このまま使うことも、使うリストだけを表示することもできます。",
+      "notNow": "後で",
+      "arrange": "リストを選択",
+      "threadsDetail": "会話（対応待ちが先頭）",
+      "projectsDetail": "プロジェクトごとにまとめた作業",
+      "botsDetail": "あなたのために動き続けるヘルパー",
+      "chooserTitle": "サイドバーに何を表示しますか？",
+      "oneStays": "スレッドまたはプロジェクトのどちらかは常にオンです。",
+      "hiddenKeeps": "リストをオフにしても非表示になるだけです。何も停止しません。",
+      "undo": "元に戻す",
+      "done": "これで OK"
+    },
+    "crew": {
+      "waiting": "あなたの操作待ち",
+      "quiet": "まだメッセージはありません"
+    },
+    "setupPrompt": {
+      "quickBody": "{{project}} の新しいワークツリーすべてで実行されます。"
+    },
+    "hover": {
+      "mainCopy": "プロジェクトの元のフォルダー"
+    },
+    "profile": {
+      "label": "あなた",
+      "accounts": "アカウントと使用量",
+      "changeFace": "顔を変更",
+      "face": "顔 {{number}}",
+      "pages": "ページを選択"
+    },
+    "repoCreate": {
+      "reconnectFirst": "ワークスペースを作成するには、このホストに再接続してください",
+      "reconnectFirstFor": "{{value0}} のワークスペースを作成するには、このホストに再接続してください"
     }
   },
   "editor": {
@@ -27364,7 +27712,8 @@
       },
       "authenticationFailed": "認証に失敗しました。リモートの認証情報を確認してください。",
       "divergedTwinsPull": "{{upstream}} にはこのコミットの別バージョンがあります。プルして両方をマージするか、フォースプッシュして自分の版を残してください。",
-      "divergedTwinsForcePush": "リベース後に {{upstream}} を更新するには、フォースプッシュしてください。"
+      "divergedTwinsForcePush": "リベース後に {{upstream}} を更新するには、フォースプッシュしてください。",
+      "noRemote": "このプロジェクトはまだリモートに接続されていません。Git ホストで空のリポジトリを作成し、ターミナルで `git remote add origin <url>` を実行してから、もう一度お試しください。"
     },
     "submodule": {
       "worktreeOnlyLabel": "サブモジュール内でステージ",
@@ -27406,6 +27755,9 @@
       "title": "強制プッシュ",
       "description": "{{upstream}} 上の他の人のコミットが上書きされる可能性があります。",
       "descriptionRemote": "リモート上の他の人のコミットが上書きされる可能性があります。"
+    },
+    "commit": {
+      "messageNoneStaged": "メッセージ（コミットするファイルをステージしてください）"
     }
   },
   "rendererRecovery": {
@@ -27834,6 +28186,16 @@
       "chatsUseLogin": "新しいチャットではこのログインを使用します",
       "terminalUses": "ターミナルの agy はこのアカウントを使用します",
       "chatsUseActive": "新しいチャットではアクティブなアカウントを使用します",
+      "verificationTitle": "アカウントの確認が必要です",
+      "verificationOpenedBody": "ブラウザーでの確認は終わりましたか？もう一度サインインして設定を完了するか、新しいリンクをリクエストしてください。",
+      "verificationBody": "この Antigravity プランには Google による確認が必要です。ブラウザーで Google の確認を完了してから、もう一度サインインしてください。",
+      "verificationHelpBody": "この Antigravity プランには Google による確認が必要です。agy CLI を更新してここに直接の確認リンクを表示するか、Google 確認のヘルプを見てから、もう一度サインインしてください。",
+      "openVerificationAgain": "確認リンクを開く",
+      "verifyGoogleAccount": "Google アカウントを確認",
+      "googleVerificationHelp": "Google 確認のヘルプ",
+      "copyVerificationLink": "リンクをコピー",
+      "verificationLinkMeta": "{{host}} · 確認リンクは数分で期限切れになります。",
+      "dismissVerification": "閉じる",
       "addExpired": "先に期限切れのアカウントに再度サインインしてください。",
       "addInstall": "アカウントを追加するには、このホストに agy CLI をインストールしてください。",
       "addPlatform": "このホストでサインインするには、ターミナルで agy を使用してください。",
@@ -27921,7 +28283,10 @@
         "about": "Claude の使用量確認について"
       },
       "organizationSuffix": "組織 ···{{suffix}}",
-      "personalOrganization": "個人"
+      "personalOrganization": "個人",
+      "signedInAsOther": "代わりに {{value0}} としてサインインしています。このアカウントを使うには、もう一度サインインしてください",
+      "signedInAsOtherInfo": "対応が必要 · 代わりに {{value0}} としてサインインしています",
+      "signedInAsOtherShort": "代わりに {{value0}} としてサインインしています"
     },
     "codex": {
       "usageSignInLabel": "サインアウト済み",
@@ -27980,6 +28345,8 @@
     "automaticSwitchReason": {
       "noOtherAccount": "{{agent}} の使用量が上限に達しました。保存されている {{agent}} アカウントは 1 つだけのため、切り替え先がありません。",
       "allCoolingDown": "保存されているすべての {{agent}} アカウントが使用量の上限に達しています。いずれかがリセットされると、このチャットは自動的に続行します。",
+      "allCoolingDownModel": "保存済みの {{agent}} アカウントはすべて {{model}} の使用量を使い切りました。いずれかがリセットされると、このチャットは続行されます。",
+      "allCoolingDownUnnamedModel": "保存済みの {{agent}} アカウントはすべてこのモデルの使用量を使い切りました。いずれかがリセットされると、このチャットは続行されます。",
       "allPaused": "{{agent}} の使用量が上限に達しており、他のアカウントは一時停止中です。切り替えるには設定でいずれかを再開してください。",
       "notSignedIn": "{{agent}} の使用量が上限に達しました。切り替えるには他のアカウントで再度サインインしてください。",
       "couldNotCheck": "他の {{agent}} アカウントを確認できなかったため、このチャットは現在のアカウントのままです。",
@@ -30063,6 +30430,7 @@
   "automations": {
     "runFailures": {
       "botProviderErrorNotSaved": "ボットのターンは失敗しましたが、この実行ではプロバイダーのエラーが保存されませんでした。元のチャットに詳細が残っている可能性があります。",
+      "providerDetail": "エラー: {{detail}}",
       "noDispatchHost": "オートメーションを起動できる Ceruden ウィンドウがありませんでした。",
       "unevaluableSchedule": "Ceruden はこのオートメーションを評価できず、今回の実行をスキップしました。",
       "noRunnableHost": "このオートメーションには実行するホストがありません。",
@@ -30251,6 +30619,9 @@
     "webhooksOffScheduled": "スケジュールでのみ実行されます: Ceruden Cloud はまだ Webhook に対応していません",
     "openConnectors": "コネクターを開く",
     "hostUnreachable": "{{host}} に接続できませんでした。復旧したらもう一度お試しください。",
+    "templates": {
+      "startFromScratch": "最初から作成"
+    },
     "once": "1 回のみ",
     "externalManagers": {
       "onThisComputer": "このコンピュータの {{providerLabel}}",
@@ -30539,6 +30910,13 @@
       "cleanupStopped": "ユーザーがクリーンアップを停止しました。",
       "cleanupInterrupted": "クリーンアップが中断されました。続行するにはクリーンアップを再試行してください。",
       "sshTargetRemoveFailed": "非表示の SSH ターゲットを削除できませんでした。",
+      "cloudComputerKeyMissing": "クラウドコンピュータを使うには、設定 > リモートホスト で Boat キーを追加してください。",
+      "cloudComputerKeyRejected": "Boat キーが無効になりました。設定 > リモートホスト で新しいキーを保存してください。",
+      "cloudComputerKeyRefused": "Boat がそのキーを受け付けませんでした。boat.dev からもう一度コピーしてください。",
+      "cloudComputerBilling": "Boat に支払い情報が必要か、残高が不足しています。boat.dev で請求情報を確認してください。",
+      "cloudComputerOffline": "Boat に接続できませんでした。接続を確認して、もう一度お試しください。",
+      "cloudComputerTimedOut": "Boat の処理に 10 分以上かかりました。もう一度お試しください。",
+      "cloudComputerGone": "このコンピュータはもう Boat にありません。ここで削除して、新しく起動してください。",
       "recipeExitedWithoutCode": "レシピは不明なコードで終了しました。",
       "destroyExitedWithoutCode": "破棄処理は不明なコードで終了しました。",
       "suspendExited": "一時停止の処理がコード {{exitCode}} で終了しました。",
@@ -30588,6 +30966,12 @@
     "defaultLabels": {
       "image": "カスタムペット",
       "bundle": "ペットバンドル"
+    },
+    "names": {
+      "fox": "キツネ",
+      "snowFox": "ホッキョクギツネ",
+      "owl": "フクロウ",
+      "frog": "カエル"
     }
   },
   "diffComments": {
@@ -31653,6 +32037,38 @@
           "meeting-soon": {
             "trigger": "会議の 15 分前",
             "action": "準備メモ"
+          }
+        }
+      },
+      "design-review": {
+        "name": "デザインレビュー",
+        "line": "レンダリングされた画面をレビューし、使いやすさと WCAG 2.2 AA の低下を見つけます。",
+        "firstChat": "対象のリポジトリと画面を確認したうえで、ブラウザーペインまたはコンポーネントフィクスチャを使い、オープン中の UI の PR を読み取り専用で調べます。シェルへの直接アクセスなしで動作し、あなたが許可するまでコードの編集や GitHub へのコメントは行いません。",
+        "watches": "選んだリポジトリで、あなたのレビューを待っている UI の PR",
+        "does": "差分、フィクスチャ、レンダリングされた画面を WCAG 2.2 AA と UX の観点から読み取り専用でレビューします。依頼がない限り、シェルへの直接アクセス、編集、GitHub へのコメントは行いません。",
+        "reports": "UI レビューが依頼されたときに、ここへ",
+        "example1": "設定のトグルは幅 320 px で 18×18 px です（WCAG 2.5.8 の目標サイズ 24×24 px 未満）。",
+        "example2": "サブボタンのラベルは淡い面の上で 3.4:1 です。前景トークンを強めてください。",
+        "events": {
+          "ui-review-requested": {
+            "trigger": "UI の PR のレビューを依頼されたとき",
+            "action": "レビューしてここに投稿"
+          }
+        }
+      },
+      "agent-tuning": {
+        "name": "Agent のチューニング",
+        "line": "ボットの失敗を監査し、コードより先に指示、ドキュメント、評価の修正を提案します。",
+        "firstChat": "対象のボットと評価スイートを確認し、最近の失敗を根本原因ごとにまとめ、元に戻せる最小の修正を提案します。プラットフォームのコードに触れる前に、まず指示とツールのドキュメントから始めます。あなたが同意するまで何も編集しません。",
+        "watches": "選んだリポジトリの最近のボット実行、スキル、チェックポイント評価",
+        "does": "失敗のパターンをまとめ、プロンプト、スキル、評価の最小限の更新を影響の小さい順に下書きし、ファイルを変更する前にあなたの承認を待ちます。",
+        "reports": "毎週月曜 10 時に、ここへ",
+        "example1": "チェックが省略された 9 回の実行のうち 4 回は、レビュースキル内の矛盾する 2 項目が原因です。",
+        "example2": "2 行のスキル編集と新しいチェックポイント評価ケース 1 件を下書きしました。比較しますか？",
+        "schedules": {
+          "weekly-audit": {
+            "when": "毎週月曜 10 時",
+            "what": "ボットの失敗パターンと評価チェック"
           }
         }
       }
@@ -33749,7 +34165,9 @@
       "webhooksHostChat": "Webhook には {{host}} の Ceruden Cloud へのサインインが必要です。サインインしたら作成します。",
       "eventsHostChat": "{{source}} のイベントには {{host}} の Ceruden Cloud へのサインインが必要です。サインインしたらこのルールを保存します。",
       "webhooksNotReaching": "Ceruden Cloud から {{name}} に接続できないため、まだ Webhook を作成できません。",
-      "discord": "Discord には Ceruden Cloud 経由で接続します。続行するには Ceruden にサインインしてください。"
+      "discord": "Discord には Ceruden Cloud 経由で接続します。続行するには Ceruden にサインインしてください。",
+      "notAvailable": "まだ利用できません",
+      "notOpenYet": "これには Ceruden Cloud が必要ですが、まだ提供されていません。このコンピュータ上の機能はすべてそのまま使えます。"
     },
     "tabs": {
       "homeDetail": "ホーム：ボットのメインチャット。メモリー、オートメーション、他の人からのリクエストはここに届きます。",
@@ -33950,8 +34368,12 @@
         "status-brief": "変更点、進行を妨げている問題、判断が必要な事項を 10 行未満でまとめます。",
         "spec-format": "課題、決定事項、対象範囲、未解決の疑問点を 1 ページにまとめます。",
         "incident-timeline": "時刻付きで経過を記録し、個人の責任を追及しない報告書を下書きします。",
-        "workspace-hygiene": "作業の完了や放置を見分ける基準と、ワークスペースを削除する前の確認事項です。"
-      }
+        "workspace-hygiene": "作業の完了や放置を見分ける基準と、ワークスペースを削除する前の確認事項です。",
+        "design-review": "レンダリングされた UI を WCAG 2.2 AA と UX の観点から、少ないスクリーンショットでレビューします。",
+        "agent-tuning": "実行と評価からボットの失敗を診断し、コードより先に指示とドキュメントを直します。"
+      },
+      "designReview": "design-review",
+      "agentTuning": "agent-tuning"
     },
     "google": {
       "turnOn": {
@@ -34766,6 +35188,52 @@
       "usePrevious": "従来の動作に戻す",
       "keepNew": "新しい既定の動作を使う"
     },
+    "folders": {
+      "none": "フォルダーなし",
+      "invalid": "無効なボットフォルダー",
+      "new": "新規フォルダー",
+      "rename": "フォルダー名を変更",
+      "icon": "アイコンを変更",
+      "add": "ボットまたはグループチャットを追加",
+      "delete": "フォルダーを削除",
+      "keep": "「{{name}}」を削除しますか？ボットとグループチャットは最上位に戻ります。会話はすべて残ります。",
+      "moveInto": "選択した項目を「{{name}}」に移動します。",
+      "moveCount": "選択した項目を新しいフォルダーに移動します ({{count}})。",
+      "explain": "フォルダーはこのデバイスのサイドバーを整理するだけです。",
+      "name": "フォルダー名",
+      "conflict": "この名前はすでに使われています。",
+      "stale": "変更を適用できませんでした。フォルダーを開き直して、もう一度お試しください。",
+      "moveSelected": "移動 ({{count}})",
+      "create": "フォルダーを作成",
+      "noColor": "色なし",
+      "missing": "移動先のフォルダーはもう存在しません。",
+      "useColor": "フォルダーの色を {{color}} にする",
+      "chooseColor": "カスタムのフォルダー色を選択",
+      "customColor": "カスタムのフォルダー色 {{color}}",
+      "dropReplace": "画像をドロップまたはクリックして置き換え",
+      "dropImage": "画像をドロップまたはクリックして選択",
+      "imageError": "この画像を読み込めませんでした。別のファイルをお試しください。",
+      "formats": "PNG、JPEG、WebP（10 MB まで）",
+      "local": "このコンピュータ",
+      "find": "ボットとグループチャットを検索",
+      "noMatches": "一致なし",
+      "noMore": "他に利用できるボットやグループチャットはありません。",
+      "move": "フォルダーに移動",
+      "up": "上へ移動",
+      "down": "下へ移動",
+      "one": "1 件が対応待ち",
+      "many": "{{count}} 件が対応待ち",
+      "options": "{{name}} のオプション",
+      "newChat": "新規グループチャット",
+      "createMenu": "新規ボット、グループチャット、フォルダー",
+      "saveFailed": "このデバイスにボットフォルダーを保存できませんでした。",
+      "incomplete": "保留中の決定の一部を読み込めませんでした。",
+      "openFailed": "この決定を開けませんでした。",
+      "last": "このフォルダーの最後の決定です",
+      "unavailable": "保留中の決定はありません。",
+      "activity": "アクティビティを表示",
+      "loadFailed": "保留中の決定を読み込めませんでした。"
+    },
     "chatAgentSwitch": {
       "thisChatOnly": "このチャットのみ",
       "defaultStays": "{{name}} のデフォルトは {{agent}} のままです。変更するにはホームチャットで切り替えてください。"
@@ -34918,6 +35386,8 @@
     "suggestionUse": "使用",
     "browseOnline": "参照",
     "browseOnlineLabel": "ceruden.com でコミュニティ翻訳を参照（ブラウザで開きます）",
+    "requestOpened": "リクエストを GitHub で開きました。送信するには GitHub で投稿してください。",
+    "requestOpenFailed": "GitHub を開けませんでした。もう一度お試しください。",
     "pluginsDisabledCount_one": "{{count}} 件のコミュニティ翻訳にはプラグインの有効化が必要です。"
   },
   "agentCliUpdate": {
@@ -35617,5 +36087,788 @@
   "forms": {
     "required": "この項目は必須です。",
     "port": "1 から 65535 までのポート番号を入力してください。"
+  },
+  "perient": {
+    "studio": {
+      "comments": {
+        "statusMoved": "移動",
+        "statusLost": "消失",
+        "statusAnchored": "固定済み",
+        "replyPlaceholder": "返信…",
+        "replyAria": "コメントに返信",
+        "sendReply": "返信を送信",
+        "reopen": "再度開く",
+        "resolve": "解決",
+        "delete": "スレッドを削除",
+        "filterOpen": "未解決",
+        "filterResolved": "解決済み",
+        "pinNote": "メモをピン留め",
+        "draftPlaceholder": "見た目や文言の変更内容を入力…",
+        "draftAria": "新しい固定コメント",
+        "cancel": "キャンセル",
+        "post": "メモを投稿",
+        "emptyOpenTitle": "未解決のメモはありません",
+        "emptyResolvedTitle": "解決済みのメモはありません",
+        "emptyBody": "ページ上の要素をクリックするか、「メモをピン留め」を押してスレッドを固定します。",
+        "copyOpen": "Agent 用に未解決のメモをコピー",
+        "defaultAuthor": "あなた",
+        "filterGroupAria": "コメントのフィルター"
+      },
+      "action": {
+        "copied": "コピーしました",
+        "undo": "編集を元に戻す",
+        "redo": "編集をやり直す",
+        "copyForAgent": "Agent 用にコピー",
+        "sending": "送信中…",
+        "sentToAgent": "Agent に送信しました",
+        "copiedToClipboard": "クリップボードにコピーされました",
+        "sendToAgent": "Agent に送信",
+        "sendToTargetTooltip": "編集内容とスクリーンショットを {{target}} に送信",
+        "sendToAgentTooltip": "編集内容とスクリーンショットをアクティブな Agent に送信",
+        "copyFallbackTooltip": "アクティブな Agent セッションがないため、編集内容とメモをクリップボードにコピーします",
+        "copyFailed": "クリップボードにコピーできませんでした。",
+        "sentWithScreenshot": "スクリーンショット付きで {{target}} に送信しました。",
+        "copiedNoAgent": "このワークスペースにアクティブな Agent セッションはありません。"
+      },
+      "critique": {
+        "roleDesigner": "デザイン",
+        "roleCritic": "批評",
+        "roleBrand": "ブランド",
+        "roleA11y": "アクセシビリティ",
+        "roleCopy": "文言",
+        "composite": "総合",
+        "threshold": "目標 {{value}}",
+        "roundLabel": "ラウンド {{round}} / {{total}}",
+        "inProgress": "ライブ",
+        "scoring": "レビュー中…",
+        "phaseShipped": "完成",
+        "phaseInterrupted": "中断",
+        "interruptedDetail": "ラウンド {{round}} で停止しました ({{score}})。",
+        "phaseDegraded": "機能低下",
+        "phaseFailed": "失敗",
+        "idleTitle": "講評シアター",
+        "start": "講評を開始",
+        "copyBrief": "講評の依頼文をコピー",
+        "headerTitle": "デザイン審査員",
+        "interrupt": "中断",
+        "currentPage": "このページ",
+        "phaseBelowThreshold": "目標未達",
+        "phaseTimedOut": "タイムアウト",
+        "sentWithShotTitle": "スクリーンショット付きで {{target}} に送信しました",
+        "sentTitle": "{{target}} に送信しました",
+        "copiedTitle": "クリップボードにコピーされました",
+        "copiedDetail": "アクティブな Agent セッションがありませんでした。5 つの観点の依頼文を Agent のスレッドに貼り付けて講評を実行してください。",
+        "dispatchFailedTitle": "講評を開始できませんでした",
+        "starting": "送信中…",
+        "noAgentTooltip": "講評を送信するには、このワークスペースでアクティブな Agent セッションを開いてください。",
+        "noAgentHint": "このワークスペースにアクティブな Agent セッションはありません。Agent チャットまたはターミナルを開くか、依頼文をコピーしてください。",
+        "newRun": "新しい講評",
+        "unweighted": "参考"
+      },
+      "edit": {
+        "axisTop": "上",
+        "axisRight": "右",
+        "axisBottom": "下",
+        "axisLeft": "左",
+        "emptyTitle": "要素が選択されていません",
+        "emptyBody": "ページ上の要素をクリックすると、スタイルをその場で確認して調整できます。",
+        "sectionContent": "コンテンツ",
+        "text": "テキスト",
+        "sectionLayout": "レイアウト",
+        "display": "表示",
+        "direction": "方向",
+        "justify": "均等配置",
+        "align": "整列",
+        "gap": "間隔",
+        "sectionSpacing": "間隔",
+        "padding": "パディング",
+        "margin": "マージン",
+        "sectionSize": "サイズ",
+        "width": "幅",
+        "height": "高さ",
+        "minHeight": "最小高",
+        "sectionTypography": "タイポグラフィ",
+        "fontFamily": "フォント",
+        "fontSize": "サイズ",
+        "fontWeight": "太さ",
+        "lineHeight": "行の高さ",
+        "letterSpacing": "字間",
+        "textAlign": "整列",
+        "color": "色",
+        "pickTextColor": "文字色を選択",
+        "sectionSurface": "表面",
+        "background": "背景",
+        "pickBgColor": "背景色を選択",
+        "opacity": "不透明度",
+        "radius": "角丸",
+        "borderWidth": "枠線",
+        "borderStyle": "線幅",
+        "borderColor": "枠線の色",
+        "pickBorderColor": "枠線の色を選択",
+        "shadow": "影",
+        "resetElement": "要素をリセット",
+        "resetAll": "すべてリセット",
+        "copyCss": "CSS をコピー",
+        "sendAgent": "Agent"
+      },
+      "toggleLabel": "Studio",
+      "toggleCloseTooltip": "Ceruden Studio を閉じる",
+      "toggleOpenTooltip": "Ceruden Studio を開く（検証、コメント、講評）",
+      "mode": {
+        "edit": "編集",
+        "comment": "コメント",
+        "critique": "講評",
+        "groupAria": "Studio モード"
+      },
+      "viewport": {
+        "fluid": "可変",
+        "fluidAria": "可変ビューポート幅",
+        "desktop": "1440",
+        "desktopAria": "デスクトップ 1440×900 ビューポート",
+        "tablet": "820",
+        "tabletAria": "タブレット 820×1180 ビューポート",
+        "mobile": "390",
+        "mobileAria": "モバイル 390×844 ビューポート",
+        "groupAria": "ビューポートのプリセット"
+      },
+      "webUnavailableTitle": "デスクトップアプリが必要です",
+      "closeGuard": {
+        "descriptionBoth": "未送信の見た目の編集と未投稿のコメントの下書きは破棄されます。投稿済みのコメントは残ります。",
+        "descriptionEdits_one": "未送信の編集 1 件は破棄されます。投稿済みのコメントは残ります。",
+        "descriptionEdits_other": "未送信の編集 {{count}} 件は破棄されます。投稿済みのコメントは残ります。",
+        "descriptionDraft": "未投稿のコメントの下書きは破棄されます。投稿済みのコメントは残ります。",
+        "title": "Studio を閉じて変更を破棄しますか？",
+        "confirm": "破棄して閉じる",
+        "cancel": "編集を続ける"
+      },
+      "audit": {
+        "failed": "ワークスペースのデザイントークンを監査できませんでした。",
+        "sectionAria": "デザイントークンとコントラストの監査",
+        "heading": "デザイン監査",
+        "running": "トークンを監査中…",
+        "runButton": "トークンとコントラストを監査",
+        "noWorkspace": "DTCG トークンと WCAG コントラストを監査するには、ローカルのワークツリーを開いてください。",
+        "tokenCount": "DTCG トークン {{count}} 個",
+        "aaSummary": "AA {{pass}}/{{total}}",
+        "aaaSummary": "AAA {{pass}}/{{total}}",
+        "scanStats": "{{files}} 個のファイルをスキャンしました（色 {{colors}}、間隔 {{spacing}}、角丸 {{radius}}）。",
+        "allPass": "確認したセマンティックな組み合わせはすべて WCAG 2.2 AA のコントラストを満たしています。",
+        "sentFindings": "検出結果を送信しました",
+        "sendFindings": "検出結果を Agent に送信"
+      }
+    },
+    "atmosphere": {
+      "daylight": "昼の光",
+      "hazel": "ヘーゼル",
+      "split": "分割",
+      "north": "北",
+      "groupLabel": "ワークスペースの雰囲気",
+      "wisteria": "藤",
+      "paper": "紙",
+      "moss": "苔",
+      "moreLabel": "その他の雰囲気",
+      "moreActiveLabel": "{{name}} · その他の雰囲気",
+      "lightGroup": "ライト",
+      "darkGroup": "ダーク",
+      "matchSystem": "システムに合わせる",
+      "night": "夜"
+    },
+    "import": {
+      "sourceAuto": "自動検出",
+      "sourceChatgpt": "ChatGPT (conversations.json / ZIP)",
+      "sourceClaude": "Claude (conversations.json / ZIP)",
+      "sourceGemini": "Gemini Takeout (JSON / HTML)",
+      "sourceGrok": "Grok (JSON)",
+      "sourcePerplexity": "Perplexity (JSON / Markdown)",
+      "sourceLibrechat": "LibreChat (JSON)",
+      "sourceTypingmind": "TypingMind (JSON)",
+      "sourceOpenrouter": "OpenRouter (JSON)",
+      "sourceJson": "汎用 JSON",
+      "sourceJsonl": "JSONL (role / content)",
+      "sourceMarkdown": "Markdown トランスクリプト",
+      "sourceText": "プレーンテキスト",
+      "desktopOnlyError": "チャットのエクスポートのインポートは、デスクトップアプリでのみ利用できます。",
+      "genericError": "チャットをインポートできませんでした。もう一度お試しください。",
+      "pasteEmptyError": "インポートする前に、チャットのトランスクリプトを貼り付けてください。",
+      "dialogTitle": "チャットをインポート",
+      "dialogDescription": "ChatGPT、Claude、Gemini、Grok、Perplexity、Markdown、JSONL、または貼り付けたテキストの会話をローカルプロファイルに取り込みます。重複は自動的にスキップされます。",
+      "sourceLabel": "ソースの形式",
+      "tabFile": "ファイルから",
+      "tabPaste": "テキストを貼り付け",
+      "fileHint": ".zip、.json、.jsonl、.md、.html、.txt のエクスポートを 1 つ以上選択してください。アーカイブは 250 MB までアプリ内で確認されます。",
+      "importing": "インポート中…",
+      "chooseFiles": "ファイルを選択…",
+      "pasteLabel": "会話テキストまたはエクスポート JSON",
+      "pastePlaceholder": "トランスクリプト（例: ## User / ## Assistant または **You:** / **Assistant:**）、JSONL、エクスポートした JSON を貼り付け…",
+      "done": "完了",
+      "cancel": "キャンセル",
+      "importPasted": "テキストをインポート",
+      "importedOne": "1 件のチャットをインポートしました",
+      "importedMany": "{{count}} 件のチャットをインポートしました",
+      "duplicatesSkipped": "重複 {{count}} 件をスキップしました",
+      "skippedCount": "{{count}} 件をスキップ",
+      "truncatedNotice": "会話 5,000 件のインポート上限に達したため停止しました。",
+      "openWorkspaceFirst": "チャットを続ける前にワークスペースを開いてください。",
+      "readError": "インポートしたチャットのトランスクリプトを読み取れませんでした。",
+      "openWorkspaceToView": "トランスクリプトを表示する前にワークスペースを開いてください。",
+      "deleteError": "インポートしたチャットを削除できませんでした。",
+      "sectionLabel": "インポートしたチャット",
+      "sectionTitle": "インポートしたチャット",
+      "turnCountOne": "1 ターン",
+      "turnCountMany": "{{count}} ターン",
+      "continueAction": "新しいチャットで続ける",
+      "openTranscriptAction": "トランスクリプトを開く",
+      "deleteAction": "インポートしたチャットを削除",
+      "headerAction": "チャットをインポート…",
+      "settingsLabel": "チャットをインポート…",
+      "settingsDescription": "ChatGPT、Claude、Gemini、Grok、Perplexity、Markdown、JSONL、または貼り付けたテキストから以前の会話をインポートします。",
+      "settingsAction": "チャットをインポート…",
+      "duplicateSkippedOne": "重複 1 件をスキップしました",
+      "remoteTranscriptOmitted": "このワークスペースは別のホストで実行されているため、本文内の抜粋だけが共有されます（ローカルのトランスクリプトファイルはリモートから読み取れません）。",
+      "continueChatAriaLabel": "{{title}} を新しいチャットで続ける",
+      "openTranscriptAriaLabel": "{{title}} のトランスクリプトを開く",
+      "deleteChatAriaLabel": "インポートしたチャット {{title}} を削除"
+    },
+    "mcp": {
+      "confirmCommand": {
+        "title": "インストール前にローカルコマンドを確認",
+        "body": "{{name}} はこのホストでローカルの実行ファイルを実行します（シェルなし）。信頼できるパッケージだけをインストールしてください。",
+        "docs": "ソースを表示",
+        "executable": "実行ファイル:",
+        "arguments": "引数:",
+        "envKeys": "必要な環境変数:",
+        "checkbox": "このパッケージを信頼し、このローカルコマンドを自分のホストで実行します。",
+        "required": "サーバーを追加する前に、このローカルコマンドを信頼することを確認してください。",
+        "heading": "{{name}} を追加",
+        "continue": "続けるには上で確認してください",
+        "registryName": "レジストリ ID:",
+        "remoteHost": "リモートホスト:"
+      },
+      "badge": {
+        "official": "公式",
+        "community": "コミュニティ"
+      },
+      "transport": {
+        "remote": "リモート",
+        "localCli": "ローカル CLI"
+      },
+      "registry": {
+        "openDocs": "{{name}} のドキュメントを開く",
+        "title": "公式 MCP Registry",
+        "discoverTitle": "MCP Registry で探す",
+        "unsupported": "公式 MCP Registry を検索するには、このホストを更新してください。",
+        "loading": "公式 MCP Registry を検索中…",
+        "error": "MCP Registry に接続できませんでした: {{message}}",
+        "empty": "MCP Registry に一致するサーバーはありませんでした。",
+        "loadingMore": "さらに読み込み中…",
+        "loadMore": "さらに読み込む",
+        "loadMoreError": "サーバーをさらに読み込めませんでした: {{message}}",
+        "retryLoadMore": "再試行"
+      },
+      "category": {
+        "registry": "レジストリ",
+        "database": "データベース",
+        "cloud": "クラウドとインフラ",
+        "browser": "ブラウザーと Web",
+        "search": "検索と AI"
+      }
+    },
+    "commandPalette": {
+      "openMcpMarketplace": "Ceruden: MCP マーケットプレイスを開く",
+      "openMcpMarketplaceDescription": "MCP サーバーの設定を開いて、カタログと公式レジストリを見ます。",
+      "importChats": "Ceruden: チャットをインポート",
+      "importChatsDescription": "ChatGPT、Claude、Gemini、Grok、Perplexity、Markdown、JSONL から会話をインポートします。",
+      "openAiVault": "Ceruden: AI Vault を開く",
+      "openAiVaultDescription": "保存またはインポートした Agent の会話をサイドバーで検索します。",
+      "switchAtmosphere": "Ceruden: 雰囲気を切り替え: {{name}}",
+      "switchAtmosphereDescription": "ワークスペースの雰囲気を {{name}} に切り替えます。"
+    },
+    "remoteSharing": {
+      "tailscale": {
+        "connected": "接続済み",
+        "notFound": "Tailscale が見つかりません",
+        "error": "エラー",
+        "stopped": "停止中",
+        "label": "Tailscale Serve",
+        "description": "クラウドリレーを一切使わず、プライベート Tailnet 経由でスマートフォンから暗号化された HTTPS でアクセスします。",
+        "refresh": "Tailscale の状態を更新",
+        "statusError": "Tailscale の状態を読み取れませんでした。",
+        "toggleError": "Tailscale Serve を更新できませんでした。",
+        "stop": "停止",
+        "start": "開始"
+      },
+      "title": "リモートと共有",
+      "description": "クラウドリレーを使わない、プライベート Tailnet 経由のスマートフォンアクセスと一時的な画面共有です。",
+      "copied": "コピーしました",
+      "copy": "コピー",
+      "shoulder": {
+        "readOnly": "読み取り専用",
+        "guided": "ガイド付き",
+        "title": "その場で見せる共有",
+        "description": "権限を絞ったリンクと即時の取り消しに対応したループバック共有を、必要なときに開始します。",
+        "scopeAria": "共有の範囲",
+        "ttlAria": "セッションの長さ",
+        "guidedDefaultLabel": "ガイド付きセッション",
+        "readOnlyDefaultLabel": "読み取り専用ビュー",
+        "createError": "共有セッションを開始できませんでした。",
+        "startShare": "共有を開始",
+        "expiresIn": "残り {{remaining}}",
+        "copyLink": "リンクをコピー",
+        "revokeError": "共有セッションを取り消せませんでした。",
+        "revoke": "取り消す",
+        "auditLogToggle": "監査ログ ({{count}})",
+        "refreshAudit": "監査ログを更新",
+        "auditEmpty": "共有のアクティビティはまだ記録されていません。",
+        "ttl15m": "15 分",
+        "ttl1h": "1 時間",
+        "ttl4h": "4 時間"
+      }
+    },
+    "design": {
+      "title": "デザイン",
+      "exported": "{{file}} を保存しました",
+      "saved": "デザインを保存しました",
+      "save": "保存",
+      "export": "エクスポート",
+      "exportPng": "PNG {{scale}}x",
+      "project": "プロジェクトを作成",
+      "send": "Agent と作る",
+      "close": "デザインを閉じる",
+      "savedDesigns": "保存済み",
+      "openSaved": "{{name}} を開く",
+      "deleteSaved": "{{name}} を削除",
+      "choose": "バージョン {{number}} を使う",
+      "wallHint": "1 つ選んで編集を始めます",
+      "undo": "元に戻す",
+      "redo": "やり直す",
+      "wall": "12 案を見る",
+      "shuffle": "シャッフル",
+      "space": "スペース",
+      "keep": "シャッフル時に {{part}} を保持",
+      "pictureFailed": "その画像を開けませんでした。",
+      "headline": "見出し",
+      "name": "名前",
+      "intro": "導入文",
+      "details": "詳細",
+      "zoom": "ズーム",
+      "across": "左右",
+      "down": "上下",
+      "accentHeadline": "見出しに色を付ける",
+      "grain": "フィルムの粒子",
+      "showGrid": "グリッドを表示",
+      "treatment": {
+        "color": "色",
+        "mono": "グレー",
+        "duotone": "2 色",
+        "halftone": "ドット"
+      },
+      "typeface": {
+        "grotesk": "サンセリフ",
+        "serif": "セリフ",
+        "mono": "等幅"
+      },
+      "words": "文言",
+      "layout": "レイアウト",
+      "size": "サイズ",
+      "colors": "色",
+      "pageColorsFailed": "先にこのタブでページを開いてから、もう一度お試しください。",
+      "pageColors": "このページの色を使う",
+      "type": "文字",
+      "picture": "画像",
+      "upload": "あなたの画像",
+      "noPicture": "なし",
+      "look": "見た目",
+      "projectMade": "プロジェクトを作成しました"
+    }
+  },
+  "ceruden": {
+    "artifacts": {
+      "doneAnnotating": "ピン留めを終了",
+      "pinRegion": "範囲をピン留め",
+      "regionOverlay": "アーティファクトの範囲注釈",
+      "selectPin": "ピン留めした範囲 {{index}} を選択",
+      "pinResolved": "解決済み",
+      "pinOpen": "ピン #{{index}}",
+      "editPin": "コメントを編集",
+      "reopenPin": "コメントを再度開く",
+      "resolvePin": "コメントを解決",
+      "deletePin": "コメントを削除",
+      "newPinPrompt": "範囲へのフィードバックをピン留め",
+      "notePlaceholder": "ここで変更したいことを入力…",
+      "addPin": "ピンを追加",
+      "dragHint": "ドラッグして範囲を囲む",
+      "openPinsCount": "未解決のピン {{count}} 件",
+      "sentToAgent": "送信済み",
+      "sendAllPins": "すべてのピンを Agent に送信"
+    },
+    "common": {
+      "save": "保存",
+      "cancel": "キャンセル",
+      "send": "送信",
+      "on": "オン",
+      "off": "オフ",
+      "copied": "コピーしました"
+    },
+    "genui": {
+      "defaultTitle": "インタラクティブプレビュー",
+      "svgBadge": "SVG",
+      "htmlBadge": "HTML",
+      "toggleSource": "ソースの表示を切り替え",
+      "copySource": "マークアップをコピー",
+      "collapse": "プレビューを折りたたむ",
+      "expand": "プレビューを展開",
+      "iframeTitle": "サンドボックス化されたインタラクティブなアーティファクト"
+    },
+    "triage": {
+      "shelf": {
+        "pinned": "ピン留め済み",
+        "active": "アクティブ",
+        "working": "作業中",
+        "snoozed": "スヌーズ中",
+        "settled": "片付け済み"
+      },
+      "shelvesLabel": "スレッドの整理棚",
+      "settleAndAdvance": "片付けて次へ",
+      "undo": "元に戻す",
+      "fanout": {
+        "label": "複数モデルへの並列展開",
+        "title": "複数モデルへの展開",
+        "count": "{{count}}/4 を選択中",
+        "hint": "Shift+クリックで 2〜4 個のモデルを選ぶと、並列のワークツリーを使えます",
+        "readySummary": "並べて比較するワークツリー: {{models}}",
+        "selectMore": "Shift を押しながら別のモデルをクリックすると、並べて比較できます。",
+        "launch": "展開 ({{count}})"
+      }
+    },
+    "secret": {
+      "opFormatValid": "1Password の参照形式として有効です。",
+      "readyToInject": "安全なランタイム環境に挿入する準備ができました。",
+      "verifyFailed": "シークレットの検証に失敗しました。",
+      "title": "シークレットが必要です",
+      "statusProvided": "安全に提供しました",
+      "statusDeclined": "拒否しました",
+      "neverInChat": "チャット履歴には書き込まれません",
+      "modeDirect": "直接入力",
+      "modeOnePassword": "1Password (op://)",
+      "directInputLabel": "{{envVar}} のシークレット値",
+      "directPlaceholder": "シークレット値を貼り付け…",
+      "hideValue": "シークレットを隠す",
+      "showValue": "シークレットを表示",
+      "opInputLabel": "1Password の参照",
+      "opFormatError": "op://vault/item/field の形式で入力してください（スペースなし）。",
+      "verified": "確認済み",
+      "invalid": "無効なシークレット",
+      "redactionNotice": "ランタイムのメモリにのみ挿入され、トランスクリプトには含まれません。",
+      "decline": "拒否",
+      "verify": "検証",
+      "provide": "シークレットを提供"
+    },
+    "hud": {
+      "advisor": {
+        "blocker": "ブロッカー",
+        "concern": "懸念",
+        "aside": "補足",
+        "byModel": "アドバイザー · {{model}}",
+        "accept": "承認",
+        "dismiss": "閉じる",
+        "accepted": "承認済み",
+        "dismissed": "閉じました"
+      },
+      "agentHub": {
+        "label": "Ceruden Agent ハブ",
+        "title": "Agent ハブ",
+        "activeCount": "{{active}}/{{total}} 稼働中",
+        "empty": "アクティブなサブ Agent のワークツリーはまだありません。omp、Antigravity、Claude、Grok の並列ワーカーがここに表示されます。",
+        "steer": "軌道修正",
+        "revive": "再開",
+        "kill": "強制終了",
+        "steerPlaceholder": "ワーカーに軌道修正を送信…"
+      },
+      "codemod": {
+        "replacements": "置換 {{count}} 件",
+        "files": "{{count}} ファイル",
+        "fileHits": "{{count}} 件一致",
+        "atomicHint": "一括書き換えの準備完了: 適用前に確認してください",
+        "appliedNotice": "Codemod を一括適用しました",
+        "rejectedNotice": "準備した Codemod を破棄しました",
+        "reject": "拒否",
+        "accept": "承認",
+        "accepted": "承認済み",
+        "rejected": "拒否しました"
+      },
+      "planBar": {
+        "label": "計画と検証の進捗",
+        "percent": "{{pct}}%"
+      },
+      "ttsr": {
+        "openPopover": "時間をさかのぼるストリームルールを確認",
+        "label": "TTSR",
+        "triggersCount": "{{count}} 件修正",
+        "dialogTitle": "時間をさかのぼるストリームルール",
+        "popoverHeading": "ストリームルール (TTSR)",
+        "activeRules": "{{count}} 件が有効",
+        "rulesHeading": "有効なルール",
+        "noRules": "ストリームルールは設定されていません。",
+        "correctionsHeading": "ストリーム途中の軌道修正",
+        "noCorrections": "このターンではストリームの巻き戻しは発生していません。",
+        "rewoundTokens": "-{{count}} トークン"
+      }
+    },
+    "studio": {
+      "critique": {
+        "sentDetail": "下に Agent の返信を貼り付けるか適用すると、5 つの観点のスコア、必須の修正項目、総合判定が表示されます。",
+        "ingestHeading": "Agent の講評の返信を適用",
+        "ingestPlaceholder": "Agent による 5 つの観点のスコアを Markdown または JSON で貼り付け (Designer, Engineer, Accessibility, Copy, Product)…",
+        "applyReply": "解析してスコアを反映",
+        "idleBody": "5 人の審査員（デザイン、エンジニア/批評、プロダクト/ブランド、アクセシビリティ、文言）が複数のラウンドでページを採点します。",
+        "pasteReplyBtn": "返信を貼り付け",
+        "pasteReplyShort": "返信を適用",
+        "parseEmpty": "返信に 5 つの観点のスコアが見つかりませんでした。観点別のスコア（例: Designer: 8.5/10）または JSON ブロックを含めてください。",
+        "appliedScores": "5 つの観点の講評スコアを適用しました",
+        "composite": "総合 {{score}} / {{scale}}",
+        "pageBroken": "このページにはエラーが表示されています。先に修正してから、講評を依頼してください。"
+      },
+      "subtab": {
+        "inspect": "検証",
+        "diff": "差分",
+        "verify": "確認",
+        "motion": "動き",
+        "aria": "編集ツール",
+        "versions": "バージョン"
+      },
+      "drawerAria": "Ceruden Studio インスペクター",
+      "webUnavailableBody": "Ceruden Studio はデスクトップアプリに埋め込まれたブラウザー表示を調べるもので、ペアリングした Web では利用できません。",
+      "beforeAfter": {
+        "afterLabel": "変更後（ライブ）",
+        "appliedTitle": "ソースにパッチを適用しました",
+        "copiedDiffFallback": "確定的なソース差分をコピーしました（直接の書き戻しは利用できません）。",
+        "title": "変更前 / 変更後とパッチ",
+        "snapshotsCount": "スナップショット {{count}} 件",
+        "snapshotLabel": "パス {{n}}",
+        "saveSnapshot": "スナップショットを保存",
+        "undoSnapshot": "見た目のスナップショットを元に戻す",
+        "redoSnapshot": "見た目のスナップショットをやり直す",
+        "originalBaseline": "変更前の基準",
+        "deltaSummary": "スタイル {{styles}} 件 · 文言 {{texts}} 件",
+        "splitHandle": "分割ハンドル",
+        "splitSliderAria": "変更前後の分割ハンドル",
+        "empty": "要素のスタイルや文言を編集すると、確定的な CSS/Tailwind のソースパッチをプレビューできます。",
+        "appliedBtn": "ソースに適用済み",
+        "applyBtn": "ソースに直接適用",
+        "savedEdits": "保存した編集 {{count}} 件"
+      },
+      "memory": {
+        "written": "{{file}} に承認しました",
+        "copiedRule": "{{file}} のルールを承認してコピーしました",
+        "approvedLocal": "{{file}} のルールを承認しました",
+        "sectionAria": "デザインメモリの提案",
+        "heading": "デザインメモリ",
+        "seenCount": "{{count}} 回確認",
+        "approved": "承認済み",
+        "approveBtn": "DESIGN.md に承認",
+        "dismiss": "提案を閉じる"
+      },
+      "motion": {
+        "title": "動きと音声のキャプチャ",
+        "recording": "記録中",
+        "ready": "待機中",
+        "subtitle": "アニメーションの不具合をポインターの座標と音声の説明付きで記録し、キーフレームを確認して、そのまま Agent に送信します。",
+        "start": "キャプチャを開始",
+        "stop": "停止",
+        "markGlitch": "不具合をマーク",
+        "micActive": "音声の説明を聞き取り中…",
+        "notePlaceholder": "この時点に説明メモを追加…",
+        "addNote": "記録",
+        "keyframeProgress": "フレーム {{current}} / {{total}}",
+        "scrubAria": "記録したキーフレームをたどる",
+        "sendBtn": "動きの依頼文を Agent に送信"
+      },
+      "rulers": {
+        "overlayAria": "Ceruden Studio の CSS ピクセルルーラー",
+        "unitsHint": "CSS px: ルーラーをクリックしてガイドを置く",
+        "addVertical": "上のルーラーをクリックして縦のガイドを追加",
+        "addHorizontal": "左のルーラーをクリックして横のガイドを追加",
+        "removeGuide": "ガイドを削除"
+      },
+      "action": {
+        "close": "Ceruden Studio を閉じる"
+      },
+      "toolbarAria": "Ceruden Studio ツールバー",
+      "toolsAria": "キャンバスツール",
+      "toolbar": {
+        "rulers": "ルーラー"
+      },
+      "verify": {
+        "seenByModel": "モデルが確認済み",
+        "capturedOnly": "撮影済み · モデル待ち",
+        "unverified": "未検証",
+        "title": "複数ビューポートの確認",
+        "subtitle": "フォントの読み込み後に 1440 / 820 / 390 のビューポートを順に確認し、はみ出し、途切れ、重なりのある要素を検出します。",
+        "sweeping": "1440 / 820 / 390 を確認中…",
+        "sweepAll": "1440 / 820 / 390 を確認",
+        "defectCount": "問題 {{count}} 件",
+        "clean": "問題なし",
+        "pending": "未実行",
+        "telemetry": "ノード {{scanned}} 個 · フォント {{fonts}} · 完了したアニメーション {{settled}} 個",
+        "sendToModel": "レポートを送信してモデル確認済みにする"
+      },
+      "versions": {
+        "barAria": "{{place}} のバージョン",
+        "previous": "前のバージョン",
+        "position": "{{place}}、{{count}} 件中 {{number}} 件目",
+        "next": "次のバージョン",
+        "keep": "これを使う",
+        "intro": "Agent が各バージョンを実際のコードとして書きます。ページ上で見比べて、1 つを残してください。",
+        "pick": "ページの一部をクリックして、いくつかのバージョンを依頼してください。",
+        "idea": "どこを変えますか？",
+        "howMany": "いくつ",
+        "make": "バージョンを作成"
+      },
+      "viewportCheck": {
+        "pageBroken": "このページにはエラーが表示されています。先に修正してから、サイズを確認してください。"
+      }
+    },
+    "settings": {
+      "bridgePending": "ブリッジ待ち",
+      "runners": {
+        "probeError": "ローカルランナーを確認できませんでした。",
+        "yamlCopied": "{{name}} の models.yaml スニペットをコピーしました。",
+        "yamlError": "models.yaml を生成できませんでした。",
+        "colabReady": "Colab L4 ノートブックをエクスポートしました: {{file}}",
+        "colabError": "Colab ノートブックをエクスポートできませんでした。",
+        "title": "オープンウェイトのランナー",
+        "description": "Ollama、LM Studio、vLLM、llama.cpp をローカルで確認し、models.yaml をコピーするか、Google Colab L4 24 GB のノートブックをエクスポートします。",
+        "online": "オンライン{{ms}}",
+        "offline": "オフライン",
+        "unchecked": "未確認",
+        "probe": "確認",
+        "copyYaml": "models.yaml",
+        "baseUrlLabel": "{{name}} のベース URL",
+        "modelsFound": "モデル: {{list}}",
+        "colabTitle": "Google Colab L4 (24 GB) ノートブック",
+        "colabDescription": "Colab L4 GPU でオープンウェイトモデルをホストするための、シークレットを含まない .ipynb ノートブックをエクスポートします。",
+        "colabModelLabel": "Colab モデル ID",
+        "exportColab": "Colab L4 .ipynb をエクスポート"
+      },
+      "hygiene": {
+        "scanError": "ワークスペースの健全性監査を実行できませんでした。",
+        "sarifSaved": "SARIF 2.1.0 を {{path}} にエクスポートしました。",
+        "sarifDownloaded": "SARIF 2.1.0 レポートをダウンロードしました。",
+        "sarifError": "SARIF レポートをエクスポートできませんでした。",
+        "title": "セキュリティ、ライセンス、ブランドの健全性",
+        "description": "ワークスペースをスキャンして、ハードコードされたシークレット、AGPL/GPL ライセンスのリスク、メタデータやヘッダーの不足、ブランドのずれを見つけます。SARIF 2.1.0 でエクスポートできます。",
+        "score": "スコア {{score}}/100",
+        "workspaceLabel": "対象のワークスペース",
+        "workspaceDescription": "静的チェックの対象は、シークレット、AGPL/GPL のコピーレフト、セキュリティヘッダー、Ceruden のブランドトークンです。",
+        "scanning": "スキャン中…",
+        "runScan": "監査を実行",
+        "exportSarif": "SARIF 2.1.0 をエクスポート",
+        "pathPlaceholder": "/path/to/workspace",
+        "pathInputLabel": "監査するワークスペースのパス",
+        "passCount": "合格 {{count}} 件",
+        "warnCount": "警告 {{count}} 件",
+        "failCount": "失敗 {{count}} 件"
+      }
+    }
+  },
+  "main": {
+    "notifications": {
+      "agentApproval": {
+        "title": "{{agent}} があなたの承認を待っています",
+        "agent": "Agent",
+        "body": "{{app}} の {{action}}。設定、MCP サーバー。"
+      }
+    }
+  },
+  "mobile": {
+    "install": {
+      "title": "スマートフォンアプリを入手。",
+      "notInStores": "まだアプリストアでは公開されていません。ガイドでスマートフォン向けのビルド方法を説明しています。すでにお持ちの場合は、手順 2 に進むとペアリング用 QR が表示されます。",
+      "setupGuide": "セットアップガイドを開く",
+      "worksOn": "ベータ版の対応 OS"
+    }
+  },
+  "artifacts": {
+    "notOpenYet": {
+      "title": "共有はまだ利用できません",
+      "description": "公開リンクには Ceruden アカウントが必要で、アカウントは今後提供予定です。ファイルはこのコンピュータに残ります。"
+    }
+  },
+  "taskPage": {
+    "empty": {
+      "noProjectsTitle": "タスクを表示できるプロジェクトがありません",
+      "noProjectsDescription": "上でプロジェクトを選択してください。GitHub または GitLab のリモートがあるプロジェクトだけが表示されます。",
+      "noRemoteProjects": "GitHub または GitLab のリモートがあるプロジェクトはまだありません。",
+      "noProjectsBody": "タスクは GitHub または GitLab でホストされているプロジェクトから取得されます。追加するか、上で選択してください。",
+      "addProject": "プロジェクトを追加"
+    }
+  },
+  "cloudComputer": {
+    "section": {
+      "title": "クラウドコンピュータ",
+      "description": "ワークスペースに専用のマシンを割り当てます。ノートパソコンを閉じても動き続け、スリープ中は費用がかかりません。"
+    },
+    "key": {
+      "label": "Boat キー",
+      "placeholder": "Boat キーを貼り付け",
+      "checking": "確認中…",
+      "replace": "キーを置き換える",
+      "add": "キーを追加",
+      "cancel": "キャンセル",
+      "get": "キーを取得",
+      "savedDescription": "このコンピュータに保存済み（末尾 {{hint}}）。料金は Boat から直接請求されます。",
+      "unreadable": "保存したキーをこのコンピュータで読み取れません。もう一度貼り付けてください。",
+      "description": "コンピュータはあなた自身の Boat アカウントで動作し、料金は Boat から直接請求されます。キーはこのコンピュータに残ります。",
+      "change": "変更",
+      "remove": "削除"
+    },
+    "size": {
+      "small": "小",
+      "default": "中",
+      "large": "大",
+      "xlarge": "特大",
+      "label": "サイズ",
+      "withPlan": "{{summary}}。Boat の ${{plan}} プランが必要です。"
+    },
+    "stop": {
+      "label": "スリープまで",
+      "description": "料金の安全策です。ファイルは残り、ワークスペースを開くと再開します。Boat の無料トライアルは 2 時間でスリープします。",
+      "never": "しない",
+      "hours": "{{hours}} 時間"
+    },
+    "name": "クラウドコンピュータ",
+    "sizeSummary": "{{cores}} コア、{{memory}} GB、1 時間 ${{price}}",
+    "needsKey": "使うには Boat キーを追加してください",
+    "needsRemote": "クラウドコンピュータには、GitHub などの Git リモートがあるプロジェクトが必要です。追加してから、数分後にもう一度お試しください。",
+    "github": {
+      "label": "GitHub にサインイン",
+      "description": "このコンピュータの GitHub ログインを新しいクラウドコンピュータごとにコピーし、そこで Agent がプルやプッシュをできるようにします。オフの場合は、それぞれでサインインします。"
+    },
+    "build": {
+      "failed": "クラウドコンピュータを起動できませんでした",
+      "start": "コンピュータを起動",
+      "title": "クラウドコンピュータを起動しています",
+      "logEmpty": "準備中…",
+      "progress": "クラウドコンピュータを起動中…"
+    },
+    "delete": {
+      "description": "{{name}} のクラウドコンピュータと、その中のファイルをすべて削除します。残したいものは先にプッシュしてください。",
+      "title": "クラウドコンピュータを削除しますか？",
+      "workspaceDescription": "このワークスペースのクラウドコンピュータと、その中のファイルをすべて削除します。残したいものは先にプッシュしてください。"
+    }
+  },
+  "landing": {
+    "githubSignInSteps": "Enter を押して、ブラウザーの手順に従ってください。サインインすると自動的に閉じます。",
+    "githubSignedOut": "GitHub からサインアウトしています",
+    "githubSignedOutDetail": "サインインすると、PR、Issue、チェックを確認できます。"
+  },
+  "clone": {
+    "failure": {
+      "diskFull": "ディスクがいっぱいです。空き容量を増やしてください。",
+      "folder": "その親フォルダーには保存できません。書き込めるフォルダーを選択してください。",
+      "unreachable": "そのアドレスに接続できませんでした。入力ミスがないか、接続に問題がないかを確認してください。",
+      "signIn": "そのリポジトリは非公開か、存在しません。アドレスと、開く権限のあるアカウントで Git にサインインしているかを確認してください。",
+      "notFound": "そのアドレスにリポジトリはありません。入力ミスがないか、アクセス権があるかを確認してください。"
+    }
   }
 }
