@@ -628,8 +628,8 @@
                   "title": "Branch needs to sync"
                 },
                 "no_upstream": {
-                  "body": "Publish this branch to set its upstream before creating a {{reviewLabel}}.",
-                  "title": "No upstream configured"
+                  "body": "Publish this branch before creating a {{reviewLabel}}.",
+                  "title": "Branch not published"
                 },
                 "permission": {
                   "body": "The current {{provider}} credentials cannot read this repository's {{reviewLabel}}s. Check the account, token scopes, and repository access, then retry.",
@@ -666,8 +666,8 @@
                   }
                 },
                 "unsupported": {
-                  "body": "This repository provider does not support creating a {{reviewLabel}} from Ceruden.",
-                  "title": "{{reviewLabelCap}} not supported here"
+                  "body": "Connect it to GitHub, GitLab or another supported host to open a {{reviewLabel}} from here.",
+                  "title": "{{reviewLabelCap}}s aren’t set up here"
                 }
               }
             }
