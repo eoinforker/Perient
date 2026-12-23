@@ -54,7 +54,7 @@ function page({ title, description, path, body, css = [], js = [], og = 'og-agen
     <meta property="og:url" content="${SITE}${path}" />
     <meta property="og:image" content="${SITE}/assets/${og}?v=2" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="preload" href="/assets/fonts/Newsreader-Headline.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/Geist-Latin.woff2" as="font" type="font/woff2" crossorigin />
