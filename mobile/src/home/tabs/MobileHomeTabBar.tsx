@@ -19,8 +19,6 @@ import { HOME_TAB_ICONS, MoreIcon, type HomeTabIconProps } from './home-tab-icon
 import { HOME_BAR_SLOTS, type HomeDestinationId } from './home-tab-order'
 import { HOME_EASE_OUT, type HomeBarItemId, type HomeTabId } from './home-tabs'
 
-export const HOME_TAB_BAR_HEIGHT = 52
-
 export type HomeTabBadges = Partial<Record<HomeBarItemId, number>>
 
 export function useHomeTabLabels(): Record<HomeBarItemId, string> {
@@ -55,7 +53,7 @@ export function MobileHomeTabBar(props: {
   const tabs: HomeBarItemId[] = ['feed', ...props.order.slice(0, HOME_BAR_SLOTS)]
   return (
     <View
-      // Why sm/lg: keeps the floating capsule clear of Android/iOS home indicators (#41969).
+      // Why sm/lg: keeps the floating capsule clear of Android/iOS home indicators.
       style={[styles.dockWrap, { paddingBottom: Math.max(props.bottomInset, spacing.md) }]}
       // Android has no 'tabbar' role and crashes on mount; iOS keeps its tab-bar trait.
       accessibilityRole={Platform.OS === 'ios' ? 'tabbar' : 'tablist'}

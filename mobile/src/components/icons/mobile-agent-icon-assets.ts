@@ -1,7 +1,7 @@
 import type { ImageSourcePropType } from 'react-native'
 import type { TuiAgent } from '../../../../src/shared/agent-launch/catalog/tui-agent'
 
-// Bundle desktop-shared favicons for offline/regional access (#8451), via Metro’s src/shared watch.
+// Bundle desktop-shared favicons for offline/regional access, via Metro’s src/shared watch.
 // Keep literal require paths: Metro cannot resolve dynamic agent-id asset paths.
 export const MOBILE_AGENT_ICON_ASSETS: Partial<Record<TuiAgent, ImageSourcePropType>> = {
   openclaude: require('../../../../src/shared/agent-icons/openclaude.png'),

@@ -48,7 +48,7 @@ export type DesktopWslHostGap = {
   reason: ServerHostDesktopReach | 'update-needed'
 }
 
-// Why (#52540): projects moved onto the WSL host, so its absence must not read as an empty desktop.
+// Why: projects moved onto the WSL host, so its absence must not read as an empty desktop.
 // A host the desktop hides on purpose (WSL off, removed) is never listed, so it never shows here.
 // Rows it still lists carry their own pill, and an offline phone's cached list can't say what the
 // desktop's host is doing now.

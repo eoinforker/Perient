@@ -41,7 +41,7 @@ import {
   NO_HOST_LIST_INPUT
 } from './host-list-queries'
 
-// Shown verbatim so broken remote hosts stay diagnosable instead of looking empty (STA-3123).
+// Shown verbatim so broken remote hosts stay diagnosable instead of looking empty.
 function catalogErrorCode(error: unknown): string | null {
   if (isHostNotConnectedError(error)) {
     return null

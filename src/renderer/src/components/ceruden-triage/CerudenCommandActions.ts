@@ -55,7 +55,7 @@ export const CERUDEN_COMMAND_ACTIONS: readonly CerudenCommandAction[] = [
     description: 'Open or close the live design critique and annotation drawer.',
     descriptionKey: 'ceruden.cmd.toggleStudio.description',
     category: 'studio',
-    keywords: ['studio', 'design', 'drawer', 'annotate', 'cerufox']
+    keywords: ['studio', 'design', 'drawer', 'annotate', 'ceru']
   },
   {
     id: 'ceruden.canvas.open',

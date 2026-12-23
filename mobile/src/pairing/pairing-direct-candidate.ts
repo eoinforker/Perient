@@ -12,7 +12,7 @@ import type { PairingCandidateClient } from './mobile-relay-physical-client'
 
 /**
  * A Relay offer with nothing to advertise carries the desktop's own loopback listener, which a phone
- * cannot reach (#53751), so Relay pairs alone. A simulator on the desktop's machine can reach it, so
+ * cannot reach, so Relay pairs alone. A simulator on the desktop's machine can reach it, so
  * loopback is dialed once after Relay fails; link-local never answers a phone.
  */
 export function planDirectPairingCandidate(args: {

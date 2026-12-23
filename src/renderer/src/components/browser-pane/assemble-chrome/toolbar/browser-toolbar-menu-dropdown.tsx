@@ -1,4 +1,5 @@
 import {
+  Columns3,
   Ellipsis,
   ExternalLink,
   History,
@@ -58,6 +59,8 @@ export type BrowserToolbarPageActions = {
   onFind: (() => void) | null
   onHardReload: (() => void) | null
   onOpenDevTools: (() => void) | null
+  /** Absent where this app can't picture the page at other sizes. */
+  onCompareSizes?: (() => void) | null
   /** Null when the page has no address another browser could open. */
   onOpenExternal: (() => void) | null
   /** "Open on this computer" / "Open on {host}" for a server's page; absent on local pages. */
@@ -174,6 +177,15 @@ export function BrowserToolbarMenuDropdown({
               </DropdownMenuSubTrigger>
               <DropdownMenuPortal>
                 <DropdownMenuSubContent data-browser-page-menu-id={browserPageId}>
+                  {pageActions.onCompareSizes ? (
+                    <>
+                      <DropdownMenuItem onSelect={pageActions.onCompareSizes}>
+                        <Columns3 className="size-3.5" />
+                        {t('browser.compareSizes.title', 'Compare sizes')}
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                    </>
+                  ) : null}
                   {/* Use radio semantics for viewport selection; encode null as default because Radix values must be strings. An agent's size checks no item, so Default can clear it. */}
                   <DropdownMenuRadioGroup
                     value={hasAgentViewport ? '' : (viewportPresetId ?? 'default')}

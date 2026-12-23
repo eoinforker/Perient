@@ -9,6 +9,9 @@ import {
   isBrowserViewportDimension,
   isBrowserViewportScale
 } from '../../../shared/browser/guest-lifecycle/browser-viewport-limits'
+import { readElementSources } from '../../browser/element-grab/source-location/read-element-sources'
+import { capturePageAtSize } from '../../browser/page-sizes/capture-page-at-size'
+import { isComparedPageSize } from '../../../shared/browser/page-sizes/compared-page-sizes'
 import { isValidBrowserGrabRect } from '../../../shared/browser/annotations/browser-annotation-viewport-report'
 import { GRAB_BUDGET } from '../../../shared/browser/element-grab/browser-grab-types'
 import {
@@ -16,6 +19,21 @@ import {
   isValidBrowserAnnotationViewportBridgeToken,
   type BrowserSetAnnotationViewportBridgeArgs
 } from '../../../shared/browser/annotations/browser-annotation-viewport-bridge'
+
+function isViewportOverride(value: unknown): value is BrowserViewportOverride {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'width' in value &&
+    'height' in value &&
+    'deviceScaleFactor' in value &&
+    'mobile' in value &&
+    isBrowserViewportDimension(value.width) &&
+    isBrowserViewportDimension(value.height) &&
+    isBrowserViewportScale(value.deviceScaleFactor) &&
+    typeof value.mobile === 'boolean'
+  )
+}
 
 function isPagePoint(value: unknown): value is { x: number; y: number } {
   return (
@@ -132,6 +150,25 @@ export function registerBrowserGuestViewHandlers(registrar: IpcHandleRegistrar):
   )
 
   registrar.handle(
+    'browser:capturePageAtSize',
+    (event, args: { browserPageId: string; size: unknown; restore: unknown }) => {
+      const guest = pageGuest(event, args?.browserPageId)
+      const restore = isViewportOverride(args?.restore) ? args.restore : null
+      return guest && isComparedPageSize(args.size)
+        ? capturePageAtSize(browserManager, guest, args.browserPageId, args.size, restore)
+        : null
+    }
+  )
+
+  registrar.handle(
+    'browser:readElementSources',
+    (event, args: { browserPageId: string; selectors: unknown }) => {
+      const guest = pageGuest(event, args?.browserPageId)
+      return guest ? readElementSources(guest, args.selectors) : {}
+    }
+  )
+
+  registrar.handle(
     'browser:setViewportOverride',
     (
       event,
@@ -145,16 +182,8 @@ export function registerBrowserGuestViewHandlers(registrar: IpcHandleRegistrar):
         return false
       }
       // Reject non-finite or negative renderer metrics before they can wedge CDP emulation.
-      if (args.override !== null) {
-        const { width, height, deviceScaleFactor, mobile } = args.override
-        if (
-          !isBrowserViewportDimension(width) ||
-          !isBrowserViewportDimension(height) ||
-          !isBrowserViewportScale(deviceScaleFactor) ||
-          typeof mobile !== 'boolean'
-        ) {
-          return false
-        }
+      if (args.override !== null && !isViewportOverride(args.override)) {
+        return false
       }
       return browserManager.setViewportOverride(args.browserPageId, args.override, {
         source: args.reapplyOnLoad === true ? 'load' : 'user'

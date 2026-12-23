@@ -1,4 +1,4 @@
-// Shared by the protocol test and the spike: test wake tokens, the connector's signed admin call,
+// Shared by the protocol and unit tests: test wake tokens, the connector's signed admin call,
 // and a local `wrangler dev` runner. Test keys only.
 import { spawn, type ChildProcess } from 'node:child_process'
 import { createHash, randomBytes } from 'node:crypto'

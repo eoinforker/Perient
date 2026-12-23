@@ -42,6 +42,8 @@ const BROWSER_HUB_IPC_CHANNELS = [
   'browser:addWordToDictionary',
   'browser:copyImageAt',
   'browser:setViewportOverride',
+  'browser:capturePageAtSize',
+  'browser:readElementSources',
   'browser:setAnnotationViewportBridge',
   'browser:publishClientPageMetadata',
   'browser:cancelDownload',

@@ -1,4 +1,4 @@
-// STA-30212 (#71687): once any background task existed in a session, every streaming update
+// STA-30212: once any background task existed in a session, every streaming update
 // rescanned every block of every message and returned a new Map from context, forcing every
 // mounted MobileNativeChatToolLine to re-render across memoized transcript rows.
 import { createElement, memo } from 'react'

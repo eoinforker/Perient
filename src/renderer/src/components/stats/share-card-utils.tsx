@@ -10,7 +10,7 @@ import type { CSSProperties } from 'react'
 import { getIntlLocale, translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 import { GitHubIcon } from '@/components/icons/GitHubIcon'
-import { PerientMark } from '@/components/perient/PerientMark'
+import { CerudenMark } from '@/components/studio/CerudenMark'
 import { formatTokens } from './usage-formatters'
 
 export type ClaudeShareData = {
@@ -137,24 +137,16 @@ export function getLegendItems(provider: 'claude' | 'codex', t: Translate = tran
   ]
 }
 
-export function PerientLogo(): React.JSX.Element {
-  return (
-    <PerientMark
-      width={26}
-      height={26}
-      style={
-        {
-          color: '#ffffff',
-          opacity: 0.9,
-          verticalAlign: 'middle',
-          '--perient-mark-cutout': '#111111'
-        } as CSSProperties
-      }
-    />
-  )
+const CARD_MARK_STYLE: CSSProperties & Record<`--${string}`, string> = {
+  color: '#ffffff',
+  opacity: 0.9,
+  verticalAlign: 'middle',
+  '--ceruden-mark-cutout': '#111111'
 }
 
-export const CerudenLogo = PerientLogo
+export function CerudenLogo(): React.JSX.Element {
+  return <CerudenMark width={26} height={26} style={CARD_MARK_STYLE} />
+}
 
 export function BackgroundGlows(): React.JSX.Element {
   return (

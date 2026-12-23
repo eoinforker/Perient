@@ -1,4 +1,4 @@
-// Strict CRLF-safe YAML-subset frontmatter parser for Perient checkpoint evals.
+// Strict CRLF-safe YAML-subset frontmatter parser for Ceruden checkpoint evals.
 // Uses null-prototype result objects, rejects `__proto__`, duplicate/unknown keys, and inline ` #`.
 
 const KEY_RE = /^([A-Za-z_][A-Za-z0-9_-]*)\s*:(.*)$/

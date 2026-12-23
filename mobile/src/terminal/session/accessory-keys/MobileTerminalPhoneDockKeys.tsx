@@ -231,7 +231,7 @@ export function MobileTerminalPhoneDockKeys({
         <ScrollView
           ref={scrollRef}
           contentContainerStyle={styles.panelContent}
-          // Why: default tap handling makes the first key tap dismiss the keyboard and get swallowed (#5106).
+          // Why: default tap handling makes the first key tap dismiss the keyboard and get swallowed.
           keyboardShouldPersistTaps="always"
           onScroll={touch.onScroll}
           scrollEventThrottle={16}

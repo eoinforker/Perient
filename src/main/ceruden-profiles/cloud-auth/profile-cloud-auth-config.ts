@@ -52,13 +52,13 @@ export function getCerudenCloudAuthConfig(
   const allowLoopbackHttp = !packaged
   const cleanEndpointUrl = (value: string | undefined): string | null =>
     cleanUrl(value, allowLoopbackHttp)
-  const configuredPerientLoginUrl = effectiveEnv.PERIENT_CLOUD_LOGIN_URL?.trim()
-  const configuredApiBaseUrl =
-    configuredPerientLoginUrl || effectiveEnv.CERUDEN_CLOUD_API_URL?.trim()
+  const configuredLoginUrl =
+    effectiveEnv.CERUDEN_CLOUD_LOGIN_URL?.trim() || effectiveEnv.PERIENT_CLOUD_LOGIN_URL?.trim()
+  const configuredApiBaseUrl = configuredLoginUrl || effectiveEnv.CERUDEN_CLOUD_API_URL?.trim()
   const apiBaseUrl = configuredApiBaseUrl ? cleanEndpointUrl(configuredApiBaseUrl) : null
   const clientId =
-    pickEnv(effectiveEnv.PERIENT_CLOUD_CLIENT_ID, effectiveEnv.CERUDEN_CLOUD_CLIENT_ID) ||
-    (packaged || configuredPerientLoginUrl ? DEFAULT_CLIENT_ID : undefined)
+    pickEnv(effectiveEnv.CERUDEN_CLOUD_CLIENT_ID, effectiveEnv.PERIENT_CLOUD_CLIENT_ID) ||
+    (packaged || configuredLoginUrl ? DEFAULT_CLIENT_ID : undefined)
   if (!apiBaseUrl || !clientId) {
     return {
       configured: false,
@@ -68,11 +68,11 @@ export function getCerudenCloudAuthConfig(
 
   const authBaseUrl =
     cleanEndpointUrl(
-      pickEnv(effectiveEnv.PERIENT_CLOUD_AUTH_URL, effectiveEnv.CERUDEN_CLOUD_AUTH_URL)
+      pickEnv(effectiveEnv.CERUDEN_CLOUD_AUTH_URL, effectiveEnv.PERIENT_CLOUD_AUTH_URL)
     ) ?? apiBaseUrl
   const relayOriginInput = pickEnv(
-    effectiveEnv.PERIENT_CLOUD_RELAY_URL,
-    effectiveEnv.CERUDEN_RELAY_URL
+    effectiveEnv.CERUDEN_RELAY_URL,
+    effectiveEnv.PERIENT_CLOUD_RELAY_URL
   )
   return {
     configured: true,
@@ -81,55 +81,55 @@ export function getCerudenCloudAuthConfig(
       authorizeEndpoint:
         cleanEndpointUrl(
           pickEnv(
-            effectiveEnv.PERIENT_CLOUD_AUTHORIZE_URL,
-            effectiveEnv.CERUDEN_CLOUD_AUTHORIZE_URL
+            effectiveEnv.CERUDEN_CLOUD_AUTHORIZE_URL,
+            effectiveEnv.PERIENT_CLOUD_AUTHORIZE_URL
           )
         ) ?? endpoint(authBaseUrl, '/v1/desktop/auth/authorize'),
       sessionEndpoint:
         cleanEndpointUrl(
-          pickEnv(effectiveEnv.PERIENT_CLOUD_SESSION_URL, effectiveEnv.CERUDEN_CLOUD_SESSION_URL)
+          pickEnv(effectiveEnv.CERUDEN_CLOUD_SESSION_URL, effectiveEnv.PERIENT_CLOUD_SESSION_URL)
         ) ?? endpoint(apiBaseUrl, '/v1/desktop/auth/session'),
       refreshEndpoint:
         cleanEndpointUrl(
-          pickEnv(effectiveEnv.PERIENT_CLOUD_REFRESH_URL, effectiveEnv.CERUDEN_CLOUD_REFRESH_URL)
+          pickEnv(effectiveEnv.CERUDEN_CLOUD_REFRESH_URL, effectiveEnv.PERIENT_CLOUD_REFRESH_URL)
         ) ?? endpoint(apiBaseUrl, '/v1/desktop/auth/refresh'),
       capabilitiesEndpoint:
         cleanEndpointUrl(
           pickEnv(
-            effectiveEnv.PERIENT_CLOUD_CAPABILITIES_URL,
-            effectiveEnv.CERUDEN_CLOUD_CAPABILITIES_URL
+            effectiveEnv.CERUDEN_CLOUD_CAPABILITIES_URL,
+            effectiveEnv.PERIENT_CLOUD_CAPABILITIES_URL
           )
         ) ?? endpoint(apiBaseUrl, '/v1/desktop/auth/capabilities'),
       profileEndpoint:
         cleanEndpointUrl(
-          pickEnv(effectiveEnv.PERIENT_CLOUD_PROFILE_URL, effectiveEnv.CERUDEN_CLOUD_PROFILE_URL)
+          pickEnv(effectiveEnv.CERUDEN_CLOUD_PROFILE_URL, effectiveEnv.PERIENT_CLOUD_PROFILE_URL)
         ) ?? endpoint(apiBaseUrl, '/v1/desktop/auth/profile'),
       orgEndpoint:
         cleanEndpointUrl(
-          pickEnv(effectiveEnv.PERIENT_CLOUD_ORG_URL, effectiveEnv.CERUDEN_CLOUD_ORG_URL)
+          pickEnv(effectiveEnv.CERUDEN_CLOUD_ORG_URL, effectiveEnv.PERIENT_CLOUD_ORG_URL)
         ) ?? endpoint(apiBaseUrl, '/v1/desktop/auth/org'),
       logoutEndpoint:
         cleanEndpointUrl(
-          pickEnv(effectiveEnv.PERIENT_CLOUD_LOGOUT_URL, effectiveEnv.CERUDEN_CLOUD_LOGOUT_URL)
+          pickEnv(effectiveEnv.CERUDEN_CLOUD_LOGOUT_URL, effectiveEnv.PERIENT_CLOUD_LOGOUT_URL)
         ) ?? endpoint(apiBaseUrl, '/v1/desktop/auth/logout'),
       relayTokenEndpoint:
         cleanEndpointUrl(
           pickEnv(
-            effectiveEnv.PERIENT_CLOUD_RELAY_TOKEN_URL,
-            effectiveEnv.CERUDEN_CLOUD_RELAY_TOKEN_URL
+            effectiveEnv.CERUDEN_CLOUD_RELAY_TOKEN_URL,
+            effectiveEnv.PERIENT_CLOUD_RELAY_TOKEN_URL
           )
         ) ?? endpoint(apiBaseUrl, '/v1/desktop/auth/relay-token'),
       connectorTokenEndpoint:
         cleanEndpointUrl(
           pickEnv(
-            effectiveEnv.PERIENT_CLOUD_CONNECTOR_TOKEN_URL,
-            effectiveEnv.CERUDEN_CLOUD_CONNECTOR_TOKEN_URL
+            effectiveEnv.CERUDEN_CLOUD_CONNECTOR_TOKEN_URL,
+            effectiveEnv.PERIENT_CLOUD_CONNECTOR_TOKEN_URL
           )
         ) ?? endpoint(apiBaseUrl, '/v1/desktop/auth/connector-token'),
       relayDirectorUrl: cleanOrigin(relayOriginInput, allowLoopbackHttp) ?? '',
       clientId,
       scope:
-        pickEnv(effectiveEnv.PERIENT_CLOUD_AUTH_SCOPE, effectiveEnv.CERUDEN_CLOUD_AUTH_SCOPE) ??
+        pickEnv(effectiveEnv.CERUDEN_CLOUD_AUTH_SCOPE, effectiveEnv.PERIENT_CLOUD_AUTH_SCOPE) ??
         DEFAULT_SCOPE
     }
   }

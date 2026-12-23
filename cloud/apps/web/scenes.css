@@ -30,7 +30,7 @@
 .ln b { flex: none; width: 52px; padding-right: 14px; font-weight: 500; text-align: right; color: #2b7f9c; }
 .ln code { flex: 1; font: inherit; white-space: pre; color: #1b2a6b; }
 .ln.ad { background: rgba(88, 124, 12, 0.2); }
-.k-k { color: #b0432a; } .k-s { color: #3c6d1a; } .k-n { color: #865407; } .k-t { color: #0e686a; } .k-f { color: #0a6496; } .k-c { color: #756f62; }
+.k-k { color: #b0432a; } .k-s { color: #3c6d1a; } .k-n { color: #865407; } .k-t { color: #0e686a; } .k-f { color: #0a6496; }
 .more { display: grid; overflow: hidden; height: 69px; }
 .cm { overflow: hidden; height: 156px; }
 .cm-in { position: relative; width: 470px; margin: 8px 0 0 52px; padding: 14px; border-radius: 14px; background: #fff; box-shadow: 0 12px 30px -12px rgba(40, 20, 0, 0.35), 0 0 0 1px rgba(38, 32, 20, 0.12); font-size: 14px; }

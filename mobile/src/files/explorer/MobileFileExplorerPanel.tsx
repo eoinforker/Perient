@@ -327,7 +327,7 @@ export function MobileFileExplorerPanel(props: {
     />
   )
 
-  // Revive the parked transport while disconnected (#5049); the connected edge then refetches the root.
+  // Revive the parked transport while disconnected; the connected edge then refetches the root.
   const rootRetry = connectionRetryAction({
     hostId,
     needsReconnect: connState !== 'connected',

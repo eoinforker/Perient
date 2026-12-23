@@ -309,7 +309,7 @@ export function DressedBotMascotTile({
   style?: React.CSSProperties
   generating?: boolean
 }): React.JSX.Element {
-  // Bundled Cerufox & Ceruden mascots are original full-bleed studio portraits.
+  // Bundled Ceruden mascots are original full-bleed studio portraits.
   return (
     <BotMascotBitmapTile
       id={id}

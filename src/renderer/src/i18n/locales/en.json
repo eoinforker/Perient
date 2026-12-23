@@ -1104,6 +1104,26 @@
         "stop": "Stop sending",
         "needsAnswer": "Answer {{agent}} first. The rest goes after."
       }
+    },
+    "pageError": {
+      "fix": "Fix this",
+      "dismiss": "Dismiss",
+      "crashed": "The page is blank"
+    },
+    "compareSizes": {
+      "title": "Compare sizes",
+      "phone": "Phone",
+      "tablet": "Tablet",
+      "desktop": "Desktop",
+      "refresh": "Refresh",
+      "close": "Close",
+      "open": "Use this size",
+      "failed": "Couldn't picture the page at this size.",
+      "waiting": "Taking a picture…"
+    },
+    "pageSource": {
+      "open": "Open {{file}}",
+      "missing": "Couldn't find {{file}} in this workspace."
     }
   },
   "editor": {
@@ -36478,7 +36498,8 @@
         "pasteReplyShort": "Apply reply",
         "parseEmpty": "No 5-lane scores found in reply. Include lane scores (e.g. Designer: 8.5/10) or a JSON block.",
         "appliedScores": "Applied 5-lane critique scores",
-        "composite": "Composite {{score}} / {{scale}}"
+        "composite": "Composite {{score}} / {{scale}}",
+        "pageBroken": "This page is showing an error. Fix it first, then ask for a critique."
       },
       "subtab": {
         "inspect": "Inspect",
@@ -36575,6 +36596,9 @@
         "idea": "What should be different?",
         "howMany": "How many",
         "make": "Make versions"
+      },
+      "viewportCheck": {
+        "pageBroken": "This page is showing an error. Fix it first, then check the sizes."
       }
     },
     "settings": {

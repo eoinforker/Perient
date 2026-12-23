@@ -13,7 +13,7 @@ import {
   FALLBACK_CERUDEN_RUNNERS,
   formatBridgeError,
   getCerudenRunnersApi,
-  hasPerientBridge,
+  hasCerudenBridge,
   triggerJsonDownload,
   type CerudenRunnerCatalogEntry,
   type CerudenRunnerId,
@@ -27,7 +27,7 @@ const QUANTIZATIONS = ['Q4_K_M', 'Q6_K', 'Q8_0', 'FP16', 'AWQ'] as const
 export function CerudenRunnersSettingsPanel(): React.JSX.Element | null {
   const t = useTranslate()
   const mountedRef = useMountedRef()
-  const bridgeAvailable = hasPerientBridge()
+  const bridgeAvailable = hasCerudenBridge()
   const runnersApi = getCerudenRunnersApi()
   const [catalog, setCatalog] =
     useState<readonly CerudenRunnerCatalogEntry[]>(FALLBACK_CERUDEN_RUNNERS)

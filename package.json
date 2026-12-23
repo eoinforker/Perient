@@ -410,10 +410,6 @@
   "desktopName": "ceruden-ide.desktop",
   "reactDoctor": {
     "ignore": {
-      "files": [
-        "cloud/apps/web/versions/**",
-        "cloud/apps/web/directions/**"
-      ],
       "overrides": [
         {
           "files": [

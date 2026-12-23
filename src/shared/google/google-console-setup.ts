@@ -53,14 +53,20 @@ function cleanAuthorizedDomain(value: string | undefined): string | null {
   }
 }
 
-/** Resolves personal Google OAuth branding links from optional PERIENT_GOOGLE_APP_* env overrides. */
+/** Resolves personal Google OAuth branding links from optional CERUDEN_GOOGLE_APP_* env overrides. */
 export function resolveGooglePersonalAppLinks(
   env?: Record<string, string | undefined>
 ): GooglePersonalAppLinks {
   const source = env ?? (typeof process !== 'undefined' ? process.env : undefined)
-  const homePage = cleanHttpsUrl(source?.PERIENT_GOOGLE_APP_HOME_URL)
-  const privacyPolicy = cleanHttpsUrl(source?.PERIENT_GOOGLE_APP_PRIVACY_URL)
-  const explicitDomain = cleanAuthorizedDomain(source?.PERIENT_GOOGLE_APP_DOMAIN)
+  const homePage = cleanHttpsUrl(
+    source?.CERUDEN_GOOGLE_APP_HOME_URL || source?.PERIENT_GOOGLE_APP_HOME_URL
+  )
+  const privacyPolicy = cleanHttpsUrl(
+    source?.CERUDEN_GOOGLE_APP_PRIVACY_URL || source?.PERIENT_GOOGLE_APP_PRIVACY_URL
+  )
+  const explicitDomain = cleanAuthorizedDomain(
+    source?.CERUDEN_GOOGLE_APP_DOMAIN || source?.PERIENT_GOOGLE_APP_DOMAIN
+  )
   if (!homePage && !privacyPolicy && !explicitDomain) {
     return DEFAULT_GOOGLE_PERSONAL_APP_LINKS
   }

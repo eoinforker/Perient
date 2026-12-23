@@ -49,7 +49,7 @@ describe('HelpMenuItems', () => {
     openHelpLink.mockReset()
   })
 
-  it('links to Perient resources and omits Ceruden Discord and @ceruden_build links', () => {
+  it('links to Ceruden resources and omits Ceruden Discord and @ceruden_build links', () => {
     render(
       <HelpMenuItems
         milestones={null}

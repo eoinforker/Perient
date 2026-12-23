@@ -12,15 +12,6 @@ function registered(style: object): CSSAnimationProperties {
   return sheet.loop
 }
 
-export const spinLoop = registered({
-  animationKeyframes: [
-    { from: { transform: 'rotate(0deg)' }, to: { transform: 'rotate(360deg)' } }
-  ],
-  animationDuration: `${loop.spin}ms`,
-  animationIterationCount: 'infinite',
-  animationTimingFunction: 'linear'
-})
-
 /** The native file's pulse; registered through StyleSheet.create, so build it at module scope. */
 export function createPulseLoop({
   duration = loop.pulse,
@@ -34,5 +25,3 @@ export function createPulseLoop({
     animationTimingFunction: cubicBezierCss(ease.inOut)
   })
 }
-
-export const pulseLoop = createPulseLoop()

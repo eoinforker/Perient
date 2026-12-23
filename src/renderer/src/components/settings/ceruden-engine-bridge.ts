@@ -93,8 +93,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
 }
 
-function readPerientSubApi(key: 'runners' | 'hygiene' | 'cloud'): Record<string, unknown> | null {
-  const api: unknown = typeof window !== 'undefined' ? window.api?.perient : undefined
+function readCerudenSubApi(key: 'runners' | 'hygiene' | 'cloud'): Record<string, unknown> | null {
+  const api: unknown = typeof window !== 'undefined' ? window.api?.cerudenTools : undefined
   if (!isRecord(api)) {
     return null
   }
@@ -102,13 +102,13 @@ function readPerientSubApi(key: 'runners' | 'hygiene' | 'cloud'): Record<string,
   return isRecord(sub) ? sub : null
 }
 
-export function hasPerientBridge(): boolean {
-  const api: unknown = typeof window !== 'undefined' ? window.api?.perient : undefined
+export function hasCerudenBridge(): boolean {
+  const api: unknown = typeof window !== 'undefined' ? window.api?.cerudenTools : undefined
   return isRecord(api)
 }
 
 export function getCerudenRunnersApi(): CerudenRunnersBridge | null {
-  const sub = readPerientSubApi('runners')
+  const sub = readCerudenSubApi('runners')
   if (
     !sub ||
     typeof sub.listCatalog !== 'function' ||
@@ -122,7 +122,7 @@ export function getCerudenRunnersApi(): CerudenRunnersBridge | null {
 }
 
 export function getCerudenHygieneApi(): CerudenHygieneBridge | null {
-  const sub = readPerientSubApi('hygiene')
+  const sub = readCerudenSubApi('hygiene')
   if (!sub || typeof sub.runAudit !== 'function' || typeof sub.exportSarif !== 'function') {
     return null
   }

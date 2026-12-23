@@ -89,7 +89,7 @@ export function MobileSessionHeader({
   }
   const revealSidebar = useHostSidebarReveal()
   const topChrome = useTopChromeSpace()
-  // Why: the first tap must reach the bar with the keyboard open instead of only dismissing it (#5106).
+  // Why: the first tap must reach the bar with the keyboard open instead of only dismissing it.
   const keepsKeyboard = useKeyboardPersistingTaps('handled')
   // The clock only re-reads agent states; with no tabs there is nothing to age.
   const now = useNow(60_000, controller.visibleTabs.length > 0)

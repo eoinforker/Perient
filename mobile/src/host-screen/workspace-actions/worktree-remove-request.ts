@@ -46,7 +46,7 @@ function buildWorktreeRemoveRequest(
       ...hooks,
       ...(destroysEnvironment ? { destroyHost: true } : {})
     },
-    // The host runs the archive hook, and here the recipe's destroy step, before it replies (#19334).
+    // The host runs the archive hook, and here the recipe's destroy step, before it replies.
     timeoutMs: destroysEnvironment
       ? RECIPE_REMOVAL_REPLY_TIMEOUT_MS
       : worktreeRemovalReplyTimeoutMs(hooks.runHooks)

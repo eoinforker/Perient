@@ -58,7 +58,7 @@ export function createBulkCloseSheetActions(deps: BulkCloseSheetDeps) {
         label: translate('session.bulkCloseSheetActions.closeOtherTabs', 'Close other tabs'),
         icon: CopyX,
         destructive: true,
-        // Why: the confirm is its own native Modal; wait for this sheet to unmount (#10331).
+        // Why: the confirm is its own native Modal; wait for this sheet to unmount.
         closeBeforePress: true,
         onPress: () => {
           void closeTabsAfterConfirmation(

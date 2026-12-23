@@ -15,7 +15,7 @@ Before taking captures, state in one or two sentences who uses the view, what ta
 
 - **Inspect the exact revision under review.** Check only the routes, states, viewport widths, and themes affected by the change.
 - **Use sample or fixture data only.** Never use real accounts, production credentials, or private user data.
-- **Prefer Perient’s built-in capture paths.** Use the browser pane or pre-captured screenshots first. Running \`pnpm fixtures:shot <id>\` for isolated component fixtures requires explicit shell approval when running read-only—do not run it without owner approval. If the view cannot be rendered without missing secrets, shell access, or environment setup, say so plainly, review from source, and list what remained unverified.
+- **Prefer Ceruden’s built-in capture paths.** Use the browser pane or pre-captured screenshots first. Running \`pnpm fixtures:shot <id>\` for isolated component fixtures requires explicit shell approval when running read-only—do not run it without owner approval. If the view cannot be rendered without missing secrets, shell access, or environment setup, say so plainly, review from source, and list what remained unverified.
 - **Never claim a visual defect you did not observe.** If you have not checked a width, state, or theme, mark it as not checked.
 
 ## 3. Screenshot-budget hygiene
@@ -46,7 +46,7 @@ When revisiting a pull request you already reviewed, anchor prior comments to th
 
 ## 6. Turn-deadline wrap-up
 
-If \`PERIENT_TURN_DEADLINE\` (ISO-8601 UTC) is provided in the environment, pace captures against the time remaining. Before the deadline is reached, stop launching new renders or captures, finish writing all verified findings, and include a brief **Not checked** list for remaining views or widths.
+If \`CERUDEN_TURN_DEADLINE\` (ISO-8601 UTC) is provided in the environment, pace captures against the time remaining. Before the deadline is reached, stop launching new renders or captures, finish writing all verified findings, and include a brief **Not checked** list for remaining views or widths.
 
 ## 7. How to report
 

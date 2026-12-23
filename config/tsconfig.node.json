@@ -26,7 +26,7 @@
     "../src/cli/runtime/connection/runtime-access-denied.ts",
     "../src/cli/runtime/connection/runtime-pid-liveness.ts",
     // The eval stand-in bot-eval-stand-in-contract.test.ts holds to the real runtime, and its imports.
-    // perient-cloud-decoupling.test.ts reads the eval share URL, and its imports.
+    // self-hosted-cloud-endpoints.test.ts reads the eval share URL, and its imports.
     "../src/cli/bot-automation-eval/bot-automation-eval-artifacts.ts",
     "../src/cli/arguments/args.ts",
     "../src/cli/orchestration/recovery/runtime-compatibility.ts",

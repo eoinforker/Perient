@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { isCerudenAttributedPrompt } from './macos-tcc-prompt-watch'
 
 describe('isCerudenAttributedPrompt', () => {
-  it('matches Perient macOS bundle identifiers and ignores upstream Ceruden identifiers', () => {
+  it('matches Ceruden macOS bundle identifiers and ignores upstream Ceruden identifiers', () => {
     const base = {
       service: 'kTCCServiceSystemPolicyDocumentsFolder',
       accessingIdentifier: 'com.apple.Terminal'

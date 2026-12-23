@@ -5,7 +5,7 @@ vi.mock('electron', () => ({
     isPackaged: false,
     getPath: () => '/tmp',
     getAppPath: () => '/tmp',
-    getName: () => 'Perient'
+    getName: () => 'Ceruden'
   },
   BrowserWindow: Object.assign(function BrowserWindow() {}, {
     getAllWindows: () => [],
@@ -36,7 +36,7 @@ const baseSettings = {
 }
 
 describe('resolveInitialWindowAppearance', () => {
-  it('matches persisted Perient themes and respects system preference', () => {
+  it('matches persisted Ceruden themes and respects system preference', () => {
     expect(resolveInitialWindowAppearance(undefined, false)).toEqual({
       dark: false,
       backgroundColor: '#f6f3ec'

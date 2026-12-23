@@ -108,7 +108,7 @@ export class RelayReconnectController {
     if (reason === 'app-resume' && this.needsRecovery(logical.getState())) {
       this.reset(true)
     }
-    // A connectivity handoff (STA-20052) gets one dial ahead of the backoff, never ahead of Retry-After.
+    // A connectivity handoff gets one dial ahead of the backoff, never ahead of Retry-After.
     this.failureCount.handoffs.onNudge(reason, () => {
       this.nextAttemptAt = this.retryAfterUntil
       this.onRetry()

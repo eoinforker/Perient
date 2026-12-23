@@ -158,10 +158,11 @@ const isWinDevChannel = isWinHourly || isWinAdhoc
 const isLinuxHourly = process.env.CERUDEN_LINUX_HOURLY === '1'
 const isLinuxAdhoc = process.env.CERUDEN_LINUX_ADHOC === '1'
 const isLinuxDevChannel = isLinuxHourly || isLinuxAdhoc
-const allowUnsignedRelease = process.env.PERIENT_ALLOW_UNSIGNED === '1'
+const allowUnsignedRelease =
+  (process.env.CERUDEN_ALLOW_UNSIGNED ?? process.env.PERIENT_ALLOW_UNSIGNED) === '1'
 const isMacRelease =
-  process.env.PERIENT_MAC_RELEASE === '1' ||
   process.env.CERUDEN_MAC_RELEASE === '1' ||
+  process.env.PERIENT_MAC_RELEASE === '1' ||
   isMacHourly ||
   isMacAdhoc
 const isMacSignedRelease = isMacRelease && !allowUnsignedRelease
@@ -169,8 +170,10 @@ const hasWindowsCscSigning = Boolean(
   process.env.WIN_CSC_LINK?.trim() || process.env.CSC_LINK?.trim()
 )
 const isWinUnsigned = isWinDevChannel || allowUnsignedRelease
-const windowsReleasePublisherNames = process.env.PERIENT_WIN_PUBLISHER_NAME?.trim()
-  ? [process.env.PERIENT_WIN_PUBLISHER_NAME.trim()]
+const windowsReleasePublisherOverride =
+  process.env.CERUDEN_WIN_PUBLISHER_NAME?.trim() || process.env.PERIENT_WIN_PUBLISHER_NAME?.trim()
+const windowsReleasePublisherNames = windowsReleasePublisherOverride
+  ? [windowsReleasePublisherOverride]
   : hasWindowsCscSigning
     ? undefined
     : WINDOWS_RELEASE_PUBLISHER_NAMES
@@ -199,7 +202,9 @@ const extraMetadata = buildElectronBuilderExtraMetadata({
 })
 // Dev/prerelease builds target an explicit Ceruden dev repo override or ceruden itself, never legacy upstream dev repos.
 const devChannelRepo = isDevChannel
-  ? process.env.PERIENT_DEV_RELEASE_REPO?.trim() || 'ceruden'
+  ? process.env.CERUDEN_DEV_RELEASE_REPO?.trim() ||
+    process.env.PERIENT_DEV_RELEASE_REPO?.trim() ||
+    'ceruden'
   : null
 const appId = 'com.ceruden.app'
 const featureWallResources = {
@@ -360,11 +365,12 @@ const macUsageDescriptions = {
   ...MACOS_FOLDER_USAGE_DESCRIPTIONS
 }
 // Developer ID team that signs release-channel macOS builds (supplied via env; never hardcoded).
-const PERIENT_MAC_TEAM_ID = process.env.PERIENT_MAC_TEAM_ID?.trim() || null
-if (isMacRelease && !allowUnsignedRelease && !PERIENT_MAC_TEAM_ID) {
+const macTeamId =
+  process.env.CERUDEN_MAC_TEAM_ID?.trim() || process.env.PERIENT_MAC_TEAM_ID?.trim() || null
+if (isMacRelease && !allowUnsignedRelease && !macTeamId) {
   throw new Error(
-    'PERIENT_MAC_TEAM_ID is required for signed macOS release builds. ' +
-      'Set PERIENT_MAC_TEAM_ID to your Apple Developer Team ID, or set PERIENT_ALLOW_UNSIGNED=1 for unsigned alpha/local builds.'
+    'CERUDEN_MAC_TEAM_ID is required for signed macOS release builds. ' +
+      'Set CERUDEN_MAC_TEAM_ID to your Apple Developer Team ID, or set CERUDEN_ALLOW_UNSIGNED=1 for unsigned alpha/local builds.'
   )
 }
 
@@ -1282,7 +1288,7 @@ async function signMacComputerUseHelper(helperAppPath, packager) {
     throw new Error('Missing signing identity for Ceruden Computer Use helper app')
   }
   // Why: TCC grants attach to this nested app's code identity. Sign it before
-  // the outer Perient.app is sealed so production builds preserve that identity.
+  // the outer app bundle is sealed so production builds preserve that identity.
   execFileSync('codesign', codesignArgs(identity, helperAppPath), { stdio: 'inherit' })
   execFileSync('codesign', ['--verify', '--deep', '--strict', helperAppPath], {
     stdio: 'inherit'
@@ -1319,7 +1325,7 @@ async function packageMacTerminalHost(appPath, context) {
     appPath,
     arch,
     usageDescriptions: macUsageDescriptions,
-    expectedTeamId: isMacSignedRelease ? PERIENT_MAC_TEAM_ID : null
+    expectedTeamId: isMacSignedRelease ? macTeamId : null
   })
 }
 

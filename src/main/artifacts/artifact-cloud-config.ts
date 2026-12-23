@@ -1,7 +1,7 @@
 import { getAppEnvironment } from '../../shared/app-lifecycle/app-environment'
 
 export const ARTIFACT_CLOUD_UNCONFIGURED_ERROR =
-  'Artifact sharing API is not configured for this build. Set PERIENT_ARTIFACTS_API_URL to use a self-hosted server.'
+  'Artifact sharing API is not configured for this build. Set CERUDEN_ARTIFACTS_API_URL to use a self-hosted server.'
 
 function isPackaged(): boolean {
   try {
@@ -18,8 +18,8 @@ export function resolveArtifactCloudApiUrl(
 ): string {
   const candidate =
     override?.trim() ||
-    env.PERIENT_ARTIFACTS_API_URL?.trim() ||
-    env.CERUDEN_ARTIFACTS_API_URL?.trim()
+    env.CERUDEN_ARTIFACTS_API_URL?.trim() ||
+    env.PERIENT_ARTIFACTS_API_URL?.trim()
   if (!candidate) {
     throw new Error(ARTIFACT_CLOUD_UNCONFIGURED_ERROR)
   }

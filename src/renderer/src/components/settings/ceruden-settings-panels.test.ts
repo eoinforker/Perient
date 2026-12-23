@@ -56,7 +56,7 @@ describe('Ceruden settings panels', () => {
       renderModelsYaml: vi.fn(async () => ({ modelsYaml: 'providers:\n  ollama: {}' })),
       generateColabNotebook: vi.fn(async () => ({ nbformat: 4, cells: [] }))
     }
-    vi.stubGlobal('api', { perient: { runners } })
+    vi.stubGlobal('api', { cerudenTools: { runners } })
 
     render(createElement(CerudenRunnersSettingsPanel))
     await waitFor(() => expect(runners.listCatalog).toHaveBeenCalled())
@@ -97,7 +97,7 @@ describe('Ceruden settings panels', () => {
         sarifJson: '{"version":"2.1.0","runs":[]}'
       }))
     }
-    vi.stubGlobal('api', { perient: { hygiene } })
+    vi.stubGlobal('api', { cerudenTools: { hygiene } })
 
     render(createElement(CerudenSecurityHygienePanel))
     const input = screen.getByLabelText(/Workspace path to audit/i)

@@ -265,7 +265,7 @@ function filterSwitch(
     framed: true,
     Row: function FilterSwitch({ model, label }: WorkspaceOptionProps) {
       const value = model.view.filters[key]
-      // The exemption's absence means on (#8873), so only an explicit false reads as off. The hide
+      // The exemption's absence means on, so only an explicit false reads as off. The hide
       // filters read as what they show: on unless that kind is hidden.
       const on = isExemption ? value !== false : value !== true
       return (

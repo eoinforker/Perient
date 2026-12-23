@@ -1,3 +1,4 @@
+import { elementSourceLabel } from '../element-grab/element-source-label'
 import {
   getBrowserAnnotationPayloads,
   type BrowserGrabComputedStyles,
@@ -210,7 +211,7 @@ export function formatBrowserAnnotationsAsMarkdown(
         lines.push(`**Intent:** ${annotation.intent}`)
         lines.push(`**Selector:** ${inlineCode(target.selector)}`)
         if (target.sourceFile) {
-          lines.push(`**Source:** ${inlineText(target.sourceFile)}`)
+          lines.push(`**Source:** ${inlineText(elementSourceLabel(target))}`)
         }
         if (target.selectedText) {
           lines.push(`**Selected text:** "${inlineText(target.selectedText)}"`)
@@ -232,7 +233,7 @@ export function formatBrowserAnnotationsAsMarkdown(
           const { target } = item
           const details: string[] = [`Selector: ${inlineCode(target.selector)}`]
           if (target.sourceFile) {
-            details.push(`Source: ${inlineText(target.sourceFile)}`)
+            details.push(`Source: ${inlineText(elementSourceLabel(target))}`)
           }
           if (target.selectedText) {
             details.push(`Selected text: "${inlineText(target.selectedText)}"`)

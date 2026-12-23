@@ -3653,8 +3653,7 @@
       "stateClosed": "已關閉",
       "stateDraft": "草稿",
       "stateMerged": "已合併",
-      "stateOpen": "開放",
-      "unavailable": "無法取得檢查結果"
+      "stateOpen": "開放"
     },
     "tab": {
       "updated": "更新於 {{time}}",
@@ -4891,11 +4890,6 @@
       "unavailable": "此電腦上無法使用 {{agent}} 聊天。",
       "uncheckable": "Ceruden 無法檢查此終端機中正在執行的內容。請再試一次。",
       "unconfirmed": "Ceruden 無法確認聊天已開啟。再試一次前請檢查你的分頁。"
-    },
-    "textSizeSheet": {
-      "chatTitle": "聊天文字",
-      "size": "大小",
-      "moreChat": "更多文字設定"
     },
     "terminalToolbar": {
       "directionPad": "方向鍵",

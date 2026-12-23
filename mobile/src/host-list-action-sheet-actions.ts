@@ -4,7 +4,7 @@ import type { ConnectionState } from './transport/connection/connection-state'
 import type { HostProfile } from './host-catalog/host-profile'
 import type { Translate } from './i18n/mobile-i18n'
 
-// Defer navigation and new drawers until this native Modal unmounts; presenting into a live one freezes iOS (#8791).
+// Defer navigation and new drawers until this native Modal unmounts; presenting into a live one freezes iOS.
 export function getHostListActionSheetActions(args: {
   host: HostProfile | null
   state: ConnectionState

@@ -24,7 +24,7 @@ export function HostListHeader({
   serverRows: readonly Worktree[]
   hostName: string
 }) {
-  // Why (#52540): under the title, so an empty, searched or filtered list all say it the same way.
+  // Why: under the title, so an empty, searched or filtered list all say it the same way.
   const wslHostGaps = useMemo(
     () => desktopWslHostGaps(serverHosts, serverRows, connState),
     [serverHosts, serverRows, connState]

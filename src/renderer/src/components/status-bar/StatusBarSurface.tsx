@@ -19,7 +19,7 @@ import { StatusBarUsageArea } from './StatusBarUsageArea'
 import { attachSidewaysWheel } from '../tab-bar/strip/tab-strip-scroll-metrics'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { GitBlameStatusSegment } from './GitBlameStatusSegment'
-import { PerientAtmosphereSwitcher } from './PerientAtmosphereSwitcher'
+import { AtmosphereSwitcher } from './AtmosphereSwitcher'
 
 const PetStatusSegment = lazyWithPreload(() =>
   import('./PetStatusSegment').then((module) => ({ default: module.PetStatusSegment }))
@@ -169,7 +169,7 @@ export function StatusBarSurface({
       </div>
 
       {/* Why outside the scrolling strip: cleanup progress, resume and updates must stay in view at any width. */}
-      <PerientAtmosphereSwitcher />
+      <AtmosphereSwitcher />
       <WorkspaceCleanupStatusChip />
       <StatusBarAttentionPill />
 
