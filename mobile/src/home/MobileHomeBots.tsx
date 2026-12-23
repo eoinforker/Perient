@@ -67,7 +67,6 @@ export const MobileHomeBots = memo(function MobileHomeBots(props: {
       {asking.length > 0 ? (
         <>
           <MobileHomeSectionHeading
-            flush
             title={t('home.needsYou.heading', 'Needs you')}
             count={asking.length}
             first
@@ -82,7 +81,6 @@ export const MobileHomeBots = memo(function MobileHomeBots(props: {
       {quiet.length === 0 && !props.placeholder ? null : (
         <>
           <MobileHomeSectionHeading
-            flush
             title={t('bots.section.title', 'Bots')}
             count={count}
             aside={more ? t('home.bots.seeAll', 'See all bots') : undefined}

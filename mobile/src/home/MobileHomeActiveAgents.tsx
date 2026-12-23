@@ -90,7 +90,6 @@ export const MobileHomeActiveAgents = memo(function MobileHomeActiveAgents(
   return (
     <>
       <MobileHomeSectionHeading
-        flush
         title={t('home.activeAgents.heading', 'Active')}
         count={settled ? count : undefined}
         aside={settled ? t('home.activeAgents.seeAll', 'See all agents') : undefined}
