@@ -51,20 +51,20 @@ export function RichMobileCompanionOverlay({
   const sendFg = isLight ? '#fbfaf7' : isNorth ? '#091216' : '#13110d'
   const artboardStage = isLight ? '#f3f0e8' : isNorth ? '#0f1c22' : '#18140f'
 
+  const frameStyle: React.CSSProperties & Record<`--${string}`, string> = {
+    '--ceruden-mark-cutout': surface,
+    background: isLight
+      ? 'linear-gradient(160deg, #3c362e 0%, #1c1914 55%, #2b2620 100%)'
+      : 'linear-gradient(160deg, #353027 0%, #14110c 55%, #242019 100%)',
+    boxShadow: isLight
+      ? '0 0 0 0.5px rgb(255 255 255 / 0.28) inset, 0 32px 72px -18px rgb(22 18 12 / 0.42), 0 12px 26px -8px rgb(22 18 12 / 0.24)'
+      : '0 0 0 0.5px rgb(255 243 214 / 0.22) inset, 0 34px 74px -16px rgb(0 0 0 / 0.78), 0 12px 28px -8px rgb(0 0 0 / 0.52)'
+  }
+
   return (
     <div
       className="pointer-events-none absolute right-5 bottom-3 z-40 flex w-[258px] flex-col overflow-hidden rounded-[40px] p-[5px]"
-      style={
-        {
-          '--ceruden-mark-cutout': surface,
-          background: isLight
-            ? 'linear-gradient(160deg, #3c362e 0%, #1c1914 55%, #2b2620 100%)'
-            : 'linear-gradient(160deg, #353027 0%, #14110c 55%, #242019 100%)',
-          boxShadow: isLight
-            ? '0 0 0 0.5px rgb(255 255 255 / 0.28) inset, 0 32px 72px -18px rgb(22 18 12 / 0.42), 0 12px 26px -8px rgb(22 18 12 / 0.24)'
-            : '0 0 0 0.5px rgb(255 243 214 / 0.22) inset, 0 34px 74px -16px rgb(0 0 0 / 0.78), 0 12px 28px -8px rgb(0 0 0 / 0.52)'
-        } as React.CSSProperties
-      }
+      style={frameStyle}
     >
       <div
         className="flex h-[504px] flex-col overflow-hidden rounded-[35px]"

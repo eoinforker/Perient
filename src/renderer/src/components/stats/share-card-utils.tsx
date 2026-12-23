@@ -137,21 +137,15 @@ export function getLegendItems(provider: 'claude' | 'codex', t: Translate = tran
   ]
 }
 
+const CARD_MARK_STYLE: CSSProperties & Record<`--${string}`, string> = {
+  color: '#ffffff',
+  opacity: 0.9,
+  verticalAlign: 'middle',
+  '--ceruden-mark-cutout': '#111111'
+}
+
 export function CerudenLogo(): React.JSX.Element {
-  return (
-    <CerudenMark
-      width={26}
-      height={26}
-      style={
-        {
-          color: '#ffffff',
-          opacity: 0.9,
-          verticalAlign: 'middle',
-          '--ceruden-mark-cutout': '#111111'
-        } as CSSProperties
-      }
-    />
-  )
+  return <CerudenMark width={26} height={26} style={CARD_MARK_STYLE} />
 }
 
 export function BackgroundGlows(): React.JSX.Element {

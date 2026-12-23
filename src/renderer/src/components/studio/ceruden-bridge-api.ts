@@ -37,7 +37,7 @@ export function getCerudenStudioApi(): CerudenStudioBridgeApi | undefined {
   if (typeof window === 'undefined') {
     return undefined
   }
-  const api = (window as { api?: ExtendedCerudenWindowApi }).api
+  const api: ExtendedCerudenWindowApi | undefined = window.api
   return api?.cerudenTools?.studio
 }
 
@@ -45,6 +45,6 @@ export function getCerudenCanvasApi(): CerudenCanvasBridgeApi | undefined {
   if (typeof window === 'undefined') {
     return undefined
   }
-  const api = (window as { api?: ExtendedCerudenWindowApi }).api
+  const api: ExtendedCerudenWindowApi | undefined = window.api
   return api?.cerudenTools?.canvas
 }

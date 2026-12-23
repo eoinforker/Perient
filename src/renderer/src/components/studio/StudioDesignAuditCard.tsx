@@ -42,10 +42,10 @@ export function formatDesignAuditPrompt(
   return `${lines.join('\n')}\n\nPlease fix these design token and WCAG contrast issues while preserving the design system.`
 }
 
-const swatchStyle = (color: string): React.CSSProperties | undefined =>
-  isPaintableThemeColorValue(color)
-    ? ({ '--ceruden-swatch': color } as React.CSSProperties)
-    : undefined
+const swatchStyle = (
+  color: string
+): (React.CSSProperties & Record<`--${string}`, string>) | undefined =>
+  isPaintableThemeColorValue(color) ? { '--ceruden-swatch': color } : undefined
 
 export function StudioDesignAuditCard({ pageUrl }: { pageUrl: string }): React.JSX.Element | null {
   const t = useTranslate()

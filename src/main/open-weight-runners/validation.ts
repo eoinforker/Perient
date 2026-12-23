@@ -11,10 +11,10 @@ import {
   type LocalModelRole
 } from './catalog'
 
-export const LOCAL_RUNNER_MAP = new Map<LocalRunnerId, LocalRunnerSpec>(
+export const LOCAL_RUNNER_MAP = new Map<string, LocalRunnerSpec>(
   LOCAL_RUNNERS.map((spec) => [spec.id, spec])
 )
-export const VALID_LOCAL_MODEL_ROLES = new Set<LocalModelRole>(LOCAL_MODEL_ROLES)
+export const VALID_LOCAL_MODEL_ROLES = new Set<string>(LOCAL_MODEL_ROLES)
 
 export const DEFAULT_LOCAL_RUNNER_PROBE_TIMEOUT_MS = 500
 export const MIN_LOCAL_RUNNER_PROBE_TIMEOUT_MS = 10
@@ -48,18 +48,18 @@ export const YAML_AMBIGUOUS_SCALAR_RE =
 export const FORBIDDEN_PROVIDER_KEYS = new Set(['constructor', 'prototype', '__proto__'])
 
 export function isLocalRunnerId(value: unknown): value is LocalRunnerId {
-  return typeof value === 'string' && LOCAL_RUNNER_MAP.has(value as LocalRunnerId)
+  return typeof value === 'string' && LOCAL_RUNNER_MAP.has(value)
 }
 
 export function isLocalModelRole(value: unknown): value is LocalModelRole {
-  return typeof value === 'string' && VALID_LOCAL_MODEL_ROLES.has(value as LocalModelRole)
+  return typeof value === 'string' && VALID_LOCAL_MODEL_ROLES.has(value)
 }
 
 export function findLocalRunnerSpec(id: string): LocalRunnerSpec | undefined {
   if (typeof id !== 'string') {
     return undefined
   }
-  return LOCAL_RUNNER_MAP.get(id.trim().toLowerCase() as LocalRunnerId)
+  return LOCAL_RUNNER_MAP.get(id.trim().toLowerCase())
 }
 
 export function isLoopbackRunnerUrl(rawUrl: string): boolean {

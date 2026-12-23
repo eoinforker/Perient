@@ -289,7 +289,9 @@ export function StyleColorField({
     : isPaintableThemeColorValue(valueTrimmed)
       ? valueTrimmed
       : 'transparent'
-  const swatchStyle = { '--ceruden-swatch': swatchColor } as React.CSSProperties
+  const swatchStyle: React.CSSProperties & Record<`--${string}`, string> = {
+    '--ceruden-swatch': swatchColor
+  }
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>): void => {
     if (isImeOwnedKeyboardEvent(event)) {

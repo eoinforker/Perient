@@ -81,6 +81,7 @@ export const ATMOSPHERES: readonly AtmosphereOption[] = [
 
 export const QUICK_ATMOSPHERES = ATMOSPHERES.filter((option) => option.quick)
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: ATMOSPHERES lists every AtmosphereId.
 const ATMOSPHERE_BY_ID: Readonly<Record<AtmosphereId, AtmosphereOption>> = Object.fromEntries(
   ATMOSPHERES.map((option) => [option.id, option])
 ) as Record<AtmosphereId, AtmosphereOption>

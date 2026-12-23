@@ -68,6 +68,7 @@ export async function loadScanBaseline(
     ) {
       return null
     }
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the shape checks above cover every field callers index.
     const scan = candidate as unknown as WorkspaceDesignScan
     const savedAt = typeof obj.savedAt === 'number' ? obj.savedAt : undefined
     return {

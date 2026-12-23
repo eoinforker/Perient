@@ -59,7 +59,7 @@ async function readDesignStateText(cwd: string): Promise<string> {
   try {
     return await fs.readFile(designStatePath(cwd), 'utf8')
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+    if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) {
       throw error
     }
     return await fs.readFile(path.join(cwd, '.voveo', 'design-state.json'), 'utf8')
@@ -117,7 +117,7 @@ export async function atomicWriteJson(filePath: string, data: unknown): Promise<
 export async function loadDesignState(cwd: string): Promise<WorkspaceDesignState> {
   try {
     const raw = await readDesignStateText(cwd)
-    const parsed = JSON.parse(raw) as Partial<WorkspaceDesignState>
+    const parsed: Partial<WorkspaceDesignState> = JSON.parse(raw)
     return {
       stageUrl:
         typeof parsed.stageUrl === 'string' ? parsed.stageUrl : createDefaultDesignState().stageUrl,
