@@ -46,7 +46,7 @@ export async function loadMarkdownPreviewImage(
     if (result.accepted && result.value.dataUri) {
       return result.value.dataUri
     }
-    throw new Error(translate('files.markdownPreviewImage.loadFailed', 'Unable to load image'))
+    throw new Error(translate('files.markdownPreviewImage.loadFailed', 'Couldn’t load image'))
   }
   const link = routeMarkdownHref(href)
   if (link.kind !== 'file') {
@@ -79,6 +79,6 @@ export async function loadMarkdownPreviewImage(
   throw new Error(
     'message' in result
       ? result.message
-      : translate('files.markdownPreviewImage.loadFailed', 'Unable to load image')
+      : translate('files.markdownPreviewImage.loadFailed', 'Couldn’t load image')
   )
 }

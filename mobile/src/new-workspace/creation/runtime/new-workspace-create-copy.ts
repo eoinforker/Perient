@@ -61,5 +61,5 @@ export function chooseSetupScriptMessage(): string {
 export function createWorkspaceErrorMessage(error: unknown): string {
   return error instanceof Error
     ? error.message
-    : translate('tasks.worktreeCreateRetry.createFailed', 'Failed to create workspace')
+    : translate('tasks.worktreeCreateRetry.createFailed', 'Couldn’t create workspace')
 }

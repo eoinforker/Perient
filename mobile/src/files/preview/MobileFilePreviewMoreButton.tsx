@@ -110,7 +110,7 @@ function useMobileFilePreviewActions(options: Options): ActionSheetAction[] {
     attemptRef.current = attempt
     const isCurrent = () => attemptRef.current === attempt
     triggerSelection()
-    const fallback = t('session.useDiffReviewInteractions.openFailed', 'Unable to open in session')
+    const fallback = t('session.useDiffReviewInteractions.openFailed', 'Couldn’t open in session')
     try {
       const response = await sourceFileOpenRun.request(client, {
         worktree: `id:${worktreeId}`,

@@ -143,7 +143,7 @@ export function useMobileFilePreviewSave(target: SaveTarget) {
           setSaveError(
             outcome.status === 'error'
               ? outcome.message
-              : translate('files.filePreviewScreen.saveFailed', 'Unable to save file')
+              : translate('files.filePreviewScreen.saveFailed', 'Couldn’t save file')
           )
         }
       } catch (err) {
@@ -194,5 +194,5 @@ function saveFailureMessage(err: unknown): string {
   }
   return err instanceof Error
     ? err.message
-    : translate('files.filePreviewScreen.saveFailed', 'Unable to save file')
+    : translate('files.filePreviewScreen.saveFailed', 'Couldn’t save file')
 }

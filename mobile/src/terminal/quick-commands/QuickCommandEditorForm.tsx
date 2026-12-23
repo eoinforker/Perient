@@ -112,11 +112,11 @@ export function QuickCommandEditorForm({
         options={[
           {
             value: 'terminal-command',
-            label: t('session.quickCommandEditorForm.terminalCommand', 'Terminal Command')
+            label: t('session.quickCommandEditorForm.terminalCommand', 'Terminal command')
           },
           {
             value: 'agent-prompt',
-            label: t('session.quickCommandEditorForm.agentPrompt', 'Agent Prompt')
+            label: t('session.quickCommandEditorForm.agentPrompt', 'Agent prompt')
           }
         ]}
         value={draft.action}
@@ -145,7 +145,7 @@ export function QuickCommandEditorForm({
         title={
           isAgent
             ? t('session.quickCommandEditorForm.prompt', 'Prompt')
-            : t('session.quickCommandEditorForm.commandText', 'Command Text')
+            : t('session.quickCommandEditorForm.commandText', 'Command text')
         }
       />
       <MessageBox

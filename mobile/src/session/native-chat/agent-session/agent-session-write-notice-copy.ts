@@ -113,7 +113,7 @@ function baseWriteNoticeSentences(
         'session.writeNotice.historyUnreadable',
         "Ceruden couldn't read this chat's saved history."
       ),
-    historyUnusable: () => t('session.writeNotice.historyUnusable', 'Unable to load this chat.'),
+    historyUnusable: () => t('session.writeNotice.historyUnusable', 'Couldn’t load this chat.'),
     historyUnavailable: () =>
       t(
         'session.writeNotice.historyUnavailable',

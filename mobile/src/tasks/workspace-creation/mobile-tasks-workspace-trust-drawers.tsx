@@ -50,8 +50,8 @@ export function renderMobileTasksWorkspaceSparseDrawer(model: ConnectionPresenta
           <SheetHeader
             title={
               workspaceSparseDraft.mode === 'new'
-                ? t('tasks.workspaceTrustDrawers.newSparsePreset', 'New Sparse Preset')
-                : t('tasks.workspaceTrustDrawers.editSparsePreset', 'Edit Sparse Preset')
+                ? t('tasks.workspaceTrustDrawers.newSparsePreset', 'New sparse preset')
+                : t('tasks.workspaceTrustDrawers.editSparsePreset', 'Edit sparse preset')
             }
             leading={{
               label: t('common.cancel', 'Cancel'),
@@ -127,7 +127,7 @@ export function renderMobileTasksSetupTrustDrawer(model: ConnectionPresentationM
         <View>
           <View style={styles.sheetHeader}>
             <Text style={styles.sheetTitle}>
-              {t('tasks.workspaceTrustDrawers.setupTitle', 'Run Setup Script?')}
+              {t('tasks.workspaceTrustDrawers.setupTitle', 'Run setup script?')}
             </Text>
             <Text style={styles.sheetSubtitle}>
               {t(
@@ -262,7 +262,7 @@ export function renderMobileTasksCerudenYamlTrustDrawer(model: ConnectionPresent
         setError(
           err instanceof Error
             ? err.message
-            : translate('tasks.workspaceTrustDrawers.trustFailed', 'Failed to trust setup script.')
+            : translate('tasks.workspaceTrustDrawers.trustFailed', 'Couldn’t trust setup script.')
         )
       } finally {
         // The workspace exists either way; opening it ends the review and frees its item.

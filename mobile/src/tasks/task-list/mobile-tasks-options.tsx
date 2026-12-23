@@ -117,7 +117,7 @@ export function linearFilterOptions(t: Translate): PickerOption<LinearFilter>[] 
     },
     {
       value: 'assigned',
-      label: t('tasks.options.myIssues', 'My Issues'),
+      label: t('tasks.options.myIssues', 'My issues'),
       subtitle: t('tasks.options.linearAssignedDescription', 'Issues assigned to you')
     },
     {
@@ -297,7 +297,7 @@ export function gitlabViewOptions(t: Translate): PickerOption<GitLabView>[] {
     },
     {
       value: 'todos',
-      label: t('tasks.options.myTodos', 'My Todos'),
+      label: t('tasks.options.myTodos', 'My todos'),
       subtitle: t('tasks.options.myTodosDescription', 'Pending GitLab todos')
     }
   ]

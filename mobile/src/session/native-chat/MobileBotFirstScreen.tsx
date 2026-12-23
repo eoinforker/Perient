@@ -174,7 +174,7 @@ export function MobileBotFirstScreen({
       .then((outcome) => botKickoffRetry.interpret(outcome))
       .catch(() => {
         triggerError()
-        setRetryError(t('bots.firstScreen.retryFailed', 'Could not try again. Try in a moment.'))
+        setRetryError(t('bots.firstScreen.retryFailed', 'Couldn’t try again. Try in a moment.'))
       })
       .finally(() => setAsking(false))
   }

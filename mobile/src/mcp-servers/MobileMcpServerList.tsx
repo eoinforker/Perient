@@ -61,6 +61,14 @@ export function MobileMcpServerList(props: {
         title={t('mcpServers.yours', 'Yours')}
         first
         separatorInset={LIST_LEADING_INSET}
+        footer={
+          props.servers.length === 0
+            ? t(
+                'mcpServers.whatFor',
+                'Servers give your agents more tools, like your docs, a database or a design app.'
+              )
+            : undefined
+        }
       >
         {yours.map(row)}
         <ListRow

@@ -125,7 +125,7 @@ describe('phone task formatters', () => {
       item: githubPr,
       nextState: 'closed'
     }
-    expect(getHostedStateConfirmTitle(closePr, enT)).toBe('Close Pull Request')
+    expect(getHostedStateConfirmTitle(closePr, enT)).toBe('Close pull request')
     expect(getHostedStateConfirmMessage(closePr, enT)).toBe('Close PR #7?')
     expect(getHostedStateConfirmLabel(closePr, enT)).toBe('Close PR')
     expect(getHostedStateConfirmTitle(closePr, zhT)).toBe('關閉 PR')

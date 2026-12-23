@@ -14,7 +14,7 @@ export function mobileAgentLoadStatusRow(args: {
   if (loadState === 'loading') {
     return {
       id: 'detectingAgents',
-      label: t('session.usePanelRouteActions.detectingAgents', 'Detecting Agents'),
+      label: t('session.usePanelRouteActions.detectingAgents', 'Detecting agents'),
       icon: Bot,
       disabled: true,
       loading: true,
@@ -28,7 +28,7 @@ export function mobileAgentLoadStatusRow(args: {
     case 'loaded':
       return {
         id: 'noEnabledAgents',
-        label: t('session.usePanelRouteActions.noEnabledAgents', 'No Enabled Agents'),
+        label: t('session.usePanelRouteActions.noEnabledAgents', 'No enabled agents'),
         icon: Bot,
         disabled: true,
         onPress: () => {}
@@ -36,7 +36,7 @@ export function mobileAgentLoadStatusRow(args: {
     case 'other-runtime':
       return {
         id: 'otherServerAgents',
-        label: t('session.usePanelRouteActions.otherServerAgents', 'Agents on Another Server'),
+        label: t('session.usePanelRouteActions.otherServerAgents', 'Agents on another server'),
         hint: t('session.usePanelRouteActions.pairServerHint', 'Pair that server directly'),
         icon: Bot,
         disabled: true,
@@ -45,7 +45,7 @@ export function mobileAgentLoadStatusRow(args: {
     case 'error':
       return {
         id: 'presetsUnavailable',
-        label: t('session.usePanelRouteActions.presetsUnavailable', 'Agent Presets Unavailable'),
+        label: t('session.usePanelRouteActions.presetsUnavailable', 'Agent presets unavailable'),
         hint: args.errorHint,
         icon: Bot,
         disabled: true,

@@ -177,7 +177,7 @@ export function MobileAccountsScreen() {
         return
       }
       setBusyAccountId(accountId ?? `${provider}:default`)
-      const title = t('accounts.screen.switchFailed', 'Could not switch account')
+      const title = t('accounts.screen.switchFailed', 'Couldn’t switch account')
       try {
         await requestProviderAccountSelect(client, snapshot, provider, accountId)
         // Refresh optimistically so disconnected subscription cannot delay feedback.

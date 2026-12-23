@@ -38,7 +38,7 @@ export function NotificationDisplayTest({ onTroubleshoot }: { onTroubleshoot: ()
       .then((hosts) => setHostIds(hosts.map((host) => host.id)))
       .catch(() =>
         setMessage(
-          t('settings.notificationDisplayTest.loadFailed', 'Could not load paired desktops.')
+          t('settings.notificationDisplayTest.loadFailed', 'Couldn’t load your computers.')
         )
       )
   }, [t])
@@ -175,7 +175,7 @@ export function NotificationDisplayTest({ onTroubleshoot }: { onTroubleshoot: ()
           throw new Error(
             t(
               'settings.notificationDisplayTest.desktopUnreachable',
-              'Could not reach the desktop. Try again.'
+              'Couldn’t reach your computer. Try again.'
             )
           )
         }
@@ -215,7 +215,7 @@ export function NotificationDisplayTest({ onTroubleshoot }: { onTroubleshoot: ()
               )
             : t(
                 'settings.notificationDisplayTest.pushServiceFailed',
-                'Could not send through Ceruden’s push service. Try again.'
+                'Couldn’t send through Ceruden’s push service. Try again.'
               )
         )
       }
@@ -230,7 +230,7 @@ export function NotificationDisplayTest({ onTroubleshoot }: { onTroubleshoot: ()
       setMessage(
         error instanceof Error
           ? error.message
-          : t('settings.notificationDisplayTest.sendFailed', 'Could not send push test.')
+          : t('settings.notificationDisplayTest.sendFailed', 'Couldn’t send the test.')
       )
     } finally {
       controller.abort()

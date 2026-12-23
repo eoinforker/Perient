@@ -90,7 +90,7 @@ export function useMobileTasksProjectFileMergeActions<Model extends ProjectFileM
         setProjectRowDetailError(
           translate(
             'tasks.itemActions.loadFileContentsUnavailable',
-            'Unable to load file contents for this pull request.'
+            'Couldn’t load file contents for this pull request.'
           )
         )
         return
@@ -127,7 +127,7 @@ export function useMobileTasksProjectFileMergeActions<Model extends ProjectFileM
         setProjectRowDetailError(
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.loadFileContentsFailed', 'Failed to load file contents')
+            : translate('tasks.itemActions.loadFileContentsFailed', 'Couldn’t load file contents')
         )
       } finally {
         request.finish()
@@ -174,7 +174,7 @@ export function useMobileTasksProjectFileMergeActions<Model extends ProjectFileM
         setProjectRowDetailError(
           translate(
             'tasks.itemActions.missingPrHeadSha',
-            'Unable to comment without the PR head SHA.'
+            'Couldn’t comment without the PR head SHA.'
           )
         )
         return
@@ -204,7 +204,7 @@ export function useMobileTasksProjectFileMergeActions<Model extends ProjectFileM
         if (result.ok === false) {
           throw new Error(
             result.error ??
-              translate('tasks.itemActions.addReviewCommentFailed', 'Failed to add review comment')
+              translate('tasks.itemActions.addReviewCommentFailed', 'Couldn’t add review comment')
           )
         }
         const comment: DetailComment = result.comment ?? {
@@ -232,7 +232,7 @@ export function useMobileTasksProjectFileMergeActions<Model extends ProjectFileM
           row,
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.addReviewCommentFailed', 'Failed to add review comment')
+            : translate('tasks.itemActions.addReviewCommentFailed', 'Couldn’t add review comment')
         )
       } finally {
         setProjectMutating(false)
@@ -282,7 +282,7 @@ export function useMobileTasksProjectFileMergeActions<Model extends ProjectFileM
         if (result.ok === false) {
           throw new Error(
             result.error ??
-              translate('tasks.projectBoard.mergePullRequestFailed', 'Failed to merge pull request')
+              translate('tasks.projectBoard.mergePullRequestFailed', 'Couldn’t merge pull request')
           )
         }
         triggerSuccess()
@@ -309,7 +309,7 @@ export function useMobileTasksProjectFileMergeActions<Model extends ProjectFileM
           row,
           err instanceof Error
             ? err.message
-            : translate('tasks.projectBoard.mergePullRequestFailed', 'Failed to merge pull request')
+            : translate('tasks.projectBoard.mergePullRequestFailed', 'Couldn’t merge pull request')
         )
       } finally {
         setProjectMutating(false)
@@ -367,7 +367,7 @@ export function useMobileTasksProjectFileMergeActions<Model extends ProjectFileM
             updated.error ??
               translate(
                 'tasks.projectBoard.updateGitHubStatusFailed',
-                'Failed to update GitHub status'
+                'Couldn’t update GitHub status'
               )
           )
         }
@@ -384,7 +384,7 @@ export function useMobileTasksProjectFileMergeActions<Model extends ProjectFileM
         setError(
           err instanceof Error
             ? err.message
-            : translate('tasks.projectBoard.updateStatusFailed', 'Failed to update status')
+            : translate('tasks.projectBoard.updateStatusFailed', 'Couldn’t update status')
         )
       } finally {
         finish()

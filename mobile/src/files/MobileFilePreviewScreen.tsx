@@ -235,7 +235,7 @@ function MobileFilePreviewDocument({ route, routeKey }: Props & { routeKey: stri
       const message = err instanceof Error ? err.message : null
       if (preserveDirtyDraft) {
         setSaveError(
-          message ?? translate('files.filePreviewScreen.loadFailed', 'Unable to load preview')
+          message ?? translate('files.filePreviewScreen.loadFailed', 'Couldn’t load preview')
         )
         return
       }
@@ -337,7 +337,7 @@ function MobileFilePreviewDocument({ route, routeKey }: Props & { routeKey: stri
         onImageError={() =>
           setPreview({
             status: 'error',
-            message: t('files.filePreviewScreen.loadFailed', 'Unable to load preview'),
+            message: t('files.filePreviewScreen.loadFailed', 'Couldn’t load preview'),
             reconnect: false
           })
         }

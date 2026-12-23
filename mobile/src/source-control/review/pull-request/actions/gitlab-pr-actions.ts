@@ -96,7 +96,7 @@ export function createGitLabPrActionMutations(
           error: fresh.ok
             ? translate(
                 'pullRequest.gitlabActions.reviewerIdMissing',
-                'Unable to resolve GitLab reviewer user ID.'
+                'Couldn’t resolve GitLab reviewer user ID.'
               )
             : fresh.error
         }
@@ -109,7 +109,7 @@ export function createGitLabPrActionMutations(
           ok: false as const,
           error: translate(
             'pullRequest.gitlabActions.reviewerIdMissing',
-            'Unable to resolve GitLab reviewer user ID.'
+            'Couldn’t resolve GitLab reviewer user ID.'
           )
         }
       }

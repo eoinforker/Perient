@@ -70,7 +70,7 @@ export function useMobileTasksProjectThreadReplyActions(
             typeof result.error === 'string'
               ? result.error
               : (result.error?.message ??
-                  translate('tasks.projectBoard.deleteCommentFailed', 'Failed to delete comment'))
+                  translate('tasks.projectBoard.deleteCommentFailed', 'Couldn’t delete comment'))
           )
         }
         patchOpenProjectRowDetail(row, (detail) => ({
@@ -87,7 +87,7 @@ export function useMobileTasksProjectThreadReplyActions(
           row,
           err instanceof Error
             ? err.message
-            : translate('tasks.projectBoard.deleteCommentFailed', 'Failed to delete comment')
+            : translate('tasks.projectBoard.deleteCommentFailed', 'Couldn’t delete comment')
         )
       } finally {
         setProjectMutating(false)
@@ -125,8 +125,8 @@ export function useMobileTasksProjectThreadReplyActions(
         if (githubReviewThreadResolve.interpret(reply) !== true) {
           throw new Error(
             resolve
-              ? translate('tasks.itemActions.resolveThreadFailed', 'Failed to resolve thread')
-              : translate('tasks.itemActions.reopenThreadFailed', 'Failed to reopen thread')
+              ? translate('tasks.itemActions.resolveThreadFailed', 'Couldn’t resolve thread')
+              : translate('tasks.itemActions.reopenThreadFailed', 'Couldn’t reopen thread')
           )
         }
         patchOpenProjectRowDetail(row, (detail) => ({
@@ -145,7 +145,7 @@ export function useMobileTasksProjectThreadReplyActions(
             ? err.message
             : translate(
                 'tasks.itemActions.updateReviewThreadFailed',
-                'Failed to update review thread'
+                'Couldn’t update review thread'
               )
         )
       } finally {
@@ -208,7 +208,7 @@ export function useMobileTasksProjectThreadReplyActions(
             )
         if (written.ok === false) {
           throw new Error(
-            written.error ?? translate('tasks.itemActions.replyFailed', 'Failed to reply')
+            written.error ?? translate('tasks.itemActions.replyFailed', 'Couldn’t reply')
           )
         }
         const reply: DetailComment = written.comment ?? {
@@ -235,7 +235,7 @@ export function useMobileTasksProjectThreadReplyActions(
           row,
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.replyFailed', 'Failed to reply')
+            : translate('tasks.itemActions.replyFailed', 'Couldn’t reply')
         )
       } finally {
         setProjectMutating(false)

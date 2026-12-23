@@ -162,7 +162,7 @@ export function useFolderCreateFlow(args: {
         triggerError()
         showToast(
           outcome.message ||
-            t('sourceControl.folder.createFailed', 'Could not create a worktree in {{repo}}.', {
+            t('sourceControl.folder.createFailed', 'Couldn’t create a worktree in {{repo}}.', {
               repo: repo.displayName
             })
         )

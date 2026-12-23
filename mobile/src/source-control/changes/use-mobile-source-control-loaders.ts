@@ -265,7 +265,7 @@ export function useMobileSourceControlLoaders(params: Params): MobileSourceContr
         kind: 'error',
         message:
           statusError?.message ||
-          t('sourceControl.loaders.loadFailed', 'Unable to load source control')
+          t('sourceControl.loaders.loadFailed', 'Couldn’t load source control')
       }
     }
     return { kind: 'loading' }

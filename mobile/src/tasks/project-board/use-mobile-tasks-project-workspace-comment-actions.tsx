@@ -154,7 +154,7 @@ export function useMobileTasksProjectWorkspaceCommentActions(model: WorkspaceCre
         if (result.ok === false) {
           throw new Error(
             result.error?.message ??
-              translate('tasks.projectBoard.updateGitHubItemFailed', 'Failed to update GitHub item')
+              translate('tasks.projectBoard.updateGitHubItemFailed', 'Couldn’t update GitHub item')
           )
         }
         setProjectRowItem((current) => {
@@ -204,7 +204,7 @@ export function useMobileTasksProjectWorkspaceCommentActions(model: WorkspaceCre
           row,
           err instanceof Error
             ? err.message
-            : translate('tasks.projectBoard.updateItemFailed', 'Failed to update item')
+            : translate('tasks.projectBoard.updateItemFailed', 'Couldn’t update item')
         )
       } finally {
         setProjectMutating(false)
@@ -241,7 +241,7 @@ export function useMobileTasksProjectWorkspaceCommentActions(model: WorkspaceCre
         if (!result.ok) {
           throw new Error(
             result.error?.message ??
-              translate('tasks.itemActions.addCommentFailed', 'Failed to add comment')
+              translate('tasks.itemActions.addCommentFailed', 'Couldn’t add comment')
           )
         }
         setProjectCommentDraft('')
@@ -258,7 +258,7 @@ export function useMobileTasksProjectWorkspaceCommentActions(model: WorkspaceCre
           row,
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.addCommentFailed', 'Failed to add comment')
+            : translate('tasks.itemActions.addCommentFailed', 'Couldn’t add comment')
         )
       } finally {
         setProjectMutating(false)
@@ -304,7 +304,7 @@ export function useMobileTasksProjectWorkspaceCommentActions(model: WorkspaceCre
             typeof result.error === 'string'
               ? result.error
               : (result.error?.message ??
-                  translate('tasks.projectBoard.editCommentFailed', 'Failed to edit comment'))
+                  translate('tasks.projectBoard.editCommentFailed', 'Couldn’t edit comment'))
           )
         }
         patchOpenProjectRowDetail(row, (detail) => ({
@@ -323,7 +323,7 @@ export function useMobileTasksProjectWorkspaceCommentActions(model: WorkspaceCre
           row,
           err instanceof Error
             ? err.message
-            : translate('tasks.projectBoard.editCommentFailed', 'Failed to edit comment')
+            : translate('tasks.projectBoard.editCommentFailed', 'Couldn’t edit comment')
         )
       } finally {
         setProjectMutating(false)

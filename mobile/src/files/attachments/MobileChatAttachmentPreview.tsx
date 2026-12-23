@@ -175,7 +175,7 @@ export function formatAttachmentPreviewError(message: string, t: Translate): str
         'This file cannot be previewed as text. Save it to open it in another app.'
       )
     case 'Unable to open attachment. Try again.':
-      return t('chat.textAttachmentPreview.openFailed', 'Unable to open attachment. Try again.')
+      return t('chat.textAttachmentPreview.openFailed', 'Couldn’t open attachment. Try again.')
     case 'This file is too large to copy. Save it instead.':
       return t(
         'chat.textAttachmentPreview.copyTooLarge',
@@ -194,7 +194,7 @@ export function formatAttachmentPreviewError(message: string, t: Translate): str
     case 'Unable to read this attachment. Reconnect and try again. The file may have been removed or changed.':
       return t(
         'chat.textAttachmentPreview.readFailed',
-        'Unable to read this attachment. Reconnect and try again. The file may have been removed or changed.'
+        'Couldn’t read this attachment. Reconnect and try again. The file may have been removed or changed.'
       )
     case 'Full Copy for this attachment needs the upcoming phone update.':
       return t(
@@ -202,7 +202,7 @@ export function formatAttachmentPreviewError(message: string, t: Translate): str
         'Full Copy for this attachment needs the upcoming phone update.'
       )
     case 'Unable to copy attachment. Try again.':
-      return t('chat.textAttachmentPreview.copyFailed', 'Unable to copy attachment. Try again.')
+      return t('chat.textAttachmentPreview.copyFailed', 'Couldn’t copy attachment. Try again.')
     default:
       return message
   }

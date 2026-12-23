@@ -91,7 +91,7 @@ export function useNewWorkspaceSetupTrust(args: {
       args.setError(
         error instanceof Error
           ? error.message
-          : translate('tasks.workspaceTrustDrawers.trustFailed', 'Failed to trust setup script.')
+          : translate('tasks.workspaceTrustDrawers.trustFailed', 'Couldn’t trust setup script.')
       )
     } finally {
       inFlightRef.current = false

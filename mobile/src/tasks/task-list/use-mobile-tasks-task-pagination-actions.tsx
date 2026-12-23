@@ -100,7 +100,7 @@ export function useMobileTasksTaskPaginationActions(model: TaskListLoadingModel)
       if (result.ok === false) {
         throw new Error(
           result.error ??
-            translate('tasks.listErrors.connectLinearFailed', 'Failed to connect Linear')
+            translate('tasks.listErrors.connectLinearFailed', 'Couldn’t connect Linear')
         )
       }
       linearAccountBindingRef.current = null
@@ -291,7 +291,7 @@ export function useMobileTasksTaskPaginationActions(model: TaskListLoadingModel)
               ? err.message
               : translate(
                   'tasks.listErrors.loadMoreGitHubTasksFailed',
-                  'Failed to load more GitHub tasks'
+                  'Couldn’t load more GitHub tasks'
                 )
           )
         }

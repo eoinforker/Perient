@@ -93,7 +93,7 @@ export function useMobileTasksWorkspaceSourceEffects<Model extends WorkspaceSour
               ? err.message
               : translate(
                   'tasks.workspaceCreationErrors.loadSparsePresetsFailed',
-                  'Failed to load sparse presets.'
+                  'Couldn’t load sparse presets.'
                 )
           )
         }
@@ -163,7 +163,7 @@ export function useMobileTasksWorkspaceSourceEffects<Model extends WorkspaceSour
               ? err.message
               : translate(
                   'tasks.workspaceCreationErrors.searchBranchesFailed',
-                  'Failed to search branches.'
+                  'Couldn’t search branches.'
                 )
           )
         }

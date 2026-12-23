@@ -162,7 +162,7 @@ export async function createWorktreeWithNameRetry(
           ...(created.setupTrustMismatch ? { setupTrustMismatch: created.setupTrustMismatch } : {})
         }
       }
-      lastError = translate('tasks.worktreeCreateRetry.createFailed', 'Failed to create workspace')
+      lastError = translate('tasks.worktreeCreateRetry.createFailed', 'Couldn’t create workspace')
       break
     }
     lastError = response.error.message
@@ -189,8 +189,7 @@ export async function createWorktreeWithNameRetry(
   }
   return {
     error:
-      lastError ??
-      translate('tasks.worktreeCreateRetry.createFailed', 'Failed to create workspace'),
+      lastError ?? translate('tasks.worktreeCreateRetry.createFailed', 'Couldn’t create workspace'),
     ...(lastReplayed ? { replayed: true as const } : {}),
     ...(lastOutcomeUnknown ? { outcomeUnknown: true as const } : {})
   }

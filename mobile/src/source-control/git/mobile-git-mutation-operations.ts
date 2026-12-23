@@ -75,7 +75,7 @@ export const gitBulkStageRun = bindDeferredRpcOperation(
 function generateFailedMessage(): string {
   return translate(
     'sourceControl.commitMessageAi.generateFailed',
-    'Failed to generate commit message'
+    'Couldn’t generate commit message'
   )
 }
 

@@ -117,7 +117,7 @@ export function openBotItemFile(input: {
     } else if (found.kind === 'missing') {
       toast(t('files.markdownFileLink.notFound', 'File not found: {{path}}', { path }))
     } else if (found.kind === 'directory') {
-      toast(t('files.markdownFileLink.directory', 'Cannot open directory: {{path}}', { path }))
+      toast(t('files.markdownFileLink.directory', 'Can’t open directory: {{path}}', { path }))
     } else {
       toast(t('files.markdownFileLink.openFailed', "Couldn't open {{path}}", { path }))
     }

@@ -37,7 +37,7 @@ export function renderMobileTasksWorkspaceBaseBranchPicker(model: ConnectionPres
       <View>
         <View style={styles.sheetHeader}>
           <Text style={styles.sheetTitle}>
-            {t('tasks.workspaceOptionPickers.baseBranchTitle', 'Start From')}
+            {t('tasks.workspaceOptionPickers.baseBranchTitle', 'Start from')}
           </Text>
           <Text style={styles.sheetSubtitle}>
             {t(
@@ -130,7 +130,7 @@ export function renderMobileTasksWorkspaceSparsePicker(model: ConnectionPresenta
       <View>
         <View style={styles.sheetHeader}>
           <Text style={styles.sheetTitle}>
-            {t('tasks.workspaceOptionPickers.sparseCheckoutTitle', 'Sparse Checkout')}
+            {t('tasks.workspaceOptionPickers.sparseCheckoutTitle', 'Sparse checkout')}
           </Text>
         </View>
         <ListGroup>

@@ -41,7 +41,7 @@ export async function prepareMobileAiVaultSessionResume(
       response.error?.message ||
         translate(
           'session.aiVaultResumePreparation.prepareFailed',
-          'Could not prepare this legacy Codex session. Retry resume.'
+          'Couldn’t prepare this legacy Codex session. Retry resume.'
         )
     )
   }

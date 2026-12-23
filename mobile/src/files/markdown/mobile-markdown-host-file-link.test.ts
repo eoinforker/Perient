@@ -279,14 +279,14 @@ describe('Mobile Markdown host file link resolution', () => {
     ).toEqual({
       ok: false,
       kind: 'not-found',
-      message: 'File not found on host: /home/user/missing.md'
+      message: 'File not found: /home/user/missing.md'
     })
     expect(
       await resolveMobileMarkdownHostFileLink(client, worktreeParams, '/home/user/dir')
     ).toEqual({
       ok: false,
       kind: 'directory',
-      message: 'Cannot open directory: /home/user/dir'
+      message: 'Can’t open directory: /home/user/dir'
     })
   })
 

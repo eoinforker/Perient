@@ -49,11 +49,11 @@ function voiceSettingsErrorMessage(t: Translate, error: VoiceSettingsError | nul
   }
   switch (error) {
     case 'loadFailed':
-      return t('settings.voiceSettingsScreen.loadFailed', 'Failed to load voice settings')
+      return t('settings.voiceSettingsScreen.loadFailed', 'Couldn’t load voice settings')
     case 'updateFailed':
-      return t('settings.voiceSettingsScreen.updateFailed', 'Could not update')
+      return t('settings.voiceSettingsScreen.updateFailed', 'Couldn’t save that change')
     case 'selectModelFailed':
-      return t('settings.voiceSettingsScreen.selectModelFailed', 'Could not select model')
+      return t('settings.voiceSettingsScreen.selectModelFailed', 'Couldn’t select model')
     case 'downloadFailed':
       return t('settings.voiceSettingsScreen.downloadFailed', 'Download failed')
     case 'deleteFailed':
@@ -349,7 +349,7 @@ export default function VoiceSettingsScreen({
       ) : setup === null ? (
         <SettingsNote error>
           {loadErrorMessage ??
-            t('settings.voiceSettingsScreen.loadFailedMessage', 'Failed to load voice settings.')}
+            t('settings.voiceSettingsScreen.loadFailedMessage', 'Couldn’t load voice settings.')}
         </SettingsNote>
       ) : (
         <>

@@ -44,7 +44,7 @@ export const HOST_STACK_SCREENS = [
   },
   {
     name: '[hostId]/pr/[worktreeId]',
-    title: (t: Translate) => t('navigation.hostStackScreens.pullRequest', 'Pull Request')
+    title: (t: Translate) => t('navigation.hostStackScreens.pullRequest', 'Pull request')
   },
   // Declare catch-all last for its title; named children must match first. Undeclared routes would render with group options anyway.
   {

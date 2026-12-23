@@ -54,7 +54,7 @@ export function useMobileTasksProjectMetadataLoading(model: ProjectDetailLoading
         if (!result.ok) {
           throw new Error(
             result.error?.message ??
-              translate('tasks.itemActions.loadLabelsFailed', 'Failed to load labels')
+              translate('tasks.itemActions.loadLabelsFailed', 'Couldn’t load labels')
           )
         }
         setProjectAvailableLabels(result.labels ?? [])
@@ -64,7 +64,7 @@ export function useMobileTasksProjectMetadataLoading(model: ProjectDetailLoading
           setProjectLabelsError(
             err instanceof Error
               ? err.message
-              : translate('tasks.itemActions.loadLabelsFailed', 'Failed to load labels')
+              : translate('tasks.itemActions.loadLabelsFailed', 'Couldn’t load labels')
           )
         }
       })
@@ -111,7 +111,7 @@ export function useMobileTasksProjectMetadataLoading(model: ProjectDetailLoading
         if (!result.ok) {
           throw new Error(
             result.error?.message ??
-              translate('tasks.itemActions.loadAssigneesFailed', 'Failed to load assignees')
+              translate('tasks.itemActions.loadAssigneesFailed', 'Couldn’t load assignees')
           )
         }
         setProjectAssignableUsers(result.users ?? [])
@@ -121,7 +121,7 @@ export function useMobileTasksProjectMetadataLoading(model: ProjectDetailLoading
           setProjectAssignableUsersError(
             err instanceof Error
               ? err.message
-              : translate('tasks.itemActions.loadAssigneesFailed', 'Failed to load assignees')
+              : translate('tasks.itemActions.loadAssigneesFailed', 'Couldn’t load assignees')
           )
         }
       })
@@ -169,7 +169,7 @@ export function useMobileTasksProjectMetadataLoading(model: ProjectDetailLoading
         if (!result.ok) {
           throw new Error(
             result.error?.message ??
-              translate('tasks.projectBoard.loadIssueTypesFailed', 'Failed to load issue types')
+              translate('tasks.projectBoard.loadIssueTypesFailed', 'Couldn’t load issue types')
           )
         }
         // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the schema requires the `id` the issue-type write sends and types `name`; `color` and `description` are declared non-nullable by GitHubIssueType but absent from the recorded reply, so requiring them would drop a row main renders.
@@ -180,7 +180,7 @@ export function useMobileTasksProjectMetadataLoading(model: ProjectDetailLoading
           setProjectIssueTypesError(
             err instanceof Error
               ? err.message
-              : translate('tasks.projectBoard.loadIssueTypesFailed', 'Failed to load issue types')
+              : translate('tasks.projectBoard.loadIssueTypesFailed', 'Couldn’t load issue types')
           )
         }
       })

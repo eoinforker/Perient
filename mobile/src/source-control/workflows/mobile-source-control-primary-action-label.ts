@@ -8,7 +8,7 @@ export function getMobilePrimaryActionLabel(
   t: Translate
 ): string {
   if (decision.requiresForceWithLease) {
-    return t('sourceControl.primaryAction.forcePush', 'Force Push')
+    return t('sourceControl.primaryAction.forcePush', 'Force push')
   }
   switch (decision.kind) {
     case 'commit':
@@ -52,7 +52,7 @@ export function getMobilePrimaryActionLabel(
     case 'sync':
       return t('sourceControl.primaryAction.sync', 'Sync')
     case 'publish':
-      return t('sourceControl.primaryAction.publishBranch', 'Publish Branch')
+      return t('sourceControl.primaryAction.publishBranch', 'Publish branch')
   }
 }
 

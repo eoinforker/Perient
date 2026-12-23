@@ -364,8 +364,7 @@ export function MobileFileExplorerPanel(props: {
     ) : rootScreen === 'empty-error' ? (
       <MobileLoadErrorState
         error={
-          rootQuery.error?.message ||
-          t('files.fileExplorerPanel.loadFailed', 'Unable to load files')
+          rootQuery.error?.message || t('files.fileExplorerPanel.loadFailed', 'Couldn’t load files')
         }
         onRetry={rootRetry}
       />

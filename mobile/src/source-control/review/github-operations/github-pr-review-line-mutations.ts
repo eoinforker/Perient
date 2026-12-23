@@ -66,6 +66,6 @@ export function fetchSetPRFileViewed(
           { prRepo: args.prRepo }
         )
       ),
-    translate('session.githubPrMutations.fileViewedFailed', 'Failed to update viewed state.')
+    translate('session.githubPrMutations.fileViewedFailed', 'Couldn’t update viewed state.')
   )
 }

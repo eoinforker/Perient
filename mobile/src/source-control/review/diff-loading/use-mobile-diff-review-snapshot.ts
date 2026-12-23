@@ -123,7 +123,7 @@ export function useMobileDiffReviewSnapshot(input: SnapshotInput) {
               message:
                 err instanceof Error
                   ? err.message
-                  : translate('session.useDiffReviewController.loadFailed', 'Unable to load review')
+                  : translate('session.useDiffReviewController.loadFailed', 'Couldn’t load review')
             })
           )
         }

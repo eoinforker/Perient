@@ -77,10 +77,10 @@ export function terminalSpecialKeyAccessibilityLabel(id: string, t: Translate): 
 
 const TRANSLATED_ACCESSORY_KEY_ACCESSIBILITY_LABELS: Record<string, (t: Translate) => string> = {
   delete: forwardDeleteLabel,
-  arrowUp: (t) => t('terminal.keyDefinitions.accessoryArrowUp', 'Arrow Up'),
-  arrowDown: (t) => t('terminal.keyDefinitions.accessoryArrowDown', 'Arrow Down'),
-  arrowLeft: (t) => t('terminal.keyDefinitions.accessoryArrowLeft', 'Arrow Left'),
-  arrowRight: (t) => t('terminal.keyDefinitions.accessoryArrowRight', 'Arrow Right'),
+  arrowUp: (t) => t('terminal.keyDefinitions.accessoryArrowUp', 'Arrow up'),
+  arrowDown: (t) => t('terminal.keyDefinitions.accessoryArrowDown', 'Arrow down'),
+  arrowLeft: (t) => t('terminal.keyDefinitions.accessoryArrowLeft', 'Arrow left'),
+  arrowRight: (t) => t('terminal.keyDefinitions.accessoryArrowRight', 'Arrow right'),
   ctrlC: (t) => t('terminal.keyDefinitions.interruptTerminal', 'Interrupt terminal'),
   ctrlD: (t) => t('terminal.keyDefinitions.sendEof', 'Send EOF'),
   ctrlL: (t) => t('terminal.keyDefinitions.clearScreen', 'Clear screen'),

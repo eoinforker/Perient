@@ -192,7 +192,7 @@ export function WorkspaceRepoPicker({
       <ListRow
         leading={leading}
         wrapTitle
-        title={t('workspaceRepos.load', 'Could not load repos. Creating uses project defaults.')}
+        title={t('workspaceRepos.load', 'Couldn’t load repos. Creating uses project defaults.')}
         value={t('workspaceRepos.retry', 'Retry')}
         disabled={disabled}
         onPress={() => void selection.load()}

@@ -102,7 +102,7 @@ const unconfirmedMessage = (agent: TuiAgent): string =>
   )
 
 const failedMessage = (agent: TuiAgent): string =>
-  translate('chat.agentSession.launchFailed', 'Could not open {{agent}} chat.', {
+  translate('chat.agentSession.launchFailed', 'Couldn’t open {{agent}} chat.', {
     agent: TUI_AGENT_DISPLAY_NAMES[agent]
   })
 

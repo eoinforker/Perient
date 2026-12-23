@@ -298,7 +298,7 @@ export function useMobileTasksWorkspaceCreateActions(model: WorkspaceSshStateMod
         setError(
           err instanceof Error
             ? err.message
-            : translate('tasks.worktreeCreateRetry.createFailed', 'Failed to create workspace')
+            : translate('tasks.worktreeCreateRetry.createFailed', 'Couldn’t create workspace')
         )
       } finally {
         setCreatingKey(null)

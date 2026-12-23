@@ -134,7 +134,7 @@ export function MobileFolderSourceControlPanel({
     ) : folder === null ? (
       <MobileStateView
         icon={GitBranch}
-        title={t('sourceControl.panel.unavailableTitle', 'Source Control Unavailable')}
+        title={t('sourceControl.panel.unavailableTitle', 'Source control isn’t available')}
       />
     ) : worktrees.length === 0 ? (
       <MobileFolderEmptyState

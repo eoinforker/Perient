@@ -83,8 +83,7 @@ export function folderState(
     case 'empty-error':
       return {
         entries: [],
-        error:
-          read.error?.message || t('files.fileExplorerPanel.loadFailed', 'Unable to load files')
+        error: read.error?.message || t('files.fileExplorerPanel.loadFailed', 'Couldn’t load files')
       }
     case 'empty-connecting':
     case 'empty-offline':

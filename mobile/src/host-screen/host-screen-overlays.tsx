@@ -208,7 +208,7 @@ export function HostScreenOverlays({ controller }: { controller: HostScreenContr
 
         <ConfirmModal
           visible={!controller.hidden && actions.archiveHookFailure != null}
-          title={t('hostScreen.hostScreenOverlays.deleteFailed', 'Failed to delete "{{name}}"', {
+          title={t('hostScreen.hostScreenOverlays.deleteFailed', 'Couldn’t delete "{{name}}"', {
             name:
               actions.archiveHookFailure?.item.displayName || actions.archiveHookFailure?.item.repo
           })}
@@ -223,7 +223,7 @@ export function HostScreenOverlays({ controller }: { controller: HostScreenContr
           visible={
             !controller.hidden && actions.deleteFailure != null && !actions.deleteFailure.hostUpdate
           }
-          title={t('hostScreen.hostScreenOverlays.deleteFailed', 'Failed to delete "{{name}}"', {
+          title={t('hostScreen.hostScreenOverlays.deleteFailed', 'Couldn’t delete "{{name}}"', {
             name: actions.deleteFailure?.item.displayName || actions.deleteFailure?.item.repo
           })}
           message={actions.deleteFailure?.message}

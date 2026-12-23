@@ -231,7 +231,7 @@ export function useMobilePrTab(input: Input) {
             ? err.message
             : translate(
                 'pullRequest.prActionsSection.unlinkFailed',
-                'Failed to unlink pull request.'
+                'Couldn’t unlink pull request.'
               )
       })
     } finally {

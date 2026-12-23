@@ -37,7 +37,7 @@ const VIEWERS: Record<
     hostOutdated: 'native_pdf_host_outdated',
     noViewerMessage: () =>
       translate('files.pdfPreview.noViewer', 'No app on this phone can open PDFs'),
-    failedMessage: () => translate('files.pdfPreview.openFailed', 'Unable to open this PDF')
+    failedMessage: () => translate('files.pdfPreview.openFailed', 'Couldn’t open this PDF')
   },
   office: {
     granted: (verbs) => verbs.canOpenDocuments,
@@ -48,7 +48,7 @@ const VIEWERS: Record<
     noViewerMessage: () =>
       translate('files.documentPreview.noViewer', 'No app on this phone can open this document'),
     failedMessage: () =>
-      translate('files.documentPreview.openFailed', 'Unable to open this document')
+      translate('files.documentPreview.openFailed', 'Couldn’t open this document')
   }
 }
 

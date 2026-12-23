@@ -82,7 +82,7 @@ export function useMobileTasksLinearItemActions<
         const result = linearIssueCommentWrite.interpret(reply)
         if (result.ok === false) {
           throw new Error(
-            result.error ?? translate('tasks.itemActions.addCommentFailed', 'Failed to add comment')
+            result.error ?? translate('tasks.itemActions.addCommentFailed', 'Couldn’t add comment')
           )
         }
         clearDraft()
@@ -114,7 +114,7 @@ export function useMobileTasksLinearItemActions<
         setError(
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.addLinearCommentFailed', 'Failed to add Linear comment')
+            : translate('tasks.itemActions.addLinearCommentFailed', 'Couldn’t add Linear comment')
         )
       } finally {
         finish()
@@ -154,7 +154,7 @@ export function useMobileTasksLinearItemActions<
             ? err.message
             : translate(
                 'tasks.itemActions.loadLinearSubIssueFailed',
-                'Failed to load Linear sub-issue'
+                'Couldn’t load Linear sub-issue'
               )
         )
       } finally {
@@ -194,7 +194,7 @@ export function useMobileTasksLinearItemActions<
         if (result.ok === false || !result.id || !result.identifier) {
           throw new Error(
             result.error ??
-              translate('tasks.itemActions.createSubIssueFailed', 'Failed to create sub-issue')
+              translate('tasks.itemActions.createSubIssueFailed', 'Couldn’t create sub-issue')
           )
         }
         const child: LinearIssueChild = {
@@ -221,7 +221,7 @@ export function useMobileTasksLinearItemActions<
             ? err.message
             : translate(
                 'tasks.itemActions.createLinearSubIssueFailed',
-                'Failed to create Linear sub-issue'
+                'Couldn’t create Linear sub-issue'
               )
         )
       } finally {

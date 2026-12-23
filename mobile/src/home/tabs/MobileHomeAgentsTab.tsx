@@ -1,4 +1,5 @@
 import { CheckCheck, Ellipsis, SquareTerminal, Trash2 } from 'lucide-react-native'
+import { MobileHomeOffline } from './MobileHomeOffline'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react'
 import { View, type HostInstance } from 'react-native'
 import {
@@ -256,13 +257,7 @@ export function MobileHomeAgentsTab(props: {
       return awaitingDesktop ? (
         <MobileStateView loading title={t('homeSessions.loading', 'Loading sessions…')} />
       ) : (
-        <AgentsEmpty
-          title={t('agents.list.noComputerTitle', 'No computer connected')}
-          message={t(
-            'homeSessions.noComputerBody',
-            'Sessions show up here once a computer connects.'
-          )}
-        />
+        <MobileHomeOffline data={data} />
       )
     }
     return (

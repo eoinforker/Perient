@@ -150,7 +150,7 @@ export function useCodexResetCreditAction({
         onNotice({
           title: translate(
             'components.useCodexResetCreditAction.resetFailed',
-            'Could not reset rate limits'
+            'Couldn’t reset rate limits'
           ),
           message: error instanceof Error ? error.message : String(error)
         })

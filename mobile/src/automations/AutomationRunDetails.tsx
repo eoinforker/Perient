@@ -114,7 +114,7 @@ export function AutomationRunDetails(props: {
         setError(
           t(
             'automations.mobile.couldNotVerifyTheOriginalAgentPaneReconnectAndTryAgain',
-            'Could not verify the original agent pane. Reconnect and try again.'
+            'Couldn’t verify the original agent pane. Reconnect and try again.'
           )
         )
         return
@@ -144,7 +144,7 @@ export function AutomationRunDetails(props: {
         setError(
           t(
             'automations.mobile.couldNotVerifyTheOriginalAgentPaneReconnectAndTryAgain',
-            'Could not verify the original agent pane. Reconnect and try again.'
+            'Couldn’t verify the original agent pane. Reconnect and try again.'
           )
         )
       }

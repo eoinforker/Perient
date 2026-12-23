@@ -51,7 +51,7 @@ export async function applyMobileHostedReviewRemotePrerequisite(
         { worktree, publish: true },
         translate(
           'sourceControl.hostedReviewRemotePrerequisite.publishFailed',
-          'Failed to publish branch'
+          'Couldn’t publish branch'
         )
       )
       break
@@ -62,7 +62,7 @@ export async function applyMobileHostedReviewRemotePrerequisite(
         { worktree },
         translate(
           'sourceControl.hostedReviewRemotePrerequisite.pushFailed',
-          'Failed to push commits'
+          'Couldn’t push commits'
         )
       )
       break
@@ -73,7 +73,7 @@ export async function applyMobileHostedReviewRemotePrerequisite(
         { worktree, forceWithLease: true },
         translate(
           'sourceControl.hostedReviewRemotePrerequisite.forcePushFailed',
-          'Failed to force push with lease'
+          'Couldn’t force push with lease'
         )
       )
       break

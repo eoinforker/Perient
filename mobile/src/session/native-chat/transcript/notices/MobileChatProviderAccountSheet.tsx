@@ -187,7 +187,7 @@ function MobileChatProviderAccountSheet({
     }
     requestProviderAccountSelect(client, snapshot, provider, accountId || null).catch(
       (e: unknown) => {
-        const title = t('accounts.screen.switchFailed', 'Could not switch account')
+        const title = t('accounts.screen.switchFailed', 'Couldn’t switch account')
         const message = hostRpcErrorText(e, t)
         onToast(message ? `${title}. ${message}` : title)
       }

@@ -122,7 +122,7 @@ export function previewError(message: string): MobileFilePreviewResult {
       status: 'error',
       message: translate(
         'files.filePreviewResponse.filesystemUnreachable',
-        'Unable to reach the desktop filesystem'
+        'Couldn’t reach the files on your computer'
       ),
       reconnect: true
     }
@@ -141,7 +141,7 @@ export function previewError(message: string): MobileFilePreviewResult {
   }
   return {
     status: 'error',
-    message: translate('files.filePreviewResponse.loadFailed', 'Unable to load preview'),
+    message: translate('files.filePreviewResponse.loadFailed', 'Couldn’t load preview'),
     reconnect: false
   }
 }
@@ -216,7 +216,7 @@ function normalizeTextPreviewResult(
   result: unknown
 ): MobileFilePreviewResult {
   if (!result || typeof result !== 'object') {
-    return previewError('Unable to load preview')
+    return previewError('Couldn’t load preview')
   }
   const preview = result as {
     content?: unknown
@@ -228,7 +228,7 @@ function normalizeTextPreviewResult(
     return previewError('binary_file')
   }
   if (typeof preview.content !== 'string') {
-    return previewError('Unable to load preview')
+    return previewError('Couldn’t load preview')
   }
   const kind = textKindForPreviewPath(relativePath)
   if (preview.content.length === 0) {
@@ -257,5 +257,5 @@ function textKindForPreviewPath(relativePath: string): MobileFilePreviewTextKind
 export function saveErrorMessageFromPreviewResult(result: MobileFilePreviewResult): string {
   return result.status === 'error' || result.status === 'waiting'
     ? result.message
-    : translate('files.filePreviewScreen.saveFailed', 'Unable to save file')
+    : translate('files.filePreviewScreen.saveFailed', 'Couldn’t save file')
 }

@@ -92,5 +92,5 @@ export async function runReviewedCreatedSetup(
 }
 
 export function createdSetupRunFailed(): CreatedWorkspaceWarning {
-  return { text: translate('newWorkspace.createdSetupReview.runFailed', 'Could not start setup.') }
+  return { text: translate('newWorkspace.createdSetupReview.runFailed', 'Couldn’t start setup.') }
 }

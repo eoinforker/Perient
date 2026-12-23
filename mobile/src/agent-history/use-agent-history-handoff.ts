@@ -142,7 +142,7 @@ export function useAgentHistoryHandoff(args: {
         fail(
           error instanceof Error
             ? error.message
-            : t('agentHistory.handoff.launchFailed', 'Could not start a new session.')
+            : t('agentHistory.handoff.launchFailed', 'Couldn’t start a new session.')
         )
       } finally {
         setBusySessionId(null)

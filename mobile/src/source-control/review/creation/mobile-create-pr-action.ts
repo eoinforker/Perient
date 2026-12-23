@@ -47,7 +47,7 @@ function hiddenAction(
 ): Omit<MobileCreatePrAction, 'reviewLabel'> {
   return {
     visible: false,
-    label: t('sourceControl.createPrAction.createPullRequest', 'Create Pull Request'),
+    label: t('sourceControl.createPrAction.createPullRequest', 'Create pull request'),
     disabled: true,
     loading: false,
     pushFirst: false,

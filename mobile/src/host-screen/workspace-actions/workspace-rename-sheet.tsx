@@ -58,7 +58,7 @@ export function WorkspaceRenameSheet({
 
   return (
     <TextInputSheetContent
-      title={t('hostScreen.workspaceRenameSheet.title', 'Rename Workspace')}
+      title={t('hostScreen.workspaceRenameSheet.title', 'Rename workspace')}
       message={hint}
       placeholder={automaticName}
       selectTextOnFocus

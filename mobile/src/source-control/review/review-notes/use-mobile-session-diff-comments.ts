@@ -116,7 +116,7 @@ export function useMobileSessionDiffComments(scope: MobileSessionDocumentReaders
           )
           const saved = interpretOrThrowRefusalMessage(
             () => sessionWorktreeNotesWrite.interpret(response),
-            translate('session.useDiffComments.saveNotesFailed', 'Failed to save review notes')
+            translate('session.useDiffComments.saveNotesFailed', 'Couldn’t save review notes')
           )
           sync.pending = sync.pending.filter((pending) => pending !== save)
           sync.host =
@@ -174,7 +174,7 @@ export function useMobileSessionDiffComments(scope: MobileSessionDocumentReaders
         showToast(
           err instanceof Error
             ? err.message
-            : translate('session.useDiffComments.saveNoteFailed', 'Failed to save note'),
+            : translate('session.useDiffComments.saveNoteFailed', 'Couldn’t save note'),
           1600
         )
         return false
@@ -204,7 +204,7 @@ export function useMobileSessionDiffComments(scope: MobileSessionDocumentReaders
         showToast(
           err instanceof Error
             ? err.message
-            : translate('session.useDiffComments.deleteNoteFailed', 'Failed to delete note'),
+            : translate('session.useDiffComments.deleteNoteFailed', 'Couldn’t delete note'),
           1600
         )
       } finally {

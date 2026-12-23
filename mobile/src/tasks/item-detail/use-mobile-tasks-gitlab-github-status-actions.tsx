@@ -80,7 +80,7 @@ export function useMobileTasksGitlabGithubStatusActions<
         if (updated.ok === false) {
           throw new Error(
             updated.error ??
-              translate('tasks.itemActions.updateGitLabItemFailed', 'Failed to update GitLab item')
+              translate('tasks.itemActions.updateGitLabItemFailed', 'Couldn’t update GitLab item')
           )
         }
         if (!isOtherItemOpen(item)) {
@@ -93,10 +93,7 @@ export function useMobileTasksGitlabGithubStatusActions<
           setError(
             err instanceof Error
               ? err.message
-              : translate(
-                  'tasks.itemActions.updateGitLabItemFailed',
-                  'Failed to update GitLab item'
-                )
+              : translate('tasks.itemActions.updateGitLabItemFailed', 'Couldn’t update GitLab item')
           )
         }
       } finally {
@@ -143,10 +140,7 @@ export function useMobileTasksGitlabGithubStatusActions<
         if (result.ok === false) {
           throw new Error(
             result.error ??
-              translate(
-                'tasks.itemActions.updateGitHubIssueFailed',
-                'Failed to update GitHub issue'
-              )
+              translate('tasks.itemActions.updateGitHubIssueFailed', 'Couldn’t update GitHub issue')
           )
         }
 
@@ -228,10 +222,7 @@ export function useMobileTasksGitlabGithubStatusActions<
         setError(
           err instanceof Error
             ? err.message
-            : translate(
-                'tasks.itemActions.updateGitHubIssueFailed',
-                'Failed to update GitHub issue'
-              )
+            : translate('tasks.itemActions.updateGitHubIssueFailed', 'Couldn’t update GitHub issue')
         )
       } finally {
         finish()

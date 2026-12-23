@@ -5,7 +5,7 @@ import { translate, type Translate } from '../i18n/mobile-i18n'
 export const FLOATING_WORKSPACE_WORKTREE_ID = 'global-floating-terminal'
 
 export function getFloatingWorkspaceTitle(t: Translate): string {
-  return t('session.floatingWorkspace.title', 'Floating Workspace')
+  return t('session.floatingWorkspace.title', 'Floating workspace')
 }
 
 export function isFloatingWorkspaceWorktreeId(worktreeId: string | null | undefined): boolean {

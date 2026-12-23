@@ -54,7 +54,7 @@ export function mobileChatForkRefusalMessage(agentName: string, code: string): s
               )
   return translate(
     'session.chatForkFeedback.openFailedWithGuidance',
-    'Could not open {{agentName}} in a new CLI. {{guidance}}',
+    'Couldn’t open {{agentName}} in a new CLI. {{guidance}}',
     { agentName, guidance }
   )
 }
@@ -70,7 +70,7 @@ export function mobileChatForkRequestFailureMessage(agentName: string, error: un
       )
     : translate(
         'session.chatForkFeedback.openFailed',
-        'Could not open {{agentName}} in a new CLI. Check the chat and computer settings, then try again.',
+        'Couldn’t open {{agentName}} in a new CLI. Check the chat and computer settings, then try again.',
         { agentName }
       )
 }

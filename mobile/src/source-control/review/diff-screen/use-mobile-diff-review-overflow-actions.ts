@@ -39,7 +39,7 @@ export function useMobileDiffReviewOverflowActions(
         : []),
       {
         id: 'addFileNote',
-        label: t('components.diffReviewDrawers.addFileNote', 'Add File Note'),
+        label: t('components.diffReviewDrawers.addFileNote', 'Add file note'),
         icon: MessageSquarePlus,
         disabled: !item || item.scope === 'commit',
         // The note composer is a sheet; iOS can't present it over the menu.
@@ -56,7 +56,7 @@ export function useMobileDiffReviewOverflowActions(
       },
       {
         id: 'sendUnsentNotes',
-        label: t('components.diffReviewDrawers.sendUnsentNotes', 'Send Unsent Notes'),
+        label: t('components.diffReviewDrawers.sendUnsentNotes', 'Send unsent notes'),
         icon: Send,
         disabled: controller.unsentComments.length === 0,
         // Send Notes is a sheet; iOS can't present it over the menu.
@@ -65,7 +65,7 @@ export function useMobileDiffReviewOverflowActions(
       },
       {
         id: 'clearSentNotes',
-        label: t('components.diffReviewDrawers.clearSentNotes', 'Clear Sent Notes'),
+        label: t('components.diffReviewDrawers.clearSentNotes', 'Clear sent notes'),
         icon: Trash2,
         disabled:
           controller.screenState.kind !== 'ready' ||
@@ -81,8 +81,8 @@ export function useMobileDiffReviewOverflowActions(
             {
               id: 'pullRequest',
               label: isGitLab
-                ? t('components.diffReviewDrawers.mergeRequest', 'Merge Request')
-                : t('components.diffReviewDrawers.pullRequest', 'Pull Request'),
+                ? t('components.diffReviewDrawers.mergeRequest', 'Merge request')
+                : t('components.diffReviewDrawers.pullRequest', 'Pull request'),
               icon: ListChecks,
               closeBeforePress: true,
               onPress: () => controller.openPRSidebar()
@@ -93,7 +93,7 @@ export function useMobileDiffReviewOverflowActions(
         ? [
             {
               id: 'openInSession',
-              label: t('components.diffReviewDrawers.openInSession', 'Open in Session'),
+              label: t('components.diffReviewDrawers.openInSession', 'Open in session'),
               icon: FileText,
               disabled: !item || item.scope === 'branch' || item.scope === 'commit',
               onPress: () => void controller.openInSession()
