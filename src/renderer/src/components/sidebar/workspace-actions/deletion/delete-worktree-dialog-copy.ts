@@ -90,6 +90,7 @@ export function getDeleteWorktreeDialogCopy(
     worktreeCount: number
     folderWorkspaceDeleteCount: number
     isFolderWorkspaceDelete: boolean
+    isCloudComputer?: boolean
     hasTaskFolder?: boolean
   },
   t: Translate = translate
@@ -104,21 +105,26 @@ export function getDeleteWorktreeDialogCopy(
       : 'break-all font-medium text-foreground',
     description: args.hasTaskFolder
       ? taskDeletionDescription(args.isBatchDelete, t)
-      : args.isBatchDelete
-        ? getBatchDeleteDescription(
-            args.worktreeCount,
-            getDeleteRemovalScope(args.worktreeCount, args.folderWorkspaceDeleteCount),
-            t
+      : args.isCloudComputer
+        ? t(
+            'cloudComputer.delete.workspaceDescription',
+            'Deletes this workspace’s cloud computer and every file on it. Push anything you want to keep first.'
           )
-        : args.isFolderWorkspaceDelete
-          ? t(
-              'auto.components.sidebar.DeleteWorktreeDialog.removeSingleFolderFromCeruden',
-              'Removes it from Ceruden. The folder on disk is kept.'
+        : args.isBatchDelete
+          ? getBatchDeleteDescription(
+              args.worktreeCount,
+              getDeleteRemovalScope(args.worktreeCount, args.folderWorkspaceDeleteCount),
+              t
             )
-          : t(
-              'auto.components.sidebar.DeleteWorktreeDialog.deleteSingleWorktreeAndBranch',
-              'Deletes this workspace from disk. Merged branches are deleted too.'
-            ),
+          : args.isFolderWorkspaceDelete
+            ? t(
+                'auto.components.sidebar.DeleteWorktreeDialog.removeSingleFolderFromCeruden',
+                'Removes it from Ceruden. The folder on disk is kept.'
+              )
+            : t(
+                'auto.components.sidebar.DeleteWorktreeDialog.deleteSingleWorktreeAndBranch',
+                'Deletes this workspace from disk. Merged branches are deleted too.'
+              ),
     mainWorktreeBlocker: args.isFolderWorkspaceDelete
       ? t(
           'auto.components.sidebar.DeleteWorktreeDialog.removeFolderProjectInstead',

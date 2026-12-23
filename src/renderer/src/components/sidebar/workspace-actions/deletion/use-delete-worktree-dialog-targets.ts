@@ -4,6 +4,7 @@ import {
   composeWorktreeHostIdentity,
   getWorktreeHostIdentity
 } from '../../../../../../shared/worktree/host-qualified-identity'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { WorktreeDeleteIdentity } from './worktree-delete-request'
 
 export function useDeleteWorktreeDialogTargets(args: {
@@ -11,7 +12,7 @@ export function useDeleteWorktreeDialogTargets(args: {
   worktreeDeleteIdentities: readonly WorktreeDeleteIdentity[]
   worktreeId: string
   worktreeIds: readonly string[]
-}): { worktree: Worktree | null; worktrees: Worktree[] } {
+}): { worktree: Worktree | null; worktrees: Worktree[]; isCloudComputer: boolean } {
   const { allWorktrees, worktreeDeleteIdentities, worktreeId, worktreeIds } = args
   const worktree = useMemo(() => {
     if (!worktreeId) {
@@ -39,5 +40,9 @@ export function useDeleteWorktreeDialogTargets(args: {
     const selected = new Set(worktreeIds)
     return allWorktrees.filter((item) => selected.has(item.id))
   }, [allWorktrees, worktreeDeleteIdentities, worktreeIds])
-  return { worktree, worktrees }
+  const isCloudComputer = useAppStoreKey(
+    'ephemeralVmRuntimesByWorkspaceId',
+    (runtimes) => worktreeIds.length === 1 && runtimes[worktreeId]?.removal === 'cloud-computer'
+  )
+  return { worktree, worktrees, isCloudComputer }
 }
