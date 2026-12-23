@@ -1,5 +1,5 @@
 // End-to-end journey: current desktop paired to the pinned released server
-// (`CERUDEN_CROSS_VERSION_PACKAGED_EXECUTABLE`, without `layout.remoteClient.v1` or `layout.intents.v1`).
+// (`CERUDEN_CROSS_VERSION_PACKAGED_EXECUTABLE`, which publishes its layouts).
 // Covers connect, list workspaces, open terminals and type, reorder/split/close panes and tabs,
 // editor and browser tabs, sleep/wake, server restart and reconnect, and desktop restart and restore.
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -22,6 +22,7 @@ import {
   PACKAGED_EXECUTABLE_ENV
 } from './helpers/packaged-old-ceruden'
 import { isFrameDrawn } from './helpers/paired-desktop-server-layout'
+import { waitForEditorTabId } from './helpers/opened-editor-tab'
 import { waitForWorktree } from './helpers/paired-desktop-server-terminal-tab'
 import {
   launchPairedElectronClient,
@@ -97,7 +98,10 @@ async function readHostTerminalTabOrder(
   worktree: string
 ): Promise<string[]> {
   const listed = await readSessionTabs(host.client, worktree)
-  return (listed.tabGroups?.[0]?.tabOrder ?? []).filter((parentTabId) => parentTabId.length > 0)
+  const terminalTabIds = new Set(
+    listed.tabs.flatMap((tab) => (tab.type === 'terminal' ? [tab.parentTabId] : []))
+  )
+  return (listed.tabGroups?.[0]?.tabOrder ?? []).filter((tabId) => terminalTabIds.has(tabId))
 }
 
 async function createTerminalTabOnDesktop(page: Page, expectedTabs: number): Promise<void> {
@@ -397,8 +401,8 @@ test.describe('paired current desktop on released server: end-to-end journey', (
       }, desktop.environmentId)
       expect(status, 'Paired desktop could not read released server status').not.toBeNull()
       const capabilities = status?.capabilities ?? []
-      expect(capabilities).not.toContain(LAYOUT_INTENTS_RUNTIME_CAPABILITY)
-      expect(capabilities).not.toContain(LAYOUT_REMOTE_CLIENT_CAPABILITY)
+      expect(capabilities).toContain(LAYOUT_INTENTS_RUNTIME_CAPABILITY)
+      expect(capabilities).toContain(LAYOUT_REMOTE_CLIENT_CAPABILITY)
 
       // 3. List both workspaces, observe workspace two rendered (tab + pane), then switch to workspace one.
       const [worktreeId1, worktreeId2] = await waitForWorkspacesListed(desktop.page, [
@@ -433,7 +437,7 @@ test.describe('paired current desktop on released server: end-to-end journey', (
         timeout: 30_000
       })
       await expect(desktop.page.locator(PANE)).toHaveCount(1, { timeout: 60_000 })
-      expect(await isFrameDrawn(desktop, worktreeId1)).not.toBe(true)
+      expect(await isFrameDrawn(desktop, worktreeId1)).toBe(true)
 
       // 4. Type once into the host-created terminal, then open two more terminal tabs and type once into one.
       const tabA = (await readDomTabIds(desktop.page))[0]!
@@ -577,11 +581,10 @@ test.describe('paired current desktop on released server: end-to-end journey', (
             language: 'markdown',
             mode: 'edit'
           })
-          const editorTabId =
-            (window.__store!.getState().unifiedTabsByWorktree[worktreeId] ?? []).find(
-              (tab) => tab.entityId === fileId
-            )?.id ?? null
-          return { fileId, editorTabId }
+          if (typeof fileId !== 'string') {
+            throw new Error('A paired editor open must settle synchronously')
+          }
+          return { fileId }
         },
         {
           filePath: editorFilePath,
@@ -590,7 +593,7 @@ test.describe('paired current desktop on released server: end-to-end journey', (
           environmentId: desktop.environmentId
         }
       )
-      expect(openedEditor.editorTabId).not.toBeNull()
+      const editorTabId = await waitForEditorTabId(desktop.page, worktreeId1, openedEditor.fileId)
       await expect(desktop.page.getByText(editorBody)).toBeVisible({
         timeout: 30_000
       })
@@ -604,7 +607,7 @@ test.describe('paired current desktop on released server: end-to-end journey', (
           expect.arrayContaining([
             { id: tabC, kind: 'terminal', entityId: tabC },
             { id: tabA, kind: 'terminal', entityId: tabA },
-            { id: openedEditor.editorTabId!, kind: 'editor', entityId: openedEditor.fileId }
+            { id: editorTabId, kind: 'editor', entityId: openedEditor.fileId }
           ])
         )
 
@@ -671,7 +674,7 @@ test.describe('paired current desktop on released server: end-to-end journey', (
           expect.arrayContaining([
             { id: tabC, kind: 'terminal', entityId: tabC },
             { id: tabA, kind: 'terminal', entityId: tabA },
-            { id: openedEditor.editorTabId!, kind: 'editor', entityId: openedEditor.fileId },
+            { id: editorTabId, kind: 'editor', entityId: openedEditor.fileId },
             expect.objectContaining({ kind: 'browser', entityId: browserTabId })
           ])
         )
@@ -822,7 +825,8 @@ test.describe('paired current desktop on released server: end-to-end journey', (
         expectedMarker: 'RELEASED_RESTORE_25',
         expectedPtyId: postWakeLeafToPty[leafA]
       })
-      expect(await readLeafToPtyMap(host, worktree1)).toEqual(postWakeLeafToPty)
+      // Relaunch opens the first tab, not the last one used, so slept tab C may wake its own shell.
+      expect(await readLeafToPtyMap(host, worktree1)).toMatchObject(postWakeLeafToPty)
       expect(await readHostTerminalTabOrder(host, worktree1)).toEqual(postWakeHostTabOrder)
 
       expect(pageErrors, 'Paired desktop emitted uncaught page errors').toEqual([])

@@ -42,6 +42,7 @@ import {
   isFrameDrawn,
   readServerLayout
 } from './helpers/paired-desktop-server-layout'
+import { waitForEditorTabId } from './helpers/opened-editor-tab'
 import { openTab, waitForWorktree } from './helpers/paired-desktop-server-terminal-tab'
 import {
   launchPairedElectronClient,
@@ -267,8 +268,8 @@ test.describe('paired-server upgrade handover and offline relaunch', () => {
     let client: PairedElectronClient | null = null
     try {
       const oldStatus = await host.client.call<{ capabilities?: string[] }>('status.get')
-      expect(oldStatus.result.capabilities ?? []).not.toContain(LAYOUT_INTENTS_RUNTIME_CAPABILITY)
-      expect(oldStatus.result.capabilities ?? []).not.toContain(LAYOUT_REMOTE_CLIENT_CAPABILITY)
+      expect(oldStatus.result.capabilities ?? []).toContain(LAYOUT_INTENTS_RUNTIME_CAPABILITY)
+      expect(oldStatus.result.capabilities ?? []).toContain(LAYOUT_REMOTE_CLIENT_CAPABILITY)
 
       const added = await host.client.call<{ repo: { id: string } }>('repo.add', {
         path: testRepoPath,
@@ -294,7 +295,7 @@ test.describe('paired-server upgrade handover and offline relaunch', () => {
       const desktop = client
       await waitForDesktopWorktree(desktop.page, worktreeId)
       await openTab(desktop, worktreeId, webTabId)
-      expect(await isFrameDrawn(desktop, worktreeId)).not.toBe(true)
+      expect(await isFrameDrawn(desktop, worktreeId)).toBe(true)
 
       // Create desktop-only editor (with unsaved draft) and desktop-only browser tab on the old server.
       const desktopOnly = await desktop.page.evaluate(
@@ -313,17 +314,13 @@ test.describe('paired-server upgrade handover and offline relaunch', () => {
           }
           state.setEditorDraft(fileId, draft)
           state.markFileDirty(fileId, true)
-          const editorTabId =
-            (window.__store!.getState().unifiedTabsByWorktree[worktreeId] ?? []).find(
-              (tab) => tab.entityId === fileId
-            )?.id ?? null
           const browserTab = window
             .__store!.getState()
             .createBrowserTab(worktreeId, 'about:blank', {
               browserRuntimeEnvironmentId: null,
               title: 'handover-own-browser'
             })
-          return { fileId, editorTabId, browserTabId: browserTab.id }
+          return { fileId, browserTabId: browserTab.id }
         },
         {
           filePath: editorFilePath,
@@ -333,7 +330,7 @@ test.describe('paired-server upgrade handover and offline relaunch', () => {
           environmentId: desktop.environmentId
         }
       )
-      expect(desktopOnly.editorTabId).not.toBeNull()
+      await waitForEditorTabId(desktop.page, worktreeId, desktopOnly.fileId)
       await flushDesktopSession(desktop.page)
 
       // Upgrade: restart the same server data dir on the current build.
@@ -365,6 +362,8 @@ test.describe('paired-server upgrade handover and offline relaunch', () => {
         true
       )
 
+      // The browser tab opened last stays in front across the upgrade.
+      await openTab(desktop, worktreeId, webTabId)
       await typeIntoPane(desktop.page, webTabId, created.leafId, 'UPGRADE_LIVE_ECHO')
       await expect
         .poll(() => readPairedPaneContent(desktop.page, webTabId), { timeout: 30_000 })
@@ -429,16 +428,14 @@ test.describe('paired-server upgrade handover and offline relaunch', () => {
       // Downgrade: restart the same server data dir back on the released binary.
       await host.restart()
       const downgradedStatus = await host.client.call<{ capabilities?: string[] }>('status.get')
-      expect(downgradedStatus.result.capabilities ?? []).not.toContain(
-        LAYOUT_REMOTE_CLIENT_CAPABILITY
-      )
+      expect(downgradedStatus.result.capabilities ?? []).toContain(LAYOUT_REMOTE_CLIENT_CAPABILITY)
 
       await expect
         .poll(() => isFrameDrawn(desktop, worktreeId), {
           timeout: 60_000,
-          message: 'Desktop never exited pure-client frame mode after server downgrade'
+          message: 'Desktop never drew the server layout after server downgrade'
         })
-        .not.toBe(true)
+        .toBe(true)
 
       await proveSameLivePty(
         async <TResult>(method: string, params: unknown) =>
