@@ -56,8 +56,10 @@ function Catalog({
   onSelectRegistry,
   onCustom,
   onManage,
-  onClose
+  onClose,
+  title
 }: {
+  title: string
   target: RuntimeClientTarget
   servers: readonly McpServerView[]
   onAdd: (entry: McpServerCatalogEntry) => void
@@ -95,7 +97,7 @@ function Catalog({
   )
   return (
     <AppsCatalogFrame
-      title={t('settings.mcpServers.add.title', 'Add an MCP server')}
+      title={title}
       added={
         <AppsAddedButton
           faces={servers.map((server) => ({
@@ -151,8 +153,11 @@ export function McpServersAddDialog({
   onOpenChange,
   onSignIn,
   onManage,
+  title: givenTitle,
   workspaces
 }: {
+  /** What setup calls it; Settings names it after its page. */
+  title?: string
   target: RuntimeClientTarget
   servers: readonly McpServerView[]
   open: boolean
@@ -237,7 +242,7 @@ export function McpServersAddDialog({
       setStep(customRegistryPackageStart(entry, pkg, serverName))
     }
   }
-  const title = t('settings.mcpServers.add.title', 'Add an MCP server')
+  const title = givenTitle ?? t('settings.mcpServers.add.title', 'Add an MCP server')
   return (
     <Dialog open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
       <DialogContent
@@ -306,6 +311,7 @@ export function McpServersAddDialog({
           </>
         ) : open ? (
           <Catalog
+            title={title}
             target={target}
             servers={servers}
             onAdd={pickEntry}
