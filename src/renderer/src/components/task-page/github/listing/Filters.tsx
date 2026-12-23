@@ -7,7 +7,7 @@ import PRFilterDropdowns, {
 } from '@/components/github/PRFilterDropdowns'
 import { filterStateLabel } from '@/components/github/PRFilterSections'
 import { RailPagePrimaryButton, RailPageRefreshButton } from '@/components/rail-page/RailPageHeader'
-import { RailPageSearch } from '@/components/rail-page/RailPageSearch'
+import { RailPageSearch, RailPageSearchClear } from '@/components/rail-page/RailPageSearch'
 import { TaskPageListBands } from '../../ListBands'
 import { TaskPageRepositoryScope } from '../../RepositoryScope'
 import { TaskPageGitHubViews } from './ModeControls'
@@ -18,7 +18,7 @@ import {
 } from '../../../../../../shared/work-items/task-github-search'
 import { getTaskPresetQuery } from '../../../../../../shared/work-items/task-preset-query'
 import { parseTaskQuery } from '../../../../../../shared/work-items/task-query'
-import { Search, X, Plus } from 'lucide-react'
+import { Search, Plus } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { resolveNewIssueOpenSeed } from '@/components/task-page/task-page-new-issue-draft'
@@ -120,6 +120,9 @@ export function TaskPageGitHubListChrome({
     getGitHubTaskKind(savedPreset, savedQuery) === activeGithubTaskKind
       ? savedQuery
       : getTaskPresetQuery(getDefaultPresetForGitHubTaskKind(activeGithubTaskKind))
+  // Clear goes back to the kind's own query, so it has nothing to do while both already hold it.
+  const clearedQuery = getTaskPresetQuery(getDefaultPresetForGitHubTaskKind(activeGithubTaskKind))
+  const canClearSearch = taskSearchInput !== clearedQuery || appliedTaskSearch !== clearedQuery
   const defaultFilters = parseTaskQuery(defaultQuery)
   const pills = getPRFilterPills(appliedTaskQuery, defaultFilters, t)
   const highlightedPreset = deriveGitHubTaskPreset(activeGithubTaskKind, appliedTaskQuery)
@@ -137,7 +140,8 @@ export function TaskPageGitHubListChrome({
     )
   )
   const views = <TaskPageGitHubViews model={model} />
-  const scope = <TaskPageRepositoryScope model={model} />
+  const hasProjects = model.taskPickerGroups.length > 0
+  const scope = hasProjects ? <TaskPageRepositoryScope model={model} /> : null
   if (model.githubMode !== 'items') {
     return <TaskPageListBands model={model} scope={scope} views={views} />
   }
@@ -275,29 +279,31 @@ export function TaskPageGitHubListChrome({
                 : undefined
             }
           />
-          <RailPagePrimaryButton
-            label={t('common.new', 'New')}
-            icon={<Plus className="size-3.5" />}
-            aria-label={t('auto.components.TaskPage.d3d0998b7d', 'New GitHub issue')}
-            disabled={!newIssueTargetRepo}
-            onClick={() => {
-              // Why: restore a non-empty draft (accidental dismissal recoverable); empty default guards a stale draft after a repo change.
-              const seed = resolveNewIssueOpenSeed({
-                draft: useAppStore.getState().newIssueDraft,
-                selectedRepoIds: selectedRepos.map((r) => r.id),
-                issueSourceForRepo: (repoId) =>
-                  effectiveIssueSource(
-                    selectedRepos.find((r) => r.id === repoId)?.issueSourcePreference
-                  )
-              })
-              setNewIssueTitle(seed.title)
-              setNewIssueBody(seed.body)
-              setNewIssueLabels(seed.labels)
-              setNewIssueAssignees(seed.assignees)
-              setNewIssueRepoId(seed.repoId)
-              setNewIssueOpen(true)
-            }}
-          />
+          {hasProjects ? (
+            <RailPagePrimaryButton
+              label={t('common.new', 'New')}
+              icon={<Plus className="size-3.5" />}
+              aria-label={t('auto.components.TaskPage.d3d0998b7d', 'New GitHub issue')}
+              disabled={!newIssueTargetRepo}
+              onClick={() => {
+                // Why: restore a non-empty draft (accidental dismissal recoverable); empty default guards a stale draft after a repo change.
+                const seed = resolveNewIssueOpenSeed({
+                  draft: useAppStore.getState().newIssueDraft,
+                  selectedRepoIds: selectedRepos.map((r) => r.id),
+                  issueSourceForRepo: (repoId) =>
+                    effectiveIssueSource(
+                      selectedRepos.find((r) => r.id === repoId)?.issueSourcePreference
+                    )
+                })
+                setNewIssueTitle(seed.title)
+                setNewIssueBody(seed.body)
+                setNewIssueLabels(seed.labels)
+                setNewIssueAssignees(seed.assignees)
+                setNewIssueRepoId(seed.repoId)
+                setNewIssueOpen(true)
+              }}
+            />
+          ) : null}
         </>
       }
       controls={
@@ -314,10 +320,7 @@ export function TaskPageGitHubListChrome({
             activeCount={pills.length}
             presets={presets}
           />
-          <RailPageSearch
-            inputRef={taskSearchInputRef}
-            hasValue={taskSearchInput !== defaultQuery && Boolean(taskSearchInput)}
-          >
+          <RailPageSearch inputRef={taskSearchInputRef} hasValue={canClearSearch}>
             <div className="relative w-full min-w-0">
               <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -331,20 +334,13 @@ export function TaskPageGitHubListChrome({
                 density="compact"
                 surface="background"
                 inset="leadingIcon"
-                adornment={taskSearchInput === defaultQuery ? 'shortcutAndClear' : 'trailing'}
+                adornment={canClearSearch ? 'trailing' : 'shortcut'}
               />
-              {taskSearchInput || appliedTaskSearch ? (
-                <button
-                  type="button"
-                  aria-label={t('auto.components.TaskPage.b797bdd7c3', 'Clear search')}
-                  onClick={handleResetGithubTaskSearch}
-                  className={cn(
-                    'absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-foreground',
-                    taskSearchInput === defaultQuery && 'right-11 @max-[40rem]/rail-page:right-2'
-                  )}
-                >
-                  <X className="size-4" />
-                </button>
+              {canClearSearch ? (
+                <RailPageSearchClear
+                  inputRef={taskSearchInputRef}
+                  onClear={handleResetGithubTaskSearch}
+                />
               ) : null}
             </div>
           </RailPageSearch>

@@ -1,3 +1,4 @@
+import { RailPageEmpty } from '@/components/rail-page/RailPageEmpty'
 import { RailPageScroll } from '@/components/rail-page/RailPage'
 import { toast } from 'sonner'
 import { activateAndRevealWorktreeWithOutcome } from '@/lib/workspace/activation/worktree-activation'
@@ -89,26 +90,21 @@ export function TaskPageJiraContent({
         <LoaderCircle className="size-5 animate-spin text-muted-foreground" />
       </div>
     ) : !jiraConnected ? (
-      <div className="mt-4 flex flex-col items-center justify-center rounded-md border border-border/50 bg-muted/50 px-6 py-14 text-center shadow-sm">
-        <JiraIcon className="mb-4 size-8 text-muted-foreground/60" />
-        <p className="text-base font-medium text-foreground">
-          {t('auto.components.TaskPage.a150c59da7', 'Connect your Jira site')}
-        </p>
-        <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-          {t(
-            'auto.components.TaskPage.b518ae6307',
-            'Browse, edit, create, and start work from Jira issues directly from here.'
-          )}
-        </p>
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-          <Button onClick={() => setJiraConnectOpen(true)}>
-            {t('auto.components.TaskPage.83bce6be5c', 'Connect Jira')}
-          </Button>
-          <Button variant="outline" onClick={() => hideTaskSource('jira', 'Jira')}>
-            {t('auto.components.TaskPage.e7115334aa', 'Hide Jira')}
-          </Button>
-        </div>
-      </div>
+      <RailPageEmpty
+        icon={JiraIcon}
+        title={t('auto.components.TaskPage.a150c59da7', 'Connect your Jira site')}
+        description={t(
+          'taskPage.empty.jiraBody',
+          'Browse, create and edit Jira issues here, and start work on one.'
+        )}
+      >
+        <Button size="sm" onClick={() => setJiraConnectOpen(true)}>
+          {t('auto.components.TaskPage.83bce6be5c', 'Connect Jira')}
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => hideTaskSource('jira', 'Jira')}>
+          {t('auto.components.TaskPage.e7115334aa', 'Hide Jira')}
+        </Button>
+      </RailPageEmpty>
     ) : (
       <div
         style={jiraListGridStyle(jiraColumns)}

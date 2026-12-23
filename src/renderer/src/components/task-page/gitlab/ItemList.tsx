@@ -31,7 +31,7 @@ export function TaskPageGitLabItemList({
     handleUseGitLabItem
   } = model
   if (selectedRepos.length === 0) {
-    return <TaskPageNoProjects />
+    return <TaskPageNoProjects canPick={model.taskPickerGroups.length > 0} />
   }
   return (
     <div className="flex min-h-0 max-h-full flex-col overflow-hidden bg-background">

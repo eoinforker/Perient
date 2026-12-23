@@ -55,7 +55,7 @@ export function TaskPageGitHubList({
     handleLoadNextPage
   } = model
   if (selectedRepos.length === 0) {
-    return <TaskPageNoProjects />
+    return <TaskPageNoProjects canPick={model.taskPickerGroups.length > 0} />
   }
   return (
     // Join the table shell to filter chrome without a doubled seam.
