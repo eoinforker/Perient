@@ -7,8 +7,6 @@ import type { ReviewStep } from '../../../../../shared/feature-education/explore
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type { InstalledAgentSkillState } from '@/hooks/skills/discovery/useInstalledAgentSkills'
 import { cn } from '@/lib/class-names'
-import { PreviewMedia, RelatedFeatures } from './FeatureWallPreview'
-import { getLocalizedFeatureWallWorkflowCopy } from './feature-wall-tour-localized-copy'
 import { TasksAnimatedVisual } from '../task-storyboard/TasksAnimatedVisual'
 import { WorkspacesAnimatedVisual } from '../workspace-storyboard/WorkspacesAnimatedVisual'
 import { WorkbenchAnimatedVisual } from '../workbench-storyboard/WorkbenchAnimatedVisual'
@@ -26,9 +24,6 @@ import { useTranslate } from '@/i18n/use-translate'
 
 export function FeatureWallBody(props: {
   selected: FeatureWallWorkflow
-  posterUrl: string | null
-  gifUrl: string | null
-  showGif: boolean
   prefersReducedMotion: boolean
   source: FeatureWallOpenSourceTelemetry
   agentsActiveStep: AgentsStep | null
@@ -43,9 +38,6 @@ export function FeatureWallBody(props: {
   const t = useTranslate()
   const {
     selected,
-    posterUrl,
-    gifUrl,
-    showGif,
     prefersReducedMotion,
     source,
     agentsActiveStep,
@@ -67,7 +59,6 @@ export function FeatureWallBody(props: {
   const isWorkbenchBrowser = isWorkbench && workbenchActiveStep?.id === 'browser'
   const isReviewPrView = isReview && reviewActiveStep?.id === 'pr-view'
   const isReviewShip = isReview && reviewActiveStep?.id === 'ship'
-  const hasAnimatedVisual = isWorkspaces || isTasks || isAgents || isWorkbench || isReview
   const isOnboardingUsage = isAgentsUsage && source === 'onboarding'
   const isOnboardingStatuses = isAgentsStatuses && source === 'onboarding'
   const isOnboardingWorkbenchBrowser = isWorkbenchBrowser && source === 'onboarding'
@@ -137,8 +128,7 @@ export function FeatureWallBody(props: {
   ) : isReviewShip ? (
     <AiCommitPrSettingsCard />
   ) : null
-  const shouldUseOnboardingTourZones =
-    source === 'onboarding' && hasAnimatedVisual && Boolean(settingContent)
+  const shouldUseOnboardingTourZones = source === 'onboarding' && Boolean(settingContent)
   const shouldStickSetupToBottom = shouldUseOnboardingTourZones
   // Reserve a stable stage so expanding visuals cannot move setup controls.
   const visualStageHeight = isTasks
@@ -224,32 +214,7 @@ export function FeatureWallBody(props: {
 
   return (
     <div className="flex min-h-full flex-col gap-4 px-8 pb-0 pt-1">
-      <div
-        className={cn(
-          'grid grid-cols-1 items-start gap-7',
-          hasAnimatedVisual ? 'justify-items-center' : 'lg:grid-cols-[minmax(0,1fr)_320px]'
-        )}
-      >
-        {!hasAnimatedVisual ? (
-          <PreviewMedia
-            key={selected.id}
-            posterUrl={posterUrl}
-            gifUrl={gifUrl}
-            showGif={showGif}
-            workflowTitle={getLocalizedFeatureWallWorkflowCopy(selected.id).title}
-          />
-        ) : null}
-
-        {hasAnimatedVisual ? (
-          previewVisualNode
-        ) : (
-          <aside className="flex flex-col gap-5">
-            {selected.relatedTileIds.length > 0 ? (
-              <RelatedFeatures workflow={selected} source={source} />
-            ) : null}
-          </aside>
-        )}
-      </div>
+      {previewVisualNode}
       {settingContent && shouldStickSetupToBottom ? (
         <div className="sticky bottom-0 z-10 -mx-8 mt-auto border-t border-border bg-card/95 px-8 py-3 backdrop-blur supports-[backdrop-filter]:bg-card/85">
           <TourZone

@@ -39,9 +39,17 @@ export function usePageSizePictures(
         if (!live) {
           return
         }
-        const picture = await window.api.browser
-          .capturePageAtSize({ browserPageId, size, restore })
-          .catch(() => null)
+        const box = webviewRef.current?.getBoundingClientRect()
+        const picture = box
+          ? await window.api.browser
+              .capturePageAtSize({
+                browserPageId,
+                size,
+                restore,
+                pane: { width: box.width, height: box.height }
+              })
+              .catch(() => null)
+          : null
         if (live) {
           setPictures((now) => ({ ...now, [size]: picture ?? now[size] ?? null }))
         }
@@ -54,7 +62,7 @@ export function usePageSizePictures(
     return () => {
       live = false
     }
-  }, [browserPageId, round, viewportPresetId])
+  }, [browserPageId, round, viewportPresetId, webviewRef])
 
   useEffect(() => {
     const webview = webviewRef.current

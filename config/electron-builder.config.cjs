@@ -207,10 +207,6 @@ const devChannelRepo = isDevChannel
     'ceruden'
   : null
 const appId = 'com.ceruden.app'
-const featureWallResources = {
-  from: 'resources/onboarding/feature-wall',
-  to: 'onboarding/feature-wall'
-}
 // Freshness checks need immutable build identity, not skill bytes or runtime network access.
 const skillFreshnessResources = {
   from: 'resources/skills',
@@ -448,7 +444,6 @@ module.exports = {
     '!{.env,.env.*,.npmrc,pnpm-lock.yaml}',
     '!tsconfig.json',
     // Feature media is read from process.resourcesPath via extraResources; exclude duplicate sources.
-    '!resources/onboarding/feature-wall/**',
     '!resources/skills/**',
     '!resources/native-chat-visuals/**',
     // extraResources already ships plugin bytes; exclude source duplicates.
@@ -932,11 +927,10 @@ module.exports = {
   win: {
     executableName: 'Ceruden',
     // Unsigned builds omit publisherName or updater signature checks reject dev updates and return to stable.
-    signtoolOptions: {
-      ...(isWinUnsigned || !windowsReleasePublisherNames
+    signtoolOptions:
+      isWinUnsigned || !windowsReleasePublisherNames
         ? {}
-        : { publisherName: windowsReleasePublisherNames })
-    },
+        : { publisherName: windowsReleasePublisherNames },
     ...(isWinUnsigned ? { verifyUpdateCodeSignature: false } : {}),
     extraResources: [
       ...commonExtraResources,
@@ -975,8 +969,7 @@ module.exports = {
       {
         from: 'native/computer-use-windows/runtime.ps1',
         to: 'computer-use-windows/runtime.ps1'
-      },
-      featureWallResources
+      }
     ]
   },
   nsis: {
@@ -1063,8 +1056,7 @@ module.exports = {
       {
         from: 'native/menu-bar-macos/.build/release/Ceruden Menu Bar.app',
         to: 'Ceruden Menu Bar.app'
-      },
-      featureWallResources
+      }
     ],
     // macOS 26 UNUserNotificationCenter aborts helpers launched from Resources; execute from Contents/MacOS (#7929).
     extraFiles: [
@@ -1154,8 +1146,7 @@ module.exports = {
       {
         from: 'native/linux-launcher-badge/launcher-badge.py',
         to: 'linux-launcher-badge/launcher-badge.py'
-      },
-      featureWallResources
+      }
     ],
     // Keep local artifacts aligned with the release pipeline.
     target: ['AppImage', 'deb', 'rpm'],

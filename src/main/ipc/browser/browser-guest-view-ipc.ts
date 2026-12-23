@@ -11,7 +11,10 @@ import {
 } from '../../../shared/browser/guest-lifecycle/browser-viewport-limits'
 import { readElementSources } from '../../browser/element-grab/source-location/read-element-sources'
 import { capturePageAtSize } from '../../browser/page-sizes/capture-page-at-size'
-import { isComparedPageSize } from '../../../shared/browser/page-sizes/compared-page-sizes'
+import {
+  isComparedPageSize,
+  isDrawnPane
+} from '../../../shared/browser/page-sizes/compared-page-sizes'
 import { isValidBrowserGrabRect } from '../../../shared/browser/annotations/browser-annotation-viewport-report'
 import { GRAB_BUDGET } from '../../../shared/browser/element-grab/browser-grab-types'
 import {
@@ -151,11 +154,18 @@ export function registerBrowserGuestViewHandlers(registrar: IpcHandleRegistrar):
 
   registrar.handle(
     'browser:capturePageAtSize',
-    (event, args: { browserPageId: string; size: unknown; restore: unknown }) => {
+    (event, args: { browserPageId: string; size: unknown; restore: unknown; pane: unknown }) => {
       const guest = pageGuest(event, args?.browserPageId)
       const restore = isViewportOverride(args?.restore) ? args.restore : null
-      return guest && isComparedPageSize(args.size)
-        ? capturePageAtSize(browserManager, guest, args.browserPageId, args.size, restore)
+      return guest && isComparedPageSize(args.size) && isDrawnPane(args.pane)
+        ? capturePageAtSize(
+            browserManager,
+            guest,
+            args.browserPageId,
+            args.size,
+            restore,
+            args.pane
+          )
         : null
     }
   )

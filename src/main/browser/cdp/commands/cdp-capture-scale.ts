@@ -43,6 +43,20 @@ export type CaptureViewport = {
   viewportExceedsSurface: boolean
 }
 
+/** What is really drawn: the page's box where it is known, never more than its window. */
+export function drawnDipSize(
+  window: WindowDipSize | null,
+  pane: WindowDipSize | null
+): WindowDipSize | null {
+  if (!pane || !window) {
+    return pane ?? window
+  }
+  return {
+    width: Math.min(pane.width, window.width),
+    height: Math.min(pane.height, window.height)
+  }
+}
+
 function normalizeWindowSurface(
   windowDipSize: WindowDipSize | null,
   surfaceDensity: number | null
