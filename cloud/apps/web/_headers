@@ -85,3 +85,6 @@
 
 /yours.js
   Cache-Control: public, max-age=3600, must-revalidate
+
+/system.js
+  Cache-Control: public, max-age=3600, must-revalidate

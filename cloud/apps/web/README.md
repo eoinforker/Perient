@@ -6,6 +6,7 @@ Static site for Ceruden: plain HTML, CSS and JavaScript with no dependencies and
 
 - `base.js`, `den.css`, shared by the home page, blog and brand kit: navigation, entrances, the lit wordmark wall (`[data-relief]`) and design tokens
 - `index.html`, `den.js`, home page
+- `system.js`, puts the installer for your own computer first on the download page
 - `demo.js`, `demo.css`, the interactive copy of the app on the home page. Its workspaces, chats and diffs are made up
 - `blog/`, one static page per post. `post.html?post=<slug>` redirects old links
 - `brand/`, logos, colors, type and the wall maker

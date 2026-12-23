@@ -49,7 +49,7 @@
 .sw-deep { background: #0a547c; }
 .sw-ember { background: #e2703a; color: #1d0c04; }
 .sw-leaf { background: #2f9e63; color: #04170d; }
-.sw-dusk { background: #7a68e0; color: #fff; }
+.sw-dusk { background: #7a68e0; color: #05070a; }
 .copied { min-height: 26px; margin-top: 18px; color: var(--mist); }
 
 .types > div { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 40px; padding: 34px 0; }

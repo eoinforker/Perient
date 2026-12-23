@@ -61,7 +61,7 @@ function page({ title, description, path, body, css = [], js = [], og = 'og-agen
     <link rel="stylesheet" href="${asset('den.css')}" />
     <link rel="stylesheet" href="${asset('foot.css')}" />
 ${css.map((f) => `    <link rel="stylesheet" href="/${f}" />\n`).join('')}    <script src="${asset('base.js')}" defer></script>
-${foot ? `    <script src="${asset('dots.js')}" defer></script>\n` : ''}${js.map((f) => `    <script src="/${f}" defer></script>\n`).join('')}  </head>
+${foot ? `    <script src="${asset('dots.js')}" defer></script>\n` : ''}${js.map((f) => `    <script src="/${f}"${f === 'system.js' ? '' : ' defer'}></script>\n`).join('')}  </head>
   <body id="top">
 ${nav}${body}
 ${foot ? FOOT : ''}  </body>
@@ -322,7 +322,7 @@ chmod +x ceruden-linux.AppImage && ./ceruden-linux.AppImage
 \`\`\`
 @end`
 if (RELEASE) { write('download.html', page({
-  title: 'Download Ceruden', description: 'Free installers for macOS, Windows and Linux. Open source, no account.', path: '/download', css: ['plugins/plugins.css', 'docs/docs.css'], js: ['docs/docs.js'],
+  title: 'Download Ceruden', description: 'Free installers for macOS, Windows and Linux. Open source, no account.', path: '/download', css: ['plugins/plugins.css', 'docs/docs.css'], js: ['system.js', 'docs/docs.js'],
   body: `    <main id="main" class="wrap get">
       <header class="p-top"><h1><span class="line"><span>Get Ceruden.</span></span></h1><p>Free and open source. No account. Pick your computer.</p>${PHONE}</header>
       <ul class="get-files">${INSTALLERS.map(([os, name, detail, f]) => `<li data-for="${os}"><div><b>${name}</b><span>${detail}</span></div><a class="btn btn-glass" href="${file(f)}" aria-label="Download for ${name}">Download</a></li>`).join('')}</ul>
@@ -335,7 +335,7 @@ if (RELEASE) { write('download.html', page({
     </main>
 `
 })) } else { write('download.html', page({
-  title: 'Download Ceruden', description: 'Ceruden is free and open source. Build it for macOS, Windows or Linux with four commands.', path: '/download', css: ['plugins/plugins.css', 'docs/docs.css'], js: ['docs/docs.js'],
+  title: 'Download Ceruden', description: 'Ceruden is free and open source. Build it for macOS, Windows or Linux with four commands.', path: '/download', css: ['plugins/plugins.css', 'docs/docs.css'], js: ['system.js', 'docs/docs.js'],
   body: `    <main id="main" class="wrap get">
       <header class="p-top"><h1><span class="line"><span>Get Ceruden.</span></span></h1><p>Free and open source, for macOS, Windows and Linux. Installers aren’t ready yet, so for now you build it yourself. Four commands, a few minutes.</p>${PHONE}</header>
       <div class="get-in">

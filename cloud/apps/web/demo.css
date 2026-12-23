@@ -217,7 +217,7 @@
 .d-line + .d-file, .d-note + .d-file { margin-top: 12px; }
 .d-code { position: relative; flex: 1; min-height: 0; overflow: auto; padding: 0 0 60px; scrollbar-width: none; }
 .d-line { position: relative; display: flex; align-items: center; min-width: max-content; height: 20.5px; font: 12.5px/20.5px var(--mono); }
-.d-line i { flex: none; width: 58px; padding-right: 18px; color: #5f8a96; font-style: normal; text-align: right; }
+.d-line i { flex: none; width: 58px; padding-right: 18px; color: #4a7380; font-style: normal; text-align: right; }
 .app .d-line code { flex: 1; padding-right: 24px; font-size: inherit; white-space: pre; }
 .is-add code { background: var(--a-add); }
 .is-del code { background: var(--a-del); }

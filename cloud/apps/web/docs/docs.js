@@ -38,11 +38,6 @@
     if (mine) { pick(mine); }
   });
 
-  // The visitor's own system comes first. Phones have nothing to install here.
-  if (!matchMedia("(pointer: coarse) and (max-width: 760px)").matches) {
-    $$(`[data-for="${os}"]`).forEach((li) => li.classList.add("is-mine"));
-  }
-
   // Menu on small screens
   const where = $("[data-tree]");
   if (!where) { return; }
