@@ -3,7 +3,12 @@ import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { BottomDrawer, PushLevels } from '../../components/bottom-drawer/BottomDrawer'
 import { useBottomDrawerFollowUp } from '../../components/bottom-drawer/use-bottom-drawer-follow-up'
-import { ListGroup, ListRow, SectionHeader } from '../../components/list/ListGroup'
+import {
+  LIST_LEADING_INSET,
+  ListGroup,
+  ListRow,
+  SectionHeader
+} from '../../components/list/ListGroup'
 import { SheetHeader } from '../../components/nav-bar/SheetHeader'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { spacing } from '../../theme/mobile-theme'
@@ -68,7 +73,7 @@ export function HomeFeedStartSheet(props: {
               <SheetHeader title={t('home.start.title', 'Start')} />
             </View>
             {starts.length > 0 ? (
-              <ListGroup>
+              <ListGroup separatorInset={LIST_LEADING_INSET}>
                 {starts.map((start) => (
                   <ListRow
                     key={start.key}

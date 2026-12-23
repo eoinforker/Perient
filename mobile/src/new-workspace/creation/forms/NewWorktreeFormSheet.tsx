@@ -121,16 +121,14 @@ function NewWorktreeFormContent(props: Parameters<typeof NewWorktreeFormSheet>[0
     : (props.agentDetectionNotice ?? props.selectedAgent.label)
   return (
     <>
-      <View style={styles.header}>
-        <SheetHeader
-          title={title}
-          leading={{
-            label: t('common.cancel', 'Cancel'),
-            onPress: props.onClose,
-            disabled: props.creating
-          }}
-        />
-      </View>
+      <SheetHeader
+        title={title}
+        leading={{
+          label: t('common.cancel', 'Cancel'),
+          onPress: props.onClose,
+          disabled: props.creating
+        }}
+      />
 
       {props.loading ? (
         <View style={styles.formPlaceholder}>

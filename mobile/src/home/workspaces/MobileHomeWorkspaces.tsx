@@ -208,6 +208,7 @@ export function MobileHomeWorkspaces(props: {
       />
       {props.active ? (
         <BottomSearchBar
+          grouped
           value={props.query}
           onChangeText={props.onQueryChange}
           placeholder={t('homeWorkspaces.search', 'Search workspaces')}
