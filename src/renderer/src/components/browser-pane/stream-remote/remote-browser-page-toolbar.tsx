@@ -1,3 +1,5 @@
+import { readStreamedPageLook } from '../saved-look/read-streamed-page-look'
+import { savePageLook } from '../saved-look/save-page-look'
 import { useEffect, useState } from 'react'
 import { useAppStore } from '@/store/index'
 import { setBrowserPageAgentViewport } from '../host-guest/viewport/browser-page-agent-viewport'
@@ -219,6 +221,17 @@ export function RemoteBrowserPageToolbar({
             onFind,
             onHardReload: stopHardReloadSupported ? () => runReloadTrigger('hard-reload') : null,
             onOpenDevTools: null,
+            onSaveLook:
+              remotePageId === null
+                ? null
+                : () =>
+                    void savePageLook({
+                      browserPageId,
+                      worktreeId,
+                      pageUrl,
+                      readPage: () =>
+                        readStreamedPageLook(runtimeEnvironmentId, worktreeId, remotePageId)
+                    }),
             onOpenExternal,
             deviceMoveItem: (
               <BrowserPageDeviceMoveItem

@@ -5,6 +5,7 @@ import {
   History,
   Monitor,
   RotateCcw,
+  Palette,
   Search,
   Settings,
   SquareCode
@@ -61,6 +62,8 @@ export type BrowserToolbarPageActions = {
   onOpenDevTools: (() => void) | null
   /** Absent where this app can't picture the page at other sizes. */
   onCompareSizes?: (() => void) | null
+  /** Absent where the page can't be read. */
+  onSaveLook?: (() => void) | null
   /** Null when the page has no address another browser could open. */
   onOpenExternal: (() => void) | null
   /** "Open on this computer" / "Open on {host}" for a server's page; absent on local pages. */
@@ -224,6 +227,12 @@ export function BrowserToolbarMenuDropdown({
               {hardReloadShortcut ? (
                 <DropdownMenuShortcut>{hardReloadShortcut}</DropdownMenuShortcut>
               ) : null}
+            </DropdownMenuItem>
+          ) : null}
+          {pageActions.onSaveLook ? (
+            <DropdownMenuItem onSelect={pageActions.onSaveLook}>
+              <Palette className="size-3.5" />
+              {t('browser.savedLook.saveThis', 'Save this look')}
             </DropdownMenuItem>
           ) : null}
           {pageActions.onOpenDevTools ? (

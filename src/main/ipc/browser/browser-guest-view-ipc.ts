@@ -11,6 +11,7 @@ import {
 } from '../../../shared/browser/guest-lifecycle/browser-viewport-limits'
 import { readElementSources } from '../../browser/element-grab/source-location/read-element-sources'
 import { capturePageAtSize } from '../../browser/page-sizes/capture-page-at-size'
+import { readPageLook } from '../../browser/saved-look/read-page-look'
 import {
   isComparedPageSize,
   isDrawnPane
@@ -169,6 +170,11 @@ export function registerBrowserGuestViewHandlers(registrar: IpcHandleRegistrar):
         : null
     }
   )
+
+  registrar.handle('browser:readPageLook', (event, args: { browserPageId: string }) => {
+    const guest = pageGuest(event, args?.browserPageId)
+    return guest ? readPageLook(guest) : null
+  })
 
   registrar.handle(
     'browser:readElementSources',
