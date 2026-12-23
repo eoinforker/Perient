@@ -166,4 +166,4 @@ pnpm check:changed
 
 Ceruden is free and open source under the [MIT License](LICENSE).
 
-Third-party notices are in [`resources/licenses`](resources/licenses).
+Some code comes from other MIT-licensed projects; see the [original notice](resources/licenses/lovecast/LICENSE) and the others beside it.
