@@ -1193,7 +1193,8 @@
       "saved": "Look saved",
       "failed": "Couldn't save this look",
       "busyFile": "The file kept changing. Try again.",
-      "board": "Board"
+      "board": "Board",
+      "emptyPage": "There is nothing on this page to read yet."
     }
   },
   "editor": {

@@ -31,6 +31,7 @@ function readableFamily(measured: MeasuredText): { family: string; fallback: Fal
   return { family: named, fallback }
 }
 
+const round = (value: number): number => Math.round(value * 100) / 100
 const usable = (style: MeasuredText): boolean => style.size >= 8 && style.size <= 200
 
 function buildType(page: PageMeasurements): LookTokens['type'] {
@@ -44,9 +45,9 @@ function buildType(page: PageMeasurements): LookTokens['type'] {
       id,
       name,
       ...readableFamily(style),
-      size: style.size,
+      size: round(style.size),
       weight: style.weight,
-      lineHeight: Math.min(3, Math.max(0.8, style.lineHeight || 1.4)),
+      lineHeight: round(Math.min(3, Math.max(0.8, style.lineHeight || 1.4))),
       spacing: style.spacing
     })
   }
@@ -64,12 +65,14 @@ function buildType(page: PageMeasurements): LookTokens['type'] {
   add('title', 'Title', title)
   add('heading', 'Heading', heading)
   add('body', 'Body', body ?? { families: [], size: 16, weight: 400, lineHeight: 1.5, spacing: 0 })
-  add(
-    'small',
-    'Small',
-    styles.filter(({ size }) => size < bodySize).toSorted((a, b) => b.letters - a.letters)[0]
-  )
-  add('label', 'Button', page.buttons.find(({ type }) => usable(type))?.type ?? body)
+  const label = page.buttons.find(({ type }) => usable(type))?.type
+  const sameAsLabel = (style: MeasuredText): boolean =>
+    style.size === label?.size && style.weight === label.weight
+  const small = styles
+    .filter((style) => style.size < bodySize && !sameAsLabel(style))
+    .toSorted((a, b) => b.letters - a.letters)[0]
+  add('small', 'Small', small)
+  add('label', 'Button', label ?? body)
   add(
     'code',
     'Code',

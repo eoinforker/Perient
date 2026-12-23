@@ -31,7 +31,8 @@ export const distance = (a: string, b: string): number => {
 
 function hueName(value: string): string {
   if (!isVivid(value)) {
-    return 'Grey'
+    const light = Math.max(...channelsOf(value))
+    return light < 32 ? 'Black' : light > 240 ? 'White' : 'Gray'
   }
   const [r, g, b] = channelsOf(value)
   const high = Math.max(r, g, b)

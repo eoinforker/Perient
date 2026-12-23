@@ -54,6 +54,11 @@ export async function savePageLook({
         translate('browser.savedLook.unreadablePage', 'This page could not be measured.')
       )
     }
+    if (page.type.length === 0 && page.buttons.length === 0) {
+      throw new Error(
+        translate('browser.savedLook.emptyPage', 'There is nothing on this page to read yet.')
+      )
+    }
     const state = useAppStore.getState()
     const root = workspaceFileRoot(selectFileListWorktree(state, worktreeId))
     if (!root) {

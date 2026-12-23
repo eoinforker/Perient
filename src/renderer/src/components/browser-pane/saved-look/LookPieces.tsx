@@ -67,7 +67,7 @@ export function LookPieces({
           <p style={{ ...textStyle(version, 'small', quiet), margin: '8px 0 0' }}>
             {t('browser.savedLook.cardNote', 'Saturday at 8')}
           </p>
-          <div className="mt-4 flex flex-wrap gap-2" style={{ background: cardFill }}>
+          <div className="mt-4 flex flex-wrap items-center gap-2" style={{ background: cardFill }}>
             <span style={{ ...pieceStyle(version, button), ...inline }}>
               {t('browser.savedLook.join', 'Join in')}
             </span>
