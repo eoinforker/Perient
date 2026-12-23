@@ -50,7 +50,7 @@ export const terminalDockStylesSheet = themedStyleSheet((colors, scheme) => ({
   },
   inputBar: {
     ...composerInputStylesSheet.resolve(scheme).pillBox,
-    marginHorizontal: spacing.md,
+    marginHorizontal: spacing.lg,
     marginBottom: spacing.sm
   },
   // The phone toolbar's mic and keyboard, pinned at the pill's end.

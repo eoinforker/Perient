@@ -17,14 +17,17 @@ import {
   type MobileSpeechSetup
 } from '../mobile-dictation-setup'
 
+export type VoiceModelBusyAction = { modelId: string; type: 'download' | 'select' | 'delete' }
+
 type Props = {
   setup: MobileSpeechSetup
   // Disabled mirrors desktop: the model list greys out when dictation is off.
   disabled: boolean
-  busyAction: { modelId: string; type: 'download' | 'select' | 'delete' } | null
+  busyAction: VoiceModelBusyAction | null
   onUseModel: (model: MobileSpeechModel) => void
   onDownload: (model: MobileSpeechModel) => void
-  onDelete: (model: MobileSpeechModel) => void
+  /** Absent where models can only be picked, so rows don't swipe. */
+  onDelete?: (model: MobileSpeechModel) => void
 }
 
 function formatSize(bytes: number | null | undefined, t: Translate, intlLocale: string): string {
@@ -70,7 +73,7 @@ function modelSubtitle(
 }
 
 // The speech models as one pick-one list, shared by setup and Voice settings: a ready model is picked
-// with a tap, a missing one downloads with a tap, and a downloaded one deletes with a left swipe.
+// with a tap, a missing one downloads with a tap, and Voice settings deletes one with a left swipe.
 export function VoiceModelList({
   setup,
   disabled,
@@ -126,7 +129,7 @@ export function VoiceModelList({
             />
           )
           // A cloud model has nothing on the computer to delete.
-          return ready && model.provider !== 'openai' ? (
+          return onDelete && ready && model.provider !== 'openai' ? (
             <SwipeRowActions
               key={model.id}
               enabled={!anyBusy}
