@@ -670,7 +670,7 @@
 
 /* A chat's own header sits under the tab strip, so its actions match the strip's icon buttons and end under its menu. */
 .pane-title-bar[data-chat-header] {
-  top: calc(var(--spacing) * 1.5);
+  top: var(--spacing);
   padding-right: calc(var(--spacing) * 1.5);
 }
 

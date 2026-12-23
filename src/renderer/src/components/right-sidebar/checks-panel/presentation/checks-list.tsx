@@ -96,9 +96,12 @@ export function ChecksList(
           )}
           {cancelledCount > 0 && (
             <span className="flex items-center gap-1 text-muted-foreground">
-              <CircleDashed className="size-3" />
-              {cancelledCount}{' '}
-              {t('auto.components.editor.CheckRunDetailsPanel.91a4c7e2b0', 'Cancelled')}
+              <CircleX className="size-3" />
+              {t(
+                'auto.components.right.sidebar.checks.panel.content.cancelledCount',
+                '{{count}} cancelled',
+                { count: cancelledCount, defaultValue_one: '{{count}} cancelled' }
+              )}
             </span>
           )}
           {pendingCount > 0 && (
@@ -140,12 +143,12 @@ export function ChecksList(
           </div>
         )
       ) : checks.length === 0 && checksError ? (
-        <div role="alert" className="px-4 py-8 text-[11px] break-words text-destructive">
+        <div role="alert" className="px-3 py-5 text-[11px] break-words text-destructive">
           {checksError}
         </div>
       ) : checks.length === 0 ? (
         checksRead && (
-          <div className="px-4 py-8 text-[11px] text-muted-foreground">
+          <div className="px-3 py-5 text-[11px] text-muted-foreground">
             {t(
               'auto.components.right.sidebar.checks.panel.content.991f50c7e4',
               'No checks configured'

@@ -156,7 +156,7 @@ export function NativeChatTurnActivityLine({
     <Collapsible open={open} onOpenChange={disclosure.setOpen}>
       {/* Keep one live region so label changes announce; overlay its trigger and place reasoning outside it. */}
       <div
-        className="group/reasoning relative flex min-h-6 items-center gap-1.5 text-sm leading-relaxed text-chat-foreground-faint"
+        className="group/reasoning relative flex min-h-6 items-center gap-2 text-sm leading-relaxed text-chat-foreground-faint"
         data-native-chat-turn-activity="true"
         data-state={open ? 'open' : 'closed'}
         aria-live="polite"
@@ -167,7 +167,7 @@ export function NativeChatTurnActivityLine({
             <TooltipTrigger asChild>
               <span
                 tabIndex={0}
-                className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <LoadingSpinner className="size-4 shrink-0" />
                 <span id={labelId} className={labelClassName}>

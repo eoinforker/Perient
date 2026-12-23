@@ -45,7 +45,7 @@ function NativeChatGlyphSlot({
   className?: string
 }): React.JSX.Element {
   return (
-    <span className={cn('flex size-3.5 shrink-0 items-center justify-center', className)}>
+    <span className={cn('flex size-4 shrink-0 items-center justify-center', className)}>
       <Glyph aria-hidden className="size-3.5" />
     </span>
   )
