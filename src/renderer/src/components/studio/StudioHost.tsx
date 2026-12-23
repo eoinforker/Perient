@@ -104,6 +104,7 @@ export function StudioHost({
   const dispatch = useStudioDispatchActions({
     worktreeId,
     annotationSend,
+    browserPageId,
     webviewRef,
     pageUrl,
     viewport,

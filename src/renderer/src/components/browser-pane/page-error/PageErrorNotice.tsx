@@ -12,6 +12,7 @@ import {
   pageErrorPrompt,
   type PageError
 } from '../../../../../shared/browser/page-error/page-error'
+import { PageSourceLink } from '../page-source/PageSourceLink'
 import { usePageError } from './use-page-error'
 
 const ReviewNotesSendMenuContent = lazy(async () => {
@@ -42,6 +43,7 @@ export function PageErrorNotice({
   return (
     <PageErrorNoticeView
       error={error}
+      worktreeId={worktreeId}
       onDismiss={hide}
       menu={
         <Suspense fallback={null}>
@@ -61,10 +63,12 @@ export function PageErrorNotice({
 
 export function PageErrorNoticeView({
   error,
+  worktreeId,
   menu,
   onDismiss
 }: {
   error: PageError
+  worktreeId: string
   menu: React.ReactNode
   onDismiss: () => void
 }): React.JSX.Element {
@@ -79,9 +83,11 @@ export function PageErrorNoticeView({
         <p className="truncate text-xs font-medium" title={error.message}>
           {error.message || error.title}
         </p>
-        <p className="truncate text-2xs text-muted-foreground" title={error.location ?? undefined}>
-          {[error.title, error.location].filter(Boolean).join(' · ')}
-        </p>
+        {error.location ? (
+          <PageSourceLink source={error.location} worktreeId={worktreeId} />
+        ) : (
+          <p className="truncate text-2xs text-muted-foreground">{error.title}</p>
+        )}
       </div>
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>

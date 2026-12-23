@@ -25,6 +25,7 @@ import {
   STUDIO_CRITIQUE_SCALE,
   STUDIO_CRITIQUE_THRESHOLD
 } from './studio-critique-prompt'
+import { isShowingPageError } from '../browser-pane/page-error/use-page-error'
 import { copyStudioText } from './studio-screenshot'
 
 export type CritiqueReplyApplyResult = {
@@ -98,6 +99,16 @@ export function useStudioCritiqueActions({
     setCritiqueNotice(null)
     await runWithCleanup(
       async () => {
+        if (await isShowingPageError(webviewRef.current)) {
+          setCritiqueNotice({
+            status: 'failed',
+            message: t(
+              'ceruden.studio.critique.pageBroken',
+              'This page is showing an error. Fix it first, then ask for a critique.'
+            )
+          })
+          return
+        }
         const outcome = await deliverStudioPrompt({
           worktreeId,
           annotationSend,

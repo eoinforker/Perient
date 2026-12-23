@@ -9,6 +9,7 @@ import {
   isBrowserViewportDimension,
   isBrowserViewportScale
 } from '../../../shared/browser/guest-lifecycle/browser-viewport-limits'
+import { readElementSources } from '../../browser/element-grab/source-location/read-element-sources'
 import { capturePageAtSize } from '../../browser/page-sizes/capture-page-at-size'
 import { readPageLook } from '../../browser/saved-look/read-page-look'
 import { isComparedPageSize } from '../../../shared/browser/page-sizes/compared-page-sizes'
@@ -164,6 +165,14 @@ export function registerBrowserGuestViewHandlers(registrar: IpcHandleRegistrar):
     const guest = pageGuest(event, args?.browserPageId)
     return guest ? readPageLook(guest) : null
   })
+
+  registrar.handle(
+    'browser:readElementSources',
+    (event, args: { browserPageId: string; selectors: unknown }) => {
+      const guest = pageGuest(event, args?.browserPageId)
+      return guest ? readElementSources(guest, args.selectors) : {}
+    }
+  )
 
   registrar.handle(
     'browser:setViewportOverride',

@@ -268,6 +268,7 @@ export function EditorEditFileSurface({
   )
     ? pendingEditorReveal
     : null
+  const readOnly = activeFile.readOnly === true
   const monacoEditor = (
     // Contain Monaco initialization errors to this pane; retry remounts the editor.
     <RecoverableRenderErrorBoundary
@@ -285,18 +286,10 @@ export function EditorEditFileSurface({
         relativePath={activeFile.relativePath}
         content={currentContent}
         language={monacoLanguage}
-        readOnly={activeFile.readOnly === true}
+        readOnly={readOnly}
         liveTail={activeFile.liveTail === true}
-        onContentChange={
-          activeFile.readOnly === true ? noopEditorContentChange : handleContentChange
-        }
-        onSave={
-          activeFile.readOnly === true
-            ? noopEditorSave
-            : isMarkdown
-              ? markdownDocuments.mdSave
-              : handleSave
-        }
+        onContentChange={readOnly ? noopEditorContentChange : handleContentChange}
+        onSave={readOnly ? noopEditorSave : isMarkdown ? markdownDocuments.mdSave : handleSave}
         worktreeId={activeFile.worktreeId}
         markdownAnnotationsEnabled={markdownAnnotationsEnabled && isMarkdown}
         conflictDecorationsEnabled={activeFile.conflict?.conflictStatus === 'unresolved'}

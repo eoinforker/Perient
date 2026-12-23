@@ -12,6 +12,7 @@ export const buildError = defineFixture({
           location: 'app/checkout/BuyButton.tsx:11:1',
           code: null
         }}
+        worktreeId="fixture"
         menu={null}
         onDismiss={() => {}}
       />

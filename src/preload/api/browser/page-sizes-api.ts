@@ -8,4 +8,9 @@ export type PageSizesApi = {
     size: ComparedPageSize
     restore: BrowserViewportOverride | null
   }) => Promise<string | null>
+  /** The file and line behind each selector the page can trace. */
+  readElementSources: (args: {
+    browserPageId: string
+    selectors: string[]
+  }) => Promise<Record<string, string>>
 }
