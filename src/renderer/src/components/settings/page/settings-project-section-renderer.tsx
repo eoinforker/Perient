@@ -31,7 +31,7 @@ export function renderProjectSettingsSections(
     model.projectSubPage && !model.settingsSearchQuery.trim() ? model.projectSubPage : null
   const projectSettingsBack = {
     label: t('settings.breadcrumb.back', 'Back to {{label}}', {
-      label: t('settings.breadcrumb.projectSettings', 'Project Settings')
+      label: t('settings.breadcrumb.projectSettings', 'Project settings')
     }),
     onBack: () => void actions.scrollToSection(PROJECT_SETTINGS_SECTION_ID)
   }
@@ -39,7 +39,7 @@ export function renderProjectSettingsSections(
     <>
       <SettingsSection
         id={PROJECT_SETTINGS_SECTION_ID}
-        title={t('settings.breadcrumb.projectSettings', 'Project Settings')}
+        title={t('settings.breadcrumb.projectSettings', 'Project settings')}
         description={t(
           'settings.projects.overviewDescription',
           'Choose a project to edit repositories, secrets, hooks and workspace defaults.'

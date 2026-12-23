@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import type { EphemeralVmRuntimeRecord } from '../../../../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtimes'
 import { EPHEMERAL_VM_CLEANUP_STOPPED_ERROR } from '../../../../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-destroy-result'
+import { isCloudComputerRecipe } from '../../../../../../shared/cloud-computer/cloud-computer'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -39,7 +40,12 @@ export function getVisibleEphemeralVmRuntimes(
   runtimes: readonly EphemeralVmRuntimeRecord[]
 ): EphemeralVmRuntimeRecord[] {
   return runtimes
-    .filter((runtime) => runtime.status !== 'cleaned' || runtime.sshTargetId !== undefined)
+    .filter(
+      (runtime) =>
+        // Cloud computers have their own list, which also knows what they cost.
+        !isCloudComputerRecipe({ id: runtime.recipeId }) &&
+        (runtime.status !== 'cleaned' || runtime.sshTargetId !== undefined)
+    )
     .sort((a, b) => b.createdAt - a.createdAt || a.id.localeCompare(b.id))
 }
 

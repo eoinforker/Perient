@@ -1,4 +1,5 @@
 import { approvalDetailPreview } from './agent-session-approval-detail-preview'
+import { readEditApprovalDetail } from './agent-session-approval-edit-detail'
 import { isPlanApprovalSubject } from './agent-session-approval-subject'
 import { readShellApprovalDetail } from './agent-session-approval-shell-detail'
 import type { AgentJournalApprovalSubject } from '../../journal/agent-session-journal-approval-subject'
@@ -29,10 +30,14 @@ export function approvalBlockedPathToShow(approval: ApprovalCardText): string | 
   return shown ? null : path
 }
 
-// A shell call's card draws its command and other arguments, not the stored JSON.
+// A shell or edit call's card draws its own parts, not the stored JSON.
 function drawnDetail(approval: ApprovalCardText): (string | undefined)[] {
   if (approval.detail === undefined) {
     return []
+  }
+  const edit = readEditApprovalDetail(approval.detail, approval.toolName)
+  if (edit) {
+    return [edit.path, edit.otherArguments ?? undefined]
   }
   const shell = readShellApprovalDetail(approval.detail, approval.toolName, approval.description)
   return shell

@@ -388,10 +388,12 @@ export function ActivityThreadListPane({
           </div>
           {visibleThreadCount === 0 ? (
             <div className="px-3 py-8 text-center text-xs text-muted-foreground">
-              {t(
-                'auto.components.activity.ActivityPrototypePage.7cd632006b',
-                'No agent activity matches these filters.'
-              )}
+              {query.trim() || readFilter !== 'all'
+                ? t(
+                    'auto.components.activity.ActivityPrototypePage.7cd632006b',
+                    'No agent activity matches these filters.'
+                  )
+                : t('components.activity.empty.list', 'No agents yet')}
             </div>
           ) : null}
         </div>

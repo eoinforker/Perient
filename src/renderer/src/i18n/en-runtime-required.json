@@ -2205,6 +2205,11 @@
       "manyOtherSites_other": "Read and change your data on {{hosts}} and {{count}} other sites"
     }
   },
+  "cloudComputer": {
+    "key": {
+      "removeDescription_one": "{{count}} cloud computer stays on Boat. If it’s on it keeps costing money, and Ceruden can’t put it to sleep or delete it without the key."
+    }
+  },
   "codeHost": {
     "bitbucketConnect": {
       "accessTokenRequired": "Enter an access token.",
@@ -2282,6 +2287,12 @@
     }
   },
   "components": {
+    "diff": {
+      "linesAdded_one": "{{count}} line added",
+      "linesAdded_other": "{{count}} lines added",
+      "linesDeleted_one": "{{count}} line deleted",
+      "linesDeleted_other": "{{count}} lines deleted"
+    },
     "native-chat": {
       "agentMessage": {
         "foldedCount_one": "{{count}} messages",
@@ -3321,12 +3332,21 @@
       "cleanupInterrupted": "Cleanup was interrupted. Retry cleanup to continue.",
       "cleanupStopped": "Cleanup stopped by user.",
       "cloudComputerBilling": "Boat needs payment details, or your balance ran out. Check billing at boat.dev.",
+      "cloudComputerFilesExpired": "This computer slept for over two weeks, so Boat deleted its files. Delete it here and start a new one.",
       "cloudComputerGone": "Boat no longer has this computer. Delete it here and start a new one.",
+      "cloudComputerInterrupted": "Ceruden closed while this computer was starting. Delete it so it stops costing money.",
+      "cloudComputerKeyLimited": "Your Boat key isn’t allowed to do this. Make one with the “ci” preset at boat.dev and save it in Settings > Remote hosts.",
       "cloudComputerKeyMissing": "Add your Boat key in Settings > Remote hosts to use cloud computers.",
       "cloudComputerKeyRefused": "Boat didn’t accept that key. Copy it again from boat.dev.",
       "cloudComputerKeyRejected": "Boat no longer accepts your key. Save a new one in Settings > Remote hosts.",
       "cloudComputerOffline": "Couldn’t reach Boat. Check your connection and try again.",
+      "cloudComputerOtherAccount": "This computer is on a different Boat account and may still cost money. Save that account’s key, or delete it at boat.dev.",
+      "cloudComputerSizeNotOnPlan": "Your Boat plan doesn’t include this size. Pick a smaller one in Settings > Remote hosts.",
       "cloudComputerTimedOut": "Boat took more than 10 minutes. Try again.",
+      "cloudComputerTooManyOn": "You have as many computers on as your Boat plan allows. Put one to sleep or delete it, then try again.",
+      "cloudComputerTooManyStarts": "You’ve started as many computers as Boat allows for now. Wait a while, then try again.",
+      "cloudComputerTrialUsed": "Your Boat trial’s free hours are used up. Start a plan at boat.dev, then try again.",
+      "cloudComputerUnavailable": "Boat has no computer free right now. Try again in a few minutes.",
       "defaultStartRefUnresolved": "Could not resolve a default provisioned-root start ref.",
       "destroyDisabled": "Destroy is disabled for this recipe.",
       "destroyExited": "Destroy exited with code {{exitCode}}.",

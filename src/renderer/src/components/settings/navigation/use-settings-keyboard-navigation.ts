@@ -17,7 +17,7 @@ export function useSettingsKeyboardNavigation(
   {
     closeSettingsPageWithPromptGuard,
     searchInputRef,
-    browseButtonRef,
+    contentScrollElement,
     compact,
     navigationOpen,
     setNavigationOpen,
@@ -35,10 +35,10 @@ export function useSettingsKeyboardNavigation(
       document.activeElement === document.body &&
       !hasVisibleOverlay({ ignoreDismissed: true })
     ) {
-      const target = compact ? browseButtonRef.current : searchInputRef.current
+      const target = compact ? contentScrollElement : searchInputRef.current
       target?.focus({ preventScroll: true })
     }
-  }, [compact, settingsNavigationTarget, browseButtonRef, searchInputRef])
+  }, [compact, settingsNavigationTarget, contentScrollElement, searchInputRef])
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent): void => {

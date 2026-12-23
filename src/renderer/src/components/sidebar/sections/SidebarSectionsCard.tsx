@@ -48,14 +48,16 @@ function useSidebarSectionsWelcomeDue(): boolean {
     (s) => selectOtherOneTimeTipShown(s, 'sidebar-sections')
   )
   const sidebarOpen = useAppStoreKey('sidebarOpen')
-  // The card reaches past the sidebar, so over a page it would cover that page's toolbar.
+  // The card reaches past the sidebar, so over a page or a file it would cover what is being read.
   const workspacesShown = useAppStoreKey('activeView', (view) => view === 'terminal')
+  const readingFile = useAppStoreKey('activeTabType', (type) => type === 'editor')
   return (
     unanswered &&
     settled &&
     hasProjects &&
     sidebarOpen &&
     workspacesShown &&
+    !readingFile &&
     !busy &&
     !cardNoteOpen &&
     !otherTipShown &&

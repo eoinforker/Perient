@@ -7,11 +7,13 @@ export type PureClientDesktopBrowserTabMeta = {
 }
 
 /** Desktop-only state for a pure-client paired server that never lives on the server:
- *  local webview pages (browserRuntimeEnvironmentId === null) and unsaved editor drafts. */
+ *  local webview pages (browserRuntimeEnvironmentId === null), unsaved editor drafts, and the tabs shown. */
 export type PureClientDesktopOverlay = {
   readonly browserPagesByWorkspace?: Readonly<Record<string, readonly BrowserPage[]>>
   readonly browserTabMetaByWorkspace?: Readonly<Record<string, PureClientDesktopBrowserTabMeta>>
   readonly openFilesWithDrafts?: Readonly<Record<string, readonly PersistedOpenFile[]>>
+  /** Each workspace's front tab per tab group, the focused group's first. */
+  readonly shownTabsByWorktree?: Readonly<Record<string, readonly string[]>>
 }
 
 /** Incremental per-window delta sent from a renderer to main's desktop overlay store. */
@@ -22,6 +24,7 @@ export type PureClientDesktopOverlayPatch = {
   readonly browserTabMetaRemove?: readonly string[]
   readonly draftsSet?: Readonly<Record<string, PersistedOpenFile>>
   readonly draftsRemove?: readonly string[]
+  readonly shownTabsSet?: Readonly<Record<string, readonly string[]>>
 }
 
 /** Stable per-tab key for an editor draft inside a pure-client desktop overlay patch. */

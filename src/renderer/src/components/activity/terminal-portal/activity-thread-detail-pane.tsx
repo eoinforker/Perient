@@ -144,7 +144,12 @@ export function ActivityThreadDetailPane({
           {visibleThreadCount === 0 ? (
             <>
               <MessageSquareText className="size-7" />
-              {t('auto.components.activity.ActivityPrototypePage.e3db9892f6', 'No activity yet.')}
+              <p className="max-w-72 text-center">
+                {t(
+                  'components.activity.empty.detail',
+                  'Start an agent in any workspace. Its work shows up here.'
+                )}
+              </p>
             </>
           ) : (
             <>

@@ -193,6 +193,34 @@ export function startPaneThroughMainThenAttach(
 /** Sessions whose sleeping startPane already replied ok without leaving sleeping: never spin. */
 const sleepingStartPaneSettled = new WeakSet<ConnectPanePtySession>()
 
+/** A woken server can answer before its layout stream is back, so the pane still reads as sleeping. */
+function connectOnceAwake(session: ConnectPanePtySession, connect: () => void): void {
+  const finish = (): void => {
+    clearTimeout(timeout)
+    unsubscribe()
+    const idx = session.waitTeardowns.indexOf(finish)
+    if (idx !== -1) {
+      session.waitTeardowns.splice(idx, 1)
+    }
+  }
+  const timeout = setTimeout(() => {
+    finish()
+    showPaneStartFailure(session, 'terminal_not_started')
+  }, ROUTED_START_WAIT_TIMEOUT_MS)
+  const unsubscribe = subscribeAppStoreKeys(['terminalPaneStartsByPaneKey'], () => {
+    if (
+      useAppStore.getState().terminalPaneStartsByPaneKey[session.cacheKey]?.status === 'sleeping'
+    ) {
+      return
+    }
+    finish()
+    if (!session.disposed) {
+      connect()
+    }
+  })
+  session.waitTeardowns.push(finish)
+}
+
 /** Replace window starts with main-owned starts; sleeping panes wait for first view, while held panes attach and honor refusal. */
 export function defersToMainPaneStart(
   session: ConnectPanePtySession,
@@ -252,7 +280,11 @@ export function defersToMainPaneStart(
         // Main replied ok without leaving sleeping: break the startPane loop instead of recursing.
         sleepingStartPaneSettled.add(session)
         if (!session.deps.restoredPtyIdByLeafId?.[session.pane.leafId]) {
-          showPaneStartFailure(session, 'terminal_not_started')
+          if (session.runtimeEnvironmentId === null) {
+            showPaneStartFailure(session, 'terminal_not_started')
+          } else {
+            connectOnceAwake(session, connect)
+          }
           return
         }
       }

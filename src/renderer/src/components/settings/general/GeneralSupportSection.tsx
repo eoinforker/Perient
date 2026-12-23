@@ -111,7 +111,7 @@ export function GeneralSupportStarAction(): React.JSX.Element | null {
       ) : (
         <Star />
       )}
-      {t('auto.components.settings.GeneralSupportSection.964acc6bb4', 'Star')}
+      {t('auto.components.settings.GeneralSupportSection.964acc6bb4', 'Star on GitHub')}
     </Button>
   )
 }

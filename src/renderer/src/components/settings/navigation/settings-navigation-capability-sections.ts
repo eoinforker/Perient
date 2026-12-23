@@ -79,7 +79,7 @@ export function buildCapabilitySettingsSections(
       : []),
     {
       id: 'accounts',
-      title: t('auto.hooks.useSettingsNavigationMetadata.f70ac54d38', 'AI Provider Accounts'),
+      title: t('auto.hooks.useSettingsNavigationMetadata.f70ac54d38', 'AI provider accounts'),
       description: t(
         'settings.navigation.accounts.description',
         'Switch AI accounts and track provider usage.'
@@ -162,7 +162,7 @@ export function buildSetupSettingsSections(
       ? [
           {
             id: 'ceruden-account',
-            title: t('auto.components.settings.cerudenAccount.title', 'Ceruden Account'),
+            title: t('auto.components.settings.cerudenAccount.title', 'Ceruden account'),
             description: t(
               'auto.components.settings.cerudenAccount.description',
               'Share work instantly and reach your desktop from Ceruden Mobile wherever you are.'

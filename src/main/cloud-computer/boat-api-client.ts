@@ -28,6 +28,13 @@ const SandboxSchema = lazyZodSchema(() =>
     state: z.string(),
     error: z.string().nullish(),
     dataExpiredAt: z.string().nullish(),
+    name: z.string().nullish().catch(null),
+    type: z.string().nullish().catch(null),
+    labels: z.record(z.string(), z.string()).nullish().catch(null),
+    archiveAfter: z.string().nullish().catch(null),
+    awakeSince: z.string().nullish().catch(null),
+    dataExpiresAt: z.string().nullish().catch(null),
+    cost: z.object({ dollars: z.number() }).nullish().catch(null),
     stop: z
       .object({ status: z.string().nullish(), error: z.unknown().optional() })
       .nullish()
@@ -37,7 +44,15 @@ const SandboxSchema = lazyZodSchema(() =>
 export type BoatSandbox = z.infer<typeof SandboxSchema>
 
 const SandboxResponseSchema = lazyZodSchema(() => z.object({ sandbox: SandboxSchema }))
-const SandboxListSchema = lazyZodSchema(() => z.object({ sandboxes: z.array(SandboxSchema) }))
+const SandboxListSchema = lazyZodSchema(() =>
+  z.object({
+    sandboxes: z.array(SandboxSchema),
+    pageInfo: z.object({ nextCursor: z.string().nullish() }).nullish().catch(null)
+  })
+)
+const MeSchema = lazyZodSchema(() =>
+  z.object({ user: z.object({ id: z.string().nullish() }).nullish().catch(null) })
+)
 const SshKeySchema = lazyZodSchema(() =>
   z.object({
     machineIp: z.string().nullish(),
@@ -67,6 +82,8 @@ type CallOptions = {
   timeoutMs?: number
   /** Only calls Boat can safely run twice; others would risk a second paid computer. */
   repeatable?: boolean
+  /** A cancel waits for the answer: a dropped create could still start a computer unseen. */
+  finishOnCancel?: boolean
 }
 
 export type CreateBoatSandboxArgs = {
@@ -84,9 +101,10 @@ export class BoatApiClient {
     private readonly options: { base?: string; fetch?: BoatFetch; retryWindowMs?: number } = {}
   ) {}
 
-  /** Throws unless Boat accepts the key. */
-  async checkKey(): Promise<void> {
-    await this.call('/me', AnythingSchema, { timeoutMs: 20_000 })
+  /** Whose key this is; throws unless Boat accepts it. */
+  async accountId(signal?: AbortSignal): Promise<string | null> {
+    const { user } = await this.call('/me', MeSchema, { timeoutMs: 20_000, signal })
+    return user?.id ?? null
   }
 
   async create(args: CreateBoatSandboxArgs): Promise<BoatSandbox> {
@@ -100,7 +118,8 @@ export class BoatApiClient {
       },
       headers: { 'idempotency-key': args.idempotencyKey },
       signal: args.signal,
-      repeatable: true
+      repeatable: true,
+      finishOnCancel: true
     })
     return sandbox
   }
@@ -119,6 +138,27 @@ export class BoatApiClient {
       repeatable: true
     })
     return sandboxes
+  }
+
+  /** Every computer on the account, with this month's cost. */
+  async list(): Promise<BoatSandbox[]> {
+    const all: BoatSandbox[] = []
+    let cursor: string | null = null
+    do {
+      const query = new URLSearchParams({
+        limit: '200',
+        include: 'cost,awakeSince,dataExpiresAt',
+        ...(cursor ? { cursor } : {})
+      })
+      const page: z.infer<typeof SandboxListSchema> = await this.call(
+        `/sandboxes?${query.toString()}`,
+        SandboxListSchema,
+        { timeoutMs: 20_000 }
+      )
+      all.push(...page.sandboxes)
+      cursor = page.pageInfo?.nextCursor ?? null
+    } while (cursor)
+    return all
   }
 
   async setTtl(id: string, ttlSeconds: number | null, signal?: AbortSignal): Promise<void> {
@@ -219,7 +259,10 @@ export class BoatApiClient {
               ...options.headers
             },
             ...(options.body === undefined ? {} : { body: JSON.stringify(options.body) }),
-            signal: withTimeout(options.signal, options.timeoutMs ?? REQUEST_TIMEOUT_MS)
+            signal: withTimeout(
+              options.finishOnCancel ? undefined : options.signal,
+              options.timeoutMs ?? REQUEST_TIMEOUT_MS
+            )
           },
           options.signal
         )

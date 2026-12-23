@@ -9,6 +9,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import type { BotTemplate } from '../../../../../shared/bots/bot-templates'
 import { botTemplateWord } from '../../../../../shared/bots/bot-template-text'
 import { BotTemplateComesWith, BotTemplateComesWithHeading } from './BotTemplateComesWith'
+import { BotStage } from '../BotStage'
 import { BotTemplateMascot } from './BotTemplateMascot'
 import { botTemplateCategoryLabel } from './bot-template-labels'
 
@@ -31,32 +32,30 @@ export function BotTemplateDetail({
   const name = botTemplateWord(template, 'name', t)
   return (
     <div className="flex min-h-0 flex-1 flex-col">
+      <BotStage id={template.mascot} color={template.color} botPx={112} />
       <div
         className={cn(
-          'flex shrink-0 flex-col gap-5 border-b border-transparent px-6 pt-6 pb-5',
+          'flex shrink-0 flex-col gap-4 border-b border-transparent px-6 pt-5 pb-5',
           scrolled && 'border-border'
         )}
       >
-        <div className="flex items-center gap-3">
-          <BotTemplateMascot template={template} className="size-14 rounded-xl" />
-          <div className="min-w-0">
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
-              <span className="truncate">{name}</span>
-              {template.needsSetup ? <BotTemplateNeedsSetupBadge /> : null}
-            </h2>
-            <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">
-              <span>{botTemplateCategoryLabel(template.category, t)}</span>
-              <span className="inline-flex items-center gap-1">
-                <span aria-hidden="true">·</span>
-                {t('bots.templates.publisher', 'by Ceruden')}
-                <BadgeCheck
-                  className="size-3.5 shrink-0 text-callout-note"
-                  role="img"
-                  aria-label={t('bots.templates.official', 'Official Ceruden template')}
-                />
-              </span>
-            </p>
-          </div>
+        <div className="min-w-0">
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+            <span className="truncate">{name}</span>
+            {template.needsSetup ? <BotTemplateNeedsSetupBadge /> : null}
+          </h2>
+          <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">
+            <span>{botTemplateCategoryLabel(template.category, t)}</span>
+            <span className="inline-flex items-center gap-1">
+              <span aria-hidden="true">·</span>
+              {t('bots.templates.publisher', 'by Ceruden')}
+              <BadgeCheck
+                className="size-3.5 shrink-0 text-callout-note"
+                role="img"
+                aria-label={t('bots.templates.official', 'Official Ceruden template')}
+              />
+            </span>
+          </p>
         </div>
         <p className="text-sm text-foreground">{botTemplateWord(template, 'line', t)}</p>
         <Button type="button" onClick={onUse}>

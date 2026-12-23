@@ -3388,6 +3388,9 @@
         "readFailed": "Yapılandırma okunamadı: {{message}}",
         "readFileFallback": "Yapılandırma dosyası okunamadı"
       }
+    },
+    "stats": {
+      "description": "Ajanlarınızın yaptıkları ve her plandan ne kadar kaldığı."
     }
   },
   "menu": {
@@ -4200,9 +4203,6 @@
         "distroMissing": "Seçilen WSL dağıtımı kullanılamıyor. Kullanılabilir bir dağıtım seçin veya bu projeyi Windows'a geçirin.",
         "wslDefault": "WSL varsayılanı"
       },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "Geçici VM çalışma alanı uyandırılamadı"
-      },
       "ephemeralVmWorkspaceTarget": {
         "projectRootRegistrationFailed": "Tarif ile oluşturulan proje kökü çalışma zamanına kaydedilemedi.",
         "provisionedRootRequiresSsh": "Sağlanmış kök tarifleri şu anda doğrudan bir SSH bağlantısı gerektirir."
@@ -4736,7 +4736,7 @@
         "94a5afe910": "SSH Sunucuları",
         "40d80bad8a": "Beta",
         "de0c2907a1": "Uzak Ceruden Sunucuları",
-        "b351014180": "Ceruden istatistikleri; Claude, Codex, OpenCode ve Muse token analizleri ile Grok abonelik kullanımı.",
+        "b351014180": "Ajanlarınızın yaptıkları ve her plandan ne kadar kaldığı.",
         "d72a58b5b9": "İstatistikler ve Kullanım",
         "dcd0d9b74f": "Sık kullanılan eylemler için klavye kısayolları.",
         "94295ebfb3": "Kısayollar",
@@ -8168,7 +8168,6 @@
             "0bba8ca244": "istatistikler",
             "0e2a0b6431": "kullanım",
             "372debfac0": "istatistikler",
-            "26bb901fcd": "Ceruden istatistikleri; Claude, Codex, OpenCode ve Muse token analizleri ile Grok abonelik kullanımı.",
             "cb2430ae6a": "İstatistikler ve Kullanım",
             "f8a1b2c3d4": "grok",
             "e7f0a1b2c3": "abonelik",
@@ -11798,7 +11797,6 @@
           "c40dadaac8": "Mobil",
           "c2ee313198": "Dosyalar, terminaller, Git ve çalışma alanları için SSH üzerinden mevcut makineleri kullanın.",
           "7686cb5c36": "Kayıtlı bir Ceruden sunucusuna bağlanın.",
-          "8acf3f22e0": "Ceruden istatistikleri; Claude, Codex, OpenCode ve Muse token analizleri ile Grok abonelik kullanımı.",
           "a737a4bb22": "Yaygın eylemler için klavye kısayolları.",
           "23bf7a1ad4": "Kısayollar",
           "7210ac09c4": "Ajan etkinliği ve terminal olayları için yerel masaüstü bildirimleri.",
@@ -17850,9 +17848,6 @@
                 "line": {
                   "total": {
                     "chip": {
-                      "daa8e8e59b": "{{value0}} satır eklendi, {{value1}} satır silindi",
-                      "8a9b97b666": "{{value0}} satır eklendi",
-                      "52c366d88d": "{{value0}} satır silindi",
                       "4c1f70ba92": "{{value0}} - test kodu: {{value1}} satır eklendi, {{value2}} satır silindi",
                       "6b2d0f14a7": "Testler",
                       "9e4a3c5081": "Test olmayan",
@@ -21490,7 +21485,6 @@
       "activity": {
         "ActivityPrototypePage": {
           "cf780197a1": "Etkinliğini görüntülemek için bir ajan seçin",
-          "e3db9892f6": "Henüz etkinlik yok.",
           "1b633f5c1e": "Terminale bağlanıyor...",
           "8de7c5beaa": "Terminal kullanılamıyor",
           "866083500b": "Yeniden boyutlandırmak için sürükleyin",
@@ -21551,7 +21545,6 @@
           "standaloneTerminal": "Bağımsız terminal"
         },
         "ActivityTitlebarControls": {
-          "d6a8de3934": "ajan",
           "dc708f3eff": "Ajanları kapat",
           "unreadCount_other": "{{count}} okunmamış",
           "unreadCount_one": "{{count}} okunmamış"

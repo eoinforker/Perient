@@ -3388,6 +3388,9 @@
         "readFailed": "無法讀取設定：{{message}}",
         "readFileFallback": "無法讀取設定檔"
       }
+    },
+    "stats": {
+      "description": "代理程式完成的工作，以及各方案的剩餘用量。"
     }
   },
   "menu": {
@@ -4200,9 +4203,6 @@
         "distroMissing": "所選 WSL 發行版不可用。請選擇可用發行版，或將此專案切換到 Windows。",
         "wslDefault": "WSL 預設"
       },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "喚醒臨時虛擬機器工作區失敗"
-      },
       "ephemeralVmWorkspaceTarget": {
         "projectRootRegistrationFailed": "在執行環境中註冊由環境範本建立的專案根目錄失敗。",
         "provisionedRootRequiresSsh": "使用已佈建根目錄的環境範本目前需要直接 SSH 連線。"
@@ -4736,7 +4736,7 @@
         "94a5afe910": "SSH 主機",
         "40d80bad8a": "Beta",
         "de0c2907a1": "遠端 Ceruden 伺服器",
-        "b351014180": "Ceruden 統計、Claude／Codex／OpenCode／Muse Token 分析及 Grok 訂閱用量。",
+        "b351014180": "代理程式完成的工作，以及各方案的剩餘用量。",
         "d72a58b5b9": "統計與用量",
         "dcd0d9b74f": "常見操作的鍵盤快速鍵。",
         "94295ebfb3": "快速鍵",
@@ -8168,7 +8168,6 @@
             "0bba8ca244": "統計資料",
             "0e2a0b6431": "用量",
             "372debfac0": "統計資料",
-            "26bb901fcd": "Ceruden 統計、Claude／Codex／OpenCode／Muse Token 分析及 Grok 訂閱用量。",
             "cb2430ae6a": "統計和用量",
             "f8a1b2c3d4": "grok",
             "e7f0a1b2c3": "訂閱",
@@ -11795,7 +11794,6 @@
           "c40dadaac8": "行動版",
           "c2ee313198": "透過 SSH 使用已有機器處理檔案、終端機、Git 和工作區。",
           "7686cb5c36": "將此瀏覽器連線到已儲存的 Ceruden 伺服器。",
-          "8acf3f22e0": "Ceruden 統計、Claude／Codex／OpenCode／Muse token 分析及 Grok 訂閱用量。",
           "a737a4bb22": "常見操作的鍵盤快速鍵。",
           "23bf7a1ad4": "快速鍵",
           "7210ac09c4": "針對代理程式活動和終端機事件的原生桌面通知。",
@@ -17852,9 +17850,6 @@
                 "line": {
                   "total": {
                     "chip": {
-                      "daa8e8e59b": "新增了 {{value0}} 行，刪除了 {{value1}} 行",
-                      "8a9b97b666": "新增了 {{value0}} 行",
-                      "52c366d88d": "{{value0}} 行已刪除",
                       "4c1f70ba92": "{{value0}}, 測試程式碼：新增 {{value1}} 行，刪除 {{value2}} 行",
                       "6b2d0f14a7": "測試",
                       "9e4a3c5081": "非測試",
@@ -21492,7 +21487,6 @@
       "activity": {
         "ActivityPrototypePage": {
           "cf780197a1": "選擇一個代理程式以檢視其活動",
-          "e3db9892f6": "還沒有活動。",
           "1b633f5c1e": "正在連線至終端機...",
           "8de7c5beaa": "終端機無法使用",
           "866083500b": "拖曳以調整大小",
@@ -21553,7 +21547,6 @@
           "standaloneTerminal": "獨立終端機"
         },
         "ActivityTitlebarControls": {
-          "d6a8de3934": "代理程式",
           "dc708f3eff": "關閉代理程式",
           "unreadCount_other": "{{count}} 則未讀",
           "unreadCount_one": "{{count}} 則未讀"

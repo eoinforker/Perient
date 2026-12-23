@@ -7,6 +7,7 @@ import { promisify } from 'node:util'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { BoatApiClient } from './boat-api-client'
 import { BoatRecipeDriver } from './boat-recipe-driver'
+import { createAccountLedger } from './cloud-computer-files'
 import { folderName, parseEndpoint, parseHostKey } from './boat-recipe-values'
 import { portableOriginUrl } from './cloud-computer-project-copy'
 
@@ -20,6 +21,7 @@ class StandInBoat {
   machines = new Map<string, Machine>()
   calls: string[] = []
   trial = false
+  startTtl: number | null = null
   failCommands = false
   refuseDelete = false
   readonly server: Server
@@ -63,12 +65,18 @@ class StandInBoat {
     const json = body.length > 0 ? JSON.parse(body.toString()) : {}
     const [, , id, action] = url.pathname.split('/')
     this.calls.push(`${method} ${action ?? (id ? 'one' : 'all')}`)
-    if (headers.authorization !== 'Bearer boat_test') {
+    const account = headers.authorization?.toString().replace('Bearer boat_', '')
+    if (account !== 'test' && account !== 'other') {
       return [401, { ok: false, code: 'unauthorized', message: 'no' }]
+    }
+    if (url.pathname === '/me') {
+      return [200, { user: { id: account } }]
     }
     if (!id && method === 'GET') {
       const [key, value] = (url.searchParams.get('label') ?? '').split('=')
-      const found = [...this.machines.values()].filter((machine) => machine.labels[key] === value)
+      const found = [...this.machines.values()].filter(
+        (machine) => account === 'test' && machine.labels[key] === value
+      )
       return [200, { sandboxes: found }]
     }
     if (this.trial && 'ttlSeconds' in json && !(json.ttlSeconds <= 7200)) {
@@ -82,9 +90,10 @@ class StandInBoat {
         ttl: json.ttlSeconds
       }
       this.machines.set(machine.id, machine)
+      this.startTtl = machine.ttl
       return [202, { sandbox: machine }]
     }
-    const machine = this.machines.get(id)
+    const machine = account === 'test' ? this.machines.get(id) : undefined
     if (!machine) {
       return [404, { ok: false, code: 'not_found', message: 'gone' }]
     }
@@ -95,6 +104,9 @@ class StandInBoat {
         }
         this.machines.delete(id)
         return [202, {}]
+      }
+      if (method === 'PATCH') {
+        machine.ttl = json.ttlSeconds
       }
       const answer = { ...machine }
       // Each look moves a change along, as polling the real one does.
@@ -154,6 +166,7 @@ function driver(key = 'boat_test'): BoatRecipeDriver {
     gitHubToken: async () => null,
     sshKey: async () => ({ privateKeyPath: '/keys/id', publicKey: 'ssh-ed25519 AAAA ceruden' }),
     trustHostKey: async (query) => trusted.push(query),
+    accounts: createAccountLedger(root),
     pollMs: 1
   })
 }
@@ -204,6 +217,10 @@ describe('cloud computer on Boat', () => {
     // The password in the local remote must not travel.
     expect(await git(copy, 'remote', 'get-url', 'origin')).toBe('https://github.com/acme/app.git')
 
+    // A create cut off by a crash must stop on its own long before the user's own limit.
+    expect(boat.startTtl).toBe(7200)
+    expect(boat.machines.get('box1')?.ttl).toBe(8 * 3600)
+
     const step = { context: created.context, recipeResult: created.result }
     expect(await driver().runSuspend(step)).toMatchObject({ ok: true })
     expect(boat.machines.get('box1')?.state).toBe('archived')
@@ -252,6 +269,23 @@ describe('cloud computer on Boat', () => {
       onStderr: (line) => line.startsWith('Copying') && controller.abort()
     })
     expect(result).toMatchObject({ ok: false, errorCode: 'provisionCancelled' })
+    expect(boat.machines.size).toBe(0)
+  })
+
+  it('never calls a computer deleted because the key is for another account', async () => {
+    const created = await driver().runCreate({ context: { instanceId: 'i-7' } })
+    if (!created.ok) {
+      throw new Error(created.error)
+    }
+    const withResult = { context: created.context, recipeResult: created.result }
+    for (const step of [withResult, { context: created.context }]) {
+      expect(await driver('boat_other').runDestroy(step)).toMatchObject({
+        ok: false,
+        errorCode: 'cloudComputerOtherAccount'
+      })
+    }
+    expect(boat.machines.size).toBe(1)
+    expect(await driver().runDestroy(withResult)).toMatchObject({ ok: true })
     expect(boat.machines.size).toBe(0)
   })
 

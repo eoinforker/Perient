@@ -42,6 +42,8 @@ import { isSshSignInPendingTerminalError } from '../../errors/terminal-ssh-sign-
 import { terminalCreateThemeParams } from '../../appearance/terminal-view-attributes-publisher'
 /* eslint-disable max-lines -- Why: remote PTY transport keeps lifecycle, JSON fallback, and binary stream wiring together so reconnect/destroy ordering stays testable as one behavior surface. */
 import type { RuntimeRpcResponse } from '../../../../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
+import { RUNTIME_ENVIRONMENT_WAKING_ERROR_CODE } from '../../../../../../shared/remote-runtime/recipe-vm-wake'
+import { hasRuntimeRpcErrorCode } from '../../../../../../shared/remote-runtime/rpc/runtime-rpc-error-code'
 import {
   isRecoverableRemoteRuntimeConnectionError,
   isRuntimeRpcQueueOverloadError,
@@ -219,15 +221,22 @@ function isRetryableUnboundAttachError(error: unknown): boolean {
     isSshSignInPendingTerminalError(runtimeTerminalErrorMessage(error)) ||
     isRecoverableRemoteRuntimeConnectionError(clientError) ||
     isRuntimeRpcQueueOverloadError(clientError) ||
-    isRemoteTerminalStaleMessage(runtimeTerminalErrorMessage(error))
+    isRemoteTerminalStaleMessage(runtimeTerminalErrorMessage(error)) ||
+    isWakingError(error)
   )
+}
+
+/** The host refuses these before dialing, and the same request succeeds once the computer is up. */
+function isWakingError(error: unknown): boolean {
+  return hasRuntimeRpcErrorCode(error, RUNTIME_ENVIRONMENT_WAKING_ERROR_CODE)
 }
 
 // Stale pairing is refused before host dispatch; retry the binding on refreshed pairing without treating the terminal as changed.
 function isRecoverablePaneBindingError(error: unknown): boolean {
   return (
     isRecoverableRemoteRuntimeConnectionError(toRemoteRuntimeClientErrorLike(error)) ||
-    isRuntimeEnvironmentPairingChangedError(error)
+    isRuntimeEnvironmentPairingChangedError(error) ||
+    isWakingError(error)
   )
 }
 

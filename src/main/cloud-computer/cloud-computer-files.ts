@@ -1,6 +1,7 @@
 // What Ceruden keeps beside its other settings for cloud computers: the choices and the SSH key.
 import { mkdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { createHash } from 'node:crypto'
 import { loadSsh2 } from '../ssh/authentication/ssh2-module-load'
 import { stageCredentialFile } from '../credentials/credential-file-io'
 import {
@@ -61,6 +62,55 @@ async function readOrCreateSshKey(userDataPath: string): Promise<CloudComputerSs
   await mkdir(directory, { recursive: true })
   await stageCredentialFile(privateKeyPath, pair.private, { durable: true, createDirectory: true })
   return { privateKeyPath, publicKey: pair.public }
+}
+
+/** Tells this install's computers from another one's on the same Boat account. */
+export function installIdOf(sshKey: CloudComputerSshKey): string {
+  return createHash('sha256').update(sshKey.publicKey).digest('hex').slice(0, 16)
+}
+
+export type AccountLedger = {
+  remember: (instanceId: string, accountId: string | null) => Promise<void>
+  read: (instanceId: string) => Promise<string | null>
+  forget: (instanceId: string) => Promise<void>
+}
+
+let ledgerWrites: Promise<unknown> = Promise.resolve()
+
+export function createAccountLedger(userDataPath: string): AccountLedger {
+  const path = join(userDataPath, DIRECTORY, 'accounts.json')
+  const read = async (): Promise<Record<string, unknown>> => {
+    try {
+      const parsed: unknown = JSON.parse((await readTextIfPresent(path)) ?? '{}')
+      return parsed && typeof parsed === 'object' ? { ...parsed } : {}
+    } catch {
+      return {}
+    }
+  }
+  // One write at a time, or two creates at once would drop each other's line.
+  const change = (instanceId: string, accountId: string | undefined): Promise<void> => {
+    const write = ledgerWrites.then(async () => {
+      const ledger = await read()
+      if (ledger[instanceId] === accountId) {
+        return
+      }
+      ledger[instanceId] = accountId
+      await stageCredentialFile(path, JSON.stringify(ledger), {
+        durable: true,
+        createDirectory: true
+      })
+    })
+    ledgerWrites = write.catch(() => undefined)
+    return write
+  }
+  return {
+    remember: (instanceId, accountId) => change(instanceId, accountId ?? undefined),
+    forget: (instanceId) => change(instanceId, undefined),
+    read: async (instanceId) => {
+      const accountId = (await read())[instanceId]
+      return typeof accountId === 'string' ? accountId : null
+    }
+  }
 }
 
 async function readTextIfPresent(path: string): Promise<string | null> {

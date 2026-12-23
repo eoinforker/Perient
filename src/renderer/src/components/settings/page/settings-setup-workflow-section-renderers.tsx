@@ -29,7 +29,7 @@ export function renderCerudenAccountSettingsSection(
   return model.showDesktopOnlySettings ? (
     <SettingsSection
       id="ceruden-account"
-      title={t('auto.components.settings.cerudenAccount.title', 'Ceruden Account')}
+      title={t('auto.components.settings.cerudenAccount.title', 'Ceruden account')}
       description={
         serverName === null
           ? t(

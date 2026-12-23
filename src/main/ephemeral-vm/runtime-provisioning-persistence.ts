@@ -1,5 +1,6 @@
 import { toEphemeralVmRuntimeRecipeSnapshot } from '../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-timeouts'
 import { randomUUID } from 'node:crypto'
+import { isCloudComputerRecipe } from '../../shared/cloud-computer/cloud-computer'
 import { assertEphemeralVmRuntimeCheckoutModeCanPersist } from '../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtime-feature-store'
 import { getEphemeralVmRecipeResultConnection } from '../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipes'
 import {
@@ -150,7 +151,16 @@ export function reconcileInterruptedEphemeralVmProvisions(
       (runtime) => runtime.status === 'provisioning' && !isEphemeralVmProvisionLive(runtime.id)
     )
     .map((runtime) =>
-      markProvisionFailed(userDataPath, runtime.id, ephemeralVmFailure('provisionInterrupted'), now)
+      markProvisionFailed(
+        userDataPath,
+        runtime.id,
+        ephemeralVmFailure(
+          isCloudComputerRecipe({ id: runtime.recipeId })
+            ? 'cloudComputerInterrupted'
+            : 'provisionInterrupted'
+        ),
+        now
+      )
     )
 }
 

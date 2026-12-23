@@ -40,7 +40,7 @@ export function ActivityTitlebarControls(): React.JSX.Element {
         </Tooltip>
         <Bell className="size-3.5 shrink-0 text-muted-foreground" />
         <span className="truncate text-xs font-medium">
-          {t('auto.components.activity.ActivityTitlebarControls.d6a8de3934', 'agents')}
+          {t('components.activity.title', 'Agents')}
         </span>
         <Badge variant="secondary" className="h-5 px-1.5 text-[11px] font-normal">
           {t('auto.components.activity.ActivityTitlebarControls.unreadCount', '{{count}} unread', {

@@ -129,8 +129,30 @@ export const inChatWide = defineFixture({ width: 720, render: inChat })
 
 export const inChatNarrow = defineFixture({ width: 360, render: inChat })
 
+const writeApproval = {
+  title: 'Allow Write?',
+  plainTitle: true as const,
+  toolName: 'Write',
+  description: 'discount.js',
+  detail: JSON.stringify({
+    file_path: '/workspace/src/discount.js',
+    content:
+      'export function applyDiscount(total, percent) {\n  return total * (1 - percent / 100)\n}\n'
+  }),
+  options: [
+    { label: 'Allow', send: 'allow' },
+    { label: 'Deny', send: 'deny', declines: true as const }
+  ]
+}
+
+export const writeFile = defineFixture({
+  width: 560,
+  render: () => <NativeChatApprovalCard approval={writeApproval} onChoose={() => {}} />
+})
+
 const bashApproval = {
   title: 'Allow Bash?',
+  plainTitle: true as const,
   toolName: 'Bash',
   description: 'Remove notes.txt',
   detail: '{"command":"rm notes.txt"}',

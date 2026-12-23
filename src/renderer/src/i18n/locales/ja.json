@@ -2419,6 +2419,9 @@
         "readFailed": "設定を読み取れませんでした: {{message}}",
         "readFileFallback": "設定ファイルを読み取れませんでした"
       }
+    },
+    "stats": {
+      "description": "Agent の実績と、各プランの残量です。"
     }
   },
   "menu": {
@@ -3231,9 +3234,6 @@
         "distroMissing": "選択した WSL ディストリビューションは利用できません。利用可能なものを選ぶか、このプロジェクトを Windows に切り替えてください。",
         "wslDefault": "WSL のデフォルト"
       },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "一時的なVMワークスペースの起動に失敗しました"
-      },
       "ephemeralVmWorkspaceTarget": {
         "projectRootRegistrationFailed": "レシピによって作成されたプロジェクトルートをランタイムに登録できませんでした。",
         "provisionedRootRequiresSsh": "現在、プロビジョニングされたルートレシピには直接 SSH 接続が必要です。"
@@ -3767,7 +3767,7 @@
         "94a5afe910": "SSH ホスト",
         "40d80bad8a": "ベータ",
         "de0c2907a1": "リモート Ceruden サーバー",
-        "b351014180": "Ceruden の統計に加え、Claude、Codex、OpenCode、Muse のトークン分析と Grok サブスクリプション使用状況。",
+        "b351014180": "Agent の実績と、各プランの残量です。",
         "d72a58b5b9": "統計と使用状況",
         "dcd0d9b74f": "よく使う操作のキーボードショートカット。",
         "94295ebfb3": "ショートカット",
@@ -7187,7 +7187,6 @@
             "0bba8ca244": "統計",
             "0e2a0b6431": "使用量",
             "372debfac0": "統計",
-            "26bb901fcd": "Ceruden の統計に加え、Claude、Codex、OpenCode、Muse のトークン分析と Grok サブスクリプション使用状況。",
             "cb2430ae6a": "統計と使用状況",
             "f8a1b2c3d4": "grok",
             "e7f0a1b2c3": "サブスクリプション",
@@ -10806,7 +10805,6 @@
           "c40dadaac8": "モバイル",
           "c2ee313198": "ファイル、ターミナル、Git、ワークスペースに既存のマシンを SSH 経由で使用します。",
           "7686cb5c36": "このブラウザを保存された Ceruden サーバーに接続します。",
-          "8acf3f22e0": "Ceruden の統計に加え、Claude、Codex、OpenCode、Muse のトークン分析と Grok サブスクリプション使用状況。",
           "a737a4bb22": "よく使う操作のキーボードショートカット。",
           "23bf7a1ad4": "ショートカット",
           "7210ac09c4": "Agent のアクティビティとターミナルイベントに関するネイティブのデスクトップ通知。",
@@ -16884,9 +16882,6 @@
                 "line": {
                   "total": {
                     "chip": {
-                      "daa8e8e59b": "{{value0}} 行追加、{{value1}} 行削除",
-                      "8a9b97b666": "{{value0}} 行追加",
-                      "52c366d88d": "{{value0}} 行が削除されました",
                       "4c1f70ba92": "{{value0}}, テストコード: {{value1}} 行追加、{{value2}} 行削除",
                       "6b2d0f14a7": "テスト",
                       "9e4a3c5081": "非テスト",
@@ -20527,7 +20522,6 @@
       "activity": {
         "ActivityPrototypePage": {
           "cf780197a1": "Agent を選択してそのアクティビティを表示します",
-          "e3db9892f6": "まだアクティビティはありません。",
           "1b633f5c1e": "ターミナルに接続中…",
           "8de7c5beaa": "ターミナルが使用できません",
           "866083500b": "ドラッグしてサイズを変更します",
@@ -20589,7 +20583,6 @@
           "clearNotification": "通知を消去"
         },
         "ActivityTitlebarControls": {
-          "d6a8de3934": "Agent",
           "dc708f3eff": "Agent を閉じる",
           "unreadCount_other": "未読 {{count}} 件",
           "unreadCount_one": "未読 {{count}} 件"
@@ -36718,8 +36711,7 @@
   },
   "cloudComputer": {
     "section": {
-      "title": "クラウドコンピュータ",
-      "description": "ワークスペースに専用のマシンを割り当てます。ノートパソコンを閉じても動き続け、スリープ中は費用がかかりません。"
+      "title": "クラウドコンピュータ"
     },
     "key": {
       "label": "Boat キー",
@@ -36728,10 +36720,8 @@
       "replace": "キーを置き換える",
       "add": "キーを追加",
       "cancel": "キャンセル",
-      "get": "キーを取得",
       "savedDescription": "このコンピュータに保存済み（末尾 {{hint}}）。料金は Boat から直接請求されます。",
       "unreadable": "保存したキーをこのコンピュータで読み取れません。もう一度貼り付けてください。",
-      "description": "コンピュータはあなた自身の Boat アカウントで動作し、料金は Boat から直接請求されます。キーはこのコンピュータに残ります。",
       "change": "変更",
       "remove": "削除"
     },
@@ -36745,7 +36735,6 @@
     },
     "stop": {
       "label": "スリープまで",
-      "description": "料金の安全策です。ファイルは残り、ワークスペースを開くと再開します。Boat の無料トライアルは 2 時間でスリープします。",
       "never": "しない",
       "hours": "{{hours}} 時間"
     },

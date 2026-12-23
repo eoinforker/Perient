@@ -27,6 +27,18 @@ import { sshDesktopHost } from '../../ssh/application/ssh-desktop-host'
 import { requestDesktopBrowserBridgeReconcile } from '../browser/desktop-browser-bridge-reconcile'
 import { listUnrestoredPortForwards } from './ssh-port-forward-unrestored'
 
+const LOST_CONTACT: ReadonlySet<SshConnectionState['status']> = new Set([
+  'reconnecting',
+  'reconnection-failed',
+  'error'
+])
+
+let runtimeOwnedHostLost: (() => void) | null = null
+
+export function onRuntimeOwnedSshHostLost(listener: () => void): void {
+  runtimeOwnedHostLost = listener
+}
+
 export function broadcastSshState(targetId: string, state: SshConnectionState): void {
   // The bridge serves claimed hosts, including owned ones whose state stays internal below.
   requestDesktopBrowserBridgeReconcile()
@@ -34,6 +46,9 @@ export function broadcastSshState(targetId: string, state: SshConnectionState): 
   // Internal targets must not leak transport state into clients' persisted reconnect hints.
   if (isOwnedSshTargetId(targetId) || (target && isRuntimeOwnedSshTarget(target))) {
     currentRuntime?.invalidateSshWorktreeScanCache?.(targetId)
+    if (LOST_CONTACT.has(state.status) && target && isRuntimeOwnedSshTarget(target)) {
+      runtimeOwnedHostLost?.()
+    }
     return
   }
   const enrichedState = withSshRemotePlatform(targetId, state)

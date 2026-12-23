@@ -15,6 +15,7 @@ export type WindowOverlayBucket = {
   browserPages: Record<string, readonly BrowserPage[]>
   browserTabMeta: Record<string, PureClientDesktopBrowserTabMeta>
   drafts: Record<string, PersistedOpenFile>
+  shownTabs: Record<string, readonly string[]>
 }
 
 export type PersistedServerOverlay = {
@@ -27,14 +28,15 @@ function isPlainRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export function emptyOverlayBucket(): WindowOverlayBucket {
-  return { browserPages: {}, browserTabMeta: {}, drafts: {} }
+  return { browserPages: {}, browserTabMeta: {}, drafts: {}, shownTabs: {} }
 }
 
 export function isOverlayBucketEmpty(bucket: WindowOverlayBucket): boolean {
   return (
     Object.keys(bucket.browserPages).length === 0 &&
     Object.keys(bucket.browserTabMeta).length === 0 &&
-    Object.keys(bucket.drafts).length === 0
+    Object.keys(bucket.drafts).length === 0 &&
+    Object.keys(bucket.shownTabs).length === 0
   )
 }
 
@@ -62,6 +64,13 @@ function parseBucket(raw: unknown): WindowOverlayBucket | null {
             ? { sessionPartition: meta.sessionPartition }
             : {})
         }
+      }
+    }
+  }
+  if (isPlainRecord(raw.shownTabs)) {
+    for (const [worktreeId, tabIds] of Object.entries(raw.shownTabs)) {
+      if (worktreeId && Array.isArray(tabIds) && tabIds.every((id) => typeof id === 'string')) {
+        bucket.shownTabs[worktreeId] = tabIds
       }
     }
   }

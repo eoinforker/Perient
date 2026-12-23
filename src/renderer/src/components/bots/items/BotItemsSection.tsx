@@ -13,6 +13,7 @@ import {
 } from '../../../../../shared/bots/bot-item-groups'
 import { BotItemsAllClear } from './BotItemsAllClear'
 import { BotItemsList } from './BotItemsList'
+import { OwnBotStage } from '../BotStage'
 import { BotItemsLoading } from './BotItemsLoading'
 import { BotItemsReadFailed } from './BotItemsReadFailed'
 import type { BotItemsShownList } from './use-bot-items-shown-list'
@@ -104,7 +105,8 @@ export function BotItemsSection({
         </p>
       ) : (
         // Icon and title on one row, the body below: all flush on the rows' and section headers' left rail.
-        <div className="flex flex-col gap-2 px-2 py-12 text-left text-xs text-muted-foreground">
+        <div className="flex flex-col gap-2 px-2 pt-2 pb-8 text-left text-xs text-muted-foreground">
+          <OwnBotStage bot={bot} botPx={104} className="mb-2 rounded-xl" />
           <div className="flex items-center gap-2">
             <ListChecks className="size-4 shrink-0" />
             <b className="text-[13px] font-medium text-foreground">

@@ -53,7 +53,7 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     id: 'accounts',
     group: 'agents',
     titleKey: 'auto.hooks.useSettingsNavigationMetadata.f70ac54d38',
-    titleDefault: 'AI Provider Accounts',
+    titleDefault: 'AI provider accounts',
     members: ['accounts']
   },
   {

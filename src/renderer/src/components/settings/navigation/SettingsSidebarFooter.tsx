@@ -39,7 +39,7 @@ export function SettingsSidebarFooter({
       >
         <Folders className="size-4 shrink-0" />
         <span className="wrap-anywhere">
-          {t('settings.breadcrumb.projectSettings', 'Project Settings')}
+          {t('settings.breadcrumb.projectSettings', 'Project settings')}
         </span>
         <span className="ml-auto text-xs tabular-nums text-worktree-sidebar-foreground/65">
           {count}

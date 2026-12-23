@@ -3253,6 +3253,9 @@
         "readFailed": "Impossible de lire la configuration : {{message}}",
         "readFileFallback": "Impossible de lire le fichier de configuration"
       }
+    },
+    "stats": {
+      "description": "Ce que vos agents ont fait et ce qu’il reste de chaque forfait."
     }
   },
   "menu": {
@@ -4069,9 +4072,6 @@
         "distroMissing": "La distro WSL sélectionnée est indisponible. Choisissez une distro disponible ou basculez ce projet sur Windows.",
         "wslDefault": "WSL par défaut"
       },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "Échec du réveil de l'espace de travail VM éphémère"
-      },
       "ephemeralVmWorkspaceTarget": {
         "projectRootRegistrationFailed": "Échec de l'enregistrement sur le runtime de la racine de projet créée par la recette.",
         "provisionedRootRequiresSsh": "Les recettes à racine provisionnée nécessitent actuellement une connexion SSH directe."
@@ -4614,7 +4614,7 @@
         "94a5afe910": "Hôtes SSH",
         "40d80bad8a": "Beta",
         "de0c2907a1": "Serveurs Ceruden distants",
-        "b351014180": "Statistiques Ceruden, plus analyses de tokens Claude, Codex, OpenCode, Muse et utilisation d'abonnement Grok.",
+        "b351014180": "Ce que vos agents ont fait et ce qu’il reste de chaque forfait.",
         "d72a58b5b9": "Statistiques & usage",
         "dcd0d9b74f": "Raccourcis clavier pour les actions courantes.",
         "94295ebfb3": "Raccourcis",
@@ -8111,7 +8111,6 @@
             "0bba8ca244": "statistiques",
             "0e2a0b6431": "utilisation",
             "372debfac0": "stats",
-            "26bb901fcd": "Statistiques Ceruden, plus analyses de tokens Claude, Codex, OpenCode, Muse et utilisation d'abonnement Grok.",
             "cb2430ae6a": "Statistiques & usage",
             "f8a1b2c3d4": "grok",
             "e7f0a1b2c3": "abonnement",
@@ -11826,7 +11825,6 @@
           "c40dadaac8": "Mobile",
           "c2ee313198": "Utilisez des machines existantes via SSH pour les fichiers, les terminaux, Git et les espaces de travail.",
           "7686cb5c36": "Connectez ce navigateur à un serveur Ceruden enregistré.",
-          "8acf3f22e0": "Statistiques Ceruden, plus analyses de tokens Claude, Codex, OpenCode, Muse et utilisation d'abonnement Grok.",
           "a737a4bb22": "Raccourcis clavier pour les actions courantes.",
           "23bf7a1ad4": "Raccourcis",
           "7210ac09c4": "Notifications natives du bureau pour l'activité des agents et les événements du terminal.",
@@ -17947,9 +17945,6 @@
                 "line": {
                   "total": {
                     "chip": {
-                      "daa8e8e59b": "{{value0}} lignes ajoutées, {{value1}} lignes supprimées",
-                      "8a9b97b666": "{{value0}} lignes ajoutées",
-                      "52c366d88d": "{{value0}} lignes supprimées",
                       "4c1f70ba92": "{{value0}}, code de test : {{value1}} lignes ajoutées, {{value2}} lignes supprimées",
                       "6b2d0f14a7": "Tests",
                       "9e4a3c5081": "Hors tests",
@@ -21623,7 +21618,6 @@
       "activity": {
         "ActivityPrototypePage": {
           "cf780197a1": "Sélectionnez un agent pour voir son activité",
-          "e3db9892f6": "Aucune activité pour l'instant.",
           "1b633f5c1e": "Connexion au terminal...",
           "8de7c5beaa": "Terminal indisponible",
           "866083500b": "Faire glisser pour redimensionner",
@@ -21687,7 +21681,6 @@
           "clearNotification": "Effacer la notification"
         },
         "ActivityTitlebarControls": {
-          "d6a8de3934": "agents",
           "dc708f3eff": "Fermer les agents",
           "unreadCount_one": "{{count}} non lu",
           "unreadCount_other": "{{count}} non lus",
@@ -37365,8 +37358,7 @@
   },
   "cloudComputer": {
     "section": {
-      "title": "Ordinateurs cloud",
-      "description": "Donnez à un espace de travail sa propre machine. Elle continue de travailler quand votre portable est fermé, et ne coûte rien en veille."
+      "title": "Ordinateurs cloud"
     },
     "key": {
       "label": "Clé Boat",
@@ -37375,10 +37367,8 @@
       "replace": "Remplacer la clé",
       "add": "Ajouter la clé",
       "cancel": "Annuler",
-      "get": "Obtenir une clé",
       "savedDescription": "Enregistrée sur cet ordinateur, se termine par {{hint}}. Boat vous facture directement.",
       "unreadable": "Votre clé enregistrée ne peut pas être lue sur cet ordinateur. Collez-la à nouveau.",
-      "description": "Les ordinateurs tournent sur votre propre compte Boat, et Boat vous facture directement. La clé reste sur cet ordinateur.",
       "change": "Modifier",
       "remove": "Retirer"
     },
@@ -37392,7 +37382,6 @@
     },
     "stop": {
       "label": "Mise en veille après",
-      "description": "Un garde-fou pour votre facture. Les fichiers sont conservés, et ouvrir l’espace de travail le réveille. L’essai gratuit de Boat se met en veille après 2 heures.",
       "never": "Jamais",
       "hours": "{{hours}} heures"
     },

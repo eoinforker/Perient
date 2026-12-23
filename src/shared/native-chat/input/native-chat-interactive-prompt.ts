@@ -25,6 +25,8 @@ export type ChatApproval = {
   displayName?: string
   /** The tool the agent asks to run, when its provider names it. */
   toolName?: string
+  /** The title is Ceruden's own "Allow <tool>?", so a card may say it more plainly. */
+  plainTitle?: true
   description?: string
   decisionReason?: string
   blockedPath?: string
@@ -51,6 +53,9 @@ export function chatApprovalFromJournal(
     title: approvalJournalTitle(body, say),
     ...(body.displayName ? { displayName: body.displayName } : {}),
     ...(body.toolName ? { toolName: body.toolName } : {}),
+    ...(body.toolName && body.title === `Allow ${body.toolName}?`
+      ? { plainTitle: true as const }
+      : {}),
     ...(description ? { description } : {}),
     ...(body.decisionReason ? { decisionReason: body.decisionReason } : {}),
     ...(body.blockedPath ? { blockedPath: body.blockedPath } : {}),

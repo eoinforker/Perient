@@ -24,6 +24,7 @@ import type { PureClientDesktopOverlay } from '../../../shared/workspace-session
 import type { WorkspaceSessionState } from '../../../shared/workspace-session/workspace-session-state-types'
 import { fileBaseName } from '../files/file-paths'
 import { mergeDesktopOverlayIntoSession } from './remote-server-desktop-overlay-merge'
+import { shownTabsView } from './remote-server-shown-tabs'
 
 export { mergeDesktopOverlayIntoSession }
 
@@ -169,19 +170,11 @@ export function projectLastSeenWorkspaceSessionResult(
           labels[tab.id] = tab.customTitle?.trim() || (path ? fileBaseName(path) : 'Editor')
         }
       }
-      const knownTabIds = new Set(layout.tabs.map((tab) => tab.id))
-      const wsGroups: DesktopLayoutView['groups'][string] = {}
-      for (const group of layout.groups) {
-        const firstTabId = group.tabIds.find((id) => knownTabIds.has(id)) ?? null
-        wsGroups[group.id] = {
-          activeTabId: firstTabId,
-          recentTabIds: firstTabId ? [firstTabId] : []
-        }
-      }
-      const firstGroup = layout.groups[0]
-      const firstTabId =
-        firstGroup?.tabIds.find((id) => knownTabIds.has(id)) ?? layout.tabs[0]?.id ?? null
-      const firstTab = layout.tabs.find((t) => t.id === firstTabId)
+      const {
+        groups: wsGroups,
+        activeGroupId,
+        activeTab
+      } = shownTabsView(layout, desktopOverlay?.shownTabsByWorktree?.[key])
 
       workspaces[key] = workspaceLayout
       Object.assign(terminalRows, wsTerminalRows)
@@ -191,15 +184,16 @@ export function projectLastSeenWorkspaceSessionResult(
       if (Object.keys(wsGroups).length > 0) {
         groupsView[key] = wsGroups
       }
-      if (firstGroup) {
-        activeGroupIdByWorktree[key] = firstGroup.id
+      if (activeGroupId) {
+        activeGroupIdByWorktree[key] = activeGroupId
       }
-      if (firstTab) {
-        activeTabIdByWorktree[key] = firstTab.kind === 'terminal' ? firstTab.entityId : firstTab.id
+      if (activeTab) {
+        activeTabIdByWorktree[key] =
+          activeTab.kind === 'terminal' ? activeTab.entityId : activeTab.id
         activeTabTypeByWorktree[key] =
-          firstTab.kind === 'browser'
+          activeTab.kind === 'browser'
             ? 'browser'
-            : firstTab.kind === 'terminal'
+            : activeTab.kind === 'terminal'
               ? 'terminal'
               : 'editor'
       }

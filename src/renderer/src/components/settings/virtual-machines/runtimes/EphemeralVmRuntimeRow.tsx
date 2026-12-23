@@ -3,8 +3,6 @@ import type { EphemeralVmRuntimeRecord } from '../../../../../../shared/remote-r
 import { getEphemeralVmRecipeResultProjectRoot } from '../../../../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipes'
 import { useTranslate } from '@/i18n/use-translate'
 import { ephemeralVmCleanupErrorText } from '@/runtime/ephemeral-vm/ephemeral-vm-error-copy'
-import { cloudComputerName } from '@/runtime/ephemeral-vm/cloud-computer-copy'
-import { isCloudComputerRecipe } from '../../../../../../shared/cloud-computer/cloud-computer'
 import { cn } from '@/lib/class-names'
 import { Button } from '../../../ui/button'
 
@@ -38,8 +36,6 @@ export function EphemeralVmRuntimeRow({
   const cleanupError = ephemeralVmCleanupErrorText(runtime)
   const isProvisioning = runtime.status === 'provisioning'
   // Write-ahead rows never got a recipe result, so destroy only knows the instance id.
-  const isCloudComputer = isCloudComputerRecipe({ id: runtime.recipeId })
-  const recipeLabel = isCloudComputer ? cloudComputerName(t) : runtime.recipeId
   const isUntracked = !runtime.recipeResult && !isProvisioning
   return (
     <div className="flex items-center gap-3 px-4 py-3">
@@ -51,12 +47,14 @@ export function EphemeralVmRuntimeRow({
       />
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 items-center gap-2">
-          <div className="truncate text-sm font-medium">{runtime.workspaceName || recipeLabel}</div>
+          <div className="truncate text-sm font-medium">
+            {runtime.workspaceName || runtime.recipeId}
+          </div>
           <span className="shrink-0 text-[11px] text-muted-foreground">{statusLabel}</span>
           {hasError ? <AlertTriangle className="size-3.5 shrink-0 text-destructive" /> : null}
         </div>
         <p className="truncate text-xs text-muted-foreground">
-          {recipeLabel} ·{' '}
+          {runtime.recipeId} ·{' '}
           {runtime.recipeResult
             ? getEphemeralVmRecipeResultProjectRoot(runtime.recipeResult)
             : runtime.id}
@@ -64,8 +62,7 @@ export function EphemeralVmRuntimeRow({
         {cleanupError ? (
           <p className="mt-0.5 truncate text-xs text-destructive">{cleanupError}</p>
         ) : null}
-        {/* Ceruden finds its own computers by label, so the recipe advice doesn't apply. */}
-        {isUntracked && !isCloudComputer ? (
+        {isUntracked ? (
           <p className="mt-0.5 text-xs text-muted-foreground">
             {t(
               'auto.components.settings.EphemeralVmRuntimesSection.untrackedRuntimeHint',
@@ -92,7 +89,7 @@ export function EphemeralVmRuntimeRow({
             )}
           </Button>
         ) : null}
-        {runtime.cleanupStatus === 'failed' && !isCloudComputer ? (
+        {runtime.cleanupStatus === 'failed' ? (
           <Button
             type="button"
             variant="ghost"

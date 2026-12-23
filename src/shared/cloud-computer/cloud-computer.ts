@@ -1,3 +1,5 @@
+import type { EphemeralVmFailure } from '../remote-runtime/ephemeral-vm-recipes/ephemeral-vm-failure-copy'
+import type { SecretAtRestProtection } from '../secure-storage/secret-at-rest-protection'
 import type { CerudenVmRecipe } from '../workspace-setup/ceruden-yaml-hook-types'
 
 /** Reserved: repo and plugin recipes can't take this id, because it spends the user's Boat balance. */
@@ -53,7 +55,44 @@ export type CloudComputerStatus = CloudComputerPreferences & {
   key: 'none' | 'saved' | 'unreadable'
   /** Last four characters, so the user can tell which key is saved. */
   keyHint: string | null
+  /** Plaintext where the system has no keyring to seal it with. */
+  keyProtection: SecretAtRestProtection | null
 }
+
+export type CloudComputerState =
+  | 'starting'
+  | 'on'
+  | 'stopping'
+  | 'asleep'
+  | 'failed'
+  | 'deleting'
+  /** Boat has nothing for this record: already deleted, or on another account. */
+  | 'gone'
+  /** Boat couldn't be asked. */
+  | 'unknown'
+
+export type CloudComputer = {
+  /** Boat's id; null when only this install's record is left. */
+  machineId: string | null
+  /** This install's record; null for a computer nothing here is using. */
+  runtimeId: string | null
+  workspaceId: string | null
+  name: string | null
+  state: CloudComputerState
+  size: CloudComputerSize | null
+  awakeSince: number | null
+  sleepsAt: number | null
+  filesKeptUntil: number | null
+  /** This calendar month, from Boat. */
+  monthDollars: number | null
+  /** Started by Ceruden somewhere else on the same Boat account. */
+  fromElsewhere: boolean
+  failure: EphemeralVmFailure | null
+}
+
+export type CloudComputerList = { computers: CloudComputer[]; failure: EphemeralVmFailure | null }
+
+export type CloudComputerActionResult = { ok: true } | ({ ok: false } & EphemeralVmFailure)
 
 export type CloudComputerKeyResult = { ok: true } | { ok: false; error: string; errorCode?: string }
 

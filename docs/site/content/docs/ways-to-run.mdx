@@ -74,11 +74,17 @@ Full detail: [Remote Ceruden Servers](/docs/remote-servers).
 
 ## 4. Cloud computers
 
-Add your [Boat](https://boat.dev) API key under **Settings → Remote Ceruden Servers → Cloud computers**, then choose **Cloud computer** under **Run on**. Ceruden starts a machine, copies your project's committed history to it and opens the workspace there. Boat bills you directly.
+A cloud computer runs one workspace, so agents keep going when your laptop is closed. The computers come from [Boat](https://boat.dev), a separate company. You use your own Boat account, and Boat bills you directly.
 
-- The project needs a GitHub remote. Uncommitted changes are not copied.
-- A new machine is not signed in to anything. Sign in to your agent there, and turn on **Sign in to GitHub** to copy your GitHub login to each new machine.
-- It sleeps by itself after 8 hours by default, keeps its files, and wakes when you open the workspace. Deleting the workspace deletes the machine.
+1. On Boat, open **API Keys** and make a key with the **ci** preset. Boat shows it once, and it lasts 30 days unless you pick a longer expiry.
+1. In Ceruden, paste it under **Settings → Remote hosts → Cloud computers**.
+1. Create a workspace and choose **Cloud computer** under **Run on**. Ceruden starts the computer, copies your project's committed history to it and opens the workspace there.
+
+- **Your project** needs a GitHub remote. Uncommitted changes are not copied.
+- **Signing in:** a new computer is not signed in to anything. Sign in to your agent there, and turn on **Sign in to GitHub** to copy your GitHub login to each new one.
+- **Cost:** you pay by the second while it's on. **Your cloud computers** lists each one with its hourly price, what it has cost this month and when it will sleep. The list includes any that no workspace uses.
+- **Sleep:** it sleeps 8 hours after it starts unless you change that, even if an agent is working. Opening the workspace wakes it. Boat keeps a sleeping computer's files for at least 14 days, so push work you want to keep.
+- **Deleting** the workspace deletes the computer. If that fails, Ceruden warns you and keeps trying while it's open.
 
 ## 5. Cloud VMs (per-workspace environments)
 

@@ -44,7 +44,24 @@ export const EPHEMERAL_VM_FAILURE_COPY = {
     'Boat needs payment details, or your balance ran out. Check billing at boat.dev.',
   cloudComputerOffline: 'Couldn’t reach Boat. Check your connection and try again.',
   cloudComputerTimedOut: 'Boat took more than 10 minutes. Try again.',
-  cloudComputerGone: 'Boat no longer has this computer. Delete it here and start a new one.'
+  cloudComputerGone: 'Boat no longer has this computer. Delete it here and start a new one.',
+  cloudComputerFilesExpired:
+    'This computer slept for over two weeks, so Boat deleted its files. Delete it here and start a new one.',
+  cloudComputerKeyLimited:
+    'Your Boat key isn’t allowed to do this. Make one with the “ci” preset at boat.dev and save it in Settings > Remote hosts.',
+  cloudComputerSizeNotOnPlan:
+    'Your Boat plan doesn’t include this size. Pick a smaller one in Settings > Remote hosts.',
+  cloudComputerTooManyOn:
+    'You have as many computers on as your Boat plan allows. Put one to sleep or delete it, then try again.',
+  cloudComputerTooManyStarts:
+    'You’ve started as many computers as Boat allows for now. Wait a while, then try again.',
+  cloudComputerTrialUsed:
+    'Your Boat trial’s free hours are used up. Start a plan at boat.dev, then try again.',
+  cloudComputerUnavailable: 'Boat has no computer free right now. Try again in a few minutes.',
+  cloudComputerOtherAccount:
+    'This computer is on a different Boat account and may still cost money. Save that account’s key, or delete it at boat.dev.',
+  cloudComputerInterrupted:
+    'Ceruden closed while this computer was starting. Delete it so it stops costing money.'
 } as const
 
 export type EphemeralVmFailureCode = keyof typeof EPHEMERAL_VM_FAILURE_COPY

@@ -2333,6 +2333,9 @@
         "readFailed": "无法读取配置：{{message}}",
         "readFileFallback": "无法读取配置文件"
       }
+    },
+    "stats": {
+      "description": "智能体完成的工作，以及各套餐的剩余用量。"
     }
   },
   "menu": {
@@ -3138,9 +3141,6 @@
         "distroMissing": "所选 WSL 发行版不可用，请选择可用发行版，或将此项目切换到 Windows",
         "wslDefault": "WSL"
       },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "唤醒临时虚拟机工作区失败"
-      },
       "ephemeralVmWorkspaceTarget": {
         "projectRootRegistrationFailed": "在运行时上注册环境模板创建的项目根目录失败",
         "provisionedRootRequiresSsh": "Provisioned-root 配方目前需要直接 SSH 连接"
@@ -3681,7 +3681,7 @@
         "94a5afe910": "SSH 主机",
         "40d80bad8a": "测试版",
         "de0c2907a1": "远程 Ceruden 服务器",
-        "b351014180": "Ceruden 统计，以及 Claude、Codex、OpenCode、Muse Token 分析和 Grok 订阅使用量",
+        "b351014180": "智能体完成的工作，以及各套餐的剩余用量。",
         "d72a58b5b9": "统计和使用情况",
         "dcd0d9b74f": "常用操作的键盘快捷键",
         "94295ebfb3": "快捷键",
@@ -7099,7 +7099,6 @@
             "0bba8ca244": "统计数据",
             "0e2a0b6431": "用量",
             "372debfac0": "统计数据",
-            "26bb901fcd": "Ceruden 统计，以及 Claude、Codex、OpenCode、Muse Token 分析和 Grok 订阅使用量",
             "cb2430ae6a": "统计和使用情况",
             "f8a1b2c3d4": "grok",
             "e7f0a1b2c3": "订阅",
@@ -10666,7 +10665,6 @@
           "c40dadaac8": "移动端",
           "c2ee313198": "通过 SSH 在已有机器上处理文件、终端、Git 和工作区",
           "7686cb5c36": "将此浏览器连接到已保存的 Ceruden 服务器",
-          "8acf3f22e0": "Ceruden 统计，以及 Claude、Codex、OpenCode、Muse Token 分析和 Grok 订阅使用量",
           "a737a4bb22": "常用操作的键盘快捷键",
           "23bf7a1ad4": "快捷键",
           "7210ac09c4": "智能体与终端事件的桌面通知",
@@ -16781,9 +16779,6 @@
                 "line": {
                   "total": {
                     "chip": {
-                      "daa8e8e59b": "新增 {{value0}} 行，删除 {{value1}} 行",
-                      "8a9b97b666": "新增 {{value0}} 行",
-                      "52c366d88d": "删除 {{value0}} 行",
                       "4c1f70ba92": "{{value0}}, 测试代码：新增 {{value1}} 行，删除 {{value2}} 行",
                       "6b2d0f14a7": "测试",
                       "9e4a3c5081": "非测试",
@@ -20421,7 +20416,6 @@
       "activity": {
         "ActivityPrototypePage": {
           "cf780197a1": "选择一个智能体以查看其活动",
-          "e3db9892f6": "还没有活动",
           "1b633f5c1e": "连接终端...",
           "8de7c5beaa": "终端不可用",
           "866083500b": "拖动以调整大小",
@@ -20483,7 +20477,6 @@
           "clearNotification": "清除通知"
         },
         "ActivityTitlebarControls": {
-          "d6a8de3934": "智能体",
           "dc708f3eff": "紧密智能体",
           "unreadCount_other": "{{count}} 条未读",
           "unreadCount_one": "{{count}} 条未读"

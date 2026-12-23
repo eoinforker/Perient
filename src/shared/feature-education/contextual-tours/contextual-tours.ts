@@ -47,6 +47,8 @@ export type ContextualTourStep = {
   requiredForStart?: boolean
   fallbackCopy?: string
   preferredPlacement?: ContextualTourStepPlacement
+  /** Line the card up with the target's start edge, so it never reaches over what is before it. */
+  alignStart?: true
   targetPulse?: boolean
   control?: ContextualTourStepControl
   primaryAction?: ContextualTourStepAction
@@ -95,6 +97,7 @@ export const CONTEXTUAL_TOURS = [
         targetSelector: '[data-contextual-tour-target="tab-create-menu"]',
         requiredForStart: true,
         preferredPlacement: 'bottom',
+        alignStart: true,
         targetPulse: true
       },
       // Exactly one split step shows: its target exists only for the active tab's kind.

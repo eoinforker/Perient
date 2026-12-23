@@ -5,7 +5,13 @@ import {
 } from '../pane/ownership/native-chat-view-memory'
 import { approvalDetailPreview } from '../../../../../shared/agent-session/requests/prompts/agent-session-approval-detail-preview'
 import type { ChatApproval } from '../../../../../shared/native-chat/input/native-chat-interactive-prompt'
+import {
+  readEditApprovalDetail,
+  type EditApprovalDetail
+} from '../../../../../shared/agent-session/requests/prompts/agent-session-approval-edit-detail'
 import { readShellApprovalDetail } from '../../../../../shared/agent-session/requests/prompts/agent-session-approval-shell-detail'
+
+const EDIT_PREVIEW_LINES = 8
 
 /** A quiet approval's clamped detail: a shell call's command, its other arguments, and whether Details shows. */
 export function useNativeChatApprovalQuietDetail(
@@ -16,6 +22,10 @@ export function useNativeChatApprovalQuietDetail(
   memoryKey?: string
 ): {
   text: string | null
+  /** Whether the detail is a shell call's command. */
+  isCommand: boolean
+  /** A write or edit call's change, with only its first lines while Details is closed. */
+  edit: EditApprovalDetail | null
   otherArguments: string | null
   textRef: React.RefObject<HTMLDivElement | null>
   otherArgumentsRef: React.RefObject<HTMLDivElement | null>
@@ -37,8 +47,17 @@ export function useNativeChatApprovalQuietDetail(
     () => (detail === null ? null : readShellApprovalDetail(detail, toolName, description)),
     [detail, toolName, description]
   )
-  const text = shellDetail?.command ?? detail
-  const otherArguments = shellDetail?.otherArguments ?? null
+  const fullEdit = useMemo(
+    () => (detail === null ? null : readEditApprovalDetail(detail, toolName)),
+    [detail, toolName]
+  )
+  const editFolds = fullEdit !== null && fullEdit.lines.length > EDIT_PREVIEW_LINES
+  const edit =
+    fullEdit && editFolds && !open
+      ? { ...fullEdit, lines: fullEdit.lines.slice(0, EDIT_PREVIEW_LINES) }
+      : fullEdit
+  const text = fullEdit ? null : (shellDetail?.command ?? detail)
+  const otherArguments = fullEdit?.otherArguments ?? shellDetail?.otherArguments ?? null
   useLayoutEffect(() => {
     const nodes = [textRef.current, otherArgumentsRef.current].filter((node) => node !== null)
     if (nodes.length === 0 || open) {
@@ -57,6 +76,18 @@ export function useNativeChatApprovalQuietDetail(
     }
     return () => observer.disconnect()
   }, [text, otherArguments, open])
-  const showsToggle = text !== null && (open || clamped || approvalDetailPreview(text) !== text)
-  return { text, otherArguments, textRef, otherArgumentsRef, open, setOpen, showsToggle }
+  const showsToggle = fullEdit
+    ? editFolds || clamped || (open && otherArguments !== null)
+    : text !== null && (open || clamped || approvalDetailPreview(text) !== text)
+  return {
+    text,
+    isCommand: shellDetail !== null,
+    edit,
+    otherArguments,
+    textRef,
+    otherArgumentsRef,
+    open,
+    setOpen,
+    showsToggle
+  }
 }
