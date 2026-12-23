@@ -1109,6 +1109,17 @@
       "fix": "Fix this",
       "dismiss": "Dismiss",
       "crashed": "The page is blank"
+    },
+    "compareSizes": {
+      "title": "Compare sizes",
+      "phone": "Phone",
+      "tablet": "Tablet",
+      "desktop": "Desktop",
+      "refresh": "Refresh",
+      "close": "Close",
+      "open": "Use this size",
+      "failed": "Couldn't picture the page at this size.",
+      "waiting": "Taking a picture…"
     }
   },
   "editor": {

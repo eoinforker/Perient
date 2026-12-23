@@ -1,3 +1,4 @@
+import { setComparedPage } from '../page-sizes/compared-page-store'
 import { issueBrowserGuestNavigation } from '../host-guest/metadata/browser-guest-metadata-cache'
 import { withSharedVisualImages } from '@/components/native-chat/media/visuals/native-chat-visual-share'
 import { useLocalBrowserPageSiteDisplaySource } from './toolbar/browser-page-site-display-source'
@@ -276,6 +277,7 @@ export function BrowserPageToolbar({
             onFind: onOpenFind,
             onHardReload: () => runReloadTrigger('hard-reload'),
             onOpenDevTools: () => void window.api.browser.openDevTools({ browserPageId }),
+            onCompareSizes: isBlankTab || loadFailed ? null : () => setComparedPage(browserPageId),
             onOpenExternal
           }}
           extensionsSub={
