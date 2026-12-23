@@ -30,7 +30,13 @@ export function describeCloneFailure(error: string, t: Translate): CloneFailureC
       detail
     }
   }
-  if (UNREACHABLE.test(error)) {
+  // Git blames access for every other HTTP failure, so this one yields to the more exact causes.
+  const unreachable =
+    UNREACHABLE.test(error) ||
+    (/unable to access '/i.test(error) &&
+      !SIGN_IN_NEEDED.test(error) &&
+      !ADDRESS_NOT_FOUND.test(error))
+  if (unreachable) {
     return {
       message: t(
         'clone.failure.unreachable',
