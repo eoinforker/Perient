@@ -299,7 +299,7 @@ export function BrowserAnnotateToolPalette({
         aria-label={t('browser.annotatePalette.label', 'Annotate tools')}
         className={cn(
           // Frosted glass with a fading hairline and layered shadow, so it stands out over any page.
-          'perient-hairline-fade absolute z-40 flex w-max items-center gap-1 rounded-xl border border-floating-border bg-floating-surface p-1 text-xs text-popover-foreground shadow-floating backdrop-blur-[18px] backdrop-saturate-[1.45] transition-[opacity,transform] duration-100 motion-reduce:transition-none [&_button:not(:disabled):not([aria-disabled="true"])]:transition-[color,background-color,border-color,transform] [&_button:not(:disabled):not([aria-disabled="true"])]:active:scale-[0.97]',
+          'ceruden-hairline-fade absolute z-40 flex w-max items-center gap-1 rounded-xl border border-floating-border bg-floating-surface p-1 text-xs text-popover-foreground shadow-floating backdrop-blur-[18px] backdrop-saturate-[1.45] transition-[opacity,transform] duration-100 motion-reduce:transition-none [&_button:not(:disabled):not([aria-disabled="true"])]:transition-[color,background-color,border-color,transform] [&_button:not(:disabled):not([aria-disabled="true"])]:active:scale-[0.97]',
           seeThrough ? 'pointer-events-none opacity-15' : 'pointer-events-auto',
           snapping && 'transition-[left,top] duration-150 ease-out',
           left === null && 'invisible'

@@ -31,7 +31,7 @@ function testAuthConfig(apiUrl: string): CerudenCloudAuthConfig {
     {
       CERUDEN_CLOUD_API_URL: apiUrl,
       CERUDEN_CLOUD_CLIENT_ID: 'ceruden-desktop',
-      CERUDEN_RELAY_URL: 'https://relay.perient.example'
+      CERUDEN_RELAY_URL: 'https://relay.ceruden.example'
     },
     false,
     false

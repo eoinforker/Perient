@@ -1,6 +1,6 @@
 import { cleanCloudServiceUrl } from '../../network/cloud-service-url'
 
-// Perient does not default to an upstream OIDC issuer; set PERIENT_CLOUD_OIDC_ISSUER (or CERUDEN_CLOUD_OIDC_ISSUER) to self-host.
+// Ceruden does not default to an upstream OIDC issuer; set CERUDEN_CLOUD_OIDC_ISSUER to self-host.
 export const CERUDEN_CLOUD_OIDC_ISSUER = ''
 export const CERUDEN_CLOUD_OIDC_AUDIENCE = 'sts.amazonaws.com'
 export const CERUDEN_CLOUD_OIDC_TTL_SECONDS = 300
@@ -8,7 +8,7 @@ export const CERUDEN_CLOUD_OIDC_TTL_SECONDS = 300
 export function resolveProjectCloudOidcIssuer(env?: Record<string, string | undefined>): string {
   const source = env ?? (typeof process !== 'undefined' ? process.env : undefined)
   const configured =
-    source?.PERIENT_CLOUD_OIDC_ISSUER?.trim() || source?.CERUDEN_CLOUD_OIDC_ISSUER?.trim()
+    source?.CERUDEN_CLOUD_OIDC_ISSUER?.trim() || source?.PERIENT_CLOUD_OIDC_ISSUER?.trim()
   return cleanCloudServiceUrl(configured, false) ?? ''
 }
 

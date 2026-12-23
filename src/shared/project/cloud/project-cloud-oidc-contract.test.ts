@@ -18,9 +18,9 @@ describe('Project Cloud OIDC contract & snapshot hygiene', () => {
     expect(resolveProjectCloudOidcIssuer({})).toBe('')
     expect(
       resolveProjectCloudOidcIssuer({
-        PERIENT_CLOUD_OIDC_ISSUER: 'https://oidc.perient.example'
+        PERIENT_CLOUD_OIDC_ISSUER: 'https://oidc.ceruden.example'
       })
-    ).toBe('https://oidc.perient.example')
+    ).toBe('https://oidc.ceruden.example')
 
     const defaultClaims = buildProjectOidcClaims({
       orgId: 'org_acme',
@@ -53,13 +53,13 @@ describe('Project Cloud OIDC contract & snapshot hygiene', () => {
         orgId: 'org_acme',
         projectId: 'proj_123',
         awsAccountId: '123456789012',
-        issuer: 'https://oidc.perient.example'
+        issuer: 'https://oidc.ceruden.example'
       })
     )
     expect(configuredPolicy.Statement[0].Principal.Federated).toBe(
-      'arn:aws:iam::123456789012:oidc-provider/oidc.perient.example'
+      'arn:aws:iam::123456789012:oidc-provider/oidc.ceruden.example'
     )
-    expect(configuredPolicy.Statement[0].Condition.StringLike['oidc.perient.example:sub']).toBe(
+    expect(configuredPolicy.Statement[0].Condition.StringLike['oidc.ceruden.example:sub']).toBe(
       'org:org_acme:project:proj_123:principal:*'
     )
 

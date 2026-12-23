@@ -28,16 +28,16 @@ export function resolveConfiguredShareHosts(
   if (!source) {
     return hosts
   }
-  const list = source.PERIENT_SHARE_HOSTS ?? ''
+  const list = source.CERUDEN_SHARE_HOSTS || source.PERIENT_SHARE_HOSTS || ''
   for (const entry of list.split(',')) {
     addShareHostCandidate(hosts, entry)
   }
   // Keep static dot-notation access when reading default process.env so Expo/Metro can inline it.
   const expoShareUrl =
     env !== undefined
-      ? env.EXPO_PUBLIC_PERIENT_SHARE_URL
+      ? env.EXPO_PUBLIC_CERUDEN_SHARE_URL || env.EXPO_PUBLIC_PERIENT_SHARE_URL
       : typeof process !== 'undefined'
-        ? process.env.EXPO_PUBLIC_PERIENT_SHARE_URL
+        ? process.env.EXPO_PUBLIC_CERUDEN_SHARE_URL || process.env.EXPO_PUBLIC_PERIENT_SHARE_URL
         : undefined
   addShareHostCandidate(hosts, expoShareUrl)
   addShareHostCandidate(hosts, source.PERIENT_ARTIFACTS_API_URL)

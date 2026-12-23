@@ -28,7 +28,7 @@ Always try fixes in this strict order; do not jump to a heavier layer when an ea
 
 - Turn each confirmed failure into a crisp decision-boundary case under \`config/scripts/evals/cases/*.json\` (strict \`next_action\` enum, zero execution of model output), keeping regression cases for behaviours that already pass.
 - Validate case schemas and frontmatter offline first:
-  \`node config/scripts/evals/perient-checkpoint-eval.mjs --dry-run\`
+  \`node config/scripts/evals/bot-checkpoint-eval.mjs --dry-run\`
 - When running live comparisons, pin the baseline with \`--ref <base-git-ref>\` and compare against \`--ref worktree\` using the same fixed case suite, \`--role\`, and \`--model\`.
 - Change one variable at a time. Report **passed / total** per group alongside token usage, estimated cost, and latency. Note when a 1–2 case swing falls inside small-sample noise.
 - Never execute model-produced commands or strings while grading.
@@ -37,7 +37,7 @@ Always try fixes in this strict order; do not jump to a heavier layer when an ea
 
 - **Capability lock:** never widen tools, connectors, memory scopes, or \`webSearch\` (\`webSearch\` may only be disabled, never enabled via an override) to mask a prompt failure.
 - **Child budget narrowing:** when proposing or delegating a helper run, cap its budget tier at or below the parent run’s budget tier—never escalate it.
-- **Turn deadline:** if \`PERIENT_TURN_DEADLINE\` (ISO-8601 UTC) is set, stop starting new eval sweeps before it expires and report the measurements gathered so far.
+- **Turn deadline:** if \`CERUDEN_TURN_DEADLINE\` (ISO-8601 UTC) is set, stop starting new eval sweeps before it expires and report the measurements gathered so far.
 - **Human sign-off:** present findings, the proposed minimal change, and before/after metrics for review. Do not modify files or push changes until your owner approves.
 
 ## 5. Report format

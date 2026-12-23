@@ -127,13 +127,16 @@ describe('resolveBotProjectRuntimeEnv', () => {
     ).rejects.toThrow(/UNBOUND_SECRET/)
   })
 
-  it('injects PERIENT_TURN_DEADLINE when turnTimeoutMinutes is set and omits it when unset', async () => {
+  it('injects CERUDEN_TURN_DEADLINE when turnTimeoutMinutes is set and omits it when unset', async () => {
     const nowMs = Date.UTC(2026, 11, 18, 22, 0, 0)
     const standalone = await resolveBotSessionEnv(null, undefined, {
       turnTimeoutMinutes: 15,
       nowMs
     })
-    expect(standalone).toEqual({ PERIENT_TURN_DEADLINE: '2026-12-18T22:15:00.000Z' })
+    expect(standalone).toEqual({
+      CERUDEN_TURN_DEADLINE: '2026-12-18T22:15:00.000Z',
+      PERIENT_TURN_DEADLINE: '2026-12-18T22:15:00.000Z'
+    })
 
     const unset = await resolveBotSessionEnv(null, undefined)
     expect(unset).toEqual({})
@@ -144,11 +147,12 @@ describe('resolveBotProjectRuntimeEnv', () => {
     })
     expect(bound).toEqual({
       APP_ENV: 'staging',
+      CERUDEN_TURN_DEADLINE: '2026-12-18T22:30:00.000Z',
       PERIENT_TURN_DEADLINE: '2026-12-18T22:30:00.000Z'
     })
   })
 
-  it('strips stale PERIENT_TURN_DEADLINE when unset or out of Date range without mutating input', async () => {
+  it('strips stale CERUDEN_TURN_DEADLINE when unset or out of Date range without mutating input', async () => {
     const base = { APP_ENV: 'staging', PERIENT_TURN_DEADLINE: '2020-01-01T00:00:00.000Z' }
     expect(withBotTurnDeadlineEnv(base)).toEqual({ APP_ENV: 'staging' })
     expect(base.PERIENT_TURN_DEADLINE).toBe('2020-01-01T00:00:00.000Z')

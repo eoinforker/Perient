@@ -16,7 +16,7 @@ export type ConnectionDiagnosticsSubmissionResult = { ok: true } | { ok: false; 
 /** Resolves an explicitly configured diagnostics endpoint; returns null when unset or invalid. */
 export function resolveConnectionDiagnosticsEndpoint(
   configuredUrl: string | undefined = typeof process !== 'undefined'
-    ? process.env.EXPO_PUBLIC_PERIENT_FEEDBACK_URL
+    ? process.env.EXPO_PUBLIC_CERUDEN_FEEDBACK_URL || process.env.EXPO_PUBLIC_PERIENT_FEEDBACK_URL
     : undefined
 ): string | null {
   const trimmed = configuredUrl?.trim()

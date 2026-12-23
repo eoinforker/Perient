@@ -46,7 +46,7 @@ export function MobileBotAvatar({
     )
   }
   // The mascot pictures are transparent: their tile color goes behind, and on a dark one the light rim.
-  // Legacy outfit sprite sheets are skipped because Cerufox & Ceruden mascots are self-contained studio portraits.
+  // Legacy outfit sprite sheets are skipped because Ceruden mascots are self-contained studio portraits.
   const color = avatar.color ?? DEFAULT_BOT_AVATAR_COLOR
   // A bundled picture keeps its own pixel size unless told otherwise.
   const layer = { width: size, height: size }

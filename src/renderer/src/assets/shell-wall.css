@@ -28,7 +28,7 @@
     margin-left: var(--shell-card-inset);
     border-radius: var(--shell-card-radius);
     background-color: var(--shell-frame);
-    box-shadow: var(--perient-sheet-shadow);
+    box-shadow: var(--ceruden-sheet-shadow);
   }
 
   & [data-right-sidebar-open] > [data-right-sidebar-panel-column] {

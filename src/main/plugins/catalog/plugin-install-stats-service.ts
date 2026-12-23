@@ -26,7 +26,7 @@ export function resolvePluginInstallStatsUrl(
   env: NodeJS.ProcessEnv = process.env,
   packaged: boolean = isPackagedBuild()
 ): string {
-  const configured = env.PERIENT_PLUGIN_STATS_URL?.trim() || env.CERUDEN_PLUGIN_STATS_URL?.trim()
+  const configured = env.CERUDEN_PLUGIN_STATS_URL?.trim() || env.PERIENT_PLUGIN_STATS_URL?.trim()
   return cleanCloudServiceUrl(configured, !packaged) ?? ''
 }
 

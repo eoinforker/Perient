@@ -54,7 +54,8 @@ export function isFeatureWallMediaTile(tile: FeatureWallTile): tile is FeatureWa
   return tile.kind === 'media'
 }
 
-export const PERIENT_DOCS_URL = 'https://github.com/eoinforker/ceruden/blob/main/docs/PERIENT.md'
+export const CERUDEN_DOCS_URL =
+  'https://github.com/eoinforker/ceruden/blob/main/docs/architecture.md'
 
 export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
   {
@@ -67,7 +68,7 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
     posterPath: 'tile-01.poster.jpg',
     recordedAtPath: 'tile-01.recorded-at.json',
     owner: 'worktree-orchestration',
-    docsUrl: `${PERIENT_DOCS_URL}#quick-start`
+    docsUrl: `${CERUDEN_DOCS_URL}#quick-start`
   },
   {
     id: 'tile-02',
@@ -79,7 +80,7 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
     posterPath: 'tile-02.poster.jpg',
     recordedAtPath: 'tile-02.recorded-at.json',
     owner: 'terminal',
-    docsUrl: `${PERIENT_DOCS_URL}#what-shipped-in-phase-1`
+    docsUrl: `${CERUDEN_DOCS_URL}#what-shipped-in-phase-1`
   },
   {
     id: 'tile-03',
@@ -91,7 +92,7 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
     posterPath: 'tile-03.poster.jpg',
     recordedAtPath: 'tile-03.recorded-at.json',
     owner: 'task-integrations',
-    docsUrl: `${PERIENT_DOCS_URL}#what-shipped-in-phase-2`
+    docsUrl: `${CERUDEN_DOCS_URL}#what-shipped-in-phase-2`
   },
   {
     id: 'tile-04',
@@ -103,7 +104,7 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
     posterPath: 'tile-04.poster.jpg',
     recordedAtPath: 'tile-04.recorded-at.json',
     owner: 'agent-integrations',
-    docsUrl: `${PERIENT_DOCS_URL}#perient`
+    docsUrl: CERUDEN_DOCS_URL
   },
   {
     id: 'tile-05',
@@ -115,7 +116,7 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
     posterPath: 'tile-05.poster.jpg',
     recordedAtPath: 'tile-05.recorded-at.json',
     owner: 'browser-experience',
-    docsUrl: `${PERIENT_DOCS_URL}#what-shipped-in-phase-1`
+    docsUrl: `${CERUDEN_DOCS_URL}#what-shipped-in-phase-1`
   },
   {
     id: 'tile-06',
@@ -127,7 +128,7 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
     posterPath: 'tile-06.poster.jpg',
     recordedAtPath: 'tile-06.recorded-at.json',
     owner: 'ssh-workspaces',
-    docsUrl: `${PERIENT_DOCS_URL}#what-shipped-in-phase-2`
+    docsUrl: `${CERUDEN_DOCS_URL}#what-shipped-in-phase-2`
   },
   {
     id: 'tile-07',
@@ -140,7 +141,7 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
     posterPath: 'tile-07.poster.jpg',
     recordedAtPath: 'tile-07.recorded-at.json',
     owner: 'editor',
-    docsUrl: `${PERIENT_DOCS_URL}#quick-start`
+    docsUrl: `${CERUDEN_DOCS_URL}#quick-start`
   },
   {
     id: 'tile-08',
@@ -152,7 +153,7 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
     posterPath: 'tile-08.poster.jpg',
     recordedAtPath: 'tile-08.recorded-at.json',
     owner: 'diff-review',
-    docsUrl: `${PERIENT_DOCS_URL}#what-shipped-in-wave-3`
+    docsUrl: `${CERUDEN_DOCS_URL}#what-shipped-in-wave-3`
   },
   {
     id: 'tile-09',
@@ -163,7 +164,7 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
     posterPath: 'tile-09.poster.jpg',
     recordedAtPath: 'tile-09.recorded-at.json',
     owner: 'ceruden-cli',
-    docsUrl: `${PERIENT_DOCS_URL}#quick-start`
+    docsUrl: `${CERUDEN_DOCS_URL}#quick-start`
   },
   {
     id: 'tile-10',
@@ -175,7 +176,7 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
     posterPath: 'tile-10.poster.jpg',
     recordedAtPath: 'tile-10.recorded-at.json',
     owner: 'keyboard-ux',
-    docsUrl: `${PERIENT_DOCS_URL}#what-shipped-in-wave-3`
+    docsUrl: `${CERUDEN_DOCS_URL}#what-shipped-in-wave-3`
   },
   {
     id: 'tile-11',
@@ -187,7 +188,7 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
     posterPath: 'tile-11.poster.jpg',
     recordedAtPath: 'tile-11.recorded-at.json',
     owner: 'usage-rate-limits',
-    docsUrl: `${PERIENT_DOCS_URL}#what-shipped-in-phase-2`
+    docsUrl: `${CERUDEN_DOCS_URL}#what-shipped-in-phase-2`
   },
   {
     id: 'tile-12',
@@ -199,6 +200,6 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
     posterPath: 'tile-12.poster.jpg',
     recordedAtPath: 'tile-12.recorded-at.json',
     owner: 'file-preview',
-    docsUrl: `${PERIENT_DOCS_URL}#quick-start`
+    docsUrl: `${CERUDEN_DOCS_URL}#quick-start`
   }
 ] as const

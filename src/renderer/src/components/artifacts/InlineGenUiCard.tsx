@@ -160,7 +160,7 @@ export function InlineGenUiCard({
     const observer = new MutationObserver(refresh)
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['class', 'style', 'data-theme', 'data-perient-atmosphere']
+      attributeFilter: ['class', 'style', 'data-theme', 'data-ceruden-atmosphere']
     })
     return () => observer.disconnect()
   }, [])

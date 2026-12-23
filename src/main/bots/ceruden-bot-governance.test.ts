@@ -165,13 +165,17 @@ describe('CerudenBotGovernance', () => {
     runStart.dispose()
   })
 
-  it('injects sanitized PERIENT_TURN_DEADLINE in bot-project-runtime-env via ceruden-bot-governance', async () => {
+  it('injects sanitized CERUDEN_TURN_DEADLINE in bot-project-runtime-env via ceruden-bot-governance', async () => {
     const nowMs = Date.UTC(2026, 11, 19, 12, 0, 0)
     const env = withBotTurnDeadlineEnv(
       { EXISTING: '1', PERIENT_TURN_DEADLINE: 'stale' },
       { runOverrides: { timeoutMinutes: 10, tools: ['shell'] }, nowMs }
     )
-    expect(env).toEqual({ EXISTING: '1', PERIENT_TURN_DEADLINE: '2026-12-19T12:10:00.000Z' })
+    expect(env).toEqual({
+      EXISTING: '1',
+      CERUDEN_TURN_DEADLINE: '2026-12-19T12:10:00.000Z',
+      PERIENT_TURN_DEADLINE: '2026-12-19T12:10:00.000Z'
+    })
 
     const resolved = await resolveBotProjectRuntimeEnv({
       bot: { id: 'bot-env-1', skillProjects: [] },
@@ -182,7 +186,7 @@ describe('CerudenBotGovernance', () => {
       nowMs
     })
     // Narrowed to min(30, 12) = 12 minutes.
-    expect(resolved.env.PERIENT_TURN_DEADLINE).toBe('2026-12-19T12:12:00.000Z')
+    expect(resolved.env.CERUDEN_TURN_DEADLINE).toBe('2026-12-19T12:12:00.000Z')
   })
 
   it('enforces shouldRunMemoryTidy threshold and corroboration filtering in checkTidyUpDraft', () => {

@@ -1,4 +1,4 @@
-// Perient Atelier Companions — 20 original studio portraits bundled for desktop and mobile.
+// Ceruden Atelier Companions — 20 original studio portraits bundled for desktop and mobile.
 import type { BotMascotId } from '../../../../shared/bot-avatar'
 import A1 from '../../../../shared/bot-mascots/A1.webp?url'
 import B1 from '../../../../shared/bot-mascots/B1.webp?url'

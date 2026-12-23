@@ -28,13 +28,13 @@ describe('validateBotHostApprovalUrl', () => {
       cerudenProfileAuthStatus: {
         activeProfileId: 'local-default',
         configured: true,
-        signInOrigin: 'https://login.perient.example',
+        signInOrigin: 'https://login.ceruden.example',
         state: 'local',
         persistence: 'none'
       }
     })
     expect(
-      validateBotHostApprovalUrl('https://login.perient.example/device?code=ABCD-1234')
+      validateBotHostApprovalUrl('https://login.ceruden.example/device?code=ABCD-1234')
     ).toEqual({
       ok: true
     })
@@ -50,21 +50,21 @@ describe('validateBotHostApprovalUrl', () => {
       cerudenProfileAuthStatus: {
         activeProfileId: 'local-default',
         configured: true,
-        signInOrigin: 'https://auth-staging.perient.example',
+        signInOrigin: 'https://auth-staging.ceruden.example',
         state: 'local',
         persistence: 'none'
       }
     })
-    const stagingUrl = 'https://auth-staging.perient.example/v1/server-sign-in/verify?request=req-1'
+    const stagingUrl = 'https://auth-staging.ceruden.example/v1/server-sign-in/verify?request=req-1'
     expect(validateBotHostApprovalUrl(stagingUrl)).toEqual({ ok: true })
     expect(validateBotHostApprovalUrl('https://login.ceruden.com/device?code=ABCD-1234').ok).toBe(
       false
     )
     expect(
-      validateBotHostApprovalUrl('http://auth-staging.perient.example/v1/server-sign-in').ok
+      validateBotHostApprovalUrl('http://auth-staging.ceruden.example/v1/server-sign-in').ok
     ).toBe(false)
     expect(
-      validateBotHostApprovalUrl('https://user@auth-staging.perient.example/v1/server-sign-in').ok
+      validateBotHostApprovalUrl('https://user@auth-staging.ceruden.example/v1/server-sign-in').ok
     ).toBe(false)
 
     const action = await resolveWaitingSignInPrompt(
@@ -90,12 +90,12 @@ describe('validateBotHostApprovalUrl', () => {
   })
 
   it('refuses non-Ceruden or spoofed URLs under both default and configured origins', () => {
-    for (const configuredOrigin of [undefined, 'https://auth-staging.perient.example']) {
+    for (const configuredOrigin of [undefined, 'https://auth-staging.ceruden.example']) {
       for (const hostileUrl of [
         'http://login.ceruden.com/device?code=ABCD-1234',
         'https://login.ceruden.com@evil.example/device',
         'https://login.ceruden.com.evil.example/device',
-        'https://auth-staging.perient.example.evil.example/device',
+        'https://auth-staging.ceruden.example.evil.example/device',
         'https://evil.example/https://login.ceruden.com/device',
         'javascript:alert(1)',
         'file:///C:/Windows/System32/calc.exe',
@@ -151,12 +151,12 @@ describe('remote host Ceruden Cloud approval browser routing', () => {
       cerudenProfileAuthStatus: {
         activeProfileId: 'local-default',
         configured: true,
-        signInOrigin: 'https://login.perient.example',
+        signInOrigin: 'https://login.ceruden.example',
         state: 'local',
         persistence: 'none'
       }
     })
-    const approvalUrl = 'https://login.perient.example/device?code=ABCD-1234'
+    const approvalUrl = 'https://login.ceruden.example/device?code=ABCD-1234'
 
     for (const hostId of ['runtime:ubuntu-ssh', 'runtime:headless-linux'] as const) {
       openUrl.mockClear()
@@ -196,12 +196,12 @@ describe('remote host Ceruden Cloud approval browser routing', () => {
       cerudenProfileAuthStatus: {
         activeProfileId: 'local-default',
         configured: true,
-        signInOrigin: 'https://login.perient.example',
+        signInOrigin: 'https://login.ceruden.example',
         state: 'local',
         persistence: 'none'
       }
     })
-    const approvalUrl = 'https://login.perient.example/device?code=ABCD-1234'
+    const approvalUrl = 'https://login.ceruden.example/device?code=ABCD-1234'
 
     const openResult = await openBotHostApprovalPage(approvalUrl)
     expect(openResult.ok).toBe(false)

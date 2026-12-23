@@ -45,7 +45,7 @@ function makeWorktree(id: string, displayName: string): Worktree {
 const REPO: Repo = {
   id: 'repo-1',
   path: '/tmp/repo-1',
-  displayName: 'perient',
+  displayName: 'ceruden',
   badgeColor: '#0c3723',
   addedAt: 1
 }
@@ -84,7 +84,7 @@ describe('desktop thread triage UI & partitioning', () => {
       {
         type: 'header',
         key: 'repo:repo-1',
-        label: 'perient',
+        label: 'ceruden',
         count: 1,
         icon: { kind: 'project' },
         repo: REPO
