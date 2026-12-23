@@ -154,13 +154,10 @@ export function SshTargetDestructiveActions({
 
       <SshDestructiveActionDialog
         open={!!pendingRemove}
-        title={t(
-          'auto.components.settings.SshTargetDestructiveActions.916f480036',
-          'Remove SSH target'
-        )}
+        title={t('settings.ssh.removeTitle', 'Remove SSH host')}
         description={t(
-          'auto.components.settings.SshTargetDestructiveActions.3bb0cf0ee4',
-          'This will remove the target and end any active remote terminals.'
+          'settings.ssh.removeDescription',
+          'This removes the host from Ceruden and closes any terminals running on it.'
         )}
         targetLabel={pendingRemove?.label}
         actionLabel={t('auto.components.settings.SshTargetDestructiveActions.remove', 'Remove')}

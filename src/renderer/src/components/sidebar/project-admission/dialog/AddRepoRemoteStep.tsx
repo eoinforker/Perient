@@ -105,7 +105,7 @@ export function RemoteStep({
       <div className="space-y-3 pt-1">
         <div className="space-y-1">
           <label className="text-[11px] font-medium text-muted-foreground">
-            {t('auto.components.sidebar.AddRepoRemoteStep.44637f43bd', 'SSH target')}
+            {t('settings.ssh.host', 'SSH host')}
           </label>
           {sshTargets.length === 0 ? (
             <p className="py-1 text-xs text-muted-foreground">
