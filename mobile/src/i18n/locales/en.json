@@ -130,8 +130,8 @@
       "hostClockSkew": "The clock on {{host}} is off by {{seconds}} seconds, so Ceruden’s push service refused it. Set its clock to the correct time and try again.",
       "hostClockSkewDuration": "The clock on {{host}} is off by {{duration}}, so Ceruden’s push service refused it. Set its clock to the correct time and try again.",
       "sendFailed": "Couldn’t send the test.",
-      "troubleReceivingAlerts": "Having trouble receiving alerts?",
-      "description": "Test push delivery, or a local notification when push is unavailable.",
+      "troubleReceivingAlerts": "Alerts not arriving?",
+      "description": "Sends a test alert to this phone.",
       "sending": "Sending…",
       "sendButton": "Send test notification",
       "troubleshooting": "Troubleshooting",
@@ -407,6 +407,11 @@
     }
   },
   "app": {
+    "notFound": {
+      "title": "This link doesn’t go anywhere",
+      "message": "It may be old, or it may need a newer Ceruden.",
+      "home": "Go to Home"
+    },
     "mobileOnboarding": {
       "saveChoiceFailed": "Your choice could not be saved. Try again.",
       "notificationSettingsFailed": "Notification settings could not be updated. Try again.",

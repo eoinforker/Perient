@@ -245,15 +245,12 @@ export function NotificationDisplayTest({ onTroubleshoot }: { onTroubleshoot: ()
     <SettingsSection
       title={t(
         'settings.notificationDisplayTest.troubleReceivingAlerts',
-        'Having trouble receiving alerts?'
+        'Alerts not arriving?'
       )}
       footer={
         <>
           <SettingsNote>
-            {t(
-              'settings.notificationDisplayTest.description',
-              'Test push delivery, or a local notification when push is unavailable.'
-            )}
+            {t('settings.notificationDisplayTest.description', 'Sends a test alert to this phone.')}
           </SettingsNote>
           {message ? <SettingsNote alert>{message}</SettingsNote> : null}
         </>
