@@ -75,7 +75,7 @@ export function useDocPreviewTextEdit(args: {
   }, [])
 
   const undoRef = useRef<() => void>(() => {})
-  const toasts = useMemo(
+  const toasts = useCallback(
     () =>
       createDocPreviewTextEditToasts({
         toastId: `doc-text-edit-${previewId}`,
@@ -90,9 +90,9 @@ export function useDocPreviewTextEdit(args: {
     void enqueue(async () => {
       const { id, problem } = await session.undo()
       if (problem) {
-        toasts.problem(problem)
+        toasts().problem(problem)
       } else if (id !== null) {
-        toasts.undone()
+        toasts().undone()
         // The page was reloaded since that edit, so it can only show the undo by loading again.
         if ((await run(revertHtmlTextEditScript(id))) !== true) {
           reloadRef.current()
@@ -110,7 +110,7 @@ export function useDocPreviewTextEdit(args: {
         const problem = session.check(message.target)
         if (problem) {
           await run(cancelHtmlTextEditScript(message.id))
-          toasts.problem(problem)
+          toasts().problem(problem)
         } else {
           setShowHint(false)
         }
@@ -118,9 +118,9 @@ export function useDocPreviewTextEdit(args: {
         const problem = await session.save(message)
         if (problem) {
           await run(revertHtmlTextEditScript(message.id))
-          toasts.problem(problem)
+          toasts().problem(problem)
         } else {
-          toasts.saved()
+          toasts().saved()
         }
       }
     },
@@ -135,7 +135,7 @@ export function useDocPreviewTextEdit(args: {
     void enqueue(async () => {
       const problem = await session.load()
       if (problem && live) {
-        toasts.problem(problem)
+        toasts().problem(problem)
         setActive(false)
       }
     })

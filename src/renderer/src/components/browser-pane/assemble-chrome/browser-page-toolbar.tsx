@@ -6,7 +6,6 @@ import { useLocalBrowserPageSiteDisplaySource } from './toolbar/browser-page-sit
 import { applyBrowserViewportPreset } from './viewport/browser-viewport-preset-apply'
 import type { Dispatch, RefObject, SetStateAction } from 'react'
 import { ArtifactPublishButton } from '@/components/artifacts/ArtifactPublishButton'
-import { useAppStore } from '@/store/index'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import type { BrowserReloadTrigger } from '../navigate/browser-reload-action'
 import BrowserAddressBar from './address-bar/BrowserAddressBar'
@@ -30,6 +29,7 @@ import {
   readBrowserHtmlArtifactRequest
 } from '../describe-page/browser-artifact-upload'
 import {
+  BROWSER_FILE_OWNER_FIELDS,
   canOpenBrowserFileInWorkspaceEditor,
   openBrowserFileSource
 } from '../navigate/browser-file-editor-open'
@@ -141,7 +141,8 @@ export function BrowserPageToolbar({
     applyBrowserViewportPreset(browserPageId, nextId)
   const localHtmlFilePath = getShareableBrowserArtifactFile(currentBrowserUrl)?.filePath ?? null
   // Why the URL check first: every other page skips the workspace-owner lookup on each store write.
-  const canOpenSourceFile = useAppStore(
+  const canOpenSourceFile = useAppStoreFields(
+    BROWSER_FILE_OWNER_FIELDS,
     (state) => localHtmlFilePath !== null && canOpenBrowserFileInWorkspaceEditor(state, worktreeId)
   )
   const openSourceFile =

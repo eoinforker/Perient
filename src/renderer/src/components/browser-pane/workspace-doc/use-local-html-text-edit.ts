@@ -1,9 +1,13 @@
 import { useMemo, type RefObject } from 'react'
-import { useAppStore } from '@/store'
+import { useAppStoreFields } from '@/store/use-app-store-keys'
+import { findKnownWorktreeById } from '@/store/slices/worktrees/listing/detected-worktree-meta'
 import { getRelativePathInsideRoot } from '@/lib/path'
 import type { BrowserPage } from '../../../../../shared/browser/workspaces/browser-workspace-types'
 import type { BrowserAnnotateToolSwitch } from '../annotate/palette/browser-annotate-tool-types'
-import { canOpenBrowserFileInWorkspaceEditor } from '../navigate/browser-file-editor-open'
+import {
+  BROWSER_FILE_OWNER_FIELDS,
+  canOpenBrowserFileInWorkspaceEditor
+} from '../navigate/browser-file-editor-open'
 import type { DocPreviewDocument } from './doc-preview-document-actions'
 import type { DocPreviewTextEditControl } from './doc-preview-text-edit-control'
 import { useDocPreviewTextEdit } from './use-doc-preview-text-edit'
@@ -21,9 +25,9 @@ export function useLocalHtmlTextEdit(args: {
   const { webviewRef, browserTab, filePath, toolSwitch, studioOpen } = args
   const { worktreeId } = browserTab
   // Why the path check first: every other page skips the workspace-owner lookup on each store write.
-  const relativePath = useAppStore((state) =>
+  const relativePath = useAppStoreFields(BROWSER_FILE_OWNER_FIELDS, (state) =>
     filePath !== null && canOpenBrowserFileInWorkspaceEditor(state, worktreeId)
-      ? getRelativePathInsideRoot(filePath, state.getKnownWorktreeById(worktreeId)?.path ?? null)
+      ? getRelativePathInsideRoot(filePath, findKnownWorktreeById(state, worktreeId)?.path ?? null)
       : null
   )
   const document = useMemo<DocPreviewDocument>(

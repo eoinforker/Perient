@@ -8,8 +8,28 @@ import type { AppState } from '@/store/types'
 import { useAppStore } from '@/store'
 import { openDocPreviewSource } from '../workspace-doc/doc-preview-document-actions'
 
+export const BROWSER_FILE_OWNER_FIELDS = [
+  'activeWorkspaceExecutionHostId',
+  'activeWorktreeId',
+  'detectedWorktreesByRepo',
+  'floatingWorkspacePath',
+  'folderWorkspaces',
+  'projectGroups',
+  'removedRuntimeEnvironmentIds',
+  'repos',
+  'runtimeEnvironmentCatalogHydrated',
+  'runtimeEnvironments',
+  'settings',
+  'worktreesByRepo'
+] as const satisfies readonly (keyof AppState)[]
+
+type BrowserFileOwnerState = Pick<AppState, (typeof BROWSER_FILE_OWNER_FIELDS)[number]>
+
 /** file:// names this computer’s disk; a remote workspace editor would read the same path on another host. */
-export function canOpenBrowserFileInWorkspaceEditor(state: AppState, worktreeId: string): boolean {
+export function canOpenBrowserFileInWorkspaceEditor(
+  state: BrowserFileOwnerState,
+  worktreeId: string
+): boolean {
   return (
     getConnectionIdFromState(state, worktreeId) === null &&
     getRuntimeTargetForWorktreeOwner(state, worktreeId)?.kind === 'local'
