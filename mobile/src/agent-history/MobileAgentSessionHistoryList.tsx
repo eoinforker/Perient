@@ -73,11 +73,7 @@ export function MobileAgentSessionHistoryList({
       contentContainerStyle={{ paddingBottom: spacing.xl + bottomPadding }}
       refreshControl={<BrandRefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
       renderSectionHeader={({ section }) => (
-        <SectionHeader
-          title={section.label}
-          trailing={String(section.data.length)}
-          first={section === sections[0]}
-        />
+        <SectionHeader title={section.label} count={section.data.length} />
       )}
       renderItem={renderItem}
       ItemSeparatorComponent={RowSeparator}

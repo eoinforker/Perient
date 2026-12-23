@@ -1,5 +1,5 @@
 import { Platform } from 'react-native'
-import { layout, spacing, type, typography } from '../../theme/mobile-theme'
+import { layout, radii, spacing, type, typography } from '../../theme/mobile-theme'
 import { themedStyleSheet } from '../../theme/themed-styles'
 
 export const filePreviewStylesSheet = themedStyleSheet((colors) => ({
@@ -60,7 +60,7 @@ export const filePreviewStylesSheet = themedStyleSheet((colors) => ({
   // One Preview / Source switch for every previewable type, full width on the page's edge.
   modeBar: {
     paddingHorizontal: layout.screenInset,
-    paddingTop: spacing.xs
+    paddingTop: spacing.sm
   },
   modeSwitch: {
     backgroundColor: colors.bgPanel
@@ -143,12 +143,11 @@ export const chatAttachmentPreviewStylesSheet = themedStyleSheet((colors, scheme
     paddingHorizontal: spacing.md
   },
   backButton: {
-    width: 36,
-    height: 36,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 6,
-    borderCurve: 'circular'
+    borderRadius: radii.control
   },
   meta: {
     marginTop: 2,

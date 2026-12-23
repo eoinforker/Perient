@@ -2,9 +2,9 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState, type ReactNode } fro
 import {
   Copy,
   CopyPlus,
-  Edit3,
   FilePlus2,
   FolderPlus,
+  Pencil,
   Share,
   Trash2,
   Upload
@@ -338,7 +338,7 @@ function RowActionsMenu({
           id: 'rename',
           group: 'change',
           label: t('files.fileExplorerRowActions.rename', 'Rename'),
-          icon: Edit3,
+          icon: Pencil,
           onPress: () => onOpen({ kind: 'rename', node })
         },
         // Desktop duplicates files only.
