@@ -133,6 +133,11 @@
         "approvalsRemaining_one": "{{count}} approval remaining",
         "approvalsRemaining_other": "{{count}} approvals remaining"
       },
+      "Landing": {
+        "00cee697c1": "Run \"gh auth login\" in a terminal to connect your GitHub account.",
+        "9f96d018b7": "GitHub CLI is not authenticated",
+        "learnMore": "Learn more"
+      },
       "NativeChatResumeOnRestartModal": {
         "activityMonitorCount_one": "Monitoring {{count}} background task",
         "activityMonitorCount_other": "Monitoring {{count}} background tasks",
@@ -262,6 +267,7 @@
           "f0202f3a89": "Daily"
         },
         "AutomationsPage": {
+          "25060635c6": "Add new",
           "moveOriginalKept": "Created on {host}, but the original could not be deleted. Remove it on the old host.",
           "moveOriginalUnverified": "Created on {host}, but the original deletion could not be verified. Check the old host before retrying.",
           "runUsageSummaryTokens_one": "{{cost}} est. · {{tokens}} token",
@@ -591,8 +597,8 @@
                   "title": "Branch needs to sync"
                 },
                 "no_upstream": {
-                  "body": "Publish this branch to set its upstream before creating a {{reviewLabel}}.",
-                  "title": "No upstream configured"
+                  "body": "Publish this branch before creating a {{reviewLabel}}.",
+                  "title": "Branch not published"
                 },
                 "permission": {
                   "body": "The current {{provider}} credentials cannot read this repository's {{reviewLabel}}s. Check the account, token scopes, and repository access, then retry.",
@@ -629,8 +635,8 @@
                   }
                 },
                 "unsupported": {
-                  "body": "This repository provider does not support creating a {{reviewLabel}} from Ceruden.",
-                  "title": "{{reviewLabelCap}} not supported here"
+                  "body": "Connect it to GitHub, GitLab or another supported host to open a {{reviewLabel}} from here.",
+                  "title": "{{reviewLabelCap}}s aren’t set up here"
                 }
               }
             }
@@ -827,12 +833,22 @@
           "terminalWarning_other": "{{count}} open terminals in this project will be closed."
         },
         "SshPane": {
+          "2227ce47b6": "Failed to save target",
+          "a0237eb1ca": "Target removed",
+          "b4ba0ce33d": "Target updated",
+          "c0f1c80166": "No SSH targets configured.",
+          "f1fc50dad2": "Failed to load SSH targets",
+          "f602009125": "Target added",
           "syncedServerPlural": "Synced {{count}} servers",
           "syncedServerSingular": "Synced {{count}} server"
         },
         "SshPaneToolbar": {
           "hostCount_one": "{{count}} host",
           "hostCount_other": "{{count}} hosts"
+        },
+        "SshTargetDestructiveActions": {
+          "3bb0cf0ee4": "This will remove the target and end any active remote terminals.",
+          "916f480036": "Remove SSH target"
         },
         "WarpThemeImportModal": {
           "found_theme": "Found {{value0}} themes",
@@ -869,6 +885,12 @@
           "sharedLinks_other": "Shared · {{count}} links",
           "updatesCount_one": "{{count}} update",
           "updatesCount_other": "{{count}} updates"
+        },
+        "ssh": {
+          "search": {
+            "004ef87a84": "Add SSH target",
+            "96ca5d9a0b": "Test connectivity to an SSH target."
+          }
         },
         "sshHostServer": {
           "automationsLeftDisabled_one": "This host’s Ceruden server took over {{count}} automation but couldn’t turn it back on. Turn it on in Automations.",
@@ -924,6 +946,9 @@
         "AddRepoNestedImportStep": {
           "foundRepositories_one": "Found {{count}} repository in {{path}}.",
           "foundRepositories_other": "Found {{count}} repositories in {{path}}."
+        },
+        "AddRepoRemoteStep": {
+          "44637f43bd": "SSH target"
         },
         "DeleteWorktreeDialog": {
           "alsoDeletesChildren_one": "Also deletes {{count}} child workspace.",
@@ -986,7 +1011,8 @@
           "linkedWorkspaceWarning_one": "{{count}} workspace in this project will also be removed from Ceruden.",
           "linkedWorkspaceWarning_other": "{{count}} workspaces in this project will also be removed from Ceruden.",
           "openTerminalWarning_one": "{{count}} open terminal in this project will be closed.",
-          "openTerminalWarning_other": "{{count}} open terminals in this project will be closed."
+          "openTerminalWarning_other": "{{count}} open terminals in this project will be closed.",
+          "removeDescriptionVmRecipe": "This removes {{name}} from Ceruden. Its VM recipe determines whether the environment and its files are permanently deleted."
         },
         "SetupScriptCodeBlock": {
           "showMore_one": "Show {{count}} more line",
@@ -1054,6 +1080,16 @@
                 "cea24c2b7d": "{{count}} workspaces removed",
                 "cea24c2b7d_one": "{{count}} workspace removed",
                 "cea24c2b7d_other": "{{count}} workspaces removed"
+              }
+            }
+          }
+        },
+        "repo": {
+          "header": {
+            "create": {
+              "state": {
+                "3a70acd808": "Reconnect SSH target before creating workspaces for {{value0}}",
+                "6d022563a8": "Reconnect SSH target before creating workspaces"
               }
             }
           }
@@ -4178,6 +4214,11 @@
   "tabWindow": {
     "chip_one": "{{count}} tab in {{window}}",
     "chip_other": "{{count}} tabs in {{window}}"
+  },
+  "taskPage": {
+    "empty": {
+      "noProjectsDescription": "Pick a project above. Only projects with a GitHub or GitLab remote are listed."
+    }
   },
   "taskProviders": {
     "linear": {

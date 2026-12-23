@@ -1849,6 +1849,9 @@
       "search": {
         "region": "region",
         "group": "group"
+      },
+      "codex": {
+        "emptySignedOut": "Add an account to use Codex on {{value0}}."
       }
     },
     "sourceControl": {
@@ -10652,12 +10655,12 @@
           "0c64dc2a64": "Gemini CLI (legacy)",
           "3d245ef7d9": "Codex reported this sign-in is out of date",
           "589eba1eee": "Needs re-auth",
-          "b4c9450319": "{{value0}} uses its default Codex login until you add an account here.",
+          "b4c9450319": "New Codex sessions use the login already on {{value0}} until you add an account here.",
           "93c47b333a": "Needs sign-in",
           "f2a265f8c7": "System default",
-          "94d351af4a": "AI Accounts",
+          "94d351af4a": "AI Provider Accounts",
           "ef91cfa06b": "Codex",
-          "3fe7862418": "{{value0}} uses its default Claude login until you add an account here.",
+          "3fe7862418": "New Claude sessions use the login already on {{value0}} until you add an account here.",
           "fcc4093fc1": "Use the Codex login on {{value0}}.",
           "26ef4b55be": "Claude",
           "2743cdc0af": "Claude account update failed.",
@@ -10709,8 +10712,8 @@
           "remoteServerFallback": "the remote server",
           "loadAccountsFailed": "Could not load provider accounts.",
           "accountScopeRemoteServerUnnamed": "Remote server",
-          "remoteEmptyClaudeAccounts": "{{value0}} uses its default Claude login. Add accounts on that server.",
-          "remoteEmptyCodexAccounts": "{{value0}} uses its default Codex login. Add accounts on that server.",
+          "remoteEmptyClaudeAccounts": "New Claude sessions use the login already on {{value0}}. Add accounts on that server.",
+          "remoteEmptyCodexAccounts": "New Codex sessions use the login already on {{value0}}. Add accounts on that server.",
           "codexSystemDefaultCustomProvider": "Custom provider: no usage tracked.",
           "codexSystemDefaultNeedsSignIn": "No Codex sign-in was found for {{value0}}.",
           "codexConfigSyncMissingSource": "Codex is still using the settings it last synced because {{value0}} is missing. Restore that file to resume syncing.",
@@ -11135,7 +11138,7 @@
         },
         "ExperimentalPane": {
           "agentHibernation": {
-            "copy": "Stop idle background agent terminals after a delay. Reopen to resume supported sessions. Agents started by Ceruden keep their launch options. Others may use current defaults. Experimental.",
+            "copy": "Stop idle background agent terminals after a delay. Reopen to resume supported sessions. Agents started by Ceruden keep their launch options. Others may use current defaults.",
             "description": "Stop idle background agent terminals after a delay. Reopen to resume supported sessions.",
             "idleMinutesDescription": "Idle time after a background agent finishes.",
             "idleMinutesLabel": "Sleep after",
@@ -17820,8 +17823,8 @@
                   }
                 },
                 "no_upstream": {
-                  "title": "No upstream configured",
-                  "body": "Publish this branch to set its upstream before creating a {{reviewLabel}}."
+                  "title": "Branch not published",
+                  "body": "Publish this branch before creating a {{reviewLabel}}."
                 },
                 "needs_sync": {
                   "title": "Branch needs to sync",
@@ -17864,8 +17867,8 @@
                   "body": "This branch's base is not on the remote yet, so a {{reviewLabel}} cannot target it."
                 },
                 "unsupported": {
-                  "title": "{{reviewLabelCap}} not supported here",
-                  "body": "This repository provider does not support creating a {{reviewLabel}} from Ceruden."
+                  "title": "{{reviewLabelCap}}s aren’t set up here",
+                  "body": "Connect it to GitHub, GitLab or another supported host to open a {{reviewLabel}} from here."
                 }
               },
               "runTime": {
@@ -21394,7 +21397,7 @@
           "tableHost": "Host",
           "tableStatus": "Status",
           "tableActions": "Actions",
-          "newAutomation": "New Automation",
+          "newAutomation": "New automation",
           "rowActions": "Automation actions",
           "tableLastRun": "Last run",
           "ownerChanged": "This automation changed hosts. Refresh and try again.",
@@ -21442,7 +21445,7 @@
         },
         "automation": {
           "templates": {
-            "37571fcb16": "Look for stuck work, stale generated files, and failed local validation.",
+            "37571fcb16": "Look for stuck work, out-of-date files and failing checks every hour.",
             "8a0228bea3": "Hourly queue check",
             "3b7281c75f": "Scan recent work and call out correctness, UX, and test coverage risks.",
             "6023075b27": "Daily change review",
@@ -21552,7 +21555,7 @@
           "hostEmpty": "No automations on {{hostLabel}}",
           "searchNoMatch": "No automations match your search",
           "filtersNoMatch": "No automations match your filters",
-          "allHostsEmpty": "No automations across loaded hosts"
+          "allHostsEmpty": "No automations yet"
         },
         "hostNotice": {
           "loading": "Loading host…",
@@ -22698,7 +22701,7 @@
         },
         "list": {
           "PluginsSectionDescription": {
-            "openWith": "Open with (except while typing in a Ceruden text field)"
+            "openWith": "Open this page anywhere with"
           }
         },
         "pluginInstallCount": {
@@ -30400,7 +30403,7 @@
     "setByArguments": "Set by your Arguments",
     "searchModels": "Search models",
     "noModels": "No models match your search.",
-    "argumentsTerminalHint": "Only applies to terminal (CLI) launches",
+    "argumentsTerminalHint": "Used in the terminal only",
     "chatChoicesNote": "{{agent}} model or effort choices without a CLI flag apply to chats.",
     "composedChoicesNote": "{{agent}} effort and speed choices are included in the model argument.",
     "searchAgentModels": "Search {{agent}} models…",
@@ -30621,7 +30624,10 @@
     "webhooksOff": "Won’t run: Ceruden Cloud doesn’t support webhooks yet",
     "webhooksOffScheduled": "Runs on its schedule only: Ceruden Cloud doesn’t support webhooks yet",
     "openConnectors": "Open connectors",
-    "hostUnreachable": "Couldn't reach {{host}}. Try again once it's back."
+    "hostUnreachable": "Couldn't reach {{host}}. Try again once it's back.",
+    "templates": {
+      "startFromScratch": "Start from scratch"
+    }
   },
   "codeHost": {
     "errors": {
@@ -36756,7 +36762,9 @@
     "empty": {
       "noProjectsTitle": "No projects to show tasks from",
       "noProjectsDescription": "Pick a project above. Only projects with a GitHub or GitLab remote are listed.",
-      "noRemoteProjects": "None of your projects has a GitHub or GitLab remote yet."
+      "noRemoteProjects": "None of your projects has a GitHub or GitLab remote yet.",
+      "noProjectsBody": "Tasks come from projects hosted on GitHub or GitLab. Add one, or pick one above.",
+      "addProject": "Add project"
     }
   },
   "cloudComputer": {
