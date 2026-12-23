@@ -1932,12 +1932,7 @@
         "modifierOnly": "Нажмите клавишу, а не только модификатор.",
         "invalidBindingValue": "Укажите строку, массив строк, null или false.",
         "stringArrayRequired": "Укажите массив строк.",
-        "fileNotObject": "Файл сочетаний клавиш должен содержать объект JSON.",
-        "digitIndex": "Выберите цифровую клавишу 1–9 с модификатором, например Cmd+1 или Ctrl+1.",
-        "exampleChord": "Используйте сочетание вроде Ctrl+Shift+P или Cmd+K.",
-        "modOrPlatform": "Используйте либо Mod, либо модификатор конкретной платформы, но не оба.",
-        "needModifier": "Включите хотя бы одну клавишу-модификатор.",
-        "needNonModifier": "Нажмите клавишу, а не только модификатор."
+        "fileNotObject": "Файл сочетаний клавиш должен содержать объект JSON."
       },
       "diagnostics": {
         "sectionNotObject": "{{section}} должен быть объектом.",
@@ -1948,18 +1943,6 @@
         "conflictingOverrides": "Конфликтующие пользовательские сочетания клавиш пропущены: {{actions}}.",
         "readFailed": "Не удалось прочитать файл сочетаний клавиш: {{reason}}"
       },
-      "actions": {
-        "tab": {
-          "newAgentNamed": "Новая вкладка {{agent}}",
-          "newAgent": "Новая вкладка агента (агент по умолчанию)"
-        }
-      },
-      "filters": {
-        "all": "Все",
-        "modified": "Изменённые",
-        "conflicts": "Конфликты"
-      },
-      "conflict": "{{binding}} конфликтует с {{titles}}.",
       "dashboardOff": "Панель отключена",
       "groups": {
         "agents": "Агенты",
@@ -2163,7 +2146,6 @@
         "notInstalled": "Ceruden не установлена"
       },
       "noGitHubBots": "Ботов в GitHub пока нет",
-      "connectorPeopleCount": "С доступом: {{count}}",
       "whoCanAsk": "Кто может обращаться к боту {{bot}}",
       "addConnector": "Добавить коннектор",
       "connectorRequests": "Запросов: {{count}}",
@@ -2171,7 +2153,6 @@
       "connectorRequests_other": "{{count}} запроса",
       "connectorRequests_few": "{{count}} запроса",
       "connectorRequests_many": "{{count}} запросов",
-      "connectorOnlyYou": "Только вы",
       "memorySource": "Из {{source}}",
       "tidyUp": {
         "readChats_one": "прочитан {{count}} чат",
@@ -2229,8 +2210,6 @@
         "undoTip": "Возвращает MEMORY.md к состоянию до этой уборки. Копии в тематических файлах и архиве остаются.",
         "undoAction": "Отменить",
         "showAll": "Показать все ({{count}})",
-        "everyDayAfterLine": "Ежедневно после {{time}}",
-        "everySevenDaysAfterLine": "Каждые 7 дней после {{time}}",
         "everyDay": "Каждый день",
         "everySevenDays": "Каждые 7 дней",
         "subtitle": "Приводит память в порядок, когда появляются новые чаты.",
@@ -4135,20 +4114,6 @@
           "jcode_label": "Jcode",
           "minimax_code_label": "MiniMax Code",
           "reasonix_label": "Reasonix"
-        },
-        "skill": {
-          "cli": {
-            "prerequisite": {
-              "79371593b0": "Ceruden CLI пока не доступен через PATH",
-              "e99d7dc36f": "Регистрация Ceruden CLI требует внимания",
-              "2db0bd7515": "Регистрация Ceruden CLI недоступна",
-              "8d6eedf97e": "Не удалось зарегистрировать Ceruden CLI в PATH.",
-              "0f116999f1": "Перезапустите оболочку или добавьте каталог Ceruden CLI в PATH перед настройкой.",
-              "15cbedc3e3": "Установите Ceruden CLI перед настройкой навыков агентов.",
-              "windowsPathUnknown": "Ceruden не удалось проверить пользовательский PATH в Windows",
-              "refreshCliRegistration": "Обновите статус регистрации CLI и повторите попытку."
-            }
-          }
         }
       },
       "remotePairingCopy": {
@@ -4242,9 +4207,7 @@
             "label": {
               "eb052ab0f6": "Finder",
               "f2aa906c95": "Проводник",
-              "8247848395": "Файловый менеджер",
-              "85cc2c844c": "Открыть в {{name}}",
-              "57b632c0bd": "Открыть в "
+              "8247848395": "Файловый менеджер"
             }
           }
         }
@@ -4891,10 +4854,6 @@
           "antigravityRefreshCancelled": "Обновление использования Antigravity отменено.",
           "zcodeAccountChanged": "Учётная запись ZCode Coding Plan изменилась во время обновления"
         }
-      },
-      "agentSkillCliPrerequisite": {
-        "registrationToastDescription": "Подтвердите системный запрос, чтобы настройка навыка могла использовать команду Ceruden CLI.",
-        "registrationToastTitle": "Ceruden необходимо зарегистрировать свой CLI в PATH."
       },
       "clientCreationActionPolicy": {
         "floatingBrowserUnavailable": "Управляемые вкладки браузера недоступны в плавающем рабочем пространстве веб-клиента.",
@@ -5847,7 +5806,6 @@
         "activityMidReply": "Ответ был прерван",
         "activitySubagentOne": "Работает дочерний агент: {{value0}}",
         "activityMonitorOne": "Наблюдение: {{value0}}",
-        "workspaceSelectedCount": "{{value0}} из {{value1}}",
         "collapseNode": "Свернуть {{value0}}",
         "expandNode": "Развернуть {{value0}}",
         "activitySubagentCount_one": "Работает {{count}} дочерний агент",
@@ -10421,7 +10379,6 @@
           "runtimeHostProject": "Проект на {{hostName}}"
         },
         "newExternalWorktreesInboxActions": {
-          "a11c2f6d89": "Не удалось оставить внешние рабочие деревья скрытыми. Повторите попытку.",
           "b7e4d1a062": "Не удалось импортировать внешние рабочие деревья. Повторите попытку.",
           "c94f0b3a15": "Не удалось навсегда скрыть внешние рабочие деревья. Повторите попытку."
         },
@@ -10800,9 +10757,6 @@
           "inProgress": "В работе",
           "inReview": "На проверке",
           "done": "Готово"
-        },
-        "workspaceKanbanStatusLane": {
-          "newWorkspaceInStatus": "Новое рабочее пространство в статусе «{{status}}»"
         },
         "AddProjectMenu": {
           "changeProjectHost": "Сервер проекта: {{host}}",
@@ -12246,11 +12200,6 @@
           "d2e00809e4": "Переключить",
           "05e0fc3ebf": "Переключиться на",
           "b2290ed203": "Ceruden выберет этот сервер и загрузит его проекты. Существующие терминалы и вкладки браузера на других серверах продолжат работать.",
-          "9a91c4a0eb": "Совместим",
-          "86ed75bec8": "Обновить сервер",
-          "62ac182a27": "Обновите клиент",
-          "c8791efc45": "Статус недоступен",
-          "5120beaac6": "Проверка…",
           "b07070ed3c": "Нет подключённого сервера",
           "99ac81fb43": "Переключено на {{value0}}.",
           "b5b5114cb0": "{{value0}} удалён.",
@@ -14894,10 +14843,7 @@
           "modeTitle": "Не давать компьютеру спать",
           "modeDescriptionWindows": "Режим «Агент» предотвращает сон во время работы агентов. Поведение при закрытии крышки зависит от настроек питания.",
           "modeDescriptionMac": "Режим «Агент» предотвращает сон при бездействии во время работы агентов. Держите крышку открытой.",
-          "modeDescriptionDefault": "Режим «Агент» предотвращает сон во время работы агентов, даже с закрытой крышкой, если это позволяют настройки питания.",
-          "lidNoteWindows": "Поведение при закрытии крышки определяется настройками питания устройства.",
-          "lidNoteMac": "При закрытии крышки этот Mac всё равно засыпает.",
-          "lidNoteDefault": "Ceruden запрашивает работу устройства с закрытой крышкой, если это позволяют настройки питания."
+          "modeDescriptionDefault": "Режим «Агент» предотвращает сон во время работы агентов, даже с закрытой крышкой, если это позволяют настройки питания."
         },
         "agent-status-hooks-copy": {
           "7707c15abb": "Хуки статуса агентов",
@@ -17617,7 +17563,6 @@
             "286dbda4d6": "Повторить",
             "476b77745b": "Изменить базовую ссылку",
             "ed34038d0d": "Обновить сравнение веток",
-            "493f963029": "Изменить базовую ссылку",
             "a9bf7c171a": "Не удалось создать коммит",
             "011f9713fc": "Создание коммита заблокировано",
             "cc199ccc5f": "Другие действия с коммитами и удалённым репозиторием",
@@ -17820,11 +17765,6 @@
             "noteCount_other": "{{count}} заметки",
             "noteCount_few": "{{count}} заметки",
             "noteCount_many": "{{count}} заметок",
-            "comparingAgainstRef": "Сравнение с {{ref}}",
-            "commitsAheadShort_one": "на {{count}} впереди",
-            "commitsAheadShort_other": "на {{count}} впереди",
-            "commitsAheadShort_few": "на {{count}} впереди",
-            "commitsAheadShort_many": "на {{count}} впереди",
             "unresolvedConflictOfKind": "Неразрешённый конфликт ({{kind}})",
             "unresolvedConflict": "Неразрешённый конфликт",
             "locallyResolvedConflictOfKind": "Конфликт разрешён локально ({{kind}})",
@@ -18583,14 +18523,6 @@
                   "1ea9ba37aa": "Выберите агента: Настройки -> Git -> ИИ для управления версиями."
                 },
                 "completeMergeFailed": "Не удалось завершить слияние"
-              },
-              "compare": {
-                "summary": {
-                  "commitsAhead_one": "На {{count}} коммит впереди {{ref}}",
-                  "commitsAhead_other": "На {{count}} коммита впереди {{ref}}",
-                  "commitsAhead_few": "На {{count}} коммита впереди {{ref}}",
-                  "commitsAhead_many": "На {{count}} коммитов впереди {{ref}}"
-                }
               }
             }
           },
@@ -27393,9 +27325,6 @@
       "chat": "Чат",
       "terminal": "Терминал",
       "runChatUnavailable": "Чат запуска недоступен. Показано его рабочее пространство; сохранённый вывод остаётся в деталях запуска."
-    },
-    "agentCombobox": {
-      "startInTerminal": "Запустить {{value0}} в терминале"
     },
     "newWorkspace": {
       "agentOptional": "Агент [необязательно]",
