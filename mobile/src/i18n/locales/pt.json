@@ -5028,11 +5028,6 @@
       "uncheckable": "O Ceruden não conseguiu verificar o que está em execução neste terminal. Tente novamente.",
       "unconfirmed": "O Ceruden não conseguiu confirmar que o chat foi aberto. Verifique suas abas antes de tentar novamente."
     },
-    "textSizeSheet": {
-      "chatTitle": "Texto do chat",
-      "size": "Tamanho",
-      "moreChat": "Mais configurações de texto"
-    },
     "terminalToolbar": {
       "directionPad": "Direcional",
       "moveDirectionPad": "Mover direcional",

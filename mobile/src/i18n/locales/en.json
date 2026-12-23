@@ -3950,11 +3950,6 @@
       "uncheckable": "Ceruden couldn't check what's running in this terminal. Try again.",
       "unconfirmed": "Ceruden couldn't confirm the chat opened. Check your tabs before trying again."
     },
-    "textSizeSheet": {
-      "chatTitle": "Chat text",
-      "size": "Size",
-      "moreChat": "More text settings"
-    },
     "terminalToolbar": {
       "directionPad": "D-pad",
       "moveDirectionPad": "Move D-pad",

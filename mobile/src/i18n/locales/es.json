@@ -5028,11 +5028,6 @@
       "uncheckable": "Ceruden no pudo comprobar qué se está ejecutando en esta terminal. Vuelve a intentarlo.",
       "unconfirmed": "Ceruden no pudo confirmar que el chat se abrió. Revisa tus pestañas antes de volver a intentarlo."
     },
-    "textSizeSheet": {
-      "chatTitle": "Texto del chat",
-      "size": "Tamaño",
-      "moreChat": "Más ajustes de texto"
-    },
     "terminalToolbar": {
       "directionPad": "Cruceta",
       "moveDirectionPad": "Mover cruceta",

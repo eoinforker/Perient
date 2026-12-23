@@ -4896,11 +4896,6 @@
       "uncheckable": "Ceruden bu terminalde neyin çalıştığını kontrol edemedi. Tekrar deneyin.",
       "unconfirmed": "Ceruden sohbetin açıldığını doğrulayamadı. Tekrar denemeden önce sekmelerinizi kontrol edin."
     },
-    "textSizeSheet": {
-      "chatTitle": "Sohbet metni",
-      "size": "Boyut",
-      "moreChat": "Daha fazla metin ayarı"
-    },
     "terminalToolbar": {
       "directionPad": "Yön tuşları",
       "moveDirectionPad": "Yön tuşlarını taşı",

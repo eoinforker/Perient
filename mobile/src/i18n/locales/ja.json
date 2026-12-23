@@ -4892,11 +4892,6 @@
       "uncheckable": "このターミナルで何が実行中か Ceruden が確認できませんでした。再試行してください。",
       "unconfirmed": "チャットが開いたことを Ceruden が確認できませんでした。再試行する前にタブを確認してください。"
     },
-    "textSizeSheet": {
-      "chatTitle": "チャットの文字",
-      "size": "サイズ",
-      "moreChat": "その他の文字設定"
-    },
     "terminalToolbar": {
       "directionPad": "方向パッド",
       "moveDirectionPad": "方向パッドを移動",

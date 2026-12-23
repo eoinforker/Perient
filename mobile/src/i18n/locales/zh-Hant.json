@@ -4892,11 +4892,6 @@
       "uncheckable": "Ceruden 無法檢查此終端機中正在執行的內容。請再試一次。",
       "unconfirmed": "Ceruden 無法確認聊天已開啟。再試一次前請檢查你的分頁。"
     },
-    "textSizeSheet": {
-      "chatTitle": "聊天文字",
-      "size": "大小",
-      "moreChat": "更多文字設定"
-    },
     "terminalToolbar": {
       "directionPad": "方向鍵",
       "moveDirectionPad": "移動方向鍵",

@@ -4896,11 +4896,6 @@
       "uncheckable": "Ceruden konnte nicht prüfen, was in diesem Terminal läuft. Versuche es erneut.",
       "unconfirmed": "Ceruden konnte nicht bestätigen, dass der Chat geöffnet wurde. Prüfe deine Tabs, bevor du es erneut versuchst."
     },
-    "textSizeSheet": {
-      "chatTitle": "Chat-Text",
-      "size": "Größe",
-      "moreChat": "Weitere Texteinstellungen"
-    },
     "terminalToolbar": {
       "directionPad": "D-Pad",
       "moveDirectionPad": "D-Pad verschieben",
