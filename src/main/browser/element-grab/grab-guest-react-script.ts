@@ -99,10 +99,18 @@ export const GRAB_GUEST_REACT_SCRIPT = `  function isElementFixed(el) {
     }
   }
 
+  var writtenAtByStack = new WeakMap();
   function getWrittenAt(el) {
     var fiber = getFiberFromElement(el);
+    var made = fiber && (fiber._debugStack || fiber.debugStack);
+    // Reading a stack the first time makes the browser format it, so each one is read once.
+    if (made && typeof made === 'object' && writtenAtByStack.has(made)) return writtenAtByStack.get(made);
     var stack = getComponentStack(fiber);
-    if (stack) return stack.split('\\n')[2] || null;
+    if (stack) {
+      var site = stack.split('\\n')[2] || null;
+      if (typeof made === 'object') writtenAtByStack.set(made, site);
+      return site;
+    }
     var source = fiber && fiber._debugSource;
     if (source && source.fileName) {
       return source.fileName + ':' + source.lineNumber + ':' + source.columnNumber;
