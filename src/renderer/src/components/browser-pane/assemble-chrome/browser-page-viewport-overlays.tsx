@@ -26,6 +26,7 @@ import {
 import { openSshRoutedUrlInSystemBrowser } from '@/lib/workspace-ports/forwarded-url-system-browser-open'
 import type { BrowserLoadFailureAutoRetry } from '../navigate/browser-load-failure-auto-retry'
 import BrowserFind from './find/BrowserFind'
+import { PageErrorNotice } from '../page-error/PageErrorNotice'
 import { BrowserNewTabPage } from '../new-tab/BrowserNewTabPage'
 import { BrowserGuestAnnotateOverlays } from '../annotate/browser-guest-annotate-overlays'
 import { BrowserPasswordFillDropdown } from '../passwords/BrowserPasswordFillDropdown'
@@ -136,6 +137,12 @@ export function BrowserPageViewportOverlays({
         webviewRef={webviewRef}
       />
       <BrowserLinkStatusBubble browserPageId={browserTab.id} />
+      <PageErrorNotice
+        webviewRef={webviewRef}
+        url={browserTab.url}
+        worktreeId={worktreeId}
+        enabled={isActive && !showFailureOverlay && !isBlankTab}
+      />
       {showFailureOverlay && browserTab.loadError ? (
         <BrowserPageLoadFailure
           browserTab={browserTab}

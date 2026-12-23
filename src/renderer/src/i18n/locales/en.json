@@ -1104,6 +1104,11 @@
         "stop": "Stop sending",
         "needsAnswer": "Answer {{agent}} first. The rest goes after."
       }
+    },
+    "pageError": {
+      "fix": "Fix this",
+      "dismiss": "Dismiss",
+      "crashed": "The page is blank"
     }
   },
   "editor": {
