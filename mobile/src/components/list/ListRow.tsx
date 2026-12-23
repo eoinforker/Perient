@@ -16,6 +16,8 @@ import { MiddleEllipsisText } from '../text/MiddleEllipsisText'
 // Imported only through ListGroup, so it shares ListGroup's page chunk.
 export const LIST_ROW_PADDING = spacing.lg
 export const LIST_LEADING_SLOT = 24
+/** A leading icon's size in that slot. */
+export const LIST_ICON_SIZE = 18
 /** Where hairlines start in a group whose rows carry a leading icon, so they line up with the text. */
 export const LIST_LEADING_INSET = LIST_ROW_PADDING + LIST_LEADING_SLOT + spacing.md
 /** A face or app mark leading a row: agents, people, import sources. */

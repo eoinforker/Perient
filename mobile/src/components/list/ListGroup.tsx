@@ -12,6 +12,7 @@ import { sectionHeaderStylesSheet } from './section-header-styles'
 export {
   LIST_FACE_INSET,
   LIST_FACE_SLOT,
+  LIST_ICON_SIZE,
   LIST_LEADING_INSET,
   LIST_LEADING_SLOT,
   LIST_ROW_PADDING,
