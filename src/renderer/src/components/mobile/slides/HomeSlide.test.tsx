@@ -13,11 +13,10 @@ describe('HomeSlide', () => {
     cleanup()
   })
 
-  it('renders the Ceru mark and the Ceruden brand title in the phone header', () => {
+  it('shows the Feed page with the tabs the phone app has', () => {
     const { container } = render(<HomeSlide tapping={false} />)
-    const logo = container.querySelector('svg.mp-ceruden-logo')
-    expect(logo).not.toBeNull()
-    expect(logo?.querySelectorAll('path').length).toBeGreaterThanOrEqual(2)
-    expect(container.querySelector('.mp-app-brand-name')?.textContent).toBe('Ceruden')
+    expect(container.querySelector('.mp-app-title')?.textContent).toBe('Feed')
+    const tabs = [...container.querySelectorAll('.mp-tab-item')].map((tab) => tab.textContent)
+    expect(tabs).toEqual(['Feed', 'Bots', 'Sessions', 'Usage', 'More'])
   })
 })

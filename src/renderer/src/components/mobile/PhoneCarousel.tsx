@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '../../lib/class-names'
 import { HomeSlide } from './slides/HomeSlide'
-import { WorktreeListSlide } from './slides/WorktreeListSlide'
+import { ComputerSlide } from './slides/ComputerSlide'
 import { TerminalSlide } from './slides/TerminalSlide'
 import { useTranslate } from '@/i18n/use-translate'
 import { forceLayoutReflow } from '@/lib/overlay-interaction/force-layout-reflow'
@@ -123,9 +123,9 @@ export function PhoneCarousel(): React.JSX.Element {
         <div
           className={slideClass(1)}
           role="img"
-          aria-label={t('auto.components.mobile.PhoneCarousel.93217b41c1', 'Worktree list')}
+          aria-label={t('mobile.preview.computerSlide', 'Workspaces on one computer')}
         >
-          <WorktreeListSlide tapping={tappingSlide === 1} />
+          <ComputerSlide tapping={tappingSlide === 1} />
         </div>
         <div
           className={slideClass(2)}
