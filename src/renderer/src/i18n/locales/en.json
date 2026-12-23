@@ -1942,6 +1942,9 @@
       "search": {
         "region": "region",
         "group": "group"
+      },
+      "codex": {
+        "emptySignedOut": "Add an account to use Codex on {{value0}}."
       }
     },
     "sourceControl": {
@@ -30647,7 +30650,10 @@
     "webhooksOff": "Won’t run: Ceruden Cloud doesn’t support webhooks yet",
     "webhooksOffScheduled": "Runs on its schedule only: Ceruden Cloud doesn’t support webhooks yet",
     "openConnectors": "Open connectors",
-    "hostUnreachable": "Couldn't reach {{host}}. Try again once it's back."
+    "hostUnreachable": "Couldn't reach {{host}}. Try again once it's back.",
+    "templates": {
+      "startFromScratch": "Start from scratch"
+    }
   },
   "codeHost": {
     "errors": {
@@ -30987,6 +30993,12 @@
     "defaultLabels": {
       "image": "Custom pet",
       "bundle": "Pet bundle"
+    },
+    "names": {
+      "fox": "Fox",
+      "snowFox": "Snow fox",
+      "owl": "Owl",
+      "frog": "Frog"
     }
   },
   "diffComments": {
@@ -36786,7 +36798,9 @@
     "empty": {
       "noProjectsTitle": "No projects to show tasks from",
       "noProjectsDescription": "Pick a project above. Only projects with a GitHub or GitLab remote are listed.",
-      "noRemoteProjects": "None of your projects has a GitHub or GitLab remote yet."
+      "noRemoteProjects": "None of your projects has a GitHub or GitLab remote yet.",
+      "noProjectsBody": "Tasks come from projects hosted on GitHub or GitLab. Add one, or pick one above.",
+      "addProject": "Add project"
     }
   },
   "cloudComputer": {
