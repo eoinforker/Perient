@@ -10,6 +10,10 @@ import {
 } from '../../../../../shared/browser/saved-look/look-file'
 import type { Translate } from '@/i18n/use-translate'
 
+/** Shown while its part is hovered or focused, or while what it opened is open. */
+export const QUIET =
+  'flex opacity-0 group-hover/part:opacity-100 group-focus-within/part:opacity-100 has-data-[state=open]:opacity-100 pointer-coarse:opacity-100'
+
 const byId = <T extends { id: string }>(items: readonly T[], id: string | null): T | undefined =>
   items.find((item) => item.id === id)
 

@@ -147,10 +147,16 @@ async function writeLook(
 
 async function makeLooksFolder(context: RuntimeFileOperationArgs, root: string): Promise<void> {
   let folder = root
+  let madeParent = false
   for (const part of LOOKS_FOLDER.split('/')) {
     folder = joinPath(folder, part)
     if (!(await runtimePathExists(context, folder))) {
+      if (madeParent) {
+        // The Linux file watcher misses a folder made in the same moment as its parent.
+        await new Promise((resolve) => setTimeout(resolve, 400))
+      }
       await createRuntimePath(context, folder, 'directory')
+      madeParent = true
     }
   }
 }

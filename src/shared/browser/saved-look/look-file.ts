@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 
 export const PILL_CORNER = 999
 
@@ -8,59 +9,72 @@ const between = (min: number, max: number, places = 2) =>
     return Math.round(Math.min(max, Math.max(min, value)) * scale) / scale
   })
 
-export const LookColorValue = z
-  .string()
-  .regex(/^#[0-9a-f]{6}$/i, 'Use a six digit hex color such as #2563eb')
-  .toLowerCase()
-export const LookFamily = z
-  .string()
-  .regex(/^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,59}$/u, 'Use one plain font name')
-const Id = z.string().regex(/^[a-z0-9][a-zA-Z0-9-]{0,39}$/, 'Use a short id such as "accent"')
-const Name = z.string().trim().min(1).max(40)
-export const LookPixels = between(0, 400)
-export const LookFallback = z.enum(['sans-serif', 'serif', 'monospace'])
+export const LookColorValue = lazyZodSchema(() =>
+  z
+    .string()
+    .regex(/^#[0-9a-f]{6}$/i, 'Use a six digit hex color such as #2563eb')
+    .toLowerCase()
+)
+export const LookFamily = lazyZodSchema(() =>
+  z.string().regex(/^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,59}$/u, 'Use one plain font name')
+)
+const Id = lazyZodSchema(() =>
+  z.string().regex(/^[a-z0-9][a-zA-Z0-9-]{0,39}$/, 'Use a short id such as "accent"')
+)
+const Name = lazyZodSchema(() => z.string().trim().min(1).max(40))
+export const LookFallback = lazyZodSchema(() => z.enum(['sans-serif', 'serif', 'monospace']))
 
-export const LookShadowLayer = z.object({
-  x: between(-200, 200),
-  y: between(-200, 200),
-  blur: between(0, 300),
-  spread: between(-200, 200),
-  color: LookColorValue,
-  opacity: between(0, 1)
-})
+export const LookShadowLayer = lazyZodSchema(() =>
+  z.object({
+    x: between(-200, 200),
+    y: between(-200, 200),
+    blur: between(0, 300),
+    spread: between(-200, 200),
+    color: LookColorValue,
+    opacity: between(0, 1)
+  })
+)
 
-const Color = z.object({
-  id: Id,
-  name: Name,
-  value: LookColorValue,
-  uses: between(0, 100_000, 0).optional()
-})
+const Color = lazyZodSchema(() =>
+  z.object({
+    id: Id,
+    name: Name,
+    value: LookColorValue,
+    uses: between(0, 100_000, 0).optional()
+  })
+)
 
-const TypeStyle = z.object({
-  id: Id,
-  name: Name,
-  family: LookFamily,
-  fallback: LookFallback,
-  size: between(6, 200),
-  weight: between(1, 1000, 0),
-  lineHeight: between(0.7, 4),
-  spacing: between(-0.2, 1, 3)
-})
+const TypeStyle = lazyZodSchema(() =>
+  z.object({
+    id: Id,
+    name: Name,
+    family: LookFamily,
+    fallback: LookFallback,
+    size: between(6, 200),
+    weight: between(1, 1000, 0),
+    lineHeight: between(0.7, 4),
+    spacing: between(-0.2, 1, 3)
+  })
+)
 
-const Size = z.object({ id: Id, value: between(0, PILL_CORNER) })
-const Shadow = z.object({ id: Id, name: Name, layers: z.array(LookShadowLayer).min(1).max(6) })
+const Size = lazyZodSchema(() => z.object({ id: Id, value: between(0, PILL_CORNER) }))
+const Shadow = lazyZodSchema(() =>
+  z.object({ id: Id, name: Name, layers: z.array(LookShadowLayer).min(1).max(6) })
+)
 
-const Piece = z.object({
-  fill: Id.nullable(),
-  text: Id,
-  border: Id.nullable(),
-  borderWidth: between(0, 12),
-  corner: Id.nullable(),
-  shadow: Id.nullable(),
-  type: Id,
-  padX: Id,
-  padY: Id
-})
+const Piece = lazyZodSchema(() =>
+  z.object({
+    fill: Id.nullable(),
+    text: Id,
+    border: Id.nullable(),
+    borderWidth: between(0, 12),
+    corner: Id.nullable(),
+    shadow: Id.nullable(),
+    type: Id,
+    padX: Id,
+    padY: Id
+  })
+)
 
 export const LOOK_PIECES = ['button', 'quietButton', 'field', 'card'] as const
 export type LookPieceId = (typeof LOOK_PIECES)[number]
@@ -70,25 +84,29 @@ const uniqueIds = (items: readonly { id: string }[]): boolean =>
 const listOf = <T extends z.ZodType<{ id: string }>>(item: T, min: number, max: number) =>
   z.array(item).min(min).max(max).refine(uniqueIds, 'Each id can be used once')
 
-const LookVersion = z.object({
-  id: Id,
-  by: z.enum(['page', 'you', 'agent']),
-  savedAt: z.string().max(40),
-  note: z.string().trim().max(300).optional(),
-  colors: listOf(Color, 1, 24),
-  type: listOf(TypeStyle, 1, 12),
-  spacing: listOf(Size, 1, 16),
-  corners: listOf(Size, 0, 12),
-  shadows: listOf(Shadow, 0, 8),
-  pieces: z.object({ button: Piece, quietButton: Piece, field: Piece, card: Piece })
-})
+const LookVersion = lazyZodSchema(() =>
+  z.object({
+    id: Id,
+    by: z.enum(['page', 'you', 'agent']),
+    savedAt: z.string().max(40),
+    note: z.string().trim().max(300).optional(),
+    colors: listOf(Color, 1, 24),
+    type: listOf(TypeStyle, 1, 12),
+    spacing: listOf(Size, 1, 16),
+    corners: listOf(Size, 0, 12),
+    shadows: listOf(Shadow, 0, 8),
+    pieces: z.object({ button: Piece, quietButton: Piece, field: Piece, card: Piece })
+  })
+)
 
-const LookFile = z.object({
-  format: z.literal('ceruden-look'),
-  name: Name,
-  from: z.string().max(400),
-  versions: listOf(LookVersion, 1, 200)
-})
+const LookFile = lazyZodSchema(() =>
+  z.object({
+    format: z.literal('ceruden-look'),
+    name: Name,
+    from: z.string().max(400),
+    versions: listOf(LookVersion, 1, 200)
+  })
+)
 
 export type LookFile = z.infer<typeof LookFile>
 export type LookVersion = z.infer<typeof LookVersion>
