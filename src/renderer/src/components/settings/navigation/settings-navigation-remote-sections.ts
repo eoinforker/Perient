@@ -176,7 +176,7 @@ export function buildProjectSettingsSections(
   t: Translate = translate
 ): SettingsNavSection[] {
   // Collapse host-specific repo rows to one project entry using the same inputs as settings panes.
-  const projectSettingsTitle = t('settings.breadcrumb.projectSettings', 'Project Settings')
+  const projectSettingsTitle = t('settings.breadcrumb.projectSettings', 'Project settings')
   const projectSettingsDescription = t(
     'settings.projects.overviewDescription',
     'Choose a project to edit repositories, secrets, hooks and workspace defaults.'

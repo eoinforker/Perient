@@ -134,7 +134,25 @@ const COPY: Record<EphemeralVmFailureCode, (params: Params | undefined) => strin
     translate('ephemeralVm.errors.cloudComputerOffline', EN.cloudComputerOffline),
   cloudComputerTimedOut: () =>
     translate('ephemeralVm.errors.cloudComputerTimedOut', EN.cloudComputerTimedOut),
-  cloudComputerGone: () => translate('ephemeralVm.errors.cloudComputerGone', EN.cloudComputerGone)
+  cloudComputerGone: () => translate('ephemeralVm.errors.cloudComputerGone', EN.cloudComputerGone),
+  cloudComputerFilesExpired: () =>
+    translate('ephemeralVm.errors.cloudComputerFilesExpired', EN.cloudComputerFilesExpired),
+  cloudComputerKeyLimited: () =>
+    translate('ephemeralVm.errors.cloudComputerKeyLimited', EN.cloudComputerKeyLimited),
+  cloudComputerSizeNotOnPlan: () =>
+    translate('ephemeralVm.errors.cloudComputerSizeNotOnPlan', EN.cloudComputerSizeNotOnPlan),
+  cloudComputerTooManyOn: () =>
+    translate('ephemeralVm.errors.cloudComputerTooManyOn', EN.cloudComputerTooManyOn),
+  cloudComputerTooManyStarts: () =>
+    translate('ephemeralVm.errors.cloudComputerTooManyStarts', EN.cloudComputerTooManyStarts),
+  cloudComputerTrialUsed: () =>
+    translate('ephemeralVm.errors.cloudComputerTrialUsed', EN.cloudComputerTrialUsed),
+  cloudComputerUnavailable: () =>
+    translate('ephemeralVm.errors.cloudComputerUnavailable', EN.cloudComputerUnavailable),
+  cloudComputerOtherAccount: () =>
+    translate('ephemeralVm.errors.cloudComputerOtherAccount', EN.cloudComputerOtherAccount),
+  cloudComputerInterrupted: () =>
+    translate('ephemeralVm.errors.cloudComputerInterrupted', EN.cloudComputerInterrupted)
 }
 
 function isEphemeralVmFailureCode(code: string): code is EphemeralVmFailureCode {

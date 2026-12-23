@@ -37,15 +37,16 @@ import {
   ttlSecondsOf
 } from './boat-recipe-values'
 import {
-  createWithinTrialLimit,
   deleteSandbox,
   getSandbox,
+  setSleepTimer,
+  START_TTL_SECONDS,
   withinTrialLimit
 } from './boat-sandbox-calls'
+import { INSTALL_LABEL, INSTANCE_LABEL } from './cloud-computer-account'
 import { signInToGitHub } from './cloud-computer-github-sign-in'
-import type { CloudComputerSshKey } from './cloud-computer-files'
+import { installIdOf, type AccountLedger, type CloudComputerSshKey } from './cloud-computer-files'
 
-const LABEL = 'ceruden'
 const SSH_USER = 'user'
 const READY_STATES = new Set(['ready', 'idle', 'running'])
 const CHANGE_TIMEOUT_MS = 10 * 60_000
@@ -56,6 +57,8 @@ export type BoatRecipeDriverDeps = {
   preferences: () => Promise<CloudComputerPreferences>
   sshKey: () => Promise<CloudComputerSshKey>
   gitHubToken: () => Promise<string | null>
+  /** Which Boat account each computer was started on. */
+  accounts: AccountLedger
   trustHostKey: (query: KnownHostsQuery) => Promise<unknown>
   pollMs?: number
 }
@@ -81,18 +84,22 @@ export class BoatRecipeDriver implements EnvironmentRecipeDriver {
     let mayExist = false
     try {
       client = await this.requireClient()
+      const accountId = await client.accountId(signal)
       const preferences = await this.deps.preferences()
       const sshKey = await this.deps.sshKey()
       log.write('Packing your project')
       const bundle = await bundleProject(this.repoPath, signal)
       try {
         log.write('Starting a cloud computer')
+        await this.deps.accounts.remember(instanceId, accountId)
+        const ttlSeconds = ttlSecondsOf(preferences)
         mayExist = true
-        created = await createWithinTrialLimit(client, {
+        created = await client.create({
           size: preferences.size,
-          ttlSeconds: ttlSecondsOf(preferences),
+          // Short until the workspace is ready, so a create cut off by a crash can't run on for days.
+          ttlSeconds: Math.min(ttlSeconds ?? START_TTL_SECONDS, START_TTL_SECONDS),
           name: machineName(context),
-          labels: { [LABEL]: instanceId },
+          labels: { [INSTANCE_LABEL]: instanceId, [INSTALL_LABEL]: installIdOf(sshKey) },
           idempotencyKey: instanceId,
           signal
         })
@@ -112,7 +119,11 @@ export class BoatRecipeDriver implements EnvironmentRecipeDriver {
           log.write(signedIn ? 'Signed in to GitHub' : 'Couldn’t sign in to GitHub, continuing')
         }
         log.write('Connecting')
-        const result = await this.connect(client, created.id, sshKey, projectRoot, context, signal)
+        const { id } = created
+        const result = await this.connect(client, id, sshKey, projectRoot, context, signal)
+        if (ttlSeconds !== START_TTL_SECONDS) {
+          await setSleepTimer(client, id, ttlSeconds, signal, log.write)
+        }
         return { ok: true, context, result, stdout: '', stderr: log.text() }
       } finally {
         await bundle.dispose()
@@ -176,14 +187,24 @@ export class BoatRecipeDriver implements EnvironmentRecipeDriver {
     return this.runStep(args.onStderr, async () => {
       const client = await this.requireClient()
       const saved = readUserData(args.recipeResult, 'sandboxId')
+      const { instanceId } = args.context
       // A create that was cut short left only its label to find it by.
       const ids = saved
         ? [saved]
-        : args.context.instanceId
-          ? (await client.findByLabel(LABEL, args.context.instanceId)).map(({ id }) => id)
+        : instanceId
+          ? (await client.findByLabel(INSTANCE_LABEL, instanceId)).map(({ id }) => id)
           : []
+      let deleted = 0
       for (const id of ids) {
-        await deleteSandbox(client, id, args.signal)
+        deleted += (await deleteSandbox(client, id, args.signal)) ? 1 : 0
+      }
+      if (instanceId) {
+        const owner = await this.deps.accounts.read(instanceId)
+        // "Not found" only means deleted when this key is for the account that started it.
+        if (deleted === 0 && owner && (await client.accountId(args.signal)) !== owner) {
+          throw new EphemeralVmFailureError(ephemeralVmFailure('cloudComputerOtherAccount'))
+        }
+        await this.deps.accounts.forget(instanceId)
       }
     })
   }
@@ -267,7 +288,7 @@ export class BoatRecipeDriver implements EnvironmentRecipeDriver {
     created: BoatSandbox | null
   ): Promise<boolean> {
     try {
-      const found = created ? [created] : await client.findByLabel(LABEL, instanceId)
+      const found = created ? [created] : await client.findByLabel(INSTANCE_LABEL, instanceId)
       await Promise.all(found.map(({ id }) => deleteSandbox(client, id)))
       return true
     } catch {

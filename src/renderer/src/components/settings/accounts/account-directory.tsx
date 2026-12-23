@@ -128,7 +128,7 @@ export function AccountDirectory({
     >
       <div className="flex flex-wrap items-center gap-3 pb-2">
         <h2 className="mr-auto flex min-w-0 flex-wrap items-center gap-2 text-2xl font-semibold leading-tight">
-          {t('auto.components.settings.AccountsPane.94d351af4a', 'AI Provider Accounts')}
+          {t('auto.components.settings.AccountsPane.94d351af4a', 'AI provider accounts')}
           {model.isRemoteAccountScope && (
             <SettingsHostBadge
               hostName={model.remoteServerName}

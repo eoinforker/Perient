@@ -34,7 +34,7 @@ export function getDialogTitle(report: CrashReportRecord | null, t: Translate = 
   return report && isReactErrorBoundaryReport(report)
     ? t(
         'auto.components.crash.report.CrashReportDialogSurface.uiErrorTitle',
-        'Ceruden hit a recoverable UI error'
+        'Part of Ceruden stopped working'
       )
     : t(
         'auto.components.crash.report.CrashReportDialogSurface.closedTitle',
@@ -61,7 +61,7 @@ export function getDialogDescription(
   return report && isReactErrorBoundaryReport(report)
     ? t(
         'auto.components.crash.report.CrashReportDialogSurface.uiErrorDescription',
-        'Send a privacy-safe diagnostic report to help us understand the failed UI surface.'
+        'The rest still works. Send a privacy-safe report so we can fix it.'
       )
     : t(
         'components.crash.report.CrashReportDialogSurface.closedSummary',
@@ -85,7 +85,7 @@ export function getNotesPlaceholder(
   return report && isReactErrorBoundaryReport(report)
     ? t(
         'auto.components.crash.report.CrashReportDialogSurface.uiErrorNotesPlaceholder',
-        'Optional: what were you doing before this UI error?'
+        'What were you doing? (optional)'
       )
     : t(
         'components.crash.report.CrashReportDialogSurface.closedNotesQuestion',

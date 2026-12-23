@@ -825,8 +825,7 @@ test.describe('paired current desktop on released server: end-to-end journey', (
         expectedMarker: 'RELEASED_RESTORE_25',
         expectedPtyId: postWakeLeafToPty[leafA]
       })
-      // Relaunch opens the first tab, not the last one used, so slept tab C may wake its own shell.
-      expect(await readLeafToPtyMap(host, worktree1)).toMatchObject(postWakeLeafToPty)
+      expect(await readLeafToPtyMap(host, worktree1)).toEqual(postWakeLeafToPty)
       expect(await readHostTerminalTabOrder(host, worktree1)).toEqual(postWakeHostTabOrder)
 
       expect(pageErrors, 'Paired desktop emitted uncaught page errors').toEqual([])

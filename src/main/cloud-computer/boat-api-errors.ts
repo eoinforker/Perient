@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 
 const MAX_RETRY_DELAY_MS = 15_000
+const MAX_START_LIMIT_WAIT_MS = 60_000
 
 const ErrorBodySchema = lazyZodSchema(() =>
   z.object({
@@ -17,7 +18,8 @@ const ErrorBodySchema = lazyZodSchema(() =>
           .catch(null)
       })
       .nullish()
-      .catch(null)
+      .catch(null),
+    retryAfterSeconds: z.number().nullish().catch(null)
   })
 )
 
@@ -46,7 +48,10 @@ export function toApiError(response: Response, json: unknown): BoatApiError {
   const parsed = ErrorBodySchema.safeParse(json)
   const body = parsed.success ? parsed.data : null
   const code = body?.code ?? body?.error?.code ?? null
-  const seconds = body?.error?.details?.retryAfter ?? Number(response.headers.get('retry-after'))
+  const seconds =
+    body?.retryAfterSeconds ??
+    body?.error?.details?.retryAfter ??
+    Number(response.headers.get('retry-after'))
   const retryAfterMs = Number.isFinite(seconds) && seconds > 0 ? seconds * 1000 : null
   return new BoatApiError(
     response.status,
@@ -66,9 +71,25 @@ const NOT_READY_CODES = new Set([
   'idempotency_in_progress'
 ])
 
+// Plan limits: asking again gets the same answer until the user changes something.
+const PLAN_LIMIT_CODES = new Set([
+  'limit_reached',
+  'member_limit_reached',
+  'trial_compute_limit_reached'
+])
+
 export function retryDelayMs(error: unknown, attempt: number, repeatable: boolean): number | null {
   if (!(error instanceof BoatApiError)) {
     return null
+  }
+  if (error.code !== null && PLAN_LIMIT_CODES.has(error.code)) {
+    return null
+  }
+  if (error.code === 'rate_limited') {
+    const wait = error.retryAfterMs
+    return repeatable && attempt === 0 && wait !== null && wait <= MAX_START_LIMIT_WAIT_MS
+      ? wait
+      : null
   }
   const notReady = error.code !== null && NOT_READY_CODES.has(error.code)
   const transient =

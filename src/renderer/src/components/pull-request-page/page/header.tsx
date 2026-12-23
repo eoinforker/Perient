@@ -1,3 +1,4 @@
+import { formatDiffLineCountsLabel } from '@/components/right-sidebar/source-control/listing/diff-line-counts'
 import React from 'react'
 import {
   ArrowLeft,
@@ -264,25 +265,13 @@ export function PullRequestPageHeader({
             {typeof additions === 'number' && (
               <span className="text-[color:var(--git-decoration-added)]">
                 <span aria-hidden="true">+{additions.toLocaleString(intlLocale)}</span>
-                <span className="sr-only">
-                  {t(
-                    'auto.components.right.sidebar.source.control.branch.line.total.chip.8a9b97b666',
-                    '{{value0}} lines added',
-                    { value0: additions }
-                  )}
-                </span>
+                <span className="sr-only">{formatDiffLineCountsLabel(additions, 0, t)}</span>
               </span>
             )}
             {typeof deletions === 'number' && (
               <span className="text-[color:var(--git-decoration-deleted)]">
                 <span aria-hidden="true">-{deletions.toLocaleString(intlLocale)}</span>
-                <span className="sr-only">
-                  {t(
-                    'auto.components.right.sidebar.source.control.branch.line.total.chip.52c366d88d',
-                    '{{value0}} lines deleted',
-                    { value0: deletions }
-                  )}
-                </span>
+                <span className="sr-only">{formatDiffLineCountsLabel(0, deletions, t)}</span>
               </span>
             )}
           </span>

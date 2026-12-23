@@ -24,6 +24,7 @@ import {
 import { useNativeChatVisualOwner } from '../native-chat/media/visuals/native-chat-visual-owner'
 import { useBotForChat } from './bot-workspace'
 import { BotAvatar } from './BotAvatar'
+import { botStageMascot, OwnBotStage } from './BotStage'
 import { StepIcon } from '../worktree-creation/WorktreeSetupSteps'
 import { NativeChatDetailsDisclosure } from '../native-chat/messages/diagnostics/NativeChatProviderDetails'
 import { openAgentSettingsAction } from '../settings/navigation/open-agent-settings'
@@ -235,14 +236,18 @@ export function BotFirstScreen({
   const reading = rows.some((row) => row.state === 'running')
   return (
     <div className="scrollbar-sleek absolute inset-0 flex flex-col items-center justify-center-safe overflow-y-auto px-6 pb-10">
-      <BotAvatar
-        bot={bot}
-        size="large"
-        className={cn(
-          'size-20 rounded-2xl text-3xl',
-          !failed && isVisible && 'animate-pulse motion-reduce:animate-none'
-        )}
-      />
+      {botStageMascot(bot) ? (
+        <OwnBotStage bot={bot} botPx={136} className="w-96 max-w-full rounded-2xl" />
+      ) : (
+        <BotAvatar
+          bot={bot}
+          size="large"
+          className={cn(
+            'size-20 rounded-2xl text-3xl',
+            !failed && isVisible && 'animate-pulse motion-reduce:animate-none'
+          )}
+        />
+      )}
       <span className="pt-4 text-xl font-semibold text-chat-foreground-strong">{bot.name}</span>
       <span className="pt-1 text-sm text-chat-foreground-faint">
         {t('bots.firstScreen.subtitle', 'Your new bot · runs your {{agent}}', {

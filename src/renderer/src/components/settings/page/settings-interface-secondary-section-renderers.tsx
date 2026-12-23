@@ -181,8 +181,8 @@ export function renderStatsSettingsSection(
       id="stats"
       title={t('auto.components.settings.Settings.084f34826d', 'Stats & usage')}
       description={t(
-        'auto.components.settings.Settings.8acf3f22e0',
-        'Ceruden stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.'
+        'settings.stats.description',
+        'What your agents have done, and how much of each plan is left.'
       )}
       searchEntries={navigation.getSectionSearchEntries('stats')}
     >

@@ -8,7 +8,8 @@ import {
   EphemeralVmFailureError,
   ephemeralVmFailure,
   ephemeralVmFailureFromError,
-  type EphemeralVmFailure
+  type EphemeralVmFailure,
+  type EphemeralVmFailureCode
 } from '../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-failure-copy'
 import type { EphemeralVmRecipeResult } from '../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipes'
 import type { CloudComputerPreferences } from '../../shared/cloud-computer/cloud-computer'
@@ -83,10 +84,30 @@ export function logger(onStderr: ((chunk: string) => void) | undefined) {
   }
 }
 
+const FAILURE_BY_BOAT_CODE: Record<string, EphemeralVmFailureCode | undefined> = {
+  api_key_expired: 'cloudComputerKeyRejected',
+  api_key_action_forbidden: 'cloudComputerKeyLimited',
+  api_key_sandbox_forbidden: 'cloudComputerKeyLimited',
+  machine_class_plan_required: 'cloudComputerSizeNotOnPlan',
+  trial_machine_class_not_allowed: 'cloudComputerSizeNotOnPlan',
+  limit_reached: 'cloudComputerTooManyOn',
+  member_limit_reached: 'cloudComputerTooManyOn',
+  rate_limited: 'cloudComputerTooManyStarts',
+  trial_compute_limit_reached: 'cloudComputerTrialUsed',
+  snapshot_data_expired: 'cloudComputerFilesExpired'
+}
+
 export function toFailure(error: unknown): EphemeralVmFailure {
   if (error instanceof BoatApiError) {
+    const known = error.code === null ? undefined : FAILURE_BY_BOAT_CODE[error.code]
+    if (known) {
+      return ephemeralVmFailure(known)
+    }
     if (error.status === 401) {
       return ephemeralVmFailure('cloudComputerKeyRejected')
+    }
+    if (error.status === 503) {
+      return ephemeralVmFailure('cloudComputerUnavailable')
     }
     if (error.status === 404) {
       return ephemeralVmFailure('cloudComputerGone')

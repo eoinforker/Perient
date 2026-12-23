@@ -97,7 +97,7 @@ export function RepoHeaderProjectActionsMenuContent({
     >
       <DropdownMenuItem onSelect={() => actions.onOpenRepoSettings(repo.id)}>
         <SlidersHorizontal className="size-3.5" />
-        {t('auto.components.sidebar.WorktreeList.2cdffbc728', 'Project Settings')}
+        {t('auto.components.sidebar.WorktreeList.2cdffbc728', 'Project settings')}
       </DropdownMenuItem>
       <DropdownMenuItem
         onSelect={() => actions.onOpenRepoSettings(repo.id, getRepositoryIconSectionId(repo.id))}

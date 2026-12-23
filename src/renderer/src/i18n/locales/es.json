@@ -2472,6 +2472,9 @@
         "readFailed": "No se pudo leer la configuración: {{message}}",
         "readFileFallback": "No se pudo leer el archivo de configuración"
       }
+    },
+    "stats": {
+      "description": "Lo que han hecho tus agentes y cuánto queda de cada plan."
     }
   },
   "menu": {
@@ -3288,9 +3291,6 @@
         "distroMissing": "La distro WSL seleccionada no está disponible. Elige una disponible o cambia este proyecto a Windows.",
         "wslDefault": "WSL predeterminado"
       },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "Error al activar el espacio de trabajo VM efímera"
-      },
       "ephemeralVmWorkspaceTarget": {
         "projectRootRegistrationFailed": "Error al registrar la raíz del proyecto creada por la receta en el entorno de ejecución",
         "provisionedRootRequiresSsh": "Las recetas de raíz aprovisionada actualmente requieren una conexión SSH directa."
@@ -3833,7 +3833,7 @@
         "94a5afe910": "Hosts SSH",
         "40d80bad8a": "Beta",
         "de0c2907a1": "Servidores remotos de Ceruden",
-        "b351014180": "Estadísticas de Ceruden más análisis de tokens de Claude, Codex, OpenCode y Muse y uso de suscripción de Grok.",
+        "b351014180": "Lo que han hecho tus agentes y cuánto queda de cada plan.",
         "d72a58b5b9": "Estadísticas y uso",
         "dcd0d9b74f": "Atajos de teclado para acciones comunes.",
         "94295ebfb3": "Atajos",
@@ -7330,7 +7330,6 @@
             "0bba8ca244": "estadísticas",
             "0e2a0b6431": "uso",
             "372debfac0": "estadísticas",
-            "26bb901fcd": "Estadísticas de Ceruden más análisis de tokens de Claude, Codex, OpenCode y Muse y uso de suscripción de Grok.",
             "cb2430ae6a": "Estadísticas y uso",
             "f8a1b2c3d4": "grok",
             "e7f0a1b2c3": "suscripción",
@@ -11001,7 +11000,6 @@
           "c40dadaac8": "Móvil",
           "c2ee313198": "Usa máquinas existentes por SSH para archivos, terminales, Git y espacios de trabajo.",
           "7686cb5c36": "Conecta este navegador a un servidor Ceruden guardado.",
-          "8acf3f22e0": "Estadísticas de Ceruden más análisis de tokens de Claude, Codex, OpenCode y Muse y uso de suscripción de Grok.",
           "a737a4bb22": "Atajos de teclado para acciones comunes.",
           "23bf7a1ad4": "Atajos",
           "7210ac09c4": "Notificaciones de escritorio nativas para la actividad de los agentes y eventos de terminal.",
@@ -17167,9 +17165,6 @@
                   "total": {
                     "chip": {
                       "c8d5b21e07": "Fuente",
-                      "daa8e8e59b": "{{value0}} líneas agregadas, {{value1}} líneas eliminadas",
-                      "8a9b97b666": "{{value0}} líneas agregadas",
-                      "52c366d88d": "{{value0}} líneas eliminadas",
                       "4c1f70ba92": "{{value0}} - código de prueba: {{value1}} líneas agregadas, {{value2}} líneas eliminadas",
                       "6b2d0f14a7": "Pruebas",
                       "9e4a3c5081": "No prueba",
@@ -20842,7 +20837,6 @@
       "activity": {
         "ActivityPrototypePage": {
           "cf780197a1": "Selecciona un agente para ver su actividad",
-          "e3db9892f6": "Aún no hay actividad.",
           "1b633f5c1e": "Terminal de conexión...",
           "8de7c5beaa": "Terminal no disponible",
           "866083500b": "Arrastra para cambiar el tamaño",
@@ -20906,7 +20900,6 @@
           "clearNotification": "Borrar notificación"
         },
         "ActivityTitlebarControls": {
-          "d6a8de3934": "agentes",
           "dc708f3eff": "Agents cercanos",
           "unreadCount_one": "{{count}} sin leer",
           "unreadCount_other": "{{count}} sin leer",
@@ -37365,8 +37358,7 @@
   },
   "cloudComputer": {
     "section": {
-      "title": "Equipos en la nube",
-      "description": "Dale a un espacio de trabajo su propia máquina. Sigue trabajando cuando cierras el portátil y suspendida no cuesta nada."
+      "title": "Equipos en la nube"
     },
     "key": {
       "label": "Clave de Boat",
@@ -37375,10 +37367,8 @@
       "replace": "Reemplazar clave",
       "add": "Agregar clave",
       "cancel": "Cancelar",
-      "get": "Obtener una clave",
       "savedDescription": "Guardada en este equipo, termina en {{hint}}. Boat te factura directamente.",
       "unreadable": "Tu clave guardada no se puede leer en este equipo. Pégala de nuevo.",
-      "description": "Los equipos funcionan en tu propia cuenta de Boat, y Boat te factura directamente. La clave se queda en este equipo.",
       "change": "Cambiar",
       "remove": "Quitar"
     },
@@ -37392,7 +37382,6 @@
     },
     "stop": {
       "label": "Suspender después de",
-      "description": "Una red de seguridad para tu factura. Los archivos se conservan y al abrir el espacio de trabajo se reactiva. La prueba gratuita de Boat se suspende a las 2 horas.",
       "never": "Nunca",
       "hours": "{{hours}} horas"
     },

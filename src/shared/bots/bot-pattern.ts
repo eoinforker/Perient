@@ -141,3 +141,24 @@ export function botPattern(templateId: string): BotPattern | null {
       return null
   }
 }
+
+const PATTERNED_TEMPLATES = [
+  'bug-investigation',
+  'pr-review',
+  'design-review',
+  'dependency-updates'
+]
+// The starter bots' own pictures keep their own patterns.
+const MASCOT_TEMPLATES: Readonly<Record<string, string>> = {
+  K2: 'bug-investigation',
+  I1: 'pr-review',
+  F1: 'design-review',
+  R3: 'dependency-updates'
+}
+
+/** Any bot's pattern, always the same one for the same picture. */
+export function botPatternForMascot(mascot: string): BotPattern {
+  const code = [...mascot].reduce((sum, letter) => sum + letter.charCodeAt(0), 0)
+  const id = MASCOT_TEMPLATES[mascot] ?? PATTERNED_TEMPLATES[code % PATTERNED_TEMPLATES.length]
+  return botPattern(id)!
+}

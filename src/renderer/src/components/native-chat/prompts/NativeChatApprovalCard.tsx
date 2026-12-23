@@ -2,8 +2,10 @@ import { SecuritySurface } from '@/components/ui/security-surface'
 import { useId, useRef } from 'react'
 import { ShieldQuestion, X } from 'lucide-react'
 import { NativeChatApprovalDetail } from './NativeChatApprovalDetail'
+import { NativeChatApprovalEdit } from './NativeChatApprovalEdit'
 import { NativeChatApprovalOption } from './NativeChatApprovalOption'
 import { cn } from '@/lib/class-names'
+import { basename } from '@/lib/path'
 import { useTranslate } from '@/i18n/use-translate'
 import { NativeChatMarkdown } from '../markdown/NativeChatMarkdown'
 import { approvalBlockedPathToShow } from '../../../../../shared/agent-session/requests/prompts/agent-session-approval-blocked-path'
@@ -92,10 +94,6 @@ export function NativeChatApprovalCard({
   const newerSubject = isNewerApprovalSubject(approval.subject)
   // A page to open: its option opens it, and the back-out stays quiet.
   const url = isUrlApprovalSubject(approval.subject) ? approval.subject.url : null
-  const title =
-    url === null
-      ? approval.title
-      : t('components.native-chat.urlRequest.title', 'Sign-in requested')
   // With words typed in the reply field, the decline sends them and becomes the default answer.
   const withWords = declineWords?.value.trim() ? declineWords : undefined
   const stacked = placement !== 'composer'
@@ -105,6 +103,8 @@ export function NativeChatApprovalCard({
   const quiet = !parsedFromTerminal && url === null && !isPlanApprovalSubject(approval.subject)
   const {
     text: quietDetailText,
+    isCommand,
+    edit,
     otherArguments: quietOtherArguments,
     textRef: quietDetailRef,
     otherArgumentsRef: quietOtherArgumentsRef,
@@ -112,6 +112,19 @@ export function NativeChatApprovalCard({
     setOpen: setQuietDetailOpen,
     showsToggle: showsQuietDetailToggle
   } = useNativeChatApprovalQuietDetail(approval, quiet, memoryKey)
+  const editFileName = edit ? basename(edit.path) : ''
+  const title =
+    url !== null
+      ? t('components.native-chat.urlRequest.title', 'Sign-in requested')
+      : approval.plainTitle && edit
+        ? edit.kind === 'write'
+          ? t('components.native-chat.approval.writeFile', 'Write {{name}}?', {
+              name: editFileName
+            })
+          : t('components.native-chat.approval.editFile', 'Edit {{name}}?', { name: editFileName })
+        : approval.plainTitle && isCommand
+          ? t('components.native-chat.approval.runCommand', 'Run this command?')
+          : approval.title
   const hasContext = Boolean(
     countdown ||
     approval.description ||
@@ -299,7 +312,7 @@ export function NativeChatApprovalCard({
                   )}
                 >
                   {countdown ? <p className="tabular-nums">{countdown}</p> : null}
-                  {approval.description ? (
+                  {approval.description && !(edit && approval.description === editFileName) ? (
                     <p className="whitespace-pre-wrap break-words">{approval.description}</p>
                   ) : null}
                   {approval.decisionReason ? (
@@ -348,19 +361,22 @@ export function NativeChatApprovalCard({
                     </div>
                   ) : url !== null ? (
                     <NativeChatUrlTarget url={url} />
-                  ) : quietDetailText !== null ? (
+                  ) : edit || quietDetailText !== null ? (
                     <>
-                      <div
-                        ref={quietDetailRef}
-                        data-native-chat-approval-detail="true"
-                        data-native-chat-code-content
-                        className={cn(
-                          'whitespace-pre-wrap break-words font-mono text-chat-code text-chat-code-foreground',
-                          !quietDetailOpen && 'line-clamp-3'
-                        )}
-                      >
-                        {quietDetailText}
-                      </div>
+                      {edit ? <NativeChatApprovalEdit edit={edit} /> : null}
+                      {quietDetailText !== null ? (
+                        <div
+                          ref={quietDetailRef}
+                          data-native-chat-approval-detail="true"
+                          data-native-chat-code-content
+                          className={cn(
+                            'whitespace-pre-wrap break-words font-mono text-chat-code text-chat-code-foreground',
+                            !quietDetailOpen && 'line-clamp-3'
+                          )}
+                        >
+                          {quietDetailText}
+                        </div>
+                      ) : null}
                       {quietOtherArguments !== null ? (
                         <div
                           ref={quietOtherArgumentsRef}

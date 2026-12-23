@@ -2703,7 +2703,7 @@
       "settings": "Settings",
       "label": "Settings breadcrumb",
       "close": "Close settings",
-      "projectSettings": "Project Settings"
+      "projectSettings": "Project settings"
     },
     "search": {
       "clear": "Clear search",
@@ -3691,6 +3691,9 @@
       "keywordAnimals": "animals",
       "shapes": "Shapes",
       "keywordShapes": "shapes"
+    },
+    "stats": {
+      "description": "What your agents have done, and how much of each plan is left."
     }
   },
   "menu": {
@@ -3832,15 +3835,15 @@
       "2e8ff36f94": "The status bar hit an error.",
       "7cbfbf622f": "Retry the floating workspace or close and reopen it.",
       "1b3024bcd6": "The floating workspace hit an error.",
-      "8d1e160ed1": "Retry the sidebar or switch tabs to reload this surface.",
-      "ed6b168d00": "The right sidebar hit an error.",
-      "03a14f6b5b": "Retry the page or navigate to another Ceruden surface.",
-      "b7a714db1e": "This page hit an error.",
-      "98d4ea2823": "Terminal, browser, or editor rendering failed in this workspace. Retry to remount it.",
-      "5a9519aef0": "The workspace workbench hit an error.",
-      "cba0fafda5": "The active page remains open. Retry the list or switch views.",
-      "1468601e7b": "The workspace list hit an error.",
-      "bdc71dddc9": "The active workspace remains open. Retry the list or switch views.",
+      "8d1e160ed1": "Try again, or open another tab.",
+      "ed6b168d00": "The right sidebar couldn’t be shown",
+      "03a14f6b5b": "Try again, or open another page.",
+      "b7a714db1e": "This page couldn’t be shown",
+      "98d4ea2823": "Something in its tabs failed to load. Try again to reload them.",
+      "5a9519aef0": "This workspace couldn’t be shown",
+      "cba0fafda5": "Your open page still works. Try again to reload the list.",
+      "1468601e7b": "The workspace list couldn’t be shown",
+      "bdc71dddc9": "Your open workspace still works. Try again to reload the list.",
       "c1cf0b0e4a": "Collapse pane",
       "8504ddf267": "The app is still running. Retry the shell or use the menu to report the crash details.",
       "df1d56bf87": "The workspace shell hit an error.",
@@ -4503,9 +4506,6 @@
         "distroMissing": "The selected WSL distro is unavailable. Choose an available distro or switch this project to Windows.",
         "wslDefault": "WSL default"
       },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "Failed to wake ephemeral VM workspace"
-      },
       "ephemeralVmWorkspaceTarget": {
         "projectRootRegistrationFailed": "Failed to register the recipe-created project root on the runtime.",
         "provisionedRootRequiresSsh": "Provisioned-root recipes currently require a direct SSH connection."
@@ -5039,7 +5039,7 @@
         "94a5afe910": "SSH Hosts",
         "40d80bad8a": "Beta",
         "de0c2907a1": "Remote Ceruden Servers",
-        "b351014180": "Ceruden stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.",
+        "b351014180": "What your agents have done, and how much of each plan is left.",
         "d72a58b5b9": "Stats & Usage",
         "dcd0d9b74f": "Keyboard shortcuts for common actions.",
         "94295ebfb3": "Shortcuts",
@@ -5078,7 +5078,7 @@
         "b35e92364b": "Computer Use",
         "cd50cec5d7": "Coordinate multiple coding agents through Ceruden.",
         "58a868e8e4": "Orchestration",
-        "f70ac54d38": "AI Provider Accounts",
+        "f70ac54d38": "AI provider accounts",
         "4121f7a0a2": "Manage AI agents, set a default, and customize commands.",
         "b49abbd2f7": "Agents",
         "dev": "Dev Tools",
@@ -8473,7 +8473,6 @@
             "0bba8ca244": "statistics",
             "0e2a0b6431": "usage",
             "372debfac0": "stats",
-            "26bb901fcd": "Ceruden stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.",
             "cb2430ae6a": "Stats & Usage",
             "f8a1b2c3d4": "grok",
             "e7f0a1b2c3": "subscription",
@@ -9808,7 +9807,7 @@
           "4a08fb55f2": "Move to group",
           "cbfd565f83": "New group from project",
           "e82d3589a1": "Change Project Icon",
-          "2cdffbc728": "Project Settings",
+          "2cdffbc728": "Project settings",
           "2ef41bf9a7": "Project actions",
           "609633a9e6": "Project actions for {{value0}}",
           "902115cdbe": "Delete group",
@@ -10708,7 +10707,7 @@
           "b4c9450319": "New Codex sessions use the login already on {{value0}} until you add an account here.",
           "93c47b333a": "Needs sign-in",
           "f2a265f8c7": "System default",
-          "94d351af4a": "AI Provider Accounts",
+          "94d351af4a": "AI provider accounts",
           "ef91cfa06b": "Codex",
           "3fe7862418": "New Claude sessions use the login already on {{value0}} until you add an account here.",
           "fcc4093fc1": "Use the Codex login on {{value0}}.",
@@ -11325,7 +11324,7 @@
         },
         "GeneralSupportSection": {
           "6922c1fa2b": "Star Ceruden on GitHub",
-          "964acc6bb4": "Star"
+          "964acc6bb4": "Star on GitHub"
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "Could not start the update download.",
@@ -12113,7 +12112,6 @@
           "c40dadaac8": "Mobile",
           "c2ee313198": "Use existing machines over SSH for files, terminals, Git, and workspaces.",
           "7686cb5c36": "Connect to a saved Ceruden server.",
-          "8acf3f22e0": "Ceruden stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.",
           "a737a4bb22": "Keyboard shortcuts for common actions.",
           "23bf7a1ad4": "Shortcuts",
           "7210ac09c4": "Native desktop notifications for agent activity and terminal events.",
@@ -15613,7 +15611,7 @@
           "signOut": "Sign out",
           "signInAgain": "Sign in again",
           "signIn": "Sign in to Ceruden",
-          "title": "Ceruden Account",
+          "title": "Ceruden account",
           "description": "Share work instantly and reach your desktop from Ceruden Mobile wherever you are.",
           "searchDescription": "Sign in or out of the account used by Artifacts and Ceruden Relay.",
           "managed": "Your team manages some Ceruden settings.",
@@ -18170,9 +18168,6 @@
                 "line": {
                   "total": {
                     "chip": {
-                      "daa8e8e59b": "{{value0}} lines added, {{value1}} lines deleted",
-                      "8a9b97b666": "{{value0}} lines added",
-                      "52c366d88d": "{{value0}} lines deleted",
                       "4c1f70ba92": "{{value0}}, test code: {{value1}} lines added, {{value2}} lines deleted",
                       "6b2d0f14a7": "Tests",
                       "9e4a3c5081": "Non-test",
@@ -20746,12 +20741,12 @@
           },
           "CrashReportDialogSurface": {
             "reportTitle": "Report a crash",
-            "uiErrorTitle": "Ceruden hit a recoverable UI error",
+            "uiErrorTitle": "Part of Ceruden stopped working",
             "closedTitle": "Ceruden closed unexpectedly",
             "reportDescription": "Send a privacy-safe crash report. Recent redacted diagnostic logs are included when available.",
-            "uiErrorDescription": "Send a privacy-safe diagnostic report to help us understand the failed UI surface.",
+            "uiErrorDescription": "The rest still works. Send a privacy-safe report so we can fix it.",
             "reportNotesPlaceholder": "Optional: what happened?",
-            "uiErrorNotesPlaceholder": "Optional: what were you doing before this UI error?",
+            "uiErrorNotesPlaceholder": "What were you doing? (optional)",
             "renderError": "React render error",
             "renderErrorIn": "React render error in {{surface}}"
           }
@@ -21813,7 +21808,6 @@
       "activity": {
         "ActivityPrototypePage": {
           "cf780197a1": "Select an agent to view its activity",
-          "e3db9892f6": "No activity yet.",
           "1b633f5c1e": "Connecting terminal...",
           "8de7c5beaa": "Terminal unavailable",
           "866083500b": "Drag to resize",
@@ -21874,7 +21868,6 @@
           "standaloneTerminal": "Standalone terminal"
         },
         "ActivityTitlebarControls": {
-          "d6a8de3934": "agents",
           "dc708f3eff": "Close agents",
           "unreadCount_one": "{{count}} unread",
           "unreadCount_other": "{{count}} unread"
@@ -24070,7 +24063,11 @@
         },
         "runCommandTitle": "Run a command?",
         "approveActionTitle": "Approve this action?",
-        "allowToolCallTitle": "Allow this tool call?"
+        "allowToolCallTitle": "Allow this tool call?",
+        "writeFile": "Write {{name}}?",
+        "editFile": "Edit {{name}}?",
+        "runCommand": "Run this command?",
+        "editCut": "This change is too long to show in full here."
       },
       "launchPromptNotDelivered": "Not delivered: check the terminal",
       "subagents": {
@@ -27067,6 +27064,19 @@
       "web": {
         "pairFromTerminal": "To pair a phone with this server, open a terminal and run `ceru pair --mobile`."
       }
+    },
+    "activity": {
+      "title": "Agents",
+      "empty": {
+        "detail": "Start an agent in any workspace. Its work shows up here.",
+        "list": "No agents yet"
+      }
+    },
+    "diff": {
+      "linesAdded_one": "{{count}} line added",
+      "linesAdded_other": "{{count}} lines added",
+      "linesDeleted_one": "{{count}} line deleted",
+      "linesDeleted_other": "{{count}} lines deleted"
     }
   },
   "dashboardPopout": {
@@ -28468,7 +28478,7 @@
       "switchSessions": {
         "title": "Switched to {{account}}",
         "dontAskAgain": "Don't ask again (restart automatically)",
-        "dontAskAgainHint": "You can turn this off in Settings → AI Provider Accounts.",
+        "dontAskAgainHint": "You can turn this off in Settings → AI provider accounts.",
         "keep": "Keep as is",
         "restartOne": "Restart session",
         "listLabel": "Claude sessions to restart",
@@ -30875,7 +30885,23 @@
       "resumeExited": "Resume exited with code {{exitCode}}.",
       "resumeExitedWithoutCode": "Resume exited with code unknown.",
       "recipeTimedOut": "The recipe {{mode}} step did not finish within {{timeout}}, so Ceruden stopped it. Check the recipe output, or raise timeoutSeconds in ceruden.yaml if it needs longer.",
-      "provisionInterrupted": "Ceruden stopped while this VM was being created. Destroy it to release any provider resources."
+      "provisionInterrupted": "Ceruden stopped while this VM was being created. Destroy it to release any provider resources.",
+      "cloudComputerFilesExpired": "This computer slept for over two weeks, so Boat deleted its files. Delete it here and start a new one.",
+      "cloudComputerKeyLimited": "Your Boat key isn’t allowed to do this. Make one with the “ci” preset at boat.dev and save it in Settings > Remote hosts.",
+      "cloudComputerSizeNotOnPlan": "Your Boat plan doesn’t include this size. Pick a smaller one in Settings > Remote hosts.",
+      "cloudComputerTooManyOn": "You have as many computers on as your Boat plan allows. Put one to sleep or delete it, then try again.",
+      "cloudComputerTooManyStarts": "You’ve started as many computers as Boat allows for now. Wait a while, then try again.",
+      "cloudComputerTrialUsed": "Your Boat trial’s free hours are used up. Start a plan at boat.dev, then try again.",
+      "cloudComputerUnavailable": "Boat has no computer free right now. Try again in a few minutes.",
+      "cloudComputerOtherAccount": "This computer is on a different Boat account and may still cost money. Save that account’s key, or delete it at boat.dev.",
+      "cloudComputerInterrupted": "Ceruden closed while this computer was starting. Delete it so it stops costing money."
+    },
+    "asleep": {
+      "wakingTitle": "Waking the computer",
+      "title": "This computer is asleep",
+      "body": "Its files are kept. Anything that was running stopped when it went to sleep.",
+      "wake": "Wake it",
+      "wakeFailed": "Couldn’t wake this workspace’s computer"
     }
   },
   "installDirAcl": {
@@ -33591,7 +33617,7 @@
       "contextMcp": "Project MCP servers",
       "contextEnabled": "Enabled",
       "manageInBotSettings": "Manage in Bot Settings",
-      "openProjectSettings": "Open Project Settings",
+      "openProjectSettings": "Open project settings",
       "needYou_one": "{{count}} needs you",
       "needYou_other": "{{count}} need you",
       "showNeedYou_one": "Show panel · {{count}} needs you",
@@ -33938,9 +33964,9 @@
       "shareAction": "Share",
       "sharingOn": "On",
       "project": "Project",
-      "boundProject": "Bound project",
-      "boundProjectDetail": "Optional. Leave unset to keep this bot as a standalone folder bot.",
-      "standaloneBot": "None (standalone)",
+      "boundProject": "Works in",
+      "boundProjectDetail": "The project it reads and changes. Without one, it works in its own folder.",
+      "standaloneBot": "No project",
       "secretGrantDetail": "Allow this bot to use this project secret during owner-approved runs."
     },
     "items": {
@@ -36729,7 +36755,7 @@
   "cloudComputer": {
     "section": {
       "title": "Cloud computers",
-      "description": "Give a workspace its own machine. It keeps working when your laptop is closed, and sleeping costs nothing."
+      "about": "Give a workspace its own computer in the cloud. Agents keep working there when your laptop is closed."
     },
     "key": {
       "label": "Boat key",
@@ -36738,12 +36764,14 @@
       "replace": "Replace key",
       "add": "Add key",
       "cancel": "Cancel",
-      "get": "Get a key",
       "savedDescription": "Saved on this computer, ending in {{hint}}. Boat bills you directly.",
       "unreadable": "Your saved key can’t be read on this computer. Paste it again.",
-      "description": "Computers run on your own Boat account, and Boat bills you directly. The key stays on this computer.",
       "change": "Change",
-      "remove": "Remove"
+      "remove": "Remove",
+      "removeTitle": "Remove your Boat key?",
+      "removeDescription": "{{count}} cloud computers stay on Boat. Any that are on keep costing money, and Ceruden can’t put them to sleep or delete them without the key.",
+      "credentialName": "Your Boat key",
+      "removeDescription_one": "{{count}} cloud computer stays on Boat. If it’s on it keeps costing money, and Ceruden can’t put it to sleep or delete it without the key."
     },
     "size": {
       "small": "Small",
@@ -36755,7 +36783,7 @@
     },
     "stop": {
       "label": "Sleep after",
-      "description": "A safety net for your bill. Files are kept, and opening the workspace wakes it. Boat’s free trial sleeps after 2 hours.",
+      "about": "A safety net for your bill, counted from when it starts, even if an agent is working. Opening the workspace wakes it. Boat keeps a sleeping computer’s files for at least 14 days, so push work you want to keep. On Boat’s trial it’s always 2 hours.",
       "never": "Never",
       "hours": "{{hours}} hours"
     },
@@ -36778,6 +36806,54 @@
       "description": "This deletes {{name}}’s cloud computer and every file on it. Push anything you want to keep first.",
       "title": "Delete cloud computer?",
       "workspaceDescription": "Deletes this workspace’s cloud computer and every file on it. Push anything you want to keep first."
+    },
+    "list": {
+      "noneOn": "None are on, so nothing is adding up right now.",
+      "on": "{{count}} on, using ${{price}} of Boat time an hour.",
+      "deleteTitle": "Delete “{{name}}”?",
+      "deleteElsewhere": "Another computer started this one and may still be using it. This deletes it and every file on it.",
+      "deleteDescription": "This deletes the computer and every file on it. Push anything you want to keep first.",
+      "delete": "Delete",
+      "forgetTitle": "Stop tracking this computer?",
+      "forgetDescription": "Ceruden can’t reach its Boat account. If it still exists it keeps costing money there until you delete it at boat.dev.",
+      "forget": "Remove from list",
+      "title": "Your cloud computers",
+      "refresh": "Check again",
+      "empty": "None yet. To start one, create a workspace and choose Cloud computer under Run on.",
+      "hourly": "${{price}} an hour",
+      "staysOn": "stays on until you stop it",
+      "sleeps": "sleeps {{when}}",
+      "filesKept": "files kept until at least {{date}}",
+      "month": "${{amount}} this month",
+      "elsewhere": "Started by Ceruden on another computer that uses this Boat account.",
+      "unused": "No workspace here uses it. Delete it if you don’t need it.",
+      "sleep": "Sleep",
+      "retryDelete": "Try deleting again",
+      "missing": "Some aren’t on this Boat account. If you changed accounts, they may still cost money on the old one.",
+      "unchecked": "Add your Boat key to check these. Any that are on still cost money."
+    },
+    "state": {
+      "starting": "Starting",
+      "on": "On",
+      "stopping": "Going to sleep",
+      "asleep": "Asleep",
+      "failed": "Not working",
+      "deleting": "Deleting",
+      "gone": "Not on this Boat account",
+      "unknown": "Couldn’t check"
+    },
+    "setup": {
+      "cost": "The computers come from Boat, a separate company, and Boat bills you directly. Plans start at $20 a month, which covers about 555 hours of a medium computer. New accounts get a 7-day trial with 25 hours. Boat asks for a card first.",
+      "getTitle": "Make a key on Boat",
+      "getDescription": "Sign up, open API Keys and create one with the “ci” preset. It can only delete computers it started. Pick a long expiry, because keys last 30 days unless you change it. Boat shows the key once.",
+      "open": "Open Boat",
+      "pasteTitle": "Paste it here",
+      "pasteDescription": "Ceruden checks the key with Boat and keeps it on this computer. Nothing starts until you create a workspace."
+    },
+    "stuck": {
+      "title": "A cloud computer may still be costing you money",
+      "show": "Show it",
+      "retrying": "Ceruden keeps trying to delete it while it’s open."
     }
   },
   "landing": {

@@ -51,10 +51,10 @@ export function BotProjectBindingGroup({
     <SettingsInsetGroup title={t('bots.settingsView.project', 'Project')}>
       <SettingsInsetRow
         icon={boundProject ? <BotProjectMark project={boundProject} /> : <FolderKanban />}
-        title={t('bots.settingsView.boundProject', 'Bound project')}
+        title={t('bots.settingsView.boundProject', 'Works in')}
         detail={t(
           'bots.settingsView.boundProjectDetail',
-          'Optional. Leave unset to keep this bot as a standalone folder bot.'
+          'The project it reads and changes. Without one, it works in its own folder.'
         )}
         wrapDetail
         wrapEnd="select"
@@ -68,7 +68,7 @@ export function BotProjectBindingGroup({
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={STANDALONE_VALUE}>
-                {t('bots.settingsView.standaloneBot', 'None (standalone)')}
+                {t('bots.settingsView.standaloneBot', 'No project')}
               </SelectItem>
               {projects.map((project) => (
                 <SelectItem key={project.id} value={project.id} textValue={project.displayName}>

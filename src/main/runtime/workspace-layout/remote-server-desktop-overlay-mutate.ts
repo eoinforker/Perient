@@ -1,5 +1,6 @@
 // Migration, per-window patch application, and read merging for RemoteServerDesktopOverlayStore.
 
+import { structuralValuesEqual } from '../../../shared/collections/structural-value-equality'
 import type { BrowserPage } from '../../../shared/browser/workspaces/browser-workspace-types'
 import {
   pureClientDraftTabKey,
@@ -189,6 +190,13 @@ export function applyOverlayPatchToEntry(
     }
     clearStale('browserTabMeta', wsId)
   }
+  for (const [worktreeId, tabIds] of Object.entries(patch.shownTabsSet ?? {})) {
+    if (!structuralValuesEqual(bucket.shownTabs[worktreeId], tabIds)) {
+      bucket.shownTabs[worktreeId] = tabIds
+      changed = true
+    }
+    clearStale('shownTabs', worktreeId)
+  }
   if (isOverlayBucketEmpty(bucket)) {
     delete entry.byWindow[windowKey]
   } else {
@@ -221,6 +229,12 @@ export function removeWorkspacesFromOverlayEntry(
         changed = true
       }
     }
+    for (const worktreeId of Object.keys(bucket.shownTabs)) {
+      if (removed.has(worktreeId)) {
+        delete bucket.shownTabs[worktreeId]
+        changed = true
+      }
+    }
     if (isOverlayBucketEmpty(bucket)) {
       delete entry.byWindow[winKey]
     }
@@ -232,6 +246,7 @@ export function mergeOverlayEntry(entry: PersistedServerOverlay): PureClientDesk
   const browserPagesByWorkspace: Record<string, readonly BrowserPage[]> = {}
   const browserTabMetaByWorkspace: Record<string, PureClientDesktopBrowserTabMeta> = {}
   const draftsByKey = new Map<string, PersistedOpenFile>()
+  const shownTabsByWorktree: Record<string, readonly string[]> = {}
   const keys = Object.keys(entry.byWindow).sort((a, b) =>
     a === MIGRATED_WINDOW_KEY ? -1 : b === MIGRATED_WINDOW_KEY ? 1 : a.localeCompare(b)
   )
@@ -239,6 +254,7 @@ export function mergeOverlayEntry(entry: PersistedServerOverlay): PureClientDesk
     const bucket = entry.byWindow[winKey]!
     Object.assign(browserPagesByWorkspace, bucket.browserPages)
     Object.assign(browserTabMetaByWorkspace, bucket.browserTabMeta)
+    Object.assign(shownTabsByWorktree, bucket.shownTabs)
     for (const [tabKey, file] of Object.entries(bucket.drafts)) {
       draftsByKey.set(tabKey, file)
     }
@@ -250,12 +266,14 @@ export function mergeOverlayEntry(entry: PersistedServerOverlay): PureClientDesk
   const hasPages = Object.keys(browserPagesByWorkspace).length > 0
   const hasMeta = Object.keys(browserTabMetaByWorkspace).length > 0
   const hasDrafts = Object.keys(openFilesWithDrafts).length > 0
-  if (!hasPages && !hasMeta && !hasDrafts) {
+  const hasShownTabs = Object.keys(shownTabsByWorktree).length > 0
+  if (!hasPages && !hasMeta && !hasDrafts && !hasShownTabs) {
     return null
   }
   return {
     ...(hasPages ? { browserPagesByWorkspace } : {}),
     ...(hasMeta ? { browserTabMetaByWorkspace } : {}),
-    ...(hasDrafts ? { openFilesWithDrafts } : {})
+    ...(hasDrafts ? { openFilesWithDrafts } : {}),
+    ...(hasShownTabs ? { shownTabsByWorktree } : {})
   }
 }

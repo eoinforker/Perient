@@ -1,6 +1,7 @@
 // Per-tab diffing for incremental desktop-only overlay patches on pure-client paired servers (M1, S3).
 
 import type { AppState } from '@/store/types'
+import { structuralValuesEqual } from '../../../../../shared/collections/structural-value-equality'
 import type { BrowserPage } from '../../../../../shared/browser/workspaces/browser-workspace-types'
 import {
   pureClientDraftTabKey,
@@ -9,6 +10,7 @@ import {
 } from '../../../../../shared/workspace-session/pure-client-desktop-overlay'
 import type { PersistedOpenFile } from '../../../../../shared/workspace-session/workspace-session-state-types'
 import { buildPersistedBrowserPagesByWorkspace } from '@/lib/workspace/persistence/workspace-session-browser-tabs'
+import { ownWorkspaceEntries } from '@/lib/workspace/ownership/own-workspace-entries'
 import { mirroredRuntimeEnvironmentIdForWorkspace } from '../../web-session-tabs-sync/workspace-selection/mirrored-workspace-owner'
 import { areDesktopPages } from './desktop-own-browser-tab'
 
@@ -39,6 +41,29 @@ function sameTabMeta(
     a.sessionProfileId === b.sessionProfileId &&
     a.sessionPartition === b.sessionPartition
   )
+}
+
+export function diffShownTabOverlayEntries(
+  state: AppState,
+  environmentId: string,
+  sentShownTabs: Map<string, readonly string[]>
+): Pick<PureClientDesktopOverlayPatch, 'shownTabsSet'> {
+  const shownTabsSet: Record<string, readonly string[]> = {}
+  for (const [worktreeId, groups] of ownWorkspaceEntries(state.groupsByWorktree ?? {})) {
+    if (mirroredRuntimeEnvironmentIdForWorkspace(state, worktreeId) !== environmentId) {
+      continue
+    }
+    const focused = state.activeGroupIdByWorktree[worktreeId]
+    const shown = [
+      ...groups.filter((group) => group.id === focused),
+      ...groups.filter((group) => group.id !== focused)
+    ].flatMap((group) => (group.activeTabId ? [group.activeTabId] : []))
+    if (shown.length > 0 && !structuralValuesEqual(sentShownTabs.get(worktreeId), shown)) {
+      sentShownTabs.set(worktreeId, shown)
+      shownTabsSet[worktreeId] = shown
+    }
+  }
+  return Object.keys(shownTabsSet).length > 0 ? { shownTabsSet } : {}
 }
 
 export function diffDraftOverlayEntries(

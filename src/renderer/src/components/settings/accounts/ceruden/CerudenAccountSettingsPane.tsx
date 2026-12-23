@@ -228,7 +228,7 @@ export function CerudenAccountSettingsPane(): React.JSX.Element {
         ) : null}
 
         <div className="@container/benefits space-y-4 border-t border-border/60 pt-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.05em] text-muted-foreground">
+          <p className="text-sm font-semibold text-foreground">
             {t(
               'auto.components.settings.cerudenAccount.benefitsTitle',
               'Included with your account'

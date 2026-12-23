@@ -4759,6 +4759,9 @@
         "readFailed": "Não foi possível ler a configuração: {{message}}",
         "readFileFallback": "Não foi possível ler o arquivo de configuração"
       }
+    },
+    "stats": {
+      "description": "O que seus agentes fizeram e quanto resta de cada plano."
     }
   },
   "auto": {
@@ -5332,7 +5335,7 @@
         "94a5afe910": "Hosts SSH",
         "40d80bad8a": "Beta",
         "de0c2907a1": "Servidores Ceruden Remotos",
-        "b351014180": "Estatísticas do Ceruden, além de análises de tokens do Claude, Codex, OpenCode e uso da assinatura do Grok.",
+        "b351014180": "O que seus agentes fizeram e quanto resta de cada plano.",
         "d72a58b5b9": "Estatísticas e Uso",
         "dcd0d9b74f": "Atalhos de teclado para ações comuns.",
         "94295ebfb3": "Atalhos",
@@ -5770,9 +5773,6 @@
         "distroRequired": "Selecione uma distro do WSL para este projeto antes de instalar esta skill.",
         "distroMissing": "A distro do WSL selecionada não está disponível. Escolha uma distro disponível ou mude este projeto para Windows.",
         "wslDefault": "Padrão do WSL"
-      },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "Falha ao ativar o espaço de trabalho de VM efêmera"
       },
       "ephemeralVmWorkspaceTarget": {
         "projectRootRegistrationFailed": "Falha ao registrar no runtime a raiz do projeto criada pela receita.",
@@ -8541,7 +8541,6 @@
           "c40dadaac8": "Mobile",
           "c2ee313198": "Use máquinas existentes via SSH para arquivos, terminais, Git e espaços de trabalho.",
           "7686cb5c36": "Conecte este navegador a um servidor Ceruden salvo.",
-          "8acf3f22e0": "Estatísticas do Ceruden, além de análises de tokens do Claude, Codex, OpenCode e uso da assinatura do Grok.",
           "a737a4bb22": "Atalhos de teclado para ações comuns.",
           "23bf7a1ad4": "Atalhos",
           "7210ac09c4": "Notificações nativas do desktop para atividade de agente e eventos de terminal.",
@@ -14242,9 +14241,6 @@
                 "line": {
                   "total": {
                     "chip": {
-                      "daa8e8e59b": "{{value0}} linhas adicionadas, {{value1}} linhas excluídas",
-                      "8a9b97b666": "{{value0}} linhas adicionadas",
-                      "52c366d88d": "{{value0}} linhas excluídas",
                       "4c1f70ba92": "{{value0}}, código de teste: {{value1}} linhas adicionadas, {{value2}} linhas excluídas",
                       "6b2d0f14a7": "Testes",
                       "9e4a3c5081": "Não teste",
@@ -19696,7 +19692,6 @@
             "0bba8ca244": "estatísticas",
             "0e2a0b6431": "uso",
             "372debfac0": "estatísticas",
-            "26bb901fcd": "Estatísticas do Ceruden, além de análise de tokens do Claude, Codex, OpenCode e uso de assinatura do Grok.",
             "cb2430ae6a": "Estatísticas e Uso",
             "f8a1b2c3d4": "grok",
             "e7f0a1b2c3": "assinatura",
@@ -22169,7 +22164,6 @@
       "activity": {
         "ActivityPrototypePage": {
           "cf780197a1": "Selecione um agente para ver sua atividade",
-          "e3db9892f6": "Ainda sem atividade.",
           "1b633f5c1e": "Conectando terminal...",
           "8de7c5beaa": "Terminal indisponível",
           "866083500b": "Arraste para redimensionar",
@@ -22233,7 +22227,6 @@
           "standaloneTerminal": "Terminal autônomo"
         },
         "ActivityTitlebarControls": {
-          "d6a8de3934": "agentes",
           "dc708f3eff": "Fechar agentes",
           "unreadCount_one": "{{count}} não lido",
           "unreadCount_other": "{{count}} não lidos",
@@ -37372,8 +37365,7 @@
   },
   "cloudComputer": {
     "section": {
-      "title": "Computadores na nuvem",
-      "description": "Dê a um espaço de trabalho sua própria máquina. Ela continua trabalhando com o notebook fechado e, suspensa, não custa nada."
+      "title": "Computadores na nuvem"
     },
     "key": {
       "label": "Chave do Boat",
@@ -37382,10 +37374,8 @@
       "replace": "Substituir chave",
       "add": "Adicionar chave",
       "cancel": "Cancelar",
-      "get": "Obter uma chave",
       "savedDescription": "Salva neste computador, termina em {{hint}}. O Boat cobra você diretamente.",
       "unreadable": "Sua chave salva não pode ser lida neste computador. Cole-a novamente.",
-      "description": "Os computadores rodam na sua própria conta do Boat, e o Boat cobra você diretamente. A chave fica neste computador.",
       "change": "Alterar",
       "remove": "Remover"
     },
@@ -37399,7 +37389,6 @@
     },
     "stop": {
       "label": "Suspender após",
-      "description": "Uma rede de segurança para sua conta. Os arquivos são mantidos, e abrir o espaço de trabalho o reativa. O teste gratuito do Boat suspende após 2 horas.",
       "never": "Nunca",
       "hours": "{{hours}} horas"
     },

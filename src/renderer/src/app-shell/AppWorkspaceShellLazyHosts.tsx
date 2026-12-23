@@ -195,7 +195,7 @@ export function RightSidebarLoadingFallback({
               className="flex flex-1 flex-col items-center justify-center gap-2 px-4 text-center"
             >
               <p className="text-xs text-muted-foreground">
-                {t('auto.App.ed6b168d00', 'The right sidebar hit an error.')}
+                {t('auto.App.ed6b168d00', 'The right sidebar couldn’t be shown')}
               </p>
               <Button type="button" size="sm" variant="outline" onClick={onRetry}>
                 {t('common.retry', 'Retry')}

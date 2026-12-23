@@ -28,7 +28,11 @@ export const EPHEMERAL_VM_IPC_CHANNELS = [
   'cloudComputer:status',
   'cloudComputer:saveKey',
   'cloudComputer:clearKey',
-  'cloudComputer:setPreferences'
+  'cloudComputer:setPreferences',
+  'cloudComputer:list',
+  'cloudComputer:sleep',
+  'cloudComputer:remove',
+  'cloudComputer:forget'
 ] as const
 
 async function hasPersistedEphemeralVmState(userDataPath: string): Promise<boolean> {
@@ -60,20 +64,34 @@ export function registerLazyEphemeralVmHandlers(
     reconcileInterruptedEphemeralVmProvisionsOnStartup(app.getPath('userData'))
   }
 
+  const watchUnfinished = async (): Promise<void> => {
+    const { watchUnfinishedCloudComputers } =
+      await import('../../cloud-computer/unfinished-cloud-computers')
+    watchUnfinishedCloudComputers(store, app.getPath('userData'))
+    const [{ checkForSleptCloudComputers }, { onRuntimeOwnedSshHostLost }] = await Promise.all([
+      import('../../cloud-computer/slept-cloud-computers'),
+      import('../ssh/ssh-renderer-broadcast')
+    ])
+    const checkSlept = (): void => checkForSleptCloudComputers(app.getPath('userData'))
+    onRuntimeOwnedSshHostLost(checkSlept)
+    checkSlept()
+  }
+
   registerLazyIpcHandleGroup(EPHEMERAL_VM_IPC_CHANNELS, async (ipc) => {
     const [{ registerEphemeralVmHandlers }, { registerCloudComputerHandlers }] = await Promise.all([
       import('./ephemeral-vm'),
       import('./cloud-computer-handlers')
     ])
-    registerCloudComputerHandlers(ipc)
+    registerCloudComputerHandlers(store, ipc)
     registerEphemeralVmHandlers(store, pluginService, ipc, {
       skipStartupReconcile: startupReconciled
     })
     startupReconciled = true
+    await watchUnfinished()
   })
 
   // Only load ephemeral-VM reconciliation at startup if persisted VM state files exist on disk.
   void hasPersistedEphemeralVmState(app.getPath('userData'))
-    .then((exists) => (exists ? reconcileOnce() : undefined))
+    .then((exists) => (exists ? reconcileOnce().then(watchUnfinished) : undefined))
     .catch(() => {})
 }

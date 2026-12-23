@@ -43,6 +43,7 @@ export function WorktreeCardPortsTrigger({
   return (
     <button
       type="button"
+      data-worktree-card-ports=""
       className="inline-flex size-3.5 shrink-0 items-center justify-center rounded text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-worktree-sidebar-ring"
       aria-label={t('auto.components.sidebar.WorktreeCardPorts.livePorts', '{{count}} live ports', {
         count: ports.length,

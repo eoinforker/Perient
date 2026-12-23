@@ -71,17 +71,14 @@ function WorktreeSidebar({
       boundaryId="sidebar.worktrees"
       surface="sidebar"
       resetKey={layout.activeView}
-      title={t('auto.App.1468601e7b', 'The workspace list hit an error.')}
+      title={t('auto.App.1468601e7b', 'The workspace list couldn’t be shown')}
       description={
         layout.leftTitlebarChromeLayout.shouldMount
           ? t(
               'auto.App.bdc71dddc9',
-              'The active workspace remains open. Retry the list or switch views.'
+              'Your open workspace still works. Try again to reload the list.'
             )
-          : t(
-              'auto.App.cba0fafda5',
-              'The active page remains open. Retry the list or switch views.'
-            )
+          : t('auto.App.cba0fafda5', 'Your open page still works. Try again to reload the list.')
       }
     >
       <Sidebar
@@ -289,10 +286,10 @@ export function AppWorkspaceShell(props: {
                           boundaryId="terminal.workbench"
                           surface="terminal-workbench"
                           resetKey="terminal"
-                          title={t('auto.App.5a9519aef0', 'The workspace workbench hit an error.')}
+                          title={t('auto.App.5a9519aef0', 'This workspace couldn’t be shown')}
                           description={t(
                             'auto.App.98d4ea2823',
-                            'Terminal, browser, or editor rendering failed in this workspace. Retry to remount it.'
+                            'Something in its tabs failed to load. Try again to reload them.'
                           )}
                         >
                           <Terminal />
@@ -305,11 +302,8 @@ export function AppWorkspaceShell(props: {
                       boundaryId={`page.${layout.activeView}`}
                       surface="page"
                       resetKey={layout.activeView}
-                      title={t('auto.App.b7a714db1e', 'This page hit an error.')}
-                      description={t(
-                        'auto.App.03a14f6b5b',
-                        'Retry the page or navigate to another Ceruden surface.'
-                      )}
+                      title={t('auto.App.b7a714db1e', 'This page couldn’t be shown')}
+                      description={t('auto.App.03a14f6b5b', 'Try again, or open another page.')}
                     >
                       <ActivePage layout={layout} />
                     </RecoverableRenderErrorBoundary>
@@ -331,11 +325,8 @@ export function AppWorkspaceShell(props: {
                   ? `${layout.rightSidebarTab}:${layout.rightSidebarExplorerView}`
                   : layout.rightSidebarTab
               }
-              title={t('auto.App.ed6b168d00', 'The right sidebar hit an error.')}
-              description={t(
-                'auto.App.8d1e160ed1',
-                'Retry the sidebar or switch tabs to reload this surface.'
-              )}
+              title={t('auto.App.ed6b168d00', 'The right sidebar couldn’t be shown')}
+              description={t('auto.App.8d1e160ed1', 'Try again, or open another tab.')}
             >
               <RightSidebar />
             </RecoverableRenderErrorBoundary>

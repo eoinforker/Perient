@@ -37,6 +37,7 @@ import { botSkillSourceNames, useBotOwnSkills } from '../../settings/bots/use-bo
 import { useBotPictureSetting } from '../../settings/bots/use-bot-picture-setting'
 import { BotNameInlineEdit } from '../BotNameInlineEdit'
 import { BotPictureButton } from '../BotPictureButton'
+import { botStageMascot, OwnBotStage } from '../BotStage'
 import { ACCOUNT_CONNECTORS, useBotConnectorState } from '../bot-connectors'
 import { botAgentLabel } from '../bot-presentation'
 import {
@@ -290,19 +291,33 @@ export function BotSettingsRoot({
   const cloudOffered = useCerudenCloudOffered()
   const [sharingCopy, setSharingCopy] = useState(false)
   const picture = useBotPictureSetting(bot, update)
+  const staged = botStageMascot(bot) !== null
   return (
     <>
       {sharingCopy ? <BotShareFlow bot={bot} onClose={() => setSharingCopy(false)} /> : null}
-      <div className="rounded-[10px] bg-foreground/[0.035] p-3">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <div className="shrink-0 overflow-hidden rounded-[10px] bg-foreground/[0.035]">
+        {staged ? (
           <fieldset disabled={controlsOff} className="contents">
-            <BotPictureButton
-              bot={bot}
-              picture={picture}
-              avatarClassName="size-8 rounded-lg text-sm"
-              className="rounded-lg"
-            />
+            <OwnBotStage bot={bot} botPx={104}>
+              <BotPictureButton
+                bot={bot}
+                picture={picture}
+                avatarClassName="size-26 bg-transparent!"
+              />
+            </OwnBotStage>
           </fieldset>
+        ) : null}
+        <div className="flex min-w-0 items-center gap-2.5 p-3">
+          {staged ? null : (
+            <fieldset disabled={controlsOff} className="contents">
+              <BotPictureButton
+                bot={bot}
+                picture={picture}
+                avatarClassName="size-8 rounded-lg text-sm"
+                className="rounded-lg"
+              />
+            </fieldset>
+          )}
           <div className="min-w-0 flex-1">
             <fieldset disabled={controlsOff} className="contents">
               <BotNameInlineEdit

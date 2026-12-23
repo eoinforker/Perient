@@ -1,12 +1,8 @@
 import React, { useId, useState } from 'react'
-import { ExternalLink } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
-import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import { ephemeralVmErrorText } from '@/runtime/ephemeral-vm/ephemeral-vm-error-copy'
-
-const BOAT_KEYS_URL = 'https://docs.boat.dev/authentication'
 
 async function saveBoatKey(key: string): Promise<string | null> {
   try {
@@ -88,17 +84,7 @@ export function CloudComputerKeyForm({
           <Button type="button" size="sm" variant="ghost" disabled={busy} onClick={onCancel}>
             {t('cloudComputer.key.cancel', 'Cancel')}
           </Button>
-        ) : (
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            onClick={() => openAppHttpLink(BOAT_KEYS_URL, { destination: 'system' })}
-          >
-            {t('cloudComputer.key.get', 'Get a key')}
-            <ExternalLink />
-          </Button>
-        )}
+        ) : null}
       </div>
       {error ? (
         <p id={errorId} role="alert" className="text-xs text-destructive">

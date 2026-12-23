@@ -3667,6 +3667,9 @@
         "readFailed": "Konfiguration konnte nicht gelesen werden: {{message}}",
         "readFileFallback": "Konfigurationsdatei konnte nicht gelesen werden"
       }
+    },
+    "stats": {
+      "description": "Was deine Agenten erledigt haben und wie viel von jedem Tarif noch übrig ist."
     }
   },
   "menu": {
@@ -4479,9 +4482,6 @@
         "distroMissing": "Die ausgewählte WSL-Distribution ist nicht verfügbar. Eine verfügbare Distribution auswählen oder dieses Projekt auf Windows umstellen.",
         "wslDefault": "WSL-Standard"
       },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "Arbeitsbereich mit temporärer VM konnte nicht aufgeweckt werden"
-      },
       "ephemeralVmWorkspaceTarget": {
         "projectRootRegistrationFailed": "Das vom Rezept erstellte Projektstammverzeichnis konnte nicht in der Laufzeitumgebung registriert werden.",
         "provisionedRootRequiresSsh": "Rezepte mit bereitgestelltem Stammverzeichnis erfordern derzeit eine direkte SSH-Verbindung."
@@ -5015,7 +5015,7 @@
         "94a5afe910": "SSH-Hosts",
         "40d80bad8a": "Beta",
         "de0c2907a1": "Entfernte Ceruden-Server",
-        "b351014180": "Ceruden-Statistiken, Token-Analysen für Claude, Codex, OpenCode und Muse sowie Nutzung des Grok-Abonnements.",
+        "b351014180": "Was deine Agenten erledigt haben und wie viel von jedem Tarif noch übrig ist.",
         "d72a58b5b9": "Statistiken & Nutzung",
         "dcd0d9b74f": "Tastenkürzel für häufige Aktionen.",
         "94295ebfb3": "Tastenkürzel",
@@ -8446,7 +8446,6 @@
             "0bba8ca244": "Statistiken",
             "0e2a0b6431": "Nutzung",
             "372debfac0": "Statistiken",
-            "26bb901fcd": "Ceruden-Statistiken, Token-Analysen für Claude, Codex, OpenCode und Muse sowie Nutzung des Grok-Abonnements.",
             "cb2430ae6a": "Statistiken & Nutzung",
             "f8a1b2c3d4": "grok",
             "e7f0a1b2c3": "Abonnement",
@@ -12086,7 +12085,6 @@
           "c40dadaac8": "Mobil",
           "c2ee313198": "Vorhandene Computer über SSH für Dateien, Terminals, Git und Arbeitsbereiche nutzen.",
           "7686cb5c36": "Diesen Browser mit einem gespeicherten Ceruden-Server verbinden.",
-          "8acf3f22e0": "Ceruden-Statistiken, Token-Analysen für Claude, Codex, OpenCode und Muse sowie Nutzung des Grok-Abonnements.",
           "a737a4bb22": "Tastenkürzel für häufige Aktionen.",
           "23bf7a1ad4": "Tastenkürzel",
           "7210ac09c4": "Native Desktop-Benachrichtigungen für Agentenaktivitäten und Terminalereignisse.",
@@ -18143,9 +18141,6 @@
                 "line": {
                   "total": {
                     "chip": {
-                      "daa8e8e59b": "{{value0}} Zeilen hinzugefügt, {{value1}} Zeilen gelöscht",
-                      "8a9b97b666": "{{value0}} Zeilen hinzugefügt",
-                      "52c366d88d": "{{value0}} Zeilen gelöscht",
                       "4c1f70ba92": "{{value0}}, Testcode: {{value1}} Zeilen hinzugefügt, {{value2}} Zeilen gelöscht",
                       "6b2d0f14a7": "Tests",
                       "9e4a3c5081": "Nicht-Testcode",
@@ -21786,7 +21781,6 @@
       "activity": {
         "ActivityPrototypePage": {
           "cf780197a1": "Agenten auswählen, um dessen Aktivität anzuzeigen",
-          "e3db9892f6": "Noch keine Aktivität.",
           "1b633f5c1e": "Terminal wird verbunden…",
           "8de7c5beaa": "Terminal nicht verfügbar",
           "866083500b": "Zum Ändern der Größe ziehen",
@@ -21847,7 +21841,6 @@
           "standaloneTerminal": "Eigenständiges Terminal"
         },
         "ActivityTitlebarControls": {
-          "d6a8de3934": "Agenten",
           "dc708f3eff": "Agenten schließen",
           "unreadCount_one": "{{count}} ungelesen",
           "unreadCount_other": "{{count}} ungelesen"
@@ -36715,8 +36708,7 @@
   },
   "cloudComputer": {
     "section": {
-      "title": "Cloud-Computer",
-      "description": "Gib einem Arbeitsbereich eine eigene Maschine. Sie arbeitet weiter, wenn dein Laptop zugeklappt ist, und im Ruhezustand kostet sie nichts."
+      "title": "Cloud-Computer"
     },
     "key": {
       "label": "Boat-Schlüssel",
@@ -36725,10 +36717,8 @@
       "replace": "Schlüssel ersetzen",
       "add": "Schlüssel hinzufügen",
       "cancel": "Abbrechen",
-      "get": "Schlüssel holen",
       "savedDescription": "Auf diesem Computer gespeichert, endet auf {{hint}}. Boat rechnet direkt mit dir ab.",
       "unreadable": "Dein gespeicherter Schlüssel kann auf diesem Computer nicht gelesen werden. Füge ihn erneut ein.",
-      "description": "Die Computer laufen über dein eigenes Boat-Konto, und Boat rechnet direkt mit dir ab. Der Schlüssel bleibt auf diesem Computer.",
       "change": "Ändern",
       "remove": "Entfernen"
     },
@@ -36742,7 +36732,6 @@
     },
     "stop": {
       "label": "Ruhezustand nach",
-      "description": "Ein Sicherheitsnetz für deine Rechnung. Dateien bleiben erhalten, und beim Öffnen des Arbeitsbereichs wacht er wieder auf. In der kostenlosen Testphase von Boat beginnt der Ruhezustand nach 2 Stunden.",
       "never": "Nie",
       "hours": "{{hours}} Stunden"
     },

@@ -166,7 +166,7 @@ export function renderSettingsPage(
           }
           groupTitle={
             model.activeSectionId.startsWith('repo-') || model.activeSectionId.startsWith('group-')
-              ? t('settings.breadcrumb.projectSettings', 'Project Settings')
+              ? t('settings.breadcrumb.projectSettings', 'Project settings')
               : undefined
           }
           onGroup={

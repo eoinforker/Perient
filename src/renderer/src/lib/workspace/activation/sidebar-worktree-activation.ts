@@ -71,10 +71,7 @@ export async function resumeEphemeralVmWorkspace(worktreeId: string): Promise<vo
       // The record keeps the reason for the row tooltip; the toast reports it now.
       const reason = ephemeralVmErrorText(result)
       toast.error(
-        translate(
-          'auto.lib.sidebarWorktreeActivation.wakeEphemeralVmFailed',
-          'Failed to wake ephemeral VM workspace'
-        ),
+        translate('ephemeralVm.asleep.wakeFailed', 'Couldn’t wake this workspace’s computer'),
         // The row's Resume failed tooltip says how to retry; not every failed wake leaves one.
         { description: reason }
       )
