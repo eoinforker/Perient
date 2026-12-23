@@ -277,7 +277,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.sm,
-    borderRadius: radii.control,
+    borderRadius: radii.pill,
     backgroundColor: colors.accentBlue
   },
   ctaLabel: { fontSize: 16, fontWeight: '600', color: colors.onAccent },

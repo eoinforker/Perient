@@ -279,8 +279,10 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   primaryButton: {
     backgroundColor: colors.surfaceBright,
+    minHeight: 48,
+    justifyContent: 'center',
     paddingVertical: spacing.sm + 2,
-    borderRadius: radii.control,
+    borderRadius: radii.pill,
     alignItems: 'center',
     marginBottom: spacing.sm
   },
@@ -291,8 +293,10 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   secondaryButton: {
     backgroundColor: colors.bgRaised,
+    minHeight: 48,
+    justifyContent: 'center',
     paddingVertical: spacing.sm + 2,
-    borderRadius: radii.control,
+    borderRadius: radii.pill,
     alignItems: 'center'
   },
   secondaryButtonText: {

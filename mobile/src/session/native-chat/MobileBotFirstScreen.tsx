@@ -22,7 +22,7 @@ import { botSetupSteps, type BotSetupStepState } from '../../../../src/shared/bo
 import { firstLookRows, type FirstLookRow } from '../../../../src/shared/bots/bot-first-look'
 import { firstLookRowText } from '../../../../src/shared/bots/bot-first-look-words'
 import { AGENT_SESSION_STATUS_FEED_RUNTIME_CAPABILITY } from '../../../../src/shared/agent-session/view/agent-session-attention-capabilities'
-import { MobileBotAvatar } from '../../bots/MobileBotAvatar'
+import { MobileBotHero } from '../../bots/MobileBotHero'
 import { botKickoffRetry } from '../../bots/bot-sheet-operations'
 import { useHostBotById } from '../../bots/host-bot-store'
 import { botAgentLabel } from '../../bots/mobile-bot-sheet-copy'
@@ -182,11 +182,11 @@ export function MobileBotFirstScreen({
   return (
     <ScrollView style={styles.root} contentContainerStyle={styles.content}>
       <View style={styles.who}>
-        <MobileBotAvatar avatar={identity.avatar} size={80} />
-        <Text style={styles.name}>{bot.name}</Text>
-        <Text style={styles.subtitle}>
-          {t('bots.firstScreen.subtitle', 'Your new bot · runs your {{agent}}', { agent })}
-        </Text>
+        <MobileBotHero
+          avatar={identity.avatar}
+          name={bot.name}
+          subtitle={t('bots.firstScreen.subtitle', 'Your new bot · runs your {{agent}}', { agent })}
+        />
       </View>
       <SectionHeader title={t('bots.firstScreen.setup', 'Setup')} />
       <ListGroup separatorInset={LIST_LEADING_INSET} style={styles.group}>
@@ -284,14 +284,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
   // On the chat's own background, not a sheet's, so a step above it in both themes.
   group: { backgroundColor: colors.bgRaised },
   content: { paddingHorizontal: spacing.lg, paddingBottom: spacing.xl },
-  who: { alignItems: 'center', paddingTop: spacing.xl, gap: spacing.xs },
-  name: {
-    marginTop: spacing.sm,
-    fontSize: 20,
-    fontWeight: '600',
-    color: colors.textPrimary
-  },
-  subtitle: { fontSize: typography.bodySize, color: colors.textMuted, textAlign: 'center' },
+  who: { paddingTop: spacing.lg },
   providerDetail: {
     marginTop: spacing.xs,
     fontFamily: typography.monoFamily,

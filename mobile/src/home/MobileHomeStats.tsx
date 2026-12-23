@@ -1,78 +1,94 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
+import { BotScene, botSceneColors } from '../bots/BotScene'
+import { BotFigure } from '../bots/BotStage'
 import { intlLocaleFor } from '../i18n/ui-intl-locale'
 import { useMobileTranslation, useMobileUiLocale } from '../i18n/use-mobile-translation'
 import { formatHomeAgentTime, type HomeStatsSummary } from '../stats/home-stats-total'
-import { spacing } from '../theme/mobile-theme'
+import { spacing, type } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
-import { homeListStylesSheet } from './home-list-styles'
-import { MobileHomeSectionHeading } from './MobileHomeSectionHeading'
 
-/** "Your stats": totals across every paired desktop that has answered, in one row of three. */
-export function MobileHomeStats(props: { stats: HomeStatsSummary; first: boolean }) {
+const BOT_SIZE = 132
+const PATTERN_SIZE = 560
+const AVATAR = { kind: 'mascot', id: 'A1', color: '#c9b8e8' } as const
+
+/** What every paired computer has done so far: agent time large, the other totals under it. */
+export function MobileHomeStats({ stats }: { stats: HomeStatsSummary }) {
   const t = useMobileTranslation()
-  const homeListStyles = useThemedStyles(homeListStylesSheet)
   const styles = useThemedStyles(stylesSheet)
   const locale = intlLocaleFor(useMobileUiLocale())
-  const cells = [
+  const ink = botSceneColors(AVATAR)
+  const time = formatHomeAgentTime(stats.totalAgentTimeMs, t)
+  const totals = [
     {
       key: 'agents',
-      value: props.stats.totalAgentsSpawned.toLocaleString(locale),
+      value: stats.totalAgentsSpawned.toLocaleString(locale),
       label: t('home.stats.agentsSpawned', 'Agents started')
     },
     {
-      key: 'time',
-      value: formatHomeAgentTime(props.stats.totalAgentTimeMs, t),
-      label: t('home.stats.agentTime', 'Agent time')
-    },
-    {
       key: 'prs',
-      value: props.stats.totalPRsCreated.toLocaleString(locale),
+      value: stats.totalPRsCreated.toLocaleString(locale),
       label: t('home.stats.prsCreated', 'PRs created')
     }
   ]
+  const timeLabel = t('home.stats.agentTime', 'Agent time')
   return (
-    <>
-      <MobileHomeSectionHeading title={t('home.stats.heading', 'Your stats')} first={props.first} />
-      <View style={[homeListStyles.group, styles.row]}>
-        {cells.map((cell, index) => (
+    <BotScene
+      avatar={AVATAR}
+      patternSize={PATTERN_SIZE}
+      patternStyle={{ bottom: 0, right: (BOT_SIZE - PATTERN_SIZE) / 2 }}
+      style={styles.card}
+    >
+      <BotFigure avatar={AVATAR} size={BOT_SIZE} style={styles.bot} />
+      <View accessible accessibilityLabel={`${timeLabel}, ${time}`} style={styles.lead}>
+        <Text style={[styles.label, { color: ink.quiet }]}>{timeLabel}</Text>
+        <Text
+          style={[styles.time, { color: ink.text }]}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          maxFontSizeMultiplier={1.4}
+        >
+          {time}
+        </Text>
+      </View>
+      <View style={styles.totals}>
+        {totals.map((total) => (
           <View
-            key={cell.key}
+            key={total.key}
             accessible
-            accessibilityLabel={`${cell.label}, ${cell.value}`}
-            style={[styles.cell, index > 0 && styles.divided]}
+            accessibilityLabel={`${total.label}, ${total.value}`}
+            style={styles.total}
           >
-            <Text style={styles.value} numberOfLines={1}>
-              {cell.value}
+            <Text style={[styles.value, { color: ink.text }]} numberOfLines={1}>
+              {total.value}
             </Text>
-            <Text style={styles.label} numberOfLines={2}>
-              {cell.label}
-            </Text>
+            <Text style={[styles.label, { color: ink.quiet }]}>{total.label}</Text>
           </View>
         ))}
       </View>
-    </>
+    </BotScene>
   )
 }
 
-const stylesSheet = themedStyleSheet((colors) => ({
-  row: { flexDirection: 'row' },
-  cell: {
-    flex: 1,
-    minWidth: 0,
-    alignItems: 'center',
-    gap: 2,
-    paddingTop: 13,
-    paddingBottom: 12,
-    paddingHorizontal: spacing.sm
+const stylesSheet = themedStyleSheet(() => ({
+  card: {
+    minHeight: 176,
+    marginTop: spacing.sm,
+    padding: spacing.xl,
+    borderRadius: 28,
+    justifyContent: 'space-between',
+    gap: spacing.lg
   },
-  divided: { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: colors.separator },
-  value: {
-    fontSize: 20,
-    lineHeight: 25,
-    fontWeight: '600',
-    letterSpacing: -0.2,
-    color: colors.textPrimary,
-    fontVariant: ['tabular-nums']
+  bot: { position: 'absolute', right: spacing.xs, bottom: 0 },
+  lead: { paddingRight: spacing.xxl },
+  time: { fontSize: 40, lineHeight: 46, fontWeight: '700', letterSpacing: -1 },
+  totals: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    columnGap: spacing.lg,
+    rowGap: spacing.sm,
+    paddingRight: BOT_SIZE - spacing.xl
   },
-  label: { fontSize: 13, lineHeight: 17, color: colors.textSecondary, textAlign: 'center' }
+  total: { flexShrink: 1 },
+  value: { fontSize: 20, lineHeight: 25, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  label: { ...type.footnote }
 }))

@@ -59,8 +59,10 @@ export const hostScreenSecondaryStylesSheet = themedStyleSheet((colors) => ({
   },
   confirmBtn: {
     flex: 1,
+    minHeight: 48,
+    justifyContent: 'center',
     paddingVertical: spacing.sm + 2,
-    borderRadius: radii.control,
+    borderRadius: radii.pill,
     alignItems: 'center'
   },
   confirmBtnCancel: {

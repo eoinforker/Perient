@@ -5,10 +5,29 @@ import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { homeNewBotComputers, type HomeBots } from './home-bot-rows'
 
+/** Whether Home's New bot is open, blank or on a starter; the openers are absent while no computer takes one. */
+export function useHomeNewBotSheet(available: boolean) {
+  const [visible, setVisible] = useState(false)
+  const [templateId, setTemplateId] = useState<string | undefined>()
+  const openStarter = useCallback((id?: string) => {
+    setTemplateId(id)
+    setVisible(true)
+  }, [])
+  const openBlank = useCallback(() => openStarter(), [openStarter])
+  const close = useCallback(() => setVisible(false), [])
+  return {
+    openBlank: available ? openBlank : undefined,
+    openStarter: available ? openStarter : undefined,
+    sheet: { visible, templateId, onClose: close }
+  }
+}
+
 /** Home's New bot: the computer's own sheet, with Runs on across every connected computer. Mounted
  *  only from opening until it has closed, so a closed sheet reads and maps nothing. */
 export function HomeNewBotSheet(props: {
   visible: boolean
+  /** A starter tapped on Feed. */
+  templateId?: string
   bots: HomeBots
   clientOf: (pairedHostId: string) => RpcClient | null
   onClose: () => void
@@ -28,6 +47,8 @@ export function HomeNewBotSheet(props: {
 
 function OpenHomeNewBotSheet(props: {
   visible: boolean
+  /** A starter tapped on Feed. */
+  templateId?: string
   bots: HomeBots
   clientOf: (pairedHostId: string) => RpcClient | null
   onClose: () => void
@@ -56,6 +77,7 @@ function OpenHomeNewBotSheet(props: {
   return (
     <MobileNewBotSheet
       visible={props.visible}
+      startTemplateId={props.templateId}
       computerId={first?.id ?? null}
       computers={computers}
       botsOn={botsOn}

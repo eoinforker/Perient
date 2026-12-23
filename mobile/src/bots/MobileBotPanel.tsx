@@ -241,6 +241,7 @@ export function MobileBotPanel(props: {
         showsVerticalScrollIndicator={false}
       >
         <MobileBotItemsTab
+          hostKey={props.hostKey}
           bot={bot}
           items={items}
           filter={filter}

@@ -1,7 +1,9 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { View } from 'react-native'
 import { tookOverLabel } from '../../../../../src/shared/native-chat/took-over-notice'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
+import { MobileBotHero } from '../../../bots/MobileBotHero'
+import { MobileNativeChatBotIdentityContext } from '../mobile-native-chat-bot-identity'
 import { mobileNativeChatRowId } from './viewport/mobile-native-chat-reading-place'
 import { stylesSheet } from './messages/mobile-native-chat-message-styles'
 import { MobileNativeChatDivider } from './MobileNativeChatDivider'
@@ -18,9 +20,20 @@ export function MobileNativeChatBotCreatedRow({
 }): React.JSX.Element {
   const styles = useThemedStyles(stylesSheet)
   const t = useMobileTranslation()
+  const bot = useContext(MobileNativeChatBotIdentityContext)
+  const created = nativeChatNoticeCopy(t).botCreated
   return (
     <View style={styles.row} testID={mobileNativeChatRowId(rowId)}>
-      <MobileNativeChatDivider label={nativeChatNoticeCopy(t).botCreated} fontScale={fontScale} />
+      {bot?.botId ? (
+        <MobileBotHero
+          avatar={bot.avatar}
+          name={bot.name}
+          subtitle={created}
+          fontScale={fontScale}
+        />
+      ) : (
+        <MobileNativeChatDivider label={created} fontScale={fontScale} />
+      )}
     </View>
   )
 }

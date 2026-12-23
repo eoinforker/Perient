@@ -10,23 +10,25 @@ import { useMobileColors } from '../theme/use-mobile-color-scheme'
 import type { MobileBotAvatarSource } from './host-bot-row-facts'
 import { MobileBotAvatar } from './MobileBotAvatar'
 
-/** A bot's 32 pt picture with its status at the corner, or the amber gauge on a usage limit. */
+/** A bot's picture, 32 pt unless `size` says so, with its status at the corner, or the amber gauge on a usage limit. */
 export function MobileBotRowAvatar({
   avatar,
   dot,
   stopped = false,
-  surface
+  surface,
+  size = 32
 }: {
   avatar: MobileBotAvatarSource
   dot: BotRowStatus | null
   stopped?: boolean
   surface?: string
+  size?: number
 }) {
   const colors = useMobileColors()
   const styles = useThemedStyles(stylesSheet)
   return (
     <>
-      <MobileBotAvatar avatar={avatar} size={32} />
+      <MobileBotAvatar avatar={avatar} size={size} />
       {stopped ? (
         <View style={[styles.status, surface ? { backgroundColor: surface } : null]}>
           <Gauge size={12} color={colors.statusAmber} />

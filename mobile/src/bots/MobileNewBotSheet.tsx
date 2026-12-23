@@ -1,3 +1,4 @@
+import type { NewBotSheetProps } from './new-bot-sheet-props'
 import { useState } from 'react'
 import { View } from 'react-native'
 import { BottomDrawer } from '../components/bottom-drawer/BottomDrawer'
@@ -11,7 +12,6 @@ import { triggerError, triggerSuccess } from '../platform/haptics/haptics'
 import { SettingsNote, SettingsSection } from '../settings/settings-screen-frame'
 import { spacing } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
-import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import { isBotMascotId, mascotAvatar, randomMascotAvatar } from '../../../src/shared/bot-avatar'
 import {
   BOT_PURPOSE_MAX_LENGTH,
@@ -21,23 +21,20 @@ import {
 } from '../../../src/shared/bots/bot-proposal'
 import { botTemplate } from '../../../src/shared/bots/bot-templates'
 import { botTemplateWord } from '../../../src/shared/bots/bot-template-text'
-import { MobileBotTemplatesSheet } from './MobileBotTemplatesSheet'
+import { MobileBotTemplatesSheet, startTemplatePick } from './MobileBotTemplatesSheet'
 import { MobileBotImportSheet, type BotImportFrom } from './MobileBotImportSheet'
 import { MobileBotShareReceiveSheet } from './sharing/MobileBotShareReceiveSheet'
 import { useBotImportSources } from './bot-import-host-reads'
 import { botImportNudge } from '../../../src/shared/bots/bot-import'
 import { BOT_NAME_MAX_LENGTH, type BotAgent } from '../../../src/shared/bot-types'
 import { botCreate } from './bot-sheet-operations'
-import type { ListedBot, PhoneBot } from './host-bots-operations'
 import { mobileBotAvatarSource } from './host-bot-row-facts'
-import type { NewBotComputer } from './new-bot-computers'
 import { groupFieldStylesSheet } from '../components/composer-input/composer-input-styles'
 import {
   newBotComputerNote,
   NewBotAgentRow,
   NewBotAskedAgentNote,
   keptAgent,
-  type NewBotSeed,
   NewBotAgentSheet,
   NewBotComputerSheet,
   NewBotPicture,
@@ -48,32 +45,6 @@ import {
   useNewBotAgentChoices,
   useOtherCerudenAccount
 } from './MobileNewBotPickers'
-
-type NewBotSheetProps = {
-  visible: boolean
-  /** The computer it starts on, by `NewBotComputer.id`; Runs on changes it. */
-  computerId: string | null
-  /** Runs on's choices: this computer, then each server. */
-  computers: readonly NewBotComputer[]
-  /** The bots on a computer now, so a template's name is free there ("Pull request review 2"), and a
-   *  link one was made from offers that bot. */
-  botsOn: (computerId: string) => readonly ListedBot[]
-  /** Opens a bot already made from a pasted link or an earlier import, `homeDraft` in its Home Chat;
-   *  absent, From a link doesn't show. */
-  onOpenBot?: (bot: ListedBot, computer: NewBotComputer, homeDraft?: string) => void
-  /** The route to a computer's bots.create; null once it can't be reached. */
-  clientFor: (computerId: string) => RpcClient | null
-  /** The route to the paired computer that reaches it, whose Ceruden account a server's is compared with. */
-  pairedClientFor: (computerId: string) => RpcClient | null
-  onClose: () => void
-  /** The form's drawer finished closing, when a picker hasn't replaced it. */
-  onAfterClose?: () => void
-  /** The bot the computer made; its Home opens next, where it speaks first. */
-  onCreated: (bot: PhoneBot, computer: NewBotComputer) => void
-  /** A filled-in form, on a computer it pins: an offer card's proposal, whose bot answers that card,
-   *  or Hand to bot's, whose bot takes the workspace over. */
-  seed?: NewBotSeed
-}
 
 /** New bot from the Bots list: the desktop dialog's picture, name, agent and computer. Each opening
  *  gets its own form, so a template picked and cancelled never carries into the next New bot, and a
@@ -91,15 +62,21 @@ function NewBotForm(props: NewBotSheetProps) {
   const styles = useThemedStyles(stylesSheet)
   const t = useMobileTranslation()
   const { seed } = props
-  const [name, setName] = useState(seed?.proposal.name ?? '')
+  const [start] = useState(() =>
+    startTemplatePick(
+      props.startTemplateId,
+      props.computerId ? props.botsOn(props.computerId) : [],
+      t
+    )
+  )
+  const [name, setName] = useState((seed ?? start)?.proposal.name ?? '')
   const [purpose, setPurpose] = useState('')
   const [computerId, setComputerId] = useState(props.computerId)
   // The owner's own pick; until then the seed's agent (`keptAgent`).
   const [picked, setPicked] = useState<BotAgent | undefined>()
+  const startMascot = (seed ?? start)?.proposal.mascot
   const [avatar, setAvatar] = useState(() =>
-    seed?.proposal.mascot && isBotMascotId(seed.proposal.mascot)
-      ? mascotAvatar(seed.proposal.mascot)
-      : randomMascotAvatar(null)
+    startMascot && isBotMascotId(startMascot) ? mascotAvatar(startMascot) : randomMascotAvatar(null)
   )
   const [creating, setCreating] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -107,7 +84,9 @@ function NewBotForm(props: NewBotSheetProps) {
   const [purposeRefusedBy, setPurposeRefusedBy] = useState<string | null>(null)
   // From a template: its purpose seeds the bot's SOUL.md.
   const [proposal, setProposal] = useState<{ value: BotProposal; origin: string } | null>(
-    seed ? { value: seed.proposal, origin: seed.origin } : null
+    seed
+      ? { value: seed.proposal, origin: seed.origin }
+      : start && { value: start.proposal, origin: start.origin }
   )
   const [picking, setPicking] = useState<'template' | 'computer' | 'agent' | null>(null)
   // While the computer makes the bot the form stays as it is, as the desktop dialog does.

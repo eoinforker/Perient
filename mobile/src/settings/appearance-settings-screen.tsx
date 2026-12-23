@@ -18,6 +18,7 @@ import {
 import type { Translate } from '../i18n/mobile-i18n'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { SettingsScreen, SettingsSection } from './settings-screen-frame'
+import { ThemePicker } from './ThemePicker'
 import { UiLanguageSettingsSection } from './ui-language-settings-section'
 
 export function appearanceOptions(
@@ -51,26 +52,16 @@ export default function AppearanceSettingsScreen() {
       title={t('settings.appearance.title', 'Appearance')}
       onBack={() => router.back()}
     >
-      <SettingsSection
-        first
-        radioGroup
+      <ThemePicker
         title={t('settings.appearance.theme.heading', 'Theme')}
         footer={t(
           'settings.appearance.theme.description',
           'System follows this device’s light or dark setting.'
         )}
-      >
-        {appearanceOptions(t).map(({ value, label }) => (
-          <ListRow
-            key={value}
-            title={label}
-            selected={preference === value}
-            onPress={() => {
-              void setMobileAppearancePreference(value).catch(() => {})
-            }}
-          />
-        ))}
-      </SettingsSection>
+        options={appearanceOptions(t)}
+        selected={preference}
+        onSelect={(value) => void setMobileAppearancePreference(value).catch(() => {})}
+      />
 
       <SettingsSection
         radioGroup

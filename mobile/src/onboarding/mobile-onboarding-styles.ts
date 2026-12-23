@@ -59,19 +59,6 @@ export const mobileOnboardingStylesSheet = themedStyleSheet((colors) => ({
     paddingTop: spacing.lg,
     paddingBottom: spacing.md
   },
-  notificationContent: {
-    justifyContent: 'flex-start',
-    paddingTop: spacing.xl
-  },
-  iconSurface: {
-    width: 64,
-    height: 64,
-    borderRadius: radii.tile,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.bgRaised,
-    marginBottom: spacing.xl
-  },
   title: {
     ...type.pageTitle,
     maxWidth: 420,

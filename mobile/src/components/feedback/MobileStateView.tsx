@@ -1,10 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native'
-import { CircleAlert, SearchX, WifiOff, type LucideIcon } from 'lucide-react-native'
+import { CircleAlert, SearchX, type LucideIcon } from 'lucide-react-native'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { feedback, radii, spacing, type, typography, pressedStyle } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
+import { StateBotScene, type StateBot } from '../../bots/StateBotScene'
 import { describeLoadError } from './load-error-description'
 import { useMotionState } from '../motion/page-motion'
 import { MotionView } from '../motion/css-transition'
@@ -12,8 +13,6 @@ import { EASE_OUT } from '../motion/sheet-motion-values'
 import { MOTION_ROLES } from '../motion/motion-roles'
 
 const { contentSwap } = MOTION_ROLES
-// (44 - 32) / 2: the button's real touch target reaches 44 pt.
-const ACTION_TARGET_PADDING = 6
 
 export type MobileStateAction = { label: string; onPress: () => void }
 
@@ -22,6 +21,8 @@ type MobileStateViewProps = {
   icon?: LucideIcon
   /** A non-Lucide mark, such as a provider logo, drawn where the icon goes. */
   iconElement?: ReactNode
+  /** A creature, for a state that fills a screen. Replaces the icon. */
+  bot?: StateBot
   title: string
   message?: string | null
   /** Raw text a person can open for support, never shown by default. */
@@ -40,6 +41,7 @@ type MobileStateViewProps = {
 export function MobileStateView({
   icon: Icon,
   iconElement,
+  bot,
   title,
   message,
   details,
@@ -73,21 +75,34 @@ export function MobileStateView({
     >
       {loading ? (
         <ActivityIndicator size="small" color={colors.textSecondary} />
+      ) : bot ? (
+        <StateBotScene bot={bot} />
       ) : Icon ? (
-        <Icon size={28} color={colors.textMuted} strokeWidth={1.75} />
+        <View style={styles.icon}>
+          <Icon size={24} color={colors.textSecondary} strokeWidth={1.75} />
+        </View>
       ) : (
         iconElement
       )}
-      <Text style={loading ? styles.message : styles.title}>{title}</Text>
+      <Text
+        style={loading ? styles.message : styles.title}
+        accessibilityRole={loading ? undefined : 'header'}
+      >
+        {title}
+      </Text>
       {message ? <Text style={styles.message}>{message}</Text> : null}
       {details ? <MobileStateDetails details={details} /> : null}
       {action && secondaryAction ? (
         <View style={styles.actions}>
           <MobileStateButton label={secondaryAction.label} onPress={secondaryAction.onPress} />
-          <MobileStateButton label={action.label} onPress={action.onPress} />
+          <MobileStateButton label={action.label} onPress={action.onPress} primary />
         </View>
       ) : action ? (
-        <MobileStateButton label={action.label} onPress={action.onPress} />
+        <MobileStateButton
+          label={action.label}
+          onPress={action.onPress}
+          primary={bot !== undefined}
+        />
       ) : null}
       {children ? <View style={styles.children}>{children}</View> : null}
     </MotionView>
@@ -100,8 +115,15 @@ export function MobileStateButton({
   onPress,
   disabled,
   inRow = false,
+  primary = false,
   accessibilityLabel
-}: MobileStateAction & { disabled?: boolean; inRow?: boolean; accessibilityLabel?: string }) {
+}: MobileStateAction & {
+  disabled?: boolean
+  inRow?: boolean
+  /** The filled button: the way out of a whole screen, or the first of two. */
+  primary?: boolean
+  accessibilityLabel?: string
+}) {
   const styles = useThemedStyles(stylesSheet)
   const a11y = {
     onPress,
@@ -126,20 +148,19 @@ export function MobileStateButton({
       </Pressable>
     )
   }
-  // The page ignores hitSlop, so the 44 pt target is real padding around the 32 pt button.
   return (
     <Pressable
       {...a11y}
       // Keep opacity on Pressable (collapsable={false}) so pressing never reparents children during Android Fabric screen pops.
       style={({ pressed }) => [
-        styles.actionTarget,
+        styles.action,
+        styles.actionOnPage,
+        primary && styles.actionPrimary,
         pressed && styles.actionPressed,
         disabled && styles.actionDisabled
       ]}
     >
-      <View style={[styles.action, styles.actionInTarget]}>
-        <Text style={styles.actionText}>{label}</Text>
-      </View>
+      <Text style={[styles.actionTextOnPage, primary && styles.actionTextPrimary]}>{label}</Text>
     </Pressable>
   )
 }
@@ -220,7 +241,7 @@ export function MobileOfflineState({
   const t = useMobileTranslation()
   return (
     <MobileStateView
-      icon={WifiOff}
+      bot="offline"
       title={
         hostName
           ? t('common.offline.waitingFor', 'Waiting for {{host}}', { host: hostName })
@@ -282,15 +303,23 @@ const stylesSheet = themedStyleSheet((colors) => ({
     padding: spacing.xl,
     gap: 6
   },
+  icon: {
+    width: 56,
+    height: 56,
+    borderRadius: radii.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.bgRaised
+  },
   title: {
     ...type.emptyTitle,
-    marginTop: spacing.xs,
+    marginTop: spacing.sm,
     color: colors.textPrimary,
     textAlign: 'center'
   },
   message: {
     ...type.emptyBody,
-    maxWidth: 280,
+    maxWidth: 300,
     color: colors.textSecondary,
     textAlign: 'center'
   },
@@ -313,16 +342,20 @@ const stylesSheet = themedStyleSheet((colors) => ({
     minHeight: 32,
     justifyContent: 'center',
     paddingHorizontal: 14,
-    borderRadius: radii.control,
+    borderRadius: radii.pill,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.borderSubtle,
     backgroundColor: colors.bgRaised
   },
-  actionTarget: {
-    marginTop: spacing.sm - ACTION_TARGET_PADDING,
-    paddingVertical: ACTION_TARGET_PADDING
+  actionOnPage: {
+    marginTop: spacing.md,
+    minHeight: 44,
+    paddingHorizontal: spacing.xl,
+    borderWidth: 0
   },
-  actionInTarget: { marginTop: 0 },
+  actionPrimary: { backgroundColor: colors.surfaceBright },
+  actionTextOnPage: { ...type.rowSubtitle, fontWeight: '600', color: colors.textPrimary },
+  actionTextPrimary: { color: colors.bgBase },
   // bgRaised is a dark group's own fill, so the edge alone draws it there, as a line button.
   actionInRow: { marginTop: 0, borderColor: colors.floatingCardBorder },
   actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.sm },

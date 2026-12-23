@@ -74,10 +74,10 @@ const stylesSheet = themedStyleSheet((colors) => ({
   cardPressed: { backgroundColor: colors.translucentFill },
   title: { flex: 1, minWidth: 0, color: colors.textPrimary, fontSize: 15, fontWeight: '600' },
   updateButton: {
-    minHeight: 32,
+    minHeight: 40,
     justifyContent: 'center',
     paddingHorizontal: spacing.md,
-    borderRadius: radii.control,
+    borderRadius: radii.pill,
     backgroundColor: colors.translucentFill
   },
   updateLabel: { color: colors.accentBlue, fontSize: 15, fontWeight: '600' },
@@ -85,7 +85,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     width: 40,
     height: 40,
     marginHorizontal: spacing.xs,
-    borderRadius: radii.control,
+    borderRadius: radii.pill,
     alignItems: 'center',
     justifyContent: 'center'
   },

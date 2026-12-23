@@ -172,7 +172,7 @@
     },
     "pair": {
       "backToHome": "Volver al inicio",
-      "missingCode": "Falta el código de emparejamiento"
+      "missingCodeTitle": "Este enlace no tiene código de emparejamiento"
     },
     "pairConfirm": {
       "backToHome": "Volver al inicio",
@@ -1746,6 +1746,10 @@
       "waitingOnTasks_one": "Esperando a que termine {{count}} tarea en segundo plano",
       "waitingOnTasks_other": "Esperando a que terminen {{count}} tareas en segundo plano",
       "waitingOnTasks_many": "Esperando a que terminen {{count}} tareas en segundo plano"
+    },
+    "botAsk": {
+      "approval": "Necesita tu visto bueno",
+      "question": "Tiene una pregunta para ti"
     }
   },
   "common": {
@@ -3081,7 +3085,6 @@
       "updateAccessibilityLabel": "Ceruden {{version}} está disponible, toca para actualizar"
     },
     "automationsTab": {
-      "connectDesktop": "Conecta {{desktop}} para ver y ejecutar automatizaciones.",
       "emptyTitle": "Programa el trabajo de los agentes",
       "newAutomation": "Nueva automatización",
       "scheduled": "Programadas",
@@ -3115,7 +3118,6 @@
       "agentTime": "Tiempo de agentes",
       "agentsSpawned": "Agentes iniciados",
       "days": "{{days}} d",
-      "heading": "Tus estadísticas",
       "hours": "{{hours}} h",
       "minutes": "{{minutes}} min",
       "prsCreated": "PRs creados"
@@ -3133,7 +3135,6 @@
     },
     "usage": {
       "active": "Activa",
-      "connectDesktop": "Conecta {{desktop}} para ver el uso de las cuentas de agentes.",
       "emptyTitle": "Aún no hay datos de uso",
       "refresh": "Actualizar uso",
       "showUsageFor": "Mostrar uso de",
@@ -3180,7 +3181,8 @@
       "new": "Nuevo bot o grupo"
     },
     "computers": {
-      "pairComputer": "Emparejar un equipo"
+      "pairComputer": "Emparejar un equipo",
+      "noneYet": "Aún no hay equipos emparejados"
     },
     "hostCard": {
       "activeCount": "{{count}} en actividad",
@@ -3213,6 +3215,14 @@
       "body": "Mira en qué trabajan, responde a sus preguntas y aprueba cambios desde el teléfono.",
       "openOnComputer": "En tu equipo, abre Ceruden y ve a Ajustes → Móvil. Escanea el código que aparece.",
       "getDesktop": "¿Aún no tienes la app de escritorio? Descárgala en {{site}}"
+    },
+    "needsYou": {
+      "answer": "Responder",
+      "heading": "Te necesita"
+    },
+    "starters": {
+      "first": "Elige tu primer bot",
+      "more": "Añadir un bot"
     }
   },
   "hooks": {
@@ -3592,6 +3602,10 @@
       "sessionViewLine": "Puedes cambiarlo en cualquier momento en Ajustes → Chat.",
       "notificationsLine": "El servicio de notificaciones push de Ceruden avisa a este teléfono cuando un agente termina o te necesita mientras tu equipo está inactivo.",
       "useChatUi": "Usar interfaz de chat"
+    },
+    "sessionViewPreview": {
+      "agent": "El arreglo del pago está listo y pasan todas las pruebas. ¿Abro un pull request?",
+      "reply": "Sí, adelante"
     }
   },
   "pullRequest": {
@@ -4380,7 +4394,8 @@
       "sourceControl": "Control de código fuente",
       "itemsNeedYou": "Elementos, por atender: {{count}}",
       "quickCommands": "Comandos rápidos",
-      "items": "Elementos"
+      "items": "Elementos",
+      "botSettings": "Ajustes del bot"
     },
     "headerMoreActionsSheet": {
       "agentHistory": "Historial de agentes",
@@ -8792,17 +8807,6 @@
       "colorPink": "Rosa",
       "nameLabel": "Nombre del bot",
       "mascotN": "Mascota {{n}} de {{total}}",
-      "outfit": "Atuendo",
-      "outfitNone": "Sin atuendo",
-      "outfitTie": "Corbata",
-      "outfitDetective": "Detective",
-      "outfitHardHat": "Casco",
-      "outfitReviewer": "Revisor",
-      "outfitNightShift": "Turno de noche",
-      "outfitArtist": "Artista",
-      "outfitScientist": "Científico",
-      "outfitParty": "Fiesta",
-      "outfitSecurity": "Seguridad",
       "tooBig": "Esa imagen supera los 10 MB.",
       "tooSmall": "Demasiado pequeña. Usa una imagen de al menos 128 px.",
       "color": "Color",

@@ -30,8 +30,11 @@ const MERGED_SHARED_CHUNK_MAX_BYTES = 18 * 1024
 // a hard cap alone un-merges every chunk importing it once it crosses.
 const MERGED_WIDELY_SHARED_UNUSED_MAX_BYTES = 4 * 1024
 
+// An image module is only its URL, so running it at route load costs nothing.
+const isImageInput = (input) => /\.(png|webp|svg|jpe?g)$/.test(input)
+
 // Small or widely loaded route-shared chunks whose static imports already load at boot or merge too, so merging adds only their own bytes.
-// ESM only: a bare import runs a CommonJS module's body at route load, not where its importer first needs it.
+// ESM and images only: a bare import runs a CommonJS module's body at route load, not where its importer first needs it.
 export function sharedModulesToMerge(metafile, entryOutputPath) {
   const { inputs, outputs } = metafile
   const boot = entryStaticClosure(metafile, entryOutputPath)
@@ -58,7 +61,9 @@ export function sharedModulesToMerge(metafile, entryOutputPath) {
           !boot.has(path) &&
           routeReach.has(path) &&
           costsLittleMerged(path, output.bytes) &&
-          Object.keys(output.inputs).every((input) => inputs[input]?.format === 'esm')
+          Object.keys(output.inputs).every(
+            (input) => inputs[input]?.format === 'esm' || isImageInput(input)
+          )
       )
       .map(([path]) => path)
   )

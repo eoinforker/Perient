@@ -16,7 +16,7 @@ import { AgentSpinner } from '../../agents/presentation/AgentSpinner'
 import { MobileSwitch } from '../../components/controls/MobileSwitch'
 import { intlLocaleFor } from '../../i18n/ui-intl-locale'
 import { useMobileTranslation, useMobileUiLocale } from '../../i18n/use-mobile-translation'
-import { MobileAgentIcon } from '../../components/icons/MobileAgentIcon'
+import { AutomationAgentTile } from '../../automations/AutomationAgentTile'
 import { mobileTuiAgentLabel } from '../../agents/mobile-tui-agents'
 import { pressedStyle, spacing } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
@@ -51,17 +51,14 @@ export const MobileHomeAutomationRow = memo(function MobileHomeAutomationRow(pro
         onPressIn={() => setPressed(true)}
         onPressOut={() => setPressed(false)}
         onPress={props.onOpen}
-        style={({ pressed }) => [list.text, pressed && pressedStyle]}
+        style={({ pressed }) => [styles.open, pressed && pressedStyle]}
       >
-        <Text style={list.title} numberOfLines={1}>
-          {automation.name}
-        </Text>
-        <View style={styles.subtitleLine}>
-          {orphan ? null : <MobileAgentIcon agentId={automation.agentId} size={12} />}
-          <Text
-            style={[list.subtitle, styles.subtitle, orphan && { color: colors.statusRed }]}
-            numberOfLines={1}
-          >
+        <AutomationAgentTile agentId={automation.agentId} paused={!props.enabled} />
+        <View style={styles.words}>
+          <Text style={[list.title, !props.enabled && styles.pausedTitle]} numberOfLines={1}>
+            {automation.name}
+          </Text>
+          <Text style={[list.subtitle, orphan && { color: colors.statusRed }]} numberOfLines={1}>
             {subtitle}
           </Text>
         </View>
@@ -135,7 +132,16 @@ function runSpinnerStatus(run: MobileAutomationRun) {
   return run.status === 'dispatch_failed' ? 'failed' : 'inactive'
 }
 
-const stylesSheet = themedStyleSheet(() => ({
-  subtitleLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  subtitle: { flexShrink: 1 }
+const stylesSheet = themedStyleSheet((colors) => ({
+  open: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: 72,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingVertical: spacing.md
+  },
+  pausedTitle: { color: colors.textSecondary },
+  words: { flex: 1, minWidth: 0, gap: spacing.xxs }
 }))

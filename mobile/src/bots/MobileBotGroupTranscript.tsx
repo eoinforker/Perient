@@ -19,13 +19,12 @@ import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import type { BotGroupTranscript } from '../../../src/shared/bots/bot-group-transcript'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import { groupStylesSheet } from './mobile-bot-group-styles'
-import { MobileBotFaceStack } from './MobileBotFaceStack'
+import { MobileBotGroupStage } from './MobileBotGroupStage'
 import type { MobileBotAvatarSource } from './host-bot-row-facts'
 import type { Translate } from '../i18n/mobile-i18n'
 import { useThemedStyles } from '../theme/themed-styles'
 
 const READER_SCROLL_MS = 300
-const EMPTY_FACES = 34
 /** Names an empty room lists before "and N more". */
 const NAMED = 3
 
@@ -94,7 +93,7 @@ export function MobileBotGroupTranscript({
   if (data?.messages.length === 0) {
     return (
       <MobileNativeChatEmptyStateView
-        picture={<MobileBotFaceStack faces={members} slot={EMPTY_FACES} />}
+        picture={<MobileBotGroupStage members={members} />}
         copy={{
           title:
             roomId === data.group.id

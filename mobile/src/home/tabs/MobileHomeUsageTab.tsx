@@ -9,7 +9,7 @@ import { resolveUsageWindowRows } from '../../accounts/usage/usage-window-rows'
 import type { AccountsSnapshot } from '../../accounts/accounts-snapshot'
 import { pressFeedbackStyle } from '../../components/controls/press-feedback'
 import { LoadingSpinner } from '../../components/feedback/LoadingSpinner'
-import { MobileStateView } from '../../components/feedback/MobileStateView'
+import { MobileStateView, type MobileStateAction } from '../../components/feedback/MobileStateView'
 import { MobileAgentIcon } from '../../components/icons/MobileAgentIcon'
 import { MOTION_ROLES } from '../../components/motion/motion-roles'
 import { NavBarButton } from '../../components/nav-bar/NavBarButton'
@@ -31,6 +31,7 @@ import { formatTimeAgo } from '../../worktree/agent-lineage/agent-row-display'
 import { homeListStylesSheet } from '../home-list-styles'
 import { MobileHomeSectionHeading } from '../MobileHomeSectionHeading'
 import { MobileHomeStats } from '../MobileHomeStats'
+import { MobileHomeOffline } from './MobileHomeOffline'
 import { MobileHomeTabEmpty } from './MobileHomeTabEmpty'
 import { selectHomeUsageSections, type HomeUsageCard } from './home-usage-cards'
 import { MobileHomeUsageMeter } from './MobileHomeUsageMeter'
@@ -150,7 +151,7 @@ export function MobileHomeUsageTab(props: {
         ]}
       >
         <View style={styles.content}>
-          {props.stats ? <MobileHomeStats stats={props.stats} first /> : null}
+          {props.stats ? <MobileHomeStats stats={props.stats} /> : null}
           {loading ? (
             <MobileStateView
               loading
@@ -167,6 +168,7 @@ export function MobileHomeUsageTab(props: {
             />
           ) : (
             <UsageEmpty
+              bot
               message={t('home.usage.pairComputer', 'Pair a computer to see agent account usage.')}
             />
           )}
@@ -207,20 +209,13 @@ function HostUsage(props: {
   const t = useMobileTranslation()
   const homeListStyles = useThemedStyles(homeListStylesSheet)
   const reducedMotion = useReduceMotion()
-  const desktop = useHostDisplay(props.host).title
   // Why: the reset countdowns and "Updated" note only flip on minute boundaries; pause while hidden.
   const now = useNow(60_000, props.connected && props.active)
   // The tab's first desktop appears in place; only a switch to another one fades in.
   const [initialHostId] = useState(props.host.id)
 
   if (!props.connected) {
-    return (
-      <UsageEmpty
-        message={t('home.usage.connectDesktop', 'Connect {{desktop}} to see agent account usage.', {
-          desktop
-        })}
-      />
-    )
+    return <MobileHomeOffline data={{ sortedHosts: [props.host] }} />
   }
   if (!props.snapshot) {
     return (
@@ -231,6 +226,7 @@ function HostUsage(props: {
   if (sections.length === 0) {
     return (
       <UsageEmpty
+        bot={props.first}
         message={t(
           'home.usage.addAccountsOnComputer',
           'Add accounts in Ceruden on your computer, in Settings → Accounts.'
@@ -325,7 +321,7 @@ function UsageCard(props: {
       >
         <View style={styles.head}>
           <View style={styles.tile}>
-            <MobileAgentIcon agentId={card.provider} size={16} />
+            <MobileAgentIcon agentId={card.provider} size={22} />
           </View>
           <View style={styles.headText}>
             <Text style={styles.cardTitle} numberOfLines={1}>
@@ -352,7 +348,6 @@ function UsageCard(props: {
             fetching={card.fetching}
             wide={windowRow.wide}
             now={props.now}
-            reducedMotion={props.reducedMotion}
           />
         ))}
         {windows.length === 0 && card.limits?.prepaidBalance ? (
@@ -369,11 +364,13 @@ function UsageCard(props: {
   )
 }
 
-function UsageEmpty(props: { message: string }) {
+function UsageEmpty(props: { message: string; bot?: boolean; action?: MobileStateAction }) {
   const t = useMobileTranslation()
   return (
     <MobileHomeTabEmpty
       icon={Gauge}
+      bot={props.bot ? 'usage' : undefined}
+      action={props.action}
       title={t('home.usage.emptyTitle', 'No usage yet')}
       message={props.message}
     />

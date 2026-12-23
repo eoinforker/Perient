@@ -302,9 +302,9 @@ export const layout = {
 
 // Three shape types: one radius for what you tap, one for what holds content, and concentric nesting.
 export const radii = {
-  /** Everything you tap: buttons, icon buttons, text fields, pickers, segmented controls, key caps. */
+  /** Square things you tap or type in: text fields, pickers, segmented controls, key caps. */
   control: 12,
-  /** Labels and round buttons: badges, chips, status pills, dots, avatars, and the composer's own buttons. */
+  /** Buttons with words, and labels: badges, chips, status pills, dots, avatars. */
   pill: 999,
   /** Everything that holds content: cards, groups, sheets, banners, code boxes, multi-line boxes, menus. */
   surface: 20,

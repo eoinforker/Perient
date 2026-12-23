@@ -1,20 +1,15 @@
 import { useState } from 'react'
 import { Image, ScrollView, Text, View, type ImageSourcePropType } from 'react-native'
-import Svg, { Path } from 'react-native-svg'
-import {
-  BOT_PATTERN_BOT_WIDTH,
-  BOT_PATTERN_SIZE,
-  BOT_PATTERN_VIEW_BOX,
-  botPattern
-} from '../../../src/shared/bots/bot-pattern'
+import { BOT_PATTERN_BOT_WIDTH, BOT_PATTERN_SIZE } from '../../../src/shared/bots/bot-pattern'
 import { botTemplateWord } from '../../../src/shared/bots/bot-template-text'
 import { botTemplate, type BotTemplate } from '../../../src/shared/bots/bot-templates'
+import { BotPatternLayer } from '../bots/BotScene'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { spacing, type } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 
 /** Sharper than the avatar set, which is drawn small. */
-const BOTS: readonly { id: string; picture: ImageSourcePropType }[] = [
+export const STARTER_BOTS: readonly { id: string; picture: ImageSourcePropType }[] = [
   { id: 'bug-investigation', picture: require('../../assets/welcome/K2.webp') },
   { id: 'pr-review', picture: require('../../assets/welcome/I1.webp') },
   { id: 'design-review', picture: require('../../assets/welcome/F1.webp') },
@@ -28,7 +23,7 @@ export function MobileWelcomeBots({ topInset }: { topInset: number }) {
   const styles = useThemedStyles(stylesSheet)
   const [size, setSize] = useState({ width: 0, height: 0 })
   const [page, setPage] = useState(0)
-  const bots = BOTS.flatMap(({ id, picture }) => {
+  const bots = STARTER_BOTS.flatMap(({ id, picture }) => {
     const template = botTemplate(id)
     return template ? [{ template, picture }] : []
   })
@@ -93,31 +88,15 @@ function WelcomeBot({
   topInset: number
 }) {
   const styles = useThemedStyles(stylesSheet)
-  const pattern = botPattern(template.id)
   const botWidth = Math.max(0, Math.min(width * 0.86, height - topInset, MAX_BOT_WIDTH))
   const patternSize = (BOT_PATTERN_SIZE * botWidth) / BOT_PATTERN_BOT_WIDTH
   return (
     <View style={[styles.bot, { width, height, backgroundColor: template.color }]}>
-      {pattern ? (
-        <Svg
-          width={patternSize}
-          height={patternSize}
-          viewBox={BOT_PATTERN_VIEW_BOX}
-          style={[styles.pattern, { left: (width - patternSize) / 2 }]}
-        >
-          {pattern.fill ? <Path d={pattern.fill} fill={pattern.color} /> : null}
-          {pattern.stroke ? (
-            <Path
-              d={pattern.stroke.d}
-              fill="none"
-              stroke={pattern.color}
-              strokeWidth={pattern.stroke.width}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          ) : null}
-        </Svg>
-      ) : null}
+      <BotPatternLayer
+        templateId={template.id}
+        size={patternSize}
+        style={{ bottom: 0, left: (width - patternSize) / 2 }}
+      />
       <Image source={picture} style={{ width: botWidth, height: botWidth }} accessible={false} />
     </View>
   )
@@ -126,7 +105,6 @@ function WelcomeBot({
 const stylesSheet = themedStyleSheet((colors) => ({
   fill: { flex: 1 },
   bot: { overflow: 'hidden', alignItems: 'center', justifyContent: 'flex-end' },
-  pattern: { position: 'absolute', bottom: 0 },
   caption: {
     flexDirection: 'row',
     alignItems: 'center',

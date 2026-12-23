@@ -1,6 +1,7 @@
 import { Fragment, useCallback, useMemo, useState } from 'react'
 import { View } from 'react-native'
-import { HOME_ROW_TEXT_INSET, homeListStylesSheet } from '../home/home-list-styles'
+import { AGENT_ROW_TEXT_INSET } from './AgentRowPicture'
+import { homeListStylesSheet } from '../home/home-list-styles'
 import {
   useMobileThreadTriage,
   type ThreadTriageState,
@@ -102,7 +103,7 @@ export function MobileAgentListRows(props: {
           <View
             style={[
               homeListStyles.separator,
-              { marginLeft: HOME_ROW_TEXT_INSET + item.row.depth * WORKER_INDENT }
+              { marginLeft: AGENT_ROW_TEXT_INSET + item.row.depth * WORKER_INDENT }
             ]}
           />
         ) : null}

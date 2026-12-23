@@ -8,8 +8,8 @@ export type BotPanelOpen =
   /** `only`: opened from outside the bot (Activity), so leaving the page leaves the bot too. */
   | { item: string; only?: true }
   | { access: string; only?: true }
-  /** Settings, on one of its pages. */
-  | { settings: BotSettingsTarget }
+  /** Settings, on one of its pages, or its list. */
+  | { settings: BotSettingsTarget | null }
   | { automation: string }
 
 type LandingPage = 'access' | 'settings' | `item:${string}` | `automation:${string}`
@@ -48,7 +48,7 @@ export function useBotItemsPageLanding(
   if (open !== started) {
     setStarted(open)
     if ('settings' in open) {
-      startSettings(open.settings)
+      startSettings(open.settings ?? undefined)
     }
   }
   const { open: openPage, show: showPage, forget } = pager

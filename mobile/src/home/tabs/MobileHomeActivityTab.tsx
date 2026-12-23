@@ -1,4 +1,4 @@
-import { Bell, CheckCheck, Ellipsis, Trash2 } from 'lucide-react-native'
+import { CircleAlert, CheckCheck, Ellipsis, Trash2 } from 'lucide-react-native'
 import { MobileHomeOffline } from './MobileHomeOffline'
 import { useCallback, useMemo, useRef, useState, type ReactElement } from 'react'
 import { Animated, StyleSheet, View, type HostInstance } from 'react-native'
@@ -210,6 +210,7 @@ export function MobileHomeActivityTab(props: {
   )
   const itemStatus = failed ? (
     <MobileStateView
+      icon={CircleAlert}
       title={t('activity.empty.itemsFailed', 'Couldn’t load some bot items')}
       action={{ label: t('activity.empty.retry', 'Retry'), onPress: pullToRefresh }}
     />
@@ -335,7 +336,7 @@ function ActivitySeparator() {
 }
 
 function ActivityEmpty(props: { title: string; message?: string }) {
-  return <MobileHomeTabEmpty icon={Bell} {...props} />
+  return <MobileHomeTabEmpty bot="allClear" {...props} />
 }
 
 const stylesSheet = themedStyleSheet((colors) => ({

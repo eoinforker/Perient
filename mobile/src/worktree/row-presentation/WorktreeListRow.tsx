@@ -56,6 +56,8 @@ type Props = {
   repoIcon?: MobileRenderableRepoIcon | null
   // Grouped repo header already identifies project; omit duplicate icon/name on each row.
   hideRepo?: boolean
+  /** The project's only workspace, its main checkout: the row carries the project's name, its branch beside it. */
+  standsForProject?: boolean
   /** What the desktop's shared Card layout and properties show, and where identity goes. */
   cardDetails: WorktreeCardDetails
   agentActivityDisplayMode: AgentActivityDisplayMode
@@ -85,6 +87,7 @@ function WorktreeListRowComponent({
   repoColor,
   repoIcon,
   hideRepo = false,
+  standsForProject = false,
   cardDetails,
   agentActivityDisplayMode,
   status: rowStatus,
@@ -301,8 +304,13 @@ function WorktreeListRowComponent({
                 ]}
                 numberOfLines={1}
               >
-                {item.displayName || item.repo}
+                {standsForProject ? item.repo : item.displayName || item.repo}
               </Text>
+              {standsForProject ? (
+                <Text style={styles.terminalCount} numberOfLines={1}>
+                  {item.branch.replace(/^refs\/heads\//, '')}
+                </Text>
+              ) : null}
               {/* A bot's worker line has no room for PR marks; the desktop drops them there too. */}
               {!view.botWorkspace && cardDetails.pr && item.linkedPR && (
                 <View style={styles.prBadge}>

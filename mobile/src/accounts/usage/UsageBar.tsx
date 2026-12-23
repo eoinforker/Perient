@@ -143,8 +143,8 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   usageTrack: {
     flex: 1,
-    height: 6,
-    borderRadius: 3,
+    height: 10,
+    borderRadius: 5,
     // Not bgRaised: in dark that is the grouped list's own fill, which would hide the track.
     backgroundColor: colors.translucentFill,
     overflow: 'hidden'

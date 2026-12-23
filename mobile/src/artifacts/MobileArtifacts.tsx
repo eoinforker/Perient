@@ -1,4 +1,4 @@
-import { PanelsTopLeft, Files, FileText, RefreshCw, SearchX, X } from 'lucide-react-native'
+import { CircleAlert, PanelsTopLeft, FileText, RefreshCw, SearchX, X } from 'lucide-react-native'
 import { useMemo, useState } from 'react'
 import { SectionList, Keyboard, Modal, StyleSheet, View } from 'react-native'
 import { MobileSearchField } from '../components/controls/MobileSearchField'
@@ -195,6 +195,7 @@ function ArtifactLibrary({
         <MobileStateView loading title={t('artifacts.loading', 'Loading artifacts…')} />
       ) : unavailable || failed ? (
         <MobileStateView
+          icon={CircleAlert}
           title={
             unavailable === 'reconnect-required'
               ? t('artifacts.signIn', 'Sign in on your computer')
@@ -250,7 +251,7 @@ function ArtifactLibrary({
               />
             ) : (
               <MobileStateView
-                icon={Files}
+                bot="artifacts"
                 title={t('artifacts.empty', 'No artifacts yet')}
                 message={t(
                   'artifacts.emptyHint',

@@ -38,6 +38,7 @@ import {
   PROMPT_CARD_TEXT_INSET,
   TITLE_GLYPH_SIZE
 } from './MobileNativeChatAsk.styles'
+import { MobileBotAskBanner } from './MobileBotAskBanner'
 import { useMobileNativeChatReplyScroll } from './use-mobile-native-chat-reply-scroll'
 import { useThemedStyles } from '../../../../theme/themed-styles'
 import { useMobileNativeChatAskHold } from './use-mobile-native-chat-ask-hold'
@@ -289,6 +290,7 @@ export function MobileNativeChatAsk({
 
   return (
     <View style={styles.card}>
+      <MobileBotAskBanner kind="question" />
       {total > 1 ? (
         <ScrollView
           horizontal
