@@ -15,7 +15,7 @@ export const AGENT_PROMPT_SUBMIT = '\r'
 /** Claude may leave a draft unsent when paste-end and Enter share a write; send Enter separately after this delay. */
 export const AGENT_PROMPT_POST_PASTE_SUBMIT_DELAY_MS = 50
 
-/** Unknown agents retain Claude's lead; known non-Claude TUIs need it separately because Codex drops typed text sharing the paste write (STA-8200). */
+/** Unknown agents retain Claude's lead; known non-Claude TUIs need it separately because Codex drops typed text sharing the paste write. */
 export function agentPromptTakesLeadLine(agent: TerminalAgent | null | undefined): boolean {
   return !isTuiAgent(agent) || TUI_AGENT_CONFIG[agent].pasteNeedsTypedRequest === true
 }

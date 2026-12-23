@@ -57,7 +57,7 @@ export function getWorktreeSortLabel(worktree: WorktreeSortLabelInput): string {
   return pathLabel || worktree.id
 }
 
-/** Precompute labels once for O(1) comparisons. Key by row object: same-ID cross-host rows can have different labels (STA-4343). */
+/** Precompute labels once for O(1) comparisons. Key by row object: same-ID cross-host rows can have different labels. */
 export type WorktreeSortLabels = ReadonlyMap<WorktreeSortLabelInput, string>
 
 export function buildWorktreeSortLabels<T extends WorktreeSortLabelInput>(

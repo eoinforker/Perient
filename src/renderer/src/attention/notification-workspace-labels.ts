@@ -30,7 +30,7 @@ import {
 
 type StoreSnapshot = ReturnType<typeof useAppStore.getState>
 
-/** Resolve the workspace’s owning host: repoId::path omits host and can collide. Hydrated ownership must prove one before naming the workspace (STA-4343). */
+/** Resolve the workspace’s owning host: repoId::path omits host and can collide. Hydrated ownership must prove one before naming the workspace. */
 function findWorktreeRowOnItsOwnHost(
   state: StoreSnapshot,
   worktreeId: string

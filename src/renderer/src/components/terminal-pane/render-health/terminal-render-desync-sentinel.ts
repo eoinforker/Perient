@@ -23,7 +23,7 @@ import {
   type SentinelSnapshot
 } from './terminal-render-desync-snapshot'
 
-/** Opt-in visible WebGL cell/ink comparison detects persistent missing glyphs; capture presented pixels/model/atlas before recovery can erase evidence. Cmd/Ctrl+Shift+click captures unconditionally without recovery, covering ink-present failures such as bold collapse (STA-4042). */
+/** Opt-in visible WebGL cell/ink comparison detects persistent missing glyphs; capture presented pixels/model/atlas before recovery can erase evidence. Cmd/Ctrl+Shift+click captures unconditionally without recovery, covering ink-present failures such as bold collapse. */
 
 const SAMPLE_INTERVAL_MS = 250
 const SAMPLE_BURST_MS = 10_000

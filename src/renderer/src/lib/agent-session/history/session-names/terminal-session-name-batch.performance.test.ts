@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Perf contract for #58847 (STA-16413): a pass that names a restored fleet of tabs rewrites the
+// Perf contract for #58847: a pass that names a restored fleet of tabs rewrites the
 // stored names once, not once per tab.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store'

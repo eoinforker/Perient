@@ -51,7 +51,7 @@ export type PaletteSupportingText = {
 
 export type PaletteSearchResult = {
   worktreeId: string
-  /** Why (STA-4343): `repoId::path` repeats across hosts, so consumers that key on a
+  /** Why: `repoId::path` repeats across hosts, so consumers that key on a
    *  result — board filters, item ids — need the host to tell two rows apart. */
   worktreeHostId?: Worktree['hostId']
   matchedFields: readonly PaletteMatchedField[]

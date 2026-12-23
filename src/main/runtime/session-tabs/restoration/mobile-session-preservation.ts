@@ -169,7 +169,7 @@ export abstract class CerudenRuntimeWithMergePreservedHeadlessMobileSessionTabs 
     incoming: RuntimeMobileSessionTabsSnapshot,
     existing: RuntimeMobileSessionTabsSnapshot | undefined
   ): void {
-    // First renderer frames after restart must prune disk-hydrated retired tabs too (STA-4897).
+    // First renderer frames after restart must prune disk-hydrated retired tabs too.
     if (!existing) {
       return
     }

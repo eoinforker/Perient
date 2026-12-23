@@ -2,7 +2,7 @@ import type { PersistedUIState } from '../../../../../shared/ceruden-profiles/pe
 import type { ActivityBarPosition } from '../../../../../shared/ui-chrome/ui-chrome-types'
 import { persistedUIValuesEqual } from '../../../../../shared/collections/persisted-ui-equality'
 
-/** Capture hydrated baseline and persist only locally changed fields: shared desktop/web/mobile UI snapshots otherwise overwrite peers’ disjoint updates (STA-5781). */
+/** Capture hydrated baseline and persist only locally changed fields: shared desktop/web/mobile UI snapshots otherwise overwrite peers’ disjoint updates. */
 export type PersistedUIWriteBaseline = {
   gitGraphFiltersByWorktree?: PersistedUIState['gitGraphFiltersByWorktree']
   sidebarWidth: number

@@ -99,7 +99,7 @@ function seedClaudeTab(sessionId: string): void {
   })
 }
 
-// STA-11180: a tab renamed and then closed (Ctrl+W) must not come back under its old title.
+// A tab renamed and then closed (Ctrl+W) must not come back under its old title.
 describe('a renamed agent tab keeps its name after the user closes it', () => {
   let main: TabsDrawnFromMain | undefined
 

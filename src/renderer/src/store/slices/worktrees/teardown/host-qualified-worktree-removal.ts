@@ -1,4 +1,4 @@
-/** Pin every removal step to confirmed host; same repoId::path on another machine may hold different uncommitted work (STA-4343). */
+/** Pin every removal step to confirmed host; same repoId::path on another machine may hold different uncommitted work. */
 import type { WorktreeSliceGet } from '../listing/worktree-slice-types'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import {

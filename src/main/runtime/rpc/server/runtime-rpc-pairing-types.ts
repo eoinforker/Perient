@@ -23,7 +23,7 @@ import type { PairingOfferUnavailableReason } from '../../../../shared/remote-ru
 
 export const DEFAULT_WS_PORT = 6768
 
-// Unpaired desktop starts on loopback; explicit network pairing or serve may expose interfaces (STA-2370).
+// Unpaired desktop starts on loopback; explicit network pairing or serve may expose interfaces.
 export const WS_BIND_HOST_LOOPBACK = '127.0.0.1'
 export const WS_BIND_HOST_ALL_INTERFACES = '0.0.0.0'
 
@@ -43,7 +43,7 @@ export type CerudenRuntimeRpcServerOptions = {
   preferPinnedWsPort?: boolean
   // Strict port pins refuse occupied ports instead of silently moving (#26603).
   requirePinnedWsPort?: boolean
-  // Only explicit serve opt-in and E2E expose at startup; desktop widens when network pairing requires it (STA-2370).
+  // Only explicit serve opt-in and E2E expose at startup; desktop widens when network pairing requires it.
   exposeNetworkByDefault?: boolean
   /** Explicit address pins govern the whole process: override startup exposure and reconnect defaults, and refuse pairing-time widening. Loopback must survive pairing and restart. */
   pinnedBindHost?: string

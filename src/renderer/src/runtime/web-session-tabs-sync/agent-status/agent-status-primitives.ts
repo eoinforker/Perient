@@ -148,7 +148,7 @@ export function buildRemirroredClosedTabMarkerLiftPatch(
   return next ? { recentlyClosedAgentStatusTabIds: next } : null
 }
 
-/** Host retraction needs closeTab’s sweep or client-owned status/retained promotions outlive the tab as ghosts (STA-4593, STA-3107). */
+/** Host retraction needs closeTab’s sweep or client-owned status/retained promotions outlive the tab as ghosts. */
 export function buildRetractedMirroredTabSweepPatch(
   state: WebSessionTabsSyncState,
   nextTabsByWorktree: WebSessionTabsSyncState['tabsByWorktree'],

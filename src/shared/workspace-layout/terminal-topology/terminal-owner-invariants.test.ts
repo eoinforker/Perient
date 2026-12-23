@@ -55,7 +55,7 @@ const bind = (tabId: string, leafId: string, ptyId: string, incarnationId?: stri
 })
 
 describe('findTerminalBindingConflict', () => {
-  // STA-9417: startup adopted an already-bound setup PTY into a second leaf.
+  // Startup adopted an already-bound setup PTY into a second leaf.
   it('finds a terminal another tab already binds, naming its leaf', () => {
     const conflict = findTerminalBindingConflict(
       bind('tab-b', TEST_LEAF_2, 'pty-1', 'i1'),
@@ -93,7 +93,7 @@ describe('findTerminalBindingConflict', () => {
     ).toBeNull()
   })
 
-  // STA-9259: moved leaves must not bind under both source and destination tabs.
+  // Moved leaves must not bind under both source and destination tabs.
   it('finds a leaf id another tab already holds', () => {
     const conflict = findTerminalBindingConflict(bind('tab-b', TEST_LEAF_1, 'pty-9'), 'local', [
       partition('local', [['tab-a', TEST_LEAF_1, 'pty-1']])

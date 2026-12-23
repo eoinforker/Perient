@@ -223,7 +223,7 @@ export function buildWorktreePaletteDocuments(
 ): Map<string, PaletteDocument> {
   const documents = new Map<string, PaletteDocument>()
   for (const worktree of worktrees) {
-    // Bare repoId::path repeats across hosts; host identity prevents twins overwriting searchable names (STA-4343).
+    // Bare repoId::path repeats across hosts; host identity prevents twins overwriting searchable names.
     documents.set(
       getPaletteWorktreeIdentity(worktree),
       buildWorktreePaletteDocument(worktree, sources)

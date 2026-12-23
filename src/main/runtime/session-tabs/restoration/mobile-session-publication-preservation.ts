@@ -55,7 +55,7 @@ export abstract class CerudenRuntimeWithStoredMobileSnapshotHasStalePreservedTab
     const incomingIds = new Set(
       incoming?.tabs.flatMap((tab) => getMobileSessionSnapshotTabIdentityKeys(tab)) ?? []
     )
-    // Even headless-built bases must drop renderer-durably-closed tabs on first publication after restart (STA-4897).
+    // Even headless-built bases must drop renderer-durably-closed tabs on first publication after restart.
     const retiredTabIds =
       incoming && this.isHeadlessBuiltMobileSessionPublicationBase(existing.publicationEpoch)
         ? new Set(this.listRendererRetiredTerminalTabs(incoming, existing).map(({ tab }) => tab.id))

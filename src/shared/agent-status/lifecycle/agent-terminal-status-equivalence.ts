@@ -23,7 +23,7 @@ export function terminalStatusPayloadMatchesHook(
     (cachedHookPayload.lastAssistantMessage === terminalPayload.lastAssistantMessage ||
       (preserveActiveTurnStamp && terminalPayload.lastAssistantMessage === undefined)) &&
     cachedHookPayload.interrupted === terminalPayload.interrupted &&
-    // A session-boundary done must never dedupe against a real done (STA-3386).
+    // A session-boundary done must never dedupe against a real done.
     cachedHookPayload.sessionBoundary === terminalPayload.sessionBoundary &&
     (cachedHookPayload.turnCompletedAt === terminalPayload.turnCompletedAt ||
       (preserveActiveTurnStamp && terminalPayload.turnCompletedAt === undefined))

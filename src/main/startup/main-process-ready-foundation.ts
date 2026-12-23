@@ -206,7 +206,7 @@ export async function initializeReadyFoundation(): Promise<void> {
   ).then(
     (result) => {
       if (result.source === 'invalid-settings') {
-        // STA-3442: log invalid configured proxies so DIRECT fallback is diagnosable.
+        // Log invalid configured proxies so DIRECT fallback is diagnosable.
         console.warn('[proxy] persisted proxy settings are invalid; using direct networking')
       }
     },
@@ -222,7 +222,7 @@ export async function initializeReadyFoundation(): Promise<void> {
       startWslHostsPolicyLiveUpdates()
     })
   }
-  // Wait for profile-sidecar location, then defer potentially blocking OS-keyring probes past first paint (STA-5765).
+  // Wait for profile-sidecar location, then defer potentially blocking OS-keyring probes past first paint.
   scheduleSecretProtectionGapReport({
     dataFile: profile.dataFile,
     force: process.env.CERUDEN_ALWAYS_REPORT_SECRET_PROTECTION === '1',

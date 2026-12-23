@@ -23,7 +23,7 @@ import {
 import { RuntimeRpcCallError } from '../../../../runtime/rpc/calls/runtime-rpc-result'
 import { worktreeRemovalReplyTimeoutMs } from '../../../../../../shared/worktree/removal/archive-hook-removal-gate'
 
-/** Carry hostId across every removal transport: repoId::path alone repeats across hosts and cannot identify the confirmed copy (STA-4343). */
+/** Carry hostId across every removal transport: repoId::path alone repeats across hosts and cannot identify the confirmed copy. */
 export async function dispatchWorktreeRemoval(args: {
   worktreeId: string
   hostId: ExecutionHostId | undefined

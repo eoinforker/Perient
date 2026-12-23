@@ -72,7 +72,7 @@ describe('Update exit budget', () => {
     }
   )
 
-  // STA-21007: a multi-file extension save slower than the worker-store bound is not cut short, and
+  // A multi-file extension save slower than the worker-store bound is not cut short, and
   // still lands before the exit watchdog when teardown used its whole deadline first.
   it.each([
     ['darwin', 17_500],

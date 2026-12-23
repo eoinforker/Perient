@@ -18,7 +18,7 @@ export function relayRecordCreditBytes(line: string, utf8Bytes?: number): number
 
 /**
  * Validates the flow-control attach fields. Only `initialCreditBytes` opts an attach in: an
- * `attachmentId` alone tags the attach's events (STA-19116) and is never flow-controlled.
+ * `attachmentId` alone tags the attach's events and is never flow-controlled.
  * Returns undefined for any attach without credit.
  */
 export function readRelayFlowAttachOptions(

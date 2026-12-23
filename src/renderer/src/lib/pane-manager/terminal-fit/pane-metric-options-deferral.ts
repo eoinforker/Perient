@@ -108,7 +108,7 @@ function writePaneMetricOptions(
   }
 }
 
-/** Record actual weight transitions before writing so prev identifies bold-collapse poisoning/healing (STA-4042). */
+/** Record actual weight transitions before writing so prev identifies bold-collapse poisoning/healing. */
 function recordMetricWeightChange(
   pane: ManagedPane,
   key: 'fontWeight' | 'fontWeightBold',

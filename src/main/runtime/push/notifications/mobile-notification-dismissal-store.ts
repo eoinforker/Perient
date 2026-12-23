@@ -46,7 +46,7 @@ export class MobileNotificationDismissalStore {
   private retryTimer: ReturnType<typeof setTimeout> | undefined
   private retryDelayMs = 0
   private closed = false
-  // Notification ids need no secure writer; its synchronous Windows icacls froze windows per alert (STA-9692).
+  // Notification ids need no secure writer; its synchronous Windows icacls froze windows per alert.
   private readonly cache: KeyedJsonRowCache
 
   constructor(userDataPath: string) {

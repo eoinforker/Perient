@@ -165,7 +165,7 @@ export function RuntimePairingUrlGenerator({
       if (!result.available) {
         clearGeneratedUrls()
         if (mountedRef.current) {
-          // Prefer specific exposure guidance after widening failure, with generic fallback for other unavailable cases (STA-2370).
+          // Prefer specific exposure guidance after widening failure, with generic fallback for other unavailable cases.
           toast.error(
             result.guidance ??
               t(

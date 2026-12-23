@@ -232,7 +232,7 @@ import {
 // Removal imports both from here; the notifier lives apart so light callers skip this module.
 export { notifyWorktreesChanged }
 
-// Bound network fetches so Windows credential-manager GUI hangs cannot wedge creation (STA-1292).
+// Bound network fetches so Windows credential-manager GUI hangs cannot wedge creation.
 const CREATE_BASE_FALLBACK_FETCH_TIMEOUT_MS = 60_000
 // Deferred materialization also fetches outside the create path and needs the same hang bound.
 const DEFERRED_PUSH_TARGET_FETCH_TIMEOUT_MS = 60_000

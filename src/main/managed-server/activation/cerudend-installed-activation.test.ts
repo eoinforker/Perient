@@ -76,7 +76,7 @@ function scriptHost(host: FakeCerudendHost): void {
   }
 }
 
-// STA-21755: hashing the candidate used to run after the incumbent stop and throw on a
+// Hashing the candidate used to run after the incumbent stop and throw on a
 // launcher-less bundle, stranding the host with no serving cerudend until separate recovery.
 describe('activating a bundle whose build identity is unreadable', () => {
   it('refuses before the incumbent is stopped', async () => {

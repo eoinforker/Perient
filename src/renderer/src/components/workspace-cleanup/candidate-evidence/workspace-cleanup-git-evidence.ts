@@ -121,7 +121,7 @@ const mergedEvidenceCache = new WeakMap<
   { evidence: WorkspaceCleanupCandidate; merged: WorkspaceCleanupCandidate }
 >()
 
-/** Targeted evidence overrides broad-scan unknowns by host-qualified identity, never another host’s same-ID row (STA-4343). */
+/** Targeted evidence overrides broad-scan unknowns by host-qualified identity, never another host’s same-ID row. */
 export function applyWorkspaceCleanupGitEvidence(
   candidates: readonly WorkspaceCleanupCandidate[],
   evidenceByIdentity: ReadonlyMap<string, WorkspaceCleanupCandidate>

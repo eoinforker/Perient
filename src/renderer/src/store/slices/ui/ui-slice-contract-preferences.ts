@@ -222,7 +222,7 @@ export type UISliceSurfaces = {
 
 export type UISlicePersistence = {
   persistedUIReady: boolean
-  /** Last hydrated/flushed values; debounced persistence diffs here to write only this client’s edits (STA-5781). */
+  /** Last hydrated/flushed values; debounced persistence diffs here to write only this client’s edits. */
   persistedUIWriteBaseline: PersistedUIWriteBaseline | null
   /** Preserve local values during in-flight writes so echoes cannot revert newer flip-backs. */
   persistedUIWriteInFlightCounts: Partial<Record<keyof PersistedUIWriteBaseline, number>>

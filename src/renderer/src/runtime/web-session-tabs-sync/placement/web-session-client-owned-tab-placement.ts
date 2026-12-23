@@ -30,7 +30,7 @@ export type ClientOwnedPlacementInput = {
   rekeyedTabIds: ReadonlyMap<string, string>
   /** Explicit navigation intent (caller focus intent or 'follow'); the only focus authority. */
   intentTabId: string | null
-  // Reserved empty preview splits do not represent focus: fall back to the source still visible until the host browser lands (STA-5001).
+  // Reserved empty preview splits do not represent focus: fall back to the source still visible until the host browser lands.
   reservedEmptyGroupFallbackTabId: string | null
   currentActiveGroupId: string | null
   currentLayout: TabGroupLayoutNode | null

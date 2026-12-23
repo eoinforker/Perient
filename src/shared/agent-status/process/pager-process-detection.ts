@@ -1,5 +1,5 @@
 // A pager owning the foreground is a known non-agent: `claude --help | less` keeps the agent's name
-// in a retained shell title while the live process can never draw a composer (STA-14925).
+// in a retained shell title while the live process can never draw a composer.
 const PAGER_NAMES = new Set(['less', 'more', 'most', 'pg'])
 const PROCESS_EXTENSION_RE = /\.(?:exe|com|cmd|bat)$/i
 

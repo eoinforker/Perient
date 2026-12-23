@@ -141,7 +141,7 @@ export function ensureBrowserPageViewport(
     if (!root || existing.shell.parentElement === root) {
       return existing
     }
-    // Why: a remounted slot strands this shell after Electron destroys its detached guest (STA-3228).
+    // Why: a remounted slot strands this shell after Electron destroys its detached guest.
     disconnectScreencastFitObserver(browserPageId)
     retireViewportGuests(existing.shell)
     existing.shell.remove()

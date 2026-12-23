@@ -6,7 +6,7 @@ import { parseAppSshPtyId, toAppSshPtyId } from '../../../shared/remote-runtime/
 import { toSshExecutionHostId } from '../../../shared/execution-host/execution-host'
 import { normalizeManualRepoOrder } from '../../../shared/repository/manual-repo-order'
 
-/** Re-adoption must migrate every persisted id carrier together or reconnect/reattach resurrects dead target ids (STA-1468). Non-session carriers mutate in place and report changes for save scheduling. */
+/** Re-adoption must migrate every persisted id carrier together or reconnect/reattach resurrects dead target ids. Non-session carriers mutate in place and report changes for save scheduling. */
 
 function rewriteSshPtyId(ptyId: string, oldTargetId: string, newTargetId: string): string | null {
   const parsed = parseAppSshPtyId(ptyId)

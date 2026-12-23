@@ -38,7 +38,7 @@ export type StructuredWorktreeSweepRuntime = StructuredSessionSurfaceRuntime
 /** Reuse the PTY fence type; null means local for both, but absent is deliberately local here rather than all hosts to avoid closing other hosts' chats. */
 export type StructuredSessionHostFence = WorktreePtyHostFence
 
-/** Workspace ids omit host identity (STA-4343); compare executionHostId using the PTY sweep's resolved runtime/connection fence. */
+/** Workspace ids omit host identity; compare executionHostId using the PTY sweep's resolved runtime/connection fence. */
 export function structuredSessionTeardownHostId(
   fence: StructuredSessionHostFence
 ): ExecutionHostId {

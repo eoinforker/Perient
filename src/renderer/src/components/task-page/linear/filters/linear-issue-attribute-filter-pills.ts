@@ -60,7 +60,7 @@ export function linearIssueAttributeFilterPillLabels(
     labelNamesById: Map<string, string>
     statusOptions: readonly LinearIssueFilterGroupedOption[]
     labelOptions: readonly LinearIssueFilterGroupedOption[]
-    /** Recorded where the cap ran, not inferred from the ids it left behind (STA-5996). */
+    /** Recorded where the cap ran, not inferred from the ids it left behind. */
     statusTruncated: boolean
     labelsTruncated: boolean
   },

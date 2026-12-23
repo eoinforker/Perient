@@ -32,7 +32,7 @@ function getWorktreeSnapshot(worktreesByRepo: AppState['worktreesByRepo']): Work
     return cachedSnapshot
   }
 
-  // Deduplicate same-host create/fetch races in place (last wins) while retaining cross-host collisions (STA-4343).
+  // Deduplicate same-host create/fetch races in place (last wins) while retaining cross-host collisions.
   const allWorktrees: Worktree[] = []
   const worktreeMap = new Map<string, Worktree>()
   let duplicatesById: Map<string, Worktree[]> | null = null

@@ -37,7 +37,7 @@ const STALE_DAEMON_CWD_MARKERS = [
   'node-pty: daemon_cwd failed: ENOENT'
 ]
 
-// Thrown by ipc/pty.ts when a persisted pane owner can't be proven alive or dead (STA-3536).
+// Thrown by ipc/pty.ts when a persisted pane owner can't be proven alive or dead.
 const PANE_OWNER_UNVERIFIED_MARKER = 'terminal_pane_owner_unverified'
 
 // Main lost the pane to another connection twice in one attach, or an older host never retries.

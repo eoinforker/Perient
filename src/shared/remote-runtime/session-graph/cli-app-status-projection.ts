@@ -12,7 +12,7 @@ export function resolveDesktopWindowStatus(
     : undefined
 }
 
-// Remote status describes the target app: only available proves a live graph-owning renderer, distinguishing desktop from headless serve (STA-4792). Remote PID remains unknown.
+// Remote status describes the target app: only available proves a live graph-owning renderer, distinguishing desktop from headless serve. Remote PID remains unknown.
 export function projectRemoteAppStatus(status: RuntimeStatus): CliStatusResult['app'] {
   const desktopWindowStatus = resolveDesktopWindowStatus(status)
   return {

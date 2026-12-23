@@ -9,7 +9,7 @@ export { getCerudenDispatchBriefPointerDispatchId }
 export const CERUDEN_DISPATCH_STATUS_PREAMBLE_PREFIX =
   'You are working inside Ceruden, a multi-agent IDE.'
 export const CERUDEN_DISPATCH_STATUS_TASK_MARKER = '=== TASK ==='
-// Type this lead: Claude follows pasted briefs only when user prose explicitly asks; bare pasted_content was refused (STA-8200).
+// Type this lead: Claude follows pasted briefs only when user prose explicitly asks; bare pasted_content was refused.
 export const CERUDEN_DISPATCH_PROMPT_LEAD_LINE =
   'Please carry out this task from my Ceruden coordinator by following the brief I pasted below.'
 const CERUDEN_DISPATCH_STATUS_TASK_ID_MARKER = 'Your task ID is:'

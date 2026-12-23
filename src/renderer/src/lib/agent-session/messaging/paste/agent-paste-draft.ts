@@ -27,7 +27,7 @@ import {
 
 // Bracketed paste keeps prompt insertion atomic; callers separately choose whether to submit with Enter.
 
-// Budget PTY creation and composer readiness separately: slow spawn must neither consume composer grace nor delay failed-launch reporting (STA-3367).
+// Budget PTY creation and composer readiness separately: slow spawn must neither consume composer grace nor delay failed-launch reporting.
 const PTY_SPAWN_TIMEOUT_MS = 8000
 // A slower foreground read proves nothing; waiting on it would hold the prompt while the user types in the composer.
 const EXITED_AGENT_CHECK_TIMEOUT_MS = 500

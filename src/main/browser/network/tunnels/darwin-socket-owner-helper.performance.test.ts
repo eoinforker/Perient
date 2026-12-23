@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { isOwnDarwinConnection, retainDarwinSocketOwnerHelper } from './darwin-socket-owner-helper'
 import { useVouchingSocketOwnerHelper } from './darwin-socket-owner-helper.test-fixture'
 
-// STA-17768: macOS paired forwards and the browser SOCKS listener check every connection's owner
+// MacOS paired forwards and the browser SOCKS listener check every connection's owner
 // through one helper process held while a listener is open, not one spawn per connection.
 describe.skipIf(process.platform === 'win32')('macOS socket owner helper spawns', () => {
   let restore = async (): Promise<void> => {}
@@ -67,7 +67,7 @@ describe.skipIf(process.platform === 'win32')('macOS socket owner helper spawns'
     release()
     expect(spawns).toBe(1)
   })
-  // STA-18499: a lookup whose connection closed while it waited held its place and was scanned anyway.
+  // A lookup whose connection closed while it waited held its place and was scanned anyway.
   it.each([100, 1_000])(
     'scans none of %i lookups whose connections closed while queued, and answers the live one next',
     async (n) => {

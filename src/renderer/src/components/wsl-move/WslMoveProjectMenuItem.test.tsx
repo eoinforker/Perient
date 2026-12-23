@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// STA-25539: a right-click on a D: workspace asked main for the drive's mapping, which can launch a
+// A right-click on a D: workspace asked main for the drive's mapping, which can launch a
 // drive classifier, on machines with no WSL host at all.
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'

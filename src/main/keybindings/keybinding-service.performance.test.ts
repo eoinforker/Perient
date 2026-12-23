@@ -1,4 +1,4 @@
-// Perf contract for #58840 (STA-20371): key events reuse one masked dispatch map while the saved
+// Perf contract for #58840: key events reuse one masked dispatch map while the saved
 // overrides and the feature gates are unchanged, and a rebind or gate flip replaces it.
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'

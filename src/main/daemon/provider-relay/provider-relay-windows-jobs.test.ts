@@ -80,7 +80,7 @@ const flushMicrotasks = async (): Promise<void> => {
 }
 
 describe('Windows relay job lifetime', () => {
-  // STA-20816: natural exit must release immediately, before any app collects it or the daemon stops.
+  // Natural exit must release immediately, before any app collects it or the daemon stops.
   it('releases the job at the root exit without waiting for retirement or daemon stop', async () => {
     const { relay, relays, jobs, job, managed, exited } = makeHarness()
     jobs.adopt('r1', job, managed, () => {})

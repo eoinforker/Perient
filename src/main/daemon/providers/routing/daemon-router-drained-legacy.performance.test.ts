@@ -132,7 +132,7 @@ describe('DaemonPtyRouter drained legacy daemon retirement contract', () => {
     vi.spyOn(process, 'platform', 'get').mockReturnValue('linux')
   })
 
-  // STA-19717: retain unknown owners until the host can prove their process incarnation exited.
+  // Retain unknown owners until the host can prove their process incarnation exited.
   it('retains unretired Windows generations across every automatic retirement entry point', async () => {
     vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
     vi.useFakeTimers()

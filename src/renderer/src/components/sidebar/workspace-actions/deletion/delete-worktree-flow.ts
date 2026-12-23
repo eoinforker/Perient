@@ -78,7 +78,7 @@ export function runWorktreeDelete(worktreeId: string, options: WorktreeDeleteOpt
     // Metadata-only forgetting cannot fail on registered lineage children, so skip their removal warning.
     state.openModal('forget-ssh-workspace', {
       worktreeId,
-      // Why (STA-11912): a same-id replacement must not inherit this confirmation.
+      // Why: a same-id replacement must not inherit this confirmation.
       worktreeDeleteIdentities: toWorktreeDeleteIdentities([target]),
       displayName: target.displayName,
       resolution: sshResolution

@@ -111,7 +111,7 @@ describe('checkWorkspaceLayoutRules', () => {
     expect(rules(getDefaultWorkspaceSession())).toEqual([])
   })
 
-  // STA-9417: the activation sweep minted a second tab for a terminal the split already shows.
+  // The activation sweep minted a second tab for a terminal the split already shows.
   it('flags a terminal shown in two panes', () => {
     const state = session([
       {
@@ -138,7 +138,7 @@ describe('checkWorkspaceLayoutRules', () => {
     expect(rules(state)).toEqual([])
   })
 
-  // STA-9259: a dragged-out pane stayed in its source tab.
+  // A dragged-out pane stayed in its source tab.
   it('flags a pane in two tabs', () => {
     const state = session([
       {

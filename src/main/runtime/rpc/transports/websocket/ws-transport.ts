@@ -38,7 +38,7 @@ const WEBSOCKET_TRANSPORT_MAX_TCP_CONNECTIONS = WEBSOCKET_TRANSPORT_MAX_CONNECTI
 
 const PRE_AUTH_TIMEOUT_MS = 10_000
 
-// Background phones leave half-opens without FIN; 15s probes plus consecutive misses bound ~2h OS cleanup to ~60s (STA-3320).
+// Background phones leave half-opens without FIN; 15s probes plus consecutive misses bound ~2h OS cleanup to ~60s.
 const HEARTBEAT_INTERVAL_MS = 15_000
 
 export type WebSocketTransportOptions = {
@@ -54,7 +54,7 @@ export type WebSocketTransportOptions = {
   staticRoot?: string
   // Source-address policy checked at TCP accept; absent admits every source.
   sourceGuard?: WebSocketSourceGuard
-  // Retry persisted fallback first so previously paired endpoints remain reachable (STA-1511).
+  // Retry persisted fallback first so previously paired endpoints remain reachable.
   fallbackPort?: number
   // Explicit serve pins precede stale fallbacks (#8535); defaults retain fallback-first for pairings.
   preferPinnedPort?: boolean
@@ -165,7 +165,7 @@ export class WebSocketTransport implements RpcTransport {
     return this.port
   }
 
-  // Expose actual bound interface to verify loopback versus all-interface scope (STA-2370).
+  // Expose actual bound interface to verify loopback versus all-interface scope.
   get resolvedHost(): string | null {
     const addr = this.httpServer?.address()
     return addr && typeof addr === 'object' ? addr.address : null

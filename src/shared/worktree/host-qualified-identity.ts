@@ -44,7 +44,7 @@ export function spawnWorktreeTarget(
     : undefined
 }
 
-/** Separate copies of the same repoId::path on different hosts (STA-4343). Unqualified rows keep a separate bucket because their host is unproven. */
+/** Separate copies of the same repoId::path on different hosts. Unqualified rows keep a separate bucket because their host is unproven. */
 export function getWorktreeHostIdentity(
   worktree: Pick<Worktree, 'id' | 'hostId'>
 ): HostScopedWorktreeKey {

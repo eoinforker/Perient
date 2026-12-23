@@ -27,7 +27,7 @@ export function getWorkspaceCleanupCandidateHostId(
   )
 }
 
-/** Require proven host ownership for removal. Old unqualified rows return null and must fail closed; guessing can delete another host’s uncommitted work (STA-4343). */
+/** Require proven host ownership for removal. Old unqualified rows return null and must fail closed; guessing can delete another host’s uncommitted work. */
 export function resolveWorkspaceCleanupRemovalHostId(
   candidate: WorkspaceCleanupHostFacts
 ): ExecutionHostId | null {

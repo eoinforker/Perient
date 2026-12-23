@@ -73,7 +73,7 @@ export function bindModelRestoreNeededSubscription(
       unhideCoverage.handleUnhideRestoreBackpressure(session, event, previousDropEpisode)
       return
     }
-    // Ground the pen at the proven gap: lost resets can leak bold into later cells (STA-4042). Skip flood markers because snapshot replay already grounds them.
+    // Ground the pen at the proven gap: lost resets can leak bold into later cells. Skip flood markers because snapshot replay already grounds them.
     session.streamPosition.invalidate({ grounded: true })
     session.writePtyOutputToXterm(RESET_AFTER_BYTE_GAP, true)
     // Capture restore state before marking synchronously starts one; a mid-restore drop needs a newer snapshot.

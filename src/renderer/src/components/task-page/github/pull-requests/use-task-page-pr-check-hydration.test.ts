@@ -82,7 +82,7 @@ it('restores checks when the list replaces a row that had them', async () => {
   expect(fetchPRChecks).toHaveBeenCalledTimes(1)
 })
 
-// STA-20677: same-head CI status changes; a replay past the checks TTL must re-read, not restore stale green.
+// Same-head CI status changes; a replay past the checks TTL must re-read, not restore stale green.
 it('re-reads instead of replaying a stored summary older than the checks TTL', async () => {
   const realNow = Date.now.bind(Date)
   let clockSkewMs = 0
@@ -116,7 +116,7 @@ it('re-reads an empty summary after the empty-list TTL instead of the full check
   expect(fetchPRChecks).toHaveBeenCalledTimes(2)
 })
 
-// STA-20855: preserve the original cache fetchedAt so a legacy cache hit does not restart the 60s replay TTL.
+// Preserve the original cache fetchedAt so a legacy cache hit does not restart the 60s replay TTL.
 it('preserves aged checksCache fetchedAt instead of extending replay TTL to 120s', async () => {
   const realNow = Date.now.bind(Date)
   let clockSkewMs = 0

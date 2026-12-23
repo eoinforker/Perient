@@ -33,7 +33,7 @@ export function countActivityUnread(source: ActivityUnreadCountSource, now = Dat
         count += 1
       }
     }
-    // Session-boundary idle connects (STA-3386) and monitoring snapshots create no unread events, so counting either would leave a badge with no row to clear.
+    // Session-boundary idle connects and monitoring snapshots create no unread events, so counting either would leave a badge with no row to clear.
     if (
       (isHistoricalActivityState(entry.state) ||
         (live && freshActivityLiveAgentState(entry, now) === 'working')) &&

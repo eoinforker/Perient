@@ -136,7 +136,7 @@ describe('local browser WebRTC coalesced probe timeouts and sibling recovery (ST
     expect(siblingTab.getWebRTCIPHandlingPolicy()).toBe('default')
 
     // 1. tabA starts baseline P1 at t=0; tabB joins P1 at t=4s. At t=5s tabA times out ->
-    // siblingTab & tabA fence (STA-21631), while tabB unlocks immediately when P1 resolves DIRECT at t=5.1s.
+    // siblingTab & tabA fence, while tabB unlocks immediately when P1 resolves DIRECT at t=5.1s.
     let callerBProbeCount = 0
     const baselineResolvers = queueUrlResolvers(localSession, PROXY_PROBE_URL, (url) => {
       if (url === 'https://caller-b.example.com/') {

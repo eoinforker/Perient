@@ -222,7 +222,7 @@ describe('Droid managed hooks', () => {
     expect(managedEvents(effectiveHooks(legacyPath))).toEqual(EVENTS)
   })
 
-  // STA-17696: installing and removing Ceruden hooks must preserve unrelated and composite user commands.
+  // Installing and removing Ceruden hooks must preserve unrelated and composite user commands.
   it.each(['hooks.json', 'hooks/hooks.json'] as const)(
     'preserves composite and user-maintained commands referencing the Ceruden hook in %s',
     async (relativeHooksFile) => {
@@ -296,7 +296,7 @@ describe('Droid managed hooks', () => {
     expect(matches(`team-powershell.exe -NoProfile -EncodedCommand ${encoded}`)).toBe(false)
   })
 
-  // STA-17697: remote install must preserve simultaneous user edits to hooks.json and settings.json.
+  // Remote install must preserve simultaneous user edits to hooks.json and settings.json.
   it('re-merges onto a simultaneous user edit to remote hooks.json instead of overwriting it', async () => {
     writeFileSync(settingsPath, JSON.stringify({ hooks: { PreToolUse: USER_GUARD } }))
     writeFileSync(hooksPath, JSON.stringify({ Stop: USER_STOP }))

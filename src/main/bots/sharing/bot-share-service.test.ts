@@ -35,7 +35,7 @@ afterEach(async () => {
   await rm(root, { recursive: true, force: true })
 })
 
-// STA-16989: an older pick that finished late replaced the newer pick's preview, which then expired.
+// An older pick that finished late replaced the newer pick's preview, which then expired.
 it("never lets an older build's preview replace the newer one's", async () => {
   const bot = makeTestBot({ id: '3f2b6c1e-8d4a-4b7e-9c1f-5a6d7e8f9a0b', name: 'Release notes' })
   const home = join(root, 'home')

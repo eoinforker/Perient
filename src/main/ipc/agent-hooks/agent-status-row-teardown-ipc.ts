@@ -55,7 +55,7 @@ export function registerAgentStatusRowTeardownIpcHandlers(ipc: AgentStatusNotify
       return
     }
     try {
-      // Confirmed process exit must clear latches with the row (STA-4612).
+      // Confirmed process exit must clear latches with the row.
       reconcilePaneExit(paneKey)
       clearMigrationUnsupportedPtysForPaneKey(paneKey)
     } catch (err) {

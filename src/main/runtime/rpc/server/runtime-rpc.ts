@@ -89,7 +89,7 @@ export class CerudenRuntimeRpcServer extends RuntimeRpcMobilePairing {
 
   async stop(): Promise<void> {
     this.stopFollowingSharing()
-    // Fence new exposure and await pending rebind before snapshotting transports, or late wide listeners can leak into cleared arrays (STA-2370).
+    // Fence new exposure and await pending rebind before snapshotting transports, or late wide listeners can leak into cleared arrays.
     this.stopping = true
     const pendingExposure = this.networkExposurePromise
     if (pendingExposure) {

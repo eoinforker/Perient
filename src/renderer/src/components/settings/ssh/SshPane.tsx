@@ -333,7 +333,7 @@ export function SshPane({ addTargetIntentSignal }: SshPaneProps): React.JSX.Elem
         }}
       />
 
-      {/* Use a modal to keep long-list forms in the viewport (STA-3067). */}
+      {/* Use a modal to keep long-list forms in the viewport. */}
       <SshTargetForm
         open={showForm}
         editingId={editingId}

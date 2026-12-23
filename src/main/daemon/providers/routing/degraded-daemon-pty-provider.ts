@@ -258,7 +258,7 @@ export class DegradedDaemonPtyProvider implements IPtyProvider {
     )
   }
 
-  // Forward daemon endpoint failures so every affected pane can recover (STA-2373).
+  // Forward daemon endpoint failures so every affected pane can recover.
   onWriteUnavailable(callback: (payload: { id: string }) => void): () => void {
     return combineUnsubscribes(
       this.allDaemonAdapters().map((adapter) => adapter.onWriteUnavailable(callback))

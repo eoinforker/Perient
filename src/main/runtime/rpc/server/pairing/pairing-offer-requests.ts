@@ -136,7 +136,7 @@ export async function requestRuntimePairingOffer(
   if (!ip) {
     return noPairingAddress(server, 'runtime')
   }
-  // Widen before advertising remote reach; this-computer intent must not trigger the irreversible widening (STA-2370).
+  // Widen before advertising remote reach; this-computer intent must not trigger the irreversible widening.
   const thisComputerOnly = servesThisComputerOnly(args.reach, ip)
   if (!thisComputerOnly) {
     try {

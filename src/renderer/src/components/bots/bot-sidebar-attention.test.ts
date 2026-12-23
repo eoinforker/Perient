@@ -1,4 +1,4 @@
-// The keyed attention reader (STA-18283) must always agree with reading every watched workspace.
+// The keyed attention reader must always agree with reading every watched workspace.
 import { expect, it } from 'vitest'
 import { useAppStore } from '@/store'
 import { chatPaneKey } from '../../../../shared/agent-session/view/structured-agent-session-projection'
@@ -99,7 +99,7 @@ it('agrees with a full read after every kind of write', () => {
   useAppStore.setState({ browserTabsByWorktree: {} })
   expect(expectFullRead()).not.toContain('wt-0')
 
-  // The browser writers a navigation runs (STA-18521), then the workspace closes.
+  // The browser writers a navigation runs, then the workspace closes.
   watched = [...ids, 'wt-x']
   const page = buildBrowserPage('ws-0', 'wt-0', 'https://example.com', 'Example')
   const browserWorkspace = buildWorkspaceFromPage('ws-0', 'wt-0', page, [page.id])
@@ -135,7 +135,7 @@ it('agrees with a full read after every kind of write', () => {
   useAppStore.setState({ browserTabsByWorktree: {}, browserPagesByWorkspace: {} })
   expect(expectFullRead()).not.toContain('wt-0')
 
-  // Combined pane and tab title writes (STA-18523), including the tab that moved to wt-4.
+  // Combined pane and tab title writes, including the tab that moved to wt-4.
   const titles = useAppStore.getState()
   titles.setRuntimePaneTitle('tab-wt-2', 1, '⠋ Claude Code', { alsoTabTitle: true })
   expectFullRead()

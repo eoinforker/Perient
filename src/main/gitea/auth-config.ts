@@ -63,8 +63,8 @@ function sameHostname(configuredUrl: string, repoApiBaseUrl: string): boolean {
  * CERUDEN_GITEA_API_BASE_URL keeps its documented process-wide reach for uninferable
  * remotes; the Settings server URL only reroutes same-host repos whose SSH/scp
  * remote could not state scheme, port, or subpath, so neither a repo on another
- * host (STA-21656) nor an explicit HTTP(S) remote of a colocated instance on the
- * same hostname (STA-21868) is read from or written to through the configured
+ * host nor an explicit HTTP(S) remote of a colocated instance on the
+ * same hostname is read from or written to through the configured
  * server.
  */
 export function giteaApiBaseUrlForRepo(repo: {

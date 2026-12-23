@@ -1,5 +1,5 @@
 /** Chained mobile pairing offers minted on behalf of an already-paired caller (a relayed phone or
- *  a paired desktop). Never widens the listener (STA-2370); revoking the caller revokes the offer. */
+ *  a paired desktop). Never widens the listener; revoking the caller revokes the offer. */
 import type {
   DelegatedPhoneServerOfferParams,
   DelegatedPhoneServerOfferResult
@@ -110,7 +110,7 @@ async function createChainedMobileOffer(
   },
   lookup?: DefaultRouteInterfaceLookup
 ): Promise<PairedDesktopMobileOfferResult> {
-  // STA-2370: never widen for a chained offer. A direct route only when the listener already answers off this host.
+  // Never widen for a chained offer. A direct route only when the listener already answers off this host.
   const bound = server.getBoundWebSocketHost()
   const address =
     bound !== null && pinnedListenerAddress(bound) !== null

@@ -79,7 +79,7 @@ export async function runTerminalJsonSubscription(args: TerminalSubscriptionArgs
     serialized: serialized?.data,
     oscLinks: serialized?.oscLinks,
     cwd: serialized?.cwd,
-    // Unsized empty snapshots must report the upcoming fit dimensions or mobile rearms its fit loop (STA-3337).
+    // Unsized empty snapshots must report the upcoming fit dimensions or mobile rearms its fit loop.
     cols: serialized?.cols ?? size?.cols ?? params.viewport?.cols,
     rows: serialized?.rows ?? size?.rows ?? params.viewport?.rows,
     displayMode,

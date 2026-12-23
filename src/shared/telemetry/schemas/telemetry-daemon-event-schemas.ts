@@ -131,7 +131,7 @@ export const daemonPtyCwdDenialCaptureSchema = lazyZodSchema(() =>
     .strict()
 )
 
-// Count notice exposure/action/restart outcome against daemon_pty_cwd_denied incidence (STA-7948).
+// Count notice exposure/action/restart outcome against daemon_pty_cwd_denied incidence.
 export const daemonFolderAccessNoticeSchema = lazyZodSchema(() =>
   z
     .object({

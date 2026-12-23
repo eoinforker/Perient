@@ -161,7 +161,7 @@ function lazyWaitText(readWaitText: () => string): () => string {
  *  agent, the same fallback `nameOnlyIdleNeedsCorroboration` uses. Why: an adopted pane, or a Claude
  *  run through a command Ceruden does not recognize, is identified by its title alone; without this the
  *  title required corroboration while the paint check fell back to any visible byte, so a printing
- *  preexec hook could still settle it before the composer existed (STA-14925).
+ *  preexec hook could still settle it before the composer existed.
  *
  *  Why only a positively interactive title: a shell title is retained from the command's start, so
  *  `claude --help | less` or `claude -p …` keeps Claude's name while the live process (a pager, a
@@ -170,7 +170,7 @@ function lazyWaitText(readWaitText: () => string): () => string {
  *  print or informational flag) and the quiet foreground, where a poll has read it, to be something
  *  other than a known non-agent such as a pager. Otherwise the pane keeps the any-visible-byte rule,
  *  as before. Not covered: a title whose tokens name a second agent (`claude --resume codex`), which
- *  the title policy attributes to that agent (STA-14961). */
+ *  the title policy attributes to that agent. */
 function paintAgent(
   agent: TuiAgent | null,
   title: string | null | undefined,

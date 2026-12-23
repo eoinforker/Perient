@@ -7,7 +7,7 @@ import { agentJournalSubmissionKey } from '../../shared/agent-session/journal/ag
 import { structuredAgentTurnAnchors } from '../../shared/native-chat/transcript/turns/native-chat-turn-membership'
 import { isRootTurnRecord, isRootUserMessage, turnMessages } from './bot-turn-messages'
 
-// The per-turn scan this replaced (STA-18015), kept as the oracle.
+// The per-turn scan this replaced, kept as the oracle.
 function scannedTurnMessages(
   items: readonly AgentJournalRenderItem[],
   submissions: readonly AgentJournalSubmission[],

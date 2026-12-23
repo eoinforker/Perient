@@ -24,7 +24,7 @@ export type RetiredTerminalTabSweepActions = Pick<
 export type RetiredTerminalTabSweepState = AgentStatusTabPrefixDropState &
   Pick<AppState, 'paneForegroundAgentByPaneKey'>
 
-/** Shared retirement sweep prevents divergent cleanup (STA-4593); not full closeTab parity: callers still own other pane maps. Run after tabsByWorktree removal so completed-orphan detection works. */
+/** Shared retirement sweep prevents divergent cleanup; not full closeTab parity: callers still own other pane maps. Run after tabsByWorktree removal so completed-orphan detection works. */
 export function sweepRetiredTerminalTabState(
   actions: RetiredTerminalTabSweepActions,
   tabId: string,

@@ -31,7 +31,7 @@ function Sidebar() {
   return useRightSidebarBotActivityItems({ rightSidebarOpen: true }).botBadgeSource
 }
 
-// STA-30094: each layout-effect correction blocks paint and repeats the tab projection.
+// Each layout-effect correction blocks paint and repeats the tab projection.
 it('projects both counts once per warm visit, including a return after an inactive change', async () => {
   await RightSidebarBotBadgeSource.load()
   const view = render(<Sidebar />)

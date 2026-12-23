@@ -1,6 +1,6 @@
 // Guards STA-18283 (follow-up to #48722): a bot list's folded-history attention re-reads only the
 // workspaces a store write changed, so an agent status update outside the list reads none of them.
-// STA-18521 / STA-18523: a browser navigation or a combined terminal title write elsewhere costs the
+// A browser navigation or a combined terminal title write elsewhere costs the
 // reader nothing per other workspace, however many browser workspaces or tab buckets exist.
 import { beforeEach, expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store'

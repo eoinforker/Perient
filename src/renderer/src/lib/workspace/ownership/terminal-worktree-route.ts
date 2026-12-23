@@ -181,7 +181,7 @@ function resolveFloatingScopeOwnership(
   if (runtimeEnvironmentIdUnlessTwin(state, worktreeId)) {
     return ownershipForRuntimeEnvironmentId(runtimeEnvironmentId)
   }
-  // Focused-runtime/web-server guesses can flip during hydration without real owner evidence, stranding local PTYs (STA-2639).
+  // Focused-runtime/web-server guesses can flip during hydration without real owner evidence, stranding local PTYs.
   return LOCAL_OR_SSH_TERMINAL_HOST
 }
 

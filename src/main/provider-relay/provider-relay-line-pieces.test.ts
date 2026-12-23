@@ -1,4 +1,4 @@
-// STA-19116: a timed-out attach's stray remainder of a split record must never join (or be read as)
+// A timed-out attach's stray remainder of a split record must never join (or be read as)
 // the next attach's line. A daemon that echoes the attach ID tags its pieces; one that doesn't
 // (an older daemon) keeps today's joining, and an untagged piece is never dropped.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

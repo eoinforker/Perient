@@ -52,7 +52,7 @@ export function LinearFacetCoverageNotice({
   options: readonly { key: string; ids: readonly string[] }[]
   selectedIds: readonly string[]
   max: number
-  /** Recorded where the cap ran, not inferred from the ids it left behind (STA-5996). */
+  /** Recorded where the cap ran, not inferred from the ids it left behind. */
   truncated: boolean
 }): React.JSX.Element | null {
   const t = useTranslate()
