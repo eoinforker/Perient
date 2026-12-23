@@ -197,7 +197,8 @@ export function CrashReportDialogSurface({
         onOpenChange(true)
       }}
     >
-      <DialogContent size="form" busy={submitting}>
+      {/* Can open over first-run setup, which sits above the usual dialog layer. */}
+      <DialogContent size="form" busy={submitting} overlayClassName="z-[120]" className="z-[130]">
         <DialogHeader>
           <DialogTitle>{getDialogTitle(report, t)}</DialogTitle>
           <DialogDescription>{getDialogDescription(report, t)}</DialogDescription>
