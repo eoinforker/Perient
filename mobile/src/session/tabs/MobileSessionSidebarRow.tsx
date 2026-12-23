@@ -82,7 +82,7 @@ export function SidebarRow({
                 onClose()
               }}
             >
-              <X size={13} color={colors.textMuted} strokeWidth={2.2} />
+              <X size={15} color={colors.textMuted} strokeWidth={2.2} />
             </Pressable>
           ) : opensPage ? (
             <View style={sidebarRowStyles.close}>
