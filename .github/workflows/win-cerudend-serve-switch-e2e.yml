@@ -8,10 +8,8 @@ on:
     paths:
       - 'src/main/daemon/**'
       - '!src/main/daemon/**/*.test.ts'
-      - '!src/main/daemon/emulation/testing/serialize-grid-roundtrip.ts'
       - '!src/main/daemon/pty-subprocess/testing/mock-descendant-sweep.ts'
       - '!src/main/daemon/executable-host/windows/testing/daemon-host-relocation.test-fixture.ts'
-      - '!src/main/daemon/endpoint/publication/testing/daemon-endpoint-reachability-test-harness.ts'
       # D7 packages production entries; the unit jobs own these test roots.
       - 'src/main/cerudend/**'
       - '!src/main/cerudend/**/*.test.ts'
