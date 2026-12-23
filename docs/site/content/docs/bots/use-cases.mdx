@@ -34,11 +34,11 @@ Jump to a job:
 - [More templates](#more-templates)
 
 <ImagePlaceholder
-  src="/docs/bots/use-cases-hero.webp"
-  width={1600}
-  height={1002}
-  alt="Ceruden window with the demo bot Scout. The chat shows a new Linear bug, two workers it started, and a pull request it linked. The right panel shows the bug as item 41 under Needs you, asking whether to ship the fix behind a flag or to everyone."
-  caption="Scout picked up a Linear bug, reproduced it, had a worker fix it in its own worktree, and now asks how to ship. Demo data."
+  src="/docs/app/bots.webp"
+  width={1800}
+  height={1125}
+  alt="A bot called Bug triage reports three new bugs and asks whether to ship a fix."
+  caption="Bug triage reports what came in overnight and asks before it ships. Demo data."
 />
 
 ## Before you start
@@ -55,14 +55,6 @@ Jump to a job:
 - **What the bot does.** It starts a worker in a new git worktree that reproduces the bug and writes down the steps, then finds where it starts. It asks before it writes a fix. Once you agree, a worker fixes it, runs the tests and opens a pull request with your git login.
 - **What comes back.** A reply in the Slack thread: the cause, the test result and the pull request.
 - **Where you step in.** The "Start a fix?" question waits under **Needs you**. When the pull request is up, review it as you would any other. To look closer, open the worker from under the bot in Ceruden's sidebar: you land in its worktree with the editor, terminal and browser.
-
-<ImagePlaceholder
-  src="/docs/bots/open-in-ceruden.webp"
-  width={1960}
-  height={562}
-  alt="Left: Scout's Home chat with three workers, each on its own branch, two done and one running. Right: a Slack thread in #eng where Maya asks Scout about a Safari checkout bug and Scout replies that the fix is in acme/web#1287, followed by an Open this thread in Ceruden link."
-  caption="Workers run in their own worktrees. The Slack thread links back to the same conversation in Ceruden. Demo data."
-/>
 
 In Slack, look for the **Open this thread in Ceruden** link in the thread. It opens the same conversation in Ceruden.
 
