@@ -69,6 +69,28 @@
       "privacySecurity": "Privacidad y seguridad",
       "usageAccounts": "Uso y cuentas"
     },
+    "cli": {
+      "installDescription": {
+        "darwin": "Registra `ceru` en /usr/local/bin.",
+        "linux": "Registra `ceru` en ~/.local/bin.",
+        "win32": "Registra `ceru` en el PATH de tu usuario."
+      }
+    },
+    "projectWalls": {
+      "title": "Colores del proyecto detrás de los paneles",
+      "description": "Muestra el fondo de cada proyecto alrededor de su espacio de trabajo para distinguirlos de un vistazo.",
+      "keywordWall": "fondo"
+    },
+    "faceStyle": {
+      "animals": "Animales",
+      "marks": "Marcas",
+      "title": "Caras",
+      "description": "Cómo se dibujan tus bots y tú en la app. Los proyectos son carpetas y los espacios de trabajo tienen sus propias marcas.",
+      "keywordAvatar": "avatar",
+      "keywordAnimals": "animales",
+      "shapes": "Formas",
+      "keywordShapes": "formas"
+    },
     "chat": {
       "permissionsAgentsLink": "Configuración → Agentes",
       "permissionsTitle": "Permisos para chats nuevos",
@@ -322,7 +344,8 @@
           "tooBig": "La imagen debe tener como máximo {{max}}×{{max}} píxeles.",
           "undecodable": "No se pudo decodificar la imagen seleccionada.",
           "saveFailed": "No se pudo guardar el icono personalizado."
-        }
+        },
+        "nightKeyword": "noche"
       },
       "uiZoom": {
         "zoomOut": "Alejar",
@@ -716,6 +739,9 @@
       "search": {
         "region": "región",
         "group": "grupo"
+      },
+      "codex": {
+        "emptySignedOut": "Agrega una cuenta para usar Codex en {{value0}}."
       }
     },
     "sourceControl": {
@@ -765,7 +791,21 @@
         "passphraseRequired": "No se puede analizar la clave privada: se detectó una clave privada OpenSSH cifrada, pero no se proporcionó la frase de contraseña",
         "permissionDenied": "Permiso denegado",
         "permissionDeniedPublickey": "Permiso denegado (publickey)"
-      }
+      },
+      "loadFailed": "No se pudieron cargar los hosts SSH",
+      "updated": "Host actualizado",
+      "added": "Host agregado",
+      "saveFailed": "No se pudo guardar el host",
+      "removed": "Host quitado",
+      "removeFailed": "No se pudo quitar el host",
+      "search": {
+        "add": "Agregar host SSH",
+        "test": "Comprueba que Ceruden puede conectarse a un host SSH."
+      },
+      "removeTitle": "Quitar host SSH",
+      "removeDescription": "Esto quita el host de Ceruden y cierra los terminales que se estén ejecutando en él.",
+      "empty": "Aún no hay hosts SSH. Agrega uno para ejecutar agentes en otro equipo.",
+      "host": "Host SSH"
     },
     "mcp": {
       "workspace": "Espacio de trabajo",
@@ -925,7 +965,8 @@
       "keywordSkills": "skills",
       "keywordShare": "compartir",
       "botsOff": "Activa los bots para ver los enlaces de bots que has publicado.",
-      "openBots": "Abrir Bots"
+      "openBots": "Abrir Bots",
+      "notOpenYet": "Compartir aún no está disponible. Los enlaces públicos necesitan una cuenta de Ceruden, y las cuentas llegarán más adelante."
     },
     "breadcrumb": {
       "back": "Volver a {{label}}",
@@ -1922,7 +1963,52 @@
         "mcp": "mcp",
         "protocol": "protocolo de contexto de modelo",
         "tools": "herramientas",
-        "servers": "servidores"
+        "servers": "servidores",
+        "approvals": "aprobaciones",
+        "permissions": "permisos"
+      },
+      "approvals": {
+        "read": "Consultar",
+        "readLine": "Buscar, listar y abrir.",
+        "write": "Hacer cambios",
+        "writeLine": "Crear y editar. Incluye todo lo que Ceruden no sepa clasificar.",
+        "destructive": "Eliminar",
+        "destructiveLine": "Quitar, archivar y revocar.",
+        "send": "Contactar con otras personas",
+        "sendLine": "Enviar, publicar e invitar.",
+        "yourAgents": "Tus agentes",
+        "aBot": "Un bot",
+        "outcome": {
+          "allowed": "Permitido",
+          "approved": "Lo permitiste",
+          "blocked": "Bloqueado",
+          "denied": "Dijiste que no",
+          "asked": "Te preguntó"
+        },
+        "allow": "Permitir",
+        "ask": "Preguntarme",
+        "block": "Bloquear",
+        "wants": "{{agent}} quiere ejecutar {{action}} en {{app}}",
+        "sends": "Qué enviará",
+        "once": "Permitir una vez",
+        "hour": "Permitir durante una hora",
+        "always": "Permitir siempre",
+        "no": "No permitir",
+        "activity": "Actividad reciente",
+        "intact": "Las {{count}} entradas son correctas. No se editó ni se quitó nada.",
+        "tampered": "El registro se modificó fuera de Ceruden a partir de la entrada {{entry}}.",
+        "checkRecord": "Comprobar el registro",
+        "title": "Aprobaciones",
+        "aServer": "un servidor",
+        "everyone": "Todos los agentes",
+        "ruleLine": "{{agent}} en {{app}}",
+        "ruleUntil": "{{agent}} en {{app}}, hasta {{time}}",
+        "waiting": "Esperándote",
+        "rules": "Tus respuestas guardadas",
+        "switch": "Consultarme primero",
+        "switchLine": "Ceruden retiene la llamada de un agente a un servidor hasta que respondes y guarda un registro de cada una.",
+        "unchecked": "Sin cubrir: {{servers}}. Los agentes se conectan a ellos directamente, así que Ceruden no puede retener sus llamadas. En un servidor de comandos, activa “Compartir un proceso entre agentes”.",
+        "remove": "Quitar"
       }
     },
     "pairedServerAccess": {
@@ -5034,7 +5120,9 @@
           "statusDownloaded": "Actualización lista para instalar",
           "statusError": "Error de actualización"
         },
-        "2d6c3703a9": "Tus sesiones de terminal y la mayoría de los chats no se interrumpirán durante la actualización."
+        "2d6c3703a9": "Tus sesiones de terminal y la mayoría de los chats no se interrumpirán durante la actualización.",
+        "macManualUpdate": "Descárgala y reemplaza Ceruden en Aplicaciones. Tu configuración y tus sesiones se conservan.",
+        "macManualDownload": "Descargar"
       },
       "WorktreeJumpPalette": {
         "ac037cfac2": "Mover",
@@ -8223,6 +8311,10 @@
           "linkedWorkspaceWarning_many": "También se eliminarán de Ceruden {{count}} espacios de trabajo de este proyecto.",
           "openTerminalWarning_one": "Se cerrará {{count}} terminal abierto en este proyecto.",
           "openTerminalWarning_other": "Se cerrarán {{count}} terminales abiertos en este proyecto.",
+          "vmKept": "Esto solo quita {{name}} de Ceruden. Su VM sigue en ejecución, así que elimínala en tu proveedor cuando termines.",
+          "vmDeleted": "Esto quita {{name}} de Ceruden y elimina su VM y los archivos que contiene. Antes, haz push de todo lo que quieras conservar.",
+          "vmMayBeDeleted": "Esto quita {{name}} de Ceruden y puede eliminar su VM y los archivos que contiene. Antes, haz push de todo lo que quieras conservar.",
+          "removeProject": "¿Quitar proyecto?",
           "openTerminalWarning_many": "Se cerrarán {{count}} terminales abiertos en este proyecto."
         },
         "SetupGuideSidebarEntry": {
@@ -8279,7 +8371,12 @@
           "updateFirstDescription": "La nueva versión {{version}} ya está disponible y quizá ya lo solucione.",
           "sendAnyway": "Enviar de todos modos",
           "updateFirstStopped": "La actualización no se completó.",
-          "updateFirstTextKept": "Tu texto seguirá aquí la próxima vez que envíes comentarios."
+          "updateFirstTextKept": "Tu texto seguirá aquí la próxima vez que envíes comentarios.",
+          "issueCopied": "Tu texto era demasiado largo para un enlace, así que está en el portapapeles. Pégalo en el issue.",
+          "issueOpenFailed": "No se pudo abrir GitHub. Tu texto sigue aquí.",
+          "issueDescription": "Cuéntanos qué falla o qué deberíamos crear después. Se abre como un issue público de GitHub que puedes revisar, completar con capturas y publicar.",
+          "browseIssues": "Ver issues",
+          "continueOnGitHub": "Continuar en GitHub"
         },
         "SidebarFilter": {
           "e3b3898218": "Agregar proyecto",
@@ -10181,7 +10278,8 @@
           "02dc082e70": "No se pudo iniciar la descarga de la actualización.",
           "ceb579abaf": "Busca actualizaciones de la app e instala una versión más reciente de Ceruden.",
           "6d27bd46e3": "Buscar actualizaciones",
-          "externallyManagedVersionAvailable": "La versión {{version}} está disponible. Actualiza Ceruden con el gestor de paquetes del sistema. Ceruden no puede instalar esta versión por su cuenta."
+          "externallyManagedVersionAvailable": "La versión {{version}} está disponible. Actualiza Ceruden con el gestor de paquetes del sistema. Ceruden no puede instalar esta versión por su cuenta.",
+          "macManualVersionAvailable": "La versión {{version}} está disponible. Descárgala desde las notas de la versión y reemplaza Ceruden en Aplicaciones."
         },
         "GeneralWorkspaceSettingsSection": {
           "3d538a98f7": "Elige las apps del menú Abrir en del espacio de trabajo.",
@@ -10410,7 +10508,10 @@
           "174f4a3c6d": "Controla terminales y agentes desde tu teléfono.",
           "682293cadf": "Mostrar el botón de Ceruden Mobile en la parte superior de la barra lateral izquierda.",
           "d4f2b65f30": "Mostrar el acceso directo de Ceruden Mobile en la barra lateral.",
-          "49089c92b3": "Mostrar botón de Ceruden Mobile"
+          "49089c92b3": "Mostrar botón de Ceruden Mobile",
+          "buildIntro": "Ceruden Mobile aún no está en las tiendas de apps.",
+          "buildLink": "Mira cómo compilarla",
+          "buildOutro": ", y luego vincúlala abajo."
         },
         "NotificationsPane": {
           "2772d2f257": "Omitir notificaciones cuando el worktree que las activó ya esté visible.",
@@ -16349,6 +16450,7 @@
             "createPrIntentPushing": "Haciendo push de commits…",
             "createPrIntentFastForwarding": "Actualizando rama…",
             "createPrIntentRemoteFailed": "No se pudo actualizar la rama remota. Vuelve a intentar Crear PR.",
+            "createPrIntentAutostashConflict": "Tus cambios sin commit entran en conflicto con la rama actualizada. Resuelve los conflictos y vuelve a intentar Crear PR.",
             "createPrIntentGeneratingDetails": "Generando detalles de revisión…",
             "createPrIntentBranchChangedDuringDetails": "La rama cambió mientras se generaban los detalles de la revisión. Vuelve a intentar Crear PR.",
             "createPrIntentCreatingReview": "Creando revisión…",
@@ -16486,7 +16588,8 @@
             "operationRunChangedDescription": "La operación cambió después de elegir Abortar. Revisa su estado actual e inténtalo de nuevo.",
             "operationRunUnknown": "No se puede saber qué ejecución está en pausa, así que Abortar no está disponible aquí. Actualiza el control de código fuente o abórtala en una terminal.",
             "generateCommitFailed": "Error al generar el mensaje de commit",
-            "loadCommitsFailed": "Error al cargar los commits"
+            "loadCommitsFailed": "Error al cargar los commits",
+            "pullAutostashConflict": "Pull completado. Tus cambios sin commit no se pudieron volver a aplicar limpiamente; están guardados en el stash."
           },
           "SourceControlAgentActionDialog": {
             "8e856842d1": "No se pudo iniciar el agente seleccionado.",
@@ -19623,6 +19726,9 @@
           "cloudLimitReached": "Dictado detenido al llegar al límite de 10 minutos en la nube.",
           "retryUnmatched": "Al reintentar no se pudo saber qué palabras ya estaban escritas, así que se insertaron todas."
         },
+        "queued-send": {
+          "canceled": "Envío cancelado porque saliste del borrador. Tu texto sigue guardado como borrador."
+        },
         "dictation-transcript-delivery": {
           "copiedAfterFailedInsert": "No se pudo insertar el dictado, así que se copió al portapapeles.",
           "copiedWithoutTarget": "No había ningún campo de texto enfocado, así que el dictado se copió al portapapeles.",
@@ -21532,6 +21638,14 @@
         "dismiss": "Entendido"
       },
       "LinuxPackageInstallRecoveryCard": {
+        "title": "Instala la actualización manualmente",
+        "body": "Sal de Ceruden y ejecútalo en una terminal.",
+        "bodyCommandUnavailable": "Sal de Ceruden e instala el paquete.",
+        "copyCommand": "Copiar comando",
+        "showPackage": "Mostrar paquete",
+        "download": "Descargar",
+        "downloadManually": "Descargar manualmente",
+        "checking": "Comprobando...",
         "53c4b8e148": "Ningún agente de autenticación utilizable respondió a la solicitud de instalación con privilegios.",
         "aa57fa4f80": "Comando copiado. Cierra Ceruden, ejecútalo en un terminal del sistema para instalar {{value0}} y vuelve a abrir Ceruden.",
         "b7e7c5bc95": "Ceruden comprueba el archivo descargado con los metadatos de la versión en el momento en que crea este comando. El paquete del sistema en sí no tiene verificación de firma, y Ceruden no puede responder por el archivo después de ese punto."
@@ -22444,6 +22558,11 @@
         "noOtherChats": "No hay otros chats",
         "retryChats": "Reintentar",
         "uploadStalled": "La subida se detuvo, comprueba tu conexión e inténtalo de nuevo",
+        "uploadTooLarge": "{{name}} es demasiado grande (máx. {{limit}})",
+        "uploadMissing": "No se encuentra {{name}}",
+        "uploadUnreadable": "No se puede leer {{name}}",
+        "uploadOldHost": "{{host}} no puede recibir archivos. Actualiza Ceruden allí.",
+        "uploadMoreNotAttached": "{{count}} archivos más no se adjuntaron",
         "mcpSkillConnecting": "Conectando… sus habilidades aparecerán cuando esté listo.",
         "mcpSkillNeedsSignIn": "Requiere iniciar sesión. Inicia sesión desde /mcp para usar sus habilidades.",
         "mcpSkillSignInNotShared": "El chat no puede consultar las habilidades de este servidor: Claude Code gestiona su inicio de sesión.",
@@ -22659,6 +22778,9 @@
         "empty": {
           "title": "Iniciar un chat con {{value0}}",
           "subtitle": "Pídale a {{value0}} que inspeccione el código, explique el resultado o realice un cambio."
+        },
+        "workspace": {
+          "title": "¿Qué es lo primero en {{name}}?"
         }
       },
       "stop": "Detener el agente",
@@ -23032,6 +23154,8 @@
         "hide": "Ocultar",
         "hidden": "Ceruden ya no mostrará las diferencias de los turnos",
         "deleted": "Eliminado",
+        "undo": "Deshacer",
+        "undoTip": "Volver a antes de este turno, archivos incluidos",
         "showDiff": "Mostrar diff: {{path}}"
       },
       "notices": {
@@ -23555,6 +23679,8 @@
         "titleCanContinueNow": "{{agent}} ya puede continuar",
         "turnOnAutoContinue": "Continuar automáticamente al restablecerse",
         "titleLimitHit": "{{agent}} alcanzó el límite",
+        "titleModelLimitHit": "Límite de {{model}} alcanzado",
+        "titleUnnamedModelLimitHit": "Límite del modelo alcanzado",
         "titleIsBack": "{{agent}} vuelve a estar disponible",
         "backAt": "Disponible a las {{time}}",
         "backOn": "Disponible: {{time}}",
@@ -24457,6 +24583,19 @@
         "hoursMinutesSeconds": "{{hours}} h {{minutes}} min {{seconds}} s",
         "minutesSeconds": "{{minutes}} min {{seconds}} s",
         "seconds": "{{seconds}} s"
+      },
+      "promptStash": {
+        "stash": "Apartar",
+        "stashTooltip": "Apartar este borrador localmente para después",
+        "restoreCount": "Restaurar ({{count}})",
+        "restore": "Restaurar borrador apartado",
+        "restorePreview": "Restaurar: {{preview}}",
+        "restoreTooltip": "Devolver el borrador apartado al editor"
+      },
+      "secretGuard": {
+        "detectedPrefix": "Posible credencial pegada:",
+        "redactInDraft": "Ocultar en el borrador",
+        "keepAnyway": "Conservar igualmente"
       }
     },
     "tab": {
@@ -25547,6 +25686,9 @@
       "integrations": {
         "hostBadgeShowing": "Mostrando integraciones de {{value0}}.",
         "hostBadgeLocalUnchanged": "Los inicios de sesión de este equipo no cambian."
+      },
+      "plugins": {
+        "localOnlyNotice": "Plugins instalados en este equipo. {{host}} tiene sus propios plugins."
       }
     },
     "onboarding": {
@@ -25636,6 +25778,7 @@
       "task": {
         "label": "Primera tarea",
         "title": "¿Qué debería hacer primero?",
+        "placeholder": "Describe una tarea",
         "ideas": "O empieza con",
         "subtitleSend": "Envía esta o escribe la tuya. Empieza cuando pulses Empezar."
       },
@@ -25680,6 +25823,7 @@
       "tools": {
         "title": "¿Qué usas ya?",
         "subtitle": "Inicia sesión una vez y todos los agentes de este equipo podrán usarlo.",
+        "addTitle": "Conectar una herramienta",
         "label": "Tus herramientas",
         "all": "Ver todas las herramientas",
         "thisComputer": "este equipo",
@@ -26072,6 +26216,17 @@
         "disconnectedHostLine": "{{host}} no está conectado. Sus archivos se quedan en el host.",
         "filesStayLine": "Sus archivos se quedan en {{host}}.",
         "removing": "Quitando…"
+      },
+      "triage": {
+        "settledCount": "Concluidos ({{count}})",
+        "restore": "Restaurar",
+        "undo": "Deshacer",
+        "dismissUndo": "Descartar",
+        "settledNamed": "{{label}} concluido",
+        "settledToast": "Hilo concluido",
+        "restoreNamed": "Restaurar {{label}}",
+        "settleAction": "Concluir",
+        "settleNamed": "Concluir {{label}}"
       }
     },
     "terminal": {
@@ -26485,7 +26640,8 @@
         "pageChanged": "Esta página se cerró o cambió de perfil durante la importación. Inténtalo de nuevo.",
         "noCookiesForSites": "No se encontraron cookies para {{sites}}.",
         "serverCantImportSites": "Actualiza Ceruden en este servidor para importar los sitios elegidos.",
-        "noRefreshSource": "No hay ninguna importación de navegador que actualizar para este perfil."
+        "noRefreshSource": "No hay ninguna importación de navegador que actualizar para este perfil.",
+        "blockedByTeamPolicy": "Tu equipo ha desactivado la importación de cookies."
       },
       "notice": {
         "failed": "No se pudieron importar las cookies: {{reason}}",
@@ -26847,6 +27003,156 @@
         "sourceMissingDescription": "Elige desde dónde actualizar.",
         "chooseSource": "Elegir fuente…"
       }
+    },
+    "showAndTell": {
+      "enlargePicture": "Ampliar: {{picture}}",
+      "removeEntry": "Quitar",
+      "phraseAt": "Lo que dijiste en {{time}}",
+      "clickedLabel": "Clic en {{label}}",
+      "clickedPage": "Clic en la página",
+      "endPicture": "Dónde dejaste la página",
+      "voiceOff": "La voz está desactivada, así que solo se graban los clics.",
+      "voicePaused": "Sin escuchar. Los clics se siguen grabando.",
+      "setUpVoice": "Configurar la voz",
+      "listen": "Escuchar",
+      "title": "Muestra y cuenta",
+      "recording": "Grabando",
+      "stop": "Detener",
+      "failed": "Esta página no se puede grabar. Recárgala e inténtalo de nuevo.",
+      "recordingHint": "Usa la página como siempre. Di en voz alta qué está mal y haz clic en ello.",
+      "nothingRecorded": "No se grabaron palabras ni clics.",
+      "nothingSent": "Podrás revisarlo antes de enviar nada.",
+      "close": "Cerrar",
+      "discard": "Descartar",
+      "send": "Enviar al agente",
+      "startLabel": "Muestra y cuenta: grabar esta página",
+      "savePicturesFailed": "No se pudieron guardar las imágenes para tu agente: {{detail}}",
+      "clicksOnlyHint": "Usa la página como siempre.",
+      "note": "Añade lo que haya faltado",
+      "live": {
+        "noAgents": "Primero inicia un agente en este espacio de trabajo",
+        "start": "Enviar en vivo",
+        "menu": "Enviar todo sobre la marcha a",
+        "lost": "Ese agente ya no está. Lo que quedaba no se envió.",
+        "waiting": "{{agent}} aún no puede recibir mensajes. En espera.",
+        "unconfirmed": "Comprueba que {{agent}} recibió el último mensaje.",
+        "on": "Se envía a {{agent}} cada vez que haces una pausa.",
+        "done": "{{agent}} ya lo tiene todo.",
+        "finishing": "Enviando el resto a {{agent}}",
+        "sent": "Enviado",
+        "title": "En vivo",
+        "stop": "Dejar de enviar",
+        "needsAnswer": "Responde primero a {{agent}}. El resto va después."
+      }
+    },
+    "pageError": {
+      "fix": "Corregir esto",
+      "dismiss": "Descartar",
+      "crashed": "La página está en blanco"
+    },
+    "compareSizes": {
+      "title": "Comparar tamaños",
+      "phone": "Teléfono",
+      "tablet": "Tableta",
+      "desktop": "Escritorio",
+      "refresh": "Actualizar",
+      "close": "Cerrar",
+      "open": "Usar este tamaño",
+      "failed": "No se pudo capturar la página en este tamaño.",
+      "waiting": "Tomando una imagen…"
+    },
+    "pageSource": {
+      "open": "Abrir {{file}}",
+      "missing": "No se encontró {{file}} en este espacio de trabajo."
+    },
+    "docTextEdit": {
+      "toggle": "Editar texto",
+      "done": "Terminar de editar texto (Esc)",
+      "hint": "Haz clic en cualquier texto para cambiarlo. Enter guarda en el archivo, Esc cancela.",
+      "notFound": "Este texto no está escrito en {{value0}}, así que no se puede cambiar aquí. Puede que lo añada un script.",
+      "ambiguous": "Este texto aparece más de una vez y no se sabe con certeza su lugar en {{value0}}. Cámbialo en el archivo fuente.",
+      "unsavedInEditor": "{{value0}} tiene cambios sin guardar en el editor. Guárdalos primero e inténtalo de nuevo.",
+      "changedOnDisk": "{{value0}} cambió en el disco, así que tu edición no se guardó. Recarga para ver la última versión.",
+      "undoChangedOnDisk": "{{value0}} cambió en el disco después de tu edición, así que no se deshizo.",
+      "notUtf8": "{{value0}} no es texto UTF-8, así que no se puede cambiar aquí.",
+      "unreadable": "No se pudo leer {{value0}}, así que su texto no se puede cambiar aquí.",
+      "failed": "No se pudo guardar {{value0}}. El texto vuelve a estar como antes.",
+      "reload": "Recargar",
+      "openSource": "Abrir código fuente",
+      "saved": "Guardado en {{value0}}",
+      "undo": "Deshacer",
+      "undone": "Cambio deshecho"
+    },
+    "savedLook": {
+      "saveThis": "Guardar este estilo",
+      "byPage": "De la página",
+      "byYou": "Tus ediciones",
+      "byAgent": "De un agente",
+      "version": "Versión {{number}}",
+      "goBack": "Volver a esta versión",
+      "whole": "El estilo completo",
+      "use": "Usar en este proyecto",
+      "colors": "Colores",
+      "contrast": "Contraste {{ratio}}:1",
+      "uses_one": "Usado una vez",
+      "uses_other": "Usado {{count}} veces",
+      "changeColor": "Cambiar {{name}}",
+      "comment": "Comentar",
+      "commentOn": "Comentar {{part}}",
+      "removeComment": "Quitar comentario",
+      "commentHint": "¿Qué debería cambiar?",
+      "addComment": "Añadir comentario",
+      "pieces": "Piezas",
+      "cardTitle": "Carrera matutina",
+      "cardBody": "Tres vueltas al parque y luego un café.",
+      "cardNote": "Sábado a las 8",
+      "join": "Me apunto",
+      "later": "Quizá después",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "fieldLabel": "Tu nombre",
+      "fieldValue": "Sam Rivers",
+      "none": "Ninguno",
+      "changePiece": "Cambiar {{name}}",
+      "fill": "Relleno",
+      "words": "Texto",
+      "line": "Línea",
+      "corner": "Esquina",
+      "shadow": "Sombra",
+      "sides": "Espacio lateral",
+      "ends": "Espacio superior",
+      "shadows": "Sombras",
+      "flat": "Sin sombras. Todo es plano.",
+      "changeShadow": "Cambiar la sombra {{name}}",
+      "drop": "Caída",
+      "blur": "Desenfoque",
+      "spread": "Extensión",
+      "strength": "Intensidad %",
+      "spacing": "Espaciado",
+      "step": "{{group}} {{value}}",
+      "corners": "Esquinas",
+      "square": "Todo es cuadrado.",
+      "sample": "Pasos pequeños, trabajo constante",
+      "type": "Tipografía",
+      "family": "Fuente",
+      "size": "Tamaño",
+      "weight": "Grosor",
+      "lineHeight": "Altura de línea",
+      "unreadable": "Este estilo no se puede leer.",
+      "openSource": "Cambia a Código fuente arriba para corregir el archivo.",
+      "waiting": "El cambio más reciente de este archivo aún no se puede leer, así que ves el último que sí se pudo.",
+      "button": "Botón principal",
+      "quietButton": "Botón secundario",
+      "field": "Campo",
+      "card": "Tarjeta",
+      "reading": "Leyendo la página…",
+      "unreadablePage": "No se pudo medir esta página.",
+      "noWorkspace": "Abre primero un espacio de trabajo para tener dónde guardarlo.",
+      "saved": "Estilo guardado",
+      "failed": "No se pudo guardar este estilo",
+      "busyFile": "El archivo no dejaba de cambiar. Inténtalo de nuevo.",
+      "board": "Tablero",
+      "emptyPage": "Aún no hay nada que leer en esta página."
     },
     "docPreview": {
       "permissionRequired": "Este archivo necesita permiso antes de que la vista previa pueda leerlo."
@@ -27427,6 +27733,16 @@
       "chatsUseLogin": "Los chats nuevos usan este inicio de sesión",
       "terminalUses": "agy en la terminal usa esta cuenta",
       "chatsUseActive": "Los chats nuevos usan la cuenta activa",
+      "verificationTitle": "Se requiere verificar la cuenta",
+      "verificationOpenedBody": "¿Terminaste la verificación en el navegador? Vuelve a iniciar sesión para completar la configuración o solicita un enlace nuevo.",
+      "verificationBody": "Google exige una verificación para este plan de Antigravity. Completa la comprobación de Google en tu navegador y vuelve a iniciar sesión.",
+      "verificationHelpBody": "Google exige una verificación para este plan de Antigravity. Actualiza la CLI agy para obtener aquí un enlace directo de verificación, o consulta la ayuda de verificación de Google, y vuelve a iniciar sesión.",
+      "openVerificationAgain": "Abrir enlace de verificación",
+      "verifyGoogleAccount": "Verificar cuenta de Google",
+      "googleVerificationHelp": "Ayuda de verificación de Google",
+      "copyVerificationLink": "Copiar enlace",
+      "verificationLinkMeta": "{{host}} · Los enlaces de verificación caducan a los pocos minutos.",
+      "dismissVerification": "Descartar",
       "addExpired": "Vuelve a iniciar sesión en la cuenta caducada primero.",
       "addInstall": "Instala la CLI de agy en este host para agregar una cuenta.",
       "addPlatform": "Usa agy en una terminal para iniciar sesión en este host.",
@@ -27517,7 +27833,10 @@
         "about": "Acerca de las consultas de uso de Claude"
       },
       "organizationSuffix": "Organización ···{{suffix}}",
-      "personalOrganization": "Personal"
+      "personalOrganization": "Personal",
+      "signedInAsOther": "Se inició sesión como {{value0}}. Vuelve a iniciar sesión para usar esta cuenta",
+      "signedInAsOtherInfo": "Requiere atención · Se inició sesión como {{value0}}",
+      "signedInAsOtherShort": "Se inició sesión como {{value0}}"
     },
     "codex": {
       "usageSignInLabel": "Sesión cerrada",
@@ -27576,6 +27895,8 @@
     "automaticSwitchReason": {
       "noOtherAccount": "{{agent}} se quedó sin uso. Solo tienes una cuenta de {{agent}} guardada, así que no hay otra a la que cambiar.",
       "allCoolingDown": "Todas las cuentas guardadas de {{agent}} se quedaron sin uso. Este chat continuará cuando una se reinicie.",
+      "allCoolingDownModel": "Todas las cuentas de {{agent}} guardadas han agotado el uso de {{model}}. Este chat continuará cuando se restablezca una.",
+      "allCoolingDownUnnamedModel": "Todas las cuentas de {{agent}} guardadas han agotado el uso de este modelo. Este chat continuará cuando se restablezca una.",
       "allPaused": "{{agent}} se quedó sin uso y tus otras cuentas están en pausa. Reanuda una en Configuración para cambiar.",
       "notSignedIn": "{{agent}} se quedó sin uso. Tus otras cuentas necesitan volver a iniciar sesión antes de que Ceruden pueda cambiar.",
       "couldNotCheck": "No se pudieron comprobar las otras cuentas de {{agent}}, así que este chat sigue en la cuenta actual.",
@@ -27979,6 +28300,48 @@
       "botRemoved": "Bot eliminado",
       "botUnavailable": "No se pudo cargar el bot",
       "workspaceRemoved": "Espacio de trabajo de origen eliminado"
+    },
+    "destinations": {
+      "label": "Páginas"
+    },
+    "sections": {
+      "threads": "Hilos",
+      "menuItem": "Elegir listas de la barra lateral",
+      "tabsLabel": "Lista de la barra lateral",
+      "bots": "Bots",
+      "welcomeTitle": "Te presentamos Hilos",
+      "welcomeBody": "Todas las conversaciones en una sola lista, con las que te esperan primero. Consérvala o muestra solo las listas que usas.",
+      "notNow": "Ahora no",
+      "arrange": "Elegir listas",
+      "threadsDetail": "Conversaciones, primero las que te esperan",
+      "projectsDetail": "Tu trabajo, agrupado por proyecto",
+      "botsDetail": "Ayudantes que siguen trabajando para ti",
+      "chooserTitle": "¿Qué quieres en tu barra lateral?",
+      "oneStays": "Hilos o Proyectos siempre queda activado.",
+      "hiddenKeeps": "Desactivar una lista solo la oculta. Nada se detiene.",
+      "undo": "Deshacer",
+      "done": "Me gusta"
+    },
+    "crew": {
+      "waiting": "Esperándote",
+      "quiet": "Aún no hay mensajes"
+    },
+    "setupPrompt": {
+      "quickBody": "Se ejecuta en cada worktree nuevo de {{project}}."
+    },
+    "hover": {
+      "mainCopy": "La carpeta original del proyecto"
+    },
+    "profile": {
+      "label": "Tú",
+      "accounts": "Cuentas y uso",
+      "changeFace": "Cambiar tu cara",
+      "face": "Cara {{number}}",
+      "pages": "Elegir páginas"
+    },
+    "repoCreate": {
+      "reconnectFirst": "Vuelve a conectar este host para crear espacios de trabajo",
+      "reconnectFirstFor": "Vuelve a conectar este host para crear espacios de trabajo para {{value0}}"
     }
   },
   "rendererRecovery": {
@@ -28648,7 +29011,8 @@
       },
       "authenticationFailed": "Falló la autenticación. Comprueba tus credenciales del remoto.",
       "divergedTwinsPull": "{{upstream}} tiene otra versión de tu commit. Haz Pull para combinar ambas o Force Push para conservar la tuya.",
-      "divergedTwinsForcePush": "Haz Force Push para actualizar {{upstream}} después del rebase."
+      "divergedTwinsForcePush": "Haz Force Push para actualizar {{upstream}} después del rebase.",
+      "noRemote": "Este proyecto aún no está conectado a un remoto. Crea un repositorio vacío en tu host de Git, ejecuta `git remote add origin <url>` en la terminal e inténtalo de nuevo."
     },
     "submodule": {
       "worktreeOnlyLabel": "Agregar al stage dentro del submódulo",
@@ -28691,6 +29055,9 @@
       "title": "Force Push",
       "description": "Esto puede sobrescribir commits de otras personas en {{upstream}}.",
       "descriptionRemote": "Esto puede sobrescribir commits de otras personas en el remoto."
+    },
+    "commit": {
+      "messageNoneStaged": "Mensaje (prepara archivos para hacer commit)"
     }
   },
   "aiVault": {
@@ -30629,6 +30996,7 @@
   "automations": {
     "runFailures": {
       "botProviderErrorNotSaved": "El turno del bot falló, pero esta ejecución no guardó el error del proveedor. El chat original puede contener más detalles.",
+      "providerDetail": "Error: {{detail}}",
       "noDispatchHost": "No había ninguna ventana de Ceruden disponible para iniciar la automatización.",
       "unevaluableSchedule": "Ceruden no pudo evaluar esta automatización y omitió esta ejecución.",
       "noRunnableHost": "Esta automatización no tiene host donde ejecutarse.",
@@ -30826,6 +31194,9 @@
     "webhooksOffScheduled": "Solo se ejecuta según su programación: Ceruden Cloud aún no admite webhooks",
     "openConnectors": "Abrir conectores",
     "hostUnreachable": "No se pudo contactar con {{host}}. Vuelve a intentarlo cuando vuelva a estar disponible.",
+    "templates": {
+      "startFromScratch": "Empezar de cero"
+    },
     "once": "Una vez",
     "externalManagers": {
       "onThisComputer": "{{providerLabel}} en este equipo",
@@ -31114,6 +31485,13 @@
       "cleanupStopped": "Limpieza detenida por el usuario.",
       "cleanupInterrupted": "La limpieza se interrumpió. Vuelve a intentar la limpieza para continuar.",
       "sshTargetRemoveFailed": "No se pudo eliminar el destino SSH oculto.",
+      "cloudComputerKeyMissing": "Agrega tu clave de Boat en Configuración > Hosts remotos para usar equipos en la nube.",
+      "cloudComputerKeyRejected": "Boat ya no acepta tu clave. Guarda una nueva en Configuración > Hosts remotos.",
+      "cloudComputerKeyRefused": "Boat no aceptó esa clave. Cópiala de nuevo desde boat.dev.",
+      "cloudComputerBilling": "Boat necesita datos de pago o se agotó tu saldo. Revisa la facturación en boat.dev.",
+      "cloudComputerOffline": "No se pudo contactar con Boat. Comprueba tu conexión e inténtalo de nuevo.",
+      "cloudComputerTimedOut": "Boat tardó más de 10 minutos. Inténtalo de nuevo.",
+      "cloudComputerGone": "Boat ya no tiene este equipo. Elimínalo aquí e inicia uno nuevo.",
       "recipeExitedWithoutCode": "La receta finalizó con un código desconocido.",
       "destroyExitedWithoutCode": "La destrucción finalizó con un código desconocido.",
       "suspendExited": "La suspensión terminó con el código {{exitCode}}.",
@@ -31163,6 +31541,12 @@
     "defaultLabels": {
       "image": "Mascota personalizada",
       "bundle": "Bundle de mascota"
+    },
+    "names": {
+      "fox": "Zorro",
+      "snowFox": "Zorro ártico",
+      "owl": "Búho",
+      "frog": "Rana"
     }
   },
   "diffComments": {
@@ -32178,6 +32562,38 @@
           "meeting-soon": {
             "trigger": "15 minutos antes de una reunión",
             "action": "Nota de preparación"
+          }
+        }
+      },
+      "design-review": {
+        "name": "Revisión de diseño",
+        "line": "Revisa interfaces renderizadas en busca de regresiones de usabilidad y de WCAG 2.2 AA.",
+        "firstChat": "Pregunta qué repositorios y pantallas cubrir y luego inspecciona los pull requests de UI abiertos en modo de solo lectura, con el panel del navegador o con fixtures de componentes. Funciona sin acceso directo a la shell y nunca edita código ni comenta en GitHub hasta que se lo permitas.",
+        "watches": "Pull requests de UI que esperan tu revisión, en los repositorios que elijas",
+        "does": "Revisa diffs, fixtures y pantallas renderizadas en modo de solo lectura con comprobaciones de WCAG 2.2 AA y UX; sin acceso directo a la shell, ediciones ni comentarios en GitHub salvo que se pidan.",
+        "reports": "Aquí, cuando se solicite una revisión de UI",
+        "example1": "El interruptor de configuración mide 18×18 px con 320 px de ancho (por debajo del objetivo de 24×24 px de WCAG 2.5.8).",
+        "example2": "La etiqueta del botón secundario mide 3.4:1 sobre la superficie atenuada; refuerza el token de primer plano.",
+        "events": {
+          "ui-review-requested": {
+            "trigger": "Cuando te pidan revisar un pull request de UI",
+            "action": "Revisarlo y publicar aquí"
+          }
+        }
+      },
+      "agent-tuning": {
+        "name": "Ajuste de agentes",
+        "line": "Audita fallos de bots y propone correcciones en instrucciones, documentación y evals antes que en el código.",
+        "firstChat": "Pregunta qué bots y suites de evals vigilar, agrupa los fallos recientes por causa raíz y propone la corrección reversible más pequeña, empezando por las instrucciones y la documentación de herramientas antes de tocar el código de la plataforma. No edita nada hasta que estés de acuerdo.",
+        "watches": "Ejecuciones recientes de bots, skills y evals de control en los repositorios que elijas",
+        "does": "Agrupa patrones de fallos, redacta cambios mínimos de prompt, skill o evals de menos a más invasivos y espera tu visto bueno antes de cambiar archivos.",
+        "reports": "Aquí, los lunes a las 10:00",
+        "example1": "4 de 9 ejecuciones con comprobaciones omitidas se deben a dos puntos contradictorios en la skill de revisión.",
+        "example2": "Redacté un cambio de 2 líneas en la skill y 1 nuevo caso de eval de control; ¿comparamos?",
+        "schedules": {
+          "weekly-audit": {
+            "when": "Los lunes a las 10:00",
+            "what": "Patrones de fallos de bots y comprobaciones de evals"
           }
         }
       }
@@ -34298,7 +34714,9 @@
       "webhooksHostChat": "Los webhooks necesitan que {{host}} tenga la sesión iniciada en Ceruden Cloud. Lo crearé cuando la tenga.",
       "eventsHostChat": "Los eventos de {{source}} necesitan que {{host}} tenga la sesión iniciada en Ceruden Cloud. Guardaré esta regla cuando la tenga.",
       "webhooksNotReaching": "Ceruden Cloud no consigue conectarse con {{name}}, así que aún no puede crear webhooks.",
-      "discord": "Discord se conecta a través de Ceruden Cloud. Inicia sesión en Ceruden para continuar."
+      "discord": "Discord se conecta a través de Ceruden Cloud. Inicia sesión en Ceruden para continuar.",
+      "notAvailable": "Aún no disponible",
+      "notOpenYet": "Esto necesita Ceruden Cloud, que aún no está disponible. Todo lo de este equipo funciona sin él."
     },
     "tabs": {
       "homeDetail": "Inicio: el chat principal del bot. Su memoria, automatizaciones y solicitudes de otras personas llegan aquí.",
@@ -34501,8 +34919,12 @@
         "status-brief": "Qué cambió, qué está bloqueado y qué requiere una decisión, en menos de diez líneas.",
         "spec-format": "Una especificación de una página con el problema, la decisión, el alcance y las preguntas abiertas.",
         "incident-timeline": "Registra la hora de cada evento y redacta un informe sin buscar culpables.",
-        "workspace-hygiene": "Cómo saber si un espacio de trabajo está terminado o abandonado y qué comprobar antes de eliminarlo."
-      }
+        "workspace-hygiene": "Cómo saber si un espacio de trabajo está terminado o abandonado y qué comprobar antes de eliminarlo.",
+        "design-review": "Revisa la UI renderizada según WCAG 2.2 AA y comprobaciones de UX con un presupuesto ajustado de capturas.",
+        "agent-tuning": "Diagnostica fallos de bots a partir de ejecuciones y evals; corrige instrucciones y documentación antes que código."
+      },
+      "designReview": "design-review",
+      "agentTuning": "agent-tuning"
     },
     "google": {
       "turnOn": {
@@ -35323,6 +35745,52 @@
       "usePrevious": "Usar la opción anterior",
       "keepNew": "Mantener la nueva opción"
     },
+    "folders": {
+      "none": "Sin carpeta",
+      "invalid": "Carpeta de bots no válida",
+      "new": "Nueva carpeta",
+      "rename": "Cambiar nombre de carpeta",
+      "icon": "Cambiar icono",
+      "add": "Agregar bots o chats de grupo",
+      "delete": "Eliminar carpeta",
+      "keep": "¿Eliminar “{{name}}”? Los bots y chats de grupo vuelven al nivel superior. Se conservan todas las conversaciones.",
+      "moveInto": "Mover las entradas seleccionadas a “{{name}}”.",
+      "moveCount": "Mover la selección a una carpeta nueva ({{count}}).",
+      "explain": "Las carpetas solo organizan tu barra lateral en este dispositivo.",
+      "name": "Nombre de la carpeta",
+      "conflict": "Este nombre ya está en uso.",
+      "stale": "No se pudo aplicar el cambio. Vuelve a abrir la carpeta e inténtalo de nuevo.",
+      "moveSelected": "Mover ({{count}})",
+      "create": "Crear carpeta",
+      "noColor": "Sin color",
+      "missing": "La carpeta de destino ya no existe.",
+      "useColor": "Usar el color de carpeta {{color}}",
+      "chooseColor": "Elegir un color de carpeta personalizado",
+      "customColor": "Color de carpeta personalizado {{color}}",
+      "dropReplace": "Suelta una imagen o haz clic para reemplazarla",
+      "dropImage": "Suelta una imagen o haz clic para elegir",
+      "imageError": "No se pudo cargar esta imagen. Prueba con otro archivo.",
+      "formats": "PNG, JPEG o WebP, hasta 10 MB",
+      "local": "Este equipo",
+      "find": "Buscar bots y chats de grupo",
+      "noMatches": "Sin coincidencias",
+      "noMore": "No hay más bots ni chats de grupo disponibles.",
+      "move": "Mover a carpeta",
+      "up": "Subir",
+      "down": "Bajar",
+      "one": "1 te necesita",
+      "many": "{{count}} te necesitan",
+      "options": "Opciones de {{name}}",
+      "newChat": "Nuevo chat de grupo",
+      "createMenu": "Nuevo bot, chat de grupo o carpeta",
+      "saveFailed": "No se pudieron guardar las carpetas de bots en este dispositivo.",
+      "incomplete": "Algunas decisiones pendientes no se pudieron cargar.",
+      "openFailed": "No se pudo abrir esta decisión.",
+      "last": "Última decisión en esta carpeta",
+      "unavailable": "No hay decisiones pendientes.",
+      "activity": "Ver actividad",
+      "loadFailed": "No se pudieron cargar las decisiones pendientes."
+    },
     "chatAgentSwitch": {
       "thisChatOnly": "Solo este chat",
       "defaultStays": "El agente predeterminado de {{name}} sigue siendo {{agent}}. Cámbialo en el Home Chat para modificarlo."
@@ -35534,7 +36002,9 @@
     "suggestionInstall": "Instalar",
     "suggestionUse": "Usar",
     "browseOnline": "Explorar",
-    "browseOnlineLabel": "Explorar traducciones de la comunidad en ceruden.com (se abre en tu navegador)"
+    "browseOnlineLabel": "Explorar traducciones de la comunidad en ceruden.com (se abre en tu navegador)",
+    "requestOpened": "Tu solicitud está abierta en GitHub. Publícala allí para enviarla.",
+    "requestOpenFailed": "No se pudo abrir GitHub. Inténtalo de nuevo."
   },
   "agentCliUpdate": {
     "managedStatus": "Administrado",
@@ -36262,5 +36732,788 @@
   "forms": {
     "required": "Este campo es obligatorio.",
     "port": "Introduce un puerto entre 1 y 65535."
+  },
+  "perient": {
+    "studio": {
+      "comments": {
+        "statusMoved": "Movido",
+        "statusLost": "Perdido",
+        "statusAnchored": "Anclado",
+        "replyPlaceholder": "Responder…",
+        "replyAria": "Responder al comentario",
+        "sendReply": "Enviar respuesta",
+        "reopen": "Reabrir",
+        "resolve": "Resolver",
+        "delete": "Eliminar hilo",
+        "filterOpen": "Abiertos",
+        "filterResolved": "Resueltos",
+        "pinNote": "Fijar nota",
+        "draftPlaceholder": "Describe el cambio visual o de texto…",
+        "draftAria": "Nuevo comentario anclado",
+        "cancel": "Cancelar",
+        "post": "Publicar nota",
+        "emptyOpenTitle": "No hay notas abiertas",
+        "emptyResolvedTitle": "No hay notas resueltas",
+        "emptyBody": "Haz clic en cualquier elemento de la página o pulsa Fijar nota para dejar un hilo anclado.",
+        "copyOpen": "Copiar notas abiertas para el agente",
+        "defaultAuthor": "Tú",
+        "filterGroupAria": "Filtro de comentarios"
+      },
+      "action": {
+        "copied": "Copiado",
+        "undo": "Deshacer edición",
+        "redo": "Rehacer edición",
+        "copyForAgent": "Copiar para el agente",
+        "sending": "Enviando…",
+        "sentToAgent": "Enviado al agente",
+        "copiedToClipboard": "Copiado al portapapeles",
+        "sendToAgent": "Enviar al agente",
+        "sendToTargetTooltip": "Enviar ediciones y captura a {{target}}",
+        "sendToAgentTooltip": "Enviar ediciones y captura al agente activo",
+        "copyFallbackTooltip": "No hay una sesión de agente activa; copia las ediciones y notas al portapapeles",
+        "copyFailed": "No se pudo copiar al portapapeles.",
+        "sentWithScreenshot": "Enviado a {{target}} con captura de pantalla.",
+        "copiedNoAgent": "No hay una sesión de agente activa en este espacio de trabajo."
+      },
+      "critique": {
+        "roleDesigner": "Diseño",
+        "roleCritic": "Crítica",
+        "roleBrand": "Marca",
+        "roleA11y": "Accesibilidad",
+        "roleCopy": "Textos",
+        "composite": "Total",
+        "threshold": "Objetivo {{value}}",
+        "roundLabel": "Ronda {{round}} de {{total}}",
+        "inProgress": "En vivo",
+        "scoring": "Revisando…",
+        "phaseShipped": "Entregado",
+        "phaseInterrupted": "Interrumpido",
+        "interruptedDetail": "Detenido en la ronda {{round}} ({{score}}).",
+        "phaseDegraded": "Degradado",
+        "phaseFailed": "Fallido",
+        "idleTitle": "Teatro de crítica",
+        "start": "Iniciar crítica",
+        "copyBrief": "Copiar informe para la crítica",
+        "headerTitle": "Jurado de diseño",
+        "interrupt": "Interrumpir",
+        "currentPage": "esta página",
+        "phaseBelowThreshold": "Por debajo del objetivo",
+        "phaseTimedOut": "Tiempo agotado",
+        "sentWithShotTitle": "Enviado a {{target}} con captura de pantalla",
+        "sentTitle": "Enviado a {{target}}",
+        "copiedTitle": "Copiado al portapapeles",
+        "copiedDetail": "No había ninguna sesión de agente activa. Pega el informe de 5 áreas en cualquier hilo de agente para ejecutar la crítica.",
+        "dispatchFailedTitle": "No se pudo iniciar la crítica",
+        "starting": "Enviando…",
+        "noAgentTooltip": "Abre una sesión de agente activa en este espacio de trabajo para enviar una crítica.",
+        "noAgentHint": "No hay una sesión de agente activa en este espacio de trabajo. Abre un chat de agente o una terminal, o copia el informe.",
+        "newRun": "Nueva crítica",
+        "unweighted": "Consultivo"
+      },
+      "edit": {
+        "axisTop": "S",
+        "axisRight": "D",
+        "axisBottom": "I",
+        "axisLeft": "Iz",
+        "emptyTitle": "Ningún elemento seleccionado",
+        "emptyBody": "Haz clic en cualquier elemento de la página para inspeccionar y ajustar sus estilos en vivo.",
+        "sectionContent": "Contenido",
+        "text": "Texto",
+        "sectionLayout": "Diseño",
+        "display": "Visualización",
+        "direction": "Dirección",
+        "justify": "Justificar",
+        "align": "Alinear",
+        "gap": "Separación",
+        "sectionSpacing": "Espaciado",
+        "padding": "Relleno",
+        "margin": "Margen",
+        "sectionSize": "Tamaño",
+        "width": "Ancho",
+        "height": "Alto",
+        "minHeight": "Alto mín.",
+        "sectionTypography": "Tipografía",
+        "fontFamily": "Fuente",
+        "fontSize": "Tamaño",
+        "fontWeight": "Grosor",
+        "lineHeight": "Altura de línea",
+        "letterSpacing": "Interletraje",
+        "textAlign": "Alinear",
+        "color": "Color",
+        "pickTextColor": "Elegir color del texto",
+        "sectionSurface": "Superficie",
+        "background": "Fondo",
+        "pickBgColor": "Elegir color de fondo",
+        "opacity": "Opacidad",
+        "radius": "Radio",
+        "borderWidth": "Borde",
+        "borderStyle": "Trazo",
+        "borderColor": "Color del borde",
+        "pickBorderColor": "Elegir color del borde",
+        "shadow": "Sombra",
+        "resetElement": "Restablecer elemento",
+        "resetAll": "Restablecer todo",
+        "copyCss": "Copiar CSS",
+        "sendAgent": "Agente"
+      },
+      "toggleLabel": "Studio",
+      "toggleCloseTooltip": "Cerrar Ceruden Studio",
+      "toggleOpenTooltip": "Abrir Ceruden Studio (inspeccionar, comentarios, crítica)",
+      "mode": {
+        "edit": "Editar",
+        "comment": "Comentar",
+        "critique": "Crítica",
+        "groupAria": "Modo de Studio"
+      },
+      "viewport": {
+        "fluid": "Fluido",
+        "fluidAria": "Ancho de viewport fluido",
+        "desktop": "1440",
+        "desktopAria": "Viewport de escritorio 1440×900",
+        "tablet": "820",
+        "tabletAria": "Viewport de tableta 820×1180",
+        "mobile": "390",
+        "mobileAria": "Viewport móvil 390×844",
+        "groupAria": "Viewports predefinidos"
+      },
+      "webUnavailableTitle": "Se requiere la app de escritorio",
+      "closeGuard": {
+        "descriptionBoth": "Tienes ediciones visuales sin enviar y un borrador de comentario sin publicar que se descartarán. Los comentarios publicados se conservan.",
+        "descriptionEdits_one": "Tienes 1 edición sin enviar que se descartará. Los comentarios publicados se conservan.",
+        "descriptionEdits_other": "Tienes {{count}} ediciones sin enviar que se descartarán. Los comentarios publicados se conservan.",
+        "descriptionDraft": "Tienes un borrador de comentario sin publicar que se descartará. Los comentarios publicados se conservan.",
+        "title": "¿Cerrar Studio y descartar los cambios?",
+        "confirm": "Descartar y cerrar",
+        "cancel": "Seguir editando"
+      },
+      "audit": {
+        "failed": "No se pudieron auditar los tokens de diseño del espacio de trabajo.",
+        "sectionAria": "Auditoría de tokens de diseño y contraste",
+        "heading": "Auditoría de diseño",
+        "running": "Auditando tokens…",
+        "runButton": "Auditar tokens y contraste",
+        "noWorkspace": "Abre un worktree local para auditar tokens DTCG y el contraste WCAG.",
+        "tokenCount": "{{count}} tokens DTCG",
+        "aaSummary": "AA {{pass}}/{{total}}",
+        "aaaSummary": "AAA {{pass}}/{{total}}",
+        "scanStats": "{{files}} archivos analizados ({{colors}} de color, {{spacing}} de espaciado, {{radius}} de radio).",
+        "allPass": "Todos los pares semánticos comprobados cumplen el contraste WCAG 2.2 AA.",
+        "sentFindings": "Hallazgos enviados",
+        "sendFindings": "Enviar hallazgos al agente"
+      }
+    },
+    "atmosphere": {
+      "daylight": "Luz del día",
+      "hazel": "Avellana",
+      "split": "Dividido",
+      "north": "Norte",
+      "groupLabel": "Atmósfera del espacio de trabajo",
+      "wisteria": "Glicina",
+      "paper": "Papel",
+      "moss": "Musgo",
+      "moreLabel": "Más atmósferas",
+      "moreActiveLabel": "{{name}} · Más atmósferas",
+      "lightGroup": "Claro",
+      "darkGroup": "Oscuro",
+      "matchSystem": "Igual que el sistema",
+      "night": "Noche"
+    },
+    "import": {
+      "sourceAuto": "Detectar automáticamente",
+      "sourceChatgpt": "ChatGPT (conversations.json / ZIP)",
+      "sourceClaude": "Claude (conversations.json / ZIP)",
+      "sourceGemini": "Gemini Takeout (JSON / HTML)",
+      "sourceGrok": "Grok (JSON)",
+      "sourcePerplexity": "Perplexity (JSON / Markdown)",
+      "sourceLibrechat": "LibreChat (JSON)",
+      "sourceTypingmind": "TypingMind (JSON)",
+      "sourceOpenrouter": "OpenRouter (JSON)",
+      "sourceJson": "JSON genérico",
+      "sourceJsonl": "JSONL (role / content)",
+      "sourceMarkdown": "Transcripción en Markdown",
+      "sourceText": "Texto sin formato",
+      "desktopOnlyError": "La importación de chats exportados solo está disponible en la app de escritorio.",
+      "genericError": "No se pudieron importar los chats. Inténtalo de nuevo.",
+      "pasteEmptyError": "Pega la transcripción de un chat antes de importar.",
+      "dialogTitle": "Importar chats",
+      "dialogDescription": "Trae conversaciones de ChatGPT, Claude, Gemini, Grok, Perplexity, Markdown, JSONL o texto pegado a tu perfil local. Los duplicados se omiten automáticamente.",
+      "sourceLabel": "Formato de origen",
+      "tabFile": "Desde archivo",
+      "tabPaste": "Pegar texto",
+      "fileHint": "Elige una o más exportaciones .zip, .json, .jsonl, .md, .html o .txt. Los archivos comprimidos se revisan dentro de la app hasta 250 MB.",
+      "importing": "Importando…",
+      "chooseFiles": "Elegir archivos…",
+      "pasteLabel": "Texto de la conversación o JSON exportado",
+      "pastePlaceholder": "Pega una transcripción (por ejemplo ## User / ## Assistant o **You:** / **Assistant:**), JSONL o JSON exportado…",
+      "done": "Listo",
+      "cancel": "Cancelar",
+      "importPasted": "Importar texto",
+      "importedOne": "1 chat importado",
+      "importedMany": "{{count}} chats importados",
+      "duplicatesSkipped": "{{count}} duplicados omitidos",
+      "skippedCount": "{{count}} omitidos",
+      "truncatedNotice": "Se detuvo al alcanzar el límite de importación de 5.000 conversaciones.",
+      "openWorkspaceFirst": "Abre un espacio de trabajo antes de continuar un chat.",
+      "readError": "No se pudo leer la transcripción del chat importado.",
+      "openWorkspaceToView": "Abre un espacio de trabajo antes de ver una transcripción.",
+      "deleteError": "No se pudo eliminar el chat importado.",
+      "sectionLabel": "Chats importados",
+      "sectionTitle": "Chats importados",
+      "turnCountOne": "1 turno",
+      "turnCountMany": "{{count}} turnos",
+      "continueAction": "Continuar en un chat nuevo",
+      "openTranscriptAction": "Abrir transcripción",
+      "deleteAction": "Eliminar chat importado",
+      "headerAction": "Importar chats…",
+      "settingsLabel": "Importar chats…",
+      "settingsDescription": "Importa conversaciones anteriores de ChatGPT, Claude, Gemini, Grok, Perplexity, Markdown, JSONL o texto pegado.",
+      "settingsAction": "Importar chats…",
+      "duplicateSkippedOne": "1 duplicado omitido",
+      "remoteTranscriptOmitted": "Este espacio de trabajo se ejecuta en otro host, así que solo se comparte el extracto incluido (el archivo local de la transcripción no se puede leer de forma remota).",
+      "continueChatAriaLabel": "Continuar {{title}} en un chat nuevo",
+      "openTranscriptAriaLabel": "Abrir transcripción de {{title}}",
+      "deleteChatAriaLabel": "Eliminar el chat importado {{title}}"
+    },
+    "mcp": {
+      "confirmCommand": {
+        "title": "Revisa el comando local antes de instalar",
+        "body": "{{name}} ejecuta un programa local en este host (sin shell). Instala solo paquetes en los que confíes.",
+        "docs": "Ver código fuente",
+        "executable": "Ejecutable:",
+        "arguments": "Argumentos:",
+        "envKeys": "Variables de entorno necesarias:",
+        "checkbox": "Confío en este paquete y quiero ejecutar este comando local en mi host.",
+        "required": "Confirma que confías en este comando local antes de agregar el servidor.",
+        "heading": "Agregar {{name}}",
+        "continue": "Confirma arriba para continuar",
+        "registryName": "ID del registro:",
+        "remoteHost": "Host remoto:"
+      },
+      "badge": {
+        "official": "Oficial",
+        "community": "Comunidad"
+      },
+      "transport": {
+        "remote": "Remoto",
+        "localCli": "CLI local"
+      },
+      "registry": {
+        "openDocs": "Abrir documentación de {{name}}",
+        "title": "MCP Registry oficial",
+        "discoverTitle": "Descubrir en MCP Registry",
+        "unsupported": "Actualiza este host para buscar en el MCP Registry oficial.",
+        "loading": "Buscando en el MCP Registry oficial…",
+        "error": "No se pudo contactar con el MCP Registry: {{message}}",
+        "empty": "No se encontraron servidores que coincidan en el MCP Registry.",
+        "loadingMore": "Cargando más…",
+        "loadMore": "Cargar más",
+        "loadMoreError": "No se pudieron cargar más servidores: {{message}}",
+        "retryLoadMore": "Reintentar"
+      },
+      "category": {
+        "registry": "Registro",
+        "database": "Bases de datos",
+        "cloud": "Nube e infraestructura",
+        "browser": "Navegador y web",
+        "search": "Búsqueda e IA"
+      }
+    },
+    "commandPalette": {
+      "openMcpMarketplace": "Ceruden: Abrir marketplace de MCP",
+      "openMcpMarketplaceDescription": "Abre la configuración de servidores MCP para explorar el catálogo y el registro oficial.",
+      "importChats": "Ceruden: Importar chats",
+      "importChatsDescription": "Importa conversaciones de ChatGPT, Claude, Gemini, Grok, Perplexity, Markdown o JSONL.",
+      "openAiVault": "Ceruden: Abrir AI Vault",
+      "openAiVaultDescription": "Busca conversaciones de agentes guardadas e importadas en la barra lateral.",
+      "switchAtmosphere": "Ceruden: Cambiar atmósfera: {{name}}",
+      "switchAtmosphereDescription": "Cambia la atmósfera del espacio de trabajo a {{name}}."
+    },
+    "remoteSharing": {
+      "tailscale": {
+        "connected": "Conectado",
+        "notFound": "Tailscale no encontrado",
+        "error": "Error",
+        "stopped": "Detenido",
+        "label": "Tailscale Serve",
+        "description": "Acceso HTTPS cifrado desde tu teléfono por tu Tailnet privada, sin relé en la nube.",
+        "refresh": "Actualizar estado de Tailscale",
+        "statusError": "No se pudo leer el estado de Tailscale.",
+        "toggleError": "No se pudo actualizar Tailscale Serve.",
+        "stop": "Detener",
+        "start": "Iniciar"
+      },
+      "title": "Remoto y compartir",
+      "description": "Acceso desde el teléfono por tu Tailnet privada y uso compartido temporal para que otros miren, sin ningún relé en la nube.",
+      "copied": "Copiado",
+      "copy": "Copiar",
+      "shoulder": {
+        "readOnly": "Solo lectura",
+        "guided": "Guiado",
+        "title": "Compartir para mirar",
+        "description": "Inicia bajo demanda un uso compartido por loopback con enlaces de permisos limitados y revocación inmediata.",
+        "scopeAria": "Alcance del uso compartido",
+        "ttlAria": "Duración de la sesión",
+        "guidedDefaultLabel": "Sesión guiada",
+        "readOnlyDefaultLabel": "Vista de solo lectura",
+        "createError": "No se pudo iniciar la sesión compartida.",
+        "startShare": "Compartir",
+        "expiresIn": "Quedan {{remaining}}",
+        "copyLink": "Copiar enlace",
+        "revokeError": "No se pudo revocar la sesión compartida.",
+        "revoke": "Revocar",
+        "auditLogToggle": "Registro de auditoría ({{count}})",
+        "refreshAudit": "Actualizar registro de auditoría",
+        "auditEmpty": "Aún no se ha registrado actividad compartida.",
+        "ttl15m": "15 min",
+        "ttl1h": "1 h",
+        "ttl4h": "4 h"
+      }
+    },
+    "design": {
+      "title": "Diseño",
+      "exported": "{{file}} guardado",
+      "saved": "Diseño guardado",
+      "save": "Guardar",
+      "export": "Exportar",
+      "exportPng": "PNG a {{scale}}x",
+      "project": "Crear un proyecto",
+      "send": "Construir con un agente",
+      "close": "Cerrar diseño",
+      "savedDesigns": "Guardados",
+      "openSaved": "Abrir {{name}}",
+      "deleteSaved": "Eliminar {{name}}",
+      "choose": "Usar la versión {{number}}",
+      "wallHint": "Elige uno para trabajar en él",
+      "undo": "Deshacer",
+      "redo": "Rehacer",
+      "wall": "Ver doce",
+      "shuffle": "Mezclar",
+      "space": "Espacio",
+      "keep": "Conservar {{part}} al mezclar",
+      "pictureFailed": "No se pudo abrir esa imagen.",
+      "headline": "Titular",
+      "name": "Nombre",
+      "intro": "Introducción",
+      "details": "Detalles",
+      "zoom": "Zoom",
+      "across": "Izquierda y derecha",
+      "down": "Arriba y abajo",
+      "accentHeadline": "Colorear el titular",
+      "grain": "Grano de película",
+      "showGrid": "Mostrar la cuadrícula",
+      "treatment": {
+        "color": "Color",
+        "mono": "Gris",
+        "duotone": "Duotono",
+        "halftone": "Puntos"
+      },
+      "typeface": {
+        "grotesk": "Sans",
+        "serif": "Serif",
+        "mono": "Mono"
+      },
+      "words": "Textos",
+      "layout": "Diseño",
+      "size": "Tamaño",
+      "colors": "Colores",
+      "pageColorsFailed": "Abre primero una página en esta pestaña e inténtalo de nuevo.",
+      "pageColors": "Usar los colores de esta página",
+      "type": "Tipografía",
+      "picture": "Imagen",
+      "upload": "Tu imagen",
+      "noPicture": "Ninguna",
+      "look": "Estilo",
+      "projectMade": "Proyecto creado"
+    }
+  },
+  "ceruden": {
+    "artifacts": {
+      "doneAnnotating": "Terminar de fijar",
+      "pinRegion": "Fijar región",
+      "regionOverlay": "Anotaciones de regiones del artefacto",
+      "selectPin": "Seleccionar la región fijada {{index}}",
+      "pinResolved": "Resuelto",
+      "pinOpen": "Pin n.º {{index}}",
+      "editPin": "Editar comentario",
+      "reopenPin": "Reabrir comentario",
+      "resolvePin": "Resolver comentario",
+      "deletePin": "Eliminar comentario",
+      "newPinPrompt": "Fijar comentarios sobre la región",
+      "notePlaceholder": "Describe qué cambiar aquí…",
+      "addPin": "Añadir pin",
+      "dragHint": "Arrastra para enmarcar una región",
+      "openPinsCount": "{{count}} pines abiertos",
+      "sentToAgent": "Enviado",
+      "sendAllPins": "Enviar todos los pines al agente"
+    },
+    "common": {
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "send": "Enviar",
+      "on": "Activado",
+      "off": "Desactivado",
+      "copied": "Copiado"
+    },
+    "genui": {
+      "defaultTitle": "Vista previa interactiva",
+      "svgBadge": "SVG",
+      "htmlBadge": "HTML",
+      "toggleSource": "Alternar código fuente",
+      "copySource": "Copiar marcado",
+      "collapse": "Contraer vista previa",
+      "expand": "Expandir vista previa",
+      "iframeTitle": "Artefacto interactivo aislado"
+    },
+    "triage": {
+      "shelf": {
+        "pinned": "Fijados",
+        "active": "Activos",
+        "working": "Trabajando",
+        "snoozed": "Pospuestos",
+        "settled": "Concluidos"
+      },
+      "shelvesLabel": "Secciones para clasificar hilos",
+      "settleAndAdvance": "Concluir y seguir",
+      "undo": "Deshacer",
+      "fanout": {
+        "label": "Reparto en paralelo entre varios modelos",
+        "title": "Reparto entre varios modelos",
+        "count": "{{count}}/4 seleccionados",
+        "hint": "Mayús+clic en 2 a 4 modelos para usar worktrees en paralelo",
+        "readySummary": "Worktrees en paralelo: {{models}}",
+        "selectMore": "Mantén pulsada Mayús y haz clic en otro modelo para comparar en paralelo.",
+        "launch": "Repartir ({{count}})"
+      }
+    },
+    "secret": {
+      "opFormatValid": "Formato de referencia de 1Password válido.",
+      "readyToInject": "Listo para inyectar en el entorno de ejecución seguro.",
+      "verifyFailed": "Falló la verificación del secreto.",
+      "title": "Secreto solicitado",
+      "statusProvided": "Proporcionado de forma segura",
+      "statusDeclined": "Rechazado",
+      "neverInChat": "Nunca se escribe en el historial del chat",
+      "modeDirect": "Entrada directa",
+      "modeOnePassword": "1Password (op://)",
+      "directInputLabel": "Valor secreto de {{envVar}}",
+      "directPlaceholder": "Pega el valor secreto…",
+      "hideValue": "Ocultar secreto",
+      "showValue": "Mostrar secreto",
+      "opInputLabel": "Referencia de 1Password",
+      "opFormatError": "Usa el formato op://vault/item/field (sin espacios).",
+      "verified": "Verificado",
+      "invalid": "Secreto no válido",
+      "redactionNotice": "Inyectado solo en la memoria de ejecución, omitido de las transcripciones.",
+      "decline": "Rechazar",
+      "verify": "Verificar",
+      "provide": "Proporcionar secreto"
+    },
+    "hud": {
+      "advisor": {
+        "blocker": "Bloqueo",
+        "concern": "Preocupación",
+        "aside": "Inciso",
+        "byModel": "Asesor · {{model}}",
+        "accept": "Aceptar",
+        "dismiss": "Descartar",
+        "accepted": "Aceptado",
+        "dismissed": "Descartado"
+      },
+      "agentHub": {
+        "label": "Centro de agentes de Ceruden",
+        "title": "Centro de agentes",
+        "activeCount": "{{active}}/{{total}} en vivo",
+        "empty": "Aún no hay worktrees de subagentes activos. Los trabajadores paralelos de omp, Antigravity, Claude y Grok aparecen aquí.",
+        "steer": "Orientar",
+        "revive": "Reactivar",
+        "kill": "Terminar",
+        "steerPlaceholder": "Enviar una corrección al trabajador…"
+      },
+      "codemod": {
+        "replacements": "{{count}} reemplazos",
+        "files": "{{count}} archivos",
+        "fileHits": "{{count}} coincidencias",
+        "atomicHint": "Reescritura atómica preparada: revisa antes de aplicar",
+        "appliedNotice": "Codemod aplicado de forma atómica",
+        "rejectedNotice": "Codemod preparado descartado",
+        "reject": "Rechazar",
+        "accept": "Aceptar",
+        "accepted": "Aceptado",
+        "rejected": "Rechazado"
+      },
+      "planBar": {
+        "label": "Progreso del plan y la verificación",
+        "percent": "{{pct}} %"
+      },
+      "ttsr": {
+        "openPopover": "Inspeccionar reglas de flujo con viaje en el tiempo",
+        "label": "TTSR",
+        "triggersCount": "{{count}} corregidos",
+        "dialogTitle": "Reglas de flujo con viaje en el tiempo",
+        "popoverHeading": "Reglas de flujo (TTSR)",
+        "activeRules": "{{count}} activas",
+        "rulesHeading": "Reglas activas",
+        "noRules": "No hay reglas de flujo configuradas.",
+        "correctionsHeading": "Correcciones a mitad del flujo",
+        "noCorrections": "No hubo retrocesos del flujo en este turno.",
+        "rewoundTokens": "-{{count}} tok"
+      }
+    },
+    "studio": {
+      "critique": {
+        "sentDetail": "Pega o aplica abajo la respuesta del agente para rellenar en vivo las puntuaciones de las 5 áreas, los elementos por corregir y los veredictos de consenso.",
+        "ingestHeading": "Aplicar la respuesta de crítica del agente",
+        "ingestPlaceholder": "Pega las puntuaciones de 5 áreas del agente en Markdown o JSON (Designer, Engineer, Accessibility, Copy, Product)…",
+        "applyReply": "Analizar y rellenar puntuaciones",
+        "idleBody": "Cinco panelistas (Diseño, Ingeniería/Crítica, Producto/Marca, Accesibilidad, Textos) puntúan la página en varias rondas.",
+        "pasteReplyBtn": "Pegar respuesta",
+        "pasteReplyShort": "Aplicar respuesta",
+        "parseEmpty": "No se encontraron puntuaciones de 5 áreas en la respuesta. Incluye puntuaciones por área (p. ej., Designer: 8.5/10) o un bloque JSON.",
+        "appliedScores": "Puntuaciones de la crítica de 5 áreas aplicadas",
+        "composite": "Total {{score}} / {{scale}}",
+        "pageBroken": "Esta página muestra un error. Corrígelo primero y luego pide una crítica."
+      },
+      "subtab": {
+        "inspect": "Inspeccionar",
+        "diff": "Diff",
+        "verify": "Comprobar",
+        "motion": "Movimiento",
+        "aria": "Herramientas de edición",
+        "versions": "Versiones"
+      },
+      "drawerAria": "Inspector de Ceruden Studio",
+      "webUnavailableBody": "Ceruden Studio inspecciona una vista de navegador integrada en la app de escritorio y no está disponible en la web vinculada.",
+      "beforeAfter": {
+        "afterLabel": "Después (en vivo)",
+        "appliedTitle": "Parche aplicado al código fuente",
+        "copiedDiffFallback": "Diff determinista del código copiado (la escritura directa no está disponible).",
+        "title": "Antes / Después y parche",
+        "snapshotsCount": "{{count}} instantáneas",
+        "snapshotLabel": "Pasada {{n}}",
+        "saveSnapshot": "Guardar instantánea",
+        "undoSnapshot": "Deshacer instantánea visual",
+        "redoSnapshot": "Rehacer instantánea visual",
+        "originalBaseline": "Base sin modificar",
+        "deltaSummary": "{{styles}} estilos · {{texts}} textos",
+        "splitHandle": "Divisor",
+        "splitSliderAria": "Control para dividir antes y después",
+        "empty": "Edita los estilos o el texto de cualquier elemento para ver parches deterministas de CSS/Tailwind.",
+        "appliedBtn": "Aplicado al código fuente",
+        "applyBtn": "Aplicar directamente al código fuente",
+        "savedEdits": "{{count}} ediciones guardadas"
+      },
+      "memory": {
+        "written": "Aprobado en {{file}}",
+        "copiedRule": "Regla aprobada y copiada para {{file}}",
+        "approvedLocal": "Regla aprobada para {{file}}",
+        "sectionAria": "Propuestas de memoria de diseño",
+        "heading": "Memoria de diseño",
+        "seenCount": "Visto {{count}}×",
+        "approved": "Aprobado",
+        "approveBtn": "Aprobar en DESIGN.md",
+        "dismiss": "Descartar propuesta"
+      },
+      "motion": {
+        "title": "Captura de movimiento y voz",
+        "recording": "Grabando",
+        "ready": "Inactivo",
+        "subtitle": "Captura fallos de animación con las coordenadas del puntero y tu narración, recorre los fotogramas clave y envíalo todo directo a tu agente.",
+        "start": "Iniciar captura",
+        "stop": "Detener",
+        "markGlitch": "Marcar fallo",
+        "micActive": "Escuchando tu narración…",
+        "notePlaceholder": "Añadir una nota en este momento…",
+        "addNote": "Anotar",
+        "keyframeProgress": "Fotograma {{current}} / {{total}}",
+        "scrubAria": "Recorrer los fotogramas clave capturados",
+        "sendBtn": "Enviar informe de movimiento al agente"
+      },
+      "rulers": {
+        "overlayAria": "Reglas en píxeles CSS de Ceruden Studio",
+        "unitsHint": "CSS px: haz clic en las reglas para colocar guías",
+        "addVertical": "Haz clic en la regla superior para añadir una guía vertical",
+        "addHorizontal": "Haz clic en la regla izquierda para añadir una guía horizontal",
+        "removeGuide": "Quitar guía"
+      },
+      "action": {
+        "close": "Cerrar Ceruden Studio"
+      },
+      "toolbarAria": "Barra de herramientas de Ceruden Studio",
+      "toolsAria": "Herramientas del lienzo",
+      "toolbar": {
+        "rulers": "Reglas"
+      },
+      "verify": {
+        "seenByModel": "Visto por el modelo",
+        "capturedOnly": "Capturado · esperando al modelo",
+        "unverified": "Sin verificar",
+        "title": "Comprobación en varios viewports",
+        "subtitle": "Recorre los viewports 1440 / 820 / 390 cuando las fuentes se han cargado para detectar elementos fuera del marco, cortados o superpuestos.",
+        "sweeping": "Recorriendo 1440 / 820 / 390…",
+        "sweepAll": "Recorrer 1440 / 820 / 390",
+        "defectCount": "{{count}} problemas",
+        "clean": "Limpio",
+        "pending": "Sin ejecutar",
+        "telemetry": "{{scanned}} nodos · fuentes {{fonts}} · {{settled}} animaciones terminadas",
+        "sendToModel": "Enviar informe y marcar como visto por el modelo"
+      },
+      "versions": {
+        "barAria": "Versiones de {{place}}",
+        "previous": "Versión anterior",
+        "position": "{{place}}, {{number}} de {{count}}",
+        "next": "Versión siguiente",
+        "keep": "Usar esta",
+        "intro": "Tu agente escribe cada versión como código real. Recórrelas en la página y quédate con una.",
+        "pick": "Haz clic en una parte de la página y pide algunas versiones de ella.",
+        "idea": "¿Qué debería ser diferente?",
+        "howMany": "Cuántas",
+        "make": "Crear versiones"
+      },
+      "viewportCheck": {
+        "pageBroken": "Esta página muestra un error. Corrígelo primero y luego comprueba los tamaños."
+      }
+    },
+    "settings": {
+      "bridgePending": "Puente pendiente",
+      "runners": {
+        "probeError": "No se pudo sondear el ejecutor local.",
+        "yamlCopied": "Fragmento de models.yaml copiado para {{name}}.",
+        "yamlError": "No se pudo generar models.yaml.",
+        "colabReady": "Notebook de Colab L4 exportado: {{file}}",
+        "colabError": "No se pudo exportar el notebook de Colab.",
+        "title": "Ejecutores de pesos abiertos",
+        "description": "Sondea Ollama, LM Studio, vLLM y llama.cpp localmente, copia models.yaml o exporta un notebook de Google Colab L4 de 24 GB.",
+        "online": "En línea{{ms}}",
+        "offline": "Sin conexión",
+        "unchecked": "Sin sondear",
+        "probe": "Sondear",
+        "copyYaml": "models.yaml",
+        "baseUrlLabel": "URL base de {{name}}",
+        "modelsFound": "Modelos: {{list}}",
+        "colabTitle": "Notebook de Google Colab L4 (24 GB)",
+        "colabDescription": "Exporta un notebook .ipynb sin secretos para alojar un modelo de pesos abiertos en una GPU L4 de Colab.",
+        "colabModelLabel": "ID del modelo de Colab",
+        "exportColab": "Exportar .ipynb de Colab L4"
+      },
+      "hygiene": {
+        "scanError": "No se pudo ejecutar la auditoría de higiene del espacio de trabajo.",
+        "sarifSaved": "SARIF 2.1.0 exportado a {{path}}.",
+        "sarifDownloaded": "Informe SARIF 2.1.0 descargado.",
+        "sarifError": "No se pudo exportar el informe SARIF.",
+        "title": "Higiene de seguridad, licencias y marca",
+        "description": "Analiza los espacios de trabajo en busca de secretos en el código, riesgos de licencias AGPL/GPL, faltas en metadatos y encabezados y desvíos de marca, con exportación SARIF 2.1.0.",
+        "score": "Puntuación {{score}}/100",
+        "workspaceLabel": "Espacio de trabajo de destino",
+        "workspaceDescription": "Las comprobaciones estáticas cubren secretos, copyleft AGPL/GPL, encabezados de seguridad y tokens de marca de Ceruden.",
+        "scanning": "Analizando…",
+        "runScan": "Ejecutar auditoría",
+        "exportSarif": "Exportar SARIF 2.1.0",
+        "pathPlaceholder": "/ruta/al/espacio-de-trabajo",
+        "pathInputLabel": "Ruta del espacio de trabajo que se auditará",
+        "passCount": "{{count}} correctas",
+        "warnCount": "{{count}} avisos",
+        "failCount": "{{count}} fallos"
+      }
+    }
+  },
+  "main": {
+    "notifications": {
+      "agentApproval": {
+        "title": "{{agent}} necesita tu visto bueno",
+        "agent": "Un agente",
+        "body": "{{action}} en {{app}}. Configuración, Servidores MCP."
+      }
+    }
+  },
+  "mobile": {
+    "install": {
+      "title": "Consigue la app para el teléfono.",
+      "notInStores": "Aún no está en las tiendas de apps. La guía muestra cómo compilarla para tu teléfono. ¿Ya la tienes? Sigue al paso 2 para ver el QR de vinculación.",
+      "setupGuide": "Abrir guía de configuración",
+      "worksOn": "En beta para"
+    }
+  },
+  "artifacts": {
+    "notOpenYet": {
+      "title": "Compartir aún no está disponible",
+      "description": "Los enlaces públicos necesitan una cuenta de Ceruden, y las cuentas llegarán más adelante. Tus archivos se quedan en este equipo."
+    }
+  },
+  "taskPage": {
+    "empty": {
+      "noProjectsTitle": "No hay proyectos de los que mostrar tareas",
+      "noProjectsDescription": "Elige un proyecto arriba. Solo aparecen los proyectos con un remoto de GitHub o GitLab.",
+      "noRemoteProjects": "Ninguno de tus proyectos tiene todavía un remoto de GitHub o GitLab.",
+      "noProjectsBody": "Las tareas vienen de proyectos alojados en GitHub o GitLab. Agrega uno o elige uno arriba.",
+      "addProject": "Agregar proyecto"
+    }
+  },
+  "cloudComputer": {
+    "section": {
+      "title": "Equipos en la nube",
+      "description": "Dale a un espacio de trabajo su propia máquina. Sigue trabajando cuando cierras el portátil y suspendida no cuesta nada."
+    },
+    "key": {
+      "label": "Clave de Boat",
+      "placeholder": "Pega tu clave de Boat",
+      "checking": "Comprobando…",
+      "replace": "Reemplazar clave",
+      "add": "Agregar clave",
+      "cancel": "Cancelar",
+      "get": "Obtener una clave",
+      "savedDescription": "Guardada en este equipo, termina en {{hint}}. Boat te factura directamente.",
+      "unreadable": "Tu clave guardada no se puede leer en este equipo. Pégala de nuevo.",
+      "description": "Los equipos funcionan en tu propia cuenta de Boat, y Boat te factura directamente. La clave se queda en este equipo.",
+      "change": "Cambiar",
+      "remove": "Quitar"
+    },
+    "size": {
+      "small": "Pequeño",
+      "default": "Mediano",
+      "large": "Grande",
+      "xlarge": "Extragrande",
+      "label": "Tamaño",
+      "withPlan": "{{summary}}. Requiere el plan de ${{plan}} de Boat."
+    },
+    "stop": {
+      "label": "Suspender después de",
+      "description": "Una red de seguridad para tu factura. Los archivos se conservan y al abrir el espacio de trabajo se reactiva. La prueba gratuita de Boat se suspende a las 2 horas.",
+      "never": "Nunca",
+      "hours": "{{hours}} horas"
+    },
+    "name": "Equipo en la nube",
+    "sizeSummary": "{{cores}} núcleos, {{memory}} GB, ${{price}} por hora",
+    "needsKey": "Agrega una clave de Boat para usar uno",
+    "needsRemote": "Un equipo en la nube necesita un proyecto con un remoto de Git, como GitHub. Agrega uno e inténtalo de nuevo en unos minutos.",
+    "github": {
+      "label": "Iniciar sesión en GitHub",
+      "description": "Copia tu inicio de sesión de GitHub de este equipo a cada nuevo equipo en la nube, para que los agentes puedan hacer pull y push desde allí. Si está desactivado, inicias sesión en cada uno."
+    },
+    "build": {
+      "failed": "No se pudo iniciar tu equipo en la nube",
+      "start": "Iniciar equipo",
+      "title": "Iniciando tu equipo en la nube",
+      "logEmpty": "Preparando…",
+      "progress": "Iniciando equipo en la nube…"
+    },
+    "delete": {
+      "description": "Esto elimina el equipo en la nube de {{name}} y todos sus archivos. Antes, haz push de todo lo que quieras conservar.",
+      "title": "¿Eliminar el equipo en la nube?",
+      "workspaceDescription": "Elimina el equipo en la nube de este espacio de trabajo y todos sus archivos. Antes, haz push de todo lo que quieras conservar."
+    }
+  },
+  "landing": {
+    "githubSignInSteps": "Pulsa Enter y sigue los pasos en tu navegador. Esto se cierra cuando hayas iniciado sesión.",
+    "githubSignedOut": "GitHub no tiene la sesión iniciada",
+    "githubSignedOutDetail": "Inicia sesión para ver pull requests, issues y checks."
+  },
+  "clone": {
+    "failure": {
+      "diskFull": "El disco está lleno. Libera espacio.",
+      "folder": "No se puede guardar en esa carpeta principal. Elige una en la que puedas escribir.",
+      "unreachable": "No se pudo acceder a esa dirección. Comprueba si tiene errores y revisa tu conexión.",
+      "signIn": "Ese repositorio es privado o no existe. Comprueba la dirección y que Git tenga la sesión iniciada en una cuenta que pueda abrirlo.",
+      "notFound": "No hay ningún repositorio en esa dirección. Comprueba si tiene errores y que tengas acceso."
+    }
   }
 }
