@@ -25,6 +25,7 @@ import {
 } from './profile-routing/use-ssh-workspace-browser-route'
 import { openSshRoutedUrlInSystemBrowser } from '@/lib/workspace-ports/forwarded-url-system-browser-open'
 import type { BrowserLoadFailureAutoRetry } from '../navigate/browser-load-failure-auto-retry'
+import { DocPreviewTextEditHint } from '../workspace-doc/doc-preview-text-edit-control'
 import BrowserFind from './find/BrowserFind'
 import { ComparePageSizes } from '../page-sizes/ComparePageSizes'
 import { PageErrorNotice } from '../page-error/PageErrorNotice'
@@ -44,6 +45,7 @@ export function BrowserPageViewportOverlays({
   markup,
   isActive,
   feedbackBadgeRef,
+  showTextEditHint,
   findOpen,
   setFindOpen,
   webviewRef,
@@ -72,6 +74,7 @@ export function BrowserPageViewportOverlays({
   markup: MarkupModeController
   isActive: boolean
   feedbackBadgeRef: RefObject<BrowserPageFeedbackBadgeHandle | null>
+  showTextEditHint: boolean
   findOpen: boolean
   setFindOpen: Dispatch<SetStateAction<boolean>>
   webviewRef: MutableRefObject<Electron.WebviewTag | null>
@@ -124,6 +127,7 @@ export function BrowserPageViewportOverlays({
         showPaletteKeyHints
         isActive={isActive}
       />
+      {showTextEditHint ? <DocPreviewTextEditHint /> : null}
       <BrowserPageFeedbackBadge ref={feedbackBadgeRef} />
       <BrowserPasswordFillDropdown
         isActive={isActive}

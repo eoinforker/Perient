@@ -1,7 +1,9 @@
-import { TextCursorInput } from 'lucide-react'
+import { Check, TextCursorInput } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
+import type { BrowserChromeOverflowMenuProps } from '../assemble-chrome/toolbar/browser-chrome-toolbar'
 
 export type DocPreviewTextEditControl = {
   active: boolean
@@ -37,6 +39,30 @@ export function DocPreviewTextEditButton({
         {active ? t('browser.docTextEdit.done', 'Done editing text (Esc)') : label}
       </TooltipContent>
     </Tooltip>
+  )
+}
+
+export function DocPreviewTextEditMenuItem({
+  textEdit,
+  overflow
+}: {
+  textEdit: DocPreviewTextEditControl
+  overflow: Pick<BrowserChromeOverflowMenuProps, 'deferUntilClose'>
+}): React.JSX.Element {
+  const t = useTranslate()
+  return (
+    <DropdownMenuItem
+      role="menuitemcheckbox"
+      aria-checked={textEdit.active}
+      disabled={textEdit.disabled && !textEdit.active}
+      // The page takes the keyboard, so the menu must be gone first.
+      onSelect={() => overflow.deferUntilClose(textEdit.onToggle)}
+    >
+      {/* Why the colour: the icon's own class name reads as a text colour, which skips the menu's. */}
+      <TextCursorInput className="size-3.5 text-muted-foreground" />
+      {t('browser.docTextEdit.toggle', 'Edit text')}
+      {textEdit.active ? <Check className="ml-auto size-3.5 text-foreground" /> : null}
+    </DropdownMenuItem>
   )
 }
 

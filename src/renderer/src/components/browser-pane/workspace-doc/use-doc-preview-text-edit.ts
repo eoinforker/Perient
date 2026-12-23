@@ -44,6 +44,12 @@ export function useDocPreviewTextEdit(args: {
       setActive(false)
     }
   }
+  // A link to another file starts over: its text is not what the reader turned this on for.
+  const [editedDocument, setEditedDocument] = useState(document)
+  if (document !== editedDocument) {
+    setEditedDocument(document)
+    setActive(false)
+  }
   const session = useMemo(() => new DocPreviewTextEditSession(document), [document])
   const queueRef = useRef<Promise<void>>(Promise.resolve())
   const reloadRef = useRef(reload)

@@ -1,13 +1,4 @@
-import {
-  Check,
-  Copy,
-  ExternalLink,
-  FileCode2,
-  MoreHorizontal,
-  RefreshCw,
-  RotateCcw,
-  TextCursorInput
-} from 'lucide-react'
+import { Copy, ExternalLink, FileCode2, MoreHorizontal, RefreshCw, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -17,7 +8,10 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
-import type { DocPreviewTextEditControl } from './doc-preview-text-edit-control'
+import {
+  DocPreviewTextEditMenuItem,
+  type DocPreviewTextEditControl
+} from './doc-preview-text-edit-control'
 import type { BrowserChromeOverflowMenuProps } from '../assemble-chrome/toolbar/browser-chrome-toolbar'
 
 /** Preview grants have no browsing session or device emulation; expose document actions instead. */
@@ -66,19 +60,7 @@ export function DocPreviewOverflowMenu({
       >
         {overflow.navigationItems}
         {overflow.annotateToolItems}
-        {textEdit ? (
-          <DropdownMenuItem
-            role="menuitemcheckbox"
-            aria-checked={textEdit.active}
-            disabled={textEdit.disabled && !textEdit.active}
-            // The page takes the keyboard, so the menu must be gone first.
-            onSelect={() => overflow.deferUntilClose(textEdit.onToggle)}
-          >
-            <TextCursorInput className="size-3.5" />
-            {t('browser.docTextEdit.toggle', 'Edit text')}
-            {textEdit.active ? <Check className="ml-auto size-3.5 text-foreground" /> : null}
-          </DropdownMenuItem>
-        ) : null}
+        {textEdit ? <DocPreviewTextEditMenuItem textEdit={textEdit} overflow={overflow} /> : null}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={onReload}>
           <RefreshCw className="size-3.5" />
