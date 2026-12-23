@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { RemoteFileBrowser } from '../../host-path-browser/RemoteFileBrowser'
 import type { CloneFolderOverride } from '../clone-folder/use-clone-folder-override'
+import { describeCloneFailure } from './clone-failure-copy'
 import { CloneFolderNameField } from '../clone-folder/CloneFolderNameField'
 
 type CloneStepProps = {
@@ -46,6 +47,7 @@ export function CloneStep({
   submitDisabled = false
 }: CloneStepProps): React.JSX.Element {
   const t = useTranslate()
+  const failure = cloneError ? describeCloneFailure(cloneError, t) : null
   const urlFieldId = useId()
   const destinationFieldId = useId()
   const [browsingDestination, setBrowsingDestination] = useState(false)
@@ -204,8 +206,13 @@ export function CloneStep({
           />
         )}
 
-        {cloneError && (
-          <p className="text-[11px] text-destructive [overflow-wrap:anywhere]">{cloneError}</p>
+        {failure && (
+          <div role="alert" className="space-y-1 [overflow-wrap:anywhere]">
+            <p className="text-xs text-destructive">{failure.message}</p>
+            {failure.detail ? (
+              <p className="font-mono text-2xs text-muted-foreground">{failure.detail}</p>
+            ) : null}
+          </div>
         )}
 
         <Button onClick={submit} disabled={isCloning || submitDisabled} className="w-full">
