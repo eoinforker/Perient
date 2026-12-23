@@ -172,6 +172,7 @@ it.each([
     work.ownerKind = ownerKind
     vi.stubGlobal('window', {
       api: {
+        memory: { readSystemLevel: async () => 'none' },
         pty: {
           getTerminalAttention: async (ptyIds: string[]) => {
             work.attentionIds += ptyIds.length

@@ -1,7 +1,8 @@
 import type { AgentStatusEntry } from '../../../../../shared/agent-status/contracts/agent-status-types'
 import type { SleepingAgentSessionRecord } from '../../../../../shared/agent-session/lifecycle/agent-session-resume'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import type { RuntimeTerminalAttention } from '../../../../../shared/terminal/runtime/runtime-terminal-contracts'
+import type { SystemMemoryLevel } from '../../../../../shared/memory/system-memory-level'
+import type { RuntimeTerminalAttention } from '../../../../../shared/terminal/runtime/runtime-terminal-attention'
 import type {
   TerminalLayoutSnapshot,
   TerminalTab
@@ -30,5 +31,7 @@ export type AgentHibernationPlannerSnapshot = {
   foregroundTerminalLastSeenAtByTabId: Record<string, number | undefined>
   ptyBindingFirstSeenAtByPaneKey?: Record<string, number | undefined>
   boundaryResolvedAtByPaneKey?: Record<string, number | undefined>
+  /** This computer's memory; agents on another host keep the full idle time. */
+  memoryLevel?: SystemMemoryLevel
   now: number
 }

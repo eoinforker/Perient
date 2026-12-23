@@ -94,7 +94,8 @@ export function installBrowserGuestEditProtection(port: {
     const payload = {
       generation,
       dirty,
-      pictureInPicture: isPictureInPicture(),
+      // A silent video still loses its place on a reload, and like picture-in-picture it can end unseen.
+      pictureInPicture: isPictureInPicture() || isPlayingVideo(),
       contentType: document.contentType
     }
     // A shadow root can hide the exit event. Poll only while this frame reports PiP.
@@ -144,6 +145,13 @@ export function installBrowserGuestEditProtection(port: {
     report(true)
   })
   port.send(BROWSER_GUEST_PROTECTION_REPORT, { ready: true })
+}
+
+/** Muted loops are page decoration, not something being watched. */
+function isPlayingVideo(): boolean {
+  return Array.from(document.querySelectorAll('video')).some(
+    (video) => !video.paused && !video.ended && !(video.muted && video.loop)
+  )
 }
 
 function isPictureInPicture(): boolean {

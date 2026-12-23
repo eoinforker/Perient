@@ -8,10 +8,11 @@ import type {
 } from '../../../../../shared/workspace-layout/terminal-tab-types'
 import { parseRemoteRuntimePtyId } from '../../../../../shared/remote-runtime/remote-runtime-pty-id'
 import { lastInputBlocksHibernation } from './agent-hibernation-input-guard'
+import { isLiveChildWork } from '../../../../../shared/agent-status/child-work/agent-status-child-work-liveness'
 import { isLiveResumeAnchorForCompletedAgent } from '../../../../../shared/agent-session/lifecycle/resume/live-resume-anchor-record'
 import { agentTurnEndedUncleanly } from '../../../../../shared/agent-status/lifecycle/agent-main-agent-verdict'
 import type { AgentHibernationPlannerSnapshot } from './agent-hibernation-planner-snapshot'
-import type { RuntimeTerminalAttention } from '../../../../../shared/terminal/runtime/runtime-terminal-contracts'
+import type { RuntimeTerminalAttention } from '../../../../../shared/terminal/runtime/runtime-terminal-attention'
 
 export type EligiblePane = {
   paneKey: string
@@ -70,6 +71,8 @@ export function getEligiblePane(args: {
   ptyBindingFirstSeenAtByPaneKey: Record<string, number | undefined>
   boundaryResolvedAtByPaneKey: Record<string, number | undefined>
   inUsePtyIds: Set<string>
+  /** Another Ceruden host runs it, so that host has to guard what the agent left running. */
+  onRuntimeHost: boolean
   now: number
   idleMs: number
 }): EligiblePane | null {
@@ -94,8 +97,11 @@ export function getEligiblePane(args: {
   )
   if (
     entry.state !== 'done' ||
+    entry.restoredUnconfirmed === true ||
+    entry.executionHost === 'shared' ||
     agentTurnEndedUncleanly(entry) ||
     Boolean(entry.subagents?.length) ||
+    Boolean(entry.children?.some(isLiveChildWork)) ||
     hasUnsettledOrUnknownDispatch(entry) ||
     (sleepingRecord && !hasOnlyLiveResumeAnchor)
   ) {
@@ -134,6 +140,9 @@ export function getEligiblePane(args: {
   const runtimePtyId = toRuntimePtyId(ptyId)
   const attention = args.attentionByPtyId[runtimePtyId]
   if (!livePtyIds.has(runtimePtyId) || inUsePtyIds.has(runtimePtyId) || attention?.shownRemotely) {
+    return null
+  }
+  if (args.onRuntimeHost && !attention?.sleepChecksRunningWork) {
     return null
   }
   // Input from a paired client or phone reaches the host, not this window's own input stamps.

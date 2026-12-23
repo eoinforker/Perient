@@ -53,14 +53,14 @@ describe('urgent discard under memory pressure', () => {
     vi.useRealTimers()
   })
 
-  it('frees only the oldest page hidden 10 minutes, and only while memory is critical', () => {
+  it('frees only the oldest page hidden 10 minutes, and only while memory is low', () => {
     report('old', 1, false)
     vi.advanceTimersByTime(5 * MIN)
     report('newer', 2, false)
     vi.advanceTimersByTime(6 * MIN)
     expect(sent).toHaveLength(0)
 
-    level = 'critical'
+    level = 'moderate'
     tick()
     expect(sentIds()).toEqual(['old'])
     expect(scheduler.admit('old', 1, sent[0]!.policyToken)).toBe(true)
@@ -145,12 +145,46 @@ describe('urgent discard under memory pressure', () => {
     expect(scheduler.admit('page', 1, sent[0]!.policyToken)).toBe(false)
   })
 
+  it('frees the oldest page beyond the hidden page limit, never one seen in the last 10 minutes', () => {
+    for (let page = 1; page <= 3; page++) {
+      report(`page-${page}`, page, false)
+      vi.advanceTimersByTime(MIN)
+    }
+    vi.advanceTimersByTime(HOUR)
+    expect(sent).toHaveLength(0)
+
+    report('page-4', 4, false)
+    vi.advanceTimersByTime(0)
+    expect(sentIds()).toEqual(['page-1'])
+    expect(scheduler.admit('page-1', 1, sent[0]!.policyToken)).toBe(true)
+    scheduler.retired('page-1', 1)
+    scheduler.destroyed('page-1', 1)
+    vi.advanceTimersByTime(HOUR)
+    expect(sentIds()).toEqual(['page-1'])
+
+    // The oldest page refuses (a half-filled form, say): the next one goes, and it is not asked again.
+    report('page-5', 5, false)
+    vi.advanceTimersByTime(0)
+    expect(sentIds()).toEqual(['page-1', 'page-2'])
+    scheduler.refuse('page-2', 2, sent[1]!.policyToken)
+    vi.advanceTimersByTime(0)
+    expect(sentIds()).toEqual(['page-1', 'page-2', 'page-3'])
+  })
+
+  it('waits 10 minutes before freeing any page of a burst opened over the limit', () => {
+    for (let page = 1; page <= 6; page++) {
+      report(`page-${page}`, page, false)
+    }
+    vi.advanceTimersByTime(10 * MIN - 1)
+    expect(sent).toHaveLength(0)
+    vi.advanceTimersByTime(1)
+    expect(sent).toHaveLength(3)
+  })
+
   it('owns no timer and reads memory only on the shared sample while a page could be freed', () => {
     tick()
     expect(reads).toBe(0)
-    for (let page = 0; page < 300; page++) {
-      report(`page-${page}`, page + 1, false)
-    }
+    report('page', 1, false)
     const timers = vi.getTimerCount()
     level = 'moderate'
     for (let step = 0; step < 6; step++) {

@@ -1784,7 +1784,7 @@
       },
       "memorySaver": {
         "unviewedForLabel": "Unviewed for",
-        "unviewedForDescription": "Unload tabs after this much time out of view.",
+        "unviewedForDescription": "Unload tabs after this much time out of view. Older tabs go sooner when many are open or memory is low.",
         "hoursSuffix": "hours",
         "title": "Memory Saver",
         "description": "Unload inactive tabs to free memory. Tabs reload when reopened.",
@@ -1926,6 +1926,16 @@
       "reasoningEffort": "Reasoning effort",
       "search": {
         "duration": "duration"
+      },
+      "idleSleep": {
+        "after": "Sleep after",
+        "afterDescription": "Sooner when this computer is low on memory.",
+        "minutes": "minutes",
+        "title": "Put idle agents to sleep",
+        "description": "Free the memory of finished agents you have not looked at for a while. They pick up where they left off when you open them.",
+        "searchIdle": "idle",
+        "searchMemory": "memory",
+        "searchHibernate": "hibernate"
       }
     },
     "followSymlinkedDirectoriesKeywords": {

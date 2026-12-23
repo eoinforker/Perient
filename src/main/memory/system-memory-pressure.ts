@@ -1,4 +1,5 @@
-export type SystemMemoryLevel = 'none' | 'moderate' | 'critical'
+import type { SystemMemoryLevel } from '../../shared/memory/system-memory-level'
+export type { SystemMemoryLevel }
 
 // Available memory thresholds in KiB, from Chromium's threshold evaluator: Windows 1000/400 MiB,
 // macOS 1200/800 MiB (that count includes file cache). Chromium's macOS default reads the kernel's pressure

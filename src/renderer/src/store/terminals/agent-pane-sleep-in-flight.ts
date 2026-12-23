@@ -1,3 +1,8 @@
+/** Its host keeps the agent awake: orchestration work waits, or a command it started still runs. */
+export function isAgentSleepRefusal(error: unknown): boolean {
+  return /orchestration_busy|agent_sleep_work_running/.test(String(error))
+}
+
 const sleeping = new Map<string, Promise<void>>()
 
 export function trackAgentPaneSleep(paneKey: string, run: () => Promise<void>): Promise<void> {
@@ -14,7 +19,7 @@ export function trackAgentPaneSleep(paneKey: string, run: () => Promise<void>): 
   }
   pending.then(
     () => settle(false),
-    (err: unknown) => settle(String(err).includes('orchestration_busy'))
+    (err: unknown) => settle(isAgentSleepRefusal(err))
   )
   return pending
 }

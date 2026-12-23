@@ -1,6 +1,7 @@
 import { ipcRenderer } from 'electron'
 import { subscribeToIpc } from '../subscribe-to-ipc'
 import type { MemorySnapshot } from '../../../shared/diagnostics/process-stats-types'
+import type { SystemMemoryLevel } from '../../../shared/memory/system-memory-level'
 import type { PreloadApi } from '../../api-types'
 import type { PerfNoticeSignals } from '../../../shared/diagnostics/perf-notice-signals'
 
@@ -13,6 +14,7 @@ export const memoryApi = {
     ipcRenderer.invoke('memory:readPerfNoticeSignals'),
   countHiddenBrowserPages: (hiddenForMs: number): Promise<number> =>
     ipcRenderer.invoke('memory:countHiddenBrowserPages', hiddenForMs),
+  readSystemLevel: (): Promise<SystemMemoryLevel> => ipcRenderer.invoke('memory:readSystemLevel'),
   resourceWindowVisible: (): Promise<boolean> => ipcRenderer.invoke('memory:resourceWindowVisible'),
   onResourceWindowVisibility: (callback: (visible: boolean) => void): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent, visible: boolean): void =>
