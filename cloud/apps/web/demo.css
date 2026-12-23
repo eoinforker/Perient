@@ -20,7 +20,7 @@
   --a-side: #f0ede6; --a-main: #fff; --a-right: #f5f2ec; --a-fg: #16140f; --a-mut: #5f5a4d; --a-line: rgba(38, 32, 20, 0.12);
   --a-hov: rgba(25, 23, 18, 0.05); --a-sel: rgba(25, 23, 18, 0.09); --a-in: #cfcbc1; --a-bub: #f7f7f7; --a-pri: #0a6496; --a-card: #fff;
   --a-code: #fdfcfa; --a-add: rgba(26, 122, 66, 0.13); --a-del: rgba(184, 58, 42, 0.1); --a-addc: #1a7a42; --a-delc: #b83a2a; --a-mod: #895503;
-  --k-key: #b0432a; --k-str: #3c6d1a; --k-num: #865407; --k-com: #756f62;
+  --k-key: #9c3820; --k-str: #3c6d1a; --k-num: #865407; --k-com: #625c50;
   position: relative; z-index: 1; overflow: hidden; border-radius: 16px; background: var(--a-side); color: var(--a-fg);
   font: 400 13px/1.45 var(--sans); box-shadow: 0 60px 120px -40px rgba(0, 12, 24, 0.75), 0 0 0 1px rgba(3, 28, 42, 0.35);
 }
