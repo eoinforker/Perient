@@ -4,6 +4,8 @@ import { CheckCircle2, Eye, Loader2, MonitorSmartphone, Send, ShieldAlert } from
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
+import { toast } from 'sonner'
+import { isShowingPageError } from '../browser-pane/page-error/use-page-error'
 import { runWithCleanup } from '@/lib/run-with-cleanup'
 import {
   buildLayoutDefectDetectorScript,
@@ -74,6 +76,15 @@ export function StudioViewportCheckPanel({
 
   const handleSweepAll = async (): Promise<void> => {
     if (sweeping) {
+      return
+    }
+    if (await isShowingPageError(webviewRef.current)) {
+      toast.info(
+        t(
+          'ceruden.studio.viewportCheck.pageBroken',
+          'This page is showing an error. Fix it first, then check the sizes.'
+        )
+      )
       return
     }
     setSweeping(true)

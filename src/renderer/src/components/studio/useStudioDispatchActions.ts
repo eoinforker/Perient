@@ -16,6 +16,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { runWithCleanup } from '@/lib/run-with-cleanup'
 import type { CritiqueDispatchNotice } from './CritiqueTheaterBanners'
 import { deliverStudioPrompt, type StudioAnnotationSender } from './studio-agent-delivery'
+import { describeStudioElementSources } from './studio-element-sources'
 import { copyStudioText } from './studio-screenshot'
 import type { StudioDeliveryStatus } from './StudioToolbar'
 import { useStudioCritiqueActions, type CritiqueReplyApplyResult } from './useStudioCritiqueActions'
@@ -24,6 +25,7 @@ import { useStudioCritiqueActions, type CritiqueReplyApplyResult } from './useSt
 export function useStudioDispatchActions({
   worktreeId,
   annotationSend,
+  browserPageId,
   webviewRef,
   pageUrl,
   viewport,
@@ -34,6 +36,7 @@ export function useStudioDispatchActions({
 }: {
   worktreeId?: string
   annotationSend: StudioAnnotationSender | null
+  browserPageId: string
   webviewRef: RefObject<Electron.WebviewTag | null>
   pageUrl: string
   viewport: StudioViewportPreset
@@ -152,12 +155,13 @@ export function useStudioDispatchActions({
     const prompt = [
       formatEditPatchesForAgent(presentPatches, pageUrl),
       formatGuidesForAgent(guides, { pageUrl }),
-      formatCommentThreadsForAgent(threads, pageUrl, { statuses: anchorStatuses })
+      formatCommentThreadsForAgent(threads, pageUrl, { statuses: anchorStatuses }),
+      await describeStudioElementSources(browserPageId, presentPatches, threads)
     ]
       .filter(Boolean)
       .join('\n\n')
     return deliverPromptText(prompt, presentPatches)
-  }, [anchorStatuses, deliverPromptText, guides, pageUrl, presentPatches, threads])
+  }, [anchorStatuses, browserPageId, deliverPromptText, guides, pageUrl, presentPatches, threads])
 
   const sendCustomPrompt = useCallback(
     (prompt: string, screenshotPath?: string | null) =>
