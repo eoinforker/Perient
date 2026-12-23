@@ -1,7 +1,7 @@
-@font-face { font-family: "Geist"; src: url("./assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("./assets/fonts/Geist-Latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Ani Display"; src: url("./assets/fonts/AniDisplay.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Newsreader"; src: url("./assets/fonts/Newsreader.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: "Geist Mono"; src: url("./assets/fonts/GeistMono-Latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("./assets/fonts/Newsreader-Headline.woff2") format("woff2"); font-weight: 420; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("./assets/fonts/GeistMono-Site.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
 
 :root {
   --night: #0b0f13;
@@ -42,7 +42,7 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .nav { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color 0.3s; }
 .nav.is-stuck, .nav.is-open { background: rgba(11, 15, 19, 0.9); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .nav-in { display: flex; align-items: center; height: 68px; width: min(1200px, 100% - 48px); margin-inline: auto; }
-.brand { display: inline-flex; align-items: center; gap: 9px; font: 400 21px/1 var(--display); }
+.brand { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; font: 400 21px/1 var(--display); }
 .mark { width: 27px; height: 27px; }
 .nose { fill: #ff9a5c; stroke: #ff9a5c; }
 .nav-links { display: flex; gap: 30px; margin-left: 52px; font-size: 15px; }
@@ -125,7 +125,7 @@ h2 { font: 420 clamp(38px, 5vw, 68px)/1.02 var(--serif); letter-spacing: -0.03em
 .rider { position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: var(--c); overflow: hidden; }
 .rider img { width: 86%; margin: 14% auto 0; }
 .job { position: absolute; transform: translate(-50%, -50%); padding: 9px 16px; border-radius: 99px; background: var(--night-2); color: var(--mist); font-size: 15px; font-weight: 500; white-space: nowrap; transition: background-color 0.4s, color 0.4s; }
-.job.is-hit { background: var(--c); color: #fff; }
+.job.is-hit { background: color-mix(in srgb, var(--c) 72%, #000); color: #fff; }
 .stop { position: absolute; }
 .stop small { display: block; font-size: 14px; color: var(--mist); }
 .stop b { display: block; font: 440 25px/1.15 var(--serif); letter-spacing: -0.015em; }

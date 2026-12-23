@@ -60,7 +60,7 @@ pnpm start
 ## Layout
 
 - `content/docs/` — MDX pages + `meta.json` navigation
-- `public/docs/` — docs-only media, logo, and favicon (GIFs, posters, screenshots)
+- `public/docs/` — screenshots, logo, and favicon
 - `src/app/docs/` — fumadocs routes, OG images
 - `src/components/` — docs-scoped chrome (header/footer/search), not marketing site
 
@@ -68,9 +68,9 @@ pnpm start
 
 To prevent binary bloat in the public `eoinforker/ceruden` repository, `pnpm check:media` (enforced in `.github/workflows/docs.yml`) enforces:
 
-- **No video or GIF binaries in `docs/site/public/`** (`.gif`, `.mp4`, `.mov`, `.webm`, etc.). Animated demo clips resolve via `src/lib/demoMedia.mjs` from `NEXT_PUBLIC_DOCS_MEDIA_BASE` (defaulting to Cloudflare R2 at `https://media.ceruden.com/docs`).
+- **No video or GIF files.** Use a WebP or PNG screenshot of the app with demo data.
 - **250 KB max per static image** under `docs/site/public/` (prefer compressed WebP/AVIF screenshots) and **3 MB total budget** for `docs/site/public/`.
-- **Reference integrity**: every `/docs/...` image referenced in `content/docs/**/*.mdx` must exist on disk, and `/whats-new/` or legacy `ceruden.com` site links are rejected.
+- **Reference integrity**: every `/docs/...` image referenced in `content/docs/**/*.mdx` must exist on disk, and `/whats-new/` paths are rejected.
 
 ## SEO checks & structured data
 

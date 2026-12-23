@@ -197,3 +197,8 @@
   .reel li { gap: 12px; padding-right: 34px; }
   .reel img { width: 32px; height: 32px; }
 }
+@media (prefers-reduced-motion: reduce) and (max-width: 700px) {
+  .reel ul { justify-content: flex-start; gap: 16px 22px; }
+  .reel li { gap: 9px; padding-right: 0; font-size: 18px; }
+  .reel img { width: 24px; height: 24px; }
+}

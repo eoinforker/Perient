@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import { cn } from '@/lib/class-names'
-import { AutoplayClip } from '@/components/AutoplayClip'
 
 export function Prose({ children, className }: { children: ReactNode; className?: string }) {
   return (
@@ -84,15 +83,7 @@ function ZoomableImage({
   )
 }
 
-function isAnimatedClip(src: string): boolean {
-  return /\.(gif|mp4|webm)$/i.test(src)
-}
-
-/**
- * A docs figure. Animated `.mp4`/`.gif` clips render via AutoplayClip (static JPG poster +
- * viewport-gated MP4). Sized static images reserve their aspect box to prevent layout shift
- * and open full size in a new tab.
- */
+/** A docs figure. A sized picture reserves its space and opens full size in a new tab. */
 export function ImagePlaceholder({
   caption,
   src,
@@ -109,20 +100,15 @@ export function ImagePlaceholder({
   maxWidth?: number
 }) {
   if (src) {
-    const animated = isAnimatedClip(src)
     return (
       <figure
         className="my-6 overflow-hidden rounded-lg border border-border bg-card"
         style={maxWidth ? { maxWidth } : undefined}
       >
-        {animated ? (
-          <AutoplayClip src={src} alt={alt ?? caption} fill={false} />
-        ) : (
-          <ZoomableImage src={src} alt={alt ?? caption} width={width} height={height} />
-        )}
+        <ZoomableImage src={src} alt={alt ?? caption} width={width} height={height} />
         <figcaption className="flex items-start justify-between gap-4 border-t border-border/60 px-4 py-2 text-xs text-muted-foreground">
           <span>{caption}</span>
-          {width && !animated ? (
+          {width ? (
             <a
               href={src}
               target="_blank"

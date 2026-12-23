@@ -222,7 +222,7 @@ export DO_NOT_TRACK=1
 export CERUDEN_TELEMETRY_DISABLED=1
 ```
 
-The full policy is on the [privacy page](/privacy).
+The full policy is on the [privacy page](/privacy). The [terms](/terms) are short too.
 
 ## Report a security problem
 

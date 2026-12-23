@@ -8,8 +8,11 @@ import { Callout, ImagePlaceholder } from '@/components/docs/prose'
 This is the single most important page in the docs. By the end you'll have three agents running in parallel on three different approaches to the same task, with one PR shipped.
 
 <ImagePlaceholder
-  src="/docs/videos/ceruden-split-screen.mp4"
-  caption="Hero walkthrough: split pane with three agents, one per worktree"
+  src="/docs/app/agents.webp"
+  width={1800}
+  height={1125}
+  alt="Ceruden with projects and bots in the sidebar, a finished Claude Code chat in the middle and the changed files on the right."
+  caption="Each task has its own copy of the repo and its own agent."
 />
 
 ## 1. Add a repository
@@ -21,11 +24,6 @@ You can change the base ref later under the repo's settings.
 ## 2. Create a worktree
 
 Click the **+** next to the repo name. Type a task name ("fix-login-race" is fine, if you leave it blank, Ceruden names it after a marine creature).
-
-<ImagePlaceholder
-  src="/docs/videos/default-agent-opening.mp4"
-  caption="One-click workspace launcher: pick an agent or open an empty terminal. Customize the default in Settings."
-/>
 
 The launcher opens with your **default agent** preselected (configurable under [Settings → Agents](/docs/settings)) or an empty terminal if you'd rather start cold. Pinned worktrees stand out in the sidebar so the ones you actually live in stay visible.
 

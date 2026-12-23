@@ -8,8 +8,11 @@ import { ImagePlaceholder } from '@/components/docs/prose'
 Design Mode turns the Ceruden browser into a pointer-to-code tool. Toggle it on, click any UI element on the rendered page, and the element drops into the agent chat as rich context, with its DOM, computed styles, and a screenshot.
 
 <ImagePlaceholder
-  src="/docs/videos/ceruden-design-mode.mp4"
-  caption="Design Mode: click a button, it lands in the agent chat"
+  src="/docs/app/annotate.webp"
+  width={1800}
+  height={1125}
+  alt="A checkout page in the Ceruden browser with a button selected and a note asking for it to be green."
+  caption="Select an element and say what should change."
 />
 
 ## Turn it on
@@ -23,9 +26,24 @@ Click an element. Ceruden captures:
 - The element's HTML (outer and a small neighborhood).
 - Its computed CSS, colors, fonts, spacing.
 - A cropped screenshot of the element.
-- The source file/line if a dev-mode source map is available.
+- The source file, and the line where the framework gives it. See [Exact file and line](#exact-file-and-line).
 
 All of that ships into the active agent terminal as one attachment, and you type what you want changed.
+
+## Exact file and line
+
+When you pick an element on a page served by your development server, Ceruden names the code that wrote it, such as `src/Card.tsx:14:3`, so the agent opens the right file first.
+
+| Your app                             | What the agent gets |
+| ------------------------------------ | ------------------- |
+| React, including React 19            | File and line       |
+| Next.js, including server components | File and line       |
+| Svelte                               | File and line       |
+| Vue                                  | The component file  |
+
+If the element comes from a library, the agent gets the line in your code that used it. If one line writes several elements on the page, the agent is told how many, so it knows that a change there changes them all.
+
+This needs a development build. A production page has nothing to read, so Ceruden sends the element without a file and never guesses.
 
 ## Add highlighted text to a chat
 

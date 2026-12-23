@@ -51,7 +51,7 @@ kbd { display: inline-block; min-width: 24px; padding: 2px 7px; border-radius: 7
 
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
 .cards a { padding: 20px 22px 22px; border-radius: 16px; background: var(--night-2); transition: background-color 0.2s; }
-.cards a:hover { background: var(--sky); color: #fff; }
+.cards a:hover { background: var(--sky-ink); color: #fff; }
 .cards b { display: block; color: var(--cream); font-weight: 550; }
 .cards span { font-size: 16px; line-height: 1.45; }
 .agent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 4px 16px; padding: 0 !important; list-style: none !important; }
@@ -96,7 +96,7 @@ article .edit a { color: var(--mist); }
 .hits { overflow-y: auto; padding: 8px; }
 .hits:empty { display: none; }
 .hits a { display: block; padding: 11px 14px; border-radius: 12px; line-height: 1.4; }
-.hits a[aria-selected="true"] { background: var(--sky); color: #fff; }
+.hits a[aria-selected="true"] { background: var(--sky-ink); color: #fff; }
 .hits b { font-weight: 550; }
 .hits span { display: block; overflow: hidden; color: var(--mist); font-size: 15px; white-space: nowrap; text-overflow: ellipsis; }
 .hits a[aria-selected="true"] span { color: #fff; }

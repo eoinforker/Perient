@@ -16,9 +16,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
-    <link rel="preload" href="/assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/den.css?v=5" />
+    <link rel="preload" href="/assets/fonts/Newsreader-Headline.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/Geist-Latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/den.css?v=6" />
     <link rel="stylesheet" href="/foot.css" />
     <link rel="stylesheet" href="/docs/docs.css" />
     <script src="/base.js" defer></script>
@@ -50,7 +50,7 @@
           <h1>Browser</h1>
           <div class="lead"><p>Every workspace has its own browser, so you can see your app next to the agent that&#39;s changing it.</p>
 </div>
-<figure><img src="/assets/screens/app-browser.webp?v=4" width="2880" height="1800" alt="The built-in browser with the annotate tools" loading="lazy" /></figure>
+<figure><a href="/assets/screens/app-browser.webp?v=4" target="_blank" aria-label="Open the full size picture: The built-in browser with the annotate tools"><img src="/assets/screens/app-browser-1440.webp" srcset="/assets/screens/app-browser-1440.webp 1440w, /assets/screens/app-browser.webp?v=4 2880w" sizes="(max-width: 860px) 100vw, 760px" width="1440" height="900" alt="The built-in browser with the annotate tools" fetchpriority="high" /></a></figure>
 <h2 id="point-at-what-39-s-wrong">Point at what&#39;s wrong</h2>
 <ol>
 <li>Open your app in a browser tab with <kbd data-mac="⌘⇧B">Ctrl+Shift+B</kbd>.</li>
@@ -58,9 +58,21 @@
 <li>Click the thing that looks wrong and write what should change.</li>
 <li>Add more notes if you like, then select <strong>Send</strong>.</li>
 </ol>
-<p>The agent gets your note with a picture of the element, its HTML and its styles. If your development build has source maps, it gets the file and line too.</p>
+<p>The agent gets your note with a picture of the element, its HTML and its styles.</p>
+<p>On a page from your development server, it also gets the exact file and line, such as <code>src/Card.tsx:14</code>, so it doesn&#39;t have to search. That works with React, including React 19, Next.js and Svelte. With Vue it gets the component&#39;s file. If the same line makes several things on the page, the agent is told how many.</p>
 <p>You can also draw on a screenshot from the arrow next to <strong>Annotate</strong>.</p>
 <p>To send words instead, highlight any text on the page, right-click and choose <strong>Add to chat</strong>. Pick the agent and it waits in the message box until you send it.</p>
+<h2 id="fix-a-broken-page">Fix a broken page</h2>
+<p>When the page you&#39;re building shows a Vite or Next.js error, or crashes and goes blank, a notice says so at the bottom of the browser. Select <strong>Fix this</strong> and pick an agent. It gets the error, the file and the code around it, and starts.</p>
+<p>This works on pages at <code>localhost</code>. The notice goes away when the page loads again.</p>
+<h2 id="see-it-on-a-phone-a-tablet-and-a-desktop">See it on a phone, a tablet and a desktop</h2>
+<ol>
+<li>Open the <strong>⋯</strong> menu in the browser toolbar, then <strong>Viewport Size → Compare sizes</strong>.</li>
+<li>Ceruden pictures the whole page at each size, one after the other.</li>
+<li>Select a picture to carry on at that size.</li>
+</ol>
+<figure><a href="/assets/screens/app-sizes.webp?v=4" target="_blank" aria-label="Open the full size picture: One page pictured as a phone, a tablet and a desktop"><img src="/assets/screens/app-sizes-1440.webp" srcset="/assets/screens/app-sizes-1440.webp 1440w, /assets/screens/app-sizes.webp?v=4 2416w" sizes="(max-width: 860px) 100vw, 760px" width="1440" height="787" alt="One page pictured as a phone, a tablet and a desktop" loading="lazy" /></a></figure>
+<p>It uses the page you have open, so you stay signed in. The pictures update when your code changes, and nothing happens in the background once you close it.</p>
 <h2 id="compare-versions-of-one-part">Compare versions of one part</h2>
 <ol>
 <li>Select <strong>Studio</strong> in the browser toolbar, then <strong>Versions</strong>.</li>
@@ -91,7 +103,7 @@
           <p class="edit"><a href="https://github.com/eoinforker/ceruden/edit/main/cloud/apps/web/source" target="_blank" rel="noopener">Suggest a change</a><a href="https://github.com/eoinforker/ceruden/issues" target="_blank" rel="noopener">Report a problem</a></p>
         </article>
       </main>
-      <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#point-at-what-39-s-wrong">Point at what's wrong</a><a href="#compare-versions-of-one-part">Compare versions of one part</a><a href="#design-something-new">Design something new</a><a href="#let-the-agent-look">Let the agent look</a><a href="#stay-signed-in">Stay signed in</a></nav>
+      <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#point-at-what-39-s-wrong">Point at what's wrong</a><a href="#fix-a-broken-page">Fix a broken page</a><a href="#see-it-on-a-phone-a-tablet-and-a-desktop">See it on a phone, a tablet and a desktop</a><a href="#compare-versions-of-one-part">Compare versions of one part</a><a href="#design-something-new">Design something new</a><a href="#let-the-agent-look">Let the agent look</a><a href="#stay-signed-in">Stay signed in</a></nav>
     </div>
     <dialog class="search" data-search aria-label="Search the docs"><form method="dialog"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" /></label><button value="close">Esc</button></form><div class="hits" role="listbox" aria-label="Results"></div></dialog>
 
