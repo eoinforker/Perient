@@ -4,7 +4,7 @@ import { usePathname, useRouter, useSegments, type ErrorBoundaryProps } from 'ex
 import { discardInitialLaunchIntent } from '../../navigation/initial-launch-intent'
 import { recordNativeRenderError } from '../../diagnostics/native-render-log'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
-import { radii, spacing, typography, pressedStyle } from '../../theme/mobile-theme'
+import { radii, spacing, typography, pressedStyle, type } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 
 type NativeScreenRecoveryProps = ErrorBoundaryProps & {
@@ -54,7 +54,13 @@ export function NativeScreenRecovery({ error, retry, onHome }: NativeScreenRecov
   return (
     <View style={styles.container}>
       <Text style={styles.title}>
-        {t('components.nativeScreenRecovery.title', 'Something went wrong')}
+        {t('components.nativeScreenRecovery.stopped', 'This screen stopped working')}
+      </Text>
+      <Text style={styles.message}>
+        {t(
+          'components.nativeScreenRecovery.message',
+          'Your computer and its agents aren’t affected.'
+        )}
       </Text>
       {canRetryCurrentScreen ? (
         <Pressable
@@ -136,20 +142,22 @@ const stylesSheet = themedStyleSheet((colors) => ({
     padding: spacing.xl,
     gap: spacing.md
   },
-  title: {
-    color: colors.textPrimary,
-    fontSize: typography.titleSize,
-    fontWeight: '600',
+  title: { ...type.emptyTitle, color: colors.textPrimary, textAlign: 'center' },
+  message: {
+    ...type.emptyBody,
+    color: colors.textSecondary,
     textAlign: 'center',
     marginBottom: spacing.sm
   },
   retryButton: {
     backgroundColor: colors.surfaceBright,
     borderRadius: radii.control,
+    minHeight: 48,
+    justifyContent: 'center',
     padding: spacing.md,
     alignItems: 'center'
   },
   retryText: { color: colors.bgBase, fontSize: typography.bodySize, fontWeight: '600' },
-  homeButton: { padding: spacing.md, alignItems: 'center' },
+  homeButton: { minHeight: 48, justifyContent: 'center', alignItems: 'center' },
   homeText: { color: colors.textPrimary, fontSize: typography.bodySize }
 }))

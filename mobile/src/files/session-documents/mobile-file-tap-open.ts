@@ -111,7 +111,7 @@ function fileTapTransportErrorMessage(error: unknown, pathText: string): string 
   if (FILE_TAP_TIMEOUT_PATTERN.test(raw)) {
     return pathText
       ? t('files.markdownFileLink.timedOut', 'Timed out opening {{path}}', { path: pathText })
-      : t('files.markdownFileLink.timedOutHost', 'Timed out waiting for the host')
+      : t('files.markdownFileLink.timedOutHost', 'Your computer took too long to answer')
   }
   return !raw || RAW_TRANSPORT_DETAIL_PATTERN.test(raw) || raw.length > 160 ? undefined : raw
 }

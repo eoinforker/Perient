@@ -34,7 +34,7 @@ export function MobileAccountsLoadState({
     return (
       <MobileStateView
         icon={CircleAlert}
-        title={t('components.hostCard.pairingInvalid', 'Pairing invalid')}
+        title={t('components.hostCard.pairingInvalid', 'Pair again')}
         message={t(
           'accounts.screen.pairingInvalidMessage',
           'Re-pair this phone with your desktop to see its accounts.'
@@ -56,7 +56,7 @@ export function MobileAccountsLoadState({
         title={
           hostName
             ? t('accounts.screen.connectingTo', 'Connecting to {{name}}…', { name: hostName })
-            : t('accounts.screen.connecting', 'Connecting to host…')
+            : t('accounts.screen.connecting', 'Connecting…')
         }
       />
     )

@@ -66,6 +66,7 @@ export function MobileNativeChatControlSwap({
         <Animated.View
           key={leaving.key}
           pointerEvents="none"
+          aria-hidden
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
           style={[

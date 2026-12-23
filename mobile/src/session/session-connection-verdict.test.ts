@@ -80,6 +80,6 @@ describe('sessionConnectionVerdict', () => {
   })
 
   it('falls back to a generic host name before the stored name loads', () => {
-    expect(label({ hostName: null, relayHostReachability: 'host-offline' })).toBe('Host is offline')
+    expect(label({ hostName: null, relayHostReachability: 'host-offline' })).toBe('Computer is offline')
   })
 })

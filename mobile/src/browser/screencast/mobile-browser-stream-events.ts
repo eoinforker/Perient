@@ -81,7 +81,7 @@ export function handleBrowserScreencastEvent(args: HandleScreencastEventArgs): v
       setBusy(false)
     }
     // An error frame before the end already said why.
-    setStreamStopped((current) => current ?? translate('browser.stream.stopped', 'Stream stopped'))
+    setStreamStopped((current) => current ?? translate('browser.stream.stopped', 'Browser paused'))
   } else if (event.type === 'dialog') {
     const dialogType = event.dialogType ?? 'alert'
     const message = event.message ?? translate('browser.stream.dialogTitle', 'Browser dialog')
@@ -108,7 +108,7 @@ export function handleBrowserScreencastEvent(args: HandleScreencastEventArgs): v
     const message =
       event.message ??
       event.error?.message ??
-      translate('browser.stream.failed', 'Browser stream failed.')
+      translate('browser.stream.failed', 'Couldn’t show the browser.')
     // The host stops the stream after an error frame, so it offers Reconnect like an end.
     if (shouldSurfaceBrowserError(message)) {
       setStreamStopped(message)

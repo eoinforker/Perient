@@ -19,7 +19,7 @@ function predictiveEchoModeOptions(t: Translate): PickerOption<PredictiveEchoMod
       label: t('app.terminalSettings.predictiveEchoOff', 'Off'),
       subtitle: t(
         'app.terminalSettings.predictiveEchoOffDetail',
-        'Wait for the host to echo every keystroke.'
+        'Letters appear once your computer has them.'
       )
     },
     {
@@ -33,10 +33,7 @@ function predictiveEchoModeOptions(t: Translate): PickerOption<PredictiveEchoMod
     {
       value: 'always',
       label: t('app.terminalSettings.predictiveEchoAlways', 'Always'),
-      subtitle: t(
-        'app.terminalSettings.predictiveEchoAlwaysDetail',
-        'Predict typing once the prompt confirms echo.'
-      )
+      subtitle: t('app.terminalSettings.predictiveEchoAlwaysDetail', 'Letters appear as you type.')
     }
   ]
 }
@@ -69,12 +66,12 @@ export function useTerminalPredictiveEchoSettingsUi(
       title={t('app.terminalSettings.typingHeading', 'Typing')}
       footer={t(
         'app.terminalSettings.predictiveEchoFooter',
-        'Shows typing before the host replies.'
+        'Show what you type before your computer replies. Helps on slow connections.'
       )}
     >
       <ListRow
         key="predictive-echo-mode"
-        title={t('app.terminalSettings.predictiveEcho', 'Predictive local echo')}
+        title={t('app.terminalSettings.predictiveEcho', 'Instant typing')}
         value={modeLabel}
         picker
         onPress={() => setOpenPicker('mode')}
@@ -93,7 +90,7 @@ export function useTerminalPredictiveEchoSettingsUi(
     <>
       <PickerModal<PredictiveEchoMode>
         visible={openPicker === 'mode'}
-        title={t('app.terminalSettings.predictiveEcho', 'Predictive local echo')}
+        title={t('app.terminalSettings.predictiveEcho', 'Instant typing')}
         options={modeOptions}
         selected={settings.mode}
         onSelect={settings.setMode}

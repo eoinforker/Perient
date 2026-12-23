@@ -214,6 +214,7 @@ function FileReaderDocument({
             </View>
             <View style={styles.diffNotesActions}>
               <Pressable
+                accessibilityRole="button"
                 style={({ pressed }) => [
                   styles.diffNotesActionButton,
                   !canCopyNotes && styles.diffCommentButtonDisabled,
@@ -227,6 +228,7 @@ function FileReaderDocument({
                 <Text style={styles.diffNotesActionText}>{t('common.copy', 'Copy')}</Text>
               </Pressable>
               <Pressable
+                accessibilityRole="button"
                 style={({ pressed }) => [
                   styles.diffNotesActionButton,
                   !canSendNotes && styles.diffCommentButtonDisabled,

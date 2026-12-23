@@ -2203,7 +2203,6 @@
       "unsavedName": "Kaydedilmemiş ad: {{name}}"
     },
     "nativeScreenRecovery": {
-      "title": "Bir sorun oluştu",
       "tryAgain": "Tekrar dene",
       "home": "Ana sayfa"
     },
@@ -7206,7 +7205,6 @@
   "bots": {
     "section": {
       "title": "Botlar",
-      "summary": "{{title}}: {{total}} bot; {{attention}} bot sizden işlem bekliyor, {{unread}} okunmamış, {{working}} bot çalışıyor",
       "loadingStatus": "Bots yükleniyor…",
       "loadingShort": "Yükleniyor…",
       "newBot": "Yeni bot",

@@ -112,6 +112,7 @@ export function TerminalFontPreview({ textScale, fontStyle, columnsWidth, height
           onLoadEnd={handleLoadEnd}
           onMessage={onMessage}
           importantForAccessibility="no-hide-descendants"
+          aria-hidden
           accessibilityElementsHidden
         />
       </View>

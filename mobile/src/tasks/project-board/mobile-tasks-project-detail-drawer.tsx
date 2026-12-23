@@ -152,6 +152,7 @@ export function renderMobileTasksProjectDetailDrawer(model: ConnectionPresentati
                       const selected = projectRowItem.content.issueType?.id === issueType.id
                       return (
                         <Pressable
+                          accessibilityRole="button"
                           key={issueType.id}
                           style={({ pressed }) => [
                             styles.detailChip,
@@ -177,6 +178,7 @@ export function renderMobileTasksProjectDetailDrawer(model: ConnectionPresentati
                     })}
                     {projectRowItem.content.issueType ? (
                       <Pressable
+                        accessibilityRole="button"
                         style={({ pressed }) => [styles.detailChip, pressed && pressedStyle]}
                         disabled={projectMutating}
                         onPress={() => void mutateProjectRowIssueType(projectRowItem, null)}

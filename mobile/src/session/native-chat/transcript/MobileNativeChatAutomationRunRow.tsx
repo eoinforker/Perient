@@ -23,7 +23,7 @@ import { botAutomationWhenParts } from '../../../../../src/shared/bots/bot-autom
 import { formatAutomationScheduleDescriptor } from '../../../automations/automation-schedule-label'
 import { MobileSourceCopyButton } from '../../../components/code-presentation/MobileSourceCopyButton'
 import { automationRunMark } from '../../../../../src/shared/automations/automation-chat-row'
-import { typography } from '../../../theme/mobile-theme'
+import { pressedStyle, typography } from '../../../theme/mobile-theme'
 import { openExternalLink } from '../../../platform/external-links/external-link'
 import { MobileAutomationRunInstructions } from './MobileAutomationRunInstructions'
 import {
@@ -251,7 +251,11 @@ export function MobileNativeChatAutomationRunRow({
           </>
         ) : null}
         {openAutomation ? (
-          <Pressable accessibilityRole="link" onPress={openAutomation} style={styles.linkRow}>
+          <Pressable
+            accessibilityRole="link"
+            onPress={openAutomation}
+            style={({ pressed }) => [styles.linkRow, pressed && pressedStyle]}
+          >
             <Text style={[styles.link, meta]}>{say('openAutomation')}</Text>
           </Pressable>
         ) : null}
@@ -261,7 +265,7 @@ export function MobileNativeChatAutomationRunRow({
           <Pressable
             accessibilityRole="link"
             onPress={() => openExternalLink(link.url)}
-            style={styles.linkRow}
+            style={({ pressed }) => [styles.linkRow, pressed && pressedStyle]}
           >
             <Text style={[styles.link, meta]}>{link.label}</Text>
             <ArrowUpRight size={12} color={colors.textSecondary} />

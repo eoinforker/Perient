@@ -177,6 +177,7 @@ export function renderMobileTasksWorkspaceSparsePicker(model: ConnectionPresenta
           ))}
         </ListGroup>
         <Pressable
+          accessibilityRole="button"
           style={({ pressed }) => [
             styles.inlineSaveButton,
             !workspaceSparsePresetsLoaded || workspaceSparsePresetsLoading

@@ -147,7 +147,7 @@ export function NotificationDisplayTest({ onTroubleshoot }: { onTroubleshoot: ()
         await localTest(
           t(
             'settings.notificationDisplayTest.noToken',
-            'No push token is available on this phone.'
+            'This phone isn’t set up for notifications yet.'
           ),
           true
         )

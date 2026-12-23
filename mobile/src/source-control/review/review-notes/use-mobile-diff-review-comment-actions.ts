@@ -85,7 +85,7 @@ export function useMobileDiffReviewCommentActions(input: CommentActionsInput) {
       reviewState: MobileDiffReviewState
     ) => {
       if (!client || connState !== 'connected') {
-        throw new Error(translate('common.waitingForHost', 'Waiting for host…'))
+        throw new Error(translate('common.waitingForHost', 'Waiting for your computer…'))
       }
       const response = await sessionWorktreeNotesWrite.request(client, {
         worktree: `id:${worktreeId}`,

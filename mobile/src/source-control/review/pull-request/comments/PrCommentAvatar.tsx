@@ -40,6 +40,7 @@ export function PrCommentAvatar({
   return (
     <View
       style={[styles.avatar, { width: size, height: size, backgroundColor: `${tone}33` }]}
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >

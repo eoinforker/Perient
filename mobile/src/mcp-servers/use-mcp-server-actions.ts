@@ -276,7 +276,7 @@ export function useMcpServerActions(args: {
         title: t('mcpServers.moveTitle', 'Move {{name}} to Ceruden?', { name: entry.name }),
         message: t(
           'mcpServers.moveMessage',
-          'Ceruden uses a new or existing entry on this host’s MCP server list. It tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Ceruden backs up that file.',
+          'Ceruden uses a new or existing entry on this computer’s MCP server list. It tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Ceruden backs up that file.',
           {
             agents: new Intl.ListFormat(getUiIntlLocale(), { type: 'conjunction' }).format(
               mcpMoveRemovesFrom(entry).map(mcpAgentName)

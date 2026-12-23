@@ -43,6 +43,7 @@ export function MobileOnboardingPage({
       style={[styles.page, { width }]}
       contentContainerStyle={styles.pageContent}
       showsVerticalScrollIndicator={false}
+      aria-hidden={!active}
       accessibilityElementsHidden={!active}
       importantForAccessibility={active ? 'auto' : 'no-hide-descendants'}
     >

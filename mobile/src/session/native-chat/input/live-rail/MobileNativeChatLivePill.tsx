@@ -94,6 +94,7 @@ export function MobileNativeChatLivePill({
               <Text
                 style={[styles.time, chatMetaType(fontScale)]}
                 importantForAccessibility="no"
+                aria-hidden
                 accessibilityElementsHidden
               >
                 {time}

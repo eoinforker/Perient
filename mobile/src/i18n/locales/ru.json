@@ -2321,7 +2321,6 @@
       "unsavedName": "Несохранённое название: {{name}}"
     },
     "nativeScreenRecovery": {
-      "title": "Что-то пошло не так",
       "tryAgain": "Повторить",
       "home": "Главная"
     },
@@ -7554,7 +7553,6 @@
   "bots": {
     "section": {
       "title": "Боты",
-      "summary": "{{title}}, ботов: {{total}}, ждут вас: {{attention}}, непрочитанных: {{unread}}, работают: {{working}}",
       "loadingStatus": "Загрузка Bots…",
       "loadingShort": "Загрузка…",
       "newBot": "Новый бот",

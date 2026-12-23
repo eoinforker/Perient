@@ -42,7 +42,7 @@ export const MobileSessionConnectionBanner = memo(function MobileSessionConnecti
             }
             message={
               stalled
-                ? t('common.waitingForHost', 'Waiting for host…')
+                ? t('common.waitingForHost', 'Waiting for your computer…')
                 : (c.connectionStatusLabel ?? c.terminalSummary)
             }
             tone={escalatedOutage && c.connectionEscalated ? 'failure' : 'notice'}

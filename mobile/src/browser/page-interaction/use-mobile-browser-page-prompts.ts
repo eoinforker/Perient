@@ -45,15 +45,21 @@ function downloadNotice(event: PageEvent): string | null {
   const saved = event.download?.savePath
   const path = typeof claimed === 'string' ? claimed : typeof saved === 'string' ? saved : ''
   if (event.type === 'downloadRequested' && path) {
-    return translate('browser.pagePrompt.downloadStarted', 'Downloading to {{path}} on the host', {
-      path
-    })
+    return translate(
+      'browser.pagePrompt.downloadStarted',
+      'Downloading to {{path}} on your computer',
+      {
+        path
+      }
+    )
   }
   if (event.type !== 'downloadFinished') {
     return null
   }
   if (event.download?.status === 'completed' && path) {
-    return translate('browser.pagePrompt.downloadSaved', 'Saved to {{path}} on the host', { path })
+    return translate('browser.pagePrompt.downloadSaved', 'Saved to {{path}} on your computer', {
+      path
+    })
   }
   return event.download?.status === 'canceled'
     ? translate('browser.pagePrompt.downloadCanceled', 'Download canceled.')

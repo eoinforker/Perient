@@ -9,7 +9,7 @@ import { SheetPrimaryButton } from '../components/sheets/SheetPrimaryButton'
 import { SheetSecondaryButton } from '../components/sheets/SheetSecondaryButton'
 import { TextInputModal } from '../components/sheets/TextInputModal'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
-import { spacing, type } from '../theme/mobile-theme'
+import { spacing, type, pressedStyle } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 import { MobileWelcomeBots } from './MobileWelcomeBots'
 import { MobileHomeAppMoveBanner } from './MobileHomeAppMoveBanner'
@@ -59,6 +59,7 @@ export function MobileHomeWelcome(props: {
           <View style={[styles.bar, { top: insets.top, left: insets.left }]}>
             <CerudenLogo size={30} color={INK} />
             <Pressable
+              style={({ pressed }) => pressed && pressedStyle}
               accessibilityRole="button"
               accessibilityLabel={t('common.settings', 'Settings')}
               hitSlop={12}
@@ -93,6 +94,7 @@ export function MobileHomeWelcome(props: {
               )}
             </Text>
             <Pressable
+              style={({ pressed }) => pressed && pressedStyle}
               accessibilityRole="link"
               hitSlop={10}
               onPress={() => void Linking.openURL(`https://${SITE}`).catch(() => {})}

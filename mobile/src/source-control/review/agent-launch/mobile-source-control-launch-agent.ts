@@ -95,7 +95,7 @@ export function resolveMobileSourceControlLaunchAgent(
       kind: 'unavailable',
       message: t(
         'session.sourceControlLaunchAgent.savedAgentUnavailable',
-        'The saved agent for this action is not available on this workspace host.'
+        'The agent saved for this action isn’t on this workspace’s computer.'
       )
     }
   }
@@ -112,7 +112,7 @@ export function resolveMobileSourceControlLaunchAgent(
         kind: 'unavailable',
         message: t(
           'session.sourceControlLaunchAgent.noEnabledAgent',
-          'No enabled AI agent was detected on this workspace host.'
+          'No agent is turned on for this workspace’s computer.'
         )
       }
 }

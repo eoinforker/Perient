@@ -1,3 +1,4 @@
+import { pressedStyle } from '../theme/mobile-theme'
 import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
@@ -75,6 +76,7 @@ export function MobileBotGroupApprovalDock({
   return (
     <View>
       <Pressable
+        style={({ pressed }) => pressed && pressedStyle}
         accessibilityRole="button"
         accessibilityLabel={t('bots.groups.pendingRequests', 'Pending requests')}
         onPress={() => setListing(true)}

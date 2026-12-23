@@ -6,7 +6,7 @@
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": ["ceruden", "cerufox", "perient", "ceruden"],
+    "scheme": ["ceruden", "cerufox", "perient"],
     "newArchEnabled": true,
     "experiments": {
       "reactCompiler": true

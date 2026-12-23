@@ -18,7 +18,7 @@ import { intlLocaleFor } from '../../i18n/ui-intl-locale'
 import { useMobileTranslation, useMobileUiLocale } from '../../i18n/use-mobile-translation'
 import { MobileAgentIcon } from '../../components/icons/MobileAgentIcon'
 import { mobileTuiAgentLabel } from '../../agents/mobile-tui-agents'
-import { spacing } from '../../theme/mobile-theme'
+import { pressedStyle, spacing } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import { formatTimeAgo } from '../../worktree/agent-lineage/agent-row-display'
@@ -51,7 +51,7 @@ export const MobileHomeAutomationRow = memo(function MobileHomeAutomationRow(pro
         onPressIn={() => setPressed(true)}
         onPressOut={() => setPressed(false)}
         onPress={props.onOpen}
-        style={list.text}
+        style={({ pressed }) => [list.text, pressed && pressedStyle]}
       >
         <Text style={list.title} numberOfLines={1}>
           {automation.name}

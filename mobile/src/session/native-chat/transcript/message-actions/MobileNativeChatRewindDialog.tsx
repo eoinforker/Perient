@@ -100,6 +100,7 @@ function MobileNativeChatFileRewindSheet({
       </View>
       <View style={styles.actions}>
         <Pressable
+          accessibilityRole="button"
           disabled={isChecking}
           style={({ pressed }) => [
             styles.button,
@@ -116,6 +117,7 @@ function MobileNativeChatFileRewindSheet({
           </Text>
         </Pressable>
         <Pressable
+          accessibilityRole="button"
           style={({ pressed }) => [styles.button, styles.cancelButton, pressed && styles.pressed]}
           onPress={() => onClose({ confirmed: false })}
         >

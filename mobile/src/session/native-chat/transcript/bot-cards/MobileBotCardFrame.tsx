@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Pressable, Text, View } from 'react-native'
-import { radii, spacing, typography } from '../../../../theme/mobile-theme'
+import { pressedStyle, radii, spacing, typography } from '../../../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../../../theme/themed-styles'
 import { stylesSheet } from '../agent-messages/mobile-agent-message-card-styles'
 import { scaledType } from '../messages/mobile-native-chat-message-styles'
@@ -72,7 +72,7 @@ export function MobileBotCardFrame({
           accessibilityRole="button"
           accessibilityState={{ expanded: expanded === true }}
           onPress={onToggle}
-          style={styles.toggle}
+          style={({ pressed }) => [styles.toggle, pressed && pressedStyle]}
         >
           {head}
         </Pressable>

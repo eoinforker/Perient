@@ -201,7 +201,10 @@ function sameAccountScope(
 
 function invalidResetResponse(): Error {
   return new Error(
-    translate('components.codexResetCredit.invalidResponse', 'Invalid reset response from host')
+    translate(
+      'components.codexResetCredit.invalidResponse',
+      'Couldn’t read the reset reply. Try again.'
+    )
   )
 }
 
