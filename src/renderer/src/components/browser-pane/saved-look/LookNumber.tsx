@@ -5,6 +5,7 @@ import { cn } from '@/lib/class-names'
 /** A small number that applies while you type or press the arrow keys, and settles when you leave. */
 export function LookNumber({
   label,
+  caption,
   value,
   min,
   max,
@@ -13,6 +14,8 @@ export function LookNumber({
   className
 }: {
   label: string
+  /** The label in short, for rows where the number alone would not say what it is. */
+  caption?: string
   value: number
   min: number
   max: number
@@ -21,7 +24,7 @@ export function LookNumber({
   className?: string
 }): React.JSX.Element {
   const [draft, setDraft] = useState<string | null>(null)
-  return (
+  const field = (
     <Input
       type="number"
       density="compact"
@@ -41,5 +44,13 @@ export function LookNumber({
       }}
       onBlur={() => setDraft(null)}
     />
+  )
+  return caption ? (
+    <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+      <span aria-hidden="true">{caption}</span>
+      {field}
+    </span>
+  ) : (
+    field
   )
 }

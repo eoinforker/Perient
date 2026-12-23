@@ -60,7 +60,7 @@ function savedLook(page: unknown): LookFile {
 }
 
 describe('saved look', () => {
-  it('lets nothing but plain font names, hex colours and clamped numbers through from a page', () => {
+  it('lets nothing but plain font names, hex colors and clamped numbers through from a page', () => {
     const attack = 'red;background:url(https://evil.test/x)'
     const look = savedLook({
       ...honestPage,

@@ -60,7 +60,7 @@ class Palette {
       .toSorted((a, b) => distance(a.value, value) - distance(b.value, value))[0]
   }
 
-  /** The id for a colour a piece uses, naming it when no role already covers it. */
+  /** The id for a color a piece uses, naming it when no role already covers it. */
   idFor(value: string, uses?: number): string {
     const near = this.nearest(value, 10)
     if (near) {

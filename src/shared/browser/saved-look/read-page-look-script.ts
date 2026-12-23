@@ -1,5 +1,5 @@
 /**
- * Measures the open page once and returns JSON: colours, type, sizes and the shape of its most used
+ * Measures the open page once and returns JSON: colors, type, sizes and the shape of its most used
  * button, field and card. It reads computed style only, never words, pictures or source.
  */
 export const READ_PAGE_LOOK_SCRIPT = `(() => {

@@ -70,7 +70,7 @@ export type MeasuredPiece = z.infer<typeof Piece>
 export type MeasuredText = z.infer<typeof MeasuredType>
 export type LookTokens = Omit<LookFile['versions'][number], 'id' | 'savedAt' | 'by' | 'note'>
 
-/** What a page answered, trusted only as far as numbers, hex colours and plain font names. */
+/** What a page answered, trusted only as far as numbers, hex colors and plain font names. */
 export function parsePageMeasurements(value: unknown): PageMeasurements | null {
   let json = value
   if (typeof value === 'string') {

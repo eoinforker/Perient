@@ -17,7 +17,7 @@ export type SavedLookBoardProps = {
   onSave: (content: string) => Promise<boolean>
 }
 
-/** A site's colours, type and key pieces as a board you can edit, comment on and hand to an agent. */
+/** A site's colors, type and key pieces as a board you can edit, comment on and hand to an agent. */
 export default function SavedLookBoard({
   content,
   file,

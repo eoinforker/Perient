@@ -10,7 +10,7 @@ const between = (min: number, max: number, places = 2) =>
 
 export const LookColorValue = z
   .string()
-  .regex(/^#[0-9a-f]{6}$/i, 'Use a six digit hex colour such as #2563eb')
+  .regex(/^#[0-9a-f]{6}$/i, 'Use a six digit hex color such as #2563eb')
   .toLowerCase()
 export const LookFamily = z
   .string()
@@ -117,7 +117,7 @@ export function parseLookFile(text: string): LookFileResult {
   return { ok: false, problem: [place, issue?.message].filter(Boolean).join(': ') }
 }
 
-/** Readable by hand: one token per line, so a change to a colour is a one line diff. */
+/** Readable by hand: one token per line, so a change to a color is a one line diff. */
 export function formatLookFile(look: LookFile): string {
   const text = JSON.stringify(look, null, 2)
   return `${text.replace(/\{[^{}[\]]*\}/g, (token) => {

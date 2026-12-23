@@ -5,7 +5,7 @@ import type { LookVersion } from '../../../../../shared/browser/saved-look/look-
 import { LookPartCaption, LookSection } from './LookPart'
 import { colorValue } from './look-style'
 
-/** The colour each ink is read against, for the contrast shown under it. */
+/** The color each ink is read against, for the contrast shown under it. */
 const GROUND: Readonly<Record<string, string>> = { text: 'page', muted: 'page', onAccent: 'accent' }
 
 export function LookColors({
@@ -17,7 +17,7 @@ export function LookColors({
 }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <LookSection part="colors" title={t('browser.savedLook.colors', 'Colours')}>
+    <LookSection part="colors" title={t('browser.savedLook.colors', 'Colors')}>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-x-3 gap-y-4">
         {version.colors.map((color) => {
           const ground = colorValue(version, GROUND[color.id] ?? null)

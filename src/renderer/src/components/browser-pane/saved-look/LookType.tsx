@@ -44,7 +44,7 @@ export function LookType({
               >
                 {sample}
               </p>
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <FamilyField
                   label={name(t('browser.savedLook.family', 'Font'))}
                   value={style.family}
@@ -52,6 +52,7 @@ export function LookType({
                 />
                 <LookNumber
                   label={name(t('browser.savedLook.size', 'Size'))}
+                  caption={t('browser.savedLook.size', 'Size')}
                   value={style.size}
                   min={6}
                   max={200}
@@ -59,6 +60,7 @@ export function LookType({
                 />
                 <LookNumber
                   label={name(t('browser.savedLook.weight', 'Weight'))}
+                  caption={t('browser.savedLook.weight', 'Weight')}
                   value={style.weight}
                   min={100}
                   max={900}
@@ -67,6 +69,7 @@ export function LookType({
                 />
                 <LookNumber
                   label={name(t('browser.savedLook.lineHeight', 'Line height'))}
+                  caption={t('browser.savedLook.lineHeight', 'Line height')}
                   value={style.lineHeight}
                   min={0.8}
                   max={3}
