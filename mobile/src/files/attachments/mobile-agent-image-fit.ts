@@ -102,7 +102,7 @@ type FittedSource = {
 /**
  * Shrink a photo to what agents accept; small images in formats they read pass through unchanged.
  * A tall screenshot is cut into overlapping, readable tiles instead of being scaled down until its
- * width collapses (#52258), and comes back in source order.
+ * width collapses, and comes back in source order.
  */
 async function fitSources(
   data: string,

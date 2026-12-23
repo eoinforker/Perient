@@ -4,7 +4,7 @@ import { activateMobileSessionTab } from '../../../session/tabs/mobile-session-t
 // The desktop publishes the tab after files.openDiff replies; a few short polls cover that hop.
 const TAB_POLL_DELAYS_MS = [0, 300, 600, 900] as const
 
-/** Selects the tab "Open in session" opened for this phone only; the desktop keeps its own view (#33052). */
+/** Selects the tab "Open in session" opened for this phone only; the desktop keeps its own view. */
 export async function selectOpenedSessionFileTab(
   client: Parameters<typeof activateMobileSessionTab>[0],
   /** diffSource null finds the file's editor tab instead of a working-tree diff. */

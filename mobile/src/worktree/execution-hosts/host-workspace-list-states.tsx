@@ -47,7 +47,7 @@ export function HostWorkspaceListStates(
           label: t('components.authFailedBannerActions.repair', 'Re-pair'),
           onPress: props.onRepair
         }}
-        // A refusal can be a passing one (#5200): Retry is worth one tap before pairing again.
+        // A refusal can be a passing one: Retry is worth one tap before pairing again.
         secondaryAction={
           props.onRetryPairing
             ? { label: t('common.retry', 'Retry'), onPress: props.onRetryPairing }

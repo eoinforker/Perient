@@ -6,7 +6,7 @@ export type NetworkStateReport = {
 }
 
 /**
- * Counts connectivity handoffs (STA-20052): the phone regaining a network it had lost (cellular back,
+ * Counts connectivity handoffs: the phone regaining a network it had lost (cellular back,
  * Wi-Fi rejoined, a captive portal cleared) or moving to another network type. iOS repeats reports
  * for an unchanged network, so a repeat is not a handoff. Each host's Relay recovery dials at most
  * once per handoff.

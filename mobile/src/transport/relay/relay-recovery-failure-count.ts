@@ -8,7 +8,7 @@ export class RelayRecoveryFailureCount {
   private goingAwayRedialSpent = false
   private spareFailures = 0
   private reporter: ((count: number) => void) | null = null
-  /** The connectivity handoffs this streak was counted across (STA-20052). */
+  /** The connectivity handoffs this streak was counted across. */
   readonly handoffs = new RelayConnectivityHandoff()
   /** The last recorded failure was of a dial from before the newest handoff: it was not counted. */
   staleDial = false

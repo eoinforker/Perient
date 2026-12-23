@@ -34,7 +34,7 @@ const pageScrollSheet = themedStyleSheet((colors) => {
   const endAnchored: EndAnchored = {
     flexDirection: 'column-reverse',
     overflowAnchor: 'none',
-    // Opaque scroller layer: some Android GPUs draw its transparent pixels black during selection (#36553).
+    // Opaque scroller layer: some Android GPUs draw its transparent pixels black during selection.
     backgroundColor: colors.chatCanvas
   }
   return {

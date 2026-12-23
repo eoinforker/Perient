@@ -71,7 +71,7 @@ export function handleMockTerminalRequest(
       const isCurrent = () => isCurrentTerminalStream(ws, terminal, stream)
       // Echo scrollback viewport dims; legacy lines shape causes endless resubscription.
       const viewport = request.params?.viewport as { cols?: number; rows?: number } | undefined
-      // MOCK_TUI=1 embeds 1002/1006 SGR drag modes in scrollback so every xterm re-init restores mouse/touch repro (#8818).
+      // MOCK_TUI=1 embeds 1002/1006 SGR drag modes in scrollback so every xterm re-init restores mouse/touch repro.
       const tuiPreamble =
         process.env.MOCK_TUI === '1'
           ? '\x1b[?1002h\x1b[?1006h[mock] mouse tracking ON (1002/1006)\r\n'
@@ -108,7 +108,7 @@ export function handleMockTerminalRequest(
     }
 
     case 'terminal.send':
-      // Input-routing repros (#8818) assert on the exact bytes reaching the host.
+      // Input-routing repros assert on the exact bytes reaching the host.
       console.log(
         `[SEND] terminal=${String(request.params?.terminal)} text=${JSON.stringify(request.params?.text)}`
       )

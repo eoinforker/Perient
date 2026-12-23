@@ -235,7 +235,7 @@ export default function PairScanScreen() {
       if (!mountedRef.current || !attemptIsCurrent) {
         return
       }
-      // Re-pair reuses host id; close cached client so it reloads the persisted endpoint/relay (STA-1840).
+      // Re-pair reuses host id; close cached client so it reloads the persisted endpoint/relay.
       refreshHostClient(hostId)
       setPaired(true)
       triggerSuccess()

@@ -30,7 +30,7 @@ export function useHostScreenState(
   const clientRef = useRef<RpcClient | null>(null)
   const [worktrees, setWorktrees] = useState<Worktree[]>(initialCache ?? [])
   const [worktreesLoaded, setWorktreesLoaded] = useState(initialCache != null)
-  // Retain catalog failure codes so broken hosts do not render as empty; clear on success (STA-3123).
+  // Retain catalog failure codes so broken hosts do not render as empty; clear on success.
   const [catalogError, setCatalogError] = useState<string | null>(null)
   // Highlight local navigation immediately instead of waiting for the next poll.
   const [optimisticActiveWorktreeIdentity, setOptimisticActiveWorktreeIdentity] = useState<

@@ -1,4 +1,4 @@
-// PR #62316 (STA-25558) copied a growing settled-server Set in React state on every server reply,
+// PR #62316 copied a growing settled-server Set in React state on every server reply,
 // triggering extra re-renders even on refused/failed reads and for callers like Tasks that discard settlement.
 import { act, create, type ReactTestRenderer } from 'react-test-renderer'
 import { afterEach, describe, expect, it } from 'vitest'

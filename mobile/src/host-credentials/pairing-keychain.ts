@@ -14,7 +14,7 @@ const SERVICE_PREFIX = 'ceruden.pairing.v'
 // Why: every generation adds one read probe per miss; bound pathological recovery cost.
 const MAX_GENERATION = 8
 
-// A new keychain service selects a fresh Android alias to recover alias-local encryption faults (#6600).
+// A new keychain service selects a fresh Android alias to recover alias-local encryption faults.
 function serviceForGeneration(generation: number): string | undefined {
   // Why: generation 0 must keep expo's default service so existing credentials stay readable.
   return generation <= 0 ? undefined : `${SERVICE_PREFIX}${generation}`

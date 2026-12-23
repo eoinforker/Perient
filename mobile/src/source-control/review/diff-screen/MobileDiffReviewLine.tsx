@@ -292,7 +292,7 @@ const webPinned: ViewStyle =
       }
     : {}
 
-// Use 18px lineHeight alone without padding/minHeight to match desktop diff density (STA-1239).
+// Use 18px lineHeight alone without padding/minHeight to match desktop diff density.
 const stylesSheet = themedStyleSheet((colors) => ({
   row: {
     flexDirection: 'row',

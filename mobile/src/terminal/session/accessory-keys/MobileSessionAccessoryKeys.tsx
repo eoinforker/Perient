@@ -244,7 +244,7 @@ export function MobileSessionAccessoryKeys({
       style={[styles.keyRow, variant === 'sheet' && styles.sheetKeyRow]}
       {...touch.rowTouchHandlers}
     >
-      {/* Why: default tap handling makes the first key tap dismiss the keyboard and get swallowed (#5106). */}
+      {/* Why: default tap handling makes the first key tap dismiss the keyboard and get swallowed. */}
       <ScrollView
         ref={scrollRef}
         style={styles.keyScroll}

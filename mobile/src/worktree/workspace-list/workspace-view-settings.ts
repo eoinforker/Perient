@@ -187,7 +187,7 @@ export function rowFiltersForView(view: MobileViewState): FilterState {
     : view.filters
 }
 
-// Send only edited fields so stale mirrors cannot revert concurrent edits from other clients (STA-5781).
+// Send only edited fields so stale mirrors cannot revert concurrent edits from other clients.
 export function buildWorkspaceViewSettingsUpdate(
   patch: MobileViewPatch,
   next: MobileViewState,

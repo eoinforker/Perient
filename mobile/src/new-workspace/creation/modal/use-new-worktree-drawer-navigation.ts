@@ -94,7 +94,7 @@ export function useNewWorktreeDrawerNavigation(modalVisible: boolean): {
   return {
     drawerView,
     formContentView,
-    // Pickers stack over the pinned form, so closing one reveals it in place and the host is never empty (#16165).
+    // Pickers stack over the pinned form, so closing one reveals it in place and the host is never empty.
     formSheetVisible: modalVisible,
     formSheetInteractive: formContentView === 'form' || isAddProjectView(formContentView),
     transitionDrawer,

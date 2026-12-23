@@ -152,7 +152,7 @@ export function useHostViewSettings(args: {
       if (!client) {
         return
       }
-      // Patch only touched fields so a stale mirror cannot revert another client’s sibling edits (STA-5781).
+      // Patch only touched fields so a stale mirror cannot revert another client’s sibling edits.
       const payload: WorkspaceViewSettings = buildWorkspaceViewSettingsUpdate(patch, next, options)
       if (Object.keys(payload).length === 0) {
         return

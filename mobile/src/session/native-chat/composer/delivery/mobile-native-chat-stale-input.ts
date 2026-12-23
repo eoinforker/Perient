@@ -4,7 +4,7 @@ import type { MobileNativeChatRpcSender } from './mobile-native-chat-send'
 // The condition tracked here — a bracketed image paste left sitting on the agent's
 // unsubmitted input line — lives on the HOST terminal, so it outlives any one
 // session screen. Keyed by terminal handle at module scope: React state died with
-// the screen and let the orphaned paste glue onto the next message (#10228).
+// the screen and let the orphaned paste glue onto the next message.
 const staleInputTerminals = new Set<string>()
 
 export function markMobileNativeChatInputStale(terminal: string): void {

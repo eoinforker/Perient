@@ -5,7 +5,7 @@ export type HostListSnapshot = {
   profiles: HostProfile[]
 }
 
-// Share slow keychain reads until durable writes invalidate them (#8791).
+// Share slow keychain reads until durable writes invalidate them.
 let inflight: Promise<HostListSnapshot> | null = null
 let revision = 0
 // Last finished pass, so screens can seed titles synchronously; their own read still confirms it.

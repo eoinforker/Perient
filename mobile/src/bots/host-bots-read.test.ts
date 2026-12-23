@@ -6,7 +6,7 @@ describe('ensureBotHomeChat', () => {
   it('names the agent release a refused Home Chat needs', async () => {
     const client = createFakeRpcClient()
     const opened = ensureBotHomeChat(client, 'bot-1')
-    // The host's reply when a bot's Hermes is older than chats support (#46838).
+    // The host's reply when a bot's Hermes is older than chats support.
     client.requests[0]?.resolve({
       id: 'rpc-1',
       ok: false,

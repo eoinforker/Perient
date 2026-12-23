@@ -37,7 +37,7 @@ function connectionReadsOf(client: RpcClient): ConnectionReads {
   return reads
 }
 
-// Time fetch-wide inactivity; a queued read on a slow moving link can exceed a per-request stall budget (#29697).
+// Time fetch-wide inactivity; a queued read on a slow moving link can exceed a per-request stall budget.
 export const MOBILE_WEB_BUNDLE_WINDOW_STALL_MS = 30_000
 // Bound pending-read lifetimes so failed fetches release reassembly buffers after the queued-reply allowance.
 const WINDOW_READ_BACKSTOP_MS =

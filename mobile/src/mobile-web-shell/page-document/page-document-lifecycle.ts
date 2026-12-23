@@ -58,7 +58,7 @@ export function reducePageDocumentLifecycle(
       // Finished WebView load without page ready is still a startup failure.
       return session.pageReady ? step(session, {}) : failDocument(session, 'page-ready-deadline')
     case 'document-load-deadline':
-      // iOS 18 can cancel its own document without reporting load failure (#28626); bound the otherwise endless blank cover.
+      // iOS 18 can cancel its own document without reporting load failure; bound the otherwise endless blank cover.
       return session.state.kind !== 'ready' || session.documentLoaded || session.pageReady
         ? step(session, {})
         : failDocument(session, 'document-load-deadline')

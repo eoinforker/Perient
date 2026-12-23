@@ -1,4 +1,4 @@
-// PR #67610 (STA-27769) sent git.discoverCommitMessageModels on mount/scope change whenever a phone user
+// PR #67610 sent git.discoverCommitMessageModels on mount/scope change whenever a phone user
 // merely read a Claude or Claude Agent Teams terminal chat without opening the model picker.
 import { useLayoutEffect, type MutableRefObject } from 'react'
 import { act, create, type ReactTestRenderer } from 'react-test-renderer'

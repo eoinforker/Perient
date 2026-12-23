@@ -80,7 +80,7 @@ export const MobileSessionSidebarTabs = memo(function MobileSessionSidebarTabs({
   const t = useMobileTranslation()
   const rowPress = (pressed: boolean) =>
     pressFeedbackStyle('row', pressed, { fill: colors.translucentFill, reduceMotion })
-  // Why: the preview scans each agent's last message, so only the open sidebar pays for it (STA-15103).
+  // Why: the preview scans each agent's last message, so only the open sidebar pays for it.
   const rows = useMemo(() => tabs.map((tab) => buildMobileSessionTabRow(tab, t)), [tabs, t])
   const entries = useMemo(() => groupMobileSessionSplitTabs(rows), [rows])
   // Rows hold their section and fold while the sidebar is shown, so none moves under a finger.

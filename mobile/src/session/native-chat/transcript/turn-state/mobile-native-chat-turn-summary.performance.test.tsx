@@ -1,4 +1,4 @@
-// STA-29494 (#71162): streaming updates recomputed every turn summary with quadratic block spreads
+// STA-29494: streaming updates recomputed every turn summary with quadratic block spreads
 // and returned fresh summary objects, defeating row memoization for every settled turn bar row.
 import { createElement } from 'react'
 import { act, create, type ReactTestRenderer } from 'react-test-renderer'

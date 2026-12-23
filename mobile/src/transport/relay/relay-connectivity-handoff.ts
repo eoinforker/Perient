@@ -17,7 +17,7 @@ export type RelayHandoffClock = {
 }
 
 /**
- * One host's view of the app's connectivity handoffs (STA-20052). A new handoff gets the host one
+ * One host's view of the app's connectivity handoffs. A new handoff gets the host one
  * dial ahead of its backoff (its streak kept), at most one per 10 s window: handoffs inside a window
  * collapse into one trailing dial at its end, so a flapping network can't make a host dial in a
  * loop. A host whose last failure was HOST_OFFLINE gets none: the relay answered authoritatively
