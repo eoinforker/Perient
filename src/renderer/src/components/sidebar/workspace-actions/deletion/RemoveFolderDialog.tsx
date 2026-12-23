@@ -99,11 +99,13 @@ const RemoveFolderDialog = React.memo(function RemoveFolderDialog() {
       )
   )
 
-  const vmRemoval = useAppStore((s) => {
+  const worktreesByRepo = useAppStore((s) => selectWorktreesByRepo(s))
+  const detectedWorktreesByRepo = useAppStore((s) => selectDetectedWorktreesByRepo(s))
+  const vmRemoval = useAppStoreKey('ephemeralVmRuntimesByWorkspaceId', (runtimes) => {
     const removals = new Set(
-      (selectWorktreesByRepo(s)[repoId] ?? [])
+      (worktreesByRepo[repoId] ?? [])
         .filter((worktree) => worktree.hostId === hostId)
-        .map((worktree) => s.ephemeralVmRuntimesByWorkspaceId[worktree.id]?.removal)
+        .map((worktree) => runtimes[worktree.id]?.removal)
         .filter((removal) => removal !== undefined)
     )
     return removals.size === 1 ? [...removals][0] : undefined
@@ -111,8 +113,6 @@ const RemoveFolderDialog = React.memo(function RemoveFolderDialog() {
   const onVm = onRecipeVmServer || isRuntimeOwnedSshTargetId(sshConnectionId)
   const onCloudComputer = onVm && vmRemoval === 'cloud-computer'
 
-  const worktreesByRepo = useAppStore((s) => selectWorktreesByRepo(s))
-  const detectedWorktreesByRepo = useAppStore((s) => selectDetectedWorktreesByRepo(s))
   const unsavedTargets = useMemo(
     () =>
       projectRemovalTargets(

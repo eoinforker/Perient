@@ -243,10 +243,7 @@ export function NotificationDisplayTest({ onTroubleshoot }: { onTroubleshoot: ()
   }
   return (
     <SettingsSection
-      title={t(
-        'settings.notificationDisplayTest.troubleReceivingAlerts',
-        'Alerts not arriving?'
-      )}
+      title={t('settings.notificationDisplayTest.troubleReceivingAlerts', 'Alerts not arriving?')}
       footer={
         <>
           <SettingsNote>
