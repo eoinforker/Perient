@@ -1,2 +1,7 @@
-// The runtime functions @pierre/diffs takes from the package root, whose module loads its WASM at import; this window uses core and its own loader.
-export { LiveTokenizer, codeToTokens, isSupportedLanguage } from '@pierre/highlights/core'
+// Used only through the build alias, so nothing here looks imported: @pierre/diffs needs all four, and its own root loads WASM at import.
+export {
+  LiveTokenizer,
+  codeToTokens,
+  isSupportedLanguage,
+  registerLanguages
+} from '@pierre/highlights/core'
