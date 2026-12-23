@@ -1,6 +1,6 @@
 import { FileCode } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
-import { cn } from '@/lib/utils'
+import { cn } from '@/lib/class-names'
 import { openPageSource } from './open-page-source'
 
 /** The file behind something on the page; pressing it opens the code. */

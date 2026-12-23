@@ -7,7 +7,7 @@ export async function describeStudioElementSources(
   threads: readonly CommentThread[]
 ): Promise<string> {
   const selectors = [
-    ...patches.map((patch) => patch.target.selector),
+    ...patches.map((patch) => patch.selector),
     ...threads.filter((thread) => !thread.resolved).map((thread) => thread.anchor.selector)
   ].filter(Boolean)
   if (selectors.length === 0) {
