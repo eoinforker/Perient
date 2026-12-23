@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, Linking, Pressable, Text, View } from 'react-native'
+import { ActivityIndicator, Linking, View } from 'react-native'
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { radii, spacing, typography, pressedStyle } from '../src/theme/mobile-theme'
+import { MobileStateView } from '../src/components/feedback/MobileStateView'
 import { themedStyleSheet, useThemedStyles } from '../src/theme/themed-styles'
 import { useMobileColors } from '../src/theme/use-mobile-color-scheme'
 import { useMobileTranslation } from '../src/i18n/use-mobile-translation'
@@ -50,16 +50,19 @@ export default function PairRedirectScreen() {
   return (
     <View style={styles.container}>
       {missingCode ? (
-        <>
-          <Text style={styles.errorText}>{t('app.pair.missingCode', 'Missing pairing code')}</Text>
-          <Pressable
-            accessibilityRole="button"
-            style={({ pressed }) => [styles.primaryButton, pressed && pressedStyle]}
-            onPress={goHome}
-          >
-            <Text style={styles.primaryButtonText}>{t('app.pair.backToHome', 'Back to home')}</Text>
-          </Pressable>
-        </>
+        <MobileStateView
+          bot="lost"
+          title={t('app.pair.missingCodeTitle', 'This link has no pairing code')}
+          message={t(
+            'home.welcome.openOnComputer',
+            'On your computer, open Ceruden, then Settings → Mobile. Scan the code you see there.'
+          )}
+          secondaryAction={{ label: t('app.pair.backToHome', 'Back to home'), onPress: goHome }}
+          action={{
+            label: t('app.pairScan.scanCode', 'Scan code'),
+            onPress: () => router.replace('/pair-scan')
+          }}
+        />
       ) : (
         <ActivityIndicator size="large" color={colors.textSecondary} />
       )}
@@ -68,30 +71,5 @@ export default function PairRedirectScreen() {
 }
 
 const stylesSheet = themedStyleSheet((colors) => ({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.bgBase,
-    padding: spacing.lg
-  },
-  errorText: {
-    color: colors.statusRed,
-    fontSize: typography.bodySize,
-    lineHeight: 20,
-    marginBottom: spacing.xl,
-    textAlign: 'center'
-  },
-  primaryButton: {
-    alignItems: 'center',
-    backgroundColor: colors.surfaceBright,
-    borderRadius: radii.control,
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.sm + 2
-  },
-  primaryButtonText: {
-    color: colors.bgBase,
-    fontSize: typography.bodySize,
-    fontWeight: '600'
-  }
+  container: { flex: 1, justifyContent: 'center', backgroundColor: colors.bgBase }
 }))

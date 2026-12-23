@@ -20,6 +20,7 @@ import {
   getWorktreeDotStatus,
   hasWorktreeAgentState
 } from '../../worktree/workspace-list/workspace-list-ordering'
+import { isLoneMainCheckout } from '../../worktree/workspace-list/lone-main-checkout'
 import type {
   Section,
   SectionRepo,
@@ -69,6 +70,9 @@ export function MobileHomeWorkspaceList(props: {
   )
   const renderSectionHeader = useCallback(
     ({ section }: { section: Section }) => {
+      if (groupByRepo && !searching && isLoneMainCheckout(section)) {
+        return null
+      }
       const collapseKey = section.collapseKey ?? section.key
       return (
         <HostSectionHeader
@@ -92,7 +96,7 @@ export function MobileHomeWorkspaceList(props: {
   const openRow = useCallback((row: Worktree) => onOpen(row), [onOpen])
   const { computerOf } = props
   const renderItem = useCallback(
-    ({ item: { row, view: rowView } }: { item: WorkspaceListItem }) => (
+    ({ item: { row, view: rowView }, section }: { item: WorkspaceListItem; section: Section }) => (
       <WorktreeListRow
         item={row}
         view={rowView}
@@ -104,6 +108,7 @@ export function MobileHomeWorkspaceList(props: {
         }
         repoIcon={repoLookById.get(homeRepoKey(computerOf(row) ?? '', row.repoId))?.icon ?? null}
         hideRepo={groupByRepo && !rowView.showProjectName}
+        standsForProject={groupByRepo && !searching && isLoneMainCheckout(section)}
         cardDetails={cardDetails}
         agentActivityDisplayMode={view.agentActivityDisplayMode}
         onPress={openRow}

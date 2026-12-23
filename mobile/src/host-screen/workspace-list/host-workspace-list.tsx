@@ -35,6 +35,7 @@ import { useReduceMotion } from '../../platform/accessibility/use-reduced-motion
 import { useHostMutationDrafts } from '../../query/host-mutation-drafts'
 import { workspaceRenameDraftKey } from '../workspace-actions/workspace-rename-sheet'
 import type { HostScreenController } from '../use-host-screen-controller'
+import { isLoneMainCheckout } from '../../worktree/workspace-list/lone-main-checkout'
 import { isWorktreePinned } from '../../worktree/workspace-list/workspace-list-sections'
 import { folderIdOfSelector } from '../../../../src/shared/workspace/identity/workspace-scope'
 import { useThemedStyles } from '../../theme/themed-styles'
@@ -127,6 +128,9 @@ export function HostWorkspaceList({
 
   const renderSectionHeader = useCallback(
     ({ section }: { section: Section }) => {
+      if (groupBy === 'repo' && !isSearching && isLoneMainCheckout(section)) {
+        return null
+      }
       const collapseKey = section.collapseKey ?? section.key
       return (
         bots.header(section, collapsedGroups, pendingCollapseKeys, toggleCollapsed) ?? (
@@ -185,6 +189,7 @@ export function HostWorkspaceList({
               repoColor={repoLookById.get(item.repoId)?.color ?? DEFAULT_REPO_BADGE_COLOR}
               repoIcon={repoLookById.get(item.repoId)?.icon ?? null}
               hideRepo={groupBy === 'repo' && !view.showProjectName}
+              standsForProject={groupBy === 'repo' && !isSearching && isLoneMainCheckout(section)}
               cardDetails={cardDetails}
               agentActivityDisplayMode={agentActivityDisplayMode}
               onPress={openWorktreeSession}

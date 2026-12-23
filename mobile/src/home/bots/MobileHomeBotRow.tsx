@@ -7,7 +7,7 @@ import { useSharedNowSnapshot } from '../../hooks/use-now'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../src/shared/execution-host/execution-host'
 import { mobileBotAvatarSource } from '../../bots/host-bot-row-facts'
 import { MobileBotFaceStack } from '../../bots/MobileBotFaceStack'
-import { MobileBotRowView } from '../../bots/MobileBotHomeRow'
+import { HOME_BOT_PICTURE, MobileBotRowView } from '../../bots/MobileBotRowView'
 import {
   MobileBotNeedsYouCount,
   MobileBotRowAvatar,
@@ -69,13 +69,19 @@ export const MobileHomeBotRow = memo(function MobileHomeBotRow(props: {
     <MobileBotRowView
       avatar={
         row.kind === 'shared' ? (
-          <MobileBotRowAvatar avatar={row.avatar} dot={row.dot} surface={surface} />
+          <MobileBotRowAvatar
+            avatar={row.avatar}
+            dot={row.dot}
+            surface={surface}
+            size={HOME_BOT_PICTURE}
+          />
         ) : row.kind === 'bot' ? (
           <MobileBotRowAvatar
             avatar={mobileBotAvatarSource(row.bot, row.computerKey)}
             dot={row.dot}
             stopped={limitText !== null}
             surface={surface}
+            size={HOME_BOT_PICTURE}
           />
         ) : (
           <>
@@ -84,6 +90,7 @@ export const MobileHomeBotRow = memo(function MobileHomeBotRow(props: {
           </>
         )
       }
+      roomy
       title={row.title}
       unread={row.unread}
       preview={

@@ -306,7 +306,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     width: 44,
     minHeight: 48,
     marginRight: spacing.xs,
-    borderRadius: radii.control,
+    borderRadius: radii.pill,
     alignItems: 'center',
     justifyContent: 'center'
   }

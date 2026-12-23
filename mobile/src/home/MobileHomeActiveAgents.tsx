@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode
 } from 'react'
+import { Plus } from 'lucide-react-native'
 import { Pressable, Text, useWindowDimensions, View } from 'react-native'
 import type { AgentListRow } from '../agents/agent-list-rows'
 import { MobileAgentListRows, type AgentListRowHandlers } from '../agents/MobileAgentListRows'
@@ -15,11 +16,13 @@ import { ArrivalFade } from '../components/motion/ArrivalFade'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import type { HostProfile } from '../host-catalog/host-profile'
 import { useReduceMotion } from '../platform/accessibility/use-reduced-motion'
-import { type } from '../theme/mobile-theme'
+import { HOME_BOT_PICTURE } from '../bots/MobileBotRowView'
+import { spacing, type } from '../theme/mobile-theme'
+import { useMobileColors } from '../theme/use-mobile-color-scheme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 import { areStructurallyEqual } from '../worktree/catalog/structural-equality'
 import { recordFeedPreviewLayout } from './feed-preview-layout'
-import { HOME_ROW_TEXT_INSET, homeListStylesSheet } from './home-list-styles'
+import { homeListStylesSheet } from './home-list-styles'
 import { MobileHomeSectionHeading } from './MobileHomeSectionHeading'
 
 // Enough to act on without pushing Desktops off the first screen; the Agents tab has the rest.
@@ -53,6 +56,7 @@ export const MobileHomeActiveAgents = memo(function MobileHomeActiveAgents(
   const t = useMobileTranslation()
   const styles = useThemedStyles(homeListStylesSheet)
   const ownStyles = useThemedStyles(stylesSheet)
+  const colors = useMobileColors()
   const reduceMotion = useReduceMotion()
   const { width, fontScale } = useWindowDimensions()
   const shown = props.rows.slice(0, ACTIVE_ROWS_SHOWN)
@@ -107,14 +111,19 @@ export const MobileHomeActiveAgents = memo(function MobileHomeActiveAgents(
               {({ pressed }) => (
                 <>
                   {pressed ? <PressWash /> : null}
-                  <Text style={ownStyles.emptyText} numberOfLines={1}>
-                    {t('home.activeAgents.nothingRunning', 'Nothing running')}
-                  </Text>
-                  {props.onStart ? (
-                    <Text style={ownStyles.startText} numberOfLines={1}>
-                      {t('home.activeAgents.start', 'Start an agent')}
+                  <View style={ownStyles.plus}>
+                    <Plus size={22} color={colors.accentBlue} />
+                  </View>
+                  <View style={ownStyles.words}>
+                    <Text style={ownStyles.emptyText} numberOfLines={1}>
+                      {t('home.activeAgents.nothingRunning', 'Nothing running')}
                     </Text>
-                  ) : null}
+                    {props.onStart ? (
+                      <Text style={ownStyles.startText} numberOfLines={1}>
+                        {t('home.activeAgents.start', 'Start an agent')}
+                      </Text>
+                    ) : null}
+                  </View>
                 </>
               )}
             </Pressable>
@@ -183,10 +192,20 @@ const stylesSheet = themedStyleSheet((colors) => ({
   // A minimum, so large text grows the row instead of clipping.
   empty: {
     minHeight: ACTIVE_ROW_HEIGHT,
-    justifyContent: 'center',
-    paddingLeft: HOME_ROW_TEXT_INSET,
-    gap: 4
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: spacing.lg,
+    gap: spacing.md
   },
+  plus: {
+    width: HOME_BOT_PICTURE,
+    height: HOME_BOT_PICTURE,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.translucentFill
+  },
+  words: { flex: 1, gap: spacing.xxs },
   emptyText: { ...type.rowTitle, color: colors.textSecondary },
   startText: { ...type.rowSubtitle, fontWeight: '500', color: colors.accentBlue }
 }))

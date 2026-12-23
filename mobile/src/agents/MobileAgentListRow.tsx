@@ -4,8 +4,6 @@ import { Alert, Pressable, Text, View } from 'react-native'
 import { formatAgentTypeLabel } from '../../../src/shared/agent-status/presentation/agent-type-label'
 import { mobileBotAvatarSource } from '../bots/host-bot-row-facts'
 import { hostBotsKey } from '../bots/host-bots-read'
-import { MobileBotAvatar } from '../bots/MobileBotAvatar'
-import { MobileAgentIcon } from '../components/icons/MobileAgentIcon'
 import { PressWash } from '../components/list/PressWash'
 import { SwipeRowActions } from '../components/list/SwipeRowActions'
 import { homeListStylesSheet } from '../home/home-list-styles'
@@ -34,8 +32,8 @@ import {
   type AgentListRowHandlers
 } from './mobile-agent-list-row-actions'
 import { buildTriageSwipeAction, MobileAgentTriageControl } from './MobileAgentTriageControl'
+import { AgentRowPicture } from './AgentRowPicture'
 import { AgentAgedPressable, AgentRelativeTime } from './presentation/AgentRelativeTime'
-import { AgentSpinner } from './presentation/AgentSpinner'
 
 export {
   agentRowSwipeActions,
@@ -80,8 +78,11 @@ export const MobileAgentListRow = memo(function MobileAgentListRow(props: {
         ? t('agents.sections.needsYou', 'Needs you')
         : agentStateLabel(row.dotState, t)
   const spokenState = row.dotState === 'monitoring' ? agentStateLabel(row.dotState, t) : stateWord
+  const where =
+    props.footer === 'agent' ? formatAgentTypeLabel(agent.agentType) : row.entry.workspaceName
   const place = [
-    props.footer === 'agent' ? formatAgentTypeLabel(agent.agentType) : row.entry.workspaceName,
+    // A bot's chat is often named after its bot; the same words twice say nothing.
+    where === title ? null : where,
     row.entry.executionHost?.label,
     props.nameDesktop ? desktop : null
   ]
@@ -120,6 +121,8 @@ export const MobileAgentListRow = memo(function MobileAgentListRow(props: {
   const unread = row.unread === true
   const triagePress =
     triageMode && onTriageAction ? () => onTriageAction(row, triageMode) : undefined
+  const hasFooter =
+    place !== '' || unread || triagePress !== undefined || props.workersOpen !== undefined
   const baseSwipe = agentRowSwipeActions(row, props.handlers, colors, t)
   const triageSwipe = triagePress
     ? buildTriageSwipeAction(triageMode, triagePress, colors, t)
@@ -177,14 +180,24 @@ export const MobileAgentListRow = memo(function MobileAgentListRow(props: {
             <>
               {pressed ? <PressWash /> : null}
               <View
-                style={[homeListStyles.status, row.stale && homeListStyles.rowDisabled]}
+                style={row.stale && homeListStyles.rowDisabled}
                 accessible={false}
                 aria-hidden
                 accessibilityElementsHidden
                 importantForAccessibility="no-hide-descendants"
               >
-                <AgentSpinner
+                <AgentRowPicture
+                  bot={
+                    row.entry.bot
+                      ? mobileBotAvatarSource(
+                          row.entry.bot,
+                          hostBotsKey(row.hostId, row.entry.executionHost?.id)
+                        )
+                      : null
+                  }
+                  agentType={agent.agentType}
                   status={row.stale && props.staleStateEmpty ? null : GLYPH_STATUS[row.dotState]}
+                  worker={row.depth > 0}
                   visibilityKey={props.visibilityKey}
                 />
               </View>
@@ -198,7 +211,7 @@ export const MobileAgentListRow = memo(function MobileAgentListRow(props: {
                   ) : null}
                 </View>
                 {stateWord || preview ? (
-                  <Text style={styles.preview} numberOfLines={1}>
+                  <Text style={styles.preview} numberOfLines={row.depth > 0 ? 1 : 2}>
                     {stateWord ? (
                       <Text
                         style={
@@ -216,55 +229,46 @@ export const MobileAgentListRow = memo(function MobileAgentListRow(props: {
                     {preview}
                   </Text>
                 ) : null}
-                <View style={styles.footer}>
-                  {row.entry.bot && props.footer === 'workspace' ? (
-                    <MobileBotAvatar
-                      avatar={mobileBotAvatarSource(
-                        row.entry.bot,
-                        hostBotsKey(row.hostId, row.entry.executionHost?.id)
-                      )}
-                      size={13}
-                    />
-                  ) : agent.agentType ? (
-                    <MobileAgentIcon agentId={agent.agentType} size={13} />
-                  ) : null}
-                  <Text style={styles.place} numberOfLines={1}>
-                    {place}
-                  </Text>
-                  <View style={styles.trailing}>
-                    {triagePress && triageMode ? (
-                      <MobileAgentTriageControl
-                        mode={triageMode}
-                        title={title}
-                        onPress={guardPress(triagePress)}
-                      />
-                    ) : null}
-                    {unread ? (
-                      <Bell size={12} color={colors.statusAmber} fill={colors.statusAmber} />
-                    ) : null}
-                    {props.workersOpen !== undefined ? (
-                      <Pressable
-                        accessibilityRole="button"
-                        accessibilityState={{ expanded: props.workersOpen }}
-                        hitSlop={TOGGLE_HIT_SLOP}
-                        style={({ pressed }) => [styles.workers, pressed && pressedStyle]}
-                        onPress={(event) => {
-                          event.stopPropagation()
-                          guardPress(() => props.onToggleWorkers(workersKey(row)))()
-                        }}
-                      >
-                        <Text style={styles.workersLabel} numberOfLines={1}>
-                          {workersLabel}
-                        </Text>
-                        {props.workersOpen ? (
-                          <ChevronDown size={13} color={colors.textSecondary} />
-                        ) : (
-                          <ChevronRight size={13} color={colors.textSecondary} />
-                        )}
-                      </Pressable>
-                    ) : null}
+                {hasFooter ? (
+                  <View style={styles.footer}>
+                    <Text style={styles.place} numberOfLines={1}>
+                      {place}
+                    </Text>
+                    <View style={styles.trailing}>
+                      {triagePress && triageMode ? (
+                        <MobileAgentTriageControl
+                          mode={triageMode}
+                          title={title}
+                          onPress={guardPress(triagePress)}
+                        />
+                      ) : null}
+                      {unread ? (
+                        <Bell size={12} color={colors.statusAmber} fill={colors.statusAmber} />
+                      ) : null}
+                      {props.workersOpen !== undefined ? (
+                        <Pressable
+                          accessibilityRole="button"
+                          accessibilityState={{ expanded: props.workersOpen }}
+                          hitSlop={TOGGLE_HIT_SLOP}
+                          style={({ pressed }) => [styles.workers, pressed && pressedStyle]}
+                          onPress={(event) => {
+                            event.stopPropagation()
+                            guardPress(() => props.onToggleWorkers(workersKey(row)))()
+                          }}
+                        >
+                          <Text style={styles.workersLabel} numberOfLines={1}>
+                            {workersLabel}
+                          </Text>
+                          {props.workersOpen ? (
+                            <ChevronDown size={13} color={colors.textSecondary} />
+                          ) : (
+                            <ChevronRight size={13} color={colors.textSecondary} />
+                          )}
+                        </Pressable>
+                      ) : null}
+                    </View>
                   </View>
-                </View>
+                ) : null}
               </View>
             </>
           )}

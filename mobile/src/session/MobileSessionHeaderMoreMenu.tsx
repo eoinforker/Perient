@@ -8,6 +8,7 @@ import {
   Pencil,
   RefreshCw,
   RotateCw,
+  SlidersHorizontal,
   SquareChevronRight
 } from 'lucide-react-native'
 import { MobileAgentSessionHistoryIcon } from '../agent-history/MobileAgentSessionHistoryIcon'
@@ -153,6 +154,18 @@ export function MobileSessionHeaderMoreMenu({ controller, anchorRef, align }: Pr
         ]
       : [])
   ]
+  const botRows: ActionSheetAction[] =
+    controller.routeBot && controller.itemsOnPhone
+      ? [
+          {
+            id: 'botSettings',
+            label: t('session.header.botSettings', 'Bot settings'),
+            icon: SlidersHorizontal,
+            closeBeforePress: true,
+            onPress: () => controller.openBotPanel({ settings: null })
+          }
+        ]
+      : []
   const tabRows = (): ActionSheetAction[] => {
     const tab = menuTab
     if (!tab) {
@@ -280,6 +293,7 @@ export function MobileSessionHeaderMoreMenu({ controller, anchorRef, align }: Pr
       footer={browserProfileFooter}
       // A builder, so a closed menu scans no tabs on the header's renders.
       groups={() => [
+        botRows,
         [...tabRows(), ...workerActions],
         workspace,
         menuTab ? controller.closeWithBulkActions(menuTab) : []

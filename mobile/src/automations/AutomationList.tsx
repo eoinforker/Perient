@@ -3,17 +3,17 @@ import { intlLocaleFor } from '../i18n/ui-intl-locale'
 import { useMobileTranslation, useMobileUiLocale } from '../i18n/use-mobile-translation'
 import type { Translate } from '../i18n/mobile-i18n'
 import { useMobileColors } from '../theme/use-mobile-color-scheme'
-import { CalendarClock } from 'lucide-react-native'
 import { useMemo, useState } from 'react'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { MobileSwitch } from '../components/controls/MobileSwitch'
 import { MobileNoMatchState, MobileStateView } from '../components/feedback/MobileStateView'
-import { MobileAgentIcon } from '../components/icons/MobileAgentIcon'
 import { BottomSearchBar } from '../components/nav-bar/BottomSearchBar'
-import { ListGroup, ListRow } from '../components/list/ListGroup'
+import { LIST_ROW_PADDING, ListGroup, ListRow } from '../components/list/ListGroup'
 import { mobileTuiAgentLabel } from '../agents/mobile-tui-agents'
 import { BoldMatches } from '../bots/MobileBotPreviewMatches'
 import { buildAutomationSearchIndex, searchAutomations } from './automation-list-search'
+import { AUTOMATION_TILE_SIZE, AutomationAgentTile } from './AutomationAgentTile'
+import { spacing } from '../theme/mobile-theme'
 import { automationScheduleText } from './automation-schedule-label'
 import type { MobileAutomationRow } from './automation-reply-schema'
 
@@ -54,7 +54,7 @@ export function AutomationList(props: {
   if (props.rows.length === 0) {
     return (
       <MobileStateView
-        icon={CalendarClock}
+        bot="schedule"
         title={automationsEmptyTitle(t)}
         message={automationsEmptyMessage(t)}
         action={
@@ -73,7 +73,7 @@ export function AutomationList(props: {
     return <MobileNoMatchState onClear={() => setQuery('')} />
   }
   return (
-    <ListGroup>
+    <ListGroup separatorInset={LIST_ROW_PADDING + AUTOMATION_TILE_SIZE + spacing.md}>
       {matches.map((match) => {
         const { row, promptSnippet: snippet } = match
         const { automation } = row
@@ -96,10 +96,8 @@ export function AutomationList(props: {
             }
             subtitleLines={1}
             subtitleColor={orphan && !snippet ? colors.statusRed : undefined}
-            subtitleIcon={
-              orphan || snippet ? undefined : (
-                <MobileAgentIcon agentId={automation.agentId} size={12} />
-              )
+            leading={
+              <AutomationAgentTile agentId={automation.agentId} paused={!automation.enabled} />
             }
             accessibilityLabel={`${automation.name}, ${line}`}
             onPress={() => props.onOpen(row)}

@@ -4,7 +4,6 @@
 // Select there starts multi-select, where taps check rows and a floating bar moves them all at once.
 import { useMemo, useState, type ReactNode } from 'react'
 import { Text, View } from 'react-native'
-import { Inbox } from 'lucide-react-native'
 import {
   BOT_ITEM_GROUP_IDS,
   BOT_ITEM_GROUP_ROWS,
@@ -38,7 +37,7 @@ import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { MobileBotTextButton } from '../MobileBotTextButton'
 import { MobileBotSettingsOffline } from '../MobileBotSettingsOffline'
 import type { PhoneBot } from '../host-bots-operations'
-import { MobileBotItemsAllClear } from './MobileBotItemsAllClear'
+import { MobileBotItemsAllClear, MobileBotItemsEmpty } from './MobileBotItemsAllClear'
 import { MobileBotItemRow } from './MobileBotItemRow'
 import { MobileBotNeedsYouGroup } from './MobileBotNeedsYouGroup'
 import { HeldWorkerApprovalStreams } from './MobileBotWorkerApprovalAnswers'
@@ -65,6 +64,7 @@ export function MobileBotItemsTab({
   now,
   online,
   hostName,
+  hostKey,
   selected,
   onSelected,
   onOpen,
@@ -86,6 +86,7 @@ export function MobileBotItemsTab({
   now: number
   online: boolean
   hostName: string
+  hostKey?: string
   /** Checked rows; empty when not selecting. */
   selected: ReadonlySet<string>
   onSelected: (next: ReadonlySet<string>) => void
@@ -182,15 +183,7 @@ export function MobileBotItemsTab({
     body = (
       <>
         {asks.length > 0 ? asksOnly : null}
-        <MobileStateView
-          icon={Inbox}
-          title={t('bots.items.empty.title', 'No items yet')}
-          message={t(
-            'bots.items.empty.body',
-            'When {{bot}} takes on something for you, it shows up here with what it is doing and what it needs from you.',
-            { bot: botName }
-          )}
-        />
+        <MobileBotItemsEmpty bot={bot} hostKey={hostKey} />
       </>
     )
   } else if (shown.length === 0 && asks.length > 0) {

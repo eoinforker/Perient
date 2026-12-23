@@ -12,7 +12,7 @@ export const troubleshootScreenStylesSheet = themedStyleSheet((colors) => ({
     justifyContent: 'center',
     gap: spacing.sm,
     backgroundColor: colors.sheetGroup,
-    borderRadius: radii.control,
+    borderRadius: radii.pill,
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
     marginBottom: spacing.lg

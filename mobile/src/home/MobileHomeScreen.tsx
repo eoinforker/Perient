@@ -39,7 +39,7 @@ import { MobileHomeAgentsTab } from './tabs/MobileHomeAgentsTab'
 import { useHomeSessionsSegment } from './tabs/use-home-sessions-segment'
 import { MobileHomeAutomationsTab } from './tabs/MobileHomeAutomationsTab'
 import { MobileHomeBotsTab } from './tabs/MobileHomeBotsTab'
-import { HomeNewBotSheet } from './bots/HomeNewBotSheet'
+import { HomeNewBotSheet, useHomeNewBotSheet } from './bots/HomeNewBotSheet'
 import { homeNewBotComputers, type HomeBotRow } from './bots/home-bot-rows'
 import { botGroupRouteHref } from '../bots/bot-group-room-host'
 import { useOpenBotHome } from '../bots/use-open-bot-home'
@@ -72,7 +72,6 @@ export function MobileHomeScreen() {
   // A tab mounts on first visit and then stays mounted, keeping its scroll and data.
   const [visitedTabs, setVisitedTabs] = useState<ReadonlySet<HomeTabId>>(() => new Set(['feed']))
   const [automationsHostId, setAutomationsHostId] = useState<string | null>(null)
-  const [newBotOpen, setNewBotOpen] = useState(false)
   const openBotHome = useOpenBotHome({ standalone: true })
   const [tabBarHeight, setTabBarHeight] = useState(0)
   const [agentsBarHeight, setAgentsBarHeight] = useState(0)
@@ -153,6 +152,10 @@ export function MobileHomeScreen() {
   }, [])
 
   const openTasks = useCallback((hostId: string) => openMobileTasks(hostId), [openMobileTasks])
+  const createAutomation = useCallback(
+    (hostId: string) => openMobileAutomations(hostId, { create: true }),
+    [openMobileAutomations]
+  )
   const openAutomations = useCallback(
     (hostId: string) => openMobileAutomations(hostId),
     [openMobileAutomations]
@@ -210,7 +213,7 @@ export function MobileHomeScreen() {
     () => homeNewBotComputers(bots, t).some((computer) => computer.refusal === undefined),
     [bots, t]
   )
-  const openNewBot = useCallback(() => setNewBotOpen(true), [])
+  const newBot = useHomeNewBotSheet(canCreateBot)
   const clientOf = useCallback(
     (pairedHostId: string) =>
       allClients.find((entry) => entry.hostId === pairedHostId)?.client ?? null,
@@ -255,7 +258,8 @@ export function MobileHomeScreen() {
                     onOpenTasks={openTasks}
                     onOpenSettings={openSettings}
                     onNewWorkspace={connectedHosts.length > 0 ? newWorkspace : undefined}
-                    onNewBot={canCreateBot ? openNewBot : undefined}
+                    onNewBot={newBot.openBlank}
+                    onStarterBot={newBot.openStarter}
                     barHeight={feedBarHeight}
                     onBarHeightChange={setFeedBarHeight}
                     active={focused && id === tab}
@@ -266,7 +270,7 @@ export function MobileHomeScreen() {
                     bottomInset={spacing.xl}
                     active={id === tab}
                     onBarHeightChange={setBotsBarHeight}
-                    onNewBot={canCreateBot ? openNewBot : undefined}
+                    onNewBot={newBot.openBlank}
                     onOpenBot={openBot}
                   />
                 ) : id === 'agents' ? (
@@ -311,6 +315,7 @@ export function MobileHomeScreen() {
                     bottomInset={automationsBottomInset}
                     onOpenAutomations={openAutomations}
                     onHostChange={setAutomationsHostId}
+                    onCreate={createAutomation}
                   />
                 )}
               </HomeTabPane>
@@ -340,12 +345,7 @@ export function MobileHomeScreen() {
           </HomeTabBarUnderKeyboard>
         </View>
         {agentActions.sheet}
-        <HomeNewBotSheet
-          visible={newBotOpen}
-          bots={bots}
-          clientOf={clientOf}
-          onClose={() => setNewBotOpen(false)}
-        />
+        <HomeNewBotSheet {...newBot.sheet} bots={bots} clientOf={clientOf} />
         <ActionSheetModal
           visible={actionTarget != null}
           title={actionTarget?.name}

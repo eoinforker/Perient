@@ -14,7 +14,7 @@ import { MobilePendingButton } from '../../../../components/controls/MobilePendi
 import { useMobilePendingControl } from '../../../../components/controls/use-mobile-pending-control'
 import { PullDownMenu } from '../../../../components/nav-bar/PullDownMenu'
 import type { ActionSheetAction } from '../../../../components/sheets/ActionSheetModal'
-import { feedback, pressedStyle, radii, spacing, type } from '../../../../theme/mobile-theme'
+import { feedback, pressedStyle, spacing, type } from '../../../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../../../theme/themed-styles'
 import { useMobileColors } from '../../../../theme/use-mobile-color-scheme'
 import { useMobileTranslation } from '../../../../i18n/use-mobile-translation'
@@ -33,6 +33,7 @@ import {
 } from './mobile-native-chat-permission'
 import { canOpenUrlRequestPage, openUrlRequestPage } from './MobileNativeChatUrlRequest'
 import { structuredApprovalOptionId } from './mobile-structured-agent-prompts'
+import { MobileBotAskBanner } from './MobileBotAskBanner'
 import { mobileNativeChatAskStylesSheet } from './MobileNativeChatAsk.styles'
 import { MobileNativeChatPermissionContext } from './MobileNativeChatPermissionContext'
 import { useMobileNativeChatPermissionDeclineWords } from './MobileNativeChatPermissionDeclineWords'
@@ -242,6 +243,7 @@ function MobileNativeChatPermissionImpl({
       style={[askStyles.card, styles.card]}
       onLayout={twoButton ? undefined : answersFloor.onCardLayout}
     >
+      <MobileBotAskBanner kind="approval" />
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
@@ -378,7 +380,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
   options: { marginTop: spacing.sm, gap: spacing.sm },
   option: {
     minHeight: BUTTON_MIN_HEIGHT,
-    borderRadius: radii.control,
+    borderRadius: BUTTON_MIN_HEIGHT / 2,
     backgroundColor: colors.answerCardRow
   },
   optionPrimary: { backgroundColor: colors.surfaceBright },

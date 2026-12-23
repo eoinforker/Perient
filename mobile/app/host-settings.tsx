@@ -11,6 +11,7 @@ import { useCallback, useRef, useState } from 'react'
 import { ActivityIndicator, Alert } from 'react-native'
 import { StatusDot } from '../src/components/feedback/StatusDot'
 import { LIST_LEADING_INSET, ListRow } from '../src/components/list/ListGroup'
+import { MobileStateView } from '../src/components/feedback/MobileStateView'
 import { ConfirmModal } from '../src/components/sheets/ConfirmModal'
 import { MachineGlyph } from '../src/home/MobileHomeDesktopRow'
 import { sortHostsByLastConnected } from '../src/host-catalog/host-catalog-selection'
@@ -274,6 +275,28 @@ export default function HostSettingsScreen() {
   if (host) {
     return <HostDetails key={host.id} host={host} retry={refresh} />
   }
+  if (catalog?.length === 0 && !id) {
+    return (
+      <SettingsScreen
+        title={t('diagnostics.useTroubleshootDiagnostics.hosts', 'Computers')}
+        onBack={() => router.back()}
+        fillContent
+      >
+        <MobileStateView
+          bot="camera"
+          title={t('home.computers.noneYet', 'No computers paired yet')}
+          message={t(
+            'home.welcome.openOnComputer',
+            'On your computer, open Ceruden, then Settings → Mobile. Scan the code you see there.'
+          )}
+          action={{
+            label: t('home.computers.pairComputer', 'Pair a computer'),
+            onPress: () => router.push('/pair-scan')
+          }}
+        />
+      </SettingsScreen>
+    )
+  }
   return (
     <SettingsScreen
       title={t('diagnostics.useTroubleshootDiagnostics.hosts', 'Computers')}
@@ -298,11 +321,7 @@ export default function HostSettingsScreen() {
           </SettingsEmptyRow>
         ) : catalog.length ? (
           sortHostsByLastConnected(catalog).map((item) => <HostRow key={item.id} host={item} />)
-        ) : (
-          <SettingsEmptyRow>
-            {t('app.terminalSettings.noComputers', 'No computers paired yet.')}
-          </SettingsEmptyRow>
-        )}
+        ) : null}
       </SettingsSection>
       {!id ? (
         <SettingsSection>

@@ -172,7 +172,7 @@
     },
     "pair": {
       "backToHome": "Retour à l'accueil",
-      "missingCode": "Code d'appairage manquant"
+      "missingCodeTitle": "Ce lien ne contient pas de code d’appairage"
     },
     "pairConfirm": {
       "backToHome": "Retour à l'accueil",
@@ -1746,6 +1746,10 @@
       "waitingOnTasks_one": "En attente de la fin de {{count}} tâche en arrière-plan",
       "waitingOnTasks_other": "En attente de la fin de {{count}} tâches en arrière-plan",
       "waitingOnTasks_many": "En attente de la fin de {{count}} tâches en arrière-plan"
+    },
+    "botAsk": {
+      "approval": "Attend votre accord",
+      "question": "A une question pour vous"
     }
   },
   "common": {
@@ -3081,7 +3085,6 @@
       "updateAccessibilityLabel": "Ceruden {{version}} est disponible, touchez pour mettre à jour"
     },
     "automationsTab": {
-      "connectDesktop": "Connectez {{desktop}} pour afficher et exécuter des automatisations.",
       "emptyTitle": "Planifier le travail des agents",
       "newAutomation": "Nouvelle automatisation",
       "scheduled": "Planifiées",
@@ -3115,7 +3118,6 @@
       "agentTime": "Temps agent",
       "agentsSpawned": "Agents lancés",
       "days": "{{days}} j",
-      "heading": "Vos statistiques",
       "hours": "{{hours}} h",
       "minutes": "{{minutes}} min",
       "prsCreated": "PRs créées"
@@ -3133,7 +3135,6 @@
     },
     "usage": {
       "active": "Actif",
-      "connectDesktop": "Connectez {{desktop}} pour voir l'utilisation des comptes d'agent.",
       "emptyTitle": "Aucune utilisation pour l'instant",
       "refresh": "Actualiser l'utilisation",
       "showUsageFor": "Afficher l'utilisation de",
@@ -3180,7 +3181,8 @@
       "new": "Nouveau bot ou groupe"
     },
     "computers": {
-      "pairComputer": "Appairer un ordinateur"
+      "pairComputer": "Appairer un ordinateur",
+      "noneYet": "Aucun ordinateur appairé pour l’instant"
     },
     "hostCard": {
       "activeCount": "{{count}} actif(s)",
@@ -3213,6 +3215,14 @@
       "body": "Voyez ce qu’ils font, répondez à leurs questions et approuvez les modifications depuis votre téléphone.",
       "openOnComputer": "Sur votre ordinateur, ouvrez Ceruden, puis Réglages → Mobile. Scannez le code affiché.",
       "getDesktop": "Pas encore l’app de bureau ? Téléchargez-la sur {{site}}"
+    },
+    "needsYou": {
+      "answer": "Répondre",
+      "heading": "A besoin de vous"
+    },
+    "starters": {
+      "first": "Choisissez votre premier bot",
+      "more": "Ajouter un bot"
     }
   },
   "hooks": {
@@ -3592,6 +3602,10 @@
       "sessionViewLine": "Vous pouvez changer cela à tout moment dans Paramètres → Chat.",
       "notificationsLine": "Le service de notifications push d'Ceruden avertit ce téléphone quand un agent termine ou a besoin de vous alors que votre ordinateur est inactif.",
       "useChatUi": "Utiliser le chat"
+    },
+    "sessionViewPreview": {
+      "agent": "Le correctif du paiement est prêt et tous les tests passent. J’ouvre une pull request ?",
+      "reply": "Oui, vas-y"
     }
   },
   "pullRequest": {
@@ -4380,7 +4394,8 @@
       "sourceControl": "Contrôle de code source",
       "itemsNeedYou": "Éléments, {{count}} à traiter",
       "quickCommands": "Commandes rapides",
-      "items": "Éléments"
+      "items": "Éléments",
+      "botSettings": "Réglages du bot"
     },
     "headerMoreActionsSheet": {
       "agentHistory": "Historique des agents",
@@ -8792,17 +8807,6 @@
       "colorPink": "Rose",
       "nameLabel": "Nom du bot",
       "mascotN": "Mascotte {{n}} sur {{total}}",
-      "outfit": "Tenue",
-      "outfitNone": "Aucune tenue",
-      "outfitTie": "Cravate",
-      "outfitDetective": "Détective",
-      "outfitHardHat": "Casque de chantier",
-      "outfitReviewer": "Relecteur",
-      "outfitNightShift": "Équipe de nuit",
-      "outfitArtist": "Artiste",
-      "outfitScientist": "Scientifique",
-      "outfitParty": "Fête",
-      "outfitSecurity": "Sécurité",
       "tooBig": "Cette image dépasse 10 Mo.",
       "tooSmall": "Trop petite. Utilisez une image d’au moins 128 px.",
       "color": "Couleur",

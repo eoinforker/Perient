@@ -453,8 +453,8 @@
       "downloadCodeScanned": "That’s the download code. Scan the pairing code in Settings → Mobile on your computer."
     },
     "pair": {
-      "missingCode": "Missing pairing code",
-      "backToHome": "Back to home"
+      "backToHome": "Back to home",
+      "missingCodeTitle": "This link has no pairing code"
     },
     "terminalSettings": {
       "restoreAfterMinutes_one": "After {{count}} minute",
@@ -988,7 +988,6 @@
       "tasks": "Tasks"
     },
     "stats": {
-      "heading": "Your stats",
       "agentsSpawned": "Agents started",
       "agentTime": "Agent time",
       "prsCreated": "PRs created",
@@ -1000,7 +999,6 @@
       "newAutomation": "New automation",
       "showFor": "Show automations for",
       "emptyTitle": "Schedule agent work",
-      "connectDesktop": "Connect {{desktop}} to view and run automations.",
       "scheduled": "Scheduled",
       "toggleFailed": "Couldn’t update {{name}}",
       "pairComputer": "Pair a computer to view and run automations.",
@@ -1021,7 +1019,6 @@
     "usage": {
       "refresh": "Refresh usage",
       "showUsageFor": "Show usage for",
-      "connectDesktop": "Connect {{desktop}} to see agent account usage.",
       "updatedJustNow": "Updated just now",
       "updatedAgo": "Updated {{time}} ago",
       "active": "Active",
@@ -1065,7 +1062,8 @@
       "noBotsBody": "A bot has a name and a job, and remembers what you tell it."
     },
     "computers": {
-      "pairComputer": "Pair a computer"
+      "pairComputer": "Pair a computer",
+      "noneYet": "No computers paired yet"
     },
     "hostCard": {
       "activeCount": "{{count}} active",
@@ -1106,6 +1104,14 @@
       "body": "See what they’re working on, answer their questions and approve changes from your phone.",
       "openOnComputer": "On your computer, open Ceruden, then Settings → Mobile. Scan the code you see there.",
       "getDesktop": "No desktop app yet? Get it at {{site}}"
+    },
+    "needsYou": {
+      "heading": "Needs you",
+      "answer": "Answer"
+    },
+    "starters": {
+      "first": "Pick your first bot",
+      "more": "Add a bot"
     }
   },
   "hooks": {
@@ -1391,6 +1397,10 @@
       "claudeNeedsInput": "Claude needs input",
       "waitingOnYou": "Waiting on you.",
       "now": "now"
+    },
+    "sessionViewPreview": {
+      "agent": "The checkout fix is in and every test passes. Open a pull request?",
+      "reply": "Yes, go ahead"
     }
   },
   "connection": {
@@ -3079,7 +3089,8 @@
       "quickCommands": "Quick commands",
       "sourceControl": "Source control",
       "itemsNeedYou": "Items, {{count}} need you",
-      "items": "Items"
+      "items": "Items",
+      "botSettings": "Bot settings"
     },
     "headerMoreActionsSheet": {
       "agentHistory": "Agent history",
@@ -5311,6 +5322,10 @@
       "waitingOnCommands_other": "Waiting on {{count}} commands",
       "waitingOnTasks_one": "Waiting on {{count}} background task",
       "waitingOnTasks_other": "Waiting on {{count}} background tasks"
+    },
+    "botAsk": {
+      "approval": "Needs your OK",
+      "question": "Has a question for you"
     }
   },
   "sourceControl": {
@@ -8279,17 +8294,6 @@
       "nameLabel": "Bot name",
       "mascot": "Mascot",
       "mascotN": "Mascot {{n}} of {{total}}",
-      "outfit": "Outfit",
-      "outfitNone": "No outfit",
-      "outfitTie": "Tie",
-      "outfitDetective": "Detective",
-      "outfitHardHat": "Hard hat",
-      "outfitReviewer": "Reviewer",
-      "outfitNightShift": "Night shift",
-      "outfitArtist": "Artist",
-      "outfitScientist": "Scientist",
-      "outfitParty": "Party",
-      "outfitSecurity": "Security",
       "choosePhoto": "Choose from Photos",
       "slackToo": "Changes your bot’s picture in Slack too.",
       "tooBig": "That image is over 10 MB.",

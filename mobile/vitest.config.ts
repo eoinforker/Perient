@@ -17,6 +17,12 @@ export default defineConfig({
         )
       },
       {
+        find: /^\.\/state-bot-pictures$/,
+        replacement: fileURLToPath(
+          new URL('./src/test-support/state-bot-pictures-node.ts', import.meta.url)
+        )
+      },
+      {
         find: 'expo-crypto',
         replacement: fileURLToPath(
           new URL('./src/test-support/expo-crypto-node.ts', import.meta.url)

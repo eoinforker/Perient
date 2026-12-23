@@ -151,7 +151,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   retryButton: {
     backgroundColor: colors.surfaceBright,
-    borderRadius: radii.control,
+    borderRadius: radii.pill,
     minHeight: 48,
     justifyContent: 'center',
     padding: spacing.md,

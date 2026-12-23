@@ -43,7 +43,9 @@ import {
   usePreviewLayout
 } from '../feed-preview-layout'
 import { homeListStylesSheet } from '../home-list-styles'
-import { MobileHomeBots } from '../MobileHomeBots'
+import { HOME_BOT_PICTURE, HOME_BOT_ROW_HEIGHT } from '../../bots/MobileBotRowView'
+import { HomeStarterBots } from '../bots/HomeStarterBots'
+import { BOT_ROWS_SHOWN, MobileHomeBots } from '../MobileHomeBots'
 import { MobileHomeTasksSection } from '../MobileHomeTasksSection'
 import { HOME_EASE_OUT } from './home-tabs'
 import { MobileHomeTabHeader, useMobileHomeTabTitle } from './MobileHomeTabHeader'
@@ -55,6 +57,8 @@ export function MobileHomeFeedTab(
     bottomInset: number
     onSeeAllAgents: () => void
     onSeeAllBots: () => void
+    /** Opens New bot on a starter; absent when no connected computer takes a new bot. */
+    onStarterBot?: (templateId: string) => void
     onOpenHost: (host: HostCatalogEntry) => void
     onOpenHostActions: (host: HostCatalogEntry) => void
     onPairDesktop: () => void
@@ -115,7 +119,7 @@ export function MobileHomeFeedTab(
       botsMissing === 0 ? null : (
         <FeedSkeletonRows
           kind="bots"
-          heights={Array.from({ length: botsMissing }, () => BOT_ROW_HEIGHT)}
+          heights={Array.from({ length: botsMissing }, () => HOME_BOT_ROW_HEIGHT)}
           card={botsShown === 0}
           revealed={revealed}
           pulse={pulse}
@@ -182,6 +186,15 @@ export function MobileHomeFeedTab(
                   onSeeAll={props.onSeeAllBots}
                 />
               </FeedSection>
+              {botsDone && props.onStarterBot ? (
+                <FeedSection>
+                  <HomeStarterBots
+                    rows={data.bots.rows}
+                    first={!hasBots}
+                    onPick={props.onStarterBot}
+                  />
+                </FeedSection>
+              ) : null}
               <FeedSection hold={!activeDone}>
                 <MobileHomeActiveAgents
                   rows={data.activeAgents}
@@ -189,7 +202,7 @@ export function MobileHomeFeedTab(
                   placeholder={activePlaceholder}
                   hosts={data.sortedHosts}
                   handlers={props.agentHandlers}
-                  first={!hasBots}
+                  first={!hasBots && !props.onStarterBot}
                   onSeeAll={props.onSeeAllAgents}
                   onStart={props.onNewWorkspace}
                 />
@@ -300,12 +313,10 @@ function FeedSection({ children, hold = false }: { children: ReactNode; hold?: b
 }
 
 const FEED_PULSE = createPulseLoop({ duration: 1200, minOpacity: 0.55 })
-const BOT_ROWS_SHOWN = 3
 const COMPUTER_ROWS_SHOWN = 2
-const BOT_ROW_HEIGHT = 64
 const COMPUTER_ROW_HEIGHT = 60
-// Bots' dividers start at the title, past the 32 pt picture; agent and computer rows at their text.
-const BOT_DIVIDER_INSET = spacing.lg + 32 + spacing.md
+// Bots' dividers start at the title, past the picture; agent and computer rows at their text.
+const BOT_DIVIDER_INSET = spacing.lg + HOME_BOT_PICTURE + spacing.md
 
 /**
  * Quiet stand-ins at each section's real row heights and leading shapes: a picture tile for bots, a
@@ -388,7 +399,12 @@ const skeletonSheet = themedStyleSheet((colors) => ({
     height: StyleSheet.hairlineWidth,
     backgroundColor: colors.separator
   },
-  tile: { width: 32, height: 32, borderRadius: 8, backgroundColor: colors.translucentFill },
+  tile: {
+    width: HOME_BOT_PICTURE,
+    height: HOME_BOT_PICTURE,
+    borderRadius: 12,
+    backgroundColor: colors.translucentFill
+  },
   // A 12 pt agent state or 8 pt connection dot.
   stateDot: { width: 12, height: 12, borderRadius: 6, backgroundColor: colors.translucentFill },
   connectionDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.translucentFill },

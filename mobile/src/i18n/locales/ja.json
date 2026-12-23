@@ -168,7 +168,7 @@
     },
     "pair": {
       "backToHome": "ホームに戻る",
-      "missingCode": "ペアリングコードがありません"
+      "missingCodeTitle": "このリンクにはペアリングコードがありません"
     },
     "pairConfirm": {
       "backToHome": "ホームに戻る",
@@ -1691,6 +1691,10 @@
       "waitingOnCommands_other": "コマンド {{count}} 件の完了待ち",
       "waitingOnTasks_one": "バックグラウンドタスク {{count}} 件の完了待ち",
       "waitingOnTasks_other": "バックグラウンドタスク {{count}} 件の完了待ち"
+    },
+    "botAsk": {
+      "approval": "許可を待っています",
+      "question": "質問があります"
     }
   },
   "common": {
@@ -3003,7 +3007,6 @@
       "updateAccessibilityLabel": "Ceruden {{version}} が利用可能です。タップして更新してください。"
     },
     "automationsTab": {
-      "connectDesktop": "自動化を表示・実行するには、{{desktop}} に接続してください。",
       "emptyTitle": "Agent の作業を予定",
       "newAutomation": "新しい自動化",
       "scheduled": "スケジュール実行",
@@ -3037,7 +3040,6 @@
       "agentTime": "Agent 時間",
       "agentsSpawned": "起動した Agent",
       "days": "{{days}}日",
-      "heading": "あなたの統計",
       "hours": "{{hours}}時間",
       "minutes": "{{minutes}}分",
       "prsCreated": "作成された PR"
@@ -3055,7 +3057,6 @@
     },
     "usage": {
       "active": "使用中",
-      "connectDesktop": "Agent アカウントの使用状況を表示するには、{{desktop}} に接続してください。",
       "emptyTitle": "使用状況はまだありません",
       "refresh": "使用状況を更新",
       "showUsageFor": "使用状況を表示するデスクトップ",
@@ -3098,7 +3099,8 @@
       "new": "新規ボットまたはグループ"
     },
     "computers": {
-      "pairComputer": "コンピュータをペアリング"
+      "pairComputer": "コンピュータをペアリング",
+      "noneYet": "ペアリングされたコンピュータはまだありません"
     },
     "hostCard": {
       "activeCount": "{{count}} 件アクティブ",
@@ -3130,6 +3132,14 @@
       "body": "作業の様子を確認し、質問に答え、変更を承認する。すべてスマートフォンからできます。",
       "openOnComputer": "コンピューターで Ceruden を開き、「設定」→「モバイル」へ。表示されたコードをスキャンします。",
       "getDesktop": "デスクトップアプリがまだの場合は {{site}} から"
+    },
+    "needsYou": {
+      "answer": "回答する",
+      "heading": "対応が必要"
+    },
+    "starters": {
+      "first": "最初のボットを選ぶ",
+      "more": "ボットを追加"
     }
   },
   "hooks": {
@@ -3505,6 +3515,10 @@
       "sessionViewLine": "「設定」→「チャット」でいつでも変更できます。",
       "notificationsLine": "コンピュータがアイドル状態のときに Agent の作業が完了するか、対応が必要になると、Ceruden のプッシュサービスがこのスマートフォンに通知します。",
       "useChatUi": "チャット UI を使用"
+    },
+    "sessionViewPreview": {
+      "agent": "決済の修正が終わり、テストもすべて通りました。プルリクエストを作成しますか？",
+      "reply": "はい、お願いします"
     }
   },
   "pullRequest": {
@@ -4249,7 +4263,8 @@
       "sourceControl": "ソース管理",
       "itemsNeedYou": "アイテム、確認が必要 {{count}} 件",
       "quickCommands": "クイックコマンド",
-      "items": "アイテム"
+      "items": "アイテム",
+      "botSettings": "ボットの設定"
     },
     "headerMoreActionsSheet": {
       "agentHistory": "Agent の履歴",
@@ -8589,17 +8604,6 @@
       "colorPink": "ピンク",
       "nameLabel": "ボット名",
       "mascotN": "マスコット {{n}}/{{total}}",
-      "outfit": "衣装",
-      "outfitNone": "衣装なし",
-      "outfitTie": "ネクタイ",
-      "outfitDetective": "探偵",
-      "outfitHardHat": "ヘルメット",
-      "outfitReviewer": "レビュアー",
-      "outfitNightShift": "夜勤",
-      "outfitArtist": "アーティスト",
-      "outfitScientist": "科学者",
-      "outfitParty": "パーティー",
-      "outfitSecurity": "セキュリティ",
       "tooBig": "この画像は 10 MB を超えています。",
       "tooSmall": "小さすぎます。128 px 以上の画像を使ってください。",
       "color": "色",

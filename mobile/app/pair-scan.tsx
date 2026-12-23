@@ -14,12 +14,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { CameraView, useCameraPermissions } from 'expo-camera'
 import { useFocusEffect, useRouter } from 'expo-router'
-import {
-  CameraOff,
-  ChevronLeft,
-  CircleAlert,
-  Clipboard as ClipboardIcon
-} from 'lucide-react-native'
+import { ChevronLeft, CircleAlert, Clipboard as ClipboardIcon } from 'lucide-react-native'
 import { decodePairingUrl, parsePairingCode } from '../src/pairing/pairing'
 import { getPairingScanErrorMessage } from '../src/pairing/pairing-scan-error-message'
 import { takePastedPairingCode } from '../src/pairing/pasted-pairing-code'
@@ -327,7 +322,7 @@ export default function PairScanScreen() {
   } else if (permission && !permission.granted && (!permission.canAskAgain || cameraAsked)) {
     body = (
       <MobileStateView
-        icon={CameraOff}
+        bot="camera"
         title={t('app.pairScan.cameraOff', 'Camera is off')}
         message={t(
           'app.pairScan.allowCameraOrPaste',

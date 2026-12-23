@@ -176,7 +176,7 @@
     },
     "pair": {
       "backToHome": "На главный экран",
-      "missingCode": "Отсутствует код сопряжения"
+      "missingCodeTitle": "В этой ссылке нет кода сопряжения"
     },
     "pairConfirm": {
       "backToHome": "На главный экран",
@@ -1797,6 +1797,10 @@
       "waitingOnTasks_other": "Ожидание завершения {{count}} фоновой задачи",
       "waitingOnTasks_few": "Ожидание завершения {{count}} фоновых задач",
       "waitingOnTasks_many": "Ожидание завершения {{count}} фоновых задач"
+    },
+    "botAsk": {
+      "approval": "Нужно ваше разрешение",
+      "question": "Есть вопрос к вам"
     }
   },
   "common": {
@@ -3155,7 +3159,6 @@
       "update": "Обновить"
     },
     "automationsTab": {
-      "connectDesktop": "Подключите {{desktop}}, чтобы просматривать и запускать автоматизации.",
       "emptyTitle": "Планируйте работу агентов",
       "newAutomation": "Новая автоматизация",
       "scheduled": "По расписанию",
@@ -3183,7 +3186,6 @@
       "agentTime": "Время агентов",
       "agentsSpawned": "Запущено агентов",
       "days": "{{days}} дн.",
-      "heading": "Ваша статистика",
       "hours": "{{hours}} ч",
       "minutes": "{{minutes}} мин",
       "prsCreated": "Создано PR"
@@ -3201,7 +3203,6 @@
     },
     "usage": {
       "active": "Активна",
-      "connectDesktop": "Подключите {{desktop}}, чтобы видеть использование учётных записей агентов.",
       "emptyTitle": "Данных об использовании пока нет",
       "refresh": "Обновить данные об использовании",
       "showUsageFor": "Показать использование для",
@@ -3258,7 +3259,8 @@
       "new": "Новый бот или группа"
     },
     "computers": {
-      "pairComputer": "Сопрячь компьютер"
+      "pairComputer": "Сопрячь компьютер",
+      "noneYet": "Сопряжённых компьютеров пока нет"
     },
     "hostCard": {
       "activeCount": "Активных: {{count}}",
@@ -3292,6 +3294,14 @@
       "body": "Смотрите, над чем они работают, отвечайте на вопросы и одобряйте изменения с телефона.",
       "openOnComputer": "На компьютере откройте Ceruden, затем «Настройки» → «Мобильное». Отсканируйте показанный код.",
       "getDesktop": "Ещё нет приложения для компьютера? Скачайте на {{site}}"
+    },
+    "needsYou": {
+      "answer": "Ответить",
+      "heading": "Ждут вас"
+    },
+    "starters": {
+      "first": "Выберите первого бота",
+      "more": "Добавить бота"
     }
   },
   "hooks": {
@@ -3675,6 +3685,10 @@
       "sessionViewLine": "Это можно изменить в любой момент в разделе «Настройки → Чат».",
       "notificationsLine": "Пока компьютер бездействует, служба push-уведомлений Ceruden сообщит вам на этот телефон, когда агент завершит работу или ему понадобится ваша помощь.",
       "useChatUi": "Использовать чат"
+    },
+    "sessionViewPreview": {
+      "agent": "Оплата исправлена, все тесты проходят. Открыть pull request?",
+      "reply": "Да, открывай"
     }
   },
   "pullRequest": {
@@ -4507,7 +4521,8 @@
       "sourceControl": "Управление исходным кодом",
       "quickCommands": "Быстрые команды",
       "items": "Элементы",
-      "itemsNeedYou": "Элементы, вас ждут: {{count}}"
+      "itemsNeedYou": "Элементы, вас ждут: {{count}}",
+      "botSettings": "Настройки бота"
     },
     "headerMoreActionsSheet": {
       "agentHistory": "История агентов",
@@ -8806,18 +8821,7 @@
       "mascot": "Талисман",
       "choosePhoto": "Выбрать из «Фото»",
       "slackToo": "Также меняет изображение вашего бота в Slack.",
-      "outfitReviewer": "Рецензент",
-      "color": "Цвет",
-      "outfit": "Наряд",
-      "outfitNone": "Без наряда",
-      "outfitTie": "Галстук",
-      "outfitDetective": "Детектив",
-      "outfitHardHat": "Каска",
-      "outfitNightShift": "Ночная смена",
-      "outfitArtist": "Художник",
-      "outfitScientist": "Учёный",
-      "outfitParty": "Вечеринка",
-      "outfitSecurity": "Охрана"
+      "color": "Цвет"
     },
     "agentSwitch": {
       "title": "Переключить {{name}} на {{agent}}?",

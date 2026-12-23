@@ -10,6 +10,7 @@ import { MobileNoMatchState } from '../components/feedback/MobileStateView'
 import { LIST_ROW_PADDING, ListGroup, ListRow, SectionHeader } from '../components/list/ListGroup'
 import { FilterChip } from '../components/nav-bar/FilterChip'
 import { SheetHeader } from '../components/nav-bar/SheetHeader'
+import type { Translate } from '../i18n/mobile-i18n'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { useBackClaim } from '../navigation/use-back-claim'
 import { spacing } from '../theme/mobile-theme'
@@ -33,6 +34,35 @@ import { MobileBotTemplateDetail } from './MobileBotTemplateDetail'
 import { useBotTemplateCategoryLabel } from './mobile-bot-template-labels'
 
 const AVATAR_SIZE = 32
+
+/** A template as New bot's draft, under a name that is free among `botNames`. */
+export function botTemplatePick(
+  template: BotTemplate,
+  botNames: readonly string[],
+  t: Translate
+): { proposal: BotProposal; origin: string } {
+  return {
+    proposal: templateProposal(template, { name: botTemplateBotName(template, botNames, t) }),
+    origin: t('bots.templates.originTemplateNamed', 'From the {{template}} template', {
+      template: botTemplateWord(template, 'name', t)
+    })
+  }
+}
+
+export function startTemplatePick(
+  templateId: string | undefined,
+  bots: readonly { name: string }[],
+  t: Translate
+): ReturnType<typeof botTemplatePick> | null {
+  const template = botTemplate(templateId)
+  return template
+    ? botTemplatePick(
+        template,
+        bots.map((bot) => bot.name),
+        t
+      )
+    : null
+}
 
 export type BotTemplatePick = { proposal: BotProposal; origin: string } | { blank: true }
 
@@ -67,14 +97,7 @@ export function MobileBotTemplatesSheet(props: {
       botTemplateMatches(template, query, label, (english) => botTemplateText(english, t))
   )
   const pick = (template: BotTemplate) => {
-    props.onPick({
-      proposal: templateProposal(template, {
-        name: botTemplateBotName(template, props.botNames, t)
-      }),
-      origin: t('bots.templates.originTemplateNamed', 'From the {{template}} template', {
-        template: botTemplateWord(template, 'name', t)
-      })
-    })
+    props.onPick(botTemplatePick(template, props.botNames, t))
   }
   const pill = (value: BotTemplateCategory | null, text: string) => (
     <FilterChip

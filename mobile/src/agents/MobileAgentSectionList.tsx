@@ -14,7 +14,8 @@ import {
 import { useSharedNowSnapshot } from '../hooks/use-now'
 import type { HostProfile } from '../host-catalog/host-profile'
 import { useHostDisplay } from '../host-descriptors/use-host-display'
-import { HOME_ROW_TEXT_INSET, homeListStylesSheet } from '../home/home-list-styles'
+import { AGENT_ROW_TEXT_INSET } from './AgentRowPicture'
+import { homeListStylesSheet } from '../home/home-list-styles'
 import { MobileHomeSectionHeading } from '../home/MobileHomeSectionHeading'
 import type { MobileHomeTabTitleState } from '../home/tabs/MobileHomeTabHeader'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
@@ -89,7 +90,7 @@ export function MobileAgentSectionList(props: {
           <View style={edges}>
             <MorePager
               remaining={item.remaining}
-              inset={HOME_ROW_TEXT_INSET + WORKER_INDENT}
+              inset={AGENT_ROW_TEXT_INSET + WORKER_INDENT}
               onPress={() => actions.onShowMoreWorkers(item.coordinator)}
             />
           </View>
@@ -136,7 +137,7 @@ export function MobileAgentSectionList(props: {
           {section.data.length > 0 ? <View style={homeListStyles.separator} /> : null}
           <MorePager
             remaining={section.remaining}
-            inset={HOME_ROW_TEXT_INSET}
+            inset={AGENT_ROW_TEXT_INSET}
             onPress={() => actions.onShowMore(section.key, section.total - section.remaining)}
           />
         </View>
@@ -168,7 +169,7 @@ export function MobileAgentSectionList(props: {
         <MorePager
           shown={groupsShown}
           remaining={listWindow.groupsRemaining}
-          inset={HOME_ROW_TEXT_INSET}
+          inset={AGENT_ROW_TEXT_INSET}
           label={groupsLabel}
           onPress={actions.onShowMoreGroups}
         />
@@ -217,7 +218,7 @@ function AgentSeparator(props: { trailingItem?: AgentListWindowItem }) {
   const homeListStyles = useThemedStyles(homeListStylesSheet)
   const styles = useThemedStyles(stylesSheet)
   const depth = props.trailingItem?.kind === 'row' ? props.trailingItem.row.depth : 1
-  const inset = { marginLeft: HOME_ROW_TEXT_INSET + depth * WORKER_INDENT }
+  const inset = { marginLeft: AGENT_ROW_TEXT_INSET + depth * WORKER_INDENT }
   return (
     <View style={styles.cell}>
       <View style={[homeListStyles.separator, inset]} />

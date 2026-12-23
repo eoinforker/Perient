@@ -168,7 +168,7 @@
     },
     "pair": {
       "backToHome": "返回首頁",
-      "missingCode": "缺少配對碼"
+      "missingCodeTitle": "此連結沒有配對碼"
     },
     "pairConfirm": {
       "backToHome": "返回首頁",
@@ -1691,6 +1691,10 @@
       "waitingOnCommands_other": "正在等待 {{count}} 個命令完成",
       "waitingOnTasks_one": "正在等待 {{count}} 個背景任務完成",
       "waitingOnTasks_other": "正在等待 {{count}} 個背景任務完成"
+    },
+    "botAsk": {
+      "approval": "需要你的許可",
+      "question": "有問題要問你"
     }
   },
   "common": {
@@ -3003,7 +3007,6 @@
       "updateAccessibilityLabel": "Ceruden {{version}} 已推出，點一下即可更新"
     },
     "automationsTab": {
-      "connectDesktop": "請連線 {{desktop}}，才能檢視及執行自動化。",
       "emptyTitle": "排定代理程式工作",
       "newAutomation": "新增自動化",
       "scheduled": "已排定",
@@ -3037,7 +3040,6 @@
       "agentTime": "代理程式時間",
       "agentsSpawned": "已啟動代理程式",
       "days": "{{days}} 天",
-      "heading": "你的統計",
       "hours": "{{hours}} 小時",
       "minutes": "{{minutes}} 分鐘",
       "prsCreated": "已建立 PR"
@@ -3055,7 +3057,6 @@
     },
     "usage": {
       "active": "使用中",
-      "connectDesktop": "請連線 {{desktop}}，才能查看代理程式帳戶用量。",
       "emptyTitle": "尚無用量",
       "refresh": "重新整理用量",
       "showUsageFor": "選擇要顯示用量的電腦",
@@ -3098,7 +3099,8 @@
       "new": "新機器人或群組"
     },
     "computers": {
-      "pairComputer": "配對電腦"
+      "pairComputer": "配對電腦",
+      "noneYet": "尚未配對任何電腦"
     },
     "hostCard": {
       "activeCount": "{{count}} 個使用中",
@@ -3130,6 +3132,14 @@
       "body": "在手機上查看它們的工作、回答問題並核准變更。",
       "openOnComputer": "在電腦上開啟 Ceruden,前往「設定」→「行動裝置」,掃描顯示的代碼。",
       "getDesktop": "還沒有桌面應用程式?前往 {{site}} 取得"
+    },
+    "needsYou": {
+      "answer": "回答",
+      "heading": "需要你處理"
+    },
+    "starters": {
+      "first": "選擇你的第一個機器人",
+      "more": "新增機器人"
     }
   },
   "hooks": {
@@ -3505,6 +3515,10 @@
       "sessionViewLine": "你可以隨時在「設定」→「聊天」中變更此設定。",
       "notificationsLine": "電腦閒置時，若代理程式完成工作或需要你，Ceruden 的推播服務會通知此手機。",
       "useChatUi": "使用聊天"
+    },
+    "sessionViewPreview": {
+      "agent": "結帳問題已修復，測試全部通過。要建立提取要求嗎？",
+      "reply": "好的，去做吧"
     }
   },
   "pullRequest": {
@@ -4249,7 +4263,8 @@
       "sourceControl": "原始碼控制",
       "itemsNeedYou": "項目，{{count}} 個需要你",
       "quickCommands": "快速命令",
-      "items": "項目"
+      "items": "項目",
+      "botSettings": "機器人設定"
     },
     "headerMoreActionsSheet": {
       "agentHistory": "代理程式歷史記錄",
@@ -8673,17 +8688,6 @@
       "colorPink": "粉色的",
       "nameLabel": "機器人名稱",
       "mascotN": "吉祥物 {{n}}/{{total}}",
-      "outfit": "裝扮",
-      "outfitNone": "無裝扮",
-      "outfitTie": "領帶",
-      "outfitDetective": "偵探",
-      "outfitHardHat": "安全帽",
-      "outfitReviewer": "審閱者",
-      "outfitNightShift": "夜班",
-      "outfitArtist": "藝術家",
-      "outfitScientist": "科學家",
-      "outfitParty": "派對",
-      "outfitSecurity": "保全",
       "tooBig": "該圖片超過 10 MB。",
       "tooSmall": "太小了。請使用至少 128 px 的圖片。",
       "color": "顏色",

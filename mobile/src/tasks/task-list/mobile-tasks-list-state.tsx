@@ -1,4 +1,3 @@
-import { Inbox } from 'lucide-react-native'
 import {
   HostOfflineBanner,
   useHostOfflineBanner
@@ -80,7 +79,7 @@ export function renderMobileTasksListState(
       />
     )
   }
-  return <MobileStateView icon={Inbox} title={model.emptyLabel} bottomInset={bottomBarHeight} />
+  return <MobileStateView bot="tasks" title={model.emptyLabel} bottomInset={bottomBarHeight} />
 }
 
 /** Before Tasks knows the host supports it: offline, a failed probe, an old desktop, or still checking. */

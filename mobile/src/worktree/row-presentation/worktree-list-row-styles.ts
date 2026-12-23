@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { feedback, radii, spacing, typography } from '../../theme/mobile-theme'
+import { feedback, radii, spacing, typography, type } from '../../theme/mobile-theme'
 import { themedStyleSheet } from '../../theme/themed-styles'
 import { WORKTREE_ROW_LAYOUT } from './worktree-list-row-layout'
 
@@ -7,7 +7,7 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
   worktreeRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    paddingVertical: spacing.md,
+    paddingVertical: 14,
     paddingLeft: spacing.lg,
     paddingRight: spacing.lg,
     // Reserve the active accent bar width so active/inactive rows align.
@@ -36,7 +36,8 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
   indicatorCol: {
     width: WORKTREE_ROW_LAYOUT.indicatorWidth,
     alignItems: 'center',
-    paddingTop: 6,
+    // Centres the mark on the title's line.
+    paddingTop: (type.rowTitle.lineHeight - 12) / 2,
     marginRight: spacing.sm,
     gap: 4
   },
@@ -52,7 +53,7 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
     gap: spacing.sm
   },
   worktreeName: {
-    fontSize: 14,
+    ...type.rowTitle,
     fontWeight: '600',
     color: colors.textPrimary,
     flexShrink: 1

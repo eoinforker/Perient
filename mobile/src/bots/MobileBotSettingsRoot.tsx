@@ -23,7 +23,8 @@ import type { SheetBot } from './bot-sheet-operations'
 import type { ConnectorPage } from './connectors/connector-pages'
 import type { MobileBotAvatarSource } from './host-bot-row-facts'
 import { botAgentLabel } from './mobile-bot-sheet-copy'
-import { MobileBotAvatar } from './MobileBotAvatar'
+import { BotStage } from './BotStage'
+import { spacing } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 
 /** The pages the list opens. */
@@ -154,9 +155,11 @@ export function MobileBotSettingsRoot(props: {
       {props.header}
       {/* Offline, as on the desktop: everything dims; rows still open their pages to read. */}
       <View style={!props.online && styles.offline}>
+        <View style={styles.stage}>
+          <BotStage avatar={props.avatar} height={168} />
+        </View>
         <Section first>
           <ListRow
-            leading={<MobileBotAvatar avatar={props.avatar} size={40} />}
             title={bot.name}
             strong
             subtitle={[agent, state, props.hostName].join(' · ')}
@@ -255,5 +258,6 @@ export function MobileBotSettingsRoot(props: {
 }
 
 const stylesSheet = themedStyleSheet(() => ({
-  offline: { opacity: 0.6 }
+  offline: { opacity: 0.6 },
+  stage: { paddingTop: spacing.sm, paddingBottom: spacing.md }
 }))

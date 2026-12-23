@@ -362,7 +362,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     gap: 5,
     paddingHorizontal: spacing.md,
     paddingVertical: 6,
-    borderRadius: radii.control,
+    borderRadius: radii.pill,
     backgroundColor: colors.sheetGroup
   },
   actionPressed: { opacity: 0.7 },

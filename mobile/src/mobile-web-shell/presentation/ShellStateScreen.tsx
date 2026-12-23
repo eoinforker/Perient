@@ -357,7 +357,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     borderColor: colors.borderSubtle,
     paddingVertical: spacing.sm + 2,
     paddingHorizontal: spacing.lg,
-    borderRadius: radii.control
+    borderRadius: radii.pill
   },
   retryLabel: {
     fontSize: typography.bodySize,
@@ -372,7 +372,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     borderColor: colors.borderSubtle,
     paddingVertical: spacing.sm + 2,
     paddingHorizontal: spacing.lg,
-    borderRadius: radii.control
+    borderRadius: radii.pill
   },
   secondaryLabel: {
     fontSize: typography.bodySize,

@@ -168,7 +168,7 @@
     },
     "pair": {
       "backToHome": "Ana ekrana dön",
-      "missingCode": "Eşleştirme kodu eksik"
+      "missingCodeTitle": "Bu bağlantıda eşleştirme kodu yok"
     },
     "pairConfirm": {
       "backToHome": "Ana ekrana dön",
@@ -1695,6 +1695,10 @@
       "waitingOnCommands_other": "{{count}} komutun tamamlanması bekleniyor",
       "waitingOnTasks_one": "{{count}} arka plan görevinin tamamlanması bekleniyor",
       "waitingOnTasks_other": "{{count}} arka plan görevinin tamamlanması bekleniyor"
+    },
+    "botAsk": {
+      "approval": "Onayını bekliyor",
+      "question": "Sana bir sorusu var"
     }
   },
   "common": {
@@ -3007,7 +3011,6 @@
       "update": "Güncelle"
     },
     "automationsTab": {
-      "connectDesktop": "Otomasyonları görüntülemek ve çalıştırmak için {{desktop}} ile bağlantı kurun.",
       "emptyTitle": "Ajan işlerini zamanlayın",
       "newAutomation": "Yeni otomasyon",
       "scheduled": "Zamanlanmış",
@@ -3035,7 +3038,6 @@
       "agentTime": "Ajan süresi",
       "agentsSpawned": "Başlatılan ajanlar",
       "days": "{{days}} g",
-      "heading": "İstatistiklerin",
       "hours": "{{hours}} sa",
       "minutes": "{{minutes}} dk",
       "prsCreated": "Oluşturulan PR'lar"
@@ -3053,7 +3055,6 @@
     },
     "usage": {
       "active": "Etkin",
-      "connectDesktop": "Ajan hesabı kullanımını görmek için {{desktop}} ile bağlantı kurun.",
       "emptyTitle": "Henüz kullanım yok",
       "refresh": "Kullanımı yenile",
       "showUsageFor": "Kullanımı gösterilecek masaüstü",
@@ -3102,7 +3103,8 @@
       "new": "Yeni bot veya grup"
     },
     "computers": {
-      "pairComputer": "Bir bilgisayar eşleştir"
+      "pairComputer": "Bir bilgisayar eşleştir",
+      "noneYet": "Henüz eşleştirilmiş bilgisayar yok"
     },
     "hostCard": {
       "activeCount": "{{count}} etkin",
@@ -3134,6 +3136,14 @@
       "body": "Ne üzerinde çalıştıklarını görün, sorularını yanıtlayın ve değişiklikleri telefonunuzdan onaylayın.",
       "openOnComputer": "Bilgisayarınızda Ceruden’i açın, ardından Ayarlar → Mobil’e gidin. Oradaki kodu tarayın.",
       "getDesktop": "Masaüstü uygulaması yok mu? {{site}} adresinden alın"
+    },
+    "needsYou": {
+      "answer": "Yanıtla",
+      "heading": "Seni bekliyor"
+    },
+    "starters": {
+      "first": "İlk botunu seç",
+      "more": "Bot ekle"
     }
   },
   "hooks": {
@@ -3509,6 +3519,10 @@
       "useChatUi": "Sohbet Arayüzünü kullan",
       "sessionViewLine": "Bunu istediğiniz zaman Ayarlar → Sohbet bölümünden değiştirebilirsiniz.",
       "notificationsLine": "Ceruden'nın anlık bildirim hizmeti, bilgisayarınız boştayken bir ajan işi bitirdiğinde veya size ihtiyaç duyduğunda bu telefonu bilgilendirir."
+    },
+    "sessionViewPreview": {
+      "agent": "Ödeme düzeltmesi hazır ve tüm testler geçiyor. Pull request açayım mı?",
+      "reply": "Evet, devam et"
     }
   },
   "pullRequest": {
@@ -4247,7 +4261,8 @@
       "sourceControl": "Kaynak kontrolü",
       "quickCommands": "Hızlı komutlar",
       "items": "Öğeler",
-      "itemsNeedYou": "Öğeler, {{count}} tanesi sizi bekliyor"
+      "itemsNeedYou": "Öğeler, {{count}} tanesi sizi bekliyor",
+      "botSettings": "Bot ayarları"
     },
     "headerMoreActionsSheet": {
       "agentHistory": "Ajan Geçmişi",
@@ -9020,17 +9035,6 @@
       "colorPink": "Pembe",
       "nameLabel": "Bot adı",
       "mascotN": "Maskot {{n}} / {{total}}",
-      "outfit": "Kıyafet",
-      "outfitNone": "Kıyafet yok",
-      "outfitTie": "Kravat",
-      "outfitDetective": "Dedektif",
-      "outfitHardHat": "Baret",
-      "outfitReviewer": "İnceleyici",
-      "outfitNightShift": "Gece vardiyası",
-      "outfitArtist": "Sanatçı",
-      "outfitScientist": "Bilim insanı",
-      "outfitParty": "Parti",
-      "outfitSecurity": "Güvenlik",
       "tooBig": "Bu görsel 10 MB'den büyük.",
       "tooSmall": "Çok küçük. En az 128 piksel olan bir görsel kullanın.",
       "color": "Renk",

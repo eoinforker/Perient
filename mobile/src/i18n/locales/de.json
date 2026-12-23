@@ -168,7 +168,7 @@
     },
     "pair": {
       "backToHome": "Zurück zur Startseite",
-      "missingCode": "Kopplungscode fehlt"
+      "missingCodeTitle": "Dieser Link enthält keinen Kopplungscode"
     },
     "pairConfirm": {
       "backToHome": "Zurück zur Startseite",
@@ -1695,6 +1695,10 @@
       "waitingOnCommands_other": "Warten auf {{count}} Befehle",
       "waitingOnTasks_one": "Warten auf {{count}} Hintergrundaufgabe",
       "waitingOnTasks_other": "Warten auf {{count}} Hintergrundaufgaben"
+    },
+    "botAsk": {
+      "approval": "Braucht dein OK",
+      "question": "Hat eine Frage an dich"
     }
   },
   "common": {
@@ -3007,7 +3011,6 @@
       "updateAccessibilityLabel": "Ceruden {{version}} ist verfügbar, zum Aktualisieren antippen"
     },
     "automationsTab": {
-      "connectDesktop": "{{desktop}} verbinden, um Automatisierungen anzuzeigen und auszuführen.",
       "emptyTitle": "Agentenarbeit planen",
       "newAutomation": "Neue Automatisierung",
       "scheduled": "Geplant",
@@ -3041,7 +3044,6 @@
       "agentTime": "Agentenzeit",
       "agentsSpawned": "Gestartete Agenten",
       "days": "{{days}} T",
-      "heading": "Deine Statistiken",
       "hours": "{{hours}} Std.",
       "minutes": "{{minutes}} Min.",
       "prsCreated": "Erstellte PRs"
@@ -3059,7 +3061,6 @@
     },
     "usage": {
       "active": "Aktiv",
-      "connectDesktop": "{{desktop}} verbinden, um die Nutzung der Agentenkonten zu sehen.",
       "emptyTitle": "Noch keine Nutzung",
       "refresh": "Nutzung aktualisieren",
       "showUsageFor": "Nutzung anzeigen für",
@@ -3102,7 +3103,8 @@
       "new": "Neuer Bot oder neue Gruppe"
     },
     "computers": {
-      "pairComputer": "Computer koppeln"
+      "pairComputer": "Computer koppeln",
+      "noneYet": "Noch keine Computer gekoppelt"
     },
     "hostCard": {
       "activeCount": "{{count}} aktiv",
@@ -3134,6 +3136,14 @@
       "body": "Sieh, woran sie arbeiten, beantworte ihre Fragen und genehmige Änderungen vom Handy aus.",
       "openOnComputer": "Öffne Ceruden auf deinem Computer und dann Einstellungen → Mobil. Scanne den Code, der dort steht.",
       "getDesktop": "Noch keine Desktop-App? Hol sie dir auf {{site}}"
+    },
+    "needsYou": {
+      "answer": "Antworten",
+      "heading": "Braucht dich"
+    },
+    "starters": {
+      "first": "Wähle deinen ersten Bot",
+      "more": "Bot hinzufügen"
     }
   },
   "hooks": {
@@ -3509,6 +3519,10 @@
       "sessionViewLine": "Das lässt sich jederzeit unter Einstellungen → Chat ändern.",
       "notificationsLine": "Der Push-Dienst von Ceruden benachrichtigt dieses Smartphone, wenn ein Agent fertig ist oder dich braucht, während dein Computer inaktiv ist.",
       "useChatUi": "Chat-Oberfläche verwenden"
+    },
+    "sessionViewPreview": {
+      "agent": "Der Checkout-Fix ist drin und alle Tests laufen durch. Pull Request öffnen?",
+      "reply": "Ja, mach das"
     }
   },
   "pullRequest": {
@@ -4253,7 +4267,8 @@
       "sourceControl": "Quellcodeverwaltung",
       "itemsNeedYou": "Einträge, {{count}} brauchen dich",
       "quickCommands": "Schnellbefehle",
-      "items": "Einträge"
+      "items": "Einträge",
+      "botSettings": "Bot-Einstellungen"
     },
     "headerMoreActionsSheet": {
       "agentHistory": "Agentenverlauf",
@@ -8593,17 +8608,6 @@
       "colorPink": "Rosa",
       "nameLabel": "Bot-Name",
       "mascotN": "Maskottchen {{n}} von {{total}}",
-      "outfit": "Outfit",
-      "outfitNone": "Kein Outfit",
-      "outfitTie": "Krawatte",
-      "outfitDetective": "Detektiv",
-      "outfitHardHat": "Schutzhelm",
-      "outfitReviewer": "Prüfer",
-      "outfitNightShift": "Nachtschicht",
-      "outfitArtist": "Künstler",
-      "outfitScientist": "Wissenschaftler",
-      "outfitParty": "Party",
-      "outfitSecurity": "Wachdienst",
       "tooBig": "Dieses Bild ist größer als 10 MB.",
       "tooSmall": "Zu klein. Verwende ein Bild mit mindestens 128 px.",
       "color": "Farbe",
