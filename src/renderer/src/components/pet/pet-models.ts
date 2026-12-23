@@ -1,14 +1,9 @@
-import claudeUrl from '../../../../../resources/claude.webp?url'
-import opencodeUrl from '../../../../../resources/opencode.webp?url'
-import gremlinUrl from '../../../../../resources/gremlin.webp?url'
+import foxUrl from '../../../../shared/bot-mascots/F1.webp?url'
+import snowFoxUrl from '../../../../shared/bot-mascots/K2.webp?url'
+import owlUrl from '../../../../shared/bot-mascots/I1.webp?url'
+import frogUrl from '../../../../shared/bot-mascots/R3.webp?url'
 import { translate } from '@/i18n/i18n'
-import {
-  DEFAULT_PET_ID,
-  GREMLIN_PET_ID,
-  OPENCODE_PET_ID,
-  isBundledPetId,
-  type BundledPetId
-} from './pet-model-ids'
+import { DEFAULT_PET_ID, isBundledPetId, type BundledPetId } from './pet-model-ids'
 
 export { isBundledPetId }
 
@@ -22,25 +17,32 @@ export const BUNDLED_PETS: readonly BundledPet[] = [
   {
     id: DEFAULT_PET_ID,
     get label() {
-      return translate('auto.components.pet.pet.models.2528586aa7', 'Claudino')
+      return translate('pet.names.fox', 'Fox')
     },
-    url: claudeUrl
+    url: foxUrl
   },
   {
-    id: OPENCODE_PET_ID,
+    id: 'snow-fox',
     get label() {
-      return translate('auto.components.pet.pet.models.a84d5677ff', 'OpenCode')
+      return translate('pet.names.snowFox', 'Snow fox')
     },
-    url: opencodeUrl
+    url: snowFoxUrl
   },
   {
-    id: GREMLIN_PET_ID,
+    id: 'owl',
     get label() {
-      return translate('auto.components.pet.pet.models.7433516faf', 'Gremlin')
+      return translate('pet.names.owl', 'Owl')
     },
-    url: gremlinUrl
+    url: owlUrl
+  },
+  {
+    id: 'frog',
+    get label() {
+      return translate('pet.names.frog', 'Frog')
+    },
+    url: frogUrl
   }
-] as const
+]
 
 export const BUNDLED_PET: BundledPet = BUNDLED_PETS[0]
 
