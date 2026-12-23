@@ -65,7 +65,7 @@ export function MobileOnboardingPage({
           {isSessionView
             ? t(
                 'onboarding.onboardingPage.sessionViewLine',
-                'You can change this any time in Settings → Chat.'
+                'You can change this any time in Settings.'
               )
             : t(
                 'onboarding.onboardingPage.notificationsLine',

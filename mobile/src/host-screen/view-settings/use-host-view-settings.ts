@@ -134,7 +134,7 @@ export function useHostViewSettings(args: {
   // A refusal undoes the change by re-reading what the desktop holds.
   const refused = useCallback(() => {
     setActionError(
-      translate('hostScreen.viewSettings.desktopRejected', 'The desktop did not take that change.')
+      translate('hostScreen.viewSettings.desktopRejected', 'The computer did not take that change.')
     )
     void syncViewSettingsFromDesktop()
   }, [setActionError, syncViewSettingsFromDesktop])

@@ -66,7 +66,7 @@
     },
     "browserSettingsScreen": {
       "askEachTime": "Ask each time",
-      "desktopBrowser": "Ceruden browser on desktop",
+      "desktopBrowser": "Ceruden browser on your computer",
       "phoneBrowser": "Phone browser",
       "title": "Browser",
       "loadFailed": "Couldn’t load browser preferences. Try again.",
@@ -180,7 +180,7 @@
       "deleteFailed": "Delete failed",
       "noneSelected": "None selected",
       "title": "Voice",
-      "connectDesktop": "Connect to a desktop to manage voice settings.",
+      "connectDesktop": "Connect to a computer to manage voice settings.",
       "loadFailedMessage": "Couldn’t load voice settings.",
       "autoMode": "Auto",
       "loading": "Loading voice settings…",
@@ -552,7 +552,7 @@
       "connectingTo": "Connecting to {{name}}…",
       "connecting": "Connecting…",
       "loadingAccounts": "Loading accounts…",
-      "manageAccountsHint": "Add or re-authenticate accounts from desktop Settings → Accounts.",
+      "manageAccountsHint": "Add accounts or sign in again on your computer, in Settings → Accounts.",
       "useReset": "Use reset",
       "antigravitySaved": "Saved Google account",
       "antigravityLaunchesUse": "New agy launches use this account",
@@ -560,7 +560,7 @@
       "antigravityChanged": "The native account changed. Select a saved account again before launching agy.",
       "antigravitySwitched": "Switched to {{account}}. New chats use it now. Chats running a turn switch at their next message.",
       "antigravitySwitchFailed": "Antigravity account update failed.",
-      "pairingInvalidMessage": "Re-pair this phone with your desktop to see its accounts.",
+      "pairingInvalidMessage": "Re-pair this phone with your computer to see its accounts.",
       "otherAgents": "Other agents",
       "fableWindow": "Fable",
       "mcpWindow": "MCP",
@@ -745,7 +745,7 @@
       "macosFirewall": "macOS: System Settings → Network → Firewall, allow Ceruden.",
       "windowsFirewall": "Windows: Defender Firewall → Allow app, enable Ceruden for Private networks.",
       "restrictedNetwork": "Corporate/school networks may block P2P. Try a personal hotspot.",
-      "openDesktop": "Ceruden must be open on your desktop to accept connections.",
+      "openDesktop": "Ceruden must be open on your computer to accept connections.",
       "restartDesktop": "Try restarting Ceruden: the companion server starts on launch.",
       "pairAfterUpdate": "After an update, you may need to re-pair via QR code.",
       "wifiSignal": "Check WiFi signal strength on your phone.",
@@ -753,7 +753,7 @@
       "restartBothApps": "Restart both apps if timeouts persist.",
       "keepTailscaleOn": "Addresses like 100.x.x.x or *.ts.net connect through Tailscale. Keep it on.",
       "restartTailscale": "iOS/Android can silently wedge the tunnel: toggle Tailscale off and back on in the Tailscale app.",
-      "checkTailnet": "Check the desktop is awake and shows as connected in your tailnet.",
+      "checkTailnet": "Check the computer is awake and shows as connected in your tailnet.",
       "updateTailscale": "Update the Tailscale app, recent releases fix reconnect bugs.",
       "vpnRouting": "Non-Tailscale VPNs can route local traffic through a remote server.",
       "disableVpn": "Disable that VPN or enable split tunneling / \"Allow LAN\".",
@@ -854,14 +854,14 @@
       "livenessTimeoutNextStep": "Ceruden closed the stale session and started recovery.",
       "relaySessionFailed": "The active Relay session closed unexpectedly.",
       "relaySessionFailedNextStep": "Ceruden started Relay recovery; the event history includes the cell close reason.",
-      "authRejected": "The desktop rejected this device during authentication.",
+      "authRejected": "The computer rejected this device during authentication.",
       "authRejectedNextStep": "Confirm the device is still paired; pair it again if the rejection repeats.",
       "tailscaleTimeout": "Your computer didn’t answer in time at its Tailscale address.",
       "directTimeout": "Your computer didn’t answer in time at its saved address.",
       "relayRecoveryInProgress": "Relay recovery is in progress; keep Ceruden open while it retries.",
-      "checkNetworkAndDesktop": "Check the local/VPN network and confirm the desktop is awake.",
+      "checkNetworkAndDesktop": "Check the local/VPN network and confirm the computer is awake.",
       "handshakeTimeout": "Your computer answered, but the secure connection didn’t finish.",
-      "handshakeTimeoutNextStep": "Confirm the desktop is running a compatible Ceruden version and retry.",
+      "handshakeTimeoutNextStep": "Confirm the computer is running a compatible Ceruden version and retry.",
       "relayPending": "Relay recovery is selected, but no more specific failure is recorded yet.",
       "relayPendingNextStep": "Keep this page open while the next recovery event is recorded.",
       "unknown": "No single failure cause can be determined from the recorded events.",
@@ -869,7 +869,7 @@
       "pathTailscaleDirect": "Tailscale/direct",
       "pathLanDirect": "LAN/direct",
       "relayHostOffline": "Relay answered, but your computer is not connected to it (close code {{code}}).",
-      "relayHostOfflineNextStep": "Check the desktop is awake, Ceruden is running, and it is signed in to Ceruden Cloud.",
+      "relayHostOfflineNextStep": "Check the computer is awake, Ceruden is running, and it is signed in to Ceruden Cloud.",
       "relayCredentialRefused": "Relay refused this device’s relay credential (close code {{code}}).",
       "relayCredentialRefusedNextStep": "Connect once on the desktop's network to refresh Relay access, or re-pair.",
       "relayUnreachable": "The phone could not reach the Relay cell (transport close {{code}}).",
@@ -893,7 +893,7 @@
       "modelBusy": "Another device is dictating with a different speech model. Try again when it finishes.",
       "repairRequired": "Re-pair this phone with the computer to use dictation.",
       "sessionLost": "Dictation lost its connection to the computer. Try again.",
-      "desktopUpdateRequired": "Update the paired desktop Ceruden app to use mobile voice settings.",
+      "desktopUpdateRequired": "Update Ceruden on your computer to use voice settings here.",
       "loadFailed": "Couldn’t load dictation models",
       "downloadFailed": "Couldn’t start download",
       "deleteFailed": "Couldn’t delete model",
@@ -1036,10 +1036,10 @@
     "bots": {
       "noBotsTitle": "No bots yet",
       "seeAll": "See all bots",
-      "offOneBody": "To turn them on, open Ceruden on {{host}} and go to Settings › Bots › Enable bots.",
-      "offServerBody": "To turn them on, open Ceruden on {{desktop}} and go to Settings › Bots › Enable bots on {{host}}.",
+      "offOneBody": "To turn them on, open Ceruden on {{host}} and go to Settings → Bots → Enable bots.",
+      "offServerBody": "To turn them on, open Ceruden on {{desktop}} and go to Settings → Bots → Enable bots on {{host}}.",
       "offManyTitle": "Bots are off on your computers",
-      "offManyBody": "To turn them on, open Ceruden on each computer and go to Settings › Bots › Enable bots.",
+      "offManyBody": "To turn them on, open Ceruden on each computer and go to Settings → Bots → Enable bots.",
       "waits": {
         "questions_one": "{{count}} question",
         "questions_other": "{{count}} questions",
@@ -1293,7 +1293,7 @@
       "evenWhenAsleep": "Even when {{desktop}} sleeps"
     },
     "viewSettings": {
-      "desktopRejected": "The desktop did not take that change."
+      "desktopRejected": "The computer did not take that change."
     },
     "worktreeActions": {
       "removeHostFailed": "Couldn’t remove this computer. Try again."
@@ -1388,7 +1388,7 @@
       "enableNotifications": "Enable notifications",
       "notNow": "Not now",
       "skipNotifications": "Skip notifications for now",
-      "sessionViewLine": "You can change this any time in Settings → Chat.",
+      "sessionViewLine": "You can change this any time in Settings.",
       "notificationsLine": "Ceruden’s push service tells this phone when an agent finishes or needs you while your computer is idle."
     },
     "notificationOnboardingPreview": {
@@ -1406,12 +1406,12 @@
   "connection": {
     "connectionHealth": {
       "signInRequired": "Sign-in required on {{host}}",
-      "signInDetail": "Sign in to Ceruden on your desktop to reconnect",
+      "signInDetail": "Sign in to Ceruden on your computer to reconnect",
       "hostOffline": "{{host}} is offline",
       "hostOfflineDetail": "Check it's awake, Ceruden is running, and you're signed in",
       "relayAccessRefused": "Relay refused access for {{host}}",
       "relayAccessRefreshDetail": "Connect once on {{host}}’s network to refresh Relay access, or re-pair",
-      "rePairDetail": "Re-pair with your desktop",
+      "rePairDetail": "Re-pair with your computer",
       "relayUnreachable": "Can't reach Relay",
       "checkConnection": "Check your connection",
       "tailscaleHint": "check Tailscale",
@@ -1571,9 +1571,9 @@
       "dismissNotice": "Dismiss notice"
     },
     "jiraConnectPrompt": {
-      "connectOnDesktop": "Connect Jira on your desktop",
+      "connectOnDesktop": "Connect Jira on your computer",
       "credentialUnreadable": "Jira is saved but unreadable: {{credentialError}}",
-      "connectHint": "Add your Jira site in Ceruden desktop under Settings → Integrations, then check again.",
+      "connectHint": "Add your Jira site in Ceruden on your computer under Settings → Integrations, then check again.",
       "checkAgain": "Check again",
       "connectTitle": "Connect your Jira account",
       "connectMessage": "Browse and start work on your assigned Jira issues directly from Tasks.",
@@ -1762,10 +1762,10 @@
       "waitForSetupSaveFailed": "Couldn’t save that choice."
     },
     "newWorkspaceSshConnectionField": {
-      "label": "SSH Connection",
-      "connecting": "Connecting...",
+      "label": "SSH connection",
+      "connecting": "Connecting…",
       "connect": "Connect",
-      "serverRecovery": "Its server needs recovering from the desktop: Settings → SSH hosts → Recover server."
+      "serverRecovery": "Its server needs recovering on your computer: Settings → SSH hosts → Recover server."
     },
     "newWorktreeFormSheet": {
       "noProjectsFound": "No projects found",
@@ -6221,7 +6221,7 @@
     },
     "projectDetailDrawer": {
       "repositoryNotInCeruden": "Repository not in Ceruden",
-      "addRepositoryFromDesktop": "{{repository}} is not added to Ceruden. Add this repository from the desktop app, then refresh mobile Tasks.",
+      "addRepositoryFromDesktop": "{{repository}} is not added to Ceruden. Add this repository in Ceruden on your computer, then refresh Tasks here.",
       "openInGitHub": "Open in GitHub",
       "copyRepository": "Copy repository",
       "projectSubtitle": "GitHub Project · {{repository}}{{itemNumber}}",
@@ -6534,7 +6534,7 @@
       "storageHint": "Your token is stored on this computer, encrypted where its OS supports it.",
       "createToken": "Create an API token",
       "failed": "Connection failed",
-      "serverNeedsUpdate": "This server needs a Ceruden update first. Connect Jira in Ceruden desktop instead.",
+      "serverNeedsUpdate": "This server needs a Ceruden update first. Connect Jira in Ceruden on your computer instead.",
       "updateHost": "Update Ceruden on this computer to browse Jira on mobile."
     },
     "github": {
@@ -9904,7 +9904,7 @@
       "showMoreComputers_other": "Show {{count}} more computers"
     },
     "actions": {
-      "offlineHint": "Its desktop is offline.",
+      "offlineHint": "Its computer is offline.",
       "open": "Open",
       "goToWorkspace": "Go to workspace",
       "copyTitle": "Copy title",

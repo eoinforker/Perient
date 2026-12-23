@@ -331,7 +331,7 @@ export default function VoiceSettingsScreen({
         <SettingsNote>
           {t(
             'settings.voiceSettingsScreen.connectDesktop',
-            'Connect to a desktop to manage voice settings.'
+            'Connect to a computer to manage voice settings.'
           )}
         </SettingsNote>
       ) : setup === null && hostTooOld ? (

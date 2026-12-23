@@ -153,7 +153,7 @@ function diagnoseFailure(
     return makeDiagnosis(
       t(
         'diagnostics.analysis.authRejected',
-        'The desktop rejected this device during authentication.'
+        'The computer rejected this device during authentication.'
       ),
       t(
         'diagnostics.analysis.authRejectedNextStep',
@@ -180,7 +180,7 @@ function diagnoseFailure(
           )
         : t(
             'diagnostics.analysis.checkNetworkAndDesktop',
-            'Check the local/VPN network and confirm the desktop is awake.'
+            'Check the local/VPN network and confirm the computer is awake.'
           )
     )
   }
@@ -193,7 +193,7 @@ function diagnoseFailure(
       ),
       t(
         'diagnostics.analysis.handshakeTimeoutNextStep',
-        'Confirm the desktop is running a compatible Ceruden version and retry.'
+        'Confirm the computer is running a compatible Ceruden version and retry.'
       )
     )
   }

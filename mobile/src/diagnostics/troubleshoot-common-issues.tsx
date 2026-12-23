@@ -85,7 +85,7 @@ export function troubleshootCommonIssues(
       steps: [
         t(
           'diagnostics.troubleshootCommonIssues.openDesktop',
-          'Ceruden must be open on your desktop to accept connections.'
+          'Ceruden must be open on your computer to accept connections.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.restartDesktop',
@@ -129,7 +129,7 @@ export function troubleshootCommonIssues(
         ),
         t(
           'diagnostics.troubleshootCommonIssues.checkTailnet',
-          'Check the desktop is awake and shows as connected in your tailnet.'
+          'Check the computer is awake and shows as connected in your tailnet.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.updateTailscale',

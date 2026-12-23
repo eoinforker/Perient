@@ -117,7 +117,7 @@ function MobileTasksJiraConnectDrawer({ model }: { model: JiraConnectDrawerModel
         err instanceof JiraConnectRefusedError
           ? t(
               'tasks.jiraConnect.serverNeedsUpdate',
-              'This server needs a Ceruden update first. Connect Jira in Ceruden desktop instead.'
+              'This server needs a Ceruden update first. Connect Jira in Ceruden on your computer instead.'
             )
           : err instanceof Error && err.message
             ? err.message

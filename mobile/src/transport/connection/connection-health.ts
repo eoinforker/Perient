@@ -40,7 +40,7 @@ function relayHostCopy(
         }),
       detail: t(
         'connection.connectionHealth.signInDetail',
-        'Sign in to Ceruden on your desktop to reconnect'
+        'Sign in to Ceruden on your computer to reconnect'
       )
     },
     'host-offline': {
@@ -78,7 +78,7 @@ function refusedCredentialDetail(
   t: Translate
 ): string {
   return isUndialableLinkLocal(endpoint)
-    ? t('connection.connectionHealth.rePairDetail', 'Re-pair with your desktop')
+    ? t('connection.connectionHealth.rePairDetail', 'Re-pair with your computer')
     : t(
         'connection.connectionHealth.relayAccessRefreshDetail',
         'Connect once on {{host}}’s network to refresh Relay access, or re-pair',

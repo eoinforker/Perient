@@ -21,7 +21,7 @@ const RELAY_DIAL_ADVICE: Record<
     nextStep: (t) =>
       t(
         'diagnostics.analysis.relayHostOfflineNextStep',
-        'Check the desktop is awake, Ceruden is running, and it is signed in to Ceruden Cloud.'
+        'Check the computer is awake, Ceruden is running, and it is signed in to Ceruden Cloud.'
       )
   },
   'credential-refused': {

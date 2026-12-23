@@ -91,7 +91,7 @@ export function useAgentListRowActions(
 
   const title = target?.title
   const offlineHint = target?.offline
-    ? t('agents.actions.offlineHint', 'Its desktop is offline.')
+    ? t('agents.actions.offlineHint', 'Its computer is offline.')
     : undefined
   const actions = (row: AgentListRow): ActionSheetAction[] => [
     {
