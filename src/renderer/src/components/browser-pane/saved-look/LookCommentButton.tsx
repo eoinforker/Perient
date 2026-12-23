@@ -6,10 +6,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useBoardComments } from './look-comments'
-
-/** Shown while its part is hovered or focused, and always once the part has a comment. */
-const QUIET =
-  'opacity-0 group-hover/part:opacity-100 group-focus-within/part:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100'
+import { QUIET } from './look-style'
 
 export function LookCommentButton({
   part,
@@ -36,25 +33,26 @@ export function LookCommentButton({
   const Icon = own.length > 0 ? MessageSquareText : MessageSquarePlus
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        {part === null ? (
-          <Button size="xs" variant="ghost">
-            <Icon />
-            {t('browser.savedLook.comment', 'Comment')}
-          </Button>
-        ) : (
-          <Button
-            size={own.length > 0 ? 'xs-tight' : 'icon-xs'}
-            variant="ghost"
-            aria-label={t('browser.savedLook.commentOn', 'Comment on {{part}}', { part: label })}
-            className={cn(own.length === 0 && QUIET, className)}
-          >
-            <Icon />
-            {own.length > 0 ? own.length : null}
-          </Button>
-        )}
-      </PopoverTrigger>
-      <PopoverContent align="end" className="w-72 p-3">
+      <span className={cn('flex', part !== null && own.length === 0 && QUIET, className)}>
+        <PopoverTrigger asChild>
+          {part === null ? (
+            <Button size="xs" variant="ghost">
+              <Icon />
+              {t('browser.savedLook.comment', 'Comment')}
+            </Button>
+          ) : (
+            <Button
+              size={own.length > 0 ? 'xs-tight' : 'icon-xs'}
+              variant="ghost"
+              aria-label={t('browser.savedLook.commentOn', 'Comment on {{part}}', { part: label })}
+            >
+              <Icon />
+              {own.length > 0 ? own.length : null}
+            </Button>
+          )}
+        </PopoverTrigger>
+      </span>
+      <PopoverContent align="end" className="w-72">
         <div className="flex flex-col gap-2">
           <p className="text-xs font-medium">{label}</p>
           {own.map(({ id, text: note }) => (
@@ -75,7 +73,6 @@ export function LookCommentButton({
             value={draft}
             aria-label={t('browser.savedLook.commentOn', 'Comment on {{part}}', { part: label })}
             placeholder={t('browser.savedLook.commentHint', 'What should change?')}
-            className="text-xs md:text-xs"
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {

@@ -34,7 +34,7 @@ export function LookNumber({
       max={max}
       step={step}
       value={draft ?? String(value)}
-      className={cn('w-16 tabular-nums', className)}
+      className={cn('w-16', className)}
       onChange={(event) => {
         setDraft(event.target.value)
         const next = event.target.valueAsNumber

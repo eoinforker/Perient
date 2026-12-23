@@ -79,7 +79,7 @@ export function LookBoardHeader({
       </h2>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button size="xs" variant="ghost" className="text-muted-foreground">
+          <Button size="xs" variant="ghost-muted">
             {numberOf(shown)} · {versionMaker(t, shown.by)}
             <ChevronDown />
           </Button>

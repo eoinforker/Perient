@@ -16,7 +16,7 @@ import type {
   LookVersion
 } from '../../../../../shared/browser/saved-look/look-file'
 import { LookPartCaption } from './LookPart'
-import { colorValue, pieceNames, pieceStyle, textStyle } from './look-style'
+import { colorValue, pieceNames, pieceStyle, QUIET, textStyle } from './look-style'
 
 /** The look's own pieces, drawn from its tokens with our words and markup. */
 export function LookPieces({
@@ -130,17 +130,18 @@ function PieceEditor({
     list.map(({ id, value }) => ({ id, label: `${value}px` }))
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          size="icon-xs"
-          variant="ghost"
-          aria-label={t('browser.savedLook.changePiece', 'Change {{name}}', { name })}
-          className="opacity-0 group-focus-within/part:opacity-100 group-hover/part:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100"
-        >
-          <SlidersHorizontal />
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent align="end" className="w-64 p-3">
+      <span className={QUIET}>
+        <PopoverTrigger asChild>
+          <Button
+            size="icon-xs"
+            variant="ghost"
+            aria-label={t('browser.savedLook.changePiece', 'Change {{name}}', { name })}
+          >
+            <SlidersHorizontal />
+          </Button>
+        </PopoverTrigger>
+      </span>
+      <PopoverContent align="end" className="w-64">
         <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 text-xs">
           <TokenChoice
             label={t('browser.savedLook.fill', 'Fill')}

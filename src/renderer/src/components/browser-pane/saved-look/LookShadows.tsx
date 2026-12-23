@@ -45,7 +45,7 @@ export function LookShadows({
                     />
                   </button>
                 </PopoverTrigger>
-                <PopoverContent align="start" className="w-64 p-3">
+                <PopoverContent align="start" className="w-64">
                   <ShadowLayers
                     shadow={shadow}
                     onChange={(layers) =>
@@ -88,11 +88,7 @@ function ShadowLayers({
             shadow.layers.map((other, index) => (index === at ? { ...other, ...change } : other))
           )
         return (
-          <li
-            // oxlint-disable-next-line react/no-array-index-key -- a layer is only its place in the stack.
-            key={at}
-            className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 text-xs"
-          >
+          <li key={at} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 text-xs">
             {fields.map(({ key, label, min, max }) => (
               <ShadowField key={key} label={label}>
                 <LookNumber
