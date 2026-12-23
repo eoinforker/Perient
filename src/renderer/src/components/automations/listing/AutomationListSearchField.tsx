@@ -1,7 +1,6 @@
 import React, { useRef } from 'react'
-import { Search, X } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { RailPageSearch } from '@/components/rail-page/RailPageSearch'
+import { Search } from 'lucide-react'
+import { RailPageSearch, RailPageSearchClear } from '@/components/rail-page/RailPageSearch'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
@@ -66,7 +65,6 @@ export function AutomationListSearchField({
           surface="background"
           inset="leadingIcon"
           adornment={hasText ? (isTooLarge ? 'warningAndClear' : 'trailing') : 'shortcut'}
-          focusFeedback="border"
           onChange={(event) => onQueryChange(event.target.value)}
           onKeyDown={(event) => {
             if (
@@ -95,12 +93,12 @@ export function AutomationListSearchField({
           }}
         />
         {hasText ? (
-          <div className="absolute right-1 top-1/2 flex -translate-y-1/2 items-center gap-0.5">
+          <>
             {isTooLarge ? (
               <span
                 id="automations-list-search-too-large"
                 title={tooLargeMessage ?? undefined}
-                className="text-3xs text-destructive"
+                className="absolute right-7 top-1/2 -translate-y-1/2 text-3xs text-destructive"
               >
                 {t(
                   'auto.components.automations.AutomationListSearchField.tooLongShort',
@@ -108,23 +106,8 @@ export function AutomationListSearchField({
                 )}
               </span>
             ) : null}
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-xs"
-              aria-label={t(
-                'auto.components.automations.AutomationListSearchField.clear',
-                'Clear search'
-              )}
-              onMouseDown={(event) => event.preventDefault()}
-              onClick={() => {
-                onClear()
-                inputRef.current?.focus()
-              }}
-            >
-              <X className="size-3.5" />
-            </Button>
-          </div>
+            <RailPageSearchClear inputRef={inputRef} onClear={onClear} />
+          </>
         ) : null}
         {isTooLarge ? (
           <div role="status" aria-live="polite" className="sr-only">

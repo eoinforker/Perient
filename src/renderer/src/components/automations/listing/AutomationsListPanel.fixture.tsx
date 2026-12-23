@@ -16,7 +16,6 @@ import {
 } from '../automations-page-fixtures'
 import type { AutomationHostCatalogView } from '../hosts/use-automation-host-catalog'
 import { ExternalAutomationUncheckedHostsLine } from '../external/ExternalAutomationUncheckedHostsLine'
-import { AUTOMATIONS_FLUSH_BAND_CLASS } from '../use-automations-list-chrome'
 import { buildAutomationListViewItems, EMPTY_AUTOMATION_LIST_FILTER } from './automation-list-view'
 import { AutomationsListPanel } from './AutomationsListPanel'
 
@@ -90,7 +89,6 @@ function Page({
         <RailPageHeader
           title="Automations"
           count={count}
-          className={AUTOMATIONS_FLUSH_BAND_CLASS}
           actions={
             <>
               <RailPageRefreshButton label="Refresh automations" busy={false} onRefresh={noop} />

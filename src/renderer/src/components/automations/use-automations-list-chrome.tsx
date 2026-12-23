@@ -1,11 +1,17 @@
 import { RailPageNav } from '@/components/rail-page/RailPageToolbar'
+import type { RailPageClose } from '@/components/rail-page/RailPageHeader'
+import { appStoreActions } from '@/store/actions'
 import { useTranslate } from '@/i18n/use-translate'
 import type { AutomationsPageController } from './use-automations-page-controller'
 
-/** The title and tab bands sit flush: spacing, not rules, separates them from the list below. */
-export const AUTOMATIONS_FLUSH_BAND_CLASS = 'border-b-0'
-/** The tab band over the list: a short gap stands in for its rule. */
-export const AUTOMATIONS_FLUSH_TABS_CLASS = 'mb-2 border-b-0'
+/** The page's close control, the same on the list and every page under it. */
+export function useAutomationsPageClose(): RailPageClose {
+  const t = useTranslate()
+  return {
+    label: t('automations.page.close', 'Close automations'),
+    onClose: appStoreActions.closeAutomationsPage
+  }
+}
 
 export function useAutomationsListChrome(controller: AutomationsPageController) {
   const t = useTranslate()

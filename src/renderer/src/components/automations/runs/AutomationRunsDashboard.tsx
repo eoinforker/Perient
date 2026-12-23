@@ -13,7 +13,7 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { RailPageBody, RailPageNotice, RAIL_PAGE_GUTTER_X } from '@/components/rail-page/RailPage'
-import { RailPageSearch } from '@/components/rail-page/RailPageSearch'
+import { RailPageSearch, RailPageSearchClear } from '@/components/rail-page/RailPageSearch'
 import { RailPageFilterButton, RailPageToolbar } from '@/components/rail-page/RailPageToolbar'
 import { cn } from '@/lib/class-names'
 import { Input } from '@/components/ui/input'
@@ -31,7 +31,6 @@ import {
   type AutomationRunsStatusFilter
 } from './automation-runs-dashboard-model'
 import { AutomationRunsTable } from './AutomationRunsTable'
-import { AUTOMATIONS_FLUSH_BAND_CLASS } from '../use-automations-list-chrome'
 
 const STATUS_LABELS: Record<AutomationRunsStatusFilter, { key: string; fallback: string }> = {
   all: { key: 'allStatuses', fallback: 'All statuses' },
@@ -124,7 +123,6 @@ export function AutomationRunsDashboard({
     <>
       <RailPageToolbar
         start={tabs}
-        className={AUTOMATIONS_FLUSH_BAND_CLASS}
         end={
           <>
             <DropdownMenu>
@@ -198,8 +196,11 @@ export function AutomationRunsDashboard({
                   density="compact"
                   surface="background"
                   inset="leadingIcon"
-                  adornment={query === '' ? 'shortcut' : 'none'}
+                  adornment={query === '' ? 'shortcut' : 'trailing'}
                 />
+                {query === '' ? null : (
+                  <RailPageSearchClear inputRef={inputRef} onClear={() => setQuery('')} />
+                )}
               </div>
             </RailPageSearch>
           </>
