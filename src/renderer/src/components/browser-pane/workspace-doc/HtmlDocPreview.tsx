@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { AlertCircle, Loader2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import type {
   DocPreviewFileFailure,
   DocPreviewFileFailureReason
@@ -28,7 +27,7 @@ import {
   useDocPreviewDirectoryAccess
 } from './doc-preview-directory-access'
 import { buildDocPreviewDocumentIdentity } from './doc-preview-document-identity'
-import { docPreviewFailureDetail, docPreviewNotices } from './doc-preview-failure-messages'
+import { docPreviewNotices } from './doc-preview-failure-messages'
 import { DocPreviewToolbar } from './doc-preview-toolbar'
 import { buildDocPreviewShareControl } from './doc-preview-artifact-share'
 import { useDocPreviewWebviewHistory } from './doc-preview-webview-history'
@@ -36,6 +35,9 @@ import { useDocPreviewGuestFocus } from './use-doc-preview-guest-focus'
 import { useDocPreviewGuestTools } from './use-doc-preview-guest-tools'
 import { useDocPreviewZoom } from './use-doc-preview-zoom'
 import { useDocPreviewReload } from './use-doc-preview-reload'
+import { useDocPreviewTextEditControl } from './use-doc-preview-text-edit-control'
+import { DocPreviewUnavailable } from './doc-preview-unavailable'
+import { DocPreviewTextEditHint } from './doc-preview-text-edit-control'
 import { BrowserPageFeedbackBadge } from '../assemble-chrome/feedback/browser-page-feedback-badge'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { formatClipboardFilePath } from '@/lib/clipboard/clipboard-file-path'
@@ -317,6 +319,18 @@ export function HtmlDocPreview({
     setRemintCount
   })
 
+  const textEdit = useDocPreviewTextEditControl({
+    webviewRef,
+    previewId,
+    document: previewDocument,
+    grant,
+    currentUrl: history.currentUrl,
+    ready: state === 'ready' && !isUnavailable,
+    toolSwitch: guestTools.toolSwitch,
+    documentGeneration,
+    reload: handleReload
+  })
+
   const notices = docPreviewNotices(isUnavailable, downloadBlocked, assetFailures, t)
   const handleOpenSource = (): void => openDocPreviewSource(previewDocument)
 
@@ -349,6 +363,7 @@ export function HtmlDocPreview({
         onToggleMarkup={() => guestTools.toolSwitch.toggleTool('draw')}
         // Nothing has painted yet on a loading or failed preview, so there is nothing to draw on.
         markupDisabled={isUnavailable || state !== 'ready' || guestTools.grab.state !== 'idle'}
+        textEdit={textEdit.control}
         shareControl={buildDocPreviewShareControl(filePath, grant?.location ?? null)}
       />
       {notices.map((notice) => (
@@ -388,29 +403,14 @@ export function HtmlDocPreview({
           showPaletteKeyHints={true}
           isActive={isActive}
         />
+        {textEdit.showHint ? <DocPreviewTextEditHint /> : null}
         {state === 'loading' && failureReason === null ? (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-editor-surface">
             <Loader2 className="size-5 animate-spin text-muted-foreground" />
           </div>
         ) : null}
         {isUnavailable ? (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-editor-surface px-6 text-center">
-            <AlertCircle className="size-6 text-muted-foreground" />
-            <p className="text-sm font-medium">
-              {t(
-                'auto.components.editor.HtmlDocPreview.previewUnavailableTitle',
-                'Preview unavailable'
-              )}
-            </p>
-            <p className="max-w-sm text-xs text-muted-foreground">
-              {docPreviewFailureDetail(failureReason, t)}
-            </p>
-            {failureReason === 'too-large' ? (
-              <Button className="mt-1" variant="outline" size="sm" onClick={handleOpenSource}>
-                {t('auto.components.editor.HtmlDocPreview.openSourceControl', 'Open source file')}
-              </Button>
-            ) : null}
-          </div>
+          <DocPreviewUnavailable reason={failureReason} onOpenSource={handleOpenSource} />
         ) : null}
       </div>
     </div>
