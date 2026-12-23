@@ -120,7 +120,7 @@ export function getMobileSessionTabTitle(
       return title
     }
     if (isBlankBrowserUrl(tab.url)) {
-      return t('session.terminalTabAgent.newBrowser', 'New Browser')
+      return t('session.terminalTabAgent.newBrowser', 'New browser')
     }
     return t('session.terminalTabAgent.browser', 'Browser')
   }

@@ -467,6 +467,8 @@ export type GlobalSettings = GlobalSettingsBase &
     experimentalActivityDefaultedOffForAllUsers?: boolean
     /** Experimental: automatically sleep completed, resumable background agent terminals. */
     experimentalAgentHibernation?: boolean
+    /** One-shot guard for the default-on rollout; a later explicit false sticks. */
+    experimentalAgentHibernationDefaultedOn?: boolean
     /** Milliseconds a completed agent must stay idle before hibernation can be considered. */
     agentHibernationIdleMs?: number
     /** Experimental: opt-in preview of the updated worktree-card layout and metadata behavior. */

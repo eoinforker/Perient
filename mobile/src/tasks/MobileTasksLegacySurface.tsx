@@ -296,8 +296,8 @@ export function MobileTasksLegacySurface({ model }: { model: ConnectionPresentat
           visible={taskUiReady && pendingHostedMerge != null}
           title={
             pendingHostedMerge?.item.provider === 'gitlab'
-              ? t('tasks.legacySurface.mergeRequestTitle', 'Merge Request')
-              : t('tasks.legacySurface.mergePullRequestTitle', 'Merge Pull Request')
+              ? t('tasks.legacySurface.mergeRequestTitle', 'Merge request')
+              : t('tasks.legacySurface.mergePullRequestTitle', 'Merge pull request')
           }
           message={
             pendingHostedMerge ? getHostedMergeConfirmMessage(t, pendingHostedMerge) : undefined
@@ -317,7 +317,7 @@ export function MobileTasksLegacySurface({ model }: { model: ConnectionPresentat
         />
         <ConfirmModal
           visible={taskUiReady && pendingProjectGitHubMerge != null}
-          title={t('tasks.legacySurface.mergePullRequestTitle', 'Merge Pull Request')}
+          title={t('tasks.legacySurface.mergePullRequestTitle', 'Merge pull request')}
           message={
             pendingProjectGitHubMerge
               ? getProjectGitHubMergeConfirmMessage(t, pendingProjectGitHubMerge)
@@ -344,7 +344,7 @@ export function MobileTasksLegacySurface({ model }: { model: ConnectionPresentat
           title={
             pendingHostedStateChange
               ? getHostedStateConfirmTitle(pendingHostedStateChange, t)
-              : t('tasks.legacySurface.updateItemTitle', 'Update Item')
+              : t('tasks.legacySurface.updateItemTitle', 'Update item')
           }
           message={
             pendingHostedStateChange

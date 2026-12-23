@@ -195,7 +195,7 @@ export function mobileAgentAskLine(
 }
 
 // Why: the preview scans each agent's last message, so only a waiting agent's row (the one line the
-// sidebar draws) pays for it, and only while the sidebar shows (STA-15103).
+// sidebar draws) pays for it, and only while the sidebar shows.
 export function buildMobileSessionTabRow(
   summary: MobileSessionTabSummary,
   t: Translate

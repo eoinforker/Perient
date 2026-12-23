@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// STA-25140: a window focus re-reads the WSL registry only while a bridge card could show, and an
+// A window focus re-reads the WSL registry only while a bridge card could show, and an
 // unchanged answer keeps the registry's identity, so app switches don't re-walk the catalog.
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

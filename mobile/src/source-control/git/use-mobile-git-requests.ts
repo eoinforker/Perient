@@ -26,7 +26,7 @@ export function useMobileGitRequests({ client, connState, worktreeId }: Params) 
   const sendGitRequest = useCallback(
     async <T>(method: string, params?: Record<string, unknown>): Promise<T> => {
       if (!client || connState !== 'connected') {
-        throw new Error(translate('common.waitingForHost', 'Waiting for host…'))
+        throw new Error(translate('common.waitingForHost', 'Waiting for your computer…'))
       }
       const response = await client.sendRequest(
         method,

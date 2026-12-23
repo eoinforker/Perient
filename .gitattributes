@@ -29,7 +29,6 @@
 # PTY transcripts must retain captured CR and CRLF bytes.
 /src/main/runtime/__fixtures__/*.txt -text
 /src/main/daemon/__fixtures__/pty-transcripts/*.txt -text
-/src/main/daemon/__fixtures__/git-bash-installed-dll-format-capacity.bin -text
 /src/renderer/src/components/terminal-pane/terminal-link-transcripts/*.txt -text whitespace=cr-at-eol
 # verify:localization-runtime-catalog compares LF bytes.
 /src/renderer/src/i18n/en-runtime-required.json linguist-generated=true text eol=lf
@@ -37,8 +36,6 @@
 /src/shared/plugins/languages/protected-copy-keys.json linguist-generated=true text eol=lf
 # verify:rpc-params-catalog compares LF bytes.
 /src/shared/rpc-contract/rpc-params-catalog.generated.ts linguist-generated=true text eol=lf
-# RPC recording goldens must match rpc:record's LF output.
-/mobile/rpc-foundation/goldens/*.json text eol=lf
 # Mobile build IDs hash source bytes; checkout line endings must match across hosts.
 /mobile/src/** text eol=lf
 /mobile/app/** text eol=lf

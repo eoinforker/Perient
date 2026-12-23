@@ -69,7 +69,7 @@ export function fetchUpdatePRTitle(
           prRepo: args.prRepo
         })
       ),
-    translate('session.githubPrMutations.titleUpdateFailed', 'Failed to update title.')
+    translate('session.githubPrMutations.titleUpdateFailed', 'Couldn’t update title.')
   )
 }
 
@@ -270,7 +270,7 @@ export function fetchResolveReviewThread(
       ),
     translate(
       'session.githubPrMutations.reviewThreadUpdateFailed',
-      'Failed to update review thread.'
+      'Couldn’t update review thread.'
     )
   )
 }

@@ -15,11 +15,6 @@ export const BROWSER_EXTENSION_EVENT_CHANNEL = 'browserExtension:event'
 /** Main → listening frame. The transferred port owns the frame's listener registrations. */
 export const BROWSER_EXTENSION_FRAME_LIFETIME_CHANNEL = 'browserExtension:frameLifetime'
 
-export type BrowserExtensionInvokeRequest =
-  | { type: 'call'; namespace: string; method: string; args: unknown[] }
-  // Why: lets main skip contexts with no listener and restart a stopped worker only when it listens.
-  | { type: 'listen'; namespace: string; event: string; active: boolean }
-
 export type BrowserExtensionInvokeResult =
   | { ok: true; value: unknown }
   | { ok: false; error: string }

@@ -47,7 +47,7 @@ export function HostWorkspaceListStates(
           label: t('components.authFailedBannerActions.repair', 'Re-pair'),
           onPress: props.onRepair
         }}
-        // A refusal can be a passing one (#5200): Retry is worth one tap before pairing again.
+        // A refusal can be a passing one: Retry is worth one tap before pairing again.
         secondaryAction={
           props.onRetryPairing
             ? { label: t('common.retry', 'Retry'), onPress: props.onRetryPairing }
@@ -156,7 +156,7 @@ export function HostWorkspaceListReopen({ aboveRows }: { aboveRows: boolean }) {
       <Text style={styles.catalogErrorDetail}>
         {t(
           'worktree.hostWorkspaceListStates.reopenDetail',
-          'This host lists workspaces in a way this page does not know yet.'
+          'This app doesn’t know how this computer lists its workspaces yet.'
         )}
       </Text>
     </View>

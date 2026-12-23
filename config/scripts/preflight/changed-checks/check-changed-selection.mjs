@@ -268,11 +268,6 @@ export const VERIFY_CHECKS = [
     }
   },
   {
-    name: 'reliability gates',
-    args: ['config/scripts/static-analysis/reliability-policy/check-reliability-gates.mjs'],
-    inputs: ['config/reliability-gates.jsonc']
-  },
-  {
     name: 'node runtime pin',
     args: ['config/scripts/node-runtime/pin-policy/check-node-runtime-pin.mjs'],
     inputs: [

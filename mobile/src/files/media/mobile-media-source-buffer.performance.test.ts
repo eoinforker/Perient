@@ -51,7 +51,7 @@ function buildSixHundredSegmentFixture() {
   }
 }
 
-// #66854 (STA-27589): proactive eviction on every segment append rescanned segments from 0
+// #66854: proactive eviction on every segment append rescanned segments from 0
 // (~7.29M sampleDts reads over 600 segments). Hysteresis gating + monotonic scan cursor keeps
 // uninterrupted playback linear in total samples and zero-work when no removal is due.
 describe('mobile-media-source-buffer linear eviction and seek scan contract', () => {

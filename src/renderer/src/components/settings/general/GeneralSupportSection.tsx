@@ -9,7 +9,7 @@ import { Button } from '../../ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 
 // Do not deep-link to /stargazers: GitHub 404s that page for users without repo write access.
-const PERIENT_GITHUB_URL = 'https://github.com/eoinforker/ceruden'
+const CERUDEN_GITHUB_URL = 'https://github.com/eoinforker/ceruden'
 
 type SupportState =
   | 'loading'
@@ -52,7 +52,7 @@ export function GeneralSupportStarAction(): React.JSX.Element | null {
   const handleStarClick = async (): Promise<void> => {
     if (starState === 'web-fallback') {
       setStarState('opening-github')
-      await window.api.shell.openUrl(PERIENT_GITHUB_URL)
+      await window.api.shell.openUrl(CERUDEN_GITHUB_URL)
       if (mountedRef.current) {
         setStarState('web-fallback')
       }

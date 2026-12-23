@@ -121,7 +121,7 @@ export class RuntimeTerminalAgentStatusQuery {
       }
     }
     if (terminal.titleStatus) {
-      // OpenCode markers and quarter-circle spinners indicate activity, not identity; resolve foreground/identity separately (STA-4028).
+      // OpenCode markers and quarter-circle spinners indicate activity, not identity; resolve foreground/identity separately.
       if (
         isOpenCodeNativeTitle(terminal.title) ||
         isQuarterCircleSpinnerOnlyAgentTitle(terminal.title)

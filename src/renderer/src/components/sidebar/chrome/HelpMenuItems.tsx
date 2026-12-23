@@ -27,7 +27,7 @@ import { openHelpLink } from './help-link-open'
 import type { HelpMenuDividers, SetupMilestones } from './help-menu-controller'
 import { appStoreActions } from '@/store/actions'
 
-const DOCS_URL = 'https://github.com/eoinforker/ceruden/blob/main/docs/PERIENT.md'
+const DOCS_URL = 'https://ceruden.com/docs/'
 const CHANGELOG_URL = 'https://github.com/eoinforker/ceruden/releases'
 const GITHUB_URL = 'https://github.com/eoinforker/ceruden'
 const GITHUB_ISSUES_URL = 'https://github.com/eoinforker/ceruden/issues'

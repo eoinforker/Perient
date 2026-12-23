@@ -190,7 +190,7 @@ export function ensureWorktreeHasInitialTerminal(
   // Only passive startup honors last-close tombstones; explicit activation requests a surface because closing the last terminal normally deactivates. Runtime-owned live sessions bail above, editor/browser survivors remain renderable, and pane moves/retirement intentionally allow reseeding.
   const shouldHonourClosedTerminalTombstone =
     isTerminalWorkspaceEmptiedOnPurpose(store, worktreeId) && opts?.reseedEmptiedWorkspace !== true
-  // An unanswered host is not empty; seeding there adds a tab per launch (STA-4658). Explicit launch requests below remain ungated.
+  // An unanswered host is not empty; seeding there adds a tab per launch. Explicit launch requests below remain ungated.
   const shouldAutoCreate =
     hostAuthority === 'none' &&
     shouldAutoCreateInitialTerminal(renderableTabCount, shouldHonourClosedTerminalTombstone) &&

@@ -334,7 +334,7 @@ export function AutomationEditor(props: {
               <SettingsNote>
                 {t(
                   'automations.mobile.installAndEnableAnAgentOnThisHostThenRetry',
-                  'Install and enable an agent on this host, then retry.'
+                  'Install and enable an agent on this computer, then retry.'
                 )}
               </SettingsNote>
             ) : null}

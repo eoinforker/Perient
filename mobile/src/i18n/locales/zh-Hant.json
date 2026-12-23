@@ -2199,7 +2199,6 @@
       "remoteHost": "遠端主機"
     },
     "nativeScreenRecovery": {
-      "title": "發生錯誤",
       "tryAgain": "再試一次",
       "home": "首頁"
     },
@@ -3653,8 +3652,7 @@
       "stateClosed": "已關閉",
       "stateDraft": "草稿",
       "stateMerged": "已合併",
-      "stateOpen": "開放",
-      "unavailable": "無法取得檢查結果"
+      "stateOpen": "開放"
     },
     "tab": {
       "updated": "更新於 {{time}}",
@@ -4891,11 +4889,6 @@
       "unavailable": "此電腦上無法使用 {{agent}} 聊天。",
       "uncheckable": "Ceruden 無法檢查此終端機中正在執行的內容。請再試一次。",
       "unconfirmed": "Ceruden 無法確認聊天已開啟。再試一次前請檢查你的分頁。"
-    },
-    "textSizeSheet": {
-      "chatTitle": "聊天文字",
-      "size": "大小",
-      "moreChat": "更多文字設定"
     },
     "terminalToolbar": {
       "directionPad": "方向鍵",
@@ -7215,7 +7208,6 @@
       "unread": "未讀",
       "hideWorkers": "隱藏 {{workers}}",
       "showWorkers": "顯示 {{workers}}",
-      "noComputerTitle": "沒有已連線的電腦",
       "showMore": "再顯示 {{shown}} 筆",
       "remaining": "剩餘 {{left}} 筆",
       "showMoreWorkspaces_one": "再顯示 {{count}} 個工作區",
@@ -7462,7 +7454,6 @@
     },
     "section": {
       "title": "機器人",
-      "summary": "{{title}}，共 {{total}} 個機器人，{{attention}} 個需要你，{{unread}} 個未讀，{{working}} 個執行中",
       "loadingStatus": "正在載入 bots…",
       "loadingShort": "載入中…",
       "newBot": "新機器人",
@@ -10198,7 +10189,6 @@
       "caughtUp": "都已處理完畢",
       "pairComputer": "請先配對電腦，才能在這裡查看其活動。",
       "loading": "正在載入活動…",
-      "noComputerBody": "電腦連線後，活動就會顯示在這裡。",
       "noUnread": "沒有未讀活動",
       "body": "需要你處理的代理程式、已完成的回合和 bot 傳來的請求會顯示在這裡。"
     },
@@ -10212,7 +10202,6 @@
     "emptyTitle": "尚無工作階段",
     "pairComputer": "配對電腦後即可在此查看其工作階段。",
     "loading": "正在載入工作階段…",
-    "noComputerBody": "電腦連線後,工作階段會顯示在這裡。",
     "emptyBody": "啟動代理程式後,其工作階段會顯示在這裡。",
     "segments": {
       "workspaces": "工作區"
@@ -10224,7 +10213,6 @@
     "emptyTitle": "沒有工作區",
     "pairComputer": "配對電腦後即可在此查看其工作區。",
     "loading": "正在載入工作區…",
-    "noComputerBody": "電腦連線後,工作區會顯示在這裡。",
     "filteredTitle": "沒有符合這些篩選條件的工作區",
     "clearFilters": "清除篩選",
     "emptyBody": "建立工作區後會顯示在這裡。",

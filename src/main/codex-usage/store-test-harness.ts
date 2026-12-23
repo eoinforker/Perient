@@ -1,19 +1,3 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { afterEach, beforeEach, vi } from 'vitest'
-import { createTestUsageStoreHost } from '../usage/usage-store-host-test-fixture'
-import { scanCodexUsageFilesViaWorker } from '../usage/scan-worker/usage-scan-worker-spawn'
-import { CodexUsageStore } from './store'
-import type { CodexUsagePersistedState } from './types'
-
-export function createEmptyScanResult() {
-  return {
-    sessions: [],
-    dailyAggregates: []
-  }
-}
-
 export function createWorktreeUsageSession(worktreeId: string) {
   const tokens = {
     eventCount: 1,
@@ -63,46 +47,4 @@ export function createWorktreeUsageSession(worktreeId: string) {
       }
     ]
   }
-}
-
-export function createStoreWithState(state: Partial<CodexUsagePersistedState>): CodexUsageStore {
-  writeFileSync(
-    join(activeUserData, 'ceruden-codex-usage.json'),
-    JSON.stringify({
-      schemaVersion: 7,
-      worktreeFingerprint: null,
-      processedFiles: [],
-      sessions: [],
-      dailyAggregates: [],
-      scanState: {
-        enabled: false,
-        lastScanStartedAt: null,
-        lastScanCompletedAt: null,
-        lastScanError: null
-      },
-      ...state
-    })
-  )
-  return new CodexUsageStore(createTestUsageStoreHost({ userDataPath: activeUserData }))
-}
-
-let activeUserData: string
-export function setupCodexUsageStoreEnv(): { tempUserData: string } {
-  const env = { tempUserData: '' }
-
-  beforeEach(() => {
-    env.tempUserData = mkdtempSync(join(tmpdir(), 'ceruden-codex-usage-store-'))
-    activeUserData = env.tempUserData
-    vi.mocked(scanCodexUsageFilesViaWorker).mockReset()
-    vi.mocked(scanCodexUsageFilesViaWorker).mockResolvedValue(createEmptyScanResult())
-    vi.useFakeTimers()
-    vi.setSystemTime(new Date('2026-04-10T12:00:00.000-04:00'))
-  })
-
-  afterEach(() => {
-    vi.useRealTimers()
-    rmSync(env.tempUserData, { recursive: true, force: true })
-  })
-
-  return env
 }

@@ -10,7 +10,8 @@ import {
 import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store'
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
-import { useTranslate } from '@/i18n/use-translate'
+import { useTranslate, type Translate } from '@/i18n/use-translate'
+import type { EphemeralVmWorkspaceRuntime } from '@/store/slices/ephemeral-vm/ephemeral-vm-lifecycle'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import {
   getRepoExecutionHostId,
@@ -31,6 +32,30 @@ import { appStoreActions } from '@/store/actions'
 
 // NUL cannot occur in project names, so translated name-token splitting is unambiguous.
 const NAME_TOKEN = '\u0000'
+
+function vmRemovalDescription(
+  removal: EphemeralVmWorkspaceRuntime['removal'],
+  t: Translate
+): string {
+  if (removal === 'keeps-vm') {
+    return t(
+      'auto.components.sidebar.RemoveFolderDialog.vmKept',
+      'This only removes {{name}} from Ceruden. Its VM keeps running, so delete it with your provider when you’re done.',
+      { name: NAME_TOKEN }
+    )
+  }
+  return removal === 'deletes-vm'
+    ? t(
+        'auto.components.sidebar.RemoveFolderDialog.vmDeleted',
+        'This removes {{name}} from Ceruden and deletes its VM and the files on it. Push anything you want to keep first.',
+        { name: NAME_TOKEN }
+      )
+    : t(
+        'auto.components.sidebar.RemoveFolderDialog.vmMayBeDeleted',
+        'This removes {{name}} from Ceruden and may delete its VM and the files on it. Push anything you want to keep first.',
+        { name: NAME_TOKEN }
+      )
+}
 
 const RemoveFolderDialog = React.memo(function RemoveFolderDialog() {
   const t = useTranslate()
@@ -76,6 +101,18 @@ const RemoveFolderDialog = React.memo(function RemoveFolderDialog() {
 
   const worktreesByRepo = useAppStore((s) => selectWorktreesByRepo(s))
   const detectedWorktreesByRepo = useAppStore((s) => selectDetectedWorktreesByRepo(s))
+  const vmRemoval = useAppStoreKey('ephemeralVmRuntimesByWorkspaceId', (runtimes) => {
+    const removals = new Set(
+      (worktreesByRepo[repoId] ?? [])
+        .filter((worktree) => worktree.hostId === hostId)
+        .map((worktree) => runtimes[worktree.id]?.removal)
+        .filter((removal) => removal !== undefined)
+    )
+    return removals.size === 1 ? [...removals][0] : undefined
+  })
+  const onVm = onRecipeVmServer || isRuntimeOwnedSshTargetId(sshConnectionId)
+  const onCloudComputer = onVm && vmRemoval === 'cloud-computer'
+
   const unsavedTargets = useMemo(
     () =>
       projectRemovalTargets(
@@ -124,13 +161,14 @@ const RemoveFolderDialog = React.memo(function RemoveFolderDialog() {
         )
 
   // Translate the whole sentence for reorderable locales, then restore emphasis at the name sentinel.
-  const description =
-    onRecipeVmServer || isRuntimeOwnedSshTargetId(sshConnectionId)
-      ? t(
-          'auto.components.sidebar.RemoveFolderDialog.removeDescriptionVmRecipe',
-          'This removes {{name}} from Ceruden. Its VM recipe determines whether the environment and its files are permanently deleted.',
-          { name: NAME_TOKEN }
-        )
+  const description = onCloudComputer
+    ? t(
+        'cloudComputer.delete.description',
+        'This deletes {{name}}’s cloud computer and every file on it. Push anything you want to keep first.',
+        { name: NAME_TOKEN }
+      )
+    : onVm
+      ? vmRemovalDescription(vmRemoval, t)
       : sshHostLabel
         ? t(
             'auto.components.sidebar.RemoveFolderDialog.removeDescriptionSsh',
@@ -170,7 +208,9 @@ const RemoveFolderDialog = React.memo(function RemoveFolderDialog() {
       <DialogContent surface="security" className="max-w-sm sm:max-w-sm" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle className="text-sm">
-            {t('auto.components.sidebar.RemoveFolderDialog.b79b39d865', 'Remove Project')}
+            {onCloudComputer
+              ? t('cloudComputer.delete.title', 'Delete cloud computer?')
+              : t('auto.components.sidebar.RemoveFolderDialog.removeProject', 'Remove project?')}
           </DialogTitle>
           <DialogDescription className="text-xs">
             {descriptionBeforeName}
@@ -190,7 +230,9 @@ const RemoveFolderDialog = React.memo(function RemoveFolderDialog() {
             {t('auto.components.sidebar.RemoveFolderDialog.d36883e046', 'Cancel')}
           </Button>
           <Button variant="destructive" onClick={handleConfirm}>
-            {t('auto.components.sidebar.RemoveFolderDialog.4dc5b5065b', 'Remove')}
+            {onCloudComputer
+              ? t('common.delete', 'Delete')
+              : t('auto.components.sidebar.RemoveFolderDialog.4dc5b5065b', 'Remove')}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -115,7 +115,6 @@ export const piRpcToolEventSchema = lazyZodSchema(() =>
     isError: z.boolean().optional()
   })
 )
-export type PiRpcToolEvent = z.infer<typeof piRpcToolEventSchema>
 
 export const piRpcPromptReplySchema = lazyZodSchema(() =>
   z.object({
@@ -157,4 +156,3 @@ export const piRpcDialogSchema = lazyZodSchema(() =>
     })
   ])
 )
-export type PiRpcDialog = z.infer<typeof piRpcDialogSchema>

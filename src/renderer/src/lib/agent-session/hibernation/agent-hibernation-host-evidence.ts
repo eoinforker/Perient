@@ -1,10 +1,10 @@
+import type { RuntimeTerminalAttention } from '../../../../../shared/terminal/runtime/runtime-terminal-attention'
 import type { AppState } from '@/store/types'
 import { parsePaneKey } from '../../../../../shared/workspace-layout/stable-pane-id'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import { toRuntimeWorktreeSelector } from '@/runtime/rpc/targets/runtime-worktree-selector'
 import type {
-  RuntimeTerminalAttention,
   RuntimeTerminalListResultWithoutPreview,
   RuntimeTerminalSummaryWithoutPreview
 } from '../../../../../shared/terminal/runtime/runtime-terminal-contracts'

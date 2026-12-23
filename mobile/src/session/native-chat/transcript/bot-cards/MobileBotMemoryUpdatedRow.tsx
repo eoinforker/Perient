@@ -9,7 +9,7 @@ import {
 } from '../../../../../../src/shared/bots/bot-memory-updated-note'
 import type { Translate } from '../../../../i18n/mobile-i18n'
 import { useMobileTranslation } from '../../../../i18n/use-mobile-translation'
-import { spacing, typography } from '../../../../theme/mobile-theme'
+import { pressedStyle, spacing, typography } from '../../../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../../../theme/themed-styles'
 import { useMobileColors } from '../../../../theme/use-mobile-color-scheme'
 import { scaledType } from '../messages/mobile-native-chat-message-styles'
@@ -52,7 +52,7 @@ export function MobileBotMemoryUpdatedRow({
         accessibilityState={{ expanded: open }}
         onPress={() => setOpen(!open)}
         hitSlop={8}
-        style={styles.line}
+        style={({ pressed }) => [styles.line, pressed && pressedStyle]}
       >
         <Text style={[styles.summary, scaledType(typography.bodySize, fontScale)]}>
           {botMemoryUpdatedSummary(note, t)}
@@ -87,7 +87,7 @@ export function MobileBotMemoryUpdatedRow({
               accessibilityRole="link"
               onPress={() => panel.open({ settings: 'memory' })}
               hitSlop={8}
-              style={styles.openMemory}
+              style={({ pressed }) => [styles.openMemory, pressed && pressedStyle]}
             >
               <Text style={[styles.openMemoryText, meta]}>
                 {t('chat.botCards.memory.openMemory', COPY.openMemory)}

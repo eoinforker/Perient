@@ -197,7 +197,7 @@ const SCENARIOS: Scenario[] = [
     }
   },
   {
-    // STA-9259: the dragged-out pane must live in exactly one tab, across two restarts.
+    // The dragged-out pane must live in exactly one tab, across two restarts.
     id: 'drag-out-to-tab',
     journey: async (run, worktreeId) => {
       await splitActiveTerminalPane(run.page, 'vertical')

@@ -1,11 +1,8 @@
 import type { StateCreator } from 'zustand'
 import type { AppState } from '../../types'
 import type { EphemeralVmRuntimeRecord } from '../../../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtimes'
-import {
-  getEphemeralVmHostState,
-  type EphemeralVmHostLifecycle,
-  type ExecutionHostVmState
-} from '../../../../../shared/execution-host/execution-host-health'
+import type { EphemeralVmHostLifecycle } from '../../../../../shared/execution-host/execution-host-health'
+import { isCloudComputerRecipe } from '../../../../../shared/cloud-computer/cloud-computer'
 import type { EphemeralVmFailure } from '../../../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-failure-copy'
 
 /** The lifecycle facts the UI reads; recipe results (pairing codes, keys) never enter the store. */
@@ -18,6 +15,8 @@ export type EphemeralVmWorkspaceRuntime = Pick<
   failure?: EphemeralVmFailure
   /** False when the recipe snapshot has no suspend step, so Suspend VM would do nothing. */
   canSuspend: boolean
+  /** What deleting the workspace does to its computer; absent when only the recipe knows. */
+  removal?: 'cloud-computer' | 'deletes-vm' | 'keeps-vm'
 }
 
 export type EphemeralVmLifecycleSlice = {
@@ -30,6 +29,16 @@ export type EphemeralVmLifecycleSlice = {
 }
 
 const RETIRED_STATUSES = new Set<EphemeralVmRuntimeRecord['status']>(['cleaned', 'cleanup_pending'])
+
+function recordRemoval(record: EphemeralVmRuntimeRecord): EphemeralVmWorkspaceRuntime['removal'] {
+  if (isCloudComputerRecipe({ id: record.recipeId })) {
+    return 'cloud-computer'
+  }
+  if (!record.recipe) {
+    return undefined
+  }
+  return record.recipe.destroy && !record.recipe.destroyDisabled ? 'deletes-vm' : 'keeps-vm'
+}
 
 function recordFailure(record: EphemeralVmRuntimeRecord): EphemeralVmFailure | undefined {
   // Provision failures (incl. interrupted creates) use the cleanup error the Settings row shows.
@@ -68,12 +77,14 @@ export function projectEphemeralVmWorkspaceRuntimes(
       provisioned.add(record.workspaceId)
     }
     const failure = recordFailure(record)
+    const removal = recordRemoval(record)
     byWorkspaceId[record.workspaceId] = {
       id: record.id,
       workspaceId: record.workspaceId,
       status: record.status,
       ...(record.runtimeEnvironmentId ? { runtimeEnvironmentId: record.runtimeEnvironmentId } : {}),
       ...(failure ? { failure } : {}),
+      ...(removal ? { removal } : {}),
       // Records without a snapshot resolve the recipe from the repo at suspend time.
       // Main only suspends a VM whose repo it can resolve (findWorkspaceEphemeralVmRuntime).
       canSuspend: Boolean(record.repoId) && (!record.recipe || Boolean(record.recipe.suspend))
@@ -99,6 +110,7 @@ function sameRuntimes(
       left.status === right.status &&
       left.runtimeEnvironmentId === right.runtimeEnvironmentId &&
       left.canSuspend === right.canSuspend &&
+      left.removal === right.removal &&
       left.failure?.error === right.failure?.error &&
       left.failure?.errorCode === right.failure?.errorCode &&
       JSON.stringify(left.failure?.errorParams) === JSON.stringify(right.failure?.errorParams)
@@ -204,25 +216,4 @@ export function selectEphemeralVmWorkspaceWaking(
   workspaceId: string
 ): boolean {
   return state.wakingEphemeralVmWorkspaceIds?.[workspaceId] === true
-}
-
-export function selectEphemeralVmWorkspaceState(
-  state: Partial<LifecycleInput>,
-  workspaceId: string
-): ExecutionHostVmState | null {
-  const runtime = selectEphemeralVmWorkspaceRuntime(state, workspaceId)
-  return runtime
-    ? getEphemeralVmHostState(
-        runtime.status,
-        Boolean(state.wakingEphemeralVmWorkspaceIds?.[workspaceId])
-      )
-    : null
-}
-
-/** The persisted reason behind a Resume failed / Setup failed row. */
-export function selectEphemeralVmWorkspaceFailure(
-  state: Partial<LifecycleInput>,
-  workspaceId: string
-): EphemeralVmFailure | null {
-  return selectEphemeralVmWorkspaceRuntime(state, workspaceId)?.failure ?? null
 }

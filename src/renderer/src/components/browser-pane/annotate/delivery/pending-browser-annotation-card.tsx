@@ -31,6 +31,7 @@ import {
   type BrowserOverlayAnchor
 } from '../../describe-page/browser-annotation-geometry'
 import { elementSelectionKey, selectedElementChipLabel } from '../grab/browser-multi-selection'
+import { PageSourceLink } from '../../page-source/PageSourceLink'
 import { useBrowserAnnotationImages } from './use-browser-annotation-images'
 import { BrowserAnnotationImageStrip } from './browser-annotation-image-strip'
 
@@ -272,6 +273,13 @@ export function PendingBrowserAnnotationCard({
             ) : null}
           </div>
         </div>
+        {!isMultiTarget && payload.target.sourceFile ? (
+          <PageSourceLink
+            source={payload.target.sourceFile}
+            worktreeId={worktreeId}
+            className="mb-2"
+          />
+        ) : null}
         <Label htmlFor="browser-annotation-comment" className="sr-only">
           {t('auto.components.browser.pane.BrowserPane.d2a7092e6e', 'Annotation comment')}
         </Label>

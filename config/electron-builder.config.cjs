@@ -124,9 +124,6 @@ const {
   verifyAppImageNodeRuntimeServesPty
 } = require('./scripts/desktop-distribution/linux/appimage-node-runtime.cjs')
 const {
-  signWindowsUninstallerViaSignPath
-} = require('./scripts/desktop-distribution/windows/windows-uninstaller-signing.cjs')
-const {
   buildElectronBuilderExtraMetadata,
   isWindowsElectronBuilderTarget
 } = require('./scripts/desktop-distribution/windows/windows-pe-short-version.cjs')
@@ -148,8 +145,8 @@ const {
 } = require('./scripts/desktop-distribution/macos/thin-macos-fat-binaries.cjs')
 const { generateNodeCompileCache } = require('./scripts/generate-node-compile-cache.cjs')
 
-// Accept both the current SignPath certificate and Azure Artifact Signing so every release is a valid bridge.
-const WINDOWS_RELEASE_PUBLISHER_NAMES = ['SignPath Foundation', 'Ceruden']
+// Without a certificate or the unsigned flag, updates stay locked to our own publisher name.
+const WINDOWS_RELEASE_PUBLISHER_NAMES = ['Ceruden']
 
 // Dev channels need release bundle ID/signature/notarization so Squirrel.Mac accepts updates and macOS retains app identity.
 const isMacHourly = process.env.CERUDEN_MAC_HOURLY === '1'
@@ -161,10 +158,11 @@ const isWinDevChannel = isWinHourly || isWinAdhoc
 const isLinuxHourly = process.env.CERUDEN_LINUX_HOURLY === '1'
 const isLinuxAdhoc = process.env.CERUDEN_LINUX_ADHOC === '1'
 const isLinuxDevChannel = isLinuxHourly || isLinuxAdhoc
-const allowUnsignedRelease = process.env.PERIENT_ALLOW_UNSIGNED === '1'
+const allowUnsignedRelease =
+  (process.env.CERUDEN_ALLOW_UNSIGNED ?? process.env.PERIENT_ALLOW_UNSIGNED) === '1'
 const isMacRelease =
-  process.env.PERIENT_MAC_RELEASE === '1' ||
   process.env.CERUDEN_MAC_RELEASE === '1' ||
+  process.env.PERIENT_MAC_RELEASE === '1' ||
   isMacHourly ||
   isMacAdhoc
 const isMacSignedRelease = isMacRelease && !allowUnsignedRelease
@@ -172,8 +170,10 @@ const hasWindowsCscSigning = Boolean(
   process.env.WIN_CSC_LINK?.trim() || process.env.CSC_LINK?.trim()
 )
 const isWinUnsigned = isWinDevChannel || allowUnsignedRelease
-const windowsReleasePublisherNames = process.env.PERIENT_WIN_PUBLISHER_NAME?.trim()
-  ? [process.env.PERIENT_WIN_PUBLISHER_NAME.trim()]
+const windowsReleasePublisherOverride =
+  process.env.CERUDEN_WIN_PUBLISHER_NAME?.trim() || process.env.PERIENT_WIN_PUBLISHER_NAME?.trim()
+const windowsReleasePublisherNames = windowsReleasePublisherOverride
+  ? [windowsReleasePublisherOverride]
   : hasWindowsCscSigning
     ? undefined
     : WINDOWS_RELEASE_PUBLISHER_NAMES
@@ -202,13 +202,11 @@ const extraMetadata = buildElectronBuilderExtraMetadata({
 })
 // Dev/prerelease builds target an explicit Ceruden dev repo override or ceruden itself, never legacy upstream dev repos.
 const devChannelRepo = isDevChannel
-  ? process.env.PERIENT_DEV_RELEASE_REPO?.trim() || 'ceruden'
+  ? process.env.CERUDEN_DEV_RELEASE_REPO?.trim() ||
+    process.env.PERIENT_DEV_RELEASE_REPO?.trim() ||
+    'ceruden'
   : null
 const appId = 'com.ceruden.app'
-const featureWallResources = {
-  from: 'resources/onboarding/feature-wall',
-  to: 'onboarding/feature-wall'
-}
 // Freshness checks need immutable build identity, not skill bytes or runtime network access.
 const skillFreshnessResources = {
   from: 'resources/skills',
@@ -363,11 +361,12 @@ const macUsageDescriptions = {
   ...MACOS_FOLDER_USAGE_DESCRIPTIONS
 }
 // Developer ID team that signs release-channel macOS builds (supplied via env; never hardcoded).
-const PERIENT_MAC_TEAM_ID = process.env.PERIENT_MAC_TEAM_ID?.trim() || null
-if (isMacRelease && !allowUnsignedRelease && !PERIENT_MAC_TEAM_ID) {
+const macTeamId =
+  process.env.CERUDEN_MAC_TEAM_ID?.trim() || process.env.PERIENT_MAC_TEAM_ID?.trim() || null
+if (isMacRelease && !allowUnsignedRelease && !macTeamId) {
   throw new Error(
-    'PERIENT_MAC_TEAM_ID is required for signed macOS release builds. ' +
-      'Set PERIENT_MAC_TEAM_ID to your Apple Developer Team ID, or set PERIENT_ALLOW_UNSIGNED=1 for unsigned alpha/local builds.'
+    'CERUDEN_MAC_TEAM_ID is required for signed macOS release builds. ' +
+      'Set CERUDEN_MAC_TEAM_ID to your Apple Developer Team ID, or set CERUDEN_ALLOW_UNSIGNED=1 for unsigned alpha/local builds.'
   )
 }
 
@@ -445,7 +444,6 @@ module.exports = {
     '!{.env,.env.*,.npmrc,pnpm-lock.yaml}',
     '!tsconfig.json',
     // Feature media is read from process.resourcesPath via extraResources; exclude duplicate sources.
-    '!resources/onboarding/feature-wall/**',
     '!resources/skills/**',
     '!resources/native-chat-visuals/**',
     // extraResources already ships plugin bytes; exclude source duplicates.
@@ -461,7 +459,6 @@ module.exports = {
     '!resources/linux{,/**/*}',
     '!resources/licenses/ripgrep{,/**/*}',
     // Renderer-only assets bundled into out/renderer/assets by Vite (?url) and icon source scripts.
-    '!resources/{gremlin,opencode,claude}.webp',
     '!resources/ghostty.svg',
     '!resources/openclaude-logo.png',
     '!resources/icon-source{,/**/*}'
@@ -928,15 +925,11 @@ module.exports = {
   },
   win: {
     executableName: 'Ceruden',
-    // SignPath signs Windows installers after packaging, so set release publisherName explicitly.
-    // Unsigned dev channels omit it or updater signature checks reject dev updates and return to stable.
-    // Sign hook signs nothing: it relays transient NSIS uninstaller files to CI SignPath; skip it when WIN_CSC_LINK/CSC_LINK supplies a direct cert.
-    signtoolOptions: {
-      ...(hasWindowsCscSigning ? {} : { sign: signWindowsUninstallerViaSignPath }),
-      ...(isWinUnsigned || !windowsReleasePublisherNames
+    // Unsigned builds omit publisherName or updater signature checks reject dev updates and return to stable.
+    signtoolOptions:
+      isWinUnsigned || !windowsReleasePublisherNames
         ? {}
-        : { publisherName: windowsReleasePublisherNames })
-    },
+        : { publisherName: windowsReleasePublisherNames },
     ...(isWinUnsigned ? { verifyUpdateCodeSignature: false } : {}),
     extraResources: [
       ...commonExtraResources,
@@ -963,8 +956,7 @@ module.exports = {
         from: 'native/windows-cli-launcher/.build/ceruden-administrator-restart.exe',
         to: 'bin/ceruden-administrator-restart.exe'
       },
-      // Why resources/bin: SignPath signs every unsigned PE under win-unpacked, and the hook
-      // installer copies this signed file into ~/.ceruden/agent-hooks (#20913).
+      // Why resources/bin: the hook installer copies this file, signed with the app, into ~/.ceruden/agent-hooks (#20913).
       {
         from: 'native/windows-agent-hook/.build/ceruden-agent-hook.exe',
         to: 'bin/ceruden-agent-hook.exe'
@@ -976,8 +968,7 @@ module.exports = {
       {
         from: 'native/computer-use-windows/runtime.ps1',
         to: 'computer-use-windows/runtime.ps1'
-      },
-      featureWallResources
+      }
     ]
   },
   nsis: {
@@ -1064,8 +1055,7 @@ module.exports = {
       {
         from: 'native/menu-bar-macos/.build/release/Ceruden Menu Bar.app',
         to: 'Ceruden Menu Bar.app'
-      },
-      featureWallResources
+      }
     ],
     // macOS 26 UNUserNotificationCenter aborts helpers launched from Resources; execute from Contents/MacOS (#7929).
     extraFiles: [
@@ -1155,8 +1145,7 @@ module.exports = {
       {
         from: 'native/linux-launcher-badge/launcher-badge.py',
         to: 'linux-launcher-badge/launcher-badge.py'
-      },
-      featureWallResources
+      }
     ],
     // Keep local artifacts aligned with the release pipeline.
     target: ['AppImage', 'deb', 'rpm'],
@@ -1219,7 +1208,7 @@ module.exports = {
     provider: 'github',
     owner: 'eoinforker',
     repo: devChannelRepo ?? 'ceruden',
-    // Keep main-repo releases draft until release-cut verifies all assets; early --publish always would expose missing Windows installers.
+    // Keep main-repo releases draft until a person verifies all assets; early --publish always would expose missing Windows installers.
     releaseType: devChannelRepo ? 'prerelease' : 'draft',
     ...getWindowsUpdateChannelPublishOptions()
   }
@@ -1289,7 +1278,7 @@ async function signMacComputerUseHelper(helperAppPath, packager) {
     throw new Error('Missing signing identity for Ceruden Computer Use helper app')
   }
   // Why: TCC grants attach to this nested app's code identity. Sign it before
-  // the outer Perient.app is sealed so production builds preserve that identity.
+  // the outer app bundle is sealed so production builds preserve that identity.
   execFileSync('codesign', codesignArgs(identity, helperAppPath), { stdio: 'inherit' })
   execFileSync('codesign', ['--verify', '--deep', '--strict', helperAppPath], {
     stdio: 'inherit'
@@ -1326,7 +1315,7 @@ async function packageMacTerminalHost(appPath, context) {
     appPath,
     arch,
     usageDescriptions: macUsageDescriptions,
-    expectedTeamId: isMacSignedRelease ? PERIENT_MAC_TEAM_ID : null
+    expectedTeamId: isMacSignedRelease ? macTeamId : null
   })
 }
 

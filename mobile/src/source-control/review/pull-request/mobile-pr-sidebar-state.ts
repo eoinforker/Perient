@@ -293,7 +293,7 @@ export function prSidebarFailureState(
   if (!(error instanceof Error)) {
     return {
       kind: 'error',
-      message: t('session.prSidebarState.loadFailed', 'Unable to load pull request')
+      message: t('session.prSidebarState.loadFailed', 'Couldn’t load pull request')
     }
   }
   return { kind: classifyPrSidebarFailure(error.message), message: error.message }

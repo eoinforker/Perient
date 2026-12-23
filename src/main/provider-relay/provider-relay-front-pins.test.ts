@@ -8,7 +8,7 @@ import {
 
 const grant = (owner: string) => ({ owner, token: `token-${owner}`, folders: {} })
 
-// STA-19403: an earlier launch of the chat that settles late never takes or clears a later one's pin.
+// An earlier launch of the chat that settles late never takes or clears a later one's pin.
 it('keeps each overlapping launch of one chat on its own front and grants', () => {
   const first = { chatKey: 'chat', spawnToken: 'spawn-1' }
   const second = { chatKey: 'chat', spawnToken: 'spawn-2' }

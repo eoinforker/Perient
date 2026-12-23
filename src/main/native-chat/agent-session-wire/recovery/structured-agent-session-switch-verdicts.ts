@@ -26,7 +26,7 @@ import {
 import type { AutomaticAccountSwitchContinuedResult } from '../../../../shared/telemetry/schemas/telemetry-automatic-account-switch-event-schemas'
 
 export { eligibleAccountSwitchCut }
-export type { AccountSwitchVerdict, AccountSwitchHold, AccountSwitchRuntimeHooks }
+export type { AccountSwitchVerdict, AccountSwitchHold }
 
 type CutRef = Pick<HostUsageLimitCut, 'turnItemId' | 'resetsAt' | 'signedOut'> | null | undefined
 type ContResult = AutomaticAccountSwitchContinuedResult

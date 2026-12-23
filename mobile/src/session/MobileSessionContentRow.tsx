@@ -134,6 +134,7 @@ function CreateWarningDismiss(props: { label: string; onPress: () => void }) {
   const styles = useThemedStyles(stylesSheet)
   return (
     <Pressable
+      accessibilityRole="button"
       style={({ pressed }) => [styles.createWarningDismiss, pressed && pressedStyle]}
       onPress={props.onPress}
       accessibilityLabel={props.label}

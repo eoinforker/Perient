@@ -98,11 +98,11 @@ export default function BrowserSettingsScreen({
       {error === 'load'
         ? t(
             'settings.browserSettingsScreen.loadFailed',
-            'Could not load browser preferences. Try again.'
+            'Couldn’t load browser preferences. Try again.'
           )
         : t(
             'settings.browserSettingsScreen.saveFailed',
-            'Could not save browser preferences. Try again.'
+            'Couldn’t save browser preferences. Try again.'
           )}
     </SettingsNote>
   ) : null

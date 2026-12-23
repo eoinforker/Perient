@@ -2,11 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
-import {
-  DAEMON_INIT_TEST_SUPPORT,
-  isDaemonInitTestSupportChange,
-  isTestFile
-} from './pr-code-change-scope.mjs'
+import { isTestFile } from './pr-code-change-scope.mjs'
 
 const E2E_SPEC_RE = /^tests\/(?:e2e|layout-owner-e2e)\/.+\.spec\.ts$/
 const isProductSource = (file) => E2E_SPEC_RE.test(file) || !isTestFile(file)
@@ -134,20 +130,13 @@ export const OLD_RELEASE_E2E_SPECS = new Set([
   'tests/layout-owner-e2e/paired-server-upgrade-handover.spec.ts'
 ])
 
-export function selectPrE2eSpecs(
-  changedPaths,
-  reportRoute = () => undefined,
-  { allowDaemonInitTestSupport = false } = {}
-) {
-  const routePaths = isDaemonInitTestSupportChange(changedPaths, allowDaemonInitTestSupport)
-    ? changedPaths.filter((file) => file !== DAEMON_INIT_TEST_SUPPORT)
-    : changedPaths
+export function selectPrE2eSpecs(changedPaths, reportRoute = () => undefined) {
   // A changed spec always runs itself.
   const specs = new Set(
     changedPaths.filter((file) => /^tests\/(?:e2e|layout-owner-e2e)\/.+\.spec\.ts$/.test(file))
   )
   for (const route of PR_E2E_SOURCE_ROUTES) {
-    const matchedFiles = routePaths.filter(route.matches)
+    const matchedFiles = changedPaths.filter(route.matches)
     if (matchedFiles.length === 0) {
       continue
     }
@@ -157,8 +146,8 @@ export function selectPrE2eSpecs(
   return [...specs].sort((left, right) => left.localeCompare(right))
 }
 
-export function shouldRunReusablePrE2e(changedPaths, options = {}) {
-  return selectPrE2eSpecs(changedPaths, undefined, options).length > 0
+export function shouldRunReusablePrE2e(changedPaths) {
+  return selectPrE2eSpecs(changedPaths).length > 0
 }
 
 export function hasWslSourceChange(changedPaths) {
@@ -168,20 +157,16 @@ export function hasWslSourceChange(changedPaths) {
   return changedPaths.some(route.matches)
 }
 
-export function needsCerudendForPrE2e(changedPaths, options = {}) {
-  return selectPrE2eSpecs(changedPaths, undefined, options).some((spec) =>
-    CERUDEND_E2E_SPEC_PATTERN.test(spec)
-  )
+export function needsCerudendForPrE2e(changedPaths) {
+  return selectPrE2eSpecs(changedPaths).some((spec) => CERUDEND_E2E_SPEC_PATTERN.test(spec))
 }
 
-export function needsOldReleaseForPrE2e(changedPaths, options = {}) {
-  return selectPrE2eSpecs(changedPaths, undefined, options).some((spec) =>
-    OLD_RELEASE_E2E_SPECS.has(spec)
-  )
+export function needsOldReleaseForPrE2e(changedPaths) {
+  return selectPrE2eSpecs(changedPaths).some((spec) => OLD_RELEASE_E2E_SPECS.has(spec))
 }
 
-export function needsLayoutCacheOracleForPrE2e(changedPaths, options = {}) {
-  return selectPrE2eSpecs(changedPaths, undefined, options).some(
+export function needsLayoutCacheOracleForPrE2e(changedPaths) {
+  return selectPrE2eSpecs(changedPaths).some(
     (spec) =>
       spec.startsWith('tests/layout-owner-e2e/') ||
       spec === 'tests/e2e/golden-journeys/golden-multi-window.spec.ts'
@@ -217,21 +202,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     input += chunk
   }
   const changedPaths = input.split(/\r?\n/).filter(Boolean)
-  const options = {
-    allowDaemonInitTestSupport: process.argv.includes('--daemon-init-test-support')
-  }
   if (process.argv.includes('--reusable-workflow')) {
-    process.stdout.write(`${shouldRunReusablePrE2e(changedPaths, options)}\n`)
+    process.stdout.write(`${shouldRunReusablePrE2e(changedPaths)}\n`)
   } else if (process.argv.includes('--wsl-source')) {
     process.stdout.write(`${hasWslSourceChange(changedPaths)}\n`)
   } else if (process.argv.includes('--needs-cerudend')) {
-    process.stdout.write(`${needsCerudendForPrE2e(changedPaths, options)}\n`)
+    process.stdout.write(`${needsCerudendForPrE2e(changedPaths)}\n`)
   } else if (process.argv.includes('--needs-old-release')) {
-    process.stdout.write(`${needsOldReleaseForPrE2e(changedPaths, options)}\n`)
+    process.stdout.write(`${needsOldReleaseForPrE2e(changedPaths)}\n`)
   } else if (process.argv.includes('--layout-cache-oracle')) {
-    process.stdout.write(`${needsLayoutCacheOracleForPrE2e(changedPaths, options)}\n`)
+    process.stdout.write(`${needsLayoutCacheOracleForPrE2e(changedPaths)}\n`)
   } else {
-    const specs = selectPrE2eSpecs(changedPaths, (message) => console.error(message), options)
+    const specs = selectPrE2eSpecs(changedPaths, (message) => console.error(message))
     process.stdout.write(`${JSON.stringify(specs)}\n`)
   }
 }

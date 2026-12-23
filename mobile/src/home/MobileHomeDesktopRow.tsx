@@ -66,7 +66,7 @@ export function MobileHomeDesktopRow(props: {
   state: ConnectionState
   verdict: ConnectionVerdict
   path: MobileConnectionPath
-  // The row owns fresh/stale/unavailable wording so callers cannot hide retained counts again (STA-3123).
+  // The row owns fresh/stale/unavailable wording so callers cannot hide retained counts again.
   worktreeInfo?: HostWorktreeInfo
   /** Agents on this computer waiting on the user. */
   needsYou: number
@@ -89,7 +89,7 @@ export function MobileHomeDesktopRow(props: {
     props.credentialStatus !== 'temporarily-unavailable'
   const connected = props.state === 'connected' && !credentialUnavailable && !credentialMissing
   const statusLabel = credentialMissing
-    ? t('components.hostCard.pairingInvalid', 'Pairing invalid')
+    ? t('components.hostCard.pairingInvalid', 'Pair again')
     : credentialUnavailable
       ? t('components.hostCard.pairingTemporarilyUnavailable', 'Pairing temporarily unavailable')
       : sameNetworkOnly

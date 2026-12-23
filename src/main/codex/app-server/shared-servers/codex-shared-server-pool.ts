@@ -10,7 +10,7 @@ import type {
   CodexSharedServerFreshStartCheck,
   CodexSharedServerOpenOptions
 } from './codex-shared-server-key'
-export type { CodexSharedServerFreshStartCheck, CodexSharedServerOpenOptions }
+export type { CodexSharedServerFreshStartCheck }
 import { CodexSharedServer } from './codex-shared-server'
 import type { CodexSharedServerProcessSweep } from './codex-shared-server-chat-workload'
 import { CodexSharedServerMemoryCeiling } from './codex-shared-server-memory-ceiling'

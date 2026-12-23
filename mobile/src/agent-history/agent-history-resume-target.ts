@@ -38,13 +38,13 @@ function mobileAiVaultResumeTargetBlockMessage(status: AiVaultResumeTargetStatus
   if (status === 'runtime') {
     return translate(
       'agentHistory.resumeTarget.runtimeUnavailable',
-      'Resume from history is not available in runtime-hosted workspaces.'
+      'You can’t resume from history in this workspace.'
     )
   }
   if (status === 'ssh' || status === 'local') {
     return translate(
       'agentHistory.resumeTarget.differentHost',
-      'This session belongs to a different host. Open a workspace on the same host to resume it.'
+      'This session is on another computer. Open a workspace there to resume it.'
     )
   }
   return translate(

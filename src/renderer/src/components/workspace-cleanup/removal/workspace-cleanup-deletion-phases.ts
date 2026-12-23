@@ -46,7 +46,7 @@ export function getWorkspaceCleanupDeletionPhaseByIdentity(
   return phases
 }
 
-/** Re-key bare-ID delete state to its named host so colliding workspace rows cannot show another host’s progress (STA-4343). */
+/** Re-key bare-ID delete state to its named host so colliding workspace rows cannot show another host’s progress. */
 export function selectWorkspaceCleanupDeletionPhases(s: {
   deleteStateByWorktreeId: Record<string, WorktreeDeleteState>
 }): Record<string, WorkspaceCleanupDeletionPhase> {

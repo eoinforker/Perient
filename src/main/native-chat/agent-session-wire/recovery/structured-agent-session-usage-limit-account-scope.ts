@@ -52,35 +52,10 @@ export function attributionBinding(
   }
 }
 
-/** Whether `binding` still describes `record`: same sources, same launch. */
-export function attributionBindingHolds(
-  host: UsageLimitAccountAttributionHost,
-  record: AgentSessionRecord | null,
-  binding: UsageLimitAttributionBinding | undefined
-): boolean {
-  const now = attributionBinding(host, record)
-  return (
-    binding !== undefined &&
-    record !== null &&
-    now.witness === binding.witness &&
-    now.launchFence === binding.launchFence &&
-    now.runtimeFence === binding.runtimeFence
-  )
-}
-
 /** Changes whenever a source the provider's attribution reads changes. */
 function liveWitness(
   host: UsageLimitAccountAttributionHost,
   provider: AgentSessionRecord['provider']
 ): string | undefined {
   return host.usageLimitAutoContinue?.accountWitness?.(provider)
-}
-
-export type UsageLimitAccountVerdict = {
-  /** The latest reset the send waits for: the cut's, or a later one the account still shows spent. */
-  resetsAt: number
-  /** The account shows a spent window with no known reset; nothing is sent automatically. */
-  unknownReset: boolean
-  /** Due, but no reading taken since that reset has arrived yet. */
-  awaitingReading: boolean
 }

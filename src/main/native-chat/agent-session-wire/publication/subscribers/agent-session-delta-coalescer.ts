@@ -9,7 +9,6 @@ export const AGENT_SESSION_DELTA_COALESCE_MS = 60
 /** Bound accumulated legal deltas independently of input record admission. */
 export const AGENT_SESSION_STREAMED_TEXT_MAX_BYTES = 16 * 1024 * 1024
 export const AGENT_SESSION_STREAMED_TEXT_TOTAL_MAX_BYTES = 32 * 1024 * 1024
-export { AGENT_SESSION_STREAMED_TEXT_TRUNCATION_MARKER } from './agent-session-delta-prefix'
 export const AGENT_SESSION_MAX_STREAMS = 256
 /** A stream's text is copied flat once per this many windows that added to it. */
 const APPENDS_PER_COPY = 64

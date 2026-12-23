@@ -14,8 +14,10 @@ export type IdleDiscardEpisode = {
   /** Awake-clock time the page went hidden; the deadline follows the live Memory Saver hours. */
   hiddenAt: number | null
   consumed: boolean
-  /** Sent because system memory ran critically low, before its Memory Saver hours were up. */
+  /** Sent before its Memory Saver hours were up: memory ran low, or too many hidden pages are loaded. */
   urgent: boolean
+  /** That early request was for the page limit, so it holds even with memory to spare. */
+  overLimit?: boolean
   /** Refused an urgent free this hidden episode; it still gets its normal Memory Saver attempt. */
   urgentRefused: boolean
   /** Re-armed while a request was in flight; that request's refusal makes the page wait again. */
@@ -63,5 +65,18 @@ export function nextIdleDiscardEpisode(
     urgentRefused: sameVisibility && !rearmed && previous?.urgentRefused === true,
     attempt: previous?.attempt ?? 0,
     send
+  }
+}
+
+export function idleDiscardRequest(
+  browserPageId: string,
+  { guestId, generation, rendererId, attempt }: IdleDiscardEpisode
+): BrowserGuestIdleDiscardRequest {
+  return {
+    browserPageId,
+    webContentsId: guestId,
+    generation,
+    visible: false,
+    policyToken: { rendererId, generation, attempt }
   }
 }

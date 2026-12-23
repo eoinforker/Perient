@@ -25,7 +25,10 @@ import {
 } from './profile-routing/use-ssh-workspace-browser-route'
 import { openSshRoutedUrlInSystemBrowser } from '@/lib/workspace-ports/forwarded-url-system-browser-open'
 import type { BrowserLoadFailureAutoRetry } from '../navigate/browser-load-failure-auto-retry'
+import { DocPreviewTextEditHint } from '../workspace-doc/doc-preview-text-edit-control'
 import BrowserFind from './find/BrowserFind'
+import { ComparePageSizes } from '../page-sizes/ComparePageSizes'
+import { PageErrorNotice } from '../page-error/PageErrorNotice'
 import { BrowserNewTabPage } from '../new-tab/BrowserNewTabPage'
 import { BrowserGuestAnnotateOverlays } from '../annotate/browser-guest-annotate-overlays'
 import { BrowserPasswordFillDropdown } from '../passwords/BrowserPasswordFillDropdown'
@@ -42,6 +45,7 @@ export function BrowserPageViewportOverlays({
   markup,
   isActive,
   feedbackBadgeRef,
+  showTextEditHint,
   findOpen,
   setFindOpen,
   webviewRef,
@@ -70,6 +74,7 @@ export function BrowserPageViewportOverlays({
   markup: MarkupModeController
   isActive: boolean
   feedbackBadgeRef: RefObject<BrowserPageFeedbackBadgeHandle | null>
+  showTextEditHint: boolean
   findOpen: boolean
   setFindOpen: Dispatch<SetStateAction<boolean>>
   webviewRef: MutableRefObject<Electron.WebviewTag | null>
@@ -122,6 +127,7 @@ export function BrowserPageViewportOverlays({
         showPaletteKeyHints
         isActive={isActive}
       />
+      {showTextEditHint ? <DocPreviewTextEditHint /> : null}
       <BrowserPageFeedbackBadge ref={feedbackBadgeRef} />
       <BrowserPasswordFillDropdown
         isActive={isActive}
@@ -136,6 +142,17 @@ export function BrowserPageViewportOverlays({
         webviewRef={webviewRef}
       />
       <BrowserLinkStatusBubble browserPageId={browserTab.id} />
+      <PageErrorNotice
+        webviewRef={webviewRef}
+        url={browserTab.url}
+        worktreeId={worktreeId}
+        enabled={isActive && !showFailureOverlay && !isBlankTab}
+      />
+      <ComparePageSizes
+        browserPageId={browserTab.id}
+        viewportPresetId={browserTab.viewportPresetId ?? null}
+        webviewRef={webviewRef}
+      />
       {showFailureOverlay && browserTab.loadError ? (
         <BrowserPageLoadFailure
           browserTab={browserTab}

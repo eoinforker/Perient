@@ -1,5 +1,6 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { holdPageForShowAndTell } from './open-show-and-tell-pages'
 import { ShowAndTellButton } from './show-and-tell-button'
 
 const ShowAndTellCard = lazy(() => import('./ShowAndTellCard'))
@@ -22,6 +23,7 @@ export function ShowAndTell({
   onBeforeStart: () => void
 }): React.JSX.Element {
   const [open, setOpen] = useState(false)
+  useEffect(() => (open ? holdPageForShowAndTell(browserPageId) : undefined), [open, browserPageId])
   return (
     <>
       <ShowAndTellButton

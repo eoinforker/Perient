@@ -83,8 +83,7 @@ export function folderState(
     case 'empty-error':
       return {
         entries: [],
-        error:
-          read.error?.message || t('files.fileExplorerPanel.loadFailed', 'Unable to load files')
+        error: read.error?.message || t('files.fileExplorerPanel.loadFailed', 'Couldn’t load files')
       }
     case 'empty-connecting':
     case 'empty-offline':
@@ -92,8 +91,8 @@ export function folderState(
         entries: [],
         error:
           connState === 'connected'
-            ? t('common.connectingToHost', 'Connecting to host…')
-            : t('common.waitingForHost', 'Waiting for host…')
+            ? t('common.connectingToHost', 'Connecting to your computer…')
+            : t('common.waitingForHost', 'Waiting for your computer…')
       }
   }
 }

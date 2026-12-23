@@ -7,7 +7,6 @@ import type { DetectedWorktreeListResult, Worktree } from '../../../../../../sha
 import {
   type ExecutionHostId,
   LOCAL_EXECUTION_HOST_ID,
-  getRepoExecutionHostId,
   parseExecutionHostId
 } from '../../../../../../shared/execution-host/execution-host'
 import {
@@ -81,13 +80,6 @@ export function applyDetectedWorktreeUpdates(
   }
 
   return changed ? nextByRepo : detectedWorktreesByRepo
-}
-
-export function folderWorkspaceMatchesHost(
-  workspace: Pick<FolderWorkspace, 'connectionId' | 'executionHostId'>,
-  executionHostId: ExecutionHostId
-): boolean {
-  return getRepoExecutionHostId(workspace) === executionHostId
 }
 
 export function findKnownWorktreeById(

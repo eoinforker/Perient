@@ -9,8 +9,6 @@ import { claudeBackgroundTaskIdentity } from './claude-background-task-identity'
 
 const ADMITTED: StructuredAgentSessionSinkAdmission = { accepted: true }
 
-export { claudeBackgroundTaskIdentity } from './claude-background-task-identity'
-
 export const claudeBackgroundTaskBody = backgroundTaskJournalBody
 
 export function writeClaudeBackgroundTaskRow(

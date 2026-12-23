@@ -80,7 +80,7 @@ export function HostProtocolGate({
           color={colors.textSecondary}
           accessibilityLabel={t(
             'components.hostProtocolGate.checkingCompatibility',
-            'Checking host compatibility'
+            'Checking your computer’s version'
           )}
         />
       </View>
@@ -118,7 +118,7 @@ export function HostProtocolGate({
               color={colors.textSecondary}
               accessibilityLabel={t(
                 'components.hostProtocolGate.checkingCompatibility',
-                'Checking host compatibility'
+                'Checking your computer’s version'
               )}
             />
           </View>

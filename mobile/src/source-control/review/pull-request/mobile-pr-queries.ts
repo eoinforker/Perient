@@ -22,11 +22,7 @@ import {
   type HostQuerySignal,
   type HostSignalEvent
 } from '../../../query/host-query'
-import {
-  hostQueryKey,
-  type HostQueryParams,
-  type HostQueryTarget
-} from '../../../query/host-query-key'
+import { hostQueryKey, type HostQueryTarget } from '../../../query/host-query-key'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
 import {
   clearMobileWorktreeReviewLink,
@@ -34,7 +30,6 @@ import {
 } from '../creation/mobile-pr-link'
 import {
   fetchAssignableUsers,
-  fetchGithubRepoSlug,
   fetchHostedReviewForBranch,
   fetchPRChecks,
   fetchPRForBranch,
@@ -127,19 +122,6 @@ export type PrQueryScope = {
 export const NO_BRANCH: PrBranchInput = { branch: '', head: null, provider: 'github' }
 export const NO_PR: PrDetailsInput = { owner: null, name: null, host: null, number: 0 }
 export const NO_CHECKS: PrChecksInput = { ...NO_PR, head: null }
-
-/** Whether the workspace's repo has a GitHub remote (kept for legacy callers). */
-export const githubRepoSlugQuery = defineHostQuery({
-  family: 'github.repoSlug',
-  staleTime: 30 * 60_000,
-  fetch: async (client, target, _input: HostQueryParams) => {
-    const outcome = await fetchGithubRepoSlug(client, target.worktree ?? '')
-    if (!outcome.ok) {
-      throw new Error(outcome.error)
-    }
-    return outcome.result !== null
-  }
-})
 
 // A summary read without a check rollup keeps the complete observation it already had for the same head.
 function keepCheckObservation(

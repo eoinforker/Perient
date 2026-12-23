@@ -9,11 +9,7 @@ import type { Bot } from '../../../../shared/bot-types'
 import { GoogleAccountsStep, useGoogleSignedInFor } from './google/GoogleAccountsChoice'
 import { type BotConnectorId, manageConnectors } from './bot-connector-descriptions'
 
-export {
-  connectorDescription,
-  manageConnectors,
-  type BotConnectorId
-} from './bot-connector-descriptions'
+export { manageConnectors, type BotConnectorId } from './bot-connector-descriptions'
 
 export function AddConnectorDialogBody({
   step,

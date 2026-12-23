@@ -15,7 +15,7 @@ const RELAY_DIAL_ADVICE: Record<
     likelyCause: (code, t) =>
       t(
         'diagnostics.analysis.relayHostOffline',
-        'Relay answered, but the desktop is not connected to it (close code {{code}}, host offline).',
+        'Relay answered, but your computer is not connected to it (close code {{code}}).',
         { code }
       ),
     nextStep: (t) =>

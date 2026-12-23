@@ -56,12 +56,7 @@ export function SshManagedHostRemoveDialog({
     <Dialog open={label !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-sm sm:max-w-sm" showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>
-            {t(
-              'auto.components.settings.SshTargetDestructiveActions.916f480036',
-              'Remove SSH target'
-            )}
-          </DialogTitle>
+          <DialogTitle>{t('settings.ssh.removeTitle', 'Remove SSH host')}</DialogTitle>
           <DialogDescription>
             {t(
               'auto.components.settings.sshManagedHostRemove.descriptionServerHost',

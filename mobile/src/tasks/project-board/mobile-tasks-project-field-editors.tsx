@@ -84,6 +84,7 @@ export function renderMobileTasksProjectFieldEditors(model: ConnectionPresentati
                     fieldValue?.kind === 'single-select' && fieldValue.optionId === option.id
                   return (
                     <Pressable
+                      accessibilityRole="button"
                       key={option.id}
                       style={({ pressed }) => [
                         styles.detailChip,
@@ -120,6 +121,7 @@ export function renderMobileTasksProjectFieldEditors(model: ConnectionPresentati
                       fieldValue?.kind === 'iteration' && fieldValue.iterationId === iteration.id
                     return (
                       <Pressable
+                        accessibilityRole="button"
                         key={iteration.id}
                         style={({ pressed }) => [
                           styles.actionRow,
@@ -183,6 +185,7 @@ export function renderMobileTasksProjectFieldEditors(model: ConnectionPresentati
                   autoCapitalize="none"
                 />
                 <Pressable
+                  accessibilityRole="button"
                   style={({ pressed }) => [styles.inlineSaveButton, pressed && pressedStyle]}
                   disabled={projectMutating}
                   onPress={saveTextField}
@@ -194,6 +197,7 @@ export function renderMobileTasksProjectFieldEditors(model: ConnectionPresentati
               </>
             )}
             <Pressable
+              accessibilityRole="button"
               style={({ pressed }) => [styles.inlineSaveButton, pressed && pressedStyle]}
               disabled={projectMutating || isEmpty}
               onPress={() => void mutateProjectRowField(projectRowItem, field, null)}

@@ -19,7 +19,7 @@ import { sanitizeNativeChatRpcImageBlock } from './native-chat-rpc-image-block'
 
 // Mobile previews tool bodies; cap large results on the wire and mark clipped content.
 const MOBILE_BLOCK_CHAR_CAP = 4000
-// Text is the full message, not a preview (STA-3230); use a higher ceiling so large records cannot freeze the phone.
+// Text is the full message, not a preview; use a higher ceiling so large records cannot freeze the phone.
 const MOBILE_TEXT_BLOCK_CHAR_CAP = 64_000
 const MOBILE_TOOL_INPUT_ITEMS_CAP = 20
 const MOBILE_TOOL_INPUT_NODE_CAP = 100

@@ -17,7 +17,7 @@ import * as haptics from '../../../../platform/haptics/haptics'
 export { busyKeyEquals, type PrActionBusyKey, type PrActionsEngineConfig }
 
 const mergeFailureMessage = (): string =>
-  translate('session.prActionsEngine.mergeFailed', 'Failed to merge pull request.')
+  translate('session.prActionsEngine.mergeFailed', 'Couldn’t merge pull request.')
 
 export class PrActionsEngine {
   private cfg: PrActionsEngineConfig

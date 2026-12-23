@@ -2262,7 +2262,6 @@
       "remoteHost": "Host remoto"
     },
     "nativeScreenRecovery": {
-      "title": "Algo salió mal",
       "tryAgain": "Volver a intentar",
       "home": "Inicio"
     },
@@ -3751,8 +3750,7 @@
       "stateClosed": "Cerrado",
       "stateDraft": "Borrador",
       "stateMerged": "Fusionado",
-      "stateOpen": "Abierto",
-      "unavailable": "Checks no disponibles"
+      "stateOpen": "Abierto"
     },
     "tab": {
       "updated": "actualizado {{time}}",
@@ -5027,11 +5025,6 @@
       "unavailable": "Los chats de {{agent}} no están disponibles en este equipo.",
       "uncheckable": "Ceruden no pudo comprobar qué se está ejecutando en esta terminal. Vuelve a intentarlo.",
       "unconfirmed": "Ceruden no pudo confirmar que el chat se abrió. Revisa tus pestañas antes de volver a intentarlo."
-    },
-    "textSizeSheet": {
-      "chatTitle": "Texto del chat",
-      "size": "Tamaño",
-      "moreChat": "Más ajustes de texto"
     },
     "terminalToolbar": {
       "directionPad": "Cruceta",
@@ -7394,7 +7387,6 @@
       "unread": "Sin leer",
       "hideWorkers": "Ocultar {{workers}}",
       "showWorkers": "Mostrar {{workers}}",
-      "noComputerTitle": "Ningún equipo conectado",
       "showMore": "Mostrar {{shown}} más",
       "remaining": "{{left}} restantes",
       "showMoreWorkspaces_one": "Mostrar {{count}} espacio de trabajo más",
@@ -10073,7 +10065,6 @@
     },
     "section": {
       "title": "Bots",
-      "summary": "{{title}}, total de bots: {{total}}, requieren tu atención: {{attention}}, sin leer: {{unread}}, en actividad: {{working}}",
       "loadingStatus": "Cargando bots…",
       "loadingShort": "Cargando…",
       "newBot": "Nuevo bot",
@@ -10393,7 +10384,6 @@
       "caughtUp": "Estás al día",
       "pairComputer": "Empareja un equipo para ver aquí su actividad.",
       "loading": "Cargando actividad…",
-      "noComputerBody": "La actividad aparecerá aquí cuando se conecte un equipo.",
       "noUnread": "No hay actividad sin leer",
       "body": "Aquí aparecen los agentes que requieren tu atención, los turnos finalizados y las solicitudes de los bots."
     },
@@ -10407,7 +10397,6 @@
     "emptyTitle": "Aún no hay sesiones",
     "pairComputer": "Empareja un equipo para ver sus sesiones aquí.",
     "loading": "Cargando sesiones…",
-    "noComputerBody": "Las sesiones aparecen aquí cuando se conecta un equipo.",
     "emptyBody": "Inicia un agente y su sesión aparecerá aquí.",
     "segments": {
       "workspaces": "Espacios de trabajo"
@@ -10419,7 +10408,6 @@
     "emptyTitle": "No hay espacios de trabajo",
     "pairComputer": "Empareja un equipo para ver sus espacios de trabajo aquí.",
     "loading": "Cargando espacios de trabajo…",
-    "noComputerBody": "Los espacios de trabajo aparecen aquí cuando se conecta un equipo.",
     "filteredTitle": "Ningún espacio de trabajo coincide con estos filtros",
     "clearFilters": "Borrar filtros",
     "emptyBody": "Crea un espacio de trabajo y aparecerá aquí.",

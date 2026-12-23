@@ -27,7 +27,7 @@ const sleep = (ms: number): Promise<void> =>
   })
 
 /**
- * A bounded same-host reattach (STA-19116). An attach that times out may still be installed and
+ * A bounded same-host reattach. An attach that times out may still be installed and
  * still sending; a retry is safe only because each event names its attach, so the old one's stray
  * pieces, lines and exit are dropped and the retry replays from the same cursor.
  */

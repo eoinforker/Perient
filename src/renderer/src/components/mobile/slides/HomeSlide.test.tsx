@@ -13,7 +13,7 @@ describe('HomeSlide', () => {
     cleanup()
   })
 
-  it('renders CerufoxMark mascot and the Ceruden brand title in the phone header', () => {
+  it('renders the Ceru mark and the Ceruden brand title in the phone header', () => {
     const { container } = render(<HomeSlide tapping={false} />)
     const logo = container.querySelector('svg.mp-ceruden-logo')
     expect(logo).not.toBeNull()

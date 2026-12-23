@@ -27,7 +27,7 @@ import {
 } from './terminal-usage-limit-join'
 import * as outcomes from './terminal-outcome-tracking'
 
-export type { TerminalLimitSwitchOutcome, TerminalUsageLimitDeps }
+export type { TerminalLimitSwitchOutcome }
 
 import {
   isAgentPaneIdlePhase,

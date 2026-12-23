@@ -5,7 +5,7 @@
 @import './terminal.css';
 @import './text-shimmer.css';
 @import './living-mascot.css';
-@import './perient-tokens.css';
+@import './ceruden-tokens.css';
 @import './shell-wall.css';
 @import '../../../shared/styles/scrollbar-sleek.css';
 
@@ -229,19 +229,28 @@
   --color-tab-inactive-foreground: var(--tab-inactive-foreground, var(--muted-foreground));
   /* The theme's accent where one is set (link color); the built-in note blue otherwise. */
   --color-theme-accent: var(--text-link, var(--callout-note));
-  /* A theme-accent button's fill: explicit override or plugin link accent, else Perient's unthemed fill or built-in note blue. */
+  /* A theme-accent button's fill: explicit override or plugin link accent, else Ceruden's unthemed fill or built-in note blue. */
   --color-theme-accent-fill: var(
     --theme-accent-fill,
-    var(--text-link, var(--perient-accent-fill, var(--callout-note)))
+    var(--text-link, var(--ceruden-unthemed-accent-fill, var(--callout-note)))
   );
   /* Its hover: 12% toward the neutral opposite of the label, so the label keeps 4.5:1 either way. */
   --color-theme-accent-fill-hover: color-mix(
     in srgb,
-    var(--theme-accent-fill, var(--text-link, var(--perient-accent-fill, var(--callout-note)))) 88%,
-    oklch(from var(--perient-accent-foreground, var(--theme-accent-foreground)) calc(1 - l) 0 0)
+    var(
+        --theme-accent-fill,
+        var(--text-link, var(--ceruden-unthemed-accent-fill, var(--callout-note)))
+      )
+      88%,
+    oklch(
+      from var(--ceruden-unthemed-accent-foreground, var(--theme-accent-foreground)) calc(1 - l) 0 0
+    )
   );
-  /* The label on a theme-accent fill: Perient's paired unthemed ink, else the theme's or derived ink. */
-  --color-theme-accent-foreground: var(--perient-accent-foreground, var(--theme-accent-foreground));
+  /* The label on a theme-accent fill: Ceruden's paired unthemed ink, else the theme's or derived ink. */
+  --color-theme-accent-foreground: var(
+    --ceruden-unthemed-accent-foreground,
+    var(--theme-accent-foreground)
+  );
   --color-git-graph-ref: var(--git-graph-ref);
   --color-git-graph-remote-ref: var(--git-graph-remote-ref);
   --color-git-graph-base-ref: var(--git-graph-base-ref);
@@ -252,7 +261,7 @@
   --color-git-graph-lane-5: var(--git-graph-lane-5);
   --color-annotation-highlight: var(--annotation-highlight);
   --color-search-match: var(--markdown-search-match);
-  --shadow-floating: var(--perient-shadow-overlay);
+  --shadow-floating: var(--ceruden-shadow-overlay);
   --shadow-notice: var(--notice-shadow);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -319,7 +328,7 @@
   /* Matches the pane card radius so a pane in a card corner follows the same arc. */
   --shell-card-radius: 12px;
   --shell-card-inset: 6px;
-  --perient-mark-cutout: #f0ede6;
+  --ceruden-mark-cutout: #f0ede6;
   --app-font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans: var(--app-font-family);
   --font-mono:
@@ -388,7 +397,7 @@
   --panel-border-default: rgb(38 32 20 / 0.22);
   --menu-border-default: rgb(38 32 20 / 0.08);
   --menu-separator-default: rgb(38 32 20 / 0.08);
-  --shadow-floating: var(--perient-shadow-overlay);
+  --shadow-floating: var(--ceruden-shadow-overlay);
   --primary: #0a6496;
   --primary-foreground: #f6f9fc;
   --secondary: #f2efe9;
@@ -405,7 +414,7 @@
   --ai-action-accent: var(--color-violet-500);
   /* Use one question hue across surfaces, distinct from working-green. */
   --agent-question: #c25b1c;
-  /* Perient Daylight forest green for active agent working/monitoring glyphs. */
+  /* Ceruden Daylight forest green for active agent working/monitoring glyphs. */
   --agent-working: #13683f;
   /* High-contrast forest ink for thin working/monitoring glyphs on light cards. */
   --agent-working-text: #0c4d2e;
@@ -521,11 +530,11 @@
   --strip-border: rgb(38 32 20 / 0.07);
 }
 
-/* Built-in Cerufox Daylight cerulean accent pair (#0a6496 / #f6f9fc = 6.07:1 AA), scoped off plugin themes so
+/* Built-in Ceruden Daylight cerulean accent pair (#0a6496 / #f6f9fc = 6.07:1 AA), scoped off plugin themes so
    --theme-accent-foreground stays paired with --callout-note for plugin contrast fallbacks. */
 :root:not([data-plugin-app-theme]) {
-  --perient-accent-fill: #0a6496;
-  --perient-accent-foreground: #f6f9fc;
+  --ceruden-unthemed-accent-fill: #0a6496;
+  --ceruden-unthemed-accent-foreground: #f6f9fc;
 }
 
 .light {
@@ -540,7 +549,7 @@
 }
 
 .dark {
-  --perient-mark-cutout: #121a1f;
+  --ceruden-mark-cutout: #121a1f;
   --ceruden-security-background: #0b0f13;
   --ceruden-security-foreground: #f4f0e6;
   --ceruden-security-card: #12181e;
@@ -596,7 +605,7 @@
   --panel-border-default: rgb(167 206 232 / 0.24);
   --menu-border-default: rgb(167 206 232 / 0.12);
   --menu-separator-default: rgb(167 206 232 / 0.1);
-  --shadow-floating: var(--perient-shadow-overlay);
+  --shadow-floating: var(--ceruden-shadow-overlay);
   --primary: #f4f0e6;
   --primary-foreground: #0b0f13;
   --secondary: #18222a;
@@ -706,11 +715,11 @@
   --strip-border: rgb(167 206 232 / 0.08);
 }
 
-/* Built-in Cerufox Night cerulean accent pair (#0b4a70 / #8ed6ff = 5.93:1 AA), scoped off plugin themes. */
+/* Built-in Ceruden Night cerulean accent pair (#0b4a70 / #8ed6ff = 5.93:1 AA), scoped off plugin themes. */
 :root.dark:not([data-plugin-app-theme]),
 :root:not([data-plugin-app-theme]) .dark {
-  --perient-accent-fill: #0b4a70;
-  --perient-accent-foreground: #8ed6ff;
+  --ceruden-unthemed-accent-fill: #0b4a70;
+  --ceruden-unthemed-accent-foreground: #8ed6ff;
 }
 
 /* The app icon's tile. Fixed colours: it is the logo, not chrome, so themes leave it alone. */
@@ -1888,7 +1897,7 @@ body[data-modal-overlay-open]
   border-top-right-radius: var(--shell-card-radius) calc(var(--shell-card-radius) - 1px);
   background-color: var(--background);
   background-clip: padding-box;
-  box-shadow: var(--perient-sheet-shadow);
+  box-shadow: var(--ceruden-sheet-shadow);
 }
 
 /* Non-workspace pages sit below a 36px .titlebar, so keep the top hairline visible there. */
@@ -1925,7 +1934,7 @@ body[data-modal-overlay-open]
   inset: var(--app-header-height) 0 0;
   border-radius: var(--shell-card-radius);
   background-color: var(--background);
-  box-shadow: var(--perient-sheet-shadow);
+  box-shadow: var(--ceruden-sheet-shadow);
   pointer-events: none;
 }
 

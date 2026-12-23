@@ -191,6 +191,7 @@ export function MobileHomeFeedTab(
                   handlers={props.agentHandlers}
                   first={!hasBots}
                   onSeeAll={props.onSeeAllAgents}
+                  onStart={props.onNewWorkspace}
                 />
               </FeedSection>
               <FeedSection>
@@ -328,6 +329,7 @@ function FeedSkeletonRows(props: {
   return (
     <MotionView
       pointerEvents="none"
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={[

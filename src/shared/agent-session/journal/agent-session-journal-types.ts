@@ -21,10 +21,7 @@ import type { AgentMessageSource } from './agent-session-message-source'
 import type { AgentSessionExecutionOptions } from '../options/protocol/agent-session-execution-options'
 import type { StructuredAgentSessionTargetSelection } from '../requests/structured-agent-session-send-mutation'
 import type { AgentJournalCerudenCardItem } from '../../agent-journal-ceruden-card-items'
-export type {
-  AgentJournalAgentHandoffItem,
-  AgentJournalAgentStartItem
-} from '../../agent-journal-ceruden-card-items'
+export type { AgentJournalAgentStartItem } from '../../agent-journal-ceruden-card-items'
 
 /** Bump only alongside a read-time upcaster in `journal-row-schema.ts`. */
 /** v3 introduced turn items; other rows stay v2. The first v3 row stops older hosts writing (read-only on released builds, failed load here) rather than allowing truncation. */
@@ -221,7 +218,6 @@ export type {
   AgentJournalApprovalSubject,
   AgentJournalPlanApprovalSubject,
   AgentJournalUrlApprovalSubject,
-  AgentJournalUnknownApprovalSubject,
   AgentJournalUnknownKind
 } from './agent-session-journal-approval-subject'
 
@@ -256,7 +252,6 @@ export type AgentJournalQuestionItem = {
 }
 
 export {
-  AGENT_JOURNAL_TURN_LIFECYCLE_STATES,
   type AgentJournalTurnLifecycle,
   type AgentJournalTurnLifecycleState
 } from './agent-journal-turn-lifecycle'

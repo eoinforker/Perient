@@ -97,9 +97,7 @@ export function SshPane({ addTargetIntentSignal }: SshPaneProps): React.JSX.Elem
         setSshTargetsMetadata(result)
       } catch {
         if (!opts?.signal?.aborted && mountedRef.current) {
-          toast.error(
-            translate('auto.components.settings.SshPane.f1fc50dad2', 'Failed to load SSH targets')
-          )
+          toast.error(translate('settings.ssh.loadFailed', 'Couldn’t load SSH hosts'))
         }
       }
     },
@@ -147,8 +145,8 @@ export function SshPane({ addTargetIntentSignal }: SshPaneProps): React.JSX.Elem
       }
       toast.success(
         editingId
-          ? t('auto.components.settings.SshPane.b4ba0ce33d', 'Target updated')
-          : t('auto.components.settings.SshPane.f602009125', 'Target added')
+          ? t('settings.ssh.updated', 'Host updated')
+          : t('settings.ssh.added', 'Host added')
       )
       setShowForm(false)
       setEditingId(null)
@@ -159,7 +157,7 @@ export function SshPane({ addTargetIntentSignal }: SshPaneProps): React.JSX.Elem
         toast.error(
           err instanceof Error
             ? formatSshUserFacingError(err.message)
-            : t('auto.components.settings.SshPane.2227ce47b6', 'Failed to save target')
+            : t('settings.ssh.saveFailed', 'Couldn’t save the host')
         )
       }
     } finally {
@@ -198,16 +196,13 @@ export function SshPane({ addTargetIntentSignal }: SshPaneProps): React.JSX.Elem
     try {
       await removeTargetQuietly(id)
       if (mountedRef.current) {
-        toast.success(t('auto.components.settings.SshPane.a0237eb1ca', 'Target removed'))
+        toast.success(t('settings.ssh.removed', 'Host removed'))
       }
       await loadTargets()
     } catch (err) {
       if (mountedRef.current) {
         toast.error(
-          extractIpcErrorMessage(
-            err,
-            t('auto.components.settings.SshPane.c2a69510e3', 'Failed to remove target')
-          )
+          extractIpcErrorMessage(err, t('settings.ssh.removeFailed', 'Couldn’t remove the host'))
         )
       }
     }
@@ -333,7 +328,7 @@ export function SshPane({ addTargetIntentSignal }: SshPaneProps): React.JSX.Elem
         }}
       />
 
-      {/* Use a modal to keep long-list forms in the viewport (STA-3067). */}
+      {/* Use a modal to keep long-list forms in the viewport. */}
       <SshTargetForm
         open={showForm}
         editingId={editingId}

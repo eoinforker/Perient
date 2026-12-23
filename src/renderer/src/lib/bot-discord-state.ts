@@ -10,7 +10,6 @@ import type { ExecutionHostId } from '../../../shared/execution-host/execution-h
 import { botDiscordCalls } from './bot-connector-host-calls'
 import { connectorReturnUrl } from './browser-return-watch'
 import {
-  type AwaitConnectorOptions,
   type ConnectorAwait,
   type ConnectorWait,
   createConnectorHostState
@@ -26,7 +25,6 @@ export type BotDiscordView =
 
 export type DiscordAwait = ConnectorAwait
 export type DiscordWait = ConnectorWait
-export type AwaitDiscordOptions = AwaitConnectorOptions
 
 let lastCallbackOriginUrl: string | null = null
 

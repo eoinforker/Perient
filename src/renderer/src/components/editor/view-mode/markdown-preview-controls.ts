@@ -3,6 +3,7 @@ import type { MarkdownViewMode, OpenFile } from '@/store/slices/editor/types/ope
 import { keybindingMatchesAction } from '../../../../../shared/keybindings/matching'
 import type { KeybindingOverrides } from '../../../../../shared/keybindings/types'
 import type { EditorToggleValue } from './EditorViewToggle'
+import { isLookFile } from '../../../../../shared/browser/saved-look/look-path'
 import { isSvgFilePath } from '../../../../../shared/file-preview/svg-document'
 import {
   normalizeMarkdownDefaultViewMode,
@@ -17,6 +18,7 @@ const MARKDOWN_EDIT_VIEW_MODES = ['source', 'rich'] as const satisfies readonly 
 const MARKDOWN_DIFF_VIEW_MODES = ['source', 'rich'] as const satisfies readonly MarkdownViewMode[]
 const MERMAID_VIEW_MODES = ['source', 'rich'] as const satisfies readonly MarkdownViewMode[]
 const SVG_VIEW_MODES = ['source', 'rich'] as const satisfies readonly MarkdownViewMode[]
+const LOOK_VIEW_MODES = ['source', 'rich'] as const satisfies readonly MarkdownViewMode[]
 const CSV_VIEW_MODES = ['source', 'rich'] as const satisfies readonly MarkdownViewMode[]
 const NOTEBOOK_VIEW_MODES = ['source', 'rich'] as const satisfies readonly MarkdownViewMode[]
 const NO_VIEW_MODES = [] as const satisfies readonly MarkdownViewMode[]
@@ -63,6 +65,10 @@ export function getMarkdownViewModes(target: MarkdownPreviewTarget): readonly Ma
     return SVG_VIEW_MODES
   }
 
+  if (target.language === 'look' && target.mode === 'edit') {
+    return LOOK_VIEW_MODES
+  }
+
   if ((target.language === 'csv' || target.language === 'tsv') && target.mode === 'edit') {
     return CSV_VIEW_MODES
   }
@@ -74,8 +80,11 @@ export function getMarkdownViewModes(target: MarkdownPreviewTarget): readonly Ma
   return NO_VIEW_MODES
 }
 
-/** The language that picks a file's views; SVG keeps XML highlighting but gains a Preview. */
+/** The language that picks a file's views; SVG and saved looks keep their own highlighting. */
 export function getEditorViewLanguage(filePath: string, language: string): string {
+  if (isLookFile(filePath)) {
+    return 'look'
+  }
   return isSvgFilePath(filePath) ? 'svg' : language
 }
 

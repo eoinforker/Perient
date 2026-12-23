@@ -21,7 +21,7 @@ export function diffReviewLaunchFeedback(
         sent: false,
         message: translate(
           'session.useDiffReviewSendActions.promptNotSent',
-          "The agent started, but the notes weren't sent. Use Copy Notes to paste them."
+          "The agent started, but the notes weren't sent. Copy the notes and paste them."
         )
       }
     case 'sent':

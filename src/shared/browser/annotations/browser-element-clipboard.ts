@@ -1,3 +1,4 @@
+import { elementSourceLabel } from '../element-grab/element-source-label'
 import type { BrowserGrabPayload } from '../element-grab/browser-grab-types'
 import { sliceAtCodeUnitLimit } from '../../text/surrogate-safe-text-slice'
 
@@ -24,7 +25,7 @@ export function formatSingleGrabPayloadAsText(payload: BrowserGrabPayload): stri
   }
   lines.push(`Selector: ${payload.target.selector}`)
   if (payload.target.sourceFile) {
-    lines.push(`Source: ${payload.target.sourceFile}`)
+    lines.push(`Source: ${elementSourceLabel(payload.target)}`)
   }
   if (payload.target.reactComponents) {
     lines.push(`React: ${payload.target.reactComponents}`)
@@ -141,7 +142,7 @@ export function formatGrabPayloadsForClipboard(payloads: readonly BrowserGrabPay
     }
     lines.push(`- Selector: ${target.selector}`)
     if (target.sourceFile) {
-      lines.push(`- Source: ${target.sourceFile}`)
+      lines.push(`- Source: ${elementSourceLabel(target)}`)
     }
     if (target.reactComponents) {
       lines.push(`- React: ${target.reactComponents}`)

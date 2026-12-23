@@ -10,7 +10,6 @@ import {
   probeRepoPackIndexDirectoryCached,
   readRepoPackDirectoryStamp
 } from './repo-pack-index-state'
-export { PACK_INDEX_TIMEOUT_MS } from './repo-pack-index-state'
 import {
   hasActiveGcPid,
   hasActiveMaintenanceLock,

@@ -12,7 +12,6 @@ import { getLiveBrowserUrl } from '../describe-page/live-browser-url-registry'
 import { getBrowserViewportPreset } from '../../../../../shared/browser/guest-lifecycle/browser-viewport-presets'
 import {
   ensureBrowserPageViewport,
-  scrollBrowserPageViewport,
   setBrowserPageViewportPresetSize
 } from '../host-guest/viewport/browser-page-viewport'
 import { isBrowserPagePanePaintable } from '../host-guest/retention/browser-page-paintability'
@@ -40,6 +39,7 @@ import { useBrowserPageWebviewLifecycle } from '../host-guest/use-browser-page-w
 import { useBrowserPageWebviewPartition } from '../host-guest/lifecycle/use-browser-page-webview-partition'
 import { useBrowserPageWebviewUrlSync } from '../navigate/use-browser-page-webview-url-sync'
 import { useBrowserPageZoomFeedback } from '../host-guest/viewport/use-browser-page-zoom-feedback'
+import { useBrowserPageScrollRequests } from '../host-guest/viewport/use-browser-page-scroll-requests'
 import { useBrowserPageViewportScrollReporting } from '../host-guest/viewport/use-browser-page-viewport-scroll-reporting'
 import { BrowserPageDevToolsDock } from '../devtools-dock/BrowserDevToolsDock'
 import { openSshRoutedUrlInSystemBrowser } from '@/lib/workspace-ports/forwarded-url-system-browser-open'
@@ -47,7 +47,8 @@ import { openSystemHttpLink } from '@/lib/browser/navigation/http-link-routing'
 import { useBrowserPageViewportSizeFeedback } from '../host-guest/viewport/use-browser-page-viewport-size-feedback'
 import { useHasFixedPageViewport } from '../host-guest/viewport/browser-page-agent-viewport'
 
-import { PerientStudioPortal, useBrowserPaneStudio } from '@/components/perient/PerientStudioPortal'
+import { useLocalHtmlTextEdit } from '../workspace-doc/use-local-html-text-edit'
+import { StudioPortal, useBrowserPaneStudio } from '@/components/studio/StudioPortal'
 
 export function BrowserPagePane({
   browserTab,
@@ -90,19 +91,7 @@ export function BrowserPagePane({
     pageViewportScroller,
     browserTab.viewportPresetId ?? null
   )
-  useEffect(() => {
-    const subscribe = window.api.ui.onScrollBrowserPage
-    // Main sends these only while a preset or an agent's viewport outsizes the pane.
-    if (!subscribe || !pageViewportScroller) {
-      return
-    }
-    return subscribe((event) => {
-      if (event.browserPageId !== browserTab.id) {
-        return
-      }
-      scrollBrowserPageViewport(browserTab.id, event.deltaX, event.deltaY)
-    })
-  }, [browserTab.id, pageViewportScroller])
+  useBrowserPageScrollRequests(browserTab.id, pageViewportScroller)
   const chromeHeaderRef = useRef<HTMLDivElement | null>(null)
   const webviewRef = useRef<Electron.WebviewTag | null>(null)
   const addressBarInputRef = useRef<HTMLInputElement | null>(null)
@@ -287,6 +276,15 @@ export function BrowserPagePane({
   const currentBrowserUrl = toDisplayUrl(liveBrowserUrl)
   // A file: page in this webview is always this machine's file, even in an SSH workspace.
   const shareableArtifactFile = getShareableBrowserArtifactFile(currentBrowserUrl)
+  const textEdit = useLocalHtmlTextEdit({
+    webviewRef,
+    browserTab,
+    filePath: shareableArtifactFile?.filePath ?? null,
+    toolSwitch,
+    studioOpen: studio.open,
+    documentGeneration,
+    reload: () => reload.reloadWebviewOrRecoverGuest(false)
+  })
   const failureExternalUrl = (external.sshRoutedExternalUrl ?? normalizeExternalBrowserUrl)(
     browserTab.loadError?.validatedUrl ?? currentBrowserUrl
   )
@@ -296,11 +294,10 @@ export function BrowserPagePane({
 
   useEffect(() => {
     const webview = webviewRef.current
-    if (!webview) {
-      return
+    if (webview) {
+      // Why: some Electron builds keep painting a hidden guest layer, so drop it from layout (display:none) instead of just hiding it.
+      webview.style.display = showFailureOverlay ? 'none' : 'flex'
     }
-    // Why: some Electron builds keep painting a hidden guest layer, so drop it from layout (display:none) instead of just hiding it.
-    webview.style.display = showFailureOverlay ? 'none' : 'flex'
   }, [showFailureOverlay])
 
   return (
@@ -352,6 +349,7 @@ export function BrowserPagePane({
         markupStart={async () => toolSwitch.selectTool('draw')}
         markupCancel={toolSwitch.exit}
         shareableArtifactFile={shareableArtifactFile}
+        textEdit={textEdit.control}
         currentBrowserUrl={currentBrowserUrl}
         liveBrowserUrl={liveBrowserUrl}
         resolveOpenExternal={external.resolveOpenExternal}
@@ -369,6 +367,7 @@ export function BrowserPagePane({
               toolSwitch={toolSwitch}
               canPickElements={!isBlankTab && !browserTab.loadError}
               feedbackBadgeRef={zoom.feedbackBadgeRef}
+              showTextEditHint={textEdit.showHint}
               findOpen={findOpen}
               setFindOpen={setFindOpen}
               webviewRef={webviewRef}
@@ -399,7 +398,7 @@ export function BrowserPagePane({
             pageViewport.container
           )
         : null}
-      <PerientStudioPortal
+      <StudioPortal
         studio={studio}
         browserTab={browserTab}
         workspaceId={workspaceId}

@@ -29,6 +29,7 @@ import {
   homeBotsFilterCount,
   MobileHomeBotsBottomBar
 } from './MobileHomeBotsBottomBar'
+import { MobileHomeOffline } from './MobileHomeOffline'
 import { MobileHomeTabEmpty } from './MobileHomeTabEmpty'
 import { MobileHomeTabHeader, useMobileHomeTabTitle } from './MobileHomeTabHeader'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
@@ -180,6 +181,8 @@ export function MobileHomeBotsTab(props: {
       {header}
       {notice.kind === 'empty' ? (
         <MobileHomeTabEmpty icon={Bot} title={notice.title} message={notice.message} />
+      ) : notice.kind === 'offline' ? (
+        <MobileHomeOffline data={data} />
       ) : notice.kind === 'update' && notice.entries.length === 1 && notice.entries[0] ? (
         <HostUpdateNotice
           variant="screen"
@@ -222,6 +225,21 @@ export function MobileHomeBotsTab(props: {
               computers={data.bots.computers}
               onOpen={props.onOpenBot}
             />
+            {notice.kind === 'lines' && notice.empty ? (
+              <MobileHomeTabEmpty
+                icon={Bot}
+                title={t('home.bots.noBotsTitle', 'No bots yet')}
+                message={t(
+                  'home.bots.noBotsBody',
+                  'A bot has a name and a job, and remembers what you tell it.'
+                )}
+                action={
+                  props.onNewBot
+                    ? { label: t('bots.section.newBot', 'New bot'), onPress: props.onNewBot }
+                    : undefined
+                }
+              />
+            ) : null}
             {narrowed ? null : notice.kind === 'waiting' ? (
               <View style={styles.connecting}>
                 <ActivityIndicator size="small" color={colors.textSecondary} />
@@ -263,10 +281,14 @@ function useWhileActive<T>(value: T, active: boolean): T {
 type HomeBotsNotice =
   | { kind: 'waiting' }
   | { kind: 'empty'; title: string; message: string }
+  /** No computer answers, so there is nothing to list or to say per computer. */
+  | { kind: 'offline' }
   /** Every computer is too old to list bots: the update notice for each. */
   | { kind: 'update'; entries: readonly HomeBotsUnavailable[] }
   | {
       kind: 'lines'
+      /** No bot, no share offered and nothing waiting to list one. */
+      empty: boolean
       lines: { key: string; text: string }[]
       /** Computers too old to list bots, each shown as the update notice under the rows. */
       updates: readonly HomeBotsUnavailable[]
@@ -294,14 +316,14 @@ export function homeBotsNotice(
   ) {
     return emptyNotice(only, reasons, t)
   }
-  const lines = [
-    ...(empty ? [{ key: 'no-bots', text: t('bots.list.noBotsYet', 'No bots yet.') }] : []),
-    ...reasons
-      .filter((entry): entry is QuietReason => entry.reason !== 'update')
-      .map((entry) => ({ key: `${entry.reason}:${entry.key}`, text: endLine(entry, t) }))
-  ]
+  if (empty && reasons.length > 0 && reasons.every((entry) => entry.reason === 'unreachable')) {
+    return { kind: 'offline' }
+  }
+  const lines = reasons
+    .filter((entry): entry is QuietReason => entry.reason !== 'update')
+    .map((entry) => ({ key: `${entry.reason}:${entry.key}`, text: endLine(entry, t) }))
   const updates = distinct(reasons.filter((entry) => entry.reason === 'update'))
-  return { kind: 'lines', lines, updates }
+  return { kind: 'lines', empty: empty && bots.listable, lines, updates }
 }
 
 // Two computers that share a name are still two; one computer listed twice is one.

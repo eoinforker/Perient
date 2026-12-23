@@ -1,6 +1,6 @@
 import { nativeImage, type WebContents } from 'electron'
 import type { CapturePaintHold } from '../debugger/guest-paint-hold'
-import type { CaptureRect, CaptureViewport } from './cdp-capture-scale'
+import type { CaptureRect, CaptureViewport, WindowDipSize } from './cdp-capture-scale'
 import {
   captureUntilDrawn,
   measureCaptureViewport,
@@ -18,7 +18,6 @@ import {
 import { stitchScreenshotTilesViaWorker } from './cdp-screenshot-stitch-client'
 import { MAX_STITCH_EDGE_PX, MAX_STITCH_PIXELS } from './cdp-screenshot-stitch-worker-protocol'
 
-export type { FullPageScreenshotResult }
 export const MAX_FULL_PAGE_EDGE_PX = MAX_STITCH_EDGE_PX
 export const MAX_FULL_PAGE_PIXELS = MAX_STITCH_PIXELS
 // Each tile is a capture of its own; keeps a long page in a small pane under the CLI's timeout.
@@ -267,7 +266,9 @@ export async function captureFullPageScreenshot(
   webContents: WebContents,
   format: 'png' | 'jpeg',
   holdPaint: CapturePaintHold,
-  hygiene?: BrowserCaptureHygieneOptions
+  hygiene?: BrowserCaptureHygieneOptions,
+  /** The page's box on screen, when emulation makes the page larger than what is drawn. */
+  pane?: WindowDipSize
 ): Promise<FullPageScreenshotResult> {
   if (webContents.isDestroyed()) {
     throw new Error('WebContents destroyed')
@@ -279,7 +280,7 @@ export async function captureFullPageScreenshot(
   const release = holdPaint()
   try {
     await settleWebContentsForCapture(webContents, hygiene)
-    const viewport = await measureCaptureViewport(webContents)
+    const viewport = await measureCaptureViewport(webContents, SCREENSHOT_TIMEOUT_MS, pane)
     if (!viewport) {
       throw new Error('Unable to determine full-page screenshot bounds')
     }

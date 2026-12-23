@@ -29,9 +29,6 @@ export type BotOthersWork = {
   automationIds: string[]
 }
 
-/** The answer's shape, salvaged by each reader: absent from an older host, which leaves nothing out. */
-export type BotOthersWorkByBot = Readonly<Record<string, BotOthersWork>>
-
 /** What a reader asks of the work it counts. */
 export type BotOthersWorkScope = {
   hasChat: (chatId: string) => boolean

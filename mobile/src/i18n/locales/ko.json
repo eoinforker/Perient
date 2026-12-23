@@ -2194,7 +2194,6 @@
       "unsavedName": "저장되지 않은 이름: {{name}}"
     },
     "nativeScreenRecovery": {
-      "title": "문제가 발생했습니다",
       "tryAgain": "다시 시도",
       "home": "홈"
     },
@@ -3659,8 +3658,7 @@
       "stateClosed": "닫힘",
       "stateDraft": "초안",
       "stateMerged": "병합됨",
-      "stateOpen": "열림",
-      "unavailable": "체크를 사용할 수 없습니다."
+      "stateOpen": "열림"
     },
     "prSidebarCreateEmptyState": {
       "branchRequired": "PR을 만들기 전에 브랜치를 체크아웃하세요.",
@@ -4897,11 +4895,6 @@
       "unavailable": "이 컴퓨터에서는 {{agent}} 채팅을 사용할 수 없습니다.",
       "uncheckable": "Ceruden가 이 터미널에서 실행 중인 항목을 확인하지 못했습니다. 다시 시도하세요.",
       "unconfirmed": "Ceruden가 채팅이 열렸는지 확인하지 못했습니다. 다시 시도하기 전에 탭을 확인하세요."
-    },
-    "textSizeSheet": {
-      "chatTitle": "채팅 텍스트",
-      "size": "크기",
-      "moreChat": "추가 텍스트 설정"
     },
     "terminalToolbar": {
       "directionPad": "방향 패드",
@@ -7221,7 +7214,6 @@
       "unread": "읽지 않음",
       "hideWorkers": "{{workers}} 숨기기",
       "showWorkers": "{{workers}} 표시",
-      "noComputerTitle": "연결된 컴퓨터 없음",
       "showMore": "{{shown}}개 더 보기",
       "remaining": "{{left}}개 남음",
       "showMoreWorkspaces_one": "워크스페이스 {{count}}개 더 보기",
@@ -7943,7 +7935,6 @@
     },
     "section": {
       "title": "Bots",
-      "summary": "{{title}}, 봇 {{total}}개, 확인 필요 {{attention}}개, 읽지 않음 {{unread}}개, 작업 중 {{working}}개",
       "loadingStatus": "Bots 불러오는 중…",
       "loadingShort": "불러오는 중…",
       "newBot": "새 봇",
@@ -10198,7 +10189,6 @@
       "caughtUp": "새 활동이 없습니다",
       "pairComputer": "컴퓨터를 페어링하면 해당 컴퓨터의 활동이 여기에 표시됩니다.",
       "loading": "활동 불러오는 중…",
-      "noComputerBody": "컴퓨터가 연결되면 여기에 활동이 표시됩니다.",
       "noUnread": "읽지 않은 활동이 없습니다",
       "body": "확인이 필요한 에이전트, 완료된 턴, bot의 요청이 여기에 표시됩니다."
     },
@@ -10212,7 +10202,6 @@
     "emptyTitle": "아직 세션이 없습니다",
     "pairComputer": "컴퓨터를 페어링하면 세션이 여기에 표시됩니다.",
     "loading": "세션을 불러오는 중…",
-    "noComputerBody": "컴퓨터가 연결되면 세션이 여기에 표시됩니다.",
     "emptyBody": "에이전트를 시작하면 세션이 여기에 표시됩니다.",
     "segments": {
       "workspaces": "워크스페이스"
@@ -10224,7 +10213,6 @@
     "emptyTitle": "워크스페이스가 없습니다",
     "pairComputer": "컴퓨터를 페어링하면 워크스페이스가 여기에 표시됩니다.",
     "loading": "워크스페이스를 불러오는 중…",
-    "noComputerBody": "컴퓨터가 연결되면 워크스페이스가 여기에 표시됩니다.",
     "filteredTitle": "이 필터와 일치하는 워크스페이스가 없습니다",
     "clearFilters": "필터 지우기",
     "emptyBody": "워크스페이스를 만들면 여기에 표시됩니다.",

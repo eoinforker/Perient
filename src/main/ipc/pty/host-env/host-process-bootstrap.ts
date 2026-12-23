@@ -11,7 +11,7 @@ import {
 } from './host-process-token'
 import { stripInheritedCerudenIdentityEnv } from './inherited-ceruden-identity-env'
 
-export type { HostProcessBootstrap, HostProcessEntryKind }
+export type { HostProcessBootstrap }
 
 /** Call only from host entry bodies, never during module evaluation. */
 export function withHostProcessBootstrap<T>(

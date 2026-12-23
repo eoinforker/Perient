@@ -22,14 +22,7 @@ import type {
   DaemonSpawnerOptions
 } from './daemon-spawner-types'
 
-export type {
-  DaemonConnectionInfo,
-  DaemonEnsureRunningOptions,
-  DaemonLauncher,
-  DaemonPidFile,
-  DaemonProcessHandle,
-  DaemonSpawnerOptions
-}
+export type { DaemonConnectionInfo, DaemonLauncher, DaemonPidFile, DaemonProcessHandle }
 
 export class DaemonSpawner {
   private runtimeDir: string
@@ -259,14 +252,6 @@ export function unlinkOwnedDaemonPidFile(
       return false
     }
   })
-}
-
-/** Claim before checking content so concurrent valid replacements survive cleanup. */
-export function unlinkDaemonPidFileWhen(
-  pidPath: string,
-  matches: (content: string) => boolean
-): boolean {
-  return claimAndUnlinkOwnedFile(pidPath, matches)
 }
 
 export function unlinkOwnedDaemonTokenFile(tokenPath: string, expectedToken: string): boolean {

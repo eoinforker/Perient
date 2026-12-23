@@ -46,7 +46,7 @@
       "tagline": "All your coding agents, working at once.",
       "website": "Ceruden website",
       "sourceCode": "Ceruden source code",
-      "openLinkFailed": "Could not open the link. Try again."
+      "openLinkFailed": "Couldn’t open the link. Try again."
     },
     "appUpdateSettingsRows": {
       "checking": "Checking…",
@@ -69,8 +69,8 @@
       "desktopBrowser": "Ceruden browser on desktop",
       "phoneBrowser": "Phone browser",
       "title": "Browser",
-      "loadFailed": "Could not load browser preferences. Try again.",
-      "saveFailed": "Could not save browser preferences. Try again.",
+      "loadFailed": "Couldn’t load browser preferences. Try again.",
+      "saveFailed": "Couldn’t save browser preferences. Try again.",
       "openLinks": "Open links",
       "askHint": "Pick a browser or copy the link",
       "desktopHint": "Streamed from your computer",
@@ -88,9 +88,9 @@
       "updateAvailable": "Update available"
     },
     "defaultAgentView": {
-      "title": "Default agent view",
-      "chat": "Chat UI",
-      "tui": "TUI",
+      "title": "Open agents as",
+      "chat": "Chat",
+      "tui": "Terminal",
       "chatDescription": "Read formatted messages and code.",
       "tuiDescription": "Control the agent in the terminal."
     },
@@ -114,24 +114,24 @@
       "reset": "Reset text settings"
     },
     "nativeNotificationDeliverySettings": {
-      "loadFailed": "Could not load delivery settings. Reopen this screen to retry.",
-      "saveFailed": "Could not save delivery settings. Try again.",
-      "updateDesktopHint": "Pair an updated host to receive notifications on this phone.",
+      "loadFailed": "Couldn’t load delivery settings. Reopen this screen to retry.",
+      "saveFailed": "Couldn’t save delivery settings. Try again.",
+      "updateDesktopHint": "Update Ceruden on your computer to get notifications on this phone.",
       "needsNewerCeruden": "Notifications on this phone need a newer version."
     },
     "notificationDisplayTest": {
-      "loadFailed": "Could not load paired desktops.",
+      "loadFailed": "Couldn’t load your computers.",
       "pairDesktop": "Pair a desktop and try again.",
       "connectDesktop": "Connect a desktop and try again.",
-      "desktopUnreachable": "Could not reach the desktop. Try again.",
+      "desktopUnreachable": "Couldn’t reach your computer. Try again.",
       "accepted": "Accepted by Ceruden’s push service. Check for the notification.",
       "rateLimited": "Too many notifications. Try again later.",
-      "pushServiceFailed": "Could not send through Ceruden’s push service. Try again.",
+      "pushServiceFailed": "Couldn’t send through Ceruden’s push service. Try again.",
       "hostClockSkew": "The clock on {{host}} is off by {{seconds}} seconds, so Ceruden’s push service refused it. Set its clock to the correct time and try again.",
       "hostClockSkewDuration": "The clock on {{host}} is off by {{duration}}, so Ceruden’s push service refused it. Set its clock to the correct time and try again.",
-      "sendFailed": "Could not send push test.",
-      "troubleReceivingAlerts": "Having trouble receiving alerts?",
-      "description": "Test push delivery, or a local notification when push is unavailable.",
+      "sendFailed": "Couldn’t send the test.",
+      "troubleReceivingAlerts": "Alerts not arriving?",
+      "description": "Sends a test alert to this phone.",
       "sending": "Sending…",
       "sendButton": "Send test notification",
       "troubleshooting": "Troubleshooting",
@@ -140,19 +140,19 @@
       "localScheduled": "{{reason}} Local test scheduled. Check for the notification. This checks display only; it does not verify agent alert delivery.",
       "disabled": "Notifications are turned off in Ceruden. Enable notifications and try again.",
       "osDisabled": "Notifications are turned off in system settings. Allow notifications and try again.",
-      "noToken": "No push token is available on this phone.",
+      "noToken": "This phone isn’t set up for notifications yet.",
       "registrationPending": "Push registration is not ready on this desktop. Try again shortly.",
       "liveFallbackScheduled": "{{reason}} Local test scheduled. Check for the notification. Live alerts are available while Ceruden is running and connected.",
       "needsNewerCeruden": "Push notifications need a newer version."
     },
     "notificationSettingsScreen": {
-      "loadFailed": "Could not load notification settings. Try again.",
-      "saveFailed": "Could not save notification settings. Try again.",
+      "loadFailed": "Couldn’t load notification settings. Try again.",
+      "saveFailed": "Couldn’t save notification settings. Try again.",
       "notificationsBlocked": "Notifications are disabled in system settings.",
       "description": "Get notified on this device when an agent needs your input or finishes a task.",
       "title": "Notifications",
       "enableNotifications": "Enable notifications",
-      "openSettingsFailed": "Could not open system settings. Try again.",
+      "openSettingsFailed": "Couldn’t open system settings. Try again.",
       "openSettings": "Open Settings"
     },
     "pendingCredentialCleanupCard": {
@@ -173,15 +173,15 @@
     "voiceSettingsScreen": {
       "toggleMode": "Toggle",
       "holdMode": "Hold",
-      "loadFailed": "Failed to load voice settings",
-      "updateFailed": "Could not update",
-      "selectModelFailed": "Could not select model",
+      "loadFailed": "Couldn’t load voice settings",
+      "updateFailed": "Couldn’t save that change",
+      "selectModelFailed": "Couldn’t select model",
       "downloadFailed": "Download failed",
       "deleteFailed": "Delete failed",
       "noneSelected": "None selected",
       "title": "Voice",
       "connectDesktop": "Connect to a desktop to manage voice settings.",
-      "loadFailedMessage": "Failed to load voice settings.",
+      "loadFailedMessage": "Couldn’t load voice settings.",
       "autoMode": "Auto",
       "loading": "Loading voice settings…",
       "toggleModeHint": "Tap to start, tap again to stop",
@@ -284,22 +284,22 @@
     "hideDetails": "Hide details",
     "details": "Details",
     "loadError": {
-      "title": "Unable to Load",
+      "title": "Couldn’t load this",
       "generic": "Something went wrong. Try again.",
       "unreachable": "Couldn't reach the desktop. Try again."
     },
     "offline": {
       "waitingFor": "Waiting for {{host}}",
-      "waiting": "Waiting for host",
-      "message": "Check that the host is awake and Ceruden is running.",
+      "waiting": "Waiting for your computer",
+      "message": "Check that it’s awake and Ceruden is running.",
       "reconnect": "Reconnect"
     },
     "noMatch": {
       "title": "No matches",
       "clearSearch": "Clear search"
     },
-    "waitingForHost": "Waiting for host…",
-    "connectingToHost": "Connecting to host…",
+    "waitingForHost": "Waiting for your computer…",
+    "connectingToHost": "Connecting to your computer…",
     "loading": "Loading…"
   },
   "host": {
@@ -378,8 +378,8 @@
       "serverUpdateAnyway": "Update {{server}} anyway?",
       "updateAnyway": "Update anyway",
       "notNow": "Not now",
-      "updateAnywayUncounted": "Ceruden couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals Ceruden’s server runs itself will end.",
-      "updateAnywayCounted": "Terminals are running on this host. They keep running through the update, and their panes reconnect when Ceruden’s server restarts.",
+      "updateAnywayUncounted": "Ceruden couldn’t count the terminals on this computer. The update goes ahead only if none keep running in the background, and any that Ceruden runs itself will end.",
+      "updateAnywayCounted": "Terminals are running on this computer. They keep running through the update and reconnect when Ceruden restarts.",
       "serverUpdatedTo": "{{server}} updated to {{version}}",
       "sshTerminal": "SSH terminal",
       "updateComputerFirst": "Update {{computer}} first",
@@ -400,13 +400,18 @@
       "title": "Update Ceruden on {{host}}"
     },
     "removalRefusal": {
-      "useAppHostList": "Remove this host from the host list in the Ceruden app."
+      "useAppHostList": "Remove this computer from the list in the Ceruden app."
     },
     "routeNotice": {
-      "worktreeMissing": "That workspace no longer exists on this host."
+      "worktreeMissing": "That workspace no longer exists on this computer."
     }
   },
   "app": {
+    "notFound": {
+      "title": "This link doesn’t go anywhere",
+      "message": "It may be old, or it may need a newer Ceruden.",
+      "home": "Go to Home"
+    },
     "mobileOnboarding": {
       "saveChoiceFailed": "Your choice could not be saved. Try again.",
       "notificationSettingsFailed": "Notification settings could not be updated. Try again.",
@@ -482,23 +487,23 @@
       "offline": "Offline",
       "fontAndSize": "Font and size",
       "keyRow": "Key row",
-      "leaveAppFooter": "Timers restore desktop size.",
+      "leaveAppFooter": "Choose when a terminal returns to its size on your computer.",
       "noComputers": "No computers paired yet.",
       "pinchFooter": "Pinch in a terminal to change the size.",
       "reorderKeys": "Reorder keys",
       "doneReordering": "Done reordering",
       "predictiveEchoOff": "Off",
-      "predictiveEchoOffDetail": "Wait for the host to echo every keystroke.",
+      "predictiveEchoOffDetail": "Letters appear once your computer has them.",
       "predictiveEchoAuto": "Auto",
       "predictiveEchoAutoDetail": "Predict typing automatically on high-latency links.",
       "predictiveEchoAlways": "Always",
-      "predictiveEchoAlwaysDetail": "Predict typing once the prompt confirms echo.",
+      "predictiveEchoAlwaysDetail": "Letters appear as you type.",
       "predictiveEchoStyleUnderline": "Underline",
       "predictiveEchoStyleDim": "Dim",
       "predictiveEchoStyleNone": "None",
       "typingHeading": "Typing",
-      "predictiveEchoFooter": "Shows typing before the host replies.",
-      "predictiveEcho": "Predictive local echo",
+      "predictiveEchoFooter": "Show what you type before your computer replies. Helps on slow connections.",
+      "predictiveEcho": "Instant typing",
       "predictiveEchoStyle": "Predicted text style"
     },
     "pairing": {
@@ -535,9 +540,9 @@
   },
   "accounts": {
     "screen": {
-      "invalidSnapshot": "Invalid accounts snapshot from host",
-      "hostNotFound": "Host not found",
-      "switchFailed": "Could not switch account",
+      "invalidSnapshot": "Couldn’t read the accounts on this computer",
+      "hostNotFound": "Computer not found",
+      "switchFailed": "Couldn’t switch account",
       "default": "System default",
       "agentLogin": "Use the agent's own login",
       "sessionWindow": "5h",
@@ -545,7 +550,7 @@
       "title": "Accounts",
       "refreshAccounts": "Refresh accounts",
       "connectingTo": "Connecting to {{name}}…",
-      "connecting": "Connecting to host…",
+      "connecting": "Connecting…",
       "loadingAccounts": "Loading accounts…",
       "manageAccountsHint": "Add or re-authenticate accounts from desktop Settings → Accounts.",
       "useReset": "Use reset",
@@ -617,11 +622,11 @@
       "workspace": "Workspace",
       "project": "Project",
       "all": "All",
-      "waitingForHost": "Waiting for host...",
-      "missingResumeId": "This session is missing a resume id.",
-      "unknownHostPlatform": "Unable to determine host platform.",
+      "waitingForHost": "Waiting for your computer…",
+      "missingResumeId": "This session can’t be resumed.",
+      "unknownHostPlatform": "Couldn’t tell which system this computer runs.",
       "sessionQueued": "Agent session queued.",
-      "resumeFailed": "Failed to resume session.",
+      "resumeFailed": "Couldn’t resume session.",
       "title": "Agent history",
       "refreshSessions": "Refresh agent sessions",
       "placeholder": "Search",
@@ -636,25 +641,25 @@
       "needsNewerCeruden": "Agent history needs a newer version."
     },
     "resumeTarget": {
-      "runtimeUnavailable": "Resume from history is not available in runtime-hosted workspaces.",
-      "differentHost": "This session belongs to a different host. Open a workspace on the same host to resume it.",
+      "runtimeUnavailable": "You can’t resume from history in this workspace.",
+      "differentHost": "This session is on another computer. Open a workspace there to resume it.",
       "openWorkspace": "Open a workspace before resuming a session."
     },
     "sessionCard": {
       "untitledSession": "Untitled session"
     },
     "useAgentHistoryState": {
-      "waitingForHost": "Waiting for host…",
-      "hostUnreachable": "Unable to reach host",
-      "loadFailed": "Unable to load agent sessions"
+      "waitingForHost": "Waiting for your computer…",
+      "hostUnreachable": "Can’t reach this computer",
+      "loadFailed": "Couldn’t load agent sessions"
     },
     "worktreeNavigationActions": {
       "sourceControl": "Source control",
       "agentSessionHistory": "Agent history"
     },
     "resume": {
-      "hostConnectionChanged": "Host connection changed. Retry resume.",
-      "metadataFailed": "Unable to load workspace metadata."
+      "hostConnectionChanged": "The connection changed. Try again.",
+      "metadataFailed": "Couldn’t load workspace metadata."
     },
     "interrupted": {
       "failed": "Couldn't resume the interrupted chats.",
@@ -687,7 +692,7 @@
       "latestStatus": "Latest status",
       "fullTranscript": "Full transcript",
       "noContext": "No session context is available to continue in a new session.",
-      "launchFailed": "Could not start a new session.",
+      "launchFailed": "Couldn’t start a new session.",
       "promptCopied": "Prompt copied. Open the agent to paste it."
     }
   },
@@ -698,8 +703,8 @@
       "sending": "Sending…",
       "sent": "Diagnostics sent",
       "retrySending": "Retry sending",
-      "noEvents": "No connection events yet. Events appear as the app dials this host.",
-      "noHosts": "No paired hosts.",
+      "noEvents": "Nothing yet. Events show up when the app connects.",
+      "noHosts": "No paired computers.",
       "status": {
         "connecting": "Connecting",
         "handshaking": "Securing the connection",
@@ -744,9 +749,9 @@
       "restartDesktop": "Try restarting Ceruden: the companion server starts on launch.",
       "pairAfterUpdate": "After an update, you may need to re-pair via QR code.",
       "wifiSignal": "Check WiFi signal strength on your phone.",
-      "retryHost": "Go back to the host list and tap your host to retry.",
+      "retryHost": "Go back to your computers and tap one to retry.",
       "restartBothApps": "Restart both apps if timeouts persist.",
-      "keepTailscaleOn": "Host addresses like 100.x.x.x or *.ts.net connect through Tailscale, keep it ON.",
+      "keepTailscaleOn": "Addresses like 100.x.x.x or *.ts.net connect through Tailscale. Keep it on.",
       "restartTailscale": "iOS/Android can silently wedge the tunnel: toggle Tailscale off and back on in the Tailscale app.",
       "checkTailnet": "Check the desktop is awake and shows as connected in your tailnet.",
       "updateTailscale": "Update the Tailscale app, recent releases fix reconnect bugs.",
@@ -771,33 +776,33 @@
       "connectionLog": "Connection log"
     },
     "useTroubleshootDiagnostics": {
-      "pairedHosts": "Paired hosts",
+      "pairedHosts": "Paired computers",
       "pairedCount": "{{count}} paired",
       "noPairedHosts": "None: scan a QR to pair",
-      "hostDataFailed": "Could not read host data",
+      "hostDataFailed": "Couldn’t read your paired computers",
       "internet": "Internet",
       "connected": "Connected",
       "unexpectedResponse": "Unexpected response",
       "noConnection": "No connection",
       "reachable": "Reachable at {{endpoint}}",
-      "hosts": "Hosts",
-      "hostTestFailed": "Could not test",
+      "hosts": "Computers",
+      "hostTestFailed": "Couldn’t check",
       "platform": "Platform"
     },
     "webShellUpdateFailureCopy": {
       "failedJustNow": "Last update from {{hostName}} failed just now: {{reason}}{{offered}}. {{outcome}}",
       "failedAgo": "Last update from {{hostName}} failed {{time}} ago: {{reason}}{{offered}}. {{outcome}}",
       "reasonCopy": {
-        "noConnection": "not connected to the host",
+        "noConnection": "not connected to the computer",
         "connectionLost": "the connection dropped",
-        "hostRefused": "the host refused the read",
-        "replyUnreadable": "the host sent a reply this app could not read",
-        "chunkOversize": "a chunk was larger than the host allows",
+        "hostRefused": "the computer refused the read",
+        "replyUnreadable": "the computer sent a reply this app could not read",
+        "chunkOversize": "a chunk was larger than the computer allows",
         "assetOverlong": "an asset was longer than the manifest declares",
         "assetNoProgress": "an asset read made no progress",
         "assetShort": "an asset ended short of its declared size",
         "assetChecksumMismatch": "asset checksum mismatch",
-        "buildChangedMidFetch": "the host's build changed during the download",
+        "buildChangedMidFetch": "the computer's build changed during the download",
         "chunkMisrouted": "a chunk answered the wrong asset or offset",
         "assetEntryChanged": "an asset no longer matched the manifest",
         "rangeUndecodable": "a compressed read could not be decoded",
@@ -806,19 +811,19 @@
         "unrecognisedError": "an unrecognised error"
       },
       "hostCodeCopy": {
-        "unavailable": "the host has no workspace bundle",
-        "buildChanged": "the host's build changed during the download",
-        "assetUnknown": "the host did not recognise an asset",
-        "assetChanged": "an asset changed on the host",
-        "offsetInvalid": "the host refused a read offset",
-        "readLimited": "the host limited concurrent reads"
+        "unavailable": "the computer has no workspace bundle",
+        "buildChanged": "the computer's build changed during the download",
+        "assetUnknown": "the computer did not recognise an asset",
+        "assetChanged": "an asset changed on the computer",
+        "offsetInvalid": "the computer refused a read offset",
+        "readLimited": "the computer limited concurrent reads"
       },
       "wallCopy": {
-        "bundleUnavailable": "the host has no workspace bundle",
+        "bundleUnavailable": "the computer has no workspace bundle",
         "bundleShellTooOld": "this app is too old for the saved bundle",
-        "hostTooOldForBundle": "the host is too old for the saved bundle",
-        "bundleTooOldForHost": "the saved bundle is too old for the host",
-        "pageRouteUnlisted": "the host's workspace does not include this screen",
+        "hostTooOldForBundle": "the computer is too old for the saved bundle",
+        "bundleTooOldForHost": "the saved bundle is too old for the computer",
+        "pageRouteUnlisted": "the computer's workspace does not include this screen",
         "pageRouteGrantMissing": "this screen needs a newer app"
       },
       "openedCached": "Fell back to the saved version.",
@@ -828,7 +833,7 @@
       "nativeRoute": "Showed the native screen.",
       "routeUnavailable": "Showed that the screen is not available.",
       "failed": "Showed the failure screen.",
-      "waiting": "Waited for the host.",
+      "waiting": "Waited for your computer.",
       "offeredGeneration": " (generation {{generation}})"
     },
     "analysis": {
@@ -844,18 +849,18 @@
       "keepOpenRetryAuto": "Keep Ceruden open; recovery should retry automatically.",
       "suspendedDial": "Connection deadline delivery was delayed; the app may have been suspended.",
       "suspendedDialNextStep": "Ceruden is re-dialing to check the connection. Keep the app open while it retries.",
-      "connectedHost": "The connected host",
+      "connectedHost": "The connected computer",
       "livenessTimeout": "{{path}} stopped answering authenticated health checks.",
       "livenessTimeoutNextStep": "Ceruden closed the stale session and started recovery.",
       "relaySessionFailed": "The active Relay session closed unexpectedly.",
       "relaySessionFailedNextStep": "Ceruden started Relay recovery; the event history includes the cell close reason.",
       "authRejected": "The desktop rejected this device during authentication.",
       "authRejectedNextStep": "Confirm the device is still paired; pair it again if the rejection repeats.",
-      "tailscaleTimeout": "The saved Tailscale endpoint did not answer before the connection timeout.",
-      "directTimeout": "The saved direct endpoint did not answer before the connection timeout.",
+      "tailscaleTimeout": "Your computer didn’t answer in time at its Tailscale address.",
+      "directTimeout": "Your computer didn’t answer in time at its saved address.",
       "relayRecoveryInProgress": "Relay recovery is in progress; keep Ceruden open while it retries.",
       "checkNetworkAndDesktop": "Check the local/VPN network and confirm the desktop is awake.",
-      "handshakeTimeout": "The endpoint opened, but the encrypted Ceruden handshake did not finish.",
+      "handshakeTimeout": "Your computer answered, but the secure connection didn’t finish.",
       "handshakeTimeoutNextStep": "Confirm the desktop is running a compatible Ceruden version and retry.",
       "relayPending": "Relay recovery is selected, but no more specific failure is recorded yet.",
       "relayPendingNextStep": "Keep this page open while the next recovery event is recorded.",
@@ -863,7 +868,7 @@
       "unknownNextStep": "Run diagnostics and copy the report again after the next connection attempt.",
       "pathTailscaleDirect": "Tailscale/direct",
       "pathLanDirect": "LAN/direct",
-      "relayHostOffline": "Relay answered, but the desktop is not connected to it (close code {{code}}, host offline).",
+      "relayHostOffline": "Relay answered, but your computer is not connected to it (close code {{code}}).",
       "relayHostOfflineNextStep": "Check the desktop is awake, Ceruden is running, and it is signed in to Ceruden Cloud.",
       "relayCredentialRefused": "Relay refused this device’s relay credential (close code {{code}}).",
       "relayCredentialRefusedNextStep": "Connect once on the desktop's network to refresh Relay access, or re-pair.",
@@ -875,9 +880,9 @@
       "relayDialBeforeCell": "The Relay dial failed before the cell answered."
     },
     "hostReachability": {
-      "invalidEndpoint": "invalid endpoint",
-      "cannotReachTailscale": "Cannot reach {{host}}. Check Tailscale",
-      "cannotReach": "Cannot reach {{host}}"
+      "invalidEndpoint": "invalid address",
+      "cannotReachTailscale": "Can’t reach {{host}}. Check Tailscale",
+      "cannotReach": "Can’t reach {{host}}"
     }
   },
   "dictation": {
@@ -889,10 +894,10 @@
       "repairRequired": "Re-pair this phone with the computer to use dictation.",
       "sessionLost": "Dictation lost its connection to the computer. Try again.",
       "desktopUpdateRequired": "Update the paired desktop Ceruden app to use mobile voice settings.",
-      "loadFailed": "Failed to load dictation models",
-      "downloadFailed": "Failed to start download",
-      "deleteFailed": "Failed to delete model",
-      "updateFailed": "Failed to update dictation settings",
+      "loadFailed": "Couldn’t load dictation models",
+      "downloadFailed": "Couldn’t start download",
+      "deleteFailed": "Couldn’t delete model",
+      "updateFailed": "Couldn’t update dictation settings",
       "cloudModelNeedsKey": "Needs an OpenAI key",
       "openAiCompatibleLabel": "OpenAI-compatible",
       "inUseNeedsUpdate": "Dictation is already in use on another device. {{update}} to dictate from both.",
@@ -969,7 +974,7 @@
       "computersHeading": "Computers"
     },
     "screen": {
-      "pairingCheckFailed": "Could not check pairing",
+      "pairingCheckFailed": "Couldn’t check pairing",
       "tryAgain": "Please try again.",
       "removeComputerFailed": "Couldn’t remove computer",
       "sameNetworkOnly": "Connects on the same Wi-Fi or Tailscale. To connect from anywhere, sign in to Ceruden on your computer and pair again.",
@@ -984,7 +989,7 @@
     },
     "stats": {
       "heading": "Your stats",
-      "agentsSpawned": "Agents spawned",
+      "agentsSpawned": "Agents started",
       "agentTime": "Agent time",
       "prsCreated": "PRs created",
       "days": "{{days}}d",
@@ -1028,7 +1033,8 @@
     "activeAgents": {
       "heading": "Active",
       "nothingRunning": "Nothing running",
-      "seeAll": "See all agents"
+      "seeAll": "See all agents",
+      "start": "Start an agent"
     },
     "bots": {
       "noBotsTitle": "No bots yet",
@@ -1055,7 +1061,8 @@
       "filterPausedLabel": "Show paused bots",
       "clearSearchAndFilters": "Clear search and filters",
       "newGroupOn": "New group on",
-      "new": "New bot or group"
+      "new": "New bot or group",
+      "noBotsBody": "A bot has a name and a job, and remembers what you tell it."
     },
     "computers": {
       "pairComputer": "Pair a computer"
@@ -1091,7 +1098,7 @@
       "hostsChanged": "Connected computers changed. Try again.",
       "inMore": "In More",
       "reorderExplainer": "Drag to reorder. The top 3 show in your tab bar.",
-      "saveFailed": "Could not save tab order. Previous order restored.",
+      "saveFailed": "Couldn’t save tab order. Previous order restored.",
       "resetOrder": "Reset"
     },
     "welcome": {
@@ -1103,11 +1110,11 @@
   },
   "hooks": {
     "dictationDesktopStart": {
-      "recordingFailed": "Failed to start microphone recording"
+      "recordingFailed": "Couldn’t start microphone recording"
     },
     "useMobileDictation": {
       "microphonePermissionDenied": "Microphone permission denied",
-      "microphoneInitFailed": "Failed to initialize microphone",
+      "microphoneInitFailed": "Couldn’t initialize microphone",
       "noSpeech": "No speech detected.",
       "microphoneInterrupted": "Voice dictation stopped because the microphone was interrupted. Try again.",
       "inputClosed": "Voice dictation stopped because this session is no longer accepting input. Try again.",
@@ -1162,9 +1169,9 @@
       "unpin": "Unpin",
       "pin": "Pin",
       "rename": "Rename",
-      "removeHost": "Remove Host",
+      "removeHost": "Remove computer",
       "removeHostMessage": "Remove \"{{name}}\"? You can re-pair later.",
-      "deleteFailed": "Failed to delete \"{{name}}\"",
+      "deleteFailed": "Couldn’t delete \"{{name}}\"",
       "markRead": "Mark as read",
       "markUnread": "Mark as unread",
       "muteNotifications": "Mute notifications",
@@ -1175,7 +1182,7 @@
       "handOffToBot": "To a bot"
     },
     "workspaceRenameSheet": {
-      "title": "Rename Workspace",
+      "title": "Rename workspace",
       "emptyUsesBranch": "Leave empty to use the branch name.",
       "emptyUsesFolder": "Leave empty to use the folder name.",
       "failed": "Couldn't rename the workspace. {{reason}}"
@@ -1184,9 +1191,9 @@
       "merged": "Merged",
       "closed": "Closed",
       "draft": "Draft",
-      "checksPassing": "Checks: Passing",
-      "checksFailing": "Checks: Failing",
-      "checksPending": "Checks: Pending",
+      "checksPassing": "Checks: passing",
+      "checksFailing": "Checks: failing",
+      "checksPending": "Checks: pending",
       "createdFromCli": "Created from Ceruden CLI",
       "createdByNamedAutomation": "Created by automation “{{name}}”",
       "createdByAutomation": "Created by automation",
@@ -1200,7 +1207,7 @@
       "pr": "PR",
       "project": "Project",
       "name": "Name",
-      "agentActivitySort": "Agent Activity",
+      "agentActivitySort": "Agent activity",
       "recent": "Recent",
       "manual": "Manual",
       "agentActivitySortDescription": "Agents that need attention, then most recent activity.",
@@ -1218,7 +1225,7 @@
       "notes": "Notes",
       "ports": "Ports",
       "agentActivity": "Agent activity",
-      "host": "Host",
+      "host": "Computer",
       "githubIssues": "GitHub issues",
       "linearIssues": "Linear issues",
       "jiraIssues": "Jira issues",
@@ -1226,7 +1233,7 @@
       "branchFolderPath": "Branch / folder path",
       "branchName": "Branch name",
       "selectedCount": "{{count}} of {{total}}",
-      "allHosts": "All hosts",
+      "allHosts": "All computers",
       "allProjects": "All projects",
       "searchProjectsPlaceholder": "Search projects…",
       "searchProjects": "Search projects",
@@ -1270,11 +1277,11 @@
       "newWorkspace": "New workspace"
     },
     "identity": {
-      "hostNotFound": "Host not found"
+      "hostNotFound": "Computer not found"
     },
     "serverOwnPairing": {
       "updateDesktop": "Update Ceruden on {{desktop}} to keep {{server}} reachable.",
-      "failed": "Could not reach {{server}}. Try again while {{desktop}} is awake.",
+      "failed": "Couldn’t reach {{server}}. Try again while {{desktop}} is awake.",
       "thisServer": "this server",
       "keepReachable": "Keep {{server}} reachable",
       "evenWhenAsleep": "Even when {{desktop}} sleeps"
@@ -1283,10 +1290,10 @@
       "desktopRejected": "The desktop did not take that change."
     },
     "worktreeActions": {
-      "removeHostFailed": "Could not remove host. Please try again."
+      "removeHostFailed": "Couldn’t remove this computer. Try again."
     },
     "worktreeDelete": {
-      "trustArchiveScriptFailed": "Failed to trust archive script."
+      "trustArchiveScriptFailed": "Couldn’t trust archive script."
     }
   },
   "webShell": {
@@ -1294,15 +1301,15 @@
       "isolationUnavailable": "This device's WebView is too old to open the workspace safely.",
       "isolationUnavailableAndroid": "Ceruden needs Android System WebView or Chrome 99 or newer. Update it from the Play Store, or pick a newer one in Developer options > WebView implementation.",
       "webViewInUse": "This device has {{name}} {{version}}.",
-      "downloadFailed": "The latest app could not be downloaded from this host.",
-      "hostProfileUnreadable": "Could not read this host on your device. Try again.",
-      "statusUnreadable": "Could not read this host's status. Go back and reopen it.",
+      "downloadFailed": "Couldn’t download the latest version from this computer.",
+      "hostProfileUnreadable": "Couldn’t read this computer’s details on your phone. Try again.",
+      "statusUnreadable": "Couldn’t read this computer’s status. Go back and open it again.",
       "renderProcessGone": "The workspace stopped responding.",
       "documentLoadFailed": "The downloaded app could not be opened.",
       "tryAgain": "Try again",
-      "connectToDownload": "Connect to this host to download the latest app",
+      "connectToDownload": "Connect to this computer to get the latest version",
       "openingWorkspace": "Opening workspace",
-      "checkingHost": "Checking host",
+      "checkingHost": "Checking your computer",
       "downloadingLatestApp": "Downloading the latest app",
       "downloadProgressFromHost": "from {{host}} · {{progress}}",
       "sameBuildFailed": "Your computer is still serving the same app build. Update Ceruden on your computer or check diagnostics.",
@@ -1336,14 +1343,14 @@
   },
   "navigation": {
     "hostStackScreens": {
-      "host": "Host",
+      "host": "Computer",
       "accounts": "Accounts",
       "tasks": "Tasks",
       "terminal": "Terminal",
       "sourceControl": "Source Control",
       "agentSessionHistory": "Agent history",
       "changes": "Changes",
-      "pullRequest": "Pull Request",
+      "pullRequest": "Pull request",
       "workspace": "Workspace",
       "automations": "Automations",
       "mcpServers": "MCP servers",
@@ -1398,8 +1405,8 @@
       "relayUnreachable": "Can't reach Relay",
       "checkConnection": "Check your connection",
       "tailscaleHint": "check Tailscale",
-      "hostFallback": "Host",
-      "pairingInvalid": "Pairing invalid: re-pair with your desktop",
+      "hostFallback": "Computer",
+      "pairingInvalid": "Pairing no longer works. Pair again from your computer.",
       "connected": "Connected",
       "relayConnectFailed": "Can't connect via Relay",
       "connectingViaRelay": "Connecting via Relay…",
@@ -1411,11 +1418,11 @@
       "labelWithHint": "{{label}}, {{hint}}"
     },
     "hostEndpoint": {
-      "addressRequired": "Enter a host address.",
+      "addressRequired": "Enter an address.",
       "invalidPort": "Port must be 1–65535.",
-      "invalidScheme": "Use ws:// or wss:// (or host:port).",
+      "invalidScheme": "Use ws:// or wss://, or just address:port.",
       "invalidAddress": "Not a valid address.",
-      "pathOrQueryNotAllowed": "Host must not include a path or query.",
+      "pathOrQueryNotAllowed": "Remove everything after the port.",
       "invalidHostname": "Not a valid hostname.",
       "hostnameRequired": "Missing hostname."
     },
@@ -1469,7 +1476,7 @@
       "empty": "No workspaces",
       "tapPlusToStart": "Tap + to start one",
       "reopen": "Reopen to update",
-      "reopenDetail": "This host lists workspaces in a way this page does not know yet.",
+      "reopenDetail": "This app doesn’t know how this computer lists its workspaces yet.",
       "loading": "Loading workspaces…"
     },
     "desktopWslHostNotice": {
@@ -1496,7 +1503,7 @@
   },
   "components": {
     "agentLaunchNotice": {
-      "statusUnreadable": "Could not read this host's status. Retrying…",
+      "statusUnreadable": "Couldn’t read this computer’s status. Retrying…",
       "copyFailed": "Couldn't copy",
       "copyPrompt": "Copy prompt"
     },
@@ -1548,7 +1555,7 @@
       "moveDown": "Move down"
     },
     "hostProtocolGate": {
-      "checkingCompatibility": "Checking host compatibility"
+      "checkingCompatibility": "Checking your computer’s version"
     },
     "hostRouteNoticeBanner": {
       "dismissNotice": "Dismiss notice"
@@ -1564,10 +1571,10 @@
       "needsNewerCeruden": "Jira needs a newer version."
     },
     "dictationSetupSheet": {
-      "loadFailed": "Failed to load",
+      "loadFailed": "Couldn’t load voice models",
       "downloadFailed": "Download failed",
-      "selectFailed": "Could not select model",
-      "updateFailed": "Could not update",
+      "selectFailed": "Couldn’t select model",
+      "updateFailed": "Couldn’t save that change",
       "modelSize": "{{size}} MB",
       "modelProgress": "{{details}} · {{progress}}%",
       "modelExtracting": "{{details}} · extracting…",
@@ -1584,15 +1591,15 @@
     },
     "diffReviewBody": {
       "loadingReview": "Loading review...",
-      "reviewUnavailable": "Review Unavailable",
-      "loadFailed": "Unable to Load Review",
-      "noReviewableChanges": "No Reviewable Changes",
+      "reviewUnavailable": "Review unavailable",
+      "loadFailed": "Couldn’t load this review",
+      "noReviewableChanges": "No reviewable changes",
       "loadingDiff": "Loading diff...",
       "diffTruncated": "Diff truncated for mobile preview.",
-      "binaryDiff": "Binary Diff",
-      "diffTooLarge": "Diff Too Large",
-      "deletedFile": "Deleted File",
-      "diffUnavailable": "Diff Unavailable",
+      "binaryDiff": "Binary diff",
+      "diffTooLarge": "Diff too large",
+      "deletedFile": "Deleted file",
+      "diffUnavailable": "Diff unavailable",
       "binaryMessage": "This file cannot be rendered as text on mobile.",
       "tooLargeMessage": "This diff is too large for the mobile preview.",
       "deletedMessage": "This file was deleted. Add a file note or mark it reviewed.",
@@ -1603,18 +1610,18 @@
       "allStaged": "Everything is staged"
     },
     "diffReviewDrawers": {
-      "discardTitle": "Discard File",
+      "discardTitle": "Discard file",
       "discardMessage": "Discard changes to \"{{filePath}}\"? This cannot be undone.",
       "discard": "Discard",
-      "sendNotes": "Send Notes",
+      "sendNotes": "Send notes",
       "terminalLabel": "{{title}} ({{id}})",
       "terminal": "Terminal",
-      "newAgentSession": "New Agent Session",
-      "statusUnreadable": "Could not read this host's status. Retrying…",
+      "newAgentSession": "New agent session",
+      "statusUnreadable": "Couldn’t read this computer’s status. Retrying…",
       "copyNotes": "Copy notes",
-      "sendUnsentNotes": "Send Unsent Notes",
-      "clearSentNotes": "Clear Sent Notes",
-      "openInSession": "Open in Session",
+      "sendUnsentNotes": "Send unsent notes",
+      "clearSentNotes": "Clear sent notes",
+      "openInSession": "Open in session",
       "loadingSessions": "Loading agent sessions...",
       "unsentNotes_one": "{{count}} unsent note",
       "unsentNotes_other": "{{count}} unsent notes",
@@ -1629,8 +1636,8 @@
       "notes_other": "{{count}} notes",
       "allViewedTitle": "All files viewed",
       "unstageFile": "Unstage",
-      "addFileNote": "Add File Note",
-      "pullRequest": "Pull Request",
+      "addFileNote": "Add file note",
+      "pullRequest": "Pull request",
       "discardChanges": "Discard changes",
       "rangeLine": "Line {{line}}",
       "rangeLines": "Lines {{startLine}}–{{line}}",
@@ -1640,7 +1647,7 @@
       "agentInWorkspace": "{{agent}} in this workspace",
       "anAgentInWorkspace": "Agent in this workspace",
       "gitHubOnPr": "GitHub, on PR #{{number}}",
-      "mergeRequest": "Merge Request"
+      "mergeRequest": "Merge request"
     },
     "diffReviewFileSummary": {
       "changed": "Changed",
@@ -1680,7 +1687,7 @@
     },
     "hostCard": {
       "worktreeAccessibilitySummary": "{{summary}}, {{activeCount}} active",
-      "pairingInvalid": "Pairing invalid",
+      "pairingInvalid": "Pair again",
       "pairingTemporarilyUnavailable": "Pairing temporarily unavailable",
       "unlockHint": "Unlock your phone, then tap to retry",
       "openHost": "Open {{title}}",
@@ -1742,7 +1749,7 @@
       "skip": "Skip",
       "runSetup": "Run setup",
       "startAgentAfterSetup": "Start agent after setup",
-      "waitForSetupSaveFailed": "Failed to save setup startup behavior."
+      "waitForSetupSaveFailed": "Couldn’t save that choice."
     },
     "newWorkspaceSshConnectionField": {
       "label": "SSH Connection",
@@ -1787,21 +1794,21 @@
     "protocolBlockScreen": {
       "updateMobileTitle": "Update Ceruden Mobile",
       "refreshWorkspaceTitle": "Refresh the mobile workspace",
-      "refreshWorkspaceBody": "The workspace cached for this host is older than the host expects. Reconnect to this host to download the current one.",
+      "refreshWorkspaceBody": "The copy saved on this phone is out of date. Reconnect to this computer to get the current one.",
       "desktopUpdateFeature": "This phone needs a newer Ceruden there. On the computer, open Ceruden and check for updates.",
-      "mobileTooOldAppStore": "This host needs a newer Ceruden Mobile app. Update Ceruden Mobile from the App Store, then try this host again.",
-      "mobileTooOldGooglePlay": "This host needs a newer Ceruden Mobile app. Update Ceruden Mobile from Google Play, then try this host again.",
-      "mobileTooOldGitHubReleases": "This host needs a newer Ceruden Mobile app. Update Ceruden Mobile from GitHub Releases, then try this host again.",
-      "workspaceNeedsUpdateAppStore": "This host's mobile workspace needs a newer Ceruden Mobile app. Update Ceruden Mobile from the App Store, then try this host again.",
-      "workspaceNeedsUpdateGooglePlay": "This host's mobile workspace needs a newer Ceruden Mobile app. Update Ceruden Mobile from Google Play, then try this host again.",
-      "workspaceNeedsUpdateGitHubReleases": "This host's mobile workspace needs a newer Ceruden Mobile app. Update Ceruden Mobile from GitHub Releases, then try this host again.",
+      "mobileTooOldAppStore": "This computer runs a newer Ceruden than this phone. Update the app from the App Store, then try again.",
+      "mobileTooOldGooglePlay": "This computer runs a newer Ceruden than this phone. Update the app from Google Play, then try again.",
+      "mobileTooOldGitHubReleases": "This computer runs a newer Ceruden than this phone. Update the app from GitHub Releases, then try again.",
+      "workspaceNeedsUpdateAppStore": "This computer’s workspace needs a newer app. Update it from the App Store, then try again.",
+      "workspaceNeedsUpdateGooglePlay": "This computer’s workspace needs a newer app. Update it from Google Play, then try again.",
+      "workspaceNeedsUpdateGitHubReleases": "This computer’s workspace needs a newer app. Update it from GitHub Releases, then try again.",
       "openAppStore": "Open App Store",
       "openGooglePlay": "Open Google Play",
       "openGitHubReleases": "Open GitHub Releases",
       "getVersion": "Get Ceruden {{version}}",
-      "refreshRecoveryNote": "If this message stays, remove this host and pair it again.",
-      "updateRecoveryNote": "Already updated? Go back to Hosts and refresh the connection. If this message stays, remove this host and pair it again.",
-      "backToHosts": "Back to hosts"
+      "refreshRecoveryNote": "Still here? Remove this computer and pair it again.",
+      "updateRecoveryNote": "Already updated? Go back to your computers and refresh. Still here? Remove this computer and pair it again.",
+      "backToHosts": "Back to computers"
     },
     "setupHookTrustDrawer": {
       "scriptChangedTitle": "{{repoName}}'s setup script changed",
@@ -1894,7 +1901,7 @@
       "unsavedName": "Unsaved name: {{name}}"
     },
     "accountsSnapshot": {
-      "invalidSnapshot": "Invalid accounts snapshot from host"
+      "invalidSnapshot": "Couldn’t read the accounts on this computer"
     },
     "codexResetCredit": {
       "available_one": "{{count}} reset available",
@@ -1906,7 +1913,7 @@
       "nothingToResetMessage": "No eligible Codex rate-limit window is exhausted.",
       "noResetTitle": "No reset available",
       "noResetMessage": "This account has no earned reset credits available.",
-      "invalidResponse": "Invalid reset response from host",
+      "invalidResponse": "Couldn’t read the reset reply. Try again.",
       "expiryNowSingle": "Expires now",
       "expiryNowMultiple": "Next expires now",
       "expiryMinutesSingle": "Expires in {{minutes}}m",
@@ -1946,23 +1953,24 @@
       "blankTerminal": "Blank terminal"
     },
     "useCodexResetCreditAction": {
-      "hostAccount": "{{identity}} on the host",
-      "hostAccountConfirmMessage": "This spends one earned reset for {{identity}} on the host and immediately resets eligible rate-limit windows.",
-      "hostSelectedAccount": "the selected managed account on the host",
-      "hostSelectedAccountConfirmMessage": "This spends one earned reset for the selected managed account on the host and immediately resets eligible rate-limit windows.",
+      "hostAccount": "{{identity}} on this computer",
+      "hostAccountConfirmMessage": "This spends one earned reset for {{identity}} on your computer and immediately resets eligible rate-limit windows.",
+      "hostSelectedAccount": "the selected managed account on your computer",
+      "hostSelectedAccountConfirmMessage": "This spends one earned reset for the selected managed account on your computer and immediately resets eligible rate-limit windows.",
       "wslAccount": "{{identity}} on WSL {{distro}}",
       "wslAccountConfirmMessage": "This spends one earned reset for {{identity}} on WSL {{distro}} and immediately resets eligible rate-limit windows.",
       "wslSelectedAccount": "the selected managed account on WSL {{distro}}",
       "wslSelectedAccountConfirmMessage": "This spends one earned reset for the selected managed account on WSL {{distro}} and immediately resets eligible rate-limit windows.",
       "detailsChanged": "Reset details changed",
-      "detailsChangedMessage": "The account or reset offer changed before the host contacted Codex. Review the updated details, then confirm again.",
-      "resetFailed": "Could not reset rate limits",
+      "detailsChangedMessage": "The account or reset offer changed before your computer contacted Codex. Review the updated details, then confirm again.",
+      "resetFailed": "Couldn’t reset rate limits",
       "confirmTitle": "Use a rate-limit reset?"
     },
     "nativeScreenRecovery": {
-      "title": "Something went wrong",
       "tryAgain": "Try again",
-      "home": "Home"
+      "home": "Home",
+      "stopped": "This screen stopped working",
+      "message": "Your computer and its agents aren’t affected."
     },
     "pullDownMenu": {
       "close": "Close menu"
@@ -1974,7 +1982,7 @@
       "close": "Close"
     },
     "svgPreview": {
-      "drawFailed": "Unable to draw this SVG",
+      "drawFailed": "Couldn’t draw this SVG",
       "label": "{{title}} drawing",
       "previewDrawing": "Preview drawing",
       "viewSource": "View SVG source"
@@ -2252,7 +2260,7 @@
       "supportedRemoteRequired": "This tab needs a GitHub or GitLab remote to show review details. For other supported hosts, create a review from Changes and open it in your browser."
     },
     "prActionsSection": {
-      "unlinkFailed": "Failed to unlink pull request.",
+      "unlinkFailed": "Couldn’t unlink pull request.",
       "mergeConfirmTitle": "Merge pull request?",
       "mergeButton": "Merge",
       "closeConfirmTitle": "Close pull request?",
@@ -2304,14 +2312,14 @@
     "commentsSection": {
       "noComments": "No comments yet.",
       "description": "Description",
-      "descriptionLoadFailed": "Could not load description. Tap refresh to try again.",
+      "descriptionLoadFailed": "Couldn’t load description. Tap refresh to try again.",
       "noDescription": "No description provided.",
       "title": "Comments",
       "showMore": "Show {{count}} more",
       "comment": "Comment",
       "resolvedThreadSingle": "Resolved thread by {{author}}",
       "resolvedThreadCount": "Resolved thread by {{author}} ({{count}})",
-      "commentsLoadFailedRetry": "Could not load comments."
+      "commentsLoadFailedRetry": "Couldn’t load comments."
     },
     "reviewersSection": {
       "requested": "Requested",
@@ -2322,7 +2330,7 @@
       "pending": "Pending",
       "reviewed": "Reviewed",
       "title": "Reviewers",
-      "loadFailed": "Could not load reviewers. Tap refresh to try again.",
+      "loadFailed": "Couldn’t load reviewers. Tap refresh to try again.",
       "noReviewers": "No reviewers requested",
       "removeReviewer": "Remove {{login}}"
     },
@@ -2340,7 +2348,7 @@
       "linkExistingMergeRequest": "Link merge request"
     },
     "reviewerPickerDrawer": {
-      "loadFailed": "Failed to load people",
+      "loadFailed": "Couldn’t load people",
       "noMatches": "No matching people"
     },
     "markdownBlocks": {
@@ -2415,7 +2423,6 @@
       "passed_other": "{{count}} passed",
       "neutral_one": "{{count}} neutral",
       "neutral_other": "{{count}} neutral",
-      "unavailable": "Checks unavailable",
       "stateOpen": "Open",
       "stateMerged": "Merged",
       "stateDraft": "Draft",
@@ -2492,7 +2499,7 @@
       "failedAfter": "Failed after {{duration}}",
       "failed": "Failed",
       "checkActions": "More for {{name}}",
-      "copyErrorFailed": "Could not copy the error.",
+      "copyErrorFailed": "Couldn’t copy the error.",
       "durationSeconds": "{{seconds}}s",
       "durationMinutes": "{{minutes}}m {{seconds}}s",
       "durationHours": "{{hours}}h {{minutes}}m",
@@ -2614,7 +2621,7 @@
       "mergeConfirmMessage": "This will merge !{{number}} into its base branch."
     },
     "gitlabActions": {
-      "reviewerIdMissing": "Unable to resolve GitLab reviewer user ID.",
+      "reviewerIdMissing": "Couldn’t resolve GitLab reviewer user ID.",
       "autoMergeUnsupported": "Auto-merge is not available for GitLab merge requests.",
       "markDraftUnsupported": "Marking as draft is not supported for GitLab merge requests.",
       "noRetryableJobs": "No retryable failed GitLab jobs found.",
@@ -2681,14 +2688,14 @@
       "typingFailed": "Typing didn't reach the page"
     },
     "stream": {
-      "updateApp": "Update the Ceruden app to stream browser tabs here.",
-      "hostCannotStream": "This host can't stream browser tabs here.",
+      "updateApp": "Update Ceruden to see browser tabs here.",
+      "hostCannotStream": "This computer can’t show browser tabs here.",
       "checking": "Checking desktop browser streaming support.",
       "pageUnavailable": "Browser page is not available yet.",
-      "timedOut": "Browser stream timed out.",
-      "stopped": "Stream stopped",
+      "timedOut": "The browser took too long to answer.",
+      "stopped": "Browser paused",
       "dialogTitle": "Browser dialog",
-      "failed": "Browser stream failed."
+      "failed": "Couldn’t show the browser."
     },
     "loadFailure": {
       "retry": "Retry",
@@ -2706,8 +2713,8 @@
       "thisAddress": "this address"
     },
     "pagePrompt": {
-      "downloadStarted": "Downloading to {{path}} on the host",
-      "downloadSaved": "Saved to {{path}} on the host",
+      "downloadStarted": "Downloading to {{path}} on your computer",
+      "downloadSaved": "Saved to {{path}} on your computer",
       "downloadCanceled": "Download canceled.",
       "downloadFailed": "Couldn't finish the download.",
       "answerFailed": "That answer did not reach the page.",
@@ -2724,7 +2731,7 @@
         "idleDetection": "Know when someone is actively using the computer",
         "localNetwork": "Access apps on the computer and devices on its local network"
       },
-      "fileTitle": "All local files in this browser share these permissions on the host computer",
+      "fileTitle": "All local files in this browser share these permissions on the computer",
       "permissionTitle": "On the computer running this page, {{site}} wants to:",
       "block": "Block",
       "allow": "Allow",
@@ -2753,7 +2760,7 @@
   },
   "files": {
     "fileExplorerPanel": {
-      "loadFailed": "Unable to load files",
+      "loadFailed": "Couldn’t load files",
       "closeFiles": "Close files",
       "backToSession": "Back to session",
       "title": "Files",
@@ -2773,12 +2780,12 @@
       "sourceMode": "Source"
     },
     "fileMediaPreview": {
-      "loadFailed": "Unable to load media",
+      "loadFailed": "Couldn’t load media",
       "downloading": "Downloading {{bytes}} of {{total}}",
       "loading": "Loading media...",
       "needsNewerCeruden": "Previewing media needs a newer version.",
       "updateRequired": "Update Ceruden Mobile to play media in this workspace",
-      "unsupportedCodec": "Unable to play this media file. Its codec may not be supported on this device.",
+      "unsupportedCodec": "This phone can’t play this kind of file.",
       "changed": "File changed during download. Retry the preview"
     },
     "filePreviewBody": {
@@ -2799,13 +2806,13 @@
     "filePreviewScreen": {
       "fileActions": "More file actions",
       "loading": "Loading preview...",
-      "loadFailed": "Unable to load preview",
+      "loadFailed": "Couldn’t load preview",
       "title": "Preview",
-      "saveFailed": "Unable to save file",
+      "saveFailed": "Couldn’t save file",
       "backToFiles": "Back to files",
       "saveArtifact": "Save terminal artifact",
       "fileTitle": "File",
-      "openFailed": "Unable to open file",
+      "openFailed": "Couldn’t open file",
       "discardTitle": "Discard changes?",
       "discardMessage": "Unsaved edits will be lost.",
       "discardMessageSaving": "The save in progress may not finish. Unsaved edits will be lost.",
@@ -2830,13 +2837,13 @@
       "linePastEnd": "Line {{line}} is past the end of the file. Showing the end."
     },
     "markdownPreviewImage": {
-      "loadFailed": "Unable to load image",
+      "loadFailed": "Couldn’t load image",
       "expandImage": "Expand {{alt}}",
       "expandFallback": "Expand image",
       "imageLabel": "Markdown image"
     },
     "pdfPreview": {
-      "openFailed": "Unable to open this PDF",
+      "openFailed": "Couldn’t open this PDF",
       "updateRequired": "Update Ceruden Mobile to open PDFs",
       "opening": "Opening PDF...",
       "open": "Open PDF",
@@ -2844,7 +2851,7 @@
       "noViewer": "No app on this phone can open PDFs"
     },
     "documentPreview": {
-      "openFailed": "Unable to open this document",
+      "openFailed": "Couldn’t open this document",
       "updateRequired": "Update Ceruden Mobile to open Office documents",
       "opening": "Opening document...",
       "open": "Open document",
@@ -2855,7 +2862,7 @@
     },
     "fileExplorerRow": {
       "loading": "Loading…",
-      "loadFolderFailed": "Unable to load folder",
+      "loadFolderFailed": "Couldn’t load folder",
       "retryLoading": "Retry loading {{path}}",
       "openFolder": "Open folder {{name}}",
       "fileUnavailable": "{{name}} unavailable on mobile",
@@ -2903,11 +2910,11 @@
       "busy": "You can upload up to {{max}} files at a time.",
       "pickFailed": "Couldn't open your files. {{reason}}",
       "clashMessage": "Already in {{folder}}",
-      "keepBoth": "Keep Both",
+      "keepBoth": "Keep both",
       "keepBothAs": "Saves as {{name}}",
       "keepBothCopies": "Saves each as a copy",
       "skip": "Skip",
-      "skipAll": "Skip All",
+      "skipAll": "Skip all",
       "uploaded_one": "Uploaded {{count}} file to {{folder}}",
       "uploaded_other": "Uploaded {{count}} files to {{folder}}",
       "clashTitleSeveral_one": "{{count}} file is already in {{folder}}",
@@ -2922,16 +2929,16 @@
       "unconfirmed": "Couldn't confirm the upload. Check the folder."
     },
     "fileMutationOwnership": {
-      "sshOwnerChanged": "Couldn't verify the SSH connection. Reconnect the host and try again."
+      "sshOwnerChanged": "Couldn’t verify the SSH connection. Reconnect and try again."
     },
     "filePreviewResponse": {
       "fileChanged": "File changed on desktop. Reload preview before saving",
       "binaryUnavailable": "Binary preview unavailable",
       "fileTooLarge": "File too large for mobile preview",
       "reloadBeforeSaving": "Reload preview before saving",
-      "filesystemUnreachable": "Unable to reach the desktop filesystem",
+      "filesystemUnreachable": "Couldn’t reach the files on your computer",
       "fileNotFound": "File not found",
-      "loadFailed": "Unable to load preview",
+      "loadFailed": "Couldn’t load preview",
       "unknownSize": "unknown size",
       "bytes": "{{size}} B",
       "kilobytes": "{{size}} KB",
@@ -2947,9 +2954,9 @@
     "markdownFileLink": {
       "openFailed": "Couldn't open {{path}}",
       "timedOut": "Timed out opening {{path}}",
-      "timedOutHost": "Timed out waiting for the host",
-      "notFound": "File not found on host: {{path}}",
-      "directory": "Cannot open directory: {{path}}"
+      "timedOutHost": "Your computer took too long to answer",
+      "notFound": "File not found: {{path}}",
+      "directory": "Can’t open directory: {{path}}"
     },
     "mediaPreview": {
       "noPlayableMedia": "This file has no playable media",
@@ -3064,7 +3071,7 @@
     },
     "header": {
       "showSidebar": "Show sidebar",
-      "backToWorktrees": "Back to worktrees",
+      "backToWorktrees": "Back",
       "terminalTitle": "Terminal",
       "reconnectToDesktop": "Reconnect to desktop",
       "moreActions": "More session actions",
@@ -3129,15 +3136,15 @@
       "checkingCapabilities": "Checking desktop capabilities: try again in a moment"
     },
     "quickCommandEditorForm": {
-      "terminalCommand": "Terminal Command",
-      "agentPrompt": "Agent Prompt",
+      "terminalCommand": "Terminal command",
+      "agentPrompt": "Agent prompt",
       "label": "Label",
       "labelPlaceholder": "Start dev server",
       "action": "Action",
       "agent": "Agent",
       "chooseAgent": "Choose agent",
       "prompt": "Prompt",
-      "commandText": "Command Text",
+      "commandText": "Command text",
       "promptPlaceholder": "Ask the agent to investigate this workspace",
       "promptTooLong": "Too long to save.",
       "promptSizeKilobytes": "{{used}} KB / {{max}} KB",
@@ -3169,30 +3176,30 @@
     "quickCommandsSheet": {
       "untitled": "Untitled",
       "deleteConfirmMessage": "This quick command will be removed from your saved list.",
-      "editTitle": "Edit Quick Command",
-      "addTitle": "Add Quick Command",
-      "chooseAgentTitle": "Choose Agent",
-      "title": "Quick Commands",
+      "editTitle": "Edit quick command",
+      "addTitle": "Add quick command",
+      "chooseAgentTitle": "Choose agent",
+      "title": "Quick commands",
       "add": "Add"
     },
     "aiVaultResumeLaunch": {
-      "createFailed": "Failed to create terminal",
-      "sendFailed": "Failed to send resume command",
+      "createFailed": "Couldn’t create terminal",
+      "sendFailed": "Couldn’t send resume command",
       "inputLocked": "Terminal input is locked"
     },
     "aiVaultResumePreparation": {
       "openInChat": "This {{agent}} conversation is open in a chat. Refresh Session History to open it.",
       "ownershipUnknown": "Ceruden could not confirm who owns this {{agent}} conversation. Refresh Session History and try again.",
       "preparationRefused": "Ceruden could not prepare this {{agent}} conversation. Start a new chat to continue.",
-      "prepareFailed": "Could not prepare this legacy Codex session. Retry resume."
+      "prepareFailed": "Couldn’t prepare this legacy Codex session. Retry resume."
     },
     "floatingWorkspace": {
-      "title": "Floating Workspace"
+      "title": "Floating workspace"
     },
     "githubPrMutations": {
-      "titleUpdateFailed": "Failed to update title.",
-      "reviewThreadUpdateFailed": "Failed to update review thread.",
-      "fileViewedFailed": "Failed to update viewed state."
+      "titleUpdateFailed": "Couldn’t update title.",
+      "reviewThreadUpdateFailed": "Couldn’t update review thread.",
+      "fileViewedFailed": "Couldn’t update viewed state."
     },
     "githubPrRpc": {
       "requestFailed": "Request failed: {{method}}"
@@ -3279,10 +3286,10 @@
     "diffReviewLoaders": {
       "committedChangesUnavailable": "Committed changes unavailable",
       "committedChangesFailed": "Committed changes failed",
-      "reviewNotesLoadFailed": "Unable to load review notes",
-      "diffLoadFailed": "Unable to load diff",
+      "reviewNotesLoadFailed": "Couldn’t load review notes",
+      "diffLoadFailed": "Couldn’t load diff",
       "committedDiffUnavailable": "Committed diff is unavailable",
-      "commitLoadFailed": "Unable to load this commit",
+      "commitLoadFailed": "Couldn’t load this commit",
       "commitDiffUnavailable": "Commit diff is unavailable",
       "needsNewerCeruden": "Review needs a newer version."
     },
@@ -3318,7 +3325,7 @@
       "notFoundTitle": "Can't find this conversation yet",
       "notFoundMessage": "Send a message to start one.",
       "emptyTitle": "Start a chat with {{agent}}",
-      "errorTitle": "Could not load conversation",
+      "errorTitle": "Couldn’t load conversation",
       "errorMessage": "The conversation couldn’t be read. The terminal view still works.",
       "defaultAgentLabel": "the agent"
     },
@@ -3327,7 +3334,7 @@
       "switchToChatView": "Switch to chat"
     },
     "prSidebarState": {
-      "loadFailed": "Unable to load pull request"
+      "loadFailed": "Couldn’t load pull request"
     },
     "useNativeChatDictation": {
       "insertFailedCopied": "Couldn't insert dictation, so it was copied to the clipboard",
@@ -3348,21 +3355,21 @@
       "connected": "Connected",
       "disconnected": "Disconnected",
       "reconnecting": "Reconnecting",
-      "pairingInvalid": "Pairing invalid"
+      "pairingInvalid": "Pair again"
     },
     "useTerminalCreateActions": {
       "forkBusy": "Another terminal is opening. Wait, then retry the {{agentName}} chat.",
-      "createFailed": "Failed to create terminal",
+      "createFailed": "Couldn’t create terminal",
       "terminalTitle": "Terminal",
-      "sendNotesFailed": "Failed to send notes",
+      "sendNotesFailed": "Couldn’t send notes",
       "inputLocked": "Terminal input is locked by another client.",
       "notesSent": "Notes sent",
       "sendNotesError": "Couldn't send notes",
-      "forkUnavailableConnected": "Open the {{agentName}} chat on a connected host and try again."
+      "forkUnavailableConnected": "Open the {{agentName}} chat on a connected computer and try again."
     },
     "sourceControlLaunchAgent": {
-      "savedAgentUnavailable": "The saved agent for this action is not available on this workspace host.",
-      "noEnabledAgent": "No enabled AI agent was detected on this workspace host."
+      "savedAgentUnavailable": "The agent saved for this action isn’t on this workspace’s computer.",
+      "noEnabledAgent": "No agent is turned on for this workspace’s computer."
     },
     "structuredComposerCommand": {
       "removeAttachments": "Remove attachments before using a chat-session command.",
@@ -3381,7 +3388,7 @@
       "defaultTitle": "Terminal"
     },
     "terminalTabAgent": {
-      "newBrowser": "New Browser",
+      "newBrowser": "New browser",
       "browser": "Browser",
       "markdown": "Markdown",
       "file": "File",
@@ -3398,13 +3405,13 @@
       "notesSent": "Notes sent"
     },
     "prActionsEngine": {
-      "mergeFailed": "Failed to merge pull request.",
-      "refreshFailed": "Failed to refresh pull request.",
-      "refreshFailedMr": "Failed to refresh merge request."
+      "mergeFailed": "Couldn’t merge pull request.",
+      "refreshFailed": "Couldn’t refresh pull request.",
+      "refreshFailedMr": "Couldn’t refresh merge request."
     },
     "prAiTriageLaunch": {
       "promptNotSent": "The agent started, but the prompt wasn't sent.",
-      "loadFailed": "Could not load the available agents.",
+      "loadFailed": "Couldn’t load the available agents.",
       "emptyPrompt": "This action's saved prompt is empty. Update Source Control AI settings on your computer.",
       "agentStartedIn": "Agent started in {{label}}",
       "agentStarted": "Agent started"
@@ -3413,34 +3420,34 @@
       "reconnecting": "Attach failed (reconnecting)"
     },
     "useDiffReviewCommentActions": {
-      "saveStateFailed": "Failed to save review state",
-      "saveFailed": "Failed to save review"
+      "saveStateFailed": "Couldn’t save review state",
+      "saveFailed": "Couldn’t save review"
     },
     "useDiffReviewController": {
-      "missingWorktree": "Missing worktree",
-      "loadFailed": "Unable to load review",
+      "missingWorktree": "This workspace is no longer on your computer",
+      "loadFailed": "Couldn’t load review",
       "commitMissing": "Update the Ceruden app to open commit files here."
     },
     "useDiffReviewDiffLoading": {
-      "loadFailed": "Unable to load diff"
+      "loadFailed": "Couldn’t load diff"
     },
     "useDiffReviewGitActions": {
       "actionFailed": "Source control action failed"
     },
     "useDiffReviewInteractions": {
-      "openFailed": "Unable to open in session"
+      "openFailed": "Couldn’t open in session"
     },
     "useDiffReviewSendActions": {
       "sending": "Sending…",
-      "copyFailed": "Unable to copy the review notes",
+      "copyFailed": "Couldn’t copy the review notes",
       "notesCopied": "Review notes copied",
-      "sendFailed": "Failed to send notes",
+      "sendFailed": "Couldn’t send notes",
       "inputLocked": "Terminal input is locked",
       "notesSent": "Review notes sent",
       "startingAgent": "Starting an agent...",
-      "promptNotSent": "The agent started, but the notes weren't sent. Use Copy Notes to paste them.",
+      "promptNotSent": "The agent started, but the notes weren't sent. Copy the notes and paste them.",
       "notesSentWithWarning": "Review notes sent. {{warning}}",
-      "loadSessionsFailed": "Unable to load agent sessions"
+      "loadSessionsFailed": "Couldn’t load agent sessions"
     },
     "useImageAttachment": {
       "disconnected": "Attach failed (disconnected)",
@@ -3454,7 +3461,7 @@
       "stopNotSent": "Stop not sent"
     },
     "usePrAiTriage": {
-      "launchFailed": "Failed to launch agent"
+      "launchFailed": "Couldn’t launch agent"
     },
     "usePrCommentActions": {
       "actionFailed": "Comment action failed"
@@ -3474,19 +3481,19 @@
       "chatRenameNotConfirmed": "Try again."
     },
     "useContentCreateActions": {
-      "noteCreateFailed": "Failed to create markdown note",
-      "untitledNoteCreateFailed": "Unable to create untitled markdown note",
-      "browserStreamingUnavailable": "This host can't stream browser tabs",
+      "noteCreateFailed": "Couldn’t create markdown note",
+      "untitledNoteCreateFailed": "Couldn’t create untitled markdown note",
+      "browserStreamingUnavailable": "This computer can’t show browser tabs",
       "invalidUrl": "Enter a valid URL",
-      "browserCreateFailed": "Failed to create browser",
+      "browserCreateFailed": "Couldn’t create browser",
       "browserUnavailable": "Browser page is not available yet.",
       "browserCommandFailed": "Browser command failed"
     },
     "useDiffComments": {
-      "saveNotesFailed": "Failed to save review notes",
+      "saveNotesFailed": "Couldn’t save review notes",
       "noteAdded": "Note added",
-      "saveNoteFailed": "Failed to save note",
-      "deleteNoteFailed": "Failed to delete note",
+      "saveNoteFailed": "Couldn’t save note",
+      "deleteNoteFailed": "Couldn’t delete note",
       "notesCopied": "Notes copied",
       "copyNotesFailed": "Couldn't copy notes"
     },
@@ -3500,17 +3507,17 @@
       "saveNotesFailed": "Couldn't save {{count}} notes"
     },
     "usePanelRouteActions": {
-      "otherServerAgents": "Agents on Another Server",
+      "otherServerAgents": "Agents on another server",
       "pairServerHint": "Pair that server directly",
-      "detectingAgents": "Detecting Agents",
-      "noEnabledAgents": "No Enabled Agents",
-      "presetsUnavailable": "Agent Presets Unavailable",
-      "checkHostHint": "Check the host connection",
+      "detectingAgents": "Detecting agents",
+      "noEnabledAgents": "No enabled agents",
+      "presetsUnavailable": "Agent presets unavailable",
+      "checkHostHint": "Check the connection to your computer",
       "newSessionHint": "New agent session",
       "copyNotesHint": "Copy notes instead"
     },
     "useStartup": {
-      "wakeAgents": "Open Ceruden on the host to wake sleeping agents."
+      "wakeAgents": "Open Ceruden on your computer to wake sleeping agents."
     },
     "useTerminalInput": {
       "clearFailed": "Couldn't clear terminal",
@@ -3529,11 +3536,11 @@
       "imageTooLarge": "Image too large to paste"
     },
     "useQuickCommands": {
-      "loadFailed": "Failed to load quick commands",
-      "saveFailed": "Failed to save quick command"
+      "loadFailed": "Couldn’t load quick commands",
+      "saveFailed": "Couldn’t save quick command"
     },
     "worktreeLabel": {
-      "fallback": "Worktree"
+      "fallback": "Workspace"
     },
     "failure": {
       "forkOriginalMissing": "{{agent}} could not find this response in the original chat. Open it and fork from there.",
@@ -3714,7 +3721,7 @@
       "questionChanged": "This question was already answered or has changed.",
       "cancelNotSaved": "Couldn't cancel this question or approval.",
       "historyUnreadable": "Ceruden couldn't read this chat's saved history.",
-      "historyUnusable": "Unable to load this chat.",
+      "historyUnusable": "Couldn’t load this chat.",
       "historyUnavailable": "Ceruden couldn't open this chat's history right now.",
       "diskFull": "The disk on the computer running this chat is full.",
       "freeDiskSpace": "Free up space on that disk, then try again.",
@@ -3829,16 +3836,16 @@
       "saveFailedMessage": "This layout applies for now. Choose it again to retry saving."
     },
     "structuredOpen": {
-      "goneGeneric": "Agent's chat is no longer on this host, so it cannot be reopened here.",
-      "unknownGeneric": "Agent's chat could not be found on this host. Reconnect to its computer and try again.",
+      "goneGeneric": "This chat is no longer on its computer, so it can’t be opened here.",
+      "unknownGeneric": "Couldn’t find this chat. Reconnect to its computer and try again.",
       "unsupportedGeneric": "Agent's chat can't be reopened until Ceruden is updated.",
       "unreachableGeneric": "Agent's chat is not available yet. Retry in a moment.",
-      "gone": "{{agent}}'s chat is no longer on this host, so it cannot be reopened here.",
-      "unknown": "{{agent}}'s chat could not be found on this host. Reconnect to its computer and try again.",
+      "gone": "{{agent}}’s chat is no longer on its computer, so it can’t be opened here.",
+      "unknown": "Couldn’t find {{agent}}’s chat. Reconnect to its computer and try again.",
       "unsupported": "{{agent}}'s chat can't be reopened until Ceruden is updated.",
       "unreachable": "{{agent}}'s chat is not available yet. Retry in a moment.",
       "paneUnavailable": "Agent's pane is no longer available.",
-      "worktreeDeleted": "The worktree was deleted.",
+      "worktreeDeleted": "This workspace was deleted.",
       "projectRemoved": "The project was removed from Ceruden.",
       "folderWorkspaceRemoved": "The folder workspace was removed."
     },
@@ -3868,7 +3875,7 @@
       "copyLink": "Copy link"
     },
     "usePrTextAction": {
-      "updateFailed": "Failed to update pull request."
+      "updateFailed": "Couldn’t update pull request."
     },
     "smartKeys": {
       "always": "Always",
@@ -3950,11 +3957,6 @@
       "uncheckable": "Ceruden couldn't check what's running in this terminal. Try again.",
       "unconfirmed": "Ceruden couldn't confirm the chat opened. Check your tabs before trying again."
     },
-    "textSizeSheet": {
-      "chatTitle": "Chat text",
-      "size": "Size",
-      "moreChat": "More text settings"
-    },
     "terminalToolbar": {
       "directionPad": "D-pad",
       "moveDirectionPad": "Move D-pad",
@@ -3995,14 +3997,14 @@
     },
     "chatForkFeedback": {
       "anchorChanged": "Select a tab and try again.",
-      "desktopTabHidden": "{{agentName}} opened in a CLI, but its desktop tab could not be shown. Check open tabs on the host before retrying.",
-      "mayHaveOpened": "{{agentName}} may have opened. Reconnect and check open tabs on the host before retrying.",
-      "openFailed": "Could not open {{agentName}} in a new CLI. Check the chat and host settings, then try again.",
-      "openFailedWithGuidance": "Could not open {{agentName}} in a new CLI. {{guidance}}",
-      "reconnectCheckTabs": "Reconnect and check open tabs on the host before retrying.",
-      "runtimeIncompatible": "Open the chat in a native workspace on its host and try again.",
-      "runtimeRepairRequired": "Review Project Runtime settings on the host and restore native Windows execution for this chat, then try again.",
-      "sourceUnavailable": "Check that the chat has a saved conversation and review the agent's command and settings on the host, then try again."
+      "desktopTabHidden": "{{agentName}} opened in a CLI, but its desktop tab could not be shown. Check open tabs on your computer before retrying.",
+      "mayHaveOpened": "{{agentName}} may have opened. Reconnect and check open tabs on your computer before retrying.",
+      "openFailed": "Couldn’t open {{agentName}} in a new CLI. Check the chat and computer settings, then try again.",
+      "openFailedWithGuidance": "Couldn’t open {{agentName}} in a new CLI. {{guidance}}",
+      "reconnectCheckTabs": "Reconnect and check open tabs on your computer before retrying.",
+      "runtimeIncompatible": "Open the chat in a native workspace on its computer and try again.",
+      "runtimeRepairRequired": "Review Project Runtime settings on your computer and restore native Windows execution for this chat, then try again.",
+      "sourceUnavailable": "Check that the chat has a saved conversation and review the agent's command and settings on your computer, then try again."
     },
     "terminalSelection": {
       "selectAll": "Select all"
@@ -4225,8 +4227,8 @@
       "signInForModels": "Sign in to see the models you can use."
     },
     "streamFrame": {
-      "streamFailed": "Transcript stream failed",
-      "streamEnded": "Transcript stream ended"
+      "streamFailed": "Couldn’t load the messages",
+      "streamEnded": "Messages stopped updating"
     },
     "turnStatus": {
       "seconds_one": "{{count}}s",
@@ -4589,13 +4591,13 @@
       "unreadableReply": "Unreadable attachment reply. Try again.",
       "incompleteReply": "Attachment changed or its reply was incomplete. Close it and try again.",
       "notText": "This file cannot be previewed as text. Save it to open it in another app.",
-      "openFailed": "Unable to open attachment. Try again.",
+      "openFailed": "Couldn’t open attachment. Try again.",
       "copyTooLarge": "This file is too large to copy. Save it instead.",
       "connectionChanged": "Connection changed. Retry to reopen the attachment.",
-      "hostChanged": "The attachment host changed. Close it and reopen it.",
-      "readFailed": "Unable to read this attachment. Reconnect and try again. The file may have been removed or changed.",
+      "hostChanged": "This attachment moved to another computer. Close it and open it again.",
+      "readFailed": "Couldn’t read this attachment. Reconnect and try again. The file may have been removed or changed.",
       "copyFrame": "Full Copy for this attachment needs the upcoming phone update.",
-      "copyFailed": "Unable to copy attachment. Try again.",
+      "copyFailed": "Couldn’t copy attachment. Try again.",
       "pastedText": "Pasted text",
       "textAttachment": "Text attachment",
       "byteSize": "{{size}} bytes",
@@ -5182,7 +5184,7 @@
       "changed": "Attachment changed while it was loading."
     },
     "agentSession": {
-      "launchFailed": "Could not open {{agent}} chat.",
+      "launchFailed": "Couldn’t open {{agent}} chat.",
       "launchUnconfirmed": "The {{agent}} chat result could not be confirmed."
     },
     "fileAttachment": {
@@ -5208,7 +5210,7 @@
     "listHeader": {
       "earlierUnavailable": "Earlier messages can't be loaded.",
       "loadEarlierFailed": "Couldn't load earlier messages",
-      "tryAgain": "Try Again",
+      "tryAgain": "Try again",
       "loadingEarlier": "Loading earlier messages"
     },
     "approval": {
@@ -5316,12 +5318,12 @@
       "prCopy": {
         "shortLabel": "PR",
         "reviewLabel": "pull request",
-        "titleLabel": "Pull Request"
+        "titleLabel": "Pull request"
       },
       "mrCopy": {
         "shortLabel": "MR",
         "reviewLabel": "merge request",
-        "titleLabel": "Merge Request"
+        "titleLabel": "Merge request"
       }
     },
     "commitDropdown": {
@@ -5341,7 +5343,7 @@
       "commitAndPush": "Commit staged changes and push",
       "checkOutBranchToSync": "Check out a branch before syncing commits",
       "publishBranchFirstToSync": "Publish the branch first to sync commits",
-      "useCommitAndForcePush": "Use Commit & Force Push, remote only has older copies of local commits",
+      "useCommitAndForcePush": "Use Commit & force push, remote only has older copies of local commits",
       "commitThenPullPush": "Commit, then pull and push",
       "resolveConflicts": "Resolve conflicts before committing",
       "stageFile": "Stage at least one file to commit",
@@ -5354,7 +5356,7 @@
     },
     "createPrAction": {
       "createReview": "Create {{titleLabel}}",
-      "createPullRequest": "Create Pull Request",
+      "createPullRequest": "Create pull request",
       "statusUnavailable": "Review status unavailable",
       "checkingStatus": "Checking review status…",
       "providerUnavailable": "Review creation unavailable for this provider"
@@ -5388,9 +5390,9 @@
       "fastForward": "Fast-forward",
       "sync": "Sync",
       "publishBranch": "Publish branch",
-      "publishPrStatus": "PR Status",
-      "publishLinkedReview": "Linked Review",
-      "publishNoBranch": "No Branch",
+      "publishPrStatus": "PR status",
+      "publishLinkedReview": "Linked review",
+      "publishNoBranch": "No branch",
       "checkingBranchStatus": "Checking branch status…",
       "checkingPrStatus": "Checking PR status…",
       "prAlreadyMerged": "PR is already merged",
@@ -5414,7 +5416,7 @@
       "tryFastForwardPull": "Try a fast-forward pull; git may reject local commits",
       "checkOutBranchToSync": "Check out a branch before syncing commits",
       "publishBranchFirstToSync": "Publish the branch first to sync commits",
-      "useForcePushToSync": "Use Force Push: remote only has older copies of local commits",
+      "useForcePushToSync": "Use Force push: remote only has older copies of local commits",
       "branchUpToDate": "Branch is up to date",
       "rebaseFromBase": "Rebase from Base",
       "rebaseChooseRemoteBase": "Choose a remote base branch to rebase from",
@@ -5488,12 +5490,12 @@
     },
     "primaryAction": {
       "forcePushFromDesktop": "Force push this pull request's branch from desktop",
-      "forcePush": "Force Push",
+      "forcePush": "Force push",
       "commit": "Commit",
       "push": "Push",
       "pull": "Pull",
       "sync": "Sync",
-      "publishBranch": "Publish Branch",
+      "publishBranch": "Publish branch",
       "commitFiles_one": "Commit {{count}} file",
       "commitFiles_other": "Commit {{count}} files",
       "pushCommits_one": "Push {{count}} commit",
@@ -5510,8 +5512,8 @@
       "details": "Details"
     },
     "gitHistoryList": {
-      "loadFailed": "Failed to load history",
-      "loadFilesFailed": "Unable to load commit files",
+      "loadFailed": "Couldn’t load history",
+      "loadFilesFailed": "Couldn’t load commit files",
       "retryFiles": "Retry commit files",
       "noFileChanges": "No file changes",
       "noCommits": "No commits.",
@@ -5569,7 +5571,7 @@
       "openPrMessage": "Open it in your browser?"
     },
     "panel": {
-      "unavailableTitle": "Source Control Unavailable",
+      "unavailableTitle": "Source control isn’t available",
       "loading": "Loading changes…"
     },
     "folder": {
@@ -5581,7 +5583,7 @@
       "createIn": "Create a worktree in {{repo}}",
       "created": "Created worktree {{name}} in {{repo}}",
       "createdNamed": "Created worktree {{name}}",
-      "createFailed": "Could not create a worktree in {{repo}}.",
+      "createFailed": "Couldn’t create a worktree in {{repo}}.",
       "loadReposRetry": "Load repositories",
       "setupChoiceTitle": "Retry without setup?",
       "setupChoiceMessage": "Ceruden couldn't confirm the last create in {{repo}}. Retrying it needs a setup choice; it will be created without running the repository's setup.",
@@ -5599,17 +5601,17 @@
       "creatingReview": "Creating review..."
     },
     "branchBaseRef": {
-      "resolveFailed": "Unable to resolve branch base"
+      "resolveFailed": "Couldn’t resolve branch base"
     },
     "branchCompareOutcome": {
-      "baseBranchUnavailable": "Unable to resolve the base branch for comparison.",
-      "loadFailed": "Unable to load committed changes"
+      "baseBranchUnavailable": "Couldn’t resolve the base branch for comparison.",
+      "loadFailed": "Couldn’t load committed changes"
     },
     "branchCompare": {
-      "sectionTitle": "Committed on Branch"
+      "sectionTitle": "Committed on branch"
     },
     "commitMessageAi": {
-      "generateFailed": "Failed to generate commit message",
+      "generateFailed": "Couldn’t generate commit message",
       "emptyMessage": "No commit message generated"
     },
     "gitHistory": {
@@ -5625,7 +5627,7 @@
       "years_one": "{{count}}y",
       "years_other": "{{count}}y",
       "noCommitMessage": "(no commit message)",
-      "loadFailed": "Failed to load commit history"
+      "loadFailed": "Couldn’t load commit history"
     },
     "gitStatus": {
       "conflicts": "Conflicts",
@@ -5636,27 +5638,27 @@
       "resolveConflicts": "Resolve conflicts before creating a pull request.",
       "branchChanged": "Branch changed while preparing the pull request.",
       "resolveOrStageChanges": "Resolve or stage changes before creating a pull request.",
-      "generateMessageFailed": "Could not generate a commit message. Add one in Source Control, then retry.",
+      "generateMessageFailed": "Couldn’t generate a commit message. Add one in Source Control, then retry.",
       "reviewCommitMessage": "Review the commit message, then retry Create PR."
     },
     "hostedReviewGitPreparation": {
-      "refreshFailed": "Unable to refresh source control",
-      "updateBranchFailed": "Could not update the remote branch. Retry Create PR.",
-      "stageFailed": "Failed to stage changes",
+      "refreshFailed": "Couldn’t refresh source control",
+      "updateBranchFailed": "Couldn’t update the remote branch. Retry Create PR.",
+      "stageFailed": "Couldn’t stage changes",
       "commitFailed": "Commit failed"
     },
     "hostedReviewRemotePrerequisite": {
-      "publishFailed": "Failed to publish branch",
-      "pushFailed": "Failed to push commits",
-      "forcePushFailed": "Failed to force push with lease"
+      "publishFailed": "Couldn’t publish branch",
+      "pushFailed": "Couldn’t push commits",
+      "forcePushFailed": "Couldn’t force push with lease"
     },
     "hostedReviewService": {
       "pushBeforeCreateFailed": "Push failed. Resolve the push error, then try again.",
-      "createFailed": "Failed to create pull request"
+      "createFailed": "Couldn’t create pull request"
     },
     "prLink": {
-      "updatePullRequestFailed": "Failed to update linked pull request",
-      "updateReviewFailed": "Failed to update linked review"
+      "updatePullRequestFailed": "Couldn’t update linked pull request",
+      "updateReviewFailed": "Couldn’t update linked review"
     },
     "conflictAbort": {
       "aborting": "Aborting…",
@@ -5676,10 +5678,10 @@
       "noBranch": "No branch"
     },
     "useMobileCommitFailureRecovery": {
-      "launchFailed": "Failed to launch agent"
+      "launchFailed": "Couldn’t launch agent"
     },
     "useMobileCommitMessageGeneration": {
-      "generateFailed": "Failed to generate commit message"
+      "generateFailed": "Couldn’t generate commit message"
     },
     "useMobileCreatePrRunner": {
       "branchRequired": "Check out a branch before creating a pull request."
@@ -5697,7 +5699,7 @@
       "actionFailed": "Source control action failed"
     },
     "loaders": {
-      "loadFailed": "Unable to load source control",
+      "loadFailed": "Couldn’t load source control",
       "needsNewerCeruden": "Source control needs a newer version."
     },
     "runners": {
@@ -5852,7 +5854,7 @@
       "waitingOnReview": "Waiting on review"
     },
     "prCreateDraft": {
-      "generateFailed": "Failed to write a description"
+      "generateFailed": "Couldn’t write a description"
     },
     "changesHeader": {
       "merging": "Merging",
@@ -5880,9 +5882,9 @@
       "truncatedPreview": "... diff truncated for mobile preview ..."
     },
     "reviewErrors": {
-      "failedToLoadJobLog": "Failed to load job log",
+      "failedToLoadJobLog": "Couldn’t load job log",
       "requestFailed": "Request failed",
-      "unableToLoadPrDetails": "Unable to load pull request details.",
+      "unableToLoadPrDetails": "Couldn’t load pull request details.",
       "connectionChanged": "The Ceruden server connection changed. Try again.",
       "targetCheckTimedOut": "Timed out confirming the executing Ceruden server.",
       "desktopUpdateRequired": "Update Ceruden desktop to edit this item or load its repository options."
@@ -5904,7 +5906,7 @@
     "createdSetupReview": {
       "hostUnsupported": "Approved. Update Ceruden on the workspace host to run setup for an existing workspace.",
       "changedAgain": "Setup didn't run: this workspace's ceruden.yaml changed again since you reviewed it.",
-      "runFailed": "Could not start setup."
+      "runFailed": "Couldn’t start setup."
     },
     "groupProjects_one": "Group · {{count}} project",
     "groupProjects_other": "Group · {{count}} projects",
@@ -5912,8 +5914,8 @@
     "groupCreateUnconfirmed": "The computer didn’t say which workspace it made. Check your workspaces before creating another.",
     "errors": {
       "connectBeforeCreate": "Connect {{repo}} before creating a workspace.",
-      "sshConnectFailed": "Failed to connect to SSH repository.",
-      "sshStateReadFailed": "Failed to read SSH connection state.",
+      "sshConnectFailed": "Couldn’t connect to SSH repository.",
+      "sshStateReadFailed": "Couldn’t read SSH connection state.",
       "chooseSetupScript": "Choose whether to run the setup script.",
       "projectUnavailableOnHost": "This item's project isn't available on this host.",
       "searchFailed": "Search failed",
@@ -5934,9 +5936,9 @@
       "pullRequestMergeMessage": "Choose how this pull request should be merged.",
       "mergeRequestMergeMessage": "Choose how this merge request should be merged.",
       "mergeAction": "Merge",
-      "mergeRequestTitle": "Merge Request",
-      "mergePullRequestTitle": "Merge Pull Request",
-      "updateItemTitle": "Update Item"
+      "mergeRequestTitle": "Merge request",
+      "mergePullRequestTitle": "Merge pull request",
+      "updateItemTitle": "Update item"
     },
     "prFileDiff": {
       "noTextChanges": "No text changes found.",
@@ -5973,20 +5975,20 @@
       "linearTeam": "Linear Team",
       "personalApiKey": "Personal API key",
       "linearSettingsLink": "Open Linear settings",
-      "keySecurityHint": "Your key is encrypted via the host OS keychain and stored locally.",
+      "keySecurityHint": "Your key is stored on this computer, encrypted by its system keychain.",
       "connect": "Connect",
-      "createWorkspaceIn": "Create Workspace In",
+      "createWorkspaceIn": "Create workspace in",
       "newIssue": "New issue",
       "create": "Create",
       "fileInRow": "File in",
       "connectLinear": "Connect Linear"
     },
     "filterPickers": {
-      "switchWorkspaceFailed": "Failed to switch workspace",
+      "switchWorkspaceFailed": "Couldn’t switch workspace",
       "allTeams": "All teams",
       "teams_one": "{{count}} team",
       "teams_other": "{{count}} teams",
-      "changeStatus": "Change Status",
+      "changeStatus": "Change status",
       "linearIssue": "Linear issue",
       "loadingStates": "Loading states...",
       "noStates": "No states available",
@@ -6018,7 +6020,7 @@
       "organizationsLoadFailed": "Some organizations didn't load ({{count}}).",
       "addByUrlHint": "Use Add by URL to reach missing projects.",
       "organizationsError": "orgs: {{message}}",
-      "loadFailed": "Failed to load projects",
+      "loadFailed": "Couldn’t load projects",
       "noProjects": "No projects loaded",
       "retryHint": "Tap to retry.",
       "pinned": "Pinned",
@@ -6028,8 +6030,8 @@
       "browseAll": "Browse all",
       "noMatches": "No matching projects.",
       "noMoreProjects": "No more projects.",
-      "chooseView": "Choose Project View",
-      "view": "Project View",
+      "chooseView": "Choose project view",
+      "view": "Project view",
       "unsupportedLayout": "Ceruden doesn't support this GitHub Project layout yet."
     },
     "githubViewControls": {
@@ -6043,36 +6045,36 @@
       "copyLink": "Copy link",
       "startWorkspace": "Start workspace",
       "moreActions": "More actions",
-      "addCommentFailed": "Failed to add comment",
-      "addLinearCommentFailed": "Failed to add Linear comment",
-      "addReviewCommentFailed": "Failed to add review comment",
-      "copyLinkFailed": "Failed to copy link",
-      "copyTextFailed": "Failed to copy text",
-      "createLinearSubIssueFailed": "Failed to create Linear sub-issue",
-      "createSubIssueFailed": "Failed to create sub-issue",
+      "addCommentFailed": "Couldn’t add comment",
+      "addLinearCommentFailed": "Couldn’t add Linear comment",
+      "addReviewCommentFailed": "Couldn’t add review comment",
+      "copyLinkFailed": "Couldn’t copy link",
+      "copyTextFailed": "Couldn’t copy text",
+      "createLinearSubIssueFailed": "Couldn’t create Linear sub-issue",
+      "createSubIssueFailed": "Couldn’t create sub-issue",
       "githubMergeConflicts": "GitHub reports merge conflicts. Open in GitHub to continue.",
       "linearSubIssueNotFound": "Sub-issue not found",
-      "loadAssigneesFailed": "Failed to load assignees",
-      "loadFileContentsFailed": "Failed to load file contents",
-      "loadFileContentsUnavailable": "Unable to load file contents for this pull request.",
-      "loadLabelsFailed": "Failed to load labels",
-      "loadLinearSubIssueFailed": "Failed to load Linear sub-issue",
-      "mergeFailed": "Failed to merge",
-      "missingPrHeadSha": "Unable to comment without the PR head SHA.",
-      "refreshChecksFailed": "Failed to refresh checks",
-      "reopenThreadFailed": "Failed to reopen thread",
-      "replyFailed": "Failed to reply",
-      "requestReviewersFailed": "Failed to request reviewers",
-      "rerunChecksFailed": "Failed to rerun checks",
-      "resolveThreadFailed": "Failed to resolve thread",
-      "syncViewedStateFailed": "Failed to sync viewed state with GitHub.",
-      "syncViewedStateUnavailable": "Unable to sync viewed state for this pull request.",
-      "updateGitHubIssueFailed": "Failed to update GitHub issue",
-      "updateGitHubPullRequestFailed": "Failed to update GitHub pull request",
-      "updateGitLabItemFailed": "Failed to update GitLab item",
-      "updateLinearIssueFailed": "Failed to update Linear issue",
-      "updateReviewThreadFailed": "Failed to update review thread",
-      "updateViewedStateFailed": "Failed to update viewed state"
+      "loadAssigneesFailed": "Couldn’t load assignees",
+      "loadFileContentsFailed": "Couldn’t load file contents",
+      "loadFileContentsUnavailable": "Couldn’t load file contents for this pull request.",
+      "loadLabelsFailed": "Couldn’t load labels",
+      "loadLinearSubIssueFailed": "Couldn’t load Linear sub-issue",
+      "mergeFailed": "Couldn’t merge",
+      "missingPrHeadSha": "Couldn’t comment without the PR head SHA.",
+      "refreshChecksFailed": "Couldn’t refresh checks",
+      "reopenThreadFailed": "Couldn’t reopen thread",
+      "replyFailed": "Couldn’t reply",
+      "requestReviewersFailed": "Couldn’t request reviewers",
+      "rerunChecksFailed": "Couldn’t rerun checks",
+      "resolveThreadFailed": "Couldn’t resolve thread",
+      "syncViewedStateFailed": "Couldn’t sync viewed state with GitHub.",
+      "syncViewedStateUnavailable": "Couldn’t sync viewed state for this pull request.",
+      "updateGitHubIssueFailed": "Couldn’t update GitHub issue",
+      "updateGitHubPullRequestFailed": "Couldn’t update GitHub pull request",
+      "updateGitLabItemFailed": "Couldn’t update GitLab item",
+      "updateLinearIssueFailed": "Couldn’t update Linear issue",
+      "updateReviewThreadFailed": "Couldn’t update review thread",
+      "updateViewedStateFailed": "Couldn’t update viewed state"
     },
     "itemDetailContent": {
       "description": "Description",
@@ -6129,7 +6131,7 @@
       "changeStatusFrom": "Change status from {{status}}"
     },
     "listSurface": {
-      "jiraStatusFailed": "Failed to read Jira status",
+      "jiraStatusFailed": "Couldn’t read Jira status",
       "connectLinearTitle": "Connect your Linear account",
       "connectLinearMessage": "Browse and start work on your assigned Linear issues directly from Tasks.",
       "connectLinearButton": "Connect Linear",
@@ -6149,7 +6151,7 @@
       "all": "All",
       "gitlabAllDescription": "Any GitLab state",
       "linearAllDescription": "Open issues across connected workspaces",
-      "myIssues": "My Issues",
+      "myIssues": "My issues",
       "linearAssignedDescription": "Issues assigned to you",
       "createdState": "Created",
       "linearCreatedDescription": "Issues created by you",
@@ -6182,7 +6184,7 @@
       "reviewRequestsDescription": "Review requests assigned to you",
       "projectMergeRequests": "Project MRs",
       "projectMergeRequestsDescription": "Merge requests and issues by repository",
-      "myTodos": "My Todos",
+      "myTodos": "My todos",
       "myTodosDescription": "Pending GitLab todos",
       "updatedSortDescription": "Newest activity first",
       "repository": "Repository",
@@ -6219,7 +6221,7 @@
       "loadingIssueTypes": "Loading issue types...",
       "noIssueTypes": "No issue types configured for this repository.",
       "clearType": "Clear type",
-      "createWorkspace": "Create Workspace",
+      "createWorkspace": "Create workspace",
       "workspaceCreationRequirement": "Workspaces can only be created from GitHub issues and pull requests.",
       "copyGitHubLink": "Copy GitHub link",
       "reopenItem": "Reopen item",
@@ -6307,39 +6309,39 @@
       "connectRepositoryAction": "Connect repository"
     },
     "workspaceOptionPickers": {
-      "baseBranchTitle": "Start From",
+      "baseBranchTitle": "Start from",
       "baseBranchSubtitle": "Pick an existing branch or ref.",
       "searchBranches": "Search branches",
       "defaultBranch": "Default branch",
       "defaultBranchSubtitle": "Use this repository's configured base",
       "noBranches": "No branches match.",
       "branchName": "Branch name: {{name}}",
-      "sparseCheckoutTitle": "Sparse Checkout",
+      "sparseCheckoutTitle": "Sparse checkout",
       "fullCheckout": "Full checkout",
       "fullCheckoutSubtitle": "Use the whole repository",
       "editPreset": "Edit {{name}}",
       "newPreset": "New preset"
     },
     "workspaceTrustDrawers": {
-      "newSparsePreset": "New Sparse Preset",
-      "editSparsePreset": "Edit Sparse Preset",
+      "newSparsePreset": "New sparse preset",
+      "editSparsePreset": "Edit sparse preset",
       "nameLabel": "Name",
       "directoriesLabel": "Directories",
       "directories_one": "{{count}} directory",
       "directories_other": "{{count}} directories",
-      "setupTitle": "Run Setup Script?",
+      "setupTitle": "Run setup script?",
       "setupSubtitle": "{{name}} requires a setup choice before creating this workspace.",
       "creating": "Creating...",
       "runSetupAndCreate": "Run setup and create",
       "skipSetupAndCreate": "Create without setup",
-      "trustFailed": "Failed to trust setup script."
+      "trustFailed": "Couldn’t trust setup script."
     },
     "sparsePresetDraft": {
       "repoRelativeDirectoriesRequired": "Use repo-relative directories, not root, absolute paths, or parent segments.",
       "directoryRequired": "Add at least one directory."
     },
     "composerSource": {
-      "baseFailed": "Failed to resolve base branch.",
+      "baseFailed": "Couldn’t resolve base branch.",
       "forkPushWarning": "This PR has \"Allow edits from maintainers\" off; pushing to the fork may be rejected by GitHub."
     },
     "detailCommentRenderers": {
@@ -6402,7 +6404,7 @@
     "workspaceSshGate": {
       "connected": "Connected",
       "connecting": "Connecting",
-      "deployingRelay": "Deploying relay",
+      "deployingRelay": "Setting up the connection",
       "reconnecting": "Reconnecting",
       "authenticationFailed": "Authentication failed",
       "reconnectFailed": "Reconnect failed",
@@ -6410,8 +6412,8 @@
       "disconnected": "Disconnected"
     },
     "worktreeCreateRetry": {
-      "createFailed": "Failed to create workspace",
-      "hostBusy": "This host is busy. Try again shortly."
+      "createFailed": "Couldn’t create workspace",
+      "hostBusy": "This computer is busy. Try again in a moment."
     },
     "hostedMerge": {
       "confirmGitHubMerge": "Merge PR #{{number}}?",
@@ -6441,7 +6443,7 @@
       "fields": "Fields",
       "teams": "Teams",
       "site": "Site",
-      "backToFilter": "Back to Filter",
+      "backToFilter": "Back to filter",
       "gitlabInbox": "Inbox source",
       "gitlabInboxDefault": "Default checkout",
       "gitlabInboxScope": "All todos for the selected account",
@@ -6475,11 +6477,11 @@
       "loading": "Loading tasks…"
     },
     "connectionPresentation": {
-      "connectToHost": "Connect to a host to load tasks",
+      "connectToHost": "Connect to a computer to load tasks",
       "noMatchingTasks": "No matching tasks"
     },
     "runtimeHydration": {
-      "loadFailed": "Failed to load Tasks settings"
+      "loadFailed": "Couldn’t load Tasks settings"
     },
     "rerunUnsuccessful": "Retry checks",
     "searchControl": {
@@ -6514,11 +6516,11 @@
       "siteUrl": "your-team.atlassian.net",
       "email": "Atlassian email",
       "apiToken": "API token",
-      "storageHint": "Your token is stored on this host, encrypted where its OS supports it.",
+      "storageHint": "Your token is stored on this computer, encrypted where its OS supports it.",
       "createToken": "Create an API token",
       "failed": "Connection failed",
       "serverNeedsUpdate": "This server needs a Ceruden update first. Connect Jira in Ceruden desktop instead.",
-      "updateHost": "Update Ceruden on this host to browse Jira on mobile."
+      "updateHost": "Update Ceruden on this computer to browse Jira on mobile."
     },
     "github": {
       "needsNewerCeruden": "Editing GitHub items needs a newer version.",
@@ -6533,71 +6535,71 @@
       "unconfirmed": "Not confirmed. Check the thread before sending again."
     },
     "itemDetail": {
-      "loadFailed": "Failed to load details",
+      "loadFailed": "Couldn’t load details",
       "notFound": "Details not found"
     },
     "listErrors": {
-      "connectJiraFailed": "Failed to connect Jira",
-      "connectLinearFailed": "Failed to connect Linear",
-      "createLinearIssueFailed": "Failed to create Linear issue",
-      "createProviderIssueFailed": "Failed to create {{provider}} issue",
-      "createTaskFailed": "Failed to create task",
+      "connectJiraFailed": "Couldn’t connect Jira",
+      "connectLinearFailed": "Couldn’t connect Linear",
+      "createLinearIssueFailed": "Couldn’t create Linear issue",
+      "createProviderIssueFailed": "Couldn’t create {{provider}} issue",
+      "createTaskFailed": "Couldn’t create task",
       "gitlabInboxSourceUnavailable": "Selected inbox source is unavailable.",
-      "loadGitLabTasksFailed": "Failed to load GitLab tasks",
-      "loadGitHubTasksFailed": "Failed to load GitHub tasks",
-      "loadLinearContextFailed": "Failed to load Linear context",
-      "loadMoreGitHubTasksFailed": "Failed to load more GitHub tasks",
-      "loadTasksFailed": "Failed to load tasks",
-      "updateIssueSourceFailed": "Failed to update issue source"
+      "loadGitLabTasksFailed": "Couldn’t load GitLab tasks",
+      "loadGitHubTasksFailed": "Couldn’t load GitHub tasks",
+      "loadLinearContextFailed": "Couldn’t load Linear context",
+      "loadMoreGitHubTasksFailed": "Couldn’t load more GitHub tasks",
+      "loadTasksFailed": "Couldn’t load tasks",
+      "updateIssueSourceFailed": "Couldn’t update issue source"
     },
     "projectBoard": {
-      "addProjectFailed": "Failed to add project.",
+      "addProjectFailed": "Couldn’t add project.",
       "addRepoBeforeCreateWorkspace": "Add the project item repository to Ceruden before creating a workspace.",
       "commentNotDeletableOnMobile": "This project comment cannot be deleted from mobile.",
       "commentNotEditableOnMobile": "This project comment cannot be edited from mobile.",
-      "deleteCommentFailed": "Failed to delete comment",
-      "editCommentFailed": "Failed to edit comment",
+      "deleteCommentFailed": "Couldn’t delete comment",
+      "editCommentFailed": "Couldn’t edit comment",
       "expectedProjectUrlOrOwnerNumber": "Expected a project URL or owner/number.",
       "issueTypeNotEditableOnMobile": "This project issue type cannot be edited from mobile.",
       "itemNotEditableOnMobile": "This project item cannot be edited from mobile.",
-      "loadIssueTypesFailed": "Failed to load issue types",
-      "loadProjectViewFailed": "Failed to load project view",
-      "mergePullRequestFailed": "Failed to merge pull request",
+      "loadIssueTypesFailed": "Couldn’t load issue types",
+      "loadProjectViewFailed": "Couldn’t load project view",
+      "mergePullRequestFailed": "Couldn’t merge pull request",
       "noSupportedViews": "This project has no supported views.",
-      "selectProjectFailed": "Failed to select project",
-      "updateGitHubItemFailed": "Failed to update GitHub item",
-      "updateGitHubStatusFailed": "Failed to update GitHub status",
-      "updateIssueTypeFailed": "Failed to update issue type",
-      "updateItemFailed": "Failed to update item",
-      "updateProjectFieldFailed": "Failed to update project field",
-      "updateStatusFailed": "Failed to update status"
+      "selectProjectFailed": "Couldn’t select project",
+      "updateGitHubItemFailed": "Couldn’t update GitHub item",
+      "updateGitHubStatusFailed": "Couldn’t update GitHub status",
+      "updateIssueTypeFailed": "Couldn’t update issue type",
+      "updateItemFailed": "Couldn’t update item",
+      "updateProjectFieldFailed": "Couldn’t update project field",
+      "updateStatusFailed": "Couldn’t update status"
     },
     "workspaceCreationErrors": {
-      "loadSparsePresetsFailed": "Failed to load sparse presets.",
-      "saveSparsePresetFailed": "Failed to save sparse preset.",
-      "searchBranchesFailed": "Failed to search branches."
+      "loadSparsePresetsFailed": "Couldn’t load sparse presets.",
+      "saveSparsePresetFailed": "Couldn’t save sparse preset.",
+      "searchBranchesFailed": "Couldn’t search branches."
     },
     "hostedReview": {
       "priorityUrgent": "Urgent",
       "noReviewers": "No reviewers",
       "unknownHead": "unknown head",
       "base": "base",
-      "closePullRequestTitle": "Close Pull Request",
+      "closePullRequestTitle": "Close pull request",
       "closePrConfirm": "Close PR #{{number}}?",
       "closePrLabel": "Close PR",
-      "reopenPullRequestTitle": "Reopen Pull Request",
+      "reopenPullRequestTitle": "Reopen pull request",
       "reopenPrConfirm": "Reopen PR #{{number}}?",
       "reopenPrLabel": "Reopen PR",
-      "closeMergeRequestTitle": "Close Merge Request",
+      "closeMergeRequestTitle": "Close merge request",
       "closeMrConfirm": "Close MR #{{number}}?",
       "closeMrLabel": "Close MR",
-      "reopenMergeRequestTitle": "Reopen Merge Request",
+      "reopenMergeRequestTitle": "Reopen merge request",
       "reopenMrConfirm": "Reopen MR #{{number}}?",
       "reopenMrLabel": "Reopen MR",
-      "closeIssueTitle": "Close Issue",
-      "closeIssueConfirm": "Close Issue #{{number}}?",
-      "reopenIssueTitle": "Reopen Issue",
-      "reopenIssueConfirm": "Reopen Issue #{{number}}?"
+      "closeIssueTitle": "Close issue",
+      "closeIssueConfirm": "Close issue #{{number}}?",
+      "reopenIssueTitle": "Reopen issue",
+      "reopenIssueConfirm": "Reopen issue #{{number}}?"
     },
     "jiraFilters": {
       "reported": "Reported"
@@ -6647,10 +6649,10 @@
       "arrowDown": "Arrow down",
       "arrowLeft": "Arrow left",
       "arrowRight": "Arrow right",
-      "accessoryArrowUp": "Arrow Up",
-      "accessoryArrowDown": "Arrow Down",
-      "accessoryArrowLeft": "Arrow Left",
-      "accessoryArrowRight": "Arrow Right",
+      "accessoryArrowUp": "Arrow up",
+      "accessoryArrowDown": "Arrow down",
+      "accessoryArrowLeft": "Arrow left",
+      "accessoryArrowRight": "Arrow right",
       "interruptTerminal": "Interrupt terminal",
       "sendEof": "Send EOF",
       "clearScreen": "Clear screen",
@@ -6713,7 +6715,7 @@
     },
     "activity": {
       "loading": "Loading activity…",
-      "unavailable": "Activity is unavailable on this host.",
+      "unavailable": "Activity is unavailable on this computer.",
       "readFailedTitle": "Couldn’t load activity",
       "unavailableTitle": "Activity unavailable"
     },
@@ -6933,12 +6935,17 @@
     },
     "section": {
       "title": "Bots",
-      "summary": "{{title}}, {{total}} bots, {{attention}} need you, {{unread}} unread, {{working}} working",
       "loadingStatus": "Loading bots…",
       "loadingShort": "Loading…",
       "newBot": "New bot",
       "reorderTitle": "Reorder bots",
-      "reorder": "Reorder…"
+      "reorder": "Reorder…",
+      "countLabel_one": "{{count}} bot",
+      "countLabel_other": "{{count}} bots",
+      "needYouLabel_one": "{{count}} needs you",
+      "needYouLabel_other": "{{count}} need you",
+      "unreadLabel": "{{count}} unread",
+      "workingLabel": "{{count}} working"
     },
     "groups": {
       "manageMembers": "Manage members",
@@ -7493,9 +7500,9 @@
     "tidyUp": {
       "nowRunning": "Already tidying.",
       "nowBusy": "A chat is still working. Try again when it’s done.",
-      "nowFailed": "Could not start a tidy-up. Try again.",
+      "nowFailed": "Couldn’t start a tidy-up. Try again.",
       "undoSuperseded": "Memory changed since this tidy-up, so it was left as it is.",
-      "undoFailed": "Could not undo the tidy-up.",
+      "undoFailed": "Couldn’t undo the tidy-up.",
       "title": "Memory upkeep",
       "turnedOff": "Turned off after 10 tidy-ups in a row failed.",
       "lastTidied": "Last tidied",
@@ -8217,7 +8224,7 @@
       "stepCreate": "Create bot",
       "startAgent": "Start {{agent}}",
       "stepReply": "First message",
-      "retryFailed": "Could not try again. Try in a moment.",
+      "retryFailed": "Couldn’t try again. Try in a moment.",
       "subtitle": "Your new bot · runs your {{agent}}",
       "setup": "Setup",
       "failed": "Couldn’t finish setting up",
@@ -8949,7 +8956,7 @@
       "back": "Back to Skills",
       "search": "Search projects",
       "noMatch": "No projects match your search.",
-      "remoteShort": "On another host",
+      "remoteShort": "On another computer",
       "missingShort": "No longer in Ceruden",
       "remove": "Remove",
       "removeProject": "Remove {{project}}"
@@ -9341,7 +9348,7 @@
       "runNow": "Run now",
       "edit": "Edit",
       "deleteAutomation": "Delete automation",
-      "chooseAProjectSetUpOnThisHost": "Choose a project set up on this host.",
+      "chooseAProjectSetUpOnThisHost": "Choose a project set up on this computer.",
       "editAutomation": "Edit automation",
       "newAutomation": "New automation",
       "cancel": "Cancel",
@@ -9349,7 +9356,7 @@
       "savedTarget": "Saved target",
       "savedWorkspace": "Saved workspace",
       "loadMoreWorkspaces": "Load more workspaces",
-      "installAndEnableAnAgentOnThisHostThenRetry": "Install and enable an agent on this host, then retry.",
+      "installAndEnableAnAgentOnThisHostThenRetry": "Install and enable an agent on this computer, then retry.",
       "back": "Back",
       "loadingAutomations": "Loading automations…",
       "automations": "Automations",
@@ -9361,10 +9368,10 @@
       "allOutcomes": "All outcomes",
       "inProgress": "In progress",
       "completed": "Completed",
-      "couldNotStart": "Could not start",
+      "couldNotStart": "Couldn’t start",
       "skipped": "Skipped",
       "deleteRetained": "Delete “{{name}}” and its retained runs?",
-      "couldNotVerifyTheOriginalAgentPaneReconnectAndTryAgain": "Could not verify the original agent pane. Reconnect and try again.",
+      "couldNotVerifyTheOriginalAgentPaneReconnectAndTryAgain": "Couldn’t verify the original agent pane. Reconnect and try again.",
       "theOriginalAgentPaneIsNoLongerAvailableToOpenSavedOutputRemainsHere": "The original agent pane is no longer available to open. Saved output remains here.",
       "allRuns": "All runs",
       "scheduledFor": "Scheduled for",
@@ -9372,7 +9379,7 @@
       "trigger": "Trigger",
       "output": "Output",
       "noOutput": "No output content available.",
-      "outputTruncated": "Output truncated by host",
+      "outputTruncated": "Output was cut short",
       "openAgent": "Open agent",
       "retryHistory": "Retry history",
       "fullOutputUnavailable": "Couldn't load the full output.",
@@ -9391,9 +9398,9 @@
       "cadence": "Cadence",
       "day": "Day",
       "timeZone": "Time zone",
-      "host": "Host",
-      "pairedHost": "Paired host",
-      "chooseHost": "Automations on {{host}}, choose another host",
+      "host": "Computer",
+      "pairedHost": "Paired computer",
+      "chooseHost": "Automations on {{host}}, choose another computer",
       "selectedServerUnavailable": "Selected server (unavailable)",
       "addANameInstructionsAndAnAgent": "Add a name, instructions and an agent.",
       "chooseAnExistingWorkspace": "Choose an existing workspace.",
@@ -9402,22 +9409,22 @@
       "enterAValidTimeZoneSuchAsAmericaLosAngeles": "Enter a valid time zone, such as America/Los_Angeles.",
       "missedRunGraceMustBeZeroOrAPositiveNumberOfMinutes": "Missed-run grace must be zero or a positive number of minutes.",
       "precheckTimeoutRange": "Precheck timeout must be between 1 and {{maximum}} seconds.",
-      "outcomeUnknown": "The host may have applied this action. Refresh to check before trying again.",
-      "ownerChanged": "This automation's host changed. Reload it before continuing.",
+      "outcomeUnknown": "Your computer may have done this already. Refresh to check before you try again.",
+      "ownerChanged": "This automation's computer changed. Reload it before continuing.",
       "targetRemoved": "This automation's SSH host was removed, so it cannot run. Delete it or re-add that host.",
       "fencingRequired": "This automation is pinned to an SSH host, so the request must name the host it expects.",
       "invalidDestination": "That host is no longer available on this authority. Pick a host and try again.",
-      "agentDiscoveryUnavailable": "Agent discovery is unavailable for this project host. Saved agent choices are preserved.",
-      "agentVerificationUnavailable": "This host cannot verify agents for this project. Update the host and try again.",
-      "hostUnavailable": "Automations are unavailable on this host. Update Ceruden on that host and reconnect.",
-      "hostUnreachable": "Could not reach this host. Reconnect, then refresh to check its current state.",
-      "actionFailed": "Could not complete this action on the host. Refresh and try again.",
+      "agentDiscoveryUnavailable": "Couldn’t look for agents on this project’s computer. Your saved choices are kept.",
+      "agentVerificationUnavailable": "This computer can’t check agents for this project. Update Ceruden there and try again.",
+      "hostUnavailable": "Automations don’t work on this computer yet. Update Ceruden there and reconnect.",
+      "hostUnreachable": "Couldn’t reach this computer. Reconnect, then refresh.",
+      "actionFailed": "That didn’t work. Refresh and try again.",
       "pending": "Pending",
       "starting": "Starting",
       "dispatched": "Dispatched",
       "skippedPrecheck": "Skipped · precheck",
       "skippedMissedSchedule": "Skipped · missed schedule",
-      "skippedHostUnavailable": "Skipped · host unavailable",
+      "skippedHostUnavailable": "Skipped · computer unavailable",
       "skippedSignInNeeded": "Skipped · sign-in needed",
       "unknownResult": "Unknown result",
       "notReported": "Not reported",
@@ -9465,7 +9472,7 @@
       "offlineSaved": "Offline. Showing saved automations.",
       "noAutomations": "No automations yet",
       "noAutomationsHint": "Schedule an agent to work on this computer.",
-      "runNoLongerRetained": "This run is no longer in the host’s history.",
+      "runNoLongerRetained": "This run is no longer in your computer’s history.",
       "status": "Status",
       "copyRunId": "Copy run ID",
       "copyFailed": "Couldn’t copy",
@@ -9881,7 +9888,6 @@
       "unread": "Unread",
       "hideWorkers": "Hide {{workers}}",
       "showWorkers": "Show {{workers}}",
-      "noComputerTitle": "No computer connected",
       "showMore": "Show {{shown}} more",
       "remaining": "{{left}} remaining",
       "showMoreWorkspaces_one": "Show {{count}} more workspace",
@@ -9990,6 +9996,7 @@
     }
   },
   "mcpServers": {
+    "whatFor": "Servers give your agents more tools, like your docs, a database or a design app.",
     "category": {
       "coding": "Coding",
       "chat": "Chat",
@@ -10080,7 +10087,7 @@
     "removeMessageSavedData": "Sessions using it may lose access now. This can delete any saved headers, environment variables or sign-in for it. If so, you may need to re-enter them or sign in again to get that access back.",
     "remove": "Remove",
     "moveTitle": "Move {{name}} to Ceruden?",
-    "moveMessage": "Ceruden uses a new or existing entry on this host’s MCP server list. It tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Ceruden backs up that file.",
+    "moveMessage": "Ceruden uses a new or existing entry on this computer’s MCP server list. It tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Ceruden backs up that file.",
     "move": "Move",
     "workspacesCount": "{{count}} workspaces",
     "workspacesAllButCount": "All but {{count}}",
@@ -10149,7 +10156,7 @@
     "cloneRepository": "Clone repository",
     "clone": "Clone",
     "cancelClone": "Cancel clone",
-    "cancelCloneUnconfirmed": "Could not confirm cancellation. The clone may still be running.",
+    "cancelCloneUnconfirmed": "Couldn’t confirm cancellation. The clone may still be running.",
     "cloningElapsed": "Cloning… {{elapsed}}",
     "repositoryUrl": "Repository URL",
     "name": "Name",
@@ -10190,7 +10197,7 @@
   },
   "hosts": {
     "endpointLabel": {
-      "unknown": "Unknown endpoint"
+      "unknown": "Unknown address"
     }
   },
   "agentOptions": {
@@ -10245,7 +10252,7 @@
   },
   "workspaceRepos": {
     "defaults": "Project defaults",
-    "load": "Could not load repos. Creating uses project defaults.",
+    "load": "Couldn’t load repos. Creating uses project defaults.",
     "retry": "Retry",
     "title": "Repos",
     "baseLabel": "Base",
@@ -10279,7 +10286,6 @@
       "caughtUp": "You’re all caught up",
       "pairComputer": "Pair a computer to see its activity here.",
       "loading": "Loading activity…",
-      "noComputerBody": "Activity shows up here once a computer connects.",
       "noUnread": "No unread activity",
       "body": "Agents that need you, finished turns and bot asks show up here."
     },
@@ -10327,7 +10333,6 @@
     "emptyTitle": "No sessions yet",
     "pairComputer": "Pair a computer to see its sessions here.",
     "loading": "Loading sessions…",
-    "noComputerBody": "Sessions show up here once a computer connects.",
     "emptyBody": "Start an agent and its session shows up here.",
     "segments": {
       "workspaces": "Workspaces"
@@ -10339,7 +10344,6 @@
     "emptyTitle": "No workspaces",
     "pairComputer": "Pair a computer to see its workspaces here.",
     "loading": "Loading workspaces…",
-    "noComputerBody": "Workspaces show up here once a computer connects.",
     "filteredTitle": "No workspaces match these filters",
     "clearFilters": "Clear filters",
     "emptyBody": "Create a workspace and it shows up here.",

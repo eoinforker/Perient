@@ -5,11 +5,10 @@ import { structuredTargetSelectionsEqual } from '../../../../../../../shared/age
 import { AGENT_SESSION_STAGED_TARGET_SELECTION_CAPABILITY } from '../../../../../../../shared/agent-session/capabilities/agent-session-runtime-capabilities'
 import {
   useHarnessSwitchAvailability,
-  type NativeChatHarnessSwitchUnavailable,
-  type NativeChatHarnessSwitchUnavailableReason
+  type NativeChatHarnessSwitchUnavailable
 } from './use-harness-switch-availability'
 
-export type { NativeChatHarnessSwitchUnavailable, NativeChatHarnessSwitchUnavailableReason }
+export type { NativeChatHarnessSwitchUnavailable }
 import {
   pickedSwitchSummary,
   resolveHarnessSwitchCurrent,

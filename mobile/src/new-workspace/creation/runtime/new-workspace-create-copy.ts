@@ -23,7 +23,10 @@ export function folderCreateBusyMessage(): string {
 
 /** Localized message when the host rejects a workspace create because its creation ledger is full. */
 export function hostCreateCapacityMessage(): string {
-  return translate('tasks.worktreeCreateRetry.hostBusy', 'This host is busy. Try again shortly.')
+  return translate(
+    'tasks.worktreeCreateRetry.hostBusy',
+    'This computer is busy. Try again in a moment.'
+  )
 }
 
 export function connectBeforeCreateMessage(repo: string): string {
@@ -58,5 +61,5 @@ export function chooseSetupScriptMessage(): string {
 export function createWorkspaceErrorMessage(error: unknown): string {
   return error instanceof Error
     ? error.message
-    : translate('tasks.worktreeCreateRetry.createFailed', 'Failed to create workspace')
+    : translate('tasks.worktreeCreateRetry.createFailed', 'Couldn’t create workspace')
 }

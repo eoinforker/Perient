@@ -11,7 +11,6 @@ import {
   BranchNamespaceConflictError,
   buildRemoteAncestorConflictRefs,
   buildRemoteBranchConflictRefs,
-  flattenBlockedBranchSegment,
   foldGitRefNameCase,
   resolveBranchConflictOrFlatten
 } from './branch-namespace-conflict'
@@ -22,12 +21,7 @@ import type {
 } from './exact-ref-probe'
 import { gitExecOptions, type LocalGitExecOptions } from './repo-default-base-ref'
 
-export {
-  BranchNamespaceConflictError,
-  flattenBlockedBranchSegment,
-  foldGitRefNameCase,
-  resolveBranchConflictOrFlatten
-}
+export { BranchNamespaceConflictError, foldGitRefNameCase, resolveBranchConflictOrFlatten }
 export type BranchConflictKind = 'local' | 'remote'
 /** Exact-name creates must refuse when a probe could not decide. */
 export type StrictBranchConflictKind = BranchConflictKind | 'unknown'

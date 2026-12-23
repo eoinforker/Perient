@@ -195,7 +195,7 @@ function createPersistedUIWriteController(): PersistedUIWriteController {
   return controller
 }
 
-/** Diff against hydrated/acknowledged state so concurrent mobile/web writes cannot be overwritten by stale sibling fields (STA-5781). Main merges partial updates.
+/** Diff against hydrated/acknowledged state so concurrent mobile/web writes cannot be overwritten by stale sibling fields. Main merges partial updates.
  * Keep activeView off this debounce; its tiny separate preference avoids full durable writes per navigation (#9002). */
 export function usePersistedUIWriter(): void {
   const controller = useMemo(() => createPersistedUIWriteController(), [])

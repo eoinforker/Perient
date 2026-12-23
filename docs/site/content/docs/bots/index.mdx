@@ -4,7 +4,7 @@ description: 'Create a bot, give it a job, put it on a schedule, and decide who 
 keywords: ['bots', 'ceruden bots', 'ai teammate', 'bot quickstart']
 ---
 
-import { Callout, ImagePlaceholder } from '@/components/docs/prose'
+import { Callout } from '@/components/docs/prose'
 
 A bot takes jobs from its chat, Slack, Linear, GitHub or a schedule. It works on your computer with your own Claude Code or Codex, or another supported agent, and reports back where you asked. When it needs a decision, it waits for you in Ceruden.
 
@@ -59,14 +59,6 @@ On macOS and Linux, supported local bot chats can keep running and retain their 
 
 When the bot needs you, for a decision, a sign-in or an approval, it says so, and the request waits under **Needs you** on the bot's **Home** until you answer. Pick one of the replies it suggests, or answer in your own words. Items waiting on something else, such as CI, a review or a deploy, can show **Waiting** with the reason.
 
-<ImagePlaceholder
-  src="/docs/bots/needs-you.webp"
-  width={1400}
-  height={1120}
-  alt="A bot's chat next to its Home panel. Home lists one item under Needs you, three in progress, two planned and two closed, and two automations: Triage new bugs on a new Linear bug, and Morning bug digest on weekdays at 9:00 AM."
-  caption="A bot's Home, simplified: what needs you first, then what it's working on, then its automations. Demo data."
-/>
-
 ## Reassign an item
 
 In an open item, use **Assignee** to assign it to yourself or another bot on the same host. The item keeps its links, comments, and status. Reassigning to a bot wakes it with the handoff; assigning it to yourself does not wake a bot.
@@ -82,15 +74,6 @@ An automation created from a group room can run in that room. Its member can men
 Ask the bot in chat to do something on a schedule ("every weekday at 9") or when something happens ("when a pull request is opened in acme/web"). It sets up the automation and tells you where it runs and where the results go. The automation shows in the bot's panel, where you can pause or resume it.
 
 Schedules can be hourly, daily, weekdays, weekly, cron or RRULE. The events a bot can start on depend on the connectors you've added. See [Connectors](/docs/bots/connectors) and [Scheduled automations](/docs/cli/automations).
-
-<ImagePlaceholder
-  src="/docs/bots/triggers.webp"
-  width={920}
-  height={616}
-  maxWidth={460}
-  alt="Four ways a job reaches a bot: a Slack mention in #eng, a Linear issue labeled bot:scout, a failed CI run on GitHub, and a schedule for weekdays at 9:00 AM."
-  caption="A job can start from Slack, Linear, GitHub or a schedule. Demo data."
-/>
 
 <Callout title="The computer has to be on">
   A bot works while the computer it lives on is awake and online. The **Keep computer awake**

@@ -128,7 +128,7 @@ export function useMobileTasksListAndDetailEffects(model: ProjectLoadingActionsM
         setError(
           err instanceof Error
             ? err.message
-            : translate('tasks.listSurface.jiraStatusFailed', 'Failed to read Jira status')
+            : translate('tasks.listSurface.jiraStatusFailed', 'Couldn’t read Jira status')
         )
       }
     })
@@ -159,7 +159,7 @@ export function useMobileTasksListAndDetailEffects(model: ProjectLoadingActionsM
       setError(
         err instanceof Error
           ? err.message
-          : translate('tasks.listErrors.loadLinearContextFailed', 'Failed to load Linear context')
+          : translate('tasks.listErrors.loadLinearContextFailed', 'Couldn’t load Linear context')
       )
     })
   }, [linearConnected, loadLinearContext, provider, taskStateHydrated])
@@ -178,7 +178,7 @@ export function useMobileTasksListAndDetailEffects(model: ProjectLoadingActionsM
         setGithubProjectError(
           err instanceof Error
             ? err.message
-            : translate('tasks.githubProjectPickers.loadFailed', 'Failed to load projects')
+            : translate('tasks.githubProjectPickers.loadFailed', 'Couldn’t load projects')
         )
       })
     }
@@ -203,7 +203,7 @@ export function useMobileTasksListAndDetailEffects(model: ProjectLoadingActionsM
       setGithubProjectError(
         err instanceof Error
           ? err.message
-          : translate('tasks.githubProjectPickers.loadFailed', 'Failed to load projects')
+          : translate('tasks.githubProjectPickers.loadFailed', 'Couldn’t load projects')
       )
     })
   }, [loadGitHubProjects, showGitHubProjectPicker, taskUiReady])

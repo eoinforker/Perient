@@ -74,6 +74,7 @@ export function renderMobileTasksGitHubProjectPickerBody(
     githubProjectKey(activeGitHubProject) === githubProjectKey(project)
   const inlineAction = (label: string, run: () => void) => (
     <Pressable
+      accessibilityRole="button"
       style={({ pressed }) => [styles.inlineSaveButtonCompact, pressed && pressedStyle]}
       onPress={(event) => {
         event.stopPropagation()
@@ -124,6 +125,7 @@ export function renderMobileTasksGitHubProjectPickerBody(
             autoCorrect={false}
           />
           <Pressable
+            accessibilityRole="button"
             style={({ pressed }) => [
               styles.inlineSaveButtonCompact,
               styles.projectPasteButton,
@@ -206,7 +208,7 @@ export function renderMobileTasksGitHubProjectPickerBody(
                 setGithubProjectError(
                   err instanceof Error
                     ? err.message
-                    : t('tasks.githubProjectPickers.loadFailed', 'Failed to load projects')
+                    : t('tasks.githubProjectPickers.loadFailed', 'Couldn’t load projects')
                 )
               })
             }
@@ -299,8 +301,8 @@ export function renderMobileTasksGitHubProjectViewPicker(model: ConnectionPresen
       visible={model.taskUiReady && model.showGitHubProjectViewPicker}
       title={
         pending
-          ? t('tasks.githubProjectPickers.chooseView', 'Choose Project View')
-          : t('tasks.githubProjectPickers.view', 'Project View')
+          ? t('tasks.githubProjectPickers.chooseView', 'Choose project view')
+          : t('tasks.githubProjectPickers.view', 'Project view')
       }
       options={model.githubProjectViewOptions}
       selected={pending ? '' : (model.activeGitHubProjectViewId ?? '')}

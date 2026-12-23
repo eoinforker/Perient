@@ -32,19 +32,19 @@ export function mobileStructuredSessionOpenMessage(
           'session.structuredOpen.folderWorkspaceRemoved',
           'The folder workspace was removed.'
         )
-      : translate('session.structuredOpen.worktreeDeleted', 'The worktree was deleted.')
+      : translate('session.structuredOpen.worktreeDeleted', 'This workspace was deleted.')
   }
   if (!displayLabel || displayLabel === 'unknown') {
     switch (reason) {
       case 'gone':
         return translate(
           'session.structuredOpen.goneGeneric',
-          "Agent's chat is no longer on this host, so it cannot be reopened here."
+          'This chat is no longer on its computer, so it can’t be opened here.'
         )
       case 'unknown':
         return translate(
           'session.structuredOpen.unknownGeneric',
-          "Agent's chat could not be found on this host. Reconnect to its computer and try again."
+          'Couldn’t find this chat. Reconnect to its computer and try again.'
         )
       case 'unsupported':
         return translate(
@@ -63,13 +63,13 @@ export function mobileStructuredSessionOpenMessage(
     case 'gone':
       return translate(
         'session.structuredOpen.gone',
-        "{{agent}}'s chat is no longer on this host, so it cannot be reopened here.",
+        '{{agent}}’s chat is no longer on its computer, so it can’t be opened here.',
         { agent }
       )
     case 'unknown':
       return translate(
         'session.structuredOpen.unknown',
-        "{{agent}}'s chat could not be found on this host. Reconnect to its computer and try again.",
+        'Couldn’t find {{agent}}’s chat. Reconnect to its computer and try again.',
         { agent }
       )
     case 'unsupported':

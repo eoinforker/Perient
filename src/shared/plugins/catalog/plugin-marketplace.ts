@@ -213,17 +213,6 @@ export const pluginMarketplaceListingSchema = z
   })
   .superRefine(rejectDuplicatePluginIds)
 
-/** Host-derived trust metadata. Marketplace JSON cannot self-award either bit. */
-export const pluginMarketplaceTrustMetadataSchema = z
-  .strictObject({
-    official: z.boolean(),
-    bundled: z.boolean()
-  })
-  .refine((metadata) => !metadata.bundled || metadata.official, {
-    message: 'bundled plugins must be official',
-    path: ['bundled']
-  })
-
 export type PluginMarketplace = z.infer<typeof pluginMarketplaceListingSchema>
 export type PluginMarketplaceEntry = z.infer<typeof pluginMarketplaceListingEntrySchema>
 export type PluginMarketplaceGitSource = z.infer<typeof pluginMarketplaceGitSourceSchema>
@@ -258,7 +247,7 @@ export function isReservedPluginIdentity(pluginKey: string): boolean {
   )
 }
 
-/** Ceruden's and Perient's official publishers; trusted for official catalog and bundled content. */
+/** Ceruden's and Ceruden's official publishers; trusted for official catalog and bundled content. */
 export function hasOfficialPluginPublisher(pluginKey: string): boolean {
   const publisher = splitQualifiedPluginKey(pluginKey)?.publisher
   return publisher !== undefined && OFFICIAL_PLUGIN_PUBLISHERS.has(publisher)

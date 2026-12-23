@@ -87,7 +87,7 @@ export const EMPTY_PTY_RENDERER_DELIVERY_DEBUG_SNAPSHOT: PtyRendererDeliveryDebu
   rendererDispatcherReadyForcedCount: 0
 }
 
-// Use null-initialized wrapper bridges: Rolldown can fold exported no-op functions and discard later replacements (STA-5661).
+// Use null-initialized wrapper bridges: Rolldown can fold exported no-op functions and discard later replacements.
 let readPtyRendererDeliveryDebugSnapshotImpl: (() => PtyRendererDeliveryDebugSnapshot) | null = null
 let resetPtyRendererDeliveryDebugSnapshotImpl: (() => void) | null = null
 

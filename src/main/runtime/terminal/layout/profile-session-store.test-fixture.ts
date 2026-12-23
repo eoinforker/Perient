@@ -51,27 +51,6 @@ function announceWrite(store: SessionStore, hostId: string | undefined): void {
   }
 }
 
-/** Drops the in-memory session bindPaneFirst gave a store shared across tests, so none leaks. */
-export function forgetInstalledPaneSession(
-  store: SessionStore & Pick<RuntimeStore, 'getRepos'>
-): void {
-  if (installedLayoutApplies.delete(store)) {
-    delete store.applyLayoutCommand
-  }
-  if (writeListenersByStore.delete(store)) {
-    delete store.onWorkspaceSessionWritten
-  }
-  if (!installedSessionStores.delete(store)) {
-    return
-  }
-  delete store.getWorkspaceSession
-  delete store.setWorkspaceSession
-  delete store.retireTerminalSurfaceRows
-  if (boundHostIdsByStore.delete(store)) {
-    delete store.getWorkspaceSessionHostIds
-  }
-}
-
 export function storeOf(runtime: CerudenRuntimeService): SessionStore | null {
   return runtime['store'] ?? null
 }
@@ -130,12 +109,4 @@ export function asProfileSessionStore(
     get: (host) => store.getWorkspaceSession?.(host) ?? getDefaultWorkspaceSession(),
     set: (session, host) => store.setWorkspaceSession?.(session, host)
   }
-}
-
-/** The session main's layout reads from the runtime's store, as bindPaneFirst left it. */
-export function boundSessionOf(
-  runtime: CerudenRuntimeService,
-  hostId = 'local'
-): WorkspaceSessionState {
-  return storeOf(runtime)?.getWorkspaceSession?.(hostId) ?? getDefaultWorkspaceSession()
 }

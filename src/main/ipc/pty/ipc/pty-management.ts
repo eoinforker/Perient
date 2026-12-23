@@ -193,7 +193,7 @@ export function registerDaemonManagementHandlers(
     }
   )
 
-  // The focus-time poll carries macOS attribution and folder-access evidence (STA-3491, STA-7948).
+  // The focus-time poll carries macOS attribution and folder-access evidence.
   ipc.handle(
     'pty:management:macTccAttribution',
     async (): Promise<{

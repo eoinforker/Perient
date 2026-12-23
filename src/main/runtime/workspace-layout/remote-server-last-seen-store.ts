@@ -17,7 +17,6 @@ export {
   mergeDesktopOverlayIntoSession,
   projectLastSeenWorkspaceSession,
   projectLastSeenWorkspaceSessionResult,
-  stripLivePaneBindings,
   type LastSeenProjectionResult
 }
 

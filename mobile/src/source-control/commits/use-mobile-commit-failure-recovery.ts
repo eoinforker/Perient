@@ -94,7 +94,7 @@ export function useMobileCommitFailureRecovery({
       return false
     }
     if (!client || connState !== 'connected') {
-      setLaunchError(translate('common.waitingForHost', 'Waiting for host…'))
+      setLaunchError(translate('common.waitingForHost', 'Waiting for your computer…'))
       setHostUpdate(false)
       triggerError()
       return false
@@ -137,7 +137,7 @@ export function useMobileCommitFailureRecovery({
           ? err.message
           : translate(
               'sourceControl.useMobileCommitFailureRecovery.launchFailed',
-              'Failed to launch agent'
+              'Couldn’t launch agent'
             )
       )
       return false

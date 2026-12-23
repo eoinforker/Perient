@@ -8,7 +8,7 @@ export let localBackgroundStreamUnsub: (() => void) | null = null
 export let localWriteUnavailableUnsub: (() => void) | null = null
 export let didFinishLoadHandler: (() => void) | null = null
 export let didFinishLoadWebContents: PtyRendererDelivery['webContents'] | null = null
-// Module cleanup reaches closure-owned pacing state; null-initialized wrappers avoid Rolldown no-op folding (STA-5661).
+// Module cleanup reaches closure-owned pacing state; null-initialized wrappers avoid Rolldown no-op folding.
 let clearBackgroundedDeliverySyncForPtyImpl: ((id: string) => void) | null = null
 
 export function clearBackgroundedDeliverySyncForPty(id: string): void {

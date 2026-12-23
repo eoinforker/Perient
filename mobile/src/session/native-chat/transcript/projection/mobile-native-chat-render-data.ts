@@ -47,7 +47,7 @@ function mobileNativeChatEmptyStateCopy(
       }
     case 'error':
       return {
-        title: t('session.nativeChatRenderData.errorTitle', 'Could not load conversation'),
+        title: t('session.nativeChatRenderData.errorTitle', 'Couldn’t load conversation'),
         subtitle: t(
           'session.nativeChatRenderData.errorMessage',
           'The conversation couldn’t be read. The terminal view still works.'

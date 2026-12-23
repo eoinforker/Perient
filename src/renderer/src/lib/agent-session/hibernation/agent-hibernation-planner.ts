@@ -1,4 +1,5 @@
 import type { AgentStatusEntry } from '../../../../../shared/agent-status/contracts/agent-status-types'
+import { idleMsForMemoryLevel } from '../../../../../shared/memory/system-memory-level'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
 import {
@@ -102,6 +103,7 @@ export function planAgentHibernationCandidates(
     return []
   }
   const idleMs = getEffectiveAgentHibernationIdleMs(snapshot.settings.agentHibernationIdleMs)
+  const localIdleMs = idleMsForMemoryLevel(idleMs, snapshot.memoryLevel ?? 'none')
   const inUsePtyIds = new Set(snapshot.inUsePtyIds.map(toRuntimePtyId))
   const foregroundTerminalTabIds = new Set(snapshot.foregroundTerminalTabIds)
   const runtimeLivenessRequiredWorktreeIds = new Set(
@@ -124,6 +126,7 @@ export function planAgentHibernationCandidates(
     ) {
       continue
     }
+    const onRuntimeHost = runtimeLivenessRequiredWorktreeIds.has(worktreeId)
     for (const tab of tabs) {
       if (foregroundTerminalTabIds.has(tab.id)) {
         continue
@@ -132,7 +135,7 @@ export function planAgentHibernationCandidates(
         tab,
         snapshot.ptyIdsByTabId,
         snapshot.runtimeLivePtyIdsByWorktreeId,
-        runtimeLivenessRequiredWorktreeIds.has(worktreeId)
+        onRuntimeHost
       )
       if (tabLivePtyIds.length === 0) {
         continue
@@ -152,7 +155,8 @@ export function planAgentHibernationCandidates(
           boundaryResolvedAtByPaneKey: snapshot.boundaryResolvedAtByPaneKey ?? {},
           inUsePtyIds,
           now: snapshot.now,
-          idleMs
+          onRuntimeHost,
+          idleMs: onRuntimeHost ? idleMs : localIdleMs
         })
         if (eligible) {
           candidates.push({

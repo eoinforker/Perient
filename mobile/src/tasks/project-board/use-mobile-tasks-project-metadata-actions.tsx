@@ -72,7 +72,7 @@ export function useMobileTasksProjectMetadataActions(model: ProjectThreadReplyAc
         if (result.ok === false) {
           throw new Error(
             result.error?.message ??
-              translate('tasks.projectBoard.updateGitHubItemFailed', 'Failed to update GitHub item')
+              translate('tasks.projectBoard.updateGitHubItemFailed', 'Couldn’t update GitHub item')
           )
         }
         const applyContentUpdate = (candidate: GitHubProjectRow): GitHubProjectRow => {
@@ -141,7 +141,7 @@ export function useMobileTasksProjectMetadataActions(model: ProjectThreadReplyAc
           row,
           err instanceof Error
             ? err.message
-            : translate('tasks.projectBoard.updateItemFailed', 'Failed to update item')
+            : translate('tasks.projectBoard.updateItemFailed', 'Couldn’t update item')
         )
       } finally {
         setProjectMutating(false)
@@ -194,7 +194,7 @@ export function useMobileTasksProjectMetadataActions(model: ProjectThreadReplyAc
             result.error?.message ??
               translate(
                 'tasks.projectBoard.updateProjectFieldFailed',
-                'Failed to update project field'
+                'Couldn’t update project field'
               )
           )
         }
@@ -231,7 +231,7 @@ export function useMobileTasksProjectMetadataActions(model: ProjectThreadReplyAc
             ? err.message
             : translate(
                 'tasks.projectBoard.updateProjectFieldFailed',
-                'Failed to update project field'
+                'Couldn’t update project field'
               )
         )
       } finally {
@@ -273,7 +273,7 @@ export function useMobileTasksProjectMetadataActions(model: ProjectThreadReplyAc
         if (result.ok === false) {
           throw new Error(
             result.error?.message ??
-              translate('tasks.projectBoard.updateIssueTypeFailed', 'Failed to update issue type')
+              translate('tasks.projectBoard.updateIssueTypeFailed', 'Couldn’t update issue type')
           )
         }
         const patchRow = (candidate: GitHubProjectRow): GitHubProjectRow => ({
@@ -299,7 +299,7 @@ export function useMobileTasksProjectMetadataActions(model: ProjectThreadReplyAc
           row,
           err instanceof Error
             ? err.message
-            : translate('tasks.projectBoard.updateIssueTypeFailed', 'Failed to update issue type')
+            : translate('tasks.projectBoard.updateIssueTypeFailed', 'Couldn’t update issue type')
         )
       } finally {
         setProjectMutating(false)

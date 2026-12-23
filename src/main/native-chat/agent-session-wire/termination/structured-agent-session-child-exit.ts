@@ -35,7 +35,6 @@ import type {
 
 export type {
   StructuredAgentSessionChildExitContext,
-  StructuredAgentSessionChildExitSession,
   StructuredAgentSessionGenerationEnded
 } from './structured-agent-session-child-exit-context'
 

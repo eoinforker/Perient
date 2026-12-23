@@ -1822,12 +1822,7 @@
         "modifierOnly": "Yalnızca değiştirici tuşa değil, başka bir tuşa da basın.",
         "invalidBindingValue": "Bir dize, dize dizisi, null veya false kullanın.",
         "stringArrayRequired": "Bir dize dizisi kullanın.",
-        "fileNotObject": "Tuş atamaları dosyası bir JSON nesnesi içermelidir.",
-        "digitIndex": "Cmd+1 veya Ctrl+1 gibi, 1–9 arasında bir rakam tuşunu değiştiriciyle birlikte seçin.",
-        "exampleChord": "Ctrl+Shift+P veya Cmd+K gibi bir kısayol kullanın.",
-        "modOrPlatform": "Mod veya platforma özgü bir değiştirici kullanın; ikisini birlikte kullanmayın.",
-        "needModifier": "En az bir değiştirici tuş ekleyin.",
-        "needNonModifier": "Yalnızca değiştirici tuşa değil, başka bir tuşa da basın."
+        "fileNotObject": "Tuş atamaları dosyası bir JSON nesnesi içermelidir."
       },
       "diagnostics": {
         "sectionNotObject": "{{section}} bir nesne olmalıdır.",
@@ -1852,18 +1847,6 @@
         "tabs": "Sekmeler",
         "terminalPanes": "Terminal bölmeleri"
       },
-      "actions": {
-        "tab": {
-          "newAgentNamed": "Yeni {{agent}} sekmesi",
-          "newAgent": "Yeni ajan sekmesi (varsayılan ajan)"
-        }
-      },
-      "filters": {
-        "all": "Tümü",
-        "modified": "Değiştirilenler",
-        "conflicts": "Çakışmalar"
-      },
-      "conflict": "{{binding}} kısayolu {{titles}} ile çakışıyor.",
       "dashboardOff": "Pano kapalı"
     },
     "ssh": {
@@ -2327,8 +2310,6 @@
         "undoTip": "MEMORY.md dosyasını bu temizlikten önceki hâline döndürür. Konu dosyalarındaki ve arşivdeki kopyalar kalır.",
         "undoAction": "Geri al",
         "showAll": "Tümünü göster ({{count}})",
-        "everyDayAfterLine": "Her gün {{time}} sonrası",
-        "everySevenDaysAfterLine": "Her 7 günde bir {{time}} sonrası",
         "everyDay": "Her gün",
         "everySevenDays": "Her 7 günde bir",
         "subtitle": "Yeni sohbetler olduğunda belleği düzenler.",
@@ -2472,13 +2453,11 @@
         "notInstalled": "Ceruden kurulu değil"
       },
       "noGitHubBots": "GitHub’da henüz bot yok",
-      "connectorPeopleCount": "{{count}} kişinin erişimi var",
       "whoCanAsk": "{{bot}} botuna kim soru sorabilir?",
       "addConnector": "Bağlayıcı ekle",
       "connectorRequests": "{{count}} istek",
       "connectorRequests_one": "{{count}} istek",
       "connectorRequests_other": "{{count}} istek",
-      "connectorOnlyYou": "Yalnızca siz",
       "memorySource": "Kaynak: {{source}}",
       "tools": {
         "add": "Araç ekle",
@@ -3937,20 +3916,6 @@
           "jcode_label": "Jcode",
           "minimax_code_label": "MiniMax Code",
           "reasonix_label": "Reasonix"
-        },
-        "skill": {
-          "cli": {
-            "prerequisite": {
-              "79371593b0": "Ceruden CLI henüz PATH üzerinde görünmüyor",
-              "e99d7dc36f": "Ceruden CLI kaydı dikkat gerektiriyor",
-              "2db0bd7515": "Ceruden CLI kaydı kullanılamıyor",
-              "8d6eedf97e": "Ceruden CLI, PATH'e kaydedilemedi.",
-              "0f116999f1": "Kurulumdan önce kabuğunuzu yeniden başlatın veya Ceruden CLI dizinini PATH'e ekleyin.",
-              "15cbedc3e3": "Ajan becerisi kurulumunu çalıştırmadan önce Ceruden CLI'yi yükleyin.",
-              "windowsPathUnknown": "Ceruden, Windows kullanıcı PATH'inizi kontrol edemedi",
-              "refreshCliRegistration": "CLI kayıt durumunu yenileyip tekrar deneyin."
-            }
-          }
         }
       },
       "remotePairingCopy": {
@@ -4044,9 +4009,7 @@
             "label": {
               "eb052ab0f6": "Finder",
               "f2aa906c95": "Dosya Gezgini",
-              "8247848395": "Dosya Yöneticisi",
-              "85cc2c844c": "{{name}} ile aç",
-              "57b632c0bd": "Şununla aç: "
+              "8247848395": "Dosya Yöneticisi"
             }
           }
         }
@@ -4680,10 +4643,6 @@
           "zcodeAccountChanged": "Yenileme sırasında ZCode Coding Plan hesabı değişti"
         }
       },
-      "agentSkillCliPrerequisite": {
-        "registrationToastDescription": "Beceri kurulumunun Ceruden CLI komutunu kullanabilmesi için sistem istemini onaylayın.",
-        "registrationToastTitle": "Ceruden’nın CLI komutunu PATH’e kaydetmesi gerekiyor."
-      },
       "clientCreationActionPolicy": {
         "floatingBrowserUnavailable": "Yönetilen tarayıcı sekmeleri web istemcisinin kayan çalışma alanında kullanılamaz.",
         "localBrowserUnavailable": "Web istemcisindeki yönetilen tarayıcı sekmeleri, bunu destekleyen eşleştirilmiş bir çalışma zamanı tarafından oluşturulmalıdır.",
@@ -5205,8 +5164,6 @@
         "6ca6ff404e": "CERUDEN",
         "520304a067": "Ceruden logosu",
         "c1cf168479": "Gizle",
-        "00cee697c1": "GitHub hesabınızı bağlamak için bir terminalde \"gh auth login\" komutunu çalıştırın.",
-        "9f96d018b7": "GitHub CLI kimlik doğrulaması yapılmamış",
         "73e1ad4282": "Ceruden, pull request'leri, sorunları ve kontrolleri göstermek için GitHub CLI'yi (gh) kullanır.",
         "5beaef5f9e": "GitHub CLI kurulu değil",
         "b673e7cf1b": "Git, Git projeleri, kaynak kontrolü ve çalışma alanı yönetimi için gereklidir.",
@@ -5220,8 +5177,7 @@
         "moveUpWorkspace": "Önceki çalışma alanını seç",
         "moveDownWorkspace": "Sonraki çalışma alanını seç",
         "installGit": "Git'i yükle",
-        "installGitHubCli": "GitHub CLI'yi yükle",
-        "learnMore": "Daha fazla bilgi"
+        "installGitHubCli": "GitHub CLI'yi yükle"
       },
       "LinearIssueMarkdownDescriptionEditor": {
         "d9c47069ef": "Markdown",
@@ -5617,7 +5573,6 @@
         "activityMidReply": "Yanıt veriyordu",
         "activitySubagentOne": "Alt ajan çalışıyor: {{value0}}",
         "activityMonitorOne": "İzleniyor: {{value0}}",
-        "workspaceSelectedCount": "{{value0}} / {{value1}}",
         "collapseNode": "{{value0}} öğesini daralt",
         "expandNode": "{{value0}} öğesini genişlet",
         "activitySubagentCount_other": "{{count}} alt ajan çalışıyor",
@@ -8895,7 +8850,6 @@
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
           "ef410aa881": "Sunucu yolu",
-          "44637f43bd": "SSH hedefi",
           "serverDescription": "{{server}} sunucusunun bağlandığı bir SSH sunucusu seçin ve bu sunucudaki Git reposunun yolunu girin.",
           "serverEmpty": "{{server}} üzerinde henüz SSH sunucusu yok.",
           "serverAddHost": "SSH sunucusu ekle",
@@ -9155,7 +9109,6 @@
           "b79b39d865": "Projeyi Kaldır",
           "removeDescriptionSsh": "Bu işlem yalnızca {{name}} öğesini Ceruden'dan kaldırır. Dosyaları {{host}} üzerinde kalır, geri almak için o SSH sunucusunu yeniden ekleyin.",
           "removeDescriptionLocal": "Bu işlem yalnızca {{name}} öğesini Ceruden'dan kaldırır. Hâlâ diskinizde bulunur.",
-          "removeDescriptionVmRecipe": "Bu işlem {{name}} öğesini Ceruden'dan kaldırır. Ortamın ve dosyalarının kalıcı olarak silinip silinmeyeceğini VM tarifi belirler.",
           "linkedWorkspaceWarning_one": "Bu projedeki {{count}} çalışma alanı da Ceruden'dan kaldırılacak.",
           "linkedWorkspaceWarning_other": "Bu projedeki {{count}} çalışma alanı da Ceruden'dan kaldırılacak.",
           "openTerminalWarning_one": "Bu projedeki {{count}} açık terminal kapatılacak.",
@@ -9709,8 +9662,6 @@
             "create": {
               "state": {
                 "992cfbc44b": "{{value0}} için yeni worktree oluştur",
-                "3a70acd808": "{{value0}} için çalışma alanları oluşturmadan önce SSH hedefine yeniden bağlanın",
-                "6d022563a8": "Çalışma alanları oluşturmadan önce SSH hedefine yeniden bağlanın",
                 "62e71f2d5d": "{{value0}} için çalışma alanı oluştur"
               }
             }
@@ -9948,7 +9899,6 @@
           "runtimeHostProject": "{{hostName}} üzerinde proje"
         },
         "newExternalWorktreesInboxActions": {
-          "a11c2f6d89": "Harici worktree'ler gizli tutulamadı. Tekrar deneyin.",
           "b7e4d1a062": "Harici worktree'ler içe aktarılamadı. Tekrar deneyin.",
           "c94f0b3a15": "Harici worktree'ler kalıcı olarak gizlenemedi. Tekrar deneyin."
         },
@@ -10309,9 +10259,6 @@
           "showMore_other": "{{count}} satır daha göster"
         },
         "projectOrderSaveFailed": "Proje sırasının tamamı kaydedilemedi",
-        "workspaceKanbanStatusLane": {
-          "newWorkspaceInStatus": "{{status}} durumunda yeni çalışma alanı"
-        },
         "AddProjectMenu": {
           "changeProjectHost": "Proje sunucusu: {{host}}",
           "projectHost": "Proje sunucusu",
@@ -10929,15 +10876,6 @@
           "515baa0f5c": "Ekran Kaydı"
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "Boştaki arka plan ajan terminallerini bir süre sonra durdurun. Desteklenen oturumları sürdürmek için yeniden açın. Ceruden tarafından başlatılan ajanlar başlatma seçeneklerini korur. Diğerleri güncel varsayılanları kullanabilir. Deneyseldir.",
-            "description": "Boştaki arka plan ajan terminallerini bir süre sonra durdurun. Desteklenen oturumları sürdürmek için yeniden açın.",
-            "idleMinutesDescription": "Bir arka plan ajanı tamamlandıktan sonraki boşta kalma süresi.",
-            "idleMinutesLabel": "Şu süre sonra uyut",
-            "idleMinutesSuffix": "dakika",
-            "title": "Boştaki ajanları uyut",
-            "toggleLabel": "Ajan uykusunu aç/kapat"
-          },
           "ca2219fe5e": "Sağ altta bir evcil hayvan gösterin. Değiştirmek, görsel yüklemek veya gizlemek için durum çubuğundaki evcil hayvan menüsünü kullanın.",
           "dd6f0a1d45": "Evcil Hayvan",
           "0e89a574ae": "Sağ alt köşede yüzen animasyonlu evcil hayvan.",
@@ -11745,11 +11683,6 @@
           "d2e00809e4": "Geç",
           "05e0fc3ebf": "Şuna geç:",
           "b2290ed203": "Ceruden bu sunucuya odaklanacak ve projelerini yükleyecektir. Diğer sunuculardaki mevcut terminaller ve tarayıcı sekmeleri canlı kalır.",
-          "9a91c4a0eb": "Uyumlu",
-          "86ed75bec8": "Sunucuyu güncelle",
-          "62ac182a27": "İstemciyi güncelle",
-          "c8791efc45": "Durum kullanılamıyor",
-          "5120beaac6": "Kontrol ediliyor…",
           "b07070ed3c": "Bağlı sunucu yok",
           "99ac81fb43": "{{value0}} sunucusuna geçildi.",
           "b5b5114cb0": "{{value0}} kaldırıldı.",
@@ -12034,20 +11967,14 @@
           "moreTargets": "+{{count}} daha"
         },
         "SshPane": {
-          "c0f1c80166": "Yapılandırılmış SSH hedefi yok.",
           "f495689b82": "İçe aktarma başarısız oldu",
           "68c13b4589": "Test başarısız oldu",
           "81d08bcddf": "Bağlantı başarılı",
           "a43de1d3ee": "Bağlantı kesme başarısız oldu",
           "e95d5ae10e": "Bağlantı başarısız oldu",
           "c2a69510e3": "Hedef kaldırılamadı",
-          "a0237eb1ca": "Hedef kaldırıldı",
-          "2227ce47b6": "Hedef kaydedilemedi",
-          "f602009125": "Hedef eklendi",
-          "b4ba0ce33d": "Hedef güncellendi",
           "4db9afce1c": "Port 1 ile 65535 arasında olmalıdır",
           "0e5aa04161": "Sunucu veya SSH yapılandırma takma adı gereklidir",
-          "f1fc50dad2": "SSH hedefleri yüklenemedi",
           "0cda732f43": "Bağlantı testi başarısız oldu",
           "syncedServerSingular": "{{count}} sunucu eşitlendi",
           "syncedServerPlural": "{{count}} sunucu eşitlendi",
@@ -12089,7 +12016,6 @@
           "remove": "Kaldır…"
         },
         "SshTargetDestructiveActions": {
-          "3bb0cf0ee4": "Bu işlem, hedefi kaldırır ve etkin uzak terminalleri sonlandırır.",
           "bulkTitleSingular": "{{count}} SSH sunucusu kaldırılsın mı?",
           "bulkTitlePlural": "{{count}} SSH sunucusu kaldırılsın mı?",
           "bulkDescription": "Bu ana makineleri Ceruden'daki seçicilerden gizleyin. Eşitleme onları geri getirmez. ~/.ssh/config dosyanız değişmez.",
@@ -12097,7 +12023,6 @@
           "bulkProgress": "{{count}} öğeden {{done}} tanesi kaldırılıyor…",
           "bulkConnectedSingular": "{{count}} sunucu bağlı. Uzak terminalleri kapatılacak.",
           "bulkConnectedPlural": "{{count}} sunucu bağlı. Uzak terminalleri kapatılacak.",
-          "916f480036": "SSH Hedefini Kaldır",
           "remove": "Kaldır",
           "removing": "Kaldırılıyor"
         },
@@ -13141,15 +13066,6 @@
         "experimental": {
           "search": {
             "0d24759f14": "deneysel",
-            "agentHibernation": {
-              "agent": "ajan",
-              "agents": "ajanlar",
-              "description": "Boştaki arka plan ajan terminallerini durdurun. Desteklenen oturumlar yeniden açıldıklarında sürer. Elle başlatılan ajanlar güncel varsayılanları kullanabilir.",
-              "minutes": "dakika",
-              "sleep": "uyku",
-              "terminal": "terminal",
-              "title": "Boştaki ajanları uyut"
-            },
             "newWorktreeCardStyle": {
               "card": "kart",
               "cards": "kartlar",
@@ -13962,7 +13878,6 @@
             "237b391f7c": "bağlantı",
             "8cb870b109": "test",
             "7efd17e816": "ssh",
-            "96ca5d9a0b": "Bir SSH hedefine bağlantıyı test edin.",
             "2cd40ba0d0": "sunucular",
             "5220501141": "yapılandırma",
             "3b12e064a4": "içe aktar",
@@ -13977,8 +13892,7 @@
             "74c6d90d78": "SSH sunucularını yönetin.",
             "53ae83cb55": "SSH Bağlantıları",
             "893c8717f2": "SSH Config'den İçe Aktar",
-            "50416e3809": "Bağlantıyı Test Et",
-            "004ef87a84": "SSH Hedefi Ekle"
+            "50416e3809": "Bağlantıyı Test Et"
           }
         },
         "tasks": {
@@ -14393,10 +14307,7 @@
           "modeTitle": "Bilgisayarı uyanık tut",
           "modeDescriptionWindows": "Ajan modu, ajanlar çalışırken uykuyu önler. Kapağı kapattığınızda ne olacağını güç ayarları belirler.",
           "modeDescriptionMac": "Ajan modu, ajanlar çalışırken boşta uykuya geçişi önler. Kapağı açık tutun.",
-          "modeDescriptionDefault": "Ajan modu, ajanlar çalışırken uykuyu önler; güç ayarları izin veriyorsa kapak kapalıyken de geçerlidir.",
-          "lidNoteWindows": "Kapak kapatıldığındaki davranış bu cihazın güç ayarlarına bağlıdır.",
-          "lidNoteMac": "Kapağı kapatmak bu Mac'i yine de uykuya geçirir.",
-          "lidNoteDefault": "Ceruden, güç ayarları izin veriyorsa kapak kapalıyken bu cihazın uyanık kalmasını ister."
+          "modeDescriptionDefault": "Ajan modu, ajanlar çalışırken uykuyu önler; güç ayarları izin veriyorsa kapak kapalıyken de geçerlidir."
         },
         "agent-status-hooks-copy": {
           "7707c15abb": "Ajan durumu hook'ları",
@@ -17085,7 +16996,6 @@
             "286dbda4d6": "Tekrar dene",
             "476b77745b": "Base Ref'i Değiştir",
             "ed34038d0d": "Branch karşılaştırmasını yenile",
-            "493f963029": "Base ref'i değiştir",
             "a9bf7c171a": "Commit Başarısız Oldu",
             "011f9713fc": "Commit engellendi",
             "cc199ccc5f": "Diğer commit ve remote işlemleri",
@@ -17271,9 +17181,6 @@
             "branchFilesChangedVsBase_one": "{{ref}} ile karşılaştırıldığında {{count}} dosya değişti",
             "noteCount_other": "{{count}} not",
             "noteCount_one": "{{count}} not",
-            "comparingAgainstRef": "{{ref}} ile karşılaştırılıyor",
-            "commitsAheadShort_other": "{{count}} ileride",
-            "commitsAheadShort_one": "{{count}} ileride",
             "unresolvedConflictOfKind": "Çözülmemiş çakışma ({{kind}})",
             "unresolvedConflict": "Çözülmemiş çakışma",
             "locallyResolvedConflictOfKind": "Yerelde çözülmüş çakışma ({{kind}})",
@@ -17959,12 +17866,6 @@
                   }
                 }
               },
-              "compare": {
-                "summary": {
-                  "commitsAhead_other": "{{ref}} referansından {{count}} commit ileride",
-                  "commitsAhead_one": "{{ref}} referansından {{count}} commit ileride"
-                }
-              },
               "conflict": {
                 "status": {
                   "cards": {
@@ -18492,15 +18393,6 @@
           "fetchIcon": "Getir",
           "uploadTooLarge": "256 KB'tan büyük",
           "options": "Seçenekler"
-        }
-      },
-      "pet": {
-        "pet": {
-          "models": {
-            "7433516faf": "Gremlin",
-            "a84d5677ff": "OpenCode",
-            "2528586aa7": "Claudino"
-          }
         }
       },
       "onboarding": {
@@ -19055,9 +18947,6 @@
           "FeatureWallModal": {
             "33dca8bbbe": "Ceruden'nın iş akışlarını tek tek gösteren kısa bir tur.",
             "3567e147c8": "Ceruden'yı tanıyın"
-          },
-          "FeatureWallPreview": {
-            "a666384798": "Bu iş akışında ayrıca"
           },
           "FeatureWallRail": {
             "69ea857689": "Tamamlandı",
@@ -21129,7 +21018,6 @@
         "AutomationsPage": {
           "295698292f": "Yeniden çalıştır",
           "0e110a3469": "Çalıştırmalar",
-          "25060635c6": "Yeni ekle",
           "d207ab4c25": "Bir şablondan başla",
           "15e0bfb13b": "Sil",
           "f4612e3f78": "Düzenle",
@@ -21589,10 +21477,8 @@
       },
       "agent": {
         "AgentCombobox": {
-          "19522e25ee": "Ajanları yönet",
           "986f946354": "Boş Terminal",
           "579c768bde": "Aramanızla eşleşen ajan yok.",
-          "48c6a5a9b4": "Ajanları ara...",
           "9c6b59fe58": "Varsayılan yap",
           "1b0d6965fa": "Mevcut varsayılan"
         },
@@ -25550,7 +25436,6 @@
       "handOffToAnotherAgent": "Ajana devret",
       "untitledSession": "Mevcut oturum",
       "agent": "Ajan",
-      "selectAgent": "Bir Ajan seçin",
       "detectingAgents": "Bu çalışma alanı ana makinesindeki Ajanlar tespit ediliyor…",
       "detectionFailed": "Bu çalışma alanı ana makinesinde Ajanlar tespit edilemedi.",
       "noAgents": "Bu çalışma alanı ana makinesinde etkinleştirilmiş ajan tespit edilmedi.",
@@ -26412,10 +26297,6 @@
       "chat": "Sohbet",
       "terminal": "Terminal",
       "runChatUnavailable": "Çalıştırma sohbeti kullanılamıyor. Çalışma alanı gösteriliyor; kaydedilen çıktılar Çalıştırma Ayrıntıları’nda kalır."
-    },
-    "agentCombobox": {
-      "clearSelection": "Ajan seçimini temizle",
-      "startInTerminal": "{{value0}} ajanını bir terminalde başlat"
     },
     "newWorkspace": {
       "agentOptional": "Ajan [İsteğe bağlı]",
@@ -30338,44 +30219,6 @@
       "ship": {
         "name": "Yapay zekâyla yayınla",
         "description": "Yapay zekânın sizin için commit ve PR taslakları hazırlamasını sağlayın."
-      }
-    },
-    "tiles": {
-      "tile01": {
-        "title": "Paralel çalışma alanı orkestrasyonu"
-      },
-      "tile02": {
-        "title": "Ghostty düzeyinde terminal"
-      },
-      "tile03": {
-        "title": "GitHub ve Linear, yerleşik entegrasyon"
-      },
-      "tile04": {
-        "title": "Desteklenen CLI ajanları"
-      },
-      "tile05": {
-        "title": "Yerleşik tarayıcı + Tasarım Modu"
-      },
-      "tile06": {
-        "title": "Uzak çalışma alanları"
-      },
-      "tile07": {
-        "title": "Monaco düzenleyici, ajana sürükle"
-      },
-      "tile08": {
-        "title": "Satır içi inceleme, ajana geri iletim"
-      },
-      "tile09": {
-        "title": "Ceruden CLI"
-      },
-      "tile10": {
-        "title": "Klavye odaklı"
-      },
-      "tile11": {
-        "title": "Kullanım ve hız sınırı takibi"
-      },
-      "tile12": {
-        "title": "PDF'ler, görseller, CSV, Markdown"
       }
     }
   },

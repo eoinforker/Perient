@@ -75,7 +75,7 @@ export function useMobileSessionContentCreateActions(
             message ||
               translate(
                 'session.useContentCreateActions.noteCreateFailed',
-                'Failed to create markdown note'
+                'Couldn’t create markdown note'
               )
           )
         }
@@ -92,7 +92,7 @@ export function useMobileSessionContentCreateActions(
       throw new Error(
         translate(
           'session.useContentCreateActions.untitledNoteCreateFailed',
-          'Unable to create untitled markdown note'
+          'Couldn’t create untitled markdown note'
         )
       )
     } catch (err) {
@@ -101,7 +101,7 @@ export function useMobileSessionContentCreateActions(
           ? err.message
           : translate(
               'session.useContentCreateActions.noteCreateFailed',
-              'Failed to create markdown note'
+              'Couldn’t create markdown note'
             )
       setCreateError(message)
       showToast(message, 1800)
@@ -119,7 +119,7 @@ export function useMobileSessionContentCreateActions(
       showToast(
         translate(
           'session.useContentCreateActions.browserStreamingUnavailable',
-          "This host can't stream browser tabs"
+          'This computer can’t show browser tabs'
         ),
         1600
       )
@@ -214,7 +214,7 @@ export function useMobileSessionContentCreateActions(
           ? err.message
           : translate(
               'session.useContentCreateActions.browserCreateFailed',
-              'Failed to create browser'
+              'Couldn’t create browser'
             )
       setCreateError(message)
       showToast(message, 1800)

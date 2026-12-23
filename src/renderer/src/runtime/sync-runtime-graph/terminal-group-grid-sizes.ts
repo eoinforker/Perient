@@ -187,14 +187,6 @@ export type TerminalGroupGridSizes = {
   singleGroupWorkspace?: GridSize
 }
 
-/** The grid an unsplit terminal would get in each shown tab group, and in a single-group workspace
- *  that is not shown; undefined until a pane at the default font is measurable. */
-export function measureTerminalGroupGridSizes(
-  defaultFontSize: number
-): TerminalGroupGridSizes | undefined {
-  return measureTerminalGroupGridSizesWithCell(defaultFontSize)?.value
-}
-
 function measureTerminalGroupGridSizesWithCell(
   defaultFontSize: number
 ): { value: TerminalGroupGridSizes; cell: { width: number; height: number } } | undefined {

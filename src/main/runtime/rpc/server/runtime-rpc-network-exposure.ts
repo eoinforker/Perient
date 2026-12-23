@@ -14,7 +14,7 @@ export class RuntimeRpcNetworkExposure extends RuntimeRpcLifecycle {
     return this.wsBoundHost
   }
 
-  // LAN opt-in rebinds loopback and disconnects local clients; reuse their already-issued port so all endpoints can reconnect (STA-2370).
+  // LAN opt-in rebinds loopback and disconnects local clients; reuse their already-issued port so all endpoints can reconnect.
   async ensureNetworkExposure(): Promise<void> {
     // A pinned bind is the operator's exposure choice: never widen it; offers advertise only what it answers.
     if (this.pinnedBindHost) {
@@ -68,7 +68,7 @@ export class RuntimeRpcNetworkExposure extends RuntimeRpcLifecycle {
       this.transports[metaIndex] = { kind: 'websocket', endpoint: widened.endpoint }
     }
     try {
-      // Persist any fallback port so paired endpoints match it on restart (STA-1511).
+      // Persist any fallback port so paired endpoints match it on restart.
       if (this.wsPort !== 0 && widened.transport.resolvedPort !== this.wsPort) {
         writeWsFallbackPort(this.userDataPath, widened.transport.resolvedPort)
       }

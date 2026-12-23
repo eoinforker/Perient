@@ -30,7 +30,7 @@ export const sortByChoices = (t: Translate) =>
     viewOptions.WORKSPACE_SORT_BY_CHOICES,
     {
       name: t('hostScreen.workspaceOptionControls.name', 'Name'),
-      smart: t('hostScreen.workspaceOptionControls.agentActivitySort', 'Agent Activity'),
+      smart: t('hostScreen.workspaceOptionControls.agentActivitySort', 'Agent activity'),
       recent: t('hostScreen.workspaceOptionControls.recent', 'Recent'),
       repo: t('hostScreen.workspaceOptionControls.project', 'Project'),
       manual: t('hostScreen.workspaceOptionControls.manual', 'Manual')
@@ -89,7 +89,7 @@ export const cardPropertyChoices = (t: Translate) =>
       comment: t('hostScreen.workspaceOptionControls.notes', 'Notes'),
       ports: t('hostScreen.workspaceOptionControls.ports', 'Ports'),
       'inline-agents': t('hostScreen.workspaceOptionControls.agentActivity', 'Agent activity'),
-      host: t('hostScreen.workspaceOptionControls.host', 'Host')
+      host: t('hostScreen.workspaceOptionControls.host', 'Computer')
     })
   )
 
@@ -110,7 +110,7 @@ export function cardDisplayChoices(
       cli: 'Ceruden CLI',
       ports: t('hostScreen.workspaceOptionControls.ports', 'Ports'),
       'inline-agents': t('hostScreen.workspaceOptionControls.agentStatuses', 'Agent statuses'),
-      host: t('hostScreen.workspaceOptionControls.host', 'Host'),
+      host: t('hostScreen.workspaceOptionControls.host', 'Computer'),
       branch: hasProjectGroups
         ? t('hostScreen.workspaceOptionControls.branchFolderPath', 'Branch / folder path')
         : t('hostScreen.workspaceOptionControls.branchName', 'Branch name')

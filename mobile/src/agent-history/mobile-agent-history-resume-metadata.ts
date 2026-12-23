@@ -42,7 +42,7 @@ export async function loadMobileResumeMetadata(client: RpcClient): Promise<
     ])
   const repoResult = interpretOrThrowRefusalMessage(
     () => resumeRepoListRead.interpret(repoReply),
-    translate('agentHistory.resume.metadataFailed', 'Unable to load workspace metadata.')
+    translate('agentHistory.resume.metadataFailed', 'Couldn’t load workspace metadata.')
   )
   const folderWorkspaceResult =
     folderWorkspaceReply && resumeFolderWorkspaceListRead.interpret(folderWorkspaceReply)

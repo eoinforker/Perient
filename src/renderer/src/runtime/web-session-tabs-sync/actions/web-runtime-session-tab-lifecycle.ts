@@ -293,7 +293,7 @@ async function callWebRuntimeSessionTabMethod(
       redrawServerLayoutWorkspace(environmentId, args.worktreeId)
     }
     if (undeliveredUserClose) {
-      // Why: clearing here let the host's next snapshot bring back a tab the user closed (STA-6224).
+      // Why: clearing here let the host's next snapshot bring back a tab the user closed.
       // The resolved host id was added last and is the one the host knows.
       holdUndeliveredUserClose(
         intentOwner,

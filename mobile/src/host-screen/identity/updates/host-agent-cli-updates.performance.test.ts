@@ -12,7 +12,7 @@ import {
   flushMicrotasks
 } from './host-agent-cli-updates.test-fixture'
 
-// #71362 (STA-30018, STA-30020): each manual phone Update triggered two full host
+// #71362: each manual phone Update triggered two full host
 // `agentCliUpdate.check` RPCs (one from the RPC answer, one from `agentCliUpdateFinished`),
 // and a lost-answer update that failed kept `followLostRuns` subscribed forever, forcing full
 // checks on every later reconnect and unrelated CLI finish.

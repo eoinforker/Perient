@@ -2262,7 +2262,6 @@
       "remoteHost": "Hôte distant"
     },
     "nativeScreenRecovery": {
-      "title": "Une erreur est survenue",
       "tryAgain": "Réessayer",
       "home": "Accueil"
     },
@@ -3751,8 +3750,7 @@
       "stateClosed": "Fermée",
       "stateDraft": "Brouillon",
       "stateMerged": "Fusionnée",
-      "stateOpen": "Ouverte",
-      "unavailable": "Checks indisponibles"
+      "stateOpen": "Ouverte"
     },
     "tab": {
       "updated": "mis à jour {{time}}",
@@ -5027,11 +5025,6 @@
       "unavailable": "Les chats {{agent}} ne sont pas disponibles sur cet ordinateur.",
       "uncheckable": "Ceruden n'a pas pu vérifier ce qui s'exécute dans ce terminal. Réessayez.",
       "unconfirmed": "Ceruden n'a pas pu confirmer l'ouverture du chat. Vérifiez vos onglets avant de réessayer."
-    },
-    "textSizeSheet": {
-      "chatTitle": "Texte du chat",
-      "size": "Taille",
-      "moreChat": "Plus de réglages de texte"
     },
     "terminalToolbar": {
       "directionPad": "Pavé directionnel",
@@ -7394,7 +7387,6 @@
       "unread": "Non lu",
       "hideWorkers": "Masquer {{workers}}",
       "showWorkers": "Afficher {{workers}}",
-      "noComputerTitle": "Aucun ordinateur connecté",
       "showMore": "Afficher {{shown}} de plus",
       "remaining": "{{left}} restants",
       "showMoreWorkspaces_one": "Afficher {{count}} espace de travail de plus",
@@ -10073,7 +10065,6 @@
     },
     "section": {
       "title": "Bots",
-      "summary": "{{title}} · bots : {{total}} · à traiter : {{attention}} · non lus : {{unread}} · en activité : {{working}}",
       "loadingStatus": "Chargement des bots…",
       "loadingShort": "Chargement…",
       "newBot": "Nouveau bot",
@@ -10393,7 +10384,6 @@
       "caughtUp": "Vous êtes à jour",
       "pairComputer": "Appairez un ordinateur pour voir son activité ici.",
       "loading": "Chargement de l’activité…",
-      "noComputerBody": "L’activité s’affichera ici dès qu’un ordinateur se connectera.",
       "noUnread": "Aucune activité non lue",
       "body": "Vous trouverez ici les agents qui ont besoin de vous, les tours terminés et les demandes des bots."
     },
@@ -10407,7 +10397,6 @@
     "emptyTitle": "Aucune session pour l'instant",
     "pairComputer": "Appairez un ordinateur pour voir ses sessions ici.",
     "loading": "Chargement des sessions…",
-    "noComputerBody": "Les sessions apparaissent ici dès qu'un ordinateur se connecte.",
     "emptyBody": "Lancez un agent et sa session apparaîtra ici.",
     "segments": {
       "workspaces": "Espaces de travail"
@@ -10419,7 +10408,6 @@
     "emptyTitle": "Aucun espace de travail",
     "pairComputer": "Appairez un ordinateur pour voir ses espaces de travail ici.",
     "loading": "Chargement des espaces de travail…",
-    "noComputerBody": "Les espaces de travail apparaissent ici dès qu'un ordinateur se connecte.",
     "filteredTitle": "Aucun espace de travail ne correspond à ces filtres",
     "clearFilters": "Réinitialiser les filtres",
     "emptyBody": "Créez un espace de travail et il apparaîtra ici.",

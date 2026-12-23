@@ -25,7 +25,7 @@ function addProjectRuntimeDistros(store: RuntimeStore, repos: Repo[], add: (d: u
   if (typeof store.getProjects !== 'function' || typeof store.getSettings !== 'function') {
     return
   }
-  // One catalog copy and one settings read per pass, not one per repo (STA-25106).
+  // One catalog copy and one settings read per pass, not one per repo.
   const settings = store.getSettings()
   const projectByRepoId = new Map<string, Project>()
   for (const project of store.getProjects()) {

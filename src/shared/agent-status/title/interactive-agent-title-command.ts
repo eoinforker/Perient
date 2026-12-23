@@ -43,7 +43,7 @@ function hasUnquotedShellOperator(commandLine: string): boolean {
  * (`claude -p …`), an informational run (`claude --help`), a background launch (`claude --bg`) or
  * a non-session subcommand (`claude mcp serve`), none of which draws the agent's composer here.
  * Why positive: a title is a retained heuristic, so only a title that reads as the TUI itself may
- * make the tui-idle wait hold for that TUI's own paint (STA-14925). Anything else, including an
+ * make the tui-idle wait hold for that TUI's own paint. Anything else, including an
  * argv the agent's grammar table does not recognize and an agent with no table, is not a known
  * interactive launch and the pane keeps the rule it had before.
  */

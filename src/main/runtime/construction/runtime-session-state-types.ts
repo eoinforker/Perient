@@ -29,6 +29,6 @@ export type PendingMobileTerminalCreate = {
   paired: boolean
   selectIfNoActiveTab: boolean
   viewMode?: 'terminal' | 'chat'
-  /** Retain launch delivery over bare renderer PTYs; silent settlement would lose the command (STA-3214). */
+  /** Retain launch delivery over bare renderer PTYs; silent settlement would lose the command. */
   startupCommand?: string
 }

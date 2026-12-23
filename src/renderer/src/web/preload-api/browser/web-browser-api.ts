@@ -31,6 +31,9 @@ export function createBrowserApi(): NonNullable<Partial<PreloadApi>['browser']> 
     onGuestDiscardProtectionChanged: () => () => {},
     openDevTools: () => Promise.resolve(false),
     setViewportOverride: () => Promise.resolve(false),
+    capturePageAtSize: () => Promise.resolve(null),
+    readPageLook: () => Promise.resolve(null),
+    readElementSources: () => Promise.resolve({}),
     reportViewportScrollState: () => {},
     setAnnotationViewportBridge: () => Promise.resolve(false),
     // A web client never hosts pages, so it has no lease to publish over.

@@ -21,7 +21,6 @@ import {
   structuredMailSource,
   type MailSourceMessage,
   type StructuredMailProvenanceCache,
-  type StructuredMailSourceInput,
   type StructuredMailSourceResult
 } from './structured-mail-sender-source'
 
@@ -30,7 +29,6 @@ export {
   structuredMailSource,
   type MailSourceMessage,
   type StructuredMailProvenanceCache,
-  type StructuredMailSourceInput,
   type StructuredMailSourceResult
 }
 

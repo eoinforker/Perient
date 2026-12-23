@@ -17,8 +17,6 @@ import {
   type WorkerApprovalOutcome
 } from '../../../../../shared/orchestration/approvals/worker-approval-payload'
 
-export { ORCHESTRATION_APPROVAL_CALLER_PREFIX }
-
 export type ChatWorkerPrompt = { revision: number; body: AgentJournalApprovalItem }
 export type ChatWorkerPromptReader = (
   sessionId: string,

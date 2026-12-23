@@ -59,7 +59,7 @@ export type RuntimeClientEvent =
   | { type: 'terminalAgentAttention'; worktreeId: string }
   /** Only while this host's own phone reads the sidebar feed; every other reader drops it. */
   | SidebarInputsChangedEvent
-  // Paired clients lack ssh:state-changed IPC; publish host SSH transitions so their reconnect overlays update (STA-1468).
+  // Paired clients lack ssh:state-changed IPC; publish host SSH transitions so their reconnect overlays update.
   | { type: 'sshStateChanged'; targetId: string; state: SshConnectionState }
   | {
       type: 'worktreeTerminalSleepState'

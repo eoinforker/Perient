@@ -23,35 +23,35 @@
   {
     "filePath": "mobile/src/browser/pane-view/MobileBrowserPageKeys.tsx",
     "kind": "object-property:label",
-    "text": "\u21e7Tab",
+    "text": "⇧Tab",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/browser/pane-view/MobileBrowserPageKeys.tsx",
     "kind": "object-property:label",
-    "text": "\u2318",
+    "text": "⌘",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/browser/pane-view/MobileBrowserPageKeys.tsx",
     "kind": "object-property:label",
-    "text": "\u2325",
+    "text": "⌥",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/browser/pane-view/MobileBrowserPageKeys.tsx",
     "kind": "object-property:label",
-    "text": "\u2303",
+    "text": "⌃",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/browser/pane-view/MobileBrowserPageKeys.tsx",
     "kind": "object-property:label",
-    "text": "\u21e7",
+    "text": "⇧",
     "dynamic": false,
     "count": 1
   },
@@ -229,13 +229,6 @@
     "text": "Native screen failed to render",
     "dynamic": false,
     "count": 1
-  },
-  {
-    "filePath": "mobile/src/files/preview/mobile-file-preview-route.ts",
-    "kind": "object-property:message",
-    "text": "Unable to load preview",
-    "dynamic": false,
-    "count": 3
   },
   {
     "filePath": "mobile/src/home/MobileHomeTopBar.tsx",
@@ -576,7 +569,7 @@
   {
     "filePath": "mobile/src/terminal/key-input/terminal-key-definitions.ts",
     "kind": "object-property:label",
-    "text": "\u21e7Tab",
+    "text": "⇧Tab",
     "dynamic": false,
     "count": 1
   },
@@ -796,13 +789,6 @@
     "filePath": "mobile/src/project-admission/AddProjectFormViews.tsx",
     "kind": "jsx-attribute:placeholder",
     "text": "https://github.com/owner/repo",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "mobile/src/ui/theme/typography.ts",
-    "kind": "object-property:title",
-    "text": "title3",
     "dynamic": false,
     "count": 1
   }

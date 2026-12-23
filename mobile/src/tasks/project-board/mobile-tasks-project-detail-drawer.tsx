@@ -152,6 +152,7 @@ export function renderMobileTasksProjectDetailDrawer(model: ConnectionPresentati
                       const selected = projectRowItem.content.issueType?.id === issueType.id
                       return (
                         <Pressable
+                          accessibilityRole="button"
                           key={issueType.id}
                           style={({ pressed }) => [
                             styles.detailChip,
@@ -177,6 +178,7 @@ export function renderMobileTasksProjectDetailDrawer(model: ConnectionPresentati
                     })}
                     {projectRowItem.content.issueType ? (
                       <Pressable
+                        accessibilityRole="button"
                         style={({ pressed }) => [styles.detailChip, pressed && pressedStyle]}
                         disabled={projectMutating}
                         onPress={() => void mutateProjectRowIssueType(projectRowItem, null)}
@@ -200,7 +202,7 @@ export function renderMobileTasksProjectDetailDrawer(model: ConnectionPresentati
             {canCreateWorkspaceFromProjectRow(projectRowItem) ? (
               <ListRow
                 key="create"
-                title={t('tasks.projectDetailDrawer.createWorkspace', 'Create Workspace')}
+                title={t('tasks.projectDetailDrawer.createWorkspace', 'Create workspace')}
                 leading={<Plus size={16} color={colors.textPrimary} />}
                 disabled={creatingKey === `github-project:${projectRowItem.id}`}
                 onPress={() =>

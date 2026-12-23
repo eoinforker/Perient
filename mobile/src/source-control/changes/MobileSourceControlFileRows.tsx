@@ -181,6 +181,7 @@ export function ChangeFileRow({
     !rowBusy && hasConflictActions
       ? item.conflictResolutions.map((resolution) => (
           <Pressable
+            accessibilityRole="button"
             key={resolution}
             style={({ pressed }) => [
               styles.conflictActionButton,
@@ -213,6 +214,7 @@ export function ChangeFileRow({
       </View>
     ) : !hasConflictActions && (item.canUnstage || item.canStage) ? (
       <Pressable
+        accessibilityRole="button"
         style={({ pressed }) => [
           styles.iconButton,
           ioBusy && styles.iconButtonDisabled,
@@ -255,6 +257,7 @@ export function ChangeFileRow({
     >
       {(guardPress) => (
         <Pressable
+          accessibilityRole="button"
           style={[
             styles.fileRow,
             (detail || splitGitPath(item.path).folder) && styles.fileRowTwoLine,

@@ -52,13 +52,9 @@ import { feedAgentSessionStats } from '../stats/agent-session-stats-feed'
 import { feedPRRefreshStats } from '../stats/pr-refresh-stats-feed'
 import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data-path'
 
-import type {
-  DesktopCoreComposition,
-  DesktopCoreNative,
-  DesktopCorePaths
-} from './desktop-core-composition-types'
+import type { DesktopCoreComposition, DesktopCoreNative } from './desktop-core-composition-types'
 import { loadOrchestrationDbClassIfPresent } from '../runtime/orchestration/db/orchestration-db-class'
-export type { DesktopCoreComposition, DesktopCoreNative, DesktopCorePaths }
+export type { DesktopCoreNative }
 
 function startCoreObservers(core: DesktopCore, store: Store, deps: DesktopCoreComposition): void {
   const { native, paths } = deps

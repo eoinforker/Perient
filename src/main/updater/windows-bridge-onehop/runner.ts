@@ -24,7 +24,7 @@ import {
 } from './trigger'
 
 export type { OneHopRunnerDeps } from './config'
-export type { OneHopAutoUpdater, OneHopRunResult, WindowsBridgeOneHopOutcome } from './trigger'
+export type { OneHopAutoUpdater } from './trigger'
 
 export async function runWindowsBridgeOneHop<
   TToken extends { cancel: () => void } = DefaultOneHopCancellationToken

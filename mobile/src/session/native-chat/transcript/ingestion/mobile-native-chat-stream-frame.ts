@@ -72,7 +72,7 @@ export function applyMobileNativeChatStreamFrame(args: {
       error: hostCopyMessageText(
         frame.message ??
           frame.error ??
-          translate('chat.streamFrame.streamFailed', 'Transcript stream failed')
+          translate('chat.streamFrame.streamFailed', 'Couldn’t load the messages')
       )
     }
   }
@@ -80,7 +80,7 @@ export function applyMobileNativeChatStreamFrame(args: {
   if (frame.type === 'end') {
     return {
       kind: 'error',
-      error: translate('chat.streamFrame.streamEnded', 'Transcript stream ended')
+      error: translate('chat.streamFrame.streamEnded', 'Messages stopped updating')
     }
   }
   if (frame.type !== 'snapshot' && frame.type !== 'replacement' && frame.type !== 'appended') {

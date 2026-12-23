@@ -38,7 +38,6 @@ export {
   isWindowsCodexRestartKeptRunning,
   notifyWindowsCodexRestartKeptOldAccount,
   readWindowsCodexRestartRefusal,
-  settleKeptWindowsCodexRestartPty,
   showWindowsCodexRestartRefusal,
   windowsCodexRestartRefusalText
 } from './windows-codex-restart-refusal'

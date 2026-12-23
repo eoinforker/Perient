@@ -32,8 +32,8 @@ it('keeps the selected radio and description in sync with both saved defaults', 
   const radio = (label: string) =>
     renderer.root.findByProps({ accessibilityRole: 'radio', accessibilityLabel: label })
   const check = (chat: boolean) => {
-    expect(radio('Chat UI').props['aria-checked']).toBe(chat)
-    expect(radio('TUI').props['aria-checked']).toBe(!chat)
+    expect(radio('Chat').props['aria-checked']).toBe(chat)
+    expect(radio('Terminal').props['aria-checked']).toBe(!chat)
     expect(
       renderer.root.findByProps({
         children: chat ? 'Read formatted messages and code.' : 'Control the agent in the terminal.'
@@ -41,11 +41,11 @@ it('keeps the selected radio and description in sync with both saved defaults', 
     ).toBeDefined()
   }
   check(false)
-  await act(async () => radio('Chat UI').props.onPress())
+  await act(async () => radio('Chat').props.onPress())
   check(true)
   expect(await loadNewAgentSurface()).toBe('chat')
   expect(await loadDefaultSessionView()).toBe('chat')
-  await act(async () => radio('TUI').props.onPress())
+  await act(async () => radio('Terminal').props.onPress())
   check(false)
   expect(await loadNewAgentSurface()).toBe('terminal')
   expect(await loadDefaultSessionView()).toBe('terminal')

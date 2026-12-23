@@ -33,7 +33,7 @@ import { triggerSelection } from '../platform/haptics/haptics'
 import { ImageLibraryPermissionError } from '../platform/media-picking/media-picker-contract'
 import { useMediaPicker } from '../platform/media-picking/media-picker'
 import { SettingsNote } from '../settings/settings-screen-frame'
-import { radii, spacing } from '../theme/mobile-theme'
+import { pressedStyle, radii, spacing } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 import { useMobileColors } from '../theme/use-mobile-color-scheme'
 import { BotAvatarPhotoError, botAvatarPngFromPhoto } from './bot-avatar-photo'
@@ -325,7 +325,10 @@ function Tile(props: {
         }
         props.onPress()
       }}
-      style={[styles.tile, props.checked && styles.tileOn]}
+      style={({ pressed }) => [
+        [styles.tile, props.checked && styles.tileOn],
+        pressed && pressedStyle
+      ]}
     >
       <MobileBotAvatar avatar={props.avatar} size={props.size - 6} />
     </Pressable>

@@ -11,11 +11,7 @@ import {
 import type { PackageSubpathMode } from './package-subpath-targets'
 import { buildTsconfigAliasCandidates, loadWorktreeTsconfigPaths } from './tsconfig-paths-resolver'
 
-export {
-  buildRelativeImportCandidates,
-  isRelativeSpecifier,
-  joinWorktreePath
-} from './import-candidate-paths'
+export { buildRelativeImportCandidates, joinWorktreePath } from './import-candidate-paths'
 
 export type ImportSpecifierAtCursor = {
   specifier: string

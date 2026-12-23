@@ -42,8 +42,6 @@ import {
   type UsageLimitCutDisposition
 } from './structured-agent-session-usage-limit-disposition'
 
-export { readSavedUsageLimitCut } from './structured-agent-session-usage-limit-chain'
-
 /** Scheduling is derived from the current cut; only a person's cancellation survives restart. */
 export class StructuredAgentSessionUsageLimitContinue {
   private timer: ReturnType<typeof setInterval> | undefined

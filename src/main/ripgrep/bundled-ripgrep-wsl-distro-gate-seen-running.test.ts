@@ -1,4 +1,4 @@
-// STA-25873: Quick Open and search on a running WSL project must not wait on a fresh
+// Quick Open and search on a running WSL project must not wait on a fresh
 // `wsl --list --running` after an idle gap, while a stopped distro is still never touched (E9).
 // A live WSL watcher in the distro reports in every ~2 s; that output is the running proof.
 import { EventEmitter } from 'node:events'

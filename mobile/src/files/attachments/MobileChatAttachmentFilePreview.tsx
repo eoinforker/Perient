@@ -342,7 +342,7 @@ export function MobileChatAttachmentFilePreview({
             onError={() =>
               setState({
                 status: 'error',
-                error: new Error(t('files.filePreviewScreen.loadFailed', 'Unable to load preview'))
+                error: new Error(t('files.filePreviewScreen.loadFailed', 'Couldn’t load preview'))
               })
             }
             label={name}
@@ -363,7 +363,9 @@ export function MobileChatAttachmentFilePreview({
   } else if (!ready) {
     body = (
       <View style={styles.state}>
-        <Text style={styles.stateText}>{t('common.waitingForHost', 'Waiting for host…')}</Text>
+        <Text style={styles.stateText}>
+          {t('common.waitingForHost', 'Waiting for your computer…')}
+        </Text>
       </View>
     )
   } else {

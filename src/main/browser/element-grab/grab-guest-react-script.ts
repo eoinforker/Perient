@@ -63,6 +63,72 @@ export const GRAB_GUEST_REACT_SCRIPT = `  function isElementFixed(el) {
       .replace(/^\\.\\//, '');
   }
 
+  function getComponentStack(fiber) {
+    var made = fiber && (fiber._debugStack || fiber.debugStack);
+    var stack = made && (typeof made === 'string' ? made : made.stack);
+    return typeof stack === 'string' ? stack.split('\\n').slice(0, 12).join('\\n') : null;
+  }
+
+  // React 19 records where an element was written as a stack; library elements defer to their owner.
+  function getSourceStacks(el) {
+    var stacks = [];
+    try {
+      var fiber = getFiberFromElement(el);
+      for (var depth = 0; fiber && depth < 12 && stacks.length < 6; depth++) {
+        var stack = getComponentStack(fiber);
+        if (stack) stacks.push(clampStr(stack, 4000));
+        fiber = fiber._debugOwner || fiber.owner;
+      }
+    } catch (e) {}
+    return stacks;
+  }
+
+  // How many elements on this page came from the same line, so a shared one is not restyled by surprise.
+  function countSameSource(el) {
+    try {
+      var site = getWrittenAt(el);
+      if (!site) return 0;
+      var peers = el.ownerDocument.getElementsByTagName(el.tagName);
+      var count = 0;
+      for (var i = 0; i < peers.length && i < 2000; i++) {
+        if (getWrittenAt(peers[i]) === site) count++;
+      }
+      return count;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  var writtenAtByStack = new WeakMap();
+  function getWrittenAt(el) {
+    var fiber = getFiberFromElement(el);
+    var made = fiber && (fiber._debugStack || fiber.debugStack);
+    // Reading a stack the first time makes the browser format it, so each one is read once.
+    if (made && typeof made === 'object' && writtenAtByStack.has(made)) return writtenAtByStack.get(made);
+    var stack = getComponentStack(fiber);
+    if (stack) {
+      var site = stack.split('\\n')[2] || null;
+      if (typeof made === 'object') writtenAtByStack.set(made, site);
+      return site;
+    }
+    var source = fiber && fiber._debugSource;
+    if (source && source.fileName) {
+      return source.fileName + ':' + source.lineNumber + ':' + source.columnNumber;
+    }
+    var loc = el.__svelte_meta && el.__svelte_meta.loc;
+    return loc && loc.file ? loc.file + ':' + loc.line + ':' + loc.column : null;
+  }
+
+  function getTemplateSource(el) {
+    var loc = el.__svelte_meta && el.__svelte_meta.loc;
+    if (loc && loc.file && typeof loc.line === 'number') {
+      // Svelte 4 counts lines from zero and also reports a character offset.
+      return cleanSourcePath(loc.file) + ':' + (loc.line + (typeof loc.char === 'number' ? 1 : 0));
+    }
+    var vue = el.__vueParentComponent;
+    return vue && vue.type && typeof vue.type.__file === 'string' ? cleanSourcePath(vue.type.__file) : null;
+  }
+
   function getReactMetadata(el) {
     try {
       var fiber = getFiberFromElement(el);
@@ -84,6 +150,10 @@ export const GRAB_GUEST_REACT_SCRIPT = `  function isElementFixed(el) {
         }
         fiber = fiber.return;
         depth++;
+      }
+      if (!sourceFile) {
+        sourceFile = getTemplateSource(el);
+        if (sourceFile && containsSecret(sourceFile)) sourceFile = null;
       }
       return {
         reactComponents: components.length > 0
@@ -142,6 +212,7 @@ export const GRAB_GUEST_REACT_SCRIPT = `  function isElementFixed(el) {
         isFixed: isElementFixed(outerFrame || el),
         reactComponents: react.reactComponents,
         sourceFile: react.sourceFile,
+        sameSourceCount: countSameSource(el),
         textSnippet: getTextSnippet(el),
         htmlSnippet: getHtmlSnippet(el),
         attributes: getSafeAttributes(el),
@@ -162,6 +233,7 @@ export const GRAB_GUEST_REACT_SCRIPT = `  function isElementFixed(el) {
       },
       nearbyText: getNearbyText(el),
       ancestorPath: getAncestorPath(el),
+      sourceStacks: react.sourceFile ? [] : getSourceStacks(el),
       screenshot: null
     };
   }

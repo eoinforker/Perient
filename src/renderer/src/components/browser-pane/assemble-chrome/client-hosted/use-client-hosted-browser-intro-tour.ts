@@ -4,6 +4,8 @@ import { requestContextualTourWhenReady } from '@/components/contextual-tours/re
 import { setClientHostedBrowserTourViewer } from '@/components/contextual-tours/client-hosted-browser-tour-viewer'
 import { useClientHostViewer } from '@/runtime/browser/client-hosting/use-client-host-viewer'
 import { appStoreActions } from '@/store/actions'
+import { useAppStore } from '@/store'
+import { isContextualTourSessionConsumed } from '@/store/slices/ui/ui-slice-tour-actions'
 
 /** Force the transition tour for existing users; keep the one-time seen gate here because forced requests bypass automatic eligibility. */
 export function useClientHostedBrowserIntroTour(environmentId: string, enabled: boolean): void {
@@ -31,7 +33,9 @@ export function useClientHostedBrowserIntroTour(environmentId: string, enabled: 
     setClientHostedBrowserTourViewer(viewer)
     return requestContextualTourWhenReady({
       id: 'client-hosted-browser',
-      source: 'client_hosted_browser_visible'
+      source: 'client_hosted_browser_visible',
+      shouldContinue: () =>
+        !isContextualTourSessionConsumed(useAppStore.getState(), 'client-hosted-browser')
     })
   }, [enabled, persistedUIReady, seen, viewer])
 }

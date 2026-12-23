@@ -8,9 +8,6 @@ export const CERUDEND_SNAPSHOT_MEMBERS = [
   'profile-move-intents'
 ] as const
 
-/** Live daemon ownership and regenerable logs must survive restore untouched. */
-export const CERUDEND_SNAPSHOT_EXCLUDED = ['daemon', 'logs'] as const
-
 export const CERUDEND_STATE_RESTORE_STAGE_DIRNAME = '.cerudend-state-restore-stage'
 
 export const CERUDEND_STATE_MUTATION_LOCK_DIRNAME = 'cerudend-state-mutation.lock'

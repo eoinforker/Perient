@@ -66,7 +66,7 @@ describe('connection diagnostics localization', () => {
     }
     expect(diagnoseConnection(staleOfflineArgs, enT)).toEqual({
       likelyCause:
-        'Before the last network change: Relay answered, but the desktop is not connected to it (close code 4404, host offline).',
+        'Before the last network change: Relay answered, but your computer is not connected to it (close code 4404).',
       nextStep:
         'Check the desktop is awake, Ceruden is running, and it is signed in to Ceruden Cloud.',
       reportability: 'none'
@@ -101,8 +101,8 @@ describe('connection diagnostics localization', () => {
     expect(formatEndpoint('not-a-url')).toBe('invalid endpoint')
     await activateMobileUiLocale('en')
     expect(unreachableHostDetail('wss://100.64.0.1:443')).toBe(
-      'Cannot reach 100.64.0.1. Check Tailscale'
+      'Can’t reach 100.64.0.1. Check Tailscale'
     )
-    expect(unreachableHostDetail('not-a-url')).toBe('Cannot reach invalid endpoint')
+    expect(unreachableHostDetail('not-a-url')).toBe('Can’t reach invalid address')
   })
 })

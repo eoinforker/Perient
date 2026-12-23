@@ -59,7 +59,7 @@ export async function launchAgentWithPrompt(args: {
       kind: 'not-started',
       message:
         message ||
-        translate('session.prAiTriageLaunch.loadFailed', 'Could not load the available agents.')
+        translate('session.prAiTriageLaunch.loadFailed', 'Couldn’t load the available agents.')
     }
   }
   if (resolved.kind === 'unavailable') {

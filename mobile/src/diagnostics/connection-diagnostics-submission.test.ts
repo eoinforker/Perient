@@ -16,7 +16,8 @@ afterEach(() => {
 })
 
 describe('mobile connection diagnostics submission decoupling', () => {
-  it('fails closed without calling fetch when EXPO_PUBLIC_PERIENT_FEEDBACK_URL is unset', async () => {
+  it('fails closed without calling fetch when EXPO_PUBLIC_CERUDEN_FEEDBACK_URL is unset', async () => {
+    vi.stubEnv('EXPO_PUBLIC_CERUDEN_FEEDBACK_URL', '')
     vi.stubEnv('EXPO_PUBLIC_PERIENT_FEEDBACK_URL', '')
     const fetchSpy = vi.fn(async () => new Response(null, { status: 200 }))
 
@@ -48,20 +49,24 @@ describe('mobile connection diagnostics submission decoupling', () => {
     expect(fetchSpy).not.toHaveBeenCalled()
   })
 
-  it('submits to an explicitly configured EXPO_PUBLIC_PERIENT_FEEDBACK_URL endpoint', async () => {
-    vi.stubEnv('EXPO_PUBLIC_PERIENT_FEEDBACK_URL', 'https://feedback.perient.example/v1/feedback')
-    const fetchSpy = vi.fn(async () => new Response(null, { status: 200 }))
+  it.each(['EXPO_PUBLIC_CERUDEN_FEEDBACK_URL', 'EXPO_PUBLIC_PERIENT_FEEDBACK_URL'])(
+    'submits to the endpoint configured in %s',
+    async (name) => {
+      vi.stubEnv('EXPO_PUBLIC_CERUDEN_FEEDBACK_URL', '')
+      vi.stubEnv(name, 'https://feedback.ceruden.example/v1/feedback')
+      const fetchSpy = vi.fn(async () => new Response(null, { status: 200 }))
 
-    expect(resolveConnectionDiagnosticsEndpoint()).toBe(
-      'https://feedback.perient.example/v1/feedback'
-    )
-    await expect(submitConnectionDiagnostics(SAMPLE_SUBMISSION, fetchSpy)).resolves.toEqual({
-      ok: true
-    })
-    expect(fetchSpy).toHaveBeenCalledTimes(1)
-    expect(fetchSpy).toHaveBeenCalledWith(
-      'https://feedback.perient.example/v1/feedback',
-      expect.objectContaining({ method: 'POST' })
-    )
-  })
+      expect(resolveConnectionDiagnosticsEndpoint()).toBe(
+        'https://feedback.ceruden.example/v1/feedback'
+      )
+      await expect(submitConnectionDiagnostics(SAMPLE_SUBMISSION, fetchSpy)).resolves.toEqual({
+        ok: true
+      })
+      expect(fetchSpy).toHaveBeenCalledTimes(1)
+      expect(fetchSpy).toHaveBeenCalledWith(
+        'https://feedback.ceruden.example/v1/feedback',
+        expect.objectContaining({ method: 'POST' })
+      )
+    }
+  )
 })

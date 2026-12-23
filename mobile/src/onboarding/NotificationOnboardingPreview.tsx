@@ -83,6 +83,7 @@ export function NotificationOnboardingPreview({ active }: Props) {
   return (
     <View
       accessible={false}
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       pointerEvents="none"

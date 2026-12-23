@@ -1830,12 +1830,7 @@
         "modifierOnly": "請按下一般按鍵，不要只按修飾鍵。",
         "invalidBindingValue": "請使用字串、字串陣列、null 或 false。",
         "stringArrayRequired": "請使用字串陣列。",
-        "fileNotObject": "鍵繫結檔案必須包含 JSON 物件。",
-        "digitIndex": "請選擇 1–9 的數字鍵搭配修飾鍵，例如 Cmd+1 或 Ctrl+1。",
-        "exampleChord": "請使用 Ctrl+Shift+P 或 Cmd+K 這類快速鍵。",
-        "modOrPlatform": "請使用 Mod 或特定平台的修飾鍵，不要同時使用兩者。",
-        "needModifier": "請至少包含一個修飾鍵。",
-        "needNonModifier": "請按下一般按鍵，不要只按修飾鍵。"
+        "fileNotObject": "鍵繫結檔案必須包含 JSON 物件。"
       },
       "diagnostics": {
         "sectionNotObject": "{{section}} 必須是物件。",
@@ -1846,18 +1841,6 @@
         "conflictingOverrides": "已忽略有衝突的自訂快速鍵：{{actions}}。",
         "readFailed": "無法讀取鍵繫結檔案：{{reason}}"
       },
-      "actions": {
-        "tab": {
-          "newAgentNamed": "新增 {{agent}} 分頁",
-          "newAgent": "新增代理程式分頁（預設代理程式）"
-        }
-      },
-      "filters": {
-        "all": "全部",
-        "modified": "已修改",
-        "conflicts": "衝突"
-      },
-      "conflict": "{{binding}} 與 {{titles}} 衝突。",
       "dashboardOff": "儀表板未啟用",
       "groups": {
         "agents": "代理程式",
@@ -2069,7 +2052,6 @@
         "notInstalled": "未安裝 Ceruden"
       },
       "noGitHubBots": "GitHub 上還沒有機器人",
-      "connectorPeopleCount": "{{count}} 人有權存取",
       "tidyUp": {
         "readChats_other": "讀取了 {{count}} 則聊天",
         "took": "耗時 {{value}} 分鐘",
@@ -2110,8 +2092,6 @@
         "undoTip": "將 MEMORY.md 還原成這次整理之前的樣子。主題檔案與封存中的副本會保留。",
         "undoAction": "復原",
         "showAll": "顯示全部（{{count}} 項）",
-        "everyDayAfterLine": "每天 {{time}} 之後",
-        "everySevenDaysAfterLine": "每 7 天 {{time}} 之後",
         "everyDay": "每天",
         "everySevenDays": "每 7 天",
         "subtitle": "有新聊天時整理記憶。",
@@ -2283,7 +2263,6 @@
       "addConnector": "新增連接器",
       "connectorRequests": "{{count}} 個請求",
       "connectorRequests_other": "{{count}} 個請求",
-      "connectorOnlyYou": "僅你自己",
       "memorySource": "來自 {{source}}",
       "memoryAlreadySaved": "這條已經在記憶裡了",
       "memoryNoFact": "請先輸入一些文字",
@@ -3937,20 +3916,6 @@
           "jcode_label": "Jcode",
           "minimax_code_label": "MiniMax Code",
           "reasonix_label": "Reasonix"
-        },
-        "skill": {
-          "cli": {
-            "prerequisite": {
-              "79371593b0": "Ceruden CLI 在 PATH 上尚不可見",
-              "e99d7dc36f": "Ceruden CLI 註冊需要注意",
-              "2db0bd7515": "Ceruden CLI 註冊不可用",
-              "8d6eedf97e": "無法在 PATH 中註冊 Ceruden CLI。",
-              "0f116999f1": "設定前，請重新啟動 shell，或將 Ceruden CLI 目錄新增至 PATH。",
-              "15cbedc3e3": "在執行代理程式技能設定之前安裝 Ceruden CLI。",
-              "windowsPathUnknown": "Ceruden 無法檢查你的 Windows 使用者 PATH",
-              "refreshCliRegistration": "請重新整理 CLI 註冊狀態後重試。"
-            }
-          }
         }
       },
       "remotePairingCopy": {
@@ -4044,9 +4009,7 @@
             "label": {
               "eb052ab0f6": "Finder",
               "f2aa906c95": "檔案總管",
-              "8247848395": "檔案管理員",
-              "85cc2c844c": "在 {{name}} 中開啟",
-              "57b632c0bd": "開啟於 "
+              "8247848395": "檔案管理員"
             }
           }
         }
@@ -4680,10 +4643,6 @@
         "releaseHint": "按住 {{rcKey}} 並點一下可檢查最新候選版本（RC），按住 {{perfKey}} 並點一下可檢查最新效能測試版。",
         "localMacBuildHint": "按住 ⌥ 並點一下可選擇本機的 macOS 版本。"
       },
-      "agentSkillCliPrerequisite": {
-        "registrationToastDescription": "請核准系統提示，以便技能設定使用 Ceruden CLI 命令。",
-        "registrationToastTitle": "Ceruden 需要將 CLI 註冊至 PATH。"
-      },
       "clientCreationActionPolicy": {
         "floatingBrowserUnavailable": "網頁用戶端的浮動工作區無法使用受管理的瀏覽器分頁。",
         "localBrowserUnavailable": "網頁用戶端中受管理的瀏覽器分頁必須由支援此功能的配對執行環境建立。",
@@ -5205,8 +5164,6 @@
         "6ca6ff404e": "CERUDEN",
         "520304a067": "Ceruden 標誌",
         "c1cf168479": "隱藏",
-        "00cee697c1": "在終端機中執行「gh auth login」以連結你的 GitHub 帳戶。",
-        "9f96d018b7": "GitHub CLI 未經過身分驗證",
         "73e1ad4282": "Ceruden 使用 GitHub CLI (gh) 來顯示 PR、議題和檢查。",
         "5beaef5f9e": "GitHub CLI 未安裝",
         "b673e7cf1b": "Git 專案、原始碼控制和工作區管理需要 Git。",
@@ -5220,8 +5177,7 @@
         "moveUpWorkspace": "選取上一個工作區",
         "moveDownWorkspace": "選取下一個工作區",
         "installGit": "安裝 Git",
-        "installGitHubCli": "安裝 GitHub CLI",
-        "learnMore": "瞭解更多"
+        "installGitHubCli": "安裝 GitHub CLI"
       },
       "LinearIssueMarkdownDescriptionEditor": {
         "d9c47069ef": "Markdown",
@@ -5617,7 +5573,6 @@
         "activityMidReply": "中斷前正在回覆",
         "activitySubagentOne": "子代理程式執行中：{{value0}}",
         "activityMonitorOne": "正在監控：{{value0}}",
-        "workspaceSelectedCount": "{{value0}}/{{value1}}",
         "collapseNode": "收合 {{value0}}",
         "expandNode": "展開 {{value0}}",
         "activitySubagentCount_other": "{{count}} 個子代理程式正在執行",
@@ -8895,7 +8850,6 @@
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
           "ef410aa881": "主機路徑",
-          "44637f43bd": "SSH 目標",
           "serverDescription": "選擇 {{server}} 連線的 SSH 主機，並輸入該主機上 Git 存放庫的路徑。",
           "serverEmpty": "{{server}} 還沒有 SSH 主機。",
           "serverAddHost": "新增 SSH 主機",
@@ -9155,7 +9109,6 @@
           "b79b39d865": "移除專案",
           "removeDescriptionSsh": "此操作僅將 {{name}} 從 Ceruden 中移除。檔案仍保留在 {{host}} 上, 重新新增該 SSH 主機即可恢復。",
           "removeDescriptionLocal": "此操作僅將 {{name}} 從 Ceruden 中移除。檔案仍保留在你的磁碟上。",
-          "removeDescriptionVmRecipe": "這會從 Ceruden 中移除 {{name}}。其虛擬機器環境範本決定是否永久刪除環境及其檔案。",
           "linkedWorkspaceWarning_other": "此專案中的 {{count}} 個工作區也會從 Ceruden 中移除。",
           "openTerminalWarning_other": "此專案中開啟的 {{count}} 個終端機將會關閉。",
           "linkedWorkspaceWarning_one": "此專案中的 {{count}} 個工作區也會從 Ceruden 中移除。",
@@ -9714,8 +9667,6 @@
             "create": {
               "state": {
                 "992cfbc44b": "為 {{value0}} 建立新工作樹",
-                "3a70acd808": "在為 {{value0}} 建立工作區之前重新連線 SSH 目標",
-                "6d022563a8": "建立工作區之前重新連線 SSH 目標",
                 "62e71f2d5d": "為 {{value0}} 建立工作區"
               }
             }
@@ -9953,7 +9904,6 @@
           "runtimeHostProject": "{{hostName}} 上的專案"
         },
         "newExternalWorktreesInboxActions": {
-          "a11c2f6d89": "無法保持外部工作樹隱藏。請重試。",
           "b7e4d1a062": "無法匯入外部工作樹。請重試。",
           "c94f0b3a15": "無法永久隱藏外部工作樹。請重試。"
         },
@@ -10308,9 +10258,6 @@
           "inProgress": "進行中",
           "inReview": "審查中",
           "done": "已完成"
-        },
-        "workspaceKanbanStatusLane": {
-          "newWorkspaceInStatus": "在「{{status}}」中新增工作區"
         },
         "AddProjectMenu": {
           "changeProjectHost": "專案主機：{{host}}",
@@ -10926,15 +10873,6 @@
           "515baa0f5c": "螢幕錄製"
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "閒置一段時間後停止背景代理程式終端機。重新開啟可恢復受支援的工作階段。由 Ceruden 啟動的代理程式會保留啟動選項，其他代理程式可能使用目前預設值。此功能為實驗性功能。",
-            "description": "閒置一段時間後停止背景代理程式終端機。重新開啟可恢復受支援的工作階段。",
-            "idleMinutesDescription": "背景代理程式完成後的閒置時間。",
-            "idleMinutesLabel": "睡眠等待時間",
-            "idleMinutesSuffix": "分鐘",
-            "title": "讓閒置代理程式進入睡眠",
-            "toggleLabel": "切換代理程式睡眠"
-          },
           "ca2219fe5e": "在右下角顯示寵物。可從狀態列寵物選單更換、上傳圖片或隱藏。",
           "dd6f0a1d45": "寵物",
           "0e89a574ae": "右下角漂浮的動畫寵物。",
@@ -11742,11 +11680,6 @@
           "d2e00809e4": "切換",
           "05e0fc3ebf": "切換到",
           "b2290ed203": "Ceruden 會聚焦此主機並載入其專案。其他主機上的現有終端機和瀏覽器分頁會保持執行。",
-          "9a91c4a0eb": "相容",
-          "86ed75bec8": "更新伺服器",
-          "62ac182a27": "更新用戶端",
-          "c8791efc45": "狀態不可用",
-          "5120beaac6": "正在檢查…",
           "b07070ed3c": "未連線至任何伺服器",
           "99ac81fb43": "切換到 {{value0}}。",
           "b5b5114cb0": "刪除了 {{value0}}。",
@@ -12031,20 +11964,14 @@
           "moreTargets": "另有 {{count}} 個"
         },
         "SshPane": {
-          "c0f1c80166": "未設定 SSH 目標。",
           "f495689b82": "匯入失敗",
           "68c13b4589": "測試失敗",
           "81d08bcddf": "連線成功",
           "a43de1d3ee": "中斷連線失敗",
           "e95d5ae10e": "連線失敗",
           "c2a69510e3": "刪除目標失敗",
-          "a0237eb1ca": "目標已移除",
-          "2227ce47b6": "儲存目標失敗",
-          "f602009125": "目標已新增",
-          "b4ba0ce33d": "目標已更新",
           "4db9afce1c": "連接埠必須介於 1 和 65535 之間",
           "0e5aa04161": "需要主機或 SSH 設定別名",
-          "f1fc50dad2": "無法載入 SSH 目標",
           "0cda732f43": "連線測試失敗",
           "syncedServerSingular": "已同步 {{count}} 臺伺服器",
           "syncedServerPlural": "已同步 {{count}} 臺伺服器",
@@ -12086,7 +12013,6 @@
           "remove": "移除…"
         },
         "SshTargetDestructiveActions": {
-          "3bb0cf0ee4": "這將移除目標並結束所有作用中的遠端終端機。",
           "bulkTitleSingular": "要移除 {{count}} 個 SSH 主機嗎？",
           "bulkTitlePlural": "要移除 {{count}} 個 SSH 主機嗎？",
           "bulkDescription": "從 Ceruden 各處的選擇器隱藏這些主機。同步不會將它們復原。~/.ssh/config 會保持不變。",
@@ -12095,8 +12021,7 @@
           "bulkConnectedSingular": "{{count}} 個主機已連線，其遠端終端機將會關閉。",
           "bulkConnectedPlural": "{{count}} 個主機已連線，其遠端終端機將會關閉。",
           "remove": "移除",
-          "removing": "正在移除",
-          "916f480036": "刪除 SSH 目標"
+          "removing": "正在移除"
         },
         "SshTargetForm": {
           "fea9cb402e": "取消",
@@ -13138,15 +13063,6 @@
         "experimental": {
           "search": {
             "0d24759f14": "實驗性",
-            "agentHibernation": {
-              "agent": "代理程式",
-              "agents": "代理程式",
-              "description": "停止閒置的背景代理程式終端機。重新開啟時會恢復受支援的工作階段。手動啟動的代理程式可能使用目前預設值。",
-              "minutes": "分鐘",
-              "sleep": "睡眠",
-              "terminal": "終端機",
-              "title": "讓閒置代理程式進入睡眠"
-            },
             "newWorktreeCardStyle": {
               "card": "卡片",
               "cards": "卡片",
@@ -13959,7 +13875,6 @@
             "237b391f7c": "連線",
             "8cb870b109": "測試",
             "7efd17e816": "SSH",
-            "96ca5d9a0b": "測試與 SSH 目標的連線。",
             "2cd40ba0d0": "主機",
             "5220501141": "設定檔",
             "3b12e064a4": "匯入",
@@ -13974,8 +13889,7 @@
             "74c6d90d78": "管理 SSH 主機。",
             "53ae83cb55": "SSH 連線",
             "893c8717f2": "從 SSH 設定檔匯入",
-            "50416e3809": "測試連線",
-            "004ef87a84": "新增 SSH 目標"
+            "50416e3809": "測試連線"
           }
         },
         "tasks": {
@@ -14390,10 +14304,7 @@
           "modeTitle": "保持電腦處於喚醒狀態",
           "modeDescriptionWindows": "代理程式模式會在代理程式工作時防止睡眠。合蓋時的行為由電源設定控制。",
           "modeDescriptionMac": "代理程式模式會在代理程式工作時防止閒置睡眠。請保持上蓋開啟。",
-          "modeDescriptionDefault": "代理程式模式會在代理程式工作時防止睡眠；若電源設定允許，合蓋時也會保持喚醒。",
-          "lidNoteWindows": "合蓋行為遵循該裝置的電源設定。",
-          "lidNoteMac": "合上蓋子仍會使此 Mac 進入睡眠。",
-          "lidNoteDefault": "若電源設定允許，Ceruden 會要求此裝置在合蓋時保持喚醒。"
+          "modeDescriptionDefault": "代理程式模式會在代理程式工作時防止睡眠；若電源設定允許，合蓋時也會保持喚醒。"
         },
         "agent-status-hooks-copy": {
           "7707c15abb": "代理程式狀態鉤子",
@@ -17085,7 +16996,6 @@
             "286dbda4d6": "重試",
             "476b77745b": "變更基礎參考",
             "ed34038d0d": "重新整理分支比較",
-            "493f963029": "變更基準參照",
             "a9bf7c171a": "提交失敗",
             "011f9713fc": "提交被阻止",
             "cc199ccc5f": "更多提交和遠端操作",
@@ -17267,8 +17177,6 @@
             "compareBaseCommitsBehind_other": "落後 {{ref}} {{count}} 個提交",
             "branchFilesChangedVsBase_other": "與 {{ref}} 相比，{{count}} 個檔案已變更",
             "noteCount_other": "{{count}} 則筆記",
-            "comparingAgainstRef": "正在與 {{ref}} 比較",
-            "commitsAheadShort_other": "領先 {{count}} 個",
             "unresolvedConflictOfKind": "未解決的衝突（{{kind}}）",
             "unresolvedConflict": "未解決的衝突",
             "locallyResolvedConflictOfKind": "已在本機解決的衝突（{{kind}}）",
@@ -17344,7 +17252,6 @@
             "compareBaseCommitsBehind_one": "落後 {{ref}} {{count}} 個提交",
             "branchFilesChangedVsBase_one": "與 {{ref}} 相比，{{count}} 個檔案已變更",
             "noteCount_one": "{{count}} 則筆記",
-            "commitsAheadShort_one": "領先 {{count}} 個",
             "clearNotesFromWorkspace_one": "清除此工作區中的 {{count}} 則筆記？",
             "clearNotesFromFile_one": "清除 {{path}} 中的 {{count}} 則筆記？",
             "generateCommitFailed": "無法產生提交訊息",
@@ -17961,12 +17868,6 @@
                   }
                 }
               },
-              "compare": {
-                "summary": {
-                  "commitsAhead_other": "領先 {{ref}} {{count}} 個提交",
-                  "commitsAhead_one": "領先 {{ref}} {{count}} 個提交"
-                }
-              },
               "conflict": {
                 "status": {
                   "cards": {
@@ -18494,15 +18395,6 @@
           "fetchIcon": "取得",
           "uploadTooLarge": "超過 256 KB",
           "options": "選項"
-        }
-      },
-      "pet": {
-        "pet": {
-          "models": {
-            "7433516faf": "格雷姆林",
-            "a84d5677ff": "OpenCode",
-            "2528586aa7": "克勞迪諾"
-          }
         }
       },
       "onboarding": {
@@ -19057,9 +18949,6 @@
           "FeatureWallModal": {
             "33dca8bbbe": "依工作流程逐一簡介 Ceruden。",
             "3567e147c8": "瞭解 Ceruden"
-          },
-          "FeatureWallPreview": {
-            "a666384798": "此工作流程也包含"
           },
           "FeatureWallRail": {
             "69ea857689": "已完成",
@@ -21131,7 +21020,6 @@
         "AutomationsPage": {
           "295698292f": "重新執行",
           "0e110a3469": "執行",
-          "25060635c6": "新增新的",
           "d207ab4c25": "從範本開始",
           "15e0bfb13b": "刪除",
           "f4612e3f78": "編輯",
@@ -21591,10 +21479,8 @@
       },
       "agent": {
         "AgentCombobox": {
-          "19522e25ee": "管理代理程式",
           "986f946354": "空白終端機",
           "579c768bde": "沒有代理程式符合你的搜尋。",
-          "48c6a5a9b4": "搜尋代理程式...",
           "9c6b59fe58": "設定為預設值",
           "1b0d6965fa": "目前預設值"
         },
@@ -25567,7 +25453,6 @@
       "handOffToAnotherAgent": "交接給代理程式",
       "untitledSession": "目前工作階段",
       "agent": "代理程式",
-      "selectAgent": "選擇代理程式",
       "detectingAgents": "正在此工作區主機上偵測代理程式…",
       "detectionFailed": "無法偵測此工作區主機上的代理程式。",
       "noAgents": "在此工作區主機上未偵測到已啟用的代理程式。",
@@ -26429,10 +26314,6 @@
       "chat": "聊天",
       "terminal": "終端機",
       "runChatUnavailable": "執行聊天無法使用。現正顯示其工作區；已儲存的輸出仍在執行詳情中。"
-    },
-    "agentCombobox": {
-      "clearSelection": "清除代理程式選擇",
-      "startInTerminal": "在終端機中啟動 {{value0}}"
     },
     "newWorkspace": {
       "agentOptional": "代理程式 [選填]",
@@ -30431,44 +30312,6 @@
       "ship": {
         "name": "透過 AI 交付",
         "description": "讓 AI 為你準備提交與 PR 草稿。"
-      }
-    },
-    "tiles": {
-      "tile01": {
-        "title": "平行工作區編排"
-      },
-      "tile02": {
-        "title": "Ghostty 等級的終端機"
-      },
-      "tile03": {
-        "title": "原生整合 GitHub 與 Linear"
-      },
-      "tile04": {
-        "title": "支援的 CLI 代理程式"
-      },
-      "tile05": {
-        "title": "內嵌瀏覽器 + 設計模式"
-      },
-      "tile06": {
-        "title": "遠端工作區"
-      },
-      "tile07": {
-        "title": "Monaco 編輯器，拖曳給代理程式"
-      },
-      "tile08": {
-        "title": "行內審查，回傳給代理程式"
-      },
-      "tile09": {
-        "title": "Ceruden CLI"
-      },
-      "tile10": {
-        "title": "以鍵盤操作為核心"
-      },
-      "tile11": {
-        "title": "掌握用量與速率限制"
-      },
-      "tile12": {
-        "title": "PDF、圖片、CSV、Markdown"
       }
     }
   },

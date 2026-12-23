@@ -119,7 +119,7 @@ export function buildMainModelSnapshotReplayWrites(
       : snapshot.data
   )
   if (snapshot.scrollbackAnsi !== undefined) {
-    // Reset each separately serialized buffer before its baseline-diffed payload can inherit gap state (STA-4042).
+    // Reset each separately serialized buffer before its baseline-diffed payload can inherit gap state.
     return [normalPreamble, snapshot.scrollbackAnsi, altPrologue(false), altFrame]
   }
   // ?1049h does not clear alt; erase stale cells before painting snapshot blanks.

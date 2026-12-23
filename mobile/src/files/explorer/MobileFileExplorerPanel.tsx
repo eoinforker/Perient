@@ -327,7 +327,7 @@ export function MobileFileExplorerPanel(props: {
     />
   )
 
-  // Revive the parked transport while disconnected (#5049); the connected edge then refetches the root.
+  // Revive the parked transport while disconnected; the connected edge then refetches the root.
   const rootRetry = connectionRetryAction({
     hostId,
     needsReconnect: connState !== 'connected',
@@ -364,8 +364,7 @@ export function MobileFileExplorerPanel(props: {
     ) : rootScreen === 'empty-error' ? (
       <MobileLoadErrorState
         error={
-          rootQuery.error?.message ||
-          t('files.fileExplorerPanel.loadFailed', 'Unable to load files')
+          rootQuery.error?.message || t('files.fileExplorerPanel.loadFailed', 'Couldn’t load files')
         }
         onRetry={rootRetry}
       />

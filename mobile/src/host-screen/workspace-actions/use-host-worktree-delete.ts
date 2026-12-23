@@ -7,11 +7,11 @@ export function removeHostErrorMessage(unavailable: boolean): string {
   return unavailable
     ? translate(
         'host.removalRefusal.useAppHostList',
-        'Remove this host from the host list in the Ceruden app.'
+        'Remove this computer from the list in the Ceruden app.'
       )
     : translate(
         'hostScreen.worktreeActions.removeHostFailed',
-        'Could not remove host. Please try again.'
+        'Couldn’t remove this computer. Try again.'
       )
 }
 import type { CerudenHookTrustPrompt } from '../../components/hook-trust/CerudenHookTrustDrawer'
@@ -238,7 +238,7 @@ export function useHostWorktreeDelete(args: {
             ? error.message
             : translate(
                 'hostScreen.worktreeDelete.trustArchiveScriptFailed',
-                'Failed to trust archive script.'
+                'Couldn’t trust archive script.'
               )
         )
         return

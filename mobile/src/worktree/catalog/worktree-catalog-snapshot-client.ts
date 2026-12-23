@@ -20,7 +20,7 @@ export type PendingWorktreeCatalog = {
   requestedSnapshotId: string | null
 }
 
-// Keep fetch failure distinct from an empty host catalog (STA-3123).
+// Keep fetch failure distinct from an empty host catalog.
 export type WorktreeCatalogFetchResult =
   | { kind: 'response'; pending: PendingWorktreeCatalog }
   | { kind: 'request_failed'; code: string }
@@ -247,7 +247,7 @@ function applyWorktreeCatalogAdmission(
   return worktrees && { snapshotId: admission.snapshotId, worktrees }
 }
 
-/** A catalog read refused by the host, or a reply no catalog can be built from; `code` is shown verbatim (STA-3123). */
+/** A catalog read refused by the host, or a reply no catalog can be built from; `code` is shown verbatim. */
 export class WorktreeCatalogReadError extends Error {
   constructor(readonly code: string) {
     super(`worktree catalog read failed: ${code}`)

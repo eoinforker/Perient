@@ -1,5 +1,5 @@
 // Why: the interactive-redraw windows are calibrated against local echo, so a
-// remote pane's round trip must widen them or its own typing stops reading as typing (STA-5314).
+// remote pane's round trip must widen them or its own typing stops reading as typing.
 const INPUT_ECHO_DELAY_SAMPLE_COUNT = 8
 // A first output later than this answered something other than the keystroke.
 const INPUT_ECHO_DELAY_MAX_SAMPLE_MS = 1000

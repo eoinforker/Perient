@@ -277,7 +277,7 @@ export function renderMobileTasksLinearConnectDrawer(model: ConnectionPresentati
         <SettingsNote>
           {t(
             'tasks.tasksCreateDrawers.keySecurityHint',
-            'Your key is encrypted via the host OS keychain and stored locally.'
+            'Your key is stored on this computer, encrypted by its system keychain.'
           )}
         </SettingsNote>
       )}
@@ -306,7 +306,7 @@ export function renderMobileTasksWorkspaceCreateTargetPicker(model: ConnectionPr
   return (
     <PickerModal
       visible={taskUiReady && workspaceRepoPickerItem != null}
-      title={t('tasks.tasksCreateDrawers.createWorkspaceIn', 'Create Workspace In')}
+      title={t('tasks.tasksCreateDrawers.createWorkspaceIn', 'Create workspace in')}
       options={workspaceRepoOptions}
       selected={workspaceRepos[0]?.id ?? ''}
       onSelect={(repoId) => {

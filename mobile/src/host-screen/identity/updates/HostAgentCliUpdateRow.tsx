@@ -1,3 +1,4 @@
+import { pressedStyle } from '../../../theme/mobile-theme'
 import { ActivityIndicator, Pressable } from 'react-native'
 import { Check, CircleAlert, Copy, ExternalLink } from 'lucide-react-native'
 import { agentCliManualUpdate } from '../../../../../src/shared/agent-launch/installation/agent-cli-update'
@@ -127,7 +128,13 @@ export function HostAgentCliUpdateRow(props: {
         onPress={() => props.onCopy(command)}
         accessibilityLabel={t('host.updates.copyCommand', 'Copy {{command}}', { command })}
         accessory={
-          <Pressable hitSlop={8} onPress={() => props.onCopy(command)}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('common.copy', 'Copy')}
+            hitSlop={14}
+            style={({ pressed }) => pressed && pressedStyle}
+            onPress={() => props.onCopy(command)}
+          >
             <Copy size={17} color={colors.textSecondary} />
           </Pressable>
         }

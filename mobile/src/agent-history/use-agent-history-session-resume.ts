@@ -71,7 +71,7 @@ export function useAgentHistorySessionResume({
         return
       }
       if (!client || connState !== 'connected') {
-        setResumeMessage(t('agentHistory.panel.waitingForHost', 'Waiting for host...'))
+        setResumeMessage(t('agentHistory.panel.waitingForHost', 'Waiting for your computer…'))
         triggerError()
         return
       }
@@ -110,7 +110,7 @@ export function useAgentHistorySessionResume({
         }
         if (!session.sessionId) {
           setResumeMessage(
-            t('agentHistory.panel.missingResumeId', 'This session is missing a resume id.')
+            t('agentHistory.panel.missingResumeId', 'This session can’t be resumed.')
           )
           triggerError()
           return
@@ -120,7 +120,7 @@ export function useAgentHistorySessionResume({
         assertCurrentOwner()
         const hostStatus = interpretOrThrowRefusalMessage(
           () => agentHistoryHostStatusRead.interpret(statusReply),
-          t('agentHistory.useAgentHistoryState.hostUnreachable', 'Unable to reach host')
+          t('agentHistory.useAgentHistoryState.hostUnreachable', 'Can’t reach this computer')
         )
         const resumeHost = readMobileAiVaultResumeHost(hostStatus)
         const preparedTarget = await prepareMobileHistoryResumeTarget({
@@ -131,7 +131,10 @@ export function useAgentHistorySessionResume({
           hostPlatform: resumeHost.platform,
           assertCurrentOwner,
           unknownPlatformMessage: () =>
-            t('agentHistory.panel.unknownHostPlatform', 'Unable to determine host platform.')
+            t(
+              'agentHistory.panel.unknownHostPlatform',
+              'Couldn’t tell which system this computer runs.'
+            )
         })
         if (preparedTarget.status !== 'ready') {
           setResumeMessage(preparedTarget.message)
@@ -177,7 +180,7 @@ export function useAgentHistorySessionResume({
         setResumeMessage(
           err instanceof Error
             ? (aiVaultResumeRefusalText(err.message, session.agent) ?? err.message)
-            : t('agentHistory.panel.resumeFailed', 'Failed to resume session.')
+            : t('agentHistory.panel.resumeFailed', 'Couldn’t resume session.')
         )
       } finally {
         resumeLaunchInFlightRef.current = false

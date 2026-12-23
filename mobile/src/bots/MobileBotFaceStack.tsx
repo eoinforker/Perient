@@ -68,6 +68,7 @@ export function MobileBotFaceStack({
   return (
     <View
       style={{ width: slot, height: slot }}
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no"
     >

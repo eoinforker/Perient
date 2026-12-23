@@ -31,9 +31,6 @@ import {
   type PluginHookLocations
 } from './plugin-hook-directories'
 
-/** OpenCode and Pi load Ceruden's status code as plugin files, outside the hook registry. */
-export type { PluginHookAgent }
-
 export type PluginHookFiles = { agent: PluginHookAgent; paths: string[] }
 
 export type PluginHookRemoval = PluginHookFiles & { error: string | null }

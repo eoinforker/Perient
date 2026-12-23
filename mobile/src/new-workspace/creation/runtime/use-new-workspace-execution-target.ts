@@ -114,7 +114,7 @@ export function useNewWorkspaceExecutionTarget(args: {
                 ? error.message
                 : translate(
                     'newWorkspace.errors.sshStateReadFailed',
-                    'Failed to read SSH connection state.'
+                    'Couldn’t read SSH connection state.'
                   )
             )
           )
@@ -148,7 +148,7 @@ export function useNewWorkspaceExecutionTarget(args: {
             ? error.message
             : translate(
                 'newWorkspace.errors.sshConnectFailed',
-                'Failed to connect to SSH repository.'
+                'Couldn’t connect to SSH repository.'
               )
         )
       )

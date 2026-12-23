@@ -323,7 +323,7 @@ export function useMobileTasksRuntimeHydration(model: ClientSettingsActionsModel
       setError(
         err instanceof Error
           ? err.message
-          : translate('tasks.runtimeHydration.loadFailed', 'Failed to load Tasks settings')
+          : translate('tasks.runtimeHydration.loadFailed', 'Couldn’t load Tasks settings')
       )
       // Back to unknown so the error offers the hydration retry; loadTasks no-ops until hydrated.
       setTasksSupportState({ kind: 'unknown', client })

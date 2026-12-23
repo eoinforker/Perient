@@ -62,8 +62,6 @@ const isTurnEnded = (event: ConnectorEvent): event is TurnEnded => event.kind ==
 const isLive = (event: ConnectorEvent): boolean =>
   event.kind !== 'turn-ended' && event.kind !== 'snapshot' && event.kind !== 'reply'
 
-export { capUtf8 } from './connector-snapshot'
-
 /** As many leading events as fit in one request, and at least one. */
 function eventsHeadSize(events: readonly ConnectorEvent[]): number {
   let bytes = 0

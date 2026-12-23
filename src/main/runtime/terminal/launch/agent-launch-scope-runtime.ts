@@ -59,9 +59,9 @@ export function agentLaunchProjectRuntime(
   const pathDecides =
     // UNC cwd proves WSL execution regardless of Windows-host settings; retain beyond the temporary exceptions.
     (onWindowsHost && isWslUncPath(scope.path)) ||
-    // TEMPORARY (STA-10231): an explicit Windows host can't be told from the shipped default.
+    // TEMPORARY: an explicit Windows host can't be told from the shipped default.
     (onWindowsHost && mainHadNone) ||
-    // TEMPORARY (STA-10251): OpenCode models can't yet be verified inside WSL.
+    // TEMPORARY: OpenCode models can't yet be verified inside WSL.
     (agent === 'opencode' && mainHadNone)
   return pathDecides ? undefined : runtime
 }

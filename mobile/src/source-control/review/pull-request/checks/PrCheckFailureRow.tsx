@@ -217,7 +217,7 @@ export function PrCheckFailureRow({
           ) : null}
           {copyFailed ? (
             <Text style={styles.copyFailed}>
-              {t('pullRequest.screens.copyErrorFailed', 'Could not copy the error.')}
+              {t('pullRequest.screens.copyErrorFailed', 'Couldn’t copy the error.')}
             </Text>
           ) : null}
           {showLog ? <PRCheckDetailView entry={entry} /> : null}

@@ -35,7 +35,7 @@ export function workspaceSshStatusLabel(status: SshConnectionStatus | null, t: T
     return t('tasks.workspaceSshGate.connecting', 'Connecting')
   }
   if (status === 'deploying-relay') {
-    return t('tasks.workspaceSshGate.deployingRelay', 'Deploying relay')
+    return t('tasks.workspaceSshGate.deployingRelay', 'Setting up the connection')
   }
   if (status === 'reconnecting') {
     return t('tasks.workspaceSshGate.reconnecting', 'Reconnecting')

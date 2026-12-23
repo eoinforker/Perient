@@ -60,8 +60,6 @@ export function triggerEdgeBump(): void {
   }
 }
 
-// The foundation's haptics map (ui/motion/haptics.ts) names its own Android constants.
-
 // Segment ticks arrived in API 34; expo-haptics rejects them below that, so older phones get Clock_Tick.
 const SEGMENT_TICK_MIN_API = 34
 

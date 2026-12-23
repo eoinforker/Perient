@@ -234,8 +234,5 @@ export type AgyLoginExit = null | {
   exited: boolean
 }
 
-export const agyLoginExitFailure = (exit: AgyLoginExit): string | null =>
-  exit && agyLoginFailure(exit.tail, exit)
-
 export const agyLoginExitFailureInfo = (exit: AgyLoginExit): AgyLoginFailureInfo | null =>
   exit && agyLoginFailureInfo(exit.tail, exit)

@@ -246,7 +246,7 @@ function MediaDownload({
                     maxBytes: MOBILE_LARGE_IMAGE_MAX_BYTES,
                     emptyMessage: translate(
                       'files.filePreviewScreen.loadFailed',
-                      'Unable to load preview'
+                      'Couldn’t load preview'
                     ),
                     onChunk: (bytes) => {
                       if (headerBytes < RASTER_IMAGE_PREVIEW_HEADER_MAX_BYTES) {
@@ -281,7 +281,7 @@ function MediaDownload({
               error:
                 error instanceof Error
                   ? error.message
-                  : translate('files.fileMediaPreview.loadFailed', 'Unable to load media')
+                  : translate('files.fileMediaPreview.loadFailed', 'Couldn’t load media')
             })
           }
         }
@@ -296,7 +296,9 @@ function MediaDownload({
   if (!isSettledMediaState(state) && (!client || (!connected && !('error' in state)))) {
     return (
       <View style={styles.state}>
-        <Text style={styles.stateText}>{t('common.waitingForHost', 'Waiting for host…')}</Text>
+        <Text style={styles.stateText}>
+          {t('common.waitingForHost', 'Waiting for your computer…')}
+        </Text>
       </View>
     )
   }
@@ -321,7 +323,7 @@ function MediaDownload({
             uri={state.uri}
             onError={() =>
               setState({
-                error: translate('files.filePreviewScreen.loadFailed', 'Unable to load preview')
+                error: translate('files.filePreviewScreen.loadFailed', 'Couldn’t load preview')
               })
             }
             label={t('files.filePreviewBody.imageLabel', '{{title}} image', { title })}

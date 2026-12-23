@@ -36,14 +36,6 @@ export function toMobileCommitRow(
   }
 }
 
-export function mapMobileCommitRows(
-  result: MobileGitHistoryResult,
-  nowMs: number,
-  t: Translate
-): MobileCommitRow[] {
-  return result.items.map((item) => toMobileCommitRow(item, nowMs, t))
-}
-
 export type MobileGitHistoryPageRequest = {
   // Null lists HEAD's whole history, as hosts without a base do.
   baseRef: string | null
@@ -71,7 +63,7 @@ export async function fetchMobileGitHistory(
     throw new Error(
       refusedRpcMessageOrFallback(
         error,
-        translate('sourceControl.gitHistory.loadFailed', 'Failed to load commit history')
+        translate('sourceControl.gitHistory.loadFailed', 'Couldn’t load commit history')
       )
     )
   }

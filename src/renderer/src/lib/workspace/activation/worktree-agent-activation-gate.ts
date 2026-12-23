@@ -226,7 +226,7 @@ export async function runWorktreeAgentActivationGate(
     .map((session) => session.id)
   let liveSurfaceAdopted = false
   if (adoptablePtyIds.length > 0) {
-    // Unreadable census neither adopts nor mints; report empty so caller can provide a usable surface, not adopted-with-nothing (STA-5701).
+    // Unreadable census neither adopts nor mints; report empty so caller can provide a usable surface, not adopted-with-nothing.
     const adoption = await adoptLiveWorkspacePtySurfaces(
       deps.getState,
       worktreeId,

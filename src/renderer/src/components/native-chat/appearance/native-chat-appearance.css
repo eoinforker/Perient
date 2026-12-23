@@ -172,17 +172,17 @@
     calc((100cqi - var(--composer-atomic-width) - 2px) / 4),
     calc(var(--spacing) * 1.5)
   );
-  box-shadow: var(--perient-shadow-raised);
+  box-shadow: var(--ceruden-shadow-raised);
   transition:
-    box-shadow var(--perient-duration-snap) var(--perient-ease-glide),
-    border-color var(--perient-duration-snap) var(--perient-ease-glide);
+    box-shadow var(--ceruden-duration-snap) var(--ceruden-ease-glide),
+    border-color var(--ceruden-duration-snap) var(--ceruden-ease-glide);
 }
 
 .native-chat-composer-card:focus-within {
   box-shadow:
     0 0 0 1px var(--ring),
     0 0 0 3px color-mix(in srgb, var(--ring) 22%, transparent),
-    var(--perient-shadow-low);
+    var(--ceruden-shadow-low);
 }
 
 @media (width >= 40rem) {

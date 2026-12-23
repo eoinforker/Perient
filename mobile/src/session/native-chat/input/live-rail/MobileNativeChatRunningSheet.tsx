@@ -244,7 +244,12 @@ function Row({
       ) : (
         words
       )}
-      <Text style={styles.time} importantForAccessibility="no" accessibilityElementsHidden>
+      <Text
+        style={styles.time}
+        importantForAccessibility="no"
+        aria-hidden
+        accessibilityElementsHidden
+      >
         {time ?? ''}
       </Text>
       <View style={styles.button}>{button}</View>

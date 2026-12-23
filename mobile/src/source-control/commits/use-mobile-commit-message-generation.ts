@@ -77,7 +77,7 @@ export function useMobileCommitMessageGeneration(params: Params) {
             ? err.message
             : translate(
                 'sourceControl.useMobileCommitMessageGeneration.generateFailed',
-                'Failed to generate commit message'
+                'Couldn’t generate commit message'
               )
         )
       }

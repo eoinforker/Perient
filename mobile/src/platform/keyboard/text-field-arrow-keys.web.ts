@@ -124,7 +124,7 @@ function keepArrowInField(event: Event): void {
 }
 
 // Android WebView turns on spatial navigation on arrow (D-pad) keys, so an arrow the caret cannot take moves focus
-// to the nearest button and closes the keyboard; keyboards send these arrows to slide the cursor (#52357).
+// to the nearest button and closes the keyboard; keyboards send these arrows to slide the cursor.
 export function startKeepingArrowKeysInTextFields(): void {
   if (hostOs() !== 'android') {
     return

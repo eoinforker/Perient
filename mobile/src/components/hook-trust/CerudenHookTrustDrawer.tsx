@@ -83,6 +83,7 @@ export function CerudenHookTrustDrawer({
             {repoWideTrust ? (
               <>
                 <Pressable
+                  accessibilityRole="button"
                   style={({ pressed }) => [
                     styles.trustActionRow,
                     pressed && { backgroundColor: colors.translucentFill }
@@ -101,6 +102,7 @@ export function CerudenHookTrustDrawer({
             {allowRunOnce || !repoWideTrust ? (
               <>
                 <Pressable
+                  accessibilityRole="button"
                   style={({ pressed }) => [
                     styles.trustActionRow,
                     pressed && { backgroundColor: colors.translucentFill }
@@ -124,6 +126,7 @@ export function CerudenHookTrustDrawer({
               </>
             ) : null}
             <Pressable
+              accessibilityRole="button"
               style={({ pressed }) => [
                 styles.trustActionRow,
                 pressed && { backgroundColor: colors.translucentFill }

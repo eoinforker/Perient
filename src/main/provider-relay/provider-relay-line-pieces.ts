@@ -49,7 +49,7 @@ type LinePiece = { seq: number; line: string; more?: true }
 
 /**
  * Each relay's long lines, joined from their pieces (`more: true`) until the piece without it, and
- * the attach its events belong to (STA-19116). A daemon that echoes `attachmentId` stamps it on every
+ * the attach its events belong to. A daemon that echoes `attachmentId` stamps it on every
  * event of the attach (line pieces, `relayAckWanted`, `relayExit`), so a superseded attach's stray
  * remainder or stale exit is dropped instead of reaching the current attach, which replays the record
  * whole and is sent the exit again. Events without an ID (an older daemon) route exactly as before

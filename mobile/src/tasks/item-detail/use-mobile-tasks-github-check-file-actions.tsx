@@ -21,9 +21,9 @@ import type { TaskItem } from '../mobile-tasks-project-workspace-types'
 type GitHubTaskItem = Extract<TaskItem, { provider: 'github' }>
 
 const rerunChecksFailed = (): string =>
-  translate('tasks.itemActions.rerunChecksFailed', 'Failed to rerun checks')
+  translate('tasks.itemActions.rerunChecksFailed', 'Couldn’t rerun checks')
 const addReviewCommentFailed = (): string =>
-  translate('tasks.itemActions.addReviewCommentFailed', 'Failed to add review comment')
+  translate('tasks.itemActions.addReviewCommentFailed', 'Couldn’t add review comment')
 const errorMessageOr = (err: unknown, fallback: () => string): string =>
   err instanceof Error ? err.message : fallback()
 
@@ -121,7 +121,7 @@ export function useMobileTasksGithubCheckFileActions<
       setError(
         translate(
           'tasks.itemActions.syncViewedStateUnavailable',
-          'Unable to sync viewed state for this pull request.'
+          'Couldn’t sync viewed state for this pull request.'
         )
       )
       return
@@ -149,7 +149,7 @@ export function useMobileTasksGithubCheckFileActions<
         throw new Error(
           translate(
             'tasks.itemActions.syncViewedStateFailed',
-            'Failed to sync viewed state with GitHub.'
+            'Couldn’t sync viewed state with GitHub.'
           )
         )
       }
@@ -175,7 +175,7 @@ export function useMobileTasksGithubCheckFileActions<
       triggerError()
       setError(
         errorMessageOr(err, () =>
-          translate('tasks.itemActions.updateViewedStateFailed', 'Failed to update viewed state')
+          translate('tasks.itemActions.updateViewedStateFailed', 'Couldn’t update viewed state')
         )
       )
     } finally {
@@ -208,8 +208,8 @@ export function useMobileTasksGithubCheckFileActions<
       if (githubReviewThreadResolve.interpret(reply) !== true) {
         throw new Error(
           resolve
-            ? translate('tasks.itemActions.resolveThreadFailed', 'Failed to resolve thread')
-            : translate('tasks.itemActions.reopenThreadFailed', 'Failed to reopen thread')
+            ? translate('tasks.itemActions.resolveThreadFailed', 'Couldn’t resolve thread')
+            : translate('tasks.itemActions.reopenThreadFailed', 'Couldn’t reopen thread')
         )
       }
       if (!isCurrent()) {
@@ -234,7 +234,7 @@ export function useMobileTasksGithubCheckFileActions<
       triggerError()
       setError(
         errorMessageOr(err, () =>
-          translate('tasks.itemActions.updateReviewThreadFailed', 'Failed to update review thread')
+          translate('tasks.itemActions.updateReviewThreadFailed', 'Couldn’t update review thread')
         )
       )
     } finally {
@@ -254,7 +254,7 @@ export function useMobileTasksGithubCheckFileActions<
       setError(
         translate(
           'tasks.itemActions.loadFileContentsUnavailable',
-          'Unable to load file contents for this pull request.'
+          'Couldn’t load file contents for this pull request.'
         )
       )
       return
@@ -292,7 +292,7 @@ export function useMobileTasksGithubCheckFileActions<
       }
       setError(
         errorMessageOr(err, () =>
-          translate('tasks.itemActions.loadFileContentsFailed', 'Failed to load file contents')
+          translate('tasks.itemActions.loadFileContentsFailed', 'Couldn’t load file contents')
         )
       )
     } finally {
@@ -326,10 +326,7 @@ export function useMobileTasksGithubCheckFileActions<
       !detailPayload.headSha
     ) {
       setError(
-        translate(
-          'tasks.itemActions.missingPrHeadSha',
-          'Unable to comment without the PR head SHA.'
-        )
+        translate('tasks.itemActions.missingPrHeadSha', 'Couldn’t comment without the PR head SHA.')
       )
       return
     }

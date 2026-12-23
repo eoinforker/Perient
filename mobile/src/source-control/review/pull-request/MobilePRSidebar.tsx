@@ -1,3 +1,4 @@
+import { pressedStyle } from '../../../theme/mobile-theme'
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Pressable, ScrollView, Text, View, type HostInstance } from 'react-native'
 import { FileDiff, MoreHorizontal, RotateCw } from 'lucide-react-native'
@@ -116,11 +117,11 @@ export function MobilePrTabBody({
       <View style={sidebarStyles.refreshFailedRow}>
         <Text style={sidebarStyles.refreshFailedText}>
           {tab.provider === 'gitlab'
-            ? t('session.prActionsEngine.refreshFailedMr', 'Failed to refresh merge request.')
-            : t('session.prActionsEngine.refreshFailed', 'Failed to refresh pull request.')}
+            ? t('session.prActionsEngine.refreshFailedMr', 'Couldn’t refresh merge request.')
+            : t('session.prActionsEngine.refreshFailed', 'Couldn’t refresh pull request.')}
         </Text>
         <Pressable
-          style={sidebarStyles.retryButton}
+          style={({ pressed }) => [sidebarStyles.retryButton, pressed && pressedStyle]}
           onPress={onRetry}
           accessibilityRole="button"
           accessibilityLabel={

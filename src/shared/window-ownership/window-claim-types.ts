@@ -9,8 +9,6 @@ import type { WindowSplitSelection } from './window-split-selection'
 export const MAIN_WINDOW_KEY = 'main'
 export const WINDOW_OWNERSHIP_PAYLOAD_VERSION = 1 as const
 
-export type ClaimKind = 'project' | 'workspace' | 'group' | 'bot'
-
 export type ProjectWindowClaim = {
   readonly kind: 'project'
   readonly hostId: ExecutionHostId

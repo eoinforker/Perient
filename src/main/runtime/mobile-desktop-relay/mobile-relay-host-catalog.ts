@@ -52,7 +52,7 @@ export type MobileRelayRecipeEnvironmentLookup = (
   hostId: string
 ) => ReadonlyMap<string, RecipeEnvironmentDescription>
 
-export type { ServerRowsMode, ServerWorktreeRows } from './mobile-relay-host-rows-reads'
+export type { ServerWorktreeRows } from './mobile-relay-host-rows-reads'
 
 /** A paired server's workspace as the plugin host's active-workspace context needs it. */
 export type PairedWorkspaceContext = {

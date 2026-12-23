@@ -31,8 +31,6 @@ import {
 import { sessionWorkerBackgroundWait } from './session-worker-background-wait'
 import { sessionWorkerState } from './session-worker-state'
 
-export { workerResultSummary }
-
 /** The worker asked its coordinator, or awaits its decision. */
 export function hasPendingQuestion(worker: OrchestrationFleetWorker): boolean {
   return worker.attention.categories.some(

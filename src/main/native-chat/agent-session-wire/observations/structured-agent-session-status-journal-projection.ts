@@ -25,12 +25,7 @@ import {
   StructuredAgentSessionWorkReadGate
 } from './structured-agent-session-work-read-gate'
 
-export {
-  withHostTurnEnd,
-  type StructuredAgentSessionJournalProjection,
-  type StructuredAgentSessionStatusState,
-  type StructuredAgentSessionTurnEndPolicy
-}
+export { type StructuredAgentSessionJournalProjection, type StructuredAgentSessionStatusState }
 
 type ProjectionEntry =
   | {

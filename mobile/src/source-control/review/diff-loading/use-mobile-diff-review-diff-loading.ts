@@ -219,7 +219,7 @@ export function useMobileDiffReviewDiffLoading(input: DiffLoadingInput): ReviewD
     return {
       kind: 'error',
       itemKey,
-      message: t('common.waitingForHost', 'Waiting for host…')
+      message: t('common.waitingForHost', 'Waiting for your computer…')
     }
   }
   if (diff.error && !diff.isFetching) {
@@ -227,8 +227,7 @@ export function useMobileDiffReviewDiffLoading(input: DiffLoadingInput): ReviewD
       kind: 'error',
       itemKey,
       message:
-        diff.error.message ||
-        t('session.useDiffReviewDiffLoading.loadFailed', 'Unable to load diff')
+        diff.error.message || t('session.useDiffReviewDiffLoading.loadFailed', 'Couldn’t load diff')
     }
   }
   return { kind: 'loading', itemKey }

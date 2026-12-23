@@ -46,7 +46,7 @@ for (const file of walkFiles(publicDir)) {
 
   if (FORBIDDEN_EXTENSIONS.has(ext)) {
     errors.push(
-      `Forbidden heavy media format in git: ${rel} (${(size / 1024).toFixed(1)} KB). Host videos/GIFs externally (e.g. Cloudflare R2 via NEXT_PUBLIC_DOCS_MEDIA_BASE) instead of committing them to eoinforker/ceruden.`
+      `Forbidden heavy media format in git: ${rel} (${(size / 1024).toFixed(1)} KB). Use a WebP or PNG screenshot instead.`
     )
     continue
   }
@@ -72,13 +72,7 @@ for (const file of walkFiles(contentDir)) {
   const text = readFileSync(file, 'utf8')
 
   if (text.includes('/whats-new/')) {
-    errors.push(
-      `${rel}: contains "/whats-new/" path; use "/docs/videos/<clip>.mp4" for animated demos or host static docs assets under "/docs/".`
-    )
-  }
-
-  if (/https?:\/\/(?:www\.)?onceruden\.dev\b/i.test(text)) {
-    errors.push(`${rel}: contains legacy "ceruden.com" website URL; use "https://ceruden.com".`)
+    errors.push(`${rel}: contains "/whats-new/" path; host docs pictures under "/docs/app/".`)
   }
 
   const mediaMatches = [
@@ -88,12 +82,6 @@ for (const file of walkFiles(contentDir)) {
 
   for (const match of mediaMatches) {
     const mediaPath = match[1]
-    if (mediaPath.startsWith('/docs/videos/')) {
-      if (!mediaPath.endsWith('.mp4')) {
-        errors.push(`${rel}: animated clip "${mediaPath}" must use .mp4 extension.`)
-      }
-      continue
-    }
     const diskPath = join(publicDir, mediaPath.replace(/^\/+/, ''))
     try {
       if (!statSync(diskPath).isFile()) {

@@ -145,7 +145,7 @@ export function useMobileTasksProjectLoadingActions(model: TaskPaginationActions
         setGithubProjectError(
           err instanceof Error
             ? err.message
-            : translate('tasks.projectBoard.loadProjectViewFailed', 'Failed to load project view')
+            : translate('tasks.projectBoard.loadProjectViewFailed', 'Couldn’t load project view')
         )
       } finally {
         setGithubProjectLoading(false)
@@ -238,7 +238,7 @@ export function useMobileTasksProjectLoadingActions(model: TaskPaginationActions
           setGithubProjectError(
             err instanceof Error
               ? err.message
-              : translate('tasks.projectBoard.selectProjectFailed', 'Failed to select project')
+              : translate('tasks.projectBoard.selectProjectFailed', 'Couldn’t select project')
           )
         }
       } finally {
@@ -300,7 +300,7 @@ export function useMobileTasksProjectLoadingActions(model: TaskPaginationActions
       setGithubProjectPasteError(
         err instanceof Error
           ? err.message
-          : translate('tasks.projectBoard.addProjectFailed', 'Failed to add project.')
+          : translate('tasks.projectBoard.addProjectFailed', 'Couldn’t add project.')
       )
     } finally {
       setGithubProjectPasteBusy(false)

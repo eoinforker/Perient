@@ -16,14 +16,11 @@ import {
   runGrabOverlayScript,
   sendGrabLabelAvoidArea
 } from '../../../element-grab/grab-overlay-commands'
-import { clampGrabPayload } from '../../../element-grab/browser-grab-payload'
+import { clampGrabPayloadWithSource } from '../../../element-grab/source-location/describe-element-source'
 import { captureSelectionScreenshot as captureGrabSelectionScreenshot } from '../../../element-grab/browser-grab-screenshot'
 import { captureCleanDocumentPage } from '../../../element-grab/grab-clean-page-capture'
 import type { BrowserCleanPageCapture } from '../../../../../shared/browser/element-grab/browser-grab-clean-capture'
-import {
-  getWorkspaceDocPageGuest,
-  readDocPreviewGuestDocumentUrl
-} from '../../../document-preview/doc-preview-guest-policy'
+import { getWorkspaceDocPageGuest } from '../../../document-preview/doc-preview-guest-policy'
 import type { BrowserDomNavDirection } from '../../../../../shared/browser/element-grab/browser-dom-navigation'
 import type {
   BrowserGrabCancelReason,
@@ -293,7 +290,7 @@ export abstract class BrowserManagerGrab extends BrowserManagerViewport {
       if (!execution.ok || !execution.value || typeof execution.value !== 'object') {
         return null
       }
-      return clampGrabPayload(execution.value, readDocPreviewGuestDocumentUrl(guest))
+      return await clampGrabPayloadWithSource(guest, execution.value)
     } catch {
       return null
     }

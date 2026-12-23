@@ -99,7 +99,7 @@ it('only reroutes a repo through the Settings server URL when it is on that host
   setGiteaApiBaseUrlResolver(() => 'http://gitea.example:3000/sub')
   expect(giteaApiBaseUrlForRepo(repo)).toBe('http://gitea.example:3000/sub/api/v1')
 
-  // An explicit HTTP(S) remote already fixed those; never redirect it (STA-21868).
+  // An explicit HTTP(S) remote already fixed those; never redirect it.
   expect(giteaApiBaseUrlForRepo({ ...repo, explicitHttpRemote: true })).toBe(
     'https://gitea.example/api/v1'
   )

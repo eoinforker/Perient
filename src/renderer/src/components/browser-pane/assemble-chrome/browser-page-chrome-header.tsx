@@ -1,6 +1,7 @@
 import type { MutableRefObject, RefObject } from 'react'
 import type { BrowserPage as BrowserPageState } from '../../../../../shared/browser/workspaces/browser-workspace-types'
 import type { ShareableBrowserArtifactFile } from '../describe-page/browser-artifact-upload'
+import type { DocPreviewTextEditControl } from '../workspace-doc/doc-preview-text-edit-control'
 import type { GrabModeHook } from '../annotate/grab/useGrabMode'
 import { BrowserPageToolbar } from './browser-page-toolbar'
 import { BrowserPageDownloadList } from '../navigate/browser-page-download-list'
@@ -16,7 +17,7 @@ import type {
 } from './toolbar/browser-annotate-tool-button'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { ShowAndTell } from '../show-and-tell/ShowAndTell'
-import { PerientStudioToggleButton } from '@/components/perient/PerientStudioToggleButton'
+import { StudioToggleButton } from '@/components/studio/StudioToggleButton'
 
 export function BrowserPageChromeHeader({
   chromeHeaderRef,
@@ -41,6 +42,7 @@ export function BrowserPageChromeHeader({
   markupStart,
   markupCancel,
   shareableArtifactFile,
+  textEdit,
   currentBrowserUrl,
   liveBrowserUrl,
   resolveOpenExternal,
@@ -72,6 +74,7 @@ export function BrowserPageChromeHeader({
   markupStart: () => Promise<void>
   markupCancel: () => void
   shareableArtifactFile: ShareableBrowserArtifactFile | null
+  textEdit: DocPreviewTextEditControl | null
   currentBrowserUrl: string
   liveBrowserUrl: string
   resolveOpenExternal: (url: string) => (() => void) | null
@@ -121,6 +124,7 @@ export function BrowserPageChromeHeader({
             notes={notes}
             onOpenFind={onOpenFind}
             shareableArtifactFile={shareableArtifactFile}
+            textEdit={textEdit}
             currentBrowserUrl={currentBrowserUrl}
             onOpenExternal={resolveOpenExternal(liveBrowserUrl)}
           />
@@ -136,7 +140,7 @@ export function BrowserPageChromeHeader({
               onBeforeStart={markupCancel}
             />
             {onToggleStudio ? (
-              <PerientStudioToggleButton
+              <StudioToggleButton
                 studioOpen={studioOpen}
                 disabled={isBlankTab}
                 onToggleStudio={onToggleStudio}

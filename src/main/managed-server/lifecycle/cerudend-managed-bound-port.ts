@@ -43,8 +43,6 @@ import {
 import type { CerudendHostTarget, CerudendHostTransport } from '../install/cerudend-host-transport'
 import { parsePairingCode } from '../../../shared/remote-runtime/pairing/pairing'
 
-export { parseEndpointPort, parseCerudendRuntimeMetadataEndpoint }
-
 export type CerudendTunnelPortInput = {
   environment: KnownRuntimeEnvironment
   target: SshTarget

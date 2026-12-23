@@ -25,7 +25,7 @@ import { LarkStateStore } from './lark-state-store'
 import { larkConnectorOn } from './lark-switch'
 import { LarkWsManager } from './lark-ws-manager'
 
-export type { LarkAppRuntimeState, LarkHostServiceDeps } from './lark-host-service-types'
+export type { LarkHostServiceDeps } from './lark-host-service-types'
 
 const CONNECT_RETRY_BASE_MS = 1_000
 const CONNECT_RETRY_MAX_MS = 60_000

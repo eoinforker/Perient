@@ -385,6 +385,13 @@
     "count": 1
   },
   {
+    "filePath": "src/shared/bots/governance/run-policy.ts",
+    "kind": "object-property:message",
+    "text": "overrides must be an object",
+    "dynamic": false,
+    "count": 1
+  },
+  {
     "filePath": "src/shared/bots/bot-sidebar-view.ts",
     "kind": "object-property:label",
     "text": "Manual",
@@ -470,7 +477,7 @@
     "reason": "Shape of a Telegram bot token, not prose."
   },
   {
-    "filePath": "src/renderer/src/components/perient/StudioRulersOverlay.tsx",
+    "filePath": "src/renderer/src/components/studio/StudioRulersOverlay.tsx",
     "kind": "jsx-text",
     "text": "px",
     "dynamic": false,
@@ -478,7 +485,7 @@
     "reason": "CSS unit."
   },
   {
-    "filePath": "src/renderer/src/components/perient/StudioRulersOverlay.tsx",
+    "filePath": "src/renderer/src/components/studio/StudioRulersOverlay.tsx",
     "kind": "jsx-expression",
     "text": "px",
     "dynamic": true,
@@ -512,5 +519,13 @@
   {
     "filePath": "src/renderer/src/components/native-chat/ceruden-hud/CerudenPlanVerifyBar.tsx",
     "reason": "Prototype shown only in a component fixture; localize it when the app renders it."
+  },
+  {
+    "filePath": "src/renderer/src/components/browser-pane/saved-look/LookPieces.tsx",
+    "kind": "object-property:label",
+    "text": "px",
+    "dynamic": true,
+    "count": 1,
+    "reason": "CSS unit."
   }
 ]

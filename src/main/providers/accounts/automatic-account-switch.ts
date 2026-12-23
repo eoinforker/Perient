@@ -53,7 +53,7 @@ import {
   type ManagedAccountLane
 } from './automatic-switch-reason'
 
-export { sameAutomaticSwitchSettings, type AccountSwitchSettings, type ManagedAccountLane }
+export { sameAutomaticSwitchSettings, type AccountSwitchSettings }
 export type { AutomaticAccountSwitchCut }
 export type AutomaticAccountSwitchRequest = {
   provider: OrderedAccountProvider

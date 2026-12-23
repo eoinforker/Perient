@@ -137,7 +137,7 @@ function mountSession(pendingSelection: PendingSessionSelection | null) {
   }
 }
 
-// The host can publish the empty strip before it answers the close (#48612).
+// The host can publish the empty strip before it answers the close.
 async function closeLastTerminalBehindEmptySnapshot(pick: PendingSessionSelection | null) {
   const { model, state, reply } = mountSession(pick)
   expect(state.activeHandle).toBe('pty-1')
@@ -239,7 +239,7 @@ it('shows the empty session when the last terminal exits on the host', () => {
   expect(state.activeHandle).toBeNull()
 })
 
-// Older hosts without placeholder settling deliver unpublished frames; they cannot prove the terminal exited (#11637).
+// Older hosts without placeholder settling deliver unpublished frames; they cannot prove the terminal exited.
 it.each<PendingSessionSelection | null>([
   null,
   { kind: 'terminal', handle: 'pty-1', tabId: 'tab-1' }

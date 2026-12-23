@@ -7,6 +7,7 @@ import {
   GitCompareArrows,
   NotebookText,
   Pencil,
+  Palette,
   PenTool,
   Table as TableIcon,
   type LucideIcon
@@ -76,6 +77,15 @@ export const NOTEBOOK_VIEW_MODE_METADATA: Partial<Record<MarkdownViewMode, ViewM
       return translate('auto.components.editor.EditorViewToggle.b3410cd5e0', 'Notebook')
     },
     icon: NotebookText
+  }
+}
+
+export const LOOK_VIEW_MODE_METADATA: Partial<Record<MarkdownViewMode, ViewModeMetadata>> = {
+  rich: {
+    get label() {
+      return translate('browser.savedLook.board', 'Board')
+    },
+    icon: Palette
   }
 }
 

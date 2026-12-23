@@ -17,7 +17,7 @@ import {
 } from './at-rest-command-stamp'
 import type { AtRestCommandScan, AtRestCommandSource } from './at-rest-command-source'
 
-export type { AtRestCommandScan, AtRestCommandSource }
+export type { AtRestCommandScan }
 
 /** Running chats supply their own lists; rescan resting folders/accounts after this TTL. */
 export const AT_REST_COMMANDS_TTL_MS = 5 * 60_000

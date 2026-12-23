@@ -12,6 +12,7 @@
 - [Pricing](https://ceruden.com/pricing): free on your computer and your own server
 - [Download](https://ceruden.com/download): installers for macOS, Windows and Linux
 - [Privacy](https://ceruden.com/privacy)
+- [Terms](https://ceruden.com/terms)
 - [Brand](https://ceruden.com/brand/): logos, colors and type
 - [Source](https://github.com/eoinforker/ceruden): code and issues
 

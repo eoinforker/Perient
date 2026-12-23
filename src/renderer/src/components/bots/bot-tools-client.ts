@@ -47,12 +47,8 @@ import {
   signInOnHost
 } from './bot-tool-host-sign-in'
 
-export {
-  botToolSignInFailure,
-  botToolSignInOutcome,
-  openBotToolSignInPage
-} from './bot-tool-sign-in-state'
-export { botToolHostName, signInOnHost, useBotToolHostSignIn } from './bot-tool-host-sign-in'
+export { openBotToolSignInPage } from './bot-tool-sign-in-state'
+export { useBotToolHostSignIn } from './bot-tool-host-sign-in'
 
 /** The host's own words for a refused tool change (a taken name, a wrong address), or this window's for a refused paste, else the generic line. */
 export function botToolErrorMessage(error: unknown): string {

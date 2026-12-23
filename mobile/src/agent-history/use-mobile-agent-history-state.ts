@@ -79,7 +79,7 @@ async function readAgentHistory(
   const statusReply = await agentHistoryCapabilityRead.request(client)
   const status = interpretOrThrowRefusalMessage(
     () => agentHistoryCapabilityRead.interpret(statusReply),
-    translate('agentHistory.useAgentHistoryState.hostUnreachable', 'Unable to reach host')
+    translate('agentHistory.useAgentHistoryState.hostUnreachable', 'Can’t reach this computer')
   )
   if (!status.capabilities?.includes(MOBILE_AI_VAULT_CAPABILITY)) {
     return { kind: 'unsupported' }
@@ -94,7 +94,7 @@ async function readAgentHistory(
   })
   const result = interpretOrThrowRefusalMessage(
     () => agentHistorySessionScan.interpret(reply),
-    translate('agentHistory.useAgentHistoryState.loadFailed', 'Unable to load agent sessions')
+    translate('agentHistory.useAgentHistoryState.loadFailed', 'Couldn’t load agent sessions')
   )
   return {
     kind: 'ready',
@@ -275,14 +275,17 @@ export function useMobileAgentHistoryState(params: MobileAgentHistoryStateParams
           kind: 'error',
           message:
             error?.message ||
-            t('agentHistory.useAgentHistoryState.loadFailed', 'Unable to load agent sessions')
+            t('agentHistory.useAgentHistoryState.loadFailed', 'Couldn’t load agent sessions')
         }
       case 'empty-offline':
       case 'empty-connecting':
         if (connState !== 'connected') {
           return {
             kind: 'error',
-            message: t('agentHistory.useAgentHistoryState.waitingForHost', 'Waiting for host…')
+            message: t(
+              'agentHistory.useAgentHistoryState.waitingForHost',
+              'Waiting for your computer…'
+            )
           }
         }
         return { kind: 'loading' }

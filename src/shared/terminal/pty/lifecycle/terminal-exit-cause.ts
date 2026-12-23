@@ -1,5 +1,5 @@
 /** Build exit causes only from observed evidence: stop paths synthesize codes, node-pty reports 0 for signals,
- * and macOS login reports its own status (STA-4536, STA-4603). Missing evidence stays unknown. */
+ * and macOS login reports its own status. Missing evidence stays unknown. */
 export type TerminalExitCause =
   /** Teardown was requested through Ceruden — a close, a stop, a worktree removal. Not a failure. */
   | { kind: 'operator_close' }

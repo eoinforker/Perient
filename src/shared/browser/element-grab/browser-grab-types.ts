@@ -63,6 +63,8 @@ export type BrowserGrabTarget = {
   isFixed?: boolean
   reactComponents?: string | null
   sourceFile?: string | null
+  /** Elements on the page written by the same source line; absent when it is the only one. */
+  sameSourceCount?: number
   textSnippet: string
   htmlSnippet: string
   attributes: Record<string, string>
@@ -336,11 +338,6 @@ export const GRAB_SAFE_ATTRIBUTE_NAMES = new Set([
   'action',
   'method'
 ])
-
-/** Attribute names matching aria-* are always included. */
-export function isAriaAttribute(name: string): boolean {
-  return name.startsWith('aria-')
-}
 
 /** Redact OAuth/credential-shaped values, not broad words like code/state that match ordinary CSS classes and degrade extraction. */
 export const GRAB_SECRET_PATTERNS = [

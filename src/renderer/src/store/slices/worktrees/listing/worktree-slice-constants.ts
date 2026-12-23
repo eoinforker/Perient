@@ -8,7 +8,7 @@ export function getWorktreeRemovalAmbiguousError(): string {
     'Workspace identity is ambiguous across hosts. Refresh projects and try again.'
   )
 }
-// Why (STA-4343): the confirmed row names the host to delete on. If the route
+// Why: the confirmed row names the host to delete on. If the route
 // no longer lands there, deleting anyway destroys another host's workspace.
 export function getWorktreeRemovalHostChangedError(): string {
   return translate(

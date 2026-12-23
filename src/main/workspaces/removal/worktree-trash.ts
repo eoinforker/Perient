@@ -28,19 +28,7 @@ import {
   type WorktreeTrashSweepRootInput
 } from './worktree-trash-directory-chain'
 
-export {
-  createWorktreeTrashSiblingPath,
-  isWorktreeTrashPath,
-  removeWorktreeTrashPath,
-  renameDirectoryToWorktreeTrash,
-  WORKTREE_TRASH_SIBLING_PREFIX,
-  type WorktreeTrashRenameVerification
-} from './worktree-trash-rename'
-export type {
-  VerifiedDirectoryStep,
-  WorktreeTrashSweepRoot,
-  WorktreeTrashSweepRootInput
-} from './worktree-trash-directory-chain'
+export { renameDirectoryToWorktreeTrash } from './worktree-trash-rename'
 
 export const WORKTREE_TRASH_DIR_NAME = '.ceruden-worktree-trash'
 

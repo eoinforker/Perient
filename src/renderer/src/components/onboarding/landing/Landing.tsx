@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
+import { Suspense, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import { AlertTriangle, ExternalLink, FolderPlus, GitBranchPlus, Star, X } from 'lucide-react'
 import { cn } from '../../../lib/class-names'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -21,6 +21,7 @@ import { openProjectWindowCreateComposer } from '@/lib/workspace/creation/projec
 import { isProjectWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { LandingBrand, LandingShortcutList, type LandingShortcutItem } from './landing-layout'
 import { appStoreActions } from '@/store/actions'
+import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { Button } from '@/components/ui/button'
 
 // Do not deep-link to /stargazers: GitHub 404s that page for users without repo write access.
@@ -126,6 +127,10 @@ function GitHubStarButton({
   )
 }
 
+const GitHubSignInTerminal = lazy(() =>
+  import('./GitHubSignInTerminal').then((module) => ({ default: module.GitHubSignInTerminal }))
+)
+
 function dismissedPreflightIssueIds(issues: PreflightIssue[], repos: readonly Repo[]): Set<string> {
   return new Set(
     issues
@@ -148,6 +153,8 @@ function PreflightBanner({
     dismissedPreflightIssueIds(issues, repos)
   )
 
+  const [signingIn, setSigningIn] = useState(false)
+
   // Reseed only when GitHub projects change; issues identity is stable and would reset transient dismissals each render.
   const reseedDismissed = useEffectEvent(() =>
     setDismissed(dismissedPreflightIssueIds(issues, repos))
@@ -168,7 +175,12 @@ function PreflightBanner({
 
   return (
     // Keep setup nudges narrow and muted; the styleguide reserves warning/error framing for actual problems.
-    <div className="w-full max-w-sm space-y-1.5 rounded-lg border border-border bg-muted/40 p-3">
+    <div
+      className={cn(
+        'w-full space-y-1.5 rounded-lg border border-border bg-muted/40 p-3',
+        signingIn ? 'max-w-lg' : 'max-w-sm'
+      )}
+    >
       {visibleIssues.map((issue) => (
         <div
           key={issue.id}
@@ -178,13 +190,22 @@ function PreflightBanner({
           <div className="min-w-0 flex-1 space-y-0.5">
             <p className="text-[13px] font-medium leading-snug text-foreground">{issue.title}</p>
             <p className="text-xs leading-snug text-muted-foreground">{issue.description}</p>
-            <button
-              className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline cursor-pointer"
-              onClick={(event) => openAppHttpLink(issue.fixUrl, { event })}
-            >
-              {issue.fixLabel}
-              <ExternalLink className="size-3" />
-            </button>
+            {signingIn && !issue.fixUrl ? (
+              <Suspense fallback={null}>
+                <GitHubSignInTerminal />
+              </Suspense>
+            ) : (
+              <button
+                type="button"
+                className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline cursor-pointer"
+                onClick={(event) =>
+                  issue.fixUrl ? openAppHttpLink(issue.fixUrl, { event }) : setSigningIn(true)
+                }
+              >
+                {issue.fixLabel}
+                {issue.fixUrl ? <ExternalLink className="size-3" /> : null}
+              </button>
+            )}
           </div>
           {issue.dismissible && (
             <button

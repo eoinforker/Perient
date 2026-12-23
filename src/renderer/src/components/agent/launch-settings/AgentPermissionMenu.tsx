@@ -80,6 +80,7 @@ export function AgentPermissionMenu({
             className={cn(
               'min-w-0 max-w-full',
               layout === 'inline' && 'h-auto min-h-6',
+              layout === 'row' && 'shrink',
               layout === 'stacked' && 'w-full justify-between'
             )}
           >
@@ -120,7 +121,7 @@ export function AgentPermissionMenu({
                   ) : null}
                   <AgentPermissionChoiceName
                     choice={rawValue ? 'own' : permission.choice}
-                    ownLabel={rawValue ?? ownLabel}
+                    ownLabel={rawValue ?? (layout === 'row' ? ownShortLabel : ownLabel)}
                     truncate
                   />
                 </>

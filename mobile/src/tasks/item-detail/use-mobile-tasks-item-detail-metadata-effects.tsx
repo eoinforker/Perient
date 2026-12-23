@@ -111,7 +111,7 @@ export function useMobileTasksItemDetailMetadataEffects<
             setItemLabelsError(
               err instanceof Error
                 ? err.message
-                : translate('tasks.itemActions.loadLabelsFailed', 'Failed to load labels')
+                : translate('tasks.itemActions.loadLabelsFailed', 'Couldn’t load labels')
             )
           }
         })
@@ -148,7 +148,7 @@ export function useMobileTasksItemDetailMetadataEffects<
             setItemAssignableUsersError(
               err instanceof Error
                 ? err.message
-                : translate('tasks.itemActions.loadAssigneesFailed', 'Failed to load assignees')
+                : translate('tasks.itemActions.loadAssigneesFailed', 'Couldn’t load assignees')
             )
           }
         })

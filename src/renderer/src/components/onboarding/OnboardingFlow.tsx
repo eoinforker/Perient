@@ -16,7 +16,7 @@ import { OnboardingSkipConfirmationDialog } from './OnboardingSkipConfirmationDi
 import { OnboardingStepper } from './OnboardingStepper'
 import { OnboardingToolsStep } from './OnboardingToolsStep'
 import { OnboardingTaskStep } from './OnboardingTaskStep'
-import { CerudenMark } from '../perient/PerientMark'
+import { CerudenMark } from '../studio/CerudenMark'
 import type { FoundProject } from './found-projects'
 import { OnboardingPreview } from './OnboardingPreview'
 import { onboardingStepCopy } from './onboarding-step-copy'

@@ -10,8 +10,6 @@ import {
   type OrchestrationCacheRevisionScope
 } from './orchestration-cache-revision-schema'
 
-export type { OrchestrationCacheRevisionScope }
-
 type ConnectionState = {
   tempInstalled: boolean
   verifiedSchemaVersion: number | null

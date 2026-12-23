@@ -292,7 +292,6 @@ export const gitlabJobTraceSchema: z.ZodType<GitLabJobTraceResult, unknown> = z.
   z.looseObject({ ok: z.literal(false), error: prText('error') }).transform((r) => ({
     ok: false as const,
     error:
-      r.error ??
-      translate('sourceControl.reviewErrors.failedToLoadJobLog', 'Failed to load job log')
+      r.error ?? translate('sourceControl.reviewErrors.failedToLoadJobLog', 'Couldn’t load job log')
   }))
 ])

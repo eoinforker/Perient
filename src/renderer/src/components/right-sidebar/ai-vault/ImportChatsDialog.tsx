@@ -30,7 +30,7 @@ import {
   type ImportedChatSourceOption
 } from '../../../../../shared/imported-chats/types'
 
-export const IMPORTED_CHATS_CHANGED_EVENT = 'perient:imported-chats-changed'
+export const IMPORTED_CHATS_CHANGED_EVENT = 'ceruden-tools:imported-chats-changed'
 
 type ImportTab = 'file' | 'paste'
 

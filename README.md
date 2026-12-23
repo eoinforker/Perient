@@ -57,7 +57,9 @@ Leave notes on any line of the diff and send them all back to the agent in one g
 
 ## Point at your real app
 
-Open your app in the built-in browser, click the thing that looks wrong and say what should change. The agent gets the exact element, not a screenshot and a guess. Or highlight text on any page, right-click and add it to a chat.
+Open your app in the built-in browser, click the thing that looks wrong and say what should change. The agent gets the exact element and, from your development server, the file and line that wrote it. Or highlight text on any page, right-click and add it to a chat.
+
+If the page breaks, **Fix this** hands the error and the code to an agent. **Compare sizes** shows the page as a phone, a tablet and a desktop side by side.
 
 Or record yourself. **Show and tell** listens while you click around and talk, then hands the agent your words, your clicks and a picture of each one.
 
@@ -156,7 +158,7 @@ pnpm dev
 
 ## Contributing
 
-See [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) to get set up, and [`docs/PERIENT.md`](docs/PERIENT.md) for how Ceruden fits together. Before you push, run:
+See [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) to get set up, and [`docs/architecture.md`](docs/architecture.md) for how Ceruden fits together. Before you push, run:
 
 ```bash
 pnpm check:changed
@@ -165,3 +167,5 @@ pnpm check:changed
 ## License
 
 Ceruden is free and open source under the [MIT License](LICENSE).
+
+Some code comes from other MIT-licensed projects; see the [original notice](resources/licenses/lovecast/LICENSE) and the others beside it.

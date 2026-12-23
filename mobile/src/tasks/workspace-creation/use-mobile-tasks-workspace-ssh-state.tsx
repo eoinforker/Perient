@@ -76,7 +76,7 @@ export function useMobileTasksWorkspaceSshState(model: WorkspaceSparseActionsMod
             ? err.message
             : translate(
                 'newWorkspace.errors.sshConnectFailed',
-                'Failed to connect to SSH repository.'
+                'Couldn’t connect to SSH repository.'
               ),
         reconnectAttempt: 0
       })

@@ -128,7 +128,7 @@ export function normalizeClaudeEvent(
   if (restated) {
     return restated.payload
   }
-  // Manual PostCompact ends at idle without Stop; auto compaction stays in-turn, and PreCompact alone can be aborted (STA-2915).
+  // Manual PostCompact ends at idle without Stop; auto compaction stays in-turn, and PreCompact alone can be aborted.
   const isManualCompactCompletion = eventName === 'PostCompact' && hookPayload.trigger === 'manual'
   // An answered MCP dialog restores the displaced state; a server can elicit outside any turn.
   if (eventName === 'ElicitationResult') {
@@ -257,7 +257,7 @@ export function normalizeClaudeEvent(
   )
 
   if (isManualCompactCompletion) {
-    // Manual compact invalidates snapshot-only child liveness; confirmed children/shells/crons still hold the pane (STA-2915).
+    // Manual compact invalidates snapshot-only child liveness; confirmed children/shells/crons still hold the pane.
     const restoredRoster = state.claudeSubagentRosterByPaneKey.get(paneKey)
     if (
       restoredRoster &&

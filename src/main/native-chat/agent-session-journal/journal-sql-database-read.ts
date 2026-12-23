@@ -34,7 +34,6 @@ import type {
 } from './journal-sql-database-read-types'
 
 export type {
-  JournalRetiredHead,
   JournalSqlDatabaseRead,
   JournalSqlDatabaseReadResult,
   JournalSqlStoredRecords

@@ -7,7 +7,6 @@ const store = createEncryptedApiKeyFileStore({
   logScope: 'cloud-computer'
 })
 
-export const hasBoatKey = store.has
 export const saveBoatKey = store.save
 export const clearBoatKey = store.clear
 /** The key, or null when none is saved; throws when it's saved but can't be decrypted. */

@@ -27,7 +27,11 @@ type SettingsResult = { settings: Partial<GlobalSettings> }
 
 export function getStoredSettings(): GlobalSettings {
   webRuntimeState.activeEnvironment ??= readStoredWebRuntimeEnvironment()
-  const defaults = { ...getDefaultSettings('~'), artifactSharingEnabled: false } // Host grants it.
+  const defaults = {
+    ...getDefaultSettings('~'),
+    artifactSharingEnabled: false, // Host grants it.
+    experimentalAgentHibernation: false // The desktop app that owns the agents decides.
+  }
   const rawStoredSettings = window.localStorage.getItem(SETTINGS_STORAGE_KEY)
   const hasStoredSettings = prefNorm.isStoredSettingsObject(rawStoredSettings)
   const stored = readJson<Partial<GlobalSettings>>(SETTINGS_STORAGE_KEY, {})

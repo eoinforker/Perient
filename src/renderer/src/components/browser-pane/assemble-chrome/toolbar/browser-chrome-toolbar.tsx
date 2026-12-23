@@ -55,6 +55,7 @@ export function BrowserChromeToolbar({
   markup,
   notes,
   shareControl,
+  documentTool,
   overflowMenu,
   showTourAnchors = false
 }: {
@@ -78,6 +79,8 @@ export function BrowserChromeToolbar({
   notes?: BrowserChromeNoteActions | null
   /** Share beside a document chip, which can't hold a nested button the way the address field does. */
   shareControl?: React.ReactNode
+  /** A tool of the document's own; folds with Annotate, so its menu must list it too. */
+  documentTool?: React.ReactNode
   overflowMenu: (props: BrowserChromeOverflowMenuProps) => React.ReactNode
   /** Only the browsing pane anchors the contextual tour; a second anchor would steal its steps. */
   showTourAnchors?: boolean
@@ -147,6 +150,7 @@ export function BrowserChromeToolbar({
       showTourAnchors={showTourAnchors}
     >
       {shareControl}
+      {!annotateFolded ? documentTool : null}
       {!annotateFolded ? (
         elementTools ? (
           <BrowserAnnotateToolButton

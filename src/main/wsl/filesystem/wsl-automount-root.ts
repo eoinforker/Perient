@@ -29,10 +29,8 @@ import {
 } from './wsl-automount-roots'
 
 export {
-  DEFAULT_WSL_AUTOMOUNT_ROOT,
   knownWslAutomountRoots,
   onWslAutomountRootsChanged,
-  parseWslAutomountRoot,
   wslAutomountRootFor,
   wslDrivePathUnderRoots
 } from './wsl-automount-roots'

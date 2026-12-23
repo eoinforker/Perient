@@ -1,6 +1,6 @@
 import type { Worktree } from '../../../../../shared/worktree/types'
 
-/** Index once to avoid per-ID flatten scans; first match agrees with find/getIndexedWorktreeMap (STA-4343). Bare IDs cannot distinguish host twins: use getIndexedWorktreesById or explicit hosts for destructive work. */
+/** Index once to avoid per-ID flatten scans; first match agrees with find/getIndexedWorktreeMap. Bare IDs cannot distinguish host twins: use getIndexedWorktreesById or explicit hosts for destructive work. */
 export function buildWorktreeByIdIndex(
   worktreesByRepo: Record<string, Worktree[]>
 ): Map<string, Worktree> {

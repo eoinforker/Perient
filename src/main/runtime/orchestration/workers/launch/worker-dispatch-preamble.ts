@@ -131,7 +131,7 @@ export function buildDispatchPreamble(params: PreambleParams): string {
     chat
   })
 
-  // Use one-line recipes across POSIX/PowerShell/cmd; fence comments and use plain reasons to avoid misleading Chat rendering (STA-8200).
+  // Use one-line recipes across POSIX/PowerShell/cmd; fence comments and use plain reasons to avoid misleading Chat rendering.
   const header = `You are working inside Ceruden, a multi-agent IDE. You are a dispatched worker.
 ${dispatchIdentityLines(params)}
 

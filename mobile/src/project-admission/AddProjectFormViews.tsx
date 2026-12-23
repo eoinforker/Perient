@@ -86,7 +86,7 @@ export function CloneRepositoryView<Tag>(props: { flow: AddProjectFlow<Tag>; sub
           >
             {t(
               'projectAdmission.cancelCloneUnconfirmed',
-              'Could not confirm cancellation. The clone may still be running.'
+              'Couldn’t confirm cancellation. The clone may still be running.'
             )}
           </Text>
         ) : null}

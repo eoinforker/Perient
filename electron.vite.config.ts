@@ -55,6 +55,7 @@ const CERUDEN_DIAGNOSTICS_TOKEN_URL_LITERAL =
   typeof cerudenDiagnosticsTokenUrl === 'string' && cerudenDiagnosticsTokenUrl.length > 0
     ? JSON.stringify(cerudenDiagnosticsTokenUrl)
     : 'null'
+const allowUnsigned = process.env.CERUDEN_ALLOW_UNSIGNED ?? process.env.PERIENT_ALLOW_UNSIGNED
 
 const { darkBuildDefines }: { darkBuildDefines: () => Record<string, string> } = createRequire(
   import.meta.url
@@ -233,7 +234,7 @@ export const electronViteConfig: UserConfig = {
       CERUDEN_POSTHOG_WRITE_KEY: CERUDEN_POSTHOG_WRITE_KEY_LITERAL,
       CERUDEN_DIAGNOSTICS_TOKEN_URL: CERUDEN_DIAGNOSTICS_TOKEN_URL_LITERAL,
       CERUDEN_BUILD_COMMIT: CERUDEN_BUILD_COMMIT_LITERAL,
-      CERUDEN_UNSIGNED_BUILD: JSON.stringify(process.env.PERIENT_ALLOW_UNSIGNED === '1'),
+      CERUDEN_UNSIGNED_BUILD: JSON.stringify(allowUnsigned === '1'),
       ...DARK_BUILD_DEFINES
     },
     resolve: {

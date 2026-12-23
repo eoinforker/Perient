@@ -286,6 +286,7 @@ export function HostUpdatesSection(props: {
             <View
               style={{ opacity: showUpdateAll ? 1 : 0 }}
               pointerEvents={showUpdateAll ? 'auto' : 'none'}
+              aria-hidden={!showUpdateAll}
               accessibilityElementsHidden={!showUpdateAll}
               importantForAccessibility={showUpdateAll ? 'auto' : 'no-hide-descendants'}
             >

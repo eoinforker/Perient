@@ -9,7 +9,7 @@ cask "ceruden" do
 
   url "https://github.com/eoinforker/ceruden/releases/download/v#{version}/ceruden-macos-#{arch}.dmg"
   name "Ceruden"
-  desc "Design-forward agentic development environment with Cerufox mascot and Ceruden Studio"
+  desc "Design-forward agentic development environment with Ceru the fox and Ceruden Studio"
   homepage "https://github.com/eoinforker/ceruden"
 
   livecheck do

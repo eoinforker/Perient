@@ -157,7 +157,7 @@ export function MobileAccountsScreen() {
       }
       const host = hosts.find((h) => h.id === hostId)
       if (!host) {
-        setHostError(t('accounts.screen.hostNotFound', 'Host not found'))
+        setHostError(t('accounts.screen.hostNotFound', 'Computer not found'))
         return
       }
       setHostName(host.name)
@@ -177,7 +177,7 @@ export function MobileAccountsScreen() {
         return
       }
       setBusyAccountId(accountId ?? `${provider}:default`)
-      const title = t('accounts.screen.switchFailed', 'Could not switch account')
+      const title = t('accounts.screen.switchFailed', 'Couldn’t switch account')
       try {
         await requestProviderAccountSelect(client, snapshot, provider, accountId)
         // Refresh optimistically so disconnected subscription cannot delay feedback.

@@ -101,7 +101,7 @@ export type DirectoryRead =
   | { kind: 'legacy'; cache: DirectoryCache; truncated: boolean }
 
 function loadFailed(): string {
-  return translate('files.fileExplorerPanel.loadFailed', 'Unable to load files')
+  return translate('files.fileExplorerPanel.loadFailed', 'Couldn’t load files')
 }
 
 async function readDirectoryPage(

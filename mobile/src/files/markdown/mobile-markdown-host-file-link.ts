@@ -51,7 +51,7 @@ function openFailed(
     kind,
     message: path
       ? translate('files.markdownFileLink.openFailed', "Couldn't open {{path}}", { path })
-      : translate('files.filePreviewScreen.openFailed', 'Unable to open file')
+      : translate('files.filePreviewScreen.openFailed', 'Couldn’t open file')
   }
 }
 
@@ -158,14 +158,14 @@ function transportErrorMessage(error: unknown, path: string): string {
   if (TIMEOUT_PATTERN.test(raw)) {
     return path
       ? translate('files.markdownFileLink.timedOut', 'Timed out opening {{path}}', { path })
-      : translate('files.markdownFileLink.timedOutHost', 'Timed out waiting for the host')
+      : translate('files.markdownFileLink.timedOutHost', 'Your computer took too long to answer')
   }
   if (raw && !RAW_TRANSPORT_DETAIL_PATTERN.test(raw) && raw.length <= 160) {
     return raw
   }
   return path
     ? translate('files.markdownFileLink.openFailed', "Couldn't open {{path}}", { path })
-    : translate('files.filePreviewScreen.openFailed', 'Unable to open file')
+    : translate('files.filePreviewScreen.openFailed', 'Couldn’t open file')
 }
 
 /** Resolve a Markdown file link on the file-owning execution host and return an in-app preview href. */
@@ -219,7 +219,7 @@ export async function resolveMobileMarkdownHostFileLink(
     return {
       ok: false,
       kind: 'not-found',
-      message: translate('files.markdownFileLink.notFound', 'File not found on host: {{path}}', {
+      message: translate('files.markdownFileLink.notFound', 'File not found: {{path}}', {
         path: request.requestPath
       })
     }
@@ -228,7 +228,7 @@ export async function resolveMobileMarkdownHostFileLink(
     return {
       ok: false,
       kind: 'directory',
-      message: translate('files.markdownFileLink.directory', 'Cannot open directory: {{path}}', {
+      message: translate('files.markdownFileLink.directory', 'Can’t open directory: {{path}}', {
         path: request.requestPath
       })
     }

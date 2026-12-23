@@ -56,10 +56,6 @@ export class CerudendFeatureReadiness {
 // One runtime per cerudend process; the desktop's never installs one, so all features read open.
 let current = new CerudendFeatureReadiness()
 
-export function cerudendFeatureReadiness(): CerudendFeatureReadiness {
-  return current
-}
-
 /** cerudend startup: every feature starts closed and opens where its phase finishes. */
 export function installCerudendFeatureReadiness(): CerudendFeatureReadiness {
   current = new CerudendFeatureReadiness(CERUDEND_FEATURES)

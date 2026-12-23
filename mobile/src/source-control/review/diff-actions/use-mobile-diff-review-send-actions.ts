@@ -78,7 +78,7 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
             ? err.message
             : translate(
                 'session.useDiffReviewSendActions.copyFailed',
-                'Unable to copy the review notes'
+                'Couldn’t copy the review notes'
               )
         )
         return
@@ -114,11 +114,11 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
       }
       const sendFailed = translate(
         'session.useDiffReviewSendActions.sendFailed',
-        'Failed to send notes'
+        'Couldn’t send notes'
       )
       try {
         if (!client || connState !== 'connected') {
-          throw new Error(translate('common.waitingForHost', 'Waiting for host…'))
+          throw new Error(translate('common.waitingForHost', 'Waiting for your computer…'))
         }
         triggerSelection()
         setActionError(translate('session.useDiffReviewSendActions.sending', 'Sending…'))
@@ -166,7 +166,7 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
       // Report instead of throwing because the sheet drops the promise.
       if (!client || connState !== 'connected') {
         triggerError()
-        setActionError(translate('common.waitingForHost', 'Waiting for host…'))
+        setActionError(translate('common.waitingForHost', 'Waiting for your computer…'))
         return
       }
       const comments = claimNotes(requested)
@@ -214,7 +214,7 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
 
   const openSendSheet = useCallback(async () => {
     if (!client || connState !== 'connected') {
-      setActionError(translate('common.waitingForHost', 'Waiting for host…'))
+      setActionError(translate('common.waitingForHost', 'Waiting for your computer…'))
       return
     }
     openSheet({ kind: 'send', load: { kind: 'loading' } })
@@ -227,7 +227,7 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
         () => reviewTerminalListRead.interpret(response),
         translate(
           'session.useDiffReviewSendActions.loadSessionsFailed',
-          'Unable to load agent sessions'
+          'Couldn’t load agent sessions'
         )
       )
       updateSendSheet({ kind: 'ready', terminals })
@@ -239,7 +239,7 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
             ? err.message
             : translate(
                 'session.useDiffReviewSendActions.loadSessionsFailed',
-                'Unable to load agent sessions'
+                'Couldn’t load agent sessions'
               ),
         terminals: []
       })
@@ -248,7 +248,7 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
 
   const loadTerminals = useCallback(async () => {
     if (!client || connState !== 'connected') {
-      throw new Error(translate('common.waitingForHost', 'Waiting for host…'))
+      throw new Error(translate('common.waitingForHost', 'Waiting for your computer…'))
     }
     const response = await reviewTerminalListRead.request(client, {
       worktree: `id:${worktreeId}`
@@ -257,7 +257,7 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
       () => reviewTerminalListRead.interpret(response),
       translate(
         'session.useDiffReviewSendActions.loadSessionsFailed',
-        'Unable to load agent sessions'
+        'Couldn’t load agent sessions'
       )
     )
   }, [client, connState, worktreeId])
@@ -275,7 +275,7 @@ export function useMobileDiffReviewSendActions(input: SendActionsInput) {
             ? err.message
             : translate(
                 'session.useDiffReviewSendActions.loadSessionsFailed',
-                'Unable to load agent sessions'
+                'Couldn’t load agent sessions'
               )
         )
         return

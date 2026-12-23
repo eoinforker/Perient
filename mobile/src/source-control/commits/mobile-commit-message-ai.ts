@@ -24,7 +24,7 @@ export async function requestMobileCommitMessage(
         error,
         translate(
           'sourceControl.commitMessageAi.generateFailed',
-          'Failed to generate commit message'
+          'Couldn’t generate commit message'
         )
       )
     }

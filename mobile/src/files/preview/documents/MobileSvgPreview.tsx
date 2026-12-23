@@ -30,7 +30,7 @@ export function MobileSvgPreview({ markup, title, renderSource, mode, notice }: 
   const preview =
     failedUri === uri ? (
       <MobileLoadErrorState
-        error={t('components.svgPreview.drawFailed', 'Unable to draw this SVG')}
+        error={t('components.svgPreview.drawFailed', 'Couldn’t draw this SVG')}
       />
     ) : (
       <MobilePanZoomImage

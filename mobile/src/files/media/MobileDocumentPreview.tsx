@@ -57,8 +57,8 @@ function useDocumentCopy(kind: DocumentKind): Copy {
 
 function openFailedCopy(kind: DocumentKind): string {
   return kind === 'pdf'
-    ? translate('files.pdfPreview.openFailed', 'Unable to open this PDF')
-    : translate('files.documentPreview.openFailed', 'Unable to open this document')
+    ? translate('files.pdfPreview.openFailed', 'Couldn’t open this PDF')
+    : translate('files.documentPreview.openFailed', 'Couldn’t open this document')
 }
 
 // The shell downloads the file and shows it in Quick Look (iOS) or the system viewer (Android).

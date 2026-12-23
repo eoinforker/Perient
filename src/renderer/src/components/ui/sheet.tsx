@@ -157,13 +157,4 @@ function SheetDescription({
   )
 }
 
-export {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetOverlay,
-  SheetPortal,
-  SheetTitle
-}
+export { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle }

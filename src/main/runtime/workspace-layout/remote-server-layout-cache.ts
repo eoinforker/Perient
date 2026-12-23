@@ -36,7 +36,7 @@ import type {
   RemoteServerStreamStatus
 } from './remote-server-layout-types'
 
-export type { DesktopTranslatedLayout, RemoteCacheApplyResult, RemoteServerStreamStatus }
+export type { DesktopTranslatedLayout, RemoteCacheApplyResult }
 export { verifyRemoteServerLayoutCacheOracle } from './remote-server-layout-cache-oracle'
 
 type DesktopCacheEntry = {

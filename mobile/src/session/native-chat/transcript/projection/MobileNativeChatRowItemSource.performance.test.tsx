@@ -1,4 +1,4 @@
-// STA-29495 (#70474): every chat row subscribed twice to folded bot mail (in MobileNativeChatRowContent
+// STA-29495: every chat row subscribed twice to folded bot mail (in MobileNativeChatRowContent
 // and again in MobileNativeChatMessage), even for rows that can never carry bot mail.
 import type * as ReactModule from 'react'
 import { createElement, Fragment } from 'react'

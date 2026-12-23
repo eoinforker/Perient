@@ -22,18 +22,18 @@ import {
   cleanCloudServiceUrl
 } from '../../shared/network/cloud-service-url'
 
-const DEFAULT_EVAL_SHARE_URL = 'https://share.perient.invalid/a/eval-report'
+const DEFAULT_EVAL_SHARE_URL = 'https://share.ceruden.invalid/a/eval-report'
 
 export function resolveEvalShareUrl(env: NodeJS.ProcessEnv = process.env): string {
   const explicitUrl = cleanCloudServiceUrl(
-    env.PERIENT_EVAL_SHARE_URL?.trim() || env.CERUDEN_EVAL_SHARE_URL?.trim(),
+    env.CERUDEN_EVAL_SHARE_URL?.trim() || env.PERIENT_EVAL_SHARE_URL?.trim(),
     true
   )
   if (explicitUrl) {
     return explicitUrl
   }
   const artifactsOrigin = cleanCloudServiceOrigin(
-    env.PERIENT_ARTIFACTS_API_URL?.trim() || env.CERUDEN_ARTIFACTS_API_URL?.trim(),
+    env.CERUDEN_ARTIFACTS_API_URL?.trim() || env.PERIENT_ARTIFACTS_API_URL?.trim(),
     true
   )
   return artifactsOrigin ? `${artifactsOrigin}/a/eval-report` : DEFAULT_EVAL_SHARE_URL

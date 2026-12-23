@@ -64,7 +64,7 @@ function formatHostDisplay(endpoint: string): string {
     const url = new URL(endpoint)
     return url.host
   } catch {
-    return translate('diagnostics.hostReachability.invalidEndpoint', 'invalid endpoint')
+    return translate('diagnostics.hostReachability.invalidEndpoint', 'invalid address')
   }
 }
 
@@ -74,9 +74,9 @@ export function unreachableHostDetail(endpoint: string): string {
   if (isTailscaleEndpoint(endpoint)) {
     return translate(
       'diagnostics.hostReachability.cannotReachTailscale',
-      'Cannot reach {{host}}. Check Tailscale',
+      'Can’t reach {{host}}. Check Tailscale',
       { host }
     )
   }
-  return translate('diagnostics.hostReachability.cannotReach', 'Cannot reach {{host}}', { host })
+  return translate('diagnostics.hostReachability.cannotReach', 'Can’t reach {{host}}', { host })
 }

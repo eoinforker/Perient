@@ -18,7 +18,7 @@
 .logo a { padding: 4px 0; text-decoration: underline; text-underline-offset: 4px; }
 .logo a:hover { text-decoration-thickness: 2px; }
 .on-cream { background: var(--cream); color: var(--ink); }
-.on-sky { background: #0f7fb5; color: #fff; }
+.on-sky { background: #0c76aa; color: #fff; }
 .on-dark { background: #141b21; }
 .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; color: var(--mist); }
 .rules b { display: block; font-weight: 550; color: var(--cream); }
@@ -49,7 +49,7 @@
 .sw-deep { background: #0a547c; }
 .sw-ember { background: #e2703a; color: #1d0c04; }
 .sw-leaf { background: #2f9e63; color: #04170d; }
-.sw-dusk { background: #7a68e0; color: #fff; }
+.sw-dusk { background: #7a68e0; color: #05070a; }
 .copied { min-height: 26px; margin-top: 18px; color: var(--mist); }
 
 .types > div { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 40px; padding: 34px 0; }

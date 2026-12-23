@@ -5,9 +5,9 @@ import remarkParse from 'remark-parse'
 import { unified } from 'unified'
 import { default as MarkdownHeadingSlugger } from 'github-slugger'
 import { MARKDOWN_FRONT_MATTER_FORMATS } from '../source-scanning/markdown-frontmatter'
-import { normalizeMarkdownTocTitle, stripInlineMarkdownForToc } from './markdown-toc-text'
+import { normalizeMarkdownTocTitle } from './markdown-toc-text'
 
-export { normalizeMarkdownTocTitle, stripInlineMarkdownForToc }
+export { normalizeMarkdownTocTitle }
 
 export type MarkdownTocLevel = 1 | 2 | 3 | 4 | 5
 

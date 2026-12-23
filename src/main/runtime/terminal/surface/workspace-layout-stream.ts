@@ -38,8 +38,6 @@ import type {
 } from './window-layout-subscription-pool'
 import { OpenFilesDraftChangeTracker } from './open-files-draft-change-tracker'
 
-export type { WindowLayoutSubscriptionOptions } from './window-layout-subscription-pool'
-
 /** Partitions written by an operation or task; null when unscoped. */
 export type LayoutOperationCommit = { hostIds: readonly WorkspaceSessionPartitionId[] | null }
 

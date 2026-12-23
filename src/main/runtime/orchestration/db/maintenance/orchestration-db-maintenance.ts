@@ -8,8 +8,6 @@ import type { RunPartyLiveness } from './settled-run-retirement'
 import type { BotItemDispatchHoldsReader } from './settled-run-retirement-holds'
 import { removeConversionLeftovers } from './orchestration-db-incremental-conversion'
 
-export type { BotItemDispatchHoldsReader }
-
 const MINUTE = 60_000
 const STARTUP_SHRINK_DELAY_MS = 10_000
 const PRUNE_INTERVAL_MS = 60 * MINUTE

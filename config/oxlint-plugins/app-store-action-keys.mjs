@@ -14,7 +14,7 @@ const ACTION_KEY_LIST = [
   'cancelNestedRepoScan cancelPendingCodexRestart cancelPinnedTabCloseRequest cancelWorkspaceSpaceScan',
   'captureAllSleepingAgentSessions captureSleepingAgentSessionsByWorktree checkAgentCliUpdates',
   'checkAgentCliUpdatesOnOpen checkJiraConnection checkLinearConnection',
-  'claimAutomaticAgentResume clearAgentCliUpdates clearAgentLaunchConfig',
+  'claimAutomaticAgentResume claimOneTimeTip clearAgentCliUpdates clearAgentLaunchConfig',
   'clearAiVaultSearchFocusRequest clearAppearanceAccordionDeepLink clearBrowserHistory',
   'clearBrowserPageAnnotations clearBrowserProfileCookies clearBrowserSessionImportState',
   'clearClientHostedBrowserCloseIntents clearCodexRestartNotice clearDeliveredDiffComments',

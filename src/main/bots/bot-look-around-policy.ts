@@ -16,8 +16,6 @@ import {
   words
 } from './bot-look-around-shell-syntax'
 
-export type { LookAroundShell } from './bot-look-around-shell-syntax'
-
 export const LOOK_AROUND_REFUSAL =
   'Looking around can only read. Suggest this as a next step instead.'
 

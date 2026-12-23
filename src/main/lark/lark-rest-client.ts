@@ -15,13 +15,8 @@ import { decodeListedLarkMessage, type LarkListedMessage } from './lark-ws-event
 
 export type { LarkListedMessage } from './lark-ws-events'
 
-export {
-  isLarkAuthError,
-  isLarkPermissionPendingError,
-  isLarkTokenExpiredError,
-  LarkApiError
-} from './lark-http-transport'
-export type { LarkApiErrorRecord, LarkRestClientOptions } from './lark-http-transport'
+export { isLarkAuthError, isLarkPermissionPendingError, LarkApiError } from './lark-http-transport'
+export type { LarkApiErrorRecord } from './lark-http-transport'
 
 export type LarkBotInfo = { openId: string; appName: string; activateStatus: number }
 export type LarkMessageResult = {

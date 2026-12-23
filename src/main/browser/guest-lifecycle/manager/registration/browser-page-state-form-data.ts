@@ -65,16 +65,6 @@ export function readBrowserPageStateFormDataCount(
   return countContentTypeFields(bytes)
 }
 
-export function readBrowserPageStateFormData(
-  pageState: string | undefined
-): BrowserPageStateFormData {
-  const count = readBrowserPageStateFormDataCount(pageState)
-  if (count === 'unknown') {
-    return 'unknown'
-  }
-  return count > 0 ? 'form-data' : 'none'
-}
-
 /** Number of frame POST bodies in the current history entry; unknown until committed or if gone. */
 export function readBrowserGuestCurrentFormDataCount(
   guest: Electron.WebContents

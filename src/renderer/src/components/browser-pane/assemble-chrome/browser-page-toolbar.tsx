@@ -1,10 +1,11 @@
+import { savePageLook } from '../saved-look/save-page-look'
+import { setComparedPage } from '../page-sizes/compared-page-store'
 import { issueBrowserGuestNavigation } from '../host-guest/metadata/browser-guest-metadata-cache'
 import { withSharedVisualImages } from '@/components/native-chat/media/visuals/native-chat-visual-share'
 import { useLocalBrowserPageSiteDisplaySource } from './toolbar/browser-page-site-display-source'
 import { applyBrowserViewportPreset } from './viewport/browser-viewport-preset-apply'
 import type { Dispatch, RefObject, SetStateAction } from 'react'
 import { ArtifactPublishButton } from '@/components/artifacts/ArtifactPublishButton'
-import { useAppStore } from '@/store/index'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import type { BrowserReloadTrigger } from '../navigate/browser-reload-action'
 import BrowserAddressBar from './address-bar/BrowserAddressBar'
@@ -28,6 +29,7 @@ import {
   readBrowserHtmlArtifactRequest
 } from '../describe-page/browser-artifact-upload'
 import {
+  BROWSER_FILE_OWNER_FIELDS,
   canOpenBrowserFileInWorkspaceEditor,
   openBrowserFileSource
 } from '../navigate/browser-file-editor-open'
@@ -41,6 +43,11 @@ import {
 } from '@/lib/browser/history/browser-page-conversion-history'
 import '@/lib/browser/documents/file-preview'
 import { convertBrowserPageToWorkspaceDoc } from '@/lib/browser/documents/file-preview-page-conversion'
+import {
+  DocPreviewTextEditButton,
+  DocPreviewTextEditMenuItem,
+  type DocPreviewTextEditControl
+} from '../workspace-doc/doc-preview-text-edit-control'
 import type {
   BrowserChromeElementTools,
   BrowserChromeNoteActions
@@ -83,6 +90,7 @@ export function BrowserPageToolbar({
   notes,
   onOpenFind,
   shareableArtifactFile,
+  textEdit,
   currentBrowserUrl,
   onOpenExternal
 }: {
@@ -123,6 +131,8 @@ export function BrowserPageToolbar({
   notes: BrowserChromeNoteActions
   onOpenFind: () => void
   shareableArtifactFile: { filePath: string } | null
+  /** Null unless the page is a workspace HTML file on this computer. */
+  textEdit: DocPreviewTextEditControl | null
   currentBrowserUrl: string
   onOpenExternal: (() => void) | null
 }): React.JSX.Element {
@@ -131,7 +141,8 @@ export function BrowserPageToolbar({
     applyBrowserViewportPreset(browserPageId, nextId)
   const localHtmlFilePath = getShareableBrowserArtifactFile(currentBrowserUrl)?.filePath ?? null
   // Why the URL check first: every other page skips the workspace-owner lookup on each store write.
-  const canOpenSourceFile = useAppStore(
+  const canOpenSourceFile = useAppStoreFields(
+    BROWSER_FILE_OWNER_FIELDS,
     (state) => localHtmlFilePath !== null && canOpenBrowserFileInWorkspaceEditor(state, worktreeId)
   )
   const openSourceFile =
@@ -260,6 +271,7 @@ export function BrowserPageToolbar({
         canShowDiscoveryHint: isActive
       }}
       notes={notes}
+      documentTool={textEdit ? <DocPreviewTextEditButton {...textEdit} /> : null}
       overflowMenu={(overflow) => (
         <BrowserToolbarMenu
           extensionDiscoveryTarget={extensionDiscoveryTarget}
@@ -276,6 +288,17 @@ export function BrowserPageToolbar({
             onFind: onOpenFind,
             onHardReload: () => runReloadTrigger('hard-reload'),
             onOpenDevTools: () => void window.api.browser.openDevTools({ browserPageId }),
+            onCompareSizes: isBlankTab || loadFailed ? null : () => setComparedPage(browserPageId),
+            onSaveLook:
+              isBlankTab || loadFailed
+                ? null
+                : () =>
+                    void savePageLook({
+                      browserPageId,
+                      worktreeId,
+                      pageUrl: currentBrowserUrl,
+                      readPage: () => window.api.browser.readPageLook({ browserPageId })
+                    }),
             onOpenExternal
           }}
           extensionsSub={
@@ -288,7 +311,17 @@ export function BrowserPageToolbar({
               />
             ) : null
           }
-          overflow={overflow}
+          overflow={{
+            ...overflow,
+            annotateToolItems: (
+              <>
+                {overflow.annotateToolItems}
+                {textEdit ? (
+                  <DocPreviewTextEditMenuItem textEdit={textEdit} overflow={overflow} />
+                ) : null}
+              </>
+            )
+          }}
         />
       )}
     />

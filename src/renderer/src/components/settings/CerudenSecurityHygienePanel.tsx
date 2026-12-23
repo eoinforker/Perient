@@ -10,7 +10,7 @@ import { runWithCleanup } from '@/lib/run-with-cleanup'
 import {
   extractSarifPayload,
   getCerudenHygieneApi,
-  hasPerientBridge,
+  hasCerudenBridge,
   triggerJsonDownload,
   type CerudenHygieneAuditResult,
   type CerudenHygieneCheck
@@ -34,7 +34,7 @@ export function CerudenSecurityHygienePanel(): React.JSX.Element | null {
   const t = useTranslate()
   const mountedRef = useMountedRef()
   const activeWorktree = useActiveWorktree()
-  const bridgeAvailable = hasPerientBridge()
+  const bridgeAvailable = hasCerudenBridge()
   const hygieneApi = getCerudenHygieneApi()
 
   const [customPath, setCustomPath] = useState('')

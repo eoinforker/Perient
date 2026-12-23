@@ -60,7 +60,6 @@
     "../src/main/runtime/sidebar-inputs/feed/sidebar-inputs-feed-log.ts",
     "../src/main/runtime/sidebar-inputs/feed/sidebar-inputs-feed-pages.ts",
     "../src/main/runtime/sidebar-inputs/feed/sidebar-inputs-feed-pins.ts",
-    "../src/main/runtime/sidebar-inputs/feed/testing/sidebar-inputs-feed.test-fixture.ts",
     "../src/main/jira/adf-markdown.ts",
     "../src/main/jira/adf-markdown-table.ts",
     "../src/main/jira/adf-task-list.ts",

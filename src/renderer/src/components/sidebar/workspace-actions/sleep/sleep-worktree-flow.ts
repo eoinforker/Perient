@@ -14,11 +14,6 @@ export type WorkspaceSleepResult = {
   completed: boolean
 }
 
-/** Main sleeps workspace hosts; this window follows notices and reports the outcome for every entrypoint. */
-export async function runSleepWorktree(worktreeId: string): Promise<WorkspaceSleepResult[]> {
-  return runSleepWorktrees([worktreeId])
-}
-
 function describeSleepFailure(error: unknown): string {
   const detail = error instanceof Error ? error.message : String(error)
   // Check twin ambiguity before terminal errors because its message also contains terminal_.

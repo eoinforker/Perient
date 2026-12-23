@@ -436,6 +436,10 @@
       "changeFace": "Change your face",
       "face": "Face {{number}}",
       "pages": "Choose pages"
+    },
+    "repoCreate": {
+      "reconnectFirst": "Reconnect this host to create workspaces",
+      "reconnectFirstFor": "Reconnect this host to create workspaces for {{value0}}"
     }
   },
   "app": {
@@ -1104,6 +1108,115 @@
         "stop": "Stop sending",
         "needsAnswer": "Answer {{agent}} first. The rest goes after."
       }
+    },
+    "pageError": {
+      "fix": "Fix this",
+      "dismiss": "Dismiss",
+      "crashed": "The page is blank"
+    },
+    "compareSizes": {
+      "title": "Compare sizes",
+      "phone": "Phone",
+      "tablet": "Tablet",
+      "desktop": "Desktop",
+      "refresh": "Refresh",
+      "close": "Close",
+      "open": "Use this size",
+      "failed": "Couldn't picture the page at this size.",
+      "waiting": "Taking a picture…"
+    },
+    "pageSource": {
+      "open": "Open {{file}}",
+      "missing": "Couldn't find {{file}} in this workspace."
+    },
+    "docTextEdit": {
+      "toggle": "Edit text",
+      "done": "Done editing text (Esc)",
+      "hint": "Click any text to change it. Enter saves to the file, Esc cancels.",
+      "notFound": "This text isn't written in {{value0}}, so it can't be changed here. A script may add it.",
+      "ambiguous": "This text appears more than once and its place in {{value0}} isn't certain. Change it in the source file.",
+      "unsavedInEditor": "{{value0}} has unsaved changes in the editor. Save them first, then try again.",
+      "changedOnDisk": "{{value0}} changed on disk, so your edit wasn't saved. Reload to see the latest version.",
+      "undoChangedOnDisk": "{{value0}} changed on disk since your edit, so it wasn't undone.",
+      "notUtf8": "{{value0}} isn't UTF-8 text, so it can't be changed here.",
+      "unreadable": "Couldn't read {{value0}}, so its text can't be changed here.",
+      "failed": "Couldn't save {{value0}}. The text is back to what it was.",
+      "reload": "Reload",
+      "openSource": "Open source",
+      "saved": "Saved to {{value0}}",
+      "undo": "Undo",
+      "undone": "Change undone"
+    },
+    "savedLook": {
+      "saveThis": "Save this look",
+      "byPage": "From the page",
+      "byYou": "Your edits",
+      "byAgent": "From an agent",
+      "version": "Version {{number}}",
+      "goBack": "Go back to this version",
+      "whole": "The whole look",
+      "use": "Use in this project",
+      "colors": "Colors",
+      "contrast": "{{ratio}}:1 contrast",
+      "uses_one": "Used once",
+      "uses_other": "Used {{count}} times",
+      "changeColor": "Change {{name}}",
+      "comment": "Comment",
+      "commentOn": "Comment on {{part}}",
+      "removeComment": "Remove comment",
+      "commentHint": "What should change?",
+      "addComment": "Add comment",
+      "pieces": "Pieces",
+      "cardTitle": "Morning run",
+      "cardBody": "Three laps round the park, then coffee.",
+      "cardNote": "Saturday at 8",
+      "join": "Join in",
+      "later": "Maybe later",
+      "save": "Save",
+      "cancel": "Cancel",
+      "fieldLabel": "Your name",
+      "fieldValue": "Sam Rivers",
+      "none": "None",
+      "changePiece": "Change {{name}}",
+      "fill": "Fill",
+      "words": "Text",
+      "line": "Line",
+      "corner": "Corner",
+      "shadow": "Shadow",
+      "sides": "Side space",
+      "ends": "Top space",
+      "shadows": "Shadows",
+      "flat": "No shadows. Everything sits flat.",
+      "changeShadow": "Change the {{name}} shadow",
+      "drop": "Drop",
+      "blur": "Blur",
+      "spread": "Spread",
+      "strength": "Strength %",
+      "spacing": "Spacing",
+      "step": "{{group}} {{value}}",
+      "corners": "Corners",
+      "square": "Everything is square.",
+      "sample": "Small steps, steady work",
+      "type": "Type",
+      "family": "Font",
+      "size": "Size",
+      "weight": "Weight",
+      "lineHeight": "Line height",
+      "unreadable": "This look can't be read.",
+      "openSource": "Switch to Source above to fix the file.",
+      "waiting": "The newest change to this file can't be read yet, so this is the last one that could.",
+      "button": "Main button",
+      "quietButton": "Second button",
+      "field": "Field",
+      "card": "Card",
+      "reading": "Reading the page…",
+      "unreadablePage": "This page could not be measured.",
+      "noWorkspace": "Open a workspace first, so there is a place to save it.",
+      "saved": "Look saved",
+      "failed": "Couldn't save this look",
+      "busyFile": "The file kept changing. Try again.",
+      "board": "Board",
+      "emptyPage": "There is nothing on this page to read yet."
     }
   },
   "editor": {
@@ -1671,7 +1784,7 @@
       },
       "memorySaver": {
         "unviewedForLabel": "Unviewed for",
-        "unviewedForDescription": "Unload tabs after this much time out of view.",
+        "unviewedForDescription": "Unload tabs after this much time out of view. Older tabs go sooner when many are open or memory is low.",
         "hoursSuffix": "hours",
         "title": "Memory Saver",
         "description": "Unload inactive tabs to free memory. Tabs reload when reopened.",
@@ -1813,6 +1926,16 @@
       "reasoningEffort": "Reasoning effort",
       "search": {
         "duration": "duration"
+      },
+      "idleSleep": {
+        "after": "Sleep after",
+        "afterDescription": "Sooner when this computer is low on memory.",
+        "minutes": "minutes",
+        "title": "Put idle agents to sleep",
+        "description": "Free the memory of finished agents you have not looked at for a while. They pick up where they left off when you open them.",
+        "searchIdle": "idle",
+        "searchMemory": "memory",
+        "searchHibernate": "hibernate"
       }
     },
     "followSymlinkedDirectoriesKeywords": {
@@ -1829,6 +1952,9 @@
       "search": {
         "region": "region",
         "group": "group"
+      },
+      "codex": {
+        "emptySignedOut": "Add an account to use Codex on {{value0}}."
       }
     },
     "sourceControl": {
@@ -1878,7 +2004,21 @@
         "passphraseRequired": "Cannot parse privateKey: Encrypted private OpenSSH key detected, but no passphrase given",
         "permissionDenied": "Permission denied",
         "permissionDeniedPublickey": "Permission denied (publickey)"
-      }
+      },
+      "loadFailed": "Couldn’t load SSH hosts",
+      "updated": "Host updated",
+      "added": "Host added",
+      "saveFailed": "Couldn’t save the host",
+      "removed": "Host removed",
+      "removeFailed": "Couldn’t remove the host",
+      "search": {
+        "add": "Add SSH host",
+        "test": "Check that Ceruden can reach an SSH host."
+      },
+      "removeTitle": "Remove SSH host",
+      "removeDescription": "This removes the host from Ceruden and closes any terminals running on it.",
+      "empty": "No SSH hosts yet. Add one to run agents on another computer.",
+      "host": "SSH host"
     },
     "shortcuts": {
       "parseFailed": "Unable to parse shortcut.",
@@ -1890,12 +2030,7 @@
         "modifierOnly": "Press a key, not only a modifier.",
         "invalidBindingValue": "Use a string, string array, null, or false.",
         "stringArrayRequired": "Use a string array.",
-        "fileNotObject": "Keybindings file must contain a JSON object.",
-        "digitIndex": "Pick a number key 1–9 with a modifier, like Cmd+1 or Ctrl+1.",
-        "exampleChord": "Use a shortcut like Ctrl+Shift+P or Cmd+K.",
-        "modOrPlatform": "Use either Mod or a platform-specific modifier, not both.",
-        "needModifier": "Include at least one modifier key.",
-        "needNonModifier": "Press a key, not only a modifier."
+        "fileNotObject": "Keybindings file must contain a JSON object."
       },
       "diagnostics": {
         "sectionNotObject": "{{section}} must be an object.",
@@ -1906,18 +2041,6 @@
         "conflictingOverrides": "Conflicting custom shortcuts were ignored: {{actions}}.",
         "readFailed": "Could not read keybindings file: {{reason}}"
       },
-      "actions": {
-        "tab": {
-          "newAgentNamed": "New {{agent}} tab",
-          "newAgent": "New agent tab (default agent)"
-        }
-      },
-      "filters": {
-        "all": "All",
-        "modified": "Modified",
-        "conflicts": "Conflicts"
-      },
-      "conflict": "{{binding}} conflicts with {{titles}}.",
       "dashboardOff": "Dashboard is off",
       "groups": {
         "agents": "Agents",
@@ -2266,13 +2389,11 @@
         "notInstalled": "Ceruden not installed"
       },
       "noGitHubBots": "No bots on GitHub yet",
-      "connectorPeopleCount": "{{count}} with access",
       "whoCanAsk": "Who can ask {{bot}}",
       "addConnector": "Add a connector",
       "connectorRequests": "{{count}} requests",
       "connectorRequests_one": "{{count}} request",
       "connectorRequests_other": "{{count}} requests",
-      "connectorOnlyYou": "Only you",
       "memorySource": "From {{source}}",
       "lookAround": {
         "firstLook": "First look: {{time}}",
@@ -2438,8 +2559,6 @@
         "undoTip": "Puts MEMORY.md back as it was before this tidy-up. Copies in topic files and the archive stay.",
         "undoAction": "Undo",
         "showAll": "Show all ({{count}})",
-        "everyDayAfterLine": "Every day after {{time}}",
-        "everySevenDaysAfterLine": "Every 7 days after {{time}}",
         "everyDay": "Every day",
         "everySevenDays": "Every 7 days",
         "subtitle": "Tidies memory when there are new chats.",
@@ -4100,20 +4219,6 @@
           "jcode_label": "Jcode",
           "reasonix_label": "Reasonix",
           "minimax_code_label": "MiniMax Code"
-        },
-        "skill": {
-          "cli": {
-            "prerequisite": {
-              "79371593b0": "Ceruden CLI is not visible on PATH yet",
-              "e99d7dc36f": "Ceruden CLI registration needs attention",
-              "2db0bd7515": "Ceruden CLI registration is unavailable",
-              "8d6eedf97e": "Failed to register the Ceruden CLI in PATH.",
-              "0f116999f1": "Restart your shell or add the Ceruden CLI directory to PATH before setup.",
-              "15cbedc3e3": "Install the Ceruden CLI before running agent skill setup.",
-              "windowsPathUnknown": "Ceruden could not check your Windows user PATH",
-              "refreshCliRegistration": "Refresh CLI registration status and try again."
-            }
-          }
         }
       },
       "remotePairingCopy": {
@@ -4207,9 +4312,7 @@
             "label": {
               "eb052ab0f6": "Finder",
               "f2aa906c95": "File Explorer",
-              "8247848395": "File Manager",
-              "85cc2c844c": "Open in {{name}}",
-              "57b632c0bd": "Open in "
+              "8247848395": "File Manager"
             }
           }
         }
@@ -4843,10 +4946,6 @@
           }
         }
       },
-      "agentSkillCliPrerequisite": {
-        "registrationToastDescription": "Approve the system prompt so skill setup can use the Ceruden CLI command.",
-        "registrationToastTitle": "Ceruden needs to register its CLI on PATH."
-      },
       "clientCreationActionPolicy": {
         "floatingBrowserUnavailable": "Managed browser tabs are unavailable in the web client floating workspace.",
         "localBrowserUnavailable": "Managed browser tabs in the web client must be created by a capable paired runtime.",
@@ -5368,8 +5467,6 @@
         "6ca6ff404e": "Ceruden",
         "520304a067": "Ceruden logo",
         "c1cf168479": "Hide",
-        "00cee697c1": "Run \"gh auth login\" in a terminal to connect your GitHub account.",
-        "9f96d018b7": "GitHub CLI is not authenticated",
         "73e1ad4282": "Ceruden uses the GitHub CLI (gh) to show pull requests, issues, and checks.",
         "5beaef5f9e": "GitHub CLI is not installed",
         "b673e7cf1b": "Git is required for Git projects, source control, and workspace management.",
@@ -5383,8 +5480,7 @@
         "moveUpWorkspace": "Move up workspace",
         "moveDownWorkspace": "Move down workspace",
         "installGit": "Install Git",
-        "installGitHubCli": "Install GitHub CLI",
-        "learnMore": "Learn more"
+        "installGitHubCli": "Install GitHub CLI"
       },
       "LinearIssueMarkdownDescriptionEditor": {
         "d9c47069ef": "Markdown",
@@ -5780,7 +5876,6 @@
         "activityMidReply": "Was mid-reply",
         "activitySubagentOne": "Subagent running: {{value0}}",
         "activityMonitorOne": "Monitoring: {{value0}}",
-        "workspaceSelectedCount": "{{value0}} of {{value1}}",
         "collapseNode": "Collapse {{value0}}",
         "expandNode": "Expand {{value0}}",
         "activitySubagentCount_other": "{{count}} subagents running",
@@ -9060,7 +9155,6 @@
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
           "ef410aa881": "Host path",
-          "44637f43bd": "SSH target",
           "serverDescription": "Choose an SSH host that {{server}} connects to, and enter the path to a Git repository on it.",
           "serverEmpty": "{{server}} has no SSH hosts yet.",
           "serverAddHost": "Add SSH host",
@@ -9320,11 +9414,14 @@
           "b79b39d865": "Remove Project",
           "removeDescriptionSsh": "This only removes {{name}} from Ceruden. Its files stay on {{host}}, re-add that SSH host to recover it.",
           "removeDescriptionLocal": "This only removes {{name}} from Ceruden. It is still on your disk.",
-          "removeDescriptionVmRecipe": "This removes {{name}} from Ceruden. Its VM recipe determines whether the environment and its files are permanently deleted.",
           "linkedWorkspaceWarning_one": "{{count}} workspace in this project will also be removed from Ceruden.",
           "linkedWorkspaceWarning_other": "{{count}} workspaces in this project will also be removed from Ceruden.",
           "openTerminalWarning_one": "{{count}} open terminal in this project will be closed.",
-          "openTerminalWarning_other": "{{count}} open terminals in this project will be closed."
+          "openTerminalWarning_other": "{{count}} open terminals in this project will be closed.",
+          "vmKept": "This only removes {{name}} from Ceruden. Its VM keeps running, so delete it with your provider when you’re done.",
+          "vmDeleted": "This removes {{name}} from Ceruden and deletes its VM and the files on it. Push anything you want to keep first.",
+          "vmMayBeDeleted": "This removes {{name}} from Ceruden and may delete its VM and the files on it. Push anything you want to keep first.",
+          "removeProject": "Remove project?"
         },
         "SetupGuideSidebarEntry": {
           "b0a7bfc34c": "Hide from sidebar",
@@ -9884,8 +9981,6 @@
             "create": {
               "state": {
                 "992cfbc44b": "Create new worktree for {{value0}}",
-                "3a70acd808": "Reconnect SSH target before creating workspaces for {{value0}}",
-                "6d022563a8": "Reconnect SSH target before creating workspaces",
                 "62e71f2d5d": "Create workspace for {{value0}}"
               }
             }
@@ -10123,7 +10218,6 @@
           "runtimeHostProject": "Project on {{hostName}}"
         },
         "newExternalWorktreesInboxActions": {
-          "a11c2f6d89": "Could not keep external worktrees hidden. Try again.",
           "b7e4d1a062": "Could not import external worktrees. Try again.",
           "c94f0b3a15": "Could not hide external worktrees permanently. Try again."
         },
@@ -10479,9 +10573,6 @@
           "inReview": "In review",
           "done": "Done"
         },
-        "workspaceKanbanStatusLane": {
-          "newWorkspaceInStatus": "New workspace in {{status}}"
-        },
         "AddProjectMenu": {
           "changeProjectHost": "Project host: {{host}}",
           "projectHost": "Project host",
@@ -10614,12 +10705,12 @@
           "0c64dc2a64": "Gemini CLI (legacy)",
           "3d245ef7d9": "Codex reported this sign-in is out of date",
           "589eba1eee": "Needs re-auth",
-          "b4c9450319": "{{value0}} uses its default Codex login until you add an account here.",
+          "b4c9450319": "New Codex sessions use the login already on {{value0}} until you add an account here.",
           "93c47b333a": "Needs sign-in",
           "f2a265f8c7": "System default",
-          "94d351af4a": "AI Accounts",
+          "94d351af4a": "AI Provider Accounts",
           "ef91cfa06b": "Codex",
-          "3fe7862418": "{{value0}} uses its default Claude login until you add an account here.",
+          "3fe7862418": "New Claude sessions use the login already on {{value0}} until you add an account here.",
           "fcc4093fc1": "Use the Codex login on {{value0}}.",
           "26ef4b55be": "Claude",
           "2743cdc0af": "Claude account update failed.",
@@ -10671,8 +10762,8 @@
           "remoteServerFallback": "the remote server",
           "loadAccountsFailed": "Could not load provider accounts.",
           "accountScopeRemoteServerUnnamed": "Remote server",
-          "remoteEmptyClaudeAccounts": "{{value0}} uses its default Claude login. Add accounts on that server.",
-          "remoteEmptyCodexAccounts": "{{value0}} uses its default Codex login. Add accounts on that server.",
+          "remoteEmptyClaudeAccounts": "New Claude sessions use the login already on {{value0}}. Add accounts on that server.",
+          "remoteEmptyCodexAccounts": "New Codex sessions use the login already on {{value0}}. Add accounts on that server.",
           "codexSystemDefaultCustomProvider": "Custom provider: no usage tracked.",
           "codexSystemDefaultNeedsSignIn": "No Codex sign-in was found for {{value0}}.",
           "codexConfigSyncMissingSource": "Codex is still using the settings it last synced because {{value0}} is missing. Restore that file to resume syncing.",
@@ -11096,15 +11187,6 @@
           "515baa0f5c": "Screen recording"
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "Stop idle background agent terminals after a delay. Reopen to resume supported sessions. Agents started by Ceruden keep their launch options. Others may use current defaults. Experimental.",
-            "description": "Stop idle background agent terminals after a delay. Reopen to resume supported sessions.",
-            "idleMinutesDescription": "Idle time after a background agent finishes.",
-            "idleMinutesLabel": "Sleep after",
-            "idleMinutesSuffix": "minutes",
-            "title": "Put idle agents to sleep",
-            "toggleLabel": "Toggle agent sleep"
-          },
           "ca2219fe5e": "Show a pet in the bottom right. Use the status bar pet menu to change it, upload an image or hide it.",
           "dd6f0a1d45": "Pet",
           "0e89a574ae": "Floating animated pet in the bottom-right corner.",
@@ -11916,11 +11998,6 @@
           "d2e00809e4": "Switch",
           "05e0fc3ebf": "Switch to",
           "b2290ed203": "Ceruden will focus this host and load its projects. Existing terminals and browser tabs on other hosts stay alive.",
-          "9a91c4a0eb": "Compatible",
-          "86ed75bec8": "Update server",
-          "62ac182a27": "Update client",
-          "c8791efc45": "Status unavailable",
-          "5120beaac6": "Checking…",
           "b07070ed3c": "No server connected",
           "99ac81fb43": "Switched to {{value0}}.",
           "b5b5114cb0": "Removed {{value0}}.",
@@ -12205,20 +12282,14 @@
           "moreTargets": "+{{count}} more"
         },
         "SshPane": {
-          "c0f1c80166": "No SSH targets configured.",
           "f495689b82": "Import failed",
           "68c13b4589": "Test failed",
           "81d08bcddf": "Connection successful",
           "a43de1d3ee": "Disconnect failed",
           "e95d5ae10e": "Connection failed",
           "c2a69510e3": "Failed to remove target",
-          "a0237eb1ca": "Target removed",
-          "2227ce47b6": "Failed to save target",
-          "f602009125": "Target added",
-          "b4ba0ce33d": "Target updated",
           "4db9afce1c": "Port must be between 1 and 65535",
           "0e5aa04161": "Host or SSH config alias is required",
-          "f1fc50dad2": "Failed to load SSH targets",
           "0cda732f43": "Connection test failed",
           "syncedServerSingular": "Synced {{count}} server",
           "syncedServerPlural": "Synced {{count}} servers",
@@ -12260,7 +12331,6 @@
           "remove": "Remove…"
         },
         "SshTargetDestructiveActions": {
-          "3bb0cf0ee4": "This will remove the target and end any active remote terminals.",
           "bulkTitleSingular": "Remove {{count}} SSH host?",
           "bulkTitlePlural": "Remove {{count}} SSH hosts?",
           "bulkDescription": "Hide these hosts from pickers across Ceruden. Sync won’t restore them. Your ~/.ssh/config stays unchanged.",
@@ -12269,8 +12339,7 @@
           "bulkConnectedSingular": "{{count}} host is connected. Its remote terminals will be closed.",
           "bulkConnectedPlural": "{{count}} hosts are connected. Their remote terminals will be closed.",
           "remove": "Remove",
-          "removing": "Removing",
-          "916f480036": "Remove SSH target"
+          "removing": "Removing"
         },
         "SshTargetForm": {
           "fea9cb402e": "Cancel",
@@ -13312,15 +13381,6 @@
         "experimental": {
           "search": {
             "0d24759f14": "experimental",
-            "agentHibernation": {
-              "agent": "agent",
-              "agents": "agents",
-              "description": "Stop idle background agent terminals. Supported sessions resume when reopened. Manually started agents may use current defaults.",
-              "minutes": "minutes",
-              "sleep": "sleep",
-              "terminal": "terminal",
-              "title": "Put idle agents to sleep"
-            },
             "newWorktreeCardStyle": {
               "card": "card",
               "cards": "cards",
@@ -14133,7 +14193,6 @@
             "237b391f7c": "connection",
             "8cb870b109": "test",
             "7efd17e816": "ssh",
-            "96ca5d9a0b": "Test connectivity to an SSH target.",
             "2cd40ba0d0": "hosts",
             "5220501141": "config",
             "3b12e064a4": "import",
@@ -14148,8 +14207,7 @@
             "74c6d90d78": "Manage SSH hosts.",
             "53ae83cb55": "SSH connections",
             "893c8717f2": "Import from SSH config",
-            "50416e3809": "Test connection",
-            "004ef87a84": "Add SSH target"
+            "50416e3809": "Test connection"
           }
         },
         "tasks": {
@@ -14564,10 +14622,7 @@
           "modeTitle": "Keep computer awake",
           "modeDescriptionWindows": "Agent mode prevents sleep while agents work. Power settings control what happens when you close the lid.",
           "modeDescriptionMac": "Agent mode prevents idle sleep while agents work. Keep the lid open.",
-          "modeDescriptionDefault": "Agent mode prevents sleep while agents work, even with the lid closed if power settings allow.",
-          "lidNoteWindows": "Lid-close behavior follows this device's power settings.",
-          "lidNoteMac": "Closing the lid still puts this Mac to sleep.",
-          "lidNoteDefault": "Ceruden requests that this device stay awake with the lid closed if power settings allow."
+          "modeDescriptionDefault": "Agent mode prevents sleep while agents work, even with the lid closed if power settings allow."
         },
         "agent-status-hooks-copy": {
           "7707c15abb": "Agent status hooks",
@@ -17259,7 +17314,6 @@
             "286dbda4d6": "Retry",
             "476b77745b": "Change Base Ref",
             "ed34038d0d": "Refresh branch compare",
-            "493f963029": "Change base ref",
             "a9bf7c171a": "Commit Failed",
             "011f9713fc": "Commit blocked",
             "cc199ccc5f": "More commit and remote actions",
@@ -17447,9 +17501,6 @@
             "branchFilesChangedVsBase_other": "{{count}} files changed vs {{ref}}",
             "noteCount_one": "{{count}} note",
             "noteCount_other": "{{count}} notes",
-            "comparingAgainstRef": "Comparing against {{ref}}",
-            "commitsAheadShort_one": "{{count}} ahead",
-            "commitsAheadShort_other": "{{count}} ahead",
             "unresolvedConflictOfKind": "Unresolved conflict ({{kind}})",
             "unresolvedConflict": "Unresolved conflict",
             "locallyResolvedConflictOfKind": "Conflict resolved locally ({{kind}})",
@@ -17782,8 +17833,8 @@
                   }
                 },
                 "no_upstream": {
-                  "title": "No upstream configured",
-                  "body": "Publish this branch to set its upstream before creating a {{reviewLabel}}."
+                  "title": "Branch not published",
+                  "body": "Publish this branch before creating a {{reviewLabel}}."
                 },
                 "needs_sync": {
                   "title": "Branch needs to sync",
@@ -17826,8 +17877,8 @@
                   "body": "This branch's base is not on the remote yet, so a {{reviewLabel}} cannot target it."
                 },
                 "unsupported": {
-                  "title": "{{reviewLabelCap}} not supported here",
-                  "body": "This repository provider does not support creating a {{reviewLabel}} from Ceruden."
+                  "title": "{{reviewLabelCap}}s aren’t set up here",
+                  "body": "Connect it to GitHub, GitLab or another supported host to open a {{reviewLabel}} from here."
                 }
               },
               "runTime": {
@@ -18133,12 +18184,6 @@
                       "7a04c6f8b3": "Generated"
                     }
                   }
-                }
-              },
-              "compare": {
-                "summary": {
-                  "commitsAhead_one": "{{count}} commit ahead of {{ref}}",
-                  "commitsAhead_other": "{{count}} commits ahead of {{ref}}"
                 }
               },
               "conflict": {
@@ -18668,15 +18713,6 @@
           "fetchIcon": "Fetch",
           "uploadTooLarge": "Over 256 KB",
           "options": "Options"
-        }
-      },
-      "pet": {
-        "pet": {
-          "models": {
-            "7433516faf": "Gremlin",
-            "a84d5677ff": "OpenCode",
-            "2528586aa7": "Claudino"
-          }
         }
       },
       "onboarding": {
@@ -19231,9 +19267,6 @@
           "FeatureWallModal": {
             "33dca8bbbe": "A short, workflow-by-workflow tour of Ceruden.",
             "3567e147c8": "Get to know Ceruden"
-          },
-          "FeatureWallPreview": {
-            "a666384798": "Also in this workflow"
           },
           "FeatureWallRail": {
             "69ea857689": "Completed",
@@ -21308,7 +21341,6 @@
         "AutomationsPage": {
           "295698292f": "Rerun",
           "0e110a3469": "Runs",
-          "25060635c6": "Add new",
           "d207ab4c25": "Start from a template",
           "15e0bfb13b": "Delete",
           "f4612e3f78": "Edit",
@@ -21356,7 +21388,7 @@
           "tableHost": "Host",
           "tableStatus": "Status",
           "tableActions": "Actions",
-          "newAutomation": "New Automation",
+          "newAutomation": "New automation",
           "rowActions": "Automation actions",
           "tableLastRun": "Last run",
           "ownerChanged": "This automation changed hosts. Refresh and try again.",
@@ -21404,7 +21436,7 @@
         },
         "automation": {
           "templates": {
-            "37571fcb16": "Look for stuck work, stale generated files, and failed local validation.",
+            "37571fcb16": "Look for stuck work, out-of-date files and failing checks every hour.",
             "8a0228bea3": "Hourly queue check",
             "3b7281c75f": "Scan recent work and call out correctness, UX, and test coverage risks.",
             "6023075b27": "Daily change review",
@@ -21514,7 +21546,7 @@
           "hostEmpty": "No automations on {{hostLabel}}",
           "searchNoMatch": "No automations match your search",
           "filtersNoMatch": "No automations match your filters",
-          "allHostsEmpty": "No automations across loaded hosts"
+          "allHostsEmpty": "No automations yet"
         },
         "hostNotice": {
           "loading": "Loading host…",
@@ -21768,10 +21800,8 @@
       },
       "agent": {
         "AgentCombobox": {
-          "19522e25ee": "Manage agents",
           "986f946354": "Blank Terminal",
           "579c768bde": "No agents match your search.",
-          "48c6a5a9b4": "Search agents...",
           "9c6b59fe58": "Set as default",
           "1b0d6965fa": "Current default"
         },
@@ -22662,7 +22692,7 @@
         },
         "list": {
           "PluginsSectionDescription": {
-            "openWith": "Open with (except while typing in a Ceruden text field)"
+            "openWith": "Open this page anywhere with"
           }
         },
         "pluginInstallCount": {
@@ -23120,7 +23150,8 @@
         "used": "In your project",
         "connect": "Connect",
         "title": "What do you already use?",
-        "subtitle": "Sign in once and every agent on this computer can work with it."
+        "subtitle": "Sign in once and every agent on this computer can work with it.",
+        "addTitle": "Connect a tool"
       }
     },
     "jiraIssueAssigneeField": {
@@ -25763,7 +25794,6 @@
       "handOffToAnotherAgent": "Hand off to agent",
       "untitledSession": "Current session",
       "agent": "Agent",
-      "selectAgent": "Select an Agent",
       "detectingAgents": "Detecting Agents on this workspace host…",
       "detectionFailed": "Could not detect Agents on this workspace host.",
       "noAgents": "No enabled agents were detected on this workspace host.",
@@ -26628,10 +26658,6 @@
       "terminal": "Terminal",
       "runChatUnavailable": "Run chat is unavailable. Showing its workspace; any saved output remains in Run Details.",
       "runTerminalUnavailable": "Run terminal is unavailable."
-    },
-    "agentCombobox": {
-      "clearSelection": "Clear agent selection",
-      "startInTerminal": "Start {{value0}} in a terminal"
     },
     "newWorkspace": {
       "agentOptional": "Agent [Optional]",
@@ -27741,6 +27767,9 @@
       "title": "Force Push",
       "description": "This can overwrite other people’s commits on {{upstream}}.",
       "descriptionRemote": "This can overwrite other people’s commits on the remote."
+    },
+    "commit": {
+      "messageNoneStaged": "Message (stage files to commit)"
     }
   },
   "rendererRecovery": {
@@ -30362,7 +30391,7 @@
     "setByArguments": "Set by your Arguments",
     "searchModels": "Search models",
     "noModels": "No models match your search.",
-    "argumentsTerminalHint": "Only applies to terminal (CLI) launches",
+    "argumentsTerminalHint": "Used in the terminal only",
     "chatChoicesNote": "{{agent}} model or effort choices without a CLI flag apply to chats.",
     "composedChoicesNote": "{{agent}} effort and speed choices are included in the model argument.",
     "searchAgentModels": "Search {{agent}} models…",
@@ -30583,7 +30612,10 @@
     "webhooksOff": "Won’t run: Ceruden Cloud doesn’t support webhooks yet",
     "webhooksOffScheduled": "Runs on its schedule only: Ceruden Cloud doesn’t support webhooks yet",
     "openConnectors": "Open connectors",
-    "hostUnreachable": "Couldn't reach {{host}}. Try again once it's back."
+    "hostUnreachable": "Couldn't reach {{host}}. Try again once it's back.",
+    "templates": {
+      "startFromScratch": "Start from scratch"
+    }
   },
   "codeHost": {
     "errors": {
@@ -30723,44 +30755,6 @@
       "ship": {
         "name": "Ship with AI",
         "description": "Let AI prepare commit and PR drafts for you."
-      }
-    },
-    "tiles": {
-      "tile01": {
-        "title": "Parallel workspace orchestration"
-      },
-      "tile02": {
-        "title": "Ghostty-class terminal"
-      },
-      "tile03": {
-        "title": "GitHub & Linear, native"
-      },
-      "tile04": {
-        "title": "Supported CLI agents"
-      },
-      "tile05": {
-        "title": "Embedded browser + Design Mode"
-      },
-      "tile06": {
-        "title": "Remote workspaces"
-      },
-      "tile07": {
-        "title": "Monaco editor, drag-to-agent"
-      },
-      "tile08": {
-        "title": "Inline review, back to the agent"
-      },
-      "tile09": {
-        "title": "Ceruden CLI"
-      },
-      "tile10": {
-        "title": "Keyboard-native"
-      },
-      "tile11": {
-        "title": "Usage & rate-limit aware"
-      },
-      "tile12": {
-        "title": "PDFs, images, CSV, Markdown"
       }
     }
   },
@@ -30923,6 +30917,12 @@
     "defaultLabels": {
       "image": "Custom pet",
       "bundle": "Pet bundle"
+    },
+    "names": {
+      "fox": "Fox",
+      "snowFox": "Snow fox",
+      "owl": "Owl",
+      "frog": "Frog"
     }
   },
   "diffComments": {
@@ -36549,7 +36549,8 @@
         "pasteReplyShort": "Apply reply",
         "parseEmpty": "No 5-lane scores found in reply. Include lane scores (e.g. Designer: 8.5/10) or a JSON block.",
         "appliedScores": "Applied 5-lane critique scores",
-        "composite": "Composite {{score}} / {{scale}}"
+        "composite": "Composite {{score}} / {{scale}}",
+        "pageBroken": "This page is showing an error. Fix it first, then ask for a critique."
       },
       "subtab": {
         "inspect": "Inspect",
@@ -36646,6 +36647,9 @@
         "idea": "What should be different?",
         "howMany": "How many",
         "make": "Make versions"
+      },
+      "viewportCheck": {
+        "pageBroken": "This page is showing an error. Fix it first, then check the sizes."
       }
     },
     "settings": {
@@ -36717,8 +36721,9 @@
   "taskPage": {
     "empty": {
       "noProjectsTitle": "No projects to show tasks from",
-      "noProjectsDescription": "Pick a project above. Only projects with a GitHub or GitLab remote are listed.",
-      "noRemoteProjects": "None of your projects has a GitHub or GitLab remote yet."
+      "noRemoteProjects": "None of your projects has a GitHub or GitLab remote yet.",
+      "noProjectsBody": "Tasks come from projects hosted on GitHub or GitLab. Add one, or pick one above.",
+      "addProject": "Add project"
     }
   },
   "cloudComputer": {
@@ -36768,6 +36773,25 @@
       "title": "Starting your cloud computer",
       "logEmpty": "Getting ready…",
       "progress": "Starting cloud computer…"
+    },
+    "delete": {
+      "description": "This deletes {{name}}’s cloud computer and every file on it. Push anything you want to keep first.",
+      "title": "Delete cloud computer?",
+      "workspaceDescription": "Deletes this workspace’s cloud computer and every file on it. Push anything you want to keep first."
+    }
+  },
+  "landing": {
+    "githubSignInSteps": "Press Enter, then follow the steps in your browser. This closes when you’re signed in.",
+    "githubSignedOut": "GitHub is signed out",
+    "githubSignedOutDetail": "Sign in to see pull requests, issues and checks."
+  },
+  "clone": {
+    "failure": {
+      "diskFull": "The disk is full. Free some space.",
+      "folder": "Can’t save to that parent folder. Choose one you can write to.",
+      "unreachable": "Couldn’t reach that address. Check it for typos, and check your connection.",
+      "signIn": "That repository is private or doesn’t exist. Check the address, and that Git is signed in to an account that can open it.",
+      "notFound": "No repository at that address. Check it for typos, and that you have access."
     }
   }
 }

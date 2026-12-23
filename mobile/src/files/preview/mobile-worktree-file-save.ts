@@ -120,5 +120,5 @@ function saveRefusalMessage(error: RpcFailure['error']): string {
   if (mapped.status === 'error' && mapped.reconnect) {
     return mapped.message
   }
-  return error.message || translate('files.filePreviewScreen.saveFailed', 'Unable to save file')
+  return error.message || translate('files.filePreviewScreen.saveFailed', 'Couldn’t save file')
 }

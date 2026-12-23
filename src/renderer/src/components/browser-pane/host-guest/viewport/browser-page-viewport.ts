@@ -7,14 +7,12 @@ import {
 } from './browser-page-chrome-inset-heights'
 import {
   applyViewportPresetSizeStyles,
-  BROWSER_PAGE_PRESET_VIEWPORT_CLASS_NAME,
   disconnectScreencastFitObserver,
   readBrowserPageViewportScrollState,
   subscribeBrowserPageViewportScroll,
   syncBrowserPageBoxSizeStyles,
   updateBrowserPageBoxSizeMap,
-  type BrowserPageBoxSize,
-  type BrowserPageViewportScrollState
+  type BrowserPageBoxSize
 } from './browser-page-viewport-box-sizing'
 import {
   getBrowserPageAgentViewport,
@@ -23,10 +21,8 @@ import {
 
 export {
   applyViewportPresetSizeStyles,
-  BROWSER_PAGE_PRESET_VIEWPORT_CLASS_NAME,
   readBrowserPageViewportScrollState,
-  subscribeBrowserPageViewportScroll,
-  type BrowserPageViewportScrollState
+  subscribeBrowserPageViewportScroll
 }
 
 // Keep guests in stable overlay-slot parents across chrome unmounts; Electron destroys them on DOM removal/reparenting.
@@ -145,7 +141,7 @@ export function ensureBrowserPageViewport(
     if (!root || existing.shell.parentElement === root) {
       return existing
     }
-    // Why: a remounted slot strands this shell after Electron destroys its detached guest (STA-3228).
+    // Why: a remounted slot strands this shell after Electron destroys its detached guest.
     disconnectScreencastFitObserver(browserPageId)
     retireViewportGuests(existing.shell)
     existing.shell.remove()

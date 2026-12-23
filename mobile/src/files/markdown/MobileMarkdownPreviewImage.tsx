@@ -83,7 +83,7 @@ export function MobileMarkdownPreviewImage({
             error:
               error instanceof Error
                 ? error.message
-                : translate('files.markdownPreviewImage.loadFailed', 'Unable to load image')
+                : translate('files.markdownPreviewImage.loadFailed', 'Couldn’t load image')
           })
         }
       }
@@ -146,7 +146,7 @@ export function MobileMarkdownPreviewImage({
             accessibilityLabel={label}
             onError={() =>
               setLoad({
-                error: translate('files.markdownPreviewImage.loadFailed', 'Unable to load image')
+                error: translate('files.markdownPreviewImage.loadFailed', 'Couldn’t load image')
               })
             }
           />

@@ -10,7 +10,12 @@ import {
   assertRemoteCliPageAccess,
   readRemoteCliAdmittedPage
 } from '../../routing/input-ownership/remote-cli-page-admission'
-import { readCaptureViewport, type CaptureViewport, type WindowDipSize } from './cdp-capture-scale'
+import {
+  drawnDipSize,
+  readCaptureViewport,
+  type CaptureViewport,
+  type WindowDipSize
+} from './cdp-capture-scale'
 import { runSerializedClippedCapture } from './cdp-clipped-capture-queue'
 import { withTimeout } from './cdp-command-timeout'
 import {
@@ -228,7 +233,8 @@ function readHostWindowDipSize(webContents: WebContents): WindowDipSize | null {
 /** Reads what a capture may ask for; layout and script answer before the page draws. */
 export async function measureCaptureViewport(
   webContents: WebContents,
-  timeoutMs = SCREENSHOT_TIMEOUT_MS
+  timeoutMs = SCREENSHOT_TIMEOUT_MS,
+  pane: WindowDipSize | null = null
 ): Promise<CaptureViewport | null> {
   const deadline = Date.now() + timeoutMs
   const read = (method: string, params: Record<string, unknown>): Promise<unknown> =>
@@ -244,8 +250,8 @@ export async function measureCaptureViewport(
     returnByValue: true
   }).catch(() => null)
   const ratio = isRecord(evaluated) && isRecord(evaluated.result) ? evaluated.result.value : null
-  const hostDip = readHostWindowDipSize(webContents)
-  return readCaptureViewport(metrics, typeof ratio === 'number' ? ratio : null, hostDip)
+  const drawn = drawnDipSize(readHostWindowDipSize(webContents), pane)
+  return readCaptureViewport(metrics, typeof ratio === 'number' ? ratio : null, drawn)
 }
 
 export type OversizedViewportCapture = (

@@ -47,8 +47,6 @@ function getCachedRowsByIdentity(worktrees: readonly Worktree[]): Map<string, Wo
   return cached
 }
 
-export type WorktreeLineageDropCommit = ReturnType<typeof useWorktreeLineageDropCommit>
-
 export function useWorktreeLineageDropCommit(args: {
   repoMap: Map<string, Repo>
   worktreeMap: Map<string, Worktree>

@@ -148,7 +148,7 @@ describe('a Volta shim on PATH', () => {
     expect(cli && (await latestReleaseFor('codex', cli, '0.170.0'))).toBeNull()
   })
 
-  // STA-30003: Windows PATH junction / symlink outside Volta pointing to Volta's bin dir,
+  // Windows PATH junction / symlink outside Volta pointing to Volta's bin dir,
   // plus VOLTA_HOME / LOCALAPPDATA / USERPROFILE fallbacks without misclassifying non-Volta shims.
   it('detects a Windows Volta .cmd shim reached through a PATH junction or VOLTA_HOME', async () => {
     const outside = await realpath(await mkdtemp(join(tmpdir(), 'agent-cli-own-install-junction-')))
@@ -230,7 +230,7 @@ describe('a Volta shim on PATH', () => {
     }
   })
 
-  // STA-30004: Private/custom packages installed with Volta must never query registry.npmjs.org
+  // Private/custom packages installed with Volta must never query registry.npmjs.org
   // and must stay Volta-owned even for agents whose non-Volta plan skips writesInstall.
   it('never queries the public npm registry for private or mismatched Volta packages', async () => {
     fetchMock.mockResolvedValue(new Response(JSON.stringify({ version: '9.9.9' }), { status: 200 }))

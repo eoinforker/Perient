@@ -5,11 +5,7 @@ import { isDocsOnlyPath } from '../../workflow/source-routing/pr-code-change-sco
 const APPLICATION_PREFIXES = ['src/', 'mobile/app/', 'mobile/src/']
 // The root lockfile triggers Mobile Checks for its tests and typechecks; the Ruby release checks
 // read no root Node dependency.
-const NON_RELEASE_FILES = new Set([
-  'mobile/README.md',
-  'pnpm-lock.yaml',
-  'config/reliability-gates.jsonc'
-])
+const NON_RELEASE_FILES = new Set(['mobile/README.md', 'pnpm-lock.yaml'])
 
 export function shouldRunMobileReleaseChecks(files) {
   return (

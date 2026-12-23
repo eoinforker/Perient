@@ -170,7 +170,7 @@ async function runPairing(
 ): Promise<{ hostId: string }> {
   assertMobilePairingOffer(offer)
   const now = dependencies.now()
-  // Use the preserved host id for every artifact so re-pairing updates one card (STA-1840).
+  // Use the preserved host id for every artifact so re-pairing updates one card.
   const { id: hostId, name: hostName } = await dependencies.resolveHostIdentity(
     offer.publicKeyB64,
     `host-${now}`

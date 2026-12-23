@@ -67,7 +67,7 @@ function walk() {
   return { run, stopped, finish: (value: BotShareSkillListing) => finish(value) }
 }
 
-// STA-16989: every pick walked every skill folder again; a replaced walk ran on.
+// Every pick walked every skill folder again; a replaced walk ran on.
 describe('BotShareSkillReads', () => {
   it("stops a dialog's replaced read, which fails as prepare-again, and keeps the new one", async () => {
     const reads = new BotShareSkillReads()

@@ -68,7 +68,7 @@ function hostsValue({ model }: WorkspaceOptionProps, t: Translate): string {
   return checklistValue(
     checked.map((host) => host.label),
     hosts.length,
-    t('hostScreen.workspaceOptionControls.allHosts', 'All hosts'),
+    t('hostScreen.workspaceOptionControls.allHosts', 'All computers'),
     t
   )
 }
@@ -81,7 +81,7 @@ function HostsPage({ model }: WorkspaceOptionProps) {
     <ListGroup style={styles.optionGroup}>
       <CheckRow
         key="all"
-        label={t('hostScreen.workspaceOptionControls.allHosts', 'All hosts')}
+        label={t('hostScreen.workspaceOptionControls.allHosts', 'All computers')}
         checked={!filter.visible}
         onPress={filter.toggleAll}
       />
@@ -265,7 +265,7 @@ function filterSwitch(
     framed: true,
     Row: function FilterSwitch({ model, label }: WorkspaceOptionProps) {
       const value = model.view.filters[key]
-      // The exemption's absence means on (#8873), so only an explicit false reads as off. The hide
+      // The exemption's absence means on, so only an explicit false reads as off. The hide
       // filters read as what they show: on unless that kind is hidden.
       const on = isExemption ? value !== false : value !== true
       return (

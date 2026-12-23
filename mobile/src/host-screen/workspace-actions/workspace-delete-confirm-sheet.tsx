@@ -130,6 +130,7 @@ export function WorkspaceDeleteConfirmSheet(props: {
       </View>
       <View style={styles.confirmButtons}>
         <Pressable
+          accessibilityRole="button"
           style={({ pressed }) => [
             styles.confirmBtn,
             styles.confirmBtnCancel,
@@ -140,6 +141,7 @@ export function WorkspaceDeleteConfirmSheet(props: {
           <Text style={styles.confirmBtnCancelText}>{t('common.cancel', 'Cancel')}</Text>
         </Pressable>
         <Pressable
+          accessibilityRole="button"
           style={({ pressed }) => [
             styles.confirmBtn,
             styles.confirmBtnDestructive,

@@ -11,6 +11,7 @@ import {
 } from '../../task-page-source-context'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
+import { TaskPageNoProjects } from '../../TaskPageNoProjects'
 import { LoaderCircle } from 'lucide-react'
 import { TaskPageGitHubRows } from './Rows'
 import { PaginationBar } from '../../PaginationBar'
@@ -53,6 +54,9 @@ export function TaskPageGitHubList({
     totalPages,
     handleLoadNextPage
   } = model
+  if (selectedRepos.length === 0) {
+    return <TaskPageNoProjects />
+  }
   return (
     // Join the table shell to filter chrome without a doubled seam.
     <div className="@container flex min-h-0 min-w-0 max-h-full flex-col overflow-hidden bg-background">

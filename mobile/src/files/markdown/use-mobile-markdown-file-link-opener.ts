@@ -72,7 +72,7 @@ export function useMobileMarkdownFileLinkOpener({
     const capturedScope = committedScopeRef.current.scopeKey
     const capturedClient = current.client
     if (!params) {
-      current.onOpenFailed(translate('files.filePreviewScreen.openFailed', 'Unable to open file'))
+      current.onOpenFailed(translate('files.filePreviewScreen.openFailed', 'Couldn’t open file'))
       return
     }
     const directHref = mobileMarkdownFileLink(params, pathText)
@@ -82,7 +82,7 @@ export function useMobileMarkdownFileLinkOpener({
       return
     }
     if (!capturedClient) {
-      current.onOpenFailed(translate('common.waitingForHost', 'Waiting for host…'))
+      current.onOpenFailed(translate('common.waitingForHost', 'Waiting for your computer…'))
       return
     }
     const seq = ++requestSeqRef.current
@@ -106,7 +106,7 @@ export function useMobileMarkdownFileLinkOpener({
       () => {
         if (isStillCurrent()) {
           latestRef.current.onOpenFailed(
-            translate('files.filePreviewScreen.openFailed', 'Unable to open file')
+            translate('files.filePreviewScreen.openFailed', 'Couldn’t open file')
           )
         }
       }

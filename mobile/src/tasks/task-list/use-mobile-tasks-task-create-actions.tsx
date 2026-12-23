@@ -80,7 +80,7 @@ export function useMobileTasksTaskCreateActions(model: LinearItemActionsModel) {
             created.error ??
               translate(
                 'tasks.listErrors.createProviderIssueFailed',
-                'Failed to create {{provider}} issue',
+                'Couldn’t create {{provider}} issue',
                 { provider: provider === 'github' ? 'GitHub' : 'GitLab' }
               )
           )
@@ -132,7 +132,7 @@ export function useMobileTasksTaskCreateActions(model: LinearItemActionsModel) {
         if (result.ok === false || !result.id || !result.identifier) {
           throw new Error(
             result.error ??
-              translate('tasks.listErrors.createLinearIssueFailed', 'Failed to create Linear issue')
+              translate('tasks.listErrors.createLinearIssueFailed', 'Couldn’t create Linear issue')
           )
         }
         setActionItem(
@@ -162,7 +162,7 @@ export function useMobileTasksTaskCreateActions(model: LinearItemActionsModel) {
       setError(
         err instanceof Error
           ? err.message
-          : translate('tasks.listErrors.createTaskFailed', 'Failed to create task')
+          : translate('tasks.listErrors.createTaskFailed', 'Couldn’t create task')
       )
     } finally {
       setCreatingTask(false)
@@ -207,7 +207,7 @@ export function useMobileTasksTaskCreateActions(model: LinearItemActionsModel) {
         setError(
           err instanceof Error
             ? err.message
-            : translate('tasks.listErrors.updateIssueSourceFailed', 'Failed to update issue source')
+            : translate('tasks.listErrors.updateIssueSourceFailed', 'Couldn’t update issue source')
         )
       }
     },

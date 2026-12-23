@@ -1,4 +1,4 @@
-// #62045 (STA-25559): scrolling down a long phone chat re-summed every hidden row below the window
+// #62045: scrolling down a long phone chat re-summed every hidden row below the window
 // on each 36-row step and ran the disclosure resolver even for rows with known measured heights.
 import { createElement, useLayoutEffect } from 'react'
 import { act, create, type ReactTestRenderer } from 'react-test-renderer'

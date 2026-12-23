@@ -8,18 +8,12 @@ import { agentStateLabel } from '@/components/agent/status/AgentStateDot'
 import { sayBackgroundTaskTranslated } from '@/components/native-chat/tools/tasks/background-task-words-text'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
-import { agentNoUpdateLabel } from '../../../../../shared/agent-status/presentation/agent-row-decay-state'
 
 export type AgentChildRowText = {
   /** Leads the line; kept when the row truncates. */
   lead: string
   /** Follows the separator; '' when there is nothing more to say. */
   trail: string
-}
-
-/** How long this child has been silent, on the reader's clock the model measured it on. */
-export function agentChildRowNoUpdateLabel(row: AgentChildRowModel, now: number): string {
-  return agentNoUpdateLabel({ updatedAt: row.recencyAt }, now)
 }
 
 const AGENT_CHILD_ROW_COPY = {

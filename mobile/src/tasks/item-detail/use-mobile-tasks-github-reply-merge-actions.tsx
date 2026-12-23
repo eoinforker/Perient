@@ -136,7 +136,7 @@ export function useMobileTasksGithubReplyMergeActions<
             )
         if (replyResult.ok === false) {
           throw new Error(
-            replyResult.error ?? translate('tasks.itemActions.replyFailed', 'Failed to reply')
+            replyResult.error ?? translate('tasks.itemActions.replyFailed', 'Couldn’t reply')
           )
         }
         clearDraft()
@@ -171,7 +171,7 @@ export function useMobileTasksGithubReplyMergeActions<
         setError(
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.replyFailed', 'Failed to reply')
+            : translate('tasks.itemActions.replyFailed', 'Couldn’t reply')
         )
       } finally {
         finish()
@@ -244,7 +244,7 @@ export function useMobileTasksGithubReplyMergeActions<
               )
         if (merged.ok === false) {
           throw new Error(
-            merged.error ?? translate('tasks.itemActions.mergeFailed', 'Failed to merge')
+            merged.error ?? translate('tasks.itemActions.mergeFailed', 'Couldn’t merge')
           )
         }
         triggerSuccess()
@@ -261,7 +261,7 @@ export function useMobileTasksGithubReplyMergeActions<
         setError(
           err instanceof Error
             ? err.message
-            : translate('tasks.itemActions.mergeFailed', 'Failed to merge')
+            : translate('tasks.itemActions.mergeFailed', 'Couldn’t merge')
         )
       } finally {
         finish()
@@ -322,10 +322,7 @@ export function useMobileTasksGithubReplyMergeActions<
         setError(
           err instanceof Error
             ? err.message
-            : translate(
-                'tasks.itemActions.updateLinearIssueFailed',
-                'Failed to update Linear issue'
-              )
+            : translate('tasks.itemActions.updateLinearIssueFailed', 'Couldn’t update Linear issue')
         )
       } finally {
         finish()

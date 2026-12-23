@@ -1,4 +1,7 @@
-import { trackAgentPaneSleep } from '@/store/terminals/agent-pane-sleep-in-flight'
+import {
+  isAgentSleepRefusal,
+  trackAgentPaneSleep
+} from '@/store/terminals/agent-pane-sleep-in-flight'
 import { useAppStore } from '@/store/index'
 import {
   getEffectiveAgentHibernationIdleMs,
@@ -36,6 +39,7 @@ import type { AgentHibernationRuntimeOwner } from './agent-hibernation-runtime-o
 import { scheduleAgentHibernationTicks } from './agent-hibernation-schedule'
 import { getWindowParkVisible } from '../../window-activity/window-park-visibility'
 import type { AgentHibernationPlannerSnapshot } from './agent-hibernation-planner-snapshot'
+import type { SystemMemoryLevel } from '../../../../../shared/memory/system-memory-level'
 import type { AppState } from '@/store/types'
 import { parsePaneKey } from '../../../../../shared/workspace-layout/stable-pane-id'
 import { toRuntimePtyId } from './agent-hibernation-pane-eligibility'
@@ -54,9 +58,11 @@ type AgentHibernationCoordinatorState = {
   confirmationState: AgentHibernationConfirmationState
   tickInFlight: boolean
   shuttingDownCandidateIds: Set<string>
-  /** Candidates main refused while their mail waits, asked again after a doubling delay. */
+  /** Candidates main refused, asked again after a doubling delay. */
   refusedCandidates: Map<string, { retryAt: number; delayMs: number }>
   now: () => number
+  /** Read once per tick, so a tick's re-checks judge by the same idle time. */
+  memoryLevel: SystemMemoryLevel
 }
 
 const MAX_REFUSED_RETRY_MS = 16 * 60_000
@@ -74,7 +80,8 @@ const coordinator: AgentHibernationCoordinatorState = {
   tickInFlight: false,
   shuttingDownCandidateIds: new Set(),
   refusedCandidates: new Map(),
-  now: () => Date.now()
+  now: () => Date.now(),
+  memoryLevel: 'none'
 }
 
 function snapshotFromState(
@@ -137,6 +144,7 @@ function snapshotFromState(
     foregroundTerminalLastSeenAtByTabId: getForegroundTerminalTabLastSeenAtById(pane?.tabId),
     ptyBindingFirstSeenAtByPaneKey: getHibernationPtyBindingFirstSeenAtByPaneKey(pane?.paneKey),
     boundaryResolvedAtByPaneKey: getHibernationBoundaryResolvedAtByPaneKey(pane?.paneKey),
+    memoryLevel: coordinator.memoryLevel,
     now
   }
 }
@@ -243,8 +251,7 @@ async function hibernatePaneIfStillEligible(
     )
     coordinator.refusedCandidates.delete(id)
   } catch (err) {
-    // Main refuses while orchestration mail or a Dispatch is in flight; ask again later, less often.
-    if (String(err).includes('orchestration_busy')) {
+    if (isAgentSleepRefusal(err)) {
       const delayMs = Math.min(
         (refused?.delayMs ?? AGENT_HIBERNATION_TICK_MS) * 2,
         MAX_REFUSED_RETRY_MS
@@ -267,6 +274,7 @@ export async function runAgentHibernationTick(): Promise<void> {
   }
   coordinator.tickInFlight = true
   try {
+    coordinator.memoryLevel = await window.api.memory.readSystemLevel().catch(() => 'none' as const)
     const candidates = await currentCandidates(coordinator.now())
     const ids = new Set(candidates.map((candidate) => candidate.id))
     for (const id of coordinator.refusedCandidates.keys()) {

@@ -198,7 +198,7 @@ export function useMobileDiffReviewInteractions(input: InteractionInput) {
           setActionError(
             refusedRpcMessageOrFallback(
               error,
-              translate('session.useDiffReviewInteractions.openFailed', 'Unable to open in session')
+              translate('session.useDiffReviewInteractions.openFailed', 'Couldn’t open in session')
             )
           )
           return

@@ -95,12 +95,10 @@ export function prepareLoadedProfileSettings(
   if (parsed.settings?.pluginSystemDefaultedOn !== true) {
     markNeedsSave()
   }
-  // normalizeLoadedGlobalSettings applies the WSL hosts default-on rollout; persist its guard.
-  if (parsed.settings?.experimentalWslHostsDefaultedOn !== true) {
-    markNeedsSave()
-  }
-  // normalizeLoadedGlobalSettings applies these two flips; this saves their stamps.
+  // normalizeLoadedGlobalSettings applies these default flips; persist their stamps.
   if (
+    parsed.settings?.experimentalWslHostsDefaultedOn !== true ||
+    parsed.settings?.experimentalAgentHibernationDefaultedOn !== true ||
     parsed.settings?.nativeChatAutoContinueAfterUsageLimitDefaultedOn !== true ||
     parsed.settings?.terminalThemeDarkDefaultedToNight !== true
   ) {

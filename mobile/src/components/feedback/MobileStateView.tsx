@@ -189,7 +189,7 @@ export function MobileLoadErrorState({
   return (
     <MobileStateView
       icon={CircleAlert}
-      title={title ?? t('common.loadError.title', 'Unable to Load')}
+      title={title ?? t('common.loadError.title', 'Couldn’t load this')}
       message={message}
       details={details}
       action={
@@ -224,11 +224,10 @@ export function MobileOfflineState({
       title={
         hostName
           ? t('common.offline.waitingFor', 'Waiting for {{host}}', { host: hostName })
-          : t('common.offline.waiting', 'Waiting for host')
+          : t('common.offline.waiting', 'Waiting for your computer')
       }
       message={
-        message ??
-        t('common.offline.message', 'Check that the host is awake and Ceruden is running.')
+        message ?? t('common.offline.message', 'Check that it’s awake and Ceruden is running.')
       }
       action={
         onReconnect

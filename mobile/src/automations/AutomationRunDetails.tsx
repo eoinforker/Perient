@@ -114,7 +114,7 @@ export function AutomationRunDetails(props: {
         setError(
           t(
             'automations.mobile.couldNotVerifyTheOriginalAgentPaneReconnectAndTryAgain',
-            'Could not verify the original agent pane. Reconnect and try again.'
+            'Couldn’t verify the original agent pane. Reconnect and try again.'
           )
         )
         return
@@ -144,7 +144,7 @@ export function AutomationRunDetails(props: {
         setError(
           t(
             'automations.mobile.couldNotVerifyTheOriginalAgentPaneReconnectAndTryAgain',
-            'Could not verify the original agent pane. Reconnect and try again.'
+            'Couldn’t verify the original agent pane. Reconnect and try again.'
           )
         )
       }
@@ -163,7 +163,7 @@ export function AutomationRunDetails(props: {
   const workspace = run.workspaceDisplayName ?? run.runContext?.path ?? run.workspaceId
   // Only a cut output earns a line; when it was captured adds nothing the run's time doesn't say.
   const truncated = run.outputSnapshot?.truncated
-    ? t('automations.mobile.outputTruncated', 'Output truncated by host')
+    ? t('automations.mobile.outputTruncated', 'Output was cut short')
     : null
   // A run that failed before any output says why once, under its facts.
   const output = getAutomationRunContent(
@@ -181,7 +181,7 @@ export function AutomationRunDetails(props: {
           <SettingsNote>
             {t(
               'automations.mobile.runNoLongerRetained',
-              'This run is no longer in the host’s history.'
+              'This run is no longer in your computer’s history.'
             )}
           </SettingsNote>
         ) : null}

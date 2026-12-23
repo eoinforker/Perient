@@ -65,7 +65,9 @@ function configuredDefaultSignInOrigin(): string | null {
     return null
   }
   const raw =
+    process.env.EXPO_PUBLIC_CERUDEN_CLOUD_LOGIN_URL?.trim() ||
     process.env.EXPO_PUBLIC_PERIENT_CLOUD_LOGIN_URL?.trim() ||
+    process.env.CERUDEN_CLOUD_LOGIN_URL?.trim() ||
     process.env.PERIENT_CLOUD_LOGIN_URL?.trim() ||
     process.env.CERUDEN_CLOUD_API_URL?.trim()
   if (!raw) {
@@ -135,44 +137,4 @@ export type CerudenAccountSignInStatus = {
   errorCode?: string
   errorParams?: Record<string, string>
   account?: CerudenAccountServerStatus
-}
-
-export type CerudenAccountSignInFrom = 'desktop' | 'terminal' | 'phone'
-
-/** Whether a host's sign-in belongs to the Ceruden Cloud this client signs in to. */
-export function isSameCerudenCloudOrigin(
-  request: Pick<CerudenAccountAuthorizeRequest, 'authorizeOrigin' | 'authorizeEndpoint'>,
-  clientAuthorizeEndpoint: string
-): boolean {
-  try {
-    const client = new URL(clientAuthorizeEndpoint).origin
-    return (
-      request.authorizeOrigin === client &&
-      isOnCerudenCloudOrigin(request.authorizeEndpoint, clientAuthorizeEndpoint)
-    )
-  } catch {
-    return false
-  }
-}
-
-/** The client builds the link itself and never opens one a host sends. */
-export function buildCerudenAccountAuthorizeUrl(
-  request: CerudenAccountAuthorizeRequest,
-  redirectUri: string,
-  signInFrom: CerudenAccountSignInFrom
-): string {
-  const url = new URL(request.authorizeEndpoint)
-  url.searchParams.set('client_id', request.clientId)
-  url.searchParams.set('response_type', 'code')
-  url.searchParams.set('redirect_uri', redirectUri)
-  url.searchParams.set('scope', request.scope)
-  url.searchParams.set('nonce', request.nonce)
-  url.searchParams.set('state', request.state)
-  url.searchParams.set('code_challenge', request.codeChallenge)
-  url.searchParams.set('code_challenge_method', request.codeChallengeMethod)
-  url.searchParams.set('local_profile_id', request.localProfileId)
-  url.searchParams.set('machine_label', request.machineLabel)
-  url.searchParams.set('machine_platform', request.machinePlatform)
-  url.searchParams.set('sign_in_from', signInFrom)
-  return url.toString()
 }

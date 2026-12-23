@@ -210,7 +210,7 @@ describe('moving an SSH pane held by both partitions', () => {
   })
 })
 
-// STA-9259: move, reattach, stale renderer save and restart must retain one leaf/PTY owner.
+// Move, reattach, stale renderer save and restart must retain one leaf/PTY owner.
 describe('STA-9259 move sequence', () => {
   it('keeps one owner through reattach, a stale renderer save and a restart', async () => {
     const dataFile = newDataFile()

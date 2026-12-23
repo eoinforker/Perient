@@ -18,7 +18,7 @@ import {
   type WorkspaceMapBucket
 } from './workspace-partitioned-map-history'
 
-export type { BucketOrderKey, WorkspaceMapBucket }
+export type { WorkspaceMapBucket }
 
 /**
  * Copy-on-write ReadonlyMap backed by per-workspace buckets in canonical order.

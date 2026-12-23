@@ -251,7 +251,7 @@ export function PrCommentsScreen({ tab, onBack, bottomInset = 0, onOpenFile }: S
         <MobileLoadErrorState
           error={t(
             'pullRequest.commentsSection.commentsLoadFailedRetry',
-            'Could not load comments.'
+            'Couldn’t load comments.'
           )}
           onRetry={() => tab.refetch({ includeDetails: true })}
         />

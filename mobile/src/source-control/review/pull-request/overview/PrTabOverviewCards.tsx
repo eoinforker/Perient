@@ -137,7 +137,7 @@ export function PrDescription({ tab, data }: { tab: MobilePrTab; data: PrSidebar
         <Text style={styles.descriptionMuted}>
           {t(
             'pullRequest.commentsSection.descriptionLoadFailed',
-            'Could not load description. Tap refresh to try again.'
+            'Couldn’t load description. Tap refresh to try again.'
           )}
         </Text>
       ) : body.trim() ? (
@@ -153,6 +153,7 @@ export function PrDescription({ tab, data }: { tab: MobilePrTab; data: PrSidebar
           </AutoHeight>
           {overflows ? (
             <Pressable
+              style={({ pressed }) => pressed && pressedStyle}
               onPress={() => setExpanded((value) => !value)}
               accessibilityRole="button"
               hitSlop={8}

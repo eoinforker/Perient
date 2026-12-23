@@ -267,8 +267,8 @@ export function useQuickCommands({ client, enabled, readProjectSetups }: Args): 
       ? null
       : (error.message ??
         (error.kind === 'loadFailed'
-          ? t('session.useQuickCommands.loadFailed', 'Failed to load quick commands')
-          : t('session.useQuickCommands.saveFailed', 'Failed to save quick command')))
+          ? t('session.useQuickCommands.loadFailed', 'Couldn’t load quick commands')
+          : t('session.useQuickCommands.saveFailed', 'Couldn’t save quick command')))
 
   return { commands, projectSetups, loading, ready, error: errorMessage, persist }
 }

@@ -14,7 +14,7 @@ function reasonCopy(): Record<MobileWebShellUpdateFailureReason, string> {
   return {
     'no-connection': translate(
       'diagnostics.webShellUpdateFailureCopy.reasonCopy.noConnection',
-      'not connected to the host'
+      'not connected to the computer'
     ),
     'connection-lost': translate(
       'diagnostics.webShellUpdateFailureCopy.reasonCopy.connectionLost',
@@ -22,15 +22,15 @@ function reasonCopy(): Record<MobileWebShellUpdateFailureReason, string> {
     ),
     'host-refused': translate(
       'diagnostics.webShellUpdateFailureCopy.reasonCopy.hostRefused',
-      'the host refused the read'
+      'the computer refused the read'
     ),
     'reply-unreadable': translate(
       'diagnostics.webShellUpdateFailureCopy.reasonCopy.replyUnreadable',
-      'the host sent a reply this app could not read'
+      'the computer sent a reply this app could not read'
     ),
     'chunk-oversize': translate(
       'diagnostics.webShellUpdateFailureCopy.reasonCopy.chunkOversize',
-      'a chunk was larger than the host allows'
+      'a chunk was larger than the computer allows'
     ),
     'asset-overlong': translate(
       'diagnostics.webShellUpdateFailureCopy.reasonCopy.assetOverlong',
@@ -50,7 +50,7 @@ function reasonCopy(): Record<MobileWebShellUpdateFailureReason, string> {
     ),
     'build-changed-mid-fetch': translate(
       'diagnostics.webShellUpdateFailureCopy.reasonCopy.buildChangedMidFetch',
-      "the host's build changed during the download"
+      "the computer's build changed during the download"
     ),
     'chunk-misrouted': translate(
       'diagnostics.webShellUpdateFailureCopy.reasonCopy.chunkMisrouted',
@@ -83,27 +83,27 @@ function hostCodeCopy(): Record<MobileWebBundleErrorCode, string> {
   return {
     mobile_web_bundle_unavailable: translate(
       'diagnostics.webShellUpdateFailureCopy.hostCodeCopy.unavailable',
-      'the host has no workspace bundle'
+      'the computer has no workspace bundle'
     ),
     mobile_web_bundle_build_changed: translate(
       'diagnostics.webShellUpdateFailureCopy.hostCodeCopy.buildChanged',
-      "the host's build changed during the download"
+      "the computer's build changed during the download"
     ),
     mobile_web_bundle_asset_unknown: translate(
       'diagnostics.webShellUpdateFailureCopy.hostCodeCopy.assetUnknown',
-      'the host did not recognise an asset'
+      'the computer did not recognise an asset'
     ),
     mobile_web_bundle_asset_changed: translate(
       'diagnostics.webShellUpdateFailureCopy.hostCodeCopy.assetChanged',
-      'an asset changed on the host'
+      'an asset changed on the computer'
     ),
     mobile_web_bundle_offset_invalid: translate(
       'diagnostics.webShellUpdateFailureCopy.hostCodeCopy.offsetInvalid',
-      'the host refused a read offset'
+      'the computer refused a read offset'
     ),
     mobile_web_bundle_read_limited: translate(
       'diagnostics.webShellUpdateFailureCopy.hostCodeCopy.readLimited',
-      'the host limited concurrent reads'
+      'the computer limited concurrent reads'
     )
   }
 }
@@ -112,7 +112,7 @@ function wallCopy(): Record<MobileWebShellUpdateFailureWall, string> {
   return {
     'bundle-unavailable': translate(
       'diagnostics.webShellUpdateFailureCopy.wallCopy.bundleUnavailable',
-      'the host has no workspace bundle'
+      'the computer has no workspace bundle'
     ),
     'bundle-shell-too-old': translate(
       'diagnostics.webShellUpdateFailureCopy.wallCopy.bundleShellTooOld',
@@ -120,15 +120,15 @@ function wallCopy(): Record<MobileWebShellUpdateFailureWall, string> {
     ),
     'host-too-old-for-bundle': translate(
       'diagnostics.webShellUpdateFailureCopy.wallCopy.hostTooOldForBundle',
-      'the host is too old for the saved bundle'
+      'the computer is too old for the saved bundle'
     ),
     'bundle-too-old-for-host': translate(
       'diagnostics.webShellUpdateFailureCopy.wallCopy.bundleTooOldForHost',
-      'the saved bundle is too old for the host'
+      'the saved bundle is too old for the computer'
     ),
     'page-route-unlisted': translate(
       'diagnostics.webShellUpdateFailureCopy.wallCopy.pageRouteUnlisted',
-      "the host's workspace does not include this screen"
+      "the computer's workspace does not include this screen"
     ),
     'page-route-grant-missing': translate(
       'diagnostics.webShellUpdateFailureCopy.wallCopy.pageRouteGrantMissing',
@@ -177,7 +177,7 @@ function outcomeCopy(failure: MobileWebShellUpdateFailure): string {
     case 'failed':
       return translate('diagnostics.webShellUpdateFailureCopy.failed', 'Showed the failure screen.')
     case 'waiting':
-      return translate('diagnostics.webShellUpdateFailureCopy.waiting', 'Waited for the host.')
+      return translate('diagnostics.webShellUpdateFailureCopy.waiting', 'Waited for your computer.')
   }
 }
 

@@ -1,3 +1,4 @@
+import { pressedStyle } from '../../theme/mobile-theme'
 import { useMobileTranslation, useMobileUiLocale } from '../../i18n/use-mobile-translation'
 import { HostUpdateNotice } from '../../host-update-notice/HostUpdateNotice'
 import type { Translate } from '../../i18n/mobile-i18n'
@@ -83,7 +84,10 @@ export function MobileChatAttachmentPreview({ params }: { params: MobileFilePrev
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onActivate}
-      style={[styles.backButton, disabled && styles.saveButtonDisabled]}
+      style={({ pressed }) => [
+        [styles.backButton, disabled && styles.saveButtonDisabled],
+        pressed && pressedStyle
+      ]}
     >
       <Text style={styles.meta}>{label}</Text>
     </Pressable>
@@ -171,7 +175,7 @@ export function formatAttachmentPreviewError(message: string, t: Translate): str
         'This file cannot be previewed as text. Save it to open it in another app.'
       )
     case 'Unable to open attachment. Try again.':
-      return t('chat.textAttachmentPreview.openFailed', 'Unable to open attachment. Try again.')
+      return t('chat.textAttachmentPreview.openFailed', 'Couldn’t open attachment. Try again.')
     case 'This file is too large to copy. Save it instead.':
       return t(
         'chat.textAttachmentPreview.copyTooLarge',
@@ -185,12 +189,12 @@ export function formatAttachmentPreviewError(message: string, t: Translate): str
     case 'The attachment host changed. Close it and reopen it.':
       return t(
         'chat.textAttachmentPreview.hostChanged',
-        'The attachment host changed. Close it and reopen it.'
+        'This attachment moved to another computer. Close it and open it again.'
       )
     case 'Unable to read this attachment. Reconnect and try again. The file may have been removed or changed.':
       return t(
         'chat.textAttachmentPreview.readFailed',
-        'Unable to read this attachment. Reconnect and try again. The file may have been removed or changed.'
+        'Couldn’t read this attachment. Reconnect and try again. The file may have been removed or changed.'
       )
     case 'Full Copy for this attachment needs the upcoming phone update.':
       return t(
@@ -198,7 +202,7 @@ export function formatAttachmentPreviewError(message: string, t: Translate): str
         'Full Copy for this attachment needs the upcoming phone update.'
       )
     case 'Unable to copy attachment. Try again.':
-      return t('chat.textAttachmentPreview.copyFailed', 'Unable to copy attachment. Try again.')
+      return t('chat.textAttachmentPreview.copyFailed', 'Couldn’t copy attachment. Try again.')
     default:
       return message
   }

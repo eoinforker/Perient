@@ -15,7 +15,6 @@ import type { ConnectorBotShare } from '../connector-share-contract'
 import type { ConnectorActsFor, ConnectorConversation } from './connector-cloud-schemas'
 
 export {
-  CONNECTOR_CLOUD_SOURCES,
   ConnectorErrorResponse,
   ConnectorHelloResponse,
   ConnectorConversation,
@@ -28,7 +27,6 @@ export {
   ConnectorReplyResponse,
   ConnectorBotPostResponse,
   ConnectorPollControl,
-  type ConnectorThreadOwner,
   type ConnectorBotPostAnswer
 } from './connector-cloud-schemas'
 
@@ -65,7 +63,6 @@ export { CONNECTOR_CLIENT_LIMITS } from './connector-client-limits'
 export {
   CONNECTOR_CLOUD_FEATURES,
   CONNECTOR_CLOUD_PROMPTS_AUDIENCE_FEATURE,
-  CONNECTOR_CLOUD_REPLY_CHOICES_FEATURE,
   CONNECTOR_CLOUD_REPLY_CHOICES_REF_FEATURE,
   CONNECTOR_CLOUD_WORKERS_STATUS_FEATURE,
   CONNECTOR_REPLIES_OUTBOX_FEATURE,
@@ -81,11 +78,9 @@ export const CHAT_GONE_REFUSAL = 'chat_gone'
 export const NOT_FAILED_REFUSAL = 'not_failed'
 
 export {
-  CONNECTOR_ASKER_PLACE_KINDS,
   type ConnectorAskerPlaceKind,
   type ConnectorContextItem,
   type ConnectorAsker,
-  ConnectorAskerVia,
   type ConnectorEarlierOwn
 } from '../connector-asker-contract'
 

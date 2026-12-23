@@ -40,7 +40,7 @@ import {
   handOverReplacedBotChatRuns,
   isBotSessionThreadLinked
 } from './bot-chat-replacement'
-export { botOnAgent, botWorkspaceSelector, closeBotSession } from './bot-chat-replacement'
+export { botOnAgent, closeBotSession } from './bot-chat-replacement'
 import type { QueuedCarryHost } from './bot-chat-queued-carry'
 import { botStartOptions } from './bot-start-options'
 import { BotSessionRefusedError } from './bot-session-refused-error'

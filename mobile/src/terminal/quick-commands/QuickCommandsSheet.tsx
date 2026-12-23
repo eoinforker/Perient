@@ -187,11 +187,11 @@ export function QuickCommandsSheet({
   const title =
     view === 'editor'
       ? draft?.id
-        ? t('session.quickCommandsSheet.editTitle', 'Edit Quick Command')
-        : t('session.quickCommandsSheet.addTitle', 'Add Quick Command')
+        ? t('session.quickCommandsSheet.editTitle', 'Edit quick command')
+        : t('session.quickCommandsSheet.addTitle', 'Add quick command')
       : view === 'agent'
-        ? t('session.quickCommandsSheet.chooseAgentTitle', 'Choose Agent')
-        : t('session.quickCommandsSheet.title', 'Quick Commands')
+        ? t('session.quickCommandsSheet.chooseAgentTitle', 'Choose agent')
+        : t('session.quickCommandsSheet.title', 'Quick commands')
 
   const backToList = () => {
     draftRevisionRef.current += 1

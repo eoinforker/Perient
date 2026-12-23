@@ -52,13 +52,13 @@ function setupErrorMessage(
   }
   switch (error.kind) {
     case 'load':
-      return t('components.dictationSetupSheet.loadFailed', 'Failed to load')
+      return t('components.dictationSetupSheet.loadFailed', 'Couldn’t load voice models')
     case 'download':
       return t('components.dictationSetupSheet.downloadFailed', 'Download failed')
     case 'select':
-      return t('components.dictationSetupSheet.selectFailed', 'Could not select model')
+      return t('components.dictationSetupSheet.selectFailed', 'Couldn’t select model')
     case 'update':
-      return t('components.dictationSetupSheet.updateFailed', 'Could not update')
+      return t('components.dictationSetupSheet.updateFailed', 'Couldn’t save that change')
   }
 }
 

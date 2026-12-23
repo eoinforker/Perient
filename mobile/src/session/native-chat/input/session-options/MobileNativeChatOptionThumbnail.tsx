@@ -47,6 +47,7 @@ function MeasuredPreviewThumbnail({
         pointerEvents="none"
         onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
         style={[styles.image, { height }]}
+        aria-hidden
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >

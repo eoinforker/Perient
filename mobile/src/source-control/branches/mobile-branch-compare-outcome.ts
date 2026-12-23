@@ -49,7 +49,7 @@ async function readCompare(
       kind: 'failed',
       message: translate(
         'sourceControl.branchCompareOutcome.baseBranchUnavailable',
-        'Unable to resolve the base branch for comparison.'
+        'Couldn’t resolve the base branch for comparison.'
       )
     }
   }
@@ -71,7 +71,7 @@ async function readCompare(
           error,
           translate(
             'sourceControl.branchCompareOutcome.loadFailed',
-            'Unable to load committed changes'
+            'Couldn’t load committed changes'
           )
         )
       }
@@ -89,7 +89,7 @@ function failedCompare(err: unknown): BranchCompareOutcome {
         ? err.message
         : translate(
             'sourceControl.branchCompareOutcome.loadFailed',
-            'Unable to load committed changes'
+            'Couldn’t load committed changes'
           )
   }
 }

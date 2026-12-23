@@ -37,7 +37,7 @@ export async function readMobileHostedReviewGitStatus(
         error,
         translate(
           'sourceControl.hostedReviewGitPreparation.refreshFailed',
-          'Unable to refresh source control'
+          'Couldn’t refresh source control'
         )
       )
     }
@@ -99,7 +99,7 @@ export function fastForwardMobileHostedReviewBranch(
     (reply) => gitFastForwardRun.interpret(reply),
     translate(
       'sourceControl.hostedReviewGitPreparation.updateBranchFailed',
-      'Could not update the remote branch. Retry Create PR.'
+      'Couldn’t update the remote branch. Retry Create PR.'
     )
   )
 }
@@ -112,7 +112,7 @@ export function stageMobileHostedReviewPaths(
   return settleMobileHostedReviewMutation(
     () => gitBulkStageRun.request(client, { worktree: `id:${worktreeId}`, filePaths }),
     (reply) => gitBulkStageRun.interpret(reply),
-    translate('sourceControl.hostedReviewGitPreparation.stageFailed', 'Failed to stage changes')
+    translate('sourceControl.hostedReviewGitPreparation.stageFailed', 'Couldn’t stage changes')
   )
 }
 

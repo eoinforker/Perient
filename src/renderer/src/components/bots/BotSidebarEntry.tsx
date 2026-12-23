@@ -49,8 +49,6 @@ export const BOT_WORKSPACE_LINE_INDENT = 19
 // The new card style's wider lane; the line itself is always a Compact card.
 const BOT_WORKSPACE_LINE_INDENT_NEW_CARD_STYLE = 27
 
-export { useBotSidebarEntryWorkspaces }
-
 /** A bot's row with the workspaces its workers made, one Compact line each under the bot's avatar. */
 export function BotSidebarEntry({
   bot,

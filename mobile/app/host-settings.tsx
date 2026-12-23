@@ -67,7 +67,7 @@ function useHostStatus(host: HostCatalogEntry) {
   )
   const verdict: ConnectionVerdict =
     host.credentialStatus === 'missing'
-      ? { kind: 'auth-failed', label: t('components.hostCard.pairingInvalid', 'Pairing invalid') }
+      ? { kind: 'auth-failed', label: t('components.hostCard.pairingInvalid', 'Pair again') }
       : host.credentialStatus === 'temporarily-unavailable'
         ? {
             kind: 'warning',
@@ -276,7 +276,7 @@ export default function HostSettingsScreen() {
   }
   return (
     <SettingsScreen
-      title={t('diagnostics.useTroubleshootDiagnostics.hosts', 'Hosts')}
+      title={t('diagnostics.useTroubleshootDiagnostics.hosts', 'Computers')}
       onBack={() => router.back()}
     >
       <SettingsSection first separatorInset={LIST_LEADING_INSET}>
@@ -284,7 +284,7 @@ export default function HostSettingsScreen() {
           <ListRow
             title={t(
               'settings.notificationDisplayTest.loadFailed',
-              'Could not load paired desktops.'
+              'Couldn’t load your computers.'
             )}
             value={t('common.retry', 'Retry')}
             wrapTitle

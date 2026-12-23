@@ -152,7 +152,7 @@ export function ConnectionDiagnosticsView({
                 key="status"
                 title={
                   !hasHost
-                    ? t('diagnostics.connectionDiagnosticsView.noHosts', 'No paired hosts.')
+                    ? t('diagnostics.connectionDiagnosticsView.noHosts', 'No paired computers.')
                     : canPickHost
                       ? status
                       : hostName
@@ -176,7 +176,7 @@ export function ConnectionDiagnosticsView({
                 <Text style={styles.emptyText}>
                   {t(
                     'diagnostics.connectionDiagnosticsView.noEvents',
-                    'No connection events yet. Events appear as the app dials this host.'
+                    'Nothing yet. Events show up when the app connects.'
                   )}
                 </Text>
               )}
@@ -184,7 +184,7 @@ export function ConnectionDiagnosticsView({
           </>
         ) : (
           <Text style={styles.emptyText}>
-            {t('diagnostics.connectionDiagnosticsView.noHosts', 'No paired hosts.')}
+            {t('diagnostics.connectionDiagnosticsView.noHosts', 'No paired computers.')}
           </Text>
         )}
       </View>

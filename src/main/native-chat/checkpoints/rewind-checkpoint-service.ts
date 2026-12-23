@@ -26,12 +26,7 @@ import { RewindCheckpointCleaner } from './rewind-checkpoint-cleaner'
 import { executeRewindCheckpointRestore } from './rewind-checkpoint-restore-transaction'
 import type { RewindCheckpointRow, RewindCheckpointStorage } from './rewind-checkpoint-storage'
 
-export {
-  checkpointScopeRefPrefix,
-  turnCheckpointRef,
-  type RewindCheckpointWorkspaceBusyCheck,
-  type RewindFileRestoreOutcome
-}
+export { checkpointScopeRefPrefix, turnCheckpointRef, type RewindFileRestoreOutcome }
 
 export class RewindCheckpointService {
   private readonly workspaceLocks = new WorkspaceLockMap()

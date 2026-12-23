@@ -14,7 +14,6 @@ import {
   type PartsNode
 } from './profile-state-parts-tree-node'
 
-export type { PartsTreeNestedAppend } from './profile-state-parts-tree-nested-append'
 export {
   isPartsNode,
   partsNodeKeys,

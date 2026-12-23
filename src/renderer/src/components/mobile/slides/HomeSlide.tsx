@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { cn } from '../../../lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
-import { PerientMark } from '@/components/perient/PerientMark'
+import { CerudenMark } from '@/components/studio/CerudenMark'
 
 type AgentIndicator = 'waiting' | 'done' | 'working' | 'idle'
 
@@ -26,6 +26,10 @@ const STATUS_TONE: Partial<Record<AgentIndicator, string>> = {
   done: 'is-done'
 }
 
+const MARK_STYLE: CSSProperties & Record<`--${string}`, string> = {
+  '--ceruden-mark-cutout': 'var(--m-bg-base, #111111)'
+}
+
 export function HomeSlide({ tapping }: { tapping: boolean }): React.JSX.Element {
   const t = useTranslate()
   const macbookPro = t('auto.components.mobile.slides.HomeSlide.19c212e25e', 'MacBook Pro')
@@ -33,10 +37,7 @@ export function HomeSlide({ tapping }: { tapping: boolean }): React.JSX.Element 
     <div className="mp-device-screen">
       <div className="mp-app-topbar">
         <div className="mp-app-brand">
-          <PerientMark
-            className="mp-ceruden-logo"
-            style={{ '--perient-mark-cutout': 'var(--m-bg-base, #111111)' } as CSSProperties}
-          />
+          <CerudenMark className="mp-ceruden-logo" style={MARK_STYLE} />
           <span className="mp-app-brand-name">
             {t('auto.components.mobile.slides.HomeSlide.5d94e8ddcc', 'Ceruden')}
           </span>

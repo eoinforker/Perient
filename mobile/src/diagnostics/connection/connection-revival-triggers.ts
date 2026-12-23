@@ -33,7 +33,7 @@ const readCurrentIp = (): Promise<string | null> =>
     .then(() => getIpAddressAsync())
     .catch(() => null)
 
-// Resume/network handoff can kill sockets without close events and suspend retry timers; nudge recovery from OS signals (#5049).
+// Resume/network handoff can kill sockets without close events and suspend retry timers; nudge recovery from OS signals.
 export function subscribeConnectionRevivalTriggers(
   nudge: (reason: 'app-resume' | 'network-change') => void
 ): () => void {

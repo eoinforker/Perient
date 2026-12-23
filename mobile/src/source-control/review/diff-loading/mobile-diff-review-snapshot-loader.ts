@@ -92,7 +92,7 @@ async function buildWorktreeSnapshot(
     throw new Error(
       refusedRpcMessageOrFallback(
         error,
-        translate('session.diffReviewLoaders.reviewNotesLoadFailed', 'Unable to load review notes')
+        translate('session.diffReviewLoaders.reviewNotesLoadFailed', 'Couldn’t load review notes')
       )
     )
   }
@@ -142,14 +142,4 @@ export function withMobileDiffReviewBranch(
       Date.now()
     )
   }
-}
-
-export async function loadMobileDiffReviewSnapshot(
-  client: RpcClient,
-  worktreeId: string,
-  input: MobileDiffReviewSnapshotInput
-): Promise<ReviewScreenState> {
-  const { snapshot, branch } = startMobileDiffReviewSnapshot(client, worktreeId, input)
-  const [state, loaded] = await Promise.all([snapshot, branch])
-  return withMobileDiffReviewBranch(state, loaded, worktreeId)
 }

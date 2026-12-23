@@ -66,7 +66,7 @@ export function mobileNativeChatListHeader(
               style={({ pressed }) => [styles.retryPill, pressed && styles.retryPillPressed]}
             >
               <Text style={styles.retryPillLabel}>
-                {t('chat.listHeader.tryAgain', 'Try Again')}
+                {t('chat.listHeader.tryAgain', 'Try again')}
               </Text>
             </Pressable>
           </View>

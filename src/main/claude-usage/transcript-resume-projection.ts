@@ -1,4 +1,4 @@
-import type { ClaudeUsageParseResumeState, ClaudeUsagePersistedFile } from './types'
+import type { ClaudeUsagePersistedFile } from './types'
 import {
   CLAUDE_USAGE_VALIDATION_BATCH_ROWS,
   iterateClaudeUsageProjectionIntegrity
@@ -139,16 +139,4 @@ export function* iterateClaudeUsageResumeProjection(
     }
   }
   return sessionLocations.size === 0
-}
-
-export function hasClaudeUsageResumeProjection(
-  previous: ClaudeUsagePersistedFile
-): previous is ClaudeUsagePersistedFile & { parseResumeState: ClaudeUsageParseResumeState } {
-  const iterator = iterateClaudeUsageResumeProjection(previous)
-  while (true) {
-    const next = iterator.next()
-    if (next.done) {
-      return next.value
-    }
-  }
 }

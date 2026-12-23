@@ -85,7 +85,7 @@ export function useMobileDiffReviewCommentActions(input: CommentActionsInput) {
       reviewState: MobileDiffReviewState
     ) => {
       if (!client || connState !== 'connected') {
-        throw new Error(translate('common.waitingForHost', 'Waiting for host…'))
+        throw new Error(translate('common.waitingForHost', 'Waiting for your computer…'))
       }
       const response = await sessionWorktreeNotesWrite.request(client, {
         worktree: `id:${worktreeId}`,
@@ -97,7 +97,7 @@ export function useMobileDiffReviewCommentActions(input: CommentActionsInput) {
         () => sessionWorktreeNotesWrite.interpret(response),
         translate(
           'session.useDiffReviewCommentActions.saveStateFailed',
-          'Failed to save review state'
+          'Couldn’t save review state'
         )
       )
       // A readable record without a note list means the host holds no notes.
@@ -130,7 +130,7 @@ export function useMobileDiffReviewCommentActions(input: CommentActionsInput) {
             throw new Error(
               translate(
                 'session.useDiffReviewCommentActions.saveStateFailed',
-                'Failed to save review state'
+                'Couldn’t save review state'
               )
             )
           }
@@ -148,7 +148,7 @@ export function useMobileDiffReviewCommentActions(input: CommentActionsInput) {
         setActionError(
           err instanceof Error
             ? err.message
-            : translate('session.useDiffReviewCommentActions.saveFailed', 'Failed to save review')
+            : translate('session.useDiffReviewCommentActions.saveFailed', 'Couldn’t save review')
         )
         throw err
       }

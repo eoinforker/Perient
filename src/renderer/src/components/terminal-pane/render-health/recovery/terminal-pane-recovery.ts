@@ -264,7 +264,7 @@ export async function requestTerminalPaneRecovery(request: RecoveryRequest): Pro
       notifyTerminalInputNotSent(request.tabId)
     }
   }
-  // Warn for routine successful daemon-death recovery; error would flood logs, while breadcrumbs carry diagnosis (STA-2373).
+  // Warn for routine successful daemon-death recovery; error would flood logs, while breadcrumbs carry diagnosis.
   console.warn(
     `[terminal] recovering pane tab ${request.tabId} · ${request.reason} with a live PTY (${request.ptyId ?? 'unbound'}); remounting to rebuild the renderer`
   )

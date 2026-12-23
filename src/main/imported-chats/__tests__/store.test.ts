@@ -14,7 +14,7 @@ describe('imported-chats store and archive security', () => {
   let storeDir: string
 
   beforeEach(async () => {
-    workDir = await mkdtemp(join(tmpdir(), 'perient-imported-chats-'))
+    workDir = await mkdtemp(join(tmpdir(), 'ceruden-imported-chats-'))
     storeDir = join(workDir, 'store')
   })
 

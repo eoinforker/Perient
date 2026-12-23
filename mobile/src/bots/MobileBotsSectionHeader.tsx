@@ -83,17 +83,27 @@ export function MobileBotsSectionHeader({
       <Plus size={HEADER_ICON_SIZE} color={colors.textSecondary} />
     </Pressable>
   ) : undefined
-  const summaryLabel = t(
-    'bots.section.summary',
-    '{{title}}, {{total}} bots, {{attention}} need you, {{unread}} unread, {{working}} working',
-    {
-      title: section.title,
-      total: preview.total,
-      attention: needsYou,
-      unread: preview.unread,
-      working: preview.working
-    }
-  )
+  const summaryLabel = [
+    section.title,
+    t('bots.section.countLabel', '{{count}} bots', {
+      count: preview.total,
+      defaultValue_one: '{{count}} bot'
+    }),
+    needsYou > 0
+      ? t('bots.section.needYouLabel', '{{count}} need you', {
+          count: needsYou,
+          defaultValue_one: '{{count}} needs you'
+        })
+      : null,
+    preview.unread > 0
+      ? t('bots.section.unreadLabel', '{{count}} unread', { count: preview.unread })
+      : null,
+    preview.working > 0
+      ? t('bots.section.workingLabel', '{{count}} working', { count: preview.working })
+      : null
+  ]
+    .filter(Boolean)
+    .join(', ')
   const loadingStatus = t('bots.section.loadingStatus', 'Loading bots…')
   const accessibilityLabel = loading
     ? count > 0

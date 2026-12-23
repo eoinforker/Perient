@@ -58,7 +58,7 @@ const repo = (id: string, extra: Partial<Repo> = {}): Repo => ({
   ...extra
 })
 
-// The desktop sidebar's rule (#64345): a shown folder project's row lists a hidden project's rows below it.
+// The desktop sidebar's rule: a shown folder project's row lists a hidden project's rows below it.
 describe('a hidden project nested under a folder project on the phone', () => {
   const underNotes = ['header notes', 'item notes-main', '  item app-feature', '  item app-main']
 

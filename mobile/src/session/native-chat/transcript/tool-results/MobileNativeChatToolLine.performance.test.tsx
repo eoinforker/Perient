@@ -1,4 +1,4 @@
-// STA-29643 & STA-29644 (#71165):
+// STA-29643 & STA-29644:
 // 1. Expanding a tool run must not mount hidden detail sheets (or their theme/locale store
 //    subscriptions) for closed steps or closed subagent rows.
 // 2. An open output sheet must read its host item once even as live sibling tool calls update
@@ -396,7 +396,7 @@ it('reads the host item once across live run updates while an output sheet is op
 
   expect(hostItemReadCount).toBe(1)
 
-  // Updating this same item's own output revision re-reads once and updates Copy + display (STA-29826).
+  // Updating this same item's own output revision re-reads once and updates Copy + display.
   currentHostOutput = REVISED_LONG_OUTPUT
   const revisedFirstCall: NativeChatMessage = {
     ...firstCall,

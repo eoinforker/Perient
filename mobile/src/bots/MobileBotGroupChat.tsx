@@ -162,7 +162,10 @@ export function MobileBotGroupChat() {
         title={keptName ?? t('bots.groups.group', 'Group')}
       />
       {state === 'connecting' || state === 'handshaking' ? (
-        <MobileStateView loading title={t('common.connectingToHost', 'Connecting to host…')} />
+        <MobileStateView
+          loading
+          title={t('common.connectingToHost', 'Connecting to your computer…')}
+        />
       ) : (
         <MobileOfflineState
           hostName={hostName}

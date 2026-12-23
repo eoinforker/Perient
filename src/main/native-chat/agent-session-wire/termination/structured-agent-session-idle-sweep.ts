@@ -2,6 +2,10 @@
 // preserving durable conversations for the next send.
 
 import { DEFAULT_NATIVE_CHAT_IDLE_STOP_MINUTES } from '../../../../shared/native-chat/settings/native-chat-idle-stop'
+import {
+  idleMsForMemoryLevel,
+  type SystemMemoryLevel
+} from '../../../../shared/memory/system-memory-level'
 import { isQueuedAgentJournalSubmission } from '../../../../shared/agent-session/requests/agent-session-queued-submission'
 import type { StructuredAgentSessionHostSession } from '../host/structured-agent-session-host-types'
 import type { AgentSessionIdleConfirmation } from '../providers/structured-agent-session-adapter'
@@ -47,11 +51,18 @@ export type StructuredAgentSessionIdleSweepDeps = {
   intervalMs?: number
   /** Read every tick so a settings change applies without a restart; null never stops a chat. */
   idleMs?: () => number | null
+  /** Shortens the window for a chat nobody has open while this computer is low on memory. */
+  memoryLevel?: () => SystemMemoryLevel
   /** A client is subscribed to the chat; an early release leaves it to the window. */
   viewed?: (sessionId: string) => boolean
   /** Optional periodic hook piggybacked on the sweep tick (e.g. daily quiet bot-chat close). */
   onTick?: (now: number) => Promise<void> | void
 }
+
+export type StructuredAgentSessionIdleSweepOptions = Pick<
+  StructuredAgentSessionIdleSweepDeps,
+  'intervalMs' | 'idleMs' | 'memoryLevel' | 'onTick'
+>
 
 export type StructuredAgentSessionChildWorkReads = {
   /** Ended-generation turns/prompts cannot retain children; null means no held conversation. */
@@ -107,10 +118,9 @@ export class StructuredAgentSessionIdleSweep {
     }
     this.running = true
     try {
-      const agentIdleMs = this.idleWindow()
       await Promise.allSettled(
         [...this.deps.sessions.keys()].map((sessionId) =>
-          this.sweepSession(sessionId, agentIdleMs).catch((error: unknown) =>
+          this.sweepSession(sessionId, this.idleWindow(sessionId)).catch((error: unknown) =>
             this.deps.logger.warn('an idle sweep step failed', {
               scope: 'idle-sweep',
               sessionId,
@@ -143,12 +153,15 @@ export class StructuredAgentSessionIdleSweep {
     }
   }
 
-  private idleWindow(): number | null {
-    return this.deps.idleMs ? this.deps.idleMs() : STRUCTURED_AGENT_SESSION_IDLE_MS
+  private idleWindow(sessionId: string): number | null {
+    const idleMs = this.deps.idleMs ? this.deps.idleMs() : STRUCTURED_AGENT_SESSION_IDLE_MS
+    return idleMs === null || !this.deps.memoryLevel || this.deps.viewed?.(sessionId)
+      ? idleMs
+      : idleMsForMemoryLevel(idleMs, this.deps.memoryLevel())
   }
 
   private releaseWindow(sessionId: string): 0 | null {
-    return this.idleWindow() === null || this.deps.viewed?.(sessionId) ? null : 0
+    return this.idleWindow(sessionId) === null || this.deps.viewed?.(sessionId) ? null : 0
   }
 
   /** Ask outside serialization so a slow provider never delays user actions; recheck before stopping. */
@@ -179,7 +192,7 @@ export class StructuredAgentSessionIdleSweep {
         // The answer can take seconds; a window changed meanwhile (to Never, say) still applies.
         await this.tickUnderSerialize(
           sessionId,
-          release ? release() : this.idleWindow(),
+          release ? release() : this.idleWindow(sessionId),
           unconfirmed,
           !!release,
           onlyAccountKey

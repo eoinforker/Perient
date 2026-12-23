@@ -19,10 +19,7 @@ import {
 import { cancelPendingSyncPresent } from './terminal-render-pause-release'
 export {
   createHiddenWebglReleaseHooks,
-  releaseHiddenWebglResources,
-  restoreWebglRendererAfterRelease,
-  shrinkHiddenWebglAtlasTextures,
-  suppressWebglRendererWhileReleased
+  shrinkHiddenWebglAtlasTextures
 } from './terminal-webgl-atlas-shrink'
 
 export const HIDDEN_WEBGL_CANVAS_RELEASE_DELAY_MS = 30_000

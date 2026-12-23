@@ -49,7 +49,7 @@ function seedPanes(tabIds: string[], visibilityState = 'hidden'): void {
     sleepAdmitted: async () => ({ admitted: true }),
     kill: async () => {}
   }
-  vi.stubGlobal('window', { api: { pty, ui: {} } })
+  vi.stubGlobal('window', { api: { pty, ui: {}, memory: { readSystemLevel: async () => 'none' } } })
   vi.stubGlobal('document', { visibilityState })
   const tabsByWorktree: AppState['tabsByWorktree'] = {}
   for (const id of tabIds) {

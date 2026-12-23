@@ -16,7 +16,6 @@ import { loadJournalRolloutConfig } from './journal-rollout-flag'
 import * as ownerHolds from './journal-sql-owner-holds'
 import * as ownerWorker from './journal-sql-owner-worker'
 
-export { JOURNAL_SQL_WRITER_IDLE_STOP_MS } from './journal-sql-owner-holds'
 export type JournalSqlOwnerOptions = ownerHolds.JournalSqlOwnerOptions
 export { JournalIndeterminateWriteError } from './journal-sql-owner-worker'
 

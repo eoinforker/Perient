@@ -87,7 +87,7 @@ describe('the mapped-drives IPC', () => {
     expect(answers).toEqual([{ letter: 'N', share: '\\\\nas\\projects' }])
   })
 
-  // STA-25539: a right-click on a D: workspace launched the PowerShell classifier without WSL.
+  // A right-click on a D: workspace launched the PowerShell classifier without WSL.
   it('runs no classifier for an unanswered letter on a machine without WSL', async () => {
     Object.defineProperty(process, 'platform', { value: 'win32' })
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: registration reads only these store methods

@@ -28,7 +28,6 @@ import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { getIntlLocale, translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
-export { getStatsPaneSearchEntries } from './stats-search'
 
 function formatDuration(ms: number): string {
   if (ms <= 0) {

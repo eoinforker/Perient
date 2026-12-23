@@ -38,7 +38,7 @@ const isDestinationEntry = (entry: Entry): entry is HomeDestinationId => entry !
 function saveOrder(order: readonly HomeDestinationId[]) {
   setHomeTabOrder(order, () => {
     Alert.alert(
-      translate('home.more.saveFailed', 'Could not save tab order. Previous order restored.')
+      translate('home.more.saveFailed', 'Couldn’t save tab order. Previous order restored.')
     )
   })
 }

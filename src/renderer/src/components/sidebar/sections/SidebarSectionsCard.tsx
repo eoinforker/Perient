@@ -1,9 +1,10 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import {
   selectOnboardingSettled,
+  selectOtherOneTimeTipShown,
   selectProactiveSurfaceBusy
 } from '@/store/onboarding/onboarding-settled-gate'
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
@@ -42,14 +43,22 @@ function useSidebarSectionsWelcomeDue(): boolean {
     ['worktreeCardsIntroChoice', 'worktreeCardsMinimalDisplayIntroOpen'],
     (s) => s.worktreeCardsIntroChoice !== null || s.worktreeCardsMinimalDisplayIntroOpen
   )
+  const otherTipShown = useAppStoreFields(
+    ['oneTimeTipThisSession', 'contextualToursStartedThisSession'],
+    (s) => selectOtherOneTimeTipShown(s, 'sidebar-sections')
+  )
   const sidebarOpen = useAppStoreKey('sidebarOpen')
+  // The card reaches past the sidebar, so over a page it would cover that page's toolbar.
+  const workspacesShown = useAppStoreKey('activeView', (view) => view === 'terminal')
   return (
     unanswered &&
     settled &&
     hasProjects &&
     sidebarOpen &&
+    workspacesShown &&
     !busy &&
     !cardNoteOpen &&
+    !otherTipShown &&
     !isPairedWebClientWindow()
   )
 }
@@ -58,6 +67,11 @@ export function SidebarSectionsCard(): React.JSX.Element | null {
   const t = useTranslate()
   const chooserOpen = useAppStoreKey('sidebarSectionsChooserOpen')
   const welcomeDue = useSidebarSectionsWelcomeDue()
+  useEffect(() => {
+    if (welcomeDue) {
+      appStoreActions.claimOneTimeTip('sidebar-sections')
+    }
+  }, [welcomeDue])
   if (chooserOpen) {
     return <SidebarSectionsChooser />
   }

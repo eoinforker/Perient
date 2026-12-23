@@ -242,7 +242,7 @@ export abstract class CerudenRuntimeWithTransitionGraphReloadToTerminalState ext
     return resolveKeyedFolderWorkspace(folderCatalogOf(this.store), selector, requiredHostId)
   }
 
-  /** Folder workspaces first, then Git worktrees; project-group folders have no repo row (STA-12562). Launching needs the folder on disk; teardown must not. */
+  /** Folder workspaces first, then Git worktrees; project-group folders have no repo row. Launching needs the folder on disk; teardown must not. */
   protected async resolveWorkspaceSelector(
     selector: string,
     options: WorkspaceSelectorOptions = {}

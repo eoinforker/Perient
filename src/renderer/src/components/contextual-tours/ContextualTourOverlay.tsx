@@ -422,5 +422,3 @@ export function ContextualTourOverlay(): JSX.Element | null {
     />
   )
 }
-
-export { getContextualTourCleanupOutcome } from './contextual-tour-overlay-measurement'

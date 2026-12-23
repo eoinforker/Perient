@@ -157,7 +157,6 @@ export const LegacyBotGroupSchema = lazyZodSchema(() =>
 export type BotGroupReplyMode = z.infer<typeof BotGroupReplyMode>
 export type BotGroupMember = z.infer<typeof BotGroupMemberSchema>
 export type BotGroupRemoteMember = z.infer<typeof BotGroupRemoteMemberSchema>
-export type BotGroupThread = z.infer<typeof BotGroupThreadSchema>
 export type BotGroup = z.infer<typeof BotGroupSchema>
 export type BotGroupLatest = z.infer<typeof BotGroupLatestSchema>
 export type BotGroupPeerScope = z.infer<typeof BotGroupPeerScopeSchema>

@@ -16,7 +16,6 @@ export {
   workspaceIdentityOf,
   type BotWindowClaim,
   type ClaimItemIdentity,
-  type ClaimKind,
   type GroupClaimReturnTo,
   type GroupWindowClaim,
   type ProjectIdentity,

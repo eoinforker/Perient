@@ -212,7 +212,7 @@ export function selectMobileTasksLinearWorkspace(
       setError(
         err instanceof Error
           ? err.message
-          : translate('tasks.filterPickers.switchWorkspaceFailed', 'Failed to switch workspace')
+          : translate('tasks.filterPickers.switchWorkspaceFailed', 'Couldn’t switch workspace')
       )
     })
 }

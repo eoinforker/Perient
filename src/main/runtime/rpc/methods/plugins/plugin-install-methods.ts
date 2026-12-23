@@ -39,7 +39,7 @@ import {
   type PluginInstallRpcServices
 } from './plugin-rpc-slots'
 
-export { setPluginInstallServicesForRpc, type PluginInstallRpcServices }
+export { setPluginInstallServicesForRpc }
 
 type ResolvedPluginInstallRpcServices = Omit<PluginInstallRpcServices, 'catalogs'> & {
   catalogs: PluginCliCatalogs

@@ -4,7 +4,7 @@ export const terminalCreateCopy = {
   forkUnavailable: (agentName: string) =>
     translate(
       'session.useTerminalCreateActions.forkUnavailableConnected',
-      'Open the {{agentName}} chat on a connected host and try again.',
+      'Open the {{agentName}} chat on a connected computer and try again.',
       { agentName }
     ),
   forkBusy: (agentName: string) =>
@@ -14,10 +14,10 @@ export const terminalCreateCopy = {
       { agentName }
     ),
   createFailed: () =>
-    translate('session.useTerminalCreateActions.createFailed', 'Failed to create terminal'),
+    translate('session.useTerminalCreateActions.createFailed', 'Couldn’t create terminal'),
   terminalTitle: () => translate('session.useTerminalCreateActions.terminalTitle', 'Terminal'),
   sendNotesFailed: () =>
-    translate('session.useTerminalCreateActions.sendNotesFailed', 'Failed to send notes'),
+    translate('session.useTerminalCreateActions.sendNotesFailed', 'Couldn’t send notes'),
   inputLocked: () =>
     translate(
       'session.useTerminalCreateActions.inputLocked',

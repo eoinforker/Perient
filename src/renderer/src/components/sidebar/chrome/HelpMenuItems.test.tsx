@@ -49,7 +49,7 @@ describe('HelpMenuItems', () => {
     openHelpLink.mockReset()
   })
 
-  it('links to Perient resources and omits Ceruden Discord and @ceruden_build links', () => {
+  it('links to Ceruden resources and omits Ceruden Discord and @ceruden_build links', () => {
     render(
       <HelpMenuItems
         milestones={null}
@@ -67,7 +67,7 @@ describe('HelpMenuItems', () => {
     fireEvent.click(screen.getByRole('button', { name: 'GitHub issues' }))
 
     expect(openHelpLink.mock.calls.map(([url]) => url)).toEqual([
-      'https://github.com/eoinforker/ceruden/blob/main/docs/PERIENT.md',
+      'https://ceruden.com/docs/',
       'https://github.com/eoinforker/ceruden/releases',
       'https://github.com/eoinforker/ceruden',
       'https://github.com/eoinforker/ceruden/issues'

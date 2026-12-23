@@ -7,7 +7,6 @@ import type {
 import { redactSecretLike } from '../crash-reporting/crash-report-redaction'
 import { englishTranslate, type CopyTranslate } from '../i18n/english-translate'
 
-export const BOT_MEMORY_UPDATED_NOTE = 'Memory updated'
 const PRESENTATION = 'bot-memory-updated'
 export const BotMemoryUpdatedNoteSchema = lazyZodSchema(() =>
   z.object({

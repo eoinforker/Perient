@@ -1,4 +1,4 @@
-// Install before React so app owners run in registration order ahead of pane capture listeners, independent of effect order (STA-11205).
+// Install before React so app owners run in registration order ahead of pane capture listeners, independent of effect order.
 
 type AppKeyEventType = 'keydown' | 'keyup'
 type AppKeyListener = (event: KeyboardEvent) => void

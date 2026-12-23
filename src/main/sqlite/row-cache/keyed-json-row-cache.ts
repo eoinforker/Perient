@@ -3,9 +3,7 @@ import * as RowPlan from './keyed-json-row-plan'
 export {
   parseKeyedJsonRows,
   type KeyedJsonRow,
-  type KeyedJsonRowCacheOptions,
-  type KeyedJsonRowLoad,
-  type KeyedJsonRowStreamedLoad
+  type KeyedJsonRowCacheOptions
 } from './keyed-json-row-plan'
 import SyncDatabase from '../sync-database'
 import * as VersionedDb from '../versioned-cache-database'

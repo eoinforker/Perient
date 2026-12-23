@@ -93,7 +93,10 @@ export function useMobileDiffReviewSnapshot(input: SnapshotInput) {
       if (!worktreeId) {
         setScreenState({
           kind: 'error',
-          message: translate('session.useDiffReviewController.missingWorktree', 'Missing worktree')
+          message: translate(
+            'session.useDiffReviewController.missingWorktree',
+            'This workspace is no longer on your computer'
+          )
         })
         return
       }
@@ -120,7 +123,7 @@ export function useMobileDiffReviewSnapshot(input: SnapshotInput) {
               message:
                 err instanceof Error
                   ? err.message
-                  : translate('session.useDiffReviewController.loadFailed', 'Unable to load review')
+                  : translate('session.useDiffReviewController.loadFailed', 'Couldn’t load review')
             })
           )
         }
@@ -129,7 +132,7 @@ export function useMobileDiffReviewSnapshot(input: SnapshotInput) {
         setScreenState(
           keepReady({
             kind: 'error',
-            message: translate('common.waitingForHost', 'Waiting for host…')
+            message: translate('common.waitingForHost', 'Waiting for your computer…')
           })
         )
         return

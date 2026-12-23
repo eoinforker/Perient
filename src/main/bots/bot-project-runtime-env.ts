@@ -1,5 +1,5 @@
 import type { Bot } from '../../shared/bot-types'
-import type { BotCapabilityPolicy } from '../../shared/perient/bots'
+import type { BotCapabilityPolicy } from '../../shared/bots/governance'
 import {
   resolveProjectRuntimeContext,
   type ProjectRuntimeContextStore,
@@ -7,7 +7,7 @@ import {
 } from '../runtime/project-context/project-runtime-context-resolver'
 import { withBotTurnDeadlineEnv, type BotTurnDeadlineOptions } from './ceruden-bot-governance'
 
-export { withBotTurnDeadlineEnv, type BotTurnDeadlineOptions }
+export { withBotTurnDeadlineEnv }
 
 export type BotProjectRuntimeEnvStore = Partial<ProjectRuntimeContextStore>
 

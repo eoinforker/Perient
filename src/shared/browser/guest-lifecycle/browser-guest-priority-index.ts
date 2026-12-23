@@ -5,6 +5,10 @@ export class BrowserGuestPriorityIndex<T> {
   private items: RankedGuest<T>[] = []
   private positions = new Map<string, number>()
 
+  get size(): number {
+    return this.positions.size
+  }
+
   peek(): RankedGuest<T> | undefined {
     return this.items[0]
   }

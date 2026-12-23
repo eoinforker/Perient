@@ -144,9 +144,6 @@
 @keyframes undim { 0%, 80% { opacity: 1; } }
 @keyframes merge { 0% { background: var(--leaf); } 40% { background: var(--leaf); transform: scale(0.95); } }
 @keyframes line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-@media (max-width: 1080px) {
-}
 @media (max-width: 860px) {
   .strip { flex-direction: column; height: auto; }
   .leg { flex: none; min-width: 0; height: 92px; }
@@ -168,7 +165,7 @@
   .notes-in { gap: 44px; }
 }
 @media (max-width: 680px) {
-  .feat-art, .feat-art .art { height: 330px; }
+  .feat-art { height: 330px; }
   .ask p { min-height: 60px; font-size: 18px; }
   .pick b { font-size: 16px; }
   .pick div { padding: 14px; }
@@ -199,4 +196,9 @@
   .reel { gap: 24px; margin-top: 38px; }
   .reel li { gap: 12px; padding-right: 34px; }
   .reel img { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 700px) {
+  .reel ul { justify-content: flex-start; gap: 16px 22px; }
+  .reel li { gap: 9px; padding-right: 0; font-size: 18px; }
+  .reel img { width: 24px; height: 24px; }
 }

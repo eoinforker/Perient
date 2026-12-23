@@ -126,42 +126,6 @@ export const getExperimentalSearchEntry = createLocalizedCatalog(
           )
         ]
       },
-      agentHibernation: {
-        title: translate(
-          'auto.components.settings.experimental.search.agentHibernation.title',
-          'Put idle agents to sleep'
-        ),
-        description: translate(
-          'auto.components.settings.experimental.search.agentHibernation.description',
-          'Stop idle background agent terminals. Supported sessions resume when reopened. Manually started agents may use current defaults.'
-        ),
-        keywords: [
-          ...translateSearchKeyword(
-            'auto.components.settings.experimental.search.0d24759f14',
-            'experimental'
-          ),
-          ...translateSearchKeyword(
-            'auto.components.settings.experimental.search.agentHibernation.agent',
-            'agent'
-          ),
-          ...translateSearchKeyword(
-            'auto.components.settings.experimental.search.agentHibernation.agents',
-            'agents'
-          ),
-          ...translateSearchKeyword(
-            'auto.components.settings.experimental.search.agentHibernation.sleep',
-            'sleep'
-          ),
-          ...translateSearchKeyword(
-            'auto.components.settings.experimental.search.agentHibernation.minutes',
-            'minutes'
-          ),
-          ...translateSearchKeyword(
-            'auto.components.settings.experimental.search.agentHibernation.terminal',
-            'terminal'
-          )
-        ]
-      },
       appRail: getAppRailSearchEntry(),
       activityCenter: getActivityCenterSearchEntry(),
       ephemeralVms: getEphemeralVmsSearchEntry(),

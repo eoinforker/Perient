@@ -130,10 +130,6 @@ export function verifyManagedTunnelServing(environment: KnownRuntimeEnvironment)
   return managedTunnels.verifyServing(environment)
 }
 
-export function disposeCerudendManagedTunnels(): void {
-  managedTunnels.dispose()
-}
-
 // System SSH forwards have independent processes and can outlive Ceruden.
 export function shutdownCerudendManagedTunnels(): Promise<void> {
   return managedTunnels.shutdown()

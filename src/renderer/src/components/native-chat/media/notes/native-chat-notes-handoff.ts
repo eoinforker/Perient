@@ -48,12 +48,7 @@ import {
   type NativeChatNotesOwnWrites
 } from './native-chat-notes-rollback'
 
-export {
-  NativeChatNotesBusyError,
-  NativeChatNotesTooLargeError,
-  takeOutNativeChatNotesHandOff,
-  type NativeChatNotesAdded
-}
+export { NativeChatNotesBusyError, takeOutNativeChatNotesHandOff }
 export { nativeChatNotesCloseErrorText } from './native-chat-notes-handoff-errors'
 
 /** One captured message box for a viewer: the exact draft scope and mounted element. */

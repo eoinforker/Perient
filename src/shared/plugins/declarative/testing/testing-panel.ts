@@ -25,7 +25,7 @@ import { createValueControls } from './testing-value-controls'
 import { createTestingPanelFacades } from './testing-panel-facades'
 import { seedPersisted } from './testing-persisted'
 
-export { stored, type StoredValue } from './testing-persisted'
+export { stored } from './testing-persisted'
 import { createPanelActions, type Target } from './testing-panel-actions'
 import { activeTab, visibleElements } from './testing-visibility'
 import { summarizeElements } from './testing-summary'

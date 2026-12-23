@@ -118,7 +118,7 @@ export async function resumeAiVaultSessionInTerminal(
   let terminalTab
   terminalTab = interpretOrThrowRefusalMessage(
     () => reviewTerminalCreateRun.interpret(created),
-    translate('session.aiVaultResumeLaunch.createFailed', 'Failed to create terminal')
+    translate('session.aiVaultResumeLaunch.createFailed', 'Couldn’t create terminal')
   )
   if (launchAtCreate) {
     return terminalTab
@@ -136,7 +136,7 @@ export async function resumeAiVaultSessionInTerminal(
   let accepted
   accepted = interpretOrThrowRefusalMessage(
     () => reviewTerminalSendRun.interpret(sent),
-    translate('session.aiVaultResumeLaunch.sendFailed', 'Failed to send resume command')
+    translate('session.aiVaultResumeLaunch.sendFailed', 'Couldn’t send resume command')
   )
   if (!accepted) {
     throw new Error(

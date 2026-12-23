@@ -38,7 +38,7 @@ export function createShutdownCheckpointPersist(
       try {
         deps.captureSleepingAgentSessions()
       } catch (error) {
-        // Continue with weaker live-origin records when quit capture fails; blocking stranded updates and forced quits lost more state (STA-5505).
+        // Continue with weaker live-origin records when quit capture fails; blocking stranded updates and forced quits lost more state.
         console.error('[app] Sleeping-agent quit capture failed; continuing checkpoint', error)
         recordRendererCrashBreadcrumb('renderer_shutdown_sleeping_capture_failed', {
           message: formatShutdownCheckpointFailureReason(error)

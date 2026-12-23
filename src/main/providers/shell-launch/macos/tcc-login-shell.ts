@@ -244,7 +244,7 @@ export async function probeMacosLoginSessionAlive(
   return outcome
 }
 
-/** login(1) reports its own status, losing shell exit codes/signals; wrapped outcomes must be unknown (STA-4536). */
+/** login(1) reports its own status, losing shell exit codes/signals; wrapped outcomes must be unknown. */
 export function hostReportsChildExitStatus(file: string): boolean {
   return file !== MACOS_LOGIN_PATH
 }

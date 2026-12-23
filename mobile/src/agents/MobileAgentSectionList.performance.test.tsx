@@ -1,4 +1,4 @@
-// Perf contract for the Agents tab's load order (#57198): the tab used to mount every row it
+// Perf contract for the Agents tab's load order: the tab used to mount every row it
 // held, 3,070 at owner scale, and re-render each one on the 30 s clock. Reverting the tab to mapping every
 // row fails the 55 and 80 counts; handing rows `now` again fails the tick count.
 // A spoken age frozen at mount fails the label check.
@@ -113,6 +113,7 @@ vi.mock('../home/tabs/MobileHomeTabComputer', () => ({
 }))
 vi.mock('../home/tabs/MobileHomeAgentsBottomBar', () => ({ MobileHomeAgentsBottomBar: () => null }))
 vi.mock('../home/tabs/MobileHomeTabEmpty', () => ({ MobileHomeTabEmpty: () => null }))
+vi.mock('../home/tabs/MobileHomeOffline', () => ({ MobileHomeOffline: () => null }))
 vi.mock('../components/feedback/MobileStateView', () => ({ MobileStateView: () => null }))
 vi.mock('../components/refresh/FoxRefreshStage', () => ({
   FoxRefreshStage: (props: { children: ReactNode }) => props.children

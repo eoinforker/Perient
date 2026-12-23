@@ -3,7 +3,7 @@ title: SSH worktrees
 description: Run coding agents and git worktrees on remote Linux, macOS, or Windows machines over SSH with managed Ceruden servers, port forwarding, and MFA support.
 ---
 
-import { Callout, ImagePlaceholder } from '@/components/docs/prose'
+import { Callout } from '@/components/docs/prose'
 
 Ceruden can drive agents on remote machines over SSH, useful for long-running builds, GPU boxes, or any environment where your laptop isn't the right place to run the work.
 
@@ -11,11 +11,6 @@ Ceruden can drive agents on remote machines over SSH, useful for long-running bu
   SSH is one way to put agents on remote compute. For local, self-hosted servers, and ephemeral VMs,
   see [Ways to run Ceruden](/docs/ways-to-run).
 </Callout>
-
-<ImagePlaceholder
-  src="/docs/videos/ssh-demo.mp4"
-  caption="SSH remote workspace: agents run on the remote host, the editor and diff stay local"
-/>
 
 ## Add an SSH target
 

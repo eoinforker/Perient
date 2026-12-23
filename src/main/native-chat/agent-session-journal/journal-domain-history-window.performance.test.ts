@@ -188,6 +188,9 @@ function buildToolHeavyJournal(
   return db
 }
 
+// These check rows read, not time; building the fixture alone nears 30 s on Windows runners.
+vi.setConfig({ testTimeout: 90_000 })
+
 describe('bounded initial history window, outline index, and indexed earlier-operations lookup', () => {
   // PR #54968: one reply lookup in a fresh operation window must not build a submission index.
   it.each([100, 1000])('short-circuits a fresh reply lookup with %i kept submissions', (count) => {

@@ -107,7 +107,7 @@ export function troubleshootCommonIssues(
         ),
         t(
           'diagnostics.troubleshootCommonIssues.retryHost',
-          'Go back to the host list and tap your host to retry.'
+          'Go back to your computers and tap one to retry.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.restartBothApps',
@@ -121,7 +121,7 @@ export function troubleshootCommonIssues(
       steps: [
         t(
           'diagnostics.troubleshootCommonIssues.keepTailscaleOn',
-          'Host addresses like 100.x.x.x or *.ts.net connect through Tailscale, keep it ON.'
+          'Addresses like 100.x.x.x or *.ts.net connect through Tailscale. Keep it on.'
         ),
         t(
           'diagnostics.troubleshootCommonIssues.restartTailscale',

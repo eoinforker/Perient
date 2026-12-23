@@ -5,7 +5,6 @@ import { keybindingMatchesAction } from '../../../../../shared/keybindings/match
 import type { KeybindingActionId } from '../../../../../shared/keybindings/types'
 
 export {
-  installEditorHistoryNavigationShortcut,
   installMonacoDiffHistoryBindings,
   installMonacoEditorHistoryBindings,
   registerDiffNavigationContexts

@@ -111,7 +111,7 @@ export async function generateMobilePrFields(
       success: false,
       error: refusedRpcMessageOrFallback(
         error,
-        translate('sourceControl.prCreateDraft.generateFailed', 'Failed to write a description')
+        translate('sourceControl.prCreateDraft.generateFailed', 'Couldn’t write a description')
       )
     }
   }

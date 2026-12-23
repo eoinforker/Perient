@@ -98,7 +98,7 @@ async function readDefaultBaseRef(
     throw new Error(
       refusedRpcMessageOrFallback(
         error,
-        translate('sourceControl.branchBaseRef.resolveFailed', 'Unable to resolve branch base')
+        translate('sourceControl.branchBaseRef.resolveFailed', 'Couldn’t resolve branch base')
       )
     )
   }

@@ -31,7 +31,7 @@ async function watchAbandonedRootFor(ms: number): Promise<number> {
   return vi.mocked(readWindowsProcessIdentityTableFresh).mock.calls.length
 }
 
-// PR #54295 (STA-21009): a root still ours, or one whose identity is unreadable, is checked by opening its one process; no full-table scan.
+// PR #54295: a root still ours, or one whose identity is unreadable, is checked by opening its one process; no full-table scan.
 it.each([
   ['still the bound process', BOUND_ROOT_CREATED_MS],
   ['unreadable', null]
@@ -41,7 +41,7 @@ it.each([
   expect(await watchAbandonedRootFor(TEN_MINUTES_MS)).toBe(0)
 })
 
-// PR #54295 (STA-21009): once the pid is reused, at most one scan per backed-off check (1 s doubling to 30 s).
+// PR #54295: once the pid is reused, at most one scan per backed-off check (1 s doubling to 30 s).
 it('scans once per backed-off check while an original child keeps the fence', async () => {
   vi.mocked(readWindowsProcessIdentityTableFresh).mockClear()
   vi.mocked(readWindowsProcessCreationTime).mockReturnValue(REUSED_PID_CREATED_MS)

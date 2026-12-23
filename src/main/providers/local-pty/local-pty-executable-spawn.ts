@@ -127,7 +127,7 @@ export type ShellSpawnParams = {
 export type ShellSpawnResult = {
   process: pty.IPty
   shellPath: string
-  /** False when a login wrapper reports its own status instead of the shell outcome (STA-4536). */
+  /** False when a login wrapper reports its own status instead of the shell outcome. */
   reportsChildExitStatus?: boolean
   /** Windows fallback embedded startup in argv; prevent duplicate stdin delivery. */
   startupCommandDeliveredInShellArgs?: boolean

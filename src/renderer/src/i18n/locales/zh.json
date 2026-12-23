@@ -799,12 +799,7 @@
         "modifierOnly": "请按下普通按键，而不只是修饰键",
         "invalidBindingValue": "请使用字符串、字符串数组、null 或 false",
         "stringArrayRequired": "请使用字符串数组",
-        "fileNotObject": "键绑定文件必须包含 JSON 对象",
-        "digitIndex": "请使用带修饰键的数字键 1–9，例如 Cmd+1 或 Ctrl+1",
-        "exampleChord": "请使用类似 Ctrl+Shift+P 或 Cmd+K 的快捷键",
-        "modOrPlatform": "请使用 Mod 或平台修饰键，不要同时使用两者",
-        "needModifier": "请至少包含一个修饰键",
-        "needNonModifier": "请按下按键，不要只按修饰键"
+        "fileNotObject": "键绑定文件必须包含 JSON 对象"
       },
       "diagnostics": {
         "sectionNotObject": "{{section}} 必须是对象",
@@ -815,18 +810,6 @@
         "conflictingOverrides": "有冲突的自定义快捷键已被忽略：{{actions}}",
         "readFailed": "无法读取键绑定文件：{{reason}}"
       },
-      "actions": {
-        "tab": {
-          "newAgentNamed": "新建 {{agent}} 标签页",
-          "newAgent": "新建智能体标签页(默认智能体)"
-        }
-      },
-      "filters": {
-        "all": "全部",
-        "modified": "已修改",
-        "conflicts": "冲突"
-      },
-      "conflict": "{{binding}} 与 {{titles}} 冲突",
       "dashboardOff": "仪表盘未启用",
       "groups": {
         "agents": "智能体",
@@ -1313,8 +1296,6 @@
         "undoTip": "将 MEMORY.md 恢复到此次整理之前的状态。主题文件和归档中的副本会保留",
         "undoAction": "撤销",
         "showAll": "显示全部（{{count}} 项）",
-        "everyDayAfterLine": "每天 {{time}} 之后",
-        "everySevenDaysAfterLine": "每 7 天 {{time}} 之后",
         "everyDay": "每天",
         "everySevenDays": "每 7 天",
         "subtitle": "有新聊天时整理记忆。",
@@ -1412,13 +1393,11 @@
         "notInstalled": "未安装 Ceruden"
       },
       "noGitHubBots": "GitHub 上还没有 bots",
-      "connectorPeopleCount": "{{count}} 人有访问权限",
       "whoCanAsk": "谁可以向 {{bot}} 提问",
       "addConnector": "添加连接器",
       "connectorRequests": "{{count}} 个请求",
       "connectorRequests_one": "{{count}} 个请求",
       "connectorRequests_other": "{{count}} 个请求",
-      "connectorOnlyYou": "仅你",
       "memorySource": "来自 {{source}}",
       "lookAround": {
         "firstLook": "首次巡视：{{time}}",
@@ -2882,20 +2861,6 @@
           "qoder_cn_label": "Qoder CLI 中国版",
           "minimax_code_label": "MiniMax Code",
           "reasonix_label": "Reasonix"
-        },
-        "skill": {
-          "cli": {
-            "prerequisite": {
-              "79371593b0": "Ceruden CLI 在 PATH 上尚不可见",
-              "e99d7dc36f": "Ceruden CLI注册需要注意",
-              "2db0bd7515": "Ceruden CLI 注册不可用",
-              "8d6eedf97e": "无法在 PATH 中注册 Ceruden CLI",
-              "0f116999f1": "在安装之前重新启动 shell 或将 Ceruden CLI 目录添加到 PATH",
-              "15cbedc3e3": "在运行智能体技能设置之前安装 Ceruden CLI",
-              "windowsPathUnknown": "Ceruden 无法检查你的 Windows 用户 PATH",
-              "refreshCliRegistration": "请刷新 CLI 注册状态后重试"
-            }
-          }
         }
       },
       "remotePairingCopy": {
@@ -2982,9 +2947,7 @@
             "label": {
               "eb052ab0f6": "Finder",
               "f2aa906c95": "文件资源管理器",
-              "8247848395": "文件管理器",
-              "85cc2c844c": "在 {{name}} 中打开",
-              "57b632c0bd": "在以下位置打开："
+              "8247848395": "文件管理器"
             }
           }
         }
@@ -3625,10 +3588,6 @@
           }
         }
       },
-      "agentSkillCliPrerequisite": {
-        "registrationToastDescription": "请批准系统提示，以便技能配置使用 Ceruden CLI 命令。",
-        "registrationToastTitle": "Ceruden 需要将其 CLI 注册到 PATH。"
-      },
       "clientCreationActionPolicy": {
         "floatingBrowserUnavailable": "托管浏览器标签页在网页客户端浮动工作区中不可用。",
         "localBrowserUnavailable": "网页客户端中的托管浏览器标签页必须由支持该功能的配对运行时创建。",
@@ -4150,8 +4109,6 @@
         "6ca6ff404e": "CERUDEN",
         "520304a067": "Ceruden 标志",
         "c1cf168479": "隐藏",
-        "00cee697c1": "在终端中运行\"gh auth login\"以连接你的 GitHub 账户",
-        "9f96d018b7": "GitHub CLI 未经过身份验证",
         "73e1ad4282": "Ceruden 使用 GitHub CLI (gh) 来显示 PR、议题和检查",
         "5beaef5f9e": "GitHub CLI 未安装",
         "b673e7cf1b": "Git 项目、源代码控制和工作区管理需要 Git",
@@ -4165,8 +4122,7 @@
         "moveUpWorkspace": "上移工作区",
         "moveDownWorkspace": "下移工作区",
         "installGit": "安装 Git",
-        "installGitHubCli": "安装 GitHub CLI",
-        "learnMore": "了解更多"
+        "installGitHubCli": "安装 GitHub CLI"
       },
       "LinearIssueMarkdownDescriptionEditor": {
         "d9c47069ef": "Markdown",
@@ -7790,7 +7746,6 @@
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",
           "ef410aa881": "远程路径",
-          "44637f43bd": "SSH 目标",
           "serverDescription": "选择 {{server}} 连接的 SSH 主机，并输入该主机上 Git 仓库的路径",
           "serverEmpty": "{{server}} 还没有 SSH 主机",
           "serverAddHost": "添加 SSH 主机",
@@ -8050,7 +8005,6 @@
           "b79b39d865": "删除项目",
           "removeDescriptionSsh": "此操作仅将 {{name}} 从 Ceruden 中移除，文件仍保留在 {{host}} 上, 重新添加该 SSH 主机即可恢复",
           "removeDescriptionLocal": "此操作仅将 {{name}} 从 Ceruden 中移除，文件仍保留在你的磁盘上",
-          "removeDescriptionVmRecipe": "这将从 Ceruden 中移除 {{name}}，其 VM 配方决定是否永久删除环境及其文件",
           "linkedWorkspaceWarning_other": "此项目中的 {{count}} 个工作区也将从 Ceruden 中移除",
           "openTerminalWarning_other": "此项目中打开的 {{count}} 个终端将被关闭",
           "linkedWorkspaceWarning_one": "此项目中的 {{count}} 个工作区也将从 Ceruden 中移除。",
@@ -8621,8 +8575,6 @@
             "create": {
               "state": {
                 "992cfbc44b": "为 {{value0}} 创建新工作树",
-                "3a70acd808": "在为 {{value0}} 创建工作区之前重新连接 SSH 目标",
-                "6d022563a8": "创建工作区之前重新连接 SSH 目标",
                 "62e71f2d5d": "为 {{value0}} 创建工作区"
               }
             }
@@ -8901,7 +8853,6 @@
           "runtimeHostProject": "{{hostName}} 上的项目"
         },
         "newExternalWorktreesInboxActions": {
-          "a11c2f6d89": "无法保持外部工作树隐藏，请重试",
           "b7e4d1a062": "无法导入外部工作树，请重试",
           "c94f0b3a15": "无法永久隐藏外部工作树，请重试"
         },
@@ -9232,9 +9183,6 @@
           "inProgress": "进行中",
           "inReview": "评审中",
           "done": "完成"
-        },
-        "workspaceKanbanStatusLane": {
-          "newWorkspaceInStatus": "在“{{status}}”中新建工作区"
         },
         "AddProjectMenu": {
           "changeProjectHost": "项目主机：{{host}}",
@@ -9844,15 +9792,6 @@
           "ca2219fe5e": "在右下角显示宠物。可通过状态栏宠物菜单更换、上传图片或隐藏。",
           "dd6f0a1d45": "宠物",
           "0e89a574ae": "右下角漂浮的动画宠物",
-          "agentHibernation": {
-            "copy": "在空闲一段时间后停止后台智能体终端。重新打开可恢复受支持的会话。Ceruden 启动的智能体保留启动选项，其他智能体可能使用当前默认值。实验性功能。",
-            "description": "在空闲一段时间后停止后台智能体终端。重新打开可恢复受支持的会话。",
-            "idleMinutesDescription": "后台智能体完成任务后等待的空闲时长。",
-            "idleMinutesLabel": "睡眠等待时间",
-            "idleMinutesSuffix": "分钟",
-            "title": "让空闲智能体休眠",
-            "toggleLabel": "切换智能体睡眠"
-          },
           "nativeChat": {
             "shellEnvNamesLabel": "从 shell 传递的变量",
             "shellEnvNamePlaceholder": "变量名",
@@ -10622,11 +10561,6 @@
           "6ef71985da": "无终点",
           "ed3e3f069d": "这会从 Ceruden 中移除已保存的服务器，不会更改新项目的默认主机",
           "d25f0688b1": "移除",
-          "9a91c4a0eb": "兼容",
-          "86ed75bec8": "更新服务器",
-          "62ac182a27": "更新客户端",
-          "c8791efc45": "状态不可用",
-          "5120beaac6": "正在检查…",
           "4b5c6d7e8f": "未报告任何功能",
           "hostModelCapabilityUnknown": "主机模型支持：正在检查服务器功能",
           "hostModelCapabilitySupported": "主机模型支持：就绪",
@@ -10901,20 +10835,14 @@
           "moreTargets": "另外 {{count}} 个"
         },
         "SshPane": {
-          "c0f1c80166": "未配置 SSH 目标",
           "f495689b82": "导入失败",
           "68c13b4589": "测试失败",
           "81d08bcddf": "连接成功",
           "a43de1d3ee": "断开连接失败",
           "e95d5ae10e": "连接失败",
           "c2a69510e3": "删除目标失败",
-          "a0237eb1ca": "目标已移除",
-          "2227ce47b6": "保存目标失败",
-          "f602009125": "目标已添加",
-          "b4ba0ce33d": "目标已更新",
           "4db9afce1c": "端口必须介于 1 和 65535 之间",
           "0e5aa04161": "需要主机或 SSH 配置别名",
-          "f1fc50dad2": "无法加载 SSH 目标",
           "0cda732f43": "连接测试失败",
           "syncedServerSingular": "已同步 {{count}} 台服务器",
           "syncedServerPlural": "已同步 {{count}} 台服务器",
@@ -10956,7 +10884,6 @@
           "remove": "移除…"
         },
         "SshTargetDestructiveActions": {
-          "3bb0cf0ee4": "这将删除目标并结束任何活动的远程终端",
           "bulkTitleSingular": "移除 {{count}} 个 SSH 主机？",
           "bulkTitlePlural": "移除 {{count}} 个 SSH 主机？",
           "bulkDescription": "在 Ceruden 所有选择器中隐藏这些主机。同步不会恢复它们。你的 ~/.ssh/config 保持不变。",
@@ -10965,8 +10892,7 @@
           "bulkConnectedSingular": "{{count}} 个主机已连接，其远程终端将被关闭",
           "bulkConnectedPlural": "{{count}} 个主机已连接，其远程终端将被关闭",
           "remove": "移除",
-          "removing": "正在删除",
-          "916f480036": "删除 SSH 目标"
+          "removing": "正在删除"
         },
         "SshTargetForm": {
           "fea9cb402e": "取消",
@@ -12013,15 +11939,6 @@
             "051203d37c": "宠物",
             "6b5a56ac35": "右下角漂浮的动画宠物",
             "87d99e634b": "宠物",
-            "agentHibernation": {
-              "agent": "智能体",
-              "agents": "智能体",
-              "description": "停止空闲的后台智能体终端。重新打开时恢复受支持的会话。手动启动的智能体可能使用当前默认值。",
-              "minutes": "分钟",
-              "sleep": "睡眠",
-              "terminal": "终端",
-              "title": "让空闲智能体休眠"
-            },
             "newWorktreeCardStyle": {
               "card": "卡片",
               "cards": "卡片",
@@ -12829,7 +12746,6 @@
             "237b391f7c": "联系",
             "8cb870b109": "测试",
             "7efd17e816": "SSH",
-            "96ca5d9a0b": "测试与 SSH 目标的连接",
             "2cd40ba0d0": "主机",
             "5220501141": "配置",
             "3b12e064a4": "导入",
@@ -12844,8 +12760,7 @@
             "74c6d90d78": "管理 SSH 主机",
             "53ae83cb55": "SSH 连接",
             "893c8717f2": "从 SSH 配置导入",
-            "50416e3809": "测试连接",
-            "004ef87a84": "添加 SSH 目标"
+            "50416e3809": "测试连接"
           }
         },
         "tasks": {
@@ -13252,10 +13167,7 @@
           "modeTitle": "防止电脑休眠",
           "modeDescriptionWindows": "智能体模式会在智能体工作时防止休眠。合盖后的行为由电源设置决定。",
           "modeDescriptionMac": "智能体模式会在智能体工作时防止空闲休眠。请保持开盖。",
-          "modeDescriptionDefault": "智能体模式会在智能体工作时防止休眠；若电源设置允许，合盖后也会保持唤醒。",
-          "lidNoteMac": "合盖仍会让此 Mac 进入休眠。",
-          "lidNoteWindows": "合盖行为遵循该设备的电源设置",
-          "lidNoteDefault": "若电源设置允许，Ceruden 会请求此设备在合盖后保持唤醒。"
+          "modeDescriptionDefault": "智能体模式会在智能体工作时防止休眠；若电源设置允许，合盖后也会保持唤醒。"
         },
         "AgentAwakeSetting": {
           "on": "开启",
@@ -16015,7 +15927,6 @@
             "286dbda4d6": "重试",
             "476b77745b": "更改基础参考",
             "ed34038d0d": "刷新分支比较",
-            "493f963029": "更改基本参考",
             "a9bf7c171a": "提交失败",
             "011f9713fc": "提交被阻止",
             "cc199ccc5f": "更多提交和远程操作",
@@ -16195,8 +16106,6 @@
             "compareBaseCommitsBehind_other": "落后 {{ref}} {{count}} 个提交",
             "branchFilesChangedVsBase_other": "与 {{ref}} 相比更改了 {{count}} 个文件",
             "noteCount_other": "{{count}} 条备注",
-            "comparingAgainstRef": "正在与 {{ref}} 比较",
-            "commitsAheadShort_other": "领先 {{count}} 个",
             "unresolvedConflictOfKind": "未解决的冲突（{{kind}}）",
             "unresolvedConflict": "未解决的冲突",
             "locallyResolvedConflictOfKind": "已在本地解决的冲突（{{kind}}）",
@@ -16273,7 +16182,6 @@
             "compareBaseCommitsBehind_one": "落后 {{ref}} {{count}} 个提交",
             "branchFilesChangedVsBase_one": "与 {{ref}} 相比更改了 {{count}} 个文件",
             "noteCount_one": "{{count}} 条备注",
-            "commitsAheadShort_one": "领先 {{count}} 个",
             "clearNotesFromWorkspace_one": "要清除此工作区中的 {{count}} 条备注吗？",
             "clearNotesFromFile_one": "要清除 {{path}} 中的 {{count}} 条备注吗？",
             "generateCommitFailed": "生成提交信息失败",
@@ -16889,12 +16797,6 @@
                   }
                 }
               },
-              "compare": {
-                "summary": {
-                  "commitsAhead_other": "领先 {{ref}} {{count}} 个提交",
-                  "commitsAhead_one": "领先 {{ref}} {{count}} 个提交"
-                }
-              },
               "conflict": {
                 "status": {
                   "cards": {
@@ -17422,15 +17324,6 @@
           "fetchIcon": "获取",
           "uploadTooLarge": "超过 256 KB",
           "options": "选项"
-        }
-      },
-      "pet": {
-        "pet": {
-          "models": {
-            "7433516faf": "格雷姆林",
-            "a84d5677ff": "OpenCode",
-            "2528586aa7": "克劳迪诺"
-          }
         }
       },
       "onboarding": {
@@ -17985,9 +17878,6 @@
           "FeatureWallModal": {
             "33dca8bbbe": "Ceruden 的一个简短的、逐个工作流程的浏览",
             "3567e147c8": "了解 Ceruden"
-          },
-          "FeatureWallPreview": {
-            "a666384798": "也在这个工作流程中"
           },
           "FeatureWallRail": {
             "69ea857689": "已完成",
@@ -20084,7 +19974,6 @@
         "AutomationsPage": {
           "295698292f": "重新运行",
           "0e110a3469": "执行",
-          "25060635c6": "添加",
           "d207ab4c25": "从模板开始",
           "15e0bfb13b": "删除",
           "f4612e3f78": "编辑",
@@ -20519,10 +20408,8 @@
       },
       "agent": {
         "AgentCombobox": {
-          "19522e25ee": "管理智能体",
           "986f946354": "空白终端",
           "579c768bde": "没有智能体符合你的搜索",
-          "48c6a5a9b4": "搜索智能体...",
           "9c6b59fe58": "设置为默认值",
           "1b0d6965fa": "当前默认值"
         },
@@ -21134,7 +21021,6 @@
         "activityMidReply": "回复进行中",
         "activitySubagentOne": "子智能体运行中：{{value0}}",
         "activityMonitorOne": "正在监控：{{value0}}",
-        "workspaceSelectedCount": "{{value0}}/{{value1}}",
         "collapseNode": "折叠 {{value0}}",
         "expandNode": "展开 {{value0}}",
         "activitySubagentCount_other": "{{count}} 个子智能体正在运行",
@@ -24343,7 +24229,6 @@
       "handOffToAnotherAgent": "交接给智能体",
       "untitledSession": "当前会话",
       "agent": "智能体",
-      "selectAgent": "选择智能体",
       "detectingAgents": "正在此工作区主机上检测智能体…",
       "detectionFailed": "无法检测此工作区主机上的智能体。",
       "noAgents": "未在此工作区主机上检测到已启用的智能体。",
@@ -25357,10 +25242,6 @@
       "hostUpdateRequired": "生成 Jira 标题需要较新版本的 Ceruden 服务器，请更新 Jira 连接的主机并重试",
       "generating": "正在生成标题，点击停止",
       "failed": "无法根据描述生成摘要"
-    },
-    "agentCombobox": {
-      "clearSelection": "清除智能体选择",
-      "startInTerminal": "在终端中启动 {{value0}}"
     },
     "newWorkspace": {
       "agentOptional": "智能体 [可选]",
@@ -30387,44 +30268,6 @@
       "ship": {
         "name": "借助 AI 交付",
         "description": "让 AI 为你准备提交和 PR 草稿"
-      }
-    },
-    "tiles": {
-      "tile01": {
-        "title": "并行工作区编排"
-      },
-      "tile02": {
-        "title": "Ghostty 级终端"
-      },
-      "tile03": {
-        "title": "原生集成 GitHub 与 Linear"
-      },
-      "tile04": {
-        "title": "支持的 CLI 智能体"
-      },
-      "tile05": {
-        "title": "内嵌浏览器 + 设计模式"
-      },
-      "tile06": {
-        "title": "远程工作区"
-      },
-      "tile07": {
-        "title": "Monaco 编辑器，拖给智能体"
-      },
-      "tile08": {
-        "title": "行内评审，反馈给智能体"
-      },
-      "tile09": {
-        "title": "Ceruden CLI"
-      },
-      "tile10": {
-        "title": "键盘优先"
-      },
-      "tile11": {
-        "title": "掌握用量与速率限制"
-      },
-      "tile12": {
-        "title": "PDF、图片、CSV、Markdown"
       }
     }
   },

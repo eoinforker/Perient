@@ -8,7 +8,7 @@ export const TERMINAL_CTRL_BACKSPACE_INPUT = '\x17'
 /** Windows cmd.exe echoes \x17 as ^W and treats \x08 (ConPTY Ctrl+VK_BACK) as backward-delete-word (#40325). */
 export const TERMINAL_WINDOWS_CMD_CTRL_BACKSPACE_INPUT = '\x08'
 
-/** ESC CR depends on Pi’s private Kitty-query result, which panes cannot observe. Armed modifyOtherKeys uses CSI 27;mod;13~ consistently in either state (STA-7701). */
+/** ESC CR depends on Pi’s private Kitty-query result, which panes cannot observe. Armed modifyOtherKeys uses CSI 27;mod;13~ consistently in either state. */
 export function encodeModifyOtherKeysEnter(
   modifyOtherKeys: number,
   modifier: 2 | 3

@@ -137,7 +137,7 @@ export function useMobileTasksProjectDetailLoading<
           setProjectRowDetailError(
             err instanceof Error
               ? err.message
-              : translate('tasks.itemDetail.loadFailed', 'Failed to load details')
+              : translate('tasks.itemDetail.loadFailed', 'Couldn’t load details')
           )
         }
       })
