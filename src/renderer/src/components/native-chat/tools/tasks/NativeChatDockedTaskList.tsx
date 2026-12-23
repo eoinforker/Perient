@@ -29,8 +29,8 @@ export function NativeChatDockedTaskList({
       : null
   }
   return (
-    <div className="shrink-0 px-3 pb-2 sm:px-4">
-      <div className="mx-auto w-full max-w-(--chat-content-max-width) overflow-hidden rounded-lg border border-border bg-muted/30">
+    <div className="native-chat-lane shrink-0 pb-2">
+      <div className="overflow-hidden rounded-lg border border-border bg-muted/30">
         <NativeChatTaskList list={list} presentation="composer" />
       </div>
     </div>

@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { MessageSquarePlus, SquareSplitVertical } from 'lucide-react'
+import { Columns2, MessageSquarePlus } from 'lucide-react'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -96,6 +96,7 @@ export function NativeChatPaneHeader({
     <div
       className="pane-title-bar z-20"
       data-chromeless=""
+      data-chat-header=""
       data-active-pane={focused ? '' : undefined}
       data-pane-title-surface={light ? 'light' : 'dark'}
       style={HEADER_STYLE}
@@ -149,7 +150,7 @@ export function NativeChatPaneHeader({
                 actions.onSplitRight()
               }}
             >
-              <SquareSplitVertical className="size-3" />
+              <Columns2 className="size-3" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={4}>

@@ -668,6 +668,28 @@
   opacity: 1;
 }
 
+/* A chat's own header sits under the tab strip, so its actions match the strip's icon buttons and end under its menu. */
+.pane-title-bar[data-chat-header] {
+  top: calc(var(--spacing) * 1.5);
+  padding-right: calc(var(--spacing) * 1.5);
+}
+
+.pane-title-bar[data-chat-header] .pane-title-split-trigger {
+  width: calc(var(--spacing) * 6);
+  color: var(--muted-foreground);
+}
+
+.pane-title-bar[data-chat-header]
+  .pane-title-split-trigger:is(:hover, :focus-visible, [data-state='open']) {
+  color: var(--foreground);
+}
+
+.pane-title-bar[data-chat-header] .pane-title-split-trigger svg {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  stroke-width: 2px;
+}
+
 /* A shown but unavailable action (pending, or its host needs an update) reads as dimmed. */
 .pane-title-bar[data-active-pane] .pane-title-split-trigger:disabled,
 .pane-title-bar:hover .pane-title-split-trigger:disabled,

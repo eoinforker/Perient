@@ -145,10 +145,13 @@ export function NativeChatTurnActivityLine({
       </div>
     )
   }
+  // The turn bar above already says "Working for…", so plain work is the spinner alone.
   const labelClassName =
-    resolved.source === 'retry'
-      ? 'min-w-0 truncate tabular-nums text-chat-foreground'
-      : 'min-w-0 truncate text-chat-foreground'
+    resolved.source === 'status' && resolved.key === 'working'
+      ? 'sr-only'
+      : resolved.source === 'retry'
+        ? 'min-w-0 truncate tabular-nums text-chat-foreground'
+        : 'min-w-0 truncate text-chat-foreground'
   return (
     <Collapsible open={open} onOpenChange={disclosure.setOpen}>
       {/* Keep one live region so label changes announce; overlay its trigger and place reasoning outside it. */}

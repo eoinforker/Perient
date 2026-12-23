@@ -58,9 +58,9 @@ function UserMessageMeta({
 }): React.JSX.Element {
   return (
     <div
-      // Hover-only, so find skips it.
+      // Hover-only, so find skips it, and half of it sits in the row gap rather than doubling it.
       data-native-chat-find-skip
-      className={cn('mt-0.5 flex h-6 select-none items-center gap-1', USER_META_REVEAL)}
+      className={cn('mt-0.5 last:-mb-3 flex h-6 select-none items-center gap-1', USER_META_REVEAL)}
     >
       {markdown ? <NativeChatCopyButton text={markdown} /> : null}
       {markdown && replyable ? (

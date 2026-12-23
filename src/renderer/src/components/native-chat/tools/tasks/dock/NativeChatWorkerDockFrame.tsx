@@ -49,9 +49,8 @@ export function NativeChatWorkerDockFrame({
     <GestureContext.Provider value={held}>
       <div
         data-native-chat-worker-dock=""
-        // Capped like the message box: its content, not its padding, is the chat's column width.
         className={cn(
-          'relative mx-auto w-full max-w-[calc(var(--chat-content-max-width)+var(--spacing)*6)] shrink-0 px-3 sm:max-w-[calc(var(--chat-content-max-width)+var(--spacing)*8)] sm:px-4 [&:not(:has([data-native-chat-background-tasks],[data-native-chat-worker-approvals]))]:hidden',
+          'native-chat-lane relative shrink-0 [&:not(:has([data-native-chat-background-tasks],[data-native-chat-worker-approvals]))]:hidden',
           overlay ? 'z-20' : 'pt-2'
         )}
         onPointerDownCapture={(event) => {
