@@ -6,6 +6,7 @@ import {
   watchContextualTourFloatingPosition,
   type ContextualTourFloatingPosition
 } from '@/components/contextual-tours/contextual-tour-floating-position'
+import { cn } from '@/lib/class-names'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 
 // Below this much room right of the sidebar the note drops under the first row instead of clipping.
@@ -14,10 +15,17 @@ const MAX_WIDTH = 332
 // Matches the floating helper's gap and collision padding.
 const SIDE_GAP = 12
 const VIEWPORT_PADDING = 12
+const MIN_IN_LIST_WIDTH = 200
 
 type Layout = { side: 'right' | 'bottom'; width: number }
 
-function measureLayout(anchor: HTMLElement): Layout {
+function measureLayout(anchor: HTMLElement, inList: boolean): Layout {
+  if (inList) {
+    return {
+      side: 'bottom',
+      width: Math.max(MIN_IN_LIST_WIDTH, anchor.offsetWidth)
+    }
+  }
   const room =
     window.innerWidth - anchor.getBoundingClientRect().right - SIDE_GAP - VIEWPORT_PADDING
   return room >= MIN_SIDE_WIDTH
@@ -26,14 +34,14 @@ function measureLayout(anchor: HTMLElement): Layout {
 }
 
 /** Re-measures as the sidebar or window resizes; observers live only while the note is open. */
-function useAnchorLayout(anchor: HTMLElement | null): Layout | null {
+function useAnchorLayout(anchor: HTMLElement | null, inList: boolean): Layout | null {
   const [layout, setLayout] = useState<Layout | null>(null)
   useLayoutEffect(() => {
     if (!anchor) {
       return
     }
     const measure = (): void => {
-      const next = measureLayout(anchor)
+      const next = measureLayout(anchor, inList)
       setLayout((prev) =>
         prev && prev.side === next.side && prev.width === next.width ? prev : next
       )
@@ -46,7 +54,7 @@ function useAnchorLayout(anchor: HTMLElement | null): Layout | null {
       observer.disconnect()
       window.removeEventListener('resize', measure)
     }
-  }, [anchor])
+  }, [anchor, inList])
   return layout
 }
 
@@ -165,19 +173,22 @@ export function WorktreeCardsIntroPanel({
   labelledBy,
   onEscape,
   besideList = false,
+  inList = false,
   children
 }: {
   labelledBy: string
   onEscape: () => void
   /** Points at the top of the list itself instead of a card. */
   besideList?: boolean
+  /** Stays inside the sidebar, so it never covers a terminal or file. */
+  inList?: boolean
   children: React.ReactNode
 }): React.JSX.Element {
   const portalContainer = usePortalContainer()
   const [band, setBand] = useState<HTMLDivElement | null>(null)
   const cardTarget = useCardTarget(besideList ? null : band)
   const anchor = besideList ? band : cardTarget
-  const layout = useAnchorLayout(anchor)
+  const layout = useAnchorLayout(anchor, inList)
   const panelRef = useRef<HTMLElement | null>(null)
   const arrowRef = useRef<SVGSVGElement | null>(null)
   const [position, setPosition] = useState<ContextualTourFloatingPosition | null>(null)
@@ -278,7 +289,14 @@ export function WorktreeCardsIntroPanel({
     <>
       {/* Why an overlay band: fallback anchor before any card row mounts, without adding a row to the list. */}
       <div aria-hidden="true" className="relative h-0 shrink-0">
-        <div ref={setBand} className="pointer-events-none absolute inset-x-0 top-0 h-14" />
+        <div
+          ref={setBand}
+          // Inset by the viewport padding, or the placement helper flips the note over the terminal.
+          className={cn(
+            'pointer-events-none absolute top-0 h-14',
+            inList ? 'inset-x-3' : 'inset-x-0'
+          )}
+        />
       </div>
       {createPortal(panel, portalContainer ?? document.body)}
     </>
