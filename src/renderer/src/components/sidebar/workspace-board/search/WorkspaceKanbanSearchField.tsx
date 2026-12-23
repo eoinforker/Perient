@@ -97,8 +97,8 @@ export default function WorkspaceKanbanSearchField({
   }, [isFiltering, matchCount, totalCount, tooLargeMessage])
 
   return (
-    <div className="relative flex min-w-0 max-w-xs flex-1 items-center">
-      <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+    <div className="relative flex w-56 min-w-0 shrink items-center">
+      <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
       <Input
         ref={inputRef}
         value={query}
@@ -111,7 +111,9 @@ export default function WorkspaceKanbanSearchField({
           'Search workspaces'
         )}
         aria-invalid={isTooLarge || undefined}
-        className="h-7 border-worktree-sidebar-border bg-background pl-7 text-xs"
+        density="compact"
+        surface="background"
+        inset="leadingIcon"
         style={hasText ? { paddingRight: overlayReserve(badgeText) } : undefined}
         onChange={(event) => onQueryChange(event.target.value)}
         onKeyDown={(event) => {
@@ -128,7 +130,7 @@ export default function WorkspaceKanbanSearchField({
         }}
       />
       {hasText ? (
-        <div className="absolute right-1 flex items-center gap-0.5">
+        <div className="absolute right-0.5 flex items-center gap-0.5">
           {/* Identify discarded queries because unchanged results otherwise look like a successful match-all search. */}
           {tooLargeLabel ? (
             <span

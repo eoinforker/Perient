@@ -1,7 +1,9 @@
 import React from 'react'
 import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { SheetDescription, SheetTitle } from '@/components/ui/sheet'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { RailPageBand, RailPageCount } from '@/components/rail-page/RailPageHeader'
 import type { WorkspaceStatusDefinition } from '../../../../../../shared/worktree/types'
 import SidebarFilter from '../../worktree-list/controls/SidebarFilter'
 import WorkspaceKanbanSearchField from '../search/WorkspaceKanbanSearchField'
@@ -53,50 +55,42 @@ export default function WorkspaceKanbanDrawerHeader({
 }: WorkspaceKanbanDrawerHeaderProps): React.JSX.Element {
   const t = useTranslate()
   return (
-    <>
-      <SheetHeader className="border-b border-worktree-sidebar-border px-4 py-3 pr-32">
-        {/* SheetTitle renders the aria-labelledby h2; the input must be its sibling for valid markup. */}
-        <div className="flex items-center gap-2">
-          <SheetTitle className="flex shrink-0 items-center gap-2 text-sm">
-            <span>
-              {t(
-                'auto.components.sidebar.WorkspaceKanbanDrawerHeader.c6a77ab0f4',
-                'Workspace board'
-              )}
-            </span>
-            {selectedCount > 1 ? (
-              <span className="rounded-full bg-worktree-sidebar-accent px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
-                {t(
-                  'auto.components.sidebar.WorkspaceKanbanDrawerHeader.selectedCount',
-                  '{{count}} selected',
-                  { count: selectedCount, defaultValue_one: '{{count}} selected' }
-                )}
-              </span>
-            ) : null}
-          </SheetTitle>
-          <WorkspaceKanbanSearchField
-            query={query}
-            isFiltering={isFiltering}
-            isTooLarge={isTooLarge}
-            matchCount={matchCount}
-            totalCount={totalCount}
-            onQueryChange={onQueryChange}
-            onClear={onClearQuery}
-            onClose={onClose}
+    <RailPageBand className="[--rail-page-gutter:24px] pr-[max(24px,calc(var(--window-controls-width,0px)+8px-var(--workspace-board-controls-clearance)))]">
+      <div className="flex min-w-0 flex-1 items-center gap-2.5">
+        <SheetTitle className="truncate text-[15px] font-semibold tracking-tight">
+          {t('auto.components.sidebar.WorkspaceKanbanDrawerHeader.c6a77ab0f4', 'Workspace board')}
+        </SheetTitle>
+        {selectedCount > 1 ? (
+          <RailPageCount
+            value={t(
+              'auto.components.sidebar.WorkspaceKanbanDrawerHeader.selectedCount',
+              '{{count}} selected',
+              { count: selectedCount, defaultValue_one: '{{count}} selected' }
+            )}
           />
-        </div>
+        ) : null}
         <SheetDescription className="sr-only">
           {t(
             'auto.components.sidebar.WorkspaceKanbanDrawerHeader.e1a34450fc',
             'Organize workspaces by status and open workspace cards.'
           )}
         </SheetDescription>
-      </SheetHeader>
-
-      <div className="absolute right-3 top-2.5 flex items-center gap-1">
+      </div>
+      <div className="flex min-w-0 items-center gap-1.5">
+        <WorkspaceKanbanSearchField
+          query={query}
+          isFiltering={isFiltering}
+          isTooLarge={isTooLarge}
+          matchCount={matchCount}
+          totalCount={totalCount}
+          onQueryChange={onQueryChange}
+          onClear={onClearQuery}
+          onClose={onClose}
+        />
         <SidebarFilter
           preserveWorkspaceBoardOpen
-          tooltipSide="top"
+          triggerSize="icon-toolbar"
+          tooltipSide="bottom"
           contentSide="bottom"
           onMenuOpenChange={onFilterMenuOpenChange}
         />
@@ -111,15 +105,26 @@ export default function WorkspaceKanbanDrawerHeader({
           onRemoveStatus={onRemoveStatus}
           onAddStatus={onAddStatus}
         />
-        <Button
-          variant="ghost"
-          size="icon-xs"
-          aria-label={t('auto.components.sidebar.WorkspaceKanbanDrawerHeader.f369f5c5a3', 'Close')}
-          onClick={onClose}
-        >
-          <X className="size-3.5" />
-        </Button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-toolbar"
+              aria-label={t(
+                'auto.components.sidebar.WorkspaceKanbanDrawerHeader.f369f5c5a3',
+                'Close'
+              )}
+              onClick={onClose}
+            >
+              <X className="size-4" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={6}>
+            {t('auto.components.skills.SkillsPage.closeTooltip', 'Close · Esc')}
+          </TooltipContent>
+        </Tooltip>
       </div>
-    </>
+    </RailPageBand>
   )
 }

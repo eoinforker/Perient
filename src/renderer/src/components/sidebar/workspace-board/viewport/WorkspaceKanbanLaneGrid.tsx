@@ -16,12 +16,12 @@ import type {
 } from '../../../../../../shared/worktree/types'
 import type { WorkspaceKanbanLaneView } from '../search/workspace-kanban-search'
 import { extractPinnedVirtualRange } from '@/lib/list-interaction/pinned-virtual-range'
+import { WORKSPACE_BOARD_LANE_GAP } from './use-fitted-board-column-width'
 import WorkspaceKanbanStatusLane from './WorkspaceKanbanStatusLane'
 
 // Reuse empty lane arrays so unrelated renders preserve memoization.
 const EMPTY_LANE_ITEMS: readonly Worktree[] = []
 const EMPTY_RENDERED_LANE_IDS: ReadonlySet<WorkspaceStatus> = new Set()
-const WORKSPACE_BOARD_LANE_GAP = 12
 const WORKSPACE_BOARD_LANE_OVERSCAN = 1
 
 type WorkspaceKanbanLaneGridProps = {

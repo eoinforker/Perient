@@ -1,4 +1,5 @@
 import React from 'react'
+import { useComposedRefs } from 'radix-ui/internal'
 import WorkspaceKanbanAreaSelectionOverlay from '../selection/WorkspaceKanbanAreaSelectionOverlay'
 import WorkspaceKanbanDrawerHeader from './WorkspaceKanbanDrawerHeader'
 import WorkspaceKanbanLaneGrid from '../viewport/WorkspaceKanbanLaneGrid'
@@ -23,11 +24,16 @@ type WorkspaceKanbanDrawerViewProps = {
   sidebarOpen: boolean
   sidebarWidth: number
   statusBarVisible: boolean
+  trackLaneScroller: (element: HTMLElement | null) => (() => void) | undefined
 }
 
 export default function WorkspaceKanbanDrawerView(
   props: WorkspaceKanbanDrawerViewProps
 ): React.JSX.Element {
+  const laneScrollerRef = useComposedRefs(
+    props.laneGridProps.laneScrollerRef,
+    props.trackLaneScroller
+  )
   return (
     <WorkspaceKanbanSheet
       boardRef={props.boardRef}
@@ -43,7 +49,7 @@ export default function WorkspaceKanbanDrawerView(
       <WorkspaceKanbanDrawerHeader {...props.headerProps} />
       <div
         ref={props.boardRef}
-        className="relative flex min-h-0 flex-1 flex-col overflow-hidden p-3"
+        className="relative flex min-h-0 flex-1 flex-col overflow-hidden px-6 py-4"
         data-workspace-board-selection-surface=""
         onPointerDownCapture={props.onCardPointerDownCapture}
         onPointerDown={props.onAreaSelectionPointerDown}
@@ -59,7 +65,7 @@ export default function WorkspaceKanbanDrawerView(
           onDragLeave={props.onPinDragLeave}
         />
         <div
-          ref={props.laneGridProps.laneScrollerRef}
+          ref={laneScrollerRef}
           className="min-h-0 flex-1 overflow-x-auto overflow-y-hidden scrollbar-sleek"
         >
           <WorkspaceKanbanLaneGrid {...props.laneGridProps} />
