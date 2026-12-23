@@ -250,11 +250,11 @@ function PhoneSideWall({
 const stylesSheet = themedStyleSheet((colors) => ({
   notice: {
     flex: 1,
-    backgroundColor: colors.bgBase
+    backgroundColor: colors.groupedPage
   },
   container: {
     flex: 1,
-    backgroundColor: colors.bgBase,
+    backgroundColor: colors.groupedPage,
     justifyContent: 'center',
     paddingHorizontal: spacing.lg
   },

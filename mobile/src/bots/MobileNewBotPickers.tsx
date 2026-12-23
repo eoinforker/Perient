@@ -39,7 +39,7 @@ export function NewBotPicture(props: { avatar: MobileBotAvatarSource; onShuffle:
       <Pressable
         style={({ pressed }) => [styles.shuffle, pressed && styles.pressed]}
         onPress={props.onShuffle}
-        hitSlop={8}
+        hitSlop={11}
         accessibilityRole="button"
         accessibilityLabel={t('bots.new.shuffle', 'Another picture')}
       >
@@ -183,7 +183,7 @@ export function NewBotComputerSheet(props: {
       actions={props.computers.map((computer) => ({
         id: computer.id,
         label: computer.label,
-        renderIcon: () => <HostKindIcon hostId={computer.hostId} size={16} />,
+        renderIcon: () => <HostKindIcon hostId={computer.hostId} size={18} />,
         checked: computer.id === props.chosen,
         disabled: computer.refusal !== undefined,
         ...(computer.refusal ? { hint: computer.refusal } : {}),
@@ -211,7 +211,7 @@ export function NewBotAgentSheet(props: {
       actions={props.agents.map((agent) => ({
         id: agent,
         label: botAgentLabel(agent),
-        renderIcon: () => <MobileAgentIcon agentId={agent} size={16} />,
+        renderIcon: () => <MobileAgentIcon agentId={agent} size={18} />,
         checked: agent === props.chosen,
         onPress: () => props.onPick(agent)
       }))}

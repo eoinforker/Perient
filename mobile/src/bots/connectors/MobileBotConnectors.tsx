@@ -278,7 +278,8 @@ function ConnectorsPage(
           {rows}
           <ListRow
             key="add"
-            leading={<Plus size={18} color={colors.textMuted} />}
+            accent
+            leading={<Plus size={18} color={colors.accentBlue} />}
             title={t('settings.bots.addConnector', 'Add a connector')}
             onPress={() => setPage({ kind: 'add' })}
           />

@@ -266,6 +266,7 @@ function PairConfirmContent({
   return (
     <View ref={setPairConfirmRootRef} style={[styles.container, { paddingTop: insets.top }]}>
       <NavBar
+        grouped
         leading={
           <NavBarButton
             icon={ChevronLeft}
@@ -282,7 +283,7 @@ function PairConfirmContent({
 const stylesSheet = themedStyleSheet((colors) => ({
   container: {
     flex: 1,
-    backgroundColor: colors.bgBase
+    backgroundColor: colors.groupedPage
   },
   scrollFill: { flexGrow: 1 },
   foot: {

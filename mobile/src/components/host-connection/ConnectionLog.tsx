@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native'
 import type { ConnectionLogEntry } from '../../diagnostics/connection/connection-log-types'
-import { radii, spacing, typography, type MobilePalette } from '../../theme/mobile-theme'
+import { radii, spacing, type, typography, type MobilePalette } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 
@@ -111,11 +111,8 @@ const stylesSheet = themedStyleSheet((colors) => ({
     flex: 1
   },
   title: {
-    fontSize: typography.metaSize,
-    fontFamily: typography.monoFamily,
-    color: colors.textMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 1,
+    ...type.sectionHeader,
+    color: colors.textSecondary,
     marginBottom: spacing.xs
   },
   boundedScroll: {

@@ -113,7 +113,7 @@ function InviteSheetContent({
                   key={fact}
                   title={fact}
                   wrapTitle
-                  leading={<Icon size={17} strokeWidth={2} color={colors.textSecondary} />}
+                  leading={<Icon size={18} strokeWidth={2} color={colors.textSecondary} />}
                 />
               )
             })}

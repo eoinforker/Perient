@@ -25,5 +25,5 @@ export default function NotFoundRoute() {
 }
 
 const stylesSheet = themedStyleSheet((colors) => ({
-  root: { flex: 1, backgroundColor: colors.bgBase }
+  root: { flex: 1, backgroundColor: colors.groupedPage }
 }))

@@ -121,7 +121,7 @@ function CopyRow(props: { label: string; text: string }) {
   return (
     <ListRow
       key="copy"
-      leading={<Copy size={16} color={colors.textSecondary} />}
+      leading={<Copy size={18} color={colors.textSecondary} />}
       title={copied ? t('accounts.hostSignIn.copied', 'Copied') : props.label}
       onPress={() =>
         void clipboard.writeText(props.text).then(

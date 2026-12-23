@@ -280,7 +280,8 @@ export function MobileBotAutomationsTab(props: {
                 <ListRow
                   key="new"
                   title={t('bots.automations.newAutomation', 'New automation')}
-                  leading={<Plus {...KIND_GLYPH} color={colors.textSecondary} />}
+                  accent
+                  leading={<Plus {...KIND_GLYPH} color={colors.accentBlue} />}
                   onPress={props.onNewAutomation}
                 />
               ]

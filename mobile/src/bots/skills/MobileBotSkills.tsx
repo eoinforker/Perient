@@ -291,7 +291,8 @@ export function MobileBotSkillsPage(
             ) : null
           })}
           <ListRow
-            leading={<Plus size={18} color={colors.textPrimary} strokeWidth={2} />}
+            accent
+            leading={<Plus size={18} color={colors.accentBlue} />}
             title={t('bots.skills.link', 'Link a project')}
             disabled={!props.online}
             onPress={() => setLinking(true)}
