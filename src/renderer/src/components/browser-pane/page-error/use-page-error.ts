@@ -114,9 +114,8 @@ export function usePageError(
         }
       } catch {
         // The page is between documents; the next look settles it.
-      } finally {
-        reading = false
       }
+      reading = false
     }
     const stop = installWindowVisibilityInterval({
       run: () => void check(),

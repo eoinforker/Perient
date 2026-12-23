@@ -7,8 +7,8 @@ import { resolveElementSource } from './resolve-element-source'
 const MAX_STACKS = 6
 const MAX_STACK_LENGTH = 4_000
 
-function readSourceStacks(raw: unknown): string[] {
-  if (!raw || typeof raw !== 'object' || !('sourceStacks' in raw)) {
+function readSourceStacks(raw: object): string[] {
+  if (!('sourceStacks' in raw)) {
     return []
   }
   return Array.isArray(raw.sourceStacks)
@@ -26,8 +26,11 @@ export async function clampGrabPayloadWithSource(
 ): Promise<BrowserGrabPayload | null> {
   const documentUrl = readDocPreviewGuestDocumentUrl(guest)
   const payload = clampGrabPayload(raw, documentUrl)
+  if (!payload || payload.target.sourceFile || !raw || typeof raw !== 'object') {
+    return payload
+  }
   const stacks = readSourceStacks(raw)
-  if (!payload || payload.target.sourceFile || stacks.length === 0 || guest.isDestroyed()) {
+  if (stacks.length === 0 || guest.isDestroyed()) {
     return payload
   }
   const { session } = guest
@@ -35,9 +38,6 @@ export async function clampGrabPayloadWithSource(
     session.fetch(url, init)
   )
   return sourceFile
-    ? clampGrabPayload(
-        { ...(raw as object), target: { ...payload.target, sourceFile } },
-        documentUrl
-      )
+    ? clampGrabPayload({ ...raw, target: { ...payload.target, sourceFile } }, documentUrl)
     : payload
 }
