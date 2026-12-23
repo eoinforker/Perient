@@ -120,6 +120,7 @@ export const browserGuestRegistrationAndDownloadsApi = {
     reapplyOnLoad?: boolean
   }): Promise<boolean> => ipcRenderer.invoke('browser:setViewportOverride', args),
   capturePageAtSize: (args) => ipcRenderer.invoke('browser:capturePageAtSize', args),
+  readPageLook: (args) => ipcRenderer.invoke('browser:readPageLook', args),
   setPageAudioMuted: (args: BrowserPageAudioMuteArgs): Promise<boolean> =>
     ipcRenderer.invoke('browser:setPageAudioMuted', args),
   reportViewportScrollState: (args: {

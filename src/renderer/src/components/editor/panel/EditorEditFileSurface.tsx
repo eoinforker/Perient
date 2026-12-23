@@ -1,7 +1,9 @@
 import { useMemo } from 'react'
+import { isLookFile } from '../../../../../shared/browser/saved-look/look-path'
 import { useTranslate } from '@/i18n/use-translate'
 import type { MarkdownViewMode, OpenFile } from '@/store/slices/editor/types/open-file'
 import type { PendingEditorReveal } from '@/store/slices/editor/types/pending-editor-reveal'
+import { matchesPendingEditorReveal } from './matches-pending-editor-reveal'
 import type { GitDiffResult } from '../../../../../shared/git/diff/git-diff-compare-types'
 import type { GitStatusEntry } from '../../../../../shared/git/status/git-status-types'
 import { ChangesModeView } from './ChangesModeView'
@@ -11,6 +13,7 @@ import {
   CsvPagedViewer,
   ImageViewer,
   IpynbViewer,
+  SavedLookBoard,
   MermaidViewer,
   MonacoEditor,
   MediaViewer
@@ -343,6 +346,14 @@ export function EditorEditFileSurface({
       panZoomCacheKey={`${editorViewStateKey}:svg`}
       viewStateOwner={viewStateOwner}
     />
+  ) : mdViewMode === 'rich' && isLookFile(activeFile.filePath) ? (
+    <SavedLookBoard
+      key={activeFile.id}
+      content={currentContent}
+      file={activeFile}
+      onContentChange={handleContentChange}
+      onSave={handleSave}
+    />
   ) : isMermaid && mdViewMode === 'rich' ? (
     <MermaidViewer
       key={activeFile.id}
@@ -402,13 +413,4 @@ export function EditorEditFileSurface({
       <div className="min-h-0 flex-1 relative">{editorSurface}</div>
     </div>
   )
-}
-
-function matchesPendingEditorReveal(
-  reveal: PendingEditorReveal | null,
-  file: Pick<OpenFile, 'id' | 'filePath'>,
-  viewStateId: string
-): reveal is PendingEditorReveal {
-  const sameView = reveal !== null && (!reveal.viewStateId || reveal.viewStateId === viewStateId)
-  return sameView && (reveal.fileId ? reveal.fileId === file.id : reveal.filePath === file.filePath)
 }

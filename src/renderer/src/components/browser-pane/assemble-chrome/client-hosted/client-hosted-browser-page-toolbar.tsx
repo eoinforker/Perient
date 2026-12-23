@@ -1,3 +1,4 @@
+import { savePageLook } from '../../saved-look/save-page-look'
 import type { RefObject } from 'react'
 import { useLocalBrowserPageSiteDisplaySource } from '../toolbar/browser-page-site-display-source'
 import { applyBrowserViewportPreset } from '../viewport/browser-viewport-preset-apply'
@@ -185,6 +186,15 @@ export function ClientHostedBrowserPageToolbar({
               onFind: onOpenFind,
               onHardReload: () => reload.runReloadTrigger('hard-reload'),
               onOpenDevTools: () => void window.api.browser.openDevTools({ browserPageId }),
+              onSaveLook: isBlankBrowserUrl(browserTab.url)
+                ? null
+                : () =>
+                    void savePageLook({
+                      browserPageId,
+                      worktreeId,
+                      pageUrl: browserTab.url,
+                      readPage: () => window.api.browser.readPageLook({ browserPageId })
+                    }),
               onOpenExternal,
               deviceMoveItem: (
                 <BrowserPageDeviceMoveItem

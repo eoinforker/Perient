@@ -10,6 +10,7 @@ import {
   isBrowserViewportScale
 } from '../../../shared/browser/guest-lifecycle/browser-viewport-limits'
 import { capturePageAtSize } from '../../browser/page-sizes/capture-page-at-size'
+import { readPageLook } from '../../browser/saved-look/read-page-look'
 import { isComparedPageSize } from '../../../shared/browser/page-sizes/compared-page-sizes'
 import { isValidBrowserGrabRect } from '../../../shared/browser/annotations/browser-annotation-viewport-report'
 import { GRAB_BUDGET } from '../../../shared/browser/element-grab/browser-grab-types'
@@ -158,6 +159,11 @@ export function registerBrowserGuestViewHandlers(registrar: IpcHandleRegistrar):
         : null
     }
   )
+
+  registrar.handle('browser:readPageLook', (event, args: { browserPageId: string }) => {
+    const guest = pageGuest(event, args?.browserPageId)
+    return guest ? readPageLook(guest) : null
+  })
 
   registrar.handle(
     'browser:setViewportOverride',

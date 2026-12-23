@@ -43,6 +43,7 @@ const BROWSER_HUB_IPC_CHANNELS = [
   'browser:copyImageAt',
   'browser:setViewportOverride',
   'browser:capturePageAtSize',
+  'browser:readPageLook',
   'browser:setAnnotationViewportBridge',
   'browser:publishClientPageMetadata',
   'browser:cancelDownload',
