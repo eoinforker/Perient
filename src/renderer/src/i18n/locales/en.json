@@ -1120,6 +1120,24 @@
       "open": "Use this size",
       "failed": "Couldn't picture the page at this size.",
       "waiting": "Taking a picture…"
+    },
+    "docTextEdit": {
+      "toggle": "Edit text",
+      "done": "Done editing text (Esc)",
+      "hint": "Click any text to change it. Enter saves to the file, Esc cancels.",
+      "notFound": "This text isn't written in {{value0}}, so it can't be changed here. A script may add it.",
+      "ambiguous": "This text appears more than once and its place in {{value0}} isn't certain. Change it in the source file.",
+      "unsavedInEditor": "{{value0}} has unsaved changes in the editor. Save them first, then try again.",
+      "changedOnDisk": "{{value0}} changed on disk, so your edit wasn't saved. Reload to see the latest version.",
+      "undoChangedOnDisk": "{{value0}} changed on disk since your edit, so it wasn't undone.",
+      "notUtf8": "{{value0}} isn't UTF-8 text, so it can't be changed here.",
+      "unreadable": "Couldn't read {{value0}}, so its text can't be changed here.",
+      "failed": "Couldn't save {{value0}}. The text is back to what it was.",
+      "reload": "Reload",
+      "openSource": "Open source",
+      "saved": "Saved to {{value0}}",
+      "undo": "Undo",
+      "undone": "Change undone"
     }
   },
   "editor": {
