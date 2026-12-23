@@ -107,7 +107,7 @@ export function MobileSourceControlHeader({
             />
           )
         }
-        title={t('sourceControl.header.title', 'Source Control')}
+        title={t('sourceControl.header.title', 'Source control')}
         subtitle={worktreeLabel}
         accessory={accessory}
         refreshing={showRefreshLine}

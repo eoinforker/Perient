@@ -24,7 +24,7 @@ export const mobileDiffReviewControlStylesSheet = themedStyleSheet((colors) => (
   navButton: {
     width: 48,
     height: 48,
-    borderRadius: radii.control,
+    borderRadius: radii.pill,
     backgroundColor: colors.bgRaised,
     alignItems: 'center',
     justifyContent: 'center'

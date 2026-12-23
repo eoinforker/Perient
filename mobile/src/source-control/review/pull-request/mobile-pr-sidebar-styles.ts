@@ -70,23 +70,21 @@ export const mobilePrSidebarStylesSheet = themedStyleSheet((colors) => ({
     paddingVertical: spacing.sm
   },
   refreshFailedText: {
+    ...type.rowSubtitle,
     flex: 1,
-    color: colors.textSecondary,
-    fontSize: typography.bodySize,
-    lineHeight: 20
+    color: colors.textSecondary
   },
   retryButton: {
     minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
-    paddingHorizontal: spacing.md,
-    borderRadius: radii.control,
+    paddingHorizontal: spacing.lg,
+    borderRadius: radii.pill,
     backgroundColor: colors.bgRaised
   },
   retryText: {
-    color: colors.textPrimary,
-    fontSize: typography.bodySize,
-    fontWeight: '700'
+    ...type.buttonCompact,
+    color: colors.textPrimary
   }
 }))

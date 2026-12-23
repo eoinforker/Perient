@@ -35,8 +35,8 @@ export const listStylesSheet = themedStyleSheet((colors) => ({
     opacity: feedback.pressedOpacity
   },
   sectionMeta: {
-    color: colors.textSecondary,
-    fontSize: 13
+    ...type.meta,
+    color: colors.textSecondary
   },
   branchStateRow: {
     minHeight: 44,
@@ -67,12 +67,12 @@ export const listStylesSheet = themedStyleSheet((colors) => ({
   fileRowOnPage: {
     backgroundColor: 'transparent'
   },
-  // Under the text column, as ListRow draws it.
+  // Over the text column, as ListRow draws it.
   fileRowSeparator: {
     position: 'absolute',
     left: FILE_ROW_TEXT_INSET,
     right: 0,
-    bottom: 0,
+    top: 0,
     height: StyleSheet.hairlineWidth,
     backgroundColor: colors.separator
   },
@@ -171,9 +171,8 @@ export const listStylesSheet = themedStyleSheet((colors) => ({
     backgroundColor: colors.composerControl
   },
   commitButtonText: {
-    color: colors.bgBase,
-    fontSize: typography.bodySize,
-    fontWeight: '600'
+    ...type.button,
+    color: colors.bgBase
   },
   commitButtonSecondaryText: {
     color: colors.textPrimary

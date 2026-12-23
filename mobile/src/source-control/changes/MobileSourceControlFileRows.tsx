@@ -102,9 +102,14 @@ function FileRowBody({
       </View>
       <MobileDiffLineStats added={added} removed={removed} />
       {trailing}
-      <View pointerEvents="none" style={styles.fileRowSeparator} />
     </>
   )
+}
+
+/** The hairline over a row that follows another, laid on top so the row's opaque fill can't hide it. */
+export function FileRowSeparator() {
+  const styles = useThemedStyles(stylesSheet)
+  return <View pointerEvents="none" style={styles.fileRowSeparator} />
 }
 
 function changeRowDetail(item: MobileGitStatusEntryView, t: Translate): string | undefined {

@@ -10,8 +10,6 @@ export const prTabStylesSheet = themedStyleSheet((colors) => ({
   scroll: { flex: 1 },
   content: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, gap: spacing.md },
   contentFill: { flexGrow: 1 },
-  stateArea: { flex: 1, padding: spacing.lg, justifyContent: 'center' },
-  blockedText: { ...type.body, color: colors.textSecondary, textAlign: 'center' },
   header: { gap: spacing.xs },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
   badge: {

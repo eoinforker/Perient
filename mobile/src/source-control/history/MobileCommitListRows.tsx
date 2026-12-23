@@ -117,7 +117,7 @@ export function renderCommitRow(
           </Text>
         </View>
         <CommitLineStat added={row.insertions} removed={row.deletions} />
-        <ChevronRight size={16} color={colors.textMuted} strokeWidth={2.2} />
+        <ChevronRight size={15} color={colors.textMuted} strokeWidth={2.2} />
       </View>
     </Pressable>
   )

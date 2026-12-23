@@ -1,7 +1,7 @@
 import { pressedStyle } from '../../../theme/mobile-theme'
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Pressable, ScrollView, Text, View, type HostInstance } from 'react-native'
-import { FileDiff, MoreHorizontal, RotateCw } from 'lucide-react-native'
+import { FileDiff, GitPullRequest, MoreHorizontal, RotateCw } from 'lucide-react-native'
 import { MobileLoadErrorState, MobileStateView } from '../../../components/feedback/MobileStateView'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
 import { useMobileColors } from '../../../theme/use-mobile-color-scheme'
@@ -106,9 +106,16 @@ export function MobilePrTabBody({
     // Permanent R9 block: render directly so the user sees why without a misleading Retry button.
     const message = actions.blocked ?? (state.kind === 'blocked' ? state.message : blockedFallback)
     return (
-      <View style={styles.stateArea}>
-        <Text style={styles.blockedText}>{message}</Text>
-      </View>
+      <MobileStateView
+        icon={GitPullRequest}
+        title={
+          tab.provider === 'gitlab'
+            ? t('pullRequest.blockedState.titleMr', 'Can’t show merge requests here')
+            : t('pullRequest.blockedState.title', 'Can’t show pull requests here')
+        }
+        message={message}
+        bottomInset={bottomInset}
+      />
     )
   }
   // A failed refresh keeps the accepted result; its line sits above the content so nothing below remounts.

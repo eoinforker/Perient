@@ -56,6 +56,7 @@ export function MobileSourceControlModals({ state }: Props) {
         title={t('sourceControl.modals.switchBranchTitle', 'Switch branch')}
         // Real repos list dozens to hundreds of branches; the check marks the current one.
         searchable
+        searchPlaceholder={t('sourceControl.modals.searchBranches', 'Search branches')}
         options={(localBranches?.branches ?? []).map((b) => ({ value: b, label: b }))}
         selected={localBranches?.current ?? ''}
         onSelect={(branch) => {
