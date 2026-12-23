@@ -60,7 +60,6 @@ function CleanEmptyView({ branchBaseRef }: { branchBaseRef: string | null }) {
         isGenerating={false}
         generateError={null}
         stagedCount={0}
-        hasPartiallyStagedChanges={false}
         hasUnresolvedConflicts={false}
         isRemoteOperationActive={false}
         inFlightRemoteOpKind={null}

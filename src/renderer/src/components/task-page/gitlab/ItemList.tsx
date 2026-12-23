@@ -6,6 +6,7 @@ import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
+import { TaskPageNoProjects } from '../TaskPageNoProjects'
 import { ArrowRight, ExternalLink } from 'lucide-react'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import {
@@ -20,6 +21,7 @@ export function TaskPageGitLabItemList({
   const t = useTranslate()
   const intlLocale = useIntlLocale()
   const {
+    selectedRepos,
     gitlabItems,
     gitlabLoading,
     gitlabError,
@@ -28,6 +30,9 @@ export function TaskPageGitLabItemList({
     openGitLabDetailPage,
     handleUseGitLabItem
   } = model
+  if (selectedRepos.length === 0) {
+    return <TaskPageNoProjects />
+  }
   return (
     <div className="flex min-h-0 max-h-full flex-col overflow-hidden bg-background">
       <RailPageScroll className="min-h-0 flex-initial overflow-y-auto scroll-pt-8 scrollbar-sleek">

@@ -8,6 +8,7 @@ import { useRepoById } from '@/store/repos/use-repository-catalog'
 import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
 import { formatAgentTypeLabel } from '../../../../../shared/agent-status/presentation/agent-type-label'
 import type { AgentType } from '../../../../../shared/agent-status/contracts/agent-status-types'
+import { isDefaultBranchWorkspace } from '../../../../../shared/worktree/visibility/workspace-kinds'
 import { NATIVE_CHAT_EMPTY_STATE_COPY } from '../../../../../shared/native-chat/native-chat-empty-state'
 import type { NativeChatPersona } from './NativeChatEmptyState'
 
@@ -21,7 +22,8 @@ export function useWorkspaceChatPersona(
     home?.worktreeId ?? null,
     home ? getRuntimeTargetHostId(home.target) : undefined
   )
-  const color = useRepoMarkColor(useRepoById(worktree?.repoId ?? null))
+  const repo = useRepoById(worktree?.repoId ?? null)
+  const color = useRepoMarkColor(repo)
   const face = useCrewFace(worktree ?? null)
   if (!worktree) {
     return null
@@ -31,7 +33,9 @@ export function useWorkspaceChatPersona(
     icon: <WorkspaceMark id={face} color={crewTileColor(color)} className="size-16 rounded-2xl" />,
     name,
     title: t('components.native-chat.state.workspace.title', 'What’s first in {{name}}?', {
-      name: worktree.displayName
+      // "What's first in main?" reads as a place, so the default branch goes by its project.
+      name:
+        repo && isDefaultBranchWorkspace(worktree, repo) ? repo.displayName : worktree.displayName
     }),
     subtitle: t(
       'components.native-chat.state.empty.subtitle',

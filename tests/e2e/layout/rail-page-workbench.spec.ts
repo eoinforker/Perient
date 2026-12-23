@@ -112,7 +112,7 @@ for (const layout of layouts) {
     const searchButton = toolbar.getByRole('button', { name: 'Search', exact: true })
     await expect(layout.width === 560 ? searchButton : search).toBeVisible()
     await expect(toolbar).toHaveCSS('height', '42px')
-    const newAutomation = header.getByRole('button', { name: 'New Automation' })
+    const newAutomation = header.getByRole('button', { name: 'New automation' })
     await expect(newAutomation).toBeVisible()
     await expect(newAutomation).toHaveAttribute('data-contextual-tour-target', 'automations-create')
     await newAutomation.click()

@@ -93,7 +93,7 @@ const DeleteWorktreeDialog = React.memo(function DeleteWorktreeDialog() {
       ? (modalData.onDeleted as (targets: WorktreeRemovalTarget[]) => void)
       : null
   const forceOnConfirm = modalData.forceOnConfirm !== false
-  const { worktree, worktrees } = useDeleteWorktreeDialogTargets({
+  const { worktree, worktrees, isCloudComputer } = useDeleteWorktreeDialogTargets({
     allWorktrees,
     worktreeDeleteIdentities,
     worktreeId,
@@ -108,6 +108,7 @@ const DeleteWorktreeDialog = React.memo(function DeleteWorktreeDialog() {
       worktreeCount: worktrees.length,
       folderWorkspaceDeleteCount: countFolderWorkspaceDeletes(repoMap, worktrees),
       isFolderWorkspaceDelete,
+      isCloudComputer,
       hasTaskFolder: worktrees.some((target) => target.taskFolderRoot)
     },
     t
@@ -316,7 +317,6 @@ const DeleteWorktreeDialog = React.memo(function DeleteWorktreeDialog() {
     },
     t
   )
-  const error = dialogError ? <DeleteWorktreeError {...dialogError} /> : null
 
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
@@ -375,7 +375,7 @@ const DeleteWorktreeDialog = React.memo(function DeleteWorktreeDialog() {
         ) : null}
 
         {taskWarning ? <DialogWarning>{taskWarning}</DialogWarning> : null}
-        {error}
+        {dialogError ? <DeleteWorktreeError {...dialogError} /> : null}
 
         <DeleteWorktreeDialogFooter
           start={

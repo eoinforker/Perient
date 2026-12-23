@@ -76,11 +76,12 @@ const SAFETY_COPY: Record<
   unsupported_provider: {
     title: {
       key: 'auto.components.right.sidebar.checks.panel.review.unsupported.title',
-      fallback: '{{reviewLabelCap}} not supported here'
+      fallback: '{{reviewLabelCap}}s aren’t set up here'
     },
     body: {
       key: 'auto.components.right.sidebar.checks.panel.review.unsupported.body',
-      fallback: 'This repository provider does not support creating a {{reviewLabel}} from Ceruden.'
+      fallback:
+        'Connect it to GitHub, GitLab or another supported host to open a {{reviewLabel}} from here.'
     }
   }
 }
@@ -130,11 +131,11 @@ const BRANCH_BLOCKER_COPY: Record<
   no_upstream: {
     title: {
       key: 'auto.components.right.sidebar.checks.panel.review.no_upstream.title',
-      fallback: 'No upstream configured'
+      fallback: 'Branch not published'
     },
     body: {
       key: 'auto.components.right.sidebar.checks.panel.review.no_upstream.body',
-      fallback: 'Publish this branch to set its upstream before creating a {{reviewLabel}}.'
+      fallback: 'Publish this branch before creating a {{reviewLabel}}.'
     },
     workflow: 'publish_branch'
   },

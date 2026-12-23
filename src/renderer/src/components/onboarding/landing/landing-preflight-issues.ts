@@ -8,7 +8,8 @@ export type PreflightIssue = {
   title: string
   description: string
   fixLabel: string
-  fixUrl: string
+  /** Absent when Ceruden can fix it in place. */
+  fixUrl?: string
   /** Git is required globally; provider CLI setup nudges remain dismissible. */
   dismissible?: boolean
 }
@@ -67,13 +68,12 @@ export function getLandingPreflightIssues(
   } else if (!status.gh.authenticated) {
     issues.push({
       id: 'gh-auth',
-      title: t('auto.components.Landing.9f96d018b7', 'GitHub CLI is not authenticated'),
+      title: t('landing.githubSignedOut', 'GitHub is signed out'),
       description: t(
-        'auto.components.Landing.00cee697c1',
-        'Run "gh auth login" in a terminal to connect your GitHub account.'
+        'landing.githubSignedOutDetail',
+        'Sign in to see pull requests, issues and checks.'
       ),
-      fixLabel: t('auto.components.Landing.learnMore', 'Learn more'),
-      fixUrl: 'https://cli.github.com/manual/gh_auth_login',
+      fixLabel: t('auto.components.onboarding.IntegrationsStep.d6e5dba05a', 'Sign in'),
       dismissible: true
     })
   }

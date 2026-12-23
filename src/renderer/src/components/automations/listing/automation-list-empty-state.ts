@@ -165,10 +165,7 @@ export function resolveAutomationListEmptyState(
   if (input.resolution.effective.kind === 'all') {
     return state(
       'all-hosts-empty',
-      t(
-        'auto.components.automations.emptyState.allHostsEmpty',
-        'No automations across loaded hosts'
-      ),
+      t('auto.components.automations.emptyState.allHostsEmpty', 'No automations yet'),
       null,
       input
     )

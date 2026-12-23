@@ -436,6 +436,10 @@
       "changeFace": "Change your face",
       "face": "Face {{number}}",
       "pages": "Choose pages"
+    },
+    "repoCreate": {
+      "reconnectFirst": "Reconnect this host to create workspaces",
+      "reconnectFirstFor": "Reconnect this host to create workspaces for {{value0}}"
     }
   },
   "app": {
@@ -1898,7 +1902,21 @@
         "passphraseRequired": "Cannot parse privateKey: Encrypted private OpenSSH key detected, but no passphrase given",
         "permissionDenied": "Permission denied",
         "permissionDeniedPublickey": "Permission denied (publickey)"
-      }
+      },
+      "loadFailed": "Couldn’t load SSH hosts",
+      "updated": "Host updated",
+      "added": "Host added",
+      "saveFailed": "Couldn’t save the host",
+      "removed": "Host removed",
+      "removeFailed": "Couldn’t remove the host",
+      "search": {
+        "add": "Add SSH host",
+        "test": "Check that Ceruden can reach an SSH host."
+      },
+      "removeTitle": "Remove SSH host",
+      "removeDescription": "This removes the host from Ceruden and closes any terminals running on it.",
+      "empty": "No SSH hosts yet. Add one to run agents on another computer.",
+      "host": "SSH host"
     },
     "shortcuts": {
       "parseFailed": "Unable to parse shortcut.",
@@ -9302,7 +9320,11 @@
           "linkedWorkspaceWarning_one": "{{count}} workspace in this project will also be removed from Ceruden.",
           "linkedWorkspaceWarning_other": "{{count}} workspaces in this project will also be removed from Ceruden.",
           "openTerminalWarning_one": "{{count}} open terminal in this project will be closed.",
-          "openTerminalWarning_other": "{{count}} open terminals in this project will be closed."
+          "openTerminalWarning_other": "{{count}} open terminals in this project will be closed.",
+          "vmKept": "This only removes {{name}} from Ceruden. Its VM keeps running, so delete it with your provider when you’re done.",
+          "vmDeleted": "This removes {{name}} from Ceruden and deletes its VM and the files on it. Push anything you want to keep first.",
+          "vmMayBeDeleted": "This removes {{name}} from Ceruden and may delete its VM and the files on it. Push anything you want to keep first.",
+          "removeProject": "Remove project?"
         },
         "SetupGuideSidebarEntry": {
           "b0a7bfc34c": "Hide from sidebar",
@@ -23074,7 +23096,8 @@
         "used": "In your project",
         "connect": "Connect",
         "title": "What do you already use?",
-        "subtitle": "Sign in once and every agent on this computer can work with it."
+        "subtitle": "Sign in once and every agent on this computer can work with it.",
+        "addTitle": "Connect a tool"
       }
     },
     "jiraIssueAssigneeField": {
@@ -27690,6 +27713,9 @@
       "title": "Force Push",
       "description": "This can overwrite other people’s commits on {{upstream}}.",
       "descriptionRemote": "This can overwrite other people’s commits on the remote."
+    },
+    "commit": {
+      "messageNoneStaged": "Message (stage files to commit)"
     }
   },
   "rendererRecovery": {
@@ -36721,6 +36747,25 @@
       "title": "Starting your cloud computer",
       "logEmpty": "Getting ready…",
       "progress": "Starting cloud computer…"
+    },
+    "delete": {
+      "description": "This deletes {{name}}’s cloud computer and every file on it. Push anything you want to keep first.",
+      "title": "Delete cloud computer?",
+      "workspaceDescription": "Deletes this workspace’s cloud computer and every file on it. Push anything you want to keep first."
+    }
+  },
+  "landing": {
+    "githubSignInSteps": "Press Enter, then follow the steps in your browser. This closes when you’re signed in.",
+    "githubSignedOut": "GitHub is signed out",
+    "githubSignedOutDetail": "Sign in to see pull requests, issues and checks."
+  },
+  "clone": {
+    "failure": {
+      "diskFull": "The disk is full. Free some space.",
+      "folder": "Can’t save to that parent folder. Choose one you can write to.",
+      "unreachable": "Couldn’t reach that address. Check it for typos, and check your connection.",
+      "signIn": "That repository is private or doesn’t exist. Check the address, and that Git is signed in to an account that can open it.",
+      "notFound": "No repository at that address. Check it for typos, and that you have access."
     }
   }
 }

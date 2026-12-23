@@ -132,14 +132,7 @@ export function useTaskPageSourceSummary(model: TaskPageSourceAvailabilityPrelud
     taskSourceHostAvailability,
     taskSourceRepoContexts.length
   ])
-  const githubEmptyState = useMemo(
-    () =>
-      getRepoBackedTaskEmptyState({
-        provider: 'github',
-        selectedRepoCount: selectedRepos.length
-      }),
-    [selectedRepos.length]
-  )
+  const githubEmptyState = useMemo(() => getRepoBackedTaskEmptyState({ provider: 'github' }), [])
   const nextModel = model as typeof model & {
     taskSourceAvailabilityNoticeByProvider: typeof taskSourceAvailabilityNoticeByProvider
     taskSourceAvailabilityNotice: typeof taskSourceAvailabilityNotice

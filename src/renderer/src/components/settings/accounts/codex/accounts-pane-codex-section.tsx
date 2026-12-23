@@ -100,26 +100,21 @@ function CodexAccounts({
         )}
         className="@container"
       >
-        {activeCodexAuthWarning ? (
+        {/* The System default row already says when nobody has signed in. */}
+        {activeCodexAuthWarning && !systemCodexMissingSignIn ? (
           <div className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-xs text-destructive">
             <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
             <span>
-              {systemCodexMissingSignIn
+              {activeCodexAccountId
                 ? t(
-                    'auto.components.settings.AccountsPane.codexSystemDefaultNeedsSignIn',
-                    'No Codex sign-in was found for {{value0}}.',
-                    { value0: accountRuntimeSentenceLabel }
+                    'auto.components.settings.AccountsPane.75ca9b718e',
+                    'Codex reported that the active account needs a fresh sign-in. Re-authenticate it before starting new Codex sessions.'
                   )
-                : activeCodexAccountId
-                  ? t(
-                      'auto.components.settings.AccountsPane.75ca9b718e',
-                      'Codex reported that the active account needs a fresh sign-in. Re-authenticate it before starting new Codex sessions.'
-                    )
-                  : t(
-                      'auto.components.settings.AccountsPane.e4a28e8894',
-                      'Sign in to Codex again on {{value0}} before starting new sessions.',
-                      { value0: accountRuntimeSentenceLabel }
-                    )}
+                : t(
+                    'auto.components.settings.AccountsPane.e4a28e8894',
+                    'Sign in to Codex again on {{value0}} before starting new sessions.',
+                    { value0: accountRuntimeSentenceLabel }
+                  )}
             </span>
           </div>
         ) : null}
@@ -169,17 +164,23 @@ function CodexAccounts({
               getSearchText={searchText}
               emptyState={
                 <AccountCardPlaceholder>
-                  {isRemoteAccountScope
+                  {systemCodexMissingSignIn
                     ? t(
-                        'auto.components.settings.AccountsPane.remoteEmptyCodexAccounts',
-                        '{{value0}} uses its default Codex login. Add accounts on that server.',
+                        'settings.accounts.codex.emptySignedOut',
+                        'Add an account to use Codex on {{value0}}.',
                         { value0: accountRuntimeSentenceLabel }
                       )
-                    : t(
-                        'auto.components.settings.AccountsPane.b4c9450319',
-                        '{{value0}} uses its default Codex login until you add an account here.',
-                        { value0: accountRuntimeSentenceLabel }
-                      )}
+                    : isRemoteAccountScope
+                      ? t(
+                          'auto.components.settings.AccountsPane.remoteEmptyCodexAccounts',
+                          'New Codex sessions use the login already on {{value0}}. Add accounts on that server.',
+                          { value0: accountRuntimeSentenceLabel }
+                        )
+                      : t(
+                          'auto.components.settings.AccountsPane.b4c9450319',
+                          'New Codex sessions use the login already on {{value0}} until you add an account here.',
+                          { value0: accountRuntimeSentenceLabel }
+                        )}
                 </AccountCardPlaceholder>
               }
               renderAccount={(account, handle) =>

@@ -33,7 +33,13 @@ export function resolveCommitDisabledReason(
   return null
 }
 
-function isCommitGloballyBusy(inputs: CommitEligibilityInputs): boolean {
+/** Work in flight owns the message; anything else may be typed before files are staged. */
+export function isCommitGloballyBusy(
+  inputs: Pick<
+    CommitEligibilityInputs,
+    'isCommitting' | 'isRemoteOperationActive' | 'isPullRequestOperationActive'
+  >
+): boolean {
   return (
     inputs.isCommitting ||
     inputs.isRemoteOperationActive ||
@@ -43,13 +49,4 @@ function isCommitGloballyBusy(inputs: CommitEligibilityInputs): boolean {
 
 export function canSubmitCommit(inputs: CommitEligibilityInputs): boolean {
   return !isCommitGloballyBusy(inputs) && resolveCommitDisabledReason(inputs) === null
-}
-
-// Allow typing through the empty-message blocker; other commit blockers and in-flight work lock editing.
-export function isCommitMessageFieldDisabled(inputs: CommitEligibilityInputs): boolean {
-  if (isCommitGloballyBusy(inputs)) {
-    return true
-  }
-  const commitDisabledReason = resolveCommitDisabledReason(inputs)
-  return commitDisabledReason !== null && commitDisabledReason !== COMMIT_MESSAGE_REQUIRED_REASON
 }

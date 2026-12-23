@@ -74,6 +74,20 @@ export function hasContextualTourTarget(selector: string, root?: ParentNode): bo
   return getMeasurableContextualTourTarget(selector, root) !== null
 }
 
+const OPEN_LAYER_SELECTOR =
+  '[role="dialog"][data-state="open"], [data-radix-popper-content-wrapper]:not(:has([role="tooltip"]))'
+
+/** A start target the user can still see: no menu, popover or dialog they opened is in front of it. */
+export function hasUncoveredContextualTourTarget(selector: string): boolean {
+  const target = getMeasurableContextualTourTarget(selector)
+  if (!target) {
+    return false
+  }
+  return [...document.querySelectorAll(OPEN_LAYER_SELECTOR)].every((layer) =>
+    layer.contains(target.element)
+  )
+}
+
 export function getContextualTourStartStepIndex(
   tour: ContextualTour,
   targetExists: (selector: string) => boolean,

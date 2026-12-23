@@ -106,7 +106,6 @@ export function FixtureCommitComposer({ hasChanges }: { hasChanges: boolean }) {
       isGenerating={false}
       generateError={null}
       stagedCount={0}
-      hasPartiallyStagedChanges={false}
       hasUnresolvedConflicts={false}
       isRemoteOperationActive={false}
       inFlightRemoteOpKind={null}

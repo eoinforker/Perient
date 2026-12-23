@@ -17,3 +17,16 @@ export function selectProactiveSurfaceBusy(
     s.activeModal !== 'none'
   )
 }
+
+/** One-time education that isn't a tour; whichever shows first is the only one this app session. */
+export type OneTimeTip = 'feature-tip' | 'worktree-cards' | 'sidebar-sections' | 'claude-theme'
+
+export function selectOtherOneTimeTipShown(
+  s: Pick<AppState, 'oneTimeTipThisSession' | 'contextualToursStartedThisSession'>,
+  tip: OneTimeTip
+): boolean {
+  return (
+    (s.oneTimeTipThisSession !== null && s.oneTimeTipThisSession !== tip) ||
+    s.contextualToursStartedThisSession.length > 0
+  )
+}
