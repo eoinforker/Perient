@@ -39,7 +39,6 @@ export function SourceControlCommitSurface({
     handleGenerateCommitMessageClick,
     handleGeneratePullRequestFieldsClick,
     handlePrimaryClick,
-    hasPartiallyStagedChanges,
     hostedReviewCreateProvider,
     inFlightRemoteOpKind,
     isAbortingOperation,
@@ -174,7 +173,6 @@ export function SourceControlCommitSurface({
       isGenerating={isGenerating}
       generateError={generateError}
       stagedCount={grouped.staged.length}
-      hasPartiallyStagedChanges={hasPartiallyStagedChanges}
       hasUnresolvedConflicts={unresolvedConflicts.length > 0}
       isRemoteOperationActive={isRemoteOperationActive || isAbortingOperation}
       inFlightRemoteOpKind={inFlightRemoteOpKind}

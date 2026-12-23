@@ -7,6 +7,7 @@ import { cn } from '@/lib/class-names'
 export function CommitMessageComposer({
   rows,
   commitMessage,
+  placeholder,
   disabled,
   onCommitMessageChange,
   describedBy,
@@ -19,6 +20,7 @@ export function CommitMessageComposer({
 }: {
   rows: number
   commitMessage: string
+  placeholder?: string
   disabled: boolean
   onCommitMessageChange: (message: string) => void
   describedBy: string
@@ -37,7 +39,9 @@ export function CommitMessageComposer({
         value={commitMessage}
         disabled={disabled}
         onChange={(e) => onCommitMessageChange(e.target.value)}
-        placeholder={t('auto.components.right.sidebar.SourceControl.0d0a8359d3', 'Message')}
+        placeholder={
+          placeholder ?? t('auto.components.right.sidebar.SourceControl.0d0a8359d3', 'Message')
+        }
         aria-label={t('auto.components.right.sidebar.SourceControl.b94112eb9e', 'Commit message')}
         aria-describedby={describedBy || undefined}
         // Reserve Generate icon space and pin disabled borders so Chromium cannot wash out the field outline.

@@ -47,7 +47,6 @@ function PublishState({
       isGenerating={false}
       generateError={null}
       stagedCount={0}
-      hasPartiallyStagedChanges={false}
       hasUnresolvedConflicts={false}
       isRemoteOperationActive={publishing}
       inFlightRemoteOpKind={inputs.inFlightRemoteOpKind}
@@ -174,7 +173,6 @@ function CreatePrBlockedState({ upstreamStatus }: { upstreamStatus: GitUpstreamS
       isGenerating={false}
       generateError={null}
       stagedCount={0}
-      hasPartiallyStagedChanges={false}
       hasUnresolvedConflicts={false}
       isRemoteOperationActive={false}
       inFlightRemoteOpKind={null}

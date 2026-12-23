@@ -41,7 +41,6 @@ export type CommitAreaProps = {
   isGenerating: boolean
   generateError: string | null
   stagedCount: number
-  hasPartiallyStagedChanges: boolean
   hasUnresolvedConflicts: boolean
   isRemoteOperationActive: boolean
   inFlightRemoteOpKind: RemoteOpKind | null
