@@ -4,7 +4,7 @@ import { TaskPageJiraFavouriteFilters } from './filters/TaskPageJiraFavouriteFil
 import type { TaskPageComposerActionsModel } from '../use-task-page-composer-actions'
 import { useRef } from 'react'
 import { RailPagePrimaryButton, RailPageRefreshButton } from '@/components/rail-page/RailPageHeader'
-import { RailPageSearch } from '@/components/rail-page/RailPageSearch'
+import { RailPageSearch, RailPageSearchClear } from '@/components/rail-page/RailPageSearch'
 import { RailPageFilterButton, RailPageViews } from '@/components/rail-page/RailPageToolbar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { TaskPageListBands } from '../ListBands'
@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store/index'
 import { getJiraProjectSelectionKey } from '@/components/task-page/jira/task-page-jira-project-selection'
 import { useTranslate } from '@/i18n/use-translate'
-import { LoaderCircle, Plus, Search, X } from 'lucide-react'
+import { LoaderCircle, Plus, Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { shouldSuppressEnterSubmit } from '@/lib/workspace/creation/new-workspace-enter-guard'
 import { JiraProjectPicker } from '@/components/task-page/jira/project-selection/jira-project-picker'
@@ -229,11 +229,9 @@ export function TaskPageJiraFilters({
                 adornment={jiraSearchInput ? 'trailing' : 'shortcut'}
               />
               {jiraSearchInput ? (
-                <button
-                  type="button"
-                  aria-label={t('auto.components.TaskPage.b797bdd7c3', 'Clear search')}
-                  onClick={() => {
-                    inputRef.current?.focus({ preventScroll: true })
+                <RailPageSearchClear
+                  inputRef={inputRef}
+                  onClear={() => {
                     void clearJiraSavedFilterSelection().catch(() => {})
                     setJiraSearchInput('')
                     setAppliedJiraSearch('')
@@ -244,10 +242,7 @@ export function TaskPageJiraFilters({
                       setJiraRefreshNonce((n) => n + 1)
                     }
                   }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-foreground"
-                >
-                  <X className="size-4" />
-                </button>
+                />
               ) : null}
             </div>
           </RailPageSearch>

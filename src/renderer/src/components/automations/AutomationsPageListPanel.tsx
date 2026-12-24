@@ -6,6 +6,7 @@ import {
   RailPageRefreshButton
 } from '@/components/rail-page/RailPageHeader'
 import React from 'react'
+import { useAutomationsPageClose } from './use-automations-list-chrome'
 import type { AutomationsPageController } from './use-automations-page-controller'
 import { AutomationsListPanel } from './listing/AutomationsListPanel'
 import { AutomationsPageSkeleton } from './AutomationsPageSkeleton'
@@ -13,7 +14,6 @@ import { preloadAutomationsEditorDialog } from './LazyAutomationsPageEditorDialo
 import { nextAutomationListSort } from './listing/automation-list-view'
 import { ExternalAutomationUncheckedHostsLine } from './external/ExternalAutomationUncheckedHostsLine'
 import { externalAutomationScopeKey } from './external/external-automation-scope-keys'
-import { AUTOMATIONS_FLUSH_BAND_CLASS } from './use-automations-list-chrome'
 
 export function AutomationsPageListPanel({
   loadingList,
@@ -33,6 +33,7 @@ export function AutomationsPageListPanel({
   onOpenDetail: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const close = useAutomationsPageClose()
   const newAutomationLabel = t(
     'auto.components.automations.AutomationsPage.newAutomation',
     'New automation'
@@ -86,7 +87,7 @@ export function AutomationsPageListPanel({
       <RailPageHeader
         title={title}
         count={count}
-        className={AUTOMATIONS_FLUSH_BAND_CLASS}
+        close={close}
         actions={
           loadingList ? undefined : (
             <>

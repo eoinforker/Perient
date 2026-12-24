@@ -35,7 +35,6 @@ export function TaskPageListBands({
         title={t('worktreeJumpPalette.tasksHeader', 'Tasks')}
         close={{
           label: t('auto.components.TaskPage.1a06219d5c', 'Close tasks'),
-          tooltip: t('auto.components.TaskPage.4826fd1ad8', 'Close · Esc'),
           onClose: closeTaskPage
         }}
         scope={

@@ -357,7 +357,10 @@ export default function SkillsPage(): React.JSX.Element {
       ) : null}
 
       <RailPageScroll as="section" className="scrollbar-sleek min-h-0 flex-1 overflow-y-auto">
-        <div className="py-2" data-skills-page-list="true">
+        <div
+          className="py-2 has-[[data-rail-page-empty]]:flex has-[[data-rail-page-empty]]:min-h-full has-[[data-rail-page-empty]]:flex-col"
+          data-skills-page-list="true"
+        >
           {view === 'shared' ? (
             <div className="rail-page-row-gutter">
               <SkillSharedLinksView query={filters.query} shares={ownedShares} />

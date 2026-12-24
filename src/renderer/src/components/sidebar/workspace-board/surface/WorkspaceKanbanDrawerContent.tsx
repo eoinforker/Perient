@@ -8,6 +8,7 @@ import { useWorkspaceStatusDocumentDrop } from '../../worktree-list/drag/use-wor
 import { useWorkspaceKanbanAreaSelection } from '../selection/use-workspace-kanban-area-selection'
 import { useWorkspaceKanbanCardPointerDrag } from '../drag/use-workspace-kanban-card-pointer-drag'
 import { useWorkspaceKanbanColumnResize } from '../viewport/use-workspace-kanban-column-resize'
+import { useFittedBoardColumnWidth } from '../viewport/use-fitted-board-column-width'
 import { useWorkspaceKanbanCreateWorktree } from './use-workspace-kanban-create-worktree'
 import { useWorkspaceKanbanSelection } from '../selection/use-workspace-kanban-selection'
 import { useWorkspaceKanbanShiftWheelScroll } from '../viewport/use-workspace-kanban-shift-wheel-scroll'
@@ -103,8 +104,9 @@ export default function WorkspaceKanbanDrawerContent({
     selectionAnchorId,
     updateSelectionForArea
   })
+  const fittedColumn = useFittedBoardColumnWidth(workspaceBoardColumnWidth, boardStatuses.length)
   const { columnWidth, isResizingColumn, onColumnResizeStart, onColumnResizeKeyDown } =
-    useWorkspaceKanbanColumnResize(workspaceBoardColumnWidth, setWorkspaceBoardColumnWidth)
+    useWorkspaceKanbanColumnResize(fittedColumn.width, setWorkspaceBoardColumnWidth)
   const maybeSyncWorkspaceBoardTaskStatuses = useWorkspaceBoardTaskStatusSync({
     enabled: syncTaskStatusFromWorkspaceBoard,
     worktreesByKey: worktreeByKey,
@@ -258,6 +260,7 @@ export default function WorkspaceKanbanDrawerContent({
         onFilterMenuOpenChange: onMenuOpenChange,
         onClose: handleHeaderClose
       }}
+      trackLaneScroller={fittedColumn.trackScroller}
       laneGridProps={{
         laneScrollerRef,
         statuses: boardStatuses,

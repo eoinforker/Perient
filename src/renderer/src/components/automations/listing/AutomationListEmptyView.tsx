@@ -1,6 +1,7 @@
 import React from 'react'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/class-names'
+import { RailPageEmpty } from '@/components/rail-page/RailPageEmpty'
+import { CalendarClock, SearchX } from 'lucide-react'
 import {
   resolveAutomationListEmptyState,
   type AutomationListEmptyStateInput
@@ -31,26 +32,18 @@ export function AutomationListEmptyView({
   }
 
   return (
-    <div
-      data-empty-state={state.kind}
-      className={cn(
-        'flex flex-col items-center gap-1.5 px-6 py-10 text-center text-muted-foreground',
-        className
-      )}
-    >
-      <p className="text-sm text-foreground">{state.title}</p>
-      {state.detail ? <p className="text-xs">{state.detail}</p> : null}
-      {recovery && onRecover ? (
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="mt-1.5"
-          onClick={() => onRecover(recovery)}
-        >
-          {recoveryActionLabel(recovery, t)}
-        </Button>
-      ) : null}
+    <div data-empty-state={state.kind} className={className}>
+      <RailPageEmpty
+        icon={state.kind === 'search-no-match' ? SearchX : CalendarClock}
+        title={state.title}
+        description={state.detail}
+      >
+        {recovery && onRecover ? (
+          <Button type="button" variant="outline" size="sm" onClick={() => onRecover(recovery)}>
+            {recoveryActionLabel(recovery, t)}
+          </Button>
+        ) : null}
+      </RailPageEmpty>
     </div>
   )
 }

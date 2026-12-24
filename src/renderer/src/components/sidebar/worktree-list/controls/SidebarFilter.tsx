@@ -51,13 +51,16 @@ type SidebarFilterProps = {
   tooltipSide?: 'top' | 'right' | 'bottom' | 'left'
   contentSide?: 'top' | 'right' | 'bottom' | 'left'
   onMenuOpenChange?: (open: boolean) => void
+  /** `icon-toolbar` in a page header, beside its 28px controls. */
+  triggerSize?: 'icon-xs' | 'icon-toolbar'
 }
 
 const SidebarFilter = React.memo(function SidebarFilter({
   preserveWorkspaceBoardOpen = false,
   tooltipSide = 'bottom',
   contentSide = 'right',
-  onMenuOpenChange
+  onMenuOpenChange,
+  triggerSize = 'icon-xs'
 }: SidebarFilterProps) {
   const t = useTranslate()
   useUiLanguageRevision()
@@ -153,8 +156,8 @@ const SidebarFilter = React.memo(function SidebarFilter({
         <TooltipTrigger asChild>
           <DropdownMenuTrigger asChild>
             <Button
-              variant="ghost-muted"
-              size="icon-xs"
+              variant={triggerSize === 'icon-xs' ? 'ghost-muted' : 'ghost'}
+              size={triggerSize}
               type="button"
               aria-label={
                 hasAnyFilter
@@ -167,7 +170,11 @@ const SidebarFilter = React.memo(function SidebarFilter({
               }
               data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
             >
-              <ListFilter className="size-3.5" strokeWidth={2.25} />
+              {triggerSize === 'icon-xs' ? (
+                <ListFilter className="size-3.5" strokeWidth={2.25} />
+              ) : (
+                <ListFilter className="size-4" />
+              )}
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

@@ -26,7 +26,11 @@ import { useAgentDashboardTelemetry } from './board/use-agent-dashboard-telemetr
 import { useTranslate } from '@/i18n/use-translate'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'
 import { resolveSidebarDrawerLeftEdge } from '@/components/sidebar/chrome/sidebar-drawer-left-edge'
-import { selectAppRailWidth, selectWorkspaceListOpen } from '@/components/app-rail/app-rail-layout'
+import {
+  selectAppRailWidth,
+  selectSheetCoversPageHeader,
+  selectWorkspaceListOpen
+} from '@/components/app-rail/app-rail-layout'
 import { appStoreActions } from '@/store/actions'
 
 // Nested interactive overlays own Escape before the companion sheet; exclude the sheet’s own role=dialog marker.
@@ -192,6 +196,8 @@ export function AgentDashboardDrawer({
   }, [close, open])
 
   const railWidth = useAppStore(selectAppRailWidth)
+  const coversPageHeader = useAppStore(selectSheetCoversPageHeader)
+  const sheetTop = coversPageHeader ? 0 : WORKSPACE_TOP_CHROME_HEIGHT
   const { left: drawerLeft, leftCss: drawerLeftCss } = resolveSidebarDrawerLeftEdge({
     sidebarOpen,
     sidebarWidth,
@@ -231,7 +237,7 @@ export function AgentDashboardDrawer({
         aria-describedby={undefined}
         className="workspace-kanban-sheet-content bg-worktree-sidebar p-0 sm:max-w-none"
         overlayStyle={{
-          top: WORKSPACE_TOP_CHROME_HEIGHT,
+          top: sheetTop,
           bottom: drawerBottom,
           left: drawerLeftCss,
           pointerEvents: 'none'
@@ -241,7 +247,7 @@ export function AgentDashboardDrawer({
           // Why: the board is a companion to the workspace sidebar, so it
           // expands from the sidebar edge instead of covering the sidebar.
           left: drawerLeftCss,
-          top: WORKSPACE_TOP_CHROME_HEIGHT,
+          top: sheetTop,
           bottom: drawerBottom,
           height: 'auto',
           width: workspaceBoardSheetWidth(drawerLeftCss)
@@ -257,7 +263,19 @@ export function AgentDashboardDrawer({
       >
         <SheetTitle className="sr-only">{t('dashboardPopout.title', 'Agents')}</SheetTitle>
         {/* Closed SheetContent unmounts the live snapshot body, avoiding closed-path derivation. */}
-        <div ref={boardRef} className="flex min-h-0 flex-1 flex-col">
+        <div
+          ref={boardRef}
+          data-window-controls-inset=""
+          className="flex min-h-0 flex-1 flex-col"
+          // Nothing to clear where the system draws the window buttons on the left.
+          style={
+            coversPageHeader
+              ? {
+                  paddingTop: `min(${WORKSPACE_TOP_CHROME_HEIGHT}px, var(--window-controls-width, 0px))`
+                }
+              : undefined
+          }
+        >
           <AgentDashboardDrawerBody
             onClose={close}
             onFocusHandoff={closeForFocusHandoff}

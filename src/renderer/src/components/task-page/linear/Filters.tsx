@@ -2,11 +2,11 @@ import type { TaskPageComposerActionsModel } from '../use-task-page-composer-act
 import { useTranslate } from '@/i18n/use-translate'
 import { useRef } from 'react'
 import { RailPagePrimaryButton, RailPageRefreshButton } from '@/components/rail-page/RailPageHeader'
-import { RailPageSearch } from '@/components/rail-page/RailPageSearch'
+import { RailPageSearch, RailPageSearchClear } from '@/components/rail-page/RailPageSearch'
 import { RailPageViews } from '@/components/rail-page/RailPageToolbar'
 import { TaskPageListBands } from '../ListBands'
 import { useAppStore } from '@/store/index'
-import { Plus, Search, X } from 'lucide-react'
+import { Plus, Search } from 'lucide-react'
 import LinearIssueAttributeFilterDropdowns from '@/components/task-page/linear/filters/linear-issue-attribute-filter-dropdowns'
 import { Input } from '@/components/ui/input'
 import { shouldSuppressEnterSubmit } from '@/lib/workspace/creation/new-workspace-enter-guard'
@@ -192,11 +192,9 @@ export function TaskPageLinearFilters({
           adornment={linearSearchInput ? 'trailing' : 'shortcut'}
         />
         {linearSearchInput ? (
-          <button
-            type="button"
-            aria-label={t('auto.components.TaskPage.b797bdd7c3', 'Clear search')}
-            onClick={() => {
-              inputRef.current?.focus({ preventScroll: true })
+          <RailPageSearchClear
+            inputRef={inputRef}
+            onClear={() => {
               setLinearSearchInput('')
               setAppliedLinearSearch('')
               setTaskResumeState({
@@ -207,10 +205,7 @@ export function TaskPageLinearFilters({
                 setLinearRefreshNonce((n) => n + 1)
               }
             }}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-foreground"
-          >
-            <X className="size-4" />
-          </button>
+          />
         ) : null}
       </div>
     </RailPageSearch>
@@ -229,19 +224,14 @@ export function TaskPageLinearFilters({
           adornment={linearProjectSearchInput ? 'trailing' : 'shortcut'}
         />
         {linearProjectSearchInput ? (
-          <button
-            type="button"
-            aria-label={t('auto.components.TaskPage.b797bdd7c3', 'Clear search')}
-            onClick={() => {
-              inputRef.current?.focus({ preventScroll: true })
+          <RailPageSearchClear
+            inputRef={inputRef}
+            onClear={() => {
               setLinearProjectSearchInput('')
               setAppliedLinearProjectSearch('')
               setLinearRefreshNonce((n) => n + 1)
             }}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-foreground"
-          >
-            <X className="size-4" />
-          </button>
+          />
         ) : null}
       </div>
     </RailPageSearch>

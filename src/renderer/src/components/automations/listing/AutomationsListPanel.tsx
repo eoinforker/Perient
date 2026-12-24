@@ -63,7 +63,6 @@ import { AutomationListGroupSection } from './AutomationListGroupSection'
 import { useAutomationListGroups } from './use-automation-list-groups'
 import { LIST_TABLE_SCROLL_EDGE_SENTINEL_CLASS } from '@/lib/list-interaction/list-table-layout'
 import { useScrolledUnder } from '@/lib/list-interaction/use-scrolled-under'
-import { AUTOMATIONS_FLUSH_TABS_CLASS } from '../use-automations-list-chrome'
 
 const EMPTY_AUTOMATION_RUNS: ReadonlyMap<string, AutomationRun> = new Map()
 export type AutomationsListPanelProps = {
@@ -306,7 +305,6 @@ export function AutomationsListPanel(props: AutomationsListPanelProps): React.JS
     <>
       <RailPageToolbar
         start={tabs}
-        className={AUTOMATIONS_FLUSH_TABS_CLASS}
         endRef={toolbarRef}
         end={
           <AutomationListToolbar
@@ -389,16 +387,17 @@ export function AutomationsListPanel(props: AutomationsListPanelProps): React.JS
                 />
               ))}
             </div>
+          ) : offersAutomationTemplates(emptyState, hasListItems) ? (
+            <AutomationTemplateEmptyState
+              title={emptyState.title}
+              onOpenCreate={openCreateDialog}
+            />
           ) : (
             <AutomationListEmptyView
               {...emptyStateInput}
               onRecover={(action) => onRecoverHost(action)}
             />
           )}
-
-          {offersAutomationTemplates(emptyState, hasListItems) ? (
-            <AutomationTemplateEmptyState onOpenCreate={openCreateDialog} />
-          ) : null}
         </RailPageScroll>
       </RailPageBody>
     </>

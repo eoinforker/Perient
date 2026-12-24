@@ -1,3 +1,4 @@
+import { RailPageEmpty } from '@/components/rail-page/RailPageEmpty'
 import type { TaskPageComposerActionsModel } from '../use-task-page-composer-actions'
 import LinearIssueWorkspace from '@/components/task-page/linear/issue-workspace/LinearIssueWorkspace'
 import { LoaderCircle } from 'lucide-react'
@@ -48,26 +49,18 @@ export function TaskPageLinearContent({
       <LoaderCircle className="size-5 animate-spin text-muted-foreground" />
     </div>
   ) : !linearConnected ? (
-    <div className="mt-4 flex flex-col items-center justify-center rounded-md border border-border/50 bg-muted/50 px-6 py-14 text-center shadow-sm">
-      <LinearIcon className="mb-4 size-8 text-muted-foreground/60" />
-      <p className="text-base font-medium text-foreground">
-        {t('auto.components.TaskPage.6d56559467', 'Connect your Linear account')}
-      </p>
-      <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-        {t(
-          'auto.components.TaskPage.228b25028f',
-          'Browse and start work on your assigned Linear issues directly from here.'
-        )}
-      </p>
-      <Button
-        className="mt-5"
-        onClick={() => {
-          setLinearConnectOpen(true)
-        }}
-      >
+    <RailPageEmpty
+      icon={LinearIcon}
+      title={t('auto.components.TaskPage.6d56559467', 'Connect your Linear account')}
+      description={t(
+        'taskPage.empty.linearBody',
+        'Browse your Linear issues here and start work on one.'
+      )}
+    >
+      <Button size="sm" onClick={() => setLinearConnectOpen(true)}>
         {t('auto.components.TaskPage.851017590d', 'Add Linear access')}
       </Button>
-    </div>
+    </RailPageEmpty>
   ) : selectedLinearProject && linearProjectTab === 'overview' ? (
     <TaskPageLinearProjectOverview model={model} />
   ) : linearMode === 'projects' && !selectedLinearProject ? (

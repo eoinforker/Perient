@@ -61,6 +61,17 @@ export function selectRailPageHidesWorkspaceList(state: AppRailPageState): boole
 export const showsWorkspaceSidebarForView = (v: TopLevelView): boolean =>
   v !== 'settings' && v !== 'activity' && v !== 'space'
 
+/** Beside the open list a page's own header takes the title bar's row, so a sheet over it starts at the window's top. */
+export function selectSheetCoversPageHeader(
+  state: AppRailPageState & Pick<UISlice, 'sidebarOpen'>
+): boolean {
+  return (
+    state.activeView !== 'terminal' &&
+    showsWorkspaceSidebarForView(state.activeView) &&
+    selectWorkspaceListOpen(state)
+  )
+}
+
 /**
  * Whether the workspace list is shown. Only layout reads this; the saved `sidebarOpen` is never written for a rail
  * page, so leaving the page restores exactly what the user chose.

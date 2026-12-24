@@ -24,10 +24,7 @@ import { AutomationsPageDeleteDialogs } from './AutomationsPageDeleteDialogs'
 import { AutomationsPageListPanel } from './AutomationsPageListPanel'
 import { AutomationsPageBreadcrumb, type AutomationsCrumb } from './AutomationsPageBreadcrumb'
 import { AutomationsPageFrame, AutomationsPageNoticeContext } from './AutomationsPageFrame'
-import {
-  AUTOMATIONS_FLUSH_BAND_CLASS,
-  useAutomationsListChrome
-} from './use-automations-list-chrome'
+import { useAutomationsListChrome, useAutomationsPageClose } from './use-automations-list-chrome'
 import { useAutomationsPageRouting } from './use-automations-page-routing'
 import { formatAutomationRunLabel } from './runs/automation-run-identity-label'
 import { automationRowHostLabel } from './listing/automation-list-host'
@@ -136,12 +133,13 @@ export function AutomationsPageSurface({
     />
   )
   const { label, count, tabs } = useAutomationsListChrome(controller)
+  const close = useAutomationsPageClose()
   const header = (actions?: React.ReactNode): React.ReactNode => (
     <RailPageHeader
       title={label}
       count={count}
       actions={actions}
-      className={AUTOMATIONS_FLUSH_BAND_CLASS}
+      close={{ ...close, escapeCloses: false }}
     />
   )
   const selectedHostLabel = selectedRow
