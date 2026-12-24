@@ -9,7 +9,8 @@ import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cloudComputerName } from '@/runtime/ephemeral-vm/cloud-computer-copy'
 import { ephemeralVmErrorText } from '@/runtime/ephemeral-vm/ephemeral-vm-error-copy'
 import {
-  CLOUD_COMPUTER_SPECS,
+  DEFAULT_CLOUD_COMPUTER_PROVIDER,
+  cloudComputerSpecFor,
   type CloudComputer,
   type CloudComputerActionResult,
   type CloudComputerList
@@ -38,7 +39,13 @@ function summary(list: CloudComputerList, t: Translate): string {
     return t('cloudComputer.list.noneOn', 'None are on, so nothing is adding up right now.')
   }
   const hourly = on.reduce(
-    (sum, { size }) => sum + (size ? Number(CLOUD_COMPUTER_SPECS[size].dollarsPerHour) : 0),
+    (sum, { size, provider }) =>
+      sum +
+      (size
+        ? Number(
+            cloudComputerSpecFor(provider ?? DEFAULT_CLOUD_COMPUTER_PROVIDER, size).dollarsPerHour
+          )
+        : 0),
     0
   )
   return t('cloudComputer.list.on', '{{count}} on, using ${{price}} of Boat time an hour.', {
@@ -54,7 +61,7 @@ async function report(call: Promise<CloudComputerActionResult>): Promise<void> {
   }
 }
 
-/** Every computer Ceruden started on this Boat account, including ones no workspace uses. */
+/** Every computer Ceruden started across configured cloud providers, including ones no workspace uses. */
 export function CloudComputerListGroup({
   list,
   loading,
@@ -82,7 +89,12 @@ export function CloudComputerListGroup({
       if (computer.workspaceId) {
         await runSleepWorktrees([computer.workspaceId])
       } else if (computer.machineId) {
-        await report(window.api.cloudComputer.sleep({ machineId: computer.machineId }))
+        await report(
+          window.api.cloudComputer.sleep({
+            machineId: computer.machineId,
+            provider: computer.provider
+          })
+        )
       }
     })
   const remove = async (computer: CloudComputer): Promise<void> => {
@@ -108,7 +120,12 @@ export function CloudComputerListGroup({
       if (computer.runtimeId) {
         await window.api.ephemeralVm.cleanup({ runtimeId: computer.runtimeId })
       } else if (computer.machineId) {
-        await report(window.api.cloudComputer.remove({ machineId: computer.machineId }))
+        await report(
+          window.api.cloudComputer.remove({
+            machineId: computer.machineId,
+            provider: computer.provider
+          })
+        )
       }
     })
   }

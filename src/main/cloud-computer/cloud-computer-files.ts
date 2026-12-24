@@ -13,7 +13,7 @@ const DIRECTORY = 'cloud-computer'
 
 export async function readCloudComputerPreferences(
   userDataPath: string
-): Promise<CloudComputerPreferences> {
+): Promise<Required<CloudComputerPreferences>> {
   const text = await readTextIfPresent(join(userDataPath, DIRECTORY, 'preferences.json'))
   try {
     return parseCloudComputerPreferences(text === null ? null : JSON.parse(text))

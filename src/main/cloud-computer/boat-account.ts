@@ -35,6 +35,7 @@ function toProviderComputer(sandbox: BoatSandbox): ProviderComputer[] {
   }
   return [
     {
+      provider: 'boat',
       id: sandbox.id,
       name: sandbox.name ?? null,
       instanceId,

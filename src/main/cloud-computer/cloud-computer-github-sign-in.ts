@@ -1,5 +1,5 @@
 import { ghExecFileAsync } from '../git/command-runner/hosted-cli/gh-exec-file'
-import type { BoatApiClient } from './boat-api-client'
+import type { CloudComputerExecClient } from './cloud-computer-exec-client'
 
 const TOKEN_PATH = '/tmp/ceruden-github-sign-in'
 
@@ -19,7 +19,7 @@ export async function readGitHubToken(): Promise<string | null> {
 }
 
 export async function signInToGitHub(
-  client: BoatApiClient,
+  client: CloudComputerExecClient,
   sandboxId: string,
   token: string,
   signal?: AbortSignal
