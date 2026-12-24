@@ -10,7 +10,7 @@ import type {
   SettingsPaletteItem
 } from '../worktree-jump-palette-model'
 import type { WorktreeJumpPaletteController } from '../use-worktree-jump-palette-controller'
-import { PaletteHostBadgeChip } from './worktree-jump-palette-row-content'
+import { PaletteTag, PaletteHostBadgeChip } from './worktree-jump-palette-row-content'
 import { getRepoExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { BROWSER_NAVIGATION_ACTION_ID } from '../../cmd-j/browser-navigation-action'
 import { WindowMarkerBadge } from '@/components/window-ownership/WindowMarkerBadge'
@@ -51,7 +51,7 @@ export function WorktreeJumpPaletteProjectRow({
       onSelect={() => controller.handleSelectItem(entry)}
       shape="palette-row"
     >
-      <div className="flex h-5 w-4 shrink-0 items-center justify-center self-start text-muted-foreground/85">
+      <div className="flex h-5 w-4 shrink-0 items-center justify-center text-muted-foreground/85">
         <FolderTree className="size-3.5" aria-hidden="true" />
       </div>
       <div className="min-w-0 flex-1">
@@ -61,9 +61,7 @@ export function WorktreeJumpPaletteProjectRow({
               <span className="truncate text-[14px] font-semibold text-foreground">
                 {result.title}
               </span>
-              <span className="shrink-0 rounded-[6px] border border-border/60 bg-background/45 px-1.5 py-px text-[9px] font-medium leading-normal text-muted-foreground/88">
-                {badgeLabel}
-              </span>
+              <PaletteTag>{badgeLabel}</PaletteTag>
             </div>
           </div>
           {isProject ? (
@@ -116,9 +114,7 @@ export function WorktreeJumpPaletteActionRow({
           <span className="truncate text-[14px] font-semibold tracking-[-0.01em] text-foreground">
             {result.title}
           </span>
-          <span className="shrink-0 rounded-[6px] border border-border/60 bg-background/45 px-1.5 py-px text-[9px] font-medium leading-normal text-muted-foreground/88">
-            {kindLabel}
-          </span>
+          <PaletteTag>{kindLabel}</PaletteTag>
         </div>
         <div className="mt-1 truncate text-[12px] leading-5 text-muted-foreground/88">
           {result.description}

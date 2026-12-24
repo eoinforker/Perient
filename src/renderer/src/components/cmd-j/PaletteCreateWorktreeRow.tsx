@@ -14,16 +14,15 @@ function TaskUrlProviderIcon({
   provider: CmdJTaskUrlCreatePreview['provider']
 }): React.JSX.Element {
   if (provider === 'github') {
-    return <Github className="size-3" aria-hidden="true" />
+    return <Github className="size-3.5" aria-hidden="true" />
   }
   if (provider === 'gitlab') {
-    return <Gitlab className="size-3" aria-hidden="true" />
+    return <Gitlab className="size-3.5" aria-hidden="true" />
   }
-  return <JiraIcon className="size-3" />
+  return <JiraIcon className="size-3.5" />
 }
 
 export function PaletteCreateWorktreeRow({
-  className,
   createWorktreeName,
   linearIdentifier,
   linearIssue,
@@ -32,7 +31,6 @@ export function PaletteCreateWorktreeRow({
   taskUrlPreview,
   onSelect
 }: {
-  className: string
   createWorktreeName: string
   linearIdentifier: string | null
   linearIssue: Pick<LinearIssue, 'identifier' | 'title'> | null
@@ -46,7 +44,7 @@ export function PaletteCreateWorktreeRow({
   const linearPreviewLabel = linearIssue
     ? t(
         'worktreeJumpPalette.linearIssue.createLabel',
-        'Create worktree from Linear issue {{value0}}: {{value1}}',
+        'Create workspace from Linear issue {{value0}}: {{value1}}',
         { value0: linearIssue.identifier, value1: linearIssue.title }
       )
     : linearPending && showLinearLoadingFeedback
@@ -56,7 +54,7 @@ export function PaletteCreateWorktreeRow({
       : linearPending
         ? t(
             'worktreeJumpPalette.linearIssue.pendingLabel',
-            'Create worktree from Linear issue {{value0}}',
+            'Create workspace from Linear issue {{value0}}',
             { value0: linearIdentifier ?? '' }
           )
         : undefined
@@ -95,12 +93,12 @@ export function PaletteCreateWorktreeRow({
             : 'resolved'
           : undefined
       }
-      className={className}
+      shape="palette-row"
     >
       {showLinearPreview ? (
         <>
-          <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border/60 bg-muted/25 text-muted-foreground/70">
-            <LinearIcon className="size-3" />
+          <div className="flex h-5 w-4 shrink-0 items-center justify-center self-start text-muted-foreground">
+            <LinearIcon className="size-3.5" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex min-w-0 items-baseline gap-2">
@@ -117,7 +115,7 @@ export function PaletteCreateWorktreeRow({
               {linearIssue || !showLinearLoadingFeedback
                 ? t(
                     'worktreeJumpPalette.linearIssue.createHint',
-                    'Create worktree from Linear issue'
+                    'Create workspace from Linear issue'
                   )
                 : t('worktreeJumpPalette.linearIssue.loadingHint', 'Loading Linear issue…')}
             </div>
@@ -125,7 +123,7 @@ export function PaletteCreateWorktreeRow({
         </>
       ) : taskUrlPreview ? (
         <>
-          <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border/60 bg-muted/25 text-muted-foreground/70">
+          <div className="flex h-5 w-4 shrink-0 items-center justify-center self-start text-muted-foreground">
             <TaskUrlProviderIcon provider={taskUrlPreview.provider} />
           </div>
           <div className="min-w-0 flex-1">
@@ -142,7 +140,7 @@ export function PaletteCreateWorktreeRow({
                 ? t('worktreeJumpPalette.taskUrl.loadingHint', 'Loading {{value0}}…', {
                     value0: taskUrlPreview.kindLabel
                   })
-                : t('worktreeJumpPalette.taskUrl.createHint', 'Create worktree from {{value0}}', {
+                : t('worktreeJumpPalette.taskUrl.createHint', 'Create workspace from {{value0}}', {
                     value0: taskUrlPreview.kindLabel
                   })}
             </div>
@@ -150,14 +148,18 @@ export function PaletteCreateWorktreeRow({
         </>
       ) : (
         <>
-          <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-dashed border-border/60 bg-muted/25 text-muted-foreground/70">
-            <Plus size={13} aria-hidden="true" />
+          <div className="flex h-5 w-4 shrink-0 items-center justify-center self-start text-muted-foreground">
+            <Plus className="size-3.5" aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="text-[14px] font-semibold tracking-[-0.01em] text-foreground">
-              {t('auto.components.WorktreeJumpPalette.95be6587d3', 'Create worktree "{{value0}}"', {
-                value0: createWorktreeName
-              })}
+              {t(
+                'auto.components.WorktreeJumpPalette.95be6587d3',
+                'Create workspace "{{value0}}"',
+                {
+                  value0: createWorktreeName
+                }
+              )}
             </div>
           </div>
         </>

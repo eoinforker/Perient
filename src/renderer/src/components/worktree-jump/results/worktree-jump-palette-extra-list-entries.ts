@@ -42,7 +42,7 @@ export function buildPaletteExtraSectionEntries(
       entries.push({
         id: `__hint_extra_${source.id}_overflow__`,
         type: 'hint',
-        label: t('worktreeJumpPalette.renderCapOverflow', '{{value0}} more', {
+        label: t('worktreeJumpPalette.renderCapOverflow', 'Show {{value0}} more', {
           value0: overflowCount
         }),
         onSeeMore: () => onExpandSection(`extra:${source.id}`)

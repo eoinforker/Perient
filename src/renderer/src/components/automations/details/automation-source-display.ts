@@ -16,7 +16,7 @@ export function getAutomationSourceDisplay(
   if (!sourceContext) {
     return null
   }
-  const providerLabel = getProviderLabel(sourceContext.provider)
+  const providerLabel = getTaskProviderLabel(sourceContext.provider)
   const hostLabel =
     hostLabelById?.get(sourceContext.hostId) ?? getExecutionHostLabel(sourceContext.hostId)
   const identityLabel = getSourceIdentityLabel(sourceContext)
@@ -46,7 +46,7 @@ export function getAutomationSourceDisplay(
   return { label, title }
 }
 
-function getProviderLabel(provider: TaskSourceContext['provider']): string {
+export function getTaskProviderLabel(provider: TaskSourceContext['provider']): string {
   switch (provider) {
     case 'github':
       return 'GitHub'

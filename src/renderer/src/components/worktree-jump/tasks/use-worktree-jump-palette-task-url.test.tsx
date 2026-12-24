@@ -64,7 +64,7 @@ describe('useWorktreeJumpPaletteTaskUrl', () => {
       label: 'GitHub pull request',
       url: 'https://github.com/eoinforker/ceruden/pull/4541',
       beforeKind: 'GitHub pull request',
-      beforeCreate: 'Create worktree from GitHub pull request eoinforker/ceruden#4541',
+      beforeCreate: 'Create workspace from GitHub pull request eoinforker/ceruden#4541',
       afterKind: 'ZH GitHub PR',
       afterCreate: 'ZH 创建 ZH GitHub PR eoinforker/ceruden#4541'
     },
@@ -72,7 +72,7 @@ describe('useWorktreeJumpPaletteTaskUrl', () => {
       label: 'GitLab merge request',
       url: 'https://gitlab.com/acme/app/-/merge_requests/12',
       beforeKind: 'GitLab merge request',
-      beforeCreate: 'Create worktree from GitLab merge request gitlab.com/acme/app!12',
+      beforeCreate: 'Create workspace from GitLab merge request gitlab.com/acme/app!12',
       afterKind: 'ZH GitLab MR',
       afterCreate: 'ZH 创建 ZH GitLab MR gitlab.com/acme/app!12'
     },
@@ -80,7 +80,7 @@ describe('useWorktreeJumpPaletteTaskUrl', () => {
       label: 'Jira issue',
       url: 'https://acme.atlassian.net/browse/CERUDEN-4541',
       beforeKind: 'Jira issue',
-      beforeCreate: 'Create worktree from Jira issue CERUDEN-4541',
+      beforeCreate: 'Create workspace from Jira issue CERUDEN-4541',
       afterKind: 'ZH Jira 议题',
       afterCreate: 'ZH 创建 Jira CERUDEN-4541'
     }

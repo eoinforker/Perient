@@ -16,7 +16,10 @@ export function WorktreeJumpPaletteTaskSearchStatus({
     return null
   }
   return (
-    <div className="mx-3 my-2 flex items-center gap-2 text-xs text-muted-foreground" role="status">
+    <div
+      className="mx-0.5 my-2 px-[13px] flex items-center gap-2 text-xs text-muted-foreground"
+      role="status"
+    >
       {loading ? (
         <>
           <LoadingSpinner className="size-3.5" />

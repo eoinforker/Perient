@@ -100,7 +100,7 @@ export function useWorktreeJumpPaletteListEntries({
         entries.push({
           id,
           type: 'hint',
-          label: t('worktreeJumpPalette.renderCapOverflow', '{{value0}} more', {
+          label: t('worktreeJumpPalette.renderCapOverflow', 'Show {{value0}} more', {
             value0: overflowCount
           }),
           onSeeMore
@@ -124,10 +124,10 @@ export function useWorktreeJumpPaletteListEntries({
         id: `__header_open_tabs__${idSuffix}`,
         type: 'section-header',
         label: hasQuery
-          ? t('auto.components.WorktreeJumpPalette.50a1d11d5b', 'Open Tabs')
+          ? t('auto.components.WorktreeJumpPalette.50a1d11d5b', 'Open tabs')
           : t(
               'auto.components.WorktreeJumpPalette.recentChatsTerminalsHeader',
-              'Recent Chats & Terminals'
+              'Recent chats and terminals'
             )
       })
     }
@@ -140,7 +140,7 @@ export function useWorktreeJumpPaletteListEntries({
         type: 'section-header',
         label: hasQuery
           ? t('auto.components.WorktreeJumpPalette.worktreesHeader', 'Workspaces')
-          : t('auto.components.WorktreeJumpPalette.recentWorktreesHeader', 'Recent Workspaces')
+          : t('auto.components.WorktreeJumpPalette.recentWorktreesHeader', 'Recent workspaces')
       })
     }
     const pushWorktreeSection = (): void => {
@@ -171,7 +171,7 @@ export function useWorktreeJumpPaletteListEntries({
             type: 'section-header',
             label: t(
               'auto.components.WorktreeJumpPalette.projectsGroupsHeader',
-              'Projects & Groups'
+              'Projects and groups'
             )
           })
         }
@@ -185,7 +185,7 @@ export function useWorktreeJumpPaletteListEntries({
           entries.push({
             id: '__header_actions_settings__',
             type: 'section-header',
-            label: t('auto.components.WorktreeJumpPalette.088d66d980', 'Actions & Settings')
+            label: t('auto.components.WorktreeJumpPalette.088d66d980', 'Actions and settings')
           })
         }
         appendPaletteListEntries(entries, visibleMiddleItems)

@@ -34,7 +34,7 @@ export function WorktreeJumpPaletteExtraRow({
       >
         <div
           className={cn(
-            'flex h-5 w-4 shrink-0 items-center justify-center self-start',
+            'flex h-5 w-4 shrink-0 items-center justify-center',
             result.subdued && 'opacity-60'
           )}
         >
