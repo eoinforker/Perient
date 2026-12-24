@@ -135,6 +135,60 @@ export function getCerudenCloudAuthConfig(
   }
 }
 
+/** Built-in Ceruden account-free relay director origin; overridable via CERUDEN_RELAY_URL or disabled with `off`. */
+export const DEFAULT_HOST_KEY_RELAY_URL = 'https://relay-director.ceruden.com'
+
+export type HostKeyRelayConfig = { relayOrigin: string; authConfig: CerudenCloudAuthConfig }
+
+function isRelayDisabledOverride(value: string | undefined): boolean {
+  const normalized = value?.trim().toLowerCase()
+  return (
+    normalized === 'off' || normalized === 'none' || normalized === 'false' || normalized === '0'
+  )
+}
+
+/**
+ * Account-free relay: the host proves its own key to the relay (no sign-in). Used only when account
+ * cloud auth is not configured. CERUDEN_RELAY_URL / PERIENT_RELAY_URL overrides the built-in default.
+ */
+export function getHostKeyRelayConfig(
+  env: NodeJS.ProcessEnv = process.env,
+  packaged: boolean = isPackagedCerudenBuild(),
+  managed: boolean = isDeviceManaged()
+): HostKeyRelayConfig | null {
+  // Managed packaged builds ignore env overrides here too, as getCerudenCloudAuthConfig does.
+  const effectiveEnv: NodeJS.ProcessEnv = packaged && managed ? {} : env
+  const override =
+    pickEnv(effectiveEnv.CERUDEN_RELAY_URL, effectiveEnv.PERIENT_RELAY_URL) ??
+    effectiveEnv.PERIENT_CLOUD_RELAY_URL?.trim()
+  if (isRelayDisabledOverride(override)) {
+    return null
+  }
+  const relayOrigin = cleanOrigin(override || DEFAULT_HOST_KEY_RELAY_URL || undefined, !packaged)
+  if (!relayOrigin) {
+    return null
+  }
+  const at = (path: string): string => endpoint(relayOrigin, path)
+  return {
+    relayOrigin,
+    authConfig: {
+      apiBaseUrl: relayOrigin,
+      authorizeEndpoint: at('/v1/host/challenge'),
+      sessionEndpoint: at('/v1/host/session'),
+      refreshEndpoint: at('/v1/host/session'),
+      capabilitiesEndpoint: '',
+      profileEndpoint: '',
+      orgEndpoint: '',
+      logoutEndpoint: '',
+      relayTokenEndpoint: at('/v1/desktop/auth/relay-token'),
+      connectorTokenEndpoint: '',
+      relayDirectorUrl: relayOrigin,
+      clientId: 'ceruden-host',
+      scope: ''
+    }
+  }
+}
+
 /** Host-key authentication keeps phone push available without a signed-in account. */
 export function getCerudenPushGatewayUrl(
   env: NodeJS.ProcessEnv = process.env,

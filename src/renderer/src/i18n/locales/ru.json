@@ -2670,7 +2670,8 @@
       "signInFailedDetail": "Браузер всё равно открыл её. Войдите там, чтобы продолжить."
     },
     "mobile": {
-      "teamDisabledRelay": "Ceruden Relay отключён вашей командой. Используйте LAN."
+      "teamDisabledRelay": "Ceruden Relay отключён вашей командой. Используйте LAN.",
+      "anywhereNoSignInDescription": "Телефон может быть в мобильной сети или в любой сети Wi‑Fi. Вход не требуется."
     },
     "computerUse": {
       "teamDisabled": "Управление компьютером отключено вашей командой."

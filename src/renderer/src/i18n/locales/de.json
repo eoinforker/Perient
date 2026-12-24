@@ -2889,7 +2889,8 @@
       "signInFailedDetail": "Der Browser hat sie trotzdem geöffnet. Dort anmelden, um fortzufahren."
     },
     "mobile": {
-      "teamDisabledRelay": "Ceruden Relay ist vom Team ausgeschaltet. LAN verwenden."
+      "teamDisabledRelay": "Ceruden Relay ist vom Team ausgeschaltet. LAN verwenden.",
+      "anywhereNoSignInDescription": "Das Telefon kann im Mobilfunknetz oder in jedem WLAN sein. Keine Anmeldung nötig."
     },
     "computerUse": {
       "teamDisabled": "Computer Use ist vom Team ausgeschaltet."

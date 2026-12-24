@@ -6,6 +6,7 @@ import type { ActiveCerudenProfileState } from '../profile-index-store'
 import { getManagedPolicyState } from '../managed-policy/managed-policy-state'
 import {
   getCerudenCloudAuthConfig,
+  getHostKeyRelayConfig,
   isCerudenCloudDevAuthEnabled
 } from './profile-cloud-auth-config'
 import { readCloudSession } from '../cloud-session/profile-cloud-session-owner'
@@ -30,6 +31,7 @@ export function getCerudenProfileAuthStatusFromProfile(
     : undefined
   const devAuthEnabled = isCerudenCloudDevAuthEnabled()
   const configured = configState.configured || devAuthEnabled
+  const hostKeyRelay = !configured && getHostKeyRelayConfig() ? { relayWithoutSignIn: true } : {}
   const cloud = active.profile.cloud
   if (!cloud) {
     return withManagedGate(
@@ -38,7 +40,8 @@ export function getCerudenProfileAuthStatusFromProfile(
         configured,
         state: configured ? 'local' : 'unconfigured',
         persistence: 'none',
-        setupMessage: configured ? undefined : configState.setupMessage
+        setupMessage: configured ? undefined : configState.setupMessage,
+        ...hostKeyRelay
       },
       signInOrigin
     )
@@ -56,7 +59,8 @@ export function getCerudenProfileAuthStatusFromProfile(
         session.status === 'decrypt-failed' || session.status === 'unreadable'
           ? session.error
           : undefined,
-      setupMessage: configState.setupMessage
+      setupMessage: configState.setupMessage,
+      ...hostKeyRelay
     })
   }
   if (session.status === 'found' && !sessionBelongsToProfile(session.session, cloud)) {

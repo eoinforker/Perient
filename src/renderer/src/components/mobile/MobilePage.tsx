@@ -43,9 +43,12 @@ export default function MobilePage(): React.JSX.Element {
   const [pairingQrError, setPairingQrError] = useState(false)
   const [relayMintFailure, setRelayMintFailure] = useState<MobileRelayMintFailure | null>(null)
   const [pairLoading, setPairLoading] = useState(false)
+  // "Signed in" for Relay purposes: an account session, or the account-free relay.
   const signedIn = useAppStoreFields(
     ['cerudenProfileAuthStatus'],
-    (state) => state.cerudenProfileAuthStatus?.state === 'connected'
+    (state) =>
+      state.cerudenProfileAuthStatus?.state === 'connected' ||
+      state.cerudenProfileAuthStatus?.relayWithoutSignIn === true
   )
   const refreshAuthStatus = appStoreActions.fetchCerudenProfileAuthStatus
   const [connectionMode, setConnectionMode] = useMobilePairingConnectionMode()

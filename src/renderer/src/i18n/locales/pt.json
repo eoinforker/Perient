@@ -3964,7 +3964,8 @@
       "signInFailedDetail": "O navegador abriu o console mesmo assim. Entre lá para continuar."
     },
     "mobile": {
-      "teamDisabledRelay": "O Ceruden Relay foi desativado pela sua equipe. Use a LAN."
+      "teamDisabledRelay": "O Ceruden Relay foi desativado pela sua equipe. Use a LAN.",
+      "anywhereNoSignInDescription": "O telefone pode estar em dados móveis ou em qualquer Wi‑Fi. Não precisa entrar."
     },
     "computerUse": {
       "teamDisabled": "O Uso do Computador foi desativado pela sua equipe."

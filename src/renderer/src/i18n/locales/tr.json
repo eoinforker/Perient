@@ -2089,7 +2089,8 @@
       "signInFailedDetail": "Tarayıcınız konsolu yine de açtı. Devam etmek için orada oturum açın."
     },
     "mobile": {
-      "teamDisabledRelay": "Ceruden Relay ekibiniz tarafından kapatıldı. LAN kullanın."
+      "teamDisabledRelay": "Ceruden Relay ekibiniz tarafından kapatıldı. LAN kullanın.",
+      "anywhereNoSignInDescription": "Telefon hücresel ağda veya herhangi bir Wi‑Fi ağında olabilir. Oturum açmak gerekmez."
     },
     "computerUse": {
       "teamDisabled": "Computer Use ekibiniz tarafından kapatıldı."
