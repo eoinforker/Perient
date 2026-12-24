@@ -230,7 +230,7 @@ export function WorktreeCardPrimaryBadge(props: IdentityBadgeProps): React.JSX.E
         ) : (
           <Badge
             variant="outline"
-            className="h-[16px] px-1.5 text-[10px] font-medium rounded shrink-0 leading-none text-foreground/70 border-foreground/20 bg-foreground/[0.06]"
+            className="h-[16px] px-1.5 text-3xs font-medium shrink-0 leading-none text-muted-foreground border-transparent bg-foreground/[0.08]"
           >
             {t('auto.components.sidebar.WorktreeCard.7d517f82e2', 'primary')}
           </Badge>
@@ -288,7 +288,7 @@ export function WorktreeCardSparseBadge({
         ) : (
           <Badge
             variant="outline"
-            className="h-[16px] px-1.5 text-[10px] font-medium rounded shrink-0 leading-none text-amber-700 dark:text-amber-300 border-amber-500/30 bg-amber-500/5"
+            className="h-[16px] px-1.5 text-3xs font-medium shrink-0 leading-none text-amber-700 dark:text-amber-300 border-amber-500/30 bg-amber-500/5"
           >
             {t('auto.components.sidebar.WorktreeCard.4f964d5e8c', 'sparse')}
           </Badge>

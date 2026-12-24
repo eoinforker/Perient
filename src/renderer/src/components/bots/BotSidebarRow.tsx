@@ -79,7 +79,7 @@ export type BotSidebarRowProps = {
  *  padding, so bots sit as tight as Projects' rows. */
 export const BOT_SIDEBAR_ROW_CLASS_NAME = cn(
   WORKTREE_CARD_SURFACE_CLASS_NAME,
-  'flex items-center pt-1.25 pb-1.25 pl-1.25'
+  'flex items-center pt-1.25 pb-1.25 pl-1.75'
 )
 
 /** A Bots row's picture, with a mark on its corner that takes no room of its own. */

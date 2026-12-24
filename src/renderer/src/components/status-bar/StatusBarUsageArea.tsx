@@ -52,7 +52,6 @@ export function StatusBarUsageArea({
   const [usageAreaRef, usageWidths] = useUsageRowWidths()
   const {
     anyFetching,
-    anyVisible,
     handleRefresh,
     handleUsageMenuOpenChange,
     hasVisibleUsageMeters,
@@ -226,7 +225,7 @@ export function StatusBarUsageArea({
             </DropdownMenu>
           </StatusBarUsageChangeNotices>
         ) : null}
-        {anyVisible && !isEmptyUsageState && (
+        {usageSurface === 'menu' && (
           <Tooltip>
             <TooltipTrigger asChild>
               <button

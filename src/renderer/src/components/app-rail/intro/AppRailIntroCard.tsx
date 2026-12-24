@@ -52,7 +52,7 @@ export function AppRailIntroCard({
             {t('appRail.intro.eyebrow', 'New in Ceruden')}
           </div>
           <h2 id={HEADING_ID} className="text-[16px] leading-snug font-semibold tracking-[-0.02em]">
-            {t('appRail.intro.title', 'Meet the App rail')}
+            {t('appRail.intro.title', 'Meet the app rail')}
           </h2>
           <p className="mt-1.5 text-[13px] leading-relaxed text-(--notice-description)">
             {t(

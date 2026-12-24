@@ -152,12 +152,12 @@ export function HelpMenuItems({
     <>
       <DropdownMenuItem onSelect={openShortcutsSettings}>
         <Keyboard className="size-3.5" />
-        {t('auto.components.sidebar.SidebarSettingsHelpMenu.e565171a7c', 'Keyboard Shortcuts')}
+        {t('auto.components.sidebar.SidebarSettingsHelpMenu.e565171a7c', 'Keyboard shortcuts')}
       </DropdownMenuItem>
       {innerSeparator}
       <DropdownMenuItem onSelect={onOpenFeedback}>
         <MessageSquareText className="size-3.5" />
-        {t('auto.components.sidebar.SidebarSettingsHelpMenu.4cf5b868d7', 'Send Feedback')}
+        {t('auto.components.sidebar.SidebarSettingsHelpMenu.4cf5b868d7', 'Send feedback')}
       </DropdownMenuItem>
       {milestones ? <MilestonesMenuItemContent milestones={milestones} /> : null}
       <DropdownMenuItem
@@ -201,7 +201,7 @@ export function HelpMenuItems({
         ) : (
           <RefreshCw className="size-3.5" />
         )}
-        {t('auto.components.sidebar.SidebarSettingsHelpMenu.29c56f30ee', 'Check for Updates')}
+        {t('auto.components.sidebar.SidebarSettingsHelpMenu.29c56f30ee', 'Check for updates')}
       </DropdownMenuItem>
       {innerSeparator}
       <DropdownMenuItem onSelect={onRestartCeruden} disabled={isRestartingCeruden}>

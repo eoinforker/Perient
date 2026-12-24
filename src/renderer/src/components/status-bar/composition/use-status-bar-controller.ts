@@ -204,8 +204,8 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
   const anyFetching = isAnyUsageProviderFetching(rateLimits)
 
   const floatingTerminalActionLabel = floatingTerminalOpen
-    ? t('auto.components.status.bar.floatingWorkspace.minimize', 'Minimize Floating Workspace')
-    : t('auto.components.status.bar.floatingWorkspace.show', 'Show Floating Workspace')
+    ? t('auto.components.status.bar.floatingWorkspace.minimize', 'Minimize floating workspace')
+    : t('auto.components.status.bar.floatingWorkspace.show', 'Show floating workspace')
   const showFloatingWorkspaceAttentionDot = !floatingTerminalOpen && hasFloatingUnread
 
   const isProviderRefreshing = (provider: ProviderRateLimits['provider']): boolean =>
