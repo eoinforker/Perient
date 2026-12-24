@@ -88,7 +88,7 @@ const longCommand = `cd ~/ceruden/workspaces/ceruden/github-install-dialog-long-
 // The chat as the pane lays it out: rows, a quiet tool prompt, a full terminal prompt, the composer.
 function inChat(): React.JSX.Element {
   return (
-    <div className="native-chat-appearance flex flex-col bg-chat-pane pb-3">
+    <div className="native-chat-appearance @container flex flex-col bg-chat-pane pb-3">
       <NativeChatMessageList session={transcript} isWorking={false} expandSignal={false} />
       <NativeChatApprovalCard
         placement="stacked"
@@ -116,8 +116,8 @@ function inChat(): React.JSX.Element {
         }}
         onChoose={() => {}}
       />
-      <div className="px-3 pt-2 sm:px-4">
-        <div className="mx-auto h-20 w-full max-w-(--chat-content-max-width) rounded-xl border border-border bg-card px-3 py-2 text-sm text-muted-foreground">
+      <div className="native-chat-lane pt-2">
+        <div className="h-20 rounded-xl border border-border bg-card px-3 py-2 text-sm text-muted-foreground">
           Ask anything, @ to mention files, / for commands
         </div>
       </div>
