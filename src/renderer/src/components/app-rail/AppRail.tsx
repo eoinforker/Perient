@@ -2,7 +2,11 @@ import { appStoreActions } from '@/store/actions'
 import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Layers, PanelLeftDashed } from 'lucide-react'
 import { useAppStore } from '@/store/index'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
+import {
+  subscribeAppStoreKeys,
+  useAppStoreFields,
+  useAppStoreKey
+} from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
 import { useHelpMenuController } from '@/components/sidebar/chrome/help-menu-controller'
 import { useSetupGuideProgressSnapshot } from '@/components/setup-guide/setup-guide-progress-snapshot'
@@ -57,16 +61,27 @@ export function AppRail({
   style?: React.CSSProperties
 }): React.JSX.Element {
   const t = useTranslate()
-  const railListState = useAppStore(selectRailListState)
+  const railListState = useAppStoreFields(
+    ['activeView', 'sidebarBody', 'settings', 'appRailIntroStage'],
+    selectRailListState
+  )
   const { workspacesActive, activityActive, listShowsWorkspaces, activityInbox } =
     decodeRailListState(railListState)
   const settingsActive = useAppStoreKey('activeView', (activeView) => activeView === 'settings')
   const workspaceBoardAvailable = useAppStoreKey('settings', (settings) =>
     isWorkspaceBoardAvailable(settings)
   )
-  const autoHide = useAppStore(selectAppRailAutoHide)
-  const shownDestinationsKey = useAppStore(selectShownRailDestinationsKey)
-  const currentDestination = useAppStore(selectCurrentRailDestination)
+  const autoHide = useAppStoreFields(
+    ['settings', 'appRailPreview', 'appRailIntroStage'],
+    selectAppRailAutoHide
+  )
+  const shownDestinationsKey = useAppStoreFields(
+    ['settings', 'appRailPreview'],
+    selectShownRailDestinationsKey
+  )
+  const currentDestination = useAppStoreKey('activeView', (activeView) =>
+    selectCurrentRailDestination({ activeView })
+  )
   const listRegionPresent = useWorkspaceListRegionPresent()
   const setupProgress = useSetupGuideProgressSnapshot()
   // The account menu's Milestones row and ring read the app-wide setup reading; the rail runs no setup checks itself.
@@ -95,9 +110,19 @@ export function AppRail({
     transitionOwnerRef.current = toolbarRef.current ? railItemOwningFocus(toolbarRef.current) : null
   })
   // Customize can change the shown set with its menu open; sample focus before that commits, as for a fold.
-  useLayoutEffect(
-    () =>
-      useAppStore.subscribe((state, prev) => {
+  useLayoutEffect(() => {
+    let prev = useAppStore.getState()
+    return subscribeAppStoreKeys(
+      [
+        'settings',
+        'appRailPreview',
+        'appRailIntroStage',
+        'activeView',
+        'sidebarBody',
+        'sidebarOpen'
+      ],
+      () => {
+        const state = useAppStore.getState()
         // Leaving or entering Workspaces adds or frees Reveal current's slot, which can swap More and Customize
         // (e.g. picking a folded page from More), so it is sampled like a Customize change.
         const shownChanged =
@@ -115,9 +140,10 @@ export function AppRail({
           transitionOwnerRef.current =
             railItemOwningFocus(toolbarRef.current) ?? transitionOwnerRef.current
         }
-      }),
-    []
-  )
+        prev = state
+      }
+    )
+  }, [])
   // Hidden destinations are left out before partitioning; hidden is never folded.
   const shownDestinations = shownRailDestinationsFromKey(shownDestinationsKey)
   // Reveal current sits above the account button only while the Workspaces list is in front (its rows are what it

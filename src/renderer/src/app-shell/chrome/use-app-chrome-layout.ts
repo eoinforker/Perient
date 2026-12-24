@@ -10,7 +10,6 @@ import {
   isBotWindow,
   isSingleWorkspaceWindow
 } from '@/lib/workspace/ownership/window-ownership-client'
-import { useAppStore } from '../../store/index'
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../shared/workspace/identity/floating-workspace-id'
 import { selectActiveTerminalChromeState } from './active-terminal-chrome-selector'
@@ -36,12 +35,18 @@ export function useAppChromeLayout() {
   const savedSidebarOpen = useAppStoreKey('sidebarOpen')
   const sidebarWidth = useAppStoreKey('sidebarWidth')
   // With the rail on, a rail page fills the width: the list collapses for layout only and the saved state is kept.
-  const listHiddenByRailPage = useAppStore(selectRailPageHidesWorkspaceList)
+  const listHiddenByRailPage = useAppStoreFields(
+    ['settings', 'appRailIntroStage', 'activeView'],
+    selectRailPageHidesWorkspaceList
+  )
   const sidebarOpen = savedSidebarOpen && !listHiddenByRailPage
   const rightSidebarOpen = useAppStoreKey('rightSidebarOpen')
   useNarrowWindowRightSidebar()
   const rightSidebarTab = useAppStoreKey('rightSidebarTab')
-  const rightSidebarExplorerView = useAppStore(getExplorerTreeView)
+  const rightSidebarExplorerView = useAppStoreFields(
+    ['rightSidebarExplorerView', 'activeWorktreeId', 'fileSearchStateByWorktree'],
+    getExplorerTreeView
+  )
   const isFullScreen = useAppStoreKey('isFullScreen')
   const statusBarVisible = useAppStoreKey('statusBarVisible')
   const {
@@ -58,14 +63,26 @@ export function useAppChromeLayout() {
       leftSidebarTintOpacity: s.settings?.leftSidebarTintOpacity
     }))
   )
-  const appRailVisible = useAppStore(selectAppRailVisible) && !workspaceWindowMode
+  const appRailVisible =
+    useAppStoreFields(['settings', 'appRailIntroStage'], selectAppRailVisible) &&
+    !workspaceWindowMode
   // Zero while the rail auto-hides: it floats over the content instead of taking a column.
-  const rawAppRailWidth = useAppStore(selectAppRailWidth)
+  const rawAppRailWidth = useAppStoreFields(
+    ['settings', 'appRailPreview', 'appRailIntroStage'],
+    selectAppRailWidth
+  )
   const appRailWidth = workspaceWindowMode ? 0 : rawAppRailWidth
   const activePendingCreationId = useAppStoreKey('activePendingCreationId')
   // Booleans only: App owns this hook, and raw active ids would re-render the whole app on every workspace switch.
   const { hasActiveWorktree, hasTabBar, activeTabCanExpand, effectiveActiveTabExpanded } =
-    useAppStore(
+    useAppStoreFields(
+      [
+        'activeWorktreeId',
+        'activeTabId',
+        'tabsByWorktree',
+        'canExpandPaneByTabId',
+        'expandedPaneByTabId'
+      ],
       useShallow((s) => {
         const chrome = selectActiveTerminalChromeState(s)
         return {
@@ -112,7 +129,10 @@ export function useAppChromeLayout() {
   // Lazy-mount for tabs, then retain hidden panes through temporary null selection during sleep/shutdown.
   const shouldMountTerminalWorkbench = canMountTerminalWorkbenchNow || hasMountedTerminalWorkbench
   // Creation owns faux chrome throughout; retain the previous workspace without its real chrome.
-  const creationLayoutActive = useAppStore(selectWorktreeCreationSurfaceShown)
+  const creationLayoutActive = useAppStoreFields(
+    ['activeView', 'activePendingCreationId', 'pendingWorktreeCreations'],
+    selectWorktreeCreationSurfaceShown
+  )
   const workspaceChromeActive =
     activeView === 'terminal' && hasActiveWorktree && !creationLayoutActive
   // Activity/Space own full pages and hide the workspace sidebar; popped-out windows show a scoped sidebar.

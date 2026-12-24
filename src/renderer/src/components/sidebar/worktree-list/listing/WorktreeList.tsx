@@ -4,7 +4,7 @@ import { getProjectGroupingSettings } from '../../../../../../shared/project/gro
 import React, { useCallback, useEffect, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { useAppStore } from '@/store'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { selectSidebarChildrenByParentIdentity } from '@/store/slices/worktrees/metadata/cross-store-lineage-parents'
 import { useShallow } from '@/store/shallow'
 import {
@@ -53,10 +53,6 @@ import { ProjectsCollapseAllButton } from '../controls/ProjectsCollapseAllButton
 import { useProjectsCollapseShortcut } from '../controls/use-projects-collapse-shortcut'
 import { useProjectsCollapseAllAnnouncement } from '../controls/use-projects-collapse-all-announcement'
 import { useToggleAllProjects } from './use-toggle-all-projects'
-import {
-  selectDetectedWorktreesByRepo,
-  selectFolderWorkspaces
-} from '@/store/workspaces/catalog/workspace-record-fields'
 import { useDesktopSidebarTriage } from '../triage/DesktopThreadTriageFooter'
 
 type ListProps = WorktreeListProps & {
@@ -123,7 +119,7 @@ const WorktreeList = React.memo(function WorktreeList({
   const childrenByParentIdentity = useAppStoreWithHostStatuses(
     selectSidebarChildrenByParentIdentity
   )
-  const detectedWorktreesByRepo = useAppStore((s) => selectDetectedWorktreesByRepo(s))
+  const detectedWorktreesByRepo = useAppStoreKey('detectedWorktreesByRepo')
   const activeWorktreeId = useAppStoreKey('activeWorktreeId')
   const activeWorkspaceExecutionHostId = useAppStoreKey('activeWorkspaceExecutionHostId')
   const activeWorkspaceKey = useAppStoreKey('activeWorkspaceKey')
@@ -141,7 +137,7 @@ const WorktreeList = React.memo(function WorktreeList({
   const pendingRevealSidebarRow = useAppStoreKey('pendingRevealSidebarRow')
   const collapsedGroups = useAppStoreKey('collapsedGroups')
   const projectGroups = useAppStoreKey('projectGroups') ?? EMPTY_PROJECT_GROUPS
-  const folderWorkspaces = useAppStore((s) => selectFolderWorkspaces(s))
+  const folderWorkspaces = useAppStoreKey('folderWorkspaces')
   const settings = useAppStoreKey('settings')
   const cardProps = useAppStoreKey('worktreeCardProperties')
   const { prCache, hostedReviewCache } = useAppStore(
@@ -219,7 +215,10 @@ const WorktreeList = React.memo(function WorktreeList({
     multipleProjects
   })
   // Full-page Tasks/Activity views have no selected worktree card; the shortcut starts from the same one.
-  const activeCardWorktreeId = useAppStore(selectSidebarCycleOrigin)
+  const activeCardWorktreeId = useAppStoreFields(
+    ['activeView', 'activeWorkspaceKey', 'activeWorktreeId'],
+    selectSidebarCycleOrigin
+  )
   const selection = useSidebarWorktreeSelection({
     sectionRows: activeRows,
     pinnedDisplayPolicy,
