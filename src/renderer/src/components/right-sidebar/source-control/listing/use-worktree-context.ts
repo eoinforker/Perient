@@ -1,4 +1,3 @@
-import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import {
   useSourceControlScope,
   useSourceControlScopeOwner,
@@ -6,6 +5,11 @@ import {
   useSourceControlSectionActive
 } from '../panel/worktree-scope'
 import { useMemo } from 'react'
+import {
+  useAppStoreEntry,
+  useAppStoreKey,
+  useAppStoreKeyWhen
+} from '@/store/use-app-store-keys'
 import { getConnectionId } from '@/lib/workspace/ownership/connection-context'
 import { ipcOrRuntimeTargetForHostId } from '@/runtime/rpc/targets/runtime-client-target'
 import { resolveRepoWorktreeLaunchPlatform } from '@/runtime/hosts/platform/execution-host-facts'
@@ -58,13 +62,19 @@ export function useSourceControlWorktreeContext() {
         ) ?? null)
       : null
   )
-  const selectedWorktreeId = useSourceControlState((s) => (scope ? null : s.activeWorktreeId))
+  const selectedWorktreeId = useAppStoreKeyWhen(
+    !scope,
+    'activeWorktreeId',
+    (id) => id,
+    null
+  )
   const activeWorktree = scopeOwner?.worktree ?? selectedWorktree
   const activeWorktreeId = scope?.worktreeId ?? selectedWorktreeId
   const activeWorktreeInstanceId = activeWorktree?.instanceId
   const placementWorkspaceId = scope?.placementWorkspaceId ?? activeWorktreeId
-  const activeGroupId = useSourceControlState((s) =>
-    !scope && placementWorkspaceId ? s.activeGroupIdByWorktree[placementWorkspaceId] : undefined
+  const activeGroupId = useAppStoreEntry(
+    'activeGroupIdByWorktree',
+    !scope && placementWorkspaceId ? placementWorkspaceId : null
   )
   const scopeWorktreeId = scope?.worktreeId
   const scopedWorktrees = useMemo(
@@ -72,10 +82,13 @@ export function useSourceControlWorktreeContext() {
     [scopeWorktreeId]
   )
   // A section's history ends with its owner; only the ordinary panel caches several worktrees.
-  const worktreeMap = useSourceControlState((s) =>
-    scopeWorktreeId ? scopedWorktrees : getIndexedWorktreeMap(selectWorktreesByRepo(s))
+  const worktreeMap = useAppStoreKeyWhen(
+    !scopeWorktreeId,
+    'worktreesByRepo',
+    getIndexedWorktreeMap,
+    scopedWorktrees
   )
-  const rightSidebarTab = useSourceControlState((s) => s.rightSidebarTab)
+  const rightSidebarTab = useAppStoreKey('rightSidebarTab')
   const selectedRepo = useSourceControlState((s) =>
     scope ? null : selectRepoByIdForActiveWorkspace(s, activeWorktree?.repoId ?? null)
   )
@@ -86,65 +99,49 @@ export function useSourceControlWorktreeContext() {
   const activeRepoExecutionHostId = activeRepo?.executionHostId ?? null
   const gitIdentityDisplay = activeWorktree ? getWorktreeGitIdentityDisplay(activeWorktree) : null
   const branchName = gitIdentityDisplay?.kind === 'branch' ? gitIdentityDisplay.branchName : ''
-  const entries = useSourceControlState((s) =>
-    activeWorktreeId
-      ? (s.gitStatusByWorktree[activeWorktreeId] ?? EMPTY_GIT_STATUS_ENTRIES)
-      : EMPTY_GIT_STATUS_ENTRIES
-  )
-  const activeGitStatusHead = useSourceControlState((s) =>
-    activeWorktreeId ? (s.gitStatusHeadByWorktree?.[activeWorktreeId] ?? null) : null
-  )
-  const rebaseIndexObservation = useSourceControlState((s) =>
-    activeWorktreeId ? (s.gitRebaseIndexObservationByWorktree?.[activeWorktreeId] ?? null) : null
-  )
+  const entries =
+    useAppStoreEntry('gitStatusByWorktree', activeWorktreeId) ?? EMPTY_GIT_STATUS_ENTRIES
+  const activeGitStatusHead = useAppStoreEntry('gitStatusHeadByWorktree', activeWorktreeId) ?? null
+  const rebaseIndexObservation =
+    useAppStoreEntry('gitRebaseIndexObservationByWorktree', activeWorktreeId) ?? null
   // Null (a current host couldn't read it) and undefined (an older host) mean different things.
-  const operationRunIdentity = useSourceControlState((s) =>
-    activeWorktreeId ? s.gitOperationRunIdentityByWorktree?.[activeWorktreeId] : undefined
+  const operationRunIdentity = useAppStoreEntry(
+    'gitOperationRunIdentityByWorktree',
+    activeWorktreeId
   )
   // Distinguishes an unborn HEAD (status read, no head) from status not read yet.
-  const gitStatusLoaded = useSourceControlState((s) =>
-    activeWorktreeId ? s.gitStatusByWorktree[activeWorktreeId] !== undefined : false
+  const gitStatusLoaded = useAppStoreEntry(
+    'gitStatusByWorktree',
+    activeWorktreeId,
+    (value) => value !== undefined
   )
-  const repositoryHuge = useSourceControlState((s) =>
-    activeWorktreeId ? s.gitStatusHugeByWorktree?.[activeWorktreeId] : undefined
-  )
-  const statusReadError = useSourceControlState((s) =>
-    activeWorktreeId ? s.gitStatusReadErrorByWorktree?.[activeWorktreeId] : undefined
-  )
-  const branchEntries = useSourceControlState((s) =>
-    activeWorktreeId
-      ? (s.gitBranchChangesByWorktree[activeWorktreeId] ?? EMPTY_BRANCH_CHANGE_ENTRIES)
-      : EMPTY_BRANCH_CHANGE_ENTRIES
-  )
-  const branchSummary = useSourceControlState((s) =>
-    activeWorktreeId ? (s.gitBranchCompareSummaryByWorktree[activeWorktreeId] ?? null) : null
-  )
-  const publishedBranchLineTotal = useSourceControlState((s) =>
-    activeWorktreeId ? (s.gitBranchLineTotalByWorktree?.[activeWorktreeId] ?? null) : null
-  )
+  const repositoryHuge = useAppStoreEntry('gitStatusHugeByWorktree', activeWorktreeId)
+  const statusReadError = useAppStoreEntry('gitStatusReadErrorByWorktree', activeWorktreeId)
+  const branchEntries =
+    useAppStoreEntry('gitBranchChangesByWorktree', activeWorktreeId) ?? EMPTY_BRANCH_CHANGE_ENTRIES
+  const branchSummary =
+    useAppStoreEntry('gitBranchCompareSummaryByWorktree', activeWorktreeId) ?? null
+  const publishedBranchLineTotal =
+    useAppStoreEntry('gitBranchLineTotalByWorktree', activeWorktreeId) ?? null
   // Status and comparison refresh independently; drop totals measured against a stale fork point.
   const branchLineTotal =
     publishedBranchLineTotal && publishedBranchLineTotal.mergeBase === branchSummary?.mergeBase
       ? publishedBranchLineTotal
       : null
-  const conflictOperation = useSourceControlState((s) =>
-    activeWorktreeId ? (s.gitConflictOperationByWorktree[activeWorktreeId] ?? 'unknown') : 'unknown'
-  )
+  const conflictOperation =
+    useAppStoreEntry('gitConflictOperationByWorktree', activeWorktreeId) ?? 'unknown'
   // Preserve unknown upstream while fetching so workspace switches cannot flash Publish Branch.
-  const remoteStatus = useSourceControlState((s) =>
-    activeWorktreeId ? s.remoteStatusesByWorktree[activeWorktreeId] : undefined
+  const remoteStatus = useAppStoreEntry('remoteStatusesByWorktree', activeWorktreeId)
+  const inFlightRemoteOpKind = useAppStoreKey(
+    'remoteOperations',
+    (ops) => ops.findLast((operation) => operation.worktreeId === activeWorktreeId)?.kind ?? null
   )
-  const inFlightRemoteOpKind = useSourceControlState(
-    (s) =>
-      s.remoteOperations.findLast((operation) => operation.worktreeId === activeWorktreeId)?.kind ??
-      null
-  )
-  const isRemoteOperationActive = useSourceControlState((s) => s.isRemoteOperationActive)
+  const isRemoteOperationActive = useAppStoreKey('isRemoteOperationActive')
   const isRemoteOperationInAnotherWorktree =
     isRemoteOperationActive && inFlightRemoteOpKind === null
   const selectSettings = useMemo(() => {
     let previous: SourceControlRenderSettings | null = null
-    return ({ settings }: AppState) => {
+    return (settings: AppState['settings']) => {
       if (
         previous &&
         settings &&
@@ -167,7 +164,7 @@ export function useSourceControlWorktreeContext() {
       return previous
     }
   }, [])
-  const settings = useSourceControlState(selectSettings)
+  const settings = useAppStoreKey('settings', selectSettings)
   const hostedReviewCacheKey =
     activeRepo && branchName
       ? getHostedReviewCacheKey(
@@ -193,12 +190,12 @@ export function useSourceControlWorktreeContext() {
         )
       : null
   // Subscribe only to active repo/branch entries because background refresh replaces whole cache maps.
-  const hostedReviewEntry = useSourceControlState((s) =>
-    selectReviewCacheEntry(s.hostedReviewCache, hostedReviewCacheKey)
+  const hostedReviewEntry = useAppStoreKey('hostedReviewCache', (cache) =>
+    selectReviewCacheEntry(cache, hostedReviewCacheKey)
   )
   const hostedReviewEntryData = hostedReviewEntry?.data ?? null
-  const activePrFromQueue = useSourceControlState((s) =>
-    selectReviewCacheData(s.prCache, activePrCacheKey)
+  const activePrFromQueue = useAppStoreKey('prCache', (cache) =>
+    selectReviewCacheData(cache, activePrCacheKey)
   )
   // Route Git and metadata to the repo owner; unresolved ownership must run nothing.
   const activeRepoTarget = useMemo(
@@ -216,7 +213,7 @@ export function useSourceControlWorktreeContext() {
   )
   const activeRepoRuntimeEnvironmentId =
     activeRepoTarget?.kind === 'environment' ? activeRepoTarget.environmentId : null
-  const rightSidebarOpen = useSourceControlState((s) => s.rightSidebarOpen)
+  const rightSidebarOpen = useAppStoreKey('rightSidebarOpen')
 
   const isFolder = activeRepo ? isFolderRepo(activeRepo) : false
   const worktreePath = activeWorktree?.path ?? null

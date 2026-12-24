@@ -1,9 +1,9 @@
 import { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import {
-  useAppStateValue,
   useAppStateView,
   useAppViewExternalStore
 } from '@/store/retained-views/app-state-view'
+import { useAppStoreEntry, useAppStoreKey } from '@/store/use-app-store-keys'
 import {
   getAppLiveTabTitleStore,
   readLiveRuntimePaneTitle
@@ -58,15 +58,21 @@ export function usePaneHeaderTabSources(tabId: string, worktreeId: string): Pane
     `terminal-types\0${tabId}`,
     useCallback((projection) => projection.terminalLeafAgentTypes(tabId), [tabId])
   )
-  const autoGenerateTitle = useAppStateValue((s) => s.settings?.tabAutoGenerateTitle === true)
-  const sessionTitle = useAppStateValue(
-    (s) => s.tabsByWorktree[worktreeId]?.find((tab) => tab.id === tabId)?.aiVaultTitle ?? null
+  const autoGenerateTitle = useAppStoreKey('settings', (s) => s?.tabAutoGenerateTitle === true)
+  const sessionTitle = useAppStoreEntry(
+    'tabsByWorktree',
+    worktreeId,
+    (tabs) => tabs?.find((tab) => tab.id === tabId)?.aiVaultTitle ?? null
   )
-  const shell = useAppStateValue(
-    (s) => s.tabsByWorktree[worktreeId]?.find((tab) => tab.id === tabId)?.shellOverride
+  const shell = useAppStoreEntry(
+    'tabsByWorktree',
+    worktreeId,
+    (tabs) => tabs?.find((tab) => tab.id === tabId)?.shellOverride
   )
-  const defaultTitle = useAppStateValue(
-    (s) => s.tabsByWorktree[worktreeId]?.find((tab) => tab.id === tabId)?.defaultTitle
+  const defaultTitle = useAppStoreEntry(
+    'tabsByWorktree',
+    worktreeId,
+    (tabs) => tabs?.find((tab) => tab.id === tabId)?.defaultTitle
   )
   return useMemo(
     () => ({ autoGenerateTitle, sessionTitle, shell, defaultTitle, leafAgentTypes }),
@@ -95,8 +101,10 @@ export function usePaneHeaderTitle({
   const stableRow = useWorktreeAgentRow(paneKey)
   const legacyRow = useWorktreeAgentRow(`${tabId}:${paneId}`)
   const row = stableRow ?? legacyRow
-  const unread = useAppStateValue(
-    (s) => readAgentAttentionUnreadReason(s.unreadAgentCompletionPanes[paneKey]) !== null
+  const unread = useAppStoreEntry(
+    'unreadAgentCompletionPanes',
+    paneKey,
+    (value) => readAgentAttentionUnreadReason(value) !== null
   )
 
   const agentType = row?.agentType ?? tabSources.leafAgentTypes[leafId] ?? null

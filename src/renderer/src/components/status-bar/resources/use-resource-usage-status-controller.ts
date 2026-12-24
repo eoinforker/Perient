@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useMountedRef } from '@/hooks/useMountedRef'
-import { useAppStore } from '../../../store/index'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreKey, useAppStoreKeyWhen } from '@/store/use-app-store-keys'
 import { useLiveRuntimePaneTitlesRecord } from '@/store/keyed-subscriptions/use-keyed-store-hooks'
 import { useDaemonActions } from '../../shared/useDaemonActions'
 import type { UnifiedSessionRow } from './workspace-attribution/resource-usage-merge-types'
@@ -9,6 +8,8 @@ import type { ResourceSessionBindingInputs } from './workspace-attribution/resou
 import type { SortOption } from './popover/resource-usage-resource-tree'
 import { folderWorkspaceToWorktree } from '../../../../../shared/folder-workspaces/folder-workspace-worktree'
 import * as openSlices from './resource-usage-open-slices'
+import { getIndexedAllWorktrees } from '../../../store/slices/worktrees/listing/worktree-catalog-index'
+import { NO_ACTIVITY_STAMPS } from '../../../store/slices/worktrees/session/workspace-activity-stamps'
 import {
   resolveResourceUsageSpaceScanReady,
   type ResourceUsageSpaceScanSnapshot
@@ -29,6 +30,7 @@ import { appStoreActions } from '@/store/actions'
 let lastSelectedResourceTab: 'resources' | 'ptys' | 'cleanup' = 'resources'
 
 const NO_SESSIONS: readonly PtyListedSession[] = []
+const identity = <T,>(value: T): T => value
 
 export function useResourceUsageStatusController() {
   const snapshot = useAppStoreKey('memorySnapshot')
@@ -90,48 +92,92 @@ export function useResourceUsageStatusController() {
   })
   // Why: tab titles churn on every keystroke; only the PTYs tab reads the whole map. Resource rows watch their own title.
   const runtimePaneTitlesByTabId = useLiveRuntimePaneTitlesRecord(
-    useAppStore((s) => openSlices.getResourceUsageRuntimePaneTitlesByTabId(s, ptyViewActive)),
+    useAppStoreKeyWhen(
+      ptyViewActive,
+      'runtimePaneTitlesByTabId',
+      identity,
+      openSlices.EMPTY_RUNTIME_PANE_TITLES_BY_TAB_ID
+    ),
     ptyViewActive
   )
   // Why: the PTYs tab orders workspaces by Recent, which live stamps hold until the record catches up.
-  const worktreeActivityStamps = useAppStore((s) =>
-    openSlices.getResourceUsageWorktreeActivityStamps(s, ptyViewActive)
+  const worktreeActivityStamps = useAppStoreKeyWhen(
+    ptyViewActive,
+    'worktreeActivityStamps',
+    identity,
+    NO_ACTIVITY_STAMPS
   )
-  const folderActivityStamps = useAppStore((s) =>
-    openSlices.getResourceUsageFolderActivityStamps(s, ptyViewActive)
+  const folderActivityStamps = useAppStoreKeyWhen(
+    ptyViewActive,
+    'folderActivityStamps',
+    identity,
+    NO_ACTIVITY_STAMPS
   )
   const ptyActivityStamps = useMemo(
     () => ({ worktreeActivityStamps, folderActivityStamps }),
     [worktreeActivityStamps, folderActivityStamps]
   )
-  const repos = useAppStore((s) => openSlices.getResourceUsageRepos(s, viewActive))
-  const gitWorktrees = useAppStore((s) => openSlices.getResourceUsageAllWorktrees(s, viewActive))
-  const folders = useAppStore((s) => openSlices.getResourceUsageFolderWorkspaces(s, viewActive))
-  const projectGroups = useAppStore((s) => openSlices.getResourceUsageProjectGroups(s, viewActive))
+  const repos = useAppStoreKeyWhen(viewActive, 'repos', identity, openSlices.EMPTY_REPOS)
+  const gitWorktrees = useAppStoreKeyWhen(
+    viewActive,
+    'worktreesByRepo',
+    getIndexedAllWorktrees,
+    openSlices.EMPTY_WORKTREES
+  )
+  const folders = useAppStoreKeyWhen(
+    viewActive,
+    'folderWorkspaces',
+    identity,
+    openSlices.EMPTY_FOLDER_WORKSPACES
+  )
+  const projectGroups = useAppStoreKeyWhen(
+    viewActive,
+    'projectGroups',
+    identity,
+    openSlices.EMPTY_PROJECT_GROUPS
+  )
   const allWorktrees = useMemo(
     () => [...gitWorktrees, ...folders.map(folderWorkspaceToWorktree)],
     [gitWorktrees, folders]
   )
-  const tabsByWorktree = useAppStore((s) =>
-    openSlices.getResourceUsageTabsByWorktree(s, bindingsActive)
+  const tabsByWorktree = useAppStoreKeyWhen(
+    bindingsActive,
+    'tabsByWorktree',
+    identity,
+    openSlices.EMPTY_TABS_BY_WORKTREE
   )
   const [selectPtyTabBindings] = useState(createPtyTabBindingSelector)
-  const ptyTabsByWorktree = useAppStore((s) =>
-    selectPtyTabBindings(openSlices.getResourceUsageTabsByWorktree(s, ptyViewActive))
+  const ptyTabsByWorktree = useAppStoreKeyWhen(
+    ptyViewActive,
+    'tabsByWorktree',
+    selectPtyTabBindings,
+    selectPtyTabBindings(openSlices.EMPTY_TABS_BY_WORKTREE)
   )
-  const browserTabsByWorktree = useAppStore((s) =>
-    openSlices.getResourceUsageBrowserTabsByWorktree(s, localResourcesActive || ptyViewActive)
+  const browserTabsByWorktree = useAppStoreKeyWhen(
+    localResourcesActive || ptyViewActive,
+    'browserTabsByWorktree',
+    identity,
+    openSlices.EMPTY_BROWSER_TABS_BY_WORKTREE
   )
   // Why: full binding maps stay behind open sentinels so unchanged counts don't rerender the closed segment.
-  const ptyIdsByTabId = useAppStore((s) =>
-    openSlices.getResourceUsagePtyIdsByTabId(s, bindingsActive)
+  const ptyIdsByTabId = useAppStoreKeyWhen(
+    bindingsActive,
+    'ptyIdsByTabId',
+    identity,
+    openSlices.EMPTY_PTY_IDS_BY_TAB_ID
   )
-  const terminalLayoutsByTabId = useAppStore((s) =>
-    openSlices.getResourceUsageTerminalLayoutsByTabId(s, bindingsActive)
+  const terminalLayoutsByTabId = useAppStoreKeyWhen(
+    bindingsActive,
+    'terminalLayoutsByTabId',
+    identity,
+    openSlices.EMPTY_TERMINAL_LAYOUTS_BY_TAB_ID
   )
   // Why: sessions awaiting SSH reattach are live on the remote host with no other binding.
-  const deferredSshSessionIdsByTabId = useAppStore((s) =>
-    openSlices.getResourceUsageDeferredSshSessionIdsByTabId(s, bindingsActive)
+  const deferredSshSessionIdsByTabId = useAppStoreKeyWhen(
+    bindingsActive,
+    'deferredSshSessionIdsByTabId',
+    identity,
+    openSlices.EMPTY_DEFERRED_SSH_SESSION_IDS_BY_TAB_ID
   )
   const shownSnapshot = serverEnvironmentId ? shown.serverSnapshot : snapshot
   // Why: ptyIdsByTabId tracks mounted/live panes only; Resource Manager reads restored wake hints only for classification.
