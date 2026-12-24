@@ -7991,6 +7991,26 @@
         "planning": "規劃與文件",
         "ops": "維運",
         "personal": "個人助理"
+      },
+      "chief-of-staff": {
+        "name": "幕僚長",
+        "line": "將任務分派給其他機器人，只帶回一份安靜的摘要。",
+        "firstChat": "檢查你的其他機器人、開啟的工作區與待核准項目，再與你確認哪些事項可委派、何時需要打擾你。",
+        "watches": "你的其他機器人、工作區與待核准項目",
+        "does": "將任務分派給專業機器人，只彙整需要你決定的事項。",
+        "reports": "在這裡，平日 9:00 與 17:00",
+        "example1": "2 項待核准：Bug triage 想開啟一個 PR；Night watch 已完成 412 項測試。",
+        "example2": "已將 Safari 點擊問題轉給 Bug triage；其餘事項暫時不需要你處理。",
+        "schedules": {
+          "morning-brief": {
+            "when": "平日 9:00",
+            "what": "晨間優先事項與待決項目"
+          },
+          "end-of-day-digest": {
+            "when": "平日 17:00",
+            "what": "日終摘要"
+          }
+        }
       }
     },
     "tidyUp": {
@@ -8475,8 +8495,10 @@
         "status-brief": "用不到十行簡述有哪些變更、哪些事項受阻、哪些需要做決定。",
         "spec-format": "一頁規格：問題、決定、範圍、待釐清事項。",
         "incident-timeline": "按時間記錄進展，再草擬不究責的報告。",
-        "workspace-hygiene": "如何判斷工作區已完成或已擱置，以及移除前要確認什麼。"
-      }
+        "workspace-hygiene": "如何判斷工作區已完成或已擱置，以及移除前要確認什麼。",
+        "chief-of-staff": "將任務分派給專業機器人，合併已完成的工作，只呈現需要你決定的事項。"
+      },
+      "chiefOfStaff": "機器人統籌"
     },
     "waits": {
       "cancel": "取消",

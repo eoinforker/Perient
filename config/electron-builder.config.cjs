@@ -374,7 +374,7 @@ if (isMacRelease && !allowUnsignedRelease && !macTeamId) {
 module.exports = {
   appId,
   productName: 'Ceruden',
-  protocols: [{ name: 'Ceruden', schemes: ['ceruden', 'cerufox', 'perient', 'ceruden'] }],
+  protocols: [{ name: 'Ceruden', schemes: ['ceruden', 'cerufox', 'perient'] }],
   releaseInfo: createUpdateManifestReleaseInfo(),
   toolsets: { appimage: '1.0.3' },
   // Temporary while on SignPath quota: omit the INTEGRITY/ELECTRONASAR resource from Ceruden.exe

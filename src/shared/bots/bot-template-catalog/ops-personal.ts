@@ -66,6 +66,44 @@ export const BOT_TEMPLATES_OPS: readonly BotTemplate[] = [
 
 export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
   {
+    id: 'chief-of-staff',
+    category: 'personal',
+    name: 'Chief of staff',
+    line: 'Delegates work to your other bots and brings back one quiet digest.',
+    firstChat:
+      'Checks your other bots, open workspaces and waiting approvals, then agrees on what to delegate and when to interrupt you.',
+    mascot: 'F1',
+    color: '#b5e3d8',
+    watches: 'Your other bots, workspaces and waiting approvals',
+    does: 'Routes tasks to specialist bots and summarizes only what needs your decision.',
+    reports: 'Here, weekdays at 9 AM and 5 PM',
+    connectors: ['github', 'linear'],
+    schedules: [
+      {
+        id: 'morning-brief',
+        when: 'Weekdays at 9 AM',
+        what: 'Morning priorities and waiting decisions',
+        rrule: '0 9 * * 1-5',
+        prompt:
+          'Review open workspaces, waiting approvals and recent updates from peer bots using the chief-of-staff and status-brief skills. Lead with decisions that need my owner today, then what is running cleanly.'
+      },
+      {
+        id: 'end-of-day-digest',
+        when: 'Weekdays at 5 PM',
+        what: 'End-of-day digest',
+        rrule: '0 17 * * 1-5',
+        prompt:
+          'Summarize what shipped, what specialist bots finished and what is blocked using the chief-of-staff and status-brief skills. Keep it under ten lines and leave out noise.'
+      }
+    ],
+    events: [],
+    skills: ['chief-of-staff', 'status-brief'],
+    example: [
+      '2 approvals waiting: Bug triage wants to open a PR; Night watch finished 412 tests.',
+      'Routed the Safari tap issue to Bug triage; nothing else needs you.'
+    ]
+  },
+  {
     id: 'followup',
     category: 'personal',
     name: 'Replies you owe',

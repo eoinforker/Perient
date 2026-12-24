@@ -8171,6 +8171,26 @@
         "planning": "Planificación y documentos",
         "ops": "Operaciones",
         "personal": "Asistente personal"
+      },
+      "chief-of-staff": {
+        "name": "Jefe de gabinete",
+        "line": "Delega trabajo a tus otros bots y te trae un solo resumen tranquilo.",
+        "firstChat": "Revisa tus otros bots, espacios de trabajo abiertos y aprobaciones pendientes, y acuerda contigo qué delegar y cuándo interrumpirte.",
+        "watches": "Tus otros bots, espacios de trabajo y aprobaciones pendientes",
+        "does": "Dirige tareas a bots especialistas y resume solo lo que necesita tu decisión.",
+        "reports": "Aquí, de lunes a viernes a las 9:00 y a las 17:00",
+        "example1": "2 aprobaciones pendientes: Bug triage quiere abrir un PR; Night watch terminó 412 pruebas.",
+        "example2": "Se derivó el fallo de toque en Safari a Bug triage; nada más te necesita.",
+        "schedules": {
+          "morning-brief": {
+            "when": "De lunes a viernes a las 9:00",
+            "what": "Prioridades de la mañana y decisiones pendientes"
+          },
+          "end-of-day-digest": {
+            "when": "De lunes a viernes a las 17:00",
+            "what": "Resumen del final del día"
+          }
+        }
       }
     },
     "tidyUp": {
@@ -9595,8 +9615,10 @@
         "status-brief": "Qué cambió, qué está bloqueado y qué requiere una decisión, en menos de diez líneas.",
         "spec-format": "Una especificación de una página con el problema, la decisión, el alcance y las preguntas abiertas.",
         "incident-timeline": "Registra la hora de cada evento y redacta un informe sin buscar culpables.",
-        "workspace-hygiene": "Cómo saber si un espacio de trabajo está terminado o abandonado y qué comprobar antes de eliminarlo."
-      }
+        "workspace-hygiene": "Cómo saber si un espacio de trabajo está terminado o abandonado y qué comprobar antes de eliminarlo.",
+        "chief-of-staff": "Dirige tareas a bots especialistas, agrupa el trabajo terminado y muestra solo las decisiones que te necesitan."
+      },
+      "chiefOfStaff": "Coordinación de bots"
     },
     "host": {
       "errors": {

@@ -7942,6 +7942,26 @@
             "action": "准备笔记"
           }
         }
+      },
+      "chief-of-staff": {
+        "name": "幕僚长",
+        "line": "把任务分派给其他机器人，只带回一份安静的摘要。",
+        "firstChat": "检查你的其他机器人、打开的工作区和待审批事项，然后与你确认哪些任务可委派、何时需要打扰你。",
+        "watches": "你的其他机器人、工作区和待审批事项",
+        "does": "将任务分派给专业机器人，只汇总需要你决定的事项。",
+        "reports": "在这里，工作日 9:00 和 17:00",
+        "example1": "2 项待审批：Bug triage 想发起一个 PR；Night watch 已完成 412 项测试。",
+        "example2": "已将 Safari 点击问题转给 Bug triage；其余事项暂不需要你处理。",
+        "schedules": {
+          "morning-brief": {
+            "when": "工作日 9:00",
+            "what": "晨间优先级与待决事项"
+          },
+          "end-of-day-digest": {
+            "when": "工作日 17:00",
+            "what": "日终摘要"
+          }
+        }
       }
     },
     "tidyUp": {
@@ -8426,8 +8446,10 @@
         "status-brief": "变化、受阻、待决策：不到十行的简报",
         "spec-format": "一页规格说明：问题、决策、范围、待定问题",
         "incident-timeline": "维护带时间戳的时间线，然后起草不追责的事后报告",
-        "workspace-hygiene": "工作区何时算已完成或已废弃，以及移除前要检查什么"
-      }
+        "workspace-hygiene": "工作区何时算已完成或已废弃，以及移除前要检查什么",
+        "chief-of-staff": "将任务分派给专业机器人，合并已完成的工作，只呈现需要你拍板的事项。"
+      },
+      "chiefOfStaff": "机器人统筹"
     },
     "waits": {
       "cancel": "取消",

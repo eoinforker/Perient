@@ -31766,6 +31766,26 @@
             "what": "Fehlermuster der Bots und Eval-Prüfungen"
           }
         }
+      },
+      "chief-of-staff": {
+        "name": "Stabschef",
+        "line": "Delegiert Aufgaben an deine anderen Bots und bringt dir eine ruhige Zusammenfassung.",
+        "firstChat": "Prüft deine anderen Bots, offenen Arbeitsbereiche und wartenden Freigaben und klärt dann mit dir, was delegiert werden soll und wann du unterbrochen wirst.",
+        "watches": "Deine anderen Bots, Arbeitsbereiche und wartenden Freigaben",
+        "does": "Leitet Aufgaben an spezialisierte Bots weiter und fasst nur zusammen, was deine Entscheidung braucht.",
+        "reports": "Hier, werktags um 9 Uhr und 17 Uhr",
+        "example1": "2 Freigaben warten: Bug-Triage möchte einen PR öffnen; Nachtwache hat 412 Tests beendet.",
+        "example2": "Das Safari-Tipp-Problem wurde an Bug-Triage weitergeleitet; sonst braucht dich nichts.",
+        "schedules": {
+          "morning-brief": {
+            "when": "Werktags um 9 Uhr",
+            "what": "Morgenprioritäten und offene Entscheidungen"
+          },
+          "end-of-day-digest": {
+            "when": "Werktags um 17 Uhr",
+            "what": "Tagesabschlussbericht"
+          }
+        }
       }
     },
     "options": {
@@ -34076,10 +34096,12 @@
         "incident-timeline": "Halte Ereignisse mit Uhrzeit fest und entwirf danach einen Bericht ohne Schuldzuweisungen.",
         "workspace-hygiene": "Woran du abgeschlossene oder aufgegebene Arbeitsbereiche erkennst und was du vor dem Entfernen prüfst.",
         "design-review": "Gerenderte UI anhand von WCAG 2.2 AA und UX-Kriterien mit knappem Screenshot-Budget prüfen.",
-        "agent-tuning": "Bot-Fehler anhand von Läufen und Evals untersuchen; Anweisungen und Doku vor dem Code korrigieren."
+        "agent-tuning": "Bot-Fehler anhand von Läufen und Evals untersuchen; Anweisungen und Doku vor dem Code korrigieren.",
+        "chief-of-staff": "Leite Aufgaben an spezialisierte Bots weiter, bündele fertige Arbeit und melde nur Entscheidungen, die dich brauchen."
       },
       "designReview": "design-review",
-      "agentTuning": "agent-tuning"
+      "agentTuning": "agent-tuning",
+      "chiefOfStaff": "Stabschef-Koordination"
     },
     "google": {
       "turnOn": {

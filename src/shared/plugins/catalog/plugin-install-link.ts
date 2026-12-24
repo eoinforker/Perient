@@ -11,8 +11,7 @@ const CATALOG_URL_MAX_LENGTH = 512
 const PLUGIN_INSTALL_LINK_PREFIXES = [
   'ceruden://plugins',
   'cerufox://plugins',
-  'perient://plugins',
-  'ceruden://plugins'
+  'perient://plugins'
 ] as const
 
 export const COMMUNITY_MARKETPLACE_GIT_SOURCE: PluginMarketplaceGitSource = {

@@ -32270,6 +32270,26 @@
             "what": "Types d’échecs des bots et vérifications d’evals"
           }
         }
+      },
+      "chief-of-staff": {
+        "name": "Chef de cabinet",
+        "line": "Délègue le travail à vos autres bots et vous rapporte un résumé calme.",
+        "firstChat": "Vérifie vos autres bots, espaces de travail ouverts et approbations en attente, puis convient avec vous de ce qu’il faut déléguer et quand vous interrompre.",
+        "watches": "Vos autres bots, espaces de travail et approbations en attente",
+        "does": "Achemine les tâches vers des bots spécialisés et ne résume que ce qui exige votre décision.",
+        "reports": "Ici, en semaine à 9 h et 17 h",
+        "example1": "2 approbations en attente : Bug triage veut ouvrir une PR ; Night watch a terminé 412 tests.",
+        "example2": "Problème tactile Safari confié à Bug triage ; rien d’autre ne vous attend.",
+        "schedules": {
+          "morning-brief": {
+            "when": "En semaine à 9 h",
+            "what": "Priorités du matin et décisions en attente"
+          },
+          "end-of-day-digest": {
+            "when": "En semaine à 17 h",
+            "what": "Bilan de fin de journée"
+          }
+        }
       }
     },
     "options": {
@@ -35079,10 +35099,12 @@
         "incident-timeline": "Tenez une chronologie horodatée, puis rédigez un compte rendu sans chercher de coupable.",
         "workspace-hygiene": "Comment reconnaître un espace de travail terminé ou abandonné et quoi vérifier avant de le supprimer.",
         "design-review": "Examinez l’interface rendue selon WCAG 2.2 AA et des critères UX avec un budget de captures serré.",
-        "agent-tuning": "Diagnostiquez les échecs des bots à partir des exécutions et des evals ; corrigez les instructions et la doc avant le code."
+        "agent-tuning": "Diagnostiquez les échecs des bots à partir des exécutions et des evals ; corrigez les instructions et la doc avant le code.",
+        "chief-of-staff": "Acheminez les tâches vers des bots spécialisés, regroupez le travail terminé et ne remontez que les décisions qui vous concernent."
       },
       "designReview": "design-review",
-      "agentTuning": "agent-tuning"
+      "agentTuning": "agent-tuning",
+      "chiefOfStaff": "Coordination de bots"
     },
     "teamShare": {
       "shareWithTeammates": "Partager avec des coéquipiers…",

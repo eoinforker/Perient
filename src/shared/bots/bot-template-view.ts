@@ -35,7 +35,9 @@ export const BOT_TEMPLATE_SKILL_LINES: Record<BotTemplateSkill, string> = {
   'design-review':
     'Review rendered UI against WCAG 2.2 AA and UX checks with tight screenshot budgets.',
   'agent-tuning':
-    'Diagnose bot failures from runs and evals; fix instructions and docs before code.'
+    'Diagnose bot failures from runs and evals; fix instructions and docs before code.',
+  'chief-of-staff':
+    'Route tasks to specialist bots, batch finished work and surface only decisions that need you.'
 }
 
 /** A template event's name split into its trigger and what it does ("…: review it and post here"). */

@@ -7379,8 +7379,10 @@
         "status-brief": "Nelerin değiştiğini, hangi işlerin ilerleyemediğini ve neyin karar beklediğini on satırdan kısa bir özette anlatın.",
         "spec-format": "Tek sayfalık teknik tanım: sorun, karar, kapsam ve açık sorular.",
         "incident-timeline": "Gelişmeleri saatleriyle kaydedin, ardından kişileri suçlamadan süreci açıklayan bir rapor taslağı hazırlayın.",
-        "workspace-hygiene": "Bir çalışma alanının tamamlandığı veya terk edildiği nasıl anlaşılır ve kaldırılmadan önce neler kontrol edilir?"
-      }
+        "workspace-hygiene": "Bir çalışma alanının tamamlandığı veya terk edildiği nasıl anlaşılır ve kaldırılmadan önce neler kontrol edilir?",
+        "chief-of-staff": "Görevleri uzman botlara yönlendir, biten işleri topla ve yalnızca kararını gerektirenleri öne çıkar."
+      },
+      "chiefOfStaff": "Bot koordinasyonu"
     },
     "host": {
       "errors": {
@@ -8492,6 +8494,26 @@
           "meeting-soon": {
             "trigger": "Toplantıdan 15 dakika önce",
             "action": "Hazırlık notu"
+          }
+        }
+      },
+      "chief-of-staff": {
+        "name": "Özel kalem",
+        "line": "İşleri diğer botlara devreder ve tek bir sakin özet getirir.",
+        "firstChat": "Diğer botlarınızı, açık çalışma alanlarını ve bekleyen onayları kontrol eder; neyin devredileceğini ve size ne zaman ulaşılacağını belirler.",
+        "watches": "Diğer botlarınız, çalışma alanları ve bekleyen onaylar",
+        "does": "Görevleri uzman botlara yönlendirir ve yalnızca kararınızı gerektirenleri özetler.",
+        "reports": "Burada, hafta içi 09:00 ve 17:00",
+        "example1": "2 onay bekliyor: Bug triage bir PR açmak istiyor; Night watch 412 testi bitirdi.",
+        "example2": "Safari dokunma sorunu Bug triage’a yönlendirildi; başka bir şey sizi beklemiyor.",
+        "schedules": {
+          "morning-brief": {
+            "when": "Hafta içi 09:00",
+            "what": "Sabah öncelikleri ve bekleyen kararlar"
+          },
+          "end-of-day-digest": {
+            "when": "Hafta içi 17:00",
+            "what": "Gün sonu özeti"
           }
         }
       }

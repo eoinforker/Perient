@@ -32226,6 +32226,26 @@
           }
         },
         "watches": "Seus espaços de trabalho do Ceruden e os pull requests deles"
+      },
+      "chief-of-staff": {
+        "name": "Chefe de gabinete",
+        "line": "Delega tarefas aos seus outros bots e traz um único resumo tranquilo.",
+        "firstChat": "Verifica seus outros bots, espaços de trabalho abertos e aprovações pendentes, e combina o que delegar e quando interromper você.",
+        "watches": "Seus outros bots, espaços de trabalho e aprovações pendentes",
+        "does": "Encaminha tarefas para bots especialistas e resume apenas o que precisa da sua decisão.",
+        "reports": "Aqui, dias úteis às 9h e às 17h",
+        "example1": "2 aprovações pendentes: Bug triage quer abrir um PR; Night watch concluiu 412 testes.",
+        "example2": "Encaminhei o problema de toque no Safari para Bug triage; nada mais precisa de você.",
+        "schedules": {
+          "morning-brief": {
+            "when": "Dias úteis às 9h",
+            "what": "Prioridades da manhã e decisões pendentes"
+          },
+          "end-of-day-digest": {
+            "when": "Dias úteis às 17h",
+            "what": "Resumo do fim do dia"
+          }
+        }
       }
     },
     "new": {
@@ -34999,7 +35019,8 @@
         "status-brief": "Alterado, bloqueado, precisa de uma decisão: um briefing em menos de dez linhas.",
         "workspace-hygiene": "Quando um espaço de trabalho está concluído ou abandonado, e o que verificar antes de removê-lo.",
         "design-review": "Revise a UI renderizada segundo WCAG 2.2 AA e verificações de UX com um orçamento enxuto de capturas de tela.",
-        "agent-tuning": "Diagnostique falhas de bots a partir de execuções e evals; corrija instruções e documentação antes do código."
+        "agent-tuning": "Diagnostique falhas de bots a partir de execuções e evals; corrija instruções e documentação antes do código.",
+        "chief-of-staff": "Encaminhe tarefas a bots especialistas, agrupe o trabalho concluído e destaque apenas decisões que precisam de você."
       },
       "designReview": "design-review",
       "agentTuning": "agent-tuning",
@@ -35010,7 +35031,8 @@
       "securityChecklist": "Checklist de segurança",
       "specFormat": "Formato de especificação",
       "statusBrief": "Resumo de status",
-      "workspaceHygiene": "Manutenção de espaços de trabalho"
+      "workspaceHygiene": "Manutenção de espaços de trabalho",
+      "chiefOfStaff": "Coordenação de bots"
     },
     "teamShare": {
       "shareWithTeammates": "Compartilhar com colegas…",
