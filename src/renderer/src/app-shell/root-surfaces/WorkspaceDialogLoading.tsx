@@ -27,8 +27,8 @@ export function WorkspaceDialogLoading({
           <LoadingSpinner className="size-4" />
           <DialogTitle>
             {modal === 'worktree-palette'
-              ? t('auto.components.WorktreeJumpPalette.4ee378034d', 'Jump to...')
-              : t('auto.components.NewWorkspaceComposerModal.createWorkspace', 'Create workspace')}
+              ? t('auto.components.WorktreeJumpPalette.4ee378034d', 'Search')
+              : t('components.newWorkspace.title', 'New workspace')}
           </DialogTitle>
         </div>
       </DialogContent>

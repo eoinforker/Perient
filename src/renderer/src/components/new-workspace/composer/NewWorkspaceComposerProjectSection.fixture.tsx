@@ -123,7 +123,7 @@ function ProjectAndHostPreview({
   const [host, setHost] = useState('local')
   return (
     <div className="space-y-4 rounded-xl border border-border bg-background p-4">
-      <h1 className="text-base font-semibold">New worktree</h1>
+      <h1 className="text-base font-semibold">New workspace</h1>
       <NewWorkspaceComposerProjectSection
         projectError={null}
         selectedRepoConnectionId={null}

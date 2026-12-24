@@ -14,26 +14,11 @@ function Preview() {
   )
 }
 
-export const iconOnly = defineFixture({
-  width: 480,
+export const everySource = defineFixture({
+  width: 512,
   render: () => (
-    <div className="rounded-xl border border-border bg-background p-5">
+    <div className="rounded-xl border border-border bg-background p-6">
       <Preview />
     </div>
   )
-})
-
-export const tooltip = defineFixture({
-  width: 560,
-  render: () => (
-    <div className="rounded-xl border border-border bg-background p-5 pt-12">
-      <Preview />
-    </div>
-  ),
-  interact: async (frame) => {
-    const trigger = frame.querySelector('[data-smart-name-mode="github"]')
-    trigger?.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse' }))
-    trigger?.dispatchEvent(new FocusEvent('focus'))
-    await new Promise((resolve) => setTimeout(resolve, 800))
-  }
 })

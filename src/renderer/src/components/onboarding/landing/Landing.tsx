@@ -2,7 +2,6 @@ import { Suspense, useEffect, useEffectEvent, useMemo, useRef, useState } from '
 import { AlertTriangle, ExternalLink, FolderPlus, GitBranchPlus, Star, X } from 'lucide-react'
 import { cn } from '../../../lib/class-names'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { isGitRepoKind } from '../../../../../shared/repository/repo-kind'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import {
   dismissPreflightIssue,
@@ -227,10 +226,7 @@ export default function Landing(): React.JSX.Element {
   const repos = useAppStoreKey('repos')
   const openModal = appStoreActions.openModal
 
-  const createActionLabel =
-    repos.length > 0 && repos.every((repo) => isGitRepoKind(repo))
-      ? t('auto.components.NewWorkspaceComposerModal.createWorktree', 'Create worktree')
-      : t('auto.components.NewWorkspaceComposerModal.createWorkspace', 'Create workspace')
+  const createActionLabel = t('components.newWorkspace.title', 'New workspace')
   const moveUpLabel = t('auto.components.Landing.moveUpWorkspace', 'Move up workspace')
   const moveDownLabel = t('auto.components.Landing.moveDownWorkspace', 'Move down workspace')
   const hasProjects = repos.length > 0
