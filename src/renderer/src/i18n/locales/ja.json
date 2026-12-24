@@ -1653,7 +1653,8 @@
       "signInFailedDetail": "コンソールはブラウザで開きました。続行するには、そこでサインインしてください。"
     },
     "mobile": {
-      "teamDisabledRelay": "Ceruden Relay はチームによってオフにされています。LAN を使用してください。"
+      "teamDisabledRelay": "Ceruden Relay はチームによってオフにされています。LAN を使用してください。",
+      "anywhereNoSignInDescription": "スマートフォンはモバイル通信でも任意の Wi‑Fi でも接続できます。サインインは不要です。"
     },
     "computerUse": {
       "teamDisabled": "コンピュータ操作はチームによってオフにされています。"

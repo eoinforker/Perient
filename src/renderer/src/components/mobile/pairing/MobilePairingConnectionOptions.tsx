@@ -57,7 +57,8 @@ export function MobilePairingConnectionOptions({
   const authStatus = useAppStoreKey('cerudenProfileAuthStatus')
   const relayBlocked = useCerudenTeamFeatureBlocked(CERUDEN_CLOUD_TEAM_POLICY_FLAGS.mobileRelay)
   const relayStatus = useMobileRelayStatus()
-  const signedIn = authStatus?.state === 'connected'
+  const relayWithoutSignIn = authStatus?.relayWithoutSignIn === true
+  const signedIn = authStatus?.state === 'connected' || relayWithoutSignIn
   const reconnectRequired = authStatus?.state === 'reconnect-required'
   // Unconfigured builds have no Relay sign-in endpoint; mark unavailable instead of offering a dead CTA.
   const configured = authStatus?.configured !== false
@@ -97,10 +98,15 @@ export function MobilePairingConnectionOptions({
           'auto.components.settings.MobilePairingConnectionOptions.relayUnavailable',
           'Ceruden Relay isn’t available in this build. Use LAN.'
         )
-      : t(
-          'auto.components.settings.MobilePairingConnectionOptions.anywhereDescription',
-          'Phone can be on cellular or any Wi‑Fi. Sign-in required for Relay only.'
-        )
+      : relayWithoutSignIn
+        ? t(
+            'settings.mobile.anywhereNoSignInDescription',
+            'Phone can be on cellular or any Wi‑Fi. No sign-in needed.'
+          )
+        : t(
+            'auto.components.settings.MobilePairingConnectionOptions.anywhereDescription',
+            'Phone can be on cellular or any Wi‑Fi. Sign-in required for Relay only.'
+          )
 
   useCerudenProfileAuthStatusRefresh()
 

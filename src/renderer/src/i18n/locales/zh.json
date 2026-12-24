@@ -1612,7 +1612,8 @@
       "signInFailedDetail": "浏览器仍然打开了控制台，请在其中登录后继续"
     },
     "mobile": {
-      "teamDisabledRelay": "你的团队已关闭 Ceruden Relay，请使用局域网"
+      "teamDisabledRelay": "你的团队已关闭 Ceruden Relay，请使用局域网",
+      "anywhereNoSignInDescription": "手机可使用蜂窝网络或任意 Wi‑Fi，无需登录。"
     },
     "computerUse": {
       "teamDisabled": "你的团队已关闭“计算机控制”"

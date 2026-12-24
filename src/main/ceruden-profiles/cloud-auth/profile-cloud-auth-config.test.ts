@@ -3,8 +3,10 @@ import { installFakeAppEnvironment } from '../../../../config/scripts/test-runti
 import { hasAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import {
   allowsPlaintextCerudenCloudSession,
+  DEFAULT_HOST_KEY_RELAY_URL,
   getCerudenCloudAuthConfig,
   getCerudenPushGatewayUrl,
+  getHostKeyRelayConfig,
   isCerudenCloudDevAuthEnabled
 } from './profile-cloud-auth-config'
 
@@ -93,5 +95,39 @@ describe('Ceruden cloud auth config read from the installed app environment', ()
 
     expect(isCerudenCloudDevAuthEnabled(DEV_OVERRIDES)).toBe(true)
     expect(getCerudenCloudAuthConfig({})).toMatchObject({ configured: false })
+  })
+
+  it('defaults account-free host-key relay to ceruden.com, supports self-hosted overrides and opt-out, and blocks overrides on managed hosts', () => {
+    installFakeAppEnvironment({ isPackaged: () => true })
+
+    expect(getHostKeyRelayConfig({}, true)).toMatchObject({
+      relayOrigin: DEFAULT_HOST_KEY_RELAY_URL,
+      authConfig: {
+        relayDirectorUrl: DEFAULT_HOST_KEY_RELAY_URL,
+        relayTokenEndpoint: `${DEFAULT_HOST_KEY_RELAY_URL}/v1/desktop/auth/relay-token`,
+        clientId: 'ceruden-host'
+      }
+    })
+
+    expect(
+      getHostKeyRelayConfig({ CERUDEN_RELAY_URL: 'https://relay.selfhost.example' }, true)
+    ).toMatchObject({
+      relayOrigin: 'https://relay.selfhost.example',
+      authConfig: {
+        relayDirectorUrl: 'https://relay.selfhost.example',
+        relayTokenEndpoint: 'https://relay.selfhost.example/v1/desktop/auth/relay-token'
+      }
+    })
+
+    expect(getHostKeyRelayConfig({ CERUDEN_RELAY_URL: 'off' }, true)).toBeNull()
+    expect(getHostKeyRelayConfig({ CERUDEN_RELAY_URL: 'http://127.0.0.1:8787' }, true)).toBeNull()
+    expect(
+      getHostKeyRelayConfig({ CERUDEN_RELAY_URL: 'http://127.0.0.1:8787' }, false)
+    ).toMatchObject({ relayOrigin: 'http://127.0.0.1:8787' })
+
+    // Packaged managed devices ignore untrusted local env overrides and stay on the built-in origin.
+    expect(
+      getHostKeyRelayConfig({ CERUDEN_RELAY_URL: 'https://spoofed.example.com' }, true, true)
+    ).toMatchObject({ relayOrigin: DEFAULT_HOST_KEY_RELAY_URL })
   })
 })

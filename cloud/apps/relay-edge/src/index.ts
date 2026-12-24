@@ -17,6 +17,7 @@ import { handleUserIndexAdmin } from './admin-user-index'
 import { dialledHostname, directorConfig } from './director-config'
 import { handleDirector, type DirectorContext } from './director'
 import { frontDoorDirectorFeatures, frontDoorDirectorRoute, handleFrontDoorDirector } from './front-door-director'
+import { handleHostToken, isHostTokenPath } from './host-token'
 
 export { HostRelay, SpliceRelay, UserHosts }
 
@@ -158,6 +159,11 @@ export default {
       return reject(403)
     }
     if (!ingress && request.headers.has(INGRESS_HEADER)) { metric(env, 'ingress_refused', 1, '', [], '', requestPlace(request)) }
+    // Account-free host tokens (host-token.ts): on any hostname, ahead of the director, so the token
+    // endpoint can share the director's origin. 404 unless HOST_TOKEN_SECRET and the signing key are set.
+    if (isHostTokenPath(url.pathname)) {
+      return handleHostToken(request, url.pathname, env, { origin: ingress?.origin ?? url.origin })
+    }
     const director = directorFor(env, request, ingress)
     if (director) { return handleDirector(request, url.pathname, director) }
     // Director calls through a trusted front door (dark unless FRONT_DOOR_DIRECTOR is set).

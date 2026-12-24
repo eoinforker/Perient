@@ -1508,7 +1508,8 @@
       "signInFailedDetail": "Tu navegador la abrió de todos modos. Inicia sesión allí para continuar."
     },
     "mobile": {
-      "teamDisabledRelay": "Tu equipo desactivó Ceruden Relay. Usa LAN."
+      "teamDisabledRelay": "Tu equipo desactivó Ceruden Relay. Usa LAN.",
+      "anywhereNoSignInDescription": "El teléfono puede estar en datos móviles o cualquier Wi‑Fi. No hace falta iniciar sesión."
     },
     "computerUse": {
       "teamDisabled": "Tu equipo desactivó Computer Use."
