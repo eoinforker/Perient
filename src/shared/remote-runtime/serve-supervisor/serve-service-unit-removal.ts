@@ -6,7 +6,7 @@ import { resolveSystemdServeUnitDirectory } from './systemd-serve-unit-directory
 
 /** One `ceru serve service install` unit; profiles other than the default carry a hash suffix. */
 export type InstalledServeServiceUnit = {
-  manager: 'launchd' | 'systemd'
+  manager: 'launchd' | 'systemd' | 'task-scheduler'
   name: string
   unitPath: string
 }
@@ -27,6 +27,10 @@ export const runServeServiceManager: ServeServiceRun = async (program, args) => 
 
 function launchdDir(homeDir: string): string {
   return join(homeDir, 'Library', 'LaunchAgents')
+}
+
+function taskSchedulerDir(homeDir: string): string {
+  return join(homeDir, 'AppData', 'Roaming', 'Ceruden', 'services')
 }
 
 async function listNames(dir: string, matches: (file: string) => boolean): Promise<string[]> {
@@ -69,6 +73,16 @@ export async function listInstalledServeServiceUnits(
       unitPath: join(dir, file)
     }))
   }
+  if (platform === 'win32') {
+    const dir = taskSchedulerDir(homeDir)
+    return (await listNames(dir, (file) => /^CerudenServe(-[0-9a-f]{8})?\.xml$/.test(file))).map(
+      (file): InstalledServeServiceUnit => ({
+        manager: 'task-scheduler',
+        name: file.slice(0, -'.xml'.length),
+        unitPath: join(dir, file)
+      })
+    )
+  }
   return []
 }
 
@@ -78,9 +92,14 @@ export async function removeServeServiceUnit(
   run: ServeServiceRun,
   uid: number
 ): Promise<boolean> {
-  await (unit.manager === 'launchd'
-    ? run('launchctl', ['bootout', `gui/${uid}/${unit.name}`])
-    : run('systemctl', ['--user', 'disable', '--now', unit.name]))
+  if (unit.manager === 'launchd') {
+    await run('launchctl', ['bootout', `gui/${uid}/${unit.name}`])
+  } else if (unit.manager === 'systemd') {
+    await run('systemctl', ['--user', 'disable', '--now', unit.name])
+  } else {
+    await run('schtasks', ['/End', '/TN', unit.name])
+    await run('schtasks', ['/Delete', '/TN', unit.name, '/F'])
+  }
   const existed = await access(unit.unitPath).then(
     () => true,
     () => false

@@ -1,4 +1,4 @@
-import { BrowserWindow, ipcMain } from 'electron'
+import { app, BrowserWindow, ipcMain } from 'electron'
 import type { Store } from '../../persistence/loading-store/store'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
 import type { PersistedState } from '../../../shared/ceruden-profiles/persisted-state-types'
@@ -22,6 +22,19 @@ import {
 
 const registryRoot = getRuntimeEnvironmentRegistryRoot
 
+function applyLoginItemBackgroundSetting(enabled: boolean): void {
+  if (typeof app?.setLoginItemSettings !== 'function') {
+    return
+  }
+  try {
+    app.setLoginItemSettings({
+      openAtLogin: enabled
+    })
+  } catch (error) {
+    console.warn('[settings] Failed to update OS login item setting:', error)
+  }
+}
+
 export function registerSettingsHandlers(
   store: Store,
   agentAwakeService?: AgentAwakeService
@@ -43,6 +56,9 @@ export function registerSettingsHandlers(
   store.onSettingsChanged((updates, settings, originWebContentsId) => {
     if ('automaticUpdateMode' in updates || 'automaticUpdates' in updates) {
       applyAutomaticUpdatesSetting()
+    }
+    if ('startInBackgroundAtLogin' in updates) {
+      applyLoginItemBackgroundSetting(updates.startInBackgroundAtLogin === true)
     }
     const modeChanged =
       'computerAwakeMode' in updates || 'keepComputerAwakeWhileAgentsRun' in updates
