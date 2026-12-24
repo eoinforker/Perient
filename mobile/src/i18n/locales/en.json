@@ -508,7 +508,8 @@
     },
     "pairing": {
       "connectTimedOut": "Your computer didn’t answer in {{seconds}} seconds.",
-      "codeExpired": "This code expired or was already used. Show a new one on your computer."
+      "codeExpired": "This code expired or was already used. Show a new one on your computer.",
+      "turnOnTailscale": "Turn on Tailscale on this phone, or connect to the same Wi-Fi as your computer."
     }
   },
   "appMove": {
@@ -1425,7 +1426,8 @@
       "connectFailed": "Can't connect",
       "reconnecting": "Reconnecting…",
       "connecting": "Connecting…",
-      "labelWithHint": "{{label}}, {{hint}}"
+      "labelWithHint": "{{label}}, {{hint}}",
+      "turnOnTailscale": "Turn on Tailscale on this phone"
     },
     "hostEndpoint": {
       "addressRequired": "Enter an address.",
@@ -1437,10 +1439,12 @@
       "hostnameRequired": "Missing hostname."
     },
     "connectionPathLabel": {
-      "directTailscale": "Direct · Tailscale",
-      "directLan": "Direct · LAN",
-      "directViaTailscale": "Direct via Tailscale",
-      "directViaLan": "Direct via LAN"
+      "directTailscale": "Tailscale",
+      "directLan": "Home network",
+      "directViaTailscale": "Connected via Tailscale",
+      "directViaLan": "Connected on Home network",
+      "relay": "Relay",
+      "viaRelay": "Connected via Relay"
     },
     "pairConfirmState": {
       "missingCode": "Missing pairing code",

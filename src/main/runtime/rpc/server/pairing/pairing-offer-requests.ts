@@ -13,6 +13,7 @@ import { renderServePairingQr } from '../../../../server/serve-pairing-output'
 import { NETWORK_EXPOSURE_FAILED_GUIDANCE } from './network/network-exposure-guidance'
 import { resolveAdvertisedPairingHostname } from './network/pairing-endpoint'
 import {
+  discoverPairingOfferAddresses,
   getDefaultPairingAddress,
   pinnedListenerAddress,
   type DefaultRouteInterfaceLookup
@@ -97,6 +98,17 @@ export async function requestMobilePairingOffer(
 > {
   const relayOnly = args.connectionMode !== 'local-only' && args.localPath === false
   const ip = relayOnly ? null : await pairingAddress(server, args.address, lookup)
+  const discoveredAddresses =
+    relayOnly || !ip
+      ? []
+      : await discoverPairingOfferAddresses(server.getNetworkExposureBindHost(), {
+          explicitAddress: args.address,
+          lookup
+        })
+  const fallbackAddresses =
+    ip && discoveredAddresses.length > 0
+      ? discoveredAddresses.filter((candidate) => candidate.toLowerCase() !== ip.toLowerCase())
+      : []
   // Relay works without a direct candidate; LAN-only must refuse when none is usable.
   if (!ip && args.connectionMode === 'local-only') {
     return noPairingAddress(server, 'mobile')
@@ -104,6 +116,7 @@ export async function requestMobilePairingOffer(
   // Reuse never-scanned tokens until explicit rotation; authenticated entries remain independent.
   const offer = await server.createMobilePairingOffer({
     address: ip,
+    ...(fallbackAddresses.length > 0 ? { fallbackAddresses } : {}),
     connectionMode: args.connectionMode,
     // A Relay offer with no direct candidate advertises nothing a phone could dial, so it never
     // widens the listener beyond loopback for it, now or at a later launch (#36632, #53751).

@@ -2,7 +2,9 @@ import { resolveAdvertisedPairingEndpoint } from './pairing-endpoint'
 import {
   getPairingNetworkInterfaces,
   pinnedListenerAddress,
-  type DefaultRouteInterfaceLookup
+  readCachedTailscaleMagicDnsName,
+  type DefaultRouteInterfaceLookup,
+  type TailscaleMagicDnsLookup
 } from './pairing-network-interfaces'
 import { getWindowsDefaultRouteInterfaceNames } from './windows-default-route-interfaces'
 
@@ -18,12 +20,15 @@ const MAX_DIRECT_ENDPOINTS = 64
 export function createPairingDirectEndpointsReader(
   readBoundEndpoint: () => string | null,
   lookup: DefaultRouteInterfaceLookup = getWindowsDefaultRouteInterfaceNames,
-  now: () => number = Date.now
+  now: () => number = Date.now,
+  readMagicDnsName: TailscaleMagicDnsLookup = () => readCachedTailscaleMagicDnsName(now)
 ): () => Promise<string[]> {
   const sharedLookup = shareDefaultRouteLookup(lookup, now)
   return async () => {
     const boundEndpoint = readBoundEndpoint()
-    return boundEndpoint ? listDirectEndpoints(boundEndpoint, sharedLookup).catch(() => []) : []
+    return boundEndpoint
+      ? listDirectEndpoints(boundEndpoint, sharedLookup, readMagicDnsName).catch(() => [])
+      : []
   }
 }
 
@@ -51,7 +56,8 @@ function shareDefaultRouteLookup(
 
 async function listDirectEndpoints(
   boundEndpoint: string,
-  lookup: DefaultRouteInterfaceLookup
+  lookup: DefaultRouteInterfaceLookup,
+  readMagicDnsName: TailscaleMagicDnsLookup
 ): Promise<string[]> {
   const boundHost = new URL(boundEndpoint).hostname.replace(/^\[|\]$/g, '')
   const pinned = pinnedListenerAddress(boundHost)
@@ -61,10 +67,28 @@ async function listDirectEndpoints(
   // Bridges stay listed (ranked last): the list says which addresses are still this host's, not which to pair.
   const interfaces = await getPairingNetworkInterfaces(boundHost, lookup)
   const endpoints: string[] = []
-  for (const { address } of interfaces.slice(0, MAX_DIRECT_ENDPOINTS)) {
+  const seen = new Set<string>()
+  const pushAddress = (address: string): void => {
+    if (endpoints.length >= MAX_DIRECT_ENDPOINTS) {
+      return
+    }
     const resolved = resolveAdvertisedPairingEndpoint(boundEndpoint, address)
-    if (resolved.ok) {
+    if (resolved.ok && !seen.has(resolved.endpoint)) {
+      seen.add(resolved.endpoint)
       endpoints.push(resolved.endpoint)
+    }
+  }
+  let hasTailscale = false
+  for (const iface of interfaces.slice(0, MAX_DIRECT_ENDPOINTS)) {
+    if (iface.tailscale) {
+      hasTailscale = true
+    }
+    pushAddress(iface.address)
+  }
+  if (hasTailscale) {
+    const magicDns = await readMagicDnsName().catch(() => null)
+    if (magicDns) {
+      pushAddress(magicDns)
     }
   }
   return endpoints

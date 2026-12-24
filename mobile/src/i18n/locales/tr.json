@@ -253,7 +253,8 @@
     },
     "pairing": {
       "connectTimedOut": "Bilgisayarınız {{seconds}} saniye içinde yanıt vermedi.",
-      "codeExpired": "Bu kodun süresi doldu veya kod daha önce kullanıldı. Bilgisayarınızda yeni bir kod gösterin."
+      "codeExpired": "Bu kodun süresi doldu veya kod daha önce kullanıldı. Bilgisayarınızda yeni bir kod gösterin.",
+      "turnOnTailscale": "Bu telefonda Tailscale’i açın veya bilgisayarınızla aynı Wi-Fi ağına bağlanın."
     }
   },
   "appMove": {
@@ -2505,13 +2506,16 @@
       "relayUnreachable": "Relay'e ulaşılamadı",
       "signInDetail": "Yeniden bağlanmak için bilgisayarınızda Ceruden'da oturum açın",
       "signInRequired": "{{host}} üzerinde oturum açılması gerekiyor",
-      "tailscaleHint": "Tailscale'i kontrol edin"
+      "tailscaleHint": "Tailscale'i kontrol edin",
+      "turnOnTailscale": "Bu telefonda Tailscale’i açın"
     },
     "connectionPathLabel": {
-      "directLan": "Doğrudan · LAN",
-      "directTailscale": "Doğrudan · Tailscale",
-      "directViaLan": "LAN üzerinden doğrudan",
-      "directViaTailscale": "Tailscale üzerinden doğrudan"
+      "directLan": "Ev ağı",
+      "directTailscale": "Tailscale",
+      "directViaLan": "Ev ağına bağlandı",
+      "directViaTailscale": "Tailscale ile bağlandı",
+      "relay": "Aktarım",
+      "viaRelay": "Aktarım ile bağlandı"
     },
     "hostEndpoint": {
       "addressRequired": "Bir sunucu adresi girin.",

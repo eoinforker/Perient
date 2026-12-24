@@ -19,6 +19,7 @@ export const MobileRelayPairingJournalMetadataSchema = z
         id: z.string().min(1),
         name: z.string().min(1),
         endpoint: z.string().min(1),
+        endpoints: z.array(z.string().min(1)).max(8).optional(),
         publicKeyB64: z.string().min(1),
         lastConnected: z.number().int().nonnegative()
       })
@@ -76,6 +77,8 @@ export function createMobileRelayPairingJournal(args: {
   const installReqId = `install-${encodeBase64Url(randomBytes(16))}`
   const resumeConfirmReqId = `confirm-${encodeBase64Url(randomBytes(16))}`
   const { inviteToken, ...relayMetadata } = args.offer.relay
+  const endpoints =
+    args.offer.endpoints && args.offer.endpoints.length > 1 ? args.offer.endpoints : undefined
   return {
     metadata: MobileRelayPairingJournalMetadataSchema.parse({
       v: 1,
@@ -85,6 +88,7 @@ export function createMobileRelayPairingJournal(args: {
         id: args.hostId,
         name: args.hostName,
         endpoint: args.offer.endpoint,
+        ...(endpoints ? { endpoints } : {}),
         publicKeyB64: args.offer.publicKeyB64,
         lastConnected: args.now ?? Date.now()
       },

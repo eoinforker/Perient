@@ -261,6 +261,7 @@ export default function PairScanScreen() {
           error: err,
           timedOut,
           timeoutMs: PAIRING_OVERALL_TIMEOUT_MS,
+          offer,
           t
         })
       )

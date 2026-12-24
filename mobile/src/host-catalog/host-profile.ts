@@ -3,6 +3,7 @@ import {
   MobileRelayEndpointSchema,
   type MobileRelayEndpoint
 } from '../../../src/shared/remote-runtime/relay/mobile-relay-credential-contract'
+import { isTailscaleEndpoint } from '../../../src/shared/remote-runtime/remote-runtime-tailscale-hint'
 import { NODE_PLATFORM_NAMES } from '../transport/connection/mobile-runtime-host-platform'
 import { salvagedOptional } from '../../../src/shared/validation/zod-salvage'
 import type { HostMachine } from '../../../src/shared/execution-host/host-machine-line'
@@ -19,6 +20,8 @@ export type HostProfile = {
   lastKnownHostPlatform?: NodeJS.Platform
   lastKnownHostMachine?: HostMachine
   endpoint: string
+  /** All known direct endpoints for this host (LAN + Tailscale IP/MagicDNS) in priority order. */
+  endpoints?: string[]
   /**
    * Who chose `endpoint`: 'host' once the desktop lists it as one of its own addresses, so it may follow
    * the desktop when that address goes away; 'manual' after Edit Host, never rewritten. Absent means not
@@ -56,12 +59,17 @@ const directEndpointOriginField = salvagedOptional(
   'directEndpointOrigin',
   z.enum(['host', 'manual'])
 ).optional()
+const directEndpointsField = salvagedOptional(
+  'endpoints',
+  z.array(z.string().min(1)).max(8)
+).optional()
 
 export const HostProfileSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   ...hostNameIdentityFields,
   endpoint: z.string().min(1),
+  endpoints: directEndpointsField,
   directEndpointOrigin: directEndpointOriginField,
   deviceToken: z.string().min(1),
   publicKeyB64: z.string().min(1),
@@ -75,9 +83,51 @@ export const StoredHostProfileSchema = z.object({
   name: z.string().min(1),
   ...hostNameIdentityFields,
   endpoint: z.string().min(1),
+  endpoints: directEndpointsField,
   directEndpointOrigin: directEndpointOriginField,
   publicKeyB64: z.string().min(1),
   lastConnected: z.number().finite()
 })
 
 export type StoredHostProfile = z.infer<typeof StoredHostProfileSchema>
+
+/**
+ * Returns deduplicated direct endpoints in connection priority order:
+ * Home network (LAN) routes first, then Tailscale routes (IPv4, MagicDNS, IPv6).
+ * Manual overrides keep the user's explicit endpoint first.
+ */
+export function hostDirectEndpoints(
+  host: Pick<HostProfile, 'endpoint' | 'endpoints' | 'directEndpointOrigin'>
+): string[] {
+  const seen = new Set<string>()
+  const unique: string[] = []
+  const push = (value: string | undefined): void => {
+    const trimmed = value?.trim()
+    if (!trimmed || seen.has(trimmed)) {
+      return
+    }
+    seen.add(trimmed)
+    unique.push(trimmed)
+  }
+  push(host.endpoint)
+  for (const candidate of host.endpoints ?? []) {
+    push(candidate)
+  }
+  if (host.directEndpointOrigin === 'manual') {
+    return unique
+  }
+  const lan: string[] = []
+  const tailscale: string[] = []
+  for (const candidate of unique) {
+    if (isTailscaleEndpoint(candidate)) {
+      tailscale.push(candidate)
+    } else {
+      lan.push(candidate)
+    }
+  }
+  return [...lan, ...tailscale]
+}
+
+export function hostHasTailscaleRoute(host: Pick<HostProfile, 'endpoint' | 'endpoints'>): boolean {
+  return hostDirectEndpoints(host).some(isTailscaleEndpoint)
+}
