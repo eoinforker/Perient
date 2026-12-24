@@ -66,7 +66,9 @@ const stylesSheet = themedStyleSheet((colors) => ({
     backgroundColor: colors.sheetGroup,
     overflow: 'hidden'
   },
+  // Above the next row, whose opaque background can round over a half-pixel line.
   separator: {
+    zIndex: 1,
     height: StyleSheet.hairlineWidth,
     backgroundColor: colors.separator
   }

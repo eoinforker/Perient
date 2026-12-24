@@ -41,7 +41,7 @@ import { useResponsiveLayout } from '../../layout/responsive-layout'
 import { spacing } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColorScheme } from '../../theme/use-mobile-color-scheme'
-import { homeListStylesSheet } from '../home-list-styles'
+import { HomeListCell } from '../HomeListCell'
 import type { MobileHomeData } from '../use-mobile-home-data'
 import { MobileHomeTabEmpty } from './MobileHomeTabEmpty'
 import { useHomeTabComputer } from './MobileHomeTabComputer'
@@ -189,17 +189,10 @@ export function MobileHomeActivityTab(props: {
 
   const nameDesktop = hosts.length > 1 && hostFilter === null
   const hostById = useMemo(() => new Map(hosts.map((host) => [host.id, host])), [hosts])
-  const homeListStyles = useThemedStyles(homeListStylesSheet)
   const lastIndex = entries.length - 1
   const renderItem = useCallback(
     ({ item, index }: { item: ActivityEntry; index: number }) => (
-      <View
-        style={[
-          homeListStyles.virtualGroupCell,
-          index === 0 && homeListStyles.virtualGroupFirst,
-          index === lastIndex && homeListStyles.virtualGroupLast
-        ]}
-      >
+      <HomeListCell first={index === 0} last={index === lastIndex} inset={AGENT_ROW_TEXT_INSET}>
         <MobileActivityRow
           entry={item}
           project={item.kind === 'agent' && !item.row.entry.bot ? projectOf(item.row) : null}
@@ -209,18 +202,9 @@ export function MobileHomeActivityTab(props: {
           onOpenBot={openBotEntry}
           onClearItem={clearItem}
         />
-      </View>
+      </HomeListCell>
     ),
-    [
-      agentHandlers,
-      clearItem,
-      homeListStyles,
-      hostById,
-      lastIndex,
-      nameDesktop,
-      openBotEntry,
-      projectOf
-    ]
+    [agentHandlers, clearItem, hostById, lastIndex, nameDesktop, openBotEntry, projectOf]
   )
 
   const filteredHosts = hosts.filter((host) => hostFilter === null || host.id === hostFilter)
@@ -309,7 +293,6 @@ export function MobileHomeActivityTab(props: {
             data={entries}
             extraData={colorScheme}
             keyExtractor={(entry) => entry.key}
-            ItemSeparatorComponent={ActivitySeparator}
             renderItem={renderItem}
             ListFooterComponent={itemStatus ?? undefined}
             ListEmptyComponent={
@@ -348,15 +331,6 @@ export function MobileHomeActivityTab(props: {
       <TransientToast message={message} bottomInset={ACTIVITY_UNREAD_TOGGLE_HEIGHT + spacing.lg} />
       {picker}
     </>
-  )
-}
-
-function ActivitySeparator() {
-  const homeListStyles = useThemedStyles(homeListStylesSheet)
-  return (
-    <View style={homeListStyles.virtualGroupCell}>
-      <View style={[homeListStyles.separator, { marginLeft: AGENT_ROW_TEXT_INSET }]} />
-    </View>
   )
 }
 
