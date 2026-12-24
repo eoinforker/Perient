@@ -58,6 +58,8 @@ export const PAIRING_RELAY_OFFER_FIELDS = {
   e2eeFraming: lazyZodSchema(() => z.literal(2))
 }
 
+export const PAIRING_OFFER_MAX_ENDPOINTS = 8
+
 export function createPairingOfferSchema(now: () => number = () => Date.now()) {
   const relaySchema = z.object({
     ...PAIRING_RELAY_OFFER_FIELDS,
@@ -77,6 +79,11 @@ export function createPairingOfferSchema(now: () => number = () => Date.now()) {
     .object({
       v: z.literal(PAIRING_OFFER_VERSION),
       endpoint: z.string().min(1).max(PAIRING_ENDPOINT_MAX_CHARACTERS),
+      // Ordered direct endpoints (LAN, then Tailscale IP/MagicDNS) so phones fall back without re-pairing.
+      endpoints: z
+        .array(z.string().min(1).max(PAIRING_ENDPOINT_MAX_CHARACTERS))
+        .max(PAIRING_OFFER_MAX_ENDPOINTS)
+        .optional(),
       deviceToken: z.string().min(1).max(PAIRING_DEVICE_TOKEN_MAX_CHARACTERS),
       // Pairing pins the Curve25519 key; verify relayHostId from its decoded bytes later.
       publicKeyB64: z.string().min(1).max(PAIRING_PUBLIC_KEY_MAX_CHARACTERS),
@@ -109,3 +116,28 @@ export function createPairingOfferSchema(now: () => number = () => Date.now()) {
 export const PairingOfferSchema = lazyZodSchema(() => createPairingOfferSchema())
 export type PairingOffer = z.infer<typeof PairingOfferSchema>
 export type PairingRelay = NonNullable<PairingOffer['relay']>
+
+/** Returns all deduplicated direct endpoints in priority order, keeping `offer.endpoint` included. */
+export function getPairingOfferEndpoints(
+  offer: Pick<PairingOffer, 'endpoint' | 'endpoints'>
+): string[] {
+  const ordered: string[] = []
+  const seen = new Set<string>()
+  const push = (candidate: string | undefined): void => {
+    const trimmed = candidate?.trim()
+    if (!trimmed || seen.has(trimmed)) {
+      return
+    }
+    seen.add(trimmed)
+    ordered.push(trimmed)
+  }
+  if (offer.endpoints && offer.endpoints.length > 0) {
+    for (const candidate of offer.endpoints) {
+      push(candidate)
+    }
+    push(offer.endpoint)
+  } else {
+    push(offer.endpoint)
+  }
+  return ordered
+}

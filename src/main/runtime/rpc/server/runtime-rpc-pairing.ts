@@ -16,7 +16,11 @@ import type {
 } from '../../mobile-cloud-relay/pairing/relay-revoke-outbox'
 import type { PushUnregisterOutbox } from '../../push/push-unregister-outbox'
 import { encodePairingOffer } from '../../../../shared/remote-runtime/pairing/pairing'
-import { PAIRING_OFFER_VERSION } from '../../../../shared/remote-runtime/pairing/mobile-relay-pairing-offer'
+import {
+  PAIRING_OFFER_MAX_ENDPOINTS,
+  PAIRING_OFFER_VERSION
+} from '../../../../shared/remote-runtime/pairing/mobile-relay-pairing-offer'
+import { resolveAdvertisedPairingEndpoint } from './pairing/network/pairing-endpoint'
 import type { RuntimePairingReach } from '../../../../shared/remote-runtime/pairing/runtime-pairing-reach'
 import {
   validatePairingOfferPrerequisites,
@@ -243,8 +247,32 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
     )
   }
 
+  protected resolveFallbackPairingEndpoints(
+    primaryEndpoint: string,
+    fallbackAddresses?: readonly string[]
+  ): string[] | undefined {
+    const boundEndpoint = this.getWebSocketEndpoint()
+    if (!boundEndpoint || !fallbackAddresses || fallbackAddresses.length === 0) {
+      return undefined
+    }
+    const endpoints = [primaryEndpoint]
+    const seen = new Set([primaryEndpoint])
+    for (const address of fallbackAddresses) {
+      const resolved = resolveAdvertisedPairingEndpoint(boundEndpoint, address)
+      if (resolved.ok && !seen.has(resolved.endpoint)) {
+        seen.add(resolved.endpoint)
+        endpoints.push(resolved.endpoint)
+      }
+      if (endpoints.length >= PAIRING_OFFER_MAX_ENDPOINTS) {
+        break
+      }
+    }
+    return endpoints.length > 1 ? endpoints : undefined
+  }
+
   createPairingOffer(args: {
     address?: string | null
+    fallbackAddresses?: readonly string[]
     name?: string
     rotate?: boolean
     scope?: DeviceScope
@@ -264,6 +292,7 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
         available: true
         pairingUrl: string
         endpoint: string
+        endpoints?: string[]
         deviceId: string
         webClientUrl: string | null
         offerExpiresAt: number | null
@@ -273,6 +302,7 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
       return prerequisites
     }
     const { endpoint, publicKeyB64, deviceRegistry } = prerequisites
+    const endpoints = this.resolveFallbackPairingEndpoints(endpoint, args.fallbackAddresses)
     const deviceName = args.name ?? `CLI ${new Date().toLocaleDateString()}`
     const scope = args.scope ?? 'runtime'
     let device: TokenDeviceEntry
@@ -298,6 +328,7 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
     const pairingUrl = encodePairingOffer({
       v: PAIRING_OFFER_VERSION,
       endpoint,
+      ...(endpoints ? { endpoints } : {}),
       deviceToken: device.token,
       publicKeyB64,
       pairedDeviceId: device.deviceId,
@@ -308,6 +339,7 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
       available: true,
       pairingUrl,
       endpoint,
+      ...(endpoints ? { endpoints } : {}),
       deviceId: device.deviceId,
       webClientUrl:
         this.webClientRoot && scope === 'runtime' ? createWebClientUrl(endpoint, pairingUrl) : null,

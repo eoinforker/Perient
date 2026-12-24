@@ -220,6 +220,8 @@ export class RuntimeRpcMobilePairing extends RuntimeRpcBotShareOffers {
     return mintAutomaticMobilePairingOffer(
       {
         validatePrerequisites: (prereqArgs) => this.validatePairingOfferPrerequisites(prereqArgs),
+        resolveFallbackEndpoints: (primaryEndpoint, fallbackAddresses) =>
+          this.resolveFallbackPairingEndpoints(primaryEndpoint, fallbackAddresses),
         getRelayProvider: () => this.mobileRelayPairingProvider,
         installRelayProvider: this.mobileRelayPairingProviderInstaller,
         isGenerationCurrent: (gen) => gen === this.mobilePairingOfferGeneration,

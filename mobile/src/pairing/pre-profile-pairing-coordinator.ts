@@ -242,9 +242,18 @@ async function runPairing(
   onProgress()
   assertPairingActive(isDisposed)
 
+  const effectiveOffer: PairingOffer =
+    winner.path === 'direct' && winner.endpoint && winner.endpoint !== offer.endpoint
+      ? {
+          ...offer,
+          endpoint: winner.endpoint,
+          endpoints: offer.endpoints ?? [winner.endpoint, offer.endpoint]
+        }
+      : offer
+
   if (!journal) {
     return commitDirectPairingResult({
-      offer,
+      offer: effectiveOffer,
       hostId,
       hostName,
       now,
@@ -260,6 +269,13 @@ async function runPairing(
     ...journal,
     metadata: {
       ...journal.metadata,
+      host: {
+        ...journal.metadata.host,
+        endpoint: effectiveOffer.endpoint,
+        ...(effectiveOffer.endpoints && effectiveOffer.endpoints.length > 1
+          ? { endpoints: effectiveOffer.endpoints }
+          : {})
+      },
       winner: winner.path,
       authorizationMode: winner.path === 'direct' ? 'authenticated-direct' : 'relay-basis'
     }

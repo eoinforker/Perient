@@ -201,13 +201,18 @@ export function classifyConnection(
   }
 
   // Apply escalation through every redial state so failures cannot revert to Connecting during each attempt.
+  const tailscaleDetail =
+    hint && !args.omitAdvice
+      ? t('connection.connectionHealth.turnOnTailscale', 'Turn on Tailscale on this phone')
+      : undefined
   if (reconnectAttempts >= UNREACHABLE_ATTEMPTS) {
     if (lastConnectedAt == null) {
       return {
         kind: 'unreachable',
         label: t('connection.connectionHealth.desktopUnreachable', "Can't reach desktop"),
         reason: 'never-connected',
-        hint
+        hint,
+        ...(tailscaleDetail ? { detail: tailscaleDetail } : {})
       }
     }
     if (now - lastConnectedAt >= STALE_SINCE_LAST_CONNECT_MS) {
@@ -215,7 +220,8 @@ export function classifyConnection(
         kind: 'unreachable',
         label: t('connection.connectionHealth.desktopUnreachable', "Can't reach desktop"),
         reason: 'stale',
-        hint
+        hint,
+        ...(tailscaleDetail ? { detail: tailscaleDetail } : {})
       }
     }
   }

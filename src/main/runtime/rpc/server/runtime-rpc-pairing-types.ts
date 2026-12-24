@@ -75,6 +75,7 @@ export type PairingOfferUnavailable = {
 
 export type MobilePairingOfferArgs = {
   address?: string | null
+  fallbackAddresses?: readonly string[]
   connectionMode?: MobilePairingConnectionMode
   name?: string
   rotate?: boolean
@@ -100,6 +101,7 @@ export type MobilePairingOfferAvailable = {
   available: true
   pairingUrl: string
   endpoint: string
+  endpoints?: string[]
   deviceId: string
   webClientUrl: string | null
   /** Null when the offer stays valid until scanned. */

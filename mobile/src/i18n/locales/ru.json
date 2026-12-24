@@ -267,7 +267,8 @@
     },
     "pairing": {
       "connectTimedOut": "Компьютер не ответил за {{seconds}} с.",
-      "codeExpired": "Срок действия этого кода истёк, или он уже использован. Покажите новый код на компьютере."
+      "codeExpired": "Срок действия этого кода истёк, или он уже использован. Покажите новый код на компьютере.",
+      "turnOnTailscale": "Включите Tailscale на этом телефоне или подключитесь к той же сети Wi-Fi, что и компьютер."
     }
   },
   "appMove": {
@@ -2641,13 +2642,16 @@
       "relayUnreachable": "Не удаётся связаться с Relay",
       "signInDetail": "Войдите в Ceruden на компьютере, чтобы подключиться снова",
       "signInRequired": "Требуется вход на {{host}}",
-      "tailscaleHint": "проверьте Tailscale"
+      "tailscaleHint": "проверьте Tailscale",
+      "turnOnTailscale": "Включите Tailscale на этом телефоне"
     },
     "connectionPathLabel": {
-      "directLan": "Напрямую · LAN",
-      "directTailscale": "Напрямую · Tailscale",
-      "directViaLan": "Напрямую через LAN",
-      "directViaTailscale": "Напрямую через Tailscale"
+      "directLan": "Домашняя сеть",
+      "directTailscale": "Tailscale",
+      "directViaLan": "Подключено через домашнюю сеть",
+      "directViaTailscale": "Подключено через Tailscale",
+      "relay": "Ретранслятор",
+      "viaRelay": "Подключено через ретранслятор"
     },
     "hostEndpoint": {
       "addressRequired": "Введите адрес сервера.",

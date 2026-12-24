@@ -253,7 +253,8 @@
     },
     "pairing": {
       "connectTimedOut": "컴퓨터가 {{seconds}}초 안에 응답하지 않았습니다.",
-      "codeExpired": "이 코드는 만료되었거나 이미 사용되었습니다. 컴퓨터에 새 코드를 표시하세요."
+      "codeExpired": "이 코드는 만료되었거나 이미 사용되었습니다. 컴퓨터에 새 코드를 표시하세요.",
+      "turnOnTailscale": "이 휴대폰에서 Tailscale을 켜거나 컴퓨터와 같은 Wi-Fi에 연결하세요."
     }
   },
   "appMove": {
@@ -2501,13 +2502,16 @@
       "relayUnreachable": "Relay에 연결할 수 없음",
       "signInDetail": "다시 연결하려면 데스크톱에서 Ceruden에 로그인하세요.",
       "signInRequired": "{{host}}에서 로그인 필요",
-      "tailscaleHint": "Tailscale 확인"
+      "tailscaleHint": "Tailscale 확인",
+      "turnOnTailscale": "이 휴대폰에서 Tailscale을 켜세요"
     },
     "connectionPathLabel": {
-      "directLan": "직접 연결 · LAN",
-      "directTailscale": "직접 연결 · Tailscale",
-      "directViaLan": "LAN으로 직접 연결",
-      "directViaTailscale": "Tailscale로 직접 연결"
+      "directLan": "홈 네트워크",
+      "directTailscale": "Tailscale",
+      "directViaLan": "홈 네트워크에 연결됨",
+      "directViaTailscale": "Tailscale로 연결됨",
+      "relay": "릴레이",
+      "viaRelay": "릴레이로 연결됨"
     },
     "hostEndpoint": {
       "addressRequired": "호스트 주소를 입력하세요.",

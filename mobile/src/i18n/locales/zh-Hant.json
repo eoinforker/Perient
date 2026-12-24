@@ -253,7 +253,8 @@
     },
     "pairing": {
       "connectTimedOut": "你的電腦在 {{seconds}} 秒內沒有回應。",
-      "codeExpired": "此配對碼已過期或已被使用。請在電腦上顯示新的配對碼。"
+      "codeExpired": "此配對碼已過期或已被使用。請在電腦上顯示新的配對碼。",
+      "turnOnTailscale": "請在此手機上開啟 Tailscale，或連線至與電腦相同的 Wi-Fi。"
     }
   },
   "appMove": {
@@ -2501,13 +2502,16 @@
       "relayUnreachable": "無法連上 Relay",
       "signInDetail": "在電腦上登入 Ceruden 即可重新連線",
       "signInRequired": "請在 {{host}} 上登入",
-      "tailscaleHint": "檢查 Tailscale"
+      "tailscaleHint": "檢查 Tailscale",
+      "turnOnTailscale": "請在此手機上開啟 Tailscale"
     },
     "connectionPathLabel": {
-      "directLan": "直接連線 · LAN",
-      "directTailscale": "直接連線 · Tailscale",
-      "directViaLan": "透過 LAN 直接連線",
-      "directViaTailscale": "透過 Tailscale 直接連線"
+      "directLan": "家庭網路",
+      "directTailscale": "Tailscale",
+      "directViaLan": "已連線至家庭網路",
+      "directViaTailscale": "已透過 Tailscale 連線",
+      "relay": "中繼",
+      "viaRelay": "透過中繼連線"
     },
     "hostEndpoint": {
       "addressRequired": "請輸入主機位址。",

@@ -260,7 +260,8 @@
     },
     "pairing": {
       "connectTimedOut": "Seu computador não respondeu em {{seconds}} segundos.",
-      "codeExpired": "Este código expirou ou já foi usado. Mostre um novo no seu computador."
+      "codeExpired": "Este código expirou ou já foi usado. Mostre um novo no seu computador.",
+      "turnOnTailscale": "Ative o Tailscale neste telefone ou conecte-se ao mesmo Wi-Fi do seu computador."
     }
   },
   "appMove": {
@@ -2573,13 +2574,16 @@
       "relayUnreachable": "Não foi possível acessar o Relay",
       "signInDetail": "Entre no Ceruden no seu desktop para se reconectar",
       "signInRequired": "Login necessário em {{host}}",
-      "tailscaleHint": "verifique o Tailscale"
+      "tailscaleHint": "verifique o Tailscale",
+      "turnOnTailscale": "Ative o Tailscale neste telefone"
     },
     "connectionPathLabel": {
-      "directLan": "Direta · LAN",
-      "directTailscale": "Direta · Tailscale",
-      "directViaLan": "Direta via LAN",
-      "directViaTailscale": "Direta via Tailscale"
+      "directLan": "Rede doméstica",
+      "directTailscale": "Tailscale",
+      "directViaLan": "Conectado na rede doméstica",
+      "directViaTailscale": "Conectado via Tailscale",
+      "relay": "Relay",
+      "viaRelay": "Conectado via Relay"
     },
     "hostEndpoint": {
       "addressRequired": "Digite o endereço de um host.",

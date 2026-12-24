@@ -26,6 +26,7 @@ const RELAY_PROVIDER_INSTALL_WAIT_MS = 15_000
 
 export type AutomaticMobilePairingArgs = {
   address?: string | null
+  fallbackAddresses?: readonly string[]
   name?: string
   rotate?: boolean
   offerTtlMs?: number
@@ -38,6 +39,10 @@ export type AutomaticMobilePairingHost = {
     address?: string | null
     createdByDeviceId?: string
   }) => PairingOfferPrerequisites
+  resolveFallbackEndpoints?: (
+    primaryEndpoint: string,
+    fallbackAddresses?: readonly string[]
+  ) => string[] | undefined
   getRelayProvider: () => MobileRelayPairingProvider | null
   installRelayProvider: (() => Promise<unknown>) | null
   isGenerationCurrent: (generation: number) => boolean
@@ -45,6 +50,7 @@ export type AutomaticMobilePairingHost = {
   getE2EEPublicKey: () => string | null
   createDirectOffer: (args: {
     address?: string | null
+    fallbackAddresses?: readonly string[]
     name?: string
     rotate?: boolean
     offerTtlMs?: number
@@ -57,6 +63,7 @@ export type AutomaticMobilePairingHost = {
         available: true
         pairingUrl: string
         endpoint: string
+        endpoints?: string[]
         deviceId: string
         webClientUrl: string | null
         offerExpiresAt: number | null
@@ -244,16 +251,19 @@ export async function mintAutomaticMobilePairingOffer(
       message: 'E2EE public key unavailable for Relay pairing'
     })
   }
+  const directEndpoints = host.resolveFallbackEndpoints?.(directEndpoint, args.fallbackAddresses)
   return {
     available: true,
     deviceId: candidateDeviceId,
     endpoint: directEndpoint,
+    ...(directEndpoints ? { endpoints: directEndpoints } : {}),
     webClientUrl,
     offerExpiresAt,
     connectionMode: 'automatic',
     pairingUrl: encodePairingOffer({
       v: PAIRING_OFFER_VERSION,
       endpoint: directEndpoint,
+      ...(directEndpoints ? { endpoints: directEndpoints } : {}),
       deviceToken,
       publicKeyB64,
       pairedDeviceId: candidateDeviceId,

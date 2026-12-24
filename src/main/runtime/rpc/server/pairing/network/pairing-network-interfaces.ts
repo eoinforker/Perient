@@ -106,7 +106,9 @@ export async function getPairingNetworkInterfaces(
       if (!listenerServesFamily(listenerCanonical, addr.family)) {
         continue
       }
-      const tailscale = tailscaleAdapter && isTailnetIPv4Address(addr.address)
+      const isTailnetIpv6 =
+        addr.family === 'IPv6' && addr.address.toLowerCase().startsWith('fd7a:115c:a1e0:')
+      const tailscale = tailscaleAdapter && (isTailnetIPv4Address(addr.address) || isTailnetIpv6)
       result.push({
         name,
         address: addr.address,
@@ -170,4 +172,130 @@ export async function getDefaultPairingAddress(
       await getPairingNetworkInterfaces(listenerHost, getDefaultRouteInterfaceNames)
     ) ?? null
   )
+}
+
+export type TailscaleMagicDnsLookup = () => Promise<string | null>
+
+const MAGIC_DNS_CACHE_MS = 30_000
+const MAGIC_DNS_TIMEOUT_MS = 1_500
+let cachedMagicDns: { promise: Promise<string | null>; settledAt: number | null } | null = null
+
+export function readCachedTailscaleMagicDnsName(
+  now: () => number = Date.now
+): Promise<string | null> {
+  if (
+    cachedMagicDns &&
+    (cachedMagicDns.settledAt === null || now() - cachedMagicDns.settledAt < MAGIC_DNS_CACHE_MS)
+  ) {
+    return cachedMagicDns.promise
+  }
+  const entry: { promise: Promise<string | null>; settledAt: number | null } = {
+    promise: (async () => {
+      try {
+        const { getTailscaleStatus } = await import('../../../../../tailscale-serve/daemon-status')
+        const status = await getTailscaleStatus({ timeoutMs: MAGIC_DNS_TIMEOUT_MS })
+        if (!status.ok || !status.value.running || !status.value.magicDnsName) {
+          return null
+        }
+        return status.value.magicDnsName
+      } catch {
+        return null
+      }
+    })(),
+    settledAt: null
+  }
+  void entry.promise.then(() => {
+    entry.settledAt = now()
+  })
+  cachedMagicDns = entry
+  return entry.promise
+}
+
+/**
+ * Discovers all reachable pairing addresses in priority order for multi-address QR codes:
+ * LAN addresses first, then Tailscale IPv4 / MagicDNS / IPv6, then other tunnels.
+ * If an explicit `explicitAddress` was picked, it leads the list while preserving fallbacks.
+ */
+export async function discoverPairingOfferAddresses(
+  listenerHost: string,
+  options: {
+    explicitAddress?: string | null
+    lookup?: DefaultRouteInterfaceLookup
+    readInterfaces?: () => Promise<NetworkInterface[]>
+    readMagicDnsName?: TailscaleMagicDnsLookup
+    maxAddresses?: number
+  } = {}
+): Promise<string[]> {
+  const maxAddresses = options.maxAddresses ?? 8
+  const pinned = pinnedListenerAddress(listenerHost)
+  const ordered: string[] = []
+  const seen = new Set<string>()
+  const push = (address: string | null | undefined): void => {
+    const trimmed = address?.trim()
+    if (!trimmed || ordered.length >= maxAddresses) {
+      return
+    }
+    const key = trimmed.toLowerCase()
+    if (seen.has(key)) {
+      return
+    }
+    seen.add(key)
+    ordered.push(trimmed)
+  }
+
+  push(options.explicitAddress)
+  if (pinned !== undefined) {
+    push(pinned)
+    return ordered
+  }
+
+  const interfaces = await (
+    options.readInterfaces ??
+    (() =>
+      getPairingNetworkInterfaces(
+        listenerHost,
+        options.lookup ?? getWindowsDefaultRouteInterfaceNames
+      ))
+  )()
+  const lanAddresses: string[] = []
+  const tailscaleIpv4: string[] = []
+  const tailscaleIpv6: string[] = []
+  const otherTunnels: string[] = []
+
+  for (const iface of interfaces) {
+    if (isVirtualBridgeInterface(iface.name, iface.hasDefaultRoute)) {
+      continue
+    }
+    if (iface.tailscale) {
+      if (iface.address.includes(':')) {
+        tailscaleIpv6.push(iface.address)
+      } else {
+        tailscaleIpv4.push(iface.address)
+      }
+    } else if (iface.tunnel) {
+      otherTunnels.push(iface.address)
+    } else {
+      lanAddresses.push(iface.address)
+    }
+  }
+
+  for (const address of lanAddresses) {
+    push(address)
+  }
+  for (const address of tailscaleIpv4) {
+    push(address)
+  }
+  if (tailscaleIpv4.length > 0 || tailscaleIpv6.length > 0) {
+    const magicDns = await (options.readMagicDnsName ?? readCachedTailscaleMagicDnsName)().catch(
+      () => null
+    )
+    push(magicDns)
+  }
+  for (const address of tailscaleIpv6) {
+    push(address)
+  }
+  for (const address of otherTunnels) {
+    push(address)
+  }
+  return ordered
 }

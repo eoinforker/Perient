@@ -33,10 +33,18 @@ export type PairingCandidatePath = 'direct' | 'relay'
 export type PairingCandidate = {
   path: PairingCandidatePath
   client: PairingCandidateClient
+  /** Direct endpoint URL dialed by this candidate, when `path === 'direct'`. */
+  endpoint?: string
+  /** Lower wins simultaneous ties: 0 = Home network (LAN), 1 = Tailscale, 2 = Relay. */
+  routePriority?: number
 }
 
 export type PairingCandidateWinner = PairingCandidate & {
   status: HostStatusReply | null
+}
+
+function candidatePriority(candidate: PairingCandidate): number {
+  return candidate.routePriority ?? (candidate.path === 'direct' ? 0 : 2)
 }
 
 export function racePairingCandidates(
@@ -63,13 +71,15 @@ export function racePairingCandidates(
           }
           selectionQueued = true
           // Why: defer one microtask so simultaneous successes are visible and
-          // direct deterministically wins the exact tie regardless of callback order.
+          // LAN > Tailscale > Relay deterministically wins the exact tie regardless of callback order.
           queueMicrotask(() => {
             if (settled) {
               return
             }
             settled = true
-            const winner = successes.find(({ path }) => path === 'direct') ?? successes[0]!
+            const winner =
+              [...successes].sort((a, b) => candidatePriority(a) - candidatePriority(b))[0] ??
+              successes[0]!
             for (const loser of candidates) {
               if (loser.client !== winner.client) {
                 loser.client.close()
