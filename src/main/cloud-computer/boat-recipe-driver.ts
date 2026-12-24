@@ -45,6 +45,7 @@ import {
 } from './boat-sandbox-calls'
 import { INSTALL_LABEL, INSTANCE_LABEL } from './cloud-computer-account'
 import { signInToGitHub } from './cloud-computer-github-sign-in'
+import { syncLocalConfigToCloudComputer } from './cloud-computer-local-handoff'
 import { installIdOf, type AccountLedger, type CloudComputerSshKey } from './cloud-computer-files'
 
 const SSH_USER = 'user'
@@ -117,6 +118,16 @@ export class BoatRecipeDriver implements EnvironmentRecipeDriver {
           const token = await this.deps.gitHubToken()
           const signedIn = token && (await signInToGitHub(client, created.id, token, signal))
           log.write(signedIn ? 'Signed in to GitHub' : 'Couldn’t sign in to GitHub, continuing')
+        }
+        if (preferences.shareLocalConfig === true) {
+          const synced = await syncLocalConfigToCloudComputer(
+            client,
+            created.id,
+            signal ? { signal } : {}
+          )
+          if (synced > 0) {
+            log.write(`Synced ${synced} local MCP/skill file(s)`)
+          }
         }
         log.write('Connecting')
         const { id } = created

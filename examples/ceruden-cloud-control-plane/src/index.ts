@@ -6,21 +6,18 @@ import {
   jsonResponse,
   readRecord
 } from './auth'
+import { handleBillingCheckout, handleBillingPortal, handleStripeWebhook } from './billing-routes'
 import {
   CloudLedger,
   hourlyRateCentsForSize,
   type ManagedPlan,
   type ManagedSandboxRecord
 } from './ledger'
-import {
-  CREDIT_PACKS,
-  createStripeCheckoutSession,
-  createStripePortalSession,
-  isCreditPackId,
-  verifyStripeWebhookSignature
-} from './stripe'
+import { handlePreviewProxy, renderBillingResultPage } from './preview'
 
 export { CloudLedger, Sandbox }
+
+const MAX_UPLOAD_BYTES = 64 * 1024 * 1024
 
 export type Env = {
   SANDBOX: DurableObjectNamespace<Sandbox>
@@ -53,55 +50,38 @@ function serializeSandbox(env: Env, rec: ManagedSandboxRecord): Record<string, u
     state: rec.state,
     size: rec.size,
     labels: rec.labels,
-    awakeSince: rec.awakeSince,
-    sleepsAt: rec.sleepsAt,
+    awakeSince: rec.awakeSince ? Date.parse(rec.awakeSince) : null,
+    sleepsAt: rec.sleepsAt ? Date.parse(rec.sleepsAt) : null,
     monthDollars: Number((rec.monthCents / 100).toFixed(2)),
     previewUrl: `${baseUrl}/preview/${encodeURIComponent(rec.id)}/`
   }
 }
 
-async function handleStripeWebhook(request: Request, env: Env): Promise<Response> {
-  if (!env.STRIPE_WEBHOOK_SECRET) {
-    return jsonResponse({ error: 'Stripe webhook secret not configured.' }, 503)
-  }
-  const payload = await request.text()
-  const sig = request.headers.get('stripe-signature') ?? ''
-  if (!(await verifyStripeWebhookSignature(payload, sig, env.STRIPE_WEBHOOK_SECRET))) {
-    return jsonResponse({ error: 'Invalid Stripe signature.' }, 400)
-  }
-  const event = readRecord(JSON.parse(payload))
-  const eventId = typeof event.id === 'string' ? event.id : ''
-  if (event.type === 'checkout.session.completed' && eventId) {
-    const obj = readRecord(readRecord(event.data).object)
-    const meta = readRecord(obj.metadata)
-    const userId =
-      (typeof meta.user_id === 'string' && meta.user_id) ||
-      (typeof obj.client_reference_id === 'string' ? obj.client_reference_id : '')
-    const creditsCents = Number.parseInt(String(meta.credits_cents ?? '0'), 10)
-    const planRaw = typeof meta.plan === 'string' ? meta.plan : undefined
-    const plan: ManagedPlan | undefined =
-      planRaw === 'pro' || planRaw === 'team' ? planRaw : undefined
-    const customerId = typeof obj.customer === 'string' ? obj.customer : null
-    if (userId && Number.isFinite(creditsCents) && creditsCents > 0) {
-      await ledgerStub(env).applyStripeCredit({
-        eventId,
-        userId,
-        creditsCents,
-        stripeCustomerId: customerId,
-        ...(plan ? { plan } : {})
-      })
-    }
-  }
-  return jsonResponse({ received: true })
-}
-
 export default {
+  async scheduled(_controller: ScheduledController, env: Env): Promise<void> {
+    const ledger = ledgerStub(env)
+    const { toSleep } = await ledger.meterActiveSandboxes(Date.now())
+    await Promise.allSettled(
+      toSleep.map(async (sandboxId) => {
+        await getSandbox(env.SANDBOX, sandboxId)
+          .destroy()
+          .catch(() => undefined)
+      })
+    )
+  },
+
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
     const path = url.pathname
 
     if (request.method === 'GET' && path === '/v1/health') {
       return jsonResponse({ ok: true, service: 'ceruden-cloud' })
+    }
+    if (request.method === 'GET' && path === '/billing/success') {
+      return renderBillingResultPage('success')
+    }
+    if (request.method === 'GET' && path === '/billing/cancel') {
+      return renderBillingResultPage('cancel')
     }
     if (request.method === 'GET' && path === '/auth/github') {
       return handleGitHubAuthStart(url, env)
@@ -111,6 +91,12 @@ export default {
     }
     if (request.method === 'POST' && path === '/v1/billing/webhook') {
       return handleStripeWebhook(request, env)
+    }
+    if (path.startsWith('/preview/')) {
+      const preview = await handlePreviewProxy(request, url, env)
+      if (preview) {
+        return preview
+      }
     }
 
     const user = await authenticateRequest(request, env)
@@ -133,48 +119,16 @@ export default {
         billingEnabled: Boolean(env.STRIPE_SECRET_KEY)
       })
     }
-
     if (request.method === 'POST' && path === '/v1/billing/checkout') {
-      if (!env.STRIPE_SECRET_KEY) {
-        return jsonResponse({ error: 'Stripe billing is not enabled on this control plane.' }, 503)
-      }
-      const body = readRecord(await request.json().catch(() => ({})))
-      if (!isCreditPackId(body.pack)) {
-        return jsonResponse({ error: 'Unknown credit pack or plan.' }, 400)
-      }
-      const baseUrl = env.APP_BASE_URL.replace(/\/+$/, '')
-      const session = await createStripeCheckoutSession({
-        stripeSecretKey: env.STRIPE_SECRET_KEY,
-        userId: user.id,
-        email: user.email,
-        stripeCustomerId: user.stripeCustomerId,
-        pack: CREDIT_PACKS[body.pack],
-        successUrl: `${baseUrl}/billing/success`,
-        cancelUrl: `${baseUrl}/billing/cancel`
-      })
-      return jsonResponse({ url: session.url, sessionId: session.id })
+      return handleBillingCheckout(request, user, env)
     }
-
     if (request.method === 'POST' && path === '/v1/billing/portal') {
-      if (!env.STRIPE_SECRET_KEY || !user.stripeCustomerId) {
-        return jsonResponse(
-          { error: 'No Stripe billing customer found yet. Add credits first.' },
-          400
-        )
-      }
-      const portal = await createStripePortalSession({
-        stripeSecretKey: env.STRIPE_SECRET_KEY,
-        stripeCustomerId: user.stripeCustomerId,
-        returnUrl: env.APP_BASE_URL
-      })
-      return jsonResponse({ url: portal.url })
+      return handleBillingPortal(user, env)
     }
-
     if (request.method === 'GET' && path === '/v1/sandboxes') {
       const boxes = await ledger.listSandboxes(user.id)
       return jsonResponse({ sandboxes: boxes.map((b) => serializeSandbox(env, b)) })
     }
-
     if (request.method === 'POST' && path === '/v1/sandboxes') {
       if (user.balanceCents <= 0) {
         return jsonResponse(
@@ -194,10 +148,17 @@ export default {
         )
       }
       const body = readRecord(await request.json().catch(() => ({})))
-      const id = `cc-${crypto.randomUUID().slice(0, 12)}`
+      const id =
+        typeof body.id === 'string' && body.id.trim()
+          ? body.id.trim()
+          : `cc-${crypto.randomUUID().slice(0, 12)}`
       const size = typeof body.size === 'string' ? body.size : 'default'
       const stopAfterSeconds =
-        typeof body.stopAfterSeconds === 'number' ? body.stopAfterSeconds : null
+        typeof body.sleepAfterSeconds === 'number'
+          ? body.sleepAfterSeconds
+          : typeof body.stopAfterSeconds === 'number'
+            ? body.stopAfterSeconds
+            : null
       const now = Date.now()
       const labels: Record<string, string> = {}
       for (const [k, v] of Object.entries(readRecord(body.labels))) {
@@ -262,6 +223,9 @@ export default {
         return jsonResponse({ error: 'Missing path query parameter' }, 400)
       }
       const bytes = new Uint8Array(await request.arrayBuffer())
+      if (bytes.byteLength > MAX_UPLOAD_BYTES) {
+        return jsonResponse({ error: 'File exceeds 64 MiB upload limit.' }, 413)
+      }
       let binary = ''
       for (const byte of bytes) {
         binary += String.fromCharCode(byte)

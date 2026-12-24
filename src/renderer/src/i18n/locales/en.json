@@ -36845,7 +36845,8 @@
       "sleep": "Sleep",
       "retryDelete": "Try deleting again",
       "missing": "Some aren’t on this Boat account. If you changed accounts, they may still cost money on the old one.",
-      "unchecked": "Add your Boat key to check these. Any that are on still cost money."
+      "unchecked": "Add your Boat key to check these. Any that are on still cost money.",
+      "preview": "Preview"
     },
     "state": {
       "starting": "Starting",
@@ -36892,7 +36893,8 @@
       "openingBrowser": "Opening browser…",
       "signInButton": "Sign in with GitHub",
       "hideManualToken": "Hide token input",
-      "pasteTokenOption": "Use a token instead"
+      "pasteTokenOption": "Use a token instead",
+      "signInDetail": "Sign in with GitHub · $5 free credits included"
     },
     "handoff": {
       "label": "Sync local MCP servers & skills",

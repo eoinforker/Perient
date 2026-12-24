@@ -34,6 +34,7 @@ import {
 import { INSTALL_LABEL, INSTANCE_LABEL } from './cloud-computer-account'
 import { installIdOf, type AccountLedger, type CloudComputerSshKey } from './cloud-computer-files'
 import { signInToGitHub } from './cloud-computer-github-sign-in'
+import { syncLocalConfigToCloudComputer } from './cloud-computer-local-handoff'
 import { bundleProject, copyProjectToMachine } from './cloud-computer-project-copy'
 import { sanitizeExeVmName, shellQuote, type ExeApiClient, type ExeVm } from './exe-api-client'
 
@@ -95,6 +96,16 @@ export class ExeRecipeDriver implements EnvironmentRecipeDriver {
           const token = await this.deps.gitHubToken()
           const signedIn = token && (await signInToGitHub(client, created.name, token, signal))
           log.write(signedIn ? 'Signed in to GitHub' : 'Couldn’t sign in to GitHub, continuing')
+        }
+        if (preferences.shareLocalConfig === true) {
+          const synced = await syncLocalConfigToCloudComputer(
+            client,
+            created.name,
+            signal ? { signal } : {}
+          )
+          if (synced > 0) {
+            log.write(`Synced ${synced} local MCP/skill file(s)`)
+          }
         }
         log.write('Connecting')
         const result = await this.connect(client, created, sshKey, projectRoot, context, signal)

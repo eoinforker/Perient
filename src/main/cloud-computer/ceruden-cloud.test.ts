@@ -152,6 +152,8 @@ describe('Ceruden Cloud managed turnkey provider', () => {
                 name: 'my-box',
                 state: 'on',
                 size: 'default',
+                monthDollars: 1.45,
+                previewUrl: 'https://cloud.ceruden.com/preview/cc-1/',
                 labels: { [INSTANCE_LABEL]: 'inst-1', [INSTALL_LABEL]: 'install-a' }
               }
             ]
@@ -168,7 +170,13 @@ describe('Ceruden Cloud managed turnkey provider', () => {
 
     const computers = await cerudenCloudAccount(client).list()
     expect(computers).toHaveLength(1)
-    expect(computers[0]).toMatchObject({ provider: 'ceruden-cloud', id: 'cc-1', state: 'on' })
+    expect(computers[0]).toMatchObject({
+      provider: 'ceruden-cloud',
+      id: 'cc-1',
+      state: 'on',
+      monthDollars: 1.45,
+      previewUrl: 'https://cloud.ceruden.com/preview/cc-1/'
+    })
   })
 
   it('packages sanitized local MCP configs and skills without leaking OAuth tokens', async () => {
