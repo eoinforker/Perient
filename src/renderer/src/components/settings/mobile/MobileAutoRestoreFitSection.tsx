@@ -1,6 +1,5 @@
-import { Label } from '../../ui/label'
 import { useId } from 'react'
-import { Smartphone } from 'lucide-react'
+import { SettingsRow } from '../form-controls/SettingsFormControls'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select'
 import { AUTO_RESTORE_FIT_OPTIONS, autoRestoreValueFromMs } from './mobile-auto-restore-options'
 import { useTranslate } from '@/i18n/use-translate'
@@ -17,47 +16,39 @@ export function MobileAutoRestoreFitSection({
   const t = useTranslate()
   const restoreId = useId()
   return (
-    <div>
-      <div className="mb-3 flex items-center gap-2">
-        <Smartphone className="size-4 text-muted-foreground" />
-        <Label htmlFor={restoreId}>
-          {t(
-            'auto.components.settings.MobilePane.ee56f1c7e4',
-            'Terminal size after leaving mobile'
-          )}
-        </Label>
-      </div>
-      <p className="text-muted-foreground mb-3 text-xs">
-        {t(
-          'auto.components.settings.MobilePane.5e2c7a1f84',
-          'Keep the phone size to avoid reflow or restore the desktop size. Use Restore or Restore all on the banner to resize later.'
-        )}
-      </p>
-      <Select
-        value={autoRestoreValueFromMs(autoRestoreFitMs)}
-        onValueChange={(v) => {
-          const opt = AUTO_RESTORE_FIT_OPTIONS.find((o) => o.value === v)
-          if (!opt) {
-            return
-          }
-          onAutoRestoreFitChange(opt.ms)
-        }}
-      >
-        <SelectTrigger
-          id={restoreId}
-          size="sm"
-          className="max-w-full min-w-[min(220px,100%)] h-auto! text-left whitespace-normal"
+    <SettingsRow
+      htmlFor={restoreId}
+      label={t(
+        'auto.components.settings.MobilePane.ee56f1c7e4',
+        'Terminal size after leaving mobile'
+      )}
+      description={t(
+        'auto.components.settings.MobilePane.5e2c7a1f84',
+        'Keep the phone size to avoid reflow or restore the desktop size. Use Restore or Restore all on the banner to resize later.'
+      )}
+      control={
+        <Select
+          value={autoRestoreValueFromMs(autoRestoreFitMs)}
+          onValueChange={(v) => {
+            const opt = AUTO_RESTORE_FIT_OPTIONS.find((o) => o.value === v)
+            if (!opt) {
+              return
+            }
+            onAutoRestoreFitChange(opt.ms)
+          }}
         >
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {AUTO_RESTORE_FIT_OPTIONS.map((opt) => (
-            <SelectItem key={opt.value} value={opt.value}>
-              {opt.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
+          <SelectTrigger id={restoreId} size="sm" className="w-52 max-w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {AUTO_RESTORE_FIT_OPTIONS.map((opt) => (
+              <SelectItem key={opt.value} value={opt.value}>
+                {opt.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      }
+    />
   )
 }

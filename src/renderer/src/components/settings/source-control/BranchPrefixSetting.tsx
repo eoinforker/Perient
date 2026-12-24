@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { Input } from '../../ui/input'
 import { Label } from '../../ui/label'
+import { SettingsSegmentedControl } from '../form-controls/SettingsSegmentedControl'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { getGitPaneSearchEntries } from './git-search'
 import { BranchPrefixFeedback } from './BranchPrefixFeedback'
@@ -69,38 +70,47 @@ export function BranchPrefixSetting({
       keywords={getGitPaneSearchEntries()[0]?.keywords}
       className="space-y-3 py-3"
     >
-      <div className="space-y-0.5">
-        <Label htmlFor={inputId}>
-          {t('auto.components.settings.GitPane.7826f35f63', 'Branch prefix')}
-        </Label>
-        <p className="text-xs text-muted-foreground">
-          {unsupported
-            ? getHostSettingUnsupportedNote(hostLabel, t)
-            : t(
-                'auto.components.settings.GitPane.1ec5c91e1d',
-                'Use your Git username, a custom prefix or no prefix.'
-              )}
-        </p>
-      </div>
-      <div className="flex w-fit max-w-full flex-wrap gap-1 rounded-md border border-border/50 p-1">
-        {(['git-username', 'custom', 'none'] as const).map((option) => (
-          <button
-            key={option}
-            disabled={!ready}
-            onClick={() => void strategy.update(option)}
-            className={`grow rounded-sm px-3 py-1 text-sm transition-colors disabled:pointer-events-none disabled:opacity-50 ${
-              branchPrefix === option
-                ? 'bg-accent font-medium text-accent-foreground'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            {option === 'git-username'
-              ? t('auto.components.settings.GitPane.d12c81a103', 'Git username')
-              : option === 'custom'
-                ? t('auto.components.settings.GitPane.1f32ba27a6', 'Custom')
-                : t('auto.components.settings.GitPane.3d172725cc', 'None')}
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="min-w-0 grow basis-52 space-y-1">
+          <Label htmlFor={inputId}>
+            {t('auto.components.settings.GitPane.7826f35f63', 'Branch prefix')}
+          </Label>
+          <p className="text-xs text-muted-foreground">
+            {unsupported
+              ? getHostSettingUnsupportedNote(hostLabel, t)
+              : t(
+                  'auto.components.settings.GitPane.1ec5c91e1d',
+                  'Use your Git username, a custom prefix or no prefix.'
+                )}
+          </p>
+        </div>
+        <SettingsSegmentedControl
+          ariaLabel={t('auto.components.settings.GitPane.7826f35f63', 'Branch prefix')}
+          // Empty until the host's saved choice loads, so nothing shows as picked.
+          value={branchPrefix ?? ''}
+          onChange={(option) => {
+            if (option !== '') {
+              void strategy.update(option)
+            }
+          }}
+          options={[
+            {
+              value: 'git-username',
+              label: t('auto.components.settings.GitPane.d12c81a103', 'Git username'),
+              disabled: !ready
+            },
+            {
+              value: 'custom',
+              label: t('auto.components.settings.GitPane.1f32ba27a6', 'Custom'),
+              disabled: !ready
+            },
+            {
+              value: 'none',
+              label: t('auto.components.settings.GitPane.3d172725cc', 'None'),
+              disabled: !ready
+            }
+          ]}
+        />
       </div>
       {showInput && (
         <Input
@@ -123,7 +133,7 @@ export function BranchPrefixSetting({
                 : t('auto.components.settings.GitPane.aefa1ecb59', 'No git username configured')
               : t('auto.components.settings.GitPane.b559bf9899', 'e.g. feature')
           }
-          className="max-w-xs"
+          className="ml-auto max-w-xs"
           readOnly={usesGitUsername || !ready}
         />
       )}

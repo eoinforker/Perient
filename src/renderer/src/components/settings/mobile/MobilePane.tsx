@@ -423,12 +423,10 @@ export function MobilePane(): React.JSX.Element {
         />
       </div>
 
-      <div data-settings-row="" className="py-4">
-        <MobileAutoRestoreFitSection
-          autoRestoreFitMs={autoRestoreFitMs}
-          onAutoRestoreFitChange={(ms) => void updateSettings({ mobileAutoRestoreFitMs: ms })}
-        />
-      </div>
+      <MobileAutoRestoreFitSection
+        autoRestoreFitMs={autoRestoreFitMs}
+        onAutoRestoreFitChange={(ms) => void updateSettings({ mobileAutoRestoreFitMs: ms })}
+      />
     </>
   )
 }
