@@ -13,6 +13,13 @@ import { boatAccount } from './boat-account'
 import { BoatApiClient } from './boat-api-client'
 import { BoatRecipeDriver } from './boat-recipe-driver'
 import { readUserData } from './boat-recipe-values'
+import { cerudenCloudAccount } from './ceruden-cloud-account'
+import {
+  CerudenCloudApiClient,
+  DEFAULT_CERUDEN_CLOUD_BASE_URL,
+  parseCerudenCloudCredential
+} from './ceruden-cloud-api-client'
+import { CerudenCloudRecipeDriver } from './ceruden-cloud-recipe-driver'
 import type { CloudComputerAccount } from './cloud-computer-account'
 import {
   createAccountLedger,
@@ -59,11 +66,22 @@ export function cloudflareSandboxClient(rawKey: string): CloudflareSandboxApiCli
   return parsed ? new CloudflareSandboxApiClient(parsed) : null
 }
 
+export function cerudenCloudClient(rawKey: string): CerudenCloudApiClient | null {
+  const fallback =
+    (!app.isPackaged && process.env.CERUDEN_CLOUD_URL) || DEFAULT_CERUDEN_CLOUD_BASE_URL
+  const parsed = parseCerudenCloudCredential(rawKey, fallback)
+  return parsed ? new CerudenCloudApiClient(parsed) : null
+}
+
 export function createCloudComputerAccount(
   provider: CloudComputerProvider,
   key: string
 ): CloudComputerAccount | null {
   switch (provider) {
+    case 'ceruden-cloud': {
+      const client = cerudenCloudClient(key)
+      return client ? cerudenCloudAccount(client) : null
+    }
     case 'boat':
       return boatAccount(boatClient(key))
     case 'instabox':
@@ -82,6 +100,14 @@ export async function verifyCloudComputerProviderKey(
   key: string
 ): Promise<boolean> {
   switch (provider) {
+    case 'ceruden-cloud': {
+      const client = cerudenCloudClient(key)
+      if (!client) {
+        return false
+      }
+      await client.accountId()
+      return true
+    }
     case 'boat':
       await boatClient(key).accountId()
       return true
@@ -122,6 +148,16 @@ export function createCloudComputerDriver(
   const sshKey = () => ensureCloudComputerSshKey(userDataPath)
   const accounts = createAccountLedger(userDataPath)
   const drivers: Record<CloudComputerProvider, EnvironmentRecipeDriver> = {
+    'ceruden-cloud': new CerudenCloudRecipeDriver(repoPath, {
+      client: async () => {
+        const key = await readProviderKey('ceruden-cloud')
+        return key ? cerudenCloudClient(key) : null
+      },
+      preferences,
+      sshKey,
+      gitHubToken: readGitHubToken,
+      accounts
+    }),
     boat: new BoatRecipeDriver(repoPath, {
       client: async () => {
         const key = await readProviderKey('boat')

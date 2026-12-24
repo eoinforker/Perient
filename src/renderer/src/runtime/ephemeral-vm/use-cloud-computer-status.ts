@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { toast } from 'sonner'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import type { CloudComputerStatus } from '../../../../shared/cloud-computer/cloud-computer'
 
@@ -21,8 +22,19 @@ export function useCloudComputerStatus(enabled = true): {
     }
   }, [mountedRef])
   useEffect(() => {
-    if (enabled) {
-      void refresh()
+    if (!enabled) {
+      return
+    }
+    void refresh()
+    const unsubscribe = window.api.cloudComputer?.onStatusChanged?.((result) => {
+      if (result.ok) {
+        void refresh()
+      } else {
+        toast.error(result.error)
+      }
+    })
+    return () => {
+      unsubscribe?.()
     }
   }, [enabled, refresh])
   return { status, setStatus, refresh }

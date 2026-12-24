@@ -10,6 +10,13 @@ type KeyStoreHandle = {
   read: () => Promise<string | null>
 }
 
+const cerudenCloudStore = createEncryptedApiKeyFileStore({
+  fileName: 'ceruden-cloud-session.enc',
+  envelopePrefix: 'ceruden-cloud-session:v1:',
+  providerLabel: 'Ceruden Cloud',
+  logScope: 'cloud-computer'
+})
+
 const instaboxStore = createEncryptedApiKeyFileStore({
   fileName: 'instabox-api-key.enc',
   envelopePrefix: 'ceruden-instabox-api-key:v1:',
@@ -32,6 +39,7 @@ const cloudflareStore = createEncryptedApiKeyFileStore({
 })
 
 const STORES: Record<CloudComputerProvider, KeyStoreHandle> = {
+  'ceruden-cloud': cerudenCloudStore,
   boat: {
     save: saveBoatKey,
     clear: clearBoatKey,

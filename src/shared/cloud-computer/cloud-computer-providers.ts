@@ -1,9 +1,19 @@
 import type { CloudComputerSize } from './cloud-computer'
 
-export const CLOUD_COMPUTER_PROVIDERS = ['instabox', 'boat', 'exe', 'cloudflare'] as const
+export const CLOUD_COMPUTER_PROVIDERS = [
+  'ceruden-cloud',
+  'instabox',
+  'boat',
+  'exe',
+  'cloudflare'
+] as const
 export type CloudComputerProvider = (typeof CLOUD_COMPUTER_PROVIDERS)[number]
 
+/** Legacy preferences without an explicit provider default to Boat for backward compatibility. */
 export const DEFAULT_CLOUD_COMPUTER_PROVIDER: CloudComputerProvider = 'boat'
+
+/** Default provider shown to brand-new installs with no saved preferences or keys. */
+export const NEW_INSTALL_CLOUD_COMPUTER_PROVIDER: CloudComputerProvider = 'ceruden-cloud'
 
 export type CloudComputerSizeSpec = {
   vcpu: number
@@ -16,6 +26,8 @@ export type CloudComputerProviderMetadata = {
   id: CloudComputerProvider
   label: string
   shortLabel: string
+  /** True when Ceruden handles hosting, billing, and 1-click sign-in directly (no API keys). */
+  managed?: boolean
   hasFreeTier: boolean
   freeBadge?: string
   keyLabel: string
@@ -34,6 +46,31 @@ export const CLOUD_COMPUTER_PROVIDER_METADATA: Record<
   CloudComputerProvider,
   CloudComputerProviderMetadata
 > = {
+  'ceruden-cloud': {
+    id: 'ceruden-cloud',
+    label: 'Ceruden Cloud',
+    shortLabel: 'Ceruden Cloud',
+    managed: true,
+    hasFreeTier: true,
+    freeBadge: 'Turnkey',
+    keyLabel: 'Ceruden Cloud session',
+    keyPlaceholder: 'cer_… (or https://cloud.ceruden.com|cer_…)',
+    dashboardUrl: 'https://cloud.ceruden.com',
+    dashboardButtonLabel: 'Sign in with GitHub',
+    costSummary:
+      'Zero setup, no API keys to juggle. Sign in with GitHub to start with $5 in free compute credits (~50 hours), then top up prepaid credits or upgrade to Pro ($20/mo) anytime. Automatically syncs your repo, GitHub login, MCP servers, and skills.',
+    setupTitle: 'Sign in to Ceruden Cloud',
+    setupDescription:
+      'Click below to sign in with GitHub in your browser. Ceruden connects automatically and includes $5 in starter compute credits with hard spend caps and idle auto-sleep.',
+    pasteDescription:
+      'Prefer pasting a token from a self-hosted control plane? Paste `cer_…` or `https://your-host|cer_…` below.',
+    specs: {
+      small: { vcpu: 2, memoryGB: 4, dollarsPerHour: '0.06', minimumPlan: 0 },
+      default: { vcpu: 4, memoryGB: 8, dollarsPerHour: '0.10', minimumPlan: 0 },
+      large: { vcpu: 8, memoryGB: 16, dollarsPerHour: '0.20', minimumPlan: 0 },
+      xlarge: { vcpu: 16, memoryGB: 32, dollarsPerHour: '0.40', minimumPlan: 20 }
+    }
+  },
   instabox: {
     id: 'instabox',
     label: 'InstaBox',
