@@ -106,7 +106,7 @@ export function SshTargetList({
           <section
             key={group.id}
             data-ssh-target-group={group.id}
-            className="overflow-hidden rounded-lg border border-border/60"
+            className="overflow-hidden rounded-xl border border-border"
           >
             <div className="flex items-center gap-3 border-b border-border/60 bg-muted/30 px-3 py-2 has-[[data-slot=checkbox]:focus-visible]:ring-2 has-[[data-slot=checkbox]:focus-visible]:ring-ring/60 has-[[data-slot=checkbox]:focus-visible]:ring-inset">
               <Checkbox

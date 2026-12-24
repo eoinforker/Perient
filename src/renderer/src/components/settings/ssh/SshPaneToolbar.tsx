@@ -120,9 +120,12 @@ type SshHostsListToolbarProps = {
 }
 
 /** Keep filtering stable during selection; swap only fixed-slot bulk actions on the right. */
-export function SshHostsListToolbar(props: SshHostsListToolbarProps): React.JSX.Element {
+export function SshHostsListToolbar(props: SshHostsListToolbarProps): React.JSX.Element | null {
   const t = useTranslate()
   const filtering = props.filter.trim() !== ''
+  if (props.totalCount === 0 && !props.showFilter) {
+    return null
+  }
   return (
     <div className="flex min-h-8 flex-wrap items-center justify-between gap-x-3 gap-y-2">
       <div className="min-w-48 flex-1">
