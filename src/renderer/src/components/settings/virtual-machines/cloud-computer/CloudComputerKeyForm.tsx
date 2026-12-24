@@ -3,10 +3,17 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { ephemeralVmErrorText } from '@/runtime/ephemeral-vm/ephemeral-vm-error-copy'
+import {
+  CLOUD_COMPUTER_PROVIDER_METADATA,
+  type CloudComputerProvider
+} from '../../../../../../shared/cloud-computer/cloud-computer'
 
-async function saveBoatKey(key: string): Promise<string | null> {
+async function saveProviderKey(
+  provider: CloudComputerProvider,
+  key: string
+): Promise<string | null> {
   try {
-    const result = await window.api.cloudComputer.saveKey({ key })
+    const result = await window.api.cloudComputer.saveKey({ provider, key })
     return result.ok ? null : ephemeralVmErrorText(result)
   } catch (caught) {
     return caught instanceof Error ? caught.message : String(caught)
@@ -14,16 +21,19 @@ async function saveBoatKey(key: string): Promise<string | null> {
 }
 
 export function CloudComputerKeyForm({
+  provider,
   replacing,
   onSaved,
   onCancel
 }: {
+  provider: CloudComputerProvider
   replacing: boolean
   onSaved: () => void
   onCancel?: () => void
 }): React.JSX.Element {
   const t = useTranslate()
   const errorId = useId()
+  const meta = CLOUD_COMPUTER_PROVIDER_METADATA[provider]
   const [key, setKey] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -39,7 +49,7 @@ export function CloudComputerKeyForm({
     }
     setBusy(true)
     setError(null)
-    const failure = await saveBoatKey(trimmed)
+    const failure = await saveProviderKey(provider, trimmed)
     setBusy(false)
     if (failure !== null) {
       setError(failure)
@@ -62,8 +72,8 @@ export function CloudComputerKeyForm({
           type="password"
           autoComplete="off"
           spellCheck={false}
-          aria-label={t('cloudComputer.key.label', 'Boat key')}
-          placeholder={t('cloudComputer.key.placeholder', 'Paste your Boat key')}
+          aria-label={meta.keyLabel}
+          placeholder={meta.keyPlaceholder}
           value={key}
           aria-invalid={error !== null}
           aria-describedby={error ? errorId : undefined}

@@ -36738,12 +36738,10 @@
     },
     "key": {
       "label": "Boat キー",
-      "placeholder": "Boat キーを貼り付け",
       "checking": "確認中…",
       "replace": "キーを置き換える",
       "add": "キーを追加",
       "cancel": "キャンセル",
-      "savedDescription": "このコンピュータに保存済み（末尾 {{hint}}）。料金は Boat から直接請求されます。",
       "unreadable": "保存したキーをこのコンピュータで読み取れません。もう一度貼り付けてください。",
       "change": "変更",
       "remove": "削除"
@@ -36753,8 +36751,7 @@
       "default": "中",
       "large": "大",
       "xlarge": "特大",
-      "label": "サイズ",
-      "withPlan": "{{summary}}。Boat の ${{plan}} プランが必要です。"
+      "label": "サイズ"
     },
     "stop": {
       "label": "スリープまで",
@@ -36763,7 +36760,6 @@
     },
     "name": "クラウドコンピュータ",
     "sizeSummary": "{{cores}} コア、{{memory}} GB、1 時間 ${{price}}",
-    "needsKey": "使うには Boat キーを追加してください",
     "needsRemote": "クラウドコンピュータには、GitHub などの Git リモートがあるプロジェクトが必要です。追加してから、数分後にもう一度お試しください。",
     "github": {
       "label": "GitHub にサインイン",

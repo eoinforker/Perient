@@ -7,7 +7,9 @@ import { formatUiRelativeTime } from '@/i18n/relative-time-format'
 import { cloudComputerName } from '@/runtime/ephemeral-vm/cloud-computer-copy'
 import { ephemeralVmErrorText } from '@/runtime/ephemeral-vm/ephemeral-vm-error-copy'
 import {
-  CLOUD_COMPUTER_SPECS,
+  CLOUD_COMPUTER_PROVIDER_METADATA,
+  DEFAULT_CLOUD_COMPUTER_PROVIDER,
+  cloudComputerSpecFor,
   type CloudComputer,
   type CloudComputerState
 } from '../../../../../../shared/cloud-computer/cloud-computer'
@@ -35,12 +37,14 @@ function stateLabel(state: CloudComputerState, t: Translate): string {
 
 function facts(computer: CloudComputer, t: Translate): string[] {
   const { state, size, sleepsAt, filesKeptUntil, monthDollars } = computer
+  const provider = computer.provider ?? DEFAULT_CLOUD_COMPUTER_PROVIDER
   const on = state === 'on'
   return [
+    CLOUD_COMPUTER_PROVIDER_METADATA[provider].shortLabel,
     stateLabel(state, t),
     on && size
       ? t('cloudComputer.list.hourly', '${{price}} an hour', {
-          price: CLOUD_COMPUTER_SPECS[size].dollarsPerHour
+          price: cloudComputerSpecFor(provider, size).dollarsPerHour
         })
       : null,
     !on

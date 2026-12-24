@@ -36735,12 +36735,10 @@
     },
     "key": {
       "label": "Boat-Schlüssel",
-      "placeholder": "Füge deinen Boat-Schlüssel ein",
       "checking": "Wird geprüft…",
       "replace": "Schlüssel ersetzen",
       "add": "Schlüssel hinzufügen",
       "cancel": "Abbrechen",
-      "savedDescription": "Auf diesem Computer gespeichert, endet auf {{hint}}. Boat rechnet direkt mit dir ab.",
       "unreadable": "Dein gespeicherter Schlüssel kann auf diesem Computer nicht gelesen werden. Füge ihn erneut ein.",
       "change": "Ändern",
       "remove": "Entfernen"
@@ -36750,8 +36748,7 @@
       "default": "Mittel",
       "large": "Groß",
       "xlarge": "Sehr groß",
-      "label": "Größe",
-      "withPlan": "{{summary}}. Erfordert den Boat-Tarif für ${{plan}}."
+      "label": "Größe"
     },
     "stop": {
       "label": "Ruhezustand nach",
@@ -36760,7 +36757,6 @@
     },
     "name": "Cloud-Computer",
     "sizeSummary": "{{cores}} Kerne, {{memory}} GB, ${{price}} pro Stunde",
-    "needsKey": "Füge einen Boat-Schlüssel hinzu, um einen zu nutzen",
     "needsRemote": "Ein Cloud-Computer braucht ein Projekt mit einem Git-Remote, zum Beispiel GitHub. Füge eines hinzu und versuche es in ein paar Minuten erneut.",
     "github": {
       "label": "Bei GitHub anmelden",

@@ -1,10 +1,14 @@
 // What the list of cloud computers needs from a provider, so another one can take Boat's place.
-import type { CloudComputerSize } from '../../shared/cloud-computer/cloud-computer'
+import type {
+  CloudComputerProvider,
+  CloudComputerSize
+} from '../../shared/cloud-computer/cloud-computer'
 
 export const INSTANCE_LABEL = 'ceruden'
 export const INSTALL_LABEL = 'ceruden-install'
 
 export type ProviderComputer = {
+  provider?: CloudComputerProvider
   id: string
   name: string | null
   /** The record that started it, and which Ceruden install did; read from its labels. */

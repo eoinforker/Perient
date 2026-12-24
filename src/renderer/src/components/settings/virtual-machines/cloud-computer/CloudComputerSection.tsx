@@ -8,10 +8,13 @@ import { cloudComputerSizeSummary } from '@/runtime/ephemeral-vm/cloud-computer-
 import { useCloudComputers } from '@/runtime/ephemeral-vm/use-cloud-computers'
 import { useCloudComputerStatus } from '@/runtime/ephemeral-vm/use-cloud-computer-status'
 import {
+  CLOUD_COMPUTER_PROVIDER_METADATA,
+  CLOUD_COMPUTER_PROVIDERS,
   CLOUD_COMPUTER_SIZES,
-  CLOUD_COMPUTER_SPECS,
   CLOUD_COMPUTER_STOP_HOURS,
+  cloudComputerSpecFor,
   type CloudComputerPreferences,
+  type CloudComputerProvider,
   type CloudComputerSize,
   type CloudComputerStatus
 } from '../../../../../../shared/cloud-computer/cloud-computer'
@@ -24,7 +27,7 @@ import { CloudComputerSetup } from './CloudComputerSetup'
 
 const NEVER = 0
 
-/** A machine per workspace, on the user's own Boat account. */
+/** A machine per workspace, on the user's selected cloud computer provider. */
 export function CloudComputerSection(): React.JSX.Element | null {
   const t = useTranslate()
   const { status, setStatus, refresh } = useCloudComputerStatus()
@@ -34,6 +37,8 @@ export function CloudComputerSection(): React.JSX.Element | null {
   if (!status) {
     return null
   }
+  const provider: CloudComputerProvider = status.provider
+  const meta = CLOUD_COMPUTER_PROVIDER_METADATA[provider]
   const run = async (change: () => Promise<CloudComputerStatus>): Promise<void> => {
     try {
       setStatus(await change())
@@ -43,7 +48,14 @@ export function CloudComputerSection(): React.JSX.Element | null {
   }
   const setPreferences = (change: Partial<CloudComputerPreferences>): void => {
     const { size, stopAfterHours, shareGitHubSignIn } = status
-    const next = { size, stopAfterHours, shareGitHubSignIn, ...change }
+    const next: CloudComputerPreferences = {
+      provider,
+      size,
+      stopAfterHours,
+      shareGitHubSignIn,
+      ...change
+    }
+    setReplacing(false)
     void run(() => window.api.cloudComputer.setPreferences(next))
   }
   const saved = status.key === 'saved'
@@ -53,25 +65,27 @@ export function CloudComputerSection(): React.JSX.Element | null {
     void refreshList()
   }
   const removeKey = async (): Promise<void> => {
-    const count = list?.computers.length ?? 0
+    const count = list?.computers.filter((c) => (c.provider ?? 'boat') === provider).length ?? 0
     const confirmed =
       count === 0 ||
       (await confirm({
-        title: t('cloudComputer.key.removeTitle', 'Remove your Boat key?'),
+        title: t('cloudComputer.provider.removeTitle', 'Remove your {{provider}} key?', {
+          provider: meta.shortLabel
+        }),
         description: t(
-          'cloudComputer.key.removeDescription',
-          '{{count}} cloud computers stay on Boat. Any that are on keep costing money, and Ceruden can’t put them to sleep or delete them without the key.',
-          { count }
+          'cloudComputer.provider.removeDescription',
+          '{{count}} cloud computers stay on {{provider}}. Any that are on may keep costing money, and Ceruden can’t put them to sleep or delete them without the key.',
+          { count, provider: meta.label }
         ),
         confirmLabel: t('cloudComputer.key.remove', 'Remove'),
         confirmVariant: 'destructive'
       }))
     if (confirmed) {
-      await run(() => window.api.cloudComputer.clearKey())
+      await run(() => window.api.cloudComputer.clearKey({ provider }))
       await refreshList()
     }
   }
-  const { minimumPlan } = CLOUD_COMPUTER_SPECS[status.size]
+  const spec = cloudComputerSpecFor(provider, status.size)
   const sizeLabels: Record<CloudComputerSize, string> = {
     small: t('cloudComputer.size.small', 'Small'),
     default: t('cloudComputer.size.default', 'Medium'),
@@ -87,27 +101,57 @@ export function CloudComputerSection(): React.JSX.Element | null {
           'Give a workspace its own computer in the cloud. Agents keep working there when your laptop is closed.'
         )}
       >
+        <SettingsRow
+          label={t('cloudComputer.provider.label', 'Provider')}
+          description={
+            meta.hasFreeTier
+              ? t(
+                  'cloudComputer.provider.freeTierDescription',
+                  '{{provider}} includes a $0 Free tier — no card required.',
+                  { provider: meta.label }
+                )
+              : t(
+                  'cloudComputer.provider.directBillingDescription',
+                  '{{provider}} bills you directly on your own account.',
+                  { provider: meta.label }
+                )
+          }
+          control={
+            <SettingsSegmentedControl
+              ariaLabel={t('cloudComputer.provider.ariaLabel', 'Cloud computer provider')}
+              value={provider}
+              onChange={(nextProvider) => setPreferences({ provider: nextProvider })}
+              options={CLOUD_COMPUTER_PROVIDERS.map((id) => {
+                const info = CLOUD_COMPUTER_PROVIDER_METADATA[id]
+                return {
+                  value: id,
+                  label: info.freeBadge ? `${info.shortLabel} (${info.freeBadge})` : info.shortLabel
+                }
+              })}
+            />
+          }
+        />
         {status.key === 'none' ? (
-          <CloudComputerSetup onSaved={keySaved} />
+          <CloudComputerSetup provider={provider} onSaved={keySaved} />
         ) : (
           <>
             {status.keyProtection === 'plaintext' ? (
               <div data-settings-row="" className="py-3">
                 <UnsealedCredentialNotice
                   protection={status.keyProtection}
-                  credentialName={t('cloudComputer.key.credentialName', 'Your Boat key')}
+                  credentialName={meta.keyLabel}
                 />
               </div>
             ) : null}
             <SettingsRow
               alignTop={!saved || replacing}
-              label={t('cloudComputer.key.label', 'Boat key')}
+              label={meta.keyLabel}
               description={
                 saved
                   ? t(
-                      'cloudComputer.key.savedDescription',
-                      'Saved on this computer, ending in {{hint}}. Boat bills you directly.',
-                      { hint: status.keyHint ?? '' }
+                      'cloudComputer.provider.savedKeyDescription',
+                      'Saved on this computer, ending in {{hint}}. {{provider}} bills you directly.',
+                      { hint: status.keyHint ?? '', provider: meta.label }
                     )
                   : t(
                       'cloudComputer.key.unreadable',
@@ -126,6 +170,7 @@ export function CloudComputerSection(): React.JSX.Element | null {
                   </div>
                 ) : (
                   <CloudComputerKeyForm
+                    provider={provider}
                     replacing={saved}
                     onSaved={keySaved}
                     {...(saved ? { onCancel: () => setReplacing(false) } : {})}
@@ -136,12 +181,17 @@ export function CloudComputerSection(): React.JSX.Element | null {
             <SettingsRow
               label={t('cloudComputer.size.label', 'Size')}
               description={
-                minimumPlan > 20
-                  ? t('cloudComputer.size.withPlan', '{{summary}}. Needs Boat’s ${{plan}} plan.', {
-                      summary: cloudComputerSizeSummary(t, status.size),
-                      plan: minimumPlan
-                    })
-                  : cloudComputerSizeSummary(t, status.size)
+                spec.minimumPlan > 20
+                  ? t(
+                      'cloudComputer.provider.sizeWithPlan',
+                      '{{summary}}. Needs {{provider}}’s ${{plan}} plan.',
+                      {
+                        summary: cloudComputerSizeSummary(t, status.size, provider),
+                        provider: meta.shortLabel,
+                        plan: spec.minimumPlan
+                      }
+                    )
+                  : cloudComputerSizeSummary(t, status.size, provider)
               }
               control={
                 <SettingsSegmentedControl
