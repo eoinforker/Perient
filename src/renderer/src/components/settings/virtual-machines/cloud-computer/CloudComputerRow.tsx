@@ -1,9 +1,11 @@
 import React from 'react'
+import { ExternalLink } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { getIntlLocale } from '@/i18n/i18n'
 import { formatUiRelativeTime } from '@/i18n/relative-time-format'
+import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import { cloudComputerName } from '@/runtime/ephemeral-vm/cloud-computer-copy'
 import { ephemeralVmErrorText } from '@/runtime/ephemeral-vm/ephemeral-vm-error-copy'
 import {
@@ -82,7 +84,7 @@ export function CloudComputerRow({
   onForget: () => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const { state, failure, runtimeId, workspaceId, fromElsewhere } = computer
+  const { state, failure, runtimeId, workspaceId, fromElsewhere, previewUrl } = computer
   const changing = state === 'starting' || state === 'stopping' || state === 'deleting'
   const costing = state === 'on' || state === 'starting' || state === 'stopping'
   const otherAccount = failure?.errorCode === 'cloudComputerOtherAccount'
@@ -116,6 +118,17 @@ export function CloudComputerRow({
         ) : null}
       </div>
       <div className="flex shrink-0 items-center gap-1">
+        {previewUrl && !failure && state !== 'deleting' ? (
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={busy}
+            onClick={() => openAppHttpLink(previewUrl, { destination: 'system' })}
+          >
+            {t('cloudComputer.list.preview', 'Preview')}
+            <ExternalLink />
+          </Button>
+        ) : null}
         {otherAccount ? (
           <Button size="sm" variant="ghost" disabled={busy} onClick={onForget}>
             {t('cloudComputer.list.forget', 'Remove from list')}

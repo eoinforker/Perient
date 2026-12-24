@@ -20,6 +20,7 @@ export type ProviderComputer = {
   sleepsAt: number | null
   filesKeptUntil: number | null
   monthDollars: number | null
+  previewUrl?: string | null
 }
 
 export type CloudComputerAccount = {

@@ -69,6 +69,7 @@ function fromRecord(
         sleepsAt: null,
         filesKeptUntil: null,
         monthDollars: null,
+        previewUrl: null,
         runtimeId: null,
         workspaceId: null,
         fromElsewhere: false,
@@ -106,7 +107,8 @@ function recordState(
 }
 
 function providerFields(computer: ProviderComputer): CloudComputer {
-  const { id, name, state, size, awakeSince, sleepsAt, filesKeptUntil, monthDollars } = computer
+  const { id, name, state, size, awakeSince, sleepsAt, filesKeptUntil, monthDollars, previewUrl } =
+    computer
   return {
     provider: computer.provider ?? DEFAULT_CLOUD_COMPUTER_PROVIDER,
     machineId: id,
@@ -119,6 +121,7 @@ function providerFields(computer: ProviderComputer): CloudComputer {
     sleepsAt,
     filesKeptUntil,
     monthDollars,
+    previewUrl: previewUrl ?? null,
     fromElsewhere: false,
     failure: null
   }

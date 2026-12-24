@@ -10,6 +10,9 @@
       "enabled": true
     }
   },
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
   "vars": {
     "APP_BASE_URL": "https://cloud.ceruden.com",
     "STARTER_FREE_CREDITS_CENTS": "500",

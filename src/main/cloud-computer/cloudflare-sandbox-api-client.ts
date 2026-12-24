@@ -31,7 +31,9 @@ const SandboxSchema = lazyZodSchema(() =>
     size: z.string().nullish().catch(null),
     labels: z.record(z.string(), z.string()).nullish().catch(null),
     awakeSince: z.number().nullish().catch(null),
-    sleepsAt: z.number().nullish().catch(null)
+    sleepsAt: z.number().nullish().catch(null),
+    monthDollars: z.number().nullish().catch(null),
+    previewUrl: z.string().url().nullish().catch(null)
   })
 )
 export type CloudflareSandboxRecord = z.infer<typeof SandboxSchema>

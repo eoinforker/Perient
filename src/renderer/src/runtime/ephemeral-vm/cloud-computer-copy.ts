@@ -42,9 +42,16 @@ export function cloudComputerDetail(t: Translate, status: CloudComputerStatus | 
   }
   const provider = status.provider ?? DEFAULT_CLOUD_COMPUTER_PROVIDER
   const meta = CLOUD_COMPUTER_PROVIDER_METADATA[provider]
-  return status.key === 'saved'
-    ? `${meta.shortLabel} · ${cloudComputerSizeSummary(t, status.size, provider)}`
-    : t('cloudComputer.needsProviderKey', 'Add a {{provider}} key to use one', {
-        provider: meta.shortLabel
-      })
+  if (status.key === 'saved') {
+    const balance = status.managedAccount
+      ? ` · $${(status.managedAccount.balanceCents / 100).toFixed(2)}`
+      : ''
+    return `${meta.shortLabel}${balance} · ${cloudComputerSizeSummary(t, status.size, provider)}`
+  }
+  if (meta.managed) {
+    return t('cloudComputer.managed.signInDetail', 'Sign in with GitHub · $5 free credits included')
+  }
+  return t('cloudComputer.needsProviderKey', 'Add a {{provider}} key to use one', {
+    provider: meta.shortLabel
+  })
 }
