@@ -272,7 +272,7 @@ export function BotSidebarRow({
                     {windowBadge ? (
                       <span className="ml-auto flex shrink-0 items-center">{windowBadge}</span>
                     ) : age ? (
-                      <span className="mr-1 ml-auto shrink-0 text-3xs leading-none text-muted-foreground tabular-nums">
+                      <span className="mr-0.5 ml-auto shrink-0 text-3xs leading-none text-muted-foreground tabular-nums">
                         {age}
                       </span>
                     ) : null}
