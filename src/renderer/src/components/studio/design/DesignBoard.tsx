@@ -21,11 +21,13 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { useTranslate } from '@/i18n/use-translate'
 import { createNonSecureContextUuid } from '../../../../../shared/identifiers/non-secure-context-uuid'
 import { DESIGN_LAYOUTS } from '../../../../../shared/studio/design/design-layouts'
 import {
   DESIGN_PALETTES,
+  dealDesignWall,
   shuffleDesign,
   type DesignPalette,
   type DesignPart,
@@ -64,6 +66,14 @@ const isControl = (target: EventTarget | null): boolean =>
   target instanceof HTMLElement &&
   target.closest('input,textarea,button,[role="slider"],[role="menu"]') !== null
 
+const isTextEntry = (target: EventTarget | null): boolean =>
+  target instanceof HTMLElement &&
+  target.closest('input,textarea,[contenteditable="true"]') !== null
+
+function focusOnMount(section: HTMLElement | null): void {
+  section?.focus({ preventScroll: true })
+}
+
 export type DesignBoardProps = {
   readPageColors: (() => Promise<DesignPalette>) | null
   onSendToAgent?: (recipe: DesignRecipe) => Promise<boolean>
@@ -92,9 +102,9 @@ export function DesignBoard({
   const deal = (): DesignRecipe => shuffleDesign(recipe, LAYOUT_IDS, locked)
   const dealWall = (): void =>
     setWall(
-      Array.from({ length: WALL_SIZE }, () => ({
+      dealDesignWall(recipe, LAYOUT_IDS, locked, WALL_SIZE).map((option) => ({
         id: createNonSecureContextUuid(),
-        option: deal()
+        option
       }))
     )
   const shuffle = (): void => (wall ? dealWall() : replace(deal()))
@@ -122,9 +132,43 @@ export function DesignBoard({
     <section
       aria-label={t('perient.design.title', 'Design')}
       tabIndex={-1}
-      ref={(node) => node?.focus({ preventScroll: true })}
+      ref={focusOnMount}
       className="absolute inset-0 z-30 flex flex-col bg-background text-foreground outline-none"
       onKeyDown={(event) => {
+        if (event.defaultPrevented) {
+          return
+        }
+        if (event.key === 'Escape') {
+          if (event.target instanceof HTMLElement && event.target.closest('[role="menu"]')) {
+            return
+          }
+          event.preventDefault()
+          if (wall) {
+            setWall(null)
+          } else {
+            onClose()
+          }
+          return
+        }
+        const isMac = navigator.userAgent.includes('Mac')
+        const mod = isMac ? event.metaKey : event.ctrlKey
+        if (mod && !event.altKey && !isTextEntry(event.target)) {
+          const key = event.key.toLowerCase()
+          if (key === 'z') {
+            event.preventDefault()
+            if (event.shiftKey) {
+              redo()
+            } else {
+              undo()
+            }
+            return
+          }
+          if (!isMac && key === 'y') {
+            event.preventDefault()
+            redo()
+            return
+          }
+        }
         if (event.key === ' ' && !isControl(event.target)) {
           event.preventDefault()
           shuffle()
@@ -307,7 +351,11 @@ export function DesignBoard({
               <Button type="button" size="sm" onClick={shuffle}>
                 <Shuffle />
                 {t('perient.design.shuffle', 'Shuffle')}
-                <kbd className="text-xs opacity-70">{t('perient.design.space', 'Space')}</kbd>
+                <ShortcutKeyCombo
+                  keys={[t('perient.design.space', 'Space')]}
+                  size="compact"
+                  onFill
+                />
               </Button>
             </div>
           </footer>

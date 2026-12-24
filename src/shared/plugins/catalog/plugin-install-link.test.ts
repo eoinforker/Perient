@@ -9,7 +9,7 @@ import {
 import { hasOfficialPluginPublisher } from './plugin-marketplace'
 
 describe('plugin-install-link', () => {
-  it.each(['ceruden', 'cerufox', 'perient', 'ceruden'])(
+  it.each(['ceruden', 'cerufox', 'perient'])(
     'parses %s://plugins/<publisher.id> links for official and community catalogs',
     (scheme) => {
       const officialUrl = `${scheme}://plugins/eoinforker.ceruden-excalidraw`

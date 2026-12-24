@@ -2,6 +2,7 @@
 import type { BotTemplateSkill } from '../../shared/bots/bot-templates'
 import { SKILL as agentTuning } from './bot-template-skills/agent-tuning'
 import { SKILL as bugReproduction } from './bot-template-skills/bug-reproduction'
+import { SKILL as chiefOfStaff } from './bot-template-skills/chief-of-staff'
 import { SKILL as ciFailureTriage } from './bot-template-skills/ci-failure-triage'
 import { SKILL as dependencyUpgrade } from './bot-template-skills/dependency-upgrade'
 import { SKILL as designReview } from './bot-template-skills/design-review'
@@ -19,6 +20,7 @@ import { SKILL as workspaceHygiene } from './bot-template-skills/workspace-hygie
 export const BOT_TEMPLATE_SKILL_TEXT: Record<BotTemplateSkill, string> = {
   'agent-tuning': agentTuning,
   'bug-reproduction': bugReproduction,
+  'chief-of-staff': chiefOfStaff,
   'ci-failure-triage': ciFailureTriage,
   'dependency-upgrade': dependencyUpgrade,
   'design-review': designReview,

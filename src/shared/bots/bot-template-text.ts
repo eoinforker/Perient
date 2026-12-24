@@ -156,6 +156,8 @@ function translatedSkillName(skill: BotTemplateSkill, t: Translate): string {
       return t('bots.templateSkills.designReview', 'design-review')
     case 'agent-tuning':
       return t('bots.templateSkills.agentTuning', 'agent-tuning')
+    case 'chief-of-staff':
+      return t('bots.templateSkills.chiefOfStaff', 'chief-of-staff')
   }
 }
 

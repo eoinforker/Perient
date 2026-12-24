@@ -38,21 +38,15 @@ export function encodePairingOffer(offer: PairingOffer): string {
   return `ceruden://pair?code=${base64url}`
 }
 
-const PAIRING_URL_PROTOCOLS = new Set(['ceruden:', 'cerufox:', 'perient:', 'ceruden:'])
-const PAIRING_URL_PREFIXES = [
-  'ceruden://pair',
-  'cerufox://pair',
-  'perient://pair',
-  'ceruden://pair'
-] as const
+const PAIRING_URL_PROTOCOLS = new Set(['ceruden:', 'cerufox:', 'perient:'])
+const PAIRING_URL_PREFIXES = ['ceruden://pair', 'cerufox://pair', 'perient://pair'] as const
 
 function isPairingSchemeUrl(value: string): boolean {
   const lower = value.toLowerCase()
   return (
     lower.startsWith('ceruden://') ||
     lower.startsWith('cerufox://') ||
-    lower.startsWith('perient://') ||
-    lower.startsWith('ceruden://')
+    lower.startsWith('perient://')
   )
 }
 
@@ -63,7 +57,7 @@ export function decodePairingOffer(url: string): PairingOffer {
   const code = extractPairingCodeFromUrl(url)
   if (!code) {
     throw new Error(
-      'Invalid pairing URL: must start with ceruden://pair, cerufox://pair, perient://pair, or ceruden://pair and include a pairing code'
+      'Invalid pairing URL: must start with ceruden://pair, cerufox://pair, or perient://pair and include a pairing code'
     )
   }
   return decodePairingBase64(code)
