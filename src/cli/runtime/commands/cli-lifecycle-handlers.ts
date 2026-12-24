@@ -138,7 +138,21 @@ export const CORE_HANDLERS: Record<string, CommandHandler> = {
       (result) => `Opened ${result.kind} "${result.label}" in window ${result.windowKey}`
     )
   },
-  serve: async ({ flags, json }) => {
+  serve: async ({ flags, json, ...rest }) => {
+    const installService = flags.get('install-service') === true
+    const uninstallService = flags.get('uninstall-service') === true
+    if (installService && uninstallService) {
+      throw new RuntimeClientError(
+        'invalid_argument',
+        'Use either --install-service or --uninstall-service, not both.'
+      )
+    }
+    if (installService || uninstallService) {
+      const { SERVE_SERVICE_HANDLERS } = await import('../../server/serve-service.js')
+      const target = installService ? 'serve service install' : 'serve service uninstall'
+      await SERVE_SERVICE_HANDLERS[target]!({ ...rest, flags, json })
+      return
+    }
     if (flags.get('reclaim-stale-lock') === true) {
       const dataRoot = flags.get('data-root')
       // Why refuse rather than default: a missing value would point a destructive command elsewhere.

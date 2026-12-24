@@ -7,6 +7,7 @@ import {
   uninstallServeService,
   type ServeServiceDeps
 } from './serve-service'
+import { renderServeService } from '../runtime/serve/supervision/serve-service-unit'
 
 describe.skipIf(process.platform !== 'linux')('serve systemd unit paths', () => {
   const homeDir = '/home/ceruden-test'
@@ -90,5 +91,24 @@ describe.skipIf(process.platform !== 'linux')('serve systemd unit paths', () => 
     } finally {
       rmSync(root, { recursive: true, force: true })
     }
+  })
+})
+
+describe('serve Windows Task Scheduler service', () => {
+  it('renders logon trigger and restart-on-failure task XML', () => {
+    const winSpec = renderServeService({
+      platform: 'win32',
+      homeDir: 'C:\\Users\\eoin',
+      systemdUnitDir: '',
+      command: 'C:\\Program Files\\Ceruden\\ceru.exe',
+      userDataPath: 'C:\\Users\\eoin\\AppData\\Roaming\\Ceruden',
+      defaultUserDataPath: 'C:\\Users\\eoin\\AppData\\Roaming\\Ceruden',
+      path: 'C:\\Windows\\System32'
+    })
+    expect(winSpec.manager).toBe('task-scheduler')
+    expect(winSpec.name).toBe('CerudenServe')
+    expect(winSpec.content).toContain('<LogonTrigger>')
+    expect(winSpec.content).toContain('<RestartOnFailure>')
+    expect(winSpec.content).toContain('serve --no-pairing')
   })
 })

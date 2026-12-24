@@ -155,4 +155,8 @@ export type GlobalSettingsBase = AntigravityChatAuthSettings &
     computerAwakeMode?: ComputerAwakeMode
     /** While Keep computer awake holds, hold the display too. Off by default; Modern Standby PCs hold it regardless. */
     keepScreenOn?: boolean
+    /** Start Ceruden in the background when logging in so paired phones can reconnect after a reboot. */
+    startInBackgroundAtLogin?: boolean
+    /** How interrupted TUI agents should be handled when the runtime starts after a restart or crash. */
+    agentRestartResumePolicy?: 'all' | 'ask' | 'never'
   }

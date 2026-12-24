@@ -153,6 +153,16 @@ export async function installServeService(
       logPath: spec.logPath
     }
   }
+  if (spec.manager === 'task-scheduler') {
+    await mustRun(deps, 'schtasks', ['/Create', '/TN', spec.name, '/XML', spec.unitPath, '/F'])
+    await deps.run('schtasks', ['/Run', '/TN', spec.name])
+    return {
+      installed: true,
+      manager: spec.manager,
+      name: spec.name,
+      unitPath: spec.unitPath
+    }
+  }
   await mustRun(deps, 'systemctl', ['--user', 'daemon-reload'])
   await mustRun(deps, 'systemctl', ['--user', 'enable', spec.name])
   await mustRun(deps, 'systemctl', ['--user', 'restart', spec.name])
@@ -209,6 +219,22 @@ export async function readServeServiceStatus(
     const pid = Number(/^\s*pid = (\d+)/m.exec(result.out)?.[1] ?? 0) || null
     const state = /^\s*state = (\S+)/m.exec(result.out)?.[1] ?? 'unknown'
     return { ...base, verdict: pid ? 'live' : 'exited', pid, detail: state }
+  }
+  if (spec.manager === 'task-scheduler') {
+    const result = await deps.run('schtasks', ['/Query', '/TN', spec.name, '/FO', 'LIST'])
+    if (result.code === null) {
+      return { ...base, verdict: 'unverifiable', pid: null, detail: 'schtasks did not answer' }
+    }
+    if (result.code !== 0) {
+      return { ...base, verdict: 'exited', pid: null, detail: 'not registered' }
+    }
+    const statusLine = /^\s*Status:\s*(.+)$/im.exec(result.out)?.[1]?.trim() ?? 'unknown'
+    return {
+      ...base,
+      verdict: /^running$/i.test(statusLine) ? 'live' : 'exited',
+      pid: null,
+      detail: statusLine
+    }
   }
   const result = await deps.run('systemctl', [
     '--user',

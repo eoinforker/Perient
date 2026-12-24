@@ -6,7 +6,7 @@ export const SERVE_COMMAND_SPECS: CommandSpec[] = [
     path: ['serve'],
     summary: 'Start an Ceruden runtime server without opening a desktop window',
     usage:
-      'ceru serve [--port <port>] [--bind <ip>] [--pairing-address <host>] [--allow-public | --refuse-public] [--mobile-pairing] [--no-pairing] [--grant-desktop-control] [--project-root <path>] [--recipe-json] [--supervise] [--force] [--reclaim-stale-lock [--data-root <dir>] [--yes]] [--json]',
+      'ceru serve [--port <port>] [--bind <ip>] [--pairing-address <host>] [--allow-public | --refuse-public] [--mobile-pairing] [--no-pairing] [--grant-desktop-control] [--project-root <path>] [--recipe-json] [--supervise] [--install-service | --uninstall-service] [--force] [--reclaim-stale-lock [--data-root <dir>] [--yes]] [--json]',
     allowedFlags: [
       ...LOCAL_COMMAND_FLAGS,
       'port',
@@ -20,6 +20,10 @@ export const SERVE_COMMAND_SPECS: CommandSpec[] = [
       'project-root',
       'recipe-json',
       'supervise',
+      'install-service',
+      'uninstall-service',
+      'command',
+      'dry-run',
       'force',
       'reclaim-stale-lock',
       'data-root',
