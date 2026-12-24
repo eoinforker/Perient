@@ -83,7 +83,7 @@ export function SourceControlHeaderOverflowMenu({
             ) : null}
             <DropdownMenuItem onSelect={panelActions.onChangeBaseRef}>
               <Settings2 className="size-3.5" />
-              {t('auto.components.right.sidebar.SourceControl.476b77745b', 'Change Base Ref')}…
+              {t('auto.components.right.sidebar.SourceControl.476b77745b', 'Change base ref')}…
             </DropdownMenuItem>
             <DropdownMenuItem
               disabled={panelActions.branchCompareRefreshDisabled}
@@ -119,7 +119,7 @@ export function SourceControlHeaderOverflowMenu({
               }
             >
               <Unlink className="size-3.5" />
-              {t('auto.components.sidebar.WorktreeContextMenu.579b1a8e61', 'Remove from Parent')}
+              {t('auto.components.sidebar.WorktreeContextMenu.579b1a8e61', 'Remove from parent')}
             </DropdownMenuItem>
           </>
         ) : null}

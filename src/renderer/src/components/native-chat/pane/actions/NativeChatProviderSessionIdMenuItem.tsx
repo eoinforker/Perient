@@ -27,7 +27,7 @@ export function NativeChatProviderSessionIdMenuItem({
   return (
     <DropdownMenuItem onSelect={() => void copy()}>
       <Copy />
-      {t('components.terminalPane.TerminalContextMenu.copySessionId', 'Copy Session ID')}
+      {t('components.terminalPane.TerminalContextMenu.copySessionId', 'Copy session ID')}
     </DropdownMenuItem>
   )
 }

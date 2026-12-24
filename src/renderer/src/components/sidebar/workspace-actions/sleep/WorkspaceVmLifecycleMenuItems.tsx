@@ -160,7 +160,7 @@ function VmLifecycleMenuItem({
       <DropdownMenuItem disabled={disabled} onSelect={onResume}>
         <Play className="size-3.5" />
         {retry
-          ? t('workspace.vm.menu.retryResume', 'Retry Resume VM')
+          ? t('workspace.vm.menu.retryResume', 'Retry resume VM')
           : t('workspace.vm.menu.resume', 'Resume VM')}
       </DropdownMenuItem>
     )

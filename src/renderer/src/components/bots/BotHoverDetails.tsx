@@ -79,7 +79,7 @@ export function BotHoverDetails({
     : ''
   const liveStatus = status === 'permission' ? status : action ? 'working' : status
   const homeLabel = windowKey
-    ? t('sidebar.windowMenu.showWindow', 'Show Window')
+    ? t('sidebar.windowMenu.showWindow', 'Show window')
     : t('bots.hover.openHome', 'Open {{name}}’s Home', { name: bot.name })
   const state = down
     ? botHostDownText(t, down)

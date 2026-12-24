@@ -47,8 +47,8 @@ export function CodexRestartStatusPrompt(): React.JSX.Element | null {
       >
         <Button type="button" variant="outline" size="xs" className="shrink-0">
           {staleCodexStatus.staleSessionCount === 1
-            ? t('auto.components.status.bar.StatusBar.6cd6650b4c', 'Restart Session')
-            : t('auto.components.status.bar.StatusBar.cd9d7b40ff', 'Restart {{value0}} Sessions', {
+            ? t('auto.components.status.bar.StatusBar.6cd6650b4c', 'Restart session')
+            : t('auto.components.status.bar.StatusBar.cd9d7b40ff', 'Restart {{value0}} sessions', {
                 value0: staleCodexStatus.staleSessionCount
               })}
         </Button>

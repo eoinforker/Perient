@@ -197,7 +197,7 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
       <Play className="size-3.5" />
       <span className="min-w-0 truncate">
         {automationRunAvailability.canRunNow
-          ? t('auto.components.automations.AutomationsPage.2faecab10b', 'Run Now')
+          ? t('auto.components.automations.AutomationsPage.2faecab10b', 'Run now')
           : automationRunAvailability.message}
       </span>
     </DropdownMenuItem>
@@ -212,7 +212,7 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
         }
         label={
           automationRunAvailability.canRunNow
-            ? t('auto.components.automations.AutomationsPage.2faecab10b', 'Run Now')
+            ? t('auto.components.automations.AutomationsPage.2faecab10b', 'Run now')
             : automationRunAvailability.message
         }
         onSelect={() => onRunNow(row)}

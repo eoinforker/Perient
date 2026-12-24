@@ -152,8 +152,8 @@ export function InlineInputRow({
           inlineInput.type === 'rename'
             ? t('auto.components.right.sidebar.FileExplorerRow.fc747429bf', 'Rename')
             : inlineInput.type === 'folder'
-              ? t('auto.components.right.sidebar.FileExplorerRow.f61af83316', 'New Folder')
-              : t('auto.components.right.sidebar.FileExplorerRow.37c875d827', 'New File')
+              ? t('auto.components.right.sidebar.FileExplorerRow.f61af83316', 'New folder')
+              : t('auto.components.right.sidebar.FileExplorerRow.37c875d827', 'New file')
         }
         className="flex-1 min-w-0 bg-transparent text-xs text-foreground outline-none border border-ring rounded-sm px-1"
         defaultValue={inlineInput.type === 'rename' ? inlineInput.existingName : ''}

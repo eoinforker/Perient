@@ -102,7 +102,7 @@ async function closePane(page: Page, leafId: string, expectedRemaining: number):
 async function createTerminalTabOnDesktop(page: Page, expectedTabs: number): Promise<void> {
   await page.getByRole('button', { name: 'New tab' }).click({ force: true })
   await page
-    .getByRole('button', { name: /New Terminal/i })
+    .getByRole('button', { name: /New terminal/i })
     .first()
     .click()
   await expect(page.locator(TAB)).toHaveCount(expectedTabs, { timeout: 30_000 })

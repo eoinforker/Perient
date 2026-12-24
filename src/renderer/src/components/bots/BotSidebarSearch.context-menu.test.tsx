@@ -175,15 +175,15 @@ describe('Bots sidebar search mode right-click context menu', () => {
       'Bot settings…',
       'Share…',
       'Pause bot',
-      'Copy Path',
-      'Mark Unread',
-      'Mute Notifications',
+      'Copy path',
+      'Mark unread',
+      'Mute notifications',
       'Delete bot'
     ]) {
       expect(screen.getByRole('menuitem', { name })).toBeTruthy()
     }
 
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Copy Path' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Copy path' }))
     expect(clipboardWrites).toEqual(['/bots/vp-marketing'])
     expect(screen.getByRole('searchbox', { name: 'Search bots' })).toBeTruthy()
 
@@ -192,7 +192,7 @@ describe('Bots sidebar search mode right-click context menu', () => {
     expect(rpcCalls).toContain('bots.update')
 
     fireEvent.contextMenu(row)
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Mute Notifications' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Mute notifications' }))
     expect(useAppStore.getState().notificationsMutedByWorktree?.['folder:fw-vp-marketing']).toBe(
       true
     )
@@ -284,7 +284,7 @@ describe('Bots sidebar search mode right-click context menu', () => {
       'true'
     )
     expect(
-      screen.getByRole('menuitem', { name: 'Mark Unread' }).getAttribute('aria-disabled')
+      screen.getByRole('menuitem', { name: 'Mark unread' }).getAttribute('aria-disabled')
     ).toBe('true')
     expect(screen.queryByRole('menuitem', { name: 'Bot settings…' })).toBeNull()
     expect(screen.queryByRole('menuitem', { name: 'Delete bot' })).toBeNull()
@@ -303,7 +303,7 @@ describe('Bots sidebar search mode right-click context menu', () => {
     expect(screen.getByRole('menuitem', { name: 'Delete bot' }).getAttribute('aria-disabled')).toBe(
       'true'
     )
-    expect(screen.getByRole('menuitem', { name: 'Copy Path' }).getAttribute('aria-disabled')).toBe(
+    expect(screen.getByRole('menuitem', { name: 'Copy path' }).getAttribute('aria-disabled')).toBe(
       null
     )
   })
@@ -321,8 +321,8 @@ describe('Bots sidebar search mode right-click context menu', () => {
     for (const name of [
       'Rename',
       'Manage members…',
-      'Mark Unread',
-      'Mute Notifications',
+      'Mark unread',
+      'Mute notifications',
       'Delete group…'
     ]) {
       expect(screen.getByRole('menuitem', { name })).toBeTruthy()

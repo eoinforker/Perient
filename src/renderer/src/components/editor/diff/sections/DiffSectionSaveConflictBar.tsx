@@ -26,7 +26,7 @@ export function DiffSectionSaveConflictBar({
       </div>
       <div className="flex shrink-0 items-center gap-1">
         <Button type="button" size="xs" variant="outline" onClick={onReload}>
-          {t('auto.components.editor.ExternalFileChangeBanner.3fa2b8d417', 'Reload from Disk')}
+          {t('auto.components.editor.ExternalFileChangeBanner.3fa2b8d417', 'Reload from disk')}
         </Button>
         <Button type="button" size="xs" variant="outline" onClick={onOverwrite}>
           {t('auto.components.editor.ExternalFileChangeBanner.overwrite', 'Overwrite')}

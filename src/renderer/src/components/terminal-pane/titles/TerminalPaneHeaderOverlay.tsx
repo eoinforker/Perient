@@ -132,7 +132,7 @@ export default function TerminalPaneHeaderOverlay({
   const tabSources = usePaneHeaderTabSources(tabId, worktreeId)
   const splitRightLabel = t(
     'auto.components.terminal.pane.TerminalContextMenu.20e565d865',
-    'Split Terminal Right'
+    'Split terminal right'
   )
 
   const renderPaneHeader = (

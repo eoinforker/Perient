@@ -164,13 +164,13 @@ export function ActivityBarPositionMenu({
             onSelect={() => void disableActivityBarPlugin(pluginKey, t, setDisabling)}
           >
             <Power className="size-4" />
-            {t('auto.components.right.sidebar.activityBar.disablePlugin', 'Disable Plugin')}
+            {t('auto.components.right.sidebar.activityBar.disablePlugin', 'Disable plugin')}
           </ContextMenuItem>
           <ContextMenuSeparator />
         </>
       )}
       <ContextMenuLabel>
-        {t('auto.components.right.sidebar.index.864111caa2', 'Activity Bar Position')}
+        {t('auto.components.right.sidebar.index.864111caa2', 'Activity bar position')}
       </ContextMenuLabel>
       <ContextMenuRadioGroup
         value={currentPosition}

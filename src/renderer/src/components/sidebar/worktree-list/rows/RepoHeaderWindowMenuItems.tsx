@@ -148,19 +148,19 @@ export function RepoHeaderWindowMenuItems({
         {showShowWindow ? (
           <DropdownMenuItem onSelect={() => focusProjectWindow(ownerKey)}>
             <ArrowUpRight className="size-3.5" />
-            {t('sidebar.windowMenu.showWindow', 'Show Window')}
+            {t('sidebar.windowMenu.showWindow', 'Show window')}
           </DropdownMenuItem>
         ) : null}
         {resolved.canOpenInNewWindow ? (
           <DropdownMenuItem onSelect={() => openProjectWindow(claim)}>
             <SquareArrowOutUpRight className="size-3.5" />
-            {t('sidebar.windowMenu.openProjectInNewWindow', 'Open Project in New Window')}
+            {t('sidebar.windowMenu.openProjectInNewWindow', 'Open project in new window')}
           </DropdownMenuItem>
         ) : null}
         {releaseDestination ? (
           <DropdownMenuItem onSelect={() => moveProjectBack(releaseDestination.releaseWindowKey)}>
             <LogIn className="size-3.5 rotate-180" />
-            {t('sidebar.windowMenu.moveBackToMainWindow', 'Move Back to Main Window')}
+            {t('sidebar.windowMenu.moveBackToMainWindow', 'Move back to main window')}
           </DropdownMenuItem>
         ) : null}
       </>
@@ -173,7 +173,7 @@ export function RepoHeaderWindowMenuItems({
       <DropdownMenuSub>
         <DropdownMenuSubTrigger>
           <SquareArrowOutUpRight className="size-3.5" />
-          {t('sidebar.windowMenu.openProjectInNewWindow', 'Open Project in New Window')}
+          {t('sidebar.windowMenu.openProjectInNewWindow', 'Open project in new window')}
         </DropdownMenuSubTrigger>
         <DropdownMenuSubContent>
           {actionable.map(({ hostId, repoId, claim, resolved }) => {
@@ -190,7 +190,7 @@ export function RepoHeaderWindowMenuItems({
                     <DropdownMenuItem onSelect={() => focusProjectWindow(ownerKey)}>
                       <ArrowUpRight className="size-3.5" />
                       <span className="max-w-48 truncate">
-                        {t('sidebar.windowMenu.showHostWindow', '{{host}} (Show Window)', {
+                        {t('sidebar.windowMenu.showHostWindow', '{{host}} (show window)', {
                           host: hostLabel
                         })}
                       </span>
@@ -204,7 +204,7 @@ export function RepoHeaderWindowMenuItems({
                       <span className="max-w-48 truncate">
                         {t(
                           'sidebar.windowMenu.moveHostBackToMain',
-                          '{{host}} (Move Back to Main)',
+                          '{{host}} (move back to main)',
                           {
                             host: hostLabel
                           }

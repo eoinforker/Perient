@@ -31,7 +31,7 @@ export function getActivityThreadCopyTargets(
 ): CopyTarget[] {
   const title: CopyTarget = {
     key: 'title',
-    label: t('auto.components.activity.ActivityThreadContextMenu.copyTitle', 'Copy Title'),
+    label: t('auto.components.activity.ActivityThreadContextMenu.copyTitle', 'Copy title'),
     value: activityThreadRowCopy(thread, t).taskTitle
   }
   // Why gated: synthetic floating/standalone worktrees have no path.
@@ -40,7 +40,7 @@ export function getActivityThreadCopyTargets(
   }
   const path: CopyTarget = {
     key: 'path',
-    label: t('auto.components.activity.ActivityThreadContextMenu.copyPath', 'Copy Path'),
+    label: t('auto.components.activity.ActivityThreadContextMenu.copyPath', 'Copy path'),
     value: thread.worktree.path
   }
   // Same order as the workspace menu: Copy Path, then the name.
@@ -167,7 +167,7 @@ function ActivityThreadSingleMenuItems({
       {canJump ? (
         <ContextMenuItem onSelect={() => onJump(thread)}>
           <ExternalLink className="size-3.5" />
-          {t('auto.components.activity.ActivityThreadContextMenu.goToWorkspace', 'Go to Workspace')}
+          {t('auto.components.activity.ActivityThreadContextMenu.goToWorkspace', 'Go to workspace')}
         </ContextMenuItem>
       ) : null}
       <ContextMenuSeparator />
@@ -187,15 +187,15 @@ function ActivityThreadSingleMenuItems({
       >
         {thread.unread ? <BellOff className="size-3.5" /> : <Bell className="size-3.5" />}
         {thread.unread
-          ? t('auto.components.activity.ActivityThreadContextMenu.markRead', 'Mark Read')
-          : t('auto.components.activity.ActivityThreadContextMenu.markUnread', 'Mark Unread')}
+          ? t('auto.components.activity.ActivityThreadContextMenu.markRead', 'Mark read')
+          : t('auto.components.activity.ActivityThreadContextMenu.markUnread', 'Mark unread')}
       </ContextMenuItem>
       {isClearableActivityThread(thread) ? (
         <>
           <ContextMenuSeparator />
           <ContextMenuItem onSelect={() => clearActivityThread(thread)}>
             <X className="size-3.5" />
-            {t('auto.components.activity.ActivityThreadContextMenu.clear', 'Clear from List')}
+            {t('auto.components.activity.ActivityThreadContextMenu.clear', 'Clear from list')}
           </ContextMenuItem>
         </>
       ) : null}
@@ -227,7 +227,7 @@ function ActivityThreadBulkMenuItems({
           <BellOff className="size-3.5" />
           {t(
             'auto.components.activity.ActivityThreadContextMenu.markManyRead',
-            'Mark {{count}} Agents Read',
+            'Mark {{count}} agents read',
             { count: unread.length, defaultValue_one: 'Mark {{count}} Agent Read' }
           )}
         </ContextMenuItem>
@@ -237,10 +237,10 @@ function ActivityThreadBulkMenuItems({
           {read.length > 0
             ? t(
                 'auto.components.activity.ActivityThreadContextMenu.markManyUnread',
-                'Mark {{count}} Agents Unread',
+                'Mark {{count}} agents unread',
                 { count: read.length, defaultValue_one: 'Mark {{count}} Agent Unread' }
               )
-            : t('auto.components.activity.ActivityThreadContextMenu.markUnread', 'Mark Unread')}
+            : t('auto.components.activity.ActivityThreadContextMenu.markUnread', 'Mark unread')}
         </ContextMenuItem>
       )}
       <ContextMenuSeparator />
@@ -252,10 +252,10 @@ function ActivityThreadBulkMenuItems({
         {clearable.length > 0
           ? t(
               'auto.components.activity.ActivityThreadContextMenu.clearMany',
-              'Clear {{count}} Agents from List',
+              'Clear {{count}} agents from list',
               { count: clearable.length, defaultValue_one: 'Clear {{count}} Agent from List' }
             )
-          : t('auto.components.activity.ActivityThreadContextMenu.clear', 'Clear from List')}
+          : t('auto.components.activity.ActivityThreadContextMenu.clear', 'Clear from list')}
       </ContextMenuItem>
     </>
   )

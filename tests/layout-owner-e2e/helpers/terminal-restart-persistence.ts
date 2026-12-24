@@ -77,7 +77,7 @@ export async function setPaneTitleFromTerminalMenu(page: Page, title: string): P
     .locator('.xterm:visible')
     .first()
     .click({ button: 'right', position: { x: 40, y: 40 }, modifiers })
-  await page.getByText('Set Title…', { exact: true }).click()
+  await page.getByText('Set title…', { exact: true }).click()
   const titleInput = page.locator('.pane-title-input').first()
   await expect(titleInput).toBeVisible()
   await titleInput.fill(title)

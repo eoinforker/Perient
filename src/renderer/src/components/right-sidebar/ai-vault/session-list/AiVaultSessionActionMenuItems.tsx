@@ -84,7 +84,7 @@ export function SessionActionMenuItems({
           <LocateFixed className="size-3.5" />
           {t(
             'auto.components.right.sidebar.AiVaultSessionRow.jumpToOriginalPane',
-            'Jump to Original Pane'
+            'Jump to original pane'
           )}
         </Item>
       ) : null}
@@ -94,11 +94,11 @@ export function SessionActionMenuItems({
           {isAiVaultFolderWorkspaceId(jumpWorkspaceId)
             ? t(
                 'auto.components.right.sidebar.AiVaultSessionWorktree.jumpToFolder',
-                'Jump to Folder'
+                'Jump to folder'
               )
             : t(
                 'auto.components.right.sidebar.AiVaultSessionRow.jumpToWorktree',
-                'Jump to Worktree'
+                'Jump to workspace'
               )}
         </Item>
       ) : null}
@@ -120,7 +120,7 @@ export function SessionActionMenuItems({
           <Copy className="size-3.5" />
           {t(
             'auto.components.right.sidebar.AiVaultSessionRow.copyResumeCommand',
-            'Copy Resume Command'
+            'Copy resume command'
           )}
         </Item>
       ) : null}
@@ -139,13 +139,13 @@ export function SessionActionMenuItems({
           {onOpenLog ? (
             <Item onSelect={onOpenLog}>
               <FileJson className="size-3.5" />
-              {t('auto.components.right.sidebar.AiVaultSessionRow.openLog', 'Open Log')}
+              {t('auto.components.right.sidebar.AiVaultSessionRow.openLog', 'Open log')}
             </Item>
           ) : null}
           {onRevealLog ? (
             <Item onSelect={onRevealLog}>
               <FolderOpen className="size-3.5" />
-              {t('auto.components.right.sidebar.AiVaultSessionRow.revealLog', 'Reveal Log')}
+              {t('auto.components.right.sidebar.AiVaultSessionRow.revealLog', 'Reveal log')}
             </Item>
           ) : null}
           {onOpenCwd ? (
@@ -153,7 +153,7 @@ export function SessionActionMenuItems({
               <FolderOpen className="size-3.5" />
               {t(
                 'auto.components.right.sidebar.AiVaultSessionRow.openWorkingDirectory',
-                'Open Working Directory'
+                'Open working directory'
               )}
             </Item>
           ) : null}
@@ -162,7 +162,7 @@ export function SessionActionMenuItems({
               <FolderOpen className="size-3.5" />
               {t(
                 'auto.components.right.sidebar.AiVaultSessionRow.revealArtifactsFolder',
-                'Reveal Artifacts Folder'
+                'Reveal artifacts folder'
               )}
             </Item>
           ) : null}
@@ -170,11 +170,11 @@ export function SessionActionMenuItems({
       ) : null}
       <Separator />
       <Item onSelect={onCopyId}>
-        {t('auto.components.right.sidebar.AiVaultSessionRow.copySessionId', 'Copy Session ID')}
+        {t('auto.components.right.sidebar.AiVaultSessionRow.copySessionId', 'Copy session ID')}
       </Item>
       {onCopyPath ? (
         <Item onSelect={onCopyPath}>
-          {t('auto.components.right.sidebar.AiVaultSessionRow.copyLogPath', 'Copy Log Path')}
+          {t('auto.components.right.sidebar.AiVaultSessionRow.copyLogPath', 'Copy log path')}
         </Item>
       ) : null}
       {onDelete ? (

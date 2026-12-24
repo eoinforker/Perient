@@ -339,7 +339,7 @@ export const SshStatusSegment = React.memo(function SshStatusSegment(): React.JS
               setActiveView('settings')
             }}
           >
-            {t('auto.components.status.bar.SshStatusSegment.3ad70e0365', 'Manage Remote Hosts…')}
+            {t('auto.components.status.bar.SshStatusSegment.3ad70e0365', 'Manage remote hosts…')}
           </DropdownMenuItem>
         </DropdownMenuContent>
       ) : null}

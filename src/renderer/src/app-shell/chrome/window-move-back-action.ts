@@ -71,7 +71,7 @@ export function useMoveBackDestinationLabel(): string {
 
   return useMemo(() => {
     if (projectOrBot) {
-      return t('sidebar.windowMenu.moveBackToMainWindow', 'Move Back to Main Window')
+      return t('sidebar.windowMenu.moveBackToMainWindow', 'Move back to main window')
     }
     if (tabWindow) {
       const ownerKey = ref

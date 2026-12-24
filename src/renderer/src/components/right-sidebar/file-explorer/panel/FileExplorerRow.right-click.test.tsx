@@ -141,7 +141,7 @@ describe('FileExplorerRow right-click and macOS Ctrl+click', () => {
     expect(onOpenNode).not.toHaveBeenCalled()
     expect(screen.getByLabelText('Selected paths').textContent).toBe('/repo/beta.ts')
 
-    const copyPathItem = await screen.findByRole('menuitem', { name: /Copy Path/i })
+    const copyPathItem = await screen.findByRole('menuitem', { name: /Copy path/i })
     fireEvent.click(copyPathItem)
     expect(onCopyPaths).toHaveBeenCalledWith(NODES[1], 'absolute', ['/repo/beta.ts'])
     expect(onOpenNode).not.toHaveBeenCalled()
@@ -163,7 +163,7 @@ describe('FileExplorerRow right-click and macOS Ctrl+click', () => {
     const betaRow = screen.getByRole('button', { name: 'beta.ts' })
 
     fireEvent.contextMenu(betaRow, { button: 0, ctrlKey: true, clientX: 16, clientY: 16 })
-    await screen.findByRole('menuitem', { name: /Copy Path/i })
+    await screen.findByRole('menuitem', { name: /Copy path/i })
     fireEvent.click(betaRow, { button: 0, ctrlKey: false })
 
     expect(onOpenNode).not.toHaveBeenCalled()
@@ -177,7 +177,7 @@ describe('FileExplorerRow right-click and macOS Ctrl+click', () => {
     const betaRow = screen.getByRole('button', { name: 'beta.ts' })
 
     fireEvent.contextMenu(betaRow, { button: 2, clientX: 16, clientY: 16 })
-    const viewFileItem = await screen.findByRole('menuitem', { name: /View File/i })
+    const viewFileItem = await screen.findByRole('menuitem', { name: /View file/i })
 
     fireEvent.pointerUp(viewFileItem, { button: 2, pointerId: 1, pointerType: 'mouse' })
     fireEvent.pointerUp(viewFileItem, {

@@ -144,7 +144,7 @@ test('a switch-on profile opens in the last release, and survives alternating bu
     )
     // Pin as a user does: the tab menu sends the pin to main; the store action alone edits only the window's copy.
     await first.page.locator(`[data-tab-id="${tabId}"]`).click({ button: 'right', force: true })
-    await first.page.getByRole('menuitem', { name: 'Pin Tab' }).click()
+    await first.page.getByRole('menuitem', { name: 'Pin tab' }).click()
     await first.page.evaluate(
       ({ id, file }) => {
         const state = window.__store!.getState()

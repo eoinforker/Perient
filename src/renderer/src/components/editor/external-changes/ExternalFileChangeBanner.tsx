@@ -219,7 +219,7 @@ export function ExternalFileChangeBanner({
               </Button>
             )}
             <Button type="button" size="xs" variant="outline" onClick={handleReload}>
-              {t('auto.components.editor.ExternalFileChangeBanner.3fa2b8d417', 'Reload from Disk')}
+              {t('auto.components.editor.ExternalFileChangeBanner.3fa2b8d417', 'Reload from disk')}
             </Button>
             {/* Only unsaved model edits can overwrite newer disk content. */}
             {(binary ? file.isDirty : isModelDirty) && (

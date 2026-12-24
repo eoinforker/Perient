@@ -73,7 +73,7 @@ export function NativeChatPaneHeader({
   )
   const documentDark = useDocumentDarkTheme()
   const light = colorScheme ? colorScheme === 'light' : !documentDark
-  const split = t('components.native-chat.splitRight', 'Split Right')
+  const split = t('components.native-chat.splitRight', 'Split right')
   const splitShortcutCombos = useShortcutKeyComboDetails('terminal.splitRight')
   const handOffLabel = t(
     'components.agentSessionContinuation.handOffToAnotherAgent',

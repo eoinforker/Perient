@@ -195,7 +195,7 @@ export const AutomationListExternalRow = React.memo(function AutomationListExter
                 <Play className="size-3.5" />
                 <span className="min-w-0 truncate">
                   {disabledMessage ??
-                    t('auto.components.automations.AutomationsPage.2faecab10b', 'Run Now')}
+                    t('auto.components.automations.AutomationsPage.2faecab10b', 'Run now')}
                 </span>
               </DropdownMenuItem>
               <DropdownMenuItem
@@ -235,7 +235,7 @@ export const AutomationListExternalRow = React.memo(function AutomationListExter
           <Play className="size-3.5" />
           <span className="min-w-0 truncate">
             {disabledMessage ??
-              t('auto.components.automations.AutomationsPage.2faecab10b', 'Run Now')}
+              t('auto.components.automations.AutomationsPage.2faecab10b', 'Run now')}
           </span>
         </ContextMenuItem>
         <ContextMenuItem

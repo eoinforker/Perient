@@ -172,7 +172,7 @@ function ProjectPeekHeader({
         <DropdownMenuContent align="end" sideOffset={4} className="min-w-36">
           <DropdownMenuItem onSelect={onOpenSettings}>
             <Settings />
-            {t('auto.components.repo.ProjectPeek.openSettings', 'Open Settings')}
+            {t('auto.components.repo.ProjectPeek.openSettings', 'Open settings')}
           </DropdownMenuItem>
           <DropdownMenuItem disabled={isDefault} onSelect={onReset}>
             <RotateCcw />

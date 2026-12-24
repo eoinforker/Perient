@@ -168,11 +168,11 @@ export function TabBarCreateRowCustomizer({
               }}
             >
               <RotateCcw />
-              {t('tabBar.createRow.reset', 'Reset Order')}
+              {t('tabBar.createRow.reset', 'Reset order')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={onOpenShortcutSettings}>
               <Keyboard />
-              {t('tabBar.createRow.allShortcuts', 'All Keyboard Shortcuts…')}
+              {t('tabBar.createRow.allShortcuts', 'All keyboard shortcuts…')}
             </DropdownMenuItem>
           </DropdownMenuSubContent>
         </DropdownMenuSub>

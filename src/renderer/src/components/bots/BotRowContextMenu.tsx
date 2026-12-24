@@ -98,7 +98,7 @@ export function BotRowWindowMenuItems({
       <>
         <ContextMenuItem onSelect={handleShowWindow}>
           <AppWindow className="size-3.5" />
-          {t('sidebar.windowMenu.showWindow', 'Show Window')}
+          {t('sidebar.windowMenu.showWindow', 'Show window')}
         </ContextMenuItem>
         <ContextMenuItem onSelect={handleMoveBack}>
           <LogIn className="size-3.5 rotate-180" />
@@ -140,7 +140,7 @@ export function BotRowWindowMenuItems({
     <>
       <ContextMenuItem disabled={offline} onSelect={handleOpenInNewWindow}>
         <SquareArrowOutUpRight className="size-3.5" />
-        {t('sidebar.windowMenu.openInNewWindow', 'Open in New Window')}
+        {t('sidebar.windowMenu.openInNewWindow', 'Open in new window')}
       </ContextMenuItem>
       <ContextMenuSeparator />
     </>
@@ -182,7 +182,7 @@ function BotSidebarRowMenuItems({
       {menuItems}
       <ContextMenuItem disabled={actionsDisabled} onSelect={toggleUnread}>
         {isUnread ? <BellOff className="size-3.5" /> : <Bell className="size-3.5" />}
-        {isUnread ? t('bots.row.markRead', 'Mark Read') : t('bots.row.markUnread', 'Mark Unread')}
+        {isUnread ? t('bots.row.markRead', 'Mark read') : t('bots.row.markUnread', 'Mark unread')}
       </ContextMenuItem>
       <BotNotificationMuteMenuItem workspaceId={workspaceId} />
       {menuFooter}
@@ -240,7 +240,7 @@ export function BotRowMenuItems({
       <ContextMenuSeparator />
       <ContextMenuItem onSelect={() => void copyPathText(home.folderPath)}>
         <Copy className="size-3.5" />
-        {t('bots.row.copyPath', 'Copy Path')}
+        {t('bots.row.copyPath', 'Copy path')}
       </ContextMenuItem>
     </>
   )
@@ -395,9 +395,9 @@ function BotNotificationMuteMenuItem({ workspaceId }: { workspaceId: string }): 
       {notificationsMuted
         ? t(
             'auto.components.sidebar.WorktreeContextMenu.unmuteNotifications',
-            'Unmute Notifications'
+            'Unmute notifications'
           )
-        : t('auto.components.sidebar.WorktreeContextMenu.muteNotifications', 'Mute Notifications')}
+        : t('auto.components.sidebar.WorktreeContextMenu.muteNotifications', 'Mute notifications')}
     </ContextMenuItem>
   )
 }

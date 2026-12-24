@@ -82,7 +82,7 @@ export function TerminalQuickCommandAddMenuItems({
             ? (singleHostLabel ??
               t(
                 'auto.components.terminal.pane.TerminalContextMenu.0a82b0608c',
-                'Add Quick Command…'
+                'Add quick command…'
               ))
             : (formatMultiHostLabel?.(host.label) ??
               t(
@@ -141,7 +141,7 @@ export function TerminalQuickCommandsSubmenu({
     <DropdownMenuSub>
       <DropdownMenuSubTrigger>
         <Play fill="currentColor" strokeWidth={0} />
-        {t('auto.components.terminal.pane.TerminalContextMenu.ec85df5914', 'Quick Commands')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.ec85df5914', 'Quick commands')}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent className="w-60">
         {nonEmptyHosts.length > 0 ? (

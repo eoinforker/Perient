@@ -214,7 +214,7 @@ export function FileExplorerToolbar({
         </Tooltip>
         <DropdownMenuContent align="end" className="min-w-[12rem]">
           <DropdownMenuCheckboxItem checked={showDotfiles} onCheckedChange={onToggleDotfiles}>
-            {t('auto.components.right.sidebar.FileExplorerToolbar.78f133232c', 'Show Dotfiles')}
+            {t('auto.components.right.sidebar.FileExplorerToolbar.78f133232c', 'Show dotfiles')}
             {toggleDotfilesShortcut ? (
               <DropdownMenuShortcut>{toggleDotfilesShortcut}</DropdownMenuShortcut>
             ) : null}
@@ -226,7 +226,7 @@ export function FileExplorerToolbar({
             >
               {t(
                 'auto.components.right.sidebar.FileExplorerToolbar.d238264654',
-                'Show Git Ignored Files'
+                'Show Git ignored files'
               )}
             </DropdownMenuCheckboxItem>
           ) : null}

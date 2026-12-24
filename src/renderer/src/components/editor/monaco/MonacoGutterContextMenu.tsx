@@ -66,7 +66,7 @@ export function MonacoGutterContextMenu({
           }}
         >
           <Copy className="w-3.5 h-3.5 mr-1.5" />
-          {t('auto.components.editor.MonacoGutterContextMenu.4eaa991bde', 'Copy Path to Line')}
+          {t('auto.components.editor.MonacoGutterContextMenu.4eaa991bde', 'Copy path to line')}
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() =>
@@ -74,7 +74,7 @@ export function MonacoGutterContextMenu({
           }
         >
           <Copy className="w-3.5 h-3.5 mr-1.5" />
-          {t('auto.components.editor.MonacoGutterContextMenu.2e0b1cdc05', 'Copy Rel. Path to Line')}
+          {t('auto.components.editor.MonacoGutterContextMenu.2e0b1cdc05', 'Copy rel. path to line')}
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={async () => {
@@ -104,7 +104,7 @@ export function MonacoGutterContextMenu({
           }}
         >
           <ExternalLink className="w-3.5 h-3.5 mr-1.5" />
-          {t('auto.components.editor.MonacoGutterContextMenu.7b57b1b468', 'Copy Remote URL')}
+          {t('auto.components.editor.MonacoGutterContextMenu.7b57b1b468', 'Copy remote URL')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -67,7 +67,7 @@ export function WorkspaceSleepMenuItems({
               <Moon className="size-3.5" />
               {t(
                 'auto.components.sidebar.WorktreeContextMenu.sleepThisWorkspace',
-                'This Workspace'
+                'This workspace'
               )}
             </DropdownMenuItem>
           </TooltipTrigger>
@@ -81,7 +81,7 @@ export function WorkspaceSleepMenuItems({
               <Network className="size-3.5" />
               {t(
                 'auto.components.sidebar.WorktreeContextMenu.sleepDescendantsOption',
-                'With Descendants ({{value0}})',
+                'With descendants ({{value0}})',
                 { value0: descendantCount }
               )}
             </DropdownMenuItem>

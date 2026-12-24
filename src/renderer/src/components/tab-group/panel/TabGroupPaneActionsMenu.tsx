@@ -155,7 +155,7 @@ export function TabGroupPaneActionsMenu({
                 ref={triggerRef}
                 type="button"
                 data-pane-actions-menu-trigger=""
-                aria-label={t('auto.components.tab.group.TabGroupPanel.9acaf92093', 'Pane Actions')}
+                aria-label={t('auto.components.tab.group.TabGroupPanel.9acaf92093', 'Pane actions')}
                 onClick={(event) => {
                   event.stopPropagation()
                 }}
@@ -184,7 +184,7 @@ export function TabGroupPaneActionsMenu({
           </DropdownMenuContent>
         </DropdownMenu>
         <TooltipContent side="bottom" sideOffset={6}>
-          {t('auto.components.tab.group.TabGroupPanel.9acaf92093', 'Pane Actions')}
+          {t('auto.components.tab.group.TabGroupPanel.9acaf92093', 'Pane actions')}
         </TooltipContent>
       </Tooltip>
       {quickCommands.dialog}

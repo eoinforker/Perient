@@ -34,11 +34,11 @@ export function EditorFileLocationMenuItems({
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={onCopyPath}>
         <Copy />
-        {t('auto.components.editor.EditorPanelHeader.7c08a1f990', 'Copy Path')}
+        {t('auto.components.editor.EditorPanelHeader.7c08a1f990', 'Copy path')}
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={() => void window.api.ui.writeClipboardText(file.relativePath)}>
         <Copy />
-        {t('auto.components.editor.EditorPanelHeader.269ce4842b', 'Copy Relative Path')}
+        {t('auto.components.editor.EditorPanelHeader.269ce4842b', 'Copy relative path')}
       </DropdownMenuItem>
     </>
   )

@@ -24,12 +24,12 @@ export function changedFileOpenLabel(
   if (target === 'ceruden-browser') {
     return placement === 'side'
       ? t('files.changedFile.openInCerudenBrowserToSide', 'Open in Ceruden Browser to the Side')
-      : t('auto.components.right.sidebar.FileExplorerRow.dd112c81d2', 'Open in Ceruden Browser')
+      : t('auto.components.right.sidebar.FileExplorerRow.dd112c81d2', 'Open in Ceruden browser')
   }
   if (target === 'markdown-preview') {
     return placement === 'side'
       ? t('files.changedFile.openMarkdownPreviewToSide', 'Open Markdown Preview to the Side')
-      : t('auto.components.right.sidebar.FileExplorerRow.d87a4c42e1', 'Open Markdown Preview')
+      : t('auto.components.right.sidebar.FileExplorerRow.d87a4c42e1', 'Open Markdown preview')
   }
   return t('auto.components.editor.EditorPanelHeader.a10d9b8337', 'Open file')
 }
