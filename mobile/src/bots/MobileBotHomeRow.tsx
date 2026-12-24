@@ -55,6 +55,7 @@ export function MobileBotHomeRow({
   const intlLocale = intlLocaleFor(useMobileUiLocale())
   const now = useSharedNow(30_000)
   const bot = view.botFacts!
+  const surface = item.isActive ? colors.bgRaised : colors.sheetGroup
   // The desktop row's line, from its Chat's and threads' agent rows; waits while nothing works. A
   // search that found the bot by what it's for shows that in its place.
   const line = bot.searchPurpose ? null : mobileBotRowLine(bot, item.agents ?? [], now, t)
@@ -110,6 +111,7 @@ export function MobileBotHomeRow({
           avatar={bot.avatar}
           dot={down ? null : bot.dot}
           stopped={!down && limitText !== null}
+          surface={surface}
           size={HOME_BOT_PICTURE}
         />
       }
@@ -193,6 +195,7 @@ export function MobileBotGroupRow({
   onPress: () => void
   onLongPress?: () => void
 }) {
+  const colors = useMobileColors()
   const t = useMobileTranslation()
   const now = useSharedNow(30_000)
   const line = mobileBotGroupLine(
@@ -201,14 +204,16 @@ export function MobileBotGroupRow({
     t
   )
   const down = facts.host?.word !== undefined
+  const surface = item.isActive ? colors.bgRaised : colors.sheetGroup
   return (
     <MobileBotRowView
       avatar={
         <>
-          <MobileBotFaceStack faces={facts.members} />
-          <MobileBotRowStatus dot={down ? null : facts.dot} />
+          <MobileBotFaceStack faces={facts.members} slot={HOME_BOT_PICTURE} ringColor={surface} />
+          <MobileBotRowStatus dot={down ? null : facts.dot} surface={surface} />
         </>
       }
+      roomy
       title={item.displayName}
       unread={item.unread}
       preview={down ? '' : line.text}

@@ -2,7 +2,6 @@ import { StyleSheet } from 'react-native'
 import { feedback, radii, spacing, typography, type } from '../../theme/mobile-theme'
 import { themedStyleSheet } from '../../theme/themed-styles'
 import { LIST_LEADING_SLOT } from '../../components/list/ListRow'
-import { WORKTREE_ROW_LAYOUT } from './worktree-list-row-layout'
 
 export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
   worktreeRow: {
@@ -11,19 +10,8 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
     paddingVertical: 14,
     paddingLeft: spacing.lg,
     paddingRight: spacing.lg,
-    // Reserve the active accent bar width so active/inactive rows align.
-    borderLeftWidth: WORKTREE_ROW_LAYOUT.accentWidth,
-    borderLeftColor: 'transparent',
     // Opaque, so a swipe's action shows only where the row has moved off it.
-    backgroundColor: colors.bgBase
-  },
-  // On a card: the card's surface and ListRow's columns.
-  worktreeRowGrouped: {
-    borderLeftWidth: 0,
     backgroundColor: colors.sheetGroup
-  },
-  worktreeRowGroupedPressed: {
-    backgroundColor: colors.translucentFill
   },
   // The desktop's paused bot: its row and workspaces at 60%.
   worktreeRowDimmed: {
@@ -32,27 +20,22 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
   worktreeRowPressed: {
     backgroundColor: colors.bgRaised
   },
-  // The active row already wears bgPanel, so its press needs a wash that reads over it.
+  // The active row already wears bgRaised, so its press needs a wash that reads over it.
   worktreeRowActivePressed: {
     backgroundColor: colors.translucentFill
   },
-  // Match desktop focused-worktree card with raised fill and left accent.
+  // The workspace open on the computer: a raised fill on the card.
   worktreeRowActive: {
-    backgroundColor: colors.bgPanel,
-    // Use desktop active-tab neutral accent, not blue.
-    borderLeftColor: colors.textSecondary
+    backgroundColor: colors.bgRaised
   },
+  // ListRow's leading column, so every card's text starts on one edge.
   indicatorCol: {
-    width: WORKTREE_ROW_LAYOUT.indicatorWidth,
+    width: LIST_LEADING_SLOT,
     alignItems: 'center',
     // Centres the mark on the title's line.
     paddingTop: (type.rowTitle.lineHeight - 12) / 2,
-    marginRight: spacing.sm,
+    marginRight: spacing.md,
     gap: 4
-  },
-  indicatorColGrouped: {
-    width: LIST_LEADING_SLOT,
-    marginRight: spacing.md
   },
   unreadBell: {
     marginTop: 2
@@ -175,27 +158,9 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
     color: colors.textSecondary,
     fontWeight: '600'
   },
-  terminalCount: {
+  projectBranch: {
     marginLeft: 'auto',
     fontSize: typography.metaSize,
     color: colors.textMuted
   }
 }))
-
-/** A row's ground: edge to edge or on a card, with the selected and pressed looks over it. */
-export function worktreeRowSurface(
-  styles: ReturnType<typeof worktreeListRowStylesSheet.resolve>,
-  row: { active: boolean | undefined; grouped: boolean; pressed: boolean }
-) {
-  const wash = row.active
-    ? styles.worktreeRowActivePressed
-    : row.grouped
-      ? styles.worktreeRowGroupedPressed
-      : styles.worktreeRowPressed
-  return [
-    styles.worktreeRow,
-    row.grouped && styles.worktreeRowGrouped,
-    row.active && styles.worktreeRowActive,
-    row.pressed && wash
-  ]
-}

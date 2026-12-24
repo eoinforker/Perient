@@ -35,8 +35,9 @@ import { MobileRepoIcon } from '../../components/icons/MobileRepoIcon'
 import { WorktreeAgentList } from '../agent-lineage/presentation/WorktreeAgentList'
 import { WorktreeMetaGlyphs, prStateColor } from './WorktreeMetaGlyphs'
 import { WorktreeLineageToggle } from './WorktreeLineageToggle'
-import { worktreeListRowStylesSheet, worktreeRowSurface } from './worktree-list-row-styles'
+import { worktreeListRowStylesSheet } from './worktree-list-row-styles'
 import { PrStateIcon } from '../../source-control/review/status/PrStateIcon'
+import { WorktreeTerminalCount } from './WorktreeTerminalCount'
 import { WorktreeUnsavedName } from './WorktreeUnsavedName'
 import { SwipeRowActions } from '../../components/list/SwipeRowActions'
 
@@ -58,8 +59,6 @@ type Props = {
   onPress: (item: Worktree) => void
   onAgentPress?: (item: Worktree, paneKey: string) => void
   statusLive?: boolean
-  /** The row sits on a rounded card rather than edge to edge. */
-  grouped?: boolean
   onLongPress?: (item: Worktree) => void
   onToggleLineage?: (item: WorkspaceListItem) => void
   /** A rename the desktop hasn't taken yet; the row keeps its real name and points to this one. */
@@ -87,7 +86,6 @@ function WorktreeListRowComponent({
   onPress,
   onAgentPress,
   statusLive,
-  grouped = false,
   onLongPress,
   onToggleLineage,
   unsavedName,
@@ -235,7 +233,10 @@ function WorktreeListRowComponent({
       {(guardPress, guardDragRelease) => (
         <Pressable
           style={({ pressed }) => [
-            worktreeRowSurface(styles, { active: item.isActive, grouped, pressed }),
+            styles.worktreeRow,
+            item.isActive && styles.worktreeRowActive,
+            pressed &&
+              (item.isActive ? styles.worktreeRowActivePressed : styles.worktreeRowPressed),
             indent > 0 && { paddingLeft: spacing.lg + indent },
             view.dimmed && styles.worktreeRowDimmed
           ]}
@@ -244,7 +245,7 @@ function WorktreeListRowComponent({
           onLongPress={openActions}
           delayLongPress={400}
         >
-          <View style={[styles.indicatorCol, grouped && styles.indicatorColGrouped]}>
+          <View style={styles.indicatorCol}>
             <AgentSpinner status={status} workingMode={item.workingMode} sleeping={isSleeping} />
             {item.unread && (
               <Bell
@@ -281,7 +282,7 @@ function WorktreeListRowComponent({
               {lineAgent ? (
                 <BotLineAgentLogos
                   agent={lineAgent}
-                  ringColor={item.isActive ? colors.bgPanel : colors.bgBase}
+                  ringColor={item.isActive ? colors.bgRaised : colors.sheetGroup}
                 />
               ) : null}
               {lineAgent && lineAgent.others > 0 ? (
@@ -299,7 +300,7 @@ function WorktreeListRowComponent({
                 {standsForProject ? item.repo : item.displayName || item.repo}
               </Text>
               {standsForProject ? (
-                <Text style={styles.terminalCount} numberOfLines={1}>
+                <Text style={styles.projectBranch} numberOfLines={1}>
                   {item.branch.replace(/^refs\/heads\//, '')}
                 </Text>
               ) : null}
@@ -325,11 +326,7 @@ function WorktreeListRowComponent({
                   ...(view.botWorkspace ? { gitLabMR: false } : {})
                 }}
               />
-              {item.liveTerminalCount > 0 ? (
-                <Text style={[styles.terminalCount, standsForProject && { marginLeft: 0 }]}>
-                  {item.liveTerminalCount}
-                </Text>
-              ) : null}
+              <WorktreeTerminalCount count={item.liveTerminalCount} trails={!standsForProject} />
             </View>
             {showMetaRow && (
               <View style={styles.worktreeMetaRow}>

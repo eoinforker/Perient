@@ -2,7 +2,6 @@ import { useCallback, useMemo, type ReactElement } from 'react'
 import {
   Animated,
   Platform,
-  View,
   type RefreshControlProps,
   type StyleProp,
   type ViewStyle
@@ -21,6 +20,7 @@ import {
   hasWorktreeAgentState
 } from '../../worktree/workspace-list/workspace-list-ordering'
 import { isLoneMainCheckout } from '../../worktree/workspace-list/lone-main-checkout'
+import { workspaceCardEdges } from '../../worktree/workspace-list/workspace-card-edges'
 import type {
   Section,
   SectionRepo,
@@ -29,6 +29,7 @@ import type {
 } from '../../worktree/workspace-list/workspace-list-types'
 import type { MobileViewState } from '../../worktree/workspace-list/workspace-view-settings'
 import { homeRepoKey } from './use-home-repo-catalogs'
+import { HomeListCell } from '../HomeListCell'
 import { homeListStylesSheet } from '../home-list-styles'
 import type { MobileHomeTabTitleState } from '../tabs/MobileHomeTabHeader'
 
@@ -71,20 +72,14 @@ export function MobileHomeWorkspaceList(props: {
     [props.rawSections]
   )
   const { sections } = props
-  // Lone checkouts have no header, so a run of them shares one card.
-  const cardEdges = useMemo(() => {
-    const bare = sections.map((section) => groupByRepo && !searching && isLoneMainCheckout(section))
-    return new Map(
-      sections.map((section, index) => [
-        section.key,
-        {
-          starts: !(bare[index] && bare[index - 1]),
-          ends: !(bare[index] && bare[index + 1]),
-          spaced: index > 0 && bare[index] && !bare[index - 1]
-        }
-      ])
-    )
-  }, [sections, groupByRepo, searching])
+  const cardEdges = useMemo(
+    () =>
+      workspaceCardEdges(
+        sections,
+        (section) => !(groupByRepo && !searching && isLoneMainCheckout(section))
+      ),
+    [sections, groupByRepo, searching]
+  )
   const renderSectionHeader = useCallback(
     ({ section }: { section: Section }) => {
       if (groupByRepo && !searching && isLoneMainCheckout(section)) {
@@ -103,12 +98,22 @@ export function MobileHomeWorkspaceList(props: {
           count={section.count ?? sectionCounts.get(section.key) ?? 0}
           pending={false}
           groupByRepo={groupByRepo}
+          hasRows={section.data.length > 0}
+          spaced={cardEdges.get(section.key)?.spaced === true}
           repoLook={groupByRepo && section.repo ? repoLookById.get(section.repo.id) : null}
           onToggle={searching ? ignoreToggle : onToggleCollapsed}
         />
       )
     },
-    [collapsedGroups, searching, sectionCounts, groupByRepo, repoLookById, onToggleCollapsed]
+    [
+      cardEdges,
+      collapsedGroups,
+      searching,
+      sectionCounts,
+      groupByRepo,
+      repoLookById,
+      onToggleCollapsed
+    ]
   )
   const openRow = useCallback((row: Worktree) => onOpen(row), [onOpen])
   const { computerOf } = props
@@ -123,20 +128,15 @@ export function MobileHomeWorkspaceList(props: {
       section: Section
     }) => {
       const edges = cardEdges.get(section.key)
-      const first = index === 0 && edges?.starts !== false
+      const first = index === 0 && edges?.starts !== false && !section.pendingCreations?.length
       const last = index === section.data.length - 1 && edges?.ends !== false
       return (
-        <View
-          style={[
-            homeListStyles.virtualGroupCell,
-            first && homeListStyles.virtualGroupFirst,
-            first && edges?.spaced && homeListStyles.headinglessGroup,
-            last && homeListStyles.virtualGroupLast
-          ]}
+        <HomeListCell
+          first={first}
+          last={last}
+          style={first && edges?.spaced ? homeListStyles.headinglessGroup : undefined}
         >
-          {first ? null : <View style={homeListStyles.separator} />}
           <WorktreeListRow
-            grouped
             item={row}
             view={rowView}
             isReadOnly={false}
@@ -157,7 +157,7 @@ export function MobileHomeWorkspaceList(props: {
             statusLive
             onToggleLineage={searching ? ignoreToggle : onToggleLineage}
           />
-        </View>
+        </HomeListCell>
       )
     },
     [

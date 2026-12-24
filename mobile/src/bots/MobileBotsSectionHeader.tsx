@@ -17,6 +17,7 @@ import { AgentSpinner } from '../agents/presentation/AgentSpinner'
 import { useSharedNow } from '../hooks/use-now'
 import { useReduceMotion } from '../platform/accessibility/use-reduced-motion'
 import { MobileBotNeedsYouCount } from './MobileBotRowBadges'
+import { HOME_BOT_PICTURE } from './MobileBotRowView'
 import { MobileBotAvatar } from './MobileBotAvatar'
 import { mobileBotRowNeedsYou } from './mobile-bot-row-line'
 
@@ -232,8 +233,8 @@ const PAUSED_FACE = 18
 const HEADER_ICON_SIZE = 16
 const SPINNER_SIZE = 14
 
-// Where a bot row's name starts: its padding, the 32 pt picture and its gap.
-const BOT_ROW_TEXT_INSET = spacing.lg + 32 + spacing.md
+// Where a bot row's name starts: its padding, its picture and its gap.
+export const BOT_ROW_TEXT_INSET = spacing.lg + HOME_BOT_PICTURE + spacing.md
 // A 44 pt target around the 18 pt header line that leaves the header's height alone.
 const ADD_TARGET = 44
 const ADD_OVERHANG = -(ADD_TARGET - type.sectionHeader.lineHeight) / 2
@@ -280,7 +281,8 @@ const stylesSheet = themedStyleSheet((colors) => ({
     gap: spacing.xsm,
     minHeight: 44,
     marginTop: spacing.sm,
-    paddingHorizontal: spacing.lg
+    // The Bots header's edge: the card's margin and its rows' padding.
+    paddingHorizontal: spacing.lg * 2
   },
   pausedPressed: { backgroundColor: colors.translucentFill },
   pausedTitle: { ...type.sectionHeader, color: colors.textSecondary, flexShrink: 1 },
@@ -288,6 +290,6 @@ const stylesSheet = themedStyleSheet((colors) => ({
   spacer: { flex: 1 },
   faces: { flexDirection: 'row' },
   // A ring in the list's colour keeps the overlapping faces apart.
-  face: { borderWidth: 2, borderColor: colors.bgBase, borderRadius: PAUSED_FACE / 4 + 2 },
+  face: { borderWidth: 2, borderColor: colors.groupedPage, borderRadius: PAUSED_FACE / 4 + 2 },
   faceOverlap: { marginLeft: -6 }
 }))

@@ -34,13 +34,14 @@ import type {
   MobileBotChatPagingFacts,
   MobileBotChatRowFacts
 } from './host-bot-row-facts'
+import { HOME_BOT_PICTURE } from './MobileBotRowView'
 import { ChatBadgedIcon, useMobileBotChatLabel } from './MobileBotChatLeading'
 import { MobileBotTextButton } from './MobileBotTextButton'
 import { chatPaneKey } from '../../../src/shared/agent-session/view/chat-pane-address'
 
-// The chat's icon sits centred under the bot's 32 pt avatar and its title starts where the bot's
+// The chat's icon sits centred under the bot's avatar and its title starts where the bot's
 // does; a worker's status under the chat's title, each child one step further in.
-const AVATAR = 32
+const AVATAR = HOME_BOT_PICTURE
 const LINE_INDENT = spacing.lg + AVATAR + spacing.md
 const DEPTH_STEP = 24
 const keepNow = (now: number): number => now
@@ -277,7 +278,7 @@ function WorkerLineComponent({
           {agent ? (
             <BotLineAgentLogos
               agent={agent}
-              ringColor={item.isActive ? colors.bgPanel : colors.bgBase}
+              ringColor={item.isActive ? colors.bgRaised : colors.sheetGroup}
             />
           ) : (
             // Keeps the name in line with its siblings' when nobody works there.
@@ -371,5 +372,5 @@ const stylesSheet = themedStyleSheet((colors) => ({
     paddingLeft: LINE_INDENT + DEPTH_STEP,
     paddingRight: spacing.lg
   },
-  active: { backgroundColor: colors.bgPanel }
+  active: { backgroundColor: colors.bgRaised }
 }))
