@@ -1,11 +1,9 @@
-import { createHash, createHmac, randomBytes } from 'node:crypto'
-import nacl from 'tweetnacl'
+import { createHash, randomBytes } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import {
-  buildPushHostChallengePlaintext,
-  buildPushHostProofMacInput,
-  buildPushHostProofTranscript
-} from '../../../../../cloud/packages/push-contract/src/push-host-proof-transcript'
+  buildPushChallengeFixture,
+  createPushHostKeypair
+} from '../../push/push-host-challenge-fixtures'
 import { deriveRelayHostId } from '../director/relay-http-client'
 import {
   createHostKeyRelayAuthReader,
@@ -14,54 +12,37 @@ import {
 } from './relay-host-key-context'
 
 const ORIGIN = 'https://relay-director.example.test'
-
-function keypair() {
-  const pair = nacl.box.keyPair()
-  return { ...pair, publicKeyB64: Buffer.from(pair.publicKey).toString('base64') }
-}
+const FIXED_NOW = 1_700_000_000_000
 
 // A minimal relay token service: issues a real sealed challenge and checks the ack.
-function fakeRelay(options: { origin?: string; sessionStatus?: number } = {}) {
+function fakeRelay(options: { origin?: string; sessionStatus?: number; now?: number } = {}) {
+  const now = options.now ?? FIXED_NOW
   const calls: string[] = []
-  let expected: { challengeId: string; ack: Buffer } | null = null
+  let expected: { challengeId: string; proof: string } | null = null
   const fetchImpl: typeof globalThis.fetch = async (input, init) => {
     const url = String(input)
     calls.push(new URL(url).pathname)
     const body = JSON.parse(String(init?.body))
     if (url.endsWith('/v1/host/challenge')) {
       const hostPublicKey = new Uint8Array(Buffer.from(body.hostPublicKeyB64, 'base64'))
-      const ephemeral = nacl.box.keyPair()
-      const nonce = new Uint8Array(randomBytes(24))
-      const secret = new Uint8Array(randomBytes(32))
       const challengeId = randomBytes(8).toString('hex')
-      const issuedAt = Date.now()
-      const transcript = buildPushHostProofTranscript({
+      const fixture = buildPushChallengeFixture({
+        hostKeypair: {
+          publicKey: hostPublicKey,
+          secretKey: new Uint8Array(32),
+          publicKeyB64: body.hostPublicKeyB64
+        },
         gatewayOrigin: options.origin ?? ORIGIN,
-        gatewayEphemeralPublicKey: ephemeral.publicKey,
-        challengeNonce: nonce,
-        challengeId,
-        issuedAt,
-        expiresAt: issuedAt + 10_000,
         hostFingerprint: deriveRelayHostId(hostPublicKey),
-        hostPublicKey
+        issuedAt: now,
+        challengeId
       })
       expected = {
         challengeId,
-        ack: createHmac('sha256', secret).update(buildPushHostProofMacInput(transcript)).digest()
+        proof: fixture.proof
       }
       return Response.json({
-        challengeId,
-        gatewayEphemeralPublicKeyB64: Buffer.from(ephemeral.publicKey).toString('base64'),
-        nonceB64: Buffer.from(nonce).toString('base64'),
-        ciphertextB64: Buffer.from(
-          nacl.box(
-            buildPushHostChallengePlaintext(transcript, secret),
-            nonce,
-            hostPublicKey,
-            ephemeral.secretKey
-          )
-        ).toString('base64'),
-        expiresAt: issuedAt + 10_000,
+        ...fixture.challenge,
         challengeState: 'sealed'
       })
     }
@@ -72,14 +53,14 @@ function fakeRelay(options: { origin?: string; sessionStatus?: number } = {}) {
       const ok =
         expected !== null &&
         expected.challengeId === body.challengeId &&
-        Buffer.from(body.proofB64, 'base64').equals(expected.ack) &&
+        body.proofB64 === expected.proof &&
         body.challengeState === 'sealed'
       if (!ok) {
         return new Response(null, { status: 401 })
       }
       return Response.json({
         sessionToken: `session-${calls.length}`,
-        expiresAt: Date.now() + 10 * 60_000,
+        expiresAt: now + 10 * 60_000,
         hostFingerprint: createHash('sha256').digest('base64url').slice(0, 16)
       })
     }
@@ -90,12 +71,13 @@ function fakeRelay(options: { origin?: string; sessionStatus?: number } = {}) {
 
 describe('account-free relay auth', () => {
   it('proves the host key and returns an entitled context keyed to the host', async () => {
-    const pair = keypair()
+    const pair = createPushHostKeypair()
     const relay = fakeRelay()
     const read = createHostKeyRelayAuthReader({
       relayOrigin: ORIGIN,
       keypair: pair,
-      fetch: relay.fetchImpl
+      fetch: relay.fetchImpl,
+      now: () => FIXED_NOW
     })
     const context = await read()
     expect(context.relayEntitled).toBe(true)
@@ -112,8 +94,9 @@ describe('account-free relay auth', () => {
     const relay = fakeRelay()
     const read = createHostKeyRelayAuthReader({
       relayOrigin: ORIGIN,
-      keypair: keypair(),
-      fetch: relay.fetchImpl
+      keypair: createPushHostKeypair(),
+      fetch: relay.fetchImpl,
+      now: () => FIXED_NOW
     })
     const [a, b] = await Promise.all([read(), read()])
     await read()
@@ -125,8 +108,9 @@ describe('account-free relay auth', () => {
     const relay = fakeRelay({ origin: 'https://elsewhere.example.test' })
     const read = createHostKeyRelayAuthReader({
       relayOrigin: ORIGIN,
-      keypair: keypair(),
-      fetch: relay.fetchImpl
+      keypair: createPushHostKeypair(),
+      fetch: relay.fetchImpl,
+      now: () => FIXED_NOW
     })
     await expect(read()).rejects.toMatchObject({ step: 'proof' })
     expect(relay.calls).toEqual(['/v1/host/challenge'])
@@ -136,8 +120,9 @@ describe('account-free relay auth', () => {
     const relay = fakeRelay({ sessionStatus: 503 })
     const read = createHostKeyRelayAuthReader({
       relayOrigin: ORIGIN,
-      keypair: keypair(),
-      fetch: relay.fetchImpl
+      keypair: createPushHostKeypair(),
+      fetch: relay.fetchImpl,
+      now: () => FIXED_NOW
     })
     await expect(read()).rejects.toBeInstanceOf(RelayHostKeyAuthError)
   })

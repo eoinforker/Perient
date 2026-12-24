@@ -77,7 +77,7 @@ describe('account-free host tokens', () => {
     const h = host()
     const { c, proofB64 } = await signIn(env, h)
     const raw = Buffer.from(c.challengeState, 'base64url')
-    raw[raw.length - 1]! ^= 0xff
+    raw.writeUInt8((raw.at(-1) ?? 0) ^ 0xff, raw.length - 1)
     const flipped = raw.toString('base64url')
     expect((await call(env, HOST_TOKEN_PATHS.session, { v: 1, challengeId: c.challengeId, proofB64, challengeState: flipped })).status).toBe(401)
     const other = await signIn(env, h)

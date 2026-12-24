@@ -3,6 +3,7 @@
 // token" the relay-token exchange expects. The host key is the identity, so the relay identity is
 // derived from it and matches the claims the relay puts in its tokens (sub = host-<relayHostId>).
 import { z } from 'zod'
+import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
 import { mainSessionFetch } from '../../../network/main-session-fetch'
 import { answerPushHostChallenge } from '../../push/push-host-proof'
 import { deriveRelayHostId } from '../director/relay-http-client'
@@ -15,27 +16,31 @@ const SESSION_REUSE_MARGIN_MS = 60_000
 
 type HostKeypair = { publicKey: Uint8Array; secretKey: Uint8Array; publicKeyB64: string }
 
-const ChallengeSchema = z
-  .object({
-    challengeId: z.string().min(1).max(512),
-    gatewayEphemeralPublicKeyB64: z.string().min(1).max(128),
-    nonceB64: z.string().min(1).max(128),
-    ciphertextB64: z
-      .string()
-      .min(1)
-      .max(8 * 1024),
-    expiresAt: z.number().int().positive(),
-    challengeState: z.string().min(1).max(1024)
-  })
-  .strict()
+const ChallengeSchema = lazyZodSchema(() =>
+  z
+    .object({
+      challengeId: z.string().min(1).max(512),
+      gatewayEphemeralPublicKeyB64: z.string().min(1).max(128),
+      nonceB64: z.string().min(1).max(128),
+      ciphertextB64: z
+        .string()
+        .min(1)
+        .max(8 * 1024),
+      expiresAt: z.number().int().positive(),
+      challengeState: z.string().min(1).max(1024)
+    })
+    .strict()
+)
 
-const SessionSchema = z
-  .object({
-    sessionToken: z.string().min(1).max(1024),
-    expiresAt: z.number().int().positive(),
-    hostFingerprint: z.string().min(1).max(64)
-  })
-  .strict()
+const SessionSchema = lazyZodSchema(() =>
+  z
+    .object({
+      sessionToken: z.string().min(1).max(1024),
+      expiresAt: z.number().int().positive(),
+      hostFingerprint: z.string().min(1).max(64)
+    })
+    .strict()
+)
 
 export class RelayHostKeyAuthError extends Error {
   constructor(
