@@ -1,8 +1,5 @@
 import { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
-import {
-  useAppStateView,
-  useAppViewExternalStore
-} from '@/store/retained-views/app-state-view'
+import { useAppStateView, useAppViewExternalStore } from '@/store/retained-views/app-state-view'
 import { useAppStoreEntry, useAppStoreKey } from '@/store/use-app-store-keys'
 import {
   getAppLiveTabTitleStore,

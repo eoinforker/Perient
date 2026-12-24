@@ -113,7 +113,14 @@ export function AppRail({
   useLayoutEffect(() => {
     let prev = useAppStore.getState()
     return subscribeAppStoreKeys(
-      ['settings', 'appRailPreview', 'appRailIntroStage', 'activeView', 'sidebarBody', 'sidebarOpen'],
+      [
+        'settings',
+        'appRailPreview',
+        'appRailIntroStage',
+        'activeView',
+        'sidebarBody',
+        'sidebarOpen'
+      ],
       () => {
         const state = useAppStore.getState()
         // Leaving or entering Workspaces adds or frees Reveal current's slot, which can swap More and Customize

@@ -5,11 +5,7 @@ import {
   useSourceControlSectionActive
 } from '../panel/worktree-scope'
 import { useMemo } from 'react'
-import {
-  useAppStoreEntry,
-  useAppStoreKey,
-  useAppStoreKeyWhen
-} from '@/store/use-app-store-keys'
+import { useAppStoreEntry, useAppStoreKey, useAppStoreKeyWhen } from '@/store/use-app-store-keys'
 import { getConnectionId } from '@/lib/workspace/ownership/connection-context'
 import { ipcOrRuntimeTargetForHostId } from '@/runtime/rpc/targets/runtime-client-target'
 import { resolveRepoWorktreeLaunchPlatform } from '@/runtime/hosts/platform/execution-host-facts'
@@ -62,12 +58,7 @@ export function useSourceControlWorktreeContext() {
         ) ?? null)
       : null
   )
-  const selectedWorktreeId = useAppStoreKeyWhen(
-    !scope,
-    'activeWorktreeId',
-    (id) => id,
-    null
-  )
+  const selectedWorktreeId = useAppStoreKeyWhen(!scope, 'activeWorktreeId', (id) => id, null)
   const activeWorktree = scopeOwner?.worktree ?? selectedWorktree
   const activeWorktreeId = scope?.worktreeId ?? selectedWorktreeId
   const activeWorktreeInstanceId = activeWorktree?.instanceId
