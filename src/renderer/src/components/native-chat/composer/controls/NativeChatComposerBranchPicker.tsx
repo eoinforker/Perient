@@ -15,6 +15,7 @@ export function NativeChatComposerBranchPicker({
   branch,
   turnActive,
   textClassName,
+  buttonClassName,
   onCopyBranch,
   fallback
 }: {
@@ -26,6 +27,7 @@ export function NativeChatComposerBranchPicker({
   /** This chat's own turn; the picker names it instead of a generic agent. */
   turnActive: boolean
   textClassName: string
+  buttonClassName: string
   onCopyBranch: () => void
   /** Shown while the copy's owner is unresolved, so no git call can reach another host's copy. */
   fallback: React.ReactNode
@@ -64,14 +66,14 @@ export function NativeChatComposerBranchPicker({
           type="button"
           variant="ghost"
           size="xs"
-          className="h-5.5 min-w-0 max-w-full shrink justify-start"
+          className={`${buttonClassName} max-w-full`}
           title={branch}
           aria-label={t('sourceControl.branchPicker.switch', 'Switch branch: {{branch}}', {
             branch
           })}
         >
           <GitBranch className="size-3" aria-hidden />
-          <span className={`${textClassName} font-mono`}>{branch}</span>
+          <span className={textClassName}>{branch}</span>
         </Button>
       }
     />

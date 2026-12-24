@@ -46,11 +46,7 @@ export function NativeChatPromptSlotNotices({
   notices: readonly NativeChatComposerNotice[]
 }): React.JSX.Element {
   return (
-    <div
-      className={cn(
-        notices.length > 0 && 'mx-auto w-full max-w-(--chat-content-max-width) px-3 pt-2 sm:px-4'
-      )}
-    >
+    <div className={cn(notices.length > 0 && 'native-chat-lane pt-2')}>
       <NativeChatComposerNotices notices={notices} />
     </div>
   )

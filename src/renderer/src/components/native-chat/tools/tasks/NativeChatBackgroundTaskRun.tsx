@@ -96,8 +96,8 @@ export function NativeChatBackgroundTaskRun({
   const isWorking = row.dotState === 'working'
   const header = (
     <>
-      {/* The status mark holds the transcript's 14px icon column, so the title meets the text column. */}
-      <span className="flex w-3.5 shrink-0 justify-center">
+      {/* The status mark holds the transcript's 16px icon column, so the title meets the text column. */}
+      <span className="flex w-4 shrink-0 justify-center">
         {row.exitCode !== null ? (
           // Its exit code carries the outcome, so the glyph matches the command rows in a run.
           <NativeChatToolRunIcon
@@ -142,7 +142,7 @@ export function NativeChatBackgroundTaskRun({
   return (
     <div className="@container/task-row min-w-0 font-sans text-sm leading-relaxed text-chat-foreground-faint">
       {!discloses ? (
-        <div className="flex min-h-6 min-w-0 items-center gap-1.5">{header}</div>
+        <div className="flex min-h-6 min-w-0 items-center gap-2">{header}</div>
       ) : (
         <button
           type="button"
@@ -154,7 +154,7 @@ export function NativeChatBackgroundTaskRun({
             }
             disclosure.setOpen(!open)
           }}
-          className="flex min-h-6 w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          className="flex min-h-6 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           {header}
           <ChevronRight
@@ -169,13 +169,13 @@ export function NativeChatBackgroundTaskRun({
       {/* A sentence that only says how the command exited repeats the exit code beside it. */}
       {row.sentence === null || row.exitCode !== null || settledSentence !== null ? null : (
         <p
-          className={cn('mt-1 pl-5 text-xs [overflow-wrap:anywhere]', failed && 'text-destructive')}
+          className={cn('mt-1 pl-6 text-xs [overflow-wrap:anywhere]', failed && 'text-destructive')}
         >
           {row.sentence}
         </p>
       )}
       {panelOutput === null && outputFile === null ? null : (
-        <div className="pl-5">
+        <div className="pl-6">
           <NativeChatExpandable open={open}>
             <CommandOutputPanel
               command={showsCommand ? row.label : null}
@@ -189,7 +189,7 @@ export function NativeChatBackgroundTaskRun({
       {row.output === null || outputFile !== null ? null : (
         <p
           className={cn(
-            'truncate pl-5 font-mono text-xs text-chat-foreground-faint',
+            'truncate pl-6 font-mono text-xs text-chat-foreground-faint',
             row.sentence !== null || (commandOutput !== null && open) ? 'mt-0.5' : 'mt-1'
           )}
         >

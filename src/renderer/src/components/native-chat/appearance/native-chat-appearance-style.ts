@@ -57,7 +57,7 @@ export function nativeChatTranscriptOuterClass(inSheet = false): string {
     : 'native-chat-transcript-inset overflow-x-clip pt-10 pb-[calc(var(--spacing)*8+var(--native-chat-worker-chip-room,0px))]'
 }
 export const NATIVE_CHAT_TRANSCRIPT_COLUMN_CLASS =
-  'mx-auto flex w-full max-w-(--chat-content-max-width) flex-col gap-4 px-[5px]'
+  'mx-auto flex w-full max-w-(--chat-content-max-width) flex-col gap-4'
 /** A group chat's column clips sideways with no gutter around it, so reply actions keep their first
  *  button inside it rather than pulling its glyph onto the reply's edge, where the clip cuts its ring. */
 export const BOT_GROUP_TRANSCRIPT_COLUMN_CLASS =

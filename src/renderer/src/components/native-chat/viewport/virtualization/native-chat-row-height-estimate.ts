@@ -52,8 +52,8 @@ export const DEFAULT_ROW_TYPOGRAPHY: NativeChatRowTypography = {
 const PROSE_MIN_LINES = 1
 /** The bubble's padding. */
 const USER_BUBBLE_CHROME_PX = 20
-/** In-flow user footer: `gap-0.5` + `mt-0.5` (4px) above `h-6` (24px). */
-const USER_META_ROW_PX = 28
+/** In-flow user footer: `gap-0.5` + `mt-0.5` (4px) above `h-6` (24px), less `-mb-3` (12px). */
+const USER_META_ROW_PX = 16
 const USER_FOLD_TOGGLE_PX = 24
 const IMAGE_STRIP_PX = 88
 /** Header margin and vertical padding; its summary can occupy two text lines. */

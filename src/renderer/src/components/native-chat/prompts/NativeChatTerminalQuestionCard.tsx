@@ -28,7 +28,7 @@ export function NativeChatTerminalQuestionCard({
   onAnswerInTerminal?: () => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const column = usePromptCardColumn('px-3 pb-4 sm:px-4')
+  const column = usePromptCardColumn()
   const hasQuestions = prompt.questions.length > 0
   return (
     <div className="flex min-h-0 max-h-[60%] shrink flex-col bg-chat-pane [[data-native-chat-dock-fit~=dock]_[data-native-chat-dock]_&]:shrink-0 [[data-native-chat-dock-fit~=transcript]_[data-native-chat-dock]_&]:max-h-none">

@@ -178,12 +178,12 @@ export function OpenCodeIcon({
   size?: number
   className?: string
 }): React.JSX.Element {
-  // SVG geometry from opencode.ai/favicon.svg’s 512 canvas; currentColor supports both themes; the viewBox trims its wide margin so it sits as large as sibling marks.
+  // SVG geometry from opencode.ai/favicon.svg, cropped to the mark so it is as large as its siblings; currentColor supports both themes.
   return (
     <svg
       width={size}
       height={size}
-      viewBox="64 64 384 384"
+      viewBox="72 72 368 368"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden

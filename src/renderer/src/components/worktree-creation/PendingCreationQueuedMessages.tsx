@@ -56,8 +56,8 @@ export function PendingCreationQueuedMessages({
     // Mounted before its first row, so that row is announced.
     <div aria-live="polite" className="shrink-0">
       {messages?.length ? (
-        <div className="bg-chat-pane px-3 pt-2 sm:px-4">
-          <div className="mx-auto w-full max-w-(--chat-content-max-width) rounded-lg border border-border bg-muted/50 text-xs text-muted-foreground shadow-xs">
+        <div className="native-chat-lane pt-2">
+          <div className="rounded-lg border border-border bg-muted/50 text-xs text-muted-foreground shadow-xs">
             <div className="flex h-8 items-center px-3 font-medium text-foreground">
               {t('components.native-chat.queuedMessages.queued', 'Queued')}
             </div>

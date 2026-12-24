@@ -217,7 +217,8 @@ export function useNativeChatMessageRail({
       maxTicks,
       activeId,
       onActivate,
-      visible: wideEnough && items.length > 0,
+      // One message leaves nothing to jump between.
+      visible: wideEnough && items.length > 1,
       previewId,
       previewReply,
       onPreview: setPreviewId,

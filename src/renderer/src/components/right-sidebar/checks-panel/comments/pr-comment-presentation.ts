@@ -227,7 +227,7 @@ export function getPRCommentPresentationClasses(
     audienceTab:
       'flex h-7 items-center justify-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-muted-foreground transition-colors',
     audienceTabActive: 'bg-muted text-foreground shadow-xs',
-    sectionTriageLabel: cn('px-3 pt-1', RESOLVED_SECTION_LABEL),
+    sectionTriageLabel: cn('pt-1', RESOLVED_SECTION_LABEL),
     statusBadgeResolved:
       'shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground',
     statusBadgeQueued:
