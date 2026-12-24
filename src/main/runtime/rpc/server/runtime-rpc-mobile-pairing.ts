@@ -1,6 +1,7 @@
 import type { MobilePairingConnectionMode } from '../../../../shared/remote-runtime/pairing/mobile-pairing-connection-mode'
 import { withTestRelayInvite } from './pairing/runtime-relay-test-invite'
 import { NETWORK_EXPOSURE_FAILED_GUIDANCE } from './pairing/network/network-exposure-guidance'
+import { resolveFallbackPairingEndpoints } from './pairing/network/pairing-endpoint'
 import { createOwnerPairingAdminContext } from './pairing/pairing-offer-requests'
 import { hasPendingMobileOfferRequiringRotation } from './pairing/pairing-offer-expiry'
 import {
@@ -221,7 +222,11 @@ export class RuntimeRpcMobilePairing extends RuntimeRpcBotShareOffers {
       {
         validatePrerequisites: (prereqArgs) => this.validatePairingOfferPrerequisites(prereqArgs),
         resolveFallbackEndpoints: (primaryEndpoint, fallbackAddresses) =>
-          this.resolveFallbackPairingEndpoints(primaryEndpoint, fallbackAddresses),
+          resolveFallbackPairingEndpoints(
+            this.getWebSocketEndpoint(),
+            primaryEndpoint,
+            fallbackAddresses
+          ),
         getRelayProvider: () => this.mobileRelayPairingProvider,
         installRelayProvider: this.mobileRelayPairingProviderInstaller,
         isGenerationCurrent: (gen) => gen === this.mobilePairingOfferGeneration,

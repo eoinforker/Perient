@@ -97,17 +97,16 @@ export async function requestMobilePairingOffer(
   | (Omit<MobilePairingOfferAvailable, 'endpoint'> & { endpoint: string | null })
 > {
   const relayOnly = args.connectionMode !== 'local-only' && args.localPath === false
-  const discoveredAddresses = relayOnly
-    ? []
-    : await discoverPairingOfferAddresses(server.getNetworkExposureBindHost(), {
-        explicitAddress: args.address,
-        lookup
-      })
-  const ip = relayOnly
-    ? null
-    : (discoveredAddresses[0] ?? (await pairingAddress(server, args.address, lookup)))
+  const ip = relayOnly ? null : await pairingAddress(server, args.address, lookup)
+  const discoveredAddresses =
+    relayOnly || !ip
+      ? []
+      : await discoverPairingOfferAddresses(server.getNetworkExposureBindHost(), {
+          explicitAddress: args.address,
+          lookup
+        })
   const fallbackAddresses =
-    ip && discoveredAddresses.length > 1
+    ip && discoveredAddresses.length > 0
       ? discoveredAddresses.filter((candidate) => candidate.toLowerCase() !== ip.toLowerCase())
       : []
   // Relay works without a direct candidate; LAN-only must refuse when none is usable.

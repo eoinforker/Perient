@@ -17,10 +17,11 @@ function makeFakeSession(
 ): RpcClient {
   const session: RpcClient = {
     getState: () => 'connecting',
-    getReconnectAttempts: () => 0,
+    getReconnectAttempt: () => 0,
+    getLastConnectedAt: () => null,
+    updateTerminalSubscriptionViewport: () => undefined,
     onStateChange: () => () => undefined,
-    onInboundActivity: () => () => undefined,
-    request: async () => ({ id: '0', ok: true, result: null }),
+    sendRequest: async () => ({ id: '0', ok: true, result: null }),
     subscribe: () => () => undefined,
     notifyForeground: () => undefined,
     close: vi.fn()

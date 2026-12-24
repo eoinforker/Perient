@@ -1,5 +1,6 @@
 import { isIP } from 'node:net'
 import { PAIRING_ENDPOINT_MAX_CHARACTERS } from '../../../../../../shared/remote-runtime/pairing/mobile-pairing-protocol-limits'
+import { PAIRING_OFFER_MAX_ENDPOINTS } from '../../../../../../shared/remote-runtime/pairing/mobile-relay-pairing-offer'
 import {
   isPairingWildcardHostname,
   normalizePairingUrl
@@ -59,6 +60,29 @@ export function resolveAdvertisedPairingHostname(
     return normalized ? unbracketIpv6(new URL(normalized).hostname) : null
   }
   return parseHostOverride(override)?.hostname ?? null
+}
+
+export function resolveFallbackPairingEndpoints(
+  boundEndpoint: string | null,
+  primaryEndpoint: string,
+  fallbackAddresses?: readonly string[]
+): string[] | undefined {
+  if (!boundEndpoint || !fallbackAddresses || fallbackAddresses.length === 0) {
+    return undefined
+  }
+  const endpoints = [primaryEndpoint]
+  const seen = new Set([primaryEndpoint])
+  for (const address of fallbackAddresses) {
+    const resolved = resolveAdvertisedPairingEndpoint(boundEndpoint, address)
+    if (resolved.ok && !seen.has(resolved.endpoint)) {
+      seen.add(resolved.endpoint)
+      endpoints.push(resolved.endpoint)
+    }
+    if (endpoints.length >= PAIRING_OFFER_MAX_ENDPOINTS) {
+      break
+    }
+  }
+  return endpoints.length > 1 ? endpoints : undefined
 }
 
 function resolveFullUrl(value: string): PairingEndpointResolution {
