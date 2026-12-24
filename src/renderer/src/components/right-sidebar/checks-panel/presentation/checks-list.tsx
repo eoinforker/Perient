@@ -140,12 +140,12 @@ export function ChecksList(
           </div>
         )
       ) : checks.length === 0 && checksError ? (
-        <div role="alert" className="px-4 py-8 text-[11px] break-words text-destructive">
+        <div role="alert" className="px-3 py-8 text-[11px] break-words text-destructive">
           {checksError}
         </div>
       ) : checks.length === 0 ? (
         checksRead && (
-          <div className="px-4 py-8 text-[11px] text-muted-foreground">
+          <div className="px-3 py-8 text-[11px] text-muted-foreground">
             {t(
               'auto.components.right.sidebar.checks.panel.content.991f50c7e4',
               'No checks configured'

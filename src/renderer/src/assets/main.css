@@ -2735,7 +2735,7 @@ html.native-shell body > .status-bar-change-notice-card {
 .titlebar-logo {
   height: 16px;
   flex-shrink: 0;
-  margin: 0 4px 0 10px;
+  margin: 0 4px 0 16px;
   opacity: 0.75;
 }
 
@@ -3465,13 +3465,6 @@ html.native-shell body > .status-bar-change-notice-card {
   ) {
   --worktree-lineage-glyph-left: 4.4px;
   --worktree-lineage-glyph-bottom: 4.9px;
-}
-
-[data-worktree-lineage-row][data-worktree-lineage-compact]:has(
-    [data-worktree-card-status-slot] [data-status-glyph-ink='small']
-  ) {
-  --worktree-lineage-glyph-left: 3px;
-  --worktree-lineage-glyph-bottom: 3px;
 }
 
 /* The unread dot sits on the 16px button's bottom-right corner, below any status glyph. */

@@ -172,7 +172,7 @@ export function TabBarCreateRowCustomizer({
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={onOpenShortcutSettings}>
               <Keyboard />
-              {t('tabBar.createRow.allShortcuts', 'All Keyboard Shortcuts…')}
+              {t('tabBar.createRow.allShortcuts', 'All keyboard shortcuts…')}
             </DropdownMenuItem>
           </DropdownMenuSubContent>
         </DropdownMenuSub>

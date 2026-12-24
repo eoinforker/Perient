@@ -80,7 +80,7 @@ export function AiVaultPanelHeader({
   const t = useTranslate()
   const isWebClient = isWebClientLocation()
   return (
-    <div className="shrink-0 border-b border-sidebar-border px-2.5 py-2">
+    <div className="shrink-0 border-b border-sidebar-border px-3 py-2">
       <div className="flex items-center gap-1.5">
         <div className="min-w-0 flex-1">
           <div className="truncate text-xs font-semibold text-foreground">

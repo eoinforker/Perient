@@ -109,7 +109,7 @@ export function ChecksPanelEmptyContent({
   } = model
   if (!activeWorktree) {
     return (
-      <div className="px-4 py-6">
+      <div className="px-3 py-6">
         <div className="text-sm font-medium text-foreground">
           {t('auto.components.right.sidebar.ChecksPanel.a4ef4e0832', 'No workspace selected')}
         </div>
@@ -124,7 +124,7 @@ export function ChecksPanelEmptyContent({
   }
   if (isFolder) {
     return (
-      <div className="px-4 py-6">
+      <div className="px-3 py-6">
         <div className="text-sm font-medium text-foreground">
           {t('auto.components.right.sidebar.ChecksPanel.976cefd02f', 'Checks unavailable')}
         </div>
@@ -142,7 +142,7 @@ export function ChecksPanelEmptyContent({
     prNumber !== null && isGitHubPRSuppressed({ linkedPR, suppressedGitHubPR }, prNumber)
   if (!activeReview && linkedReviewNumber === null && currentGitHubPRIsSuppressed) {
     return (
-      <div className="px-4 py-6">
+      <div className="px-3 py-6">
         <div className="text-sm font-medium text-foreground">
           {t('checksPanel.unlinked.title', 'Pull request unlinked')}
         </div>
@@ -267,7 +267,7 @@ export function ChecksPanelEmptyContent({
       (reviewShowOpenReview && Boolean(reviewState.openReviewUrl)) ||
       reviewShowRetryOrRefresh
     return (
-      <div className="px-4 py-6">
+      <div className="px-3 py-6">
         {detachedHeadDisplay && (
           <div className="mb-3">
             <DetachedHeadBadge display={detachedHeadDisplay} side="bottom" />

@@ -14,6 +14,7 @@ import {
   getWorktreeCardSurfaceInsetDirect,
   FLUSH_CARD_CONTENT_PULLBACK,
   NEW_CARD_STYLE_STATUS_LANE_EXTRA_PULLBACK,
+  SIDEBAR_ROW_GAP,
   FLUSH_CARD_MIN_CONTENT_INSET,
   NEW_CARD_MIN_CONTENT_INSET,
   WORKTREE_CARD_SURFACE_LEFT_INSET,
@@ -67,7 +68,7 @@ export function buildLineageRowProjection(
   // `v2`: Minimal (v2) cards, which have no leading status lane and wider inner padding.
   { compactLine = false, v2 = false }: { compactLine?: boolean; v2?: boolean } = {}
 ) {
-  const rowGap = compactLine ? 0 : 6
+  const rowGap = compactLine ? 0 : SIDEBAR_ROW_GAP
   const frames: LineageRowFrame[] = []
   const stack: number[] = []
   const isGrouped = groupBy !== 'none'

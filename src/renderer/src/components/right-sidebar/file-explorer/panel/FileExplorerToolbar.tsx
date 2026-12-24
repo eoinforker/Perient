@@ -88,7 +88,7 @@ export function FileExplorerToolbar({
   )
   const searchLabel = t('auto.components.right.sidebar.SearchQueryRow.queryLabel', 'Search files')
   return (
-    <div data-explorer-toolbar="" className="flex h-7 min-h-7 items-center gap-1.5 px-2">
+    <div data-explorer-toolbar="" className="flex h-7 min-h-7 items-center gap-1.5 pr-2 pl-3">
       <span
         className="min-w-0 flex-1 truncate text-xs font-medium text-foreground"
         title={repoName}
@@ -133,7 +133,7 @@ export function FileExplorerToolbar({
             )}
             aria-label={t(
               'auto.components.right.sidebar.FileExplorerToolbar.6026b16950',
-              'Collapse All'
+              'Collapse all'
             )}
             aria-disabled={!canCollapseAll}
             // Native disabled buttons suppress Radix tooltip triggers in Chromium.
@@ -149,7 +149,7 @@ export function FileExplorerToolbar({
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={4}>
-          {t('auto.components.right.sidebar.FileExplorerToolbar.6026b16950', 'Collapse All')}
+          {t('auto.components.right.sidebar.FileExplorerToolbar.6026b16950', 'Collapse all')}
         </TooltipContent>
       </Tooltip>
       <Tooltip>
@@ -164,7 +164,7 @@ export function FileExplorerToolbar({
             )}
             aria-label={t(
               'auto.components.right.sidebar.FileExplorerToolbar.d95e30fe28',
-              'Refresh Explorer'
+              'Refresh explorer'
             )}
             aria-disabled={!canRefresh || refresh.isRefreshing}
             disabled={refresh.isRefreshing}
@@ -184,7 +184,7 @@ export function FileExplorerToolbar({
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={4}>
-          {t('auto.components.right.sidebar.FileExplorerToolbar.d95e30fe28', 'Refresh Explorer')}
+          {t('auto.components.right.sidebar.FileExplorerToolbar.d95e30fe28', 'Refresh explorer')}
         </TooltipContent>
       </Tooltip>
       <DropdownMenu>
@@ -198,7 +198,7 @@ export function FileExplorerToolbar({
                 className="text-muted-foreground hover:text-foreground"
                 aria-label={t(
                   'auto.components.right.sidebar.FileExplorerToolbar.31b4c3195d',
-                  'More Explorer Actions'
+                  'More explorer actions'
                 )}
               >
                 <Ellipsis className="size-3" />
@@ -208,13 +208,13 @@ export function FileExplorerToolbar({
           <TooltipContent side="bottom" sideOffset={4}>
             {t(
               'auto.components.right.sidebar.FileExplorerToolbar.31b4c3195d',
-              'More Explorer Actions'
+              'More explorer actions'
             )}
           </TooltipContent>
         </Tooltip>
         <DropdownMenuContent align="end" className="min-w-[12rem]">
           <DropdownMenuCheckboxItem checked={showDotfiles} onCheckedChange={onToggleDotfiles}>
-            {t('auto.components.right.sidebar.FileExplorerToolbar.78f133232c', 'Show Dotfiles')}
+            {t('auto.components.right.sidebar.FileExplorerToolbar.78f133232c', 'Show dotfiles')}
             {toggleDotfilesShortcut ? (
               <DropdownMenuShortcut>{toggleDotfilesShortcut}</DropdownMenuShortcut>
             ) : null}
@@ -226,7 +226,7 @@ export function FileExplorerToolbar({
             >
               {t(
                 'auto.components.right.sidebar.FileExplorerToolbar.d238264654',
-                'Show Git Ignored Files'
+                'Show Git ignored files'
               )}
             </DropdownMenuCheckboxItem>
           ) : null}

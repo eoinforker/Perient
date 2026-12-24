@@ -137,7 +137,7 @@ export function InlineInputRow({
   return (
     <div
       className="flex items-center w-full h-[26px] px-2 gap-1"
-      style={{ paddingLeft: `${depth * 16 + 8}px` }}
+      style={{ paddingLeft: `${depth * 16 + 12}px` }}
     >
       <span className="size-3 shrink-0" />
       {inlineInput.type === 'folder' ? (

@@ -171,7 +171,7 @@ export function UpdateReadyToInstallContent({
         </p>
       )}
       <Button variant="default" size="sm" onClick={onRestart} className="w-full">
-        {t('auto.components.UpdateCard.68b235d264', 'Restart to Update')}
+        {t('auto.components.UpdateCard.68b235d264', 'Restart to update')}
       </Button>
     </div>
   )
