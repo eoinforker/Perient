@@ -38,7 +38,7 @@ export function AutomationEditorDialogFooter({
         </span>
       </p>
       <div className="ml-auto flex shrink-0 justify-end gap-2">
-        <Button variant="outline" onClick={() => onOpenChange(false)}>
+        <Button variant="ghost" onClick={() => onOpenChange(false)}>
           {t('auto.components.automations.AutomationEditorDialog.fb1896a5e7', 'Cancel')}
         </Button>
         <Button onClick={onSave} disabled={isSaving || (!isEditing && !hasProjects) || !canSave}>

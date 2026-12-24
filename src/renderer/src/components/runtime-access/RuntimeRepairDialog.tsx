@@ -192,7 +192,7 @@ function RuntimeRepairForm({
         />
       ) : null}
       <DialogFooter>
-        <Button type="button" variant="outline" disabled={busy} onClick={onClose}>
+        <Button type="button" variant="ghost" disabled={busy} onClick={onClose}>
           {t('auto.components.settings.RuntimeHostAccessForm.cancel', 'Cancel')}
         </Button>
         <Button type="submit" disabled={busy}>

@@ -71,7 +71,7 @@ export function CliRegistrationDialog({
         ) : null}
         <DialogFooter>
           <Button
-            variant="outline"
+            variant="ghost"
             onClick={() => onOpenChange(false)}
             disabled={busyAction !== null}
           >

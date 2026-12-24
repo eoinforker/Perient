@@ -95,7 +95,7 @@ export function SshDestructiveActionDialog({
         ) : null}
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isBusy}>
+          <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={isBusy}>
             {t('auto.components.settings.SshDestructiveActionDialog.895b216267', 'Cancel')}
           </Button>
           <Button variant="destructive" onClick={onConfirm} disabled={isBusy} className="gap-1.5">

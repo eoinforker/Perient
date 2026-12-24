@@ -280,7 +280,7 @@ export const AgentLaunchPicker = memo(
     const blankTerminal: AgentPickerChoice | null = onSelectBlankTerminal
       ? {
           id: 'blank',
-          label: t('auto.components.agent.AgentCombobox.986f946354', 'Blank Terminal'),
+          label: t('auto.components.agent.AgentCombobox.986f946354', 'Blank terminal'),
           icon: <Terminal className="size-4" />,
           matches: agentPickerBlankTerminalMatches,
           isDefault: defaultAgent === 'blank',

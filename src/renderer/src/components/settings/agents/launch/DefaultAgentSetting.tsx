@@ -89,7 +89,7 @@ export function DefaultAgentSetting({
           <SelectItem value={DEFAULT_AGENT_BLANK_VALUE}>
             <DefaultAgentOptionLabel
               icon={<Terminal className="size-3.5" />}
-              label={t('auto.components.agent.AgentCombobox.986f946354', 'Blank Terminal')}
+              label={t('auto.components.agent.AgentCombobox.986f946354', 'Blank terminal')}
             />
           </SelectItem>
           {options.length > 0 ? <SelectSeparator /> : null}

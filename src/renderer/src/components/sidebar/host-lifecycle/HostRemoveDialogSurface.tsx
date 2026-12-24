@@ -310,7 +310,7 @@ function HostRemoveDialogBody({
       <RemovalUnsavedFilesNotice targets={unsavedTargets} enabled={open} />
 
       <DialogFooter className="gap-2 sm:gap-2">
-        <Button type="button" variant="outline" disabled={busy} onClick={() => onOpenChange(false)}>
+        <Button type="button" variant="ghost" disabled={busy} onClick={() => onOpenChange(false)}>
           {t('auto.components.sidebar.HostRemoveDialog.6f7a8b9c0d', 'Cancel')}
         </Button>
         {target.kind === 'runtime' ? (

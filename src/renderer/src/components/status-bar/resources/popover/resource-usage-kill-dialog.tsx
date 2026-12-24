@@ -84,7 +84,7 @@ export function renderResourceUsageKillDialog(
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline" onClick={() => setKillConfirm(null)} disabled={killing}>
+          <Button variant="ghost" onClick={() => setKillConfirm(null)} disabled={killing}>
             {t('auto.components.status.bar.ResourceUsageStatusSegment.946d9f94d0', 'Cancel')}
           </Button>
           <Button variant="destructive" onClick={() => void runKillConfirmed()} disabled={killing}>

@@ -126,14 +126,14 @@ export function SourceControlDialogLayer({
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle className="text-sm">
-              {t('auto.components.right.sidebar.SourceControl.574d2f4413', 'Clear Notes')}
+              {t('components.editor.clearNotesTitle', 'Clear notes?')}
             </DialogTitle>
             <DialogDescription className="text-xs">{clearNotesDescription}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button
               type="button"
-              variant="outline"
+              variant="ghost"
               onClick={onDismissClearNotes}
               disabled={isClearingNotes}
             >
@@ -146,7 +146,7 @@ export function SourceControlDialogLayer({
               disabled={isClearingNotes || clearNotesCount === 0}
             >
               <Trash2 className="size-4" />
-              {t('auto.components.right.sidebar.SourceControl.574d2f4413', 'Clear Notes')}
+              {t('auto.components.right.sidebar.SourceControl.574d2f4413', 'Clear notes')}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -162,7 +162,7 @@ export function SourceControlDialogLayer({
         <DialogContent className="flex max-h-[min(85vh,36rem)] max-w-xl flex-col overflow-hidden">
           <DialogHeader className="shrink-0">
             <DialogTitle className="text-sm">
-              {t('auto.components.right.sidebar.SourceControl.476b77745b', 'Change Base Ref')}
+              {t('auto.components.right.sidebar.SourceControl.476b77745b', 'Change base ref')}
             </DialogTitle>
             <DialogDescription className="text-xs">
               {t(

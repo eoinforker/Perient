@@ -203,7 +203,7 @@ export function SeveredTerminalDaemonBanner(): React.JSX.Element | null {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" disabled={restarting} onClick={() => setConfirming(false)}>
+            <Button variant="ghost" disabled={restarting} onClick={() => setConfirming(false)}>
               {t('terminal.severedDaemonBanner.cancel', 'Cancel')}
             </Button>
             <Button variant="destructive" disabled={restarting} onClick={() => void restart()}>

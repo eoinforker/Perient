@@ -69,7 +69,7 @@ function PasteLink({ onLink }: { onLink: (shareId: string) => void }): React.JSX
             onChange={(event) => setValue(event.target.value)}
           />
           <DialogFooter>
-            <Button type="button" variant="outline" size="sm" onClick={closeBotShareLink}>
+            <Button type="button" variant="ghost" size="sm" onClick={closeBotShareLink}>
               {t('bots.new.cancel', 'Cancel')}
             </Button>
             <Button type="submit" size="sm" disabled={!shareId}>

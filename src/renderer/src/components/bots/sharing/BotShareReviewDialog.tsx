@@ -188,7 +188,7 @@ export function BotShareReviewDialog(
             </Button>
           ) : (
             <>
-              <Button type="button" variant="outline" onClick={onClose}>
+              <Button type="button" variant="ghost" onClick={onClose}>
                 {t('bots.share.review.notNow', 'Not now')}
               </Button>
               {choosing.updated ? (

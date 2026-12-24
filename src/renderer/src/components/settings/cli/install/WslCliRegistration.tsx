@@ -265,7 +265,7 @@ export function WslCliRegistration({
           ) : null}
           <DialogFooter>
             <Button
-              variant="outline"
+              variant="ghost"
               onClick={() => setDialogOpen(false)}
               disabled={busyAction !== null}
             >

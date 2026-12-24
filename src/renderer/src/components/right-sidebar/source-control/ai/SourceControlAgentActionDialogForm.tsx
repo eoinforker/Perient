@@ -386,7 +386,7 @@ export function SourceControlAgentActionDialogForm({
       <DialogFooter className="flex-wrap gap-2 sm:justify-end">
         <Button
           type="button"
-          variant="secondary"
+          variant="ghost"
           size="sm"
           disabled={isCreateAccepted}
           onClick={onCancel}

@@ -20,7 +20,7 @@ export const longPathOwnershipError = defineFixture({
   interact: async (frame) => {
     const doc = frame.ownerDocument
     const confirm = [...doc.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(
-      (button) => button.textContent?.includes('Add Project')
+      (button) => button.textContent?.includes('Add project')
     )
     confirm?.click()
     for (let attempt = 0; attempt < 60; attempt += 1) {

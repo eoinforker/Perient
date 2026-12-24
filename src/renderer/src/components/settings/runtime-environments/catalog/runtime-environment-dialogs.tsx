@@ -40,7 +40,7 @@ export function RuntimeEnvironmentSwitchDialog({
       >
         <DialogHeader>
           <DialogTitle className="text-sm">
-            {t('auto.components.settings.RuntimeEnvironmentsPane.6f303a89a3', 'Switch server')}
+            {t('components.settings.switchServerTitle', 'Switch server?')}
           </DialogTitle>
           <DialogDescription>
             {t(
@@ -61,7 +61,7 @@ export function RuntimeEnvironmentSwitchDialog({
         ) : null}
         {switchError ? <p className="text-sm text-destructive">{switchError}</p> : null}
         <DialogFooter>
-          <Button variant="outline" onClick={onCancel} disabled={switchingValue !== null}>
+          <Button variant="ghost" onClick={onCancel} disabled={switchingValue !== null}>
             {t('auto.components.settings.RuntimeEnvironmentsPane.af53761f31', 'Cancel')}
           </Button>
           <Button onClick={onConfirm} disabled={switchingValue !== null}>
@@ -97,7 +97,7 @@ export function RuntimeEnvironmentRemoveDialog({
       <DialogContent className="max-w-sm sm:max-w-sm" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle className="text-sm">
-            {t('auto.components.settings.RuntimeEnvironmentsPane.4ae8a4a381', 'Remove server')}
+            {t('components.settings.removeServerTitle', 'Remove server?')}
           </DialogTitle>
           <DialogDescription>
             {removingActiveServer
@@ -122,7 +122,7 @@ export function RuntimeEnvironmentRemoveDialog({
         ) : null}
         {removeError ? <p className="text-sm text-destructive">{removeError}</p> : null}
         <DialogFooter>
-          <Button variant="outline" onClick={onCancel} disabled={removingId !== null}>
+          <Button variant="ghost" onClick={onCancel} disabled={removingId !== null}>
             {t('auto.components.settings.RuntimeEnvironmentsPane.af53761f31', 'Cancel')}
           </Button>
           <Button variant="destructive" onClick={onConfirm} disabled={removingId !== null}>

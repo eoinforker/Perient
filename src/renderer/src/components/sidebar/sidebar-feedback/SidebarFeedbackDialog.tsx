@@ -115,7 +115,7 @@ export function SidebarFeedbackDialog({
       >
         <DialogHeader>
           <DialogTitle className="text-sm">
-            {t('auto.components.sidebar.SidebarFeedbackDialog.0eb643f07f', 'Send Feedback')}
+            {t('auto.components.sidebar.SidebarFeedbackDialog.0eb643f07f', 'Send feedback')}
           </DialogTitle>
           <DialogDescription className="text-xs">
             {t(
@@ -136,7 +136,7 @@ export function SidebarFeedbackDialog({
           )}
           aria-label={t(
             'auto.components.sidebar.SidebarFeedbackDialog.0eb643f07f',
-            'Send Feedback'
+            'Send feedback'
           )}
           rows={7}
           className="aria-invalid:border-destructive aria-invalid:ring-destructive/20 min-h-32 w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none ring-offset-background placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
@@ -150,7 +150,7 @@ export function SidebarFeedbackDialog({
             </Button>
           }
         >
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>
             {t('auto.components.sidebar.SidebarFeedbackDialog.8bf619e4cf', 'Cancel')}
           </Button>
           <Button onClick={() => void handleSubmit()}>

@@ -67,7 +67,7 @@ export default function SuppressExternalWorktreeInboxDialog({
         <DialogFooter>
           <Button
             type="button"
-            variant="secondary"
+            variant="ghost"
             disabled={pending}
             onClick={() => onOpenChange(false)}
           >
