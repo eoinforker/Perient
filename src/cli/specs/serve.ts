@@ -29,6 +29,7 @@ export const SERVE_COMMAND_SPECS: CommandSpec[] = [
       'data-root',
       'yes'
     ],
+    booleanFlags: ['install-service', 'uninstall-service'],
     notes: [
       'Runs in the foreground and prints the bound endpoint, advertised endpoint, and pairing status. Stop it with Ctrl+C.',
       'Set CERUDEN_USER_DATA_PATH to a private, persistent directory on local disk if your home filesystem cannot host Unix sockets or SQLite shared memory. This selects a separate profile. --data-root only applies to --reclaim-stale-lock.',
