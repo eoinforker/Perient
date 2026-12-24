@@ -82,7 +82,7 @@ export function buildInterfaceSettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.0c6ee88a5f', 'Input & Editing'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.1f452cbd4c',
-        'Selection and editing behavior.'
+        'How selecting and pasting text works.'
       ),
       icon: TextCursorInput,
       searchEntries: getInputPaneSearchEntries(),

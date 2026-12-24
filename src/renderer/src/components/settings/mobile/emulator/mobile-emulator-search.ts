@@ -17,7 +17,7 @@ export const getMobileEmulatorSearchEntries = createLocalizedCatalog(() => [
     ),
     description: translate(
       'auto.components.settings.mobile.emulator.search.9595354cff',
-      'Configure mobile emulator support for Ceruden and coding agents.'
+      'Let agents open and control a phone emulator.'
     ),
     keywords: [
       ...translateSearchKeyword(

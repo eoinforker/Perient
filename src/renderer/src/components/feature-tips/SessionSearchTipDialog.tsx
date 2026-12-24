@@ -139,7 +139,7 @@ export function SessionSearchTipDialog({
             <FeatureTipSettingsLine
               text={t(
                 'featureTips.sessionSearch.changeInSettings',
-                'Change or turn it off anytime in <link>Settings → Agent Session Search</link>.'
+                'Change or turn it off anytime in <link>Settings → Agent session search</link>.'
               )}
               onClick={onSettingsClick}
             />

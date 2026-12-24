@@ -205,7 +205,7 @@ export function RepositoryWorkspaceCleanupSection({
       title={t('components.settings.repository.workspaceCleanup.title', 'Workspace cleanup')}
       description={t(
         'components.settings.repository.workspaceCleanup.description',
-        'Rules for {{name}} only. Use global follows Settings / Workspace Cleanup.',
+        'Rules for {{name}} only. Use global follows Settings / Workspace cleanup.',
         { name: repo.displayName }
       )}
       wrapAction

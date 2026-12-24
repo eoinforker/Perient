@@ -16,7 +16,7 @@ export const PR_AUTO_REFRESH_KEYWORDS = [
 ]
 
 export function getPRAutoRefreshTitle(t: Translate = translate): string {
-  return t('auto.components.settings.GitPane.prAutoRefreshTitle', 'PR Updates')
+  return t('auto.components.settings.GitPane.prAutoRefreshTitle', 'PR updates')
 }
 
 export function getPRAutoRefreshDescription(t: Translate = translate): string {

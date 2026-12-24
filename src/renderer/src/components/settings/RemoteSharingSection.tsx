@@ -130,10 +130,10 @@ export function RemoteSharingSection(): React.JSX.Element | null {
   return (
     <SettingsGroup
       id="ceruden-remote-sharing"
-      title={t('perient.remoteSharing.title', 'Remote & Sharing')}
+      title={t('perient.remoteSharing.title', 'Remote & sharing')}
       description={t(
         'perient.remoteSharing.description',
-        'Private Tailnet phone access and ephemeral over-the-shoulder sharing without any cloud relay.'
+        'Reach Ceruden from your phone over Tailscale, or share a session with a temporary link.'
       )}
     >
       <SettingsRow
