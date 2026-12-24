@@ -5,6 +5,7 @@ Multi-tenant Cloudflare Worker + Durable Objects control plane powering **Cerude
 ## 5-Minute Production Deploy
 
 1. **Install dependencies:**
+
    ```bash
    cd examples/ceruden-cloud-control-plane
    npm install
@@ -19,6 +20,7 @@ Multi-tenant Cloudflare Worker + Durable Objects control plane powering **Cerude
    - Events: `checkout.session.completed`
 
 4. **Set the 4 Worker secrets & deploy:**
+
    ```bash
    npx wrangler secret put GITHUB_CLIENT_ID
    npx wrangler secret put GITHUB_CLIENT_SECRET

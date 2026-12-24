@@ -10,6 +10,22 @@ import {
 } from '../../../../../../shared/cloud-computer/cloud-computer'
 import { CloudComputerKeyForm } from './CloudComputerKeyForm'
 
+async function launchManagedSignIn(setStarting: (value: boolean) => void): Promise<void> {
+  setStarting(true)
+  try {
+    const result = await window.api.cloudComputer.startSignIn()
+    if (!result.ok) {
+      toast.error(result.error)
+      return
+    }
+    openAppHttpLink(result.url, { destination: 'system' })
+  } catch (error) {
+    toast.error(error instanceof Error ? error.message : String(error))
+  } finally {
+    setStarting(false)
+  }
+}
+
 function Step({
   number,
   title,
@@ -48,22 +64,6 @@ export function CloudComputerSetup({
   const [startingSignIn, setStartingSignIn] = useState(false)
   const meta = CLOUD_COMPUTER_PROVIDER_METADATA[provider]
 
-  const startManagedSignIn = async (): Promise<void> => {
-    setStartingSignIn(true)
-    try {
-      const result = await window.api.cloudComputer.startSignIn()
-      if (!result.ok) {
-        toast.error(result.error)
-        return
-      }
-      openAppHttpLink(result.url, { destination: 'system' })
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : String(error))
-    } finally {
-      setStartingSignIn(false)
-    }
-  }
-
   if (meta.managed) {
     return (
       <div data-settings-row="" className="space-y-4 py-4">
@@ -73,7 +73,7 @@ export function CloudComputerSetup({
             type="button"
             size="sm"
             disabled={startingSignIn}
-            onClick={() => void startManagedSignIn()}
+            onClick={() => void launchManagedSignIn(setStartingSignIn)}
           >
             {startingSignIn
               ? t('cloudComputer.managed.openingBrowser', 'Opening browser…')

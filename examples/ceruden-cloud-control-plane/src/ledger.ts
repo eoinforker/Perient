@@ -36,6 +36,14 @@ const SIZE_HOURLY_CENTS: Record<string, number> = {
   xlarge: 40
 }
 
+const SCHEMA_SQL = [
+  "CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, github_id TEXT UNIQUE NOT NULL, handle TEXT NOT NULL, email TEXT, avatar_url TEXT, plan TEXT NOT NULL DEFAULT 'free', balance_cents INTEGER NOT NULL DEFAULT 0, stripe_customer_id TEXT, created_at INTEGER NOT NULL);",
+  'CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, user_id TEXT NOT NULL, created_at INTEGER NOT NULL);',
+  'CREATE TABLE IF NOT EXISTS oauth_states (state TEXT PRIMARY KEY, desktop_state TEXT NOT NULL, redirect_uri TEXT NOT NULL, expires_at INTEGER NOT NULL);',
+  'CREATE TABLE IF NOT EXISTS sandboxes (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, name TEXT NOT NULL, size TEXT NOT NULL, hourly_rate_cents INTEGER NOT NULL, state TEXT NOT NULL, labels_json TEXT NOT NULL, awake_since TEXT, sleeps_at TEXT, last_metered_at INTEGER NOT NULL, month_cents INTEGER NOT NULL DEFAULT 0, preview_port INTEGER NOT NULL DEFAULT 3000);',
+  'CREATE TABLE IF NOT EXISTS webhook_events (event_id TEXT PRIMARY KEY, processed_at INTEGER NOT NULL);'
+].join('\n')
+
 export function hourlyRateCentsForSize(size: string): number {
   return SIZE_HOURLY_CENTS[size] ?? SIZE_HOURLY_CENTS.default
 }
@@ -58,84 +66,60 @@ function randomHex(byteLength: number): string {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
 }
 
-/**
- * SQLite-backed Durable Object storing Ceruden Cloud accounts, session tokens,
- * prepaid Stripe credit balances, and per-user sandbox metering.
- */
+function mapSandbox(row: Record<string, unknown>): ManagedSandboxRecord {
+  const parsedLabels: unknown = JSON.parse(String(row.labels_json ?? '{}'))
+  const labels: Record<string, string> = {}
+  if (typeof parsedLabels === 'object' && parsedLabels !== null) {
+    for (const [k, v] of Object.entries(parsedLabels)) {
+      if (typeof v === 'string') {
+        labels[k] = v
+      }
+    }
+  }
+  return {
+    id: String(row.id),
+    userId: String(row.user_id),
+    name: String(row.name),
+    size: String(row.size),
+    hourlyRateCents: Number(row.hourly_rate_cents ?? 10),
+    state: String(row.state) === 'asleep' ? 'asleep' : 'on',
+    labels,
+    awakeSince: typeof row.awake_since === 'string' ? row.awake_since : null,
+    sleepsAt: typeof row.sleeps_at === 'string' ? row.sleeps_at : null,
+    lastMeteredAt: Number(row.last_metered_at ?? Date.now()),
+    monthCents: Number(row.month_cents ?? 0),
+    previewPort: Number(row.preview_port ?? 3000)
+  }
+}
+
+/** SQLite Durable Object storing Ceruden Cloud accounts, sessions, credits, and sandbox metering. */
 export class CloudLedger extends DurableObject {
   constructor(ctx: DurableObjectState, env: Record<string, unknown>) {
     super(ctx, env)
-    ctx.storage.sql.exec(`
-      CREATE TABLE IF NOT EXISTS users (
-        id TEXT PRIMARY KEY,
-        github_id TEXT UNIQUE NOT NULL,
-        handle TEXT NOT NULL,
-        email TEXT,
-        avatar_url TEXT,
-        plan TEXT NOT NULL DEFAULT 'free',
-        balance_cents INTEGER NOT NULL DEFAULT 0,
-        stripe_customer_id TEXT,
-        created_at INTEGER NOT NULL
-      );
-      CREATE TABLE IF NOT EXISTS sessions (
-        token TEXT PRIMARY KEY,
-        user_id TEXT NOT NULL,
-        created_at INTEGER NOT NULL
-      );
-      CREATE TABLE IF NOT EXISTS oauth_states (
-        state TEXT PRIMARY KEY,
-        desktop_state TEXT NOT NULL,
-        redirect_uri TEXT NOT NULL,
-        expires_at INTEGER NOT NULL
-      );
-      CREATE TABLE IF NOT EXISTS sandboxes (
-        id TEXT PRIMARY KEY,
-        user_id TEXT NOT NULL,
-        name TEXT NOT NULL,
-        size TEXT NOT NULL,
-        hourly_rate_cents INTEGER NOT NULL,
-        state TEXT NOT NULL,
-        labels_json TEXT NOT NULL,
-        awake_since TEXT,
-        sleeps_at TEXT,
-        last_metered_at INTEGER NOT NULL,
-        month_cents INTEGER NOT NULL DEFAULT 0,
-        preview_port INTEGER NOT NULL DEFAULT 3000
-      );
-      CREATE TABLE IF NOT EXISTS webhook_events (
-        event_id TEXT PRIMARY KEY,
-        processed_at INTEGER NOT NULL
-      );
-    `)
+    ctx.storage.sql.exec(SCHEMA_SQL)
   }
 
   createOAuthState(desktopState: string, redirectUri: string): string {
     const state = randomHex(24)
-    const expiresAt = Date.now() + 10 * 60_000
     this.ctx.storage.sql.exec(
       'INSERT INTO oauth_states (state, desktop_state, redirect_uri, expires_at) VALUES (?, ?, ?, ?)',
       state,
       desktopState,
       redirectUri,
-      expiresAt
+      Date.now() + 10 * 60_000
     )
     return state
   }
 
   consumeOAuthState(state: string): { desktopState: string; redirectUri: string } | null {
-    const rows = this.ctx.storage.sql
+    const row = this.ctx.storage.sql
       .exec(
         'SELECT desktop_state, redirect_uri, expires_at FROM oauth_states WHERE state = ?',
         state
       )
-      .toArray()
+      .toArray()[0]
     this.ctx.storage.sql.exec('DELETE FROM oauth_states WHERE state = ?', state)
-    const row = rows[0]
-    if (!row) {
-      return null
-    }
-    const expiresAt = Number(row.expires_at ?? 0)
-    if (expiresAt < Date.now()) {
+    if (!row || Number(row.expires_at ?? 0) < Date.now()) {
       return null
     }
     return {
@@ -152,12 +136,11 @@ export class CloudLedger extends DurableObject {
     starterCreditsCents: number
   }): { user: UserRecord; sessionToken: string } {
     const existing = this.ctx.storage.sql
-      .exec('SELECT * FROM users WHERE github_id = ?', input.githubId)
+      .exec('SELECT id FROM users WHERE github_id = ?', input.githubId)
       .toArray()[0]
     const now = Date.now()
-    let userId: string
+    const userId = existing ? String(existing.id) : `usr_${randomHex(12)}`
     if (existing) {
-      userId = String(existing.id)
       this.ctx.storage.sql.exec(
         'UPDATE users SET handle = ?, email = ?, avatar_url = ? WHERE id = ?',
         input.handle,
@@ -166,10 +149,8 @@ export class CloudLedger extends DurableObject {
         userId
       )
     } else {
-      userId = `usr_${randomHex(12)}`
       this.ctx.storage.sql.exec(
-        `INSERT INTO users (id, github_id, handle, email, avatar_url, plan, balance_cents, created_at)
-         VALUES (?, ?, ?, ?, ?, 'free', ?, ?)`,
+        "INSERT INTO users (id, github_id, handle, email, avatar_url, plan, balance_cents, created_at) VALUES (?, ?, ?, ?, ?, 'free', ?, ?)",
         userId,
         input.githubId,
         input.handle,
@@ -197,10 +178,7 @@ export class CloudLedger extends DurableObject {
     const row = this.ctx.storage.sql
       .exec('SELECT user_id FROM sessions WHERE token = ?', token)
       .toArray()[0]
-    if (!row) {
-      return null
-    }
-    return this.getUserById(String(row.user_id))
+    return row ? this.getUserById(String(row.user_id)) : null
   }
 
   getUserById(userId: string): UserRecord | null {
@@ -242,11 +220,7 @@ export class CloudLedger extends DurableObject {
       Date.now()
     )
     this.ctx.storage.sql.exec(
-      `UPDATE users
-       SET balance_cents = balance_cents + ?,
-           stripe_customer_id = COALESCE(?, stripe_customer_id),
-           plan = COALESCE(?, plan)
-       WHERE id = ?`,
+      'UPDATE users SET balance_cents = balance_cents + ?, stripe_customer_id = COALESCE(?, stripe_customer_id), plan = COALESCE(?, plan) WHERE id = ?',
       input.creditsCents,
       input.stripeCustomerId,
       input.plan ?? null,
@@ -256,22 +230,20 @@ export class CloudLedger extends DurableObject {
   }
 
   listSandboxes(userId: string): ManagedSandboxRecord[] {
-    const rows = this.ctx.storage.sql
+    return this.ctx.storage.sql
       .exec('SELECT * FROM sandboxes WHERE user_id = ? ORDER BY last_metered_at DESC', userId)
       .toArray()
-    return rows.map((row) => this.mapSandbox(row))
+      .map(mapSandbox)
   }
 
   getSandbox(id: string): ManagedSandboxRecord | null {
     const row = this.ctx.storage.sql.exec('SELECT * FROM sandboxes WHERE id = ?', id).toArray()[0]
-    return row ? this.mapSandbox(row) : null
+    return row ? mapSandbox(row) : null
   }
 
   upsertSandbox(record: ManagedSandboxRecord): void {
     this.ctx.storage.sql.exec(
-      `INSERT OR REPLACE INTO sandboxes
-       (id, user_id, name, size, hourly_rate_cents, state, labels_json, awake_since, sleeps_at, last_metered_at, month_cents, preview_port)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      'INSERT OR REPLACE INTO sandboxes (id, user_id, name, size, hourly_rate_cents, state, labels_json, awake_since, sleeps_at, last_metered_at, month_cents, preview_port) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       record.id,
       record.userId,
       record.name,
@@ -308,13 +280,7 @@ export class CloudLedger extends DurableObject {
       this.ctx.storage.sql.exec('DELETE FROM sandboxes WHERE id = ?', sandboxId)
     } else {
       this.ctx.storage.sql.exec(
-        `UPDATE sandboxes
-         SET state = ?,
-             awake_since = ?,
-             sleeps_at = ?,
-             last_metered_at = ?,
-             month_cents = month_cents + ?
-         WHERE id = ?`,
+        'UPDATE sandboxes SET state = ?, awake_since = ?, sleeps_at = ?, last_metered_at = ?, month_cents = month_cents + ? WHERE id = ?',
         nextState,
         nextState === 'on' ? (sandbox.awakeSince ?? new Date(now).toISOString()) : null,
         nextState === 'on' ? sandbox.sleepsAt : null,
@@ -324,31 +290,5 @@ export class CloudLedger extends DurableObject {
       )
     }
     return charged
-  }
-
-  private mapSandbox(row: Record<string, unknown>): ManagedSandboxRecord {
-    const parsedLabels: unknown = JSON.parse(String(row.labels_json ?? '{}'))
-    const labels: Record<string, string> = {}
-    if (typeof parsedLabels === 'object' && parsedLabels !== null) {
-      for (const [k, v] of Object.entries(parsedLabels)) {
-        if (typeof v === 'string') {
-          labels[k] = v
-        }
-      }
-    }
-    return {
-      id: String(row.id),
-      userId: String(row.user_id),
-      name: String(row.name),
-      size: String(row.size),
-      hourlyRateCents: Number(row.hourly_rate_cents ?? 10),
-      state: String(row.state) === 'asleep' ? 'asleep' : 'on',
-      labels,
-      awakeSince: typeof row.awake_since === 'string' ? row.awake_since : null,
-      sleepsAt: typeof row.sleeps_at === 'string' ? row.sleeps_at : null,
-      lastMeteredAt: Number(row.last_metered_at ?? Date.now()),
-      monthCents: Number(row.month_cents ?? 0),
-      previewPort: Number(row.preview_port ?? 3000)
-    }
   }
 }
