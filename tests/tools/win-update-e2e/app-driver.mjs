@@ -9,7 +9,7 @@ import { seedFreshProfile } from './onboarding-profile.mjs'
 import { isPidAlive } from './daemon-processes.mjs'
 
 const NEW_TAB_BUTTON = { role: 'button', name: 'New tab' }
-const NEW_TERMINAL_ITEM = /New Terminal/i
+const NEW_TERMINAL_ITEM = /New terminal/i
 const NEW_WORKSPACE_BUTTON = { role: 'button', name: 'New workspace' }
 const SORTABLE_TAB = '[data-testid="sortable-tab"]'
 // Target :visible because hidden duplicate panes must not receive focus or measurements.
@@ -227,12 +227,12 @@ async function createWorkspaceFromSeededRepo(page, timeoutMs) {
     // Keep locator diagnostics without spending another full click timeout.
     await newWorkspace.click({ timeout: 1 })
   }
-  const composer = page.getByRole('dialog', { name: 'Create worktree' }).last()
+  const composer = page.getByRole('dialog', { name: 'New workspace' }).last()
   await composer.waitFor({ state: 'visible', timeout: Math.max(1, deadline - Date.now()) })
   // Match Create by prefix for appended shortcut hints; fall back to Ctrl+Enter.
   const created = await tryClickWithKnownOverlayRetry(
     page,
-    composer.getByRole('button', { name: /^Create worktree/ }).last(),
+    composer.getByRole('button', { name: /^Create workspace/ }).last(),
     Math.max(0, deadline - Date.now())
   )
   if (!created) {

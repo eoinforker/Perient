@@ -50,7 +50,7 @@ export function aiVaultWorktreeJumpTooltip(
     if (folder) {
       return t(
         'auto.components.right.sidebar.AiVaultSessionWorktree.jumpToFolder',
-        'Jump to Folder'
+        'Jump to folder'
       )
     }
     return t(

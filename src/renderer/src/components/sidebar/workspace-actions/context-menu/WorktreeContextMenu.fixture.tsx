@@ -95,7 +95,7 @@ function menuFixture(
           frame.ownerDocument.querySelectorAll<HTMLElement>(
             '[data-slot="dropdown-menu-sub-trigger"]'
           )
-        ).find((item) => item.textContent === 'Project Group')
+        ).find((item) => item.textContent === 'Project group')
         trigger?.focus()
         trigger?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
       }
@@ -113,7 +113,7 @@ export const primaryCheckoutDeleteTooltip = defineFixture({
     await new Promise(requestAnimationFrame)
     const item = Array.from(
       frame.ownerDocument.querySelectorAll<HTMLElement>('[role="menuitem"]')
-    ).find((entry) => entry.textContent === 'Delete Worktree')
+    ).find((entry) => entry.textContent === 'Delete workspace')
     item?.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse' }))
     await new Promise((resolve) => setTimeout(resolve, 700))
   }

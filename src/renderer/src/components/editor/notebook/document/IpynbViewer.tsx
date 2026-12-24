@@ -312,7 +312,7 @@ export default function IpynbViewer({
         <DialogContent surface="security" className="max-w-md sm:max-w-md" showCloseButton={false}>
           <DialogHeader>
             <DialogTitle className="text-sm">
-              {t('auto.components.editor.IpynbViewer.9e06ae5d36', 'Run Notebook Code?')}
+              {t('auto.components.editor.IpynbViewer.9e06ae5d36', 'Run notebook code?')}
             </DialogTitle>
             <DialogDescription className="text-xs">
               {t(
@@ -322,7 +322,7 @@ export default function IpynbViewer({
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={execution.cancelPendingRun}>
+            <Button type="button" variant="ghost" size="sm" onClick={execution.cancelPendingRun}>
               {t('auto.components.editor.IpynbViewer.7f0d7077c6', 'Cancel')}
             </Button>
             <Button type="button" size="sm" autoFocus onClick={execution.confirmPendingRun}>

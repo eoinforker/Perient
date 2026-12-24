@@ -91,7 +91,7 @@ export function ActivityCenterExperimentalSetting({
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setConfirmAppRailOpen(false)}>
+            <Button variant="ghost" onClick={() => setConfirmAppRailOpen(false)}>
               {t(
                 'auto.components.settings.ExperimentalPane.activityCenter.confirmAppRailCancel',
                 'Cancel'

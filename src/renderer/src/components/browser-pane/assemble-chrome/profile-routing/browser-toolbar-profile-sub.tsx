@@ -73,7 +73,7 @@ export function BrowserToolbarProfileSub({
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={onNewProfile}>
             <Plus className="size-3.5" />
-            {t('auto.components.browser.pane.BrowserToolbarMenu.cf7cdc67ef', 'New Profile…')}
+            {t('auto.components.browser.pane.BrowserToolbarMenu.cf7cdc67ef', 'New profile…')}
           </DropdownMenuItem>
         </DropdownMenuSubContent>
       </DropdownMenuPortal>

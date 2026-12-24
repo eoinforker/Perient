@@ -200,7 +200,7 @@ function GroupHooksEditor({
           toast.success(
             t(
               'settings.projectGroup.upgradedToMultiRepo',
-              'Upgraded "{{name}}" to a Multi-Repo Project',
+              'Upgraded "{{name}}" to a multi-repo project',
               { name: group.name }
             )
           )
@@ -245,7 +245,7 @@ function GroupHooksEditor({
             disabled={upgrading}
             onClick={() => void handleUpgradeToMultiRepoProject()}
           >
-            {t('settings.projectGroup.upgradeButton', 'Upgrade to Multi-Repo Project')}
+            {t('settings.projectGroup.upgradeButton', 'Upgrade to multi-repo project')}
           </Button>
         </div>
       ) : null}

@@ -201,7 +201,7 @@ describe('DiffNotesSendMenu batch button', () => {
     )
     expect(screen.getByText('Clear 1 note from a.ts?')).toBeVisible()
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Clear Notes' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Clear notes' }))
     })
 
     expect(deleteByIds).toHaveBeenCalledWith(OWNER, ['a1'])

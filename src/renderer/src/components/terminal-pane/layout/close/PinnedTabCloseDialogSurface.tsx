@@ -72,7 +72,7 @@ export default function PinnedTabCloseDialogSurface(): React.JSX.Element {
                 )
               : t(
                   'auto.components.terminal.pane.PinnedTabCloseDialog.0d1963f4a6',
-                  'This tab is pinned. Are you sure you want to close it?'
+                  'Closing it also unpins it.'
                 )}
           </DialogDescription>
         </DialogHeader>
@@ -97,7 +97,7 @@ export default function PinnedTabCloseDialogSurface(): React.JSX.Element {
           </div>
         )}
         <DialogFooter className="gap-2">
-          <Button type="button" variant="outline" size="sm" onClick={dismissPinnedTabClose}>
+          <Button type="button" variant="ghost" size="sm" onClick={dismissPinnedTabClose}>
             {t('auto.components.terminal.pane.PinnedTabCloseDialog.0b38ee2f86', 'Cancel')}
           </Button>
           <Button type="button" variant="destructive" size="sm" autoFocus onClick={handleConfirm}>

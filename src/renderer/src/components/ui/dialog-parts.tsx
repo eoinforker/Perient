@@ -9,7 +9,7 @@ import { Collapse } from './collapse'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible'
 import { useDialogLayout } from './dialog-layout-context'
 
-/** The footer's Cancel: outline, closes the dialog, and is off while the dialog is busy. */
+/** The footer's Cancel: quiet, closes the dialog, and is off while the dialog is busy. */
 function DialogCancel({
   children,
   disabled,
@@ -21,7 +21,7 @@ function DialogCancel({
     <DialogPrimitive.Close asChild>
       <Button
         type="button"
-        variant="outline"
+        variant="ghost"
         size="sm"
         data-dialog-cancel=""
         disabled={busy || disabled}

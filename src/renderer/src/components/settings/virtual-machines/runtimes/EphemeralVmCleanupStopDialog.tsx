@@ -52,7 +52,7 @@ export function EphemeralVmCleanupStopDialog({
           </div>
         ) : null}
         <DialogFooter>
-          <Button variant="outline" onClick={onCancel} disabled={isStopping}>
+          <Button variant="ghost" onClick={onCancel} disabled={isStopping}>
             {t('auto.components.settings.EphemeralVmCleanupStopDialog.cancel', 'Keep cleaning')}
           </Button>
           <Button onClick={onConfirm} disabled={isStopping}>

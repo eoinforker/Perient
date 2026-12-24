@@ -49,7 +49,7 @@ export function renderAccountsRemovalDialogs(
         <DialogContent showCloseButton={false}>
           <DialogHeader>
             <DialogTitle>
-              {t('auto.components.settings.AccountsPane.0d47394635', 'Remove Codex Account?')}
+              {t('auto.components.settings.AccountsPane.0d47394635', 'Remove Codex account?')}
             </DialogTitle>
             <DialogDescription>
               <span className="block font-medium text-foreground">
@@ -63,7 +63,7 @@ export function renderAccountsRemovalDialogs(
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setRemoveCodexTarget(null)}>
+            <Button variant="ghost" onClick={() => setRemoveCodexTarget(null)}>
               {t('auto.components.settings.AccountsPane.dbb9626ed1', 'Cancel')}
             </Button>
             <Button
@@ -93,7 +93,7 @@ export function renderAccountsRemovalDialogs(
         <DialogContent showCloseButton={false}>
           <DialogHeader>
             <DialogTitle>
-              {t('auto.components.settings.AccountsPane.63843e37e2', 'Remove Claude Account?')}
+              {t('auto.components.settings.AccountsPane.63843e37e2', 'Remove Claude account?')}
             </DialogTitle>
             <DialogDescription>
               <span className="block font-medium text-foreground">
@@ -107,7 +107,7 @@ export function renderAccountsRemovalDialogs(
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setRemoveClaudeTarget(null)}>
+            <Button variant="ghost" onClick={() => setRemoveClaudeTarget(null)}>
               {t('auto.components.settings.AccountsPane.dbb9626ed1', 'Cancel')}
             </Button>
             <Button

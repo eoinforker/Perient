@@ -126,7 +126,7 @@ function ComposerDialogHarness({
       className="flex max-h-[min(85vh,720px)] w-full flex-col gap-4 overflow-hidden rounded-lg border border-floating-border bg-dialog-surface p-6 text-foreground shadow-lg"
     >
       <div className="flex shrink-0 flex-col gap-1">
-        <h2 className="text-base font-semibold">Create worktree</h2>
+        <h2 className="text-base font-semibold">New workspace</h2>
       </div>
       <NewWorkspaceComposerCard
         contentClassName="-mx-2 flex-1 overflow-y-auto px-2 pb-1 scrollbar-sleek"
@@ -142,7 +142,7 @@ function ComposerDialogHarness({
         repoBackedSourcesDisabled
         onRepoChange={() => {}}
         onProjectChange={() => {}}
-        primaryActionLabel="Create worktree"
+        primaryActionLabel="Create workspace"
         name={name}
         onNameValueChange={setName}
         branchNameOverride={branch}

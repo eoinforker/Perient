@@ -35,7 +35,7 @@ const ROW_BASE =
 const ROW_FOCUS = 'focus:bg-black/8 dark:focus:bg-white/14'
 const ROW_DISABLED = 'data-[disabled]:pointer-events-none data-[disabled]:opacity-40'
 const ROW_ICON =
-  "[&_svg:not([class*='size-'])]:size-[15px] [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:stroke-[1.5]"
+  "[&_svg:not([class*='size-'])]:size-3.5 [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:stroke-[1.5]"
 
 export const menuItemVariants = cva(
   [

@@ -1,3 +1,5 @@
+import { getTaskProviderLabel } from '@/components/automations/details/automation-source-display'
+import type { TaskSourceContext } from '../../../../../shared/work-items/task-source-context'
 import { useTranslate } from '@/i18n/use-translate'
 import { useGitHubTaskItems } from '@/lib/work-items/github/useGitHubTaskItems'
 import { useEffect, useEffectEvent, useMemo, useState } from 'react'
@@ -32,7 +34,11 @@ type SearchSnapshot = {
   pending: boolean
   hasSources: boolean
   loading: boolean
-  failures: { provider: string; hostId: ExecutionHostId; hostLabel: string }[]
+  failures: {
+    provider: TaskSourceContext['provider']
+    hostId: ExecutionHostId
+    hostLabel: string
+  }[]
 }
 const EMPTY_RESULTS: CmdJTaskSearchResult[] = []
 const EMPTY_FAILURES: string[] = []
@@ -218,7 +224,8 @@ export function useWorktreeJumpPaletteTaskSearch({
   const taskSearchFailures = useMemo(
     () =>
       current?.failures.map(
-        ({ provider, hostId, hostLabel }) => `${provider} · ${hostLabels.get(hostId) ?? hostLabel}`
+        ({ provider, hostId, hostLabel }) =>
+          `${getTaskProviderLabel(provider)} · ${hostLabels.get(hostId) ?? hostLabel}`
       ) ?? EMPTY_FAILURES,
     [current?.failures, hostLabels]
   )

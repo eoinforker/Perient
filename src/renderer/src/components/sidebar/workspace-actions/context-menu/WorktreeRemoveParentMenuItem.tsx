@@ -41,14 +41,14 @@ export function WorktreeRemoveParentMenuItem({
     return (
       <DropdownMenuItem onSelect={onSelect} disabled={disabled}>
         <FolderInput className="size-3.5" />
-        {t('bots.workspaces.moveToProject', 'Move to Project')}
+        {t('bots.workspaces.moveToProject', 'Move to project')}
       </DropdownMenuItem>
     )
   }
   return (
     <DropdownMenuItem onSelect={onSelect} disabled={disabled}>
       <Unlink className="size-3.5" />
-      {t('auto.components.sidebar.WorktreeContextMenu.579b1a8e61', 'Remove from Parent')}
+      {t('auto.components.sidebar.WorktreeContextMenu.579b1a8e61', 'Remove from parent')}
     </DropdownMenuItem>
   )
 }

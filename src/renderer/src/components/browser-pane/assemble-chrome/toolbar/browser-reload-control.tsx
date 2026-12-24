@@ -84,7 +84,7 @@ export function BrowserReloadControl({
           <DropdownMenuShortcut>{reloadShortcut}</DropdownMenuShortcut>
         </DropdownMenuItem>
         <DropdownMenuItem onClick={onHardReload}>
-          {t('auto.components.browser.pane.BrowserPane.a1f3c2e4b5', 'Hard Reload')}
+          {t('auto.components.browser.pane.BrowserPane.a1f3c2e4b5', 'Hard reload')}
           <DropdownMenuShortcut>{hardReloadShortcut}</DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuContent>

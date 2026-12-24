@@ -18,7 +18,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
-import { FooterKey } from '@/components/worktree-jump/rows/worktree-jump-palette-row-content'
+import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
@@ -272,13 +272,22 @@ function BrowserHistoryDialogContent({
             </DropdownMenuContent>
           </DropdownMenu>
         )}
-        <div className="flex items-center gap-2">
-          <FooterKey>{t('browser.history.enterKey', 'Enter')}</FooterKey>
-          <span>{t('browser.history.open', 'Open')}</span>
-          <FooterKey>{formatKeybinding('Shift+Delete', getShortcutPlatform()).join(' ')}</FooterKey>
-          <span>{t('browser.history.removeShort', 'Remove')}</span>
-          <FooterKey>{t('browser.history.escKey', 'Esc')}</FooterKey>
-          <span>{t('browser.history.close', 'Close')}</span>
+        <div className="flex items-center gap-3">
+          <span className="flex items-center gap-1.5">
+            <ShortcutKeyCombo keys={[t('browser.history.enterKey', 'Enter')]} size="compact" />
+            <span>{t('browser.history.open', 'Open')}</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <ShortcutKeyCombo
+              keys={formatKeybinding('Shift+Delete', getShortcutPlatform())}
+              size="compact"
+            />
+            <span>{t('browser.history.removeShort', 'Remove')}</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <ShortcutKeyCombo keys={[t('browser.history.escKey', 'Esc')]} size="compact" />
+            <span>{t('browser.history.close', 'Close')}</span>
+          </span>
         </div>
       </div>
     </CommandDialog>

@@ -112,7 +112,9 @@ export function ProjectGroupDeleteDialog({
         }}
       >
         <DialogHeader>
-          <DialogTitle size="compact">{t('common.delete', 'Delete')}</DialogTitle>
+          <DialogTitle size="compact">
+            {t('components.sidebar.deleteGroupTitle', 'Delete group?')}
+          </DialogTitle>
           <DialogDescription className="text-xs">
             <Trans
               i18n={i18n}
@@ -129,7 +131,7 @@ export function ProjectGroupDeleteDialog({
           <div className="space-y-2 text-xs">
             {projectNames.length > 0 && (
               <div className="rounded-md border border-border/70 bg-muted/35 px-3 py-2">
-                <div className="mb-1 text-[11px] font-medium uppercase tracking-[0.05em] text-muted-foreground">
+                <div className="mb-1 text-2xs font-medium text-muted-foreground">
                   {t(
                     'auto.components.sidebar.ProjectGroupDeleteDialog.0e0e6764af',
                     'Contained projects'
@@ -195,7 +197,7 @@ export function ProjectGroupDeleteDialog({
         <DialogFooter>
           <Button
             type="button"
-            variant="outline"
+            variant="ghost"
             size="sm"
             className="text-xs"
             disabled={deleting}
@@ -213,7 +215,7 @@ export function ProjectGroupDeleteDialog({
             onClick={handleConfirm}
           >
             {deleting
-              ? t('auto.components.sidebar.ProjectGroupDeleteDialog.2c14ce677a', 'Deleting...')
+              ? t('auto.components.sidebar.ProjectGroupDeleteDialog.2c14ce677a', 'Deleting…')
               : t('common.delete', 'Delete')}
           </Button>
         </DialogFooter>

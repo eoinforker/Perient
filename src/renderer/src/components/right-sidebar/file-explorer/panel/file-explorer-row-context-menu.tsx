@@ -156,14 +156,14 @@ export function FileExplorerRowContextMenu({
         onSelect={() => onStartNew('file', targetDir, targetDepth)}
       >
         <FilePlus />
-        {t('auto.components.right.sidebar.FileExplorerRow.37c875d827', 'New File')}
+        {t('auto.components.right.sidebar.FileExplorerRow.37c875d827', 'New file')}
       </ContextMenuItem>
       <ContextMenuItem
         disabled={writesBlocked}
         onSelect={() => onStartNew('folder', targetDir, targetDepth)}
       >
         <FolderPlus />
-        {t('auto.components.right.sidebar.FileExplorerRow.f61af83316', 'New Folder')}
+        {t('auto.components.right.sidebar.FileExplorerRow.f61af83316', 'New folder')}
       </ContextMenuItem>
       <ContextMenuSeparator />
       {showCopyFileAction && (
@@ -175,8 +175,8 @@ export function FileExplorerRowContextMenu({
       <ContextMenuItem onSelect={() => onCopyPaths('absolute')}>
         <Copy />
         {selectionSize > 1
-          ? t('auto.components.right.sidebar.FileExplorerRow.f9d7ca753d', 'Copy Paths')
-          : t('auto.components.right.sidebar.FileExplorerRow.b5d436aa30', 'Copy Path')}
+          ? t('auto.components.right.sidebar.FileExplorerRow.f9d7ca753d', 'Copy paths')
+          : t('auto.components.right.sidebar.FileExplorerRow.b5d436aa30', 'Copy path')}
         {copyPathShortcutLabel !== 'Unassigned' ? (
           <ContextMenuShortcut>{copyPathShortcutLabel}</ContextMenuShortcut>
         ) : null}
@@ -184,8 +184,8 @@ export function FileExplorerRowContextMenu({
       <ContextMenuItem onSelect={() => onCopyPaths('relative')}>
         <Copy />
         {selectionSize > 1
-          ? t('auto.components.right.sidebar.FileExplorerRow.42e10cbf57', 'Copy Relative Paths')
-          : t('auto.components.right.sidebar.FileExplorerRow.66a29dde82', 'Copy Relative Path')}
+          ? t('auto.components.right.sidebar.FileExplorerRow.42e10cbf57', 'Copy relative paths')
+          : t('auto.components.right.sidebar.FileExplorerRow.66a29dde82', 'Copy relative path')}
         {copyRelativePathShortcutLabel !== 'Unassigned' ? (
           <ContextMenuShortcut>{copyRelativePathShortcutLabel}</ContextMenuShortcut>
         ) : null}
@@ -205,19 +205,19 @@ export function FileExplorerRowContextMenu({
       {shouldShowOpenInTerminalAction(node) && (
         <ContextMenuItem onSelect={onOpenInTerminal}>
           <SquareTerminal />
-          {t('auto.components.right.sidebar.FileExplorerRow.e887fa4b2e', 'Open in Terminal')}
+          {t('auto.components.right.sidebar.FileExplorerRow.e887fa4b2e', 'Open in terminal')}
         </ContextMenuItem>
       )}
       {shouldShowViewFileAction(node) && (
         <ContextMenuItem onSelect={onViewFile}>
           <File />
-          {t('auto.components.right.sidebar.FileExplorerRow.1d8e182c32', 'View File')}
+          {t('auto.components.right.sidebar.FileExplorerRow.1d8e182c32', 'View file')}
         </ContextMenuItem>
       )}
       {!node.isDirectory && activeWorktreeId && canOpenInCerudenBrowser && (
         <ContextMenuItem onSelect={handleOpenInCerudenBrowser}>
           <Globe />
-          {t('auto.components.right.sidebar.FileExplorerRow.dd112c81d2', 'Open in Ceruden Browser')}
+          {t('auto.components.right.sidebar.FileExplorerRow.dd112c81d2', 'Open in Ceruden browser')}
         </ContextMenuItem>
       )}
       {!node.isDirectory && activeWorktreeId && detectLanguage(node.path) === 'markdown' && (
@@ -232,27 +232,27 @@ export function FileExplorerRowContextMenu({
           }
         >
           <Eye />
-          {t('auto.components.right.sidebar.FileExplorerRow.d87a4c42e1', 'Open Markdown Preview')}
+          {t('auto.components.right.sidebar.FileExplorerRow.d87a4c42e1', 'Open Markdown preview')}
         </ContextMenuItem>
       )}
       {showRemoteDownloadAction && (
         <ContextMenuItem onSelect={handleDownload}>
           <Download />
           {node.isDirectory
-            ? t('auto.components.right.sidebar.FileExplorerRow.7ac885bd2f', 'Download Folder')
+            ? t('auto.components.right.sidebar.FileExplorerRow.7ac885bd2f', 'Download folder')
             : t('auto.components.right.sidebar.FileExplorerRow.c2112579f6', 'Download')}
         </ContextMenuItem>
       )}
       {canCollapseFolderSubtree && shouldShowCollapseFolderAction(node, isExpanded) && (
         <ContextMenuItem onSelect={onCollapseFolderSubtree}>
           <ListCollapse />
-          {t('auto.components.right.sidebar.FileExplorerRow.d6a25618aa', 'Collapse Folder')}
+          {t('auto.components.right.sidebar.FileExplorerRow.d6a25618aa', 'Collapse folder')}
         </ContextMenuItem>
       )}
       {shouldShowFindInFolderAction(node) && (
         <ContextMenuItem onSelect={onFindInFolder}>
           <Search />
-          {t('auto.components.right.sidebar.FileExplorerRow.0df0e5abac', 'Find in Folder')}
+          {t('auto.components.right.sidebar.FileExplorerRow.0df0e5abac', 'Find in folder')}
           {findInFolderShortcutLabel !== 'Unassigned' ? (
             <ContextMenuShortcut>{findInFolderShortcutLabel}</ContextMenuShortcut>
           ) : null}

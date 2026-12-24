@@ -3823,7 +3823,8 @@
     "taskSearchFailed": "Some task sources could not be searched",
     "taskSearchRetry": "Retry",
     "noMatches": "No matches",
-    "loadingResults": "Loading search results"
+    "loadingResults": "Loading search results",
+    "placeholder": "Search chats, workspaces and settings"
   },
   "auto": {
     "App": {
@@ -20945,7 +20946,9 @@
                 "newQuickCommand": "new quick command",
                 "browserRight": "browser right",
                 "splitBrowser": "split browser",
-                "browserSplit": "browser split"
+                "browserSplit": "browser split",
+                "createWorkspace": "create workspace",
+                "removeWorkspace": "remove workspace"
               },
               "newBrowserTabSplitRight": "New Browser Tab in Right Split",
               "newBrowserTabSplitRightDescription": "Open a browser tab in a new split to the right."
@@ -26630,7 +26633,9 @@
       },
       "plugins": {
         "localOnlyNotice": "Plugins installed on this computer. {{host}} keeps its own plugins."
-      }
+      },
+      "switchServerTitle": "Switch server?",
+      "removeServerTitle": "Remove server?"
     },
     "agentChildRow": {
       "ended": "Ended"
@@ -26656,7 +26661,8 @@
       "chat": "Chat",
       "terminal": "Terminal",
       "runChatUnavailable": "Run chat is unavailable. Showing its workspace; any saved output remains in Run Details.",
-      "runTerminalUnavailable": "Run terminal is unavailable."
+      "runTerminalUnavailable": "Run terminal is unavailable.",
+      "deleteTitle": "Delete automation?"
     },
     "newWorkspace": {
       "agentOptional": "Agent [Optional]",
@@ -26677,7 +26683,9 @@
         "yamlSource": "ceruden.yaml",
         "bothSources": "ceruden.yaml + local",
         "localSource": "local settings"
-      }
+      },
+      "title": "New workspace",
+      "agent": "Agent"
     },
     "JiraIssueWorkspace": {
       "pendingChange": "Another issue change is in progress."
@@ -26809,7 +26817,8 @@
     "editor": {
       "formatOnSave": {
         "failed": "Could not format {{file}}. Saving without formatting: {{reason}}"
-      }
+      },
+      "clearNotesTitle": "Clear notes?"
     },
     "contextualTours": {
       "agentSessions": {
@@ -26988,7 +26997,8 @@
           "stopAgentSentence": "Stop agent",
           "stopAndClose": "Stop and close"
         }
-      }
+      },
+      "closeWindow": "Close window"
     },
     "crash": {
       "report": {
@@ -27020,7 +27030,9 @@
         "restoreNamed": "Restore {{label}}",
         "settleAction": "Settle",
         "settleNamed": "Settle {{label}}"
-      }
+      },
+      "openAsFolderTitle": "Open as a folder?",
+      "deleteGroupTitle": "Delete group?"
     },
     "notes": {
       "sendButton": {

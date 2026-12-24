@@ -150,7 +150,7 @@ export function SidebarFeedbackDialog({
             </Button>
           }
         >
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>
             {t('auto.components.sidebar.SidebarFeedbackDialog.8bf619e4cf', 'Cancel')}
           </Button>
           <Button onClick={() => void handleSubmit()}>

@@ -56,7 +56,7 @@ export function BrowserToolbarProfileDialogs({
         <DialogContent className="sm:max-w-sm" showCloseButton={false}>
           <DialogHeader>
             <DialogTitle className="text-base">
-              {t('auto.components.browser.pane.BrowserToolbarMenu.fe683eb3b4', 'Switch Profile')}
+              {t('auto.components.browser.pane.BrowserToolbarMenu.fe683eb3b4', 'Switch profile')}
             </DialogTitle>
             <DialogDescription className="text-xs">
               {t(
@@ -82,7 +82,7 @@ export function BrowserToolbarProfileDialogs({
             <DialogTitle className="text-base">
               {t(
                 'auto.components.browser.pane.BrowserToolbarMenu.67e9b9fcd6',
-                'New Browser Profile'
+                'New browser profile'
               )}
             </DialogTitle>
           </DialogHeader>

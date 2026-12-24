@@ -175,7 +175,7 @@ export function CmdJPaletteFeatureTipVisual(): JSX.Element {
                 <div className="min-w-0 flex-1 truncate text-[12.5px] font-semibold tracking-[-0.01em] text-foreground">
                   {t(
                     'auto.components.feature.tips.CmdJPaletteFeatureTipVisual.ab94e16d44',
-                    'Create worktree "{{value0}}"',
+                    'Create workspace "{{value0}}"',
                     { value0: renderQuery.trim() }
                   )}
                 </div>

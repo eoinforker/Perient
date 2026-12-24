@@ -9,6 +9,7 @@ import {
   resolveWorktreeBranchLabel,
   resolveWorktreeDisplayName
 } from '@/lib/workspace/display/worktree-default-display-name'
+import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { getRepoExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { useWorktreeHostConnection } from '@/lib/workspace/ownership/worktree-host-connection-phase'
@@ -23,6 +24,7 @@ import type { WorktreeJumpPaletteController } from '../use-worktree-jump-palette
 import { getWorkspaceLastActiveAt } from '../../../../../shared/workspace-cleanup/workspace-last-active'
 import { getWorktreeVisitTimestamp } from '@/lib/workspace/activation/worktree-visit-recency'
 import {
+  PaletteTag,
   getPaletteSupportingTextLabel,
   HighlightedText,
   PaletteHostBadgeChip
@@ -91,7 +93,12 @@ export function WorktreeJumpPaletteWorktreeRow({
       data-current={isCurrentWorktree ? 'true' : undefined}
       shape="palette-row"
     >
-      <div className="flex h-5 w-4 shrink-0 items-center justify-center self-start">
+      <div
+        className={cn(
+          'flex h-[26px] w-4 shrink-0 items-center justify-center',
+          entry.match.supportingText && 'self-start'
+        )}
+      >
         <PaletteWorktreeStatusDot worktree={worktree} />
       </div>
       <div className="min-w-0 flex-1">
@@ -130,14 +137,14 @@ export function WorktreeJumpPaletteWorktreeRow({
                 </span>
               ) : null}
               {isCurrentWorktree && (
-                <span className="shrink-0 self-center rounded-[6px] border border-border/60 bg-background/45 px-1.5 py-px text-[9px] font-medium leading-normal text-muted-foreground/88">
+                <PaletteTag>
                   {t('auto.components.WorktreeJumpPalette.556e7232ca', 'Current')}
-                </span>
+                </PaletteTag>
               )}
               {worktree.isMainWorktree && (
-                <span className="shrink-0 self-center rounded border border-muted-foreground/30 bg-muted-foreground/5 px-1.5 py-px text-[9px] font-medium leading-normal text-muted-foreground">
+                <PaletteTag>
                   {t('auto.components.WorktreeJumpPalette.739bda980c', 'primary')}
-                </span>
+                </PaletteTag>
               )}
               {branch.trim().length > 0 ? (
                 <>

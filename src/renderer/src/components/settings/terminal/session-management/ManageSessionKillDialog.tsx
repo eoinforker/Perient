@@ -72,7 +72,7 @@ export function ManageSessionKillDialog({
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
-              <Button variant="outline" onClick={onCancel} disabled={isBusy}>
+              <Button variant="ghost" onClick={onCancel} disabled={isBusy}>
                 {t('auto.components.settings.ManageSessionKillDialog.6bf4627168', 'Cancel')}
               </Button>
               <Button variant="destructive" onClick={onConfirm} disabled={isBusy}>

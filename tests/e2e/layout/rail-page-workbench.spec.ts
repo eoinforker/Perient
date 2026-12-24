@@ -749,7 +749,7 @@ test('The floating terminal and editor keep Find when Tasks is open', async ({ c
   await expect(toolbar.getByRole('textbox')).toBeFocused()
   await launcher.click()
   const panel = cerudenPage.locator('[data-floating-terminal-panel]')
-  const newTerminal = panel.getByRole('button', { name: /^New Terminal/ })
+  const newTerminal = panel.getByRole('button', { name: /^New terminal/ })
   await newTerminal.click()
   const terminal = panel.locator('.xterm').first()
   await terminal.click()

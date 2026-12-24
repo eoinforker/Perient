@@ -25,8 +25,8 @@ export function WorktreeStatusMenuItems(props: {
       <DropdownMenuSubTrigger disabled={props.deletingContext}>
         <Kanban className="size-3.5" />
         {props.isMultiContext
-          ? t('auto.components.sidebar.WorktreeContextMenu.56cde9e8e6', 'Move Statuses To')
-          : t('auto.components.sidebar.WorktreeContextMenu.84cdbb7e30', 'Move to Status')}
+          ? t('auto.components.sidebar.WorktreeContextMenu.56cde9e8e6', 'Move statuses to')
+          : t('auto.components.sidebar.WorktreeContextMenu.84cdbb7e30', 'Move to status')}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent className="w-44">
         <DropdownMenuRadioGroup value={props.contextWorkspaceStatus}>

@@ -116,7 +116,7 @@ export function SetupScriptReviewDialog({
         </div>
 
         <DialogFooter className="shrink-0">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>
             {t('common.cancel', 'Cancel')}
           </Button>
           <Button onClick={onSave} disabled={isSaving}>

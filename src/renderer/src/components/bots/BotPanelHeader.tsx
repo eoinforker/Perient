@@ -320,7 +320,7 @@ function BotPanelHeaderActions({
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onSelect={() => void copyPathText(folderPath)}>
                   <Copy />
-                  {t('bots.row.copyPath', 'Copy Path')}
+                  {t('bots.row.copyPath', 'Copy path')}
                 </DropdownMenuItem>
               </>
             ) : null}

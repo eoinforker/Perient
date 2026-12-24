@@ -168,7 +168,7 @@ export function TabBarCreateRowCustomizer({
               }}
             >
               <RotateCcw />
-              {t('tabBar.createRow.reset', 'Reset Order')}
+              {t('tabBar.createRow.reset', 'Reset order')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={onOpenShortcutSettings}>
               <Keyboard />

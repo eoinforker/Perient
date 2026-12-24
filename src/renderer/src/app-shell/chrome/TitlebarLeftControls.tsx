@@ -201,7 +201,7 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
                     void updateSettings({ showTitlebarAppName: false })
                   }}
                 >
-                  {t('auto.App.e81217c1b7', 'Hide App Name')}
+                  {t('auto.App.e81217c1b7', 'Hide app name')}
                 </ContextMenuItem>
               </ContextMenuContent>
             ) : null}

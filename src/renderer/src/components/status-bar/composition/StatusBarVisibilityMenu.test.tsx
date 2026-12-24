@@ -70,13 +70,13 @@ afterEach(cleanup)
 
 it('keeps the ZCode Usage toggle for a GLM plan key saved without the ZCode CLI', () => {
   renderMenu(true)
-  expect(screen.getByRole('menuitemcheckbox', { name: 'ZCode Usage' })).toBeTruthy()
+  expect(screen.getByRole('menuitemcheckbox', { name: 'ZCode usage' })).toBeTruthy()
 })
 
 it('hides the ZCode Usage toggle without the CLI or a saved plan key', () => {
   renderMenu(false)
-  expect(screen.queryByRole('menuitemcheckbox', { name: 'ZCode Usage' })).toBeNull()
-  expect(screen.getByRole('menuitemcheckbox', { name: 'MiniMax Usage' })).toBeTruthy()
+  expect(screen.queryByRole('menuitemcheckbox', { name: 'ZCode usage' })).toBeNull()
+  expect(screen.getByRole('menuitemcheckbox', { name: 'MiniMax usage' })).toBeTruthy()
 })
 
 it('keeps the Settings ZCode Usage toggle for a GLM plan key saved without the ZCode CLI', () => {
@@ -104,7 +104,7 @@ it('keeps Antigravity Usage toggle available when targeting WSL even after opt-o
     antigravityTarget: { runtime: 'wsl', wslDistro: 'Ubuntu' }
   })
   render(<Menu />)
-  expect(screen.getByRole('menuitemcheckbox', { name: 'Antigravity Usage' })).toBeTruthy()
+  expect(screen.getByRole('menuitemcheckbox', { name: 'Antigravity usage' })).toBeTruthy()
   cleanup()
 
   mocks.state.rateLimits = mocks.rateLimits
@@ -114,5 +114,5 @@ it('keeps Antigravity Usage toggle available when targeting WSL even after opt-o
 
   mocks.rateLimits = createEmptyRateLimitState({ antigravity: disabled })
   render(<Menu />)
-  expect(screen.queryByRole('menuitemcheckbox', { name: 'Antigravity Usage' })).toBeNull()
+  expect(screen.queryByRole('menuitemcheckbox', { name: 'Antigravity usage' })).toBeNull()
 })

@@ -15,6 +15,15 @@ import { cn } from '@/lib/class-names'
 
 const NO_SECONDARY_MATCHES: readonly { text: string; ranges: readonly MatchRange[] }[] = []
 
+/** A row's small tag beside its title: Current, Settings, Action. */
+export function PaletteTag({ children }: { children: React.ReactNode }): React.JSX.Element {
+  return (
+    <span className="shrink-0 self-center rounded-sm border border-border/60 bg-background/45 px-1.5 py-px text-3xs font-medium leading-normal text-muted-foreground">
+      {children}
+    </span>
+  )
+}
+
 export function PaletteRowShortcutBadge({
   index,
   modifierKeys
@@ -28,9 +37,9 @@ export function PaletteRowShortcutBadge({
   return (
     <ShortcutKeyCombo
       keys={[...modifierKeys, String(index + 1)]}
-      className="inline-flex gap-0.5"
-      keyCapClassName="min-w-4 border-border/60 bg-background/45 px-1 py-px text-[9px] text-muted-foreground/88 shadow-none"
-      separatorClassName="text-[9px] text-muted-foreground/60"
+      size="compact"
+      className="shrink-0 gap-0.5"
+      separatorClassName="text-2xs text-muted-foreground"
     />
   )
 }
@@ -187,7 +196,7 @@ export function PaletteOpenTabPrimaryLine({
               <span
                 aria-hidden
                 tabIndex={-1}
-                className="shrink-0 self-center rounded-[6px] border border-border/60 bg-background/45 px-1.5 py-px text-[9px] font-medium leading-normal text-muted-foreground/88"
+                className="shrink-0 self-center rounded-[6px] border border-border/60 bg-background/45 px-1.5 py-px text-3xs font-medium leading-normal text-muted-foreground"
               >
                 +{additionalSecondaryMatches.length}
               </span>
@@ -298,27 +307,6 @@ export function PaletteState({
   )
 }
 
-export function FooterKey({
-  children,
-  compact = false
-}: {
-  children: React.ReactNode
-  compact?: boolean
-}): React.JSX.Element {
-  return (
-    <span
-      className={cn(
-        'border border-border/60 bg-muted/35 font-medium text-foreground/85',
-        compact
-          ? 'inline-flex h-[17px] min-w-[16px] items-center justify-center rounded-[4px] px-[3.5px] text-[9.5px] leading-none'
-          : 'rounded-full px-2 py-0.5 text-[10px]'
-      )}
-    >
-      {children}
-    </span>
-  )
-}
-
 export function PaletteHostBadgeChip({
   badge
 }: {
@@ -337,7 +325,7 @@ export function PaletteHostBadgeChip({
       aria-label={t('auto.components.WorktreeJumpPalette.paletteHostBadge', 'Host: {{value0}}', {
         value0: badge.label
       })}
-      className="max-w-[140px] truncate rounded-[6px] border border-border/60 bg-background px-1.5 py-px text-[9px] font-medium leading-normal text-muted-foreground/88"
+      className="max-w-[140px] truncate rounded-[6px] border border-border/60 bg-background px-1.5 py-px text-3xs font-medium leading-normal text-muted-foreground"
     >
       {badge.label}
     </span>
@@ -377,7 +365,7 @@ export function PaletteRetryButton({
   return (
     <Button
       variant="ghost"
-      size="sm"
+      size="xs"
       aria-label={
         source === 'wait'
           ? t('worktreeJumpPalette.waitForSettings', 'Wait again for settings')

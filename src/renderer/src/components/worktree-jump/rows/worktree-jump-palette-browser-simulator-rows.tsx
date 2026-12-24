@@ -6,6 +6,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import type { BrowserPaletteItem, SimulatorPaletteItem } from '../worktree-jump-palette-model'
 import type { WorktreeJumpPaletteController } from '../use-worktree-jump-palette-controller'
 import {
+  PaletteTag,
   PaletteHostBadgeChip,
   PaletteLocationChip,
   PaletteOpenTabPrimaryLine,
@@ -67,7 +68,7 @@ export function WorktreeJumpPaletteSimulatorRow({
       onSelect={() => controller.handleSelectItem(entry)}
       shape="palette-row"
     >
-      <div className="flex h-5 w-4 shrink-0 items-center justify-center self-start text-muted-foreground/85">
+      <div className="flex h-5 w-4 shrink-0 items-center justify-center text-muted-foreground/85">
         <Smartphone className="size-3.5" aria-hidden="true" />
       </div>
       <div className="min-w-0 flex-1 overflow-hidden">
@@ -83,14 +84,14 @@ export function WorktreeJumpPaletteSimulatorRow({
               leadingBadges={
                 <>
                   {result.isCurrentTab && (
-                    <span className="shrink-0 self-center rounded-[6px] border border-border/60 bg-background/45 px-1.5 py-px text-[9px] font-medium leading-normal text-muted-foreground/88">
-                      {t('auto.components.WorktreeJumpPalette.52404f8096', 'Current Tab')}
-                    </span>
+                    <PaletteTag>
+                      {t('auto.components.WorktreeJumpPalette.52404f8096', 'Current tab')}
+                    </PaletteTag>
                   )}
                   {!result.isCurrentTab && result.isCurrentWorktree && (
-                    <span className="shrink-0 self-center rounded-[6px] border border-border/60 bg-background/45 px-1.5 py-px text-[9px] font-medium leading-normal text-muted-foreground/88">
-                      {t('auto.components.WorktreeJumpPalette.c5081f2814', 'Current Worktree')}
-                    </span>
+                    <PaletteTag>
+                      {t('auto.components.WorktreeJumpPalette.556e7232ca', 'Current')}
+                    </PaletteTag>
                   )}
                 </>
               }
@@ -169,7 +170,7 @@ export function WorktreeJumpPaletteBrowserRow({
       onSelect={() => controller.handleSelectItem(entry)}
       shape="palette-row"
     >
-      <div className="flex h-5 w-4 shrink-0 items-center justify-center self-start text-muted-foreground/85">
+      <div className="flex h-5 w-4 shrink-0 items-center justify-center text-muted-foreground/85">
         <BrowserFavicon faviconUrl={result.faviconUrl} className="size-3.5" />
       </div>
       <div className="min-w-0 flex-1 overflow-hidden">
@@ -186,14 +187,14 @@ export function WorktreeJumpPaletteBrowserRow({
               leadingBadges={
                 <>
                   {result.isCurrentPage && (
-                    <span className="shrink-0 self-center rounded-[6px] border border-border/60 bg-background/45 px-1.5 py-px text-[9px] font-medium leading-normal text-muted-foreground/88">
-                      {t('auto.components.WorktreeJumpPalette.52404f8096', 'Current Tab')}
-                    </span>
+                    <PaletteTag>
+                      {t('auto.components.WorktreeJumpPalette.52404f8096', 'Current tab')}
+                    </PaletteTag>
                   )}
                   {!result.isCurrentPage && result.isCurrentWorktree && (
-                    <span className="shrink-0 self-center rounded-[6px] border border-border/60 bg-background/45 px-1.5 py-px text-[9px] font-medium leading-normal text-muted-foreground/88">
-                      {t('auto.components.WorktreeJumpPalette.c5081f2814', 'Current Worktree')}
-                    </span>
+                    <PaletteTag>
+                      {t('auto.components.WorktreeJumpPalette.556e7232ca', 'Current')}
+                    </PaletteTag>
                   )}
                 </>
               }

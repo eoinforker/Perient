@@ -83,7 +83,7 @@ export function TabBarStaticCreateMenu({
           // Why: the first entry is the default shell, which New Terminal's shortcut opens.
           id: index === 0 ? CREATE_ROW_TERMINAL_ID : `${CREATE_ROW_TERMINAL_ID}:${entry.shell}`,
           locked: index === 0,
-          label: `${t('auto.components.tab.bar.TabBar.7c1313d237', 'New Terminal:')} ${entry.label}`,
+          label: `${t('auto.components.tab.bar.TabBar.7c1313d237', 'New terminal:')} ${entry.label}`,
           icon: <ShellIcon shell={entry.shell} size={16} />,
           actionId: index === 0 ? 'tab.newTerminal' : undefined,
           run: () => {
@@ -95,7 +95,7 @@ export function TabBarStaticCreateMenu({
           {
             id: CREATE_ROW_TERMINAL_ID,
             locked: true,
-            label: t('auto.components.tab.bar.TabBar.d364f3c8d4', 'New Terminal'),
+            label: t('auto.components.tab.bar.TabBar.d364f3c8d4', 'New terminal'),
             icon: <TerminalSquare className={ICON_CLASS} />,
             actionId: 'tab.newTerminal',
             run: () => {
@@ -109,7 +109,7 @@ export function TabBarStaticCreateMenu({
       ? [
           {
             id: 'browser',
-            label: t('auto.components.tab.bar.TabBar.4833fb2cbe', 'New Browser Tab'),
+            label: t('auto.components.tab.bar.TabBar.4833fb2cbe', 'New browser tab'),
             icon: <Globe className={ICON_CLASS} />,
             actionId: 'tab.newBrowser',
             run: onNewBrowserTab
@@ -162,8 +162,8 @@ export function TabBarStaticCreateMenu({
           {
             id: CREATE_ROW_MOBILE_EMULATOR_ID,
             label: workspaceHasSimulatorTab
-              ? t('auto.components.tab.bar.TabBar.b426bb2615', 'Go to Mobile Emulator')
-              : t('auto.components.tab.bar.TabBar.fd2b42aaa3', 'New Mobile Emulator'),
+              ? t('auto.components.tab.bar.TabBar.b426bb2615', 'Go to mobile emulator')
+              : t('auto.components.tab.bar.TabBar.fd2b42aaa3', 'New mobile emulator'),
             icon: <Smartphone className={ICON_CLASS} />,
             actionId: 'tab.newSimulator',
             run: onNewSimulatorTab
@@ -175,7 +175,7 @@ export function TabBarStaticCreateMenu({
             {
               // Why: the customizer is where people look for a missing icon, so it can turn the feature back on.
               id: CREATE_ROW_MOBILE_EMULATOR_ID,
-              label: t('auto.components.tab.bar.TabBar.fd2b42aaa3', 'New Mobile Emulator'),
+              label: t('auto.components.tab.bar.TabBar.fd2b42aaa3', 'New mobile emulator'),
               icon: <Smartphone className={ICON_CLASS} />,
               actionId: 'tab.newSimulator',
               run: () => {},

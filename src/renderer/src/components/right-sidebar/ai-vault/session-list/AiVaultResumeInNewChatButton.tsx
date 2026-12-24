@@ -26,7 +26,7 @@ export function ResumeInNewChatButton({
       <MessagesSquare className="size-3.5" />
       {t(
         'auto.components.right.sidebar.AiVaultSessionRow.resumeInNewNativeChat',
-        'Resume in New Chat'
+        'Resume in new chat'
       )}
     </Button>
   )

@@ -74,7 +74,9 @@ export function AutomationDeleteDialog({
         onCloseAutoFocus={onCloseAutoFocus}
       >
         <DialogHeader>
-          <DialogTitle size="compact">{t('common.delete', 'Delete')}</DialogTitle>
+          <DialogTitle size="compact">
+            {t('components.automations.deleteTitle', 'Delete automation?')}
+          </DialogTitle>
           <DialogDescription className="text-xs">
             <Trans
               i18n={i18n}
@@ -128,7 +130,7 @@ export function AutomationDeleteDialog({
           {t('auto.components.automations.AutomationsPage.1e2e41392f', "Don't ask again")}
         </button>
         <DialogFooter>
-          <Button variant="outline" onClick={onCancel}>
+          <Button variant="ghost" onClick={onCancel}>
             {t('auto.components.automations.AutomationsPage.73f630b49d', 'Cancel')}
           </Button>
           {confirmDisabledReason ? (
@@ -183,7 +185,9 @@ export function ExternalAutomationDeleteDialog({
         }}
       >
         <DialogHeader>
-          <DialogTitle size="compact">{t('common.delete', 'Delete')}</DialogTitle>
+          <DialogTitle size="compact">
+            {t('components.automations.deleteTitle', 'Delete automation?')}
+          </DialogTitle>
           <DialogDescription className="text-xs">
             <Trans
               i18n={i18n}
@@ -230,7 +234,7 @@ export function ExternalAutomationDeleteDialog({
           </div>
         ) : null}
         <DialogFooter>
-          <Button variant="outline" onClick={onCancel}>
+          <Button variant="ghost" onClick={onCancel}>
             {t('auto.components.automations.AutomationsPage.73f630b49d', 'Cancel')}
           </Button>
           <Button ref={confirmButtonRef} variant="destructive" onClick={onConfirm}>

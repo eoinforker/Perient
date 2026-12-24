@@ -72,7 +72,7 @@ export function NativeChatCopyCerudenSessionIdMenuItem({
       copy={{
         label: t(
           'components.native-chat.contextMenu.copyCerudenSessionId',
-          'Copy Ceruden Session ID'
+          'Copy Ceruden session ID'
         ),
         tooltip: t(
           'components.native-chat.contextMenu.cerudenSessionIdTooltip',

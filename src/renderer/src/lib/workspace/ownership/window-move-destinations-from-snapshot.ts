@@ -90,7 +90,7 @@ function resolveReleaseDestination(
   return {
     kind: 'main',
     windowKey: MAIN_WINDOW_KEY,
-    label: translate('sidebar.windowMenu.mainWindow', 'Main Window'),
+    label: translate('sidebar.windowMenu.mainWindow', 'Main window'),
     action: 'release',
     releaseWindowKey: directEntry.windowKey
   }
@@ -164,7 +164,7 @@ export function resolveWindowMoveDestinationsFromSnapshot(
             {
               kind: 'main',
               windowKey: MAIN_WINDOW_KEY,
-              label: translate('sidebar.windowMenu.mainWindow', 'Main Window'),
+              label: translate('sidebar.windowMenu.mainWindow', 'Main window'),
               action: 'release',
               releaseWindowKey: directEntry.windowKey
             }

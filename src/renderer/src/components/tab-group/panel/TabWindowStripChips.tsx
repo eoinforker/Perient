@@ -97,11 +97,11 @@ const TabWindowStripChip = React.memo(function TabWindowStripChip({
       <ContextMenuContent animation="none">
         <ContextMenuItem onSelect={showWindow}>
           <ArrowUpRight className="size-3.5" />
-          {t('tabWindow.showWindow', 'Show Window')}
+          {t('tabWindow.showWindow', 'Show window')}
         </ContextMenuItem>
         <ContextMenuItem onSelect={moveBack}>
           <Undo2 className="size-3.5" />
-          {t('tabWindow.moveBack', 'Move Back')}
+          {t('tabWindow.moveBack', 'Move back')}
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>

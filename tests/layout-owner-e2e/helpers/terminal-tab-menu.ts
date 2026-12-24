@@ -33,7 +33,7 @@ export async function createTerminalTabFromMenu(page: Page): Promise<string> {
   await tabBar.getByRole('button', { name: 'New tab' }).click()
   await page
     .getByRole('menu')
-    .getByRole('button', { name: /New Terminal/i })
+    .getByRole('button', { name: /New terminal/i })
     .first()
     .click()
 

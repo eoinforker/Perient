@@ -133,7 +133,7 @@ export function SessionRowTrailingActions({
                   size="icon-xs"
                   aria-label={t(
                     'auto.components.right.sidebar.AiVaultSessionRow.jumpToOriginalPane',
-                    'Jump to Original Pane'
+                    'Jump to original pane'
                   )}
                   draggable={false}
                   onClick={(event) => {
@@ -149,7 +149,7 @@ export function SessionRowTrailingActions({
               <TooltipContent side="top" sideOffset={4}>
                 {t(
                   'auto.components.right.sidebar.AiVaultSessionRow.jumpToOriginalPane',
-                  'Jump to Original Pane'
+                  'Jump to original pane'
                 )}
               </TooltipContent>
             </Tooltip>

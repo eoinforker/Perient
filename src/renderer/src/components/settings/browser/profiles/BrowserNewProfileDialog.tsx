@@ -94,7 +94,7 @@ export function BrowserNewProfileDialog({
           />
           {nameError.hint}
           <DialogFooter>
-            <Button type="button" variant="outline" size="sm" onClick={handleClose}>
+            <Button type="button" variant="ghost" size="sm" onClick={handleClose}>
               {t('auto.components.settings.BrowserPane.81ff774667', 'Cancel')}
             </Button>
             <Button type="submit" size="sm" disabled={isCreatingProfile}>

@@ -364,7 +364,7 @@ export function TaskPageJiraIssueDialog({
         </div>
         <DialogFooter>
           <Button
-            variant="outline"
+            variant="ghost"
             onClick={() => setNewJiraIssueOpen(false)}
             disabled={newJiraIssueSubmitting}
           >

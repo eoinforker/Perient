@@ -74,7 +74,7 @@ export function SshHostRestartServerDialog({
       <DialogContent showCloseButton={!busy}>
         <DialogHeader>
           <DialogTitle>
-            {t('auto.components.settings.restartServer.title', 'Restart Ceruden’s server')}
+            {t('auto.components.settings.restartServer.title', 'Restart Ceruden’s server?')}
           </DialogTitle>
           <DialogDescription>
             {t(

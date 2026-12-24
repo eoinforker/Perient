@@ -28,7 +28,7 @@ export function CopyTabIdMenuItem({
   return (
     <Item onSelect={() => void copyTabId()}>
       <Copy className="size-3.5" />
-      {label ?? t('components.tab.bar.CopyTabIdMenuItem.copy', 'Copy Tab ID')}
+      {label ?? t('components.tab.bar.CopyTabIdMenuItem.copy', 'Copy tab ID')}
     </Item>
   )
 }

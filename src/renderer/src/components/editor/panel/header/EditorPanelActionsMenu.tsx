@@ -107,7 +107,7 @@ export function EditorPanelActionsMenu({
           </>
         ) : null}
         <DropdownMenuCheckboxItem checked={wordWrapChecked} onCheckedChange={onToggleWordWrap}>
-          {t('auto.components.editor.EditorPanelMarkdownActionsMenu.1eef809708', 'Word Wrap')}
+          {t('auto.components.editor.EditorPanelMarkdownActionsMenu.1eef809708', 'Word wrap')}
         </DropdownMenuCheckboxItem>
         {editor && (
           <DropdownMenuCheckboxItem
@@ -127,7 +127,7 @@ export function EditorPanelActionsMenu({
           >
             {t(
               'auto.components.editor.EditorPanelMarkdownActionsMenu.4dedd55efa',
-              'Show Whitespace'
+              'Show whitespace'
             )}
           </DropdownMenuCheckboxItem>
         ) : null}
@@ -136,7 +136,7 @@ export function EditorPanelActionsMenu({
             checked={markdownFrontmatterVisible}
             onCheckedChange={onToggleMarkdownFrontmatter}
           >
-            {t('auto.components.editor.EditorContent.e4b074749d', 'Front Matter')}
+            {t('auto.components.editor.EditorContent.e4b074749d', 'Front matter')}
           </DropdownMenuCheckboxItem>
         ) : null}
         {shouldShowMarkdownExportAction ? <DropdownMenuSeparator /> : null}

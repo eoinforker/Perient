@@ -110,7 +110,7 @@ describe('resolveWindowMoveDestinationsFromSnapshot', () => {
         {
           kind: 'main',
           windowKey: MAIN_WINDOW_KEY,
-          label: 'Main Window',
+          label: 'Main window',
           action: 'release',
           releaseWindowKey: 'win-sole'
         }
@@ -125,7 +125,7 @@ describe('resolveWindowMoveDestinationsFromSnapshot', () => {
         {
           kind: 'main',
           windowKey: MAIN_WINDOW_KEY,
-          label: 'Main Window',
+          label: 'Main window',
           action: 'release',
           releaseWindowKey: 'win-set'
         }
@@ -167,7 +167,7 @@ describe('resolveWindowMoveDestinationsFromSnapshot', () => {
         {
           kind: 'main',
           windowKey: MAIN_WINDOW_KEY,
-          label: 'Main Window',
+          label: 'Main window',
           action: 'release',
           releaseWindowKey: 'win-proj'
         }

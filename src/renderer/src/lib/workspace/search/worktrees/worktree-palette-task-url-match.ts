@@ -178,7 +178,7 @@ export function getCmdJTaskUrlCreatePreview(
         : t('workspace.links.kind.github_issue', 'GitHub issue')
     const createLabel = t(
       'worktreeJumpPalette.taskUrl.createGithub',
-      'Create worktree from {{kindLabel}} {{repo}}#{{number}}',
+      'Create workspace from {{kindLabel}} {{repo}}#{{number}}',
       { kindLabel, repo, number }
     )
     return { provider: 'github', identifier: `#${number}`, subtitle: repo, kindLabel, createLabel }
@@ -193,7 +193,7 @@ export function getCmdJTaskUrlCreatePreview(
     const identifier = type === 'mr' ? `!${number}` : `#${number}`
     const createLabel = t(
       'worktreeJumpPalette.taskUrl.createGitlab',
-      'Create worktree from {{kindLabel}} {{project}}{{identifier}}',
+      'Create workspace from {{kindLabel}} {{project}}{{identifier}}',
       { kindLabel, project, identifier }
     )
     return { provider: 'gitlab', identifier, subtitle: project, kindLabel, createLabel }
@@ -206,7 +206,7 @@ export function getCmdJTaskUrlCreatePreview(
     kindLabel: t('auto.components.sidebar.SidebarWorkspaceOptionsMenu.jiraIssue', 'Jira issue'),
     createLabel: t(
       'worktreeJumpPalette.taskUrl.createJira',
-      'Create worktree from Jira issue {{issueKey}}',
+      'Create workspace from Jira issue {{issueKey}}',
       { issueKey }
     )
   }

@@ -137,7 +137,7 @@ const AddProjectFromFolderDialog = React.memo(function AddProjectFromFolderDialo
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>
-            {t('auto.components.sidebar.AddProjectFromFolderDialog.7d1f51678c', 'Add Project')}
+            {t('auto.components.sidebar.AddProjectFromFolderDialog.7d1f51678c', 'Add project')}
           </DialogTitle>
           <DialogDescription>
             {t(
@@ -156,7 +156,7 @@ const AddProjectFromFolderDialog = React.memo(function AddProjectFromFolderDialo
         {error && <p className="text-xs text-destructive [overflow-wrap:anywhere]">{error}</p>}
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => handleOpenChange(false)} disabled={isAdding}>
+          <Button variant="ghost" onClick={() => handleOpenChange(false)} disabled={isAdding}>
             {t('auto.components.sidebar.AddProjectFromFolderDialog.7726a16374', 'Cancel')}
           </Button>
           <Button onClick={handleConfirm} disabled={!folderPath || isAdding}>
@@ -165,7 +165,7 @@ const AddProjectFromFolderDialog = React.memo(function AddProjectFromFolderDialo
             ) : (
               <FolderPlus className="size-4" />
             )}
-            {t('auto.components.sidebar.AddProjectFromFolderDialog.7d1f51678c', 'Add Project')}
+            {t('auto.components.sidebar.AddProjectFromFolderDialog.7d1f51678c', 'Add project')}
           </Button>
         </DialogFooter>
       </DialogContent>

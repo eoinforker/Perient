@@ -13,7 +13,7 @@ export function AgentSessionContextCopyMenuItem({
   return (
     <DropdownMenuItem onSelect={onSelect} disabled={disabled}>
       <ClipboardCopy />
-      {t('auto.components.terminal.pane.TerminalContextMenu.cff67afad1', 'Copy Context')}
+      {t('auto.components.terminal.pane.TerminalContextMenu.cff67afad1', 'Copy context')}
     </DropdownMenuItem>
   )
 }

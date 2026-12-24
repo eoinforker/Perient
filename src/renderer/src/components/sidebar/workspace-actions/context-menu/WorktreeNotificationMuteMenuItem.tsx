@@ -29,9 +29,9 @@ export function WorktreeNotificationMuteMenuItem({
       {notificationsMuted
         ? t(
             'auto.components.sidebar.WorktreeContextMenu.unmuteNotifications',
-            'Unmute Notifications'
+            'Unmute notifications'
           )
-        : t('auto.components.sidebar.WorktreeContextMenu.muteNotifications', 'Mute Notifications')}
+        : t('auto.components.sidebar.WorktreeContextMenu.muteNotifications', 'Mute notifications')}
     </DropdownMenuItem>
   )
 }

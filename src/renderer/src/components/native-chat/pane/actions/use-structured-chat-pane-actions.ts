@@ -36,7 +36,7 @@ export function useStructuredChatPaneActions(tabId: string, worktreeId: string, 
   const closeLabel =
     groups.length < 2 || groupTabs.length > 1
       ? t('auto.components.tab.bar.SortableTab.95db5f2f7d', 'Close tab')
-      : t('auto.components.terminal.pane.TerminalContextMenu.8c17d6786d', 'Close Pane')
+      : t('auto.components.terminal.pane.TerminalContextMenu.8c17d6786d', 'Close pane')
   return {
     onSplitRight: () =>
       runNativeChatSplitTarget({ kind: 'workspace-tab', unifiedTabId: tabId, groupId }, 'right'),

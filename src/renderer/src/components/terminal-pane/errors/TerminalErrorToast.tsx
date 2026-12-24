@@ -280,7 +280,7 @@ export function TerminalErrorToast({
             ) : null}
             {onClosePane && isRemoteTerminalClosedError(error) ? (
               <Button variant="outline" size="sm" onClick={onClosePane}>
-                {t('auto.components.terminal.pane.TerminalContextMenu.8c17d6786d', 'Close Pane')}
+                {t('auto.components.terminal.pane.TerminalContextMenu.8c17d6786d', 'Close pane')}
               </Button>
             ) : null}
           </div>

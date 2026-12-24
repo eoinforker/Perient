@@ -122,7 +122,7 @@ export function BrowserToolbarFitWidthItem({
     >
       <MoveHorizontal className="size-3.5" />
       <span className="min-w-0 flex-1 truncate">
-        {t('auto.components.browser.pane.BrowserToolbarMenu.fitWidth', 'Fit to Width')}
+        {t('auto.components.browser.pane.BrowserToolbarMenu.fitWidth', 'Fit to width')}
       </span>
       {checked ? <Check className="size-3.5 text-muted-foreground" aria-hidden /> : null}
     </DropdownMenuItem>

@@ -94,7 +94,7 @@ export function SshRestoreRemovedHostsDialog({
         )}
         <DialogFooter>
           <Button
-            variant="outline"
+            variant="ghost"
             onClick={() => {
               setRemoved({ status: 'loading' })
               onOpenChange(false)

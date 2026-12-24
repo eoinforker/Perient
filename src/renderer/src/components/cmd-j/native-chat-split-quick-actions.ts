@@ -28,8 +28,8 @@ function splitAction(
 }
 
 export function getNativeChatSplitQuickActions(): CmdJQuickAction[] {
-  const right = translate('components.native-chat.splitRight', 'Split Right')
-  const down = translate('components.native-chat.splitDown', 'Split Down')
+  const right = translate('components.native-chat.splitRight', 'Split right')
+  const down = translate('components.native-chat.splitDown', 'Split down')
   return [
     splitAction('right', {
       id: 'split-chat-right',

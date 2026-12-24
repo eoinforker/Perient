@@ -43,7 +43,7 @@ export function MarkdownDefaultViewContextMenu({
         <ContextMenuLabel>
           {t(
             'auto.components.editor.MarkdownDefaultViewContextMenu.label',
-            'Default Markdown View'
+            'Default Markdown view'
           )}
         </ContextMenuLabel>
         <ContextMenuRadioGroup
@@ -59,7 +59,7 @@ export function MarkdownDefaultViewContextMenu({
               <ContextMenuRadioItem key={mode} value={mode}>
                 {mode === 'source'
                   ? t('auto.components.editor.EditorViewToggle.4d6ccb7ba6', 'Source')
-                  : t('auto.components.editor.EditorViewToggle.aff15f94f5', 'Rich Editor')}
+                  : t('auto.components.editor.EditorViewToggle.aff15f94f5', 'Rich editor')}
               </ContextMenuRadioItem>
             )
           )}

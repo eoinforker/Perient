@@ -264,7 +264,7 @@ export function TaskPageGitHubIssueDialog({
         </div>
         <DialogFooter>
           <Button
-            variant="outline"
+            variant="ghost"
             onClick={() => setNewIssueOpen(false)}
             disabled={newIssueSubmitting}
           >
