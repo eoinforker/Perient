@@ -19,7 +19,15 @@ export function cloudComputerSizeSummary(
 ): string {
   const spec = cloudComputerSpecFor(provider, size)
   if (provider === 'instabox' && size === 'default') {
-    return `${spec.vcpu} cores, ${spec.memoryGB} GB · Free tier ($0/mo) or $${spec.dollarsPerHour}/hr`
+    return t(
+      'cloudComputer.sizeSummaryFreeTier',
+      '{{cores}} cores, {{memory}} GB · Free tier ($0/mo) or ${{price}}/hr',
+      {
+        cores: spec.vcpu,
+        memory: spec.memoryGB,
+        price: spec.dollarsPerHour
+      }
+    )
   }
   return t('cloudComputer.sizeSummary', '{{cores}} cores, {{memory}} GB, ${{price}} an hour', {
     cores: spec.vcpu,
@@ -36,5 +44,7 @@ export function cloudComputerDetail(t: Translate, status: CloudComputerStatus | 
   const meta = CLOUD_COMPUTER_PROVIDER_METADATA[provider]
   return status.key === 'saved'
     ? `${meta.shortLabel} · ${cloudComputerSizeSummary(t, status.size, provider)}`
-    : `Add a ${meta.shortLabel} key to use one`
+    : t('cloudComputer.needsProviderKey', 'Add a {{provider}} key to use one', {
+        provider: meta.shortLabel
+      })
 }

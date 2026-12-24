@@ -37385,12 +37385,10 @@
     },
     "key": {
       "label": "Clé Boat",
-      "placeholder": "Collez votre clé Boat",
       "checking": "Vérification…",
       "replace": "Remplacer la clé",
       "add": "Ajouter la clé",
       "cancel": "Annuler",
-      "savedDescription": "Enregistrée sur cet ordinateur, se termine par {{hint}}. Boat vous facture directement.",
       "unreadable": "Votre clé enregistrée ne peut pas être lue sur cet ordinateur. Collez-la à nouveau.",
       "change": "Modifier",
       "remove": "Retirer"
@@ -37400,8 +37398,7 @@
       "default": "Moyen",
       "large": "Grand",
       "xlarge": "Très grand",
-      "label": "Taille",
-      "withPlan": "{{summary}}. Nécessite l’offre Boat à ${{plan}}."
+      "label": "Taille"
     },
     "stop": {
       "label": "Mise en veille après",
@@ -37410,7 +37407,6 @@
     },
     "name": "Ordinateur cloud",
     "sizeSummary": "{{cores}} cœurs, {{memory}} Go, ${{price}} par heure",
-    "needsKey": "Ajoutez une clé Boat pour en utiliser un",
     "needsRemote": "Un ordinateur cloud nécessite un projet avec un dépôt distant Git, comme GitHub. Ajoutez-en un, puis réessayez dans quelques minutes.",
     "github": {
       "label": "Se connecter à GitHub",

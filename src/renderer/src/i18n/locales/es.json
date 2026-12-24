@@ -37385,12 +37385,10 @@
     },
     "key": {
       "label": "Clave de Boat",
-      "placeholder": "Pega tu clave de Boat",
       "checking": "Comprobando…",
       "replace": "Reemplazar clave",
       "add": "Agregar clave",
       "cancel": "Cancelar",
-      "savedDescription": "Guardada en este equipo, termina en {{hint}}. Boat te factura directamente.",
       "unreadable": "Tu clave guardada no se puede leer en este equipo. Pégala de nuevo.",
       "change": "Cambiar",
       "remove": "Quitar"
@@ -37400,8 +37398,7 @@
       "default": "Mediano",
       "large": "Grande",
       "xlarge": "Extragrande",
-      "label": "Tamaño",
-      "withPlan": "{{summary}}. Requiere el plan de ${{plan}} de Boat."
+      "label": "Tamaño"
     },
     "stop": {
       "label": "Suspender después de",
@@ -37410,7 +37407,6 @@
     },
     "name": "Equipo en la nube",
     "sizeSummary": "{{cores}} núcleos, {{memory}} GB, ${{price}} por hora",
-    "needsKey": "Agrega una clave de Boat para usar uno",
     "needsRemote": "Un equipo en la nube necesita un proyecto con un remoto de Git, como GitHub. Agrega uno e inténtalo de nuevo en unos minutos.",
     "github": {
       "label": "Iniciar sesión en GitHub",

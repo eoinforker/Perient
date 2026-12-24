@@ -69,8 +69,14 @@ export function CloudComputerSection(): React.JSX.Element | null {
     const confirmed =
       count === 0 ||
       (await confirm({
-        title: `Remove your ${meta.shortLabel} key?`,
-        description: `${count} cloud computers stay on ${meta.label}. Any that are on may keep costing money, and Ceruden can’t put them to sleep or delete them without the key.`,
+        title: t('cloudComputer.provider.removeTitle', 'Remove your {{provider}} key?', {
+          provider: meta.shortLabel
+        }),
+        description: t(
+          'cloudComputer.provider.removeDescription',
+          '{{count}} cloud computers stay on {{provider}}. Any that are on may keep costing money, and Ceruden can’t put them to sleep or delete them without the key.',
+          { count, provider: meta.label }
+        ),
         confirmLabel: t('cloudComputer.key.remove', 'Remove'),
         confirmVariant: 'destructive'
       }))
@@ -96,15 +102,23 @@ export function CloudComputerSection(): React.JSX.Element | null {
         )}
       >
         <SettingsRow
-          label="Provider"
+          label={t('cloudComputer.provider.label', 'Provider')}
           description={
             meta.hasFreeTier
-              ? `${meta.label} includes a $0 Free tier — no card required.`
-              : `${meta.label} bills you directly on your own account.`
+              ? t(
+                  'cloudComputer.provider.freeTierDescription',
+                  '{{provider}} includes a $0 Free tier — no card required.',
+                  { provider: meta.label }
+                )
+              : t(
+                  'cloudComputer.provider.directBillingDescription',
+                  '{{provider}} bills you directly on your own account.',
+                  { provider: meta.label }
+                )
           }
           control={
             <SettingsSegmentedControl
-              ariaLabel="Cloud computer provider"
+              ariaLabel={t('cloudComputer.provider.ariaLabel', 'Cloud computer provider')}
               value={provider}
               onChange={(nextProvider) => setPreferences({ provider: nextProvider })}
               options={CLOUD_COMPUTER_PROVIDERS.map((id) => {
@@ -134,7 +148,11 @@ export function CloudComputerSection(): React.JSX.Element | null {
               label={meta.keyLabel}
               description={
                 saved
-                  ? `Saved on this computer, ending in ${status.keyHint ?? ''}. ${meta.label} bills you directly.`
+                  ? t(
+                      'cloudComputer.provider.savedKeyDescription',
+                      'Saved on this computer, ending in {{hint}}. {{provider}} bills you directly.',
+                      { hint: status.keyHint ?? '', provider: meta.label }
+                    )
                   : t(
                       'cloudComputer.key.unreadable',
                       'Your saved key can’t be read on this computer. Paste it again.'
@@ -164,7 +182,15 @@ export function CloudComputerSection(): React.JSX.Element | null {
               label={t('cloudComputer.size.label', 'Size')}
               description={
                 spec.minimumPlan > 20
-                  ? `${cloudComputerSizeSummary(t, status.size, provider)}. Needs ${meta.shortLabel}’s $${spec.minimumPlan} plan.`
+                  ? t(
+                      'cloudComputer.provider.sizeWithPlan',
+                      '{{summary}}. Needs {{provider}}’s ${{plan}} plan.',
+                      {
+                        summary: cloudComputerSizeSummary(t, status.size, provider),
+                        provider: meta.shortLabel,
+                        plan: spec.minimumPlan
+                      }
+                    )
                   : cloudComputerSizeSummary(t, status.size, provider)
               }
               control={

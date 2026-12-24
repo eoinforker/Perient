@@ -37392,12 +37392,10 @@
     },
     "key": {
       "label": "Chave do Boat",
-      "placeholder": "Cole sua chave do Boat",
       "checking": "Verificando…",
       "replace": "Substituir chave",
       "add": "Adicionar chave",
       "cancel": "Cancelar",
-      "savedDescription": "Salva neste computador, termina em {{hint}}. O Boat cobra você diretamente.",
       "unreadable": "Sua chave salva não pode ser lida neste computador. Cole-a novamente.",
       "change": "Alterar",
       "remove": "Remover"
@@ -37407,8 +37405,7 @@
       "default": "Médio",
       "large": "Grande",
       "xlarge": "Extragrande",
-      "label": "Tamanho",
-      "withPlan": "{{summary}}. Precisa do plano de ${{plan}} do Boat."
+      "label": "Tamanho"
     },
     "stop": {
       "label": "Suspender após",
@@ -37417,7 +37414,6 @@
     },
     "name": "Computador na nuvem",
     "sizeSummary": "{{cores}} núcleos, {{memory}} GB, ${{price}} por hora",
-    "needsKey": "Adicione uma chave do Boat para usar um",
     "needsRemote": "Um computador na nuvem precisa de um projeto com um remoto Git, como o GitHub. Adicione um e tente novamente em alguns minutos.",
     "github": {
       "label": "Entrar no GitHub",

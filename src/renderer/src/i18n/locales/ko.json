@@ -36738,12 +36738,10 @@
     },
     "key": {
       "label": "Boat 키",
-      "placeholder": "Boat 키 붙여넣기",
       "checking": "확인 중…",
       "replace": "키 교체",
       "add": "키 추가",
       "cancel": "취소",
-      "savedDescription": "이 컴퓨터에 저장됨, 끝자리 {{hint}}. 요금은 Boat에서 직접 청구합니다.",
       "unreadable": "저장된 키를 이 컴퓨터에서 읽을 수 없습니다. 다시 붙여넣으세요.",
       "change": "변경",
       "remove": "제거"
@@ -36753,8 +36751,7 @@
       "default": "중간",
       "large": "크게",
       "xlarge": "아주 크게",
-      "label": "크기",
-      "withPlan": "{{summary}}. Boat의 ${{plan}} 요금제가 필요합니다."
+      "label": "크기"
     },
     "stop": {
       "label": "절전까지",
@@ -36763,7 +36760,6 @@
     },
     "name": "클라우드 컴퓨터",
     "sizeSummary": "{{cores}}코어, {{memory}} GB, 시간당 ${{price}}",
-    "needsKey": "사용하려면 Boat 키를 추가하세요",
     "needsRemote": "클라우드 컴퓨터에는 GitHub 같은 Git 원격이 있는 프로젝트가 필요합니다. 추가한 다음 몇 분 후 다시 시도하세요.",
     "github": {
       "label": "GitHub에 로그인",
