@@ -1,0 +1,45 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ceruden-cloud-control-plane",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "APP_BASE_URL": "https://cloud.ceruden.com",
+    "STARTER_FREE_CREDITS_CENTS": "500",
+    "FREE_CONCURRENT_LIMIT": "3",
+    "PAID_CONCURRENT_LIMIT": "25"
+  },
+  "containers": [
+    {
+      "class_name": "Sandbox",
+      "image": "./Dockerfile",
+      "instance_type": "standard-1",
+      "max_instances": 100
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "Sandbox",
+        "name": "SANDBOX"
+      },
+      {
+        "class_name": "CloudLedger",
+        "name": "LEDGER"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["Sandbox", "CloudLedger"]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import {
   CLOUD_COMPUTER_PROVIDER_METADATA,
   CLOUD_COMPUTER_PROVIDERS,
   DEFAULT_CLOUD_COMPUTER_PROVIDER,
+  NEW_INSTALL_CLOUD_COMPUTER_PROVIDER,
   cloudComputerSpecFor,
   isCloudComputerProvider,
   type CloudComputerProvider,
@@ -16,6 +17,7 @@ export {
   CLOUD_COMPUTER_PROVIDER_METADATA,
   CLOUD_COMPUTER_PROVIDERS,
   DEFAULT_CLOUD_COMPUTER_PROVIDER,
+  NEW_INSTALL_CLOUD_COMPUTER_PROVIDER,
   cloudComputerSpecFor,
   isCloudComputerProvider,
   type CloudComputerProvider,
@@ -58,13 +60,16 @@ export type CloudComputerPreferences = {
   stopAfterHours: CloudComputerStopHours
   /** Copies this computer's GitHub login to each new one, so it can pull and push. */
   shareGitHubSignIn: boolean
+  /** Copies local MCP server configs and Ceruden skills into each new cloud computer. */
+  shareLocalConfig?: boolean
 }
 
 export const DEFAULT_CLOUD_COMPUTER_PREFERENCES: Required<CloudComputerPreferences> = {
   provider: DEFAULT_CLOUD_COMPUTER_PROVIDER,
   size: 'default',
   stopAfterHours: 8,
-  shareGitHubSignIn: false
+  shareGitHubSignIn: false,
+  shareLocalConfig: true
 }
 
 export type CloudComputerProviderKeyStatus = {
@@ -75,9 +80,28 @@ export type CloudComputerProviderKeyStatus = {
   keyProtection: SecretAtRestProtection | null
 }
 
+export type CerudenCloudBillingPack =
+  | 'credits_10'
+  | 'credits_25'
+  | 'credits_50'
+  | 'pro_monthly'
+  | 'team_monthly'
+
+export type CerudenCloudAccountSummary = {
+  userId: string
+  handle: string
+  email: string | null
+  plan: 'free' | 'pro' | 'team'
+  balanceCents: number
+  activeSandboxes: number
+  maxConcurrentSandboxes: number
+  billingEnabled: boolean
+}
+
 export type CloudComputerStatus = Required<CloudComputerPreferences> &
   CloudComputerProviderKeyStatus & {
     providers?: Record<CloudComputerProvider, CloudComputerProviderKeyStatus>
+    managedAccount?: CerudenCloudAccountSummary | null
   }
 
 export type CloudComputerState =
@@ -107,6 +131,8 @@ export type CloudComputer = {
   filesKeptUntil: number | null
   /** This calendar month, from the provider when reported. */
   monthDollars: number | null
+  /** Live HTTPS preview URL when the provider exposes managed previews. */
+  previewUrl?: string | null
   /** Started by Ceruden somewhere else on the same provider account. */
   fromElsewhere: boolean
   failure: EphemeralVmFailure | null
@@ -118,12 +144,15 @@ export type CloudComputerActionResult = { ok: true } | ({ ok: false } & Ephemera
 
 export type CloudComputerKeyResult = { ok: true } | { ok: false; error: string; errorCode?: string }
 
+export type CloudComputerUrlResult = { ok: true; url: string } | { ok: false; error: string }
+
 export function parseCloudComputerPreferences(value: unknown): Required<CloudComputerPreferences> {
   const raw: {
     provider?: unknown
     size?: unknown
     stopAfterHours?: unknown
     shareGitHubSignIn?: unknown
+    shareLocalConfig?: unknown
   } = value && typeof value === 'object' ? value : {}
   return {
     provider: isCloudComputerProvider(raw.provider)
@@ -137,6 +166,7 @@ export function parseCloudComputerPreferences(value: unknown): Required<CloudCom
         ? null
         : (CLOUD_COMPUTER_STOP_HOURS.find((hours) => hours === raw.stopAfterHours) ??
           DEFAULT_CLOUD_COMPUTER_PREFERENCES.stopAfterHours),
-    shareGitHubSignIn: raw.shareGitHubSignIn === true
+    shareGitHubSignIn: raw.shareGitHubSignIn === true,
+    shareLocalConfig: raw.shareLocalConfig !== false
   }
 }

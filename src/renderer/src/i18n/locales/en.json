@@ -36873,10 +36873,31 @@
       "directBillingDescription": "{{provider}} bills you directly on your own account.",
       "ariaLabel": "Cloud computer provider",
       "savedKeyDescription": "Saved on this computer, ending in {{hint}}. {{provider}} bills you directly.",
-      "sizeWithPlan": "{{summary}}. Needs {{provider}}’s ${{plan}} plan."
+      "sizeWithPlan": "{{summary}}. Needs {{provider}}’s ${{plan}} plan.",
+      "managedDescription": "{{provider}} handles hosting, billing, and auto-sleep with 1-click sign-in and $5 starter credits."
     },
     "sizeSummaryFreeTier": "{{cores}} cores, {{memory}} GB · Free tier ($0/mo) or ${{price}}/hr",
-    "needsProviderKey": "Add a {{provider}} key to use one"
+    "needsProviderKey": "Add a {{provider}} key to use one",
+    "managed": {
+      "planTeam": "Team",
+      "planPro": "Pro",
+      "planFree": "Free",
+      "accountSummary": "Signed in as @{{handle}} · {{plan}} plan · {{balance}} credits remaining · {{active}}/{{limit}} active.",
+      "sessionFallback": "Signed in to Ceruden Cloud (session ending in {{hint}}).",
+      "accountLabel": "Ceruden Cloud account",
+      "addCredits": "Add $10 credits",
+      "upgradePro": "Upgrade to Pro",
+      "manageBilling": "Manage billing",
+      "signOut": "Sign out",
+      "openingBrowser": "Opening browser…",
+      "signInButton": "Sign in with GitHub",
+      "hideManualToken": "Hide token input",
+      "pasteTokenOption": "Use a token instead"
+    },
+    "handoff": {
+      "label": "Sync local MCP servers & skills",
+      "description": "Copies your local MCP server configs and Ceruden skills to each new cloud computer so agents pick up where your laptop left off."
+    }
   },
   "landing": {
     "githubSignInSteps": "Press Enter, then follow the steps in your browser. This closes when you’re signed in.",

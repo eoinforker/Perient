@@ -23,11 +23,12 @@ import { SettingsSegmentedControl } from '../../form-controls/SettingsSegmentedC
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
 import { CloudComputerKeyForm } from './CloudComputerKeyForm'
 import { CloudComputerListGroup } from './CloudComputerListGroup'
+import { CloudComputerManagedAccountRow } from './CloudComputerManagedAccountRow'
 import { CloudComputerSetup } from './CloudComputerSetup'
 
 const NEVER = 0
 
-/** A machine per workspace, on the user's selected cloud computer provider. */
+/** A machine per workspace, on Ceruden Cloud (managed) or the user's own cloud provider. */
 export function CloudComputerSection(): React.JSX.Element | null {
   const t = useTranslate()
   const { status, setStatus, refresh } = useCloudComputerStatus()
@@ -47,12 +48,13 @@ export function CloudComputerSection(): React.JSX.Element | null {
     }
   }
   const setPreferences = (change: Partial<CloudComputerPreferences>): void => {
-    const { size, stopAfterHours, shareGitHubSignIn } = status
+    const { size, stopAfterHours, shareGitHubSignIn, shareLocalConfig } = status
     const next: CloudComputerPreferences = {
       provider,
       size,
       stopAfterHours,
       shareGitHubSignIn,
+      shareLocalConfig,
       ...change
     }
     setReplacing(false)
@@ -104,17 +106,23 @@ export function CloudComputerSection(): React.JSX.Element | null {
         <SettingsRow
           label={t('cloudComputer.provider.label', 'Provider')}
           description={
-            meta.hasFreeTier
+            meta.managed
               ? t(
-                  'cloudComputer.provider.freeTierDescription',
-                  '{{provider}} includes a $0 Free tier — no card required.',
+                  'cloudComputer.provider.managedDescription',
+                  '{{provider}} handles hosting, billing, and auto-sleep with 1-click sign-in and $5 starter credits.',
                   { provider: meta.label }
                 )
-              : t(
-                  'cloudComputer.provider.directBillingDescription',
-                  '{{provider}} bills you directly on your own account.',
-                  { provider: meta.label }
-                )
+              : meta.hasFreeTier
+                ? t(
+                    'cloudComputer.provider.freeTierDescription',
+                    '{{provider}} includes a $0 Free tier — no card required.',
+                    { provider: meta.label }
+                  )
+                : t(
+                    'cloudComputer.provider.directBillingDescription',
+                    '{{provider}} bills you directly on your own account.',
+                    { provider: meta.label }
+                  )
           }
           control={
             <SettingsSegmentedControl
@@ -143,41 +151,49 @@ export function CloudComputerSection(): React.JSX.Element | null {
                 />
               </div>
             ) : null}
-            <SettingsRow
-              alignTop={!saved || replacing}
-              label={meta.keyLabel}
-              description={
-                saved
-                  ? t(
-                      'cloudComputer.provider.savedKeyDescription',
-                      'Saved on this computer, ending in {{hint}}. {{provider}} bills you directly.',
-                      { hint: status.keyHint ?? '', provider: meta.label }
-                    )
-                  : t(
-                      'cloudComputer.key.unreadable',
-                      'Your saved key can’t be read on this computer. Paste it again.'
-                    )
-              }
-              control={
-                saved && !replacing ? (
-                  <div className="flex items-center gap-2">
-                    <Button size="sm" variant="outline" onClick={() => setReplacing(true)}>
-                      {t('cloudComputer.key.change', 'Change')}
-                    </Button>
-                    <Button size="sm" variant="ghost" onClick={() => void removeKey()}>
-                      {t('cloudComputer.key.remove', 'Remove')}
-                    </Button>
-                  </div>
-                ) : (
-                  <CloudComputerKeyForm
-                    provider={provider}
-                    replacing={saved}
-                    onSaved={keySaved}
-                    {...(saved ? { onCancel: () => setReplacing(false) } : {})}
-                  />
-                )
-              }
-            />
+            {meta.managed && saved ? (
+              <CloudComputerManagedAccountRow
+                account={status.managedAccount}
+                keyHint={status.keyHint}
+                onSignOut={() => void removeKey()}
+              />
+            ) : (
+              <SettingsRow
+                alignTop={!saved || replacing}
+                label={meta.keyLabel}
+                description={
+                  saved
+                    ? t(
+                        'cloudComputer.provider.savedKeyDescription',
+                        'Saved on this computer, ending in {{hint}}. {{provider}} bills you directly.',
+                        { hint: status.keyHint ?? '', provider: meta.label }
+                      )
+                    : t(
+                        'cloudComputer.key.unreadable',
+                        'Your saved key can’t be read on this computer. Paste it again.'
+                      )
+                }
+                control={
+                  saved && !replacing ? (
+                    <div className="flex items-center gap-2">
+                      <Button size="sm" variant="outline" onClick={() => setReplacing(true)}>
+                        {t('cloudComputer.key.change', 'Change')}
+                      </Button>
+                      <Button size="sm" variant="ghost" onClick={() => void removeKey()}>
+                        {t('cloudComputer.key.remove', 'Remove')}
+                      </Button>
+                    </div>
+                  ) : (
+                    <CloudComputerKeyForm
+                      provider={provider}
+                      replacing={saved}
+                      onSaved={keySaved}
+                      {...(saved ? { onCancel: () => setReplacing(false) } : {})}
+                    />
+                  )
+                }
+              />
+            )}
             <SettingsRow
               label={t('cloudComputer.size.label', 'Size')}
               description={
@@ -239,6 +255,15 @@ export function CloudComputerSection(): React.JSX.Element | null {
               )}
               checked={status.shareGitHubSignIn}
               onChange={() => setPreferences({ shareGitHubSignIn: !status.shareGitHubSignIn })}
+            />
+            <SettingsSwitchRow
+              label={t('cloudComputer.handoff.label', 'Sync local MCP servers & skills')}
+              description={t(
+                'cloudComputer.handoff.description',
+                'Copies your local MCP server configs and Ceruden skills to each new cloud computer so agents pick up where your laptop left off.'
+              )}
+              checked={status.shareLocalConfig}
+              onChange={() => setPreferences({ shareLocalConfig: !status.shareLocalConfig })}
             />
           </>
         )}

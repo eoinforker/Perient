@@ -6,12 +6,15 @@ import {
   isCloudComputerProvider,
   isCloudComputerRecipe,
   parseCloudComputerPreferences,
+  type CerudenCloudAccountSummary,
+  type CerudenCloudBillingPack,
   type CloudComputerActionResult,
   type CloudComputerKeyResult,
   type CloudComputerList,
   type CloudComputerProvider,
   type CloudComputerProviderKeyStatus,
-  type CloudComputerStatus
+  type CloudComputerStatus,
+  type CloudComputerUrlResult
 } from '../../../shared/cloud-computer/cloud-computer'
 import {
   ephemeralVmFailure,
@@ -23,11 +26,13 @@ import {
 } from '../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtime-store'
 import { BoatApiError } from '../../cloud-computer/boat-api-errors'
 import { toFailure } from '../../cloud-computer/boat-recipe-values'
+import { startCerudenCloudSignIn } from '../../cloud-computer/ceruden-cloud-auth'
 import type {
   CloudComputerAccount,
   ProviderComputer
 } from '../../cloud-computer/cloud-computer-account'
 import {
+  cerudenCloudClient,
   createCloudComputerAccount,
   verifyCloudComputerProviderKey
 } from '../../cloud-computer/cloud-computer-driver'
@@ -46,6 +51,18 @@ import {
 } from '../../cloud-computer/provider-key-store'
 import { cleanupOwnedEphemeralVmRuntime } from '../../ephemeral-vm/owned-runtime-cleanup'
 
+const BILLING_PACKS: readonly CerudenCloudBillingPack[] = [
+  'credits_10',
+  'credits_25',
+  'credits_50',
+  'pro_monthly',
+  'team_monthly'
+]
+
+function isBillingPack(value: unknown): value is CerudenCloudBillingPack {
+  return typeof value === 'string' && BILLING_PACKS.some((pack) => pack === value)
+}
+
 async function readProviderKeyStatus(
   provider: CloudComputerProvider
 ): Promise<CloudComputerProviderKeyStatus> {
@@ -62,6 +79,19 @@ async function readProviderKeyStatus(
   }
 }
 
+async function readManagedAccountSummary(): Promise<CerudenCloudAccountSummary | null> {
+  try {
+    const key = await readProviderKey('ceruden-cloud')
+    if (!key) {
+      return null
+    }
+    const client = cerudenCloudClient(key)
+    return client ? await client.me() : null
+  } catch {
+    return null
+  }
+}
+
 async function readStatus(): Promise<CloudComputerStatus> {
   const preferences = await readCloudComputerPreferences(app.getPath('userData'))
   const entries = await Promise.all(
@@ -70,15 +100,19 @@ async function readStatus(): Promise<CloudComputerStatus> {
     )
   )
   const providers: Record<CloudComputerProvider, CloudComputerProviderKeyStatus> = {
-    instabox: entries[0][1],
-    boat: entries[1][1],
-    exe: entries[2][1],
-    cloudflare: entries[3][1]
+    'ceruden-cloud': entries[0][1],
+    instabox: entries[1][1],
+    boat: entries[2][1],
+    exe: entries[3][1],
+    cloudflare: entries[4][1]
   }
+  const managedAccount =
+    providers['ceruden-cloud'].key === 'saved' ? await readManagedAccountSummary() : null
   return {
     ...preferences,
     ...providers[preferences.provider],
-    providers
+    providers,
+    managedAccount
   }
 }
 
@@ -195,6 +229,35 @@ async function forgetComputer(store: Store, runtimeId: unknown): Promise<void> {
   await cleanupOwnedEphemeralVmRuntime(store, userDataPath, record.id)
 }
 
+async function createManagedCheckoutUrl(pack: unknown): Promise<CloudComputerUrlResult> {
+  if (!isBillingPack(pack)) {
+    return { ok: false, error: 'Unknown Ceruden Cloud credit pack or plan.' }
+  }
+  try {
+    const key = await readProviderKey('ceruden-cloud')
+    const client = key ? cerudenCloudClient(key) : null
+    if (!client) {
+      return { ok: false, error: 'Sign in to Ceruden Cloud first.' }
+    }
+    return { ok: true, url: await client.createCheckout(pack) }
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error) }
+  }
+}
+
+async function createManagedBillingPortalUrl(): Promise<CloudComputerUrlResult> {
+  try {
+    const key = await readProviderKey('ceruden-cloud')
+    const client = key ? cerudenCloudClient(key) : null
+    if (!client) {
+      return { ok: false, error: 'Sign in to Ceruden Cloud first.' }
+    }
+    return { ok: true, url: await client.createBillingPortal() }
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error) }
+  }
+}
+
 export function registerCloudComputerHandlers(store: Store, ipc: IpcHandleRegistrar): void {
   ipc.handle('cloudComputer:list', () => listComputers())
   ipc.handle('cloudComputer:sleep', (_event, args: { machineId?: unknown; provider?: unknown }) =>
@@ -207,6 +270,14 @@ export function registerCloudComputerHandlers(store: Store, ipc: IpcHandleRegist
     forgetComputer(store, args?.runtimeId)
   )
   ipc.handle('cloudComputer:status', () => readStatus())
+  ipc.handle('cloudComputer:startSignIn', (): CloudComputerUrlResult => {
+    const { signInUrl } = startCerudenCloudSignIn()
+    return { ok: true, url: signInUrl }
+  })
+  ipc.handle('cloudComputer:createCheckout', (_event, args?: { pack?: unknown }) =>
+    createManagedCheckoutUrl(args?.pack)
+  )
+  ipc.handle('cloudComputer:createBillingPortal', () => createManagedBillingPortalUrl())
   ipc.handle(
     'cloudComputer:saveKey',
     async (_event, args: { key?: unknown; provider?: unknown }) => {
