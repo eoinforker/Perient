@@ -4,10 +4,25 @@ The service behind Ceruden Cloud: people sign in with GitHub, pay for a plan, an
 
 | Plan  | Price       | Hours a month | On at once |
 | ----- | ----------- | ------------- | ---------- |
-| Cloud | $12 a month | 100           | 2          |
-| Pro   | $29 a month | 300           | 5          |
+| Cloud | $12 a month | 200           | 2          |
+| Pro   | $29 a month | 500           | 5          |
 
 Hours count at the medium size (4 cores, 8 GB). Small counts half and large counts double. Hours are set aside before a computer turns on, so an account can't run past its plan.
+
+## Why every plan makes money
+
+Boat charges us $0.036 an hour for the medium size, so the most a customer can cost is fixed by their hours. This is what's left of one month if they use all of them:
+
+| Plan  | Computers | Left after a 2.9% + $0.30 card fee | Left if 20% tax comes out of the price and the card is foreign |
+| ----- | --------- | ---------------------------------- | -------------------------------------------------------------- |
+| Cloud | $7.20     | $4.15                              | $1.89                                                          |
+| Pro   | $18.00    | $9.86                              | $4.39                                                          |
+
+- Boat includes a number of starts a day and charges for more. The first ten in a day are free to a customer, each one after that uses an hour, and twenty is the most.
+- New sign-ups pause when our Boat plan has no starts to spare: 16 customers on the $20 plan, 77 on $100, 117 on $250 and 666 on $500. After moving up, change `BOAT_STARTS_PER_DAY` to match.
+- `test/plans.test.mjs` fails if a change to prices or hours would lose money.
+
+The fixed costs are the $20 Boat plan, which comes back as computer time, and $5 for Cloudflare. A refund or a disputed payment can still lose money.
 
 ## How someone starts
 
@@ -21,7 +36,7 @@ Nobody gets a session before they have paid. Someone who already pays goes strai
 
 1. Boat: create an account and an API key. The $20 plan covers small and medium. For large, move to the $100 plan and add `large` to `SIZES` in `wrangler.jsonc`.
 2. GitHub: create an OAuth app with the callback `https://cloud.ceruden.com/auth/github/callback`.
-3. Stripe: create two monthly prices, $12 and $29, and put their ids in `wrangler.jsonc` as `STRIPE_PRICE_CLOUD` and `STRIPE_PRICE_PRO`. Add a webhook to `https://cloud.ceruden.com/v1/billing/webhook` for `customer.subscription.created`, `customer.subscription.updated` and `customer.subscription.deleted`. In the customer portal, turn on cancelling and switching between the two prices.
+3. Stripe: create two monthly prices, $12 and $29, and put their ids in `wrangler.jsonc` as `STRIPE_PRICE_CLOUD` and `STRIPE_PRICE_PRO`. Add a webhook to `https://cloud.ceruden.com/v1/billing/webhook` for `customer.subscription.created`, `customer.subscription.updated` and `customer.subscription.deleted`. In the customer portal, turn on cancelling at the end of the period. Allow moving up to Pro, but not down before the period ends, or someone could use Pro's hours and be paid back for them.
 4. Save the secrets and deploy:
 
    ```bash
@@ -38,7 +53,11 @@ Nobody gets a session before they have paid. Someone who already pays goes strai
 
 ## Every five minutes
 
-A timer compares our books with Boat's list. It adds up hours, and stops any computer whose time or plan has ended. Stopping keeps the files, which Boat holds for at least 14 days.
+A timer compares our books with Boat's list. It adds up hours, and stops any computer whose time or plan has ended.
+
+It also asks each computer whether anything happened in the last half hour: a terminal was used, a file changed or the processor was busy. If nothing did, the computer goes to sleep. If something did, it gets more time, so long jobs aren't cut off while hours last. The answer is one word, and nothing else is read.
+
+Boat keeps a sleeping computer's files for at least 14 days. We wake each one for a moment every 11 days, which starts that time again, until 30 days after its owner's plan ends.
 
 ## Test
 

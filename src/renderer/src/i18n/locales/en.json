@@ -36794,8 +36794,7 @@
       "label": "Sleep after",
       "about": "A safety net for your bill, counted from when it starts, even if an agent is working. Opening the workspace wakes it. Boat keeps a sleeping computer’s files for at least 14 days, so push work you want to keep. On Boat’s trial it’s always 2 hours.",
       "never": "Never",
-      "hours": "{{hours}} hours",
-      "managedAbout": "Saves your hours. Counted from when it starts, even if an agent is working, and never longer than 24 hours. Opening the workspace wakes it. Files are kept for at least 14 days while it sleeps, so push work you want to keep."
+      "hours": "{{hours}} hours"
     },
     "name": "Cloud computer",
     "sizeSummary": "{{cores}} cores, {{memory}} GB, ${{price}} an hour",
@@ -36882,11 +36881,11 @@
       "signInButton": "Sign in with GitHub",
       "hideManualToken": "Hide token input",
       "pasteTokenOption": "Use a token instead",
-      "hoursSummary": "Signed in as @{{handle}}. {{left}} of {{included}} hours left until {{date}}, with {{on}} of {{maxOn}} computers on.",
       "pickPlan": "Signed in as @{{handle}}. Pick a plan to start a computer.",
       "notOpenYet": "Signed in as @{{handle}}. Ceruden Cloud isn’t open to this account yet.",
       "signInFrom": "Sign in with GitHub, from $12 a month",
-      "choosePlan": "Pick a plan"
+      "choosePlan": "Pick a plan",
+      "workingHours": "Signed in as @{{handle}}. {{left}} of {{included}} working hours left until {{date}}, with {{on}} of {{maxOn}} computers on."
     },
     "handoff": {
       "label": "Sync local MCP servers & skills",

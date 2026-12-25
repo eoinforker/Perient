@@ -223,17 +223,10 @@ export function CloudComputerSection(): React.JSX.Element | null {
             {meta.hasOwnSleepRules ? null : (
               <SettingsRow
                 label={t('cloudComputer.stop.label', 'Sleep after')}
-                description={
-                  meta.managed
-                    ? t(
-                        'cloudComputer.stop.managedAbout',
-                        'Saves your hours. Counted from when it starts, even if an agent is working, and never longer than 24 hours. Opening the workspace wakes it. Files are kept for at least 14 days while it sleeps, so push work you want to keep.'
-                      )
-                    : t(
-                        'cloudComputer.stop.about',
-                        'A safety net for your bill, counted from when it starts, even if an agent is working. Opening the workspace wakes it. Boat keeps a sleeping computer’s files for at least 14 days, so push work you want to keep. On Boat’s trial it’s always 2 hours.'
-                      )
-                }
+                description={t(
+                  'cloudComputer.stop.about',
+                  'A safety net for your bill, counted from when it starts, even if an agent is working. Opening the workspace wakes it. Boat keeps a sleeping computer’s files for at least 14 days, so push work you want to keep. On Boat’s trial it’s always 2 hours.'
+                )}
                 control={
                   <SettingsSegmentedControl
                     ariaLabel={t('cloudComputer.stop.label', 'Sleep after')}

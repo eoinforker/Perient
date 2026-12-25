@@ -1,19 +1,20 @@
 // Ceruden Cloud: signs people in, sells hours, and stands between the app and the computers at Boat.
 import { authenticate, bearerToken, finishGitHubSignIn, startGitHubSignIn } from './auth'
 import { createPortal, handlePlans, handleStripeEvent } from './billing'
-import { handleComputers, reconcileComputers } from './computers'
+import { handleComputers } from './computers'
 import { ledgerOf, maySubscribe, type Env } from './env'
 import { errorResponse, jsonResponse } from './http'
 import { CloudLedger } from './ledger'
 import type { Account } from './ledger-rows'
 import { renderBillingClosedPage } from './pages'
 import { PLANS } from './plans'
+import { keepUp } from './upkeep'
 
 export { CloudLedger }
 
 export default {
   async scheduled(_controller: ScheduledController, env: Env): Promise<void> {
-    await reconcileComputers(env)
+    await keepUp(env)
   },
 
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -75,6 +76,6 @@ async function showAccount(account: Account, env: Env): Promise<Response> {
     renewsAt: account.plan ? account.periodEnd : null,
     on,
     maxOn: plan?.maxOn ?? 0,
-    canSubscribe: maySubscribe(env, account)
+    canSubscribe: await maySubscribe(env, account)
   })
 }

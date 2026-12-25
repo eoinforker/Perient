@@ -66,8 +66,8 @@ export function CloudComputerManagedAccountRow({
       )
     : account.plan
       ? t(
-          'cloudComputer.managed.hoursSummary',
-          'Signed in as @{{handle}}. {{left}} of {{included}} hours left until {{date}}, with {{on}} of {{maxOn}} computers on.',
+          'cloudComputer.managed.workingHours',
+          'Signed in as @{{handle}}. {{left}} of {{included}} working hours left until {{date}}, with {{on}} of {{maxOn}} computers on.',
           {
             handle: account.handle,
             left: hours(Math.max(0, account.includedHours - account.usedHours)),

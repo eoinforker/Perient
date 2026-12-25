@@ -6,11 +6,13 @@ Not published. Read these, change what you want, then add them to `cloud/apps/we
 
 Cloud and Pro are paid by card, in advance, each month. They renew until you cancel, and you can cancel at any time in Manage billing. After you cancel, your plan runs to the end of the month you paid for. Unused hours don't carry over.
 
-When your hours run out, your computers go to sleep. We never charge extra for more.
+Hours count only while a computer is on. It goes to sleep about half an hour after your agents finish. When your hours run out, your computers sleep until your next month starts. We never charge extra for more.
+
+You can start a computer 10 times a day. Each start after that uses one hour, up to 20 starts a day.
 
 ## Your computers
 
-Boat runs the computers for us, so what you put on one is stored with them. A sleeping computer keeps its files for at least 14 days, and may lose them after that. Push work you want to keep.
+Boat runs the computers for us, so what you put on one is stored with them. A sleeping computer keeps its files for as long as your plan runs, and for 30 days after it ends. No storage is perfect, so push work you want to keep. Cloud keeps up to 10 computers, and Pro up to 25.
 
 You're responsible for what runs on your computers and for anyone you let in.
 

@@ -1,16 +1,15 @@
 // The part of Boat's API the app uses, answered only for computers the caller owns and hours they have.
+import { callBoat, isOffState, OWNER_LABEL, readList, REQUEST_LABEL } from './boat'
 import { ledgerOf, type Env } from './env'
 import { errorResponse, jsonResponse, readJsonBody, readRecord, readString } from './http'
 import type { StartRefusal, StartResult } from './ledger'
 import type { Account } from './ledger-rows'
 import { sizeOf } from './plans'
 
-const OWNER_LABEL = 'ceruden-cloud-user'
 /** The labels the app may set; anything else could pose as ours. */
 const APP_LABELS = ['ceruden', 'ceruden-install']
-const REQUEST_LABEL = 'ceruden'
-/** Any state we don't know counts as on: a computer left running costs more than one stopped twice. */
-const OFF_STATES = new Set(['archived', 'archiving', 'cancelled', 'error'])
+/** Keeps our logins off the computer, and leaves the ones its owner added. */
+export const NO_LOGINS_ON_WAKE = { noEnv: true, keepFiles: true }
 const SHOWN_FIELDS = [
   'id',
   'state',
@@ -28,6 +27,10 @@ const REFUSALS: Record<StartRefusal, [number, string]> = {
   no_plan: [402, 'You need a Ceruden Cloud plan to start a computer.'],
   out_of_hours: [402, 'You’ve used or set aside all of this month’s hours.'],
   limit_reached: [429, 'Your plan has as many computers on as it allows. Put one to sleep first.'],
+  too_many_kept: [
+    429,
+    'You have as many computers as your plan keeps, counting sleeping ones. Delete one first.'
+  ],
   rate_limited: [429, 'You’ve started a lot of computers today. Try again tomorrow.'],
   gone: [404, 'That computer no longer exists.']
 }
@@ -61,7 +64,7 @@ export async function handleComputers(
   const id = match[1]
   switch (`${request.method} ${match[2] ?? ''}`.trim()) {
     case 'GET':
-      return showComputer(await callBoat(env, `/sandboxes/${id}`))
+      return showComputer(await callBoat(env, `/sandboxes/${id}`), computer.isOn)
     case 'PATCH':
       return turnOn(request, account, env, id, 'PATCH', '')
     case 'POST resume':
@@ -127,6 +130,8 @@ async function createComputer(request: Request, account: Account, env: Env): Pro
     {
       type: size,
       ttlSeconds: reserved.ttlSeconds,
+      // Without this Boat copies our own logins and keys onto the customer's computer.
+      noEnv: true,
       labels: { ...labels, [REQUEST_LABEL]: requestKey, [OWNER_LABEL]: account.id },
       ...(readString(body, 'name') ? { name: readString(body, 'name').slice(0, 60) } : {})
     },
@@ -159,7 +164,8 @@ async function turnOn(
     return refuse(reserved.reason)
   }
   const response = await callBoat(env, `/sandboxes/${id}${action}`, method, {
-    ttlSeconds: reserved.ttlSeconds
+    ttlSeconds: reserved.ttlSeconds,
+    ...(action ? NO_LOGINS_ON_WAKE : {})
   })
   if (action && response.status >= 400 && response.status < 500) {
     await ledger.markOff(id)
@@ -194,62 +200,6 @@ async function listComputers(url: URL, account: Account, env: Env): Promise<Resp
   })
 }
 
-/** Runs every five minutes: settles hours and stops whatever should no longer be on. */
-export async function reconcileComputers(env: Env): Promise<void> {
-  if (!env.BOAT_API_KEY) {
-    return
-  }
-  const seen: { id: string; userId: string; requestKey: string; isOn: boolean }[] = []
-  const seenAt = Date.now()
-  let cursor = ''
-  do {
-    const query = new URLSearchParams({ limit: '200', ...(cursor ? { cursor } : {}) })
-    const response = await callBoat(env, `/sandboxes?${query}`)
-    if (!response.ok) {
-      throw new Error(`Boat list failed with ${response.status}`)
-    }
-    const body = await readJsonBody(response)
-    for (const sandbox of readList(body.sandboxes)) {
-      const labels = readRecord(sandbox.labels)
-      const userId = readString(labels, OWNER_LABEL)
-      if (userId) {
-        seen.push({
-          id: readString(sandbox, 'id'),
-          userId,
-          requestKey: readString(labels, REQUEST_LABEL),
-          isOn: !OFF_STATES.has(readString(sandbox, 'state'))
-        })
-      }
-    }
-    cursor = readString(readRecord(body.pageInfo), 'nextCursor')
-  } while (cursor)
-  const toStop = await ledgerOf(env).reconcile(seen, seenAt)
-  await Promise.allSettled(
-    toStop.map((id) => callBoat(env, `/sandboxes/${id}/stop`, 'POST', { exact: true }))
-  )
-}
-
-function callBoat(
-  env: Env,
-  path: string,
-  method = 'GET',
-  body?: unknown,
-  headers: Record<string, string> = {}
-): Promise<Response> {
-  if (!env.BOAT_API_KEY) {
-    return Promise.resolve(errorResponse(503, 'not_open', 'Ceruden Cloud isn’t open yet.'))
-  }
-  return fetch(`${env.BOAT_API_BASE}${path}`, {
-    method,
-    headers: {
-      authorization: `Bearer ${env.BOAT_API_KEY}`,
-      ...(body === undefined ? {} : { 'content-type': 'application/json' }),
-      ...headers
-    },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) })
-  })
-}
-
 async function afterBoat(call: Promise<Response>, onSuccess: () => unknown): Promise<Response> {
   const response = await call
   if (response.ok) {
@@ -277,20 +227,20 @@ async function relay(response: Response): Promise<Response> {
   })
 }
 
-async function showComputer(response: Response): Promise<Response> {
-  return response.ok
-    ? jsonResponse({ sandbox: shown(readRecord((await readJsonBody(response)).sandbox)) })
-    : relay(response)
+/** One that is off in our books but still on at Boat is about to stop, so the app waits before waking it. */
+async function showComputer(response: Response, isOn = true): Promise<Response> {
+  if (!response.ok) {
+    return relay(response)
+  }
+  const sandbox = shown(readRecord((await readJsonBody(response)).sandbox))
+  const isStopping = !isOn && !isOffState(readString(sandbox, 'state'))
+  return jsonResponse({ sandbox: isStopping ? { ...sandbox, state: 'archiving' } : sandbox })
 }
 
 /** Leaves out what we pay Boat, and the label that names the owner. */
 function shown(sandbox: Record<string, unknown>): Record<string, unknown> {
   const { [OWNER_LABEL]: _owner, ...labels } = readRecord(sandbox.labels)
   return { ...Object.fromEntries(SHOWN_FIELDS.map((key) => [key, sandbox[key] ?? null])), labels }
-}
-
-function readList(value: unknown): Record<string, unknown>[] {
-  return Array.isArray(value) ? value.map(readRecord) : []
 }
 
 function readSeconds(value: unknown): number | null {

@@ -2,6 +2,8 @@ import { AccountStore } from './accounts'
 import { toComputer, type Computer } from './ledger-rows'
 import {
   allowedOnSeconds,
+  EXTRA_START_SECONDS,
+  FREE_STARTS_PER_DAY,
   MAX_STARTS_PER_DAY,
   PLANS,
   secondsUsed,
@@ -12,8 +14,21 @@ import {
 const DAY_MS = 24 * 3600_000
 /** How long Boat may take to show a change we just asked for. */
 const SETTLING_MS = 2 * 60_000
+const IDLE_MS = 30 * 60_000
+/** Ask for more time when less than this is left. */
+const LOW_TIME_MS = 60 * 60_000
+/** Boat may delete a disk 14 days after it last slept. */
+const REFRESH_AFTER_MS = 11 * DAY_MS
+/** How long files are kept once a plan ends. */
+const KEPT_AFTER_PLAN_MS = 30 * DAY_MS
 
-export type StartRefusal = 'no_plan' | 'out_of_hours' | 'limit_reached' | 'rate_limited' | 'gone'
+export type StartRefusal =
+  | 'no_plan'
+  | 'out_of_hours'
+  | 'limit_reached'
+  | 'too_many_kept'
+  | 'rate_limited'
+  | 'gone'
 export type StartResult = { ok: true; ttlSeconds: number } | { ok: false; reason: StartRefusal }
 
 /** Accounts, sessions and hours. One Durable Object, so every check and write happens in order. */
@@ -79,6 +94,10 @@ export class CloudLedger extends AccountStore {
       const { boatId, meteredAt, stopsAt } = toComputer(row)
       return { ok: true, ttlSeconds: (stopsAt - meteredAt) / 1000, boatId }
     }
+    const plan = this.account(userId)?.plan
+    if (plan && this.computers(userId).length >= PLANS[plan].maxKept) {
+      return { ok: false, reason: 'too_many_kept' }
+    }
     const allowed = this.allow(userId, size, requestedSeconds, now)
     if (allowed.ok) {
       this.sql(
@@ -133,7 +152,8 @@ export class CloudLedger extends AccountStore {
 
   markOff(boatId: string): void {
     const [row] = this.sql('SELECT * FROM computers WHERE boat_id = ?', boatId)
-    if (row) {
+    // Marking it off again would keep pushing back the date its disk needs renewing.
+    if (row && toComputer(row).isOn) {
       this.settle(toComputer(row), Date.now())
       this.sql(
         'UPDATE computers SET is_on = 0, changed_at = ? WHERE boat_id = ?',
@@ -182,6 +202,44 @@ export class CloudLedger extends AccountStore {
     return toStop
   }
 
+  /** Which computers to look at for signs of work, and which sleeping disks need their time renewed. */
+  upkeep(): {
+    toCheck: { id: string; userId: string; changedAt: number; needsTime: boolean }[]
+    toRefresh: string[]
+  } {
+    const now = Date.now()
+    const toCheck = this.sql(
+      'SELECT * FROM computers WHERE is_on = 1 AND boat_id IS NOT NULL AND stops_at > ? AND changed_at < ?',
+      now,
+      now - IDLE_MS
+    )
+      .map(toComputer)
+      .map(({ boatId, userId, changedAt, stopsAt }) => ({
+        id: String(boatId),
+        userId,
+        changedAt,
+        needsTime: stopsAt - now < LOW_TIME_MS
+      }))
+    const toRefresh = this.sql(
+      `UPDATE computers SET changed_at = ? WHERE is_on = 0 AND boat_id IS NOT NULL AND changed_at < ?
+       AND user_id IN (SELECT id FROM users WHERE period_end > ?) RETURNING boat_id`,
+      now,
+      now - REFRESH_AFTER_MS,
+      now - KEPT_AFTER_PLAN_MS
+    ).map((row) => String(row.boat_id))
+    return { toCheck, toRefresh }
+  }
+
+  /** False when its owner did something with it while it was being checked. */
+  sleepUnlessChanged(boatId: string, changedAt: number): boolean {
+    const [row] = this.sql('SELECT * FROM computers WHERE boat_id = ?', boatId)
+    if (!row || toComputer(row).changedAt !== changedAt) {
+      return false
+    }
+    this.markOff(boatId)
+    return true
+  }
+
   private allow(
     userId: string,
     size: Size,
@@ -227,7 +285,15 @@ export class CloudLedger extends AccountStore {
       day,
       userId
     )
-    return Number(row?.starts) <= MAX_STARTS_PER_DAY
+    const starts = Number(row?.starts)
+    if (starts > FREE_STARTS_PER_DAY && starts <= MAX_STARTS_PER_DAY) {
+      this.sql(
+        'UPDATE users SET used_seconds = used_seconds + ? WHERE id = ?',
+        EXTRA_START_SECONDS,
+        userId
+      )
+    }
+    return starts <= MAX_STARTS_PER_DAY
   }
 
   private settleAll(userId: string, now: number): void {

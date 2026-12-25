@@ -48,7 +48,7 @@ export async function handlePlans(url: URL, env: Env): Promise<Response> {
     return renderPlansPage(link, account.handle)
   }
   const price = isPlanId(step) ? priceOf(env, step) : undefined
-  if (!price || !maySubscribe(env, account)) {
+  if (!price || !(await maySubscribe(env, account))) {
     return renderNotOpenPage(account.handle)
   }
   const session = await callStripe(

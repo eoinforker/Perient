@@ -1,7 +1,7 @@
 // What each plan includes, and how sizes use up its hours. No Workers imports, so it can be tested alone.
 export const PLANS = {
-  cloud: { includedSeconds: 100 * 3600, maxOn: 2 },
-  pro: { includedSeconds: 300 * 3600, maxOn: 5 }
+  cloud: { dollars: 12, includedSeconds: 200 * 3600, maxOn: 2, maxKept: 10 },
+  pro: { dollars: 29, includedSeconds: 500 * 3600, maxOn: 5, maxKept: 25 }
 } as const
 export type PlanId = keyof typeof PLANS
 
@@ -9,10 +9,20 @@ export type PlanId = keyof typeof PLANS
 export const SIZE_WEIGHTS = { small: 0.5, default: 1, large: 2 } as const
 export type Size = keyof typeof SIZE_WEIGHTS
 
-export const MAX_ON_SECONDS = 24 * 3600
+/** A computer with work to do gets more time before this runs out; one we lose track of stops by itself. */
+export const MAX_ON_SECONDS = 4 * 3600
 export const MIN_ON_SECONDS = 5 * 60
-/** Boat charges for extra starts, so one account can't use them all. */
-export const MAX_STARTS_PER_DAY = 40
+export const FREE_STARTS_PER_DAY = 10
+export const MAX_STARTS_PER_DAY = 20
+/** Boat charges us for starts above our plan's share, so a day's extra starts are paid for in hours. */
+export const EXTRA_START_SECONDS = 3600
+/** Boat starts kept free per customer: the ten above, and the odd one that keeps a sleeping disk alive. */
+const STARTS_SET_ASIDE = 12
+
+/** New sign-ups wait beyond this, so we never sell more starts than our Boat plan includes. */
+export function maxCustomers(boatStartsPerDay: number): number {
+  return Math.floor(boatStartsPerDay / STARTS_SET_ASIDE)
+}
 
 export function isPlanId(value: unknown): value is PlanId {
   return value === 'cloud' || value === 'pro'

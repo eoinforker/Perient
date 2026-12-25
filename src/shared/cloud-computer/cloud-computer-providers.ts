@@ -64,6 +64,7 @@ export const CLOUD_COMPUTER_PROVIDER_METADATA: Record<
     label: 'Ceruden Cloud',
     shortLabel: 'Ceruden Cloud',
     managed: true,
+    hasOwnSleepRules: true,
     hasFreeTier: false,
     sizes: ['small', 'default'],
     keyLabel: 'Ceruden Cloud session',
@@ -71,15 +72,15 @@ export const CLOUD_COMPUTER_PROVIDER_METADATA: Record<
     dashboardUrl: 'https://cloud.ceruden.com',
     dashboardButtonLabel: 'Sign in with GitHub',
     costSummary:
-      'We run the computer for you. Cloud is $12 a month for 100 hours, and Pro is $29 for 300. A small computer uses half an hour for every hour it’s on.',
+      'We run the computer for you. It sleeps half an hour after your agents finish, and wakes when you open the workspace. Cloud is $12 a month for up to 200 working hours, and Pro is $29 for 500. A small computer uses half.',
     setupTitle: 'Sign in to Ceruden Cloud',
     setupDescription:
-      'Sign in with GitHub and pick a plan in your browser. Ceruden opens again when you’ve paid. Computers stop when your hours run out, so there’s never an extra charge.',
+      'Sign in with GitHub and pick a plan in your browser. Ceruden opens again when you’ve paid. There’s never an extra charge.',
     pasteDescription:
       'Prefer pasting a token from a self-hosted control plane? Paste `cer_…` or `https://your-host|cer_…` below.',
     specs: {
-      small: { vcpu: 2, memoryGB: 4, dollarsPerHour: '0.06', minimumPlan: 12 },
-      default: { vcpu: 4, memoryGB: 8, dollarsPerHour: '0.12', minimumPlan: 12 },
+      small: { vcpu: 2, memoryGB: 4, dollarsPerHour: '0.03', minimumPlan: 12 },
+      default: { vcpu: 4, memoryGB: 8, dollarsPerHour: '0.06', minimumPlan: 12 },
       large: { vcpu: 8, memoryGB: 16, dollarsPerHour: '0.20', minimumPlan: 0 },
       xlarge: { vcpu: 16, memoryGB: 32, dollarsPerHour: '0.40', minimumPlan: 20 }
     }

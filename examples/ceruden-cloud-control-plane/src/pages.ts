@@ -29,13 +29,14 @@ export function renderSignedInPage(deepLink: string): Response {
 }
 
 export function renderPlansPage(link: string, handle: string): Response {
-  const card = (id: PlanId, name: string, dollars: number): string => {
-    const { includedSeconds, maxOn } = PLANS[id]
-    return `<section class="plan"><h2>${name}</h2><p class="price">$${dollars}<span> a month</span></p><ul><li>${includedSeconds / 3600} hours on 4 cores and 8 GB</li><li>${maxOn} computers on at once</li><li>Small computers use half the hours</li></ul><a class="button" href="/plans/${link}/${id}">Choose ${name}</a></section>`
+  const card = (id: PlanId, name: string): string => {
+    const { dollars, includedSeconds, maxOn } = PLANS[id]
+    const hours = includedSeconds / 3600
+    return `<section class="plan"><h2>${name}</h2><p class="price">$${dollars}<span> a month</span></p><ul><li>${hours} working hours on 4 cores and 8 GB, or ${(hours * 2).toLocaleString('en-US')} on 2 cores and 4 GB</li><li>Sleeps half an hour after your agents finish</li><li>${maxOn} computers working at once</li><li>Use it for work</li></ul><a class="button" href="/plans/${link}/${id}">Choose ${name}</a></section>`
   }
   return page(
     'Pick a plan to start your computer',
-    `<p>Signed in as @${escapeText(handle)}. Bring your own Claude or ChatGPT plan. There’s never an extra charge: computers stop when your hours run out.</p><div class="plans">${card('cloud', 'Cloud', 12)}${card('pro', 'Pro', 29)}</div><p class="small">Paid by card through Stripe. It renews each month until you cancel.</p>`
+    `<p>Signed in as @${escapeText(handle)}. Bring your own Claude or ChatGPT plan. Never an extra charge: if your hours run out, your computers sleep until the next month.</p><div class="plans">${card('cloud', 'Cloud')}${card('pro', 'Pro')}</div><p class="small">Paid by card through Stripe. It renews each month until you cancel.</p>`
   )
 }
 

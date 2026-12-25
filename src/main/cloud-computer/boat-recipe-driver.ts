@@ -94,7 +94,7 @@ export class BoatRecipeDriver implements EnvironmentRecipeDriver {
       try {
         log.write('Starting a cloud computer')
         await this.deps.accounts.remember(instanceId, accountId)
-        const ttlSeconds = ttlSecondsOf(preferences)
+        const ttlSeconds = ttlSecondsOf(preferences, this.deps.provider)
         mayExist = true
         created = await client.create({
           size: preferences.size,
@@ -173,7 +173,7 @@ export class BoatRecipeDriver implements EnvironmentRecipeDriver {
       const client = await this.requireClient()
       const id = sandboxIdOf(args.recipeResult)
       const projectRoot = projectRootOf(args.recipeResult)
-      const ttlSeconds = ttlSecondsOf(await this.deps.preferences())
+      const ttlSeconds = ttlSecondsOf(await this.deps.preferences(), this.deps.provider)
       const sandbox = await getSandbox(client, id, signal)
       log.write('Waking the cloud computer')
       if (READY_STATES.has(sandbox.state)) {

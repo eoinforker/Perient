@@ -12,12 +12,21 @@ import {
   type EphemeralVmFailureCode
 } from '../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-failure-copy'
 import type { EphemeralVmRecipeResult } from '../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipes'
-import type { CloudComputerPreferences } from '../../shared/cloud-computer/cloud-computer'
+import type {
+  CloudComputerPreferences,
+  CloudComputerProvider
+} from '../../shared/cloud-computer/cloud-computer'
 import { BoatApiError } from './boat-api-errors'
 import { ProjectCopyError } from './cloud-computer-project-copy'
 
-export function ttlSecondsOf(preferences: CloudComputerPreferences): number | null {
-  return preferences.stopAfterHours === null ? null : preferences.stopAfterHours * 3600
+/** Ceruden Cloud sleeps a computer once its agents finish, so it needs no timer from here. */
+export function ttlSecondsOf(
+  preferences: CloudComputerPreferences,
+  provider?: CloudComputerProvider
+): number | null {
+  return preferences.stopAfterHours === null || provider === 'ceruden-cloud'
+    ? null
+    : preferences.stopAfterHours * 3600
 }
 
 export function machineName(context: EphemeralVmRecipeContext): string {

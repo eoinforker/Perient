@@ -108,6 +108,14 @@ export class AccountStore extends DurableObject {
     return { token, desktopState: String(row.desktop_state) }
   }
 
+  customerCount(): number {
+    const [row] = this.sql(
+      'SELECT COUNT(*) AS total FROM users WHERE plan IS NOT NULL AND period_end > ?',
+      Date.now()
+    )
+    return Number(row.total)
+  }
+
   async signOut(token: string): Promise<void> {
     this.sql('DELETE FROM sessions WHERE token_hash = ?', await hashToken(token))
   }

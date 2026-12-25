@@ -58,7 +58,7 @@ export async function finishGitHubSignIn(url: URL, env: Env): Promise<Response> 
   if (!account || account.plan) {
     return openApp(token, desktopState)
   }
-  if (!maySubscribe(env, account)) {
+  if (!(await maySubscribe(env, account))) {
     await ledger.signOut(token)
     return renderNotOpenPage(account.handle)
   }

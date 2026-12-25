@@ -7,7 +7,7 @@ import { Miniflare } from 'miniflare'
 
 const BASE = 'https://cloud.test'
 const HOUR = 3600
-const boat = { machines: new Map(), calls: [], next: 1, failNext: null }
+const boat = { machines: new Map(), calls: [], next: 1, failNext: null, activity: 'busy' }
 const stripe = new Map()
 let gitHubUser = { id: 1, login: 'ana' }
 let mf
@@ -56,6 +56,7 @@ async function outbound(request) {
       type: body.type,
       labels: body.labels,
       ttl: body.ttlSeconds,
+      noEnv: body.noEnv,
       cost: { dollars: 9 }
     }
     boat.machines.set(machine.id, machine)
@@ -75,6 +76,12 @@ async function outbound(request) {
   if (action === 'stop') {
     machine.state = 'archived'
   }
+  if (action === 'commands') {
+    return json({ exitCode: 0, stdout: `${boat.activity}\n` })
+  }
+  if (action === 'resume') {
+    assert.deepEqual([body.noEnv, body.keepFiles], [true, true])
+  }
   if (action === 'resume' || request.method === 'PATCH') {
     machine.state = 'ready'
     machine.ttl = body.ttlSeconds
@@ -89,6 +96,15 @@ const call = (path, { token, method = 'GET', body, headers = {} } = {}) =>
     headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), ...headers },
     ...(body === undefined ? {} : { body: typeof body === 'string' ? body : JSON.stringify(body) })
   })
+
+/** Changes the books directly, to stand in for time passing. */
+async function editBooks(statements) {
+  const namespace = await mf.getDurableObjectNamespace('LEDGER')
+  const stub = namespace.get(namespace.idFromName('accounts'))
+  for (const statement of statements(Date.now())) {
+    await stub.runForTest(statement)
+  }
+}
 
 async function reachPlans(id, login) {
   gitHubUser = { id, login }
@@ -166,7 +182,15 @@ const runCron = async () => (await mf.getWorker()).scheduled({ cron: '*/5 * * * 
 
 before(async () => {
   const bundle = await build({
-    entryPoints: [new URL('../src/index.ts', import.meta.url).pathname],
+    stdin: {
+      contents: `
+        import { CloudLedger as Ledger } from './src/index.ts'
+        export { default } from './src/index.ts'
+        export class CloudLedger extends Ledger {
+          runForTest(query) { this.ctx.storage.sql.exec(query) }
+        }`,
+      resolveDir: process.cwd()
+    },
     bundle: true,
     format: 'esm',
     write: false,
@@ -182,7 +206,8 @@ before(async () => {
       APP_BASE_URL: BASE,
       BOAT_API_BASE: 'https://boat.dev/api/v1',
       SIZES: 'small,default',
-      MAY_SUBSCRIBE: 'ana,ben,cat,dan,eve,fay,gus',
+      BOAT_STARTS_PER_DAY: '144',
+      MAY_SUBSCRIBE: 'ana,ben,cat,dan,eve,fay,gus,hal,ivy,late',
       STRIPE_PRICE_CLOUD: 'price_cloud',
       STRIPE_PRICE_PRO: 'price_pro',
       BOAT_API_KEY: 'boat_secret',
@@ -224,7 +249,7 @@ test('after paying the app gets its session once, and later sign-ins skip the pl
   const again = await (await reachPlans(14, 'ana')).text()
   const token = /t=(cer_[0-9a-f]{56})/.exec(again)[1]
   const me = await (await call('/v1/me', { token })).json()
-  assert.deepEqual([me.userId, me.plan, me.includedHours], [userId, 'pro', 300])
+  assert.deepEqual([me.userId, me.plan, me.includedHours], [userId, 'pro', 500])
 })
 
 test('forged payment events are refused', async () => {
@@ -238,6 +263,8 @@ test('one account can never see, use or take over another’s computer', async (
   assert.equal(sandbox.cost, undefined)
   const real = boat.machines.get(sandbox.id)
   assert.equal(real.labels['ceruden-cloud-user'], ana.userId)
+  // Boat would otherwise put our own logins on it.
+  assert.equal(real.noEnv, true)
 
   for (const [method, action] of [
     ['GET', ''],
@@ -277,7 +304,7 @@ test('a retried create makes one computer, and a refused one gives its hours bac
 
 test('computers that are on can never add up to more than the month’s hours', async () => {
   const { token } = await join(4, 'dan', 'pro')
-  // Five at a time for up to 24 hours each, and the sixth is refused.
+  // Five at a time for up to 4 hours each, and the sixth is refused.
   const all = await Promise.all(
     Array.from({ length: 6 }, (_, index) => create(token, `request-dan-${index}`, 90 * HOUR))
   )
@@ -285,7 +312,7 @@ test('computers that are on can never add up to more than the month’s hours', 
   assert.equal(made.length, 5)
   for (const response of made) {
     const { sandbox } = await response.json()
-    assert.equal(boat.machines.get(sandbox.id).ttl, 24 * HOUR)
+    assert.equal(boat.machines.get(sandbox.id).ttl, 4 * HOUR)
   }
   const refused = all.find(({ status }) => status !== 200)
   assert.deepEqual(await codeOf(refused), [429, 'limit_reached'])
@@ -321,6 +348,74 @@ test('an unpaid plan starts nothing new, and a check leaves paid computers alone
   assert.deepEqual(await codeOf(await create(token, 'request-fay-2')), [402, 'no_plan'])
 })
 
+test('a computer sleeps once its work is done, and a busy one gets more time', async () => {
+  const { token, userId } = await join(8, 'hal')
+  const { sandbox } = await (await create(token, 'request-hal-1')).json()
+  const machine = boat.machines.get(sandbox.id)
+  const setTimes = (minutesSinceChange, minutesLeft) =>
+    editBooks((now) => [
+      `UPDATE computers SET changed_at = ${now - minutesSinceChange * 60_000}, metered_at = ${now},
+       stops_at = ${now + minutesLeft * 60_000} WHERE boat_id = '${sandbox.id}'`
+    ])
+  const readAccount = async () => (await call('/v1/me', { token })).json()
+
+  boat.activity = 'idle'
+  await setTimes(20, 200)
+  await runCron()
+  assert.equal(machine.state, 'ready', 'too soon to call it idle')
+
+  boat.activity = 'busy'
+  await setTimes(200, 40)
+  await runCron()
+  assert.deepEqual([machine.state, machine.ttl], ['ready', 4 * HOUR])
+
+  boat.activity = 'no idea'
+  await setTimes(60, 200)
+  await runCron()
+  assert.equal(machine.state, 'ready', 'an unclear answer leaves it on')
+
+  boat.activity = 'idle'
+  await runCron()
+  assert.equal(machine.state, 'archived')
+  const asleep = await readAccount()
+  assert.equal(asleep.on, 0)
+
+  // A disk asleep for twelve days is woken briefly, at no cost to its owner, then sleeps again.
+  await setTimes(12 * 24 * 60, -1000)
+  await runCron()
+  assert.deepEqual([machine.state, machine.ttl], ['ready', 120])
+  const waking = await call(`/v1/boat/sandboxes/${sandbox.id}`, { token })
+  assert.equal((await waking.json()).sandbox.state, 'archiving')
+  await setTimes(5, -1000)
+  await runCron()
+  assert.equal(machine.state, 'archived')
+  assert.equal((await readAccount()).usedHours, asleep.usedHours)
+
+  // A month after someone leaves, it is no longer renewed.
+  await editBooks((now) => [
+    `UPDATE users SET period_end = ${now - 31 * 24 * HOUR * 1000} WHERE id = '${userId}'`
+  ])
+  await setTimes(12 * 24 * 60, -1000)
+  await runCron()
+  assert.equal(machine.state, 'archived')
+  boat.activity = 'busy'
+})
+
+test('starting a computer over and over costs hours, then stops for the day', async () => {
+  const { token } = await join(9, 'ivy')
+  const { sandbox } = await (await create(token, 'request-ivy-1')).json()
+  const post = (action) =>
+    call(`/v1/boat/sandboxes/${sandbox.id}${action}`, { token, method: 'POST', body: {} })
+  const statuses = []
+  for (let index = 0; index < 20; index += 1) {
+    await post('/stop')
+    statuses.push((await post('/resume')).status)
+  }
+  assert.deepEqual(statuses, [...Array(19).fill(200), 429])
+  const { usedHours } = await (await call('/v1/me', { token })).json()
+  assert.ok(usedHours >= 10 && usedHours < 10.1, `${usedHours}`)
+})
+
 test('computers nobody’s books know about are stopped', async () => {
   boat.machines.set('sb_stray', {
     id: 'sb_stray',
@@ -337,4 +432,16 @@ test('signing out ends the session', async () => {
   const { token } = await join(7, 'gus')
   assert.equal((await call('/v1/session', { token, method: 'DELETE' })).status, 200)
   assert.equal((await call('/v1/me', { token })).status, 401)
+})
+
+test('sign-ups pause when our Boat plan is full', async () => {
+  await editBooks((now) =>
+    Array.from(
+      { length: 12 },
+      (_, index) =>
+        `INSERT INTO users (id, github_id, handle, plan, period_end, created_at)
+         VALUES ('full_${index}', 'full_${index}', 'x', 'cloud', ${now + 1e9}, 0)`
+    )
+  )
+  assert.match(await (await reachPlans(99, 'late')).text(), /Not open to you yet/)
 })
