@@ -103,6 +103,14 @@ export function renderGeneralSettingsSection(
           : undefined
       }
       title={subPage ? getGeneralSubPageTitle(subPage, t) : general}
+      description={
+        subPage
+          ? undefined
+          : t(
+              'auto.hooks.useSettingsNavigationMetadata.2cd4ea75da',
+              'Updates, workspaces, tabs and confirmations.'
+            )
+      }
       searchEntries={navigation.getSectionSearchEntries('general')}
     >
       {view.isSectionMounted('general') ? (
@@ -148,7 +156,7 @@ export function renderIntegrationsSettingsSection(
       badgeAccessory={<IntegrationsHostBadge hostScope={model.settingsHostScope} />}
       description={t(
         'auto.components.settings.Settings.b07041697f',
-        'Connect GitHub, GitLab, Linear, and source-hosting services.'
+        'Connect GitHub, GitLab, Linear and other services.'
       )}
       searchEntries={navigation.getSectionSearchEntries('integrations')}
     >
@@ -202,7 +210,7 @@ export function renderAutomationsSettingsSection(
       title={t('auto.components.settings.automations.title', 'Automations')}
       description={t(
         'auto.components.settings.automations.description',
-        'Schedule agent work and choose whether Automations appears in the sidebar.'
+        'Run agents on a schedule.'
       )}
       searchEntries={navigation.getSectionSearchEntries('automations')}
     >
@@ -275,7 +283,7 @@ export function renderSharedLinksSettingsSection(
     <SettingsSection
       id="shared-links"
       title={t('settings.sharedLinks.title', 'Shared links')}
-      description={t('settings.sharedLinks.description', "Links you've published.")}
+      description={t('settings.sharedLinks.description', 'Every bot and skill you share by link.')}
       searchEntries={navigation.getSectionSearchEntries('shared-links')}
     >
       {view.isSectionMounted('shared-links') ? <SharedLinksSettingsPane /> : null}
@@ -291,7 +299,7 @@ export function renderSessionHistorySettingsSection(
   return (
     <SettingsSection
       id="session-history"
-      title={t('sessionHistory.settings.title', 'Agent Session Search')}
+      title={t('sessionHistory.settings.title', 'Agent session search')}
       description={t(
         'sessionHistory.settings.description',
         'Search agent conversations and actions here and on paired servers.'
@@ -317,7 +325,7 @@ export function renderWorkspaceCleanupSettingsSection(
   return model.showDesktopOnlySettings ? (
     <SettingsSection
       id="workspace-cleanup"
-      title={t('components.settings.workspaceCleanup.title', 'Workspace Cleanup')}
+      title={t('components.settings.workspaceCleanup.title', 'Workspace cleanup')}
       description={t(
         'components.settings.workspaceCleanup.description',
         'Ceruden rechecks for unsaved work before removing workspaces.'

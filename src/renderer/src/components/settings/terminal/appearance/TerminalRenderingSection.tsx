@@ -102,7 +102,7 @@ export function TerminalRenderingSection({
 
       <TerminalContrastSetting settings={settings} updateSettings={updateSettings} />
 
-      <SearchableSetting {...boldBright} className="py-2">
+      <SearchableSetting {...boldBright}>
         <SettingsSwitchRow
           label={boldBright.title}
           description={boldBright.description}
@@ -137,7 +137,6 @@ export function TerminalRenderingSection({
           ],
           t
         )}
-        className="py-2"
       >
         <SettingsSwitchRow
           label={t('auto.components.settings.TerminalRenderingSection.08db7947d8', 'Inline images')}
@@ -174,7 +173,6 @@ export function TerminalRenderingSection({
           ],
           t
         )}
-        className="py-2"
       >
         <SettingsSwitchRow
           label={t('terminal.recentImages.setting', 'Image previews in pane headers')}

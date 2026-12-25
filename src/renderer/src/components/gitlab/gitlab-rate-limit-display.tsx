@@ -178,7 +178,7 @@ export function GitLabRateLimitPanel({
         <div className="space-y-0.5">
           <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
             <Gauge className="size-4" />
-            {t('auto.components.gitlab.gitlab.rate.limit.display.14e144f7a7', 'GitLab API Budget')}
+            {t('auto.components.gitlab.gitlab.rate.limit.display.14e144f7a7', 'GitLab API budget')}
           </div>
           <p className="text-xs text-muted-foreground">
             {t(

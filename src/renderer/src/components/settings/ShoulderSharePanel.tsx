@@ -105,7 +105,7 @@ export function ShoulderSharePanel({
 
   return (
     <SettingsGroupSubsection
-      title={t('perient.remoteSharing.shoulder.title', 'Over-the-Shoulder Share')}
+      title={t('perient.remoteSharing.shoulder.title', 'Over-the-shoulder share')}
       description={t(
         'perient.remoteSharing.shoulder.description',
         'Start an on-demand loopback share with scoped capability links and instant revocation.'

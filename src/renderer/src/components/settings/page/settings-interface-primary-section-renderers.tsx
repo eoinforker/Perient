@@ -21,7 +21,7 @@ export function renderTerminalSettingsSection(
       title={t('auto.components.settings.Settings.3de4bbb841', 'Terminal')}
       description={t(
         'auto.components.settings.Settings.b79b5b31e9',
-        'Shells, renderer, sessions, and terminal behavior.'
+        'Shell, scrolling, clipboard and running sessions.'
       )}
       searchEntries={navigation.getSectionSearchEntries('terminal')}
     >
@@ -53,7 +53,7 @@ export function renderQuickCommandsSettingsSection(
       title={t('auto.components.settings.Settings.d60b7f0e58', 'Quick commands')}
       description={t(
         'auto.components.settings.Settings.6742c7932c',
-        'Saved terminal commands, scoped globally or per project.'
+        'Saved terminal commands, for every project or just one.'
       )}
       searchEntries={navigation.getSectionSearchEntries('quick-commands')}
     >
@@ -80,7 +80,7 @@ export function renderBrowserSettingsSection(
       title={t('auto.components.settings.Settings.c46215ea03', 'Browser')}
       description={t(
         'auto.components.settings.Settings.ad9788036f',
-        'Home page, link routing, and session cookies.'
+        'Home page, links, saved logins and agent access.'
       )}
       searchEntries={navigation.getSectionSearchEntries('browser')}
     >
@@ -106,7 +106,7 @@ export function renderMobileEmulatorSettingsSection(
       title={t('auto.components.settings.Settings.129ae9859c', 'Mobile emulator')}
       description={t(
         'auto.components.settings.Settings.01f9d36292',
-        'Configure mobile emulator support for Ceruden and coding agents.'
+        'Let agents open and control a phone emulator.'
       )}
       searchEntries={navigation.getSectionSearchEntries('mobile-emulator')}
     >
@@ -135,7 +135,7 @@ export function renderFloatingWorkspaceSettingsSection(
       title={t('auto.components.settings.Settings.c2bb9fc528', 'Floating workspace')}
       description={t(
         'auto.components.settings.Settings.3d9adfe6a5',
-        'Global terminal, browser, and markdown tabs.'
+        'A panel of terminal, browser and Markdown tabs that stays with you in every workspace.'
       )}
       searchEntries={navigation.getSectionSearchEntries('floating-workspace')}
     >

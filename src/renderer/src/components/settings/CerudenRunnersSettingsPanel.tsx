@@ -191,10 +191,10 @@ export function CerudenRunnersSettingsPanel(): React.JSX.Element | null {
   return (
     <SettingsGroup
       id="ceruden-open-weight-runners"
-      title={t('ceruden.settings.runners.title', 'Open-Weight Runners')}
+      title={t('ceruden.settings.runners.title', 'Open-weight runners')}
       description={t(
         'ceruden.settings.runners.description',
-        'Probe Ollama, LM Studio, vLLM, and llama.cpp locally, copy models.yaml, or export a Google Colab L4 24 GB notebook.'
+        'Check for model runners on this computer, copy their settings, or export a Google Colab notebook.'
       )}
       action={
         !runnersApi ? (

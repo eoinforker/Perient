@@ -63,7 +63,7 @@ function Pane(): React.JSX.Element {
     <div className="settings-view-shell px-4">
       <SettingsSection
         id="workspace-cleanup"
-        title="Workspace Cleanup"
+        title="Workspace cleanup"
         description="Remove workspaces you're done with. Before removing anything, Ceruden checks again for unsaved work."
         forceVisible
       >

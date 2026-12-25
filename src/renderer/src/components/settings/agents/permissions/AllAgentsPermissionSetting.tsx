@@ -36,27 +36,35 @@ export function AllAgentsPermissionSetting({
   )
   return (
     <section className="space-y-1">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h3 className="text-sm font-semibold">{title}</h3>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="min-w-0 grow basis-52 space-y-1">
+          <h3 className="text-sm font-medium">{title}</h3>
+          <p className="text-xs text-muted-foreground">
+            {t(
+              'settings.agents.permissionsChoiceExplanation',
+              'Set what agents can do without asking. Override individual agents below.'
+            )}
+          </p>
+        </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild disabled={choice === null}>
             <Button
               type="button"
               variant="outline"
-              size="xs"
+              size="sm"
               aria-label={title}
-              className="w-48 max-w-full justify-between"
+              className="w-52 max-w-full justify-between px-3 font-normal"
             >
               {choice === null ? (
                 <span className="h-4" />
               ) : (
                 <AgentPermissionChoiceName choice={choice} ownLabel={ownLabel} truncate />
               )}
-              <ChevronDown className="size-3 shrink-0" />
+              <ChevronDown className="size-4 shrink-0 opacity-50" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            align="start"
+            align="end"
             collisionPadding={8}
             className="w-72 max-w-(--radix-dropdown-menu-content-available-width)"
           >
@@ -71,14 +79,8 @@ export function AllAgentsPermissionSetting({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <p className="text-xs text-muted-foreground">
-        {t(
-          'settings.agents.permissionsChoiceExplanation',
-          'Set what agents can do without asking. Override individual agents below.'
-        )}
-      </p>
       {choice === 'auto' ? (
-        <div className="flex items-center gap-2 pt-1">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-2">
           <span className="text-xs text-muted-foreground">
             {t('settings.agents.permissionWithoutAuto', 'Agents without Approve for me')}
           </span>
@@ -87,9 +89,9 @@ export function AllAgentsPermissionSetting({
               <Button
                 type="button"
                 variant="outline"
-                size="xs"
+                size="sm"
                 aria-label={withoutAutoTitle}
-                className="min-w-0 max-w-full"
+                className="w-52 max-w-full justify-between px-3 font-normal"
               >
                 {withoutAutoChoice === null ? (
                   <span className="truncate">{t('settings.agents.permissionMixed', 'Mixed')}</span>
@@ -100,11 +102,11 @@ export function AllAgentsPermissionSetting({
                     truncate
                   />
                 )}
-                <ChevronDown className="size-3 shrink-0" />
+                <ChevronDown className="size-4 shrink-0 opacity-50" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent
-              align="start"
+              align="end"
               collisionPadding={8}
               className="w-72 max-w-(--radix-dropdown-menu-content-available-width)"
             >

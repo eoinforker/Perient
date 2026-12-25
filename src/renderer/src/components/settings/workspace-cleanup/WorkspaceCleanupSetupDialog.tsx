@@ -257,7 +257,7 @@ export default function WorkspaceCleanupSetupDialog(): React.JSX.Element {
             <Trans
               i18n={i18n}
               i18nKey="workspaceCleanup.setup.settingsHint"
-              defaults="You can change these anytime in <settingsLink>Settings > Workspace Cleanup</settingsLink>."
+              defaults="You can change these anytime in <settingsLink>Settings > Workspace cleanup</settingsLink>."
               components={{
                 settingsLink: (
                   <button

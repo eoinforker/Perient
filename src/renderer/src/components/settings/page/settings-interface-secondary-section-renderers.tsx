@@ -96,7 +96,7 @@ export function renderInputSettingsSection(
       title={t('auto.components.settings.Settings.f1fddf7764', 'Input & editing')}
       description={t(
         'auto.components.settings.Settings.d0b7021d64',
-        'Selection and editing behavior.'
+        'How selecting and pasting text works.'
       )}
       searchEntries={navigation.getSectionSearchEntries('input')}
     >

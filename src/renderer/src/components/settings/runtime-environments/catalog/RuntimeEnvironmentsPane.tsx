@@ -173,7 +173,7 @@ export function RuntimeEnvironmentsPane({
       ) : null}
 
       {/* Default-host deep links land on the list, where each row's menu changes the default. */}
-      <div data-settings-section="default-runtime" className="scroll-mt-8 space-y-2">
+      <div data-settings-section="default-runtime" className="scroll-mt-8 space-y-3">
         <RuntimeServerListHeader />
         <RuntimeServerList
           environments={environments}

@@ -60,7 +60,7 @@ export function SettingsSegmentedControl<T extends string | number>({
   ariaLabel,
   ariaLabelledBy,
   ariaDescribedBy,
-  size = 'md',
+  size = 'sm',
   equalWidth = false,
   wrap: wrapOverride,
   overlayTooltip = false

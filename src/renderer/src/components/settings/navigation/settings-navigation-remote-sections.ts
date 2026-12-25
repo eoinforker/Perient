@@ -20,7 +20,7 @@ import {
 import { getRepoKindLabel } from '../../../../../shared/repository/repo-kind'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import {
-  Blocks,
+  Puzzle,
   Bug,
   Cable,
   FlaskConical,
@@ -107,7 +107,7 @@ export function buildRemoteSettingsSections(
             title: t('auto.hooks.useSettingsNavigationMetadata.580a04cd81', 'Advanced'),
             description: t(
               'auto.hooks.useSettingsNavigationMetadata.e338c507c1',
-              'Low-level compatibility settings for troubleshooting.'
+              "Compatibility and network settings for when something isn't working."
             ),
             icon: Wrench,
             searchEntries: getAdvancedPaneSearchEntries({
@@ -140,7 +140,7 @@ export function buildRemoteSettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.225071c560', 'Experimental'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.4a728cd56b',
-        'New features that are still taking shape. Give them a try.'
+        'New features that may still change.'
       ),
       icon: FlaskConical,
       searchEntries: getExperimentalPaneSearchEntries(optInOnlyExperiments),
@@ -155,7 +155,7 @@ export function buildRemoteSettingsSections(
               'auto.hooks.useSettingsNavigationMetadata.pluginsDescription',
               'Install and manage Ceruden plugins.'
             ),
-            icon: Blocks,
+            icon: Puzzle,
             searchEntries: getPluginsPaneSearchEntries(),
             group: 'experimental'
           }

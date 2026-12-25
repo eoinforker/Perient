@@ -40,7 +40,7 @@ export function buildWorkflowSettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.automationsTitle', 'Automations'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.automationsDescription',
-        'Schedule agent work and choose whether Automations appears in the sidebar.'
+        'Run agents on a schedule.'
       ),
       icon: CalendarClock,
       searchEntries: getAutomationsSettingsSearchEntries(),
@@ -78,7 +78,10 @@ export function buildWorkflowSettingsSections(
           {
             id: 'shared-links',
             title: t('settings.sharedLinks.title', 'Shared links'),
-            description: t('settings.sharedLinks.description', "Links you've published."),
+            description: t(
+              'settings.sharedLinks.description',
+              'Every bot and skill you share by link.'
+            ),
             icon: Link,
             searchEntries: [
               {
@@ -96,7 +99,7 @@ export function buildWorkflowSettingsSections(
       : []),
     {
       id: 'session-history',
-      title: t('sessionHistory.settings.title', 'Agent Session Search'),
+      title: t('sessionHistory.settings.title', 'Agent session search'),
       description: t(
         'sessionHistory.settings.description',
         'Search agent conversations and actions here and on paired servers.'
@@ -118,7 +121,7 @@ export function buildWorkflowSettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.09607cb0fe', 'Git & Source Control'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.ab4b21b58e',
-        'Branch naming, base refs, and Git AI Author.'
+        'Branch names, pull requests and AI help with commits.'
       ),
       icon: GitBranch,
       // Git AI Author lives inside Git, so search metadata covers both surfaces.
@@ -134,7 +137,7 @@ export function buildWorkflowSettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.85f4fd7710', 'Task Sources'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.tasksDescription',
-        'Connect providers, install the Linear skill, and choose what appears in Tasks.'
+        'Choose which services appear in Tasks.'
       ),
       icon: ListChecks,
       searchEntries: getTasksPaneSearchEntries(),
@@ -145,7 +148,7 @@ export function buildWorkflowSettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.a9fb10afca', 'Terminal'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.c33bfd664c',
-        'Shells, renderer, sessions, and terminal behavior.'
+        'Shell, scrolling, clipboard and running sessions.'
       ),
       icon: SquareTerminal,
       searchEntries: terminalPaneSearchEntries,
@@ -156,7 +159,7 @@ export function buildWorkflowSettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.3fc3db144f', 'Quick Commands'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.42ae40842f',
-        'Saved terminal commands, scoped globally or per project.'
+        'Saved terminal commands, for every project or just one.'
       ),
       icon: Play,
       searchEntries: getQuickCommandsPaneSearchEntries(),
@@ -169,7 +172,7 @@ export function buildWorkflowSettingsSections(
             title: t('auto.hooks.useSettingsNavigationMetadata.8c197f74a1', 'Browser'),
             description: t(
               'auto.hooks.useSettingsNavigationMetadata.e815fd01bd',
-              'Home page, link routing, and session cookies.'
+              'Home page, links, saved logins and agent access.'
             ),
             icon: Globe,
             searchEntries: getBrowserPaneCombinedSearchEntries(),
@@ -184,7 +187,7 @@ export function buildWorkflowSettingsSections(
             title: t('auto.hooks.useSettingsNavigationMetadata.1e761cff2b', 'Mobile Emulator'),
             description: t(
               'auto.hooks.useSettingsNavigationMetadata.3d65d3f1b9',
-              'Configure mobile emulator support for Ceruden and coding agents.'
+              'Let agents open and control a phone emulator.'
             ),
             icon: TabletSmartphone,
             searchEntries: getMobileEmulatorSearchEntries(),
@@ -200,7 +203,7 @@ export function buildWorkflowSettingsSections(
             // Web settings never carry the cohort, so this section only exists on desktop.
             description: t(
               'auto.hooks.useSettingsNavigationMetadata.2d0659f6f0',
-              'Global terminal, browser, and markdown tabs.'
+              'A panel of terminal, browser and Markdown tabs that stays with you in every workspace.'
             ),
             icon: PanelsTopLeft,
             searchEntries: getFloatingWorkspaceSearchEntries({

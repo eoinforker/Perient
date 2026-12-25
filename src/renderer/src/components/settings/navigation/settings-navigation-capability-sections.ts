@@ -93,7 +93,7 @@ export function buildCapabilitySettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.58a868e8e4', 'Orchestration'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.cd50cec5d7',
-        'Coordinate multiple coding agents through Ceruden.'
+        'Let one agent hand work to others and follow it through.'
       ),
       icon: Network,
       searchEntries: getOrchestrationPaneSearchEntries({
@@ -202,7 +202,7 @@ export function buildSetupSettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.13241992bd', 'General'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.2cd4ea75da',
-        'Workspace defaults, app setup, and maintenance.'
+        'Updates, workspaces, tabs and confirmations.'
       ),
       icon: GeneralHomeIcon,
       searchEntries: getGeneralPaneSearchEntries({
@@ -218,7 +218,7 @@ export function buildSetupSettingsSections(
       ? [
           {
             id: 'workspace-cleanup',
-            title: t('components.settings.workspaceCleanup.title', 'Workspace Cleanup'),
+            title: t('components.settings.workspaceCleanup.title', 'Workspace cleanup'),
             description: t(
               'components.settings.workspaceCleanup.description',
               'Ceruden rechecks for unsaved work before removing workspaces.'
@@ -234,7 +234,7 @@ export function buildSetupSettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.2b043783ef', 'Integrations'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.33a5e1d597',
-        'Connect GitHub, GitLab, Linear, and source-hosting services.'
+        'Connect GitHub, GitLab, Linear and other services.'
       ),
       icon: Blocks,
       searchEntries: getIntegrationsPaneSearchEntries(),

@@ -84,7 +84,7 @@ export const info = defineFixture({
     </Frame>
   ),
   interact: (frame) => {
-    frame.querySelector<HTMLButtonElement>('[aria-label="About PR Updates"]')?.focus()
+    frame.querySelector<HTMLButtonElement>('[aria-label="About PR updates"]')?.focus()
   }
 })
 

@@ -4437,6 +4437,35 @@ html.native-shell body > .status-bar-change-notice-card {
   height: 28px;
 }
 
+/* Fields and labelled buttons share the selects' 28px, so a row's controls line up whatever their kind.
+   Fields without their own frame (inline names, search boxes) and buttons that wrap keep their size. */
+.settings-view-shell > :not(aside) input[data-slot='input'][class~='border'] {
+  height: 28px;
+}
+
+.settings-view-shell
+  > :not(aside)
+  button[data-variant]:is(
+    [data-size='sm'],
+    [data-size='default'],
+    [data-size='xs']:is(
+      [data-variant='outline'],
+      [data-variant='default'],
+      [data-variant='secondary'],
+      [data-variant='destructive']
+    )
+  ):not([class*='h-auto']) {
+  min-height: 28px;
+  height: 28px;
+}
+
+.settings-view-shell
+  > :not(aside)
+  button[data-variant='outline']:is([data-size='icon'], [data-size='icon-sm']) {
+  width: 28px;
+  height: 28px;
+}
+
 /* Small segmented controls match the 28px selects and buttons beside them (2px inset + 1px border). */
 .settings-view-shell > :not(aside) [data-slot='segmented-control'][data-size='sm'] > button {
   min-height: 22px;
