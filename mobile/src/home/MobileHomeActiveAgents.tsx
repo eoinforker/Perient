@@ -111,7 +111,7 @@ export const MobileHomeActiveAgents = memo(function MobileHomeActiveAgents(
                 <>
                   {pressed ? <PressWash /> : null}
                   <View style={ownStyles.plus}>
-                    <Plus size={22} color={colors.accentBlue} />
+                    <Plus size={22} color={props.onStart ? colors.accentBlue : colors.textMuted} />
                   </View>
                   <View style={ownStyles.words}>
                     <Text style={ownStyles.emptyText} numberOfLines={1}>

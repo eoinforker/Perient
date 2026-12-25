@@ -378,6 +378,10 @@ export function MobileFileExplorerPanel(props: {
       <MobileStateView
         icon={FolderOpen}
         title={t('files.fileExplorerPanel.emptyState', 'No files found')}
+        message={t(
+          'files.fileExplorerPanel.emptyStateDetail',
+          'The files in this workspace show up here. Add one, or ask an agent to.'
+        )}
         action={newEntry.stateAction}
       />
     ) : scrollProps ? (

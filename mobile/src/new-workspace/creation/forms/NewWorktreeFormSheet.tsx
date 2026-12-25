@@ -146,6 +146,10 @@ function NewWorktreeFormContent(props: Parameters<typeof NewWorktreeFormSheet>[0
           <MobileStateView
             icon={FolderGit2}
             title={t('components.newWorktreeFormSheet.noProjectsYet', 'No projects yet')}
+            message={t(
+              'components.newWorktreeFormSheet.noProjectsYetDetail',
+              'A workspace is a copy of a project for an agent to work in. Add a project to start.'
+            )}
           >
             <AddProjectChoices onPick={props.onAddProject} />
           </MobileStateView>
@@ -153,6 +157,10 @@ function NewWorktreeFormContent(props: Parameters<typeof NewWorktreeFormSheet>[0
           <MobileStateView
             icon={FolderGit2}
             title={t('components.newWorktreeFormSheet.noProjectsFound', 'No projects found')}
+            message={t(
+              'components.newWorktreeFormSheet.noProjectsFoundDetail',
+              'Add a project in Ceruden on your computer, then start a workspace here.'
+            )}
           />
         )
       ) : (

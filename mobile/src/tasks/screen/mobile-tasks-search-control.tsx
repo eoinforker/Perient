@@ -144,8 +144,7 @@ export function renderMobileTasksSearchControl(
                   ? t('tasks.screenChrome.newGitHubIssue', 'New GitHub issue')
                   : t('tasks.screenChrome.newLinearIssue', 'New Linear issue'),
               disabled: !taskUiReady,
-              onPress: () => setShowCreateTask(true),
-              plain: true
+              onPress: () => setShowCreateTask(true)
             }
           : undefined
       }

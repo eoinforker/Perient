@@ -2,8 +2,10 @@ import { isGooglePlayInstall, useWallAppUpdate } from '../../app-update/use-wall
 import { openExternalLink } from '../../platform/external-links/external-link'
 import { leaveHostRoute } from '../../host-route-exit'
 import { useRouteHandoff } from '../../navigation/route-handoff'
-import { Platform, Pressable, Text, View } from 'react-native'
-import { radii, spacing, typography } from '../../theme/mobile-theme'
+import { CircleArrowUp, RefreshCw } from 'lucide-react-native'
+import { Platform, Text, View } from 'react-native'
+import { MobileStateView } from '../feedback/MobileStateView'
+import { type } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import type { Translate } from '../../i18n/mobile-i18n'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
@@ -78,7 +80,7 @@ function mobileUpdateChannelTarget(t: Translate): { label: string; url: string }
 function blockTitle(remedy: Exclude<BlockRemedy, 'update-desktop'>, t: Translate): string {
   switch (remedy) {
     case 'update-mobile':
-      return t('components.protocolBlockScreen.updateMobileTitle', 'Update Ceruden Mobile')
+      return t('components.protocolBlockScreen.updateMobileTitle', 'Update Ceruden on this phone')
     case 'refresh-bundle':
       return t(
         'components.protocolBlockScreen.refreshWorkspaceTitle',
@@ -199,6 +201,11 @@ function PhoneSideWall({
   // No download to offer when the fix is a refetch: reconnecting is what this screen leaves you to do.
   const primaryAction = remedy === 'refresh-bundle' ? null : mobileAction
 
+  const back = {
+    label: t('components.protocolBlockScreen.backToHosts', 'Back to computers'),
+    // Back to the Home under this screen, not a second one stacked on it (a page hands this to the shell).
+    onPress: () => leaveHostRoute(router)
+  }
   const title = blockTitle(remedy, t)
   const body = blockBody(verdict, remedy, t)
   const recoveryNote =
@@ -213,36 +220,24 @@ function PhoneSideWall({
         )
 
   return (
-    <View style={styles.container}>
-      <View style={styles.card}>
-        <Text style={styles.title}>{title}</Text>
-        <Text style={styles.body}>{body}</Text>
-        {primaryAction ? (
-          <Pressable
-            accessibilityRole="button"
-            style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
-            onPress={() => {
-              // Use external-link seam: page’s RN openURL calls window.open, which both shells refuse despite resolving.
-              openExternalLink(primaryAction.url)
-            }}
-          >
-            <Text style={styles.primaryButtonText}>{primaryAction.label}</Text>
-          </Pressable>
-        ) : null}
-        <Pressable
-          accessibilityRole="button"
-          style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}
-          onPress={() => {
-            // Back to the Home under this screen, not a second one stacked on it (a page hands this to the shell).
-            leaveHostRoute(router)
-          }}
-        >
-          <Text style={styles.secondaryButtonText}>
-            {t('components.protocolBlockScreen.backToHosts', 'Back to computers')}
-          </Text>
-        </Pressable>
+    <View style={styles.notice}>
+      <MobileStateView
+        icon={remedy === 'refresh-bundle' ? RefreshCw : CircleArrowUp}
+        title={title}
+        message={body}
+        action={
+          primaryAction
+            ? {
+                label: primaryAction.label,
+                // Use external-link seam: page’s RN openURL calls window.open, which both shells refuse despite resolving.
+                onPress: () => openExternalLink(primaryAction.url)
+              }
+            : back
+        }
+        secondaryAction={primaryAction ? back : null}
+      >
         <Text style={styles.recoveryNote}>{recoveryNote}</Text>
-      </View>
+      </MobileStateView>
     </View>
   )
 }
@@ -252,65 +247,9 @@ const stylesSheet = themedStyleSheet((colors) => ({
     flex: 1,
     backgroundColor: colors.groupedPage
   },
-  container: {
-    flex: 1,
-    backgroundColor: colors.groupedPage,
-    justifyContent: 'center',
-    paddingHorizontal: spacing.lg
-  },
-  card: {
-    backgroundColor: colors.bgPanel,
-    borderRadius: radii.surface,
-    padding: spacing.lg,
-    borderWidth: 1,
-    borderColor: colors.borderSubtle
-  },
-  title: {
-    fontSize: typography.titleSize,
-    fontWeight: '700',
-    color: colors.textPrimary,
-    marginBottom: spacing.sm
-  },
-  body: {
-    fontSize: typography.bodySize,
-    color: colors.textSecondary,
-    lineHeight: 20,
-    marginBottom: spacing.lg
-  },
-  primaryButton: {
-    backgroundColor: colors.surfaceBright,
-    minHeight: 48,
-    justifyContent: 'center',
-    paddingVertical: spacing.sm + 2,
-    borderRadius: radii.pill,
-    alignItems: 'center',
-    marginBottom: spacing.sm
-  },
-  primaryButtonText: {
-    fontSize: typography.bodySize,
-    fontWeight: '600',
-    color: colors.bgBase
-  },
-  secondaryButton: {
-    backgroundColor: colors.bgRaised,
-    minHeight: 48,
-    justifyContent: 'center',
-    paddingVertical: spacing.sm + 2,
-    borderRadius: radii.pill,
-    alignItems: 'center'
-  },
-  secondaryButtonText: {
-    fontSize: typography.bodySize,
-    fontWeight: '600',
-    color: colors.textPrimary
-  },
   recoveryNote: {
-    fontSize: typography.metaSize,
+    ...type.footnote,
     color: colors.textMuted,
-    lineHeight: 17,
-    marginTop: spacing.md
-  },
-  pressed: {
-    opacity: 0.7
+    textAlign: 'center'
   }
 }))

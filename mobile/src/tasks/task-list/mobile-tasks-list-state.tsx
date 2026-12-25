@@ -14,6 +14,7 @@ import { useHostDisplay } from '../../host-descriptors/use-host-display'
 import { useHostProfile } from '../../host-catalog/use-host-profile'
 import type { ConnectionPresentationModel } from '../screen-state/use-mobile-tasks-connection-presentation'
 import { clearMobileTasksSearch } from '../screen/mobile-tasks-search-control'
+import { providerEmptyMessage } from './mobile-task-view-options'
 import { HostUpdateNotice } from '../../host-update-notice/HostUpdateNotice'
 
 export function ignoreKeptRowPress(): void {}
@@ -79,7 +80,14 @@ export function renderMobileTasksListState(
       />
     )
   }
-  return <MobileStateView bot="tasks" title={model.emptyLabel} bottomInset={bottomBarHeight} />
+  return (
+    <MobileStateView
+      bot="tasks"
+      title={model.emptyLabel}
+      message={providerEmptyMessage(t, model.provider)}
+      bottomInset={bottomBarHeight}
+    />
+  )
 }
 
 /** Before Tasks knows the host supports it: offline, a failed probe, an old desktop, or still checking. */

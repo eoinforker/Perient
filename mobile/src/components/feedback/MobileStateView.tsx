@@ -358,7 +358,12 @@ const stylesSheet = themedStyleSheet((colors) => ({
   actionTextPrimary: { color: colors.bgBase },
   // bgRaised is a dark group's own fill, so the edge alone draws it there, as a line button.
   actionInRow: { marginTop: 0, borderColor: colors.floatingCardBorder },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.sm },
+  actions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap-reverse',
+    justifyContent: 'center',
+    gap: spacing.sm
+  },
   actionPressed: { opacity: feedback.pressedOpacity },
   actionDisabled: { opacity: 0.5 },
   actionText: {

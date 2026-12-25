@@ -239,7 +239,13 @@ export function MobileHomeActivityTab(props: {
       )
     }
     return unreadOnly ? (
-      <ActivityEmpty title={t('activity.empty.noUnread', 'No unread activity')} />
+      <ActivityEmpty
+        title={t('activity.empty.noUnread', 'No unread activity')}
+        message={t(
+          'activity.empty.noUnreadDetail',
+          'What you haven’t opened yet shows up here. Turn off Unread to see the rest.'
+        )}
+      />
     ) : (
       <ActivityEmpty
         title={t('activity.empty.caughtUp', 'You’re all caught up')}

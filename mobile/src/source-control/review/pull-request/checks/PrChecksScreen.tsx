@@ -141,6 +141,10 @@ export function PrChecksScreen({ tab, onBack, bottomInset = 0 }: ScreenProps) {
             <MobileStateView
               icon={CircleMinus}
               title={t('pullRequest.checksSection.noChecks', 'No checks')}
+              message={t(
+                'pullRequest.checksSection.noChecksDetail',
+                'Tests that run on this pull request show up here once the project sets them up.'
+              )}
             />
           ) : null}
           {[

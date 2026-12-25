@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } 
 import type { ExecutionHostId } from '../../../src/shared/execution-host/execution-host'
 import { itemChatTarget } from './items/item-chat-target'
 import { ScrollView, View } from 'react-native'
-import { Inbox, ListFilter } from 'lucide-react-native'
+import { ListFilter } from 'lucide-react-native'
 import { BOT_ITEM_GROUP_IDS, type BotItemGroupId } from '../../../src/shared/bots/bot-item-groups'
 import type { BotItem } from '../../../src/shared/bots/bot-items'
 import { botItemWalkOf } from '../../../src/shared/bots/bot-item-walk'
@@ -27,6 +27,7 @@ import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import { botHomeWorktreeId, hostBotsKey } from './host-bots-read'
 import type { PhoneBot } from './host-bots-operations'
 import { mobileBotAvatarSource } from './host-bot-row-facts'
+import { MobileBotGroupItemsEmpty } from './MobileBotGroupItemsEmpty'
 import { MobileBotFaceStack } from './MobileBotFaceStack'
 import { openBotItemFile } from './items/bot-item-file-open'
 import { MobileBotItemPage } from './items/MobileBotItemPage'
@@ -189,11 +190,7 @@ export function MobileBotGroupItems({
         clearLabel={t('bots.items.filter.clearAll', 'Clear filters')}
       />
     ) : (
-      <MobileStateView
-        icon={Inbox}
-        title={t('bots.groups.items.emptyTitle', 'No items from this group yet')}
-        action={showAllAction}
-      />
+      <MobileBotGroupItemsEmpty action={showAllAction} />
     )
   } else {
     const row = (item: BotItem, id: BotItemGroupId, answers?: (open: () => void) => ReactNode) => {

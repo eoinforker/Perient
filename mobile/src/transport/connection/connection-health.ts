@@ -205,7 +205,7 @@ export function classifyConnection(
     if (lastConnectedAt == null) {
       return {
         kind: 'unreachable',
-        label: t('connection.connectionHealth.desktopUnreachable', "Can't reach desktop"),
+        label: t('connection.connectionHealth.desktopUnreachable', "Can't reach your computer"),
         reason: 'never-connected',
         hint
       }
@@ -213,7 +213,7 @@ export function classifyConnection(
     if (now - lastConnectedAt >= STALE_SINCE_LAST_CONNECT_MS) {
       return {
         kind: 'unreachable',
-        label: t('connection.connectionHealth.desktopUnreachable', "Can't reach desktop"),
+        label: t('connection.connectionHealth.desktopUnreachable', "Can't reach your computer"),
         reason: 'stale',
         hint
       }

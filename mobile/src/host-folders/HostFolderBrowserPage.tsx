@@ -227,7 +227,14 @@ export function HostFolderBrowserPage(props: {
           {/* Fills the sheet so the button stays at its foot however few folders there are. */}
           <View style={styles.list}>
             {folders.length === 0 ? (
-              <MobileStateView icon={FolderOpen} title={t('hostFolders.noFolders', 'No folders')} />
+              <MobileStateView
+                icon={FolderOpen}
+                title={t('hostFolders.noFolders', 'No folders')}
+                message={t(
+                  'hostFolders.noFoldersDetail',
+                  'There are no folders inside this one. Select it, or go back up.'
+                )}
+              />
             ) : (
               <FlatList
                 data={folders}

@@ -248,6 +248,10 @@ function MobileAgentSessionHistoryPanelContent({
               <MobileStateView
                 icon={History}
                 title={t('agentHistory.panel.noSessions', 'No agent sessions')}
+                message={t(
+                  'agentHistory.panel.noSessionsDetail',
+                  'Past agent sessions show up here, ready to open again. Start an agent to make the first.'
+                )}
                 bottomInset={searchBarHeight}
               />
             )
