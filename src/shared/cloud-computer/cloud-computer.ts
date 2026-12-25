@@ -80,22 +80,21 @@ export type CloudComputerProviderKeyStatus = {
   keyProtection: SecretAtRestProtection | null
 }
 
-export type CerudenCloudBillingPack =
-  | 'credits_10'
-  | 'credits_25'
-  | 'credits_50'
-  | 'pro_monthly'
-  | 'team_monthly'
+export const CERUDEN_CLOUD_PLANS = ['cloud', 'pro'] as const
+export type CerudenCloudPlan = (typeof CERUDEN_CLOUD_PLANS)[number]
 
 export type CerudenCloudAccountSummary = {
   userId: string
   handle: string
-  email: string | null
-  plan: 'free' | 'pro' | 'team'
-  balanceCents: number
-  activeSandboxes: number
-  maxConcurrentSandboxes: number
-  billingEnabled: boolean
+  /** Null until they subscribe. */
+  plan: CerudenCloudPlan | null
+  /** Hours count at the medium size. */
+  usedHours: number
+  includedHours: number
+  renewsAt: number | null
+  on: number
+  maxOn: number
+  canSubscribe: boolean
 }
 
 export type CloudComputerStatus = Required<CloudComputerPreferences> &

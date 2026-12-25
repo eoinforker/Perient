@@ -29,6 +29,12 @@ export function cloudComputerSizeSummary(
       }
     )
   }
+  if (CLOUD_COMPUTER_PROVIDER_METADATA[provider].managed) {
+    return t('cloudComputer.sizeSummaryManaged', '{{cores}} cores, {{memory}} GB', {
+      cores: spec.vcpu,
+      memory: spec.memoryGB
+    })
+  }
   return t('cloudComputer.sizeSummary', '{{cores}} cores, {{memory}} GB, ${{price}} an hour', {
     cores: spec.vcpu,
     memory: spec.memoryGB,
@@ -43,13 +49,10 @@ export function cloudComputerDetail(t: Translate, status: CloudComputerStatus | 
   const provider = status.provider ?? DEFAULT_CLOUD_COMPUTER_PROVIDER
   const meta = CLOUD_COMPUTER_PROVIDER_METADATA[provider]
   if (status.key === 'saved') {
-    const balance = status.managedAccount
-      ? ` · $${(status.managedAccount.balanceCents / 100).toFixed(2)}`
-      : ''
-    return `${meta.shortLabel}${balance} · ${cloudComputerSizeSummary(t, status.size, provider)}`
+    return `${meta.shortLabel} · ${cloudComputerSizeSummary(t, status.size, provider)}`
   }
   if (meta.managed) {
-    return t('cloudComputer.managed.signInDetail', 'Sign in with GitHub · $5 free credits included')
+    return t('cloudComputer.managed.signInFrom', 'Sign in with GitHub, from $12 a month')
   }
   return t('cloudComputer.needsProviderKey', 'Add a {{provider}} key to use one', {
     provider: meta.shortLabel

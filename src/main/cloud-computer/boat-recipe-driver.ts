@@ -62,6 +62,7 @@ export type BoatRecipeDriverDeps = {
   accounts: AccountLedger
   trustHostKey: (query: KnownHostsQuery) => Promise<unknown>
   pollMs?: number
+  provider?: 'boat' | 'ceruden-cloud'
 }
 
 export class BoatRecipeDriver implements EnvironmentRecipeDriver {
@@ -120,11 +121,8 @@ export class BoatRecipeDriver implements EnvironmentRecipeDriver {
           log.write(signedIn ? 'Signed in to GitHub' : 'Couldn’t sign in to GitHub, continuing')
         }
         if (preferences.shareLocalConfig === true) {
-          const synced = await syncLocalConfigToCloudComputer(
-            client,
-            created.id,
-            signal ? { signal } : {}
-          )
+          const options = signal ? { signal } : {}
+          const synced = await syncLocalConfigToCloudComputer(client, created.id, options)
           if (synced > 0) {
             log.write(`Synced ${synced} local MCP/skill file(s)`)
           }
@@ -260,7 +258,7 @@ export class BoatRecipeDriver implements EnvironmentRecipeDriver {
         },
         projectRoot
       },
-      userData: { provider: 'boat', sandboxId: id }
+      userData: { provider: this.deps.provider ?? 'boat', sandboxId: id }
     }
   }
 

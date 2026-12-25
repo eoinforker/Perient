@@ -6,7 +6,8 @@ import {
   formatCerudenCloudAuthDeepLink,
   parseCerudenCloudAuthDeepLink
 } from '../../shared/cloud-computer/ceruden-cloud-auth-link'
-import { cerudenCloudAccount } from './ceruden-cloud-account'
+import { boatAccount } from './boat-account'
+import { toFailure } from './boat-recipe-values'
 import { CerudenCloudApiClient, parseCerudenCloudCredential } from './ceruden-cloud-api-client'
 import {
   completeCerudenCloudAuthDeepLink,
@@ -84,12 +85,8 @@ describe('Ceruden Cloud managed turnkey provider', () => {
         return jsonResponse({
           userId: 'usr_123',
           handle: 'eoinforker',
-          email: 'eoin@ceruden.com',
-          plan: 'free',
-          balanceCents: 500,
-          activeSandboxes: 0,
-          maxConcurrentSandboxes: 3,
-          billingEnabled: true
+          plan: null,
+          canSubscribe: true
         })
       }
       return new Response(null, { status: 404 })
@@ -117,66 +114,42 @@ describe('Ceruden Cloud managed turnkey provider', () => {
     expect(replay.ok).toBe(false)
   })
 
-  it('calls Ceruden Cloud account, Stripe Checkout/Portal, and sandbox list endpoints', async () => {
+  it('reads its own account and drives its computers through Boat’s API with our session', async () => {
     const cred = parseCerudenCloudCredential('https://cloud.ceruden.com|cer_session_1234567890')
-    expect(cred).toEqual({
-      baseUrl: 'https://cloud.ceruden.com',
-      token: 'cer_session_1234567890'
-    })
+    const seen: string[] = []
     const client = new CerudenCloudApiClient(cred!, {
       fetch: async (input, init) => {
-        const url = new URL(String(input))
-        if (url.pathname === '/v1/me') {
-          return jsonResponse({
-            userId: 'usr_1',
-            handle: 'eoinforker',
-            email: 'eoin@ceruden.com',
-            plan: 'pro',
-            balanceCents: 2500,
-            activeSandboxes: 1,
-            maxConcurrentSandboxes: 25,
-            billingEnabled: true
-          })
-        }
-        if (url.pathname === '/v1/billing/checkout' && init?.method === 'POST') {
-          return jsonResponse({ url: 'https://checkout.stripe.com/c/pay/cs_test_123' })
-        }
-        if (url.pathname === '/v1/billing/portal' && init?.method === 'POST') {
-          return jsonResponse({ url: 'https://billing.stripe.com/p/session/bps_test_123' })
-        }
-        if (url.pathname === '/v1/sandboxes') {
-          return jsonResponse({
-            sandboxes: [
-              {
-                id: 'cc-1',
-                name: 'my-box',
-                state: 'on',
-                size: 'default',
-                monthDollars: 1.45,
-                previewUrl: 'https://cloud.ceruden.com/preview/cc-1/',
-                labels: { [INSTANCE_LABEL]: 'inst-1', [INSTALL_LABEL]: 'install-a' }
-              }
-            ]
-          })
-        }
-        return new Response(null, { status: 404 })
+        const { pathname } = new URL(String(input))
+        seen.push(`${pathname} ${new Headers(init?.headers).get('authorization')}`)
+        return pathname === '/v1/me'
+          ? jsonResponse({ userId: 'usr_1', handle: 'ana', plan: 'pro', usedHours: 12.5 })
+          : pathname === '/v1/boat/sandboxes'
+            ? jsonResponse({
+                sandboxes: [
+                  {
+                    id: 'sb_1',
+                    state: 'archived',
+                    type: 'default',
+                    labels: { [INSTANCE_LABEL]: 'inst-1', [INSTALL_LABEL]: 'install-a' }
+                  }
+                ]
+              })
+            : jsonResponse({ code: 'out_of_hours', message: 'No hours left.' }, 402)
       }
     })
 
-    const account = await client.me()
-    expect(account).toMatchObject({ handle: 'eoinforker', plan: 'pro', balanceCents: 2500 })
-    expect(await client.createCheckout('credits_10')).toContain('checkout.stripe.com')
-    expect(await client.createBillingPortal()).toContain('billing.stripe.com')
-
-    const computers = await cerudenCloudAccount(client).list()
-    expect(computers).toHaveLength(1)
-    expect(computers[0]).toMatchObject({
-      provider: 'ceruden-cloud',
-      id: 'cc-1',
-      state: 'on',
-      monthDollars: 1.45,
-      previewUrl: 'https://cloud.ceruden.com/preview/cc-1/'
-    })
+    expect(await client.me()).toMatchObject({ plan: 'pro', usedHours: 12.5, canSubscribe: false })
+    expect(await boatAccount(client.computers, 'ceruden-cloud').list()).toMatchObject([
+      { provider: 'ceruden-cloud', id: 'sb_1', state: 'asleep', monthDollars: null }
+    ])
+    const refused = await client.computers.resume('sb_1', 600).catch(toFailure)
+    // Boat's own wording would send our customers to Boat's billing page.
+    expect(refused).toEqual({ error: 'No hours left.' })
+    expect(seen).toEqual([
+      '/v1/me Bearer cer_session_1234567890',
+      '/v1/boat/sandboxes Bearer cer_session_1234567890',
+      '/v1/boat/sandboxes/sb_1/resume Bearer cer_session_1234567890'
+    ])
   })
 
   it('packages sanitized local MCP configs and skills without leaking OAuth tokens', async () => {

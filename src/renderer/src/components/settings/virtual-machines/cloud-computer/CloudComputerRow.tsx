@@ -31,7 +31,7 @@ function stateLabel(state: CloudComputerState, t: Translate): string {
     case 'deleting':
       return t('cloudComputer.state.deleting', 'Deleting')
     case 'gone':
-      return t('cloudComputer.state.gone', 'Not on this Boat account')
+      return t('cloudComputer.state.gone', 'Not on this account')
     case 'unknown':
       return t('cloudComputer.state.unknown', 'Couldn’t check')
   }
@@ -94,7 +94,7 @@ export function CloudComputerRow({
       : fromElsewhere
         ? t(
             'cloudComputer.list.elsewhere',
-            'Started by Ceruden on another computer that uses this Boat account.'
+            'Started by Ceruden on another computer that uses this account.'
           )
         : t(
             'cloudComputer.list.unused',

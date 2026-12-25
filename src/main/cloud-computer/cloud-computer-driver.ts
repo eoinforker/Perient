@@ -13,13 +13,11 @@ import { boatAccount } from './boat-account'
 import { BoatApiClient } from './boat-api-client'
 import { BoatRecipeDriver } from './boat-recipe-driver'
 import { readUserData } from './boat-recipe-values'
-import { cerudenCloudAccount } from './ceruden-cloud-account'
 import {
   CerudenCloudApiClient,
   DEFAULT_CERUDEN_CLOUD_BASE_URL,
   parseCerudenCloudCredential
 } from './ceruden-cloud-api-client'
-import { CerudenCloudRecipeDriver } from './ceruden-cloud-recipe-driver'
 import type { CloudComputerAccount } from './cloud-computer-account'
 import {
   createAccountLedger,
@@ -80,7 +78,7 @@ export function createCloudComputerAccount(
   switch (provider) {
     case 'ceruden-cloud': {
       const client = cerudenCloudClient(key)
-      return client ? cerudenCloudAccount(client) : null
+      return client ? boatAccount(client.computers, 'ceruden-cloud') : null
     }
     case 'boat':
       return boatAccount(boatClient(key))
@@ -105,7 +103,7 @@ export async function verifyCloudComputerProviderKey(
       if (!client) {
         return false
       }
-      await client.accountId()
+      await client.me()
       return true
     }
     case 'boat':
@@ -148,15 +146,17 @@ export function createCloudComputerDriver(
   const sshKey = () => ensureCloudComputerSshKey(userDataPath)
   const accounts = createAccountLedger(userDataPath)
   const drivers: Record<CloudComputerProvider, EnvironmentRecipeDriver> = {
-    'ceruden-cloud': new CerudenCloudRecipeDriver(repoPath, {
+    'ceruden-cloud': new BoatRecipeDriver(repoPath, {
+      provider: 'ceruden-cloud',
       client: async () => {
         const key = await readProviderKey('ceruden-cloud')
-        return key ? cerudenCloudClient(key) : null
+        return (key && cerudenCloudClient(key)?.computers) || null
       },
       preferences,
       sshKey,
       gitHubToken: readGitHubToken,
-      accounts
+      accounts,
+      trustHostKey: (query) => trustHostKey(query)
     }),
     boat: new BoatRecipeDriver(repoPath, {
       client: async () => {

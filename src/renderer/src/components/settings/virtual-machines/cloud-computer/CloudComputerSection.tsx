@@ -108,9 +108,8 @@ export function CloudComputerSection(): React.JSX.Element | null {
           description={
             meta.managed
               ? t(
-                  'cloudComputer.provider.managedDescription',
-                  '{{provider}} handles hosting, billing, and auto-sleep with 1-click sign-in and $5 starter credits.',
-                  { provider: meta.label }
+                  'cloudComputer.provider.runByUs',
+                  'We run the computer for you, from $12 a month. Bring your own Claude or ChatGPT plan.'
                 )
               : meta.hasFreeTier
                 ? t(
@@ -197,7 +196,7 @@ export function CloudComputerSection(): React.JSX.Element | null {
             <SettingsRow
               label={t('cloudComputer.size.label', 'Size')}
               description={
-                spec.minimumPlan > 20
+                !meta.managed && spec.minimumPlan > 20
                   ? t(
                       'cloudComputer.provider.sizeWithPlan',
                       '{{summary}}. Needs {{provider}}’s ${{plan}} plan.',
@@ -214,7 +213,7 @@ export function CloudComputerSection(): React.JSX.Element | null {
                   ariaLabel={t('cloudComputer.size.label', 'Size')}
                   value={status.size}
                   onChange={(size) => setPreferences({ size })}
-                  options={CLOUD_COMPUTER_SIZES.map((value) => ({
+                  options={(meta.sizes ?? CLOUD_COMPUTER_SIZES).map((value) => ({
                     value,
                     label: sizeLabels[value]
                   }))}
@@ -223,10 +222,17 @@ export function CloudComputerSection(): React.JSX.Element | null {
             />
             <SettingsRow
               label={t('cloudComputer.stop.label', 'Sleep after')}
-              description={t(
-                'cloudComputer.stop.about',
-                'A safety net for your bill, counted from when it starts, even if an agent is working. Opening the workspace wakes it. Boat keeps a sleeping computer’s files for at least 14 days, so push work you want to keep. On Boat’s trial it’s always 2 hours.'
-              )}
+              description={
+                meta.managed
+                  ? t(
+                      'cloudComputer.stop.managedAbout',
+                      'Saves your hours. Counted from when it starts, even if an agent is working, and never longer than 24 hours. Opening the workspace wakes it. Files are kept for at least 14 days while it sleeps, so push work you want to keep.'
+                    )
+                  : t(
+                      'cloudComputer.stop.about',
+                      'A safety net for your bill, counted from when it starts, even if an agent is working. Opening the workspace wakes it. Boat keeps a sleeping computer’s files for at least 14 days, so push work you want to keep. On Boat’s trial it’s always 2 hours.'
+                    )
+              }
               control={
                 <SettingsSegmentedControl
                   ariaLabel={t('cloudComputer.stop.label', 'Sleep after')}

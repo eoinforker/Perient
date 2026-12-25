@@ -42,6 +42,8 @@ export type CloudComputerProviderMetadata = {
   setupTitle: string
   setupDescription: string
   pasteDescription: string
+  /** Only these sizes, where the provider doesn't offer all of them. */
+  sizes?: readonly CloudComputerSize[]
   /** Sizes and approximate hourly rates for this provider. */
   specs: Record<CloudComputerSize, CloudComputerSizeSpec>
 }
@@ -55,22 +57,22 @@ export const CLOUD_COMPUTER_PROVIDER_METADATA: Record<
     label: 'Ceruden Cloud',
     shortLabel: 'Ceruden Cloud',
     managed: true,
-    hasFreeTier: true,
-    freeBadge: 'Turnkey',
+    hasFreeTier: false,
+    sizes: ['small', 'default'],
     keyLabel: 'Ceruden Cloud session',
     keyPlaceholder: 'cer_… (or https://cloud.ceruden.com|cer_…)',
     dashboardUrl: 'https://cloud.ceruden.com',
     dashboardButtonLabel: 'Sign in with GitHub',
     costSummary:
-      'Zero setup, no API keys to juggle. Sign in with GitHub to start with $5 in free compute credits (~50 hours), then top up prepaid credits or upgrade to Pro ($20/mo) anytime. Automatically syncs your repo, GitHub login, MCP servers, and skills.',
+      'We run the computer for you. Cloud is $12 a month for 100 hours, and Pro is $29 for 300. A small computer uses half an hour for every hour it’s on.',
     setupTitle: 'Sign in to Ceruden Cloud',
     setupDescription:
-      'Click below to sign in with GitHub in your browser. Ceruden connects automatically and includes $5 in starter compute credits with hard spend caps and idle auto-sleep.',
+      'Sign in with GitHub in your browser, then pick a plan. Computers stop when your hours run out, so there’s never an extra charge.',
     pasteDescription:
       'Prefer pasting a token from a self-hosted control plane? Paste `cer_…` or `https://your-host|cer_…` below.',
     specs: {
-      small: { vcpu: 2, memoryGB: 4, dollarsPerHour: '0.06', minimumPlan: 0 },
-      default: { vcpu: 4, memoryGB: 8, dollarsPerHour: '0.10', minimumPlan: 0 },
+      small: { vcpu: 2, memoryGB: 4, dollarsPerHour: '0.06', minimumPlan: 12 },
+      default: { vcpu: 4, memoryGB: 8, dollarsPerHour: '0.12', minimumPlan: 12 },
       large: { vcpu: 8, memoryGB: 16, dollarsPerHour: '0.20', minimumPlan: 0 },
       xlarge: { vcpu: 16, memoryGB: 32, dollarsPerHour: '0.40', minimumPlan: 20 }
     }

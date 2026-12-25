@@ -2,12 +2,12 @@ import { app } from 'electron'
 import type { Store } from '../../persistence/loading-store/store'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import {
+  CERUDEN_CLOUD_PLANS,
   CLOUD_COMPUTER_PROVIDERS,
   isCloudComputerProvider,
   isCloudComputerRecipe,
   parseCloudComputerPreferences,
   type CerudenCloudAccountSummary,
-  type CerudenCloudBillingPack,
   type CloudComputerActionResult,
   type CloudComputerKeyResult,
   type CloudComputerList,
@@ -50,18 +50,6 @@ import {
   saveProviderKey
 } from '../../cloud-computer/provider-key-store'
 import { cleanupOwnedEphemeralVmRuntime } from '../../ephemeral-vm/owned-runtime-cleanup'
-
-const BILLING_PACKS: readonly CerudenCloudBillingPack[] = [
-  'credits_10',
-  'credits_25',
-  'credits_50',
-  'pro_monthly',
-  'team_monthly'
-]
-
-function isBillingPack(value: unknown): value is CerudenCloudBillingPack {
-  return typeof value === 'string' && BILLING_PACKS.some((pack) => pack === value)
-}
 
 async function readProviderKeyStatus(
   provider: CloudComputerProvider
@@ -229,9 +217,10 @@ async function forgetComputer(store: Store, runtimeId: unknown): Promise<void> {
   await cleanupOwnedEphemeralVmRuntime(store, userDataPath, record.id)
 }
 
-async function createManagedCheckoutUrl(pack: unknown): Promise<CloudComputerUrlResult> {
-  if (!isBillingPack(pack)) {
-    return { ok: false, error: 'Unknown Ceruden Cloud credit pack or plan.' }
+async function createManagedCheckoutUrl(candidate: unknown): Promise<CloudComputerUrlResult> {
+  const plan = CERUDEN_CLOUD_PLANS.find((id) => id === candidate)
+  if (!plan) {
+    return { ok: false, error: 'Unknown Ceruden Cloud plan.' }
   }
   try {
     const key = await readProviderKey('ceruden-cloud')
@@ -239,7 +228,7 @@ async function createManagedCheckoutUrl(pack: unknown): Promise<CloudComputerUrl
     if (!client) {
       return { ok: false, error: 'Sign in to Ceruden Cloud first.' }
     }
-    return { ok: true, url: await client.createCheckout(pack) }
+    return { ok: true, url: await client.createCheckout(plan) }
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : String(error) }
   }
@@ -274,8 +263,8 @@ export function registerCloudComputerHandlers(store: Store, ipc: IpcHandleRegist
     const { signInUrl } = startCerudenCloudSignIn()
     return { ok: true, url: signInUrl }
   })
-  ipc.handle('cloudComputer:createCheckout', (_event, args?: { pack?: unknown }) =>
-    createManagedCheckoutUrl(args?.pack)
+  ipc.handle('cloudComputer:createCheckout', (_event, args?: { plan?: unknown }) =>
+    createManagedCheckoutUrl(args?.plan)
   )
   ipc.handle('cloudComputer:createBillingPortal', () => createManagedBillingPortalUrl())
   ipc.handle(
@@ -291,6 +280,14 @@ export function registerCloudComputerHandlers(store: Store, ipc: IpcHandleRegist
   )
   ipc.handle('cloudComputer:clearKey', async (_event, args?: { provider?: unknown }) => {
     const provider = await resolveProvider(args?.provider)
+    if (provider === 'ceruden-cloud') {
+      const key = await readProviderKey(provider).catch(() => null)
+      // Signing out here must work even when Ceruden Cloud can't be reached.
+      await (key &&
+        cerudenCloudClient(key)
+          ?.signOut()
+          .catch(() => undefined))
+    }
     await clearProviderKey(provider)
     return readStatus()
   })

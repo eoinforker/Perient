@@ -1,27 +1,23 @@
-# Ceruden Cloud Control Plane
+# Ceruden Cloud
 
-Multi-tenant Cloudflare Worker + Durable Objects control plane powering **Ceruden Cloud** (turnkey, zero-API-key managed cloud computers with GitHub OAuth sign-in, Stripe prepaid credits / Pro & Team subscriptions, live 5-minute cron usage metering & auto-sleep reaper, and authenticated per-sandbox live preview URLs).
+The service behind Ceruden Cloud: people sign in with GitHub, pay for a plan, and get cloud computers without an account anywhere else. The computers run at [Boat](https://boat.dev). This Worker stands between them and the app, and does three things: it checks that a computer belongs to whoever is asking, it keeps each account inside its plan's hours, and it keeps our Boat key secret. Terminals connect straight to the computer.
 
-## 5-Minute Production Deploy
+| Plan  | Price       | Hours a month | On at once |
+| ----- | ----------- | ------------- | ---------- |
+| Cloud | $12 a month | 100           | 2          |
+| Pro   | $29 a month | 300           | 5          |
 
-1. **Install dependencies:**
+Hours count at the medium size (4 cores, 8 GB). Small counts half and large counts double. Hours are set aside before a computer turns on, so an account can't run past its plan.
 
-   ```bash
-   cd examples/ceruden-cloud-control-plane
-   npm install
-   ```
+## Open it
 
-2. **Create a GitHub OAuth App** (Settings → Developer settings → OAuth Apps):
-   - Homepage URL: `https://cloud.ceruden.com`
-   - Authorization callback URL: `https://cloud.ceruden.com/auth/github/callback`
-
-3. **Create a Stripe Webhook** (Developers → Webhooks):
-   - Endpoint URL: `https://cloud.ceruden.com/v1/billing/webhook`
-   - Events: `checkout.session.completed`, `invoice.paid`, `customer.subscription.deleted`
-
-4. **Set the 4 Worker secrets & deploy:**
+1. Boat: create an account and an API key. The $20 plan covers small and medium. For large, move to the $100 plan and add `large` to `SIZES` in `wrangler.jsonc`.
+2. GitHub: create an OAuth app with the callback `https://cloud.ceruden.com/auth/github/callback`.
+3. Stripe: create two monthly prices, $12 and $29, and put their ids in `wrangler.jsonc` as `STRIPE_PRICE_CLOUD` and `STRIPE_PRICE_PRO`. Add a webhook to `https://cloud.ceruden.com/v1/billing/webhook` for `customer.subscription.created`, `customer.subscription.updated` and `customer.subscription.deleted`. In the customer portal, turn on cancelling and switching between the two prices.
+4. Save the secrets and deploy:
 
    ```bash
+   npx wrangler secret put BOAT_API_KEY
    npx wrangler secret put GITHUB_CLIENT_ID
    npx wrangler secret put GITHUB_CLIENT_SECRET
    npx wrangler secret put STRIPE_SECRET_KEY
@@ -29,11 +25,18 @@ Multi-tenant Cloudflare Worker + Durable Objects control plane powering **Cerude
    npx wrangler deploy
    ```
 
-5. **Map custom domain `cloud.ceruden.com`** in Cloudflare Dashboard → Workers & Pages → `ceruden-cloud-control-plane` → Settings → Domains & Routes.
+5. Point `cloud.ceruden.com` at the Worker.
+6. Let people in. `MAY_SUBSCRIBE` is a comma separated list of GitHub names, and `*` opens it to everyone. Then show the choice in the app: `selectableCloudComputerProviders` in `src/shared/cloud-computer/cloud-computer-providers.ts`.
 
-Once deployed:
+## Every five minutes
 
-- Every Ceruden desktop user can click **New Workspace → Run on → Cloud computer** (or **Settings → Cloud computers → Ceruden Cloud**) and sign in with GitHub in 1 click.
-- New accounts automatically receive **$5.00 in free starter compute credits** (~50 hours).
-- A **5-minute Cloudflare Cron Trigger (`*/5 * * * *`)** meters active sandboxes and automatically puts any sandbox to sleep when it reaches its `sleepsAt` deadline or `$0` credit balance.
-- Every running sandbox exposes a durable authenticated preview proxy at `https://cloud.ceruden.com/preview/<sandboxId>/` that auto-wakes sleeping sandboxes on demand.
+A timer compares our books with Boat's list. It adds up hours, and stops any computer whose time or plan has ended. Stopping keeps the files, which Boat holds for at least 14 days.
+
+## Test
+
+```bash
+npm install
+npm test
+```
+
+The tests run the real Worker against stand-ins for GitHub, Stripe and Boat.
