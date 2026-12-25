@@ -1427,7 +1427,11 @@
       "reconnecting": "Reconnecting…",
       "connecting": "Connecting…",
       "labelWithHint": "{{label}}, {{hint}}",
-      "turnOnTailscale": "Turn on Tailscale on this phone"
+      "turnOnTailscale": "Turn on Tailscale on this phone",
+      "lastSeenJustNow": "Last seen just now (asleep or offline)",
+      "lastSeenMinutes": "Last seen {{count}} min ago (asleep or offline)",
+      "lastSeenHours": "Last seen {{count}} hr ago (asleep or offline)",
+      "lastSeenDays": "Last seen {{count}}d ago (asleep or offline)"
     },
     "hostEndpoint": {
       "addressRequired": "Enter an address.",
@@ -2230,7 +2234,8 @@
     "hostOfflineBanner": {
       "offline": "Can’t reach {{host}}",
       "reconnecting": "Reconnecting to {{host}}…",
-      "asOf": "As of {{time}}"
+      "asOf": "As of {{time}}",
+      "lastSeenOffline": "Last seen {{time}} (asleep or offline)"
     },
     "offlineAsOfTime": {
       "yesterday": "yesterday, {{time}}"

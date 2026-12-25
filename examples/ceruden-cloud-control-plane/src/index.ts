@@ -248,16 +248,37 @@ export default {
     if (request.method === 'POST' && action === 'connect') {
       const body = readRecord(await request.json().catch(() => ({})))
       const projectRoot = typeof body.projectRoot === 'string' ? body.projectRoot : '/workspace'
+      const quotedRoot = JSON.stringify(projectRoot)
       const start = await sandbox.exec(
-        'cerudend --print-pairing-code || npx --yes @ceruden/cli serve --print-pairing-code',
+        `(ceruden-ide serve --recipe-json --project-root ${quotedRoot} --port 0 || ceru serve --recipe-json --project-root ${quotedRoot} --port 0)`,
         { cwd: projectRoot }
       )
-      const pairingCode = `${start.stdout ?? ''}\n${start.stderr ?? ''}`
-        .split(/\r?\n/)
-        .map((line) => line.trim())
-        .find((line) => line.startsWith('ceruden://pair'))
+      const rawOut = `${start.stdout ?? ''}\n${start.stderr ?? ''}`
+      let pairingCode: string | null = null
+      const lastLine = (start.stdout ?? '').trim().split(/\r?\n/).at(-1) ?? ''
+      if (lastLine.startsWith('{')) {
+        try {
+          const parsed = readRecord(JSON.parse(lastLine))
+          const conn = readRecord(parsed.connection)
+          if (typeof parsed.pairingCode === 'string' && parsed.pairingCode) {
+            pairingCode = parsed.pairingCode
+          } else if (typeof conn.pairingCode === 'string' && conn.pairingCode) {
+            pairingCode = conn.pairingCode
+          }
+        } catch {
+          pairingCode = null
+        }
+      }
+      pairingCode ??=
+        rawOut
+          .split(/\r?\n/)
+          .map((line) => line.trim())
+          .find((line) => line.startsWith('ceruden://pair')) ?? null
       if (!pairingCode) {
-        return jsonResponse({ error: 'Sandbox could not start cerudend pairing server.' }, 502)
+        return jsonResponse(
+          { error: start.stderr || 'Sandbox could not start ceruden-ide serve pairing daemon.' },
+          502
+        )
       }
       const baseUrl = env.APP_BASE_URL.replace(/\/+$/, '')
       return jsonResponse({

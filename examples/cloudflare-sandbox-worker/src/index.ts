@@ -194,13 +194,15 @@ export default {
       const body = asObject(await request.json())
       const projectRoot =
         typeof body.projectRoot === 'string' && body.projectRoot ? body.projectRoot : '/workspace'
+      const quotedRoot = JSON.stringify(projectRoot)
       const result = await sandbox.exec(
-        `ceru serve --project-root ${JSON.stringify(projectRoot)} --recipe-json`
+        `(ceruden-ide serve --recipe-json --project-root ${quotedRoot} --port 0 || ceru serve --recipe-json --project-root ${quotedRoot} --port 0)`
       )
       if (result.exitCode !== 0) {
-        return json({ error: result.stderr || 'Failed to start ceru serve in sandbox' }, 500)
+        return json({ error: result.stderr || 'Failed to start ceruden-ide serve in sandbox' }, 500)
       }
-      const parsed = asObject(JSON.parse(result.stdout.trim()))
+      const lastLine = result.stdout.trim().split(/\r?\n/).at(-1) ?? '{}'
+      const parsed = asObject(JSON.parse(lastLine))
       const connection = asObject(parsed.connection)
       const pairingCode =
         typeof parsed.pairingCode === 'string'
@@ -209,7 +211,7 @@ export default {
             ? connection.pairingCode
             : null
       if (!pairingCode) {
-        return json({ error: 'ceru serve did not emit a pairingCode' }, 500)
+        return json({ error: 'ceruden-ide serve did not emit a pairingCode' }, 500)
       }
       return json({ pairingCode, projectRoot })
     }
