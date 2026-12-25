@@ -51,16 +51,16 @@ export function AllAgentsPermissionSetting({
             <Button
               type="button"
               variant="outline"
-              size="xs"
+              size="sm"
               aria-label={title}
-              className="w-52 max-w-full justify-between"
+              className="w-52 max-w-full justify-between px-3 font-normal"
             >
               {choice === null ? (
                 <span className="h-4" />
               ) : (
                 <AgentPermissionChoiceName choice={choice} ownLabel={ownLabel} truncate />
               )}
-              <ChevronDown className="size-3 shrink-0" />
+              <ChevronDown className="size-4 shrink-0 opacity-50" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -89,9 +89,9 @@ export function AllAgentsPermissionSetting({
               <Button
                 type="button"
                 variant="outline"
-                size="xs"
+                size="sm"
                 aria-label={withoutAutoTitle}
-                className="w-52 max-w-full justify-between"
+                className="w-52 max-w-full justify-between px-3 font-normal"
               >
                 {withoutAutoChoice === null ? (
                   <span className="truncate">{t('settings.agents.permissionMixed', 'Mixed')}</span>
@@ -102,7 +102,7 @@ export function AllAgentsPermissionSetting({
                     truncate
                   />
                 )}
-                <ChevronDown className="size-3 shrink-0" />
+                <ChevronDown className="size-4 shrink-0 opacity-50" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent

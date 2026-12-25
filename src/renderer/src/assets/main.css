@@ -4435,7 +4435,7 @@ html.native-shell body > .status-bar-change-notice-card {
 
 .settings-view-shell
   > :not(aside)
-  [data-slot='button']:is(
+  button[data-variant]:is(
     [data-size='sm'],
     [data-size='default'],
     [data-size='xs']:is(
@@ -4446,6 +4446,13 @@ html.native-shell body > .status-bar-change-notice-card {
     )
   ):not([class*='h-auto']) {
   min-height: 28px;
+  height: 28px;
+}
+
+.settings-view-shell
+  > :not(aside)
+  button[data-variant='outline']:is([data-size='icon'], [data-size='icon-sm']) {
+  width: 28px;
   height: 28px;
 }
 

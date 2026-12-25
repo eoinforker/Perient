@@ -37,7 +37,7 @@ export function MobileAutoRestoreFitSection({
             onAutoRestoreFitChange(opt.ms)
           }}
         >
-          <SelectTrigger id={restoreId} size="sm" className="w-52 max-w-full">
+          <SelectTrigger id={restoreId} size="sm" className="w-60 max-w-full">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

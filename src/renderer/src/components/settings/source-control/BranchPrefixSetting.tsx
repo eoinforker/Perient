@@ -133,7 +133,7 @@ export function BranchPrefixSetting({
                 : t('auto.components.settings.GitPane.aefa1ecb59', 'No git username configured')
               : t('auto.components.settings.GitPane.b559bf9899', 'e.g. feature')
           }
-          className="ml-auto max-w-xs"
+          className="ml-auto block max-w-xs"
           readOnly={usesGitUsername || !ready}
         />
       )}
