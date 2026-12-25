@@ -1581,6 +1581,24 @@
         "selectedSource": "Selected Warp themes",
         "singleTheme": "Warp theme",
         "themesLabel": "Warp themes"
+      },
+      "ownBackground": {
+        "tooLarge": "That file is too big. Pictures can be up to 60 MB and videos up to 200 MB.",
+        "unreadable": "Ceruden can’t show that file. Try a JPG, a PNG or an H.264 MP4.",
+        "strength": "How much shows through",
+        "reduced": "Hidden while Reduce visual effects is on.",
+        "change": "Change",
+        "choose": "Choose a file",
+        "remove": "Remove",
+        "strengthDescription": "Chats stay easier to read, so less shows behind them than behind terminals.",
+        "title": "Background",
+        "description": "Put a picture or video of yours behind chats and terminals.",
+        "keywords": {
+          "wallpaper": "wallpaper",
+          "photo": "photo",
+          "image": "image",
+          "video": "video"
+        }
       }
     },
     "browser": {
@@ -30212,7 +30230,9 @@
       "importGhosttyConfig": "Import Ghostty Config",
       "importKittyConfig": "Import Kitty Config",
       "pickAppIcon": "Choose app icon",
-      "appIconImage": "App icon image"
+      "appIconImage": "App icon image",
+      "pickBackground": "Choose a background",
+      "backgroundFiles": "Pictures and videos"
     }
   },
   "taskProviders": {

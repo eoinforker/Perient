@@ -2,6 +2,9 @@ import type { PluginThemeBackground } from '../../../../shared/plugins/artifacts
 import { useThemeBackgroundStore } from '@/store/appearance/theme-background'
 import { syncWindowMaterialWithThemeBackground } from './window-material-runtime'
 
+/** A theme's background, or the person's own, which may be a video with no still. */
+export type BackgroundPaint = Omit<PluginThemeBackground, 'url'> & { url?: string; own?: boolean }
+
 const SIZE: Record<
   NonNullable<PluginThemeBackground['size']>,
   [size: string, repeat: string, videoFit: string]
@@ -26,7 +29,7 @@ const PROPERTIES = [
  *  Its video, if any, layers over it (theme-background-video.ts). `surfaceOpacity` is Background
  *  Opacity, which chats over the image paint at too. */
 export function applyThemeBackground(
-  background: PluginThemeBackground | null | undefined,
+  background: BackgroundPaint | null | undefined,
   surfaceOpacity = 1,
   root: HTMLElement = document.documentElement
 ): void {
@@ -40,10 +43,10 @@ export function applyThemeBackground(
     return
   }
   const [size, repeat, videoFit] = SIZE[background.size ?? 'cover']
-  // Why JSON quoting: registration only admits ceruden-plugin-image URLs, and a quoted CSS string cannot break out.
+  // Why JSON quoting: URLs are built by main or from a checked file name, and a quoted CSS string cannot break out.
   root.style.setProperty(
     '--ceruden-theme-background-image',
-    `url(${JSON.stringify(background.url)})`
+    background.url ? `url(${JSON.stringify(background.url)})` : 'none'
   )
   root.style.setProperty('--ceruden-theme-background-size', size)
   root.style.setProperty('--ceruden-theme-background-repeat', repeat)

@@ -5,7 +5,8 @@ import { applyCodeFontSmoothing } from '@/lib/editor/appearance/code-font-smooth
 import { applyMarkdownCodeFontFamily } from '@/lib/editor/appearance/markdown-code-font'
 import { useSplitDividerSetting } from '@/hooks/theme/use-split-divider-setting'
 import { rebuildAllTerminalWebglRenderers } from '@/lib/pane-manager/pane-manager-registry'
-import { applyThemeBackground } from './theme-background'
+import { applyThemeBackground, type BackgroundPaint } from './theme-background'
+import { ownBackgroundPaint } from './own-background-paint'
 import { syncRootCssNumber } from './root-css-number'
 import { syncThemeBackgroundVideo } from './theme-background-video'
 import { usePrefersReducedMotion } from '../../hooks/theme/usePrefersReducedMotion'
@@ -72,12 +73,14 @@ export function useDocumentAppearance(): void {
   // Why re-parse: the theme list keeps the registration as received, and a newer host may send
   // a background this build cannot paint; it must drop to no image, never reach CSS.
   const registeredBackground = pluginTheme?.background
-  const themeBackground = useMemo(
+  const ownBackground = useAppStoreKey('settings', (settings) => settings?.ownBackground)
+  const themeBackground = useMemo<BackgroundPaint | undefined>(
     () =>
-      registeredBackground === undefined
+      ownBackgroundPaint(ownBackground) ??
+      (registeredBackground === undefined
         ? undefined
-        : tolerantPluginThemeBackgroundRegistration.parse(registeredBackground),
-    [registeredBackground]
+        : tolerantPluginThemeBackgroundRegistration.parse(registeredBackground)),
+    [ownBackground, registeredBackground]
   )
 
   useEffect(() => {
@@ -134,15 +137,18 @@ export function useDocumentAppearance(): void {
   }, [pluginThemesLoaded, paintsBackground, surfaceOpacity, themeBackground])
 
   const reduceMotion = usePrefersReducedMotion()
+  // Why own is kept: it has no still, so it holds its first frame instead.
   const video =
-    paintsBackground && !reduceMotion && themeBackground?.videoUrl ? themeBackground : null
+    paintsBackground && themeBackground?.videoUrl && (!reduceMotion || themeBackground.own)
+      ? themeBackground
+      : null
   // Why only while active: each frame costs a decode and a window composite, even unfocused.
-  const windowActive = useWindowActive(video !== null)
+  const windowActive = useWindowActive(video !== null && !reduceMotion)
   useEffect(() => {
     if (pluginThemesLoaded) {
-      syncThemeBackgroundVideo(video, windowActive)
+      syncThemeBackgroundVideo(video, windowActive && !reduceMotion)
     }
-  }, [pluginThemesLoaded, video, windowActive])
+  }, [pluginThemesLoaded, video, windowActive, reduceMotion])
 
   // Why after useAppThemePaint: a followed editor reads the colors it just painted. Built-in
   // choices resolve before the plugin list loads; a plugin choice follows the app until then.

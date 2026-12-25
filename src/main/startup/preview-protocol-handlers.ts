@@ -1,4 +1,5 @@
 import { protocol } from 'electron'
+import { OWN_BACKGROUND_SCHEME } from '../../shared/appearance/own-background'
 import { CONNECTOR_AVATAR_SCHEME } from '../../shared/connector-avatar-scheme'
 import { MEDIA_PREVIEW_SCHEME } from '../../shared/file-preview/media-preview-scheme'
 import { JIRA_IMAGE_SCHEME } from '../../shared/jira/jira-attachment-image'
@@ -18,5 +19,9 @@ export function installPreviewProtocolHandlers(readJiraImage?: JiraAttachmentIma
     const { handleConnectorAvatarRequest } =
       await import('../connector-avatars/connector-avatar-protocol')
     return handleConnectorAvatarRequest(request)
+  })
+  protocol.handle(OWN_BACKGROUND_SCHEME, async (request) => {
+    const { ownBackgroundFiles } = await import('../own-background/own-background-ipc')
+    return ownBackgroundFiles().respond(request)
   })
 }

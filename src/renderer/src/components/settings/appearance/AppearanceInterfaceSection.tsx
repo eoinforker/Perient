@@ -3,6 +3,7 @@ import type React from 'react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { UIZoomControl } from './UIZoomControl'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
+import { OwnBackgroundSetting } from './OwnBackgroundSetting'
 import { ReduceVisualEffectsSetting } from './ReduceVisualEffectsSetting'
 import { getReduceVisualEffectsEntries } from './appearance-reduce-visual-effects-search'
 import { SettingsGroupDisclosure } from '../section-layout/SettingsGroupDisclosure'
@@ -160,6 +161,12 @@ export function AppearanceInterfaceSection({
           />
         </SearchableSetting>
       ))}
+
+      <OwnBackgroundSetting
+        settings={settings}
+        updateSettings={updateSettings}
+        forceVisible={forceVisiblePrimary}
+      />
 
       {editorThemeSlots.map((slot) => (
         <SearchableSetting
