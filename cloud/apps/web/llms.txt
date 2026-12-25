@@ -1,6 +1,6 @@
 # Ceruden
 
-> Free, open source desktop app for running many coding agents side by side, each in its own git worktree, with diff review, a built-in browser, bots and a phone app.
+> Free, open source desktop app for running many coding agents side by side, each in its own git worktree, with diff review, a built-in browser, bots, multi-provider cloud computers (turnkey Ceruden Cloud or InstaBox/Boat/exe.dev/Cloudflare), and an account-free encrypted phone relay.
 
 ## Pages
 
@@ -9,7 +9,7 @@
 - [Plugins](https://ceruden.com/plugins/): panels, themes, icons and languages
 - [Docs](https://ceruden.com/docs/): how to install and use it
 - [Commands](https://ceruden.com/docs/commands): every `ceru` command
-- [Pricing](https://ceruden.com/pricing): free on your computer and your own server
+- [Pricing](https://ceruden.com/pricing): free on your computer and your own server or cloud, plus optional turnkey Ceruden Cloud with $5 free credits
 - [Download](https://ceruden.com/download): installers for macOS, Windows and Linux
 - [Privacy](https://ceruden.com/privacy)
 - [Terms](https://ceruden.com/terms)

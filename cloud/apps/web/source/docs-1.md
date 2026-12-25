@@ -285,15 +285,21 @@ Press {Mod+E} and talk. The words land where your cursor is. You choose which sp
 === sessions | Sessions and restore
 Close Ceruden and your agents keep working. Open it again and everything is where you left it.
 
+## Stay awake while agents work
+
+By default, Ceruden keeps your laptop awake while any agent is actively running, then lets it sleep normally as soon as your agents are idle. You can change this under **Settings → General → Keep computer awake**.
+
 ## What comes back
 
 - Your workspaces, tabs and splits.
 - What each terminal printed, including while Ceruden was closed.
 - Agents that were running. A small background process keeps them alive when the window closes.
 
-## What doesn't
+## Surviving a computer restart
 
-Restarting your computer stops every agent. Your layout and the last output come back, and most agents can pick up the conversation again.
+Turn on **Launch at login** (or install the headless service with `ceru serve --install-service` on macOS, Linux or Windows) and Ceruden saves an atomic restart manifest before shutdown. When your machine comes back up, Ceruden launches automatically, resumes the agents that were active, and sends a summary notification to your paired phone.
+
+Without auto-start enabled, your layout and last terminal output still come back when you open Ceruden, and most agents can pick up the conversation again.
 
 ## Find an old conversation
 
@@ -327,7 +333,7 @@ Open a server to switch it off for some agents or some projects. New chats get y
 
 ## Good to know
 
-- Each computer has its own list. A new one can copy servers from this one, but not the keys or sign-ins.
+- Each computer has its own list. When you launch a [cloud computer](cloud-computers), Ceruden automatically hands off your local MCP servers and custom skills (`~/.claude/skills`, `~/.agents/skills`) to the cloud workspace.
 - Keys you enter are stored by Ceruden and are not written into an agent's settings file.
 - Bots don't get your servers unless you turn on **Your MCP servers** in the bot's **Tools**.
 

@@ -39,8 +39,8 @@
       <nav class="sheet" id="sheet" aria-label="Mobile" hidden><a href="/#run">Agents</a><a href="/#den">Bots</a><a href="/plugins/">Plugins</a><a href="/pricing">Pricing</a><a href="/blog/">Blog</a><a href="/docs/">Docs</a><a href="https://github.com/eoinforker/ceruden" target="_blank" rel="noopener">GitHub</a></nav>
     </header>
 
-    <main id="main" class="legal-page"><article><h1>Privacy</h1><p>Last changed on 22 December 2026.</p>
-<p>Ceruden is an app that runs on your computer. You don&#39;t make an account, and we don&#39;t receive your code, your prompts or what your agents write.</p>
+    <main id="main" class="legal-page"><article><h1>Privacy</h1><p>Last changed on 25 December 2026.</p>
+<p>Ceruden is an app that runs on your computer. You don&#39;t need an account for local use, self-hosted servers, bring-your-own-cloud providers or the mobile relay, and we don&#39;t receive your local code, prompts or what your agents write.</p>
 <h2 id="what-stays-on-your-computer">What stays on your computer</h2>
 <p>Projects, chats, terminal output, bot memory, settings and saved keys. If you run Ceruden on a server, they stay on that server. Delete them by removing Ceruden&#39;s data folder.</p>
 <h2 id="what-your-agents-send">What your agents send</h2>
@@ -49,6 +49,10 @@
 <p>When you connect GitHub, GitLab, Linear, Jira, Google, Telegram or another service, Ceruden talks to it straight from your computer. We don&#39;t sit in between.</p>
 <p>The app also asks GitHub whether a newer version is out.</p>
 <p>Ceruden also asks your agents&#39; providers how much of your plan is left, using the sign-in you already have.</p>
+<h2 id="mobile-relay">Mobile relay</h2>
+<p>When your phone and computer aren&#39;t on the same Wi-Fi or Tailscale network, Ceruden forwards messages through <code>relay.ceruden.com</code>. Messages are encrypted end to end between your paired devices. The relay requires no account and cannot read your code, prompts or terminal output.</p>
+<h2 id="ceruden-cloud-optional">Ceruden Cloud (optional)</h2>
+<p>If you choose to sign in with GitHub to run managed cloud computers on Ceruden Cloud, we store your GitHub user ID, handle, email address, credit balance, billing records (processed by Stripe) and cloud machine metadata so we can provision, auto-sleep and bill your machines. Local workspaces and bring-your-own-cloud providers never send data to Ceruden Cloud.</p>
 <h2 id="usage-statistics">Usage statistics</h2>
 <p>This release sends no usage statistics, whether you download it or build it from source.</p>
 <p>A later release may send limited statistics: the version of Ceruden, your operating system, which features and agents were used and how much, with a random number that stands for your installation. They would go to PostHog. They would never include code, prompts, answers, file names, project names or web addresses.</p>
