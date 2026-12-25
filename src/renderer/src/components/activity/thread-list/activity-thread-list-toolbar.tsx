@@ -193,8 +193,7 @@ export function ActivityThreadListToolbar({
             <Button
               type="button"
               variant="ghost-muted"
-              size="sm"
-              className="h-7 gap-1 px-2 text-[11px]"
+              size="toolbar"
               onClick={onMarkAllThreadsRead}
               disabled={!hasUnreadThreads}
             >
@@ -208,8 +207,7 @@ export function ActivityThreadListToolbar({
             <Button
               type="button"
               variant="ghost-muted"
-              size="sm"
-              className="h-7 gap-1 px-2 text-[11px]"
+              size="toolbar"
               onClick={onClearCompleted}
               disabled={!hasCompletedThreads}
             >
