@@ -292,7 +292,7 @@ Your agents can run on this computer, or on one that's faster or never sleeps.
 | **This computer** | Everyday work | Nothing extra |
 | **SSH** | A server or a strong machine you already log in to | An SSH login |
 | **Ceruden on another computer** | Work that has to carry on when your laptop is closed | Ceruden on both |
-| **[Cloud computer](cloud-computers)** | A fresh machine for each workspace, with nothing to set up | GitHub sign-in (Ceruden Cloud) or your own cloud key |
+| **[Cloud computer](cloud-computers)** | A fresh machine for each workspace, with nothing to set up | Your own cloud key |
 
 ## Which one to choose
 
@@ -332,24 +332,9 @@ Agents keep running. Ceruden reconnects by itself and shows what you missed. A c
 === cloud-computers | Cloud computers
 Give a workspace its own machine in the cloud. It keeps working when your laptop is closed, sleeps automatically when idle, and syncs your local MCP servers and skills.
 
-Choose turnkey **Ceruden Cloud** with 1-click GitHub sign-in, or bring your own account from **InstaBox**, **Boat**, **exe.dev** or **Cloudflare Sandbox**.
+Bring your own account from **InstaBox**, **Boat**, **exe.dev** or **Cloudflare Sandbox**.
 
-## Turnkey: Ceruden Cloud
-
-No API keys or cloud accounts to configure:
-
-1. Create a workspace and choose **Cloud computer** under **Run on** (or open **Settings → Remote Ceruden Servers**).
-2. Click **Sign in with GitHub**. Your browser opens and connects Ceruden automatically.
-3. Start with **$5 in free compute credits** (~50 hours on a 4 vCPU / 8 GB machine), with hard spend caps and automatic idle sleep.
-
-When you need more compute, top up prepaid credits ($10, $25 or $50) or switch to **Pro** ($20/month with $20 in credits) or **Team** ($49/seat/month with $50 in credits) directly from Settings.
-
-| Size | Machine | Ceruden Cloud |
-| --- | --- | --- |
-| **Small** | 2 vCPU, 4 GB | $0.06 an hour |
-| **Medium** | 4 vCPU, 8 GB | $0.10 an hour |
-| **Large** | 8 vCPU, 16 GB | $0.20 an hour |
-| **Extra large** | 16 vCPU, 32 GB | $0.40 an hour (Pro+) |
+**Ceruden Cloud**, where we run the computer for you, isn't open yet. It will be $12 a month with 100 hours on 4 cores and 8 GB, using the Claude or ChatGPT plan you already have. [Join the founding list](/pricing) to go first.
 
 ## Bring your own cloud provider
 
@@ -374,7 +359,6 @@ The machine comes with Git, Node, Docker, GitHub CLI (`gh`) and the main coding 
 
 ## Live previews, sleep and delete
 
-- **Live previews:** Running a dev server inside Ceruden Cloud? Click **Preview** on the cloud workspace row to open an authenticated HTTPS preview URL. If the machine is asleep, opening the preview wakes it automatically.
 - **Auto-sleep:** Idle cloud computers sleep automatically (and cost nothing while asleep). Opening the workspace or preview wakes them with files intact.
 - **Delete:** Deleting the workspace deletes the cloud machine, so push your work first.
 

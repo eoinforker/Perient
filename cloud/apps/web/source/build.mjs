@@ -348,24 +348,37 @@ ${[['Get the code', 'git clone https://github.com/eoinforker/ceruden.git'], ['Go
     </main>
 `
 })) }
+const listForm = (to, label) => `<form class="join" method="post" action="${to}"><label><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required /></label><label class="join-extra" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label><button class="btn btn-cream" type="submit">${label}</button></form>`
 write('pricing.html', page({
-  title: 'Pricing | Ceruden', description: 'Ceruden is free on your computer and free with your own server or cloud. Optional turnkey Ceruden Cloud starts with $5 in free compute credits.', path: '/pricing', current: '/pricing', css: ['plugins/plugins.css'],
+  title: 'Pricing | Ceruden', description: 'Ceruden is free on your computer and free with your own server or cloud. Ceruden Cloud will be $12 a month, and the founding list is open.', path: '/pricing', current: '/pricing', css: ['plugins/plugins.css'],
   body: `    <main id="main" class="wrap cost">
-      <header class="p-top"><h1><span class="line"><span>Free on your machines.</span></span> <span class="line"><span>Cloud when you want it.</span></span></h1><p>No seats, no account and no limit on agents when you run locally or bring your own cloud. Want hosted machines with zero setup? Start on Ceruden Cloud with $5 in free credits.</p></header>
+      <header class="p-top"><h1><span class="line"><span>Free on your machines.</span></span> <span class="line"><span>Cloud when you want it.</span></span></h1><p>No seats, no account and no limit on agents when you run locally or bring your own cloud. Want us to run the computer? Join the Ceruden Cloud founding list.</p></header>
       <div class="plans">
         <section class="plan plan-here"><h2>On your computer</h2><strong>$0</strong><p>Mac, Windows or Linux. Open a repo and go.</p><ul><li>As many agents and workspaces as your computer can run</li><li>Bots, memory, schedules and templates</li><li>Diff review, built-in browser and pull requests</li><li>Phone app with encrypted Wi-Fi, Tailscale and relay</li><li>Stays awake while agents work, resumes after restarts</li><li>Every plugin</li></ul><a class="btn btn-cream" href="/download">Get Ceruden</a></section>
-        <section class="plan"><h2>Ceruden Cloud</h2><strong>$5<span>free credits</span></strong><p>Turnkey cloud computers. Sign in with GitHub and run in seconds — no API keys or servers to manage.</p><ul><li>~50 hrs included (~$0.10/hr for 4 vCPU, 8 GB)</li><li>Prepaid top-ups from $10, or Pro ($20/mo) and Team ($49/seat/mo)</li><li>Syncs your repo, GitHub login, MCP servers and skills</li><li>1-click live app previews and automatic idle sleep caps</li><li>Keeps working when your laptop is closed</li></ul><a class="btn btn-glass" href="/docs/cloud-computers">Set up Ceruden Cloud</a></section>
+        <section class="plan" id="founding"><h2>Ceruden Cloud</h2><strong>$12<span>a month</span></strong><p>Already pay for Claude or ChatGPT? Bring that plan and pay us only for the computer. It isn’t open yet, so join the founding list to go first.</p><ul><li>100 hours a month on 4 cores and 8 GB</li><li>Works with the AI plan you already have</li><li>Keeps working when your laptop is closed</li><li>Sleeps when idle, so quiet time doesn’t use your hours</li></ul>${listForm('/founding', 'Join the founding list')}<small>No card and no charge. We’ll only email you about Ceruden Cloud. <a href="/privacy">Privacy</a></small></section>
         <section class="plan"><h2>Your own server or cloud</h2><strong>$0</strong><p>Bring your own box or cloud provider. You pay them directly and Ceruden adds nothing on top.</p><ul><li>Everything in the app, with no per-seat charge</li><li>InstaBox ($0 free tier), Boat, exe.dev and Cloudflare Sandbox</li><li>Self-hosted <code>ceru serve</code> with system service auto-start</li><li>Local MCP servers and skills hand off automatically</li><li>Reach it from your desktop or your phone</li></ul><a class="btn btn-glass" href="/docs/remote">Ways to run</a></section>
       </div>
       <section class="asks"><h2>Fair questions.</h2>
         <div><h3>What do I still pay for?</h3><p>Your agents. Claude Code, Codex and the rest use the plan or key you already have. We don’t resell them or add a fee.</p></div>
-        <div><h3>What does it cost a team?</h3><p>Nothing on your own machines, servers or cloud accounts — we don’t charge per person. If your team wants managed cloud computers with shared billing, Ceruden Cloud Team is $49/seat/mo with $50 in monthly compute credits.</p></div>
+        <div><h3>What does it cost a team?</h3><p>Nothing on your own machines, servers or cloud accounts. We don’t charge per person.</p></div>
         <div><h3>Can you take it away later?</h3><p>No. It’s <a href="${REPO}/blob/main/LICENSE" target="_blank" rel="noopener">MIT licensed</a>, so the version you have is yours to keep, change and share.</p></div>
-        <div><h3>How do you make money?</h3><p>Through optional Ceruden Cloud hosted computers for people who don’t want to run a server or manage cloud API keys. You never need it to use Ceruden, and you can switch to your own hardware or cloud anytime.</p></div>
+        <div><h3>How do you make money?</h3><p>We don’t yet. We plan to with Ceruden Cloud, computers we run for people who don’t want to look after their own. You’ll never need it to use Ceruden, and you can switch to your own hardware or cloud anytime.</p></div>
       </section>
     </main>
 `
 }))
+for (const [name, title, text, form] of [
+  ['founding-joined', 'You’re on the list.', 'We’ll email you when Ceruden Cloud is ready to try. Nothing to pay until then.', ''],
+  ['founding-left', 'You’re off the list.', 'Your email address has been deleted.', ''],
+  ['founding-leave', 'Leave the list.', 'Enter the email address you joined with and we’ll delete it.', listForm('/founding/leave', 'Delete my email')],
+  ['founding-retry', 'That didn’t go through.', 'Check the email address, wait a minute and try once more.', listForm('/founding', 'Join the founding list')]
+]) {
+  write(`${name}.html`, page({
+    title: `${title.replace(/\.$/, '')} | Ceruden`, description: text, path: `/${name}`, current: '', css: ['plugins/plugins.css'],
+    body: `    <main id="main" class="wrap cost list-page"><header class="p-top"><h1><span class="line"><span>${title}</span></span></h1><p>${text}</p>${form}${name === 'founding-joined' ? '<p><a href="/founding-leave">Changed your mind?</a></p>' : ''}<a class="btn btn-glass" href="/download">Get the free app</a></header></main>
+`
+  }))
+}
 for (const [name, title, description] of [
   ['privacy', 'Privacy', 'What Ceruden keeps on your computer, what it sends elsewhere, and how to turn it off.'],
   ['terms', 'Terms', 'What you can do with Ceruden, what you are responsible for, and what we don’t promise.']

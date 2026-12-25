@@ -24,9 +24,11 @@ Ceruden also asks your agents' providers how much of your plan is left, using th
 
 When your phone and computer aren't on the same Wi-Fi or Tailscale network, Ceruden forwards messages through `relay.ceruden.com`. Messages are encrypted end to end between your paired devices. The relay requires no account and cannot read your code, prompts or terminal output.
 
-## Ceruden Cloud (optional)
+## Ceruden Cloud founding list
 
-If you choose to sign in with GitHub to run managed cloud computers on Ceruden Cloud, we store your GitHub user ID, handle, email address, credit balance, billing records (processed by Stripe) and cloud machine metadata so we can provision, auto-sleep and bill your machines. Local workspaces and bring-your-own-cloud providers never send data to Ceruden Cloud.
+Ceruden Cloud isn't open yet. If you join its founding list, we keep your email address and the date you joined, stored with Cloudflare. We use them only to email you about Ceruden Cloud, and we don't share them. You can [delete your address](/founding-leave) at any time.
+
+We'll update this page before Ceruden Cloud opens.
 
 ## Usage statistics
 

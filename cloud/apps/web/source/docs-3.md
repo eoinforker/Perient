@@ -208,7 +208,7 @@ Your projects, chats, terminal output, bot memory and settings are files on your
 - **Services you connect**, such as GitHub, Linear or Google, are contacted directly from your computer.
 - **Usage checks** ask each provider how much of your plan is left.
 - **Mobile relay** forwards end-to-end encrypted traffic through `relay.ceruden.com` only when your phone and computer aren't on the same network. The relay can't read your code, prompts or terminal output and needs no account.
-- **Ceruden Cloud (optional)** stores your GitHub user ID, handle, email, credit balance and cloud machine metadata only if you sign in to use managed cloud computers.
+- **Ceruden Cloud** isn't open yet. If you join its founding list, we keep your email address and the date you joined.
 
 ## Usage statistics
 

@@ -50,16 +50,8 @@
           <h1>Cloud computers</h1>
           <div class="lead"><p>Give a workspace its own machine in the cloud. It keeps working when your laptop is closed, sleeps automatically when idle, and syncs your local MCP servers and skills.</p>
 </div>
-<p>Choose turnkey <strong>Ceruden Cloud</strong> with 1-click GitHub sign-in, or bring your own account from <strong>InstaBox</strong>, <strong>Boat</strong>, <strong>exe.dev</strong> or <strong>Cloudflare Sandbox</strong>.</p>
-<h2 id="turnkey-ceruden-cloud">Turnkey: Ceruden Cloud</h2>
-<p>No API keys or cloud accounts to configure:</p>
-<ol>
-<li>Create a workspace and choose <strong>Cloud computer</strong> under <strong>Run on</strong> (or open <strong>Settings → Remote Ceruden Servers</strong>).</li>
-<li>Click <strong>Sign in with GitHub</strong>. Your browser opens and connects Ceruden automatically.</li>
-<li>Start with <strong>$5 in free compute credits</strong> (~50 hours on a 4 vCPU / 8 GB machine), with hard spend caps and automatic idle sleep.</li>
-</ol>
-<p>When you need more compute, top up prepaid credits ($10, $25 or $50) or switch to <strong>Pro</strong> ($20/month with $20 in credits) or <strong>Team</strong> ($49/seat/month with $50 in credits) directly from Settings.</p>
-<div class="table"><table><thead><tr><th>Size</th><th>Machine</th><th>Ceruden Cloud</th></tr></thead><tbody><tr><td><strong>Small</strong></td><td>2 vCPU, 4 GB</td><td>$0.06 an hour</td></tr><tr><td><strong>Medium</strong></td><td>4 vCPU, 8 GB</td><td>$0.10 an hour</td></tr><tr><td><strong>Large</strong></td><td>8 vCPU, 16 GB</td><td>$0.20 an hour</td></tr><tr><td><strong>Extra large</strong></td><td>16 vCPU, 32 GB</td><td>$0.40 an hour (Pro+)</td></tr></tbody></table></div>
+<p>Bring your own account from <strong>InstaBox</strong>, <strong>Boat</strong>, <strong>exe.dev</strong> or <strong>Cloudflare Sandbox</strong>.</p>
+<p><strong>Ceruden Cloud</strong>, where we run the computer for you, isn&#39;t open yet. It will be $12 a month with 100 hours on 4 cores and 8 GB, using the Claude or ChatGPT plan you already have. <a href="/pricing">Join the founding list</a> to go first.</p>
 <h2 id="bring-your-own-cloud-provider">Bring your own cloud provider</h2>
 <p>Prefer to pay your own provider directly? Ceruden adds nothing on top — keys are sealed in your OS keyring and never leave your machine. Open <strong>Settings → Remote Ceruden Servers → Cloud computers</strong> and pick one:</p>
 <div class="table"><table><thead><tr><th>Provider</th><th>What you get</th><th>Pricing</th></tr></thead><tbody><tr><td><strong><a href="https://instabox.sh" target="_blank" rel="noopener">InstaBox</a></strong></td><td>Free tier with 1× 4 vCPU / 8 GB Linux machine, 20 GB disk, 30-min idle auto-pause, no card required</td><td><strong>$0 free tier</strong>; Pro from $20/mo (~$0.034/hr)</td></tr><tr><td><strong><a href="https://boat.dev" target="_blank" rel="noopener">Boat</a></strong></td><td>Persistent Linux VMs from 2 to 16 vCPU</td><td>From $0.018/hr on Boat plans ($20/mo+)</td></tr><tr><td><strong><a href="https://exe.dev" target="_blank" rel="noopener">exe.dev</a></strong></td><td>Persistent disks and built-in HTTPS via <code>exe1.…</code> API token</td><td>Personal from $15/mo, or metered sandboxes</td></tr><tr><td><strong><a href="https://developers.cloudflare.com/sandbox/" target="_blank" rel="noopener">Cloudflare Sandbox</a></strong></td><td>Edge-placed containers running Ceruden&#39;s Sandbox Worker template (<code>examples/cloudflare-sandbox-worker</code>)</td><td>Cloudflare Workers Paid ($5/mo + usage)</td></tr></tbody></table></div>
@@ -73,7 +65,6 @@
 <p>The machine comes with Git, Node, Docker, GitHub CLI (<code>gh</code>) and the main coding agents ready to go.</p>
 <h2 id="live-previews-sleep-and-delete">Live previews, sleep and delete</h2>
 <ul>
-<li><strong>Live previews:</strong> Running a dev server inside Ceruden Cloud? Click <strong>Preview</strong> on the cloud workspace row to open an authenticated HTTPS preview URL. If the machine is asleep, opening the preview wakes it automatically.</li>
 <li><strong>Auto-sleep:</strong> Idle cloud computers sleep automatically (and cost nothing while asleep). Opening the workspace or preview wakes them with files intact.</li>
 <li><strong>Delete:</strong> Deleting the workspace deletes the cloud machine, so push your work first.</li>
 </ul>
@@ -82,7 +73,7 @@
           <p class="edit"><a href="https://github.com/eoinforker/ceruden/edit/main/cloud/apps/web/source" target="_blank" rel="noopener">Suggest a change</a><a href="https://github.com/eoinforker/ceruden/issues" target="_blank" rel="noopener">Report a problem</a></p>
         </article>
       </main>
-      <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#turnkey-ceruden-cloud">Turnkey: Ceruden Cloud</a><a href="#bring-your-own-cloud-provider">Bring your own cloud provider</a><a href="#start-one-and-hand-off-your-setup">Start one and hand off your setup</a><a href="#live-previews-sleep-and-delete">Live previews, sleep and delete</a></nav>
+      <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#bring-your-own-cloud-provider">Bring your own cloud provider</a><a href="#start-one-and-hand-off-your-setup">Start one and hand off your setup</a><a href="#live-previews-sleep-and-delete">Live previews, sleep and delete</a></nav>
     </div>
     <dialog class="search" data-search aria-label="Search the docs"><form method="dialog"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" /></label><button value="close">Esc</button></form><div class="hits" role="listbox" aria-label="Results"></div></dialog>
 
