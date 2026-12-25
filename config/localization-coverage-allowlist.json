@@ -527,5 +527,12 @@
     "dynamic": true,
     "count": 1,
     "reason": "CSS unit."
+  },
+  {
+    "filePath": "src/renderer/src/components/mobile/slides/HomeSlide.tsx",
+    "kind": "jsx-attribute:title",
+    "text": "fix-auth-redirect",
+    "dynamic": false,
+    "count": 1
   }
 ]

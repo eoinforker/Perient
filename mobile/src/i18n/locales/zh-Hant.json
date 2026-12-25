@@ -1814,22 +1814,13 @@
     },
     "dictationSetupSheet": {
       "description": "可直接在此下載或選擇模型，並在已配對的電腦上啟用聽寫。",
-      "download": "下載",
       "hostUpdateFeature": "語音聽寫需要較新的版本。",
       "downloadFailed": "下載失敗",
-      "downloadModel": "下載 {{model}}",
       "enabled": "啟用聽寫",
-      "inUse": "使用中",
       "loadFailed": "載入失敗",
-      "modelExtracting": "{{details}} · 正在解壓縮…",
-      "modelProgress": "{{details}} · {{progress}}%",
-      "modelSize": "{{size}} MB",
-      "recommended": "推薦",
       "selectFailed": "無法選擇模型",
       "title": "設定語音聽寫",
-      "updateFailed": "無法更新",
-      "use": "使用",
-      "useModel": "使用 {{model}}"
+      "updateFailed": "無法更新"
     },
     "diffReviewBody": {
       "binaryDiff": "二進位差異",
@@ -5776,7 +5767,6 @@
       "stageAll": "暫存全部",
       "mergedCleanly": "無衝突合併",
       "unstageAll": "全部取消暫存",
-      "onThisBranch": "此分支上 {{count}}",
       "versusBase": "對比 {{base}}"
     },
     "diff": {

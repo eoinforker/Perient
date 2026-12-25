@@ -2527,7 +2527,6 @@
       "loadingHint": "Linear Issue を読み込み中…"
     },
     "renderCapOverflow": "{{value0}} 詳細",
-    "seeMore": "もっと見る",
     "taskUrl": {
       "loadingHint": "{{value0}}を読み込んでいます…",
       "createHint": "{{value0}} からワークツリーを作成",
@@ -4403,7 +4402,6 @@
         "unsavedPresetCreateHint": "未保存のプリセット変更があります。作成するには「詳細設定」で保存またはキャンセルしてください。"
       },
       "NewWorkspaceComposerModal": {
-        "createWorktree": "ワークツリーを作成する",
         "createWorkspace": "ワークスペースを作成"
       },
       "PullRequestConfirmation": {
@@ -4688,7 +4686,6 @@
         "dfc0c79bd8": "Issue",
         "8a07f21e76": "健全性",
         "851017590d": "Linear アクセスを追加",
-        "228b25028f": "ここから直接、割り当てられた Linear Issue を参照して作業を開始できます。",
         "6d56559467": "Linear アカウントを接続する",
         "linearLoginUnreadableTitle": "Linear を再接続",
         "linearLoginUnreadableBody": "保存された Linear のログイン情報を読み取れません。設定で再接続してください。",
@@ -4698,7 +4695,6 @@
         "63b2abd3aa": "Jira Issue",
         "e7115334aa": "Jira を非表示",
         "83bce6be5c": "Jira に接続",
-        "b518ae6307": "ここから直接、Jira Issue を参照、編集、作成し、作業を開始できます。",
         "a150c59da7": "Jira サイトに接続する",
         "bcdc1330b2": "GitLab で開く",
         "00b7ffb952": "タイプ / 状態",
@@ -4737,7 +4733,6 @@
         "d09b7631b7": "Jira サイトの切り替えに失敗しました。",
         "8029e2bd4d": "Linear で開く Linear チームを 1 つ選択",
         "609532fae7": "デフォルトのタスクソースを保存できませんでした。",
-        "4826fd1ad8": "閉じる・Esc",
         "1a06219d5c": "タスクを閉じる",
         "3f594861a5": "チーム選択を保存できませんでした。",
         "d0d570b306": "Linear ワークスペースの切り替えに失敗しました。",
@@ -4938,7 +4933,6 @@
         "gitlabSearchMrs": "GitLab のマージリクエストを検索"
       },
       "Terminal": {
-        "73768427cf": "閉じる",
         "f82e9f02df": "キャンセル",
         "93c2e9d845": "チャットまたはターミナルで実行中の作業があります。それでもウィンドウを閉じますか？",
         "2fa9c69ff3": "ウィンドウを閉じますか?",
@@ -5035,7 +5029,6 @@
         "66b5a67bee": "ESC",
         "45def60329": "オープン",
         "f65d992a11": "入力",
-        "c5081f2814": "現在のワークツリー",
         "52404f8096": "現在のタブ",
         "739bda980c": "プライマリ",
         "556e7232ca": "現在",
@@ -5530,11 +5523,6 @@
         }
       },
       "workspace": {
-        "space": {
-          "WorkspaceSpacePage": {
-            "ecf72fdc3b": "戻る"
-          }
-        },
         "cleanup": {
           "WorkspaceCleanupDialog": {
             "bbb1ab6a6f": "{{value0}} を選択",
@@ -8328,7 +8316,6 @@
           "4c2eaa78cc": "リンク済みワークスペースを移動すると、一致するワークフロー状態がある場合に Linear Issue のステータスが更新されます。"
         },
         "WorkspaceKanbanStatusLane": {
-          "8ad104642b": "空の",
           "3611d1ae7f": "ワークスペースボードの列のサイズを変更する",
           "2df01a03ff": "一致なし",
           "newWorkspaceIn": "「{{status}}」に新しいワークスペースを作成"
@@ -10729,8 +10716,6 @@
           "serverAccessRevoked": "アクセス取り消し済み",
           "pairedTwice": "{{value0}} と同じサーバーが二重にペアリングされています。プロジェクトを編集できるよう、どちらかを削除してください。",
           "serverReplaced": "{{value0}} はこのコンピューターとペアリングした Ceruden サーバーではありません。Ceruden が別の SSH ユーザーとして接続しているか、サーバーが再インストールされました。ここで ⋯ メニューから「登録を解除…」を選び、SSH ホストに接続して現在のサーバーとペアリングしてください。",
-          "6f303a89a3": "サーバーを切り替え",
-          "4ae8a4a381": "サーバーの削除",
           "removeDefaultServerRowMenuDescription": "このサーバーは新しいプロジェクトの既定のホストです。削除する前に、サーバーの ⋯ メニューから既定のホストを変更してください。ホスト上の既存のセッションはそのままです。",
           "connectedNewProjectsRowMenuHint": "{{value0}} に接続しました。新しいプロジェクトを既定でこのサーバーに作成するには、このサーバーの ⋯ メニューで「新しいプロジェクトをここで開く」を選択してください。",
           "removeDefaultServerRowMenuBlocked": "このサーバーは新しいプロジェクトの既定のホストです。削除する前に、サーバーの ⋯ メニューから既定のホストを変更してください。",
@@ -17686,7 +17671,6 @@
           "diagnosticsCopyFailed": "診断情報のコピーに失敗しました"
         },
         "MobilePageToolbar": {
-          "ad2284a9e2": "閉じる・Esc",
           "9883b58693": "Ceruden モバイルを閉じる",
           "fb5f28330e": "サイドバーに表示",
           "c669abcf8f": "サイドバーから非表示",
@@ -17695,22 +17679,14 @@
         },
         "PhoneCarousel": {
           "96d651cb87": "ターミナルセッション",
-          "93217b41c1": "ワークツリーリスト",
           "89c7713645": "Ceruden モバイルのホーム画面"
         },
         "slides": {
           "HomeSlide": {
             "a4c3f7b7aa": "タスク",
-            "cf3f98fa3f": "切断済み",
             "19c212e25e": "MacBook Pro",
-            "2f1a1d10c4": "デスクトップ",
-            "af761a0c0d": "設定",
-            "5d94e8ddcc": "Ceruden",
-            "dc1f3f5535": "作業を再開",
-            "c2a0215163": "入力待ち",
             "0c14dac908": "2分前",
             "609517273b": "作業中",
-            "005afbad3d": "たった今",
             "04a94cadee": "ワークツリー 40 個 · アクティブ 5 個",
             "b5308d5e2c": "M1 Mini",
             "aefd110ea5": "デスクトップとペアリング",

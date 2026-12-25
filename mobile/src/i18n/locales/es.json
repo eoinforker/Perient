@@ -1870,22 +1870,13 @@
     },
     "dictationSetupSheet": {
       "description": "Descarga o elige un modelo y activa el dictado en el equipo emparejado. Todo desde aquí.",
-      "download": "Descargar",
       "hostUpdateFeature": "El dictado por voz requiere una versión más reciente.",
       "downloadFailed": "Falló la descarga",
-      "downloadModel": "Descargar {{model}}",
       "enabled": "Dictado activado",
-      "inUse": "En uso",
       "loadFailed": "No se pudo cargar",
-      "modelExtracting": "{{details}} · extrayendo…",
-      "modelProgress": "{{details}} · {{progress}} %",
-      "modelSize": "{{size}} MB",
-      "recommended": "Recomendado",
       "selectFailed": "No se pudo seleccionar el modelo",
       "title": "Configurar el dictado por voz",
-      "updateFailed": "No se pudo actualizar",
-      "use": "Usar",
-      "useModel": "Usar {{model}}"
+      "updateFailed": "No se pudo actualizar"
     },
     "diffReviewBody": {
       "binaryDiff": "Diff binario",
@@ -5939,7 +5930,6 @@
       "stageAll": "Agregar todo al stage",
       "mergedCleanly": "Fusionado sin conflictos",
       "unstageAll": "Quitar todo del stage",
-      "onThisBranch": "En esta rama {{count}}",
       "versusBase": "vs. {{base}}"
     },
     "diff": {

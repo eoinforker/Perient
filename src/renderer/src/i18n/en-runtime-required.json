@@ -199,15 +199,15 @@
           "threadListOptionsActiveFilters_other": "Thread list options ({{count}} filters active)"
         },
         "ActivityThreadContextMenu": {
-          "clearMany": "Clear {{count}} Agents from List",
+          "clearMany": "Clear {{count}} agents from list",
           "clearMany_one": "Clear {{count}} Agent from List",
-          "clearMany_other": "Clear {{count}} Agents from List",
-          "markManyRead": "Mark {{count}} Agents Read",
+          "clearMany_other": "Clear {{count}} agents from list",
+          "markManyRead": "Mark {{count}} agents read",
           "markManyRead_one": "Mark {{count}} Agent Read",
-          "markManyRead_other": "Mark {{count}} Agents Read",
-          "markManyUnread": "Mark {{count}} Agents Unread",
+          "markManyRead_other": "Mark {{count}} agents read",
+          "markManyUnread": "Mark {{count}} agents unread",
           "markManyUnread_one": "Mark {{count}} Agent Unread",
-          "markManyUnread_other": "Mark {{count}} Agents Unread"
+          "markManyUnread_other": "Mark {{count}} agents unread"
         },
         "ActivityTitlebarControls": {
           "unreadCount_one": "{{count}} unread",
@@ -219,6 +219,9 @@
         }
       },
       "artifacts": {
+        "ArtifactListSearchField": {
+          "clear": "Clear search"
+        },
         "ArtifactListSelectionBar": {
           "selected_one": "{{count}} selected",
           "selected_other": "{{count}} selected"
@@ -245,6 +248,9 @@
           "usageDetail_one": "{{tokens}} tokens · {{known}}/{{count}} run reported",
           "usageDetail_other": "{{tokens}} tokens · {{known}}/{{count}} runs reported"
         },
+        "AutomationListSearchField": {
+          "clear": "Clear search"
+        },
         "AutomationRunsDashboard": {
           "filters": "Filters",
           "historyUnavailable_one": "Run history is unavailable for {{count}} automation. Counts include available history only.",
@@ -262,6 +268,7 @@
           "f0202f3a89": "Daily"
         },
         "AutomationsPage": {
+          "d207ab4c25": "Start from a template",
           "moveOriginalKept": "Created on {host}, but the original could not be deleted. Remove it on the old host.",
           "moveOriginalUnverified": "Created on {host}, but the original deletion could not be verified. Check the old host before retrying.",
           "runUsageSummaryTokens_one": "{{cost}} est. · {{tokens}} token",
@@ -449,6 +456,42 @@
           }
         }
       },
+      "mobile": {
+        "slides": {
+          "HomeSlide": {
+            "04a94cadee": "40 worktrees · 5 active",
+            "aa44b4a6b2": "Browse your issues and reviews",
+            "aefd110ea5": "Pair a desktop",
+            "b5308d5e2c": "M1 Mini",
+            "cd2ad5b641": "Schedule agent work and view runs",
+            "d08ee9c466": "New workspace",
+            "eda5c8d01b": "Automations"
+          },
+          "TerminalSlide": {
+            "0bb39f8fe6": "Send",
+            "29f2d13839": "Type a command…",
+            "606aa93192": "Files",
+            "69334b4b10": "Voice dictation",
+            "8d6516312d": "2 terminals · claude active",
+            "8fd998acd3": "Back",
+            "94febb0976": "Source control",
+            "985373052e": "Switch to phone mode",
+            "fa22927f13": "Paste"
+          },
+          "WorktreeListSlide": {
+            "0e3e809a4b": "Filter",
+            "17f9e0d226": "Recent",
+            "22971156df": "Repo",
+            "357a519567": "Active",
+            "79a24ff530": "Pinned",
+            "b4271864bd": "MacBook Pro",
+            "cefd048225": "Back",
+            "previewAwaitingPermission": "awaiting permission · sudo apt install",
+            "previewInvestigatingQueue": "claude · investigating macOS notification queue…",
+            "previewRefactorMock": "claude · refactoring v3 mock to use real screens…"
+          }
+        }
+      },
       "onboarding": {
         "AgentStep": {
           "showMoreAgents": "Show {{value0}} more agents →",
@@ -534,6 +577,8 @@
           "checks": {
             "panel": {
               "content": {
+                "cancelledCount_one": "{{count}} cancelled",
+                "cancelledCount_other": "{{count}} cancelled",
                 "commitsBehind_one": "{{count}} commit behind",
                 "commitsBehind_other": "{{count}} commits behind",
                 "failingChecks_one": "{{count}} failing check",
@@ -1785,13 +1830,13 @@
       "deleteConfirm_one": "Delete {{count}} bot",
       "deleteConfirm_other": "Delete {{count}} bots",
       "deleteCount_one": "Delete {{count}} Bot…",
-      "deleteCount_other": "Delete {{count}} Bots…",
+      "deleteCount_other": "Delete {{count}} bots…",
       "deleteTitle_one": "Delete {{count}} bot?",
       "deleteTitle_other": "Delete {{count}} bots?",
       "pauseCount_one": "Pause {{count}} Bot",
-      "pauseCount_other": "Pause {{count}} Bots",
+      "pauseCount_other": "Pause {{count}} bots",
       "resumeCount_one": "Resume {{count}} Bot",
-      "resumeCount_other": "Resume {{count}} Bots"
+      "resumeCount_other": "Resume {{count}} bots"
     },
     "chats": {
       "moreMatches_one": "{{count}} more match. Search for more of a name to narrow it.",
@@ -2083,7 +2128,7 @@
     },
     "windowMenu": {
       "openCountInNewWindow_one": "Open {{count}} Bot in New Window",
-      "openCountInNewWindow_other": "Open {{count}} Bots in New Window"
+      "openCountInNewWindow_other": "Open {{count}} bots in new window"
     },
     "workspaces": {
       "moreAgents": "{{count}} more agents",
@@ -3136,6 +3181,9 @@
         "workerTaskOpen": "This chat still has an open worker task."
       }
     },
+    "newWorkspace": {
+      "agentOptional": "Agent [Optional]"
+    },
     "notes": {
       "sendButton": {
         "clearPageNotes_one": "Clear {{count}} note from this page?",
@@ -3983,7 +4031,7 @@
     },
     "windowMenu": {
       "openCountInNewWindow_one": "Open {{count}} Workspace in New Window",
-      "openCountInNewWindow_other": "Open {{count}} Workspaces in New Window"
+      "openCountInNewWindow_other": "Open {{count}} workspaces in new window"
     },
     "wslHosts": {
       "addErrors": {
@@ -4180,6 +4228,11 @@
     "chip_one": "{{count}} tab in {{window}}",
     "chip_other": "{{count}} tabs in {{window}}"
   },
+  "taskPage": {
+    "empty": {
+      "noProjectsBody": "Tasks come from projects hosted on GitHub or GitLab. Add one, or pick one above."
+    }
+  },
   "taskProviders": {
     "linear": {
       "truncated": {
@@ -4299,7 +4352,7 @@
       "deleting_other": "Deleting {{count}} workspaces…",
       "kept_one": "{{count}} wasn't deleted because it changed or is in use. {{continues}}",
       "kept_other": "{{count}} weren't deleted because they changed or are in use. {{continues}}",
-      "settingsHint": "You can change these anytime in <settingsLink>Settings > Workspace Cleanup</settingsLink>."
+      "settingsHint": "You can change these anytime in <settingsLink>Settings > Workspace cleanup</settingsLink>."
     }
   },
   "workspaceDeletion": {

@@ -1423,7 +1423,7 @@
       "relayConnectFailed": "Can't connect via Relay",
       "connectingViaRelay": "Connecting via Relay…",
       "disconnected": "Disconnected",
-      "desktopUnreachable": "Can't reach desktop",
+      "desktopUnreachable": "Can't reach your computer",
       "connectFailed": "Can't connect",
       "reconnecting": "Reconnecting…",
       "connecting": "Connecting…",
@@ -1808,7 +1808,7 @@
       "where": "Where"
     },
     "protocolBlockScreen": {
-      "updateMobileTitle": "Update Ceruden Mobile",
+      "updateMobileTitle": "Update Ceruden on this phone",
       "refreshWorkspaceTitle": "Refresh the mobile workspace",
       "refreshWorkspaceBody": "The copy saved on this phone is out of date. Reconnect to this computer to get the current one.",
       "desktopUpdateFeature": "This phone needs a newer Ceruden there. On the computer, open Ceruden and check for updates.",

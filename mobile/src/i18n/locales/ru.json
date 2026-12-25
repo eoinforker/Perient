@@ -1922,22 +1922,13 @@
     },
     "dictationSetupSheet": {
       "description": "Скачайте или выберите модель и включите диктовку на сопряжённом компьютере прямо здесь.",
-      "download": "Скачать",
       "hostUpdateFeature": "Для диктовки нужна более новая версия.",
       "downloadFailed": "Не удалось скачать",
-      "downloadModel": "Скачать {{model}}",
       "enabled": "Диктовка включена",
-      "inUse": "Используется",
       "loadFailed": "Не удалось загрузить",
-      "modelExtracting": "{{details}} · распаковка…",
-      "modelProgress": "{{details}} · {{progress}}%",
-      "modelSize": "{{size}} МБ",
-      "recommended": "Рекомендуется",
       "selectFailed": "Не удалось выбрать модель",
       "title": "Настройка диктовки",
-      "updateFailed": "Не удалось обновить",
-      "use": "Использовать",
-      "useModel": "Использовать {{model}}"
+      "updateFailed": "Не удалось обновить"
     },
     "diffReviewBody": {
       "binaryDiff": "Различия двоичных файлов",
@@ -6098,7 +6089,6 @@
       "stageAll": "Добавить все в индекс",
       "mergedCleanly": "Слито без конфликтов",
       "unstageAll": "Убрать все из индекса",
-      "onThisBranch": "В этой ветке: {{count}}",
       "versusBase": "относительно {{base}}"
     },
     "diff": {

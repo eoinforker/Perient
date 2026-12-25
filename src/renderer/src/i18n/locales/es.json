@@ -2581,7 +2581,6 @@
       "loadingHint": "Cargando problema Linear..."
     },
     "renderCapOverflow": "{{value0}} más",
-    "seeMore": "Ver más",
     "taskUrl": {
       "loadingHint": "Cargando {{value0}}…",
       "createHint": "Crear árbol de trabajo a partir de {{value0}}",
@@ -4489,7 +4488,6 @@
         "unsavedPresetCreateHint": "Hay cambios sin guardar en el ajuste preestablecido. Guárdalos o cancélalos en Avanzado para crear."
       },
       "NewWorkspaceComposerModal": {
-        "createWorktree": "Crear worktree",
         "createWorkspace": "Crear espacio de trabajo"
       },
       "PullRequestConfirmation": {
@@ -4776,7 +4774,6 @@
         "dfc0c79bd8": "Issues",
         "8a07f21e76": "Salud",
         "851017590d": "Agregar acceso Linear",
-        "228b25028f": "Explora y empieza a trabajar en tus issues asignados de Linear directamente desde aquí.",
         "6d56559467": "Conecta tu cuenta Linear",
         "linearLoginUnreadableTitle": "Vuelve a conectar Linear",
         "linearLoginUnreadableBody": "No se puede leer el inicio de sesión guardado de Linear. Vuelve a conectarlo en Configuración.",
@@ -4786,7 +4783,6 @@
         "63b2abd3aa": "Issues de Jira",
         "e7115334aa": "Ocultar Jira",
         "83bce6be5c": "Conecta Jira",
-        "b518ae6307": "Explora, edita, crea y empieza a trabajar desde issues de Jira directamente aquí.",
         "a150c59da7": "Conecta tu sitio de Jira",
         "bcdc1330b2": "Abrir en GitLab",
         "00b7ffb952": "Tipo / Estado",
@@ -4825,7 +4821,6 @@
         "d09b7631b7": "No se pudo cambiar el sitio de Jira.",
         "8029e2bd4d": "Selecciona un equipo de Linear para abrirlo en Linear",
         "609532fae7": "No se pudo guardar la fuente de tarea predeterminada.",
-        "4826fd1ad8": "Cerrar · Esc",
         "1a06219d5c": "Cerrar tareas",
         "3f594861a5": "No se pudo guardar la selección del equipo.",
         "d0d570b306": "No se pudo cambiar el espacio de trabajo Linear.",
@@ -5031,7 +5026,6 @@
         "gitlabSearchMrs": "Buscar merge requests de GitLab"
       },
       "Terminal": {
-        "73768427cf": "Cerrar",
         "f82e9f02df": "Cancelar",
         "2fa9c69ff3": "¿Cerrar ventana?",
         "cd51e28d8b": "Guardar",
@@ -5128,7 +5122,6 @@
         "66b5a67bee": "Esc",
         "45def60329": "Abrir",
         "f65d992a11": "Enter",
-        "c5081f2814": "Worktree actual",
         "52404f8096": "Pestaña actual",
         "739bda980c": "primario",
         "556e7232ca": "Actual",
@@ -5629,11 +5622,6 @@
         }
       },
       "workspace": {
-        "space": {
-          "WorkspaceSpacePage": {
-            "ecf72fdc3b": "Volver"
-          }
-        },
         "cleanup": {
           "WorkspaceCleanupDialog": {
             "bbb1ab6a6f": "Selecciona {{value0}}",
@@ -8543,7 +8531,6 @@
           "4c2eaa78cc": "Al mover un espacio de trabajo vinculado, se actualiza el estado de su issue de Linear cuando existe un estado de workflow coincidente."
         },
         "WorkspaceKanbanStatusLane": {
-          "8ad104642b": "Vacío",
           "3611d1ae7f": "Cambiar tamaño de columnas del tablero de espacios de trabajo",
           "2df01a03ff": "No hay coincidencias",
           "newWorkspaceIn": "Nuevo espacio de trabajo en {{status}}"
@@ -10924,8 +10911,6 @@
           "serverAccessRevoked": "Acceso revocado",
           "pairedTwice": "Mismo servidor que {{value0}}, emparejado dos veces. Quita uno para poder editar sus proyectos.",
           "serverReplaced": "{{value0}} no es el servidor Ceruden al que estaba vinculado este equipo: Ceruden se conecta al host con otro usuario SSH o su servidor se ha reinstalado. Abre aquí el menú ⋯ y elige Olvidar…; después conecta el host SSH para vincularlo con su servidor actual.",
-          "6f303a89a3": "Cambiar servidor",
-          "4ae8a4a381": "Quitar servidor",
           "removeDefaultServerRowMenuDescription": "Este servidor es el host predeterminado para proyectos nuevos. Cambia el host predeterminado desde el menú ⋯ de un servidor antes de quitarlo. Las sesiones existentes del host se mantienen.",
           "connectedNewProjectsRowMenuHint": "Conectado a {{value0}}. Para crear proyectos nuevos allí de forma predeterminada, elige «Abrir proyectos nuevos aquí» en su menú ⋯.",
           "removeDefaultServerRowMenuBlocked": "Este servidor es el host predeterminado para proyectos nuevos. Cambia el host predeterminado desde el menú ⋯ de un servidor antes de quitarlo.",
@@ -17972,7 +17957,6 @@
           "diagnosticsCopyFailed": "No se pudieron copiar los diagnósticos"
         },
         "MobilePageToolbar": {
-          "ad2284a9e2": "Cerrar · Esc",
           "9883b58693": "Cerrar Ceruden Mobile",
           "fb5f28330e": "Mostrar en la barra lateral",
           "c669abcf8f": "Ocultar de la barra lateral",
@@ -17981,22 +17965,14 @@
         },
         "PhoneCarousel": {
           "96d651cb87": "Sesión terminal",
-          "93217b41c1": "Lista de worktrees",
           "89c7713645": "Pantalla de inicio de Ceruden Móvil"
         },
         "slides": {
           "HomeSlide": {
             "a4c3f7b7aa": "Tareas",
-            "cf3f98fa3f": "Desconectado",
             "19c212e25e": "MacBook Pro",
-            "2f1a1d10c4": "Escritorios",
-            "af761a0c0d": "Ajustes",
-            "5d94e8ddcc": "Ceruden",
-            "dc1f3f5535": "Retoma donde lo dejaste",
-            "c2a0215163": "Esperando respuesta",
             "0c14dac908": "2 min",
             "609517273b": "Trabajando",
-            "005afbad3d": "ahora",
             "04a94cadee": "40 worktrees · 5 activos",
             "b5308d5e2c": "M1 Mini",
             "aefd110ea5": "Emparejar un equipo",
