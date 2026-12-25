@@ -2,8 +2,10 @@ import { AccountStore } from './accounts'
 import { toComputer, type Computer } from './ledger-rows'
 import {
   allowedOnSeconds,
+  bankExtraSeconds,
   EXTRA_START_SECONDS,
   FREE_STARTS_PER_DAY,
+  isPlanId,
   MAX_STARTS_PER_DAY,
   PLANS,
   secondsUsed,
@@ -47,6 +49,7 @@ export class CloudLedger extends AccountStore {
       return
     }
     this.settleAll(args.userId, Date.now())
+    this.bankExtra(args.userId)
     this.sql(
       `UPDATE users SET customer_id = ?, subscription_id = ?, plan = ?,
        used_seconds = CASE WHEN period_start < ? THEN 0 ELSE used_seconds END,
@@ -61,10 +64,25 @@ export class CloudLedger extends AccountStore {
     )
   }
 
-  usage(userId: string): { usedSeconds: number; on: number } {
+  /** Each payment counts once, however many times Stripe tells us about it. */
+  addExtraHours(userId: string, paymentId: string, seconds: number): void {
+    const [added] = this.sql(
+      'INSERT INTO extra_hours VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING RETURNING payment_id',
+      paymentId,
+      userId,
+      seconds,
+      Date.now()
+    )
+    if (added) {
+      this.sql('UPDATE users SET extra_seconds = extra_seconds + ? WHERE id = ?', seconds, userId)
+    }
+  }
+
+  usage(userId: string): { usedSeconds: number; extraSeconds: number; on: number } {
     this.settleAll(userId, Date.now())
     const on = this.computers(userId).filter(({ isOn }) => isOn).length
-    return { usedSeconds: this.account(userId)?.usedSeconds ?? 0, on }
+    const account = this.account(userId)
+    return { usedSeconds: account?.usedSeconds ?? 0, extraSeconds: account?.extraSeconds ?? 0, on }
   }
 
   owned(userId: string, boatId: string): Computer | null {
@@ -264,7 +282,7 @@ export class CloudLedger extends AccountStore {
     const ttlSeconds = allowedOnSeconds({
       size,
       requestedSeconds,
-      includedSeconds: plan.includedSeconds,
+      includedSeconds: plan.includedSeconds + account.extraSeconds,
       usedSeconds: account.usedSeconds,
       reservedSeconds
     })
@@ -275,6 +293,27 @@ export class CloudLedger extends AccountStore {
       return { ok: false, reason: 'rate_limited' }
     }
     return { ok: true, ttlSeconds }
+  }
+
+  private bankExtra(userId: string): void {
+    // Read from the row: an account whose paid period just ended still used that plan's hours.
+    const [row] = this.sql(
+      'SELECT plan, used_seconds, extra_seconds FROM users WHERE id = ?',
+      userId
+    )
+    if (isPlanId(row?.plan)) {
+      const banked = bankExtraSeconds({
+        usedSeconds: Number(row.used_seconds),
+        includedSeconds: PLANS[row.plan].includedSeconds,
+        extraSeconds: Number(row.extra_seconds)
+      })
+      this.sql(
+        'UPDATE users SET used_seconds = ?, extra_seconds = ? WHERE id = ?',
+        banked.usedSeconds,
+        banked.extraSeconds,
+        userId
+      )
+    }
   }
 
   private countStart(userId: string, day: number): boolean {

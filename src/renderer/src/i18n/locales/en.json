@@ -36940,7 +36940,8 @@
       "notOpenYet": "Signed in as @{{handle}}. Ceruden Cloud isn’t open to this account yet.",
       "signInFrom": "Sign in with GitHub, from $15 a month",
       "choosePlan": "Pick a plan",
-      "workingHours": "Signed in as @{{handle}}. {{left}} of {{included}} working hours left until {{date}}, with {{on}} of {{maxOn}} computers on."
+      "workingHours": "Signed in as @{{handle}}. {{left}} of {{included}} working hours left until {{date}}, with {{on}} of {{maxOn}} computers on.",
+      "buyHours": "Add 100 hours for $10"
     },
     "handoff": {
       "label": "Sync local MCP servers & skills",

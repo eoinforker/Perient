@@ -14,6 +14,8 @@ export type Env = {
   BOAT_STARTS_PER_DAY: string
   STRIPE_PRICE_CLOUD?: string
   STRIPE_PRICE_PRO?: string
+  /** One payment of $10, for 100 extra hours. */
+  STRIPE_PRICE_EXTRA_HOURS?: string
   BOAT_API_KEY?: string
   GITHUB_CLIENT_ID?: string
   GITHUB_CLIENT_SECRET?: string

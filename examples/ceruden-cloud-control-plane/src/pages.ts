@@ -36,7 +36,7 @@ export function renderPlansPage(link: string, handle: string): Response {
   }
   return page(
     'Pick a plan to start your computer',
-    `<p>Signed in as @${escapeText(handle)}. Bring your own Claude or ChatGPT plan. Never an extra charge: if your hours run out, your computers sleep until the next month.</p><div class="plans">${card('cloud', 'Cloud')}${card('pro', 'Pro')}</div><p class="small">Paid by card through Stripe. It renews each month until you cancel.</p>`
+    `<p>Signed in as @${escapeText(handle)}. Bring your own Claude or ChatGPT plan. Never an extra charge: if your hours run out, your computers sleep until the next month or until you add more.</p><div class="plans">${card('cloud', 'Cloud')}${card('pro', 'Pro')}</div><p class="small">Paid by card through Stripe. It renews each month until you cancel.</p>`
   )
 }
 

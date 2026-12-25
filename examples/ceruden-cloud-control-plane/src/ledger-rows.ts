@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY, github_id TEXT UNIQUE NOT NULL, handle TEXT NOT NULL,
   customer_id TEXT, subscription_id TEXT, plan TEXT, period_start INTEGER NOT NULL DEFAULT 0,
   period_end INTEGER NOT NULL DEFAULT 0, used_seconds REAL NOT NULL DEFAULT 0,
+  extra_seconds REAL NOT NULL DEFAULT 0,
   starts_day INTEGER NOT NULL DEFAULT 0, starts INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires_at INTEGER NOT NULL);
@@ -14,6 +15,8 @@ CREATE TABLE IF NOT EXISTS oauth_states (
 CREATE TABLE IF NOT EXISTS checkouts (
   link_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, desktop_state TEXT NOT NULL,
   expires_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS extra_hours (
+  payment_id TEXT PRIMARY KEY, user_id TEXT NOT NULL, seconds REAL NOT NULL, paid_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS computers (
   user_id TEXT NOT NULL, request_key TEXT NOT NULL, boat_id TEXT UNIQUE, size TEXT NOT NULL,
   is_on INTEGER NOT NULL, metered_at INTEGER NOT NULL, stops_at INTEGER NOT NULL, changed_at INTEGER NOT NULL,
@@ -28,6 +31,8 @@ export type Account = {
   plan: PlanId | null
   periodEnd: number
   usedSeconds: number
+  /** Bought on top of the plan; `usedSeconds` runs into these once the plan's are gone. */
+  extraSeconds: number
 }
 
 export type Computer = {
@@ -52,7 +57,8 @@ export function toAccount(row: Row): Account {
     subscriptionId: row.subscription_id === null ? null : String(row.subscription_id),
     plan: isPlanId(row.plan) && periodEnd > Date.now() ? row.plan : null,
     periodEnd,
-    usedSeconds: Number(row.used_seconds)
+    usedSeconds: Number(row.used_seconds),
+    extraSeconds: Number(row.extra_seconds)
   }
 }
 

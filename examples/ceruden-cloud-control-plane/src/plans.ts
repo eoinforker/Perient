@@ -5,6 +5,9 @@ export const PLANS = {
 } as const
 export type PlanId = keyof typeof PLANS
 
+/** Bought one at a time by someone with a plan. Used after the plan's own hours, and kept until then. */
+export const EXTRA_HOURS = { dollars: 10, seconds: 100 * 3600 } as const
+
 /** Hours are sold on the medium size; the others count in proportion to what they cost us. */
 export const SIZE_WEIGHTS = { small: 0.5, default: 1, large: 2 } as const
 export type Size = keyof typeof SIZE_WEIGHTS
@@ -31,6 +34,19 @@ export function isPlanId(value: unknown): value is PlanId {
 export function sizeOf(value: unknown, offered: string): Size | null {
   const known = value === 'small' || value === 'default' || value === 'large'
   return known && offered.split(',').includes(value) ? value : null
+}
+
+/** Takes what went past the plan out of the extra hours, before the month or the plan changes. */
+export function bankExtraSeconds(args: {
+  usedSeconds: number
+  includedSeconds: number
+  extraSeconds: number
+}): { usedSeconds: number; extraSeconds: number } {
+  const over = Math.max(0, args.usedSeconds - args.includedSeconds)
+  return {
+    usedSeconds: args.usedSeconds - over,
+    extraSeconds: Math.max(0, args.extraSeconds - over)
+  }
 }
 
 /** Plan seconds used between two moments. Never charges past the time Boat was told to stop. */
