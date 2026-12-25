@@ -128,6 +128,7 @@
 .tier ul { margin-block: 14px 24px; }
 .tier li { padding: 10px 0; border-top: 1px solid rgba(20, 24, 27, 0.13); font-size: 15.5px; }
 .tier b { font-weight: 600; }
+.tier li small { display: block; margin-top: 2px; font-size: 13.5px; opacity: 0.72; }
 .tier .btn { justify-content: center; margin-top: auto; }
 .tier .btn-ink { background: var(--ink); color: var(--cream); }
 .tier .btn-line { box-shadow: inset 0 0 0 1.5px rgba(20, 24, 27, 0.28); }
@@ -152,6 +153,10 @@
 .bill ol { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
 .bill li { padding-top: 18px; border-top: 1px solid var(--line); counter-increment: step; }
 .bill li::before { content: counter(step); display: block; margin-bottom: 14px; color: var(--sky); font: 420 30px/1 var(--serif); }
+.bill-three > p { max-width: 620px; margin-bottom: 34px; font-size: 18px; }
+.bill-three h2 { margin-bottom: 14px; }
+.bill-three ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bill-three li::before { content: none; }
 .bill h3 { margin-bottom: 8px; font-size: 19px; font-weight: 550; }
 .bill p { color: var(--mist); text-wrap: pretty; }
 .asks { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 60px; padding-top: 100px; }
@@ -179,7 +184,7 @@
   .p-info dl > div { grid-template-columns: 92px 1fr; }
 }
 @media (max-width: 1080px) { @media (max-width: 760px) {
-  .tiers, .bill ol { grid-template-columns: minmax(0, 1fr); }
+  .tiers, .bill ol, .bill-three ol { grid-template-columns: minmax(0, 1fr); }
   .join-band { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 30px 26px; }
   .vs { margin-top: 72px; font-size: 14.5px; }
   .vs, .vs thead, .vs tbody { display: block; }
