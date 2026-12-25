@@ -65,9 +65,9 @@ describe('Ceruden Cloud managed turnkey provider', () => {
     const userDataDir = await mkdtemp(join(tmpdir(), 'ceruden-cloud-auth-'))
     tempDirs.push(userDataDir)
 
-    // Brand-new install defaults to Ceruden Cloud.
+    // Ceruden Cloud isn't open yet, so a brand-new install starts on Boat.
     const initialPrefs = await readCloudComputerPreferences(userDataDir)
-    expect(initialPrefs.provider).toBe('ceruden-cloud')
+    expect(initialPrefs.provider).toBe('boat')
     expect(initialPrefs.shareLocalConfig).toBe(true)
 
     const { signInUrl, state } = startCerudenCloudSignIn({

@@ -12,8 +12,12 @@ export type CloudComputerProvider = (typeof CLOUD_COMPUTER_PROVIDERS)[number]
 /** Legacy preferences without an explicit provider default to Boat for backward compatibility. */
 export const DEFAULT_CLOUD_COMPUTER_PROVIDER: CloudComputerProvider = 'boat'
 
-/** Default provider shown to brand-new installs with no saved preferences or keys. */
-export const NEW_INSTALL_CLOUD_COMPUTER_PROVIDER: CloudComputerProvider = 'ceruden-cloud'
+/** Ceruden Cloud isn't open yet; anyone already set to it can still see and change it. */
+export function selectableCloudComputerProviders(
+  current: CloudComputerProvider
+): CloudComputerProvider[] {
+  return CLOUD_COMPUTER_PROVIDERS.filter((id) => id !== 'ceruden-cloud' || id === current)
+}
 
 export type CloudComputerSizeSpec = {
   vcpu: number

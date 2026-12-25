@@ -9,7 +9,7 @@ import { useCloudComputers } from '@/runtime/ephemeral-vm/use-cloud-computers'
 import { useCloudComputerStatus } from '@/runtime/ephemeral-vm/use-cloud-computer-status'
 import {
   CLOUD_COMPUTER_PROVIDER_METADATA,
-  CLOUD_COMPUTER_PROVIDERS,
+  selectableCloudComputerProviders,
   CLOUD_COMPUTER_SIZES,
   CLOUD_COMPUTER_STOP_HOURS,
   cloudComputerSpecFor,
@@ -129,7 +129,7 @@ export function CloudComputerSection(): React.JSX.Element | null {
               ariaLabel={t('cloudComputer.provider.ariaLabel', 'Cloud computer provider')}
               value={provider}
               onChange={(nextProvider) => setPreferences({ provider: nextProvider })}
-              options={CLOUD_COMPUTER_PROVIDERS.map((id) => {
+              options={selectableCloudComputerProviders(provider).map((id) => {
                 const info = CLOUD_COMPUTER_PROVIDER_METADATA[id]
                 return {
                   value: id,
