@@ -83,11 +83,11 @@ export function NewWorkspaceComposerAgentSection({
             <TooltipTrigger asChild>
               <Button
                 type="button"
-                variant="ghost"
+                variant="ghost-muted"
                 size="icon-xs"
                 onClick={(event) => onOpenAgentSettings(event.currentTarget)}
                 tabIndex={-1}
-                className="shrink-0 rounded-sm text-muted-foreground hover:text-foreground"
+                className="shrink-0"
                 aria-label={t(
                   'auto.components.NewWorkspaceComposerCard.ab63f25397',
                   'Open agent settings'

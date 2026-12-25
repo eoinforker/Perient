@@ -38,8 +38,7 @@ export function PaletteRowShortcutBadge({
     <ShortcutKeyCombo
       keys={[...modifierKeys, String(index + 1)]}
       size="compact"
-      className="shrink-0 gap-0.5"
-      separatorClassName="text-2xs text-muted-foreground"
+      className="shrink-0"
     />
   )
 }

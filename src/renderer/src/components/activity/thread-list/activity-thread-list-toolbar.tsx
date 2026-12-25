@@ -85,14 +85,15 @@ export function ActivityThreadListToolbar({
                 aria-label={t('auto.components.activity.ActivityPrototypePage.search', 'Search')}
                 density="compact"
                 inset="leadingIcon"
-                className={cn('w-full shadow-none', query ? 'pr-7' : undefined)}
+                adornment={query ? 'trailing' : 'none'}
+                className="w-full"
               />
               {query ? (
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="ghost-muted"
                   size="icon-xs"
-                  className="absolute right-0.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  className="absolute right-0.5 top-1/2 -translate-y-1/2"
                   aria-label={t(
                     'auto.components.sidebar.WorkspaceKanbanSearchField.3b7ea51793',
                     'Clear search'
@@ -114,7 +115,7 @@ export function ActivityThreadListToolbar({
             >
               <SelectTrigger
                 size="xs"
-                className="w-[116px] shrink-0 shadow-none"
+                className="w-[116px] shrink-0"
                 aria-label={t(
                   'auto.components.activity.ActivityPrototypePage.groupAgentActivityBy',
                   'Group agent activity by'
@@ -191,9 +192,9 @@ export function ActivityThreadListToolbar({
           {onMarkAllThreadsRead ? (
             <Button
               type="button"
-              variant="ghost"
+              variant="ghost-muted"
               size="sm"
-              className="h-7 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground"
+              className="h-7 gap-1 px-2 text-[11px]"
               onClick={onMarkAllThreadsRead}
               disabled={!hasUnreadThreads}
             >
@@ -206,9 +207,9 @@ export function ActivityThreadListToolbar({
           {onClearCompleted ? (
             <Button
               type="button"
-              variant="ghost"
+              variant="ghost-muted"
               size="sm"
-              className="h-7 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground"
+              className="h-7 gap-1 px-2 text-[11px]"
               onClick={onClearCompleted}
               disabled={!hasCompletedThreads}
             >

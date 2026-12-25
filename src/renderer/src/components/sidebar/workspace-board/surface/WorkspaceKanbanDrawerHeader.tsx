@@ -57,7 +57,7 @@ export default function WorkspaceKanbanDrawerHeader({
   return (
     <RailPageBand className="[--rail-page-gutter:24px] pr-[max(24px,calc(var(--window-controls-width,0px)+8px-var(--workspace-board-controls-clearance)))]">
       <div className="flex min-w-0 flex-1 items-center gap-2.5">
-        <SheetTitle className="truncate text-[15px] font-semibold tracking-tight">
+        <SheetTitle variant="page">
           {t('auto.components.sidebar.WorkspaceKanbanDrawerHeader.c6a77ab0f4', 'Workspace board')}
         </SheetTitle>
         {selectedCount > 1 ? (

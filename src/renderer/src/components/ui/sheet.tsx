@@ -145,11 +145,22 @@ function SheetHeader({ className, ...props }: React.ComponentProps<'div'>) {
   )
 }
 
-function SheetTitle({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Title>) {
+function SheetTitle({
+  className,
+  variant = 'default',
+  ...props
+}: React.ComponentProps<typeof SheetPrimitive.Title> & {
+  /** `page`: matches a page header's title, for a sheet that fills the page. */
+  variant?: 'default' | 'page'
+}) {
   return (
     <SheetPrimitive.Title
       data-slot="sheet-title"
-      className={cn('text-base font-semibold text-foreground', className)}
+      className={cn(
+        'text-base font-semibold text-foreground',
+        variant === 'page' && 'truncate text-[15px] tracking-tight',
+        className
+      )}
       {...props}
     />
   )
