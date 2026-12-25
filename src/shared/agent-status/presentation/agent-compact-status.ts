@@ -1,3 +1,4 @@
+import { markdownPlainText } from '../../markdown/markdown-plain-text'
 import type { AgentStatusEntry } from '../contracts/agent-status-types'
 import { agentStopDisplayStatus } from '../lifecycle/agent-stop-display-status'
 import {
@@ -12,6 +13,9 @@ export type CompactAgentStatusEntry = Parameters<typeof agentVerdictStatusLine>[
   Parameters<typeof formatAgentToolPreview>[0] &
   Pick<AgentStatusEntry, 'updatedAt'> &
   Partial<Pick<AgentStatusEntry, 'evidenceObservedAt' | 'mainAgent' | 'workingMode'>>
+
+/** More than a row's one line can show, so a long reply isn't read whole on every tick. */
+const ONE_LINE_REACH = 600
 
 /** What the agent itself reported, as every compact row reads it (a sidebar card's, a bot row's on
  *  either app); null when it has said nothing yet. */
@@ -54,5 +58,6 @@ export function compactAgentStatusLine(args: {
   if (presentation.message) {
     return presentation.message
   }
-  return (args.lastAssistantMessage ?? entry.lastAssistantMessage?.trim()) || null
+  const said = args.lastAssistantMessage ?? entry.lastAssistantMessage ?? ''
+  return markdownPlainText(said.trim().slice(0, ONE_LINE_REACH)).trim() || null
 }
