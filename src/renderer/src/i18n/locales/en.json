@@ -18976,14 +18976,6 @@
             "19c212e25e": "MacBook Pro",
             "0c14dac908": "2m",
             "609517273b": "Working"
-          },
-          "WorktreeListSlide": {
-            "0e3e809a4b": "Filter",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "Back",
-            "previewAwaitingPermission": "awaiting permission · sudo apt install",
-            "previewInvestigatingQueue": "claude · investigating macOS notification queue…",
-            "previewRefactorMock": "claude · refactoring v3 mock to use real screens…"
           }
         },
         "CustomNetworkAddressDialog": {
@@ -21296,7 +21288,6 @@
         "AutomationsPage": {
           "295698292f": "Rerun",
           "0e110a3469": "Runs",
-          "d207ab4c25": "Start from a template",
           "15e0bfb13b": "Delete",
           "f4612e3f78": "Edit",
           "2faecab10b": "Run now",
@@ -21465,8 +21456,7 @@
           "tooLong": "Search text is too long, list is unfiltered",
           "label": "Search automations",
           "placeholder": "Search...",
-          "tooLongShort": "Too long",
-          "clear": "Clear search"
+          "tooLongShort": "Too long"
         },
         "AutomationListLocalRows": {
           "c92c9463c6": "Automation actions"
@@ -22347,8 +22337,7 @@
         },
         "ArtifactListSearchField": {
           "label": "Search artifacts",
-          "placeholder": "Search...",
-          "clear": "Clear search"
+          "placeholder": "Search..."
         },
         "ArtifactListTableHeader": {
           "name": "Name",
@@ -26620,7 +26609,6 @@
       "deleteTitle": "Delete automation?"
     },
     "newWorkspace": {
-      "agentOptional": "Agent [Optional]",
       "createDescription": "Choose the project and workspace name. Select an agent if you want to start one.",
       "setupCheckFailed": "Could not check setup configuration. Try again.",
       "directSetup": {
@@ -36772,7 +36760,6 @@
     "empty": {
       "noProjectsTitle": "No projects to show tasks from",
       "noRemoteProjects": "None of your projects has a GitHub or GitLab remote yet.",
-      "noProjectsBody": "Tasks come from projects hosted on GitHub or GitLab. Add one, or pick one above.",
       "addProject": "Add project",
       "noneSelectedTitle": "No project selected",
       "noneSelectedBody": "Pick a project above to see its pull requests and issues.",

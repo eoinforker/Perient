@@ -1,4 +1,4 @@
-import { createElement } from 'react'
+import { createElement, type ReactNode } from 'react'
 import { act, create, type ReactTestRenderer } from 'react-test-renderer'
 import { expect, it, vi } from 'vitest'
 import { loadDefaultSessionView, loadNewAgentSurface } from '../storage/session-view-preferences'
@@ -13,8 +13,8 @@ vi.mock('react-native', () => ({
 }))
 vi.mock('../components/motion/css-transition', () => ({ MotionView: 'MotionView' }))
 vi.mock('./settings-screen-frame', () => ({
-  SettingsSection: (props: { footer?: string; children?: unknown }) =>
-    createElement('View', null, props.children as never, createElement('Text', null, props.footer))
+  SettingsSection: (props: { footer?: string; children?: ReactNode }) =>
+    createElement('View', null, props.children, createElement('Text', null, props.footer))
 }))
 vi.mock('../platform/accessibility/use-reduced-motion', () => ({ useReduceMotion: () => false }))
 vi.mock('@react-native-async-storage/async-storage', () => {

@@ -168,9 +168,8 @@ export function NewWorkspaceComposerProjectSection({
                 >
                   <Button
                     type="button"
-                    variant="ghost"
+                    variant="ghost-muted"
                     size="icon-xs"
-                    className="shrink-0 rounded-sm text-muted-foreground hover:text-foreground"
                     aria-label={addProjectLabel}
                   >
                     <FolderPlus className="size-3.5" />
@@ -181,10 +180,9 @@ export function NewWorkspaceComposerProjectSection({
                   <TooltipTrigger asChild>
                     <Button
                       type="button"
-                      variant="ghost"
+                      variant="ghost-muted"
                       size="icon-xs"
                       onClick={onAddProject}
-                      className="shrink-0 rounded-sm text-muted-foreground hover:text-foreground"
                       aria-label={addProjectLabel}
                     >
                       <FolderPlus className="size-3.5" />

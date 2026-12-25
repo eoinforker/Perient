@@ -32,8 +32,8 @@ export function SmartWorkspaceSourceTabs({
         <TabsList
           ref={tabsListRef}
           variant="line"
-          size="sm"
-          className="justify-start px-0"
+          size="sm-flush"
+          className="justify-start"
           onFocusCapture={(event) => {
             const previous = event.relatedTarget instanceof HTMLElement ? event.relatedTarget : null
             const list = event.currentTarget

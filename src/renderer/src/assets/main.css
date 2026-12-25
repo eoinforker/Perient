@@ -4447,6 +4447,7 @@ html.native-shell body > .status-bar-change-notice-card {
   > :not(aside)
   button[data-variant]:is(
     [data-size='sm'],
+    [data-size='select'],
     [data-size='default'],
     [data-size='xs']:is(
       [data-variant='outline'],

@@ -17973,14 +17973,6 @@
             "19c212e25e": "MacBook Pro",
             "0c14dac908": "2 min",
             "609517273b": "Trabajando"
-          },
-          "WorktreeListSlide": {
-            "0e3e809a4b": "Filtrar",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "Atrás",
-            "previewAwaitingPermission": "en espera de permiso · sudo apt install",
-            "previewInvestigatingQueue": "claude · investigando la cola de notificaciones de macOS…",
-            "previewRefactorMock": "claude · refactorizando el mock v3 para usar pantallas reales…"
           }
         },
         "CustomNetworkAddressDialog": {
@@ -20335,7 +20327,6 @@
         "AutomationsPage": {
           "295698292f": "Repetición",
           "0e110a3469": "Corre",
-          "d207ab4c25": "Empezar desde una plantilla",
           "15e0bfb13b": "Borrar",
           "f4612e3f78": "Editar",
           "2faecab10b": "Ejecutar ahora",
@@ -20506,8 +20497,7 @@
           "tooLong": "El texto de búsqueda es demasiado largo, la lista no está filtrada",
           "label": "Buscar automatizaciones",
           "placeholder": "Buscar...",
-          "tooLongShort": "Demasiado largo",
-          "clear": "Borrar búsqueda"
+          "tooLongShort": "Demasiado largo"
         },
         "AutomationListLocalRows": {
           "c92c9463c6": "Acciones de automatización"
@@ -21391,8 +21381,7 @@
         },
         "ArtifactListSearchField": {
           "label": "Buscar artefactos",
-          "placeholder": "Buscar...",
-          "clear": "Borrar búsqueda"
+          "placeholder": "Buscar..."
         },
         "ArtifactsPageSkeleton": {
           "loading": "Cargando artefactos"
@@ -25784,7 +25773,6 @@
       "failed": "No se pudo generar un resumen a partir de la descripción."
     },
     "newWorkspace": {
-      "agentOptional": "Agente [Opcional]",
       "createDescription": "Elige el proyecto y el nombre del espacio de trabajo. Selecciona un agente si quieres iniciar uno.",
       "directSetup": {
         "run": "Run setup",
@@ -37329,7 +37317,6 @@
     "empty": {
       "noProjectsTitle": "No hay proyectos de los que mostrar tareas",
       "noRemoteProjects": "Ninguno de tus proyectos tiene todavía un remoto de GitHub o GitLab.",
-      "noProjectsBody": "Las tareas vienen de proyectos alojados en GitHub o GitLab. Agrega uno o elige uno arriba.",
       "addProject": "Agregar proyecto"
     }
   },

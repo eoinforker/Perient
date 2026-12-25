@@ -6,6 +6,7 @@ import {
   WORKSPACE_TOP_CHROME_HEIGHT
 } from '../../../../app-shell/chrome/workspace-chrome-metrics'
 import { resolveSidebarDrawerLeftEdge } from '../../chrome/sidebar-drawer-left-edge'
+import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { useAppStore } from '@/store/index'
 import {
   selectAppRailWidth,
@@ -39,7 +40,10 @@ export default function WorkspaceKanbanSheet({
   statusBarVisible
 }: WorkspaceKanbanSheetProps): React.JSX.Element {
   const railWidth = useAppStore(selectAppRailWidth)
-  const coversPageHeader = useAppStore(selectSheetCoversPageHeader)
+  const coversPageHeader = useAppStoreFields(
+    ['activeView', 'sidebarOpen', 'settings', 'appRailIntroStage'],
+    selectSheetCoversPageHeader
+  )
   const sheetTop = coversPageHeader ? 0 : WORKSPACE_TOP_CHROME_HEIGHT
   const { left: drawerLeft, leftCss: drawerLeftCss } = resolveSidebarDrawerLeftEdge({
     sidebarOpen,
@@ -91,7 +95,7 @@ export default function WorkspaceKanbanSheet({
         side="left"
         showCloseButton={false}
         ref={trackWorkspaceBoardBounds}
-        className="workspace-kanban-sheet-content bg-background p-0 gap-0 sm:max-w-none"
+        surface="board"
         overlayStyle={{
           top: sheetTop,
           bottom: drawerBottom,

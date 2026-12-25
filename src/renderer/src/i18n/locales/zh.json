@@ -17584,14 +17584,6 @@
             "19c212e25e": "MacBook Pro",
             "0c14dac908": "2 分钟",
             "609517273b": "工作中"
-          },
-          "WorktreeListSlide": {
-            "0e3e809a4b": "筛选",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "返回",
-            "previewAwaitingPermission": "等待权限 · sudo apt install",
-            "previewInvestigatingQueue": "claude · 正在排查 macOS 通知队列…",
-            "previewRefactorMock": "claude · 正在重构 v3 mock 以使用真实页面…"
           }
         },
         "CustomNetworkAddressDialog": {
@@ -19924,7 +19916,6 @@
         "AutomationsPage": {
           "295698292f": "重新运行",
           "0e110a3469": "执行",
-          "d207ab4c25": "从模板开始",
           "15e0bfb13b": "删除",
           "f4612e3f78": "编辑",
           "2faecab10b": "立即运行",
@@ -20093,8 +20084,7 @@
           "tooLong": "搜索文本过长, 列表未筛选",
           "label": "搜索自动化",
           "placeholder": "搜索...",
-          "tooLongShort": "过长",
-          "clear": "清除搜索"
+          "tooLongShort": "过长"
         },
         "AutomationListLocalRows": {
           "c92c9463c6": "自动化操作"
@@ -20918,8 +20908,7 @@
         },
         "ArtifactListSearchField": {
           "label": "搜索产物",
-          "placeholder": "搜索…",
-          "clear": "清除搜索"
+          "placeholder": "搜索…"
         },
         "ArtifactListTableHeader": {
           "name": "名称",
@@ -25192,7 +25181,6 @@
       "failed": "无法根据描述生成摘要"
     },
     "newWorkspace": {
-      "agentOptional": "智能体 [可选]",
       "createDescription": "选择项目和工作区名称，如果想启动智能体，请选择一个",
       "directSetup": {
         "run": "运行设置",

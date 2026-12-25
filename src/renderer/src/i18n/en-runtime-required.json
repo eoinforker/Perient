@@ -219,9 +219,6 @@
         }
       },
       "artifacts": {
-        "ArtifactListSearchField": {
-          "clear": "Clear search"
-        },
         "ArtifactListSelectionBar": {
           "selected_one": "{{count}} selected",
           "selected_other": "{{count}} selected"
@@ -248,9 +245,6 @@
           "usageDetail_one": "{{tokens}} tokens · {{known}}/{{count}} run reported",
           "usageDetail_other": "{{tokens}} tokens · {{known}}/{{count}} runs reported"
         },
-        "AutomationListSearchField": {
-          "clear": "Clear search"
-        },
         "AutomationRunsDashboard": {
           "filters": "Filters",
           "historyUnavailable_one": "Run history is unavailable for {{count}} automation. Counts include available history only.",
@@ -268,7 +262,6 @@
           "f0202f3a89": "Daily"
         },
         "AutomationsPage": {
-          "d207ab4c25": "Start from a template",
           "moveOriginalKept": "Created on {host}, but the original could not be deleted. Remove it on the old host.",
           "moveOriginalUnverified": "Created on {host}, but the original deletion could not be verified. Check the old host before retrying.",
           "runUsageSummaryTokens_one": "{{cost}} est. · {{tokens}} token",
@@ -453,18 +446,6 @@
           "selector": {
             "teamCount_one": "{{count}} team",
             "teamCount_other": "{{count}} teams"
-          }
-        }
-      },
-      "mobile": {
-        "slides": {
-          "WorktreeListSlide": {
-            "0e3e809a4b": "Filter",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "Back",
-            "previewAwaitingPermission": "awaiting permission · sudo apt install",
-            "previewInvestigatingQueue": "claude · investigating macOS notification queue…",
-            "previewRefactorMock": "claude · refactoring v3 mock to use real screens…"
           }
         }
       },
@@ -3157,9 +3138,6 @@
         "workerTaskOpen": "This chat still has an open worker task."
       }
     },
-    "newWorkspace": {
-      "agentOptional": "Agent [Optional]"
-    },
     "notes": {
       "sendButton": {
         "clearPageNotes_one": "Clear {{count}} note from this page?",
@@ -4203,11 +4181,6 @@
   "tabWindow": {
     "chip_one": "{{count}} tab in {{window}}",
     "chip_other": "{{count}} tabs in {{window}}"
-  },
-  "taskPage": {
-    "empty": {
-      "noProjectsBody": "Tasks come from projects hosted on GitHub or GitLab. Add one, or pick one above."
-    }
   },
   "taskProviders": {
     "linear": {

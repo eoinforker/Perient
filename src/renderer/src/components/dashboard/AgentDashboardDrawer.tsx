@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { AgentSubjectReadIntent } from '@/attention/agent-subject-read-actions'
@@ -196,7 +197,10 @@ export function AgentDashboardDrawer({
   }, [close, open])
 
   const railWidth = useAppStore(selectAppRailWidth)
-  const coversPageHeader = useAppStore(selectSheetCoversPageHeader)
+  const coversPageHeader = useAppStoreFields(
+    ['activeView', 'sidebarOpen', 'settings', 'appRailIntroStage'],
+    selectSheetCoversPageHeader
+  )
   const sheetTop = coversPageHeader ? 0 : WORKSPACE_TOP_CHROME_HEIGHT
   const { left: drawerLeft, leftCss: drawerLeftCss } = resolveSidebarDrawerLeftEdge({
     sidebarOpen,

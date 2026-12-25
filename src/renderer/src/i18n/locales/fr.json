@@ -18754,14 +18754,6 @@
             "19c212e25e": "MacBook Pro",
             "0c14dac908": "2 min",
             "609517273b": "En cours"
-          },
-          "WorktreeListSlide": {
-            "0e3e809a4b": "Filtre",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "Retour",
-            "previewAwaitingPermission": "en attente d'autorisation · sudo apt install",
-            "previewInvestigatingQueue": "claude · analyse de la file de notifications macOS…",
-            "previewRefactorMock": "claude · refactorisation du mock v3 pour utiliser les vrais écrans…"
           }
         },
         "CustomNetworkAddressDialog": {
@@ -21090,7 +21082,6 @@
         "AutomationsPage": {
           "295698292f": "Relancer",
           "0e110a3469": "Exécutions",
-          "d207ab4c25": "Partir d'un modèle",
           "15e0bfb13b": "Supprimer",
           "f4612e3f78": "Édition",
           "2faecab10b": "Exécuter maintenant",
@@ -21261,8 +21252,7 @@
           "tooLong": "Le texte recherché est trop long, liste non filtrée",
           "label": "Rechercher des automatisations",
           "placeholder": "Rechercher...",
-          "tooLongShort": "Trop long",
-          "clear": "Effacer la recherche"
+          "tooLongShort": "Trop long"
         },
         "AutomationListLocalRows": {
           "c92c9463c6": "Actions d'automatisation"
@@ -22167,8 +22157,7 @@
         },
         "ArtifactListSearchField": {
           "label": "Rechercher des artifacts",
-          "placeholder": "Rechercher...",
-          "clear": "Effacer la recherche"
+          "placeholder": "Rechercher..."
         },
         "ArtifactListTableHeader": {
           "name": "Nom",
@@ -26565,7 +26554,6 @@
       "failed": "Impossible de générer un résumé à partir de la description."
     },
     "newWorkspace": {
-      "agentOptional": "Agent (facultatif)",
       "createDescription": "Choisissez le projet et le nom de l'espace de travail. Sélectionnez un agent si vous souhaitez en démarrer un.",
       "setupCheckFailed": "Impossible de vérifier la configuration d'installation. Réessayez.",
       "directSetup": {
@@ -37329,7 +37317,6 @@
     "empty": {
       "noProjectsTitle": "Aucun projet dont afficher les tâches",
       "noRemoteProjects": "Aucun de vos projets n’a encore de dépôt distant GitHub ou GitLab.",
-      "noProjectsBody": "Les tâches viennent de projets hébergés sur GitHub ou GitLab. Ajoutez-en un ou choisissez-en un ci-dessus.",
       "addProject": "Ajouter un projet"
     }
   },

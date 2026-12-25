@@ -51,9 +51,9 @@ export function AllAgentsPermissionSetting({
             <Button
               type="button"
               variant="outline"
-              size="sm"
+              size="select"
               aria-label={title}
-              className="w-52 max-w-full justify-between px-3 font-normal"
+              className="w-52 max-w-full justify-between"
             >
               {choice === null ? (
                 <span className="h-4" />
@@ -89,9 +89,9 @@ export function AllAgentsPermissionSetting({
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
+                size="select"
                 aria-label={withoutAutoTitle}
-                className="w-52 max-w-full justify-between px-3 font-normal"
+                className="w-52 max-w-full justify-between"
               >
                 {withoutAutoChoice === null ? (
                   <span className="truncate">{t('settings.agents.permissionMixed', 'Mixed')}</span>

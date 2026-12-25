@@ -17687,14 +17687,6 @@
             "19c212e25e": "MacBook Pro",
             "0c14dac908": "2分前",
             "609517273b": "作業中"
-          },
-          "WorktreeListSlide": {
-            "0e3e809a4b": "フィルター",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "戻る",
-            "previewAwaitingPermission": "承認待ち · sudo apt install",
-            "previewInvestigatingQueue": "claude · macOS の通知キューを調査中…",
-            "previewRefactorMock": "claude · v3 モックを実際の画面を使うようにリファクタリング中…"
           }
         },
         "CustomNetworkAddressDialog": {
@@ -20030,7 +20022,6 @@
         "AutomationsPage": {
           "295698292f": "再実行",
           "0e110a3469": "実行履歴",
-          "d207ab4c25": "テンプレートから始める",
           "15e0bfb13b": "削除",
           "f4612e3f78": "編集",
           "2faecab10b": "今すぐ実行",
@@ -20199,8 +20190,7 @@
           "tooLong": "検索テキストが長すぎます, リストは未フィルターです",
           "label": "自動化を検索",
           "placeholder": "検索...",
-          "tooLongShort": "長すぎます",
-          "clear": "検索をクリア"
+          "tooLongShort": "長すぎます"
         },
         "AutomationListLocalRows": {
           "c92c9463c6": "自動化の操作"
@@ -21024,8 +21014,7 @@
         },
         "ArtifactListSearchField": {
           "label": "アーティファクトの検索",
-          "placeholder": "検索…",
-          "clear": "検索をクリア"
+          "placeholder": "検索…"
         },
         "ArtifactListTableHeader": {
           "name": "名前",
@@ -25336,7 +25325,6 @@
       "failed": "説明から概要を生成できませんでした。"
     },
     "newWorkspace": {
-      "agentOptional": "Agent [オプション]",
       "createDescription": "プロジェクトとワークスペース名を選択します。開始する場合は Agent を選択してください。",
       "setupCheckFailed": "セットアップ構成を確認できませんでした。もう一度お試しください。",
       "directSetup": {
@@ -36682,7 +36670,6 @@
     "empty": {
       "noProjectsTitle": "タスクを表示できるプロジェクトがありません",
       "noRemoteProjects": "GitHub または GitLab のリモートがあるプロジェクトはまだありません。",
-      "noProjectsBody": "タスクは GitHub または GitLab でホストされているプロジェクトから取得されます。追加するか、上で選択してください。",
       "addProject": "プロジェクトを追加"
     }
   },

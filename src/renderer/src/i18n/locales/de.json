@@ -18946,14 +18946,6 @@
             "19c212e25e": "MacBook Pro",
             "0c14dac908": "2 Min.",
             "609517273b": "In Arbeit"
-          },
-          "WorktreeListSlide": {
-            "0e3e809a4b": "Filtern",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "Zurück",
-            "previewAwaitingPermission": "wartet auf Berechtigung · sudo apt install",
-            "previewInvestigatingQueue": "claude · untersucht macOS-Benachrichtigungswarteschlange…",
-            "previewRefactorMock": "claude · überarbeitet v3-Mock für echte Ansichten…"
           }
         },
         "CustomNetworkAddressDialog": {
@@ -21264,7 +21256,6 @@
         "AutomationsPage": {
           "295698292f": "Erneut ausführen",
           "0e110a3469": "Ausführungen",
-          "d207ab4c25": "Mit Vorlage beginnen",
           "15e0bfb13b": "Löschen",
           "f4612e3f78": "Bearbeiten",
           "2faecab10b": "Jetzt ausführen",
@@ -21433,8 +21424,7 @@
           "tooLong": "Suchtext ist zu lang – die Liste wird nicht gefiltert",
           "label": "Automatisierungen suchen",
           "placeholder": "Suchen…",
-          "tooLongShort": "Zu lang",
-          "clear": "Suche leeren"
+          "tooLongShort": "Zu lang"
         },
         "AutomationListLocalRows": {
           "c92c9463c6": "Automatisierungsaktionen"
@@ -22315,8 +22305,7 @@
         },
         "ArtifactListSearchField": {
           "label": "Artefakte suchen",
-          "placeholder": "Suchen…",
-          "clear": "Suche leeren"
+          "placeholder": "Suchen…"
         },
         "ArtifactListTableHeader": {
           "name": "Name",
@@ -26581,7 +26570,6 @@
       "runChatUnavailable": "Der Ausführungschat ist nicht verfügbar. Der Arbeitsbereich wird angezeigt; gespeicherte Ausgaben bleiben in den Ausführungsdetails."
     },
     "newWorkspace": {
-      "agentOptional": "Agent [optional]",
       "createDescription": "Projekt und Namen des Arbeitsbereichs auswählen. Optional einen Agenten zum Starten auswählen.",
       "directSetup": {
         "run": "Run setup",
@@ -36679,7 +36667,6 @@
     "empty": {
       "noProjectsTitle": "Keine Projekte, aus denen Aufgaben angezeigt werden können",
       "noRemoteProjects": "Keines deiner Projekte hat bisher ein GitHub- oder GitLab-Remote.",
-      "noProjectsBody": "Aufgaben kommen aus Projekten, die auf GitHub oder GitLab gehostet werden. Füge eines hinzu oder wähle oben eines aus.",
       "addProject": "Projekt hinzufügen"
     }
   },

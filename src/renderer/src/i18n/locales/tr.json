@@ -18653,14 +18653,6 @@
             "19c212e25e": "MacBook Pro",
             "0c14dac908": "2 dk",
             "609517273b": "Çalışıyor"
-          },
-          "WorktreeListSlide": {
-            "0e3e809a4b": "Filtrele",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "Geri",
-            "previewAwaitingPermission": "izin bekleniyor · sudo apt install",
-            "previewInvestigatingQueue": "claude · macOS bildirim kuyruğu inceleniyor…",
-            "previewRefactorMock": "claude · v3 mock’u gerçek ekranları kullanacak şekilde yeniden düzenleniyor…"
           }
         },
         "CustomNetworkAddressDialog": {
@@ -20968,7 +20960,6 @@
         "AutomationsPage": {
           "295698292f": "Yeniden çalıştır",
           "0e110a3469": "Çalıştırmalar",
-          "d207ab4c25": "Bir şablondan başla",
           "15e0bfb13b": "Sil",
           "f4612e3f78": "Düzenle",
           "2faecab10b": "Şimdi Çalıştır",
@@ -21137,8 +21128,7 @@
           "tooLong": "Arama metni çok uzun, liste filtrelenmedi",
           "label": "Otomasyonları ara",
           "placeholder": "Ara...",
-          "tooLongShort": "Çok uzun",
-          "clear": "Aramayı temizle"
+          "tooLongShort": "Çok uzun"
         },
         "AutomationListLocalRows": {
           "c92c9463c6": "Otomasyon işlemleri"
@@ -22011,8 +22001,7 @@
         },
         "ArtifactListSearchField": {
           "label": "Artifact'leri ara",
-          "placeholder": "Ara...",
-          "clear": "Aramayı temizle"
+          "placeholder": "Ara..."
         },
         "ArtifactListTableHeader": {
           "name": "Ad",
@@ -26247,7 +26236,6 @@
       "runChatUnavailable": "Çalıştırma sohbeti kullanılamıyor. Çalışma alanı gösteriliyor; kaydedilen çıktılar Çalıştırma Ayrıntıları’nda kalır."
     },
     "newWorkspace": {
-      "agentOptional": "Ajan [İsteğe bağlı]",
       "createDescription": "Projeyi ve çalışma alanı adını seçin. Bir ajan başlatmak istiyorsanız ajan seçin.",
       "directSetup": {
         "run": "Run setup",

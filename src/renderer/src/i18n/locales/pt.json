@@ -18099,7 +18099,6 @@
         "AutomationsPage": {
           "295698292f": "Executar novamente",
           "0e110a3469": "Execuções",
-          "d207ab4c25": "Começar de um modelo",
           "15e0bfb13b": "Excluir",
           "f4612e3f78": "Editar",
           "2faecab10b": "Executar Agora",
@@ -18490,8 +18489,7 @@
           "tooLong": "O texto de busca é muito longo, a lista está sem filtro",
           "label": "Buscar automações",
           "placeholder": "Buscar...",
-          "tooLongShort": "Muito longo",
-          "clear": "Limpar busca"
+          "tooLongShort": "Muito longo"
         },
         "hostNotice": {
           "loading": "Carregando host…",
@@ -20772,14 +20770,6 @@
             "19c212e25e": "MacBook Pro",
             "0c14dac908": "2m",
             "609517273b": "Trabalhando"
-          },
-          "WorktreeListSlide": {
-            "0e3e809a4b": "Filtro",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "Voltar",
-            "previewAwaitingPermission": "aguardando permissão · sudo apt install",
-            "previewInvestigatingQueue": "claude · investigando a fila de notificações do macOS…",
-            "previewRefactorMock": "claude · refatorando o mock v3 para usar telas reais…"
           }
         },
         "MobileHero": {
@@ -21728,8 +21718,7 @@
         },
         "ArtifactListSearchField": {
           "label": "Buscar artefatos",
-          "placeholder": "Buscar...",
-          "clear": "Limpar busca"
+          "placeholder": "Buscar..."
         },
         "ArtifactListTableHeader": {
           "name": "Nome",
@@ -27943,7 +27932,6 @@
       "runTerminalUnavailable": "O terminal da execução está indisponível."
     },
     "newWorkspace": {
-      "agentOptional": "Agente [Opcional]",
       "createDescription": "Escolha o projeto e o nome do espaço de trabalho. Selecione um agente se quiser iniciar um.",
       "directSetup": {
         "run": "Executar configuração",
@@ -37336,7 +37324,6 @@
     "empty": {
       "noProjectsTitle": "Nenhum projeto para mostrar tarefas",
       "noRemoteProjects": "Nenhum dos seus projetos tem um remoto do GitHub ou GitLab ainda.",
-      "noProjectsBody": "As tarefas vêm de projetos hospedados no GitHub ou GitLab. Adicione um ou escolha um acima.",
       "addProject": "Adicionar projeto"
     }
   },
