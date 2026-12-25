@@ -137,6 +137,8 @@ export type GlobalSettingsBase = AntigravityChatAuthSettings &
   } & WslDriveRuntimeAskSetting &
   WslBridgeRemovalNoticeSetting &
   WslRuntimeRetiredNoticeSetting & {
+    /** On by default: start an agent again when it dies partway through a reply. */
+    nativeChatRestartAfterExit?: boolean
     /** On by default: compact a long idle Claude chat before its prompt cache expires. */
     nativeChatIdleCompaction?: boolean
     /** Off by default: prepare context summaries while an agent works where supported. */

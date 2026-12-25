@@ -2806,6 +2806,8 @@
         "continuedInNewHome": "Continued in a new Home Chat.",
         "continuedOutside": "Continued outside this chat.",
         "continuedOutsideRewound": "Continued outside this chat. Earlier replies above are no longer in this conversation's history.",
+        "exitContinueSpent": "The agent kept stopping, so Ceruden left it stopped. Send a message to try again.",
+        "exitContinued": "The agent stopped partway through, so Ceruden restarted it and asked it to carry on.",
         "forkedFrom": "Forked from",
         "forkedFromUnknown": "Forked from another chat",
         "historyItemTooLarge": "This part of the chat was too large to show.",

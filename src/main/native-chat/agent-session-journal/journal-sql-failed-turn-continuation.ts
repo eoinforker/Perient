@@ -9,7 +9,7 @@ import { agentJournalSubmissionReturnedToCard } from '../../../shared/agent-sess
 import type { JournalSqlStatusContext } from './journal-sql-status-context'
 import { hasPendingJournalSubmission } from './journal-sql-usage-limit-lookup'
 
-/** True when `turnItemId` is the newest root turn, ended in failure, and nothing was sent after it.
+/** True when `turnItemId` is the newest root turn, ended in failure or cut short, and nothing was sent after it.
  *  Anchors at `turnItemId` and scans only strictly newer rows so older child turns never pay O(N). */
 export function isJournalSqlLatestFailedTurn(
   state: JournalSqlStatusContext,
@@ -36,14 +36,14 @@ export function isJournalSqlLatestFailedTurn(
   }
   const target = state.displayed(turnItemId)
   const lifecycle = target ? readAgentJournalTurn(target.body) : null
-  if (
-    !target ||
-    !lifecycle ||
-    agentTurnVerdict({
-      state: lifecycle.state,
-      outcome: readAgentJournalTurnOutcome(lifecycle)
-    }) !== 'failure'
-  ) {
+  if (!target || !lifecycle) {
+    return false
+  }
+  const verdict = agentTurnVerdict({
+    state: lifecycle.state,
+    outcome: readAgentJournalTurnOutcome(lifecycle)
+  })
+  if (verdict !== 'failure' && verdict !== 'interruption') {
     return false
   }
   const commands = commandTurnsByBody((id) => {

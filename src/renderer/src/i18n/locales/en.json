@@ -23455,7 +23455,9 @@
         "harnessSwitched": "Switched from {{from}} to {{to}}",
         "compactionTokens": "{{before}} → {{after}} tokens",
         "compactionTokensBefore": "from {{before}} tokens",
-        "compactionTokensAfter": "now {{after}} tokens"
+        "compactionTokensAfter": "now {{after}} tokens",
+        "exitContinued": "The agent stopped partway through, so Ceruden restarted it and asked it to carry on.",
+        "exitContinueSpent": "The agent kept stopping, so Ceruden left it stopped. Send a message to try again."
       },
       "composer": {
         "send": "Send",
@@ -25944,7 +25946,10 @@
         "backgroundCompactionCopy": "Prepare context summaries while the agent works in Codex, Claude, Pi, and OpenCode 2.3.1+. Precomputed summaries count toward usage even if the chat ends before compacting.",
         "backgroundCompactionSearchCompact": "compact",
         "backgroundCompactionSearchBackground": "background",
-        "backgroundCompactionSearchContext": "context"
+        "backgroundCompactionSearchContext": "context",
+        "restartAfterExitTitle": "Restart agents that stop partway",
+        "restartAfterExitCopy": "If an agent crashes during a reply, Ceruden starts it again and asks it to carry on. After two tries it waits for you.",
+        "restartAfterExitCrash": "crash"
       },
       "voice": {
         "dictationLanguage": {

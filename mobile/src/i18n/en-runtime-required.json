@@ -718,6 +718,8 @@
     },
     "restartNote": {
       "continued": "Ceruden asked the agent to continue after the restart.",
+      "exitContinued": "The agent stopped partway through, so Ceruden restarted it and asked it to carry on.",
+      "exitSpent": "The agent kept stopping, so Ceruden left it stopped. Send a message to try again.",
       "notConnected": "Ceruden couldn't reconnect this chat after the restart, so it didn't ask the agent to continue.",
       "refused": "Ceruden couldn't continue this chat after the restart. Send a message to continue it.",
       "unconfirmed": "Ceruden asked this agent to continue after the restart but couldn't confirm it did. Check its latest reply before sending another message."
