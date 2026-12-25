@@ -271,7 +271,9 @@ export function buildDefaultSettings(args: {
     tabAutoGenerateTitle: false,
     confirmClosePinnedTab: true,
     editorPreviewTabsEnabled: true,
-    keepComputerAwakeWhileAgentsRun: false,
+    // Keep the host awake only while agents are actively working; sleep normally once idle (issue #5).
+    keepComputerAwakeWhileAgentsRun: true,
+    computerAwakeMode: 'auto',
     keepScreenOn: false,
     // Why: 'auto' probes keyboard layout so non-US users can type Option chars like @/€/[ out of the box (issue #903). See src/renderer/src/lib/keyboard-layout/*.
     terminalMacOptionAsAlt: 'auto',

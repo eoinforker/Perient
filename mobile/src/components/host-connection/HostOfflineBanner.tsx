@@ -105,9 +105,15 @@ export function HostOfflineBanner({
         </Text>
         {asOf !== null ? (
           <Text style={styles.detail} numberOfLines={1}>
-            {t('components.hostOfflineBanner.asOf', 'As of {{time}}', {
-              time: formatOfflineAsOfTime(asOf, t, locale)
-            })}
+            {offline
+              ? t(
+                  'components.hostOfflineBanner.lastSeenOffline',
+                  'Last seen {{time}} (asleep or offline)',
+                  { time: formatOfflineAsOfTime(asOf, t, locale) }
+                )
+              : t('components.hostOfflineBanner.asOf', 'As of {{time}}', {
+                  time: formatOfflineAsOfTime(asOf, t, locale)
+                })}
           </Text>
         ) : null}
       </View>

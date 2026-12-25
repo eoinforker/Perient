@@ -103,6 +103,43 @@ export type ConnectionVerdict =
     }
   | { kind: 'auth-failed'; label: string }
 
+function formatLastSeenOffline(lastConnectedAt: number, nowMs: number, t: Translate): string {
+  const secs = Math.max(0, Math.floor((nowMs - lastConnectedAt) / 1_000))
+  if (secs < 60) {
+    return t(
+      'connection.connectionHealth.lastSeenJustNow',
+      'Last seen just now (asleep or offline)'
+    )
+  }
+  const mins = Math.floor(secs / 60)
+  if (mins < 60) {
+    return t(
+      'connection.connectionHealth.lastSeenMinutes',
+      'Last seen {{count}} min ago (asleep or offline)',
+      {
+        count: mins
+      }
+    )
+  }
+  const hrs = Math.floor(mins / 60)
+  if (hrs < 24) {
+    return t(
+      'connection.connectionHealth.lastSeenHours',
+      'Last seen {{count}} hr ago (asleep or offline)',
+      {
+        count: hrs
+      }
+    )
+  }
+  return t(
+    'connection.connectionHealth.lastSeenDays',
+    'Last seen {{count}}d ago (asleep or offline)',
+    {
+      count: Math.floor(hrs / 24)
+    }
+  )
+}
+
 // Recompute staleness against now; lastConnectedAt itself is a fixed timestamp.
 export function classifyConnection(
   args: {
@@ -154,6 +191,10 @@ export function classifyConnection(
   const reachability = args.relayHostReachability ?? 'connecting'
   if (reachability !== 'connecting') {
     const copy = relayHostCopy(t)[reachability]
+    const offlineDetail =
+      reachability === 'host-offline' && lastConnectedAt !== null
+        ? formatLastSeenOffline(lastConnectedAt, now, t)
+        : copy.detail
     return copy.kind === 'warning'
       ? { kind: 'warning', label: copy.label(host), detail: copy.detail, relay: reachability }
       : {
@@ -163,7 +204,7 @@ export function classifyConnection(
           detail:
             reachability === 'credential-refused' && !args.omitAdvice
               ? refusedCredentialDetail(host, args.endpoint, t)
-              : copy.detail,
+              : offlineDetail,
           relay: reachability
         }
   }
@@ -182,7 +223,8 @@ export function classifyConnection(
         return {
           kind: 'unreachable',
           label: t('connection.connectionHealth.relayConnectFailed', "Can't connect via Relay"),
-          reason: 'stale'
+          reason: 'stale',
+          detail: formatLastSeenOffline(lastConnectedAt, now, t)
         }
       }
     }
@@ -221,7 +263,7 @@ export function classifyConnection(
         label: t('connection.connectionHealth.desktopUnreachable', "Can't reach desktop"),
         reason: 'stale',
         hint,
-        ...(tailscaleDetail ? { detail: tailscaleDetail } : {})
+        detail: tailscaleDetail ?? formatLastSeenOffline(lastConnectedAt, now, t)
       }
     }
   }
