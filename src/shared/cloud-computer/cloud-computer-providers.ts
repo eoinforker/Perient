@@ -66,13 +66,13 @@ export const CLOUD_COMPUTER_PROVIDER_METADATA: Record<
     managed: true,
     hasOwnSleepRules: true,
     hasFreeTier: false,
-    sizes: ['small', 'default'],
+    sizes: ['small', 'default', 'large'],
     keyLabel: 'Ceruden Cloud session',
     keyPlaceholder: 'cer_… (or https://cloud.ceruden.com|cer_…)',
     dashboardUrl: 'https://cloud.ceruden.com',
     dashboardButtonLabel: 'Sign in with GitHub',
     costSummary:
-      'We run the computer for you. It sleeps half an hour after your agents finish, and wakes when you open the workspace. Cloud is $15 a month for up to 200 working hours, and Pro is $39 for 600. A small computer uses half.',
+      'We run the computer for you. It sleeps half an hour after your agents finish, and wakes when you open the workspace. Cloud is $15 a month for up to 200 working hours, and Pro is $39 for 600. A small computer uses half, and a large one double.',
     setupTitle: 'Sign in to Ceruden Cloud',
     setupDescription:
       'Sign in with GitHub and pick a plan in your browser. Ceruden opens again when you’ve paid. There’s never an extra charge.',

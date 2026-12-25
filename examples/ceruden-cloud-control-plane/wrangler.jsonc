@@ -12,8 +12,8 @@
   "vars": {
     "APP_BASE_URL": "https://cloud.ceruden.com",
     "BOAT_API_BASE": "https://boat.dev/api/v1",
-    "SIZES": "small,default",
-    "BOAT_STARTS_PER_DAY": "200",
+    "SIZES": "small,default,large",
+    "BOAT_STARTS_PER_DAY": "924",
     "MAY_SUBSCRIBE": ""
   },
   "durable_objects": {

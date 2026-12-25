@@ -355,19 +355,6 @@ const YES = '<span class="yes" role="img" aria-label="Yes">✓</span>'
 const NO = '<span class="no" role="img" aria-label="No">–</span>'
 const every = (value) => PLAN_NAMES.map(() => value)
 const COMPARE = [
-  ['Where agents run', [
-    ['Your own computer', every(YES)],
-    ['Your own server or cloud account', every(YES)],
-    ['Computers we run for you', [NO, YES, YES, YES]]
-  ]],
-  ['Cloud computers', [
-    ['Working hours a month', [NO, '200', '600', '500 each']],
-    ['On at once', [NO, '5', '10', '10 each']],
-    ['Kept asleep, ready to wake', [NO, '10', '25', '25 each']],
-    ['Size', [NO, ...Array(3).fill('4 cores, 8 GB')]],
-    ['Hours if you pick 2 cores and 4 GB', [NO, '400', '1,200', '1,000 each']],
-    ['When hours run out', [NO, ...Array(3).fill('Pauses')]]
-  ]],
   ['Agents', [
     ['Agents at once', ['No limit', ...Array(3).fill('No limit')]],
     ['Claude Code, Codex and the rest', every(YES)],
@@ -375,6 +362,20 @@ const COMPARE = [
     ['Bots with memory', every(YES)],
     ['Schedules', every('No limit')],
     ['Projects', every('No limit')]
+  ]],
+  ['Where agents run', [
+    ['Your own computer', every(YES)],
+    ['Your own server or cloud account', every(YES)],
+    ['Computers we run for you', [NO, YES, YES, YES]]
+  ]],
+  ['Cloud computers', [
+    ['On at once', [NO, '5', '10', '10 each']],
+    ['Biggest size', [NO, ...Array(3).fill('8 cores, 16 GB')]],
+    ['Kept asleep, ready to wake', [NO, '10', '25', '25 each']],
+    ['Hours a month on 2 cores, 4 GB', [NO, '400', '1,200', '1,000 each']],
+    ['Hours a month on 4 cores, 8 GB', [NO, '200', '600', '500 each']],
+    ['Hours a month on 8 cores, 16 GB', [NO, '100', '300', '250 each']],
+    ['When hours run out', [NO, ...Array(3).fill('Pauses')]]
   ]],
   ['Shipping', [
     ['GitHub, GitLab, Linear and Jira', every(YES)],
@@ -403,10 +404,10 @@ write('pricing.html', page({
   body: `    <main id="main" class="wrap cost">
       <header class="p-top"><h1><span class="line"><span>Free on your machines.</span></span> <span class="line"><span>Cloud when you want it.</span></span></h1><p>Run as many agents as your computer can handle, for nothing. Want them to keep going with your laptop shut? We’ll run the computer.</p></header>
       <div class="tiers">
-        ${planCard({ name: 'Free', price: '$0', unit: 'forever', line: 'On your computer, or your own server or cloud.', points: ['<b>No limit</b> on agents, bots or projects', '<b>Every</b> feature and plugin', '<b>One free cloud computer</b> with your own InstaBox account'], button: '<a class="btn btn-ink" href="/download">Get Ceruden</a>', friends: ['B1'] })}
-        ${planCard({ name: 'Cloud', price: '$15', unit: 'a month', line: 'For work that carries on overnight.', points: ['<b>200</b> working hours', '<b>5</b> computers at once', '<b>4 cores, 8 GB</b> each'], button: joinButton, friends: ['I1'] })}
-        ${planCard({ name: 'Pro', price: '$39', unit: 'a month', line: 'For agents running most of the day.', points: ['<b>600</b> working hours', '<b>10</b> computers at once', '<b>4 cores, 8 GB</b> each'], button: joinButton, friends: ['P3'] })}
-        ${planCard({ name: 'Team', price: '$45', unit: 'a person, a month', line: 'For people building together.', points: ['<b>500</b> working hours each', '<b>10</b> computers at once each', '<b>One bill</b> for everyone'], button: joinButton, friends: ['N1', 'R3'] })}
+        ${planCard({ name: 'Free', price: '$0', unit: 'forever', line: 'On your computer, or your own server or cloud.', points: ['<b>No limit</b> on agents or schedules', '<b>Every</b> feature and plugin', '<b>One free cloud computer</b> with your own InstaBox account'], button: '<a class="btn btn-ink" href="/download">Get Ceruden</a>', friends: ['B1'] })}
+        ${planCard({ name: 'Cloud', price: '$15', unit: 'a month', line: 'For work that carries on overnight.', points: ['<b>No limit</b> on agents or schedules', '<b>5</b> computers at once', 'Up to <b>8 cores, 16 GB</b> each', '<b>200</b> working hours'], button: joinButton, friends: ['I1'] })}
+        ${planCard({ name: 'Pro', price: '$39', unit: 'a month', line: 'For agents running most of the day.', points: ['<b>No limit</b> on agents or schedules', '<b>10</b> computers at once', 'Up to <b>8 cores, 16 GB</b> each', '<b>600</b> working hours'], button: joinButton, friends: ['P3'] })}
+        ${planCard({ name: 'Team', price: '$45', unit: 'a person, a month', line: 'For people building together.', points: ['<b>No limit</b> on agents or schedules', '<b>10</b> computers at once each', 'Up to <b>8 cores, 16 GB</b> each', '<b>500</b> working hours each'], button: joinButton, friends: ['N1', 'R3'] })}
       </div>
       <section class="join-band" id="founding"><div><h2>Be first into Ceruden Cloud.</h2><p>Cloud, Pro and Team aren’t open yet. Join the founding list and we’ll email you when they are. No card and no charge.</p></div><div>${listForm('/founding', 'Join the founding list', true)}<small>We’ll only email you about Ceruden Cloud. <a href="/privacy">Privacy</a></small></div></section>
       ${compareTable}
@@ -419,7 +420,7 @@ write('pricing.html', page({
       <section class="asks"><h2>Fair questions.</h2>
         <div><h3>What do I still pay for?</h3><p>Your agents. Claude Code, Codex and the rest use the plan or key you already have. We don’t resell them or add a fee.</p></div>
         <div><h3>How many agents can I run at once?</h3><p>As many as the computer can handle. Several agents can share one cloud computer, each in its own copy of the project.</p></div>
-        <div><h3>What counts as a working hour?</h3><p>An hour with a 4-core, 8 GB computer switched on. A 2-core, 4 GB one uses half, so 200 hours becomes 400.</p></div>
+        <div><h3>What counts as a working hour?</h3><p>An hour with a 4-core, 8 GB computer switched on. A 2-core, 4 GB one counts half and an 8-core, 16 GB one counts double, so pick the size each job needs.</p></div>
         <div><h3>Do I lose my work when it sleeps?</h3><p>No. Your files stay on the computer, and it wakes when you open the workspace. If you cancel, we keep them for 30 days so you can take them with you.</p></div>
         <div><h3>Do I need the cloud at all?</h3><p>No. The free app does everything on your own computer. You can also bring your own server, or your own account with a cloud provider.</p></div>
         <div><h3>Can I cancel?</h3><p>Anytime. Your plan runs to the end of the month you paid for, and the free app keeps working.</p></div>

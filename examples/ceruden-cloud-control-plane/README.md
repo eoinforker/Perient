@@ -22,7 +22,7 @@ Boat charges us $0.036 an hour for the medium size, so the most a customer can c
 - New sign-ups pause when our Boat plan has no starts to spare: 16 customers on the $20 plan, 77 on $100, 117 on $250 and 666 on $500. After moving up, change `BOAT_STARTS_PER_DAY` to match.
 - `test/plans.test.mjs` fails if a change to prices or hours would lose money.
 
-The fixed costs are the $20 Boat plan, which comes back as computer time, and $5 for Cloudflare. A refund or a disputed payment can still lose money.
+The fixed costs are the $100 Boat plan and $5 for Cloudflare. The Boat plan includes $105 of computer time, so it only costs extra until customers use that much. Eight Cloud customers cover both. A refund or a disputed payment can still lose money.
 
 ## How someone starts
 
@@ -34,7 +34,7 @@ Nobody gets a session before they have paid. Someone who already pays goes strai
 
 ## Open it
 
-1. Boat: create an account and an API key. The $20 plan covers small and medium. For large, move to the $100 plan and add `large` to `SIZES` in `wrangler.jsonc`.
+1. Boat: create an account and an API key. Choose the $100 plan, which adds the large size and has room for 77 customers. To start on the $20 plan instead, take `large` out of `SIZES` in `wrangler.jsonc` and set `BOAT_STARTS_PER_DAY` to 200.
 2. GitHub: create an OAuth app with the callback `https://cloud.ceruden.com/auth/github/callback`.
 3. Stripe: create two monthly prices, $15 and $39, and put their ids in `wrangler.jsonc` as `STRIPE_PRICE_CLOUD` and `STRIPE_PRICE_PRO`. Add a webhook to `https://cloud.ceruden.com/v1/billing/webhook` for `customer.subscription.created`, `customer.subscription.updated` and `customer.subscription.deleted`. In the customer portal, turn on cancelling at the end of the period. Allow moving up to Pro, but not down before the period ends, or someone could use Pro's hours and be paid back for them.
 4. Save the secrets and deploy:

@@ -334,7 +334,7 @@ Give a workspace its own machine in the cloud. It keeps working when your laptop
 
 Bring your own account from **InstaBox**, **Boat**, **exe.dev** or **Cloudflare Sandbox**.
 
-**Ceruden Cloud**, where we run the computer for you, isn't open yet. It will use the Claude or ChatGPT plan you already have, and sleep half an hour after your agents finish to save your hours. Cloud will be $15 a month for up to 200 working hours on 4 cores and 8 GB, or 400 on 2 cores and 4 GB. Pro will be $39 for 600 or 1,200 hours, and Team $45 a person for 500 or 1,000 hours each. [Join the founding list](/pricing) to go first.
+**Ceruden Cloud**, where we run the computer for you, isn't open yet. It will use the Claude or ChatGPT plan you already have, and sleep half an hour after your agents finish to save your hours. Cloud will be $15 a month for up to 200 working hours on 4 cores and 8 GB, with 5 computers on at once. Pro will be $39 for 600 hours and 10 at once, and Team $45 a person for 500 hours each. A 2-core, 4 GB computer uses hours at half the rate, and an 8-core, 16 GB one at double. [Join the founding list](/pricing) to go first.
 
 ## Bring your own cloud provider
 
