@@ -109,7 +109,7 @@ export function CloudComputerSection(): React.JSX.Element | null {
             meta.managed
               ? t(
                   'cloudComputer.provider.runByUs',
-                  'We run the computer for you, from $12 a month. Bring your own Claude or ChatGPT plan.'
+                  'We run the computer for you, from $15 a month. Bring your own Claude or ChatGPT plan.'
                 )
               : meta.hasFreeTier
                 ? t(

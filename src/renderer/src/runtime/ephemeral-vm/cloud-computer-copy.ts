@@ -52,7 +52,7 @@ export function cloudComputerDetail(t: Translate, status: CloudComputerStatus | 
     return `${meta.shortLabel} · ${cloudComputerSizeSummary(t, status.size, provider)}`
   }
   if (meta.managed) {
-    return t('cloudComputer.managed.signInFrom', 'Sign in with GitHub, from $12 a month')
+    return t('cloudComputer.managed.signInFrom', 'Sign in with GitHub, from $15 a month')
   }
   return t('cloudComputer.needsProviderKey', 'Add a {{provider}} key to use one', {
     provider: meta.shortLabel

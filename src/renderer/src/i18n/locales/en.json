@@ -36867,7 +36867,7 @@
       "ariaLabel": "Cloud computer provider",
       "savedKeyDescription": "Saved on this computer, ending in {{hint}}. {{provider}} bills you directly.",
       "sizeWithPlan": "{{summary}}. Needs {{provider}}’s ${{plan}} plan.",
-      "runByUs": "We run the computer for you, from $12 a month. Bring your own Claude or ChatGPT plan.",
+      "runByUs": "We run the computer for you, from $15 a month. Bring your own Claude or ChatGPT plan.",
       "freeForOne": "One computer is free on your own {{provider}} account."
     },
     "sizeSummaryFreeTier": "{{cores}} cores, {{memory}} GB · Free tier ($0/mo) or ${{price}}/hr",
@@ -36883,7 +36883,7 @@
       "pasteTokenOption": "Use a token instead",
       "pickPlan": "Signed in as @{{handle}}. Pick a plan to start a computer.",
       "notOpenYet": "Signed in as @{{handle}}. Ceruden Cloud isn’t open to this account yet.",
-      "signInFrom": "Sign in with GitHub, from $12 a month",
+      "signInFrom": "Sign in with GitHub, from $15 a month",
       "choosePlan": "Pick a plan",
       "workingHours": "Signed in as @{{handle}}. {{left}} of {{included}} working hours left until {{date}}, with {{on}} of {{maxOn}} computers on."
     },

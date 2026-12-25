@@ -249,7 +249,7 @@ test('after paying the app gets its session once, and later sign-ins skip the pl
   const again = await (await reachPlans(14, 'ana')).text()
   const token = /t=(cer_[0-9a-f]{56})/.exec(again)[1]
   const me = await (await call('/v1/me', { token })).json()
-  assert.deepEqual([me.userId, me.plan, me.includedHours], [userId, 'pro', 500])
+  assert.deepEqual([me.userId, me.plan, me.includedHours], [userId, 'pro', 600])
 })
 
 test('forged payment events are refused', async () => {

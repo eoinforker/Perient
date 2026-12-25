@@ -4,8 +4,8 @@ The service behind Ceruden Cloud: people sign in with GitHub, pay for a plan, an
 
 | Plan  | Price       | Hours a month | On at once |
 | ----- | ----------- | ------------- | ---------- |
-| Cloud | $12 a month | 200           | 2          |
-| Pro   | $29 a month | 500           | 5          |
+| Cloud | $15 a month | 200           | 2          |
+| Pro   | $39 a month | 600           | 5          |
 
 Hours count at the medium size (4 cores, 8 GB). Small counts half and large counts double. Hours are set aside before a computer turns on, so an account can't run past its plan.
 
@@ -15,8 +15,8 @@ Boat charges us $0.036 an hour for the medium size, so the most a customer can c
 
 | Plan  | Computers | Left after a 2.9% + $0.30 card fee | Left if 20% tax comes out of the price and the card is foreign |
 | ----- | --------- | ---------------------------------- | -------------------------------------------------------------- |
-| Cloud | $7.20     | $4.15                              | $1.89                                                          |
-| Pro   | $18.00    | $9.86                              | $4.39                                                          |
+| Cloud | $7.20     | $7.07                              | $4.24                                                          |
+| Pro   | $21.60    | $15.97                             | $8.61                                                          |
 
 - Boat includes a number of starts a day and charges for more. The first ten in a day are free to a customer, each one after that uses an hour, and twenty is the most.
 - New sign-ups pause when our Boat plan has no starts to spare: 16 customers on the $20 plan, 77 on $100, 117 on $250 and 666 on $500. After moving up, change `BOAT_STARTS_PER_DAY` to match.
@@ -36,7 +36,7 @@ Nobody gets a session before they have paid. Someone who already pays goes strai
 
 1. Boat: create an account and an API key. The $20 plan covers small and medium. For large, move to the $100 plan and add `large` to `SIZES` in `wrangler.jsonc`.
 2. GitHub: create an OAuth app with the callback `https://cloud.ceruden.com/auth/github/callback`.
-3. Stripe: create two monthly prices, $12 and $29, and put their ids in `wrangler.jsonc` as `STRIPE_PRICE_CLOUD` and `STRIPE_PRICE_PRO`. Add a webhook to `https://cloud.ceruden.com/v1/billing/webhook` for `customer.subscription.created`, `customer.subscription.updated` and `customer.subscription.deleted`. In the customer portal, turn on cancelling at the end of the period. Allow moving up to Pro, but not down before the period ends, or someone could use Pro's hours and be paid back for them.
+3. Stripe: create two monthly prices, $15 and $39, and put their ids in `wrangler.jsonc` as `STRIPE_PRICE_CLOUD` and `STRIPE_PRICE_PRO`. Add a webhook to `https://cloud.ceruden.com/v1/billing/webhook` for `customer.subscription.created`, `customer.subscription.updated` and `customer.subscription.deleted`. In the customer portal, turn on cancelling at the end of the period. Allow moving up to Pro, but not down before the period ends, or someone could use Pro's hours and be paid back for them.
 4. Save the secrets and deploy:
 
    ```bash
