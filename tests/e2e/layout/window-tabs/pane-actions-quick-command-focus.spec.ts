@@ -145,7 +145,7 @@ async function openAddFromPaneActions(page: Page, groupId: string): Promise<void
     .locator(`[data-tab-group-strip-id="${groupId}"] [data-pane-actions-menu-trigger]`)
     .click()
   await page.getByRole('menuitem', { name: 'Quick commands' }).click()
-  await page.getByRole('menuitem', { name: /^Add Quick Command/ }).click()
+  await page.getByRole('menuitem', { name: /^Add quick command/ }).click()
   await expect(addDialog(page)).toBeVisible()
   await addDialog(page).getByPlaceholder('Start dev server').click()
   await page.keyboard.type('Lint the repo')
