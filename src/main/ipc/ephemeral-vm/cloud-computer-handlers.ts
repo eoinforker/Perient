@@ -2,7 +2,6 @@ import { app } from 'electron'
 import type { Store } from '../../persistence/loading-store/store'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import {
-  CERUDEN_CLOUD_PLANS,
   CLOUD_COMPUTER_PROVIDERS,
   isCloudComputerProvider,
   isCloudComputerRecipe,
@@ -217,23 +216,6 @@ async function forgetComputer(store: Store, runtimeId: unknown): Promise<void> {
   await cleanupOwnedEphemeralVmRuntime(store, userDataPath, record.id)
 }
 
-async function createManagedCheckoutUrl(candidate: unknown): Promise<CloudComputerUrlResult> {
-  const plan = CERUDEN_CLOUD_PLANS.find((id) => id === candidate)
-  if (!plan) {
-    return { ok: false, error: 'Unknown Ceruden Cloud plan.' }
-  }
-  try {
-    const key = await readProviderKey('ceruden-cloud')
-    const client = key ? cerudenCloudClient(key) : null
-    if (!client) {
-      return { ok: false, error: 'Sign in to Ceruden Cloud first.' }
-    }
-    return { ok: true, url: await client.createCheckout(plan) }
-  } catch (error) {
-    return { ok: false, error: error instanceof Error ? error.message : String(error) }
-  }
-}
-
 async function createManagedBillingPortalUrl(): Promise<CloudComputerUrlResult> {
   try {
     const key = await readProviderKey('ceruden-cloud')
@@ -263,9 +245,6 @@ export function registerCloudComputerHandlers(store: Store, ipc: IpcHandleRegist
     const { signInUrl } = startCerudenCloudSignIn()
     return { ok: true, url: signInUrl }
   })
-  ipc.handle('cloudComputer:createCheckout', (_event, args?: { plan?: unknown }) =>
-    createManagedCheckoutUrl(args?.plan)
-  )
   ipc.handle('cloudComputer:createBillingPortal', () => createManagedBillingPortalUrl())
   ipc.handle(
     'cloudComputer:saveKey',

@@ -23,8 +23,18 @@ async function outbound(request) {
     return json(gitHubUser)
   }
   if (url.host === 'api.stripe.com') {
-    const id = url.pathname.split('/').at(-1)
-    return stripe.has(id) ? json(stripe.get(id)) : json({ url: 'https://checkout.stripe.com/x' })
+    if (request.method === 'POST') {
+      const form = new URLSearchParams(await request.text())
+      const id = `cs_${request.headers.get('idempotency-key')?.replaceAll('-', '_')}`
+      stripe.set(id, {
+        client_reference_id: form.get('client_reference_id'),
+        payment_status: 'unpaid',
+        price: form.get('line_items[0][price]'),
+        success: form.get('success_url').replace('{CHECKOUT_SESSION_ID}', id)
+      })
+      return json({ url: `https://checkout.stripe.com/${id}` })
+    }
+    return json(stripe.get(url.pathname.split('/').at(-1)))
   }
   assert.equal(url.host, 'boat.dev')
   assert.equal(request.headers.get('authorization'), 'Bearer boat_secret')
@@ -80,15 +90,32 @@ const call = (path, { token, method = 'GET', body, headers = {} } = {}) =>
     ...(body === undefined ? {} : { body: typeof body === 'string' ? body : JSON.stringify(body) })
   })
 
-async function signIn(id, login) {
+async function reachPlans(id, login) {
   gitHubUser = { id, login }
   const start = await call('/auth/github?state=desktop-state-1234567890')
   const state = new URL(start.headers.get('location')).searchParams.get('state')
   const done = await call(`/auth/github/callback?code=c&state=${state}`)
-  const token = /t=(cer_[0-9a-f]{56})/.exec(await done.text())[1]
-  const { userId } = await (await call('/v1/me', { token })).json()
-  assert.equal((await call(`/auth/github/callback?code=c&state=${state}`)).status, 400)
-  return { token, userId }
+  const replay = await call(`/auth/github/callback?code=c&state=${state}`)
+  assert.match(await replay.text(), /expired/)
+  return done
+}
+
+async function choose(done, plan) {
+  const plans = new URL(done.headers.get('location')).pathname
+  const paying = await call(`${plans}/${plan}`)
+  const sessionId = paying.headers.get('location').split('/').at(-1)
+  return { plans, sessionId, back: new URL(stripe.get(sessionId).success) }
+}
+
+/** Pays the way a person does: GitHub, a plan, Stripe, then back to the app. */
+async function join(id, login, plan = 'cloud') {
+  const { sessionId, back } = await choose(await reachPlans(id, login), plan)
+  const session = stripe.get(sessionId)
+  const userId = session.client_reference_id
+  setSubscription(userId, session.price)
+  Object.assign(session, { payment_status: 'paid', subscription: `sub_${userId}` })
+  const page = await (await call(back.pathname + back.search)).text()
+  return { token: /t=(cer_[0-9a-f]{56})/.exec(page)[1], userId, back, page }
 }
 
 function sendStripeEvent(id, secret = 'whsec') {
@@ -106,7 +133,7 @@ function sendStripeEvent(id, secret = 'whsec') {
   })
 }
 
-async function subscribe(userId, price, changes = {}) {
+function setSubscription(userId, price, changes = {}) {
   const now = Math.floor(Date.now() / 1000)
   stripe.set(`sub_${userId}`, {
     id: `sub_${userId}`,
@@ -125,7 +152,6 @@ async function subscribe(userId, price, changes = {}) {
     },
     ...changes.subscription
   })
-  assert.equal((await sendStripeEvent(`sub_${userId}`)).status, 200)
 }
 
 const create = (token, key, ttlSeconds = HOUR, type = 'default') =>
@@ -156,7 +182,7 @@ before(async () => {
       APP_BASE_URL: BASE,
       BOAT_API_BASE: 'https://boat.dev/api/v1',
       SIZES: 'small,default',
-      MAY_SUBSCRIBE: 'ana,ben',
+      MAY_SUBSCRIBE: 'ana,ben,cat,dan,eve,fay,gus',
       STRIPE_PRICE_CLOUD: 'price_cloud',
       STRIPE_PRICE_PRO: 'price_pro',
       BOAT_API_KEY: 'boat_secret',
@@ -169,18 +195,36 @@ before(async () => {
 })
 after(() => mf.dispose())
 
-test('nothing works without signing in or paying', async () => {
+test('no session and no computer until someone has paid', async () => {
   assert.equal((await call('/v1/boat/sandboxes')).status, 401)
   assert.equal((await call('/v1/me', { token: `cer_${'0'.repeat(56)}` })).status, 401)
-  const { token } = await signIn(10, 'zed')
-  assert.deepEqual(await codeOf(await create(token, 'request-zed-1')), [402, 'no_plan'])
-  const checkout = await call('/v1/billing/checkout', {
-    token,
-    method: 'POST',
-    body: { plan: 'pro' }
-  })
-  assert.deepEqual(await codeOf(checkout), [403, 'not_open'])
+  const notInvited = await reachPlans(10, 'zed')
+  assert.doesNotMatch(await notInvited.text(), /cer_/)
+
+  const done = await reachPlans(11, 'ana')
+  const { back, plans, sessionId } = await choose(done, 'pro')
+  assert.equal((await choose(done, 'pro')).sessionId, sessionId)
+  for (const path of [plans, back.pathname, back.pathname + back.search]) {
+    assert.doesNotMatch(await (await call(path)).text(), /cer_/, path)
+  }
   assert.equal(boat.machines.size, 0)
+})
+
+test('someone else’s payment doesn’t open an account', async () => {
+  const paid = await join(12, 'ana')
+  const mine = await choose(await reachPlans(13, 'ben'), 'cloud')
+  const borrowed = await call(mine.back.pathname + paid.back.search)
+  assert.doesNotMatch(await borrowed.text(), /cer_/)
+})
+
+test('after paying the app gets its session once, and later sign-ins skip the plans', async () => {
+  const { back, page, userId } = await join(14, 'ana', 'pro')
+  assert.match(page, /ceruden:\/\/cloud\/auth\?t=cer_[0-9a-f]{56}&amp;s=desktop-state-1234567890/)
+  assert.match(await (await call(back.pathname + back.search)).text(), /expired/)
+  const again = await (await reachPlans(14, 'ana')).text()
+  const token = /t=(cer_[0-9a-f]{56})/.exec(again)[1]
+  const me = await (await call('/v1/me', { token })).json()
+  assert.deepEqual([me.userId, me.plan, me.includedHours], [userId, 'pro', 300])
 })
 
 test('forged payment events are refused', async () => {
@@ -188,10 +232,8 @@ test('forged payment events are refused', async () => {
 })
 
 test('one account can never see, use or take over another’s computer', async () => {
-  const ana = await signIn(1, 'ana')
-  const ben = await signIn(2, 'ben')
-  await subscribe(ana.userId, 'price_cloud')
-  await subscribe(ben.userId, 'price_cloud')
+  const ana = await join(1, 'ana')
+  const ben = await join(2, 'ben')
   const { sandbox } = await (await create(ana.token, 'request-ana-1')).json()
   assert.equal(sandbox.cost, undefined)
   const real = boat.machines.get(sandbox.id)
@@ -222,8 +264,7 @@ test('one account can never see, use or take over another’s computer', async (
 })
 
 test('a retried create makes one computer, and a refused one gives its hours back', async () => {
-  const { token, userId } = await signIn(3, 'cat')
-  await subscribe(userId, 'price_cloud')
+  const { token } = await join(3, 'cat')
   boat.failNext = 500
   assert.equal((await create(token, 'request-cat-1', 24 * HOUR)).status, 500)
   const first = await (await create(token, 'request-cat-1', 24 * HOUR)).json()
@@ -235,8 +276,7 @@ test('a retried create makes one computer, and a refused one gives its hours bac
 })
 
 test('computers that are on can never add up to more than the month’s hours', async () => {
-  const { token, userId } = await signIn(4, 'dan')
-  await subscribe(userId, 'price_pro')
+  const { token } = await join(4, 'dan', 'pro')
   // Five at a time for up to 24 hours each, and the sixth is refused.
   const all = await Promise.all(
     Array.from({ length: 6 }, (_, index) => create(token, `request-dan-${index}`, 90 * HOUR))
@@ -256,8 +296,7 @@ test('computers that are on can never add up to more than the month’s hours', 
 })
 
 test('a sleeping computer can’t be used until it is woken on paid hours', async () => {
-  const { token, userId } = await signIn(5, 'eve')
-  await subscribe(userId, 'price_cloud')
+  const { token } = await join(5, 'eve')
   const { sandbox } = await (await create(token, 'request-eve-1')).json()
   const path = `/v1/boat/sandboxes/${sandbox.id}`
   const post = (action) => call(path + action, { token, method: 'POST', body: { ttlSeconds: 600 } })
@@ -272,12 +311,12 @@ test('a sleeping computer can’t be used until it is woken on paid hours', asyn
 })
 
 test('an unpaid plan starts nothing new, and a check leaves paid computers alone', async () => {
-  const { token, userId } = await signIn(6, 'fay')
-  await subscribe(userId, 'price_cloud')
+  const { token, userId } = await join(6, 'fay')
   const { sandbox } = await (await create(token, 'request-fay-1')).json()
   await runCron()
   assert.equal(boat.machines.get(sandbox.id).state, 'ready')
-  await subscribe(userId, 'price_cloud', { subscription: { status: 'past_due' } })
+  setSubscription(userId, 'price_cloud', { subscription: { status: 'past_due' } })
+  assert.equal((await sendStripeEvent(`sub_${userId}`)).status, 200)
   assert.equal((await (await call('/v1/me', { token })).json()).plan, null)
   assert.deepEqual(await codeOf(await create(token, 'request-fay-2')), [402, 'no_plan'])
 })
@@ -295,7 +334,7 @@ test('computers nobody’s books know about are stopped', async () => {
 })
 
 test('signing out ends the session', async () => {
-  const { token } = await signIn(7, 'gus')
+  const { token } = await join(7, 'gus')
   assert.equal((await call('/v1/session', { token, method: 'DELETE' })).status, 200)
   assert.equal((await call('/v1/me', { token })).status, 401)
 })

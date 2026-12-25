@@ -1,0 +1,123 @@
+import { DurableObject } from 'cloudflare:workers'
+import { hashToken, randomToken, SCHEMA_SQL, toAccount, type Account } from './ledger-rows'
+
+const SESSION_MS = 90 * 24 * 3600_000
+/** The app waits this long for the browser too. */
+const CHECKOUT_MS = 60 * 60_000
+
+/** Who people are, and how a browser hands a paid account back to the app. */
+export class AccountStore extends DurableObject {
+  constructor(ctx: DurableObjectState, env: Record<string, unknown>) {
+    super(ctx, env)
+    ctx.storage.sql.exec(SCHEMA_SQL)
+  }
+
+  createOAuthState(desktopState: string): string {
+    const now = Date.now()
+    const state = randomToken(24)
+    this.sql('DELETE FROM oauth_states WHERE expires_at < ?', now)
+    this.sql('INSERT INTO oauth_states VALUES (?, ?, ?)', state, desktopState, now + 10 * 60_000)
+    return state
+  }
+
+  consumeOAuthState(state: string): string | null {
+    const [row] = this.sql('DELETE FROM oauth_states WHERE state = ? RETURNING *', state)
+    return row && Number(row.expires_at) >= Date.now() ? String(row.desktop_state) : null
+  }
+
+  async signIn(githubId: string, handle: string): Promise<string> {
+    const now = Date.now()
+    const token = `cer_${randomToken(28)}`
+    const tokenHash = await hashToken(token)
+    const [user] = this.sql(
+      `INSERT INTO users (id, github_id, handle, created_at) VALUES (?, ?, ?, ?)
+       ON CONFLICT (github_id) DO UPDATE SET handle = excluded.handle RETURNING id`,
+      `usr_${randomToken(12)}`,
+      githubId,
+      handle,
+      now
+    )
+    this.sql('DELETE FROM sessions WHERE expires_at < ?', now)
+    this.sql('INSERT INTO sessions VALUES (?, ?, ?)', tokenHash, String(user.id), now + SESSION_MS)
+    return token
+  }
+
+  async accountForToken(token: string): Promise<Account | null> {
+    const [row] = this.sql(
+      `SELECT users.* FROM sessions JOIN users ON users.id = sessions.user_id
+       WHERE token_hash = ? AND expires_at > ?`,
+      await hashToken(token),
+      Date.now()
+    )
+    return row ? toAccount(row) : null
+  }
+
+  /** Lets this browser pay for the account it just signed in to, then hand the app its session. */
+  async createCheckoutLink(token: string, desktopState: string): Promise<string | null> {
+    const account = await this.accountForToken(token)
+    if (!account) {
+      return null
+    }
+    // The app gets its own session after paying, so this one never leaves the server.
+    await this.signOut(token)
+    const now = Date.now()
+    const link = randomToken(24)
+    const linkHash = await hashToken(link)
+    this.sql('DELETE FROM checkouts WHERE expires_at < ?', now)
+    this.sql(
+      'INSERT INTO checkouts VALUES (?, ?, ?, ?)',
+      linkHash,
+      account.id,
+      desktopState,
+      now + CHECKOUT_MS
+    )
+    return link
+  }
+
+  async checkoutAccount(link: string): Promise<Account | null> {
+    const [row] = this.sql(
+      `SELECT users.* FROM checkouts JOIN users ON users.id = checkouts.user_id
+       WHERE link_hash = ? AND expires_at > ?`,
+      await hashToken(link),
+      Date.now()
+    )
+    return row ? toAccount(row) : null
+  }
+
+  /** Works once, and only for an account that has paid. */
+  async finishCheckout(link: string): Promise<{ token: string; desktopState: string } | null> {
+    const linkHash = await hashToken(link)
+    const token = `cer_${randomToken(28)}`
+    const tokenHash = await hashToken(token)
+    const now = Date.now()
+    const [row] = this.sql(
+      `DELETE FROM checkouts WHERE link_hash = ? AND expires_at > ?
+       AND user_id IN (SELECT id FROM users WHERE plan IS NOT NULL) RETURNING *`,
+      linkHash,
+      now
+    )
+    if (!row) {
+      return null
+    }
+    this.sql(
+      'INSERT INTO sessions VALUES (?, ?, ?)',
+      tokenHash,
+      String(row.user_id),
+      now + SESSION_MS
+    )
+    return { token, desktopState: String(row.desktop_state) }
+  }
+
+  async signOut(token: string): Promise<void> {
+    this.sql('DELETE FROM sessions WHERE token_hash = ?', await hashToken(token))
+  }
+
+  protected account(userId: string): Account | null {
+    const [row] = this.sql('SELECT * FROM users WHERE id = ?', userId)
+    return row ? toAccount(row) : null
+  }
+
+  protected sql(query: string, ...values: (string | number | null)[]) {
+    return this.ctx.storage.sql.exec(query, ...values).toArray()
+  }
+}

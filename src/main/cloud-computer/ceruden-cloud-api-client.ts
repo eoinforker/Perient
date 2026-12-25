@@ -1,10 +1,7 @@
 // Ceruden Cloud managed control-plane HTTP API client (https://cloud.ceruden.com).
 import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
-import type {
-  CerudenCloudAccountSummary,
-  CerudenCloudPlan
-} from '../../shared/cloud-computer/cloud-computer'
+import type { CerudenCloudAccountSummary } from '../../shared/cloud-computer/cloud-computer'
 import { getMainHttpClient, type MainHttpClient } from '../network/http-client'
 import { BoatApiClient } from './boat-api-client'
 import { BoatApiError, parseJson, toApiError } from './boat-api-errors'
@@ -109,10 +106,6 @@ export class CerudenCloudApiClient {
 
   async me(signal?: AbortSignal): Promise<CerudenCloudAccountSummary> {
     return this.request('GET', '/v1/me', ManagedAccountSchema, undefined, signal)
-  }
-
-  async createCheckout(plan: CerudenCloudPlan): Promise<string> {
-    return (await this.request('POST', '/v1/billing/checkout', UrlResponseSchema, { plan })).url
   }
 
   async createBillingPortal(): Promise<string> {

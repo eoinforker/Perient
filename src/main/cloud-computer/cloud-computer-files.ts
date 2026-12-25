@@ -6,6 +6,7 @@ import { loadSsh2 } from '../ssh/authentication/ssh2-module-load'
 import { stageCredentialFile } from '../credentials/credential-file-io'
 import { hasBoatKey } from './boat-key-store'
 import {
+  CERUDEN_CLOUD_OPEN,
   parseCloudComputerPreferences,
   type CloudComputerPreferences
 } from '../../shared/cloud-computer/cloud-computer'
@@ -17,8 +18,9 @@ export async function readCloudComputerPreferences(
 ): Promise<Required<CloudComputerPreferences>> {
   const text = await readTextIfPresent(join(userDataPath, DIRECTORY, 'preferences.json'))
   if (text === null) {
-    // Someone who only ever saved a Boat key keeps Boat; everyone else starts where one is free.
-    return parseCloudComputerPreferences({ provider: (await hasBoatKey()) ? 'boat' : 'instabox' })
+    // Someone who only ever saved a Boat key keeps Boat.
+    const starting = CERUDEN_CLOUD_OPEN ? 'ceruden-cloud' : 'instabox'
+    return parseCloudComputerPreferences({ provider: (await hasBoatKey()) ? 'boat' : starting })
   }
   try {
     return parseCloudComputerPreferences(JSON.parse(text))

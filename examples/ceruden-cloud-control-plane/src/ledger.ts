@@ -1,13 +1,5 @@
-import { DurableObject } from 'cloudflare:workers'
-import {
-  hashToken,
-  randomToken,
-  SCHEMA_SQL,
-  toAccount,
-  toComputer,
-  type Account,
-  type Computer
-} from './ledger-rows'
+import { AccountStore } from './accounts'
+import { toComputer, type Computer } from './ledger-rows'
 import {
   allowedOnSeconds,
   MAX_STARTS_PER_DAY,
@@ -17,7 +9,6 @@ import {
   type Size
 } from './plans'
 
-const SESSION_MS = 90 * 24 * 3600_000
 const DAY_MS = 24 * 3600_000
 /** How long Boat may take to show a change we just asked for. */
 const SETTLING_MS = 2 * 60_000
@@ -26,56 +17,7 @@ export type StartRefusal = 'no_plan' | 'out_of_hours' | 'limit_reached' | 'rate_
 export type StartResult = { ok: true; ttlSeconds: number } | { ok: false; reason: StartRefusal }
 
 /** Accounts, sessions and hours. One Durable Object, so every check and write happens in order. */
-export class CloudLedger extends DurableObject {
-  constructor(ctx: DurableObjectState, env: Record<string, unknown>) {
-    super(ctx, env)
-    ctx.storage.sql.exec(SCHEMA_SQL)
-  }
-
-  createOAuthState(desktopState: string): string {
-    const now = Date.now()
-    const state = randomToken(24)
-    this.sql('DELETE FROM oauth_states WHERE expires_at < ?', now)
-    this.sql('INSERT INTO oauth_states VALUES (?, ?, ?)', state, desktopState, now + 10 * 60_000)
-    return state
-  }
-
-  consumeOAuthState(state: string): string | null {
-    const [row] = this.sql('DELETE FROM oauth_states WHERE state = ? RETURNING *', state)
-    return row && Number(row.expires_at) >= Date.now() ? String(row.desktop_state) : null
-  }
-
-  async signIn(githubId: string, handle: string): Promise<string> {
-    const now = Date.now()
-    const token = `cer_${randomToken(28)}`
-    const tokenHash = await hashToken(token)
-    const [user] = this.sql(
-      `INSERT INTO users (id, github_id, handle, created_at) VALUES (?, ?, ?, ?)
-       ON CONFLICT (github_id) DO UPDATE SET handle = excluded.handle RETURNING id`,
-      `usr_${randomToken(12)}`,
-      githubId,
-      handle,
-      now
-    )
-    this.sql('DELETE FROM sessions WHERE expires_at < ?', now)
-    this.sql('INSERT INTO sessions VALUES (?, ?, ?)', tokenHash, String(user.id), now + SESSION_MS)
-    return token
-  }
-
-  async accountForToken(token: string): Promise<Account | null> {
-    const [row] = this.sql(
-      `SELECT users.* FROM sessions JOIN users ON users.id = sessions.user_id
-       WHERE token_hash = ? AND expires_at > ?`,
-      await hashToken(token),
-      Date.now()
-    )
-    return row ? toAccount(row) : null
-  }
-
-  async signOut(token: string): Promise<void> {
-    this.sql('DELETE FROM sessions WHERE token_hash = ?', await hashToken(token))
-  }
-
+export class CloudLedger extends AccountStore {
   /** Mirrors what Stripe says now, so repeated or late events change nothing. */
   applySubscription(args: {
     userId: string
@@ -321,16 +263,7 @@ export class CloudLedger extends DurableObject {
     )
   }
 
-  private account(userId: string): Account | null {
-    const [row] = this.sql('SELECT * FROM users WHERE id = ?', userId)
-    return row ? toAccount(row) : null
-  }
-
   private computers(userId: string): Computer[] {
     return this.sql('SELECT * FROM computers WHERE user_id = ?', userId).map(toComputer)
-  }
-
-  private sql(query: string, ...values: (string | number | null)[]) {
-    return this.ctx.storage.sql.exec(query, ...values).toArray()
   }
 }

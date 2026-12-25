@@ -2,6 +2,7 @@ import type { EphemeralVmFailure } from '../remote-runtime/ephemeral-vm-recipes/
 import type { SecretAtRestProtection } from '../secure-storage/secret-at-rest-protection'
 import type { CerudenVmRecipe } from '../workspace-setup/ceruden-yaml-hook-types'
 import {
+  CERUDEN_CLOUD_OPEN,
   CLOUD_COMPUTER_PROVIDER_METADATA,
   CLOUD_COMPUTER_PROVIDERS,
   DEFAULT_CLOUD_COMPUTER_PROVIDER,
@@ -17,6 +18,7 @@ export {
   CLOUD_COMPUTER_PROVIDER_METADATA,
   CLOUD_COMPUTER_PROVIDERS,
   DEFAULT_CLOUD_COMPUTER_PROVIDER,
+  CERUDEN_CLOUD_OPEN,
   selectableCloudComputerProviders,
   cloudComputerSpecFor,
   isCloudComputerProvider,

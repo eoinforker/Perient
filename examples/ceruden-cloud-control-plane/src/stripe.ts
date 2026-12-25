@@ -6,13 +6,15 @@ const SIGNATURE_TOLERANCE_SECONDS = 300
 export async function callStripe(
   secretKey: string,
   path: string,
-  form?: Record<string, string>
+  form?: Record<string, string>,
+  idempotencyKey?: string
 ): Promise<Record<string, unknown>> {
   const response = await fetch(`https://api.stripe.com/v1${path}`, {
     method: form ? 'POST' : 'GET',
     headers: {
       authorization: `Bearer ${secretKey}`,
-      ...(form ? { 'content-type': 'application/x-www-form-urlencoded' } : {})
+      ...(form ? { 'content-type': 'application/x-www-form-urlencoded' } : {}),
+      ...(idempotencyKey ? { 'idempotency-key': idempotencyKey } : {})
     },
     ...(form ? { body: new URLSearchParams(form).toString() } : {})
   })

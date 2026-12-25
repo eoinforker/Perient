@@ -1,7 +1,7 @@
-import { ledgerOf, type Env } from './env'
+import { ledgerOf, maySubscribe, type Env } from './env'
 import { errorResponse, readJsonBody, readRecord, readString } from './http'
 import type { Account } from './ledger-rows'
-import { renderSignedInPage } from './pages'
+import { renderExpiredPage, renderNotOpenPage, renderSignedInPage } from './pages'
 
 const DESKTOP_LINK = 'ceruden://cloud/auth'
 
@@ -33,7 +33,7 @@ export async function finishGitHubSignIn(url: URL, env: Env): Promise<Response> 
   const code = url.searchParams.get('code') ?? ''
   const desktopState = await ledgerOf(env).consumeOAuthState(url.searchParams.get('state') ?? '')
   if (!code || desktopState === null) {
-    return errorResponse(400, 'expired', 'This sign-in link has expired. Try again from Ceruden.')
+    return renderExpiredPage()
   }
   const exchange = await fetch('https://github.com/login/oauth/access_token', {
     method: 'POST',
@@ -52,7 +52,21 @@ export async function finishGitHubSignIn(url: URL, env: Env): Promise<Response> 
   if (!profile) {
     return errorResponse(502, 'github_failed', 'GitHub didn’t confirm who you are. Try again.')
   }
-  const token = await ledgerOf(env).signIn(profile.id, profile.handle)
+  const ledger = ledgerOf(env)
+  const token = await ledger.signIn(profile.id, profile.handle)
+  const account = await ledger.accountForToken(token)
+  if (!account || account.plan) {
+    return openApp(token, desktopState)
+  }
+  if (!maySubscribe(env, account)) {
+    await ledger.signOut(token)
+    return renderNotOpenPage(account.handle)
+  }
+  const link = await ledger.createCheckoutLink(token, desktopState)
+  return link ? Response.redirect(`${env.APP_BASE_URL}/plans/${link}`, 302) : renderExpiredPage()
+}
+
+export function openApp(token: string, desktopState: string): Response {
   const link = new URL(DESKTOP_LINK)
   link.searchParams.set('t', token)
   link.searchParams.set('s', desktopState)

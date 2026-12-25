@@ -12,11 +12,16 @@ export type CloudComputerProvider = (typeof CLOUD_COMPUTER_PROVIDERS)[number]
 /** Legacy preferences without an explicit provider default to Boat for backward compatibility. */
 export const DEFAULT_CLOUD_COMPUTER_PROVIDER: CloudComputerProvider = 'boat'
 
-/** Ceruden Cloud isn't open yet; anyone already set to it can still see and change it. */
+/** Turn on once the service takes payments; it adds the choice and starts new installs on it. */
+export const CERUDEN_CLOUD_OPEN: boolean = false
+
+/** Anyone already set to Ceruden Cloud can still see and change it. */
 export function selectableCloudComputerProviders(
   current: CloudComputerProvider
 ): CloudComputerProvider[] {
-  return CLOUD_COMPUTER_PROVIDERS.filter((id) => id !== 'ceruden-cloud' || id === current)
+  return CLOUD_COMPUTER_PROVIDERS.filter(
+    (id) => CERUDEN_CLOUD_OPEN || id !== 'ceruden-cloud' || id === current
+  )
 }
 
 export type CloudComputerSizeSpec = {
@@ -69,7 +74,7 @@ export const CLOUD_COMPUTER_PROVIDER_METADATA: Record<
       'We run the computer for you. Cloud is $12 a month for 100 hours, and Pro is $29 for 300. A small computer uses half an hour for every hour it’s on.',
     setupTitle: 'Sign in to Ceruden Cloud',
     setupDescription:
-      'Sign in with GitHub in your browser, then pick a plan. Computers stop when your hours run out, so there’s never an extra charge.',
+      'Sign in with GitHub and pick a plan in your browser. Ceruden opens again when you’ve paid. Computers stop when your hours run out, so there’s never an extra charge.',
     pasteDescription:
       'Prefer pasting a token from a self-hosted control plane? Paste `cer_…` or `https://your-host|cer_…` below.',
     specs: {

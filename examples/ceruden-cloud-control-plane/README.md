@@ -9,6 +9,14 @@ The service behind Ceruden Cloud: people sign in with GitHub, pay for a plan, an
 
 Hours count at the medium size (4 cores, 8 GB). Small counts half and large counts double. Hours are set aside before a computer turns on, so an account can't run past its plan.
 
+## How someone starts
+
+1. They choose Cloud computer in the app, and their browser opens GitHub.
+2. They pick a plan and pay by card on Stripe.
+3. The app opens, signed in, with Cloud computer chosen.
+
+Nobody gets a session before they have paid. Someone who already pays goes straight from GitHub to the app.
+
 ## Open it
 
 1. Boat: create an account and an API key. The $20 plan covers small and medium. For large, move to the $100 plan and add `large` to `SIZES` in `wrangler.jsonc`.
@@ -26,7 +34,7 @@ Hours count at the medium size (4 cores, 8 GB). Small counts half and large coun
    ```
 
 5. Point `cloud.ceruden.com` at the Worker.
-6. Let people in. `MAY_SUBSCRIBE` is a comma separated list of GitHub names, and `*` opens it to everyone. Then show the choice in the app: `selectableCloudComputerProviders` in `src/shared/cloud-computer/cloud-computer-providers.ts`.
+6. Let people in. `MAY_SUBSCRIBE` is a comma separated list of GitHub names, and `*` opens it to everyone. Then set `CERUDEN_CLOUD_OPEN` to true in `src/shared/cloud-computer/cloud-computer-providers.ts` and release the app. New installs then start on Ceruden Cloud.
 
 ## Every five minutes
 

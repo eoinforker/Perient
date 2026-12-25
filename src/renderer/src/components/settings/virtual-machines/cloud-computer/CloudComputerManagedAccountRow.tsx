@@ -6,7 +6,6 @@ import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import type {
   CerudenCloudAccountSummary,
-  CerudenCloudPlan,
   CloudComputerUrlResult
 } from '../../../../../../shared/cloud-computer/cloud-computer'
 import { SettingsRow } from '../../form-controls/SettingsFormControls'
@@ -45,12 +44,8 @@ export function CloudComputerManagedAccountRow({
   const locale = useIntlLocale()
   const [busy, setBusy] = useState<string | null>(null)
 
-  const openCheckout = (plan: CerudenCloudPlan): void => {
-    void openManagedBillingLink(
-      () => window.api.cloudComputer.createCheckout({ plan }),
-      setBusy,
-      plan
-    )
+  const openPlans = (): void => {
+    void openManagedBillingLink(() => window.api.cloudComputer.startSignIn(), setBusy, 'plans')
   }
 
   const openPortal = (): void => {
@@ -110,21 +105,10 @@ export function CloudComputerManagedAccountRow({
               <ExternalLink />
             </Button>
           ) : account?.canSubscribe ? (
-            <>
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={busy !== null}
-                onClick={() => openCheckout('cloud')}
-              >
-                {t('cloudComputer.managed.chooseCloud', 'Cloud, $12 a month')}
-                <ExternalLink />
-              </Button>
-              <Button size="sm" disabled={busy !== null} onClick={() => openCheckout('pro')}>
-                {t('cloudComputer.managed.choosePro', 'Pro, $29 a month')}
-                <ExternalLink />
-              </Button>
-            </>
+            <Button size="sm" disabled={busy !== null} onClick={openPlans}>
+              {t('cloudComputer.managed.choosePlan', 'Pick a plan')}
+              <ExternalLink />
+            </Button>
           ) : null}
           <Button size="sm" variant="ghost" disabled={busy !== null} onClick={onSignOut}>
             {t('cloudComputer.managed.signOut', 'Sign out')}

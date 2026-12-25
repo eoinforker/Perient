@@ -11,6 +11,9 @@ CREATE TABLE IF NOT EXISTS sessions (
   token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS oauth_states (
   state TEXT PRIMARY KEY, desktop_state TEXT NOT NULL, expires_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS checkouts (
+  link_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, desktop_state TEXT NOT NULL,
+  expires_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS computers (
   user_id TEXT NOT NULL, request_key TEXT NOT NULL, boat_id TEXT UNIQUE, size TEXT NOT NULL,
   is_on INTEGER NOT NULL, metered_at INTEGER NOT NULL, stops_at INTEGER NOT NULL, changed_at INTEGER NOT NULL,

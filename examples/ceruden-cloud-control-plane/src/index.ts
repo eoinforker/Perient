@@ -1,12 +1,12 @@
 // Ceruden Cloud: signs people in, sells hours, and stands between the app and the computers at Boat.
 import { authenticate, bearerToken, finishGitHubSignIn, startGitHubSignIn } from './auth'
-import { createCheckout, createPortal, handleStripeEvent } from './billing'
+import { createPortal, handlePlans, handleStripeEvent } from './billing'
 import { handleComputers, reconcileComputers } from './computers'
 import { ledgerOf, maySubscribe, type Env } from './env'
 import { errorResponse, jsonResponse } from './http'
 import { CloudLedger } from './ledger'
 import type { Account } from './ledger-rows'
-import { renderBillingPage } from './pages'
+import { renderBillingClosedPage } from './pages'
 import { PLANS } from './plans'
 
 export { CloudLedger }
@@ -31,16 +31,17 @@ async function route(request: Request, env: Env): Promise<Response> {
   switch (`${request.method} ${url.pathname}`) {
     case 'GET /v1/health':
       return jsonResponse({ ok: true, service: 'ceruden-cloud' })
-    case 'GET /billing/done':
-      return renderBillingPage(true)
-    case 'GET /billing/cancelled':
-      return renderBillingPage(false)
+    case 'GET /billing/closed':
+      return renderBillingClosedPage()
     case 'GET /auth/github':
       return startGitHubSignIn(url, env)
     case 'GET /auth/github/callback':
       return finishGitHubSignIn(url, env)
     case 'POST /v1/billing/webhook':
       return handleStripeEvent(request, env)
+  }
+  if (request.method === 'GET' && url.pathname.startsWith('/plans/')) {
+    return handlePlans(url, env)
   }
   const account = await authenticate(request, env)
   if (!account) {
@@ -55,8 +56,6 @@ async function route(request: Request, env: Env): Promise<Response> {
     case 'DELETE /v1/session':
       await ledgerOf(env).signOut(bearerToken(request))
       return jsonResponse({ ok: true })
-    case 'POST /v1/billing/checkout':
-      return createCheckout(request, account, env)
     case 'POST /v1/billing/portal':
       return createPortal(account, env)
     default:

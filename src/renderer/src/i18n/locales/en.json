@@ -36885,9 +36885,8 @@
       "hoursSummary": "Signed in as @{{handle}}. {{left}} of {{included}} hours left until {{date}}, with {{on}} of {{maxOn}} computers on.",
       "pickPlan": "Signed in as @{{handle}}. Pick a plan to start a computer.",
       "notOpenYet": "Signed in as @{{handle}}. Ceruden Cloud isn’t open to this account yet.",
-      "chooseCloud": "Cloud, $12 a month",
-      "choosePro": "Pro, $29 a month",
-      "signInFrom": "Sign in with GitHub, from $12 a month"
+      "signInFrom": "Sign in with GitHub, from $12 a month",
+      "choosePlan": "Pick a plan"
     },
     "handoff": {
       "label": "Sync local MCP servers & skills",
