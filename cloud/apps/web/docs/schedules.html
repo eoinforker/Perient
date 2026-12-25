@@ -64,7 +64,7 @@
   <i class="c3">--disabled</i></code></pre><button type="button" class="copy" data-copy aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg></button></div>
 <p><code>--disabled</code> saves it without starting it, so you can try it by hand first. <code>--trigger</code> takes <code>hourly</code>, <code>daily</code>, <code>weekdays</code>, <code>weekly</code> or a cron expression.</p>
 <h2 id="when-your-computer-is-asleep">When your computer is asleep</h2>
-<p>Schedules run on the computer that owns them. If it&#39;s off, nothing runs. For work that has to happen every night, use <a href="/docs/server">a computer that stays on</a>.</p>
+<p>By default, Ceruden keeps your laptop awake while an agent is actively running and lets it sleep normally once idle. If your laptop is already closed or off when a schedule is due, it won&#39;t fire — for work that has to happen every night, run <a href="/docs/server">Ceruden as a server</a> or use a <a href="/docs/cloud-computers">cloud computer</a>.</p>
 
           <nav class="steps" aria-label="More pages"><a class="prev" href="/docs/connectors"><span>Back</span><b>Connect a bot</b></a><a class="next" href="/docs/bot-safety"><span>Next</span><b>Keep bots safe</b></a></nav>
           <p class="edit"><a href="https://github.com/eoinforker/ceruden/edit/main/cloud/apps/web/source" target="_blank" rel="noopener">Suggest a change</a><a href="https://github.com/eoinforker/ceruden/issues" target="_blank" rel="noopener">Report a problem</a></p>

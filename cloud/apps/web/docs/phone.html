@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Phone | Ceruden docs</title>
-    <meta name="description" content="See which agents are done, answer the ones that are waiting, and start new work from your phone." />
+    <meta name="description" content="See which agents are done, answer the ones that are waiting, and start new work from your phone — at home or on cellular." />
     <link rel="canonical" href="https://ceruden.com/docs/phone" />
     <meta name="theme-color" content="#0b0f13" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ceruden" />
     <meta property="og:title" content="Phone | Ceruden docs" />
-    <meta property="og:description" content="See which agents are done, answer the ones that are waiting, and start new work from your phone." />
+    <meta property="og:description" content="See which agents are done, answer the ones that are waiting, and start new work from your phone — at home or on cellular." />
     <meta property="og:url" content="https://ceruden.com/docs/phone" />
     <meta property="og:image" content="https://ceruden.com/assets/og-agents.jpg?v=2" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -48,7 +48,7 @@
       <main id="main">
         <article>
           <h1>Phone</h1>
-          <div class="lead"><p>See which agents are done, answer the ones that are waiting, and start new work from your phone.</p>
+          <div class="lead"><p>See which agents are done, answer the ones that are waiting, and start new work from your phone — at home or on cellular.</p>
 </div>
 <aside class="note"><p>The phone app isn&#39;t in the App Store or on Google Play yet. You can build it from the <a href="https://github.com/eoinforker/ceruden/tree/main/mobile" target="_blank" rel="noopener">mobile folder</a> in the repository.</p>
 </aside>
@@ -58,7 +58,7 @@
 <li>Opens the chat or the terminal, and lets you reply or dictate.</li>
 <li>Shows changed files, and lets you stage and commit.</li>
 <li>Runs your saved <strong>Quick Commands</strong>.</li>
-<li>Starts new workspaces.</li>
+<li>Starts new workspaces and notifies you if your computer restarts and resumes agents.</li>
 </ul>
 <h2 id="android">Build and install it</h2>
 <p>You need the <a href="https://docs.expo.dev/get-started/set-up-your-environment/" target="_blank" rel="noopener">Expo tools</a> for your phone&#39;s system: Xcode for iPhone, Android Studio for Android.</p>
@@ -75,7 +75,12 @@
 <li>On your computer, open <strong>Settings → Mobile</strong> and show the pairing code.</li>
 <li>In the phone app, choose <strong>Pair</strong> and scan it.</li>
 </ol>
-<p>Your phone and computer need to be on the same Wi-Fi, or both on Tailscale. The hosted relay that would remove that need isn&#39;t running yet.</p>
+<p>One scan pairs your home Wi-Fi address, any Tailscale / MagicDNS address, and Ceruden&#39;s <strong>account-free end-to-end encrypted relay</strong> (<code>relay.ceruden.com</code>) automatically.</p>
+<ul>
+<li><strong>At home or on Tailscale:</strong> your phone connects straight to your computer.</li>
+<li><strong>Away on cellular or coffee-shop Wi-Fi:</strong> it switches to the encrypted relay automatically with zero setup and no account. The relay cannot read your code, prompts or terminal output.</li>
+<li><strong>When your computer sleeps:</strong> Ceruden keeps your laptop awake by default while agents are actively running, then lets it sleep once idle. If your computer is asleep or offline, the phone clearly shows <strong>Last seen X min ago (asleep or offline)</strong> instead of hanging.</li>
+</ul>
 <p>Keep the pairing code private. You can remove a phone at any time on the same page.</p>
 
           <nav class="steps" aria-label="More pages"><a class="prev" href="/docs/server"><span>Back</span><b>Ceruden as a server</b></a><a class="next" href="/docs/commands"><span>Next</span><b>Command line</b></a></nav>

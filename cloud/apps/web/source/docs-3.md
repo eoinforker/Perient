@@ -196,7 +196,7 @@ Your agents keep their own history, so past sessions show up under **Agent Sessi
 Nothing is locked in. Your branches are plain git branches, and each workspace is a normal folder.
 
 === privacy | Privacy and data
-Ceruden runs on your computer. There's no account to make, and your code isn't sent to us.
+Ceruden runs on your computer. You don't need an account for local use, self-hosted servers, bring-your-own-cloud providers or the encrypted mobile relay.
 
 ## What stays with you
 
@@ -207,6 +207,8 @@ Your projects, chats, terminal output, bot memory and settings are files on your
 - **Agents** send your prompts and the code they read to the company that makes them, under your account with it.
 - **Services you connect**, such as GitHub, Linear or Google, are contacted directly from your computer.
 - **Usage checks** ask each provider how much of your plan is left.
+- **Mobile relay** forwards end-to-end encrypted traffic through `relay.ceruden.com` only when your phone and computer aren't on the same network. The relay can't read your code, prompts or terminal output and needs no account.
+- **Ceruden Cloud (optional)** stores your GitHub user ID, handle, email, credit balance and cloud machine metadata only if you sign in to use managed cloud computers.
 
 ## Usage statistics
 
@@ -265,7 +267,7 @@ Register it again in **Settings → General → Ceruden CLI**, then open a new t
 
 - Can you reach it with plain `ssh`? Fix that first.
 - Is the computer awake and is Ceruden running on it?
-- Are both on the same network or Tailscale?
+- Are both on the same network or Tailscale, or is the encrypted mobile relay enabled for phone access?
 
 ## Ceruden feels heavy
 

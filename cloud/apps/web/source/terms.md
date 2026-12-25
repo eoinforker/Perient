@@ -1,8 +1,8 @@
 # Terms
 
-Last changed on 23 December 2026.
+Last changed on 25 December 2026.
 
-Ceruden is a free app that you download and run yourself. There's no account, no paid plan and nothing to sign. These terms cover the app and this website.
+Ceruden is a free, MIT-licensed app that you download and run yourself with no account required. If you choose to use optional managed **Ceruden Cloud** computers, those are billed through Stripe on a prepaid credit or subscription basis. These terms cover the app, optional Ceruden Cloud services, and this website.
 
 ## What you can do with it
 
@@ -24,15 +24,17 @@ Ceruden starts coding agents that other companies make. They can change files, r
 
 Read their changes before you merge, and keep a backup of anything you can't afford to lose.
 
-## Other companies' services
+## Ceruden Cloud and other companies' services
 
-Agents, code hosts, cloud computers and other services you connect have their own terms and prices. You deal with them directly. We don't resell them or add a fee.
+Optional Ceruden Cloud compute credits and Pro or Team subscriptions are processed by Stripe. Usage is metered per active machine hour with automatic idle sleep and hard spend caps. You can stop using Ceruden Cloud or cancel a subscription at any time from billing settings.
+
+Agents, code hosts, third-party cloud providers (InstaBox, Boat, exe.dev, Cloudflare) and other services you connect have their own terms and prices. You deal with them directly. We don't resell them or add a fee.
 
 Plugins can come from other people. Check who made one, and what it asks for, before you install it.
 
 ## What you make
 
-Your code, chats and designs stay yours. We don't receive them, as the [privacy page](/privacy) explains, and we claim no rights over them.
+Your code, chats and designs stay yours. We don't claim any rights over them, and local use never sends them to us, as the [privacy page](/privacy) explains.
 
 ## This website
 
@@ -42,6 +44,6 @@ Please don't use the Ceruden name or logo in a way that makes your own product l
 
 ## Changes and questions
 
-If these terms change, the date at the top changes too, and every version stays in the project's history. If we ever offer something paid, it will have its own terms, and you'll see them before you pay.
+If these terms change, the date at the top changes too, and every version stays in the project's history.
 
 Ask in a [GitHub issue](https://github.com/eoinforker/ceruden/issues).

@@ -174,7 +174,7 @@ A bot is an agent with a name, a job and a memory. Give it the work you'd otherw
 ## Make one
 
 1. Press **+** next to **Bots** in the sidebar, then choose **New bot**.
-2. Start from scratch, or pick a template.
+2. Start from scratch, or pick a built-in template — including **Chief of Staff** for daily workspace tracking, PR triage and morning briefings.
 3. Give it a name and a picture, and say in a sentence what it's for.
 4. Check which computer and agent it will use, then select **Create**.
 
@@ -258,7 +258,7 @@ ceru automations create \
 
 ## When your computer is asleep
 
-Schedules run on the computer that owns them. If it's off, nothing runs. For work that has to happen every night, use [a computer that stays on](server).
+By default, Ceruden keeps your laptop awake while an agent is actively running and lets it sleep normally once idle. If your laptop is already closed or off when a schedule is due, it won't fire — for work that has to happen every night, run [Ceruden as a server](server) or use a [cloud computer](cloud-computers).
 
 === bot-safety | Keep bots safe
 A bot acts as you, with your files and accounts. Read this before you let other people message one, or let it read mail from strangers.
@@ -292,7 +292,7 @@ Your agents can run on this computer, or on one that's faster or never sleeps.
 | **This computer** | Everyday work | Nothing extra |
 | **SSH** | A server or a strong machine you already log in to | An SSH login |
 | **Ceruden on another computer** | Work that has to carry on when your laptop is closed | Ceruden on both |
-| **[Cloud computer](cloud-computers)** | A fresh machine for each workspace, with nothing to set up | A Boat account |
+| **[Cloud computer](cloud-computers)** | A fresh machine for each workspace, with nothing to set up | GitHub sign-in (Ceruden Cloud) or your own cloud key |
 
 ## Which one to choose
 
@@ -302,7 +302,7 @@ You can mix them. Each workspace runs where you put it, and they all show up in 
 
 ## What runs where
 
-Files, git and agents live on the machine that does the work. Agents have to be installed and signed in there. The window, the diffs and your clicks stay on your computer.
+Files, git and agents live on the machine that does the work. On [cloud computers](cloud-computers), Ceruden automatically copies your repo, optional GitHub login, local MCP servers and custom skills into the workspace for you. The window, the diffs and your clicks stay on your computer.
 
 === ssh | SSH
 Use any machine you can log in to over SSH. You see the files, diffs and terminals as if they were local.
@@ -330,47 +330,58 @@ Agents keep running. Ceruden reconnects by itself and shows what you missed. A c
 - One-time codes work. You're asked when the server wants one.
 
 === cloud-computers | Cloud computers
-Give a workspace its own machine in the cloud. It keeps working when your laptop is closed, and costs nothing while it sleeps.
+Give a workspace its own machine in the cloud. It keeps working when your laptop is closed, sleeps automatically when idle, and syncs your local MCP servers and skills.
 
-The machines come from [Boat](https://boat.dev), on your own account. Boat bills you directly and Ceruden adds nothing on top.
+Choose turnkey **Ceruden Cloud** with 1-click GitHub sign-in, or bring your own account from **InstaBox**, **Boat**, **exe.dev** or **Cloudflare Sandbox**.
 
-## Set it up
+## Turnkey: Ceruden Cloud
 
-1. Make an API key in your Boat account.
-2. Open **Settings → Remote Ceruden Servers** and paste it under **Cloud computers**.
-3. Pick a size and when a computer should put itself to sleep.
+No API keys or cloud accounts to configure:
 
-The key is encrypted and stays on your computer.
+1. Create a workspace and choose **Cloud computer** under **Run on** (or open **Settings → Remote Ceruden Servers**).
+2. Click **Sign in with GitHub**. Your browser opens and connects Ceruden automatically.
+3. Start with **$5 in free compute credits** (~50 hours on a 4 vCPU / 8 GB machine), with hard spend caps and automatic idle sleep.
 
-## Start one
+When you need more compute, top up prepaid credits ($10, $25 or $50) or switch to **Pro** ($20/month with $20 in credits) or **Team** ($49/seat/month with $50 in credits) directly from Settings.
 
-Create a workspace and choose **Cloud computer** under **Run on**. Ceruden starts the machine, copies your project to it and opens the workspace there. The machine already has Git, Node, Docker and the main agents installed.
-
-Your project needs to be on GitHub, and only committed work is copied. Commit anything you want the agent to see first.
-
-## Sign in
-
-A new machine isn't signed in to anything, so your agent asks you to sign in the first time. To save doing the same for GitHub, turn on **Sign in to GitHub** in the same settings. It copies the GitHub login from your computer to each new machine, so agents there can pull and push. It's off by default.
-
-## What it costs
-
-| Size | Machine | While it's awake |
+| Size | Machine | Ceruden Cloud |
 | --- | --- | --- |
-| **Small** | 2 vCPU, 4 GB | $0.018 an hour |
-| **Medium** | 4 vCPU, 8 GB | $0.036 an hour |
-| **Large** | 8 vCPU, 16 GB | $0.072 an hour |
-| **Extra large** | 16 vCPU, 32 GB | $0.20 an hour |
+| **Small** | 2 vCPU, 4 GB | $0.06 an hour |
+| **Medium** | 4 vCPU, 8 GB | $0.10 an hour |
+| **Large** | 8 vCPU, 16 GB | $0.20 an hour |
+| **Extra large** | 16 vCPU, 32 GB | $0.40 an hour (Pro+) |
 
-These are Boat's prices in December 2026, on top of its plan. Large needs Boat's $100 plan and extra large its $250 plan. [Boat's pricing page](https://docs.boat.dev/pricing) has today's numbers.
+## Bring your own cloud provider
 
-## Sleep and delete
+Prefer to pay your own provider directly? Ceruden adds nothing on top — keys are sealed in your OS keyring and never leave your machine. Open **Settings → Remote Ceruden Servers → Cloud computers** and pick one:
 
-A computer sleeps by itself after 8 hours unless you change that. You can also right-click the workspace to put it to sleep. Its files are kept, and opening the workspace wakes it. Deleting the workspace deletes the computer, so push your work first.
+| Provider | What you get | Pricing |
+| --- | --- | --- |
+| **[InstaBox](https://instabox.sh)** | Free tier with 1× 4 vCPU / 8 GB Linux machine, 20 GB disk, 30-min idle auto-pause, no card required | **$0 free tier**; Pro from $20/mo (~$0.034/hr) |
+| **[Boat](https://boat.dev)** | Persistent Linux VMs from 2 to 16 vCPU | From $0.018/hr on Boat plans ($20/mo+) |
+| **[exe.dev](https://exe.dev)** | Persistent disks and built-in HTTPS via `exe1.…` API token | Personal from $15/mo, or metered sandboxes |
+| **[Cloudflare Sandbox](https://developers.cloudflare.com/sandbox/)** | Edge-placed containers running Ceruden's Sandbox Worker template (`examples/cloudflare-sandbox-worker`) | Cloudflare Workers Paid ($5/mo + usage) |
+
+## Start one and hand off your setup
+
+Create a workspace and choose **Cloud computer** under **Run on**. Ceruden starts the machine, clones your project, and hands off your local setup automatically across all five providers:
+
+- **Your repository** (committed work from GitHub).
+- **Your GitHub login** (when **Sign in to GitHub** is turned on, so agents can pull and push).
+- **Your local MCP servers and custom skills** (`~/.claude/skills` and `~/.agents/skills`).
+
+The machine comes with Git, Node, Docker, GitHub CLI (`gh`) and the main coding agents ready to go.
+
+## Live previews, sleep and delete
+
+- **Live previews:** Running a dev server inside Ceruden Cloud? Click **Preview** on the cloud workspace row to open an authenticated HTTPS preview URL. If the machine is asleep, opening the preview wakes it automatically.
+- **Auto-sleep:** Idle cloud computers sleep automatically (and cost nothing while asleep). Opening the workspace or preview wakes them with files intact.
+- **Delete:** Deleting the workspace deletes the cloud machine, so push your work first.
 
 === server | Ceruden as a server
 Leave agents running on a computer that's always on, and connect to it from your laptop or phone.
 
-> This is in beta. Keep it on a private network, such as your home network or [Tailscale](https://tailscale.com). Don't put it on the open internet.
+> Keep self-hosted servers on a private network, such as your home network or [Tailscale](https://tailscale.com). For phone access away from home, use Ceruden's end-to-end encrypted relay instead of exposing ports to the open internet.
 
 ## With the app on both computers
 
@@ -387,11 +398,17 @@ Treat the link like a password. Anyone who has it can use that computer through 
 ceru serve --bind 100.64.0.10 --pairing-address 100.64.0.10
 ```
 
-Use the machine's own private address. It prints a link to paste into the app on your laptop. To start it with the machine, install it as a service:
+Use the machine's own private address. It prints a link to paste into the app on your laptop.
+
+## Auto-start and survive restarts
+
+Install the server as a background service (launchd on macOS, systemd user service on Linux, or Task Scheduler on Windows) so Ceruden starts automatically on boot and resumes active agents after a restart:
 
 ```bash
-ceru serve service install
+ceru serve --install-service
 ```
+
+Remove the background service anytime with `ceru serve --uninstall-service`.
 
 ## Sign in to your agents there
 
@@ -402,7 +419,7 @@ ceru account add --agent claude
 ```
 
 === phone | Phone
-See which agents are done, answer the ones that are waiting, and start new work from your phone.
+See which agents are done, answer the ones that are waiting, and start new work from your phone — at home or on cellular.
 
 > The phone app isn't in the App Store or on Google Play yet. You can build it from the [mobile folder](https://github.com/eoinforker/ceruden/tree/main/mobile) in the repository.
 
@@ -412,7 +429,7 @@ See which agents are done, answer the ones that are waiting, and start new work 
 - Opens the chat or the terminal, and lets you reply or dictate.
 - Shows changed files, and lets you stage and commit.
 - Runs your saved **Quick Commands**.
-- Starts new workspaces.
+- Starts new workspaces and notifies you if your computer restarts and resumes agents.
 
 ## Build and install it {#android}
 
@@ -444,6 +461,10 @@ pnpm expo run:ios --device
 1. On your computer, open **Settings → Mobile** and show the pairing code.
 2. In the phone app, choose **Pair** and scan it.
 
-Your phone and computer need to be on the same Wi-Fi, or both on Tailscale. The hosted relay that would remove that need isn't running yet.
+One scan pairs your home Wi-Fi address, any Tailscale / MagicDNS address, and Ceruden's **account-free end-to-end encrypted relay** (`relay.ceruden.com`) automatically.
+
+- **At home or on Tailscale:** your phone connects straight to your computer.
+- **Away on cellular or coffee-shop Wi-Fi:** it switches to the encrypted relay automatically with zero setup and no account. The relay cannot read your code, prompts or terminal output.
+- **When your computer sleeps:** Ceruden keeps your laptop awake by default while agents are actively running, then lets it sleep once idle. If your computer is asleep or offline, the phone clearly shows **Last seen X min ago (asleep or offline)** instead of hanging.
 
 Keep the pairing code private. You can remove a phone at any time on the same page.
