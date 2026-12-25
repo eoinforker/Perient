@@ -56,6 +56,11 @@ describe('Multi-provider Cloud Computers (InstaBox, exe.dev, Cloudflare, Boat)',
           return jsonResponse({ org: { id: 'org_1' } })
         }
         if (u.pathname === '/v1/machines' && init?.method === 'POST') {
+          expect(JSON.parse(String(init.body))).toEqual({
+            name: 'my-repo',
+            templateId: 'agent-browser',
+            metadata: { [INSTANCE_LABEL]: 'inst-1' }
+          })
           return jsonResponse({ id: 'op_1', machineId: 'm_1', state: 'running' }, 202)
         }
         if (u.pathname === '/v1/operations/op_1') {
@@ -67,7 +72,7 @@ describe('Multi-provider Cloud Computers (InstaBox, exe.dev, Cloudflare, Boat)',
               id: 'm_1',
               name: 'my-repo',
               state: 'running',
-              labels: { [INSTANCE_LABEL]: 'inst-1', [INSTALL_LABEL]: 'install-a' },
+              metadata: { [INSTANCE_LABEL]: 'inst-1', [INSTALL_LABEL]: 'install-a' },
               spec: { vcpus: 4, memMiB: 8192 }
             }
           })
@@ -79,7 +84,7 @@ describe('Multi-provider Cloud Computers (InstaBox, exe.dev, Cloudflare, Boat)',
                 id: 'm_1',
                 name: 'my-repo',
                 state: 'running',
-                labels: { [INSTANCE_LABEL]: 'inst-1', [INSTALL_LABEL]: 'install-a' },
+                metadata: { [INSTANCE_LABEL]: 'inst-1', [INSTALL_LABEL]: 'install-a' },
                 spec: { vcpus: 4, memMiB: 8192 }
               }
             ]
@@ -95,6 +100,9 @@ describe('Multi-provider Cloud Computers (InstaBox, exe.dev, Cloudflare, Boat)',
           return new Response(null, { status: 204 })
         }
         if (u.pathname === '/v1/machines/m_1' && init?.method === 'DELETE') {
+          // Without the machine named here InstaBox refuses, and it would stay on the account.
+          expect(new Headers(init.headers).get('x-confirm-delete')).toBe('m_1')
+          expect(new Headers(init.headers).get('idempotency-key')).toBeTruthy()
           return new Response(null, { status: 204 })
         }
         return jsonResponse({ error: { message: 'unexpected' } }, 404)

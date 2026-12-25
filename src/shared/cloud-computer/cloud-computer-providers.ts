@@ -44,6 +44,8 @@ export type CloudComputerProviderMetadata = {
   pasteDescription: string
   /** Only these sizes, where the provider doesn't offer all of them. */
   sizes?: readonly CloudComputerSize[]
+  /** The provider decides when a computer sleeps, so our own timer has no effect. */
+  hasOwnSleepRules?: boolean
   /** Sizes and approximate hourly rates for this provider. */
   specs: Record<CloudComputerSize, CloudComputerSizeSpec>
 }
@@ -79,6 +81,7 @@ export const CLOUD_COMPUTER_PROVIDER_METADATA: Record<
   },
   instabox: {
     id: 'instabox',
+    hasOwnSleepRules: true,
     label: 'InstaBox',
     shortLabel: 'InstaBox',
     hasFreeTier: true,
@@ -88,10 +91,10 @@ export const CLOUD_COMPUTER_PROVIDER_METADATA: Record<
     dashboardUrl: 'https://dashboard.instabox.sh/api-keys',
     dashboardButtonLabel: 'Open InstaBox',
     costSummary:
-      'Includes a $0 Free tier (1× 4 vCPU / 8 GiB Linux machine, 20 GiB disk, 30-minute idle auto-pause, no card required). Pro starts at $20/month with $20 in credits (~$0.034/hr).',
+      'Free for one computer with 4 cores and 8 GB. It sleeps after 30 minutes with nothing running, and wakes when you open the workspace. For more or bigger computers, InstaBox’s paid plans start at $20 a month and InstaBox bills you directly.',
     setupTitle: 'Create an API key on InstaBox',
     setupDescription:
-      'Sign up at instabox.sh (free, no card needed), open API Keys in the sidebar, and create a key with machine read/write/delete scopes.',
+      'Sign up for free, open API Keys and create a key that can read, write and delete machines. New accounts add a card first. InstaBox doesn’t charge it.',
     pasteDescription:
       'Ceruden checks the key with InstaBox and seals it in your OS keyring. Nothing starts until you create a workspace.',
     specs: {
@@ -126,6 +129,7 @@ export const CLOUD_COMPUTER_PROVIDER_METADATA: Record<
   },
   exe: {
     id: 'exe',
+    hasOwnSleepRules: true,
     label: 'exe.dev',
     shortLabel: 'exe.dev',
     hasFreeTier: false,

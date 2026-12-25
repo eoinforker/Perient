@@ -98,8 +98,13 @@ const FAILURE_BY_BOAT_CODE: Record<string, EphemeralVmFailureCode | undefined> =
 }
 
 export function toFailure(error: unknown): EphemeralVmFailure {
+  // The shared messages name Boat, so anyone else's problems are told in their own words.
   if (error instanceof BoatApiError && error.service !== 'Boat') {
-    return { error: error.message }
+    return {
+      error: error.message.includes(error.service)
+        ? error.message
+        : `${error.service}: ${error.message}`
+    }
   }
   if (error instanceof BoatApiError) {
     const known = error.code === null ? undefined : FAILURE_BY_BOAT_CODE[error.code]

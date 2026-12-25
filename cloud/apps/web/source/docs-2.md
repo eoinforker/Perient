@@ -342,7 +342,7 @@ Prefer to pay your own provider directly? Ceruden adds nothing on top — keys a
 
 | Provider | What you get | Pricing |
 | --- | --- | --- |
-| **[InstaBox](https://instabox.sh)** | Free tier with 1× 4 vCPU / 8 GB Linux machine, 20 GB disk, 30-min idle auto-pause, no card required | **$0 free tier**; Pro from $20/mo (~$0.034/hr) |
+| **[InstaBox](https://instabox.sh)** | Free tier with 1× 4 vCPU / 8 GB Linux machine, 20 GB disk, sleeps after 30 idle minutes. New accounts add a card, which isn't charged | **$0 free tier**; Pro from $20/mo (~$0.034/hr) |
 | **[Boat](https://boat.dev)** | Persistent Linux VMs from 2 to 16 vCPU | From $0.018/hr on Boat plans ($20/mo+) |
 | **[exe.dev](https://exe.dev)** | Persistent disks and built-in HTTPS via `exe1.…` API token | Personal from $15/mo, or metered sandboxes |
 | **[Cloudflare Sandbox](https://developers.cloudflare.com/sandbox/)** | Edge-placed containers running Ceruden's Sandbox Worker template (`examples/cloudflare-sandbox-worker`) | Cloudflare Workers Paid ($5/mo + usage) |

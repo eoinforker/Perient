@@ -25,8 +25,8 @@ function summary(list: CloudComputerList, t: Translate): string {
   const on = list.computers.filter(({ state }) => state === 'on')
   if (list.computers.some(({ state }) => state === 'unknown')) {
     return t(
-      'cloudComputer.list.unchecked',
-      'Add your Boat key to check these. Any that are on still cost money.'
+      'cloudComputer.list.needsKey',
+      'Add your key to check these. Any that are on still cost money.'
     )
   }
   if (list.computers.some(({ state }) => state === 'gone')) {
@@ -48,7 +48,7 @@ function summary(list: CloudComputerList, t: Translate): string {
         : 0),
     0
   )
-  return t('cloudComputer.list.on', '{{count}} on, using ${{price}} of Boat time an hour.', {
+  return t('cloudComputer.list.onCosting', '{{count}} on, using up to ${{price}} an hour.', {
     count: on.length,
     price: hourly.toFixed(3)
   })
@@ -136,8 +136,8 @@ export function CloudComputerListGroup({
       (await confirm({
         title: t('cloudComputer.list.forgetTitle', 'Stop tracking this computer?'),
         description: t(
-          'cloudComputer.list.forgetDescription',
-          'Ceruden can’t reach its Boat account. If it still exists it keeps costing money there until you delete it at boat.dev.'
+          'cloudComputer.list.forgetAnyAccount',
+          'Ceruden can’t reach the account it’s on. If it still exists it may keep costing money until you delete it on the provider’s site.'
         ),
         confirmLabel: t('cloudComputer.list.forget', 'Remove from list'),
         confirmVariant: 'destructive'

@@ -262,7 +262,9 @@ export class ExeApiClient implements CloudComputerExecClient {
         throw new BoatApiError(
           500,
           'upload_failed',
-          res.stderr || 'Failed to upload file chunk to exe.dev VM.'
+          res.stderr || 'Failed to upload file chunk to exe.dev VM.',
+          null,
+          'exe.dev'
         )
       }
     }
@@ -296,14 +298,16 @@ export class ExeApiClient implements CloudComputerExecClient {
       throw new BoatApiError(
         null,
         'network_error',
-        error instanceof Error ? error.message : 'Network error'
+        error instanceof Error ? error.message : 'Network error',
+        null,
+        'exe.dev'
       )
     }
     const text = await response.text()
     if (!response.ok) {
       const body = text.trim() ? parseJson(text) : null
       const { code, message } = extractExeError(body, response.status)
-      throw new BoatApiError(response.status, code, message)
+      throw new BoatApiError(response.status, code, message, null, 'exe.dev')
     }
     return text
   }

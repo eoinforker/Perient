@@ -66,9 +66,9 @@ describe('Ceruden Cloud managed turnkey provider', () => {
     const userDataDir = await mkdtemp(join(tmpdir(), 'ceruden-cloud-auth-'))
     tempDirs.push(userDataDir)
 
-    // Ceruden Cloud isn't open yet, so a brand-new install starts on Boat.
+    // Ceruden Cloud isn't open yet, so a brand-new install starts where one computer is free.
     const initialPrefs = await readCloudComputerPreferences(userDataDir)
-    expect(initialPrefs.provider).toBe('boat')
+    expect(initialPrefs.provider).toBe('instabox')
     expect(initialPrefs.shareLocalConfig).toBe(true)
 
     const { signInUrl, state } = startCerudenCloudSignIn({
@@ -144,7 +144,7 @@ describe('Ceruden Cloud managed turnkey provider', () => {
     ])
     const refused = await client.computers.resume('sb_1', 600).catch(toFailure)
     // Boat's own wording would send our customers to Boat's billing page.
-    expect(refused).toEqual({ error: 'No hours left.' })
+    expect(refused).toEqual({ error: 'Ceruden Cloud: No hours left.' })
     expect(seen).toEqual([
       '/v1/me Bearer cer_session_1234567890',
       '/v1/boat/sandboxes Bearer cer_session_1234567890',

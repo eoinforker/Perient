@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { loadSsh2 } from '../ssh/authentication/ssh2-module-load'
 import { stageCredentialFile } from '../credentials/credential-file-io'
+import { hasBoatKey } from './boat-key-store'
 import {
   parseCloudComputerPreferences,
   type CloudComputerPreferences
@@ -16,7 +17,8 @@ export async function readCloudComputerPreferences(
 ): Promise<Required<CloudComputerPreferences>> {
   const text = await readTextIfPresent(join(userDataPath, DIRECTORY, 'preferences.json'))
   if (text === null) {
-    return parseCloudComputerPreferences(null)
+    // Someone who only ever saved a Boat key keeps Boat; everyone else starts where one is free.
+    return parseCloudComputerPreferences({ provider: (await hasBoatKey()) ? 'boat' : 'instabox' })
   }
   try {
     return parseCloudComputerPreferences(JSON.parse(text))
