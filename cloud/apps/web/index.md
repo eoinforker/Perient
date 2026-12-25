@@ -24,4 +24,4 @@ Ceruden is a free, open source desktop app for running many coding agents side b
 
 ## Privacy
 
-Repos, chats and terminals stay on your computer. No account is required for local use, self-hosted servers, bring-your-own-cloud providers or the end-to-end encrypted mobile relay. Agents talk to the AI company that makes them. Services you connect talk to your computer directly. Ceruden Cloud isn't open yet; its founding list keeps an email address and the date you joined. Full policy: https://ceruden.com/privacy. Terms: https://ceruden.com/terms
+Repos, chats and terminals stay on your computer. No account is required for local use, self-hosted servers, bring-your-own-cloud providers or the end-to-end encrypted mobile relay. Agents talk to the AI company that makes them. Services you connect talk to your computer directly. Ceruden Cloud isn't open yet; its founding list keeps an email address, the plan you picked and the date you joined. Full policy: https://ceruden.com/privacy. Terms: https://ceruden.com/terms

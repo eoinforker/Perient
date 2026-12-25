@@ -9,7 +9,7 @@
 - [Plugins](https://ceruden.com/plugins/): panels, themes, icons and languages
 - [Docs](https://ceruden.com/docs/): how to install and use it
 - [Commands](https://ceruden.com/docs/commands): every `ceru` command
-- [Pricing](https://ceruden.com/pricing): free on your computer and your own server or cloud, plus the founding list for Ceruden Cloud ($12 a month, not open yet)
+- [Pricing](https://ceruden.com/pricing): free on your computer and your own server or cloud, plus the founding list for Ceruden Cloud (from $12 a month, not open yet)
 - [Download](https://ceruden.com/download): installers for macOS, Windows and Linux
 - [Privacy](https://ceruden.com/privacy)
 - [Terms](https://ceruden.com/terms)

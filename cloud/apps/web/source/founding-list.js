@@ -1,6 +1,7 @@
 // The Ceruden Cloud founding list: join and leave by plain form post, so the page needs no script.
 const EMAIL = /^[^\s@]{1,64}@[^\s@.]+(\.[^\s@.]+)+$/
 const MAX_BODY_BYTES = 2048
+const PLANS = ['cloud', 'pro', 'team']
 
 export async function foundingList(request, env, path) {
   const url = new URL(request.url)
@@ -22,8 +23,11 @@ export async function foundingList(request, env, path) {
       return go('/founding-left')
     }
     // People never see this field, so anything in it came from a bot.
-    if (!form.get('website') && !(await env.LIST.get(email))) {
-      await env.LIST.put(email, JSON.stringify({ joined: new Date().toISOString().slice(0, 10) }))
+    if (!form.get('website')) {
+      const before = await env.LIST.get(email, 'json')
+      const joined = before?.joined ?? new Date().toISOString().slice(0, 10)
+      const plan = PLANS.find((id) => id === form.get('plan')) ?? before?.plan ?? 'cloud'
+      await env.LIST.put(email, JSON.stringify({ joined, plan }))
     }
     return go('/founding-joined')
   } catch {

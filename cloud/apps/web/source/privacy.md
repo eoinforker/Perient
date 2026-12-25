@@ -26,7 +26,7 @@ When your phone and computer aren't on the same Wi-Fi or Tailscale network, Ceru
 
 ## Ceruden Cloud founding list
 
-Ceruden Cloud isn't open yet. If you join its founding list, we keep your email address and the date you joined, stored with Cloudflare. We use them only to email you about Ceruden Cloud, and we don't share them. You can [delete your address](/founding-leave) at any time.
+Ceruden Cloud isn't open yet. If you join its founding list, we keep your email address, the plan you picked and the date you joined, stored with Cloudflare. We use them only to email you about Ceruden Cloud, and we don't share them. You can [delete your address](/founding-leave) at any time.
 
 We'll update this page before Ceruden Cloud opens.
 
