@@ -90,7 +90,7 @@ export function classifyRemotePairingHostname(hostname: string): RemotePairingEn
     return 'loopback'
   }
   // Why: Tailscale's fd7a:115c:a1e0::/48 is inside fc00::/7, so it has to be matched before the private ranges.
-  if (normalized.startsWith('fd7a:115c:a1e0:')) {
+  if (normalized.startsWith('fd7a:115c:a1e0:') || normalized.endsWith('.ts.net')) {
     return 'tailscale'
   }
   if (isTailnetIPv4Address(normalized)) {

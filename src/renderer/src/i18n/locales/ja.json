@@ -1653,7 +1653,8 @@
       "signInFailedDetail": "コンソールはブラウザで開きました。続行するには、そこでサインインしてください。"
     },
     "mobile": {
-      "teamDisabledRelay": "Ceruden Relay はチームによってオフにされています。LAN を使用してください。"
+      "teamDisabledRelay": "Ceruden Relay はチームによってオフにされています。LAN を使用してください。",
+      "anywhereNoSignInDescription": "スマートフォンはモバイル通信でも任意の Wi‑Fi でも接続できます。サインインは不要です。"
     },
     "computerUse": {
       "teamDisabled": "コンピュータ操作はチームによってオフにされています。"
@@ -31978,6 +31979,26 @@
             "what": "ボットの失敗パターンと評価チェック"
           }
         }
+      },
+      "chief-of-staff": {
+        "name": "チーフオブスタッフ",
+        "line": "他のボットに作業を振り分け、静かな要約を 1 つにまとめて届けます。",
+        "firstChat": "他のボット、開いているワークスペース、承認待ちを確認し、何を任せていつ声をかけるかをすり合わせます。",
+        "watches": "他のボット、ワークスペース、承認待ち",
+        "does": "専門ボットにタスクを振り分け、判断が必要なことだけを要約します。",
+        "reports": "ここへ、平日の午前 9 時と午後 5 時",
+        "example1": "承認待ち 2 件: Bug triage が PR 作成を待っています。Night watch はテスト 412 件を完了しました。",
+        "example2": "Safari のタップ不具合は Bug triage に振り分けました。他に対応が必要な項目はありません。",
+        "schedules": {
+          "morning-brief": {
+            "when": "平日の午前 9 時",
+            "what": "朝の優先事項と承認待ち"
+          },
+          "end-of-day-digest": {
+            "when": "平日の午後 5 時",
+            "what": "終業時のまとめ"
+          }
+        }
       }
     },
     "options": {
@@ -34277,10 +34298,12 @@
         "incident-timeline": "時刻付きで経過を記録し、個人の責任を追及しない報告書を下書きします。",
         "workspace-hygiene": "作業の完了や放置を見分ける基準と、ワークスペースを削除する前の確認事項です。",
         "design-review": "レンダリングされた UI を WCAG 2.2 AA と UX の観点から、少ないスクリーンショットでレビューします。",
-        "agent-tuning": "実行と評価からボットの失敗を診断し、コードより先に指示とドキュメントを直します。"
+        "agent-tuning": "実行と評価からボットの失敗を診断し、コードより先に指示とドキュメントを直します。",
+        "chief-of-staff": "専門ボットへタスクを振り分け、完了した作業をまとめて、判断が必要な事項だけを伝えます。"
       },
       "designReview": "design-review",
-      "agentTuning": "agent-tuning"
+      "agentTuning": "agent-tuning",
+      "chiefOfStaff": "ボット統括"
     },
     "google": {
       "turnOn": {
@@ -36715,12 +36738,10 @@
     },
     "key": {
       "label": "Boat キー",
-      "placeholder": "Boat キーを貼り付け",
       "checking": "確認中…",
       "replace": "キーを置き換える",
       "add": "キーを追加",
       "cancel": "キャンセル",
-      "savedDescription": "このコンピュータに保存済み（末尾 {{hint}}）。料金は Boat から直接請求されます。",
       "unreadable": "保存したキーをこのコンピュータで読み取れません。もう一度貼り付けてください。",
       "change": "変更",
       "remove": "削除"
@@ -36730,8 +36751,7 @@
       "default": "中",
       "large": "大",
       "xlarge": "特大",
-      "label": "サイズ",
-      "withPlan": "{{summary}}。Boat の ${{plan}} プランが必要です。"
+      "label": "サイズ"
     },
     "stop": {
       "label": "スリープまで",
@@ -36740,7 +36760,6 @@
     },
     "name": "クラウドコンピュータ",
     "sizeSummary": "{{cores}} コア、{{memory}} GB、1 時間 ${{price}}",
-    "needsKey": "使うには Boat キーを追加してください",
     "needsRemote": "クラウドコンピュータには、GitHub などの Git リモートがあるプロジェクトが必要です。追加してから、数分後にもう一度お試しください。",
     "github": {
       "label": "GitHub にサインイン",

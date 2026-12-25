@@ -5,7 +5,10 @@ import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { statusDotColor } from '../components/feedback/StatusDot'
 import type { ConnectionVerdict } from '../transport/connection/connection-health'
 import { verdictDisplayLabel } from '../transport/connection/connection-health'
-import { mobileConnectionPathAccessibilityLabel } from '../transport/connection/mobile-connection-path-label'
+import {
+  mobileConnectionPathAccessibilityLabel,
+  mobileConnectionPathLabel
+} from '../transport/connection/mobile-connection-path-label'
 import { useHostDisplay } from '../host-descriptors/use-host-display'
 import type { MobileConnectionPath } from '../transport/connection/stable-logical-rpc-client'
 import type { ConnectionState } from '../transport/connection/connection-state'
@@ -125,6 +128,7 @@ export function MobileHomeDesktopRow(props: {
     ...[credentialHint, verdictDetail].flatMap((text) => (text ? [{ key: text, text }] : [])),
     ...tooLarge
   ]
+  const routeLabel = connected ? mobileConnectionPathLabel(props.path, t) : null
   const statusLine = connected && worktreeSummary.visual ? worktreeSummary.visual : statusLabel
   const needsYou = connected ? props.needsYou : 0
   const needsYouLabel =
@@ -170,9 +174,10 @@ export function MobileHomeDesktopRow(props: {
         <Text style={styles.title} numberOfLines={1}>
           {display.title}
         </Text>
-        {/* State then machine on one line keeps a desktop to two lines; a cut-off loses the machine. */}
+        {/* State then route and machine on one line keeps a desktop to two lines. */}
         <Text style={styles.subtitle} numberOfLines={connected ? 1 : 2}>
           <Text style={{ color: statusColor }}>{statusLine}</Text>
+          {routeLabel ? ` · ${routeLabel}` : ''}
           {display.machineLine ? ` · ${display.machineLine}` : ''}
         </Text>
         {details.map((line) => (

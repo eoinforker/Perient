@@ -253,7 +253,8 @@
     },
     "pairing": {
       "connectTimedOut": "Dein Computer hat innerhalb von {{seconds}} Sekunden nicht geantwortet.",
-      "codeExpired": "Dieser Code ist abgelaufen oder wurde bereits verwendet. Auf dem Computer einen neuen Code anzeigen."
+      "codeExpired": "Dieser Code ist abgelaufen oder wurde bereits verwendet. Auf dem Computer einen neuen Code anzeigen.",
+      "turnOnTailscale": "Aktiviere Tailscale auf diesem Telefon oder verbinde dich mit demselben WLAN wie dein Computer."
     }
   },
   "appMove": {
@@ -2505,13 +2506,16 @@
       "relayUnreachable": "Relay nicht erreichbar",
       "signInDetail": "Auf dem Computer bei Ceruden anmelden, um die Verbindung wiederherzustellen",
       "signInRequired": "Anmeldung auf {{host}} erforderlich",
-      "tailscaleHint": "Tailscale prüfen"
+      "tailscaleHint": "Tailscale prüfen",
+      "turnOnTailscale": "Aktiviere Tailscale auf diesem Telefon"
     },
     "connectionPathLabel": {
-      "directLan": "Direkt · LAN",
-      "directTailscale": "Direkt · Tailscale",
-      "directViaLan": "Direkt über LAN",
-      "directViaTailscale": "Direkt über Tailscale"
+      "directLan": "Heimnetzwerk",
+      "directTailscale": "Tailscale",
+      "directViaLan": "Im Heimnetzwerk verbunden",
+      "directViaTailscale": "Über Tailscale verbunden",
+      "relay": "Relay",
+      "viaRelay": "Über Relay verbunden"
     },
     "hostEndpoint": {
       "addressRequired": "Host-Adresse eingeben.",
@@ -7982,6 +7986,26 @@
         "planning": "Planung & Dokumente",
         "ops": "Betrieb",
         "personal": "Persönlicher Assistent"
+      },
+      "chief-of-staff": {
+        "name": "Stabschef",
+        "line": "Delegiert Aufgaben an deine anderen Bots und bringt dir eine ruhige Zusammenfassung.",
+        "firstChat": "Prüft deine anderen Bots, offenen Arbeitsbereiche und wartenden Freigaben und klärt dann mit dir, was delegiert werden soll und wann du unterbrochen wirst.",
+        "watches": "Deine anderen Bots, Arbeitsbereiche und wartenden Freigaben",
+        "does": "Leitet Aufgaben an spezialisierte Bots weiter und fasst nur zusammen, was deine Entscheidung braucht.",
+        "reports": "Hier, werktags um 9 Uhr und 17 Uhr",
+        "example1": "2 Freigaben warten: Bug-Triage möchte einen PR öffnen; Nachtwache hat 412 Tests beendet.",
+        "example2": "Das Safari-Tipp-Problem wurde an Bug-Triage weitergeleitet; sonst braucht dich nichts.",
+        "schedules": {
+          "morning-brief": {
+            "when": "Werktags um 9 Uhr",
+            "what": "Morgenprioritäten und offene Entscheidungen"
+          },
+          "end-of-day-digest": {
+            "when": "Werktags um 17 Uhr",
+            "what": "Tagesabschlussbericht"
+          }
+        }
       }
     },
     "tidyUp": {
@@ -9391,8 +9415,10 @@
         "status-brief": "Was sich geändert hat, was blockiert ist und was entschieden werden muss. In weniger als zehn Zeilen.",
         "spec-format": "Eine einseitige Spezifikation mit Problem, Entscheidung, Umfang und offenen Fragen.",
         "incident-timeline": "Halte Ereignisse mit Uhrzeit fest und entwirf danach einen Bericht ohne Schuldzuweisungen.",
-        "workspace-hygiene": "Woran du abgeschlossene oder aufgegebene Arbeitsbereiche erkennst und was du vor dem Entfernen prüfst."
-      }
+        "workspace-hygiene": "Woran du abgeschlossene oder aufgegebene Arbeitsbereiche erkennst und was du vor dem Entfernen prüfst.",
+        "chief-of-staff": "Leite Aufgaben an spezialisierte Bots weiter, bündele fertige Arbeit und melde nur Entscheidungen, die dich brauchen."
+      },
+      "chiefOfStaff": "Stabschef-Koordination"
     },
     "host": {
       "errors": {

@@ -2,12 +2,19 @@ import { app } from 'electron'
 import type { Store } from '../../persistence/loading-store/store'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import {
+  CLOUD_COMPUTER_PROVIDERS,
+  isCloudComputerProvider,
   isCloudComputerRecipe,
   parseCloudComputerPreferences,
+  type CerudenCloudAccountSummary,
+  type CerudenCloudBillingPack,
   type CloudComputerActionResult,
   type CloudComputerKeyResult,
   type CloudComputerList,
-  type CloudComputerStatus
+  type CloudComputerProvider,
+  type CloudComputerProviderKeyStatus,
+  type CloudComputerStatus,
+  type CloudComputerUrlResult
 } from '../../../shared/cloud-computer/cloud-computer'
 import {
   ephemeralVmFailure,
@@ -17,48 +24,114 @@ import {
   listEphemeralVmRuntimes,
   updateEphemeralVmRuntimeStatus
 } from '../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtime-store'
-import { boatAccount } from '../../cloud-computer/boat-account'
+import { BoatApiError } from '../../cloud-computer/boat-api-errors'
 import { toFailure } from '../../cloud-computer/boat-recipe-values'
+import { startCerudenCloudSignIn } from '../../cloud-computer/ceruden-cloud-auth'
 import type {
   CloudComputerAccount,
   ProviderComputer
 } from '../../cloud-computer/cloud-computer-account'
-import { joinCloudComputers } from '../../cloud-computer/cloud-computer-inventory'
-import { cleanupOwnedEphemeralVmRuntime } from '../../ephemeral-vm/owned-runtime-cleanup'
-import { BoatApiError } from '../../cloud-computer/boat-api-errors'
 import {
-  boatKeyProtection,
-  clearBoatKey,
-  readBoatKey,
-  saveBoatKey
-} from '../../cloud-computer/boat-key-store'
-import { boatClient } from '../../cloud-computer/cloud-computer-driver'
+  cerudenCloudClient,
+  createCloudComputerAccount,
+  verifyCloudComputerProviderKey
+} from '../../cloud-computer/cloud-computer-driver'
 import {
   ensureCloudComputerSshKey,
   installIdOf,
   readCloudComputerPreferences,
   writeCloudComputerPreferences
 } from '../../cloud-computer/cloud-computer-files'
+import { joinCloudComputers } from '../../cloud-computer/cloud-computer-inventory'
+import {
+  clearProviderKey,
+  providerKeyProtection,
+  readProviderKey,
+  saveProviderKey
+} from '../../cloud-computer/provider-key-store'
+import { cleanupOwnedEphemeralVmRuntime } from '../../ephemeral-vm/owned-runtime-cleanup'
 
-async function readStatus(): Promise<CloudComputerStatus> {
-  const preferences = await readCloudComputerPreferences(app.getPath('userData'))
-  const keyProtection = await boatKeyProtection()
+const BILLING_PACKS: readonly CerudenCloudBillingPack[] = [
+  'credits_10',
+  'credits_25',
+  'credits_50',
+  'pro_monthly',
+  'team_monthly'
+]
+
+function isBillingPack(value: unknown): value is CerudenCloudBillingPack {
+  return typeof value === 'string' && BILLING_PACKS.some((pack) => pack === value)
+}
+
+async function readProviderKeyStatus(
+  provider: CloudComputerProvider
+): Promise<CloudComputerProviderKeyStatus> {
+  const keyProtection = await providerKeyProtection(provider)
   try {
-    const key = await readBoatKey()
+    const key = await readProviderKey(provider)
     return {
-      ...preferences,
       key: key ? 'saved' : 'none',
       keyHint: key?.slice(-4) ?? null,
       keyProtection
     }
   } catch {
-    return { ...preferences, key: 'unreadable', keyHint: null, keyProtection }
+    return { key: 'unreadable', keyHint: null, keyProtection }
   }
 }
 
-async function checkAndSaveKey(key: string): Promise<CloudComputerKeyResult> {
+async function readManagedAccountSummary(): Promise<CerudenCloudAccountSummary | null> {
   try {
-    await boatClient(key).accountId()
+    const key = await readProviderKey('ceruden-cloud')
+    if (!key) {
+      return null
+    }
+    const client = cerudenCloudClient(key)
+    return client ? await client.me() : null
+  } catch {
+    return null
+  }
+}
+
+async function readStatus(): Promise<CloudComputerStatus> {
+  const preferences = await readCloudComputerPreferences(app.getPath('userData'))
+  const entries = await Promise.all(
+    CLOUD_COMPUTER_PROVIDERS.map(
+      async (provider) => [provider, await readProviderKeyStatus(provider)] as const
+    )
+  )
+  const providers: Record<CloudComputerProvider, CloudComputerProviderKeyStatus> = {
+    'ceruden-cloud': entries[0][1],
+    instabox: entries[1][1],
+    boat: entries[2][1],
+    exe: entries[3][1],
+    cloudflare: entries[4][1]
+  }
+  const managedAccount =
+    providers['ceruden-cloud'].key === 'saved' ? await readManagedAccountSummary() : null
+  return {
+    ...preferences,
+    ...providers[preferences.provider],
+    providers,
+    managedAccount
+  }
+}
+
+async function resolveProvider(candidate: unknown): Promise<CloudComputerProvider> {
+  if (isCloudComputerProvider(candidate)) {
+    return candidate
+  }
+  return (await readCloudComputerPreferences(app.getPath('userData'))).provider
+}
+
+async function checkAndSaveKey(
+  provider: CloudComputerProvider,
+  key: string
+): Promise<CloudComputerKeyResult> {
+  try {
+    const ok = await verifyCloudComputerProviderKey(provider, key)
+    if (!ok) {
+      return { ok: false, ...ephemeralVmFailure('cloudComputerKeyRefused') }
+    }
   } catch (error) {
     if (error instanceof BoatApiError && error.status === null) {
       return { ok: false, ...ephemeralVmFailure('cloudComputerOffline') }
@@ -68,24 +141,41 @@ async function checkAndSaveKey(key: string): Promise<CloudComputerKeyResult> {
     }
     return { ok: false, ...toFailure(error) }
   }
-  await saveBoatKey(key)
+  await saveProviderKey(provider, key)
   return { ok: true }
 }
 
 async function listComputers(): Promise<CloudComputerList> {
   const userDataPath = app.getPath('userData')
-  let found: ProviderComputer[] | null = null
+  const collected: ProviderComputer[] = []
+  let anyQueried = false
   let failure: EphemeralVmFailure | null = null
-  try {
-    const key = await readBoatKey()
-    found = key ? await boatAccount(boatClient(key)).list() : null
-  } catch (error) {
-    failure = toFailure(error)
-  }
+
+  await Promise.all(
+    CLOUD_COMPUTER_PROVIDERS.map(async (provider) => {
+      try {
+        const key = await readProviderKey(provider)
+        if (!key) {
+          return
+        }
+        const account = createCloudComputerAccount(provider, key)
+        if (!account) {
+          return
+        }
+        const listed = await account.list()
+        anyQueried = true
+        collected.push(...listed)
+      } catch (error) {
+        failure ??= toFailure(error)
+      }
+    })
+  )
+
+  const found = anyQueried ? collected : null
   const installId = found?.length
     ? installIdOf(await ensureCloudComputerSshKey(userDataPath))
     : null
-  // Read after the answer, so a create that finished meanwhile is matched.
+  // Read after provider answers, so a create that finished meanwhile is matched.
   const runtimes = listEphemeralVmRuntimes(userDataPath)
   return { computers: joinCloudComputers(found, runtimes, installId), failure }
 }
@@ -93,14 +183,19 @@ async function listComputers(): Promise<CloudComputerList> {
 /** For computers no record here covers; the others go through their record's own steps. */
 async function actOnUnlinked(
   machineId: unknown,
+  providerCandidate: unknown,
   act: (account: CloudComputerAccount, id: string) => Promise<void>
 ): Promise<CloudComputerActionResult> {
   try {
-    const key = await readBoatKey()
+    const provider = await resolveProvider(providerCandidate)
+    const key = await readProviderKey(provider)
     if (!key) {
       return { ok: false, ...ephemeralVmFailure('cloudComputerKeyMissing') }
     }
-    const account = boatAccount(boatClient(key))
+    const account = createCloudComputerAccount(provider, key)
+    if (!account) {
+      return { ok: false, ...ephemeralVmFailure('cloudComputerKeyRefused') }
+    }
     const runtimes = listEphemeralVmRuntimes(app.getPath('userData'))
     const target = joinCloudComputers(await account.list(), runtimes, null).find(
       (computer) => computer.machineId === machineId && computer.runtimeId === null
@@ -134,27 +229,69 @@ async function forgetComputer(store: Store, runtimeId: unknown): Promise<void> {
   await cleanupOwnedEphemeralVmRuntime(store, userDataPath, record.id)
 }
 
+async function createManagedCheckoutUrl(pack: unknown): Promise<CloudComputerUrlResult> {
+  if (!isBillingPack(pack)) {
+    return { ok: false, error: 'Unknown Ceruden Cloud credit pack or plan.' }
+  }
+  try {
+    const key = await readProviderKey('ceruden-cloud')
+    const client = key ? cerudenCloudClient(key) : null
+    if (!client) {
+      return { ok: false, error: 'Sign in to Ceruden Cloud first.' }
+    }
+    return { ok: true, url: await client.createCheckout(pack) }
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error) }
+  }
+}
+
+async function createManagedBillingPortalUrl(): Promise<CloudComputerUrlResult> {
+  try {
+    const key = await readProviderKey('ceruden-cloud')
+    const client = key ? cerudenCloudClient(key) : null
+    if (!client) {
+      return { ok: false, error: 'Sign in to Ceruden Cloud first.' }
+    }
+    return { ok: true, url: await client.createBillingPortal() }
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error) }
+  }
+}
+
 export function registerCloudComputerHandlers(store: Store, ipc: IpcHandleRegistrar): void {
   ipc.handle('cloudComputer:list', () => listComputers())
-  ipc.handle('cloudComputer:sleep', (_event, args: { machineId?: unknown }) =>
-    actOnUnlinked(args?.machineId, (account, id) => account.sleep(id))
+  ipc.handle('cloudComputer:sleep', (_event, args: { machineId?: unknown; provider?: unknown }) =>
+    actOnUnlinked(args?.machineId, args?.provider, (account, id) => account.sleep(id))
   )
-  ipc.handle('cloudComputer:remove', (_event, args: { machineId?: unknown }) =>
-    actOnUnlinked(args?.machineId, (account, id) => account.remove(id))
+  ipc.handle('cloudComputer:remove', (_event, args: { machineId?: unknown; provider?: unknown }) =>
+    actOnUnlinked(args?.machineId, args?.provider, (account, id) => account.remove(id))
   )
   ipc.handle('cloudComputer:forget', (_event, args: { runtimeId?: unknown }) =>
     forgetComputer(store, args?.runtimeId)
   )
   ipc.handle('cloudComputer:status', () => readStatus())
-  ipc.handle('cloudComputer:saveKey', (_event, args: { key?: unknown }) => {
-    const key = typeof args?.key === 'string' ? args.key.trim() : ''
-    // Also keeps line breaks out of the request header.
-    return /^[\x21-\x7e]{8,512}$/.test(key)
-      ? checkAndSaveKey(key)
-      : { ok: false, ...ephemeralVmFailure('cloudComputerKeyRefused') }
+  ipc.handle('cloudComputer:startSignIn', (): CloudComputerUrlResult => {
+    const { signInUrl } = startCerudenCloudSignIn()
+    return { ok: true, url: signInUrl }
   })
-  ipc.handle('cloudComputer:clearKey', async () => {
-    await clearBoatKey()
+  ipc.handle('cloudComputer:createCheckout', (_event, args?: { pack?: unknown }) =>
+    createManagedCheckoutUrl(args?.pack)
+  )
+  ipc.handle('cloudComputer:createBillingPortal', () => createManagedBillingPortalUrl())
+  ipc.handle(
+    'cloudComputer:saveKey',
+    async (_event, args: { key?: unknown; provider?: unknown }) => {
+      const key = typeof args?.key === 'string' ? args.key.trim() : ''
+      const provider = await resolveProvider(args?.provider)
+      // Also keeps line breaks out of the request header; allow up to 2048 chars for exe.dev / CF JSON credentials.
+      return /^[\x21-\x7e]{8,2048}$/.test(key)
+        ? checkAndSaveKey(provider, key)
+        : { ok: false, ...ephemeralVmFailure('cloudComputerKeyRefused') }
+    }
+  )
+  ipc.handle('cloudComputer:clearKey', async (_event, args?: { provider?: unknown }) => {
+    const provider = await resolveProvider(args?.provider)
+    await clearProviderKey(provider)
     return readStatus()
   })
   ipc.handle('cloudComputer:setPreferences', async (_event, value: unknown) => {

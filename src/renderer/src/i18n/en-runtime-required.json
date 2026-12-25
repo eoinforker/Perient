@@ -2205,11 +2205,6 @@
       "manyOtherSites_other": "Read and change your data on {{hosts}} and {{count}} other sites"
     }
   },
-  "cloudComputer": {
-    "key": {
-      "removeDescription_one": "{{count}} cloud computer stays on Boat. If it’s on it keeps costing money, and Ceruden can’t put it to sleep or delete it without the key."
-    }
-  },
   "codeHost": {
     "bitbucketConnect": {
       "accessTokenRequired": "Enter an access token.",

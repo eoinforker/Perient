@@ -90,3 +90,41 @@ export function shuffleDesign(
   }
   return next
 }
+
+const WALL_DEDUPE_ATTEMPTS = 12
+
+function designLookKey(recipe: DesignRecipe): string {
+  return [
+    recipe.layout,
+    recipe.palette.id,
+    recipe.typeface,
+    recipe.treatment,
+    recipe.accentHeadline ? '1' : '0',
+    recipe.grain ? '1' : '0'
+  ].join('|')
+}
+
+/** Deals a wall of looks, avoiding repeats while unlocked parts still have variety. */
+export function dealDesignWall(
+  recipe: DesignRecipe,
+  layoutIds: readonly string[],
+  locked: ReadonlySet<DesignPart>,
+  count: number,
+  random: () => number = Math.random
+): DesignRecipe[] {
+  const seen = new Set<string>()
+  const options: DesignRecipe[] = []
+  for (let index = 0; index < count; index++) {
+    let candidate = shuffleDesign(recipe, layoutIds, locked, random)
+    for (
+      let attempt = 1;
+      attempt < WALL_DEDUPE_ATTEMPTS && seen.has(designLookKey(candidate));
+      attempt++
+    ) {
+      candidate = shuffleDesign(recipe, layoutIds, locked, random)
+    }
+    seen.add(designLookKey(candidate))
+    options.push(candidate)
+  }
+  return options
+}

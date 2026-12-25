@@ -1,7 +1,7 @@
 import { randomSecureBytes } from '../../platform/random-secure-bytes'
 import type { ConnectionLogSink } from '../../diagnostics/connection/connection-log-types'
 import type { ForegroundNudgeReason } from './connection-state'
-import type { HostProfile } from '../../host-catalog/host-profile'
+import { hostDirectEndpoints, type HostProfile } from '../../host-catalog/host-profile'
 import type { MobileRelayEndpoint } from '../../../../src/shared/remote-runtime/relay/mobile-relay-credential-contract'
 import { connect } from '../rpc/direct-rpc-connect'
 import { MobileEndpointSupervisor } from './mobile-endpoint-supervisor'
@@ -29,6 +29,7 @@ import {
   createHostDirectEndpointFollower,
   type HostDirectEndpointFollower
 } from './host-direct-endpoint-follower'
+import { createDirectEndpointRotator } from './host-direct-endpoint-rotator'
 import { prepareMobileDeviceKeyAuthSession } from '../encryption/mobile-device-key-auth-session'
 
 type EndpointLifecycle = {
@@ -61,6 +62,13 @@ export function startMobileEndpointLifecycle(
     isForeground: () => foreground,
     onRelay: () => logical.getActivePath() === 'relay',
     now: Date.now
+  })
+  const directRotator = createDirectEndpointRotator({
+    logical,
+    endpoints: hostDirectEndpoints(initialHost),
+    initialEndpoint: initialHost.endpoint,
+    openDirect: (endpoint) => openHostDirect(initialHost, endpoint, onLog),
+    isForeground: () => foreground
   })
   const unsubscribeDirectEndpoints = logical.onStateChange((state) => {
     if (state === 'connected') {
@@ -103,6 +111,8 @@ export function startMobileEndpointLifecycle(
       foreground = next
       if (!next) {
         directEndpoints.cancel()
+      } else {
+        directRotator.tryNext('focus')
       }
       owner.setForeground(next, fromBackground)
     },
@@ -119,12 +129,16 @@ export function startMobileEndpointLifecycle(
       if (reason !== 'network-change') {
         foreground = true
         directEndpoints.refresh()
+        directRotator.tryNext('focus')
+      } else {
+        directRotator.tryNext('network-change')
       }
       owner.nudge(reason)
     },
     stop() {
       stopped = true
       unsubscribeDirectEndpoints()
+      directRotator.stop()
       directEndpoints.stop()
       owner.stop()
     }

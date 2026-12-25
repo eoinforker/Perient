@@ -1,8 +1,8 @@
 # Privacy
 
-Last changed on 22 December 2026.
+Last changed on 25 December 2026.
 
-Ceruden is an app that runs on your computer. You don't make an account, and we don't receive your code, your prompts or what your agents write.
+Ceruden is an app that runs on your computer. You don't need an account for local use, self-hosted servers, bring-your-own-cloud providers or the mobile relay, and we don't receive your local code, prompts or what your agents write.
 
 ## What stays on your computer
 
@@ -19,6 +19,14 @@ When you connect GitHub, GitLab, Linear, Jira, Google, Telegram or another servi
 The app also asks GitHub whether a newer version is out.
 
 Ceruden also asks your agents' providers how much of your plan is left, using the sign-in you already have.
+
+## Mobile relay
+
+When your phone and computer aren't on the same Wi-Fi or Tailscale network, Ceruden forwards messages through `relay.ceruden.com`. Messages are encrypted end to end between your paired devices. The relay requires no account and cannot read your code, prompts or terminal output.
+
+## Ceruden Cloud (optional)
+
+If you choose to sign in with GitHub to run managed cloud computers on Ceruden Cloud, we store your GitHub user ID, handle, email address, credit balance, billing records (processed by Stripe) and cloud machine metadata so we can provision, auto-sleep and bill your machines. Local workspaces and bring-your-own-cloud providers never send data to Ceruden Cloud.
 
 ## Usage statistics
 

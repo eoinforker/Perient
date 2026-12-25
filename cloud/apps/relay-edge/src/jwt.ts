@@ -8,6 +8,7 @@ import { z } from 'zod'
 import { createStaleIfErrorJWKSet } from '../../relay/src/authentication/stale-if-error-jwks'
 import { KeysUnavailableError, persistingFetch, withPersistedFallback } from './jwks-persist'
 import type { EdgeClaims, Env } from './env'
+import { hostTokenJwks, hostTokensEnabled } from './host-token'
 
 export const HOST_ID = /^[A-Za-z0-9_-]{16}$/
 
@@ -24,6 +25,17 @@ const ClaimsSchema = z.object({
 const keySets = new Map<string, JWTVerifyGetKey>()
 
 function keysFor(env: Env): JWTVerifyGetKey {
+  // Self-issued tokens only (account-free relay): verify against this Worker's own signing key.
+  if (!env.RELAY_JWKS_URL && !env.RELAY_JWKS && hostTokensEnabled(env)) {
+    const source = `self:${env.RELAY_TOKEN_SIGNING_JWK ?? ''}`
+    let keys = keySets.get(source)
+    if (!keys) {
+      const set = hostTokenJwks(env).then((jwks) => createLocalJWKSet(jwks as JSONWebKeySet))
+      keys = async (header, token) => (await set)(header, token)
+      keySets.set(source, keys)
+    }
+    return keys
+  }
   const source = env.RELAY_JWKS_URL ?? `inline:${env.RELAY_JWKS ?? ''}`
   let keys = keySets.get(source)
   if (!keys) {

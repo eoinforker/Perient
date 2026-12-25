@@ -349,18 +349,19 @@ ${[['Get the code', 'git clone https://github.com/eoinforker/ceruden.git'], ['Go
 `
 })) }
 write('pricing.html', page({
-  title: 'Pricing | Ceruden', description: 'Ceruden is free on your computer and free on your own server. No seats, no account, no limit on agents.', path: '/pricing', current: '/pricing', css: ['plugins/plugins.css'],
+  title: 'Pricing | Ceruden', description: 'Ceruden is free on your computer and free with your own server or cloud. Optional turnkey Ceruden Cloud starts with $5 in free compute credits.', path: '/pricing', current: '/pricing', css: ['plugins/plugins.css'],
   body: `    <main id="main" class="wrap cost">
-      <header class="p-top"><h1><span class="line"><span>Free. The whole thing.</span></span></h1><p>No seats, no account, no limit on agents. You keep paying for the agents you already use, and nothing on top.</p></header>
+      <header class="p-top"><h1><span class="line"><span>Free on your machines.</span></span> <span class="line"><span>Cloud when you want it.</span></span></h1><p>No seats, no account and no limit on agents when you run locally or bring your own cloud. Want hosted machines with zero setup? Start on Ceruden Cloud with $5 in free credits.</p></header>
       <div class="plans">
-        <section class="plan plan-here"><h2>On your computer</h2><strong>$0</strong><p>Mac, Windows or Linux.</p><ul><li>As many agents and workspaces as your computer can run</li><li>Bots, memory and schedules</li><li>Diff review, browser and pull requests</li><li>The phone app, in beta</li><li>Every plugin</li></ul><a class="btn btn-cream" href="/download">Get Ceruden</a></section>
-        <section class="plan"><h2>On your own server</h2><strong>$0</strong><p>Close the laptop and the work carries on. You only pay whoever rents you the server.</p><ul><li>Everything in the app</li><li>Bots that run day and night</li><li>No charge per person</li><li>Reach it from your desktop or your phone</li></ul><a class="btn btn-glass" href="/docs/server">Set up a server</a></section>
+        <section class="plan plan-here"><h2>On your computer</h2><strong>$0</strong><p>Mac, Windows or Linux. Open a repo and go.</p><ul><li>As many agents and workspaces as your computer can run</li><li>Bots, memory, schedules and templates</li><li>Diff review, built-in browser and pull requests</li><li>Phone app with encrypted Wi-Fi, Tailscale and relay</li><li>Stays awake while agents work, resumes after restarts</li><li>Every plugin</li></ul><a class="btn btn-cream" href="/download">Get Ceruden</a></section>
+        <section class="plan"><h2>Ceruden Cloud</h2><strong>$5<span>free credits</span></strong><p>Turnkey cloud computers. Sign in with GitHub and run in seconds — no API keys or servers to manage.</p><ul><li>~50 hrs included (~$0.10/hr for 4 vCPU, 8 GB)</li><li>Prepaid top-ups from $10, or Pro ($20/mo) and Team ($49/seat/mo)</li><li>Syncs your repo, GitHub login, MCP servers and skills</li><li>1-click live app previews and automatic idle sleep caps</li><li>Keeps working when your laptop is closed</li></ul><a class="btn btn-glass" href="/docs/cloud-computers">Set up Ceruden Cloud</a></section>
+        <section class="plan"><h2>Your own server or cloud</h2><strong>$0</strong><p>Bring your own box or cloud provider. You pay them directly and Ceruden adds nothing on top.</p><ul><li>Everything in the app, with no per-seat charge</li><li>InstaBox ($0 free tier), Boat, exe.dev and Cloudflare Sandbox</li><li>Self-hosted <code>ceru serve</code> with system service auto-start</li><li>Local MCP servers and skills hand off automatically</li><li>Reach it from your desktop or your phone</li></ul><a class="btn btn-glass" href="/docs/remote">Ways to run</a></section>
       </div>
       <section class="asks"><h2>Fair questions.</h2>
         <div><h3>What do I still pay for?</h3><p>Your agents. Claude Code, Codex and the rest use the plan or key you already have. We don’t resell them or add a fee.</p></div>
-        <div><h3>What does it cost a team?</h3><p>Nothing. We don’t charge per person.</p></div>
+        <div><h3>What does it cost a team?</h3><p>Nothing on your own machines, servers or cloud accounts — we don’t charge per person. If your team wants managed cloud computers with shared billing, Ceruden Cloud Team is $49/seat/mo with $50 in monthly compute credits.</p></div>
         <div><h3>Can you take it away later?</h3><p>No. It’s <a href="${REPO}/blob/main/LICENSE" target="_blank" rel="noopener">MIT licensed</a>, so the version you have is yours to keep, change and share.</p></div>
-        <div><h3>How will you make money?</h3><p>We plan to rent out computers for people who don’t want to run a server. That isn’t open yet, and you won’t need it to use Ceruden.</p></div>
+        <div><h3>How do you make money?</h3><p>Through optional Ceruden Cloud hosted computers for people who don’t want to run a server or manage cloud API keys. You never need it to use Ceruden, and you can switch to your own hardware or cloud anytime.</p></div>
       </section>
     </main>
 `

@@ -2,11 +2,9 @@ import {
   isTestRelayRuntimeDevice,
   runtimeRelayPairingTestSwitchOn
 } from '../../../../shared/remote-runtime/pairing/runtime-relay-endpoint'
-import type { RuntimeDeviceGrant } from '../callers/rpc-method-permission'
 import type { DeviceRegistry } from './pairing/device-registry'
 import type { BotShareDeviceStore } from './pairing/bot-share-device-store'
 import type { DesktopPairingNotification } from '../../../../shared/remote-runtime/pairing/desktop-pairing-notification'
-import type { DeviceScope } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { TokenDeviceEntry } from './pairing/device-entry'
 import type { E2EEKeypair } from './pairing/e2ee-keypair'
 import type { MobileSocketWiring } from '../mobile/mobile-socket-wiring'
@@ -17,7 +15,7 @@ import type {
 import type { PushUnregisterOutbox } from '../../push/push-unregister-outbox'
 import { encodePairingOffer } from '../../../../shared/remote-runtime/pairing/pairing'
 import { PAIRING_OFFER_VERSION } from '../../../../shared/remote-runtime/pairing/mobile-relay-pairing-offer'
-import type { RuntimePairingReach } from '../../../../shared/remote-runtime/pairing/runtime-pairing-reach'
+import { resolveFallbackPairingEndpoints } from './pairing/network/pairing-endpoint'
 import {
   validatePairingOfferPrerequisites,
   type PairingOfferPrerequisites
@@ -37,8 +35,9 @@ import {
   createWebClientUrl,
   DEVICE_REGISTRY_UNAVAILABLE_GUIDANCE,
   pairingUnavailable,
-  type MobileRelayPairingProvider,
-  type PairingOfferUnavailable
+  type CreatePairingOfferArgs,
+  type CreatePairingOfferResult,
+  type MobileRelayPairingProvider
 } from './runtime-rpc-pairing-types'
 import {
   pendingVmCheckouts,
@@ -243,36 +242,17 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
     )
   }
 
-  createPairingOffer(args: {
-    address?: string | null
-    name?: string
-    rotate?: boolean
-    scope?: DeviceScope
-    // Persist local-only policy on grants so reconnect cannot expose every interface; other callers default to network reach.
-    reach?: RuntimePairingReach
-    // Grant administrative permissions only at pairing, never as later device upgrades.
-    grants?: readonly RuntimeDeviceGrant[]
-    // Desktop UI only; absent keeps headless offers valid until scanned.
-    offerTtlMs?: number
-    // The paired client whose terminal asked; revoking it revokes the offer and whoever paired with it.
-    createdByDeviceId?: string
-    // Pre-allocated id for automatic Relay offers whose invite mints before persisting to ceruden-devices.json.
-    deviceId?: string
-  }):
-    | PairingOfferUnavailable
-    | {
-        available: true
-        pairingUrl: string
-        endpoint: string
-        deviceId: string
-        webClientUrl: string | null
-        offerExpiresAt: number | null
-      } {
+  createPairingOffer(args: CreatePairingOfferArgs): CreatePairingOfferResult {
     const prerequisites = this.validatePairingOfferPrerequisites(args)
     if (!prerequisites.available) {
       return prerequisites
     }
     const { endpoint, publicKeyB64, deviceRegistry } = prerequisites
+    const endpoints = resolveFallbackPairingEndpoints(
+      this.getWebSocketEndpoint(),
+      endpoint,
+      args.fallbackAddresses
+    )
     const deviceName = args.name ?? `CLI ${new Date().toLocaleDateString()}`
     const scope = args.scope ?? 'runtime'
     let device: TokenDeviceEntry
@@ -298,6 +278,7 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
     const pairingUrl = encodePairingOffer({
       v: PAIRING_OFFER_VERSION,
       endpoint,
+      ...(endpoints ? { endpoints } : {}),
       deviceToken: device.token,
       publicKeyB64,
       pairedDeviceId: device.deviceId,
@@ -308,6 +289,7 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
       available: true,
       pairingUrl,
       endpoint,
+      ...(endpoints ? { endpoints } : {}),
       deviceId: device.deviceId,
       webClientUrl:
         this.webClientRoot && scope === 'runtime' ? createWebClientUrl(endpoint, pairingUrl) : null,

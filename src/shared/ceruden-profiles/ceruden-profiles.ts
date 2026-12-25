@@ -65,6 +65,8 @@ export type CerudenProfileAuthStatus = {
   managedGate?: CerudenManagedAuthGateState
   credentialError?: string
   setupMessage?: string
+  /** The account-free relay is configured: phones can pair over Relay without signing in. */
+  relayWithoutSignIn?: boolean
 }
 
 export type CerudenProfileSummary = {

@@ -508,7 +508,8 @@
     },
     "pairing": {
       "connectTimedOut": "Your computer didn’t answer in {{seconds}} seconds.",
-      "codeExpired": "This code expired or was already used. Show a new one on your computer."
+      "codeExpired": "This code expired or was already used. Show a new one on your computer.",
+      "turnOnTailscale": "Turn on Tailscale on this phone, or connect to the same Wi-Fi as your computer."
     }
   },
   "appMove": {
@@ -1425,7 +1426,12 @@
       "connectFailed": "Can't connect",
       "reconnecting": "Reconnecting…",
       "connecting": "Connecting…",
-      "labelWithHint": "{{label}}, {{hint}}"
+      "labelWithHint": "{{label}}, {{hint}}",
+      "turnOnTailscale": "Turn on Tailscale on this phone",
+      "lastSeenJustNow": "Last seen just now (asleep or offline)",
+      "lastSeenMinutes": "Last seen {{count}} min ago (asleep or offline)",
+      "lastSeenHours": "Last seen {{count}} hr ago (asleep or offline)",
+      "lastSeenDays": "Last seen {{count}}d ago (asleep or offline)"
     },
     "hostEndpoint": {
       "addressRequired": "Enter an address.",
@@ -1437,10 +1443,12 @@
       "hostnameRequired": "Missing hostname."
     },
     "connectionPathLabel": {
-      "directTailscale": "Direct · Tailscale",
-      "directLan": "Direct · LAN",
-      "directViaTailscale": "Direct via Tailscale",
-      "directViaLan": "Direct via LAN"
+      "directTailscale": "Tailscale",
+      "directLan": "Home network",
+      "directViaTailscale": "Connected via Tailscale",
+      "directViaLan": "Connected on Home network",
+      "relay": "Relay",
+      "viaRelay": "Connected via Relay"
     },
     "pairConfirmState": {
       "missingCode": "Missing pairing code",
@@ -2226,7 +2234,8 @@
     "hostOfflineBanner": {
       "offline": "Can’t reach {{host}}",
       "reconnecting": "Reconnecting to {{host}}…",
-      "asOf": "As of {{time}}"
+      "asOf": "As of {{time}}",
+      "lastSeenOffline": "Last seen {{time}} (asleep or offline)"
     },
     "offlineAsOfTime": {
       "yesterday": "yesterday, {{time}}"
@@ -7510,6 +7519,26 @@
             "what": "Bot failure patterns and eval checks"
           }
         }
+      },
+      "chief-of-staff": {
+        "name": "Chief of staff",
+        "line": "Delegates work to your other bots and brings back one quiet digest.",
+        "firstChat": "Checks your other bots, open workspaces and waiting approvals, then agrees on what to delegate and when to interrupt you.",
+        "watches": "Your other bots, workspaces and waiting approvals",
+        "does": "Routes tasks to specialist bots and summarizes only what needs your decision.",
+        "reports": "Here, weekdays at 9 AM and 5 PM",
+        "example1": "2 approvals waiting: Bug triage wants to open a PR; Night watch finished 412 tests.",
+        "example2": "Routed the Safari tap issue to Bug triage; nothing else needs you.",
+        "schedules": {
+          "morning-brief": {
+            "when": "Weekdays at 9 AM",
+            "what": "Morning priorities and waiting decisions"
+          },
+          "end-of-day-digest": {
+            "when": "Weekdays at 5 PM",
+            "what": "End-of-day digest"
+          }
+        }
       }
     },
     "tidyUp": {
@@ -8069,10 +8098,12 @@
         "incident-timeline": "Keep a timestamped timeline, then draft a blameless write-up.",
         "workspace-hygiene": "When a workspace is done or abandoned, and what to check before removing it.",
         "design-review": "Review rendered UI against WCAG 2.2 AA and UX checks with tight screenshot budgets.",
-        "agent-tuning": "Diagnose bot failures from runs and evals; fix instructions and docs before code."
+        "agent-tuning": "Diagnose bot failures from runs and evals; fix instructions and docs before code.",
+        "chief-of-staff": "Route tasks to specialist bots, batch finished work and surface only decisions that need you."
       },
       "designReview": "design-review",
-      "agentTuning": "agent-tuning"
+      "agentTuning": "agent-tuning",
+      "chiefOfStaff": "chief-of-staff"
     },
     "waits": {
       "cancel": "Cancel",

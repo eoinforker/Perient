@@ -260,7 +260,8 @@
     },
     "pairing": {
       "connectTimedOut": "Seu computador não respondeu em {{seconds}} segundos.",
-      "codeExpired": "Este código expirou ou já foi usado. Mostre um novo no seu computador."
+      "codeExpired": "Este código expirou ou já foi usado. Mostre um novo no seu computador.",
+      "turnOnTailscale": "Ative o Tailscale neste telefone ou conecte-se ao mesmo Wi-Fi do seu computador."
     }
   },
   "appMove": {
@@ -2573,13 +2574,16 @@
       "relayUnreachable": "Não foi possível acessar o Relay",
       "signInDetail": "Entre no Ceruden no seu desktop para se reconectar",
       "signInRequired": "Login necessário em {{host}}",
-      "tailscaleHint": "verifique o Tailscale"
+      "tailscaleHint": "verifique o Tailscale",
+      "turnOnTailscale": "Ative o Tailscale neste telefone"
     },
     "connectionPathLabel": {
-      "directLan": "Direta · LAN",
-      "directTailscale": "Direta · Tailscale",
-      "directViaLan": "Direta via LAN",
-      "directViaTailscale": "Direta via Tailscale"
+      "directLan": "Rede doméstica",
+      "directTailscale": "Tailscale",
+      "directViaLan": "Conectado na rede doméstica",
+      "directViaTailscale": "Conectado via Tailscale",
+      "relay": "Relay",
+      "viaRelay": "Conectado via Relay"
     },
     "hostEndpoint": {
       "addressRequired": "Digite o endereço de um host.",
@@ -8171,6 +8175,26 @@
         "planning": "Planejamento e docs",
         "ops": "Operações",
         "personal": "Assistente pessoal"
+      },
+      "chief-of-staff": {
+        "name": "Chefe de gabinete",
+        "line": "Delega tarefas aos seus outros bots e traz um único resumo tranquilo.",
+        "firstChat": "Verifica seus outros bots, espaços de trabalho abertos e aprovações pendentes, e combina o que delegar e quando interromper você.",
+        "watches": "Seus outros bots, espaços de trabalho e aprovações pendentes",
+        "does": "Encaminha tarefas para bots especialistas e resume apenas o que precisa da sua decisão.",
+        "reports": "Aqui, dias úteis às 9h e às 17h",
+        "example1": "2 aprovações pendentes: Bug triage quer abrir um PR; Night watch concluiu 412 testes.",
+        "example2": "Encaminhei o problema de toque no Safari para Bug triage; nada mais precisa de você.",
+        "schedules": {
+          "morning-brief": {
+            "when": "Dias úteis às 9h",
+            "what": "Prioridades da manhã e decisões pendentes"
+          },
+          "end-of-day-digest": {
+            "when": "Dias úteis às 17h",
+            "what": "Resumo do fim do dia"
+          }
+        }
       }
     },
     "tidyUp": {
@@ -9595,8 +9619,10 @@
         "status-brief": "Alterado, bloqueado, precisa de uma decisão: um briefing em menos de dez linhas.",
         "spec-format": "Uma especificação de uma página: problema, decisão, escopo e perguntas em aberto.",
         "incident-timeline": "Mantenha uma linha do tempo com horários e depois redija um relatório pós-incidente sem atribuição de culpa.",
-        "workspace-hygiene": "Quando um espaço de trabalho está concluído ou abandonado, e o que verificar antes de removê-lo."
-      }
+        "workspace-hygiene": "Quando um espaço de trabalho está concluído ou abandonado, e o que verificar antes de removê-lo.",
+        "chief-of-staff": "Encaminhe tarefas a bots especialistas, agrupe o trabalho concluído e destaque apenas decisões que precisam de você."
+      },
+      "chiefOfStaff": "Coordenação de bots"
     },
     "host": {
       "errors": {

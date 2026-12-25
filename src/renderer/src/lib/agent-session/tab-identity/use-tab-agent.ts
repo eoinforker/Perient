@@ -61,12 +61,20 @@ function createTabHookAgentResolver(): (
 /** Resolve pane identity, separate from activity, without foreground probes: live focused hook → process (normalized to owner group) → reuse/hookless title → completed focused identity → sleeping session → launch → sibling fallback. Native OpenCode titles cannot displace durable ownership; local OSC 133;D suppresses exited idle identity. */
 export function useTabAgent(tab: TerminalTab): TerminalAgent | null {
   const [resolveHookAgents] = useState(createTabHookAgentResolver)
-  const focusedHookAgent = useAppStore((s) => resolveHookAgents(s, tab.id).focused)
-  const siblingHookAgent = useAppStore((s) => resolveHookAgents(s, tab.id).sibling)
-  const focusedCompletedHookAgent = useAppStore(
+  const focusedHookAgent = useAppStoreFields(
+    ['agentStatusByPaneKey', 'terminalLayoutsByTabId'],
+    (s) => resolveHookAgents(s, tab.id).focused
+  )
+  const siblingHookAgent = useAppStoreFields(
+    ['agentStatusByPaneKey', 'terminalLayoutsByTabId'],
+    (s) => resolveHookAgents(s, tab.id).sibling
+  )
+  const focusedCompletedHookAgent = useAppStoreFields(
+    ['agentStatusByPaneKey', 'terminalLayoutsByTabId'],
     (s) => resolveHookAgents(s, tab.id).focusedCompleted
   )
-  const siblingCompletedHookAgent = useAppStore(
+  const siblingCompletedHookAgent = useAppStoreFields(
+    ['agentStatusByPaneKey', 'terminalLayoutsByTabId'],
     (s) => resolveHookAgents(s, tab.id).siblingCompleted
   )
   const hasCompletedHook = focusedCompletedHookAgent !== null

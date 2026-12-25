@@ -43,7 +43,8 @@ export const BOT_TEMPLATE_SKILLS = [
   'incident-timeline',
   'workspace-hygiene',
   'design-review',
-  'agent-tuning'
+  'agent-tuning',
+  'chief-of-staff'
 ] as const
 export type BotTemplateSkill = (typeof BOT_TEMPLATE_SKILLS)[number]
 

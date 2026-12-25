@@ -50,14 +50,17 @@
           <h1>Sessions and restore</h1>
           <div class="lead"><p>Close Ceruden and your agents keep working. Open it again and everything is where you left it.</p>
 </div>
+<h2 id="stay-awake-while-agents-work">Stay awake while agents work</h2>
+<p>By default, Ceruden keeps your laptop awake while any agent is actively running, then lets it sleep normally as soon as your agents are idle. You can change this under <strong>Settings → General → Keep computer awake</strong>.</p>
 <h2 id="what-comes-back">What comes back</h2>
 <ul>
 <li>Your workspaces, tabs and splits.</li>
 <li>What each terminal printed, including while Ceruden was closed.</li>
 <li>Agents that were running. A small background process keeps them alive when the window closes.</li>
 </ul>
-<h2 id="what-doesn-39-t">What doesn&#39;t</h2>
-<p>Restarting your computer stops every agent. Your layout and the last output come back, and most agents can pick up the conversation again.</p>
+<h2 id="surviving-a-computer-restart">Surviving a computer restart</h2>
+<p>Turn on <strong>Launch at login</strong> (or install the headless service with <code>ceru serve --install-service</code> on macOS, Linux or Windows) and Ceruden saves an atomic restart manifest before shutdown. When your machine comes back up, Ceruden launches automatically, resumes the agents that were active, and sends a summary notification to your paired phone.</p>
+<p>Without auto-start enabled, your layout and last terminal output still come back when you open Ceruden, and most agents can pick up the conversation again.</p>
 <h2 id="find-an-old-conversation">Find an old conversation</h2>
 <p>Open <strong>Agent Session History</strong> to search past sessions across agents. Resume one in a new tab, or read it without starting anything.</p>
 <h2 id="let-idle-agents-sleep">Let idle agents sleep</h2>
@@ -67,7 +70,7 @@
           <p class="edit"><a href="https://github.com/eoinforker/ceruden/edit/main/cloud/apps/web/source" target="_blank" rel="noopener">Suggest a change</a><a href="https://github.com/eoinforker/ceruden/issues" target="_blank" rel="noopener">Report a problem</a></p>
         </article>
       </main>
-      <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-comes-back">What comes back</a><a href="#what-doesn-39-t">What doesn't</a><a href="#find-an-old-conversation">Find an old conversation</a><a href="#let-idle-agents-sleep">Let idle agents sleep</a></nav>
+      <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#stay-awake-while-agents-work">Stay awake while agents work</a><a href="#what-comes-back">What comes back</a><a href="#surviving-a-computer-restart">Surviving a computer restart</a><a href="#find-an-old-conversation">Find an old conversation</a><a href="#let-idle-agents-sleep">Let idle agents sleep</a></nav>
     </div>
     <dialog class="search" data-search aria-label="Search the docs"><form method="dialog"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" /></label><button value="close">Esc</button></form><div class="hits" role="listbox" aria-label="Results"></div></dialog>
 

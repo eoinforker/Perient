@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { loadSsh2 } from '../ssh/authentication/ssh2-module-load'
 import { stageCredentialFile } from '../credentials/credential-file-io'
 import {
+  NEW_INSTALL_CLOUD_COMPUTER_PROVIDER,
   parseCloudComputerPreferences,
   type CloudComputerPreferences
 } from '../../shared/cloud-computer/cloud-computer'
@@ -13,10 +14,16 @@ const DIRECTORY = 'cloud-computer'
 
 export async function readCloudComputerPreferences(
   userDataPath: string
-): Promise<CloudComputerPreferences> {
+): Promise<Required<CloudComputerPreferences>> {
   const text = await readTextIfPresent(join(userDataPath, DIRECTORY, 'preferences.json'))
+  if (text === null) {
+    const legacyBoatKey = await readTextIfPresent(join(userDataPath, 'boat-api-key.enc'))
+    return parseCloudComputerPreferences(
+      legacyBoatKey === null ? { provider: NEW_INSTALL_CLOUD_COMPUTER_PROVIDER } : null
+    )
+  }
   try {
-    return parseCloudComputerPreferences(text === null ? null : JSON.parse(text))
+    return parseCloudComputerPreferences(JSON.parse(text))
   } catch {
     return parseCloudComputerPreferences(null)
   }

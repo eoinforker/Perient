@@ -12,10 +12,12 @@ export function directHost(
   name: string,
   lastConnected: number
 ): HostProfile {
+  const endpoints = offer.endpoints && offer.endpoints.length > 1 ? offer.endpoints : undefined
   return {
     id: hostId,
     name,
     endpoint: offer.endpoint,
+    ...(endpoints ? { endpoints } : {}),
     deviceToken: offer.deviceToken,
     publicKeyB64: offer.publicKeyB64,
     lastConnected
@@ -43,5 +45,41 @@ export function assertCommittedInstall(
     JSON.stringify(status.result) !== JSON.stringify(installed)
   ) {
     throw new Error('relay credential install was not authoritatively reconciled')
+  }
+}
+
+export function applyWinningDirectEndpoint(
+  offer: PairingOffer,
+  winner: { path: 'direct' | 'relay'; endpoint?: string }
+): PairingOffer {
+  if (winner.path !== 'direct' || !winner.endpoint || winner.endpoint === offer.endpoint) {
+    return offer
+  }
+  return {
+    ...offer,
+    endpoint: winner.endpoint,
+    endpoints: offer.endpoints ?? [winner.endpoint, offer.endpoint]
+  }
+}
+
+export function applyJournalPairingWinner(
+  journal: MobileRelayPairingJournal,
+  effectiveOffer: PairingOffer,
+  winnerPath: 'direct' | 'relay'
+): MobileRelayPairingJournal {
+  return {
+    ...journal,
+    metadata: {
+      ...journal.metadata,
+      host: {
+        ...journal.metadata.host,
+        endpoint: effectiveOffer.endpoint,
+        ...(effectiveOffer.endpoints && effectiveOffer.endpoints.length > 1
+          ? { endpoints: effectiveOffer.endpoints }
+          : {})
+      },
+      winner: winnerPath,
+      authorizationMode: winnerPath === 'direct' ? 'authenticated-direct' : 'relay-basis'
+    }
   }
 }

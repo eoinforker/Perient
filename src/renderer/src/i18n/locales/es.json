@@ -1508,7 +1508,8 @@
       "signInFailedDetail": "Tu navegador la abrió de todos modos. Inicia sesión allí para continuar."
     },
     "mobile": {
-      "teamDisabledRelay": "Tu equipo desactivó Ceruden Relay. Usa LAN."
+      "teamDisabledRelay": "Tu equipo desactivó Ceruden Relay. Usa LAN.",
+      "anywhereNoSignInDescription": "El teléfono puede estar en datos móviles o cualquier Wi‑Fi. No hace falta iniciar sesión."
     },
     "computerUse": {
       "teamDisabled": "Tu equipo desactivó Computer Use."
@@ -32504,6 +32505,26 @@
             "what": "Patrones de fallos de bots y comprobaciones de evals"
           }
         }
+      },
+      "chief-of-staff": {
+        "name": "Jefe de gabinete",
+        "line": "Delega trabajo a tus otros bots y te trae un solo resumen tranquilo.",
+        "firstChat": "Revisa tus otros bots, espacios de trabajo abiertos y aprobaciones pendientes, y acuerda contigo qué delegar y cuándo interrumpirte.",
+        "watches": "Tus otros bots, espacios de trabajo y aprobaciones pendientes",
+        "does": "Dirige tareas a bots especialistas y resume solo lo que necesita tu decisión.",
+        "reports": "Aquí, de lunes a viernes a las 9:00 y a las 17:00",
+        "example1": "2 aprobaciones pendientes: Bug triage quiere abrir un PR; Night watch terminó 412 pruebas.",
+        "example2": "Se derivó el fallo de toque en Safari a Bug triage; nada más te necesita.",
+        "schedules": {
+          "morning-brief": {
+            "when": "De lunes a viernes a las 9:00",
+            "what": "Prioridades de la mañana y decisiones pendientes"
+          },
+          "end-of-day-digest": {
+            "when": "De lunes a viernes a las 17:00",
+            "what": "Resumen del final del día"
+          }
+        }
       }
     },
     "options": {
@@ -34829,10 +34850,12 @@
         "incident-timeline": "Registra la hora de cada evento y redacta un informe sin buscar culpables.",
         "workspace-hygiene": "Cómo saber si un espacio de trabajo está terminado o abandonado y qué comprobar antes de eliminarlo.",
         "design-review": "Revisa la UI renderizada según WCAG 2.2 AA y comprobaciones de UX con un presupuesto ajustado de capturas.",
-        "agent-tuning": "Diagnostica fallos de bots a partir de ejecuciones y evals; corrige instrucciones y documentación antes que código."
+        "agent-tuning": "Diagnostica fallos de bots a partir de ejecuciones y evals; corrige instrucciones y documentación antes que código.",
+        "chief-of-staff": "Dirige tareas a bots especialistas, agrupa el trabajo terminado y muestra solo las decisiones que te necesitan."
       },
       "designReview": "design-review",
-      "agentTuning": "agent-tuning"
+      "agentTuning": "agent-tuning",
+      "chiefOfStaff": "Coordinación de bots"
     },
     "google": {
       "turnOn": {
@@ -37362,12 +37385,10 @@
     },
     "key": {
       "label": "Clave de Boat",
-      "placeholder": "Pega tu clave de Boat",
       "checking": "Comprobando…",
       "replace": "Reemplazar clave",
       "add": "Agregar clave",
       "cancel": "Cancelar",
-      "savedDescription": "Guardada en este equipo, termina en {{hint}}. Boat te factura directamente.",
       "unreadable": "Tu clave guardada no se puede leer en este equipo. Pégala de nuevo.",
       "change": "Cambiar",
       "remove": "Quitar"
@@ -37377,8 +37398,7 @@
       "default": "Mediano",
       "large": "Grande",
       "xlarge": "Extragrande",
-      "label": "Tamaño",
-      "withPlan": "{{summary}}. Requiere el plan de ${{plan}} de Boat."
+      "label": "Tamaño"
     },
     "stop": {
       "label": "Suspender después de",
@@ -37387,7 +37407,6 @@
     },
     "name": "Equipo en la nube",
     "sizeSummary": "{{cores}} núcleos, {{memory}} GB, ${{price}} por hora",
-    "needsKey": "Agrega una clave de Boat para usar uno",
     "needsRemote": "Un equipo en la nube necesita un proyecto con un remoto de Git, como GitHub. Agrega uno e inténtalo de nuevo en unos minutos.",
     "github": {
       "label": "Iniciar sesión en GitHub",

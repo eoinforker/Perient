@@ -253,7 +253,8 @@
     },
     "pairing": {
       "connectTimedOut": "{{seconds}} 秒以内にコンピュータから応答がありませんでした。",
-      "codeExpired": "このコードは期限切れか、すでに使用されています。コンピュータで新たにコードを表示してください。"
+      "codeExpired": "このコードは期限切れか、すでに使用されています。コンピュータで新たにコードを表示してください。",
+      "turnOnTailscale": "この端末でTailscaleをオンにするか、コンピューターと同じWi-Fiに接続してください。"
     }
   },
   "appMove": {
@@ -2501,13 +2502,16 @@
       "relayUnreachable": "リレーに接続できません",
       "signInDetail": "再接続するには、デスクトップで Ceruden にサインインしてください。",
       "signInRequired": "{{host}} でサインインが必要です",
-      "tailscaleHint": "Tailscale を確認"
+      "tailscaleHint": "Tailscale を確認",
+      "turnOnTailscale": "この端末でTailscaleをオンにしてください"
     },
     "connectionPathLabel": {
-      "directLan": "直接接続 · LAN",
-      "directTailscale": "直接接続 · Tailscale",
-      "directViaLan": "LAN 経由で直接接続",
-      "directViaTailscale": "Tailscale 経由で直接接続"
+      "directLan": "ホームネットワーク",
+      "directTailscale": "Tailscale",
+      "directViaLan": "ホームネットワークに接続中",
+      "directViaTailscale": "Tailscale経由で接続中",
+      "relay": "リレー",
+      "viaRelay": "リレー経由で接続中"
     },
     "hostEndpoint": {
       "addressRequired": "ホストのアドレスを入力してください。",
@@ -7978,6 +7982,26 @@
         "planning": "計画とドキュメント",
         "ops": "運用",
         "personal": "パーソナルアシスタント"
+      },
+      "chief-of-staff": {
+        "name": "チーフオブスタッフ",
+        "line": "他のボットに作業を振り分け、静かな要約を 1 つにまとめて届けます。",
+        "firstChat": "他のボット、開いているワークスペース、承認待ちを確認し、何を任せていつ声をかけるかをすり合わせます。",
+        "watches": "他のボット、ワークスペース、承認待ち",
+        "does": "専門ボットにタスクを振り分け、判断が必要なことだけを要約します。",
+        "reports": "ここへ、平日の午前 9 時と午後 5 時",
+        "example1": "承認待ち 2 件: Bug triage が PR 作成を待っています。Night watch はテスト 412 件を完了しました。",
+        "example2": "Safari のタップ不具合は Bug triage に振り分けました。他に対応が必要な項目はありません。",
+        "schedules": {
+          "morning-brief": {
+            "when": "平日の午前 9 時",
+            "what": "朝の優先事項と承認待ち"
+          },
+          "end-of-day-digest": {
+            "when": "平日の午後 5 時",
+            "what": "終業時のまとめ"
+          }
+        }
       }
     },
     "tidyUp": {
@@ -9387,8 +9411,10 @@
         "status-brief": "変更点、進行を妨げている問題、判断が必要な事項を 10 行未満でまとめます。",
         "spec-format": "課題、決定事項、対象範囲、未解決の疑問点を 1 ページにまとめます。",
         "incident-timeline": "時刻付きで経過を記録し、個人の責任を追及しない報告書を下書きします。",
-        "workspace-hygiene": "作業の完了や放置を見分ける基準と、ワークスペースを削除する前の確認事項です。"
-      }
+        "workspace-hygiene": "作業の完了や放置を見分ける基準と、ワークスペースを削除する前の確認事項です。",
+        "chief-of-staff": "専門ボットへタスクを振り分け、完了した作業をまとめて、判断が必要な事項だけを伝えます。"
+      },
+      "chiefOfStaff": "ボット統括"
     },
     "host": {
       "errors": {

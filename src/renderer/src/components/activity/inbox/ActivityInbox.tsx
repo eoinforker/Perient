@@ -13,15 +13,10 @@ import React, {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { useAppStore } from '@/store'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { selectBotsEnabled } from '@/lib/bots-enabled'
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { selectSidebarLineageParentIdentities } from '@/store/slices/worktrees/metadata/cross-store-lineage-parents'
-import {
-  selectDetectedWorktreesByRepo,
-  selectFolderWorkspaces,
-  selectWorktreesByRepo
-} from '@/store/workspaces/catalog/workspace-record-fields'
 import { useTranslate } from '@/i18n/use-translate'
 import { readBots, subscribeToBotChanges } from '@/lib/bot-catalog-snapshot'
 import { botRefKey } from '@/lib/bot-hosts'
@@ -92,7 +87,7 @@ export default function ActivityInbox({
   const t = useTranslate()
   const { storeData, allThreads } = useAllAgentPaneThreads({ inbox: true })
   const allBots = useSyncExternalStore(subscribeToBotChanges, readBots)
-  const botsEnabled = useAppStore(selectBotsEnabled)
+  const botsEnabled = useAppStoreFields(['settings', 'cerudenProfileAuthStatus'], selectBotsEnabled)
   const bots = botsEnabled ? allBots : NO_BOTS
   const sources = useActivityInboxBotSources()
   const seenVersion = useSyncExternalStore(subscribeBotItemsSeen, readBotItemsSeenVersion)
@@ -124,9 +119,9 @@ export default function ActivityInbox({
   const lineage = useAppStoreWithHostStatuses((s, statuses) =>
     selectSidebarLineageParentIdentities(s, statuses)
   )
-  const folders = useAppStore(selectFolderWorkspaces)
-  const worktreeRows = useAppStore(selectWorktreesByRepo)
-  const detectedRows = useAppStore(selectDetectedWorktreesByRepo)
+  const folders = useAppStoreKey('folderWorkspaces')
+  const worktreeRows = useAppStoreKey('worktreesByRepo')
+  const detectedRows = useAppStoreKey('detectedWorktreesByRepo')
   // One status change rebuilds one entry: unchanged threads keep their object, and so their cached entry.
   const agentEntryCache = useMemo<AgentEntryCache>(
     () => recomputeOn([bots, lineage, folders, worktreeRows, detectedRows], () => new WeakMap()),

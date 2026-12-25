@@ -2,11 +2,11 @@ import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import { SERVE_LAUNCHD_LABEL_PREFIX } from '../../../../shared/remote-runtime/serve-supervisor/serve-bundle-coordination'
 
-export type ServeServiceManager = 'launchd' | 'systemd'
+export type ServeServiceManager = 'launchd' | 'systemd' | 'task-scheduler'
 
 export type ServeServiceSpec = {
   manager: ServeServiceManager
-  /** launchd label or systemd unit name (with `.service`). */
+  /** launchd label, systemd unit name (with `.service`), or Windows Task Scheduler task name. */
   name: string
   unitPath: string
   logPath: string | null
@@ -35,11 +35,12 @@ export function serveServiceArgs(
   input: Pick<
     ServeServiceInput,
     'port' | 'bind' | 'pairingAddress' | 'allowPublic' | 'refusePublic'
-  >
+  >,
+  options: { supervise?: boolean } = {}
 ): string[] {
   return [
     'serve',
-    '--supervise',
+    ...(options.supervise === false ? [] : ['--supervise']),
     '--no-pairing',
     ...(input.port ? ['--port', input.port] : []),
     ...(input.bind ? ['--bind', input.bind] : []),
@@ -56,7 +57,16 @@ function profileSuffix(input: ServeServiceInput): string {
 }
 
 export function resolveServeServiceManager(platform: NodeJS.Platform): ServeServiceManager | null {
-  return platform === 'darwin' ? 'launchd' : platform === 'linux' ? 'systemd' : null
+  if (platform === 'darwin') {
+    return 'launchd'
+  }
+  if (platform === 'linux') {
+    return 'systemd'
+  }
+  if (platform === 'win32') {
+    return 'task-scheduler'
+  }
+  return null
 }
 
 export function renderServeService(input: ServeServiceInput): ServeServiceSpec {
@@ -70,7 +80,10 @@ export function renderServeService(input: ServeServiceInput): ServeServiceSpec {
     PATH: input.path,
     CERUDEN_USER_DATA_PATH: input.userDataPath
   }
-  const argv = [input.command, ...serveServiceArgs(input)]
+  const argv = [
+    input.command,
+    ...serveServiceArgs(input, { supervise: manager !== 'task-scheduler' })
+  ]
   if (manager === 'launchd') {
     const name = suffix ? `${SERVE_LAUNCHD_LABEL_PREFIX}.${suffix}` : SERVE_LAUNCHD_LABEL_PREFIX
     const logPath = join(input.homeDir, 'Library', 'Logs', 'Ceruden', `${name}.log`)
@@ -80,6 +93,17 @@ export function renderServeService(input: ServeServiceInput): ServeServiceSpec {
       unitPath: join(input.homeDir, 'Library', 'LaunchAgents', `${name}.plist`),
       logPath,
       content: renderLaunchAgent(name, argv, env, logPath)
+    }
+  }
+  if (manager === 'task-scheduler') {
+    const name = suffix ? `CerudenServe-${suffix}` : 'CerudenServe'
+    const unitPath = join(input.homeDir, 'AppData', 'Roaming', 'Ceruden', 'services', `${name}.xml`)
+    return {
+      manager,
+      name,
+      unitPath,
+      logPath: null,
+      content: renderWindowsTaskSchedulerXml(name, input.command, argv.slice(1))
     }
   }
   const name = suffix ? `ceruden-serve-${suffix}.service` : 'ceruden-serve.service'
@@ -176,5 +200,52 @@ TasksMax=infinity
 
 [Install]
 WantedBy=default.target
+`
+}
+
+function windowsQuoteArg(value: string): string {
+  return /[\s"]/u.test(value) ? `"${value.replace(/"/g, '\\"')}"` : value
+}
+
+function renderWindowsTaskSchedulerXml(taskName: string, command: string, args: string[]): string {
+  const argumentsLine = args.map(windowsQuoteArg).join(' ')
+  return `<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>Ceruden background runtime server (${xml(taskName)})</Description>
+  </RegistrationInfo>
+  <Triggers>
+    <LogonTrigger>
+      <Enabled>true</Enabled>
+    </LogonTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Author">
+      <LogonType>InteractiveToken</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <AllowHardTerminate>true</AllowHardTerminate>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
+    <RestartOnFailure>
+      <Interval>PT1M</Interval>
+      <Count>3</Count>
+    </RestartOnFailure>
+    <Enabled>true</Enabled>
+    <Hidden>true</Hidden>
+    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>${xml(command)}</Command>
+      <Arguments>${xml(argumentsLine)}</Arguments>
+    </Exec>
+  </Actions>
+</Task>
 `
 }

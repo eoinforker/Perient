@@ -1,6 +1,12 @@
 // Joins what the provider is running with what this install knows, so no paid computer goes unseen.
-import type { CloudComputer, CloudComputerState } from '../../shared/cloud-computer/cloud-computer'
-import { isCloudComputerRecipe } from '../../shared/cloud-computer/cloud-computer'
+import {
+  DEFAULT_CLOUD_COMPUTER_PROVIDER,
+  isCloudComputerProvider,
+  isCloudComputerRecipe,
+  type CloudComputer,
+  type CloudComputerProvider,
+  type CloudComputerState
+} from '../../shared/cloud-computer/cloud-computer'
 import type { EphemeralVmRuntimeRecord } from '../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtimes'
 import { readUserData } from './boat-recipe-values'
 import type { ProviderComputer } from './cloud-computer-account'
@@ -17,16 +23,24 @@ export function joinCloudComputers(
   const matched = new Set<string>()
   const known = records.map((record) => {
     const machineId = readUserData(record.recipeResult, 'sandboxId')
+    const rawProvider = readUserData(record.recipeResult, 'provider')
+    const recordProvider: CloudComputerProvider = isCloudComputerProvider(rawProvider)
+      ? rawProvider
+      : DEFAULT_CLOUD_COMPUTER_PROVIDER
     const computer = found?.find(
-      ({ id, instanceId }) => id === machineId || instanceId === record.id
+      ({ id, instanceId, provider }) =>
+        (provider ?? DEFAULT_CLOUD_COMPUTER_PROVIDER) === recordProvider &&
+        (id === machineId || instanceId === record.id)
     )
     if (computer) {
-      matched.add(computer.id)
+      matched.add(`${computer.provider ?? DEFAULT_CLOUD_COMPUTER_PROVIDER}:${computer.id}`)
     }
-    return fromRecord(record, computer, machineId, found !== null)
+    return fromRecord(record, computer, machineId, recordProvider, found !== null)
   })
   const unknown = (found ?? [])
-    .filter(({ id }) => !matched.has(id))
+    .filter(
+      ({ id, provider }) => !matched.has(`${provider ?? DEFAULT_CLOUD_COMPUTER_PROVIDER}:${id}`)
+    )
     .map((computer): CloudComputer => ({
       ...providerFields(computer),
       runtimeId: null,
@@ -41,11 +55,13 @@ function fromRecord(
   record: EphemeralVmRuntimeRecord,
   computer: ProviderComputer | undefined,
   machineId: string | null,
+  provider: CloudComputerProvider,
   asked: boolean
 ): CloudComputer {
   const base: Omit<CloudComputer, 'state'> = computer
     ? providerFields(computer)
     : {
+        provider,
         machineId,
         name: null,
         size: null,
@@ -53,6 +69,7 @@ function fromRecord(
         sleepsAt: null,
         filesKeptUntil: null,
         monthDollars: null,
+        previewUrl: null,
         runtimeId: null,
         workspaceId: null,
         fromElsewhere: false,
@@ -60,6 +77,7 @@ function fromRecord(
       }
   return {
     ...base,
+    provider: computer?.provider ?? provider,
     runtimeId: record.id,
     workspaceId: record.workspaceId ?? null,
     name: record.workspaceName ?? base.name,
@@ -89,8 +107,10 @@ function recordState(
 }
 
 function providerFields(computer: ProviderComputer): CloudComputer {
-  const { id, name, state, size, awakeSince, sleepsAt, filesKeptUntil, monthDollars } = computer
+  const { id, name, state, size, awakeSince, sleepsAt, filesKeptUntil, monthDollars, previewUrl } =
+    computer
   return {
+    provider: computer.provider ?? DEFAULT_CLOUD_COMPUTER_PROVIDER,
     machineId: id,
     runtimeId: null,
     workspaceId: null,
@@ -101,6 +121,7 @@ function providerFields(computer: ProviderComputer): CloudComputer {
     sleepsAt,
     filesKeptUntil,
     monthDollars,
+    previewUrl: previewUrl ?? null,
     fromElsewhere: false,
     failure: null
   }

@@ -106,6 +106,14 @@ const requestDesktopHandoff = createDesktopHandoff({
 function publishDeepLink(link: DeepLink): void {
   if (link.kind === 'skill-share') {
     sendToMainWindow('ui:openSkillShare', link.shareId)
+  } else if (link.kind === 'cloud-auth') {
+    state.deepLinks.consumeCloudAuth()
+    void import('./cloud-computer/ceruden-cloud-auth').then(
+      ({ completeCerudenCloudAuthDeepLink }) =>
+        completeCerudenCloudAuthDeepLink(link.link, { userDataDir: app.getPath('userData') }).then(
+          (res) => sendToMainWindow('cloudComputer:statusChanged', res)
+        )
+    )
   } else {
     // Only a doorbell: the renderer pulls the link, so it is delivered exactly once.
     sendToMainWindow('ui:botLinkPending')

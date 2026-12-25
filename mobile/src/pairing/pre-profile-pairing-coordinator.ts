@@ -28,7 +28,11 @@ import { resolvePairingInviteThroughDirector } from './mobile-relay-invite-direc
 import { createRecoveringPairingRelayCandidate } from './pairing-relay-candidate'
 import { createPairingRelayLogger } from '../diagnostics/connection/pairing-relay-log'
 import { redactSocketEndpoint } from '../diagnostics/connection/socket-event-debug'
-import { assertCommittedInstall } from './pairing-relay-host'
+import {
+  applyJournalPairingWinner,
+  applyWinningDirectEndpoint,
+  assertCommittedInstall
+} from './pairing-relay-host'
 import { recordHostDescriptorFromStatus } from '../host-descriptors/host-descriptor-recorder'
 import { exchangePairingTicket } from './pairing-ticket-exchange'
 import { registerFreshMobileDeviceKey } from './mobile-device-key-registration'
@@ -242,9 +246,10 @@ async function runPairing(
   onProgress()
   assertPairingActive(isDisposed)
 
+  const effectiveOffer = applyWinningDirectEndpoint(offer, winner)
   if (!journal) {
     return commitDirectPairingResult({
-      offer,
+      offer: effectiveOffer,
       hostId,
       hostName,
       now,
@@ -256,14 +261,7 @@ async function runPairing(
     })
   }
 
-  journal = {
-    ...journal,
-    metadata: {
-      ...journal.metadata,
-      winner: winner.path,
-      authorizationMode: winner.path === 'direct' ? 'authenticated-direct' : 'relay-basis'
-    }
-  }
+  journal = applyJournalPairingWinner(journal, effectiveOffer, winner.path)
   await dependencies.updateJournal(journal.metadata.journalId, () => journal!.metadata)
   const provision = await relayCredentialProvision.request(winner.client, {
     reqId: journal.metadata.installReqId,
@@ -277,7 +275,7 @@ async function runPairing(
     // Log the refusal code because LAN-only success otherwise hides why relay was unavailable.
     log('info', 'Relay: desktop will not serve relay pairing', provision.error.code)
     return commitDirectPairingResult({
-      offer,
+      offer: effectiveOffer,
       hostId,
       hostName,
       now,
@@ -301,7 +299,7 @@ async function runPairing(
   }
   assertPairingActive(isDisposed)
   return commitRelayPairingResult({
-    offer,
+    offer: effectiveOffer,
     hostId,
     journal,
     installed,

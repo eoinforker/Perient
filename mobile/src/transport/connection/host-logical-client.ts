@@ -5,7 +5,11 @@ import { connect } from '../rpc/direct-rpc-connect'
 import type { RpcClient } from '../rpc/rpc-client-contract'
 import { createStableLogicalRpcClient } from './stable-logical-rpc-client'
 import type { ConnectionLogSink } from '../../diagnostics/connection/connection-log-types'
-import type { HostProfile } from '../../host-catalog/host-profile'
+import {
+  hostDirectEndpoints,
+  hostHasTailscaleRoute,
+  type HostProfile
+} from '../../host-catalog/host-profile'
 import { directPathForEndpoint } from '../relay/mobile-direct-endpoint-probe'
 import { startMobileEndpointLifecycle } from './mobile-endpoint-lifecycle'
 import { watchHostRevocation } from './host-revocation-watch'
@@ -13,7 +17,6 @@ import {
   setHostPairingRefused,
   setHostReachesOffLan
 } from '../../host-descriptors/direct-pairing-installations'
-import { isTailscaleEndpoint } from '../../../../src/shared/remote-runtime/remote-runtime-tailscale-hint'
 import { createUndialableDirectClient, skipsDirectEndpoint } from './undialable-direct-endpoint'
 import { readvertiseOnPageChange } from './mobile-runtime-capability-negotiation'
 import { watchHostDeviceKeyMigration } from '../../pairing/mobile-host-device-key-migration'
@@ -24,12 +27,16 @@ export function openHostLogicalClient(
   onLog: ConnectionLogSink,
   options?: { previouslyConnected?: boolean }
 ): RpcClient {
+  const orderedDirectEndpoints = hostDirectEndpoints(host)
+  const initialDirectEndpoint = orderedDirectEndpoints[0] ?? host.endpoint
+  const initialHost =
+    initialDirectEndpoint === host.endpoint ? host : { ...host, endpoint: initialDirectEndpoint }
   // Keep app-visible RPC/subscription identity stable while replacing physical sockets.
   // Web runs no relay supervisor, so it must keep dialing whatever endpoint it has.
   const logical = createStableLogicalRpcClient(
-    Platform.OS !== 'web' && skipsDirectEndpoint(host)
+    Platform.OS !== 'web' && skipsDirectEndpoint(initialHost)
       ? createUndialableDirectClient()
-      : connect(host.endpoint, host.deviceToken, host.publicKeyB64, {
+      : connect(initialDirectEndpoint, host.deviceToken, host.publicKeyB64, {
           onLog,
           hostId: host.id,
           previouslyConnected: options?.previouslyConnected,
@@ -43,14 +50,14 @@ export function openHostLogicalClient(
                     deviceToken: host.deviceToken
                   })
         }),
-    directPathForEndpoint(host.endpoint)
+    directPathForEndpoint(initialDirectEndpoint)
   )
   if (Platform.OS === 'web') {
     return logical
   }
 
-  setHostReachesOffLan(host.id, host.relay !== undefined || isTailscaleEndpoint(host.endpoint))
-  const endpointLifecycle = startMobileEndpointLifecycle(logical, host, onLog)
+  setHostReachesOffLan(host.id, host.relay !== undefined || hostHasTailscaleRoute(host))
+  const endpointLifecycle = startMobileEndpointLifecycle(logical, initialHost, onLog)
   let wasBackgrounded = AppState.currentState === 'background'
   endpointLifecycle.setForeground(AppState.currentState === 'active', false)
   const appStateSubscription = AppState.addEventListener('change', (state) => {

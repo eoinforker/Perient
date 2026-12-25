@@ -2889,7 +2889,8 @@
       "signInFailedDetail": "Der Browser hat sie trotzdem geöffnet. Dort anmelden, um fortzufahren."
     },
     "mobile": {
-      "teamDisabledRelay": "Ceruden Relay ist vom Team ausgeschaltet. LAN verwenden."
+      "teamDisabledRelay": "Ceruden Relay ist vom Team ausgeschaltet. LAN verwenden.",
+      "anywhereNoSignInDescription": "Das Telefon kann im Mobilfunknetz oder in jedem WLAN sein. Keine Anmeldung nötig."
     },
     "computerUse": {
       "teamDisabled": "Computer Use ist vom Team ausgeschaltet."
@@ -31766,6 +31767,26 @@
             "what": "Fehlermuster der Bots und Eval-Prüfungen"
           }
         }
+      },
+      "chief-of-staff": {
+        "name": "Stabschef",
+        "line": "Delegiert Aufgaben an deine anderen Bots und bringt dir eine ruhige Zusammenfassung.",
+        "firstChat": "Prüft deine anderen Bots, offenen Arbeitsbereiche und wartenden Freigaben und klärt dann mit dir, was delegiert werden soll und wann du unterbrochen wirst.",
+        "watches": "Deine anderen Bots, Arbeitsbereiche und wartenden Freigaben",
+        "does": "Leitet Aufgaben an spezialisierte Bots weiter und fasst nur zusammen, was deine Entscheidung braucht.",
+        "reports": "Hier, werktags um 9 Uhr und 17 Uhr",
+        "example1": "2 Freigaben warten: Bug-Triage möchte einen PR öffnen; Nachtwache hat 412 Tests beendet.",
+        "example2": "Das Safari-Tipp-Problem wurde an Bug-Triage weitergeleitet; sonst braucht dich nichts.",
+        "schedules": {
+          "morning-brief": {
+            "when": "Werktags um 9 Uhr",
+            "what": "Morgenprioritäten und offene Entscheidungen"
+          },
+          "end-of-day-digest": {
+            "when": "Werktags um 17 Uhr",
+            "what": "Tagesabschlussbericht"
+          }
+        }
       }
     },
     "options": {
@@ -34076,10 +34097,12 @@
         "incident-timeline": "Halte Ereignisse mit Uhrzeit fest und entwirf danach einen Bericht ohne Schuldzuweisungen.",
         "workspace-hygiene": "Woran du abgeschlossene oder aufgegebene Arbeitsbereiche erkennst und was du vor dem Entfernen prüfst.",
         "design-review": "Gerenderte UI anhand von WCAG 2.2 AA und UX-Kriterien mit knappem Screenshot-Budget prüfen.",
-        "agent-tuning": "Bot-Fehler anhand von Läufen und Evals untersuchen; Anweisungen und Doku vor dem Code korrigieren."
+        "agent-tuning": "Bot-Fehler anhand von Läufen und Evals untersuchen; Anweisungen und Doku vor dem Code korrigieren.",
+        "chief-of-staff": "Leite Aufgaben an spezialisierte Bots weiter, bündele fertige Arbeit und melde nur Entscheidungen, die dich brauchen."
       },
       "designReview": "design-review",
-      "agentTuning": "agent-tuning"
+      "agentTuning": "agent-tuning",
+      "chiefOfStaff": "Stabschef-Koordination"
     },
     "google": {
       "turnOn": {
@@ -36712,12 +36735,10 @@
     },
     "key": {
       "label": "Boat-Schlüssel",
-      "placeholder": "Füge deinen Boat-Schlüssel ein",
       "checking": "Wird geprüft…",
       "replace": "Schlüssel ersetzen",
       "add": "Schlüssel hinzufügen",
       "cancel": "Abbrechen",
-      "savedDescription": "Auf diesem Computer gespeichert, endet auf {{hint}}. Boat rechnet direkt mit dir ab.",
       "unreadable": "Dein gespeicherter Schlüssel kann auf diesem Computer nicht gelesen werden. Füge ihn erneut ein.",
       "change": "Ändern",
       "remove": "Entfernen"
@@ -36727,8 +36748,7 @@
       "default": "Mittel",
       "large": "Groß",
       "xlarge": "Sehr groß",
-      "label": "Größe",
-      "withPlan": "{{summary}}. Erfordert den Boat-Tarif für ${{plan}}."
+      "label": "Größe"
     },
     "stop": {
       "label": "Ruhezustand nach",
@@ -36737,7 +36757,6 @@
     },
     "name": "Cloud-Computer",
     "sizeSummary": "{{cores}} Kerne, {{memory}} GB, ${{price}} pro Stunde",
-    "needsKey": "Füge einen Boat-Schlüssel hinzu, um einen zu nutzen",
     "needsRemote": "Ein Cloud-Computer braucht ein Projekt mit einem Git-Remote, zum Beispiel GitHub. Füge eines hinzu und versuche es in ein paar Minuten erneut.",
     "github": {
       "label": "Bei GitHub anmelden",

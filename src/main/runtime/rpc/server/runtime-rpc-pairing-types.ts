@@ -20,6 +20,8 @@ import type {
   RelayRevokeOutboxItem
 } from '../../mobile-cloud-relay/pairing/relay-revoke-outbox'
 import type { PairingOfferUnavailableReason } from '../../../../shared/remote-runtime/cerudend-distribution/cerudend-health-types'
+import type { DeviceScope } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
+import type { RuntimeDeviceGrant } from '../callers/rpc-method-permission'
 
 export const DEFAULT_WS_PORT = 6768
 
@@ -75,6 +77,7 @@ export type PairingOfferUnavailable = {
 
 export type MobilePairingOfferArgs = {
   address?: string | null
+  fallbackAddresses?: readonly string[]
   connectionMode?: MobilePairingConnectionMode
   name?: string
   rotate?: boolean
@@ -84,6 +87,36 @@ export type MobilePairingOfferArgs = {
   // 'as-bound': advertise only what the listener answers now and never widen it.
   exposure?: 'widen' | 'as-bound'
 }
+
+export type CreatePairingOfferArgs = {
+  address?: string | null
+  fallbackAddresses?: readonly string[]
+  name?: string
+  rotate?: boolean
+  scope?: DeviceScope
+  // Persist local-only policy on grants so reconnect cannot expose every interface; other callers default to network reach.
+  reach?: RuntimePairingReach
+  // Grant administrative permissions only at pairing, never as later device upgrades.
+  grants?: readonly RuntimeDeviceGrant[]
+  // Desktop UI only; absent keeps headless offers valid until scanned.
+  offerTtlMs?: number
+  // The paired client whose terminal asked; revoking it revokes the offer and whoever paired with it.
+  createdByDeviceId?: string
+  // Pre-allocated id for automatic Relay offers whose invite mints before persisting to ceruden-devices.json.
+  deviceId?: string
+}
+
+export type CreatePairingOfferResult =
+  | PairingOfferUnavailable
+  | {
+      available: true
+      pairingUrl: string
+      endpoint: string
+      endpoints?: string[]
+      deviceId: string
+      webClientUrl: string | null
+      offerExpiresAt: number | null
+    }
 
 export const RELAY_PAIRING_REQUEST_SUPERSEDED: PairingOfferUnavailable = {
   available: false,
@@ -100,6 +133,7 @@ export type MobilePairingOfferAvailable = {
   available: true
   pairingUrl: string
   endpoint: string
+  endpoints?: string[]
   deviceId: string
   webClientUrl: string | null
   /** Null when the offer stays valid until scanned. */

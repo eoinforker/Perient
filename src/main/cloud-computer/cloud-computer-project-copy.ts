@@ -3,7 +3,7 @@ import { mkdtemp, open, rm, stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gitExecFileAsync } from '../git/command-runner/git-exec-file'
-import type { BoatApiClient } from './boat-api-client'
+import type { CloudComputerExecClient } from './cloud-computer-exec-client'
 
 const PART_BYTES = 32 * 1024 * 1024
 const BUNDLE_TIMEOUT_MS = 30 * 60_000
@@ -139,7 +139,7 @@ if [ -n "$USER_EMAIL" ]; then git config --global user.email "$USER_EMAIL"; fi
 `
 
 export async function copyProjectToMachine(args: {
-  client: BoatApiClient
+  client: CloudComputerExecClient
   sandboxId: string
   bundle: ProjectBundle
   projectRoot: string

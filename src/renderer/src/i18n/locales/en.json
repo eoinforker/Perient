@@ -2874,7 +2874,8 @@
       "signInFailedDetail": "Your browser opened it anyway. Sign in there to continue."
     },
     "mobile": {
-      "teamDisabledRelay": "Ceruden Relay is turned off by your team. Use LAN."
+      "teamDisabledRelay": "Ceruden Relay is turned off by your team. Use LAN.",
+      "anywhereNoSignInDescription": "Phone can be on cellular or any Wi‑Fi. No sign-in needed."
     },
     "computerUse": {
       "teamDisabled": "Computer Use is turned off by your team."
@@ -33265,6 +33266,26 @@
             "what": "Bot failure patterns and eval checks"
           }
         }
+      },
+      "chief-of-staff": {
+        "name": "Chief of staff",
+        "line": "Delegates work to your other bots and brings back one quiet digest.",
+        "firstChat": "Checks your other bots, open workspaces and waiting approvals, then agrees on what to delegate and when to interrupt you.",
+        "watches": "Your other bots, workspaces and waiting approvals",
+        "does": "Routes tasks to specialist bots and summarizes only what needs your decision.",
+        "reports": "Here, weekdays at 9 AM and 5 PM",
+        "example1": "2 approvals waiting: Bug triage wants to open a PR; Night watch finished 412 tests.",
+        "example2": "Routed the Safari tap issue to Bug triage; nothing else needs you.",
+        "schedules": {
+          "morning-brief": {
+            "when": "Weekdays at 9 AM",
+            "what": "Morning priorities and waiting decisions"
+          },
+          "end-of-day-digest": {
+            "when": "Weekdays at 5 PM",
+            "what": "End-of-day digest"
+          }
+        }
       }
     },
     "options": {
@@ -34456,10 +34477,12 @@
         "incident-timeline": "Keep a timestamped timeline, then draft a blameless write-up.",
         "workspace-hygiene": "When a workspace is done or abandoned, and what to check before removing it.",
         "design-review": "Review rendered UI against WCAG 2.2 AA and UX checks with tight screenshot budgets.",
-        "agent-tuning": "Diagnose bot failures from runs and evals; fix instructions and docs before code."
+        "agent-tuning": "Diagnose bot failures from runs and evals; fix instructions and docs before code.",
+        "chief-of-staff": "Route tasks to specialist bots, batch finished work and surface only decisions that need you."
       },
       "designReview": "design-review",
-      "agentTuning": "agent-tuning"
+      "agentTuning": "agent-tuning",
+      "chiefOfStaff": "chief-of-staff"
     },
     "notices": {
       "couldNotFinish": "{{bot}} couldn't finish",
@@ -36811,27 +36834,20 @@
     },
     "key": {
       "label": "Boat key",
-      "placeholder": "Paste your Boat key",
       "checking": "Checking…",
       "replace": "Replace key",
       "add": "Add key",
       "cancel": "Cancel",
-      "savedDescription": "Saved on this computer, ending in {{hint}}. Boat bills you directly.",
       "unreadable": "Your saved key can’t be read on this computer. Paste it again.",
       "change": "Change",
-      "remove": "Remove",
-      "removeTitle": "Remove your Boat key?",
-      "removeDescription": "{{count}} cloud computers stay on Boat. Any that are on keep costing money, and Ceruden can’t put them to sleep or delete them without the key.",
-      "credentialName": "Your Boat key",
-      "removeDescription_one": "{{count}} cloud computer stays on Boat. If it’s on it keeps costing money, and Ceruden can’t put it to sleep or delete it without the key."
+      "remove": "Remove"
     },
     "size": {
       "small": "Small",
       "default": "Medium",
       "large": "Large",
       "xlarge": "Extra large",
-      "label": "Size",
-      "withPlan": "{{summary}}. Needs Boat’s ${{plan}} plan."
+      "label": "Size"
     },
     "stop": {
       "label": "Sleep after",
@@ -36841,7 +36857,6 @@
     },
     "name": "Cloud computer",
     "sizeSummary": "{{cores}} cores, {{memory}} GB, ${{price}} an hour",
-    "needsKey": "Add a Boat key to use one",
     "needsRemote": "A cloud computer needs a project with a Git remote, such as GitHub. Add one, then try again in a few minutes.",
     "github": {
       "label": "Sign in to GitHub",
@@ -36882,7 +36897,8 @@
       "sleep": "Sleep",
       "retryDelete": "Try deleting again",
       "missing": "Some aren’t on this Boat account. If you changed accounts, they may still cost money on the old one.",
-      "unchecked": "Add your Boat key to check these. Any that are on still cost money."
+      "unchecked": "Add your Boat key to check these. Any that are on still cost money.",
+      "preview": "Preview"
     },
     "state": {
       "starting": "Starting",
@@ -36895,17 +36911,46 @@
       "unknown": "Couldn’t check"
     },
     "setup": {
-      "cost": "The computers come from Boat, a separate company, and Boat bills you directly. Plans start at $20 a month, which covers about 555 hours of a medium computer. New accounts get a 7-day trial with 25 hours. Boat asks for a card first.",
-      "getTitle": "Make a key on Boat",
-      "getDescription": "Sign up, open API Keys and create one with the “ci” preset. It can only delete computers it started. Pick a long expiry, because keys last 30 days unless you change it. Boat shows the key once.",
-      "open": "Open Boat",
-      "pasteTitle": "Paste it here",
-      "pasteDescription": "Ceruden checks the key with Boat and keeps it on this computer. Nothing starts until you create a workspace."
+      "pasteTitle": "Paste it here"
     },
     "stuck": {
       "title": "A cloud computer may still be costing you money",
       "show": "Show it",
       "retrying": "Ceruden keeps trying to delete it while it’s open."
+    },
+    "provider": {
+      "removeTitle": "Remove your {{provider}} key?",
+      "removeDescription": "{{count}} cloud computers stay on {{provider}}. Any that are on may keep costing money, and Ceruden can’t put them to sleep or delete them without the key.",
+      "label": "Provider",
+      "freeTierDescription": "{{provider}} includes a $0 Free tier — no card required.",
+      "directBillingDescription": "{{provider}} bills you directly on your own account.",
+      "ariaLabel": "Cloud computer provider",
+      "savedKeyDescription": "Saved on this computer, ending in {{hint}}. {{provider}} bills you directly.",
+      "sizeWithPlan": "{{summary}}. Needs {{provider}}’s ${{plan}} plan.",
+      "managedDescription": "{{provider}} handles hosting, billing, and auto-sleep with 1-click sign-in and $5 starter credits."
+    },
+    "sizeSummaryFreeTier": "{{cores}} cores, {{memory}} GB · Free tier ($0/mo) or ${{price}}/hr",
+    "needsProviderKey": "Add a {{provider}} key to use one",
+    "managed": {
+      "planTeam": "Team",
+      "planPro": "Pro",
+      "planFree": "Free",
+      "accountSummary": "Signed in as @{{handle}} · {{plan}} plan · {{balance}} credits remaining · {{active}}/{{limit}} active.",
+      "sessionFallback": "Signed in to Ceruden Cloud (session ending in {{hint}}).",
+      "accountLabel": "Ceruden Cloud account",
+      "addCredits": "Add $10 credits",
+      "upgradePro": "Upgrade to Pro",
+      "manageBilling": "Manage billing",
+      "signOut": "Sign out",
+      "openingBrowser": "Opening browser…",
+      "signInButton": "Sign in with GitHub",
+      "hideManualToken": "Hide token input",
+      "pasteTokenOption": "Use a token instead",
+      "signInDetail": "Sign in with GitHub · $5 free credits included"
+    },
+    "handoff": {
+      "label": "Sync local MCP servers & skills",
+      "description": "Copies your local MCP server configs and Ceruden skills to each new cloud computer so agents pick up where your laptop left off."
     }
   },
   "landing": {

@@ -177,6 +177,7 @@ function PairConfirmContent({
           error: err,
           timedOut,
           timeoutMs: PAIRING_OVERALL_TIMEOUT_MS,
+          offer,
           t
         })
       )
