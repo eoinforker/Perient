@@ -22,7 +22,7 @@ import { waitForPtyShellEcho } from '../terminal/lifecycle/terminal-pty-readines
 
 async function createWorkspace(page: Page, name: string): Promise<void> {
   await openSidebarWorkspaceComposer(page)
-  const dialog = page.getByRole('dialog', { name: /Create (Workspace|Worktree)/i })
+  const dialog = page.getByRole('dialog', { name: 'New workspace' })
   await expect(dialog).toBeVisible()
   await dialog.getByPlaceholder(/Type a name/i).fill(name)
   await dialog.getByRole('button', { name: /Create (Workspace|Worktree)/i }).click()
