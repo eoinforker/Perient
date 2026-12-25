@@ -35092,6 +35092,31 @@
       "unavailable": "No pending decisions available.",
       "activity": "View activity",
       "loadFailed": "Could not load pending decisions."
+    },
+    "goals": {
+      "title": "Give {{name}} a goal",
+      "everyHalfHour": "Every 30 minutes",
+      "everyHour": "Every hour",
+      "everyFourHours": "Every 4 hours",
+      "everyDay": "Every day at 9:00",
+      "started": "{{name}} is on it. The first check has started.",
+      "description": "It keeps working until this is true, then stops and shows you the proof.",
+      "outcome": "What should be true when it’s done?",
+      "placeholder": "Every check on main passes, three runs in a row",
+      "pace": "Check on it",
+      "limit": "Give up after",
+      "checks": "{{count}} checks",
+      "cancel": "Cancel",
+      "start": "Start",
+      "more": "Give it {{count}} more checks",
+      "met": "Done",
+      "spent": "Not done after {{count}} checks",
+      "goal": "Goal",
+      "proof": "Proof",
+      "check": "Check",
+      "checkOf": "{{used}} of {{max}}",
+      "spent_one": "Not done after {{count}} check",
+      "spent_other": "Not done after {{count}} checks"
     }
   },
   "plugins": {

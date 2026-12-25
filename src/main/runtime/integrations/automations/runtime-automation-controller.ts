@@ -26,6 +26,7 @@ import type {
 import type { EventRunOptions } from '../../../automations/automation-trigger-runs'
 import { paginateAutomationRuns } from '../../../../shared/automations/history/automation-run-cursor'
 import * as BatchUpdate from './runtime-automation-batch-update'
+import { givenRuleFields } from './runtime-automation-given-fields'
 import type {
   RuntimeAutomationCreateInput,
   RuntimeAutomationUpdateInput
@@ -170,9 +171,7 @@ export class RuntimeAutomationController {
           launchSetupPatch: input.launchSetupPatch,
           runContext: input.runContext,
           sourceContext: input.sourceContext,
-          ...(botTarget ? { bot: botTarget } : {}),
-          ...(on ? { on } : {}),
-          ...(input.once ? { once: input.once } : {}),
+          ...givenRuleFields({ bot: botTarget, on, once: input.once, goal: input.goal }),
           projectId: target.projectId,
           workspaceMode: target.workspaceMode,
           workspaceId: target.workspaceId,

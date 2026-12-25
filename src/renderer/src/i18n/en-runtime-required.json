@@ -1914,6 +1914,11 @@
         "repoCount_other": "{{count}} repos"
       }
     },
+    "goals": {
+      "spent": "Not done after {{count}} checks",
+      "spent_one": "Not done after {{count}} check",
+      "spent_other": "Not done after {{count}} checks"
+    },
     "groups": {
       "allBotsCount": "All bots · {{count}}",
       "correctMention": "Correct mention",

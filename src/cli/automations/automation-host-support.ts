@@ -1,5 +1,6 @@
 import {
   AUTOMATION_EXTRA_AGENT_ARGS_RUNTIME_CAPABILITY,
+  AUTOMATION_GOAL_RUNTIME_CAPABILITY,
   AUTOMATION_SETUP_CHOICE_RUNTIME_CAPABILITY
 } from '../../shared/automations/automation-runtime-capabilities'
 import {
@@ -16,13 +17,25 @@ const SETUP_CHOICE_HOST_UPDATE_REQUIRED =
 // Older runtimes silently strip these fields and would run without the requested arguments or setup choice.
 export async function assertAutomationFieldsSupported(
   client: RuntimeClient,
-  fields: { extraAgentArgs?: string; setupDecision?: 'run' | 'skip' }
+  fields: {
+    extraAgentArgs?: string
+    setupDecision?: 'run' | 'skip'
+    goal?: object
+    goalPatch?: object
+  }
 ): Promise<void> {
   const needsExtraAgentArgs = hasExtraAgentArgs(fields.extraAgentArgs)
-  if (!needsExtraAgentArgs && fields.setupDecision === undefined) {
+  const needsGoal = fields.goal !== undefined || fields.goalPatch !== undefined
+  if (!needsGoal && !needsExtraAgentArgs && fields.setupDecision === undefined) {
     return
   }
   const capabilities = (await client.call<RuntimeStatus>('status.get')).result.capabilities ?? []
+  if (needsGoal && !capabilities.includes(AUTOMATION_GOAL_RUNTIME_CAPABILITY)) {
+    throw new RuntimeClientError(
+      'incompatible_runtime',
+      "This host's Ceruden is too old for goals. Update Ceruden on that host first."
+    )
+  }
   if (
     needsExtraAgentArgs &&
     !capabilities.includes(AUTOMATION_EXTRA_AGENT_ARGS_RUNTIME_CAPABILITY)

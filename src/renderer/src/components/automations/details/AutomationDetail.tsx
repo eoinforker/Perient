@@ -9,10 +9,7 @@ import type { Automation } from '../../../../../shared/automations/automation-de
 import type { AutomationRun } from '../../../../../shared/automations/history/automation-run'
 import { automationCadenceLabel } from './automation-when-label'
 import { formatUiNarrowDuration } from '@/i18n/relative-time-format'
-import {
-  AUTOMATION_EDITOR_SECTION_LABEL_CLASS,
-  AutomationRunErrorNotice
-} from '../automation-page-parts'
+import { AutomationRunErrorNotice } from '../automation-page-parts'
 import { indexLatestAutomationRuns } from '../../../../../shared/automation-last-run'
 import type { AutomationTargetAvailability } from '../hosts/automation-target-availability-types'
 import type { AutomationHostCatalogEntry } from '../hosts/automation-host-catalog-types'
@@ -28,6 +25,8 @@ import {
   runsOnChatAgent
 } from '../authoring/automation-bot-runs-in-chat'
 import { AutomationDetailHealth } from './AutomationDetailHealth'
+import { automationDetailGoal } from './automation-detail-goal'
+import { DetailPropertySection, type DetailProperty } from './AutomationDetailPropertySection'
 import { AutomationRecentRunsRail } from './AutomationRecentRunsRail'
 import { AutomationsPageTitle } from '../AutomationsPageFrame'
 import type { AutomationActionNotice } from '../hosts/automation-row-action-dispatch'
@@ -55,45 +54,6 @@ type AutomationDetailProps = {
   /** Moves a row its host's Ceruden server now serves onto that server. */
   onMigrate?: (automation: Automation) => void
   isMigrating?: boolean
-}
-
-type DetailProperty = {
-  key: string
-  label: string
-  value: React.ReactNode
-  title?: string
-  mono?: boolean
-}
-
-function DetailPropertySection({
-  title,
-  properties
-}: {
-  title: string
-  properties: DetailProperty[]
-}): React.JSX.Element {
-  return (
-    <section className="min-w-0 rounded-lg border border-border/60">
-      <h3
-        className={`border-b border-border/60 px-4 py-2.5 text-muted-foreground ${AUTOMATION_EDITOR_SECTION_LABEL_CLASS}`}
-      >
-        {title}
-      </h3>
-      <dl className="grid grid-cols-[minmax(6rem,auto)_minmax(0,1fr)] gap-x-6 gap-y-2.5 px-4 py-3 text-[13px]">
-        {properties.map((property) => (
-          <React.Fragment key={property.key}>
-            <dt className="text-muted-foreground">{property.label}</dt>
-            <dd
-              className={`min-w-0 break-words ${property.mono ? 'font-mono text-xs leading-5' : ''}`}
-              title={property.title}
-            >
-              {property.value}
-            </dd>
-          </React.Fragment>
-        ))}
-      </dl>
-    </section>
-  )
 }
 
 function formatGrace(minutes: number, t: Translate = translate): string {
@@ -179,11 +139,14 @@ export function AutomationDetail({
     latestRun?.status === 'dispatch_failed' ? automationRunErrorText(latestRun, agentLabel) : null
 
   const whenLabel = automationCadenceLabel(automation, t, intlLocale)
-  const statusLabel = !automation.enabled
-    ? t('auto.components.automations.enablement.paused', 'Paused')
-    : needsMigration
-      ? t('auto.components.automations.AutomationDetail.needsMigration', 'Needs migration')
-      : t('auto.components.automations.AutomationDetail.active', 'Active')
+  const goal = automationDetailGoal(automation, runs, t)
+  const statusLabel =
+    goal.ended ??
+    (!automation.enabled
+      ? t('auto.components.automations.enablement.paused', 'Paused')
+      : needsMigration
+        ? t('auto.components.automations.AutomationDetail.needsMigration', 'Needs migration')
+        : t('auto.components.automations.AutomationDetail.active', 'Active'))
   const metaParts = [
     { key: 'schedule', value: whenLabel },
     { key: 'project', value: projectName },
@@ -318,7 +281,7 @@ export function AutomationDetail({
             {automation.name}
           </AutomationsPageTitle>
           <Badge variant={automation.enabled ? 'secondary' : 'outline'} className="shrink-0">
-            {automation.enabled && !needsMigration ? (
+            {automation.enabled && !needsMigration && !goal.ended ? (
               <span className="size-1.5 rounded-full bg-status-success" aria-hidden="true" />
             ) : null}
             {statusLabel}
@@ -378,7 +341,7 @@ export function AutomationDetail({
       ) : null}
 
       <AutomationDetailHealth
-        automation={automation}
+        automation={goal.ended ? { ...automation, enabled: false } : automation}
         runs={runs}
         runsUnavailable={Boolean(runsNotice)}
         latestRun={latestRun}
@@ -398,6 +361,12 @@ export function AutomationDetail({
             onShowAllRuns={onShowAllRuns}
           />
           <div className="@container flex min-w-0 flex-col gap-5 @4xl:col-start-1 @4xl:row-start-1">
+            {goal.properties.length > 0 ? (
+              <DetailPropertySection
+                title={t('bots.goals.goal', 'Goal')}
+                properties={goal.properties}
+              />
+            ) : null}
             <AutomationPromptDisclosure
               key={`${automation.id}:${automation.prompt}`}
               prompt={automation.prompt}

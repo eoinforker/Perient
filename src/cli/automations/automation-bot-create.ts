@@ -1,3 +1,5 @@
+import type { AutomationGoalInput } from '../../shared/automations/automation-goal'
+import { assertAutomationFieldsSupported } from './automation-host-support'
 import {
   EVENT_ONLY_SCHEDULE,
   isConnectorTrigger,
@@ -19,6 +21,7 @@ import {
   getOptionalStringFlag,
   getOptionalStringFlagAllowingEmpty,
   getPresentStringFlag,
+  getOptionalPromptFlag,
   getPromptFlag,
   getRequiredStringFlag
 } from '../arguments/flags'
@@ -276,18 +279,21 @@ export async function createBotAutomation(
   { bot, target }: { bot: Bot; target: AutomationBotTarget },
   schedule: { rrule: string; dtstart: number },
   on: AutomationEventTrigger[] | undefined,
-  once?: AutomationOnce
+  once?: AutomationOnce,
+  goal?: AutomationGoalInput
 ) {
   // Checked here too, since an older host saves the rule and it never fires.
   const refusal = botEventTriggerRefusal(bot, on ?? [])
   if (refusal) {
     throw new RuntimeClientError('invalid_argument', refusal)
   }
+  await assertAutomationFieldsSupported(client, { goal })
   const item = await automationItemFlag(client, flags, bot.id)
   const runsInDefault = !flags.has('runs-in') || (once && target.runsIn === 'chat' && !target.chat)
   const saved = await client.call<{ automation: Automation }>('automation.create', {
     name: getRequiredStringFlag(flags, 'name'),
-    prompt: getPromptFlag(flags),
+    prompt:
+      (goal ? getOptionalPromptFlag(flags) : undefined) ?? goal?.outcome ?? getPromptFlag(flags),
     precheck: getPrecheckFlag(flags),
     agentId: botAutomationSetup(target, bot).agent,
     bot: target,
@@ -298,6 +304,7 @@ export async function createBotAutomation(
     ...schedule,
     ...(on?.length ? { on } : {}),
     ...(once ? { once } : {}),
+    ...(goal ? { goal } : {}),
     ...callerChat(),
     ...(runsInDefault ? { runsInDefault: true } : {})
   })

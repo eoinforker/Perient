@@ -83,6 +83,12 @@ Schedules can be hourly, daily, weekdays, weekly, cron or RRULE. The events a bo
   that server awake.
 </Callout>
 
+## Give it a goal
+
+A goal keeps the bot working until something is true. On its **Home**, select **Give (bot name) a goal**, describe what done looks like, and choose how often it checks and how many checks it gets (20 by default, 50 at most). It keeps its plan in its folder, looks at the real state on each check, and stops with the proof once it's done. If the checks run out, it says what is left and you can give it more.
+
+From the command line, add `--goal` and `--max-checks` to `ceru automations create`.
+
 ## Step in
 
 A bot's work stays in Ceruden, so you can pick it up at any point:

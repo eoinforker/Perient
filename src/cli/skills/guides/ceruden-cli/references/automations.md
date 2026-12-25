@@ -31,6 +31,19 @@ On a plain folder project, `new_per_run` creates separate Ceruden workspace entr
 
 Use `--extra-agent-args="--model opus --effort high --add-dir docs"` to add arguments after the host's default agent Arguments on every fresh run (always pass it with `=`, since the value starts with `--`). Only model and effort options, plus Claude's `--add-dir`, are accepted, for `antigravity`, `claude`, `codex`, `codebuddy`, `cursor`, `grok`, `omp`, and `pi` (`--model`, `--thinking`). Model or effort in the extras replaces the default's; a default Pi `--provider` stays and scopes the model. Extras can't be combined with `--reuse-session`. `--extra-agent-args=` on edit clears them.
 
+## Goals
+
+When someone asks a bot to get something done rather than to do something at a set time ("get main green", "keep at it until the page loads in a second"), make a goal, not a plain schedule:
+
+```text
+CERUDEN automations create --bot <name> --name "Green main" --trigger hourly --goal "Every check on main passes, three runs in a row" --max-checks 12 --json
+CERUDEN automations run <automationId> --json   # the first check, now
+CERUDEN automations edit <automationId> --goal-met "<what you saw that proves it>" --json
+CERUDEN automations edit <automationId> --max-checks 30 --json   # more checks, for one that ran out
+```
+
+Word the goal as something you can check yourself: a test that passes, a number, a page that loads. If theirs can't be checked, agree on wording that can before you save it. Each run gets the goal, which check it is, and where to keep its notes. It stops when you end it with `--goal-met`, or once `--max-checks` runs are used (default 20, at most 50; skipped runs don't count). Never end a goal you have not just checked. Tell whoever asked how often it runs and when it gives up.
+
 ## Bot automations and events
 
 A bot's automation names the bot instead of a provider and place, and can start on an event as well as (or instead of) a schedule, or once at a time (a reminder):

@@ -19,6 +19,7 @@ import { printResult } from '../output/command-result-output'
 import { formatLocalTime } from '../output/local-time'
 import { terminalSafeLine } from '../../shared/terminal/output/terminal-safe-text'
 import { ruleWarnings, type RuleWarnings } from './automation-rule-omissions'
+import { formatGoal } from './automation-goal-flag'
 import { formatAutomationResultsTo } from './automation-results-to'
 import {
   formatAutomationRunWaiting,
@@ -190,6 +191,7 @@ export function formatAutomationShow(result: AutomationShowPayload): string {
         ]
       : []),
     ...(automation.once ? [`once: ${formatOnce(automation)}`] : []),
+    ...formatGoal(automation),
     ...(hasAutomationSchedule(automation)
       ? [`schedule: ${formatAutomationSchedule(automation.rrule)}`, `rrule: ${automation.rrule}`]
       : [`schedule: none${automation.on?.length ? ' (runs on events)' : ''}`]),

@@ -10,6 +10,7 @@ import {
   Hourglass,
   Moon,
   Settings,
+  Target,
   Trash2,
   Zap
 } from 'lucide-react'
@@ -36,6 +37,7 @@ import {
   type BotAutomationMembership,
   type NormalAutomationCardRow
 } from './bot-automation-row-membership'
+import { goalFacts, moreGoalChecks } from './bot-goal'
 import { openBotAutomation } from './bot-automation-open'
 import { botAutomationWhen } from './bot-automation-when'
 import { botErrorMessage } from './bot-presentation'
@@ -199,7 +201,27 @@ function AutomationRow({
         variant: 'destructive'
       }
     : null
-  const kind = hasAutomationSchedule(automation) ? (
+  const { goal } = row
+  const goalOpen = !goal || goal.state === 'open'
+  const addChecks: BotRowMenuItem | null =
+    goal?.state === 'spent' && moreGoalChecks(goal) > goal.max
+      ? {
+          icon: <Target />,
+          label: t('bots.goals.more', 'Give it {{count}} more checks', {
+            count: moreGoalChecks(goal) - goal.max
+          }),
+          onSelect: () => {
+            void updateAutomationForTarget(
+              automation,
+              { goalPatch: { maxChecks: moreGoalChecks(goal) } },
+              botTarget(bot)
+            ).catch((error: unknown) => toast.error(botErrorMessage(error)))
+          }
+        }
+      : null
+  const kind = goal ? (
+    <Target className={ICON} />
+  ) : hasAutomationSchedule(automation) ? (
     <CalendarClock className={ICON} />
   ) : (
     <Zap className={ICON} />
@@ -212,13 +234,17 @@ function AutomationRow({
       state={rowState?.label}
       dimmed={rowState?.kind === 'paused'}
       // An event-only row has no next; one whose events won't fire still runs on its schedule.
-      next={!pending && enabled && card.nextAt !== null ? { at: card.nextAt, now } : null}
+      progress={goal && goalOpen ? `${goal.used}/${goal.max}` : undefined}
+      next={
+        !pending && enabled && goalOpen && card.nextAt !== null ? { at: card.nextAt, now } : null
+      }
       card={{
         state: rowState,
         facts: pending
           ? []
           : [
-              enabled && card.nextAt !== null
+              ...goalFacts(goal, t),
+              enabled && goalOpen && card.nextAt !== null
                 ? {
                     label: t('bots.automations.next', 'Next'),
                     text: `${upcomingAt(card.nextAt, now)} · ${when}`
@@ -234,6 +260,7 @@ function AutomationRow({
           <PauseResumeButton item={toggle} />
           <BotRowMoreMenu
             groups={[
+              addChecks ? [addChecks] : [],
               [
                 {
                   icon: <CirclePlay />,

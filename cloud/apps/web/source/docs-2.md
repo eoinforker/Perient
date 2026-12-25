@@ -239,6 +239,12 @@ Have a prompt run every morning, every hour or every Friday, without opening any
 
 Tell it when. "Every weekday at 9" is enough. It sets up the schedule and shows it on its home page, where you can pause it.
 
+## Give a bot a goal
+
+A schedule runs until you stop it. A goal runs until something is true.
+
+On a bot's home page, choose **Give Night watch a goal** (with your bot's name) and say what done looks like, such as "Every check on main passes, three runs in a row". Pick how often it checks and when it gives up. Each time, the bot looks at how things really are, takes the next step and tells you what changed. When it's done, it stops and shows you the proof. If it runs out of checks, it says what is left and you can give it more.
+
 ## Set one up yourself
 
 Open **Automations** and choose a prompt, an agent, a project and a time. Or use the command line:

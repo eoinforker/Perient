@@ -168,6 +168,8 @@ export type AutomationRun = {
   createdAt: number
   /** Persist unique run numbers; retention makes retained count unsuitable. */
   runNumber?: number
+  /** Which of its goal's checks this is. */
+  goalCheck?: number
   /** Fold consecutive identical target refusals instead of recording each occurrence; absence counts as one. */
   occurrenceCount?: number
   /** `scheduledFor` of the most recently folded occurrence; absent until one folds. */

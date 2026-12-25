@@ -1,5 +1,6 @@
 import { retainAutomationReselectionContexts } from './automation-host-reselection'
 import { getRepoSshConnectionId } from '../../../shared/execution-host/execution-host'
+import { assertAutomationGoal, goalAfterUpdate } from '../../../shared/automations/automation-goal'
 import type { Repo } from '../../../shared/repository/repo-types'
 import { findAutomationRepoForWrite } from '../../../shared/automations/ownership/automation-repo-target'
 import {
@@ -150,7 +151,7 @@ export function mergeAutomationUpdate(
     selectorMoveRequested && repo ? getAutomationSchedulerOwner(repo) : current.schedulerOwner
   const contexts = getAutomationContextsForRepo(repo, operations.state.projectHostSetups ?? [])
   const workspaceMode = updates.workspaceMode ?? current.workspaceMode
-  const merged: Automation = {
+  const merged: Automation & Pick<AutomationUpdateInput, 'goalPatch'> = {
     ...current,
     ...definedUpdates,
     name: updates.name !== undefined ? updates.name.trim() || 'Untitled automation' : current.name,
@@ -215,6 +216,13 @@ export function mergeAutomationUpdate(
   Object.assign(merged, automationCanonicalLaunchSetup(launchSetupUpdate))
   assertAutomationExtraAgentArgs(merged)
   settleAutomationTriggers(merged)
+  delete merged.goalPatch
+  const goal = goalAfterUpdate(current, updates, merged.updatedAt)
+  if (goal) {
+    merged.goal = goal
+    merged.enabled = goal.met ? false : merged.enabled
+  }
+  assertAutomationGoal(merged)
   const previousPin = automationWorkspaceSshPin(operations.state, current.workspaceId)
   const workspaceSshPin = automationWorkspaceSshPin(operations.state, merged.workspaceId)
   const workspaceSshPinMoved = previousPin?.targetId !== workspaceSshPin?.targetId

@@ -9,6 +9,7 @@ import type {
 import type { AutomationEventTrigger } from '../automation-event-triggers'
 import type { AutomationBotTarget } from '../automation-bot-target'
 import type { AutomationOnce } from '../automation-once'
+import type { AutomationGoal, AutomationGoalInput, AutomationGoalPatch } from './automation-goal'
 
 export type {
   AutomationBotResultsTo,
@@ -71,6 +72,8 @@ export type Automation = {
   /** A wait: runs once, on its first event or at `by`, then is deleted. Its schedule stays
    *  EVENT_ONLY_SCHEDULE, so a host that drops this never runs it on time. */
   once?: AutomationOnce
+  /** Keeps running until this is met or its checks are used up. */
+  goal?: AutomationGoal
   /** @deprecated Legacy repo-id compatibility field. New code should persist
    *  runContext and use getAutomationRunRepoId() for fallback reads. Empty for a bot. */
   projectId: string
@@ -119,6 +122,7 @@ export type AutomationCreateInput = {
   bot?: AutomationBotTarget
   on?: AutomationEventTrigger[]
   once?: AutomationOnce
+  goal?: AutomationGoalInput
   /** @deprecated Legacy repo-id compatibility field required for older stored
    *  automations and clients. Pair it with runContext for new writes. */
   projectId: string
@@ -137,7 +141,10 @@ export type AutomationCreateInput = {
   createdBy?: AutomationCreator
 }
 
-export type AutomationUpdateInput = { launchSetupPatch?: AutomationLaunchSetupPatch } & Partial<
+export type AutomationUpdateInput = {
+  launchSetupPatch?: AutomationLaunchSetupPatch
+  goalPatch?: AutomationGoalPatch
+} & Partial<
   Pick<
     Automation,
     | 'name'

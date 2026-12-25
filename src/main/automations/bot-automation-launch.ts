@@ -3,6 +3,7 @@ import type {
   AutomationBotResultsTo
 } from '../../shared/automations/automation-definition'
 import type { AutomationRun } from '../../shared/automations/history/automation-run'
+import { goalRunPrompt } from '../../shared/automations/automation-goal'
 import { onceDueAt } from '../../shared/automation-once'
 import { automationRunMemoryLabel } from '../bots/bot-turn-source'
 import { automationRunOperationId } from './launch/automation-run-operation'
@@ -176,7 +177,7 @@ export function createBotAutomationDispatcher(
     const turns = await results.watch()
     const asker = run.event ? automationEventAsker(run.event, target.bot.members) : null
     const onceDue = onceDueAt(automation)
-    const text =
+    const message =
       onceDue !== null && run.trigger === 'scheduled'
         ? automationDeadlinePrompt(
             automation.prompt,
@@ -185,6 +186,7 @@ export function createBotAutomationDispatcher(
             automation.once?.by === undefined
           )
         : automationRunPrompt(automation.prompt, run.event, asker)
+    const text = message + goalRunPrompt(automation, run.goalCheck ?? 1)
     const automationRun = captureAutomationRunMessage(automation, run, text, asker)
     const { runsIn } = target
     const chosenChat = automation.bot?.chat?.sessionId
