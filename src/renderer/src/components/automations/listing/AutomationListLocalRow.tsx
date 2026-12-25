@@ -325,7 +325,11 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
             needsMigration={needsMigration?.(row)}
             setupSkipped={Boolean(setupReview)}
           />
-          <AutomationListLastRunCell snapshot={lastRunSnapshot} now={relativeNow} />
+          <AutomationListLastRunCell
+            snapshot={lastRunSnapshot}
+            recentStatuses={row.usageSummary?.recentRunStatuses}
+            now={relativeNow}
+          />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button

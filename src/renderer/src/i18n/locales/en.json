@@ -26606,7 +26606,10 @@
       "terminal": "Terminal",
       "runChatUnavailable": "Run chat is unavailable. Showing its workspace; any saved output remains in Run Details.",
       "runTerminalUnavailable": "Run terminal is unavailable.",
-      "deleteTitle": "Delete automation?"
+      "deleteTitle": "Delete automation?",
+      "runStrip": {
+        "label": "Last {{total}} runs: {{done}} done, {{failed}} failed, {{skipped}} skipped"
+      }
     },
     "newWorkspace": {
       "createDescription": "Choose the project and workspace name. Select an agent if you want to start one.",
