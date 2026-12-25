@@ -36838,7 +36838,7 @@
       "unused": "No workspace here uses it. Delete it if you don’t need it.",
       "sleep": "Sleep",
       "retryDelete": "Try deleting again",
-      "missing": "Some aren’t on this Boat account. If you changed accounts, they may still cost money on the old one.",
+      "missing": "Some aren’t on this account. If you changed accounts, they may still cost money on the old one.",
       "unchecked": "Add your Boat key to check these. Any that are on still cost money.",
       "preview": "Preview"
     },

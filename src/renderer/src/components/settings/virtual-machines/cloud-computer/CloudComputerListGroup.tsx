@@ -32,7 +32,7 @@ function summary(list: CloudComputerList, t: Translate): string {
   if (list.computers.some(({ state }) => state === 'gone')) {
     return t(
       'cloudComputer.list.missing',
-      'Some aren’t on this Boat account. If you changed accounts, they may still cost money on the old one.'
+      'Some aren’t on this account. If you changed accounts, they may still cost money on the old one.'
     )
   }
   if (on.length === 0) {
