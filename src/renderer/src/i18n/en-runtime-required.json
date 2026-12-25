@@ -200,13 +200,13 @@
         },
         "ActivityThreadContextMenu": {
           "clearMany": "Clear {{count}} agents from list",
-          "clearMany_one": "Clear {{count}} Agent from List",
+          "clearMany_one": "Clear {{count}} agent from list",
           "clearMany_other": "Clear {{count}} agents from list",
           "markManyRead": "Mark {{count}} agents read",
-          "markManyRead_one": "Mark {{count}} Agent Read",
+          "markManyRead_one": "Mark {{count}} agent read",
           "markManyRead_other": "Mark {{count}} agents read",
           "markManyUnread": "Mark {{count}} agents unread",
-          "markManyUnread_one": "Mark {{count}} Agent Unread",
+          "markManyUnread_one": "Mark {{count}} agent unread",
           "markManyUnread_other": "Mark {{count}} agents unread"
         },
         "ActivityTitlebarControls": {
@@ -458,32 +458,8 @@
       },
       "mobile": {
         "slides": {
-          "HomeSlide": {
-            "04a94cadee": "40 worktrees · 5 active",
-            "aa44b4a6b2": "Browse your issues and reviews",
-            "aefd110ea5": "Pair a desktop",
-            "b5308d5e2c": "M1 Mini",
-            "cd2ad5b641": "Schedule agent work and view runs",
-            "d08ee9c466": "New workspace",
-            "eda5c8d01b": "Automations"
-          },
-          "TerminalSlide": {
-            "0bb39f8fe6": "Send",
-            "29f2d13839": "Type a command…",
-            "606aa93192": "Files",
-            "69334b4b10": "Voice dictation",
-            "8d6516312d": "2 terminals · claude active",
-            "8fd998acd3": "Back",
-            "94febb0976": "Source control",
-            "985373052e": "Switch to phone mode",
-            "fa22927f13": "Paste"
-          },
           "WorktreeListSlide": {
             "0e3e809a4b": "Filter",
-            "17f9e0d226": "Recent",
-            "22971156df": "Repo",
-            "357a519567": "Active",
-            "79a24ff530": "Pinned",
             "b4271864bd": "MacBook Pro",
             "cefd048225": "Back",
             "previewAwaitingPermission": "awaiting permission · sudo apt install",
@@ -1829,13 +1805,13 @@
     "batchMenu": {
       "deleteConfirm_one": "Delete {{count}} bot",
       "deleteConfirm_other": "Delete {{count}} bots",
-      "deleteCount_one": "Delete {{count}} Bot…",
+      "deleteCount_one": "Delete {{count}} bot…",
       "deleteCount_other": "Delete {{count}} bots…",
       "deleteTitle_one": "Delete {{count}} bot?",
       "deleteTitle_other": "Delete {{count}} bots?",
-      "pauseCount_one": "Pause {{count}} Bot",
+      "pauseCount_one": "Pause {{count}} bot",
       "pauseCount_other": "Pause {{count}} bots",
-      "resumeCount_one": "Resume {{count}} Bot",
+      "resumeCount_one": "Resume {{count}} bot",
       "resumeCount_other": "Resume {{count}} bots"
     },
     "chats": {
@@ -2127,7 +2103,7 @@
       "removeAllPrompt_other": "Remove all {{count}}?"
     },
     "windowMenu": {
-      "openCountInNewWindow_one": "Open {{count}} Bot in New Window",
+      "openCountInNewWindow_one": "Open {{count}} bot in new window",
       "openCountInNewWindow_other": "Open {{count}} bots in new window"
     },
     "workspaces": {
@@ -4030,7 +4006,7 @@
       }
     },
     "windowMenu": {
-      "openCountInNewWindow_one": "Open {{count}} Workspace in New Window",
+      "openCountInNewWindow_one": "Open {{count}} workspace in new window",
       "openCountInNewWindow_other": "Open {{count}} workspaces in new window"
     },
     "wslHosts": {
