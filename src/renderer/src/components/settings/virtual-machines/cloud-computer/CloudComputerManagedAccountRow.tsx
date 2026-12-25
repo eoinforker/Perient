@@ -2,8 +2,7 @@ import React, { useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
-import { getIntlLocale } from '@/i18n/i18n'
-import { useTranslate } from '@/i18n/use-translate'
+import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import type {
   CerudenCloudAccountSummary,
@@ -43,6 +42,7 @@ export function CloudComputerManagedAccountRow({
   onSignOut: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const locale = useIntlLocale()
   const [busy, setBusy] = useState<string | null>(null)
 
   const openCheckout = (plan: CerudenCloudPlan): void => {
@@ -62,7 +62,7 @@ export function CloudComputerManagedAccountRow({
   }
 
   const hours = (value: number): string =>
-    value.toLocaleString(getIntlLocale(), { maximumFractionDigits: 1 })
+    value.toLocaleString(locale, { maximumFractionDigits: 1 })
   const description = !account
     ? t(
         'cloudComputer.managed.sessionFallback',
@@ -77,7 +77,7 @@ export function CloudComputerManagedAccountRow({
             handle: account.handle,
             left: hours(Math.max(0, account.includedHours - account.usedHours)),
             included: hours(account.includedHours),
-            date: new Date(account.renewsAt ?? 0).toLocaleDateString(getIntlLocale(), {
+            date: new Date(account.renewsAt ?? 0).toLocaleDateString(locale, {
               day: 'numeric',
               month: 'short'
             }),
