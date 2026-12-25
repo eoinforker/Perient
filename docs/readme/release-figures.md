@@ -1,0 +1,25 @@
+# Release figures
+
+How fast a released Ceruden is and how much memory it uses, measured on the build people download.
+
+```sh
+node config/scripts/performance/release-figures/measure-release.mjs --app <executable> --version <version> --fresh-profile
+```
+
+The **Release figures** workflow runs it on GitHub's Apple Silicon Mac against the newest release build. Start it from the Actions tab, and read the result in the run's summary.
+
+`--fresh-profile` is you saying the home folder holds no Ceruden data you care about: the run adds a project and chats to it. Off CI the window stays hidden.
+
+## What it measures
+
+| Figure                             | From                                            | To                                                         |
+| ---------------------------------- | ----------------------------------------------- | ---------------------------------------------------------- |
+| Launch                             | starting the program, 5 times                   | the sidebar has painted                                    |
+| New chat                           | clicking Claude in the new tab menu, 5 times    | the message box has the cursor                             |
+| First word                         | pressing Enter on "hi", in each of those chats  | the reply's first word is on screen                        |
+| Typing while five agents stream    | pressing a key, 60 times                        | the frame after it has painted                             |
+| Memory at rest, with chats, loaded | macOS `phys_footprint`, Linux proportional size | the app's processes, and apart from them the agents it ran |
+
+Claude Code itself runs, but it talks to a local stand-in that answers at once, so no model is called and the network plays no part.
+
+Compare a figure only with others from the same kind of machine. A shared CI Mac is slower and noisier than a desk one.

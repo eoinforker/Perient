@@ -1,0 +1,59 @@
+name: Release figures
+
+# Measures the newest release build on GitHub's own Apple Silicon Mac: docs/readme/release-figures.md
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - .github/workflows/release-figures.yml
+      - config/scripts/performance/release-figures/**
+  workflow_dispatch:
+
+concurrency:
+  group: release-figures-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  measure:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Get the newest release build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh run list --workflow perient-release.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          gh run download "$run" --name release-macos-arm64 --dir "$RUNNER_TEMP/release"
+          ditto -xk "$(find "$RUNNER_TEMP/release" -name 'ceruden-macos-arm64.zip')" "$RUNNER_TEMP/app"
+          app=$(find "$RUNNER_TEMP/app" -maxdepth 1 -name '*.app')
+          plist="$app/Contents/Info.plist"
+          echo "APP=$app/Contents/MacOS/$(defaults read "$plist" CFBundleExecutable)" >> "$GITHUB_ENV"
+          echo "VERSION=$(defaults read "$plist" CFBundleShortVersionString)" >> "$GITHUB_ENV"
+
+      - name: Measure
+        run: |
+          cp -R config/scripts/performance/release-figures "$RUNNER_TEMP/figures"
+          cd "$RUNNER_TEMP/figures"
+          npm install --no-save @playwright/test@1.66.0 @anthropic-ai/claude-code@2.1.358
+          export PATH="$PWD/node_modules/.bin:$PATH"
+          node measure-release.mjs --app "$APP" --version "$VERSION" --fresh-profile --out release-figures.json
+          { echo '```json'; cat release-figures.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: release-figures
+          path: ${{ runner.temp }}/figures/release-figures*
+          if-no-files-found: ignore
