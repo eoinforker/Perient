@@ -17,6 +17,7 @@ Choosing what to look at, cheapest first:
 - To read page text, run `exec --command "read"` (the page as Markdown) or a plain `snapshot` (the whole tree with its text).
 - `screenshot` saves a PNG of the visible page and prints its path; open that file to see the page. In Ceruden's desktop browser its pixels are CSS pixels, so x/y read off it work with `CERUDEN mouse click --x <n> --y <n>` (and `mouse move`/`down`/`up`). `full-screenshot` saves the whole page the same way. `--annotate` labels each control with its ref, and `--if-changed` saves nothing when the page looks the same as last time.
 - `frames` steps through the page's animations and saves the moments as one picture, with each animation's timing. Use `--reload` for motion that plays as the page opens, `--click <css>` or `--hover <css>` for motion a person starts, and `--selector <css>` to crop to one element. Check motion this way instead of guessing from a single screenshot.
+- `walkthrough` shows a person what you checked: pictures of each step with a moving pointer, chapters and ticks. Use it after checking a change someone will want to see. `start --title <text>` prints an id; after each thing you do and check, `step --id <id> --text <what happened> [--passed|--failed] [--note <text>] [--element <ref>]` adds the page as it looks now; `finish --id <id>` saves it, and in a Ceruden chat prints the line that shows it in your reply. `--out <file.html>` saves one file to share. Mark a step passed only if you checked it, and never record a page showing secrets or private data.
 
 Common commands:
 
@@ -30,6 +31,9 @@ CERUDEN snapshot --page <browserPageId> --selector main --depth 4
 CERUDEN screenshot --page <browserPageId>
 CERUDEN screenshot --page <browserPageId> --annotate
 CERUDEN full-screenshot --page <browserPageId>
+CERUDEN walkthrough start --title "Sign up works"
+CERUDEN walkthrough step --id <id> --page <browserPageId> --text "Fill in the email" --element @e3 --passed
+CERUDEN walkthrough finish --id <id>
 CERUDEN frames --reload
 CERUDEN pdf --page <browserPageId> --json
 CERUDEN click --page <browserPageId> --element <ref> --json

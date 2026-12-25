@@ -13,7 +13,9 @@ const NOT_PAGE_TARGETED = new Set([
   'tab profile delete',
   'browser identity get',
   'browser identity set',
-  'cookie sources'
+  'cookie sources',
+  'walkthrough start',
+  'walkthrough finish'
 ])
 
 // These change the page or its stored state and can check its URL first. `exec` stays out because

@@ -361,6 +361,14 @@ ceru pdf --worktree active --json
 
 Use `ceru exec --command "<agent-browser command>" --json` only for browser actions that do not have a typed Ceruden command yet.
 
+Record what was checked, step by step, as a page anyone can play:
+
+```bash
+ceru walkthrough start --title "Sign up works"
+ceru walkthrough step --id <id> --text "Fill in the email" --selector "#email" --passed
+ceru walkthrough finish --id <id> --out signup.html
+```
+
 Browser device emulation:
 
 ```bash

@@ -152,7 +152,7 @@ Your last design is there when you come back. Select **Save** to keep more than 
 
 ## Let the agent look
 
-Agents can use the same browser: open pages, click, type and take screenshots. That way they can check their own work before they tell you it's done. The commands are in the [command reference](commands#browser).
+Agents can use the same browser: open pages, click, type and take screenshots. That way they can check their own work before they tell you it's done. Ask one to **record a walkthrough** and it shows you each step it checked, with a pointer, chapters and what passed or failed, right in the chat. The commands are in the [command reference](commands#browser).
 
 For motion, `ceru frames` stops an animation at each step and saves the moments as one picture:
 

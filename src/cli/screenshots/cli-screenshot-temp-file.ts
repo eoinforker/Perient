@@ -14,7 +14,8 @@ import { toWslCallerPath } from '../hosts/wsl-caller-distro'
 const SCREENSHOT_TTL_MS = 24 * 60 * 60 * 1000
 const SCREENSHOT_CLEANUP_INTERVAL_MS = 60 * 60 * 1000
 const SCREENSHOT_CLEANUP_MARKER = '.last-cleanup'
-const SCREENSHOT_FILE_SUFFIX = /-(screenshot\.(png|jpg|img)|page\.pdf)$/
+const EXPIRING_FILE =
+  /-(screenshot\.(png|jpg|img)|page\.pdf)$|^walkthrough-[0-9a-f]{12}(-\d{2})?\.(png|jpg|json|html)$/
 
 export type CliScreenshotTempDir = { envVar: string; dirName: string }
 
@@ -25,8 +26,8 @@ export function writeCliScreenshotTempFile(
   data: string,
   extension: 'png' | 'jpg' | 'img' | 'pdf'
 ): { path: string; expiresAt: string } {
-  const outputDir = screenshotTempDir(dir)
-  cleanupExpiredScreenshots(outputDir)
+  const outputDir = ownedCliTempDir(dir)
+  cleanupExpiredCliTempFiles(outputDir)
   const name = extension === 'pdf' ? 'page' : 'screenshot'
   const path = join(outputDir, `${safeCliFileStem(requestId)}-${name}.${extension}`)
   writeFileSync(path, Buffer.from(data, 'base64'), { mode: 0o600 })
@@ -37,21 +38,22 @@ export function writeCliScreenshotTempFile(
   }
 }
 
-function screenshotTempDir(dir: CliScreenshotTempDir): string {
+/** A private folder in the temp directory that only this user can have made. */
+export function ownedCliTempDir(dir: CliScreenshotTempDir): string {
   const outputDir = process.env[dir.envVar] || join(tmpdir(), dir.dirName)
   mkdirSync(outputDir, { recursive: true, mode: 0o700 })
   const stat = lstatSync(outputDir)
   if (!stat.isDirectory() || stat.isSymbolicLink()) {
-    throw new Error(`Unsafe screenshot temp path: ${outputDir}`)
+    throw new Error(`Unsafe temp path: ${outputDir}`)
   }
   if (typeof process.getuid === 'function' && stat.uid !== process.getuid()) {
-    throw new Error(`Screenshot temp path is not owned by the current user: ${outputDir}`)
+    throw new Error(`Temp path is not owned by the current user: ${outputDir}`)
   }
   chmodSync(outputDir, 0o700)
   return outputDir
 }
 
-function cleanupExpiredScreenshots(outputDir: string): void {
+export function cleanupExpiredCliTempFiles(outputDir: string): void {
   const now = Date.now()
   const markerPath = join(outputDir, SCREENSHOT_CLEANUP_MARKER)
   try {
@@ -65,7 +67,7 @@ function cleanupExpiredScreenshots(outputDir: string): void {
 
   const cutoff = now - SCREENSHOT_TTL_MS
   for (const entry of readdirSync(outputDir)) {
-    if (!SCREENSHOT_FILE_SUFFIX.test(entry)) {
+    if (!EXPIRING_FILE.test(entry)) {
       continue
     }
     const path = join(outputDir, entry)

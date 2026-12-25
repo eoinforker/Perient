@@ -8,7 +8,7 @@ import {
   SHARED_TOOL_PROCESS_SESSION_FILES,
   SHARED_TOOL_PROCESS_SESSION_ID_PATTERN
 } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
-import { NATIVE_CHAT_SCRATCH_DIR_ENV } from '../native-chat/conversation-files/native-chat-scratch-env'
+import { NATIVE_CHAT_SCRATCH_DIR_ENV } from '../../shared/native-chat/native-chat-scratch-env'
 import { buildHermesSessionEnvPythonSnippet } from './hermes-managed-plugin-session-env'
 
 export const HERMES_PLUGIN_NAME = 'ceruden-status'
