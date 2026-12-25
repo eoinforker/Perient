@@ -5,7 +5,8 @@ import { BotToolLogo } from '@/components/bots/apps/BotToolAppRow'
 import { ProjectFolder } from '@/components/repo/ProjectFolder'
 import { mcpServerTitle } from '@/components/settings/mcp-servers/mcp-server-words'
 import { isMcpWorkspaceOn } from '@/components/settings/mcp-servers/mcp-server-workspace-choice'
-import { useAppStore } from '@/store'
+import { workspaceOwnerKeys } from '@/lib/workspace/ownership/worktree-runtime-owner-state'
+import { useAppStoreFieldsWhen, useAppStoreKeyWhen } from '@/store/use-app-store-keys'
 import { useUserManagedRepos } from '@/store/repos/user-managed-repos'
 import { chatWorkspaceByTabId } from '@/lib/agent-session/tab-identity/structured-chat-tab-index'
 import { getExecutionHostIdForWorktree } from '@/lib/workspace/ownership/worktree-runtime-owner'
@@ -108,13 +109,17 @@ export function useNativeChatMentionPlaces(args: {
 }): NativeChatMentionPlaces {
   const { query, agent, terminalTabId, structuredWorktreeId } = args
   const open = query !== null
-  const worktreeId = useAppStore((state) =>
-    open
-      ? (structuredWorktreeId ?? chatWorkspaceByTabId(state.tabsByWorktree, terminalTabId))
-      : null
+  const worktreeId = useAppStoreKeyWhen(
+    open,
+    'tabsByWorktree',
+    (tabs) => structuredWorktreeId ?? chatWorkspaceByTabId(tabs, terminalTabId),
+    null
   )
-  const hostId = useAppStore((state) =>
-    worktreeId ? getExecutionHostIdForWorktree(state, worktreeId) : null
+  const hostId = useAppStoreFieldsWhen(
+    worktreeId !== null,
+    workspaceOwnerKeys,
+    (state) => getExecutionHostIdForWorktree(state, worktreeId),
+    null
   )
   const repos = useUserManagedRepos()
   const servers = useHostMcpServers(hostId)

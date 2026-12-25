@@ -41,9 +41,9 @@ export function readOwnBackground(value: unknown): OwnBackground | null {
   if (typeof value !== 'object' || value === null) {
     return null
   }
-  const { fileName, label, opacityBefore } = value as Partial<OwnBackground>
+  const { fileName, label, opacityBefore }: { [K in keyof OwnBackground]?: unknown } = value
   const mimeType = typeof fileName === 'string' ? ownBackgroundMimeType(fileName) : null
-  if (!fileName || !mimeType) {
+  if (typeof fileName !== 'string' || !mimeType) {
     return null
   }
   return {

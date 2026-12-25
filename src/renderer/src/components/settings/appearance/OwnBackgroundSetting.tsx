@@ -115,10 +115,9 @@ export function OwnBackgroundSetting({
       }
     } catch {
       setFailure('unreadable')
-    } finally {
-      if (mounted.current) {
-        setChoosing(false)
-      }
+    }
+    if (mounted.current) {
+      setChoosing(false)
     }
   }
 

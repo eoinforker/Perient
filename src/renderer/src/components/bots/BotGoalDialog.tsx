@@ -93,9 +93,8 @@ export function BotGoalDialog({
       )
     } catch (error) {
       toast.error(botErrorMessage(error))
-    } finally {
-      setStarting(false)
     }
+    setStarting(false)
   }
   return (
     <Dialog open={open} onOpenChange={(next) => !starting && onOpenChange(next)}>

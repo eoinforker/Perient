@@ -35116,7 +35116,8 @@
       "check": "Check",
       "checkOf": "{{used}} of {{max}}",
       "spent_one": "Not done after {{count}} check",
-      "spent_other": "Not done after {{count}} checks"
+      "spent_other": "Not done after {{count}} checks",
+      "hostTooOld": "This computer’s Ceruden is too old for goals. Update it first."
     }
   },
   "plugins": {

@@ -1,5 +1,6 @@
 // A bot's goal from the app: made with its first check started, or given more checks.
 import { callBotRpc } from '@/lib/bot-hosts'
+import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../shared/bot-types'
 import type { Automation } from '../../../../shared/automations/automation-definition'
@@ -35,7 +36,12 @@ export async function startBotGoal(
   if (!automation.goal) {
     // An older host drops the goal, which would leave a schedule with no end.
     await callBotRpc(bot, 'automation.delete', { id: automation.id })
-    throw new Error('This computer’s Ceruden is too old for goals. Update it first.')
+    throw new Error(
+      translate(
+        'bots.goals.hostTooOld',
+        'This computer’s Ceruden is too old for goals. Update it first.'
+      )
+    )
   }
   await callBotRpc(bot, 'automation.runNow', { id: automation.id })
 }

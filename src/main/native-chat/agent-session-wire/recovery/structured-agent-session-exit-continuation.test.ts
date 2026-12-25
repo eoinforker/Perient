@@ -97,6 +97,7 @@ const notes = async (): Promise<string[]> => {
     : []
 }
 
+// ast-grep-ignore: test-no-real-time-wait -- nothing happening has no condition to wait on; the restart's own pause must pass
 const settled = () => new Promise((resolve) => setTimeout(resolve, PAUSE * 2))
 
 it('restarts an agent that dies mid-turn, and gives up after two tries', async () => {
