@@ -67,7 +67,7 @@ export function MobileBotImportDoneCard({
           >
             {text}
             <Text style={[styles.open, meta]}>{t('chat.botCards.importDone.open', 'Open')}</Text>
-            <ChevronRight size={13} color={colors.textMuted} />
+            <ChevronRight size={15} color={colors.textMuted} strokeWidth={2.2} />
           </Pressable>
         ) : (
           <View key={`${entry.kind}:${entry.what}`} style={styles.row}>

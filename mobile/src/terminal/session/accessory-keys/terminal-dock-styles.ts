@@ -5,30 +5,17 @@ import {
   COMPOSER_CONTROL_SIZE,
   composerInputStylesSheet
 } from '../../../components/composer-input/composer-input-styles'
+import { TERMINAL_KEY_TARGET_HEIGHT } from './TerminalKeyTarget'
 
 const KEY_HEIGHT = 32
-const KEY_ROW_HEIGHT = 46
+const KEY_ROW_HEIGHT = TERMINAL_KEY_TARGET_HEIGHT
 const KEY_GAP = spacing.sm
 const TERMINAL_KEY_FONT_SIZE = 13
 // One key holds all four arrows, so they fit on screen next to Esc, Tab, Ctrl and Alt.
 const ARROW_SEGMENT_WIDTH = 28
 const KEY_RADIUS = radii.control
 // The smart group wraps its keys with this much room on each side, inside the same row.
-const SMART_GROUP_INSET = spacing.xs
-
-/** An arrow segment's touch box: the row's height, and halfway into the gap on the cluster's ends. */
-export const TERMINAL_ARROW_HIT_SLOP = {
-  top: (KEY_ROW_HEIGHT - KEY_HEIGHT) / 2,
-  bottom: (KEY_ROW_HEIGHT - KEY_HEIGHT) / 2
-} as const
-
-/** Grows each 32 pt key to the row's height and halfway into its neighbours' gaps. */
-export const TERMINAL_KEY_HIT_SLOP = {
-  top: (KEY_ROW_HEIGHT - KEY_HEIGHT) / 2,
-  bottom: (KEY_ROW_HEIGHT - KEY_HEIGHT) / 2,
-  left: KEY_GAP / 2,
-  right: KEY_GAP / 2
-} as const
+export const SMART_GROUP_INSET = spacing.xs
 
 const key = {
   height: KEY_HEIGHT,
@@ -57,6 +44,9 @@ export const terminalDockStylesSheet = themedStyleSheet((colors, scheme) => ({
   toolbarTrailing: {
     flexDirection: 'row',
     alignItems: 'center'
+  },
+  toolbarTrailingKey: {
+    height: TERMINAL_KEY_TARGET_HEIGHT
   },
   // The phone's live field takes keystrokes unseen: still focusable, so never display none.
   // Keep full width and unclipped height: Android WebView resets the caret to 0 when width or height clips the input.
@@ -87,19 +77,25 @@ export const terminalDockStylesSheet = themedStyleSheet((colors, scheme) => ({
   },
   keyScrollContent: {
     alignItems: 'center',
-    gap: KEY_GAP,
-    paddingVertical: (KEY_ROW_HEIGHT - KEY_HEIGHT) / 2
+    gap: KEY_GAP
   },
   key: {
     ...key,
     backgroundColor: colors.bgRaised
   },
   arrowCluster: {
+    height: KEY_ROW_HEIGHT,
+    flexDirection: 'row'
+  },
+  // Drawn behind the arrows, whose touch boxes stand taller than it.
+  arrowClusterFill: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: (KEY_ROW_HEIGHT - KEY_HEIGHT) / 2,
     height: KEY_HEIGHT,
-    flexDirection: 'row',
     borderRadius: KEY_RADIUS,
-    backgroundColor: colors.bgRaised,
-    overflow: 'hidden'
+    backgroundColor: colors.bgRaised
   },
   arrowKey: {
     width: ARROW_SEGMENT_WIDTH,
@@ -110,9 +106,6 @@ export const terminalDockStylesSheet = themedStyleSheet((colors, scheme) => ({
   arrowKeyDivided: {
     borderLeftWidth: StyleSheet.hairlineWidth,
     borderLeftColor: colors.translucentFill
-  },
-  arrowKeyPressed: {
-    backgroundColor: colors.translucentFill
   },
   // The user's own keys from Settings, told apart from the built-in ones.
   customKey: {

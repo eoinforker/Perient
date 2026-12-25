@@ -33,12 +33,13 @@ export const prTabStylesSheet = themedStyleSheet((colors) => ({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingTop: spacing.xs
+    paddingTop: spacing.xs,
+    paddingBottom: spacing.xs
   },
   sectionLabel: { ...type.sectionHeader, color: colors.textSecondary },
   textAction: { ...type.buttonCompact, color: colors.textPrimary },
   descriptionMuted: { ...type.body, color: colors.textMuted },
-  showMore: { ...type.button, color: colors.textPrimary, paddingTop: spacing.xs },
+  showMore: { ...type.button, color: colors.textPrimary, paddingTop: spacing.sm },
   errorText: { ...type.footnote, color: colors.statusRed },
   footer: {
     paddingHorizontal: spacing.lg,

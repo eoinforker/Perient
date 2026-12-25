@@ -102,7 +102,7 @@ export function renderCommitRow(
         lineBelow={item.lineBelow}
         marker={item.pushed === false ? 'hollow' : 'filled'}
       />
-      <View style={[styles.rowMain, styles.rowDivider]}>
+      <View style={[styles.rowMain, item.lineBelow && styles.rowDivider]}>
         <View style={styles.rowText}>
           <Text style={styles.subject} numberOfLines={1}>
             {row.subject}

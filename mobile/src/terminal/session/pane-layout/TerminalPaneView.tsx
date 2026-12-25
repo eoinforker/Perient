@@ -5,7 +5,13 @@ import { useFocusEffect } from 'expo-router'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
 import type { ParsedFileLinkLocation } from '../../../../../src/shared/file-links/file-link-location'
 import { terminalPaneKeyboardLayout } from './mobile-terminal-pane-layout'
-import { spacing, typography, pressedStyle } from '../../../theme/mobile-theme'
+import {
+  pressedStyle,
+  radii,
+  spacing,
+  systemColorScheme,
+  typography
+} from '../../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../../theme/themed-styles'
 import type { TerminalFrame, TerminalHostSettings } from '../../webview/terminal-webview-messages'
 import { TerminalWebView } from '../../webview/TerminalWebView'
@@ -18,6 +24,8 @@ import type {
   TerminalPointerInput,
   TerminalWebViewHandle
 } from '../../webview/terminal-webview-contract'
+import { isTerminalBackgroundLight } from '../../../../../src/shared/terminal-themes/terminal-title-contrast'
+import { useMobileColorScheme } from '../../../theme/use-mobile-color-scheme'
 import type { RuntimeMobileTerminalTheme } from '../../../../../src/shared/remote-runtime/session-graph/runtime-mobile-session-tab-contracts'
 import { DEFAULT_TERMINAL_THEME } from '../../terminal-webview-html/theme'
 import { MobileSplitPaneHeadingContent } from '../../../session/tabs/MobileSplitPaneHeadingContent'
@@ -99,6 +107,10 @@ export function TerminalPaneView({
   onCellBoxChange
 }: TerminalPaneViewProps) {
   const styles = useThemedStyles(stylesSheet)
+  const ground = terminalTheme?.theme.background || DEFAULT_TERMINAL_THEME.background
+  const appSurface = systemColorScheme(useMobileColorScheme())
+  const contrastsWithApp =
+    isTerminalBackgroundLight(ground, { appSurface }) !== (appSurface === 'light')
   const t = useMobileTranslation()
   useEffect(() => () => onDocumentReleased(handle), [handle, onDocumentReleased])
   const [routeFocused, setRouteFocused] = useState(false)
@@ -180,9 +192,8 @@ export function TerminalPaneView({
         style={[
           styles.paneViewport,
           // The gutter is the terminal's own ground, so the text keeps off the screen edges.
-          {
-            backgroundColor: terminalTheme?.theme.background || DEFAULT_TERMINAL_THEME.background
-          }
+          { backgroundColor: ground },
+          contrastsWithApp && styles.paneViewportFramed
         ]}
       >
         <View
@@ -247,6 +258,8 @@ const stylesSheet = themedStyleSheet((colors) => ({
     ...StyleSheet.absoluteFill
   },
   paneViewport: { flex: 1, overflow: 'hidden' },
+  // The computer picks the terminal's colours; against the other scheme it reads as a framed screen, not a hole.
+  paneViewportFramed: { borderRadius: radii.control },
   // A full touch target: tapping a heading is how the other pane takes the keys.
   paneHeading: {
     minHeight: PANE_HEADING_HEIGHT,

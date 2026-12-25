@@ -183,11 +183,11 @@ export function MobileSessionCommandDock({
               ? {
                   trailing: (
                     <View ref={keepsKeyboard} style={dockStyles.toolbarTrailing}>
-                      {mic(inputStyles.ghostButton)}
+                      {mic([inputStyles.ghostButton, dockStyles.toolbarTrailingKey])}
                       <MobileTerminalKeyboardToggle
                         canSend={canSend}
                         keyboardUp={keyboardLift > 0}
-                        buttonStyle={inputStyles.ghostButton}
+                        buttonStyle={[inputStyles.ghostButton, dockStyles.toolbarTrailingKey]}
                         disabledButtonStyle={inputStyles.disabled}
                         onShowKeyboard={controller.focusLiveInput}
                         onDismissKeyboard={controller.dismissSoftwareKeyboard}

@@ -23,14 +23,15 @@ export const paddedIconButton = {
 const MIRRORED = { transform: [{ scaleX: -1 }] } as const
 
 export const CHAT_ACTION_GLYPH = 16
-export const CHAT_ACTION_GAP = spacing.lg
+/** Pitch of 44, so each action's target is 44 wide. */
+export const CHAT_ACTION_GAP = 44 - CHAT_ACTION_GLYPH
 export const chatActionIcon = {
   size: CHAT_ACTION_GLYPH,
   strokeWidth: 1.5,
   absoluteStrokeWidth: true
 } as const
 const targetOutset = (44 - CHAT_ACTION_GLYPH) / 2
-/** A message action: 44 pt tall and one pitch wide, laid out at its glyph so neighbours never overlap. */
+/** A message action: a 44 pt target, laid out at its glyph so neighbours never overlap. */
 export const chatActionButton = {
   paddingVertical: targetOutset,
   marginVertical: -targetOutset,

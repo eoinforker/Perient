@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import {
-  Pressable,
   ScrollView,
   Text,
   View,
@@ -45,6 +44,7 @@ import type {
   AgentSmartKeySet
 } from '../../../../../src/shared/terminal/input/agent-smart-keys'
 import { MobileSessionSmartKeys } from './MobileSessionSmartKeys'
+import { TerminalKeyTarget } from './TerminalKeyTarget'
 import { MobileTerminalDirectionPad } from './MobileTerminalDirectionPad'
 import { MobileTerminalHistorySheet } from './MobileTerminalHistorySheet'
 import {
@@ -188,7 +188,8 @@ export function MobileTerminalToolbar({
       history: () => setHistoryOpen(true)
     }
     return (
-      <Pressable
+      <TerminalKeyTarget
+        reach={1}
         key={id}
         style={itemStyle(open && styles.itemOpen, off)}
         disabled={off}
@@ -209,7 +210,7 @@ export function MobileTerminalToolbar({
         aria-expanded={id === 'dpad' || id === 'shortcuts' ? open : undefined}
       >
         {icon(ACTION_ICONS[id])}
-      </Pressable>
+      </TerminalKeyTarget>
     )
   }
 
@@ -219,7 +220,8 @@ export function MobileTerminalToolbar({
     const armed = latch !== 'off'
     const touchId = `latch:${id}`
     return (
-      <Pressable
+      <TerminalKeyTarget
+        reach={1}
         key={id}
         style={itemStyle(armed && styles.itemArmed)}
         disabled={!canSend}
@@ -253,7 +255,7 @@ export function MobileTerminalToolbar({
       >
         {label(MODIFIER_LABELS[id], armed)}
         {latch === 'locked' ? <View style={styles.lockBar} /> : null}
-      </Pressable>
+      </TerminalKeyTarget>
     )
   }
 
@@ -263,7 +265,8 @@ export function MobileTerminalToolbar({
       return null
     }
     return (
-      <Pressable
+      <TerminalKeyTarget
+        reach={1}
         key={id}
         style={itemStyle()}
         {...pressProps(key)}
@@ -271,7 +274,7 @@ export function MobileTerminalToolbar({
         accessibilityLabel={terminalAccessoryKeyAccessibilityLabel(key, t) ?? key.label}
       >
         {id === 'backspace' ? icon(Delete) : label(key.label)}
-      </Pressable>
+      </TerminalKeyTarget>
     )
   }
 
@@ -281,7 +284,8 @@ export function MobileTerminalToolbar({
       return null
     }
     return (
-      <Pressable
+      <TerminalKeyTarget
+        reach={1}
         key={item.id}
         style={itemStyle()}
         disabled={!canSend}
@@ -304,7 +308,7 @@ export function MobileTerminalToolbar({
         <Text style={[styles.itemText, styles.customItemText]} numberOfLines={1}>
           {key.label}
         </Text>
-      </Pressable>
+      </TerminalKeyTarget>
     )
   }
 

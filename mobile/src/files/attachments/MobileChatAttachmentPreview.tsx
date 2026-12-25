@@ -85,11 +85,11 @@ export function MobileChatAttachmentPreview({ params }: { params: MobileFilePrev
       disabled={disabled}
       onPress={onActivate}
       style={({ pressed }) => [
-        [styles.backButton, disabled && styles.saveButtonDisabled],
+        [styles.barAction, disabled && styles.saveButtonDisabled],
         pressed && pressedStyle
       ]}
     >
-      <Text style={styles.meta}>{label}</Text>
+      <Text style={styles.barActionText}>{label}</Text>
     </Pressable>
   )
   return (

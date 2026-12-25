@@ -136,23 +136,32 @@ export const filePreviewStylesSheet = themedStyleSheet((colors) => ({
 export const chatAttachmentPreviewStylesSheet = themedStyleSheet((colors, scheme) => ({
   ...filePreviewStylesSheet.resolve(scheme),
   topBar: {
-    minHeight: 58,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
-    paddingHorizontal: spacing.md
+    gap: spacing.sm,
+    paddingHorizontal: layout.screenInset,
+    paddingTop: spacing.sm
   },
-  backButton: {
-    width: 44,
+  barAction: {
     height: 44,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radii.control
+    paddingHorizontal: spacing.lg,
+    borderRadius: radii.pill,
+    backgroundColor: colors.bgRaised
   },
+  barActionText: { ...type.buttonCompact, color: colors.textPrimary },
   meta: {
-    marginTop: 2,
+    ...type.footnote,
     color: colors.textSecondary,
-    fontSize: typography.metaSize
+    paddingHorizontal: layout.screenInset,
+    paddingVertical: spacing.sm
+  },
+  errorText: {
+    ...type.footnote,
+    color: colors.statusRed,
+    paddingHorizontal: layout.screenInset,
+    paddingBottom: spacing.sm
   },
   saveButtonDisabled: {
     opacity: 0.42
