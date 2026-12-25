@@ -1,7 +1,7 @@
 import { CircleAlert, CheckCheck, Ellipsis, Trash2 } from 'lucide-react-native'
 import { MobileHomeOffline } from './MobileHomeOffline'
 import { useCallback, useMemo, useRef, useState, type ReactElement } from 'react'
-import { Animated, StyleSheet, View, type HostInstance } from 'react-native'
+import { Animated, View, type HostInstance } from 'react-native'
 import { botItemPaneKey } from '../../../../src/shared/bots/bot-notification-pane-keys'
 import { BrandRefreshControl } from '../../components/refresh/BrandRefreshControl'
 import { FoxRefreshStage } from '../../components/refresh/FoxRefreshStage'
@@ -20,12 +20,13 @@ import {
 import { useActivityOrder } from '../../activity/activity-order'
 import { useActivityBotItems } from '../../activity/use-activity-bot-items'
 import { useActivityProjects } from '../../activity/use-activity-projects'
-import { ACTIVITY_ROW_TEXT_INSET, MobileActivityRow } from '../../activity/MobileActivityRow'
+import { MobileActivityRow } from '../../activity/MobileActivityRow'
 import {
   ACTIVITY_UNREAD_TOGGLE_HEIGHT,
   MobileActivityUnreadToggle
 } from '../../activity/MobileActivityUnreadToggle'
 import type { AgentListRow } from '../../agents/agent-list-rows'
+import { AGENT_ROW_TEXT_INSET } from '../../agents/AgentRowPicture'
 import type { AgentListRowHandlers } from '../../agents/MobileAgentListRows'
 import { botPlaceClient, useOpenBotHome } from '../../bots/use-open-bot-home'
 import { TransientToast, useTransientToast } from '../../components/feedback/TransientToast'
@@ -40,6 +41,7 @@ import { useResponsiveLayout } from '../../layout/responsive-layout'
 import { spacing } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColorScheme } from '../../theme/use-mobile-color-scheme'
+import { HomeListCell } from '../HomeListCell'
 import type { MobileHomeData } from '../use-mobile-home-data'
 import { MobileHomeTabEmpty } from './MobileHomeTabEmpty'
 import { useHomeTabComputer } from './MobileHomeTabComputer'
@@ -187,19 +189,22 @@ export function MobileHomeActivityTab(props: {
 
   const nameDesktop = hosts.length > 1 && hostFilter === null
   const hostById = useMemo(() => new Map(hosts.map((host) => [host.id, host])), [hosts])
+  const lastIndex = entries.length - 1
   const renderItem = useCallback(
-    ({ item }: { item: ActivityEntry }) => (
-      <MobileActivityRow
-        entry={item}
-        project={item.kind === 'agent' && !item.row.entry.bot ? projectOf(item.row) : null}
-        host={item.kind === 'agent' ? (hostById.get(item.row.hostId) ?? null) : null}
-        nameDesktop={nameDesktop}
-        handlers={agentHandlers}
-        onOpenBot={openBotEntry}
-        onClearItem={clearItem}
-      />
+    ({ item, index }: { item: ActivityEntry; index: number }) => (
+      <HomeListCell first={index === 0} last={index === lastIndex} inset={AGENT_ROW_TEXT_INSET}>
+        <MobileActivityRow
+          entry={item}
+          project={item.kind === 'agent' && !item.row.entry.bot ? projectOf(item.row) : null}
+          host={item.kind === 'agent' ? (hostById.get(item.row.hostId) ?? null) : null}
+          nameDesktop={nameDesktop}
+          handlers={agentHandlers}
+          onOpenBot={openBotEntry}
+          onClearItem={clearItem}
+        />
+      </HomeListCell>
     ),
-    [agentHandlers, clearItem, hostById, nameDesktop, openBotEntry, projectOf]
+    [agentHandlers, clearItem, hostById, lastIndex, nameDesktop, openBotEntry, projectOf]
   )
 
   const filteredHosts = hosts.filter((host) => hostFilter === null || host.id === hostFilter)
@@ -234,7 +239,13 @@ export function MobileHomeActivityTab(props: {
       )
     }
     return unreadOnly ? (
-      <ActivityEmpty title={t('activity.empty.noUnread', 'No unread activity')} />
+      <ActivityEmpty
+        title={t('activity.empty.noUnread', 'No unread activity')}
+        message={t(
+          'activity.empty.noUnreadDetail',
+          'What you haven’t opened yet shows up here. Turn off Unread to see the rest.'
+        )}
+      />
     ) : (
       <ActivityEmpty
         title={t('activity.empty.caughtUp', 'You’re all caught up')}
@@ -288,7 +299,6 @@ export function MobileHomeActivityTab(props: {
             data={entries}
             extraData={colorScheme}
             keyExtractor={(entry) => entry.key}
-            ItemSeparatorComponent={ActivitySeparator}
             renderItem={renderItem}
             ListFooterComponent={itemStatus ?? undefined}
             ListEmptyComponent={
@@ -330,23 +340,16 @@ export function MobileHomeActivityTab(props: {
   )
 }
 
-function ActivitySeparator() {
-  const styles = useThemedStyles(stylesSheet)
-  return <View style={styles.separator} />
-}
-
 function ActivityEmpty(props: { title: string; message?: string }) {
   return <MobileHomeTabEmpty bot="allClear" {...props} />
 }
 
-const stylesSheet = themedStyleSheet((colors) => ({
+const stylesSheet = themedStyleSheet(() => ({
   list: { flex: 1 },
   // The last row scrolls clear of the floating toggle.
-  content: { paddingBottom: ACTIVITY_UNREAD_TOGGLE_HEIGHT + spacing.lg * 2 },
-  inset: { paddingHorizontal: spacing.lg },
-  separator: {
-    height: StyleSheet.hairlineWidth,
-    backgroundColor: colors.separator,
-    marginLeft: ACTIVITY_ROW_TEXT_INSET
-  }
+  content: {
+    paddingTop: spacing.sm,
+    paddingBottom: ACTIVITY_UNREAD_TOGGLE_HEIGHT + spacing.lg * 2
+  },
+  inset: { paddingHorizontal: spacing.lg }
 }))

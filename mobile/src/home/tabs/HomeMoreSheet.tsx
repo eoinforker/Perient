@@ -6,14 +6,21 @@ import Animated, {
   useAnimatedScrollHandler,
   useSharedValue
 } from 'react-native-reanimated'
+import Svg, { Path } from 'react-native-svg'
 import { BottomDrawer } from '../../components/bottom-drawer/BottomDrawer'
-import { LIST_LEADING_INSET, ListGroup, ListRow } from '../../components/list/ListGroup'
+import {
+  LIST_ICON_SIZE,
+  LIST_LEADING_INSET,
+  ListGroup,
+  ListRow,
+  SectionHeader
+} from '../../components/list/ListGroup'
 import { SheetHeader } from '../../components/nav-bar/SheetHeader'
 import { DragReorderList } from '../../components/reorder/DragReorderList'
 import { setDragReorderScrollEnabled } from '../../components/reorder/drag-reorder-scroll-lock'
 import { translate } from '../../i18n/mobile-i18n'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
-import { spacing, type } from '../../theme/mobile-theme'
+import { radii, spacing, type } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import { HOME_TAB_ICONS } from './home-tab-icons'
@@ -173,7 +180,7 @@ const DestinationList = memo(function DestinationList({
       <ListRow
         key={id}
         title={labels[id]}
-        leading={<Icon size={22} color={colors.textPrimary} active={id === active} />}
+        leading={<Icon size={LIST_ICON_SIZE} color={colors.textSecondary} active={id === active} />}
         value={
           locked
             ? t('home.more.alwaysFirst', 'Always first')
@@ -224,9 +231,9 @@ const DestinationList = memo(function DestinationList({
           renderRow={(entry) =>
             entry === IN_MORE ? (
               <View style={styles.split}>
-                <Text style={styles.splitLabel} accessibilityRole="header">
-                  {t('home.more.inMore', 'In More')}
-                </Text>
+                <SplitCorners edge="above" />
+                <SectionHeader title={t('home.more.inMore', 'In More')} />
+                <SplitCorners edge="below" />
               </View>
             ) : (
               row(entry)
@@ -237,13 +244,37 @@ const DestinationList = memo(function DestinationList({
       <ListGroup>
         <ListRow
           title={t('home.more.settings', 'Settings')}
-          leading={<Settings size={22} color={colors.textPrimary} strokeWidth={1.5} />}
+          leading={<Settings size={LIST_ICON_SIZE} color={colors.textSecondary} />}
+          navigates
           onPress={() => onOpen('settings')}
         />
       </ListGroup>
     </Animated.ScrollView>
   )
 })
+
+const R = radii.surface
+// What a rounded bottom-left corner leaves uncovered.
+const CORNER = `M0 0V${R}H${R}A${R} ${R} 0 0 1 0 0Z`
+
+/** Rounds the rows beside the split, so the one drag list reads as two cards. */
+function SplitCorners({ edge }: { edge: 'above' | 'below' }) {
+  const styles = useThemedStyles(stylesSheet)
+  const colors = useMobileColors()
+  return (
+    <View
+      pointerEvents="none"
+      style={[styles.corners, edge === 'above' ? styles.cornersAbove : styles.cornersBelow]}
+    >
+      <Svg width={R} height={R}>
+        <Path d={CORNER} fill={colors.sheetSurface} />
+      </Svg>
+      <Svg width={R} height={R} style={styles.mirrored}>
+        <Path d={CORNER} fill={colors.sheetSurface} />
+      </Svg>
+    </View>
+  )
+}
 
 type PreviewHandle = { show: (order: readonly HomeDestinationId[] | null) => void }
 
@@ -277,14 +308,24 @@ function PreviewTabBar({
 const stylesSheet = themedStyleSheet((colors) => ({
   shrink: { flexGrow: 0, flexShrink: 1, minHeight: 0 },
   content: { gap: spacing.md, paddingBottom: spacing.lg },
-  explainer: { ...type.sectionHeader, color: colors.textSecondary, textAlign: 'center' },
+  explainer: {
+    ...type.footnote,
+    color: colors.textSecondary,
+    textAlign: 'center',
+    paddingHorizontal: spacing.lg
+  },
   // Lines up with the grips below it.
   lock: { width: 18, alignItems: 'center' },
-  split: {
-    backgroundColor: colors.sheetSurface,
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.md,
-    paddingBottom: spacing.xsm
+  split: { backgroundColor: colors.sheetSurface },
+  corners: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    height: radii.surface,
+    flexDirection: 'row',
+    justifyContent: 'space-between'
   },
-  splitLabel: { ...type.sectionHeader, color: colors.textSecondary }
+  cornersAbove: { top: -radii.surface },
+  cornersBelow: { bottom: -radii.surface, transform: [{ scaleY: -1 }] },
+  mirrored: { transform: [{ scaleX: -1 }] }
 }))

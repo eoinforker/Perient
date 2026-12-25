@@ -1319,6 +1319,10 @@
       "hours_other": "{{count}}h",
       "minutes_one": "{{count}}m",
       "minutes_other": "{{count}}m"
+    },
+    "row": {
+      "runningTerminals_one": "{{count}} terminal running",
+      "runningTerminals_other": "{{count}} terminals running"
     }
   }
 }

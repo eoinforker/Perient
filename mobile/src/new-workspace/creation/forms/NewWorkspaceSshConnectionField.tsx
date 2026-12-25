@@ -20,7 +20,7 @@ export function NewWorkspaceSshConnectionField({
   return (
     <View style={styles.field}>
       <Text style={styles.label}>
-        {t('components.newWorkspaceSshConnectionField.label', 'SSH Connection')}
+        {t('components.newWorkspaceSshConnectionField.label', 'SSH connection')}
       </Text>
       <View style={styles.sshBox}>
         <View style={styles.sshRow}>
@@ -53,7 +53,7 @@ export function NewWorkspaceSshConnectionField({
             >
               <Text style={styles.sshConnectText}>
                 {sshGate.connectInProgress
-                  ? t('components.newWorkspaceSshConnectionField.connecting', 'Connecting...')
+                  ? t('components.newWorkspaceSshConnectionField.connecting', 'Connecting…')
                   : t('components.newWorkspaceSshConnectionField.connect', 'Connect')}
               </Text>
             </Pressable>
@@ -64,7 +64,7 @@ export function NewWorkspaceSshConnectionField({
           <Text style={styles.sshSubtitle}>
             {t(
               'components.newWorkspaceSshConnectionField.serverRecovery',
-              'Its server needs recovering from the desktop: Settings → SSH hosts → Recover server.'
+              'Its server needs recovering on your computer: Settings → SSH hosts → Recover server.'
             )}
           </Text>
         ) : null}

@@ -62,7 +62,7 @@ export const MobileAgentListRow = memo(function MobileAgentListRow(props: {
   const t = useMobileTranslation()
   const colors = useMobileColors()
   const homeListStyles = useThemedStyles(homeListStylesSheet)
-  const styles = useThemedStyles(stylesSheet)
+  const styles = useThemedStyles(agentListRowStylesSheet)
   const { row, triageMode, onTriageAction } = props
   const { agent } = row.entry
   const desktop = useHostDisplay(props.host).title
@@ -278,7 +278,8 @@ export const MobileAgentListRow = memo(function MobileAgentListRow(props: {
   )
 }, areStructurallyEqual)
 
-const stylesSheet = themedStyleSheet((colors) => ({
+/** Shared with Activity, which lists the same sessions. */
+export const agentListRowStylesSheet = themedStyleSheet((colors) => ({
   text: { flex: 1, minWidth: 0, paddingTop: 12, paddingBottom: 13, paddingRight: 16, gap: 4 },
   titleLine: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
   // Opaque so swipe actions stay hidden behind the row; the press wash layers over it.

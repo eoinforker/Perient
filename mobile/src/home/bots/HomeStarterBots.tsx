@@ -38,7 +38,6 @@ export const HomeStarterBots = memo(function HomeStarterBots(props: {
   return (
     <>
       <MobileHomeSectionHeading
-        flush
         title={
           props.rows.length === 0
             ? t('home.starters.first', 'Pick your first bot')

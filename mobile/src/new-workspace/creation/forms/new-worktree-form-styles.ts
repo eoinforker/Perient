@@ -1,26 +1,18 @@
-import { radii, spacing } from '../../../theme/mobile-theme'
+import { radii, spacing, type } from '../../../theme/mobile-theme'
 import { themedStyleSheet } from '../../../theme/themed-styles'
 import { LIST_ROW_PADDING } from '../../../components/list/ListGroup'
 
 export const newWorktreeFormStylesSheet = themedStyleSheet((colors) => ({
-  header: {
-    marginTop: -spacing.xs
-  },
   // About the loaded form's height, so the sheet slides up once instead of growing when projects arrive.
   formPlaceholder: {
     minHeight: 440
   },
-  emptyText: {
-    color: colors.textSecondary,
-    fontSize: 15
-  },
   // A field's own label, set like a SectionHeader so it lines up with the field's text.
   fieldLabel: {
-    fontSize: 13,
-    fontWeight: '500',
+    ...type.sectionHeader,
     color: colors.textSecondary,
     paddingHorizontal: LIST_ROW_PADDING,
-    marginBottom: 6
+    marginBottom: spacing.xsm
   },
   options: {
     gap: spacing.lg,
@@ -28,8 +20,8 @@ export const newWorktreeFormStylesSheet = themedStyleSheet((colors) => ({
     paddingBottom: spacing.xs
   },
   repoDot: {
-    width: 10,
-    height: 10,
+    width: 8,
+    height: 8,
     borderRadius: radii.pill
   },
   disabled: {
@@ -40,11 +32,10 @@ export const newWorktreeFormStylesSheet = themedStyleSheet((colors) => ({
     marginTop: spacing.lg
   },
   label: {
-    fontSize: 13,
-    fontWeight: '500',
+    ...type.sectionHeader,
     color: colors.textSecondary,
     paddingHorizontal: LIST_ROW_PADDING,
-    marginBottom: 6
+    marginBottom: spacing.xsm
   },
   sshBox: {
     backgroundColor: colors.sheetGroup,
@@ -77,17 +68,17 @@ export const newWorktreeFormStylesSheet = themedStyleSheet((colors) => ({
     minWidth: 0
   },
   sshTitle: {
-    fontSize: 15,
+    ...type.rowTitle,
     color: colors.textPrimary,
     fontWeight: '500'
   },
   sshSubtitle: {
-    fontSize: 13,
+    ...type.rowSubtitle,
     color: colors.textSecondary,
-    marginTop: 1
+    marginTop: spacing.xxs
   },
   sshConnectButton: {
-    minHeight: 32,
+    minHeight: 44,
     justifyContent: 'center',
     borderRadius: radii.pill,
     borderWidth: 1,
@@ -96,22 +87,21 @@ export const newWorktreeFormStylesSheet = themedStyleSheet((colors) => ({
   },
   sshConnectText: {
     color: colors.textPrimary,
-    fontSize: 13,
-    fontWeight: '600'
+    ...type.buttonCompact
   },
   errorInline: {
-    color: colors.statusRed,
-    fontSize: 12
+    ...type.footnote,
+    color: colors.statusRed
   },
   notice: {
-    fontSize: 13,
-    color: colors.statusAmber,
+    ...type.footnote,
+    color: colors.statusAmberText,
     paddingHorizontal: LIST_ROW_PADDING,
     marginTop: spacing.sm
   },
   error: {
+    ...type.footnote,
     color: colors.statusRed,
-    fontSize: 13,
     paddingHorizontal: LIST_ROW_PADDING,
     marginTop: spacing.lg
   },
@@ -122,15 +112,15 @@ export const newWorktreeFormStylesSheet = themedStyleSheet((colors) => ({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: spacing.md,
-    marginBottom: 6
+    paddingHorizontal: LIST_ROW_PADDING,
+    marginBottom: spacing.xsm
   },
   setupLabel: {
-    fontSize: 13,
+    ...type.sectionHeader,
     color: colors.textSecondary
   },
   setupSource: {
-    fontSize: 13,
+    ...type.footnote,
     color: colors.textMuted
   }
 }))

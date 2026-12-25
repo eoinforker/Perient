@@ -203,7 +203,7 @@ export function renderMobileTasksProjectDetailDrawer(model: ConnectionPresentati
               <ListRow
                 key="create"
                 title={t('tasks.projectDetailDrawer.createWorkspace', 'Create workspace')}
-                leading={<Plus size={16} color={colors.textPrimary} />}
+                leading={<Plus size={18} color={colors.textPrimary} />}
                 disabled={creatingKey === `github-project:${projectRowItem.id}`}
                 onPress={() =>
                   projectRowHandoff.closeThen(
@@ -223,7 +223,7 @@ export function renderMobileTasksProjectDetailDrawer(model: ConnectionPresentati
               <ListRow
                 key="open"
                 title={t('tasks.projectDetailDrawer.openInGitHub', 'Open in GitHub')}
-                leading={<ExternalLink size={16} color={colors.textPrimary} />}
+                leading={<ExternalLink size={18} color={colors.textPrimary} />}
                 onPress={() => {
                   if (projectRowItem.content.url) {
                     void openExternalLink(projectRowItem.content.url)
@@ -239,7 +239,7 @@ export function renderMobileTasksProjectDetailDrawer(model: ConnectionPresentati
                     ? t('common.copied', 'Copied')
                     : t('tasks.projectDetailDrawer.copyGitHubLink', 'Copy GitHub link')
                 }
-                leading={<Copy size={16} color={colors.textPrimary} />}
+                leading={<Copy size={18} color={colors.textPrimary} />}
                 onPress={() =>
                   projectRowItem.content.url
                     ? void copyTaskLink(
@@ -291,7 +291,7 @@ export function renderMobileTasksProjectDetailDrawer(model: ConnectionPresentati
                         'Merge requires this repository in Ceruden.'
                       )
                 }
-                leading={<GitBranch size={16} color={colors.textPrimary} />}
+                leading={<GitBranch size={18} color={colors.textPrimary} />}
                 disabled={projectMutating || !projectRowHostedRepo}
                 onPress={() => setMergeMethodProjectRow(projectRowItem)}
               />

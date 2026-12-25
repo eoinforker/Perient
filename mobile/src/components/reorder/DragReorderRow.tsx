@@ -174,6 +174,8 @@ export function DragReorderRow({
     ]
   )
 
+  // A divider draws the corners of the cards on both sides of it.
+  const holdsSlot = fixedKeys.includes(rowKey)
   const rowTop = useSharedValue(0)
   useAnimatedReaction(
     () => ({
@@ -206,7 +208,7 @@ export function DragReorderRow({
       position: placed ? ('absolute' as const) : ('relative' as const),
       top: 0,
       // Stay above neighbours while the lift eases off.
-      zIndex: active || lift.value > 0 ? 2 : 0,
+      zIndex: active || lift.value > 0 ? 2 : holdsSlot ? 1 : 0,
       elevation: 4 * raised,
       shadowOpacity: 0.3 * raised,
       backgroundColor:
@@ -227,7 +229,8 @@ export function DragReorderRow({
     rowTop,
     lift,
     activeBackground,
-    restingBackground
+    restingBackground,
+    holdsSlot
   ])
   // The last slot's row draws no hairline: the group's edge ends it. The layout's ordered keys
   // name it in one read, so a drag costs each row O(1).
@@ -332,10 +335,13 @@ const stylesSheet = themedStyleSheet((colors) => ({
   handle: {
     alignSelf: 'stretch',
     justifyContent: 'center',
-    paddingHorizontal: spacing.md
+    // 44 pt wide, the grip in the column a chevron takes.
+    paddingLeft: 10,
+    paddingRight: spacing.lg
   },
   queueHandle: {
-    paddingHorizontal: spacing.xs
+    paddingLeft: spacing.xs,
+    paddingRight: spacing.xs
   },
   // A border, not a filled box: the page drops a sub-pixel box inside a moving row's layer.
   rowSeparator: {

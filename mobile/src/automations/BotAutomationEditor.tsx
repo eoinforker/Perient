@@ -359,7 +359,7 @@ export function BotAutomationEditor(props: {
                     key={trigger.id}
                     title={eventLabel(trigger, t)}
                     wrapTitle
-                    leading={<Zap size={17} color={colors.statusAmber} strokeWidth={1.8} />}
+                    leading={<Zap size={18} color={colors.statusAmber} strokeWidth={1.8} />}
                   />
                 )),
                 ...(askInChat

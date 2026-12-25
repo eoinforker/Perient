@@ -74,7 +74,8 @@ export function MobileMcpServerList(props: {
         <ListRow
           key="add"
           title={t('mcpServers.addServer', 'Add a server')}
-          leading={<Plus size={18} color={colors.textMuted} />}
+          accent
+          leading={<Plus size={18} color={colors.accentBlue} />}
           disabled={!props.online}
           onPress={props.onAdd}
         />

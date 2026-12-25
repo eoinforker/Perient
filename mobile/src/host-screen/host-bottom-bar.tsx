@@ -35,6 +35,7 @@ export function HostBottomBar({
   const { actions, activeFilterCount, connState, hidden, insets, state } = controller
   return (
     <BottomSearchBar
+      grouped
       value={state.search}
       onChangeText={state.setSearch}
       placeholder={t('hostScreen.hostBottomBar.search', 'Search')}

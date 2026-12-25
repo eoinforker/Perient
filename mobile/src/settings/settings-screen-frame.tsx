@@ -6,7 +6,7 @@ import { NavBar } from '../components/nav-bar/NavBar'
 import { NavBarButton, NavBarButtonOnSheetContext } from '../components/nav-bar/NavBarButton'
 import { ListGroup, LIST_ROW_PADDING, SectionHeader } from '../components/list/ListGroup'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
-import { spacing } from '../theme/mobile-theme'
+import { spacing, type } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 
 type SettingsNavBarProps = {
@@ -148,15 +148,14 @@ export const settingsScreenStylesSheet = themedStyleSheet((colors) => ({
   fill: { flexGrow: 1 },
   untitledGap: { marginTop: spacing.lg },
   note: {
-    fontSize: 13,
-    lineHeight: 18,
+    ...type.footnote,
     color: colors.textSecondary,
     paddingHorizontal: LIST_ROW_PADDING,
     paddingTop: spacing.sm
   },
   noteError: { color: colors.statusRed },
   emptyRow: {
-    fontSize: 15,
+    ...type.rowTitle,
     color: colors.textSecondary,
     paddingHorizontal: LIST_ROW_PADDING,
     paddingVertical: spacing.md

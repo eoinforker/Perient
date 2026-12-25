@@ -55,7 +55,7 @@ export function JiraConnectPrompt({
       title={
         canConnect
           ? t('components.jiraConnectPrompt.connectTitle', 'Connect your Jira account')
-          : t('components.jiraConnectPrompt.connectOnDesktop', 'Connect Jira on your desktop')
+          : t('components.jiraConnectPrompt.connectOnDesktop', 'Connect Jira on your computer')
       }
       message={
         unreadable ??
@@ -66,7 +66,7 @@ export function JiraConnectPrompt({
             )
           : t(
               'components.jiraConnectPrompt.connectHint',
-              'Add your Jira site in Ceruden desktop under Settings → Integrations, then check again.'
+              'Add your Jira site in Ceruden on your computer under Settings → Integrations, then check again.'
             ))
       }
       action={

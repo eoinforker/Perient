@@ -195,6 +195,10 @@ export function PrReviewersSheet({
           <MobileStateView
             icon={Users}
             title={t('pullRequest.reviewersSection.noReviewers', 'No reviewers requested')}
+            message={t(
+              'pullRequest.reviewersSection.noReviewersDetail',
+              'The people asked to look at this pull request show up here. Search for someone to ask.'
+            )}
           />
         ) : (
           <ListGroup>

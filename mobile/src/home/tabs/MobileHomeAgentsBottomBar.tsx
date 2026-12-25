@@ -52,6 +52,7 @@ export function MobileHomeAgentsBottomBar({
   return (
     <>
       <BottomSearchBar
+        grouped
         value={query}
         onChangeText={onQueryChange}
         placeholder={t('homeSessions.search', 'Search sessions')}

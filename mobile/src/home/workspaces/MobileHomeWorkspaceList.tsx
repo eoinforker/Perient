@@ -2,7 +2,6 @@ import { useCallback, useMemo, type ReactElement } from 'react'
 import {
   Animated,
   Platform,
-  View,
   type RefreshControlProps,
   type StyleProp,
   type ViewStyle
@@ -21,6 +20,7 @@ import {
   hasWorktreeAgentState
 } from '../../worktree/workspace-list/workspace-list-ordering'
 import { isLoneMainCheckout } from '../../worktree/workspace-list/lone-main-checkout'
+import { workspaceCardEdges } from '../../worktree/workspace-list/workspace-card-edges'
 import type {
   Section,
   SectionRepo,
@@ -29,6 +29,8 @@ import type {
 } from '../../worktree/workspace-list/workspace-list-types'
 import type { MobileViewState } from '../../worktree/workspace-list/workspace-view-settings'
 import { homeRepoKey } from './use-home-repo-catalogs'
+import { HomeListCell } from '../HomeListCell'
+import { homeListStylesSheet } from '../home-list-styles'
 import type { MobileHomeTabTitleState } from '../tabs/MobileHomeTabHeader'
 
 /** The desktop list's sections, headers and rows, over every shown computer's workspaces. */
@@ -52,6 +54,7 @@ export function MobileHomeWorkspaceList(props: {
   contentContainerStyle: StyleProp<ViewStyle>
 }) {
   const styles = useThemedStyles(hostScreenStylesSheet)
+  const homeListStyles = useThemedStyles(homeListStylesSheet)
   const colorScheme = useMobileColorScheme()
   const repoLookById = useRepoLookById(props.repoById)
   const { view, collapsedGroups, searching, onOpen, onToggleCollapsed, onToggleLineage } = props
@@ -67,6 +70,15 @@ export function MobileHomeWorkspaceList(props: {
   const sectionCounts = useMemo(
     () => new Map(props.rawSections.map((section) => [section.key, section.data.length])),
     [props.rawSections]
+  )
+  const { sections } = props
+  const cardEdges = useMemo(
+    () =>
+      workspaceCardEdges(
+        sections,
+        (section) => !(groupByRepo && !searching && isLoneMainCheckout(section))
+      ),
+    [sections, groupByRepo, searching]
   )
   const renderSectionHeader = useCallback(
     ({ section }: { section: Section }) => {
@@ -86,38 +98,71 @@ export function MobileHomeWorkspaceList(props: {
           count={section.count ?? sectionCounts.get(section.key) ?? 0}
           pending={false}
           groupByRepo={groupByRepo}
+          hasRows={section.data.length > 0}
+          spaced={cardEdges.get(section.key)?.spaced === true}
           repoLook={groupByRepo && section.repo ? repoLookById.get(section.repo.id) : null}
           onToggle={searching ? ignoreToggle : onToggleCollapsed}
         />
       )
     },
-    [collapsedGroups, searching, sectionCounts, groupByRepo, repoLookById, onToggleCollapsed]
+    [
+      cardEdges,
+      collapsedGroups,
+      searching,
+      sectionCounts,
+      groupByRepo,
+      repoLookById,
+      onToggleCollapsed
+    ]
   )
   const openRow = useCallback((row: Worktree) => onOpen(row), [onOpen])
   const { computerOf } = props
   const renderItem = useCallback(
-    ({ item: { row, view: rowView }, section }: { item: WorkspaceListItem; section: Section }) => (
-      <WorktreeListRow
-        item={row}
-        view={rowView}
-        isReadOnly={false}
-        status={hasWorktreeAgentState(row) ? getWorktreeDotStatus(row) : null}
-        repoColor={
-          repoLookById.get(homeRepoKey(computerOf(row) ?? '', row.repoId))?.color ??
-          DEFAULT_REPO_BADGE_COLOR
-        }
-        repoIcon={repoLookById.get(homeRepoKey(computerOf(row) ?? '', row.repoId))?.icon ?? null}
-        hideRepo={groupByRepo && !rowView.showProjectName}
-        standsForProject={groupByRepo && !searching && isLoneMainCheckout(section)}
-        cardDetails={cardDetails}
-        agentActivityDisplayMode={view.agentActivityDisplayMode}
-        onPress={openRow}
-        onAgentPress={onOpen}
-        statusLive
-        onToggleLineage={searching ? ignoreToggle : onToggleLineage}
-      />
-    ),
+    ({
+      item: { row, view: rowView },
+      index,
+      section
+    }: {
+      item: WorkspaceListItem
+      index: number
+      section: Section
+    }) => {
+      const edges = cardEdges.get(section.key)
+      const first = index === 0 && edges?.starts !== false && !section.pendingCreations?.length
+      const last = index === section.data.length - 1 && edges?.ends !== false
+      return (
+        <HomeListCell
+          first={first}
+          last={last}
+          style={first && edges?.spaced ? homeListStyles.headinglessGroup : undefined}
+        >
+          <WorktreeListRow
+            item={row}
+            view={rowView}
+            isReadOnly={false}
+            status={hasWorktreeAgentState(row) ? getWorktreeDotStatus(row) : null}
+            repoColor={
+              repoLookById.get(homeRepoKey(computerOf(row) ?? '', row.repoId))?.color ??
+              DEFAULT_REPO_BADGE_COLOR
+            }
+            repoIcon={
+              repoLookById.get(homeRepoKey(computerOf(row) ?? '', row.repoId))?.icon ?? null
+            }
+            hideRepo={groupByRepo && !rowView.showProjectName}
+            standsForProject={groupByRepo && !searching && isLoneMainCheckout(section)}
+            cardDetails={cardDetails}
+            agentActivityDisplayMode={view.agentActivityDisplayMode}
+            onPress={openRow}
+            onAgentPress={onOpen}
+            statusLive
+            onToggleLineage={searching ? ignoreToggle : onToggleLineage}
+          />
+        </HomeListCell>
+      )
+    },
     [
+      cardEdges,
+      homeListStyles,
       repoLookById,
       computerOf,
       groupByRepo,
@@ -146,7 +191,6 @@ export function MobileHomeWorkspaceList(props: {
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode={Platform.OS === 'web' ? 'none' : 'on-drag'}
       renderSectionHeader={renderSectionHeader}
-      ItemSeparatorComponent={ListSeparator}
       ListEmptyComponent={props.empty ?? undefined}
       refreshControl={props.refreshControl}
       contentContainerStyle={[styles.list, props.contentContainerStyle]}
@@ -156,8 +200,3 @@ export function MobileHomeWorkspaceList(props: {
 }
 
 const ignoreToggle = (): void => {}
-
-function ListSeparator() {
-  const styles = useThemedStyles(hostScreenStylesSheet)
-  return <View style={styles.separator} />
-}

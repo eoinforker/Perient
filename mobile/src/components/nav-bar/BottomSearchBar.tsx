@@ -16,7 +16,7 @@ import { hexToRgb } from '../../../../src/shared/color/rgba-contrast'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { useKeyboardOcclusion } from '../../platform/keyboard/keyboard-occlusion'
 import { useReduceMotion } from '../../platform/accessibility/use-reduced-motion'
-import { feedback, radii, spacing, type } from '../../theme/mobile-theme'
+import { feedback, layout, radii, spacing, type } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import { BOTTOM_DRAWER_EASING } from '../bottom-drawer/bottom-drawer-constants'
@@ -47,8 +47,6 @@ type BarButton = {
   disabled?: boolean
   /** A filter is applied: the button lights up and shows the count. */
   badge?: number
-  /** A primary drawn like the filter button instead of filled, e.g. Tasks' New issue. */
-  plain?: boolean
 }
 
 type BottomSearchBarProps = {
@@ -225,7 +223,7 @@ export function BottomSearchBar({
             prominent={prominent}
           />
         ) : primary ? (
-          <RoundButton button={primary} emphasis={!primary.plain} prominent={prominent} />
+          <RoundButton button={primary} emphasis prominent={prominent} />
         ) : null}
       </View>
     </View>
@@ -292,7 +290,8 @@ function RoundButton({
       accessibilityState={{ disabled: button.disabled === true, selected: lit }}
       style={({ pressed }) => [
         styles.button,
-        prominent && styles.prominent,
+        // The blue fill stands out by itself, so it skips the field's rim.
+        prominent && !emphasis && styles.prominent,
         emphasis && styles.buttonEmphasis,
         lit && styles.buttonLit,
         pressed && styles.pressed,
@@ -320,7 +319,7 @@ const stylesSheet = themedStyleSheet((colors, scheme) => ({
     right: 0,
     bottom: 0,
     paddingTop: FADE_TOP_HEIGHT,
-    paddingHorizontal: spacing.md
+    paddingHorizontal: layout.screenInset
   },
   // Overlap 1pt into the gradient's opaque edge to avoid fractional-DPI seams on native Android.
   scrimSolid: {

@@ -55,7 +55,7 @@ export function MobileHomeFeedSearchResults(props: {
     >
       {starts.length > 0 ? (
         <>
-          <MobileHomeSectionHeading flush first title={t('home.search.start', 'Start')} />
+          <MobileHomeSectionHeading first title={t('home.search.start', 'Start')} />
           <View style={homeListStyles.group}>
             {starts.map((start, index) => (
               <Fragment key={start.key}>
@@ -73,7 +73,6 @@ export function MobileHomeFeedSearchResults(props: {
       {results.bots.length > 0 ? (
         <>
           <MobileHomeSectionHeading
-            flush
             first={starts.length === 0}
             title={t('bots.section.title', 'Bots')}
           />
@@ -94,7 +93,6 @@ export function MobileHomeFeedSearchResults(props: {
       {results.workspaces.length > 0 ? (
         <>
           <MobileHomeSectionHeading
-            flush
             first={starts.length === 0 && results.bots.length === 0}
             title={t('home.search.workspaces', 'Workspaces')}
           />
@@ -120,7 +118,6 @@ export function MobileHomeFeedSearchResults(props: {
       {results.agents.length > 0 ? (
         <>
           <MobileHomeSectionHeading
-            flush
             first={
               starts.length === 0 && results.bots.length === 0 && results.workspaces.length === 0
             }

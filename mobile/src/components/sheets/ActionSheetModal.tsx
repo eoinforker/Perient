@@ -6,7 +6,13 @@ import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import { BottomDrawer } from '../bottom-drawer/BottomDrawer'
 import { SheetHeader } from '../nav-bar/SheetHeader'
-import { LIST_LEADING_INSET, LIST_ROW_PADDING, ListGroup, ListRow } from '../list/ListGroup'
+import {
+  LIST_ICON_SIZE,
+  LIST_LEADING_INSET,
+  LIST_ROW_PADDING,
+  ListGroup,
+  ListRow
+} from '../list/ListGroup'
 
 export type ActionSheetAction = {
   id?: string
@@ -180,7 +186,7 @@ export function ActionSheetContent({
                 leading={
                   action.renderIcon?.() ?? (
                     <Icon
-                      size={16}
+                      size={LIST_ICON_SIZE}
                       color={action.destructive ? colors.statusRed : colors.textSecondary}
                     />
                   )
@@ -333,8 +339,8 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   titledGroup: { marginTop: spacing.lg },
   laterGroup: { marginTop: spacing.md },
-  // A ListRow's 48 pt and 15 pt title, centred: the row answers the sheet rather than naming a thing.
+  // A ListRow's 48 pt and title, centred: the row answers the sheet rather than naming a thing.
   cancelRow: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   cancelPressed: { backgroundColor: colors.translucentFill },
-  cancelLabel: { fontSize: 15, color: colors.textPrimary }
+  cancelLabel: { ...type.rowTitle, color: colors.textPrimary }
 }))

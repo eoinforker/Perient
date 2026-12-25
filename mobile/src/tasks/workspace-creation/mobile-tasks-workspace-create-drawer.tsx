@@ -74,13 +74,11 @@ export function renderMobileTasksWorkspaceCreateDrawer(
     >
       {workspaceCreateDraft ? (
         <View>
-          <View style={styles.header}>
-            <SheetHeader
-              title={t('tasks.workspaceCreateDrawer.createWorkspace', 'Create workspace')}
-              subtitle={workspaceCreateDraft.item.title}
-              leading={{ label: t('common.cancel', 'Cancel'), onPress: closeDrawer }}
-            />
-          </View>
+          <SheetHeader
+            title={t('tasks.workspaceCreateDrawer.createWorkspace', 'Create workspace')}
+            subtitle={workspaceCreateDraft.item.title}
+            leading={{ label: t('common.cancel', 'Cancel'), onPress: closeDrawer }}
+          />
 
           <ListGroup separatorInset={LIST_LEADING_INSET}>
             <ListRow

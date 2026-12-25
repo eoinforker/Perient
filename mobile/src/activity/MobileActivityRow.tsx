@@ -7,6 +7,8 @@ import {
   type AgentListRowHandlers
 } from '../agents/MobileAgentListRows'
 import { agentStatusGroup } from '../agents/agent-list-rows'
+import { agentListRowStylesSheet } from '../agents/MobileAgentListRow'
+import { AGENT_ROW_PICTURE } from '../agents/AgentRowPicture'
 import { agentListPreview } from '../agents/agent-list-row-text'
 import { AgentAgedPressable, AgentRelativeTime } from '../agents/presentation/AgentRelativeTime'
 import { MobileBotAvatar } from '../bots/MobileBotAvatar'
@@ -15,6 +17,7 @@ import { hostBotsKey } from '../bots/host-bots-read'
 import { itemQuestionLine } from '../bots/items/MobileBotItemRow'
 import { PressWash } from '../components/list/PressWash'
 import { SwipeRowActions } from '../components/list/SwipeRowActions'
+import { homeListStylesSheet } from '../home/home-list-styles'
 import type { HostProfile } from '../host-catalog/host-profile'
 import { useHostDisplay } from '../host-descriptors/use-host-display'
 import type { Translate } from '../i18n/mobile-i18n'
@@ -22,7 +25,7 @@ import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { triggerMediumImpact } from '../platform/haptics/haptics'
 import { MobileForkMarkedName } from '../session/fork/MobileForkMarkedName'
 import { mobileForkAccessibleName } from '../session/fork/mobile-fork-marked-name'
-import { radii, spacing, type } from '../theme/mobile-theme'
+import { spacing } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 import { useMobileColors } from '../theme/use-mobile-color-scheme'
 import { agentStateLabel } from '../worktree/agent-lineage/agent-row-display'
@@ -34,19 +37,15 @@ import type { ActivityProject } from './use-activity-projects'
 type BotEntry = Extract<ActivityEntry, { kind: 'item' | 'access' }>
 type ItemEntry = Extract<ActivityEntry, { kind: 'item' }>
 
-const AVATAR_SIZE = 36
-/** Where a row's text starts; separators line up with it. */
-export const ACTIVITY_ROW_TEXT_INSET = spacing.lg + AVATAR_SIZE + spacing.md
-
-type RowText = { title: string; preview: string; source: string; failed: boolean }
+type RowText = { title: string; state: string | null; preview: string; source: string }
 
 function rowText(entry: ActivityEntry, project: ActivityProject | null, t: Translate): RowText {
   if (entry.kind === 'item') {
     return {
       title: entry.item.title,
+      state: t('agents.sections.needsYou', 'Needs you'),
       preview: itemQuestionLine(entry.item, t) ?? '',
-      source: entry.bot.title,
-      failed: false
+      source: entry.bot.title
     }
   }
   if (entry.kind === 'access') {
@@ -56,29 +55,26 @@ function rowText(entry: ActivityEntry, project: ActivityProject | null, t: Trans
         person: accessRequestPerson(request),
         bot: bot.title
       }),
+      state: t('agents.sections.needsYou', 'Needs you'),
       preview: [request.source === 'slack' ? 'Slack' : 'Linear', request.workspaceName]
         .filter(Boolean)
         .join(' · '),
-      source: bot.title,
-      failed: false
+      source: bot.title
     }
   }
   const { row } = entry
   const group = agentStatusGroup(row.dotState)
-  const failed = group === 'failed'
   return {
     title: row.title,
-    // The dot's colour alone must not be what says a turn failed.
-    preview: [
-      failed ? agentStateLabel(row.dotState, t) : '',
-      agentListPreview(row.entry.agent, group, row.title)
-    ]
-      .filter(Boolean)
-      .join(' · '),
+    state: activityEntryNeedsYou(entry)
+      ? t('agents.sections.needsYou', 'Needs you')
+      : group === 'failed'
+        ? agentStateLabel(row.dotState, t)
+        : null,
+    preview: agentListPreview(row.entry.agent, group, row.title),
     source: [row.entry.bot?.name ?? project?.name, row.entry.executionHost?.label]
       .filter(Boolean)
-      .join(' · '),
-    failed
+      .join(' · ')
   }
 }
 
@@ -95,12 +91,13 @@ export const MobileActivityRow = memo(function MobileActivityRow(props: {
 }) {
   const t = useMobileTranslation()
   const colors = useMobileColors()
-  const styles = useThemedStyles(stylesSheet)
+  const homeListStyles = useThemedStyles(homeListStylesSheet)
+  const styles = useThemedStyles(activityRowStylesSheet)
   const { entry, project, handlers } = props
   const hostTitle = useHostDisplay(props.host).title
   const desktop = entry.kind === 'agent' ? hostTitle : entry.bot.hostLabel
   const agentRow = entry.kind === 'agent' ? entry.row : null
-  const { title, preview, source, failed } = rowText(entry, project, t)
+  const { title, state, preview, source } = rowText(entry, project, t)
   const place = [source, props.nameDesktop ? desktop : null].filter(Boolean).join(' · ')
   const needsYou = activityEntryNeedsYou(entry)
   const unread = activityEntryUnread(entry)
@@ -132,11 +129,8 @@ export const MobileActivityRow = memo(function MobileActivityRow(props: {
           spokenLabel={(age) =>
             [
               agentRow?.forked ? mobileForkAccessibleName(title, t) : title,
-              needsYou
-                ? t('agents.sections.needsYou', 'Needs you')
-                : unread
-                  ? t('agents.list.unread', 'Unread')
-                  : null,
+              state,
+              unread && !needsYou ? t('agents.list.unread', 'Unread') : null,
               preview,
               place,
               age
@@ -165,7 +159,7 @@ export const MobileActivityRow = memo(function MobileActivityRow(props: {
               swipe.trailing?.onPress()
             }
           }}
-          style={styles.row}
+          style={[homeListStyles.row, styles.row]}
           onPress={guardPress(open)}
           onLongPress={longPress}
           delayLongPress={400}
@@ -173,32 +167,35 @@ export const MobileActivityRow = memo(function MobileActivityRow(props: {
           {({ pressed }) => (
             <>
               {pressed ? <PressWash /> : null}
-              <View style={[styles.avatar, !unread && styles.avatarRead]}>
+              <View style={styles.avatar}>
                 <ActivityAvatar entry={entry} project={project} />
               </View>
               <View style={styles.text}>
                 <View style={styles.titleLine}>
-                  <Text style={[styles.title, unread && styles.titleUnread]} numberOfLines={1}>
+                  <Text
+                    style={[styles.title, unread ? styles.titleUnread : styles.titleRead]}
+                    numberOfLines={1}
+                  >
                     {agentRow?.forked ? <MobileForkMarkedName name={title} /> : title}
                   </Text>
-                  {needsYou || failed ? (
-                    <View style={[styles.dot, needsYou ? styles.dotNeedsYou : styles.dotFailed]} />
-                  ) : null}
-                  {entry.at > 0 ? (
-                    <AgentRelativeTime
-                      at={entry.at}
-                      style={[styles.time, unread && styles.timeUnread]}
-                    />
-                  ) : null}
+                  {entry.at > 0 ? <AgentRelativeTime at={entry.at} style={styles.time} /> : null}
                 </View>
-                {preview ? (
-                  <Text style={[styles.preview, unread && styles.previewUnread]} numberOfLines={1}>
+                {state || preview ? (
+                  <Text style={styles.preview} numberOfLines={2}>
+                    {state ? (
+                      <Text style={needsYou ? styles.stateNeedsYou : styles.stateFailed}>
+                        {state}
+                      </Text>
+                    ) : null}
+                    {state && preview ? ' · ' : ''}
                     {preview}
                   </Text>
                 ) : null}
-                <Text style={styles.place} numberOfLines={1}>
-                  {place}
-                </Text>
+                <View style={styles.footer}>
+                  <Text style={styles.place} numberOfLines={1}>
+                    {place}
+                  </Text>
+                </View>
               </View>
             </>
           )}
@@ -215,7 +212,7 @@ function ActivityAvatar(props: { entry: ActivityEntry; project: ActivityProject 
     return (
       <MobileBotAvatar
         avatar={mobileBotAvatarSource(bot.bot, bot.computerKey)}
-        size={AVATAR_SIZE}
+        size={AGENT_ROW_PICTURE}
       />
     )
   }
@@ -227,43 +224,15 @@ function ActivityAvatar(props: { entry: ActivityEntry; project: ActivityProject 
           row.entry.bot,
           hostBotsKey(row.hostId, row.entry.executionHost?.id)
         )}
-        size={AVATAR_SIZE}
+        size={AGENT_ROW_PICTURE}
       />
     )
   }
-  return project ? <MobileProjectTile project={project} size={AVATAR_SIZE} /> : null
+  return project ? <MobileProjectTile project={project} size={AGENT_ROW_PICTURE} /> : null
 }
 
-const stylesSheet = themedStyleSheet((colors) => ({
-  // Opaque so swipe actions stay hidden behind the row; the press wash layers over it.
-  row: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing.md,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: 10,
-    backgroundColor: colors.groupedPage
-  },
-  avatar: { marginTop: 2 },
-  avatarRead: { opacity: 0.6 },
-  text: { flex: 1, minWidth: 0, gap: 1 },
-  titleLine: { flexDirection: 'row', alignItems: 'center' },
-  title: { ...type.rowTitle, flex: 1, minWidth: 0, fontWeight: '400', color: colors.textSecondary },
-  titleUnread: { fontWeight: '600', color: colors.textPrimary },
-  dot: { width: 8, height: 8, borderRadius: radii.pill, marginLeft: spacing.sm },
-  dotNeedsYou: { backgroundColor: colors.agentQuestion },
-  dotFailed: { backgroundColor: colors.statusRed },
-  // Wide enough for "40m", so the dots line up down the list.
-  time: {
-    ...type.meta,
-    minWidth: 30,
-    marginLeft: spacing.xs,
-    flexShrink: 0,
-    textAlign: 'right',
-    color: colors.textMuted
-  },
-  timeUnread: { fontWeight: '600', color: colors.textSecondary },
-  preview: { ...type.rowSubtitle, color: colors.textMuted },
-  previewUnread: { color: colors.answerCardTextSecondary },
-  place: { ...type.meta, color: colors.textMuted }
+const activityRowStylesSheet = themedStyleSheet((colors, scheme) => ({
+  ...agentListRowStylesSheet.resolve(scheme),
+  avatar: { paddingVertical: spacing.md },
+  titleRead: { color: colors.textSecondary }
 }))

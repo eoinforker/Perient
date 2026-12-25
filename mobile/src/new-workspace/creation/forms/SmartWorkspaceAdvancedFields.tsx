@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native'
 import type { MobileComposerSource } from '../../source-selection/use-mobile-composer-source'
-import { spacing } from '../../../theme/mobile-theme'
+import { spacing, type } from '../../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../../theme/themed-styles'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
 import { MobileSwitch } from '../../../components/controls/MobileSwitch'
@@ -110,13 +110,13 @@ export function SmartWorkspaceAdvancedFields({ composer, selectedRepoIsGit }: Pr
 
 const stylesSheet = themedStyleSheet((colors) => ({
   hint: {
-    fontSize: 13,
+    ...type.footnote,
     color: colors.textSecondary,
     paddingHorizontal: LIST_ROW_PADDING,
-    marginTop: 6
+    marginTop: spacing.xsm
   },
   newBranch: {
-    gap: 6
+    gap: spacing.xsm
   },
   newBranchLabel: {
     marginTop: spacing.sm,

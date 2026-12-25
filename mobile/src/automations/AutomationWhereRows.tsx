@@ -92,13 +92,13 @@ export function AutomationWhereRows(props: {
   const agentOptions: PickerOption[] = agents.map((option) => ({
     value: option.agent,
     label: option.label,
-    renderIcon: () => <MobileAgentIcon agentId={option.agent} size={17} />
+    renderIcon: () => <MobileAgentIcon agentId={option.agent} size={18} />
   }))
   if (draft.agentId && !agentOptions.some((option) => option.value === draft.agentId)) {
     agentOptions.unshift({
       value: draft.agentId,
       label: mobileTuiAgentLabel(draft.agentId),
-      renderIcon: () => <MobileAgentIcon agentId={draft.agentId ?? ''} size={17} />
+      renderIcon: () => <MobileAgentIcon agentId={draft.agentId ?? ''} size={18} />
     })
   }
   const pick = (

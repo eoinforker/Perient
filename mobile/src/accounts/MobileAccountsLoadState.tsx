@@ -37,7 +37,7 @@ export function MobileAccountsLoadState({
         title={t('components.hostCard.pairingInvalid', 'Pair again')}
         message={t(
           'accounts.screen.pairingInvalidMessage',
-          'Re-pair this phone with your desktop to see its accounts.'
+          'Re-pair this phone with your computer to see its accounts.'
         )}
         action={{
           label: t('components.authFailedBannerActions.repair', 'Re-pair'),

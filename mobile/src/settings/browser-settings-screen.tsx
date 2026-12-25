@@ -22,7 +22,7 @@ function linkModeOptions(
     },
     {
       value: 'ceruden-browser',
-      label: t('settings.browserSettingsScreen.desktopBrowser', 'Ceruden browser on desktop'),
+      label: t('settings.browserSettingsScreen.desktopBrowser', 'Ceruden browser on your computer'),
       subtitle: t('settings.browserSettingsScreen.desktopHint', 'Streamed from your computer')
     },
     {

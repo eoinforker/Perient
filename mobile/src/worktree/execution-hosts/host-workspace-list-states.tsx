@@ -126,7 +126,10 @@ export function HostWorkspaceListStates(
         // The bar's + is the one way in, so the body points at it instead of repeating it.
         message={
           props.activeFilterCount === 0 && props.canCreate
-            ? t('worktree.hostWorkspaceListStates.tapPlusToStart', 'Tap + to start one')
+            ? t(
+                'worktree.hostWorkspaceListStates.tapPlusToStart',
+                'A workspace is where an agent works on your code. Tap + to start one.'
+              )
             : undefined
         }
         action={

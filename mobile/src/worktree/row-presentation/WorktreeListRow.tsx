@@ -1,14 +1,5 @@
 import { memo } from 'react'
-import {
-  Bell,
-  ChevronDown,
-  ChevronRight,
-  Eye,
-  EyeOff,
-  GitBranch,
-  Pin,
-  PinOff
-} from 'lucide-react-native'
+import { Bell, Eye, EyeOff, GitBranch, Pin, PinOff } from 'lucide-react-native'
 import { Pressable, Text, View } from 'react-native'
 import type { MobileRenderableRepoIcon } from '../../host-screen/host-screen-reply-schema'
 import { triggerMediumImpact } from '../../platform/haptics/haptics'
@@ -43,8 +34,10 @@ import { HostKindIcon } from '../../components/icons/HostKindIcon'
 import { MobileRepoIcon } from '../../components/icons/MobileRepoIcon'
 import { WorktreeAgentList } from '../agent-lineage/presentation/WorktreeAgentList'
 import { WorktreeMetaGlyphs, prStateColor } from './WorktreeMetaGlyphs'
+import { WorktreeLineageToggle } from './WorktreeLineageToggle'
 import { worktreeListRowStylesSheet } from './worktree-list-row-styles'
 import { PrStateIcon } from '../../source-control/review/status/PrStateIcon'
+import { WorktreeTerminalCount } from './WorktreeTerminalCount'
 import { WorktreeUnsavedName } from './WorktreeUnsavedName'
 import { SwipeRowActions } from '../../components/list/SwipeRowActions'
 
@@ -68,7 +61,6 @@ type Props = {
   statusLive?: boolean
   onLongPress?: (item: Worktree) => void
   onToggleLineage?: (item: WorkspaceListItem) => void
-  /** A bot row's "2 new": opens the bot's new threads. */
   /** A rename the desktop hasn't taken yet; the row keeps its real name and points to this one. */
   unsavedName?: string
   /** The paired computer, for a bot row's usage-limit stops. */
@@ -242,10 +234,11 @@ function WorktreeListRowComponent({
         <Pressable
           style={({ pressed }) => [
             styles.worktreeRow,
-            indent > 0 && { paddingLeft: spacing.lg + indent },
             item.isActive && styles.worktreeRowActive,
-            view.dimmed && styles.worktreeRowDimmed,
-            pressed && (item.isActive ? styles.worktreeRowActivePressed : styles.worktreeRowPressed)
+            pressed &&
+              (item.isActive ? styles.worktreeRowActivePressed : styles.worktreeRowPressed),
+            indent > 0 && { paddingLeft: spacing.lg + indent },
+            view.dimmed && styles.worktreeRowDimmed
           ]}
           disabled={isReadOnly}
           onPress={guardPress(() => onPress(item))}
@@ -289,7 +282,7 @@ function WorktreeListRowComponent({
               {lineAgent ? (
                 <BotLineAgentLogos
                   agent={lineAgent}
-                  ringColor={item.isActive ? colors.bgPanel : colors.bgBase}
+                  ringColor={item.isActive ? colors.bgRaised : colors.sheetGroup}
                 />
               ) : null}
               {lineAgent && lineAgent.others > 0 ? (
@@ -307,7 +300,7 @@ function WorktreeListRowComponent({
                 {standsForProject ? item.repo : item.displayName || item.repo}
               </Text>
               {standsForProject ? (
-                <Text style={styles.terminalCount} numberOfLines={1}>
+                <Text style={styles.projectBranch} numberOfLines={1}>
                   {item.branch.replace(/^refs\/heads\//, '')}
                 </Text>
               ) : null}
@@ -333,9 +326,7 @@ function WorktreeListRowComponent({
                   ...(view.botWorkspace ? { gitLabMR: false } : {})
                 }}
               />
-              {item.liveTerminalCount > 0 ? (
-                <Text style={styles.terminalCount}>{item.liveTerminalCount}</Text>
-              ) : null}
+              <WorktreeTerminalCount count={item.liveTerminalCount} trails={!standsForProject} />
             </View>
             {showMetaRow && (
               <View style={styles.worktreeMetaRow}>
@@ -391,31 +382,11 @@ function WorktreeListRowComponent({
               />
             ) : null}
             {count > 0 && onToggleLineage ? (
-              <Pressable
-                style={({ pressed }) => [
-                  styles.lineageToggle,
-                  pressed && styles.lineageTogglePressed
-                ]}
-                hitSlop={LINEAGE_TOGGLE_HIT_SLOP}
-                onPress={(event) => {
-                  event.stopPropagation()
-                  guardDragRelease(() => onToggleLineage({ row: item, view }))()
-                }}
-              >
-                <GitBranch size={12} color={colors.textSecondary} />
-                <Text style={styles.lineageToggleText}>
-                  {count === 1
-                    ? t('components.worktreeListRow.children_one', '{{count}} child', { count })
-                    : t('components.worktreeListRow.children_other', '{{count}} children', {
-                        count
-                      })}
-                </Text>
-                {view.lineageCollapsed ? (
-                  <ChevronRight size={12} color={colors.textSecondary} />
-                ) : (
-                  <ChevronDown size={12} color={colors.textSecondary} />
-                )}
-              </Pressable>
+              <WorktreeLineageToggle
+                count={count}
+                collapsed={view.lineageCollapsed === true}
+                onPress={guardDragRelease(() => onToggleLineage({ row: item, view }))}
+              />
             ) : null}
           </View>
         </Pressable>
@@ -425,6 +396,3 @@ function WorktreeListRowComponent({
 }
 
 export const WorktreeListRow = memo(WorktreeListRowComponent, areStructurallyEqual)
-
-// Grows the 20 pt pill to a 44 pt target without pushing the row apart.
-const LINEAGE_TOGGLE_HIT_SLOP = { top: 12, bottom: 12, left: 8, right: 8 } as const

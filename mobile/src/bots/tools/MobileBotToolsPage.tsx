@@ -250,7 +250,8 @@ export function MobileBotToolsPage(props: {
               <ListRow
                 key="add"
                 title={t('bots.tools.add', 'Add a tool')}
-                leading={<Plus size={18} color={colors.textMuted} />}
+                accent
+                leading={<Plus size={18} color={colors.accentBlue} />}
                 onPress={() => setAdding(true)}
               />
             ) : null}
@@ -269,7 +270,7 @@ export function MobileBotToolsPage(props: {
               })}
               subtitle={inherited.map((entry) => botToolTitle(entry.name)).join(', ')}
               subtitleLines={3}
-              leading={<Wrench size={17} color={colors.textMuted} />}
+              leading={<Wrench size={18} color={colors.textMuted} />}
             />
           </SettingsSection>
         ) : null}
@@ -338,7 +339,7 @@ export function ToolRow(props: {
             : undefined
       }
       subtitleLines={ownWords ? 2 : 1}
-      leading={props.leading ?? <Wrench size={17} color={colors.textMuted} />}
+      leading={props.leading ?? <Wrench size={18} color={colors.textMuted} />}
       navigates
       // A tool that needs a sign-in opens on it; Back from there is the tool's page.
       onPress={() => props.onOpen(signIn && !props.disabled)}

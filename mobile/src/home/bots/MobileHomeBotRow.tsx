@@ -85,7 +85,7 @@ export const MobileHomeBotRow = memo(function MobileHomeBotRow(props: {
           />
         ) : (
           <>
-            <MobileBotFaceStack faces={row.faces} ringColor={surface} />
+            <MobileBotFaceStack faces={row.faces} slot={HOME_BOT_PICTURE} ringColor={surface} />
             <MobileBotRowStatus dot={row.dot} surface={surface} />
           </>
         )

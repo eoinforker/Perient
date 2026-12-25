@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router'
 import { DefaultAgentViewCard } from './default-agent-view-card'
 import { MobileSettingsSection } from './mobile-settings-menu'
 import { mobileSettingsMenuGroups } from './mobile-settings-menu-items'
-import { SettingsScreen, SettingsSection } from './settings-screen-frame'
+import { SettingsScreen } from './settings-screen-frame'
 import { appearanceOptions } from './appearance-settings-screen'
 import { useMobileAppearancePreference } from '../theme/mobile-appearance'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
@@ -40,9 +40,7 @@ export default function SettingsMenuScreen({
     >
       <MobileSettingsSection first items={hosts} />
       <MobileSettingsSection items={looks} />
-      <SettingsSection>
-        <DefaultAgentViewCard />
-      </SettingsSection>
+      <DefaultAgentViewCard />
       <MobileSettingsSection items={surfaces} />
       {children}
       <MobileSettingsSection items={help} />

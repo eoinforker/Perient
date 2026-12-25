@@ -162,7 +162,7 @@ export function BotAutomationTargetRows(props: {
           {
             value: 'linear' as const,
             label: t('automations.botTarget.resultsToLinear', 'A Linear issue'),
-            renderIcon: () => <MobileConnectorSourceIcon source="linear" size={16} />
+            renderIcon: () => <MobileConnectorSourceIcon source="linear" size={18} />
           }
         ]
       : []),

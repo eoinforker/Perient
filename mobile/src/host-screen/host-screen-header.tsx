@@ -225,6 +225,7 @@ export function HostScreenHeader({ controller }: { controller: HostScreenControl
   return (
     <>
       <NavBar
+        grouped
         leading={
           <>
             <NavBarButton

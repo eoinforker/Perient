@@ -172,7 +172,7 @@ export async function fetchDictationSetup(
     throw new DictationHostUpdateError(
       translate(
         'dictation.setup.desktopUpdateRequired',
-        'Update the paired desktop Ceruden app to use mobile voice settings.'
+        'Update Ceruden on your computer to use voice settings here.'
       )
     )
   }
