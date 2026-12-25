@@ -62,6 +62,7 @@ export type BoatRecipeDriverDeps = {
   accounts: AccountLedger
   trustHostKey: (query: KnownHostsQuery) => Promise<unknown>
   pollMs?: number
+  provider?: 'boat' | 'ceruden-cloud'
 }
 
 export class BoatRecipeDriver implements EnvironmentRecipeDriver {
@@ -93,7 +94,7 @@ export class BoatRecipeDriver implements EnvironmentRecipeDriver {
       try {
         log.write('Starting a cloud computer')
         await this.deps.accounts.remember(instanceId, accountId)
-        const ttlSeconds = ttlSecondsOf(preferences)
+        const ttlSeconds = ttlSecondsOf(preferences, this.deps.provider)
         mayExist = true
         created = await client.create({
           size: preferences.size,
@@ -120,11 +121,8 @@ export class BoatRecipeDriver implements EnvironmentRecipeDriver {
           log.write(signedIn ? 'Signed in to GitHub' : 'Couldn’t sign in to GitHub, continuing')
         }
         if (preferences.shareLocalConfig === true) {
-          const synced = await syncLocalConfigToCloudComputer(
-            client,
-            created.id,
-            signal ? { signal } : {}
-          )
+          const options = signal ? { signal } : {}
+          const synced = await syncLocalConfigToCloudComputer(client, created.id, options)
           if (synced > 0) {
             log.write(`Synced ${synced} local MCP/skill file(s)`)
           }
@@ -175,7 +173,7 @@ export class BoatRecipeDriver implements EnvironmentRecipeDriver {
       const client = await this.requireClient()
       const id = sandboxIdOf(args.recipeResult)
       const projectRoot = projectRootOf(args.recipeResult)
-      const ttlSeconds = ttlSecondsOf(await this.deps.preferences())
+      const ttlSeconds = ttlSecondsOf(await this.deps.preferences(), this.deps.provider)
       const sandbox = await getSandbox(client, id, signal)
       log.write('Waking the cloud computer')
       if (READY_STATES.has(sandbox.state)) {
@@ -260,7 +258,7 @@ export class BoatRecipeDriver implements EnvironmentRecipeDriver {
         },
         projectRoot
       },
-      userData: { provider: 'boat', sandboxId: id }
+      userData: { provider: this.deps.provider ?? 'boat', sandboxId: id }
     }
   }
 

@@ -79,7 +79,7 @@ function MobileFilePreviewDocument({ route, routeKey }: Props & { routeKey: stri
   const { client, state: connState } = useWorkspaceClient(previewParams?.hostId)
   const [preview, setPreview] = useState<MobileFilePreviewResult>(() =>
     route.ok
-      ? { status: 'loading', message: t('files.filePreviewScreen.loading', 'Loading preview...') }
+      ? { status: 'loading', message: t('files.filePreviewScreen.loading', 'Loading preview…') }
       : previewError(route.message)
   )
   const draftSourceKeyRef = useRef<string | null>(null)
@@ -191,7 +191,7 @@ function MobileFilePreviewDocument({ route, routeKey }: Props & { routeKey: stri
     if (!preserveDirtyDraft) {
       setPreview({
         status: 'loading',
-        message: translate('files.filePreviewScreen.loading', 'Loading preview...')
+        message: translate('files.filePreviewScreen.loading', 'Loading preview…')
       })
     }
     setSaveError('')

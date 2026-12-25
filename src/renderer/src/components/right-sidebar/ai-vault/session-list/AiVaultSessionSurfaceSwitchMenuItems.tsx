@@ -38,7 +38,7 @@ export function AiVaultSessionSurfaceSwitchMenuItems({
           {action === 'resume'
             ? t(
                 'auto.components.right.sidebar.AiVaultSessionRow.resumeInNewNativeChat',
-                'Resume in New Chat'
+                'Resume in new chat'
               )
             : t('components.tab.bar.SortableTabContextMenu.switchToChatView', 'Continue in chat')}
         </Item>
@@ -55,7 +55,7 @@ export function AiVaultSessionSurfaceSwitchMenuItems({
               {action === 'resume'
                 ? t(
                     'auto.components.right.sidebar.AiVaultSessionRow.resumeInNewCli',
-                    'Resume in New Terminal'
+                    'Resume in new terminal'
                   )
                 : t(
                     'components.tab.bar.SortableTabContextMenu.switchToTerminalView',

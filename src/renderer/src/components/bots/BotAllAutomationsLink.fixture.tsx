@@ -167,7 +167,7 @@ function AutomationsListHarness({ pageRows }: { pageRows: typeof PAGE_ROWS }): R
         </ul>
       )}
       {offersAutomationTemplates(emptyState, hasListItems) ? (
-        <AutomationTemplateEmptyState onOpenCreate={() => {}} />
+        <AutomationTemplateEmptyState title="No automations yet" onOpenCreate={() => {}} />
       ) : null}
     </div>
   )

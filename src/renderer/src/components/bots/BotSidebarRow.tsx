@@ -79,7 +79,7 @@ export type BotSidebarRowProps = {
  *  padding, so bots sit as tight as Projects' rows. */
 export const BOT_SIDEBAR_ROW_CLASS_NAME = cn(
   WORKTREE_CARD_SURFACE_CLASS_NAME,
-  'flex items-center pt-1.25 pb-1.25 pl-1.25'
+  'flex items-center pt-1.25 pb-1.25 pl-1.75'
 )
 
 /** A Bots row's picture, with a mark on its corner that takes no room of its own. */
@@ -272,7 +272,7 @@ export function BotSidebarRow({
                     {windowBadge ? (
                       <span className="ml-auto flex shrink-0 items-center">{windowBadge}</span>
                     ) : age ? (
-                      <span className="mr-1 ml-auto shrink-0 text-3xs leading-none text-muted-foreground tabular-nums">
+                      <span className="mr-0.5 ml-auto shrink-0 text-3xs leading-none text-muted-foreground tabular-nums">
                         {age}
                       </span>
                     ) : null}

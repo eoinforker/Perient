@@ -164,7 +164,7 @@ it.each(['claude', 'codex'] as const)(
     expect(await within(row).findByRole('img', { name: /17/ })).toBeDefined()
     expect(within(row).queryByRole('img', { name: /99/ })).toBeNull()
     expect(screen.queryByRole('radiogroup')).toBeNull()
-    fireEvent.click(screen.getByRole('menuitem', { name: /Manage Accounts/ }))
+    fireEvent.click(screen.getByRole('menuitem', { name: /Manage accounts/ }))
     expect(openSettingsTarget).toHaveBeenCalledWith(
       expect.objectContaining({
         sectionId: `accounts-${provider}`,

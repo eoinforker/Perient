@@ -128,7 +128,7 @@ export function MobileBotGroupRoomBar({
                 <ListRow
                   key={room.id}
                   title={room.label}
-                  leading={<MessageSquare size={16} color={colors.textSecondary} />}
+                  leading={<MessageSquare size={18} color={colors.textSecondary} />}
                   onPress={() => {
                     onOpenRoom(room.id)
                     setListing(null)
@@ -150,7 +150,7 @@ export function MobileBotGroupRoomBar({
                     <ListRow
                       key="room"
                       title={room.label}
-                      leading={<Icon size={16} color={colors.textSecondary} />}
+                      leading={<Icon size={18} color={colors.textSecondary} />}
                       selected={current ? true : undefined}
                       onPress={() => {
                         onOpenRoom(undefined)
@@ -201,7 +201,7 @@ export function MobileBotGroupRoomBar({
                 <ListRow
                   title={closedThreadsLabel}
                   value={String(closedRooms.length)}
-                  leading={<Archive size={16} color={colors.textSecondary} />}
+                  leading={<Archive size={18} color={colors.textSecondary} />}
                   navigates
                   onPress={() => setListing('closed')}
                 />

@@ -138,14 +138,14 @@ function focusTarget(page: Page, groupId: string): Promise<string> {
   }, groupId)
 }
 
-const addDialog = (page: Page) => page.getByRole('dialog', { name: 'Add Quick Command' })
+const addDialog = (page: Page) => page.getByRole('dialog', { name: 'Add quick command' })
 
 async function openAddFromPaneActions(page: Page, groupId: string): Promise<void> {
   await page
     .locator(`[data-tab-group-strip-id="${groupId}"] [data-pane-actions-menu-trigger]`)
     .click()
-  await page.getByRole('menuitem', { name: 'Quick Commands' }).click()
-  await page.getByRole('menuitem', { name: /^Add Quick Command/ }).click()
+  await page.getByRole('menuitem', { name: 'Quick commands' }).click()
+  await page.getByRole('menuitem', { name: /^Add quick command/ }).click()
   await expect(addDialog(page)).toBeVisible()
   await addDialog(page).getByPlaceholder('Start dev server').click()
   await page.keyboard.type('Lint the repo')

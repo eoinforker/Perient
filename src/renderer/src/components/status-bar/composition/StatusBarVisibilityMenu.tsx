@@ -66,7 +66,7 @@ export function StatusBarVisibilityMenu({
             }}
           >
             <ClaudeIcon size={14} />
-            {t('auto.components.status.bar.StatusBar.3885eb74d8', 'Claude Usage')}
+            {t('auto.components.status.bar.StatusBar.3885eb74d8', 'Claude usage')}
           </DropdownMenuCheckboxItem>
         )}
         {isStatusBarItemAvailable('codex', detectedAgentIds) && (
@@ -78,7 +78,7 @@ export function StatusBarVisibilityMenu({
             }}
           >
             <OpenAIIcon size={14} />
-            {t('auto.components.status.bar.StatusBar.c0909c686e', 'Codex Usage')}
+            {t('auto.components.status.bar.StatusBar.c0909c686e', 'Codex usage')}
           </DropdownMenuCheckboxItem>
         )}
         {isStatusBarItemAvailable('gemini', detectedAgentIds) && (
@@ -90,7 +90,7 @@ export function StatusBarVisibilityMenu({
             }}
           >
             <AgentIcon agent="gemini" size={14} />
-            {t('auto.components.status.bar.StatusBar.c1df0d67ec', 'Gemini Usage')}
+            {t('auto.components.status.bar.StatusBar.c1df0d67ec', 'Gemini usage')}
           </DropdownMenuCheckboxItem>
         )}
         {isAntigravityStatusBarItemAvailable(
@@ -107,7 +107,7 @@ export function StatusBarVisibilityMenu({
             }}
           >
             <AgentIcon agent="antigravity" size={14} />
-            {t('auto.components.status.bar.StatusBar.antigravityUsageMenu', 'Antigravity Usage')}
+            {t('auto.components.status.bar.StatusBar.antigravityUsageMenu', 'Antigravity usage')}
           </DropdownMenuCheckboxItem>
         )}
         <DropdownMenuCheckboxItem
@@ -118,7 +118,7 @@ export function StatusBarVisibilityMenu({
           }}
         >
           <OpenCodeGoIcon size={14} />
-          {t('auto.components.status.bar.StatusBar.8c86cd77b0', 'OpenCode Go Usage')}
+          {t('auto.components.status.bar.StatusBar.8c86cd77b0', 'OpenCode Go usage')}
         </DropdownMenuCheckboxItem>
         {isStatusBarItemAvailable('kimi', detectedAgentIds) && (
           <DropdownMenuCheckboxItem
@@ -129,7 +129,7 @@ export function StatusBarVisibilityMenu({
             }}
           >
             <AgentIcon agent="kimi" size={14} />
-            {t('auto.components.status.bar.StatusBar.5e59007df4', 'Kimi Usage')}
+            {t('auto.components.status.bar.StatusBar.5e59007df4', 'Kimi usage')}
           </DropdownMenuCheckboxItem>
         )}
         <DropdownMenuCheckboxItem
@@ -140,7 +140,7 @@ export function StatusBarVisibilityMenu({
           }}
         >
           <MiniMaxIcon size={14} />
-          {t('auto.components.status.bar.StatusBar.3bbf140864', 'MiniMax Usage')}
+          {t('auto.components.status.bar.StatusBar.3bbf140864', 'MiniMax usage')}
         </DropdownMenuCheckboxItem>
         {isStatusBarItemAvailable('grok', detectedAgentIds) && (
           <DropdownMenuCheckboxItem
@@ -151,7 +151,7 @@ export function StatusBarVisibilityMenu({
             }}
           >
             <AgentIcon agent="grok" size={14} />
-            {t('auto.components.status.bar.StatusBar.grokUsageMenu', 'Grok Usage')}
+            {t('auto.components.status.bar.StatusBar.grokUsageMenu', 'Grok usage')}
           </DropdownMenuCheckboxItem>
         )}
         {isZcodeStatusBarItemAvailable(
@@ -166,7 +166,7 @@ export function StatusBarVisibilityMenu({
             }}
           >
             <AgentIcon agent="zcode" size={14} />
-            {t('auto.components.status.bar.StatusBar.zcodeUsageMenu', 'ZCode Usage')}
+            {t('auto.components.status.bar.StatusBar.zcodeUsageMenu', 'ZCode usage')}
           </DropdownMenuCheckboxItem>
         )}
         {isStatusBarItemAvailable('muse', detectedAgentIds) && (
@@ -178,7 +178,7 @@ export function StatusBarVisibilityMenu({
             }}
           >
             <AgentIcon agent="muse" size={14} />
-            {t('auto.components.status.bar.StatusBar.museUsageMenu', 'Muse Usage')}
+            {t('auto.components.status.bar.StatusBar.museUsageMenu', 'Muse usage')}
           </DropdownMenuCheckboxItem>
         )}
         <DropdownMenuCheckboxItem
@@ -189,7 +189,7 @@ export function StatusBarVisibilityMenu({
           }}
         >
           <AgentIcon agent="cursor" size={14} />
-          {t('auto.components.status.bar.StatusBar.cursorUsageMenu', 'Cursor Usage')}
+          {t('auto.components.status.bar.StatusBar.cursorUsageMenu', 'Cursor usage')}
         </DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem
           checked={statusBarItems.includes('copilot')}
@@ -199,7 +199,7 @@ export function StatusBarVisibilityMenu({
           }}
         >
           <AgentIcon agent="copilot" size={14} />
-          {t('auto.components.status.bar.StatusBar.copilotUsageMenu', 'Copilot Usage')}
+          {t('auto.components.status.bar.StatusBar.copilotUsageMenu', 'Copilot usage')}
         </DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem
           checked={statusBarItems.includes('deepseek')}
@@ -209,7 +209,7 @@ export function StatusBarVisibilityMenu({
           }}
         >
           <AgentIcon agent="dsh" size={14} />
-          {t('auto.components.status.bar.StatusBar.deepseekUsageMenu', 'DeepSeek Balance')}
+          {t('auto.components.status.bar.StatusBar.deepseekUsageMenu', 'DeepSeek balance')}
         </DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem
           checked={statusBarItems.includes('ssh')}
@@ -219,7 +219,7 @@ export function StatusBarVisibilityMenu({
           }}
         >
           <Server className="size-3.5" />
-          {t('auto.components.status.bar.StatusBar.24ac89df1a', 'Remote Hosts')}
+          {t('auto.components.status.bar.StatusBar.24ac89df1a', 'Remote hosts')}
         </DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem
           checked={statusBarItems.includes('resource-usage')}

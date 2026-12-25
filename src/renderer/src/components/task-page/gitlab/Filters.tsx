@@ -1,12 +1,12 @@
 import { useRef } from 'react'
-import { Search, X } from 'lucide-react'
+import { Search } from 'lucide-react'
 import type { TaskPageComposerActionsModel } from '../use-task-page-composer-actions'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Input } from '@/components/ui/input'
 import { RailPageRefreshButton } from '@/components/rail-page/RailPageHeader'
-import { RailPageSearch } from '@/components/rail-page/RailPageSearch'
+import { RailPageSearch, RailPageSearchClear } from '@/components/rail-page/RailPageSearch'
 import { RailPageFilterButton, RailPageViews } from '@/components/rail-page/RailPageToolbar'
 import { getGitLabMRInvolvementFilters } from '@/components/task-page/task-page-localized-options'
 import { shouldSuppressEnterSubmit } from '@/lib/workspace/creation/new-workspace-enter-guard'
@@ -165,18 +165,13 @@ export function TaskPageGitLabFilters({
           adornment={gitlabSearchInput ? 'trailing' : 'shortcut'}
         />
         {gitlabSearchInput ? (
-          <button
-            type="button"
-            aria-label={t('auto.components.TaskPage.b797bdd7c3', 'Clear search')}
-            onClick={() => {
-              searchInputRef.current?.focus({ preventScroll: true })
+          <RailPageSearchClear
+            inputRef={searchInputRef}
+            onClear={() => {
               setGitlabSearchInput('')
               setAppliedGitlabSearch('')
             }}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-foreground"
-          >
-            <X className="size-4" />
-          </button>
+          />
         ) : null}
       </div>
     </RailPageSearch>
@@ -184,7 +179,7 @@ export function TaskPageGitLabFilters({
   return (
     <TaskPageListBands
       model={model}
-      scope={<TaskPageRepositoryScope model={model} />}
+      scope={model.taskPickerGroups.length > 0 ? <TaskPageRepositoryScope model={model} /> : null}
       views={
         <RailPageViews
           label={t('auto.components.TaskPage.11a828abf8', 'GitLab')}

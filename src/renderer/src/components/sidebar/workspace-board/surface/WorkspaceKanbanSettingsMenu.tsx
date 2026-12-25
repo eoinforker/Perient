@@ -51,19 +51,18 @@ export default function WorkspaceKanbanSettingsMenu({
           <DropdownMenuTrigger asChild>
             <Button
               variant="ghost"
-              size="icon-xs"
+              size="icon-toolbar"
               aria-label={t(
                 'auto.components.sidebar.WorkspaceKanbanSettingsMenu.26cbc92150',
                 'Workspace board settings'
               )}
               data-contextual-tour-target="workspace-board-settings"
-              className="text-muted-foreground"
             >
-              <Settings className="size-3.5" />
+              <Settings className="size-4" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
-        <TooltipContent side="top" sideOffset={4}>
+        <TooltipContent side="bottom" sideOffset={6}>
           {t('auto.components.sidebar.WorkspaceKanbanSettingsMenu.34f03eb0de', 'Board settings')}
         </TooltipContent>
       </Tooltip>

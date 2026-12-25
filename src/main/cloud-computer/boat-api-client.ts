@@ -98,7 +98,12 @@ export type CreateBoatSandboxArgs = {
 export class BoatApiClient {
   constructor(
     private readonly key: string,
-    private readonly options: { base?: string; fetch?: BoatFetch; retryWindowMs?: number } = {}
+    private readonly options: {
+      base?: string
+      fetch?: BoatFetch
+      retryWindowMs?: number
+      service?: string
+    } = {}
   ) {}
 
   /** Whose key this is; throws unless Boat accepts it. */
@@ -245,6 +250,11 @@ export class BoatApiClient {
     )
   }
 
+  private failure(status: number | null, code: string | null, text: string): BoatApiError {
+    const service = this.options.service ?? 'Boat'
+    return new BoatApiError(status, code, `${service} ${text}`, null, service)
+  }
+
   private async call<T>(path: string, schema: z.ZodType<T>, options: CallOptions = {}): Promise<T> {
     const deadline = Date.now() + (this.options.retryWindowMs ?? DEFAULT_RETRY_WINDOW_MS)
     for (let attempt = 0; ; attempt += 1) {
@@ -268,7 +278,7 @@ export class BoatApiClient {
         )
         const parsed = schema.safeParse(parseJson(text))
         if (!parsed.success) {
-          throw new BoatApiError(200, 'invalid_response', 'Boat sent an answer Ceruden can’t read.')
+          throw this.failure(200, 'invalid_response', 'sent an answer Ceruden can’t read.')
         }
         return parsed.data
       } catch (error) {
@@ -289,10 +299,10 @@ export class BoatApiClient {
       text = await response.text()
     } catch {
       signal?.throwIfAborted()
-      throw new BoatApiError(null, null, 'Boat didn’t answer. Check your connection.')
+      throw this.failure(null, null, 'didn’t answer. Check your connection.')
     }
     if (!response.ok) {
-      throw toApiError(response, parseJson(text))
+      throw toApiError(response, parseJson(text), this.options.service)
     }
     return text
   }

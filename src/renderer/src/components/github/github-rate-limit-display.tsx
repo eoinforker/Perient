@@ -197,7 +197,7 @@ export function GitHubRateLimitPanel({
         <div className="space-y-0.5">
           <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
             <Gauge className="size-4" />
-            {t('auto.components.github.github.rate.limit.display.58c5f88216', 'GitHub API Budget')}
+            {t('auto.components.github.github.rate.limit.display.58c5f88216', 'GitHub API budget')}
           </div>
           <p className="text-xs text-muted-foreground">
             {t(

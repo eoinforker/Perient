@@ -326,7 +326,7 @@ export function ActivityThreadListPane({
         <div
           ref={scrollContainerRef}
           onScroll={scrollTopRef ? handleScroll : undefined}
-          className="h-full overflow-y-auto overflow-x-hidden px-1.5 pb-1.5 pt-px scrollbar-sleek"
+          className="h-full overflow-y-auto overflow-x-hidden px-2 pb-1.5 pt-px scrollbar-sleek"
         >
           <div
             className="relative w-full"

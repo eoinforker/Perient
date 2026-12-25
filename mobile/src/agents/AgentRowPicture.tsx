@@ -6,10 +6,10 @@ import { spacing } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 import { AgentSpinner, type AgentSpinnerStatus } from './presentation/AgentSpinner'
 
-const PICTURE = 44
+export const AGENT_ROW_PICTURE = 44
 const WORKER_PICTURE = 32
 /** Where a session row's words start, and its hairline with them. */
-export const AGENT_ROW_TEXT_INSET = spacing.lg + PICTURE + spacing.md
+export const AGENT_ROW_TEXT_INSET = spacing.lg + AGENT_ROW_PICTURE + spacing.md
 
 /** Who works in a session: its bot, or its agent's logo on a tile, with the state at the corner. */
 export function AgentRowPicture(props: {
@@ -20,7 +20,7 @@ export function AgentRowPicture(props: {
   visibilityKey?: string
 }) {
   const styles = useThemedStyles(stylesSheet)
-  const size = props.worker ? WORKER_PICTURE : PICTURE
+  const size = props.worker ? WORKER_PICTURE : AGENT_ROW_PICTURE
   const quiet = props.status === null || props.status === 'done' || props.status === 'active'
   return (
     <View style={styles.slot}>
@@ -44,7 +44,7 @@ export function AgentRowPicture(props: {
 
 const stylesSheet = themedStyleSheet((colors) => ({
   slot: {
-    width: PICTURE,
+    width: AGENT_ROW_PICTURE,
     paddingTop: spacing.md,
     paddingBottom: spacing.md,
     alignItems: 'center'

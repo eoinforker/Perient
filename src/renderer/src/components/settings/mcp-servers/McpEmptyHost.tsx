@@ -1,5 +1,6 @@
 // A host with no servers anywhere: Add a server, or, on another host, copy this computer's list.
 // Copying adds each URL and command again on that host; saved values and sign-ins stay behind.
+import { SettingsEmptyState } from '../section-layout/SettingsEmptyState'
 import React, { useEffect, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -54,12 +55,9 @@ export function McpEmptyHost({
   const canCopy = remote && localIds.length > 0
 
   return (
-    <div className="space-y-2 rounded-xl border border-dashed border-border px-4 py-3">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        <p className="min-w-0 flex-1 text-sm text-muted-foreground">
-          {t('settings.mcpServers.empty.title', 'No MCP servers on {{host}}', { host: hostName })}
-        </p>
-        <div className="flex shrink-0 items-center gap-2">
+    <SettingsEmptyState
+      action={
+        <>
           <Button
             variant="ghost"
             size="icon-sm"
@@ -85,17 +83,23 @@ export function McpEmptyHost({
                   })}
             </Button>
           ) : null}
-        </div>
-      </div>
-      {canCopy ? (
-        <p className="text-xs text-muted-foreground">
-          {t(
-            'settings.mcpServers.empty.copyNote',
-            'Copies addresses and commands from {{host}}. Saved keys and sign-ins aren’t copied.',
-            { host: localName }
-          )}
-        </p>
-      ) : null}
-    </div>
+        </>
+      }
+      note={
+        canCopy
+          ? t(
+              'settings.mcpServers.empty.copyNote',
+              'Copies addresses and commands from {{host}}. Saved keys and sign-ins aren’t copied.',
+              { host: localName }
+            )
+          : undefined
+      }
+    >
+      {t(
+        'settings.mcpServers.empty.title',
+        'No MCP servers on {{host}} yet. Add one to give agents extra tools.',
+        { host: hostName }
+      )}
+    </SettingsEmptyState>
   )
 }

@@ -7,7 +7,8 @@ import { useCloudComputerStatus } from '@/runtime/ephemeral-vm/use-cloud-compute
 import {
   CLOUD_COMPUTER_PROVIDER_METADATA,
   CLOUD_COMPUTER_RECIPE_ID,
-  isCloudComputerRecipe
+  isCloudComputerRecipe,
+  type CloudComputerStatus
 } from '../../../../../shared/cloud-computer/cloud-computer'
 import {
   getEphemeralVmLabel,
@@ -31,6 +32,12 @@ async function startOneClickManagedSignIn(onFallback: () => void): Promise<void>
   onFallback()
 }
 
+/** An account without a plan goes back to the browser to pay; an unread one gets the benefit of the doubt. */
+function canStartCloudComputer(status: CloudComputerStatus | null): boolean {
+  const unpaid = status?.provider === 'ceruden-cloud' && status.managedAccount?.plan === null
+  return status?.key === 'saved' && !unpaid
+}
+
 /** The built-in cloud computer in the run-target picker: its text, and what choosing it does. */
 export function useCloudComputerChoice(args: {
   recipes: readonly EphemeralVmRecipeOption[]
@@ -45,15 +52,15 @@ export function useCloudComputerChoice(args: {
 
   // Auto-select Cloud computer the instant 1-click browser sign-in completes.
   useEffect(() => {
-    if (awaitingSignInRef.current && status?.key === 'saved') {
+    if (awaitingSignInRef.current && canStartCloudComputer(status)) {
       awaitingSignInRef.current = false
       onSelectRecipe(CLOUD_COMPUTER_RECIPE_ID)
     }
-  }, [onSelectRecipe, status?.key])
+  }, [onSelectRecipe, status])
 
   const select = useCallback((): void => {
     // An unread status still selects; creating reports what's missing.
-    if (!status || status.key === 'saved') {
+    if (!status || canStartCloudComputer(status)) {
       onSelectRecipe(CLOUD_COMPUTER_RECIPE_ID)
       return
     }

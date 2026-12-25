@@ -25,6 +25,7 @@ import { useQuickOpenHistory } from '@/lib/files/search/quick-open-file-history'
 import { worktreeHostFoldsUnicodeSpellings } from '@/runtime/hosts/platform/worktree-host-folds-unicode-spellings'
 import { useRuntimeFileListForWorktree } from '@/components/file-actions/quick-open/quick-open-file-list'
 import { useModalReturnFocus } from '@/lib/pane-manager/pane-focus/useModalReturnFocus'
+import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   parseQuickOpenInstallRgGuidance,
@@ -42,14 +43,6 @@ import type { WorkspaceSymbolHit } from '@/lib/editor/navigation/workspace-symbo
 import { appStoreActions } from '@/store/actions'
 
 const QUICK_OPEN_CLOSE_LINGER_MS = 300
-
-function FooterKey({ children }: { children: React.ReactNode }): React.JSX.Element {
-  return (
-    <span className="rounded-full border border-border/60 bg-muted/35 px-2 py-0.5 text-[10px] font-medium text-foreground/85">
-      {children}
-    </span>
-  )
-}
 
 export default function QuickOpen(): React.JSX.Element | null {
   const visible = useAppStoreKey('activeModal', (activeModal) => activeModal === 'quick-open')
@@ -353,14 +346,26 @@ function QuickOpenContent({ visible }: { visible: boolean }): React.JSX.Element 
           </div>
         ) : null}
       </CommandList>
-      <div className="flex items-center justify-end border-t border-border/60 px-3.5 py-2.5 text-[11px] text-muted-foreground/82">
-        <div className="flex items-center gap-2">
-          <FooterKey>{t('auto.components.QuickOpen.250e5b2dfb', 'Enter')}</FooterKey>
-          <span>{t('auto.components.QuickOpen.61b1c871a6', 'Open')}</span>
-          <FooterKey>{t('auto.components.QuickOpen.95fccbae88', 'Esc')}</FooterKey>
-          <span>{t('auto.components.QuickOpen.73b2c581f1', 'Close')}</span>
-          <FooterKey>↑↓</FooterKey>
-          <span>{t('auto.components.QuickOpen.1dbd3f59ff', 'Move')}</span>
+      <div className="flex items-center justify-end border-t border-border/60 px-3.5 py-2.5 text-2xs text-muted-foreground">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex items-center gap-1">
+            <ShortcutKeyCombo
+              keys={[t('auto.components.QuickOpen.250e5b2dfb', 'Enter')]}
+              size="compact"
+            />
+            {t('auto.components.QuickOpen.61b1c871a6', 'Open')}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <ShortcutKeyCombo
+              keys={[t('auto.components.QuickOpen.95fccbae88', 'Esc')]}
+              size="compact"
+            />
+            {t('auto.components.QuickOpen.73b2c581f1', 'Close')}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <ShortcutKeyCombo keys={['↑↓']} size="compact" />
+            {t('auto.components.QuickOpen.1dbd3f59ff', 'Move')}
+          </span>
         </div>
       </div>
       {/* Announce result count changes to assistive technology. */}

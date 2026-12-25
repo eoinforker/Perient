@@ -6,8 +6,12 @@ import {
   WORKSPACE_TOP_CHROME_HEIGHT
 } from '../../../../app-shell/chrome/workspace-chrome-metrics'
 import { resolveSidebarDrawerLeftEdge } from '../../chrome/sidebar-drawer-left-edge'
+import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { useAppStore } from '@/store/index'
-import { selectAppRailWidth } from '@/components/app-rail/app-rail-layout'
+import {
+  selectAppRailWidth,
+  selectSheetCoversPageHeader
+} from '@/components/app-rail/app-rail-layout'
 import { trackWorkspaceBoardBounds, workspaceBoardSheetWidth } from './workspace-board-sheet-bounds'
 
 type WorkspaceKanbanSheetProps = {
@@ -36,6 +40,11 @@ export default function WorkspaceKanbanSheet({
   statusBarVisible
 }: WorkspaceKanbanSheetProps): React.JSX.Element {
   const railWidth = useAppStore(selectAppRailWidth)
+  const coversPageHeader = useAppStoreFields(
+    ['activeView', 'sidebarOpen', 'settings', 'appRailIntroStage'],
+    selectSheetCoversPageHeader
+  )
+  const sheetTop = coversPageHeader ? 0 : WORKSPACE_TOP_CHROME_HEIGHT
   const { left: drawerLeft, leftCss: drawerLeftCss } = resolveSidebarDrawerLeftEdge({
     sidebarOpen,
     sidebarWidth,
@@ -64,6 +73,14 @@ export default function WorkspaceKanbanSheet({
     }
   }
 
+  const sheetWidth = workspaceBoardSheetWidth(drawerLeftCss)
+  const sheetVariables: React.CSSProperties & Record<`--${string}`, string> = {
+    // How much of the window controls the header has to clear; none where the sheet starts below them or ends before them.
+    '--workspace-board-controls-clearance': coversPageHeader
+      ? `calc(100vw - ${drawerLeftCss} - ${sheetWidth})`
+      : '100vw'
+  }
+
   return (
     <Sheet
       open={open}
@@ -78,20 +95,21 @@ export default function WorkspaceKanbanSheet({
         side="left"
         showCloseButton={false}
         ref={trackWorkspaceBoardBounds}
-        className="workspace-kanban-sheet-content bg-worktree-sidebar p-0 sm:max-w-none"
+        surface="board"
         overlayStyle={{
-          top: WORKSPACE_TOP_CHROME_HEIGHT,
+          top: sheetTop,
           bottom: drawerBottom,
           left: drawerLeftCss,
           pointerEvents: 'none'
         }}
         style={{
           ...leftSidebarStyle,
+          ...sheetVariables,
           left: drawerLeftCss,
-          top: WORKSPACE_TOP_CHROME_HEIGHT,
+          top: sheetTop,
           bottom: drawerBottom,
           height: 'auto',
-          width: workspaceBoardSheetWidth(drawerLeftCss)
+          width: sheetWidth
         }}
         data-contextual-tour-target="workspace-board-surface"
         data-workspace-board-sheet=""

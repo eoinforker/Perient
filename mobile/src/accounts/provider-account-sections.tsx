@@ -162,7 +162,7 @@ export function ProviderAccountSections({
               <ListRow
                 key={limits.provider}
                 title={getProviderDisplayName(limits.provider)}
-                leading={<MobileAgentIcon agentId={limits.provider} size={16} />}
+                leading={<MobileAgentIcon agentId={limits.provider} size={18} />}
                 detail={
                   <>
                     <ProviderUsageWindows limits={limits} now={now} />

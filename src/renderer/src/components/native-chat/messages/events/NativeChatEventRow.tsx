@@ -122,7 +122,7 @@ export function NativeChatEventDetails({
   }, [children, full, rows])
   if (rows) {
     return (
-      <div id={id} className="mt-1 ml-5">
+      <div id={id} className="mt-1 ml-6">
         {children}
       </div>
     )
@@ -130,7 +130,7 @@ export function NativeChatEventDetails({
   return (
     <div
       id={id}
-      className="mt-0.5 mb-1 ml-5 rounded-[10px] bg-foreground/[0.035] px-2 pt-1.5 pb-2 dark:bg-foreground/[0.045]"
+      className="mt-0.5 mb-1 ml-6 rounded-[10px] bg-foreground/[0.035] px-2 pt-1.5 pb-2 dark:bg-foreground/[0.045]"
     >
       <div
         ref={body}

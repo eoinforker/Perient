@@ -73,7 +73,7 @@ export function ActivityThreadListToolbar({
         <div className="flex items-center justify-end gap-1">
           {showFilterControls ? (
             <div className="relative min-w-0 flex-1">
-              <Search className="pointer-events-none absolute left-2 top-1/2 size-3 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 ref={activityFilterInputRef}
                 value={query}
@@ -83,17 +83,17 @@ export function ActivityThreadListToolbar({
                   'Filter...'
                 )}
                 aria-label={t('auto.components.activity.ActivityPrototypePage.search', 'Search')}
-                className={cn(
-                  'h-7 w-full pl-6 text-[11px] shadow-none focus-visible:ring-0',
-                  query ? 'pr-6' : ''
-                )}
+                density="compact"
+                inset="leadingIcon"
+                adornment={query ? 'trailing' : 'none'}
+                className="w-full"
               />
               {query ? (
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="ghost-muted"
                   size="icon-xs"
-                  className="absolute right-0.5 top-1/2 -translate-y-1/2 size-5 p-0 text-muted-foreground hover:text-foreground"
+                  className="absolute right-0.5 top-1/2 -translate-y-1/2"
                   aria-label={t(
                     'auto.components.sidebar.WorkspaceKanbanSearchField.3b7ea51793',
                     'Clear search'
@@ -103,7 +103,7 @@ export function ActivityThreadListToolbar({
                     activityFilterInputRef.current?.focus()
                   }}
                 >
-                  <X className="size-2.5" />
+                  <X className="size-3.5" />
                 </Button>
               ) : null}
             </div>
@@ -114,8 +114,8 @@ export function ActivityThreadListToolbar({
               onValueChange={(value) => onGroupByChange(value as ActivityGroupBy)}
             >
               <SelectTrigger
-                size="sm"
-                className="h-7 w-[116px] shrink-0 px-2 text-[11px]"
+                size="xs"
+                className="w-[116px] shrink-0"
                 aria-label={t(
                   'auto.components.activity.ActivityPrototypePage.groupAgentActivityBy',
                   'Group agent activity by'
@@ -192,9 +192,8 @@ export function ActivityThreadListToolbar({
           {onMarkAllThreadsRead ? (
             <Button
               type="button"
-              variant="ghost"
-              size="sm"
-              className="h-7 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground"
+              variant="ghost-muted"
+              size="toolbar"
               onClick={onMarkAllThreadsRead}
               disabled={!hasUnreadThreads}
             >
@@ -207,9 +206,8 @@ export function ActivityThreadListToolbar({
           {onClearCompleted ? (
             <Button
               type="button"
-              variant="ghost"
-              size="sm"
-              className="h-7 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground"
+              variant="ghost-muted"
+              size="toolbar"
               onClick={onClearCompleted}
               disabled={!hasCompletedThreads}
             >

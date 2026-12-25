@@ -96,8 +96,8 @@ export function SshPortForwardDialog({
         <DialogHeader>
           <DialogTitle className="text-sm">
             {isEdit
-              ? t('auto.components.right.sidebar.PortsPanel.80206251c8', 'Edit Port Forward')
-              : t('auto.components.right.sidebar.PortsPanel.907eb53ed2', 'Forward a Port')}
+              ? t('auto.components.right.sidebar.PortsPanel.80206251c8', 'Edit port forward')
+              : t('auto.components.right.sidebar.PortsPanel.907eb53ed2', 'Forward a port')}
           </DialogTitle>
           <DialogDescription className="text-xs">
             {isEdit
@@ -298,7 +298,7 @@ function PortForwardForm({
       {error && <div className="text-[11px] text-destructive wrap-anywhere">{error}</div>}
 
       <div className="flex justify-end gap-2">
-        <Button type="button" variant="outline" size="sm" onClick={onClose}>
+        <Button type="button" variant="ghost" size="sm" onClick={onClose}>
           {t('auto.components.right.sidebar.PortsPanel.3ea4a02a8f', 'Cancel')}
         </Button>
         <Button type="submit" size="sm" disabled={submitting || !remotePort}>

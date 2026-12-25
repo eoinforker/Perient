@@ -237,7 +237,7 @@ export function TerminalConfigImportModal({
             </Button>
           ) : (
             <>
-              <Button variant="outline" onClick={() => onOpenChange(false)}>
+              <Button variant="ghost" onClick={() => onOpenChange(false)}>
                 {t('auto.components.settings.GhosttyImportModal.f96688b6bc', 'Cancel')}
               </Button>
               {hasChanges && (

@@ -224,7 +224,8 @@ function WebhooksPage(props: WebhooksPageProps) {
           <ListRow
             key="add"
             title={t('bots.webhooks.addInChat', 'Add in chat')}
-            leading={<Plus size={18} color={colors.textMuted} />}
+            accent
+            leading={<Plus size={18} color={colors.accentBlue} />}
             onPress={() =>
               props.onAskInChat?.(t('bots.webhooks.setUpDraft', 'Set up a webhook that '))
             }

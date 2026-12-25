@@ -2695,6 +2695,22 @@ html.native-shell body > .status-bar-change-notice-card {
   user-select: none;
 }
 
+/* Beside the sidebar a page's own header fills the title bar's row: the empty strip goes and the header takes over
+   dragging the window and clearing its controls. */
+[data-shell-card-page]:has([data-rail-page-header]:not([data-page-chrome-hidden] *)) > .titlebar {
+  display: none;
+}
+
+[data-shell-card-page] > .titlebar + * [data-rail-page-header] {
+  padding-right: max(var(--rail-page-gutter), calc(var(--window-controls-width, 0px) + 8px));
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+[data-rail-page-header] :is(a, button, input, [role='button'], [role='combobox']) {
+  -webkit-app-region: no-drag;
+}
+
 .titlebar-no-drag {
   -webkit-app-region: no-drag;
 }
@@ -2735,7 +2751,7 @@ html.native-shell body > .status-bar-change-notice-card {
 .titlebar-logo {
   height: 16px;
   flex-shrink: 0;
-  margin: 0 4px 0 10px;
+  margin: 0 4px 0 16px;
   opacity: 0.75;
 }
 
@@ -2812,6 +2828,7 @@ html.native-shell body > .status-bar-change-notice-card {
     .titlebar,
     .titlebar-left,
     .right-sidebar-header-drag,
+    [data-rail-page-header],
     [data-terminal-focus-release-surface='true']
   ) {
   -webkit-app-region: no-drag;
@@ -3465,13 +3482,6 @@ html.native-shell body > .status-bar-change-notice-card {
   ) {
   --worktree-lineage-glyph-left: 4.4px;
   --worktree-lineage-glyph-bottom: 4.9px;
-}
-
-[data-worktree-lineage-row][data-worktree-lineage-compact]:has(
-    [data-worktree-card-status-slot] [data-status-glyph-ink='small']
-  ) {
-  --worktree-lineage-glyph-left: 3px;
-  --worktree-lineage-glyph-bottom: 3px;
 }
 
 /* The unread dot sits on the 16px button's bottom-right corner, below any status glyph. */
@@ -4424,6 +4434,36 @@ html.native-shell body > .status-bar-change-notice-card {
 .settings-view-shell > :not(aside) [data-slot='select-trigger'],
 .settings-view-shell > :not(aside) button[role='combobox'] {
   min-height: 28px;
+  height: 28px;
+}
+
+/* Fields and labelled buttons share the selects' 28px, so a row's controls line up whatever their kind.
+   Fields without their own frame (inline names, search boxes) and buttons that wrap keep their size. */
+.settings-view-shell > :not(aside) input[data-slot='input'][class~='border'] {
+  height: 28px;
+}
+
+.settings-view-shell
+  > :not(aside)
+  button[data-variant]:is(
+    [data-size='sm'],
+    [data-size='select'],
+    [data-size='default'],
+    [data-size='xs']:is(
+      [data-variant='outline'],
+      [data-variant='default'],
+      [data-variant='secondary'],
+      [data-variant='destructive']
+    )
+  ):not([class*='h-auto']) {
+  min-height: 28px;
+  height: 28px;
+}
+
+.settings-view-shell
+  > :not(aside)
+  button[data-variant='outline']:is([data-size='icon'], [data-size='icon-sm']) {
+  width: 28px;
   height: 28px;
 }
 

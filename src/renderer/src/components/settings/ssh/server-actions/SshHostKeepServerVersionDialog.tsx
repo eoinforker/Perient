@@ -66,7 +66,7 @@ export function SshHostKeepServerVersionDialog({
       <DialogContent showCloseButton={!busy}>
         <DialogHeader>
           <DialogTitle>
-            {t('auto.components.settings.keepServer.title', 'Keep the server’s version')}
+            {t('auto.components.settings.keepServer.title', 'Keep the server’s version?')}
           </DialogTitle>
           <DialogDescription>
             {t(
@@ -81,7 +81,7 @@ export function SshHostKeepServerVersionDialog({
             {t('auto.components.settings.keepServer.cancel', 'Cancel')}
           </Button>
           <Button onClick={() => void keepServerVersion()} disabled={busy}>
-            {t('auto.components.settings.keepServer.confirm', 'Keep server version')}
+            {t('auto.components.settings.keepServer.confirm', 'Keep version')}
           </Button>
         </DialogFooter>
       </DialogContent>

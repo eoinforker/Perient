@@ -68,7 +68,7 @@ describe('connection diagnostics localization', () => {
       likelyCause:
         'Before the last network change: Relay answered, but your computer is not connected to it (close code 4404).',
       nextStep:
-        'Check the desktop is awake, Ceruden is running, and it is signed in to Ceruden Cloud.',
+        'Check the computer is awake, Ceruden is running, and it is signed in to Ceruden Cloud.',
       reportability: 'none'
     })
     expect(diagnoseConnection(staleOfflineArgs, taggedTranslate)).toEqual({

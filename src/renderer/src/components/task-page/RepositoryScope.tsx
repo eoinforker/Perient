@@ -63,6 +63,8 @@ export function TaskPageRepositoryScope({ model }: Props): React.JSX.Element {
               type="button"
               variant="ghost"
               size="icon-toolbar"
+              aria-disabled={selectedGitHubRepoExternalLink ? undefined : true}
+              className="aria-disabled:cursor-default"
               onClick={(event) => {
                 if (!selectedGitHubRepoExternalLink?.url) {
                   return

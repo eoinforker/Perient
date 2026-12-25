@@ -45,21 +45,24 @@ export function getWorktreeJumpPaletteEmptyState(
   }
   if (!controller.hasQuery && controller.hasAnyWorktrees && !controller.hasAnyOpenTabs) {
     return {
-      title: t('auto.components.WorktreeJumpPalette.f60f8730be', 'No other worktrees to switch to'),
+      title: t(
+        'auto.components.WorktreeJumpPalette.f60f8730be',
+        'No other workspaces to switch to'
+      ),
       subtitle: t(
         'auto.components.WorktreeJumpPalette.b781ae05e3',
-        'Type to search worktrees, settings, tabs, and actions.'
+        'Type to search workspaces, settings, tabs, and actions.'
       )
     }
   }
   return {
     title: t(
       'auto.components.WorktreeJumpPalette.1628fd7dfa',
-      'No active worktrees, settings, actions, or open tabs'
+      'No active workspaces, settings, actions, or open tabs'
     ),
     subtitle: t(
       'auto.components.WorktreeJumpPalette.f7fda8d562',
-      'Create a worktree or open a tab in Ceruden to get started.'
+      'Create a workspace or open a tab to get started.'
     )
   }
 }

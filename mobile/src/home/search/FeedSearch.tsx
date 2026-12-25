@@ -151,9 +151,7 @@ export function FeedSearch(props: FeedSearchProps & { children: ReactNode }) {
               accessibilityLabel: hasBots
                 ? t('home.start.title', 'Start')
                 : t('home.bottomBar.newWorkspace', 'New workspace'),
-              onPress: hasBots ? () => setStartOpen(true) : () => props.onNewWorkspace?.(),
-              // White with the field's rim, not the filled accent, so the bar reads as one set.
-              plain: true
+              onPress: hasBots ? () => setStartOpen(true) : () => props.onNewWorkspace?.()
             }
           : undefined
       }

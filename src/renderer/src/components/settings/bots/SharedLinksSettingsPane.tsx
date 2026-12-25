@@ -8,6 +8,7 @@ import { useCerudenTeamFeatureBlocked } from '@/lib/ceruden-team-policy'
 import { CERUDEN_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/ceruden-profiles/ceruden-cloud-team-policy'
 import { appStoreActions } from '@/store/actions'
 import { Button } from '../../ui/button'
+import { SettingsEmptyState } from '../section-layout/SettingsEmptyState'
 
 /** Settings → Shared links: every link the owner published, bots beside skills. */
 export function SharedLinksSettingsPane(): React.JSX.Element {
@@ -15,12 +16,12 @@ export function SharedLinksSettingsPane(): React.JSX.Element {
   return useCerudenCloudOffered() ? (
     <SharedLinks />
   ) : (
-    <p className="rounded-lg border border-border px-4 py-3 text-sm text-muted-foreground">
+    <SettingsEmptyState>
       {t(
         'settings.sharedLinks.notOpenYet',
         "Sharing isn't open yet. Public links need a Ceruden account, and accounts are coming later."
       )}
-    </p>
+    </SettingsEmptyState>
   )
 }
 
@@ -30,9 +31,9 @@ function SharedLinks(): React.JSX.Element {
   const botsEnabled = useBotsEnabled()
   const teamBlocked = useCerudenTeamFeatureBlocked(CERUDEN_CLOUD_TEAM_POLICY_FLAGS.bots)
   return (
-    <div className="space-y-6">
-      <section className="space-y-2">
-        <h3 className="text-xs font-medium text-muted-foreground">
+    <div className="space-y-10">
+      <section className="space-y-3">
+        <h3 data-settings-group-heading="" className="text-settings-heading font-semibold">
           {t('settings.sharedLinks.bots', 'Bots')}
         </h3>
         {botsEnabled ? (
@@ -60,8 +61,8 @@ function SharedLinks(): React.JSX.Element {
           </div>
         )}
       </section>
-      <section className="space-y-2">
-        <h3 className="text-xs font-medium text-muted-foreground">
+      <section className="space-y-3">
+        <h3 data-settings-group-heading="" className="text-settings-heading font-semibold">
           {t('settings.sharedLinks.skills', 'Skills')}
         </h3>
         <SkillSharedLinksView query="" shares={skillShares} bounded />

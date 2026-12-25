@@ -13,13 +13,12 @@ import {
   Link
 } from 'lucide-react-native'
 import { STATUS_LABELS } from '../../../../src/shared/git/status/git-status-labels'
-import type { GitFileStatus } from '../../../../src/shared/git/status/git-status-types'
 import { statusColor } from '../../source-control/changes/mobile-git-status'
 import { DisclosureChevron } from '../../components/list/DisclosureChevron'
 import type { DecorateFileRow } from './use-mobile-file-explorer-decorations'
 import { triggerMediumImpact, triggerSelection } from '../../platform/haptics/haptics'
 import { useMobileTranslation, useMobileUiLocale } from '../../i18n/use-mobile-translation'
-import { layout, spacing, type MobilePalette } from '../../theme/mobile-theme'
+import { layout, spacing } from '../../theme/mobile-theme'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import {
   DIRECTORY_PAGE_SIZE,
@@ -282,11 +281,6 @@ function FolderPagingRow(props: {
   )
 }
 
-// As desktop's tree: a modified letter is amber, so it doesn't read as dimmed like an ignored one.
-function treeStatusColor(status: GitFileStatus, colors: MobilePalette): string {
-  return status === 'modified' ? colors.gitDecorationModified : statusColor(status, colors)
-}
-
 function isTreeNode(item: FileExplorerRow): item is TreeNode {
   return item.kind === 'directory' || item.kind === 'text' || item.kind === 'binary'
 }
@@ -399,7 +393,7 @@ function TreeRow(props: {
         <Text style={styles.entryCount}>{formatCount(item.entryCount, locale)}</Text>
       ) : null}
       {status ? (
-        <Text style={[styles.statusLetter, { color: treeStatusColor(status, colors) }]}>
+        <Text style={[styles.statusLetter, { color: statusColor(status, colors) }]}>
           {STATUS_LABELS[status]}
         </Text>
       ) : ignored ? (
@@ -414,7 +408,7 @@ function TreeRow(props: {
         <View style={styles.disclosureSlot}>
           {isDirectory ? (
             <DisclosureChevron expanded={isExpanded} collapsedDeg={0} expandedDeg={90}>
-              <ChevronRight size={16} color={colors.textMuted} strokeWidth={2.2} />
+              <ChevronRight size={15} color={colors.textMuted} strokeWidth={2.2} />
             </DisclosureChevron>
           ) : null}
         </View>

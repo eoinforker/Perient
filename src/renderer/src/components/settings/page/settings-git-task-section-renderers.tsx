@@ -18,7 +18,7 @@ export function renderGitSettingsSection(
       title={t('auto.components.settings.Settings.d09b9d8f00', 'Git & source control')}
       description={t(
         'auto.components.settings.Settings.cfa34f4465',
-        'Branch naming, base refs, and Git AI Author.'
+        'Branch names, pull requests and AI help with commits.'
       )}
       searchEntries={navigation.getSectionSearchEntries('git')}
       forceVisible={model.hasUnsavedCommitPromptChanges || model.hasUnsavedBranchPromptChanges}
@@ -67,7 +67,7 @@ export function renderTasksSettingsSection(
       title={t('auto.components.settings.Settings.c0900fa64a', 'Task sources')}
       description={t(
         'auto.components.settings.Settings.tasksDescription',
-        'Connect providers, install the Linear skill, and choose what appears in Tasks.'
+        'Choose which services appear in Tasks.'
       )}
       searchEntries={navigation.getSectionSearchEntries('tasks')}
     >

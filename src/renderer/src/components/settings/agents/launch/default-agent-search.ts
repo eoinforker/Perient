@@ -15,7 +15,7 @@ export function getDefaultAgentSearchEntry() {
       ...translateSearchKeyword('auto.components.settings.agents.search.d8f3a8b8a0', 'default'),
       ...translateSearchKeyword('auto.components.settings.agents.search.96ba2373b6', 'agent'),
       ...translateSearchKeyword('settings.agents.defaultAgentAuto', 'Auto'),
-      ...translateSearchKeyword('auto.components.agent.AgentCombobox.986f946354', 'Blank Terminal')
+      ...translateSearchKeyword('auto.components.agent.AgentCombobox.986f946354', 'Blank terminal')
     ]
   }
 }

@@ -1,6 +1,9 @@
 // The provider's own sleep timer stops a computer without telling Ceruden. Its record must then say
 // suspended, or opening the workspace would wait on a dead connection instead of waking it.
-import { isCloudComputerRecipe } from '../../shared/cloud-computer/cloud-computer'
+import {
+  CLOUD_COMPUTER_PROVIDERS,
+  isCloudComputerRecipe
+} from '../../shared/cloud-computer/cloud-computer'
 import {
   listEphemeralVmRuntimes,
   updateEphemeralVmRuntimeStatus
@@ -8,10 +11,9 @@ import {
 import type { EphemeralVmRuntimeRecord } from '../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtimes'
 import { disconnectRuntimeOwnedSshTarget } from '../ephemeral-vm/runtime-ssh'
 import { getRecipeVmWaker } from '../runtime/workspaces/sleep/recipe-vm-waker-registry'
-import { boatAccount } from './boat-account'
-import { readBoatKey } from './boat-key-store'
-import { boatClient } from './cloud-computer-driver'
+import { createCloudComputerAccount } from './cloud-computer-driver'
 import type { ProviderComputer } from './cloud-computer-account'
+import { readProviderKey } from './provider-key-store'
 
 const SETTLE_MS = 3_000
 const STOPPING_RECHECK_MS = 10_000
@@ -32,11 +34,10 @@ export function checkForSleptCloudComputers(userDataPath: string, delayMs = SETT
 
 async function recordSlept(userDataPath: string): Promise<void> {
   const before = listEphemeralVmRuntimes(userDataPath).filter(isRunningCloudComputer)
-  const key = before.length > 0 ? await readBoatKey() : null
-  if (!key) {
+  if (before.length === 0) {
     return
   }
-  const computers = await boatAccount(boatClient(key)).list()
+  const computers = await listEverywhere()
   const now = listEphemeralVmRuntimes(userDataPath)
   for (const record of sleptSince(before, now, computers)) {
     if (record.workspaceId && getRecipeVmWaker()?.state(record.workspaceId, false) === 'waking') {
@@ -51,6 +52,22 @@ async function recordSlept(userDataPath: string): Promise<void> {
   if (stopping) {
     checkForSleptCloudComputers(userDataPath, STOPPING_RECHECK_MS)
   }
+}
+
+async function listEverywhere(): Promise<ProviderComputer[]> {
+  const lists = await Promise.allSettled(
+    CLOUD_COMPUTER_PROVIDERS.map(async (provider) => {
+      const key = await readProviderKey(provider)
+      return (key && (await createCloudComputerAccount(provider, key)?.list())) || []
+    })
+  )
+  return lists.flatMap((list) => {
+    if (list.status === 'rejected') {
+      console.warn('[cloud-computer] A provider could not list its computers:', list.reason)
+      return []
+    }
+    return list.value
+  })
 }
 
 /** A record that changed while the provider answered may have been woken since. */

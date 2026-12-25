@@ -209,11 +209,11 @@ export function TerminalQuickCommandDialog({
             {mode === 'edit'
               ? t(
                   'auto.components.terminal.quick.commands.TerminalQuickCommandDialog.f9b184fc16',
-                  'Edit Quick Command'
+                  'Edit quick command'
                 )
               : t(
                   'auto.components.terminal.quick.commands.TerminalQuickCommandDialog.5b3f634a55',
-                  'Add Quick Command'
+                  'Add quick command'
                 )}
           </DialogTitle>
           <DialogDescription className="text-xs">

@@ -156,11 +156,11 @@ export function SourceControlEntryContextMenu({
         <ContextMenuSeparator />
         <ContextMenuItem onSelect={handleCopyPath} disabled={!absolutePath}>
           <Copy className="size-3.5" />
-          {t('auto.components.right.sidebar.FileExplorerRow.b5d436aa30', 'Copy Path')}
+          {t('auto.components.right.sidebar.FileExplorerRow.b5d436aa30', 'Copy path')}
         </ContextMenuItem>
         <ContextMenuItem onSelect={handleCopyRelativePath} disabled={!relativePath}>
           <Copy className="size-3.5" />
-          {t('auto.components.right.sidebar.FileExplorerRow.66a29dde82', 'Copy Relative Path')}
+          {t('auto.components.right.sidebar.FileExplorerRow.66a29dde82', 'Copy relative path')}
         </ContextMenuItem>
         <ContextMenuSeparator />
         <OpenInContextSubmenu

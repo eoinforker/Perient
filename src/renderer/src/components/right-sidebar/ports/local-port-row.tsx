@@ -222,14 +222,14 @@ export function LocalPortRow({
                     onClick={handleStopButtonClick}
                     aria-label={t(
                       'auto.components.right.sidebar.PortsPanel.f9528da632',
-                      'Stop Process'
+                      'Stop process'
                     )}
                   >
                     <Trash2 size={13} />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={4}>
-                  {t('auto.components.right.sidebar.PortsPanel.f9528da632', 'Stop Process')}
+                  {t('auto.components.right.sidebar.PortsPanel.f9528da632', 'Stop process')}
                 </TooltipContent>
               </Tooltip>
             )}
@@ -257,7 +257,7 @@ export function LocalPortRow({
         )}
         <ContextMenuItem className={LOCAL_PORT_MENU_ITEM_CLASS} onSelect={handleCopy}>
           <Copy size={13} />
-          {t('auto.components.right.sidebar.PortsPanel.792baeb7ed', 'Copy Address')}
+          {t('auto.components.right.sidebar.PortsPanel.792baeb7ed', 'Copy address')}
         </ContextMenuItem>
         <ContextMenuItem
           className={LOCAL_PORT_MENU_ITEM_CLASS}
@@ -266,14 +266,14 @@ export function LocalPortRow({
           }}
         >
           <Copy size={13} />
-          {t('auto.components.right.sidebar.PortsPanel.bdac206faf', 'Copy Details')}
+          {t('auto.components.right.sidebar.PortsPanel.bdac206faf', 'Copy details')}
         </ContextMenuItem>
         <ContextMenuItem
           className={LOCAL_PORT_MENU_ITEM_CLASS}
           onSelect={() => onShowDetails(port)}
         >
           <Info size={13} />
-          {t('auto.components.right.sidebar.PortsPanel.a223459512', 'Show Details')}
+          {t('auto.components.right.sidebar.PortsPanel.a223459512', 'Show details')}
         </ContextMenuItem>
         <ContextMenuSeparator />
         <ContextMenuItem
@@ -283,7 +283,7 @@ export function LocalPortRow({
           onSelect={() => onStop(port)}
         >
           <Trash2 size={13} />
-          {t('auto.components.right.sidebar.PortsPanel.f9528da632', 'Stop Process')}
+          {t('auto.components.right.sidebar.PortsPanel.f9528da632', 'Stop process')}
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>

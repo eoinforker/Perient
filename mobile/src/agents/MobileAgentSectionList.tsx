@@ -15,11 +15,12 @@ import { useSharedNowSnapshot } from '../hooks/use-now'
 import type { HostProfile } from '../host-catalog/host-profile'
 import { useHostDisplay } from '../host-descriptors/use-host-display'
 import { AGENT_ROW_TEXT_INSET } from './AgentRowPicture'
+import { HomeListCell } from '../home/HomeListCell'
 import { homeListStylesSheet } from '../home/home-list-styles'
 import { MobileHomeSectionHeading } from '../home/MobileHomeSectionHeading'
 import type { MobileHomeTabTitleState } from '../home/tabs/MobileHomeTabHeader'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
-import { radii, spacing } from '../theme/mobile-theme'
+import { spacing } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 import { useMobileColorScheme } from '../theme/use-mobile-color-scheme'
 import { formatTimeAgo } from '../worktree/agent-lineage/agent-row-display'
@@ -71,7 +72,6 @@ export function MobileAgentSectionList(props: {
   const t = useMobileTranslation()
   const colorScheme = useMobileColorScheme()
   const styles = useThemedStyles(stylesSheet)
-  const homeListStyles = useThemedStyles(homeListStylesSheet)
   const viewability = useAgentListViewability(Platform.OS !== 'web')
   const { actions, handlers, window: listWindow } = props
   const hostById = useMemo(() => new Map(props.hosts.map((host) => [host.id, host])), [props.hosts])
@@ -80,24 +80,26 @@ export function MobileAgentSectionList(props: {
 
   const renderItem = useCallback(
     ({ item, index, section }: ItemInfo) => {
-      const edges = [
-        styles.cell,
-        index === 0 && styles.cellFirst,
-        index === section.data.length - 1 && section.remaining === 0 && styles.cellLast
-      ]
+      // A worker's hairline starts at its own indented text.
+      const depth = item.kind === 'row' ? item.row.depth : 1
+      const cell = {
+        first: index === 0,
+        last: index === section.data.length - 1 && section.remaining === 0,
+        inset: AGENT_ROW_TEXT_INSET + depth * WORKER_INDENT
+      }
       if (item.kind === 'workers-more') {
         return (
-          <View style={edges}>
+          <HomeListCell {...cell}>
             <MorePager
               remaining={item.remaining}
               inset={AGENT_ROW_TEXT_INSET + WORKER_INDENT}
               onPress={() => actions.onShowMoreWorkers(item.coordinator)}
             />
-          </View>
+          </HomeListCell>
         )
       }
       return (
-        <View style={edges}>
+        <HomeListCell {...cell}>
           <MobileAgentListRow
             row={item.row}
             host={hostById.get(item.row.hostId) ?? null}
@@ -108,10 +110,10 @@ export function MobileAgentSectionList(props: {
             handlers={handlers}
             visibilityKey={item.key}
           />
-        </View>
+        </HomeListCell>
       )
     },
-    [actions, handlers, hostById, styles]
+    [actions, handlers, hostById]
   )
 
   const renderSectionHeader = useCallback(
@@ -133,16 +135,15 @@ export function MobileAgentSectionList(props: {
   const renderSectionFooter = useCallback(
     ({ section }: { section: SectionListData<AgentListWindowItem, AgentListWindowSection> }) =>
       section.remaining > 0 ? (
-        <View style={[styles.cell, styles.cellLast, section.data.length === 0 && styles.cellFirst]}>
-          {section.data.length > 0 ? <View style={homeListStyles.separator} /> : null}
+        <HomeListCell first={section.data.length === 0} last inset={AGENT_ROW_TEXT_INSET}>
           <MorePager
             remaining={section.remaining}
             inset={AGENT_ROW_TEXT_INSET}
             onPress={() => actions.onShowMore(section.key, section.total - section.remaining)}
           />
-        </View>
+        </HomeListCell>
       ) : null,
-    [actions, homeListStyles, styles]
+    [actions]
   )
 
   const groupsShown = Math.min(GROUPS_PER_PAGE, listWindow.groupsRemaining)
@@ -165,7 +166,7 @@ export function MobileAgentSectionList(props: {
   }[props.groupBy]
   const groupsMore =
     listWindow.groupsRemaining > 0 ? (
-      <View style={[styles.cell, styles.cellFirst, styles.cellLast, styles.groupsMore]}>
+      <HomeListCell first last style={styles.groupsMore}>
         <MorePager
           shown={groupsShown}
           remaining={listWindow.groupsRemaining}
@@ -173,7 +174,7 @@ export function MobileAgentSectionList(props: {
           label={groupsLabel}
           onPress={actions.onShowMoreGroups}
         />
-      </View>
+      </HomeListCell>
     ) : undefined
 
   return (
@@ -187,7 +188,6 @@ export function MobileAgentSectionList(props: {
         renderItem={renderItem}
         renderSectionHeader={renderSectionHeader}
         renderSectionFooter={renderSectionFooter}
-        ItemSeparatorComponent={AgentSeparator}
         ListEmptyComponent={props.empty ?? undefined}
         ListFooterComponent={groupsMore}
         initialNumToRender={12}
@@ -210,19 +210,6 @@ export function MobileAgentSectionList(props: {
         contentContainerStyle={props.contentContainerStyle}
       />
     </AgentRowVisibilityContext>
-  )
-}
-
-// A hairline on the card, under the next row's text; a worker's sits under its indented text.
-function AgentSeparator(props: { trailingItem?: AgentListWindowItem }) {
-  const homeListStyles = useThemedStyles(homeListStylesSheet)
-  const styles = useThemedStyles(stylesSheet)
-  const depth = props.trailingItem?.kind === 'row' ? props.trailingItem.row.depth : 1
-  const inset = { marginLeft: AGENT_ROW_TEXT_INSET + depth * WORKER_INDENT }
-  return (
-    <View style={styles.cell}>
-      <View style={[homeListStyles.separator, inset]} />
-    </View>
   )
 }
 
@@ -322,10 +309,6 @@ function AgentSectionHeading(props: {
 
 const stylesSheet = themedStyleSheet((colors) => ({
   inset: { paddingHorizontal: spacing.lg },
-  // Each cell paints its slice of the card; the first and last round its corners.
-  cell: { marginHorizontal: spacing.lg, backgroundColor: colors.sheetGroup, overflow: 'hidden' },
-  cellFirst: { borderTopLeftRadius: radii.surface, borderTopRightRadius: radii.surface },
-  cellLast: { borderBottomLeftRadius: radii.surface, borderBottomRightRadius: radii.surface },
   groupsMore: { marginTop: spacing.lg },
   pager: {
     flexDirection: 'row',

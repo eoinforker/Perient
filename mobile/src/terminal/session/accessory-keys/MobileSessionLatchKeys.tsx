@@ -1,17 +1,10 @@
-import type { ComponentType } from 'react'
-import {
-  Pressable,
-  Text,
-  type GestureResponderEvent,
-  type PressableProps,
-  type StyleProp,
-  type ViewStyle
-} from 'react-native'
+import { Text, type GestureResponderEvent, type StyleProp, type ViewStyle } from 'react-native'
 import { Lock } from 'lucide-react-native'
 import type { TerminalShortcutModifier } from '../../key-input/terminal-accessory-keys'
 import type { StickyModifiers } from '../../key-input/terminal-sticky-modifiers'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
-import { TERMINAL_KEY_HIT_SLOP, terminalDockStylesSheet } from './terminal-dock-styles'
+import { terminalDockStylesSheet } from './terminal-dock-styles'
+import { TerminalKeyTarget } from './TerminalKeyTarget'
 import { useThemedStyles } from '../../../theme/themed-styles'
 import { useMobileColors } from '../../../theme/use-mobile-color-scheme'
 
@@ -31,8 +24,7 @@ export function MobileSessionLatchKeys({
   onPressIn,
   onPress,
   keyStyle,
-  labelSize,
-  KeyComponent = Pressable
+  labelSize
 }: {
   modifiers: StickyModifiers
   disabled: boolean
@@ -41,8 +33,6 @@ export function MobileSessionLatchKeys({
   /** The phone dock's full-size key, which also draws the lock. */
   keyStyle?: StyleProp<ViewStyle>
   labelSize?: number
-  /** The phone dock's key, which draws its own focus ring. */
-  KeyComponent?: ComponentType<PressableProps>
 }) {
   const styles = useThemedStyles(terminalDockStylesSheet)
   const colors = useMobileColors()
@@ -58,7 +48,7 @@ export function MobileSessionLatchKeys({
   return LATCHES.map(({ id, label }) => {
     const latch = modifiers[id]
     return (
-      <KeyComponent
+      <TerminalKeyTarget
         key={id}
         style={({ pressed }) => [
           styles.key,
@@ -70,7 +60,6 @@ export function MobileSessionLatchKeys({
           disabled && styles.disabled
         ]}
         disabled={disabled}
-        hitSlop={keyStyle ? undefined : TERMINAL_KEY_HIT_SLOP}
         onPressIn={onPressIn}
         onPress={(event) => onPress(id, event)}
         accessibilityRole="button"
@@ -98,7 +87,7 @@ export function MobileSessionLatchKeys({
         {keyStyle && latch === 'locked' ? (
           <Lock size={12} color={colors.bgBase} strokeWidth={2.4} />
         ) : null}
-      </KeyComponent>
+      </TerminalKeyTarget>
     )
   })
 }

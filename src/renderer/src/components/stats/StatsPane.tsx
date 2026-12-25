@@ -208,7 +208,7 @@ function StatsPaneContent({
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-sm font-semibold text-foreground">
-            {t('auto.components.stats.StatsPane.c79f073d4c', 'Usage Analytics')}
+            {t('auto.components.stats.StatsPane.c79f073d4c', 'Usage analytics')}
           </h3>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

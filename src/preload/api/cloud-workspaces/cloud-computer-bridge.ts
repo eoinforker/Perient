@@ -1,6 +1,5 @@
 import { ipcRenderer } from 'electron'
 import type {
-  CerudenCloudBillingPack,
   CloudComputerActionResult,
   CloudComputerKeyResult,
   CloudComputerList,
@@ -12,10 +11,8 @@ import type {
 
 export type CloudComputerApi = {
   status: () => Promise<CloudComputerStatus>
-  /** Starts 1-click browser GitHub sign-in to Ceruden Cloud and returns the URL to open. */
+  /** The page where someone signs in with GitHub and, the first time, pays for a plan. */
   startSignIn: () => Promise<CloudComputerUrlResult>
-  /** Creates a Stripe Checkout session URL for prepaid credits or Pro/Team plans. */
-  createCheckout: (args: { pack: CerudenCloudBillingPack }) => Promise<CloudComputerUrlResult>
   /** Creates a Stripe Customer Portal URL to manage cards, invoices, and subscriptions. */
   createBillingPortal: () => Promise<CloudComputerUrlResult>
   /** Subscribes to deep-link auth completion events from main process. */
@@ -46,7 +43,6 @@ export type CloudComputerApi = {
 export const cloudComputerApi: CloudComputerApi = {
   status: () => ipcRenderer.invoke('cloudComputer:status'),
   startSignIn: () => ipcRenderer.invoke('cloudComputer:startSignIn'),
-  createCheckout: (args) => ipcRenderer.invoke('cloudComputer:createCheckout', args),
   createBillingPortal: () => ipcRenderer.invoke('cloudComputer:createBillingPortal'),
   onStatusChanged: (listener) => {
     const wrapped = (

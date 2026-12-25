@@ -1818,22 +1818,13 @@
     },
     "dictationSetupSheet": {
       "description": "Bir model indirin veya seçin ve eşleştirilmiş bilgisayarda sesli yazmayı etkinleştirin, tümünü buradan yapabilirsiniz.",
-      "download": "İndir",
       "hostUpdateFeature": "Sesli yazma daha yeni bir sürüm gerektirir.",
       "downloadFailed": "İndirme tamamlanamadı",
-      "downloadModel": "{{model}} modelini indir",
       "enabled": "Sesli yazma etkin",
-      "inUse": "Kullanımda",
       "loadFailed": "Yüklenemedi",
-      "modelExtracting": "{{details}} · arşivden çıkarılıyor…",
-      "modelProgress": "{{details}} · %{{progress}}",
-      "modelSize": "{{size}} MB",
-      "recommended": "Önerilen",
       "selectFailed": "Model seçilemedi",
       "title": "Sesli yazmayı ayarlayın",
-      "updateFailed": "Güncellenemedi",
-      "use": "Kullan",
-      "useModel": "{{model}} modelini kullan"
+      "updateFailed": "Güncellenemedi"
     },
     "diffReviewBody": {
       "binaryDiff": "İkili Diff",
@@ -5780,7 +5771,6 @@
       "stageAll": "Tümünü stage et",
       "mergedCleanly": "Çakışma olmadan merge edildi",
       "unstageAll": "Tümünü stage'den çıkar",
-      "onThisBranch": "Bu branch'te: {{count}}",
       "versusBase": "{{base}} ile karşılaştır"
     },
     "diff": {

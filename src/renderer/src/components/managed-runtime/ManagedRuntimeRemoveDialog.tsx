@@ -47,7 +47,7 @@ export function ManagedRuntimeRemoveDialog(props: {
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>
             {t('components.managed-runtime.removeKeep', 'Cancel')}
           </Button>
           <Button

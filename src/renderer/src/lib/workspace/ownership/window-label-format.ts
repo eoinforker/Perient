@@ -27,7 +27,7 @@ export function formatWindowLabelFromSnapshot(
   t: Translate = translate
 ): string {
   if (windowKey === MAIN_WINDOW_KEY) {
-    return t('sidebar.windowMenu.mainWindow', 'Main Window')
+    return t('sidebar.windowMenu.mainWindow', 'Main window')
   }
   const windowNumber = windowNumberForWindowKeyFromSnapshot(windowKey, snapshot)
   if (windowNumber !== null) {

@@ -278,7 +278,7 @@ export function AddHostSubmenuRow({
               icon={<Cloud className="size-3.5 shrink-0 text-muted-foreground" />}
               label={t(
                 'auto.components.NewWorkspaceComposerCard.addRemoteCerudenServer',
-                'Add Remote Ceruden Server'
+                'Add remote Ceruden server'
               )}
               detail={t(
                 'auto.components.NewWorkspaceComposerCard.addRemoteCerudenServerHint',

@@ -178,8 +178,8 @@ export function WorktreeContextMenuPopup({
             <DropdownMenuItem onSelect={handleToggleRead} disabled={isDeleting}>
               {showsUnread ? <BellOff className="size-3.5" /> : <Bell className="size-3.5" />}
               {showsUnread
-                ? t('auto.components.sidebar.WorktreeContextMenu.8dacff1fe0', 'Mark Read')
-                : t('auto.components.sidebar.WorktreeContextMenu.f50603c6b2', 'Mark Unread')}
+                ? t('auto.components.sidebar.WorktreeContextMenu.8dacff1fe0', 'Mark read')
+                : t('auto.components.sidebar.WorktreeContextMenu.f50603c6b2', 'Mark unread')}
             </DropdownMenuItem>
           )}
           {!isMultiContext && (
@@ -195,7 +195,7 @@ export function WorktreeContextMenuPopup({
             <>
               <DropdownMenuItem onSelect={handleRename} disabled={isDeleting}>
                 <Pencil className="size-3.5" />
-                {t('auto.components.sidebar.WorktreeContextMenu.editDetails', 'Edit Details…')}
+                {t('auto.components.sidebar.WorktreeContextMenu.editDetails', 'Edit details…')}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={handleTogglePin} disabled={isDeleting}>
                 {worktree.isPinned ? <PinOff className="size-3.5" /> : <Pin className="size-3.5" />}
@@ -252,7 +252,7 @@ export function WorktreeContextMenuPopup({
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={handleRemoveParentLink} disabled={deletingContext}>
                 <Unlink className="size-3.5" />
-                {t('auto.components.sidebar.WorktreeContextMenu.579b1a8e61', 'Remove from Parent')}
+                {t('auto.components.sidebar.WorktreeContextMenu.579b1a8e61', 'Remove from parent')}
               </DropdownMenuItem>
             </>
           ) : null}

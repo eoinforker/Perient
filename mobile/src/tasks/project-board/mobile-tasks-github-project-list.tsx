@@ -130,6 +130,10 @@ export function renderMobileTasksGitHubProjectList(
     <MobileStateView
       icon={Inbox}
       title={t('tasks.githubProjectList.noItems', 'No project items')}
+      message={t(
+        'tasks.githubProjectList.noItemsDetail',
+        'The issues and pull requests on this project board show up here. Add some to it on GitHub.'
+      )}
       bottomInset={bottomBarHeight}
     />
   ) : (

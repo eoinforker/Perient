@@ -105,7 +105,7 @@ export function ActivityStatusGroupHeader({
           : undefined
       }
       className={cn(
-        'group flex h-7 select-none items-center gap-1.5 rounded-md px-1.5 py-1 text-muted-foreground transition-colors',
+        'group flex h-7 select-none items-center gap-1.5 rounded-md px-2 py-1 text-muted-foreground transition-colors',
         isInteractive && 'cursor-pointer hover:bg-accent/60 hover:text-foreground',
         className
       )}

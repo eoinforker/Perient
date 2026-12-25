@@ -64,7 +64,7 @@ export function NativeChatSessionOptionPickerTrigger({
                   aria-hidden
                   className="inline-flex shrink-0"
                 >
-                  <AgentVariantIcon agent={props.agentIcon} size={12} />
+                  <AgentVariantIcon agent={props.agentIcon} size={14} />
                 </span>
               ) : null}
               <span className="truncate text-chat-foreground">{props.modelLabel}</span>

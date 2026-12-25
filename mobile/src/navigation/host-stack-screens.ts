@@ -32,7 +32,7 @@ export const HOST_STACK_SCREENS = [
   },
   {
     name: '[hostId]/source-control/[worktreeId]',
-    title: (t: Translate) => t('navigation.hostStackScreens.sourceControl', 'Source Control')
+    title: (t: Translate) => t('navigation.hostStackScreens.sourceControl', 'Source control')
   },
   {
     name: '[hostId]/agent-history/[worktreeId]',

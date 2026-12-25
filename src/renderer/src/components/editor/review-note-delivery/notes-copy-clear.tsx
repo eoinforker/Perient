@@ -110,18 +110,16 @@ export function ClearNotesDialog({
     >
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>
-            {t('auto.components.editor.CombinedDiffViewer.948a5fd6c8', 'Clear Notes')}
-          </DialogTitle>
+          <DialogTitle>{t('components.editor.clearNotesTitle', 'Clear notes?')}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button type="button" variant="outline" onClick={onDismiss} disabled={isClearing}>
+          <Button type="button" variant="ghost" onClick={onDismiss} disabled={isClearing}>
             {t('auto.components.editor.CombinedDiffViewer.0f806a2ab1', 'Cancel')}
           </Button>
           <Button type="button" variant="destructive" onClick={onConfirm} disabled={isClearing}>
             <Trash2 className="size-4" />
-            {t('auto.components.editor.CombinedDiffViewer.948a5fd6c8', 'Clear Notes')}
+            {t('auto.components.editor.CombinedDiffViewer.948a5fd6c8', 'Clear notes')}
           </Button>
         </DialogFooter>
       </DialogContent>

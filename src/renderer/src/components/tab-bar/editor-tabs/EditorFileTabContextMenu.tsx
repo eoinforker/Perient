@@ -125,8 +125,8 @@ export function EditorFileTabContextMenu({
       <ContextMenuItem onSelect={onTogglePin}>
         {isPinned ? <PinOff className="size-3.5" /> : <Pin className="size-3.5" />}
         {isPinned
-          ? t('auto.components.tab.bar.EditorFileTabContextMenu.8e9d603a09', 'Unpin Tab')
-          : t('auto.components.tab.bar.EditorFileTabContextMenu.fdd29eb669', 'Pin Tab')}
+          ? t('auto.components.tab.bar.EditorFileTabContextMenu.8e9d603a09', 'Unpin tab')
+          : t('auto.components.tab.bar.EditorFileTabContextMenu.fdd29eb669', 'Pin tab')}
       </ContextMenuItem>
       <CopyTabIdMenuItem
         menuKind="context"
@@ -147,11 +147,11 @@ export function EditorFileTabContextMenu({
       </ContextMenuItem>
       <ContextMenuItem onSelect={onCloseOthers} disabled={tabCount <= 1}>
         <CopyX className="size-3.5" />
-        {t('components.tab.bar.EditorFileTabContextMenu.closeOthers', 'Close Others')}
+        {t('components.tab.bar.EditorFileTabContextMenu.closeOthers', 'Close others')}
       </ContextMenuItem>
       <ContextMenuItem onSelect={onCloseAll}>
         <ListX className="size-3.5" />
-        {t('auto.components.tab.bar.EditorFileTabContextMenu.ba1369dd24', 'Close All Editor Tabs')}
+        {t('auto.components.tab.bar.EditorFileTabContextMenu.ba1369dd24', 'Close all editor tabs')}
         {closeAllShortcut ? <ContextMenuShortcut>{closeAllShortcut}</ContextMenuShortcut> : null}
       </ContextMenuItem>
       <CloseSplitPaneMenuItem menuKind="context" onCloseSplitPane={onCloseSplitPane} />
@@ -176,7 +176,7 @@ export function EditorFileTabContextMenu({
             <Eye className="size-3.5" />
             {t(
               'auto.components.tab.bar.EditorFileTabContextMenu.bfd5797ef4',
-              'Open Markdown Preview'
+              'Open Markdown preview'
             )}
           </ContextMenuItem>
           <ContextMenuSeparator />
@@ -193,7 +193,7 @@ export function EditorFileTabContextMenu({
             }}
           >
             <Copy className="size-3.5" />
-            {t('auto.components.tab.bar.EditorFileTabContextMenu.5b85754786', 'Copy Path')}
+            {t('auto.components.tab.bar.EditorFileTabContextMenu.5b85754786', 'Copy path')}
           </ContextMenuItem>
           <ContextMenuItem
             onSelect={() => {
@@ -201,7 +201,7 @@ export function EditorFileTabContextMenu({
             }}
           >
             <Copy className="size-3.5" />
-            {t('auto.components.tab.bar.EditorFileTabContextMenu.52ce4f4605', 'Copy Relative Path')}
+            {t('auto.components.tab.bar.EditorFileTabContextMenu.52ce4f4605', 'Copy relative path')}
           </ContextMenuItem>
           <ContextMenuSeparator />
           <ContextMenuItem

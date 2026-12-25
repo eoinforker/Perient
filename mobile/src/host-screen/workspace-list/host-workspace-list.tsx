@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { Platform, SectionList, View } from 'react-native'
+import { BOT_ROW_TEXT_INSET } from '../../bots/MobileBotsSectionHeader'
+import { HomeListCell } from '../../home/HomeListCell'
+import { homeListStylesSheet } from '../../home/home-list-styles'
 import { isBotsListRow, useMobileBotsListParts } from '../../bots/use-mobile-bots-list-parts'
 import type { MobileBotGroupEditor } from '../../bots/use-mobile-bot-group-editor'
 import { BrandRefreshControl } from '../../components/refresh/BrandRefreshControl'
@@ -36,6 +39,7 @@ import { useHostMutationDrafts } from '../../query/host-mutation-drafts'
 import { workspaceRenameDraftKey } from '../workspace-actions/workspace-rename-sheet'
 import type { HostScreenController } from '../use-host-screen-controller'
 import { isLoneMainCheckout } from '../../worktree/workspace-list/lone-main-checkout'
+import { workspaceCardEdges } from '../../worktree/workspace-list/workspace-card-edges'
 import { isWorktreePinned } from '../../worktree/workspace-list/workspace-list-sections'
 import { folderIdOfSelector } from '../../../../src/shared/workspace/identity/workspace-scope'
 import { useThemedStyles } from '../../theme/themed-styles'
@@ -52,6 +56,7 @@ export function HostWorkspaceList({
 }) {
   const styles = useThemedStyles(stylesSheet)
   const rowStyles = useThemedStyles(rowStylesSheet)
+  const homeListStyles = useThemedStyles(homeListStylesSheet)
   const colorScheme = useMobileColorScheme()
   const {
     actions,
@@ -126,9 +131,21 @@ export function HostWorkspaceList({
   const toggleRowPin = useCallback((row: Worktree) => rowWrites.current.togglePin(row), [])
   const statusLive = connState === 'connected'
 
+  // A headerless section's rows, or its pending ones, start their own card or go on with the last.
+  const hasHeader = useCallback(
+    (section: Section) =>
+      section.title !== '' && !(groupBy === 'repo' && !isSearching && isLoneMainCheckout(section)),
+    [groupBy, isSearching]
+  )
+  const cardEdges = useMemo(
+    () => workspaceCardEdges(folds.sections, hasHeader),
+    [folds.sections, hasHeader]
+  )
+  const startsBare = folds.sections[0] !== undefined && !hasHeader(folds.sections[0])
+
   const renderSectionHeader = useCallback(
     ({ section }: { section: Section }) => {
-      if (groupBy === 'repo' && !isSearching && isLoneMainCheckout(section)) {
+      if (section.title !== '' && !hasHeader(section)) {
         return null
       }
       const collapseKey = section.collapseKey ?? section.key
@@ -146,6 +163,8 @@ export function HostWorkspaceList({
             pending={pendingCollapseKeys.has(collapseKey)}
             groupByRepo={groupBy === 'repo'}
             repoLook={groupBy === 'repo' && section.repo ? repoLookById.get(section.repo.id) : null}
+            hasRows={section.data.length > 0}
+            spaced={cardEdges.get(section.key)?.spaced === true}
             onToggle={isSearching ? ignoreSearchToggle : toggleCollapsed}
           />
         )
@@ -159,7 +178,9 @@ export function HostWorkspaceList({
       groupBy,
       repoLookById,
       toggleCollapsed,
-      bots
+      bots,
+      hasHeader,
+      cardEdges
     ]
   )
 
@@ -177,8 +198,14 @@ export function HostWorkspaceList({
       item: WorkspaceListItem
       index: number
       section: Section
-    }) => (
-      <FoldRow phase={folds.phaseOf(section, index)} reduced={reduced}>
+    }) => {
+      const edges = cardEdges.get(section.key)
+      const pending = (section.pendingCreations?.length ?? 0) > 0
+      const startsCard = index === 0 && edges?.starts !== false && !pending
+      const botsRow = isBotsListRow(view)
+      // The Paused title sits on the page between the active bots' card and the paused ones'.
+      const paused = view.botsPaused !== undefined
+      const row = (
         <View style={offline && rowStyles.worktreeRowDimmed}>
           {bots.groupRow(item, view, isReadOnly) ?? (
             <WorktreeListRow
@@ -220,9 +247,31 @@ export function HostWorkspaceList({
             />
           )}
         </View>
-      </FoldRow>
-    ),
+      )
+      return (
+        <FoldRow phase={folds.phaseOf(section, index)} reduced={reduced}>
+          {paused ? (
+            row
+          ) : (
+            <HomeListCell
+              first={startsCard || section.data[index - 1]?.view.botsPaused !== undefined}
+              last={
+                (index === section.data.length - 1 && edges?.ends !== false) ||
+                section.data[index + 1]?.view.botsPaused !== undefined
+              }
+              divided={!botsRow || view.botsShowMore !== undefined}
+              inset={botsRow ? BOT_ROW_TEXT_INSET : undefined}
+              style={startsCard && edges?.spaced ? homeListStyles.headinglessGroup : undefined}
+            >
+              {row}
+            </HomeListCell>
+          )}
+        </FoldRow>
+      )
+    },
     [
+      cardEdges,
+      homeListStyles,
       folds,
       reduced,
       bots,
@@ -315,6 +364,7 @@ export function HostWorkspaceList({
           onScrollToIndexFailed={activeWorktreeScroll.onScrollToIndexFailed}
           contentContainerStyle={[
             styles.list,
+            startsBare && styles.listStartsBare,
             // Before the bar measures, the safe area still keeps the last row off the home indicator.
             { paddingBottom: Math.max(bottomBarHeight, insets.bottom) + spacing.sm },
             isWideLayout &&
@@ -322,7 +372,6 @@ export function HostWorkspaceList({
           ]}
           renderSectionHeader={renderSectionHeader}
           renderSectionFooter={renderSectionFooter}
-          ItemSeparatorComponent={ListSeparator}
           // Why: manual pull-to-refresh forces a fresh snapshot after a stale-cache reconnect.
           refreshControl={
             <BrandRefreshControl refreshing={catalog.refreshing} onRefresh={catalog.onRefresh} />
@@ -353,10 +402,4 @@ function unsavedRename(
 ): string | undefined {
   const draft = hostId ? drafts.get(workspaceRenameDraftKey(hostId, row)) : undefined
   return draft?.trim() && draft !== row.displayName ? draft : undefined
-}
-
-function ListSeparator({ leadingItem }: { leadingItem?: WorkspaceListItem }) {
-  const styles = useThemedStyles(stylesSheet)
-  // A separator keeps the neighbours it mounted with, so the Bots list draws its own dividers.
-  return isBotsListRow(leadingItem?.view) ? null : <View style={styles.separator} />
 }

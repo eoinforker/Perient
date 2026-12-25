@@ -58,7 +58,7 @@ export function ProjectGroupHeaderMenuContent({
             toast.success(
               t(
                 'settings.projectGroup.upgradedToMultiRepo',
-                'Upgraded "{{name}}" to a Multi-Repo Project',
+                'Upgraded "{{name}}" to a multi-repo project',
                 { name: label }
               )
             )
@@ -85,7 +85,7 @@ export function ProjectGroupHeaderMenuContent({
       {canUpgradeToMultiRepo ? (
         <DropdownMenuItem onSelect={handleUpgrade}>
           <Layers className="size-3.5" />
-          {t('settings.projectGroup.upgradeButton', 'Upgrade to Multi-Repo Project')}
+          {t('settings.projectGroup.upgradeButton', 'Upgrade to multi-repo project')}
         </DropdownMenuItem>
       ) : null}
       {onRefresh ? (

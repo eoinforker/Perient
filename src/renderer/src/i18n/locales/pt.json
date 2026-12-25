@@ -1414,7 +1414,6 @@
       "loadingHint": "Carregando issue do Linear…"
     },
     "renderCapOverflow": "mais {{value0}}",
-    "seeMore": "Ver mais",
     "filter": {
       "emptyTitle": "Nenhum resultado corresponde ao filtro ativo",
       "emptySubtitle": "Limpe o filtro acima, ou amplie-o para mais hosts e projetos.",
@@ -8174,8 +8173,6 @@
           "serverAccessRevoked": "Acesso revogado",
           "pairedTwice": "Mesmo servidor que {{value0}}, pareado duas vezes. Remova um para que os projetos dele possam ser editados.",
           "serverReplaced": "{{value0}} não é o servidor Ceruden pareado com este computador: o Ceruden se conecta ao host como outro usuário SSH ou o servidor foi reinstalado. Abra o menu ⋯ aqui e escolha Esquecer…; depois conecte o host SSH para parear com o servidor atual.",
-          "6f303a89a3": "Alternar Servidor",
-          "4ae8a4a381": "Remover Servidor",
           "removeDefaultServerRowMenuDescription": "Este servidor é o host padrão para novos projetos. Antes de removê-lo, altere o host padrão pelo menu ⋯ de um servidor. As sessões existentes no host permanecem como estão.",
           "connectedNewProjectsRowMenuHint": "Conectado a {{value0}}. Para criar novos projetos lá por padrão, selecione “Abrir novos projetos aqui” no menu ⋯ do servidor.",
           "removeDefaultServerRowMenuBlocked": "Este servidor é o host padrão para novos projetos. Antes de removê-lo, altere o host padrão pelo menu ⋯ de um servidor.",
@@ -16344,7 +16341,6 @@
           "rename": "Renomear"
         },
         "WorkspaceKanbanStatusLane": {
-          "8ad104642b": "Vazio",
           "3611d1ae7f": "Redimensionar colunas do quadro de espaço de trabalho",
           "2df01a03ff": "Nenhuma correspondência",
           "newWorkspaceIn": "Novo espaço de trabalho em {{status}}"
@@ -18103,7 +18099,6 @@
         "AutomationsPage": {
           "295698292f": "Executar novamente",
           "0e110a3469": "Execuções",
-          "d207ab4c25": "Começar de um modelo",
           "15e0bfb13b": "Excluir",
           "f4612e3f78": "Editar",
           "2faecab10b": "Executar Agora",
@@ -18494,8 +18489,7 @@
           "tooLong": "O texto de busca é muito longo, a lista está sem filtro",
           "label": "Buscar automações",
           "placeholder": "Buscar...",
-          "tooLongShort": "Muito longo",
-          "clear": "Limpar busca"
+          "tooLongShort": "Muito longo"
         },
         "hostNotice": {
           "loading": "Carregando host…",
@@ -18799,7 +18793,6 @@
         "dfc0c79bd8": "Issues",
         "8a07f21e76": "Saúde",
         "851017590d": "Adicionar acesso ao Linear",
-        "228b25028f": "Navegue e comece a trabalhar nas issues do Linear atribuídas a você diretamente daqui.",
         "6d56559467": "Conecte sua conta do Linear",
         "eee68073b2": "Abrir no Jira",
         "9497f2787c": "Iniciar espaço de trabalho",
@@ -18807,7 +18800,6 @@
         "63b2abd3aa": "Issues do Jira",
         "e7115334aa": "Ocultar Jira",
         "83bce6be5c": "Conectar Jira",
-        "b518ae6307": "Navegue, edite, crie e comece a trabalhar em issues do Jira diretamente daqui.",
         "a150c59da7": "Conecte seu site do Jira",
         "bcdc1330b2": "Abrir no GitLab",
         "00b7ffb952": "Tipo / Estado",
@@ -18845,7 +18837,6 @@
         "d09b7631b7": "Falha ao mudar de site do Jira.",
         "8029e2bd4d": "Selecione uma equipe do Linear para abrir no Linear",
         "609532fae7": "Falha ao salvar a origem de tarefa padrão.",
-        "4826fd1ad8": "Fechar · Esc",
         "1a06219d5c": "Fechar tarefas",
         "3f594861a5": "Falha ao salvar a seleção de equipe.",
         "d0d570b306": "Falha ao mudar de espaço de trabalho do Linear.",
@@ -20776,46 +20767,9 @@
         "slides": {
           "HomeSlide": {
             "a4c3f7b7aa": "Tarefas",
-            "cf3f98fa3f": "Desconectado",
             "19c212e25e": "MacBook Pro",
-            "2f1a1d10c4": "Desktops",
-            "af761a0c0d": "Configurações",
-            "5d94e8ddcc": "Ceruden",
-            "dc1f3f5535": "Volte a trabalhar",
-            "c2a0215163": "Esperando entrada",
             "0c14dac908": "2m",
-            "609517273b": "Trabalhando",
-            "005afbad3d": "agora mesmo",
-            "04a94cadee": "40 worktrees · 5 ativos",
-            "b5308d5e2c": "M1 Mini",
-            "aefd110ea5": "Emparelhar um computador",
-            "d08ee9c466": "Novo espaço de trabalho",
-            "aa44b4a6b2": "Explore suas issues e revisões",
-            "eda5c8d01b": "Automações",
-            "cd2ad5b641": "Agende o trabalho do agente e visualize execuções"
-          },
-          "TerminalSlide": {
-            "0bb39f8fe6": "Enviar",
-            "69334b4b10": "Ditado por voz",
-            "29f2d13839": "Digite um comando…",
-            "fa22927f13": "Colar",
-            "985373052e": "Mudar para o modo celular",
-            "606aa93192": "Arquivos",
-            "94febb0976": "Controle de código-fonte",
-            "8d6516312d": "2 terminais · claude ativo",
-            "8fd998acd3": "Voltar"
-          },
-          "WorktreeListSlide": {
-            "357a519567": "Ativa",
-            "79a24ff530": "Fixada",
-            "22971156df": "Repo",
-            "17f9e0d226": "Recente",
-            "0e3e809a4b": "Filtro",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "Voltar",
-            "previewAwaitingPermission": "aguardando permissão · sudo apt install",
-            "previewInvestigatingQueue": "claude · investigando a fila de notificações do macOS…",
-            "previewRefactorMock": "claude · refatorando o mock v3 para usar telas reais…"
+            "609517273b": "Trabalhando"
           }
         },
         "MobileHero": {
@@ -20910,7 +20864,6 @@
           "signInBody": "Entre em Configurações > Conta do Ceruden para usar o Ceruden Relay, ou use LAN para parear pelo Tailscale ou na mesma rede Wi‑Fi."
         },
         "MobilePageToolbar": {
-          "ad2284a9e2": "Fechar · Esc",
           "9883b58693": "Fechar o Ceruden Mobile",
           "fb5f28330e": "Mostrar na barra lateral",
           "c669abcf8f": "Ocultar da barra lateral",
@@ -20937,7 +20890,6 @@
         },
         "PhoneCarousel": {
           "96d651cb87": "Sessão de terminal",
-          "93217b41c1": "Lista de worktrees",
           "89c7713645": "Tela inicial do Ceruden Mobile"
         },
         "relayClockSkewMessage": {
@@ -21613,11 +21565,6 @@
         }
       },
       "workspace": {
-        "space": {
-          "WorkspaceSpacePage": {
-            "ecf72fdc3b": "Voltar"
-          }
-        },
         "cleanup": {
           "WorkspaceCleanupDialog": {
             "bbb1ab6a6f": "Selecionar {{value0}}",
@@ -21771,8 +21718,7 @@
         },
         "ArtifactListSearchField": {
           "label": "Buscar artefatos",
-          "placeholder": "Buscar...",
-          "clear": "Limpar busca"
+          "placeholder": "Buscar..."
         },
         "ArtifactListTableHeader": {
           "name": "Nome",
@@ -22631,7 +22577,6 @@
         "66b5a67bee": "Esc",
         "45def60329": "Abrir",
         "f65d992a11": "Enter",
-        "c5081f2814": "Worktree Atual",
         "52404f8096": "Aba Atual",
         "739bda980c": "primária",
         "556e7232ca": "Atual",
@@ -23126,7 +23071,6 @@
         "4f2fddc2b7": "Nenhuma descrição fornecida."
       },
       "Terminal": {
-        "73768427cf": "Fechar",
         "f82e9f02df": "Cancelar",
         "b7c1f0a934": "Não foi possível alcançar um host remoto, então o Ceruden não pode saber se ainda há trabalho em execução lá. Fechar a janela mesmo assim?",
         "2fa9c69ff3": "Fechar Janela?",
@@ -23732,7 +23676,6 @@
         "streamBrowserUnavailable": "O navegador remoto está indisponível. Verifique sua configuração no servidor."
       },
       "NewWorkspaceComposerModal": {
-        "createWorktree": "Criar worktree",
         "createWorkspace": "Criar espaço de trabalho"
       },
       "error": {
@@ -27989,7 +27932,6 @@
       "runTerminalUnavailable": "O terminal da execução está indisponível."
     },
     "newWorkspace": {
-      "agentOptional": "Agente [Opcional]",
       "createDescription": "Escolha o projeto e o nome do espaço de trabalho. Selecione um agente se quiser iniciar um.",
       "directSetup": {
         "run": "Executar configuração",
@@ -31322,11 +31264,11 @@
       "cleanupStopped": "Limpeza interrompida pelo usuário.",
       "cleanupInterrupted": "A limpeza foi interrompida. Tente a limpeza novamente para continuar.",
       "sshTargetRemoveFailed": "Não foi possível remover o destino SSH oculto.",
-      "cloudComputerKeyMissing": "Adicione sua chave do Boat em Configurações > Hosts remotos para usar computadores na nuvem.",
+      "cloudComputerKeyMissing": "Primeiro adicione uma chave de computador na nuvem em Configurações > Hosts remotos.",
       "cloudComputerKeyRejected": "O Boat não aceita mais sua chave. Salve uma nova em Configurações > Hosts remotos.",
-      "cloudComputerKeyRefused": "O Boat não aceitou essa chave. Copie-a novamente de boat.dev.",
+      "cloudComputerKeyRefused": "Essa chave não foi aceita. Copie-a novamente e tente outra vez.",
       "cloudComputerBilling": "O Boat precisa de dados de pagamento ou seu saldo acabou. Confira a cobrança em boat.dev.",
-      "cloudComputerOffline": "Não foi possível conectar ao Boat. Verifique sua conexão e tente novamente.",
+      "cloudComputerOffline": "Não foi possível contatar o provedor de computadores na nuvem. Verifique sua conexão e tente novamente.",
       "cloudComputerTimedOut": "O Boat levou mais de 10 minutos. Tente novamente.",
       "cloudComputerGone": "O Boat não tem mais este computador. Exclua-o aqui e inicie um novo.",
       "recipeExitedWithoutCode": "A receita terminou com um código desconhecido.",
@@ -37382,7 +37324,6 @@
     "empty": {
       "noProjectsTitle": "Nenhum projeto para mostrar tarefas",
       "noRemoteProjects": "Nenhum dos seus projetos tem um remoto do GitHub ou GitLab ainda.",
-      "noProjectsBody": "As tarefas vêm de projetos hospedados no GitHub ou GitLab. Adicione um ou escolha um acima.",
       "addProject": "Adicionar projeto"
     }
   },

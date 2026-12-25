@@ -14,9 +14,11 @@ export function SmartWorkspaceSourceTabs({
   inputRef?: React.RefObject<HTMLInputElement | null>
   tabsListRef?: React.RefObject<HTMLDivElement | null>
 }): React.JSX.Element {
+  // Why: more names than this overflow the row and would hide the last sources.
+  const showsEveryName = model.availableModes.length <= 5
   // Why: the wrapper scrolls; TabsList and TabsTrigger own their own spacing and type.
   return (
-    <div className="flex min-w-0 items-center gap-2 overflow-x-auto overflow-y-hidden border-b border-border/40 scrollbar-sleek">
+    <div className="@container flex min-w-0 items-center gap-2 overflow-x-auto overflow-y-hidden border-b border-border/40 scrollbar-sleek">
       <Tabs
         value={model.mode}
         onValueChange={(value) => {
@@ -30,7 +32,7 @@ export function SmartWorkspaceSourceTabs({
         <TabsList
           ref={tabsListRef}
           variant="line"
-          size="sm"
+          size="sm-flush"
           className="justify-start"
           onFocusCapture={(event) => {
             const previous = event.relatedTarget instanceof HTMLElement ? event.relatedTarget : null
@@ -48,13 +50,17 @@ export function SmartWorkspaceSourceTabs({
                 asChild
                 value={id}
                 tabIndex={-1}
-                // Why: icon-only tabs; the label lives in the tooltip and the accessible name.
                 aria-label={label}
                 data-smart-name-mode={id}
                 className="flex-none"
               >
                 <TooltipTrigger>
                   <Icon className="size-3.5" />
+                  {id === model.mode ? (
+                    <span>{label}</span>
+                  ) : showsEveryName ? (
+                    <span className="hidden @sm:inline">{label}</span>
+                  ) : null}
                 </TooltipTrigger>
               </TabsTrigger>
               {/* Why: the pointer hangs below its hotspot, so a bottom label sits under the cursor. */}

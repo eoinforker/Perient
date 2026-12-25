@@ -1870,22 +1870,13 @@
     },
     "dictationSetupSheet": {
       "description": "Téléchargez ou choisissez un modèle et activez la dictée sur l'ordinateur appairé, le tout depuis cet écran.",
-      "download": "Télécharger",
       "hostUpdateFeature": "La dictée vocale nécessite une version plus récente.",
       "downloadFailed": "Échec du téléchargement",
-      "downloadModel": "Télécharger {{model}}",
       "enabled": "Dictée activée",
-      "inUse": "Utilisé",
       "loadFailed": "Échec du chargement",
-      "modelExtracting": "{{details}} · extraction…",
-      "modelProgress": "{{details}} · {{progress}} %",
-      "modelSize": "{{size}} Mo",
-      "recommended": "Recommandé",
       "selectFailed": "Impossible de sélectionner le modèle",
       "title": "Configurer la dictée vocale",
-      "updateFailed": "Impossible de mettre à jour",
-      "use": "Utiliser",
-      "useModel": "Utiliser {{model}}"
+      "updateFailed": "Impossible de mettre à jour"
     },
     "diffReviewBody": {
       "binaryDiff": "Diff binaire",
@@ -5939,7 +5930,6 @@
       "stageAll": "Tout indexer",
       "mergedCleanly": "Fusionnés sans conflit",
       "unstageAll": "Tout désindexer",
-      "onThisBranch": "Sur cette branche {{count}}",
       "versusBase": "par rapport à {{base}}"
     },
     "diff": {

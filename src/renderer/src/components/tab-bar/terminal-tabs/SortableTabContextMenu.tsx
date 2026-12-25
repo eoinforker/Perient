@@ -140,14 +140,14 @@ export function SortableTabContextMenu({
             <Pin className="size-3.5 shrink-0" />
           )}
           {isPinned
-            ? t('auto.components.tab.bar.SortableTabContextMenu.417722e9c2', 'Unpin Tab')
-            : t('auto.components.tab.bar.SortableTabContextMenu.60f958ec75', 'Pin Tab')}
+            ? t('auto.components.tab.bar.SortableTabContextMenu.417722e9c2', 'Unpin tab')
+            : t('auto.components.tab.bar.SortableTabContextMenu.60f958ec75', 'Pin tab')}
         </ContextMenuItem>
       ) : null}
       {onAllowAutoClose ? (
         <ContextMenuItem onSelect={onAllowAutoClose}>
           <Timer className="size-3.5 shrink-0" />
-          {t('components.tab.bar.SortableTabContextMenu.allowAutoClose', 'Allow Auto-Close')}
+          {t('components.tab.bar.SortableTabContextMenu.allowAutoClose', 'Allow auto-close')}
         </ContextMenuItem>
       ) : null}
       <CopyTabIdMenuItem
@@ -167,14 +167,14 @@ export function SortableTabContextMenu({
       </ContextMenuItem>
       <ContextMenuItem onSelect={() => onCloseOthers(tab.id)} disabled={tabCount <= 1}>
         <CopyX className="size-3.5" />
-        {t('auto.components.tab.bar.SortableTabContextMenu.8d16f9cd30', 'Close Others')}
+        {t('auto.components.tab.bar.SortableTabContextMenu.8d16f9cd30', 'Close others')}
       </ContextMenuItem>
       <CloseSplitPaneMenuItem menuKind="context" onCloseSplitPane={onCloseSplitPane} />
       <ContextMenuSeparator />
       {closable ? (
         <ContextMenuItem onSelect={onRenameOpen}>
           <Pencil className="size-3.5" />
-          {t('auto.components.tab.bar.SortableTabContextMenu.2f697b3c31', 'Change Title')}
+          {t('auto.components.tab.bar.SortableTabContextMenu.2f697b3c31', 'Change title')}
           {renameShortcut ? <ContextMenuShortcut>{renameShortcut}</ContextMenuShortcut> : null}
         </ContextMenuItem>
       ) : null}

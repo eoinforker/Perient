@@ -164,6 +164,7 @@ function App(): React.JSX.Element {
       {createPortal(
         <style>{`
           [data-window-controls-inset],
+          [data-rail-page-header],
           .window-controls-titlebar-spacer,
           .right-sidebar-header-inset,
           .right-sidebar-header-side-inset {

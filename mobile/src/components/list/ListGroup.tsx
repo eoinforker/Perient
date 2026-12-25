@@ -12,6 +12,7 @@ import { sectionHeaderStylesSheet } from './section-header-styles'
 export {
   LIST_FACE_INSET,
   LIST_FACE_SLOT,
+  LIST_ICON_SIZE,
   LIST_LEADING_INSET,
   LIST_LEADING_SLOT,
   LIST_ROW_PADDING,
@@ -65,7 +66,9 @@ const stylesSheet = themedStyleSheet((colors) => ({
     backgroundColor: colors.sheetGroup,
     overflow: 'hidden'
   },
+  // Above the next row, whose opaque background can round over a half-pixel line.
   separator: {
+    zIndex: 1,
     height: StyleSheet.hairlineWidth,
     backgroundColor: colors.separator
   }

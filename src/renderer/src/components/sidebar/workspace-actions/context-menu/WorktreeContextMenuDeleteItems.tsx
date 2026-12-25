@@ -28,16 +28,16 @@ export function WorktreeContextMenuDeleteItems({ model }: { model: WorktreeConte
     : isMultiContext
       ? deleteLabel
       : folderWorkspaceId
-        ? t('auto.components.sidebar.WorktreeContextMenu.250de158fd', 'Remove Workspace')
+        ? t('auto.components.sidebar.WorktreeContextMenu.250de158fd', 'Remove workspace')
         : removesProject
           ? t(
               'auto.components.sidebar.WorktreeContextMenu.f5ac91531d',
-              'Remove Project from Ceruden'
+              'Remove project from Ceruden'
             )
           : lineageDescendantCount > 0
             ? t(
                 'auto.components.sidebar.WorktreeContextMenu.deleteWithDescendants',
-                'Delete with Descendants…'
+                'Delete with descendants…'
               )
             : t('auto.components.sidebar.WorktreeContextMenu.f4475537d8', 'Delete')
   return (
@@ -52,7 +52,7 @@ export function WorktreeContextMenuDeleteItems({ model }: { model: WorktreeConte
               className="data-[disabled]:pointer-events-auto"
             >
               <Trash2 className="size-3.5" />
-              {t('auto.components.sidebar.WorktreeContextMenu.deleteWorktree', 'Delete Worktree')}
+              {t('auto.components.sidebar.WorktreeContextMenu.deleteWorktree', 'Delete workspace')}
             </DropdownMenuItem>
           </TooltipTrigger>
           <TooltipContent side="right" sideOffset={8} className="max-w-[200px]">

@@ -209,6 +209,10 @@ export function MobileSourceControlContent({
           <MobileStateView
             icon={CircleCheck}
             title={t('sourceControl.content.noChanges', 'No changes')}
+            message={t(
+              'sourceControl.content.noChangesDetail',
+              'Files you or an agent change show up here to review and commit. Ask an agent for a change to start.'
+            )}
             bottomInset={bottomInset}
           />
         </CleanStateFade>

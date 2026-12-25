@@ -118,7 +118,7 @@ export function TerminalContextMenuItems({
       )}
       <DropdownMenuItem onSelect={onSelectAll}>
         <TextSelect />
-        {t('auto.components.terminal.pane.TerminalContextMenu.selectAll', 'Select All')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.selectAll', 'Select all')}
         <DropdownMenuShortcut>{shortcuts.selectAll}</DropdownMenuShortcut>
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={onPaste}>
@@ -140,7 +140,7 @@ export function TerminalContextMenuItems({
       ) : null}
       <DropdownMenuItem onSelect={onForkAgentSession}>
         <GitFork />
-        {t('auto.components.terminal.pane.TerminalContextMenu.8a7ddb8b8a', 'Fork Agent Session…')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.8a7ddb8b8a', 'Fork agent session…')}
       </DropdownMenuItem>
       <AgentSessionContextCopyMenuItem onSelect={onCopyAgentSessionContext} />
       {canToggleNativeChat ? (
@@ -165,18 +165,18 @@ export function TerminalContextMenuItems({
       <DropdownMenuSeparator />
       <DropdownMenuItem className="whitespace-nowrap" onSelect={onSplitRight}>
         <PanelRightClose />
-        {t('auto.components.terminal.pane.TerminalContextMenu.20e565d865', 'Split Terminal Right')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.20e565d865', 'Split terminal right')}
         <DropdownMenuShortcut>{shortcuts.splitRight}</DropdownMenuShortcut>
       </DropdownMenuItem>
       <DropdownMenuItem className="whitespace-nowrap" onSelect={onSplitDown}>
         <PanelBottomClose />
-        {t('auto.components.terminal.pane.TerminalContextMenu.98bccf4fa2', 'Split Terminal Down')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.98bccf4fa2', 'Split terminal down')}
         <DropdownMenuShortcut>{shortcuts.splitDown}</DropdownMenuShortcut>
       </DropdownMenuItem>
       {canEqualizePaneSizes && (
         <DropdownMenuItem onSelect={onEqualizePaneSizes}>
           <PanelsTopLeft />
-          {t('auto.components.terminal.pane.TerminalContextMenu.06c2b0f043', 'Equalize Pane Sizes')}
+          {t('auto.components.terminal.pane.TerminalContextMenu.06c2b0f043', 'Equalize pane sizes')}
           {showEqualizeShortcut ? (
             <DropdownMenuShortcut>{shortcuts.equalize}</DropdownMenuShortcut>
           ) : null}
@@ -186,8 +186,8 @@ export function TerminalContextMenuItems({
         <DropdownMenuItem onSelect={onToggleExpand}>
           {menuPaneIsExpanded ? <Minimize2 /> : <Maximize2 />}
           {menuPaneIsExpanded
-            ? t('auto.components.terminal.pane.TerminalContextMenu.df766809e0', 'Collapse Pane')
-            : t('auto.components.terminal.pane.TerminalContextMenu.925f49f210', 'Expand Pane')}
+            ? t('auto.components.terminal.pane.TerminalContextMenu.df766809e0', 'Collapse pane')
+            : t('auto.components.terminal.pane.TerminalContextMenu.925f49f210', 'Expand pane')}
           <DropdownMenuShortcut>{shortcuts.expand}</DropdownMenuShortcut>
         </DropdownMenuItem>
       )}
@@ -200,7 +200,7 @@ export function TerminalContextMenuItems({
         }}
       >
         <Pencil />
-        {t('auto.components.terminal.pane.TerminalContextMenu.39809d152f', 'Set Title…')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.39809d152f', 'Set title…')}
         {showSetTitleShortcut ? (
           <DropdownMenuShortcut>{shortcuts.setTitle}</DropdownMenuShortcut>
         ) : null}
@@ -214,7 +214,7 @@ export function TerminalContextMenuItems({
       {canCopyAgentSessionId ? (
         <DropdownMenuItem onSelect={onCopyAgentSessionId}>
           <Copy />
-          {t('components.terminalPane.TerminalContextMenu.copySessionId', 'Copy Session ID')}
+          {t('components.terminalPane.TerminalContextMenu.copySessionId', 'Copy session ID')}
           {shortcuts.copySessionId ? (
             <DropdownMenuShortcut>{shortcuts.copySessionId}</DropdownMenuShortcut>
           ) : null}
@@ -227,7 +227,7 @@ export function TerminalContextMenuItems({
           copy={{
             label: t(
               'components.terminalPane.TerminalContextMenu.copyCerudenSessionId',
-              'Copy Ceruden Session ID'
+              'Copy Ceruden session ID'
             ),
             tooltip: t(
               'components.terminalPane.TerminalContextMenu.cerudenSessionIdTooltip',
@@ -246,11 +246,11 @@ export function TerminalContextMenuItems({
       ) : null}
       <DropdownMenuItem onSelect={onCopyTerminalId}>
         <Copy />
-        {t('auto.components.terminal.pane.TerminalContextMenu.copyTerminalId', 'Copy Terminal ID')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.copyTerminalId', 'Copy terminal ID')}
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={onCopyPaneId}>
         <Copy />
-        {t('auto.components.terminal.pane.TerminalContextMenu.2cf85a6a55', 'Copy Pane ID')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.2cf85a6a55', 'Copy pane ID')}
       </DropdownMenuItem>
       {canClosePane && (
         <>
@@ -265,11 +265,11 @@ export function TerminalContextMenuItems({
       <DropdownMenuSeparator />
       <DropdownMenuItem onSelect={onClearScreen}>
         <Eraser />
-        {t('auto.components.terminal.pane.TerminalContextMenu.b4cdd9314e', 'Clear Screen')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.b4cdd9314e', 'Clear screen')}
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={onResetTerminal}>
         <RotateCcw />
-        {t('auto.components.terminal.pane.TerminalContextMenu.resetTerminal', 'Reset Terminal')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.resetTerminal', 'Reset terminal')}
       </DropdownMenuItem>
     </>
   )

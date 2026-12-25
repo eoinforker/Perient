@@ -6,6 +6,10 @@ import { MobileRepoIcon } from '../../components/icons/MobileRepoIcon'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import type { Section } from '../../worktree/workspace-list/workspace-list-types'
 import type { RepoLook } from '../catalog/host-repo-looks'
+import { HomeListCell } from '../../home/HomeListCell'
+import { homeListStylesSheet } from '../../home/home-list-styles'
+import { spacing } from '../../theme/mobile-theme'
+import { useThemedStyles } from '../../theme/themed-styles'
 import { HostPendingCreationRow } from './host-pending-creation-row'
 import { projectGroupHeaderIndent } from '../../worktree/project-sections/project-group-indent'
 
@@ -22,12 +26,28 @@ export const HostSectionHeader = memo(function HostSectionHeader(props: {
   pending: boolean
   groupByRepo: boolean
   repoLook: RepoLook | null | undefined
+  /** The section's rows follow, so its pending ones leave the card open under them. */
+  hasRows: boolean
+  /** Space above pending rows that have no title over them. */
+  spaced?: boolean
   onToggle: (collapseKey: string) => void
 }) {
   const colors = useMobileColors()
-  const pendingCreations = props.pendingCreations?.map((creation) => (
-    <HostPendingCreationRow key={creation.key} creation={creation} />
-  ))
+  const homeListStyles = useThemedStyles(homeListStylesSheet)
+  const creations = props.pendingCreations ?? []
+  const pendingCreations =
+    creations.length > 0
+      ? creations.map((creation, index) => (
+          <HomeListCell
+            key={creation.key}
+            first={index === 0}
+            last={!props.hasRows && index === creations.length - 1}
+            style={index === 0 && props.spaced ? homeListStyles.headinglessGroup : undefined}
+          >
+            <HostPendingCreationRow creation={creation} />
+          </HomeListCell>
+        ))
+      : null
   if (!props.title) {
     return pendingCreations ? <>{pendingCreations}</> : null
   }
@@ -46,7 +66,7 @@ export const HostSectionHeader = memo(function HostSectionHeader(props: {
   const indent = projectGroupHeaderIndent(props.projectGroupDepth)
   return (
     <>
-      <View style={indent > 0 ? { paddingLeft: indent } : undefined}>
+      <View style={{ marginLeft: spacing.lg + indent, marginRight: spacing.lg }}>
         <SectionHeader
           title={props.title}
           count={props.count}

@@ -1,7 +1,6 @@
 import React from 'react'
 import { RailPageBody, RailPageNotice, RailPageScroll } from '@/components/rail-page/RailPage'
 import { RailPageToolbar } from '@/components/rail-page/RailPageToolbar'
-import { AUTOMATIONS_FLUSH_TABS_CLASS } from './use-automations-list-chrome'
 import { cn } from '@/lib/class-names'
 import { automationsTableGridClass } from './listing/automations-table-layout'
 import {
@@ -40,7 +39,7 @@ export function AutomationsPageSkeleton({
   return (
     <>
       {header}
-      <RailPageToolbar start={tabs} className={AUTOMATIONS_FLUSH_TABS_CLASS} />
+      <RailPageToolbar start={tabs} />
       <RailPageNotice>{notice}</RailPageNotice>
       <RailPageBody>
         <div

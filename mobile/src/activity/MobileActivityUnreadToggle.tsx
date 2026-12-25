@@ -9,7 +9,7 @@ import { radii, spacing, type } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 import { useMobileColors } from '../theme/use-mobile-color-scheme'
 
-export const ACTIVITY_UNREAD_TOGGLE_HEIGHT = 38
+export const ACTIVITY_UNREAD_TOGGLE_HEIGHT = 44
 
 /** Shows only what is unread or waiting; floats bottom-right over the list. */
 export function MobileActivityUnreadToggle(props: {
@@ -27,7 +27,6 @@ export function MobileActivityUnreadToggle(props: {
         accessibilityRole="switch"
         accessibilityState={{ checked: props.on }}
         accessibilityLabel={t('activity.filter.unread', 'Unread')}
-        hitSlop={6}
         onPressIn={() => setPressed(true)}
         onPressOut={() => setPressed(false)}
         onPress={() => props.onChange(!props.on)}

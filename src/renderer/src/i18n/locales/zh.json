@@ -2441,7 +2441,6 @@
       "loadingHint": "正在加载 Linear 议题..."
     },
     "renderCapOverflow": "还有 {{value0}} 项, 滚动或继续输入以缩小范围",
-    "seeMore": "查看更多",
     "taskUrl": {
       "loadingHint": "正在加载 {{value0}}...",
       "createHint": "从 {{value0}} 创建工作树",
@@ -4317,7 +4316,6 @@
         "unsavedPresetCreateHint": "预设有未保存的更改。请先在高级选项中保存或取消更改，再创建工作区。"
       },
       "NewWorkspaceComposerModal": {
-        "createWorktree": "创建工作树",
         "createWorkspace": "创建工作区"
       },
       "PullRequestConfirmation": {
@@ -4601,7 +4599,6 @@
         "dfc0c79bd8": "议题",
         "8a07f21e76": "健康",
         "851017590d": "添加 Linear 访问",
-        "228b25028f": "直接从这里浏览并开始处理分配给你的 Linear 议题",
         "6d56559467": "连接你的 Linear 账户",
         "linearLoginUnreadableTitle": "重新连接 Linear",
         "linearLoginUnreadableBody": "无法读取已保存的 Linear 登录信息，请在设置中重新连接",
@@ -4611,7 +4608,6 @@
         "63b2abd3aa": "Jira 议题",
         "e7115334aa": "隐藏 Jira",
         "83bce6be5c": "连接 Jira",
-        "b518ae6307": "直接从此处浏览、编辑、创建 Jira 议题并开始工作",
         "a150c59da7": "连接你的 Jira 站点",
         "bcdc1330b2": "在 GitLab 中打开",
         "00b7ffb952": "类型/状态",
@@ -4650,7 +4646,6 @@
         "d09b7631b7": "切换 Jira 站点失败",
         "8029e2bd4d": "选择一个 Linear 团队以在 Linear 中打开",
         "609532fae7": "无法保存默认任务源",
-        "4826fd1ad8": "关闭 · Esc",
         "1a06219d5c": "关闭任务",
         "3f594861a5": "无法保存团队选择",
         "d0d570b306": "无法切换 Linear 工作区",
@@ -4852,7 +4847,6 @@
         "gitlabSearchMrs": "搜索 GitLab 合并请求"
       },
       "Terminal": {
-        "73768427cf": "关闭",
         "f82e9f02df": "取消",
         "2fa9c69ff3": "关闭窗口？",
         "cd51e28d8b": "保存",
@@ -4947,7 +4941,6 @@
         "66b5a67bee": "Esc键",
         "45def60329": "打开",
         "f65d992a11": "进入",
-        "c5081f2814": "当前工作树",
         "52404f8096": "当前选项卡",
         "739bda980c": "主要",
         "556e7232ca": "当前",
@@ -5442,11 +5435,6 @@
         }
       },
       "workspace": {
-        "space": {
-          "WorkspaceSpacePage": {
-            "ecf72fdc3b": "返回"
-          }
-        },
         "cleanup": {
           "WorkspaceCleanupDialog": {
             "bbb1ab6a6f": "选择{{value0}}",
@@ -8226,7 +8214,6 @@
           "4c2eaa78cc": "移动已关联的工作区时，如果存在匹配的工作流状态，将更新其 Linear 议题状态"
         },
         "WorkspaceKanbanStatusLane": {
-          "8ad104642b": "空",
           "3611d1ae7f": "调整工作区板列的大小",
           "2df01a03ff": "没有匹配项",
           "newWorkspaceIn": "在 {{status}} 中新建工作区"
@@ -10589,8 +10576,6 @@
           "serverAccessRevoked": "访问权限已撤销",
           "pairedTwice": "与 {{value0}} 是同一台服务器，被配对了两次，请移除其中一个，以便编辑其项目",
           "serverReplaced": "{{value0}} 不是此计算机配对的 Ceruden 服务器：Ceruden 正以其他 SSH 用户连接主机，或者其服务器已重新安装。请在此处打开 ⋯ 菜单并选择“遗忘…”，然后连接 SSH 主机以配对当前服务器",
-          "6f303a89a3": "切换服务器",
-          "4ae8a4a381": "删除服务器",
           "removeDefaultServerRowMenuDescription": "此服务器是新项目的默认主机。请先通过某个服务器的 ⋯ 菜单更改默认主机，再移除此服务器。主机上的现有会话不受影响。",
           "connectedNewProjectsRowMenuHint": "已连接到 {{value0}}。若要默认在此创建新项目，请在此服务器的 ⋯ 菜单中选择“在此打开新项目”。",
           "removeDefaultServerRowMenuBlocked": "此服务器是新项目的默认主机。请先通过某个服务器的 ⋯ 菜单更改默认主机，再移除此服务器。",
@@ -17583,7 +17568,6 @@
           "diagnosticsCopyFailed": "复制诊断信息失败"
         },
         "MobilePageToolbar": {
-          "ad2284a9e2": "关闭 · Esc",
           "9883b58693": "关闭 Ceruden 手机",
           "fb5f28330e": "在侧边栏中显示",
           "c669abcf8f": "从侧边栏隐藏",
@@ -17592,52 +17576,14 @@
         },
         "PhoneCarousel": {
           "96d651cb87": "终端会话",
-          "93217b41c1": "工作树列表",
           "89c7713645": "Ceruden 手机主屏幕"
         },
         "slides": {
           "HomeSlide": {
             "a4c3f7b7aa": "任务",
-            "cf3f98fa3f": "已断开连接",
             "19c212e25e": "MacBook Pro",
-            "2f1a1d10c4": "桌面设备",
-            "af761a0c0d": "设置",
-            "5d94e8ddcc": "Ceruden",
-            "dc1f3f5535": "继续工作",
-            "c2a0215163": "等待输入",
             "0c14dac908": "2 分钟",
-            "609517273b": "工作中",
-            "005afbad3d": "刚刚",
-            "04a94cadee": "40 个工作树 · 5 个活跃",
-            "b5308d5e2c": "M1 Mini",
-            "aefd110ea5": "配对桌面设备",
-            "d08ee9c466": "新工作区",
-            "aa44b4a6b2": "浏览议题和评审",
-            "eda5c8d01b": "自动化",
-            "cd2ad5b641": "安排智能体工作并查看运行记录"
-          },
-          "TerminalSlide": {
-            "0bb39f8fe6": "发送",
-            "69334b4b10": "语音输入",
-            "29f2d13839": "输入命令…",
-            "fa22927f13": "Paste",
-            "985373052e": "切换到手机模式",
-            "606aa93192": "文件",
-            "94febb0976": "源代码管理",
-            "8d6516312d": "2 个终端 · Claude 活跃",
-            "8fd998acd3": "返回"
-          },
-          "WorktreeListSlide": {
-            "357a519567": "活跃",
-            "79a24ff530": "已固定",
-            "22971156df": "仓库",
-            "17f9e0d226": "最近",
-            "0e3e809a4b": "筛选",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "返回",
-            "previewAwaitingPermission": "等待权限 · sudo apt install",
-            "previewInvestigatingQueue": "claude · 正在排查 macOS 通知队列…",
-            "previewRefactorMock": "claude · 正在重构 v3 mock 以使用真实页面…"
+            "609517273b": "工作中"
           }
         },
         "CustomNetworkAddressDialog": {
@@ -19970,7 +19916,6 @@
         "AutomationsPage": {
           "295698292f": "重新运行",
           "0e110a3469": "执行",
-          "d207ab4c25": "从模板开始",
           "15e0bfb13b": "删除",
           "f4612e3f78": "编辑",
           "2faecab10b": "立即运行",
@@ -20139,8 +20084,7 @@
           "tooLong": "搜索文本过长, 列表未筛选",
           "label": "搜索自动化",
           "placeholder": "搜索...",
-          "tooLongShort": "过长",
-          "clear": "清除搜索"
+          "tooLongShort": "过长"
         },
         "AutomationListLocalRows": {
           "c92c9463c6": "自动化操作"
@@ -20964,8 +20908,7 @@
         },
         "ArtifactListSearchField": {
           "label": "搜索产物",
-          "placeholder": "搜索…",
-          "clear": "清除搜索"
+          "placeholder": "搜索…"
         },
         "ArtifactListTableHeader": {
           "name": "名称",
@@ -25238,7 +25181,6 @@
       "failed": "无法根据描述生成摘要"
     },
     "newWorkspace": {
-      "agentOptional": "智能体 [可选]",
       "createDescription": "选择项目和工作区名称，如果想启动智能体，请选择一个",
       "directSetup": {
         "run": "运行设置",

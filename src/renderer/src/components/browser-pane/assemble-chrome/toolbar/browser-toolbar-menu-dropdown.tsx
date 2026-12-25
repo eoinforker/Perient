@@ -176,7 +176,7 @@ export function BrowserToolbarMenuDropdown({
             <DropdownMenuSub>
               <DropdownMenuSubTrigger>
                 <Monitor className="size-3.5" />
-                {t('auto.components.browser.pane.BrowserToolbarMenu.e5d31de1a9', 'Viewport Size')}
+                {t('auto.components.browser.pane.BrowserToolbarMenu.e5d31de1a9', 'Viewport size')}
               </DropdownMenuSubTrigger>
               <DropdownMenuPortal>
                 <DropdownMenuSubContent data-browser-page-menu-id={browserPageId}>
@@ -223,7 +223,7 @@ export function BrowserToolbarMenuDropdown({
           {pageActions.onHardReload ? (
             <DropdownMenuItem onSelect={pageActions.onHardReload}>
               <RotateCcw className="size-3.5" />
-              {t('auto.components.browser.pane.BrowserPane.a1f3c2e4b5', 'Hard Reload')}
+              {t('auto.components.browser.pane.BrowserPane.a1f3c2e4b5', 'Hard reload')}
               {hardReloadShortcut ? (
                 <DropdownMenuShortcut>{hardReloadShortcut}</DropdownMenuShortcut>
               ) : null}
@@ -276,7 +276,7 @@ export function BrowserToolbarMenuDropdown({
             }}
           >
             <Settings className="size-3.5" />
-            {t('auto.components.browser.pane.BrowserToolbarMenu.a771c2b6c8', 'Browser Settings…')}
+            {t('auto.components.browser.pane.BrowserToolbarMenu.a771c2b6c8', 'Browser settings…')}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

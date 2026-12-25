@@ -72,28 +72,31 @@ export function NewWorkspaceComposerAgentSection({
   return (
     <>
       <div className="min-w-0 space-y-1" data-contextual-tour-target="workspace-creation-agent">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex h-6 items-center justify-between gap-2">
           <label className="text-xs font-medium text-muted-foreground">
-            {t('components.newWorkspace.agentOptional', 'Agent [Optional]')}
+            {t('components.newWorkspace.agent', 'Agent')}{' '}
+            <span className="font-normal text-muted-foreground">
+              {t('auto.components.NewWorkspaceComposerCard.0c5d6a479c', '(optional)')}
+            </span>
           </label>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
                 type="button"
-                variant="ghost"
+                variant="ghost-muted"
                 size="icon-xs"
                 onClick={(event) => onOpenAgentSettings(event.currentTarget)}
                 tabIndex={-1}
-                className="size-5 shrink-0 rounded-sm text-muted-foreground hover:text-foreground"
+                className="shrink-0"
                 aria-label={t(
                   'auto.components.NewWorkspaceComposerCard.ab63f25397',
                   'Open agent settings'
                 )}
               >
-                <Settings2 className="size-3" />
+                <Settings2 className="size-3.5" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="top" sideOffset={6}>
+            <TooltipContent side="top" sideOffset={4}>
               {t('auto.components.NewWorkspaceComposerCard.ba64270bdb', 'Configure agents')}
             </TooltipContent>
           </Tooltip>
@@ -106,7 +109,7 @@ export function NewWorkspaceComposerAgentSection({
           getPendingEntries={pending ? getPendingEntries : undefined}
           setupDisabled={agentSetupDisabled}
           onTriggerEnter={createDisabled ? undefined : onCreate}
-          emptyLabel={t('auto.components.agent.AgentCombobox.986f946354', 'Blank Terminal')}
+          emptyLabel={t('auto.components.agent.AgentCombobox.986f946354', 'Blank terminal')}
           defaultAgent={defaultTuiAgent}
           onSetDefault={onSetDefaultAgent}
           onSelectBlankTerminal={() => onQuickAgentChange(null)}
@@ -121,7 +124,7 @@ export function NewWorkspaceComposerAgentSection({
           size="sm"
           onClick={onToggleAdvanced}
           aria-expanded={advancedOpen}
-          className="-ml-2"
+          className="-ml-2.5"
         >
           {t('auto.components.NewWorkspaceComposerCard.f0470c7383', 'Advanced')}
           <ChevronDown

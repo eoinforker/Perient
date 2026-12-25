@@ -56,7 +56,6 @@ export function SkillsPageHeader({
       count={skillCount}
       close={{
         label: t('auto.components.skills.SkillsPage.closeSkills', 'Close skills'),
-        tooltip: t('auto.components.skills.SkillsPage.closeTooltip', 'Close · Esc'),
         onClose
       }}
       scope={

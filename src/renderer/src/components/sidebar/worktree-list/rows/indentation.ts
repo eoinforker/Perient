@@ -1,4 +1,6 @@
 export const SIDEBAR_TREE_INDENT = 18
+/** Space under every row of the workspace list. */
+export const SIDEBAR_ROW_GAP = 2
 // Why: keeps project-grouped cards reading as children after the surface inset is subtracted.
 const PROJECT_WORKTREE_CARD_EXTRA_INDENT = 2
 // Why: seats full-row flush-card content under the group header; smaller pullback = more indent.
@@ -19,7 +21,8 @@ export const LINEAGE_CHILDREN_INLINE_OFFSET =
 export const LEGACY_STATUS_LANE_CENTER = 8
 // Why: header icon+gap (22) vs. card margin+border+legacy lane+gap (23) minus pullback lands the title on the header label.
 const GROUPED_CARD_TITLE_HEADER_LABEL_OFFSET = 3
-export const PROJECT_GROUP_HEADER_BASE_PADDING = 10
+// Why: with the viewport's 4px gutter, the project mark starts on the section title's 16px edge.
+export const PROJECT_GROUP_HEADER_BASE_PADDING = 12
 // Why: shared with project headers so titles don't shift when grouping mode changes.
 export const WORKTREE_SECTION_HEADER_PADDING_LEFT = PROJECT_GROUP_HEADER_BASE_PADDING
 // Why: Pinned has no leading icon, so its label must line up with the "Projects" section title

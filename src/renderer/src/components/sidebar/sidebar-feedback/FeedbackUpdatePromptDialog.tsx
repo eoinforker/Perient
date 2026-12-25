@@ -66,7 +66,7 @@ export function FeedbackUpdatePromptDialog({
     <Button size="sm" onClick={restartToUpdate} disabled={update.installing === true}>
       {update.installing
         ? t('auto.components.UpdateCard.09a55c39b5', 'Installing...')
-        : t('auto.components.UpdateCard.68b235d264', 'Restart to Update')}
+        : t('auto.components.UpdateCard.68b235d264', 'Restart to update')}
     </Button>
   )
 

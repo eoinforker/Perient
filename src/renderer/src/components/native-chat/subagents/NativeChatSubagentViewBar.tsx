@@ -54,10 +54,10 @@ export function NativeChatSubagentViewBar({
   const role = subagentRoleLabel(entry?.agentType, t)
   const runsOn = entry ? subagentEntryRunsOn(entry, sayOption) : null
   return (
-    <div className="shrink-0 border-b border-border/60 bg-chat-pane px-3 sm:px-4">
+    <div className="shrink-0 border-b border-border/60 bg-chat-pane">
       <nav
         aria-label={t('components.native-chat.subagents.path', 'Subagent path')}
-        className="mx-auto flex h-10 w-full max-w-(--chat-content-max-width) min-w-0 items-center gap-1 px-[5px] text-chat-foreground-strong"
+        className="native-chat-lane flex h-10 min-w-0 items-center gap-1 text-chat-foreground-strong"
       >
         <Button
           type="button"

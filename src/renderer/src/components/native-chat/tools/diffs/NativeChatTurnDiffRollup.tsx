@@ -44,10 +44,12 @@ function TurnDiffFilePatches({ file }: { file: NativeChatTurnDiffFile }): React.
 
 function TurnDiffFileRow({
   file,
-  hideButton
+  hideButton,
+  undo
 }: {
   file: NativeChatTurnDiffFile
   hideButton?: React.ReactNode
+  undo?: React.ReactNode
 }): React.JSX.Element {
   const t = useTranslate()
   const name = nativeChatEditFileBaseName(file.path)
@@ -58,6 +60,12 @@ function TurnDiffFileRow({
   const worktreePath = useNativeChatFileOpen()?.worktreePath ?? null
   // Agents often name files absolutely; the chat's own directory is noise in a narrow row.
   const shownPath = getRelativePathInsideRoot(file.path, worktreePath) ?? file.path
+  const meta = (
+    <>
+      {file.deleted ? <span>{t('components.native-chat.turnDiff.deleted', 'Deleted')}</span> : null}
+      <DiffLineCounts added={file.added} removed={file.removed} size="sm" />
+    </>
+  )
   return (
     <div>
       <div className="flex min-w-0 items-center gap-0.5">
@@ -66,17 +74,15 @@ function TurnDiffFileRow({
           path={file.path}
           name={name}
           detail={shownPath.slice(0, -name.length)}
-          meta={
-            <>
-              {file.deleted ? (
-                <span>{t('components.native-chat.turnDiff.deleted', 'Deleted')}</span>
-              ) : null}
-              <DiffLineCounts added={file.added} removed={file.removed} />
-            </>
-          }
+          // The hidden Hide button sits before the counts, where its room reads as the row's own.
+          meta={hideButton ? null : meta}
           action={openAction}
         />
         {hideButton}
+        {hideButton ? (
+          <span className="flex shrink-0 items-baseline gap-1 px-1.5">{meta}</span>
+        ) : null}
+        {undo}
         <Button
           variant="ghost"
           size="icon-xs"
@@ -141,13 +147,13 @@ export function NativeChatTurnDiffRollup({
                 defaultValue_one: '{{count}} changed file'
               })}
             </span>
-            <DiffLineCounts added={diff.added} removed={diff.removed} />
+            <DiffLineCounts added={diff.added} removed={diff.removed} size="sm" />
             {diff.truncated ? (
               <span>{t('components.native-chat.turnDiff.partial', 'Partial diff')}</span>
             ) : null}
           </span>
           {hideButton}
-          <span className="ml-auto shrink-0">{undo}</span>
+          {undo}
         </div>
       )}
       <div className="space-y-0.5">
@@ -155,14 +161,8 @@ export function NativeChatTurnDiffRollup({
           <TurnDiffFileRow
             key={file.path}
             file={file}
-            hideButton={
-              single ? (
-                <>
-                  {hideButton}
-                  {undo}
-                </>
-              ) : undefined
-            }
+            hideButton={single ? hideButton : undefined}
+            undo={single ? undo : undefined}
           />
         ))}
         {remaining > 0 ? (

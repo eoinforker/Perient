@@ -2,18 +2,13 @@ import React, { useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
-import { useTranslate } from '@/i18n/use-translate'
+import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import type {
   CerudenCloudAccountSummary,
-  CerudenCloudBillingPack,
   CloudComputerUrlResult
 } from '../../../../../../shared/cloud-computer/cloud-computer'
 import { SettingsRow } from '../../form-controls/SettingsFormControls'
-
-function formatDollars(cents: number): string {
-  return `$${(cents / 100).toFixed(2)}`
-}
 
 async function openManagedBillingLink(
   request: () => Promise<CloudComputerUrlResult>,
@@ -35,7 +30,7 @@ async function openManagedBillingLink(
   }
 }
 
-/** Displays Ceruden Cloud signed-in handle, live credit balance, and 1-click Stripe billing actions. */
+/** Who is signed in to Ceruden Cloud, the hours left this month, and the way to pay. */
 export function CloudComputerManagedAccountRow({
   account,
   keyHint,
@@ -46,14 +41,11 @@ export function CloudComputerManagedAccountRow({
   onSignOut: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const locale = useIntlLocale()
   const [busy, setBusy] = useState<string | null>(null)
 
-  const openCheckout = (pack: CerudenCloudBillingPack): void => {
-    void openManagedBillingLink(
-      () => window.api.cloudComputer.createCheckout({ pack }),
-      setBusy,
-      pack
-    )
+  const openPlans = (): void => {
+    void openManagedBillingLink(() => window.api.cloudComputer.startSignIn(), setBusy, 'plans')
   }
 
   const openPortal = (): void => {
@@ -64,30 +56,41 @@ export function CloudComputerManagedAccountRow({
     )
   }
 
-  const planLabel =
-    account?.plan === 'team'
-      ? t('cloudComputer.managed.planTeam', 'Team')
-      : account?.plan === 'pro'
-        ? t('cloudComputer.managed.planPro', 'Pro')
-        : t('cloudComputer.managed.planFree', 'Free')
-
-  const description = account
+  const hours = (value: number): string =>
+    value.toLocaleString(locale, { maximumFractionDigits: 1 })
+  const description = !account
     ? t(
-        'cloudComputer.managed.accountSummary',
-        'Signed in as @{{handle}} · {{plan}} plan · {{balance}} credits remaining · {{active}}/{{limit}} active.',
-        {
-          handle: account.handle,
-          plan: planLabel,
-          balance: formatDollars(account.balanceCents),
-          active: account.activeSandboxes,
-          limit: account.maxConcurrentSandboxes
-        }
-      )
-    : t(
         'cloudComputer.managed.sessionFallback',
         'Signed in to Ceruden Cloud (session ending in {{hint}}).',
         { hint: keyHint ?? '' }
       )
+    : account.plan
+      ? t(
+          'cloudComputer.managed.workingHours',
+          'Signed in as @{{handle}}. {{left}} of {{included}} working hours left until {{date}}, with {{on}} of {{maxOn}} computers on.',
+          {
+            handle: account.handle,
+            left: hours(Math.max(0, account.includedHours - account.usedHours)),
+            included: hours(account.includedHours),
+            date: new Date(account.renewsAt ?? 0).toLocaleDateString(locale, {
+              day: 'numeric',
+              month: 'short'
+            }),
+            on: account.on,
+            maxOn: account.maxOn
+          }
+        )
+      : account.canSubscribe
+        ? t(
+            'cloudComputer.managed.pickPlan',
+            'Signed in as @{{handle}}. Pick a plan to start a computer.',
+            { handle: account.handle }
+          )
+        : t(
+            'cloudComputer.managed.notOpenYet',
+            'Signed in as @{{handle}}. Ceruden Cloud isn’t open to this account yet.',
+            { handle: account.handle }
+          )
 
   return (
     <SettingsRow
@@ -96,33 +99,16 @@ export function CloudComputerManagedAccountRow({
       description={description}
       control={
         <div className="flex flex-wrap items-center justify-end gap-2">
-          {account?.billingEnabled !== false ? (
-            <>
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={busy !== null}
-                onClick={() => openCheckout('credits_10')}
-              >
-                {t('cloudComputer.managed.addCredits', 'Add $10 credits')}
-                <ExternalLink />
-              </Button>
-              {account?.plan === 'free' ? (
-                <Button
-                  size="sm"
-                  disabled={busy !== null}
-                  onClick={() => openCheckout('pro_monthly')}
-                >
-                  {t('cloudComputer.managed.upgradePro', 'Upgrade to Pro')}
-                  <ExternalLink />
-                </Button>
-              ) : (
-                <Button size="sm" variant="outline" disabled={busy !== null} onClick={openPortal}>
-                  {t('cloudComputer.managed.manageBilling', 'Manage billing')}
-                  <ExternalLink />
-                </Button>
-              )}
-            </>
+          {account?.plan ? (
+            <Button size="sm" variant="outline" disabled={busy !== null} onClick={openPortal}>
+              {t('cloudComputer.managed.manageBilling', 'Manage billing')}
+              <ExternalLink />
+            </Button>
+          ) : account?.canSubscribe ? (
+            <Button size="sm" disabled={busy !== null} onClick={openPlans}>
+              {t('cloudComputer.managed.choosePlan', 'Pick a plan')}
+              <ExternalLink />
+            </Button>
           ) : null}
           <Button size="sm" variant="ghost" disabled={busy !== null} onClick={onSignOut}>
             {t('cloudComputer.managed.signOut', 'Sign out')}

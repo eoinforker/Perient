@@ -67,8 +67,8 @@ export function NativeChatApprovalRecord({
   const opens = Boolean(line.detail || line.reason)
   return (
     <div data-native-chat-approval-record={line.tone} className="flex flex-col gap-0.5">
-      <div className="@container flex min-h-6 items-start gap-1.5 font-sans text-sm leading-relaxed text-chat-foreground-faint">
-        <Icon className="mt-[5px] size-3.5 shrink-0" aria-hidden />
+      <div className="@container flex min-h-6 items-start gap-2 font-sans text-sm leading-relaxed text-chat-foreground-faint">
+        <Icon className="mx-px mt-[5px] size-3.5 shrink-0" aria-hidden />
         <span className="line-clamp-2 min-w-0 flex-1">
           <Trans
             i18n={i18n}
@@ -111,12 +111,12 @@ export function NativeChatApprovalRecord({
         </span>
       </div>
       {line.said ? (
-        <p className="scrollbar-sleek ml-5 max-h-40 overflow-auto whitespace-pre-wrap break-words border-l-2 border-chat-foreground/10 pl-2 text-sm text-chat-foreground">
+        <p className="scrollbar-sleek ml-6 max-h-40 overflow-auto whitespace-pre-wrap break-words border-l-2 border-chat-foreground/10 pl-2 text-sm text-chat-foreground">
           {line.said}
         </p>
       ) : null}
       {open ? (
-        <div className="flex flex-col gap-0.5 pl-5 text-xs text-chat-foreground-faint">
+        <div className="flex flex-col gap-0.5 pl-6 text-xs text-chat-foreground-faint">
           {line.reason ? (
             <p className="whitespace-pre-wrap break-words">
               <span className="font-medium">{line.reason.label}: </span>

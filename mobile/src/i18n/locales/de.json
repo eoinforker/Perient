@@ -1818,22 +1818,13 @@
     },
     "dictationSetupSheet": {
       "description": "Ein Modell herunterladen oder auswählen und das Diktat auf dem gekoppelten Computer aktivieren – alles von hier aus.",
-      "download": "Herunterladen",
       "hostUpdateFeature": "Das Diktat erfordert eine neuere Version.",
       "downloadFailed": "Download fehlgeschlagen",
-      "downloadModel": "{{model}} herunterladen",
       "enabled": "Diktat aktiviert",
-      "inUse": "In Verwendung",
       "loadFailed": "Laden fehlgeschlagen",
-      "modelExtracting": "{{details}} · wird entpackt…",
-      "modelProgress": "{{details}} · {{progress}} %",
-      "modelSize": "{{size}} MB",
-      "recommended": "Empfohlen",
       "selectFailed": "Modellauswahl fehlgeschlagen",
       "title": "Diktat einrichten",
-      "updateFailed": "Aktualisierung fehlgeschlagen",
-      "use": "Verwenden",
-      "useModel": "{{model}} verwenden"
+      "updateFailed": "Aktualisierung fehlgeschlagen"
     },
     "diffReviewBody": {
       "binaryDiff": "Binärer Diff",
@@ -5780,7 +5771,6 @@
       "stageAll": "Alle vormerken",
       "mergedCleanly": "Ohne Konflikte gemergt",
       "unstageAll": "Alle Vormerkungen aufheben",
-      "onThisBranch": "Auf diesem Branch {{count}}",
       "versusBase": "vs. {{base}}"
     },
     "diff": {

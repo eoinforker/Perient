@@ -1,7 +1,8 @@
 import { useCallback, useEffect, type ReactElement, type RefObject } from 'react'
-import type { HostInstance } from 'react-native'
+import { View, type HostInstance } from 'react-native'
 import { chatPaneKey } from '../../../src/shared/agent-session/view/chat-pane-address'
 import type { HostScreenController } from '../host-screen/use-host-screen-controller'
+import { spacing } from '../theme/mobile-theme'
 import { rpcClientForExecutionHost } from '../worktree/execution-hosts/execution-host-scoped-rpc-client'
 import type {
   Section,
@@ -103,19 +104,21 @@ export function useMobileBotsListParts(
     const onNew = (anchor: RefObject<HostInstance | null>) =>
       groupEditor.chooseNew(() => newBot.open(newBotHostId ?? null), section.botCount ?? 0, anchor)
     return (
-      <MobileBotsSectionHeader
-        section={section}
-        collapsed={collapsedKeys.has(collapseKey)}
-        pending={pendingKeys.has(collapseKey)}
-        onToggle={() => {
-          toggle(collapseKey)
-          // Folding is the way back to the first bots: it opens again capped.
-          if (hostId) {
-            setHostBotsShownAll(hostId, false)
-          }
-        }}
-        onNew={newBotHostId ? onNew : null}
-      />
+      <View style={{ marginHorizontal: spacing.lg }}>
+        <MobileBotsSectionHeader
+          section={section}
+          collapsed={collapsedKeys.has(collapseKey)}
+          pending={pendingKeys.has(collapseKey)}
+          onToggle={() => {
+            toggle(collapseKey)
+            // Folding is the way back to the first bots: it opens again capped.
+            if (hostId) {
+              setHostBotsShownAll(hostId, false)
+            }
+          }}
+          onNew={newBotHostId ? onNew : null}
+        />
+      </View>
     )
   }
   /** The Bots list's end lines, unless it is folded (a list with no bot can't fold); null for
@@ -123,7 +126,9 @@ export function useMobileBotsListParts(
   const footer = (section: Section, collapsedKeys: ReadonlySet<string>): ReactElement | null =>
     section.endLines &&
     !((section.count ?? 0) > 0 && collapsedKeys.has(section.collapseKey ?? section.key)) ? (
-      <MobileBotsListEnd lines={section.endLines} underRows={section.data.length > 0} />
+      <View style={{ marginHorizontal: spacing.lg }}>
+        <MobileBotsListEnd lines={section.endLines} underRows={false} />
+      </View>
     ) : null
   /** A bot group's row, or a bot's chat or paging row; null for every other row. */
   const groupRow = (

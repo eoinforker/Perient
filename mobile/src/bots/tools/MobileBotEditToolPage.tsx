@@ -301,7 +301,8 @@ export function MobileBotEditToolPage(props: {
       <ListRow
         key="add"
         title={title}
-        leading={<Plus size={18} color={colors.textMuted} />}
+        accent
+        leading={<Plus size={18} color={colors.accentBlue} />}
         disabled={!editable}
         onPress={onPress}
       />

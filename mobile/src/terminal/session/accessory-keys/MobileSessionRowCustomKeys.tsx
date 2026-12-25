@@ -1,9 +1,10 @@
-import { Pressable, Text, type StyleProp, type ViewStyle } from 'react-native'
+import { Text, type StyleProp, type ViewStyle } from 'react-native'
 import { triggerMediumImpact } from '../../../platform/haptics/haptics'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
 import { useThemedStyles } from '../../../theme/themed-styles'
 import type { MobileSessionController } from '../../../session/use-mobile-session-controller'
-import { TERMINAL_KEY_HIT_SLOP, terminalDockStylesSheet } from './terminal-dock-styles'
+import { terminalDockStylesSheet } from './terminal-dock-styles'
+import { TerminalKeyTarget } from './TerminalKeyTarget'
 import type { KeyRowTouch } from './use-terminal-key-row-touch'
 
 /** The user's own keys at the end of the tablet's scrolling row; a long press offers to delete one. */
@@ -22,11 +23,10 @@ export function MobileSessionRowCustomKeys({
   return customKeys
     .filter((key) => key.visible !== false)
     .map((key) => (
-      <Pressable
+      <TerminalKeyTarget
         key={key.id}
         style={({ pressed }) => [...keyStyle({ pressed }), styles.customKey]}
         disabled={!canSend}
-        hitSlop={TERMINAL_KEY_HIT_SLOP}
         onPressIn={() => touch.arm(key.id)}
         onPress={(event) =>
           touch.fire(key.id, event, () => void handleAccessoryKey({ bytes: key.bytes }))
@@ -48,6 +48,6 @@ export function MobileSessionRowCustomKeys({
         <Text style={styles.keyText} numberOfLines={1}>
           {key.label}
         </Text>
-      </Pressable>
+      </TerminalKeyTarget>
     ))
 }

@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { usePublishedMachineName } from '@/components/machine-identity/use-published-machine-name'
 import { useRuntimeHostStatusSelector } from '@/store/slices/runtime-status/views/use-runtime-status-view'
@@ -18,9 +19,10 @@ import { NativeChatComposerBranchPicker } from './NativeChatComposerBranchPicker
 import { NativeChatSlackMirrorItem } from '../../slack-mirror/NativeChatSlackMirrorItem'
 import { NativeChatAntigravityAuthChip } from '../../antigravity-auth/NativeChatAntigravityAuthChip'
 
+const FOOTER_BUTTON = 'h-5.5 min-w-0 shrink justify-start'
 // Trim to cap height so flex centering aligns glyphs with icons; clip x only to keep descenders.
 const FOOTER_TEXT =
-  'min-w-0 overflow-x-clip text-ellipsis text-2xs whitespace-nowrap [text-box:trim-both_cap_alphabetic]'
+  'min-w-0 overflow-x-clip text-ellipsis text-2xs font-normal whitespace-nowrap [text-box:trim-both_cap_alphabetic]'
 
 export function NativeChatComposerWorkspace({
   terminalTabId,
@@ -101,7 +103,7 @@ export function NativeChatComposerWorkspace({
             type="button"
             variant="ghost"
             size="xs"
-            className="h-5.5 min-w-0 max-w-full shrink justify-start"
+            className={`${FOOTER_BUTTON} max-w-full`}
             aria-label={t(
               'components.native-chat.composerWorkspace.copyIdentity',
               'Copy {{value0}}',
@@ -114,7 +116,7 @@ export function NativeChatComposerWorkspace({
             ) : (
               <GitCommitHorizontal className="size-3" aria-hidden />
             )}
-            <span className={`${FOOTER_TEXT} font-mono`}>{label}</span>
+            <span className={FOOTER_TEXT}>{label}</span>
           </Button>
         </TooltipTrigger>
         <TooltipContent side="top" sideOffset={4}>
@@ -124,13 +126,13 @@ export function NativeChatComposerWorkspace({
     ) : null
 
   return (
-    <div className="@container mt-1 flex h-5.5 shrink-0 min-w-0 items-center gap-1.5 px-3 text-2xs text-chat-foreground-faint">
+    <div className="@container mt-1 flex h-5.5 shrink-0 min-w-0 items-center gap-1 px-2.5 text-2xs text-chat-foreground-faint">
       {hostId && (
         <span
           className={
             identity
-              ? 'hidden min-w-0 max-w-40 shrink items-center gap-1 @lg:flex'
-              : 'hidden min-w-0 max-w-40 shrink items-center gap-1 @sm:flex'
+              ? 'hidden min-w-0 max-w-40 shrink items-center gap-1 px-1.5 @lg:flex'
+              : 'hidden min-w-0 max-w-40 shrink items-center gap-1 px-1.5 @sm:flex'
           }
         >
           <Server className="size-3 shrink-0" aria-hidden />
@@ -150,11 +152,7 @@ export function NativeChatComposerWorkspace({
               type="button"
               variant="ghost"
               size="xs"
-              className={
-                identity
-                  ? 'hidden h-5.5 min-w-0 max-w-56 shrink justify-start @sm:flex'
-                  : 'h-5.5 min-w-0 max-w-56 shrink justify-start'
-              }
+              className={cn(FOOTER_BUTTON, 'max-w-56', identity && 'hidden @sm:flex')}
               aria-label={t(
                 'components.native-chat.composerWorkspace.copyIdentity',
                 'Copy {{value0}}',
@@ -189,6 +187,7 @@ export function NativeChatComposerWorkspace({
               branch={identity.branchName}
               turnActive={isWorking}
               textClassName={FOOTER_TEXT}
+              buttonClassName={FOOTER_BUTTON}
               onCopyBranch={() => void copyValue(identity.branchName)}
               fallback={copyIdentityButton}
             />

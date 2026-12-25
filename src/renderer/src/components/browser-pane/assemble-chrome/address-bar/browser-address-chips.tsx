@@ -89,7 +89,7 @@ export function BrowserPageStateChips({
       ) : null}
       {setFitWidth ? (
         <AddressChip
-          label={t('auto.components.browser.pane.BrowserToolbarMenu.fitWidth', 'Fit to Width')}
+          label={t('auto.components.browser.pane.BrowserToolbarMenu.fitWidth', 'Fit to width')}
           tooltip={t('browser.toolbar.stopFitWidth', 'Stop fitting to width')}
           onClick={() =>
             void setFitWidth(false)

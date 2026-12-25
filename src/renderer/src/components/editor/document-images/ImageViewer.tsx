@@ -259,7 +259,7 @@ function FilledImage({
           <ContextMenuItem
             onSelect={() => imageSize && void copyImageAsPng(previewSrc, imageSize, undefined)}
           >
-            {t('auto.components.browser.pane.BrowserPane.copyImage', 'Copy Image')}
+            {t('auto.components.browser.pane.BrowserPane.copyImage', 'Copy image')}
           </ContextMenuItem>
         </ContextMenuContent>
       </ContextMenu>

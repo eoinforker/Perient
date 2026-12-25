@@ -2,7 +2,7 @@
 
 Last changed on 25 December 2026.
 
-Ceruden is a free, MIT-licensed app that you download and run yourself with no account required. If you choose to use optional managed **Ceruden Cloud** computers, those are billed through Stripe on a prepaid credit or subscription basis. These terms cover the app, optional Ceruden Cloud services, and this website.
+Ceruden is a free, MIT-licensed app that you download and run yourself with no account required. These terms cover the app and this website.
 
 ## What you can do with it
 
@@ -26,7 +26,7 @@ Read their changes before you merge, and keep a backup of anything you can't aff
 
 ## Ceruden Cloud and other companies' services
 
-Optional Ceruden Cloud compute credits and Pro or Team subscriptions are processed by Stripe. Usage is metered per active machine hour with automatic idle sleep and hard spend caps. You can stop using Ceruden Cloud or cancel a subscription at any time from billing settings.
+Ceruden Cloud isn't open yet. Joining its founding list costs nothing and doesn't commit you to anything. We'll publish its terms before anyone pays.
 
 Agents, code hosts, third-party cloud providers (InstaBox, Boat, exe.dev, Cloudflare) and other services you connect have their own terms and prices. You deal with them directly. We don't resell them or add a fee.
 

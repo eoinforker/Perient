@@ -1870,22 +1870,13 @@
     },
     "dictationSetupSheet": {
       "description": "Baixe ou selecione um modelo e ative o ditado no computador pareado, tudo por aqui.",
-      "download": "Baixar",
       "hostUpdateFeature": "O ditado por voz requer uma versão mais recente.",
       "downloadFailed": "Falha no download",
-      "downloadModel": "Baixar {{model}}",
       "enabled": "Ditado ativado",
-      "inUse": "Em uso",
       "loadFailed": "Falha ao carregar",
-      "modelExtracting": "{{details}} · extraindo…",
-      "modelProgress": "{{details}} · {{progress}}%",
-      "modelSize": "{{size}} MB",
-      "recommended": "Recomendado",
       "selectFailed": "Não foi possível selecionar o modelo",
       "title": "Configurar ditado por voz",
-      "updateFailed": "Não foi possível atualizar",
-      "use": "Usar",
-      "useModel": "Usar {{model}}"
+      "updateFailed": "Não foi possível atualizar"
     },
     "diffReviewBody": {
       "binaryDiff": "Diff binário",
@@ -5939,7 +5930,6 @@
       "stageAll": "Adicionar tudo ao stage",
       "mergedCleanly": "Mesclado de forma limpa",
       "unstageAll": "Remover tudo do stage",
-      "onThisBranch": "Nesta branch: {{count}}",
       "versusBase": "versus {{base}}"
     },
     "diff": {

@@ -130,7 +130,7 @@ export function WslHostsSection({
       </div>
       <WslHostsEnabledSetting />
       {hosts.length > 0 ? (
-        <div className="divide-y divide-border rounded-lg border border-border bg-card">
+        <div className="divide-y divide-border rounded-xl border border-border bg-card shadow-xs">
           {hosts.map((environment) => {
             // A distro list: WSL registers a handful at most, so no bounded host picker.
             return (

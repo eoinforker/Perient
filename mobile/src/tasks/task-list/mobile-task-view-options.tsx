@@ -24,6 +24,32 @@ export function providerEmptyLabel(t: Translate, provider: TaskProvider): string
   }
 }
 
+/** What the empty list is for, and the first thing to try. */
+export function providerEmptyMessage(t: Translate, provider: TaskProvider): string {
+  switch (provider) {
+    case 'github':
+      return t(
+        'tasks.taskViewOptions.noGitHubTasksDetail',
+        'Issues and pull requests from your projects show up here. Tap + to write an issue, or change the filter.'
+      )
+    case 'gitlab':
+      return t(
+        'tasks.taskViewOptions.noGitLabTasksDetail',
+        'Issues and merge requests from your projects show up here. Change the filter to see more.'
+      )
+    case 'linear':
+      return t(
+        'tasks.taskViewOptions.noLinearTasksDetail',
+        'Your Linear issues show up here. Tap + to write one, or change the filter.'
+      )
+    case 'jira':
+      return t(
+        'tasks.taskViewOptions.noJiraTasksDetail',
+        'Your Jira issues show up here. Change the filter to see more.'
+      )
+  }
+}
+
 export function jiraFilterOptions(t: Translate): PickerOption<JiraIssueFilter>[] {
   return [
     {

@@ -44,7 +44,7 @@ export function renderSmartWorkspaceCrossRepoDialog(
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="min-w-0 sm:flex-wrap">
-          <Button variant="outline" onClick={dismissCrossRepoPrompt}>
+          <Button variant="ghost" onClick={dismissCrossRepoPrompt}>
             {t('auto.components.new.workspace.SmartWorkspaceNameField.6859e2896c', 'Cancel')}
           </Button>
           <Button

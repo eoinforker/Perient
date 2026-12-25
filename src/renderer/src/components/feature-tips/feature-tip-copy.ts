@@ -60,12 +60,12 @@ const FEATURE_TIP_COPY: Record<
     title: () =>
       translate(
         'auto.components.feature.tips.feature.tip.copy.9b58bc5d7a',
-        'Jump to a worktree with <shortcut>'
+        'Jump to a workspace with <shortcut>'
       ),
     description: () =>
       translate(
         'auto.components.feature.tips.feature.tip.copy.655fc3cb5a',
-        'Search worktrees, switch tabs, tweak settings, or spin up a new worktree, all without leaving the keyboard.'
+        'Find chats, workspaces and settings, or start a new workspace, without leaving the keyboard.'
       ),
     ctaLabel: () => translate('auto.components.feature.tips.feature.tip.copy.eb5e9e90ec', 'Got it')
   },

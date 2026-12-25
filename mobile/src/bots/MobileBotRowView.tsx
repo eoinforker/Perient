@@ -187,5 +187,5 @@ const stylesSheet = themedStyleSheet((colors) => ({
   previewDimmed: { color: colors.textMuted },
   previewAsking: { color: colors.agentQuestion },
   age: { ...type.meta, color: colors.textMuted },
-  active: { backgroundColor: colors.bgPanel }
+  active: { backgroundColor: colors.bgRaised }
 }))

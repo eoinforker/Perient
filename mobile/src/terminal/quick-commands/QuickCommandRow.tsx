@@ -3,8 +3,9 @@ import { View, Text, Pressable, StyleSheet } from 'react-native'
 import { useClipboardWriter } from '../../platform/clipboard/clipboard'
 import { triggerError } from '../../platform/haptics/haptics'
 import { Check, Copy, Pencil, Play, Trash2 } from 'lucide-react-native'
-import { radii, spacing, typography } from '../../theme/mobile-theme'
+import { spacing, type, typography } from '../../theme/mobile-theme'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
+import { LIST_LEADING_SLOT } from '../../components/list/ListGroup'
 import { MobileAgentIcon } from '../../components/icons/MobileAgentIcon'
 import type { TerminalQuickCommand } from '../../../../src/shared/terminal/quick-commands/terminal-quick-command-types'
 import { getQuickCommandDisplayPreview } from './quick-commands'
@@ -128,7 +129,7 @@ export function QuickCommandRow({
       >
         <View style={styles.rowIcon}>
           {isAgent ? (
-            <MobileAgentIcon agentId={command.agent} size={16} />
+            <MobileAgentIcon agentId={command.agent} size={18} />
           ) : (
             <Play size={14} color={colors.textPrimary} fill={colors.textPrimary} />
           )}
@@ -156,9 +157,9 @@ export function QuickCommandRow({
         accessibilityState={{ disabled: copyDisabled }}
       >
         {copyStatus === 'copied' ? (
-          <Check size={15} color={copyIconColor} />
+          <Check size={16} color={copyIconColor} />
         ) : (
-          <Copy size={15} color={copyIconColor} />
+          <Copy size={16} color={copyIconColor} />
         )}
       </Pressable>
       <Pressable
@@ -170,7 +171,7 @@ export function QuickCommandRow({
           label: command.label
         })}
       >
-        <Pencil size={15} color={colors.textSecondary} />
+        <Pencil size={16} color={colors.textSecondary} />
       </Pressable>
       <Pressable
         accessibilityRole="button"
@@ -181,7 +182,7 @@ export function QuickCommandRow({
           label: command.label
         })}
       >
-        <Trash2 size={15} color={colors.statusRed} />
+        <Trash2 size={16} color={colors.statusRed} />
       </Pressable>
     </View>
   )
@@ -191,27 +192,25 @@ const stylesSheet = themedStyleSheet((colors) => ({
   pressed: { backgroundColor: colors.translucentFill },
   disabled: { opacity: 0.45 },
   row: { flexDirection: 'row', alignItems: 'center' },
-  rowBorder: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.borderSubtle },
+  rowBorder: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.separator },
   rowMain: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
-    paddingVertical: spacing.md,
-    paddingLeft: spacing.md,
+    minHeight: 60,
+    paddingVertical: spacing.sm,
+    paddingLeft: spacing.lg,
     minWidth: 0
   },
   rowIcon: {
-    width: 26,
-    height: 26,
-    borderRadius: radii.tile,
-    backgroundColor: colors.borderSubtle,
+    width: LIST_LEADING_SLOT,
     alignItems: 'center',
     justifyContent: 'center'
   },
-  rowText: { flex: 1, minWidth: 0 },
-  rowLabel: { fontSize: 14, fontWeight: '600', color: colors.textPrimary },
-  rowPreview: { fontSize: 12, color: colors.textSecondary, marginTop: 1 },
-  mono: { fontFamily: typography.monoFamily },
-  rowAction: { width: 40, height: 44, alignItems: 'center', justifyContent: 'center' }
+  rowText: { flex: 1, minWidth: 0, gap: spacing.xxs },
+  rowLabel: { ...type.rowTitle, fontWeight: '400', color: colors.textPrimary },
+  rowPreview: { ...type.rowSubtitle, color: colors.textSecondary },
+  mono: { fontFamily: typography.monoFamily, fontSize: type.codeDense.fontSize },
+  rowAction: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }
 }))

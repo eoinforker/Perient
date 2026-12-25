@@ -7,7 +7,10 @@ type Props = { model: TaskPageComposerActionsModel }
 
 export function TaskPageListChrome({ model }: Props): React.JSX.Element {
   return (
-    <div className={cn('flex shrink-0 flex-col', model.taskPageListChromeHidden && 'hidden')}>
+    <div
+      data-page-chrome-hidden={model.taskPageListChromeHidden ? '' : undefined}
+      className={cn('flex shrink-0 flex-col', model.taskPageListChromeHidden && 'hidden')}
+    >
       {model.taskSource === 'github' ? (
         <TaskPageGitHubListChrome model={model} />
       ) : (

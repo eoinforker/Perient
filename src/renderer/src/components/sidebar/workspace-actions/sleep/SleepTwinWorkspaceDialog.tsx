@@ -62,18 +62,18 @@ const SleepTwinWorkspaceDialog = React.memo(function SleepTwinWorkspaceDialog() 
       <DialogContent className="max-w-sm sm:max-w-sm" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>
-            {t('auto.components.sidebar.SleepTwinWorkspaceDialog.title', 'Sleep Workspace')}
+            {t('auto.components.sidebar.SleepTwinWorkspaceDialog.title', 'Sleep workspace?')}
           </DialogTitle>
           <DialogDescription>
             {t(
               'auto.components.sidebar.SleepTwinWorkspaceDialog.alsoSleeps',
-              'Also sleeps the copy on {{hosts}}',
+              'This also sleeps the copy on {{hosts}}.',
               { hosts: hostLabels }
             )}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline" onClick={() => handleOpenChange(false)}>
+          <Button variant="ghost" onClick={() => handleOpenChange(false)}>
             {t('auto.components.sidebar.SleepTwinWorkspaceDialog.cancel', 'Cancel')}
           </Button>
           <Button onClick={handleConfirm}>

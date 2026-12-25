@@ -6,14 +6,9 @@ export function HeroIntro({ onStart }: { onStart: () => void }): React.JSX.Eleme
   const t = useTranslate()
   return (
     <div className="mp-intro-shell">
-      <div className="mp-eyebrow-row">
-        <span className="mp-eyebrow">
-          {t('auto.components.mobile.MobileHero.5410d55d79', 'Ceruden Mobile')}
-        </span>
-      </div>
-      <h1 className="mp-h1">
+      <h2 className="mp-h1">
         {t('auto.components.mobile.MobileHero.cd4e5e816f', 'Your workspaces, in your pocket.')}
-      </h1>
+      </h2>
       <p className="mp-lead">
         {t(
           'auto.components.mobile.MobileHero.b4ccce5cb7',

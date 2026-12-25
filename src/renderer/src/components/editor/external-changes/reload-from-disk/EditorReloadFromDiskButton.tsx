@@ -39,7 +39,7 @@ export function EditorReloadFromDiskButton({
 
   const tooltip = paused
     ? t('editor.reloadFromDisk.tooltipPaused', 'Reload from Disk · auto-reload paused')
-    : t('auto.components.editor.ExternalFileChangeBanner.3fa2b8d417', 'Reload from Disk')
+    : t('auto.components.editor.ExternalFileChangeBanner.3fa2b8d417', 'Reload from disk')
   const ariaLabel = paused
     ? t('editor.reloadFromDisk.ariaLabelPaused', 'Reload from Disk, auto-reload paused')
     : tooltip

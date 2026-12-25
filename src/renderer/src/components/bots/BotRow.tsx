@@ -361,7 +361,9 @@ function BotRowFoldToggle({
           {getWorktreeStatusLabel(mark)}
         </span>
       ) : null}
-      {age ? <span className="mr-1 flex h-5 items-center text-3xs leading-none">{age}</span> : null}
+      {age ? (
+        <span className="mr-0.5 flex h-5 items-center text-3xs leading-none">{age}</span>
+      ) : null}
       <span className="flex items-center gap-0.5">
         {mark ? (
           <span className="flex items-center">

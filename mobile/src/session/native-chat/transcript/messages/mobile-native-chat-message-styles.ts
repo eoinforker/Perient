@@ -1,3 +1,4 @@
+import { CHAT_ACTION_GAP } from '../../../../components/code-presentation/MobileSourceCopyButton'
 import { StyleSheet } from 'react-native'
 import { feedback, radii, spacing, type, typography } from '../../../../theme/mobile-theme'
 import { themedStyleSheet } from '../../../../theme/themed-styles'
@@ -132,7 +133,7 @@ export const stylesSheet = themedStyleSheet((colors) => ({
   metaActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.lg,
+    gap: CHAT_ACTION_GAP,
     marginTop: spacing.sm
   },
   unsentNotice: {

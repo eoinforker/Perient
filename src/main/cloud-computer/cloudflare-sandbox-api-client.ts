@@ -264,7 +264,9 @@ export class CloudflareSandboxApiClient implements CloudComputerExecClient {
       throw new BoatApiError(
         null,
         'network_error',
-        error instanceof Error ? error.message : 'Network error'
+        error instanceof Error ? error.message : 'Network error',
+        null,
+        'Cloudflare'
       )
     }
     if (response.status === 204) {
@@ -277,7 +279,7 @@ export class CloudflareSandboxApiClient implements CloudComputerExecClient {
         body && typeof body === 'object' && 'error' in body && typeof body.error === 'string'
           ? body.error
           : `Cloudflare Sandbox returned HTTP ${response.status}`
-      throw new BoatApiError(response.status, null, msg)
+      throw new BoatApiError(response.status, null, msg, null, 'Cloudflare')
     }
     return body
   }

@@ -68,7 +68,7 @@ export function DefaultAgentSetting({
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-      <h3 id={labelId} className="text-sm font-semibold">
+      <h3 id={labelId} className="text-sm font-medium">
         {title}
       </h3>
       <Select
@@ -89,7 +89,7 @@ export function DefaultAgentSetting({
           <SelectItem value={DEFAULT_AGENT_BLANK_VALUE}>
             <DefaultAgentOptionLabel
               icon={<Terminal className="size-3.5" />}
-              label={t('auto.components.agent.AgentCombobox.986f946354', 'Blank Terminal')}
+              label={t('auto.components.agent.AgentCombobox.986f946354', 'Blank terminal')}
             />
           </SelectItem>
           {options.length > 0 ? <SelectSeparator /> : null}

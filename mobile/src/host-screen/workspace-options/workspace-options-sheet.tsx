@@ -250,12 +250,10 @@ function WorkspaceOptionsContent({
             {sectionLabel ? (
               <SectionHeader title={sectionLabel} first={index === 0} />
             ) : (
-              <View style={styles.optionSectionGap} />
+              <View style={index === 0 ? styles.optionFirstGap : styles.optionSectionGap} />
             )}
             {bareRows}
-            {framedRows.length > 0 && (
-              <ListGroup style={styles.optionGroup}>{framedRows}</ListGroup>
-            )}
+            {framedRows.length > 0 && <ListGroup>{framedRows}</ListGroup>}
           </View>
         )
       })}

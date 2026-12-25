@@ -12,8 +12,17 @@ export type CloudComputerProvider = (typeof CLOUD_COMPUTER_PROVIDERS)[number]
 /** Legacy preferences without an explicit provider default to Boat for backward compatibility. */
 export const DEFAULT_CLOUD_COMPUTER_PROVIDER: CloudComputerProvider = 'boat'
 
-/** Default provider shown to brand-new installs with no saved preferences or keys. */
-export const NEW_INSTALL_CLOUD_COMPUTER_PROVIDER: CloudComputerProvider = 'ceruden-cloud'
+/** Turn on once the service takes payments; it adds the choice and starts new installs on it. */
+export const CERUDEN_CLOUD_OPEN: boolean = false
+
+/** Anyone already set to Ceruden Cloud can still see and change it. */
+export function selectableCloudComputerProviders(
+  current: CloudComputerProvider
+): CloudComputerProvider[] {
+  return CLOUD_COMPUTER_PROVIDERS.filter(
+    (id) => CERUDEN_CLOUD_OPEN || id !== 'ceruden-cloud' || id === current
+  )
+}
 
 export type CloudComputerSizeSpec = {
   vcpu: number
@@ -38,6 +47,10 @@ export type CloudComputerProviderMetadata = {
   setupTitle: string
   setupDescription: string
   pasteDescription: string
+  /** Only these sizes, where the provider doesn't offer all of them. */
+  sizes?: readonly CloudComputerSize[]
+  /** The provider decides when a computer sleeps, so our own timer has no effect. */
+  hasOwnSleepRules?: boolean
   /** Sizes and approximate hourly rates for this provider. */
   specs: Record<CloudComputerSize, CloudComputerSizeSpec>
 }
@@ -51,28 +64,30 @@ export const CLOUD_COMPUTER_PROVIDER_METADATA: Record<
     label: 'Ceruden Cloud',
     shortLabel: 'Ceruden Cloud',
     managed: true,
-    hasFreeTier: true,
-    freeBadge: 'Turnkey',
+    hasOwnSleepRules: true,
+    hasFreeTier: false,
+    sizes: ['small', 'default', 'large'],
     keyLabel: 'Ceruden Cloud session',
     keyPlaceholder: 'cer_… (or https://cloud.ceruden.com|cer_…)',
     dashboardUrl: 'https://cloud.ceruden.com',
     dashboardButtonLabel: 'Sign in with GitHub',
     costSummary:
-      'Zero setup, no API keys to juggle. Sign in with GitHub to start with $5 in free compute credits (~50 hours), then top up prepaid credits or upgrade to Pro ($20/mo) anytime. Automatically syncs your repo, GitHub login, MCP servers, and skills.',
+      'We run the computer for you. It sleeps half an hour after your agents finish, and wakes when you open the workspace. Cloud is $15 a month for up to 200 working hours, and Pro is $39 for 600. A small computer uses half, and a large one double.',
     setupTitle: 'Sign in to Ceruden Cloud',
     setupDescription:
-      'Click below to sign in with GitHub in your browser. Ceruden connects automatically and includes $5 in starter compute credits with hard spend caps and idle auto-sleep.',
+      'Sign in with GitHub and pick a plan in your browser. Ceruden opens again when you’ve paid. There’s never an extra charge.',
     pasteDescription:
       'Prefer pasting a token from a self-hosted control plane? Paste `cer_…` or `https://your-host|cer_…` below.',
     specs: {
-      small: { vcpu: 2, memoryGB: 4, dollarsPerHour: '0.06', minimumPlan: 0 },
-      default: { vcpu: 4, memoryGB: 8, dollarsPerHour: '0.10', minimumPlan: 0 },
+      small: { vcpu: 2, memoryGB: 4, dollarsPerHour: '0.03', minimumPlan: 12 },
+      default: { vcpu: 4, memoryGB: 8, dollarsPerHour: '0.06', minimumPlan: 12 },
       large: { vcpu: 8, memoryGB: 16, dollarsPerHour: '0.20', minimumPlan: 0 },
       xlarge: { vcpu: 16, memoryGB: 32, dollarsPerHour: '0.40', minimumPlan: 20 }
     }
   },
   instabox: {
     id: 'instabox',
+    hasOwnSleepRules: true,
     label: 'InstaBox',
     shortLabel: 'InstaBox',
     hasFreeTier: true,
@@ -82,10 +97,10 @@ export const CLOUD_COMPUTER_PROVIDER_METADATA: Record<
     dashboardUrl: 'https://dashboard.instabox.sh/api-keys',
     dashboardButtonLabel: 'Open InstaBox',
     costSummary:
-      'Includes a $0 Free tier (1× 4 vCPU / 8 GiB Linux machine, 20 GiB disk, 30-minute idle auto-pause, no card required). Pro starts at $20/month with $20 in credits (~$0.034/hr).',
+      'Free for one computer with 4 cores and 8 GB. It sleeps after 30 minutes with nothing running, and wakes when you open the workspace. For more or bigger computers, InstaBox’s paid plans start at $20 a month and InstaBox bills you directly.',
     setupTitle: 'Create an API key on InstaBox',
     setupDescription:
-      'Sign up at instabox.sh (free, no card needed), open API Keys in the sidebar, and create a key with machine read/write/delete scopes.',
+      'Sign up for free, open API Keys and create a key that can read, write and delete machines. New accounts add a card first. InstaBox doesn’t charge it.',
     pasteDescription:
       'Ceruden checks the key with InstaBox and seals it in your OS keyring. Nothing starts until you create a workspace.',
     specs: {
@@ -120,6 +135,7 @@ export const CLOUD_COMPUTER_PROVIDER_METADATA: Record<
   },
   exe: {
     id: 'exe',
+    hasOwnSleepRules: true,
     label: 'exe.dev',
     shortLabel: 'exe.dev',
     hasFreeTier: false,

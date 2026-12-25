@@ -9,7 +9,9 @@ const STATES: Record<string, ProviderComputer['state'] | undefined> = {
   starting: 'starting',
   creating: 'starting',
   stopping: 'stopping',
+  resuming: 'starting',
   suspending: 'stopping',
+  deleting: 'stopping',
   pausing: 'stopping',
   paused: 'asleep',
   suspended: 'asleep',
@@ -35,7 +37,7 @@ function inferSize(vcpus: number | null | undefined): CloudComputerSize | null {
 }
 
 function toProviderComputer(machine: InstaboxMachine): ProviderComputer[] {
-  const instanceId = machine.labels?.[INSTANCE_LABEL]
+  const instanceId = machine.metadata?.[INSTANCE_LABEL]
   if (!instanceId) {
     return []
   }
@@ -46,7 +48,7 @@ function toProviderComputer(machine: InstaboxMachine): ProviderComputer[] {
       id: machine.id,
       name: machine.name ?? null,
       instanceId,
-      installId: machine.labels?.[INSTALL_LABEL] ?? null,
+      installId: machine.metadata?.[INSTALL_LABEL] ?? null,
       state: STATES[machine.state] ?? 'starting',
       size: inferSize(machine.spec?.vcpus),
       awakeSince: Number.isNaN(parsedReady) ? null : parsedReady,
@@ -59,7 +61,10 @@ function toProviderComputer(machine: InstaboxMachine): ProviderComputer[] {
 
 export function instaboxAccount(client: InstaboxApiClient): CloudComputerAccount {
   return {
-    list: async () => (await client.list()).flatMap((machine) => toProviderComputer(machine)),
+    list: async () =>
+      (await client.list())
+        .filter(({ state }) => state !== 'deleted')
+        .flatMap((machine) => toProviderComputer(machine)),
     sleep: (id) => client.suspend(id),
     remove: async (id) => {
       await client.remove(id)

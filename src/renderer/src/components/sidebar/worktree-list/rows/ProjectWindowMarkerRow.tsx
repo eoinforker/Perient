@@ -314,11 +314,11 @@ export const ProjectWindowMarkerRowView = React.memo(function ProjectWindowMarke
       <ContextMenuContent>
         <ContextMenuItem onSelect={handleFocusWindow}>
           <ArrowUpRight className="size-3.5" />
-          {t('sidebar.windowMenu.showWindow', 'Show Window')}
+          {t('sidebar.windowMenu.showWindow', 'Show window')}
         </ContextMenuItem>
         <ContextMenuItem onSelect={handleMoveBack}>
           <LogIn className="size-3.5 rotate-180" />
-          {t('sidebar.windowMenu.moveBackToMainWindow', 'Move Back to Main Window')}
+          {t('sidebar.windowMenu.moveBackToMainWindow', 'Move back to main window')}
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>

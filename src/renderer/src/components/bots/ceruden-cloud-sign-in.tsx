@@ -156,7 +156,7 @@ export function CerudenCloudSignInDialogBody({
       </DialogHeader>
       <CerudenSignInWaitNotice />
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={onCancel}>
+        <Button type="button" variant="ghost" onClick={onCancel}>
           {t('bots.cloudSignIn.cancel', 'Cancel')}
         </Button>
         <SignInButton autoFocus busy={busy} onClick={start} />

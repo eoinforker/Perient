@@ -12,6 +12,7 @@ import {
 } from '../../../../../../shared/workspace/status/workspace-statuses'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
+import { RailPageCount } from '@/components/rail-page/RailPageHeader'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import WorkspaceKanbanLaneCardList from './WorkspaceKanbanLaneCardList'
 import { serializeWorkspaceLaneFullIds } from '../drag/workspace-kanban-filtered-drop-index'
@@ -125,9 +126,7 @@ function WorkspaceKanbanStatusLane({
       }
       className={cn(
         'group/lane',
-        'relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-md border border-t-2 border-worktree-sidebar-border transition-colors',
-        meta.border,
-        meta.laneTint,
+        'relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-worktree-sidebar-border bg-worktree-sidebar/50 transition-colors',
         isDragTarget && 'border-worktree-sidebar-ring bg-worktree-sidebar-accent/70',
         'data-[workspace-board-external-drag-target=true]:border-worktree-sidebar-ring data-[workspace-board-external-drag-target=true]:bg-worktree-sidebar-accent/70'
       )}
@@ -167,12 +166,12 @@ function WorkspaceKanbanStatusLane({
       <div className="flex h-9 shrink-0 items-center gap-2 border-b border-border/70 py-0 pl-3 pr-2">
         <div className="flex min-w-0 flex-1 items-center gap-1.5">
           <meta.icon className={cn('size-3.5 shrink-0', meta.tone)} />
-          <div className="min-w-0 truncate text-[12px] font-semibold text-foreground">
+          <div className="min-w-0 truncate text-xs font-semibold text-foreground">
             {statusLabel}
           </div>
-          <div className="shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-[9px] font-medium leading-none text-muted-foreground">
-            {isFiltered ? `${items.length} / ${laneTotalCount}` : items.length}
-          </div>
+          <RailPageCount
+            value={isFiltered ? `${items.length} / ${laneTotalCount}` : items.length}
+          />
         </div>
         <Tooltip>
           <TooltipTrigger asChild>{createButton}</TooltipTrigger>
@@ -204,10 +203,10 @@ function WorkspaceKanbanStatusLane({
             />
           ) : null
         ) : (
-          <div className="flex h-20 items-center justify-center rounded-md border border-dashed border-border/70 text-[11px] text-muted-foreground">
+          <div className="px-1.5 py-1 text-xs text-muted-foreground">
             {isFiltered
               ? t('auto.components.sidebar.WorkspaceKanbanStatusLane.2df01a03ff', 'No matches')
-              : t('auto.components.sidebar.WorkspaceKanbanStatusLane.8ad104642b', 'Empty')}
+              : t('workspaceBoard.lane.empty', 'No workspaces')}
           </div>
         )}
         <Tooltip>

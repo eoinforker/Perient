@@ -1814,22 +1814,13 @@
     },
     "dictationSetupSheet": {
       "description": "ここからモデルをダウンロードまたは選択し、ペアリング済みのコンピュータでディクテーションを有効にできます。",
-      "download": "ダウンロード",
       "hostUpdateFeature": "音声ディクテーションを使用するには新しいバージョンが必要です。",
       "downloadFailed": "ダウンロードに失敗しました",
-      "downloadModel": "{{model}} をダウンロード",
       "enabled": "ディクテーションを有効にする",
-      "inUse": "使用中",
       "loadFailed": "読み込みに失敗しました",
-      "modelExtracting": "{{details}} · 展開中…",
-      "modelProgress": "{{details}} · {{progress}}%",
-      "modelSize": "{{size}} MB",
-      "recommended": "推奨",
       "selectFailed": "モデルを選択できませんでした",
       "title": "音声ディクテーションを設定",
-      "updateFailed": "更新できませんでした",
-      "use": "使用",
-      "useModel": "{{model}} を使用"
+      "updateFailed": "更新できませんでした"
     },
     "diffReviewBody": {
       "binaryDiff": "バイナリ差分",
@@ -5776,7 +5767,6 @@
       "stageAll": "すべてステージ",
       "mergedCleanly": "競合なくマージ済み",
       "unstageAll": "すべてのステージを解除",
-      "onThisBranch": "このブランチ {{count}}",
       "versusBase": "{{base}} と比較"
     },
     "diff": {

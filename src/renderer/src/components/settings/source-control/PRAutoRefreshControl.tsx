@@ -67,7 +67,7 @@ export function PRAutoRefreshControl({
                   size="icon-xs"
                   aria-label={t(
                     'auto.components.settings.GitPane.prAutoRefreshAbout',
-                    'About PR Updates'
+                    'About PR updates'
                   )}
                   className="size-5"
                 >

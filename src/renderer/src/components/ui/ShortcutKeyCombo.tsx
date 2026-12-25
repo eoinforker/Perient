@@ -51,7 +51,7 @@ export function ShortcutKeyCombo({
 
   return (
     <span
-      className={cn('inline-flex items-center gap-1', className)}
+      className={cn('inline-flex items-center gap-1', size === 'compact' && 'gap-0.5', className)}
       title={
         doubleTap && keys.length > 0
           ? t('auto.components.ShortcutKeyCombo.07eb4985a1', 'Double-tap {{value0}}', {
@@ -75,7 +75,10 @@ export function ShortcutKeyCombo({
             <span
               className={
                 separatorClassName ??
-                cn('mx-0.5 text-xs', onFill ? 'text-current/70' : 'text-muted-foreground')
+                cn(
+                  size === 'compact' ? 'text-2xs' : 'mx-0.5 text-xs',
+                  onFill ? 'text-current/70' : 'text-muted-foreground'
+                )
               }
             >
               +

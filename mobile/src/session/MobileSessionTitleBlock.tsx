@@ -8,6 +8,7 @@ import type { ConnectionVerdict } from '../transport/connection/connection-healt
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { pressedStyle, type } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
+import { NAV_BAR_BUTTON_SIZE } from '../components/nav-bar/NavBarButton'
 import { MobileForkMarkedName } from './fork/MobileForkMarkedName'
 import { MobileSessionTabMark } from './tabs/MobileSessionTabMark'
 import {
@@ -66,7 +67,9 @@ export function MobileSessionTitleBlock({
   const layers = [side(swipe?.previous), { title, forked, leading }, side(swipe?.next)]
   // Reconnect is a sibling of the title action: screen readers drop a control nested in another.
   return (
-    <View ref={ref} style={styles.block}>
+    <View style={styles.block}>
+      {/* Menus anchor to a nav button's height, as every other header menu does. */}
+      <View ref={ref} collapsable={false} pointerEvents="none" style={styles.menuAnchor} />
       <Pressable
         style={({ pressed }) => [
           styles.titleAction,
@@ -128,6 +131,14 @@ export function MobileSessionTitleBlock({
 // NavBar's title and subtitle, so the session bar reads like every other screen's.
 const stylesSheet = themedStyleSheet((colors) => ({
   block: { maxWidth: '100%', minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  menuAnchor: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: '50%',
+    height: NAV_BAR_BUTTON_SIZE,
+    marginTop: -NAV_BAR_BUTTON_SIZE / 2
+  },
   titleAction: { maxWidth: '100%', alignItems: 'center' },
   // Without a reconnect row the title action keeps the whole 44 pt bar.
   titleActionFull: { minHeight: 44, justifyContent: 'center' },

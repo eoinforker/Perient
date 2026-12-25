@@ -110,15 +110,15 @@ export function WorktreeBatchWindowMenuItems({
 
   const openLabel =
     eligibleClaims.length > 0
-      ? t('sidebar.windowMenu.openCountInNewWindow', 'Open {{count}} Workspaces in New Window', {
+      ? t('sidebar.windowMenu.openCountInNewWindow', 'Open {{count}} workspaces in new window', {
           count: eligibleClaims.length,
-          defaultValue_one: 'Open {{count}} Workspace in New Window'
+          defaultValue_one: 'Open {{count}} workspace in new window'
         })
-      : t('sidebar.windowMenu.openInNewWindow', 'Open in New Window')
+      : t('sidebar.windowMenu.openInNewWindow', 'Open in new window')
 
   const moveBackLabel = allEligiblePopped
-    ? t('sidebar.windowMenu.moveBackToMainWindow', 'Move Back to Main Window')
-    : t('sidebar.windowMenu.moveCountBackToMainWindow', 'Move {{count}} Back to Main Window', {
+    ? t('sidebar.windowMenu.moveBackToMainWindow', 'Move back to main window')
+    : t('sidebar.windowMenu.moveCountBackToMainWindow', 'Move {{count}} back to main window', {
         count: poppedDirectClaims.length
       })
 
@@ -129,11 +129,11 @@ export function WorktreeBatchWindowMenuItems({
         <>
           <DropdownMenuItem onSelect={handleShowWindow} disabled={disabled}>
             <ArrowUpRight className="size-3.5" />
-            {t('sidebar.windowMenu.showWindow', 'Show Window')}
+            {t('sidebar.windowMenu.showWindow', 'Show window')}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={handleMoveBack} disabled={disabled}>
             <LogIn className="size-3.5 rotate-180" />
-            {t('sidebar.windowMenu.moveBackToMainWindow', 'Move Back to Main Window')}
+            {t('sidebar.windowMenu.moveBackToMainWindow', 'Move back to main window')}
           </DropdownMenuItem>
         </>
       ) : (

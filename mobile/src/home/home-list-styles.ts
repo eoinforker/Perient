@@ -39,7 +39,9 @@ export const homeListStylesSheet = themedStyleSheet((colors) => ({
   // A translucent wash: bgRaised matches sheetGroup in dark, so it would not show.
   rowPressed: { backgroundColor: colors.translucentFill },
   rowDisabled: { opacity: 0.45 },
+  // Above the next row, whose opaque background can round over a half-pixel line.
   separator: {
+    zIndex: 1,
     height: StyleSheet.hairlineWidth,
     backgroundColor: colors.separator,
     marginLeft: HOME_ROW_TEXT_INSET

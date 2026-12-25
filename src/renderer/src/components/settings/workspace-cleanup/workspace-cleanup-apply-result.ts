@@ -46,7 +46,7 @@ export function workspaceCleanupApplyResultCopy(
       title: t('workspaceCleanup.setup.unknownTitle', 'Cleanup may still be running'),
       description: t(
         'workspaceCleanup.setup.unknownDescription',
-        'Check Workspace Cleanup in Settings for what was deleted.'
+        'Check Workspace cleanup in Settings for what was deleted.'
       )
     }
   }

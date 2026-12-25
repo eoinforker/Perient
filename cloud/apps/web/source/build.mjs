@@ -348,24 +348,100 @@ ${[['Get the code', 'git clone https://github.com/eoinforker/ceruden.git'], ['Go
     </main>
 `
 })) }
+const planChoice = '<label><span>Plan</span><select name="plan"><option value="cloud">Cloud, $15 a month</option><option value="pro">Pro, $39 a month</option><option value="team">Team, $45 a person</option></select></label>'
+const listForm = (to, label, choosesPlan = false) => `<form class="join" method="post" action="${to}"><label><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required /></label>${choosesPlan ? planChoice : ''}<label class="join-extra" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label><button class="btn btn-cream" type="submit">${label}</button></form>`
+const PLAN_NAMES = ['Free', 'Cloud', 'Pro', 'Team']
+const YES = '<span class="yes" role="img" aria-label="Yes">✓</span>'
+const NO = '<span class="no" role="img" aria-label="No">–</span>'
+const every = (value) => PLAN_NAMES.map(() => value)
+const COMPARE = [
+  ['Agents', [
+    ['Agents at once', ['No limit', ...Array(3).fill('No limit')]],
+    ['Claude Code, Codex and the rest', every(YES)],
+    ['Your own AI plan or key, nothing added', every(YES)],
+    ['Bots with memory', every(YES)],
+    ['Schedules', every('No limit')],
+    ['Projects', every('No limit')]
+  ]],
+  ['Where agents run', [
+    ['Your own computer', every(YES)],
+    ['Your own server or cloud account', every(YES)],
+    ['Computers we run for you', [NO, YES, YES, YES]]
+  ]],
+  ['Cloud computers', [
+    ['On at once', [NO, '5', '10', '10 each']],
+    ['Biggest size', [NO, ...Array(3).fill('8 cores, 16 GB')]],
+    ['Kept asleep, ready to wake', [NO, '10', '25', '25 each']],
+    ['Hours a month on 2 cores, 4 GB', [NO, '400', '1,200', '1,000 each']],
+    ['Hours a month on 4 cores, 8 GB', [NO, '200', '600', '500 each']],
+    ['Hours a month on 8 cores, 16 GB', [NO, '100', '300', '250 each']],
+    ['When hours run out', [NO, ...Array(3).fill('Pauses')]]
+  ]],
+  ['Shipping', [
+    ['GitHub, GitLab, Linear and Jira', every(YES)],
+    ['Review, checks and pull requests', every(YES)],
+    ['Built-in browser', every(YES)],
+    ['iPhone and Android simulators on your computer', every(YES)],
+    ['Phone app', every(YES)],
+    ['Plugins', every(YES)]
+  ]],
+  ['Safety', [
+    ['Ask before risky actions', every(YES)],
+    ['Open source, MIT licensed', every(YES)],
+    ['Use at work', every(YES)]
+  ]],
+  ['Billing', [
+    ['Price', ['$0', '$15 a month', '$39 a month', '$45 a person']],
+    ['One bill for everyone', [NO, NO, NO, YES]]
+  ]]
+]
+const compareTable = `<table class="vs"><caption>Compare every plan.</caption><thead><tr><th scope="col">Feature</th>${PLAN_NAMES.map((name) => `<th scope="col">${name}</th>`).join('')}</tr></thead>${COMPARE.map(([group, rows]) => `<tbody><tr class="vs-group"><th scope="colgroup" colspan="5">${group}</th></tr>${rows.map(([name, cells]) => `<tr><th scope="row">${name}</th>${cells.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}</table>`
+const peek = (ids) => `<div class="peek">${ids.map((id) => `<img src="/assets/mascots/${id}.webp" width="512" height="512" alt="" />`).join('')}</div>`
+const planCard = ({ name, price, unit, line, points, button, friends }) => `<section class="tier tier-${name.toLowerCase()}"><div class="tier-top"><h2>${name}</h2><strong>${price}</strong><span>${unit}</span>${peek(friends)}</div><p>${line}</p><ul>${points.map((point) => `<li>${point}</li>`).join('')}</ul>${button}</section>`
+const joinButton = '<a class="btn btn-line" href="#founding">Join the list</a>'
 write('pricing.html', page({
-  title: 'Pricing | Ceruden', description: 'Ceruden is free on your computer and free with your own server or cloud. Optional turnkey Ceruden Cloud starts with $5 in free compute credits.', path: '/pricing', current: '/pricing', css: ['plugins/plugins.css'],
+  title: 'Pricing | Ceruden', description: 'Ceruden is free on your computer and free with your own server or cloud. Ceruden Cloud will start at $15 a month, and the founding list is open.', path: '/pricing', current: '/pricing', css: ['plugins/plugins.css'],
   body: `    <main id="main" class="wrap cost">
-      <header class="p-top"><h1><span class="line"><span>Free on your machines.</span></span> <span class="line"><span>Cloud when you want it.</span></span></h1><p>No seats, no account and no limit on agents when you run locally or bring your own cloud. Want hosted machines with zero setup? Start on Ceruden Cloud with $5 in free credits.</p></header>
-      <div class="plans">
-        <section class="plan plan-here"><h2>On your computer</h2><strong>$0</strong><p>Mac, Windows or Linux. Open a repo and go.</p><ul><li>As many agents and workspaces as your computer can run</li><li>Bots, memory, schedules and templates</li><li>Diff review, built-in browser and pull requests</li><li>Phone app with encrypted Wi-Fi, Tailscale and relay</li><li>Stays awake while agents work, resumes after restarts</li><li>Every plugin</li></ul><a class="btn btn-cream" href="/download">Get Ceruden</a></section>
-        <section class="plan"><h2>Ceruden Cloud</h2><strong>$5<span>free credits</span></strong><p>Turnkey cloud computers. Sign in with GitHub and run in seconds — no API keys or servers to manage.</p><ul><li>~50 hrs included (~$0.10/hr for 4 vCPU, 8 GB)</li><li>Prepaid top-ups from $10, or Pro ($20/mo) and Team ($49/seat/mo)</li><li>Syncs your repo, GitHub login, MCP servers and skills</li><li>1-click live app previews and automatic idle sleep caps</li><li>Keeps working when your laptop is closed</li></ul><a class="btn btn-glass" href="/docs/cloud-computers">Set up Ceruden Cloud</a></section>
-        <section class="plan"><h2>Your own server or cloud</h2><strong>$0</strong><p>Bring your own box or cloud provider. You pay them directly and Ceruden adds nothing on top.</p><ul><li>Everything in the app, with no per-seat charge</li><li>InstaBox ($0 free tier), Boat, exe.dev and Cloudflare Sandbox</li><li>Self-hosted <code>ceru serve</code> with system service auto-start</li><li>Local MCP servers and skills hand off automatically</li><li>Reach it from your desktop or your phone</li></ul><a class="btn btn-glass" href="/docs/remote">Ways to run</a></section>
+      <header class="p-top"><h1><span class="line"><span>Free on your machines.</span></span> <span class="line"><span>Cloud when you want it.</span></span></h1><p>Run as many agents as your computer can handle, for nothing. Want them to keep going with your laptop shut? We’ll run the computer.</p></header>
+      <div class="tiers">
+        ${planCard({ name: 'Free', price: '$0', unit: 'forever', line: 'On your computer, or your own server or cloud.', points: ['<b>No limit</b> on agents or schedules', '<b>Every</b> feature and plugin', '<b>One free cloud computer</b> with your own InstaBox account'], button: '<a class="btn btn-ink" href="/download">Get Ceruden</a>', friends: ['B1'] })}
+        ${planCard({ name: 'Cloud', price: '$15', unit: 'a month', line: 'For work that carries on overnight.', points: ['<b>No limit</b> on agents or schedules', '<b>5</b> computers at once', 'Up to <b>8 cores, 16 GB</b> each', '<b>200</b> working hours'], button: joinButton, friends: ['I1'] })}
+        ${planCard({ name: 'Pro', price: '$39', unit: 'a month', line: 'For agents running most of the day.', points: ['<b>No limit</b> on agents or schedules', '<b>10</b> computers at once', 'Up to <b>8 cores, 16 GB</b> each', '<b>600</b> working hours'], button: joinButton, friends: ['P3'] })}
+        ${planCard({ name: 'Team', price: '$45', unit: 'a person, a month', line: 'For people building together.', points: ['<b>No limit</b> on agents or schedules', '<b>10</b> computers at once each', 'Up to <b>8 cores, 16 GB</b> each', '<b>500</b> working hours each'], button: joinButton, friends: ['N1', 'R3'] })}
       </div>
+      <section class="join-band" id="founding"><div><h2>Be first into Ceruden Cloud.</h2><p>Cloud, Pro and Team aren’t open yet. Join the founding list and we’ll email you when they are. No card and no charge.</p></div><div>${listForm('/founding', 'Join the founding list', true)}<small>We’ll only email you about Ceruden Cloud. <a href="/privacy">Privacy</a></small></div></section>
+      ${compareTable}
+      <section class="bill"><h2>How billing will work.</h2><ol>
+        <li><h3>You pay for the computer</h3><p>Your agents use the Claude or ChatGPT plan you already have, or your own key. We add nothing on top.</p></li>
+        <li><h3>Hours count while it’s on</h3><p>A computer goes to sleep half an hour after your agents finish. Asleep, it costs you no hours.</p></li>
+        <li><h3>You know the number</h3><p>Your plan says how many hours you get, not a percentage of an allowance you can’t see.</p></li>
+        <li><h3>The bill never grows</h3><p>When your hours run out, computers pause until next month or until you move up a plan.</p></li>
+      </ol></section>
       <section class="asks"><h2>Fair questions.</h2>
         <div><h3>What do I still pay for?</h3><p>Your agents. Claude Code, Codex and the rest use the plan or key you already have. We don’t resell them or add a fee.</p></div>
-        <div><h3>What does it cost a team?</h3><p>Nothing on your own machines, servers or cloud accounts — we don’t charge per person. If your team wants managed cloud computers with shared billing, Ceruden Cloud Team is $49/seat/mo with $50 in monthly compute credits.</p></div>
+        <div><h3>How many agents can I run at once?</h3><p>As many as the computer can handle. Several agents can share one cloud computer, each in its own copy of the project.</p></div>
+        <div><h3>What counts as a working hour?</h3><p>An hour with a 4-core, 8 GB computer switched on. A 2-core, 4 GB one counts half and an 8-core, 16 GB one counts double, so pick the size each job needs.</p></div>
+        <div><h3>Do I lose my work when it sleeps?</h3><p>No. Your files stay on the computer, and it wakes when you open the workspace. If you cancel, we keep them for 30 days so you can take them with you.</p></div>
+        <div><h3>Do I need the cloud at all?</h3><p>No. The free app does everything on your own computer. You can also bring your own server, or your own account with a cloud provider.</p></div>
+        <div><h3>Can I cancel?</h3><p>Anytime. Your plan runs to the end of the month you paid for, and the free app keeps working.</p></div>
         <div><h3>Can you take it away later?</h3><p>No. It’s <a href="${REPO}/blob/main/LICENSE" target="_blank" rel="noopener">MIT licensed</a>, so the version you have is yours to keep, change and share.</p></div>
-        <div><h3>How do you make money?</h3><p>Through optional Ceruden Cloud hosted computers for people who don’t want to run a server or manage cloud API keys. You never need it to use Ceruden, and you can switch to your own hardware or cloud anytime.</p></div>
+        <div><h3>How do you make money?</h3><p>We don’t yet. Ceruden Cloud is how we plan to: computers we run, for people who’d rather not look after their own.</p></div>
       </section>
     </main>
 `
 }))
+for (const [name, title, text, form] of [
+  ['founding-joined', 'You’re on the list.', 'We’ll email you when Ceruden Cloud is ready to try. Nothing to pay until then.', ''],
+  ['founding-left', 'You’re off the list.', 'Your email address has been deleted.', ''],
+  ['founding-leave', 'Leave the list.', 'Enter the email address you joined with and we’ll delete it.', listForm('/founding/leave', 'Delete my email')],
+  ['founding-retry', 'That didn’t go through.', 'Check the email address, wait a minute and try once more.', listForm('/founding', 'Join the founding list', true)]
+]) {
+  write(`${name}.html`, page({
+    title: `${title.replace(/\.$/, '')} | Ceruden`, description: text, path: `/${name}`, current: '', css: ['plugins/plugins.css'],
+    body: `    <main id="main" class="wrap cost list-page"><header class="p-top"><h1><span class="line"><span>${title}</span></span></h1><p>${text}</p>${form}${name === 'founding-joined' ? '<p><a href="/founding-leave">Changed your mind?</a></p>' : ''}<a class="btn btn-glass" href="/download">Get the free app</a></header></main>
+`
+  }))
+}
 for (const [name, title, description] of [
   ['privacy', 'Privacy', 'What Ceruden keeps on your computer, what it sends elsewhere, and how to turn it off.'],
   ['terms', 'Terms', 'What you can do with Ceruden, what you are responsible for, and what we don’t promise.']

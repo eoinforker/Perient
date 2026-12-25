@@ -30,7 +30,7 @@ export const DesktopWorktreeSettleButton = React.memo(function DesktopWorktreeSe
     <div
       data-desktop-triage-settle-wrap=""
       // The live ports button keeps its place at the row's edge.
-      className="pointer-events-none absolute right-2 group-has-[[data-worktree-card-ports]]/triage-row:right-8 top-1/2 z-10 -translate-y-1/2 opacity-0 transition-opacity duration-150 group-hover/triage-row:pointer-events-auto group-hover/triage-row:opacity-100 group-focus-within/triage-row:pointer-events-auto group-focus-within/triage-row:opacity-100 motion-reduce:transition-none"
+      className="pointer-events-none absolute right-2 group-has-[[data-worktree-card-ports]]/triage-row:right-8 top-1 z-10 opacity-0 transition-opacity duration-150 group-hover/triage-row:pointer-events-auto group-hover/triage-row:opacity-100 group-focus-within/triage-row:pointer-events-auto group-focus-within/triage-row:opacity-100 motion-reduce:transition-none"
     >
       <Button
         type="button"

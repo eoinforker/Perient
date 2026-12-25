@@ -16,7 +16,7 @@ import type { NativeChatPickerItem } from '../../../../../../src/shared/native-c
 import { localizeSkillUnavailableReason } from '../../../../../../src/shared/native-chat/input/composer/native-chat-reported-skill'
 import { useMobileTranslation } from '../../../../i18n/use-mobile-translation'
 import { isFolderPath } from '../../../../../../src/shared/quick-open/quick-open-folder-paths'
-import { radii, spacing, type, typography } from '../../../../theme/mobile-theme'
+import { layout, radii, spacing, type, typography } from '../../../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../../../theme/themed-styles'
 import { useMobileColors } from '../../../../theme/use-mobile-color-scheme'
 import { COMPOSER_MENU_MAX_HEIGHT } from './mobile-native-chat-composer-menu-size'
@@ -284,9 +284,9 @@ function MenuRow({
 const stylesSheet = themedStyleSheet((colors) => ({
   card: {
     flexShrink: 1,
-    marginHorizontal: 10,
+    marginHorizontal: layout.screenInset,
     marginBottom: spacing.sm,
-    paddingVertical: 6,
+    paddingVertical: spacing.xsm,
     borderRadius: radii.floating,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.composerBorder,
@@ -306,7 +306,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   row: {
     flexDirection: 'row',
-    gap: 10,
+    gap: spacing.md,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
     minHeight: 44
@@ -322,7 +322,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     opacity: 0.5
   },
   icon: {
-    marginTop: 2
+    marginTop: 1.5
   },
   body: {
     flex: 1,
@@ -332,7 +332,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
   nameLine: {
     flexDirection: 'row',
     alignItems: 'baseline',
-    gap: 6
+    gap: spacing.xsm
   },
   name: {
     flexShrink: 1,
@@ -340,7 +340,8 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   code: {
     fontFamily: typography.monoFamily,
-    fontSize: 13.5
+    fontSize: 14,
+    lineHeight: 19
   },
   memberName: {
     ...type.rowTitle
@@ -352,8 +353,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     fontSize: typography.metaSize
   },
   description: {
-    color: colors.textMuted,
-    fontSize: 12.5,
-    lineHeight: 17
+    ...type.meta,
+    color: colors.textMuted
   }
 }))

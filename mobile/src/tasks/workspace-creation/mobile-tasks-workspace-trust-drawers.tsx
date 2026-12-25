@@ -157,7 +157,7 @@ export function renderMobileTasksSetupTrustDrawer(model: ConnectionPresentationM
                   ? t('tasks.workspaceTrustDrawers.creating', 'Creating...')
                   : t('tasks.workspaceTrustDrawers.runSetupAndCreate', 'Run setup and create')
               }
-              leading={<Check size={16} color={colors.textPrimary} />}
+              leading={<Check size={18} color={colors.textPrimary} />}
               disabled={creatingKey === setupPrompt.item.key}
               onPress={() =>
                 void createWorkspace(
@@ -176,7 +176,7 @@ export function renderMobileTasksSetupTrustDrawer(model: ConnectionPresentationM
             <ListRow
               key="action-2"
               title={t('tasks.workspaceTrustDrawers.skipSetupAndCreate', 'Create without setup')}
-              leading={<X size={16} color={colors.textPrimary} />}
+              leading={<X size={18} color={colors.textPrimary} />}
               disabled={creatingKey === setupPrompt.item.key}
               onPress={() =>
                 void createWorkspace(

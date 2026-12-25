@@ -97,7 +97,7 @@ function renderHostHeaderVirtualRow(
       ref={ctx.measureVirtualRowElement}
       className={cn(
         'left-0 right-0 z-30 bg-worktree-sidebar',
-        hasHeaderTopSpacing && !isActiveStickyHost && 'pt-1',
+        hasHeaderTopSpacing && !isActiveStickyHost && 'pt-2',
         isActiveStickyHost ? 'sticky -top-px' : 'absolute top-0'
       )}
       {...getStickyHeaderRowProps(vItem, isActiveStickyHost, ctx.activeStickyRef.current.hostPush)}

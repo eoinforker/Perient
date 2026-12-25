@@ -354,7 +354,8 @@ export function MobileBotAddConnector(props: {
       )}
       <SettingsSection separatorInset={LIST_LEADING_INSET}>
         <ListRow
-          leading={<Plus size={18} color={colors.textMuted} />}
+          accent
+          leading={<Plus size={18} color={colors.accentBlue} />}
           title={t('bots.apps.addByUrl', 'Add by URL')}
           disabled={props.disabled}
           navigates

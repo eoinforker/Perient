@@ -55,11 +55,11 @@ export function FileExplorerBackgroundMenu({
       >
         <DropdownMenuItem onSelect={() => onStartNew('file', worktreePath, displayDepth)}>
           <FilePlus />
-          {t('auto.components.right.sidebar.FileExplorerBackgroundMenu.21fe46ed36', 'New File')}
+          {t('auto.components.right.sidebar.FileExplorerBackgroundMenu.21fe46ed36', 'New file')}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => onStartNew('folder', worktreePath, displayDepth)}>
           <FolderPlus />
-          {t('auto.components.right.sidebar.FileExplorerBackgroundMenu.3b5e2dcb8d', 'New Folder')}
+          {t('auto.components.right.sidebar.FileExplorerBackgroundMenu.3b5e2dcb8d', 'New folder')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

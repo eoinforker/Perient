@@ -8,6 +8,7 @@ const store = createEncryptedApiKeyFileStore({
 })
 
 export const saveBoatKey = store.save
+export const hasBoatKey = store.has
 export const clearBoatKey = store.clear
 export const boatKeyProtection = store.protection
 /** The key, or null when none is saved; throws when it's saved but can't be decrypted. */

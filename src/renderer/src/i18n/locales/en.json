@@ -323,7 +323,7 @@
       "keywordHide": "hide",
       "keywordHidden": "hidden",
       "keywordSidebar": "sidebar",
-      "hideFromSidebar": "Hide from Sidebar",
+      "hideFromSidebar": "Hide from sidebar",
       "sectionTitle": "Hidden projects ({{count}})",
       "allHidden": "Every project is hidden. Show one from Hidden projects below.",
       "undoGone": "{{name}} was removed from Ceruden.",
@@ -341,17 +341,17 @@
       "aggregateDone": "{{count}} done"
     },
     "windowMenu": {
-      "openInNewWindow": "Open in New Window",
-      "openCountInNewWindow_one": "Open {{count}} Workspace in New Window",
-      "openCountInNewWindow_other": "Open {{count}} Workspaces in New Window",
-      "openProjectInNewWindow": "Open Project in New Window",
-      "moveToWindow": "Move to Window",
-      "showWindow": "Show Window",
-      "mainWindow": "Main Window",
-      "moveBackToMainWindow": "Move Back to Main Window",
-      "moveCountBackToMainWindow": "Move {{count}} Back to Main Window",
-      "showHostWindow": "{{host}} (Show Window)",
-      "moveHostBackToMain": "{{host}} (Move Back to Main)",
+      "openInNewWindow": "Open in new window",
+      "openCountInNewWindow_one": "Open {{count}} workspace in new window",
+      "openCountInNewWindow_other": "Open {{count}} workspaces in new window",
+      "openProjectInNewWindow": "Open project in new window",
+      "moveToWindow": "Move to window",
+      "showWindow": "Show window",
+      "mainWindow": "Main window",
+      "moveBackToMainWindow": "Move back to main window",
+      "moveCountBackToMainWindow": "Move {{count}} back to main window",
+      "showHostWindow": "{{host}} (show window)",
+      "moveHostBackToMain": "{{host}} (move back to main)",
       "floatingTerminal": "Floating Terminal",
       "busy": "Workspace is already moving between windows.",
       "archived": "Archived workspaces cannot be opened in a new window.",
@@ -1272,7 +1272,7 @@
       "changedOnDisk": "Changed on disk",
       "editsKept": "Unsaved edits in {{value0}} are kept",
       "openTab": "Open Tab",
-      "paletteTitle": "Reload File from Disk",
+      "paletteTitle": "Reload file from disk",
       "paletteDescription": "Read the active file from disk and reload it if it changed.",
       "verbs": {
         "reloadFile": "reload file",
@@ -2690,7 +2690,7 @@
       "bots": "Bots",
       "skills": "Skills",
       "title": "Shared links",
-      "description": "Links you've published.",
+      "description": "Every bot and skill you share by link.",
       "keywordBots": "bots",
       "keywordSkills": "skills",
       "keywordShare": "share",
@@ -2936,7 +2936,7 @@
       },
       "empty": {
         "copied": "Copied {{count}} servers from {{host}}",
-        "title": "No MCP servers on {{host}}",
+        "title": "No MCP servers on {{host}} yet. Add one to give agents extra tools.",
         "copyFrom": "Copy from {{host}}",
         "copying": "Copying…",
         "copyNote": "Copies addresses and commands from {{host}}. Saved keys and sign-ins aren’t copied.",
@@ -3558,11 +3558,11 @@
       }
     },
     "projectGroup": {
-      "upgradedToMultiRepo": "Upgraded \"{{name}}\" to a Multi-Repo Project",
+      "upgradedToMultiRepo": "Upgraded \"{{name}}\" to a multi-repo project",
       "upgradeUnavailable": "This group has no local repositories to upgrade.",
       "upgradeBannerTitle": "Upgrade to Multi-Repo Project",
       "upgradeBannerDescription": "Convert this folder group into a single Multi-Repo Project with coordinated worktrees and unified Source Control. Your custom hooks and workspaces are preserved.",
-      "upgradeButton": "Upgrade to Multi-Repo Project",
+      "upgradeButton": "Upgrade to multi-repo project",
       "upgradedToMultiRepoSessionRekeyWarning": "Upgraded \"{{name}}\" to a Multi-Repo Project, but existing chats could not be re-linked yet. Restart Ceruden to finish linking them."
     },
     "experimental": {
@@ -3771,14 +3771,13 @@
       "automationItem": "Automation"
     },
     "linearIssue": {
-      "createLabel": "Create worktree from Linear issue {{value0}}: {{value1}}",
-      "pendingLabel": "Create worktree from Linear issue {{value0}}",
+      "createLabel": "Create workspace from Linear issue {{value0}}: {{value1}}",
+      "pendingLabel": "Create workspace from Linear issue {{value0}}",
       "loadingLabel": "Loading Linear issue {{value0}}",
-      "createHint": "Create worktree from Linear issue",
+      "createHint": "Create workspace from Linear issue",
       "loadingHint": "Loading Linear issue…"
     },
-    "renderCapOverflow": "{{value0}} more",
-    "seeMore": "See more",
+    "renderCapOverflow": "Show {{value0}} more",
     "filter": {
       "emptyTitle": "No results match the active filter",
       "emptySubtitle": "Clear the filter above, or widen it to more hosts and projects.",
@@ -3805,10 +3804,10 @@
     },
     "taskUrl": {
       "loadingHint": "Loading {{value0}}…",
-      "createHint": "Create worktree from {{value0}}",
-      "createGithub": "Create worktree from {{kindLabel}} {{repo}}#{{number}}",
-      "createGitlab": "Create worktree from {{kindLabel}} {{project}}{{identifier}}",
-      "createJira": "Create worktree from Jira issue {{issueKey}}",
+      "createHint": "Create workspace from {{value0}}",
+      "createGithub": "Create workspace from {{kindLabel}} {{repo}}#{{number}}",
+      "createGitlab": "Create workspace from {{kindLabel}} {{project}}{{identifier}}",
+      "createJira": "Create workspace from Jira issue {{issueKey}}",
       "githubPr": "GitHub pull request",
       "gitlabMr": "GitLab merge request"
     },
@@ -3824,7 +3823,8 @@
     "taskSearchFailed": "Some task sources could not be searched",
     "taskSearchRetry": "Retry",
     "noMatches": "No matches",
-    "loadingResults": "Loading search results"
+    "loadingResults": "Loading search results",
+    "placeholder": "Search chats, workspaces and settings"
   },
   "auto": {
     "App": {
@@ -3849,7 +3849,7 @@
       "8504ddf267": "The app is still running. Retry the shell or use the menu to report the crash details.",
       "df1d56bf87": "The workspace shell hit an error.",
       "9e0b441a91": "Toggle right sidebar",
-      "e81217c1b7": "Hide App Name",
+      "e81217c1b7": "Hide app name",
       "5096cbbc86": "Ceruden",
       "8b0b8eb54f": "Application menu",
       "caea5b51b9": "Restart now",
@@ -5026,9 +5026,9 @@
         "unresolvedTerminalWorktreeOwner": "Terminal creation is unavailable because the worktree owner could not be resolved"
       },
       "useSettingsNavigationMetadata": {
-        "4a728cd56b": "New features that are still taking shape. Give them a try.",
+        "4a728cd56b": "New features that may still change.",
         "225071c560": "Experimental",
-        "e338c507c1": "Low-level compatibility settings for troubleshooting.",
+        "e338c507c1": "Compatibility and network settings for when something isn't working.",
         "580a04cd81": "Advanced",
         "8400cfe1c1": "Anonymous usage data and telemetry controls.",
         "3618579df6": "Privacy & Telemetry",
@@ -5046,26 +5046,26 @@
         "94295ebfb3": "Shortcuts",
         "7682607591": "Native desktop notifications for agent and terminal events.",
         "2eece16ad1": "Notifications",
-        "1f452cbd4c": "Selection and editing behavior.",
+        "1f452cbd4c": "How selecting and pasting text works.",
         "0c6ee88a5f": "Input & Editing",
         "b11a5a48a2": "Theme, zoom, app and terminal appearance, sidebars, and status bar.",
         "93d88d20bf": "Appearance",
-        "2d0659f6f0": "Global terminal, browser, and markdown tabs.",
+        "2d0659f6f0": "A panel of terminal, browser and Markdown tabs that stays with you in every workspace.",
         "65b19f5bde": "Floating Workspace",
-        "3d65d3f1b9": "Configure mobile emulator support for Ceruden and coding agents.",
+        "3d65d3f1b9": "Let agents open and control a phone emulator.",
         "1e761cff2b": "Mobile Emulator",
-        "e815fd01bd": "Home page, link routing, and session cookies.",
+        "e815fd01bd": "Home page, links, saved logins and agent access.",
         "8c197f74a1": "Browser",
-        "42ae40842f": "Saved terminal commands, scoped globally or per project.",
+        "42ae40842f": "Saved terminal commands, for every project or just one.",
         "3fc3db144f": "Quick Commands",
-        "c33bfd664c": "Shells, renderer, sessions, and terminal behavior.",
+        "c33bfd664c": "Shell, scrolling, clipboard and running sessions.",
         "a9fb10afca": "Terminal",
         "85f4fd7710": "Task Sources",
-        "ab4b21b58e": "Branch naming, base refs, and Git AI Author.",
+        "ab4b21b58e": "Branch names, pull requests and AI help with commits.",
         "09607cb0fe": "Git & Source Control",
-        "33a5e1d597": "Connect GitHub, GitLab, Linear, and source-hosting services.",
+        "33a5e1d597": "Connect GitHub, GitLab, Linear and other services.",
         "2b043783ef": "Integrations",
-        "2cd4ea75da": "Workspace defaults, app setup, and maintenance.",
+        "2cd4ea75da": "Updates, workspaces, tabs and confirmations.",
         "13241992bd": "General",
         "724c440e72": "getting started",
         "0505d0df29": "get started with Ceruden",
@@ -5077,7 +5077,7 @@
         "6a50cdcd7c": "Voice",
         "0059bd17f3": "Enable agents to control any app on your computer.",
         "b35e92364b": "Computer Use",
-        "cd50cec5d7": "Coordinate multiple coding agents through Ceruden.",
+        "cd50cec5d7": "Let one agent hand work to others and follow it through.",
         "58a868e8e4": "Orchestration",
         "f70ac54d38": "AI provider accounts",
         "4121f7a0a2": "Manage AI agents, set a default, and customize commands.",
@@ -5097,11 +5097,11 @@
         "linearDescription": "How Linear works in Ceruden, setup checklist, agent skill, and example prompts.",
         "pluginsTitle": "Plugins",
         "pluginsDescription": "Install and manage Ceruden plugins.",
-        "tasksDescription": "Connect providers, install the Linear skill, and choose what appears in Tasks.",
+        "tasksDescription": "Choose which services appear in Tasks.",
         "artifactsTitle": "Artifacts",
         "artifactsDescription": "Share HTML and Markdown files with your team and manage their public links.",
         "automationsTitle": "Automations",
-        "automationsDescription": "Schedule agent work and choose whether Automations appears in the sidebar.",
+        "automationsDescription": "Run agents on a schedule.",
         "shareSkillsTitle": "Share Skills",
         "shareSkillsDescription": "Share your skills with an unlisted link. Anyone who has it can install them."
       },
@@ -5597,7 +5597,7 @@
         "f0470c7383": "Advanced",
         "ba64270bdb": "Configure agents",
         "ab63f25397": "Open agent settings",
-        "0c5d6a479c": "[Optional]",
+        "0c5d6a479c": "(optional)",
         "dccd26d4e4": "Choose project",
         "d6b0a96f32": "Add project",
         "969a8bff66": "Project",
@@ -5607,7 +5607,7 @@
         "803b7fe72f": "Checking setup configuration...",
         "92e34f0311": "local settings",
         "326a578923": "ceruden.yaml + local",
-        "ac3748dcda": "Create From",
+        "ac3748dcda": "Create from",
         "f660aa1454": "Connecting",
         "runOn": "Run on",
         "addProjectBeforeWorkspace": "Add a project before creating a workspace.",
@@ -5639,7 +5639,7 @@
         "addHost": "Add host",
         "addSshHost": "Add SSH host",
         "addSshHostHint": "Connect over SSH",
-        "addRemoteCerudenServer": "Add Remote Ceruden Server",
+        "addRemoteCerudenServer": "Add remote Ceruden server",
         "addRemoteCerudenServerHint": "Ceruden on another computer",
         "hostConnectionFailed": "Connection failed",
         "connect": "Connect",
@@ -5675,7 +5675,6 @@
         "unsavedPresetCreateHint": "Unsaved preset changes. Save or cancel in Advanced to create."
       },
       "NewWorkspaceComposerModal": {
-        "createWorktree": "Create worktree",
         "createWorkspace": "Create workspace"
       },
       "PullRequestConfirmation": {
@@ -5974,7 +5973,6 @@
         "dfc0c79bd8": "Issues",
         "8a07f21e76": "Health",
         "851017590d": "Add Linear access",
-        "228b25028f": "Browse and start work on your assigned Linear issues directly from here.",
         "6d56559467": "Connect your Linear account",
         "linearLoginUnreadableTitle": "Reconnect Linear",
         "linearLoginUnreadableBody": "Unable to read saved Linear login. Reconnect it in Settings.",
@@ -5984,7 +5982,6 @@
         "63b2abd3aa": "Jira issues",
         "e7115334aa": "Hide Jira",
         "83bce6be5c": "Connect Jira",
-        "b518ae6307": "Browse, edit, create, and start work from Jira issues directly from here.",
         "a150c59da7": "Connect your Jira site",
         "bcdc1330b2": "Open in GitLab",
         "00b7ffb952": "Type / State",
@@ -6023,7 +6020,6 @@
         "d09b7631b7": "Failed to switch Jira site.",
         "8029e2bd4d": "Select one Linear team to open in Linear",
         "609532fae7": "Failed to save default task source.",
-        "4826fd1ad8": "Close · Esc",
         "1a06219d5c": "Close tasks",
         "3f594861a5": "Failed to save team selection.",
         "d0d570b306": "Failed to switch Linear workspace.",
@@ -6224,19 +6220,18 @@
         "gitlabSearchMrs": "Search GitLab merge requests"
       },
       "Terminal": {
-        "73768427cf": "Close",
         "f82e9f02df": "Cancel",
-        "93c2e9d845": "There is running work in chats or terminals. Close the window anyway?",
-        "b7c1f0a934": "A remote host could not be reached, so Ceruden cannot tell whether work is still running there. Close the window anyway?",
-        "2fa9c69ff3": "Close Window?",
+        "93c2e9d845": "There is running work in chats or terminals. Closing the window may stop it.",
+        "b7c1f0a934": "A remote host could not be reached, so Ceruden cannot tell whether work is still running there. Closing the window may stop it.",
+        "2fa9c69ff3": "Close window?",
         "cd51e28d8b": "Save",
-        "0037b21794": "Don't Save",
-        "21295c6b8c": "Unsaved Changes",
+        "0037b21794": "Don't save",
+        "21295c6b8c": "Save changes?",
         "5c1d2a32bb": "Loading editor...",
         "37da0d736f": "New Browser Tab",
         "a2a279b32a": "Save timed out or failed. Fix errors before closing.",
         "46e08bc5c8": "This file has unsaved changes.",
-        "61ed600d29": "\"{{value0}}\" has unsaved changes. Do you want to save before closing?",
+        "61ed600d29": "\"{{value0}}\" has unsaved changes. Closing without saving loses them.",
         "5b2c1a9e44": "No agent CLI detected. Install one or pick a default agent in Settings.",
         "quitSnapshotSaveFailed": "Quit canceled: the session snapshot could not be saved ({{value0}}).",
         "reloadSnapshotSaveFailed": "Reload canceled: the session snapshot could not be saved ({{value0}}).",
@@ -6252,7 +6247,7 @@
         "10e039b591": "No results"
       },
       "UpdateCard": {
-        "68b235d264": "Restart to Update",
+        "68b235d264": "Restart to update",
         "6714206e5a": "Ceruden v{{value0}} is downloaded. Restart when you're ready.",
         "93794ea932": "Ceruden v{{value0}} is downloading.",
         "8acbdd3961": "Minimize to status bar",
@@ -6321,41 +6316,40 @@
         "66b5a67bee": "Esc",
         "45def60329": "Open",
         "f65d992a11": "Enter",
-        "c5081f2814": "Current Worktree",
-        "52404f8096": "Current Tab",
+        "52404f8096": "Current tab",
         "739bda980c": "primary",
         "556e7232ca": "Current",
-        "4ee378034d": "Jump to...",
-        "f7fda8d562": "Create a worktree or open a tab in Ceruden to get started.",
-        "1628fd7dfa": "No active worktrees, settings, actions, or open tabs",
-        "b781ae05e3": "Type to search worktrees, settings, tabs, and actions.",
-        "f60f8730be": "No other worktrees to switch to",
+        "4ee378034d": "Search",
+        "f7fda8d562": "Create a workspace or open a tab to get started.",
+        "1628fd7dfa": "No active workspaces, settings, actions, or open tabs",
+        "b781ae05e3": "Type to search workspaces, settings, tabs, and actions.",
+        "f60f8730be": "No other workspaces to switch to",
         "2c38630a01": "Workspace no longer exists",
         "7726ce9970": "Mobile emulator tab no longer exists",
         "d7d496a451": "Browser page no longer exists",
-        "50a1d11d5b": "Open Tabs",
-        "088d66d980": "Actions & Settings",
+        "50a1d11d5b": "Open tabs",
+        "088d66d980": "Actions and settings",
         "34c8fbb46e": "SSH remote",
         "63c2be1914": "SSH disconnected",
-        "95be6587d3": "Create worktree \"{{value0}}\"",
+        "95be6587d3": "Create workspace \"{{value0}}\"",
         "worktreesHeader": "Workspaces",
-        "recentWorktreesHeader": "Recent Workspaces",
+        "recentWorktreesHeader": "Recent workspaces",
         "settingsBadge": "Settings",
         "actionBadge": "Action",
         "paletteHostBadge": "Host: {{value0}}",
         "workspaceTabMissing": "Tab no longer exists",
-        "projectsGroupsHeader": "Projects & Groups",
+        "projectsGroupsHeader": "Projects and groups",
         "projectBadge": "Project",
         "repoGroupBadge": "Repo group",
         "pluginCommandFailed": "Could not run the plugin command.",
-        "recentChatsTerminalsHeader": "Recent Chats & Terminals",
+        "recentChatsTerminalsHeader": "Recent chats and terminals",
         "2770f02910": "Search chats, terminals, workspaces, tasks, settings, and actions",
         "lastActiveTime": "Last active {{value0}} ago",
         "resultsFound_one": "{{count}} result found.",
         "resultsFound_other": "{{count}} results found.",
         "itemsAvailable_one": "{{count}} item available.",
         "itemsAvailable_other": "{{count}} items available.",
-        "createActionAvailable": "Create worktree action available."
+        "createActionAvailable": "Create workspace action available."
       },
       "github": {
         "pr": {
@@ -6634,7 +6628,7 @@
                 "34973d4695": "GitHub API budget is unavailable.",
                 "d12d3d6f33": "Refresh GitHub API budget",
                 "d5e5de9070": "Ceruden uses REST, Search, and GraphQL through the GitHub CLI.",
-                "58c5f88216": "GitHub API Budget",
+                "58c5f88216": "GitHub API budget",
                 "01f7323e58": "GraphQL API",
                 "1daf0f22a9": "GraphQL",
                 "1f2f28a4de": "Search API",
@@ -6816,11 +6810,6 @@
         }
       },
       "workspace": {
-        "space": {
-          "WorkspaceSpacePage": {
-            "ecf72fdc3b": "Back"
-          }
-        },
         "cleanup": {
           "WorkspaceCleanupDialog": {
             "bbb1ab6a6f": "Select {{value0}}",
@@ -6921,8 +6910,8 @@
               "ec8f081919": "Action",
               "ed04233b3e": "Saved items appear in the tab bar menu for one-click run.",
               "dc921c17ee": "Prompt",
-              "5b3f634a55": "Add Quick Command",
-              "f9b184fc16": "Edit Quick Command",
+              "5b3f634a55": "Add quick command",
+              "f9b184fc16": "Edit quick command",
               "command_label": "Command",
               "agent_toolbar_hint": "Supports /goal, skills, paths",
               "agent_footer_hint": "Multi-line prompts are fine, keep them focused.",
@@ -6973,33 +6962,33 @@
             "0c8a8629b1": "The fork appears as its own workspace, not as a nested child. The new agent receives a bounded transcript as an editable draft.",
             "620461df22": "Top-level fork",
             "619b5a35d2": "Create a top-level workspace fork and start a fresh agent tab with captured context.",
-            "64e292e8e3": "Fork Agent Session",
+            "64e292e8e3": "Fork agent session",
             "9d25de2920": "Create fork",
             "2b10412cfc": "Creating..."
           },
           "TerminalContextMenu": {
-            "b4cdd9314e": "Clear Screen",
-            "resetTerminal": "Reset Terminal",
-            "8c17d6786d": "Close Pane",
-            "copyTerminalId": "Copy Terminal ID",
-            "2cf85a6a55": "Copy Pane ID",
-            "39809d152f": "Set Title…",
-            "clearPaneTitle": "Clear Pane Title",
-            "06c2b0f043": "Equalize Pane Sizes",
-            "98bccf4fa2": "Split Terminal Down",
-            "20e565d865": "Split Terminal Right",
-            "8a7ddb8b8a": "Fork Agent Session…",
-            "0a82b0608c": "Add Quick Command…",
+            "b4cdd9314e": "Clear screen",
+            "resetTerminal": "Reset terminal",
+            "8c17d6786d": "Close pane",
+            "copyTerminalId": "Copy terminal ID",
+            "2cf85a6a55": "Copy pane ID",
+            "39809d152f": "Set title…",
+            "clearPaneTitle": "Clear pane title",
+            "06c2b0f043": "Equalize pane sizes",
+            "98bccf4fa2": "Split terminal down",
+            "20e565d865": "Split terminal right",
+            "8a7ddb8b8a": "Fork agent session…",
+            "0a82b0608c": "Add quick command…",
             "9528a65ef8": "No quick commands",
             "3ce594a4a0": "Global",
-            "ec85df5914": "Quick Commands",
+            "ec85df5914": "Quick commands",
             "0a917b591a": "Paste",
             "f3eeb1de13": "Copy",
-            "selectAll": "Select All",
+            "selectAll": "Select all",
             "c2f0b72b8d": "Insert",
-            "925f49f210": "Expand Pane",
-            "df766809e0": "Collapse Pane",
-            "cff67afad1": "Copy Context",
+            "925f49f210": "Expand pane",
+            "df766809e0": "Collapse pane",
+            "cff67afad1": "Copy context",
             "15dd899676": "Add to {{value0}}…"
           },
           "TerminalErrorToast": {
@@ -7191,7 +7180,7 @@
           },
           "PinnedTabCloseDialog": {
             "6c190f295a": "Close pinned tab?",
-            "0d1963f4a6": "This tab is pinned. Are you sure you want to close it?",
+            "0d1963f4a6": "Closing it also unpins it.",
             "dont_ask_again": "Don't ask again for pinned tabs",
             "0b38ee2f86": "Cancel",
             "c337c9d75c": "Close",
@@ -7328,7 +7317,7 @@
         "group": {
           "TabGroupPanel": {
             "814fb04c43": "Loading editor...",
-            "9acaf92093": "Pane Actions",
+            "9acaf92093": "Pane actions",
             "addCommand": "Add command…",
             "addCommandOnHost": "Add command on {{value0}}…",
             "closePaneColumn": "Close split pane"
@@ -7362,14 +7351,14 @@
             "3da7445c84": "Rename file {{value0}}"
           },
           "EditorFileTabContextMenu": {
-            "52ce4f4605": "Copy Relative Path",
-            "5b85754786": "Copy Path",
-            "bfd5797ef4": "Open Markdown Preview",
-            "ba1369dd24": "Close All Editor Tabs",
+            "52ce4f4605": "Copy relative path",
+            "5b85754786": "Copy path",
+            "bfd5797ef4": "Open Markdown preview",
+            "ba1369dd24": "Close all editor tabs",
             "1ba8492c5b": "Close",
             "68cc610e7f": "Rename",
-            "fdd29eb669": "Pin Tab",
-            "8e9d603a09": "Unpin Tab"
+            "fdd29eb669": "Pin tab",
+            "8e9d603a09": "Unpin tab"
           },
           "QuickLaunchButton": {
             "348a04c1ad": "Agent settings…",
@@ -7407,8 +7396,8 @@
           },
           "SortableTabContextMenu": {
             "35e8892fd0": "Tab Color",
-            "2f697b3c31": "Change Title",
-            "8d16f9cd30": "Close Others",
+            "2f697b3c31": "Change title",
+            "8d16f9cd30": "Close others",
             "89359a36f7": "Close",
             "7703990447": "Gray",
             "845576bed1": "Teal",
@@ -7420,8 +7409,8 @@
             "c2d8b0991f": "Purple",
             "cb3eadefd2": "Blue",
             "20baa43c05": "None",
-            "60f958ec75": "Pin Tab",
-            "417722e9c2": "Unpin Tab",
+            "60f958ec75": "Pin tab",
+            "417722e9c2": "Unpin tab",
             "splitTerminalRight": "Split terminal right",
             "splitTerminalDown": "Split terminal down"
           },
@@ -7429,11 +7418,11 @@
             "b1a132357f": "New tab",
             "4f327c8b3d": "Open Markdown...",
             "3d5d6c960d": "New Markdown",
-            "fd2b42aaa3": "New Mobile Emulator",
-            "b426bb2615": "Go to Mobile Emulator",
-            "4833fb2cbe": "New Browser Tab",
-            "d364f3c8d4": "New Terminal",
-            "7c1313d237": "New Terminal:",
+            "fd2b42aaa3": "New mobile emulator",
+            "b426bb2615": "Go to mobile emulator",
+            "4833fb2cbe": "New browser tab",
+            "d364f3c8d4": "New terminal",
+            "7c1313d237": "New terminal:",
             "d1afac112b": "WSL",
             "efb33546ff": "Git Bash",
             "1a8af49530": "CMD Prompt",
@@ -7526,7 +7515,7 @@
             "left": "Left",
             "down": "Down",
             "up": "Up",
-            "moveToPaneColumn": "Move Tab to Split"
+            "moveToPaneColumn": "Move tab to split"
           },
           "EditorFileTabCloseButton": {
             "4655cf570e": "Close tab"
@@ -7639,7 +7628,7 @@
             "e9a5d3c2b1f0": "Kill {{value0}}?"
           },
           "SshStatusSegment": {
-            "3ad70e0365": "Manage Remote Hosts…",
+            "3ad70e0365": "Manage remote hosts…",
             "6e8a9a4242": "Remote Hosts",
             "fdc57e9970": "Remote host connection status",
             "59b553e2aa": "Disconnect",
@@ -7667,14 +7656,14 @@
           "StatusBar": {
             "9659e38343": "Ports",
             "d1e1a7a6bf": "Resource Manager",
-            "24ac89df1a": "Remote Hosts",
-            "5e59007df4": "Kimi Usage",
-            "8c86cd77b0": "OpenCode Go Usage",
-            "c1df0d67ec": "Gemini Usage",
-            "c0909c686e": "Codex Usage",
-            "3885eb74d8": "Claude Usage",
+            "24ac89df1a": "Remote hosts",
+            "5e59007df4": "Kimi usage",
+            "8c86cd77b0": "OpenCode Go usage",
+            "c1df0d67ec": "Gemini usage",
+            "c0909c686e": "Codex usage",
+            "3885eb74d8": "Claude usage",
             "c8857b40f7": "Refresh usage data",
-            "75ded02687": "Manage Accounts…",
+            "75ded02687": "Manage accounts…",
             "ff0fbe9311": "Active",
             "38b5647724": "Codex usage runtime",
             "ba55303942": "Open Codex details and account switcher",
@@ -7688,8 +7677,8 @@
             "59c6e7b4e0": "Visible sessions restart now. Others restart when their worktree becomes active.",
             "c676918adc": "System default",
             "3325d996cb": "Refresh rate limits",
-            "cd9d7b40ff": "Restart {{value0}} Sessions",
-            "6cd6650b4c": "Restart Session",
+            "cd9d7b40ff": "Restart {{value0}} sessions",
+            "6cd6650b4c": "Restart session",
             "25d8bbde69": "Using reset…",
             "e159fc1fd7": "Use reset",
             "retryReset": "Retry",
@@ -7701,9 +7690,9 @@
             "confirmHostReset": "This uses one Codex rate-limit reset credit for {{account}} on {{host}} and resets its current usage limit immediately.",
             "f077f586db": "Don't ask again",
             "c0e972d726": "Cancel",
-            "3bbf140864": "MiniMax Usage",
+            "3bbf140864": "MiniMax usage",
             "remoteServerLabel": "Remote server",
-            "grokUsageMenu": "Grok Usage",
+            "grokUsageMenu": "Grok usage",
             "floatingTerminalNewActivity": "{{label}}, new activity",
             "4fba7dc1e7": "{{value0}} bal",
             "4025a6f62f": "Unlimited",
@@ -7713,9 +7702,9 @@
             "codexSignInError": "Codex sign-in failed. Please try again.",
             "codexSignInSuccessOnRuntime": "Signed in to Codex on {{runtime}}",
             "codexSignInFailedOnRuntime": "Codex sign-in failed on {{runtime}}.",
-            "cursorUsageMenu": "Cursor Usage",
+            "cursorUsageMenu": "Cursor usage",
             "hiddenUsageProviders": "Also: {{value0}}",
-            "zcodeUsageMenu": "ZCode Usage",
+            "zcodeUsageMenu": "ZCode usage",
             "rateLimitResetsUnsupportedAntigravity_one": "{{count}} reset available · claim in Antigravity",
             "rateLimitResetsUnsupportedAntigravity_other": "{{count}} resets available · claim in Antigravity",
             "rateLimitResetsUnsupportedWsl_one": "{{count}} reset available · not in WSL yet",
@@ -7753,10 +7742,10 @@
             "staleCodexSessions_one": "{{count}} Codex session is still on the old account.",
             "staleCodexSessions_other": "{{count}} Codex sessions are still on the old account.",
             "windowWeeks": "{{value0}}wk",
-            "museUsageMenu": "Muse Usage",
-            "antigravityUsageMenu": "Antigravity Usage",
-            "deepseekUsageMenu": "DeepSeek Balance",
-            "copilotUsageMenu": "Copilot Usage",
+            "museUsageMenu": "Muse usage",
+            "antigravityUsageMenu": "Antigravity usage",
+            "deepseekUsageMenu": "DeepSeek balance",
+            "copilotUsageMenu": "Copilot usage",
             "resetMinuteSuffix": "m",
             "resetHourSuffix": "h",
             "resetDaySuffix": "d",
@@ -8138,8 +8127,8 @@
             "wslDefault": "WSL default"
           },
           "floatingWorkspace": {
-            "minimize": "Minimize Floating Workspace",
-            "show": "Show Floating Workspace"
+            "minimize": "Minimize floating workspace",
+            "show": "Show floating workspace"
           },
           "workspaceSpaceGitRefresh": {
             "ownerUnavailable": "Workspace owner is no longer available"
@@ -8412,7 +8401,7 @@
         },
         "StatsPane": {
           "42d3e0bdf7": "Usage analytics provider: {{value0}}",
-          "c79f073d4c": "Usage Analytics",
+          "c79f073d4c": "Usage analytics",
           "a58aba506f": "PRs created",
           "1c96f433e2": "Time agents worked",
           "9dbec9e675": "Agents spawned",
@@ -8437,7 +8426,7 @@
           "49405ccc8d": "Start tracking tokens",
           "ca6bc5fded": "Refresh",
           "e06d1baf5c": "Refresh usage overview",
-          "c760c481c5": "Usage Overview",
+          "c760c481c5": "Usage overview",
           "55c910f4f1": "- some model prices are unavailable",
           "enableMuse": "Enable Muse",
           "noLocalUsageYet": "No local Claude, Codex, OpenCode, or Muse usage found yet. The overview will populate after the next agent session writes token logs.",
@@ -8936,7 +8925,7 @@
           "deleteFailed": "Ceruden could not delete this from the Cloud.",
           "deleted": "Deleted from the Cloud",
           "moreActions": "More actions for {{name}}",
-          "deletePackage": "Delete from the Cloud"
+          "deletePackage": "Delete from the cloud"
         },
         "SkillSharedLinksView": {
           "loading": "Loading shared links…",
@@ -9097,7 +9086,7 @@
           }
         },
         "AddProjectFromFolderDialog": {
-          "7d1f51678c": "Add Project",
+          "7d1f51678c": "Add project",
           "7726a16374": "Cancel",
           "046751dbfb": "Add this folder as a separate Ceruden project."
         },
@@ -9300,7 +9289,7 @@
           "moreLocations_other": "+ {{count}} more locations"
         },
         "NonGitFolderDialog": {
-          "e52454b7f6": "Open as Folder",
+          "e52454b7f6": "Open as folder",
           "05b33a17a9": "Cancel",
           "8fba4b8cbb": "This folder isn't a Git repository. You'll have the editor, terminal, and search, but Git-based features won't be available.",
           "c49fb13492": "Failed to add folder on this host",
@@ -9369,7 +9358,7 @@
         },
         "ProjectGroupDeleteDialog": {
           "ca65b78f78": "Cancel",
-          "2c14ce677a": "Deleting...",
+          "2c14ce677a": "Deleting…",
           "0e0e6764af": "Contained projects",
           "55f75628c0": "Project folders on disk are not deleted.",
           "removeContainedProjects_one": "Remove {{count}} contained project",
@@ -9403,8 +9392,8 @@
           "homeFolder": "Home folder"
         },
         "SleepTwinWorkspaceDialog": {
-          "title": "Sleep Workspace",
-          "alsoSleeps": "Also sleeps the copy on {{hosts}}",
+          "title": "Sleep workspace?",
+          "alsoSleeps": "This also sleeps the copy on {{hosts}}.",
           "cancel": "Cancel",
           "confirm": "Sleep"
         },
@@ -9471,7 +9460,7 @@
           "8bf619e4cf": "Cancel",
           "d46ddd66fc": "What could we improve?",
           "d245c4ef6c": "GitHub issues",
-          "0eb643f07f": "Send Feedback",
+          "0eb643f07f": "Send feedback",
           "updateFirstTitle": "Update Ceruden first?",
           "updateFirstDescription": "New version {{version}} is out and may already fix this.",
           "sendAnyway": "Send anyway",
@@ -9534,12 +9523,12 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Restart Ceruden",
-          "29c56f30ee": "Check for Updates",
+          "29c56f30ee": "Check for updates",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Changelog",
           "cdc87f897e": "Docs",
-          "e565171a7c": "Keyboard Shortcuts",
-          "4cf5b868d7": "Send Feedback",
+          "e565171a7c": "Keyboard shortcuts",
+          "4cf5b868d7": "Send feedback",
           "a428c25998": "Settings",
           "4e8f5710d3": "Couldn't restart Ceruden.",
           "5161eef55d": "Restarting Ceruden…",
@@ -9655,7 +9644,6 @@
           "4c2eaa78cc": "Moving a linked workspace updates its Linear issue status when a matching workflow state exists."
         },
         "WorkspaceKanbanStatusLane": {
-          "8ad104642b": "Empty",
           "3611d1ae7f": "Resize workspace board columns",
           "2df01a03ff": "No matches",
           "newWorkspaceIn": "New workspace in {{status}}"
@@ -9754,44 +9742,44 @@
         },
         "WorktreeContextMenu": {
           "c39c37676a": "Create a group and move this project into it.",
-          "6664418e98": "New Project Group",
+          "6664418e98": "New project group",
           "e091caab15": "The project could not be found",
-          "579b1a8e61": "Remove from Parent",
-          "8d9cd19d09": "Open Parent Worktree",
+          "579b1a8e61": "Remove from parent",
+          "8d9cd19d09": "Open parent workspace",
           "d35dfeae58": "Remove from group",
           "76865d827f": "Move to group",
           "503ec0f8e6": "New group from project",
           "f4475537d8": "Delete",
-          "f5ac91531d": "Remove Project from Ceruden",
+          "f5ac91531d": "Remove project from Ceruden",
           "b42391d8bf": "Deleting…",
           "0918b35e4f": "Close all active panels in this workspace to free up memory and CPU.",
           "7d190f7d2b": "Close all active panels in the selected workspaces to free up memory and CPU.",
-          "84cdbb7e30": "Move to Status",
-          "56cde9e8e6": "Move Statuses To",
-          "f50603c6b2": "Mark Unread",
-          "8dacff1fe0": "Mark Read",
+          "84cdbb7e30": "Move to status",
+          "56cde9e8e6": "Move statuses to",
+          "f50603c6b2": "Mark unread",
+          "8dacff1fe0": "Mark read",
           "3baa7d6507": "Pin",
           "697d0f6e1b": "Unpin",
-          "250de158fd": "Remove Workspace",
+          "250de158fd": "Remove workspace",
           "changeParentWorkspace": "Change Parent Worktree...",
           "setParentWorkspace": "Set Parent Worktree...",
-          "newChildWorktree": "New Child Worktree...",
+          "newChildWorktree": "New child workspace…",
           "workspaceSection": "Workspace",
           "primaryDeleteDisabled": "Primary worktree: can't be deleted. Remove the project instead.",
-          "deleteWorktree": "Delete Worktree",
+          "deleteWorktree": "Delete workspace",
           "sleepWithDescendantsDescription": "Close active panels in this workspace and every nested descendant to free up memory and CPU.",
-          "sleepThisWorkspace": "This Workspace",
-          "sleepDescendantsOption": "With Descendants ({{value0}})",
-          "deleteWithDescendants": "Delete with Descendants…",
-          "editDetails": "Edit Details…",
+          "sleepThisWorkspace": "This workspace",
+          "sleepDescendantsOption": "With descendants ({{value0}})",
+          "deleteWithDescendants": "Delete with descendants…",
+          "editDetails": "Edit details…",
           "copySubmenu": "Copy",
           "copyPathOption": "Path",
-          "copyNameOption": "Worktree Name",
-          "lineageSubmenu": "Parent & Children",
-          "projectGroupSubmenu": "Project Group",
-          "muteNotifications": "Mute Notifications",
-          "unmuteNotifications": "Unmute Notifications",
-          "copyAutoNameError": "Auto-Name Error"
+          "copyNameOption": "Workspace name",
+          "lineageSubmenu": "Parent & children",
+          "projectGroupSubmenu": "Project group",
+          "muteNotifications": "Mute notifications",
+          "unmuteNotifications": "Unmute notifications",
+          "copyAutoNameError": "Auto-name error"
         },
         "WorktreeList": {
           "7a8b9c0d1e": "Update required",
@@ -9803,11 +9791,11 @@
           "f9dc6cc5d3": "Rename Project Group",
           "370c6a55dd": "Clear Filters",
           "b7acbf038b": "No workspaces found",
-          "c83968f87f": "Remove Project",
+          "c83968f87f": "Remove project",
           "64e55f7f01": "Remove from group",
           "4a08fb55f2": "Move to group",
           "cbfd565f83": "New group from project",
-          "e82d3589a1": "Change Project Icon",
+          "e82d3589a1": "Change project icon",
           "2cdffbc728": "Project settings",
           "2ef41bf9a7": "Project actions",
           "609633a9e6": "Project actions for {{value0}}",
@@ -10172,7 +10160,7 @@
           "modalInstallDescription": "Install the Linear skill for your agents."
         },
         "FolderWorkspaceComposerDialog": {
-          "title": "Create Folder Workspace",
+          "title": "New folder workspace",
           "create": "Create workspace"
         },
         "WorkspaceKanbanDrawer": {
@@ -10681,8 +10669,8 @@
         "AccountsPane": {
           "locationSaveFailed": "Account location could not be saved. Try again.",
           "dbb9626ed1": "Cancel",
-          "63843e37e2": "Remove Claude Account?",
-          "0d47394635": "Remove Codex Account?",
+          "63843e37e2": "Remove Claude account?",
+          "0d47394635": "Remove Codex account?",
           "ae3b21eb6c": "opencode.ai/workspace/wrk_…/go",
           "51c9104e13": "Find this in the URL after logging into opencode.ai (e.g.",
           "b398b834c9": "Clear",
@@ -11438,10 +11426,10 @@
           "prAutoRefreshDefault": "Automatic",
           "prAutoRefreshReduced": "Less often",
           "prAutoRefreshOff": "Manual",
-          "prAutoRefreshAbout": "About PR Updates",
+          "prAutoRefreshAbout": "About PR updates",
           "prAutoRefreshHintAutomatic": "Keeps pull requests and checks up to date.",
           "prAutoRefreshHintLessOften": "Checks GitHub less often. Useful if you hit GitHub rate limits.",
-          "prAutoRefreshTitle": "PR Updates",
+          "prAutoRefreshTitle": "PR updates",
           "prAutoRefreshDescription": "How often Ceruden checks GitHub for pull request and CI changes.",
           "prAutoRefreshHintOff": "Updates when you push or click Refresh.",
           "prAutoRefreshUnsupportedHost": "Update Ceruden on {{host}} to change this",
@@ -11549,7 +11537,7 @@
           "8aec2f99a0": "Refresh emulator availability",
           "ae1612c58c": "Availability",
           "f9af91ea26": "Show New Mobile Emulator and let agents connect to the active emulator.",
-          "bc39d0f115": "Configure mobile emulator support for Ceruden and coding agents.",
+          "bc39d0f115": "Let agents open and control a phone emulator.",
           "a4f1c82d90": "Disabled",
           "b5e2d93e01": "Checking...",
           "c6f3ea4f12": "Ready",
@@ -12036,8 +12024,6 @@
           "serverAccessRevoked": "Access revoked",
           "pairedTwice": "Same server as {{value0}}, paired twice. Remove one so its projects can be edited.",
           "serverReplaced": "{{value0}} is not the Ceruden server this computer paired with: Ceruden connects to the host as a different SSH user, or its server was reinstalled. Open the ⋯ menu here and choose Forget…, then connect the SSH host to pair with its current server.",
-          "6f303a89a3": "Switch server",
-          "4ae8a4a381": "Remove server",
           "removeDefaultServerRowMenuDescription": "This server is the default host for new projects. Change the default from a server’s ⋯ menu before removing it. Existing host sessions are left alone.",
           "connectedNewProjectsRowMenuHint": "Connected to {{value0}}. To create new projects there by default, choose Open new projects here in its ⋯ menu.",
           "removeDefaultServerRowMenuBlocked": "This server is the default host for new projects. Change the default from a server’s ⋯ menu before removing it.",
@@ -12102,9 +12088,9 @@
           "unusedLinkExpires": "Unused link expires at {{time}}"
         },
         "Settings": {
-          "075341c763": "New features that are still taking shape. Give them a try.",
+          "075341c763": "New features that may still change.",
           "8b017f2506": "Experimental",
-          "499c1cd7f9": "Low-level compatibility settings for troubleshooting.",
+          "499c1cd7f9": "Compatibility and network settings for when something isn't working.",
           "1c87f8d024": "Advanced",
           "c1b43dc4e2": "Anonymous usage data and telemetry controls.",
           "9b83cc62c2": "macOS privacy access for terminal-launched developer tools.",
@@ -12117,25 +12103,25 @@
           "23bf7a1ad4": "Shortcuts",
           "7210ac09c4": "Native desktop notifications for agent activity and terminal events.",
           "9907545fa3": "Notifications",
-          "d0b7021d64": "Selection and editing behavior.",
+          "d0b7021d64": "How selecting and pasting text works.",
           "6d1a27e193": "Theme, zoom, app and terminal appearance, sidebars, and status bar.",
           "2b4474780a": "Appearance",
-          "3d9adfe6a5": "Global terminal, browser, and markdown tabs.",
-          "01f9d36292": "Configure mobile emulator support for Ceruden and coding agents.",
-          "ad9788036f": "Home page, link routing, and session cookies.",
+          "3d9adfe6a5": "A panel of terminal, browser and Markdown tabs that stays with you in every workspace.",
+          "01f9d36292": "Let agents open and control a phone emulator.",
+          "ad9788036f": "Home page, links, saved logins and agent access.",
           "c46215ea03": "Browser",
-          "6742c7932c": "Saved terminal commands, scoped globally or per project.",
-          "b79b5b31e9": "Shells, renderer, sessions, and terminal behavior.",
+          "6742c7932c": "Saved terminal commands, for every project or just one.",
+          "b79b5b31e9": "Shell, scrolling, clipboard and running sessions.",
           "3de4bbb841": "Terminal",
-          "cfa34f4465": "Branch naming, base refs, and Git AI Author.",
-          "b07041697f": "Connect GitHub, GitLab, Linear, and source-hosting services.",
+          "cfa34f4465": "Branch names, pull requests and AI help with commits.",
+          "b07041697f": "Connect GitHub, GitLab, Linear and other services.",
           "c9ca101a3b": "Integrations",
           "7807c11c4d": "General",
           "6855b0f77d": "Finish the core workflows that make Ceruden useful for parallel agent work.",
           "6d119427ef": "Onboarding checklist",
           "5063bb47a5": "Voice",
           "7118953f14": "Enable agents to control any app on your computer.",
-          "475980f53d": "Coordinate multiple coding agents through Ceruden.",
+          "475980f53d": "Let one agent hand work to others and follow it through.",
           "00c3a7950d": "Orchestration",
           "21f09426ea": "Ceruden uses your existing logins. Add accounts here to switch between them.",
           "ec1ba547f7": "Manage AI agents, set a default, and customize commands.",
@@ -12148,7 +12134,7 @@
           "devDescription": "Dev-only tools for exercising UI states.",
           "linearTitle": "Linear",
           "linearDescription": "How Linear works in Ceruden, setup checklist, agent skill, and example prompts.",
-          "tasksDescription": "Connect providers, install the Linear skill, and choose what appears in Tasks.",
+          "tasksDescription": "Choose which services appear in Tasks.",
           "remoteServersDescription": "Work on another machine from here.",
           "noSettingsFoundForQuery": "No settings found for \"{{value0}}\"",
           "045db77e21": "SSH hosts",
@@ -12308,9 +12294,9 @@
           "bec2c1318f": "Connect",
           "8a349e3fac": "Passphrase for {{value0}}",
           "cab3d5f5a5": "Password for {{value0}}",
-          "1f3dde805d": "SSH Key Passphrase",
-          "106bd57f4a": "SSH Password",
-          "a21f9e74c0": "SSH Verification",
+          "1f3dde805d": "SSH key passphrase",
+          "106bd57f4a": "SSH password",
+          "a21f9e74c0": "SSH verification",
           "981352fb42": "Complete the verification challenge for",
           "456516603b": "Enter response",
           "c624f64b86": "Continue"
@@ -13796,7 +13782,7 @@
               "2d67f708ce": "simulator",
               "c5eca29310": "ios simulator",
               "25159de808": "mobile emulator",
-              "9595354cff": "Configure mobile emulator support for Ceruden and coding agents.",
+              "9595354cff": "Let agents open and control a phone emulator.",
               "de556a0911": "Emulator availability",
               "b8c9f903eb": "Default emulator device",
               "0d6e7dba38": "Agent CLI control",
@@ -15648,7 +15634,7 @@
           "reviewStepDescription": "Inspect recent runs and continue the work whenever you need to.",
           "openAutomationsDescription": "Create schedules and inspect recent runs.",
           "title": "Automations",
-          "description": "Schedule agent work and choose whether Automations appears in the sidebar.",
+          "description": "Run agents on a schedule.",
           "keywordAutomations": "automations",
           "keywordSchedule": "schedule",
           "keywordAgent": "agent",
@@ -16088,10 +16074,10 @@
         },
         "keepServer": {
           "action": "Keep the server’s version…",
-          "title": "Keep the server’s version",
+          "title": "Keep the server’s version?",
           "description": "This host keeps using its Ceruden server as it is. What the older version of Ceruden added or changed here is not moved; it stays only in this computer’s saved settings until they are cleaned up.",
           "cancel": "Cancel",
-          "confirm": "Keep server version"
+          "confirm": "Keep version"
         },
         "moveAnyway": {
           "action": "Move anyway…",
@@ -16145,7 +16131,7 @@
         },
         "restartServer": {
           "action": "Restart Ceruden’s server…",
-          "title": "Restart Ceruden’s server",
+          "title": "Restart Ceruden’s server?",
           "description": "Close all terminals on this host first. Restarting the server over this connection would disconnect open sessions.",
           "cancel": "Cancel",
           "confirm": "Restart",
@@ -16320,7 +16306,7 @@
           "sharedLinks_one": "Shared · {{count}} link",
           "sharedLinks_other": "Shared · {{count}} links",
           "add": "Add",
-          "noServers": "No servers",
+          "noServers": "No servers yet. Add one to run agents on another machine that has Ceruden.",
           "makeLocalDefault": "Open new projects on this computer",
           "updateArrow": "→ {{version}}"
         },
@@ -17118,46 +17104,46 @@
             "79b1537dd3": "Select a workspace to browse files"
           },
           "FileExplorerBackgroundMenu": {
-            "3b5e2dcb8d": "New Folder",
-            "21fe46ed36": "New File"
+            "3b5e2dcb8d": "New folder",
+            "21fe46ed36": "New file"
           },
           "FileExplorerRow": {
             "addc01145f": "Delete",
             "fc747429bf": "Rename",
-            "0df0e5abac": "Find in Folder",
-            "d6a25618aa": "Collapse Folder",
-            "d87a4c42e1": "Open Markdown Preview",
+            "0df0e5abac": "Find in folder",
+            "d6a25618aa": "Collapse folder",
+            "d87a4c42e1": "Open Markdown preview",
             "c2112579f6": "Download",
-            "7ac885bd2f": "Download Folder",
-            "dd112c81d2": "Open in Ceruden Browser",
+            "7ac885bd2f": "Download folder",
+            "dd112c81d2": "Open in Ceruden browser",
             "1bb9be455c": "Add as Project...",
             "0fec99bfd7": "Duplicate",
-            "f61af83316": "New Folder",
-            "37c875d827": "New File",
+            "f61af83316": "New folder",
+            "37c875d827": "New file",
             "b3e288bf41": "Failed to download '{{value0}}'.",
             "1a3df04ae1": "Open",
             "bce4d4e44f": "Downloaded '{{value0}}'",
             "e26010014a": "Ignored by .gitignore",
             "a06551beee": "Enter",
-            "66a29dde82": "Copy Relative Path",
-            "42e10cbf57": "Copy Relative Paths",
-            "b5d436aa30": "Copy Path",
+            "66a29dde82": "Copy relative path",
+            "42e10cbf57": "Copy relative paths",
+            "b5d436aa30": "Copy path",
             "98a79948b3": "Copy",
             "b234ab25b4": "Could not copy the file to the clipboard",
-            "f9d7ca753d": "Copy Paths",
-            "e887fa4b2e": "Open in Terminal",
-            "1d8e182c32": "View File",
+            "f9d7ca753d": "Copy paths",
+            "e887fa4b2e": "Open in terminal",
+            "1d8e182c32": "View file",
             "clipboardStagingUnavailable": "Could not copy the file because Ceruden's temporary storage is unavailable",
             "revealInFinder": "Reveal in Finder",
             "openContainingFolder": "Open Containing Folder",
             "revealInFileExplorer": "Reveal in File Explorer"
           },
           "FileExplorerToolbar": {
-            "d238264654": "Show Git Ignored Files",
-            "78f133232c": "Show Dotfiles",
-            "31b4c3195d": "More Explorer Actions",
-            "d95e30fe28": "Refresh Explorer",
-            "6026b16950": "Collapse All",
+            "d238264654": "Show Git ignored files",
+            "78f133232c": "Show dotfiles",
+            "31b4c3195d": "More explorer actions",
+            "d95e30fe28": "Refresh explorer",
+            "6026b16950": "Collapse all",
             "openInApp": "Open in {{app}}"
           },
           "FileExplorerTreeStatus": {
@@ -17215,7 +17201,7 @@
             "b22b128b2a": "Open in Browser",
             "75aeea592f": "Open {{value0}} in Browser",
             "de349d4560": "opens {{value0}}",
-            "907eb53ed2": "Forward a Port",
+            "907eb53ed2": "Forward a port",
             "04efd3dad4": "Forward a port to access remote services on your local machine.",
             "1f0d2a24f9": "No forwarded ports",
             "36b1b2984a": "Detected",
@@ -17233,10 +17219,10 @@
             "729be0b4e5": "Kind",
             "0f1d8cd324": "Bind",
             "1c1c18cefc": "Address",
-            "f9528da632": "Stop Process",
-            "a223459512": "Show Details",
-            "bdac206faf": "Copy Details",
-            "792baeb7ed": "Copy Address",
+            "f9528da632": "Stop process",
+            "a223459512": "Show details",
+            "bdac206faf": "Copy details",
+            "792baeb7ed": "Copy address",
             "d41a8241ec": "Port",
             "a2a9fc6899": "No local ports detected",
             "f59c783b7a": "Port scan unavailable on {{value0}}: {{value1}}",
@@ -17250,7 +17236,7 @@
             "d7c83cfd24": "Saving...",
             "31e80cff2d": "Forward a remote port to your local machine.",
             "10360598a4": "Update the port forwarding configuration.",
-            "80206251c8": "Edit Port Forward",
+            "80206251c8": "Edit port forward",
             "3e13cb63ee": "Unknown",
             "472054d94c": "Port :{{value0}}",
             "d32820d3e2": "External",
@@ -17311,7 +17297,7 @@
             "59654650d3": "Clear notes for {{value0}}",
             "ac8cbe3bf5": "Hover over a line in the diff view and click the + to add a note.",
             "286dbda4d6": "Retry",
-            "476b77745b": "Change Base Ref",
+            "476b77745b": "Change base ref",
             "ed34038d0d": "Refresh branch compare",
             "a9bf7c171a": "Commit Failed",
             "011f9713fc": "Commit blocked",
@@ -17352,7 +17338,7 @@
             "901140f47d": "Review and edit the full command input before starting an agent.",
             "19652ddd76": "Resolve Conflicts With AI",
             "c9ad22888e": "Pick the branch compare target for this repository.",
-            "574d2f4413": "Clear Notes",
+            "574d2f4413": "Clear notes",
             "05bb8f4a48": "Cancel",
             "48db37cca9": "View all",
             "c05fe04839": "Pushes to the fork at {{value0}} (not origin)",
@@ -17734,7 +17720,9 @@
                   "rebase": "Rebase",
                   "merge": "Merge",
                   "cherryPick": "Cherry-pick"
-                }
+                },
+                "cancelledCount_one": "{{count}} cancelled",
+                "cancelledCount_other": "{{count}} cancelled"
               },
               "empty": {
                 "state": {
@@ -17930,7 +17918,7 @@
           "index": {
             "70893f017b": "Side",
             "7b415c39e9": "Top",
-            "864111caa2": "Activity Bar Position",
+            "864111caa2": "Activity bar position",
             "e8e2e4ce74": "Toggle right sidebar",
             "441733b630": "Ports",
             "83a10e3c44": "Checks",
@@ -18393,13 +18381,13 @@
             "dragToResume": "Drag to resume in a new tab",
             "resumeInNewTab": "Resume in New Tab",
             "toggleSessionDetails": "{{value0}} session details",
-            "copyResumeCommand": "Copy Resume Command",
-            "openLog": "Open Log",
-            "revealLog": "Reveal Log",
-            "openWorkingDirectory": "Open Working Directory",
-            "revealArtifactsFolder": "Reveal Artifacts Folder",
-            "copySessionId": "Copy Session ID",
-            "copyLogPath": "Copy Log Path",
+            "copyResumeCommand": "Copy resume command",
+            "openLog": "Open log",
+            "revealLog": "Reveal log",
+            "openWorkingDirectory": "Open working directory",
+            "revealArtifactsFolder": "Reveal artifacts folder",
+            "copySessionId": "Copy session ID",
+            "copyLogPath": "Copy log path",
             "messageCount": "{{value0}} msgs",
             "hideDetails": "Hide Details",
             "showDetails": "Show Details",
@@ -18410,8 +18398,8 @@
             "toolRole": "Tool",
             "systemRole": "System",
             "sessionRole": "Session",
-            "jumpToOriginalPane": "Jump to Original Pane",
-            "jumpToWorktree": "Jump to Worktree",
+            "jumpToOriginalPane": "Jump to original pane",
+            "jumpToWorktree": "Jump to workspace",
             "subagentCountSingular": "1 subagent",
             "subagentCountPlural": "{{value0}} subagents",
             "delete": "Delete",
@@ -18419,8 +18407,8 @@
             "deleteReasonHostUpdateRequired": "Update {{value0}} to delete its sessions from here.",
             "deleteReasonSyntheticPath": "This session can't be deleted from Ceruden.",
             "deleteReasonUnsupportedAgent": "{{value0}} sessions can't be deleted from Ceruden.",
-            "resumeInNewNativeChat": "Resume in New Chat",
-            "resumeInNewCli": "Resume in New Terminal",
+            "resumeInNewNativeChat": "Resume in new chat",
+            "resumeInNewCli": "Resume in new terminal",
             "resumeInNewCliTooltipFork": "Start a new terminal agent session with a copy of this conversation.",
             "resumeInNewCliTooltipChat": "This chat stays unchanged."
           },
@@ -18466,7 +18454,7 @@
             "archivedJumpUnavailable": "This session is in an archived worktree.",
             "noActiveWorktreeMatch": "No active worktree matches this session.",
             "noActiveWorktreeTarget": "No active worktree is available.",
-            "jumpToFolder": "Jump to Folder",
+            "jumpToFolder": "Jump to folder",
             "archivedFolderJumpUnavailable": "This session is in an archived folder.",
             "currentFolder": "Current folder",
             "archivedFolder": "Archived folder",
@@ -18538,7 +18526,7 @@
           },
           "activityBar": {
             "error": "Error",
-            "disablePlugin": "Disable Plugin",
+            "disablePlugin": "Disable plugin",
             "disableFailed": "Could not disable plugin."
           },
           "AiVaultSessionLimitMenu": {
@@ -18702,7 +18690,7 @@
           "lettersInput": "Up to 2 letters",
           "lettersPlaceholder": "1–2 letters",
           "useLetters": "Use “{{value0}}”",
-          "openSettings": "Open Settings",
+          "openSettings": "Open settings",
           "noIconFound": "No icon found",
           "githubAvatar": "GitHub avatar",
           "websiteIcon": "Website icon",
@@ -18972,7 +18960,6 @@
           "diagnosticsCopyFailed": "Failed to copy diagnostics"
         },
         "MobilePageToolbar": {
-          "ad2284a9e2": "Close · Esc",
           "9883b58693": "Close Ceruden Mobile",
           "fb5f28330e": "Show in sidebar",
           "c669abcf8f": "Hide from sidebar",
@@ -18981,52 +18968,14 @@
         },
         "PhoneCarousel": {
           "96d651cb87": "Terminal session",
-          "93217b41c1": "Worktree list",
           "89c7713645": "Ceruden Mobile home screen"
         },
         "slides": {
           "HomeSlide": {
             "a4c3f7b7aa": "Tasks",
-            "cf3f98fa3f": "Disconnected",
             "19c212e25e": "MacBook Pro",
-            "2f1a1d10c4": "Desktops",
-            "af761a0c0d": "Settings",
-            "5d94e8ddcc": "Ceruden",
-            "dc1f3f5535": "Jump back in",
-            "c2a0215163": "Waiting for input",
             "0c14dac908": "2m",
-            "609517273b": "Working",
-            "005afbad3d": "now",
-            "04a94cadee": "40 worktrees · 5 active",
-            "b5308d5e2c": "M1 Mini",
-            "aefd110ea5": "Pair a desktop",
-            "d08ee9c466": "New workspace",
-            "aa44b4a6b2": "Browse your issues and reviews",
-            "eda5c8d01b": "Automations",
-            "cd2ad5b641": "Schedule agent work and view runs"
-          },
-          "TerminalSlide": {
-            "0bb39f8fe6": "Send",
-            "69334b4b10": "Voice dictation",
-            "29f2d13839": "Type a command…",
-            "fa22927f13": "Paste",
-            "985373052e": "Switch to phone mode",
-            "606aa93192": "Files",
-            "94febb0976": "Source control",
-            "8d6516312d": "2 terminals · claude active",
-            "8fd998acd3": "Back"
-          },
-          "WorktreeListSlide": {
-            "357a519567": "Active",
-            "79a24ff530": "Pinned",
-            "22971156df": "Repo",
-            "17f9e0d226": "Recent",
-            "0e3e809a4b": "Filter",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "Back",
-            "previewAwaitingPermission": "awaiting permission · sudo apt install",
-            "previewInvestigatingQueue": "claude · investigating macOS notification queue…",
-            "previewRefactorMock": "claude · refactoring v3 mock to use real screens…"
+            "609517273b": "Working"
           }
         },
         "CustomNetworkAddressDialog": {
@@ -19126,7 +19075,7 @@
                 "a2d3d1fdde": "GitLab API budget is unavailable.",
                 "a2f68645ac": "Refresh GitLab API budget",
                 "2f9c16d6c3": "Ceruden uses REST through the GitLab CLI.",
-                "14e144f7a7": "GitLab API Budget",
+                "14e144f7a7": "GitLab API budget",
                 "0a891e8935": "REST API",
                 "953f7c6062": "This GitLab host did not return rate-limit headers.",
                 "resetUnknown": "unknown",
@@ -19139,9 +19088,9 @@
       "floating": {
         "terminal": {
           "FloatingTerminalIconContextMenu": {
-            "8e7d775287": "Hide Floating Workspace",
-            "763f5fa2c1": "Move to Floating Button",
-            "0ee79e0674": "Move to Status Bar",
+            "8e7d775287": "Hide floating workspace",
+            "763f5fa2c1": "Move to floating button",
+            "0ee79e0674": "Move to status bar",
             "a2fbd81c1b": "Reset position/size"
           },
           "FloatingTerminalOrchestrationDialog": {
@@ -19155,10 +19104,10 @@
           },
           "FloatingTerminalPanel": {
             "fc1042e92b": "Minimize",
-            "8b07759314": "New Browser",
-            "88ffb502e5": "Open Markdown Note",
-            "629528690b": "New Markdown Note",
-            "3215fc73e9": "New Terminal",
+            "8b07759314": "New browser",
+            "88ffb502e5": "Open Markdown note",
+            "629528690b": "New Markdown note",
+            "3215fc73e9": "New terminal",
             "bbc177f98f": "Enable",
             "adc281394d": "Dismiss",
             "8cf80db43b": "Set up the Ceruden CLI and agent skill so agents can coordinate through Ceruden.",
@@ -19353,8 +19302,8 @@
           "WorkbenchAnimatedVisual": {
             "633a91e358": "Thinking…",
             "932c4b3a97": ">",
-            "ca2cfbf188": "Split Terminal Down",
-            "e370fa8c2b": "Split Terminal Right",
+            "ca2cfbf188": "Split terminal down",
+            "e370fa8c2b": "Split terminal right",
             "b85eab49dd": "src/auth/session.ts",
             "99f5224f1e": "Edit",
             "0d93c298a7": "throw src/auth",
@@ -19592,7 +19541,7 @@
             "splitPrPrompt": "“Split this PR into two <term>worktrees</term> and create PRs for each.”"
           },
           "CmdJPaletteFeatureTipVisual": {
-            "ab94e16d44": "Create worktree \"{{value0}}\""
+            "ab94e16d44": "Create workspace \"{{value0}}\""
           },
           "CliSkillSetupPanel": {
             "title": "Skill setup",
@@ -19616,8 +19565,8 @@
                 "3eacedec93": "Let agents drive Ceruden with the Ceruden CLI",
                 "8d54d0ff53": "Enable agents to coordinate child worktrees and communicate between worktrees.",
                 "0080bc86eb": "Install CLI & Skills",
-                "9b58bc5d7a": "Jump to a worktree with <shortcut>",
-                "655fc3cb5a": "Search worktrees, switch tabs, tweak settings, or spin up a new worktree, all without leaving the keyboard.",
+                "9b58bc5d7a": "Jump to a workspace with <shortcut>",
+                "655fc3cb5a": "Find chats, workspaces and settings, or start a new workspace, without leaving the keyboard.",
                 "eb5e9e90ec": "Got it",
                 "5221facada": "Dictate into any pane",
                 "5d69275490": "Start voice dictation in any focused pane, then use the shortcut again to stop.",
@@ -19744,7 +19693,7 @@
           "39b6b9e4e4": "Committed"
         },
         "CombinedDiffViewer": {
-          "948a5fd6c8": "Clear Notes",
+          "948a5fd6c8": "Clear notes",
           "0f806a2ab1": "Cancel",
           "b6c3b84476": "Show file tree",
           "39f8007549": "Review conflicts",
@@ -19833,7 +19782,7 @@
         },
         "EditorContent": {
           "56dba34e1a": "(edit in source mode)",
-          "e4b074749d": "Front Matter",
+          "e4b074749d": "Front matter",
           "9640d1d3db": "Previewing the modified version of this diff. Switch to source mode to inspect changes.",
           "78541e254e": "Binary file changed",
           "c88c73a0d3": "Loading diff...",
@@ -19848,9 +19797,9 @@
           "6c4f1a8d2e": "Check details are unavailable."
         },
         "EditorPanelHeader": {
-          "4157f3cbf3": "Open Markdown Preview",
-          "269ce4842b": "Copy Relative Path",
-          "7c08a1f990": "Copy Path",
+          "4157f3cbf3": "Open Markdown preview",
+          "269ce4842b": "Copy relative path",
+          "7c08a1f990": "Copy path",
           "84cdc0794b": "Rename",
           "1bb1e226ec": "Rename file {{value0}}",
           "5447c4f68f": "Table of Contents",
@@ -19870,8 +19819,8 @@
         "EditorPanelMarkdownActionsMenu": {
           "3e0ce48c24": "Export as PDF",
           "561251019a": "More actions",
-          "1eef809708": "Word Wrap",
-          "4dedd55efa": "Show Whitespace"
+          "1eef809708": "Word wrap",
+          "4dedd55efa": "Show whitespace"
         },
         "EditorPanelShell": {
           "e2c4dec350": "Loading editor..."
@@ -19883,7 +19832,7 @@
           "4837f3f578": "Changes",
           "ac3bb87913": "Edit",
           "0d193dc03c": "Preview",
-          "aff15f94f5": "Rich Editor",
+          "aff15f94f5": "Rich editor",
           "4d6ccb7ba6": "Source",
           "bcaccaddf1": "Rich editor"
         },
@@ -19905,7 +19854,7 @@
           "859bf9fc21": "Run cell",
           "7f0d7077c6": "Cancel",
           "10ed04a685": "Notebook cells execute local Python on this machine from the notebook folder. Only run cells from files you trust.",
-          "9e06ae5d36": "Run Notebook Code?",
+          "9e06ae5d36": "Run notebook code?",
           "d6f37a640b": "Empty notebook",
           "15ec40a735": "Save notebook",
           "c1601b23b2": "Unable to render notebook",
@@ -20042,9 +19991,9 @@
           "largePasteTooLarge": "Paste is too large."
         },
         "MonacoGutterContextMenu": {
-          "7b57b1b468": "Copy Remote URL",
-          "2e0b1cdc05": "Copy Rel. Path to Line",
-          "4eaa991bde": "Copy Path to Line"
+          "7b57b1b468": "Copy remote URL",
+          "2e0b1cdc05": "Copy rel. path to line",
+          "4eaa991bde": "Copy path to line"
         },
         "NotesSendMenu": {
           "44dc5e60a6": "Send notes",
@@ -20382,7 +20331,7 @@
         },
         "ExternalFileChangeBanner": {
           "7c41e90d12": "This file changed on disk while you have unsaved edits. Overwrite replaces the newer disk content.",
-          "3fa2b8d417": "Reload from Disk",
+          "3fa2b8d417": "Reload from disk",
           "a95d02c644": "Keep My Edits",
           "overwrite": "Overwrite",
           "keepHint": "Keeps your version. Your next save replaces the version on disk.",
@@ -20588,7 +20537,7 @@
           "openSource": "Open Source"
         },
         "MarkdownDefaultViewContextMenu": {
-          "label": "Default Markdown View"
+          "label": "Default Markdown view"
         },
         "fileLoadError": {
           "fileNotFound": "ENOENT: no such file or directory, open {{path}}",
@@ -20902,17 +20851,17 @@
           "quick": {
             "actions": {
               "c884a6398e": "Create a saved terminal command.",
-              "a43ab56fc1": "Add Quick Command",
-              "54853d52a2": "Delete the current worktree.",
-              "9537b910fe": "Delete Worktree",
-              "0b1f25f796": "Start a new worktree.",
-              "52ac9da671": "Create Worktree",
+              "a43ab56fc1": "Add quick command",
+              "54853d52a2": "Delete the current workspace.",
+              "9537b910fe": "Delete workspace",
+              "0b1f25f796": "Start work in its own workspace.",
+              "52ac9da671": "New workspace",
               "f70812764a": "Open a terminal tab in the active workspace.",
-              "34980395d4": "New Terminal Tab",
+              "34980395d4": "New terminal tab",
               "f2a1b33f8d": "Create an untitled markdown file in the active workspace.",
-              "25349b66fc": "New Markdown File",
+              "25349b66fc": "New Markdown file",
               "784812ca24": "Open a browser tab in the active workspace.",
-              "892bfa9339": "New Browser Tab",
+              "892bfa9339": "New browser tab",
               "splitChatRight": "Split Chat Right",
               "splitChatDown": "Split Chat Down",
               "verbs": {
@@ -20944,9 +20893,11 @@
                 "newQuickCommand": "new quick command",
                 "browserRight": "browser right",
                 "splitBrowser": "split browser",
-                "browserSplit": "browser split"
+                "browserSplit": "browser split",
+                "createWorkspace": "create workspace",
+                "removeWorkspace": "remove workspace"
               },
-              "newBrowserTabSplitRight": "New Browser Tab in Right Split",
+              "newBrowserTabSplitRight": "New browser tab in right split",
               "newBrowserTabSplitRightDescription": "Open a browser tab in a new split to the right."
             }
           },
@@ -20987,10 +20938,10 @@
             "7c31b0da94": "Couldn't take back this tab. Check the phone session, then try again."
           },
           "BrowserPane": {
-            "1ded0d3168": "Copy Screenshot",
+            "1ded0d3168": "Copy screenshot",
             "f30d2d35a7": "Screenshotted",
             "fa6ea61de3": "Cancel",
-            "c2ef0359b9": "Copy Contents",
+            "c2ef0359b9": "Copy contents",
             "f2d0c22d67": "Delete annotation {{value0}}",
             "95af781091": "Send feedback to an agent",
             "ac39b9366b": "Send",
@@ -21001,16 +20952,16 @@
             "ec75d0c412": "Open browser devtools",
             "fc9be38f6f": "Annotate page element",
             "fdfc7fe0ef": "Grab page element",
-            "1b179ab561": "Copy Page URL",
-            "f7ab83f7ed": "Open Page In Default Browser",
+            "1b179ab561": "Copy page URL",
+            "f7ab83f7ed": "Open page in default browser",
             "0e080d820e": "Reload",
-            "a1f3c2e4b5": "Hard Reload",
+            "a1f3c2e4b5": "Hard reload",
             "b7e4d9c1a2": "Stop",
             "250a9b3e42": "Forward",
             "40edfa75cb": "Back",
-            "efb0e8f7f3": "Copy Link Address",
-            "8ce4f6b12e": "Open Link In Default Browser",
-            "b5b87d6cbb": "Open Link In Ceruden Browser",
+            "efb0e8f7f3": "Copy link address",
+            "8ce4f6b12e": "Open link in default browser",
+            "b5b87d6cbb": "Open link in Ceruden browser",
             "87eb75f7d2": "Enter a valid http(s) or localhost URL.",
             "27d863542c": "Browser annotations",
             "e48569ac6d": "This site could not be reached.",
@@ -21042,18 +20993,18 @@
             "09a9489aa5": "Show",
             "2a4c4b8e1f": "Copy",
             "fileUrlUnsupported": "This browser tab cannot open local files. Use \"Open Preview to the Side\" on the file instead.",
-            "addToDictionary": "Add to Dictionary",
+            "addToDictionary": "Add to dictionary",
             "undo": "Undo",
             "redo": "Redo",
             "cut": "Cut",
             "paste": "Paste",
-            "pasteAndMatchStyle": "Paste and Match Style",
-            "pasteAsPlainText": "Paste as Plain Text",
-            "selectAll": "Select All",
-            "openImageInNewTab": "Open Image in New Tab",
-            "saveImage": "Save Image",
-            "copyImage": "Copy Image",
-            "copyImageAddress": "Copy Image Address",
+            "pasteAndMatchStyle": "Paste and match style",
+            "pasteAsPlainText": "Paste as plain text",
+            "selectAll": "Select all",
+            "openImageInNewTab": "Open image in new tab",
+            "saveImage": "Save image",
+            "copyImage": "Copy image",
+            "copyImageAddress": "Copy image address",
             "searchSelection": "Search {{value0}} for “{{value1}}”",
             "inspect": "Inspect",
             "devToolsTitle": "DevTools",
@@ -21068,14 +21019,14 @@
           "BrowserToolbarMenu": {
             "429ef481f9": "Cancel",
             "64f448fb6e": "Profile name",
-            "67e9b9fcd6": "New Browser Profile",
+            "67e9b9fcd6": "New browser profile",
             "58f2c81542": "Switch",
             "a38f217b46": "Switching profiles will reload this page. Any unsaved form data will be lost.",
-            "fe683eb3b4": "Switch Profile",
-            "a771c2b6c8": "Browser Settings…",
+            "fe683eb3b4": "Switch profile",
+            "a771c2b6c8": "Browser settings…",
             "ed8f54509d": "Default",
-            "e5d31de1a9": "Viewport Size",
-            "cf7cdc67ef": "New Profile…",
+            "e5d31de1a9": "Viewport size",
+            "cf7cdc67ef": "New profile…",
             "7b838540c7": "Browser menu",
             "a7a86702b3": "Created and switched to {{value0}} profile",
             "4d2f9f13a7": "Failed to create profile.",
@@ -21093,7 +21044,7 @@
             "appearanceMatchCeruden": "Match Ceruden",
             "appearanceLight": "Light",
             "appearanceDark": "Dark",
-            "fitWidth": "Fit to Width",
+            "fitWidth": "Fit to width",
             "zoomPercent": "Zoom {{value0}}%"
           },
           "GrabConfirmationSheet": {
@@ -21337,10 +21288,9 @@
         "AutomationsPage": {
           "295698292f": "Rerun",
           "0e110a3469": "Runs",
-          "d207ab4c25": "Start from a template",
           "15e0bfb13b": "Delete",
           "f4612e3f78": "Edit",
-          "2faecab10b": "Run Now",
+          "2faecab10b": "Run now",
           "13118faadf": "Unknown project",
           "73f630b49d": "Cancel",
           "1e2e41392f": "Don't ask again",
@@ -21506,8 +21456,7 @@
           "tooLong": "Search text is too long, list is unfiltered",
           "label": "Search automations",
           "placeholder": "Search...",
-          "tooLongShort": "Too long",
-          "clear": "Clear search"
+          "tooLongShort": "Too long"
         },
         "AutomationListLocalRows": {
           "c92c9463c6": "Automation actions"
@@ -21796,7 +21745,7 @@
       },
       "agent": {
         "AgentCombobox": {
-          "986f946354": "Blank Terminal",
+          "986f946354": "Blank terminal",
           "579c768bde": "No agents match your search.",
           "9c6b59fe58": "Set as default",
           "1b0d6965fa": "Current default"
@@ -21887,23 +21836,23 @@
           "clearNotification": "Clear notification"
         },
         "ActivityThreadContextMenu": {
-          "copyTitle": "Copy Title",
-          "copyPath": "Copy Path",
+          "copyTitle": "Copy title",
+          "copyPath": "Copy path",
           "open": "Open",
-          "markRead": "Mark Read",
-          "markUnread": "Mark Unread",
-          "goToWorkspace": "Go to Workspace",
-          "clear": "Clear from List",
+          "markRead": "Mark read",
+          "markUnread": "Mark unread",
+          "goToWorkspace": "Go to workspace",
+          "clear": "Clear from list",
           "agentSection": "Agent",
-          "markManyRead_one": "Mark {{count}} Agent Read",
-          "markManyRead_other": "Mark {{count}} Agents Read",
-          "markManyUnread_one": "Mark {{count}} Agent Unread",
-          "markManyUnread_other": "Mark {{count}} Agents Unread",
-          "clearMany_one": "Clear {{count}} Agent from List",
-          "clearMany_other": "Clear {{count}} Agents from List",
-          "clearMany": "Clear {{count}} Agents from List",
-          "markManyRead": "Mark {{count}} Agents Read",
-          "markManyUnread": "Mark {{count}} Agents Unread"
+          "markManyRead_one": "Mark {{count}} agent read",
+          "markManyRead_other": "Mark {{count}} agents read",
+          "markManyUnread_one": "Mark {{count}} agent unread",
+          "markManyUnread_other": "Mark {{count}} agents unread",
+          "clearMany_one": "Clear {{count}} agent from list",
+          "clearMany_other": "Clear {{count}} agents from list",
+          "clearMany": "Clear {{count}} agents from list",
+          "markManyRead": "Mark {{count}} agents read",
+          "markManyUnread": "Mark {{count}} agents unread"
         }
       },
       "confirmation": {
@@ -22388,8 +22337,7 @@
         },
         "ArtifactListSearchField": {
           "label": "Search artifacts",
-          "placeholder": "Search...",
-          "clear": "Clear search"
+          "placeholder": "Search..."
         },
         "ArtifactListTableHeader": {
           "name": "Name",
@@ -24262,7 +24210,7 @@
         "deferredNote": "Loaded on demand. Not counted in the used total."
       },
       "contextMenu": {
-        "copyCerudenSessionId": "Copy Ceruden Session ID",
+        "copyCerudenSessionId": "Copy Ceruden session ID",
         "cerudenSessionIdCopied": "Ceruden session ID copied",
         "cerudenSessionIdCopyFailed": "Unable to copy Ceruden session ID",
         "cerudenSessionIdTooltip": "Ceruden's ID for this chat, separate from the agent CLI's own session ID. Agents use it to refer to each other through Ceruden.",
@@ -24973,8 +24921,8 @@
         "many_other": "Opened {{count}} pull requests"
       },
       "explicitChatWindows": "This agent's chat isn't available on Windows yet. Open it in a terminal instead.",
-      "splitRight": "Split Right",
-      "splitDown": "Split Down",
+      "splitRight": "Split right",
+      "splitDown": "Split down",
       "sideChat": {
         "description": "Ask a side question in a fork beside this chat",
         "argumentHint": "<question>",
@@ -25563,7 +25511,7 @@
         "SortableTabContextMenu": {
           "switchToTerminalView": "Continue in terminal",
           "switchToChatView": "Continue in chat",
-          "allowAutoClose": "Allow Auto-Close",
+          "allowAutoClose": "Allow auto-close",
           "scrollColorsLeft": "Scroll colors left",
           "scrollColorsRight": "Scroll colors right"
         },
@@ -25574,12 +25522,12 @@
           "unmuteTab": "Unmute"
         },
         "EditorFileTabContextMenu": {
-          "closeOthers": "Close Others"
+          "closeOthers": "Close others"
         },
         "CopyTabIdMenuItem": {
           "copied": "Tab ID copied",
           "failed": "Could not copy tab ID",
-          "copy": "Copy Tab ID"
+          "copy": "Copy tab ID"
         },
         "bulkClose": {
           "others": "Close other tabs?",
@@ -25831,11 +25779,11 @@
     },
     "terminalPane": {
       "TerminalContextMenu": {
-        "copySessionId": "Copy Session ID",
+        "copySessionId": "Copy session ID",
         "copySessionIdSuccess": "Session ID copied",
         "copySessionIdError": "Unable to copy session ID",
         "copySessionIdUnavailable": "No session ID to copy",
-        "copyCerudenSessionId": "Copy Ceruden Session ID",
+        "copyCerudenSessionId": "Copy Ceruden session ID",
         "cerudenSessionIdTooltip": "Ceruden's ID for this agent, separate from the agent CLI's own session ID. Agents use it to refer to each other through Ceruden.",
         "cerudenSessionIdCopied": "Ceruden session ID copied",
         "cerudenSessionIdCopyFailed": "Unable to copy Ceruden session ID"
@@ -26244,7 +26192,7 @@
         "keywordRevoke": "revoke"
       },
       "workspaceCleanup": {
-        "title": "Workspace Cleanup",
+        "title": "Workspace cleanup",
         "description": "Ceruden rechecks for unsaved work before removing workspaces.",
         "unsupportedHost": "This host runs a Ceruden version without automatic cleanup. Update Ceruden on it to use these settings.",
         "previewFailed": "Couldn't check which workspaces this change matches.",
@@ -26477,7 +26425,7 @@
       "repository": {
         "workspaceCleanup": {
           "title": "Workspace cleanup",
-          "description": "Rules for {{name}} only. Use global follows Settings / Workspace Cleanup.",
+          "description": "Rules for {{name}} only. Use global follows Settings / Workspace cleanup.",
           "useGlobal": "Use global",
           "off": "Off",
           "custom": "Custom",
@@ -26629,7 +26577,9 @@
       },
       "plugins": {
         "localOnlyNotice": "Plugins installed on this computer. {{host}} keeps its own plugins."
-      }
+      },
+      "switchServerTitle": "Switch server?",
+      "removeServerTitle": "Remove server?"
     },
     "agentChildRow": {
       "ended": "Ended"
@@ -26655,10 +26605,10 @@
       "chat": "Chat",
       "terminal": "Terminal",
       "runChatUnavailable": "Run chat is unavailable. Showing its workspace; any saved output remains in Run Details.",
-      "runTerminalUnavailable": "Run terminal is unavailable."
+      "runTerminalUnavailable": "Run terminal is unavailable.",
+      "deleteTitle": "Delete automation?"
     },
     "newWorkspace": {
-      "agentOptional": "Agent [Optional]",
       "createDescription": "Choose the project and workspace name. Select an agent if you want to start one.",
       "setupCheckFailed": "Could not check setup configuration. Try again.",
       "directSetup": {
@@ -26676,7 +26626,9 @@
         "yamlSource": "ceruden.yaml",
         "bothSources": "ceruden.yaml + local",
         "localSource": "local settings"
-      }
+      },
+      "title": "New workspace",
+      "agent": "Agent"
     },
     "JiraIssueWorkspace": {
       "pendingChange": "Another issue change is in progress."
@@ -26808,7 +26760,8 @@
     "editor": {
       "formatOnSave": {
         "failed": "Could not format {{file}}. Saving without formatting: {{reason}}"
-      }
+      },
+      "clearNotesTitle": "Clear notes?"
     },
     "contextualTours": {
       "agentSessions": {
@@ -26902,10 +26855,10 @@
       "fileMoveFailed": "Failed to move '{{name}}'.",
       "fileRenameFailed": "Failed to rename '{{name}}'.",
       "worktreeCreateFailed": "Failed to create worktree.",
-      "missingBaseBranchHelp": "Create an initial commit (for example on main), or select an existing branch in Create From, then try again.",
+      "missingBaseBranchHelp": "Create an initial commit (for example on main), or select an existing branch in Create from, then try again.",
       "baseBranchLookupFailedTitle": "Could not look up the base branch",
       "baseBranchLookupFailedMessage": "Git failed or timed out while looking up this repo's default base branch.",
-      "baseBranchLookupFailedHelp": "Try again, or select a base branch in Create From.",
+      "baseBranchLookupFailedHelp": "Try again, or select a base branch in Create from.",
       "dropTooManyPaths": "Drop contains too many paths.",
       "dropPathsTooLarge": "Drop path list is too large.",
       "fileOwnerResolveFailed": "Failed to resolve file owner."
@@ -26987,7 +26940,8 @@
           "stopAgentSentence": "Stop agent",
           "stopAndClose": "Stop and close"
         }
-      }
+      },
+      "closeWindow": "Close window"
     },
     "crash": {
       "report": {
@@ -27019,7 +26973,9 @@
         "restoreNamed": "Restore {{label}}",
         "settleAction": "Settle",
         "settleNamed": "Settle {{label}}"
-      }
+      },
+      "openAsFolderTitle": "Open as a folder?",
+      "deleteGroupTitle": "Delete group?"
     },
     "notes": {
       "sendButton": {
@@ -27235,7 +27191,7 @@
       "demoHit6Age": "1mo",
       "readyToast": "Session search is ready",
       "readyToastOpen": "Open",
-      "changeInSettings": "Change or turn it off anytime in <link>Settings → Agent Session Search</link>.",
+      "changeInSettings": "Change or turn it off anytime in <link>Settings → Agent session search</link>.",
       "title": "Search every agent session",
       "description": "Find any past conversation by what was said in it, then pick up where the agent left off.",
       "cta": "Enable session search"
@@ -27248,8 +27204,8 @@
       "cta": "Install CLI & Skills"
     },
     "cmdJPalette": {
-      "title": "Jump to a worktree with <shortcut>",
-      "description": "Search worktrees, switch tabs, tweak settings, or spin up a new worktree, all without leaving the keyboard."
+      "title": "Jump to a workspace with <shortcut>",
+      "description": "Find chats, workspaces and settings, or start a new workspace, without leaving the keyboard."
     },
     "gotIt": "Got it",
     "chatUiHere": {
@@ -27911,7 +27867,7 @@
       "cleared": "Search data cleared.",
       "clearError": "Could not clear search data. Try again.",
       "webUnsupported": "Turn on session search from the Ceruden desktop app on that computer.",
-      "title": "Agent Session Search",
+      "title": "Agent session search",
       "description": "Search agent conversations and actions here and on paired servers.",
       "searchDescription": "Turn on session search for this computer and paired servers, or clear search data.",
       "indexComputers": "Search inside sessions",
@@ -29010,7 +28966,7 @@
     "vm": {
       "menu": {
         "waking": "Waking VM…",
-        "retryResume": "Retry Resume VM",
+        "retryResume": "Retry resume VM",
         "resume": "Resume VM",
         "suspend": "Suspend VM",
         "suspendDescription": "Close this workspace's panels and suspend its VM. Opening the workspace wakes it."
@@ -29324,7 +29280,10 @@
       "unmanaged": "This workspace is no longer managed by Ceruden.",
       "unavailable": "This workspace is protected or unavailable."
     },
-    "rowActions": "Actions for {{name}}"
+    "rowActions": "Actions for {{name}}",
+    "page": {
+      "close": "Close Space"
+    }
   },
   "wslMove": {
     "entry": {
@@ -29830,7 +29789,7 @@
       "worktreePalette": "Search everything",
       "worktreeNavigateUp": "Previous worktree",
       "worktreeNavigateDown": "Next worktree",
-      "workspaceCreate": "Create worktree",
+      "workspaceCreate": "New workspace",
       "workspaceRename": "Rename worktree",
       "voiceDictation": "Dictation",
       "sidebarExplorerToggle": "Show Explorer",
@@ -30625,7 +30584,12 @@
     "openConnectors": "Open connectors",
     "hostUnreachable": "Couldn't reach {{host}}. Try again once it's back.",
     "templates": {
-      "startFromScratch": "Start from scratch"
+      "startFromScratch": "Start from scratch",
+      "intro": "An automation starts an agent on a schedule you set. Pick a template and change anything before you save it.",
+      "startFromScratchDetail": "Write your own instructions and choose when they run."
+    },
+    "page": {
+      "close": "Close automations"
     }
   },
   "codeHost": {
@@ -30872,11 +30836,11 @@
       "cleanupStopped": "Cleanup stopped by user.",
       "cleanupInterrupted": "Cleanup was interrupted. Retry cleanup to continue.",
       "sshTargetRemoveFailed": "Failed to remove the hidden SSH target.",
-      "cloudComputerKeyMissing": "Add your Boat key in Settings > Remote hosts to use cloud computers.",
+      "cloudComputerKeyMissing": "Add a cloud computer key in Settings > Remote hosts first.",
       "cloudComputerKeyRejected": "Boat no longer accepts your key. Save a new one in Settings > Remote hosts.",
-      "cloudComputerKeyRefused": "Boat didn’t accept that key. Copy it again from boat.dev.",
+      "cloudComputerKeyRefused": "That key wasn’t accepted. Copy it again, then try once more.",
       "cloudComputerBilling": "Boat needs payment details, or your balance ran out. Check billing at boat.dev.",
-      "cloudComputerOffline": "Couldn’t reach Boat. Check your connection and try again.",
+      "cloudComputerOffline": "Couldn’t reach the cloud computer provider. Check your connection and try again.",
       "cloudComputerTimedOut": "Boat took more than 10 minutes. Try again.",
       "cloudComputerGone": "Boat no longer has this computer. Delete it here and start a new one.",
       "recipeExitedWithoutCode": "Recipe exited with code unknown.",
@@ -31000,9 +30964,9 @@
       "rename": "Rename",
       "resume": "Resume bot",
       "pause": "Pause bot",
-      "copyPath": "Copy Path",
-      "markRead": "Mark Read",
-      "markUnread": "Mark Unread",
+      "copyPath": "Copy path",
+      "markRead": "Mark read",
+      "markUnread": "Mark unread",
       "delete": "Delete bot",
       "paused": "Paused",
       "reading": "Reading your message",
@@ -31438,7 +31402,7 @@
       "hideBotWorkspacesAria": "List a bot's workspaces, made or taken over, only under the bot, not in their project",
       "madeBy": "Made by {{name}}",
       "botHeader": "Bot",
-      "moveToProject": "Move to Project",
+      "moveToProject": "Move to project",
       "moreAgents": "{{count}} more agents",
       "heading": "Workspaces · {{total}}"
     },
@@ -33755,7 +33719,7 @@
       "upNext_one": "{{count}} new suggestion",
       "upNext_other": "{{count}} new suggestions",
       "description": "Search bots, chats, terminals, workspaces, tasks, settings, and actions",
-      "scopedPlaceholder": "Search bots...",
+      "scopedPlaceholder": "Search bots",
       "scopedLabel": "Search bots",
       "scopeHint": "Type @ to show only bots",
       "chip": "Bots",
@@ -34586,20 +34550,20 @@
       "failed": "Could not open bot in a new window.",
       "moveBackFailed": "Could not move bot back to main window.",
       "moveBackToMainWindow": "Move back to main window",
-      "openCountInNewWindow_one": "Open {{count}} Bot in New Window",
-      "openCountInNewWindow_other": "Open {{count}} Bots in New Window"
+      "openCountInNewWindow_one": "Open {{count}} bot in new window",
+      "openCountInNewWindow_other": "Open {{count}} bots in new window"
     },
     "batchMenu": {
-      "pauseDisabled": "Pause Bots",
-      "pauseCount_one": "Pause {{count}} Bot",
-      "pauseCount_other": "Pause {{count}} Bots",
-      "resumeCount_one": "Resume {{count}} Bot",
-      "resumeCount_other": "Resume {{count}} Bots",
-      "markCountRead": "Mark {{count}} Read",
-      "markCountUnread": "Mark {{count}} Unread",
-      "deleteDisabled": "Delete Bots…",
-      "deleteCount_one": "Delete {{count}} Bot…",
-      "deleteCount_other": "Delete {{count}} Bots…",
+      "pauseDisabled": "Pause bots",
+      "pauseCount_one": "Pause {{count}} bot",
+      "pauseCount_other": "Pause {{count}} bots",
+      "resumeCount_one": "Resume {{count}} bot",
+      "resumeCount_other": "Resume {{count}} bots",
+      "markCountRead": "Mark {{count}} read",
+      "markCountUnread": "Mark {{count}} unread",
+      "deleteDisabled": "Delete bots…",
+      "deleteCount_one": "Delete {{count}} bot…",
+      "deleteCount_other": "Delete {{count}} bots…",
       "deleteTitle_one": "Delete {{count}} bot?",
       "deleteTitle_other": "Delete {{count}} bots?",
       "deleteDescription": "Their folders stay on disk, with their soul and memory: {{names}}.",
@@ -35326,8 +35290,8 @@
       "label": "New tab actions. Left and Right choose; the last one customizes this row.",
       "shownLabel": "In the + menu",
       "hiddenHint": "Hidden items still open from search and their shortcuts.",
-      "reset": "Reset Order",
-      "allShortcuts": "All Keyboard Shortcuts…",
+      "reset": "Reset order",
+      "allShortcuts": "All keyboard shortcuts…",
       "hiddenLabel": "Hidden",
       "hiddenEmpty": "Drag items here to hide them",
       "locked": "Always shown",
@@ -35593,7 +35557,7 @@
     "intro": {
       "notNow": "Not now",
       "eyebrow": "New in Ceruden",
-      "title": "Meet the App rail",
+      "title": "Meet the app rail",
       "body": "Every page one click away, and an Activity inbox that tells you the moment an agent needs you.",
       "preview": "Preview it",
       "heroActivity": "Activity",
@@ -35776,8 +35740,8 @@
       "notSavedDescription": "Nothing was deleted and your rules weren't changed.",
       "notSavedTitle": "Couldn't turn on auto-cleanup",
       "partialError": "{{summary}}. Your rules are on, and the next run will try the rest.",
-      "settingsHint": "You can change these anytime in <settingsLink>Settings > Workspace Cleanup</settingsLink>.",
-      "unknownDescription": "Check Workspace Cleanup in Settings for what was deleted.",
+      "settingsHint": "You can change these anytime in <settingsLink>Settings > Workspace cleanup</settingsLink>.",
+      "unknownDescription": "Check Workspace cleanup in Settings for what was deleted.",
       "unknownTitle": "Cleanup may still be running",
       "title": "Automatic workspace cleanup"
     },
@@ -35853,16 +35817,16 @@
     "claimFailed": "Could not move floating terminal to this window."
   },
   "tabWindow": {
-    "moveToNewWindow": "Move to New Window",
-    "moveToWindow": "Move to Window",
-    "moveGroupToNewWindow": "Move Group to New Window",
-    "moveGroupToWindow": "Move Group to Window",
+    "moveToNewWindow": "Move to new window",
+    "moveToWindow": "Move to window",
+    "moveGroupToNewWindow": "Move group to new window",
+    "moveGroupToWindow": "Move group to window",
     "busy": "This workspace is already moving between windows.",
     "notFound": "This tab is no longer open.",
     "hostOutdated": "Update Ceruden on this workspace’s server to move its tabs between windows.",
     "failed": "Could not move to that window.",
-    "showWindow": "Show Window",
-    "moveBack": "Move Back",
+    "showWindow": "Show window",
+    "moveBack": "Move back",
     "moveBackFailed": "Could not move the tabs back.",
     "chip_one": "{{count}} tab in {{window}}",
     "chip_other": "{{count}} tabs in {{window}}"
@@ -36370,14 +36334,14 @@
         "stop": "Stop",
         "start": "Start"
       },
-      "title": "Remote & Sharing",
-      "description": "Private Tailnet phone access and ephemeral over-the-shoulder sharing without any cloud relay.",
+      "title": "Remote & sharing",
+      "description": "Reach Ceruden from your phone over Tailscale, or share a session with a temporary link.",
       "copied": "Copied",
       "copy": "Copy",
       "shoulder": {
         "readOnly": "Read-only",
         "guided": "Guided",
-        "title": "Over-the-Shoulder Share",
+        "title": "Over-the-shoulder share",
         "description": "Start an on-demand loopback share with scoped capability links and instant revocation.",
         "scopeAria": "Share scope",
         "ttlAria": "Session duration",
@@ -36709,8 +36673,8 @@
         "yamlError": "Could not generate models.yaml.",
         "colabReady": "Exported Colab L4 notebook: {{file}}",
         "colabError": "Could not export Colab notebook.",
-        "title": "Open-Weight Runners",
-        "description": "Probe Ollama, LM Studio, vLLM, and llama.cpp locally, copy models.yaml, or export a Google Colab L4 24 GB notebook.",
+        "title": "Open-weight runners",
+        "description": "Check for model runners on this computer, copy their settings, or export a Google Colab notebook.",
         "online": "Online{{ms}}",
         "offline": "Offline",
         "unchecked": "Not probed",
@@ -36759,20 +36723,49 @@
       "notInStores": "It isn't in the app stores yet. The guide shows how to build it for your phone. Already have it? Continue to step 2 for the pairing QR.",
       "setupGuide": "Open setup guide",
       "worksOn": "In beta for"
+    },
+    "preview": {
+      "computerSlide": "Workspaces on one computer",
+      "waitingForYou": "Waiting for you",
+      "done": "Done",
+      "macos": "macOS",
+      "search": "Search",
+      "feed": "Feed",
+      "bots": "Bots",
+      "botReleaseNotes": "Release notes",
+      "botReleaseNotesLine": "Friday’s notes are ready to read.",
+      "botReviewer": "Reviewer",
+      "botReviewerLine": "Two pull requests need a look.",
+      "time18m": "18m",
+      "active": "Active",
+      "computers": "Computers",
+      "computerSummary": "4 workspaces · macOS",
+      "pairComputer": "Pair a computer",
+      "searchOrStart": "Search or start new",
+      "sessions": "Sessions",
+      "usage": "Usage",
+      "more": "More"
     }
   },
   "artifacts": {
     "notOpenYet": {
       "title": "Sharing isn't open yet",
       "description": "Public links need a Ceruden account, and accounts are coming later. Your files stay on this computer."
+    },
+    "page": {
+      "close": "Close artifacts"
     }
   },
   "taskPage": {
     "empty": {
       "noProjectsTitle": "No projects to show tasks from",
       "noRemoteProjects": "None of your projects has a GitHub or GitLab remote yet.",
-      "noProjectsBody": "Tasks come from projects hosted on GitHub or GitLab. Add one, or pick one above.",
-      "addProject": "Add project"
+      "addProject": "Add project",
+      "noneSelectedTitle": "No project selected",
+      "noneSelectedBody": "Pick a project above to see its pull requests and issues.",
+      "noRemoteBody": "Add a project hosted on GitHub or GitLab to see its pull requests and issues here.",
+      "jiraBody": "Browse, create and edit Jira issues here, and start work on one.",
+      "linearBody": "Browse your Linear issues here and start work on one."
     }
   },
   "cloudComputer": {
@@ -36824,13 +36817,11 @@
     },
     "list": {
       "noneOn": "None are on, so nothing is adding up right now.",
-      "on": "{{count}} on, using ${{price}} of Boat time an hour.",
       "deleteTitle": "Delete “{{name}}”?",
       "deleteElsewhere": "Another computer started this one and may still be using it. This deletes it and every file on it.",
       "deleteDescription": "This deletes the computer and every file on it. Push anything you want to keep first.",
       "delete": "Delete",
       "forgetTitle": "Stop tracking this computer?",
-      "forgetDescription": "Ceruden can’t reach its Boat account. If it still exists it keeps costing money there until you delete it at boat.dev.",
       "forget": "Remove from list",
       "title": "Your cloud computers",
       "refresh": "Check again",
@@ -36840,13 +36831,15 @@
       "sleeps": "sleeps {{when}}",
       "filesKept": "files kept until at least {{date}}",
       "month": "${{amount}} this month",
-      "elsewhere": "Started by Ceruden on another computer that uses this Boat account.",
+      "elsewhere": "Started by Ceruden on another computer that uses this account.",
       "unused": "No workspace here uses it. Delete it if you don’t need it.",
       "sleep": "Sleep",
       "retryDelete": "Try deleting again",
-      "missing": "Some aren’t on this Boat account. If you changed accounts, they may still cost money on the old one.",
-      "unchecked": "Add your Boat key to check these. Any that are on still cost money.",
-      "preview": "Preview"
+      "missing": "Some aren’t on this account. If you changed accounts, they may still cost money on the old one.",
+      "preview": "Preview",
+      "needsKey": "Add your key to check these. Any that are on still cost money.",
+      "onCosting": "{{count}} on, using up to ${{price}} an hour.",
+      "forgetAnyAccount": "Ceruden can’t reach the account it’s on. If it still exists it may keep costing money until you delete it on the provider’s site."
     },
     "state": {
       "starting": "Starting",
@@ -36855,7 +36848,7 @@
       "asleep": "Asleep",
       "failed": "Not working",
       "deleting": "Deleting",
-      "gone": "Not on this Boat account",
+      "gone": "Not on this account",
       "unknown": "Couldn’t check"
     },
     "setup": {
@@ -36870,36 +36863,35 @@
       "removeTitle": "Remove your {{provider}} key?",
       "removeDescription": "{{count}} cloud computers stay on {{provider}}. Any that are on may keep costing money, and Ceruden can’t put them to sleep or delete them without the key.",
       "label": "Provider",
-      "freeTierDescription": "{{provider}} includes a $0 Free tier — no card required.",
       "directBillingDescription": "{{provider}} bills you directly on your own account.",
       "ariaLabel": "Cloud computer provider",
       "savedKeyDescription": "Saved on this computer, ending in {{hint}}. {{provider}} bills you directly.",
       "sizeWithPlan": "{{summary}}. Needs {{provider}}’s ${{plan}} plan.",
-      "managedDescription": "{{provider}} handles hosting, billing, and auto-sleep with 1-click sign-in and $5 starter credits."
+      "runByUs": "We run the computer for you, from $15 a month. Bring your own Claude or ChatGPT plan.",
+      "freeForOne": "One computer is free on your own {{provider}} account."
     },
     "sizeSummaryFreeTier": "{{cores}} cores, {{memory}} GB · Free tier ($0/mo) or ${{price}}/hr",
     "needsProviderKey": "Add a {{provider}} key to use one",
     "managed": {
-      "planTeam": "Team",
-      "planPro": "Pro",
-      "planFree": "Free",
-      "accountSummary": "Signed in as @{{handle}} · {{plan}} plan · {{balance}} credits remaining · {{active}}/{{limit}} active.",
       "sessionFallback": "Signed in to Ceruden Cloud (session ending in {{hint}}).",
       "accountLabel": "Ceruden Cloud account",
-      "addCredits": "Add $10 credits",
-      "upgradePro": "Upgrade to Pro",
       "manageBilling": "Manage billing",
       "signOut": "Sign out",
       "openingBrowser": "Opening browser…",
       "signInButton": "Sign in with GitHub",
       "hideManualToken": "Hide token input",
       "pasteTokenOption": "Use a token instead",
-      "signInDetail": "Sign in with GitHub · $5 free credits included"
+      "pickPlan": "Signed in as @{{handle}}. Pick a plan to start a computer.",
+      "notOpenYet": "Signed in as @{{handle}}. Ceruden Cloud isn’t open to this account yet.",
+      "signInFrom": "Sign in with GitHub, from $15 a month",
+      "choosePlan": "Pick a plan",
+      "workingHours": "Signed in as @{{handle}}. {{left}} of {{included}} working hours left until {{date}}, with {{on}} of {{maxOn}} computers on."
     },
     "handoff": {
       "label": "Sync local MCP servers & skills",
       "description": "Copies your local MCP server configs and Ceruden skills to each new cloud computer so agents pick up where your laptop left off."
-    }
+    },
+    "sizeSummaryManaged": "{{cores}} cores, {{memory}} GB"
   },
   "landing": {
     "githubSignInSteps": "Press Enter, then follow the steps in your browser. This closes when you’re signed in.",
@@ -36913,6 +36905,11 @@
       "unreachable": "Couldn’t reach that address. Check it for typos, and check your connection.",
       "signIn": "That repository is private or doesn’t exist. Check the address, and that Git is signed in to an account that can open it.",
       "notFound": "No repository at that address. Check it for typos, and that you have access."
+    }
+  },
+  "workspaceBoard": {
+    "lane": {
+      "empty": "No workspaces"
     }
   }
 }

@@ -67,7 +67,7 @@ export function useEditorHeaderReloadControls(
   const menuItem = canReload ? (
     <DropdownMenuItem disabled={busy} onSelect={reload}>
       <RefreshCw />
-      {t('auto.components.editor.ExternalFileChangeBanner.3fa2b8d417', 'Reload from Disk')}
+      {t('auto.components.editor.ExternalFileChangeBanner.3fa2b8d417', 'Reload from disk')}
     </DropdownMenuItem>
   ) : undefined
   return { headerControls, menuItem }

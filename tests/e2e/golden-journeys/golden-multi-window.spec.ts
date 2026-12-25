@@ -146,7 +146,7 @@ test('@golden multi-window journey: pop out project and workspace, type, create 
       name: /Create (?:new worktree|workspace) for|New workspace in/i
     })
     await createBtn.first().click()
-    const createDialog = projectPage.getByRole('dialog', { name: /Create (Workspace|Worktree)/i })
+    const createDialog = projectPage.getByRole('dialog', { name: 'New workspace' })
     await expect(createDialog).toBeVisible({ timeout: 15_000 })
     await createDialog.getByPlaceholder(/Type a name/i).fill(createdName)
     await createDialog.getByRole('button', { name: /Create (Workspace|Worktree)/i }).click()

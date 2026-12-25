@@ -102,7 +102,7 @@ export function renderCommitRow(
         lineBelow={item.lineBelow}
         marker={item.pushed === false ? 'hollow' : 'filled'}
       />
-      <View style={[styles.rowMain, styles.rowDivider]}>
+      <View style={[styles.rowMain, item.lineBelow && styles.rowDivider]}>
         <View style={styles.rowText}>
           <Text style={styles.subject} numberOfLines={1}>
             {row.subject}
@@ -117,7 +117,7 @@ export function renderCommitRow(
           </Text>
         </View>
         <CommitLineStat added={row.insertions} removed={row.deletions} />
-        <ChevronRight size={16} color={colors.textMuted} strokeWidth={2.2} />
+        <ChevronRight size={15} color={colors.textMuted} strokeWidth={2.2} />
       </View>
     </Pressable>
   )

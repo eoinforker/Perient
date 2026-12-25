@@ -112,8 +112,8 @@ export function TabWindowMenuItems({
         >
           <SquareArrowOutUpRight className="size-3.5 shrink-0" />
           {isGroup
-            ? t('tabWindow.moveGroupToNewWindow', 'Move Group to New Window')
-            : t('tabWindow.moveToNewWindow', 'Move to New Window')}
+            ? t('tabWindow.moveGroupToNewWindow', 'Move group to new window')
+            : t('tabWindow.moveToNewWindow', 'Move to new window')}
         </Item>
       ) : null}
       {model.destinations.length > 0 ? (
@@ -121,8 +121,8 @@ export function TabWindowMenuItems({
           <SubTrigger className="[&>svg:last-child]:size-3.5">
             <AppWindow className="size-3.5 shrink-0" />
             {isGroup
-              ? t('tabWindow.moveGroupToWindow', 'Move Group to Window')
-              : t('tabWindow.moveToWindow', 'Move to Window')}
+              ? t('tabWindow.moveGroupToWindow', 'Move group to window')
+              : t('tabWindow.moveToWindow', 'Move to window')}
           </SubTrigger>
           {menuKind === 'context' ? (
             <ContextMenuSubContent animation="none" className={SUB_CONTENT_CLASS}>

@@ -10,8 +10,6 @@ export const prTabStylesSheet = themedStyleSheet((colors) => ({
   scroll: { flex: 1 },
   content: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, gap: spacing.md },
   contentFill: { flexGrow: 1 },
-  stateArea: { flex: 1, padding: spacing.lg, justifyContent: 'center' },
-  blockedText: { ...type.body, color: colors.textSecondary, textAlign: 'center' },
   header: { gap: spacing.xs },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
   badge: {
@@ -35,12 +33,13 @@ export const prTabStylesSheet = themedStyleSheet((colors) => ({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingTop: spacing.xs
+    paddingTop: spacing.xs,
+    paddingBottom: spacing.xs
   },
   sectionLabel: { ...type.sectionHeader, color: colors.textSecondary },
   textAction: { ...type.buttonCompact, color: colors.textPrimary },
   descriptionMuted: { ...type.body, color: colors.textMuted },
-  showMore: { ...type.button, color: colors.textPrimary, paddingTop: spacing.xs },
+  showMore: { ...type.button, color: colors.textPrimary, paddingTop: spacing.sm },
   errorText: { ...type.footnote, color: colors.statusRed },
   footer: {
     paddingHorizontal: spacing.lg,

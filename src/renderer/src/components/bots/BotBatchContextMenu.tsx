@@ -218,15 +218,15 @@ export function BotBatchContextMenuContent({
 
   const openLabel =
     eligibleBotClaims.length > 0
-      ? t('bots.windowMenu.openCountInNewWindow', 'Open {{count}} Bots in New Window', {
+      ? t('bots.windowMenu.openCountInNewWindow', 'Open {{count}} bots in new window', {
           count: eligibleBotClaims.length,
-          defaultValue_one: 'Open {{count}} Bot in New Window'
+          defaultValue_one: 'Open {{count}} bot in new window'
         })
-      : t('sidebar.windowMenu.openInNewWindow', 'Open in New Window')
+      : t('sidebar.windowMenu.openInNewWindow', 'Open in new window')
 
   const moveBackLabel = allEligiblePopped
-    ? t('sidebar.windowMenu.moveBackToMainWindow', 'Move Back to Main Window')
-    : t('sidebar.windowMenu.moveCountBackToMainWindow', 'Move {{count}} Back to Main Window', {
+    ? t('sidebar.windowMenu.moveBackToMainWindow', 'Move back to main window')
+    : t('sidebar.windowMenu.moveCountBackToMainWindow', 'Move {{count}} back to main window', {
         count: poppedDirectClaims.length
       })
 
@@ -242,11 +242,11 @@ export function BotBatchContextMenuContent({
             <>
               <ContextMenuItem onSelect={handleShowWindow}>
                 <AppWindow className="size-3.5" />
-                {t('sidebar.windowMenu.showWindow', 'Show Window')}
+                {t('sidebar.windowMenu.showWindow', 'Show window')}
               </ContextMenuItem>
               <ContextMenuItem onSelect={handleMoveBack}>
                 <LogIn className="size-3.5 rotate-180" />
-                {t('sidebar.windowMenu.moveBackToMainWindow', 'Move Back to Main Window')}
+                {t('sidebar.windowMenu.moveBackToMainWindow', 'Move back to main window')}
               </ContextMenuItem>
             </>
           ) : (
@@ -274,25 +274,25 @@ export function BotBatchContextMenuContent({
       {pausableBots.length === 0 && resumableBots.length === 0 ? (
         <ContextMenuItem disabled>
           <Pause className="size-3.5" />
-          {t('bots.batchMenu.pauseDisabled', 'Pause Bots')}
+          {t('bots.batchMenu.pauseDisabled', 'Pause bots')}
         </ContextMenuItem>
       ) : (
         <>
           {pausableBots.length > 0 ? (
             <ContextMenuItem onSelect={() => handleSetPaused(pausableBots, true)}>
               <Pause className="size-3.5" />
-              {t('bots.batchMenu.pauseCount', 'Pause {{count}} Bots', {
+              {t('bots.batchMenu.pauseCount', 'Pause {{count}} bots', {
                 count: pausableBots.length,
-                defaultValue_one: 'Pause {{count}} Bot'
+                defaultValue_one: 'Pause {{count}} bot'
               })}
             </ContextMenuItem>
           ) : null}
           {resumableBots.length > 0 ? (
             <ContextMenuItem onSelect={() => handleSetPaused(resumableBots, false)}>
               <Play className="size-3.5" />
-              {t('bots.batchMenu.resumeCount', 'Resume {{count}} Bots', {
+              {t('bots.batchMenu.resumeCount', 'Resume {{count}} bots', {
                 count: resumableBots.length,
-                defaultValue_one: 'Resume {{count}} Bot'
+                defaultValue_one: 'Resume {{count}} bot'
               })}
             </ContextMenuItem>
           ) : null}
@@ -304,16 +304,16 @@ export function BotBatchContextMenuContent({
       <ContextMenuItem disabled={readToggleTargets.length === 0} onSelect={handleMarkReadToggle}>
         {isUnreadAction ? <BellOff className="size-3.5" /> : <Bell className="size-3.5" />}
         {isUnreadAction
-          ? t('bots.batchMenu.markCountRead', 'Mark {{count}} Read', { count: readCount })
-          : t('bots.batchMenu.markCountUnread', 'Mark {{count}} Unread', { count: readCount })}
+          ? t('bots.batchMenu.markCountRead', 'Mark {{count}} read', { count: readCount })
+          : t('bots.batchMenu.markCountUnread', 'Mark {{count}} unread', { count: readCount })}
       </ContextMenuItem>
       <ContextMenuItem onSelect={handleMuteToggle}>
         {shouldMute ? <BellMinus className="size-3.5" /> : <BellRing className="size-3.5" />}
         {shouldMute
-          ? t('auto.components.sidebar.WorktreeContextMenu.muteNotifications', 'Mute Notifications')
+          ? t('auto.components.sidebar.WorktreeContextMenu.muteNotifications', 'Mute notifications')
           : t(
               'auto.components.sidebar.WorktreeContextMenu.unmuteNotifications',
-              'Unmute Notifications'
+              'Unmute notifications'
             )}
       </ContextMenuItem>
 
@@ -326,11 +326,11 @@ export function BotBatchContextMenuContent({
       >
         <Trash2 className="size-3.5" />
         {deletableBots.length > 0
-          ? t('bots.batchMenu.deleteCount', 'Delete {{count}} Bots…', {
+          ? t('bots.batchMenu.deleteCount', 'Delete {{count}} bots…', {
               count: deletableBots.length,
-              defaultValue_one: 'Delete {{count}} Bot…'
+              defaultValue_one: 'Delete {{count}} bot…'
             })
-          : t('bots.batchMenu.deleteDisabled', 'Delete Bots…')}
+          : t('bots.batchMenu.deleteDisabled', 'Delete bots…')}
       </ContextMenuItem>
     </ContextMenuContent>
   )

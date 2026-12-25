@@ -2,10 +2,11 @@ import type { EphemeralVmFailure } from '../remote-runtime/ephemeral-vm-recipes/
 import type { SecretAtRestProtection } from '../secure-storage/secret-at-rest-protection'
 import type { CerudenVmRecipe } from '../workspace-setup/ceruden-yaml-hook-types'
 import {
+  CERUDEN_CLOUD_OPEN,
   CLOUD_COMPUTER_PROVIDER_METADATA,
   CLOUD_COMPUTER_PROVIDERS,
   DEFAULT_CLOUD_COMPUTER_PROVIDER,
-  NEW_INSTALL_CLOUD_COMPUTER_PROVIDER,
+  selectableCloudComputerProviders,
   cloudComputerSpecFor,
   isCloudComputerProvider,
   type CloudComputerProvider,
@@ -17,7 +18,8 @@ export {
   CLOUD_COMPUTER_PROVIDER_METADATA,
   CLOUD_COMPUTER_PROVIDERS,
   DEFAULT_CLOUD_COMPUTER_PROVIDER,
-  NEW_INSTALL_CLOUD_COMPUTER_PROVIDER,
+  CERUDEN_CLOUD_OPEN,
+  selectableCloudComputerProviders,
   cloudComputerSpecFor,
   isCloudComputerProvider,
   type CloudComputerProvider,
@@ -80,22 +82,21 @@ export type CloudComputerProviderKeyStatus = {
   keyProtection: SecretAtRestProtection | null
 }
 
-export type CerudenCloudBillingPack =
-  | 'credits_10'
-  | 'credits_25'
-  | 'credits_50'
-  | 'pro_monthly'
-  | 'team_monthly'
+export const CERUDEN_CLOUD_PLANS = ['cloud', 'pro'] as const
+export type CerudenCloudPlan = (typeof CERUDEN_CLOUD_PLANS)[number]
 
 export type CerudenCloudAccountSummary = {
   userId: string
   handle: string
-  email: string | null
-  plan: 'free' | 'pro' | 'team'
-  balanceCents: number
-  activeSandboxes: number
-  maxConcurrentSandboxes: number
-  billingEnabled: boolean
+  /** Null until they subscribe. */
+  plan: CerudenCloudPlan | null
+  /** Hours count at the medium size. */
+  usedHours: number
+  includedHours: number
+  renewsAt: number | null
+  on: number
+  maxOn: number
+  canSubscribe: boolean
 }
 
 export type CloudComputerStatus = Required<CloudComputerPreferences> &

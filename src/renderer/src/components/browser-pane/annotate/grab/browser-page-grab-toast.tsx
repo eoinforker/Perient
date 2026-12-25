@@ -111,7 +111,7 @@ export function BrowserPageGrabToast({
                 }}
               >
                 <Image className="size-3.5" />
-                {t('auto.components.browser.pane.BrowserPane.1ded0d3168', 'Copy Screenshot')}
+                {t('auto.components.browser.pane.BrowserPane.1ded0d3168', 'Copy screenshot')}
                 <DropdownMenuShortcut>S</DropdownMenuShortcut>
               </DropdownMenuItem>
             </DropdownMenuContent>

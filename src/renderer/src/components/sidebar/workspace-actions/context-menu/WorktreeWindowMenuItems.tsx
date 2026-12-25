@@ -110,7 +110,7 @@ export function WorktreeWindowMenuItems({
 
   const destinationLabel = (destination: WindowMoveDestination): string => {
     if (destination.kind === 'main' && destination.windowKey === MAIN_WINDOW_KEY) {
-      return t('sidebar.windowMenu.mainWindow', 'Main Window')
+      return t('sidebar.windowMenu.mainWindow', 'Main window')
     }
     return destination.label
   }
@@ -120,20 +120,20 @@ export function WorktreeWindowMenuItems({
       {showShowWindow ? (
         <DropdownMenuItem onSelect={handleShowWindow} disabled={disabled}>
           <ArrowUpRight className="size-3.5" />
-          {t('sidebar.windowMenu.showWindow', 'Show Window')}
+          {t('sidebar.windowMenu.showWindow', 'Show window')}
         </DropdownMenuItem>
       ) : null}
       {canOpenInNewWindow ? (
         <DropdownMenuItem onSelect={handleOpenInNewWindow} disabled={disabled}>
           <SquareArrowOutUpRight className="size-3.5" />
-          {t('sidebar.windowMenu.openInNewWindow', 'Open in New Window')}
+          {t('sidebar.windowMenu.openInNewWindow', 'Open in new window')}
         </DropdownMenuItem>
       ) : null}
       {destinations.length > 0 ? (
         <DropdownMenuSub>
           <DropdownMenuSubTrigger disabled={disabled}>
             <AppWindow className="size-3.5" />
-            {t('sidebar.windowMenu.moveToWindow', 'Move to Window')}
+            {t('sidebar.windowMenu.moveToWindow', 'Move to window')}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
             {destinations.map((destination) => (

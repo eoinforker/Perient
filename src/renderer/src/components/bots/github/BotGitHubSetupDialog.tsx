@@ -109,7 +109,7 @@ function BotGitHubSetupFlow({
   }
 
   const cancelButton = (
-    <Button variant="outline" onClick={closeGitHubInstall}>
+    <Button variant="ghost" onClick={closeGitHubInstall}>
       {t('bots.github.setup.cancel', 'Cancel')}
     </Button>
   )

@@ -65,13 +65,13 @@ export function renderMobileTasksProjectMissingRepoDrawer(
                   title={t('tasks.projectDetailDrawer.cloneTo', 'Clone to {{host}}', {
                     host: addHere
                   })}
-                  leading={<GitBranch size={16} color={colors.textPrimary} />}
+                  leading={<GitBranch size={18} color={colors.textPrimary} />}
                   onPress={() => addProject.start('clone')}
                 />
                 <ListRow
                   key="folder"
                   title={t('tasks.projectDetailDrawer.chooseItsFolder', 'Choose its folder…')}
-                  leading={<FolderOpen size={16} color={colors.textPrimary} />}
+                  leading={<FolderOpen size={18} color={colors.textPrimary} />}
                   onPress={() => addProject.start('folder')}
                 />
               </ListGroup>
@@ -85,7 +85,7 @@ export function renderMobileTasksProjectMissingRepoDrawer(
               <Text style={styles.sheetSubtitle}>
                 {t(
                   'tasks.projectDetailDrawer.addRepositoryFromDesktop',
-                  '{{repository}} is not added to Ceruden. Add this repository from the desktop app, then refresh mobile Tasks.',
+                  '{{repository}} is not added to Ceruden. Add this repository in Ceruden on your computer, then refresh Tasks here.',
                   { repository: `${projectRepoNotInCeruden.owner}/${projectRepoNotInCeruden.repo}` }
                 )}
               </Text>
@@ -97,7 +97,7 @@ export function renderMobileTasksProjectMissingRepoDrawer(
               <ListRow
                 key="open"
                 title={t('tasks.projectDetailDrawer.openInGitHub', 'Open in GitHub')}
-                leading={<ExternalLink size={16} color={colors.textPrimary} />}
+                leading={<ExternalLink size={18} color={colors.textPrimary} />}
                 onPress={() => {
                   if (projectRepoNotInCeruden.url) {
                     void openExternalLink(projectRepoNotInCeruden.url)
@@ -113,7 +113,7 @@ export function renderMobileTasksProjectMissingRepoDrawer(
                   ? t('common.copied', 'Copied')
                   : t('tasks.projectDetailDrawer.copyRepository', 'Copy repository')
               }
-              leading={<Copy size={16} color={colors.textPrimary} />}
+              leading={<Copy size={18} color={colors.textPrimary} />}
               onPress={() =>
                 void copyTextToClipboard(
                   `project-repo:${projectRepoNotInCeruden.owner}/${projectRepoNotInCeruden.repo}`,

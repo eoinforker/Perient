@@ -39,7 +39,7 @@ export function getEditorReloadQuickAction(): CmdJQuickAction {
   return {
     id: RELOAD_FILE_FROM_DISK_ACTION_ID,
     kind: 'action',
-    title: translate('editor.reloadFromDisk.paletteTitle', 'Reload File from Disk'),
+    title: translate('editor.reloadFromDisk.paletteTitle', 'Reload file from disk'),
     description: translate(
       'editor.reloadFromDisk.paletteDescription',
       'Read the active file from disk and reload it if it changed.'

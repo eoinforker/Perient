@@ -134,7 +134,7 @@ export function MobileSourceControlChangesHeader({
             }
           )}
         >
-          <GitBranch size={15} color={colors.textSecondary} strokeWidth={2.1} />
+          <GitBranch size={16} color={colors.textSecondary} strokeWidth={2} />
           <Text style={styles.branchText} numberOfLines={1}>
             {state.branchLabel}
           </Text>
@@ -165,7 +165,7 @@ export function MobileSourceControlChangesHeader({
           onPress={onOpenCommits}
           accessibilityRole="button"
         >
-          <GitCommitHorizontal size={16} color={colors.textSecondary} strokeWidth={2.1} />
+          <GitCommitHorizontal size={16} color={colors.textSecondary} strokeWidth={2} />
           <Text style={styles.commitsRowText}>
             {commits === 1
               ? t('sourceControl.changesHeader.commits_one', '{{count}} commit', { count: commits })
@@ -173,7 +173,7 @@ export function MobileSourceControlChangesHeader({
                   count: commits
                 })}
           </Text>
-          <ChevronRight size={16} color={colors.textMuted} strokeWidth={2.2} />
+          <ChevronRight size={15} color={colors.textMuted} strokeWidth={2.2} />
         </Pressable>
       ) : null}
     </View>

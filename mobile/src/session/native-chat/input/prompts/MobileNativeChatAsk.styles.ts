@@ -1,15 +1,14 @@
 import { StyleSheet } from 'react-native'
 import { radii, spacing, type } from '../../../../theme/mobile-theme'
 import { themedStyleSheet } from '../../../../theme/themed-styles'
-import { LIST_ROW_PADDING } from '../../../../components/list/ListGroup'
 
 const MIN_TOUCH_TARGET = 44
-export const ASK_CARD_PADDING = spacing.md
-/** The radio, and the title's glyph above it, in one slot so their centres line up. */
+export const ASK_CARD_PADDING = spacing.lg
+/** The radio or check in an option's row. */
 export const PROMPT_CARD_MARK_SLOT = 20
-export const TITLE_GLYPH_SIZE = 18
 /** Where a row's text starts inside the group, and its hairline with it. */
-export const PROMPT_CARD_TEXT_INSET = LIST_ROW_PADDING + PROMPT_CARD_MARK_SLOT + spacing.md
+export const OPTION_PADDING = spacing.md
+export const PROMPT_CARD_TEXT_INSET = OPTION_PADDING + PROMPT_CARD_MARK_SLOT + spacing.md
 const FOOTER_HEIGHT = 36
 
 // One card for every question and approval: a title row, one inset group of rows, Not now (+ Send).
@@ -20,10 +19,10 @@ export const mobileNativeChatAskStylesSheet = themedStyleSheet((colors) => ({
     minHeight: 0,
     marginHorizontal: spacing.lg,
     marginBottom: spacing.xsm,
-    backgroundColor: colors.composerSurface,
+    backgroundColor: colors.answerCardSurface,
     borderRadius: radii.floating,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.floatingCardBorder,
+    borderWidth: 1,
+    borderColor: colors.answerCardBorder,
     overflow: 'hidden'
   },
   tabs: {
@@ -61,26 +60,12 @@ export const mobileNativeChatAskStylesSheet = themedStyleSheet((colors) => ({
     paddingHorizontal: ASK_CARD_PADDING,
     paddingTop: ASK_CARD_PADDING
   },
-  // A glyph and the question, the glyph over the rows' radios and the text on their text edge.
+  // On the card's own padding, under the banner's name.
   titleRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: spacing.md,
-    minHeight: 32,
-    paddingHorizontal: LIST_ROW_PADDING,
-    paddingVertical: spacing.xsm
-  },
-  titleRowFlush: {
-    minHeight: 24,
     gap: spacing.sm,
-    paddingHorizontal: 0,
-    paddingVertical: 0
-  },
-  titleMark: {
-    width: PROMPT_CARD_MARK_SLOT,
-    height: type.rowTitle.lineHeight,
-    alignItems: 'center',
-    justifyContent: 'center'
+    minHeight: 24
   },
   titleText: { flex: 1 },
   // 44×44 touch target aligned with the title's first line; mirrors the strip's expand chevron.
@@ -103,13 +88,12 @@ export const mobileNativeChatAskStylesSheet = themedStyleSheet((colors) => ({
   context: {
     gap: spacing.xsm,
     paddingLeft: PROMPT_CARD_TEXT_INSET,
-    paddingRight: LIST_ROW_PADDING
+    paddingRight: OPTION_PADDING
   },
   group: {
-    marginTop: spacing.sm,
+    marginTop: spacing.md,
     borderRadius: radii.surface,
-    // The mock's group colour in both schemes: sheetGroup is white in light, the card's own colour.
-    backgroundColor: colors.bgRaised,
+    backgroundColor: colors.answerCardRow,
     overflow: 'hidden'
   },
   row: {
@@ -117,7 +101,7 @@ export const mobileNativeChatAskStylesSheet = themedStyleSheet((colors) => ({
     alignItems: 'center',
     gap: spacing.md,
     minHeight: 48,
-    paddingHorizontal: LIST_ROW_PADDING,
+    paddingHorizontal: OPTION_PADDING,
     paddingVertical: spacing.sm
   },
   rowTwoLine: { minHeight: 60 },
@@ -127,7 +111,7 @@ export const mobileNativeChatAskStylesSheet = themedStyleSheet((colors) => ({
     fontWeight: '500',
     color: colors.textPrimary
   },
-  rowTitleDestructive: { color: colors.statusRed },
+  rowTitleDestructive: { color: colors.answerCardDestructiveText },
   rowSubtitle: {
     ...type.rowSubtitle,
     color: colors.textSecondary
@@ -150,8 +134,8 @@ export const mobileNativeChatAskStylesSheet = themedStyleSheet((colors) => ({
     justifyContent: 'space-between',
     minHeight: FOOTER_HEIGHT + ASK_CARD_PADDING,
     marginTop: spacing.md,
-    // Not now sits on the glyph and radio column.
-    paddingLeft: ASK_CARD_PADDING + LIST_ROW_PADDING,
+    // Not now sits on the title's edge.
+    paddingLeft: ASK_CARD_PADDING,
     paddingRight: ASK_CARD_PADDING,
     paddingBottom: ASK_CARD_PADDING,
     gap: spacing.sm

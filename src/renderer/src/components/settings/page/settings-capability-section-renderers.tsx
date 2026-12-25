@@ -172,7 +172,7 @@ export function renderOrchestrationSettingsSection(
       title={t('auto.components.settings.Settings.00c3a7950d', 'Orchestration')}
       description={t(
         'auto.components.settings.Settings.475980f53d',
-        'Coordinate multiple coding agents through Ceruden.'
+        'Let one agent hand work to others and follow it through.'
       )}
       searchEntries={navigation.getSectionSearchEntries('orchestration')}
     >

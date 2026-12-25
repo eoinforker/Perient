@@ -9,7 +9,7 @@ export const InstaboxMachineSchema = lazyZodSchema(() =>
     id: z.string().min(1),
     name: z.string().nullish().catch(null),
     state: z.string().default('unknown'),
-    labels: z.record(z.string(), z.string()).nullish().catch(null),
+    metadata: z.record(z.string(), z.string()).nullish().catch(null),
     guestUser: z.string().nullish().catch(null),
     createdAt: z.string().nullish().catch(null),
     readyAt: z.string().nullish().catch(null),
@@ -42,11 +42,19 @@ export const InstaboxOperationSchema = lazyZodSchema(() =>
 )
 
 export const InstaboxMachineListSchema = lazyZodSchema(() =>
-  z.union([
-    z.array(InstaboxMachineSchema),
-    z.object({ machines: z.array(InstaboxMachineSchema) }).transform((v) => v.machines),
-    z.object({ items: z.array(InstaboxMachineSchema) }).transform((v) => v.items)
-  ])
+  z.object({
+    machines: z.array(InstaboxMachineSchema),
+    nextCursor: z
+      .string()
+      .min(1)
+      .nullish()
+      .catch(null)
+      .transform((cursor) => cursor ?? null)
+  })
+)
+
+export const InstaboxLateErrorSchema = lazyZodSchema(() =>
+  z.object({ error: z.object({ code: z.string() }), status: z.number().int().min(400) })
 )
 
 export const InstaboxMeSchema = lazyZodSchema(() =>
@@ -128,6 +136,13 @@ export function parseInstaboxSshAccess(
   return null
 }
 
+const MESSAGES: Record<string, string | undefined> = {
+  card_required:
+    'InstaBox asks new accounts to add a card before their first free computer. It isn’t charged. Add it on InstaBox, then try again.',
+  quota_exceeded:
+    'Your InstaBox plan has no room for another computer. The free plan holds one, even while it sleeps. Delete that one or upgrade on InstaBox, then try again.'
+}
+
 export function extractInstaboxError(
   body: unknown,
   status: number
@@ -143,7 +158,7 @@ export function extractInstaboxError(
     const code = 'code' in err && typeof err.code === 'string' ? err.code : null
     const message =
       'message' in err && typeof err.message === 'string' ? err.message : `HTTP ${status}`
-    return { code, message }
+    return { code, message: (code && MESSAGES[code]) || message }
   }
   if (body && typeof body === 'object' && 'message' in body && typeof body.message === 'string') {
     return { code: null, message: body.message }

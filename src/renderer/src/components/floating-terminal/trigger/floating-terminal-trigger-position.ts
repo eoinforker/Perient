@@ -1,6 +1,7 @@
 const TRIGGER_SIZE = 36
-const DEFAULT_RIGHT_GAP = 24
-const DEFAULT_BOTTOM_GAP = 72
+const DEFAULT_RIGHT_GAP = 16
+// 16px clear of the 24px status bar.
+const DEFAULT_BOTTOM_GAP = 40
 const DRAG_MARGIN = 8
 const TITLEBAR_SAFE_TOP = 36
 const KEEP_CLEAR_GAP = 8

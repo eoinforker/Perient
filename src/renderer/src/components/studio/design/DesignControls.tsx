@@ -150,6 +150,7 @@ export function DesignControls({
           ))}
         </div>
         <SettingsSegmentedControl
+          size="md"
           ariaLabel={t('perient.design.size', 'Size')}
           value={recipe.format}
           onChange={(format) => edit({ format })}
@@ -211,6 +212,7 @@ export function DesignControls({
 
       <Section title={t('perient.design.type', 'Type')} part="typeface" {...lock}>
         <SettingsSegmentedControl
+          size="md"
           ariaLabel={t('perient.design.type', 'Type')}
           value={recipe.typeface}
           onChange={(typeface) => edit({ typeface })}
@@ -269,6 +271,7 @@ export function DesignControls({
         {recipe.picture ? (
           <>
             <SettingsSegmentedControl
+              size="md"
               ariaLabel={t('perient.design.look', 'Look')}
               value={recipe.treatment}
               onChange={(treatment) => edit({ treatment })}

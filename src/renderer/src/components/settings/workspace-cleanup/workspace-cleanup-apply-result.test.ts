@@ -89,7 +89,7 @@ it.each<{
     outcome: 'transport lost the reply',
     result: null,
     title: 'Cleanup may still be running',
-    description: 'Check Workspace Cleanup in Settings for what was deleted.'
+    description: 'Check Workspace cleanup in Settings for what was deleted.'
   }
 ])('reports $outcome', ({ result, outcome: _outcome, ...copy }) => {
   expect(workspaceCleanupApplyResultCopy(result, true)).toEqual(copy)

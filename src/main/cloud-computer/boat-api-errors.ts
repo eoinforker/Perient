@@ -29,7 +29,9 @@ export class BoatApiError extends Error {
     readonly status: number | null,
     readonly code: string | null,
     message: string,
-    readonly retryAfterMs: number | null = null
+    readonly retryAfterMs: number | null = null,
+    /** Who answered: Ceruden Cloud speaks Boat's API, but its own words suit its customers better. */
+    readonly service: string = 'Boat'
   ) {
     super(message)
     this.name = 'BoatApiError'
@@ -44,7 +46,7 @@ export function parseJson(text: string): unknown {
   }
 }
 
-export function toApiError(response: Response, json: unknown): BoatApiError {
+export function toApiError(response: Response, json: unknown, service = 'Boat'): BoatApiError {
   const parsed = ErrorBodySchema.safeParse(json)
   const body = parsed.success ? parsed.data : null
   const code = body?.code ?? body?.error?.code ?? null
@@ -56,8 +58,9 @@ export function toApiError(response: Response, json: unknown): BoatApiError {
   return new BoatApiError(
     response.status,
     code,
-    body?.message ?? body?.error?.message ?? `Boat answered with status ${response.status}.`,
-    retryAfterMs
+    body?.message ?? body?.error?.message ?? `${service} answered with status ${response.status}.`,
+    retryAfterMs,
+    service
   )
 }
 

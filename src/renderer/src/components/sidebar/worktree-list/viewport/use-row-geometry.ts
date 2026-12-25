@@ -1,3 +1,4 @@
+import { SIDEBAR_ROW_GAP } from '../rows/indentation'
 import { useCallback, useMemo } from 'react'
 import type React from 'react'
 import type { RenderRow } from '../listing/render-row'
@@ -198,7 +199,7 @@ export function useWorktreeRowGeometry(args: {
             next && range.next !== undefined
               ? Math.max(0, next.start + projection.frames[range.next].before - bottom)
               : projection.frames[range.first].parent === null
-                ? 6
+                ? SIDEBAR_ROW_GAP
                 : 4
           return [
             {

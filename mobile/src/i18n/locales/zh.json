@@ -1814,22 +1814,13 @@
     },
     "dictationSetupSheet": {
       "description": "在此即可下载或选择模型，并在已配对的电脑上启用听写",
-      "download": "下载",
       "hostUpdateFeature": "语音听写需要更高版本。",
       "downloadFailed": "下载失败",
-      "downloadModel": "下载 {{model}}",
       "enabled": "已启用听写",
-      "inUse": "使用中",
       "loadFailed": "加载失败",
-      "modelExtracting": "{{details}} · 正在解压…",
-      "modelProgress": "{{details}} · {{progress}}%",
-      "modelSize": "{{size}} MB",
-      "recommended": "推荐",
       "selectFailed": "无法选择模型",
       "title": "设置语音听写",
-      "updateFailed": "无法更新",
-      "use": "使用",
-      "useModel": "使用 {{model}}"
+      "updateFailed": "无法更新"
     },
     "diffReviewBody": {
       "binaryDiff": "二进制差异",
@@ -5776,7 +5767,6 @@
       "stageAll": "全部暂存",
       "mergedCleanly": "已无冲突合并",
       "unstageAll": "全部取消暂存",
-      "onThisBranch": "此分支上 {{count}}",
       "versusBase": "对比 {{base}}"
     },
     "diff": {

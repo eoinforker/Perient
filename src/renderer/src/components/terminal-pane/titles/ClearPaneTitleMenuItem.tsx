@@ -14,7 +14,7 @@ export function ClearPaneTitleMenuItem({
   return (
     <DropdownMenuItem onSelect={onSelect}>
       <X />
-      {t('auto.components.terminal.pane.TerminalContextMenu.clearPaneTitle', 'Clear Pane Title')}
+      {t('auto.components.terminal.pane.TerminalContextMenu.clearPaneTitle', 'Clear pane title')}
       {shortcut ? <DropdownMenuShortcut>{shortcut}</DropdownMenuShortcut> : null}
     </DropdownMenuItem>
   )

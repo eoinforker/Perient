@@ -3,10 +3,10 @@ import { themedStyleSheet } from '../theme/themed-styles'
 export const hostScreenPrimaryStylesSheet = themedStyleSheet((colors) => ({
   container: {
     flex: 1,
-    backgroundColor: colors.bgBase
+    backgroundColor: colors.groupedPage
   },
   topChromeSafeArea: {
-    backgroundColor: colors.bgBase
+    backgroundColor: colors.groupedPage
   },
   hostPlatformText: {
     marginLeft: 16,

@@ -30,14 +30,14 @@ export function NativeChatPaneMenuItems({
       <DropdownMenuSeparator />
       <DropdownMenuItem onSelect={actions.onSplitRight}>
         <PanelRightClose />
-        {t('auto.components.terminal.pane.TerminalContextMenu.20e565d865', 'Split Terminal Right')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.20e565d865', 'Split terminal right')}
         {splitShortcutLabels ? (
           <DropdownMenuShortcut>{splitShortcutLabels.right}</DropdownMenuShortcut>
         ) : null}
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={actions.onSplitDown}>
         <PanelBottomClose />
-        {t('auto.components.terminal.pane.TerminalContextMenu.98bccf4fa2', 'Split Terminal Down')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.98bccf4fa2', 'Split terminal down')}
         {splitShortcutLabels ? (
           <DropdownMenuShortcut>{splitShortcutLabels.down}</DropdownMenuShortcut>
         ) : null}
@@ -45,21 +45,21 @@ export function NativeChatPaneMenuItems({
       {actions.canEqualizePaneSizes ? (
         <DropdownMenuItem onSelect={actions.onEqualizePaneSizes}>
           <PanelsTopLeft />
-          {t('auto.components.terminal.pane.TerminalContextMenu.06c2b0f043', 'Equalize Pane Sizes')}
+          {t('auto.components.terminal.pane.TerminalContextMenu.06c2b0f043', 'Equalize pane sizes')}
         </DropdownMenuItem>
       ) : null}
       {actions.canExpandPane ? (
         <DropdownMenuItem onSelect={actions.onToggleExpand}>
           {actions.isPaneExpanded ? <Minimize2 /> : <Maximize2 />}
           {actions.isPaneExpanded
-            ? t('auto.components.terminal.pane.TerminalContextMenu.df766809e0', 'Collapse Pane')
-            : t('auto.components.terminal.pane.TerminalContextMenu.925f49f210', 'Expand Pane')}
+            ? t('auto.components.terminal.pane.TerminalContextMenu.df766809e0', 'Collapse pane')
+            : t('auto.components.terminal.pane.TerminalContextMenu.925f49f210', 'Expand pane')}
         </DropdownMenuItem>
       ) : null}
       <DropdownMenuSeparator />
       <DropdownMenuItem onSelect={actions.onSetTitle}>
         <Pencil />
-        {t('auto.components.terminal.pane.TerminalContextMenu.39809d152f', 'Set Title…')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.39809d152f', 'Set title…')}
       </DropdownMenuItem>
       {actions.canClearPaneTitle ? (
         <ClearPaneTitleMenuItem onSelect={actions.onClearPaneTitle} />
@@ -67,23 +67,23 @@ export function NativeChatPaneMenuItems({
       {actions.canCopyAgentSessionId ? (
         <DropdownMenuItem onSelect={actions.onCopyAgentSessionId}>
           <Copy />
-          {t('components.terminalPane.TerminalContextMenu.copySessionId', 'Copy Session ID')}
+          {t('components.terminalPane.TerminalContextMenu.copySessionId', 'Copy session ID')}
         </DropdownMenuItem>
       ) : null}
       <DropdownMenuItem onSelect={actions.onCopyTerminalId}>
         <Copy />
-        {t('auto.components.terminal.pane.TerminalContextMenu.copyTerminalId', 'Copy Terminal ID')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.copyTerminalId', 'Copy terminal ID')}
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={actions.onCopyPaneId}>
         <Copy />
-        {t('auto.components.terminal.pane.TerminalContextMenu.2cf85a6a55', 'Copy Pane ID')}
+        {t('auto.components.terminal.pane.TerminalContextMenu.2cf85a6a55', 'Copy pane ID')}
       </DropdownMenuItem>
       {actions.canClosePane ? (
         <>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onSelect={actions.onClosePane}>
             <X />
-            {t('auto.components.terminal.pane.TerminalContextMenu.8c17d6786d', 'Close Pane')}
+            {t('auto.components.terminal.pane.TerminalContextMenu.8c17d6786d', 'Close pane')}
           </DropdownMenuItem>
         </>
       ) : null}

@@ -45,24 +45,24 @@ export function TerminalWorkspaceDialogs({
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle className="text-sm">
-              {t('auto.components.Terminal.21295c6b8c', 'Unsaved Changes')}
+              {t('auto.components.Terminal.21295c6b8c', 'Save changes?')}
             </DialogTitle>
             <DialogDescription className="text-xs">
               {saveDialogFile
                 ? t(
                     'auto.components.Terminal.61ed600d29',
-                    '"{{value0}}" has unsaved changes. Do you want to save before closing?',
+                    '"{{value0}}" has unsaved changes. Closing without saving loses them.',
                     { value0: basename(saveDialogFile.relativePath) }
                   )
                 : t('auto.components.Terminal.46e08bc5c8', 'This file has unsaved changes.')}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={handleSaveDialogCancel}>
+            <Button type="button" variant="ghost" size="sm" onClick={handleSaveDialogCancel}>
               {t('auto.components.Terminal.f82e9f02df', 'Cancel')}
             </Button>
             <Button type="button" variant="outline" size="sm" onClick={handleSaveDialogDiscard}>
-              {t('auto.components.Terminal.0037b21794', "Don't Save")}
+              {t('auto.components.Terminal.0037b21794', "Don't save")}
             </Button>
             <Button type="button" size="sm" onClick={handleSaveDialogSave}>
               {t('auto.components.Terminal.cd51e28d8b', 'Save')}
@@ -82,22 +82,22 @@ export function TerminalWorkspaceDialogs({
         <DialogContent className="max-w-sm" showCloseButton={false}>
           <DialogHeader>
             <DialogTitle className="text-sm">
-              {t('auto.components.Terminal.2fa9c69ff3', 'Close Window?')}
+              {t('auto.components.Terminal.2fa9c69ff3', 'Close window?')}
             </DialogTitle>
             <DialogDescription className="text-xs">
               {windowCloseDialogKind === 'unverifiable'
                 ? t(
                     'auto.components.Terminal.b7c1f0a934',
-                    'A remote host could not be reached, so Ceruden cannot tell whether work is still running there. Close the window anyway?'
+                    'A remote host could not be reached, so Ceruden cannot tell whether work is still running there. Closing the window may stop it.'
                   )
                 : t(
                     'auto.components.Terminal.93c2e9d845',
-                    'There is running work in chats or terminals. Close the window anyway?'
+                    'There is running work in chats or terminals. Closing the window may stop it.'
                   )}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={cancelWindowClose}>
+            <Button type="button" variant="ghost" size="sm" onClick={cancelWindowClose}>
               {t('auto.components.Terminal.f82e9f02df', 'Cancel')}
             </Button>
             <Button
@@ -110,7 +110,7 @@ export function TerminalWorkspaceDialogs({
                 void confirmNativeWindowClose()
               }}
             >
-              {t('auto.components.Terminal.73768427cf', 'Close')}
+              {t('components.terminal.closeWindow', 'Close window')}
             </Button>
           </DialogFooter>
         </DialogContent>

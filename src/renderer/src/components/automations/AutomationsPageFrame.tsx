@@ -2,8 +2,9 @@ import React, { createContext, useContext, useRef } from 'react'
 import { PageBackButton } from '../ui/page-back-button'
 import { cn } from '@/lib/class-names'
 import { RAIL_PAGE_GUTTER_X, RailPageBody } from '@/components/rail-page/RailPage'
+import { useAutomationsPageClose } from './use-automations-list-chrome'
 import { useIsNarrowerThan } from '@/components/rail-page/use-is-narrower-than'
-import { RailPageBand } from '@/components/rail-page/RailPageHeader'
+import { RailPageBand, RailPageCloseButton } from '@/components/rail-page/RailPageHeader'
 
 /**
  * One column for every Automations page: the header and the body share width and gutter.
@@ -39,16 +40,18 @@ export function AutomationsPageFrame({
 }): React.JSX.Element {
   const headerRef = useRef<HTMLDivElement>(null)
   const compact = useIsNarrowerThan(headerRef, compactBelowPx)
+  const close = useAutomationsPageClose()
   const pageNotice = useContext(AutomationsPageNoticeContext)
   return (
     <>
-      <RailPageBand>
+      <RailPageBand className="gap-1.5">
         <div ref={headerRef} className="flex min-w-0 flex-1 items-center gap-3">
           <div className="flex min-w-0 flex-1 items-center">{nav}</div>
           {actions ? (
-            <div className="flex shrink-0 items-center gap-2">{actions({ compact })}</div>
+            <div className="flex shrink-0 items-center gap-1.5">{actions({ compact })}</div>
           ) : null}
         </div>
+        <RailPageCloseButton {...close} escapeCloses={false} />
       </RailPageBand>
       {bodyScroll === 'page' ? (
         <div className="scrollbar-sleek min-h-0 flex-1 overflow-auto">

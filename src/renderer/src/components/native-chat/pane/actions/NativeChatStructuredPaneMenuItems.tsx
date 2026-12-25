@@ -34,12 +34,12 @@ export function NativeChatStructuredPaneMenuItems({
       {leadingSeparator ? <DropdownMenuSeparator /> : null}
       <DropdownMenuItem onSelect={actions.onSplitRight}>
         <PanelRightClose />
-        {t('components.native-chat.splitRight', 'Split Right')}
+        {t('components.native-chat.splitRight', 'Split right')}
         <DropdownMenuShortcut>{splitShortcutLabels?.right}</DropdownMenuShortcut>
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={actions.onSplitDown}>
         <PanelBottomClose />
-        {t('components.native-chat.splitDown', 'Split Down')}
+        {t('components.native-chat.splitDown', 'Split down')}
         <DropdownMenuShortcut>{splitShortcutLabels?.down}</DropdownMenuShortcut>
       </DropdownMenuItem>
       {providerSessionId || resolveCerudenSessionId ? (

@@ -42,12 +42,12 @@ export function WorktreeCopySubMenu({ model }: { model: WorktreeContextMenuModel
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={model.handleCopyName} disabled={model.isDeleting}>
           <Copy className="size-3.5" />
-          {t('auto.components.sidebar.WorktreeContextMenu.copyNameOption', 'Worktree Name')}
+          {t('auto.components.sidebar.WorktreeContextMenu.copyNameOption', 'Workspace name')}
         </DropdownMenuItem>
         {model.worktree.firstAgentMessageRenameError ? (
           <DropdownMenuItem onSelect={model.handleCopyRenameError} disabled={model.isDeleting}>
             <Copy className="size-3.5" />
-            {t('auto.components.sidebar.WorktreeContextMenu.copyAutoNameError', 'Auto-Name Error')}
+            {t('auto.components.sidebar.WorktreeContextMenu.copyAutoNameError', 'Auto-name error')}
           </DropdownMenuItem>
         ) : null}
       </DropdownMenuSubContent>
@@ -72,7 +72,7 @@ export function WorktreeLineageSubMenu({ model }: { model: WorktreeContextMenuMo
     <DropdownMenuSub>
       <DropdownMenuSubTrigger disabled={isDeleting}>
         <GitFork className="size-3.5" />
-        {t('auto.components.sidebar.WorktreeContextMenu.lineageSubmenu', 'Parent & Children')}
+        {t('auto.components.sidebar.WorktreeContextMenu.lineageSubmenu', 'Parent & children')}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent>
         {model.canCreateChildWorktree ? (
@@ -80,7 +80,7 @@ export function WorktreeLineageSubMenu({ model }: { model: WorktreeContextMenuMo
             <GitBranchPlus className="size-3.5" />
             {t(
               'auto.components.sidebar.WorktreeContextMenu.newChildWorktree',
-              'New Child Worktree...'
+              'New child workspace…'
             )}
           </DropdownMenuItem>
         ) : null}
@@ -99,7 +99,7 @@ export function WorktreeLineageSubMenu({ model }: { model: WorktreeContextMenuMo
         {validParentWorktreeId ? (
           <DropdownMenuItem onSelect={model.handleOpenParent} disabled={isDeleting}>
             <Workflow className="size-3.5" />
-            {t('auto.components.sidebar.WorktreeContextMenu.8d9cd19d09', 'Open Parent Worktree')}
+            {t('auto.components.sidebar.WorktreeContextMenu.8d9cd19d09', 'Open parent workspace')}
           </DropdownMenuItem>
         ) : null}
         {hasParentLink ? (
@@ -125,7 +125,7 @@ export function WorktreeProjectGroupSubMenu({ model }: { model: WorktreeContextM
     <DropdownMenuSub>
       <DropdownMenuSubTrigger disabled={isDeleting}>
         <Folders className="size-3.5" />
-        {t('auto.components.sidebar.WorktreeContextMenu.projectGroupSubmenu', 'Project Group')}
+        {t('auto.components.sidebar.WorktreeContextMenu.projectGroupSubmenu', 'Project group')}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent>
         <DropdownMenuItem onSelect={model.handleCreateGroupFromRepo} disabled={isDeleting}>

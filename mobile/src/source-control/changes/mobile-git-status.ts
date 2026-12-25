@@ -142,8 +142,9 @@ export function statusColor(status: MobileGitFileStatus, colors: MobilePalette):
     case 'renamed':
       return colors.accentBlue
     case 'untracked':
-      return colors.statusAmber
+      return colors.statusAmberText
     case 'modified':
+      return colors.gitDecorationModified
     default:
       return colors.textSecondary
   }

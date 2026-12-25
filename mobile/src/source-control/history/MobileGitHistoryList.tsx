@@ -288,6 +288,10 @@ export const MobileGitHistoryList = memo(function MobileGitHistoryList({
       <MobileStateView
         icon={GitCommitHorizontal}
         title={t('sourceControl.gitHistoryList.noCommits', 'No commits.')}
+        message={t(
+          'sourceControl.gitHistoryList.noCommitsDetail',
+          'Each commit in this workspace shows up here. Commit a change to make the first.'
+        )}
         bottomInset={bottomInset}
       />
     )

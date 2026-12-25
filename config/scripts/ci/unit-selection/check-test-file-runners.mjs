@@ -55,6 +55,13 @@ const NON_UNIT_TEST_RUNNERS = [
     mirrors: ["'src/cli/bot-orchestration-eval/*.eval.ts'"]
   },
   {
+    name: 'Ceruden Cloud service (npm test in its folder, before a deploy)',
+    manual: true,
+    include: ['examples/ceruden-cloud-control-plane/test/*.test.mjs'],
+    sources: ['examples/ceruden-cloud-control-plane/package.json'],
+    mirrors: ['node --test test/*.test.mjs']
+  },
+  {
     name: 'mobile',
     include: ['mobile/src/**/*.test.ts', 'mobile/src/**/*.test.tsx', 'mobile/scripts/**/*.test.ts'],
     sources: ['mobile/vitest.config.ts'],

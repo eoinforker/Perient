@@ -3475,7 +3475,6 @@
       "loadingHint": "Linear sorunu yükleniyor…"
     },
     "renderCapOverflow": "{{value0}} tane daha",
-    "seeMore": "Daha fazla gör",
     "filter": {
       "emptyTitle": "Etkin filtreyle eşleşen sonuç yok",
       "emptySubtitle": "Yukarıdaki filtreyi temizleyin veya daha fazla sunucu ve projeyi kapsayacak şekilde genişletin.",
@@ -5372,7 +5371,6 @@
         "unsavedPresetCreateHint": "Ön ayar değişiklikleri kaydedilmedi. Oluşturmak için Gelişmiş bölümünden kaydedin veya iptal edin."
       },
       "NewWorkspaceComposerModal": {
-        "createWorktree": "Worktree oluştur",
         "createWorkspace": "Çalışma alanı oluştur"
       },
       "PullRequestConfirmation": {
@@ -5670,7 +5668,6 @@
         "dfc0c79bd8": "Sorunlar",
         "8a07f21e76": "Sağlık",
         "851017590d": "Linear erişimi ekle",
-        "228b25028f": "Size atanan Linear sorunlarına buradan göz atın ve doğrudan çalışmaya başlayın.",
         "6d56559467": "Linear hesabınızı bağlayın",
         "linearLoginUnreadableTitle": "Linear'ı yeniden bağla",
         "linearLoginUnreadableBody": "Kayıtlı Linear oturum açma bilgileri okunamıyor. Ayarlar'dan yeniden bağlayın.",
@@ -5680,7 +5677,6 @@
         "63b2abd3aa": "Jira sorunları",
         "e7115334aa": "Jira'yı gizle",
         "83bce6be5c": "Jira'ya bağlan",
-        "b518ae6307": "Jira sorunlarına buradan göz atın, sorunları düzenleyin, yeni sorunlar oluşturun ve doğrudan bu sorunlar üzerinden çalışmaya başlayın.",
         "a150c59da7": "Jira sitenizi bağlayın",
         "bcdc1330b2": "GitLab'de aç",
         "00b7ffb952": "Tür / Durum",
@@ -5719,7 +5715,6 @@
         "d09b7631b7": "Jira sitesi değiştirilemedi.",
         "8029e2bd4d": "Linear'da açmak için bir Linear takımı seçin",
         "609532fae7": "Varsayılan görev kaynağı kaydedilemedi.",
-        "4826fd1ad8": "Kapat · Esc",
         "1a06219d5c": "Görevleri kapat",
         "3f594861a5": "Takım seçimi kaydedilemedi.",
         "d0d570b306": "Linear çalışma alanı değiştirilemedi.",
@@ -5921,7 +5916,6 @@
         "gitlabSearchMrs": "GitLab birleştirme isteklerini ara"
       },
       "Terminal": {
-        "73768427cf": "Kapat",
         "f82e9f02df": "İptal",
         "b7c1f0a934": "Bir uzak sunucuya ulaşılamadığı için Ceruden orada işin hala çalışıp çalışmadığını belirleyemiyor. Pencere yine de kapatılsın mı?",
         "2fa9c69ff3": "Pencere Kapatılsın mı?",
@@ -6016,7 +6010,6 @@
         "66b5a67bee": "Esc",
         "45def60329": "Aç",
         "f65d992a11": "Enter",
-        "c5081f2814": "Geçerli Worktree",
         "52404f8096": "Geçerli Sekme",
         "739bda980c": "birincil",
         "556e7232ca": "Geçerli",
@@ -6511,11 +6504,6 @@
         }
       },
       "workspace": {
-        "space": {
-          "WorkspaceSpacePage": {
-            "ecf72fdc3b": "Geri"
-          }
-        },
         "cleanup": {
           "WorkspaceCleanupDialog": {
             "bbb1ab6a6f": "{{value0}} seç",
@@ -9336,7 +9324,6 @@
           "4c2eaa78cc": "Bağlı bir çalışma alanını taşımak, eşleşen bir iş akışı durumu varsa ilgili Linear sorununun durumunu günceller."
         },
         "WorkspaceKanbanStatusLane": {
-          "8ad104642b": "Boş",
           "3611d1ae7f": "Çalışma alanı panosu sütunlarını yeniden boyutlandır",
           "2df01a03ff": "Eşleşme yok",
           "newWorkspaceIn": "{{status}} durumunda yeni çalışma alanı"
@@ -11721,8 +11708,6 @@
           "serverAccessRevoked": "Erişim iptal edildi",
           "pairedTwice": "{{value0}} ile aynı sunucu, iki kez eşleştirilmiş. Projelerinin düzenlenebilmesi için birini kaldırın.",
           "serverReplaced": "{{value0}}, bu bilgisayarın eşleştiği Ceruden sunucusu değil: Ceruden ana makineye farklı bir SSH kullanıcısı olarak bağlanıyor veya sunucu yeniden yüklendi. Buradaki ⋯ menüsünü açıp Unut… seçeneğini seçin, ardından mevcut sunucuyla eşleştirmek için SSH ana makinesine bağlanın.",
-          "6f303a89a3": "Sunucu Değiştir",
-          "4ae8a4a381": "Sunucuyu Kaldır",
           "removeDefaultServerRowMenuDescription": "Bu sunucu yeni projeler için varsayılan ana makinedir. Kaldırmadan önce bir sunucunun ⋯ menüsünden varsayılan ana makineyi değiştirin. Ana makinedeki mevcut oturumlar olduğu gibi kalır.",
           "connectedNewProjectsRowMenuHint": "{{value0}} sunucusuna bağlanıldı. Yeni projeleri varsayılan olarak bu sunucuda oluşturmak için sunucunun ⋯ menüsünden “Yeni projeleri burada aç” seçeneğini seçin.",
           "removeDefaultServerRowMenuBlocked": "Bu sunucu yeni projeler için varsayılan ana makinedir. Kaldırmadan önce bir sunucunun ⋯ menüsünden varsayılan ana makineyi değiştirin.",
@@ -18652,7 +18637,6 @@
           "diagnosticsCopyFailed": "Tanılama bilgileri kopyalanamadı"
         },
         "MobilePageToolbar": {
-          "ad2284a9e2": "Kapat · Esc",
           "9883b58693": "Ceruden Mobile'ı kapat",
           "fb5f28330e": "Kenar çubuğunda göster",
           "c669abcf8f": "Kenar çubuğundan gizle",
@@ -18661,52 +18645,14 @@
         },
         "PhoneCarousel": {
           "96d651cb87": "Terminal oturumu",
-          "93217b41c1": "Worktree listesi",
           "89c7713645": "Ceruden Mobile ana ekranı"
         },
         "slides": {
           "HomeSlide": {
             "a4c3f7b7aa": "Görevler",
-            "cf3f98fa3f": "Bağlantı Kesildi",
             "19c212e25e": "MacBook Pro",
-            "2f1a1d10c4": "Masaüstleri",
-            "af761a0c0d": "Ayarlar",
-            "5d94e8ddcc": "Ceruden",
-            "dc1f3f5535": "Kaldığınız yerden devam edin",
-            "c2a0215163": "Girdi bekleniyor",
             "0c14dac908": "2 dk",
-            "609517273b": "Çalışıyor",
-            "005afbad3d": "şimdi",
-            "04a94cadee": "40 worktree · 5 etkin",
-            "b5308d5e2c": "M1 Mini",
-            "aefd110ea5": "Bir bilgisayar eşleştir",
-            "d08ee9c466": "Yeni çalışma alanı",
-            "aa44b4a6b2": "Kayıtlarınıza ve incelemelerinize göz atın",
-            "eda5c8d01b": "Otomasyonlar",
-            "cd2ad5b641": "Ajanların çalışmalarını zamanlayın ve çalıştırma kayıtlarını görüntüleyin"
-          },
-          "TerminalSlide": {
-            "0bb39f8fe6": "Gönder",
-            "69334b4b10": "Sesli yazdırma",
-            "29f2d13839": "Bir komut yazın…",
-            "fa22927f13": "Yapıştır",
-            "985373052e": "Telefon moduna geç",
-            "606aa93192": "Dosyalar",
-            "94febb0976": "Kaynak kontrolü",
-            "8d6516312d": "2 terminal · claude etkin",
-            "8fd998acd3": "Geri"
-          },
-          "WorktreeListSlide": {
-            "357a519567": "Etkin",
-            "79a24ff530": "Sabitlenmiş",
-            "22971156df": "Repo",
-            "17f9e0d226": "Son",
-            "0e3e809a4b": "Filtrele",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "Geri",
-            "previewAwaitingPermission": "izin bekleniyor · sudo apt install",
-            "previewInvestigatingQueue": "claude · macOS bildirim kuyruğu inceleniyor…",
-            "previewRefactorMock": "claude · v3 mock’u gerçek ekranları kullanacak şekilde yeniden düzenleniyor…"
+            "609517273b": "Çalışıyor"
           }
         },
         "CustomNetworkAddressDialog": {
@@ -21014,7 +20960,6 @@
         "AutomationsPage": {
           "295698292f": "Yeniden çalıştır",
           "0e110a3469": "Çalıştırmalar",
-          "d207ab4c25": "Bir şablondan başla",
           "15e0bfb13b": "Sil",
           "f4612e3f78": "Düzenle",
           "2faecab10b": "Şimdi Çalıştır",
@@ -21183,8 +21128,7 @@
           "tooLong": "Arama metni çok uzun, liste filtrelenmedi",
           "label": "Otomasyonları ara",
           "placeholder": "Ara...",
-          "tooLongShort": "Çok uzun",
-          "clear": "Aramayı temizle"
+          "tooLongShort": "Çok uzun"
         },
         "AutomationListLocalRows": {
           "c92c9463c6": "Otomasyon işlemleri"
@@ -22057,8 +22001,7 @@
         },
         "ArtifactListSearchField": {
           "label": "Artifact'leri ara",
-          "placeholder": "Ara...",
-          "clear": "Aramayı temizle"
+          "placeholder": "Ara..."
         },
         "ArtifactListTableHeader": {
           "name": "Ad",
@@ -26293,7 +26236,6 @@
       "runChatUnavailable": "Çalıştırma sohbeti kullanılamıyor. Çalışma alanı gösteriliyor; kaydedilen çıktılar Çalıştırma Ayrıntıları’nda kalır."
     },
     "newWorkspace": {
-      "agentOptional": "Ajan [İsteğe bağlı]",
       "createDescription": "Projeyi ve çalışma alanı adını seçin. Bir ajan başlatmak istiyorsanız ajan seçin.",
       "directSetup": {
         "run": "Run setup",

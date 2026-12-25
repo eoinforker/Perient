@@ -7,6 +7,7 @@ import type { ManagedCerudendPreloadApi } from '../../../../../../preload/api/ru
 import type { RemoteServerUpdateEntry } from '../../../../../../shared/remote-runtime/host-updates/remote-server-update-coordinator'
 import type { UpdateCheckOptions } from '../../../../../../shared/updater/update-status-types'
 import { useTranslate } from '@/i18n/use-translate'
+import { SettingsEmptyState } from '../../section-layout/SettingsEmptyState'
 import { cn } from '@/lib/class-names'
 import { duplicatePairedServerNames } from '@/lib/workspace/ownership/duplicate-paired-servers'
 import { LoadingSpinner } from '../../../ui/LoadingSpinner'
@@ -85,11 +86,14 @@ export function RuntimeServerList({
   const { api, pending, targets, resumingId, resume, reload } = managedCatalog
 
   if (environments.length === 0 && pending.length === 0) {
-    // The Servers caption above already holds Add server, so the empty list is one quiet line.
+    // The Servers caption above already holds Add server, so the empty list has no button of its own.
     return (
-      <p className="border-x border-transparent px-4 text-xs text-muted-foreground">
-        {t('auto.components.settings.serverList.noServers', 'No servers')}
-      </p>
+      <SettingsEmptyState>
+        {t(
+          'auto.components.settings.serverList.noServers',
+          'No servers yet. Add one to run agents on another machine that has Ceruden.'
+        )}
+      </SettingsEmptyState>
     )
   }
 
@@ -100,7 +104,7 @@ export function RuntimeServerList({
     <div
       data-settings-section={firstManagedId ? undefined : 'managed-servers'}
       className={cn(
-        'divide-y divide-border rounded-lg border border-border bg-card',
+        'divide-y divide-border rounded-xl border border-border bg-card shadow-xs',
         // Past five servers the list scrolls in its card; the cap shows about five and a half rows.
         environments.length + pending.length > SETTINGS_GROUP_SCROLL_ROW_LIMIT &&
           'max-h-[20rem] scrollbar-sleek scrollbar-sleek-persistent overflow-y-auto overscroll-contain'

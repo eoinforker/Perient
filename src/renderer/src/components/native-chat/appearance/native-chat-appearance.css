@@ -120,8 +120,8 @@
   initial-value: 0px;
 }
 
-/* One side gutter for the transcript and the composer lane, set on both so unscoped hosts get it too. */
-:is(.native-chat-transcript-inset, .native-chat-composer-gutter) {
+/* One side gutter for the transcript, the composer and the cards docked above it, set on each so unscoped hosts get it too. */
+:is(.native-chat-transcript-inset, .native-chat-composer-gutter, .native-chat-lane) {
   --chat-lane-gutter: calc(var(--spacing) * 3);
 }
 
@@ -147,11 +147,12 @@
   padding-right: var(--chat-lane-start);
 }
 
-/* The message rail overlays the physical right edge, so only that side keeps its clearance. */
-@container native-chat-scroll (width >= 512px) {
-  .native-chat-transcript-inset {
-    padding-right: max(calc(var(--spacing) * 9), var(--chat-lane-half));
-  }
+/* A docked card's column: its content, not its padding, is the chat's column width. */
+.native-chat-lane {
+  width: 100%;
+  max-width: calc(var(--chat-content-max-width) + var(--chat-lane-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--chat-lane-gutter);
 }
 
 :is([data-composer-field], [data-native-chat-composer-tray-stack]) {
@@ -186,8 +187,15 @@
 }
 
 @media (width >= 40rem) {
-  :is(.native-chat-transcript-inset, .native-chat-composer-gutter) {
+  :is(.native-chat-transcript-inset, .native-chat-composer-gutter, .native-chat-lane) {
     --chat-lane-gutter: calc(var(--spacing) * 4);
+  }
+}
+
+/* Room for the message rail, on both sides so the transcript and the composer keep the same edges. */
+@container (width >= 512px) {
+  :is(.native-chat-transcript-inset, .native-chat-composer-gutter, .native-chat-lane) {
+    --chat-lane-gutter: calc(var(--spacing) * 9);
   }
 }
 

@@ -81,7 +81,7 @@ export function AccountSwitchSection({
       <AccountSwitchList heading={heading}>{children}</AccountSwitchList>
       <DropdownMenuSeparator />
       <DropdownMenuItem onSelect={onOpenSettings}>
-        {t('auto.components.status.bar.StatusBar.75ded02687', 'Manage Accounts…')}
+        {t('auto.components.status.bar.StatusBar.75ded02687', 'Manage accounts…')}
       </DropdownMenuItem>
     </>
   )

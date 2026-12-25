@@ -362,7 +362,7 @@ function MediaDownload({
               bytes: formatPreviewByteLength(state.bytes, t, locale),
               total: formatPreviewByteLength(state.total, t, locale)
             })
-          : t('files.fileMediaPreview.loading', 'Loading media...')}
+          : t('files.fileMediaPreview.loading', 'Loading media…')}
       </Text>
       {state.total > 0 ? (
         <View style={styles.progressTrack}>

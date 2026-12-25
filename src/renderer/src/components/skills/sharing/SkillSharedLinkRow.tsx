@@ -204,7 +204,7 @@ export function SkillSharedLinkRow({
                     <Trash2 />
                     {t(
                       'auto.components.skills.SkillSharedLinkRow.deletePackage',
-                      'Delete from the Cloud'
+                      'Delete from the cloud'
                     )}
                   </DropdownMenuItem>
                 </DropdownMenuContent>

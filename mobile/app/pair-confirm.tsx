@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import { View, BackHandler, ScrollView, Text, type HostInstance } from 'react-native'
+import { View, BackHandler, ScrollView, StyleSheet, Text, type HostInstance } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { ChevronLeft, CircleAlert, Laptop } from 'lucide-react-native'
@@ -15,7 +15,7 @@ import {
 } from '../src/pairing/pre-profile-pairing-coordinator'
 import type { ConnectionLogEntry } from '../src/diagnostics/connection/connection-log-types'
 import { useRefreshHostClient } from '../src/transport/connection/host-client-hooks'
-import { radii, spacing, typography } from '../src/theme/mobile-theme'
+import { radii, spacing, type, typography } from '../src/theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../src/theme/themed-styles'
 import { useMobileTranslation } from '../src/i18n/use-mobile-translation'
 import { formatConnectionLogHistory } from '../src/diagnostics/connection-diagnostics-report'
@@ -267,6 +267,7 @@ function PairConfirmContent({
   return (
     <View ref={setPairConfirmRootRef} style={[styles.container, { paddingTop: insets.top }]}>
       <NavBar
+        grouped
         leading={
           <NavBarButton
             icon={ChevronLeft}
@@ -283,7 +284,7 @@ function PairConfirmContent({
 const stylesSheet = themedStyleSheet((colors) => ({
   container: {
     flex: 1,
-    backgroundColor: colors.bgBase
+    backgroundColor: colors.groupedPage
   },
   scrollFill: { flexGrow: 1 },
   foot: {
@@ -301,10 +302,8 @@ const stylesSheet = themedStyleSheet((colors) => ({
     marginTop: spacing.lg
   },
   identityCard: {
-    backgroundColor: colors.bgPanel,
-    borderColor: colors.borderSubtle,
-    borderRadius: radii.control,
-    borderWidth: 1,
+    backgroundColor: colors.sheetGroup,
+    borderRadius: radii.surface,
     overflow: 'hidden'
   },
   identityRow: {
@@ -312,16 +311,17 @@ const stylesSheet = themedStyleSheet((colors) => ({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.md,
-    paddingHorizontal: spacing.md,
+    minHeight: 44,
+    paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm
   },
   identityRowSeparated: {
     borderTopColor: colors.separator,
-    borderTopWidth: 1
+    borderTopWidth: StyleSheet.hairlineWidth
   },
   identityLabel: {
-    color: colors.textSecondary,
-    fontSize: typography.metaSize
+    ...type.rowSubtitle,
+    color: colors.textSecondary
   },
   identityValue: {
     color: colors.textPrimary,

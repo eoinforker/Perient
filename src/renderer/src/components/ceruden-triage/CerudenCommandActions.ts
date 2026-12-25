@@ -96,7 +96,7 @@ export const CERUDEN_COMMAND_ACTIONS: readonly CerudenCommandAction[] = [
   },
   {
     id: 'ceruden.runners.open',
-    title: 'Open Open-Weight Runners',
+    title: 'Open open-weight runners',
     titleKey: 'ceruden.cmd.openRunners.title',
     description: 'Probe Ollama, LM Studio, vLLM, llama.cpp, copy models.yaml, or export Colab L4.',
     descriptionKey: 'ceruden.cmd.openRunners.description',
@@ -134,7 +134,7 @@ export const CERUDEN_COMMAND_ACTIONS: readonly CerudenCommandAction[] = [
   },
   {
     id: 'ceruden.shoulder.share',
-    title: 'Over-the-Shoulder Share',
+    title: 'Over-the-shoulder share',
     titleKey: 'ceruden.cmd.shoulderShare.title',
     description: 'Create an ephemeral read-only or guided sharing link with audit log.',
     descriptionKey: 'ceruden.cmd.shoulderShare.description',

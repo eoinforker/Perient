@@ -196,7 +196,7 @@ export function SessionInlineDetails({
                   <SquareTerminal className="size-3.5" />
                   {t(
                     'auto.components.right.sidebar.AiVaultSessionRow.resumeInNewCli',
-                    'Resume in New Terminal'
+                    'Resume in new terminal'
                   )}
                 </Button>
               </TooltipTrigger>

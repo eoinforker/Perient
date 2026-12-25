@@ -151,7 +151,7 @@ export function NewWorkspaceComposerProjectSection({
     <fieldset disabled={disabled} className="space-y-1">
       <div className={cn('grid gap-3', shouldShowRunTargetPicker && 'grid-cols-2')}>
         <div className="min-w-0 space-y-1">
-          <div className="flex h-5 items-center justify-between gap-2">
+          <div className="flex h-6 items-center justify-between gap-2">
             <label className="text-xs font-medium text-muted-foreground">
               {projectLabel ?? t('auto.components.NewWorkspaceComposerCard.969a8bff66', 'Project')}
             </label>
@@ -168,12 +168,11 @@ export function NewWorkspaceComposerProjectSection({
                 >
                   <Button
                     type="button"
-                    variant="ghost"
+                    variant="ghost-muted"
                     size="icon-xs"
-                    className="size-5 shrink-0 rounded-sm text-muted-foreground hover:text-foreground"
                     aria-label={addProjectLabel}
                   >
-                    <FolderPlus className="size-3" />
+                    <FolderPlus className="size-3.5" />
                   </Button>
                 </AddProjectMenu>
               ) : (
@@ -181,16 +180,15 @@ export function NewWorkspaceComposerProjectSection({
                   <TooltipTrigger asChild>
                     <Button
                       type="button"
-                      variant="ghost"
+                      variant="ghost-muted"
                       size="icon-xs"
                       onClick={onAddProject}
-                      className="size-5 shrink-0 rounded-sm text-muted-foreground hover:text-foreground"
                       aria-label={addProjectLabel}
                     >
-                      <FolderPlus className="size-3" />
+                      <FolderPlus className="size-3.5" />
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent side="top" sideOffset={6}>
+                  <TooltipContent side="top" sideOffset={4}>
                     {addProjectLabel}
                   </TooltipContent>
                 </Tooltip>
@@ -259,7 +257,7 @@ export function NewWorkspaceComposerProjectSection({
         </div>
         {shouldShowRunTargetPicker ? (
           <div className="min-w-0 space-y-1">
-            <label className="flex h-5 min-w-0 items-center truncate text-xs font-medium text-muted-foreground">
+            <label className="flex h-6 min-w-0 items-center truncate text-xs font-medium text-muted-foreground">
               {t('auto.components.NewWorkspaceComposerCard.runOn', 'Run on')}
             </label>
             <WorkspaceRunTargetCombobox

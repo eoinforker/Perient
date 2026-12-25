@@ -36,10 +36,10 @@ const getFeatureTipCopyById = createLocalizedCatalog(
     },
     'cmd-j-palette': {
       // The dialog replaces <shortcut> with the live key binding.
-      title: translate('featureTips.cmdJPalette.title', 'Jump to a worktree with <shortcut>'),
+      title: translate('featureTips.cmdJPalette.title', 'Jump to a workspace with <shortcut>'),
       description: translate(
         'featureTips.cmdJPalette.description',
-        'Search worktrees, switch tabs, tweak settings, or spin up a new worktree, all without leaving the keyboard.'
+        'Find chats, workspaces and settings, or start a new workspace, without leaving the keyboard.'
       ),
       ctaLabel: translate('featureTips.gotIt', 'Got it')
     },

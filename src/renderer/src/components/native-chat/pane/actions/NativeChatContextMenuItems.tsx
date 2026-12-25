@@ -64,7 +64,7 @@ export function NativeChatContextMenuTargetItems({
           <Copy />
           {link.kind === 'url'
             ? t('auto.components.terminal.pane.TerminalLinkActionPopover.copyLink', 'Copy link')
-            : t('auto.components.activity.ActivityThreadContextMenu.copyPath', 'Copy Path')}
+            : t('auto.components.activity.ActivityThreadContextMenu.copyPath', 'Copy path')}
         </DropdownMenuItem>
       ) : null}
       {codeText ? (

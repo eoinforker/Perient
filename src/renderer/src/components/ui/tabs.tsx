@@ -33,6 +33,8 @@ const tabsListVariants = cva(
       size: {
         default: 'group-data-[orientation=horizontal]/tabs:h-9',
         sm: 'group-data-[orientation=horizontal]/tabs:h-7',
+        // `sm` whose first tab starts on the column's own edge.
+        'sm-flush': 'px-0 group-data-[orientation=horizontal]/tabs:h-7',
         // A small segmented switcher: 24px segments in a 2px track.
         segmented: 'p-0.5 group-data-[orientation=horizontal]/tabs:h-7',
         // Tabs that are a panel's header row: unpadded 12px labels, underline on the row's bottom border.

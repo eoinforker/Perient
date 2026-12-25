@@ -31,6 +31,12 @@ const badgeVariants = cva(
         /** Project name badge on line 2 of Minimal and PR focused sidebar cards. */
         projectName:
           'h-4 min-w-[calc-size(max-content,min(size,34px))] shrink justify-start rounded border-transparent bg-foreground/8 px-1.5 py-0 text-3xs font-medium text-foreground/75',
+        /** The main checkout's quiet tag on a sidebar card. */
+        workspacePrimary:
+          'h-4 bg-foreground/[0.08] px-1.5 text-3xs leading-none text-muted-foreground',
+        /** A sparse checkout's caution tag on a sidebar card. */
+        workspaceSparse:
+          'h-4 border-status-warning-border bg-status-warning-background px-1.5 text-3xs leading-none text-status-warning-text',
         /** A task label inside a dense reference row's metadata line. */
         referenceLabel: 'h-3.5 border-border px-1 py-0 text-3xs font-normal text-muted-foreground',
         /** An uppercase kind label set before a banner title; takes its color from the parent. */

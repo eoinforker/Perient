@@ -1,6 +1,6 @@
-import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { RailPageHeader } from '@/components/rail-page/RailPageHeader'
 import { useTranslate } from '@/i18n/use-translate'
 
 type MobilePageToolbarProps = {
@@ -26,17 +26,12 @@ export function MobilePageToolbar({
       )
 
   return (
-    <div className="mp-page-toolbar">
-      <div className="mp-page-toolbar-primary">
+    <RailPageHeader
+      title={t('auto.components.mobile.MobileHero.5410d55d79', 'Ceruden Mobile')}
+      actions={
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button
-              variant={showMobileButton ? 'default' : 'secondary'}
-              size="sm"
-              className="mp-sidebar-toggle-btn"
-              onClick={onToggleMobileSidebarButton}
-              aria-label={sidebarToggleLabel}
-            >
+            <Button variant="outline" size="toolbar" onClick={onToggleMobileSidebarButton}>
               {sidebarToggleLabel}
             </Button>
           </TooltipTrigger>
@@ -44,27 +39,11 @@ export function MobilePageToolbar({
             {sidebarToggleTooltip}
           </TooltipContent>
         </Tooltip>
-      </div>
-
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="mp-page-toolbar-close size-7 shrink-0 rounded-full"
-            onClick={onClose}
-            aria-label={t(
-              'auto.components.mobile.MobilePageToolbar.9883b58693',
-              'Close Ceruden Mobile'
-            )}
-          >
-            <X className="size-4" />
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent side="bottom" sideOffset={6}>
-          {t('auto.components.mobile.MobilePageToolbar.ad2284a9e2', 'Close · Esc')}
-        </TooltipContent>
-      </Tooltip>
-    </div>
+      }
+      close={{
+        label: t('auto.components.mobile.MobilePageToolbar.9883b58693', 'Close Ceruden Mobile'),
+        onClose
+      }}
+    />
   )
 }

@@ -71,5 +71,5 @@ export default function PairRedirectScreen() {
 }
 
 const stylesSheet = themedStyleSheet((colors) => ({
-  container: { flex: 1, justifyContent: 'center', backgroundColor: colors.bgBase }
+  container: { flex: 1, justifyContent: 'center', backgroundColor: colors.groupedPage }
 }))

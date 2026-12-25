@@ -16,7 +16,6 @@ import type {
   ExternalAutomationUncheckedSummary
 } from './external-automation-unchecked-hosts'
 import { ExternalAutomationUncheckedHostsLine } from './ExternalAutomationUncheckedHostsLine'
-import { AUTOMATIONS_FLUSH_TABS_CLASS } from '../use-automations-list-chrome'
 
 const noop = (): void => {}
 // Lets an interaction check see that Retry fired.
@@ -129,7 +128,6 @@ function Page({
     <div className={withRows ? 'h-80' : 'h-64'}>
       <RailPage>
         <RailPageToolbar
-          className={AUTOMATIONS_FLUSH_TABS_CLASS}
           start={
             <RailPageNav
               label="Automations"

@@ -123,7 +123,7 @@ function buildMenuSections(
       ...(misspelledWord && addWordToDictionary
         ? [
             item(
-              t('auto.components.browser.pane.BrowserPane.addToDictionary', 'Add to Dictionary'),
+              t('auto.components.browser.pane.BrowserPane.addToDictionary', 'Add to dictionary'),
               () => addWordToDictionary(misspelledWord)
             )
           ]
@@ -153,14 +153,14 @@ function buildMenuSections(
         isMac
           ? t(
               'auto.components.browser.pane.BrowserPane.pasteAndMatchStyle',
-              'Paste and Match Style'
+              'Paste and match style'
             )
-          : t('auto.components.browser.pane.BrowserPane.pasteAsPlainText', 'Paste as Plain Text'),
+          : t('auto.components.browser.pane.BrowserPane.pasteAsPlainText', 'Paste as plain text'),
         'pasteAndMatchStyle',
         editable.canPaste
       ),
       editItem(
-        t('auto.components.browser.pane.BrowserPane.selectAll', 'Select All'),
+        t('auto.components.browser.pane.BrowserPane.selectAll', 'Select all'),
         'selectAll',
         editable.canSelectAll
       )
@@ -169,15 +169,15 @@ function buildMenuSections(
   if (linkUrl) {
     sections.push([
       item(
-        t('auto.components.browser.pane.BrowserPane.b5b87d6cbb', 'Open Link In Ceruden Browser'),
+        t('auto.components.browser.pane.BrowserPane.b5b87d6cbb', 'Open link in Ceruden browser'),
         () => actions.openInNewTab(linkUrl, false)
       ),
       ...externalItem(
-        t('auto.components.browser.pane.BrowserPane.8ce4f6b12e', 'Open Link In Default Browser'),
+        t('auto.components.browser.pane.BrowserPane.8ce4f6b12e', 'Open link in default browser'),
         linkUrl
       ),
       item(
-        t('auto.components.browser.pane.BrowserPane.efb0e8f7f3', 'Copy Link Address'),
+        t('auto.components.browser.pane.BrowserPane.efb0e8f7f3', 'Copy link address'),
         () => void window.api.ui.writeClipboardText(linkUrl)
       )
     ])
@@ -191,7 +191,7 @@ function buildMenuSections(
             item(
               t(
                 'auto.components.browser.pane.BrowserPane.openImageInNewTab',
-                'Open Image in New Tab'
+                'Open image in new tab'
               ),
               () => actions.openInNewTab(openableImageUrl, false)
             )
@@ -199,7 +199,7 @@ function buildMenuSections(
         : []),
       ...(saveImage
         ? [
-            item(t('auto.components.browser.pane.BrowserPane.saveImage', 'Save Image'), () =>
+            item(t('auto.components.browser.pane.BrowserPane.saveImage', 'Save image'), () =>
               saveImage(image.url)
             )
           ]
@@ -207,14 +207,14 @@ function buildMenuSections(
       ...(copyImage
         ? [
             item(
-              t('auto.components.browser.pane.BrowserPane.copyImage', 'Copy Image'),
+              t('auto.components.browser.pane.BrowserPane.copyImage', 'Copy image'),
               copyImage,
               !image.canCopy
             )
           ]
         : []),
       item(
-        t('auto.components.browser.pane.BrowserPane.copyImageAddress', 'Copy Image Address'),
+        t('auto.components.browser.pane.BrowserPane.copyImageAddress', 'Copy image address'),
         () => void window.api.ui.writeClipboardText(image.url)
       )
     ])
@@ -278,11 +278,11 @@ function buildMenuSections(
     ])
     sections.push([
       ...externalItem(
-        t('auto.components.browser.pane.BrowserPane.f7ab83f7ed', 'Open Page In Default Browser'),
+        t('auto.components.browser.pane.BrowserPane.f7ab83f7ed', 'Open page in default browser'),
         pageUrl
       ),
       item(
-        t('auto.components.browser.pane.BrowserPane.1b179ab561', 'Copy Page URL'),
+        t('auto.components.browser.pane.BrowserPane.1b179ab561', 'Copy page URL'),
         () => void window.api.ui.writeClipboardText(pageUrl)
       )
     ])

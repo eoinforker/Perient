@@ -1,143 +1,89 @@
-import type { CloudLedger, UserRecord } from './ledger'
+import { ledgerOf, maySubscribe, type Env } from './env'
+import { errorResponse, readJsonBody, readRecord, readString } from './http'
+import type { Account } from './ledger-rows'
+import { renderExpiredPage, renderNotOpenPage, renderSignedInPage } from './pages'
 
-export type AuthEnv = {
-  LEDGER: DurableObjectNamespace<CloudLedger>
-  APP_BASE_URL: string
-  STARTER_FREE_CREDITS_CENTS: string
-  GITHUB_CLIENT_ID?: string
-  GITHUB_CLIENT_SECRET?: string
+const DESKTOP_LINK = 'ceruden://cloud/auth'
+
+export function bearerToken(request: Request): string {
+  return /^Bearer (cer_[0-9a-f]{56})$/.exec(request.headers.get('authorization') ?? '')?.[1] ?? ''
 }
 
-export function jsonResponse(data: unknown, status = 200): Response {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'content-type': 'application/json; charset=utf-8' }
-  })
+export async function authenticate(request: Request, env: Env): Promise<Account | null> {
+  const token = bearerToken(request)
+  return token ? ledgerOf(env).accountForToken(token) : null
 }
 
-export function readRecord(value: unknown): Record<string, unknown> {
-  if (typeof value !== 'object' || value === null) {
-    return {}
-  }
-  const out: Record<string, unknown> = {}
-  for (const [k, v] of Object.entries(value)) {
-    out[k] = v
-  }
-  return out
-}
-
-function escapeHtml(text: string): string {
-  return text
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;')
-}
-
-function renderDeepLinkLanding(deepLink: string, token: string): Response {
-  const safeHref = escapeHtml(deepLink)
-  const safeToken = escapeHtml(token)
-  const html = `<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><title>Signed in to Ceruden Cloud</title>
-<meta http-equiv="refresh" content="0;url=${safeHref}">
-<style>body{font-family:system-ui,sans-serif;background:#0b0c10;color:#f5f6f8;display:grid;place-items:center;min-height:100vh;margin:0}main{max-width:440px;padding:32px;border:1px solid #262934;border-radius:14px;background:#13151c}a.btn{display:inline-block;margin-top:16px;padding:10px 16px;border-radius:8px;background:#fff;color:#0b0c10;font-weight:600;text-decoration:none}code{display:block;margin-top:16px;padding:10px;border-radius:8px;background:#0b0c10;word-break:break-all;font-size:12px;color:#b8c0d4}</style></head>
-<body><main>
-<h1>You’re signed in to Ceruden Cloud</h1>
-<p>Opening Ceruden desktop automatically. If nothing happened, click below or copy the token into Settings &rarr; Cloud computers.</p>
-<a class="btn" href="${safeHref}">Open Ceruden</a>
-<code>${safeToken}</code>
-</main></body></html>`
-  return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' } })
-}
-
-export async function authenticateRequest(
-  request: Request,
-  env: AuthEnv
-): Promise<UserRecord | null> {
-  const auth = request.headers.get('authorization') ?? ''
-  if (!auth.startsWith('Bearer ')) {
-    return null
-  }
-  const token = auth.slice('Bearer '.length).trim()
-  if (!token) {
-    return null
-  }
-  const ledger = env.LEDGER.get(env.LEDGER.idFromName('global'))
-  return ledger.getUserBySession(token)
-}
-
-export async function handleGitHubAuthStart(url: URL, env: AuthEnv): Promise<Response> {
-  if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
-    return jsonResponse({ error: 'GitHub OAuth is not configured on this server.' }, 503)
-  }
+export async function startGitHubSignIn(url: URL, env: Env): Promise<Response> {
   const desktopState = url.searchParams.get('state')?.trim() ?? ''
-  const redirect = url.searchParams.get('redirect')?.trim() || 'ceruden://cloud/auth'
-  if (!redirect.startsWith('ceruden://cloud/auth')) {
-    return jsonResponse({ error: 'Invalid redirect URI.' }, 400)
+  if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
+    return errorResponse(503, 'not_open', 'Ceruden Cloud isn’t open yet.')
   }
-  const ledger = env.LEDGER.get(env.LEDGER.idFromName('global'))
-  const oauthState = await ledger.createOAuthState(desktopState, redirect)
-  const callbackUrl = `${env.APP_BASE_URL.replace(/\/+$/, '')}/auth/github/callback`
-  const githubUrl = new URL('https://github.com/login/oauth/authorize')
-  githubUrl.searchParams.set('client_id', env.GITHUB_CLIENT_ID)
-  githubUrl.searchParams.set('redirect_uri', callbackUrl)
-  githubUrl.searchParams.set('scope', 'read:user user:email')
-  githubUrl.searchParams.set('state', oauthState)
-  return Response.redirect(githubUrl.toString(), 302)
+  if (!/^[\w-]{16,64}$/.test(desktopState)) {
+    return errorResponse(400, 'invalid_request', 'Start signing in from the Ceruden app.')
+  }
+  const target = new URL('https://github.com/login/oauth/authorize')
+  target.searchParams.set('client_id', env.GITHUB_CLIENT_ID)
+  target.searchParams.set('redirect_uri', `${env.APP_BASE_URL}/auth/github/callback`)
+  target.searchParams.set('state', await ledgerOf(env).createOAuthState(desktopState))
+  return Response.redirect(target.toString(), 302)
 }
 
-export async function handleGitHubAuthCallback(url: URL, env: AuthEnv): Promise<Response> {
-  const code = url.searchParams.get('code')?.trim() ?? ''
-  const state = url.searchParams.get('state')?.trim() ?? ''
-  if (!code || !state || !env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
-    return jsonResponse({ error: 'Invalid OAuth callback.' }, 400)
+export async function finishGitHubSignIn(url: URL, env: Env): Promise<Response> {
+  const code = url.searchParams.get('code') ?? ''
+  const desktopState = await ledgerOf(env).consumeOAuthState(url.searchParams.get('state') ?? '')
+  if (!code || desktopState === null) {
+    return renderExpiredPage()
   }
-  const ledger = env.LEDGER.get(env.LEDGER.idFromName('global'))
-  const saved = await ledger.consumeOAuthState(state)
-  if (!saved) {
-    return jsonResponse({ error: 'OAuth state expired or already used.' }, 400)
-  }
-  const tokenRes = await fetch('https://github.com/login/oauth/access_token', {
+  const exchange = await fetch('https://github.com/login/oauth/access_token', {
     method: 'POST',
-    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    headers: { accept: 'application/json', 'content-type': 'application/json' },
     body: JSON.stringify({
       client_id: env.GITHUB_CLIENT_ID,
       client_secret: env.GITHUB_CLIENT_SECRET,
       code
     })
   })
-  const tokenBody = readRecord(await tokenRes.json().catch(() => ({})))
-  const accessToken = typeof tokenBody.access_token === 'string' ? tokenBody.access_token : ''
-  if (!accessToken) {
-    return jsonResponse({ error: 'GitHub OAuth exchange failed.' }, 502)
+  const accessToken = readString(
+    readRecord(await exchange.json().catch(() => null)),
+    'access_token'
+  )
+  const profile = accessToken ? await readProfile(accessToken) : null
+  if (!profile) {
+    return errorResponse(502, 'github_failed', 'GitHub didn’t confirm who you are. Try again.')
   }
-  const userRes = await fetch('https://api.github.com/user', {
+  const ledger = ledgerOf(env)
+  const token = await ledger.signIn(profile.id, profile.handle)
+  const account = await ledger.accountForToken(token)
+  if (!account || account.plan) {
+    return openApp(token, desktopState)
+  }
+  if (!(await maySubscribe(env, account))) {
+    await ledger.signOut(token)
+    return renderNotOpenPage(account.handle)
+  }
+  const link = await ledger.createCheckoutLink(token, desktopState)
+  return link ? Response.redirect(`${env.APP_BASE_URL}/plans/${link}`, 302) : renderExpiredPage()
+}
+
+export function openApp(token: string, desktopState: string): Response {
+  const link = new URL(DESKTOP_LINK)
+  link.searchParams.set('t', token)
+  link.searchParams.set('s', desktopState)
+  return renderSignedInPage(link.toString())
+}
+
+async function readProfile(accessToken: string): Promise<{ id: string; handle: string } | null> {
+  const response = await fetch('https://api.github.com/user', {
     headers: {
-      Authorization: `Bearer ${accessToken}`,
-      Accept: 'application/vnd.github+json',
-      'User-Agent': 'Ceruden-Cloud-Control-Plane'
+      authorization: `Bearer ${accessToken}`,
+      accept: 'application/vnd.github+json',
+      'user-agent': 'ceruden-cloud'
     }
   })
-  const ghUser = readRecord(await userRes.json().catch(() => ({})))
-  const githubId = ghUser.id !== undefined ? String(ghUser.id) : ''
-  const handle = typeof ghUser.login === 'string' ? ghUser.login : ''
-  if (!githubId || !handle) {
-    return jsonResponse({ error: 'Could not read GitHub profile.' }, 502)
-  }
-  const starterCreditsCents = Number.parseInt(env.STARTER_FREE_CREDITS_CENTS || '500', 10) || 500
-  const { sessionToken } = await ledger.upsertGitHubUser({
-    githubId,
-    handle,
-    email: typeof ghUser.email === 'string' ? ghUser.email : null,
-    avatarUrl: typeof ghUser.avatar_url === 'string' ? ghUser.avatar_url : null,
-    starterCreditsCents
-  })
-  const deepLink = new URL(saved.redirectUri)
-  deepLink.searchParams.set('t', sessionToken)
-  if (saved.desktopState) {
-    deepLink.searchParams.set('s', saved.desktopState)
-  }
-  return renderDeepLinkLanding(deepLink.toString(), sessionToken)
+  const body = await readJsonBody(response)
+  const handle = readString(body, 'login')
+  return response.ok && typeof body.id === 'number' && handle
+    ? { id: String(body.id), handle }
+    : null
 }

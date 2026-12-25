@@ -80,7 +80,7 @@ export function TabWorkspaceLayoutMenuSection({
             {moveToSplitLabel ??
               t(
                 'auto.components.tab.bar.TabWorkspaceLayoutMenuSection.moveToPaneColumn',
-                'Move Tab to Split'
+                'Move tab to split'
               )}
           </ContextMenuSubTrigger>
           <ContextMenuSubContent

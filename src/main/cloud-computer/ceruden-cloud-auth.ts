@@ -9,7 +9,8 @@ import {
 import { readCloudComputerPreferences, writeCloudComputerPreferences } from './cloud-computer-files'
 import { saveProviderKey } from './provider-key-store'
 
-const STATE_TTL_MS = 10 * 60_000
+/** Long enough to pay in the browser on the way. */
+const STATE_TTL_MS = 60 * 60_000
 const MAX_PENDING_STATES = 16
 
 type PendingSignIn = {
@@ -63,7 +64,6 @@ export function startCerudenCloudSignIn(options: { baseUrl?: string; now?: numbe
   pendingSignIns.set(state, { baseUrl, expiresAt: now + STATE_TTL_MS })
   const url = new URL(`${baseUrl}/auth/github`)
   url.searchParams.set('state', state)
-  url.searchParams.set('redirect', 'ceruden://cloud/auth')
   return { signInUrl: url.toString(), state }
 }
 

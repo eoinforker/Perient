@@ -29,7 +29,7 @@ export function WorktreeContextMenuOverlays({ model }: { model: WorktreeContextM
         <React.Suspense fallback={null}>
           <LazyProjectGroupNameDialog
             open={model.createGroupDialogOpen}
-            title={t('auto.components.sidebar.WorktreeContextMenu.6664418e98', 'New Project Group')}
+            title={t('auto.components.sidebar.WorktreeContextMenu.6664418e98', 'New project group')}
             description={t(
               'auto.components.sidebar.WorktreeContextMenu.c39c37676a',
               'Create a group and move this project into it.'

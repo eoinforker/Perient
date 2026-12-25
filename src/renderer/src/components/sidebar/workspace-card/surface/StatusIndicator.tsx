@@ -30,12 +30,12 @@ const AGENT_STATUS_TOOLTIP_STATUSES = new Set<Status>([
 ])
 
 // Glyphs whose ink isn't the default 8px dot; lineage connectors keep a fixed gap from the ink.
-const STATUS_GLYPH_INK: Partial<Record<Status, 'question' | 'activity' | 'small'>> = {
+const STATUS_GLYPH_INK: Partial<Record<Status, 'question' | 'activity'>> = {
+  working: 'question',
   monitoring: 'activity',
   permission: 'question',
   unconfirmed: 'question',
-  failed: 'small',
-  interrupted: 'small'
+  interrupted: 'question'
 }
 
 const StatusIndicator = React.memo(function StatusIndicator({
@@ -57,7 +57,7 @@ const StatusIndicator = React.memo(function StatusIndicator({
         data-status-glyph-ink={glyphInk}
         {...rest}
       >
-        <AgentWorkingSpinner size={8} />
+        <AgentWorkingSpinner size={12} />
       </span>
     )
   } else if (status === 'monitoring') {
@@ -77,7 +77,7 @@ const StatusIndicator = React.memo(function StatusIndicator({
         data-status-glyph-ink={glyphInk}
         {...rest}
       >
-        <span className="block size-1.5 rounded-full bg-red-500" />
+        <span className="block size-2 rounded-full bg-destructive" />
       </span>
     )
   } else if (status === 'interrupted') {
@@ -88,7 +88,7 @@ const StatusIndicator = React.memo(function StatusIndicator({
         data-status-glyph-ink={glyphInk}
         {...rest}
       >
-        <span className="block size-1.5 rounded-full bg-muted-foreground" />
+        <AgentStateDot state="interrupted" size="md" title={null} />
       </span>
     )
   } else if (status === 'unconfirmed') {

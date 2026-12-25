@@ -3,7 +3,6 @@ import { RailPage } from '@/components/rail-page/RailPage'
 import { RailPageHeader, RailPageRefreshButton } from '@/components/rail-page/RailPageHeader'
 import { RailPageNav } from '@/components/rail-page/RailPageToolbar'
 import { makeAutomation, makeAutomationListRow, makeRun } from '../automations-page-fixtures'
-import { AUTOMATIONS_FLUSH_BAND_CLASS } from '../use-automations-list-chrome'
 import {
   buildAutomationRunsDashboardEntries,
   projectAutomationRunsDashboardRun
@@ -51,7 +50,6 @@ function Page({ count, height }: { count: number; height: number }): React.JSX.E
         <RailPageHeader
           title="Automations"
           count={rows.length}
-          className={AUTOMATIONS_FLUSH_BAND_CLASS}
           actions={<RailPageRefreshButton label="Refresh runs" busy={false} onRefresh={noop} />}
         />
         <AutomationRunsDashboard

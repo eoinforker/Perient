@@ -55,7 +55,9 @@ export type NativeChatActiveToolDescriptor = {
 export function describeActiveToolCall(
   call: NativeChatToolCallBlock
 ): NativeChatActiveToolDescriptor {
-  const preview = createToolInputDisplay(call.input).label
+  const label = createToolInputDisplay(call.input).label
+  // Some agents title a call with its command, so naming both would say it twice.
+  const preview = call.name.trim() === label.trim() ? '' : label
   const isCommand = isCommandToolName(call.name)
   const key = isCommand
     ? preview

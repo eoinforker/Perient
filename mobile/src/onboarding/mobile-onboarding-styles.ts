@@ -4,7 +4,7 @@ import { themedStyleSheet } from '../theme/themed-styles'
 export const mobileOnboardingStylesSheet = themedStyleSheet((colors) => ({
   container: {
     flex: 1,
-    backgroundColor: colors.bgBase
+    backgroundColor: colors.groupedPage
   },
   brandRow: {
     minHeight: 52,

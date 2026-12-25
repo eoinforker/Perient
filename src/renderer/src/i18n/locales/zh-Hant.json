@@ -3475,7 +3475,6 @@
       "loadingHint": "正在載入 Linear 議題…"
     },
     "renderCapOverflow": "另外 {{value0}} 個",
-    "seeMore": "看更多",
     "filter": {
       "emptyTitle": "沒有符合目前篩選條件的結果",
       "emptySubtitle": "請清除上方的篩選條件，或納入更多主機與專案。",
@@ -5372,7 +5371,6 @@
         "unsavedPresetCreateHint": "稀疏檢出預設有未儲存的變更。請在「進階」中儲存或取消變更，再建立工作區。"
       },
       "NewWorkspaceComposerModal": {
-        "createWorktree": "建立工作樹",
         "createWorkspace": "建立工作區"
       },
       "PullRequestConfirmation": {
@@ -5671,7 +5669,6 @@
         "dfc0c79bd8": "議題",
         "8a07f21e76": "健康",
         "851017590d": "新增 Linear 存取",
-        "228b25028f": "直接從這裡瀏覽並開始處理指派給你的 Linear 議題。",
         "6d56559467": "連線你的 Linear 帳戶",
         "linearLoginUnreadableTitle": "重新連結 Linear",
         "linearLoginUnreadableBody": "無法讀取已儲存的 Linear 登入資訊。請在「設定」中重新連結。",
@@ -5681,7 +5678,6 @@
         "63b2abd3aa": "Jira 議題",
         "e7115334aa": "隱藏 Jira",
         "83bce6be5c": "連線 Jira",
-        "b518ae6307": "直接從此處瀏覽、編輯、建立 Jira 議題並開始工作。",
         "a150c59da7": "連線你的 Jira 網站",
         "bcdc1330b2": "在 GitLab 中開啟",
         "00b7ffb952": "類型/狀態",
@@ -5720,7 +5716,6 @@
         "d09b7631b7": "切換 Jira 網站失敗。",
         "8029e2bd4d": "選擇一個 Linear 團隊以在 Linear 中開啟",
         "609532fae7": "無法儲存預設任務來源。",
-        "4826fd1ad8": "關閉 · Esc",
         "1a06219d5c": "關閉任務",
         "3f594861a5": "無法儲存團隊選擇。",
         "d0d570b306": "無法切換 Linear 工作區。",
@@ -5921,7 +5916,6 @@
         "gitlabSearchMrs": "搜尋 GitLab 合併請求"
       },
       "Terminal": {
-        "73768427cf": "關閉",
         "f82e9f02df": "取消",
         "93c2e9d845": "聊天或終端機中仍有正在執行的工作。仍要關閉視窗嗎？",
         "b7c1f0a934": "無法連線至遠端主機，因此 Ceruden 無法判斷該主機上的工作是否仍在執行。仍要關閉視窗嗎？",
@@ -6016,7 +6010,6 @@
         "66b5a67bee": "Esc 鍵",
         "45def60329": "開啟",
         "f65d992a11": "Enter 鍵",
-        "c5081f2814": "目前工作樹",
         "52404f8096": "目前分頁",
         "739bda980c": "主要",
         "556e7232ca": "目前",
@@ -6511,11 +6504,6 @@
         }
       },
       "workspace": {
-        "space": {
-          "WorkspaceSpacePage": {
-            "ecf72fdc3b": "返回"
-          }
-        },
         "cleanup": {
           "WorkspaceCleanupDialog": {
             "bbb1ab6a6f": "選擇{{value0}}",
@@ -9341,7 +9329,6 @@
           "4c2eaa78cc": "移動已關聯的工作區時，如果存在符合的工作流程狀態，將更新其 Linear 議題狀態。"
         },
         "WorkspaceKanbanStatusLane": {
-          "8ad104642b": "空的",
           "3611d1ae7f": "調整工作區看板欄寬",
           "2df01a03ff": "沒有符合項",
           "newWorkspaceIn": "在 {{status}} 中建立工作區"
@@ -11718,8 +11705,6 @@
           "serverAccessRevoked": "存取權已撤銷",
           "pairedTwice": "與 {{value0}} 為同一台伺服器，已配對兩次。請移除其中一筆，才能編輯其專案。",
           "serverReplaced": "{{value0}} 不是此電腦配對的 Ceruden 伺服器：Ceruden 正以其他 SSH 使用者連線至主機，或其伺服器已重新安裝。請在此處開啟 ⋯ 選單並選擇「忘記…」，然後連線至 SSH 主機以配對目前的伺服器。",
-          "6f303a89a3": "切換伺服器",
-          "4ae8a4a381": "刪除伺服器",
           "removeDefaultServerRowMenuDescription": "此伺服器是新專案的預設主機。移除前，請從任一伺服器的 ⋯ 選單變更預設主機。主機上現有的工作階段不受影響。",
           "connectedNewProjectsRowMenuHint": "已連線至 {{value0}}。若要預設在此建立新專案，請從此伺服器的 ⋯ 選單選擇「在此開啟新專案」。",
           "removeDefaultServerRowMenuBlocked": "此伺服器是新專案的預設主機。移除前，請從任一伺服器的 ⋯ 選單變更預設主機。",
@@ -18654,7 +18639,6 @@
           "diagnosticsCopyFailed": "無法複製診斷資訊"
         },
         "MobilePageToolbar": {
-          "ad2284a9e2": "關閉 · Esc",
           "9883b58693": "關閉 Ceruden Mobile",
           "fb5f28330e": "在側邊欄中顯示",
           "c669abcf8f": "從側邊欄隱藏",
@@ -18663,52 +18647,14 @@
         },
         "PhoneCarousel": {
           "96d651cb87": "終端機工作階段",
-          "93217b41c1": "工作樹清單",
           "89c7713645": "Ceruden Mobile 主螢幕"
         },
         "slides": {
           "HomeSlide": {
             "a4c3f7b7aa": "任務",
-            "cf3f98fa3f": "已中斷連線",
             "19c212e25e": "MacBook Pro",
-            "2f1a1d10c4": "電腦",
-            "af761a0c0d": "設定",
-            "5d94e8ddcc": "Ceruden",
-            "dc1f3f5535": "繼續上次的工作",
-            "c2a0215163": "等待輸入",
             "0c14dac908": "2 分鐘前",
-            "609517273b": "工作中",
-            "005afbad3d": "剛剛",
-            "04a94cadee": "40 個工作樹 · 5 個使用中",
-            "b5308d5e2c": "M1 Mini",
-            "aefd110ea5": "配對電腦",
-            "d08ee9c466": "新工作區",
-            "aa44b4a6b2": "瀏覽你的議題與審查",
-            "eda5c8d01b": "自動化",
-            "cd2ad5b641": "排程代理程式工作並檢視執行紀錄"
-          },
-          "TerminalSlide": {
-            "0bb39f8fe6": "傳送",
-            "69334b4b10": "語音聽寫",
-            "29f2d13839": "輸入命令…",
-            "fa22927f13": "貼上",
-            "985373052e": "切換到手機模式",
-            "606aa93192": "檔案",
-            "94febb0976": "原始碼控制",
-            "8d6516312d": "2 個終端機 · claude 使用中",
-            "8fd998acd3": "返回"
-          },
-          "WorktreeListSlide": {
-            "357a519567": "使用中",
-            "79a24ff530": "已固定",
-            "22971156df": "存放庫",
-            "17f9e0d226": "最近的",
-            "0e3e809a4b": "篩選",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "返回",
-            "previewAwaitingPermission": "等待權限 · sudo apt install",
-            "previewInvestigatingQueue": "claude · 正在調查 macOS 通知佇列…",
-            "previewRefactorMock": "claude · 正在重構 v3 的模擬畫面，改用實際畫面…"
+            "609517273b": "工作中"
           }
         },
         "CustomNetworkAddressDialog": {
@@ -21016,7 +20962,6 @@
         "AutomationsPage": {
           "295698292f": "重新執行",
           "0e110a3469": "執行",
-          "d207ab4c25": "從範本開始",
           "15e0bfb13b": "刪除",
           "f4612e3f78": "編輯",
           "2faecab10b": "立即執行",
@@ -21185,8 +21130,7 @@
           "tooLong": "搜尋文字過長, 清單未篩選",
           "label": "搜尋自動化",
           "placeholder": "搜尋...",
-          "tooLongShort": "過長",
-          "clear": "清除搜尋"
+          "tooLongShort": "過長"
         },
         "AutomationListLocalRows": {
           "c92c9463c6": "自動化操作"
@@ -22067,8 +22011,7 @@
         },
         "ArtifactListSearchField": {
           "label": "搜尋成品",
-          "placeholder": "搜尋...",
-          "clear": "清除搜尋"
+          "placeholder": "搜尋..."
         },
         "ArtifactListTableHeader": {
           "name": "名稱",
@@ -26310,7 +26253,6 @@
       "runChatUnavailable": "執行聊天無法使用。現正顯示其工作區；已儲存的輸出仍在執行詳情中。"
     },
     "newWorkspace": {
-      "agentOptional": "代理程式 [選填]",
       "createDescription": "選擇專案和工作區名稱。如果想啟動代理程式，請選擇一個。",
       "setupCheckFailed": "無法確認要執行哪些設定指令碼。請再試一次。",
       "directSetup": {

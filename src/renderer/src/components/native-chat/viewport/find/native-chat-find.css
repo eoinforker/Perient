@@ -6,6 +6,10 @@
   --native-chat-find-top-inset: var(--ceruden-pane-title-height);
 }
 
+.native-chat-appearance:has(> .pane-title-bar[data-chat-header]) {
+  --native-chat-find-top-inset: calc(var(--ceruden-pane-title-height) + var(--spacing));
+}
+
 /* A positive web selector lets Electron skip the descendant rules Firefox needs. */
 :where(html.native-shell) [data-native-chat-root]::highlight(native-chat-find-match),
 :where(html.web-shell) [data-native-chat-root] ::highlight(native-chat-find-match) {

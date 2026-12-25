@@ -1,3 +1,4 @@
+import { RailPageEmpty } from '@/components/rail-page/RailPageEmpty'
 import { cn } from '@/lib/class-names'
 import { LIST_TABLE_SPAN_TRACKS_CLASS } from '@/lib/list-interaction/list-table-layout'
 import { RailPageScroll } from '@/components/rail-page/RailPage'
@@ -88,18 +89,14 @@ export function TaskPageLinearIssueBoard({
         </div>
       ) : null}
       {linearLoginUnreadable ? (
-        <div className="m-4 flex flex-col items-center justify-center rounded-md border border-border/50 bg-muted/50 px-6 py-14 text-center shadow-sm">
-          <LinearIcon className="mb-4 size-8 text-muted-foreground/60" />
-          <p className="text-base font-medium text-foreground">
-            {t('auto.components.TaskPage.linearLoginUnreadableTitle', 'Reconnect Linear')}
-          </p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t(
-              'auto.components.TaskPage.linearLoginUnreadableBody',
-              'Unable to read saved Linear login. Reconnect it in Settings.'
-            )}
-          </p>
-        </div>
+        <RailPageEmpty
+          icon={LinearIcon}
+          title={t('auto.components.TaskPage.linearLoginUnreadableTitle', 'Reconnect Linear')}
+          description={t(
+            'auto.components.TaskPage.linearLoginUnreadableBody',
+            'Unable to read saved Linear login. Reconnect it in Settings.'
+          )}
+        />
       ) : activeLinearIssueError ? (
         <div className="border-b border-border px-4 py-4 text-sm text-destructive">
           {activeLinearIssueError}

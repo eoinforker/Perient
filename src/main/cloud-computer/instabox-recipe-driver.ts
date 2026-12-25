@@ -45,6 +45,16 @@ export type InstaboxRecipeDriverDeps = {
   accounts: AccountLedger
 }
 
+/** Names there are lowercase, and unique across the account. */
+function instaboxName(name: string, instanceId: string): string {
+  const slug = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+/, '')
+    .slice(0, 50)
+  return `${slug.replace(/-+$/, '') || 'project'}-${instanceId.slice(0, 8).toLowerCase()}`
+}
+
 export class InstaboxRecipeDriver implements EnvironmentRecipeDriver {
   constructor(
     private readonly repoPath: string,
@@ -63,6 +73,7 @@ export class InstaboxRecipeDriver implements EnvironmentRecipeDriver {
     const log = logger(args.onStderr)
     let client: InstaboxApiClient | null = null
     let created: InstaboxMachine | null = null
+    let mayExist = false
     try {
       client = await this.requireClient()
       const accountId = await client.accountId(signal)
@@ -73,8 +84,9 @@ export class InstaboxRecipeDriver implements EnvironmentRecipeDriver {
       try {
         log.write('Starting an InstaBox cloud computer')
         await this.deps.accounts.remember(instanceId, accountId)
+        mayExist = true
         created = await this.createWithFreeFallback(client, {
-          name: machineName(context),
+          name: instaboxName(machineName(context), instanceId),
           size: preferences.size,
           labels: { [INSTANCE_LABEL]: instanceId, [INSTALL_LABEL]: installIdOf(sshKey) },
           instanceId,
@@ -111,8 +123,9 @@ export class InstaboxRecipeDriver implements EnvironmentRecipeDriver {
         await bundle.dispose()
       }
     } catch (error) {
-      if (client && created) {
-        await client.remove(created.id).catch(() => undefined)
+      if (client && mayExist && !(await this.discard(client, instanceId, created))) {
+        // Keeps the row, so the user can delete a computer that may still exist.
+        args.onSpawn?.()
       }
       return startFailure(context, error, log.text())
     }
@@ -155,17 +168,38 @@ export class InstaboxRecipeDriver implements EnvironmentRecipeDriver {
       if (saved) {
         await client.remove(saved, args.signal)
       } else if (instanceId) {
-        const matches = (await client.list(args.signal)).filter(
-          (m) => m.labels?.[INSTANCE_LABEL] === instanceId
-        )
-        for (const match of matches) {
-          await client.remove(match.id, args.signal)
-        }
+        await this.removeByInstance(client, instanceId, args.signal)
       }
       if (instanceId) {
         await this.deps.accounts.forget(instanceId)
       }
     })
+  }
+
+  /** A cancelled create still leaves a machine there, and the free plan only holds one. */
+  private async discard(
+    client: InstaboxApiClient,
+    instanceId: string,
+    created: InstaboxMachine | null
+  ): Promise<boolean> {
+    try {
+      await (created ? client.remove(created.id) : this.removeByInstance(client, instanceId))
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  private async removeByInstance(
+    client: InstaboxApiClient,
+    instanceId: string,
+    signal?: AbortSignal
+  ): Promise<void> {
+    for (const machine of await client.list(signal)) {
+      if (machine.metadata?.[INSTANCE_LABEL] === instanceId) {
+        await client.remove(machine.id, signal)
+      }
+    }
   }
 
   private async createWithFreeFallback(

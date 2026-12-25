@@ -211,12 +211,14 @@ const stylesSheet = themedStyleSheet((colors) => ({
     alignItems: 'center'
   },
   side: {
-    width: 84,
+    // Grows for large text and long translations rather than cutting the word.
+    minWidth: 92,
+    maxWidth: '40%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm
   },
-  sideNarrow: { width: NAV_BAR_BUTTON_SIZE + spacing.sm },
+  sideNarrow: { minWidth: NAV_BAR_BUTTON_SIZE + spacing.sm },
   trailing: {
     justifyContent: 'flex-end'
   },
@@ -242,6 +244,8 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   action: {
     minHeight: 44,
+    // With the padding, the words start where a group's row text does.
+    marginHorizontal: spacing.xs,
     paddingHorizontal: spacing.md,
     borderRadius: radii.control,
     justifyContent: 'center'

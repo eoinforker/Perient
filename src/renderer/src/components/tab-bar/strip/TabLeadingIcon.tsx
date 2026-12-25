@@ -117,7 +117,7 @@ export function TabLeadingIcon({
   if (spec.file.mode === 'markdown-preview') {
     return (
       <Eye
-        className={`mr-1.5 h-3.5 w-3.5 shrink-0 ${isActive ? 'text-foreground' : 'text-muted-foreground'}`}
+        className={`mr-1 h-3 w-3 shrink-0 ${isActive ? 'text-foreground' : 'text-muted-foreground'}`}
       />
     )
   }

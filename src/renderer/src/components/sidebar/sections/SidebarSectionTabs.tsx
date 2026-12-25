@@ -10,6 +10,7 @@ import {
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { appStoreActions } from '@/store/actions'
 import { SidebarHeaderActions } from '../chrome/sidebar-header-actions'
+import { SidebarSectionHeader } from '../SidebarSectionHeader'
 import { SidebarSectionsCard } from './SidebarSectionsCard'
 
 /** Threads beside Projects, above the list; absent when only one of them is on. */
@@ -45,7 +46,7 @@ export function SidebarSectionTabs({
   return (
     <>
       {tabsShown ? (
-        <div className="flex shrink-0 items-center gap-1 px-2 pt-1" data-sidebar-section-tabs="">
+        <div className="flex shrink-0 items-center px-2 pt-1" data-sidebar-section-tabs="">
           <ToggleGroup
             type="single"
             variant="segmented-card"
@@ -81,14 +82,20 @@ export function SidebarSectionTabs({
               </span>
             </ToggleGroupItem>
           </ToggleGroup>
-          {body === 'agents' ? (
+        </div>
+      ) : null}
+      {tabsShown && body === 'agents' ? (
+        <SidebarSectionHeader
+          title={t('sidebar.sections.threads', 'Threads')}
+          sectionId="threads"
+          actions={
             <SidebarHeaderActions
               agentsViewActive
               activityOptionsTarget={optionsTarget}
               onWorkspaceBoardMenuOpenChange={onMenuOpenChange}
             />
-          ) : null}
-        </div>
+          }
+        />
       ) : null}
       <SidebarSectionsCard />
     </>

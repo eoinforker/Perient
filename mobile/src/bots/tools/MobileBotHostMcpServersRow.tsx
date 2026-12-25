@@ -107,7 +107,7 @@ export function MobileBotHostMcpServersRow(props: {
             : new Intl.ListFormat(intlLocale, { type: 'unit', style: 'short' }).format(names)
       }
       subtitleLines={1}
-      leading={<Server size={17} color={colors.textMuted} />}
+      leading={<Server size={18} color={colors.textMuted} />}
       accessory={
         <MobileSwitch
           value={pending ?? props.enabled}
