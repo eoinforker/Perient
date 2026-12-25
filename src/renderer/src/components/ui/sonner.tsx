@@ -49,6 +49,8 @@ function blockModalToastInteraction(event: SyntheticEvent): void {
 }
 
 const TOASTER_OFFSET = {
+  // Clears the header row.
+  top: '3.25rem',
   bottom: `calc(${NOTIFICATION_CARD_STACK_BOTTOM} + env(safe-area-inset-bottom, 0px) + var(${NOTIFICATION_CARD_STACK_HEIGHT_VAR}, 0px))`,
   // Why 1rem: the cards' right edge, so a toast above them lines up instead of jutting left.
   right: '1rem'
