@@ -76,7 +76,7 @@ export function MobileBrowserBottomBar(props: Props) {
     <View
       style={[
         styles.bar,
-        { paddingBottom: Math.max(props.bottomInset, spacing.sm) },
+        { paddingBottom: Math.max(props.bottomInset, spacing.lg) },
         // Editing the address rides the keyboard, as the session's other docks do.
         editing && props.keyboardLift > 0
           ? { transform: [{ translateY: -props.keyboardLift - spacing.sm }] }

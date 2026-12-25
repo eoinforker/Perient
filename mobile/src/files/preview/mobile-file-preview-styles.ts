@@ -1,5 +1,5 @@
 import { Platform } from 'react-native'
-import { layout, spacing, type, typography } from '../../theme/mobile-theme'
+import { layout, radii, spacing, type, typography } from '../../theme/mobile-theme'
 import { themedStyleSheet } from '../../theme/themed-styles'
 
 export const filePreviewStylesSheet = themedStyleSheet((colors) => ({
@@ -60,7 +60,7 @@ export const filePreviewStylesSheet = themedStyleSheet((colors) => ({
   // One Preview / Source switch for every previewable type, full width on the page's edge.
   modeBar: {
     paddingHorizontal: layout.screenInset,
-    paddingTop: spacing.xs
+    paddingTop: spacing.sm
   },
   modeSwitch: {
     backgroundColor: colors.bgPanel
@@ -136,24 +136,32 @@ export const filePreviewStylesSheet = themedStyleSheet((colors) => ({
 export const chatAttachmentPreviewStylesSheet = themedStyleSheet((colors, scheme) => ({
   ...filePreviewStylesSheet.resolve(scheme),
   topBar: {
-    minHeight: 58,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
-    paddingHorizontal: spacing.md
+    gap: spacing.sm,
+    paddingHorizontal: layout.screenInset,
+    paddingTop: spacing.sm
   },
-  backButton: {
-    width: 36,
-    height: 36,
+  barAction: {
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 6,
-    borderCurve: 'circular'
+    paddingHorizontal: spacing.lg,
+    borderRadius: radii.pill,
+    backgroundColor: colors.bgRaised
   },
+  barActionText: { ...type.buttonCompact, color: colors.textPrimary },
   meta: {
-    marginTop: 2,
+    ...type.footnote,
     color: colors.textSecondary,
-    fontSize: typography.metaSize
+    paddingHorizontal: layout.screenInset,
+    paddingVertical: spacing.sm
+  },
+  errorText: {
+    ...type.footnote,
+    color: colors.statusRed,
+    paddingHorizontal: layout.screenInset,
+    paddingBottom: spacing.sm
   },
   saveButtonDisabled: {
     opacity: 0.42

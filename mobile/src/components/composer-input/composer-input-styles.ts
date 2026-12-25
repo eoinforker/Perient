@@ -62,8 +62,8 @@ const groupOfOne = (colors: MobilePalette) =>
     backgroundColor: colors.sheetGroup
   }) as const
 
-// The caret is the only focus sign, so the browser's own ring is dropped.
-const noOwnRing = { outlineWidth: 0 } as const
+// The caret is the only focus sign; the browser draws its automatic ring at any width, so the style changes too.
+const noOwnRing = { outlineStyle: 'solid', outlineWidth: 0 } as const
 
 // The chat composer's look, shared by every text input so they cannot drift apart; plain fields are grouped rows.
 export const composerInputStylesSheet = themedStyleSheet((colors, scheme) => ({
@@ -151,6 +151,7 @@ export const composerInputStylesSheet = themedStyleSheet((colors, scheme) => ({
     minHeight: FORM_MESSAGE_MIN_HEIGHT
   },
   messageText: {
+    ...noOwnRing,
     width: '100%',
     minHeight: MESSAGE_MIN_HEIGHT,
     maxHeight: MESSAGE_MAX_HEIGHT,

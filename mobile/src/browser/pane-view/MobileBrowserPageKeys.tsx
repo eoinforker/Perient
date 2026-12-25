@@ -80,7 +80,12 @@ export function MobileBrowserPageKeys({
   const keyButton = (pageKey: PageKey, label: string, onPress: () => void) => (
     <Pressable
       key={label}
-      style={({ pressed }) => [styles.target, pressed && styles.pressed]}
+      style={({ pressed }) => [
+        styles.target,
+        styles.reachLeft,
+        styles.reachRight,
+        pressed && styles.pressed
+      ]}
       onPressIn={() => {
         pressedSinceHoldRef.current = true
       }}
@@ -133,10 +138,15 @@ export function MobileBrowserPageKeys({
           {KEYS.map((pageKey) => keyButton(pageKey, pageKey.label, () => onKey(pageKey.key)))}
           <View style={styles.arrows}>
             <View pointerEvents="none" style={styles.arrowsFill} />
-            {ARROWS.map((pageKey) => (
+            {ARROWS.map((pageKey, index) => (
               <Pressable
                 key={pageKey.key}
-                style={({ pressed }) => [styles.target, pressed && styles.pressed]}
+                style={({ pressed }) => [
+                  styles.target,
+                  index === 0 && styles.reachLeft,
+                  index === ARROWS.length - 1 && styles.reachRight,
+                  pressed && styles.pressed
+                ]}
                 onPress={() => onKey(pageKey.key)}
                 onLongPress={() => hold(pageKey)}
                 accessibilityRole="button"
@@ -172,7 +182,12 @@ function GhostKey({
   const styles = useThemedStyles(stylesSheet)
   return (
     <Pressable
-      style={({ pressed }) => [styles.target, pressed && styles.pressed]}
+      style={({ pressed }) => [
+        styles.target,
+        styles.reachLeft,
+        styles.reachRight,
+        pressed && styles.pressed
+      ]}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -201,6 +216,9 @@ const stylesSheet = themedStyleSheet((colors) => ({
     height: KEY_ROW_HEIGHT,
     justifyContent: 'center'
   },
+  // Half the gap on each side, so neighbours' targets meet.
+  reachLeft: { paddingLeft: spacing.xs, marginLeft: -spacing.xs },
+  reachRight: { paddingRight: spacing.xs, marginRight: -spacing.xs },
   key: {
     height: KEY_HEIGHT,
     minWidth: 34,

@@ -1,6 +1,5 @@
 import type { ComponentType } from 'react'
 import {
-  Pressable,
   Text,
   View,
   type GestureResponderEvent,
@@ -16,7 +15,9 @@ import type {
 import { MobileAgentIcon } from '../../../components/icons/MobileAgentIcon'
 import type { Translate } from '../../../i18n/mobile-i18n'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
-import { TERMINAL_KEY_HIT_SLOP, terminalDockStylesSheet } from './terminal-dock-styles'
+import { TerminalKeyTarget } from './TerminalKeyTarget'
+import { SMART_GROUP_INSET, terminalDockStylesSheet } from './terminal-dock-styles'
+import { spacing } from '../../../theme/mobile-theme'
 import { useThemedStyles } from '../../../theme/themed-styles'
 
 export function smartKeyWord(t: Translate, name: AgentSmartKeyName): string {
@@ -67,7 +68,7 @@ export function MobileSessionSmartKeys({
   onPress,
   keyStyle,
   groupStyle,
-  KeyComponent = Pressable
+  KeyComponent
 }: {
   keySet: AgentSmartKeySet
   disabled: boolean
@@ -75,6 +76,7 @@ export function MobileSessionSmartKeys({
   onPress: (key: AgentSmartKey, event: GestureResponderEvent) => void
   keyStyle?: StyleProp<ViewStyle>
   groupStyle?: StyleProp<ViewStyle>
+  /** The open panel's full-size key; without it the keys take the row's taller touch box. */
   KeyComponent?: ComponentType<PressableProps>
 }) {
   const styles = useThemedStyles(terminalDockStylesSheet)
@@ -85,43 +87,49 @@ export function MobileSessionSmartKeys({
         <MobileAgentIcon agentId={keySet.agentId} size={13} />
         {keySet.keys.map((key) => {
           const word = key.name ? smartKeyWord(t, key.name) : null
-          return (
-            <KeyComponent
-              key={key.id}
-              style={({ pressed }) => [
-                styles.key,
-                keyStyle,
-                key.primary && styles.smartKeyPrimary,
-                pressed && styles.keyPressed,
-                disabled && styles.disabled
-              ]}
-              disabled={disabled}
-              hitSlop={keyStyle ? undefined : TERMINAL_KEY_HIT_SLOP}
-              onPressIn={() => onPressIn(key)}
-              onPress={(event) => onPress(key, event)}
-              accessibilityRole="button"
-              accessibilityLabel={
-                word
-                  ? t('session.smartKeys.keyLabel', '{{word}}, sends {{combo}}', {
-                      word,
-                      combo: key.combo
-                    })
-                  : t('session.accessoryKeys.sendKey', 'Send {{label}}', { label: key.combo })
-              }
-            >
-              {word ? (
-                <View style={styles.smartKeyStack}>
-                  <Text style={[styles.smartKeyWord, key.primary && styles.smartKeyPrimaryText]}>
-                    {word}
-                  </Text>
-                  <Text style={[styles.smartKeyCombo, key.primary && styles.smartKeyPrimaryText]}>
-                    {key.combo}
-                  </Text>
-                </View>
-              ) : (
-                <Text style={styles.keyText}>{key.combo}</Text>
-              )}
+          const face = word ? (
+            <View style={styles.smartKeyStack}>
+              <Text style={[styles.smartKeyWord, key.primary && styles.smartKeyPrimaryText]}>
+                {word}
+              </Text>
+              <Text style={[styles.smartKeyCombo, key.primary && styles.smartKeyPrimaryText]}>
+                {key.combo}
+              </Text>
+            </View>
+          ) : (
+            <Text style={styles.keyText}>{key.combo}</Text>
+          )
+          const keyProps = {
+            style: ({ pressed }: { pressed: boolean }) => [
+              styles.key,
+              keyStyle,
+              key.primary && styles.smartKeyPrimary,
+              pressed && styles.keyPressed,
+              disabled && styles.disabled
+            ],
+            disabled,
+            onPressIn: () => onPressIn(key),
+            onPress: (event: GestureResponderEvent) => onPress(key, event),
+            accessibilityRole: 'button' as const,
+            accessibilityLabel: word
+              ? t('session.smartKeys.keyLabel', '{{word}}, sends {{combo}}', {
+                  word,
+                  combo: key.combo
+                })
+              : t('session.accessoryKeys.sendKey', 'Send {{label}}', { label: key.combo })
+          }
+          return KeyComponent ? (
+            <KeyComponent key={key.id} {...keyProps}>
+              {face}
             </KeyComponent>
+          ) : (
+            <TerminalKeyTarget
+              key={key.id}
+              {...keyProps}
+              reach={(keyStyle ? spacing.xxs : SMART_GROUP_INSET) / 2}
+            >
+              {face}
+            </TerminalKeyTarget>
           )
         })}
       </View>

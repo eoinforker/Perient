@@ -20,7 +20,7 @@ export const stylesSheet = themedStyleSheet((colors) => ({
     marginLeft: LIST_LEADING_INSET,
     backgroundColor: colors.separator
   },
-  // ListRow's two-line anatomy: 60 pt, a 24 pt leading slot, 15 pt title, one 13 pt line.
+  // ListRow's two-line anatomy: 60 pt, a 24 pt leading slot, a title and one quieter line.
   row: {
     minHeight: 60,
     flexDirection: 'row',
@@ -57,9 +57,8 @@ export const stylesSheet = themedStyleSheet((colors) => ({
     color: colors.textPrimary
   },
   timeAgo: {
-    ...type.rowSubtitle,
-    color: colors.textMuted,
-    fontVariant: ['tabular-nums']
+    ...type.meta,
+    color: colors.textMuted
   },
   detail: {
     ...type.rowSubtitle,

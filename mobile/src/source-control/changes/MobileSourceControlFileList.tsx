@@ -4,6 +4,7 @@ import { SectionHeader } from '../../components/list/ListGroup'
 import {
   BranchFileRow,
   ChangeFileRow,
+  FileRowSeparator,
   GitFileRow,
   InertChangeFileRow,
   type FileRowState
@@ -28,6 +29,7 @@ function isWorkingTreeEntry(entry: FileEntry): entry is MobileGitStatusEntryView
 type FileSection = {
   key: string
   title: string
+  count: number
   trailing?: ReactNode
   data: readonly FileEntry[]
 }
@@ -112,7 +114,8 @@ export function MobileSourceControlFileList({
         : section.title
     return {
       key: section.id,
-      title: `${title} ${section.data.length}`,
+      title,
+      count: section.data.length,
       trailing:
         (section.id === 'unstaged' || (section.id === 'conflicts' && stageAllOnConflicts)) &&
         stageAllAction ? (
@@ -137,9 +140,8 @@ export function MobileSourceControlFileList({
     const ready = state.branchCompareState.kind === 'ready' && compare?.summary.status === 'ready'
     sections.push({
       key: 'committed',
-      title: t('sourceControl.fileList.onThisBranch', 'On this branch {{count}}', {
-        count: state.branchEntries.length
-      }),
+      title: t('sourceControl.fileList.onThisBranchTitle', 'On this branch'),
+      count: state.branchEntries.length,
       trailing: compare?.summary.baseRef ? (
         <Text style={styles.sectionMeta}>
           {t('sourceControl.fileList.versusBase', 'vs {{base}}', {
@@ -157,7 +159,7 @@ export function MobileSourceControlFileList({
       sections={movingSections}
       extraData={colorScheme}
       ListHeaderComponent={<>{header}</>}
-      renderItem={({ item: { item, leaving, arriving } }) => {
+      renderItem={({ item: { item, leaving, arriving }, index }) => {
         if (leaving) {
           // The fading copy has no controls, so a quick second tap where they were does nothing.
           return (
@@ -183,13 +185,22 @@ export function MobileSourceControlFileList({
         ) : (
           <BranchFileRow entry={item} state={state} />
         )
-        return <MovingFileRow arriving={arriving}>{row}</MovingFileRow>
+        return (
+          <MovingFileRow arriving={arriving}>
+            {row}
+            {index > 0 ? <FileRowSeparator /> : null}
+          </MovingFileRow>
+        )
       }}
       keyExtractor={(move) => move.key}
       renderSectionHeader={({ section }) => (
         <View>
           <View style={styles.sectionHeaderBleed}>
-            <SectionHeader title={section.title} trailing={section.trailing} />
+            <SectionHeader
+              title={section.title}
+              count={section.count}
+              trailing={section.trailing}
+            />
           </View>
           {section.key === 'committed' ? <BranchCompareState state={state} /> : null}
         </View>
@@ -222,7 +233,7 @@ function BranchCompareState({ state }: { state: FileListState }) {
         <ActivityIndicator size="small" color={colors.textSecondary} />
       ) : null}
       <Text style={styles.branchStateText}>
-        {message ?? t('sourceControl.fileRows.loadingCommitted', 'Loading committed changes...')}
+        {message ?? t('sourceControl.fileRows.loadingCommitted', 'Loading committed changes…')}
       </Text>
     </View>
   )

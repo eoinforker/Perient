@@ -37,11 +37,19 @@ type Props<T extends string = string> = {
   onAfterClose?: () => void
   zIndex?: number
   searchable?: boolean
+  /** Names what is searched, e.g. "Search branches". */
+  searchPlaceholder?: string
 }
 
 type PickerModalContentProps<T extends string = string> = Pick<
   Props<T>,
-  'options' | 'selected' | 'onSelect' | 'onLongSelect' | 'onClose' | 'searchable'
+  | 'options'
+  | 'selected'
+  | 'onSelect'
+  | 'onLongSelect'
+  | 'onClose'
+  | 'searchable'
+  | 'searchPlaceholder'
 >
 
 export function PickerModal<T extends string = string>({
@@ -55,7 +63,8 @@ export function PickerModal<T extends string = string>({
   onClose,
   onAfterClose,
   zIndex,
-  searchable
+  searchable,
+  searchPlaceholder
 }: Props<T>) {
   return (
     <BottomDrawer visible={visible} onClose={onClose} onAfterClose={onAfterClose} zIndex={zIndex}>
@@ -68,6 +77,7 @@ export function PickerModal<T extends string = string>({
         onLongSelect={onLongSelect}
         onClose={onClose}
         searchable={searchable}
+        searchPlaceholder={searchPlaceholder}
       />
     </BottomDrawer>
   )
@@ -79,7 +89,8 @@ function PickerModalContent<T extends string = string>({
   onSelect,
   onLongSelect,
   onClose,
-  searchable
+  searchable,
+  searchPlaceholder
 }: PickerModalContentProps<T>) {
   const t = useMobileTranslation()
   const styles = useThemedStyles(stylesSheet)
@@ -102,7 +113,7 @@ function PickerModalContent<T extends string = string>({
         <MobileSearchField
           value={query}
           onChangeText={setQuery}
-          placeholder={t('automations.mobile.searchOptions', 'Search options')}
+          placeholder={searchPlaceholder ?? t('automations.mobile.searchOptions', 'Search options')}
         />
       ) : null}
       {sections.map((section, index) => (

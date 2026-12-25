@@ -2,13 +2,14 @@ import { StyleSheet } from 'react-native'
 import { COMPOSER_CONTROL_SIZE } from '../../../components/composer-input/composer-input-styles'
 import { feedback, radii, spacing, type, typography } from '../../../theme/mobile-theme'
 import { themedStyleSheet } from '../../../theme/themed-styles'
+import { TERMINAL_KEY_TARGET_HEIGHT } from './TerminalKeyTarget'
 
 /** The pill's edge and inset: the chat composer's round controls, on a slimmer pill than its field. */
 const TOOLBAR_EDGE = 1
 const TOOLBAR_INSET = spacing.xs
 export const TOOLBAR_HEIGHT = COMPOSER_CONTROL_SIZE + 2 * (TOOLBAR_INSET + TOOLBAR_EDGE)
 /** The pill's inset from the screen sides and its gap to the home indicator, as the chat composer's. */
-export const TOOLBAR_MARGIN = spacing.md
+export const TOOLBAR_MARGIN = spacing.lg
 export const TOOLBAR_LEADING_OFFSET = TOOLBAR_MARGIN + TOOLBAR_EDGE + TOOLBAR_INSET
 
 /** A D-pad key: a 44 pt touch target, as the HIG asks of every control. */
@@ -33,14 +34,14 @@ export const terminalToolbarStylesSheet = themedStyleSheet((colors) => ({
     borderColor: colors.composerBorder,
     backgroundColor: colors.composerSurface,
     borderRadius: radii.floating,
-    padding: TOOLBAR_INSET,
+    paddingHorizontal: TOOLBAR_INSET,
     flexDirection: 'row',
     alignItems: 'center'
   },
   items: {
     flex: 1,
     minWidth: 0,
-    height: COMPOSER_CONTROL_SIZE
+    height: TERMINAL_KEY_TARGET_HEIGHT
   },
   // Items that fit spread across the pill, so no hole opens before the mic on a wide phone.
   itemsContent: {

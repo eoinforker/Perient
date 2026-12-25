@@ -77,7 +77,7 @@ export function MobileDiffReviewBody({
     return (
       <MobileStateView
         loading
-        title={t('components.diffReviewBody.loadingReview', 'Loading review...')}
+        title={t('components.diffReviewBody.loadingReview', 'Loading review…')}
       />
     )
   }
@@ -121,7 +121,7 @@ export function MobileDiffReviewBody({
     return (
       <MobileStateView
         loading
-        title={t('components.diffReviewBody.loadingDiff', 'Loading diff...')}
+        title={t('components.diffReviewBody.loadingDiff', 'Loading diff…')}
       />
     )
   }

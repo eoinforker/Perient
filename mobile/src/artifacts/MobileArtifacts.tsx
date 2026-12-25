@@ -78,6 +78,7 @@ export function MobileArtifacts({
               />
             ) : selected ? null : (
               <MobileStateView
+                bot="offline"
                 title={t('artifacts.offline', 'Computer disconnected')}
                 message={t('artifacts.reconnect', 'Reconnect your computer to see its artifacts.')}
                 action={{ label: t('artifacts.close', 'Close artifacts'), onPress: onClose }}

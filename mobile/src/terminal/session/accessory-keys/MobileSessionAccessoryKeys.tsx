@@ -3,7 +3,6 @@ import {
   View,
   Text,
   ScrollView,
-  Pressable,
   type GestureResponderEvent,
   type HostInstance,
   type ScrollViewInstance
@@ -15,11 +14,7 @@ import {
   TERMINAL_ACCESSORY_KEY_DEFINITIONS,
   terminalAccessoryKeyAccessibilityLabel
 } from '../../key-input/terminal-key-definitions'
-import {
-  TERMINAL_ARROW_HIT_SLOP,
-  TERMINAL_KEY_HIT_SLOP,
-  terminalDockStylesSheet
-} from './terminal-dock-styles'
+import { terminalDockStylesSheet } from './terminal-dock-styles'
 import { useMobileColors } from '../../../theme/use-mobile-color-scheme'
 import { useThemedStyles } from '../../../theme/themed-styles'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
@@ -29,6 +24,7 @@ import type { AgentSmartKey } from '../../../../../src/shared/terminal/input/age
 import type { TerminalAccessoryKey } from '../../key-input/terminal-accessory-keys'
 import { resolveMobileTerminalTabSmartKeys } from '../../../session/tabs/mobile-terminal-tab-agent'
 import { MobileSessionSmartKeys } from './MobileSessionSmartKeys'
+import { TerminalKeyTarget } from './TerminalKeyTarget'
 import { MobileSessionLatchKeys } from './MobileSessionLatchKeys'
 import {
   isAccessibilityClick,
@@ -193,14 +189,9 @@ export function MobileSessionAccessoryKeys({
     accessibilityLabel: terminalAccessoryKeyAccessibilityLabel(key, t) ?? sendKeyLabel(key.label)
   })
   const builtInKey = (key: TerminalAccessoryKey) => (
-    <Pressable
-      key={key.id}
-      style={keyStyle}
-      hitSlop={TERMINAL_KEY_HIT_SLOP}
-      {...builtInPressProps(key)}
-    >
+    <TerminalKeyTarget key={key.id} style={keyStyle} {...builtInPressProps(key)}>
       <Text style={styles.keyText}>{key.label}</Text>
-    </Pressable>
+    </TerminalKeyTarget>
   )
   if (variant === 'phoneBar') {
     const expanded = dockHeight !== null
@@ -274,32 +265,29 @@ export function MobileSessionAccessoryKeys({
           }
         />
         <View style={[styles.arrowCluster, !canSend && styles.disabled]}>
+          <View pointerEvents="none" style={styles.arrowClusterFill} />
           {ARROW_KEYS.map((key, index) => (
-            <Pressable
+            <TerminalKeyTarget
               key={key.id}
               style={({ pressed }) => [
                 styles.arrowKey,
                 index > 0 && styles.arrowKeyDivided,
-                pressed && styles.arrowKeyPressed
+                pressed && styles.keyPressed
               ]}
-              hitSlop={{
-                ...TERMINAL_ARROW_HIT_SLOP,
-                left: index === 0 ? TERMINAL_KEY_HIT_SLOP.left : 0,
-                right: index === ARROW_KEYS.length - 1 ? TERMINAL_KEY_HIT_SLOP.right : 0
-              }}
+              reachLeft={index === 0 ? undefined : 0}
+              reachRight={index === ARROW_KEYS.length - 1 ? undefined : 0}
               {...builtInPressProps(key)}
             >
               <Text style={styles.keyText}>{key.label}</Text>
-            </Pressable>
+            </TerminalKeyTarget>
           ))}
         </View>
         {builtInKey(BACKSPACE_KEY)}
         {/* In the sheet, Paste and the user's own keys are its rows, which close it first. */}
         {variant === 'row' && canPaste && (
-          <Pressable
+          <TerminalKeyTarget
             style={keyStyle}
             disabled={!canSend}
-            hitSlop={TERMINAL_KEY_HIT_SLOP}
             onPressIn={() => touch.arm('paste')}
             onPress={(event) => touch.fire('paste', event, () => void handlePaste())}
             accessibilityRole="button"
@@ -309,7 +297,7 @@ export function MobileSessionAccessoryKeys({
             )}
           >
             <ClipboardPaste size={15} color={colors.textPrimary} strokeWidth={2} />
-          </Pressable>
+          </TerminalKeyTarget>
         )}
         {variant === 'row' ? (
           <MobileSessionRowCustomKeys controller={controller} touch={touch} keyStyle={keyStyle} />
@@ -317,15 +305,14 @@ export function MobileSessionAccessoryKeys({
       </ScrollView>
       {/* Pinned outside the scroll, so the rest of the keys are always one tap away. */}
       {variant === 'row' ? (
-        <Pressable
+        <TerminalKeyTarget
           style={({ pressed }) => [styles.key, pressed && styles.keyPressed]}
-          hitSlop={TERMINAL_KEY_HIT_SLOP}
           onPress={onMoreKeys}
           accessibilityRole="button"
           accessibilityLabel={t('session.accessoryKeys.moreKeys', 'More keys and actions')}
         >
           <Ellipsis size={16} color={colors.textPrimary} strokeWidth={2.2} />
-        </Pressable>
+        </TerminalKeyTarget>
       ) : null}
     </View>
   )

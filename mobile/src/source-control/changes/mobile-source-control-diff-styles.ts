@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { radii, spacing, typography } from '../../theme/mobile-theme'
+import { radii, spacing, type, typography } from '../../theme/mobile-theme'
 import { themedStyleSheet } from '../../theme/themed-styles'
 
 export const diffStylesSheet = themedStyleSheet((colors) => ({
@@ -24,14 +24,14 @@ export const diffStylesSheet = themedStyleSheet((colors) => ({
   retryButton: {
     marginTop: spacing.md,
     paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-    borderRadius: radii.control,
+    minHeight: 44,
+    justifyContent: 'center',
+    borderRadius: radii.pill,
     backgroundColor: colors.bgRaised
   },
   retryText: {
-    color: colors.textPrimary,
-    fontSize: typography.bodySize,
-    fontWeight: '600'
+    ...type.buttonCompact,
+    color: colors.textPrimary
   },
   diffDrawerHeader: {
     flexDirection: 'row',

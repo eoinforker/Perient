@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { spacing, typography } from '../theme/mobile-theme'
+import { spacing, type } from '../theme/mobile-theme'
 import { themedStyleSheet, themedStyles } from '../theme/themed-styles'
 import { diffStylesSheet } from './changes/mobile-source-control-diff-styles'
 import { listStylesSheet } from './changes/mobile-source-control-list-styles'
@@ -25,18 +25,18 @@ const baseStylesSheet = themedStyleSheet((colors) => ({
     minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6
+    gap: spacing.sm
   },
   branchText: {
     flexShrink: 1,
-    color: colors.textPrimary,
-    fontSize: 15,
-    fontWeight: '500'
+    ...type.rowTitle,
+    fontWeight: '500',
+    color: colors.textPrimary
   },
   conflictNote: {
+    ...type.footnote,
     paddingBottom: spacing.sm,
-    color: colors.textSecondary,
-    fontSize: 13
+    color: colors.textSecondary
   },
   commitsRow: {
     minHeight: 48,
@@ -44,20 +44,20 @@ const baseStylesSheet = themedStyleSheet((colors) => ({
     alignItems: 'center',
     gap: spacing.sm,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.borderSubtle
+    borderBottomColor: colors.separator
   },
   commitsRowPressed: {
     backgroundColor: colors.translucentFill
   },
   commitsRowText: {
+    ...type.rowTitle,
     flex: 1,
-    color: colors.textPrimary,
-    fontSize: 15
+    color: colors.textPrimary
   },
   syncText: {
+    ...type.meta,
     marginLeft: 'auto',
-    color: colors.textSecondary,
-    fontSize: typography.metaSize
+    color: colors.textSecondary
   },
   // ↑ to push, ↓ to pull: icons and numbers on one line that never wraps under the branch.
   syncCounts: {
@@ -69,9 +69,8 @@ const baseStylesSheet = themedStyleSheet((colors) => ({
   },
   syncCount: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   syncCountText: {
-    color: colors.textSecondary,
-    fontSize: typography.metaSize,
-    fontVariant: ['tabular-nums']
+    ...type.meta,
+    color: colors.textSecondary
   },
   // One quiet line for every state and error above the list: no boxes, no borders.
   feedbackLine: {

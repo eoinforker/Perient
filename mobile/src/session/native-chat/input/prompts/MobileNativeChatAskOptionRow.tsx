@@ -2,9 +2,9 @@ import { Pressable, Text, View } from 'react-native'
 import { Check } from 'lucide-react-native'
 import { MobileNativeChatOptionThumbnail } from '../session-options/MobileNativeChatOptionThumbnail'
 import { radii, spacing, type, pressedStyle } from '../../../../theme/mobile-theme'
-import { LIST_ROW_PADDING } from '../../../../components/list/ListGroup'
 import {
   mobileNativeChatAskStylesSheet,
+  OPTION_PADDING,
   PROMPT_CARD_MARK_SLOT,
   PROMPT_CARD_TEXT_INSET
 } from './MobileNativeChatAsk.styles'
@@ -137,7 +137,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   previewInset: {
     marginLeft: PROMPT_CARD_TEXT_INSET,
-    marginRight: LIST_ROW_PADDING,
+    marginRight: OPTION_PADDING,
     marginBottom: spacing.md
   }
 }))

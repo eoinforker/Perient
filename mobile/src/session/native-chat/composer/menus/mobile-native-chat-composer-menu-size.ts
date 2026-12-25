@@ -1,6 +1,6 @@
 import { MESSAGE_MIN_HEIGHT } from '../../../../components/composer-input/composer-input-styles'
 
-export const COMPOSER_MENU_MAX_HEIGHT = 300
+export const COMPOSER_MENU_MAX_HEIGHT = 320
 
 export type ComposerMenuIntrinsicSize = {
   content: number

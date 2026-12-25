@@ -29,7 +29,7 @@ import type { MobileGitChangedFile } from '../branches/git-compare-reply-schema'
 import type { MobileGitHistoryItem } from './git-history-reply-schema'
 import { buildMobileCommitDetail } from './mobile-git-history'
 import { CommitLineStat } from './MobileCommitListRows'
-import { GitFileRow } from '../changes/MobileSourceControlFileRows'
+import { FileRowSeparator, GitFileRow } from '../changes/MobileSourceControlFileRows'
 
 // A failed refresh keeps the files already shown and adds its error.
 type FilesState = { files: MobileGitChangedFile[] | null; error: string | null }
@@ -281,18 +281,20 @@ export function MobileCommitDetailPage({
           </Text>
         ) : (
           <View style={styles.files}>
-            {loadedFiles.map((file) => (
-              <GitFileRow
-                key={file.path}
-                status={file.status ?? 'modified'}
-                path={file.path}
-                added={file.added}
-                removed={file.removed}
-                disabled={!onOpenFile}
-                onPage
-                onPress={() => onOpenFile?.(file.path)}
-                accessibilityLabel={file.path}
-              />
+            {loadedFiles.map((file, index) => (
+              <View key={file.path}>
+                <GitFileRow
+                  status={file.status ?? 'modified'}
+                  path={file.path}
+                  added={file.added}
+                  removed={file.removed}
+                  disabled={!onOpenFile}
+                  onPage
+                  onPress={() => onOpenFile?.(file.path)}
+                  accessibilityLabel={file.path}
+                />
+                {index > 0 ? <FileRowSeparator /> : null}
+              </View>
             ))}
           </View>
         )}
@@ -331,10 +333,11 @@ const stylesSheet = themedStyleSheet((colors) => ({
   errorBlock: { alignItems: 'flex-start', paddingHorizontal: spacing.lg },
   retryButton: {
     marginTop: spacing.sm,
+    minHeight: 44,
+    justifyContent: 'center',
     paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-    borderRadius: radii.control,
+    borderRadius: radii.pill,
     backgroundColor: colors.bgRaised
   },
-  retryText: { color: colors.textPrimary, fontSize: typography.bodySize, fontWeight: '600' }
+  retryText: { ...type.buttonCompact, color: colors.textPrimary }
 }))

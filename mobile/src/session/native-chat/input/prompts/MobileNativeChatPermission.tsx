@@ -34,7 +34,7 @@ import {
 import { canOpenUrlRequestPage, openUrlRequestPage } from './MobileNativeChatUrlRequest'
 import { structuredApprovalOptionId } from './mobile-structured-agent-prompts'
 import { MobileBotAskBanner } from './MobileBotAskBanner'
-import { mobileNativeChatAskStylesSheet } from './MobileNativeChatAsk.styles'
+import { ASK_CARD_PADDING, mobileNativeChatAskStylesSheet } from './MobileNativeChatAsk.styles'
 import { MobileNativeChatPermissionContext } from './MobileNativeChatPermissionContext'
 import { useMobileNativeChatPermissionDeclineWords } from './MobileNativeChatPermissionDeclineWords'
 import {
@@ -44,7 +44,6 @@ import {
 
 // Option sends are keyed by their payload; the cancel action by a key no payload can take.
 const CANCEL = '\0cancel'
-const CARD_PADDING = spacing.lg
 const BUTTON_MIN_HEIGHT = 46
 const MIN_TOUCH_TARGET = 44
 const MORE_ICON_SIZE = 18
@@ -240,7 +239,7 @@ function MobileNativeChatPermissionImpl({
   return (
     <View
       testID="native-chat-approval-card"
-      style={[askStyles.card, styles.card]}
+      style={askStyles.card}
       onLayout={twoButton ? undefined : answersFloor.onCardLayout}
     >
       <MobileBotAskBanner kind="approval" />
@@ -250,7 +249,6 @@ function MobileNativeChatPermissionImpl({
         nestedScrollEnabled
       >
         <MobileNativeChatPromptCardTitle
-          flush
           trailing={moreButton}
           onFold={decline.typed ? undefined : onCollapse}
           foldDisabled={submitting}
@@ -358,12 +356,7 @@ function useAnswersHalfCardFloor() {
 }
 
 const stylesSheet = themedStyleSheet((colors) => ({
-  card: {
-    backgroundColor: colors.answerCardSurface,
-    borderWidth: 1,
-    borderColor: colors.answerCardBorder
-  },
-  scroll: { paddingHorizontal: CARD_PADDING, paddingTop: CARD_PADDING },
+  scroll: { paddingHorizontal: ASK_CARD_PADDING, paddingTop: ASK_CARD_PADDING },
   scrollContent: { gap: spacing.sm },
   moreButton: {
     width: MIN_TOUCH_TARGET,
@@ -374,7 +367,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   moreButtonFlushEnd: { marginEnd: -(MIN_TOUCH_TARGET - MORE_ICON_SIZE) / 2 },
   answersScroll: { flexGrow: 0, flexShrink: 1 },
-  answers: { paddingHorizontal: CARD_PADDING },
+  answers: { paddingHorizontal: ASK_CARD_PADDING },
   twoButtonRow: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
   twoButton: { flex: 1, minWidth: 0 },
   options: { marginTop: spacing.sm, gap: spacing.sm },
@@ -389,10 +382,10 @@ const stylesSheet = themedStyleSheet((colors) => ({
   optionTitleDestructive: { color: colors.answerCardDestructiveText },
   footer: {
     marginTop: spacing.sm,
-    paddingLeft: CARD_PADDING,
-    paddingRight: CARD_PADDING,
-    paddingBottom: CARD_PADDING
+    paddingLeft: ASK_CARD_PADDING,
+    paddingRight: ASK_CARD_PADDING,
+    paddingBottom: ASK_CARD_PADDING
   },
   footerAboveReply: { paddingBottom: 0 },
-  bottomPad: { height: CARD_PADDING }
+  bottomPad: { height: ASK_CARD_PADDING }
 }))

@@ -1355,7 +1355,7 @@
       "accounts": "Accounts",
       "tasks": "Tasks",
       "terminal": "Terminal",
-      "sourceControl": "Source Control",
+      "sourceControl": "Source control",
       "agentSessionHistory": "Agent history",
       "changes": "Changes",
       "pullRequest": "Pull request",
@@ -1598,26 +1598,17 @@
       "downloadFailed": "Download failed",
       "selectFailed": "Couldn’t select model",
       "updateFailed": "Couldn’t save that change",
-      "modelSize": "{{size}} MB",
-      "modelProgress": "{{details}} · {{progress}}%",
-      "modelExtracting": "{{details}} · extracting…",
       "title": "Set up voice dictation",
-      "description": "Download or pick a model and enable dictation on the paired computer, all from here.",
+      "description": "Pick the speech model your computer uses.",
       "enabled": "Dictation enabled",
-      "recommended": "Recommended",
-      "inUse": "In use",
-      "useModel": "Use {{model}}",
-      "use": "Use",
-      "downloadModel": "Download {{model}}",
-      "download": "Download",
       "hostUpdateFeature": "Voice dictation needs a newer version."
     },
     "diffReviewBody": {
-      "loadingReview": "Loading review...",
+      "loadingReview": "Loading review…",
       "reviewUnavailable": "Review unavailable",
       "loadFailed": "Couldn’t load this review",
       "noReviewableChanges": "No reviewable changes",
-      "loadingDiff": "Loading diff...",
+      "loadingDiff": "Loading diff…",
       "diffTruncated": "Diff truncated for mobile preview.",
       "binaryDiff": "Binary diff",
       "diffTooLarge": "Diff too large",
@@ -1645,7 +1636,7 @@
       "sendUnsentNotes": "Send unsent notes",
       "clearSentNotes": "Clear sent notes",
       "openInSession": "Open in session",
-      "loadingSessions": "Loading agent sessions...",
+      "loadingSessions": "Loading agent sessions…",
       "unsentNotes_one": "{{count}} unsent note",
       "unsentNotes_other": "{{count}} unsent notes",
       "editNote": "Edit note",
@@ -2282,8 +2273,8 @@
     },
     "prViewPanel": {
       "branchUnavailable": "Current branch unavailable.",
-      "hostUnsupportedPanel": "In-app review details are currently supported for GitHub and GitLab remotes. Create a review from Changes and open it in your browser.",
-      "supportedRemoteRequired": "This tab needs a GitHub or GitLab remote to show review details. For other supported hosts, create a review from Changes and open it in your browser."
+      "hostUnsupportedPanel": "This tab works with GitHub and GitLab. Create the review in Changes and open it in your browser.",
+      "supportedRemoteRequired": "This tab works with GitHub and GitLab. For other hosts, create the review in Changes and open it in your browser."
     },
     "prActionsSection": {
       "unlinkFailed": "Couldn’t unlink pull request.",
@@ -2661,6 +2652,10 @@
       "referenceLabel": "MR number or GitLab URL",
       "linkNumber": "Link !{{number}}",
       "linkButton": "Link merge request"
+    },
+    "blockedState": {
+      "titleMr": "Can’t show merge requests here",
+      "title": "Can’t show pull requests here"
     }
   },
   "workspace": {
@@ -2811,7 +2806,7 @@
     "fileMediaPreview": {
       "loadFailed": "Couldn’t load media",
       "downloading": "Downloading {{bytes}} of {{total}}",
-      "loading": "Loading media...",
+      "loading": "Loading media…",
       "needsNewerCeruden": "Previewing media needs a newer version.",
       "updateRequired": "Update Ceruden Mobile to play media in this workspace",
       "unsupportedCodec": "This phone can’t play this kind of file.",
@@ -2834,7 +2829,7 @@
     },
     "filePreviewScreen": {
       "fileActions": "More file actions",
-      "loading": "Loading preview...",
+      "loading": "Loading preview…",
       "loadFailed": "Couldn’t load preview",
       "title": "Preview",
       "saveFailed": "Couldn’t save file",
@@ -3196,8 +3191,8 @@
       "deleteCommand": "Delete {{label}}"
     },
     "quickCommandsList": {
-      "searchPlaceholder": "Search quick commands...",
-      "emptyState": "No quick commands yet.",
+      "searchPlaceholder": "Search quick commands",
+      "emptyState": "Save a command or prompt to run with one tap.",
       "noMatches": "No matching quick commands.",
       "projectGroup": "This project",
       "globalGroup": "Global",
@@ -5583,7 +5578,7 @@
       "unstageFile": "Unstage {{path}}",
       "stageFile": "Stage {{path}}",
       "discardFile": "Discard {{path}}",
-      "loadingCommitted": "Loading committed changes...",
+      "loadingCommitted": "Loading committed changes…",
       "committedUnavailable": "Committed changes unavailable.",
       "openCommittedChange": "Open committed change {{path}}",
       "discard": "Discard"
@@ -5591,7 +5586,7 @@
     "header": {
       "close": "Close source control",
       "backToSession": "Back to session",
-      "title": "Source Control",
+      "title": "Source control",
       "openNumberedPrWeb": "Open pull request #{{number}} on the web",
       "openPrWeb": "Open pull request on the web",
       "refresh": "Refresh",
@@ -5604,7 +5599,8 @@
       "switchBranchTitle": "Switch branch",
       "prCreatedTitle": "Pull request created",
       "openPrWithWarning": "Open it in your browser?\n\n{{warning}}",
-      "openPrMessage": "Open it in your browser?"
+      "openPrMessage": "Open it in your browser?",
+      "searchBranches": "Search branches"
     },
     "panel": {
       "unavailableTitle": "Source control isn’t available",
@@ -5911,8 +5907,8 @@
       "stageAll": "Stage all",
       "mergedCleanly": "Merged cleanly",
       "unstageAll": "Unstage all",
-      "onThisBranch": "On this branch {{count}}",
-      "versusBase": "vs {{base}}"
+      "versusBase": "vs {{base}}",
+      "onThisBranchTitle": "On this branch"
     },
     "diff": {
       "truncatedPreview": "... diff truncated for mobile preview ..."

@@ -18,7 +18,7 @@ import {
   type MobileDiffReviewQueueItem
 } from '../diff-state/mobile-diff-review-queue'
 import { statusColor } from '../../changes/mobile-git-status'
-import { pressedStyle, spacing, typography } from '../../../theme/mobile-theme'
+import { pressedStyle, radii, spacing, type, typography } from '../../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../../theme/themed-styles'
 import { useMobileColors } from '../../../theme/use-mobile-color-scheme'
 import { DisclosureChevron } from '../../../components/list/DisclosureChevron'
@@ -107,7 +107,9 @@ export function MobileDiffReviewFilesSheet({
         style={styles.search}
       />
       <FlatList
+        style={rows.length > 0 && styles.list}
         data={rows}
+        ItemSeparatorComponent={RowSeparator}
         // A path can be both staged and unstaged in the all-files queue; the queue key tells them apart.
         keyExtractor={(row) => (row.type === 'file' ? row.entry.item.key : row.key)}
         keyboardShouldPersistTaps="handled"
@@ -140,6 +142,11 @@ export function MobileDiffReviewFilesSheet({
   )
 }
 
+function RowSeparator() {
+  const styles = useThemedStyles(stylesSheet)
+  return <View style={styles.separator} />
+}
+
 function FolderRow({
   node,
   expanded,
@@ -163,7 +170,7 @@ function FolderRow({
       ]}
     >
       <DisclosureChevron expanded={expanded} collapsedDeg={-90} expandedDeg={0}>
-        <ChevronDown size={13} color={colors.textMuted} strokeWidth={2.2} />
+        <ChevronDown size={15} color={colors.textMuted} strokeWidth={2.2} />
       </DisclosureChevron>
       <Text style={styles.folderName} numberOfLines={1}>
         {node.name}
@@ -239,12 +246,22 @@ const stylesSheet = themedStyleSheet((colors) => ({
     flex: 1,
     minHeight: 0
   },
-  // On the sheet's own edge, where the rows' hairlines start and end.
   search: {
     marginBottom: spacing.sm
   },
+  // One white group, as every sheet's rows; it ends with its last row, not at the sheet's foot.
+  list: {
+    flexGrow: 0,
+    borderRadius: radii.surface,
+    backgroundColor: colors.sheetGroup
+  },
+  separator: {
+    height: StyleSheet.hairlineWidth,
+    marginLeft: spacing.lg,
+    backgroundColor: colors.separator
+  },
   folderRow: {
-    minHeight: 36,
+    minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
@@ -253,21 +270,19 @@ const stylesSheet = themedStyleSheet((colors) => ({
   folderName: {
     flex: 1,
     minWidth: 0,
-    color: colors.textSecondary,
-    fontSize: typography.metaSize
+    ...type.rowSubtitle,
+    color: colors.textSecondary
   },
   count: {
-    color: colors.textMuted,
-    fontSize: typography.metaSize
+    ...type.meta,
+    color: colors.textMuted
   },
   fileRow: {
     minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
-    paddingRight: spacing.lg,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.borderSubtle
+    paddingRight: spacing.lg
   },
   fileMain: {
     flex: 1,
@@ -281,15 +296,15 @@ const stylesSheet = themedStyleSheet((colors) => ({
     width: LETTER_WIDTH,
     fontFamily: typography.monoFamily,
     fontSize: typography.metaSize,
-    fontWeight: '600'
+    fontWeight: '700'
   },
   fileName: {
     flex: 1,
     minWidth: 0
   },
   fileNameText: {
-    color: colors.textPrimary,
-    fontSize: typography.bodySize
+    ...type.rowTitle,
+    color: colors.textPrimary
   },
   deletedName: {
     color: colors.textMuted,

@@ -73,11 +73,11 @@ export function useMobileSourceControlPrTab({
             provider === 'bitbucket' || provider === 'azure-devops' || provider === 'gitea'
               ? t(
                   'pullRequest.prViewPanel.hostUnsupportedPanel',
-                  'In-app review details are currently supported for GitHub and GitLab remotes. Create a review from Changes and open it in your browser.'
+                  'This tab works with GitHub and GitLab. Create the review in Changes and open it in your browser.'
                 )
               : t(
                   'pullRequest.prViewPanel.supportedRemoteRequired',
-                  'This tab needs a GitHub or GitLab remote to show review details. For other supported hosts, create a review from Changes and open it in your browser.'
+                  'This tab works with GitHub and GitLab. For other hosts, create the review in Changes and open it in your browser.'
                 )
         }
       : prBranch === null
