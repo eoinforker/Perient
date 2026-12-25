@@ -228,7 +228,7 @@ function ActivityThreadBulkMenuItems({
           {t(
             'auto.components.activity.ActivityThreadContextMenu.markManyRead',
             'Mark {{count}} agents read',
-            { count: unread.length, defaultValue_one: 'Mark {{count}} Agent Read' }
+            { count: unread.length, defaultValue_one: 'Mark {{count}} agent read' }
           )}
         </ContextMenuItem>
       ) : (
@@ -238,7 +238,7 @@ function ActivityThreadBulkMenuItems({
             ? t(
                 'auto.components.activity.ActivityThreadContextMenu.markManyUnread',
                 'Mark {{count}} agents unread',
-                { count: read.length, defaultValue_one: 'Mark {{count}} Agent Unread' }
+                { count: read.length, defaultValue_one: 'Mark {{count}} agent unread' }
               )
             : t('auto.components.activity.ActivityThreadContextMenu.markUnread', 'Mark unread')}
         </ContextMenuItem>
@@ -253,7 +253,7 @@ function ActivityThreadBulkMenuItems({
           ? t(
               'auto.components.activity.ActivityThreadContextMenu.clearMany',
               'Clear {{count}} agents from list',
-              { count: clearable.length, defaultValue_one: 'Clear {{count}} Agent from List' }
+              { count: clearable.length, defaultValue_one: 'Clear {{count}} agent from list' }
             )
           : t('auto.components.activity.ActivityThreadContextMenu.clear', 'Clear from list')}
       </ContextMenuItem>

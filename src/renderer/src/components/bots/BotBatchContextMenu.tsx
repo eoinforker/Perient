@@ -220,7 +220,7 @@ export function BotBatchContextMenuContent({
     eligibleBotClaims.length > 0
       ? t('bots.windowMenu.openCountInNewWindow', 'Open {{count}} bots in new window', {
           count: eligibleBotClaims.length,
-          defaultValue_one: 'Open {{count}} Bot in New Window'
+          defaultValue_one: 'Open {{count}} bot in new window'
         })
       : t('sidebar.windowMenu.openInNewWindow', 'Open in new window')
 
@@ -283,7 +283,7 @@ export function BotBatchContextMenuContent({
               <Pause className="size-3.5" />
               {t('bots.batchMenu.pauseCount', 'Pause {{count}} bots', {
                 count: pausableBots.length,
-                defaultValue_one: 'Pause {{count}} Bot'
+                defaultValue_one: 'Pause {{count}} bot'
               })}
             </ContextMenuItem>
           ) : null}
@@ -292,7 +292,7 @@ export function BotBatchContextMenuContent({
               <Play className="size-3.5" />
               {t('bots.batchMenu.resumeCount', 'Resume {{count}} bots', {
                 count: resumableBots.length,
-                defaultValue_one: 'Resume {{count}} Bot'
+                defaultValue_one: 'Resume {{count}} bot'
               })}
             </ContextMenuItem>
           ) : null}
@@ -328,7 +328,7 @@ export function BotBatchContextMenuContent({
         {deletableBots.length > 0
           ? t('bots.batchMenu.deleteCount', 'Delete {{count}} bots…', {
               count: deletableBots.length,
-              defaultValue_one: 'Delete {{count}} Bot…'
+              defaultValue_one: 'Delete {{count}} bot…'
             })
           : t('bots.batchMenu.deleteDisabled', 'Delete bots…')}
       </ContextMenuItem>

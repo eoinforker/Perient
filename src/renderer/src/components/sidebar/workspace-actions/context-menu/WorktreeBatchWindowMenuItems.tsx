@@ -112,7 +112,7 @@ export function WorktreeBatchWindowMenuItems({
     eligibleClaims.length > 0
       ? t('sidebar.windowMenu.openCountInNewWindow', 'Open {{count}} workspaces in new window', {
           count: eligibleClaims.length,
-          defaultValue_one: 'Open {{count}} Workspace in New Window'
+          defaultValue_one: 'Open {{count}} workspace in new window'
         })
       : t('sidebar.windowMenu.openInNewWindow', 'Open in new window')
 
