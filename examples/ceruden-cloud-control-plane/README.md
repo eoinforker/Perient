@@ -4,8 +4,8 @@ The service behind Ceruden Cloud: people sign in with GitHub, pay for a plan, an
 
 | Plan  | Price       | Hours a month | On at once |
 | ----- | ----------- | ------------- | ---------- |
-| Cloud | $15 a month | 200           | 2          |
-| Pro   | $39 a month | 600           | 5          |
+| Cloud | $15 a month | 200           | 5          |
+| Pro   | $39 a month | 600           | 10         |
 
 Hours count at the medium size (4 cores, 8 GB). Small counts half and large counts double. Hours are set aside before a computer turns on, so an account can't run past its plan.
 

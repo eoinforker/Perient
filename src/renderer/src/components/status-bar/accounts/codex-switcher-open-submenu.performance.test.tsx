@@ -130,7 +130,7 @@ describe('open status-bar submenu operation-count contract (#69471)', () => {
           await act(async () => {
             await vi.advanceTimersByTimeAsync(0)
           })
-          expect(screen.getByRole('menuitem', { name: /Manage Accounts/ })).toBeDefined()
+          expect(screen.getByRole('menuitem', { name: /Manage accounts/ })).toBeDefined()
         },
         {
           n: 2,

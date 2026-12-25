@@ -1,7 +1,7 @@
 // What each plan includes, and how sizes use up its hours. No Workers imports, so it can be tested alone.
 export const PLANS = {
-  cloud: { dollars: 15, includedSeconds: 200 * 3600, maxOn: 2, maxKept: 10 },
-  pro: { dollars: 39, includedSeconds: 600 * 3600, maxOn: 5, maxKept: 25 }
+  cloud: { dollars: 15, includedSeconds: 200 * 3600, maxOn: 5, maxKept: 10 },
+  pro: { dollars: 39, includedSeconds: 600 * 3600, maxOn: 10, maxKept: 25 }
 } as const
 export type PlanId = keyof typeof PLANS
 

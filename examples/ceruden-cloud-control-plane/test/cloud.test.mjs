@@ -304,12 +304,12 @@ test('a retried create makes one computer, and a refused one gives its hours bac
 
 test('computers that are on can never add up to more than the month’s hours', async () => {
   const { token } = await join(4, 'dan', 'pro')
-  // Five at a time for up to 4 hours each, and the sixth is refused.
+  // Ten at a time for up to 4 hours each, and the eleventh is refused.
   const all = await Promise.all(
-    Array.from({ length: 6 }, (_, index) => create(token, `request-dan-${index}`, 90 * HOUR))
+    Array.from({ length: 11 }, (_, index) => create(token, `request-dan-${index}`, 90 * HOUR))
   )
   const made = all.filter(({ status }) => status === 200)
-  assert.equal(made.length, 5)
+  assert.equal(made.length, 10)
   for (const response of made) {
     const { sandbox } = await response.json()
     assert.equal(boat.machines.get(sandbox.id).ttl, 4 * HOUR)
