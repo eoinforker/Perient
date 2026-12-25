@@ -249,7 +249,7 @@ Most agents can run two ways: as a chat, or in their own terminal. The agent is 
 A chat gives you a clean conversation with collapsible steps, file links, images and a proper box to write in. It works with Claude, Codex, Grok, OpenCode, Gemini, Cursor, Copilot, Pi, Goose and others.
 
 - Type `/` for the agent's commands.
-- Type `@` to mention a file, or to bring a [bot](bots) into the conversation.
+- Type `@` to mention a file, another project or a connected integration, or to bring a [bot](bots) into the conversation.
 - Change the model or permission mode under the message box.
 
 ## Terminal

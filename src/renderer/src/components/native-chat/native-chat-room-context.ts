@@ -2,6 +2,7 @@ import { createContext, type ReactNode } from 'react'
 import type { NativeChatRoomMemberMatch } from '../../../../shared/native-chat/input/native-chat-room-mentions'
 import type { NativeChatComposerRoom } from './composer/native-chat-composer-types'
 import type { NativeChatBotChatPicker } from './native-chat-mention-chats'
+import type { NativeChatMentionPlaces } from './composer/pickers/use-native-chat-mention-places'
 import type { NativeChatMentionChatDrill } from './composer/pickers/use-native-chat-mention-chat-drill'
 
 /** The composer's room, if any: its reply control for this draft, its `@` members, and the matching
@@ -13,6 +14,8 @@ export const NativeChatRoomContext = createContext<{
   unavailable: readonly string[]
   /** This chat's crew agents, listed above the bots; their values lead the `@` list. */
   agents?: NativeChatComposerRoom['mentions']
+  /** Listed after the files, each group under its heading. */
+  places?: NativeChatMentionPlaces
   /** A bot's chats one level under its row; absent where none can be picked. */
   chats?: { picker: NativeChatBotChatPicker; drill: NativeChatMentionChatDrill }
   /** How each listed member matched the query, for bolding its hits. */
