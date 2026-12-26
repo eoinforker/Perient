@@ -58,6 +58,20 @@ jobs:
           node compare-launch.mjs --out release-figures-launch.json --trace release-figures-trace.json "$OLD_VERSION=$OLD_APP" "$NEW_VERSION=$NEW_APP"
           { echo '```json'; cat release-figures-launch.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
+      # Pictures the whole screen, as macOS may ask something the app's own window can't show.
+      - name: Update from the release before
+        if: always()
+        timeout-minutes: 3
+        run: |
+          for build in OLD NEW; do
+            app="${build}_APP"
+            "${!app}" >/dev/null 2>&1 &
+            sleep 45
+            screencapture -x "$RUNNER_TEMP/figures/release-figures-update-$build.png"
+            ps -axo pid,comm | grep -iE "SecurityAgent|Ceruden$" || true
+            kill %% && wait %% || true
+          done
+
       - name: Measure
         if: always()
         working-directory: ${{ runner.temp }}/figures

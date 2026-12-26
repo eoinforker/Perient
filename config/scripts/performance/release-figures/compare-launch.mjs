@@ -42,7 +42,8 @@ process.on('exit', () => running && stopTree(running.pid))
 const launch = async (build, extraArgs = []) => {
   running = await launchApp({
     executable: build.executable,
-    args: [`--user-data-dir=${build.profile}`, ...extraArgs],
+    // macOS asks for a password before one unsigned build may read another's secrets.
+    args: [`--user-data-dir=${build.profile}`, '--use-mock-keychain', ...extraArgs],
     port: options.port,
     failurePicture,
     env: {
@@ -75,6 +76,7 @@ try {
       const app = await launch(build)
       build.windowMs.push(Math.round(app.readyMs))
       build.typingMs.push(Math.round(await typingAcceptedMs(app)))
+      console.log(build.version, build.windowMs.at(-1), build.typingMs.at(-1))
       await sleep(1500)
       await app.quit()
     }

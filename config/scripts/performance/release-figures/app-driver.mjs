@@ -23,10 +23,10 @@ export async function launchApp({ executable, args, port, env, failurePicture })
     await shown.getByRole('button', { name: 'New bot' }).first().waitFor({ timeout: 250 })
     return shown
   }).catch(async (error) => {
-    const window = await shown
-      ?.evaluate(() => [location.href, document.visibilityState, document.body.innerText])
-      .catch(String)
-    console.error('The window:', window, '\nThe app said:', said)
+    const window = shown?.evaluate(() => [document.visibilityState, document.body.innerText])
+    const noAnswer = new Promise((resolve) => setTimeout(resolve, 5000, 'gave no answer'))
+    console.error('The window:', await Promise.race([window, noAnswer]).catch(String))
+    console.error('The app said:', said)
     await shown?.screenshot({ path: failurePicture, timeout: 5000 }).catch(() => {})
     // Left running, it would keep this program from ending.
     stopTree(child.pid)
