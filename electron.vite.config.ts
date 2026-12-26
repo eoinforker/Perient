@@ -295,9 +295,7 @@ export const electronViteConfig: UserConfig = {
     worker: {
       format: 'es',
       plugins: () => [createInlinedWasmAssetsPlugin(), createPierreDiffsShikiStubPlugin()],
-      rollupOptions: {
-        output: { charset: 'ascii' }
-      }
+      rollupOptions: { output: { charset: 'ascii' } }
     },
     build: {
       manifest: true,
