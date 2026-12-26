@@ -3,6 +3,7 @@ import { pruneSharedCodexProofs } from '../../../codex/app-server/shared-servers
 
 import { writeStructuredAgentSessionCerudenNote } from '../../../native-chat/agent-session-wire/structured-agent-session-ceruden-note'
 import { subscribeTurnContextFeeds } from './structured-agent-session-turn-context-feeds'
+import { createExitContinuation } from './structured-agent-session-exit-continuation-wiring'
 import { subscribeAccountRecoveryFeed } from './account-recovery-turn-feed'
 import { bindAtRestCommandContexts } from '../../../native-chat/agent-session-wire/options/at-rest-command-context'
 import { StructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-host'
@@ -92,6 +93,7 @@ export async function installOnJournal(
       void providerNaming.push(record)
     }
   }
+  const exitContinuation = createExitContinuation(deps, isReadOnly, () => host)
   host = new StructuredAgentSessionHost({
     store,
     adapter,
@@ -121,7 +123,7 @@ export async function installOnJournal(
       ? { canSwitchAntigravityAccount: deps.canSwitchAntigravityAccount }
       : {}),
     logger: deps.logger,
-    ...(deps.onRequestFailure ? { onRequestFailure: deps.onRequestFailure } : {}),
+    onRequestFailure: exitContinuation.onRequestFailure,
     ...(deps.onIdleProviderDeath ? { onIdleProviderDeath: deps.onIdleProviderDeath } : {}),
     ...(deps.onUserClosedProvider ? { onUserClosedProvider: deps.onUserClosedProvider } : {}),
     ...(deps.onProviderSwitched ? { onProviderSwitched: deps.onProviderSwitched } : {}),
@@ -289,6 +291,7 @@ export async function installOnJournal(
       deps.logger
     ),
     stopBackgroundWork: () => {
+      exitContinuation.stop()
       stopAccountRecovery?.()
       stopCodexProofPruning()
       turnAttention?.stop()

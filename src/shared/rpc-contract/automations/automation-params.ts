@@ -5,6 +5,8 @@ import { AGENT_PERMISSION_CHOICES } from '../../agent-launch/permissions/tui-age
 import {
   AutomationBotTarget,
   AutomationEventTriggers,
+  AutomationGoalParam,
+  AutomationGoalPatchParam,
   AutomationOnceParam
 } from '../automation-bot-params'
 import {
@@ -117,6 +119,7 @@ export const AutomationCreate = lazyZodSchema(() =>
       bot: AutomationBotTarget.optional(),
       on: AutomationEventTriggers,
       once: AutomationOnceParam,
+      goal: AutomationGoalParam,
       repo: OptionalString,
       workspace: OptionalString,
       workspaceMode: AutomationWorkspaceMode,
@@ -155,6 +158,7 @@ export const AutomationUpdateFields = lazyZodSchema(() =>
       bot: AutomationBotTarget.optional(),
       on: AutomationEventTriggers,
       once: AutomationOnceParam,
+      goalPatch: AutomationGoalPatchParam,
       repo: OptionalString,
       workspace: OptionalString,
       workspaceMode: AutomationWorkspaceMode,

@@ -1,6 +1,6 @@
 import type { CommandSpec } from '../discovery/command-spec'
 import { CLI_GLOBAL_FLAGS as GLOBAL_FLAGS } from '../../shared/cli/cli-argument-boundary'
-import { BROWSER_FRAMES_COMMAND_SPEC } from './browser-frames'
+import { BROWSER_WALKTHROUGH_COMMAND_SPECS } from './browser-walkthrough'
 import { withBrowserPageTarget } from './browser-page-target'
 import { BROWSER_WAIT_DEFAULT_TIMEOUT_MS } from '../../shared/browser/automation/browser-wait-timeout'
 
@@ -82,7 +82,7 @@ export const BROWSER_BASIC_COMMAND_SPECS: CommandSpec[] = withBrowserPageTarget(
       'With --fail-on-problems, exits with status 1 when one or more candidate problems are found.'
     ]
   },
-  BROWSER_FRAMES_COMMAND_SPEC,
+  ...BROWSER_WALKTHROUGH_COMMAND_SPECS,
   {
     path: ['click'],
     summary: 'Click a browser element by ref or CSS/XPath selector',

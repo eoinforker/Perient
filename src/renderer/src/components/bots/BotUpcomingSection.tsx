@@ -15,6 +15,7 @@ import { folderWorkspaceKey } from '../../../../shared/workspace/identity/worksp
 import type { UpNextState } from '../../../../shared/bots/bot-look-around'
 import { AutomationDeleteDialog } from '../automations/authoring/AutomationDeleteDialogs'
 import { persistSkipDeleteAutomationConfirm } from '../automations/authoring/automation-delete-confirm-preference'
+import { BotGoalButton, BotGoalDialog } from './BotGoalDialog'
 import { BotPanelSection } from './BotPanelSection'
 import { useBotPanelFold } from './use-bot-panel-fold'
 import {
@@ -91,6 +92,8 @@ export function BotUpcomingSection({
       shownKeys.has(row.key) ||
       (row.kind === 'automation' && deletion.pending.get(row.row.automation.id)?.admittedAsTrouble)
   )
+  const [goalOpen, setGoalOpen] = useState(false)
+  const hasGoal = rows.some((row) => row.kind === 'automation' && row.row.goal?.state === 'open')
   const newLabel = t('bots.automations.new', 'New automation')
   const fold = useBotPanelFold(bot.id, 'automations')
   const confirmButton = useRef<HTMLButtonElement | null>(null)
@@ -307,7 +310,9 @@ export function BotUpcomingSection({
             )}
           </p>
         )}
+        {hasGoal ? null : <BotGoalButton bot={bot} onClick={() => setGoalOpen(true)} />}
       </BotPanelSection>
+      <BotGoalDialog bot={bot} open={goalOpen} onOpenChange={setGoalOpen} />
       <AutomationDeleteDialog
         key={dialogId}
         deleteTarget={

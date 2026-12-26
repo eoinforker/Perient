@@ -12,6 +12,7 @@ import {
 } from '../automations/history/automation-run'
 import { compareNumericLocaleText } from '../i18n/locale-text-collators'
 import type { AutomationOnce } from '../automation-once'
+import { goalProgress, type AutomationGoalProgress } from '../automations/automation-goal'
 
 /** The fields the rows sort and flag by; the phone reads only these. */
 export type BotAutomationRowFacts = Pick<Automation, 'id' | 'name' | 'enabled' | 'nextRunAt'>
@@ -129,6 +130,8 @@ export type BotAutomationRow<A extends BotAutomationRowFacts = BotAutomationFact
   createdAt?: number
   /** Its newest run, paused or not; absent with no runs and from hosts before this field. */
   lastRun?: BotAutomationLastRun
+  /** How far its goal is; absent without one. */
+  goal?: AutomationGoalProgress & { outcome: string; proof?: string }
 }
 
 export type BotAutomationLastRun = { status: AutomationRunStatus; at: number }
@@ -185,8 +188,31 @@ export function botAutomationRows(
   runs: readonly BotAutomationRunFacts[]
 ): BotAutomationRow[] {
   const createdAt = new Map(automations.map((automation) => [automation.id, automation.createdAt]))
-  return buildBotAutomationRows(automations.map(botAutomationFacts), runs).map((row) => ({
-    ...row,
-    createdAt: createdAt.get(row.automation.id)
-  }))
+  const goals = new Map(
+    automations.flatMap(({ id, goal }) =>
+      goal
+        ? [
+            [
+              id,
+              {
+                ...goalProgress(
+                  goal,
+                  runs.filter((run) => run.automationId === id)
+                ),
+                outcome: goal.outcome,
+                ...(goal.met ? { proof: goal.met.proof } : {})
+              }
+            ] as const
+          ]
+        : []
+    )
+  )
+  return buildBotAutomationRows(automations.map(botAutomationFacts), runs).map((row) => {
+    const goal = goals.get(row.automation.id)
+    return {
+      ...row,
+      createdAt: createdAt.get(row.automation.id),
+      ...(goal ? { goal } : {})
+    }
+  })
 }

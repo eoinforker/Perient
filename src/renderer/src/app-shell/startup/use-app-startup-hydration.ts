@@ -7,6 +7,7 @@ import { syncZoomCSSVar } from '@/app-shell/chrome/ui-zoom'
 import { recoverStrandedEditorDrafts } from '@/components/editor/model-lifetime/retention/stranded-editor-draft-recovery'
 import { installCodexDetachedPaneRestartExecutor } from '@/components/terminal-pane/account-restart/detached/codex-detached-pane-restart-scheduler'
 import { useAppStore } from '../../store/index'
+import { primeNativeChatForRestoredSession } from './native-chat-chunk-prime'
 import { hydrateStartupSessionStores, loadWorkspaceLayoutStreams } from './startup-session-stores'
 import { useStartupActions } from './use-app-startup-actions'
 import { waitForNativeChatDraftsAtStartup } from '../../components/native-chat/drafts/native-chat-draft-startup'
@@ -159,6 +160,7 @@ export function useAppStartupHydration(onOnboardingLoaded: (state: OnboardingSta
         const hydrationSessionChain = sessionReadPromise.then(async (sessionRead) => {
           if (!cancelled) {
             primeTerminalWebglForRestoredSession(sessionRead.session)
+            primeNativeChatForRestoredSession(sessionRead.session)
           }
           const restoreExplorer =
             persistedUI.rightSidebarOpen && persistedUI.rightSidebarTab === 'explorer'

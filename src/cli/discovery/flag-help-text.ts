@@ -117,6 +117,9 @@ export const FLAG_HELP_TEXT: Record<string, string> = {
   timezone:
     '--timezone <tz>       IANA timezone its times are in on every host (default: host clock)',
   enabled: '--enabled              Enable the automation',
+  goal: '--goal <text>          What must be true for the bot to stop',
+  'max-checks': '--max-checks <n>       Stop the goal after this many runs (default 20)',
+  'goal-met': '--goal-met <proof>     End the goal, with what proves it',
   disabled: '--disabled             Disable the automation',
   current: '--current              Use the current Ceruden worktree linked Linear issue',
   comments: '--comments             Include threaded Linear comments',

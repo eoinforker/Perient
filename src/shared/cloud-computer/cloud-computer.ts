@@ -93,6 +93,9 @@ export type CerudenCloudAccountSummary = {
   /** Hours count at the medium size. */
   usedHours: number
   includedHours: number
+  /** Bought on top of the plan, and kept until used. */
+  extraHours: number
+  canBuyHours: boolean
   renewsAt: number | null
   on: number
   maxOn: number

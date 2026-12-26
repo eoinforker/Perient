@@ -22,6 +22,8 @@ const ManagedAccountSchema = lazyZodSchema(() =>
     plan: z.enum(['cloud', 'pro']).nullable().catch(null),
     usedHours: z.number().finite().nonnegative().catch(0),
     includedHours: z.number().finite().nonnegative().catch(0),
+    extraHours: z.number().finite().nonnegative().catch(0),
+    canBuyHours: z.boolean().catch(false),
     renewsAt: z.number().finite().nullable().catch(null),
     on: z.number().int().nonnegative().catch(0),
     maxOn: z.number().int().nonnegative().catch(0),
@@ -110,6 +112,10 @@ export class CerudenCloudApiClient {
 
   async createBillingPortal(): Promise<string> {
     return (await this.request('POST', '/v1/billing/portal', UrlResponseSchema, {})).url
+  }
+
+  async buyExtraHours(): Promise<string> {
+    return (await this.request('POST', '/v1/billing/extra-hours', UrlResponseSchema, {})).url
   }
 
   async signOut(): Promise<void> {

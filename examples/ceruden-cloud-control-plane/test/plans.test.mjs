@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { allowedOnSeconds, maxCustomers, PLANS, secondsUsed } from '../src/plans.ts'
+import {
+  allowedOnSeconds,
+  bankExtraSeconds,
+  EXTRA_HOURS,
+  maxCustomers,
+  PLANS,
+  secondsUsed
+} from '../src/plans.ts'
 
 const HOUR = 3600
 const base = { size: 'default', requestedSeconds: null, includedSeconds: 100 * HOUR }
@@ -32,9 +39,18 @@ test('only allows time the account still has', () => {
   assert.equal(allowedOnSeconds({ ...base, usedSeconds: 100 * HOUR, reservedSeconds: 0 }), null)
 })
 
-test('every plan makes money even when someone uses all of it', () => {
+test('extra hours pay only for what went past the plan', () => {
+  const plan = { includedSeconds: 200 * HOUR, extraSeconds: 100 * HOUR }
+  const banked = (used) => bankExtraSeconds({ ...plan, usedSeconds: used * HOUR })
+  assert.deepEqual(banked(150), { usedSeconds: 150 * HOUR, extraSeconds: 100 * HOUR })
+  assert.deepEqual(banked(230), { usedSeconds: 200 * HOUR, extraSeconds: 70 * HOUR })
+  assert.deepEqual(banked(320), { usedSeconds: 200 * HOUR, extraSeconds: 0 })
+})
+
+test('every plan and pack makes money even when someone uses all of it', () => {
   const BOAT_DOLLARS_PER_HOUR = 0.036
-  for (const { dollars, includedSeconds } of Object.values(PLANS)) {
+  const pack = { dollars: EXTRA_HOURS.dollars, includedSeconds: EXTRA_HOURS.seconds }
+  for (const { dollars, includedSeconds } of [...Object.values(PLANS), pack]) {
     // The worst case we plan for: 20% tax taken out of the price, and a foreign card.
     const received = (dollars / 1.2) * (1 - 0.061) - 0.3
     const left = received - (includedSeconds / HOUR) * BOAT_DOLLARS_PER_HOUR

@@ -34,6 +34,7 @@ import {
   getLeftSidebarAppearanceEntry,
   getWorkspaceCardLayoutEntry
 } from './appearance-sidebar-search'
+import { getOwnBackgroundEntries } from './appearance-own-background-search'
 import { getReduceVisualEffectsEntries } from './appearance-reduce-visual-effects-search'
 import {
   getPluginIconThemeSearchEntry,
@@ -134,6 +135,7 @@ export function AppearancePane({
     ...getTypographyEntries(),
     ...(SHOW_UI_LANGUAGE_SETTING ? getLanguageEntries() : []),
     ...getTitlebarEntries(),
+    ...getOwnBackgroundEntries(),
     ...getReduceVisualEffectsEntries(),
     ...getSystemTrayEntries({ showSystemTray: supportsSystemTray }),
     ...getMenuBarIconEntries({ showMenuBarIcon: isDesktopMac })

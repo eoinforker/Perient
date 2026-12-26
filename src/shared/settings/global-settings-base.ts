@@ -22,6 +22,7 @@ import type { NativeChatIdleStopSettings } from '../native-chat/settings/native-
 import type { SharedCodexServersSettings } from '../native-chat/settings/native-chat-shared-codex-servers'
 import type { NativeChatUsageLimitAutoContinueSettings } from '../native-chat/settings/native-chat-usage-limit-auto-continue'
 import type { EditorTypographySettings } from '../editor/appearance/editor-typography-settings-types'
+import type { OwnBackgroundSettings } from '../appearance/own-background'
 import type { PluginAppearanceSettings } from '../plugins/appearance/plugin-appearance-settings-types'
 import type { PluginFileTypeSuggestionSettings } from '../plugins/contributions/plugin-file-type'
 import type { PluginUpdatePolicySettings } from '../plugins/catalog/plugin-update-policy'
@@ -100,6 +101,7 @@ export type GlobalSettingsBase = AntigravityChatAuthSettings &
   BrowserLinkOpeningSettings &
   BrowserExtensionGlobalSettings &
   PluginAppearanceSettings &
+  OwnBackgroundSettings &
   EditorTypographySettings &
   PluginFileTypeSuggestionSettings &
   PluginUpdatePolicySettings &
@@ -137,6 +139,8 @@ export type GlobalSettingsBase = AntigravityChatAuthSettings &
   } & WslDriveRuntimeAskSetting &
   WslBridgeRemovalNoticeSetting &
   WslRuntimeRetiredNoticeSetting & {
+    /** On by default: start an agent again when it dies partway through a reply. */
+    nativeChatRestartAfterExit?: boolean
     /** On by default: compact a long idle Claude chat before its prompt cache expires. */
     nativeChatIdleCompaction?: boolean
     /** Off by default: prepare context summaries while an agent works where supported. */

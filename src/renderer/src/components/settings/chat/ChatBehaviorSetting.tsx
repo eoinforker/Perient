@@ -62,6 +62,7 @@ export function ChatBehaviorSetting({
       ? [getChatPermissionSearchEntry(typedPermissions)]
       : []),
     entries.resumeOnRestart,
+    entries.restartAfterExit,
     entries.idleStop,
     ...(hostContinuesUsageLimits ? [entries.autoContinueAfterUsageLimit] : []),
     entries.idleCompaction,
@@ -115,6 +116,21 @@ export function ChatBehaviorSetting({
           onChange={() =>
             updateSettings({ nativeChatResumeWorkOnRestart: !resumeOnRestartEnabled })
           }
+        />
+      </SearchableSetting>
+      <SearchableSetting
+        {...entries.restartAfterExit}
+        id={entries.restartAfterExit.targetSectionId}
+        forceVisible={forceVisible}
+        className="max-w-none"
+      >
+        <NativeChatHostSwitchSetting
+          settings={settings}
+          hostScope={hostScope}
+          settingKey="nativeChatRestartAfterExit"
+          label={entries.restartAfterExit.title}
+          description={entries.restartAfterExit.description}
+          ariaLabel={entries.restartAfterExit.title}
         />
       </SearchableSetting>
       <SearchableSetting

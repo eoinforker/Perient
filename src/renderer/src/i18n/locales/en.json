@@ -1581,6 +1581,24 @@
         "selectedSource": "Selected Warp themes",
         "singleTheme": "Warp theme",
         "themesLabel": "Warp themes"
+      },
+      "ownBackground": {
+        "tooLarge": "That file is too big. Pictures can be up to 60 MB and videos up to 200 MB.",
+        "unreadable": "Ceruden can’t show that file. Try a JPG, a PNG or an H.264 MP4.",
+        "strength": "How much shows through",
+        "reduced": "Hidden while Reduce visual effects is on.",
+        "change": "Change",
+        "choose": "Choose a file",
+        "remove": "Remove",
+        "strengthDescription": "Chats stay easier to read, so less shows behind them than behind terminals.",
+        "title": "Background",
+        "description": "Put a picture or video of yours behind chats and terminals.",
+        "keywords": {
+          "wallpaper": "wallpaper",
+          "photo": "photo",
+          "image": "image",
+          "video": "video"
+        }
       }
     },
     "browser": {
@@ -23455,7 +23473,9 @@
         "harnessSwitched": "Switched from {{from}} to {{to}}",
         "compactionTokens": "{{before}} → {{after}} tokens",
         "compactionTokensBefore": "from {{before}} tokens",
-        "compactionTokensAfter": "now {{after}} tokens"
+        "compactionTokensAfter": "now {{after}} tokens",
+        "exitContinued": "The agent stopped partway through, so Ceruden restarted it and asked it to carry on.",
+        "exitContinueSpent": "The agent kept stopping, so Ceruden left it stopped. Send a message to try again."
       },
       "composer": {
         "send": "Send",
@@ -23645,7 +23665,9 @@
         "sendTemporarilyBlocked": "Can't send right now. Wait for the current action to finish",
         "uploadNotSent": "Not sent: can't reach {{host}}.",
         "uploadHostUnreachable": "Can't reach {{host}}.",
-        "uploadIncomplete": "{{name}} didn't finish uploading. {{reason}}"
+        "uploadIncomplete": "{{name}} didn't finish uploading. {{reason}}",
+        "projects": "Projects",
+        "integrations": "Integrations"
       },
       "tool": {
         "exitCode": "exit {{value0}}",
@@ -25944,7 +25966,10 @@
         "backgroundCompactionCopy": "Prepare context summaries while the agent works in Codex, Claude, Pi, and OpenCode 2.3.1+. Precomputed summaries count toward usage even if the chat ends before compacting.",
         "backgroundCompactionSearchCompact": "compact",
         "backgroundCompactionSearchBackground": "background",
-        "backgroundCompactionSearchContext": "context"
+        "backgroundCompactionSearchContext": "context",
+        "restartAfterExitTitle": "Restart agents that stop partway",
+        "restartAfterExitCopy": "If an agent crashes during a reply, Ceruden starts it again and asks it to carry on. After two tries it waits for you.",
+        "restartAfterExitCrash": "crash"
       },
       "voice": {
         "dictationLanguage": {
@@ -26606,7 +26631,10 @@
       "terminal": "Terminal",
       "runChatUnavailable": "Run chat is unavailable. Showing its workspace; any saved output remains in Run Details.",
       "runTerminalUnavailable": "Run terminal is unavailable.",
-      "deleteTitle": "Delete automation?"
+      "deleteTitle": "Delete automation?",
+      "runStrip": {
+        "label": "Last {{total}} runs: {{done}} done, {{failed}} failed, {{skipped}} skipped"
+      }
     },
     "newWorkspace": {
       "createDescription": "Choose the project and workspace name. Select an agent if you want to start one.",
@@ -30204,7 +30232,9 @@
       "importGhosttyConfig": "Import Ghostty Config",
       "importKittyConfig": "Import Kitty Config",
       "pickAppIcon": "Choose app icon",
-      "appIconImage": "App icon image"
+      "appIconImage": "App icon image",
+      "pickBackground": "Choose a background",
+      "backgroundFiles": "Pictures and videos"
     }
   },
   "taskProviders": {
@@ -35062,6 +35092,32 @@
       "unavailable": "No pending decisions available.",
       "activity": "View activity",
       "loadFailed": "Could not load pending decisions."
+    },
+    "goals": {
+      "title": "Give {{name}} a goal",
+      "everyHalfHour": "Every 30 minutes",
+      "everyHour": "Every hour",
+      "everyFourHours": "Every 4 hours",
+      "everyDay": "Every day at 9:00",
+      "started": "{{name}} is on it. The first check has started.",
+      "description": "It keeps working until this is true, then stops and shows you the proof.",
+      "outcome": "What should be true when it’s done?",
+      "placeholder": "Every check on main passes, three runs in a row",
+      "pace": "Check on it",
+      "limit": "Give up after",
+      "checks": "{{count}} checks",
+      "cancel": "Cancel",
+      "start": "Start",
+      "more": "Give it {{count}} more checks",
+      "met": "Done",
+      "spent": "Not done after {{count}} checks",
+      "goal": "Goal",
+      "proof": "Proof",
+      "check": "Check",
+      "checkOf": "{{used}} of {{max}}",
+      "spent_one": "Not done after {{count}} check",
+      "spent_other": "Not done after {{count}} checks",
+      "hostTooOld": "This computer’s Ceruden is too old for goals. Update it first."
     }
   },
   "plugins": {
@@ -36885,7 +36941,8 @@
       "notOpenYet": "Signed in as @{{handle}}. Ceruden Cloud isn’t open to this account yet.",
       "signInFrom": "Sign in with GitHub, from $15 a month",
       "choosePlan": "Pick a plan",
-      "workingHours": "Signed in as @{{handle}}. {{left}} of {{included}} working hours left until {{date}}, with {{on}} of {{maxOn}} computers on."
+      "workingHours": "Signed in as @{{handle}}. {{left}} of {{included}} working hours left until {{date}}, with {{on}} of {{maxOn}} computers on.",
+      "buyHours": "Add 100 hours for $10"
     },
     "handoff": {
       "label": "Sync local MCP servers & skills",

@@ -216,14 +216,16 @@ async function forgetComputer(store: Store, runtimeId: unknown): Promise<void> {
   await cleanupOwnedEphemeralVmRuntime(store, userDataPath, record.id)
 }
 
-async function createManagedBillingPortalUrl(): Promise<CloudComputerUrlResult> {
+async function createBillingUrl(
+  page: 'createBillingPortal' | 'buyExtraHours'
+): Promise<CloudComputerUrlResult> {
   try {
     const key = await readProviderKey('ceruden-cloud')
     const client = key ? cerudenCloudClient(key) : null
     if (!client) {
       return { ok: false, error: 'Sign in to Ceruden Cloud first.' }
     }
-    return { ok: true, url: await client.createBillingPortal() }
+    return { ok: true, url: await client[page]() }
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : String(error) }
   }
@@ -245,7 +247,8 @@ export function registerCloudComputerHandlers(store: Store, ipc: IpcHandleRegist
     const { signInUrl } = startCerudenCloudSignIn()
     return { ok: true, url: signInUrl }
   })
-  ipc.handle('cloudComputer:createBillingPortal', () => createManagedBillingPortalUrl())
+  ipc.handle('cloudComputer:createBillingPortal', () => createBillingUrl('createBillingPortal'))
+  ipc.handle('cloudComputer:buyExtraHours', () => createBillingUrl('buyExtraHours'))
   ipc.handle(
     'cloudComputer:saveKey',
     async (_event, args: { key?: unknown; provider?: unknown }) => {

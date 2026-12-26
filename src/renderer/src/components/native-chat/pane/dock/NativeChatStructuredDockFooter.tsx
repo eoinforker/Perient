@@ -5,6 +5,7 @@ import { NativeChatComposer } from '../../composer/NativeChatComposer'
 import type { NativeChatComposerHandle } from '../../composer/native-chat-composer-types'
 import { NativeChatInstallSlot } from '../../host-access/NativeChatInstallSlot'
 import type { NativeChatStructuredViewProps } from '../../native-chat-view-types'
+import { useStructuredAgentSessionWarm } from '../../session/structured/use-structured-agent-session-warm'
 import { NativeChatDockStandaloneJoinedCardSlot } from './native-chat-dock-joined-card'
 
 type ComposerProps = Parameters<typeof NativeChatComposer>[0]
@@ -42,6 +43,7 @@ export function NativeChatStructuredDockFooter({
   notices: ComposerProps['notices']
   messages: NonNullable<ComposerProps['recallSource']>['messages']
 }): React.JSX.Element {
+  const warmAgent = useStructuredAgentSessionWarm(pane.target, pane.sessionId)
   return (
     <>
       <NativeChatDockStandaloneJoinedCardSlot />
@@ -50,20 +52,22 @@ export function NativeChatStructuredDockFooter({
       ) : null}
       {composerShown && <NativeChatInstallSlot install={install} inCard={setupFailedInCard} />}
       {composerShown ? (
-        <NativeChatComposer
-          ref={composerRef}
-          terminalTabId={pane.tabId}
-          paneKey={paneKey}
-          draftScopeKey={structuredAgentSessionDraftScopeKey(pane.sessionId)}
-          targetPtyId={null}
-          agent={pane.agent}
-          {...composerStopControls}
-          unavailableHint={install.unavailableHint}
-          steerHead={steerHead}
-          structuredTransport={transport}
-          notices={notices}
-          recallSource={{ messages, withoutImageMarkers: true }}
-        />
+        <div className="contents" onInput={warmAgent}>
+          <NativeChatComposer
+            ref={composerRef}
+            terminalTabId={pane.tabId}
+            paneKey={paneKey}
+            draftScopeKey={structuredAgentSessionDraftScopeKey(pane.sessionId)}
+            targetPtyId={null}
+            agent={pane.agent}
+            {...composerStopControls}
+            unavailableHint={install.unavailableHint}
+            steerHead={steerHead}
+            structuredTransport={transport}
+            notices={notices}
+            recallSource={{ messages, withoutImageMarkers: true }}
+          />
+        </div>
       ) : null}
     </>
   )

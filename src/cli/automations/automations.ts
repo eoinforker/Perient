@@ -72,6 +72,7 @@ import {
   withWontFire
 } from './automation-event-triggers-cli'
 import { callerChat } from './automation-caller-chat'
+import { getGoalEditFlags, getGoalFlags } from './automation-goal-flag'
 import { getOnceFlags } from './automation-once-flag'
 import { watchPrCreateFlags } from './automation-watch-pr'
 
@@ -132,13 +133,14 @@ export const AUTOMATION_HANDLERS: Record<string, CommandHandler> = {
     const setupDecision = getAutomationSetupFlag(flags)
     const on = getEventTriggersFlag(flags)
     const once = getOnceFlags(flags)
+    const goal = getGoalFlags(flags)
     const schedule = getCreateScheduleFlag(flags, on, once)
     const bot = await getBotTargetFlags(flags, client, on, schedule, once)
     if (!bot && flags.has('item')) {
       throw new RuntimeClientError('invalid_argument', "--item goes with --bot: a bot's own item")
     }
     if (bot) {
-      const saved = await createBotAutomation(client, flags, bot, schedule, on, once)
+      const saved = await createBotAutomation(client, flags, bot, schedule, on, once, goal)
       printSavedAutomation(saved, json, on)
       return
     }
@@ -196,6 +198,7 @@ export const AUTOMATION_HANDLERS: Record<string, CommandHandler> = {
     const schedule = getScheduleFlag(flags, { allowEventOnly: true })
     const on = getEventTriggersFlag(flags)
     const once = getOnceFlags(flags)
+    const goalPatch = getGoalEditFlags(flags)
     const botEdits = getBotTargetEditFlags(flags)
     const agentEdit = getBotAgentSetupEdit(flags)
     const sourceContext = getSourceContextFlag(flags)
@@ -220,6 +223,7 @@ export const AUTOMATION_HANDLERS: Record<string, CommandHandler> = {
       missedRunGraceMinutes: getOptionalPositiveIntegerFlag(flags, 'missed-run-grace-minutes'),
       ...(on ? { on } : {}),
       ...(once ? { once } : {}),
+      ...(goalPatch ? { goalPatch } : {}),
       ...schedule
     } satisfies AutomationUpdateParams
     await assertAutomationFieldsSupported(client, updates)

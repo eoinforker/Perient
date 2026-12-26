@@ -56,6 +56,11 @@ export function CloudComputerManagedAccountRow({
     )
   }
 
+  const buyHours = (): void => {
+    void openManagedBillingLink(() => window.api.cloudComputer.buyExtraHours(), setBusy, 'hours')
+  }
+
+  const totalHours = account ? account.includedHours + account.extraHours : 0
   const hours = (value: number): string =>
     value.toLocaleString(locale, { maximumFractionDigits: 1 })
   const description = !account
@@ -70,8 +75,8 @@ export function CloudComputerManagedAccountRow({
           'Signed in as @{{handle}}. {{left}} of {{included}} working hours left until {{date}}, with {{on}} of {{maxOn}} computers on.',
           {
             handle: account.handle,
-            left: hours(Math.max(0, account.includedHours - account.usedHours)),
-            included: hours(account.includedHours),
+            left: hours(Math.max(0, totalHours - account.usedHours)),
+            included: hours(totalHours),
             date: new Date(account.renewsAt ?? 0).toLocaleDateString(locale, {
               day: 'numeric',
               month: 'short'
@@ -99,6 +104,12 @@ export function CloudComputerManagedAccountRow({
       description={description}
       control={
         <div className="flex flex-wrap items-center justify-end gap-2">
+          {account?.canBuyHours && (
+            <Button size="sm" variant="outline" disabled={busy !== null} onClick={buyHours}>
+              {t('cloudComputer.managed.buyHours', 'Add 100 hours for $10')}
+              <ExternalLink />
+            </Button>
+          )}
           {account?.plan ? (
             <Button size="sm" variant="outline" disabled={busy !== null} onClick={openPortal}>
               {t('cloudComputer.managed.manageBilling', 'Manage billing')}

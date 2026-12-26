@@ -80,6 +80,8 @@ export type StructuredAgentSessionRuntimeDeps = StructuredAgentSessionTransportO
   isWorkspaceGone?: StructuredAgentSessionHostDeps['isWorkspaceGone']
   idleSweep?: StructuredAgentSessionHostDeps['idleSweep']
   idleCompaction?: StructuredAgentSessionHostDeps['idleCompaction']
+  /** Whether an agent that dies mid-turn is started again; absent: never. */
+  restartsAfterExit?: () => boolean
   /** What a chat saved before its agent had modes ran with; fills that chat's mode once. */
   resolveAgentFullAccess?: (agent: string) => boolean
   /** The user's per-agent environment overlay from settings, laid over every agent's base env. */

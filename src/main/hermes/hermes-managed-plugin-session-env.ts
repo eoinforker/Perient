@@ -2,7 +2,7 @@ import {
   CERUDEN_AGENT_SESSION_TOOL_TOKEN_ENV,
   SHARED_TOOL_PROCESS_VISUALS_PROMPT_FIELD
 } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
-import { NATIVE_CHAT_SCRATCH_DIR_ENV } from '../native-chat/conversation-files/native-chat-scratch-env'
+import { NATIVE_CHAT_SCRATCH_DIR_ENV } from '../../shared/native-chat/native-chat-scratch-env'
 
 export const HERMES_VISUALS_PROMPT_SECTION_ID = 'ceruden.inline-visuals'
 

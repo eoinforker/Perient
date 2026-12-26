@@ -1,11 +1,12 @@
 import { DurableObject } from 'cloudflare:workers'
 import { hashToken, randomToken, SCHEMA_SQL, toAccount, type Account } from './ledger-rows'
+import { bankExtraSeconds, isPlanId, PLANS } from './plans'
 
 const SESSION_MS = 90 * 24 * 3600_000
 /** The app waits this long for the browser too. */
 const CHECKOUT_MS = 60 * 60_000
 
-/** Who people are, and how a browser hands a paid account back to the app. */
+/** Who people are, what they paid for, and how a browser hands a paid account back to the app. */
 export class AccountStore extends DurableObject {
   constructor(ctx: DurableObjectState, env: Record<string, unknown>) {
     super(ctx, env)
@@ -118,6 +119,42 @@ export class AccountStore extends DurableObject {
 
   async signOut(token: string): Promise<void> {
     this.sql('DELETE FROM sessions WHERE token_hash = ?', await hashToken(token))
+  }
+
+  /** Each payment counts once, however many times Stripe tells us about it. */
+  addExtraHours(userId: string, paymentId: string, seconds: number): void {
+    const [added] = this.sql(
+      'INSERT INTO extra_hours VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING RETURNING payment_id',
+      paymentId,
+      userId,
+      seconds,
+      Date.now()
+    )
+    if (added) {
+      this.sql('UPDATE users SET extra_seconds = extra_seconds + ? WHERE id = ?', seconds, userId)
+    }
+  }
+
+  /** Settles what the plan and the extra hours each paid for, before the month or the plan changes. */
+  protected bankExtra(userId: string): void {
+    // Read from the row: an account whose paid period just ended still used that plan's hours.
+    const [row] = this.sql(
+      'SELECT plan, used_seconds, extra_seconds FROM users WHERE id = ?',
+      userId
+    )
+    if (isPlanId(row?.plan)) {
+      const banked = bankExtraSeconds({
+        usedSeconds: Number(row.used_seconds),
+        includedSeconds: PLANS[row.plan].includedSeconds,
+        extraSeconds: Number(row.extra_seconds)
+      })
+      this.sql(
+        'UPDATE users SET used_seconds = ?, extra_seconds = ? WHERE id = ?',
+        banked.usedSeconds,
+        banked.extraSeconds,
+        userId
+      )
+    }
   }
 
   protected account(userId: string): Account | null {

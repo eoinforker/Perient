@@ -23,6 +23,7 @@ import { createKatexWoff2OnlyPlugin } from './config/build-plugins/katex-woff2-o
 import { createRendererCssSupportedFallbacksPlugin } from './config/build-plugins/renderer-css-supported-fallbacks'
 import { createMinifyLocaleJsonPlugin } from './config/build-plugins/minify-locale-json'
 import { createPdfjsViewerAssetsPlugin } from './config/build-plugins/pdfjs-viewer-assets'
+import { createDiskModulePreloadPlugin } from './config/build-plugins/disk-module-preload'
 import { createInlinedWasmAssetsPlugin } from './config/build-plugins/inlined-wasm-assets'
 import { createPierreHighlightsCoreAliasPlugin } from './config/build-plugins/pierre-highlights-core-alias'
 import { createPierreDiffsShikiStubPlugin } from './config/build-plugins/pierre-diffs-shiki-stub'
@@ -288,14 +289,13 @@ export const electronViteConfig: UserConfig = {
       createInlinedWasmAssetsPlugin({ keepInlined: ['pierre-highlights-emitter'] }),
       createPierreHighlightsCoreAliasPlugin(),
       createPierreDiffsShikiStubPlugin(),
+      createDiskModulePreloadPlugin(),
       createViteCacheRetentionPlugin()
     ],
     worker: {
       format: 'es',
       plugins: () => [createInlinedWasmAssetsPlugin(), createPierreDiffsShikiStubPlugin()],
-      rollupOptions: {
-        output: { charset: 'ascii' }
-      }
+      rollupOptions: { output: { charset: 'ascii' } }
     },
     build: {
       manifest: true,

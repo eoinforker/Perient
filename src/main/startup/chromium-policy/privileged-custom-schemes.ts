@@ -1,5 +1,6 @@
 import { BROWSER_EXTENSION_API_CUSTOM_SCHEME } from '../../browser/extensions/api-runtime/browser-extension-api-scheme'
 import { CONNECTOR_AVATAR_SCHEME } from '../../../shared/connector-avatar-scheme'
+import { OWN_BACKGROUND_SCHEME } from '../../../shared/appearance/own-background'
 import { JIRA_IMAGE_SCHEME } from '../../../shared/jira/jira-attachment-image'
 import { MEDIA_PREVIEW_SCHEME } from '../../../shared/file-preview/media-preview-scheme'
 import { PLUGIN_IMAGE_CUSTOM_SCHEME } from '../../plugins/media/plugin-image-scheme'
@@ -21,6 +22,11 @@ const CONNECTOR_AVATAR_CUSTOM_SCHEME: Electron.CustomScheme = {
   privileges: { standard: true, secure: true }
 }
 
+const OWN_BACKGROUND_CUSTOM_SCHEME: Electron.CustomScheme = {
+  scheme: OWN_BACKGROUND_SCHEME,
+  privileges: { standard: true, secure: true, stream: true }
+}
+
 /** Registered with doc preview's in one call: each registerSchemesAsPrivileged call replaces the last. */
 export const PRIVILEGED_CUSTOM_SCHEMES: Electron.CustomScheme[] = [
   MEDIA_PREVIEW_CUSTOM_SCHEME,
@@ -28,5 +34,6 @@ export const PRIVILEGED_CUSTOM_SCHEMES: Electron.CustomScheme[] = [
   BROWSER_EXTENSION_API_CUSTOM_SCHEME,
   PLUGIN_IMAGE_CUSTOM_SCHEME,
   PLUGIN_FRAME_CUSTOM_SCHEME,
-  CONNECTOR_AVATAR_CUSTOM_SCHEME
+  CONNECTOR_AVATAR_CUSTOM_SCHEME,
+  OWN_BACKGROUND_CUSTOM_SCHEME
 ]

@@ -8,7 +8,7 @@ import {
   renderPlansPage,
   renderStillPayingPage
 } from './pages'
-import { isPlanId, type PlanId } from './plans'
+import { EXTRA_HOURS, isPlanId, type PlanId } from './plans'
 import { callStripe, isStripeSignatureValid, readSubscription } from './stripe'
 
 function priceOf(env: Env, plan: PlanId): string | undefined {
@@ -98,6 +98,32 @@ async function syncSubscription(id: string, env: Env, secretKey: string): Promis
   }
 }
 
+export async function buyExtraHours(account: Account, env: Env): Promise<Response> {
+  if (!env.STRIPE_SECRET_KEY || !env.STRIPE_PRICE_EXTRA_HOURS || !account.plan) {
+    return errorResponse(400, 'no_plan', 'Extra hours need a Ceruden Cloud plan.')
+  }
+  const session = await callStripe(env.STRIPE_SECRET_KEY, '/checkout/sessions', {
+    mode: 'payment',
+    'line_items[0][price]': env.STRIPE_PRICE_EXTRA_HOURS,
+    'line_items[0][quantity]': '1',
+    client_reference_id: account.id,
+    'metadata[extra_hours_for]': account.id,
+    success_url: `${env.APP_BASE_URL}/billing/closed`,
+    cancel_url: `${env.APP_BASE_URL}/billing/closed`,
+    ...(account.customerId ? { customer: account.customerId } : {})
+  })
+  return jsonResponse({ url: readString(session, 'url') })
+}
+
+/** Reads the payment back from Stripe, so an event can't claim one that wasn't made. */
+async function creditExtraHours(id: string, env: Env, secretKey: string): Promise<void> {
+  const session = await callStripe(secretKey, `/checkout/sessions/${encodeURIComponent(id)}`)
+  const userId = readString(readRecord(session.metadata), 'extra_hours_for')
+  if (userId && session.mode === 'payment' && session.payment_status === 'paid') {
+    await ledgerOf(env).addExtraHours(userId, id, EXTRA_HOURS.seconds)
+  }
+}
+
 export async function createPortal(account: Account, env: Env): Promise<Response> {
   if (!env.STRIPE_SECRET_KEY || !account.customerId) {
     return errorResponse(400, 'no_plan', 'You don’t have a Ceruden Cloud plan yet.')
@@ -120,9 +146,12 @@ export async function handleStripeEvent(request: Request, env: Env): Promise<Res
     return errorResponse(400, 'bad_signature', 'Invalid signature.')
   }
   const event = readRecord(JSON.parse(payload))
-  if (readString(event, 'type').startsWith('customer.subscription.')) {
-    const id = readString(readRecord(readRecord(event.data).object), 'id')
+  const type = readString(event, 'type')
+  const id = readString(readRecord(readRecord(event.data).object), 'id')
+  if (type.startsWith('customer.subscription.')) {
     await syncSubscription(id, env, env.STRIPE_SECRET_KEY)
+  } else if (/^checkout\.session\.(completed|async_payment_succeeded)$/.test(type)) {
+    await creditExtraHours(id, env, env.STRIPE_SECRET_KEY)
   }
   return jsonResponse({ received: true })
 }

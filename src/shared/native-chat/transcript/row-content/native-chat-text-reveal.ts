@@ -82,6 +82,8 @@ export function arriveNativeChatText(
   return {
     ...previous,
     source,
+    // A reply's first word shows as it lands: only what follows it is worth smoothing.
+    shown: previous.source === '' ? pacedTextEnd(source, 0, false) : previous.shown,
     arrivals: [...previous.arrivals, { from: previous.source.length, to: source.length, at }]
   }
 }

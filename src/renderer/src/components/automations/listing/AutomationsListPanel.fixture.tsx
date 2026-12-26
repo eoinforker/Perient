@@ -12,12 +12,15 @@ import {
   makeAutomation,
   makeAutomationListRow,
   makeBot,
-  makeBotAutomation
+  makeBotAutomation,
+  makeRun
 } from '../automations-page-fixtures'
 import type { AutomationHostCatalogView } from '../hosts/use-automation-host-catalog'
 import { ExternalAutomationUncheckedHostsLine } from '../external/ExternalAutomationUncheckedHostsLine'
 import { buildAutomationListViewItems, EMPTY_AUTOMATION_LIST_FILTER } from './automation-list-view'
 import { AutomationsListPanel } from './AutomationsListPanel'
+import { summarizeAutomationRunUsage } from '../../../../../shared/automations/history/automation-usage-summary'
+import type { AutomationRunStatus } from '../../../../../shared/automations/history/automation-run'
 
 const noop = (): void => {}
 const NOW = Date.UTC(2026, 10, 28, 12)
@@ -33,9 +36,29 @@ const NAMES = [
   'Check on CI owners'
 ]
 
+const HISTORIES: AutomationRunStatus[][] = [
+  Array(7).fill('completed'),
+  ['dispatch_failed', 'dispatch_failed', ...Array(5).fill('completed')],
+  ['dispatched', 'completed', 'skipped_missed', 'completed', 'completed'],
+  ['completed'],
+  []
+]
+const historyOf = (index: number) =>
+  summarizeAutomationRunUsage(
+    HISTORIES[index % HISTORIES.length].map((status, age) =>
+      makeRun({
+        id: `r-${age}`,
+        status,
+        createdAt: NOW - age * HOUR,
+        scheduledFor: NOW - age * HOUR
+      })
+    )
+  )
+
 const rowsOf = (count: number) =>
   Array.from({ length: count }, (_, index) =>
     makeAutomationListRow({
+      usageSummary: historyOf(index),
       automation: makeAutomation({
         id: `a-${index}`,
         name: `${NAMES[index % NAMES.length]}${index >= NAMES.length ? ` ${index + 1}` : ''}`,

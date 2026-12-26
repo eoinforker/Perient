@@ -7,13 +7,19 @@ import {
   AGENT_SESSION_RESTART_CONTINUATION_UNCONFIRMED_NOTE as UNCONFIRMED,
   AGENT_SESSION_RESTART_NOT_CONNECTED_NOTE as NOT_CONNECTED
 } from '../../../../../../src/shared/agent-session/lifecycle/stopping/agent-session-restart-continuation'
+import {
+  AGENT_SESSION_EXIT_CONTINUATION_NOTE as EXIT_CONTINUED,
+  AGENT_SESSION_EXIT_CONTINUATION_SPENT_NOTE as EXIT_SPENT
+} from '../../../../../../src/shared/agent-session/lifecycle/stopping/agent-session-exit-continuation'
 import type { Translate } from '../../../../i18n/mobile-i18n'
 
 const WORDS = new Map<string, (t: Translate) => string>([
   [CONTINUED, (t) => t('chat.restartNote.continued', ASKED)],
   [REFUSED, (t) => t('chat.restartNote.refused', REFUSED)],
   [UNCONFIRMED, (t) => t('chat.restartNote.unconfirmed', UNCONFIRMED)],
-  [NOT_CONNECTED, (t) => t('chat.restartNote.notConnected', NOT_CONNECTED)]
+  [NOT_CONNECTED, (t) => t('chat.restartNote.notConnected', NOT_CONNECTED)],
+  [EXIT_CONTINUED, (t) => t('chat.restartNote.exitContinued', EXIT_CONTINUED)],
+  [EXIT_SPENT, (t) => t('chat.restartNote.exitSpent', EXIT_SPENT)]
 ])
 
 /** The restart note in the UI language, or undefined for any other host text. */

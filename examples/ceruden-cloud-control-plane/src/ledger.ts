@@ -47,6 +47,7 @@ export class CloudLedger extends AccountStore {
       return
     }
     this.settleAll(args.userId, Date.now())
+    this.bankExtra(args.userId)
     this.sql(
       `UPDATE users SET customer_id = ?, subscription_id = ?, plan = ?,
        used_seconds = CASE WHEN period_start < ? THEN 0 ELSE used_seconds END,
@@ -61,10 +62,11 @@ export class CloudLedger extends AccountStore {
     )
   }
 
-  usage(userId: string): { usedSeconds: number; on: number } {
+  usage(userId: string): { usedSeconds: number; extraSeconds: number; on: number } {
     this.settleAll(userId, Date.now())
     const on = this.computers(userId).filter(({ isOn }) => isOn).length
-    return { usedSeconds: this.account(userId)?.usedSeconds ?? 0, on }
+    const account = this.account(userId)
+    return { usedSeconds: account?.usedSeconds ?? 0, extraSeconds: account?.extraSeconds ?? 0, on }
   }
 
   owned(userId: string, boatId: string): Computer | null {
@@ -264,7 +266,7 @@ export class CloudLedger extends AccountStore {
     const ttlSeconds = allowedOnSeconds({
       size,
       requestedSeconds,
-      includedSeconds: plan.includedSeconds,
+      includedSeconds: plan.includedSeconds + account.extraSeconds,
       usedSeconds: account.usedSeconds,
       reservedSeconds
     })

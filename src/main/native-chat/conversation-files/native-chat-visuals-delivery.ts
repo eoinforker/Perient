@@ -12,7 +12,7 @@ import {
 import {
   LEGACY_NATIVE_CHAT_VISUALS_DIR_ENV,
   NATIVE_CHAT_SCRATCH_DIR_ENV
-} from './native-chat-scratch-env'
+} from '../../../shared/native-chat/native-chat-scratch-env'
 
 export { LEGACY_NATIVE_CHAT_VISUALS_DIR_ENV, NATIVE_CHAT_SCRATCH_DIR_ENV }
 

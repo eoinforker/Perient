@@ -9,6 +9,7 @@ import {
   automationRunFailure,
   type AutomationRunFailure
 } from '../../shared/automations/history/automation-run-failure-copy'
+import { goalEnded } from '../../shared/automations/automation-goal'
 import { onceClaimed, onceHasRetryableStartFailure } from '../../shared/automation-once'
 
 /** What a wait does beyond a run, whose run row is how its chat shows it ended: its expiry with no
@@ -56,6 +57,10 @@ export async function runScheduledOccurrence(
   automation: Automation,
   now: number
 ): Promise<void> {
+  if (goalEnded(automation.goal, () => ctx.store.listAutomationRuns(automation.id))) {
+    await ctx.runs.advanceNextRun(automation.id, now)
+    return
+  }
   const scheduledFor = ctx.store.getLatestAutomationOccurrence(automation, now)
   if (scheduledFor === null) {
     await ctx.runs.advanceNextRun(automation.id, now)
@@ -193,6 +198,7 @@ async function admitEvent(
   const existingRuns = automation?.once ? ctx.store.listAutomationRuns(automationId) : null
   if (
     !automation ||
+    goalEnded(automation.goal, () => ctx.store.listAutomationRuns(automationId)) ||
     (existingRuns && (onceClaimed(existingRuns) || onceHasRetryableStartFailure(existingRuns)))
   ) {
     return null

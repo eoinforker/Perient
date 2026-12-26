@@ -43,6 +43,11 @@ export const BROWSER_HANDLER_GROUPS: readonly HandlerGroup[] = [
     load: async () => (await import('./browser-capture.js')).BROWSER_CAPTURE_HANDLERS
   },
   {
+    name: 'browser-walkthrough',
+    keys: CERUDEN_BROWSER_CLI_COMMAND_KEYS['browser-walkthrough'],
+    load: async () => (await import('./browser-walkthrough.js')).BROWSER_WALKTHROUGH_HANDLERS
+  },
+  {
     name: 'browser-env',
     keys: CERUDEN_BROWSER_CLI_COMMAND_KEYS['browser-env'],
     load: async () => (await import('./browser-env.js')).BROWSER_ENV_HANDLERS

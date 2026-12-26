@@ -125,6 +125,8 @@ export function showPerfNotice(notice: PerfNotice, now: number): void {
     // Why: a lightbulb marks a suggestion, not an alert or an error.
     icon: <Lightbulb className="size-4 text-muted-foreground" />,
     duration: Infinity,
+    // It stays until dismissed, and the usual corner covers the chat's Send button.
+    position: 'top-right',
     classNames: TRAILING_ACTIONS_CLASS_NAMES,
     action: copy.action,
     cancel:

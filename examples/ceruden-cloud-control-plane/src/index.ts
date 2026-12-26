@@ -1,6 +1,6 @@
 // Ceruden Cloud: signs people in, sells hours, and stands between the app and the computers at Boat.
 import { authenticate, bearerToken, finishGitHubSignIn, startGitHubSignIn } from './auth'
-import { createPortal, handlePlans, handleStripeEvent } from './billing'
+import { buyExtraHours, createPortal, handlePlans, handleStripeEvent } from './billing'
 import { handleComputers } from './computers'
 import { ledgerOf, maySubscribe, type Env } from './env'
 import { errorResponse, jsonResponse } from './http'
@@ -57,6 +57,8 @@ async function route(request: Request, env: Env): Promise<Response> {
     case 'DELETE /v1/session':
       await ledgerOf(env).signOut(bearerToken(request))
       return jsonResponse({ ok: true })
+    case 'POST /v1/billing/extra-hours':
+      return buyExtraHours(account, env)
     case 'POST /v1/billing/portal':
       return createPortal(account, env)
     default:
@@ -65,7 +67,7 @@ async function route(request: Request, env: Env): Promise<Response> {
 }
 
 async function showAccount(account: Account, env: Env): Promise<Response> {
-  const { usedSeconds, on } = await ledgerOf(env).usage(account.id)
+  const { usedSeconds, extraSeconds, on } = await ledgerOf(env).usage(account.id)
   const plan = account.plan ? PLANS[account.plan] : null
   return jsonResponse({
     userId: account.id,
@@ -73,6 +75,8 @@ async function showAccount(account: Account, env: Env): Promise<Response> {
     plan: account.plan,
     usedHours: usedSeconds / 3600,
     includedHours: plan ? plan.includedSeconds / 3600 : 0,
+    extraHours: extraSeconds / 3600,
+    canBuyHours: Boolean(plan && env.STRIPE_PRICE_EXTRA_HOURS),
     renewsAt: account.plan ? account.periodEnd : null,
     on,
     maxOn: plan?.maxOn ?? 0,

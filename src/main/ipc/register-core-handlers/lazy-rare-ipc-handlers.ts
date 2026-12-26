@@ -19,6 +19,12 @@ export const PET_IPC_CHANNELS = [
   'pet:delete'
 ] as const
 
+export const OWN_BACKGROUND_IPC_CHANNELS = [
+  'ownBackground:pick',
+  'ownBackground:saveImage',
+  'ownBackground:discard'
+] as const
+
 export const CERUDEN_UNINSTALL_IPC_CHANNELS = [
   'cerudenUninstall:getPlan',
   'cerudenUninstall:commitPlan',
@@ -60,6 +66,11 @@ export function registerLazyRareIpcHandlers(store: Store): void {
   registerLazyIpcHandleGroup(PET_IPC_CHANNELS, async (ipc) => {
     const { registerPetHandlers } = await import('../pets/pet')
     registerPetHandlers(ipc)
+  })
+  registerLazyIpcHandleGroup(OWN_BACKGROUND_IPC_CHANNELS, async (ipc) => {
+    const { registerOwnBackgroundHandlers } =
+      await import('../../own-background/own-background-ipc')
+    registerOwnBackgroundHandlers(ipc)
   })
   registerLazyIpcHandleGroup(LINK_PREVIEW_IPC_CHANNELS, async (ipc) => {
     const { registerLinkPreviewHandlers } = await import('../link-preview')

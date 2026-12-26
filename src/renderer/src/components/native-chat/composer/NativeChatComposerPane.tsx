@@ -79,14 +79,8 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
     )
     const caretState = useNativeChatComposerCaret(draftScopeKey, draft.length)
     const { caret, setCaret, activeSuggestion, setActiveSuggestion } = caretState
-    useNativeChatLaunchDraftAdoption({
-      terminalTabId,
-      agent,
-      launchSeed,
-      draft,
-      setDraft,
-      setCaret
-    })
+    const draftState = { draft, setDraft, setCaret }
+    useNativeChatLaunchDraftAdoption({ terminalTabId, agent, launchSeed, ...draftState })
     const { notices, setNotice } = useNativeChatComposerNotice(
       chatNotices,
       useNativeChatMobileHoldNotice(structuredTransport ? null : targetPtyId, canSend),
@@ -133,6 +127,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       })
     const { completeItem } = picker
     const mentions = useNativeChatComposerMentions(room, draft, picker, {
+      agent,
       terminalTabId,
       structuredWorktreeId: structuredTransport?.worktreeId,
       caret,

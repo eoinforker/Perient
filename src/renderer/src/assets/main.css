@@ -2173,6 +2173,17 @@ body[data-modal-overlay-open]
   background-color: var(--shell-frame);
 }
 
+/* A translucent hairline would show the bare picture as a bright edge. */
+:root[data-theme-background]
+  [data-shell-card]
+  [data-workspace-shell-content]:not([data-shell-card-below-header]) {
+  border-color: color-mix(in srgb, var(--foreground) 10%, var(--shell-frame));
+}
+
+:root[data-theme-background] .pane-card {
+  border-top-color: color-mix(in srgb, var(--foreground) 10%, var(--background));
+}
+
 :root:is([data-window-material], [data-theme-background])
   [data-shell-card]
   :is(

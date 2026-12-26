@@ -1,4 +1,5 @@
 // A bot automation's target and event rules, as automation.create and automation.update take them.
+import { GOAL_MAX_CHECKS, GOAL_TEXT_MAX_LENGTH } from '../automations/automation-goal'
 import * as z from 'zod'
 import { lazyZodSchema } from '../schema/lazy-zod-schema'
 import { AUTOMATION_EVENT_KINDS } from '../automation-event-triggers'
@@ -138,6 +139,24 @@ export const AutomationEventTriggers = lazyZodSchema(() => {
 })
 
 // Strict, so a host that can't read a deadline refuses it rather than waiting forever.
+const GoalOutcome = lazyZodSchema(() => z.string().trim().min(1).max(GOAL_TEXT_MAX_LENGTH))
+const GoalMaxChecks = lazyZodSchema(() => z.number().int().min(1).max(GOAL_MAX_CHECKS))
+
+export const AutomationGoalParam = lazyZodSchema(() =>
+  z.object({ outcome: GoalOutcome, maxChecks: GoalMaxChecks }).strict().optional()
+)
+
+export const AutomationGoalPatchParam = lazyZodSchema(() =>
+  z
+    .object({
+      outcome: GoalOutcome.optional(),
+      maxChecks: GoalMaxChecks.optional(),
+      met: GoalOutcome.optional()
+    })
+    .strict()
+    .optional()
+)
+
 export const AutomationOnceParam = lazyZodSchema(() =>
   z.object({ by: z.number().finite().positive().optional() }).strict().optional()
 )

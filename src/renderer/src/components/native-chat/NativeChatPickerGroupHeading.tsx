@@ -6,7 +6,9 @@ const GROUP_HEADINGS = {
   agents: (t: Translate) => t('components.native-chat.composer.agents', 'Agents'),
   recent: (t: Translate) => t('components.native-chat.composer.recent', 'Recent'),
   bots: (t: Translate) => t('components.native-chat.composer.bots', 'Bots'),
-  files: (t: Translate) => t('components.native-chat.composer.files', 'Files')
+  files: (t: Translate) => t('components.native-chat.composer.files', 'Files'),
+  projects: (t: Translate) => t('components.native-chat.composer.projects', 'Projects'),
+  integrations: (t: Translate) => t('components.native-chat.composer.integrations', 'Integrations')
 }
 
 /** A group's heading in the `/` and `@` menus. */

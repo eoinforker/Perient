@@ -96,7 +96,7 @@ function readAutomations(
   leftOut: BotShareable['leftOut']
 ): Pick<BotShareable, 'schedules' | 'eventSuggestions'> {
   const own = automations.filter(
-    (automation) => automation.bot?.botId === bot.id && !automation.once
+    (automation) => automation.bot?.botId === bot.id && !automation.once && !automation.goal
   )
   const schedules: BotShareable['schedules'] = []
   const eventSuggestions: BotShareable['eventSuggestions'] = []

@@ -15,6 +15,8 @@ export type CloudComputerApi = {
   startSignIn: () => Promise<CloudComputerUrlResult>
   /** Creates a Stripe Customer Portal URL to manage cards, invoices, and subscriptions. */
   createBillingPortal: () => Promise<CloudComputerUrlResult>
+  /** The Stripe page that adds 100 hours to a plan. */
+  buyExtraHours: () => Promise<CloudComputerUrlResult>
   /** Subscribes to deep-link auth completion events from main process. */
   onStatusChanged: (
     listener: (result: { ok: true; handle: string } | { ok: false; error: string }) => void
@@ -44,6 +46,7 @@ export const cloudComputerApi: CloudComputerApi = {
   status: () => ipcRenderer.invoke('cloudComputer:status'),
   startSignIn: () => ipcRenderer.invoke('cloudComputer:startSignIn'),
   createBillingPortal: () => ipcRenderer.invoke('cloudComputer:createBillingPortal'),
+  buyExtraHours: () => ipcRenderer.invoke('cloudComputer:buyExtraHours'),
   onStatusChanged: (listener) => {
     const wrapped = (
       _event: Electron.IpcRendererEvent,

@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
+import { goalChecksUsed } from '../../../shared/automations/automation-goal'
 import { onceRunAllowsRetryRow } from '../../../shared/automation-once'
 import {
   AUTOMATION_RUN_CANCELLED_ERROR,
@@ -28,6 +29,7 @@ import {
 } from '../../../shared/automations/history/automation-run-cursor'
 import type { HostWorktreeTarget } from '../../../shared/worktree/host-qualified-identity'
 import { parseWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
+import { automationRunEventFields } from './automation-run-event-fields'
 import { foldOccurrence, touchAutomation } from './automation-run-occurrence-folding'
 import * as cm from './automation-context-migration'
 import * as runTracker from '../loading-store/automation-state/automation-runs-change-tracker'
@@ -95,9 +97,11 @@ export function createAutomationRun(
   id: string = randomUUID(),
   startedBy?: AutomationRunStarter
 ): AutomationRun {
-  const existing = (operations.state.automationRuns ?? []).find(
+  const stored = (operations.state.automationRuns ?? []).filter(
+    (run) => run.automationId === automation.id
+  )
+  const existing = stored.find(
     (run) =>
-      run.automationId === automation.id &&
       run.trigger === trigger &&
       !(automation.once && onceRunAllowsRetryRow(run)) &&
       (trigger === 'event'
@@ -109,13 +113,12 @@ export function createAutomationRun(
   }
   const now = Date.now()
   // Retention prunes history, so derive the next ordinal from the newest survivor rather than count.
-  const runNumber = nextAutomationRunNumber(
-    (operations.state.automationRuns ?? []).filter((run) => run.automationId === automation.id)
-  )
+  const runNumber = nextAutomationRunNumber(stored)
   const run: AutomationRun = {
     id,
     automationId: automation.id,
     runNumber,
+    ...(automation.goal ? { goalCheck: goalChecksUsed(automation.goal, stored) + 1 } : {}),
     runContext: automation.runContext ?? null,
     sourceContext: automation.sourceContext ?? null,
     title: `${automation.name} run ${runNumber}`,
@@ -136,19 +139,7 @@ export function createAutomationRun(
     startedAt: null,
     dispatchedAt: null,
     createdAt: now,
-    ...(event ? { event } : {}),
-    // Every event run names its source, even with no actor: a bot request it sends is marked as started by it.
-    ...(event
-      ? {
-          triggeredBy: {
-            source: event.source,
-            event: event.event,
-            ...(event.actor && { actor: event.actor }),
-            ...(event.actorId && { actorId: event.actorId }),
-            ...(event.place && { place: event.place })
-          }
-        }
-      : {}),
+    ...automationRunEventFields(event),
     ...(startedBy ? { startedBy } : {})
   }
   const prev = operations.state.automationRuns

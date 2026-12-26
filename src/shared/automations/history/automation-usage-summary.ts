@@ -6,6 +6,8 @@ import {
 } from './automation-run'
 import type { SetupTrustMismatch } from '../../worktree/create-types'
 
+const RECENT_RUN_COUNT = 7
+
 export type AutomationUsageSummary = {
   knownRuns: number
   unavailableRuns: number
@@ -20,10 +22,19 @@ export type AutomationUsageSummary = {
   lastRunAt?: number | null
   /** The newest run's listed time (its scheduled slot); older projections omit it. */
   lastRunListedAt?: number | null
+  /** The newest runs' statuses, newest first; older projections omit it. */
+  recentRunStatuses?: AutomationRunStatus[]
   /** The newest run skipped setup because its branch's setup differs from the approved one. */
   lastRunSetupSkipped?: true
   /** That skipped content, when the host recorded it. */
   lastRunSetupSkippedContent?: SetupTrustMismatch
+}
+
+function newestStatuses(runs: readonly AutomationRun[]): AutomationRunStatus[] {
+  return runs
+    .toSorted((a, b) => b.createdAt - a.createdAt)
+    .slice(0, RECENT_RUN_COUNT)
+    .map((run) => run.status)
 }
 
 /** Bounded aggregate over an authority's retained runs; never fetches history. */
@@ -74,6 +85,7 @@ export function summarizeAutomationRunUsage(
     lastRunStatus: latest?.status ?? null,
     lastRunAt: latest ? getAutomationRunLastRunAt(latest) : null,
     lastRunListedAt: latest ? getAutomationRunListedAt(latest) : null,
+    recentRunStatuses: newestStatuses(runs),
     ...(latest?.setupSkippedReason === 'setup-changed'
       ? {
           lastRunSetupSkipped: true,

@@ -179,6 +179,8 @@ export function structuredAgentSessionMutationDelegates(
     ) => changeStructuredAgentSessionThreadGoal(context(), caller, params),
     rewind: (caller: StructuredAgentSessionCaller, params: AgentSessionRewindParams) =>
       rewindStructuredAgentSession(context(), attachContext(), caller, params),
+    warmAgent: (sessionId: string) =>
+      agentStart.startStructuredAgentSessionAgentForOperation(attachContext(), sessionId),
     rebindKeptAgent: (sessionId: string) =>
       rebindKeptStructuredAgentSessionAgent(
         context().conversation,

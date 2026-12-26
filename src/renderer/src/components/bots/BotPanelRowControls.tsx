@@ -1,5 +1,5 @@
 import { createContext, Fragment, useContext } from 'react'
-import { CircleAlert, CircleX, MoreHorizontal, Pause } from 'lucide-react'
+import { CircleAlert, CircleCheck, CircleX, MoreHorizontal, Pause } from 'lucide-react'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
 import { Button } from '@/components/ui/button'
 import {
@@ -22,6 +22,8 @@ export type BotRowState =
   /** Won't run, needs sign-in, stopped at a usage limit. */
   | { kind: 'alert'; label: string; reason?: string | null }
   | { kind: 'running'; label: string }
+  /** A goal that was reached, with its proof. */
+  | { kind: 'met'; label: string; reason?: string | null }
   | { kind: 'paused'; label: string }
   /** Being deleted; never trouble, never dimmed. */
   | { kind: 'deleting'; label: string }
@@ -48,6 +50,8 @@ export function BotRowStateIcon({
       return <CircleX aria-hidden className={cn(GLYPH, 'text-destructive')} />
     case 'alert':
       return <CircleAlert aria-hidden className={cn(GLYPH, 'text-agent-question')} />
+    case 'met':
+      return <CircleCheck aria-hidden className={cn(GLYPH, 'text-agent-working')} />
     case 'running':
       return <AgentWorkingSpinner size={12} />
     case 'paused':

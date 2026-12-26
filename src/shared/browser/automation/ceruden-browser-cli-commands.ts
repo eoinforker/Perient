@@ -85,6 +85,7 @@ export const CERUDEN_BROWSER_CLI_COMMAND_KEYS = {
     'console',
     'network'
   ],
+  'browser-walkthrough': ['walkthrough start', 'walkthrough step', 'walkthrough finish'],
   'browser-env': [
     'viewport',
     'geolocation',

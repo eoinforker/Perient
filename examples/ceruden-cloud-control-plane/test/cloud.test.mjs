@@ -25,10 +25,13 @@ async function outbound(request) {
   if (url.host === 'api.stripe.com') {
     if (request.method === 'POST') {
       const form = new URLSearchParams(await request.text())
-      const id = `cs_${request.headers.get('idempotency-key')?.replaceAll('-', '_')}`
+      const key = request.headers.get('idempotency-key') ?? `once_${stripe.size}`
+      const id = `cs_${key.replaceAll('-', '_')}`
       stripe.set(id, {
         client_reference_id: form.get('client_reference_id'),
         payment_status: 'unpaid',
+        mode: form.get('mode'),
+        metadata: { extra_hours_for: form.get('metadata[extra_hours_for]') },
         price: form.get('line_items[0][price]'),
         success: form.get('success_url').replace('{CHECKOUT_SESSION_ID}', id)
       })
@@ -134,10 +137,10 @@ async function join(id, login, plan = 'cloud') {
   return { token: /t=(cer_[0-9a-f]{56})/.exec(page)[1], userId, back, page }
 }
 
-function sendStripeEvent(id, secret = 'whsec') {
+function sendStripeEvent(id, secret = 'whsec', type = 'customer.subscription.updated') {
   const body = JSON.stringify({
     id: 'evt',
-    type: 'customer.subscription.updated',
+    type,
     data: { object: { id } }
   })
   const at = Math.floor(Date.now() / 1000)
@@ -210,6 +213,7 @@ before(async () => {
       MAY_SUBSCRIBE: 'ana,ben,cat,dan,eve,fay,gus,hal,ivy,late',
       STRIPE_PRICE_CLOUD: 'price_cloud',
       STRIPE_PRICE_PRO: 'price_pro',
+      STRIPE_PRICE_EXTRA_HOURS: 'price_extra',
       BOAT_API_KEY: 'boat_secret',
       GITHUB_CLIENT_ID: 'id',
       GITHUB_CLIENT_SECRET: 'secret',
@@ -320,6 +324,35 @@ test('computers that are on can never add up to more than the month’s hours', 
     400,
     'machine_class_plan_required'
   ])
+})
+
+test('extra hours count once per payment, come after the plan’s, and outlast the month', async () => {
+  const { token, userId } = await join(20, 'gus')
+  const me = async () => (await call('/v1/me', { token })).json()
+  const buying = await call('/v1/billing/extra-hours', { token, method: 'POST' })
+  const paymentId = (await buying.json()).url.split('/').at(-1)
+  const paid = () => sendStripeEvent(paymentId, 'whsec', 'checkout.session.completed')
+  await paid()
+  assert.equal((await me()).extraHours, 0)
+  stripe.get(paymentId).payment_status = 'paid'
+  await paid()
+  await paid()
+  assert.equal((await me()).extraHours, 100)
+
+  const setUsed = (hours) =>
+    editBooks(() => [`UPDATE users SET used_seconds = ${hours * HOUR} WHERE id = '${userId}'`])
+  await setUsed(230)
+  const box = (await (await create(token, 'request-gus-1')).json()).sandbox.id
+  await call(`/v1/boat/sandboxes/${box}`, { token, method: 'DELETE' })
+  const now = Math.floor(Date.now() / 1000)
+  setSubscription(userId, 'price_cloud', { item: { current_period_start: now } })
+  await sendStripeEvent(`sub_${userId}`)
+  await sendStripeEvent(`sub_${userId}`)
+  const { usedHours, extraHours } = await me()
+  assert.equal(usedHours, 0)
+  assert.ok(Math.abs(extraHours - 70) < 0.01, String(extraHours))
+  await setUsed(270)
+  assert.deepEqual(await codeOf(await create(token, 'request-gus-2')), [402, 'out_of_hours'])
 })
 
 test('a sleeping computer can’t be used until it is woken on paid hours', async () => {

@@ -26,6 +26,20 @@ export const getChatBehaviorEntriesByKey = createLocalizedCatalog(() => ({
       ...translateSearchKeyword('components.settings.nativeChat.resumeSearchRelaunch', 'relaunch')
     ]
   },
+  restartAfterExit: {
+    targetSectionId: 'chat-restart-after-exit',
+    title: translate(
+      'components.settings.nativeChat.restartAfterExitTitle',
+      'Restart agents that stop partway'
+    ),
+    description: translate(
+      'components.settings.nativeChat.restartAfterExitCopy',
+      'If an agent crashes during a reply, Ceruden starts it again and asks it to carry on. After two tries it waits for you.'
+    ),
+    keywords: [
+      ...translateSearchKeyword('components.settings.nativeChat.restartAfterExitCrash', 'crash')
+    ]
+  },
   autoContinueAfterUsageLimit: {
     targetSectionId: NATIVE_CHAT_USAGE_LIMIT_CONTINUE_SETTING_SECTION_ID,
     title: translate(

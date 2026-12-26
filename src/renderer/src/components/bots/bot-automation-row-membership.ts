@@ -3,6 +3,7 @@ import type { Translate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../shared/bot-types'
 import { automationWontFire } from '../automations/details/automation-wont-fire'
 import type { BotAutomationCardRow } from './bot-automation-card'
+import { goalRowState } from './bot-goal'
 import { paused, wontFireState } from './bot-automation-row-controls'
 import type { BotRowState } from './BotPanelRow'
 import { useCerudenCloudSignedOut } from './ceruden-cloud-signed-out'
@@ -61,6 +62,10 @@ export function botAutomationMembershipState(
   t: Translate,
   enabled: boolean
 ): BotRowState | null {
+  const ended = goalRowState(card.row.goal, card.running, t)
+  if (ended && (ended.kind !== 'met' || !enabled)) {
+    return ended
+  }
   if (!enabled && !card.running) {
     return paused(t)
   }

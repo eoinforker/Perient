@@ -110,6 +110,7 @@ export function BotPanelRow({
   card,
   onOpen,
   next = null,
+  progress,
   actions,
   actionsShown = false,
   contextMenu
@@ -133,6 +134,8 @@ export function BotPanelRow({
   /** Its next run, said short at the row's end ("6:30 PM"), read against the panel's clock so it
    *  rolls on with it; null when it has none to say. */
   next?: { at: number; now: number } | null
+  /** How far a goal is ("3/20"), before its next run. */
+  progress?: string
   /** Its right-click menu; none without. */
   contextMenu?: readonly BotRowMenuItem[]
 }): React.JSX.Element {
@@ -221,7 +224,7 @@ export function BotPanelRow({
           {title}
         </button>
       </BotRowHoverCard>
-      {next ? (
+      {next || progress ? (
         // The actions lay over it on hover or focus; invisible, it keeps the name's cut where it was.
         <span
           aria-hidden
@@ -232,7 +235,7 @@ export function BotPanelRow({
               : 'group-has-[:focus-visible]/item:invisible group-hover/item:invisible group-has-[[aria-expanded=true]]/item:invisible'
           )}
         >
-          {upcomingShort(next.at, next.now)}
+          {[progress, next && upcomingShort(next.at, next.now)].filter(Boolean).join(' · ')}
         </span>
       ) : null}
       {card ? (

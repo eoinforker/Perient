@@ -1,4 +1,4 @@
-import type { PluginThemeBackground } from '../../../../shared/plugins/artifacts/plugin-theme-background'
+import type { BackgroundPaint } from './theme-background'
 import { PLUGIN_THEME_VIDEO_RULE } from '../../../../shared/plugins/media/plugin-theme-video-rules'
 
 const LAYER_CLASS = 'theme-background-video'
@@ -34,7 +34,7 @@ function removeLayer(): void {
   current = null
 }
 
-function createLayer(url: string): VideoLayer {
+function createLayer(url: string, own: boolean): VideoLayer {
   const layer = document.createElement('div')
   layer.className = LAYER_CLASS
   layer.setAttribute('aria-hidden', 'true')
@@ -65,9 +65,12 @@ function createLayer(url: string): VideoLayer {
       fail()
     }
   }
-  video.addEventListener('loadedmetadata', recheck)
-  video.addEventListener('resize', recheck)
-  video.addEventListener('durationchange', recheck)
+  // Why not for the person's own: these limits guard against strangers' files.
+  if (!own) {
+    video.addEventListener('loadedmetadata', recheck)
+    video.addEventListener('resize', recheck)
+    video.addEventListener('durationchange', recheck)
+  }
   video.src = url
   layer.append(video)
   document.body.prepend(layer)
@@ -79,7 +82,7 @@ function createLayer(url: string): VideoLayer {
 /** Shows (or removes) the theme's muted, looping video over its static image; see main.css.
  *  `playing` false pauses on the current frame, which costs no decode or compositing. */
 export function syncThemeBackgroundVideo(
-  background: PluginThemeBackground | null,
+  background: BackgroundPaint | null,
   playing: boolean
 ): void {
   const url = background?.videoUrl
@@ -93,7 +96,7 @@ export function syncThemeBackgroundVideo(
   }
   if (current?.video.getAttribute('src') !== url) {
     removeLayer()
-    current = createLayer(url)
+    current = createLayer(url, background.own === true)
   }
   wantsPlay = playing
   syncPlayback()
