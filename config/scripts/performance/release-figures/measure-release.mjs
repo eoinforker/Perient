@@ -54,6 +54,7 @@ const launch = async () => {
     executable: options.app,
     args: appArgs,
     port: options.port,
+    failurePicture: options.out.replace(/\.json$/, '-failed.png'),
     env: {
       ...process.env,
       ANTHROPIC_BASE_URL: model.url,

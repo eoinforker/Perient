@@ -6,18 +6,25 @@ const CHAT = '[data-native-chat-root="true"]'
 const LAUNCH_TIMEOUT_MS = 60_000
 
 /** Launches the app and times it from the spawn until its sidebar has painted. */
-export async function launchApp({ executable, args, port, env }) {
+export async function launchApp({ executable, args, port, env, failurePicture }) {
   const startedAt = performance.now()
   const child = spawn(executable, [`--remote-debugging-port=${port}`, ...args], {
     env,
     stdio: 'ignore'
   })
-  const browser = await untilReady(() => chromium.connectOverCDP(`http://127.0.0.1:${port}`))
+  let browser
+  let shown
   const page = await untilReady(async () => {
+    browser ??= await chromium.connectOverCDP(`http://127.0.0.1:${port}`)
     const pages = browser.contexts().flatMap((context) => context.pages())
-    const found = pages.find((candidate) => candidate.url().includes('renderer/index.html'))
-    await found.getByRole('button', { name: 'New bot' }).first().waitFor({ timeout: 250 })
-    return found
+    shown = pages.find((candidate) => candidate.url().includes('renderer/index.html')) ?? shown
+    await shown.getByRole('button', { name: 'New bot' }).first().waitFor({ timeout: 250 })
+    return shown
+  }).catch(async (error) => {
+    await shown?.screenshot({ path: failurePicture, timeout: 5000 }).catch(() => {})
+    // Left running, it would keep this program from ending.
+    stopTree(child.pid)
+    throw error
   })
   const readyMs = performance.now() - startedAt
   const session = await page.context().newCDPSession(page)

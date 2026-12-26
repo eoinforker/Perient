@@ -27,7 +27,8 @@ const { values: options, positionals } = parseArgs({
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const model = await startStandInModel()
-const root = mkdtempSync(path.join(tmpdir(), 'compare-launch-'))
+// A Mac's own temporary folder is too long a path for the app's sockets.
+const root = mkdtempSync(path.join(process.platform === 'win32' ? tmpdir() : '/tmp', 'launch-'))
 const project = path.join(root, `${path.basename(root)}-project`)
 createProject(project)
 
@@ -36,6 +37,7 @@ const builds = positionals.map((entry) => {
   return { version, executable, profile: path.join(root, version), windowMs: [], typingMs: [] }
 })
 
+const failurePicture = options.out.replace(/\.json$/, '-failed.png')
 let running
 process.on('exit', () => running && stopTree(running.pid))
 const launch = async (build, extraArgs = []) => {
@@ -43,6 +45,7 @@ const launch = async (build, extraArgs = []) => {
     executable: build.executable,
     args: [`--user-data-dir=${build.profile}`, ...extraArgs],
     port: options.port,
+    failurePicture,
     env: {
       ...process.env,
       ANTHROPIC_BASE_URL: model.url,
@@ -97,9 +100,7 @@ try {
   console.log(JSON.stringify(result, null, 2))
 } catch (error) {
   console.error(error)
-  await running?.page
-    .screenshot({ path: options.out.replace(/\.json$/, '-failed.png'), timeout: 5000 })
-    .catch(() => {})
+  await running?.page.screenshot({ path: failurePicture, timeout: 5000 }).catch(() => {})
   process.exitCode = 1
 } finally {
   await running?.quit()
