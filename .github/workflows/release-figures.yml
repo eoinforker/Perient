@@ -58,6 +58,13 @@ jobs:
           node compare-launch.mjs --out release-figures-launch.json --trace release-figures-trace.json "$OLD_VERSION=$OLD_APP" "$NEW_VERSION=$NEW_APP"
           { echo '```json'; cat release-figures-launch.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Measure
+        if: always()
+        working-directory: ${{ runner.temp }}/figures
+        run: |
+          node measure-release.mjs --app "$NEW_APP" --version "$NEW_VERSION" --fresh-profile --out release-figures.json
+          { echo '```json'; cat release-figures.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
       # Pictures the whole screen, as macOS may ask something the app's own window can't show.
       - name: Update from the release before
         if: always()
@@ -66,18 +73,11 @@ jobs:
           for build in OLD NEW; do
             app="${build}_APP"
             "${!app}" >/dev/null 2>&1 &
-            sleep 45
+            sleep 30
             screencapture -x "$RUNNER_TEMP/figures/release-figures-update-$build.png"
             ps -axo pid,comm | grep -iE "SecurityAgent|Ceruden$" || true
-            kill %% && wait %% || true
+            kill -9 %% || true
           done
-
-      - name: Measure
-        if: always()
-        working-directory: ${{ runner.temp }}/figures
-        run: |
-          node measure-release.mjs --app "$NEW_APP" --version "$NEW_VERSION" --fresh-profile --out release-figures.json
-          { echo '```json'; cat release-figures.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v7
         if: always()

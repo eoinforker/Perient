@@ -14,6 +14,8 @@ export async function launchApp({ executable, args, port, env, failurePicture })
   })
   let said = ''
   child.stderr.on('data', (chunk) => (said = `${said}${chunk}`.slice(-3000)))
+  // The app's helpers outlive it holding this pipe, which would keep this program running.
+  child.stderr.unref()
   let browser
   let shown
   const page = await untilReady(async () => {
