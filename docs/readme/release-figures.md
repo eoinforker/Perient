@@ -22,7 +22,9 @@ The **Release figures** workflow runs it on GitHub's Apple Silicon Mac against t
 
 Claude Code itself runs, but it talks to a local stand-in that answers at once, so no model is called and the network plays no part.
 
-Compare a figure only with others from the same kind of machine. A shared CI Mac is slower and noisier than a desk one.
+Compare a figure only with others from the same kind of machine. A shared CI Mac is slower and noisier than a desk one, and differs from run to run.
+
+So `compare-launch.mjs` launches the newest two releases in turns on the same Mac, each with one saved chat. It times the window and then the moment that chat's message box has the cursor. It also saves a trace of one launch, which Chrome's Performance panel opens.
 
 ## History
 
@@ -31,5 +33,6 @@ One file per release in `docs/readme/release-figures`, as the workflow wrote it.
 | Release                                 | Launch   | New chat | First word | Typing, five streams | App at rest | App, five streams |
 | --------------------------------------- | -------- | -------- | ---------- | -------------------- | ----------- | ----------------- |
 | [1.4.218](release-figures/1.4.218.json) | 4,136 ms | 83 ms    | 1,086 ms   | 8 ms                 | 657 MB      | 811 MB            |
+| [1.4.219](release-figures/1.4.219.json) | 4,930 ms | 130 ms   | 442 ms     | 12 ms                | 660 MB      | 818 MB            |
 
 `unread` counts processes the Mac wouldn't give a size for, so memory is a little under the truth where it isn't 0.

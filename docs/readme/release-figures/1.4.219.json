@@ -1,0 +1,45 @@
+{
+  "version": "1.4.219",
+  "measuredAt": "2026-12-26T02:48:18.715Z",
+  "machine": {
+    "platform": "darwin-arm64",
+    "system": "24.6.0",
+    "processor": "Apple M1 (Virtual)",
+    "cores": 3,
+    "memoryGb": 7
+  },
+  "launchMs": {
+    "firstEver": 8943,
+    "median": 4930,
+    "runs": [5105, 4930, 4480, 5071, 4604]
+  },
+  "newChatMs": {
+    "median": 130,
+    "runs": [1724, 247, 130, 78, 105]
+  },
+  "firstWordMs": {
+    "median": 442,
+    "runs": [5874, 682, 284, 442, 321]
+  },
+  "typingWithFiveStreamsMs": {
+    "median": 12,
+    "p95": 21
+  },
+  "memory": {
+    "atRest": {
+      "appMb": 660,
+      "agentsMb": 0,
+      "unread": 1
+    },
+    "fiveIdleChats": {
+      "appMb": 639,
+      "agentsMb": 259,
+      "unread": 1
+    },
+    "fiveStreaming": {
+      "appMb": 818,
+      "agentsMb": 520,
+      "unread": 1
+    }
+  }
+}

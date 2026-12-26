@@ -28,10 +28,29 @@ export async function launchApp({ executable, args, port, env }) {
   })
   await session.send('Page.startScreencast', { format: 'jpeg', quality: 10, maxWidth: 64 })
   const quit = async () => {
+    const exited = new Promise((resolve) => child.once('exit', resolve))
+    // A normal quit: after two kills the next launch would be a recovery.
+    await browser
+      .newBrowserCDPSession()
+      .then((session) => session.send('Browser.close'))
+      .catch(() => {})
+    await Promise.race([exited, new Promise((resolve) => setTimeout(resolve, 8000))])
     stopTree(child.pid)
     await browser.close().catch(() => {})
   }
-  return { page, pid: child.pid, readyMs, quit }
+  return { page, pid: child.pid, startedAt, readyMs, quit }
+}
+
+/** Times the launch until the chat left open has the cursor, so typing is accepted. */
+export async function typingAcceptedMs({ page, startedAt }) {
+  await page.waitForFunction(
+    (chat) =>
+      document.activeElement?.closest(chat) &&
+      document.activeElement.matches('textarea,[contenteditable]'),
+    CHAT,
+    { polling: 'raf', timeout: LAUNCH_TIMEOUT_MS }
+  )
+  return performance.now() - startedAt
 }
 
 async function untilReady(attempt) {
