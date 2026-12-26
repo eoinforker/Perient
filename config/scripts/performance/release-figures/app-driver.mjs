@@ -10,8 +10,10 @@ export async function launchApp({ executable, args, port, env, failurePicture })
   const startedAt = performance.now()
   const child = spawn(executable, [`--remote-debugging-port=${port}`, ...args], {
     env,
-    stdio: 'ignore'
+    stdio: ['ignore', 'ignore', 'pipe']
   })
+  let said = ''
+  child.stderr.on('data', (chunk) => (said = `${said}${chunk}`.slice(-3000)))
   let browser
   let shown
   const page = await untilReady(async () => {
@@ -21,6 +23,10 @@ export async function launchApp({ executable, args, port, env, failurePicture })
     await shown.getByRole('button', { name: 'New bot' }).first().waitFor({ timeout: 250 })
     return shown
   }).catch(async (error) => {
+    const window = await shown
+      ?.evaluate(() => [location.href, document.visibilityState, document.body.innerText])
+      .catch(String)
+    console.error('The window:', window, '\nThe app said:', said)
     await shown?.screenshot({ path: failurePicture, timeout: 5000 }).catch(() => {})
     // Left running, it would keep this program from ending.
     stopTree(child.pid)

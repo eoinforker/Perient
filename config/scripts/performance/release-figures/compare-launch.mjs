@@ -27,8 +27,7 @@ const { values: options, positionals } = parseArgs({
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const model = await startStandInModel()
-// A Mac's own temporary folder is too long a path for the app's sockets.
-const root = mkdtempSync(path.join(process.platform === 'win32' ? tmpdir() : '/tmp', 'launch-'))
+const root = mkdtempSync(path.join(tmpdir(), 'launch-'))
 const project = path.join(root, `${path.basename(root)}-project`)
 createProject(project)
 
