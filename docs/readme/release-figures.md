@@ -26,7 +26,7 @@ Compare a figure only with others from the same kind of machine. A shared CI Mac
 
 ## History
 
-One file per release in [`release-figures`](release-figures), as the workflow wrote it. Add the new one after each release. All ran on GitHub's shared Mac (virtual M1, 3 cores, 7 GB).
+One file per release in `docs/readme/release-figures`, as the workflow wrote it. Add the new one after each release. All ran on GitHub's shared Mac (virtual M1, 3 cores, 7 GB).
 
 | Release                                 | Launch   | New chat | First word | Typing, five streams | App at rest | App, five streams |
 | --------------------------------------- | -------- | -------- | ---------- | -------------------- | ----------- | ----------------- |
